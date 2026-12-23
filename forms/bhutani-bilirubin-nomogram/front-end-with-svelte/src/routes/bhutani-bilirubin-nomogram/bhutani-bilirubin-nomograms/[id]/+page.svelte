@@ -49,6 +49,12 @@
         message: 'Infant identifier is required.'
       });
     }
+    if (d.identification.gestationalAgeWeeks === null) {
+      found.push({
+        id: 'identification-gestationalAgeWeeks',
+        message: 'Gestational age at birth is required.'
+      });
+    }
     if (d.measurement.ageHours === null) {
       found.push({ id: 'measurement-ageHours', message: 'Age at measurement is required.' });
     }

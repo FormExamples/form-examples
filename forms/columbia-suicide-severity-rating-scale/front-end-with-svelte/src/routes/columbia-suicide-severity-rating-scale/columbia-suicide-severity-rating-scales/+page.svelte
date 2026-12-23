@@ -58,14 +58,15 @@
     {
       id: 'ideationLevel',
       header: 'Ideation',
-      sortable: true
+      sortable: true,
+      format: (v) => (v === null ? 'Incomplete' : String(v))
     },
 
     {
       id: 'riskTier',
       header: 'Risk tier',
       sortable: true,
-      format: fmt((v: string) => riskTierLabel(v as never))
+      format: (v) => riskTierLabel(v as never)
     },
     {
       id: 'escalationFlag',

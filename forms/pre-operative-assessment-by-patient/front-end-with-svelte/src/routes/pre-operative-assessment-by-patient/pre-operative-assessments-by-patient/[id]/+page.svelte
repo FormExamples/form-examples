@@ -72,10 +72,8 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    const { asaGrade, firedRules } = calculateASA(assessment.data);
     assessment.result = {
-      asaGrade,
-      firedRules,
+      ...calculateASA(assessment.data),
       additionalFlags: detectAdditionalFlags(assessment.data),
       timestamp: new Date().toISOString()
     };

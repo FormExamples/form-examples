@@ -10,7 +10,7 @@ Nutritional status evaluation using the Malnutrition Universal Screening Tool (M
   - Step 2: Unplanned weight loss in past 3-6 months (0 = <5%, 1 = 5-10%, 2 = >10%)
   - Step 3: Acute disease effect score (0 = none, 2 = acutely ill with no nutritional intake >5 days)
 - **Total score**: 0 = low risk, 1 = medium risk, >=2 = high risk
-- **Severity levels**: low (well-nourished), moderate (at risk), high (malnourished), critical (severe malnutrition with complications)
+- **Severity levels**: low (well-nourished), moderate (at risk), high (malnourished), critical (severe malnutrition with complications). This form's own addition to MUST
 
 ## Steps
 

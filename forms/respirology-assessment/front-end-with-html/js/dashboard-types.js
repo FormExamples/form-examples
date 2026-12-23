@@ -8,7 +8,7 @@
 /**
  * MRC Dyspnoea Scale grade emitted by the scoring engine.
  *
- * @typedef {1 | 2 | 3 | 4 | 5} MrcGrade
+ * @typedef {1 | 2 | 3 | 4 | 5 | null} MrcGrade
  */
 
 /**
@@ -21,7 +21,7 @@
  * @property {string} id                - UUID of the assessment record
  * @property {string} nhsNumber         - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName       - "Surname, Given" display name
- * @property {MrcGrade} mrcGrade        - MRC Dyspnoea Scale grade, 1-5
+ * @property {MrcGrade} mrcGrade        - MRC Dyspnoea Scale grade, 1-5; null when not recorded
  * @property {string} primaryCondition  - Primary respiratory condition label
  * @property {string} oxygenStatus      - Oxygen status (e.g. "Room air", "LTOT 2L/min")
  */

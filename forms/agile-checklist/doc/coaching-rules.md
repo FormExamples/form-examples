@@ -22,8 +22,9 @@ R-PRACTICES-LOW
 R-PRACTICES-UNANSWERED
 ```
 
-The `unanswered` rule only fires when a section has zero applicable
-items (i.e. every item was `not-applicable` or left blank).
+The `unanswered` rule fires when a section has zero applicable items (every
+item was `not-applicable` or left blank), or when blank items mean that a `high`
+band is possible but not certain; it then says how many items are blank.
 
 ## Rule descriptions
 

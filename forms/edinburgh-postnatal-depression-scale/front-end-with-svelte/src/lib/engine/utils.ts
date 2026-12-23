@@ -4,12 +4,13 @@ import type {
   Band,
   CareSetting,
   ClinicianRole,
+  GradingResult,
   PerinatalStage,
   Priority
 } from './types';
 
 /** Interpretation-band label for display. */
-export function bandLabel(band: Band): string {
+export function bandLabel(band: Band | ''): string {
   switch (band) {
     case 'lower':
       return 'Lower likelihood (0-9)';
@@ -18,15 +19,26 @@ export function bandLabel(band: Band): string {
     case 'likely':
       return 'Likely depression (13-30)';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Total for display: "N of 30", "At least N of 30", or "Incomplete". */
+export function scoreDisplay(grade: Pick<GradingResult, 'totalScore' | 'minimumScore'>): string {
+  if (grade.totalScore !== null) return `${grade.totalScore} of 30`;
+  return grade.minimumScore > 0 ? `At least ${grade.minimumScore} of 30` : 'Incomplete';
+}
+
+/** Band for display, marked "At least" while an unanswered item could raise it. */
+export function bandDisplay(grade: Pick<GradingResult, 'band' | 'provisional'>): string {
+  return `${grade.provisional ? 'At least: ' : ''}${bandLabel(grade.band)}`;
 }
 
 /**
  * Lily-token colour utility classes for the band badge/banner.
  * lower → success; possible → warning; likely → error.
  */
-export function bandColor(band: Band): string {
+export function bandColor(band: Band | ''): string {
   switch (band) {
     case 'lower':
       return 'bg-success text-success-content border-success';
@@ -40,8 +52,8 @@ export function bandColor(band: Band): string {
 }
 
 /** Lily-token colour utility classes for a single item score pill (0..3). */
-export function itemScoreColor(score: number): string {
-  if (score >= 2) return 'bg-error text-error-content border-error';
+export function itemScoreColor(score: number | null): string {
+  if (score !== null && score >= 2) return 'bg-error text-error-content border-error';
   if (score === 1) return 'bg-warning text-warning-content border-warning';
   return 'bg-base-300 text-base-content border-base-300';
 }

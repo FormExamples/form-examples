@@ -21,6 +21,12 @@ CREATE TABLE partogram.partogram_grade_flag (
             'maternal-obs-abnormal',
             'poor-progress',
             'incomplete',
+            'maternal-fever',
+            'ketonuria',
+            'maternal-hypertension',
+            'maternal-tachycardia',
+            'proteinuria',
+            'maternal-hypotension',
             'other',
             ''
         )),
@@ -53,7 +59,7 @@ COMMENT ON COLUMN partogram.partogram_grade_flag.partogram_grade_id IS
 COMMENT ON COLUMN partogram.partogram_grade_flag.flag_id IS
     'Stable flag identifier (e.g. F-FETAL-HEART-ABNORMAL-001).';
 COMMENT ON COLUMN partogram.partogram_grade_flag.category IS
-    'Flag category: action-line-crossed, alert-line-crossed, fetal-heart-abnormal, meconium, maternal-obs-abnormal, poor-progress, incomplete, or other.';
+    'Flag category: action-line-crossed, alert-line-crossed, fetal-heart-abnormal, meconium, maternal-obs-abnormal, poor-progress, incomplete, maternal-fever, ketonuria, maternal-hypertension, maternal-tachycardia, proteinuria, maternal-hypotension, or other.';
 COMMENT ON COLUMN partogram.partogram_grade_flag.priority IS
     'Priority: low, medium, high.';
 COMMENT ON COLUMN partogram.partogram_grade_flag.description IS

@@ -15,7 +15,7 @@ pub struct Params {
     /// Assessment id.
     pub assessment_id: Uuid,
     /// Cfs score.
-    pub cfs_score: i32,
+    pub cfs_score: Option<i32>,
     /// Cfs category.
     pub cfs_category: String,
     /// Functional domain score.

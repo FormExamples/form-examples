@@ -5,21 +5,19 @@
   import { ageInYears } from '#lib/engine/utils.js';
 
   const data = application.data;
-  const ageCheck = data.ageCheck;
-  const patient = data.patient;
 
   const yesNoOptions = [
     { value: 'yes', label: 'Yes' },
     { value: 'no', label: 'No' }
   ];
 
-  const age = $derived(ageInYears(patient.birthDate));
+  const age = $derived(ageInYears(data.patientBirthDate));
 
   const exemptOnAgeGrounds = $derived.by(() => {
     if (age === null) return '';
     if (age >= 60) return '60+';
     if (age < 16) return 'under-16';
-    if (age <= 18 && patient.fullTimeEducation === 'yes') return '16-18-fte';
+    if (age <= 18 && data.fullTimeEducation === 'yes') return '16-18-fte';
     return '';
   });
 </script>
@@ -43,7 +41,7 @@
         label="Is the patient in full-time education?"
         name="fullTimeEducation"
         options={yesNoOptions}
-        bind:value={patient.fullTimeEducation}
+        bind:value={data.fullTimeEducation}
       />
     {/if}
 
@@ -61,19 +59,12 @@
         Patient is aged 16-18 in full-time education &mdash; already entitled to free NHS
         prescriptions on age grounds.
       </div>
-    {:else}
+    {:else if age > 18 || data.fullTimeEducation === 'no'}
       <div
         class="mb-4 rounded-lg border border-success/40 bg-success/10 p-3 text-sm text-base-content"
       >
         No age-based exemption applies &mdash; continue with the FP92A.
       </div>
     {/if}
-
-    <RadioGroup
-      label="Practitioner has reviewed any age-based exemption advice"
-      name="practitionerAcknowledgedAgeAdvice"
-      options={yesNoOptions}
-      bind:value={ageCheck.practitionerAcknowledgedAgeAdvice}
-    />
   {/if}
 </Fieldset>

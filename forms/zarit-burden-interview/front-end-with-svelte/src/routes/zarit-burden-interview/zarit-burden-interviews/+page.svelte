@@ -12,6 +12,7 @@
     (value: unknown, row: DataGridRow): string =>
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
+  import type { Band } from '#lib/engine/types.js';
   import { bandLabel, careSettingLabel } from '#lib/engine/utils.js';
 
   let settingFilter = $state('');
@@ -53,14 +54,13 @@
       id: 'totalScore',
       header: 'Total',
       sortable: true,
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      format: fmt((v: number, row: any) => `${v} / ${row.maxScore}`)
+      format: (v: unknown, row: DataGridRow) => (v === null ? 'No total' : `${v} / ${row.maxScore}`)
     },
     {
       id: 'burdenBand',
       header: 'Band',
       sortable: true,
-      format: fmt((v: string) => bandLabel(v as never))
+      format: (v: unknown) => bandLabel(v as Band)
     },
     { id: 'flagCount', header: 'Flags', sortable: true }
   ];

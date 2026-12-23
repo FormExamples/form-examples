@@ -27,9 +27,9 @@ Generated artefacts (`xml`, `fhir`, `protobuf`, `openapi`, the Axum setup script
 ## Scoring system
 
 - **Instrument**: Allergy Severity
-- **Range**: Four-level categorical (Low, Moderate, High, Critical)
-- **Categories**: Low (mild localized reactions only), Moderate (systemic but non-life-threatening reactions), High (severe reactions or multiple allergen categories), Critical (history of anaphylaxis or life-threatening reactions)
-- **Engine files**: `types.ts`, `allergy-grader.ts`, `allergy-rules.ts`, `flagged-issues.ts`, `utils.ts`
+- **Range**: Three-level categorical (mild, moderate, severe), or `''` (Incomplete)
+- **Categories**: Mild (localized reactions only), Moderate (systemic but non-life-threatening reactions, or a raised risk), Severe (severe reactions, any anaphylaxis, severe asthma, mast cell disorder)
+- **Engine files**: `types.ts`, `factory.ts`, `completeness.ts`, `allergy-grader.ts`, `allergy-rules.ts`, `flagged-issues.ts`, `utils.ts`; the HTML engine in `front-end-with-html/js/` must give the same results
 - **Test file**: `allergy-grader.test.ts`
 
 ## Verify

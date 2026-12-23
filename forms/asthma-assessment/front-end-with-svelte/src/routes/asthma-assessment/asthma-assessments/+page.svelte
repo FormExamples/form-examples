@@ -5,13 +5,8 @@
     type DataGridRow
   } from '@lilydesignsystem/svelte-data-grid';
 
-  // A column's template, typed as it was written, as a DataGrid format. A missing
-  // value (null, undefined or '') is left to the grid's emptyValue.
-  const fmt =
-    <T,>(template: (value: T, row: DataGridRow) => string) =>
-    (value: unknown, row: DataGridRow): string =>
-      value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
+  import type { ControlLevel } from '#lib/engine/types.js';
   import { controlLevelLabel } from '#lib/engine/utils.js';
 
   let controlFilter = $state('');
@@ -38,14 +33,14 @@
       id: 'actScore',
       header: 'ACT score',
       sortable: true,
-      format: fmt((v: number) => `${v} / 25`)
+      format: (v: unknown) => (v === null ? 'No total' : `${v} / 25`)
     },
 
     {
       id: 'controlLevel',
       header: 'Control',
       sortable: true,
-      format: fmt((v: string) => controlLevelLabel(v as never))
+      format: (v: unknown) => controlLevelLabel(v as ControlLevel)
     },
     { id: 'flagCount', header: 'Flags', sortable: true }
   ];

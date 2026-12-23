@@ -239,7 +239,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     assessedDate: s.assessedDate,
     overallStatus: g.overallStatus,
     abnormalAxes: g.axisGrades.filter((a) => a.status !== '' && a.status !== 'normal').length,
-    urgentFlag: g.additionalFlags.some((f) => f.priority === 'urgent'),
+    urgentFlag: g.additionalFlags.some((f) => f.priority === 'critical'),
     flagCount: g.additionalFlags.length
   };
 });

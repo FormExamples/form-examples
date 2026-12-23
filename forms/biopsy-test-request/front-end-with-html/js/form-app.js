@@ -501,6 +501,10 @@ function renderStep6() {
   card.appendChild(subHead('Coagulation flags'));
   card.appendChild(boolField({ label: 'Known bleeding disorder / coagulopathy', section: 'bleeding', field: 'bleedingDisorder' }));
   card.appendChild(boolField({ label: 'Immunosuppressed', section: 'bleeding', field: 'immunosuppressed' }));
+  card.appendChild(boolField({
+    label: 'All bleeding-risk questions asked: anything not ticked does not apply',
+    section: 'bleeding', field: 'screenComplete'
+  }));
   return card;
 }
 
@@ -540,6 +544,12 @@ const STEP_RENDERERS = [
 // Conditional sections (live risk preview on step 7)
 // ----------------------------------------------------------------------
 
+/** A band for display: "Incomplete" when withheld, "At least" when provisional. */
+function bandLabel(band, provisional) {
+  if (!band) return 'Incomplete';
+  return provisional ? `At least: ${titleCase(band)}` : titleCase(band);
+}
+
 function titleCase(s) {
   return String(s || '')
     .replace(/[-_]/g, ' ')
@@ -570,7 +580,7 @@ function updateConditionalSections() {
         </li>`).join('')}</ul>`;
   preview.innerHTML = `
     <div class="recommendation-banner">
-      <span class="band-badge bleed-${esc(result.bleedingRiskBand)}">Bleeding risk: ${esc(titleCase(result.bleedingRiskBand))}</span>
+      <span class="band-badge bleed-${esc(result.bleedingRiskBand)}">Bleeding risk: ${esc(bandLabel(result.bleedingRiskBand, result.provisional))}</span>
       ${result.twoWeekWaitEligible ? `<span class="band-badge tier-two-week-wait">Two-week-wait eligible</span>` : ''}
     </div>
     <p class="muted">${esc(result.anticoagulantAction)}</p>
@@ -767,6 +777,7 @@ function renderReport() {
     appropriatenessScore,
     appropriatenessBand,
     bleedingRiskBand,
+    provisional,
     anticoagulantAction,
     completenessPercent,
     triageTier,
@@ -834,13 +845,13 @@ function renderReport() {
       <div class="axis-card">
         <span class="axis-name">A · Appropriateness</span>
         <span class="axis-value">
-          <span class="score-meter"><strong>${appropriatenessScore}</strong> / 9</span>
-          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(titleCase(appropriatenessBand))}</span>
+          <span class="score-meter"><strong>${appropriatenessScore ?? '–'}</strong> / 9</span>
+          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(bandLabel(appropriatenessBand))}</span>
         </span>
       </div>
       <div class="axis-card">
         <span class="axis-name">B · Bleeding risk</span>
-        <span class="axis-value"><span class="band-badge bleed-${esc(bleedingRiskBand)}">${esc(titleCase(bleedingRiskBand))}</span></span>
+        <span class="axis-value"><span class="band-badge bleed-${esc(bleedingRiskBand)}">${esc(bandLabel(bleedingRiskBand, provisional))}</span></span>
         <p class="muted">${esc(anticoagulantAction)}</p>
       </div>
       <div class="axis-card">

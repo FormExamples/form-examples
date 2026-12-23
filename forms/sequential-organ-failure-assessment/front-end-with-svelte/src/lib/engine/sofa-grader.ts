@@ -1,6 +1,7 @@
 import type { AssessmentData, FiredRule, GradingResult, MortalityBand, SubScores } from './types';
 import { SYSTEMS, systemScorers } from './sofa-rules';
 import { detectFlaggedIssues } from './flagged-issues';
+import { bandText, deltaText, totalText } from './result-text';
 
 /**
  * Band the total SOFA score into a mortality-risk band (spec §4):
@@ -19,15 +20,15 @@ export function deriveMortalityBand(total: number): MortalityBand {
  *
  * Algorithm (spec §4):
  *   subScores[system] = systemScorers[system](data).score   // 0..4 or null
- *   totalSofa   = sum of non-null sub-scores (0..24)
- *   complete    = every sub-score non-null
- *   deltaSofa   = totalSofa - baselineSofaTotal, or null when no baseline
- *   mortalityBand = 0-6 low, 7-9 moderate, 10-12 high, 13-14 veryHigh, 15+ extreme
- *   sepsis3     = suspectedInfection === 'yes' AND deltaSofa != null AND deltaSofa >= 2
+ *   baseline    = baselineSofaTotal, or 0 when none is recorded (Sepsis-3)
+ *   sum         = sum of non-null sub-scores; a minimum while inputs are missing
+ *   deltaSofa   = sum - baseline; withheld while incomplete and below 2
+ *   mortalityBand = band of the sum; withheld while incomplete and still low
+ *   totalSofa   = sum; withheld while incomplete and both of those are withheld
+ *   sepsis3     = suspected infection AND deltaSofa >= 2; null when not yet known
  *
- * A missing input yields a null sub-score for that system, contributes 0 to the
- * total, and marks the assessment incomplete; `flagged-issues.ts` raises the
- * completeness flag separately. The engine never guesses.
+ * Missing inputs can only raise the sum, so a raised result stands as "at
+ * least" and a reassuring one is withheld as null or ''.
  */
 export function calculateSofaGrade(data: AssessmentData): GradingResult {
   const subScores: SubScores = {
@@ -40,8 +41,8 @@ export function calculateSofaGrade(data: AssessmentData): GradingResult {
   };
   const firedRules: FiredRule[] = [];
 
-  let totalSofa = 0;
-  let complete = true;
+  let sum = 0;
+  const missingItems: string[] = [];
 
   for (const system of SYSTEMS) {
     let result;
@@ -53,15 +54,13 @@ export function calculateSofaGrade(data: AssessmentData): GradingResult {
         score: null,
         ruleId: `R-${system.toUpperCase()}-ERR`,
         category: 'threshold-band',
-        description: 'Scorer error.'
-      } as const;
+        description: 'Scorer error.',
+        missing: [`${system} (scorer error)`]
+      };
     }
     subScores[system] = result.score;
-    if (result.score === null) {
-      complete = false;
-    } else {
-      totalSofa += result.score;
-    }
+    sum += result.score ?? 0;
+    missingItems.push(...result.missing);
     firedRules.push({
       id: result.ruleId,
       parameter: system,
@@ -71,14 +70,23 @@ export function calculateSofaGrade(data: AssessmentData): GradingResult {
     });
   }
 
-  const baseline = data.baseline.baselineSofaTotal;
-  const hasBaseline = baseline !== null && baseline !== undefined && !Number.isNaN(baseline);
-  const deltaSofa = hasBaseline ? totalSofa - baseline : null;
+  const complete = missingItems.length === 0;
 
-  const mortalityBand = deriveMortalityBand(totalSofa);
+  const recordedBaseline = data.baseline.baselineSofaTotal;
+  const baselineAssumed = recordedBaseline === null || Number.isNaN(recordedBaseline);
+  const delta = sum - (baselineAssumed ? 0 : (recordedBaseline as number));
+  const deltaSofa = complete || delta >= 2 ? delta : null;
 
-  const sepsis3 =
-    data.baseline.suspectedInfection === 'yes' && deltaSofa !== null && deltaSofa >= 2;
+  const band = deriveMortalityBand(sum);
+  const mortalityBand: MortalityBand | '' = complete || band !== 'low' ? band : '';
+  const totalSofa = complete || deltaSofa !== null || mortalityBand !== '' ? sum : null;
+
+  // Sepsis-3 needs both an infection and a rise of 2 or more, so one clear "no"
+  // rules it out; otherwise both must be known.
+  const infection = data.baseline.suspectedInfection;
+  let sepsis3: boolean | null = null;
+  if (infection === 'no' || (complete && delta < 2)) sepsis3 = false;
+  else if (infection === 'yes' && delta >= 2) sepsis3 = true;
 
   // Derivation audit rows, mirroring the grade_rule table's parameter enum.
   firedRules.push({
@@ -86,7 +94,7 @@ export function calculateSofaGrade(data: AssessmentData): GradingResult {
     parameter: 'total',
     points: null,
     category: 'total-score',
-    description: `Total SOFA ${totalSofa} of 24${complete ? '' : ' (incomplete — one or more systems not scored)'}.`
+    description: `Total SOFA: ${totalText({ totalSofa, complete })}.`
   });
   if (deltaSofa !== null) {
     firedRules.push({
@@ -94,7 +102,7 @@ export function calculateSofaGrade(data: AssessmentData): GradingResult {
       parameter: 'delta',
       points: null,
       category: 'delta-sofa',
-      description: `Delta-SOFA ${deltaSofa >= 0 ? '+' : ''}${deltaSofa} versus baseline ${baseline}.`
+      description: `Delta-SOFA: ${deltaText({ deltaSofa, complete, baselineAssumed }, recordedBaseline)}.`
     });
   }
   firedRules.push({
@@ -102,7 +110,7 @@ export function calculateSofaGrade(data: AssessmentData): GradingResult {
     parameter: 'band',
     points: null,
     category: 'mortality-band',
-    description: `Total ${totalSofa} — ${mortalityBand} mortality-risk band.`
+    description: `Mortality-risk band: ${bandText({ mortalityBand, complete })}.`
   });
   if (sepsis3) {
     firedRules.push({
@@ -114,15 +122,20 @@ export function calculateSofaGrade(data: AssessmentData): GradingResult {
     });
   }
 
-  const flaggedIssues = detectFlaggedIssues(data, { subScores, totalSofa, deltaSofa });
-
-  return {
+  const grade = {
     subScores,
     totalSofa,
     complete,
+    missingItems,
     deltaSofa,
+    baselineAssumed,
     mortalityBand,
-    sepsis3,
+    sepsis3
+  };
+  const flaggedIssues = detectFlaggedIssues(data, grade);
+
+  return {
+    ...grade,
     firedRules,
     flaggedIssues,
     timestamp: new Date().toISOString()

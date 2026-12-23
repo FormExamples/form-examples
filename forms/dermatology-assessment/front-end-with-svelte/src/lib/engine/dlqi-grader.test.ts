@@ -148,7 +148,7 @@ describe('DLQI Grading Engine', () => {
     expect(uniqueIds.size).toBe(ids.length);
   });
 
-  it('handles null scores gracefully (unanswered questions)', () => {
+  it('scores one unanswered question as 0', () => {
     const data = createHealthyPatient();
     data.dlqiQuestionnaire.q1 = 2;
     data.dlqiQuestionnaire.q2 = null;
@@ -156,6 +156,19 @@ describe('DLQI Grading Engine', () => {
 
     const result = calculateDLQI(data);
     expect(result.dlqiScore).toBe(3);
+    expect(result.answeredCount).toBe(9);
+    expect(detectAdditionalFlags(data).map((f) => f.id)).toContain('FLAG-INCOMPLETE-001');
+  });
+
+  it('does not score a DLQI with two unanswered questions', () => {
+    const data = createHealthyPatient();
+    data.dlqiQuestionnaire.q1 = 3;
+    data.dlqiQuestionnaire.q2 = null;
+    data.dlqiQuestionnaire.q3 = null;
+
+    const result = calculateDLQI(data);
+    expect(result.dlqiScore).toBeNull();
+    expect(result.dlqiCategoryLabel).toBe('');
   });
 });
 

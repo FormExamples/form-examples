@@ -13,6 +13,7 @@
     (value: unknown, row: DataGridRow): string =>
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
+  import { ACUITY_ORDER, type AcuityBand } from '#lib/engine/types.js';
   import { acuityLabel, noteTypeShortLabel, statusLabel } from '#lib/engine/utils.js';
 
   let statusFilter = $state('');
@@ -27,7 +28,7 @@
     sampleAssessmentRows.filter(
       (r) =>
         (statusFilter === '' || r.status === statusFilter) &&
-        (acuityFilter === '' || r.acuityBand === acuityFilter) &&
+        (acuityFilter === '' || (r.acuityBand || 'incomplete') === acuityFilter) &&
         (wardFilter === '' || r.wardName === wardFilter)
     )
   );
@@ -64,7 +65,9 @@
       id: 'acuityBand',
       header: 'Acuity',
       sortable: true,
-      format: fmt((v: string) => acuityLabel(v as never))
+      compare: (a: unknown, b: unknown) =>
+        ACUITY_ORDER.indexOf(a as AcuityBand) - ACUITY_ORDER.indexOf(b as AcuityBand),
+      format: (v: unknown) => acuityLabel(v as AcuityBand | '')
     },
     {
       id: 'news2Total',
@@ -125,6 +128,7 @@
         <option value="watch">Watch</option>
         <option value="escalate">Escalate</option>
         <option value="critical">Critical</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">

@@ -48,7 +48,8 @@ A **markedly elevated** value or a **rising trend on treatment** classifies the
 result as *abnormal* and escalates toward *urgent* oncology review. A **very high
 AFP / beta-hCG** (suggesting a germ-cell tumour) **auto-escalates** Axis D to
 *critical-alert* and raises the `critical-result-alert` flag regardless of the
-other axes. Choose the least-urgent band only when no rule fires.
+other axes. Choose the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ## Conventions
 

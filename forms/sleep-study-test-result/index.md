@@ -57,7 +57,8 @@ or **nocturnal hypoventilation** — **auto-escalates** Axis D to *critical-aler
 triggers an **urgent CPAP / ventilation review**, raises the
 `critical-result-alert` flag, and notes the **occupational-driver implications**
 regardless of the other axes. Choose the least-urgent band only when no rule
-fires.
+fires
+and the report is complete ([rule](spec/index.md)).
 
 ### AHI severity bands (AASM)
 

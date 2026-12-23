@@ -122,6 +122,7 @@
       },
       "expected": {
         "overallSeverity": "none",
+        "provisional": false,
         "lowestScore": 92,
         "answeredCount": 9,
         "domainScores": [
@@ -189,7 +190,14 @@
             "severity": "none"
           }
         ],
-        "additionalFlags": []
+        "additionalFlags": [
+          {
+            "id": "FLAG-SUPP-001",
+            "category": "Previous Support",
+            "message": "No previous intervention or assessment — this may be the first formal review.",
+            "priority": "low"
+          }
+        ]
       }
     },
     {
@@ -314,6 +322,7 @@
       },
       "expected": {
         "overallSeverity": "moderate",
+        "provisional": false,
         "lowestScore": 60,
         "answeredCount": 9,
         "domainScores": [
@@ -381,7 +390,98 @@
             "severity": "mild"
           }
         ],
-        "additionalFlags": []
+        "additionalFlags": [
+          {
+            "id": "FLAG-PHON-001",
+            "category": "Phonological Processing",
+            "message": "Phonological awareness score 62 — well below average (moderate).",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-PHON-002",
+            "category": "Phonological Processing",
+            "message": "Phonological memory score 68 — well below average (moderate).",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-PHON-003",
+            "category": "Phonological Processing",
+            "message": "Rapid naming score 60 — well below average (moderate).",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-READ-001",
+            "category": "Reading",
+            "message": "Reading fluency score 74 — below average (mild).",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-READ-002",
+            "category": "Reading",
+            "message": "Reading comprehension score 82 — below average (mild).",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-WRIT-001",
+            "category": "Writing & Spelling",
+            "message": "Spelling accuracy score 70 — below average (mild).",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-WRIT-002",
+            "category": "Writing & Spelling",
+            "message": "Written expression score 78 — below average (mild).",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-WMPS-001",
+            "category": "Working Memory & Processing Speed",
+            "message": "Working memory score 79 — below average (mild).",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-WMPS-002",
+            "category": "Working Memory & Processing Speed",
+            "message": "Processing speed score 76 — below average (mild).",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-DEV-003",
+            "category": "Developmental History",
+            "message": "History of speech delay — common precursor to literacy difficulties.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-DEV-005",
+            "category": "Developmental History",
+            "message": "Family history of dyslexia — significant heritability (40-60%).",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-READ-003",
+            "category": "Reading",
+            "message": "Difficulty decoding words — hallmark of dyslexia.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-EMOT-001",
+            "category": "Emotional & Behavioural",
+            "message": "Low self-esteem — common secondary effect; consider emotional support.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-EMOT-002",
+            "category": "Emotional & Behavioural",
+            "message": "School-related anxiety — assess and support.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-EMOT-003",
+            "category": "Emotional & Behavioural",
+            "message": "Avoidance behaviours — may indicate distress with literacy demands.",
+            "priority": "medium"
+          }
+        ]
       }
     },
     {
@@ -512,6 +612,7 @@
       },
       "expected": {
         "overallSeverity": "severe",
+        "provisional": false,
         "lowestScore": 48,
         "answeredCount": 9,
         "domainScores": [
@@ -579,7 +680,325 @@
             "severity": "moderate"
           }
         ],
-        "additionalFlags": []
+        "additionalFlags": [
+          {
+            "id": "FLAG-READ-001",
+            "category": "Reading",
+            "message": "Reading fluency score 48 — significantly below average (severe).",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-READ-002",
+            "category": "Reading",
+            "message": "Reading comprehension score 55 — well below average (moderate).",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-WRIT-001",
+            "category": "Writing & Spelling",
+            "message": "Spelling accuracy score 50 — significantly below average (severe).",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-WRIT-002",
+            "category": "Writing & Spelling",
+            "message": "Written expression score 54 — significantly below average (severe).",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-PHON-001",
+            "category": "Phonological Processing",
+            "message": "Phonological awareness score 52 — significantly below average (severe).",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-PHON-002",
+            "category": "Phonological Processing",
+            "message": "Phonological memory score 58 — well below average (moderate).",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-PHON-003",
+            "category": "Phonological Processing",
+            "message": "Rapid naming score 56 — well below average (moderate).",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-WMPS-001",
+            "category": "Working Memory & Processing Speed",
+            "message": "Working memory score 62 — well below average (moderate).",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-WMPS-002",
+            "category": "Working Memory & Processing Speed",
+            "message": "Processing speed score 60 — well below average (moderate).",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-EMOT-004",
+            "category": "Emotional & Behavioural",
+            "message": "Mental health concerns — referral to mental-health services recommended.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-DEV-003",
+            "category": "Developmental History",
+            "message": "History of speech delay — common precursor to literacy difficulties.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-DEV-004",
+            "category": "Developmental History",
+            "message": "History of language delay — assess for developmental language disorder.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-DEV-005",
+            "category": "Developmental History",
+            "message": "Family history of dyslexia — significant heritability (40-60%).",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-EDU-001",
+            "category": "Educational Background",
+            "message": "English as a second language — interpret literacy scores in context; consider first-language assessment.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-READ-003",
+            "category": "Reading",
+            "message": "Difficulty decoding words — hallmark of dyslexia.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-EMOT-001",
+            "category": "Emotional & Behavioural",
+            "message": "Low self-esteem — common secondary effect; consider emotional support.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-EMOT-002",
+            "category": "Emotional & Behavioural",
+            "message": "School-related anxiety — assess and support.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-EMOT-003",
+            "category": "Emotional & Behavioural",
+            "message": "Avoidance behaviours — may indicate distress with literacy demands.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-WRIT-003",
+            "category": "Writing & Spelling",
+            "message": "Reverses letters or numbers — classic dyslexia indicator.",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "average-scores-three-missing",
+      "description": "Six average scores, but no written expression, rapid naming or processing speed score: \"no dyslexia\" is withheld.",
+      "state": {
+        "demographics": {
+          "firstName": "Amelia",
+          "lastName": "Clarke",
+          "dateOfBirth": "2015-04-12",
+          "sex": "female",
+          "ageYears": 10,
+          "preferredLanguage": "english",
+          "firstLanguage": "english",
+          "handedness": "right",
+          "referralSource": "school-senco",
+          "referralReason": "Class teacher requested screening after a quiet term; no strong concerns."
+        },
+        "developmentalHistory": {
+          "pregnancyComplications": "no",
+          "pregnancyDetails": "",
+          "birthComplications": "no",
+          "birthDetails": "",
+          "earlyMilestones": "typical",
+          "speechDelay": "no",
+          "languageDelay": "no",
+          "hearingProblems": "no",
+          "visionProblems": "no",
+          "familyHistoryDyslexia": "no",
+          "familyHistoryDetails": "",
+          "otherDevelopmentalNotes": ""
+        },
+        "educationalBackground": {
+          "schoolType": "mainstream",
+          "currentYearGroup": "year-5",
+          "schoolChanges": "no",
+          "schoolChangeCount": 0,
+          "attendanceIssues": "no",
+          "attendanceDetails": "",
+          "eslLearner": "no",
+          "academicStrengths": "Mathematics and science.",
+          "academicWeaknesses": "",
+          "previousAssessments": "no",
+          "previousAssessmentDetails": ""
+        },
+        "readingAssessment": {
+          "readingFluencyScore": 98,
+          "readingComprehensionScore": 102,
+          "difficultyDecoding": "no",
+          "difficultyComprehension": "no",
+          "avoidsReading": "no",
+          "slowReadingSpeed": "no",
+          "losesPlaceWhenReading": "no",
+          "readingNotes": "Reads age-appropriate texts fluently."
+        },
+        "writingSpelling": {
+          "spellingAccuracyScore": 95,
+          "writtenExpressionScore": null,
+          "difficultySpelling": "no",
+          "difficultyHandwriting": "no",
+          "difficultyOrganisingIdeas": "no",
+          "omitsLettersOrWords": "no",
+          "reversesLettersOrNumbers": "no",
+          "writingNotes": ""
+        },
+        "phonologicalProcessing": {
+          "phonologicalAwarenessScore": 97,
+          "phonologicalMemoryScore": 92,
+          "rapidNamingScore": null,
+          "difficultyRhyming": "no",
+          "difficultySegmentingSounds": "no",
+          "difficultyBlendingSounds": "no",
+          "difficultyLearningLetterSounds": "no",
+          "phonologicalNotes": ""
+        },
+        "workingMemoryProcessingSpeed": {
+          "workingMemoryScore": 96,
+          "processingSpeedScore": null,
+          "difficultyFollowingInstructions": "no",
+          "difficultyRememberingSequences": "no",
+          "slowToCompleteTasks": "no",
+          "difficultyTakingNotes": "no",
+          "memoryNotes": ""
+        },
+        "emotionalBehavioural": {
+          "lowSelfEsteem": "no",
+          "anxietyAboutSchool": "no",
+          "avoidanceBehaviour": "no",
+          "frustrationWithLearning": "no",
+          "peerRelationshipDifficulties": "no",
+          "sleepDisturbance": "no",
+          "mentalHealthConcerns": "no",
+          "mentalHealthDetails": "",
+          "behaviouralNotes": ""
+        },
+        "previousSupport": {
+          "previousIntervention": "no",
+          "interventionTypes": "",
+          "currentEhcpOrIep": "no",
+          "ehcpDetails": "",
+          "accessArrangements": "no",
+          "accessArrangementsList": [],
+          "tutorialSupport": "no",
+          "assistiveTechnologyUsed": "no",
+          "assistiveTechnologyDetails": "",
+          "previousSupportNotes": ""
+        },
+        "recommendationsSupportPlan": {
+          "recommendedSupports": [],
+          "structuredLiteracyRecommended": "no",
+          "assistiveTechRecommended": "no",
+          "extraTimeRecommended": "no",
+          "specialistAssessmentRecommended": "no",
+          "parentTrainingRecommended": "no",
+          "keyGoals": "Continue current provision; no additional support indicated.",
+          "reviewTimeframe": "12-months",
+          "additionalRecommendations": ""
+        }
+      },
+      "expected": {
+        "overallSeverity": "",
+        "provisional": false,
+        "lowestScore": 92,
+        "answeredCount": 6,
+        "domainScores": [
+          {
+            "id": "DYS-001",
+            "category": "Reading",
+            "description": "Reading fluency standardised score",
+            "score": 98,
+            "severity": "none"
+          },
+          {
+            "id": "DYS-002",
+            "category": "Reading",
+            "description": "Reading comprehension standardised score",
+            "score": 102,
+            "severity": "none"
+          },
+          {
+            "id": "DYS-003",
+            "category": "Writing & Spelling",
+            "description": "Spelling accuracy standardised score",
+            "score": 95,
+            "severity": "none"
+          },
+          {
+            "id": "DYS-004",
+            "category": "Writing & Spelling",
+            "description": "Written expression standardised score",
+            "score": null,
+            "severity": ""
+          },
+          {
+            "id": "DYS-005",
+            "category": "Phonological Processing",
+            "description": "Phonological awareness standardised score",
+            "score": 97,
+            "severity": "none"
+          },
+          {
+            "id": "DYS-006",
+            "category": "Phonological Processing",
+            "description": "Phonological memory standardised score",
+            "score": 92,
+            "severity": "none"
+          },
+          {
+            "id": "DYS-007",
+            "category": "Phonological Processing",
+            "description": "Rapid naming standardised score",
+            "score": null,
+            "severity": ""
+          },
+          {
+            "id": "DYS-008",
+            "category": "Working Memory & Processing Speed",
+            "description": "Working memory standardised score",
+            "score": 96,
+            "severity": "none"
+          },
+          {
+            "id": "DYS-009",
+            "category": "Working Memory & Processing Speed",
+            "description": "Processing speed standardised score",
+            "score": null,
+            "severity": ""
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-SUPP-001",
+            "category": "Previous Support",
+            "message": "No previous intervention or assessment — this may be the first formal review.",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Assessment incomplete - no score for: Written expression, Rapid naming, Processing speed",
+            "priority": "low"
+          }
+        ]
       }
     }
   ]

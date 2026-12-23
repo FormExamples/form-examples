@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { unansweredVisionItems } from './va-rules';
 
 /**
  * Detects additional flags that should be highlighted for the ophthalmologist,
@@ -194,6 +195,16 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-AC-001',
       category: 'Anterior Segment',
       message: `Anterior chamber abnormality: ${data.anteriorSegment.anteriorChamberDetails || 'details not specified'}`,
+      priority: 'medium'
+    });
+  }
+
+  const unanswered = unansweredVisionItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Not yet answered: ${unanswered.join(', ')}. A normal grade is not given until these are answered.`,
       priority: 'medium'
     });
   }

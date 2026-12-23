@@ -44,7 +44,7 @@
       id: 'compositePriority',
       header: 'Priority',
       sortable: true,
-      format: fmt((v: CompositePriority) => priorityLabel(v))
+      format: (v) => priorityLabel(v as CompositePriority)
     },
 
     {

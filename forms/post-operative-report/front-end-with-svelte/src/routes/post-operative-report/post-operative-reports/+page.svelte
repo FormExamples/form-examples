@@ -12,7 +12,7 @@
     (value: unknown, row: DataGridRow): string =>
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
-  import { gradeShortLabel, dispositionLabel } from '#lib/engine/utils.js';
+  import { overallGradeText, dispositionLabel } from '#lib/engine/utils.js';
   import type { ClavienDindoGradeKey, DispositionLocation } from '#lib/engine/types.js';
 
   let gradeFilter = $state('');
@@ -21,7 +21,7 @@
   const rows = $derived(
     sampleAssessmentRows.filter(
       (r) =>
-        (gradeFilter === '' || r.overallGrade === gradeFilter) &&
+        (gradeFilter === '' || (r.overallGrade || 'incomplete') === gradeFilter) &&
         (dispositionFilter === '' || r.disposition === dispositionFilter)
     )
   );
@@ -53,7 +53,7 @@
       id: 'overallGrade',
       header: 'Clavien-Dindo',
       sortable: true,
-      format: fmt((v: ClavienDindoGradeKey) => `Grade ${gradeShortLabel(v) || '0'}`)
+      format: (v: unknown) => overallGradeText(v as ClavienDindoGradeKey, false)
     },
 
     {
@@ -113,6 +113,7 @@
         <option value="grade-iva">Grade IVa</option>
         <option value="grade-ivb">Grade IVb</option>
         <option value="grade-v">Grade V</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">

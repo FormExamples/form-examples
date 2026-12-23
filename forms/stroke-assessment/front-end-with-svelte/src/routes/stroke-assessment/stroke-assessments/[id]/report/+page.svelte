@@ -3,7 +3,13 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { nihssScoreColor, calculateAge, timeFromOnset } from '#lib/engine/utils.js';
+  import {
+    calculateAge,
+    nihssCategoryText,
+    nihssScoreColor,
+    nihssScoreText,
+    timesText
+  } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   const id = $derived(page.params.id ?? 'new');
@@ -68,8 +74,12 @@
   <main class="mx-16 px-4 py-6">
     <!-- NIHSS score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {nihssScoreColor(result.nihssScore)}">
-      <div class="text-3xl font-bold">NIHSS {result.nihssScore}/42</div>
-      <div class="mt-1 text-lg">{result.nihssCategory}</div>
+      <div class="text-3xl font-bold">NIHSS {nihssScoreText(result)}</div>
+      <div class="mt-1 text-lg">{nihssCategoryText(result)}</div>
+      {#if !result.complete}
+        <div class="mt-1 text-sm">Not scored: {result.missingItems.join(', ')}</div>
+      {/if}
+      <div class="mt-1 text-sm">{timesText(data.symptomOnset)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
@@ -148,7 +158,10 @@
         <div>
           <span class="font-medium text-base-content/70">Onset time:</span>
           {data.symptomOnset.onsetTime || 'N/A'}
-          {#if data.symptomOnset.onsetTime}({timeFromOnset(data.symptomOnset.onsetTime)}){/if}
+        </div>
+        <div>
+          <span class="font-medium text-base-content/70">Last known well:</span>
+          {data.symptomOnset.lastKnownWell || 'N/A'}
         </div>
         <div>
           <span class="font-medium text-base-content/70">Symptom progression:</span>
@@ -186,7 +199,7 @@
           {data.riskFactors.smoking || 'N/A'}
         </div>
         <div>
-          <span class="font-medium text-base-content/70">Hyperlipidemia:</span>
+          <span class="font-medium text-base-content/70">Hyperlipidaemia:</span>
           {data.riskFactors.hyperlipidemia || 'N/A'}
         </div>
         <div>

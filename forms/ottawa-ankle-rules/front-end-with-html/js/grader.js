@@ -1,44 +1,13 @@
-import { ottawaRules, unableToBearWeight } from './rules.js';
-
-// Ottawa Ankle / Foot Rules decision engine. Pure functions: take an
-// `AssessmentData` object and apply the boolean decision rule (NO summation and
-// NO risk band — this is a classification instrument). It derives "unable to
-// bear weight", then combines each region's zone-of-pain precondition (AND) with
-// its positive findings (OR) to produce two independent imaging decisions, along
-// with the fired criteria that drove them.
-//
-// Decision algorithm (spec §4):
-//   unableToBearWeight = ableToBearWeightImmediately == 'no'
-//                        && ableToBearWeightNow == 'no'
-//   ankleXrayIndicated = malleolarZonePain == 'yes'
-//     && ( lateralMalleolusTenderness == 'yes'
-//          || medialMalleolusTenderness == 'yes'
-//          || unableToBearWeight )
-//   footXrayIndicated  = midfootZonePain == 'yes'
-//     && ( fifthMetatarsalBaseTenderness == 'yes'
-//          || navicularTenderness == 'yes'
-//          || unableToBearWeight )
-//
-// The two decisions are independent (ankle only, foot only, both, or neither is
-// valid). `unableToBearWeight` feeds both. An unanswered ('') finding is treated
-// as negative for the decision itself; `flags.js` raises a data-completeness
-// flag separately so the decision is not silently understated.
-
-/**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').FiredCriterion} FiredCriterion
- */
+import { allOf, anyOf, known, ottawaRules, unableToBearWeight } from './rules.js';
+import { detectFlaggedIssues } from './flags.js';
 
 /**
  * Evaluate the six Ottawa criteria and collect the ones whose finding is
  * positive. Criteria A3 and F3 share the derived unable-to-bear-weight input,
  * so both fire together when weight-bearing is absent; the shared derivation is
  * flattened to a single 'both'-region row so the report reads cleanly.
- * @param {AssessmentData} data
- * @returns {FiredCriterion[]}
  */
-function evaluateCriteria(data) {
-  /** @type {FiredCriterion[]} */
+export function evaluateCriteria(data) {
   const fired = [];
   let weightRowAdded = false;
 
@@ -64,6 +33,7 @@ function evaluateCriteria(data) {
         description: rule.description
       });
     } catch (e) {
+      // Rule evaluation failed - log for debugging but continue grading.
       console.warn(`Ottawa rule ${rule.id} evaluation failed:`, e);
     }
   }
@@ -71,34 +41,83 @@ function evaluateCriteria(data) {
 }
 
 /**
- * Compute the full Ottawa Ankle / Foot decision for the supplied assessment.
- * @param {AssessmentData} data
- * @returns {{ unableToBearWeight: boolean, ankleXrayIndicated: boolean,
- *             footXrayIndicated: boolean, firedCriteria: FiredCriterion[] }}
+ * Pure function: compute the two independent Ottawa imaging decisions.
+ *
+ * Algorithm (spec §4), over three truth values (true, false, null = unknown):
+ *   unableToBearWeight = not able immediately AND not able now
+ *   ankleXrayIndicated = malleolarZonePain AND
+ *     ( lateralMalleolusTenderness OR medialMalleolusTenderness OR unableToBearWeight )
+ *   footXrayIndicated  = midfootZonePain AND
+ *     ( fifthMetatarsalBaseTenderness OR navicularTenderness OR unableToBearWeight )
+ *
+ * The two decisions are independent (ankle only, foot only, both, or neither is
+ * valid); `unableToBearWeight` feeds both. The rule is used to rule a fracture
+ * out, so an unanswered finding is never read as negative: a decision it could
+ * change is null, and `missingItems` names the findings that are needed.
  */
-function calculateOttawaDecision(data) {
+export function calculateOttawaDecision(data) {
+  const { painZones, ankleTenderness, footTenderness, weightBearing } = data;
   const cannotBearWeight = unableToBearWeight(data);
 
-  const ankleXrayIndicated =
-    data.painZones.malleolarZonePain === 'yes' &&
-    (data.ankleTenderness.lateralMalleolusTenderness === 'yes' ||
-      data.ankleTenderness.medialMalleolusTenderness === 'yes' ||
-      cannotBearWeight);
+  const ankleFinding = anyOf([
+    known(ankleTenderness.lateralMalleolusTenderness),
+    known(ankleTenderness.medialMalleolusTenderness),
+    cannotBearWeight
+  ]);
+  const ankleXrayIndicated = allOf([known(painZones.malleolarZonePain), ankleFinding]);
 
-  const footXrayIndicated =
-    data.painZones.midfootZonePain === 'yes' &&
-    (data.footTenderness.fifthMetatarsalBaseTenderness === 'yes' ||
-      data.footTenderness.navicularTenderness === 'yes' ||
-      cannotBearWeight);
+  const footFinding = anyOf([
+    known(footTenderness.fifthMetatarsalBaseTenderness),
+    known(footTenderness.navicularTenderness),
+    cannotBearWeight
+  ]);
+  const footXrayIndicated = allOf([known(painZones.midfootZonePain), footFinding]);
 
-  const firedCriteria = evaluateCriteria(data);
+  // Name only the answers that could still change a withheld decision.
+  const ankleFindingNeeded = ankleXrayIndicated === null && ankleFinding === null;
+  const footFindingNeeded = footXrayIndicated === null && footFinding === null;
+  const missingItems = [];
+  const need = (answer, label) => {
+    if (answer === '') missingItems.push(label);
+  };
+  if (ankleXrayIndicated === null) need(painZones.malleolarZonePain, 'malleolar-zone pain');
+  if (footXrayIndicated === null) need(painZones.midfootZonePain, 'midfoot-zone pain');
+  if (ankleFindingNeeded) {
+    need(ankleTenderness.lateralMalleolusTenderness, 'lateral malleolus tenderness');
+    need(ankleTenderness.medialMalleolusTenderness, 'medial malleolus tenderness');
+  }
+  if (footFindingNeeded) {
+    need(footTenderness.fifthMetatarsalBaseTenderness, 'fifth-metatarsal-base tenderness');
+    need(footTenderness.navicularTenderness, 'navicular tenderness');
+  }
+  if (ankleFindingNeeded || footFindingNeeded) {
+    if (cannotBearWeight === null) {
+      need(
+        weightBearing.ableToBearWeightImmediately,
+        'able to bear weight immediately after the injury'
+      );
+      need(weightBearing.ableToBearWeightNow, 'able to bear weight at assessment');
+    }
+  }
 
   return {
     unableToBearWeight: cannotBearWeight,
     ankleXrayIndicated,
     footXrayIndicated,
-    firedCriteria
+    missingItems
   };
 }
 
-export { evaluateCriteria, calculateOttawaDecision };
+/** Compute the full Ottawa grade: the two decisions, fired criteria, and flags. */
+export function gradeOttawaAnkleRules(data) {
+  const decision = calculateOttawaDecision(data);
+  const firedCriteria = evaluateCriteria(data);
+  const flaggedIssues = detectFlaggedIssues(data, decision);
+
+  return {
+    ...decision,
+    firedCriteria,
+    flaggedIssues,
+    timestamp: new Date().toISOString()
+  };
+}

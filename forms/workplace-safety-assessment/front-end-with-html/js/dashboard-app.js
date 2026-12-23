@@ -287,7 +287,7 @@ function renderTableBody() {
       <td class="data-table-td">${esc(row.siteName)}</td>
       <td class="data-table-td">${esc(row.location)}</td>
       <td class="data-table-td"><span class="site-type-badge">${esc(row.siteType)}</span></td>
-      <td class="data-table-td"><span class="outcome-badge ${outcomeClass(row.outcome)}">${esc(row.outcome)}</span></td>
+      <td class="data-table-td"><span class="outcome-badge ${outcomeClass(row.outcome)}">${esc(row.outcome || 'Incomplete')}</span></td>
       <td class="data-table-td"><span class="${dateClass}">${dateLabel}</span></td>
       <td class="data-table-td">
         <span class="open-actions ${openActionsClass(row.openActions)}">

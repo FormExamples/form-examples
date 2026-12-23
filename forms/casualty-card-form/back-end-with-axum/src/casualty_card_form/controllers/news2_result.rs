@@ -11,7 +11,7 @@ use crate::support::validation::{TEXT_MAX, unprocessable};
 #[serde(rename_all = "camelCase")]
 pub struct Params {
     pub casualty_card_id: Uuid,
-    pub total_score: i32,
+    pub total_score: Option<i32>,
     #[validate(length(max = TEXT_MAX))]
     pub clinical_response: String,
     pub has_any_single_score_3: bool,

@@ -17,7 +17,7 @@
   </p>
 
   <div class="running-total">
-    Running total: <strong>{running.totalScore}</strong> / 110
+    Running total: <strong>{running.partialScore}</strong> / 110
     <span class="text-base-content/60">({running.answeredCount}/22 answered)</span>
   </div>
 

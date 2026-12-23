@@ -92,32 +92,32 @@ sign-off timestamp.
 
 | Phase status | Driver |
 | --- | --- |
-| Not started | No items answered |
+| Not started | Sign In is not signed off |
 | Sign In complete | All Sign In items answered + coordinator sign-off |
-| Time Out complete | All Time Out items answered + coordinator sign-off |
-| Sign Out complete | All Sign Out items answered + coordinator sign-off |
+| Time Out complete | Sign In complete, all Time Out items answered + coordinator sign-off |
 | Completed | All three phases completed |
 | Abandoned | Case cancelled before sign-out, with reason |
 
 ## Safety flags
 
-Computed independently of phase completion. Priority: high / medium / low.
+The rules are the same in every implementation. [`spec/`](spec/index.md) §3 gives when a
+phase counts as started and how the status is worked out.
 
-| Flag | Trigger |
-| --- | --- |
-| Identity not confirmed | Sign In item 1 unanswered or "no" |
-| Site not marked | Sign In item 2 = "no" (and procedure is not bilateral / midline / NA) |
-| Anaesthesia check incomplete | Sign In item 3 = "no" |
-| Pulse oximeter not functioning | Sign In item 4 = "no" |
-| Known allergy flagged | Sign In item 5 = "yes" |
-| Difficult airway risk | Sign In item 6 = "yes" |
-| High blood-loss risk | Sign In item 7 = "yes" |
-| Antibiotic prophylaxis missed | Time Out item 3 = "no" and not-applicable not selected |
-| Sterility not confirmed | Time Out item 8 = "no" |
-| Imaging missing | Time Out item 10 = "no" and not-applicable not selected |
-| Count discrepancy | Sign Out item 2 = "no" |
-| Specimen labelling missed | Sign Out item 3 = "no" |
-| Equipment problem | Sign Out item 4 has content |
+| Flag | ID | Priority | Trigger |
+| --- | --- | --- | --- |
+| Identity not confirmed | `F-IDENTITY-NOT-CONFIRMED` | high | Sign In started and item 1 is not "yes" |
+| Site not marked | `F-SITE-NOT-MARKED` | high | Sign In started, item 2 is unanswered, and the procedure is on the left or right |
+| Anaesthesia check incomplete | `F-ANAESTHESIA-CHECK-INCOMPLETE` | high | Sign In started and item 3 is not "yes" |
+| Pulse oximeter not functioning | `F-PULSE-OXIMETER-NOT-FUNCTIONING` | high | Sign In started and item 4 is not "yes" |
+| Known allergy flagged | `F-KNOWN-ALLERGY` | high | Sign In item 5 is "yes" |
+| Difficult airway risk | `F-DIFFICULT-AIRWAY` | high | Sign In item 6 is "yes" |
+| High blood-loss risk | `F-HIGH-BLOOD-LOSS-RISK` | high | Sign In item 7 is "yes" |
+| Antibiotic prophylaxis missed | `F-ANTIBIOTIC-PROPHYLAXIS-MISSED` | high | Time Out started and item 3 is neither "yes" nor not-applicable |
+| Sterility not confirmed | `F-STERILITY-NOT-CONFIRMED` | high | Time Out started and item 8 is not "yes" |
+| Imaging missing | `F-IMAGING-MISSING` | medium | Time Out started and item 10 is neither "yes" nor not-applicable |
+| Count discrepancy | `F-COUNT-DISCREPANCY` | high | Sign Out item 2 is "no" |
+| Specimen labelling missed | `F-SPECIMEN-LABELLING-MISSED` | high | Sign Out item 3 is "no" |
+| Equipment problem | `F-EQUIPMENT-PROBLEM` | medium | Sign Out item 4 has content |
 
 ## Output
 

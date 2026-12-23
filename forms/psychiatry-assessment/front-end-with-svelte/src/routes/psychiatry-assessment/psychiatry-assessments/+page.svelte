@@ -32,7 +32,12 @@
     { id: 'id', header: 'Assessment' },
     { id: 'patientName', header: 'Patient', sortable: true },
     { id: 'assessedDate', header: 'Assessed', sortable: true },
-    { id: 'gafScore', header: 'GAF', sortable: true, format: fmt((v: number) => `GAF ${v}`) },
+    {
+      id: 'gafScore',
+      header: 'GAF',
+      sortable: true,
+      format: (v: unknown) => (v === null ? 'Incomplete' : `GAF ${v}`)
+    },
     { id: 'gafBracket', header: 'Bracket', sortable: true },
     {
       id: 'violenceRisk',
@@ -50,7 +55,7 @@
     {
       id: 'suicideFlag',
       header: 'Suicidal',
-      format: fmt((v: boolean) => (v ? 'Yes' : 'No'))
+      format: fmt((v: string) => (v === 'yes' ? 'Yes' : 'No'))
     },
     { id: 'flagCount', header: 'Flags', sortable: true }
   ];
@@ -71,8 +76,8 @@
     <div>
       <h1 class="text-2xl font-bold text-base-content">Psychiatry clinician dashboard</h1>
       <p class="mt-1 text-sm text-base-content/70">
-        GAF score, violence risk, and legal status for assessed patients, computed by the shared
-        engine. Select a row to open the assessment.
+        The clinician's GAF rating, violence risk, and legal status for assessed patients. Select a
+        row to open the assessment.
       </p>
     </div>
     <a

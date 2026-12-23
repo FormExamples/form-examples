@@ -18,7 +18,7 @@ let assessments = [];
 const filters = {
   search: '',
   setting: '',         // '' | 'general-practice' | 'ward' | ...
-  classification: '',  // '' | 'hypocalcaemia' | 'normal' | 'hypercalcaemia' | 'unknown'
+  classification: '',  // '' | 'hypocalcaemia' | 'normal' | 'hypercalcaemia' | 'incomplete'
   severe: ''           // '' | 'yes' | 'no'
 };
 
@@ -40,12 +40,11 @@ const columns = [
 ];
 
 // Rank used when sorting the classification column so the bands order from
-// low calcium to high, with unknown last, regardless of locale.
+// low calcium to high, with incomplete last, regardless of locale.
 const classificationRank = {
   'hypocalcaemia': 0,
   'normal': 1,
-  'hypercalcaemia': 2,
-  'unknown': 3
+  'hypercalcaemia': 2
 };
 
 const settingLabels = {
@@ -60,8 +59,7 @@ const settingLabels = {
 const classificationLabels = {
   'hypocalcaemia': 'Hypocalcaemia',
   'normal': 'Normal',
-  'hypercalcaemia': 'Hypercalcaemia',
-  'unknown': 'Unknown'
+  'hypercalcaemia': 'Hypercalcaemia'
 };
 
 // ----------------------------------------------------------------------
@@ -88,7 +86,7 @@ function classificationClass(classification) {
 }
 
 function classificationLabel(classification) {
-  return classificationLabels[classification] || 'N/A';
+  return classificationLabels[classification] || 'Incomplete';
 }
 
 function settingLabel(setting) {
@@ -125,7 +123,7 @@ function matchesFilters(row) {
     if (!matches) return false;
   }
   if (filters.setting && row.careSetting !== filters.setting) return false;
-  if (filters.classification && row.classification !== filters.classification) return false;
+  if (filters.classification && (row.classification || 'incomplete') !== filters.classification) return false;
   if (filters.severe === 'yes' && !row.severeFlag) return false;
   if (filters.severe === 'no' && row.severeFlag) return false;
   return true;

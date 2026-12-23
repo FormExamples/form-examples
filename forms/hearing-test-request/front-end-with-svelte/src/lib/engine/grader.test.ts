@@ -27,6 +27,7 @@ function createRoutineRequest(): HearingRequest {
   d.symptoms.hearingLoss = true;
   d.triage.urgency = 'routine';
   d.triage.setting = 'community';
+  d.symptoms.screenComplete = true;
   return d;
 }
 
@@ -40,6 +41,7 @@ function createEmergencyRequest(): HearingRequest {
   d.symptoms.suddenOnset = true;
   d.symptoms.onsetWithinDays = 'within-30-days';
   d.triage.urgency = 'urgent';
+  d.symptoms.screenComplete = true;
   return d;
 }
 
@@ -161,5 +163,30 @@ describe('Hearing test request flag detection', () => {
   it('returns no flags for a complete routine appropriate request', () => {
     const flags = detectFlags(createRoutineRequest());
     expect(flags).toHaveLength(0);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('asks when a sudden loss began, and never calls it low', () => {
+    const r = createDefault();
+    r.symptoms.suddenOnset = true;
+    const g = calculateGrade(r);
+    expect(g.priorityBand).not.toBe('low');
+    expect(g.priorityBand).not.toBe('');
+    expect(g.flags.find((f) => f.flagId === 'F-UNANSWERED-001')?.description).toContain(
+      'time since sudden onset'
+    );
+  });
+
+  it('withholds the clinical-priority band from a blank request', () => {
+    const g = calculateGrade(createDefault());
+    expect(g.priorityBand).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(g.recommendation).not.toBe('accept');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-PRIORITY-INCOMPLETE')).toBe(true);
+    expect(g.firedRules.some((r) => r.ruleId === 'R-PRIORITY-ROUTINE')).toBe(false);
+    expect(g.appropriatenessScore).toBeNull();
+    expect(g.appropriatenessBand).toBe('');
+    expect(g.flags.some((f) => f.flagId === 'F-UNANSWERED-001')).toBe(true);
   });
 });

@@ -49,7 +49,9 @@ export type IndicativeOutcome =
   | 'band-reduction'
   | 'care-leaver-relief'
   | 'means-tested-reduction'
-  | 'none';
+  | 'none'
+  // No claim type chosen yet; 'none' means the claim is likely ineligible.
+  | '';
 export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — the claim. */

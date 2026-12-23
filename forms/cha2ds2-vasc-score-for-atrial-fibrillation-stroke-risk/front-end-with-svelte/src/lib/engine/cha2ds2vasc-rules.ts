@@ -1,4 +1,4 @@
-import type { Cha2ds2VascRule } from './types';
+import type { AssessmentData, Cha2ds2VascRule } from './types';
 
 /**
  * Declarative CHA2DS2-VASc grading rules.
@@ -96,3 +96,18 @@ export const cha2ds2VascRules: Cha2ds2VascRule[] = [
     evaluate: (d) => d.identification.sex === 'female'
   }
 ];
+
+/** The criteria that are still unanswered, by name. */
+export function missingInputs(data: AssessmentData): string[] {
+  const missing: string[] = [];
+  if (data.cardiac.congestiveHeartFailure === '') missing.push('congestive heart failure');
+  if (data.cardiac.hypertension === '') missing.push('hypertension');
+  if (data.cardiac.vascularDisease === '') missing.push('vascular disease');
+  if (data.metabolic.diabetes === '') missing.push('diabetes');
+  if (data.metabolic.priorStrokeTiaThromboembolism === '') {
+    missing.push('prior stroke / TIA / thromboembolism');
+  }
+  if (data.identification.ageYears === null) missing.push('age (years)');
+  if (data.identification.sex === '') missing.push('sex');
+  return missing;
+}

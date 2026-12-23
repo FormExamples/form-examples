@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:coagulation-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:coagulation-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -937,10 +925,57 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:2ebc5931-8ada-5a05-ba15-d4fc318f9286",
+      "fullUrl": "urn:uuid:14ae2b37-9697-5d4b-abd5-28b4c39d19d0",
       "resource": {
         "resourceType": "DetectedIssue",
-        "id": "2ebc5931-8ada-5a05-ba15-d4fc318f9286",
+        "id": "14ae2b37-9697-5d4b-abd5-28b4c39d19d0",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:coagulation-test-result",
+                "code": "grading-additional-flag",
+                "display": "other"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:coagulation-test-result:flags",
+              "code": "F-INCOMPLETE-REPORT-001",
+              "display": "other"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:5a9cb64f-8fc8-5deb-8882-fcb3ae47b57f"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Report incomplete. Not recorded: impression.",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6c144a88-cad3-5f64-a944-fefd7c3adfad",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "6c144a88-cad3-5f64-a944-fefd7c3adfad",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/StructureDefinition/DetectedIssue"

@@ -84,6 +84,30 @@ moderate–severe gadolinium reaction is flagged independently.
 | Musculoskeletal joint | joint derangement |
 | Whole body | cancer staging, surveillance |
 
+### Unanswered questions
+
+A safety question that nobody answered is not a pass. The MRI safety band depends on:
+
+- the MRI safety screen status
+
+While any of these is open:
+
+- The lowest band (`cleared`) is withheld: the band is `''`, shown as "Incomplete", and `R-SAFETY-INCOMPLETE`
+  names the open questions.
+- An answer that raises the band raises it at once. Below `contraindicated` it is shown as
+  "At least" and `provisional` is true, because another answer could still raise it.
+- The request is not accepted: "accept" becomes `query-referrer`.
+- The `F-MISSING-SAFETY-SCREEN-001` flag asks for the answer.
+
+Appropriateness is not scored until the request says what is wanted and why: the score is
+`null` and its band `''`. The triage tier `routine` on a blank request is the default queue,
+not a finding.
+
+The status is also a finding. "Conditional" gives at least `conditional`, "needs review"
+gives at least `needs-mri-physics-review`, and "unsafe" gives `contraindicated`, whatever
+else is ticked. The gadolinium renal result is also empty until the request says whether
+contrast is needed. A request with that open, or with contrast but no eGFR, is not accepted.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

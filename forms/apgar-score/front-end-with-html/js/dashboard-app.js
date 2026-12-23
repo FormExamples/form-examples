@@ -85,7 +85,7 @@ function bandLabel(band) {
     case 'reassuring': return 'Reassuring';
     case 'moderately-low': return 'Moderately low';
     case 'low': return 'Low';
-    default: return 'N/A';
+    default: return 'Incomplete';
   }
 }
 
@@ -94,7 +94,7 @@ function settingLabel(setting) {
 }
 
 function scoreLabel(score) {
-  return (score === null || score === undefined) ? 'N/A' : String(score);
+  return (score === null || score === undefined) ? 'Incomplete' : String(score);
 }
 
 function hasActiveFilters() {

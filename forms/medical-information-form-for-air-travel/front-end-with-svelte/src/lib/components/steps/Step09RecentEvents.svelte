@@ -8,15 +8,11 @@
 <section>
   <h2 class="text-xl font-semibold mb-4">Step 9 — Recent events and surgery</h2>
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    <TextField
-      label="Last surgery date"
-      type="date"
-      bind:value={store.data.recentEvents.lastSurgeryDate}
-    />
-    <TextField label="Surgical site" bind:value={store.data.recentEvents.lastSurgerySite} />
+    <TextField label="Last surgery date" type="date" bind:value={store.data.lastSurgeryDate} />
+    <TextField label="Surgical site" bind:value={store.data.lastSurgerySite} />
     <SelectField
       label="Cabin gas / pressure risk"
-      bind:value={store.data.recentEvents.cabinGasRisk}
+      bind:value={store.data.cabinGasRisk}
       options={[
         { value: 'none', label: 'None' },
         { value: 'intra-ocular-gas', label: 'Intra-ocular gas' },
@@ -29,21 +25,17 @@
     />
     <YesNoField
       label="Recent fracture with cast in situ?"
-      bind:value={store.data.recentEvents.recentFractureCast}
+      bind:value={store.data.recentFractureCast}
     />
-    <TextField
-      label="Most recent DVT date"
-      type="date"
-      bind:value={store.data.recentEvents.recentDvtDate}
-    />
+    <TextField label="Most recent DVT date" type="date" bind:value={store.data.recentDvtDate} />
     <YesNoField
       label="Scuba diving within 24 h of departure?"
-      bind:value={store.data.recentEvents.scubaDivingWithin24h}
+      bind:value={store.data.scubaDivingWithin24h}
     />
     <TextField
       label="Most recent stroke date"
       type="date"
-      bind:value={store.data.recentEvents.recentStrokeDate}
+      bind:value={store.data.recentStrokeDate}
     />
   </div>
 </section>

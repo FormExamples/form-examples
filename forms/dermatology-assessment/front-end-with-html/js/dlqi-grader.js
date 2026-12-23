@@ -92,6 +92,14 @@ const dlqiResponseOptions = [
   { value: 3, label: 'Very much' }
 ];
 
+/** Question 7: "prevented from working or studying" scores 3 by itself. */
+const dlqiWorkOptions = [
+  { value: 0, label: 'No - not at all / Not relevant' },
+  { value: 1, label: 'No - but a little of a problem' },
+  { value: 2, label: 'No - but a lot of a problem' },
+  { value: 3, label: 'Yes - prevented work or study' }
+];
+
 /**
  * DLQI score category label.
  * @param {number} score
@@ -106,26 +114,29 @@ function dlqiCategory(score) {
 }
 
 /**
- * CSS class hint for the DLQI score badge.
- * @param {number} score
+ * CSS class hint for the DLQI score badge. No colour without a category.
+ * @param {string} label
  * @returns {string}
  */
-function dlqiCategoryClass(score) {
-  if (score <= 1) return 'dlqi-no-effect';
-  if (score <= 5) return 'dlqi-small-effect';
-  if (score <= 10) return 'dlqi-moderate-effect';
-  if (score <= 20) return 'dlqi-very-large-effect';
-  return 'dlqi-extreme-effect';
+function dlqiCategoryClass(label) {
+  switch (label) {
+    case 'No effect on life': return 'dlqi-no-effect';
+    case 'Small effect': return 'dlqi-small-effect';
+    case 'Moderate effect': return 'dlqi-moderate-effect';
+    case 'Very large effect': return 'dlqi-very-large-effect';
+    case 'Extremely large effect': return 'dlqi-extreme-effect';
+    default: return '';
+  }
 }
 
 /**
  * Calculate the DLQI score from patient questionnaire data.
  * Returns the total score (0-30), its category label, the count of
- * answered questions (0-10), and the list of fired rules for each
- * answered question.
+ * answered questions (0-10), and a fired rule for each question that scored
+ * above 0.
  *
  * @param {AssessmentData} data
- * @returns {{ dlqiScore: number, dlqiCategoryLabel: string, answeredCount: number, firedRules: FiredRule[] }}
+ * @returns {{ dlqiScore: number|null, dlqiCategoryLabel: string, answeredCount: number, firedRules: FiredRule[] }}
  */
 function calculateDLQI(data) {
   /** @type {FiredRule[]} */
@@ -137,7 +148,7 @@ function calculateDLQI(data) {
     q.q6, q.q7, q.q8, q.q9, q.q10
   ];
 
-  let dlqiScore = 0;
+  let answeredTotal = 0;
   let answeredCount = 0;
 
   for (let i = 0; i < scores.length; i++) {
@@ -146,7 +157,8 @@ function calculateDLQI(data) {
     const numeric = Number(score);
     if (Number.isNaN(numeric)) continue;
     answeredCount++;
-    dlqiScore += numeric;
+    answeredTotal += numeric;
+    if (numeric === 0) continue;
     const question = dlqiQuestions[i];
     firedRules.push({
       id: question.id,
@@ -156,9 +168,15 @@ function calculateDLQI(data) {
     });
   }
 
-  const dlqiCategoryLabel = dlqiCategory(dlqiScore);
-
-  return { dlqiScore, dlqiCategoryLabel, answeredCount, firedRules };
+  // The Cardiff instructions score one unanswered question as 0 and do not
+  // score a questionnaire with two or more unanswered.
+  const scorable = answeredCount >= scores.length - 1;
+  return {
+    dlqiScore: scorable ? answeredTotal : null,
+    dlqiCategoryLabel: scorable ? dlqiCategory(answeredTotal) : '',
+    answeredCount,
+    firedRules
+  };
 }
 
-export { dlqiQuestions, dlqiResponseOptions, dlqiCategory, dlqiCategoryClass, calculateDLQI };
+export { dlqiQuestions, dlqiResponseOptions, dlqiWorkOptions, dlqiCategory, dlqiCategoryClass, calculateDLQI };

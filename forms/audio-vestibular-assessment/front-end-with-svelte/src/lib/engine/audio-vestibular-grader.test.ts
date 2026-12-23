@@ -92,11 +92,12 @@ function createBlankAssessment(): AssessmentData {
 }
 
 describe('Pure-tone audiometry grading', () => {
-  it('returns unknown grade and null PTA for a blank assessment', () => {
+  it('withholds the grade and PTA for a blank assessment', () => {
     const r = calculatePureToneAudiometry(createBlankAssessment());
     expect(r.betterEarPta).toBeNull();
     expect(r.asymmetry).toBeNull();
-    expect(r.hearingLossGrade).toBe('unknown');
+    expect(r.hearingLossGrade).toBe('');
+    expect(r.hearingLossProvisional).toBe(false);
   });
 
   it('computes the 4-frequency PTA and classifies normal hearing', () => {
@@ -135,12 +136,62 @@ describe('Pure-tone audiometry grading', () => {
   });
 });
 
+describe('Incomplete audiogram', () => {
+  it('withholds a grade that a missing threshold could change to normal', () => {
+    const d = createBlankAssessment();
+    d.pureToneAudiometry.rightEar.airConduction = {
+      hz500: 10,
+      hz1000: 10,
+      hz2000: 10,
+      hz4000: null
+    };
+    d.pureToneAudiometry.leftEar.airConduction = { hz500: 40, hz1000: 40, hz2000: 40, hz4000: 40 };
+    const r = calculatePureToneAudiometry(d);
+    expect(r.rightPta).toBeNull();
+    expect(r.rightHearingLossGrade).toBe('');
+    expect(r.leftHearingLossGrade).toBe('moderate');
+    expect(r.betterEarPta).toBeNull();
+    expect(r.hearingLossGrade).toBe('');
+    // Measured from the three frequencies tested in both ears.
+    expect(r.asymmetry).toBe(30);
+  });
+
+  it('reports a loss already reached as provisional', () => {
+    const d = createBlankAssessment();
+    // Lowest possible average (100 + 100 + 100 - 10) / 4 = 72.5: at least severe.
+    d.pureToneAudiometry.rightEar.airConduction = {
+      hz500: 100,
+      hz1000: 100,
+      hz2000: 100,
+      hz4000: null
+    };
+    const r = calculatePureToneAudiometry(d);
+    expect(r.rightHearingLossGrade).toBe('severe');
+    expect(r.rightHearingLossProvisional).toBe(true);
+    expect(r.hearingLossGrade).toBe('');
+  });
+});
+
 describe('Dizziness Handicap Inventory scoring', () => {
-  it('scores 0 for a blank inventory', () => {
+  it('withholds the total and level for a blank inventory', () => {
     const r = calculateDhi(createBlankAssessment());
-    expect(r.total).toBe(0);
+    expect(r.total).toBeNull();
+    expect(r.functional).toBeNull();
+    expect(r.minimumTotal).toBe(0);
     expect(r.answeredCount).toBe(0);
-    expect(r.handicapLevel).toBe('no-handicap');
+    expect(r.handicapLevel).toBe('');
+  });
+
+  it('reports a level already reached by the answered items as provisional', () => {
+    const d = createBlankAssessment();
+    for (let n = 1; n <= 10; n++) d.dizzinessHandicapInventory['q' + n] = 'yes';
+    const r = calculateDhi(d);
+    expect(r.total).toBeNull();
+    expect(r.minimumTotal).toBe(40);
+    expect(r.handicapLevel).toBe('moderate');
+    expect(r.provisional).toBe(true);
+    const flag = grade(d).additionalFlags.find((f) => f.id === 'FLAG-DHI-002');
+    expect(flag?.message).toContain('at least 40/100');
   });
 
   it('scores yes=4, sometimes=2, no=0 and classifies severe', () => {
@@ -166,10 +217,13 @@ describe('Dizziness Handicap Inventory scoring', () => {
 });
 
 describe('Flagged issues detection', () => {
-  it('raises no flags for a blank assessment', () => {
+  it('raises only the completeness flag for a blank assessment', () => {
     const data = createBlankAssessment();
     const result = grade(data);
-    expect(result.additionalFlags).toHaveLength(0);
+    expect(result.additionalFlags.map((f) => f.id)).toEqual(['FLAG-INCOMPLETE-001']);
+    expect(result.additionalFlags[0].message).toBe(
+      'Assessment incomplete - not answered: 4 of 4 air-conduction thresholds, right ear; 4 of 4 air-conduction thresholds, left ear; 25 of 25 DHI items.'
+    );
   });
 
   it('flags sudden hearing loss as urgent', () => {
@@ -179,7 +233,7 @@ describe('Flagged issues detection', () => {
     const result = grade(data);
     const flag = result.additionalFlags.find((f) => f.id === 'FLAG-RED-001');
     expect(flag).toBeTruthy();
-    expect(flag?.priority).toBe('urgent');
+    expect(flag?.priority).toBe('critical');
   });
 
   it('flags asymmetric hearing loss for retrocochlear screen', () => {
@@ -221,7 +275,7 @@ describe('Flagged issues detection', () => {
     data.presentingSymptoms.tinnitus = 'yes'; // low
     data.vestibularScreening.rombergTest = 'abnormal'; // medium
     const flags = grade(data).additionalFlags;
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 };
+    const order = { critical: 0, high: 1, medium: 2, low: 3 };
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);

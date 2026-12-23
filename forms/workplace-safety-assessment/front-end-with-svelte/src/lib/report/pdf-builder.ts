@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { outcomeLabel, actionTimeframe, gradeLabel } from '#lib/engine/utils.js';
+import { outcomeDisplay, actionTimeframe, gradeLabel } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -30,7 +30,7 @@ export function buildPdfDocument(
     content: [
       // Title & outcome
       {
-        text: `Outcome: ${outcomeLabel(result.outcome)}`,
+        text: `Outcome: ${outcomeDisplay(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
@@ -86,7 +86,7 @@ export function buildPdfDocument(
               ul: result.additionalFlags.map((f) => ({
                 text: `[${f.priority.toUpperCase()}] ${f.category}: ${f.message}`,
                 color:
-                  f.priority === 'high' || f.priority === 'urgent'
+                  f.priority === 'high' || f.priority === 'critical'
                     ? '#dc2626'
                     : f.priority === 'medium'
                       ? '#d97706'

@@ -14,7 +14,7 @@
  */
 
 /**
- * @typedef {'urgent' | 'high' | 'medium' | 'low'} RulePriority
+ * @typedef {'critical' | 'high' | 'medium' | 'low'} RulePriority
  */
 
 /**
@@ -230,7 +230,7 @@ function isFilled(value) {
 /** Numeric ordering for priority sort: urgent < high < medium < low. */
 function priorityOrder(priority) {
   switch (priority) {
-    case 'urgent': return 0;
+    case 'critical': return 0;
     case 'high': return 1;
     case 'medium': return 2;
     case 'low': return 3;
@@ -241,7 +241,7 @@ function priorityOrder(priority) {
 /** Human-readable label for a priority. */
 function priorityLabel(priority) {
   switch (priority) {
-    case 'urgent': return 'Urgent';
+    case 'critical': return 'Critical';
     case 'high': return 'High';
     case 'medium': return 'Medium';
     case 'low': return 'Low';

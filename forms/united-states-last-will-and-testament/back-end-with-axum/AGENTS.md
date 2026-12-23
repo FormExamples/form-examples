@@ -7,7 +7,7 @@ Alpine.js, no CSS, no Lily Design System.**
 
 ## Layout
 
-- [`united_states_last_will_and_testament/`](united_states_last_will_and_testament/) — the Axum crate (migrations, `src/models/`,
+- This directory is the Axum crate (migrations, `src/models/`,
   `src/controllers/`, `migrations/`, `tests/`).
 - Relational per-table schema mirroring [`../sql/`](../sql/): testators,
   attorneys, the form header, child tables, and the grade /
@@ -16,5 +16,5 @@ Alpine.js, no CSS, no Lily Design System.**
 ## Verify
 
 ```sh
-cd united_states_last_will_and_testament && cargo build && cargo test
+cargo build && cargo test
 ```

@@ -56,16 +56,21 @@ export function calculateNutritionGrade(data: AssessmentData): GradingResult {
     }
   }
 
-  const mustScore = totalScore;
-  const mustRisk: MUSTRisk = classifyMUSTScore(mustScore);
+  // A missing step can only add points: high is final, medium is a minimum, low is withheld.
+  const complete = answeredCount === mustRules.length;
+  const band = classifyMUSTScore(totalScore);
+  const mustRisk: MUSTRisk = !complete && band === 'low' ? '' : band;
   const baselineSeverity = mustRiskToSeverity(mustRisk);
   const severity = escalateSeverity(data, baselineSeverity);
   const additionalFlags = detectAdditionalFlags(data);
 
   return {
-    mustScore,
+    mustScore: complete ? totalScore : null,
+    partialScore: totalScore,
     mustRisk,
+    provisional: !complete && mustRisk === 'medium',
     severity,
+    severityProvisional: !complete && (severity === 'moderate' || severity === 'high'),
     answeredCount,
     firedRules,
     additionalFlags,

@@ -5,7 +5,7 @@ description: "Explains what the QRISK3 Cardiovascular Disease Risk Score form me
 
 # QRISK3 Cardiovascular Disease Risk Score
 
-A primary-prevention risk calculator that estimates an adult's **10-year risk of a first cardiovascular disease (CVD) event** — coronary heart disease, stroke, or transient ischaemic attack — from routinely available clinical data. It records demographic, lifestyle, comorbidity, and measurement inputs on a single continuous single-page wizard, applies the published **QRISK3 Cox proportional-hazards model**, and returns a **10-year CVD risk percentage**, a risk band, and a **heart age**. A result of **≥ 10 %** meets the NICE threshold at which a lipid-lowering statin (atorvastatin 20 mg) should be offered alongside lifestyle advice.
+A record of the inputs of **QRISK3**, the calculator that estimates an adult's **10-year risk of a first cardiovascular disease (CVD) event** — coronary heart disease, stroke, or transient ischaemic attack. The form collects demographic, lifestyle, comorbidity, and measurement inputs on a single continuous single-page wizard, checks that QRISK3 is valid for the patient, lists what is missing, and raises safety flags.
 
 This skill is the end-user-facing guide to this specific form; for cross-form concepts and terminology shared across the monorepo, use `form-examples-skill`. For implementation work on this form's code, use `qrisk3-cardiovascular-disease-risk-score-maintainer-skill` instead.
 
@@ -14,31 +14,13 @@ This skill is the end-user-facing guide to this specific form; for cross-form co
 - **Input shape:** `Qrisk3Assessment` TypeScript type — the model inputs
   (demographics, lifestyle, cardiometabolic, history, medication) plus context,
   identification, and eligibility fields.
-- **Output shape:**
-  ```ts
-  gradeQrisk3(data: Qrisk3Assessment): {
-    linearPredictor: number;
-    tenYearRiskPercent: number;   // 0.0..99.9, one decimal
-    riskBand: 'low' | 'raised' | 'high';
-    heartAge: number | null;      // years; null when not computable
-    flaggedIssues: FlaggedIssue[];
-  }
-  ```
-- **Algorithm:** weighted risk engine (**not** an additive point sum). Select the
-  female or male coefficient set by `sex`; centre and fractional-polynomial
-  transform the continuous inputs; multiply each transformed value by its fitted
-  Cox coefficient and add age-interaction terms to form the linear predictor
-  `LP`; then `tenYearRiskPercent = 100 × (1 − S0^exp(LP))` using the model's
-  10-year baseline survival `S0`. Band at `>= 10` (`raised`) and `>= 20`
-  (`high`). Heart age inverts the risk function with modifiable factors optimal.
-  See spec §4. Optional `townsendScore` defaults to the cohort mean; a missing
-  required input blocks a valid result and raises a completeness flag.
-- **Engine files:** `types.ts`, `utils.ts`, `qrisk3-rules.ts` (coefficient tables
-  and transforms), `qrisk3-grader.ts` (linear predictor → risk % + heart age),
+- **Output shape:** see spec §6. `tenYearRiskPercent`, `heartAge`, and
+  `linearPredictor` are always `null`; `riskBand` is always `''`.
+- **Engine files:** `types.ts`, `utils.ts`, `qrisk3-inputs.ts` (the list of inputs),
+  `qrisk3-eligibility.ts` (eligibility and missing items), `qrisk3-grader.ts`,
   `flagged-issues.ts`.
-- **Tests:** `qrisk3-grader.test.ts`, `qrisk3-rules.test.ts` — cover the 10 % and
-  20 % band boundaries, the male/female model split, the optional Townsend
-  default, and the eligibility guards (age 24/25/84/85, established CVD, FH).
+- **Tests:** `qrisk3-grader.test.ts` — the withheld result, no statin advice,
+  completeness, and the eligibility guards (age 24/25/84/85, established CVD, FH).
 
 ## Worked examples
 

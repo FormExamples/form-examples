@@ -292,8 +292,13 @@ function riskLevelLabel(level) {
     case 'low': return 'Low';
     case 'moderate': return 'Moderate';
     case 'high': return 'High';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** Risk level for display; "At least" while an unanswered question could raise it. */
+function riskLevelDisplay(result) {
+  return `${result.provisional ? 'At least ' : ''}${riskLevelLabel(result.riskLevel)}`;
 }
 
 /** CSS class hint for the risk-level badge (shared risk palette). */
@@ -365,4 +370,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, DOMAINS, statusLabel, statusClass, riskLevelLabel, riskLevelClass, clinicianRoleLabel, careSettingLabel, sexLabel, ageBandLabel, priorityLabel };
+export { emptyAssessment, DOMAINS, statusLabel, statusClass, riskLevelLabel, riskLevelDisplay, riskLevelClass, clinicianRoleLabel, careSettingLabel, sexLabel, ageBandLabel, priorityLabel };

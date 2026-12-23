@@ -1412,7 +1412,7 @@ function renderErrorSummary(errors) {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
+    case 'critical': return 'flag-critical';
     case 'high': return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low': return 'flag-low';
@@ -1434,7 +1434,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { riskLevel, answeredCount, firedRules, additionalFlags, timestamp } = lastResult;
+  const { riskLevel, provisional, answeredCount, firedRules, additionalFlags, timestamp } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1460,7 +1460,7 @@ function renderReport() {
   `).join('');
 
   const firedTable = firedRules.length === 0
-    ? `<p class="muted">No NG201 risk factors detected — provisionally low risk.</p>`
+    ? `<p class="muted">No risk factors detected in the answers given.</p>`
     : `
       <table class="subscales">
         <thead>
@@ -1479,10 +1479,10 @@ function renderReport() {
     <h2>Antenatal Risk Assessment Report</h2>
     <p class="muted">Generated ${esc(new Date(timestamp).toLocaleString())}</p>
 
-    <h3>NICE NG201 Risk Stratification</h3>
+    <h3>Antenatal risk level</h3>
     <p class="risk-summary">
-      <span class="risk-badge ${riskLevelClass(riskLevel)}">${esc(riskLevel.toUpperCase())}</span>
-      <span class="risk-level-label">${esc(riskLevelLabel(riskLevel))}</span>
+      <span class="risk-badge ${riskLevelClass(riskLevel)}">${esc((riskLevel || 'incomplete').toUpperCase())}</span>
+      <span class="risk-level-label">${esc(riskLevelLabel(riskLevel, provisional))}</span>
     </p>
     <p class="muted">Based on ${answeredCount} answered fields and ${firedRules.length} fired rule${firedRules.length === 1 ? '' : 's'}.</p>
 
@@ -1505,12 +1505,9 @@ function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
   recomputeDerived();
-  const { riskLevel, answeredCount, firedRules } = calculateAntenatalRisk(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    riskLevel,
-    answeredCount,
-    firedRules,
+    ...calculateAntenatalRisk(state),
     additionalFlags,
     timestamp: new Date().toISOString()
   };

@@ -1,6 +1,6 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { calculateGISeverity } from './gi-grader.js';
-import { bmiCategory, bristolStoolDescription, calculateBMI, emptyAssessment, severityClass, severityLabel } from './types.js';
+import { bmiCategory, bristolStoolDescription, calculateBMI, emptyAssessment, severityClass, severityLabel, severityScoreText } from './types.js';
 
 // Gastroenterology Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -805,6 +805,7 @@ function renderStep5() {
     label: 'How often does the pain occur?',
     section: 'abdominalPainAssessment', field: 'painFrequency',
     options: [
+      { value: 'none', label: 'No abdominal pain' },
       { value: 'constant', label: 'Constant' },
       { value: 'intermittent', label: 'Intermittent' },
       { value: 'episodic', label: 'Episodic' }
@@ -1322,7 +1323,8 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { severityScore, severityLevel, firedRules, additionalFlags, timestamp } = lastResult;
+  const { severityScore, partialScore, severityLevel, provisional, firedRules, additionalFlags, timestamp } =
+    lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1372,8 +1374,8 @@ function renderReport() {
 
       <h3>GI Symptom Severity Score</h3>
       <p class="severity-summary">
-        <span class="severity-score-badge ${severityClass(severityLevel)}">${severityScore}</span>
-        <span class="severity-level">${esc(severityLabel(severityLevel))}</span>
+        <span class="severity-score-badge ${severityClass(severityLevel)}">${esc(severityScoreText(severityScore, partialScore))}</span>
+        <span class="severity-level">${esc(severityLabel(severityLevel, provisional))}</span>
       </p>
       <p class="muted">Composite of ${firedRules.length} fired rule(s).</p>
 
@@ -1397,12 +1399,10 @@ function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
   recomputeDerived();
-  const { severityScore, severityLevel, firedRules } = calculateGISeverity(state);
+  const grade = calculateGISeverity(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    severityScore,
-    severityLevel,
-    firedRules,
+    ...grade,
     additionalFlags,
     timestamp: new Date().toISOString()
   };

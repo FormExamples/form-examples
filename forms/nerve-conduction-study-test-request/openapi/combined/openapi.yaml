@@ -1807,6 +1807,10 @@ components:
           type: boolean
           description: Whether the patient has a pacemaker or implantable cardioverter-defibrillator (stimulation-caution
             factor).
+        screenComplete:
+          type: boolean
+          description: Every question behind the procedural-risk band was asked; unticked ones do not
+            apply.
         urgency:
           type: string
           enum:
@@ -1848,6 +1852,7 @@ components:
       - diabetes
       - takingAnticoagulant
       - pacemakerOrIcd
+      - screenComplete
       - urgency
       - supervisingConsultant
       - requesterContact
@@ -2034,7 +2039,7 @@ components:
           description: Foreign key to the parent grade.
         ruleId:
           type: string
-          maxLength: 40
+          maxLength: 80
           description: Stable rule identifier (e.g. R-APPROP-CARPAL-TUNNEL-01).
         axis:
           type: string

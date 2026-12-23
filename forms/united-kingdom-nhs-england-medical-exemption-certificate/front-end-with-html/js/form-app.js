@@ -1,6 +1,7 @@
-import { ageYears } from './fp92a-rules.js';
+import { emptyApplication } from './factory.js';
 import { evaluateFp92a } from './fp92a-validator.js';
-import { ELIGIBLE_CONDITION_LABELS, STEP_TITLES, TOTAL_STEPS as TOTAL } from './types.js';
+import { STEP_TITLES, TOTAL_STEPS as TOTAL } from './types.js';
+import { ageInYears, conditionLabel, nextAction, outcomeLabel } from './utils.js';
 
 /**
  * FP92A — single-page step-by-step wizard controller.
@@ -102,76 +103,24 @@ import { ELIGIBLE_CONDITION_LABELS, STEP_TITLES, TOTAL_STEPS as TOTAL } from './
   }
 
   function buildApplicationData(raw) {
-    return {
-      // practitioner
-      practitionerName: raw.practitionerName || "",
-      practitionerRole: raw.practitionerRole || "",
-      registrationBody: raw.registrationBody || "",
-      registrationNumber: raw.registrationNumber || "",
-      practiceName: raw.practiceName || "",
-      practiceCode: raw.practiceCode || "",
-      practiceAddress: raw.practiceAddress || "",
-      practicePostcode: raw.practicePostcode || "",
-      practicePhone: raw.practicePhone || "",
-      completedDate: raw.completedDate || "",
-      // patient
-      patientTitle: raw.patientTitle || "",
-      patientSurname: raw.patientSurname || "",
-      patientForenames: raw.patientForenames || "",
-      patientBirthDate: raw.patientBirthDate || "",
-      patientSex: raw.patientSex || "",
-      patientNhsNumber: raw.patientNhsNumber || "",
-      patientAddress: raw.patientAddress || "",
-      patientPostcode: raw.patientPostcode || "",
-      patientPhone: raw.patientPhone || "",
-      patientEmail: raw.patientEmail || "",
-      // existing
-      applicationKind: raw.applicationKind || "new",
-      previousCertificateNumber: raw.previousCertificateNumber || "",
-      previousCertificateExpiry: raw.previousCertificateExpiry || "",
-      // age / education
-      fullTimeEducation: raw.fullTimeEducation || "",
-      // pregnancy
-      pregnancyStatus: raw.pregnancyStatus || "",
-      // conditions
-      conditions: raw.conditions || [],
-      diagnosisDate: raw.diagnosisDate || "",
-      snomedCode: raw.snomedCode || "",
-      icd10Code: raw.icd10Code || "",
-      treatmentDetail: raw.treatmentDetail || "",
-      diabetesTreatmentMode: raw.diabetesTreatmentMode || "",
-      cancerSite: raw.cancerSite || "",
-      cancerTreatmentPhase: raw.cancerTreatmentPhase || "",
-      // attestation
-      fistulaSite: raw.fistulaSite || "",
-      applianceType: raw.applianceType || "",
-      cannotLeaveHomeUnaided: raw.cannotLeaveHomeUnaided || "",
-      disabilityPermanent: raw.disabilityPermanent || "",
-      carerDetail: raw.carerDetail || "",
-      // declaration
-      practitionerDeclaration: raw.practitionerDeclaration || "",
-      signaturePresent: raw.signaturePresent || "",
-      signedDate: raw.signedDate || "",
-    };
+    const { ageDisplay: _shownOnly, ...answers } = raw;
+    return { ...emptyApplication(), ...answers };
   }
 
   function renderSummary() {
     const app = buildApplicationData(collect());
     const result = evaluateFp92a(app);
-    const label = result.outcome === "eligible" ? "Eligible"
-      : result.outcome === "ineligible" ? "Ineligible"
-      : "Requires clarification";
     const conditions = result.eligibleConditions
-      .map((c) => ELIGIBLE_CONDITION_LABELS[c] || c)
+      .map((c) => conditionLabel(c))
       .join(", ") || "(none)";
     const rulesHtml = result.firedRules.map((r) =>
-      `<li><strong>${r.category}</strong> — ${r.description}</li>`).join("");
+      `<li><strong>[${r.priority}]</strong> ${r.id}: ${r.message}</li>`).join("");
     const flagsHtml = result.additionalFlags.map((f) =>
-      `<li><strong>[${f.priority}]</strong> ${f.description}</li>`).join("");
+      `<li><strong>[${f.priority}]</strong> ${f.id}: ${f.message}</li>`).join("");
     summary.innerHTML = `
       <h3>Eligibility outcome</h3>
-      <p><span class="outcome ${result.outcome}">${label}</span>
-         ${result.redirectTo ? `Redirect to <strong>${result.redirectTo}</strong>.` : ""}</p>
+      <p><span class="outcome ${result.outcome || "requires-clarification"}">${outcomeLabel(result.outcome)}</span>
+         ${nextAction(result.outcome, result.redirectTo)}.</p>
       <p><strong>Eligible conditions declared:</strong> ${conditions}</p>
       <p><strong>Valid from:</strong> ${result.validFrom || "—"}
          &nbsp; <strong>Valid until:</strong> ${result.validUntil || "—"}</p>
@@ -179,13 +128,13 @@ import { ELIGIBLE_CONDITION_LABELS, STEP_TITLES, TOTAL_STEPS as TOTAL } from './
       ${rulesHtml ? `<ul>${rulesHtml}</ul>` : "<p>(none)</p>"}
       <h3>Advisory flags</h3>
       ${flagsHtml ? `<ul>${flagsHtml}</ul>` : "<p>(none)</p>"}
-      <p class="muted">Print this form, sign in ink, and post the original FP92A to NHSBSA Bridge House.</p>
+      <p class="muted">NHSBSA accepts only the original paper FP92A, signed in ink and posted to Bridge House.</p>
     `;
   }
 
   function updateAgeDisplay() {
     const dob = form.querySelector('[name="patientBirthDate"]').value;
-    const age = ageYears(dob);
+    const age = ageInYears(dob);
     if (ageInput) ageInput.value = age == null ? "" : `${age} years`;
     if (!ageAdvice) return;
     ageAdvice.innerHTML = "";

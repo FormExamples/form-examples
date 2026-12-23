@@ -41,9 +41,9 @@ not-applicable).
 - **Per-item answer:** `yes`, `no`, or `not-applicable`.
 - **Per-section score:** percentage of `yes` answers over applicable
   items. Items answered `not-applicable` are excluded from the
-  denominator. Items left `unanswered` are treated as `no` for the
-  composite computation but reported separately as the
-  *answered-coverage* metric.
+  denominator. Items left `unanswered` are not counted as `no`. While some are blank,
+  the percentage is marked "so far", and a band is given only when it holds
+  whatever the blank answers turn out to be (see [`spec/index.md`](./spec/index.md) §3).
 - **Per-section band:**
   - **High** = ≥ 75 % yes
   - **Mid**  = 50 – 74 % yes
@@ -60,8 +60,10 @@ not-applicable).
 | Ad-hoc       | < 25 %     | Agility is largely aspirational; foundational coaching required. |
 
 If fewer than 30 of the 57 items are answered (yes / no /
-not-applicable) the composite maturity is reported as
-**insufficient-data**.
+not-applicable), or a blank item could still raise the result to Mature or
+Optimizing, the composite maturity is withheld: stored as
+**insufficient-data** and shown as "Incomplete". A lower level that is not
+settled is shown as an upper limit ("At best developing").
 
 ## 5-step wizard
 
@@ -88,7 +90,7 @@ specific operational concerns. Priority is **high / medium / low**.
 | Experimentation-blocked | items `s09` (support experiments) and `s10` (no punishment) both `no` | high |
 | Learning-stalled | items `t17` (seek new skills) and `t18` (continue to learn) both `no` | medium |
 | Psychological-safety risk | items `t22` (express dissent), `s08` (don't take authority back), and `p14` (no blame) any `no` | high |
-| Insufficient data | fewer than 30 items answered | medium |
+| Insufficient data | any item is blank (`F-INSUFFICIENT-DATA` below 30 answers, otherwise `F-INCOMPLETE`, which names the items) | medium |
 
 ## Output
 

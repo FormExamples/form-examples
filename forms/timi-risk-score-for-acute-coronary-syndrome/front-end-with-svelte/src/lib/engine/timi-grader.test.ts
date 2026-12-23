@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateTimiGrade } from './timi-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { timiRules } from './timi-rules';
-import { FOURTEEN_DAY_RISK_PERCENT } from './utils';
+import { bandText, eventRiskText, FOURTEEN_DAY_RISK_PERCENT } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -135,11 +135,33 @@ describe('TIMI UA/NSTEMI grading engine', () => {
     expect(FOURTEEN_DAY_RISK_PERCENT[7]).toBe(40.9);
   });
 
-  it('a missing enum input contributes 0 points', () => {
+  it('withholds the total, band and event risk on a blank form', () => {
+    const r = calculateTimiGrade(createDefaultAssessment());
+    expect(r.timiScore).toBeNull();
+    expect(r.riskBand).toBe('');
+    expect(r.fourteenDayRiskPercent).toBeNull();
+    expect(bandText(r)).toBe('Incomplete');
+    expect(eventRiskText(r)).toBe('not available until all seven criteria are answered');
+    expect(r.firedCriteria).toHaveLength(0);
+  });
+
+  it('withholds a low band while the cardiac marker is unanswered', () => {
+    const d = createNegativePatient();
+    d.investigations.positiveCardiacMarker = '';
+    expect(calculateTimiGrade(d).riskBand).toBe('');
+  });
+
+  it('shows a band the answers so far have reached as a lower limit', () => {
     const d = createDefaultAssessment();
+    d.investigations.stDeviation = 'yes';
+    d.investigations.positiveCardiacMarker = 'yes';
     const r = calculateTimiGrade(d);
-    expect(r.timiScore).toBe(0);
-    expect(r.riskBand).toBe('low');
+    expect(r.timiScore).toBeNull();
+    expect(r.riskBand).toBe('intermediate');
+    expect(bandText(r)).toBe('At least intermediate risk (TIMI 2-4)');
+    expect(
+      r.flaggedIssues.find((f) => f.id === 'F-INTERMEDIATE-RISK-SCORE-001')?.description
+    ).toContain('at least 2 of 7');
   });
 
   it('all rule IDs are unique', () => {
@@ -150,17 +172,29 @@ describe('TIMI UA/NSTEMI grading engine', () => {
 
 describe('TIMI flagged-issue detection', () => {
   it('raises no red flags for a complete negative patient', () => {
-    const flags = detectFlaggedIssues(createNegativePatient(), 0);
+    const flags = detectFlaggedIssues(createNegativePatient(), {
+      minimumScore: 0,
+      complete: true,
+      riskBand: 'low'
+    });
     expect(flags).toHaveLength(0);
   });
 
   it('raises the high-risk-score flag when TIMI >= 5', () => {
-    const flags = detectFlaggedIssues(createNegativePatient(), 5);
+    const flags = detectFlaggedIssues(createNegativePatient(), {
+      minimumScore: 5,
+      complete: true,
+      riskBand: 'high'
+    });
     expect(flags.some((f) => f.id === 'F-HIGH-RISK-SCORE-001')).toBe(true);
   });
 
   it('raises the intermediate-risk-score flag when TIMI is 2-4', () => {
-    const flags = detectFlaggedIssues(createNegativePatient(), 3);
+    const flags = detectFlaggedIssues(createNegativePatient(), {
+      minimumScore: 3,
+      complete: true,
+      riskBand: 'intermediate'
+    });
     expect(flags.some((f) => f.id === 'F-INTERMEDIATE-RISK-SCORE-001')).toBe(true);
   });
 
@@ -168,14 +202,22 @@ describe('TIMI flagged-issue detection', () => {
     const d = createNegativePatient();
     d.investigations.stDeviation = 'yes';
     d.investigations.positiveCardiacMarker = 'yes';
-    const flags = detectFlaggedIssues(d, 4);
+    const flags = detectFlaggedIssues(d, {
+      minimumScore: 4,
+      complete: true,
+      riskBand: 'intermediate'
+    });
     expect(flags.some((f) => f.id === 'F-POSITIVE-CARDIAC-MARKER-001')).toBe(true);
     expect(flags.some((f) => f.id === 'F-MARKER-WITH-ST-DEVIATION-001')).toBe(true);
     expect(flags.some((f) => f.id === 'F-ST-DEVIATION-001')).toBe(true);
   });
 
   it('raises the incomplete-assessment flag when a criterion input is missing', () => {
-    const flags = detectFlaggedIssues(createDefaultAssessment(), 0);
+    const flags = detectFlaggedIssues(createDefaultAssessment(), {
+      minimumScore: 0,
+      complete: true,
+      riskBand: 'low'
+    });
     expect(flags.some((f) => f.id === 'F-INCOMPLETE-ASSESSMENT-001')).toBe(true);
   });
 
@@ -183,7 +225,11 @@ describe('TIMI flagged-issue detection', () => {
     const d = createNegativePatient();
     d.investigations.stDeviation = 'yes'; // medium
     d.investigations.positiveCardiacMarker = 'yes'; // high
-    const flags = detectFlaggedIssues(d, 2);
+    const flags = detectFlaggedIssues(d, {
+      minimumScore: 2,
+      complete: true,
+      riskBand: 'intermediate'
+    });
     const order: Record<string, number> = { high: 0, medium: 1, low: 2 };
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);

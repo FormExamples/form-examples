@@ -11,7 +11,10 @@ import {
   mechanismLabel,
   formatVolume,
   formatRate,
-  formatHours
+  formatHours,
+  firstRateText,
+  guidanceText,
+  urineTargetText
 } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
@@ -52,6 +55,11 @@ export function buildPdfDocument(
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
+        margin: [0, 0, 0, 8] as [number, number, number, number]
+      },
+      {
+        text: guidanceText(result, tbsaPercent, data.identification.ageBand),
+        fontSize: 10,
         margin: [0, 0, 0, 20] as [number, number, number, number]
       },
 
@@ -155,10 +163,7 @@ export function buildPdfDocument(
             [
               { text: 'First-phase rate (remaining window)', fontSize: 9 },
               {
-                text:
-                  result.first8hRateMlPerHour === null
-                    ? 'Overdue — give outstanding volume now'
-                    : formatRate(result.first8hRateMlPerHour),
+                text: firstRateText(result),
                 fontSize: 9
               }
             ],
@@ -169,10 +174,7 @@ export function buildPdfDocument(
             [
               { text: 'Urine-output target', fontSize: 9 },
               {
-                text:
-                  result.targetUrineOutputLowMlPerHour === null
-                    ? 'N/A'
-                    : `${formatRate(result.targetUrineOutputLowMlPerHour)} - ${formatRate(result.targetUrineOutputHighMlPerHour)} (0.5-1.0 mL/kg/h)`,
+                text: urineTargetText(result, data.identification.ageBand),
                 fontSize: 9
               }
             ]

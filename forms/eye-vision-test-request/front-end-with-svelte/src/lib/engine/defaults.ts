@@ -41,7 +41,8 @@ export function createDefaultRequest(): EyeVisionRequest {
     },
     riskFactors: {
       diabetes: false,
-      knownGlaucoma: false
+      knownGlaucoma: false,
+      screenComplete: false
     },
     triage: {
       urgency: '',

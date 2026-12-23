@@ -7,42 +7,32 @@
 <section>
   <h2 class="text-xl font-semibold mb-4">Step 2 — Passenger identification</h2>
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    <TextField label="First name" bind:value={store.data.passenger.firstName} />
-    <TextField
-      id="passengerLastName"
-      label="Last name"
-      bind:value={store.data.passenger.lastName}
-    />
+    <TextField id="passengerName" label="Full name" bind:value={store.data.passengerName} />
     <TextField
       id="passengerDateOfBirth"
       label="Date of birth"
       type="date"
-      bind:value={store.data.passenger.dateOfBirth}
+      bind:value={store.data.passengerDateOfBirth}
     />
     <SelectField
       label="Sex"
-      bind:value={store.data.passenger.sex}
+      bind:value={store.data.passengerSex}
       options={[
         { value: 'male', label: 'Male' },
         { value: 'female', label: 'Female' },
         { value: 'other', label: 'Other' }
       ]}
     />
-    <TextField label="Nationality" bind:value={store.data.passenger.nationality} />
-    <TextField label="Passport number" bind:value={store.data.passenger.passportNumber} />
+    <TextField label="Nationality" bind:value={store.data.passengerNationality} />
+    <TextField label="Passport number" bind:value={store.data.passengerPassportNumber} />
     <TextField
       label="National health ID (NHS / equivalent)"
-      bind:value={store.data.passenger.nationalHealthId}
+      bind:value={store.data.passengerNationalHealthId}
     />
-    <TextField label="Address" bind:value={store.data.passenger.address} />
+    <TextField label="Address" bind:value={store.data.passengerAddress} />
     <TextField
-      label="Emergency contact name"
-      bind:value={store.data.passenger.emergencyContactName}
-    />
-    <TextField
-      label="Emergency contact phone"
-      type="tel"
-      bind:value={store.data.passenger.emergencyContactPhone}
+      label="Emergency contact (name and phone)"
+      bind:value={store.data.emergencyContact}
     />
   </div>
 </section>

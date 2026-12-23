@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
 
-  const pc = $derived(assessment.data.practiceConfiguration);
+  const pc = $derived(assessment.data.config);
   const practiceName = $derived(pc.practiceName || '[Practice name not configured]');
   const dpoName = $derived(pc.dpoName || '[DPO name not configured]');
   const dpoContact = $derived(pc.dpoContactDetails || '[DPO contact details not configured]');

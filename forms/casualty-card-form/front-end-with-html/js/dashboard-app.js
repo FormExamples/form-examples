@@ -1,7 +1,7 @@
 import { fetchPatients } from './api.js';
 import { samplePatients } from './data.js';
 
-// Casualty Card Form - clinician dashboard (vanilla classic-script app).
+// Casualty Card Form - clinician dashboard (vanilla ES module).
 //
 // On boot we fetch the patient list from the backend; on any failure (or
 // empty response) we fall back to sample data and show a small banner. The
@@ -240,7 +240,7 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="news2-badge ${news2Class(row.news2Response)}">${esc(row.news2Score)} (${esc(capitalize(row.news2Response))})</span></td>
+      <td><span class="news2-badge ${news2Class(row.news2Response)}">${row.news2Response ? `${esc(row.news2Score)} (${esc(capitalize(row.news2Response))})` : 'Incomplete'}</span></td>
       <td><span class="mts-badge ${mtsClass(row.mtsCategory)}">${esc(mtsCategoryShort(row.mtsCategory))}</span></td>
       <td class="complaint-cell">${esc(row.chiefComplaint)}</td>
       <td>
@@ -394,9 +394,3 @@ if (document.readyState === 'loading') {
 } else {
   init();
 }
-})();
-
-// Expose a minimal namespace marker so consumers can confirm the dashboard
-// app loaded successfully (handy in console / smoke tests).
-
-export { true as appLoaded };

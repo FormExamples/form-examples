@@ -1,4 +1,4 @@
-import type { AssessmentData } from './types';
+import type { AssessmentData, NPIDomainScore } from './types';
 import { CMAI_ITEM_IDS, NPI_DOMAIN_KEYS } from './cmai-rules';
 
 /**
@@ -9,8 +9,8 @@ import { CMAI_ITEM_IDS, NPI_DOMAIN_KEYS } from './cmai-rules';
 export function createDefaultAssessment(): AssessmentData {
   const cmai: Record<string, number> = {};
   for (const id of CMAI_ITEM_IDS) cmai[id] = 0;
-  const npi: Record<string, { frequency: number; severity: number }> = {};
-  for (const key of NPI_DOMAIN_KEYS) npi[key] = { frequency: 0, severity: 0 };
+  const npi: Record<string, NPIDomainScore> = {};
+  for (const key of NPI_DOMAIN_KEYS) npi[key] = { present: '', frequency: 0, severity: 0 };
 
   return {
     demographics: {

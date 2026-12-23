@@ -16,14 +16,29 @@ export function riskBandLabel(band: RiskBand): string {
     case 'low':
       return 'Low risk';
     case 'low-medium':
-      return 'Low-medium risk';
+      return 'Low–medium risk';
     case 'medium':
       return 'Medium risk';
     case 'high':
       return 'High risk';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Total for display. While items are unanswered it is a lower bound, not a result. */
+export function totalLabel(total: number | null, complete: boolean): string {
+  if (total === null) return '—';
+  return complete ? String(total) : `At least ${total}`;
+}
+
+/** Band for display, marked provisional while items are unanswered. */
+export function gradedBandLabel(band: RiskBand, complete: boolean): string {
+  const label = riskBandLabel(band);
+  if (band === '' || complete) return label;
+  return band === 'high'
+    ? `${label} (provisional)`
+    : `At least ${label.charAt(0).toLowerCase()}${label.slice(1)} (provisional)`;
 }
 
 /**
@@ -106,7 +121,7 @@ export function spo2ScaleLabel(scale: Spo2Scale): string {
     case 'scale-1':
       return 'Scale 1 (default target)';
     case 'scale-2':
-      return 'Scale 2 (target 88-92%)';
+      return 'Scale 2 (target 88–92%)';
     default:
       return '';
   }

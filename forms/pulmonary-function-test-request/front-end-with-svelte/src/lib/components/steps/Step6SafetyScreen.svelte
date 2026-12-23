@@ -57,4 +57,16 @@
       </p>
     </Alert>
   {/if}
+
+  <Field label="Questions asked">
+    <CheckboxGroup label="Questions asked">
+      <label>
+        <CheckboxInput
+          label="All contraindication and infection-control questions asked: anything not ticked does not apply"
+          bind:checked={d.screenComplete}
+        />
+        All contraindication and infection-control questions asked: anything not ticked does not apply
+      </label>
+    </CheckboxGroup>
+  </Field>
 </Fieldset>

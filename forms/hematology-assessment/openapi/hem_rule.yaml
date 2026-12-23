@@ -4,7 +4,7 @@ openapi: 3.1.0
 info:
   title: Hematology Assessment — HemRule
   version: 1.0.0
-  description: Catalogue of 20 hematology rules evaluated during grading.
+  description: Catalogue of 21 hematology rules evaluated during grading.
 x-namespace:
   form: hematology-assessment
   apiPrefix: /api/hematology-assessment/
@@ -312,7 +312,7 @@ components:
           description: Timestamp when this row was updated.
         code:
           type: string
-          description: Human-readable rule code (e.g. DM-001). UNIQUE stable identifier used by application code and audit records.
+          description: Human-readable rule code (e.g. HEM-001). UNIQUE stable identifier used by application code and audit records.
         category:
           type: string
           description: Clinical category (e.g. Blood Count, Coagulation, Iron Studies).
@@ -333,4 +333,4 @@ components:
         - category
         - description
         - concern_level
-      description: Catalogue of 20 hematology rules evaluated during grading.
+      description: Catalogue of 21 hematology rules evaluated during grading.

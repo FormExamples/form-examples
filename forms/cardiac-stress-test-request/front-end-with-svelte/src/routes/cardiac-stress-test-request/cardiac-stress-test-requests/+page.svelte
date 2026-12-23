@@ -61,12 +61,12 @@
     {
       id: 'appropriatenessBand',
       header: 'Appropriateness',
-      format: fmt((v: string) => appropriatenessLabel(v as never))
+      format: (v: unknown) => appropriatenessLabel((v ?? '') as never)
     },
     {
       id: 'contraindicationBand',
       header: 'Safety',
-      format: fmt((v: string) => contraindicationLabel(v as never))
+      format: (v: unknown) => contraindicationLabel((v ?? '') as never)
     },
 
     {

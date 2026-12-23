@@ -76,8 +76,14 @@
   <main class="mx-16 px-4 py-6">
     <!-- 10-year risk banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskLevelColor(result.riskCategory)}">
-      <div class="text-4xl font-bold">{result.tenYearRiskPercent.toFixed(1)} %</div>
-      <div class="mt-2 text-lg font-semibold">{riskLevelLabel(result.riskCategory)}</div>
+      <div class="text-4xl font-bold">
+        {result.tenYearRiskPercent === null
+          ? 'Not calculated'
+          : `${result.tenYearRiskPercent.toFixed(1)} %`}
+      </div>
+      <div class="mt-2 text-lg font-semibold">
+        {riskLevelLabel(result.riskCategory, result.provisional)}
+      </div>
       <div class="mt-1 text-sm opacity-75">10-year risk of hard coronary heart disease</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}

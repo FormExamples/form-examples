@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Predicting Risk Of Cardiovascular Disease Events grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Risk Category: draft; Ten Year Risk Percent: 0.0; Thirty Year Risk Percent: 0.0; Risk Category Override: low; Override Reason: Example text."
+  "summary": "Risk Category: low; Ten Year Risk Percent: 0.0; Thirty Year Risk Percent: 0.0; Risk Category Override: low; Override Reason: Example text."
 }

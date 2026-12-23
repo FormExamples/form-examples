@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { scorePatterns } from './fms-rules';
 
 /**
  * Detects additional flags that should be highlighted for the clinician,
@@ -32,13 +33,13 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   }
 
   // ─── Score of 1 on any pattern (inability) ───────────────
-  for (const [name, pattern] of patternNames) {
-    const effectiveScore = getEffectiveScore(pattern);
-    if (effectiveScore === 1) {
+  const patternScores = scorePatterns(p);
+  for (const { definition, score } of patternScores) {
+    if (score === 1) {
       flags.push({
-        id: `FLAG-INABILITY-${name.replace(/\s+/g, '-').toUpperCase()}`,
+        id: `FLAG-INABILITY-${definition.pattern.replace(/\s+/g, '-').toUpperCase()}`,
         category: 'Movement Limitation',
-        message: `Unable to perform ${name} pattern - corrective exercise programme recommended`,
+        message: `Unable to perform ${definition.pattern} pattern - corrective exercise programme recommended`,
         priority: 'medium'
       });
     }
@@ -116,13 +117,26 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     });
   }
 
+  // ─── Incomplete screen ──────────────────────────────────
+  const unscored = patternScores.filter((s) => !s.complete).map((s) => s.definition.pattern);
+  if (unscored.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: `FMS incomplete - not fully scored: ${unscored.join(', ')}. No final total.`,
+      priority: 'medium'
+    });
+  }
+
   // ─── Low total FMS score ────────────────────────────────
-  const totalScore = calculateQuickTotal(patternNames);
-  if (totalScore <= 14 && totalScore > 0) {
+  // A lower score is worse: with patterns unscored, only the highest total still
+  // possible can prove that it is low.
+  const highestTotal = patternScores.reduce((sum, s) => sum + s.highest, 0);
+  if (highestTotal <= 14) {
     flags.push({
       id: 'FLAG-LOW-TOTAL',
       category: 'Injury Risk',
-      message: `FMS total score of ${totalScore} is at or below injury risk threshold (14) - modify training intensity and address movement deficiencies`,
+      message: `FMS total score of ${unscored.length > 0 ? 'at most ' : ''}${highestTotal} is at or below injury risk threshold (14) - modify training intensity and address movement deficiencies`,
       priority: 'medium'
     });
   }
@@ -132,36 +146,4 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;
-}
-
-function getEffectiveScore(pattern: {
-  score: number | null;
-  leftScore: number | null;
-  rightScore: number | null;
-  painDuringMovement: boolean;
-}): number | null {
-  if (pattern.painDuringMovement) return 0;
-  if (pattern.leftScore !== null && pattern.rightScore !== null) {
-    return Math.min(pattern.leftScore, pattern.rightScore);
-  }
-  return pattern.score;
-}
-
-function calculateQuickTotal(
-  patterns: [
-    string,
-    {
-      score: number | null;
-      leftScore: number | null;
-      rightScore: number | null;
-      painDuringMovement: boolean;
-    }
-  ][]
-): number {
-  let total = 0;
-  for (const [, pattern] of patterns) {
-    const s = getEffectiveScore(pattern);
-    if (s !== null) total += s;
-  }
-  return total;
 }

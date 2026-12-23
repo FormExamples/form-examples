@@ -7,11 +7,10 @@ package form_examples.predicting_risk_of_cardiovascular_disease_events;
 
 enum GradeRiskCategoryEnum {
   RISKCATEGORY_UNSPECIFIED = 0;
-  RISKCATEGORY_DRAFT = 1;  // draft
-  RISKCATEGORY_LOW = 2;  // low
-  RISKCATEGORY_BORDERLINE = 3;  // borderline
-  RISKCATEGORY_INTERMEDIATE = 4;  // intermediate
-  RISKCATEGORY_HIGH = 5;  // high
+  RISKCATEGORY_LOW = 1;  // low
+  RISKCATEGORY_BORDERLINE = 2;  // borderline
+  RISKCATEGORY_INTERMEDIATE = 3;  // intermediate
+  RISKCATEGORY_HIGH = 4;  // high
 }
 
 enum GradeRiskCategoryOverrideEnum {

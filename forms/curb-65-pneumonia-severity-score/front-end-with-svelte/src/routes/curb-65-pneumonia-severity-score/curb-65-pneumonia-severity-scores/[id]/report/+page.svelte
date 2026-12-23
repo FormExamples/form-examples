@@ -5,6 +5,8 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
     riskBandLabel,
+    totalLabel,
+    gradedBandLabel,
     riskBandColor,
     priorityLabel,
     priorityColor,
@@ -59,7 +61,7 @@
         : 'Not recorded'
   );
   const ureaValue = $derived(
-    data.urea.ureaMeasured !== 'yes'
+    data.urea.ureaMeasured === 'no'
       ? 'Not measured (CRB-65)'
       : data.urea.ureaMmolL === null
         ? 'Not recorded'
@@ -98,9 +100,13 @@
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskBandColor(result.riskBand)}">
       <div class="text-3xl font-bold">
         {scoreVariantLabel(result.scoreVariant)}
-        {result.totalScore} of {result.scoreVariant === 'curb-65' ? 5 : 4}
+        {totalLabel(result.totalScore, result.complete)} of {result.scoreVariant === 'curb-65'
+          ? 5
+          : 4}
       </div>
-      <div class="mt-2 text-sm font-semibold">{riskBandLabel(result.riskBand)}</div>
+      <div class="mt-2 text-sm font-semibold">
+        {gradedBandLabel(result.riskBand, result.complete)}
+      </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
@@ -113,6 +119,13 @@
         <strong>{dispositionLabel(result.recommendedDisposition)}.</strong>
         {result.recommendedSetting}
       </p>
+      {#if !result.complete}
+        <p class="mt-3 text-sm text-base-content/80">
+          One or more criteria have not been recorded, so this is not a full
+          {scoreVariantLabel(result.scoreVariant)} score. A low band is given only when every criterion
+          is recorded.
+        </p>
+      {/if}
       {#if data.disposition.clinicianOverrideBand}
         <p class="mt-3 text-sm text-base-content/80">
           <strong>Clinician override:</strong> final risk band set to
@@ -143,7 +156,7 @@
                   result.confusionScore
                 )}"
               >
-                {result.confusionScore}
+                {result.confusionScore ?? '—'}
               </span>
             </td>
           </tr>
@@ -159,7 +172,7 @@
                     result.ureaScore
                   )}"
                 >
-                  {result.ureaScore}
+                  {result.ureaScore ?? '—'}
                 </span>
               {/if}
             </td>
@@ -177,7 +190,7 @@
                   result.respiratoryRateScore
                 )}"
               >
-                {result.respiratoryRateScore}
+                {result.respiratoryRateScore ?? '—'}
               </span>
             </td>
           </tr>
@@ -190,7 +203,7 @@
                   result.bloodPressureScore
                 )}"
               >
-                {result.bloodPressureScore}
+                {result.bloodPressureScore ?? '—'}
               </span>
             </td>
           </tr>
@@ -205,7 +218,7 @@
                   result.ageScore
                 )}"
               >
-                {result.ageScore}
+                {result.ageScore ?? '—'}
               </span>
             </td>
           </tr>

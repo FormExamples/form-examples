@@ -4,9 +4,10 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    riskBandLabel,
+    bandText,
+    prophylaxisText,
+    scoreText,
     riskBandColor,
-    recommendedProphylaxisLabel,
     priorityLabel,
     priorityColor,
     pointsColor,
@@ -77,8 +78,8 @@
   <main class="mx-16 px-4 py-6">
     <!-- Score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskBandColor(result.riskBand)}">
-      <div class="text-3xl font-bold">Caprini {result.capriniScore}</div>
-      <div class="mt-2 text-sm font-semibold">{riskBandLabel(result.riskBand)}</div>
+      <div class="text-3xl font-bold">Caprini score: {scoreText(result)}</div>
+      <div class="mt-2 text-sm font-semibold">{bandText(result)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
@@ -88,7 +89,7 @@
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommended prophylaxis</h2>
       <p class="text-sm text-base-content/80">
-        {recommendedProphylaxisLabel(result.recommendedProphylaxis)}
+        {prophylaxisText(result)}
       </p>
       {#if result.bleedingDowngraded}
         <p class="mt-2 text-sm font-semibold text-error">

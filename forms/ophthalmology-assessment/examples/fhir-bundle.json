@@ -104,18 +104,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:ophthalmology-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:ophthalmology-assessment",
                   "code": "name",
                   "display": "Name"
                 }
@@ -271,7 +259,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Ophthalmology Assessment grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Visual Acuity Grade: normal; Best Corrected Va Right: Example Best Corrected Va Right; Best Corrected Va Left: Example Best Corrected Va Left; Better Eye Va: Example Better Eye Va"
+        "summary": "Visual Acuity Grade: normal; Best Corrected Va Right: Example Best Corrected Va Right; Best Corrected Va Left: Example Best Corrected Va Left; Better Eye Va: Example Better Eye Va"
       }
     },
     {

@@ -34,19 +34,5 @@
   "encounter": {
     "reference": "Encounter/270f5e8a-854c-5ea2-8759-e7f883d6ead2"
   },
-  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
-  "component": [
-    {
-      "code": {
-        "coding": [
-          {
-            "system": "urn:form-examples:outpatient-outcome",
-            "code": "deleted_at",
-            "display": "Deleted At"
-          }
-        ]
-      },
-      "valueDateTime": "2026-04-09T10:00:00+00:00"
-    }
-  ]
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00"
 }

@@ -197,7 +197,7 @@ function renderTableBody() {
     tr.innerHTML = `
       <td class="data-table-td">${esc(row.nhsNumber)}</td>
       <td class="data-table-td"><strong>${esc(row.patientName)}</strong></td>
-      <td class="data-table-td"><span class="risk-badge ${riskClass(row.riskLevel)}">${esc(capitalize(row.riskLevel))}</span></td>
+      <td class="data-table-td"><span class="risk-badge ${riskClass(row.riskLevel)}">${esc(capitalize(row.riskLevel) || 'Incomplete')}</span></td>
       <td class="data-table-td reason-cell">${esc(row.reasonForVisit)}</td>
       <td class="data-table-td">
         <span class="allergy-badge ${row.allergyFlag ? 'allergy-yes' : 'allergy-no'}">

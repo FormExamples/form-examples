@@ -134,7 +134,7 @@
           "instrumentCountAgreed": "yes",
           "countDiscrepancyResolution": "",
           "estimatedBloodLossMl": 30,
-          "transfusionPrbcUnits": null,
+          "transfusionPrbcUnits": 0,
           "transfusionFfpUnits": null,
           "transfusionPlateletsUnits": null,
           "transfusionCryoUnits": null,
@@ -179,35 +179,22 @@
       "expected": {
         "compositeRisk": "routine",
         "computedCompositeRisk": "routine",
+        "provisional": false,
+        "missingItems": [],
         "surgeonOverride": null,
         "surgeonOverrideReason": "",
         "clavienDindoGrade": "0",
         "asaPhysicalStatus": 2,
         "bloodLossBand": "minimal",
         "estimatedBloodLossMl": 30,
-        "countsAgreed": true,
-        "firedRules": [
-          {
-            "ruleId": "R-CD-0",
-            "instrument": "clavien-dindo",
-            "grade": "0",
-            "category": "complication",
-            "description": "No deviation from normal post-operative course"
-          },
-          {
-            "ruleId": "R-EBL-minimal",
-            "instrument": "blood-loss",
-            "grade": "minimal",
-            "category": "haemorrhage",
-            "description": "Estimated blood loss 30 mL — band: minimal"
-          }
-        ],
+        "countsAgreed": "yes",
+        "firedRules": [],
         "additionalFlags": []
       }
     },
     {
       "name": "complicated-conversion-hdu",
-      "description": "Emergency cholecystectomy converted to open with 900 ml loss, 2 units transfused, Clavien-Dindo II, unplanned step-up ward->HDU — expect an elevated composite with the blood-loss, complication, and step-up rules fired.",
+      "description": "Emergency cholecystectomy converted to open with 900 ml loss, 2 units transfused, Clavien-Dindo II, unplanned step-up ward->HDU — expect high-risk from the transfusion, conversion and step-up rules.",
       "state": {
         "operation": {
           "hospital": "City General Hospital",
@@ -381,27 +368,63 @@
       "expected": {
         "compositeRisk": "high-risk",
         "computedCompositeRisk": "high-risk",
+        "provisional": false,
+        "missingItems": [],
         "surgeonOverride": null,
         "surgeonOverrideReason": "",
         "clavienDindoGrade": "II",
         "asaPhysicalStatus": 3,
         "bloodLossBand": "moderate",
         "estimatedBloodLossMl": 900,
-        "countsAgreed": true,
+        "countsAgreed": "yes",
         "firedRules": [
           {
             "ruleId": "R-CD-II",
             "instrument": "clavien-dindo",
             "grade": "II",
+            "band": "complicated",
             "category": "complication",
-            "description": "Pharmacological intervention required (including transfusion / TPN)"
+            "description": "Clavien–Dindo II: Drug treatment required, including blood transfusion and parenteral nutrition"
           },
           {
             "ruleId": "R-EBL-moderate",
             "instrument": "blood-loss",
             "grade": "moderate",
+            "band": "complicated",
             "category": "haemorrhage",
-            "description": "Estimated blood loss 900 mL — band: moderate"
+            "description": "Estimated blood loss 900 mL (moderate)"
+          },
+          {
+            "ruleId": "R-TRANSFUSION-required",
+            "instrument": "transfusion",
+            "grade": "required",
+            "band": "high-risk",
+            "category": "transfusion",
+            "description": "Blood products transfused"
+          },
+          {
+            "ruleId": "R-CONVERSION-TO-OPEN",
+            "instrument": "conversion",
+            "grade": "converted",
+            "band": "high-risk",
+            "category": "approach",
+            "description": "Planned minimally-invasive case converted to open"
+          },
+          {
+            "ruleId": "R-UNPLANNED-STEP-UP",
+            "instrument": "composite",
+            "grade": "unplanned",
+            "band": "high-risk",
+            "category": "disposition",
+            "description": "Recovery in hdu, planned ward"
+          },
+          {
+            "ruleId": "R-ASA-3",
+            "instrument": "asa",
+            "grade": "III",
+            "band": "complicated",
+            "category": "asa",
+            "description": "ASA physical status III"
           }
         ],
         "additionalFlags": [
@@ -562,7 +585,7 @@
           "complicationDescription": "Intra-operative cardiac arrest during induction-phase hypotension; ROSC after 2 cycles CPR. Ongoing vasopressor requirement.",
           "clavienDindoGrade": "IVa",
           "neverEventFlagged": "yes",
-          "neverEventType": "retained-foreign-object",
+          "neverEventType": "retained-item",
           "retainedItemSuspected": "yes",
           "conversionToOpen": "no",
           "intraOpArrest": "yes",
@@ -598,62 +621,87 @@
       "expected": {
         "compositeRisk": "critical",
         "computedCompositeRisk": "critical",
+        "provisional": false,
+        "missingItems": [],
         "surgeonOverride": null,
         "surgeonOverrideReason": "",
         "clavienDindoGrade": "IVa",
         "asaPhysicalStatus": 4,
         "bloodLossBand": "severe",
         "estimatedBloodLossMl": 2500,
-        "countsAgreed": false,
+        "countsAgreed": "no",
         "firedRules": [
           {
             "ruleId": "R-CD-IVa",
             "instrument": "clavien-dindo",
             "grade": "IVa",
+            "band": "critical",
             "category": "complication",
-            "description": "Life-threatening — single-organ dysfunction"
+            "description": "Clavien–Dindo IVa: Life-threatening: single-organ dysfunction"
           },
           {
             "ruleId": "R-EBL-severe",
             "instrument": "blood-loss",
             "grade": "severe",
+            "band": "high-risk",
             "category": "haemorrhage",
-            "description": "Estimated blood loss 2500 mL — band: severe"
+            "description": "Estimated blood loss 2500 mL (severe)"
+          },
+          {
+            "ruleId": "R-TRANSFUSION-massive",
+            "instrument": "transfusion",
+            "grade": "massive",
+            "band": "high-risk",
+            "category": "transfusion",
+            "description": "Massive haemorrhage protocol activated"
           },
           {
             "ruleId": "R-COUNT-swab-disagreed",
-            "instrument": "count",
-            "grade": "discrepancy",
+            "instrument": "counts",
+            "grade": "disagreed",
+            "band": "critical",
             "category": "count",
-            "description": "Swab count not agreed at sign-out (first=20, final=19)"
-          },
-          {
-            "ruleId": "R-NE-retained-foreign-object",
-            "instrument": "never-event",
-            "grade": "never-event",
-            "category": "never-event",
-            "description": "Never-event candidate (type unspecified) — statutory NHS England notification required"
+            "description": "Swab count not agreed at sign-out (first 20, final 19)"
           },
           {
             "ruleId": "R-NE-retained-item",
             "instrument": "never-event",
             "grade": "never-event",
+            "band": "critical",
             "category": "never-event",
-            "description": "Retained foreign object suspected"
+            "description": "Retained foreign object"
           },
           {
             "ruleId": "R-AE-cardiac-arrest",
             "instrument": "anaesthetic-event",
-            "grade": "low",
+            "grade": "major",
+            "band": "critical",
             "category": "anaesthetic-event",
-            "description": "cardiac-arrest"
+            "description": "Cardiac arrest"
           },
           {
             "ruleId": "R-AE-intra-op-arrest",
             "instrument": "anaesthetic-event",
-            "grade": "critical",
+            "grade": "major",
+            "band": "critical",
             "category": "anaesthetic-event",
             "description": "Intra-operative cardiac or respiratory arrest"
+          },
+          {
+            "ruleId": "R-UNPLANNED-STEP-UP",
+            "instrument": "composite",
+            "grade": "unplanned",
+            "band": "high-risk",
+            "category": "disposition",
+            "description": "Recovery in icu, planned hdu"
+          },
+          {
+            "ruleId": "R-ASA-4",
+            "instrument": "asa",
+            "grade": "IV",
+            "band": "high-risk",
+            "category": "asa",
+            "description": "ASA physical status IV"
           }
         ],
         "additionalFlags": [
@@ -675,7 +723,7 @@
             "flagId": "F-NEVER-EVENT",
             "category": "never-event",
             "priority": "high",
-            "description": "Never-event candidate: retained-foreign-object",
+            "description": "Never-event candidate: Retained foreign object",
             "suggestedAction": "StEIS reporting; Duty of Candour disclosure; root-cause analysis."
           },
           {
@@ -705,6 +753,412 @@
             "priority": "high",
             "description": "Cardiac or respiratory arrest in theatre",
             "suggestedAction": "NAP7 reporting; debrief; M&M presentation."
+          },
+          {
+            "flagId": "F-ANAESTHETIC-INCIDENT",
+            "category": "anaesthetic-incident",
+            "priority": "high",
+            "description": "Anaesthetic event: Cardiac arrest",
+            "suggestedAction": "Anaesthetist debrief; consider NAP / Datix report."
+          }
+        ]
+      }
+    },
+    {
+      "name": "published-clavien-dindo-iiib",
+      "description": "From the published definition of grade IIIb (Dindo, Demartines and Clavien 2004): a complication needing surgical, endoscopic or radiological intervention under general anaesthesia. Otherwise uneventful. Expect high-risk from R-CD-IIIb alone, not provisional.",
+      "state": {
+        "operation": {
+          "hospital": "City General Hospital",
+          "theatreNumber": "4",
+          "listType": "elective",
+          "caseStartTime": "08:35",
+          "anaesthesiaStartTime": "08:40",
+          "knifeToSkinTime": "09:05",
+          "endOfSurgeryTime": "10:10",
+          "caseEndTime": "10:30",
+          "operationDate": "2026-08-26"
+        },
+        "patient": {
+          "nhsNumber": "943 476 5926",
+          "mrn": "MRN0081934",
+          "firstName": "Carol",
+          "lastName": "Beresford",
+          "dateOfBirth": "1969-05-18",
+          "sex": "female",
+          "weightKg": 78,
+          "heightCm": 164,
+          "allergiesSummary": "No known drug allergies",
+          "consentStatus": "written-consent",
+          "sideMarked": "not-applicable",
+          "whoSignInCompleted": "yes"
+        },
+        "team": {
+          "leadSurgeonName": "Mr David Achebe",
+          "leadSurgeonGmc": "6011223",
+          "firstAssistant": "Ms Farah Iqbal (ST6)",
+          "secondAssistant": "",
+          "anaesthetistName": "Dr Paul Whitmore",
+          "anaesthetistGmc": "5904411",
+          "odp": "Sam Reilly",
+          "scrubNurse": "Nadia Petrov",
+          "circulatingNurse": "Ben Cole",
+          "studentsPresent": "no"
+        },
+        "diagnoses": {
+          "preOperativeDiagnosis": "Symptomatic cholelithiasis",
+          "postOperativeDiagnosis": "Cholelithiasis, chronic cholecystitis",
+          "plannedProcedure": "Laparoscopic cholecystectomy",
+          "procedurePerformed": "Laparoscopic cholecystectomy",
+          "opcs4Codes": "J18.3",
+          "urgency": "elective",
+          "laterality": "not-applicable",
+          "indication": "Recurrent biliary colic with confirmed gallstones on ultrasound"
+        },
+        "anaesthesia": {
+          "type": "general",
+          "airway": "endotracheal-tube",
+          "inductionAgent": "Propofol",
+          "maintenanceAgent": "Sevoflurane",
+          "neuromuscularBlockade": "Rocuronium",
+          "regionalBlockDetails": "",
+          "linesAndMonitoring": "18G IV, standard AAGBI monitoring",
+          "crystalloidMl": 1000,
+          "colloidMl": null,
+          "bloodMl": null,
+          "anaestheticEvent": "none"
+        },
+        "approach": {
+          "patientPosition": "supine",
+          "pressureAreaProtection": "gel pads, heel supports",
+          "prepSolution": "chlorhexidine-2pc",
+          "drapes": "standard four-quadrant",
+          "surgicalApproach": "laparoscopic",
+          "incisionType": "port-sites",
+          "incisionLengthCm": null,
+          "tableTilt": "reverse-trendelenburg",
+          "tourniquetUsed": "no",
+          "tourniquetSite": "",
+          "tourniquetPressureMmHg": null,
+          "tourniquetTimeOn": null,
+          "tourniquetTimeOff": null
+        },
+        "findings": {
+          "techniqueSteps": "Pneumoperitoneum established. Calot's triangle dissected to critical view of safety. Cystic duct and artery clipped and divided. Gallbladder dissected from liver bed and retrieved in a bag.",
+          "pathologyFound": "Thick-walled gallbladder containing multiple small stones",
+          "anatomicalAnomalies": "None",
+          "photographsTaken": "yes",
+          "frozenSectionRequested": "no"
+        },
+        "materials": {
+          "suturesUsed": "3-0 Monocryl to skin",
+          "staplesUsed": "",
+          "clipsUsed": "5 x titanium clips",
+          "meshUsed": "",
+          "screwsUsed": "",
+          "platesUsed": "",
+          "prostheticJoint": "",
+          "vascularGraft": "",
+          "implantLot": "",
+          "implantSerial": "",
+          "implantBatch": "",
+          "implantExpiry": null,
+          "manufacturer": "",
+          "registrySubmitted": ""
+        },
+        "drains": {
+          "drainsPlaced": "no",
+          "drainSite": "",
+          "drainOutputTargetMl": null,
+          "drainRemovalPlan": "",
+          "packsLeftInSitu": "no",
+          "packCount": null,
+          "packRemovalByDate": null,
+          "urinaryCatheter": "no",
+          "ngTube": "no",
+          "specimensSent": "yes",
+          "specimenLabel": "Gallbladder",
+          "specimenContainer": "pot 1",
+          "specimenFixative": "formalin",
+          "specimenDestination": "histopathology",
+          "specimenUrgency": "routine"
+        },
+        "safety": {
+          "swabCountFirst": 10,
+          "swabCountFinal": 10,
+          "swabCountAgreed": "yes",
+          "needleCountFirst": 4,
+          "needleCountFinal": 4,
+          "needleCountAgreed": "yes",
+          "instrumentCountFirst": 42,
+          "instrumentCountFinal": 42,
+          "instrumentCountAgreed": "yes",
+          "countDiscrepancyResolution": "",
+          "estimatedBloodLossMl": 30,
+          "transfusionPrbcUnits": 0,
+          "transfusionFfpUnits": null,
+          "transfusionPlateletsUnits": null,
+          "transfusionCryoUnits": null,
+          "massiveHaemorrhageProtocolActivated": "no",
+          "intraOpComplication": "yes",
+          "complicationDescription": "Dehiscent non-infected wound closed in the operating room under general anaesthesia",
+          "clavienDindoGrade": "IIIb",
+          "neverEventFlagged": "no",
+          "neverEventType": "",
+          "retainedItemSuspected": "no",
+          "conversionToOpen": "no",
+          "intraOpArrest": "no",
+          "equipmentProblem": "no",
+          "sterilityBreach": "no"
+        },
+        "postOp": {
+          "recoveryDestination": "ward",
+          "preOpPlannedDestination": "ward",
+          "monitoringFrequency": "hourly obs for 4 hours then 4-hourly",
+          "ivFluidsPlan": "Discontinue when drinking",
+          "analgesiaPlan": "Regular paracetamol, PRN oramorph",
+          "antibioticsPlan": "No post-op antibiotics indicated",
+          "vteProphylaxisPlan": "Enoxaparin 40 mg tonight; TEDs",
+          "dietPlan": "Free fluids then light diet",
+          "mobilisationPlan": "Mobilise this evening",
+          "woundCarePlan": "Dressings off at 48 hours",
+          "drainRemovalPlan": "",
+          "followUpPlan": "Histology to clinic in 4 weeks",
+          "specialInstructions": "",
+          "whoSignOutCompleted": "yes",
+          "debriefCompleted": "yes"
+        },
+        "summary": {
+          "asaPhysicalStatus": 2,
+          "surgeonOverrideGrade": "",
+          "surgeonOverrideReason": "",
+          "finalAttestation": "yes",
+          "electronicSignature": "D. Achebe",
+          "dictationTimestamp": null
+        }
+      },
+      "expected": {
+        "compositeRisk": "high-risk",
+        "computedCompositeRisk": "high-risk",
+        "provisional": false,
+        "missingItems": [],
+        "surgeonOverride": null,
+        "surgeonOverrideReason": "",
+        "clavienDindoGrade": "IIIb",
+        "asaPhysicalStatus": 2,
+        "bloodLossBand": "minimal",
+        "estimatedBloodLossMl": 30,
+        "countsAgreed": "yes",
+        "firedRules": [
+          {
+            "ruleId": "R-CD-IIIb",
+            "instrument": "clavien-dindo",
+            "grade": "IIIb",
+            "band": "high-risk",
+            "category": "complication",
+            "description": "Clavien–Dindo IIIb: Intervention under general anaesthesia"
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "partly-answered-count-not-recorded",
+      "description": "The uneventful case with the final swab count, the never-event question and the ASA grade left blank. Expect no band, and F-INCOMPLETE naming the never event and the ASA grade and swab count.",
+      "state": {
+        "operation": {
+          "hospital": "City General Hospital",
+          "theatreNumber": "4",
+          "listType": "elective",
+          "caseStartTime": "08:35",
+          "anaesthesiaStartTime": "08:40",
+          "knifeToSkinTime": "09:05",
+          "endOfSurgeryTime": "10:10",
+          "caseEndTime": "10:30",
+          "operationDate": "2026-08-26"
+        },
+        "patient": {
+          "nhsNumber": "943 476 5926",
+          "mrn": "MRN0081934",
+          "firstName": "Carol",
+          "lastName": "Beresford",
+          "dateOfBirth": "1969-05-18",
+          "sex": "female",
+          "weightKg": 78,
+          "heightCm": 164,
+          "allergiesSummary": "No known drug allergies",
+          "consentStatus": "written-consent",
+          "sideMarked": "not-applicable",
+          "whoSignInCompleted": "yes"
+        },
+        "team": {
+          "leadSurgeonName": "Mr David Achebe",
+          "leadSurgeonGmc": "6011223",
+          "firstAssistant": "Ms Farah Iqbal (ST6)",
+          "secondAssistant": "",
+          "anaesthetistName": "Dr Paul Whitmore",
+          "anaesthetistGmc": "5904411",
+          "odp": "Sam Reilly",
+          "scrubNurse": "Nadia Petrov",
+          "circulatingNurse": "Ben Cole",
+          "studentsPresent": "no"
+        },
+        "diagnoses": {
+          "preOperativeDiagnosis": "Symptomatic cholelithiasis",
+          "postOperativeDiagnosis": "Cholelithiasis, chronic cholecystitis",
+          "plannedProcedure": "Laparoscopic cholecystectomy",
+          "procedurePerformed": "Laparoscopic cholecystectomy",
+          "opcs4Codes": "J18.3",
+          "urgency": "elective",
+          "laterality": "not-applicable",
+          "indication": "Recurrent biliary colic with confirmed gallstones on ultrasound"
+        },
+        "anaesthesia": {
+          "type": "general",
+          "airway": "endotracheal-tube",
+          "inductionAgent": "Propofol",
+          "maintenanceAgent": "Sevoflurane",
+          "neuromuscularBlockade": "Rocuronium",
+          "regionalBlockDetails": "",
+          "linesAndMonitoring": "18G IV, standard AAGBI monitoring",
+          "crystalloidMl": 1000,
+          "colloidMl": null,
+          "bloodMl": null,
+          "anaestheticEvent": "none"
+        },
+        "approach": {
+          "patientPosition": "supine",
+          "pressureAreaProtection": "gel pads, heel supports",
+          "prepSolution": "chlorhexidine-2pc",
+          "drapes": "standard four-quadrant",
+          "surgicalApproach": "laparoscopic",
+          "incisionType": "port-sites",
+          "incisionLengthCm": null,
+          "tableTilt": "reverse-trendelenburg",
+          "tourniquetUsed": "no",
+          "tourniquetSite": "",
+          "tourniquetPressureMmHg": null,
+          "tourniquetTimeOn": null,
+          "tourniquetTimeOff": null
+        },
+        "findings": {
+          "techniqueSteps": "Pneumoperitoneum established. Calot's triangle dissected to critical view of safety. Cystic duct and artery clipped and divided. Gallbladder dissected from liver bed and retrieved in a bag.",
+          "pathologyFound": "Thick-walled gallbladder containing multiple small stones",
+          "anatomicalAnomalies": "None",
+          "photographsTaken": "yes",
+          "frozenSectionRequested": "no"
+        },
+        "materials": {
+          "suturesUsed": "3-0 Monocryl to skin",
+          "staplesUsed": "",
+          "clipsUsed": "5 x titanium clips",
+          "meshUsed": "",
+          "screwsUsed": "",
+          "platesUsed": "",
+          "prostheticJoint": "",
+          "vascularGraft": "",
+          "implantLot": "",
+          "implantSerial": "",
+          "implantBatch": "",
+          "implantExpiry": null,
+          "manufacturer": "",
+          "registrySubmitted": ""
+        },
+        "drains": {
+          "drainsPlaced": "no",
+          "drainSite": "",
+          "drainOutputTargetMl": null,
+          "drainRemovalPlan": "",
+          "packsLeftInSitu": "no",
+          "packCount": null,
+          "packRemovalByDate": null,
+          "urinaryCatheter": "no",
+          "ngTube": "no",
+          "specimensSent": "yes",
+          "specimenLabel": "Gallbladder",
+          "specimenContainer": "pot 1",
+          "specimenFixative": "formalin",
+          "specimenDestination": "histopathology",
+          "specimenUrgency": "routine"
+        },
+        "safety": {
+          "swabCountFirst": 10,
+          "swabCountFinal": null,
+          "swabCountAgreed": "",
+          "needleCountFirst": 4,
+          "needleCountFinal": 4,
+          "needleCountAgreed": "yes",
+          "instrumentCountFirst": 42,
+          "instrumentCountFinal": 42,
+          "instrumentCountAgreed": "yes",
+          "countDiscrepancyResolution": "",
+          "estimatedBloodLossMl": 30,
+          "transfusionPrbcUnits": 0,
+          "transfusionFfpUnits": null,
+          "transfusionPlateletsUnits": null,
+          "transfusionCryoUnits": null,
+          "massiveHaemorrhageProtocolActivated": "no",
+          "intraOpComplication": "no",
+          "complicationDescription": "",
+          "clavienDindoGrade": "0",
+          "neverEventFlagged": "",
+          "neverEventType": "",
+          "retainedItemSuspected": "no",
+          "conversionToOpen": "no",
+          "intraOpArrest": "no",
+          "equipmentProblem": "no",
+          "sterilityBreach": "no"
+        },
+        "postOp": {
+          "recoveryDestination": "ward",
+          "preOpPlannedDestination": "ward",
+          "monitoringFrequency": "hourly obs for 4 hours then 4-hourly",
+          "ivFluidsPlan": "Discontinue when drinking",
+          "analgesiaPlan": "Regular paracetamol, PRN oramorph",
+          "antibioticsPlan": "No post-op antibiotics indicated",
+          "vteProphylaxisPlan": "Enoxaparin 40 mg tonight; TEDs",
+          "dietPlan": "Free fluids then light diet",
+          "mobilisationPlan": "Mobilise this evening",
+          "woundCarePlan": "Dressings off at 48 hours",
+          "drainRemovalPlan": "",
+          "followUpPlan": "Histology to clinic in 4 weeks",
+          "specialInstructions": "",
+          "whoSignOutCompleted": "yes",
+          "debriefCompleted": "yes"
+        },
+        "summary": {
+          "asaPhysicalStatus": null,
+          "surgeonOverrideGrade": "",
+          "surgeonOverrideReason": "",
+          "finalAttestation": "yes",
+          "electronicSignature": "D. Achebe",
+          "dictationTimestamp": null
+        }
+      },
+      "expected": {
+        "compositeRisk": "",
+        "computedCompositeRisk": "",
+        "provisional": false,
+        "missingItems": [
+          "swab count agreed",
+          "never event",
+          "ASA physical status"
+        ],
+        "surgeonOverride": null,
+        "surgeonOverrideReason": "",
+        "clavienDindoGrade": "0",
+        "asaPhysicalStatus": null,
+        "bloodLossBand": "minimal",
+        "estimatedBloodLossMl": 30,
+        "countsAgreed": "",
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "flagId": "F-INCOMPLETE",
+            "category": "documentation-gap",
+            "priority": "medium",
+            "description": "3 questions that can raise the risk not answered: swab count agreed, never event, ASA physical status",
+            "suggestedAction": "Answer them before relying on the composite risk."
           }
         ]
       }

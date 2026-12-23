@@ -1,4 +1,4 @@
-import { estimateTenYearRisk, hba1cToPercent, isSmoker } from './types.js';
+import { hba1cToPercent, isSmoker } from './types.js';
 
 // PREVENT risk rules. Each rule mirrors src/lib/engine/risk-rules.ts in
 // the SvelteKit form: high-risk first, then medium, then protective low
@@ -13,7 +13,7 @@ import { estimateTenYearRisk, hba1cToPercent, isSmoker } from './types.js';
  * @property {string} category
  * @property {string} description
  * @property {string} riskLevel
- * @property {(d: AssessmentData) => boolean} evaluate
+ * @property {(d: AssessmentData, risk: {riskCategory: string, provisional: boolean}) => boolean} evaluate
  */
 
 /** @type {RiskRule[]} */
@@ -24,7 +24,7 @@ const allRules = [
     category: 'Overall Risk',
     description: 'Estimated 10-year CVD risk >= 20%',
     riskLevel: 'high',
-    evaluate: (d) => estimateTenYearRisk(d) >= 20.0
+    evaluate: (_d, risk) => risk.riskCategory === 'high'
   },
   {
     id: 'PVT-002',
@@ -82,10 +82,8 @@ const allRules = [
     category: 'Overall Risk',
     description: '10-year risk 7.5-19.9% (intermediate risk)',
     riskLevel: 'medium',
-    evaluate: (d) => {
-      const risk = estimateTenYearRisk(d);
-      return risk >= 7.5 && risk < 20.0;
-    }
+    // Not while provisional: the finished estimate could still be 20% or more.
+    evaluate: (_d, risk) => risk.riskCategory === 'intermediate' && !risk.provisional
   },
   {
     id: 'PVT-007',
@@ -189,7 +187,7 @@ const allRules = [
       d.bloodPressure.systolicBp < 120.0 &&
       d.bloodPressure.diastolicBp !== null &&
       d.bloodPressure.diastolicBp < 80.0 &&
-      d.bloodPressure.onAntihypertensive !== 'yes'
+      d.bloodPressure.onAntihypertensive === 'no'
   },
   {
     id: 'PVT-019',
@@ -213,12 +211,13 @@ const allRules = [
 /**
  * Evaluate all rules against assessment data and return fired rules.
  * @param {AssessmentData} data
+ * @param {{riskCategory: string, provisional: boolean}} risk
  * @returns {FiredRule[]}
  */
-function evaluateRules(data) {
+function evaluateRules(data, risk) {
   const fired = [];
   for (const rule of allRules) {
-    if (rule.evaluate(data)) {
+    if (rule.evaluate(data, risk)) {
       fired.push({
         id: rule.id,
         category: rule.category,

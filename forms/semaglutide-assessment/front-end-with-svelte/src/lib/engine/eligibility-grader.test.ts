@@ -282,3 +282,60 @@ describe('Additional Flags Detection', () => {
     expect(priorities).toEqual(sortedPriorities);
   });
 });
+
+describe('weight management BMI criterion', () => {
+  // 170 cm and 82 kg is BMI 28.4: in the range that needs a comorbidity.
+  function overweight(): AssessmentData {
+    const data = createHealthyPatient();
+    data.indicationGoals.primaryIndication = 'weight-management';
+    data.bodyComposition.heightCm = 170;
+    data.bodyComposition.weightKg = 82;
+    return data;
+  }
+
+  it('is conditional from 27 to under 30 with no comorbidity recorded', () => {
+    const result = evaluateEligibility(overweight());
+    expect(result.bmi).toBe(28.4);
+    expect(result.eligibilityStatus).toBe('Conditional');
+    expect(result.relativeContraindications.map((r) => r.id)).toEqual(['BMI-LOW-002']);
+  });
+
+  it('is eligible from 27 to under 30 with cardiovascular disease', () => {
+    const data = overweight();
+    data.cardiovascularRisk.previousMI = 'yes';
+    expect(evaluateEligibility(data).eligibilityStatus).toBe('Eligible');
+  });
+});
+
+describe('unanswered questions', () => {
+  it('withholds eligible while a contraindication is not answered, and names it', () => {
+    const data = createHealthyPatient();
+    data.contraindicationsScreening.men2Syndrome = '';
+    expect(evaluateEligibility(data).eligibilityStatus).toBe('');
+    const flag = detectAdditionalFlags(data).find((f) => f.id === 'FLAG-INCOMPLETE-001');
+    expect(flag?.message).toContain('Not yet answered: MEN2 syndrome.');
+  });
+
+  it('does not ask men about pregnancy', () => {
+    const data = createHealthyPatient();
+    data.contraindicationsScreening.pregnancyPlanned = '';
+    expect(evaluateEligibility(data).eligibilityStatus).toBe('');
+    data.demographics.sex = 'male';
+    expect(evaluateEligibility(data).eligibilityStatus).toBe('Eligible');
+  });
+
+  it('marks conditional provisional, and ineligible final', () => {
+    const data = createHealthyPatient();
+    data.contraindicationsScreening.allergySemaglutide = '';
+    data.gastrointestinalHistory.gallstoneHistory = 'yes';
+    expect(evaluateEligibility(data)).toMatchObject({
+      eligibilityStatus: 'Conditional',
+      provisional: true
+    });
+    data.contraindicationsScreening.personalHistoryMTC = 'yes';
+    expect(evaluateEligibility(data)).toMatchObject({
+      eligibilityStatus: 'Ineligible',
+      provisional: false
+    });
+  });
+});

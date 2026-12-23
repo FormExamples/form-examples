@@ -12,7 +12,7 @@ CREATE TABLE pregnancy_ultrasound_test_request.pregnancy_ultrasound_test_request
     -- Axis A: appropriateness (ACR Appropriateness Criteria 1-9 scale)
     appropriateness_score INTEGER
         CHECK (appropriateness_score IS NULL OR appropriateness_score BETWEEN 1 AND 9),
-    appropriateness_band VARCHAR(20) NOT NULL DEFAULT ''
+    appropriateness_band VARCHAR(25) NOT NULL DEFAULT ''
         CHECK (appropriateness_band IN ('usually-appropriate', 'may-be-appropriate', 'usually-not-appropriate', '')),
 
     -- Axis B: gestational-age window fit

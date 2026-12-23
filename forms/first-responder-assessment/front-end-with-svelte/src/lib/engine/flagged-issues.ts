@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { missingFitnessAnswers } from './responder-rules';
 
 /**
  * Detects additional flags that should be highlighted for the assessor,
@@ -153,6 +154,17 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-CPD-001',
       category: 'Training',
       message: `CPD shortfall: ${data.cpdTraining.cpdHoursLastYear} of ${data.cpdTraining.cpdHoursRequired} required hours completed`,
+      priority: 'low'
+    });
+  }
+
+  // ─── Completeness (LOW) ────────────────────────────────────
+  const missing = missingFitnessAnswers(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Assessment incomplete - not answered: ${missing.join(', ')}`,
       priority: 'low'
     });
   }

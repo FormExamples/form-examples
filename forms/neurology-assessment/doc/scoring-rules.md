@@ -90,9 +90,10 @@ NIHSS thresholds frequently used in clinical pathways:
 
 The grading engine produces:
 
-- `nihssTotal` — 0–42.
-- `severityBand` — `none` / `minor` / `moderate` / `moderate-severe` /
-  `severe`.
+- `nihssScore` — 0–42, or `null` until all 15 items are scored.
+- `minimumScore` — the points from the scored items.
+- `nihssSeverity` — the band label, or `''` when withheld; `provisional` marks one
+  that the unscored items could raise.
 - Per-item scores for audit and inter-rater reliability monitoring.
 - Flagged issues — last known well time, blood pressure thresholds for
   thrombolysis, contraindications to thrombolysis.

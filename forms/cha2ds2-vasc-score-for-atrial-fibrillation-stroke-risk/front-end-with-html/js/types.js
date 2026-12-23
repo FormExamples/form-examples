@@ -16,8 +16,8 @@
  * @typedef {'paroxysmal' | 'persistent' | 'permanent' | 'flutter' | ''} AtrialFibrillationType
  * @typedef {'female' | 'male' | 'other' | ''} Sex
  * @typedef {'yes' | 'no' | ''} YesNo
- * @typedef {'low' | 'intermediate' | 'high'} RiskBand
- * @typedef {'none' | 'consider' | 'recommended'} AnticoagulationRecommendation
+ * @typedef {'' | 'low' | 'intermediate' | 'high'} RiskBand  - '' = withheld, not enough answers
+ * @typedef {'' | 'none' | 'consider' | 'recommended'} AnticoagulationRecommendation  - '' = withheld
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -97,9 +97,12 @@
  * @property {0 | 2} strokePoint
  * @property {0 | 1} vascularDiseasePoint
  * @property {0 | 1} sexPoint
- * @property {0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9} cha2ds2VascScore
+ * @property {0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | null} cha2ds2VascScore - null until every criterion is answered
+ * @property {number} minimumScore  - unanswered criteria counted as 0
+ * @property {boolean} complete     - every criterion is answered
+ * @property {boolean} provisional  - incomplete, but already above low
  * @property {RiskBand} riskBand
- * @property {number} annualStrokeRatePercent
+ * @property {number | null} annualStrokeRatePercent
  * @property {AnticoagulationRecommendation} anticoagulationRecommendation
  * @property {FiredCriterion[]} firedCriteria
  * @property {FlaggedIssue[]} flaggedIssues
@@ -146,8 +149,30 @@ function riskBandLabel(band) {
     case 'low': return 'Low risk';
     case 'intermediate': return 'Intermediate risk';
     case 'high': return 'High risk';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** The total as shown: final, a lower limit, or not yet available. */
+function scoreText(grade) {
+  if (grade.complete) return `${grade.cha2ds2VascScore} of 9`;
+  return grade.provisional ? `At least ${grade.minimumScore} of 9` : 'No total yet';
+}
+
+/** The band as shown. One that unanswered items can still raise is "at least". */
+function bandText(grade) {
+  const label = riskBandLabel(grade.riskBand);
+  return grade.provisional && grade.riskBand !== 'high'
+    ? `At least ${label.charAt(0).toLowerCase()}${label.slice(1)}`
+    : label;
+}
+
+/** The annual stroke rate as shown. The published rate at a total of 0 is 0. */
+function strokeRateText(grade) {
+  if (grade.annualStrokeRatePercent === null) return 'not available until every criterion is answered';
+  return grade.annualStrokeRatePercent === 0
+    ? '0% in the source cohort'
+    : `~${grade.annualStrokeRatePercent}%`;
 }
 
 /** CSS class hint for the risk-band badge (shared risk palette). */
@@ -166,7 +191,7 @@ function anticoagulationLabel(rec) {
     case 'none': return 'No antithrombotic therapy recommended';
     case 'consider': return 'Consider oral anticoagulation';
     case 'recommended': return 'Oral anticoagulation recommended';
-    default: return '';
+    default: return 'Not available until every criterion is answered';
   }
 }
 
@@ -232,4 +257,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, riskBandLabel, riskBandClass, anticoagulationLabel, clinicianRoleLabel, careSettingLabel, atrialFibrillationTypeLabel, sexLabel, ageBandLabel, priorityLabel };
+export { emptyAssessment, riskBandLabel, scoreText, bandText, strokeRateText, riskBandClass, anticoagulationLabel, clinicianRoleLabel, careSettingLabel, atrialFibrillationTypeLabel, sexLabel, ageBandLabel, priorityLabel };

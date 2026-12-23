@@ -142,8 +142,9 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {number} aq10Score
- * @property {string} aq10Category
+ * @property {number | null} aq10Score  - null until all ten items are answered
+ * @property {number} minimumScore     - points from the answered items
+ * @property {string} aq10Category     - '' when withheld
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp
@@ -227,22 +228,32 @@ function emptyAssessment() {
  * AQ-10 score category label.
  *   0-5  = Below threshold
  *   6-10 = At or above threshold
- * @param {number} score
+ *   ''   = withheld: items are unanswered and the points so far are below 6
+ * @param {number | null} score
+ * @param {number} minimumScore
  */
-function aq10Category(score) {
-  if (score <= 5) return 'Below threshold';
-  return 'At or above threshold';
+function aq10Category(score, minimumScore) {
+  if (minimumScore >= 6) return 'At or above threshold';
+  return score === null ? '' : 'Below threshold';
+}
+
+/** Score for display: "N / 10", "At least N / 10", or "Incomplete". */
+function aq10ScoreDisplay(score, minimumScore) {
+  if (score !== null) return `${score} / 10`;
+  return minimumScore > 0 ? `At least ${minimumScore} / 10` : 'Incomplete';
 }
 
 /**
  * CSS hint class for the AQ-10 score badge.
- * @param {number} score
+ * @param {number | null} score
+ * @param {number} minimumScore
  */
-function aq10ScoreClass(score) {
-  if (score <= 3) return 'aq10-low';
-  if (score <= 5) return 'aq10-mid';
-  if (score <= 8) return 'aq10-high';
+function aq10ScoreClass(score, minimumScore) {
+  if (score === null && minimumScore < 6) return '';
+  if (minimumScore <= 3) return 'aq10-low';
+  if (minimumScore <= 5) return 'aq10-mid';
+  if (minimumScore <= 8) return 'aq10-high';
   return 'aq10-very-high';
 }
 
-export { emptyAssessment, aq10Category, aq10ScoreClass };
+export { emptyAssessment, aq10Category, aq10ScoreDisplay, aq10ScoreClass };

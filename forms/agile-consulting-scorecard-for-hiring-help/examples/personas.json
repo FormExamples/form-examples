@@ -1,7 +1,7 @@
 {
   "engine": "front-end-with-html",
   "graderHint": "gradeScorecard",
-  "note": "Three hand-authored personas for the Agile Consulting Scorecard. gradeScorecard(data) sums 1 point per item whose 'done' is exactly `true` (false, null, and '' all score 0) across 4 manifesto items and 12 principle items, bands the 0-16 total (<=4 low, ===5 borderline, <=10 medium, >=11 high), and returns firedRules for ALL 16 items unconditionally (each { id: 'R-<KEY>', key, answer, points }, even when points is 0) plus additionalFlags shaped { p: priority, cat: category, text } - NOT the {flagId,category,priority,description} shape used elsewhere in this engine family, since this module is a verbatim extraction of the page's original inline script. Six independent flag checks run in a fixed order regardless of score: m4 false -> no-senior-leadership-buyin (high); m1 false OR p1 false -> no-customer-contact (high); m2 false AND p7 false -> no-working-software (high, needs BOTH); p8 false -> no-sustainable-budget (medium); p11 false -> no-self-organization (medium); p12 false -> no-reflection-culture (medium). Regenerate 'expected' with: bin/test-personas agile-consulting-scorecard-for-hiring-help --update",
+  "note": "gradeScorecard(data) counts one point per item whose 'done' is true. The band is read from the total (0-4 low, 5 borderline, 6-10 medium, 11-16 high), withheld while blank items could still make it high, and an upper limit ('provisional') while they could only raise it to a lower band. High with a readiness flag gives hire-with-focus-areas. The scorecard is this form's own (seed.md), so the reference cases are worked by hand from the table in spec section 3. Regenerate 'expected' with: bin/test-personas agile-consulting-scorecard-for-hiring-help --update",
   "personas": [
     {
       "name": "Ready to hire - all 16 items confirmed",
@@ -97,106 +97,165 @@
       },
       "expected": {
         "scoreTotal": 16,
-        "scoreBand": "high",
         "manifestoSubtotal": 4,
         "principlesSubtotal": 12,
-        "recommendation": "Likely ready — trial an engagement and review in ~3 months.",
+        "computedBand": "high",
+        "provisional": false,
+        "missingItems": [],
+        "recommendation": "trial-engagement",
         "firedRules": [
           {
-            "id": "R-M1",
-            "key": "m1",
-            "answer": true,
-            "points": 1
+            "ruleId": "R-MANIFESTO-1",
+            "instrument": "manifesto",
+            "itemNumber": 1,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "individuals-and-interactions",
+            "description": "Every leader is in conversation with customers >=1 hour per week, with weekly results radiated to stakeholders."
           },
           {
-            "id": "R-M2",
-            "key": "m2",
-            "answer": true,
-            "points": 1
+            "ruleId": "R-MANIFESTO-2",
+            "instrument": "manifesto",
+            "itemNumber": 2,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "working-software",
+            "description": "The team has launched a brand-new \"hello world\" program to production and discussed the experience."
           },
           {
-            "id": "R-M3",
-            "key": "m3",
-            "answer": true,
-            "points": 1
+            "ruleId": "R-MANIFESTO-3",
+            "instrument": "manifesto",
+            "itemNumber": 3,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "customer-collaboration",
+            "description": "The organization has bought copies of the customer's favourite book and shared with the team (org spend, not personal)."
           },
           {
-            "id": "R-M4",
-            "key": "m4",
-            "answer": true,
-            "points": 1
+            "ruleId": "R-MANIFESTO-4",
+            "instrument": "manifesto",
+            "itemNumber": 4,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "responding-to-change",
+            "description": "Every senior leader (BoD/CXO/VP/Dir) has read one agile change-management book and shared three takeaways."
           },
           {
-            "id": "R-P1",
-            "key": "p1",
-            "answer": true,
-            "points": 1
+            "ruleId": "R-PRINCIPLES-1",
+            "instrument": "principles",
+            "itemNumber": 5,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "customer-satisfaction",
+            "description": "Every product lead measures customer Net Promoter Score (NPS)."
           },
           {
-            "id": "R-P2",
-            "key": "p2",
-            "answer": true,
-            "points": 1
+            "ruleId": "R-PRINCIPLES-2",
+            "instrument": "principles",
+            "itemNumber": 6,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "welcome-changing-requirements",
+            "description": "The \"hello world\" program has been internationalized to >=1 additional language using the user locale."
           },
           {
-            "id": "R-P3",
-            "key": "p3",
-            "answer": true,
-            "points": 1
+            "ruleId": "R-PRINCIPLES-3",
+            "instrument": "principles",
+            "itemNumber": 7,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "deliver-frequently",
+            "description": "The internationalized \"hello world\" version has been launched to production and verified by a native speaker."
           },
           {
-            "id": "R-P4",
-            "key": "p4",
-            "answer": true,
-            "points": 1
+            "ruleId": "R-PRINCIPLES-4",
+            "instrument": "principles",
+            "itemNumber": 8,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "business-and-developers-together",
+            "description": "Commitment is in place from every product / project / programme / practice lead."
           },
           {
-            "id": "R-P5",
-            "key": "p5",
-            "answer": true,
-            "points": 1
+            "ruleId": "R-PRINCIPLES-5",
+            "instrument": "principles",
+            "itemNumber": 9,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "motivated-individuals",
+            "description": "A 3-amigos team (business + dev + test) has shipped a real new MVP within 30 days and on budget."
           },
           {
-            "id": "R-P6",
-            "key": "p6",
-            "answer": true,
-            "points": 1
+            "ruleId": "R-PRINCIPLES-6",
+            "instrument": "principles",
+            "itemNumber": 10,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "face-to-face",
+            "description": "Every product owner has committed to >=50% face-to-face time (or weekly-video equivalent for remote teams)."
           },
           {
-            "id": "R-P7",
-            "key": "p7",
-            "answer": true,
-            "points": 1
+            "ruleId": "R-PRINCIPLES-7",
+            "instrument": "principles",
+            "itemNumber": 11,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "working-software-is-primary-measure",
+            "description": "A new \"fizz buzz\" program has been created and shipped to production."
           },
           {
-            "id": "R-P8",
-            "key": "p8",
-            "answer": true,
-            "points": 1
+            "ruleId": "R-PRINCIPLES-8",
+            "instrument": "principles",
+            "itemNumber": 12,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "sustainable-pace",
+            "description": "All staff have a sustaining budget for >=1 year secured."
           },
           {
-            "id": "R-P9",
-            "key": "p9",
-            "answer": true,
-            "points": 1
+            "ruleId": "R-PRINCIPLES-9",
+            "instrument": "principles",
+            "itemNumber": 13,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "technical-excellence",
+            "description": "Quality-attribute metrics are wired into pre-commit hooks and continuous integration."
           },
           {
-            "id": "R-P10",
-            "key": "p10",
-            "answer": true,
-            "points": 1
+            "ruleId": "R-PRINCIPLES-10",
+            "instrument": "principles",
+            "itemNumber": 14,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "simplicity",
+            "description": "Every product team has >=2 people with process-improvement skills (Lean / Six Sigma / VSM / TPS / TPC)."
           },
           {
-            "id": "R-P11",
-            "key": "p11",
-            "answer": true,
-            "points": 1
+            "ruleId": "R-PRINCIPLES-11",
+            "instrument": "principles",
+            "itemNumber": 15,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "self-organizing-teams",
+            "description": "A 5-point Likert \"our team is self-organizing\" averages \"Agree\" or better."
           },
           {
-            "id": "R-P12",
-            "key": "p12",
-            "answer": true,
-            "points": 1
+            "ruleId": "R-PRINCIPLES-12",
+            "instrument": "principles",
+            "itemNumber": 16,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "reflection",
+            "description": "Every leader has shared their previous 2 retrospectives with all stakeholders."
+          },
+          {
+            "ruleId": "R-COMPOSITE-HIGH",
+            "instrument": "composite",
+            "itemNumber": null,
+            "grade": "",
+            "pointsAwarded": 0,
+            "category": "composite",
+            "description": "Total 16/16 places the organization in the \"high\" readiness band."
           }
         ],
         "additionalFlags": []
@@ -296,133 +355,202 @@
       },
       "expected": {
         "scoreTotal": 5,
-        "scoreBand": "borderline",
         "manifestoSubtotal": 2,
         "principlesSubtotal": 3,
-        "recommendation": "Borderline — do your agile homework first; revisit in ~3 months.",
+        "computedBand": "borderline",
+        "provisional": false,
+        "missingItems": [],
+        "recommendation": "do-homework-first",
         "firedRules": [
           {
-            "id": "R-M1",
-            "key": "m1",
-            "answer": true,
-            "points": 1
+            "ruleId": "R-MANIFESTO-1",
+            "instrument": "manifesto",
+            "itemNumber": 1,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "individuals-and-interactions",
+            "description": "Every leader is in conversation with customers >=1 hour per week, with weekly results radiated to stakeholders."
           },
           {
-            "id": "R-M2",
-            "key": "m2",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-MANIFESTO-2",
+            "instrument": "manifesto",
+            "itemNumber": 2,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "working-software",
+            "description": "The team has launched a brand-new \"hello world\" program to production and discussed the experience."
           },
           {
-            "id": "R-M3",
-            "key": "m3",
-            "answer": true,
-            "points": 1
+            "ruleId": "R-MANIFESTO-3",
+            "instrument": "manifesto",
+            "itemNumber": 3,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "customer-collaboration",
+            "description": "The organization has bought copies of the customer's favourite book and shared with the team (org spend, not personal)."
           },
           {
-            "id": "R-M4",
-            "key": "m4",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-MANIFESTO-4",
+            "instrument": "manifesto",
+            "itemNumber": 4,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "responding-to-change",
+            "description": "Every senior leader (BoD/CXO/VP/Dir) has read one agile change-management book and shared three takeaways."
           },
           {
-            "id": "R-P1",
-            "key": "p1",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-PRINCIPLES-1",
+            "instrument": "principles",
+            "itemNumber": 5,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "customer-satisfaction",
+            "description": "Every product lead measures customer Net Promoter Score (NPS)."
           },
           {
-            "id": "R-P2",
-            "key": "p2",
-            "answer": true,
-            "points": 1
+            "ruleId": "R-PRINCIPLES-2",
+            "instrument": "principles",
+            "itemNumber": 6,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "welcome-changing-requirements",
+            "description": "The \"hello world\" program has been internationalized to >=1 additional language using the user locale."
           },
           {
-            "id": "R-P3",
-            "key": "p3",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-PRINCIPLES-3",
+            "instrument": "principles",
+            "itemNumber": 7,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "deliver-frequently",
+            "description": "The internationalized \"hello world\" version has been launched to production and verified by a native speaker."
           },
           {
-            "id": "R-P4",
-            "key": "p4",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-PRINCIPLES-4",
+            "instrument": "principles",
+            "itemNumber": 8,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "business-and-developers-together",
+            "description": "Commitment is in place from every product / project / programme / practice lead."
           },
           {
-            "id": "R-P5",
-            "key": "p5",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-PRINCIPLES-5",
+            "instrument": "principles",
+            "itemNumber": 9,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "motivated-individuals",
+            "description": "A 3-amigos team (business + dev + test) has shipped a real new MVP within 30 days and on budget."
           },
           {
-            "id": "R-P6",
-            "key": "p6",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-PRINCIPLES-6",
+            "instrument": "principles",
+            "itemNumber": 10,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "face-to-face",
+            "description": "Every product owner has committed to >=50% face-to-face time (or weekly-video equivalent for remote teams)."
           },
           {
-            "id": "R-P7",
-            "key": "p7",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-PRINCIPLES-7",
+            "instrument": "principles",
+            "itemNumber": 11,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "working-software-is-primary-measure",
+            "description": "A new \"fizz buzz\" program has been created and shipped to production."
           },
           {
-            "id": "R-P8",
-            "key": "p8",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-PRINCIPLES-8",
+            "instrument": "principles",
+            "itemNumber": 12,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "sustainable-pace",
+            "description": "All staff have a sustaining budget for >=1 year secured."
           },
           {
-            "id": "R-P9",
-            "key": "p9",
-            "answer": true,
-            "points": 1
+            "ruleId": "R-PRINCIPLES-9",
+            "instrument": "principles",
+            "itemNumber": 13,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "technical-excellence",
+            "description": "Quality-attribute metrics are wired into pre-commit hooks and continuous integration."
           },
           {
-            "id": "R-P10",
-            "key": "p10",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-PRINCIPLES-10",
+            "instrument": "principles",
+            "itemNumber": 14,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "simplicity",
+            "description": "Every product team has >=2 people with process-improvement skills (Lean / Six Sigma / VSM / TPS / TPC)."
           },
           {
-            "id": "R-P11",
-            "key": "p11",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-PRINCIPLES-11",
+            "instrument": "principles",
+            "itemNumber": 15,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "self-organizing-teams",
+            "description": "A 5-point Likert \"our team is self-organizing\" averages \"Agree\" or better."
           },
           {
-            "id": "R-P12",
-            "key": "p12",
-            "answer": true,
-            "points": 1
+            "ruleId": "R-PRINCIPLES-12",
+            "instrument": "principles",
+            "itemNumber": 16,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "reflection",
+            "description": "Every leader has shared their previous 2 retrospectives with all stakeholders."
+          },
+          {
+            "ruleId": "R-COMPOSITE-BORDERLINE",
+            "instrument": "composite",
+            "itemNumber": null,
+            "grade": "",
+            "pointsAwarded": 0,
+            "category": "composite",
+            "description": "Total 5/16 places the organization in the \"borderline\" readiness band."
           }
         ],
         "additionalFlags": [
           {
-            "p": "high",
-            "cat": "no-senior-leadership-buyin",
-            "text": "No senior leader has read an agile change-management book and shared takeaways."
+            "flagId": "F-NO-SENIOR-LEADERSHIP-BUYIN-001",
+            "category": "no-senior-leadership-buyin",
+            "priority": "high",
+            "description": "Manifesto 4 not satisfied: no senior leader has read an agile change-management book and shared takeaways.",
+            "suggestedAction": "Have every BoD/CXO/VP/Director read one agile change book and present three takeaways before procurement."
           },
           {
-            "p": "high",
-            "cat": "no-customer-contact",
-            "text": "Customer-contact gap: leaders are not in regular conversation with customers, or NPS is not measured."
+            "flagId": "F-NO-CUSTOMER-CONTACT-001",
+            "category": "no-customer-contact",
+            "priority": "high",
+            "description": "Customer-contact gap: leaders are not in regular conversation with customers, or NPS is not measured.",
+            "suggestedAction": "Establish weekly customer conversations for every product lead and stand up a basic NPS measurement."
           },
           {
-            "p": "high",
-            "cat": "no-working-software",
-            "text": "Neither \"hello world\" nor \"fizz buzz\" has been launched to production."
+            "flagId": "F-NO-WORKING-SOFTWARE-001",
+            "category": "no-working-software",
+            "priority": "high",
+            "description": "No warm-up programs shipped: neither \"hello world\" nor \"fizz buzz\" has been launched to production.",
+            "suggestedAction": "Run the warm-up exercise: ship \"hello world\" then \"fizz buzz\" to production with a real team and discuss."
           },
           {
-            "p": "medium",
-            "cat": "no-sustainable-budget",
-            "text": "Less than 1 year of staff sustaining budget is secured."
+            "flagId": "F-NO-SUSTAINABLE-BUDGET-001",
+            "category": "no-sustainable-budget",
+            "priority": "medium",
+            "description": "Principle 8 not satisfied: less than 1 year of staff sustaining budget is secured.",
+            "suggestedAction": "Secure a 1-year sustaining budget before engaging consultants, or scope the engagement to budget."
           },
           {
-            "p": "medium",
-            "cat": "no-self-organization",
-            "text": "Self-organization Likert average is below \"Agree\"."
+            "flagId": "F-NO-SELF-ORGANIZATION-001",
+            "category": "no-self-organization",
+            "priority": "medium",
+            "description": "Principle 11 not satisfied: self-organization Likert average is below \"Agree\".",
+            "suggestedAction": "Run a focused self-organization improvement initiative (e.g. The Vanguard Method) before hiring agile coaches."
           }
         ]
       }
@@ -521,138 +649,1306 @@
       },
       "expected": {
         "scoreTotal": 0,
-        "scoreBand": "low",
         "manifestoSubtotal": 0,
         "principlesSubtotal": 0,
-        "recommendation": "Don't hire agile help yet — focus on internal operations first.",
+        "computedBand": "low",
+        "provisional": false,
+        "missingItems": [],
+        "recommendation": "do-not-hire-yet",
         "firedRules": [
           {
-            "id": "R-M1",
-            "key": "m1",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-MANIFESTO-1",
+            "instrument": "manifesto",
+            "itemNumber": 1,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "individuals-and-interactions",
+            "description": "Every leader is in conversation with customers >=1 hour per week, with weekly results radiated to stakeholders."
           },
           {
-            "id": "R-M2",
-            "key": "m2",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-MANIFESTO-2",
+            "instrument": "manifesto",
+            "itemNumber": 2,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "working-software",
+            "description": "The team has launched a brand-new \"hello world\" program to production and discussed the experience."
           },
           {
-            "id": "R-M3",
-            "key": "m3",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-MANIFESTO-3",
+            "instrument": "manifesto",
+            "itemNumber": 3,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "customer-collaboration",
+            "description": "The organization has bought copies of the customer's favourite book and shared with the team (org spend, not personal)."
           },
           {
-            "id": "R-M4",
-            "key": "m4",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-MANIFESTO-4",
+            "instrument": "manifesto",
+            "itemNumber": 4,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "responding-to-change",
+            "description": "Every senior leader (BoD/CXO/VP/Dir) has read one agile change-management book and shared three takeaways."
           },
           {
-            "id": "R-P1",
-            "key": "p1",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-PRINCIPLES-1",
+            "instrument": "principles",
+            "itemNumber": 5,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "customer-satisfaction",
+            "description": "Every product lead measures customer Net Promoter Score (NPS)."
           },
           {
-            "id": "R-P2",
-            "key": "p2",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-PRINCIPLES-2",
+            "instrument": "principles",
+            "itemNumber": 6,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "welcome-changing-requirements",
+            "description": "The \"hello world\" program has been internationalized to >=1 additional language using the user locale."
           },
           {
-            "id": "R-P3",
-            "key": "p3",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-PRINCIPLES-3",
+            "instrument": "principles",
+            "itemNumber": 7,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "deliver-frequently",
+            "description": "The internationalized \"hello world\" version has been launched to production and verified by a native speaker."
           },
           {
-            "id": "R-P4",
-            "key": "p4",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-PRINCIPLES-4",
+            "instrument": "principles",
+            "itemNumber": 8,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "business-and-developers-together",
+            "description": "Commitment is in place from every product / project / programme / practice lead."
           },
           {
-            "id": "R-P5",
-            "key": "p5",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-PRINCIPLES-5",
+            "instrument": "principles",
+            "itemNumber": 9,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "motivated-individuals",
+            "description": "A 3-amigos team (business + dev + test) has shipped a real new MVP within 30 days and on budget."
           },
           {
-            "id": "R-P6",
-            "key": "p6",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-PRINCIPLES-6",
+            "instrument": "principles",
+            "itemNumber": 10,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "face-to-face",
+            "description": "Every product owner has committed to >=50% face-to-face time (or weekly-video equivalent for remote teams)."
           },
           {
-            "id": "R-P7",
-            "key": "p7",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-PRINCIPLES-7",
+            "instrument": "principles",
+            "itemNumber": 11,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "working-software-is-primary-measure",
+            "description": "A new \"fizz buzz\" program has been created and shipped to production."
           },
           {
-            "id": "R-P8",
-            "key": "p8",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-PRINCIPLES-8",
+            "instrument": "principles",
+            "itemNumber": 12,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "sustainable-pace",
+            "description": "All staff have a sustaining budget for >=1 year secured."
           },
           {
-            "id": "R-P9",
-            "key": "p9",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-PRINCIPLES-9",
+            "instrument": "principles",
+            "itemNumber": 13,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "technical-excellence",
+            "description": "Quality-attribute metrics are wired into pre-commit hooks and continuous integration."
           },
           {
-            "id": "R-P10",
-            "key": "p10",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-PRINCIPLES-10",
+            "instrument": "principles",
+            "itemNumber": 14,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "simplicity",
+            "description": "Every product team has >=2 people with process-improvement skills (Lean / Six Sigma / VSM / TPS / TPC)."
           },
           {
-            "id": "R-P11",
-            "key": "p11",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-PRINCIPLES-11",
+            "instrument": "principles",
+            "itemNumber": 15,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "self-organizing-teams",
+            "description": "A 5-point Likert \"our team is self-organizing\" averages \"Agree\" or better."
           },
           {
-            "id": "R-P12",
-            "key": "p12",
-            "answer": false,
-            "points": 0
+            "ruleId": "R-PRINCIPLES-12",
+            "instrument": "principles",
+            "itemNumber": 16,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "reflection",
+            "description": "Every leader has shared their previous 2 retrospectives with all stakeholders."
+          },
+          {
+            "ruleId": "R-COMPOSITE-LOW",
+            "instrument": "composite",
+            "itemNumber": null,
+            "grade": "",
+            "pointsAwarded": 0,
+            "category": "composite",
+            "description": "Total 0/16 places the organization in the \"low\" readiness band."
           }
         ],
         "additionalFlags": [
           {
-            "p": "high",
-            "cat": "no-senior-leadership-buyin",
-            "text": "No senior leader has read an agile change-management book and shared takeaways."
+            "flagId": "F-NO-SENIOR-LEADERSHIP-BUYIN-001",
+            "category": "no-senior-leadership-buyin",
+            "priority": "high",
+            "description": "Manifesto 4 not satisfied: no senior leader has read an agile change-management book and shared takeaways.",
+            "suggestedAction": "Have every BoD/CXO/VP/Director read one agile change book and present three takeaways before procurement."
           },
           {
-            "p": "high",
-            "cat": "no-customer-contact",
-            "text": "Customer-contact gap: leaders are not in regular conversation with customers, or NPS is not measured."
+            "flagId": "F-NO-CUSTOMER-CONTACT-001",
+            "category": "no-customer-contact",
+            "priority": "high",
+            "description": "Customer-contact gap: leaders are not in regular conversation with customers, or NPS is not measured.",
+            "suggestedAction": "Establish weekly customer conversations for every product lead and stand up a basic NPS measurement."
           },
           {
-            "p": "high",
-            "cat": "no-working-software",
-            "text": "Neither \"hello world\" nor \"fizz buzz\" has been launched to production."
+            "flagId": "F-NO-WORKING-SOFTWARE-001",
+            "category": "no-working-software",
+            "priority": "high",
+            "description": "No warm-up programs shipped: neither \"hello world\" nor \"fizz buzz\" has been launched to production.",
+            "suggestedAction": "Run the warm-up exercise: ship \"hello world\" then \"fizz buzz\" to production with a real team and discuss."
           },
           {
-            "p": "medium",
-            "cat": "no-sustainable-budget",
-            "text": "Less than 1 year of staff sustaining budget is secured."
+            "flagId": "F-NO-SUSTAINABLE-BUDGET-001",
+            "category": "no-sustainable-budget",
+            "priority": "medium",
+            "description": "Principle 8 not satisfied: less than 1 year of staff sustaining budget is secured.",
+            "suggestedAction": "Secure a 1-year sustaining budget before engaging consultants, or scope the engagement to budget."
           },
           {
-            "p": "medium",
-            "cat": "no-self-organization",
-            "text": "Self-organization Likert average is below \"Agree\"."
+            "flagId": "F-NO-SELF-ORGANIZATION-001",
+            "category": "no-self-organization",
+            "priority": "medium",
+            "description": "Principle 11 not satisfied: self-organization Likert average is below \"Agree\".",
+            "suggestedAction": "Run a focused self-organization improvement initiative (e.g. The Vanguard Method) before hiring agile coaches."
           },
           {
-            "p": "medium",
-            "cat": "no-reflection-culture",
-            "text": "Leaders are not running or sharing retrospectives."
+            "flagId": "F-NO-REFLECTION-CULTURE-001",
+            "category": "no-reflection-culture",
+            "priority": "medium",
+            "description": "Principle 12 not satisfied: leaders are not running or sharing retrospectives.",
+            "suggestedAction": "Establish a regular leader-level retrospective cadence and require sharing the last two with stakeholders."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hand-worked-medium-nine",
+      "description": "Manifesto 1, 2, 4 and principles 2, 3, 4, 6, 8, 12 are yes: 3 + 6 = 9, medium by the table. Flags: principle 1 no (customer contact), principle 11 no (self-organization). Manifesto 2 is yes, so no working-software flag.",
+      "state": {
+        "organization": {
+          "organizationName": "Example Organization",
+          "sector": "",
+          "sizeBand": ""
+        },
+        "respondent": {
+          "respondentName": "",
+          "respondentEmail": "",
+          "role": ""
+        },
+        "assessment": {
+          "assessmentDate": "",
+          "status": "draft"
+        },
+        "manifesto": {
+          "m1": {
+            "done": true,
+            "evidence": ""
+          },
+          "m2": {
+            "done": true,
+            "evidence": ""
+          },
+          "m3": {
+            "done": false,
+            "evidence": ""
+          },
+          "m4": {
+            "done": true,
+            "evidence": ""
+          }
+        },
+        "principles": {
+          "p1": {
+            "done": false,
+            "evidence": ""
+          },
+          "p2": {
+            "done": true,
+            "evidence": ""
+          },
+          "p3": {
+            "done": true,
+            "evidence": ""
+          },
+          "p4": {
+            "done": true,
+            "evidence": ""
+          },
+          "p5": {
+            "done": false,
+            "evidence": ""
+          },
+          "p6": {
+            "done": true,
+            "evidence": ""
+          },
+          "p7": {
+            "done": false,
+            "evidence": ""
+          },
+          "p8": {
+            "done": true,
+            "evidence": ""
+          },
+          "p9": {
+            "done": false,
+            "evidence": ""
+          },
+          "p10": {
+            "done": false,
+            "evidence": ""
+          },
+          "p11": {
+            "done": false,
+            "evidence": ""
+          },
+          "p12": {
+            "done": true,
+            "evidence": ""
+          }
+        },
+        "signoff": {
+          "override": "",
+          "overrideReason": "",
+          "signedBy": ""
+        }
+      },
+      "expected": {
+        "scoreTotal": 9,
+        "manifestoSubtotal": 3,
+        "principlesSubtotal": 6,
+        "computedBand": "medium",
+        "provisional": false,
+        "missingItems": [],
+        "recommendation": "do-homework-first",
+        "firedRules": [
+          {
+            "ruleId": "R-MANIFESTO-1",
+            "instrument": "manifesto",
+            "itemNumber": 1,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "individuals-and-interactions",
+            "description": "Every leader is in conversation with customers >=1 hour per week, with weekly results radiated to stakeholders."
+          },
+          {
+            "ruleId": "R-MANIFESTO-2",
+            "instrument": "manifesto",
+            "itemNumber": 2,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "working-software",
+            "description": "The team has launched a brand-new \"hello world\" program to production and discussed the experience."
+          },
+          {
+            "ruleId": "R-MANIFESTO-3",
+            "instrument": "manifesto",
+            "itemNumber": 3,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "customer-collaboration",
+            "description": "The organization has bought copies of the customer's favourite book and shared with the team (org spend, not personal)."
+          },
+          {
+            "ruleId": "R-MANIFESTO-4",
+            "instrument": "manifesto",
+            "itemNumber": 4,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "responding-to-change",
+            "description": "Every senior leader (BoD/CXO/VP/Dir) has read one agile change-management book and shared three takeaways."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-1",
+            "instrument": "principles",
+            "itemNumber": 5,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "customer-satisfaction",
+            "description": "Every product lead measures customer Net Promoter Score (NPS)."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-2",
+            "instrument": "principles",
+            "itemNumber": 6,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "welcome-changing-requirements",
+            "description": "The \"hello world\" program has been internationalized to >=1 additional language using the user locale."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-3",
+            "instrument": "principles",
+            "itemNumber": 7,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "deliver-frequently",
+            "description": "The internationalized \"hello world\" version has been launched to production and verified by a native speaker."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-4",
+            "instrument": "principles",
+            "itemNumber": 8,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "business-and-developers-together",
+            "description": "Commitment is in place from every product / project / programme / practice lead."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-5",
+            "instrument": "principles",
+            "itemNumber": 9,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "motivated-individuals",
+            "description": "A 3-amigos team (business + dev + test) has shipped a real new MVP within 30 days and on budget."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-6",
+            "instrument": "principles",
+            "itemNumber": 10,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "face-to-face",
+            "description": "Every product owner has committed to >=50% face-to-face time (or weekly-video equivalent for remote teams)."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-7",
+            "instrument": "principles",
+            "itemNumber": 11,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "working-software-is-primary-measure",
+            "description": "A new \"fizz buzz\" program has been created and shipped to production."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-8",
+            "instrument": "principles",
+            "itemNumber": 12,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "sustainable-pace",
+            "description": "All staff have a sustaining budget for >=1 year secured."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-9",
+            "instrument": "principles",
+            "itemNumber": 13,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "technical-excellence",
+            "description": "Quality-attribute metrics are wired into pre-commit hooks and continuous integration."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-10",
+            "instrument": "principles",
+            "itemNumber": 14,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "simplicity",
+            "description": "Every product team has >=2 people with process-improvement skills (Lean / Six Sigma / VSM / TPS / TPC)."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-11",
+            "instrument": "principles",
+            "itemNumber": 15,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "self-organizing-teams",
+            "description": "A 5-point Likert \"our team is self-organizing\" averages \"Agree\" or better."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-12",
+            "instrument": "principles",
+            "itemNumber": 16,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "reflection",
+            "description": "Every leader has shared their previous 2 retrospectives with all stakeholders."
+          },
+          {
+            "ruleId": "R-COMPOSITE-MEDIUM",
+            "instrument": "composite",
+            "itemNumber": null,
+            "grade": "",
+            "pointsAwarded": 0,
+            "category": "composite",
+            "description": "Total 9/16 places the organization in the \"medium\" readiness band."
+          }
+        ],
+        "additionalFlags": [
+          {
+            "flagId": "F-NO-CUSTOMER-CONTACT-001",
+            "category": "no-customer-contact",
+            "priority": "high",
+            "description": "Customer-contact gap: leaders are not in regular conversation with customers, or NPS is not measured.",
+            "suggestedAction": "Establish weekly customer conversations for every product lead and stand up a basic NPS measurement."
+          },
+          {
+            "flagId": "F-NO-SELF-ORGANIZATION-001",
+            "category": "no-self-organization",
+            "priority": "medium",
+            "description": "Principle 11 not satisfied: self-organization Likert average is below \"Agree\".",
+            "suggestedAction": "Run a focused self-organization improvement initiative (e.g. The Vanguard Method) before hiring agile coaches."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hand-worked-high-with-one-gap",
+      "description": "Every item yes but principle 8 (budget): 15, high, one medium flag, so the recommendation is to start with the flagged area.",
+      "state": {
+        "organization": {
+          "organizationName": "Example Organization",
+          "sector": "",
+          "sizeBand": ""
+        },
+        "respondent": {
+          "respondentName": "",
+          "respondentEmail": "",
+          "role": ""
+        },
+        "assessment": {
+          "assessmentDate": "",
+          "status": "draft"
+        },
+        "manifesto": {
+          "m1": {
+            "done": true,
+            "evidence": ""
+          },
+          "m2": {
+            "done": true,
+            "evidence": ""
+          },
+          "m3": {
+            "done": true,
+            "evidence": ""
+          },
+          "m4": {
+            "done": true,
+            "evidence": ""
+          }
+        },
+        "principles": {
+          "p1": {
+            "done": true,
+            "evidence": ""
+          },
+          "p2": {
+            "done": true,
+            "evidence": ""
+          },
+          "p3": {
+            "done": true,
+            "evidence": ""
+          },
+          "p4": {
+            "done": true,
+            "evidence": ""
+          },
+          "p5": {
+            "done": true,
+            "evidence": ""
+          },
+          "p6": {
+            "done": true,
+            "evidence": ""
+          },
+          "p7": {
+            "done": true,
+            "evidence": ""
+          },
+          "p8": {
+            "done": false,
+            "evidence": ""
+          },
+          "p9": {
+            "done": true,
+            "evidence": ""
+          },
+          "p10": {
+            "done": true,
+            "evidence": ""
+          },
+          "p11": {
+            "done": true,
+            "evidence": ""
+          },
+          "p12": {
+            "done": true,
+            "evidence": ""
+          }
+        },
+        "signoff": {
+          "override": "",
+          "overrideReason": "",
+          "signedBy": ""
+        }
+      },
+      "expected": {
+        "scoreTotal": 15,
+        "manifestoSubtotal": 4,
+        "principlesSubtotal": 11,
+        "computedBand": "high",
+        "provisional": false,
+        "missingItems": [],
+        "recommendation": "hire-with-focus-areas",
+        "firedRules": [
+          {
+            "ruleId": "R-MANIFESTO-1",
+            "instrument": "manifesto",
+            "itemNumber": 1,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "individuals-and-interactions",
+            "description": "Every leader is in conversation with customers >=1 hour per week, with weekly results radiated to stakeholders."
+          },
+          {
+            "ruleId": "R-MANIFESTO-2",
+            "instrument": "manifesto",
+            "itemNumber": 2,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "working-software",
+            "description": "The team has launched a brand-new \"hello world\" program to production and discussed the experience."
+          },
+          {
+            "ruleId": "R-MANIFESTO-3",
+            "instrument": "manifesto",
+            "itemNumber": 3,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "customer-collaboration",
+            "description": "The organization has bought copies of the customer's favourite book and shared with the team (org spend, not personal)."
+          },
+          {
+            "ruleId": "R-MANIFESTO-4",
+            "instrument": "manifesto",
+            "itemNumber": 4,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "responding-to-change",
+            "description": "Every senior leader (BoD/CXO/VP/Dir) has read one agile change-management book and shared three takeaways."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-1",
+            "instrument": "principles",
+            "itemNumber": 5,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "customer-satisfaction",
+            "description": "Every product lead measures customer Net Promoter Score (NPS)."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-2",
+            "instrument": "principles",
+            "itemNumber": 6,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "welcome-changing-requirements",
+            "description": "The \"hello world\" program has been internationalized to >=1 additional language using the user locale."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-3",
+            "instrument": "principles",
+            "itemNumber": 7,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "deliver-frequently",
+            "description": "The internationalized \"hello world\" version has been launched to production and verified by a native speaker."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-4",
+            "instrument": "principles",
+            "itemNumber": 8,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "business-and-developers-together",
+            "description": "Commitment is in place from every product / project / programme / practice lead."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-5",
+            "instrument": "principles",
+            "itemNumber": 9,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "motivated-individuals",
+            "description": "A 3-amigos team (business + dev + test) has shipped a real new MVP within 30 days and on budget."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-6",
+            "instrument": "principles",
+            "itemNumber": 10,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "face-to-face",
+            "description": "Every product owner has committed to >=50% face-to-face time (or weekly-video equivalent for remote teams)."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-7",
+            "instrument": "principles",
+            "itemNumber": 11,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "working-software-is-primary-measure",
+            "description": "A new \"fizz buzz\" program has been created and shipped to production."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-8",
+            "instrument": "principles",
+            "itemNumber": 12,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "sustainable-pace",
+            "description": "All staff have a sustaining budget for >=1 year secured."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-9",
+            "instrument": "principles",
+            "itemNumber": 13,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "technical-excellence",
+            "description": "Quality-attribute metrics are wired into pre-commit hooks and continuous integration."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-10",
+            "instrument": "principles",
+            "itemNumber": 14,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "simplicity",
+            "description": "Every product team has >=2 people with process-improvement skills (Lean / Six Sigma / VSM / TPS / TPC)."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-11",
+            "instrument": "principles",
+            "itemNumber": 15,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "self-organizing-teams",
+            "description": "A 5-point Likert \"our team is self-organizing\" averages \"Agree\" or better."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-12",
+            "instrument": "principles",
+            "itemNumber": 16,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "reflection",
+            "description": "Every leader has shared their previous 2 retrospectives with all stakeholders."
+          },
+          {
+            "ruleId": "R-COMPOSITE-HIGH",
+            "instrument": "composite",
+            "itemNumber": null,
+            "grade": "",
+            "pointsAwarded": 0,
+            "category": "composite",
+            "description": "Total 15/16 places the organization in the \"high\" readiness band."
+          }
+        ],
+        "additionalFlags": [
+          {
+            "flagId": "F-NO-SUSTAINABLE-BUDGET-001",
+            "category": "no-sustainable-budget",
+            "priority": "medium",
+            "description": "Principle 8 not satisfied: less than 1 year of staff sustaining budget is secured.",
+            "suggestedAction": "Secure a 1-year sustaining budget before engaging consultants, or scope the engagement to budget."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-band-withheld",
+      "description": "7 yes, 3 no, 6 blank: between 7 (medium) and 13 (high), so the band and recommendation are withheld. The self-organization flag does not wait.",
+      "state": {
+        "organization": {
+          "organizationName": "Example Organization",
+          "sector": "",
+          "sizeBand": ""
+        },
+        "respondent": {
+          "respondentName": "",
+          "respondentEmail": "",
+          "role": ""
+        },
+        "assessment": {
+          "assessmentDate": "",
+          "status": "draft"
+        },
+        "manifesto": {
+          "m1": {
+            "done": true,
+            "evidence": ""
+          },
+          "m2": {
+            "done": true,
+            "evidence": ""
+          },
+          "m3": {
+            "done": true,
+            "evidence": ""
+          },
+          "m4": {
+            "done": true,
+            "evidence": ""
+          }
+        },
+        "principles": {
+          "p1": {
+            "done": true,
+            "evidence": ""
+          },
+          "p2": {
+            "done": true,
+            "evidence": ""
+          },
+          "p3": {
+            "done": null,
+            "evidence": ""
+          },
+          "p4": {
+            "done": null,
+            "evidence": ""
+          },
+          "p5": {
+            "done": null,
+            "evidence": ""
+          },
+          "p6": {
+            "done": null,
+            "evidence": ""
+          },
+          "p7": {
+            "done": null,
+            "evidence": ""
+          },
+          "p8": {
+            "done": null,
+            "evidence": ""
+          },
+          "p9": {
+            "done": false,
+            "evidence": ""
+          },
+          "p10": {
+            "done": false,
+            "evidence": ""
+          },
+          "p11": {
+            "done": false,
+            "evidence": ""
+          },
+          "p12": {
+            "done": true,
+            "evidence": ""
+          }
+        },
+        "signoff": {
+          "override": "",
+          "overrideReason": "",
+          "signedBy": ""
+        }
+      },
+      "expected": {
+        "scoreTotal": 7,
+        "manifestoSubtotal": 4,
+        "principlesSubtotal": 3,
+        "computedBand": "",
+        "provisional": false,
+        "missingItems": [
+          "Principle 3",
+          "Principle 4",
+          "Principle 5",
+          "Principle 6",
+          "Principle 7",
+          "Principle 8"
+        ],
+        "recommendation": "",
+        "firedRules": [
+          {
+            "ruleId": "R-MANIFESTO-1",
+            "instrument": "manifesto",
+            "itemNumber": 1,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "individuals-and-interactions",
+            "description": "Every leader is in conversation with customers >=1 hour per week, with weekly results radiated to stakeholders."
+          },
+          {
+            "ruleId": "R-MANIFESTO-2",
+            "instrument": "manifesto",
+            "itemNumber": 2,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "working-software",
+            "description": "The team has launched a brand-new \"hello world\" program to production and discussed the experience."
+          },
+          {
+            "ruleId": "R-MANIFESTO-3",
+            "instrument": "manifesto",
+            "itemNumber": 3,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "customer-collaboration",
+            "description": "The organization has bought copies of the customer's favourite book and shared with the team (org spend, not personal)."
+          },
+          {
+            "ruleId": "R-MANIFESTO-4",
+            "instrument": "manifesto",
+            "itemNumber": 4,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "responding-to-change",
+            "description": "Every senior leader (BoD/CXO/VP/Dir) has read one agile change-management book and shared three takeaways."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-1",
+            "instrument": "principles",
+            "itemNumber": 5,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "customer-satisfaction",
+            "description": "Every product lead measures customer Net Promoter Score (NPS)."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-2",
+            "instrument": "principles",
+            "itemNumber": 6,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "welcome-changing-requirements",
+            "description": "The \"hello world\" program has been internationalized to >=1 additional language using the user locale."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-3",
+            "instrument": "principles",
+            "itemNumber": 7,
+            "grade": "unanswered",
+            "pointsAwarded": 0,
+            "category": "deliver-frequently",
+            "description": "The internationalized \"hello world\" version has been launched to production and verified by a native speaker."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-4",
+            "instrument": "principles",
+            "itemNumber": 8,
+            "grade": "unanswered",
+            "pointsAwarded": 0,
+            "category": "business-and-developers-together",
+            "description": "Commitment is in place from every product / project / programme / practice lead."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-5",
+            "instrument": "principles",
+            "itemNumber": 9,
+            "grade": "unanswered",
+            "pointsAwarded": 0,
+            "category": "motivated-individuals",
+            "description": "A 3-amigos team (business + dev + test) has shipped a real new MVP within 30 days and on budget."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-6",
+            "instrument": "principles",
+            "itemNumber": 10,
+            "grade": "unanswered",
+            "pointsAwarded": 0,
+            "category": "face-to-face",
+            "description": "Every product owner has committed to >=50% face-to-face time (or weekly-video equivalent for remote teams)."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-7",
+            "instrument": "principles",
+            "itemNumber": 11,
+            "grade": "unanswered",
+            "pointsAwarded": 0,
+            "category": "working-software-is-primary-measure",
+            "description": "A new \"fizz buzz\" program has been created and shipped to production."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-8",
+            "instrument": "principles",
+            "itemNumber": 12,
+            "grade": "unanswered",
+            "pointsAwarded": 0,
+            "category": "sustainable-pace",
+            "description": "All staff have a sustaining budget for >=1 year secured."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-9",
+            "instrument": "principles",
+            "itemNumber": 13,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "technical-excellence",
+            "description": "Quality-attribute metrics are wired into pre-commit hooks and continuous integration."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-10",
+            "instrument": "principles",
+            "itemNumber": 14,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "simplicity",
+            "description": "Every product team has >=2 people with process-improvement skills (Lean / Six Sigma / VSM / TPS / TPC)."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-11",
+            "instrument": "principles",
+            "itemNumber": 15,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "self-organizing-teams",
+            "description": "A 5-point Likert \"our team is self-organizing\" averages \"Agree\" or better."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-12",
+            "instrument": "principles",
+            "itemNumber": 16,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "reflection",
+            "description": "Every leader has shared their previous 2 retrospectives with all stakeholders."
+          }
+        ],
+        "additionalFlags": [
+          {
+            "flagId": "F-NO-SELF-ORGANIZATION-001",
+            "category": "no-self-organization",
+            "priority": "medium",
+            "description": "Principle 11 not satisfied: self-organization Likert average is below \"Agree\".",
+            "suggestedAction": "Run a focused self-organization improvement initiative (e.g. The Vanguard Method) before hiring agile coaches."
+          },
+          {
+            "flagId": "F-INCOMPLETE-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Not answered: Principle 3, Principle 4, Principle 5, Principle 6, Principle 7, Principle 8.",
+            "suggestedAction": "Answer every item: the score can only go up, and the band may change."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-at-best-medium",
+      "description": "2 yes, 8 no, 6 blank: 8 at most, so medium at best. Leadership and customer-contact flags do not wait.",
+      "state": {
+        "organization": {
+          "organizationName": "Example Organization",
+          "sector": "",
+          "sizeBand": ""
+        },
+        "respondent": {
+          "respondentName": "",
+          "respondentEmail": "",
+          "role": ""
+        },
+        "assessment": {
+          "assessmentDate": "",
+          "status": "draft"
+        },
+        "manifesto": {
+          "m1": {
+            "done": true,
+            "evidence": ""
+          },
+          "m2": {
+            "done": true,
+            "evidence": ""
+          },
+          "m3": {
+            "done": false,
+            "evidence": ""
+          },
+          "m4": {
+            "done": false,
+            "evidence": ""
+          }
+        },
+        "principles": {
+          "p1": {
+            "done": false,
+            "evidence": ""
+          },
+          "p2": {
+            "done": false,
+            "evidence": ""
+          },
+          "p3": {
+            "done": false,
+            "evidence": ""
+          },
+          "p4": {
+            "done": false,
+            "evidence": ""
+          },
+          "p5": {
+            "done": false,
+            "evidence": ""
+          },
+          "p6": {
+            "done": false,
+            "evidence": ""
+          },
+          "p7": {
+            "done": null,
+            "evidence": ""
+          },
+          "p8": {
+            "done": null,
+            "evidence": ""
+          },
+          "p9": {
+            "done": null,
+            "evidence": ""
+          },
+          "p10": {
+            "done": null,
+            "evidence": ""
+          },
+          "p11": {
+            "done": null,
+            "evidence": ""
+          },
+          "p12": {
+            "done": null,
+            "evidence": ""
+          }
+        },
+        "signoff": {
+          "override": "",
+          "overrideReason": "",
+          "signedBy": ""
+        }
+      },
+      "expected": {
+        "scoreTotal": 2,
+        "manifestoSubtotal": 2,
+        "principlesSubtotal": 0,
+        "computedBand": "medium",
+        "provisional": true,
+        "missingItems": [
+          "Principle 7",
+          "Principle 8",
+          "Principle 9",
+          "Principle 10",
+          "Principle 11",
+          "Principle 12"
+        ],
+        "recommendation": "do-homework-first",
+        "firedRules": [
+          {
+            "ruleId": "R-MANIFESTO-1",
+            "instrument": "manifesto",
+            "itemNumber": 1,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "individuals-and-interactions",
+            "description": "Every leader is in conversation with customers >=1 hour per week, with weekly results radiated to stakeholders."
+          },
+          {
+            "ruleId": "R-MANIFESTO-2",
+            "instrument": "manifesto",
+            "itemNumber": 2,
+            "grade": "yes",
+            "pointsAwarded": 1,
+            "category": "working-software",
+            "description": "The team has launched a brand-new \"hello world\" program to production and discussed the experience."
+          },
+          {
+            "ruleId": "R-MANIFESTO-3",
+            "instrument": "manifesto",
+            "itemNumber": 3,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "customer-collaboration",
+            "description": "The organization has bought copies of the customer's favourite book and shared with the team (org spend, not personal)."
+          },
+          {
+            "ruleId": "R-MANIFESTO-4",
+            "instrument": "manifesto",
+            "itemNumber": 4,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "responding-to-change",
+            "description": "Every senior leader (BoD/CXO/VP/Dir) has read one agile change-management book and shared three takeaways."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-1",
+            "instrument": "principles",
+            "itemNumber": 5,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "customer-satisfaction",
+            "description": "Every product lead measures customer Net Promoter Score (NPS)."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-2",
+            "instrument": "principles",
+            "itemNumber": 6,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "welcome-changing-requirements",
+            "description": "The \"hello world\" program has been internationalized to >=1 additional language using the user locale."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-3",
+            "instrument": "principles",
+            "itemNumber": 7,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "deliver-frequently",
+            "description": "The internationalized \"hello world\" version has been launched to production and verified by a native speaker."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-4",
+            "instrument": "principles",
+            "itemNumber": 8,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "business-and-developers-together",
+            "description": "Commitment is in place from every product / project / programme / practice lead."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-5",
+            "instrument": "principles",
+            "itemNumber": 9,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "motivated-individuals",
+            "description": "A 3-amigos team (business + dev + test) has shipped a real new MVP within 30 days and on budget."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-6",
+            "instrument": "principles",
+            "itemNumber": 10,
+            "grade": "no",
+            "pointsAwarded": 0,
+            "category": "face-to-face",
+            "description": "Every product owner has committed to >=50% face-to-face time (or weekly-video equivalent for remote teams)."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-7",
+            "instrument": "principles",
+            "itemNumber": 11,
+            "grade": "unanswered",
+            "pointsAwarded": 0,
+            "category": "working-software-is-primary-measure",
+            "description": "A new \"fizz buzz\" program has been created and shipped to production."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-8",
+            "instrument": "principles",
+            "itemNumber": 12,
+            "grade": "unanswered",
+            "pointsAwarded": 0,
+            "category": "sustainable-pace",
+            "description": "All staff have a sustaining budget for >=1 year secured."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-9",
+            "instrument": "principles",
+            "itemNumber": 13,
+            "grade": "unanswered",
+            "pointsAwarded": 0,
+            "category": "technical-excellence",
+            "description": "Quality-attribute metrics are wired into pre-commit hooks and continuous integration."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-10",
+            "instrument": "principles",
+            "itemNumber": 14,
+            "grade": "unanswered",
+            "pointsAwarded": 0,
+            "category": "simplicity",
+            "description": "Every product team has >=2 people with process-improvement skills (Lean / Six Sigma / VSM / TPS / TPC)."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-11",
+            "instrument": "principles",
+            "itemNumber": 15,
+            "grade": "unanswered",
+            "pointsAwarded": 0,
+            "category": "self-organizing-teams",
+            "description": "A 5-point Likert \"our team is self-organizing\" averages \"Agree\" or better."
+          },
+          {
+            "ruleId": "R-PRINCIPLES-12",
+            "instrument": "principles",
+            "itemNumber": 16,
+            "grade": "unanswered",
+            "pointsAwarded": 0,
+            "category": "reflection",
+            "description": "Every leader has shared their previous 2 retrospectives with all stakeholders."
+          },
+          {
+            "ruleId": "R-COMPOSITE-MEDIUM",
+            "instrument": "composite",
+            "itemNumber": null,
+            "grade": "",
+            "pointsAwarded": 0,
+            "category": "composite",
+            "description": "Total 2/16 with 6 blank places the organization in the \"medium\" readiness band at best."
+          }
+        ],
+        "additionalFlags": [
+          {
+            "flagId": "F-NO-SENIOR-LEADERSHIP-BUYIN-001",
+            "category": "no-senior-leadership-buyin",
+            "priority": "high",
+            "description": "Manifesto 4 not satisfied: no senior leader has read an agile change-management book and shared takeaways.",
+            "suggestedAction": "Have every BoD/CXO/VP/Director read one agile change book and present three takeaways before procurement."
+          },
+          {
+            "flagId": "F-NO-CUSTOMER-CONTACT-001",
+            "category": "no-customer-contact",
+            "priority": "high",
+            "description": "Customer-contact gap: leaders are not in regular conversation with customers, or NPS is not measured.",
+            "suggestedAction": "Establish weekly customer conversations for every product lead and stand up a basic NPS measurement."
+          },
+          {
+            "flagId": "F-INCOMPLETE-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Not answered: Principle 7, Principle 8, Principle 9, Principle 10, Principle 11, Principle 12.",
+            "suggestedAction": "Answer every item: the score can only go up, and the band may change."
           }
         ]
       }

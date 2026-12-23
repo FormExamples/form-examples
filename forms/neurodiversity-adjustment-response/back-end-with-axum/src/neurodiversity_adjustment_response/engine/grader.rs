@@ -15,7 +15,8 @@
 //! Act 2010 without an adequate reasonableness justification or alternatives
 //! drives Axis B to high-risk, raises `F-DISCRIMINATION-RISK-001`, and
 //! auto-escalates Axis D. The least-alarming band is chosen only when no rule
-//! fires. No side effects.
+//! fires, and is withheld (empty) until an overall decision is recorded. No side
+//! effects.
 
 use super::completeness_rules::grade_completeness;
 use super::flagged_issues::detect_flags;
@@ -35,8 +36,9 @@ pub fn calculate_grade(response: &NeurodiversityAdjustmentResponse) -> GradingRe
     fired_rules.extend(a_rules);
 
     // Axis B — legal / discrimination risk
-    let (legal_risk_band, b_rules) = grade_legal_risk(response);
-    fired_rules.extend(b_rules);
+    let b = grade_legal_risk(response);
+    let legal_risk_band = b.legal_risk_band;
+    fired_rules.extend(b.fired_rules);
 
     // Axis C — completeness
     let (completeness_percent, c_rules) = grade_completeness(response);
@@ -54,6 +56,7 @@ pub fn calculate_grade(response: &NeurodiversityAdjustmentResponse) -> GradingRe
     GradingResult {
         outcome_classification,
         legal_risk_band,
+        provisional: b.provisional,
         completeness_percent,
         follow_up_urgency: d.follow_up_urgency,
         target_timeframe: d.target_timeframe,
@@ -82,6 +85,15 @@ fn derive_recommendation(
     }
     if r.overall_decision == "deferred" && !r.occupational_health_referred {
         return "seek-occupational-health".to_string();
+    }
+    // A decline was made on grounds the engine accepts: there is nothing to
+    // implement, so record it and keep the justification.
+    if r.overall_decision == "declined" {
+        return "record-decline".to_string();
+    }
+    // Nothing has been decided, so there is nothing to implement.
+    if r.overall_decision.is_empty() {
+        return String::new();
     }
     "implement".to_string()
 }

@@ -34,11 +34,15 @@ Generated artefacts (`xml`, `fhir`, `protobuf`, `openapi`, the Axum setup script
     agePoints: 0 | 1 | 2;
     shockPoints: 0 | 1 | 2;
     comorbidityPoints: 0 | 2 | 3;
-    clinicalRockallScore: number;      // 0..7
+    clinicalRockallScore: number | null;  // null until its items are answered
+    minimumClinicalScore: number;
     diagnosisPoints: 0 | 1 | 2;
     stigmataPoints: 0 | 2;
-    fullRockallScore: number | null;   // 0..11 or null (no endoscopy)
-    riskBand: 'low' | 'intermediate' | 'high' | 'clinical-only';
+    fullRockallScore: number | null;   // 0..11 or null (no endoscopy, or incomplete)
+    minimumScore: number;              // unanswered items counted as 0
+    complete: boolean;
+    provisional: boolean;
+    riskBand: '' | 'low' | 'intermediate' | 'high' | 'clinical-only';
     flaggedIssues: FlaggedIssue[];
   }
   ```

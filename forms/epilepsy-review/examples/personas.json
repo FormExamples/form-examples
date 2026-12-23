@@ -149,7 +149,7 @@
             "id": "F-INCOMPLETE-001",
             "category": "incomplete",
             "priority": "low",
-            "description": "Required review domains are not fully documented",
+            "description": "Not documented: Anti-seizure medication and adherence, Triggers, SUDEP risk discussion, Safety (DVLA driving / bathing), Mental health, Care plan",
             "suggestedAction": "Complete the outstanding review domains and set the next review interval."
           }
         ]
@@ -301,7 +301,7 @@
             "id": "F-INCOMPLETE-001",
             "category": "incomplete",
             "priority": "low",
-            "description": "Required review domains are not fully documented",
+            "description": "Not documented: Anti-seizure medication and adherence, Triggers, SUDEP risk discussion, Safety (DVLA driving / bathing), Mental health, Care plan",
             "suggestedAction": "Complete the outstanding review domains and set the next review interval."
           }
         ]
@@ -473,7 +473,159 @@
             "id": "F-INCOMPLETE-001",
             "category": "incomplete",
             "priority": "low",
-            "description": "Required review domains are not fully documented",
+            "description": "Not documented: Anti-seizure medication and adherence, Triggers, SUDEP risk discussion, Safety (DVLA driving / bathing), Mental health, Care plan",
+            "suggestedAction": "Complete the outstanding review domains and set the next review interval."
+          }
+        ]
+      }
+    },
+    {
+      "name": "seizure-free-status-epilepticus-unanswered",
+      "description": "No seizures reported, but status epilepticus since the last review is unanswered: \"seizure-free\" is withheld.",
+      "state": {
+        "context": {
+          "reviewerName": "",
+          "reviewerRole": "",
+          "reviewedAt": "",
+          "careSetting": "",
+          "reviewType": "",
+          "monthsSinceLastReview": null
+        },
+        "profile": {
+          "patientIdentifier": "",
+          "ageBand": "",
+          "sex": "",
+          "epilepsyType": "",
+          "ageAtOnset": null,
+          "yearsSinceDiagnosis": null,
+          "learningDisability": ""
+        },
+        "seizures": {
+          "seizureTypes": "",
+          "seizureFrequency": "none",
+          "lastSeizureDate": "",
+          "seizureFreeMonths": null,
+          "seizureTrend": "seizure-free"
+        },
+        "medication": {
+          "currentAsms": "",
+          "asmAdherence": "",
+          "asmSideEffects": "",
+          "drugLevel": null
+        },
+        "triggers": {
+          "triggers": ""
+        },
+        "sudep": {
+          "sudepDiscussed": ""
+        },
+        "injuries": {
+          "statusEpilepticus": "",
+          "seizureInjury": ""
+        },
+        "safety": {
+          "dvlaEligible": "",
+          "currentlyDriving": "",
+          "bathingAdviceGiven": ""
+        },
+        "childbearing": {
+          "womanOfChildbearingPotential": "",
+          "onValproate": "",
+          "pregnancyPreventionProgramme": "",
+          "folicAcid": "",
+          "contraceptionInteractionReviewed": ""
+        },
+        "mentalHealth": {
+          "mentalHealthConcern": ""
+        },
+        "summary": {
+          "specialistReviewNeeded": "",
+          "nextReviewDue": "",
+          "carePlan": "",
+          "reviewContext": ""
+        }
+      },
+      "expected": {
+        "seizureControl": "",
+        "reviewStatus": "incomplete",
+        "completenessScore": 1,
+        "componentStatuses": [
+          {
+            "component": "seizure",
+            "label": "Seizure type and frequency",
+            "documented": true,
+            "gate": true
+          },
+          {
+            "component": "medication",
+            "label": "Anti-seizure medication and adherence",
+            "documented": false,
+            "gate": true
+          },
+          {
+            "component": "triggers",
+            "label": "Triggers",
+            "documented": false,
+            "gate": false
+          },
+          {
+            "component": "sudep",
+            "label": "SUDEP risk discussion",
+            "documented": false,
+            "gate": false
+          },
+          {
+            "component": "injuries-status",
+            "label": "Injuries and status epilepticus",
+            "documented": false,
+            "gate": false
+          },
+          {
+            "component": "safety",
+            "label": "Safety (DVLA driving / bathing)",
+            "documented": false,
+            "gate": false
+          },
+          {
+            "component": "mental-health",
+            "label": "Mental health",
+            "documented": false,
+            "gate": false
+          },
+          {
+            "component": "care-plan",
+            "label": "Care plan",
+            "documented": false,
+            "gate": false
+          }
+        ],
+        "firedRules": [
+          {
+            "id": "R-SEIZURE-CONTROL-01",
+            "section": "seizure-control",
+            "category": "control-classification",
+            "description": "Seizure control not classified, not answered: Status epilepticus"
+          },
+          {
+            "id": "R-COMPLETENESS-01",
+            "section": "completeness",
+            "category": "required-domain",
+            "description": "A core domain (seizure or medication) is missing — review incomplete"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SUDEP-NOT-DOCUMENTED-001",
+            "category": "sudep-not-documented",
+            "priority": "medium",
+            "description": "SUDEP (Sudden Unexpected Death in Epilepsy) risk discussion not documented",
+            "suggestedAction": "Discuss SUDEP and modifiable risk factors (nocturnal / uncontrolled seizures, adherence) and record it."
+          },
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Not documented: Anti-seizure medication and adherence, Triggers, SUDEP risk discussion, Injuries and status epilepticus, Safety (DVLA driving / bathing), Mental health, Care plan, Status epilepticus",
             "suggestedAction": "Complete the outstanding review domains and set the next review interval."
           }
         ]

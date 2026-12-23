@@ -7,6 +7,7 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">Heart Health Check</h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/heart-health-check/{plural}/new"
@@ -14,8 +15,8 @@
     >
       <h2 class="text-lg font-semibold">Start a new check</h2>
       <p class="mt-2 text-sm text-primary-content/80">
-        Open the step-by-step assessment form. One continuous single-page wizard that estimates the
-        10-year CVD risk and heart age when you submit.
+        Open the step-by-step assessment form. One continuous single-page wizard that records the
+        risk factors and lists findings and flags when you submit.
       </p>
       <span class="mt-4 inline-block text-sm font-semibold">Open the form →</span>
     </a>
@@ -25,8 +26,8 @@
     >
       <h2 class="text-lg font-semibold">Clinician dashboard</h2>
       <p class="mt-2 text-sm text-base-content/70">
-        Browse assessed patients with their computed 10-year risk, heart age, and risk category, and
-        filter by risk category and sex.
+        Browse assessed patients with their QRISK3 input status and flags, and filter by input
+        status and sex.
       </p>
       <span class="mt-4 inline-block text-sm font-semibold text-primary">Open the dashboard →</span>
     </a>
@@ -40,23 +41,23 @@
         <dd class="mt-1 text-base-content/70">
           Capture a structured cardiovascular profile — demographics and ethnicity, blood pressure,
           cholesterol, medical conditions, family history, smoking and alcohol, physical activity
-          and diet, and body measurements — and produce a graded report: 10-year CVD risk, heart
-          age, risk category, fired risk rules, and flagged issues, to support clinician review.
+          and diet, and body measurements — and produce a report of findings, flagged issues, and
+          any QRISK3 inputs still needed, to support clinician review.
         </dd>
       </div>
       <div>
         <dt class="font-semibold text-base-content">Specification</dt>
         <dd class="mt-1 text-base-content/70">
-          Spec-driven: the living domain spec defines the data model, the simplified QRISK3-based
-          scoring engine, the 20 HHC risk rules, and the 13 clinical flag rules. The same engine
-          grades both the form and the dashboard.
+          Spec-driven: the living domain spec defines the data model, the QRISK3 input check, the
+          HHC findings, and the clinical flag rules. The same engine serves both the form and the
+          dashboard.
         </dd>
       </div>
       <div>
         <dt class="font-semibold text-base-content">Documentation</dt>
         <dd class="mt-1 text-base-content/70">
-          Uses a simplified QRISK3-based 10-year cardiovascular risk estimate with heart-age
-          calculation; categories are Low (&lt;10%), Moderate (10–19.9%), and High (≥20%).
+          This form does not calculate a 10-year cardiovascular risk or a heart age. The QRISK3
+          calculator is at <a class="underline" href="https://qrisk.org">https://qrisk.org</a>.
         </dd>
       </div>
     </dl>

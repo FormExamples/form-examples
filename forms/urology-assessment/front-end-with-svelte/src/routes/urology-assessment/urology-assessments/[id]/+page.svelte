@@ -57,12 +57,11 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    const { ipssScore, ipssCategoryLabel, firedRules } = calculateIPSS(assessment.data);
+    const { ipssCategoryLabel, ...grade } = calculateIPSS(assessment.data);
     assessment.result = {
-      ipssScore,
+      ...grade,
       ipssCategory: ipssCategoryLabel,
       qolScore: assessment.data.qualityOfLife.qolScore,
-      firedRules,
       additionalFlags: detectAdditionalFlags(assessment.data),
       timestamp: new Date().toISOString()
     };

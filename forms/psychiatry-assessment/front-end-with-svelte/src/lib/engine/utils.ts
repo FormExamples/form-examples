@@ -12,8 +12,12 @@ export function calculateAge(dob: string): number | null {
   return age;
 }
 
+/** Shown wherever a GAF rating is missing. */
+const GAF_NOT_RECORDED = 'Incomplete - GAF not recorded';
+
 /** GAF score label. */
-export function gafScoreLabel(score: number): string {
+export function gafScoreLabel(score: number | null): string {
+  if (score === null) return GAF_NOT_RECORDED;
   if (score >= 91) return 'GAF 91-100 - Superior functioning';
   if (score >= 81) return 'GAF 81-90 - Absent/minimal symptoms';
   if (score >= 71) return 'GAF 71-80 - Transient/expectable reactions';
@@ -27,7 +31,8 @@ export function gafScoreLabel(score: number): string {
 }
 
 /** GAF score short label (bracket name only). */
-export function gafBracketLabel(score: number): string {
+export function gafBracketLabel(score: number | null): string {
+  if (score === null) return GAF_NOT_RECORDED;
   if (score >= 91) return 'Superior functioning';
   if (score >= 81) return 'Absent/minimal symptoms';
   if (score >= 71) return 'Transient/expectable reactions';
@@ -41,7 +46,8 @@ export function gafBracketLabel(score: number): string {
 }
 
 /** GAF score colour class. */
-export function gafScoreColor(score: number): string {
+export function gafScoreColor(score: number | null): string {
+  if (score === null) return 'bg-base-300 text-base-content border-base-300';
   if (score >= 81) return 'bg-success text-success-content border-success';
   if (score >= 61) return 'bg-warning text-warning-content border-warning';
   if (score >= 41) return 'bg-warning text-warning-content border-warning';

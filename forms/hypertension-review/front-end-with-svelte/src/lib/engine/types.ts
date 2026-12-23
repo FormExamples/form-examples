@@ -20,8 +20,8 @@ export type MonitoringMethod = 'clinic-only' | 'hbpm' | 'abpm' | '';
 export type Adherence = 'good' | 'partial' | 'poor' | '';
 export type SmokingStatus = 'never' | 'ex' | 'current' | '';
 
-export type ControlClass = 'controlled' | 'uncontrolled' | 'severe-uncontrolled';
-export type HypertensionStage = 'none' | 'stage-1' | 'stage-2' | 'stage-3-severe';
+export type ControlClass = 'controlled' | 'uncontrolled' | 'severe-uncontrolled' | '';
+export type HypertensionStage = 'none' | 'stage-1' | 'stage-2' | 'stage-3-severe' | '';
 export type ReviewStatus = 'complete' | 'partial' | 'incomplete';
 export type PrimarySource = 'home' | 'clinic' | 'none';
 export type Priority = 'high' | 'medium' | 'low';

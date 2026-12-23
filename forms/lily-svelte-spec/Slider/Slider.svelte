@@ -50,9 +50,6 @@
     //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
     //   - MDN input type="range": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range
 
-    import { nativeRangeValue } from "../RangeInput/range-value";
-    import { untrack } from "svelte";
-    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
@@ -86,15 +83,6 @@
     // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
     let element: HTMLInputElement | undefined = $state();
 
-    const initialValue = untrack(() => value);
-
-    $effect(() => {
-        if (!element) return;
-        void step;
-        const current = nativeRangeValue(element, value, min, max);
-        if (current !== value) value = current;
-    });
-
     $effect(() =>
         warnMissingName(
             "Slider",
@@ -113,11 +101,9 @@
     type="range"
     aria-label={label || undefined}
     bind:value
-    defaultValue={initialValue}
     {min}
     {max}
     {step}
     {disabled}
     {...restProps}
-    {@attach inputReset(restProps.form, (field) => (value = field.valueAsNumber))}
 />

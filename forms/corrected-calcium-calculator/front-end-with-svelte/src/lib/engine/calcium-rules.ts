@@ -42,7 +42,7 @@ export const classificationRules: ClassificationRule[] = [
     instrument: 'classification',
     band: 'normal',
     category: 'reference-range',
-    description: 'Corrected calcium within 2.20-2.60 mmol/L — normal adult reference range',
+    description: 'Corrected calcium within 2.20–2.60 mmol/L — normal adult reference range',
     evaluate: (c) => c >= LOW && c <= HIGH
   },
   {

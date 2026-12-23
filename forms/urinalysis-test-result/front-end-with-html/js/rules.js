@@ -135,6 +135,8 @@ function hasOnlyIncidentalFinding(r) {
  * - abnormal: any abnormal finding (significant growth, UTI features, dipstick
  *   blood / protein) is present.
  * - normal: no abnormal finding on a satisfactory specimen.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * Returns the classification plus the audit-trail rules that fired.
  * Rule IDs are stable and identical across every front-end and the back-end.
@@ -167,6 +169,7 @@ function classifyResult(r) {
     return { resultClassification: 'inconclusive', firedRules };
   }
 
+  // Before the abnormal rule: a value from an unfit specimen may be an artefact of it.
   if (r.cultureResult === 'mixed-growth-likely-contaminant' && r.impression.trim() === '') {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-02',
@@ -196,6 +199,18 @@ function classifyResult(r) {
       description: 'Only incidental finding(s) present; classified as abnormal (not a normal study).'
     });
     return { resultClassification: 'abnormal', firedRules };
+  }
+
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCOMPLETE-01',
+      axis: 'classification',
+      category: 'incomplete-report',
+      description:
+        'No abnormality is recorded, but the report is incomplete; result classification withheld.'
+    });
+    return { resultClassification: '', firedRules };
   }
 
   firedRules.push({
@@ -288,6 +303,22 @@ function gradeSeverity(r, classification) {
       description: 'Inconclusive study; abnormality severity not established.'
     });
     return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+  }
+
+  // No finding grades the severity, but the report is incomplete: "none" is not yet known.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-SEV-INCOMPLETE-01',
+      axis: 'severity',
+      category: 'incomplete-report',
+      description:
+        'No finding that grades severity is recorded, but the report is incomplete; severity withheld.'
+    });
+    return {
+      abnormalitySeverity: '',
+      reportingCategory: '',
+      firedRules
+    };
   }
 
   firedRules.push({
@@ -493,6 +524,18 @@ function gradeFollowUp(r, classification, severity) {
     };
   }
 
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-FU-INCOMPLETE-01',
+      axis: 'follow-up',
+      category: 'incomplete-report',
+      description:
+        'No escalation rule fired, but the report is incomplete; follow-up advice withheld.'
+    });
+    return { followUpUrgency: '', targetTimeframe: '', recommendedAction: '', firedRules };
+  }
+
   // ─── routine: least-urgent band, no rule fired ───
   firedRules.push({
     ruleId: 'R-FU-ROUTINE-01',
@@ -508,4 +551,45 @@ function gradeFollowUp(r, classification, severity) {
   };
 }
 
-export { isDipstickPositive, isDipstickStrong, hasCriticalFinding, hasSignificantGrowth, hasUtiFeatures, hasAnyAbnormalFinding, hasOnlyIncidentalFinding, classifyResult, gradeSeverity, gradeCompleteness, gradeFollowUp };
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems = [
+  {
+    label: 'specimen condition',
+    recorded: (r) => r.specimenCondition !== ''
+  },
+  {
+    label: 'dipstick results (leucocytes, nitrites, protein, blood and glucose)',
+    recorded: (r) => r.leucocytes !== '' && r.nitrites !== '' && r.protein !== '' && r.blood !== '' && r.glucose !== ''
+  },
+  {
+    label: 'overall result status',
+    recorded: (r) => r.overallResultStatus !== ''
+  },
+  {
+    label: 'finding behind the abnormal status',
+    recorded: (r) =>
+      r.overallResultStatus !== 'abnormal' ||
+      hasSignificantGrowth(r) ||
+      hasUtiFeatures(r) ||
+      hasOnlyIncidentalFinding(r) ||
+      isDipstickPositive(r.blood) ||
+      isDipstickStrong(r.protein)
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/**
+ * Labels of the items still to be recorded before the report can support a normal result.
+ * @returns {string[]}
+ */
+function missingForConclusion(r) {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}
+
+export { isDipstickPositive, isDipstickStrong, hasCriticalFinding, hasSignificantGrowth, hasUtiFeatures, hasAnyAbnormalFinding, hasOnlyIncidentalFinding, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

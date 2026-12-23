@@ -315,9 +315,9 @@ components:
           format: uuid
           description: FK to casualty_card (UNIQUE = 1:1 relationship).
         total_score:
-          type: integer
+          type: [integer, 'null']
           format: int32
-          description: NEWS2 aggregate score (0-20). Sum of 7 parameter scores.
+          description: NEWS2 aggregate score (0-20). Sum of 7 parameter scores. Null while an answer it needs is missing.
         clinical_response:
           type: string
           enum:
@@ -341,7 +341,6 @@ components:
         - created_at
         - updated_at
         - casualty_card_id
-        - total_score
         - clinical_response
         - has_any_single_score_3
         - parameter_scores

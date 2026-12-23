@@ -1,4 +1,5 @@
 import type {
+  GradingResult,
   AnticoagulationRecommendation,
   AtrialFibrillationType,
   CareSetting,
@@ -18,8 +19,33 @@ export function riskBandLabel(band: RiskBand): string {
     case 'high':
       return 'High risk';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** The total as shown: final, a lower limit, or not yet available. */
+export function scoreText(
+  grade: Pick<GradingResult, 'complete' | 'provisional' | 'cha2ds2VascScore' | 'minimumScore'>
+): string {
+  if (grade.complete) return `${grade.cha2ds2VascScore} of 9`;
+  return grade.provisional ? `At least ${grade.minimumScore} of 9` : 'No total yet';
+}
+
+/** The band as shown. One that unanswered items can still raise is "at least". */
+export function bandText(grade: Pick<GradingResult, 'provisional' | 'riskBand'>): string {
+  const label = riskBandLabel(grade.riskBand);
+  return grade.provisional && grade.riskBand !== 'high'
+    ? `At least ${label.charAt(0).toLowerCase()}${label.slice(1)}`
+    : label;
+}
+
+/** The annual stroke rate as shown. The published rate at a total of 0 is 0. */
+export function strokeRateText(grade: Pick<GradingResult, 'annualStrokeRatePercent'>): string {
+  if (grade.annualStrokeRatePercent === null)
+    return 'not available until every criterion is answered';
+  return grade.annualStrokeRatePercent === 0
+    ? '0% in the source cohort'
+    : `~${grade.annualStrokeRatePercent}%`;
 }
 
 /**
@@ -84,7 +110,7 @@ export function anticoagulationLabel(rec: AnticoagulationRecommendation): string
     case 'recommended':
       return 'Oral anticoagulation recommended';
     default:
-      return '';
+      return 'Not available until every criterion is answered';
   }
 }
 

@@ -275,10 +275,10 @@ CREATE TABLE gastroenterology_assessment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES gastroenterology_assessment.assessment(id) ON DELETE CASCADE,
-    severity_score INTEGER NOT NULL DEFAULT 0
+    severity_score INTEGER
         CHECK (severity_score >= 0),
-    severity_level VARCHAR(10) NOT NULL DEFAULT 'mild'
-        CHECK (severity_level IN ('mild', 'moderate', 'severe')),
+    severity_level VARCHAR(15) NOT NULL DEFAULT ''
+        CHECK (severity_level IN ('minimal', 'mild', 'moderate', 'severe', 'very-severe', '')),
     red_flag_count INTEGER NOT NULL DEFAULT 0
         CHECK (red_flag_count >= 0),
     urgent_referral_recommended BOOLEAN NOT NULL DEFAULT FALSE,
@@ -295,9 +295,9 @@ COMMENT ON TABLE gastroenterology_assessment.grade IS
 COMMENT ON COLUMN gastroenterology_assessment.grade.assessment_id IS
     'Foreign key to the parent assessment (unique, enforcing 1:1).';
 COMMENT ON COLUMN gastroenterology_assessment.grade.severity_score IS
-    'Composite GI symptom severity score.';
+    'Composite GI symptom severity score. Null while an answer it needs is missing.';
 COMMENT ON COLUMN gastroenterology_assessment.grade.severity_level IS
-    'Overall severity classification: mild, moderate, or severe.';
+    'Overall severity classification: minimal, mild, moderate, severe, or very-severe. Empty while an answer it needs is missing.';
 COMMENT ON COLUMN gastroenterology_assessment.grade.red_flag_count IS
     'Number of red flag symptoms detected.';
 COMMENT ON COLUMN gastroenterology_assessment.grade.urgent_referral_recommended IS

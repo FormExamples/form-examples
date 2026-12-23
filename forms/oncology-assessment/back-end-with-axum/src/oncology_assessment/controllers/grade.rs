@@ -15,7 +15,7 @@ pub struct Params {
     /// Assessment id.
     pub assessment_id: Uuid,
     /// Ecog score.
-    pub ecog_score: i32,
+    pub ecog_score: Option<i32>,
     /// Ecog category.
     pub ecog_category: String,
     /// Graded at.

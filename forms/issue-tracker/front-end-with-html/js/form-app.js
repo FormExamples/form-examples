@@ -1,5 +1,5 @@
 // Wires the form to the scoring engine and renders the report.
-import { gradeIssue } from './scoring.js';
+import { gradeIssue, priorityDisplay } from './scoring.js';
 
 const form = document.getElementById('issue-form');
 const reportEl = document.getElementById('report');
@@ -165,7 +165,7 @@ function renderReport(data, result) {
 	reportBodyEl.innerHTML = `
 		<p>
 			Composite priority:
-			<span class="composite ${escape(composite)}">${escape(composite)}</span>
+			<span class="composite ${escape(composite)}">${escape(priorityDisplay(result))}</span>
 		</p>
 
 		<h3>Chief complaint</h3>
@@ -177,7 +177,7 @@ function renderReport(data, result) {
 			${scoreRow('Severity of impact', result.scoreBySeverityOfImpact)}
 			${scoreRow('Magnitude of damage', result.scoreByMagnitudeOfDamage)}
 			${scoreRow('Harm grade', result.scoreByHarmGrade)}
-			${scoreRow('Failure condition', result.scoreByFailureCondition)}
+			${scoreRow('Failure condition', result.scoreByFailureCondition || null)}
 			${scoreRow('MoSCoW requirement', result.scoreByMoscowRequirement)}
 			${scoreRow('Frequency %', result.scoreByFrequencyPercent)}
 		</div>

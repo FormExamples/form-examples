@@ -1,78 +1,51 @@
-import type { CompositeRisk, FiredRule, OperationNote } from './types.js';
+import type { FiredRule, OperationNote } from './types.js';
 
-/**
- * NHS England Never Events (2018 policy) relevant to the operating
- * theatre, parsed from a comma-separated list on
- * `safetyCountsEbl.neverEventFlags`.
- *
- * Accepted tokens (case-insensitive, trimmed):
- *   wrong-site, wrong-side, wrong-patient, wrong-procedure, wrong-implant
- *
- * Plus the standalone Boolean `retainedForeignBody === 'yes'`.
- *
- * Any of these forces composite risk = Critical.
- */
-const KNOWN_TOKENS = new Set([
-  'wrong-site',
-  'wrong-side',
-  'wrong-patient',
-  'wrong-procedure',
-  'wrong-implant'
-]);
+/** Surgical events on the NHS England Never Events list. */
+export const NEVER_EVENT_TYPES: Record<string, string> = {
+  'wrong-site': 'Wrong-site surgery',
+  'wrong-side': 'Wrong-side surgery',
+  'wrong-patient': 'Wrong-patient surgery',
+  'wrong-procedure': 'Wrong-procedure surgery',
+  'wrong-implant': 'Wrong implant',
+  'retained-item': 'Retained foreign object'
+};
 
-export function applyNeverEventRules(data: OperationNote): {
-  fired: boolean;
-  risk: CompositeRisk;
-  firedRules: FiredRule[];
-  tokens: string[];
-  retainedForeignBody: boolean;
-} {
-  const firedRules: FiredRule[] = [];
-  const raw = data.safetyCountsEbl.neverEventFlags || '';
-  const tokens = raw
-    .split(',')
-    .map((t) => t.trim().toLowerCase())
-    .filter((t) => t.length > 0 && KNOWN_TOKENS.has(t));
+/** The recorded type as a list key, so "wrong site" and "Wrong-Site" are the same. */
+export function neverEventType(d: OperationNote): string {
+  const key = d.safety.neverEventType
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_]+/g, '-');
+  if (/^retained/.test(key)) return 'retained-item';
+  return key;
+}
 
-  for (const t of tokens) {
-    firedRules.push({
-      ruleId: `R-NE-${t.toUpperCase()}`,
+/** A type chosen while the yes/no question is blank still counts. */
+export function neverEventDeclared(d: OperationNote): boolean {
+  const flagged = d.safety.neverEventFlagged;
+  return flagged === 'yes' || (flagged === '' && neverEventType(d) !== '');
+}
+
+export function applyNeverEventRules(d: OperationNote): FiredRule[] {
+  const fired: FiredRule[] = [];
+  const add = (id: string, description: string) => {
+    if (fired.some((r) => r.ruleId === id)) return;
+    fired.push({
+      ruleId: id,
       instrument: 'never-event',
-      grade: 'critical',
+      grade: 'never-event',
+      band: 'critical',
       category: 'never-event',
-      description: `Never-event suspicion: ${t}`
+      description
     });
-  }
-
-  const retainedForeignBody = data.safetyCountsEbl.retainedForeignBody === 'yes';
-  if (retainedForeignBody) {
-    firedRules.push({
-      ruleId: 'R-NE-RETAINED-FOREIGN-BODY',
-      instrument: 'never-event',
-      grade: 'critical',
-      category: 'never-event',
-      description: 'Retained foreign body declared'
-    });
-  }
-
-  if (data.safetyCountsEbl.intraOperativeArrest === 'yes') {
-    firedRules.push({
-      ruleId: 'R-NE-INTRA-OP-ARREST',
-      instrument: 'never-event',
-      grade: 'critical',
-      category: 'arrest',
-      description: 'Intra-operative cardiac or respiratory arrest'
-    });
-  }
-
-  const fired =
-    tokens.length > 0 || retainedForeignBody || data.safetyCountsEbl.intraOperativeArrest === 'yes';
-
-  return {
-    fired,
-    risk: fired ? 'critical' : 'routine',
-    firedRules,
-    tokens,
-    retainedForeignBody
   };
+  if (neverEventDeclared(d)) {
+    const type = neverEventType(d);
+    if (NEVER_EVENT_TYPES[type]) add(`R-NE-${type}`, NEVER_EVENT_TYPES[type]);
+    else add('R-NE-unspecified', 'Never event declared, type not specified');
+  }
+  if (d.safety.retainedItemSuspected === 'yes') {
+    add('R-NE-retained-item', NEVER_EVENT_TYPES['retained-item']);
+  }
+  return fired;
 }

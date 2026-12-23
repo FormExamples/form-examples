@@ -301,7 +301,7 @@ function renderTableBody() {
       <td class="data-table-td"><span class="tenure-badge">${esc(row.tenureBand)}</span></td>
       ${meanCells}
       <td class="data-table-td"><span class="domain-badge">${esc(row.worstDomain)}</span></td>
-      <td class="data-table-td"><span class="risk-badge ${riskClass(row.overallRisk)}">${esc(row.overallRisk)}</span></td>
+      <td class="data-table-td"><span class="risk-badge ${riskClass(row.overallRisk)}">${esc(row.overallRisk || 'Incomplete')}</span></td>
     `;
     body.appendChild(tr);
   }

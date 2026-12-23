@@ -104,18 +104,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:patient-satisfaction-survey",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:patient-satisfaction-survey",
                   "code": "name",
                   "display": "Name"
                 }
@@ -271,7 +259,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Patient Satisfaction Survey grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Normalized Score: 5.0; Satisfaction Category: excellent; Domain Access Score: 5.0; Domain Communication Score: 5.0; Domain Clinical Care Score: 5.0; Domain Staff Score: 5.0; Domain Environment Score: 5.0; Domain Discharge Score: 5.0; Domain Overall Score: 5.0"
+        "summary": "Normalized Score: 5.0; Satisfaction Category: excellent; Domain Access Score: 5.0; Domain Communication Score: 5.0; Domain Clinical Care Score: 5.0; Domain Staff Score: 5.0; Domain Environment Score: 5.0; Domain Discharge Score: 5.0; Domain Overall Score: 5.0"
       }
     },
     {

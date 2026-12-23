@@ -32,7 +32,7 @@ Flags are evaluated whenever relevant form data changes. Multiple flags may be a
 
 | Field              | Value                                                              |
 |--------------------|--------------------------------------------------------------------|
-| **ID**             | `news2-single-param-3`                                             |
+| **ID**             | `news2-single-3`                                                   |
 | **Category**       | Physiological deterioration                                        |
 | **Priority**       | Warning                                                            |
 | **Trigger**        | Any individual NEWS2 parameter scores 3                            |
@@ -128,12 +128,23 @@ Flags are evaluated whenever relevant form data changes. Multiple flags may be a
 | **Trigger**        | `mentalHealthActStatus` is set to any active section               |
 | **Clinical significance** | The patient is subject to the Mental Health Act 1983 (or 2007 amendments). Treatment decisions must comply with the relevant section provisions. The Approved Mental Health Professional (AMHP) and responsible clinician must be identified. The patient's rights under the Act must be communicated. Detention paperwork must be verified and documented. |
 
+### 13. NEWS2 Incomplete
+
+| Field              | Value                                                              |
+|--------------------|--------------------------------------------------------------------|
+| **ID**             | `news2-incomplete`                                                 |
+| **Category**       | Physiological deterioration                                        |
+| **Priority**       | Low                                                                |
+| **Trigger**        | Any of the seven NEWS2 observations is not recorded                |
+| **Clinical significance** | Names the missing observations. A Low response is withheld until all seven are recorded, because an unrecorded observation is not a normal one. |
+
 ## Priority Levels
 
 | Priority  | Colour  | Response                                                                 |
 |-----------|---------|--------------------------------------------------------------------------|
 | Critical  | Red     | Immediate clinical action required. Escalate to senior clinician or emergency team without delay. |
 | Warning   | Amber   | Prompt clinical review required. Ensure the responsible clinician is aware and has acknowledged the flag. |
+| Low       | Grey    | Complete the record. |
 
 ## Multiple Active Flags
 

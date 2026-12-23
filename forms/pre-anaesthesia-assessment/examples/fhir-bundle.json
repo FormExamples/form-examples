@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:pre-anaesthesia-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:pre-anaesthesia-assessment",
                   "code": "scientific_name",
                   "display": "Scientific Name"
                 }
@@ -159,18 +147,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:pre-anaesthesia-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -355,18 +331,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:pre-anaesthesia-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:pre-anaesthesia-assessment",
                   "code": "international_nonproprietary_name",
                   "display": "International Nonproprietary Name"
                 }
@@ -466,21 +430,7 @@
         "encounter": {
           "reference": "urn:uuid:9e661c0f-99d1-5ae7-bdfa-60e925de300c"
         },
-        "effectiveDateTime": "2026-04-09T10:00:00+00:00",
-        "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:pre-anaesthesia-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          }
-        ]
+        "effectiveDateTime": "2026-04-09T10:00:00+00:00"
       }
     },
     {
@@ -521,21 +471,7 @@
         "encounter": {
           "reference": "urn:uuid:9e661c0f-99d1-5ae7-bdfa-60e925de300c"
         },
-        "effectiveDateTime": "2026-04-09T10:00:00+00:00",
-        "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:pre-anaesthesia-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          }
-        ]
+        "effectiveDateTime": "2026-04-09T10:00:00+00:00"
       }
     },
     {
@@ -602,7 +538,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Pre Anaesthesia Assessment grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Computed Asa Grade: I; Final Asa Grade: I; Asa Emergency Suffix: E; Override Reason: Example text.; Mallampati Class: I; Rcri Score: 5; Stopbang Score: 5; Frailty Scale: 1; Composite Risk: low; Recommendation: proceed; Clinician Notes: Example text.; Signed At: 2026-04-09T10:00:00+00:00"
+        "summary": "Computed Asa Grade: I; Final Asa Grade: I; Asa Emergency Suffix: E; Override Reason: Example text.; Mallampati Class: I; Rcri Score: 5; Stopbang Score: 5; Frailty Scale: 1; Composite Risk: low; Recommendation: proceed; Clinician Notes: Example text.; Signed At: 2026-04-09T10:00:00+00:00"
       }
     },
     {

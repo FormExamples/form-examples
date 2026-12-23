@@ -1,3 +1,5 @@
+import { missingInputs } from './rules.js';
+
 // Flagged-issue detection. Independent of CCS/NYHA classification (which the
 // grader produces), this module raises clinician-facing safety flags for
 // recent MI, unstable angina, severe heart failure, severely reduced LVEF,
@@ -194,9 +196,20 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // Sort: urgent > high > medium > low (urgent reserved for future use;
+  // ─── Unanswered items (LOW) ─────────────────────────────────
+  const missing = missingInputs(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Unanswered items that could raise the overall risk (${missing.length}): ${missing.join(', ')}`,
+      priority: 'low'
+    });
+  }
+
+  // Sort: high > medium > low (urgent reserved for future use;
   // matches the asthma reference ordering and remains forward-compatible).
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  const priorityOrder = { high: 0, medium: 1, low: 2 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

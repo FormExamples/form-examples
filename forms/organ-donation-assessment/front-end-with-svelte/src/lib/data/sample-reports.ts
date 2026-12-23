@@ -120,6 +120,26 @@ function suitableLowRisk(): AssessmentData {
     assessorName: 'Dr R. Mehta',
     assessmentDate: '2026-06-08'
   };
+  d.medicalHistory = {
+    ...d.medicalHistory,
+    hasMalignancy: 'no',
+    hasCjdRisk: 'no',
+    hasUncontrolledSepsis: 'no',
+    hasActiveInfection: 'no',
+    hasAutoimmuneDisease: 'no',
+    hasDiabetes: 'no',
+    hasHypertension: 'no',
+    hasCardiovascularDisease: 'no',
+    ivDrugUseHistory: 'no'
+  };
+  d.organFunction = {
+    ...d.organFunction,
+    severeOrganFailure: 'no'
+  };
+  d.infectiousDiseaseScreening = {
+    ...d.infectiousDiseaseScreening,
+    recentInfection: 'no'
+  };
   return d;
 }
 

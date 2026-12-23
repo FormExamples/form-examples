@@ -48,6 +48,15 @@ function deriveEligibility(d) {
   if (age !== null && (age < 50 || age > 70) && episodeType === 'routine-recall') {
     return 'outside-age-range';
   }
+  // "Eligible" needs the answers that would otherwise have ruled it out.
+  if (
+    symptomatic === '' ||
+    higherRisk === '' ||
+    episodeType === '' ||
+    (episodeType === 'routine-recall' && age === null)
+  ) {
+    return '';
+  }
   return 'eligible';
 }
 

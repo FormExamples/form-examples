@@ -1,6 +1,7 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { calculateNIHSS } from './nihss-grader.js';
-import { calculateAge, emptyAssessment, hoursFromOnset, nihssCategory, nihssCategoryClass } from './types.js';
+import { nihssCategoryText, nihssScoreText, timesText } from './result-text.js';
+import { calculateAge, emptyAssessment, nihssCategoryClass } from './types.js';
 
 // Stroke Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -475,7 +476,7 @@ function renderStep2() {
   const card = sectionCard({
     stepNumber: 2,
     title: 'Symptom Onset',
-    description: 'Time and manner of symptom presentation. Onset time drives thrombolysis eligibility.'
+    description: 'Time and manner of symptom presentation. The thrombolysis window counts from last known well.'
   });
 
   card.appendChild(textInput({
@@ -749,7 +750,7 @@ function renderStep9() {
   card.appendChild(radioGroup({ label: 'Atrial Fibrillation', section: 'riskFactors', field: 'atrialFibrillation', options: yesNo }));
   card.appendChild(radioGroup({ label: 'Previous Stroke or TIA', section: 'riskFactors', field: 'previousStroke', options: yesNo }));
   card.appendChild(radioGroup({ label: 'Current Smoker', section: 'riskFactors', field: 'smoking', options: yesNo }));
-  card.appendChild(radioGroup({ label: 'Hyperlipidemia', section: 'riskFactors', field: 'hyperlipidemia', options: yesNo }));
+  card.appendChild(radioGroup({ label: 'Hyperlipidaemia', section: 'riskFactors', field: 'hyperlipidemia', options: yesNo }));
   card.appendChild(radioGroup({ label: 'Family History of Stroke', section: 'riskFactors', field: 'familyHistory', options: yesNo }));
 
   return card;
@@ -1039,7 +1040,6 @@ function renderErrorSummary(errors) {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
     case 'high': return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low': return 'flag-low';
@@ -1052,7 +1052,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { nihssScore, nihssCategory: catLabel, firedRules, additionalFlags, timestamp } = lastResult;
+  const { nihssScore, complete, missingItems, firedRules, additionalFlags, timestamp } = lastResult;
   const badgeClass = nihssCategoryClass(nihssScore);
 
   const flagsList = additionalFlags.length === 0
@@ -1094,10 +1094,10 @@ function renderReport() {
       </table>
     `;
 
-  const onsetHours = hoursFromOnset(state.symptomOnset.onsetTime);
-  const onsetLine = onsetHours !== null
-    ? `<p class="muted">Onset: ${onsetHours.toFixed(1)} hours ago.</p>`
-    : '';
+  const missingLine = complete
+    ? ''
+    : `<p><strong>Not scored: ${esc(missingItems.join(', '))}.</strong></p>`;
+  const onsetLine = `<p class="muted">${esc(timesText(state.symptomOnset))}</p>`;
 
   out.innerHTML = `
     <div class="report-card">
@@ -1108,9 +1108,10 @@ function renderReport() {
 
       <h3>NIHSS Total Score</h3>
       <p class="nihss-summary">
-        <span class="nihss-score-badge ${badgeClass}">${nihssScore} / 42</span>
-        <span class="nihss-level">${esc(catLabel)}</span>
+        <span class="nihss-score-badge ${badgeClass}">${esc(nihssScoreText(lastResult))}</span>
+        <span class="nihss-level">${esc(nihssCategoryText(lastResult))}</span>
       </p>
+      ${missingLine}
       ${onsetLine}
 
       <h3>Contributing items</h3>
@@ -1132,11 +1133,13 @@ function renderReport() {
 function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
-  const { nihssScore, nihssCategoryLabel, firedRules } = calculateNIHSS(state);
+  const { nihssScore, nihssCategoryLabel, complete, missingItems, firedRules } = calculateNIHSS(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
     nihssScore,
     nihssCategory: nihssCategoryLabel,
+    complete,
+    missingItems,
     firedRules,
     additionalFlags,
     timestamp: new Date().toISOString()

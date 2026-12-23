@@ -6,7 +6,7 @@ CREATE TABLE ophthalmology_assessment.grade (
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES ophthalmology_assessment.assessment(id) ON DELETE CASCADE,
     visual_acuity_grade VARCHAR(30) NOT NULL DEFAULT ''
-        CHECK (visual_acuity_grade IN ('normal', 'mild-impairment', 'moderate-impairment', 'severe-impairment', 'near-blindness', 'blindness', '')),
+        CHECK (visual_acuity_grade IN ('normal', 'mild', 'moderate', 'severe', 'near-blindness', 'blindness', '')),
     best_corrected_va_right VARCHAR(20) NOT NULL DEFAULT '',
     best_corrected_va_left VARCHAR(20) NOT NULL DEFAULT '',
     better_eye_va VARCHAR(20) NOT NULL DEFAULT '',
@@ -21,7 +21,7 @@ CREATE TRIGGER trigger_grade_updated_at
 COMMENT ON TABLE ophthalmology_assessment.grade IS
     'Computed visual acuity grading result for the ophthalmology assessment. One-to-one child of assessment.';
 COMMENT ON COLUMN ophthalmology_assessment.grade.visual_acuity_grade IS
-    'Overall visual acuity grade: normal, mild-impairment, moderate-impairment, severe-impairment, near-blindness, blindness, or empty.';
+    'Overall visual acuity grade: normal, mild, moderate, severe, or blindness. Empty while an answer it needs is missing. Rows stored before 2026-12-23 may hold near-blindness.';
 COMMENT ON COLUMN ophthalmology_assessment.grade.best_corrected_va_right IS
     'Best corrected visual acuity of the right eye used for grading.';
 COMMENT ON COLUMN ophthalmology_assessment.grade.best_corrected_va_left IS

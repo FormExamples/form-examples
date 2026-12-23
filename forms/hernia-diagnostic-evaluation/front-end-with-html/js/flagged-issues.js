@@ -20,7 +20,7 @@ function detectFlags(data, context) {
   const push = (flagId, category, priority, description, suggestedAction) =>
     flags.push({ flagId, category, priority, description, suggestedAction });
 
-  const { reducibility, redFlag, age } = context;
+  const { reducibility, redFlag, age, missing } = context;
 
   // --- Strangulation / incarceration ---------------------------------------
   if (reducibility.status === 'irreducible' || reducibility.status === 'incarcerated') {
@@ -37,7 +37,9 @@ function detectFlags(data, context) {
         'F-INCARCERATION-RISK-001',
         'incarceration-risk',
         'high',
-        `The hernia is ${reducibility.status} with no red-flag symptoms currently present.`,
+        redFlag.missingFlags.length > 0
+          ? `The hernia is ${reducibility.status} and the red-flag screen is incomplete.`
+          : `The hernia is ${reducibility.status} with no red-flag symptoms currently present.`,
         'Attempt gentle reduction only per local protocol, and arrange urgent surgical review the same day; safety-net the patient to return immediately if pain, vomiting, or fever develop.'
       );
     }
@@ -122,6 +124,16 @@ function detectFlags(data, context) {
       'medium',
       'The patient is pregnant.',
       'Favour conservative management where safe, and involve obstetric and surgical teams jointly when repair or emergency assessment is needed.'
+    );
+  }
+
+  if (missing.length > 0) {
+    push(
+      'F-INCOMPLETE-001',
+      'other',
+      'low',
+      `Assessment incomplete - not answered: ${missing.join(', ')}`,
+      'Complete these answers before relying on the urgency band.'
     );
   }
 

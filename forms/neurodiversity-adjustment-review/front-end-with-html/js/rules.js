@@ -1,4 +1,4 @@
-import { anyEffectivenessAnswered, anyNotWorking, ratedCount, ratedValues, workingWellCount } from './types.js';
+import { anyEffectivenessAnswered, anyNotWorking, ratedCount, ratedValues, unansweredWellbeingItems, workingWellCount } from './types.js';
 
 // Four-axis rule catalogue for the Neurodiversity Adjustment Review engine.
 //
@@ -125,6 +125,17 @@ function gradeWellbeingRisk(r) {
     });
   }
 
+  const unanswered = unansweredWellbeingItems(r);
+  if (firedRules.length === 0 && unanswered.length > 0) {
+    firedRules.push({
+      ruleId: 'R-WELL-UNANSWERED',
+      axis: 'wellbeing',
+      category: 'unanswered',
+      description: `Wellbeing risk not judged; not answered: ${unanswered.join(', ')}.`
+    });
+    return { wellbeingRiskBand: '', provisional: false, firedRules };
+  }
+
   if (firedRules.length === 0) {
     firedRules.push({
       ruleId: 'R-WELL-OK',
@@ -132,7 +143,7 @@ function gradeWellbeingRisk(r) {
       category: 'ok',
       description: 'No wellbeing risk detected from the review.'
     });
-    return { wellbeingRiskBand: 'ok', firedRules };
+    return { wellbeingRiskBand: 'ok', provisional: false, firedRules };
   }
 
   // Max band across all fired rules.
@@ -142,7 +153,8 @@ function gradeWellbeingRisk(r) {
       wellbeingRiskBand = rule.category;
     }
   }
-  return { wellbeingRiskBand, firedRules };
+  const provisional = unanswered.length > 0 && wellbeingRiskBand === 'caution';
+  return { wellbeingRiskBand, provisional, firedRules };
 }
 
 // ----------------------------------------------------------------------
@@ -303,6 +315,16 @@ function gradeNextStep(r, wellbeingRiskBand) {
       description: 'Next review is scheduled.'
     });
     return done('review-scheduled');
+  }
+
+  if (wellbeingRiskBand === '') {
+    firedRules.push({
+      ruleId: 'R-NEXT-UNANSWERED',
+      axis: 'next-step',
+      category: 'unanswered',
+      description: 'Wellbeing risk not judged, so the next step is not known.'
+    });
+    return done('');
   }
 
   firedRules.push({

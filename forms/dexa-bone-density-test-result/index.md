@@ -109,7 +109,8 @@ The `reporting_category` field on the grade **carries the WHO classification**.
 **Severe osteoporosis** or an **identified vertebral fracture**
 **auto-escalates** Axis D to *urgent / critical-alert* and raises the
 `abnormal-requiring-action` / `urgent-referral` flag regardless of the other
-axes. Choose the least-urgent band only when no rule fires.
+axes. Choose the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Structured finding and measurements
 

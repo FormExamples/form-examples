@@ -3,9 +3,10 @@
   import { calculateGrade } from '#lib/engine/diabetes-eye-grader.js';
   import {
     outcomeColor,
-    outcomeLabel,
+    noWorstGrade,
+    outcomeDisplay,
     referralLabel,
-    recallIntervalLabel,
+    recallIntervalDisplay,
     retinopathyLabel,
     maculopathyLabel,
     statusLabel
@@ -31,10 +32,10 @@
           grade.recallPathway
         )}"
       >
-        {outcomeLabel(grade.recallPathway)}
+        {outcomeDisplay(grade)}
       </span>
       <span class="text-sm text-base-content/70">
-        {referralLabel(grade.referral)} · {recallIntervalLabel(grade.recallIntervalMonths)} · {statusLabel(
+        {referralLabel(grade.referral)} · {recallIntervalDisplay(grade)} · {statusLabel(
           grade.status
         )}
       </span>
@@ -43,9 +44,9 @@
 
   <Field label="Worst-eye grades">
     <span class="text-sm text-base-content/70">
-      {retinopathyLabel(grade.worstRetinopathy)} · {maculopathyLabel(
+      {retinopathyLabel(grade.worstRetinopathy) || noWorstGrade(grade.status)} · {maculopathyLabel(
         grade.worstMaculopathy
-      )}{grade.anyUngradable ? ' · an eye is ungradable' : ''}
+      ) || noWorstGrade(grade.status)}{grade.anyUngradable ? ' · an eye is ungradable' : ''}
     </span>
   </Field>
 

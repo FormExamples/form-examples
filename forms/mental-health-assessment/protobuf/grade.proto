@@ -10,7 +10,7 @@ enum GradePhq9SeverityEnum {
   PHQ9SEVERITY_MINIMAL = 1;  // minimal
   PHQ9SEVERITY_MILD = 2;  // mild
   PHQ9SEVERITY_MODERATE = 3;  // moderate
-  PHQ9SEVERITY_MODERATELY_SEVERE = 4;  // moderately_severe
+  PHQ9SEVERITY_MODERATELY_SEVERE = 4;  // moderately-severe
   PHQ9SEVERITY_SEVERE = 5;  // severe
 }
 

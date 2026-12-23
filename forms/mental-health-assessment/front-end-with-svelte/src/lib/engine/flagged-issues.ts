@@ -1,5 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
-import { calculatePhq9Score, calculateGad7Score, calculateAuditCScore } from './mh-rules';
+import { auditCThreshold, gadKeys, phqKeys, tallyAuditC, tallyItems } from './mh-rules';
 
 /**
  * Detects additional flags that should be highlighted for the clinician,
@@ -77,15 +77,16 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   }
 
   // ─── Severe depression ──────────────────────────────────
-  const phq9Score = calculatePhq9Score(data.phqResponses);
-  if (phq9Score !== null && phq9Score >= 20) {
+  const phq9 = tallyItems(phqKeys.map((key) => data.phqResponses[key]));
+  const phq9Score = `${phq9.complete ? '' : 'at least '}${phq9.answeredTotal}`;
+  if (phq9.answeredTotal >= 20) {
     flags.push({
       id: 'FLAG-DEP-001',
       category: 'Depression',
       message: `Severe depression (PHQ-9: ${phq9Score}/27) - urgent clinical review recommended`,
       priority: 'high'
     });
-  } else if (phq9Score !== null && phq9Score >= 15) {
+  } else if (phq9.answeredTotal >= 15) {
     flags.push({
       id: 'FLAG-DEP-002',
       category: 'Depression',
@@ -95,8 +96,9 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   }
 
   // ─── Severe anxiety ─────────────────────────────────────
-  const gad7Score = calculateGad7Score(data.gadResponses);
-  if (gad7Score !== null && gad7Score >= 15) {
+  const gad7 = tallyItems(gadKeys.map((key) => data.gadResponses[key]));
+  const gad7Score = `${gad7.complete ? '' : 'at least '}${gad7.answeredTotal}`;
+  if (gad7.answeredTotal >= 15) {
     flags.push({
       id: 'FLAG-ANX-001',
       category: 'Anxiety',
@@ -106,16 +108,12 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   }
 
   // ─── Substance abuse ────────────────────────────────────
-  const auditC = calculateAuditCScore(
-    data.substanceUse.alcoholFrequency,
-    data.substanceUse.alcoholQuantity,
-    data.substanceUse.bingeDrinking
-  );
-  if (auditC !== null && auditC >= 4) {
+  const auditC = tallyAuditC(data.substanceUse);
+  if (auditC.answeredTotal >= auditCThreshold) {
     flags.push({
       id: 'FLAG-SUB-001',
       category: 'Substance Use',
-      message: `Elevated AUDIT-C score (${auditC}/12) - hazardous drinking screen positive`,
+      message: `Elevated AUDIT-C score (${auditC.complete ? '' : 'at least '}${auditC.answeredTotal}/12) - hazardous drinking screen positive`,
       priority: 'high'
     });
   }
@@ -183,6 +181,23 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-FUNC-001',
       category: 'Functional',
       message: 'Severe functional impairment reported',
+      priority: 'medium'
+    });
+  }
+
+  // ─── Unanswered items ─────────────────────────────────────
+  const missing = [
+    { name: 'PHQ-9', items: 9, answered: phq9.answeredCount },
+    { name: 'GAD-7', items: 7, answered: gad7.answeredCount },
+    { name: 'AUDIT-C', items: 3, answered: auditC.answeredCount }
+  ]
+    .filter((q) => q.answered < q.items)
+    .map((q) => `${q.items - q.answered} of ${q.items} ${q.name} items`);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete Assessment',
+      message: `Unanswered: ${missing.join(', ')} - a total is given only when every item is answered`,
       priority: 'medium'
     });
   }

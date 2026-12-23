@@ -14,7 +14,7 @@ external checkout. See forms/AGENTS-front-end-html.md §2 for context.
 Usage:
   bin/lily-sync                 # snapshot from default Lily checkout
   bin/lily-sync --lily-dir PATH # use a different Lily checkout location
-  bin/lily-sync --check         # verify snapshot matches upstream (no writes)
+  bin/lily-sync --check         # verify snapshot matches the pinned commit (no writes)
 
 The tool is idempotent: re-running with no upstream changes is a no-op.
 """
@@ -30,6 +30,8 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "bin" / "lib"))
+from lily_pin import pinned_commit, tree_at  # noqa: E402
 SPEC_DIR = REPO_ROOT / "forms" / "lily-spec"
 VERSION_FILE = REPO_ROOT / "forms" / "lily-version.md"
 
@@ -180,7 +182,7 @@ def main() -> int:
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Verify snapshot matches upstream without writing (exit non-zero on drift)",
+        help="Verify snapshot matches the pinned commit without writing (exit non-zero on drift)",
     )
     args = parser.parse_args()
 
@@ -188,9 +190,19 @@ def main() -> int:
     if not lily_dir.is_dir():
         sys.exit(f"Lily checkout not found: {lily_dir}")
 
-    commit_hash = lily_commit_hash(lily_dir)
-
-    added, updated, unchanged, removed = sync_specs(lily_dir, check=args.check)
+    if args.check:
+        # Compare with the pinned commit, not with whatever is checked out.
+        commit_hash = pinned_commit(REPO_ROOT, "forms/lily-version.md")
+        if commit_hash is None:
+            sys.exit("forms/lily-version.md pins no commit.")
+        with tree_at(lily_dir, commit_hash) as pinned_dir:
+            added, updated, unchanged, removed = sync_specs(pinned_dir, check=True)
+    else:
+        commit_hash = lily_commit_hash(lily_dir)
+        # Copy from the commit that will be pinned, so that uncommitted changes
+        # in the checkout never reach the snapshot.
+        with tree_at(lily_dir, commit_hash) as pinned_dir:
+            added, updated, unchanged, removed = sync_specs(pinned_dir, check=False)
     drift = added + updated + removed
 
     print(f"lily-sync [{'CHECK' if args.check else 'WRITE'}] — upstream {commit_hash}")

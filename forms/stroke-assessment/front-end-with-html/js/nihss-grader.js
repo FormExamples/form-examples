@@ -1,34 +1,25 @@
 import { nihssItems } from './nihss-rules.js';
-import { nihssCategory } from './types.js';
-
-// NIHSS grader. Pure functions: take an `AssessmentData` object and produce
-// the total NIHSS score (0-42), its category label, and the list of fired
-// rules (NIHSS items that contributed any non-zero score). Items left
-// unanswered are excluded from both the total and the audit trail.
-//
-// NIHSS Score categories:
-//   0     -> No stroke symptoms
-//   1-4   -> Minor stroke
-//   5-15  -> Moderate stroke
-//   16-20 -> Moderate to severe stroke
-//   21-42 -> Severe stroke
+import { nihssCategory } from './result-text.js';
 
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').FiredRule} FiredRule
+ * Pure function: calculates the NIHSS score from patient assessment data.
+ * Returns the total score (0-42), its category label, and fired rules
+ * for each item that contributed to the score.
+ *
+ * An unanswered item can only raise the total, so with any missing the total is
+ * a minimum. A minimum of 0 and a category below moderate would read as
+ * reassuring, so they are withheld as null and ''.
+ *
+ * NIHSS Scoring:
+ *   0     = No stroke symptoms
+ *   1-4   = Minor stroke
+ *   5-15  = Moderate stroke
+ *   16-20 = Moderate to severe stroke
+ *   21-42 = Severe stroke
  */
-
-/**
- * Calculate the NIHSS score from patient assessment data.
- * @param {AssessmentData} data
- * @returns {{ nihssScore: number, nihssCategoryLabel: string, firedRules: FiredRule[] }}
- */
-function calculateNIHSS(data) {
-  
-  /** @type {FiredRule[]} */
+export function calculateNIHSS(data) {
   const firedRules = [];
 
-  // Aligned 1:1 with nihssItems[] order.
   const scores = [
     data.levelOfConsciousness.loc,
     data.levelOfConsciousness.locQuestions,
@@ -47,26 +38,22 @@ function calculateNIHSS(data) {
     data.extinctionInattention.extinctionInattention
   ];
 
-  let nihssScore = 0;
+  let sum = 0;
+  const missingItems = [];
 
-  for (let i = 0; i < scores.length; i++) {
+  for (const [i, item] of nihssItems.entries()) {
     const score = scores[i];
-    if (score === null || score === undefined) continue;
-    nihssScore += score;
-    if (score > 0) {
-      const item = nihssItems[i];
-      firedRules.push({
-        id: item.id,
-        domain: item.domain,
-        description: item.text,
-        score
-      });
+    if (score === null) {
+      missingItems.push(item.name);
+    } else if (score > 0) {
+      firedRules.push({ id: item.id, domain: item.domain, description: item.text, score });
+      sum += score;
     }
   }
 
-  const nihssCategoryLabel = nihssCategory(nihssScore);
+  const complete = missingItems.length === 0;
+  const nihssScore = complete || sum > 0 ? sum : null;
+  const nihssCategoryLabel = complete || sum >= 5 ? nihssCategory(sum) : '';
 
-  return { nihssScore, nihssCategoryLabel, firedRules };
+  return { nihssScore, nihssCategoryLabel, complete, missingItems, firedRules };
 }
-
-export { calculateNIHSS };

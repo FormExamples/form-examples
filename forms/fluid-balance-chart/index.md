@@ -97,7 +97,12 @@ urineOutputRateMlPerKgPerH = urineOutputMl / weightKg / hoursObserved   // when 
    **+1000 mL** per 24 h; scaled to the charting period).
 3. **Negative** — `netBalanceMl ≤ −significantNegativeThresholdMl` (default
    **−1000 mL** per 24 h; scaled to the charting period).
-4. **Balanced** — otherwise.
+4. **Balanced** — otherwise, and only when the chart is complete.
+
+A chart is **incomplete** while no intake volume or no output volume is recorded,
+an entry has no volume, or the weight or the charting period is missing. An
+incomplete chart shows "Incomplete" instead of "Balanced"; the other statuses are
+still shown, marked "(provisional)". See [`spec/`](spec/index.md) §4.
 
 **Safety flags** (emitted independently of the classification, each with a
 priority):
@@ -111,8 +116,8 @@ priority):
 - **Anuria** (high) — effectively no urine output (urine output rate
   < 0.05 mL/kg/h, or absolute urine output < 100 mL over ≥ 12 h); urgent review.
 - **Incomplete recording** (low / medium) — weight missing (mL/kg/h cannot be
-  computed), no entries recorded, or a charting gap longer than the expected
-  interval; the balance may be unreliable.
+  computed), no entries recorded, no volume on one side of the balance, no
+  charting period, or an entry without a volume; the balance may be unreliable.
 
 ## Assessment steps
 

@@ -1,12 +1,12 @@
 import { calculateBMI, calculateTcHdlRatio, isSmoker } from './types.js';
 
-// 20 Heart Health Check (HHC) clinical risk rules. Pure functions: each
-// rule's `evaluate()` is a predicate over the assessment data, the calculated
-// 10-year risk percentage, and the calculated heart age. Mirrors
+// 17 Heart Health Check (HHC) findings. Pure functions: each rule's
+// `evaluate()` is a predicate over the recorded answers. HHC-001, HHC-006 and
+// HHC-015 are retired: they needed a risk percentage or heart age. Mirrors
 // `src/lib/engine/risk-rules.ts` from the SvelteKit reference.
 //
-//   HHC-001 to HHC-005 — high-risk findings
-//   HHC-006 to HHC-015 — medium-risk findings
+//   HHC-002 to HHC-005 — high-risk findings
+//   HHC-007 to HHC-014 — medium-risk findings
 //   HHC-016 to HHC-020 — low-risk / positive lifestyle indicators
 
 /**
@@ -17,13 +17,6 @@ import { calculateBMI, calculateTcHdlRatio, isSmoker } from './types.js';
 function allRules() {
   return [
     // ─── HIGH RISK ────────────────────────────────────────
-    {
-      id: 'HHC-001',
-      category: 'Overall Risk',
-      description: '10-year CVD risk 20% or higher',
-      riskLevel: 'high',
-      evaluate: (_d, risk) => risk >= 20
-    },
     {
       id: 'HHC-002',
       category: 'Diabetes',
@@ -67,13 +60,6 @@ function allRules() {
       }
     },
     // ─── MEDIUM RISK ──────────────────────────────────────
-    {
-      id: 'HHC-006',
-      category: 'Overall Risk',
-      description: '10-year CVD risk between 10% and 19.9%',
-      riskLevel: 'medium',
-      evaluate: (_d, risk) => risk >= 10 && risk < 20
-    },
     {
       id: 'HHC-007',
       category: 'Smoking',
@@ -139,18 +125,6 @@ function allRules() {
       riskLevel: 'medium',
       evaluate: (d) => d.familyHistory.familyCVDUnder60 === 'yes'
     },
-    {
-      id: 'HHC-015',
-      category: 'Heart Age',
-      description: 'Heart age 10 or more years above chronological age',
-      riskLevel: 'medium',
-      evaluate: (d, _risk, ha) => {
-        if (ha != null && d.demographicsEthnicity.age != null) {
-          return ha >= d.demographicsEthnicity.age + 10;
-        }
-        return false;
-      }
-    },
     // ─── LOW RISK / POSITIVE INDICATORS ────────────────────
     {
       id: 'HHC-016',
@@ -167,7 +141,7 @@ function allRules() {
       evaluate: (d) =>
         d.bloodPressure.systolicBP != null && d.bloodPressure.systolicBP < 120 &&
         d.bloodPressure.diastolicBP != null && d.bloodPressure.diastolicBP < 80 &&
-        d.bloodPressure.onBPTreatment !== 'yes'
+        d.bloodPressure.onBPTreatment === 'no'
     },
     {
       id: 'HHC-018',
@@ -206,16 +180,14 @@ function allRules() {
 /**
  * Run all rules against the supplied data and return only those that fire.
  * @param {AssessmentData} data
- * @param {number} tenYearRisk
- * @param {number | null} heartAge
  * @returns {FiredRule[]}
  */
-function evaluateRules(data, tenYearRisk, heartAge) {
+function evaluateRules(data) {
   /** @type {FiredRule[]} */
   const fired = [];
   for (const rule of allRules()) {
     try {
-      if (rule.evaluate(data, tenYearRisk, heartAge)) {
+      if (rule.evaluate(data)) {
         fired.push({
           id: rule.id,
           category: rule.category,

@@ -1,6 +1,6 @@
 # SCORE2-Diabetes
 
-SCORE2-Diabetes predicts 10-year risk of fatal and non-fatal cardiovascular disease in individuals with type 2 diabetes without prior CVD, aged 40-69 years. It extends the SCORE2 model with diabetes-specific predictors (HbA1c, eGFR, and age at diagnosis). Reference: <https://www.mdcalc.com/calc/10510/score2-diabetes>.
+SCORE2-Diabetes estimates the 10-year risk of fatal and non-fatal cardiovascular disease in people with type 2 diabetes, aged 40-79, who have no cardiovascular disease. It extends SCORE2 with age at diagnosis, HbA1c, and eGFR, and is recalibrated to four European risk regions. Reference: <https://doi.org/10.1093/eurheartj/ehad260>.
 
 ## Directory structure
 
@@ -13,11 +13,16 @@ SCORE2-Diabetes predicts 10-year risk of fatal and non-fatal cardiovascular dise
 
 ## Scoring system
 
-- **Instrument**: SCORE2-Diabetes (ESC 2023)
-- **Range**: 10-year CVD risk as percentage
-- **Age-modified thresholds**: Low / moderate (< 5 %), High (5 - < 10 % / < 7.5 %), Very high (≥ 10 % / ≥ 7.5 %) — depending on age band
-- **Engine files**: `types.ts`, `score2-grader.ts`, `score2-rules.ts`, `flagged-issues.ts`, `utils.ts`
-- **Test file**: `score2-grader.test.ts`
+- **Instrument**: SCORE2-Diabetes (Eur Heart J 2023;44:2544-2556), with the published coefficients
+- **Range**: 10-year risk of fatal and non-fatal cardiovascular disease as a percentage (0.0-100.0%)
+- **Categories** (ESC 2023 guideline on cardiovascular disease in diabetes; the same at every age):
+  - Low: < 5 %
+  - Moderate: 5 - < 10 %
+  - High: 10 - < 20 %
+  - Very high: ≥ 20 %, or established cardiovascular disease, or severe target-organ damage
+- **Withheld**: no percentage while an input is unanswered or when the score does not apply
+- **Engine files**: `types.ts`, `score2-diabetes.ts` (the equation and categories), `risk-grader.ts`, `risk-rules.ts` (findings), `flagged-issues.ts`, `utils.ts`
+- **Test file**: `risk-grader.test.ts`
 
 ## Assessment steps (10 total)
 

@@ -8,13 +8,11 @@ A Svelte 5 headless component wrapping `<input type="search">`. It renders exact
 
 ## What it does
 
-- Use `label`, `aria-labelledby`, or an associated visible label to name the field.
+- Accepts a required `label` that is applied to `aria-label`.
 - Uses `$bindable("")` on `value` so consumers can `bind:value` two-way.
 - Forwards `required` and `disabled` directly to the input.
 - Inherits all native `<input type="search">` behavior (for example, some browsers render a clear button, and Escape clears the field).
 - Spreads `...restProps` onto the `<input>` so placeholder, name, pattern, etc. are consumer-controlled.
-
-A form reset restores the initial query and updates `bind:value`. You can supply `defaultValue` for a different reset value.
 
 ## When to use it
 
@@ -38,7 +36,7 @@ A form reset restores the initial query and updates `bind:value`. You can supply
 ## Props
 
 - `class` (string, optional, default `""`) - merged with the base `search-input` class.
-- `label` (string, optional when the input has another accessible name) - accessible name via `aria-label`.
+- `label` (string, required) - accessible name via `aria-label`.
 - `value` (string, optional, default `""`, bindable) - current search text.
 - `required` (boolean, optional, default `false`).
 - `disabled` (boolean, optional, default `false`).

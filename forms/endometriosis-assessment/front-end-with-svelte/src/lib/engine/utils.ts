@@ -1,4 +1,4 @@
-import type { ASRMStage, SeverityLevel } from './types';
+import type { ASRMStage, AssessmentData, GradingResult, SeverityLevel } from './types';
 
 /** Calculate BMI from weight (kg) and height (cm). Returns null if inputs are invalid. */
 export function calculateBMI(weightKg: number | null, heightCm: number | null): number | null {
@@ -60,7 +60,7 @@ export function asrmStageShort(stage: ASRMStage | null): string {
     case 4:
       return 'Stage IV';
     default:
-      return 'N/A';
+      return 'Not staged';
   }
 }
 
@@ -84,6 +84,8 @@ export function severityLabel(severity: SeverityLevel): string {
       return 'Severe';
     case 'critical':
       return 'Critical';
+    default:
+      return 'Incomplete';
   }
 }
 
@@ -130,10 +132,15 @@ export function severityColor(severity: SeverityLevel): string {
       return 'bg-warning text-warning-content border-warning';
     case 'critical':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }
 
-/** Calculate EHP-30 total score from domain scores. Returns null if fewer than 3 domains answered. */
+/**
+ * Mean of the five EHP-30 core domain scores, or null until all are entered. The
+ * EHP-30 itself reports each domain on its own and has no total.
+ */
 export function calculateEHP30Total(
   painDomain: number | null,
   controlDomain: number | null,
@@ -144,6 +151,26 @@ export function calculateEHP30Total(
   const scores = [painDomain, controlDomain, emotionalDomain, socialDomain, selfImageDomain].filter(
     (s): s is number => s !== null
   );
-  if (scores.length < 3) return null;
+  if (scores.length < 5) return null;
   return Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+}
+
+/** The lowest EHP-30 mean the entered domain scores allow. */
+export function ehp30MinimumMean(q: AssessmentData['qualityOfLife']): number {
+  const scores = [
+    q.painDomainScore,
+    q.controlPowerlessnessScore,
+    q.emotionalWellbeingScore,
+    q.socialSupportScore,
+    q.selfImageScore
+  ];
+  return Math.round(scores.reduce<number>((sum, score) => sum + (score ?? 0), 0) / scores.length);
+}
+
+/** Severity as shown, marked "at least" while a missing answer could raise it. */
+export function severityDisplay(
+  result: Pick<GradingResult, 'overallSeverity' | 'provisional'>
+): string {
+  const label = severityLabel(result.overallSeverity);
+  return result.provisional ? `At least: ${label}` : label;
 }

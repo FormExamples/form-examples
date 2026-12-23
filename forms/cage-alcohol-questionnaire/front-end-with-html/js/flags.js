@@ -2,9 +2,9 @@
 // (which the grader produces), this module raises clinician-facing safety flags
 // per spec §5:
 //
-//   - Positive screen (high)         — cageScore >= 2
+//   - Positive screen (high)         — minimumScore >= 2
 //   - Eye-opener positive (high)     — eyeOpener == 'yes' (dependence marker)
-//   - Sub-threshold positive (medium)— cageScore == 1
+//   - Sub-threshold positive (medium)— minimumScore == 1
 //   - Incomplete assessment (low)    — any of the four items unanswered
 //
 // Rows here mirror the `cage_alcohol_questionnaire_grade_flag` SQL table
@@ -17,22 +17,29 @@
 
 /**
  * @param {AssessmentData} data
- * @param {number} cageScore  - total 0-4 from the grader
+ * @param {number} minimumScore  - lowest total still possible (0-4)
  * @returns {FlaggedIssue[]}
  */
-function detectFlaggedIssues(data, cageScore) {
+function detectFlaggedIssues(data, minimumScore) {
   /** @type {FlaggedIssue[]} */
   const flags = [];
 
   const { cutDown, annoyed, guilty, eyeOpener } = data.criteria;
 
+  const missing = [];
+  if (cutDown === '') missing.push('cut down');
+  if (annoyed === '') missing.push('annoyed');
+  if (guilty === '') missing.push('guilty');
+  if (eyeOpener === '') missing.push('eye-opener');
+  const atLeast = missing.length > 0 ? 'at least ' : '';
+
   // ─── Positive screen (HIGH) ─────────────────────────────────
-  if (cageScore >= 2) {
+  if (minimumScore >= 2) {
     flags.push({
       id: 'F-POSITIVE-SCREEN-001',
       category: 'positive-screen',
       priority: 'high',
-      description: `Positive CAGE screen (score ${cageScore} of 4) — clinically significant, suggesting problematic use or dependence`,
+      description: `Positive CAGE screen (score ${atLeast}${minimumScore} of 4) — clinically significant, suggesting problematic use or dependence`,
       suggestedAction:
         'Undertake a fuller assessment of consumption, dependence, and harm, and consider a brief intervention or referral.'
     });
@@ -52,30 +59,27 @@ function detectFlaggedIssues(data, cageScore) {
   }
 
   // ─── Sub-threshold positive (MEDIUM) ────────────────────────
-  if (cageScore === 1) {
+  if (minimumScore === 1) {
     flags.push({
       id: 'F-FURTHER-ASSESSMENT-001',
       category: 'further-assessment',
       priority: 'medium',
       description:
-        'One positive item (CAGE 1 of 4) — below the standard cut-off but not reassuring',
+        missing.length > 0
+          ? 'One positive item so far, with items unanswered — one more "yes" makes this a positive screen'
+          : 'One positive item (CAGE 1 of 4) — below the standard cut-off but not reassuring',
       suggestedAction:
         'Make further inquiry into drinking patterns; consider AUDIT-C for earlier at-risk detection.'
     });
   }
 
   // ─── Incomplete assessment (LOW) ────────────────────────────
-  const missing = [];
-  if (cutDown === '') missing.push('cut down');
-  if (annoyed === '') missing.push('annoyed');
-  if (guilty === '') missing.push('guilty');
-  if (eyeOpener === '') missing.push('eye-opener');
   if (missing.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-001',
       category: 'incomplete',
       priority: 'low',
-      description: `Unanswered item(s): ${missing.join(', ')} — the score may understate risk`,
+      description: `Unanswered item(s): ${missing.join(', ')} — no total or negative result is given until every item is answered`,
       suggestedAction:
         'Complete the questionnaire and re-score.'
     });

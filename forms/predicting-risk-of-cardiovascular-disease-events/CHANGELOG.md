@@ -13,12 +13,14 @@ file only records changes scoped to the **Predicting Risk of Cardiovascular Dise
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
+- 10- and 30-year risk of ASCVD and heart failure in both reports and the PDF.
+- `FLAG-RANGE-001`, `FLAG-INCOMPLETE-001`, `FLAG-INCOMPLETE-002` and `FLAG-MODEL-001`.
 
 ### Changed
-- _Pending — record schema migrations, scoring-engine behaviour changes,
-  re-banding of composite risk, front-end UX changes, breaking renames._
+- The risk is now the published AHA PREVENT base equations. Before, it was an invented
+  points table, and 30-year risk was 2.5 times 10-year risk.
+- No result with an unanswered input, with known CVD, or outside the published limits.
+  No 30-year risk above age 59.
 
 ### Deprecated
 - _Pending._

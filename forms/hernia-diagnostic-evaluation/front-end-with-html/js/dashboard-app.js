@@ -53,7 +53,8 @@ const URGENCY_LABELS = {
   routine: 'Routine',
   soon: 'Soon',
   urgent: 'Urgent',
-  emergency: 'Emergency'
+  emergency: 'Emergency',
+  '': 'Incomplete'
 };
 
 const RECOMMENDATION_LABELS = {
@@ -61,7 +62,8 @@ const RECOMMENDATION_LABELS = {
   'elective-repair-referral': 'Elective repair referral',
   'urgent-referral': 'Urgent referral',
   'emergency-referral': 'Emergency referral',
-  conservative: 'Conservative management'
+  conservative: 'Conservative management',
+  '': 'Incomplete'
 };
 
 // ----------------------------------------------------------------------

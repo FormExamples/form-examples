@@ -85,10 +85,11 @@ message NuclearMedicineTestRequest {
   bool breastfeeding = 17;  // BOOLEAN
   double egfr = 18;  // NUMERIC(5,1) — numeric(5,1)
   bool recent_other_nuclear_scan = 19;  // BOOLEAN
-  double weight_kg = 20;  // NUMERIC(5,1) — numeric(5,1)
-  NuclearMedicineTestRequestUrgencyEnum urgency = 21;  // VARCHAR(15)
-  string ir_me_r_justification = 22;  // VARCHAR(1000) — max 1000 chars
-  string supervising_consultant = 23;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 24;  // VARCHAR(255) — max 255 chars
-  string notes = 25;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 20;  // BOOLEAN
+  double weight_kg = 21;  // NUMERIC(5,1) — numeric(5,1)
+  NuclearMedicineTestRequestUrgencyEnum urgency = 22;  // VARCHAR(15)
+  string ir_me_r_justification = 23;  // VARCHAR(1000) — max 1000 chars
+  string supervising_consultant = 24;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 25;  // VARCHAR(255) — max 255 chars
+  string notes = 26;  // VARCHAR(1000) — max 1000 chars
 }

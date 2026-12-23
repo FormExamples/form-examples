@@ -16,7 +16,7 @@
  * @typedef {'16-39' | '40-59' | '60-74' | '75-plus' | ''} AgeBand
  * @typedef {'female' | 'male' | 'intersex' | 'unknown' | ''} Sex
  * @typedef {'alert' | 'voice' | 'pain' | 'unresponsive' | ''} Avpu
- * @typedef {'low' | 'medium' | 'high'} RiskBand
+ * @typedef {'low' | 'medium' | 'high' | ''} RiskBand
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -89,11 +89,11 @@
  */
 
 /**
- * @typedef {Object} FiredParameter
- * @property {string} id           - stable rule id, e.g. R-SBP-01
+ * @typedef {Object} FiredRule
+ * @property {string} id           - stable rule id, e.g. R-SBP-3-01
  * @property {string} instrument   - systolic-blood-pressure | heart-rate | respiratory-rate | temperature | avpu | aggregate | single-parameter
- * @property {number} points       - sub-score contributed (0-3), or 0 for band/trigger rows
- * @property {RiskBand | ''} band
+ * @property {number} points       - sub-score contributed (0-3), or the total for the aggregate row
+ * @property {RiskBand} band
  * @property {string} category
  * @property {string} description
  */
@@ -108,17 +108,25 @@
  */
 
 /**
+ * The five subscores; null when the parameter is not recorded.
+ * @typedef {Object} Subscores
+ * @property {0 | 1 | 2 | 3 | null} systolicBloodPressure
+ * @property {0 | 1 | 2 | 3 | null} heartRate
+ * @property {0 | 1 | 2 | 3 | null} respiratoryRate
+ * @property {0 | 1 | 2 | 3 | null} temperature
+ * @property {0 | 1 | 2 | 3 | null} avpu
+ */
+
+/**
  * @typedef {Object} GradingResult
- * @property {0 | 1 | 2 | 3} systolicBloodPressurePoint
- * @property {0 | 1 | 2 | 3} heartRatePoint
- * @property {0 | 1 | 2 | 3} respiratoryRatePoint
- * @property {0 | 1 | 2 | 3} temperaturePoint
- * @property {0 | 1 | 2 | 3} avpuPoint
- * @property {number} mewsScore              - 0..14
- * @property {RiskBand} riskBand
+ * @property {Subscores} subscores
+ * @property {number | null} mewsScore       - 0..14; null while the band is withheld; a lower bound when `complete` is false
+ * @property {RiskBand} riskBand             - '' while withheld because observations are missing
  * @property {boolean} singleParameterTrigger
  * @property {string} monitoringFrequency
- * @property {FiredParameter[]} firedParameters
+ * @property {string} recommendation
+ * @property {boolean} complete
+ * @property {FiredRule[]} firedRules
  * @property {FlaggedIssue[]} flaggedIssues
  * @property {string} timestamp
  */
@@ -170,8 +178,25 @@ function riskBandLabel(band) {
     case 'low': return 'Low (MEWS 0-1)';
     case 'medium': return 'Medium (MEWS 2-4)';
     case 'high': return 'High (MEWS 5 or more)';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** Total for display. While items are unanswered it is a lower bound, not a result. */
+function totalLabel(total, complete) {
+  if (total === null || total === undefined) return '—';
+  return complete ? String(total) : `At least ${total}`;
+}
+
+/** Band for display, marked provisional while items are unanswered. */
+function gradedBandLabel(band, complete) {
+  const label = riskBandLabel(band);
+  if (band === '' || complete) return label;
+  // The label's score range would read as the total, which is not known yet.
+  const name = label.replace(/ \(.*\)$/, '');
+  return band === 'high'
+    ? `${name} (provisional)`
+    : `At least ${name.toLowerCase()} (provisional)`;
 }
 
 /** CSS class hint for the risk-band badge (reuses the shared risk palette). */
@@ -249,4 +274,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyObservation, riskBandLabel, riskBandClass, clinicianRoleLabel, careSettingLabel, sexLabel, ageBandLabel, avpuLabel, priorityLabel };
+export { emptyObservation, riskBandLabel, totalLabel, gradedBandLabel, riskBandClass, clinicianRoleLabel, careSettingLabel, sexLabel, ageBandLabel, avpuLabel, priorityLabel };

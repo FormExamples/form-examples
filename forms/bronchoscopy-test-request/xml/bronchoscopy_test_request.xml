@@ -29,6 +29,8 @@
 <oxygen_dependent>true</oxygen_dependent>
 <asa_grade>I</asa_grade>
 <sedation>conscious</sedation>
+<haemodynamically_unstable>true</haemodynamically_unstable>
+<screen_complete>true</screen_complete>
 <urgency>routine</urgency>
 <supervising_consultant></supervising_consultant>
 <requester_contact>07700900001</requester_contact>

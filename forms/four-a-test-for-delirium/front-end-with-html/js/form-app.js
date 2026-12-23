@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateFourATGrade } from './grader.js';
-import { acuteChangeLabel, acuteChangeSourceLabel, alertnessLabel, amt4Label, attentionLabel, emptyAssessment, interpretationBandClass, interpretationBandLabel, priorityLabel } from './types.js';
+import { acuteChangeLabel, acuteChangeSourceLabel, alertnessLabel, amt4Label, attentionLabel, emptyAssessment, interpretationBandClass, interpretationBandDisplay, priorityLabel, scoreDisplay } from './types.js';
 
 // 4AT (4 'A's Test) — rapid delirium and cognitive-impairment screen wizard
 // (vanilla JavaScript, no build).
@@ -536,6 +536,7 @@ function renderPointReadout(item) {
     : item === 'item2' ? grade.item2Score
     : item === 'item3' ? grade.item3Score
     : grade.item4Score;
+  if (point === null) return '<span class="muted">Not answered</span>';
   const cls = point > 0 ? 'warn' : 'ok';
   const note = point > 0 ? '(positive)' : '(no points)';
   const unit = point === 1 ? 'point' : 'points';
@@ -546,8 +547,8 @@ function renderPointReadout(item) {
 function renderLiveScore() {
   const grade = calculateFourATGrade(state);
   const badge =
-    `<span class="risk-badge ${interpretationBandClass(grade.interpretationBand)}">${esc(interpretationBandLabel(grade.interpretationBand))}</span>`;
-  return `<strong>${grade.totalScore} of 12</strong> ${badge}`;
+    `<span class="risk-badge ${interpretationBandClass(grade.interpretationBand)}">${esc(interpretationBandDisplay(grade))}</span>`;
+  return `<strong>${esc(scoreDisplay(grade))}</strong> ${badge}`;
 }
 
 function refreshLiveScore() {
@@ -641,7 +642,7 @@ function renderReport() {
 
   const {
     item1Score, item2Score, item3Score, item4Score,
-    totalScore, interpretationBand, flaggedIssues, timestamp
+    interpretationBand, flaggedIssues, timestamp
   } = lastResult;
 
   const itemRows = [
@@ -653,7 +654,7 @@ function renderReport() {
     <tr>
       <th scope="row">${esc(name)}</th>
       <td>${esc(value)}</td>
-      <td class="num"><span class="grade-pill">${point} ${point === 1 ? 'point' : 'points'}</span></td>
+      <td class="num"><span class="grade-pill">${point === null ? 'Not answered' : `${point} ${point === 1 ? 'point' : 'points'}`}</span></td>
     </tr>
   `).join('');
 
@@ -676,6 +677,8 @@ function renderReport() {
     recommendation = `<p>A score of <strong>4 or more</strong> indicates <strong>possible delirium</strong>, with or without cognitive impairment. Undertake a full clinical assessment against DSM-5 / ICD-10 delirium criteria and search for precipitants. The 4AT is a screening aid, not a diagnosis.</p>`;
   } else if (interpretationBand === 'possibleCognitiveImpairment') {
     recommendation = `<p>A score of <strong>1 to 3</strong> suggests <strong>possible cognitive impairment</strong>. Arrange further cognitive testing and obtain a collateral history to distinguish delirium from established impairment.</p>`;
+  } else if (interpretationBand === '') {
+    recommendation = `<p>Not every item is answered, so delirium is <strong>not ruled out</strong>. Complete the missing items.</p>`;
   } else {
     recommendation = `<p>A score of <strong>0</strong> means delirium or severe cognitive impairment is <strong>unlikely</strong>. This does not exclude delirium if the item 4 acute-change information could not be reliably obtained — re-score if new information emerges or the patient changes.</p>`;
   }
@@ -690,9 +693,9 @@ function renderReport() {
       <div class="risk-banner ${interpretationBandClass(interpretationBand)}">
         <div>
           <span class="risk-banner-label">4AT total score</span>
-          <span class="risk-banner-value">${totalScore} of 12</span>
+          <span class="risk-banner-value">${esc(scoreDisplay(lastResult))}</span>
         </div>
-        <span class="risk-badge ${interpretationBandClass(interpretationBand)}">${esc(interpretationBandLabel(interpretationBand))}</span>
+        <span class="risk-badge ${interpretationBandClass(interpretationBand)}">${esc(interpretationBandDisplay(lastResult))}</span>
       </div>
 
       <h3>Items</h3>
@@ -727,14 +730,16 @@ function submitForm() {
   const _errors = validateForm();
   if (_errors.length > 0) return;
   const grade = calculateFourATGrade(state);
-  const flaggedIssues = detectFlaggedIssues(state, grade.totalScore);
+  const flaggedIssues = detectFlaggedIssues(state, grade.minimumScore);
   lastResult = {
     item1Score: grade.item1Score,
     item2Score: grade.item2Score,
     item3Score: grade.item3Score,
     item4Score: grade.item4Score,
     totalScore: grade.totalScore,
+    minimumScore: grade.minimumScore,
     interpretationBand: grade.interpretationBand,
+    provisional: grade.provisional,
     firedRules: grade.firedRules,
     flaggedIssues,
     timestamp: new Date().toISOString()

@@ -41,8 +41,8 @@ function withOhsTotal(total) {
   const data = emptyEvaluation();
   const items = [
     'painSeverity', 'washingAndDrying', 'transport', 'dressingSocks',
-    'shopping', 'walkingPain', 'limping', 'kneeling', 'nightPain',
-    'workInterference', 'givingWay', 'stairs'
+    'shopping', 'walkingPain', 'limping', 'standingFromChair', 'nightPain',
+    'workInterference', 'suddenPain', 'stairs'
   ];
   let remaining = total;
   for (const key of items) {
@@ -58,7 +58,8 @@ function withOhsTotal(total) {
 // ------------------------------------------------------------------
 
 assertEqual(scoreOhs(withOhsTotal(24)).total, 24, 'scoreOhs sums the 12 items 0..48');
-assertEqual(scoreOhs(emptyEvaluation()).total, 0, 'scoreOhs treats unanswered items as 0');
+assertEqual(scoreOhs(emptyEvaluation()).total, null, 'scoreOhs gives no total when nothing is answered');
+assertEqual(scoreOhs(emptyEvaluation()).category, '', 'scoreOhs gives no band when nothing is answered');
 assertEqual(scoreOhs(withOhsTotal(48)).total, 48, 'scoreOhs caps at 48 when every item is 4');
 
 // ------------------------------------------------------------------

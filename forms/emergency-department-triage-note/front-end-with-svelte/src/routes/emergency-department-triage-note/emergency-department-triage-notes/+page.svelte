@@ -54,7 +54,9 @@
     {
       id: 'priorityName',
       header: 'Category',
-      sortable: true
+      sortable: true,
+      // A withheld category is '', which the grid would otherwise show as a dash.
+      format: (v: unknown) => (v ? String(v) : 'Incomplete')
     },
 
     {
@@ -102,6 +104,7 @@
         <option value="3">3 — Urgent</option>
         <option value="4">4 — Standard</option>
         <option value="5">5 — Non-urgent</option>
+        <option value="null">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">

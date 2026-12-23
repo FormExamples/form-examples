@@ -33,7 +33,7 @@ pub struct Params {
     pub oks_washing_and_drying: Option<i32>,
     pub oks_transport: Option<i32>,
     pub oks_walking_distance: Option<i32>,
-    pub oks_pain_sitting_or_lying: Option<i32>,
+    pub oks_standing_from_chair: Option<i32>,
     pub oks_limping: Option<i32>,
     pub oks_kneeling: Option<i32>,
     pub oks_night_pain_frequency: Option<i32>,
@@ -111,7 +111,7 @@ impl Params {
             night_pain, prior_knee_surgery, prior_knee_surgery_type, \
             prior_knee_surgery_date, prior_injury, prior_injury_detail, \
             oks_pain_severity, oks_washing_and_drying, oks_transport, \
-            oks_walking_distance, oks_pain_sitting_or_lying, oks_limping, oks_kneeling, \
+            oks_walking_distance, oks_standing_from_chair, oks_limping, oks_kneeling, \
             oks_night_pain_frequency, oks_pain_interfering_with_work, oks_giving_way, \
             oks_shopping, oks_stairs, walking_distance_before_pain, \
             stair_climbing_ability, stand_from_chair_unaided, walking_aid, \
@@ -159,7 +159,7 @@ impl Params {
         .bind(self.oks_washing_and_drying)
         .bind(self.oks_transport)
         .bind(self.oks_walking_distance)
-        .bind(self.oks_pain_sitting_or_lying)
+        .bind(self.oks_standing_from_chair)
         .bind(self.oks_limping)
         .bind(self.oks_kneeling)
         .bind(self.oks_night_pain_frequency)
@@ -236,7 +236,7 @@ impl Params {
             $12, prior_knee_surgery = $13, prior_knee_surgery_type = $14, \
             prior_knee_surgery_date = $15, prior_injury = $16, prior_injury_detail = \
             $17, oks_pain_severity = $18, oks_washing_and_drying = $19, oks_transport = \
-            $20, oks_walking_distance = $21, oks_pain_sitting_or_lying = $22, \
+            $20, oks_walking_distance = $21, oks_standing_from_chair = $22, \
             oks_limping = $23, oks_kneeling = $24, oks_night_pain_frequency = $25, \
             oks_pain_interfering_with_work = $26, oks_giving_way = $27, oks_shopping = \
             $28, oks_stairs = $29, walking_distance_before_pain = $30, \
@@ -286,7 +286,7 @@ impl Params {
         .bind(self.oks_washing_and_drying)
         .bind(self.oks_transport)
         .bind(self.oks_walking_distance)
-        .bind(self.oks_pain_sitting_or_lying)
+        .bind(self.oks_standing_from_chair)
         .bind(self.oks_limping)
         .bind(self.oks_kneeling)
         .bind(self.oks_night_pain_frequency)

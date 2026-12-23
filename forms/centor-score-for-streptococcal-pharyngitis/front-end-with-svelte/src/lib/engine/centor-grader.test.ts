@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateCentorGrade, ageModifierFor } from './centor-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { centorRules } from './centor-rules';
+import { ageModifierLabel, gradedBandLabel, riskBandLabel, totalLabel } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -85,13 +86,71 @@ describe('Centor / McIsaac grading engine', () => {
   });
 
   it('applies the McIsaac age-modifier at each band boundary', () => {
-    expect(ageModifierFor(2)).toBe(0);
+    expect(ageModifierFor(2)).toBeNull();
     expect(ageModifierFor(3)).toBe(1);
     expect(ageModifierFor(14)).toBe(1);
     expect(ageModifierFor(15)).toBe(0);
     expect(ageModifierFor(44)).toBe(0);
     expect(ageModifierFor(45)).toBe(-1);
-    expect(ageModifierFor(null)).toBe(0);
+    expect(ageModifierFor(null)).toBeNull();
+    expect(ageModifierLabel(null)).toBe('None (needs an age of 3 or over)');
+  });
+
+  it('withholds the score and band when nothing is answered', () => {
+    const r = calculateCentorGrade(createDefaultAssessment());
+    expect(r.centorScore).toBeNull();
+    expect(r.tonsillarExudatePoint).toBeNull();
+    expect(r.mcIsaacScore).toBeNull();
+    expect(r.riskBand).toBe('');
+    expect(r.complete).toBe(false);
+    expect(r.firedCriteria).toEqual([]);
+    expect(riskBandLabel(r.riskBand)).toBe('Incomplete');
+    expect(gradedBandLabel(r.riskBand, r.complete)).toBe('Incomplete');
+  });
+
+  it('withholds "low" and the no-antibiotic advice while one criterion is missing', () => {
+    const d = createNegativeAdult();
+    d.cough.absenceOfCough = '';
+    const r = calculateCentorGrade(d);
+    expect(r.riskBand).toBe('');
+    expect(r.flaggedIssues.map((f) => f.id)).toEqual(['F-INCOMPLETE-ASSESSMENT-001']);
+  });
+
+  it('counts a missing age as the point it could take away', () => {
+    const d = createNegativeAdult();
+    d.identification.ageYears = null;
+    d.exudate.tonsillarExudate = 'yes';
+    d.nodes.tenderAnteriorCervicalNodes = 'yes';
+    const r = calculateCentorGrade(d); // 2, or 1 from the age of 45
+    expect(r.centorScore).toBe(2);
+    expect(r.mcIsaacScore).toBeNull();
+    expect(r.riskBand).toBe('');
+
+    d.fever.feverOver38 = 'yes';
+    const higher = calculateCentorGrade(d);
+    expect(totalLabel(higher.mcIsaacScore, higher.complete)).toBe('At least 2');
+    expect(gradedBandLabel(higher.riskBand, higher.complete)).toBe(
+      'At least moderate risk (provisional)'
+    );
+  });
+
+  it('accepts a measured temperature as the answer to the fever criterion', () => {
+    const d = createNegativeAdult();
+    d.fever.feverOver38 = '';
+    d.fever.measuredTemperatureCelsius = 37.4;
+    const r = calculateCentorGrade(d);
+    expect(r.feverPoint).toBe(0);
+    expect(r.complete).toBe(true);
+    expect(r.riskBand).toBe('low');
+  });
+
+  it('gives no McIsaac score under 3 years', () => {
+    const d = createNegativeAdult();
+    d.identification.ageYears = 2;
+    const r = calculateCentorGrade(d);
+    expect(r.mcIsaacScore).toBeNull();
+    expect(gradedBandLabel(r.riskBand, r.complete)).toBe('Not scored (under 3 years)');
+    expect(r.flaggedIssues.map((f) => f.id)).toEqual(['F-AGE-OUT-OF-SCOPE-001']);
   });
 
   it('sums the Centor total 0–4 correctly', () => {

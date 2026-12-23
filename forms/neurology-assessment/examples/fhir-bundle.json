@@ -104,18 +104,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:neurology-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:neurology-assessment",
                   "code": "name",
                   "display": "Name"
                 }
@@ -271,7 +259,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Neurology Assessment grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Nihss Total Score: 5; Nihss Severity: no_stroke_symptoms; Modified Rankin Score: 5; Barthel Index: 1"
+        "summary": "Nihss Total Score: 5; Nihss Severity: No stroke symptoms; Modified Rankin Score: 5; Barthel Index: 1"
       }
     },
     {

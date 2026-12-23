@@ -59,7 +59,7 @@ const sampleAssessments = [
     careSetting: 'primary-care',
     status: 'partial',
     completenessPercent: 43,
-    riskLevel: 'low',
+    riskLevel: '',
     safetyFlag: false,
     assessedAt: '2026-06-26'
   },

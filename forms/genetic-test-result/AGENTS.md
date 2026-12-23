@@ -61,7 +61,8 @@ identical across every front-end and the back-end.
 A **pathogenic / likely-pathogenic actionable variant** (or a secondary
 actionable finding) **auto-escalates** Axis D to *urgent / critical-alert* and
 raises the `critical-result-alert` / `pathogenic-variant-found` flags regardless
-of the other axes. Choose the least-urgent band only when no rule fires.
+of the other axes. Choose the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ## Conventions
 

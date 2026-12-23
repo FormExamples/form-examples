@@ -2,7 +2,7 @@ import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
   statusLabel,
-  riskLevelLabel,
+  riskLevelDisplay,
   priorityLabel,
   clinicianRoleLabel,
   careSettingLabel,
@@ -43,7 +43,7 @@ export function buildPdfDocument(
         margin: [0, 0, 0, 4]
       },
       {
-        text: `Risk indicator: ${riskLevelLabel(result.riskLevel)}`,
+        text: `Risk indicator: ${riskLevelDisplay(result)}`,
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',

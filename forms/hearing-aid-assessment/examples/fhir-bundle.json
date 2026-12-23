@@ -104,18 +104,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:hearing-aid-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:hearing-aid-assessment",
                   "code": "name",
                   "display": "Name"
                 }
@@ -271,7 +259,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Hearing Aid Assessment grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Handicap Level: no-handicap; Hhies Total Score: 5; Hearing Aid Candidacy: recommended; Left Ear Recommendation: hearing-aid; Right Ear Recommendation: hearing-aid"
+        "summary": "Handicap Level: no-handicap; Hhies Total Score: 5; Hearing Aid Candidacy: recommended; Left Ear Recommendation: hearing-aid; Right Ear Recommendation: hearing-aid"
       }
     },
     {

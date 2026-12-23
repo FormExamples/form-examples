@@ -18,7 +18,7 @@ export function buildPdfDocument(
 ): TDocumentDefinitions {
   const documentedCount = result.componentStatuses.filter((c) => c.documented).length;
   const cs = result.controlStatus;
-  const notClassified = cs.primarySource === 'none';
+  const notClassified = cs.controlClass === '';
 
   return {
     pageSize: 'A4',
@@ -41,7 +41,7 @@ export function buildPdfDocument(
     content: [
       {
         text: notClassified
-          ? 'Control: Not classified'
+          ? 'Control: Incomplete'
           : `Control: ${controlStatusLabel(cs.controlClass)}`,
         fontSize: 20,
         bold: true,

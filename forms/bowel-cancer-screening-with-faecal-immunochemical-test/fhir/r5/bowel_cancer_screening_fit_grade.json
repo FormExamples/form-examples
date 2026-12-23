@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Bowel Cancer Screening With Faecal Immunochemical Test grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Result Class: negative; Management Action: routine-recall; Symptomatic Pathway: True; Status: complete"
+  "summary": "Result Class: negative; Management Action: routine-recall; Symptomatic Pathway: True; Status: complete"
 }

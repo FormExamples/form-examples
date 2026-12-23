@@ -1,17 +1,6 @@
 import type { LumbarPunctureResult, ResultClassification, FiredRule } from './types';
 import { hasCriticalFinding, hasAnyAbnormalFinding } from './utils';
-
-/** Whether the core CSF dataset is too sparse to interpret. */
-function isUninterpretable(r: LumbarPunctureResult): boolean {
-  return (
-    r.csfAppearance === '' &&
-    r.csfWhiteCellCount === null &&
-    r.csfProteinGL === null &&
-    r.csfGlucoseMmolL === null &&
-    !hasAnyAbnormalFinding(r) &&
-    !r.normalCsf
-  );
-}
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Axis A — result classification.
@@ -19,10 +8,10 @@ function isUninterpretable(r: LumbarPunctureResult): boolean {
  * Determines the overall reporting conclusion:
  * - critical: a critical CSF result (bacterial meningitis pattern, suggested
  *   subarachnoid haemorrhage, or a positive culture) is present.
- * - inconclusive: the core CSF dataset is too sparse to interpret, or the report
- *   is internally contradictory (an abnormal pattern asserted with no impression).
  * - abnormal: any abnormal structured finding / pattern is present.
  * - normal: no abnormal finding and a recorded normal-CSF interpretation.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * Returns the classification plus the audit-trail rules that fired.
  * Rule IDs are stable and identical across every front-end and the back-end.
@@ -44,28 +33,6 @@ export function classifyResult(r: LumbarPunctureResult): {
     return { resultClassification: 'critical', firedRules };
   }
 
-  if (isUninterpretable(r)) {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-01',
-      axis: 'classification',
-      category: 'insufficient-data',
-      description:
-        'Insufficient CSF data recorded to interpret the analysis; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
-  }
-
-  if (hasAnyAbnormalFinding(r) && r.impression.trim() === '') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-02',
-      axis: 'classification',
-      category: 'abnormal-no-impression',
-      description:
-        'An abnormal CSF pattern is asserted but no impression was recorded; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
-  }
-
   if (hasAnyAbnormalFinding(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-01',
@@ -75,6 +42,18 @@ export function classifyResult(r: LumbarPunctureResult): {
         'One or more abnormal structured CSF findings are present; classified as abnormal.'
     });
     return { resultClassification: 'abnormal', firedRules };
+  }
+
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCOMPLETE-01',
+      axis: 'classification',
+      category: 'incomplete-report',
+      description:
+        'No abnormality is recorded, but the report is incomplete; result classification withheld.'
+    });
+    return { resultClassification: '', firedRules };
   }
 
   firedRules.push({

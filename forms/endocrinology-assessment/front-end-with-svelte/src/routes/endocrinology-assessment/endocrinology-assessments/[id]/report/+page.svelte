@@ -4,7 +4,7 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    axisStatusLabel,
+    overallStatusText,
     axisStatusColor,
     bmiCategory,
     calculateAge
@@ -45,7 +45,7 @@
   }
 
   const priorityColor: Record<string, string> = {
-    urgent: 'bg-error text-error-content border-error',
+    critical: 'bg-error text-error-content border-error',
     high: 'bg-warning text-warning-content border-warning',
     medium: 'bg-info text-info-content border-info',
     low: 'bg-base-300 text-base-content border-base-300'
@@ -75,8 +75,10 @@
   <main class="mx-16 px-4 py-6">
     <!-- Overall status banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {axisStatusColor(result.overallStatus)}">
-      <div class="text-3xl font-bold">{axisStatusLabel(result.overallStatus)}</div>
-      <div class="mt-2 text-sm opacity-75">Overall endocrine status</div>
+      <div class="text-3xl font-bold">{overallStatusText(result)}</div>
+      <div class="mt-2 text-sm opacity-75">
+        Overall endocrine status · {result.answeredCount} of 6 axes graded
+      </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>

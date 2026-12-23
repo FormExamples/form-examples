@@ -15,7 +15,8 @@
     testTypeLabel,
     indicationLabel,
     formatBloodPressure,
-    calculateAge
+    calculateAge,
+    atLeast
   } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
@@ -104,7 +105,9 @@
         <div class="text-sm font-medium text-base-content/70">A · Appropriateness</div>
         <div class="mt-2 flex items-center gap-3">
           <span class="text-2xl font-bold text-base-content">
-            {result.appropriatenessScore}<span class="text-base font-normal text-base-content/60">
+            {result.appropriatenessScore ?? '–'}<span
+              class="text-base font-normal text-base-content/60"
+            >
               /9
             </span>
           </span>
@@ -125,7 +128,7 @@
               result.suitabilityBand
             )}"
           >
-            {suitabilityBandLabel(result.suitabilityBand)}
+            {atLeast(suitabilityBandLabel(result.suitabilityBand), result.provisional)}
           </span>
         </div>
       </div>

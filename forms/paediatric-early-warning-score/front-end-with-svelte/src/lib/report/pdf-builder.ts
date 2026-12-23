@@ -1,7 +1,8 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult, Subscores } from '#lib/engine/types.js';
 import {
-  escalationBandLabel,
+  totalLabel,
+  gradedBandLabel,
   priorityLabel,
   clinicianRoleLabel,
   careSettingLabel,
@@ -77,14 +78,14 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `Aggregate PEWS: ${result.aggregateScore}`,
+        text: `Aggregate PEWS: ${totalLabel(result.aggregateScore, result.complete)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `${escalationBandLabel(result.escalationBand)}${result.singleParameterTrigger ? ' (single-parameter = 3)' : ''}`,
+        text: `${gradedBandLabel(result.escalationBand, result.complete)}${result.singleParameterTrigger ? ' (single-parameter = 3)' : ''}`,
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',

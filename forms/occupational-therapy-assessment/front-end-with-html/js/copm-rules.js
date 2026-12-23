@@ -72,4 +72,34 @@
   
   
 
-export { copmActivities, copmScoreOptions, copmSatisfactionOptions, copmImportanceOptions, difficultyOptions };
+const activityKeys = ['activity1', 'activity2', 'activity3', 'activity4', 'activity5'];
+const filled = (value) => value !== '' && value !== null && value !== undefined;
+
+/**
+ * For each of the five activities, whether the patient has listed it: it has a name, an
+ * importance or a rating. COPM allows fewer than five problems, so a blank one is not missing.
+ */
+function listedActivities(data) {
+  return activityKeys.map((key) => {
+    const p = data.performanceRatings[key];
+    const s = data.satisfactionRatings[key];
+    return [p.name, p.importance, p.performanceScore, s.name, s.satisfactionScore].some(filled);
+  });
+}
+
+/** Ratings that a listed activity still needs, as text. */
+function missingRatings(data) {
+  return listedActivities(data).flatMap((listed, i) => {
+    if (!listed) return [];
+    const missing = [];
+    if (!filled(data.performanceRatings[activityKeys[i]].performanceScore)) {
+      missing.push(`Activity ${i + 1} performance`);
+    }
+    if (!filled(data.satisfactionRatings[activityKeys[i]].satisfactionScore)) {
+      missing.push(`Activity ${i + 1} satisfaction`);
+    }
+    return missing;
+  });
+}
+
+export { listedActivities, missingRatings, copmActivities, copmScoreOptions, copmSatisfactionOptions, copmImportanceOptions, difficultyOptions };

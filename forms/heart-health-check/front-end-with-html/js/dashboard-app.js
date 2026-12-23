@@ -1,12 +1,13 @@
 import { fetchPatients } from './api.js';
 import { samplePatients } from './data.js';
+import { inputStatusLabel } from './qrisk3-inputs.js';
 
 // Heart Health Check - clinician dashboard (vanilla classic-script app).
 //
 // On boot we fetch the patient list from the backend; on any failure (or
 // empty response) we fall back to sample data and show a small banner. The
 // rendered table is sortable (click any column header) and filterable
-// (search box + risk-level dropdown + sex dropdown).
+// (search box + input-status dropdown + sex dropdown).
 
 // ----------------------------------------------------------------------
 // State
@@ -17,15 +18,14 @@ let patients = [];
 
 const filters = {
   search: '',
-  risk: '',  // '', 'low', 'moderate', 'high'
-  sex: ''    // '', 'female', 'male'
+  status: '', // '', 'complete', 'incomplete', 'not-eligible'
+  sex: ''     // '', 'female', 'male'
 };
 
-// Default sort: 10-year CVD risk descending. Highest-risk patients surface
-// at the top of the list, prompting clinical attention first. This matches
-// the clinical priority of a screening dashboard (worst first).
+// Default sort: flag count descending, so patients with the most flags are at the
+// top of the list.
 const sortState = {
-  key: 'tenYearRisk',
+  key: 'flagCount',
   direction: 'desc' // 'asc' | 'desc'
 };
 
@@ -36,22 +36,10 @@ const columns = [
   { key: 'patientName',   label: 'Patient Name' },
   { key: 'age',           label: 'Age' },
   { key: 'sex',           label: 'Sex' },
-  { key: 'riskCategory',  label: 'Risk' },
-  { key: 'tenYearRisk',   label: '10-Year CVD %' },
-  { key: 'heartAge',      label: 'Heart Age' },
+  { key: 'inputStatus',   label: 'Input Status' },
   { key: 'flagCount',     label: 'Flags' },
   { key: 'submittedDate', label: 'Submitted' }
 ];
-
-// Rank used when sorting the riskCategory column so 'low' < 'moderate' <
-// 'high' regardless of locale. 'draft' sinks below the rest because draft
-// records normally won't appear in a dashboard view.
-const riskRank = {
-  'draft': -1,
-  'low': 0,
-  'moderate': 1,
-  'high': 2
-};
 
 // ----------------------------------------------------------------------
 // Helpers
@@ -67,9 +55,9 @@ function esc(s) {
     .replace(/'/g, '&#39;');
 }
 
-function riskClass(label) {
-  if (!label) return '';
-  return 'risk-' + String(label).toLowerCase();
+function statusClass(status) {
+  if (status === 'not-eligible') return 'risk-high';
+  return status === 'complete' ? 'risk-draft' : 'risk-moderate';
 }
 
 /**
@@ -87,31 +75,8 @@ function flagClass(n) {
 function hasActiveFilters() {
   return (
     filters.search !== '' ||
-    filters.risk !== '' ||
+    filters.status !== '' ||
     filters.sex !== ''
-  );
-}
-
-/** Render the heart-age cell: heart age plus a coloured gap indicator. */
-function renderHeartAgeCell(row) {
-  if (row.heartAge == null) {
-    return '<span class="num-cell">&mdash;</span>';
-  }
-  const gap = row.heartAge - row.age;
-  let gapClass = '';
-  let gapLabel = '';
-  if (gap > 0) {
-    gapClass = 'gap-positive';
-    gapLabel = '(+' + gap + ')';
-  } else if (gap < 0) {
-    gapClass = 'gap-negative';
-    gapLabel = '(' + gap + ')';
-  } else {
-    gapLabel = '(0)';
-  }
-  return (
-    '<span class="num-cell">' + esc(row.heartAge) + '</span>' +
-    '<span class="heart-age-gap ' + gapClass + '">' + esc(gapLabel) + '</span>'
   );
 }
 
@@ -131,7 +96,7 @@ function matchesFilters(row) {
       row.patientName.toLowerCase().includes(term);
     if (!matches) return false;
   }
-  if (filters.risk && row.riskCategory !== filters.risk) {
+  if (filters.status && row.inputStatus !== filters.status) {
     return false;
   }
   if (filters.sex && row.sex !== filters.sex) {
@@ -141,35 +106,20 @@ function matchesFilters(row) {
 }
 
 /**
- * Compare two rows for the active sort column. Categorical columns use
- * their rank tables; numbers compare directly; nullable numbers sort nulls
- * last; everything else uses a locale-aware string compare.
+ * Compare two rows for the active sort column. Numbers compare directly;
+ * everything else uses a locale-aware string compare.
  */
 function compareRows(a, b) {
   const key = sortState.key;
   const dir = sortState.direction === 'asc' ? 1 : -1;
-  let av = a[key];
-  let bv = b[key];
+  const av = a[key];
+  const bv = b[key];
 
-  if (key === 'riskCategory') {
-    av = riskRank[av] ?? -1;
-    bv = riskRank[bv] ?? -1;
-    return (av - bv) * dir;
-  }
-
-  if (key === 'age' || key === 'tenYearRisk' || key === 'flagCount') {
+  if (key === 'age' || key === 'flagCount') {
     return ((av ?? 0) - (bv ?? 0)) * dir;
   }
 
-  if (key === 'heartAge') {
-    // Nulls sink to the bottom regardless of direction.
-    if (av == null && bv == null) return 0;
-    if (av == null) return 1;
-    if (bv == null) return -1;
-    return (av - bv) * dir;
-  }
-
-  // Default: string compare (nhsNumber, patientName, sex, submittedDate)
+  // Default: string compare (nhsNumber, patientName, sex, inputStatus, submittedDate)
   return String(av).localeCompare(String(bv)) * dir;
 }
 
@@ -235,22 +185,12 @@ function renderTableBody() {
   for (const row of rows) {
     const tr = document.createElement('tr');
     tr.className = 'data-table-row';
-    if (row.riskCategory === 'high') {
-      tr.classList.add('row-high-risk');
-    }
-
-    const tenYearLabel = (row.tenYearRisk == null)
-      ? '&mdash;'
-      : esc(Number(row.tenYearRisk).toFixed(1)) + '%';
-
     tr.innerHTML = `
       <td class="data-table-td">${esc(row.nhsNumber)}</td>
       <td class="data-table-td"><strong>${esc(row.patientName)}</strong></td>
       <td class="data-table-td"><span class="num-cell">${esc(row.age)}</span></td>
       <td class="data-table-td"><span class="sex-cell">${esc(row.sex)}</span></td>
-      <td class="data-table-td"><span class="risk-badge ${riskClass(row.riskCategory)}">${esc(row.riskCategory)}</span></td>
-      <td class="data-table-td"><span class="num-cell">${tenYearLabel}</span></td>
-      <td class="data-table-td">${renderHeartAgeCell(row)}</td>
+      <td class="data-table-td"><span class="risk-badge ${statusClass(row.inputStatus)}">${esc(inputStatusLabel(row.inputStatus))}</span></td>
       <td class="data-table-td"><span class="flag-badge ${flagClass(row.flagCount)}">${esc(row.flagCount)}</span></td>
       <td class="data-table-td"><span class="date-cell">${esc(row.submittedDate)}</span></td>
     `;
@@ -301,13 +241,10 @@ function onSortClick(key) {
     sortState.direction = sortState.direction === 'asc' ? 'desc' : 'asc';
   } else {
     sortState.key = key;
-    // Numeric / risk columns default to descending (worst first); textual
-    // columns default to ascending (A-Z).
+    // Numeric columns default to descending (most first); textual columns default
+    // to ascending (A-Z).
     if (
-      key === 'tenYearRisk' ||
       key === 'flagCount' ||
-      key === 'riskCategory' ||
-      key === 'heartAge' ||
       key === 'age' ||
       key === 'submittedDate'
     ) {
@@ -321,7 +258,7 @@ function onSortClick(key) {
 
 function bindFilterInputs() {
   const search = document.getElementById('filter-search');
-  const risk = document.getElementById('filter-risk');
+  const status = document.getElementById('filter-status');
   const sex = document.getElementById('filter-sex');
   const clearBtn = document.getElementById('filter-clear-btn');
 
@@ -331,9 +268,9 @@ function bindFilterInputs() {
       renderAll();
     });
   }
-  if (risk) {
-    risk.addEventListener('change', () => {
-      filters.risk = risk.value;
+  if (status) {
+    status.addEventListener('change', () => {
+      filters.status = status.value;
       renderAll();
     });
   }
@@ -346,10 +283,10 @@ function bindFilterInputs() {
   if (clearBtn) {
     clearBtn.addEventListener('click', () => {
       filters.search = '';
-      filters.risk = '';
+      filters.status = '';
       filters.sex = '';
       if (search) search.value = '';
-      if (risk) risk.value = '';
+      if (status) status.value = '';
       if (sex) sex.value = '';
       renderAll();
     });

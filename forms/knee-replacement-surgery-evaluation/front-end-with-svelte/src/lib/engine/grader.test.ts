@@ -30,22 +30,34 @@ function withOksTotal(total: number): KneeReplacementSurgeryEvaluation {
 }
 
 describe('empty evaluation', () => {
-  it('scores zero OKS, severe band, and raises nothing except missing data', () => {
+  it('gives no total, band or candidacy, and raises only the incomplete flag', () => {
     const r = calculateKneeEvaluation(blank());
-    expect(r.oksTotal).toBe(0);
-    expect(r.computedOksCategory).toBe('severe');
+    expect(r.oksTotal).toBeNull();
+    expect(r.computedOksCategory).toBe('');
+    expect(r.computedCandidacy).toBe('');
     expect(r.maxKellgrenLawrenceGrade).toBeNull();
-    expect(r.flags).toHaveLength(0);
+    expect(r.flags.map((f) => f.flagId)).toEqual(['F-INCOMPLETE-001']);
   });
 });
 
 describe('Oxford Knee Score total', () => {
-  it('sums the 12 items with an unanswered item treated as 0', () => {
+  it('gives an upper limit, not a total, while items are unanswered', () => {
     const d = blank();
     d.oks.oksPainSeverity = 4;
     d.oks.oksWashingAndDrying = 3;
     const r = calculateKneeEvaluation(d);
-    expect(r.oksTotal).toBe(7);
+    expect(r.oksTotal).toBeNull();
+    expect(r.oksHighestPossible).toBe(47); // 4 + 3 + 10 unanswered items at 4
+    expect(r.computedOksCategory).toBe('');
+  });
+
+  it('gives a provisional band once it is proven', () => {
+    const d = withOksTotal(12);
+    d.oks.oksStairs = null; // scored 0, so at most 16 now
+    const r = calculateKneeEvaluation(d);
+    expect(r.oksHighestPossible).toBe(16);
+    expect(r.computedOksCategory).toBe('severe');
+    expect(r.provisional).toBe(true);
   });
 
   it('reaches the maximum of 48 when every item scores 4', () => {
@@ -140,11 +152,11 @@ describe('surgical candidacy — continue conservative', () => {
     expect(r.computedCandidacy).toBe('continue-conservative');
   });
 
-  it('fires when conservative measures are simply unanswered', () => {
+  it('is withheld when conservative measures are simply unanswered', () => {
     const d = withOksTotal(5);
     d.imaging.kellgrenLawrenceGradeMedial = 4;
     const r = calculateKneeEvaluation(d);
-    expect(r.computedCandidacy).toBe('continue-conservative');
+    expect(r.computedCandidacy).toBe('');
   });
 });
 
@@ -169,6 +181,14 @@ describe('surgical candidacy — not indicated', () => {
 });
 
 describe('surgical candidacy — MDT review fallback', () => {
+  it('does not say "not indicated" when a compartment has no grade', () => {
+    const d = withOksTotal(10);
+    d.conservative.conservativeMeasuresExhausted = 'yes';
+    expect(calculateKneeEvaluation(d).computedCandidacy).toBe('mdt-review');
+    d.imaging.kellgrenLawrenceGradeMedial = 1;
+    expect(calculateKneeEvaluation(d).computedCandidacy).toBe('mdt-review');
+  });
+
   it('fires for a mixed picture: mild-to-moderate OKS with an arthritic KL grade and conservative measures already exhausted', () => {
     // oksTotal 35 is above the candidate threshold (<=29) but below the
     // not-indicated threshold (>=40); maxKL 2 is above the not-indicated

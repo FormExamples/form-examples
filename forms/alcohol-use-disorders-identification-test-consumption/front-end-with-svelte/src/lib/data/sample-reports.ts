@@ -17,9 +17,9 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   careSetting: CareSetting;
-  auditcScore: number;
-  riskBand: RiskBand;
-  positiveScreen: boolean;
+  auditcScore: number | null;
+  riskBand: RiskBand | '';
+  positiveScreen: boolean | null;
   flagCount: number;
 }
 

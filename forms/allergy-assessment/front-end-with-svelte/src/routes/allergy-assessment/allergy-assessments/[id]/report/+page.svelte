@@ -4,8 +4,10 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
+    burdenText,
     severityLabel,
     severityColor,
+    severityText,
     countAllergens,
     bmiCategory,
     calculateAge
@@ -69,9 +71,14 @@
 
   <main class="mx-16 px-4 py-6">
     <div class="mb-6 rounded-xl border-2 p-6 text-center {severityColor(result.severityLevel)}">
-      <div class="text-3xl font-bold">{severityLabel(result.severityLevel)}</div>
+      <div class="text-3xl font-bold">
+        {severityText(result.severityLevel, result.provisional)}
+      </div>
+      <div class="mt-1 text-sm">{severityLabel(result.severityLevel)}</div>
       <div class="mt-2 flex justify-center gap-6 text-sm">
-        <span>Allergy burden score: {result.allergyBurdenScore}</span>
+        <span>
+          Allergy burden score: {burdenText(result.allergyBurdenScore, result.missingItems)}
+        </span>
         <span>Allergens recorded: {countAllergens(data)}</span>
       </div>
       <div class="mt-2 text-sm opacity-75">
@@ -116,7 +123,7 @@
             {#each result.firedRules as rule (rule.id)}
               <tr class="border-b border-base-200">
                 <td class="py-2 pr-4 font-mono text-xs text-base-content/60">{rule.id}</td>
-                <td class="py-2 pr-4">{severityLabel(rule.severityLevel)}</td>
+                <td class="py-2 pr-4">{severityText(rule.severityLevel, false)}</td>
                 <td class="py-2">{rule.description}</td>
               </tr>
             {/each}

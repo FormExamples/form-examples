@@ -45,7 +45,7 @@ been made; this form is upstream of that decision — it decides *whether* and
 **Primary output — hernia classification.** Hernia type (inguinal / femoral /
 umbilical / epigastric / incisional / paraumbilical / spigelian / other); for
 inguinal hernias, the EHS subtype (direct / indirect / pantaloon /
-uncertain); laterality (left / right / bilateral); EHS size grade
+uncertain); laterality (left / right / bilateral); size grade
 (1 < 2 cm, 2 = 2–4 cm, 3 > 4 cm); reducibility status (reducible /
 irreducible / incarcerated).
 
@@ -56,8 +56,21 @@ irreducible / incarcerated).
 | --- | --- |
 | `emergency` | Any red-flag symptom (step 8) is positive, **or** reducibility is `incarcerated` **and** any red flag is positive |
 | `urgent` | Reducibility is `irreducible` with no red flags, **or** `incarcerated` with no red flags |
-| `soon` | Reducible **and** symptomatic (pain score > 4/10), **or** EHS size grade 3 |
-| `routine` | Otherwise |
+| `soon` | Reducible **and** symptomatic (pain score > 4/10), **or** size grade 3 |
+| `routine` | Otherwise, once every answer below is given |
+
+**Incomplete assessments.** Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer. "Routine" needs the
+seven red-flag answers, the reducibility status, the pain score and the size grade
+(`missingUrgencyAnswers`). While one is missing, "routine" and its "watchful waiting" are
+withheld (`''`, shown as "Incomplete"), "soon" and "urgent" are marked "at least"
+(`provisional`), and "any red flag positive" shows "Incomplete", not "No"
+(`redFlagScreenComplete`). The low-priority flag `F-INCOMPLETE-001` (category `other`) names
+the missing answers. A clinician's own band always stands.
+
+**Size grade.** The grades below 2 cm, 2 to 4 cm and above 4 cm are the form's own bands for
+every hernia type. They are not the European Hernia Society groin classification, which
+measures the orifice in finger-breadths, so the reports say "size grade", not "EHS grade".
+The field keeps its name, `ehsSizeGrade`.
 
 This mirrors the pattern in
 [`perioperative-optimization`](../../perioperative-optimization)'s
@@ -144,7 +157,7 @@ Seven migrations under [`../sql/`](../sql/):
   drift between `examples/assessment.json` and the schema.
 - The scoring engine is pure (no side effects, no I/O, no `Date.now()` inside
   rule predicates — the caller passes `assessmentDate`); every urgency-band
-  boundary (pain score > 4, EHS grade 3, reducibility transitions) has an
+  boundary (pain score > 4, size grade 3, reducibility transitions) has an
   explicit boundary test.
 - Safety flags fire independently of the urgency band and are never
   suppressed by a clinician override — see `doc/safety-case-notes.md`.

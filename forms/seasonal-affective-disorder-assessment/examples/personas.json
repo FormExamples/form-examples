@@ -114,20 +114,26 @@
       },
       "expected": {
         "spaqScore": 6,
+        "spaqMinimumScore": 6,
         "spaqBand": "no-sad",
+        "spaqProvisional": false,
         "phq9Score": 0,
+        "phq9MinimumScore": 0,
+        "phq9SubstitutedItems": 0,
         "phq9Band": "minimal",
+        "phq9Provisional": false,
         "combinedSeverity": "no-sad",
+        "combinedSeverityProvisional": false,
         "firedRules": [
           {
             "id": "SPAQ-001",
-            "category": "SPAQ • Mood",
+            "category": "SPAQ • Sleep",
             "description": "Sleep length — how much do the seasons change your sleep length?",
             "score": 1
           },
           {
             "id": "SPAQ-002",
-            "category": "SPAQ • Energy",
+            "category": "SPAQ • Social",
             "description": "Social activity — how much do the seasons change your level of social activity?",
             "score": 1
           },
@@ -319,20 +325,26 @@
       },
       "expected": {
         "spaqScore": 12,
+        "spaqMinimumScore": 12,
         "spaqBand": "sad-likely",
+        "spaqProvisional": false,
         "phq9Score": 12,
+        "phq9MinimumScore": 12,
+        "phq9SubstitutedItems": 0,
         "phq9Band": "moderate",
+        "phq9Provisional": false,
         "combinedSeverity": "moderate",
+        "combinedSeverityProvisional": false,
         "firedRules": [
           {
             "id": "SPAQ-001",
-            "category": "SPAQ • Mood",
+            "category": "SPAQ • Sleep",
             "description": "Sleep length — how much do the seasons change your sleep length?",
             "score": 2
           },
           {
             "id": "SPAQ-002",
-            "category": "SPAQ • Energy",
+            "category": "SPAQ • Social",
             "description": "Social activity — how much do the seasons change your level of social activity?",
             "score": 2
           },
@@ -531,20 +543,26 @@
       },
       "expected": {
         "spaqScore": 18,
+        "spaqMinimumScore": 18,
         "spaqBand": "sad-likely",
+        "spaqProvisional": false,
         "phq9Score": 22,
+        "phq9MinimumScore": 22,
+        "phq9SubstitutedItems": 0,
         "phq9Band": "severe",
+        "phq9Provisional": false,
         "combinedSeverity": "critical",
+        "combinedSeverityProvisional": false,
         "firedRules": [
           {
             "id": "SPAQ-001",
-            "category": "SPAQ • Mood",
+            "category": "SPAQ • Sleep",
             "description": "Sleep length — how much do the seasons change your sleep length?",
             "score": 3
           },
           {
             "id": "SPAQ-002",
-            "category": "SPAQ • Energy",
+            "category": "SPAQ • Social",
             "description": "Social activity — how much do the seasons change your level of social activity?",
             "score": 3
           },
@@ -650,6 +668,654 @@
             "id": "FLAG-CARE-001",
             "category": "Treatment",
             "message": "No current treatment despite moderate-or-greater severity — consider initiating evidence-based therapy.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reference-boundaries",
+      "description": "Worked by hand at the published cut-offs: GSS 2+2+2+1+2+2 = 11 (11 or more) and PHQ-9 2+2+1+1+1+1+1+1+0 = 10 (10-14, moderate). SAD likely with moderate depression: combined severity moderate.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female",
+          "latitude": "",
+          "country": "",
+          "yearsAtCurrentLatitude": null
+        },
+        "seasonalPatternHistory": {
+          "symptomsRecurAnnually": "",
+          "worstMonths": "",
+          "bestMonths": "",
+          "yearsAffected": null,
+          "familyHistorySad": "",
+          "firstOnsetAge": ""
+        },
+        "currentMood": {
+          "phq9": {
+            "q1": 2,
+            "q2": 2,
+            "q3": 1,
+            "q4": 1,
+            "q5": 1,
+            "q6": 1,
+            "q7": 1,
+            "q8": 1,
+            "q9": 0
+          },
+          "difficultyLevel": ""
+        },
+        "sleepEnergy": {
+          "spaq": {
+            "sleepLength": 2,
+            "energyLevel": 2
+          },
+          "hoursSleptWinter": null,
+          "hoursSleptSummer": null,
+          "hypersomnia": "",
+          "morningFatigue": "",
+          "energyNotes": ""
+        },
+        "appetiteWeight": {
+          "spaq": {
+            "appetite": 2,
+            "weight": 1
+          },
+          "carbohydrateCraving": "",
+          "winterWeightChangeKg": null,
+          "eatingPatternChanges": ""
+        },
+        "socialOccupational": {
+          "spaq": {
+            "mood": 2,
+            "socialActivity": 2
+          },
+          "workImpaired": "",
+          "relationshipsImpaired": "",
+          "socialWithdrawal": "",
+          "occupationalNotes": ""
+        },
+        "lightExposure": {
+          "dailyOutdoorMinutes": null,
+          "workIndoors": "",
+          "curtainsClosedDaytime": "",
+          "sunriseExposure": "",
+          "usesLightTherapyBox": "",
+          "lightTherapyDetails": "",
+          "lightTherapyAccess": ""
+        },
+        "previousTreatments": {
+          "antidepressants": "",
+          "antidepressantDetails": "",
+          "psychotherapy": "",
+          "psychotherapyDetails": "",
+          "lightTherapyHistory": "",
+          "lightTherapyHistoryDetails": "",
+          "currentTreatment": "",
+          "currentTreatmentDetails": ""
+        },
+        "riskAssessment": {
+          "suicidalIdeation": "no",
+          "suicidalIntent": "no",
+          "suicidalPlan": "",
+          "selfHarm": "no",
+          "selfHarmDetails": "",
+          "previousAttempt": "no",
+          "protectiveFactors": "",
+          "safetyPlanInPlace": ""
+        },
+        "treatmentPlan": {
+          "planLightTherapy": "",
+          "planAntidepressant": "",
+          "planPsychotherapy": "",
+          "planLifestyle": "",
+          "planCrisisReferral": "",
+          "followUpInterval": "",
+          "clinicianNotes": ""
+        }
+      },
+      "expected": {
+        "spaqScore": 11,
+        "spaqMinimumScore": 11,
+        "spaqBand": "sad-likely",
+        "spaqProvisional": false,
+        "phq9Score": 10,
+        "phq9MinimumScore": 10,
+        "phq9SubstitutedItems": 0,
+        "phq9Band": "moderate",
+        "phq9Provisional": false,
+        "combinedSeverity": "moderate",
+        "combinedSeverityProvisional": false,
+        "firedRules": [
+          {
+            "id": "SPAQ-001",
+            "category": "SPAQ • Sleep",
+            "description": "Sleep length — how much do the seasons change your sleep length?",
+            "score": 2
+          },
+          {
+            "id": "SPAQ-002",
+            "category": "SPAQ • Social",
+            "description": "Social activity — how much do the seasons change your level of social activity?",
+            "score": 2
+          },
+          {
+            "id": "SPAQ-003",
+            "category": "SPAQ • Mood",
+            "description": "Mood (general well-being) — how much does it change with the seasons?",
+            "score": 2
+          },
+          {
+            "id": "SPAQ-004",
+            "category": "SPAQ • Weight",
+            "description": "Weight — how much does your weight change with the seasons?",
+            "score": 1
+          },
+          {
+            "id": "SPAQ-005",
+            "category": "SPAQ • Appetite",
+            "description": "Appetite — how much does your appetite change with the seasons?",
+            "score": 2
+          },
+          {
+            "id": "SPAQ-006",
+            "category": "SPAQ • Energy",
+            "description": "Energy level — how much does your energy change with the seasons?",
+            "score": 2
+          },
+          {
+            "id": "PHQ9-Q1",
+            "category": "PHQ-9 • Anhedonia",
+            "description": "Little interest or pleasure in doing things",
+            "score": 2
+          },
+          {
+            "id": "PHQ9-Q2",
+            "category": "PHQ-9 • Depressed Mood",
+            "description": "Feeling down, depressed, or hopeless",
+            "score": 2
+          },
+          {
+            "id": "PHQ9-Q3",
+            "category": "PHQ-9 • Sleep",
+            "description": "Trouble falling or staying asleep, or sleeping too much",
+            "score": 1
+          },
+          {
+            "id": "PHQ9-Q4",
+            "category": "PHQ-9 • Energy",
+            "description": "Feeling tired or having little energy",
+            "score": 1
+          },
+          {
+            "id": "PHQ9-Q5",
+            "category": "PHQ-9 • Appetite",
+            "description": "Poor appetite or overeating",
+            "score": 1
+          },
+          {
+            "id": "PHQ9-Q6",
+            "category": "PHQ-9 • Self-Esteem",
+            "description": "Feeling bad about yourself — or that you are a failure or have let yourself or your family down",
+            "score": 1
+          },
+          {
+            "id": "PHQ9-Q7",
+            "category": "PHQ-9 • Concentration",
+            "description": "Trouble concentrating on things, such as reading the newspaper or watching television",
+            "score": 1
+          },
+          {
+            "id": "PHQ9-Q8",
+            "category": "PHQ-9 • Psychomotor",
+            "description": "Moving or speaking so slowly that other people could have noticed; or the opposite — being so fidgety or restless that you have been moving around a lot more than usual",
+            "score": 1
+          },
+          {
+            "id": "PHQ9-Q9",
+            "category": "PHQ-9 • Self-Harm",
+            "description": "Thoughts that you would be better off dead, or of hurting yourself in some way",
+            "score": 0
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-CARE-001",
+            "category": "Treatment",
+            "message": "No current treatment despite moderate-or-greater severity — consider initiating evidence-based therapy.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-phq9-estimated",
+      "description": "Partly answered: PHQ-9 item 5 is blank and the other eight total 8, so the published rule gives 8 / 8 x 9 = 9 (mild). GSS 6. Every risk question is answered no.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female",
+          "latitude": "",
+          "country": "",
+          "yearsAtCurrentLatitude": null
+        },
+        "seasonalPatternHistory": {
+          "symptomsRecurAnnually": "",
+          "worstMonths": "",
+          "bestMonths": "",
+          "yearsAffected": null,
+          "familyHistorySad": "",
+          "firstOnsetAge": ""
+        },
+        "currentMood": {
+          "phq9": {
+            "q1": 1,
+            "q2": 2,
+            "q3": 1,
+            "q4": 2,
+            "q5": null,
+            "q6": 1,
+            "q7": 1,
+            "q8": 0,
+            "q9": 0
+          },
+          "difficultyLevel": ""
+        },
+        "sleepEnergy": {
+          "spaq": {
+            "sleepLength": 1,
+            "energyLevel": 1
+          },
+          "hoursSleptWinter": null,
+          "hoursSleptSummer": null,
+          "hypersomnia": "",
+          "morningFatigue": "",
+          "energyNotes": ""
+        },
+        "appetiteWeight": {
+          "spaq": {
+            "appetite": 1,
+            "weight": 1
+          },
+          "carbohydrateCraving": "",
+          "winterWeightChangeKg": null,
+          "eatingPatternChanges": ""
+        },
+        "socialOccupational": {
+          "spaq": {
+            "mood": 1,
+            "socialActivity": 1
+          },
+          "workImpaired": "",
+          "relationshipsImpaired": "",
+          "socialWithdrawal": "",
+          "occupationalNotes": ""
+        },
+        "lightExposure": {
+          "dailyOutdoorMinutes": null,
+          "workIndoors": "",
+          "curtainsClosedDaytime": "",
+          "sunriseExposure": "",
+          "usesLightTherapyBox": "",
+          "lightTherapyDetails": "",
+          "lightTherapyAccess": ""
+        },
+        "previousTreatments": {
+          "antidepressants": "",
+          "antidepressantDetails": "",
+          "psychotherapy": "",
+          "psychotherapyDetails": "",
+          "lightTherapyHistory": "",
+          "lightTherapyHistoryDetails": "",
+          "currentTreatment": "",
+          "currentTreatmentDetails": ""
+        },
+        "riskAssessment": {
+          "suicidalIdeation": "no",
+          "suicidalIntent": "no",
+          "suicidalPlan": "",
+          "selfHarm": "no",
+          "selfHarmDetails": "",
+          "previousAttempt": "no",
+          "protectiveFactors": "",
+          "safetyPlanInPlace": ""
+        },
+        "treatmentPlan": {
+          "planLightTherapy": "",
+          "planAntidepressant": "",
+          "planPsychotherapy": "",
+          "planLifestyle": "",
+          "planCrisisReferral": "",
+          "followUpInterval": "",
+          "clinicianNotes": ""
+        }
+      },
+      "expected": {
+        "spaqScore": 6,
+        "spaqMinimumScore": 6,
+        "spaqBand": "no-sad",
+        "spaqProvisional": false,
+        "phq9Score": 9,
+        "phq9MinimumScore": 8,
+        "phq9SubstitutedItems": 1,
+        "phq9Band": "mild",
+        "phq9Provisional": false,
+        "combinedSeverity": "mild",
+        "combinedSeverityProvisional": false,
+        "firedRules": [
+          {
+            "id": "SPAQ-001",
+            "category": "SPAQ • Sleep",
+            "description": "Sleep length — how much do the seasons change your sleep length?",
+            "score": 1
+          },
+          {
+            "id": "SPAQ-002",
+            "category": "SPAQ • Social",
+            "description": "Social activity — how much do the seasons change your level of social activity?",
+            "score": 1
+          },
+          {
+            "id": "SPAQ-003",
+            "category": "SPAQ • Mood",
+            "description": "Mood (general well-being) — how much does it change with the seasons?",
+            "score": 1
+          },
+          {
+            "id": "SPAQ-004",
+            "category": "SPAQ • Weight",
+            "description": "Weight — how much does your weight change with the seasons?",
+            "score": 1
+          },
+          {
+            "id": "SPAQ-005",
+            "category": "SPAQ • Appetite",
+            "description": "Appetite — how much does your appetite change with the seasons?",
+            "score": 1
+          },
+          {
+            "id": "SPAQ-006",
+            "category": "SPAQ • Energy",
+            "description": "Energy level — how much does your energy change with the seasons?",
+            "score": 1
+          },
+          {
+            "id": "PHQ9-Q1",
+            "category": "PHQ-9 • Anhedonia",
+            "description": "Little interest or pleasure in doing things",
+            "score": 1
+          },
+          {
+            "id": "PHQ9-Q2",
+            "category": "PHQ-9 • Depressed Mood",
+            "description": "Feeling down, depressed, or hopeless",
+            "score": 2
+          },
+          {
+            "id": "PHQ9-Q3",
+            "category": "PHQ-9 • Sleep",
+            "description": "Trouble falling or staying asleep, or sleeping too much",
+            "score": 1
+          },
+          {
+            "id": "PHQ9-Q4",
+            "category": "PHQ-9 • Energy",
+            "description": "Feeling tired or having little energy",
+            "score": 2
+          },
+          {
+            "id": "PHQ9-Q6",
+            "category": "PHQ-9 • Self-Esteem",
+            "description": "Feeling bad about yourself — or that you are a failure or have let yourself or your family down",
+            "score": 1
+          },
+          {
+            "id": "PHQ9-Q7",
+            "category": "PHQ-9 • Concentration",
+            "description": "Trouble concentrating on things, such as reading the newspaper or watching television",
+            "score": 1
+          },
+          {
+            "id": "PHQ9-Q8",
+            "category": "PHQ-9 • Psychomotor",
+            "description": "Moving or speaking so slowly that other people could have noticed; or the opposite — being so fidgety or restless that you have been moving around a lot more than usual",
+            "score": 0
+          },
+          {
+            "id": "PHQ9-Q9",
+            "category": "PHQ-9 • Self-Harm",
+            "description": "Thoughts that you would be better off dead, or of hurting yourself in some way",
+            "score": 0
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "Unanswered: PHQ9-Q5 — no \"No SAD\" result is given until every question is answered.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-suicide-questions-blank",
+      "description": "Partly answered: PHQ-9 item 9 and the suicidal ideation question are blank and everything else is 0 or no. \"No SAD\" is withheld and the high-priority flag asks for the missing answers.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female",
+          "latitude": "",
+          "country": "",
+          "yearsAtCurrentLatitude": null
+        },
+        "seasonalPatternHistory": {
+          "symptomsRecurAnnually": "",
+          "worstMonths": "",
+          "bestMonths": "",
+          "yearsAffected": null,
+          "familyHistorySad": "",
+          "firstOnsetAge": ""
+        },
+        "currentMood": {
+          "phq9": {
+            "q1": 0,
+            "q2": 0,
+            "q3": 0,
+            "q4": 0,
+            "q5": 0,
+            "q6": 0,
+            "q7": 0,
+            "q8": 0,
+            "q9": null
+          },
+          "difficultyLevel": ""
+        },
+        "sleepEnergy": {
+          "spaq": {
+            "sleepLength": 1,
+            "energyLevel": 1
+          },
+          "hoursSleptWinter": null,
+          "hoursSleptSummer": null,
+          "hypersomnia": "",
+          "morningFatigue": "",
+          "energyNotes": ""
+        },
+        "appetiteWeight": {
+          "spaq": {
+            "appetite": 1,
+            "weight": 1
+          },
+          "carbohydrateCraving": "",
+          "winterWeightChangeKg": null,
+          "eatingPatternChanges": ""
+        },
+        "socialOccupational": {
+          "spaq": {
+            "mood": 1,
+            "socialActivity": 1
+          },
+          "workImpaired": "",
+          "relationshipsImpaired": "",
+          "socialWithdrawal": "",
+          "occupationalNotes": ""
+        },
+        "lightExposure": {
+          "dailyOutdoorMinutes": null,
+          "workIndoors": "",
+          "curtainsClosedDaytime": "",
+          "sunriseExposure": "",
+          "usesLightTherapyBox": "",
+          "lightTherapyDetails": "",
+          "lightTherapyAccess": ""
+        },
+        "previousTreatments": {
+          "antidepressants": "",
+          "antidepressantDetails": "",
+          "psychotherapy": "",
+          "psychotherapyDetails": "",
+          "lightTherapyHistory": "",
+          "lightTherapyHistoryDetails": "",
+          "currentTreatment": "",
+          "currentTreatmentDetails": ""
+        },
+        "riskAssessment": {
+          "suicidalIdeation": "",
+          "suicidalIntent": "no",
+          "suicidalPlan": "",
+          "selfHarm": "no",
+          "selfHarmDetails": "",
+          "previousAttempt": "no",
+          "protectiveFactors": "",
+          "safetyPlanInPlace": ""
+        },
+        "treatmentPlan": {
+          "planLightTherapy": "",
+          "planAntidepressant": "",
+          "planPsychotherapy": "",
+          "planLifestyle": "",
+          "planCrisisReferral": "",
+          "followUpInterval": "",
+          "clinicianNotes": ""
+        }
+      },
+      "expected": {
+        "spaqScore": 6,
+        "spaqMinimumScore": 6,
+        "spaqBand": "no-sad",
+        "spaqProvisional": false,
+        "phq9Score": 0,
+        "phq9MinimumScore": 0,
+        "phq9SubstitutedItems": 1,
+        "phq9Band": "minimal",
+        "phq9Provisional": false,
+        "combinedSeverity": "",
+        "combinedSeverityProvisional": false,
+        "firedRules": [
+          {
+            "id": "SPAQ-001",
+            "category": "SPAQ • Sleep",
+            "description": "Sleep length — how much do the seasons change your sleep length?",
+            "score": 1
+          },
+          {
+            "id": "SPAQ-002",
+            "category": "SPAQ • Social",
+            "description": "Social activity — how much do the seasons change your level of social activity?",
+            "score": 1
+          },
+          {
+            "id": "SPAQ-003",
+            "category": "SPAQ • Mood",
+            "description": "Mood (general well-being) — how much does it change with the seasons?",
+            "score": 1
+          },
+          {
+            "id": "SPAQ-004",
+            "category": "SPAQ • Weight",
+            "description": "Weight — how much does your weight change with the seasons?",
+            "score": 1
+          },
+          {
+            "id": "SPAQ-005",
+            "category": "SPAQ • Appetite",
+            "description": "Appetite — how much does your appetite change with the seasons?",
+            "score": 1
+          },
+          {
+            "id": "SPAQ-006",
+            "category": "SPAQ • Energy",
+            "description": "Energy level — how much does your energy change with the seasons?",
+            "score": 1
+          },
+          {
+            "id": "PHQ9-Q1",
+            "category": "PHQ-9 • Anhedonia",
+            "description": "Little interest or pleasure in doing things",
+            "score": 0
+          },
+          {
+            "id": "PHQ9-Q2",
+            "category": "PHQ-9 • Depressed Mood",
+            "description": "Feeling down, depressed, or hopeless",
+            "score": 0
+          },
+          {
+            "id": "PHQ9-Q3",
+            "category": "PHQ-9 • Sleep",
+            "description": "Trouble falling or staying asleep, or sleeping too much",
+            "score": 0
+          },
+          {
+            "id": "PHQ9-Q4",
+            "category": "PHQ-9 • Energy",
+            "description": "Feeling tired or having little energy",
+            "score": 0
+          },
+          {
+            "id": "PHQ9-Q5",
+            "category": "PHQ-9 • Appetite",
+            "description": "Poor appetite or overeating",
+            "score": 0
+          },
+          {
+            "id": "PHQ9-Q6",
+            "category": "PHQ-9 • Self-Esteem",
+            "description": "Feeling bad about yourself — or that you are a failure or have let yourself or your family down",
+            "score": 0
+          },
+          {
+            "id": "PHQ9-Q7",
+            "category": "PHQ-9 • Concentration",
+            "description": "Trouble concentrating on things, such as reading the newspaper or watching television",
+            "score": 0
+          },
+          {
+            "id": "PHQ9-Q8",
+            "category": "PHQ-9 • Psychomotor",
+            "description": "Moving or speaking so slowly that other people could have noticed; or the opposite — being so fidgety or restless that you have been moving around a lot more than usual",
+            "score": 0
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-RISK-UNANSWERED",
+            "category": "Risk Assessment",
+            "message": "PHQ-9 item 9 and the suicidal ideation question are both unanswered — ask about suicidal thoughts before relying on this result.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "Unanswered: PHQ9-Q9, suicidal ideation — no \"No SAD\" result is given until every question is answered.",
             "priority": "medium"
           }
         ]

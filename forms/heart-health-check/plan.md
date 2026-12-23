@@ -6,7 +6,7 @@ Implemented. Patient form (HTML and SvelteKit), clinician dashboard (HTML and Sv
 
 ## Scoring engine
 
-The risk grader evaluates cardiovascular risk using a simplified QRISK3-based point scoring system. Multiple clinical and lifestyle factors (age, sex, smoking, blood pressure, cholesterol ratio, diabetes, atrial fibrillation, CKD, family history, BMI, deprivation, medications) contribute points, which are mapped to a 10-year CVD risk percentage via an exponential function. The result is categorized as Low (<10%), Moderate (10–19.9%), or High (>=20%). Heart age is calculated by finding the age at which an average person (non-smoker, normal BP, optimal cholesterol) would have the same risk.
+The form does not calculate a cardiovascular risk. The grader checks the QRISK3 inputs, evaluates the HHC findings, and raises the clinical flags. The QRISK3 percentage waits for a licence decision.
 
 ## Future enhancements
 

@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-kingdom-birth-registration",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-birth-registration",
                   "code": "name",
                   "display": "Name"
                 }
@@ -298,7 +286,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "United Kingdom Birth Registration grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Readiness Class: ready-to-submit; Days Since Birth: 1; Late Registration: yes; Missing Item Count: 2"
+        "summary": "Readiness Class: ready-to-submit; Days Since Birth: 1; Late Registration: yes; Missing Item Count: 2"
       }
     },
     {

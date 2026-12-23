@@ -336,7 +336,7 @@ components:
           description: "Assigned urgency triage tier: routine, urgent, emergency."
         target_timeframe:
           type: string
-          maxLength: 50
+          maxLength: 100
           description: Target timeframe implied by the triage tier (e.g. sudden sensorineural hearing loss -> urgent, within days).
         completeness_percent:
           type: [integer, 'null']

@@ -1,3 +1,4 @@
+import { dyslexiaRules } from './dyslexia-rules.js';
 // Flagged-issue detection for the Dyslexia Assessment.
 //
 // Independent of the per-domain grader, this module raises clinician-
@@ -216,8 +217,21 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // ── Completeness ─────────────────────────────────────────
+  const missing = dyslexiaRules
+    .filter((rule) => (rule.evaluate(data) ?? null) === null)
+    .map((rule) => rule.description.replace(' standardised score', ''));
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Assessment incomplete - no score for: ${missing.join(', ')}`,
+      priority: 'low'
+    });
+  }
+
+  // Sort: high > medium > low
+  const priorityOrder = { high: 0, medium: 1, low: 2 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

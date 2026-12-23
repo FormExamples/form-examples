@@ -18,6 +18,8 @@ CREATE TABLE fluid_balance_chart.fluid_balance_chart_grade_flag (
             'oliguria',
             'anuria',
             'incomplete-recording',
+            'fluid-overload-risk',
+            'dehydration-hypovolaemia',
             'other',
             ''
         )),
@@ -50,7 +52,7 @@ COMMENT ON COLUMN fluid_balance_chart.fluid_balance_chart_grade_flag.fluid_balan
 COMMENT ON COLUMN fluid_balance_chart.fluid_balance_chart_grade_flag.flag_id IS
     'Stable flag identifier (e.g. F-FLUID-OVERLOAD-001).';
 COMMENT ON COLUMN fluid_balance_chart.fluid_balance_chart_grade_flag.category IS
-    'Flag category: fluid-overload, dehydration, oliguria, anuria, incomplete-recording, or other.';
+    'Flag category: fluid-overload, dehydration, oliguria, anuria, incomplete-recording, fluid-overload-risk, dehydration-hypovolaemia, or other.';
 COMMENT ON COLUMN fluid_balance_chart.fluid_balance_chart_grade_flag.priority IS
     'Priority: low, medium, high.';
 COMMENT ON COLUMN fluid_balance_chart.fluid_balance_chart_grade_flag.description IS

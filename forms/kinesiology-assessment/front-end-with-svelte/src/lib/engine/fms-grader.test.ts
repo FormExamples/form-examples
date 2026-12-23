@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { calculateFMS } from './fms-grader';
+import { gradeFMS } from './fms-grader';
+import { fmsScoreText, riskBand } from './utils';
 import { detectAdditionalFlags } from './flagged-issues';
 import { fmsPatterns } from './fms-rules';
 import type { AssessmentData } from './types';
@@ -91,13 +92,13 @@ function createHealthyPatient(): AssessmentData {
 describe('FMS Grading Engine', () => {
   it('returns FMS 21 for a patient with perfect scores', () => {
     const data = createHealthyPatient();
-    const result = calculateFMS(data);
-    expect(result.fmsScore).toBe(21);
-    expect(result.fmsCategoryLabel).toBe('Excellent');
+    const result = gradeFMS(data);
+    expect(result.totalScore).toBe(21);
+    expect(result.fmsCategoryLabel).toBe('Low injury risk');
     expect(result.firedRules).toHaveLength(7);
   });
 
-  it('returns Good (14-17) for moderate scores', () => {
+  it('returns moderate risk (15-17) for moderate scores', () => {
     const data = createHealthyPatient();
     data.fmsPatterns.deepSquat.score = 2;
     data.fmsPatterns.hurdleStep.leftScore = 2;
@@ -106,12 +107,12 @@ describe('FMS Grading Engine', () => {
     data.fmsPatterns.inLineLunge.rightScore = 2;
     data.fmsPatterns.trunkStabilityPushUp.score = 2;
 
-    const result = calculateFMS(data);
-    expect(result.fmsScore).toBe(17);
-    expect(result.fmsCategoryLabel).toBe('Good');
+    const result = gradeFMS(data);
+    expect(result.totalScore).toBe(17);
+    expect(result.fmsCategoryLabel).toBe('Moderate injury risk');
   });
 
-  it('returns Fair (10-13) for below-average scores', () => {
+  it('returns increased risk (0-14) for below-average scores', () => {
     const data = createHealthyPatient();
     data.fmsPatterns.deepSquat.score = 2;
     data.fmsPatterns.hurdleStep.leftScore = 2;
@@ -126,12 +127,12 @@ describe('FMS Grading Engine', () => {
     data.fmsPatterns.rotaryStability.leftScore = 1;
     data.fmsPatterns.rotaryStability.rightScore = 2;
 
-    const result = calculateFMS(data);
-    expect(result.fmsScore).toBe(10);
-    expect(result.fmsCategoryLabel).toBe('Fair');
+    const result = gradeFMS(data);
+    expect(result.totalScore).toBe(10);
+    expect(result.fmsCategoryLabel).toBe('Increased injury risk');
   });
 
-  it('returns Poor (0-9) for low scores', () => {
+  it('returns increased risk (0-14) for low scores', () => {
     const data = createHealthyPatient();
     data.fmsPatterns.deepSquat.score = 1;
     data.fmsPatterns.hurdleStep.leftScore = 1;
@@ -146,17 +147,17 @@ describe('FMS Grading Engine', () => {
     data.fmsPatterns.rotaryStability.leftScore = 1;
     data.fmsPatterns.rotaryStability.rightScore = 1;
 
-    const result = calculateFMS(data);
-    expect(result.fmsScore).toBe(7);
-    expect(result.fmsCategoryLabel).toBe('Poor');
+    const result = gradeFMS(data);
+    expect(result.totalScore).toBe(7);
+    expect(result.fmsCategoryLabel).toBe('Increased injury risk');
   });
 
   it('sets score to 0 when pain is present during movement', () => {
     const data = createHealthyPatient();
     data.fmsPatterns.deepSquat.painDuringMovement = true;
 
-    const result = calculateFMS(data);
-    expect(result.fmsScore).toBe(18);
+    const result = gradeFMS(data);
+    expect(result.totalScore).toBe(18);
     const squat = result.firedRules.find((r) => r.id === 'FMS-01');
     expect(squat?.score).toBe(0);
   });
@@ -166,10 +167,10 @@ describe('FMS Grading Engine', () => {
     data.fmsPatterns.hurdleStep.leftScore = 3;
     data.fmsPatterns.hurdleStep.rightScore = 2;
 
-    const result = calculateFMS(data);
+    const result = gradeFMS(data);
     const hurdle = result.firedRules.find((r) => r.id === 'FMS-02');
     expect(hurdle?.score).toBe(2);
-    expect(result.fmsScore).toBe(20);
+    expect(result.totalScore).toBe(20);
   });
 
   it('detects all pattern IDs are unique', () => {
@@ -178,13 +179,47 @@ describe('FMS Grading Engine', () => {
     expect(uniqueIds.size).toBe(ids.length);
   });
 
-  it('handles null scores gracefully', () => {
+  // Cook, Burton and Hoogenboom (2006): each clearing test belongs to one pattern.
+  it.each([
+    ['shoulderClearingPain', 'FMS-04'],
+    ['trunkExtensionClearingPain', 'FMS-06'],
+    ['trunkFlexionClearingPain', 'FMS-07']
+  ] as const)('sets the pattern to 0 when %s is present', (test, id) => {
+    const data = createHealthyPatient();
+    data.fmsPatterns.clearingTests[test] = true;
+    const result = gradeFMS(data);
+    expect(result.totalScore).toBe(18);
+    expect(result.firedRules.filter((r) => r.score === 0).map((r) => r.id)).toEqual([id]);
+  });
+
+  it('puts the published threshold of 14 in the increased-risk band', () => {
+    expect(riskBand(14)).toBe('at-risk');
+    expect(riskBand(15)).toBe('moderate-risk');
+    expect(riskBand(18)).toBe('low-risk');
+  });
+
+  it('withholds the total and a low-risk band while a pattern is unscored', () => {
     const data = createHealthyPatient();
     data.fmsPatterns.deepSquat.score = null;
 
-    const result = calculateFMS(data);
-    // 6 patterns scored at 3 = 18
-    expect(result.fmsScore).toBe(18);
+    const result = gradeFMS(data);
+    expect(result.totalScore).toBeNull();
+    expect(result.riskBand).toBe('');
+    expect(fmsScoreText(result)).toBe('Incomplete');
+    expect(detectAdditionalFlags(data).map((f) => f.id)).toEqual(['FLAG-INCOMPLETE-001']);
+  });
+
+  it('treats a one-sided score as the best the pattern can reach', () => {
+    const data = createHealthyPatient();
+    data.fmsPatterns.hurdleStep.leftScore = 1;
+    data.fmsPatterns.hurdleStep.rightScore = null;
+    data.fmsPatterns.rotaryStability.leftScore = 1;
+    const result = gradeFMS(data);
+    // 21 - 2 - 2 = 17 at most.
+    expect(result.totalScore).toBeNull();
+    expect(result.highestPossibleScore).toBe(17);
+    expect(result.riskBand).toBe('moderate-risk');
+    expect(result.provisional).toBe(true);
   });
 });
 

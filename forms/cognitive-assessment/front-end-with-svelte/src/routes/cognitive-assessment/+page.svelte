@@ -7,6 +7,7 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">Cognitive Assessment</h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/cognitive-assessment/{plural}/new"
@@ -53,7 +54,7 @@
         <dt class="font-semibold text-base-content">Documentation</dt>
         <dd class="mt-1 text-base-content/70">
           Uses the Mini-Mental State Examination (MMSE), scored 0–30, with categories for normal
-          cognition and mild, moderate, and severe cognitive impairment.
+          cognition (24–30), mild impairment (18–23), and severe impairment (0–17).
         </dd>
       </div>
     </dl>

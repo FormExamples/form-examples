@@ -34,7 +34,7 @@ haemoptysis (+1), malignancy (+1). Total 0..12.5.
 - `twoLevelBand = wellsScore > 4 ? 'likely' : 'unlikely'`
 - `threeLevelBand = wellsScore < 2 ? 'low' : wellsScore <= 6 ? 'moderate' : 'high'`
 - `recommendedPathway = twoLevelBand == 'likely' ? 'ctpa' : 'd-dimer'`
-- A missing (null) heart rate contributes 0 points and raises a data-completeness flag.
+- While a criterion or the heart rate is missing, "PE unlikely" is withheld ("Incomplete") and a data-completeness flag names what is missing.
 
 ## Conventions
 

@@ -19,11 +19,6 @@ Indications:
   - As monotherapy when metformin is unsuitable.
   - In addition to other glucose-lowering medicinal products.
 
-NICE technology appraisal:
-
-- NICE TA875 (semaglutide for managing type 2 diabetes).
-  <https://www.nice.org.uk/guidance/ta875>
-
 NICE NG28 §1.6 places GLP-1 agonists as fourth-line in the treatment
 algorithm; combination with insulin requires specialist input.
 
@@ -43,8 +38,8 @@ activity for weight management in adults with an initial BMI of:
 
 NICE technology appraisal:
 
-- NICE TA875 (overlap) and TA875 / TA926 *Semaglutide for managing
-  overweight and obesity.*
+- NICE TA875 *Semaglutide for managing overweight and obesity.* Its criteria
+  for NHS use are narrower than the licence, and this form does not check them.
   <https://www.nice.org.uk/guidance/ta875>
   See NICE published guidance index for current TA IDs:
   <https://www.nice.org.uk/guidance/published>
@@ -80,9 +75,11 @@ Per the Wegovy / Ozempic SmPC:
 
 | Category | Criteria |
 | --- | --- |
-| **Eligible** | Indication met, no absolute contraindications, no high-risk relative contraindications. |
-| **Conditional** | Indication met but ≥ 1 relative contraindication, recent pancreatitis, severe renal impairment, or mental-health risk requiring specialist review. |
-| **Ineligible** | Any absolute contraindication (MTC / MEN 2, pregnancy, hypersensitivity, severe gastroparesis). |
+| **Eligible** | Every contraindication question answered, and none positive. |
+| **Conditional** | ≥ 1 relative contraindication (gastroparesis, gallstones, severe retinopathy, eating disorder, suicidal ideation, breastfeeding, severe GI disease, BMI below the licensed range). |
+| **Ineligible** | Any absolute contraindication (MTC / MEN 2, past pancreatitis, pregnancy, type 1 diabetes, hypersensitivity). |
+
+Renal and hepatic impairment are not asked, so the clinician must check them.
 
 ## Mental-health considerations
 

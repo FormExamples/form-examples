@@ -121,6 +121,8 @@ export interface ContrastSection {
   metformin: boolean;
   diabetes: boolean;
   renalImpairment: boolean;
+  /** Every question behind the contrast-safety band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
 }
 
 /** Radiation-safety section. */
@@ -192,10 +194,12 @@ export interface Flag {
 /** The computed four-axis vetting grade. */
 export interface GradingResult {
   // Axis A
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   // Axis B
   contrastSafetyBand: ContrastSafetyBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   estimatedDoseBand: DoseBand;
   renalRisk: boolean;
   // Axis C
@@ -226,7 +230,7 @@ export interface RequestRow {
   patientName: string;
   bodyRegion: BodyRegion;
   primaryIndication: Indication;
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   contrastSafetyBand: ContrastSafetyBand;
   estimatedDoseBand: DoseBand;

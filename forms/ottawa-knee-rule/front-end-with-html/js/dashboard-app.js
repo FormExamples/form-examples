@@ -84,7 +84,7 @@ function decisionClass(decision) {
 function decisionLabel(decision) {
   if (decision === 'xray-indicated') return 'X-ray indicated';
   if (decision === 'xray-not-indicated') return 'Not indicated';
-  return 'N/A';
+  return 'Incomplete';
 }
 
 function settingLabel(setting) {

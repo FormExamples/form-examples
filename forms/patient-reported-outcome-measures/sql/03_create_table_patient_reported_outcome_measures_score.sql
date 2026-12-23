@@ -83,7 +83,7 @@ COMMENT ON COLUMN patient_reported_outcome_measures.patient_reported_outcome_mea
 COMMENT ON COLUMN patient_reported_outcome_measures.patient_reported_outcome_measures_score.ndi_percentage_score IS
     'NDI percentage score: rawScore / (5 x answeredSections) x 100. Lower = better (less disability).';
 COMMENT ON COLUMN patient_reported_outcome_measures.patient_reported_outcome_measures_score.ndi_band IS
-    'NDI interpretation band: no-disability (0-4%), mild (5-14%), moderate (15-24%), severe (25-34%), complete (>=35%).';
+    'NDI interpretation band, cut on the 0-50 score and not on the percentage: no-disability (0-4), mild (5-14), moderate (15-24), severe (25-34), complete (>=35).';
 COMMENT ON COLUMN patient_reported_outcome_measures.patient_reported_outcome_measures_score.mjoa_total_score IS
     'mJOA total score, 0-17. Higher = less dysfunction from myelopathy.';
 COMMENT ON COLUMN patient_reported_outcome_measures.patient_reported_outcome_measures_score.mjoa_band IS

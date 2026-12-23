@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Pulmonology Assessment grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Gold Stage: I; Gold Group: A; Fev1 Predicted Pct: 0.0; Symptom Burden: low; Exacerbation Risk: low; Composite Score: 5"
+  "summary": "Gold Stage: I; Gold Group: A; Fev1 Predicted Pct: 0.0; Symptom Burden: low; Exacerbation Risk: low; Composite Score: 5"
 }

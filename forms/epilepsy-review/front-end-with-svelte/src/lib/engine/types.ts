@@ -29,7 +29,7 @@ export type PppStatus = 'in-place' | 'not-in-place' | 'not-applicable' | '';
 export type MentalHealthConcern =
   'none' | 'low-mood' | 'anxiety' | 'depression' | 'suicidality' | '';
 
-export type SeizureControl = 'seizure-free' | 'controlled' | 'uncontrolled';
+export type SeizureControl = 'seizure-free' | 'controlled' | 'uncontrolled' | '';
 export type ReviewStatus = 'complete' | 'partial' | 'incomplete';
 export type Priority = 'high' | 'medium' | 'low';
 

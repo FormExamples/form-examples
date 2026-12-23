@@ -29,6 +29,7 @@ function createRoutineRequest(): EchoRequest {
   d.symptoms = { ...d.symptoms, nyhaClass: 'i' };
   d.investigations = { ...d.investigations, bnpOrNtProbnp: 120 };
   d.triage = { ...d.triage, urgency: 'routine', setting: 'community' };
+  d.redFlags.screenComplete = true;
   return d;
 }
 
@@ -113,7 +114,7 @@ describe('Echocardiogram test request four-axis vetting engine', () => {
 
   it('grades a blank default request without throwing and flags missing essentials', () => {
     const g = calculateGrade(createDefaultRequest());
-    expect(g.appropriatenessBand).toBe('may-be-appropriate');
+    expect(g.appropriatenessBand).toBe('');
     expect(g.firedRules.some((r) => r.ruleId === 'R-APPROP-UNSPECIFIED')).toBe(true);
     expect(g.flags.some((f) => f.category === 'missing-indication')).toBe(true);
     expect(g.flags.some((f) => f.category === 'missing-clinical-question')).toBe(true);
@@ -131,5 +132,27 @@ describe('Echocardiogram test request flag detection', () => {
     d.redFlags.severeSymptomaticValve = true;
     const flags = detectFlags(d, { appropriatenessBand: 'appropriate' });
     expect(flags.some((f) => f.flagId === 'F-SEVERE-SYMPTOMATIC-VALVE-001')).toBe(true);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('withholds the clinical-priority band from a blank request', () => {
+    const g = calculateGrade(createDefaultRequest());
+    expect(g.priorityBand).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(g.recommendation).not.toBe('accept');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-PRIORITY-INCOMPLETE')).toBe(true);
+    expect(g.firedRules.some((r) => r.ruleId === 'R-PRIORITY-BASELINE')).toBe(false);
+    expect(g.appropriatenessScore).toBeNull();
+    expect(g.appropriatenessBand).toBe('');
+    expect(g.flags.some((f) => f.flagId === 'F-UNANSWERED-001')).toBe(true);
+  });
+
+  it('shows a raised band at once, marked provisional', () => {
+    const r = createDefaultRequest();
+    r.symptoms.syncope = true;
+    const g = calculateGrade(r);
+    expect(g.priorityBand).toBe('moderate');
+    expect(g.provisional).toBe(true);
   });
 });

@@ -32,9 +32,7 @@
     //   - openEHR DV_QUANTITY: https://specifications.openehr.org/releases/RM/latest/data_types.html
     //   - WAI Forms Tutorial, grouping controls: https://www.w3.org/WAI/tutorials/forms/grouping/
     import type { SvelteHTMLElements } from "svelte/elements";
-    import { untrack } from "svelte";
-    import { resetEdits } from "../Form/isolated-reset";
-    import { formOwner } from "../after-form-reset";
+    import { onMount } from "svelte";
     import { warnMissingName, warnMissingProp } from "../dev-warning";
 
     type Unit = { value: string; label: string; min?: number; max?: number; step?: number | "any" };
@@ -48,12 +46,12 @@
         magnitude = $bindable(""),
         unit = $bindable(units[0]?.value ?? ""),
         name = undefined,
-        form = undefined,
         required = false,
         disabled = false,
         id = undefined,
         ...restProps
     }: {
+        /** The group's name. */
         /** The group's name; optional when aria-labelledby names it, and an empty label renders no aria-label (tasks.md P85-T24). */
         label?: string;
         /** The number input's label. */
@@ -68,7 +66,6 @@
         unit?: string;
         /** Base name: {name}-magnitude and {name}-unit. */
         name?: string;
-        form?: string;
         required?: boolean;
         disabled?: boolean;
         /** Base id; auto-generated if omitted. */
@@ -82,7 +79,6 @@
         | "magnitude"
         | "unit"
         | "name"
-        | "form"
         | "required"
         | "disabled"
         | "id"
@@ -114,35 +110,25 @@
     const baseId = $derived(id ?? `quantity-input-div-${uid}`);
     const chosen = $derived(units.find((u) => u.value === unit) ?? units[0]);
 
-    const initial = untrack(() => ({ magnitude, unit: chosen?.value ?? unit }));
-    const edits = resetEdits<"unit" | "magnitude">();
-
-    // Keep the bound unit consistent with the visible limits and form data
-    // when the available choices change. The number is never converted.
-    $effect.pre(() => {
-        if (chosen && chosen.value !== unit) unit = chosen.value;
-    });
-    let number: HTMLInputElement | undefined = $state();
-    let select: HTMLSelectElement | undefined = $state();
-    $effect(() => {
-        const owner = formOwner(number, form);
-        if (!owner) return;
-        return edits.listen(owner, (changed) => {
-            if (!changed.has("magnitude")) magnitude = initial.magnitude;
-            if (!changed.has("unit"))
-                unit =
-                    units.find((option) => option.value === initial.unit)?.value ??
-                    units[0]?.value ??
-                    "";
-            // The browser can change the controls even if the bindings are already at their defaults.
-            if (number && !changed.has("magnitude")) number.value = magnitude;
-            if (select && !changed.has("unit")) select.value = unit;
-        });
+    // A form reset puts the native controls back; put the bound values back with them.
+    let root: HTMLDivElement | undefined = $state();
+    onMount(() => {
+        const form = root?.closest("form");
+        if (!form) return;
+        const initial = { magnitude, unit };
+        const onReset = () =>
+            setTimeout(() => {
+                magnitude = initial.magnitude;
+                unit = initial.unit;
+            }, 0);
+        form.addEventListener("reset", onReset);
+        return () => form.removeEventListener("reset", onReset);
     });
 </script>
 
 <!-- QuantityInputDiv.svelte -->
 <div
+    bind:this={root}
     class={["quantity-input-div", className]}
     role="group"
     aria-label={label || undefined}
@@ -158,13 +144,7 @@
         min={chosen?.min}
         max={chosen?.max}
         step={chosen?.step}
-        bind:this={number}
-        {form}
-        value={magnitude}
-        oninput={(event) => {
-            edits.record("magnitude");
-            magnitude = event.currentTarget.value;
-        }}
+        bind:value={magnitude}
         aria-describedby={units.length === 1 ? `${baseId}-unit` : undefined}
         {required}
         {disabled}
@@ -175,13 +155,7 @@
             class="quantity-input-div-unit"
             id={`${baseId}-unit`}
             name={name ? `${name}-unit` : undefined}
-            bind:this={select}
-            {form}
-            value={chosen?.value}
-            onchange={(event) => {
-                edits.record("unit");
-                unit = event.currentTarget.value;
-            }}
+            bind:value={unit}
             {required}
             {disabled}
         >
@@ -196,7 +170,6 @@
         >
         {#if name}<input
                 type="hidden"
-                {form}
                 name={`${name}-unit`}
                 value={units[0].value}
                 {disabled}

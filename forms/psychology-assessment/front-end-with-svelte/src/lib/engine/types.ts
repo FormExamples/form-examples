@@ -9,7 +9,7 @@ export type YesNo = 'yes' | 'no' | '';
 export type DassItem = 0 | 1 | 2 | 3 | null;
 
 /** DASS-21 severity category for a subscale. */
-export type DassSeverity = 'normal' | 'mild' | 'moderate' | 'severe' | 'extremely-severe';
+export type DassSeverity = 'normal' | 'mild' | 'moderate' | 'severe' | 'extremely-severe' | '';
 
 /** Reason for assessment selector. */
 export type AssessmentReason =
@@ -112,12 +112,14 @@ export interface AssessmentData {
 // ──────────────────────────────────────────────
 
 export interface SubscaleScore {
-  /** Sum of the 7 raw item scores (0–21). */
-  raw: number;
+  /** Sum of the 7 raw item scores (0–21); null while the result is withheld. */
+  raw: number | null;
   /** Doubled raw score, aligning with DASS-42 norms (0–42). */
-  scaled: number;
+  scaled: number | null;
   /** Severity category derived from `scaled`. */
   severity: DassSeverity;
+  /** True while an unanswered item could still raise the severity. */
+  provisional: boolean;
   /** Number of items answered out of 7. */
   answered: number;
 }
@@ -142,7 +144,7 @@ export interface AdditionalFlag {
   id: string;
   category: string;
   message: string;
-  priority: 'urgent' | 'high' | 'medium' | 'low';
+  priority: 'high' | 'medium' | 'low';
 }
 
 export interface GradingResult {

@@ -101,9 +101,16 @@ uncontrolled = seizureTrend == 'increasing'
 seizureFree  = !uncontrolled
                && (seizureFrequency == 'none' || seizureTrend == 'seizure-free')
 seizureControl = uncontrolled ? 'uncontrolled'
+               : missingAnswer ? ''            // withheld, shown "Incomplete"
                : seizureFree   ? 'seizure-free'
                : 'controlled'          // seizures present but stable/decreasing
 ```
+
+**Incomplete assessments.** Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer.
+"Seizure-free" and "controlled" are withheld until `seizureFrequency`, `seizureTrend` and
+`statusEpilepticus` are all answered, because any one of them can show uncontrolled seizures.
+"Uncontrolled" is reported as soon as one answer shows it. The low-priority flag
+`F-INCOMPLETE-001` names the missing review domains and seizure-control answers.
 
 **Review completeness.** Count the documented required domains among: seizure
 type / frequency, ASM and adherence, triggers, SUDEP discussion, injuries /
@@ -141,8 +148,8 @@ Emitted independently of class and grade, each with a priority:
 - **ASM side effects** (medium) — `asmSideEffects == 'significant'`.
 - **Folic acid missing** (medium) — `womanOfChildbearingPotential == 'yes'` and
   `folicAcid == 'no'`.
-- **Review incomplete / overdue** (low) — `reviewStatus != 'complete'` or
-  `monthsSinceLastReview > 12`.
+- **Review incomplete / overdue** (low) — a review domain or
+  seizure-control answer is missing, or `monthsSinceLastReview > 12`.
 
 ## 6. Inputs and outputs
 
@@ -154,7 +161,7 @@ fields default to `null`.
 
 ```ts
 {
-  seizureControl: 'seizure-free' | 'controlled' | 'uncontrolled';
+  seizureControl: 'seizure-free' | 'controlled' | 'uncontrolled' | '';
   reviewStatus: 'complete' | 'partial' | 'incomplete';
   completenessScore: number;   // documented required domains
   firedRules: FiredRule[];

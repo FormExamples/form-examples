@@ -51,7 +51,8 @@ function emptyRequest() {
     safety: {
       diabetes: false,
       takingAnticoagulant: false,
-      pacemakerOrIcd: false
+      pacemakerOrIcd: false,
+      screenComplete: false
     },
     triage: {
       urgency: '',

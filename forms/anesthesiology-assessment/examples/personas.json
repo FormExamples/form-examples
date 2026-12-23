@@ -9,12 +9,12 @@
   "personas": [
     {
       "name": "low-risk",
-      "description": "Fit ASA I patient, class I airway, no cardiac risk factors, negative STOP-BANG: overall low perioperative risk.",
+      "description": "Fit ASA I patient, class I airway, no cardiac risk factors, STOP-BANG 0, every item recorded: overall low perioperative risk.",
       "state": {
         "demographics": {
           "firstName": "",
           "lastName": "",
-          "dateOfBirth": "",
+          "dateOfBirth": "1990-05-14",
           "sex": "female",
           "nhsNumber": "",
           "addressLine1": "",
@@ -31,14 +31,14 @@
           "gpPhone": ""
         },
         "plannedSurgery": {
-          "procedureName": "Laparoscopic cholecystectomy",
+          "procedureName": "Inguinal hernia repair",
           "surgeonName": "",
           "surgeryDate": "",
           "surgeryGrade": "intermediate",
           "proposedAnaesthesia": "general"
         },
         "medicalHistory": {
-          "hypertension": "",
+          "hypertension": "no",
           "ischaemicHeartDisease": "",
           "heartFailure": "",
           "valvularDisease": "",
@@ -121,14 +121,14 @@
           "temperature": null,
           "height": 170,
           "weight": 68,
-          "bmi": null,
-          "neckCircumference": null
+          "bmi": 23.5,
+          "neckCircumference": 34
         },
         "physicalExam": {
           "mallampatiClass": "i",
-          "mouthOpening": null,
-          "thyromentalDistance": null,
-          "neckMobility": "normal",
+          "mouthOpening": 4.5,
+          "thyromentalDistance": 7.5,
+          "neckMobility": "full",
           "dentitionIntact": false,
           "dentitionDentures": false,
           "dentitionLooseTeeth": false,
@@ -169,7 +169,8 @@
           "proposedTechnique": "",
           "airwayPlan": "",
           "postOpDestination": "",
-          "specialRequirements": ""
+          "specialRequirements": "",
+          "rcriHighRiskSurgery": "no"
         }
       },
       "expected": {
@@ -190,20 +191,29 @@
           "mallampatiClass": "i",
           "mediumFactors": 0,
           "riskLevel": "low",
+          "provisional": false,
+          "missing": [],
           "firedRules": []
         },
         "rcri": {
           "score": 0,
+          "partialScore": 0,
           "macePercent": 0.4,
           "riskLevel": "low",
+          "provisional": false,
+          "missing": [],
           "firedRules": []
         },
         "stopbang": {
           "score": 0,
+          "partialScore": 0,
           "riskLevel": "low",
+          "provisional": false,
+          "missing": [],
           "firedRules": []
         },
         "overallRisk": "low",
+        "provisional": false,
         "firedRules": [
           {
             "id": "ASA-001",
@@ -222,7 +232,7 @@
         "demographics": {
           "firstName": "",
           "lastName": "",
-          "dateOfBirth": "",
+          "dateOfBirth": "1980-05-14",
           "sex": "male",
           "nhsNumber": "",
           "addressLine1": "",
@@ -243,7 +253,7 @@
           "surgeonName": "",
           "surgeryDate": "",
           "surgeryGrade": "intermediate",
-          "proposedAnaesthesia": "spinal"
+          "proposedAnaesthesia": "regional"
         },
         "medicalHistory": {
           "hypertension": "yes",
@@ -329,14 +339,14 @@
           "temperature": null,
           "height": 175,
           "weight": 92,
-          "bmi": null,
-          "neckCircumference": null
+          "bmi": 30,
+          "neckCircumference": 39
         },
         "physicalExam": {
           "mallampatiClass": "iii",
-          "mouthOpening": null,
-          "thyromentalDistance": null,
-          "neckMobility": "normal",
+          "mouthOpening": 4,
+          "thyromentalDistance": 7,
+          "neckMobility": "full",
           "dentitionIntact": false,
           "dentitionDentures": false,
           "dentitionLooseTeeth": false,
@@ -377,7 +387,8 @@
           "proposedTechnique": "",
           "airwayPlan": "",
           "postOpDestination": "",
-          "specialRequirements": ""
+          "specialRequirements": "",
+          "rcriHighRiskSurgery": "no"
         }
       },
       "expected": {
@@ -398,6 +409,8 @@
           "mallampatiClass": "iii",
           "mediumFactors": 1,
           "riskLevel": "medium",
+          "provisional": false,
+          "missing": [],
           "firedRules": [
             {
               "id": "MALL-001",
@@ -409,8 +422,11 @@
         },
         "rcri": {
           "score": 1,
+          "partialScore": 1,
           "macePercent": 1,
           "riskLevel": "medium",
+          "provisional": false,
+          "missing": [],
           "firedRules": [
             {
               "id": "RCRI-002",
@@ -422,7 +438,10 @@
         },
         "stopbang": {
           "score": 3,
+          "partialScore": 3,
           "riskLevel": "medium",
+          "provisional": false,
+          "missing": [],
           "firedRules": [
             {
               "id": "SB-S",
@@ -445,6 +464,7 @@
           ]
         },
         "overallRisk": "medium",
+        "provisional": false,
         "firedRules": [
           {
             "id": "ASA-001",
@@ -493,7 +513,7 @@
         "demographics": {
           "firstName": "",
           "lastName": "",
-          "dateOfBirth": "",
+          "dateOfBirth": "1960-05-14",
           "sex": "male",
           "nhsNumber": "",
           "addressLine1": "",
@@ -600,13 +620,13 @@
           "temperature": null,
           "height": 172,
           "weight": 104,
-          "bmi": null,
+          "bmi": 35.2,
           "neckCircumference": 44
         },
         "physicalExam": {
           "mallampatiClass": "iv",
-          "mouthOpening": null,
-          "thyromentalDistance": null,
+          "mouthOpening": 3.5,
+          "thyromentalDistance": 7,
           "neckMobility": "limited",
           "dentitionIntact": false,
           "dentitionDentures": false,
@@ -648,7 +668,8 @@
           "proposedTechnique": "",
           "airwayPlan": "",
           "postOpDestination": "",
-          "specialRequirements": ""
+          "specialRequirements": "",
+          "rcriHighRiskSurgery": "yes"
         }
       },
       "expected": {
@@ -669,6 +690,8 @@
           "mallampatiClass": "iv",
           "mediumFactors": 2,
           "riskLevel": "high",
+          "provisional": false,
+          "missing": [],
           "firedRules": [
             {
               "id": "MALL-002",
@@ -692,13 +715,16 @@
         },
         "rcri": {
           "score": 2,
+          "partialScore": 2,
           "macePercent": 2.4,
           "riskLevel": "high",
+          "provisional": false,
+          "missing": [],
           "firedRules": [
             {
               "id": "RCRI-001",
               "category": "Cardiac",
-              "description": "High-risk surgery (major).",
+              "description": "High-risk surgery (intraperitoneal, intrathoracic or suprainguinal vascular).",
               "riskLevel": "medium"
             },
             {
@@ -710,8 +736,11 @@
           ]
         },
         "stopbang": {
-          "score": 6,
+          "score": 8,
+          "partialScore": 8,
           "riskLevel": "high",
+          "provisional": false,
+          "missing": [],
           "firedRules": [
             {
               "id": "SB-S",
@@ -738,6 +767,18 @@
               "riskLevel": "medium"
             },
             {
+              "id": "SB-B",
+              "category": "OSA",
+              "description": "BMI 35.2 (>35).",
+              "riskLevel": "medium"
+            },
+            {
+              "id": "SB-A",
+              "category": "OSA",
+              "description": "Age 66 years (>50).",
+              "riskLevel": "medium"
+            },
+            {
               "id": "SB-N",
               "category": "OSA",
               "description": "Neck circumference 44 cm (>40cm).",
@@ -752,6 +793,7 @@
           ]
         },
         "overallRisk": "high",
+        "provisional": false,
         "firedRules": [
           {
             "id": "ASA-001",
@@ -780,7 +822,7 @@
           {
             "id": "RCRI-001",
             "category": "Cardiac",
-            "description": "High-risk surgery (major).",
+            "description": "High-risk surgery (intraperitoneal, intrathoracic or suprainguinal vascular).",
             "riskLevel": "medium"
           },
           {
@@ -814,6 +856,18 @@
             "riskLevel": "medium"
           },
           {
+            "id": "SB-B",
+            "category": "OSA",
+            "description": "BMI 35.2 (>35).",
+            "riskLevel": "medium"
+          },
+          {
+            "id": "SB-A",
+            "category": "OSA",
+            "description": "Age 66 years (>50).",
+            "riskLevel": "medium"
+          },
+          {
             "id": "SB-N",
             "category": "OSA",
             "description": "Neck circumference 44 cm (>40cm).",
@@ -834,10 +888,765 @@
             "priority": "medium"
           },
           {
+            "id": "FLAG-OBESITY",
+            "category": "Anthropometric",
+            "message": "Obesity (BMI 35.2) — airway and respiratory considerations.",
+            "priority": "low"
+          },
+          {
             "id": "FLAG-SMOKER",
             "category": "Social History",
             "message": "Current smoker — increased respiratory complication risk.",
             "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rcri-two-criteria-2-4-percent",
+      "description": "Reference case, Devereaux et al., CMAJ 2005;173:627-34: two criteria (heart failure and creatinine over 177) give RCRI 2 and a 2.4% major cardiac event rate. This form calls that high.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "1990-05-14",
+          "sex": "female",
+          "nhsNumber": "",
+          "addressLine1": "",
+          "addressLine2": "",
+          "city": "",
+          "postcode": "",
+          "phone": "",
+          "email": "",
+          "emergencyName": "",
+          "emergencyPhone": "",
+          "emergencyRelationship": "",
+          "gpName": "",
+          "gpPractice": "",
+          "gpPhone": ""
+        },
+        "plannedSurgery": {
+          "procedureName": "Inguinal hernia repair",
+          "surgeonName": "",
+          "surgeryDate": "",
+          "surgeryGrade": "intermediate",
+          "proposedAnaesthesia": "general"
+        },
+        "medicalHistory": {
+          "hypertension": "no",
+          "ischaemicHeartDisease": "",
+          "heartFailure": "",
+          "valvularDisease": "",
+          "arrhythmia": "",
+          "peripheralVascularDisease": "",
+          "dvtPe": "",
+          "asthma": "",
+          "copd": "",
+          "sleepApnea": "",
+          "recentUrti": "",
+          "epilepsy": "",
+          "strokeTia": "",
+          "neuromuscularDisease": "",
+          "diabetesType1": "",
+          "diabetesType2": "",
+          "thyroidDisease": "",
+          "adrenalInsufficiency": "",
+          "chronicKidneyDisease": "",
+          "dialysis": "",
+          "liverDisease": "",
+          "jaundice": "",
+          "cirrhosis": "",
+          "anaemia": "",
+          "bleedingDisorder": "",
+          "clottingDisorder": "",
+          "gord": "",
+          "pepticUlcer": "",
+          "rheumatoidArthritis": "",
+          "limitedMobility": "",
+          "anxiety": "",
+          "depression": "",
+          "otherPsychiatric": "",
+          "otherDetails": ""
+        },
+        "medications": {
+          "list": [],
+          "onAnticoagulants": "",
+          "onAntiplatelets": "",
+          "onInsulin": "no",
+          "onSteroids": "",
+          "onMaois": ""
+        },
+        "allergies": {
+          "list": [],
+          "latexAllergy": ""
+        },
+        "previousAnaesthesia": {
+          "operations": [],
+          "difficultIntubation": false,
+          "ponv": false,
+          "awareness": false,
+          "slowRecovery": false,
+          "allergicReaction": false,
+          "otherComplication": false,
+          "otherComplicationDetails": "",
+          "malignantHyperthermia": "",
+          "familyAnaestheticComplications": "",
+          "familyAnaestheticDetails": ""
+        },
+        "socialHistory": {
+          "smoking": "never",
+          "packYears": null,
+          "alcoholUnitsPerWeek": null,
+          "recreationalDrugUse": "",
+          "recreationalDrugDetails": "",
+          "canClimbTwoFlights": "yes",
+          "exerciseTolerance": "",
+          "occupation": "",
+          "pregnancyStatus": "",
+          "snoresLoudly": "no",
+          "tiredDuringDay": "no",
+          "observedApnea": "no"
+        },
+        "vitalSigns": {
+          "systolicBp": null,
+          "diastolicBp": null,
+          "heartRate": null,
+          "respiratoryRate": null,
+          "spo2": null,
+          "temperature": null,
+          "height": 170,
+          "weight": 68,
+          "bmi": 23.5,
+          "neckCircumference": 34
+        },
+        "physicalExam": {
+          "mallampatiClass": "i",
+          "mouthOpening": 4.5,
+          "thyromentalDistance": 7.5,
+          "neckMobility": "full",
+          "dentitionIntact": false,
+          "dentitionDentures": false,
+          "dentitionLooseTeeth": false,
+          "dentitionCrowns": false,
+          "dentitionProminentIncisors": false,
+          "jawProtrusion": "normal",
+          "heartSounds": "",
+          "peripheralEdema": "",
+          "jvp": "",
+          "breathSounds": "",
+          "accessoryMuscleUse": ""
+        },
+        "investigationsAndPlan": {
+          "fbcStatus": "",
+          "fbcNotes": "",
+          "ueStatus": "",
+          "ueNotes": "",
+          "lftsStatus": "",
+          "lftsNotes": "",
+          "coagStatus": "",
+          "coagNotes": "",
+          "hba1cStatus": "",
+          "hba1cNotes": "",
+          "ecgStatus": "",
+          "ecgNotes": "",
+          "cxrStatus": "",
+          "cxrNotes": "",
+          "echoStatus": "",
+          "echoNotes": "",
+          "otherInvestigation": "",
+          "otherInvestigationStatus": "",
+          "rcriIschaemicHeartDisease": "no",
+          "rcriCongestiveHeartFailure": "yes",
+          "rcriCerebrovascularDisease": "no",
+          "rcriHighCreatinine": "yes",
+          "asaClass": "iii",
+          "emergencyCase": "no",
+          "proposedTechnique": "",
+          "airwayPlan": "",
+          "postOpDestination": "",
+          "specialRequirements": "",
+          "rcriHighRiskSurgery": "no"
+        }
+      },
+      "expected": {
+        "asa": {
+          "class": "iii",
+          "emergency": false,
+          "riskLevel": "medium",
+          "firedRules": [
+            {
+              "id": "ASA-001",
+              "category": "ASA Physical Status",
+              "description": "ASA III — Severe systemic disease",
+              "riskLevel": "medium"
+            }
+          ]
+        },
+        "airway": {
+          "mallampatiClass": "i",
+          "mediumFactors": 0,
+          "riskLevel": "low",
+          "provisional": false,
+          "missing": [],
+          "firedRules": []
+        },
+        "rcri": {
+          "score": 2,
+          "partialScore": 2,
+          "macePercent": 2.4,
+          "riskLevel": "high",
+          "provisional": false,
+          "missing": [],
+          "firedRules": [
+            {
+              "id": "RCRI-003",
+              "category": "Cardiac",
+              "description": "History of congestive heart failure.",
+              "riskLevel": "medium"
+            },
+            {
+              "id": "RCRI-006",
+              "category": "Cardiac",
+              "description": "Serum creatinine >177 µmol/L (>2 mg/dL).",
+              "riskLevel": "medium"
+            }
+          ]
+        },
+        "stopbang": {
+          "score": 0,
+          "partialScore": 0,
+          "riskLevel": "low",
+          "provisional": false,
+          "missing": [],
+          "firedRules": []
+        },
+        "overallRisk": "high",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "ASA-001",
+            "category": "ASA Physical Status",
+            "description": "ASA III — Severe systemic disease",
+            "riskLevel": "medium"
+          },
+          {
+            "id": "RCRI-003",
+            "category": "Cardiac",
+            "description": "History of congestive heart failure.",
+            "riskLevel": "medium"
+          },
+          {
+            "id": "RCRI-006",
+            "category": "Cardiac",
+            "description": "Serum creatinine >177 µmol/L (>2 mg/dL).",
+            "riskLevel": "medium"
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "partial-low-withheld",
+      "description": "Partly answered: ASA I and a class I airway, but airway distances, the RCRI surgery question, hypertension, BMI, age and neck size are blank. Airway, RCRI, STOP-BANG and the overall risk are withheld.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female",
+          "nhsNumber": "",
+          "addressLine1": "",
+          "addressLine2": "",
+          "city": "",
+          "postcode": "",
+          "phone": "",
+          "email": "",
+          "emergencyName": "",
+          "emergencyPhone": "",
+          "emergencyRelationship": "",
+          "gpName": "",
+          "gpPractice": "",
+          "gpPhone": ""
+        },
+        "plannedSurgery": {
+          "procedureName": "Inguinal hernia repair",
+          "surgeonName": "",
+          "surgeryDate": "",
+          "surgeryGrade": "intermediate",
+          "proposedAnaesthesia": "general"
+        },
+        "medicalHistory": {
+          "hypertension": "",
+          "ischaemicHeartDisease": "",
+          "heartFailure": "",
+          "valvularDisease": "",
+          "arrhythmia": "",
+          "peripheralVascularDisease": "",
+          "dvtPe": "",
+          "asthma": "",
+          "copd": "",
+          "sleepApnea": "",
+          "recentUrti": "",
+          "epilepsy": "",
+          "strokeTia": "",
+          "neuromuscularDisease": "",
+          "diabetesType1": "",
+          "diabetesType2": "",
+          "thyroidDisease": "",
+          "adrenalInsufficiency": "",
+          "chronicKidneyDisease": "",
+          "dialysis": "",
+          "liverDisease": "",
+          "jaundice": "",
+          "cirrhosis": "",
+          "anaemia": "",
+          "bleedingDisorder": "",
+          "clottingDisorder": "",
+          "gord": "",
+          "pepticUlcer": "",
+          "rheumatoidArthritis": "",
+          "limitedMobility": "",
+          "anxiety": "",
+          "depression": "",
+          "otherPsychiatric": "",
+          "otherDetails": ""
+        },
+        "medications": {
+          "list": [],
+          "onAnticoagulants": "",
+          "onAntiplatelets": "",
+          "onInsulin": "no",
+          "onSteroids": "",
+          "onMaois": ""
+        },
+        "allergies": {
+          "list": [],
+          "latexAllergy": ""
+        },
+        "previousAnaesthesia": {
+          "operations": [],
+          "difficultIntubation": false,
+          "ponv": false,
+          "awareness": false,
+          "slowRecovery": false,
+          "allergicReaction": false,
+          "otherComplication": false,
+          "otherComplicationDetails": "",
+          "malignantHyperthermia": "",
+          "familyAnaestheticComplications": "",
+          "familyAnaestheticDetails": ""
+        },
+        "socialHistory": {
+          "smoking": "never",
+          "packYears": null,
+          "alcoholUnitsPerWeek": null,
+          "recreationalDrugUse": "",
+          "recreationalDrugDetails": "",
+          "canClimbTwoFlights": "yes",
+          "exerciseTolerance": "",
+          "occupation": "",
+          "pregnancyStatus": "",
+          "snoresLoudly": "no",
+          "tiredDuringDay": "no",
+          "observedApnea": "no"
+        },
+        "vitalSigns": {
+          "systolicBp": null,
+          "diastolicBp": null,
+          "heartRate": null,
+          "respiratoryRate": null,
+          "spo2": null,
+          "temperature": null,
+          "height": 170,
+          "weight": 68,
+          "bmi": null,
+          "neckCircumference": null
+        },
+        "physicalExam": {
+          "mallampatiClass": "i",
+          "mouthOpening": null,
+          "thyromentalDistance": null,
+          "neckMobility": "full",
+          "dentitionIntact": false,
+          "dentitionDentures": false,
+          "dentitionLooseTeeth": false,
+          "dentitionCrowns": false,
+          "dentitionProminentIncisors": false,
+          "jawProtrusion": "normal",
+          "heartSounds": "",
+          "peripheralEdema": "",
+          "jvp": "",
+          "breathSounds": "",
+          "accessoryMuscleUse": ""
+        },
+        "investigationsAndPlan": {
+          "fbcStatus": "",
+          "fbcNotes": "",
+          "ueStatus": "",
+          "ueNotes": "",
+          "lftsStatus": "",
+          "lftsNotes": "",
+          "coagStatus": "",
+          "coagNotes": "",
+          "hba1cStatus": "",
+          "hba1cNotes": "",
+          "ecgStatus": "",
+          "ecgNotes": "",
+          "cxrStatus": "",
+          "cxrNotes": "",
+          "echoStatus": "",
+          "echoNotes": "",
+          "otherInvestigation": "",
+          "otherInvestigationStatus": "",
+          "rcriIschaemicHeartDisease": "no",
+          "rcriCongestiveHeartFailure": "no",
+          "rcriCerebrovascularDisease": "no",
+          "rcriHighCreatinine": "no",
+          "asaClass": "i",
+          "emergencyCase": "no",
+          "proposedTechnique": "",
+          "airwayPlan": "",
+          "postOpDestination": "",
+          "specialRequirements": ""
+        }
+      },
+      "expected": {
+        "asa": {
+          "class": "i",
+          "emergency": false,
+          "riskLevel": "low",
+          "firedRules": [
+            {
+              "id": "ASA-001",
+              "category": "ASA Physical Status",
+              "description": "ASA I — Healthy",
+              "riskLevel": "low"
+            }
+          ]
+        },
+        "airway": {
+          "mallampatiClass": "i",
+          "mediumFactors": 0,
+          "riskLevel": "",
+          "provisional": false,
+          "missing": [
+            "mouth opening",
+            "thyromental distance"
+          ],
+          "firedRules": []
+        },
+        "rcri": {
+          "score": null,
+          "partialScore": 0,
+          "macePercent": null,
+          "riskLevel": "",
+          "provisional": false,
+          "missing": [
+            "high-risk surgery"
+          ],
+          "firedRules": []
+        },
+        "stopbang": {
+          "score": null,
+          "partialScore": 0,
+          "riskLevel": "",
+          "provisional": false,
+          "missing": [
+            "hypertension",
+            "BMI",
+            "date of birth",
+            "neck circumference"
+          ],
+          "firedRules": []
+        },
+        "overallRisk": "",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "ASA-001",
+            "category": "ASA Physical Status",
+            "description": "ASA I — Healthy",
+            "riskLevel": "low"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE",
+            "category": "Incomplete",
+            "message": "Not recorded — Airway: mouth opening, thyromental distance; RCRI: high-risk surgery; STOP-BANG: hypertension, BMI, date of birth, neck circumference.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partial-stop-bang-at-least-medium",
+      "description": "Partly answered: snoring, tired and hypertension are yes and the other STOP-BANG items blank. At least 3 of 8, so at least moderate, and the overall risk is at least moderate.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "nhsNumber": "",
+          "addressLine1": "",
+          "addressLine2": "",
+          "city": "",
+          "postcode": "",
+          "phone": "",
+          "email": "",
+          "emergencyName": "",
+          "emergencyPhone": "",
+          "emergencyRelationship": "",
+          "gpName": "",
+          "gpPractice": "",
+          "gpPhone": ""
+        },
+        "plannedSurgery": {
+          "procedureName": "Inguinal hernia repair",
+          "surgeonName": "",
+          "surgeryDate": "",
+          "surgeryGrade": "intermediate",
+          "proposedAnaesthesia": "general"
+        },
+        "medicalHistory": {
+          "hypertension": "yes",
+          "ischaemicHeartDisease": "",
+          "heartFailure": "",
+          "valvularDisease": "",
+          "arrhythmia": "",
+          "peripheralVascularDisease": "",
+          "dvtPe": "",
+          "asthma": "",
+          "copd": "",
+          "sleepApnea": "",
+          "recentUrti": "",
+          "epilepsy": "",
+          "strokeTia": "",
+          "neuromuscularDisease": "",
+          "diabetesType1": "",
+          "diabetesType2": "",
+          "thyroidDisease": "",
+          "adrenalInsufficiency": "",
+          "chronicKidneyDisease": "",
+          "dialysis": "",
+          "liverDisease": "",
+          "jaundice": "",
+          "cirrhosis": "",
+          "anaemia": "",
+          "bleedingDisorder": "",
+          "clottingDisorder": "",
+          "gord": "",
+          "pepticUlcer": "",
+          "rheumatoidArthritis": "",
+          "limitedMobility": "",
+          "anxiety": "",
+          "depression": "",
+          "otherPsychiatric": "",
+          "otherDetails": ""
+        },
+        "medications": {
+          "list": [],
+          "onAnticoagulants": "",
+          "onAntiplatelets": "",
+          "onInsulin": "no",
+          "onSteroids": "",
+          "onMaois": ""
+        },
+        "allergies": {
+          "list": [],
+          "latexAllergy": ""
+        },
+        "previousAnaesthesia": {
+          "operations": [],
+          "difficultIntubation": false,
+          "ponv": false,
+          "awareness": false,
+          "slowRecovery": false,
+          "allergicReaction": false,
+          "otherComplication": false,
+          "otherComplicationDetails": "",
+          "malignantHyperthermia": "",
+          "familyAnaestheticComplications": "",
+          "familyAnaestheticDetails": ""
+        },
+        "socialHistory": {
+          "smoking": "never",
+          "packYears": null,
+          "alcoholUnitsPerWeek": null,
+          "recreationalDrugUse": "",
+          "recreationalDrugDetails": "",
+          "canClimbTwoFlights": "yes",
+          "exerciseTolerance": "",
+          "occupation": "",
+          "pregnancyStatus": "",
+          "snoresLoudly": "yes",
+          "tiredDuringDay": "yes",
+          "observedApnea": ""
+        },
+        "vitalSigns": {
+          "systolicBp": null,
+          "diastolicBp": null,
+          "heartRate": null,
+          "respiratoryRate": null,
+          "spo2": null,
+          "temperature": null,
+          "height": 170,
+          "weight": 68,
+          "bmi": null,
+          "neckCircumference": null
+        },
+        "physicalExam": {
+          "mallampatiClass": "i",
+          "mouthOpening": null,
+          "thyromentalDistance": null,
+          "neckMobility": "full",
+          "dentitionIntact": false,
+          "dentitionDentures": false,
+          "dentitionLooseTeeth": false,
+          "dentitionCrowns": false,
+          "dentitionProminentIncisors": false,
+          "jawProtrusion": "normal",
+          "heartSounds": "",
+          "peripheralEdema": "",
+          "jvp": "",
+          "breathSounds": "",
+          "accessoryMuscleUse": ""
+        },
+        "investigationsAndPlan": {
+          "fbcStatus": "",
+          "fbcNotes": "",
+          "ueStatus": "",
+          "ueNotes": "",
+          "lftsStatus": "",
+          "lftsNotes": "",
+          "coagStatus": "",
+          "coagNotes": "",
+          "hba1cStatus": "",
+          "hba1cNotes": "",
+          "ecgStatus": "",
+          "ecgNotes": "",
+          "cxrStatus": "",
+          "cxrNotes": "",
+          "echoStatus": "",
+          "echoNotes": "",
+          "otherInvestigation": "",
+          "otherInvestigationStatus": "",
+          "rcriIschaemicHeartDisease": "no",
+          "rcriCongestiveHeartFailure": "no",
+          "rcriCerebrovascularDisease": "no",
+          "rcriHighCreatinine": "no",
+          "asaClass": "i",
+          "emergencyCase": "no",
+          "proposedTechnique": "",
+          "airwayPlan": "",
+          "postOpDestination": "",
+          "specialRequirements": ""
+        }
+      },
+      "expected": {
+        "asa": {
+          "class": "i",
+          "emergency": false,
+          "riskLevel": "low",
+          "firedRules": [
+            {
+              "id": "ASA-001",
+              "category": "ASA Physical Status",
+              "description": "ASA I — Healthy",
+              "riskLevel": "low"
+            }
+          ]
+        },
+        "airway": {
+          "mallampatiClass": "i",
+          "mediumFactors": 0,
+          "riskLevel": "",
+          "provisional": false,
+          "missing": [
+            "mouth opening",
+            "thyromental distance"
+          ],
+          "firedRules": []
+        },
+        "rcri": {
+          "score": null,
+          "partialScore": 0,
+          "macePercent": null,
+          "riskLevel": "",
+          "provisional": false,
+          "missing": [
+            "high-risk surgery"
+          ],
+          "firedRules": []
+        },
+        "stopbang": {
+          "score": null,
+          "partialScore": 3,
+          "riskLevel": "medium",
+          "provisional": true,
+          "missing": [
+            "observed apnoea",
+            "BMI",
+            "date of birth",
+            "neck circumference",
+            "sex"
+          ],
+          "firedRules": [
+            {
+              "id": "SB-S",
+              "category": "OSA",
+              "description": "Snoring loudly.",
+              "riskLevel": "medium"
+            },
+            {
+              "id": "SB-T",
+              "category": "OSA",
+              "description": "Tired or sleepy during the day.",
+              "riskLevel": "medium"
+            },
+            {
+              "id": "SB-P",
+              "category": "OSA",
+              "description": "Hypertension (Pressure).",
+              "riskLevel": "medium"
+            }
+          ]
+        },
+        "overallRisk": "medium",
+        "provisional": true,
+        "firedRules": [
+          {
+            "id": "ASA-001",
+            "category": "ASA Physical Status",
+            "description": "ASA I — Healthy",
+            "riskLevel": "low"
+          },
+          {
+            "id": "SB-S",
+            "category": "OSA",
+            "description": "Snoring loudly.",
+            "riskLevel": "medium"
+          },
+          {
+            "id": "SB-T",
+            "category": "OSA",
+            "description": "Tired or sleepy during the day.",
+            "riskLevel": "medium"
+          },
+          {
+            "id": "SB-P",
+            "category": "OSA",
+            "description": "Hypertension (Pressure).",
+            "riskLevel": "medium"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE",
+            "category": "Incomplete",
+            "message": "Not recorded — Airway: mouth opening, thyromental distance; RCRI: high-risk surgery; STOP-BANG: observed apnoea, BMI, date of birth, neck circumference, sex.",
+            "priority": "medium"
           }
         ]
       }

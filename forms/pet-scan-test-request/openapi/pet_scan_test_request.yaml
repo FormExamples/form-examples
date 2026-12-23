@@ -418,6 +418,9 @@ components:
         claustrophobia:
           type: boolean
           description: Whether the patient has claustrophobia (may need support or sedation).
+        screen_complete:
+          type: boolean
+          description: Every question behind the preparation-safety band was asked; unticked ones do not apply.
         weight_kg:
           type: [number, 'null']
           format: double
@@ -464,6 +467,7 @@ components:
         - breastfeeding
         - recent_chemo_radiotherapy
         - claustrophobia
+        - screen_complete
         - urgency
         - ir_me_r_justification
         - supervising_consultant

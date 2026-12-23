@@ -37,6 +37,20 @@ Any adjustment reported not-working, a dissatisfied worker, declining wellbeing,
 or an escalation drives the wellbeing-risk axis and next-step urgency and raises
 the matching flag, regardless of the other axes.
 
+### Unanswered wellbeing questions
+
+An `ok` wellbeing risk needs an answer to worker satisfaction and wellbeing change,
+and a rating for at least one adjustment (see
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)).
+While any is unanswered:
+
+- `ok` is withheld: `wellbeingRiskBand` is `''`, shown as "Incomplete" (rule
+  `R-WELL-UNANSWERED`);
+- a `caution` is shown with `provisional: true`, as "At least caution";
+- with no other reason to act, the next step is `''` instead of `none`, and the
+  recommendation is `''` instead of `maintain`;
+- `F-WELLBEING-UNANSWERED-001` (medium) names the unanswered questions.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed review object mirroring the SQL schema in `sql/` (8 migration

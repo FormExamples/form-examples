@@ -32,7 +32,7 @@ function detectFlaggedIssues(data) {
       category: 'Major Bleeding',
       message:
         'Major bleeding findings recorded with no intervention applied — escalate immediately.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -46,7 +46,7 @@ function detectFlaggedIssues(data) {
       category: 'Major Bleeding',
       message:
         'Tourniquet applied but time of application not recorded — required for safe handover.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -75,7 +75,7 @@ function detectFlaggedIssues(data) {
       category: 'Airway',
       message:
         'Abnormal airway findings recorded with no intervention applied — escalate immediately.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -217,8 +217,8 @@ function detectFlaggedIssues(data) {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // Sort: critical > high > medium > low
+  const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

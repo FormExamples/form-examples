@@ -23,4 +23,16 @@
       </label>
     </CheckboxGroup>
   </Field>
+
+  <Field label="Questions asked">
+    <CheckboxGroup label="Questions asked">
+      <label>
+        <CheckboxInput
+          label="All procedural-safety questions asked: anything not ticked does not apply"
+          bind:checked={s.screenComplete}
+        />
+        All procedural-safety questions asked: anything not ticked does not apply
+      </label>
+    </CheckboxGroup>
+  </Field>
 </Fieldset>

@@ -66,13 +66,13 @@
       id: 'goldGrade',
       header: 'GOLD',
       sortable: true,
-      format: fmt((v: number | null) => goldGradeShort(v as never))
+      format: (v) => goldGradeShort(v as never)
     },
     {
       id: 'abeGroup',
       header: 'ABE',
       sortable: true,
-      format: fmt((v: string | null) => abeGroupShort(v as never))
+      format: (v) => abeGroupShort(v as never)
     },
     {
       id: 'reviewStatus',

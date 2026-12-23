@@ -21,6 +21,7 @@ import { scoreInterpretation } from './interpretation-rules';
 import { scoreCompleteness } from './completeness-rules';
 import { scoreTriage } from './triage-rules';
 import { detectFlags } from './flagged-issues';
+import { screenBand, unansweredFlag, unansweredQuestions } from './unanswered';
 
 /** Human-readable label for each vetting recommendation. */
 export const RECOMMENDATION_LABELS: Record<string, string> = {
@@ -38,7 +39,7 @@ export function deriveRecommendation(
   appropriatenessBand: AppropriatenessBand,
   interpretationBand: InterpretationBand,
   completenessPercent: number,
-  appropriatenessScore: number
+  appropriatenessScore: number | null
 ): Recommendation {
   // `reject`: no tumour marker was selected at all (scoreAppropriateness's
   // R-APPROP-NO-MARKER-SELECTED early-return, the only path that scores 1).
@@ -75,7 +76,9 @@ export function calculateGrade(data: TumorMarkerRequest): GradingResult {
 
   // Axis B — interpretation safety.
   const interp = scoreInterpretation(data, { screeningMisuse: appr.screeningMisuse });
-  for (const r of interp.firedRules) firedRules.push(r);
+  const missing = unansweredQuestions(data);
+  const screen = screenBand(interp.band, interp.firedRules, missing);
+  for (const r of screen.firedRules) firedRules.push(r);
 
   // Axis C — completeness.
   const completeness = scoreCompleteness(data);
@@ -85,23 +88,25 @@ export function calculateGrade(data: TumorMarkerRequest): GradingResult {
   const triage = scoreTriage(data);
   for (const r of triage.firedRules) firedRules.push(r);
 
-  const recommendation = deriveRecommendation(
-    appr.band,
-    interp.band,
-    completeness.percent,
-    appr.score
-  );
+  const derived = deriveRecommendation(appr.band, screen.band, completeness.percent, appr.score);
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = appr.band === '';
+  const recommendation =
+    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(data, {
     triageTier: triage.tier,
     mismatchedMarkers: appr.mismatchedMarkers,
     screeningMisuse: appr.screeningMisuse
   });
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore: appr.score,
     appropriatenessBand: appr.band,
-    interpretationBand: interp.band,
+    interpretationBand: screen.band,
+    provisional: screen.provisional,
     completenessPercent: completeness.percent,
     triageTier: triage.tier,
     targetTimeframe: triage.targetTimeframe,

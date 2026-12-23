@@ -35,7 +35,8 @@ export type Indication =
   | '';
 
 /** Known / suspected arrhythmia detail. */
-export type KnownArrhythmia = 'none' | 'af' | 'svt' | 'vt' | 'heart-block' | 'other' | '';
+export type KnownArrhythmia =
+  'none' | 'atrial-fibrillation' | 'svt' | 'vt' | 'heart-block' | 'other' | '';
 
 /** Requested triage urgency. */
 export type Urgency = 'routine' | 'urgent' | 'emergency' | '';
@@ -98,6 +99,8 @@ export interface SymptomsSection {
   symptomDizziness: boolean;
   currentlySymptomatic: boolean;
   suspectedAcs: boolean;
+  /** Every question behind the clinical-priority band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
   knownArrhythmia: KnownArrhythmia;
 }
 
@@ -168,7 +171,7 @@ export interface Flag {
  */
 export interface GradingResult {
   // Axis A
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   // Axis B
   triageTier: TriageTier;
@@ -177,6 +180,8 @@ export interface GradingResult {
   completenessPercent: number;
   // Axis D
   priorityBand: PriorityBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   // Overall
   recommendation: Recommendation;
   recommendationLabel: string;

@@ -38,7 +38,7 @@ const STATUS_LABELS: Record<string, string> = {
 };
 
 export function complianceLabel(value: string): string {
-  return COMPLIANCE_LABELS[value] ?? titleCase(value);
+  return value === '' ? 'Incomplete' : (COMPLIANCE_LABELS[value] ?? titleCase(value));
 }
 
 export function approvalTierLabel(value: string): string {

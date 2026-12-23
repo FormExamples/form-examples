@@ -32,32 +32,52 @@ const CRITERION_INPUTS = [
 
 /**
  * @param {AssessmentData} data
- * @param {number} wellsScore  - total −2..9 from the grader
+ * @param {number | null} wellsScore  - total −2..9 from the grader
  * @returns {FlaggedIssue[]}
  */
 function detectFlaggedIssues(data, wellsScore) {
   /** @type {FlaggedIssue[]} */
   const flags = [];
 
+  const missing = [];
+  for (const [section, field, label] of CRITERION_INPUTS) {
+    if (data[section][field] === '') missing.push(label);
+  }
+
+  // Points of the answers given so far. While the score is withheld (the missing
+  // alternative diagnosis could take 2 away) they still justify the "likely" flag.
+  const scoreSoFar = CRITERION_INPUTS.reduce((sum, [section, field]) => {
+    if (data[section][field] !== 'yes') return sum;
+    return sum + (field === 'alternativeDiagnosisAsLikely' ? -2 : 1);
+  }, 0);
+  const score = wellsScore ?? scoreSoFar;
+  const basis =
+    wellsScore === null
+      ? `Wells score so far ${score}`
+      : missing.length > 0
+        ? `Wells score at least ${score}`
+        : `Wells score ${score}`;
+
   // ─── DVT likely — image (HIGH) ──────────────────────────────
-  if (wellsScore >= 2) {
+  if (score >= 2) {
     flags.push({
       id: 'F-DVT-LIKELY-ULTRASOUND-001',
       category: 'dvt-likely-ultrasound',
       priority: 'high',
-      description: `DVT likely (Wells score ${wellsScore}) — offer a proximal leg vein ultrasound, ideally within 4 hours`,
+      description: `DVT likely (${basis}) — offer a proximal leg vein ultrasound, ideally within 4 hours`,
       suggestedAction:
         'Arrange a proximal leg vein ultrasound. If it cannot be done within 4 hours, offer a D-dimer test and interim anticoagulation, then scan within 24 hours.'
     });
   }
 
   // ─── DVT unlikely — D-dimer (MEDIUM) ────────────────────────
-  if (wellsScore <= 1) {
+  // Only for a full score: a negative D-dimer rests on a true "unlikely".
+  if (wellsScore !== null && wellsScore <= 1) {
     flags.push({
       id: 'F-DVT-UNLIKELY-D-DIMER-001',
       category: 'dvt-unlikely-d-dimer',
       priority: 'medium',
-      description: `DVT unlikely (Wells score ${wellsScore}) — offer a D-dimer test with a result available within 4 hours`,
+      description: `DVT unlikely (${basis}) — offer a D-dimer test with a result available within 4 hours`,
       suggestedAction:
         'Offer a D-dimer test (or interim anticoagulation if the result is not available within 4 hours). A negative D-dimer effectively excludes DVT; a positive D-dimer triggers a proximal leg vein ultrasound.'
     });
@@ -88,10 +108,6 @@ function detectFlaggedIssues(data, wellsScore) {
   }
 
   // ─── Incomplete assessment (LOW) ────────────────────────────
-  const missing = [];
-  for (const [section, field, label] of CRITERION_INPUTS) {
-    if (data[section][field] === '') missing.push(label);
-  }
   if (missing.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-ASSESSMENT-001',

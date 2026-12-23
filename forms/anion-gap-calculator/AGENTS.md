@@ -64,7 +64,8 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
 Computed independently of the band (see spec §5): very high anion gap
 (`>= 20`, urgent), high anion gap (`> normalHigh`, high), hypoalbuminaemia
 masking a raised gap (raw normal but corrected high, high), low anion gap
-(`< 8`, medium), incomplete calculation (any required electrolyte missing, low).
+(`< 8`, medium), incomplete calculation (any required electrolyte missing, low),
+albumin not recorded (normal gap with no albumin, low).
 
 ## Conventions
 

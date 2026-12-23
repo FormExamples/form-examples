@@ -3,7 +3,9 @@ import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
   gfrCategoryLabel,
   albuminuriaCategoryLabel,
-  kdigoRiskZoneLabel,
+  bpStatusText,
+  bpTargetText,
+  zoneText,
   reviewStatusLabel,
   priorityLabel,
   clinicianRoleLabel,
@@ -20,15 +22,6 @@ export function buildPdfDocument(
   result: GradingResult
 ): TDocumentDefinitions {
   const documentedCount = result.componentStatuses.filter((c) => c.documented).length;
-  const zone = result.kdigoRiskZone;
-  const bpt = result.bloodPressureTarget;
-  const bpNote =
-    result.bloodPressureAtTarget === null
-      ? 'blood pressure not recorded'
-      : result.bloodPressureAtTarget
-        ? 'recorded blood pressure at target'
-        : 'recorded blood pressure above target';
-
   return {
     pageSize: 'A4',
     pageMargins: [40, 60, 40, 60],
@@ -49,7 +42,7 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `KDIGO risk zone: ${kdigoRiskZoneLabel(zone)}`,
+        text: `KDIGO risk zone: ${zoneText(result)}`,
         fontSize: 20,
         bold: true,
         alignment: 'center',
@@ -65,9 +58,7 @@ export function buildPdfDocument(
 
       sectionHeader('Blood-pressure target'),
       {
-        text: bpt
-          ? `Target ${bpt.systolic}/${bpt.diastolic} mmHg — ${bpNote}.`
-          : 'No blood-pressure target derived.',
+        text: `Target ${bpTargetText(result.bloodPressureTarget)} — ${bpStatusText(result.bloodPressureAtTarget)}.`,
         fontSize: 10,
         margin: [0, 0, 0, 16] as [number, number, number, number]
       },

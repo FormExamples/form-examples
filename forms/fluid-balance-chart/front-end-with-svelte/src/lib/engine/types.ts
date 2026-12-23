@@ -23,7 +23,7 @@ export type Direction = 'intake' | 'output';
 export type IntakeCategory = 'oral' | 'iv' | 'enteral' | 'blood-products' | 'other-intake';
 export type OutputCategory = 'urine' | 'drains' | 'vomit-ng' | 'stool' | 'insensible-other';
 export type Category = IntakeCategory | OutputCategory | '';
-export type FluidStatus = 'balanced' | 'positive' | 'negative' | 'oliguria';
+export type FluidStatus = 'balanced' | 'positive' | 'negative' | 'oliguria' | '';
 export type Priority = 'high' | 'medium' | 'low';
 
 /**
@@ -113,7 +113,10 @@ export interface GradingResult {
   urineOutputRateMlPerKgPerHour: number | null;
   positiveThresholdMl: number;
   negativeThresholdMl: number;
+  /** '' while the chart is too incomplete to be called balanced. */
   fluidStatus: FluidStatus;
+  /** The status was given for an incomplete chart. */
+  provisional: boolean;
   firedRules: FiredRule[];
   flaggedIssues: FlaggedIssue[];
   timestamp: string;

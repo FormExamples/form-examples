@@ -1808,7 +1808,9 @@ components:
           description: Estimated glomerular filtration rate in mL/min/1.73 m^2 (null when any required
             input is missing).
         gStage:
-          type: string
+          type:
+          - string
+          - 'null'
           enum:
           - G1
           - G2
@@ -1817,8 +1819,9 @@ components:
           - G4
           - G5
           - ''
+          - null
           description: 'CKD G-stage banded from the unrounded eGFR: G1 (>=90), G2 (60-89), G3a (45-59),
-            G3b (30-44), G4 (15-29), or G5 (<15).'
+            G3b (30-44), G4 (15-29), or G5 (<15). Null while an answer it needs is missing.'
         gStageLabel:
           type: string
           maxLength: 60
@@ -1831,7 +1834,6 @@ components:
       - createdAt
       - updatedAt
       - estimatedGlomerularFiltrationRateCalculatorId
-      - gStage
       - gStageLabel
       - gradedAt
       description: 'Computed eGFR result: the derived serum creatinine in mg/dL, the eGFR in mL/min/1.73
@@ -1930,7 +1932,8 @@ components:
           - equation
           - banding
           - composite
-          description: 'Instrument the rule belongs to: conversion, equation, banding, or composite.'
+          - staging
+          description: 'Instrument the rule belongs to: conversion, equation, banding, composite, or staging.'
         band:
           type: string
           enum:
@@ -1940,8 +1943,9 @@ components:
           - G3b
           - G4
           - G5
+          - unknown
           - ''
-          description: 'CKD G-stage band contributed by this rule: G1, G2, G3a, G3b, G4, or G5.'
+          description: 'CKD G-stage band contributed by this rule: G1, G2, G3a, G3b, G4, G5, or unknown.'
         category:
           type: string
           maxLength: 50

@@ -60,6 +60,8 @@ pattern does not hold, delirium is classified as **absent**.
 ### Classification (output)
 
 - **Delirium present** — the algorithm above is satisfied.
+- **Incomplete** — a feature the algorithm needs is not recorded, so no result is
+  given. A blank is never read as absent.
 - **Delirium absent** — the algorithm is not satisfied (delirium not detected;
   this does not exclude delirium if clinical suspicion remains).
 

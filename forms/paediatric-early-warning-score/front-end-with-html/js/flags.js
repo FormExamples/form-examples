@@ -21,31 +21,32 @@
 
 /**
  * @param {AssessmentData} data
- * @param {{ subscores: Subscores, aggregateScore: number, maxParameterScore: number }} grade
+ * @param {{ subscores: Subscores, aggregateScore: number | null, maxParameterScore: number, complete: boolean }} grade
  * @returns {Flag[]}
  */
 function detectFlaggedIssues(data, grade) {
   /** @type {Flag[]} */
   const flags = [];
-  const { subscores, aggregateScore, maxParameterScore } = grade;
+  const { subscores, aggregateScore, maxParameterScore, complete } = grade;
+  const total = complete ? aggregateScore : `at least ${aggregateScore}`;
 
   // ─── High escalation (HIGH) — aggregate >= 6 ────────────────
-  if (aggregateScore >= 6) {
+  if (aggregateScore !== null && aggregateScore >= 6) {
     flags.push({
       id: 'F-URGENT-REVIEW-HIGH-001',
       category: 'urgent-review',
       priority: 'high',
-      description: `Aggregate PEWS total ${aggregateScore} (≥ 6) — high escalation.`,
+      description: `Aggregate PEWS total ${total} (≥ 6) — high escalation.`,
       suggestedAction:
         'Immediate review by a senior doctor / registrar; consider critical-care outreach; continuous monitoring.'
     });
-  } else if (aggregateScore >= 4) {
+  } else if (aggregateScore !== null && aggregateScore >= 4) {
     // ─── Medium escalation (HIGH) — aggregate 4-5 ─────────────
     flags.push({
       id: 'F-URGENT-REVIEW-MEDIUM-001',
       category: 'urgent-review',
       priority: 'high',
-      description: `Aggregate PEWS total ${aggregateScore} (4–5) — medium escalation.`,
+      description: `Aggregate PEWS total ${total} (4–5) — medium escalation.`,
       suggestedAction:
         'Urgent review by the nurse in charge and a doctor within 30 minutes; continuous monitoring; consider outreach.'
     });
@@ -89,19 +90,19 @@ function detectFlaggedIssues(data, grade) {
       id: 'F-NURSE-CONCERN-001',
       category: 'parent-nurse-concern',
       priority: 'high',
-      description: 'Documented nurse / staff concern — an independent escalation trigger.',
+      description: 'Documented nurse / staff concern — escalate to at least medium.',
       suggestedAction:
         'Escalate on the documented concern regardless of the aggregate total.'
     });
   }
 
   // ─── Deteriorating trend (MEDIUM) — aggregate 2-3 ───────────
-  if (aggregateScore >= 2 && aggregateScore <= 3) {
+  if (aggregateScore !== null && aggregateScore >= 2 && aggregateScore <= 3) {
     flags.push({
       id: 'F-DETERIORATING-TREND-001',
       category: 'deteriorating-trend',
       priority: 'medium',
-      description: `Aggregate PEWS total ${aggregateScore} (2–3) — low escalation; watch for a rising trend.`,
+      description: `Aggregate PEWS total ${total} (2–3) — low escalation; watch for a rising trend.`,
       suggestedAction:
         'Increase observation frequency (e.g. hourly), inform the nurse in charge, and compare against the previous score.'
     });

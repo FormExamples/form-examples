@@ -1,7 +1,6 @@
 <script lang="ts">
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
-    import { afterFormReset } from "../after-form-reset";
     import { untrack } from "svelte";
     // PinInputDiv component
     //
@@ -14,7 +13,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — accessible group name unless aria-labelledby supplies it.
+    //   label — string, required. Accessible label for the group of inputs via aria-label.
     //   length — number, default 4. Number of digit inputs to render.
     //   digitLabel — (position, length) => string, optional. Each input's accessible name; defaults to `label`.
     //   value — string, default "". Bindable combined string of all entered digits.
@@ -35,7 +34,7 @@
     //   <PinInputDiv label="Locked PIN" disabled />
     //
     // Keyboard:
-    //   - Digit entry or paste: fills consecutive boxes and advances focus
+    //   - Digit entry: enters value and auto-focuses next input
     //   - Backspace: clears current digit or moves to previous input if empty
     //   - ArrowLeft: focuses previous input
     //   - ArrowRight: focuses next input
@@ -54,7 +53,8 @@
     // Claude rules:
     //   - Headless: no CSS, no styles — consumer provides all styling
     //   - Only accepts numeric characters (0-9); non-numeric input is rejected
-    //   - A new value replaces the displayed digits. A shorter length removes trailing slots.
+    //   - The length prop is captured at initialization; do not change dynamically
+    //   - Uses internal $state for digits array and $derived for combined value
     //
     // References:
     //   - WAI-ARIA Group Role: https://www.w3.org/TR/wai-aria-1.2/#group
@@ -68,6 +68,7 @@
         disabled = false,
         ...restProps
     }: {
+        /** Accessible label for the group of inputs */
         /** The group's name; optional when aria-labelledby names it, and an empty label renders no aria-label (tasks.md P85-T24). */
         label?: string;
         /** Number of digit inputs to render */
@@ -96,99 +97,101 @@
         ),
     );
 
-    // Seed the boxes from the bound value and preserve their positions when resized.
-    const count = $derived(Number.isFinite(length) ? Math.max(0, Math.trunc(length)) : 4);
-    const groupLabel = $derived(label || restProps["aria-label"] || undefined);
-    const initial = untrack(() => value);
-    let digits = $state.raw(untrack(() => slots(initial, count)));
+    // Internal state: array of individual digit characters.
+    // Note: the length prop is captured at initialization time for the initial
+    // array size. This is intentional -- the pin length is expected to be static.
+    // Seeded from the initial `value`: starting empty meant the effect below
+    // overwrote a bound starting value with "" on mount.
+    const initialDigits = untrack(() =>
+        Array.from({ length }, (_, i) => (/^[0-9]$/.test(value[i] ?? "") ? value[i] : "")),
+    );
+    let digits: string[] = $state([...initialDigits]);
+
+    // References to each input element for focus management
     let inputRefs: HTMLInputElement[] = $state([]);
-    let root: HTMLDivElement | undefined = $state();
 
-    function slots(source: string | string[], size: number): string[] {
-        return Array.from({ length: size }, (_, i) =>
-            /^[0-9]$/.test(source[i] ?? "") ? source[i] : "",
-        );
-    }
+    // Sync the combined value from the digits array whenever digits change
+    let combinedValue = $derived(digits.join(""));
 
-    function update(next: string[]) {
-        digits = next;
-        const combined = next.join("");
-        if (combined !== value) value = combined;
-    }
-
-    // A bound string can't represent holes. Keep the position of a digit entered
-    // out of order when the parent echoes that string back to us.
-    $effect.pre(() => {
-        const source = value;
-        const size = count;
-        const current = untrack(() => digits);
-        if (source !== current.join("")) update(slots(source, size));
-        else if (size !== current.length) update(slots(current, size));
+    // Keep the bindable value in sync with the derived combined value
+    $effect(() => {
+        value = combinedValue;
     });
 
+    // Form reset: the digit inputs use a one-way `value`, which a reset clears
+    // without telling this component, so `value` would keep digits the fields no
+    // longer show. Restore the initial digits instead — one tick later, after the
+    // browser has reset the DOM, and not when the reset was cancelled.
+    let root: HTMLDivElement | undefined = $state();
     $effect(() => {
         const form = root?.closest("form");
         if (!form) return;
-        return afterFormReset(form, () => {
-            const restored = slots(initial, count);
-            update(restored);
-            // A native reset can clear even a box whose state didn't change.
-            restored.forEach((digit, i) => {
-                if (inputRefs[i]) inputRefs[i].value = digit;
-            });
-        });
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const onReset = (event: Event) => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                if (event.defaultPrevented) return;
+                digits = [...initialDigits];
+                inputRefs.forEach((input, i) => {
+                    if (input) input.value = initialDigits[i];
+                });
+            }, 0);
+        };
+        form.addEventListener("reset", onReset);
+        return () => {
+            clearTimeout(timer);
+            form.removeEventListener("reset", onReset);
+        };
     });
 
-    function enter(index: number, text: string) {
-        const next = digits.slice();
-        const inserted = text.slice(0, count - index);
-        if (inserted) {
-            for (let i = 0; i < inserted.length; i++) next[index + i] = inserted[i];
-        } else {
-            next[index] = "";
-        }
-        update(next);
-        if (inserted) inputRefs[Math.min(index + inserted.length, count - 1)]?.focus();
-    }
+    // Handle input events on individual digit fields
+    function handleInput(index: number, event: Event): void {
+        const target = event.target as HTMLInputElement;
+        const inputValue = target.value;
 
-    function handleInput(index: number, field: HTMLInputElement) {
-        if (disabled || field.matches(":disabled") || !/^[0-9]*$/.test(field.value)) {
-            field.value = digits[index];
+        // Only accept numeric characters
+        if (inputValue && !/^[0-9]$/.test(inputValue)) {
+            target.value = digits[index];
             return;
         }
-        const text = field.value;
-        // Some autofill tools write the entire code into a single field.
-        if (text.length > 1) field.value = text[0];
-        enter(index, text);
+
+        // Update the digit in our state array
+        digits[index] = inputValue;
+
+        // Auto-focus the next input if a digit was entered
+        if (inputValue && index < length - 1) {
+            inputRefs[index + 1]?.focus();
+        }
     }
 
-    function handlePaste(index: number, event: ClipboardEvent) {
-        if (disabled || event.defaultPrevented || !event.clipboardData) return;
-        if ((event.currentTarget as HTMLInputElement).matches(":disabled")) return;
-        const text = event.clipboardData.getData("text/plain").trim();
-        event.preventDefault();
-        if (/^[0-9]+$/.test(text)) enter(index, text);
-    }
-
-    function handleKeydown(index: number, event: KeyboardEvent) {
-        if (disabled || event.defaultPrevented || event.isComposing || event.keyCode === 229)
-            return;
+    // Handle keyboard navigation between digit inputs
+    function handleKeydown(index: number, event: KeyboardEvent): void {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
         if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const field = event.currentTarget as HTMLInputElement;
-        if (field.matches(":disabled")) return;
+        const target = event.target as HTMLInputElement;
+
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        let key = event.key;
+        if (
+            (key === "ArrowLeft" || key === "ArrowRight") &&
+            getComputedStyle(event.target as Element).direction === "rtl"
+        )
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
         if (event.key === "Backspace") {
-            event.preventDefault();
-            const target = !digits[index] && index > 0 ? index - 1 : index;
-            enter(target, "");
-            if (target !== index) inputRefs[target]?.focus();
-            return;
-        }
-        if (event.shiftKey || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
-        const rtl = field.ownerDocument.defaultView?.getComputedStyle(field).direction === "rtl";
-        const next = index + ((event.key === "ArrowLeft") === rtl ? 1 : -1);
-        if (next >= 0 && next < count) {
-            event.preventDefault();
-            inputRefs[next]?.focus();
+            if (!target.value && index > 0) {
+                // If current input is empty, move focus to previous and clear it
+                inputRefs[index - 1]?.focus();
+                digits[index - 1] = "";
+            } else {
+                // Clear current input
+                digits[index] = "";
+            }
+        } else if (key === "ArrowLeft" && index > 0) {
+            // Navigate to previous input
+            inputRefs[index - 1]?.focus();
+        } else if (key === "ArrowRight" && index < length - 1) {
+            // Navigate to next input
+            inputRefs[index + 1]?.focus();
         }
     }
 </script>
@@ -201,20 +204,17 @@
     aria-label={label || undefined}
     {...restProps}
 >
-    {#each digits as digit, index}
-        {@const name = digitLabel?.(index + 1, count) || groupLabel}
+    {#each Array.from({ length }, (_, i) => i) as index}
         <input
             bind:this={inputRefs[index]}
             type="text"
             inputmode="numeric"
             maxlength="1"
-            aria-labelledby={name ? undefined : restProps["aria-labelledby"]}
-            aria-label={name}
-            value={digit}
+            aria-labelledby={digitLabel || label ? undefined : restProps["aria-labelledby"]}
+            aria-label={digitLabel ? digitLabel(index + 1, length) : label || undefined}
+            value={digits[index]}
             {disabled}
-            onfocus={(e) => e.currentTarget.select()}
-            oninput={(e) => handleInput(index, e.currentTarget)}
-            onpaste={(e) => handlePaste(index, e)}
+            oninput={(e) => handleInput(index, e)}
             onkeydown={(e) => handleKeydown(index, e)}
         />
     {/each}

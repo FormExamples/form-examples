@@ -11,6 +11,23 @@ import { filled } from './utils';
 // The engine is a control-classification and documentation-completeness tool,
 // NOT a numeric score. See spec §4.
 
+/** The answers still missing before seizure control can be classified, in words. */
+export function missingControlAnswers(data: AssessmentData): string[] {
+  const missing: string[] = [];
+  if (!filled(data.seizures.seizureFrequency)) missing.push('Seizure frequency');
+  if (!filled(data.seizures.seizureTrend)) missing.push('Seizure trend');
+  if (!filled(data.injuries.statusEpilepticus)) missing.push('Status epilepticus');
+  return missing;
+}
+
+/** Everything still to be documented: review domains, then seizure-control answers. */
+export function missingReviewItems(data: AssessmentData): string[] {
+  const domains = COMPONENTS.filter(
+    (c) => componentApplicable(c, data) && c.satisfied(data) !== true
+  ).map((c) => c.label);
+  return [...domains, ...missingControlAnswers(data)];
+}
+
 /**
  * Classify seizure control from the worst finding (spec §4.1).
  *
@@ -18,6 +35,7 @@ import { filled } from './utils';
  *                seizure frequency.
  * seizure-free = not uncontrolled AND (no seizures OR a seizure-free trend).
  * controlled   = seizures present but stable/decreasing (everything else).
+ * ''           = not uncontrolled so far, but an answer is missing.
  */
 export function classifyControl(data: AssessmentData): SeizureControl {
   const s = data.seizures;
@@ -30,7 +48,10 @@ export function classifyControl(data: AssessmentData): SeizureControl {
   const seizureFree =
     !uncontrolled && (s.seizureFrequency === 'none' || s.seizureTrend === 'seizure-free');
 
-  return uncontrolled ? 'uncontrolled' : seizureFree ? 'seizure-free' : 'controlled';
+  if (uncontrolled) return 'uncontrolled';
+  // The other classes need every answer that could show uncontrolled seizures.
+  if (missingControlAnswers(data).length > 0) return '';
+  return seizureFree ? 'seizure-free' : 'controlled';
 }
 
 /**

@@ -315,17 +315,17 @@ components:
           format: uuid
           description: Foreign key to the parent assessment (unique, enforcing 1:1).
         total_fms_score:
-          type: integer
+          type: [integer, 'null']
           format: int32
-          description: Total Functional Movement Screen score (0-21, sum of 7 movement test final scores).
+          description: Total Functional Movement Screen score (0-21, sum of 7 movement test final scores). Null while an answer it needs is missing.
         risk_category:
           type: string
           enum:
-            - increased_injury_risk
-            - moderate_risk
-            - low_risk
+            - low-risk
+            - moderate-risk
+            - at-risk
             - ""
-          description: "Injury risk category: increased_injury_risk (0-14), moderate_risk (15-17), low_risk (18-21)."
+          description: "FMS injury-risk category: low-risk (18-21), moderate-risk (15-17), or at-risk (0-14). Empty while an answer it needs is missing."
         asymmetry_count:
           type: integer
           format: int32
@@ -342,7 +342,6 @@ components:
         - created_at
         - updated_at
         - assessment_id
-        - total_fms_score
         - risk_category
         - asymmetry_count
         - pain_count

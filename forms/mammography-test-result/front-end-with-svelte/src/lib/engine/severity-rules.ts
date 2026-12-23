@@ -5,6 +5,7 @@ import type {
   FiredRule
 } from './types';
 import { hasOnlyIncidentalFinding, biRadsShortLabel } from './utils';
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Axis B — abnormality severity & structured-reporting category.
@@ -61,7 +62,7 @@ export function gradeSeverity(
     return { abnormalitySeverity: 'minor', reportingCategory, firedRules };
   }
 
-  if (cat === '1' || cat === '2') {
+  if ((cat === '1' || cat === '2') && missingForConclusion(r).length === 0) {
     firedRules.push({
       ruleId: 'R-SEV-NONE-01',
       axis: 'severity',
@@ -111,12 +112,17 @@ export function gradeSeverity(
     return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
   }
 
+  // No finding grades the severity, but the report is incomplete: "none" is not yet known.
   firedRules.push({
-    ruleId: 'R-SEV-NONE-02',
+    ruleId: 'R-SEV-INCOMPLETE-01',
     axis: 'severity',
-    category: 'no-abnormal-finding',
+    category: 'incomplete-report',
     description:
-      'No BI-RADS category assigned and no abnormal finding; abnormality severity graded none.'
+      'No finding that grades severity is recorded, but the report is incomplete; severity withheld.'
   });
-  return { abnormalitySeverity: 'none', reportingCategory: 'normal', firedRules };
+  return {
+    abnormalitySeverity: '',
+    reportingCategory: '',
+    firedRules
+  };
 }

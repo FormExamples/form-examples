@@ -3,6 +3,7 @@
   import { calculateGrade } from '#lib/engine/podiatry-grader.js';
   import {
     riskColor,
+    overallRiskText,
     riskLabel,
     referralLabel,
     reviewIntervalLabel,
@@ -31,11 +32,12 @@
           grade.overallRisk
         )}"
       >
-        {riskLabel(grade.overallRisk)}
+        {overallRiskText(grade)}
       </span>
       <span class="text-sm text-base-content/70">
         {reviewPathwayLabel(grade.reviewPathway)} · {referralLabel(grade.referral)} · {reviewIntervalLabel(
-          grade.reviewIntervalMonths
+          grade.reviewIntervalMonths,
+          grade.reviewPathway
         )} · {statusLabel(grade.status)}
       </span>
     </span>

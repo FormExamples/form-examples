@@ -77,7 +77,7 @@ export function completenessColor(level: CompletenessLevel): string {
 /** Lily-token colour triple for a flag priority. */
 export function priorityColor(priority: AdditionalFlag['priority']): string {
   switch (priority) {
-    case 'urgent':
+    case 'critical':
       return 'bg-error text-error-content border-error';
     case 'high':
       return 'bg-error text-error-content border-error';

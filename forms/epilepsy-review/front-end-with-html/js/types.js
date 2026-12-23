@@ -31,7 +31,7 @@
  * @typedef {'eligible' | 'not-eligible' | 'not-applicable' | ''} DvlaEligible
  * @typedef {'in-place' | 'not-in-place' | 'not-applicable' | ''} PppStatus
  * @typedef {'none' | 'low-mood' | 'anxiety' | 'depression' | 'suicidality' | ''} MentalHealthConcern
- * @typedef {'seizure-free' | 'controlled' | 'uncontrolled'} SeizureControl
+ * @typedef {'seizure-free' | 'controlled' | 'uncontrolled' | ''} SeizureControl
  * @typedef {'complete' | 'partial' | 'incomplete'} ReviewStatus
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
@@ -259,7 +259,7 @@ function seizureControlLabel(control) {
     case 'seizure-free': return 'Seizure-free';
     case 'controlled': return 'Controlled';
     case 'uncontrolled': return 'Uncontrolled';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 

@@ -26,6 +26,7 @@
 <diabetes>true</diabetes>
 <taking_anticoagulant>true</taking_anticoagulant>
 <pacemaker_or_icd>true</pacemaker_or_icd>
+<screen_complete>true</screen_complete>
 <urgency>routine</urgency>
 <supervising_consultant></supervising_consultant>
 <requester_contact>07700900001</requester_contact>

@@ -92,9 +92,13 @@ function gradeSafety(data) {
     else bucket.compliant++;
   }
 
-  const outcome = answeredCount === 0 ? 'compliant' : highestOutcome(firedRules);
+  const worst = highestOutcome(firedRules);
+  // An unanswered item could still be a finding, of any grade.
+  const incomplete = answeredCount < safetyRules.length;
+  const outcome = incomplete && worst === 'compliant' ? '' : worst;
+  const provisional = incomplete && (worst === 'minor' || worst === 'major');
 
-  return { outcome, findingsByCategory, firedRules, answeredCount };
+  return { outcome, provisional, findingsByCategory, firedRules, answeredCount };
 }
 
 export { gradeSafety, highestOutcome };

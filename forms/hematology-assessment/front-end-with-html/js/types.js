@@ -144,8 +144,11 @@
 /**
  * @typedef {Object} GradingResult
  * @property {AbnormalityLevel} abnormalityLevel
- * @property {number} abnormalityScore
+ * @property {boolean} provisional - a core result is missing, so the level could be higher
+ * @property {number | null} abnormalityScore - the worst result's deviation, 0 to 100
+ * @property {string} worstResult - '' when none is outside its range
  * @property {number} answeredCount
+ * @property {string[]} missingItems - core results not entered
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp
@@ -243,195 +246,6 @@ function emptyAssessment() {
 }
 
 /**
- * Collect all numeric lab values from the assessment data as (number | null)[].
- * Order mirrors the SvelteKit reference engine.
- * @param {AssessmentData} data
- * @returns {(number | null)[]}
- */
-function collectNumericItems(data) {
-  return [
-    // Blood Count Analysis (8 items)
-    data.bloodCountAnalysis.hemoglobin,
-    data.bloodCountAnalysis.hematocrit,
-    data.bloodCountAnalysis.redBloodCellCount,
-    data.bloodCountAnalysis.whiteBloodCellCount,
-    data.bloodCountAnalysis.plateletCount,
-    data.bloodCountAnalysis.meanCorpuscularVolume,
-    data.bloodCountAnalysis.meanCorpuscularHemoglobin,
-    data.bloodCountAnalysis.redCellDistributionWidth,
-    // Coagulation Studies (6 items)
-    data.coagulationStudies.prothrombinTime,
-    data.coagulationStudies.inr,
-    data.coagulationStudies.activatedPartialThromboplastinTime,
-    data.coagulationStudies.fibrinogen,
-    data.coagulationStudies.dDimer,
-    data.coagulationStudies.bleedingTime,
-    // Iron Studies (5 items)
-    data.ironStudies.serumIron,
-    data.ironStudies.totalIronBindingCapacity,
-    data.ironStudies.transferrinSaturation,
-    data.ironStudies.serumFerritin,
-    data.ironStudies.reticulocyteCount
-  ];
-}
-
-/**
- * Compute the deviation of a value from its reference range, scaled 0..1.
- * Returns null if the value is null.
- * @param {number | null} value
- * @param {number} low
- * @param {number} high
- * @param {number} severeLow
- * @param {number} severeHigh
- * @returns {number | null}
- */
-function deviation(value, low, high, severeLow, severeHigh) {
-  if (value === null || value === undefined) return null;
-  if (value >= low && value <= high) return 0.0;
-  if (value < low) {
-    const dist = (low - value) / Math.max(low - severeLow, 0.01);
-    return Math.min(dist, 1.0);
-  }
-  const dist = (value - high) / Math.max(severeHigh - high, 0.01);
-  return Math.min(dist, 1.0);
-}
-
-/**
- * Calculate a composite abnormality score (0-100) from lab values.
- *
- * The score is based on how far each lab value deviates from its normal range.
- * 0 = all values normal, 100 = maximally abnormal.
- *
- * Returns null if no scored numeric items are answered.
- * @param {AssessmentData} data
- * @returns {number | null}
- */
-function calculateAbnormalityScore(data) {
-  const deviations = [];
-
-  // Hemoglobin: normal 12-17 g/dL, severe <6 or >22
-  let v = deviation(data.bloodCountAnalysis.hemoglobin, 12.0, 17.0, 6.0, 22.0);
-  if (v !== null) deviations.push(v);
-
-  // Hematocrit: normal 36-52%, severe <20 or >65
-  v = deviation(data.bloodCountAnalysis.hematocrit, 36.0, 52.0, 20.0, 65.0);
-  if (v !== null) deviations.push(v);
-
-  // RBC: normal 4.0-6.0, severe <2.0 or >8.0
-  v = deviation(data.bloodCountAnalysis.redBloodCellCount, 4.0, 6.0, 2.0, 8.0);
-  if (v !== null) deviations.push(v);
-
-  // WBC: normal 4.0-11.0, severe <1.0 or >30.0
-  v = deviation(data.bloodCountAnalysis.whiteBloodCellCount, 4.0, 11.0, 1.0, 30.0);
-  if (v !== null) deviations.push(v);
-
-  // Platelets: normal 150-400, severe <20 or >1000
-  v = deviation(data.bloodCountAnalysis.plateletCount, 150.0, 400.0, 20.0, 1000.0);
-  if (v !== null) deviations.push(v);
-
-  // MCV: normal 80-100, severe <50 or >130
-  v = deviation(data.bloodCountAnalysis.meanCorpuscularVolume, 80.0, 100.0, 50.0, 130.0);
-  if (v !== null) deviations.push(v);
-
-  // MCH: normal 27-33, severe <15 or >45
-  v = deviation(data.bloodCountAnalysis.meanCorpuscularHemoglobin, 27.0, 33.0, 15.0, 45.0);
-  if (v !== null) deviations.push(v);
-
-  // RDW: normal 11.5-14.5%, severe <8 or >25
-  v = deviation(data.bloodCountAnalysis.redCellDistributionWidth, 11.5, 14.5, 8.0, 25.0);
-  if (v !== null) deviations.push(v);
-
-  // PT: normal 11-13.5 seconds, severe <8 or >30
-  v = deviation(data.coagulationStudies.prothrombinTime, 11.0, 13.5, 8.0, 30.0);
-  if (v !== null) deviations.push(v);
-
-  // INR: normal 0.8-1.2, severe <0.5 or >5.0
-  v = deviation(data.coagulationStudies.inr, 0.8, 1.2, 0.5, 5.0);
-  if (v !== null) deviations.push(v);
-
-  // aPTT: normal 25-35 seconds, severe <15 or >80
-  v = deviation(data.coagulationStudies.activatedPartialThromboplastinTime, 25.0, 35.0, 15.0, 80.0);
-  if (v !== null) deviations.push(v);
-
-  // Fibrinogen: normal 200-400 mg/dL, severe <50 or >800
-  v = deviation(data.coagulationStudies.fibrinogen, 200.0, 400.0, 50.0, 800.0);
-  if (v !== null) deviations.push(v);
-
-  // D-dimer: normal 0-0.5 mg/L, severe >5.0
-  v = deviation(data.coagulationStudies.dDimer, 0.0, 0.5, 0.0, 5.0);
-  if (v !== null) deviations.push(v);
-
-  // Serum iron: normal 60-170 mcg/dL, severe <10 or >300
-  v = deviation(data.ironStudies.serumIron, 60.0, 170.0, 10.0, 300.0);
-  if (v !== null) deviations.push(v);
-
-  // TIBC: normal 250-370 mcg/dL, severe <100 or >600
-  v = deviation(data.ironStudies.totalIronBindingCapacity, 250.0, 370.0, 100.0, 600.0);
-  if (v !== null) deviations.push(v);
-
-  // Transferrin saturation: normal 20-50%, severe <5 or >90
-  v = deviation(data.ironStudies.transferrinSaturation, 20.0, 50.0, 5.0, 90.0);
-  if (v !== null) deviations.push(v);
-
-  // Ferritin: normal 20-250 ng/mL, severe <5 or >1000
-  v = deviation(data.ironStudies.serumFerritin, 20.0, 250.0, 5.0, 1000.0);
-  if (v !== null) deviations.push(v);
-
-  // Reticulocyte count: normal 0.5-2.5%, severe <0.1 or >10
-  v = deviation(data.ironStudies.reticulocyteCount, 0.5, 2.5, 0.1, 10.0);
-  if (v !== null) deviations.push(v);
-
-  if (deviations.length === 0) return null;
-
-  const sum = deviations.reduce((a, b) => a + b, 0);
-  const avg = sum / deviations.length;
-  const score = Math.round(avg * 100);
-  return Math.min(score, 100);
-}
-
-/**
- * Calculate the blood count dimension score (0-100).
- * @param {AssessmentData} data
- * @returns {number | null}
- */
-function bloodCountScore(data) {
-  const items = collectNumericItems(data);
-  const answered = items.slice(0, 8).filter((x) => x !== null);
-  if (answered.length === 0) return null;
-  const empty = emptyAssessment();
-  empty.bloodCountAnalysis = Object.assign({}, data.bloodCountAnalysis);
-  return calculateAbnormalityScore(empty);
-}
-
-/**
- * Calculate the coagulation dimension score (0-100).
- * @param {AssessmentData} data
- * @returns {number | null}
- */
-function coagulationScore(data) {
-  const items = collectNumericItems(data);
-  const answered = items.slice(8, 14).filter((x) => x !== null);
-  if (answered.length === 0) return null;
-  const empty = emptyAssessment();
-  empty.coagulationStudies = Object.assign({}, data.coagulationStudies);
-  return calculateAbnormalityScore(empty);
-}
-
-/**
- * Calculate the iron-studies dimension score (0-100).
- * @param {AssessmentData} data
- * @returns {number | null}
- */
-function ironStudiesScore(data) {
-  const items = collectNumericItems(data);
-  const answered = items.slice(14, 19).filter((x) => x !== null);
-  if (answered.length === 0) return null;
-  const empty = emptyAssessment();
-  empty.ironStudies = Object.assign({}, data.ironStudies);
-  return calculateAbnormalityScore(empty);
-}
-
-/**
  * Friendly label for an abnormality level.
  * @param {AbnormalityLevel} level
  */
@@ -442,7 +256,7 @@ function abnormalityLevelLabel(level) {
     case 'moderateAbnormality': return 'Moderate Abnormality';
     case 'mildAbnormality': return 'Mild Abnormality';
     case 'normal': return 'Normal';
-    case 'draft': return 'Draft';
+    case 'draft': return 'Incomplete';
     default: return 'Unknown';
   }
 }
@@ -463,4 +277,10 @@ function abnormalityLevelClass(level) {
   }
 }
 
-export { emptyAssessment, collectNumericItems, calculateAbnormalityScore, bloodCountScore, coagulationScore, ironStudiesScore, abnormalityLevelLabel, abnormalityLevelClass };
+/** The level to show, with "At least" while a core result is missing. */
+function abnormalityResultLabel(level, provisional) {
+  const label = abnormalityLevelLabel(level);
+  return provisional ? `At least ${label}` : label;
+}
+
+export { emptyAssessment, abnormalityLevelLabel, abnormalityResultLabel, abnormalityLevelClass };

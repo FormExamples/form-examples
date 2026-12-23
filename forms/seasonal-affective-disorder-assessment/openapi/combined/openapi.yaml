@@ -1716,9 +1716,11 @@ components:
           format: uuid
           description: Foreign key to the parent assessment (unique, enforcing 1:1).
         gssTotal:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: SPAQ Global Seasonality Score total (0-24).
+          description: SPAQ Global Seasonality Score total (0-24). Null while an answer it needs is missing.
         gssCategory:
           type: string
           enum:
@@ -1728,9 +1730,11 @@ components:
           - ''
           description: 'GSS category: no-sad (0-7), subsyndromal (8-10), sad-likely (11-24), or empty.'
         phq9Total:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: PHQ-9 total score (0-27).
+          description: PHQ-9 total score (0-27). Null while an answer it needs is missing.
         phq9Severity:
           type: string
           enum:
@@ -1761,9 +1765,7 @@ components:
       - createdAt
       - updatedAt
       - assessmentId
-      - gssTotal
       - gssCategory
-      - phq9Total
       - phq9Severity
       - combinedSeverity
       - gradedAt

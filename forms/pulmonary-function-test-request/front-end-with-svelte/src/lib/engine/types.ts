@@ -107,6 +107,8 @@ export interface SafetySection {
   recentMiOrEyeAbdominalSurgery: boolean;
   suspectedActiveTuberculosis: boolean;
   haemoptysis: boolean;
+  /** Every question behind the contraindication band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
 }
 
 /** Triage section. */
@@ -169,10 +171,12 @@ export interface Flag {
 /** The computed four-axis vetting grade. */
 export interface GradingResult {
   // Axis A
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   // Axis B
   contraindicationBand: ContraindicationBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   // Axis C
   completenessPercent: number;
   // Axis D
@@ -201,7 +205,7 @@ export interface DashboardRow {
   patientName: string;
   testType: TestType;
   primaryIndication: Indication;
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   contraindicationBand: ContraindicationBand;
   completenessPercent: number;

@@ -1,4 +1,5 @@
 import type {
+  GradingResult,
   CareSetting,
   ClinicianRole,
   Priority,
@@ -15,7 +16,7 @@ export function riskBandLabel(band: RiskBand): string {
     case 'high':
       return 'High risk (Padua >= 4)';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
@@ -79,8 +80,28 @@ export function prophylaxisLabel(recommendation: ProphylaxisRecommendation): str
     case 'none':
       return 'Routine pharmacological prophylaxis not indicated';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** The total as shown: final, a lower limit, or not yet available. */
+export function scoreText(
+  grade: Pick<GradingResult, 'complete' | 'provisional' | 'paduaScore' | 'minimumScore'>
+): string {
+  if (grade.complete) return `${grade.paduaScore} of 20`;
+  return grade.provisional ? `At least ${grade.minimumScore} of 20` : 'No total yet';
+}
+
+/** The recommendation as shown, or what is still needed before there is one. */
+export function prophylaxisText(
+  grade: Pick<GradingResult, 'riskBand' | 'prophylaxisRecommendation'>
+): string {
+  if (grade.riskBand === '')
+    return 'Recommendation not available until every risk factor is answered';
+  if (grade.prophylaxisRecommendation === '') {
+    return 'Answer the bleeding-risk questions before choosing prophylaxis';
+  }
+  return prophylaxisLabel(grade.prophylaxisRecommendation);
 }
 
 /** Assessing-clinician role label. */

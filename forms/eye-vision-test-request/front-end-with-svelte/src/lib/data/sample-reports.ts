@@ -36,6 +36,7 @@ function routineGlaucomaRequest(): EyeVisionRequest {
   r.riskFactors.knownGlaucoma = false;
   r.triage.urgency = 'routine';
   r.triage.setting = 'community-optometry';
+  r.riskFactors.screenComplete = true;
   return r;
 }
 
@@ -66,6 +67,7 @@ function urgentReducedVisionRequest(): EyeVisionRequest {
   r.riskFactors.diabetes = true;
   r.triage.urgency = 'urgent';
   r.triage.setting = 'gp-surgery';
+  r.riskFactors.screenComplete = true;
   return r;
 }
 
@@ -97,6 +99,7 @@ function emergencySuddenLossRequest(): EyeVisionRequest {
   r.symptoms.reducedVision = true;
   r.triage.urgency = 'emergency';
   r.triage.setting = 'emergency-eye-clinic';
+  r.riskFactors.screenComplete = true;
   return r;
 }
 
@@ -122,6 +125,7 @@ function queryReferrerRequest(): EyeVisionRequest {
   r.symptoms.redEye = true;
   r.triage.urgency = 'routine';
   r.triage.setting = 'community-optometry';
+  r.riskFactors.screenComplete = true;
   return r;
 }
 

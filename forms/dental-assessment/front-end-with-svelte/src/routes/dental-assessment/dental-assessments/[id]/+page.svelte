@@ -57,13 +57,9 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    const { dmftScore, dmftCategory, firedRules } = calculateDMFT(assessment.data);
-    const additionalFlags = detectAdditionalFlags(assessment.data);
     assessment.result = {
-      dmftScore,
-      dmftCategory,
-      firedRules,
-      additionalFlags,
+      ...calculateDMFT(assessment.data),
+      additionalFlags: detectAdditionalFlags(assessment.data),
       timestamp: new Date().toISOString()
     };
     goto(`/dental-assessment/dental-assessments/${id}/report`);
@@ -82,7 +78,7 @@
     {isNew ? 'New dental assessment' : `Dental assessment ${id}`}
   </h1>
   <p class="mt-1 text-sm text-base-content/70">
-    Complete the nine sections; the DMFT score and caries-risk category are computed on submit.
+    Complete the nine sections; the DMFT score and caries-experience group are computed on submit.
   </p>
   <Progress label="Assessment sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
   <StepList label="Assessment sections" current={TOTAL_STEPS}>

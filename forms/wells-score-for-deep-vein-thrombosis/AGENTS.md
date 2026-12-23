@@ -36,11 +36,12 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
 - **Output shape:**
   ```ts
   gradeWellsDvt(data: WellsDvtAssessment): {
-    criterionPoints: Record<string, 0 | 1 | -2>;
-    wellsScore: number;                       // -2..9
-    twoLevelBand: 'likely' | 'unlikely';
-    threeLevelBand: 'low' | 'moderate' | 'high';
-    recommendedInvestigation: 'proximal-leg-vein-ultrasound' | 'd-dimer';
+    criterionPoints: Record<string, 0 | 1 | -2 | null>;
+    wellsScore: number | null;                // -2..9; null while withheld
+    twoLevelBand: 'likely' | 'unlikely' | '';
+    threeLevelBand: 'low' | 'moderate' | 'high' | '';
+    recommendedInvestigation: 'proximal-leg-vein-ultrasound' | 'd-dimer' | '';
+    complete: boolean;
     firedCriteria: FiredCriterion[];
     flaggedIssues: FlaggedIssue[];
   }
@@ -51,7 +52,8 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
   - `twoLevelBand = wellsScore >= 2 ? 'likely' : 'unlikely'`
   - `threeLevelBand = wellsScore >= 3 ? 'high' : wellsScore >= 1 ? 'moderate' : 'low'`
   - `recommendedInvestigation = twoLevelBand == 'likely' ? 'proximal-leg-vein-ultrasound' : 'd-dimer'`
-  - A blank criterion contributes 0 points and raises a data-completeness flag.
+  - While a criterion is blank, `unlikely` is withheld, a `likely` that no missing
+    answer can change is provisional, and a data-completeness flag names the gaps.
 - **Engine files:** `types.ts`, `utils.ts`, `wells-dvt-rules.ts`,
   `wells-dvt-grader.ts`, `flagged-issues.ts`.
 - **Tests:** `wells-dvt-grader.test.ts`, `wells-dvt-rules.test.ts` — cover the

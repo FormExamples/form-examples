@@ -1,4 +1,4 @@
-import { devScreenRules } from './dev-rules.js';
+import { devScreenRules, unansweredScreenItems } from './dev-rules.js';
 
 // Developmental screen grader. Pure functions: take an `AssessmentData`
 // object, evaluate every rule from `dev-rules.js`, and return:
@@ -46,14 +46,14 @@ function calculateDevelopmentalScreen(data) {
   }
 
   // Build domain results from the five core developmental domains.
-  // Default any unanswered domain to 'pass' (matches the SvelteKit engine).
+  // A domain that was not assessed stays '', never 'pass'.
   /** @type {Record<string, DomainResult>} */
   const coreDomainsMap = {
-    'Gross Motor': data.developmentalMilestones.grossMotor || 'pass',
-    'Fine Motor': data.developmentalMilestones.fineMotor || 'pass',
-    'Language': data.developmentalMilestones.language || 'pass',
-    'Social-Emotional': data.developmentalMilestones.socialEmotional || 'pass',
-    'Cognitive': data.developmentalMilestones.cognitive || 'pass'
+    'Gross Motor': data.developmentalMilestones.grossMotor,
+    'Fine Motor': data.developmentalMilestones.fineMotor,
+    'Language': data.developmentalMilestones.language,
+    'Social-Emotional': data.developmentalMilestones.socialEmotional,
+    'Cognitive': data.developmentalMilestones.cognitive
   };
 
   // Determine overall result based on worst outcome
@@ -70,7 +70,11 @@ function calculateDevelopmentalScreen(data) {
     overallResult = 'normal';
   }
 
-  return { overallResult, domainResults: coreDomainsMap, firedRules };
+  const incomplete = unansweredScreenItems(data).length > 0;
+  if (incomplete && overallResult === 'normal') overallResult = '';
+  const provisional = incomplete && overallResult === 'developmental-concern';
+
+  return { overallResult, provisional, domainResults: coreDomainsMap, firedRules };
 }
 
 export { calculateDevelopmentalScreen };

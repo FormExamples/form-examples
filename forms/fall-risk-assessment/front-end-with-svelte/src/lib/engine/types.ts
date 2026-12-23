@@ -153,7 +153,8 @@ export interface AssessmentData {
 // ──────────────────────────────────────────────
 
 /** Morse Fall Scale severity bands, with a Critical override. */
-export type Severity = 'low' | 'moderate' | 'high' | 'critical';
+/** `''` when withheld because answers are missing. */
+export type Severity = 'low' | 'moderate' | 'high' | 'critical' | '';
 
 /** A single Morse Fall Scale item plus its selectable scored options. */
 export interface MfsOption {
@@ -185,8 +186,12 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  mfsScore: number;
+  /** `null` until all six items are answered. */
+  mfsScore: number | null;
+  partialScore: number;
   severity: Severity;
+  /** The severity is a minimum, because answers are missing. */
+  provisional: boolean;
   criticalOverride: boolean;
   criticalReasons: string[];
   answeredCount: number;

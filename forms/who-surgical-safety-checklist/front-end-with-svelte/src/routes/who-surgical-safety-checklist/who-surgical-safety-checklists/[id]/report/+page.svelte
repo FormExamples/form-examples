@@ -77,7 +77,7 @@
       <div class="mb-6 rounded-xl border border-error/40 bg-base-100 p-6">
         <h2 class="mb-4 text-lg font-bold text-error">Safety flags</h2>
         <div class="space-y-2">
-          {#each result.flags as flag (flag.flag)}
+          {#each result.flags as flag (flag.id)}
             <div
               class="flex items-start gap-3 rounded-lg border p-3 {priorityColor(flag.priority)}"
             >

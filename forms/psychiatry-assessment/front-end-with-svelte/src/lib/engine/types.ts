@@ -151,6 +151,12 @@ export interface CapacityAndConsent {
   treatmentPreferences: string;
 }
 
+/** The clinician's own GAF rating. It is entered, never computed. */
+export interface GlobalFunctioning {
+  gafScore: number | null;
+  gafRationale: string;
+}
+
 // ──────────────────────────────────────────────
 // Full assessment data model
 // ──────────────────────────────────────────────
@@ -167,19 +173,19 @@ export interface AssessmentData {
   medicalHistory: MedicalHistory;
   socialHistory: SocialHistory;
   capacityAndConsent: CapacityAndConsent;
+  globalFunctioning: GlobalFunctioning;
 }
 
 // ──────────────────────────────────────────────
 // GAF grading types
 // ──────────────────────────────────────────────
 
-export type GAFScore = number; // 1-100
+export type GAFScore = number | null; // 1-100 as rated by the clinician; null when not rated
 
 export interface GAFRule {
   id: string;
   domain: string;
   description: string;
-  scoreImpact: number;
   evaluate: (data: AssessmentData) => boolean;
 }
 
@@ -187,7 +193,6 @@ export interface FiredRule {
   id: string;
   domain: string;
   description: string;
-  scoreImpact: number;
 }
 
 export interface AdditionalFlag {
@@ -199,6 +204,8 @@ export interface AdditionalFlag {
 
 export interface GradingResult {
   gafScore: GAFScore;
+  /** '91-100' down to '1-10', or '' when the GAF is not rated. */
+  gafBand: string;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

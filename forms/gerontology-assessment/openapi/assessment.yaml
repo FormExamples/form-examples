@@ -322,9 +322,24 @@ components:
             - reviewed
             - urgent
           description: "Lifecycle status: draft, submitted, reviewed, or urgent."
+        clinical_frailty_scale:
+          type: string
+          enum:
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - "6"
+            - "7"
+            - "8"
+            - "9"
+            - ""
+          description: Clinical Frailty Scale score, 1 to 9, as judged by the clinician. Empty when not recorded.
       required:
         - created_at
         - updated_at
         - patient_id
         - status
+        - clinical_frailty_scale
       description: Gerontology assessment using the Clinical Frailty Scale. Parent entity for all assessment sections.

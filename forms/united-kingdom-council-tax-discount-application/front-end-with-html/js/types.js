@@ -24,7 +24,7 @@
  * @typedef {'owner-occupier' | 'tenant' | 'landlord' | 'other' | ''} LiableRole
  * @typedef {'extra-bathroom' | 'extra-kitchen' | 'extra-room' | 'wheelchair-space' | 'none' | ''} Adaptation
  * @typedef {'likely-eligible' | 'incomplete' | 'likely-ineligible'} EligibilityClass
- * @typedef {'25-percent-discount' | '50-percent-discount' | 'full-exemption' | 'smi-disregard' | 'band-reduction' | 'care-leaver-relief' | 'means-tested-reduction' | 'none'} IndicativeOutcome
+ * @typedef {'25-percent-discount' | '50-percent-discount' | 'full-exemption' | 'smi-disregard' | 'band-reduction' | 'care-leaver-relief' | 'means-tested-reduction' | 'none' | ''} IndicativeOutcome
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -157,7 +157,7 @@ function indicativeOutcomeLabel(value) {
     case 'care-leaver-relief': return 'Care leaver relief';
     case 'means-tested-reduction': return 'Means-tested reduction (decided by the authority)';
     case 'none': return 'No discount indicated';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 

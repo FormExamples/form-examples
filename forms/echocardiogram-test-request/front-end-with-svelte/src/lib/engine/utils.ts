@@ -58,7 +58,7 @@ export function appropriatenessLabel(value: string): string {
     case 'rarely-appropriate':
       return 'Rarely appropriate';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 
@@ -86,7 +86,7 @@ export function priorityLabel(value: string): string {
     case 'high':
       return 'High';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 
@@ -196,4 +196,9 @@ export function flagPriorityColor(value: string): string {
     default:
       return 'bg-base-300 text-base-content border-base-300';
   }
+}
+
+/** A band reached before every question is answered is the least it can be. */
+export function atLeast(label: string, provisional: boolean): string {
+  return provisional ? `At least: ${label}` : label;
 }

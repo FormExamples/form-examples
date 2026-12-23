@@ -26,7 +26,7 @@ const sampleAssessments = [
     careSetting: 'theatre',
     oneMinuteScore: 6,
     fiveMinuteScore: 8,
-    band: 'reassuring',
+    band: 'moderately-low',
     resuscitationFlag: false,
     assessedAt: '2026-06-25'
   },
@@ -37,7 +37,7 @@ const sampleAssessments = [
     careSetting: 'delivery-room',
     oneMinuteScore: 3,
     fiveMinuteScore: 6,
-    band: 'moderately-low',
+    band: 'low',
     resuscitationFlag: true,
     assessedAt: '2026-06-26'
   },
@@ -59,7 +59,7 @@ const sampleAssessments = [
     careSetting: 'neonatal-unit',
     oneMinuteScore: 2,
     fiveMinuteScore: 4,
-    band: 'moderately-low',
+    band: 'low',
     resuscitationFlag: true,
     assessedAt: '2026-06-27'
   },

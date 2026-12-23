@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Soap Note grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Status: complete; Completeness Percent: 1; Subjective Present: yes; Objective Present: yes; Assessment Present: yes; Plan Present: yes"
+  "summary": "Status: complete; Completeness Percent: 1; Subjective Present: yes; Objective Present: yes; Assessment Present: yes; Plan Present: yes"
 }

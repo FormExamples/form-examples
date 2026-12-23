@@ -1,22 +1,30 @@
 import type { CareSetting, ClinicianRole, InjuredSide, Priority, Sex, YesNo } from './types';
 
-/** Imaging-decision label for display. */
-export function decisionLabel(indicated: boolean): string {
-  return indicated ? 'X-ray indicated' : 'X-ray not indicated';
-}
+export {
+  decisionLabel,
+  decisionSummaryLabel,
+  painGateLabel,
+  pathwayText,
+  weightBearingLabel,
+  weightBearingNote
+} from './result-text';
+
+const NEUTRAL = 'bg-base-300 text-base-content border-base-300';
 
 /**
  * Lily-token colour utility classes for an imaging-decision badge/banner.
- * Indicated → error; not indicated → success.
+ * Indicated → error; not indicated → success; withheld → neutral.
  */
-export function decisionColor(indicated: boolean): string {
+export function decisionColor(indicated: boolean | null): string {
+  if (indicated === null) return NEUTRAL;
   return indicated
     ? 'bg-error text-error-content border-error'
     : 'bg-success text-success-content border-success';
 }
 
 /** Lily-token colour utility classes for the derived unable-to-bear-weight state. */
-export function weightBearingColor(unable: boolean): string {
+export function weightBearingColor(unable: boolean | null): string {
+  if (unable === null) return NEUTRAL;
   return unable
     ? 'bg-warning text-warning-content border-warning'
     : 'bg-success text-success-content border-success';
@@ -122,12 +130,4 @@ export function yesNoLabel(v: YesNo): string {
     default:
       return 'Not recorded';
   }
-}
-
-/** A short summary label for the combined imaging decision. */
-export function decisionSummaryLabel(ankle: boolean, foot: boolean): string {
-  if (ankle && foot) return 'Ankle + foot X-ray';
-  if (ankle) return 'Ankle X-ray only';
-  if (foot) return 'Foot X-ray only';
-  return 'No X-ray indicated';
 }

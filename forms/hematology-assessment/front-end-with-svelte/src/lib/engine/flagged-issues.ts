@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { missingCoreResults } from './lab-ranges';
 
 /**
  * Detects additional flags that should be highlighted for the clinician,
@@ -167,6 +168,61 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Clinical',
       message: 'High urgency level indicated - expedited specialist review required',
       priority: 'high'
+    });
+  }
+
+  // ─── Critical results ────────────────────────────────────
+  const { hemoglobin, plateletCount, whiteBloodCellCount } = data.bloodCountAnalysis;
+  const { inr, fibrinogen } = data.coagulationStudies;
+  if (hemoglobin !== null && hemoglobin < 7.0) {
+    flags.push({
+      id: 'FLAG-CBC-004',
+      category: 'Blood Count',
+      message: `Hemoglobin ${hemoglobin} g/dL (<7) - severe anemia, urgent review`,
+      priority: 'high'
+    });
+  }
+  if (plateletCount !== null && plateletCount < 20.0) {
+    flags.push({
+      id: 'FLAG-CBC-005',
+      category: 'Blood Count',
+      message: `Platelets ${plateletCount} x10^9/L (<20) - bleeding risk, urgent review`,
+      priority: 'high'
+    });
+  }
+  if (whiteBloodCellCount !== null && whiteBloodCellCount > 30.0) {
+    flags.push({
+      id: 'FLAG-CBC-006',
+      category: 'Blood Count',
+      message: `WBC ${whiteBloodCellCount} x10^9/L (>30) - urgent blood film review`,
+      priority: 'high'
+    });
+  }
+  if (inr !== null && inr > 4.0) {
+    flags.push({
+      id: 'FLAG-COAG-004',
+      category: 'Coagulation',
+      message: `INR ${inr} (>4.0) - bleeding risk, urgent review`,
+      priority: 'high'
+    });
+  }
+  if (fibrinogen !== null && fibrinogen < 100.0) {
+    flags.push({
+      id: 'FLAG-COAG-005',
+      category: 'Coagulation',
+      message: `Fibrinogen ${fibrinogen} mg/dL (<100) - bleeding risk, urgent review`,
+      priority: 'high'
+    });
+  }
+
+  // ─── Incomplete assessment ───────────────────────────────
+  const missing = missingCoreResults(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete assessment',
+      message: `Normal level withheld. Not entered: ${missing.join(', ')}`,
+      priority: 'medium'
     });
   }
 

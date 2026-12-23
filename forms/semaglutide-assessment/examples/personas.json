@@ -103,6 +103,7 @@
       },
       "expected": {
         "eligibilityStatus": "Eligible",
+        "provisional": false,
         "bmi": 32.9,
         "bmiCategoryLabel": "Obesity class I",
         "absoluteContraindications": [],
@@ -206,6 +207,7 @@
       },
       "expected": {
         "eligibilityStatus": "Conditional",
+        "provisional": false,
         "bmi": 34.7,
         "bmiCategoryLabel": "Obesity class I",
         "absoluteContraindications": [],
@@ -323,6 +325,7 @@
       },
       "expected": {
         "eligibilityStatus": "Ineligible",
+        "provisional": false,
         "bmi": 34,
         "bmiCategoryLabel": "Obesity class I",
         "absoluteContraindications": [
@@ -335,6 +338,124 @@
         ],
         "relativeContraindications": [],
         "additionalFlags": []
+      }
+    },
+    {
+      "name": "thyroid-history-unanswered",
+      "description": "Weight management with BMI 28.4 and no comorbidity recorded, and the medullary thyroid carcinoma and MEN2 questions left blank — expect at best conditional, not eligible.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dob": "",
+          "sex": "female"
+        },
+        "indicationGoals": {
+          "primaryIndication": "weight-management",
+          "weightLossGoalPercent": null,
+          "previousWeightLossAttempts": "",
+          "motivationLevel": ""
+        },
+        "bodyComposition": {
+          "heightCm": 170,
+          "weightKg": 82,
+          "bmi": null,
+          "waistCircumference": null,
+          "bodyFatPercent": null,
+          "previousMaxWeight": null
+        },
+        "metabolicProfile": {
+          "hba1c": null,
+          "fastingGlucose": null,
+          "insulinLevel": null,
+          "totalCholesterol": null,
+          "ldl": null,
+          "hdl": null,
+          "triglycerides": null,
+          "thyroidFunction": ""
+        },
+        "cardiovascularRisk": {
+          "bloodPressureSystolic": null,
+          "bloodPressureDiastolic": null,
+          "heartRate": null,
+          "previousMI": "",
+          "heartFailure": "",
+          "peripheralVascularDisease": "",
+          "cerebrovascularDisease": "",
+          "qriskScore": null
+        },
+        "contraindicationsScreening": {
+          "personalHistoryMTC": "",
+          "familyHistoryMTC": "no",
+          "men2Syndrome": "",
+          "pancreatitisHistory": "no",
+          "severeGIDisease": "no",
+          "pregnancyPlanned": "no",
+          "breastfeeding": "no",
+          "type1Diabetes": "no",
+          "diabeticRetinopathySevere": "no",
+          "allergySemaglutide": "no"
+        },
+        "gastrointestinalHistory": {
+          "nauseaHistory": "",
+          "vomitingHistory": "",
+          "gastroparesis": "no",
+          "gallstoneHistory": "no",
+          "ibd": "",
+          "gerdHistory": "",
+          "previousBariatricSurgery": "",
+          "currentGISymptoms": ""
+        },
+        "currentMedications": {
+          "insulinTherapy": "",
+          "insulinType": "",
+          "sulfonylureas": "",
+          "otherDiabetesMedications": [],
+          "antihypertensives": [],
+          "lipidLowering": [],
+          "otherMedications": []
+        },
+        "mentalHealthScreening": {
+          "eatingDisorderHistory": "no",
+          "eatingDisorderDetails": "",
+          "depressionHistory": "",
+          "suicidalIdeation": "no",
+          "bodyDysmorphia": "",
+          "bingeDrinkingHistory": "",
+          "currentMentalHealthTreatment": ""
+        },
+        "treatmentPlan": {
+          "selectedFormulation": "",
+          "startingDose": "",
+          "titrationSchedule": "",
+          "monitoringFrequency": "",
+          "dietaryGuidance": "",
+          "exercisePlan": "",
+          "followUpWeeks": null
+        }
+      },
+      "expected": {
+        "eligibilityStatus": "Conditional",
+        "provisional": true,
+        "bmi": 28.4,
+        "bmiCategoryLabel": "Overweight",
+        "absoluteContraindications": [],
+        "relativeContraindications": [
+          {
+            "id": "BMI-LOW-002",
+            "category": "Body Composition",
+            "description": "BMI 28.4 is under 30, so weight management needs a weight-related comorbidity, and none is recorded",
+            "type": "relative"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Not yet answered: personal history of medullary thyroid carcinoma, MEN2 syndrome. \"Eligible\" is not given until these are answered.",
+            "priority": "medium"
+          }
+        ]
       }
     }
   ]

@@ -91,7 +91,7 @@ function classificationLabel(classification) {
     case 'present': return 'Present';
     case 'absent': return 'Absent';
     case 'unable-to-assess': return 'Unable to assess';
-    default: return 'N/A';
+    default: return 'Incomplete';
   }
 }
 
@@ -240,7 +240,7 @@ function renderTableBody() {
       <td>${esc(subtypeLabel(row.motoricSubtype))}</td>
       <td>
         <span class="flag-badge ${row.deliriumFlag ? 'flag-yes' : 'flag-no'}">
-          ${row.deliriumFlag ? 'Yes' : 'No'}
+          ${row.deliriumFlag === null ? 'Not known' : row.deliriumFlag ? 'Yes' : 'No'}
         </span>
       </td>
     `;

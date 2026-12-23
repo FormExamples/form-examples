@@ -28,14 +28,27 @@ const CRITERION_INPUTS = [
 
 /**
  * @param {AssessmentData} data
- * @param {number} wellsScore  - total 0..12.5 from the grader
+ * @param {number | null} wellsScore  - total 0..12.5 from the grader
  * @returns {FlaggedIssue[]}
  */
 function detectFlaggedIssues(data, wellsScore) {
   /** @type {FlaggedIssue[]} */
   const flags = [];
 
-  const twoLevelBand = wellsScore > 4 ? 'likely' : 'unlikely';
+  // A null score is withheld: neither band can be claimed yet.
+  const twoLevelBand = wellsScore === null ? '' : wellsScore > 4 ? 'likely' : 'unlikely';
+
+  const missing = [];
+  for (const [section, field, label] of CRITERION_INPUTS) {
+    if (data[section][field] === '') missing.push(label);
+  }
+  if (
+    data.observations.heartRate === null ||
+    data.observations.heartRate === undefined
+  ) {
+    missing.push('measured heart rate');
+  }
+  const basis = missing.length > 0 ? `Wells score at least ${wellsScore}` : `Wells score ${wellsScore}`;
 
   // ─── Haemodynamic instability (HIGH) ────────────────────────
   if (data.haemodynamic.haemodynamicStatus === 'unstable') {
@@ -56,35 +69,26 @@ function detectFlaggedIssues(data, wellsScore) {
       id: 'F-PE-LIKELY-CTPA-001',
       category: 'pe-likely-ctpa',
       priority: 'high',
-      description: `PE likely (Wells score ${wellsScore}) — arrange an immediate CT pulmonary angiogram`,
+      description: `PE likely (${basis}) — arrange an immediate CT pulmonary angiogram`,
       suggestedAction:
         'Arrange an immediate CTPA. Give interim anticoagulation if imaging is delayed. If CTPA is negative, consider proximal-leg vein ultrasound.'
     });
   }
 
   // ─── PE unlikely — arrange D-dimer (MEDIUM) ─────────────────
-  if (twoLevelBand === 'unlikely') {
+  // Not for an unstable patient, who needs imaging whatever the score.
+  if (twoLevelBand === 'unlikely' && data.haemodynamic.haemodynamicStatus !== 'unstable') {
     flags.push({
       id: 'F-PE-UNLIKELY-D-DIMER-001',
       category: 'pe-unlikely-d-dimer',
       priority: 'medium',
-      description: `PE unlikely (Wells score ${wellsScore}) — arrange a D-dimer test`,
+      description: `PE unlikely (${basis}) — arrange a D-dimer test`,
       suggestedAction:
         'Arrange a D-dimer test. If positive, arrange CTPA; if negative, consider an alternative diagnosis and, where gestalt probability is low, apply the PERC rule to support ruling PE out without D-dimer.'
     });
   }
 
   // ─── Incomplete assessment (LOW) ────────────────────────────
-  const missing = [];
-  for (const [section, field, label] of CRITERION_INPUTS) {
-    if (data[section][field] === '') missing.push(label);
-  }
-  if (
-    data.observations.heartRate === null ||
-    data.observations.heartRate === undefined
-  ) {
-    missing.push('measured heart rate');
-  }
   if (missing.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-ASSESSMENT-001',

@@ -5,12 +5,6 @@
     type DataGridRow
   } from '@lilydesignsystem/svelte-data-grid';
 
-  // A column's template, typed as it was written, as a DataGrid format. A missing
-  // value (null, undefined or '') is left to the grid's emptyValue.
-  const fmt =
-    <T,>(template: (value: T, row: DataGridRow) => string) =>
-    (value: unknown, row: DataGridRow): string =>
-      value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
   import { vaGradeShortLabel } from '#lib/engine/utils.js';
 
@@ -46,7 +40,7 @@
       id: 'vaGrade',
       header: 'VA grade',
       sortable: true,
-      format: fmt((v: string) => vaGradeShortLabel(v as never))
+      format: (v) => vaGradeShortLabel(v as never)
     },
     { id: 'affectedEye', header: 'Eye', sortable: true },
     { id: 'primaryCondition', header: 'Primary concern' },

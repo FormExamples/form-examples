@@ -5,7 +5,8 @@ import { classifyDbHL, worseGrade } from './utils';
 /**
  * Pure function: evaluates all hearing rules against patient data.
  * Returns the maximum grade among all fired rules (worst finding),
- * defaulting to 'normal' for patients with no fired rules.
+ * or 'normal' when both ears are measured and no rule fired. While an ear is
+ * unmeasured the grade is withheld ('') or provisional.
  *
  * The primary grading is based on the WHO Classification using
  * pure tone average (PTA) values, with additional rules for
@@ -13,7 +14,11 @@ import { classifyDbHL, worseGrade } from './utils';
  */
 export function calculateHearingGrade(data: AssessmentData): {
   hearingGrade: HearingGrade;
+  provisional: boolean;
   firedRules: FiredRule[];
+  ptaGrade: HearingGrade;
+  rightGrade: HearingGrade;
+  leftGrade: HearingGrade;
 } {
   const firedRules: FiredRule[] = [];
 
@@ -38,22 +43,16 @@ export function calculateHearingGrade(data: AssessmentData): {
   const leftGrade = classifyDbHL(data.audiometricResults.pureToneAverageLeft);
   const ptaGrade = worseGrade(rightGrade, leftGrade);
 
-  // Also consider fired rules that may elevate the grade
-  const gradeOrder: Record<HearingGrade, number> = {
-    normal: 0,
-    mild: 1,
-    moderate: 2,
-    severe: 3,
-    profound: 4
-  };
+  // Then consider fired rules that may elevate the grade.
+  const hearingGrade = firedRules.reduce<HearingGrade>(
+    (worst, r) => worseGrade(worst, r.grade),
+    ptaGrade
+  );
 
-  let hearingGrade: HearingGrade = ptaGrade;
-  if (firedRules.length > 0) {
-    const maxRuleGrade = firedRules.reduce<HearingGrade>((max, r) => {
-      return gradeOrder[r.grade] > gradeOrder[max] ? r.grade : max;
-    }, 'normal');
-    hearingGrade = worseGrade(ptaGrade, maxRuleGrade);
-  }
+  // While an ear is unmeasured, 'normal' is withheld ('' outranks it) and a loss
+  // already found is the least it can be.
+  const provisional =
+    (rightGrade === '' || leftGrade === '') && hearingGrade !== '' && hearingGrade !== 'profound';
 
-  return { hearingGrade, firedRules };
+  return { hearingGrade, provisional, firedRules, ptaGrade, rightGrade, leftGrade };
 }

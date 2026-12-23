@@ -16,7 +16,7 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  asaGrade: ASAGrade;
+  asaGrade: ASAGrade | null;
   procedureUrgency: string;
   airwayFlag: boolean;
   allergyFlag: boolean;
@@ -39,6 +39,40 @@ function healthy(): AssessmentData {
     plannedProcedure: 'Inguinal hernia repair',
     procedureUrgency: 'elective'
   };
+  d.cardiovascular = {
+    ...d.cardiovascular,
+    hypertension: 'no',
+    ischemicHeartDisease: 'no',
+    recentMI: 'no',
+    heartFailure: 'no',
+    valvularDisease: 'no',
+    arrhythmia: 'no',
+    pacemaker: 'no'
+  };
+  d.respiratory = { ...d.respiratory, asthma: 'no', copd: 'no', osa: 'no', smoking: 'never' };
+  d.renal = { ...d.renal, ckd: 'no', dialysis: 'no' };
+  d.hepatic = { ...d.hepatic, liverDisease: 'no' };
+  d.endocrine = {
+    ...d.endocrine,
+    diabetes: 'none',
+    thyroidDisease: 'no',
+    adrenalInsufficiency: 'no'
+  };
+  d.neurological = {
+    ...d.neurological,
+    strokeOrTIA: 'no',
+    epilepsy: 'no',
+    neuromuscularDisease: 'no',
+    raisedICP: 'no'
+  };
+  d.haematological = {
+    ...d.haematological,
+    bleedingDisorder: 'no',
+    onAnticoagulants: 'no',
+    sickleCellDisease: 'no',
+    anaemia: 'no'
+  };
+  d.socialHistory = { ...d.socialHistory, alcohol: 'occasional', recreationalDrugs: 'no' };
   d.functionalCapacity = {
     ...d.functionalCapacity,
     exerciseTolerance: 'vigorous-exercise',

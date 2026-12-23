@@ -18,7 +18,7 @@ message GradingAdditionalFlag {
   string updated_at = 3;  // TIMESTAMPTZ — iso 8601
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
   string grade_id = 5;  // UUID — uuid
-  string flag_id = 6;  // VARCHAR(30) — max 30 chars
+  string flag_id = 6;  // VARCHAR(80) — max 80 chars
   string category = 7;  // VARCHAR(100) — max 100 chars
   string message_ = 8;  // TEXT
   GradingAdditionalFlagPriorityEnum priority = 9;  // VARCHAR(10)

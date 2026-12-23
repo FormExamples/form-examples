@@ -60,10 +60,10 @@ function emptyEvaluation() {
       shopping: null,
       walkingPain: null,
       limping: null,
-      kneeling: null,
+      standingFromChair: null,
       nightPain: null,
       workInterference: null,
-      givingWay: null,
+      suddenPain: null,
       stairs: null
     },
     // Step 5 — functional limitations
@@ -160,23 +160,6 @@ function emptyEvaluation() {
   };
 }
 
-/** Human-readable labels for the Oxford Hip Score category bands. */
-const OHS_CATEGORY_LABELS = {
-  severe: 'Severe (0–19)',
-  moderate: 'Moderate (20–29)',
-  'mild-to-moderate': 'Mild-to-moderate (30–39)',
-  satisfactory: 'Satisfactory (40–48)'
-};
-
-/** Human-readable labels for the surgical-candidacy recommendation. */
-const CANDIDACY_LABELS = {
-  'strong-candidate': 'Strong candidate for surgery',
-  candidate: 'Candidate for surgery',
-  'continue-conservative': 'Continue conservative management',
-  'not-indicated': 'Not currently indicated',
-  'mdt-review': 'Multidisciplinary-team review'
-};
-
 /** Look up a label, falling back to the raw value. */
 function labelFor(table, value) {
   return table[value] || value || '';
@@ -184,7 +167,5 @@ function labelFor(table, value) {
 
 export {
   emptyEvaluation,
-  labelFor,
-  OHS_CATEGORY_LABELS,
-  CANDIDACY_LABELS
+  labelFor
 };

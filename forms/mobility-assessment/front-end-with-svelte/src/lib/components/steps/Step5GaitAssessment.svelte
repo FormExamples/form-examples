@@ -25,7 +25,9 @@
 
   let initiationOfGait = $state(fromTinettiScore(g.initiationOfGait));
   let stepLength = $state(fromTinettiScore(g.stepLength));
+  let leftStepLength = $state(fromTinettiScore(g.leftStepLength));
   let stepHeight = $state(fromTinettiScore(g.stepHeight));
+  let leftStepHeight = $state(fromTinettiScore(g.leftStepHeight));
   let stepSymmetry = $state(fromTinettiScore(g.stepSymmetry));
   let stepContinuity = $state(fromTinettiScore(g.stepContinuity));
   let path = $state(fromTinettiScore(g.path));
@@ -39,7 +41,13 @@
     g.stepLength = toTinettiScore(stepLength);
   });
   $effect(() => {
+    g.leftStepLength = toTinettiScore(leftStepLength);
+  });
+  $effect(() => {
     g.stepHeight = toTinettiScore(stepHeight);
+  });
+  $effect(() => {
+    g.leftStepHeight = toTinettiScore(leftStepHeight);
   });
   $effect(() => {
     g.stepSymmetry = toTinettiScore(stepSymmetry);
@@ -64,7 +72,9 @@
     binding:
       | 'initiationOfGait'
       | 'stepLength'
+      | 'leftStepLength'
       | 'stepHeight'
+      | 'leftStepHeight'
       | 'stepSymmetry'
       | 'stepContinuity'
       | 'path'
@@ -79,43 +89,55 @@
     },
     {
       name: 'stepLength',
-      label: '2. Step Length (0 = does not pass, 1 = passes)',
+      label: '2. Step Length (right foot passes left) (0 = does not pass, 1 = passes)',
       opts: score01,
       binding: 'stepLength'
     },
     {
+      name: 'leftStepLength',
+      label: '3. Step Length (left foot passes right) (0 = does not pass, 1 = passes)',
+      opts: score01,
+      binding: 'leftStepLength'
+    },
+    {
       name: 'stepHeight',
-      label: '3. Step Height (0 = does not clear, 1 = clears)',
+      label: '4. Step Height (right foot clears floor) (0 = does not clear, 1 = clears)',
       opts: score01,
       binding: 'stepHeight'
     },
     {
+      name: 'leftStepHeight',
+      label: '5. Step Height (left foot clears floor) (0 = does not clear, 1 = clears)',
+      opts: score01,
+      binding: 'leftStepHeight'
+    },
+    {
       name: 'stepSymmetry',
-      label: '4. Step Symmetry (0 = unequal, 1 = equal)',
+      label: '6. Step Symmetry (0 = unequal, 1 = equal)',
       opts: score01,
       binding: 'stepSymmetry'
     },
     {
       name: 'stepContinuity',
-      label: '5. Step Continuity (0 = stopping, 1 = continuous)',
+      label: '7. Step Continuity (0 = stopping, 1 = continuous)',
       opts: score01,
       binding: 'stepContinuity'
     },
     {
       name: 'path',
-      label: '6. Path (0 = marked deviation, 1 = mild/uses aid, 2 = straight)',
+      label: '8. Path (0 = marked deviation, 1 = mild/uses aid, 2 = straight)',
       opts: score02,
       binding: 'path'
     },
     {
       name: 'trunk',
-      label: '7. Trunk (0 = marked sway, 1 = no sway but flexion, 2 = no sway)',
+      label: '9. Trunk (0 = marked sway, 1 = no sway but flexion, 2 = no sway)',
       opts: score02,
       binding: 'trunk'
     },
     {
       name: 'walkingStance',
-      label: '8. Walking Stance (0 = heels apart, 1 = heels touching)',
+      label: '10. Walking Stance (0 = heels apart, 1 = heels touching)',
       opts: score01,
       binding: 'walkingStance'
     }
@@ -124,7 +146,9 @@
   function setValue(binding: (typeof items)[number]['binding'], v: string) {
     if (binding === 'initiationOfGait') initiationOfGait = v;
     else if (binding === 'stepLength') stepLength = v;
+    else if (binding === 'leftStepLength') leftStepLength = v;
     else if (binding === 'stepHeight') stepHeight = v;
+    else if (binding === 'leftStepHeight') leftStepHeight = v;
     else if (binding === 'stepSymmetry') stepSymmetry = v;
     else if (binding === 'stepContinuity') stepContinuity = v;
     else if (binding === 'path') path = v;
@@ -134,7 +158,9 @@
   function getValue(binding: (typeof items)[number]['binding']): string {
     if (binding === 'initiationOfGait') return initiationOfGait;
     if (binding === 'stepLength') return stepLength;
+    if (binding === 'leftStepLength') return leftStepLength;
     if (binding === 'stepHeight') return stepHeight;
+    if (binding === 'leftStepHeight') return leftStepHeight;
     if (binding === 'stepSymmetry') return stepSymmetry;
     if (binding === 'stepContinuity') return stepContinuity;
     if (binding === 'path') return path;
@@ -144,7 +170,7 @@
 </script>
 
 <Fieldset legend="Gait Assessment (Tinetti)">
-  <p class="hint">Tinetti Gait Test - 8 items, maximum 12 points.</p>
+  <p class="hint">Tinetti Gait Test - 10 items, maximum 12 points.</p>
 
   {#each items as item (item.name)}
     <Field label={item.label}>

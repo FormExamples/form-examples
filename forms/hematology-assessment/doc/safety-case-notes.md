@@ -29,7 +29,7 @@ recommends urgent referral is **Class IIa**.
 | Anticoagulant errors (wrong DOAC dose for renal function / weight) | Step 9 records eGFR and weight; not a prescribing tool but flags review |
 | Transfusion alloimmunization history not transmitted to laboratory | Step 8 specifies alloantibodies; output to FHIR includes Specimen and Observation |
 | Jehovah's Witness or other patient preference for no blood products | Step 8 dedicated field; result page surfaces alternative-management pathways |
-| Suspected acute leukaemia (blasts + pancytopenia) not flagged urgently | Composite severity engine flags **Severe** with same-day haematology referral text |
+| Suspected acute leukaemia (blasts + pancytopenia) not flagged urgently | Pancytopenia raises a high-priority flag for urgent review; abnormal film cells raise a medium-priority flag |
 
 ## Out of scope
 

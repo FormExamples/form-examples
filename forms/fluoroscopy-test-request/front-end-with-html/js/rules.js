@@ -43,13 +43,13 @@ const INDICATION_STUDY_MAP = {
 function scoreAppropriateness(indication, studyType) {
   if (!indication || !studyType) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
-        description: 'Indication or study type not yet specified — provisional appropriateness.'
+        description: 'Indication or study type not yet specified — appropriateness not scored.'
       }
     };
   }

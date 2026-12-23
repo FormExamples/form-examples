@@ -1,6 +1,11 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { calculateAge, educationLabel } from '#lib/engine/utils.js';
+import {
+  calculateAge,
+  educationLabel,
+  mmseCategoryText,
+  mmseScoreText
+} from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,14 +34,14 @@ export function buildPdfDocument(
     content: [
       // Title & MMSE Score
       {
-        text: `MMSE Score: ${result.mmseScore}/30`,
+        text: `MMSE Score: ${mmseScoreText(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: result.mmseCategory,
+        text: mmseCategoryText(result.mmseCategoryLabel, result.provisional),
         fontSize: 14,
         alignment: 'center',
         color: '#4b5563',

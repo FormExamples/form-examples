@@ -1,9 +1,10 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  severityLabel,
+  severityText,
   severityDescription,
-  npiBandLabel,
+  cmaiText,
+  npiText,
   calculateAge
 } from '#lib/engine/utils.js';
 
@@ -33,7 +34,7 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `Severity: ${severityLabel(result.severity)}`,
+        text: `CMAI band: ${severityText(result.severity, result.provisional)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
@@ -49,12 +50,12 @@ export function buildPdfDocument(
       {
         columns: [
           {
-            text: `CMAI total: ${result.cmaiScore} / 203 (${result.cmaiAnsweredCount}/29 items)`,
+            text: `${cmaiText(result)} (${result.cmaiAnsweredCount}/29 items)`,
             fontSize: 11,
             bold: true
           },
           {
-            text: `NPI total: ${result.npiScore} / 144 — ${npiBandLabel(result.npiScore)}`,
+            text: `${npiText(result.npiScore)} (${result.npiAnsweredCount}/12 domains)`,
             fontSize: 11,
             bold: true,
             alignment: 'right'

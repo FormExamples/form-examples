@@ -3,7 +3,7 @@
   import { gradeBhutani } from '#lib/engine/bhutani-grader.js';
   import {
     riskZoneColor,
-    riskZoneLabel,
+    riskZoneText,
     percentileBandLabel,
     gestationBandLabel
   } from '#lib/engine/utils.js';
@@ -22,24 +22,19 @@
   </p>
 
   <Field label="Live risk zone">
-    {#if grade.riskZone === null}
-      <span class="text-sm text-base-content/60">Enter age and TSB to see the risk zone.</span>
-    {:else}
-      <span class="inline-flex flex-wrap items-center gap-3">
-        <span
-          class="inline-block rounded-full border px-3 py-1 text-sm font-bold {riskZoneColor(
-            grade.riskZone
-          )}"
-        >
-          {riskZoneLabel(grade.riskZone)}
-        </span>
-        <span class="text-sm text-base-content/70">
-          {percentileBandLabel(grade.percentileBand)} · gestation band {gestationBandLabel(
-            grade.gestationBand
-          )}
-        </span>
+    <span class="inline-flex flex-wrap items-center gap-3">
+      <span
+        class="inline-block rounded-full border px-3 py-1 text-sm font-bold {riskZoneColor(
+          grade.riskZone
+        )}"
+      >
+        {riskZoneText(grade)}
       </span>
-    {/if}
+      <span class="text-sm text-base-content/70">
+        {#if grade.riskZone !== null}{percentileBandLabel(grade.percentileBand)} ·{/if}
+        gestation {gestationBandLabel(grade.gestationBand)}
+      </span>
+    </span>
   </Field>
 
   <Field label="Clinical note" inputId="note-clinicalNote">

@@ -320,7 +320,7 @@ CREATE TABLE estimated_glomerular_filtration_rate_calculator.estimated_glomerula
 
     serum_creatinine_mg_dl NUMERIC(6,3),
     egfr_ml_min_1_73m2 NUMERIC(6,1),
-    g_stage VARCHAR(3) NOT NULL DEFAULT ''
+    g_stage VARCHAR(3)
         CHECK (g_stage IN ('G1', 'G2', 'G3a', 'G3b', 'G4', 'G5', '')),
     g_stage_label VARCHAR(60) NOT NULL DEFAULT '',
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -348,7 +348,7 @@ COMMENT ON COLUMN estimated_glomerular_filtration_rate_calculator.estimated_glom
 COMMENT ON COLUMN estimated_glomerular_filtration_rate_calculator.estimated_glomerular_filtration_rate_calculator_grade.egfr_ml_min_1_73m2 IS
     'Estimated glomerular filtration rate in mL/min/1.73 m^2 (null when any required input is missing).';
 COMMENT ON COLUMN estimated_glomerular_filtration_rate_calculator.estimated_glomerular_filtration_rate_calculator_grade.g_stage IS
-    'CKD G-stage banded from the unrounded eGFR: G1 (>=90), G2 (60-89), G3a (45-59), G3b (30-44), G4 (15-29), or G5 (<15).';
+    'CKD G-stage banded from the unrounded eGFR: G1 (>=90), G2 (60-89), G3a (45-59), G3b (30-44), G4 (15-29), or G5 (<15). Null while an answer it needs is missing.';
 COMMENT ON COLUMN estimated_glomerular_filtration_rate_calculator.estimated_glomerular_filtration_rate_calculator_grade.g_stage_label IS
     'Human-readable G-stage label (e.g. "Mildly decreased").';
 COMMENT ON COLUMN estimated_glomerular_filtration_rate_calculator.estimated_glomerular_filtration_rate_calculator_grade.graded_at IS
@@ -377,9 +377,9 @@ CREATE TABLE estimated_glomerular_filtration_rate_calculator.estimated_glomerula
 
     rule_id VARCHAR(40) NOT NULL,
     instrument VARCHAR(20) NOT NULL
-        CHECK (instrument IN ('conversion', 'equation', 'banding', 'composite')),
-    band VARCHAR(3) NOT NULL DEFAULT ''
-        CHECK (band IN ('G1', 'G2', 'G3a', 'G3b', 'G4', 'G5', '')),
+        CHECK (instrument IN ('conversion', 'equation', 'banding', 'composite', 'staging')),
+    band VARCHAR(10) NOT NULL DEFAULT ''
+        CHECK (band IN ('G1', 'G2', 'G3a', 'G3b', 'G4', 'G5', 'unknown', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',
     description VARCHAR(500) NOT NULL DEFAULT ''
 );
@@ -407,9 +407,9 @@ COMMENT ON COLUMN estimated_glomerular_filtration_rate_calculator.estimated_glom
 COMMENT ON COLUMN estimated_glomerular_filtration_rate_calculator.estimated_glomerular_filtration_rate_calculator_grade_rule.rule_id IS
     'Stable rule identifier (e.g. R-BAND-G3A-01).';
 COMMENT ON COLUMN estimated_glomerular_filtration_rate_calculator.estimated_glomerular_filtration_rate_calculator_grade_rule.instrument IS
-    'Instrument the rule belongs to: conversion, equation, banding, or composite.';
+    'Instrument the rule belongs to: conversion, equation, banding, composite, or staging.';
 COMMENT ON COLUMN estimated_glomerular_filtration_rate_calculator.estimated_glomerular_filtration_rate_calculator_grade_rule.band IS
-    'CKD G-stage band contributed by this rule: G1, G2, G3a, G3b, G4, or G5.';
+    'CKD G-stage band contributed by this rule: G1, G2, G3a, G3b, G4, G5, or unknown.';
 COMMENT ON COLUMN estimated_glomerular_filtration_rate_calculator.estimated_glomerular_filtration_rate_calculator_grade_rule.category IS
     'Subject category (e.g. unit-conversion, equation-term, stage-threshold, missing-input).';
 COMMENT ON COLUMN estimated_glomerular_filtration_rate_calculator.estimated_glomerular_filtration_rate_calculator_grade_rule.description IS

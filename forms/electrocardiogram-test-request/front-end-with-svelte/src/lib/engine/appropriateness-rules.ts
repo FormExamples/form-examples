@@ -53,17 +53,17 @@ export function appropriatenessBand(score: number): AppropriatenessBand {
 export function scoreAppropriateness(
   indication: Indication,
   ecgType: EcgType
-): { score: number; band: AppropriatenessBand; firedRules: FiredRule[] } {
+): { score: number | null; band: AppropriatenessBand; firedRules: FiredRule[] } {
   if (!indication || !ecgType) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRules: [
         {
           ruleId: 'R-APPROP-UNSPECIFIED',
           axis: 'appropriateness',
           category: indication || 'unspecified',
-          description: 'Indication or ECG type not yet specified — provisional appropriateness.'
+          description: 'Indication or ECG type not yet specified — appropriateness not scored.'
         }
       ]
     };

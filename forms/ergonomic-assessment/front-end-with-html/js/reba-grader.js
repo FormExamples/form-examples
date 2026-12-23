@@ -1,53 +1,76 @@
-import { rebaRules } from './reba-rules.js';
+import { rebaInputs, tableA, tableB, tableC } from './reba-rules.js';
 import { rebaRiskLevel } from './types.js';
 
-// REBA grader. Pure functions: take an `AssessmentData` object and return
-// the REBA score (1-15), the textual risk level, and the list of fired
-// rules. Mirrors the SvelteKit `reba-grader.ts` reference engine.
-//
-// Range cutoffs (REBA 1-15):
-//   1       -> Negligible risk
-//   2-3     -> Low risk
-//   4-7     -> Medium risk
-//   8-10    -> High risk
-//   11-15   -> Very high risk
-
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').FiredRule} FiredRule
- */
-
-/**
- * Evaluate all REBA rules against the assessment data and produce the total
- * score plus per-rule audit trail.
+ * The published REBA score.
  *
- * @param {AssessmentData} data
- * @returns {{ rebaScore: number, riskLevel: string, firedRules: FiredRule[] }}
+ * Score A is Table A (neck, trunk, legs) plus load and shock. Score B is Table B
+ * (upper arm, lower arm, wrist) plus coupling. The REBA score is Table C (score A,
+ * score B) plus the activity score, 1 to 15.
+ *
+ * While an input is unanswered it counts as the least it can be, which gives the
+ * least severe score still possible. That score is never shown as the total: the
+ * risk level is withheld if it would be negligible, and is provisional if not.
  */
 function calculateREBA(data) {
-  /** @type {FiredRule[]} */
-  const firedRules = [];
+  const inputs = rebaInputs(data);
+  const missingItems = inputs.filter((i) => i.score === null).map((i) => i.label);
+  const value = {};
+  for (const i of inputs) value[i.id] = i.score ?? i.least;
 
-  for (const rule of rebaRules) {
-    try {
-      if (rule.evaluate(data)) {
-        firedRules.push({
-          id: rule.id,
-          system: rule.system,
-          description: rule.description,
-          score: rule.score
-        });
+  const postureA = tableA[value['REBA-NECK'] - 1][value['REBA-TRUNK'] - 1][value['REBA-LEGS'] - 1];
+  const scoreA = postureA + value['REBA-LOAD'] + value['REBA-SHOCK'];
+  const postureB =
+    tableB[value['REBA-LOWER-ARM'] - 1][value['REBA-UPPER-ARM'] - 1][value['REBA-WRIST'] - 1];
+  const scoreB = postureB + value['REBA-COUPLING'];
+  const scoreC = tableC[scoreA - 1][scoreB - 1];
+  const activity = value['REBA-STATIC'] + value['REBA-REPEATED'] + value['REBA-RAPID'];
+  const minimumScore = scoreC + activity;
+
+  const complete = missingItems.length === 0;
+  const riskLevel = complete || minimumScore > 1 ? rebaRiskLevel(minimumScore) : '';
+
+  // The working: each recorded input, then the table results once they are final.
+  const firedRules = inputs
+    .filter((i) => i.score !== null)
+    .map((i) => ({ id: i.id, system: i.system, description: i.label, score: i.score }));
+  if (complete) {
+    firedRules.push(
+      {
+        id: 'REBA-SCORE-A',
+        system: 'Table A',
+        description: `Score A: table A gives ${postureA}, plus load and shock`,
+        score: scoreA
+      },
+      {
+        id: 'REBA-SCORE-B',
+        system: 'Table B',
+        description: `Score B: table B gives ${postureB}, plus coupling`,
+        score: scoreB
+      },
+      {
+        id: 'REBA-SCORE-C',
+        system: 'Table C',
+        description: 'Score C: table C, from score A and score B',
+        score: scoreC
+      },
+      {
+        id: 'REBA-TOTAL',
+        system: 'REBA',
+        description: 'REBA score: score C plus the activity score',
+        score: minimumScore
       }
-    } catch (e) {
-      console.warn(`REBA rule ${rule.id} evaluation failed:`, e);
-    }
+    );
   }
 
-  const rawScore = firedRules.reduce((sum, r) => sum + r.score, 0);
-  const rebaScore = firedRules.length === 0 ? 1 : Math.min(Math.max(rawScore, 1), 15);
-  const riskLevel = rebaRiskLevel(rebaScore);
-
-  return { rebaScore, riskLevel, firedRules };
+  return {
+    rebaScore: complete ? minimumScore : null,
+    minimumScore,
+    riskLevel,
+    provisional: !complete && riskLevel !== '',
+    missingItems,
+    firedRules
+  };
 }
 
 export { calculateREBA };

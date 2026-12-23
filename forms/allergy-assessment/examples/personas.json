@@ -94,9 +94,9 @@
         },
         "impactActionPlan": {
           "qualityOfLifeScore": 8,
-          "schoolWorkImpact": "minimal",
+          "schoolWorkImpact": "no",
           "schoolWorkImpactDetails": "",
-          "emergencyActionPlanStatus": "not-required",
+          "emergencyActionPlanStatus": "",
           "trainingProvided": "no",
           "trainingDetails": "",
           "followUpSchedule": "annual"
@@ -104,6 +104,8 @@
       },
       "expected": {
         "severityLevel": "mild",
+        "provisional": false,
+        "missingItems": [],
         "firedRules": [
           {
             "id": "EA-004",
@@ -150,7 +152,22 @@
         },
         "foodAllergies": {
           "hasFoodAllergies": "yes",
-          "foodAllergies": [],
+          "foodAllergies": [
+            {
+              "allergen": "Peanut",
+              "reactionType": "Urticaria",
+              "severity": "mild",
+              "timing": "within 30 minutes",
+              "alternativesTolerated": ""
+            },
+            {
+              "allergen": "Egg",
+              "reactionType": "Urticaria",
+              "severity": "mild",
+              "timing": "within 1 hour",
+              "alternativesTolerated": ""
+            }
+          ],
           "igeType": "IgE-mediated",
           "oralAllergySyndrome": "no",
           "dietaryRestrictions": "strict peanut and egg avoidance"
@@ -208,7 +225,7 @@
         },
         "impactActionPlan": {
           "qualityOfLifeScore": 5,
-          "schoolWorkImpact": "moderate",
+          "schoolWorkImpact": "yes",
           "schoolWorkImpactDetails": "avoids school trips involving food",
           "emergencyActionPlanStatus": "in-place",
           "trainingProvided": "yes",
@@ -218,6 +235,8 @@
       },
       "expected": {
         "severityLevel": "moderate",
+        "provisional": false,
+        "missingItems": [],
         "firedRules": [
           {
             "id": "FA-004",
@@ -239,6 +258,12 @@
           }
         ],
         "additionalFlags": [
+          {
+            "id": "FLAG-FOOD-ASTHMA-001",
+            "category": "Comorbidity",
+            "message": "Food allergy with asthma - raised risk of severe anaphylaxis; review asthma control.",
+            "priority": "high"
+          },
           {
             "id": "FLAG-ASTHMA-001",
             "category": "Comorbidity",
@@ -277,7 +302,15 @@
         },
         "foodAllergies": {
           "hasFoodAllergies": "yes",
-          "foodAllergies": [],
+          "foodAllergies": [
+            {
+              "allergen": "Peanut",
+              "reactionType": "Anaphylaxis",
+              "severity": "anaphylaxis",
+              "timing": "within 5 minutes",
+              "alternativesTolerated": ""
+            }
+          ],
           "igeType": "IgE-mediated",
           "oralAllergySyndrome": "no",
           "dietaryRestrictions": "strict nut avoidance"
@@ -335,7 +368,7 @@
         },
         "impactActionPlan": {
           "qualityOfLifeScore": 2,
-          "schoolWorkImpact": "severe",
+          "schoolWorkImpact": "yes",
           "schoolWorkImpactDetails": "significant restriction of activities",
           "emergencyActionPlanStatus": "in-place",
           "trainingProvided": "yes",
@@ -345,6 +378,8 @@
       },
       "expected": {
         "severityLevel": "severe",
+        "provisional": false,
+        "missingItems": [],
         "firedRules": [
           {
             "id": "AN-001",
@@ -356,6 +391,12 @@
             "id": "AN-002",
             "category": "Anaphylaxis",
             "description": "Multiple anaphylaxis episodes (>=2)",
+            "severityLevel": "severe"
+          },
+          {
+            "id": "AN-004",
+            "category": "Anaphylaxis",
+            "description": "Food allergy with anaphylaxis history",
             "severityLevel": "severe"
           },
           {
@@ -406,13 +447,25 @@
             "id": "FLAG-ANAPH-001",
             "category": "Anaphylaxis",
             "message": "History of anaphylaxis (3 episodes).",
-            "priority": "urgent"
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-FOOD-ANAPH-0",
+            "category": "Food Allergy",
+            "message": "ANAPHYLAXIS history to food: Peanut.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-FOOD-ASTHMA-001",
+            "category": "Comorbidity",
+            "message": "Food allergy with asthma - raised risk of severe anaphylaxis; review asthma control.",
+            "priority": "high"
           },
           {
             "id": "FLAG-INSECT-001",
             "category": "Environmental",
             "message": "ANAPHYLAXIS history to insect sting - venom immunotherapy may be indicated.",
-            "priority": "urgent"
+            "priority": "high"
           },
           {
             "id": "FLAG-ASTHMA-001",
@@ -430,6 +483,436 @@
             "id": "FLAG-QOL-001",
             "category": "Quality of Life",
             "message": "Very low quality of life score (2/10).",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "published-ring-messmer-grade-iii-drug",
+      "description": "Shock and loss of consciousness after a drug is grade III on the published Ring and Messmer scale (Lancet 1977), which spec section 3 maps to severe. No auto-injector and no action plan. Severe by AN-001, AN-003, DA-003 and MG-001.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "nhsNumber": "",
+          "sex": "female",
+          "weight": 68,
+          "height": 168,
+          "bmi": null
+        },
+        "allergyHistory": {
+          "ageOfOnset": 14,
+          "knownAllergens": "flucloxacillin",
+          "familyHistoryOfAtopy": "yes",
+          "familyAtopyDetails": "mother has hay fever",
+          "familyHistoryOfAllergy": "no",
+          "familyAllergyDetails": ""
+        },
+        "drugAllergies": {
+          "hasDrugAllergies": "yes",
+          "drugAllergies": [
+            {
+              "allergen": "Flucloxacillin",
+              "reactionType": "Anaphylactic shock with loss of consciousness (Ring and Messmer grade III)",
+              "severity": "anaphylaxis",
+              "timing": "within 10 minutes",
+              "alternativesTolerated": ""
+            }
+          ],
+          "crossReactivityConcerns": "Other penicillins"
+        },
+        "foodAllergies": {
+          "hasFoodAllergies": "no",
+          "foodAllergies": [],
+          "igeType": "",
+          "oralAllergySyndrome": "",
+          "dietaryRestrictions": ""
+        },
+        "environmentalAllergies": {
+          "pollenAllergy": "no",
+          "dustMiteAllergy": "no",
+          "mouldAllergy": "no",
+          "animalDanderAllergy": "no",
+          "latexAllergy": "no",
+          "insectStingAllergy": "no",
+          "insectStingSeverity": "",
+          "seasonalPattern": "",
+          "otherEnvironmentalAllergens": ""
+        },
+        "anaphylaxisHistory": {
+          "hasAnaphylaxisHistory": "yes",
+          "numberOfEpisodes": 1,
+          "episodes": [
+            {
+              "trigger": "Flucloxacillin",
+              "symptoms": "Generalized urticaria, shock, loss of consciousness",
+              "treatmentRequired": "Intramuscular adrenaline, admission"
+            }
+          ],
+          "adrenalineAutoInjectorPrescribed": "no",
+          "actionPlanInPlace": "no"
+        },
+        "testingResults": {
+          "skinPrickTestsDone": "yes",
+          "specificIgEDone": "no",
+          "componentResolvedDiagnosticsDone": "no",
+          "challengeTestsDone": "no",
+          "patchTestsDone": "no",
+          "testResults": []
+        },
+        "currentManagement": {
+          "antihistamines": "yes",
+          "antihistamineDetails": "cetirizine 10 mg daily in season",
+          "nasalSteroids": "yes",
+          "adrenalineAutoInjector": "no",
+          "immunotherapy": "no",
+          "immunotherapyDetails": "",
+          "biologics": "no",
+          "biologicDetails": "",
+          "allergenAvoidanceStrategies": "dust-mite covers",
+          "otherMedications": []
+        },
+        "comorbidities": {
+          "asthma": "no",
+          "asthmaSeverity": "",
+          "eczema": "no",
+          "eczemaSeverity": "",
+          "rhinitis": "no",
+          "rhinitisSeverity": "",
+          "eosinophilicOesophagitis": "no",
+          "mastCellDisorders": "no",
+          "mastCellDetails": "",
+          "mentalHealthImpact": "no",
+          "mentalHealthDetails": ""
+        },
+        "impactActionPlan": {
+          "qualityOfLifeScore": 8,
+          "schoolWorkImpact": "no",
+          "schoolWorkImpactDetails": "",
+          "emergencyActionPlanStatus": "",
+          "trainingProvided": "no",
+          "trainingDetails": "",
+          "followUpSchedule": "annual"
+        }
+      },
+      "expected": {
+        "severityLevel": "severe",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "AN-001",
+            "category": "Anaphylaxis",
+            "description": "History of anaphylaxis",
+            "severityLevel": "severe"
+          },
+          {
+            "id": "AN-003",
+            "category": "Anaphylaxis",
+            "description": "Drug allergy with anaphylaxis history",
+            "severityLevel": "severe"
+          },
+          {
+            "id": "DA-003",
+            "category": "Drug Allergy",
+            "description": "Drug allergy with cross-reactivity concerns",
+            "severityLevel": "moderate"
+          },
+          {
+            "id": "MG-001",
+            "category": "Management",
+            "description": "Anaphylaxis history without auto-injector",
+            "severityLevel": "severe"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-ANAPH-001",
+            "category": "Anaphylaxis",
+            "message": "History of anaphylaxis (1 episode).",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-ANAPH-002",
+            "category": "Anaphylaxis",
+            "message": "CRITICAL: anaphylaxis history but NO adrenaline auto-injector prescribed.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-DRUG-0",
+            "category": "Drug Allergy",
+            "message": "Drug allergy: Flucloxacillin (anaphylaxis) - commonly used drug.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-DRUG-ANAPH-0",
+            "category": "Drug Allergy",
+            "message": "ANAPHYLAXIS history to drug: Flucloxacillin.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-PLAN-001",
+            "category": "Action Plan",
+            "message": "Anaphylaxis history but no action plan in place.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-pollen-only",
+      "description": "Only mild pollen and dust mite allergy so far, but the drug allergy and anaphylaxis questions are blank, so the severity is withheld and the burden score is a minimum.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "nhsNumber": "",
+          "sex": "female",
+          "weight": 68,
+          "height": 168,
+          "bmi": null
+        },
+        "allergyHistory": {
+          "ageOfOnset": 14,
+          "knownAllergens": "grass pollen, house dust mite",
+          "familyHistoryOfAtopy": "yes",
+          "familyAtopyDetails": "mother has hay fever",
+          "familyHistoryOfAllergy": "no",
+          "familyAllergyDetails": ""
+        },
+        "drugAllergies": {
+          "hasDrugAllergies": "",
+          "drugAllergies": [],
+          "crossReactivityConcerns": ""
+        },
+        "foodAllergies": {
+          "hasFoodAllergies": "no",
+          "foodAllergies": [],
+          "igeType": "",
+          "oralAllergySyndrome": "",
+          "dietaryRestrictions": ""
+        },
+        "environmentalAllergies": {
+          "pollenAllergy": "yes",
+          "dustMiteAllergy": "yes",
+          "mouldAllergy": "no",
+          "animalDanderAllergy": "no",
+          "latexAllergy": "no",
+          "insectStingAllergy": "no",
+          "insectStingSeverity": "",
+          "seasonalPattern": "spring-summer",
+          "otherEnvironmentalAllergens": ""
+        },
+        "anaphylaxisHistory": {
+          "hasAnaphylaxisHistory": "",
+          "numberOfEpisodes": null,
+          "episodes": [],
+          "adrenalineAutoInjectorPrescribed": "no",
+          "actionPlanInPlace": "no"
+        },
+        "testingResults": {
+          "skinPrickTestsDone": "yes",
+          "specificIgEDone": "no",
+          "componentResolvedDiagnosticsDone": "no",
+          "challengeTestsDone": "no",
+          "patchTestsDone": "no",
+          "testResults": []
+        },
+        "currentManagement": {
+          "antihistamines": "yes",
+          "antihistamineDetails": "cetirizine 10 mg daily in season",
+          "nasalSteroids": "yes",
+          "adrenalineAutoInjector": "no",
+          "immunotherapy": "no",
+          "immunotherapyDetails": "",
+          "biologics": "no",
+          "biologicDetails": "",
+          "allergenAvoidanceStrategies": "dust-mite covers",
+          "otherMedications": []
+        },
+        "comorbidities": {
+          "asthma": "no",
+          "asthmaSeverity": "",
+          "eczema": "no",
+          "eczemaSeverity": "",
+          "rhinitis": "yes",
+          "rhinitisSeverity": "mild",
+          "eosinophilicOesophagitis": "no",
+          "mastCellDisorders": "no",
+          "mastCellDetails": "",
+          "mentalHealthImpact": "no",
+          "mentalHealthDetails": ""
+        },
+        "impactActionPlan": {
+          "qualityOfLifeScore": 8,
+          "schoolWorkImpact": "no",
+          "schoolWorkImpactDetails": "",
+          "emergencyActionPlanStatus": "",
+          "trainingProvided": "no",
+          "trainingDetails": "",
+          "followUpSchedule": "annual"
+        }
+      },
+      "expected": {
+        "severityLevel": "",
+        "provisional": false,
+        "missingItems": [
+          "whether the patient has a drug allergy",
+          "history of anaphylaxis"
+        ],
+        "firedRules": [
+          {
+            "id": "EA-004",
+            "category": "Environmental",
+            "description": "Pollen allergy",
+            "severityLevel": "mild"
+          },
+          {
+            "id": "EA-005",
+            "category": "Environmental",
+            "description": "Dust mite allergy",
+            "severityLevel": "mild"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Not answered: whether the patient has a drug allergy, history of anaphylaxis. The severity is not final until they are.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-moderate-sting",
+      "description": "A mild systemic reaction to a sting is moderate (EA-006). The mast cell question is blank and could raise it, so the result is at least moderate.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "nhsNumber": "",
+          "sex": "female",
+          "weight": 68,
+          "height": 168,
+          "bmi": null
+        },
+        "allergyHistory": {
+          "ageOfOnset": 14,
+          "knownAllergens": "grass pollen, house dust mite",
+          "familyHistoryOfAtopy": "yes",
+          "familyAtopyDetails": "mother has hay fever",
+          "familyHistoryOfAllergy": "no",
+          "familyAllergyDetails": ""
+        },
+        "drugAllergies": {
+          "hasDrugAllergies": "no",
+          "drugAllergies": [],
+          "crossReactivityConcerns": ""
+        },
+        "foodAllergies": {
+          "hasFoodAllergies": "no",
+          "foodAllergies": [],
+          "igeType": "",
+          "oralAllergySyndrome": "",
+          "dietaryRestrictions": ""
+        },
+        "environmentalAllergies": {
+          "pollenAllergy": "yes",
+          "dustMiteAllergy": "yes",
+          "mouldAllergy": "no",
+          "animalDanderAllergy": "no",
+          "latexAllergy": "no",
+          "insectStingAllergy": "yes",
+          "insectStingSeverity": "moderate",
+          "seasonalPattern": "spring-summer",
+          "otherEnvironmentalAllergens": ""
+        },
+        "anaphylaxisHistory": {
+          "hasAnaphylaxisHistory": "no",
+          "numberOfEpisodes": null,
+          "episodes": [],
+          "adrenalineAutoInjectorPrescribed": "no",
+          "actionPlanInPlace": "no"
+        },
+        "testingResults": {
+          "skinPrickTestsDone": "yes",
+          "specificIgEDone": "no",
+          "componentResolvedDiagnosticsDone": "no",
+          "challengeTestsDone": "no",
+          "patchTestsDone": "no",
+          "testResults": []
+        },
+        "currentManagement": {
+          "antihistamines": "yes",
+          "antihistamineDetails": "cetirizine 10 mg daily in season",
+          "nasalSteroids": "yes",
+          "adrenalineAutoInjector": "no",
+          "immunotherapy": "no",
+          "immunotherapyDetails": "",
+          "biologics": "no",
+          "biologicDetails": "",
+          "allergenAvoidanceStrategies": "dust-mite covers",
+          "otherMedications": []
+        },
+        "comorbidities": {
+          "asthma": "no",
+          "asthmaSeverity": "",
+          "eczema": "no",
+          "eczemaSeverity": "",
+          "rhinitis": "yes",
+          "rhinitisSeverity": "mild",
+          "eosinophilicOesophagitis": "no",
+          "mastCellDisorders": "",
+          "mastCellDetails": "",
+          "mentalHealthImpact": "no",
+          "mentalHealthDetails": ""
+        },
+        "impactActionPlan": {
+          "qualityOfLifeScore": 8,
+          "schoolWorkImpact": "no",
+          "schoolWorkImpactDetails": "",
+          "emergencyActionPlanStatus": "",
+          "trainingProvided": "no",
+          "trainingDetails": "",
+          "followUpSchedule": "annual"
+        }
+      },
+      "expected": {
+        "severityLevel": "moderate",
+        "provisional": true,
+        "missingItems": [
+          "mast cell disorder"
+        ],
+        "firedRules": [
+          {
+            "id": "EA-004",
+            "category": "Environmental",
+            "description": "Pollen allergy",
+            "severityLevel": "mild"
+          },
+          {
+            "id": "EA-005",
+            "category": "Environmental",
+            "description": "Dust mite allergy",
+            "severityLevel": "mild"
+          },
+          {
+            "id": "EA-006",
+            "category": "Environmental",
+            "description": "Moderate insect sting allergy",
+            "severityLevel": "moderate"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Not answered: mast cell disorder. The severity is not final until they are.",
             "priority": "medium"
           }
         ]

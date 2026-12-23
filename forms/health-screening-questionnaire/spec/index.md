@@ -91,6 +91,13 @@ activity. Any "yes" → `further-assessment-required` (see §2's deliberate
 scope simplification — this form raises a single follow-up flag rather than
 branching into PAR-Q+'s condition-specific supplementary questionnaires).
 
+The form's seven items are adapted from the PAR-Q+, not a copy of it. The published
+instrument ([2024 edition](https://eparmedx.com/wp-content/uploads/2023/12/PARQPlus2024Fillable.pdf))
+asks about "a heart condition OR high blood pressure" in item 1, asks about chest pain in
+one item, not two, and ends with "Has your doctor ever said that you should only do
+medically supervised physical activity?", which the form does not ask. So the form shows
+seven "no" answers as "No positive answer (adapted PAR-Q+)", not as a PAR-Q+ clearance.
+
 ### 3.2 AUDIT-C (Alcohol Use Disorders Identification Test — Consumption)
 
 The same 3-item structure and scoring already used elsewhere in this
@@ -105,8 +112,10 @@ and the alcohol domain in
 | 2 | Typical quantity per drinking day | 0–4 |
 | 3 | Frequency of six-or-more (binge) drinking | 0–4 |
 
-`auditCScore` = sum of the three items, 0–12 (`null` if all three are
-unanswered).
+`auditCScore` = sum of the three items, 0–12 (`null` while a needed item is
+unanswered; item 1 alone is enough from a person who never drinks).
+`minimumAuditCScore` holds the points so far. A band already reached stands; `low`
+needs the full score.
 
 **Band thresholds** (identical to `perioperative-optimization`):
 
@@ -125,8 +134,17 @@ worst finding wins:
 | --- | --- |
 | `refer-urgently` | unexplained chest pain **or** fainting/loss-of-consciousness reported in the step 7 symptom review — these need same-day medical attention, not a routine screening pathway |
 | `high` | any red-flag symptom from step 7 present, **or** AUDIT-C `higher-risk`, **or** family history of a premature cardiac event combined with a current chronic condition |
-| `moderate` | PAR-Q+ requires further assessment, **or** AUDIT-C `increasing-risk`, **or** any single chronic condition present without a red-flag symptom |
-| `low` | default — PAR-Q+ cleared, no red-flag symptoms, AUDIT-C `low` |
+| `moderate` | PAR-Q+ requires further assessment, **or** AUDIT-C `increasing-risk`, **or** any chronic condition present without a red-flag symptom |
+| `low` | no other row applies and every answer below is given |
+
+**Incomplete assessments.** Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer. "Low" needs the
+date of birth and assessment date (for the paediatric check), the seven PAR-Q+ items, the
+AUDIT-C items, the seven chronic conditions, the seven symptoms, and, when there is a
+chronic condition, the family history of a premature cardiac event
+(`missingRiskAnswers`). While one is missing, "low" and its "clear to proceed" are withheld
+(`''`, shown as "Incomplete"), and "moderate" and "high" are marked "at least"
+(`provisional`). The low-priority flag `F-INCOMPLETE-001` (category `other`) names the
+missing answers. An assessor's own band always stands.
 
 Paediatric respondents (age < 16) are routed to a `paediatric` flag and a
 paediatric pathway instead of being scored — PAR-Q+ and AUDIT-C are both adult

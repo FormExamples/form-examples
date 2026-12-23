@@ -203,13 +203,13 @@
       "types": "./package/engine/utils.d.ts",
       "default": "./package/engine/utils.js"
     },
-    "./engine/validation-rules.test": {
-      "types": "./package/engine/validation-rules.test.d.ts",
-      "default": "./package/engine/validation-rules.test.js"
-    },
     "./engine/validation-rules": {
       "types": "./package/engine/validation-rules.d.ts",
       "default": "./package/engine/validation-rules.js"
+    },
+    "./engine/validation-rules.test": {
+      "types": "./package/engine/validation-rules.test.d.ts",
+      "default": "./package/engine/validation-rules.test.js"
     },
     ".": {
       "types": "./package/index.d.ts",

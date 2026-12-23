@@ -20,7 +20,8 @@ export function createDefaultAssessment(): AssessmentData {
       usualWakeTime: '',
       minutesToFallAsleep: null,
       hoursOfSleep: null,
-      sleepEnvironment: ''
+      sleepEnvironment: '',
+      overallSleepQuality: ''
     },
     sleepLatency: {
       timeToFallAsleep: '',
@@ -45,7 +46,8 @@ export function createDefaultAssessment(): AssessmentData {
       tooCold: '',
       badDreams: '',
       pain: '',
-      otherDisturbances: ''
+      otherDisturbances: '',
+      otherDisturbancesFrequency: ''
     },
     daytimeDysfunction: {
       troubleStayingAwake: '',

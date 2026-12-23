@@ -13,7 +13,7 @@
     id = undefined
   }: {
     label: string;
-    value: string;
+    value: string | null;
     type?: 'text' | 'email' | 'tel' | 'date' | 'time';
     placeholder?: string;
     hint?: string;

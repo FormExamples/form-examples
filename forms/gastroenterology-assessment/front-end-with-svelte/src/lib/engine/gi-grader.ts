@@ -1,5 +1,5 @@
 import type { AssessmentData, SeverityLevel, FiredRule } from './types';
-import { giRules } from './gi-rules';
+import { giRules, missingAnswers } from './gi-rules';
 import { severityLevelFromScore } from './utils';
 
 /**
@@ -8,8 +8,10 @@ import { severityLevelFromScore } from './utils';
  * and the corresponding severity level.
  */
 export function calculateGISeverity(data: AssessmentData): {
-  severityScore: number;
-  severityLevel: SeverityLevel;
+  severityScore: number | null;
+  partialScore: number;
+  severityLevel: SeverityLevel | '';
+  provisional: boolean;
   firedRules: FiredRule[];
 } {
   const firedRules: FiredRule[] = [];
@@ -30,8 +32,19 @@ export function calculateGISeverity(data: AssessmentData): {
     }
   }
 
-  const severityScore = firedRules.reduce((sum, r) => sum + r.points, 0);
-  const severityLevel = severityLevelFromScore(severityScore);
+  const partialScore = firedRules.reduce((sum, r) => sum + r.points, 0);
+  const level = severityLevelFromScore(partialScore);
 
-  return { severityScore, severityLevel, firedRules };
+  // A missing answer can only add points: very severe is final, mild to severe are
+  // minimums, and minimal is withheld.
+  const complete = missingAnswers(data).length === 0;
+  const severityLevel: SeverityLevel | '' = !complete && level === 'minimal' ? '' : level;
+
+  return {
+    severityScore: complete ? partialScore : null,
+    partialScore,
+    severityLevel,
+    provisional: !complete && severityLevel !== '' && severityLevel !== 'very-severe',
+    firedRules
+  };
 }

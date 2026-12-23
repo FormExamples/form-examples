@@ -12,9 +12,8 @@ Slug: `grace-score-for-acute-coronary-syndrome`
 A risk-stratification tool for adults with an acute coronary syndrome (chiefly
 NSTE-ACS). It records eight admission variables, applies the **GRACE weighted
 regression point model**, and produces a **point total** mapped to an
-**in-hospital** and **6-month mortality** band and an overall **Low /
-Intermediate / High** risk category, with guidance on the timing of an invasive
-strategy. It quantifies prognosis; it does not diagnose ACS.
+**in-hospital mortality** band (**Low / Intermediate / High**), with guidance on
+the timing of an invasive strategy. It quantifies prognosis; it does not diagnose ACS.
 
 Full design description: [`index.md`](../index.md).
 
@@ -23,7 +22,7 @@ Full design description: [`index.md`](../index.md).
 In scope: the schema, scoring engine, two consolidated front-ends
 (`front-end-with-html`, `front-end-with-svelte`), the Rust Axum JSON-API crate,
 and the generated representations (XML, FHIR R5, protobuf, OpenAPI). Out of
-scope: hosted deployment, authentication, multi-tenancy, paediatric scoring,
+scope: 6-month mortality (it needs the separate GRACE discharge model, see §4), hosted deployment, authentication, multi-tenancy, paediatric scoring,
 and the full non-linear GRACE 2.0 spline coefficients (the engine uses the
 published banded point tables that approximate them).
 
@@ -58,8 +57,8 @@ A single logical assessment record. Fields default to `''` (text/enum) or `null`
 | `stSegmentDeviation` | enum (yes/no) | 7 — ST deviation |
 | `elevatedCardiacEnzymes` | enum (yes/no) | 8 — elevated troponin/enzymes |
 
-**Derived (never stored as input).** `gracePoints`, `inHospitalMortalityBand`,
-`sixMonthMortalityBand`, `riskCategory`, `firedContributors[]`,
+**Derived (never stored as input).** `gracePoints`, `minimumScore`, `complete`,
+`provisional`, `inHospitalMortalityBand`, `riskCategory`, `firedContributors[]`,
 `flaggedIssues[]`, `invasiveStrategy`.
 
 ## 4. Grading algorithm (weighted regression point model)
@@ -71,7 +70,7 @@ regression coefficients, and the resulting points are summed.
 ```
 creatinine_mgdl = serumCreatinineUnit == 'umol/L'
                     ? serumCreatinine / 88.4      // normalise to mg/dL
-                    : serumCreatinine
+                    : serumCreatinine             // both to 2 decimal places
 
 agePoints        = weightedBand(ageYears)               // increases with age
 heartRatePoints  = weightedBand(heartRate)              // increases with rate
@@ -87,20 +86,33 @@ gracePoints = agePoints + heartRatePoints + sbpPoints + creatininePoints
 
 inHospitalMortalityBand = gracePoints <= 108 ? 'low'
                         : gracePoints <= 140 ? 'intermediate' : 'high'
-sixMonthMortalityBand   = gracePoints <=  88 ? 'low'
-                        : gracePoints <= 118 ? 'intermediate' : 'high'
-
-riskCategory = worseOf(inHospitalMortalityBand, sixMonthMortalityBand)  // max-band rule
+riskCategory            = inHospitalMortalityBand
 ```
 
 - The exact per-band point coefficients live in the engine (`grace-rules.ts`) as
-  named lookup tables; boundaries follow the published GRACE / GRACE 2.0 point
-  tables and are covered by unit tests.
+  named lookup tables. They are the in-hospital point table of Granger *et al.*
+  2003 and are covered by unit tests.
 - **Unit normalization:** creatinine entered in µmol/L is divided by 88.4 to
-  mg/dL before banding; the raw value and unit are stored.
-- A **missing** numeric input contributes 0 points for that variable and raises
-  a data-completeness flag — the total (and therefore the risk category) may
-  understate risk.
+  mg/dL, and rounded to the two decimal places of the point table, before
+  banding: 70 µmol/L is 0.79 mg/dL. The raw value and unit are stored.
+- **Limits.** 108 / 140 are the in-hospital limits (thirds of the GRACE registry),
+  and the ones ESC guidance uses for the timing of angiography. The 88 / 118
+  limits belong to another score, the GRACE discharge-to-6-months model (Eagle
+  *et al.* 2004), which has other variables (history of heart failure, history of
+  myocardial infarction, no in-hospital revascularization) and other points. They
+  must not be read against this total, so the form gives no 6-month band.
+- **Worked case.** Age 65 (58), heart rate 100 (15), systolic BP 99 (53),
+  creatinine 1.0 mg/dL (7), Killip II (20), no arrest (0), ST deviation (28),
+  raised enzymes (14) = 195, High.
+- **Unanswered variables** ([`/spec/incomplete-assessment`](../../../spec/incomplete-assessment/index.md)).
+  An unanswered variable counts at the fewest points it can add (creatinine 1,
+  every other variable 0), which gives `minimumScore`, the least severe result
+  still possible. `gracePoints` is `null` until all eight variables are
+  answered. If `minimumScore` is still in the Low band, `riskCategory`,
+  `inHospitalMortalityBand` and `invasiveStrategy` are withheld (`''`, shown
+  "Incomplete"). If it is already Intermediate or High, the category is shown and
+  `provisional` is true ("at least"). A creatinine value without a unit counts
+  as unanswered.
 - `invasiveStrategy` is a derived recommendation string keyed on `riskCategory`
   (Low → selective; Intermediate → angiography within 72 h; High → early
   angiography within 24 h).
@@ -122,8 +134,8 @@ Emitted independently of the total, each with a priority:
   (≈ 177 µmol/L): affects contrast and antithrombotic dosing.
 - **ST-segment deviation** (medium) — `stSegmentDeviation == 'yes'`: dynamic
   ischaemia; repeat ECG and expedite.
-- **Incomplete assessment** (low) — any GRACE variable input missing: score may
-  understate risk; re-assess.
+- **Incomplete assessment** (low) — names each GRACE variable with no usable
+  answer. The other flags rest on single answers and do not wait for the rest.
 
 ## 6. Inputs and outputs
 
@@ -135,10 +147,12 @@ and time fields default to `null`.
 
 ```ts
 {
-  gracePoints: number;                       // weighted total, ~0..350+
-  inHospitalMortalityBand: 'low' | 'intermediate' | 'high';
-  sixMonthMortalityBand: 'low' | 'intermediate' | 'high';
-  riskCategory: 'low' | 'intermediate' | 'high';
+  gracePoints: number | null;                // null until all eight are answered
+  minimumScore: number;                      // unanswered variables at their fewest points
+  complete: boolean;
+  provisional: boolean;                      // incomplete, category already above low
+  inHospitalMortalityBand: '' | 'low' | 'intermediate' | 'high';  // '' = withheld
+  riskCategory: '' | 'low' | 'intermediate' | 'high';
   invasiveStrategy: string;                  // recommendation keyed on riskCategory
   firedContributors: FiredContributor[];     // per-variable point contribution
   flaggedIssues: FlaggedIssue[];
@@ -171,7 +185,7 @@ Generated artefacts are never hand-edited; re-run the generators in
 - The scoring engine is pure (no side effects, no I/O) and unit-tested, covering
   each band boundary (age, heart rate, systolic BP, creatinine bands; Killip
   I–IV; each yes/no contributor) and every mortality-band boundary (108/109,
-  140/141, 88/89, 118/119).
+  140/141), and the withheld and provisional results of a partly answered form.
 - Creatinine unit normalization (mg/dL vs µmol/L) is tested.
 - The HTML front-ends conform to the Lily HTML headless contract
   ([`forms/AGENTS-front-end-html.md`](../../AGENTS-front-end-html.md)).
@@ -189,6 +203,12 @@ and AI as a Medical Device. Form-specific classification is recorded in
 the baseline.
 
 ## 10. References
+
+- Granger CB *et al.* Predictors of hospital mortality in the Global Registry of
+  Acute Coronary Events. *Arch Intern Med* 2003;163:2345–2353 (the point table).
+- Eagle KA *et al.* A validated prediction model for all forms of acute coronary
+  syndrome: estimating the risk of 6-month postdischarge death in an
+  international registry. *JAMA* 2004;291:2727–2733 (the separate 6-month model).
 
 - [`index.md`](../index.md) — form description and scoring details
 - [`AGENTS.md`](../AGENTS.md) — agent instructions

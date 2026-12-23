@@ -12,8 +12,8 @@
  * @typedef {'negative' | 'positive' | 'pending' | ''} ScreenResult
  * @typedef {'compatible' | 'incompatible' | 'pending' | ''} CompatibilityResult
  * @typedef {'normal' | 'abnormal' | 'pending' | ''} NormalAbnormal
- * @typedef {'suitable' | 'conditionally-suitable' | 'unsuitable'} Eligibility
- * @typedef {'low' | 'moderate' | 'high' | 'critical'} RiskLevel
+ * @typedef {'suitable' | 'conditionally-suitable' | 'unsuitable' | ''} Eligibility
+ * @typedef {'low' | 'moderate' | 'high' | 'critical' | ''} RiskLevel
  */
 
 /**
@@ -432,8 +432,15 @@ function eligibilityLabel(eligibility) {
     case 'suitable': return 'Suitable';
     case 'conditionally-suitable': return 'Conditionally Suitable';
     case 'unsuitable': return 'Unsuitable';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** Eligibility for display; "At best" while an unanswered question could lower it. */
+function eligibilityDisplay(result) {
+  const { eligibility, suggestedEligibility, provisional } = result;
+  const atBest = provisional && eligibility === suggestedEligibility;
+  return `${atBest ? 'At best ' : ''}${eligibilityLabel(eligibility)}`;
 }
 
 /** CSS class hint for the eligibility badge. */
@@ -453,8 +460,13 @@ function riskLevelLabel(risk) {
     case 'moderate': return 'Moderate Risk';
     case 'high': return 'High Risk';
     case 'critical': return 'Critical Risk';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** Risk level for display; "At least" while an unanswered question could raise it. */
+function riskLevelDisplay(result) {
+  return `${result.provisional ? 'At least ' : ''}${riskLevelLabel(result.riskLevel)}`;
 }
 
 /** CSS class hint for the risk badge. */
@@ -498,4 +510,4 @@ function gradeClass(grade) {
   }
 }
 
-export { emptyAssessment, calculateBMI, bmiCategory, calculateAge, eligibilityLabel, eligibilityClass, riskLevelLabel, riskLevelClass, donorTypeLabel, gradeLabel, gradeClass };
+export { emptyAssessment, calculateBMI, bmiCategory, calculateAge, eligibilityLabel, eligibilityDisplay, eligibilityClass, riskLevelLabel, riskLevelDisplay, riskLevelClass, donorTypeLabel, gradeLabel, gradeClass };

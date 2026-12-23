@@ -30,17 +30,13 @@ may-be-appropriate (4–6), usually-not-appropriate (1–3). Mapped per
 
 ## Pre-procedure risk
 
-### Glasgow-Blatchford score (0–23)
+### Glasgow-Blatchford and Rockall scores (not calculated)
 
-Pre-endoscopy, non-invasive bleeding score from urea, haemoglobin, systolic BP,
-pulse, melaena, syncope, hepatic disease, and cardiac failure. A score of **0**
-identifies very low-risk patients suitable for outpatient management.
-
-### Pre-endoscopy Rockall score (0–11)
-
-Uses age, shock (haemodynamic status), and comorbidity (pre-endoscopy
-component); the full Rockall adds endoscopic diagnosis and stigmata. Higher
-scores predict rebleeding and mortality.
+Glasgow-Blatchford (0–23) uses urea, sex-specific haemoglobin, systolic blood pressure,
+pulse, melaena, syncope, liver disease, and cardiac failure. The Rockall score uses age,
+shock, and comorbidity before endoscopy, and adds the diagnosis and signs of recent
+bleeding after it (0–11). This form does not ask for most of these, so it counts local
+points instead: see [`spec/index.md`](../spec/index.md), "Bleeding and comorbidity points".
 
 ### BSG / ESGE 2021 anticoagulant / antiplatelet management
 

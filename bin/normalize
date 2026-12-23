@@ -5,6 +5,7 @@ top="$(git rev-parse --show-toplevel)"
 "$top/bin/forms-as-kebab-case" |
 while read -r kebab; do
     echo "normalize $kebab"
+    # shellcheck disable=SC2034 # used by the renames kept below as comments
     snake=$(echo "$kebab" | snake-case)
     cd "$top/forms/$kebab/sql"
     pwd

@@ -1,5 +1,5 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { calculateBraden, riskLevelClass, riskLevelLabel } from './integumentary-grader.js';
+import { bradenScoreText, calculateBraden, riskLevelClass, riskLevelLabel } from './integumentary-grader.js';
 import { bmiCategory, calculateBMI, calculateWoundArea, emptyAssessment } from './types.js';
 
 // Integumentary Assessment - patient/clinician wizard (vanilla JavaScript,
@@ -1580,7 +1580,7 @@ function renderErrorSummary(errors) {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
+    case 'critical': return 'flag-critical';
     case 'high': return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low': return 'flag-low';
@@ -1593,7 +1593,10 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { bradenScore, riskLevel, answeredCount, firedRules, additionalFlags, timestamp } = lastResult;
+  const {
+    bradenScore, bradenHighestPossible, riskLevel, provisional, answeredCount,
+    firedRules, additionalFlags, timestamp
+  } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1640,8 +1643,8 @@ function renderReport() {
 
     <h3>Braden Total Score</h3>
     <p class="braden-summary">
-      <span class="braden-score-badge ${riskLevelClass(riskLevel)}">${bradenScore} / 23</span>
-      <span class="risk-level">${esc(riskLevelLabel(riskLevel))}</span>
+      <span class="braden-score-badge ${riskLevelClass(riskLevel)}">${esc(bradenScoreText(bradenScore, bradenHighestPossible))}</span>
+      <span class="risk-level">${esc(riskLevelLabel(riskLevel, provisional))}</span>
     </p>
     <p class="muted">Based on ${answeredCount} of 6 Braden subscales answered.</p>
 
@@ -1665,13 +1668,10 @@ function submitForm() {
   const errors = validateForm();
   if (errors.length > 0) return;
   recomputeDerived();
-  const { bradenScore, riskLevel, answeredCount, firedRules } = calculateBraden(state);
+  const grade = calculateBraden(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    bradenScore,
-    riskLevel,
-    answeredCount,
-    firedRules,
+    ...grade,
     additionalFlags,
     timestamp: new Date().toISOString()
   };

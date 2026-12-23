@@ -19,8 +19,23 @@ export function riskBandLabel(band: RiskBand): string {
     case 'high':
       return 'High (MEWS 5 or more)';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Total for display. While items are unanswered it is a lower bound, not a result. */
+export function totalLabel(total: number | null, complete: boolean): string {
+  if (total === null) return '—';
+  return complete ? String(total) : `At least ${total}`;
+}
+
+/** Band for display, marked provisional while items are unanswered. */
+export function gradedBandLabel(band: RiskBand, complete: boolean): string {
+  const label = riskBandLabel(band);
+  if (band === '' || complete) return label;
+  // The label's score range would read as the total, which is not known yet.
+  const name = label.replace(/ \(.*\)$/, '');
+  return band === 'high' ? `${name} (provisional)` : `At least ${name.toLowerCase()} (provisional)`;
 }
 
 /**

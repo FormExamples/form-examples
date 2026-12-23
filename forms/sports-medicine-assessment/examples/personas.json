@@ -91,7 +91,7 @@
           "normalStrengthBilateral": "yes"
         },
         "neurologicalConcussionBaseline": {
-          "totalConcussions": null,
+          "totalConcussions": 0,
           "concussionLastSixMonths": "no",
           "mostRecentConcussionDate": "",
           "ongoingPostConcussiveSymptoms": "no",
@@ -121,6 +121,7 @@
       },
       "expected": {
         "clearance": "cleared",
+        "provisional": false,
         "firedRules": [],
         "additionalFlags": []
       }
@@ -209,7 +210,7 @@
           "normalStrengthBilateral": "yes"
         },
         "neurologicalConcussionBaseline": {
-          "totalConcussions": null,
+          "totalConcussions": 0,
           "concussionLastSixMonths": "no",
           "mostRecentConcussionDate": "",
           "ongoingPostConcussiveSymptoms": "no",
@@ -239,6 +240,7 @@
       },
       "expected": {
         "clearance": "conditional",
+        "provisional": false,
         "firedRules": [
           {
             "id": "PPE-001",
@@ -334,7 +336,7 @@
           "normalStrengthBilateral": "yes"
         },
         "neurologicalConcussionBaseline": {
-          "totalConcussions": null,
+          "totalConcussions": 0,
           "concussionLastSixMonths": "no",
           "mostRecentConcussionDate": "",
           "ongoingPostConcussiveSymptoms": "no",
@@ -364,6 +366,7 @@
       },
       "expected": {
         "clearance": "not-cleared",
+        "provisional": false,
         "firedRules": [
           {
             "id": "PPE-030",
@@ -378,6 +381,132 @@
             "category": "Cardiovascular",
             "message": "Chest pain with exertion — urgent cardiology evaluation before any sport.",
             "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "cardiac-questions-skipped",
+      "description": "A healthy athlete with every answered question reassuring, but exertional chest pain, syncope and family sudden death were skipped — expect clearance withheld, not cleared.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "male",
+          "weight": null,
+          "height": null,
+          "bmi": null,
+          "emergencyContactName": "",
+          "emergencyContactPhone": ""
+        },
+        "sportPositionDetails": {
+          "primarySport": "football",
+          "primaryPosition": "",
+          "contactLevel": "high",
+          "secondarySports": "",
+          "competitiveLevel": "",
+          "hoursPerWeek": null,
+          "previousClearanceIssue": "",
+          "previousClearanceDetails": ""
+        },
+        "medicalHistory": {
+          "chronicIllness": "no",
+          "chronicIllnessDetails": "",
+          "currentMedications": "",
+          "currentMedicationDetails": "",
+          "allergiesKnown": "",
+          "allergyDetails": "",
+          "priorSurgery": "",
+          "priorSurgeryDetails": "",
+          "hospitalisedLastYear": "no",
+          "asthmaOrExerciseInducedBronchospasm": "no",
+          "diabetes": "no",
+          "sickleCellTraitOrDisease": "no",
+          "heatIllnessHistory": "no",
+          "eatingDisorderHistory": "no"
+        },
+        "familyHistory": {
+          "suddenCardiacDeathUnder50": "",
+          "suddenCardiacDeathRelation": "",
+          "hypertrophicCardiomyopathy": "no",
+          "marfanSyndrome": "no",
+          "longQTSyndrome": "no",
+          "arrhythmiaOrPacemaker": "no",
+          "unexplainedSeizureOrFainting": "no"
+        },
+        "menstrualHistoryREDS": {
+          "applicable": false,
+          "ageAtMenarche": null,
+          "regularPeriods": "",
+          "amenorrhoeaSixMonths": "",
+          "cyclesLast12Months": null,
+          "restrictiveEatingPattern": "",
+          "stressFractureHistory": "",
+          "lowEnergyAvailabilityConcern": ""
+        },
+        "cardiovascularScreening": {
+          "chestPainWithExertion": "",
+          "unexplainedSyncope": "",
+          "excessiveBreathlessness": "no",
+          "palpitationsOrIrregularBeat": "no",
+          "highBloodPressureDiagnosis": "no",
+          "heartMurmurDetected": "no",
+          "restrictedActivityForHeart": "no",
+          "restingSystolic": 118,
+          "restingDiastolic": 74,
+          "restingHeartRate": 60
+        },
+        "musculoskeletalScreening": {
+          "uncorrectedMajorInjury": "no",
+          "majorInjuryDetails": "",
+          "jointInstability": "no",
+          "jointInstabilityDetails": "",
+          "ongoingPainOrSwelling": "no",
+          "chronicJointDisease": "",
+          "useBraceOrAssistiveDevice": "",
+          "fullRangeOfMotion": "yes",
+          "normalStrengthBilateral": "yes"
+        },
+        "neurologicalConcussionBaseline": {
+          "totalConcussions": 0,
+          "concussionLastSixMonths": "no",
+          "mostRecentConcussionDate": "",
+          "ongoingPostConcussiveSymptoms": "no",
+          "historyOfSeizures": "no",
+          "stinger": "no",
+          "historyOfHeadOrNeckSurgery": "",
+          "baselineHeadachesOrMigraine": ""
+        },
+        "visionSkin": {
+          "correctiveLensesWorn": "",
+          "monocularAthlete": "no",
+          "protectiveEyewearAvailable": "",
+          "activeSkinInfection": "",
+          "activeSkinInfectionDetails": "",
+          "herpesGladiatorum": "no",
+          "impetigoOrMRSA": "no",
+          "openWoundsOrLesions": "no"
+        },
+        "clearanceDecision": {
+          "preferredClearance": "",
+          "clearanceConditions": "",
+          "followUpRequired": "",
+          "clinicianName": "",
+          "clinicianSignatureDate": "",
+          "additionalNotes": ""
+        }
+      },
+      "expected": {
+        "clearance": "",
+        "provisional": false,
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Not yet answered: family sudden cardiac death, chest pain, syncope. \"Cleared\" is not given until these are answered.",
+            "priority": "medium"
           }
         ]
       }

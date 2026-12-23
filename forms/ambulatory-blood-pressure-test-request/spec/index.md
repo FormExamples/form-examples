@@ -55,6 +55,26 @@ regardless of the other axes (NICE NG136).
 | Clinic BP well below 140/90 with no labile / symptom indication | usually-not-appropriate |
 | Clinic BP ≥180/120 | same-day specialist review takes priority over routine ABPM |
 
+### Unanswered questions
+
+A safety question that nobody answered is not a pass. The suitability band depends on:
+
+- body mass index, which decides the cuff size
+- "All questions asked" (`symptoms.screenComplete`): the clinician confirms that the symptom and history questions were asked, so that an unticked box means "no"
+
+While any of these is open:
+
+- The lowest band (`ok`) is withheld: the band is `''`, shown as "Incomplete", and `R-SUIT-INCOMPLETE`
+  names the open questions.
+- An answer that raises the band raises it at once. Below `limited` it is shown as
+  "At least" and `provisional` is true, because another answer could still raise it.
+- The request is not accepted: "accept" becomes `query-referrer`.
+- The `F-UNANSWERED-001` flag (medium) lists the open questions.
+
+Appropriateness is not scored until the request says what is wanted and why: the score is
+`null` and its band `''`. The triage tier `routine` on a blank request is the default queue,
+not a finding.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

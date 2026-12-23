@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { DMFT_MAX, scoreDMFT } from './utils';
 
 /**
  * Detects additional flags that should be highlighted for the dentist,
@@ -139,6 +140,31 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-IMMUNOMED-001',
       category: 'Medication',
       message: `On immunosuppressants: ${data.currentMedications.immunosuppressantName || 'not specified'} - increased infection risk`,
+      priority: 'medium'
+    });
+  }
+
+  // DMFT counts not entered, or more teeth than there are
+  const { decayedTeeth, missingTeeth, filledTeeth } = data.dmftAssessment;
+  const blank = [
+    decayedTeeth === null ? 'decayed' : '',
+    missingTeeth === null ? 'missing' : '',
+    filledTeeth === null ? 'filled' : ''
+  ].filter((name) => name !== '');
+  if (blank.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete DMFT',
+      message: `Not entered: ${blank.join(', ')} teeth - the DMFT total is given only when all three counts are entered`,
+      priority: 'medium'
+    });
+  }
+  const { enteredTotal } = scoreDMFT(data.dmftAssessment);
+  if (enteredTotal > DMFT_MAX) {
+    flags.push({
+      id: 'FLAG-DMFT-RANGE-001',
+      category: 'DMFT Entry',
+      message: `The counts add up to ${enteredTotal} teeth, more than the ${DMFT_MAX} counted (third molars excluded) - check the entries`,
       priority: 'medium'
     });
   }

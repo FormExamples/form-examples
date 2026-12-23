@@ -72,4 +72,25 @@
     max={3600}
     unit="seconds"
   />
+
+  <RadioGroup
+    label="Is any body part held still for longer than 1 minute?"
+    name="staticPosture"
+    options={yesNo}
+    bind:value={r.staticPosture}
+  />
+
+  <RadioGroup
+    label="Are small-range actions repeated more than 4 times a minute (not walking)?"
+    name="repeatedSmallMovements"
+    options={yesNo}
+    bind:value={r.repeatedSmallMovements}
+  />
+
+  <RadioGroup
+    label="Does the action cause rapid large changes in posture, or an unstable base?"
+    name="rapidPostureChange"
+    options={yesNo}
+    bind:value={r.rapidPostureChange}
+  />
 </Fieldset>

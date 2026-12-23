@@ -26,20 +26,25 @@ in collaboration with researchers at the University of Toronto and McGill.
 3. The five highest-importance problems are carried forward.
 4. The client rates **performance** (1–10) and **satisfaction** (1–10)
    for each.
-5. Performance and satisfaction scores are averaged.
+5. Performance and satisfaction scores are averaged over the problems rated.
 
 ### Score interpretation
 
+COPM publishes no cut-offs. These categories are this form's own.
+
 | Score range | Interpretation |
 | --- | --- |
-| 1–4 | Significant performance / satisfaction issues |
+| Below 5 | Significant performance / satisfaction issues |
 | 5–7 | Moderate concerns |
-| 8–10 | Good performance / satisfaction |
+| Above 7 | Good performance / satisfaction |
 
 ### Clinically important change
 
-The published minimal clinically important difference (MCID) is a 2-point
-change on performance or satisfaction.
+The COPM manual treats a change of 2 points or more on performance or
+satisfaction as clinically important. A 2023 review found that this rests
+on opinion, not on data (McColl MA et al., *A Clinically Significant
+Difference on the COPM: A Review*, Can J Occup Ther, 2023. DOI:
+10.1177/00084174221142177). The form does not compute change.
 
 - Carswell A, McColl MA, Baptiste S, et al. *The Canadian Occupational
   Performance Measure: a research and clinical literature review.* Can J

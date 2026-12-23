@@ -262,7 +262,7 @@ function renderTableBody() {
       <td class="data-table-td">${esc(row.jobTitle)}</td>
       <td class="data-table-td">${esc(row.department)}</td>
       <td class="data-table-td"><span class="band-badge ${eligibilityClass(row.eligibilityBand)}">${esc(titleCase(row.eligibilityBand))}</span></td>
-      <td class="data-table-td"><span class="impact-badge ${impactClass(row.impactBand)}">${esc(titleCase(row.impactBand))}</span></td>
+      <td class="data-table-td"><span class="impact-badge ${impactClass(row.impactBand)}">${esc(titleCase(row.impactBand) || 'Incomplete')}</span></td>
       <td class="data-table-td"><span class="tier-badge ${priorityCls(row.priorityTier)}">${esc(titleCase(row.priorityTier))}</span></td>
       <td class="data-table-td"><span class="numeric-cell">${esc(row.completenessPercent)}%</span></td>
       <td class="data-table-td"><span class="band-badge ${recommendationClass(row.recommendation)}">${esc(titleCase(row.recommendation))}</span></td>

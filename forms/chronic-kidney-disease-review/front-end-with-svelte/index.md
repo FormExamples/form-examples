@@ -41,7 +41,7 @@ there is no numeric score.
   &lt; 15 → G5.
 - Albuminuria: ACR &lt; 3 → A1; 3–30 → A2; &gt; 30 → A3.
 - KDIGO risk zone: the G × A heat-map (spec §4).
-- Blood-pressure target: 130/80 mmHg with ACR ≥ 70 or diabetes; else 140/90.
+- Blood-pressure target: 130/80 mmHg with ACR ≥ 70; else 140/90.
 - Review completeness: eGFR is the gate; complete when all bundle items (eGFR,
   ACR, BP, medication review, core bloods) are documented; incomplete when eGFR
   is missing or ≥ 2 items are missing; else partial.

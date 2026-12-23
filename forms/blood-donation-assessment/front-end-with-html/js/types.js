@@ -145,7 +145,7 @@
  */
 
 /**
- * @typedef {'eligible' | 'temporarily-deferred' | 'permanently-deferred'} EligibilityStatus
+ * @typedef {'eligible' | 'temporarily-deferred' | 'permanently-deferred' | ''} EligibilityStatus
  */
 
 /**
@@ -162,12 +162,13 @@
  * @property {string} id
  * @property {string} category
  * @property {string} message
- * @property {'urgent' | 'high' | 'medium' | 'low'} priority
+ * @property {'critical' | 'high' | 'medium' | 'low'} priority
  */
 
 /**
  * @typedef {Object} GradingResult
  * @property {EligibilityStatus} eligibilityStatus
+ * @property {boolean} provisional
  * @property {string} deferralWindow
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
@@ -297,7 +298,7 @@ function eligibilityLabel(status) {
     case 'eligible': return 'Eligible to Donate';
     case 'temporarily-deferred': return 'Temporarily Deferred';
     case 'permanently-deferred': return 'Permanently Deferred';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 

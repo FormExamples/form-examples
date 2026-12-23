@@ -13,7 +13,7 @@ Estimates 10-year risk of hard coronary heart disease events (myocardial infarct
 
 ## Scoring system
 
-- **Instrument**: Framingham Hard CHD Risk Score (Wilson 1998 / ATP III)
+- **Instrument**: Framingham Hard CHD Risk Score (ATP III equation, 2002)
 - **Range**: 10-year risk as percentage (< 1 % - 30 %+)
 - **Categories**:
   - Low: < 10 %

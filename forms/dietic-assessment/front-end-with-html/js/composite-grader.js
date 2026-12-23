@@ -36,8 +36,56 @@ function deriveRecommendation(compositeRisk) {
     case 'critical': return 'urgent-referral';
     case 'high': return 'dietetic-treatment-plan';
     case 'moderate': return 'observe-and-rescreen';
-    default: return 'routine-care';
+    case 'low': return 'routine-care';
+    default: return '';
   }
+}
+
+/** The answers still missing before a low composite risk can be reported, in words. */
+function missingInputs(
+  data,
+  must,
+  glim,
+  refeeding,
+  age
+) {
+  const missing = [];
+  const need = (label, unanswered) => {
+    if (unanswered) missing.push(label);
+  };
+  need('body mass index or mid-upper-arm circumference', must.bmiScore === null);
+  need('weight loss', must.weightLossScore === null);
+  need('acute disease effect', must.acuteDiseaseScore === null);
+  need(
+    'days of little or no intake',
+    num(data.screening.daysOfNegligibleIntake) === null &&
+      data.screening.noNutritionalIntakeOver5Days !== 'no'
+  );
+  need(
+    'proportion of usual intake',
+    num(data.dietaryRecall.proportionOfUsualIntakePercent) === null
+  );
+  need(
+    'swallowing difficulty',
+    data.gastrointestinal.dysphagia === '' && data.gastrointestinal.dysphagiaScreenOutcome === ''
+  );
+  // The rest only matter where the other answers leave the result open.
+  need('acute illness', glim.diagnosis === '' && data.screening.acutelyIll === '');
+  need('date of birth', glim.diagnosis === '' && age === null);
+  const refeedingOpen = refeeding.risk === '';
+  need(
+    'measured height and weight (for refeeding risk)',
+    refeedingOpen && must.bmi === null && must.bmiScore !== null && must.bmiScore > 0
+  );
+  need(
+    'earlier weight (for refeeding risk)',
+    refeedingOpen &&
+      must.weightLossPercent === null &&
+      must.weightLossScore !== null &&
+      must.weightLossScore > 0
+  );
+  need('alcohol intake', refeedingOpen && num(data.hydration.alcoholUnitsPerWeek) === null);
+  return missing;
 }
 
 /**
@@ -47,14 +95,14 @@ function deriveRecommendation(compositeRisk) {
  *
  * @param {object} data - the assessment data model from emptyAssessment()
  * @returns {{
- *   mustBmiScore:number, mustWeightLossScore:number, mustAcuteDiseaseScore:number,
- *   mustScore:number, mustRisk:string, mustIsEstimated:boolean,
+ *   mustBmiScore:number|null, mustWeightLossScore:number|null, mustAcuteDiseaseScore:number|null,
+ *   mustScore:number|null, mustMinimumScore:number, mustRisk:string, mustIsEstimated:boolean,
  *   bmi:number|null, weightLossPercent:number|null,
  *   glimPhenotypicCriteria:string[], glimEtiologicCriteria:string[], glimDiagnosis:string,
  *   nrs2002Score:number|null, sarcfScore:number|null, scoffScore:number|null,
  *   refeedingRisk:string,
  *   energyRequirementKcal:number|null, proteinRequirementG:number|null,
- *   computedCompositeRisk:string, finalCompositeRisk:string, overrideReason:string,
+ *   computedCompositeRisk:string, finalCompositeRisk:string, compositeProvisional:boolean, overrideReason:string,
  *   recommendation:string, firedRules:object[], flags:object[]
  * }}
  */
@@ -93,7 +141,8 @@ function calculateNutritionRisk(data) {
   if (glim.diagnosis === 'severe') computedCompositeRisk = worse(computedCompositeRisk, 'critical');
   else if (glim.diagnosis === 'moderate') computedCompositeRisk = worse(computedCompositeRisk, 'high');
 
-  if (refeeding.risk !== 'none') computedCompositeRisk = worse(computedCompositeRisk, 'critical');
+  if (refeeding.risk === 'high' || refeeding.risk === 'highest')
+    computedCompositeRisk = worse(computedCompositeRisk, 'critical');
 
   if (nrs2002Score !== null && nrs2002Score >= 3) {
     computedCompositeRisk = worse(computedCompositeRisk, 'high');
@@ -127,11 +176,19 @@ function calculateNutritionRisk(data) {
       'An unsafe or unassessed swallow carries an aspiration risk.'));
   }
 
+  // Low is reassuring, so it waits for the answers that could raise it.
+  const missing = missingInputs(data, must, glim, refeeding, age);
+  if (computedCompositeRisk === 'low' && missing.length > 0) computedCompositeRisk = '';
+
   // --- Dietitian override ---------------------------------------------------
   // The override changes the risk category only. Safety flags are computed
   // independently below and are always reported.
   const override = data.plan.overrideCompositeRisk;
   const finalCompositeRisk = RISK_ORDER.includes(override) ? override : computedCompositeRisk;
+  const compositeProvisional =
+    missing.length > 0 &&
+    finalCompositeRisk === computedCompositeRisk &&
+    (computedCompositeRisk === 'moderate' || computedCompositeRisk === 'high');
   const overrideReason = finalCompositeRisk !== computedCompositeRisk
     ? data.plan.overrideReason
     : '';
@@ -142,7 +199,8 @@ function calculateNutritionRisk(data) {
     sarcf,
     scoff,
     refeedingRisk: refeeding.risk,
-    age
+    age,
+    missing
   });
 
   return {
@@ -150,6 +208,7 @@ function calculateNutritionRisk(data) {
     mustWeightLossScore: must.weightLossScore,
     mustAcuteDiseaseScore: must.acuteDiseaseScore,
     mustScore: must.total,
+    mustMinimumScore: must.minimumTotal,
     mustRisk: must.risk,
     mustIsEstimated: must.estimated,
     bmi: must.bmi,
@@ -166,6 +225,7 @@ function calculateNutritionRisk(data) {
     proteinRequirementG: num(data.screening.proteinRequirementG),
     computedCompositeRisk,
     finalCompositeRisk,
+    compositeProvisional,
     overrideReason,
     recommendation: deriveRecommendation(finalCompositeRisk),
     firedRules,
@@ -173,4 +233,4 @@ function calculateNutritionRisk(data) {
   };
 }
 
-export { calculateNutritionRisk, deriveRecommendation, worse, mustContribution, RISK_ORDER };
+export { calculateNutritionRisk, missingInputs, deriveRecommendation, worse, mustContribution, RISK_ORDER };

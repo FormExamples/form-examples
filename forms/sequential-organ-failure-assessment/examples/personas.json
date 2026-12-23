@@ -1,16 +1,11 @@
 {
   "engine": "front-end-with-html",
   "graderHint": "calculateSofaGrade",
-  "flagsHint": "detectFlaggedIssues",
-  "flagsArgs": [
-    "state",
-    "result"
-  ],
-  "note": "Realistic filled-in states in the scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.flaggedIssues via flagsHint \"detectFlaggedIssues\" with flagsArgs [\"state\",\"result\"], mirroring form-app.js's call detectFlaggedIssues(state, grade); the wall clock is frozen at the oracle's default while grading.",
+  "note": "Realistic filled-in states in the scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`; it was worked out by hand first from spec/index.md §4.",
   "personas": [
     {
       "name": "low",
-      "description": "Mild single-system derangements across all six organs (total SOFA 3): low predicted mortality band.",
+      "description": "Mild single-system derangements across all six organs (total SOFA 3): low predicted mortality band. No baseline recorded and infection ruled out, so no Sepsis-3 finding.",
       "state": {
         "context": {
           "assessorName": "",
@@ -68,7 +63,9 @@
         },
         "totalSofa": 3,
         "complete": true,
-        "deltaSofa": null,
+        "missingItems": [],
+        "deltaSofa": 3,
+        "baselineAssumed": true,
         "mortalityBand": "low",
         "sepsis3": false,
         "firedRules": [
@@ -119,14 +116,21 @@
             "parameter": "total",
             "points": null,
             "category": "total-score",
-            "description": "Total SOFA 3 of 24."
+            "description": "Total SOFA: 3 of 24."
+          },
+          {
+            "id": "R-DELTA-01",
+            "parameter": "delta",
+            "points": null,
+            "category": "delta-sofa",
+            "description": "Delta-SOFA: +3 versus an assumed baseline of 0 (none recorded)."
           },
           {
             "id": "R-BAND-01",
             "parameter": "band",
             "points": null,
             "category": "mortality-band",
-            "description": "Total 3 — low mortality-risk band."
+            "description": "Mortality-risk band: Low."
           }
         ],
         "flaggedIssues": []
@@ -134,7 +138,7 @@
     },
     {
       "name": "high",
-      "description": "Multi-organ dysfunction — ventilated P/F 180, platelets 45, bilirubin 60, MAP 65, GCS 13, creatinine 200 (total SOFA 12): high predicted mortality band.",
+      "description": "Multi-organ dysfunction — ventilated P/F 180, platelets 45, bilirubin 60, MAP 65, GCS 13, creatinine 200 (total SOFA 12): high predicted mortality band. Infection suspected and no baseline recorded: Sepsis-3 assumes 0, so delta is +12 and the criterion is met.",
       "state": {
         "context": {
           "assessorName": "",
@@ -192,9 +196,11 @@
         },
         "totalSofa": 12,
         "complete": true,
-        "deltaSofa": null,
+        "missingItems": [],
+        "deltaSofa": 12,
+        "baselineAssumed": true,
         "mortalityBand": "high",
-        "sepsis3": false,
+        "sepsis3": true,
         "firedRules": [
           {
             "id": "R-RESPIRATION-3",
@@ -243,14 +249,28 @@
             "parameter": "total",
             "points": null,
             "category": "total-score",
-            "description": "Total SOFA 12 of 24."
+            "description": "Total SOFA: 12 of 24."
+          },
+          {
+            "id": "R-DELTA-01",
+            "parameter": "delta",
+            "points": null,
+            "category": "delta-sofa",
+            "description": "Delta-SOFA: +12 versus an assumed baseline of 0 (none recorded)."
           },
           {
             "id": "R-BAND-01",
             "parameter": "band",
             "points": null,
             "category": "mortality-band",
-            "description": "Total 12 — high mortality-risk band."
+            "description": "Mortality-risk band: High."
+          },
+          {
+            "id": "R-SEPSIS-01",
+            "parameter": "sepsis",
+            "points": null,
+            "category": "sepsis-criterion",
+            "description": "Suspected infection with delta-SOFA >= 2 — meets the Sepsis-3 criterion."
           }
         ],
         "flaggedIssues": [
@@ -260,6 +280,13 @@
             "priority": "high",
             "description": "Two or more systems severely dysfunctional (sub-score >= 3): Respiration, Coagulation.",
             "suggestedAction": "Manage as multi-organ dysfunction: senior critical-care input, source control, and consideration of full organ support."
+          },
+          {
+            "id": "F-RISING-SOFA-001",
+            "category": "rising-sofa",
+            "priority": "high",
+            "description": "Delta-SOFA +12 versus an assumed baseline of 0 (none recorded) — deteriorating organ function.",
+            "suggestedAction": "Meets the Sepsis-3 criterion: commence the sepsis six and escalate to critical care."
           },
           {
             "id": "F-HIGH-MORTALITY-RISK-001",
@@ -331,7 +358,9 @@
         },
         "totalSofa": 23,
         "complete": true,
+        "missingItems": [],
         "deltaSofa": 21,
+        "baselineAssumed": false,
         "mortalityBand": "extreme",
         "sepsis3": true,
         "firedRules": [
@@ -382,21 +411,21 @@
             "parameter": "total",
             "points": null,
             "category": "total-score",
-            "description": "Total SOFA 23 of 24."
+            "description": "Total SOFA: 23 of 24."
           },
           {
             "id": "R-DELTA-01",
             "parameter": "delta",
             "points": null,
             "category": "delta-sofa",
-            "description": "Delta-SOFA +21 versus baseline 2."
+            "description": "Delta-SOFA: +21 versus baseline 2."
           },
           {
             "id": "R-BAND-01",
             "parameter": "band",
             "points": null,
             "category": "mortality-band",
-            "description": "Total 23 — extreme mortality-risk band."
+            "description": "Mortality-risk band: Extreme."
           },
           {
             "id": "R-SEPSIS-01",
@@ -425,14 +454,14 @@
             "id": "F-RISING-SOFA-001",
             "category": "rising-sofa",
             "priority": "high",
-            "description": "Delta-SOFA +21 versus baseline — deteriorating organ function.",
+            "description": "Delta-SOFA +21 versus baseline 2 — deteriorating organ function.",
             "suggestedAction": "Meets the Sepsis-3 criterion: commence the sepsis six and escalate to critical care."
           },
           {
             "id": "F-MARKED-DETERIORATION-001",
             "category": "marked-deterioration",
             "priority": "high",
-            "description": "Delta-SOFA +21 over the interval — marked deterioration.",
+            "description": "Delta-SOFA +21 versus baseline 2 — marked deterioration over the interval.",
             "suggestedAction": "Urgent review: a rapidly rising SOFA over the first 48 hours predicts a mortality of at least 50%."
           },
           {
@@ -441,6 +470,315 @@
             "priority": "high",
             "description": "Total SOFA 23 of 24 — high predicted ICU mortality.",
             "suggestedAction": "Ensure ceilings of care and treatment-escalation plans are documented and discussed with the patient / family."
+          }
+        ]
+      }
+    },
+    {
+      "name": "sepsis-baseline-not-recorded",
+      "description": "Reference case from the published SOFA table, scored by hand: P/F 90/0.4 = 225 (2), platelets 90 (2), bilirubin 40 (2), MAP 65 (1), GCS 14 (1), creatinine 130 (1) = 9. Infection suspected, baseline not recorded: Sepsis-3 (JAMA 2016) assumes 0, so the rise of 9 meets the criterion.",
+      "state": {
+        "context": {
+          "assessorName": "",
+          "assessorRole": "intensivist",
+          "assessorRegistrationNumber": "",
+          "assessedAt": "",
+          "careLocation": "icu",
+          "hoursSinceAdmission": null
+        },
+        "baseline": {
+          "patientIdentifier": "",
+          "ageYears": 66,
+          "sex": "male",
+          "admissionDiagnosis": "",
+          "suspectedInfection": "yes",
+          "baselineSofaTotal": null
+        },
+        "respiration": {
+          "pao2": 90,
+          "fio2": 0.4,
+          "pao2Fio2Ratio": null,
+          "respiratorySupport": "cpap"
+        },
+        "coagulation": {
+          "platelets": 90
+        },
+        "liver": {
+          "bilirubin": 40
+        },
+        "cardiovascular": {
+          "map": 65,
+          "vasopressor": "none",
+          "vasopressorDose": null
+        },
+        "cns": {
+          "glasgowComaScale": 14,
+          "sedated": "no"
+        },
+        "renal": {
+          "creatinine": 130,
+          "urineOutput": null
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "subScores": {
+          "respiration": 2,
+          "coagulation": 2,
+          "liver": 2,
+          "cardiovascular": 1,
+          "cns": 1,
+          "renal": 1
+        },
+        "totalSofa": 9,
+        "complete": true,
+        "missingItems": [],
+        "deltaSofa": 9,
+        "baselineAssumed": true,
+        "mortalityBand": "moderate",
+        "sepsis3": true,
+        "firedRules": [
+          {
+            "id": "R-RESPIRATION-2",
+            "parameter": "respiration",
+            "points": 2,
+            "category": "threshold-band",
+            "description": "PaO2/FiO2 225 mmHg — respiration sub-score 2."
+          },
+          {
+            "id": "R-COAGULATION-2",
+            "parameter": "coagulation",
+            "points": 2,
+            "category": "threshold-band",
+            "description": "Platelets 90 x10^9/L — coagulation sub-score 2."
+          },
+          {
+            "id": "R-LIVER-2",
+            "parameter": "liver",
+            "points": 2,
+            "category": "threshold-band",
+            "description": "Bilirubin 40 umol/L — liver sub-score 2."
+          },
+          {
+            "id": "R-CARDIOVASCULAR-1",
+            "parameter": "cardiovascular",
+            "points": 1,
+            "category": "threshold-band",
+            "description": "Cardiovascular sub-score 1 (driven by MAP)."
+          },
+          {
+            "id": "R-CNS-1",
+            "parameter": "cns",
+            "points": 1,
+            "category": "threshold-band",
+            "description": "Glasgow Coma Scale 14 — CNS sub-score 1."
+          },
+          {
+            "id": "R-RENAL-1",
+            "parameter": "renal",
+            "points": 1,
+            "category": "threshold-band",
+            "description": "Renal sub-score 1 (driven by creatinine)."
+          },
+          {
+            "id": "R-TOTAL-01",
+            "parameter": "total",
+            "points": null,
+            "category": "total-score",
+            "description": "Total SOFA: 9 of 24."
+          },
+          {
+            "id": "R-DELTA-01",
+            "parameter": "delta",
+            "points": null,
+            "category": "delta-sofa",
+            "description": "Delta-SOFA: +9 versus an assumed baseline of 0 (none recorded)."
+          },
+          {
+            "id": "R-BAND-01",
+            "parameter": "band",
+            "points": null,
+            "category": "mortality-band",
+            "description": "Mortality-risk band: Moderate."
+          },
+          {
+            "id": "R-SEPSIS-01",
+            "parameter": "sepsis",
+            "points": null,
+            "category": "sepsis-criterion",
+            "description": "Suspected infection with delta-SOFA >= 2 — meets the Sepsis-3 criterion."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-RISING-SOFA-001",
+            "category": "rising-sofa",
+            "priority": "high",
+            "description": "Delta-SOFA +9 versus an assumed baseline of 0 (none recorded) — deteriorating organ function.",
+            "suggestedAction": "Meets the Sepsis-3 criterion: commence the sepsis six and escalate to critical care."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-blood-tests-awaited",
+      "description": "Partly answered: ventilated P/F 180 (3) and platelets 90 (2), four systems blank. Total at least 5, so the rise of at least 5 already meets Sepsis-3; the low mortality band of a total of 5 is withheld as Incomplete.",
+      "state": {
+        "context": {
+          "assessorName": "",
+          "assessorRole": "intensivist",
+          "assessorRegistrationNumber": "",
+          "assessedAt": "",
+          "careLocation": "icu",
+          "hoursSinceAdmission": null
+        },
+        "baseline": {
+          "patientIdentifier": "",
+          "ageYears": 66,
+          "sex": "male",
+          "admissionDiagnosis": "",
+          "suspectedInfection": "yes",
+          "baselineSofaTotal": null
+        },
+        "respiration": {
+          "pao2": null,
+          "fio2": null,
+          "pao2Fio2Ratio": 180,
+          "respiratorySupport": "ventilated"
+        },
+        "coagulation": {
+          "platelets": 90
+        },
+        "liver": {
+          "bilirubin": null
+        },
+        "cardiovascular": {
+          "map": null,
+          "vasopressor": "",
+          "vasopressorDose": null
+        },
+        "cns": {
+          "glasgowComaScale": null,
+          "sedated": ""
+        },
+        "renal": {
+          "creatinine": null,
+          "urineOutput": null
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "subScores": {
+          "respiration": 3,
+          "coagulation": 2,
+          "liver": null,
+          "cardiovascular": null,
+          "cns": null,
+          "renal": null
+        },
+        "totalSofa": 5,
+        "complete": false,
+        "missingItems": [
+          "bilirubin",
+          "mean arterial pressure",
+          "vasopressor use",
+          "Glasgow Coma Scale",
+          "creatinine"
+        ],
+        "deltaSofa": 5,
+        "baselineAssumed": true,
+        "mortalityBand": "",
+        "sepsis3": true,
+        "firedRules": [
+          {
+            "id": "R-RESPIRATION-3",
+            "parameter": "respiration",
+            "points": 3,
+            "category": "threshold-band",
+            "description": "PaO2/FiO2 180 mmHg — respiration sub-score 3."
+          },
+          {
+            "id": "R-COAGULATION-2",
+            "parameter": "coagulation",
+            "points": 2,
+            "category": "threshold-band",
+            "description": "Platelets 90 x10^9/L — coagulation sub-score 2."
+          },
+          {
+            "id": "R-LIVER-NA",
+            "parameter": "liver",
+            "points": null,
+            "category": "threshold-band",
+            "description": "Liver not scored — bilirubin unavailable."
+          },
+          {
+            "id": "R-CARDIOVASCULAR-NA",
+            "parameter": "cardiovascular",
+            "points": null,
+            "category": "threshold-band",
+            "description": "Cardiovascular not scored — mean arterial pressure and vasopressor use not recorded."
+          },
+          {
+            "id": "R-CNS-NA",
+            "parameter": "cns",
+            "points": null,
+            "category": "threshold-band",
+            "description": "CNS not scored — Glasgow Coma Scale unavailable."
+          },
+          {
+            "id": "R-RENAL-NA",
+            "parameter": "renal",
+            "points": null,
+            "category": "threshold-band",
+            "description": "Renal not scored — creatinine not recorded."
+          },
+          {
+            "id": "R-TOTAL-01",
+            "parameter": "total",
+            "points": null,
+            "category": "total-score",
+            "description": "Total SOFA: at least 5 of 24."
+          },
+          {
+            "id": "R-DELTA-01",
+            "parameter": "delta",
+            "points": null,
+            "category": "delta-sofa",
+            "description": "Delta-SOFA: at least +5 versus an assumed baseline of 0 (none recorded)."
+          },
+          {
+            "id": "R-BAND-01",
+            "parameter": "band",
+            "points": null,
+            "category": "mortality-band",
+            "description": "Mortality-risk band: Incomplete."
+          },
+          {
+            "id": "R-SEPSIS-01",
+            "parameter": "sepsis",
+            "points": null,
+            "category": "sepsis-criterion",
+            "description": "Suspected infection with delta-SOFA >= 2 — meets the Sepsis-3 criterion."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-RISING-SOFA-001",
+            "category": "rising-sofa",
+            "priority": "high",
+            "description": "Delta-SOFA at least +5 versus an assumed baseline of 0 (none recorded) — deteriorating organ function.",
+            "suggestedAction": "Meets the Sepsis-3 criterion: commence the sepsis six and escalate to critical care."
+          },
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "medium",
+            "description": "Not recorded: bilirubin, mean arterial pressure, vasopressor use, Glasgow Coma Scale, creatinine — the total may understate risk.",
+            "suggestedAction": "Record the missing physiology / laboratory value(s) and re-score."
           }
         ]
       }

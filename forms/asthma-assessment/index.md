@@ -6,7 +6,7 @@ Asthma control evaluation using the ACT (Asthma Control Test) scoring instrument
 
 - **Instrument**: ACT Score (Asthma Control Test)
 - **Range**: 5-25
-- **Categories**: <=15 = Not well controlled, 16-19 = Not well controlled, 20-25 = Well controlled
+- **Categories**: 5-15 = Very poorly controlled, 16-19 = Not well controlled, 20-24 = Well controlled, could be better, 25 = Well controlled
 
 ## Steps
 

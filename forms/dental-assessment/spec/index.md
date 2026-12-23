@@ -17,12 +17,30 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 ## 3. Scoring system
 
 - **Instrument**: DMFT (Decayed, Missing, Filled Teeth) Index
-- **Range**: 0-28 (for permanent teeth)
-- **Categories**:
+- **Range**: 0-28 (permanent teeth, third molars excluded)
+- **Counts**:
   - D: Number of decayed teeth
-  - M: Number of missing teeth
+  - M: Number of teeth missing because of caries
   - F: Number of filled teeth
   - Total DMFT: Sum of D + M + F
+- **Caries-experience groups**: caries-free 0, very low 1-5, low 6-10, moderate
+  11-15, high 16-20, very high 21-28. These are this form's own. The WHO levels
+  apply to the mean DMFT of a population, not to one patient. DMFT measures past
+  and present caries, not the risk of new caries
+
+Rules for the engines:
+
+- `dmftScore` is `null` until all three counts are entered (0 is an answer), and
+  when the counts add up to more than 28. `enteredTotal` is the sum so far.
+- While a count is blank, "caries-free" and "very low" are withheld (`''`, shown
+  as "Incomplete"). A higher group is shown as soon as the counts reach it, with
+  `provisional: true`, because a blank count can only raise the total.
+- `FLAG-INCOMPLETE-001` (medium) names the blank counts.
+  `FLAG-DMFT-RANGE-001` (medium) asks for a check when the counts exceed 28.
+- Rules `DMFT-001` to `DMFT-006` fire only on a final total.
+
+Sources: Klein, Palmer and Knutson (1938), *Public Health Rep* 53 751-65; World
+Health Organization, *Oral Health Surveys: Basic Methods*, 5th edition (2013).
 
 ## 4. Inputs and outputs
 

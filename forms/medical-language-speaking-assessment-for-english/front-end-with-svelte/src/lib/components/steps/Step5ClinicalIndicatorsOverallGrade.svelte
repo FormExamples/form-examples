@@ -1,147 +1,55 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import {
-    linguisticTotal,
-    communicationTotal,
-    rawToScore,
-    scoreToGrade,
-    gradeLabel,
-    gradeColor,
-    COMMUNICATION_MAX
-  } from '#lib/engine/utils.js';
+  import { clinicalCriteria } from '#lib/engine/rules.js';
+  import { gradeOET } from '#lib/engine/oet-grader.js';
+  import { gradeLabel, gradeText, scoreText } from '#lib/engine/utils.js';
+  import { gradeColor } from '#lib/config/grade-color.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
-  const d = assessment.data.clinicalCommunication;
-  const bands = [0, 1, 2, 3];
-
-  const commTotal = $derived(communicationTotal(d));
-  const score = $derived(
-    rawToScore(linguisticTotal(assessment.data.linguisticCriteria) + commTotal)
-  );
-  const grade = $derived(scoreToGrade(score));
+  const d = assessment.data.clinicalIndicators;
+  const grading = $derived(gradeOET(assessment.data));
 </script>
 
 <Fieldset legend="Clinical communication indicators">
   <p class="hint">
-    Rate each clinical-communication criterion on the 0-3 band scale. Band 2 is the competent
-    threshold; band 3 indicates adept, patient-centred communication.
+    Rate each indicator from 0 to 3 over both role-plays. 0 is not demonstrated; 1 partial; 2
+    satisfactory; 3 a high standard.
   </p>
-
-  <Field
-    label="Relationship-building"
-    description="Initiating, building rapport and demonstrating empathy"
-  >
-    <RadioGroup label="Relationship-building band">
-      {#each bands as n (n)}
-        <label>
-          <input
-            type="radio"
-            class="radio-input"
-            id={n === 0 ? 'relationshipBuilding' : undefined}
-            name="relationshipBuilding"
-            value={n}
-            bind:group={d.relationshipBuilding}
-          />
-          {n}
-        </label>
-      {/each}
-    </RadioGroup>
-  </Field>
-
-  <Field
-    label="Understanding the patient's perspective"
-    description="Eliciting and responding to concerns and expectations"
-  >
-    <RadioGroup label="Understanding patient perspective band">
-      {#each bands as n (n)}
-        <label>
-          <input
-            type="radio"
-            class="radio-input"
-            name="understandingPatientPerspective"
-            value={n}
-            bind:group={d.understandingPatientPerspective}
-          />
-          {n}
-        </label>
-      {/each}
-    </RadioGroup>
-  </Field>
-
-  <Field
-    label="Providing structure"
-    description="Sequencing, signposting and managing the consultation"
-  >
-    <RadioGroup label="Providing structure band">
-      {#each bands as n (n)}
-        <label>
-          <input
-            type="radio"
-            class="radio-input"
-            name="providingStructure"
-            value={n}
-            bind:group={d.providingStructure}
-          />
-          {n}
-        </label>
-      {/each}
-    </RadioGroup>
-  </Field>
-
-  <Field label="Information-gathering" description="Open and closed questioning, clarification">
-    <RadioGroup label="Information-gathering band">
-      {#each bands as n (n)}
-        <label>
-          <input
-            type="radio"
-            class="radio-input"
-            name="informationGathering"
-            value={n}
-            bind:group={d.informationGathering}
-          />
-          {n}
-        </label>
-      {/each}
-    </RadioGroup>
-  </Field>
-
-  <Field
-    label="Information-giving"
-    description="Clear explanation and checking patient understanding"
-  >
-    <RadioGroup label="Information-giving band">
-      {#each bands as n (n)}
-        <label>
-          <input
-            type="radio"
-            class="radio-input"
-            name="informationGiving"
-            value={n}
-            bind:group={d.informationGiving}
-          />
-          {n}
-        </label>
-      {/each}
-    </RadioGroup>
-  </Field>
-
-  <Field label="Examiner comments" inputId="examinerComments">
+  {#each clinicalCriteria() as c (c.id)}
+    <Field label={c.label} description={c.description}>
+      <RadioGroup label="{c.label}, 0 to 3">
+        {#each c.anchors as a (a.value)}
+          <label title={a.description}>
+            <input
+              type="radio"
+              class="radio-input"
+              name="clinicalIndicators-{c.dataField}"
+              value={a.value}
+              bind:group={d[c.dataField]}
+            />
+            {a.label}
+          </label>
+        {/each}
+      </RadioGroup>
+    </Field>
+  {/each}
+  <Field label="Overall examiner notes" inputId="clinicalIndicators-examinerNotes">
     <TextAreaInput
-      id="examinerComments"
-      label="Examiner comments"
-      rows={3}
-      bind:value={d.examinerComments}
+      id="clinicalIndicators-examinerNotes"
+      label="Overall examiner notes"
+      rows={4}
+      bind:value={d.examinerNotes}
     />
   </Field>
-
-  <p class="subtotal">Communication subtotal: <strong>{commTotal} / {COMMUNICATION_MAX}</strong></p>
+  <p class="subtotal">Clinical total: <strong>{scoreText(grading.clinicalTotal, 15)}</strong></p>
 </Fieldset>
 
-<div class="grade-preview rounded-xl border-2 p-4 text-center {gradeColor(grade)}">
-  <div class="text-sm font-medium opacity-80">Provisional result (updates as you rate)</div>
-  <div class="mt-1 text-2xl font-bold">{score} / 500 — {gradeLabel(grade)}</div>
+<div class="grade-preview rounded-xl border-2 p-4 text-center {gradeColor(grading.grade)}">
+  <div class="text-sm font-medium opacity-80">Result so far (updates as you rate)</div>
+  <div class="mt-1 text-2xl font-bold">{gradeText(grading)}</div>
+  <div class="mt-1 text-sm">{gradeLabel(grading.grade)}</div>
 </div>
 
 <style>

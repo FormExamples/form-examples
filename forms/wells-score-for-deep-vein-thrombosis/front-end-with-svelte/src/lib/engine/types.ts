@@ -12,9 +12,10 @@ export type AgeBand = '18-39' | '40-64' | '65-74' | '75-84' | '85-plus' | '';
 export type Sex = 'female' | 'male' | 'intersex' | 'unknown' | '';
 export type SymptomaticLeg = 'left' | 'right' | '';
 export type YesNo = 'yes' | 'no' | '';
-export type TwoLevelBand = 'likely' | 'unlikely';
-export type ThreeLevelBand = 'low' | 'moderate' | 'high';
-export type RecommendedInvestigation = 'proximal-leg-vein-ultrasound' | 'd-dimer';
+/** Each band is '' while it is withheld because criteria are unanswered. */
+export type TwoLevelBand = 'likely' | 'unlikely' | '';
+export type ThreeLevelBand = 'low' | 'moderate' | 'high' | '';
+export type RecommendedInvestigation = 'proximal-leg-vein-ultrasound' | 'd-dimer' | '';
 export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — assessment context. */
@@ -120,12 +121,14 @@ export interface WellsRule {
 
 /** The full grading result for one assessment. */
 export interface GradingResult {
-  criterionPoints: Record<string, number>;
+  criterionPoints: Record<string, number | null>;
   /** Total Wells score, range −2..9. */
-  wellsScore: number;
+  wellsScore: number | null;
   twoLevelBand: TwoLevelBand;
   threeLevelBand: ThreeLevelBand;
   recommendedInvestigation: RecommendedInvestigation;
+  /** False while a criterion is unanswered. */
+  complete: boolean;
   firedCriteria: FiredCriterion[];
   flaggedIssues: FlaggedIssue[];
   timestamp: string;

@@ -4,7 +4,8 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    interpretationBandLabel,
+    interpretationBandDisplay,
+    scoreDisplay,
     interpretationBandColor,
     priorityLabel,
     priorityColor,
@@ -78,9 +79,9 @@
         result.interpretationBand
       )}"
     >
-      <div class="text-3xl font-bold">4AT {result.totalScore} of 12</div>
+      <div class="text-3xl font-bold">4AT: {scoreDisplay(result)}</div>
       <div class="mt-2 text-sm font-semibold">
-        {interpretationBandLabel(result.interpretationBand)}
+        {interpretationBandDisplay(result)}
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
@@ -101,6 +102,11 @@
           A score of 1 to 3 indicates <strong>possible cognitive impairment</strong>. Arrange
           further cognitive assessment and obtain a collateral history to distinguish delirium from
           established cognitive impairment.
+        </p>
+      {:else if result.interpretationBand === ''}
+        <p class="text-sm text-base-content/80">
+          Not every item is answered, so delirium is <strong>not ruled out</strong>. Complete the
+          missing items.
         </p>
       {:else}
         <p class="text-sm text-base-content/80">
@@ -132,7 +138,7 @@
                   result.item1Score
                 )}"
               >
-                {result.item1Score} / 4
+                {result.item1Score ?? '—'} / 4
               </span>
             </td>
           </tr>
@@ -145,7 +151,7 @@
                   result.item2Score
                 )}"
               >
-                {result.item2Score} / 2
+                {result.item2Score ?? '—'} / 2
               </span>
             </td>
           </tr>
@@ -160,7 +166,7 @@
                   result.item3Score
                 )}"
               >
-                {result.item3Score} / 2
+                {result.item3Score ?? '—'} / 2
               </span>
             </td>
           </tr>
@@ -173,7 +179,7 @@
                   result.item4Score
                 )}"
               >
-                {result.item4Score} / 4
+                {result.item4Score ?? '—'} / 4
               </span>
             </td>
           </tr>

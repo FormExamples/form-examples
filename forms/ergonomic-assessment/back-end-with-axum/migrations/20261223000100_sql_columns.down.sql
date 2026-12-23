@@ -1,0 +1,25 @@
+-- The sql/ columns the crate lacked, with their CHECKs.
+ALTER TABLE "assessments" DROP CONSTRAINT IF EXISTS "assessments_rapid_posture_change_check";
+ALTER TABLE "assessments" DROP CONSTRAINT IF EXISTS "assessments_repeated_small_movements_check";
+ALTER TABLE "assessments" DROP CONSTRAINT IF EXISTS "assessments_static_posture_check";
+ALTER TABLE "assessments" DROP CONSTRAINT IF EXISTS "assessments_coupling_quality_check";
+ALTER TABLE "assessments" DROP CONSTRAINT IF EXISTS "assessments_shock_force_check";
+ALTER TABLE "assessments" DROP CONSTRAINT IF EXISTS "assessments_load_weight_kg_check";
+ALTER TABLE "assessments" DROP CONSTRAINT IF EXISTS "assessments_wrist_score_check";
+ALTER TABLE "assessments" DROP CONSTRAINT IF EXISTS "assessments_lower_arm_score_check";
+ALTER TABLE "assessments" DROP CONSTRAINT IF EXISTS "assessments_upper_arm_score_check";
+ALTER TABLE "assessments" DROP CONSTRAINT IF EXISTS "assessments_leg_score_check";
+ALTER TABLE "assessments" DROP CONSTRAINT IF EXISTS "assessments_trunk_score_check";
+ALTER TABLE "assessments" DROP CONSTRAINT IF EXISTS "assessments_neck_score_check";
+ALTER TABLE "assessments" DROP COLUMN "rapid_posture_change";
+ALTER TABLE "assessments" DROP COLUMN "repeated_small_movements";
+ALTER TABLE "assessments" DROP COLUMN "static_posture";
+ALTER TABLE "assessments" DROP COLUMN "coupling_quality";
+ALTER TABLE "assessments" DROP COLUMN "shock_force";
+ALTER TABLE "assessments" DROP COLUMN "load_weight_kg";
+ALTER TABLE "assessments" DROP COLUMN "wrist_score";
+ALTER TABLE "assessments" DROP COLUMN "lower_arm_score";
+ALTER TABLE "assessments" DROP COLUMN "upper_arm_score";
+ALTER TABLE "assessments" DROP COLUMN "leg_score";
+ALTER TABLE "assessments" DROP COLUMN "trunk_score";
+ALTER TABLE "assessments" DROP COLUMN "neck_score";

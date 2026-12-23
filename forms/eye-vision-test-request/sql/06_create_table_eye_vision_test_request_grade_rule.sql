@@ -8,7 +8,7 @@ CREATE TABLE eye_vision_test_request.eye_vision_test_request_grade_rule (
 
     eye_vision_test_request_grade_id UUID NOT NULL
         REFERENCES eye_vision_test_request.eye_vision_test_request_grade(id) ON DELETE CASCADE,
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     axis VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (axis IN ('appropriateness', 'urgency', 'completeness', 'priority', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

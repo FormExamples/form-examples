@@ -11,7 +11,7 @@ import { present } from './utils';
 // Hypertension-review classification rules (NICE NG136). Pure helper functions,
 // no I/O. This module owns the domain logic the grader orchestrates:
 //
-//   selectTarget(data)      -> the tightest applicable clinic + home BP target
+//   selectTarget(data)      -> the NICE NG136 clinic + home BP target
 //   classifyControl(...)    -> controlled | uncontrolled | severe-uncontrolled
 //   computeStage(data)      -> none | stage-1 | stage-2 | stage-3-severe
 //   COMPONENTS              -> review-completeness components
@@ -20,122 +20,148 @@ import { present } from './utils';
 // NOT a numeric score. See spec §4.
 
 /**
- * Select the tightest applicable blood-pressure target (spec §4.1).
- *
- * Base clinic target is 140/90 (age under 80). Age 80 and over relaxes it to
- * 150/90. Type 2 diabetes holds it at 140/90 (tighter than the 80-and-over
- * relaxation). CKD with diabetes or ACR 70 mg/mmol and over tightens it to
- * 130/80. The tightest (lowest systolic) target wins. The home/ambulatory
- * target is 5 mmHg lower on each of systolic and diastolic.
+ * The answers that could still change the blood-pressure target: the age band, whether
+ * the person has chronic kidney disease (CKD), and the urine ACR of a person with CKD.
  */
-export function selectTarget(data: AssessmentData): BpTarget {
-  const d = data.diagnosis;
-  const acr = data.urine.urineAcr;
-
-  let clinic = { systolic: 140, diastolic: 90 };
-  let group = 'Age under 80, no qualifying comorbidity';
-
-  if (data.identification.ageBand === '>=80') {
-    clinic = { systolic: 150, diastolic: 90 };
-    group = 'Age 80 and over';
+export function missingTargetAnswers(data: AssessmentData): string[] {
+  const { chronicKidneyDisease } = data.diagnosis;
+  const missing: string[] = [];
+  if (data.identification.ageBand === '') missing.push('age band');
+  if (chronicKidneyDisease === '') missing.push('chronic kidney disease');
+  if (chronicKidneyDisease !== 'no' && !present(data.urine.urineAcr)) {
+    missing.push('urine ACR');
   }
+  return missing;
+}
 
-  // Type 2 diabetes holds the clinic target at 140/90 (tighter than 150/90).
-  if (d.type2Diabetes === 'yes' && clinic.systolic > 140) {
-    clinic = { systolic: 140, diastolic: 90 };
-    group = 'Type 2 diabetes';
-  }
+/** Clinic target from NICE NG136 tables 1 and 2. Every target means "below". */
+function clinicTarget(over80: boolean, ckd: boolean, acrHigh: boolean) {
+  if (ckd && acrHigh) return { systolic: 130, diastolic: 80 };
+  if (over80 && !ckd) return { systolic: 150, diastolic: 90 };
+  return { systolic: 140, diastolic: 90 };
+}
 
-  // CKD with diabetes, or CKD with ACR 70 and over, tightens the target to 130/80.
-  const acrHigh = present(acr) && acr >= 70;
-  if (d.chronicKidneyDisease === 'yes' && (d.type2Diabetes === 'yes' || acrHigh)) {
-    clinic = { systolic: 130, diastolic: 80 };
-    group = acrHigh ? 'CKD with ACR 70 mg/mmol and over' : 'CKD with type 2 diabetes';
-  }
-
-  const home = { systolic: clinic.systolic - 5, diastolic: clinic.diastolic - 5 };
-  return { clinic, home, group };
+/** NG136 1.4.22: home and ambulatory targets are 5 mmHg lower than clinic targets. */
+function homeTarget(clinic: { systolic: number; diastolic: number }) {
+  return { systolic: clinic.systolic - 5, diastolic: clinic.diastolic - 5 };
 }
 
 /**
- * Classify blood-pressure control against the selected target (spec §4.2).
- *
- * The clinic reading always drives the severe classification (180/120 and
- * over). The primary reading for the controlled/uncontrolled decision is the
- * home/ambulatory reading if present, else the clinic reading.
+ * Select the blood-pressure target (spec §4.1) from the answers given. An unanswered
+ * age counts as under 80 and unanswered CKD as none; `group` then says the target is
+ * provisional. Type 2 diabetes does not change the target.
  */
-export function classifyControl(
-  data: AssessmentData,
-  target: BpTarget
-): { controlClass: ControlClass; primarySource: PrimarySource } {
+export function selectTarget(data: AssessmentData): BpTarget {
+  const over80 = data.identification.ageBand === '>=80';
+  const ckd = data.diagnosis.chronicKidneyDisease === 'yes';
+  const acr = data.urine.urineAcr;
+  const acrHigh = acr !== null && present(acr) && acr >= 70;
+
+  let group = over80 ? 'Age 80 and over' : 'Age under 80';
+  if (ckd)
+    group += acrHigh ? ', CKD with ACR 70 mg/mmol and over' : ', CKD with ACR under 70 mg/mmol';
+  const missing = missingTargetAnswers(data);
+  if (missing.length > 0) group += ` (provisional: ${missing.join(', ')} not recorded)`;
+
+  const clinic = clinicTarget(over80, ckd, acrHigh);
+  return { clinic, home: homeTarget(clinic), group };
+}
+
+/** The tightest and loosest clinic targets that the unanswered questions still allow. */
+function targetRange(data: AssessmentData) {
+  const { ageBand } = data.identification;
+  const { chronicKidneyDisease } = data.diagnosis;
+  const acr = data.urine.urineAcr;
+  const known = acr !== null && present(acr);
+  return {
+    tightest: clinicTarget(
+      ageBand === '>=80',
+      chronicKidneyDisease !== 'no',
+      known ? acr >= 70 : true
+    ),
+    loosest: clinicTarget(
+      ageBand === '>=80' || ageBand === '',
+      chronicKidneyDisease === 'yes',
+      known && acr >= 70
+    )
+  };
+}
+
+/**
+ * Classify blood-pressure control (spec §4.2).
+ *
+ * One clinic value of 180 systolic or 120 diastolic is enough for severe. Otherwise the
+ * home or ambulatory reading decides if it is complete, else the clinic reading. One
+ * value at or above the target is enough for uncontrolled; controlled needs both values,
+ * below every target still possible. In any other case the class is ''.
+ */
+export function classifyControl(data: AssessmentData): {
+  controlClass: ControlClass;
+  primarySource: PrimarySource;
+} {
   const c = data.clinicBp;
   const h = data.homeBp;
+  const clinicValues = [c.clinicSystolic, c.clinicDiastolic].filter(present).length;
+  const homeValues = [h.homeSystolic, h.homeDiastolic].filter(present).length;
 
-  const hasClinic = present(c.clinicSystolic) && present(c.clinicDiastolic);
-  const hasHome = present(h.homeSystolic) && present(h.homeDiastolic);
+  let primarySource: PrimarySource = 'none';
+  if (homeValues === 2) primarySource = 'home';
+  else if (clinicValues > 0) primarySource = 'clinic';
+  else if (homeValues > 0) primarySource = 'home';
 
-  const severe = hasClinic && (c.clinicSystolic! >= 180 || c.clinicDiastolic! >= 120);
-
-  const primarySource: PrimarySource = hasHome ? 'home' : hasClinic ? 'clinic' : 'none';
-
-  let aboveTarget = false;
-  if (primarySource === 'home') {
-    aboveTarget =
-      h.homeSystolic! > target.home.systolic || h.homeDiastolic! > target.home.diastolic;
-  } else if (primarySource === 'clinic') {
-    aboveTarget =
-      c.clinicSystolic! > target.clinic.systolic || c.clinicDiastolic! > target.clinic.diastolic;
+  const atLeast = (value: number | null, limit: number) =>
+    value !== null && present(value) && value >= limit;
+  if (atLeast(c.clinicSystolic, 180) || atLeast(c.clinicDiastolic, 120)) {
+    return { controlClass: 'severe-uncontrolled', primarySource };
   }
+  if (primarySource === 'none') return { controlClass: '', primarySource };
 
-  const controlClass: ControlClass = severe
-    ? 'severe-uncontrolled'
-    : aboveTarget
-      ? 'uncontrolled'
-      : 'controlled';
+  const home = primarySource === 'home';
+  const systolic = home ? h.homeSystolic : c.clinicSystolic;
+  const diastolic = home ? h.homeDiastolic : c.clinicDiastolic;
+  const complete = present(systolic) && present(diastolic);
+  const reaches = (clinic: { systolic: number; diastolic: number }) => {
+    const target = home ? homeTarget(clinic) : clinic;
+    return atLeast(systolic, target.systolic) || atLeast(diastolic, target.diastolic);
+  };
 
-  return { controlClass, primarySource };
+  const { tightest, loosest } = targetRange(data);
+  if (reaches(loosest)) return { controlClass: 'uncontrolled', primarySource };
+  if (complete && !reaches(tightest)) return { controlClass: 'controlled', primarySource };
+  return { controlClass: '', primarySource };
 }
 
 /**
  * Assign a hypertension stage from the raw readings (spec §4.3).
  *
- * Stage 3 (severe) fires on the clinic reading alone (systolic 180 and over, or
- * diastolic 120 and over). Stage 1/2 require the clinic AND home readings both
- * to cross their thresholds where both are present; where a home reading is
- * absent, staging falls back to the clinic reading only (and vice versa).
+ * Stage 3 (severe) needs one clinic value only. Stages 1 and 2 need the clinic and the
+ * home reading both to reach their thresholds where both are present, else the one that
+ * is. 'none' needs a complete reading below stage 1; without one the stage is ''.
  */
 export function computeStage(data: AssessmentData): HypertensionStage {
-  const c = data.clinicBp;
-  const h = data.homeBp;
+  const cs = data.clinicBp.clinicSystolic;
+  const cd = data.clinicBp.clinicDiastolic;
+  const hs = data.homeBp.homeSystolic;
+  const hd = data.homeBp.homeDiastolic;
 
-  const cs = c.clinicSystolic;
-  const cd = c.clinicDiastolic;
-  const hs = h.homeSystolic;
-  const hd = h.homeDiastolic;
-
+  const atLeast = (value: number | null, limit: number) =>
+    value !== null && present(value) && value >= limit;
+  const clinicMeets = (s: number, d: number) => atLeast(cs, s) || atLeast(cd, d);
+  const homeMeets = (s: number, d: number) => atLeast(hs, s) || atLeast(hd, d);
   const hasClinic = present(cs) || present(cd);
   const hasHome = present(hs) || present(hd);
-  if (!hasClinic && !hasHome) return 'none';
-
-  const clinicMeets = (st: number, dt: number) =>
-    (present(cs) && cs >= st) || (present(cd) && cd >= dt);
-  const homeMeets = (st: number, dt: number) =>
-    (present(hs) && hs >= st) || (present(hd) && hd >= dt);
 
   if (clinicMeets(180, 120)) return 'stage-3-severe';
+  if (!hasClinic && !hasHome) return '';
 
-  // Combine clinic + home when both present; otherwise use whichever is present.
-  const check = (cSys: number, cDia: number, hSys: number, hDia: number) => {
-    if (hasClinic && hasHome) {
-      return clinicMeets(cSys, cDia) && homeMeets(hSys, hDia);
-    }
-    if (hasClinic) return clinicMeets(cSys, cDia);
-    return homeMeets(hSys, hDia);
-  };
+  const meets = (clinic: [number, number], home: [number, number]) =>
+    (!hasClinic || clinicMeets(...clinic)) && (!hasHome || homeMeets(...home));
+  if (meets([160, 100], [150, 95])) return 'stage-2';
+  if (meets([140, 90], [135, 85])) return 'stage-1';
 
-  if (check(160, 100, 150, 95)) return 'stage-2';
-  if (check(140, 90, 135, 85)) return 'stage-1';
-  return 'none';
+  const clinicBelow = present(cs) && present(cd) && !clinicMeets(140, 90);
+  const homeBelow = present(hs) && present(hd) && !homeMeets(135, 85);
+  return clinicBelow || homeBelow ? 'none' : '';
 }
 
 /**

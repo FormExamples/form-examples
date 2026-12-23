@@ -62,6 +62,7 @@
         "twoLevelBand": "unlikely",
         "threeLevelBand": "low",
         "recommendedPathway": "d-dimer",
+        "complete": true,
         "firedCriteria": [
           {
             "id": "R-TWO-LEVEL-BAND-01",
@@ -143,6 +144,7 @@
         "twoLevelBand": "likely",
         "threeLevelBand": "moderate",
         "recommendedPathway": "ctpa",
+        "complete": true,
         "firedCriteria": [
           {
             "id": "R-PE-MOST-LIKELY-01",
@@ -245,6 +247,7 @@
         "twoLevelBand": "likely",
         "threeLevelBand": "high",
         "recommendedPathway": "ctpa",
+        "complete": true,
         "firedCriteria": [
           {
             "id": "R-DVT-SIGNS-01",
@@ -289,6 +292,301 @@
             "priority": "high",
             "description": "PE likely (Wells score 7.5) — arrange an immediate CT pulmonary angiogram",
             "suggestedAction": "Arrange an immediate CTPA. Give interim anticoagulation if imaging is delayed. If CTPA is negative, consider proximal-leg vein ultrasound."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hand-worked-published-weights",
+      "description": "Worked by hand from the published weights (Wells et al., Thromb Haemost 2000;83:416-420): clinical signs of DVT 3, heart rate 101 1.5, haemoptysis 1, malignancy 1 = 6.5. PE likely; high on the three-level rule.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "doctor",
+          "assessedAt": "",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-64",
+          "sex": "female"
+        },
+        "haemodynamic": {
+          "haemodynamicStatus": "stable"
+        },
+        "criteria": {
+          "dvtSigns": "yes",
+          "peMostLikely": "no",
+          "immobilisationSurgery": "no",
+          "previousDvtPe": "no",
+          "haemoptysis": "yes",
+          "malignancy": "yes"
+        },
+        "observations": {
+          "heartRate": 101
+        },
+        "note": {
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "criterionPoints": {
+          "dvt-signs": 3,
+          "pe-most-likely": 0,
+          "heart-rate-over-100": 1.5,
+          "immobilisation-surgery": 0,
+          "previous-dvt-pe": 0,
+          "haemoptysis": 1,
+          "malignancy": 1
+        },
+        "dvtSignsPoints": 3,
+        "peMostLikelyPoints": 0,
+        "heartRatePoints": 1.5,
+        "immobilisationSurgeryPoints": 0,
+        "previousDvtPePoints": 0,
+        "haemoptysisPoints": 1,
+        "malignancyPoints": 1,
+        "wellsScore": 6.5,
+        "twoLevelBand": "likely",
+        "threeLevelBand": "high",
+        "recommendedPathway": "ctpa",
+        "complete": true,
+        "firedCriteria": [
+          {
+            "id": "R-DVT-SIGNS-01",
+            "criterion": "dvt-signs",
+            "points": 3,
+            "category": "clinical-sign",
+            "description": "Clinical signs and symptoms of DVT (leg swelling and pain on palpation of the deep veins)"
+          },
+          {
+            "id": "R-HEART-RATE-OVER-100-01",
+            "criterion": "heart-rate-over-100",
+            "points": 1.5,
+            "category": "tachycardia",
+            "description": "Heart rate greater than 100 beats per minute"
+          },
+          {
+            "id": "R-HAEMOPTYSIS-01",
+            "criterion": "haemoptysis",
+            "points": 1,
+            "category": "haemoptysis",
+            "description": "Haemoptysis"
+          },
+          {
+            "id": "R-MALIGNANCY-01",
+            "criterion": "malignancy",
+            "points": 1,
+            "category": "malignancy",
+            "description": "Malignancy on treatment, treated within the last 6 months, or palliative"
+          },
+          {
+            "id": "R-TWO-LEVEL-BAND-01",
+            "criterion": "two-level-band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "Wells > 4 — PE likely; arrange an immediate CTPA"
+          },
+          {
+            "id": "R-THREE-LEVEL-BAND-01",
+            "criterion": "three-level-band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "Wells > 6 — high probability (original three-level rule)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PE-LIKELY-CTPA-001",
+            "category": "pe-likely-ctpa",
+            "priority": "high",
+            "description": "PE likely (Wells score 6.5) — arrange an immediate CT pulmonary angiogram",
+            "suggestedAction": "Arrange an immediate CTPA. Give interim anticoagulation if imaging is delayed. If CTPA is negative, consider proximal-leg vein ultrasound."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-heart-rate-missing",
+      "description": "Clinical signs of DVT (3) and no heart rate: a rate over 100 would make it 4.5, so \"PE unlikely\" and the D-dimer pathway are withheld. Moderate on the three-level rule stands as provisional.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "doctor",
+          "assessedAt": "",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-64",
+          "sex": "female"
+        },
+        "haemodynamic": {
+          "haemodynamicStatus": "stable"
+        },
+        "criteria": {
+          "dvtSigns": "yes",
+          "peMostLikely": "no",
+          "immobilisationSurgery": "no",
+          "previousDvtPe": "no",
+          "haemoptysis": "no",
+          "malignancy": "no"
+        },
+        "observations": {
+          "heartRate": null
+        },
+        "note": {
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "criterionPoints": {
+          "dvt-signs": 3,
+          "pe-most-likely": 0,
+          "heart-rate-over-100": null,
+          "immobilisation-surgery": 0,
+          "previous-dvt-pe": 0,
+          "haemoptysis": 0,
+          "malignancy": 0
+        },
+        "dvtSignsPoints": 3,
+        "peMostLikelyPoints": 0,
+        "heartRatePoints": null,
+        "immobilisationSurgeryPoints": 0,
+        "previousDvtPePoints": 0,
+        "haemoptysisPoints": 0,
+        "malignancyPoints": 0,
+        "wellsScore": null,
+        "twoLevelBand": "",
+        "threeLevelBand": "moderate",
+        "recommendedPathway": "",
+        "complete": false,
+        "firedCriteria": [
+          {
+            "id": "R-DVT-SIGNS-01",
+            "criterion": "dvt-signs",
+            "points": 3,
+            "category": "clinical-sign",
+            "description": "Clinical signs and symptoms of DVT (leg swelling and pain on palpation of the deep veins)"
+          },
+          {
+            "id": "R-THREE-LEVEL-BAND-01",
+            "criterion": "three-level-band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "Wells 2-6 — moderate probability (original three-level rule)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing criterion input(s): measured heart rate — the score may understate risk",
+            "suggestedAction": "Record the missing criterion answer(s) and re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-likely-provisional",
+      "description": "Clinical signs of DVT (3) and a previous PE (1.5), nothing else answered: already 4.5, so PE likely stands as provisional.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "doctor",
+          "assessedAt": "",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-64",
+          "sex": "female"
+        },
+        "haemodynamic": {
+          "haemodynamicStatus": "stable"
+        },
+        "criteria": {
+          "dvtSigns": "yes",
+          "peMostLikely": "",
+          "immobilisationSurgery": "",
+          "previousDvtPe": "yes",
+          "haemoptysis": "",
+          "malignancy": ""
+        },
+        "observations": {
+          "heartRate": null
+        },
+        "note": {
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "criterionPoints": {
+          "dvt-signs": 3,
+          "pe-most-likely": null,
+          "heart-rate-over-100": null,
+          "immobilisation-surgery": null,
+          "previous-dvt-pe": 1.5,
+          "haemoptysis": null,
+          "malignancy": null
+        },
+        "dvtSignsPoints": 3,
+        "peMostLikelyPoints": null,
+        "heartRatePoints": null,
+        "immobilisationSurgeryPoints": null,
+        "previousDvtPePoints": 1.5,
+        "haemoptysisPoints": null,
+        "malignancyPoints": null,
+        "wellsScore": 4.5,
+        "twoLevelBand": "likely",
+        "threeLevelBand": "moderate",
+        "recommendedPathway": "ctpa",
+        "complete": false,
+        "firedCriteria": [
+          {
+            "id": "R-DVT-SIGNS-01",
+            "criterion": "dvt-signs",
+            "points": 3,
+            "category": "clinical-sign",
+            "description": "Clinical signs and symptoms of DVT (leg swelling and pain on palpation of the deep veins)"
+          },
+          {
+            "id": "R-PREVIOUS-DVT-PE-01",
+            "criterion": "previous-dvt-pe",
+            "points": 1.5,
+            "category": "previous-vte",
+            "description": "Previous, objectively diagnosed DVT or PE"
+          },
+          {
+            "id": "R-TWO-LEVEL-BAND-01",
+            "criterion": "two-level-band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "Wells > 4 — PE likely; arrange an immediate CTPA"
+          },
+          {
+            "id": "R-THREE-LEVEL-BAND-01",
+            "criterion": "three-level-band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "Wells 2-6 — moderate probability (original three-level rule)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PE-LIKELY-CTPA-001",
+            "category": "pe-likely-ctpa",
+            "priority": "high",
+            "description": "PE likely (Wells score at least 4.5) — arrange an immediate CT pulmonary angiogram",
+            "suggestedAction": "Arrange an immediate CTPA. Give interim anticoagulation if imaging is delayed. If CTPA is negative, consider proximal-leg vein ultrasound."
+          },
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing criterion input(s): PE most likely diagnosis, immobilisation or recent surgery, haemoptysis, malignancy, measured heart rate — the score may understate risk",
+            "suggestedAction": "Record the missing criterion answer(s) and re-score."
           }
         ]
       }

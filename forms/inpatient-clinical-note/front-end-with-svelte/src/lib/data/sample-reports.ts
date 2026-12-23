@@ -28,7 +28,7 @@ export interface DashboardRow {
   authorGrade: string;
   status: CompletenessStatus;
   completenessPercent: number;
-  acuityBand: AcuityBand;
+  acuityBand: AcuityBand | '';
   news2Total: number | null;
   highFlagCount: number;
   flagCount: number;
@@ -125,8 +125,11 @@ function completeStableNote(): AssessmentData {
 
   d.assessment.clinicalImpression = 'Resolving community-acquired pneumonia, improving.';
   d.assessment.responseToTreatment = 'improving';
+  d.assessment.newOxygenRequirement = 'no';
+  d.assessment.newConfusion = 'no';
   d.assessment.sepsisScreen = 'negative';
   d.assessment.arrestCall = 'none';
+  d.assessment.criticalCareReferral = 'no';
   d.assessment.newOrganSupport = 'none';
 
   d.planning.plan = 'Continue oral antibiotics, day 4 of 5. Mobilise with physiotherapy.';

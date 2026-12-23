@@ -424,6 +424,9 @@ components:
         local_skin_infection:
           type: boolean
           description: Whether there is local skin or soft-tissue infection at the puncture site (contraindication).
+        screen_complete:
+          type: boolean
+          description: Every question behind the contraindication band was asked; unticked ones do not apply.
         opening_pressure_required:
           type: boolean
           description: Whether manometry (CSF opening pressure measurement) is required, e.g. for idiopathic intracranial hypertension.
@@ -469,6 +472,7 @@ components:
         - antiplatelet_agent
         - bleeding_disorder
         - local_skin_infection
+        - screen_complete
         - opening_pressure_required
         - urgency
         - supervising_consultant

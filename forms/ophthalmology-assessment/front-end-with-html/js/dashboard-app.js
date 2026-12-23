@@ -237,7 +237,7 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="va-grade-badge ${vaGradeClass(row.vaGrade)}">${esc(vaGradeLabel[row.vaGrade] || row.vaGrade)}</span></td>
+      <td><span class="va-grade-badge ${vaGradeClass(row.vaGrade)}">${esc(vaGradeLabel[row.vaGrade] || row.vaGrade || 'Incomplete')}</span></td>
       <td><span class="eye-badge ${eyeClass(row.affectedEye)}">${esc(titleCase(row.affectedEye))}</span></td>
       <td>${esc(row.primaryCondition)}</td>
       <td><span class="iop-badge ${iopClass(row.iopStatus)}">${esc(row.iopStatus)}</span></td>

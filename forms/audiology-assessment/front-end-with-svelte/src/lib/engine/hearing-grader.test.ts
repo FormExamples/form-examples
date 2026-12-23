@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateHearingGrade } from './hearing-grader';
 import { detectAdditionalFlags } from './flagged-issues';
 import { hearingRules } from './hearing-rules';
+import { hearingGradeDisplay } from './utils';
 import type { AssessmentData } from './types';
 
 function createNormalPatient(): AssessmentData {
@@ -103,6 +104,31 @@ function createNormalPatient(): AssessmentData {
 }
 
 describe('Hearing Grading Engine', () => {
+  it('withholds the grade while an ear is unmeasured and no loss is found', () => {
+    const data = createNormalPatient();
+    data.audiometricResults.pureToneAverageRight = null;
+    const result = calculateHearingGrade(data);
+    expect(result.hearingGrade).toBe('');
+    expect(result.rightGrade).toBe('');
+    expect(result.leftGrade).toBe('normal');
+    expect(result.provisional).toBe(false);
+    expect(hearingGradeDisplay(result)).toBe('Incomplete');
+    const flag = detectAdditionalFlags(data).find((f) => f.id === 'FLAG-INCOMPLETE-001');
+    expect(flag?.message).toBe(
+      'Assessment incomplete - not answered: pure tone average, right ear'
+    );
+  });
+
+  it('reports a loss already found as the least it can be', () => {
+    const data = createNormalPatient();
+    data.audiometricResults.pureToneAverageRight = null;
+    data.audiometricResults.pureToneAverageLeft = 45;
+    const result = calculateHearingGrade(data);
+    expect(result.hearingGrade).toBe('moderate');
+    expect(result.provisional).toBe(true);
+    expect(hearingGradeDisplay(result)).toBe('At least: Moderate Hearing Loss (41-60 dB HL)');
+  });
+
   it('returns normal hearing for a patient with normal PTA', () => {
     const data = createNormalPatient();
     const result = calculateHearingGrade(data);

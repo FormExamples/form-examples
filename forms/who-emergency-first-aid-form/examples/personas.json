@@ -869,13 +869,13 @@
             "id": "FLAG-MB-001",
             "category": "Major Bleeding",
             "message": "Major bleeding findings recorded with no intervention applied — escalate immediately.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-AW-001",
             "category": "Airway",
             "message": "Abnormal airway findings recorded with no intervention applied — escalate immediately.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-PC-001",

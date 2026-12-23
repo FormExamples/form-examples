@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Parkland Formula for Burns — clinician dashboard</title>
-  <meta name="description" content="Parkland burns clinician dashboard: review fluid-resuscitation calculations with %TBSA, total 24-hour crystalloid volume, care setting, and major-burn referral flag.">
+  <meta name="description" content="Parkland burns clinician dashboard: review fluid-resuscitation calculations with %TBSA, total 24-hour crystalloid volume, care setting, and burn-service referral flag.">
   <link rel="stylesheet" href="css/dashboard.css">
   <link rel="stylesheet" id="theme-stylesheet" href="css/themes/light.css">
   <script>
@@ -28,7 +28,7 @@
           <h1>Parkland Formula for Burns — Clinician Dashboard</h1>
           <p class="subtitle">
         Burns fluid-resuscitation calculations with %TBSA, the total 24-hour
-        crystalloid volume, care setting, and major-burn referral flag.
+        crystalloid volume, care setting, and burn-service referral flag.
       </p>
         </div>
         <div class="page-header-controls no-print">
@@ -111,6 +111,12 @@
     </div>
   </header>
 
+  <aside class="clinical-use-notice" aria-label="Important notice">
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not
+    enter real patient or personal data.
+  </aside>
+
   <main>
     <!-- Status banner: shown when backend fetch fails and we fall back -->
     <div
@@ -153,7 +159,7 @@
         </div>
 
         <div class="filter-field">
-          <label for="filter-major-burn">Major burn</label>
+          <label for="filter-major-burn">Refer to burn service</label>
           <select id="filter-major-burn" class="select">
             <option value="">All</option>
             <option value="yes">Yes</option>
@@ -211,10 +217,11 @@
 
     <footer class="page-footer">
       <p>
-        The Parkland volume is a starting fluid estimate, not a diagnosis. A burn
-        of ≥ 15% TBSA in adults or ≥ 10% in children is a major burn: refer to a
-        specialist burns service and commence formal resuscitation, titrated to a
-        urine output of 0.5–1.0 mL/kg/h (adults). Interpret in the clinical context
+        The Parkland volume is a starting fluid estimate, not a diagnosis. Refer
+        a burn of ≥ 3% TBSA in adults or ≥ 2% in children to a specialized burn
+        service. Formal resuscitation usually starts at ≥ 15% in adults or ≥ 10% in
+        children, titrated to a urine output of 0.5–1.0 mL/kg/h in adults or
+        1.0 mL/kg/h in children. Interpret in the clinical context
         and follow local burns and major-trauma protocols.
       </p>
     </footer>

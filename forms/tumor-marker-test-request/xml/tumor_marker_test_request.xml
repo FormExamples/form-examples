@@ -26,6 +26,7 @@
 <clinical_details>Example text.</clinical_details>
 <known_cancer_site>Example location</known_cancer_site>
 <on_treatment>true</on_treatment>
+<screen_complete>true</screen_complete>
 <previous_marker_value>5.0</previous_marker_value>
 <previous_marker_date>2026-01-15</previous_marker_date>
 <urgency>routine</urgency>

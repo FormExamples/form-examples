@@ -181,11 +181,14 @@ function bmiCategory(bmi) {
   return 'Obese Class III (Morbid)';
 }
 
-/** Calculate EHP-30 total score from domain scores. Null if <3 domains answered. */
+/**
+ * Mean of the five EHP-30 core domain scores, or null until all are entered. The
+ * EHP-30 itself reports each domain on its own and has no total.
+ */
 function calculateEHP30Total(painDomain, controlDomain, emotionalDomain, socialDomain, selfImageDomain) {
   const scores = [painDomain, controlDomain, emotionalDomain, socialDomain, selfImageDomain]
     .filter((s) => s !== null && s !== undefined);
-  if (scores.length < 3) return null;
+  if (scores.length < 5) return null;
   return Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
 }
 
@@ -216,7 +219,7 @@ function asrmStageShort(stage) {
     case 2: return 'Stage II';
     case 3: return 'Stage III';
     case 4: return 'Stage IV';
-    default: return 'N/A';
+    default: return 'Not staged';
   }
 }
 
@@ -227,7 +230,7 @@ function severityLabel(severity) {
     case 'moderate': return 'Moderate';
     case 'severe': return 'Severe';
     case 'critical': return 'Critical';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -253,4 +256,22 @@ function endoGradeLabel(grade) {
   }
 }
 
-export { emptyAssessment, calculateBMI, bmiCategory, calculateEHP30Total, ehp30Label, asrmStageLabel, asrmStageShort, severityLabel, severityClass, endoGradeLabel };
+/** The lowest EHP-30 mean the entered domain scores allow. */
+function ehp30MinimumMean(q) {
+  const scores = [
+    q.painDomainScore,
+    q.controlPowerlessnessScore,
+    q.emotionalWellbeingScore,
+    q.socialSupportScore,
+    q.selfImageScore
+  ];
+  return Math.round(scores.reduce((sum, score) => sum + (score ?? 0), 0) / scores.length);
+}
+
+/** Severity as shown, marked "at least" while a missing answer could raise it. */
+function severityDisplay(result) {
+  const label = severityLabel(result.overallSeverity);
+  return result.provisional ? `At least: ${label}` : label;
+}
+
+export { emptyAssessment, ehp30MinimumMean, severityDisplay, calculateBMI, bmiCategory, calculateEHP30Total, ehp30Label, asrmStageLabel, asrmStageShort, severityLabel, severityClass, endoGradeLabel };

@@ -438,6 +438,9 @@ components:
         hormone_replacement_therapy:
           type: boolean
           description: Whether the patient is on hormone replacement therapy (affects breast density).
+        screen_complete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not apply.
         urgency:
           type: string
           enum:
@@ -482,6 +485,7 @@ components:
         - breast_implants
         - pregnancy_or_lactating
         - hormone_replacement_therapy
+        - screen_complete
         - urgency
         - supervising_consultant
         - requester_contact

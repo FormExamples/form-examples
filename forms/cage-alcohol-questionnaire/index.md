@@ -50,6 +50,10 @@ for a "yes" answer and **0** for "no". Total score 0–4.
 | 1 | Low | One positive item. Warrants further inquiry into drinking patterns even though it is below the standard cut-off. |
 | 2–4 | Positive | Clinically significant. Suggests problematic use or dependence: undertake a fuller assessment of consumption, dependence, and harm, and consider a brief intervention or referral. |
 
+**Incomplete screens.** No total and no "negative" result is given until every
+item is answered. Two "yes" answers are a positive screen even when other items
+are blank.
+
 The threshold for a positive screen is **CAGE ≥ 2**. A "yes" to the
 **eye-opener** question is a particularly strong marker of physical dependence
 (morning drinking to relieve withdrawal) and warrants attention even when the

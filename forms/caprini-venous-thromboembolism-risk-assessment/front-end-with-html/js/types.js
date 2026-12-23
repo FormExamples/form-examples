@@ -18,8 +18,8 @@
  * @typedef {'under-41' | '41-60' | '61-74' | '75-plus' | ''} AgeBand
  * @typedef {'female' | 'male' | 'intersex' | 'unknown' | ''} Sex
  * @typedef {'yes' | 'no' | ''} YesNo
- * @typedef {'very-low' | 'low' | 'moderate' | 'high'} RiskBand
- * @typedef {'early-ambulation' | 'mechanical' | 'pharmacological-or-mechanical' | 'pharmacological-plus-mechanical'} Prophylaxis
+ * @typedef {'' | 'very-low' | 'low' | 'moderate' | 'high'} RiskBand  - '' = withheld, not enough answers
+ * @typedef {'' | 'early-ambulation' | 'mechanical' | 'pharmacological-or-mechanical' | 'pharmacological-plus-mechanical'} Prophylaxis
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -144,7 +144,10 @@
  * @typedef {Object} GradingResult
  * @property {number} ageBandPoints
  * @property {Object<string, number>} groupSubtotals
- * @property {number} capriniScore
+ * @property {number | null} capriniScore   - null until every scored item is answered
+ * @property {number} minimumScore           - unanswered items counted as 0
+ * @property {boolean} complete              - every scored item is answered
+ * @property {boolean} provisional           - incomplete, but already moderate or high
  * @property {RiskBand} riskBand
  * @property {Prophylaxis} baseProphylaxis
  * @property {Prophylaxis} recommendedProphylaxis
@@ -238,11 +241,11 @@ const ageBandPoints = {
 /** Risk-band label for display. */
 function riskBandLabel(band) {
   switch (band) {
-    case 'very-low': return 'Very low risk (Caprini 0-1)';
-    case 'low': return 'Low risk (Caprini 2)';
+    case 'very-low': return 'Very low risk (Caprini 0)';
+    case 'low': return 'Low risk (Caprini 1-2)';
     case 'moderate': return 'Moderate risk (Caprini 3-4)';
     case 'high': return 'High risk (Caprini 5+)';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -268,8 +271,31 @@ function recommendedProphylaxisLabel(rec) {
       return 'Pharmacological prophylaxis (LMWH or low-dose unfractionated heparin) or mechanical prophylaxis; consider combining';
     case 'pharmacological-plus-mechanical':
       return 'Pharmacological prophylaxis plus mechanical prophylaxis; consider extended-duration prophylaxis';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** The total as shown: final, a lower limit, or not yet available. */
+function scoreText(grade) {
+  if (grade.complete) return `${grade.capriniScore}`;
+  return grade.provisional ? `At least ${grade.minimumScore}` : 'No total yet';
+}
+
+/** The band as shown. One that unanswered items can still raise is "at least". */
+function bandText(grade) {
+  const label = riskBandLabel(grade.riskBand);
+  return grade.provisional && grade.riskBand !== 'high'
+    ? `At least ${label.charAt(0).toLowerCase()}${label.slice(1)}`
+    : label;
+}
+
+/** The recommendation as shown, or what is still needed before there is one. */
+function prophylaxisText(grade) {
+  if (grade.riskBand === '') return 'Not available until every risk factor is answered';
+  if (grade.recommendedProphylaxis === '') {
+    return 'Answer the bleeding-risk question before choosing prophylaxis';
+  }
+  return recommendedProphylaxisLabel(grade.recommendedProphylaxis);
 }
 
 /** Assessing-clinician role label. */
@@ -348,4 +374,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, ageBandPoints, riskBandLabel, riskBandClass, recommendedProphylaxisLabel, clinicianRoleLabel, careSettingLabel, admissionTypeLabel, sexLabel, ageBandLabel, weightGroupLabel, priorityLabel };
+export { emptyAssessment, ageBandPoints, riskBandLabel, riskBandClass, recommendedProphylaxisLabel, scoreText, bandText, prophylaxisText, clinicianRoleLabel, careSettingLabel, admissionTypeLabel, sexLabel, ageBandLabel, weightGroupLabel, priorityLabel };

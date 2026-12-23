@@ -19,7 +19,8 @@
     triageTierColor,
     recommendationLabel,
     recommendationColor,
-    priorityColor
+    priorityColor,
+    atLeast
   } from '#lib/engine/utils.js';
 
   const id = $derived(page.params.id ?? 'new');
@@ -108,7 +109,10 @@
       </div>
       <div class="rounded-xl border border-base-300 bg-base-100 p-4 text-center">
         <div class="mb-2 text-xs font-semibold uppercase text-base-content/60">Safety</div>
-        <Badge label={safetyLabel(result.safetyBand)} color={safetyColor(result.safetyBand)} />
+        <Badge
+          label={atLeast(safetyLabel(result.safetyBand), result.provisional)}
+          color={safetyColor(result.safetyBand)}
+        />
         <div class="mt-1">
           <Badge
             label={`Dose: ${radiationDoseLabel(result.radiationDoseBand)}`}

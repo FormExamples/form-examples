@@ -17,7 +17,8 @@
     recommendationLabel,
     recommendationColor,
     priorityColor,
-    indicationLabel
+    indicationLabel,
+    atLeast
   } from '#lib/engine/utils.js';
 
   const id = $derived(page.params.id ?? 'new');
@@ -96,7 +97,7 @@
       <div class="rounded-xl border border-base-300 bg-base-100 p-4 text-center">
         <div class="mb-2 text-xs font-semibold uppercase text-base-content/60">Appropriateness</div>
         <div class="mb-2 text-2xl font-bold text-base-content">
-          {result.appropriatenessScore} / 9
+          {result.appropriatenessScore ?? '–'} / 9
         </div>
         <Badge
           label={appropriatenessLabel(result.appropriatenessBand)}
@@ -106,7 +107,7 @@
       <div class="rounded-xl border border-base-300 bg-base-100 p-4 text-center">
         <div class="mb-2 text-xs font-semibold uppercase text-base-content/60">Pre-analytical</div>
         <Badge
-          label={preanalyticalLabel(result.preanalyticalBand)}
+          label={atLeast(preanalyticalLabel(result.preanalyticalBand), result.provisional)}
           color={preanalyticalColor(result.preanalyticalBand)}
         />
         {#if result.fastingViolation}

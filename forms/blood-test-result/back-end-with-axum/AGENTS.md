@@ -7,7 +7,7 @@ Alpine.js, no CSS, no Lily Design System.**
 
 ## Layout
 
-- [`blood_test_result/`](blood_test_result/) — the Axum crate (migrations, `src/models/`,
+- This directory is the Axum crate (migrations, `src/models/`,
   `src/controllers/`, `migrations/`, `tests/`).
 - Relational per-table schema mirroring [`../sql/`](../sql/): patients,
   clinicians, the form header, child tables, and the grade /
@@ -16,5 +16,5 @@ Alpine.js, no CSS, no Lily Design System.**
 ## Verify
 
 ```sh
-cd blood_test_result && cargo build && cargo test
+cargo build && cargo test
 ```

@@ -95,7 +95,19 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "Barely-started checklist - insufficient data despite three genuinely low sections",
-        "description": "Critical/highest persona for THIS engine's specific failure mode: only 20 of 57 items answered (10 teams: 2 yes/8 no; 5 stakeholders: 1 yes/4 no; 5 practices: 2 yes/3 no), the rest left blank. Every touched section is genuinely poor (20%, 20%, 40%), yet overallPercent is null and maturity is 'insufficient-data' rather than 'ad-hoc' because answeredCount (20) is below the 30-item reportability floor - demonstrating that the floor gates on TOTAL items touched, not on whether every section already has a defined (if bad) percentage. t08 and p12 are both 'no'; s09 and s10 are both 'no'; t22 is 'no' (s08 and p14 are left blank, not 'no', so they do not additionally contribute to the psychological-safety trigger, but t22 alone is sufficient). Expect firedRules R-TEAMS-LOW / R-STAKEHOLDERS-LOW / R-PRACTICES-LOW (each section's own percent is genuinely <50 even though the composite can't be reported), and seven flags in push order: F-TEAMS-AUTONOMY, F-STAKEHOLDERS-TRUST, F-PRACTICES-DISCIPLINE (all three sections are <50%), F-FINISHED-WORK, F-EXPERIMENTATION-BLOCKED, F-PSYCHOLOGICAL-SAFETY, F-INSUFFICIENT-DATA. F-SECTION-IMBALANCE does NOT fire (max spread is only 20 points, under the 30-point threshold)."
+        "description": "20 of 57 items answered (10 teams: 2 yes, 8 no; 5 stakeholders: 1 yes, 4 no; 5 practices: 2 yes, 3 no), so the maturity is withheld. With every blank a yes, teams would reach 17/25 = 68% and stakeholders 10/14 = 71%, so both are mid at best; practices could reach 15/18 = 83%, so its band is withheld. The flags do not wait: all three sections are below 50% so far, t08 and p12, s09 and s10, and t22 are no."
+      },
+      {
+        "name": "hand-worked-scoring-algorithm-example",
+        "description": "The worked example in doc/scoring-algorithm.md: 25 of 25, 14 of 14 and 12 of 18 give (100 + 100 + 66.67) / 3 = 88.89, mature. Spread 33 points: section imbalance."
+      },
+      {
+        "name": "partly-answered-maturity-withheld",
+        "description": "30 yes and 27 blank. Between 51% (developing) and 100% (optimising), so the maturity and all three bands are withheld; the blank items are named."
+      },
+      {
+        "name": "partly-answered-at-best-initial",
+        "description": "5 of 25, 2 of 12 and 4 of 16 yes, 4 blank. Between 18.84% (ad-hoc) and 27.30% (initial): initial at best, 20.56% so far. Eight flags, high ones first."
       }
     ]
   },
@@ -115,6 +127,22 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Not ready - every item unconfirmed",
         "description": "All 16 items 'done: false'. scoreTotal 0, band 'low', recommendation 'Don't hire agile help yet' - the band name is not a safety label here, just this organisation's own readiness verdict. All six flags fire, in check order: no-senior-leadership-buyin, no-customer-contact, no-working-software, no-sustainable-budget, no-self-organization, no-reflection-culture (the maximum possible flag count for this engine)."
+      },
+      {
+        "name": "hand-worked-medium-nine",
+        "description": "Manifesto 1, 2, 4 and principles 2, 3, 4, 6, 8, 12 are yes: 3 + 6 = 9, medium by the table. Flags: principle 1 no (customer contact), principle 11 no (self-organization). Manifesto 2 is yes, so no working-software flag."
+      },
+      {
+        "name": "hand-worked-high-with-one-gap",
+        "description": "Every item yes but principle 8 (budget): 15, high, one medium flag, so the recommendation is to start with the flagged area."
+      },
+      {
+        "name": "partly-answered-band-withheld",
+        "description": "7 yes, 3 no, 6 blank: between 7 (medium) and 13 (high), so the band and recommendation are withheld. The self-organization flag does not wait."
+      },
+      {
+        "name": "partly-answered-at-best-medium",
+        "description": "2 yes, 8 no, 6 blank: 8 at most, so medium at best. Leadership and customer-contact flags do not wait."
       }
     ]
   },
@@ -153,6 +181,22 @@ export const examples: ExampleEntry[] = [
       {
         "name": "possible-dependence",
         "description": "Daily heavy drinker: Q1 4, Q2 3, Q3 4 — AUDIT-C 11, possible-dependence band, positive screen warranting full AUDIT and likely specialist referral."
+      },
+      {
+        "name": "reference-higher-risk",
+        "description": "Hand-worked from the UK government (OHID, formerly PHE) AUDIT-C table: drinks 4 or more times a week (4), 5 to 6 units (2), heavy session monthly (2). 4 + 2 + 2 = 8, which the table bands as higher risk (8 to 10) and a positive screen (5 or more)."
+      },
+      {
+        "name": "incomplete-already-positive",
+        "description": "Partly answered: Q1 4, Q2 1, Q3 blank. The answered items already total 5, so the screen is positive and the band is at least increasing risk; no total is given."
+      },
+      {
+        "name": "incomplete-undecided",
+        "description": "Partly answered: Q1 2, Q2 and Q3 blank. Totals from 2 to 10 are still possible, so no band and no negative screen is reported."
+      },
+      {
+        "name": "never-drinks",
+        "description": "Answers \"Never\" to Q1. The AUDIT then skips Q2 and Q3 (WHO interview version), so the blanks score 0 and the screen is complete: 0, lower risk."
       }
     ]
   },
@@ -191,6 +235,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "severe-anaphylaxis",
         "description": "Recurrent anaphylaxis (multiple episodes) with severe asthma: severe severity."
+      },
+      {
+        "name": "published-ring-messmer-grade-iii-drug",
+        "description": "Shock and loss of consciousness after a drug is grade III on the published Ring and Messmer scale (Lancet 1977), which spec section 3 maps to severe. No auto-injector and no action plan. Severe by AN-001, AN-003, DA-003 and MG-001."
+      },
+      {
+        "name": "partly-answered-pollen-only",
+        "description": "Only mild pollen and dust mite allergy so far, but the drug allergy and anaphylaxis questions are blank, so the severity is withheld and the burden score is a minimum."
+      },
+      {
+        "name": "partly-answered-moderate-sting",
+        "description": "A mild systemic reaction to a sting is moderate (EA-006). The mast cell question is blank and could raise it, so the result is at least moderate."
       }
     ]
   },
@@ -210,6 +266,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "invalidated-food-allergy-antihistamines-incomplete",
         "description": "Suspected peanut allergy referred from primary care: skin-prick testing is first-line, but the patient is still taking daily antihistamines, which invalidates the weal-and-flare response — the test cannot proceed until an appropriate washout — and several administrative fields were left blank on the referral form — expect usually-appropriate + contraindicated + routine + redirect (not reject — this engine redirects patients to a washout / alternative test rather than rejecting outright), completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-rhinitis-aeroallergen-skin-prick",
+        "description": "The same request as \"routine-rhinitis-aeroallergen-skin-prick-complete\", but nobody has confirmed that the validity and safety questions were asked. An unanswered safety question is not a pass, so the validity and safety band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -256,7 +316,11 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "incomplete-report-missing-history-interpretation-impression",
-        "description": "A hurriedly filed preliminary report: no clinical history, no interpretation, and no impression recorded, though the allergen panel and validity controls are documented -- exercises the report-completeness percentage and the missing-impression flag together."
+        "description": "A hurriedly filed preliminary report: the allergens and validity controls are documented, but there is no clinical history, interpretation or impression. Nothing abnormal is recorded, so the result is withheld; the completeness percentage and the missing-impression and incomplete-report flags show why."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: interpretation and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -276,6 +340,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "urgent-severe-hypertension-priority-review-incomplete",
         "description": "Clinic BP well into the severe/accelerated range: NICE NG136 makes same-day specialist review the priority over routine ABPM confirmation, so appropriateness is only may-be-appropriate (score 4) even though the request itself is otherwise reasonable, and the severe reading independently forces urgent triage; several administrative fields are not yet captured — expect may-be-appropriate + ok + urgent + accept, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-diagnose-hypertension-stage1",
+        "description": "The same request as \"routine-diagnose-hypertension-stage1-complete\", but nobody has confirmed that the symptom and history questions were asked. An unanswered safety question is not a pass, so the suitability band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -315,6 +383,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "inconclusive-inadequate-recording",
         "description": "Only 45% of readings were valid — below the 70% adequacy threshold — and no impression was recorded: the study is inconclusive rather than assumed normal or abnormal."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: daytime or 24-hour average blood pressure and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -363,7 +435,7 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "low-risk",
-        "description": "Fit ASA I patient, class I airway, no cardiac risk factors, negative STOP-BANG: overall low perioperative risk."
+        "description": "Fit ASA I patient, class I airway, no cardiac risk factors, STOP-BANG 0, every item recorded: overall low perioperative risk."
       },
       {
         "name": "moderate-risk",
@@ -372,6 +444,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high-risk",
         "description": "ASA IV major vascular surgery, class IV airway, and positive STOP-BANG: overall high perioperative risk."
+      },
+      {
+        "name": "rcri-two-criteria-2-4-percent",
+        "description": "Reference case, Devereaux et al., CMAJ 2005;173:627-34: two criteria (heart failure and creatinine over 177) give RCRI 2 and a 2.4% major cardiac event rate. This form calls that high."
+      },
+      {
+        "name": "partial-low-withheld",
+        "description": "Partly answered: ASA I and a class I airway, but airway distances, the RCRI surgery question, hypertension, BMI, age and neck size are blank. Airway, RCRI, STOP-BANG and the overall risk are withheld."
+      },
+      {
+        "name": "partial-stop-bang-at-least-medium",
+        "description": "Partly answered: snoring, tired and hypertension are yes and the other STOP-BANG items blank. At least 3 of 8, so at least moderate, and the overall risk is at least moderate."
       }
     ]
   },
@@ -391,6 +475,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "emergency-suspected-pe-renal-impairment-incomplete",
         "description": "Acute suspected pulmonary embolism, CT pulmonary angiography requested (ideal) but severe renal impairment with iodinated contrast required, and several administrative fields not yet captured because the referral was phoned through from ED — expect usually-appropriate + contraindicated + emergency + reject, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-suspected-cad",
+        "description": "The same request as \"routine-suspected-cad-complete\", but nobody has confirmed that the contrast, metformin and bleeding questions were asked. An unanswered safety question is not a pass, so the contrast and radiation safety band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -438,6 +526,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "minimal-documentation-aneurysm-no-request-link",
         "description": "Sparsely documented aortic aneurysm report with only clinical history recorded (20% completeness), no impression, and no originating request reference — the finding is unlinked to any referral and is flagged unexpected-finding rather than the documented-but-unimplemented discrepancy-with-request category."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: findings narrative and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -448,7 +540,7 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "normal-without-potassium",
-        "description": "Routine ward panel, potassium not entered: anion gap 10 mmol/L, within the potassium-exclusive reference range (8-12) — normal."
+        "description": "Routine ward panel, potassium not entered: anion gap 10 mmol/L, within the potassium-exclusive reference range (8-12) — normal, but flagged because no albumin was recorded."
       },
       {
         "name": "high-hagma-with-potassium",
@@ -468,7 +560,15 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "incomplete-missing-bicarbonate",
-        "description": "Laboratory result still pending: sodium and chloride entered but bicarbonate not yet back — the anion gap cannot be computed and the calculation is unknown, not zero."
+        "description": "Laboratory result still pending: sodium and chloride entered but bicarbonate not yet back — the anion gap cannot be computed and the classification is withheld, not normal."
+      },
+      {
+        "name": "worked-case-corrected-gap",
+        "description": "Worked by hand from the Figge correction (Crit Care Med 1998;26:1807): 140 − (100 + 24) = 16; albumin 20 g/L adds 0.25 × 20 = 5, so 21 mmol/L, very high."
+      },
+      {
+        "name": "normal-with-albumin",
+        "description": "Worked by hand: 140 − (105 + 25) = 10; albumin 40 g/L adds nothing, so normal with no flags."
       }
     ]
   },
@@ -488,6 +588,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "low-persistent",
         "description": "Severely depressed and not recovering: 1-minute Apgar 2, 5-minute Apgar 3 — low at both, escalation required."
+      },
+      {
+        "name": "reference-falling-to-ten-minutes",
+        "description": "Hand-worked from the published sign table. 1 minute: 1+2+2+2+2 = 9. 5 minutes: 1+1+1+1+1 = 5. 10 minutes: 0+1+1+1+0 = 3. Lowest 3, low; falling; resuscitation, continue-scoring, falling-trend and support flags."
+      },
+      {
+        "name": "partly-answered-withheld",
+        "description": "Four signs score 2 at 1 minute, respiration is blank, and 5 minutes is blank: total and band are Incomplete, never reassuring."
+      },
+      {
+        "name": "partly-answered-already-low",
+        "description": "Appearance blank at 1 minute, the others 1+0+0+0: at most 3 whatever the missing sign is, so the low band and the resuscitation flag stand."
       }
     ]
   },
@@ -526,6 +638,14 @@ export const examples: ExampleEntry[] = [
       {
         "name": "very-poorly-controlled",
         "description": "Daily symptoms, frequent night waking and daily rescue use with four exacerbations: ACT 10, very poorly controlled."
+      },
+      {
+        "name": "reference-act-19-upper-edge",
+        "description": "Hand-worked from the published test (Nathan 2004): 4 + 3 + 4 + 4 + 4 = 19. A score of 19 or less means asthma is not well controlled, so this is the highest score below the cut-off."
+      },
+      {
+        "name": "partly-answered-three-of-five",
+        "description": "Three answers score 1 + 2 + 2 = 5 and two questions are blank. The best total still possible is 15, so control is very poor at best. No total; one flag names the two blank questions."
       }
     ]
   },
@@ -536,15 +656,27 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "unlikely",
-        "description": "Rare inattentive or hyperactive symptoms, Part A screener negative: ADHD unlikely."
+        "description": "Rare symptoms: no Part A answer in the shaded range, so the screen is negative."
       },
       {
-        "name": "possible",
-        "description": "Part A screener positive (shaded items) with a moderate total and childhood onset: ADHD possible."
+        "name": "positive-moderate-total",
+        "description": "All six Part A answers just reach the shaded range: positive screen. Total 25 has no cut-off of its own."
       },
       {
-        "name": "highly-likely",
-        "description": "Very frequent symptoms across all items with childhood onset and functional impairment: ADHD highly likely, combined presentation."
+        "name": "positive-frequent-symptoms",
+        "description": "Very frequent symptoms across all items, with childhood onset and functional impairment: positive screen."
+      },
+      {
+        "name": "threshold-four-shaded",
+        "description": "From the WHO ASRS v1.1 form: Sometimes on items 1-3 and Often on item 4 are shaded, Sometimes on items 5-6 is not. Four shaded, the lowest positive screen. Total 13, inattentive 9, hyperactive-impulsive 4."
+      },
+      {
+        "name": "high-total-negative-screen",
+        "description": "No Part A answer is shaded, but Part B is Often throughout: total 45, inattentive 20, hyperactive-impulsive 25. The screen is still negative, because Part B has no cut-off."
+      },
+      {
+        "name": "partly-answered",
+        "description": "Items 1-4 answered and all shaded, the other 14 blank: a provisional positive screen, with every total withheld."
       }
     ]
   },
@@ -564,6 +696,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "severe-loss-severe-handicap",
         "description": "Better-ear PTA ~72 dB (severe loss) with DHI above 52: severe hearing loss, severe vestibular handicap."
+      },
+      {
+        "name": "incomplete-audiogram-and-dhi",
+        "description": "One right-ear threshold and 15 DHI items are unanswered: the hearing grade is withheld, the raised left-ear grade and the DHI level already reached are shown."
       }
     ]
   },
@@ -583,6 +719,14 @@ export const examples: ExampleEntry[] = [
       {
         "name": "severe-loss",
         "description": "Pure-tone averages 72/78 dB HL in the 61-80 dB range: severe hearing loss."
+      },
+      {
+        "name": "one-ear-unmeasured",
+        "description": "Right-ear average missing, left ear moderate: the grade is at least moderate and the missing ear is flagged."
+      },
+      {
+        "name": "one-ear-unmeasured-other-normal",
+        "description": "Right-ear average missing, left ear normal: the grade is withheld."
       }
     ]
   },
@@ -596,12 +740,20 @@ export const examples: ExampleEntry[] = [
         "description": "A 34-year-old woman self-referring after reading about autism online; only two AQ-10 items score (item 1 noticing small sounds, item 8 collecting information), all social-communication ratings 'often', sensory profile none/mild, no repetitive movements, 'sometimes' resistance to change, typical milestones with no trigger words, no family history and no previous assessment. Expect aq10Score 2, aq10CategoryLabel 'Below threshold', firedRules [AQ10-01, AQ10-08] and an empty additionalFlags array."
       },
       {
-        "name": "Adolescent at cut-off boundary - AQ-10 5, one item unanswered",
-        "description": "A 15-year-old boy referred by school; nine of ten AQ-10 items answered (item 3 skipped) scoring exactly 5, the top of 'Below threshold', so FLAG-AQ10-HIGH-001 does not fire. Exercises the engine's text quirks: languageMilestones is an explicit negative 'No delay...' which still fires FLAG-DEV-001 on the substring 'delay', and motorMilestones contains 'related' which fires FLAG-DEV-002 on the substring 'late'. Exactly one severe sensory modality (auditory) fires FLAG-SENSORY-002 (medium) rather than -001. Maternal depression gives the low-priority FLAG-FAMILY-MH-001. Expect aq10Score 5, 'Below threshold', firedRules [AQ10-01, AQ10-04, AQ10-07, AQ10-08, AQ10-10], and four flags in order: FLAG-SENSORY-002, FLAG-DEV-001, FLAG-DEV-002 (medium), FLAG-FAMILY-MH-001 (low)."
+        "name": "Adolescent at cut-off boundary - 5 points, one item unanswered",
+        "description": "A 15-year-old boy referred by school; nine of ten AQ-10 items answered (item 3 skipped) scoring 5 so far. Item 3 could make it 6, so no total or category is given and FLAG-AQ10-HIGH-001 does not fire. Exercises the engine's text quirks: languageMilestones is an explicit negative 'No delay...' which still fires FLAG-DEV-001 on the substring 'delay', and motorMilestones contains 'related' which fires FLAG-DEV-002 on the substring 'late'. Exactly one severe sensory modality (auditory) fires FLAG-SENSORY-002 (medium) rather than -001. Maternal depression gives the low-priority FLAG-FAMILY-MH-001. Expect aq10Score null, minimumScore 5, category '', firedRules [AQ10-01, AQ10-04, AQ10-07, AQ10-08, AQ10-10], and five flags in order: FLAG-SENSORY-002, FLAG-DEV-001, FLAG-DEV-002 (medium), FLAG-AQ10-INCOMPLETE-001, FLAG-FAMILY-MH-001 (low)."
       },
       {
         "name": "Child with maximal AQ-10 and every flag - urgent referral",
         "description": "A 7-year-old boy referred by his GP with parent-completed AQ-10 scoring 10/10, severe sensitivity in all five modalities, eye contact 'never', reciprocity 'rarely', conversation 'never', hand-flapping, routine adherence and resistance to change both 'always', delayed language and late walking, positive family history for autism, ADHD, learning disability and mental health, and a previous incomplete assessment. Expect aq10Score 10, 'At or above threshold', firedRules all ten AQ10-01..AQ10-10 in order, and 15 flags: high = FLAG-AQ10-HIGH-001, FLAG-SENSORY-001 (5 severe), FLAG-REPETITIVE-003, FLAG-FAMILY-ASD-001; medium = FLAG-SOCIAL-001, -002, -003, FLAG-REPETITIVE-001, -002, FLAG-DEV-001, FLAG-DEV-002, FLAG-FAMILY-ADHD-001, FLAG-PREV-001; low = FLAG-FAMILY-LD-001, FLAG-FAMILY-MH-001."
+      },
+      {
+        "name": "Reference - published key, disagree with everything - AQ-10 6",
+        "description": "Worked by hand from the Autism Research Centre key: \"definitely disagree\" to all ten items scores 1 on items 2, 3, 4, 5, 6 and 9 and 0 on items 1, 7, 8 and 10, so 6, the lowest score at which referral is considered."
+      },
+      {
+        "name": "Incomplete - six points already reached",
+        "description": "Partly answered: items 1, 7, 8 and 10 blank, slightly disagree to the other six (1 point each). No total, but 6 points already reach the threshold."
       }
     ]
   },
@@ -616,11 +768,23 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "high-intermediate-zone",
-        "description": "Term infant, 24 h old, TSB 150 µmol/L (between the 75th and 95th percentiles) — high-intermediate risk zone with feeding and sibling-jaundice risk factors."
+        "description": "Term infant, 24 h old, TSB 120 µmol/L (between the 75th and 95th percentiles) — high-intermediate risk zone with feeding and sibling-jaundice risk factors."
       },
       {
         "name": "high-zone-urgent",
         "description": "Term infant, 24 h old, TSB 210 µmol/L (at or above the 95th percentile and above the phototherapy threshold) — high risk zone, phototherapy indicated."
+      },
+      {
+        "name": "nice-28-weeks-phototherapy",
+        "description": "Reference case from the NICE CG98 formula: 28 weeks, 96 h, TSB 220 µmol/L. Phototherapy line 28 × 10 − 100 = 180; exchange line 28 × 10 = 280. At or above phototherapy, below exchange. The nomogram does not cover this gestation."
+      },
+      {
+        "name": "nice-term-48h-phototherapy-not-exchange",
+        "description": "Reference case from the NICE CG98 threshold table: 40 weeks, 48 h, TSB 360 µmol/L. Phototherapy line 250, exchange line 450. Phototherapy, not exchange transfusion."
+      },
+      {
+        "name": "partly-answered-gestation-missing",
+        "description": "Partly answered: 24 h, TSB 80 µmol/L, gestational age blank. The threshold line is unknown, so nothing reassuring is shown."
       }
     ]
   },
@@ -640,6 +804,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "characterise-lesion-thyroid-fna-borderline-platelets-incomplete",
         "description": "Fine-needle aspiration of an indeterminate thyroid nodule found incidentally: FNA of thyroid is first-line to characterise the lesion, borderline thrombocytopenia gives a moderate (not high) bleeding-risk band — which alone does not block acceptance — and a few administrative fields were left blank on the referral form — expect usually-appropriate + moderate bleeding risk + routine + accept, completeness below 100."
+      },
+      {
+        "name": "partly-answered-two-week-wait-suspected-malignancy-skin-punch",
+        "description": "The same request as \"two-week-wait-suspected-malignancy-skin-punch-complete\", but nobody has confirmed that the bleeding-risk questions were asked. An unanswered safety question is not a pass, so the bleeding-risk band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -683,6 +851,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "inadequate-specimen-inconclusive",
         "description": "An inadequate specimen (insufficient tissue for diagnosis) — classified inconclusive regardless of whatever partial diagnosis was possible; raises a high-priority inadequate-technique flag."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: diagnosis and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -697,11 +869,27 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "family-vte-high",
-        "description": "38-year-old with a first-degree family history of venous thromboembolism — combined oral contraceptive reaches UK MEC 3, high risk."
+        "description": "38-year-old with a first-degree family history of venous thromboembolism — combined hormonal contraception reaches UK MEC 3, high risk."
       },
       {
         "name": "migraine-aura-critical",
-        "description": "32-year-old with migraine with aura — combined oral contraceptive is UK MEC 4 (unacceptable risk), critical."
+        "description": "32-year-old with migraine with aura — combined hormonal contraception is UK MEC 4 (unacceptable risk), critical."
+      },
+      {
+        "name": "ukmec-past-breast-cancer",
+        "description": "UKMEC 2016 table row \"breast cancer, past\": breast cancer 8 years ago is category 3 for every hormonal method and 1 for the copper IUD."
+      },
+      {
+        "name": "ukmec-controlled-hypertension",
+        "description": "UKMEC 2016 table row \"adequately controlled hypertension\": category 3 for combined hormonal contraception, 2 for the injection, 1 for the rest."
+      },
+      {
+        "name": "heavy-smoker-obesity-40",
+        "description": "40-year-old smoking 20 a day with BMI 36.2. UKMEC 2016: heavy smoker aged 35 or over is category 4 for combined hormonal contraception; two cardiovascular risk factors make the injection 3 and the other progestogen methods 2."
+      },
+      {
+        "name": "partly-answered",
+        "description": "Medical, heart and clot history not answered. BMI 31 makes combined hormonal contraception at least category 2; every category 1 is withheld."
       }
     ]
   },
@@ -740,6 +928,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-abo-discrepancy-identity-safety-incomplete",
         "description": "A new sample groups as A-positive, but the historical record does not concordantly match it — a possible Wrong-Blood-in-Tube identity event per SHOT: this ABO discrepancy auto-escalates classification to critical and follow-up to critical-alert regardless of the other axes, independently of the crossmatch (withheld pending resolution) and the two-sample rule (met); the critical result has not yet been communicated, and several report sections are not yet completed while the discrepancy is investigated — expect critical classification + major severity + 40% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: crossmatch outcome and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -759,6 +951,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "permanently-deferred",
         "description": "Donor with a history of hepatitis B or C: permanently deferred."
+      },
+      {
+        "name": "incomplete-medical-history",
+        "description": "No deferral found, but two medical history questions and haemoglobin are unanswered: eligibility is withheld."
       }
     ]
   },
@@ -778,6 +974,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "stat-suspected-sepsis-blood-culture-incomplete",
         "description": "Suspected sepsis phoned through from the emergency department: full blood count + blood culture ordered (blood culture is a critical test, forcing stat triage regardless of requested urgency), but several administrative fields not yet captured — expect usually-appropriate + ok + stat + accept, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-diabetes-monitoring",
+        "description": "The same request as \"routine-diabetes-monitoring-complete\", but nobody has confirmed that the patient-safety questions were asked. An unanswered safety question is not a pass, so the pre-analytical band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -797,6 +997,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-severe-hyperkalaemia-uncommunicated-incomplete",
         "description": "Severe hyperkalaemia (potassium 7.2 mmol/L) phoned through from the on-call lab: a critical (panic) value auto-escalates classification to critical and follow-up to critical-alert regardless of the other axes; the result has not yet been recorded as communicated and no critical-value detail was recorded, each independently raising its own flag, alongside a missing impression and several other report sections left blank — expect critical classification + major severity + 40% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: overall result status and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -859,6 +1063,14 @@ export const examples: ExampleEntry[] = [
       {
         "name": "unsuitable-critical-hepatitis-b",
         "description": "Otherwise ideal 10/10 match but hepatitis B surface antigen positive on screening (grade-4 transmissible-infection contraindication): unsuitable donor, critical overall risk."
+      },
+      {
+        "name": "published-anti-hbc-positive-hbsag-negative",
+        "description": "Directive 2006/17/EC, Annex II: a donor with anti-HBc positive and HBsAg negative needs further tests and a risk assessment. Expect conditionally suitable, high risk, from ID-008 alone, with a high flag."
+      },
+      {
+        "name": "partly-answered-results-pending",
+        "description": "The ideal donor with HIV and HTLV results pending and the crossmatch not recorded. Expect no eligibility or risk band, and FLAG-INCOMPLETE naming the three."
       }
     ]
   },
@@ -897,6 +1109,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "recall-malignant-urgent",
         "description": "Recalled, assessed and classified 5 (malignant): outcome urgent breast-clinic referral (urgent band)."
+      },
+      {
+        "name": "normal-reading-symptom-question-blank",
+        "description": "Normal reading, but the breast symptom question and image adequacy are unanswered: eligibility and routine recall are withheld."
       }
     ]
   },
@@ -916,6 +1132,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "query-referrer-massive-haemoptysis-other-procedure-mismatch-anticoagulant-incomplete",
         "description": "Massive haemoptysis on warfarin, phoned through from the emergency department: an 'other' procedure was requested even though flexible bronchoscopy is the recommended (and rigid/EBUS the plausible) procedure for the haemoptysis indication, a clear mismatch that forces appropriateness to usually-not-appropriate and the recommendation to query-referrer regardless of the massive haemoptysis independently forcing emergency triage; the anticoagulant forces high pre-procedure risk, and several administrative fields are not yet captured — expect usually-not-appropriate + emergency + high risk + query-referrer, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-persistent-cough-flexible-bronchoscopy",
+        "description": "The same request as \"routine-persistent-cough-flexible-bronchoscopy-complete\", but nobody has confirmed that the bleeding-risk and procedural-risk questions were asked. An unanswered safety question is not a pass, so the pre-procedure risk band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -935,6 +1155,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-suspected-endobronchial-tumour-uncommunicated-incomplete",
         "description": "A friable, partially obstructing endobronchial mass seen in the right main bronchus: the suspected endobronchial tumour auto-escalates classification to critical and follow-up to critical-alert, with the recommended action specifically naming an urgent lung-cancer MDT referral; the result has not yet been recorded as communicated, no lesion location was recorded despite the lesion being present, and several report sections (history, extent examined, impression) are not yet completed while the patient is worked up — expect critical classification + major severity + 40% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: findings narrative and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -954,6 +1178,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high-positive-dependence",
         "description": "All four items positive including an eye-opener: CAGE 4 of 4 — strongly positive screen with a physical-dependence marker."
+      },
+      {
+        "name": "reference-two-positive",
+        "description": "Hand-worked from the published rule (Ewing 1984: one point per \"yes\", 2 or more is clinically significant): annoyed yes, eye-opener yes, the others no. 1 + 1 = 2, a positive screen, with the eye-opener flag."
+      },
+      {
+        "name": "incomplete-already-positive",
+        "description": "Partly answered: cut down yes and guilty yes, the other two blank. Already a positive screen; no total is given."
+      },
+      {
+        "name": "incomplete-undecided",
+        "description": "Partly answered: three items no, eye-opener blank. The dependence question is unanswered, so no negative result is given."
       }
     ]
   },
@@ -973,6 +1209,22 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high-pharmacological-plus-mechanical",
         "description": "80-year-old with a hip fracture, active malignancy, and prior VTE: Caprini 13 (age 75+ 3 + hip/pelvis/leg fracture 5 + prior VTE 3 + malignancy 2) — high risk, pharmacological plus mechanical prophylaxis."
+      },
+      {
+        "name": "worked-case-score-7",
+        "description": "Worked by hand from the published table: age 61-74 (2), major open surgery (2), malignancy (2), obesity (1) = 7, high risk; bleeding risk not high."
+      },
+      {
+        "name": "low-score-1",
+        "description": "45-year-old with no other factor: Caprini 1 (age 41-60), which the ACCP 2012 table puts in the low band, not very low."
+      },
+      {
+        "name": "partly-answered-already-high",
+        "description": "Only a hip fracture (5) is recorded: at least 5, so high risk already, but no prophylaxis is recommended because the bleeding question is blank."
+      },
+      {
+        "name": "partly-answered-withheld",
+        "description": "Age 41-60 (1) and minor surgery (1) are recorded and the rest is blank: at least 2, which would be low, so the band is withheld."
       }
     ]
   },
@@ -992,6 +1244,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "emergency-recent-acs-contraindicated-incomplete",
         "description": "Chest pain referral phoned through from the emergency department: exercise treadmill ECG would be first-line for suspected angina, but the patient had an NSTEMI four days ago — recent acute coronary syndrome is an absolute contraindication to stress testing until stabilised, and also forces emergency same-day cardiology review, overriding the routine-looking test request; several administrative fields are not yet captured — expect usually-appropriate + contraindicated + emergency + reject, completeness below 100."
+      },
+      {
+        "name": "partly-answered-urgent-suspected-angina-chest-pain-treadmill",
+        "description": "The same request as \"urgent-suspected-angina-chest-pain-treadmill-complete\", but nobody has confirmed that the cardiac-safety and ability-to-exercise questions were asked. An unanswered safety question is not a pass, so the contraindication band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -1034,7 +1290,11 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "positive-ecg-missing-duke-score",
-        "description": "Overall conclusion marked positive by symptom/clinical criteria with no corroborating ST-segment change, chest pain, or arrhythmia, and no Duke treadmill score calculated — an edge case where the classification is abnormal but the independently-graded severity lands at none, surfacing the missing-measurement flag for the reporting clinician to resolve."
+        "description": "A test marked positive, with no ST change, chest pain or arrhythmia recorded and no Duke treadmill score. It is abnormal at once, but nothing recorded grades it, so severity, follow-up and recommendation are withheld and the incomplete-report flag names the gap."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: test outcome (positive, negative or inconclusive) and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -1054,6 +1314,22 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-acs",
         "description": "CCS Class IV rest angina with unstable angina and a recent MI within 12 weeks: overall cardiovascular risk critical."
+      },
+      {
+        "name": "worked-case-nyha-iii",
+        "description": "Worked by hand from the spec: breathless at less than ordinary effort (NYHA III, grade 3) with orthopnoea (grade 3) and a pacemaker (grade 2): high risk."
+      },
+      {
+        "name": "heart-attack-20-weeks-ago",
+        "description": "Heart attack 20 weeks ago and nothing else: past the 12-week limit for grade 4, so a previous heart attack (grade 2) and moderate risk."
+      },
+      {
+        "name": "partly-answered-at-least-high",
+        "description": "Only syncope (grade 3) is recorded: high risk already, and it may be higher."
+      },
+      {
+        "name": "partly-answered-withheld",
+        "description": "No chest pain and no heart-failure symptoms, with the history, ECG and the rest blank: a low risk cannot be given, so it is withheld."
       }
     ]
   },
@@ -1073,6 +1349,14 @@ export const examples: ExampleEntry[] = [
       {
         "name": "suspected-acs-escalated-incomplete",
         "description": "Out-of-hours call handler's sparse note: suspected ACS with elevated troponin but requested as routine and missing NHS number, urgency, and clinical question — expect emergency escalation overriding the request, red-flag safety band, missing-field rules, and the ACS flag."
+      },
+      {
+        "name": "published-ng106-raised-nt-probnp",
+        "description": "NICE NG106: suspected heart failure with NT-proBNP above 2,000 ng/L is seen within 2 weeks. The referrer asked for a routine review and ticked no red flag. Expect caution, urgent, within 2 weeks, from the BNP rules alone."
+      },
+      {
+        "name": "partly-answered-screen",
+        "description": "The routine palpitations referral with breathlessness ticked, and NYHA class, troponin status and requested urgency left blank. Expect no safety band or triage tier, 93% complete, query-referrer, and F-INCOMPLETE-SCREEN-001."
       }
     ]
   },
@@ -1092,6 +1376,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-uncommunicated-preliminary",
         "description": "Preliminary inpatient reply with a critical finding (severe aortic stenosis with syncope) marked critical but NOT yet communicated, management sections still empty — expect critical classification, critical-alert follow-up, and the uncommunicated-critical-result / incompleteness rules to fire."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary reply saved part-way: a non-cardiac diagnosis is chosen, but the clinical summary and examination findings are not recorded. No abnormality is withheld on every axis, completeness is 60 %, and the incomplete-response flag names both items."
       }
     ]
   },
@@ -1140,15 +1428,23 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "complete-acknowledged-signed-dated",
-        "description": "The patient has read the notice, ticked the acknowledgement box, and given their name and the date — expect overallStatus complete with no fired rules."
+        "description": "The notice names the practice and its data protection officer, and the patient has ticked the box and given a name and the date: complete, 100%, no rules and no flags."
       },
       {
         "name": "incomplete-signed-but-box-unticked",
-        "description": "Name and date are filled in but the acknowledgement box was left unticked — the one check that fails is the tick, so expect overallStatus incomplete with exactly one fired rule (acknowledgment-not-checked)."
+        "description": "Name and date are filled in but the acknowledgment box was left unticked: incomplete, 86% (6 of 7), REQ-AK-001 and a high flag."
       },
       {
         "name": "incomplete-nothing-acknowledged",
-        "description": "The notice was opened (practice details configured) but the acknowledgement step was never completed — box unticked, name and date blank, with the date field holding whitespace only, which the trim-based check correctly treats as blank — expect overallStatus incomplete with all three rules fired."
+        "description": "The practice details are set but the acknowledgment was never completed: box unticked, name blank, and only spaces in the date, which count as blank. Incomplete, 57% (4 of 7), three rules and a high flag."
+      },
+      {
+        "name": "published-article-13-no-dpo-contact",
+        "description": "UK GDPR Article 13(1)(b) says a notice must give the contact details of the data protection officer. The patient signed a notice without them, so the record is incomplete: 71% (5 of 7), REQ-PC-003 and REQ-PC-004, and a high flag."
+      },
+      {
+        "name": "partly-answered-no-date-short-name",
+        "description": "Ticked, with a two-letter name and no date, and the practice address is missing: incomplete, 71% (5 of 7), REQ-PC-002 and REQ-AK-003, and a medium flag to check the name."
       }
     ]
   },
@@ -1163,11 +1459,19 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "Elderly hypothermia - boundary values, low-medium via single 3",
-        "description": "An 84-year-old man found on his kitchen floor overnight; tympanic temperature exactly 35.0 C (upper edge of the score-3 band), HR exactly 50 (upper edge of the score-1 band), SpO2 unmeasurable through cold peripheries (null, scores 0 as N/A), RR 12, SBP 111 and 'alert' all at the bottom of their zero bands. Total 4 is below the medium threshold but the single 3 gives 'low-medium'. Also exercises two text-quirks: haemorrhage 'None visible, skin tear dressed' (an explicit negative that still fires the haemorrhage flag because it is not exactly 'none') and mentalHealthActStatus 'Informal' (any non-empty value fires mha-section). Penicillin allergy graded moderate (no anaphylaxis flag), aspirin only (no anticoagulant flag), GCS 14. Expect totalScore 4, clinicalResponse 'low-medium', hasAnySingleScore3 true, parameterScores [0, 0 (N/A), 0, 1, 0, 3, 0], and three flags: news2-single-3 ('Temperature'), haemorrhage (high), mha-section (medium)."
+        "description": "An 84-year-old man found on his kitchen floor overnight; tympanic temperature exactly 35.0 C (upper edge of the score-3 band), HR exactly 50 (upper edge of the score-1 band), SpO2 unmeasurable through cold peripheries (null, not scored), RR 12, SBP 111 and 'alert' all at the bottom of their zero bands. The recorded total, at least 4, is below the medium threshold but the single 3 gives 'low-medium', provisional until SpO2 is recorded. Also exercises two text-quirks: haemorrhage 'None visible, skin tear dressed' (an explicit negative that still fires the haemorrhage flag because it is not exactly 'none') and mentalHealthActStatus 'Informal' (any non-empty value fires mha-section). Penicillin allergy graded moderate (no anaphylaxis flag), aspirin only (no anticoagulant flag), GCS 14. Expect totalScore 4, clinicalResponse 'low-medium', hasAnySingleScore3 true, parameterScores [0, null (N/A), 0, 1, 0, 3, 0], complete false, and four flags: news2-single-3 ('Temperature'), haemorrhage (high), mha-section (medium), news2-incomplete (low)."
       },
       {
         "name": "Pedestrian vs car - major trauma, NEWS2 18, every flag",
         "description": "A 32-year-old pregnant woman on rivaroxaban for a prior DVT, struck by a car driven by her partner; paramedics disclose a domestic-abuse concern. RR 28 (3), SpO2 89 (3), SBP 78 (3), HR 134 (3), responds to pain only (3), 35.4 C (1), on 15 L oxygen (2) = 18. GCS 6 (E1 V2 M3), left pupil unreactive, airway compromised, active haemorrhage from an open femoral fracture, anaphylaxis to penicillin, pregnancy test positive. Expect totalScore 18, clinicalResponse 'high', hasAnySingleScore3 true, and ten flags in order: news2-critical, news2-single-3 (Respiratory Rate, SpO2 (Scale 1), Systolic BP, Pulse, Consciousness), safeguarding, anaphylaxis-history (Penicillin), anticoagulant, gcs-low (6), pupil-unreactive, haemorrhage, airway-compromised (all high), then pregnancy (medium). No mha-section flag because the status is blank."
+      },
+      {
+        "name": "Published case - new confusion, NEWS2 13",
+        "description": "Published worked case: an 82-year-old woman, RR 26 (3), SpO2 95% (1), on supplemental oxygen (2), systolic BP 95 (2), pulse 109 (1), newly confused (3), temperature 39.0 C (1). NEWS2 = 13. Source: clinical trial protocol for NCT04320615, NEWS2 appendix."
+      },
+      {
+        "name": "Partly recorded - low response withheld",
+        "description": "Only pulse (72) and respiratory rate (16) recorded, both scoring 0. No total or response is given, because five observations are missing."
       }
     ]
   },
@@ -1206,6 +1510,22 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high-antibiotic-consideration",
         "description": "8-year-old with tonsillar exudate, tender nodes, fever above 38 C, and no cough: Centor 4, McIsaac 5 (age 3-14 modifier +1) — high probability of strep, consider testing or empirical antibiotics."
+      },
+      {
+        "name": "hand-worked-mcisaac-age-45",
+        "description": "Worked by hand from the published criteria (McIsaac et al., CMAJ 1998;158:75-83): exudate 1, tender nodes 1, measured 38.1 degrees 1, cough present 0 = Centor 3; age 45 takes 1 away. McIsaac 2, moderate."
+      },
+      {
+        "name": "incomplete-low-withheld",
+        "description": "Aged 30 with exudate only, and cough unanswered: 1 so far, 2 if cough is absent. \"Low\" and its no-antibiotic advice are withheld."
+      },
+      {
+        "name": "incomplete-age-missing-provisional",
+        "description": "All four criteria present and no age: Centor 4, and at least 3 whatever the age, so moderate stands as provisional."
+      },
+      {
+        "name": "under-three-not-scored",
+        "description": "Aged 2 with exudate and tender nodes: McIsaac gives no age modifier under 3 years, so no McIsaac score or band is given."
       }
     ]
   },
@@ -1244,6 +1564,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high-female",
         "description": "79-year-old woman with heart failure, hypertension, diabetes, vascular disease and prior stroke: CHA2DS2-VASc 9 — high risk, anticoagulation recommended."
+      },
+      {
+        "name": "worked-case-score-5",
+        "description": "Worked by hand from the published table: a woman (1) of 76 (2) with hypertension (1) and diabetes (1) = 5, high risk, 6.7% a year."
+      },
+      {
+        "name": "partly-answered-at-least-intermediate",
+        "description": "Hypertension (1) and age 60 are recorded, everything else is blank, including sex: at least 1 with a real risk factor, so at least intermediate."
+      },
+      {
+        "name": "partly-answered-withheld",
+        "description": "A woman of 50 with the five clinical criteria blank: at least 1, all of it from sex, which would be low, so the band is withheld."
       }
     ]
   },
@@ -1282,6 +1614,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "class-c-decompensated",
         "description": "Decompensated cirrhosis with deep jaundice, severe hypoalbuminaemia, coagulopathy, refractory ascites and encephalopathy: Child-Pugh total 14 — Class C, prohibitive surgical risk."
+      },
+      {
+        "name": "worked-case-score-10",
+        "description": "Worked by hand from the published table: bilirubin 40 µmol/L (2), albumin 26 g/L (3), INR 1.8 (2), mild ascites (2), no encephalopathy (1) = 10, Class C."
+      },
+      {
+        "name": "partly-answered-at-least-class-b",
+        "description": "Severe ascites (3) and grade 3-4 encephalopathy (3) with no blood results: at least 3 + 3 + 1 + 1 + 1 = 9, so at least Class B, with no survival estimate because Class C is still possible."
+      },
+      {
+        "name": "partly-answered-withheld",
+        "description": "Normal bilirubin and albumin only: at least 5, which would be Class A, so the class, score and prognosis are withheld."
       }
     ]
   },
@@ -1318,8 +1662,8 @@ export const examples: ExampleEntry[] = [
         "description": "G3a with normal albuminuria (A1) — KDIGO moderate risk zone, the top-left step into the heat-map's moderate band."
       },
       {
-        "name": "high-risk-diabetic-above-target",
-        "description": "G3a/A2 with type 2 diabetes — KDIGO high risk zone; the tighter 130/80 target applies because of diabetes, and the recorded blood pressure (135/85) is above it — uncontrolled blood pressure flag."
+        "name": "high-risk-diabetic-at-target",
+        "description": "G3a/A2 with type 2 diabetes — KDIGO high risk zone. With an ACR below 70 the target is 140/90, diabetes or not (NICE NG203), so 135/85 is at target."
       },
       {
         "name": "very-high-risk-g4-nephrology-referral",
@@ -1339,11 +1683,19 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "partial-review-acr-not-measured",
-        "description": "eGFR and blood pressure recorded, but ACR was not measured this visit — reviewStatus 'partial' (eGFR and BP present, one bundle item missing), and kdigoRiskZone stays null since the A-stage cannot be determined."
+        "description": "eGFR and blood pressure recorded, but ACR was not measured this visit — reviewStatus 'partial' (eGFR and BP present, one bundle item missing), and kdigoRiskZone stays null: G2 alone could be low, moderate or high."
       },
       {
         "name": "incomplete-review-missing-egfr",
         "description": "eGFR was not recorded at all this visit — the review is 'incomplete' per spec §4 (eGFR missing overrides everything else), and no G-stage or KDIGO risk zone can be derived even though other data was collected."
+      },
+      {
+        "name": "partly-answered-at-least-high",
+        "description": "eGFR 38 (G3b) with no ACR: G3b is at least high risk. The pressure (134/78) is below 140/90 but not below 130/80, so it cannot be judged until the ACR is known."
+      },
+      {
+        "name": "slow-decline-over-three-years",
+        "description": "Worked by hand: eGFR 60 to 44 is a 27% fall with a new G-stage, but over three years (5.3 a year), so it is not accelerated progression."
       }
     ]
   },
@@ -1363,6 +1715,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high-risk-group-e",
         "description": "Very severe airflow limitation with frequent and hospitalised exacerbations: GOLD 4, ABE group E — high-risk, poorly controlled, complete review."
+      },
+      {
+        "name": "symptomatic-exacerbation-counts-missing",
+        "description": "High symptom burden, but no exacerbation counts: at least group B, and the exacerbation axis is withheld."
       }
     ]
   },
@@ -1477,6 +1833,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-warfarin-inr-9-2-uncommunicated-incomplete",
         "description": "INR 9.2 on warfarin — above the BSH reversal threshold of 8 — auto-escalates classification to critical and follow-up to critical-alert regardless of the other axes; the critical result has not yet been recorded as communicated, and the clinical history, comparison, and impression sections are not yet completed while reversal is arranged — expect critical classification + major severity + 40% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: findings narrative and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -1510,11 +1870,19 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "Mild impairment with isolated registration and naming deficits",
-        "description": "Non-critical edge case: scattered misses across several domains (orientation 4/5 time + 4/5 place, registration 1/3, attention 3/5, recall 2/3) combine with a language score of 5/8 that still clears the language-impairment floor of 3, EXCEPT that both naming items (repetitionCommands.naming1/naming2) are explicitly 0. Expect mmseScore 20 ('Mild cognitive impairment', the 18-23 band), 20 fired rules (one per item scored exactly 1), and exactly two flags in check order: FLAG-MEMORY-002 (registration 1/3, medium) and FLAG-LANGUAGE-002 (both naming items failed, medium) - FLAG-LANGUAGE-001 does NOT fire because the total language score (5) is above its <=3 floor."
+        "description": "Non-critical edge case: scattered misses across several domains (orientation 4/5 time + 4/5 place, registration 1/3, attention 3/5, recall 2/3) combine with a language score of 5/8 that still clears the language-impairment floor of 3, EXCEPT that both naming items (languageScores.naming1/naming2) are explicitly 0. Expect mmseScore 20 ('Mild cognitive impairment', the 18-23 band), 20 fired rules (one per item scored exactly 1), and exactly two flags in check order: FLAG-MEMORY-002 (registration 1/3, medium) and FLAG-LANGUAGE-002 (both naming items failed, medium) - FLAG-LANGUAGE-001 does NOT fire because the total language score (5) is above its <=3 floor."
       },
       {
         "name": "Critical - every item scored 0, nine high-priority safety flags",
         "description": "Critical/highest-severity persona: all 30 items explicitly scored 0 (not left unanswered) across every domain, a documented safety concern (stove left unattended), four ADLs fully dependent, living alone, no carers available, and a date of birth giving an age of 58 (under 65). Verified quirk: mmseScore is 0 and firedRules is an EMPTY array - not one item scored 1, so nothing qualifies for the audit trail, even though every domain was genuinely answered (as 0, not null) and every domain-specific flag still fires because each domain's 'answered' check only requires a non-null response. Expect mmseScore 0, category 'Severe cognitive impairment', firedRules [], and fourteen flags in priority order: nine high (FLAG-SEVERE-001, FLAG-ORIENT-TIME-001, FLAG-ORIENT-PLACE-001, FLAG-MEMORY-001, FLAG-ATTENTION-001, FLAG-SAFETY-001, FLAG-FUNCTIONAL-001, FLAG-LIVING-001, FLAG-YOUNG-001) then five medium (FLAG-MEMORY-002, FLAG-LANGUAGE-001, FLAG-LANGUAGE-002, FLAG-CARER-001, FLAG-VISUOSPATIAL-001)."
+      },
+      {
+        "name": "Boundary case - total 17 is severe",
+        "description": "Reference case for the published categories (Tombaugh and McIntyre, 1992): orientation 10 + registration 3 + attention 4 = 17, everything else incorrect. 17 is the highest total in the severe category. Expect four flags: recall 0/3 (high), language 0/8, both naming items, and copying (medium)."
+      },
+      {
+        "name": "Partly answered - orientation only",
+        "description": "Only the ten orientation items are answered: time 0/5, place 5/5. The other 20 items could still bring the total to 25, so there is no total and no category; the time-orientation flag does not wait."
       }
     ]
   },
@@ -1553,6 +1921,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-suspected-malignant-mass-uncommunicated-incomplete",
         "description": "A large, irregular, friable mass seen at the hepatic flexure, highly suspicious for malignancy and partially obstructing the lumen: the mass lesion auto-escalates classification to critical and follow-up to critical-alert, with the recommended action naming an urgent MDT / colorectal-surgical referral; the result has not yet been recorded as communicated and no originating request is linked, and the clinical history, impression, and recommended follow-up sections are not yet completed while staging is arranged — expect critical classification + major severity + 40% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: bowel preparation quality and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -1572,6 +1944,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high-plan-intent-recent-attempt",
         "description": "Active ideation with a specific plan and intent (ideation level 5) plus a recent high-lethality actual attempt within 3 months — High risk tier, immediate escalation."
+      },
+      {
+        "name": "reference-older-behaviour",
+        "description": "From the Columbia screener with triage points: Q1 yes, Q2 no (so Q3 to Q5 are not asked), Q6 behaviour yes but more than 3 months ago, which is a behavioural-health referral, not immediate notification: Moderate. Screener version, so no lethality is recorded."
+      },
+      {
+        "name": "incomplete-first-question-only",
+        "description": "Partly answered: Q1 \"wish to be dead\" yes, everything else blank. The tier is withheld and must not read as low risk."
+      },
+      {
+        "name": "incomplete-attempt-date-unknown",
+        "description": "Partly answered: an actual attempt of low lethality, but not when it happened. At least Moderate; High if it was within 3 months."
       }
     ]
   },
@@ -1591,6 +1975,14 @@ export const examples: ExampleEntry[] = [
       {
         "name": "unable-to-assess",
         "description": "Ventilated CAM-ICU patient, unrousable at RASS -5 — arousal gate blocks the algorithm: unable to assess."
+      },
+      {
+        "name": "reference-features-1-2-4",
+        "description": "The published algorithm (features 1 and 2 and either 3 or 4) by its second route: acute onset, inattention, clear thinking, lethargic. Delirium present."
+      },
+      {
+        "name": "incomplete-feature-4-missing",
+        "description": "Partly answered: features 1 and 2 present, 3 absent, level of consciousness not recorded. Feature 4 would decide it, so no result is given."
       }
     ]
   },
@@ -1610,25 +2002,45 @@ export const examples: ExampleEntry[] = [
       {
         "name": "incomplete-missing-witness-only",
         "description": "Everything else complete; only the witness name and role were never recorded — expect Incomplete despite being 24/26, since the engine's status is binary (100% or nothing)."
+      },
+      {
+        "name": "refused-with-gaps-in-understanding",
+        "description": "All fields present, but the patient does not understand the risks, declines consent, and the interpreter is not named: three high flags."
       }
     ]
   },
   {
     "slug": "contraception-assessment",
     "title": "Contraception Assessment",
-    "description": "Contraceptive method eligibility screening using UKMEC (UK Medical Eligibility Criteria) categories for 11 contraceptive methods.",
+    "description": "Contraceptive method eligibility screening using UKMEC (UK Medical Eligibility Criteria) categories. The form lists 11 methods; UKMEC classifies 8 of them.",
     "personas": [
       {
         "name": "no-restriction",
-        "description": "Healthy 24-year-old non-smoker with no medical risk factors: every contraceptive method scores UKMEC 1 (no restriction)."
+        "description": "Healthy 25-year-old non-smoker with no medical risk factors: every method UKMEC classifies is UKMEC 1. Barrier methods, fertility awareness and sterilisation are not covered by UKMEC."
       },
       {
         "name": "chc-risks-outweigh",
-        "description": "Stage-1 hypertension (systolic 148) with type-2 diabetes: combined oral contraception reaches UKMEC 3 (risks outweigh advantages) while progestogen-only and intrauterine methods stay UKMEC 1."
+        "description": "Aged 41 with diabetes, blood pressure 148/92 and heavy periods. Diabetes and hypertension together are more than one cardiovascular risk factor: CHC (pill, patch and ring) and the injection are UKMEC 3; the implant, progestogen-only pill, LNG-IUS and copper IUD are UKMEC 2."
       },
       {
         "name": "chc-contraindicated",
-        "description": "Migraine with aura plus prior deep-vein thrombosis: all combined hormonal methods (pill, patch, ring) are UKMEC 4 (unacceptable health risk / contraindicated)."
+        "description": "Migraine with aura plus prior deep vein thrombosis: the pill, patch and ring are UKMEC 4, the other hormonal methods UKMEC 2 and the copper IUD UKMEC 1."
+      },
+      {
+        "name": "reference-smoker-over-35",
+        "description": "UKMEC summary table, smoking, aged 35 or over and 15 or more cigarettes a day: CHC is UKMEC 4 for the pill, the patch and the ring alike, and every other method is UKMEC 1."
+      },
+      {
+        "name": "reference-blood-pressure-160",
+        "description": "UKMEC summary table, hypertension, systolic 160 or over or diastolic 100 or over: reading 170/110 with the hypertension question unanswered. CHC is UKMEC 4, the injection UKMEC 2 and the rest UKMEC 1."
+      },
+      {
+        "name": "partly-answered-raised",
+        "description": "Only the date of birth and migraine with aura are answered. CHC is already UKMEC 4. The other hormonal methods are at least UKMEC 2, and the copper IUD is withheld because UKMEC 1 is not yet certain."
+      },
+      {
+        "name": "partly-answered-withheld",
+        "description": "Only the date of birth and the preferred method are answered: no category is shown for any method."
       }
     ]
   },
@@ -1659,7 +2071,19 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "incomplete-missing-albumin",
-        "description": "Laboratory result pending: total calcium back but albumin not yet resulted — the correction cannot be applied and the classification is unknown, not assumed normal."
+        "description": "Laboratory result pending: total calcium back but albumin not yet resulted — the correction cannot be applied and the classification is withheld, not assumed normal."
+      },
+      {
+        "name": "worked-example-low-albumin",
+        "description": "The specification's worked example, checked by hand: 2.30 + 0.02 × (40 − 28) = 2.54 mmol/L, normal."
+      },
+      {
+        "name": "exactly-at-lower-limit",
+        "description": "Worked by hand: 1.90 + 0.02 × (40 − 25) = 2.20 mmol/L, the inclusive lower limit, so normal."
+      },
+      {
+        "name": "partly-answered-extreme-total",
+        "description": "Total calcium 3.10 mmol/L with the albumin still pending: no classification, but the extreme total is flagged at once."
       }
     ]
   },
@@ -1698,6 +2122,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "urgent-renal-colic-severe-contrast-allergy-contraindicated-incomplete",
         "description": "Acute loin-to-groin pain with suspected ureteric colic: CT abdomen/pelvis is first-line and the renal-colic indication itself auto-escalates triage to urgent, but the patient has a documented severe iodinated-contrast reaction, forcing the contrast-safety band to contraindicated — redirect to a non-contrast or alternative-modality protocol — and several administrative fields are not yet captured — expect usually-appropriate + contraindicated + urgent + redirect, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-cancer-staging-abdomen-pelvis",
+        "description": "The same request as \"routine-cancer-staging-abdomen-pelvis-complete\", but nobody has confirmed that the contrast and renal questions were asked. An unanswered safety question is not a pass, so the contrast-safety band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -1717,6 +2145,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-acute-intracranial-haemorrhage-uncommunicated-incomplete",
         "description": "An acute intraparenchymal haemorrhage in the right basal ganglia with surrounding oedema and mass effect, phoned through from the on-call radiologist: the haemorrhage auto-escalates classification to critical and follow-up to critical-alert regardless of the other axes; the result has not yet been recorded as communicated, and the clinical history, comparison, and impression sections are not yet completed while the stroke team responds — expect critical classification + major severity + 40% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: findings narrative and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -1736,6 +2168,22 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high-admit",
         "description": "Confused, hypotensive, tachypnoeic 82-year-old: CURB-65 5 — high risk severe pneumonia, hospitalise and assess for HDU/ICU."
+      },
+      {
+        "name": "hand-worked-curb-65",
+        "description": "Worked by hand from the published criteria (Lim et al., Thorax 2003;58:377-382): no confusion = 0, urea 9.2 mmol/L = 1, respiratory rate 32 = 1, blood pressure 118/58 = 1 (diastolic 60 or less), age 71 = 1. Total 4, high."
+      },
+      {
+        "name": "crb-65-urea-not-measured",
+        "description": "Urea answered \"not measured\", age 72 the only positive criterion: CRB-65 is the published score for this, so the result is complete. CRB-65 1, intermediate (it would be low on the CURB-65 scale)."
+      },
+      {
+        "name": "incomplete-urea-measured-no-value",
+        "description": "Urea said to be measured but no value entered, age 70 the only positive criterion: the low band and the home disposition are withheld, and the flag names the urea value."
+      },
+      {
+        "name": "incomplete-high-band-provisional",
+        "description": "Confused, respiratory rate 34, blood pressure 84/50; urea and age not recorded: at least 3, so the high band stands as provisional."
       }
     ]
   },
@@ -1755,6 +2203,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "query-referrer-catheter-problems-other-procedure-mismatch-active-uti-incomplete",
         "description": "Recurrent catheter blockages with a febrile, suspected active UTI: an 'other' procedure was requested even though flexible cystoscopy is the recommended examination for the catheter-problems indication, a clear mismatch that forces appropriateness to usually-not-appropriate and the recommendation to query-referrer regardless of completeness; the active UTI independently forces high pre-procedure risk (instrumentation should be deferred until treated), and several administrative fields are not yet captured — expect usually-not-appropriate + routine + high risk + query-referrer, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-lower-urinary-tract-symptoms-flexible-cystoscopy",
+        "description": "The same request as \"routine-lower-urinary-tract-symptoms-flexible-cystoscopy-complete\", but nobody has confirmed that the infection and bleeding-risk questions were asked. An unanswered safety question is not a pass, so the pre-procedure risk band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -1774,6 +2226,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-suspected-bladder-tumour-uncommunicated-incomplete",
         "description": "A 15mm papillary lesion on the right lateral bladder wall, suspicious for a bladder tumour: this critical finding auto-escalates classification to critical and follow-up to critical-alert, with the recommended action specifically naming an urgent TURBT booking and MDT referral; the result has not yet been recorded as communicated, no originating request is linked, and the clinical history, impression, and recommended follow-up sections are not yet completed — expect critical classification + major severity + 40% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: findings narrative and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -1784,7 +2240,7 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "routine-cervical-screening-smear-not-yet-collected-complete",
-        "description": "Well-formed routine cervical screening recall: cervical smear requested (first-line, the only appropriate specimen type for this indication), specimen not yet collected so pre-analytical adequacy is deterministically 'ok' pending collection, every completeness field present — expect usually-appropriate + ok + routine + accept."
+        "description": "Well-formed routine cervical screening recall: cervical smear requested (first-line, the only appropriate specimen type for this indication), specimen not yet collected so there is nothing to assess and no pre-analytical band, every completeness field present — expect usually-appropriate + no band + routine + accept."
       },
       {
         "name": "two-week-wait-breast-lump-fna-timing-unconfirmed",
@@ -1793,6 +2249,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "suspected-malignancy-sputum-stale-specimen-incomplete",
         "description": "Suspected lung malignancy: sputum cytology is first-line, and the indication meets NICE NG12 two-week-wait eligibility, but the specimen was collected long before the request was submitted — well past the pre-analytical window — forcing a reject-risk band (redirect / recollect), and several administrative fields are not yet captured — expect usually-appropriate + reject-risk + two-week-wait + redirect, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-cervical-screening-smear-not-yet-collected",
+        "description": "The same request as \"routine-cervical-screening-smear-not-yet-collected-complete\", but the question whether the specimen has been collected is left blank. An unanswered safety question is not a pass, so the specimen-adequacy band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -1812,6 +2272,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-high-grade-dyskaryosis-suspected-carcinoma-uncommunicated-incomplete",
         "description": "High-grade dyskaryosis, suspicious for invasive squamous cell carcinoma, with malignant cells confirmed on microscopy: this critical finding auto-escalates classification to critical and follow-up to critical-alert, with the recommended action naming urgent colposcopy / MDT review; the result has not yet been recorded as communicated, no originating request is linked, and the clinical history, diagnosis, and impression sections are not yet completed while the referral is arranged — expect critical classification + major severity + 40% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: HPV result for a cervical sample and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -1822,15 +2286,19 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "very-low-caries",
-        "description": "Well-maintained dentition with one small cavity and two old fillings (DMFT 3): very-low caries experience."
+        "description": "Hand-worked from the DMFT definition: 1 decayed + 0 missing + 2 filled teeth = 3. Well-maintained dentition."
       },
       {
         "name": "moderate-caries",
-        "description": "Multiple decayed and filled teeth with gingival bleeding (DMFT 12): moderate caries experience."
+        "description": "Hand-worked from the DMFT definition: 3 decayed + 2 missing + 7 filled teeth = 12, with gingival bleeding."
       },
       {
         "name": "very-high-caries",
-        "description": "Extensive decay, several missing teeth and periodontal breakdown with poorly-controlled diabetes (DMFT 25): very-high caries experience."
+        "description": "Extensive decay, several missing teeth and periodontal breakdown with poorly-controlled diabetes: 9 + 6 + 10 = 25."
+      },
+      {
+        "name": "partly-answered",
+        "description": "Missing teeth not entered: the decayed and filled counts already make 6 + 5 = 11, so the group is at least moderate and there is no total."
       }
     ]
   },
@@ -1850,6 +2318,14 @@ export const examples: ExampleEntry[] = [
       {
         "name": "extremely-large-effect",
         "description": "Severe, widespread erythrodermic-tending psoriasis with major impact on every domain (DLQI 26): extremely large effect on quality of life."
+      },
+      {
+        "name": "one-question-unanswered",
+        "description": "Cardiff scoring rule: question 9 unanswered scores 0. The rest are 2+2+1+1+1+1+3+0+0 = 11, the lowest very large effect; question 7 is \"prevented work\" (3)."
+      },
+      {
+        "name": "two-questions-unanswered",
+        "description": "Cardiff scoring rule: with questions 9 and 10 unanswered the DLQI is not scored, although the answers add up to 12. No total and no category."
       }
     ]
   },
@@ -1921,8 +2397,12 @@ export const examples: ExampleEntry[] = [
         "description": "Examination was non-diagnostic (patient unable to tolerate positioning) — classified inconclusive regardless of whatever partial T-score data exists."
       },
       {
-        "name": "no-quantitative-finding-inconclusive",
-        "description": "No lowest T-score was ever recorded — the WHO classification cannot be derived, so the study is inconclusive rather than assumed normal, and the missing-measurement flag fires."
+        "name": "no-quantitative-finding-result-withheld",
+        "description": "No lowest T-score or WHO classification was recorded, so the result is withheld rather than assumed normal, and the missing-measurement and incomplete-report flags fire."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: lowest T-score or WHO classification and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -1965,6 +2445,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "active-proliferative-urgent",
         "description": "Right eye R3A (active proliferative) with M1 maculopathy — worst-eye R3A: urgent fast-track referral to ophthalmology (HES)."
+      },
+      {
+        "name": "left-eye-not-graded",
+        "description": "Right eye R0/M0 and a clear previous screen, but the left eye has no grades: the recall outcome is withheld."
       }
     ]
   },
@@ -1983,7 +2467,7 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "high-risk-combined-factors",
-        "description": "Type 2 diabetes 15 years, left foot has both insensate neuropathy and diminished pulses plus callus — two combined risk factors with no ulcer/amputation history routes to high risk on the looser 3-monthly interval."
+        "description": "Type 2 diabetes 15 years, left foot has both insensate neuropathy and diminished pulses plus callus — two combined risk factors with no ulcer/amputation history routes to high risk on the looser 2-monthly interval."
       },
       {
         "name": "high-risk-previous-ulcer-history",
@@ -1996,6 +2480,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "active-urgent-suspected-charcot",
         "description": "Type 2 diabetes 12 years, right foot unexplained hot, red, swollen with no clear precipitant — suspected acute Charcot foot forces the same active-urgent, urgent-referral pathway as an active ulcer, even with no ulceration present."
+      },
+      {
+        "name": "published-callus-alone-low",
+        "description": "NICE NG19 1.3.6 reference case: callus alone on the right foot, nothing else on either foot, is low risk with annual review."
+      },
+      {
+        "name": "published-deformity-and-callus-moderate",
+        "description": "NICE NG19 1.3.6 reference case: deformity with callus, but no neuropathy or arterial disease, is moderate risk (high needs neuropathy or arterial disease)."
+      },
+      {
+        "name": "left-pulses-not-tested-withheld",
+        "description": "Partly examined: everything clear but the left foot pulses were not tested, so the left foot, the overall risk, the pathway and the referral are withheld."
       }
     ]
   },
@@ -2010,11 +2506,15 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "Declined weighing - MUAC fallback, subjective weight loss, isolated GLIM diagnosis",
-        "description": "Non-critical edge case: the patient declined weighing, so height/weight are both blank and mid-upper-arm circumference (21 cm, between 20 and 23.5) drives the MUST BMI score via the MUAC fallback (R-MUST-MUAC-1) rather than a computed bmi - bmi itself stays null throughout the whole result, not an estimated number. No baseline weight exists, so the subjective MUST criterion applies instead (clothes/jewellery looser -> R-MUST-WL-SUBJECTIVE). Moderate muscle wasting at 2 of 3 sites satisfies the GLIM reduced-muscle-mass phenotypic criterion (moderate severity), and oral intake at 45% of usual (at or below the 50% GLIM threshold) satisfies the reduced-intake etiologic criterion - both lists are non-empty, so glimDiagnosis is 'moderate' (R-GLIM-DX). Expect mustScore 2 ('high', from BMI 1 + weight-loss 1), bmi null, refeedingRisk 'none' (every refeeding threshold is bmi- or weight-loss-percent-gated and both are null here), computedCompositeRisk and finalCompositeRisk both 'high', recommendation 'dietetic-treatment-plan', six fired rules (R-MUST-MUAC-1, R-MUST-WL-SUBJECTIVE, R-GLIM-P-MM, R-GLIM-E-INTAKE, R-GLIM-DX, R-COMPOSITE-INTAKE), and two flags: F-HIGH-MALNUTRITION-RISK-001, F-INADEQUATE-ORAL-INTAKE-001 (both high)."
+        "description": "Non-critical edge case: the patient declined weighing, so height/weight are both blank and mid-upper-arm circumference (21 cm, between 20 and 23.5) drives the MUST BMI score via the MUAC fallback (R-MUST-MUAC-1) rather than a computed bmi - bmi itself stays null throughout the whole result, not an estimated number. No baseline weight exists, so the subjective MUST criterion applies instead (clothes/jewellery looser -> R-MUST-WL-SUBJECTIVE). Moderate muscle wasting at 2 of 3 sites satisfies the GLIM reduced-muscle-mass phenotypic criterion (moderate severity), and oral intake at 45% of usual (at or below the 50% GLIM threshold) satisfies the reduced-intake etiologic criterion - both lists are non-empty, so glimDiagnosis is 'moderate' (R-GLIM-DX). Expect mustScore 2 ('high', from BMI 1 + weight-loss 1), bmi null, refeedingRisk '' (body mass index and percentage weight loss are both missing, so \"none\" is withheld), computedCompositeRisk and finalCompositeRisk both 'high', recommendation 'dietetic-treatment-plan', six fired rules (R-MUST-MUAC-1, R-MUST-WL-SUBJECTIVE, R-GLIM-P-MM, R-GLIM-E-INTAKE, R-GLIM-DX, R-COMPOSITE-INTAKE), and three flags: F-HIGH-MALNUTRITION-RISK-001, F-INADEQUATE-ORAL-INTAKE-001 (both high), F-INCOMPLETE-ASSESSMENT-001 (low)."
       },
       {
         "name": "Critical - refeeding-highest risk with an unsafe swallow and fourteen safety flags",
         "description": "Critical/highest-severity persona layering nearly every instrument at once: bmi 12.9 (below both the refeeding-highest threshold of 14 and the composite critical threshold of 16), 17.5% unintentional weight loss against the usual weight of 40 kg (exceeds the composite 15% critical threshold), acutely ill with no intake for over 5 days (MUST acute score 2, giving mustScore 6), oral intake at 20% of usual, dysphagia reported with no speech-and-language-therapy assessment AND a failed swallow screen (both dysphagia flags plus the composite unsafe-swallow rule), an NRS-2002 score of 5, a SARC-F score of 10 (maximum, at-risk), a positive SCOFF score of 3, low potassium (3.2, below 3.5), HbA1c 90 (poorly controlled diabetes), eGFR 25 with an oral-nutritional-supplement plan (a renal/high-protein conflict), and a recorded safeguarding concern. Verified quirk: because bmi<14 makes scoreRefeedingRisk return 'highest' immediately, none of the separate major/minor refeeding criteria (several of which - the low potassium, the >15% weight loss, the >10-day negligible intake - would independently qualify) are evaluated or recorded as their own rule rows; only the single R-REFEED-HIGHEST rule fires for refeeding. GLIM diagnosis is 'severe' (both a severe weight-loss and a severe low-bmi phenotypic criterion, plus reduced-intake and inflammation etiologic criteria). Expect mustScore 6 ('high' MUST band), bmi 12.9, glimDiagnosis 'severe', refeedingRisk 'highest', computedCompositeRisk and finalCompositeRisk both 'critical', recommendation 'urgent-referral', sixteen fired rules, and fourteen flags spanning high and medium priority."
+      },
+      {
+        "name": "Incomplete - weight loss not recorded",
+        "description": "Height and weight give a body mass index of 19.4 (MUST 1), but there is no earlier weight and no answer on loose clothing. The MUST total is withheld with a minimum of 1, and the composite risk is moderate at least."
       }
     ]
   },
@@ -2034,6 +2534,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "severe-dyslexia",
         "description": "Year 4 pupil with pervasive, significantly-below-average scores: reading fluency 48 and spelling 50 (lowest 48) — severe dyslexia."
+      },
+      {
+        "name": "average-scores-three-missing",
+        "description": "Six average scores, but no written expression, rapid naming or processing speed score: \"no dyslexia\" is withheld."
       }
     ]
   },
@@ -2053,6 +2557,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "emergency-suspected-endocarditis-toe-incomplete",
         "description": "Fever and a new murmur in a patient with a prosthetic valve, phoned through from the acute medical unit: transoesophageal echo is first-line for suspected endocarditis, and the red flag itself forces emergency/inpatient triage and high clinical priority; several administrative fields are not yet captured — expect appropriate + emergency + high priority + accept, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-heart-failure-tte-low-priority",
+        "description": "The same request as \"routine-heart-failure-tte-low-priority-complete\", but nobody has confirmed that the symptom and red-flag questions were asked. An unanswered safety question is not a pass, so the clinical-priority band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -2096,6 +2604,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "limited-quality-no-impression-inconclusive",
         "description": "A limited-quality study with no impression yet recorded — classified inconclusive on the limited-with-no-impression rule, distinct from the poor-quality persona above (which is inconclusive regardless of the impression); a medium-priority limited-quality flag alongside the missing-impression flag."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: left-ventricular function and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -2115,6 +2627,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "likely-depression-self-harm",
         "description": "Postnatal mother with pervasive depressive symptoms: EPDS total 25 (>= 13, likely-depression band) with item 10 answered 'Sometimes' — mandatory self-harm safety flag."
+      },
+      {
+        "name": "reference-boundary-13",
+        "description": "Worked by hand from the published scoring guide (items 1, 2, 4 scored 0 to 3 down the page, the rest 3 to 0). Options 1,1,1,2,1,2,2,1,2,3 score 1+1+2+2+2+1+1+2+1+0 = 13, the lowest total in the 13-and-above band; item 10 is \"Never\"."
+      },
+      {
+        "name": "incomplete-item-10-blank",
+        "description": "Partly answered: items 1 to 9 score 5, item 10 (self-harm) blank. No total or band, and a high-priority flag to ask item 10."
+      },
+      {
+        "name": "incomplete-only-item-10",
+        "description": "Partly answered: only item 10, \"Sometimes\" (score 2). The urgent self-harm flag fires on that answer alone; the band is withheld."
       }
     ]
   },
@@ -2134,6 +2658,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "emergency-suspected-acs-active-chest-pain-incomplete",
         "description": "Active crushing chest pain phoned through from the emergency department with suspected ACS: resting 12-lead ECG is first-line, and both the suspected-ACS flag and active symptomatic chest pain independently force emergency same-hour triage, but several administrative fields are not yet captured — expect usually-appropriate + emergency + high priority + accept, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-palpitations-holter",
+        "description": "The same request as \"routine-palpitations-holter-complete\", but nobody has confirmed that the symptom and red-flag questions were asked. An unanswered safety question is not a pass, so the clinical-priority band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -2177,6 +2705,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "markedly-prolonged-qtc-critical",
         "description": "A markedly prolonged QTc of 520 ms (at/above the 500 ms critical threshold), the fourth and only purely-numeric critical trigger — otherwise unremarkable, confirming the threshold is independent of the three structural/rhythm triggers."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: PR / QRS / QT / QTc intervals and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -2196,6 +2728,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "query-referrer-exclude-epilepsy-guideline-misuse-incomplete",
         "description": "The clinical question asks the EEG to confirm this is not epilepsy — NICE NG217 is explicit that EEG must not be used to exclude a diagnosis of epilepsy, so the guideline-misuse flag forces query-referrer even though the requested study (routine awake EEG for suspected-epilepsy) is itself usually-appropriate and carries no red flags; several administrative fields are not yet captured — expect usually-appropriate + routine + low priority + query-referrer, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-suspected-epilepsy-routine-awake",
+        "description": "The same request as \"routine-suspected-epilepsy-routine-awake-complete\", but nobody has confirmed that the seizure and red-flag questions were asked. An unanswered safety question is not a pass, so the clinical-priority band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -2239,6 +2775,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "limited-quality-no-impression-inconclusive",
         "description": "A technically limited recording (excessive muscle and movement artefact) with no impression yet recorded — classified inconclusive on the combined limited-quality-and-no-impression rule; raises both the inadequate-technique and missing-impression flags."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: background rhythm and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -2257,7 +2797,19 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "shocked-gi-bleed-immediate",
-        "description": "Variceal haematemesis in shock: SBP 82, pulse 128, RR 28, SpO2 91 on oxygen, V on ACVPU — expect Level 1 (Immediate) via the shock and major-haemorrhage discriminators with a high NEWS2 aggregate."
+        "description": "Reference case from the RCP NEWS2 chart, scored by hand: RR 28 (3), SpO2 91 (3) on oxygen (2), SBP 82 (3), pulse 128 (2), V (3), 35.8 °C (1) = 17. Variceal haematemesis in shock: Level 1 (Immediate) via the shock and major-haemorrhage discriminators."
+      },
+      {
+        "name": "gcs-6-recorded-alert",
+        "description": "Glasgow Coma Scale 6 with ACVPU recorded as Alert and every other observation normal. The score of 6 forces Level 1 (Immediate) although NEWS2 is 0, and a flag says the two entries disagree."
+      },
+      {
+        "name": "child-normal-observations",
+        "description": "Child of 5 with RR 26, pulse 118 and SBP 98. Adult NEWS2 would score 3 + 2 + 2 = 7 and escalate to Level 2; it is not applied under 16. No discriminator fires, so the category is withheld until a paediatric chart is scored."
+      },
+      {
+        "name": "partly-answered-triage",
+        "description": "Partly answered: temperature, pain score and five discriminator questions not recorded, everything else normal. The category and NEWS2 are withheld as Incomplete, not shown as Standard or Non-urgent."
       }
     ]
   },
@@ -2362,16 +2914,28 @@ export const examples: ExampleEntry[] = [
     "description": "General endocrinology consultation assessment covering the thyroid, adrenal, glucose, reproductive, pituitary, and bone/calcium axes, integrating symptom review, clinical examination, and laboratory findings to characterize endocrine disturbance and guide management.",
     "personas": [
       {
-        "name": "euthyroid-normal",
-        "description": "Screening review with thyroid and glucose indices within reference range and no symptoms — every assessed axis normal: overall status Normal."
+        "name": "all-axes-normal",
+        "description": "Every axis has its key items recorded and in range (morning cortisol 420 nmol/L is above the NICE NG243 threshold of 300): overall status Normal, no flags."
+      },
+      {
+        "name": "two-axes-graded-withheld",
+        "description": "Partly answered: thyroid and glucose are in range but the other four axes have no results, so the overall status is withheld."
       },
       {
         "name": "type2-diabetes-moderate",
-        "description": "Sub-optimally controlled type 2 diabetes (HbA1c 62 mmol/mol, fasting glucose 8.4 mmol/L) with normal thyroid — worst axis is glucose at moderate: overall status Moderate."
+        "description": "Sub-optimally controlled type 2 diabetes (HbA1c 62 mmol/mol, fasting glucose 8.4 mmol/L) with normal thyroid — worst axis is glucose at moderate: overall status at least Moderate (provisional, four axes not graded)."
       },
       {
         "name": "overt-hypothyroid-severe",
-        "description": "Overt autoimmune hypothyroidism (TSH 48 mIU/L, low FT4, positive antibodies, goitre) with classic symptoms — thyroid axis severe: overall status Severe."
+        "description": "Overt autoimmune hypothyroidism (TSH 48 mIU/L, low FT4, positive antibodies, goitre) with classic symptoms — thyroid axis severe: overall status at least Severe (provisional, five axes not graded)."
+      },
+      {
+        "name": "published-cortisol-120-suspected-insufficiency",
+        "description": "NICE NG243 reference case: morning cortisol 120 nmol/L is below 150, so adrenal insufficiency is suspected (adrenal axis severe, FLAG-ADR-001); every other axis normal."
+      },
+      {
+        "name": "published-tsh-14-normal-ft4-subclinical",
+        "description": "NICE NG145 reference case: TSH 14 mIU/L with FT4 15 pmol/L (in range) is subclinical hypothyroidism on one result; the flag asks for a repeat after 3 months, not for treatment."
       }
     ]
   },
@@ -2410,6 +2974,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-deep-disease",
         "description": "Severe constant pelvic pain (VAS 9), unable to work, and cyclical bowel-obstruction symptoms; worst rule grade 4 — ASRM Stage IV, critical severity."
+      },
+      {
+        "name": "mild-bowel-and-ehp30-answers-missing",
+        "description": "Same patient, but the bowel obstruction question and two EHP-30 domains are unanswered: \"mild\" and the EHP-30 mean are withheld."
       }
     ]
   },
@@ -2427,8 +2995,12 @@ export const examples: ExampleEntry[] = [
         "description": "Suspected pancreatic malignancy on staging CT: EUS is first-line and ideal for suspected-malignancy, and the indication itself meets NICE NG12 two-week-wait eligibility regardless of the requested urgency; the patient is on apixaban and EUS is a BSG/ESGE high-bleeding-risk procedure, so the anticoagulant/high-risk-procedure rule forces the risk band to high with an explicit DOAC peri-procedure plan — expect usually-appropriate + two-week-wait + high risk + accept."
       },
       {
-        "name": "emergency-upper-gi-bleeding-high-gbs-incomplete",
-        "description": "Acute haematemesis phoned through from the emergency department: OGD is first-line for upper-GI bleeding and active bleeding is itself an acute red flag forcing emergency triage; a low haemoglobin, active GI bleeding, anaemia, and chronic kidney disease combine into a Glasgow-Blatchford score of 11 (>=7), forcing the risk band to high, and several administrative fields are not yet captured — expect usually-appropriate + emergency + high risk + accept, completeness below 100."
+        "name": "emergency-upper-gi-bleeding-high-points-incomplete",
+        "description": "Acute haematemesis phoned through from the emergency department: OGD is first-line for upper-GI bleeding and active bleeding is itself an acute red flag forcing emergency triage; a low haemoglobin, active GI bleeding, anaemia, and chronic kidney disease combine into 11 local bleeding points (>=7), forcing the risk band to high, and several administrative fields are not yet captured — expect usually-appropriate + emergency + high risk + accept, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-dyspepsia-ogd-low-risk",
+        "description": "The same request as \"routine-dyspepsia-ogd-low-risk-complete\", but nobody has confirmed that the red-flag, medicine and condition questions were asked. An unanswered safety question is not a pass, so the pre-procedure risk band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -2448,6 +3020,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "uncontrolled",
         "description": "Weekly seizures on an increasing trend with status epilepticus since the last review: classified uncontrolled."
+      },
+      {
+        "name": "seizure-free-status-epilepticus-unanswered",
+        "description": "No seizures reported, but status epilepticus since the last review is unanswered: \"seizure-free\" is withheld."
       }
     ]
   },
@@ -2458,15 +3034,27 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "low-risk",
-        "description": "Largely neutral posture — mild neck flexion with an upright trunk: REBA 2 — low risk, change may be needed."
+        "description": "Slight trunk flexion at a desk, repeated small movements. Table A (neck 1, trunk 2, legs 1) 2 + load 0 = A 2; table B (1, 1, 1) 1 + coupling 0 = B 1; table C 1 + activity 1 = REBA 2, low risk."
       },
       {
         "name": "medium-risk",
-        "description": "Marked neck flexion, moderate trunk flexion and raised shoulders: REBA 7 — medium risk, investigate and change soon."
+        "description": "Marked neck flexion, moderate trunk flexion and raised shoulders. Table A (2, 3, 1) 4 + load 0 = A 4; table B (upper arm 2, lower arm 1, wrist 1) 1 = B 1; table C 3 + activity 2 = REBA 5, medium risk."
       },
       {
         "name": "very-high-risk",
-        "description": "Twisted neck, deep trunk flexion, flexed shoulders, ulnar-deviated wrist, heavy lifting and severe pain: REBA 15 — very high risk, change immediately."
+        "description": "Twisted neck, deep twisted trunk flexion, 25 kg load with a poor grip and severe pain. Table A (3, 5, 2) 8 + load 2 = A 10; table B (upper arm 3, lower arm 2, wrist 3) 5 + coupling 2 = B 7; table C 11 + activity 2 = REBA 13, very high risk."
+      },
+      {
+        "name": "reference-case-packing",
+        "description": "Published worked example, 12 kg cases placed on the bottom layer of a pallet (The Lean Suite REBA worksheet): table A (neck 2, trunk 5, legs 2) 7 + load 2 = A 9; table B (upper arm 3, lower arm 2, wrist 2) 5 + fair coupling 1 = B 6; table C 10 + rapid change of posture 1 = REBA 11, very high risk."
+      },
+      {
+        "name": "partly-answered-raised",
+        "description": "The case-packing example with the upper arm, coupling and activity not recorded. Least possible: A 9; table B (1, 2, 2) 2 = B 2; table C 9 + 0 = 9, so at least high risk, provisional, and no final score."
+      },
+      {
+        "name": "partly-answered-withheld",
+        "description": "Only the neck and trunk angles are recorded, both near neutral. The least possible score is 1, so the risk level is withheld."
       }
     ]
   },
@@ -2506,6 +3094,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "incomplete-missing-creatinine",
         "description": "Age and sex recorded but the creatinine result has not come back yet — eGFR cannot be computed and the stage is unknown, not assumed normal."
+      },
+      {
+        "name": "worked-case-124-umol",
+        "description": "Worked by hand from the published equation: woman of 60, creatinine 124 µmol/L (1.402 mg/dL), 143.704 × 2.0034^-1.2 × 0.9938^60 = 43, G3b."
+      },
+      {
+        "name": "under-18-not-calculated",
+        "description": "Aged 17: the CKD-EPI equation is for adults, so there is no eGFR and no G-stage."
+      },
+      {
+        "name": "steady-state-not-recorded",
+        "description": "All three inputs are recorded but not whether renal function is stable: the eGFR is given with a flag that asks."
       }
     ]
   },
@@ -2541,6 +3141,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "euro-course-with-exchange-rate-and-advance-approve",
         "description": "A surgeon pays €90 for a course (rate 0.85) after a £20 advance: converted total £76.50, repay £56.50, approve."
+      },
+      {
+        "name": "train-fare-amount-missing-request-more-information",
+        "description": "Same claim with no amount on its only line: \"compliant\" is withheld and the claim is sent back, though it is 92% complete."
       }
     ]
   },
@@ -2560,6 +3164,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Complex - high myope with lattice degeneration, prism, referral",
         "description": "58-year-old: R -7.50/-3.00x10 with 1 prism dioptre base-up, L -4.25/-1.25x170, add +2.25 both, prior R -6.00 (shift -1.50 D), prior L -4.00 (-0.25). Pathology flagged (lattice degeneration with atrophic holes) and ophthalmology referral requested. Expiry 2027 (not expired). Expect right sphere 'high-myopia', left 'moderate-myopia', right cyl 'high-astigmatism', left cyl 'moderate-astigmatism', presbyopiaClass 'established-presbyopia', anisometropia 3.25, prismPresent true, complexity 'complex'. firedRules (7): R-SPH-HIGH-MYOPIA, R-SPH-MODERATE-MYOPIA, R-CYL-HIGH-ASTIGMATISM, R-CYL-MODERATE-ASTIGMATISM, R-ADD-ESTABLISHED-PRESBYOPIA, R-ANISO-01, R-PRISM-01. Flags (8, insertion order, running counter): F-HIGH-MYOPIA-001 (right, medium), F-HIGH-ASTIGMATISM-002 (right, medium), F-ANISOMETROPIA-003 (medium), F-PRISM-PRESENT-004 (medium), F-PRESBYOPIA-005 (low), F-SIGNIFICANT-CHANGE-FROM-PRIOR-006 (right, low, '-1.50 D'), F-OCULAR-PATHOLOGY-007 (high), F-REFER-OPHTHALMOLOGY-008 (high, suggestedAction = referral reason). No paediatric, no expired, no left-eye flags."
+      },
+      {
+        "name": "Incomplete - left eye not entered",
+        "description": "Same patient with only the right eye entered: \"simple\" and \"no presbyopia\" are withheld."
       }
     ]
   },
@@ -2579,6 +3187,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "query-referrer-suspected-glaucoma-other-test-mismatch-acute-painful-red-eye-incomplete",
         "description": "Sudden severe eye pain and redness with headache and nausea, phoned through from the emergency department — a presentation consistent with acute angle-closure glaucoma: an 'other' test was requested even though tonometry is the recommended examination for the suspected-glaucoma indication, a clear mismatch that forces appropriateness to usually-not-appropriate and the recommendation to query-referrer regardless of the acute painful red eye independently forcing emergency triage and high clinical priority; several administrative fields are not yet captured — expect usually-not-appropriate + emergency + high priority + query-referrer, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-cataract-assessment-visual-acuity",
+        "description": "The same request as \"routine-cataract-assessment-visual-acuity-complete\", but nobody has confirmed that the symptom and risk-factor questions were asked. An unanswered safety question is not a pass, so the clinical-priority band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -2598,6 +3210,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-acute-angle-closure-glaucoma-uncommunicated-incomplete",
         "description": "Acutely painful red right eye with a fixed, mid-dilated pupil and an intraocular pressure of 52 mmHg (above the 40 mmHg acute threshold): this auto-escalates classification to critical and follow-up to critical-alert regardless of the other axes, with the recommended action naming a same-day ophthalmology review; the result has not yet been recorded as communicated, and the clinical history, impression, and recommended follow-up sections are not yet completed while treatment is arranged — expect critical classification + major severity + 40% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: measurements (visual acuity, intraocular pressure or visual fields) and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -2617,6 +3233,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high-risk",
         "description": "Patient with a recent fall, multiple diagnoses and an impaired gait: MFS 60 — high fall risk."
+      },
+      {
+        "name": "high-risk-at-45-with-flags",
+        "description": "Hand-worked from the Morse item table: fallen (25) with an intravenous line (20) is 45, the first high-risk total. A recent injurious fall, dementia, no hip protectors and sedatives each raise a flag."
+      },
+      {
+        "name": "partial-low-withheld",
+        "description": "Partly answered: secondary diagnosis (15) and three zero items; ambulatory aid, gait and anticoagulants are blank. 15 so far would be low, so no severity is given."
+      },
+      {
+        "name": "partial-anticoagulated-critical",
+        "description": "Partly answered: only a past fall (25) recorded on the Morse scale, and the patient takes an anticoagulant, so the severity is critical whatever the other answers are."
       }
     ]
   },
@@ -2655,6 +3283,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high-concern",
         "description": "Woman aged 42 trying for 30 months with irregular cycles and low AMH (3.0 pmol/L): concern score 13 — high concern, prompt specialist referral."
+      },
+      {
+        "name": "low-concern-endometriosis-and-alcohol-unanswered",
+        "description": "Same couple with the endometriosis and alcohol questions unanswered: \"low\" and the score are withheld."
       }
     ]
   },
@@ -2693,6 +3325,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "permanently-unfit-substance-screen",
         "description": "Community responder with clinical skills intact but a positive substance-misuse screen (grade-4 finding) plus poor sleep, high burnout and developing psychological readiness — permanently unfit, developing overall competency, critical risk."
+      },
+      {
+        "name": "expert-airway-and-vision-not-assessed",
+        "description": "Same responder with airway management and the vision test not assessed: \"fit for duty\", \"low risk\" and the clinical level are withheld."
       }
     ]
   },
@@ -2712,6 +3348,14 @@ export const examples: ExampleEntry[] = [
       {
         "name": "negative",
         "description": "24-hour chart with low intake (1000 mL) and high output (2600 mL): net -1600 mL beyond the -1000 mL threshold, urine output well above the oliguria cut-off — negative (dehydration risk)."
+      },
+      {
+        "name": "kdigo-oliguria-boundary",
+        "description": "KDIGO 2012 urine-output criterion (< 0.5 mL/kg/h), worked by hand: 70 kg x 0.5 x 24 h = 840 mL, so 839 mL of urine (0.4994 mL/kg/h) is just inside oliguria. Net +661 mL is below the 1000 mL threshold, so oliguria is the only high flag. Every volume, the weight and the period are recorded, so the status is not provisional."
+      },
+      {
+        "name": "part-recorded",
+        "description": "A chart still being filled in: 500 mL in, 900 mL of urine out, one intake line with no volume and no weight. Net -400 mL is inside the threshold, but balanced is withheld (fluidStatus is empty, shown as Incomplete) because oliguria cannot be ruled out without a weight and a volume is missing. Expected flags: missing weight (medium), then missing volume (low). No urine rate."
       }
     ]
   },
@@ -2731,6 +3375,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "redirect-suspected-perforation-barium-contraindicated-incomplete",
         "description": "Suspected oesophageal perforation (Boerhaave syndrome) after forceful vomiting, phoned through from the emergency department: barium swallow was requested, but water-soluble contrast is the recommended study for suspected-perforation and barium is contraindicated when perforation is suspected (peritonitis / mediastinitis risk) — this forces the safety band to contraindicated and, uniquely for this engine, the recommendation to redirect (not query-referrer) since barium-for-perforation has a clear safe redirect target; the indication independently forces emergency triage; several administrative fields are not yet captured — expect contraindicated safety + emergency + redirect, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-dysphagia-barium-swallow",
+        "description": "The same request as \"routine-dysphagia-barium-swallow-complete\", but nobody has confirmed that the contrast-allergy, aspiration and diabetes questions were asked. An unanswered safety question is not a pass, so the safety band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -2750,6 +3398,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-anastomotic-leak-uncommunicated-incomplete",
         "description": "A water-soluble contrast swallow shows contrast extravasation at the oesophago-gastric anastomosis, in keeping with an anastomotic leak: this critical finding (perforation / leak) auto-escalates classification to critical and follow-up to critical-alert regardless of the other axes; the result has not yet been recorded as communicated, no originating request is linked, and the clinical history and impression sections are not yet completed while the surgical team responds — expect critical classification + major severity + 40% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: findings narrative and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -2769,13 +3421,25 @@ export const examples: ExampleEntry[] = [
       {
         "name": "possible-delirium",
         "description": "Inattentive and untestable on AMT4 with a documented acute fluctuating change over 2 weeks: 4AT 8 — possible delirium, prompt full delirium work-up."
+      },
+      {
+        "name": "reference-too-drowsy-to-test",
+        "description": "Worked from the published 4AT guide: a patient too drowsy to attempt the tests. Item 1 abnormal 4, AMT4 untestable 2, attention untestable 2, no history yet so item 4 scored 0 for now (source none): 4 + 2 + 2 + 0 = 8, possible delirium."
+      },
+      {
+        "name": "incomplete-item-4-blank",
+        "description": "Partly answered: one AMT4 mistake (1 point), item 4 not answered. 4 more points are possible, so at least possible cognitive impairment."
+      },
+      {
+        "name": "incomplete-alertness-only",
+        "description": "Partly answered: alertness normal, nothing else. No points, so no band is given."
       }
     ]
   },
   {
     "slug": "framingham-risk-score-for-hard-coronary-heart-disease",
     "title": "Framingham Risk Score for Hard Coronary Heart Disease",
-    "description": "Estimates 10-year risk of heart attack (myocardial infarction or coronary death) in patients aged 30-79 years with no history of CHD or diabetes, using the Wilson/D'Agostino 1998 Cox regression model.",
+    "description": "Estimates 10-year risk of heart attack (myocardial infarction or coronary death) in patients aged 30-79 years with no history of CHD or diabetes, using the ATP III (NCEP 2002) Framingham equation for hard coronary heart disease.",
     "personas": [
       {
         "name": "low-risk",
@@ -2788,6 +3452,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high-risk",
         "description": "66-year-old male current smoker with hypertension, elevated total cholesterol and low HDL: 10-year hard-CHD risk >= 20% — high risk."
+      },
+      {
+        "name": "treated-blood-pressure-worked-example",
+        "description": "55-year-old non-smoking man, total cholesterol 213, HDL 50, systolic 140 on treatment. Worked by hand from the ATP III equation in doc/scoring-equations.md: 9.9%, low. The treatment term adds 0.24 to the sum; 7.9% without treatment."
+      },
+      {
+        "name": "partly-answered-already-raised",
+        "description": "68-year-old man who smokes, total cholesterol 290, systolic 165 on treatment, HDL not measured. Even with the highest HDL (100) the equation gives 16.5%, so the category is at least intermediate, with no percentage."
+      },
+      {
+        "name": "partly-answered-incomplete",
+        "description": "62-year-old woman with cholesterol results but no blood pressure, treatment or smoking answer. The lowest risk still possible is 1.4%, so the category is withheld."
       }
     ]
   },
@@ -2826,6 +3502,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "severe-severity",
         "description": "Very severe multi-system disease — dysphagia, odynophagia, vomiting, rectal bleeding, jaundice, weight loss, constant pain and known IBD: GI severity 43 — very severe."
+      },
+      {
+        "name": "mild-hand-worked-12",
+        "description": "Hand-worked from the points table: severity 5 (3) + heartburn (2) + nausea (2) + vomiting (3) + current smoker (2) = 12, Mild."
+      },
+      {
+        "name": "partial-minimal-withheld",
+        "description": "Partly answered: heartburn (2) is the only answer. 2 points so far would be Minimal, so no level is given."
+      },
+      {
+        "name": "partial-at-least-mild",
+        "description": "Partly answered: severity 8 (5), dysphagia (5) and rectal bleeding (5) give 15 so far, at least Mild. Both alarm features are flagged at once."
       }
     ]
   },
@@ -2921,6 +3609,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high-risk-early-onset-cancer-family-cluster-cardiac-death",
         "description": "Early-onset colorectal cancer at 38, a three-generation maternal family cancer cluster (mother, maternal grandmother, and paternal grandmother all with cancer — enough to fire both the >=2 family-cancer-history score rule and the stricter >=3 family-cancer-cluster flag), and a maternal uncle's sudden cardiac death at 34: personal cancer history (2) + early-onset cancer under 50 (3) + family cancer history (2) + sudden cardiac death (3) sum well past the High threshold — expect riskScore 10, riskLevel High."
+      },
+      {
+        "name": "isolated-birth-defect-sudden-cardiac-death-unanswered",
+        "description": "Same patient with sudden cardiac death in the family unanswered: 2 points so far, but that answer alone would add 3, so \"Low\" is withheld."
       }
     ]
   },
@@ -2977,12 +3669,16 @@ export const examples: ExampleEntry[] = [
         "description": "A negative result with no clinically significant variant identified — classification normal, severity none, follow-up routine; no flags raised."
       },
       {
-        "name": "variants-detected-no-classification-defaults-normal-missing-classification-flag",
-        "description": "A real, verified and arguably risky default: variants are described in free text but no structured ACMG classification was recorded and none of the interpretation booleans (pathogenicVariantFound, vusFound, carrierStatusPositive, secondaryFinding, noClinicallySignificantVariant) were set — classifyResult() has no catch-all for this state and falls all the way through to R-CLASS-NORMAL-02 ('No actionable variant or finding recorded'), classifying the report 'normal' even though a variant WAS described. The only safety net is F-MISSING-CLASSIFICATION-001, a flag rather than a classification change, confirmed to fire here (variantsDetected non-empty, variantClassification empty, noClinicallySignificantVariant false)."
+        "name": "variants-detected-not-classified-result-withheld",
+        "description": "Variants are described in free text, but no ACMG classification is recorded and none of the interpretation boxes is ticked. The result, severity, follow-up and recommendation are withheld, and F-MISSING-CLASSIFICATION-001 and the incomplete-report flag both fire."
       },
       {
         "name": "pathogenic-no-request-reference-explicit-category-override",
         "description": "A pathogenic variant with no originating request reference linked (raising the discrepancy flag) and an explicitly entered free-text reportingCategory — confirms that when the clinician has typed their own category label, gradeSeverity() preserves it verbatim (`explicit || 'Class 5 — pathogenic'`) rather than overwriting it with the default ACMG-class string."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: variant classification and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -2996,12 +3692,16 @@ export const examples: ExampleEntry[] = [
         "description": "34-year-old woman referred after her maternal grandmother's breast cancer at 72. No Manchester points (no cancers under the age bands), Bethesda 0/5, no PREMM5 supplied (null), external Tyrer-Cuzick lifetime 11% (< 17), zero affected first-degree relatives, no early-onset or paediatric cancers, no ancestry modifiers, no syndrome suspected, prior counselling 'yes', consent 'yes', no reproductive concerns. Two unaffected paternal uncles are listed so the paternal line is not 'under-represented'. Expect riskLevel 'low' with NO fired rules, manchesterScore 0, bethesdaMet 0, premm5Score null, tyrerCuzickLifetime 11, and zero flags."
       },
       {
-        "name": "Moderate - Tyrer-Cuzick exactly 17%, maternal-only line, 'Female breast' substring bug",
-        "description": "45-year-old woman: mother breast cancer at 52 (typed 'Female breast cancer'), maternal aunt ovarian at 58, no paternal relatives listed beyond the father and grandparents, dense breasts, external Tyrer-Cuzick lifetime exactly 17%, no PREMM5, no prior counselling recorded (''). Manchester 8 (aunt ovarian < 60 only; mother at 52 is outside every band) -> no MAN rule; Bethesda 0; affectedFirstDegree 1 -> no FAM rule; earlyOnset 0. Expect riskLevel 'moderate' with firedRules GEN-TC-001 (17 is inclusive), GEN-TUM-001 (spurious - 'female breast cancer'.includes('male breast') is true) and GEN-TUM-002 (ovarian), in that order. Flags: FLAG-TC-002 (medium), FLAG-LINE-001 (medium: maternal affected 2, paternal 0, 0 paternal aunts/uncles/cousins listed), FLAG-TC-MOD-002 (medium, dense), FLAG-COUN-001 (low, counselling ''). No FLAG-PAT-001 (paternal affected 0)."
+        "name": "Moderate - Tyrer-Cuzick exactly 17%, maternal-only line, 'Female breast' is not male breast",
+        "description": "45-year-old woman: mother breast cancer at 52 (typed 'Female breast cancer'), maternal aunt ovarian at 58, no paternal relatives listed beyond the father and grandparents, dense breasts, external Tyrer-Cuzick lifetime exactly 17%, no PREMM5, no prior counselling recorded (''). Manchester at least 13 (aunt ovarian < 60: BRCA1 8 + BRCA2 5; mother at 52 is outside every band; the other counts are blank, so the score is null) -> no MAN rule; Bethesda 0; affectedFirstDegree 1 -> no FAM rule; earlyOnset 0. Expect riskLevel 'moderate', provisional, with firedRules GEN-TC-001 (17 is inclusive) and GEN-TUM-002 (ovarian), in that order; not GEN-TUM-001, as 'Female breast cancer' is not male breast cancer. Flags: FLAG-TC-002 (medium), FLAG-LINE-001 (medium: maternal affected 2, paternal 0, 0 paternal aunts/uncles/cousins listed), FLAG-TC-MOD-002 (medium, dense), FLAG-COUN-001 (low, counselling ''). No FLAG-PAT-001 (paternal affected 0)."
       },
       {
         "name": "High - bilateral breast + endometrial proband, Lynch and BRCA signals, Ashkenazi, paediatric Wilms",
-        "description": "41-year-old Ashkenazi Jewish woman with bilateral breast cancer at 38 and endometrial cancer at 41 (multiple primaries), dense breasts, previous VUS on a 2023 panel, insurance and reproductive concerns, no prior counselling, syndrome suspected by referrer. Pedigree: mother breast 44, sister ovarian 47, brother colorectal 45 (3 affected FDRs), maternal grandmother breast 49, maternal aunt ovarian 51, paternal uncle pancreatic 57, paternal grandfather prostate 59, paternal cousin Wilms tumour at 3. Manchester: proband 30-39 x2 (bilateral) = 8, relatives 40-49 x2 = 6, ovarian < 60 x2 = 16, pancreatic 1, prostate 1 -> 32 -> GEN-MAN-003. Bethesda 2 (FDR Lynch tumour, multiple relatives) -> GEN-BET-001 + GEN-BET-002. PREMM5 12.4 -> GEN-PREMM5-001. Tyrer-Cuzick 38 -> GEN-TC-002. affectedFirstDegree 3 -> GEN-FAM-001 (not FAM-002). earlyOnset <= 50: mother, sister, brother, grandmother, cousin + proband x2 = 7 -> GEN-FAM-003; paediatric 1 -> GEN-FAM-004. Ovarian -> GEN-TUM-002, pancreatic -> GEN-TUM-003, bilateral -> GEN-TUM-004, multiple primaries -> GEN-TUM-005, Ashkenazi + proband breast -> GEN-ANC-001, suspected syndrome -> GEN-SYN-001, reproductive -> GEN-COUN-001. 15 rules, riskLevel 'high'. Flags (15): high FLAG-BRCA-001, FLAG-LYNCH-001 ('2 Revised Bethesda criteria'), FLAG-LYNCH-002, FLAG-TC-001, FLAG-EARLY-001 ('7 cancers'), FLAG-PAEDS-001, FLAG-MPRIM-001; medium FLAG-PAT-001, FLAG-ANC-001, FLAG-TC-MOD-002, FLAG-SYN-001, FLAG-VUS-001, FLAG-PSYCH-001; low FLAG-REPRO-001, FLAG-COUN-001. No LINE flag (both sides affected), no consent flag."
+        "description": "41-year-old Ashkenazi Jewish woman with bilateral breast cancer at 38 and endometrial cancer at 41 (multiple primaries), dense breasts, previous VUS on a 2023 panel, insurance and reproductive concerns, no prior counselling, syndrome suspected by referrer. Pedigree: mother breast 44, sister ovarian 47, brother colorectal 45 (3 affected FDRs), maternal grandmother breast 49, maternal aunt ovarian 51, paternal uncle pancreatic 57, paternal grandfather prostate 59, paternal cousin Wilms tumour at 3. Manchester: proband 30-39 x2 (bilateral) = 16, relatives 40-49 x2 = 12, ovarian < 60 x2 = 26, pancreatic 1, prostate 2 -> 57 -> GEN-MAN-003. Bethesda 2 (FDR Lynch tumour, multiple relatives) -> GEN-BET-001 + GEN-BET-002. PREMM5 12.4 -> GEN-PREMM5-001. Tyrer-Cuzick 38 -> GEN-TC-002. affectedFirstDegree 3 -> GEN-FAM-001 (not FAM-002). earlyOnset <= 50: mother, sister, brother, grandmother, cousin + proband x2 = 7 -> GEN-FAM-003; paediatric 1 -> GEN-FAM-004. Ovarian -> GEN-TUM-002, pancreatic -> GEN-TUM-003, bilateral -> GEN-TUM-004, multiple primaries -> GEN-TUM-005, Ashkenazi + proband breast -> GEN-ANC-001, suspected syndrome -> GEN-SYN-001, reproductive -> GEN-COUN-001. 15 rules, riskLevel 'high'. Flags (15): high FLAG-BRCA-001, FLAG-LYNCH-001 ('2 Revised Bethesda criteria'), FLAG-LYNCH-002, FLAG-TC-001, FLAG-EARLY-001 ('7 cancers'), FLAG-PAEDS-001, FLAG-MPRIM-001; medium FLAG-PAT-001, FLAG-ANC-001, FLAG-TC-MOD-002, FLAG-SYN-001, FLAG-VUS-001, FLAG-PSYCH-001; low FLAG-REPRO-001, FLAG-COUN-001. No LINE flag (both sides affected), no consent flag."
+      },
+      {
+        "name": "Incomplete - father and ovarian count unanswered",
+        "description": "Same patient, but whether the father has had cancer and the count of relatives with ovarian cancer are unanswered: \"low\" and the Manchester score are withheld."
       }
     ]
   },
@@ -3031,15 +3731,23 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "Very fit older adult, fully independent",
-        "description": "68-year-old living independently, all ADLs and IADLs independent, normal cognition, normal gait/balance with Timed Up and Go 8s, no falls, MNA 26 (well-nourished), 2 medications, no comorbidities, no depression or isolation. No CFS rule fires (all thresholds are for impairment, not normal function), so the score defaults to CFS 1 - Very Fit with an empty fired-rules audit trail. No flags fire either."
+        "description": "68-year-old, independent in every activity, normal cognition and mobility. The clinician recorded CFS 1. No flags."
       },
       {
         "name": "Vulnerable older adult, early frailty markers",
-        "description": "78-year-old living with family: one ADL (bathing) needs assistance and two IADLs (cooking, cleaning) need assistance, unsteady gait with no fall history, mild cognitive impairment, well-nourished (MNA 25), 7 medications with good adherence, controlled hypertension. Three rules fire at score 4 (CFS-006 1-2 ADLs needing assistance, CFS-007 unsteady gait without falls, CFS-008 mild cognitive impairment), giving CFS 4 - Vulnerable. Exactly one medium flag fires for the 7-medication polypharmacy count."
+        "description": "The clinician recorded CFS 4. The patient needs help with bathing, which the scale describes under CFS 6, so a flag asks for both to be checked. Other medium flags: 7 medicines, mild cognitive impairment, unsteady gait."
       },
       {
-        "name": "Terminally ill, nursing-home resident",
-        "description": "92-year-old nursing-home resident: all 5 ADLs and IADLs dependent, severe cognitive impairment (MMSE 5) with delirium risk, unable to walk with severely impaired balance, 5 falls in the past year, poor appetite with swallowing difficulties and 12kg weight loss (MNA 10), 14 medications with poor adherence and both Beers-criteria and high-risk-medication flags, poorly-controlled diabetes with heart failure and renal disease, severe depression and severe social isolation with advance directives (DNACPR) in place, continuous urinary and faecal incontinence, Braden 8 with a Stage 4 pressure injury. Sixteen rules fire; the highest is CFS-027 (severe malnutrition with inability to eat, all ADLs dependent) at score 9, so CFS 9 - Terminally Ill. Nineteen flags fire: ten high, eight medium, one low (advance directives)."
+        "name": "Very severe frailty, nursing-home resident",
+        "description": "92-year-old, completely dependent for personal care and approaching the end of life. The scale keeps CFS 9 for people who are not otherwise living with severe frailty, so the clinician recorded CFS 8. The other findings raise flags."
+      },
+      {
+        "name": "CFS 5 from the published description",
+        "description": "CFS version 2.0, level 5: people who need help with high-order activities such as finances, heavy housework and medications. Recorded as CFS 5, which fits, so no flag."
+      },
+      {
+        "name": "Partly answered: CFS not recorded",
+        "description": "Every other answer is favourable except two falls. The score stays blank and is not CFS 1. The falls flag does not wait."
       }
     ]
   },
@@ -3059,6 +3767,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high-risk",
         "description": "Shocked woman with marked uraemia, severe anaemia, hypotension, tachycardia, melaena, syncope, hepatic disease and cardiac failure: GBS 23 — high risk, urgent endoscopy and resuscitation."
+      },
+      {
+        "name": "worked-case-score-8",
+        "description": "Worked by hand from the Blatchford 2000 table: man, urea 7.2 mmol/L (2), haemoglobin 115 g/L (3), systolic BP 104 (1), pulse 104 (1), melaena (1), no syncope, liver disease or heart failure = 8, high."
+      },
+      {
+        "name": "partly-answered-withheld",
+        "description": "A stable woman with normal pulse and blood pressure and no blood results: 0 points so far, which would be very low, so the band, total and discharge advice are withheld."
+      },
+      {
+        "name": "partly-answered-already-high",
+        "description": "Haemoglobin 92 g/L (6, whatever the sex) and systolic BP 104 (1) only: at least 7, so already high with the rest unanswered."
       }
     ]
   },
@@ -3084,11 +3804,11 @@ export const examples: ExampleEntry[] = [
   {
     "slug": "grace-score-for-acute-coronary-syndrome",
     "title": "GRACE Score for Acute Coronary Syndrome",
-    "description": "The GRACE (Global Registry of Acute Coronary Events) score is a validated risk-stratification tool for adults presenting with an acute coronary syndrome (ACS), used above all in non-ST-elevation ACS (NSTEMI and unstable angina). It combines eight admission variables — age, heart rate, systolic blood pressure, serum creatinine, Killip class, cardiac arrest at admission, ST-segment deviation, and elevated cardiac enzymes / troponin — into a weighted point total that maps to an estimated in-hospital and 6-month all-cause mortality risk, and to a Low / Intermediate / High risk category.",
+    "description": "The GRACE (Global Registry of Acute Coronary Events) score is a validated risk-stratification tool for adults presenting with an acute coronary syndrome (ACS), used above all in non-ST-elevation ACS (NSTEMI and unstable angina). It combines eight admission variables — age, heart rate, systolic blood pressure, serum creatinine, Killip class, cardiac arrest at admission, ST-segment deviation, and elevated cardiac enzymes / troponin — into a weighted point total that maps to an estimated in-hospital mortality risk and a Low / Intermediate / High risk category.",
     "personas": [
       {
         "name": "low-risk",
-        "description": "45-year-old with normal haemodynamics, normal creatinine, Killip I and no high-risk features: GRACE 75 — low in-hospital and 6-month mortality risk."
+        "description": "45-year-old with normal haemodynamics, normal creatinine, Killip I and no high-risk features: GRACE 75 — low in-hospital mortality risk."
       },
       {
         "name": "intermediate-risk",
@@ -3097,6 +3817,22 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high-risk",
         "description": "82-year-old with tachycardia, hypotension, renal impairment, Killip III, cardiac arrest, ST-deviation and elevated enzymes: GRACE >300 — high risk, early invasive strategy."
+      },
+      {
+        "name": "worked-case-killip-ii-nstemi",
+        "description": "Worked by hand from the Granger 2003 in-hospital point table: age 65 (58), heart rate 100 (15), systolic BP 99 (53), creatinine 1.0 mg/dL (7), Killip II (20), no arrest (0), ST deviation (28), raised enzymes (14) = 195, High."
+      },
+      {
+        "name": "creatinine-70-umol",
+        "description": "Creatinine 70 µmol/L is 0.79 mg/dL, in the 0.4–0.79 band (4 points). Age 70 (75), heart rate 65 (3), systolic BP 145 (24), Killip I = 106: Low on the in-hospital limits, where the 6-month limits gave Intermediate."
+      },
+      {
+        "name": "partly-answered-at-least-intermediate",
+        "description": "Age 82 (91), heart rate 95 (15) and creatinine 120 with no unit: at least 91 + 15 + 1 = 107 would be Low; systolic BP 165 (10) makes it 117, so at least Intermediate, with five variables still missing. The creatinine value without a unit is not read."
+      },
+      {
+        "name": "partly-answered-withheld",
+        "description": "Only age 45 (25) and heart rate 70 (9) recorded: at least 35 points, which would be Low, so the category, the total and the strategy are withheld."
       }
     ]
   },
@@ -3107,15 +3843,23 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "minimal-isolated-mild-period-pain",
-        "description": "A young, regular cycle with only mild period pain (rated 1/3), no other menstrual or gynaecological symptoms: the derived impact score rounds down to 0, so only the single pain-severity rating contributes — expect symptomScore 1, category Minimal."
+        "description": "Regular cycle, light flow, and mild period pain only: 1 + 0 + 0 + 0 + 0 + 0 = 1 of 18, Minimal."
       },
       {
         "name": "moderate-worsening-heavy-painful-periods",
-        "description": "Increasingly heavy, painful periods with intermenstrual spotting and suspected fibroids on a previous ultrasound, worsening over 8 months despite tranexamic acid: pain (3), flow (very-heavy, 3), pelvic pain (2), and abnormal bleeding (1) sum to a physical burden of 9, deriving an impact score of round(9/6)=2 applied to all four impact items — expect symptomScore 17, category Moderate."
+        "description": "Heavy, painful periods with some spotting, worsening: pain 3 + flow 3 + pelvic pain 2 + abnormal bleeding 1 = 9 of 18, Moderate."
       },
       {
         "name": "severe-fibroids-anaemia-worsening-multi-domain",
-        "description": "Severe pelvic pain, very heavy irregular periods with intermenstrual bleeding, discharge, and urinary frequency on a background of known 6cm fibroids and iron-deficiency anaemia, worsening over a year despite a Mirena coil trial: near-maximal physical scores (pain 3, flow 3, pelvic pain 3, abnormal bleeding 3, discharge 2, urinary 1 — physical burden 15) derive an impact score of round(15/6)=3 (the ceiling) applied to all four impact items — expect symptomScore 27 (15 physical + 4x3 impact), category Severe."
+        "description": "Severe multi-domain symptoms with known fibroids: 3 + 3 + 3 + 3 + 2 + 1 = 15 of 18, Severe."
+      },
+      {
+        "name": "partial-minimal-withheld",
+        "description": "Partly answered: only period pain (1) and flow (light) recorded. 1 point so far would be Minimal, so the band is withheld."
+      },
+      {
+        "name": "partial-postmenopausal-bleeding",
+        "description": "Post-menopausal, so period pain and flow are not needed. Abnormal bleeding 3 and pelvic pain 1 with discharge and urinary blank: at least 4, at least Mild; the bleeding flags are raised at once."
       }
     ]
   },
@@ -3135,6 +3879,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high-risk",
         "description": "80-year-old with uncontrolled hypertension, renal and liver impairment, prior stroke, bleeding history, labile INR, antiplatelet use and excess alcohol: HAS-BLED 9 — high bleeding risk."
+      },
+      {
+        "name": "worked-case-score-4",
+        "description": "Worked by hand from the published table: age 72 (1), systolic pressure over 160 mmHg (1), previous stroke (1), aspirin (1); no other criterion = 4, high risk."
+      },
+      {
+        "name": "partly-answered-at-least-moderate",
+        "description": "Age 71 only (1 point): at least moderate; the other eight criteria are blank and may raise it."
+      },
+      {
+        "name": "partly-answered-withheld",
+        "description": "Age 58, no hypertension and 4 units of alcohol a week, the rest blank: at least 0, which would be low, so the band is withheld."
       }
     ]
   },
@@ -3154,6 +3910,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Refer urgently, unexplained chest pain with fainting",
         "description": "55-year-old reporting unexplained chest pain and dizzy spells/fainting (immediate refer-urgently trigger), plus a persistent cough and unexplained weight loss (a second, independent high-severity symptom rule), AUDIT-C 12 of 12 (higher-risk band), known heart disease with a family history of a premature cardiac event, a positive PAR-Q+ heart-condition item, and vaccinations not up to date. Five composite rules fire (urgent, high-symptom, high-AUDIT-C, high-family-history, moderate-PAR-Q+); the worst is refer-urgently regardless of the lower-ranked ones. Six flags fire: two high (urgent cardiac symptom, alcohol higher-risk), three medium (PAR-Q+ clearance needed, family history, unexplained weight loss), one low (vaccination gap)."
+      },
+      {
+        "name": "Incomplete, chest pain and binge drinking unanswered",
+        "description": "Same adult, but unexplained chest pain and the AUDIT-C question on six or more drinks are unanswered, and AUDIT-C question 1 scores 2: the low band, clear to proceed and the AUDIT-C score are withheld; the points so far are 2."
       }
     ]
   },
@@ -3173,6 +3933,14 @@ export const examples: ExampleEntry[] = [
       {
         "name": "significant-handicap",
         "description": "Severe bilateral loss with pervasive daily-life impact: HHIE-S total 34 — Significant handicap."
+      },
+      {
+        "name": "published-band-edge-24",
+        "description": "Top of the published mild to moderate band (Lichtenstein, Bess and Logan, JAMA 1988: 0-8, 10-24, 26-40), worked by hand: yes (4) to items 1 to 6 and no (0) to items 7 to 10 is 6 x 4 = 24. Items 1, 2 and 4 are emotional; 3, 5 and 6 are social."
+      },
+      {
+        "name": "part-answered",
+        "description": "Items 9 and 10 are not answered. The other eight give 4 + 2 = 6, so a full set could be anything from 6 to 14: the band and total are withheld (shown as Incomplete) and FLAG-INCOMPLETE-001 names questions 9 and 10."
       }
     ]
   },
@@ -3192,6 +3960,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "query-referrer-suspected-otosclerosis-other-test-mismatch-unilateral-discharge-incomplete",
         "description": "Progressive left-sided hearing loss with intermittent ear discharge: an 'other' test was requested even though tympanometry (with pure-tone audiometry also ideal) is the recommended examination for the suspected-otosclerosis indication, a clear mismatch that forces appropriateness to usually-not-appropriate and the recommendation to query-referrer regardless of completeness; the unilateral symptoms and the ear discharge each independently force urgent triage and moderate clinical priority, and several administrative fields are not yet captured — expect usually-not-appropriate + urgent + moderate priority + query-referrer, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-hearing-loss-pure-tone-audiometry",
+        "description": "The same request as \"routine-hearing-loss-pure-tone-audiometry-complete\", but nobody has confirmed that the symptom questions were asked. An unanswered safety question is not a pass, so the clinical-priority band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -3211,6 +3983,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-sudden-sensorineural-loss-uncommunicated-incomplete",
         "description": "Sudden-onset right-sided sensorineural hearing loss over 48 hours, a 30 dB or greater drop across three contiguous frequencies versus the unaffected left ear: this critical finding (sudden SNHL, an otological emergency, plus the marked asymmetry it produces) auto-escalates classification to critical and follow-up to critical-alert regardless of the other axes; the result has not yet been recorded as communicated, no originating request is linked, and the clinical history and impression sections are not yet completed while urgent treatment is arranged — expect critical classification + major severity + 60% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: pure-tone averages for both ears, or normal hearing confirmed and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -3236,38 +4012,54 @@ export const examples: ExampleEntry[] = [
   {
     "slug": "heart-health-check",
     "title": "Heart Health Check",
-    "description": "NHS Heart Health Check for cardiovascular risk assessment using simplified QRISK3-based scoring with 10-year CVD risk estimation and heart age calculation.",
+    "description": "NHS Heart Health Check: a structured record of cardiovascular risk factors and the QRISK3 inputs, with clinical findings and safety flags. It does not calculate a 10-year risk or a heart age; the QRISK3 calculator is at <https://qrisk.org>.",
     "personas": [
       {
-        "name": "low-risk",
-        "description": "Fit 45-year-old woman, non-smoker, normal blood pressure and healthy cholesterol, no comorbidities: 10-year CVD risk under 10% — low."
+        "name": "complete-few-risk-factors",
+        "description": "Fit 45-year-old woman, non-smoker, blood pressure 122/78 and healthy cholesterol, no comorbidities — expect inputStatus complete, no percentage or category, the non-smoker, cholesterol, activity, and BMI findings, and no flags."
       },
       {
-        "name": "moderate-risk",
-        "description": "55-year-old man with borderline-high blood pressure and mildly raised cholesterol ratio, non-smoker: 10-year CVD risk in the 10-19.9% band — moderate."
+        "name": "complete-borderline-blood-pressure",
+        "description": "55-year-old man with blood pressure 132/84, non-smoker, no comorbidities — expect inputStatus complete, no percentage or category, the non-smoker and cholesterol findings, and no flags."
       },
       {
-        "name": "high-risk",
-        "description": "58-year-old man with hypertension and a high total-to-HDL cholesterol ratio: 10-year CVD risk at or above 20% — high."
+        "name": "complete-raised-blood-pressure-and-bmi",
+        "description": "58-year-old man with blood pressure 145/92, a cholesterol ratio of 5, and BMI 30.0 — expect inputStatus complete, no percentage or category, the blood pressure, BMI, and non-smoker findings, and no flags."
+      },
+      {
+        "name": "age-outside-qrisk3-range",
+        "description": "An 88-year-old man with type 2 diabetes, systolic pressure 186, and no lipid-lowering medicine: QRISK3 is not valid above 84 — expect inputStatus not-eligible, the high-priority age and blood pressure flags, the medium diabetes flag, and no statin advice."
+      },
+      {
+        "name": "partly-answered",
+        "description": "The 58-year-old man before his cholesterol ratio, family history, and smoking status are recorded — expect inputStatus incomplete with those three items named by missingItems and by the incomplete flag, and only the blood pressure and BMI findings."
       }
     ]
   },
   {
     "slug": "hematology-assessment",
     "title": "Hematology Assessment",
-    "description": "Haematological evaluation covering complete blood count, coagulation studies, peripheral blood film, iron studies, haemoglobinopathy screening, bone-marrow review, transfusion history, and current treatment, producing a composite haematological risk classification.",
+    "description": "Haematological evaluation covering complete blood count, coagulation studies, peripheral blood film, iron studies, haemoglobinopathy screening, bone-marrow review, transfusion history, and current treatment, graded by the worst laboratory result.",
     "personas": [
       {
         "name": "Normal complete blood count and coagulation panel",
-        "description": "All 18 scored values (blood count, coagulation, iron studies) fall within their reference ranges, so every deviation is 0 and the composite abnormalityScore is 0 - Normal. Three low-concern audit rules fire to record that each panel (blood count, coagulation, iron studies) was checked and found normal (HEM-016, HEM-017, HEM-018); no flags fire."
+        "description": "All 18 results are inside their reference ranges: Normal. HEM-016, HEM-017 and HEM-018 record that each panel was checked. No flags."
       },
       {
-        "name": "Iron-deficiency anaemia, moderate abnormality",
-        "description": "Moderate anaemia (haemoglobin 8.0 g/dL) with microcytosis (MCV 65 fL) and severely depleted ferritin (8 ng/mL) with low transferrin saturation (10%) - a classic iron-deficiency picture. White cells and platelets are normal, and the full coagulation panel is normal. The composite abnormalityScore lands at 25 (Moderate Abnormality). Five rules fire: three medium (moderate anaemia, microcytosis, depleted ferritin) and two low (coagulation panel normal, elevated RDW/anisocytosis). One medium flag fires for the iron-deficiency pattern (low ferritin with low transferrin saturation)."
+        "name": "Iron-deficiency anaemia, severe deviation",
+        "description": "Hemoglobin 8.0 g/dL deviates by (12-8)/(12-6) = 67. Ferritin 8 ng/mL deviates by (20-8)/(20-5) = 80, the worst result, so the level is Severe. No critical limit is crossed. One medium flag for the iron-deficiency pattern."
       },
       {
         "name": "Pancytopenia with suspected DIC and blast cells, critical",
-        "description": "Severe anaemia (haemoglobin 5.5 g/dL), severe thrombocytopenia (platelets 15) and leukopenia (WBC 2.0) together meet the pancytopenia pattern; a critically elevated INR (4.5) with severely low fibrinogen (80 mg/dL) and a severely elevated D-dimer (6.0 mg/L) indicates suspected DIC, compounded by a markedly prolonged aPTT (70s); ferritin is markedly elevated (1200 ng/mL); the blood film shows blasts suspicious for acute leukaemia; both the sickle cell and thalassaemia screens are positive; a prior transfusion reaction is documented; and the clinician has flagged urgency level 5. The composite abnormalityScore is 77 - Critical. Ten rules fire (four high, five medium, one low) and ten flags fire (six high, four medium)."
+        "description": "Hemoglobin 5.5, platelets 15, INR 4.5 and fibrinogen 80 each cross a critical limit: Critical. Hemoglobin is the first result at 100. White cells 2.0 with the other two lines low is pancytopenia."
+      },
+      {
+        "name": "Hemoglobin 5 g/dL among normal results",
+        "description": "WHO grades hemoglobin below 8.0 g/dL as severe anemia in adults. Seventeen normal results must not hide it: Critical by HEM-001, with a high flag."
+      },
+      {
+        "name": "Partly answered: no white cells or platelets",
+        "description": "Hemoglobin 10.5 deviates by (12-10.5)/6 = 25 and hematocrit 33 by 3/16 = 19: at least Moderate, and provisional because white cells and platelets are missing."
       }
     ]
   },
@@ -3297,7 +4089,7 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "routine-reducible-indirect-inguinal-hernia",
-        "description": "A gradually-enlarging, freely reducible left indirect inguinal hernia in a warehouse worker, low pain (2/10), EHS grade 1, no red flags, confirmed by a positive cough impulse: expect computedUrgency routine, finalUrgency routine, recommendation watchful-waiting, and no safety flags."
+        "description": "A gradually-enlarging, freely reducible left indirect inguinal hernia in a warehouse worker, low pain (2/10), size grade 1, no red flags, confirmed by a positive cough impulse: expect computedUrgency routine, finalUrgency routine, recommendation watchful-waiting, and no safety flags."
       },
       {
         "name": "urgent-irreducible-umbilical-hernia-no-red-flags",
@@ -3306,6 +4098,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "emergency-strangulated-inguinal-hernia-red-flags-positive",
         "description": "A previously-easily-reducible right inguinal hernia now irreducible with sudden severe pain, vomiting, fever, erythema, and tachycardia: six of the seven red flags are positive, forcing computedUrgency to 'emergency' ahead of (and instead of) the reducibility branch's own 'urgent' rule, since the red-flag check runs first and returns immediately; the co-occurring irreducibility plus positive red flags fires the strangulation-suspected flag (not the incarceration-risk flag, which needs a clean red-flag screen) alongside the emergency-referral flag — expect computedUrgency emergency, finalUrgency emergency, recommendation emergency-referral."
+      },
+      {
+        "name": "reducible-hernia-vomiting-and-fever-unanswered",
+        "description": "Same reducible inguinal hernia, but the vomiting and fever red flags are unanswered: expect computedUrgency and finalUrgency withheld, no recommendation, redFlagScreenComplete false, and only F-INCOMPLETE-001."
       }
     ]
   },
@@ -3325,6 +4121,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "strong-candidate-overridden-to-mdt-review",
         "description": "Severe bilateral hip disease (OHS 14, severe band; Kellgren-Lawrence grade 4) with conservative measures exhausted and all pre-operative baseline tests done: the engine computes strong-candidate, but the surgeon overrides to mdt-review with a recorded reason (cardiac disease plus anticoagulant use need anaesthetic MDT input before listing) — the override changes only the candidacy, never the flags: a 2.5 cm leg-length discrepancy (> 2 cm, medium) and bilateral symptoms (low) still report — expect computedCandidacy strong-candidate, finalCandidacy mdt-review, overrideReason populated."
+      },
+      {
+        "name": "worked-from-published-answers",
+        "description": "Hand-worked from the published questionnaire (Dawson et al. 1996): pain moderate 1, night pain some nights 2, sudden pain some days 2, limping most of the time 1, walks 5 to 15 minutes 2, stairs with moderate difficulty 2, socks with extreme difficulty 1, chair very painful 1, car moderate trouble 2, washing very little trouble 3, shopping extreme difficulty 1, work greatly 1 = 19 of 48, the top of the severe band. KL 3 and conservative measures exhausted: strong candidate."
+      },
+      {
+        "name": "partly-answered-withheld",
+        "description": "Partly answered: 8 of 12 OHS items at 2 (16 so far), 4 unanswered, so the total could be as high as 32 of 48. The band is at least mild-to-moderate (provisional); the candidacy is withheld because 16 to 32 spans strong candidate to MDT review."
+      },
+      {
+        "name": "mostly-good-answers-withheld",
+        "description": "Partly answered: 8 items at 4 (32 so far), 4 unanswered. 48 is still possible, so neither the band nor the candidacy is given."
       }
     ]
   },
@@ -3344,6 +4152,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "query-referrer-inflammatory-disease-other-specimen-mismatch-fresh-unfixed-incomplete",
         "description": "A skin biopsy sent fresh (unfixed) without formalin, container labelling unconfirmed, and specimen count not recorded: fresh tissue submitted outside a frozen-section pathway is at reject-risk for autolysis, which forces query-referrer ahead of the appropriateness check; an 'other' specimen type was also requested even though biopsy / endoscopic-biopsy are recommended for the inflammatory-disease indication, an independent mismatch; several administrative fields are not yet captured — expect usually-not-appropriate + reject-risk specimen quality + routine + query-referrer, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-characterise-lesion-skin-lesion",
+        "description": "The same request as \"routine-characterise-lesion-skin-lesion-complete\", but the specimen type is left blank. An unanswered safety question is not a pass, so the specimen-quality band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -3363,6 +4175,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-unexpected-appendiceal-adenocarcinoma-uncommunicated-incomplete",
         "description": "A routine appendicectomy for presumed simple appendicitis incidentally shows a poorly differentiated adenocarcinoma with nodal metastasis and lymphovascular invasion: no originating request anticipated a malignancy finding, so this is an *unexpected* malignancy and auto-escalates classification to critical and follow-up to critical-alert regardless of the other axes; the result has not yet been recorded as communicated, and the clinical history, diagnosis, and impression sections are not yet completed while the urgent MDT referral is arranged — expect critical classification + major severity + 40% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: diagnosis and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -3401,6 +4217,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "redirect-palpitations-24-hour-rare-frequency-mismatch-incomplete",
         "description": "Infrequent palpitations (roughly once every few months): a 24-hour Holter is the recommended (ideal) monitor type for the palpitations indication itself, but is a poor fit for rare symptom frequency — an event recorder or implantable loop recorder would give far better diagnostic yield. The -3 mismatch penalty pulls the score from 8 down to 5 (may-be-appropriate, not usually-not-appropriate), so this engine's distinctive `redirect` recommendation fires from the frequency-mismatch check rather than a query-referrer appropriateness mismatch; several administrative fields are not yet captured — expect may-be-appropriate (score 5) + mismatched + routine + low priority + redirect, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-palpitations-24-hour-daily-matched",
+        "description": "The same request as \"routine-palpitations-24-hour-daily-matched-complete\", but nobody has confirmed that the symptom and cardiac-history questions were asked. An unanswered safety question is not a pass, so the clinical-priority band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -3420,6 +4240,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-significant-pause-uncommunicated-incomplete",
         "description": "A single sinus pause of 4.6 seconds recorded overnight, associated with a brief pre-syncopal episode: a pause exceeding the 3-second `SIGNIFICANT_PAUSE_SECONDS` threshold is a critical rhythm finding that auto-escalates classification to critical and follow-up to critical-alert regardless of the other axes; the result has not yet been recorded as communicated, no originating request is linked (now correctly raising F-UNEXPECTED-FINDING-001 too, since the 2026-09-06 fix), and the clinical history and impression sections are not yet completed while urgent pacing assessment is arranged — expect critical classification + major severity + 60% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: percentage of recording analysed and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -3439,6 +4263,14 @@ export const examples: ExampleEntry[] = [
       {
         "name": "contraindicated",
         "description": "Personal history of breast cancer requesting HRT for vasomotor symptoms: absolute contraindication — Contraindicated."
+      },
+      {
+        "name": "mrs-band-edge-moderate-16",
+        "description": "MRS total 16 (somatic 11, psychological 5, urogenital 0): the top of the moderate band 9-16 in Heinemann et al. 2004, table 6. Previous DVT is one caution factor, so Acceptable."
+      },
+      {
+        "name": "partly-answered",
+        "description": "Two MRS items and four contraindication questions not answered. The other nine items sum to 6, so severity is at least mild; a family history of breast cancer makes the classification at least Acceptable."
       }
     ]
   },
@@ -3534,6 +4366,26 @@ export const examples: ExampleEntry[] = [
       {
         "name": "severe-uncontrolled",
         "description": "Clinic reading at or above 180/120 with markedly elevated home readings: severe-uncontrolled, stage-3 severe hypertension."
+      },
+      {
+        "name": "nice-140-90-is-not-controlled",
+        "description": "Reference case, NICE NG136 1.4.20: under 80 the clinic target is below 140/90. Clinic 140/90 with no home reading is uncontrolled and stage 1."
+      },
+      {
+        "name": "nice-age-80-diabetes-146-86-controlled",
+        "description": "Reference case, NICE NG136 table 2: at 80 and over, with type 2 diabetes, the clinic target is below 150/90. Clinic 146/86 is controlled, though the reading is in the stage 1 range."
+      },
+      {
+        "name": "severe-systolic-only",
+        "description": "Partly answered: clinic systolic 190 with no diastolic. One value is enough for the severe class, stage 3 and the same-day flag."
+      },
+      {
+        "name": "partial-systolic-below-target",
+        "description": "Partly answered: clinic systolic 132 with no diastolic. Neither the class nor the stage can be given."
+      },
+      {
+        "name": "partial-ckd-without-acr",
+        "description": "Partly answered: CKD with no urine ACR and clinic 134/78. The target could be 140/90 or 130/80, so the class is withheld; the stage is none."
       }
     ]
   },
@@ -3582,15 +4434,23 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "stable-complete-progress-note",
-        "description": "Day-4 CAP progress note with every required component documented, NEWS2 1 improving on room air — expect complete (100%), stable acuity, no flags."
+        "description": "Day-4 CAP progress note with every required component documented, NEWS2 1 improving on room air, every deterioration marker answered — expect complete (100%), stable acuity, no flags."
       },
       {
         "name": "deteriorating-sepsis-event-note",
-        "description": "03:15 event note: NEWS2 7 worsening, new oxygen requirement, positive sepsis screen, critical-care outreach informed — expect escalate acuity with NEWS2-high, new-oxygen, and sepsis rules fired."
+        "description": "03:15 event note: NEWS2 7 worsening, new oxygen requirement, positive sepsis screen, critical-care outreach informed but no referral made — expect escalate acuity with NEWS2-high, new-oxygen, and sepsis rules fired; arrest call, organ support and whether the results are abnormal are blank, so the band is provisional and F-ACUITY-INCOMPLETE-001 names them."
       },
       {
         "name": "sparse-overnight-note-with-override",
-        "description": "Brief FY2 overnight entry: NEWS2 4 recorded but problems, medications, risks, plan, and escalation undocumented; author overrides acuity to watch WITH a recorded reason — expect incomplete completeness and the override honoured."
+        "description": "Brief FY2 overnight entry: NEWS2 4 recorded but problems, medications, risks, plan, and escalation undocumented; author overrides acuity to watch WITH a recorded reason — expect incomplete completeness and the override honoured; the six deterioration markers are blank, so the computed band is '' (not stable) and the flag names them."
+      },
+      {
+        "name": "rcp-medium-risk-aggregate-of-five",
+        "description": "Hand-scored from the RCP 2017 NEWS2 chart: respiratory rate 22 scores 2, SpO2 94% on scale 1 scores 1, air 0, systolic 105 scores 1, pulse 95 scores 1, alert 0, 36.5 °C 0. Total 5, no single 3: the RCP medium band, so watch. No total is entered, and every other acuity item is answered, so the band is final."
+      },
+      {
+        "name": "part-recorded-observations-single-three",
+        "description": "Only a respiratory rate of 26 is recorded, which scores 3 on the RCP chart. The NEWS2 total is null, the single 3 still fires, and the band is watch, provisional."
       }
     ]
   },
@@ -3610,6 +4470,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "very-high-risk",
         "description": "Bedbound critically ill patient with a sacral pressure ulcer, incontinence and poor nutrition: Braden 6 — very high risk."
+      },
+      {
+        "name": "mild-risk-at-18",
+        "description": "Hand-worked at the published cut-off: 3 + 3 + 3 + 3 + 3 + 3 = 18, the highest total that is still at risk (19 is no risk)."
+      },
+      {
+        "name": "partial-withheld",
+        "description": "Partly answered: three subscales at 4, three blank. The highest possible total is 23, so no risk level is given."
+      },
+      {
+        "name": "partial-at-least-moderate",
+        "description": "Partly answered: sensory 1, moisture 1, activity 1, mobility and nutrition blank, friction 3. The highest possible total is 1 + 1 + 1 + 4 + 4 + 3 = 14, so at least moderate risk."
       }
     ]
   },
@@ -3643,11 +4515,19 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "Cholera certificate with an inconsistent validity date and a pregnancy declaration",
-        "description": "Non-critical edge case built to isolate the disease-agnostic checks from the yellow-fever-only ones. entryDisease 'cholera' (not yellow-fever), so VAL003/VAL004/VAL008/VAL009 cannot fire regardless of the dates. entryValidityStartsOn (2026-06-25) is set BEFORE entryVaccinationDate (2026-07-01), firing VAL002 (error). declaredPregnancy 'yes' fires VAL010 (warning) independently of the disease. Manufacturer, batch, clinician status, and centre stamp are all present, so VAL005-VAL007 do not fire. Expect firedRules [VAL002 (error), VAL010 (warning)] in that order, overallValid false (VAL002 is an error)."
+        "description": "Non-critical edge case built to isolate the disease-agnostic checks from the yellow-fever-only ones. entryDisease 'cholera' (not yellow-fever), so VAL003/VAL004/VAL008/VAL009 cannot fire regardless of the dates. entryValidityStartsOn (2026-06-25) is set BEFORE entryVaccinationDate (2026-07-01), firing VAL002 (error). declaredPregnancy 'yes' fires VAL010 (warning) independently of the disease. Manufacturer, batch, clinician status, and centre stamp are all present, so VAL005-VAL007 do not fire. Expect firedRules [VAL002 (error), VAL010 (warning)] in that order, overallValid false (VAL002 is an error). The entry has an end date, so VAL013 does not fire."
       },
       {
         "name": "Critical - future-dated yellow fever entry with six missing/inconsistent fields",
         "description": "Critical/highest-severity persona: nine of the eleven enforced rules fire simultaneously. entryVaccinationDate 2026-09-10 is after the frozen 'today' of 2026-09-03 (VAL001, error). entryValidityStartsOn 2026-09-05 is both before the vaccination date (VAL002, error) AND does not equal vaccinationDate+10 days = 2026-09-20 (VAL003, error). entryValidityEndsOn is blank and entryValidityIsLifetime is not 'yes' (VAL004, warning). entryManufacturer and entryBatchNumber are blank (VAL005, error). entryClinicianProfessionalStatus (the per-entry field, distinct from the top-level clinicianProfessionalStatus which stays filled) is blank (VAL006, error). entryCentreStampApplied is 'no' (VAL007, error). The patient is 66 years old at vaccination (VAL009, warning - the mutually-exclusive 'too young' VAL008 cannot also fire at this age). declaredImmunosuppression is 'yes' (VAL011, warning); pregnancy/breastfeeding are left 'no' so VAL010 does not also fire on top of an implausible combination for a 66-year-old. Expect firedRules in code order VAL001, VAL002, VAL003, VAL004, VAL005, VAL006, VAL007, VAL009, VAL011 (9 rules: 6 errors, 3 warnings), overallValid false."
+      },
+      {
+        "name": "published-ihr-annex-7-lifetime",
+        "description": "IHR Annex 7: a yellow-fever certificate is valid from 10 days after vaccination and, since 11 July 2016, for the life of the person vaccinated, including certificates already issued with a 10-year end date. Vaccinated 2015-03-01, valid from 2015-03-11, printed end 2025-03-10, checked on 2026-09-03. By hand: valid, until 'lifetime', with only the VAL004 warning."
+      },
+      {
+        "name": "partly-answered-no-clinician-signature",
+        "description": "The first persona without the supervising clinician's signature; the professional status is filled in. By hand: VAL006 (error) alone, so the certificate is incomplete and not valid."
       }
     ]
   },
@@ -3681,11 +4561,15 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "Data-protection near-miss with one unanswered scale",
-        "description": "Non-critical edge case: a bulk-export filter bug sent records to the wrong clinic. Priority rank 2 (high), severity 3 (moderate), magnitude left UNANSWERED (null - bands low but pushes no rule), harm 1 (moderate - below the >=2 regulatory threshold despite issueCategory 'data-protection' being in the regulatory set), failure condition C (moderate), MoSCoW 1 (must have - high band AND the only flag trigger), frequency 30% (high). compositePriority 'high' (from priority/MoSCoW/frequency). Expect seven fired rules (magnitude contributes none) plus the composite rule, and exactly one flag: F-MOSCOW-MUST-001. The regulatory flag does NOT fire (harm 1 is below the >=2 floor even though the category qualifies)."
+        "description": "Non-critical edge case: a bulk-export filter bug sent records to the wrong clinic. Priority rank 2 (high), severity 3 (moderate), magnitude left UNANSWERED (null - bands low but pushes no rule), harm 1 (moderate - below the >=2 regulatory threshold despite issueCategory 'data-protection' being in the regulatory set), failure condition C (moderate), MoSCoW 1 (must have - high band AND the only flag trigger), frequency 30% (high). compositePriority 'high' (from priority/MoSCoW/frequency). Expect seven fired rules (magnitude contributes none) plus the composite rule, marked provisional, and two flags: F-MOSCOW-MUST-001 and F-INCOMPLETE-001 (magnitude of damage). The regulatory flag does NOT fire (harm 1 is below the >=2 floor even though the category qualifies)."
       },
       {
         "name": "Critical - paediatric dosing-calculator error, every scale at its most severe",
         "description": "Critical/highest-severity persona: an infusion-pump dose-rounding error affecting every calculation since deployment. Priority rank 1 (critical), severity 5 (critical - the scale's maximum), magnitude 10 (critical - total destruction), harm 4 (critical - fatal, the scale's maximum), failure condition A (critical - catastrophic), MoSCoW 1 (must have), frequency 100% (critical, >=95). issueCategory 'clinical-safety' is in the regulatory set and harm 4 >= 2, so the regulatory flag also fires. Expect compositePriority 'critical', eight fired rules (all seven instruments plus the composite), and seven flags in check order: F-HARM-FATAL-001, F-FAILURE-A-001, F-SEVERITY-5-001, F-MAGNITUDE-10-001, F-FREQUENCY-95-001, F-MOSCOW-MUST-001, F-REGULATORY-001."
+      },
+      {
+        "name": "Cosmetic UI bug - harm grade and failure condition not recorded",
+        "description": "Same bug, but the harm grade and failure condition are not recorded: compositePriority is withheld, five fired rules and no composite rule, and only F-INCOMPLETE-001."
       }
     ]
   },
@@ -3695,16 +4579,28 @@ export const examples: ExampleEntry[] = [
     "description": "Functional movement screening using the FMS (Functional Movement Screen) with 7 standardized movement tests.",
     "personas": [
       {
-        "name": "excellent-low-risk",
-        "description": "Well-conditioned athlete with clean movement patterns and minor rotary-stability limitation: FMS total 20 — Excellent, low injury risk."
+        "name": "low-risk",
+        "description": "Well-conditioned athlete with clean movement patterns and minor rotary-stability limitation: FMS total 20 — Low injury risk."
       },
       {
-        "name": "fair-at-risk",
-        "description": "Recreational runner with a low lunge and left-right asymmetry: FMS total 12 — Fair, at injury risk."
+        "name": "increased-risk-asymmetry",
+        "description": "Recreational runner with a low lunge and left-right asymmetry: FMS total 12 — Increased injury risk (published threshold is 14 or less)."
       },
       {
-        "name": "poor-at-risk",
-        "description": "Deconditioned patient with pain on squat and lunge and multiple limited patterns: FMS total 5 — Poor, at injury risk."
+        "name": "increased-risk-pain",
+        "description": "Deconditioned patient with pain on squat and lunge and a painful trunk extension clearing test (trunk push-up set to 0): FMS total 4 — Increased injury risk."
+      },
+      {
+        "name": "clearing-test-pain-zeroes-patterns",
+        "description": "Published rule (Cook, Burton and Hoogenboom 2006): as the 20-point athlete, but the shoulder clearing test is painful, so shoulder mobility 3 becomes 0 and the total is 17 — Moderate."
+      },
+      {
+        "name": "partly-scored-withheld",
+        "description": "Deep squat not scored and the right hurdle step missing: a low-risk total is still possible, so the total and band are withheld."
+      },
+      {
+        "name": "partly-scored-provisional",
+        "description": "As the 12-point runner with the trunk push-up unscored: the total stays at or below 14 whatever it scores, so increased risk is provisional."
       }
     ]
   },
@@ -3724,6 +4620,14 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Severe bilateral OA, strong candidate with four pre-listing flags",
         "description": "64-year-old woman with end-stage bilateral knee OA: all 12 OKS items answered totalling 9 (severe), KL 4/3/3 (max 4), conservative measures exhausted, plan total knee replacement. BMI 160 cm / 105 kg = 41.0; pre-op checklist has clotting 'no', ECG '', MRSA 'no', urinalysis '' (four items not 'yes'); fixed flexion deformity present at 20 degrees; bilateral. Expect computedCandidacy = finalCandidacy = 'strong-candidate' (no override), overrideReason '', firedRules = [R-OKS-TOTAL (9, severe), R-CANDIDACY (strong-candidate)], and four flags in stable priority order: F-HIGH-BMI-SURGICAL-RISK-001 (medium, 'Body mass index 41 kg/m²...'), F-PRE-OP-BLOODS-INCOMPLETE-001 (medium, listing clotting, electrocardiogram, MRSA screen, urinalysis), F-FIXED-FLEXION-DEFORMITY-001 (medium, 20 degrees), F-BILATERAL-SYMPTOMATIC-001 (low). The conservative-not-exhausted flag cannot co-fire with strong-candidate."
+      },
+      {
+        "name": "Worked from the published answers, boundary 20",
+        "description": "Hand-worked from the published questionnaire (Dawson et al. 1998): pain moderate 1, washing very little trouble 3, car moderate trouble 2, walks 5 to 15 minutes 2, chair very painful 1, limping most of the time 1, kneeling extreme difficulty 1, night pain some nights 2, work greatly 1, giving way often 2, shopping moderate difficulty 2, stairs moderate difficulty 2 = 20 of 48, the bottom of the moderate band. Not 19 or below, so candidate, not strong candidate."
+      },
+      {
+        "name": "Mostly good answers, band withheld",
+        "description": "Partly answered: 11 items at 4 and standing up from a chair unanswered. 48 is still possible, so no total or band, and no candidacy because it is not recorded whether conservative measures are exhausted."
       }
     ]
   },
@@ -3781,6 +4685,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "profound",
         "description": "Full support required across almost all adaptive domains with complex needs: mean adaptive score 2.8 — Profound learning disability."
+      },
+      {
+        "name": "incomplete-social-items-unanswered",
+        "description": "Same adult, but friendships and social communication are unanswered: minimum mean 0.2 over ten items, eight answered; severity withheld and adaptiveScore null."
       }
     ]
   },
@@ -3819,6 +4727,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "emergency-suspected-meningitis-raised-icp-contraindicated-incomplete",
         "description": "Suspected bacterial meningitis phoned through from the emergency department: diagnostic LP is first-line and the indication auto-escalates triage to emergency, but focal neurological signs with a CT head still awaited forces the safety band to contraindicated — image and stabilise first — and several administrative fields are not yet captured — expect usually-appropriate + contraindicated + emergency + reject, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-suspected-ms-cleared",
+        "description": "The same request as \"routine-suspected-ms-cleared-complete\", but nobody has confirmed that the neurological and bleeding safety questions were asked. An unanswered safety question is not a pass, so the contraindication band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -3838,6 +4750,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-bacterial-meningitis-uncommunicated-incomplete",
         "description": "Turbid CSF with a markedly raised opening pressure, neutrophilic pleocytosis, raised protein, and a low CSF:serum glucose ratio: Gram-negative diplococci are seen on direct microscopy and Neisseria meningitidis is subsequently isolated on culture — a bacterial meningitis pattern and a positive culture are each independently a critical CSF result, auto-escalating classification to critical and follow-up to critical-alert regardless of the other axes, with the recommended action explicitly naming not delaying antibiotics for investigations per NICE NG240; the result has not yet been recorded as communicated, no originating request is linked, and the clinical history and impression sections are not yet completed while empirical treatment is already underway — expect critical classification + major severity + 60% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: CSF protein and glucose and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -3857,6 +4773,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "query-referrer-breast-pain-other-exam-mismatch-pregnant-incomplete",
         "description": "Bilateral breast pain in a currently-pregnant patient: an 'other' exam type was requested even though breast-pain's only recommended examinations are symptomatic/diagnostic mammography, a clear mismatch that forces appropriateness to usually-not-appropriate and the recommendation to query-referrer regardless of completeness; pregnancy separately requires radiation justification, and several administrative fields are not yet captured — expect usually-not-appropriate + routine + moderate priority + query-referrer, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-screening-ideal-match",
+        "description": "The same request as \"routine-screening-ideal-match-complete\", but nobody has confirmed that the symptom and breast-history questions were asked. An unanswered safety question is not a pass, so the clinical-priority band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -3876,6 +4796,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-birads-5-uncommunicated-incomplete",
         "description": "A large, irregular, highly spiculated 34mm right breast mass with pleomorphic calcifications, skin thickening, and axillary lymphadenopathy, BI-RADS 5 (highly suggestive of malignancy): `isBiRadsCritical` auto-escalates classification to critical and follow-up to critical-alert regardless of the other axes; the result has not yet been recorded as communicated, no originating request is linked, and the clinical history, comparison, and impression sections are not yet completed while urgent biopsy and MDT referral are arranged — expect critical classification + major severity + 40% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: BI-RADS category and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -3895,6 +4819,14 @@ export const examples: ExampleEntry[] = [
       {
         "name": "severe",
         "description": "Severe symptoms across all five organ systems with anaphylactoid features: symptom score capped at 40 — Severe."
+      },
+      {
+        "name": "every-symptom-mild",
+        "description": "Hand-worked boundary: twenty severities of 1 total 20, the top of Mild; one more point is Moderate."
+      },
+      {
+        "name": "part-answered",
+        "description": "Skin and gut sections answered, total 5; twelve severities are blank, so no category is given."
       }
     ]
   },
@@ -4008,6 +4940,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-abo-transfusion",
         "description": "ABO-incompatible transfusion started in an emergency with the bedside check bypassed: WHO critical / MERP H, severe harm, ICU with renal support, duty of candour NOT yet completed — expect critical overall risk."
+      },
+      {
+        "name": "near-miss-outcome-not-recorded",
+        "description": "The same near miss filed before the outcome was known: recurrence, patient outcome and similar incidents are blank — expect the overall risk withheld, not low."
       }
     ]
   },
@@ -4147,15 +5083,23 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "Fit to fly - no findings",
-        "description": "Healthy adult with no reason flags, no clinical findings, and a routine long-haul economy sector. Expect band 'fit', firedRules [], safetyFlags [], validUntil 2026-09-13 (frozen-today + 10 days)."
+        "description": "Every scored question answered with nothing to declare; flight 9 days after signature. By hand: band 'fit', no rules, no flags, validUntil 2026-09-11."
       },
       {
         "name": "POC with insufficient battery, mild-controlled asthma, moderate anaemia",
-        "description": "Non-critical edge case that exercises the 'escalated by insufficient equipment' interaction: requiresPoc 'yes' with sectorDurationMinutes 480 (8h) needs pocBatteryHours >= (480/60)x1.5 = 12h, but only 2h is recorded, so BOTH R-POC (fit-with-conditions) and R-POC-BATTERY-INSUFFICIENT (requires-review) fire from the same block. asthmaSeverity 'mild-controlled' raises only a low flag (F-PULM-ASTHMA-MILD) with no rule and no band effect. haemoglobinGPerL 78 (below 85 but not below 75) fires R-ANAEMIA-MOD (requires-review). Expect band 'requires-review' (the worst of the three bands touched), firedRules sorted worst-band-first: R-ANAEMIA-MOD, R-POC-BATTERY-INSUFFICIENT (both requires-review, in original evaluation order), then R-POC (fit-with-conditions); safetyFlags sorted by priority: F-POC-BATTERY (high), F-ANAEMIA-MOD (medium), F-PULM-ASTHMA-MILD (low), F-POC (low, in that relative order since the sort is stable)."
+        "description": "Sector 480 min needs 480 x 1.5 = 720 min of battery; 2 h is 120 min, so R-EQUIP-POC-BATTERY (requires-review) fires with R-EQUIP-POC (fit-with-conditions). Hb 78 is in 75 to 90, so R-HAEM-MODERATE-ANAEMIA (requires-review). By hand: 'requires-review', complete; rules R-HAEM-MODERATE-ANAEMIA, R-EQUIP-POC-BATTERY, R-EQUIP-POC; flags F-EQUIP-POC-BATTERY (high), F-HAEM-MODERATE-ANAEMIA (medium), F-EQUIP-POC and F-RESP-ASTHMA-MILD (low)."
       },
       {
-        "name": "Critical - seven independent unfit-to-fly findings plus two lower-priority flags",
-        "description": "Critical/highest-severity persona: seven independently unfit-to-fly-triggering findings, each fired from a different rule and each raising its own high-priority flag - recent MI 5 days ago (R-CARDIAC-MI-7D / F-CARDIAC-MI), resting SpO2 80% (R-PULM-SPO2-LT-85 / F-PULM-HYPOXAEMIA), trapped intra-ocular gas (R-GAS-CAVITY / F-GAS-CAVITY), scuba diving within 24h (R-SCUBA-24H / F-SCUBA), a 38-week singleton pregnancy - past the 36-week cutoff (R-PREG-SINGLETON-GT-36 / F-PREG-LATE), active infectious communicable disease (R-COMM-INFECTIOUS / F-COMM-INFECTIOUS), and severe anaemia at Hb 60 g/L (R-ANAEMIA-SEVERE / F-ANAEMIA). A recent psychiatric event (reasonPsychiatric 'yes') additionally fires R-PSYCH (requires-review, a strictly lower band that cannot move the already-maximal composite) with a medium F-PSYCH flag, and a medical escort adds a low F-ESCORT flag with no rule. Expect band 'unfit-to-fly'; firedRules sorted worst-first with the seven unfit-to-fly rules preceding R-PSYCH (in their original evaluation order: cardiac, pulmonary, gas/surgery, then pregnancy, communicable, anaemia, then the trailing psychiatric check); safetyFlags sorted with the seven high-priority flags first (original order), then F-PSYCH (medium), then F-ESCORT (low)."
+        "name": "Critical - seven independent unfit-to-fly findings, partly answered",
+        "description": "By hand: 'unfit-to-fly', never provisional. Unfit rules in table order: R-CARDIAC-ACUTE-MI-7D (29 August to 3 September = 5 days), R-RESP-HYPOXIA-SEVERE (80%), R-EVENT-SCUBA-24H, R-GAS-INTRA-OCULAR, R-PREG-SINGLETON-36W (38 weeks), R-COMM-ACTIVE, R-HAEM-SEVERE-ANAEMIA (60). Then R-COMP-PSYCHIATRIC (requires-review) and R-EQUIP-MEDICAL-ESCORT (fit-with-conditions). Seven high flags, then F-COMP-PSYCHIATRIC and F-INCOMPLETE (medium), then F-EQUIP-MEDICAL-ESCORT (low)."
+      },
+      {
+        "name": "Published CAA limit: twin pregnancy at 33 weeks",
+        "description": "Published reference case: the UK Civil Aviation Authority's guidance for health professionals says most airlines do not allow travel after 32 weeks for multiple pregnancies (36 weeks for a single one). By hand: R-PREG-MULTIPLE-32W alone, 'unfit-to-fly', although the physician declares the passenger fit; one high flag."
+      },
+      {
+        "name": "Partly answered: stretcher booked, not signed",
+        "description": "Resting SpO2, isolation, the physician declaration and signature date are blank. By hand: R-EQUIP-STRETCHER gives 'requires-review' as the least it can be (provisional), four missing items, validUntil '', flags F-EQUIP-STRETCHER and F-INCOMPLETE (medium)."
       }
     ]
   },
@@ -4194,6 +5138,22 @@ export const examples: ExampleEntry[] = [
       {
         "name": "grade-e-below-standard",
         "description": "Frequently unintelligible with breakdown of communication: raw 4/39, scaled 51 — grade E, well below the safe-practice threshold."
+      },
+      {
+        "name": "published-grade-b-profile",
+        "description": "The profile OET describes for grade B in its speaking guide, mostly 5 of 6 on each linguistic criterion and 2 of 3 on each clinical one: raw 20 + 10 = 30/39, scaled 385, grade B."
+      },
+      {
+        "name": "borderline-b-second-examiner",
+        "description": "Just over the boundary: linguistic 4.5 + 4 + 4 + 4 = 16.5, clinical 11, raw 27.5/39, scaled 353, grade B with a second examiner asked for."
+      },
+      {
+        "name": "partly-answered-role-play-2-missing",
+        "description": "Role-play 2 and information-giving are not rated. The best still possible is 22 + 15 = 37/39, grade A, so the grade is withheld."
+      },
+      {
+        "name": "partly-answered-below-grade-b",
+        "description": "Role-play 2 is not rated, but the best still possible is 16 + 5 = 21/39, scaled 269, so the result already shows grade C or lower."
       }
     ]
   },
@@ -4208,11 +5168,19 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "complicated-conversion-hdu",
-        "description": "Emergency cholecystectomy converted to open with 900 ml loss, 2 units transfused, Clavien-Dindo II, unplanned step-up ward->HDU — expect an elevated composite with the blood-loss, complication, and step-up rules fired."
+        "description": "Emergency cholecystectomy converted to open with 900 ml loss, 2 units transfused, Clavien-Dindo II, unplanned step-up ward->HDU — expect high-risk from the transfusion, conversion and step-up rules."
       },
       {
         "name": "critical-retained-swab-arrest",
         "description": "Night-time Hartmann's for faecal peritonitis: intra-operative arrest, massive-haemorrhage protocol, EBL 2,500 ml, final swab count one short with a retained item suspected and a never event declared, unplanned ICU admission — expect critical composite with never-event and count-discrepancy rules and flags."
+      },
+      {
+        "name": "published-clavien-dindo-iiib",
+        "description": "From the published definition of grade IIIb (Dindo, Demartines and Clavien 2004): a complication needing surgical, endoscopic or radiological intervention under general anaesthesia. Otherwise uneventful. Expect high-risk from R-CD-IIIb alone, not provisional."
+      },
+      {
+        "name": "partly-answered-count-not-recorded",
+        "description": "The uneventful case with the final swab count, the never-event question and the ASA grade left blank. Expect no band, and F-INCOMPLETE naming the never event and the ASA grade and swab count."
       }
     ]
   },
@@ -4370,6 +5338,14 @@ export const examples: ExampleEntry[] = [
       {
         "name": "section-136-emergency",
         "description": "Person removed to a place of safety with imminent risk to others; AMHP and doctor present and criteria met with evidence: completeness valid, urgency emergency."
+      },
+      {
+        "name": "section-2-one-doctor",
+        "description": "Section 2 recommended with one doctor, not Section 12 approved, and a less restrictive option available: three high flags."
+      },
+      {
+        "name": "section-not-yet-recorded",
+        "description": "Criteria and two doctors recorded, but no recommended section, outcome or risk imminence yet — expect no section class and no urgency, not \"none\" and \"routine\"."
       }
     ]
   },
@@ -4380,15 +5356,23 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "minimal-depression",
-        "description": "Occasional low interest and disturbed sleep only: PHQ-9 total 2 — minimal depression."
+        "description": "Occasional low interest and disturbed sleep only: PHQ-9 total 2 — minimal depression. Never drinks, so AUDIT-C is complete at 0."
       },
       {
         "name": "moderate-depression",
-        "description": "Most-days low mood, anhedonia, poor sleep and low energy: PHQ-9 total 11 — moderate depression."
+        "description": "Most-days low mood, anhedonia, poor sleep and low energy: PHQ-9 total 11 — moderate depression. Never drinks, so AUDIT-C is complete at 0."
       },
       {
         "name": "severe-depression",
         "description": "Nearly-every-day symptoms across most items with passive suicidal thoughts: PHQ-9 total 23 — severe depression."
+      },
+      {
+        "name": "at-published-cut-offs",
+        "description": "Reference case for the published cut-offs of 10 (PHQ-9: Kroenke 2001; GAD-7: Spitzer 2006). PHQ-9 2+2+2+2+1+1 = 10, moderate. GAD-7 2+2+2+2+1+1 = 10, moderate. AUDIT-C 3 + 0 + 1 = 4, a positive screen."
+      },
+      {
+        "name": "partly-answered",
+        "description": "Five PHQ-9 items at 3 = 15, so at least moderately severe with four items blank. Two GAD-7 items at 1 = 2: no severity is given. AUDIT-C is blank."
       }
     ]
   },
@@ -4408,6 +5392,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "complete-high-risk",
         "description": "Crisis assessment documenting active suicidal ideation with a plan across a complete examination — status complete, risk level high."
+      },
+      {
+        "name": "risk-questions-not-asked",
+        "description": "Every ASEPTIC domain has a finding, but suicidal ideation, homicidal ideation, self-harm and command hallucinations were not asked — expect the risk level withheld, not none."
       }
     ]
   },
@@ -4427,6 +5415,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "reject-pyrexia-unknown-origin-blood-culture-on-antibiotics-incomplete",
         "description": "Pyrexia of unknown origin with blood cultures drawn after empirical antibiotics were already started: blood culture is the recommended (ideal) specimen for the pyrexia-unknown-origin indication, but taking it while the patient is on antibiotics is a critical pre-analytical problem (compromised yield) that forces reject-risk and, uniquely among the vetting outcomes exercised so far, a `reject` recommendation — this overrides even the otherwise-appropriate specimen choice, ahead of any appropriateness or completeness check; several administrative fields are not yet captured — expect usually-appropriate + reject-risk pre-analytical + routine + reject, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-urinary-tract-infection-urine-culture",
+        "description": "The same request as \"routine-urinary-tract-infection-urine-culture-complete\", but nobody has confirmed that the antibiotic and clinical-context questions were asked. An unanswered safety question is not a pass, so the pre-analytical band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -4446,6 +5438,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-e-coli-bacteraemia-uncommunicated-incomplete",
         "description": "A blood culture grows Escherichia coli: `hasCriticalOrganism` treats any positive blood culture as a critical result regardless of the organism's own resistance profile, auto-escalating classification to critical and follow-up to critical-alert; the result has not yet been recorded as communicated, no originating request is linked, and the clinical history and impression sections are not yet completed while empirical sepsis treatment is already underway — expect critical classification + major severity + 40% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: culture result and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -4456,15 +5452,23 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "Low fall risk - full marks after hip replacement rehab",
-        "description": "72-year-old woman six months post left total hip replacement, discharged from physiotherapy: every Tinetti item at its catalogue maximum (balance 16; gait only reaches 10 in this port because step length and step height are single 0-1 items, so the engine's ceiling is 26 not 28), TUG 8.5 s, no falls in the last year, two medications, no fall-risk medications, no fear of falling, ROM normal throughout, no assistive device. Expect tinettiTotal 26, balanceScore 16, gaitScore 10, tinettiCategoryLabel 'Low fall risk', all 17 items in firedRules (BAL-01..BAL-09 then GAIT-01..GAIT-08), and an empty additionalFlags array."
+        "description": "72-year-old woman six months post left total hip replacement, discharged from physiotherapy. Every item at its maximum gives the published maximum total of 28 (balance 16, gait 12), Low fall risk, all 19 items fired and no flags."
       },
       {
         "name": "Moderate fall risk at the 19-point boundary with explicit-negative injury text",
-        "description": "79-year-old man with Parkinson's disease: balance items sum to exactly 10 (nudged balance left unanswered, i.e. null and skipped), gait items sum to 9 (step symmetry scored 0), total 19 — the lowest 'Moderate fall risk' score. TUG exactly 14.0 s (threshold is > 14, so no TUG flag); one fall last year (< 2, no recurrent flag); injuriesFromFalls recorded as the explicit negative 'None'; four medications, no fall-risk medications; fear of falling moderate; hip extension moderately limited; uses a single-point stick with adequate fit. Expect tinettiTotal 19, balanceScore 10, gaitScore 9, 'Moderate fall risk', 15 firedRules (BAL-06 absent because null, GAIT-04 absent because 0), and two medium flags in order: FLAG-BALANCE-001 ('Balance subscore 10/16') and FLAG-INJURY-001 ('Previous injuries from falls: None' — the explicit-negative quirk). No FALLRISK, TUG, GAIT (9 > 8), POLYPHARM, SEDATING, FEAR, ROM, DEVICE or DEVICEFIT flags."
+        "description": "79-year-old man with Parkinson's disease: balance items sum to 10 (nudged balance 0) and gait items to 9 (step symmetry and both left-foot items 0), total 19 - the lowest published 'Moderate fall risk' score. TUG exactly 14.0 s (threshold is > 14, so no TUG flag). Two medium flags: FLAG-BALANCE-001 (10/16) and FLAG-INJURY-001 ('None' is free text and still raises it)."
       },
       {
         "name": "High fall risk with recurrent injurious falls and no device",
-        "description": "86-year-old woman with vascular dementia and osteoporosis: balance 4 (sitting, rises, attempting, standing scored 1; the rest 0), gait 3 (step length, path, trunk scored 1; the rest 0), total 7; TUG 32 s; four falls in the last year with a Colles fracture and scalp laceration; seven medications including zopiclone and codeine listed as fall-risk medications; severe fear of falling; hip flexion and ankle extension severely limited; no assistive device in use. Expect tinettiTotal 7, balanceScore 4, gaitScore 3, 'High fall risk', 7 firedRules (BAL-01, BAL-02, BAL-03, BAL-05, GAIT-02, GAIT-06, GAIT-07), and eleven flags: high tier in order FLAG-FALLRISK-001 ('7/28'), FLAG-RECURRENT-001 ('4 falls'), FLAG-TUG-001 ('32s'), FLAG-DEVICE-001; medium tier in order FLAG-BALANCE-001 ('4/16'), FLAG-GAIT-001 ('3/12'), FLAG-POLYPHARM-001 ('7 medications'), FLAG-SEDATING-001 (lists both medicines), FLAG-FEAR-001, FLAG-INJURY-001, FLAG-ROM-001 ('Hip flexion, Ankle extension'). FLAG-DEVICEFIT-001 cannot fire (no device to be ill-fitting)."
+        "description": "86-year-old woman with vascular dementia and osteoporosis: balance 4 (sitting, rises, attempting, standing scored 1; the rest 0), gait 3 (right step length, path, trunk scored 1; the rest 0), total 7; TUG 32 s; four falls in the last year with a Colles fracture and scalp laceration; seven medications including zopiclone and codeine listed as fall-risk medications; severe fear of falling; hip flexion and ankle extension severely limited; no assistive device in use. Expect tinettiTotal 7, balanceScore 4, gaitScore 3, 'High fall risk', 7 firedRules (BAL-01, BAL-02, BAL-03, BAL-05, GAIT-02, GAIT-06, GAIT-07), and eleven flags: high tier in order FLAG-FALLRISK-001 ('7/28'), FLAG-RECURRENT-001 ('4 falls'), FLAG-TUG-001 ('32s'), FLAG-DEVICE-001; medium tier in order FLAG-BALANCE-001 ('4/16'), FLAG-GAIT-001 ('3/12'), FLAG-POLYPHARM-001 ('7 medications'), FLAG-SEDATING-001 (lists both medicines), FLAG-FEAR-001, FLAG-INJURY-001, FLAG-ROM-001 ('Hip flexion, Ankle extension'). FLAG-DEVICEFIT-001 cannot fire (no device to be ill-fitting)."
+      },
+      {
+        "name": "Part answered - moderate risk already certain",
+        "description": "As the 19-point persona but nudged balance (maximum 2) unanswered: 19 points so far, 21 at most, so Moderate fall risk is provisional and the total is withheld. The balance subscore could still be 12, so no balance flag."
+      },
+      {
+        "name": "Part answered - low risk not proven",
+        "description": "Every item at its maximum except eyes closed (unanswered): 28 is still possible but not proven, so the total and category are withheld and only the incomplete flag is raised."
       }
     ]
   },
@@ -4523,6 +5527,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high-critical",
         "description": "Profound hypotension, tachycardia, severe tachypnoea, hypothermia and reduced consciousness: MEWS aggregate 13 with single-parameter triggers — high risk, urgent review."
+      },
+      {
+        "name": "hand-worked-published-table",
+        "description": "Worked by hand from Table 1 of Subbe et al., QJM 2001;94:521-526: systolic 95 mmHg = 1, heart rate 115 = 2, respiratory rate 24 = 2, temperature 38.6 = 2, responds to voice = 1. Total 8, high (5 or more)."
+      },
+      {
+        "name": "incomplete-low-band-withheld",
+        "description": "Only blood pressure, heart rate and consciousness recorded, all normal: the low band is withheld and the flag names respiratory rate and temperature."
+      },
+      {
+        "name": "incomplete-high-band-provisional",
+        "description": "Respiratory rate 32 (3) and systolic 78 mmHg (2) recorded, nothing else: at least 5, so the high band stands as provisional. The previous score was 3, so the trend flag fires on the lower bound."
       }
     ]
   },
@@ -4542,6 +5558,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "emergency-suspected-stroke-pacemaker-contraindicated-incomplete",
         "description": "Suspected posterior-circulation stroke phoned through from the emergency department: brain MRI is first-line, but the patient has a non-MR-conditional cardiac pacemaker, forcing the safety band to contraindicated, and several administrative fields are not yet captured — expect usually-appropriate + contraindicated + emergency + reject, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-suspected-ms-brain",
+        "description": "The same request as \"routine-suspected-ms-brain-complete\", but the MRI safety screen status is left blank. An unanswered safety question is not a pass, so the MRI safety band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -4561,6 +5581,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-cervical-cord-compression-uncommunicated-incomplete",
         "description": "A cervical spine MRI shows a large central C5/C6 disc herniation causing severe canal stenosis with cord compression and abnormal T2 cord signal, in keeping with early myelopathy: cord compression is a critical structured finding that auto-escalates classification to critical and follow-up to critical-alert regardless of the other axes; the result has not yet been recorded as communicated, no originating request is linked, and the clinical history, comparison, and impression sections are not yet completed while urgent spinal surgical assessment is arranged — expect critical classification + major severity + 40% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: findings narrative and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -4580,6 +5604,22 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high-emergency",
         "description": "Severely tachypnoeic, hypoxaemic on oxygen, hypotensive, tachycardic and newly confused: NEWS2 aggregate 18 with red scores — high risk, emergency critical-care assessment."
+      },
+      {
+        "name": "published-case-score-13",
+        "description": "Published worked case: an 82-year-old woman, tachycardic (109), hypotensive (systolic 95), breathing 26/min on supplemental oxygen with SpO2 95%, temperature 39.0 C, newly confused. NEWS2 = 3+1+2+2+1+3+1 = 13. Source: clinical trial protocol for NCT04320615, NEWS2 appendix."
+      },
+      {
+        "name": "scale-2-above-target-on-air",
+        "description": "SpO2 95% on Scale 2 while breathing air, all else normal. The RCP chart scores 0 for \"93 or more on air\": NEWS2 = 0."
+      },
+      {
+        "name": "incomplete-low-band-withheld",
+        "description": "Only respiration rate (22, scores 2) and pulse (96, scores 1) recorded. The partial total of 3 would read as low risk, so no band or total is given."
+      },
+      {
+        "name": "incomplete-provisional-medium",
+        "description": "Temperature and oxygen use not recorded. Respiration 22 (2), SpO2 93% (2) and pulse 96 (1) already total 5: at least medium risk, provisional."
       }
     ]
   },
@@ -4618,6 +5658,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "query-referrer-radiculopathy-emg-anticoagulant-high-risk-incomplete",
         "description": "L5 radiculopathy on warfarin for a mechanical mitral valve: needle EMG is itself the recommended (ideal) study for the radiculopathy indication — there is no appropriateness mismatch here — but needle EMG against anticoagulation independently forces the procedural-risk band to high, and that alone is enough to force query-referrer in this engine's recommendation logic; several administrative fields are not yet captured — expect usually-appropriate + high procedural risk + routine + query-referrer, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-carpal-tunnel-nerve-conduction",
+        "description": "The same request as \"routine-carpal-tunnel-nerve-conduction-complete\", but nobody has confirmed that the procedural-safety questions were asked. An unanswered safety question is not a pass, so the procedural-risk band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -4637,6 +5681,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-motor-neurone-disease-uncommunicated-incomplete",
         "description": "Nerve conduction study and EMG show widespread active denervation and chronic reinnervation changes across bulbar, cervical, thoracic, and lumbosacral myotomes, with reduced motor amplitudes and normal sensory studies: motor neurone disease / anterior-horn-cell features auto-escalate classification to critical and follow-up to critical-alert regardless of the other axes; the result has not yet been recorded as communicated, no originating request is linked, and the clinical history, comparison, and impression sections are not yet completed while an urgent MND specialist referral is arranged — expect critical classification + major severity + 40% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: nerve conduction or EMG findings and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -4656,6 +5704,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "likely-covered-high-risk-urgent-uncommunicated-incomplete",
         "description": "A warehouse operative with diagnosed ADHD and severe current impact reports being at risk of sickness absence, with no adjustments yet specified, no consent to share details, no manager named, and occupational health not yet involved: absence risk and severe impact both independently escalate priority to urgent and impact to high-risk, and the high-risk impact with no occupational-health input drives the recommendation to seek an occupational-health assessment rather than progressing straight to a meeting; multiple wellbeing and process flags fire together — expect likely-covered eligibility (via the diagnosed-with-material-impact rule) + high-risk impact + 50% completeness + urgent priority + seek-occupational-health."
+      },
+      {
+        "name": "likely-covered-impact-not-answered",
+        "description": "A complete request from a worker likely covered by the Equality Act, but the current impact is blank — expect the impact band withheld, not ok."
       }
     ]
   },
@@ -4675,6 +5727,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "declined-unjustified-escalated-high-risk-incomplete",
         "description": "A warehouse operative's adjustment request was declined verbally in a rushed meeting with no rationale recorded and no alternative offered; the worker has now raised a formal grievance: an unjustified decline (no rationale) and a decline with neither justification nor alternative are two independently-firing high-risk rules, and the active escalation adds a third — escalation also auto-escalates follow-up urgency ahead of the legal-risk check itself, and drives the recommendation straight to escalate-to-hr; the decision rationale, review arrangements, point of contact, and manager fields are not yet completed — expect declined outcome + high-risk legal risk + 38% completeness + escalation-needed follow-up + escalate-to-hr."
+      },
+      {
+        "name": "draft-no-decision-yet",
+        "description": "A draft response with no overall decision — expect legal risk, follow-up and recommendation withheld, not ok, none and implement."
       }
     ]
   },
@@ -4694,6 +5750,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "ineffective-escalate",
         "description": "Adjustments not working, worker dissatisfied and wellbeing worse, review escalated: effectiveness ineffective, wellbeing high-risk — escalate to HR."
+      },
+      {
+        "name": "worker-not-yet-asked",
+        "description": "Every adjustment is rated as working well by the manager, but the worker has not answered on satisfaction or wellbeing — expect the wellbeing risk withheld and no recommendation to maintain."
       }
     ]
   },
@@ -4713,6 +5773,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Acute intracerebral haemorrhage on apixaban",
         "description": "77-year-old woman on apixaban for AF with sudden thunderclap 'worst ever' headache and collapse: NIHSS consciousness 2, questions 2, commands 1, gaze 2, visual 2, facial palsy 3, left arm 4, left leg 4, right limbs 0, ataxia 0 (untestable, scored 0), sensory 2, language 2, dysarthria 2, extinction 2 (total 28, 'Severe stroke', 12 fired rules); onset sudden; CT shows haemorrhage; disoriented, MMSE untestable (null); gait unable; mRS 5; not driving for medical reasons; no seizures. Expect twelve flags: high tier in order FLAG-STROKE-001 (deficit), FLAG-STROKE-002 (sudden onset), FLAG-ICP-001 (consciousness 2 + worst-ever headache), FLAG-ICP-002 ('Imaging finding: haemorrhage'), FLAG-HEADACHE-001 (thunderclap), FLAG-HEADACHE-003 (focal deficit; HEADACHE-002 absent because fever/neck stiffness are 'no'), FLAG-IMAGING-001 (the haemorrhage double-flag); medium tier FLAG-ANTICOAG-001 ('Apixaban 5 mg BD'), FLAG-COGNITIVE-001, FLAG-MOBILITY-001 ('unable'), FLAG-DISABILITY-001 (mRS 5); low tier FLAG-DRIVING-001. No FLAG-COGNITIVE-002 (MMSE null), no FLAG-SEIZURE-001, no FLAG-EEG-001."
+      },
+      {
+        "name": "Reference - coma, worked from the NIH Stroke Scale instructions",
+        "description": "Worked by hand: coma (item 1a = 3) automatically scores 2 for sensory and 3 for language; ataxia is absent (0) in a paralysed patient. With 1b 2, 1c 2, gaze 0, visual 3, facial 0, no movement in four limbs (4 x 4), dysarthria 2 and extinction 2 the total is 3+2+2+0+3+0+16+0+2+3+2+2 = 35, severe."
+      },
+      {
+        "name": "Incomplete - right arm not tested, moderate already reached",
+        "description": "Partly scored: left arm 4, left leg 3 and facial palsy 1 give 8 points; the right arm is blank. No total, but the moderate category is already reached."
+      },
+      {
+        "name": "Incomplete - all zeros so far, language blank",
+        "description": "Partly scored: 14 items are 0 and language is blank, so \"No stroke symptoms\" is withheld."
       }
     ]
   },
@@ -4808,6 +5880,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "cht-repeat-required",
         "description": "Day-7 sample with a borderline congenital hypothyroidism result requiring a repeat; all other conditions not suspected — outcome repeat-required, repeat referral status."
+      },
+      {
+        "name": "two-results-outstanding",
+        "description": "Seven conditions not suspected, cystic fibrosis pending and homocystinuria blank — expect an incomplete outcome with no referral status, never \"no referral\"."
       }
     ]
   },
@@ -4827,6 +5903,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "reject-suspected-bone-metastases-bone-scan-pregnant-incomplete",
         "description": "Known breast cancer with new back pain in a patient confirmed 10 weeks pregnant: a bone scan is the recommended (ideal) examination for the suspected-bone-metastases indication — there is no appropriateness mismatch here — but confirmed pregnancy makes radionuclide administration contraindicated pending justification, and this engine's distinctive `reject` recommendation fires from the prep-safety contraindication ahead of any appropriateness or completeness check; several administrative fields are not yet captured — expect usually-appropriate + contraindicated prep safety + moderate dose + routine + reject, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-thyroid-function-thyroid-uptake",
+        "description": "The same request as \"routine-thyroid-function-thyroid-uptake-complete\", but nobody has confirmed that the breastfeeding and recent-scan questions were asked. An unanswered safety question is not a pass, so the preparation and radiation safety band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -4850,6 +5930,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "abnormal-reduced-ejection-fraction-alone-no-other-finding",
         "description": "A rest-only gated myocardial perfusion SPECT for known ischaemic cardiomyopathy shows no regional perfusion defect, photopenic area, or abnormal uptake, but gated analysis shows a markedly reduced ejection fraction of 28%: pins the 2026-09-06 fix where a reduced EF alone (no other structured finding) now correctly classifies abnormal on Axis A, matching Axis B's independent major-severity grade — before the fix, `hasAnyAbnormalFinding` ignored `ejectionFractionPercent`, so this exact combination classified 'normal' with severity 'major' and follow-up 'urgent', an axis-A/axis-B contradiction. Report complete — expect abnormal classification + major severity (reportingCategory reduced-ejection-fraction) + 100% completeness + urgent follow-up + specialist-referral, and no flags (the urgent-referral flag needs a perfusion defect or photopenic area specifically, which is a separate, not-yet-covered gap)."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: findings narrative and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -4907,6 +5991,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high-critical",
         "description": "Low BMI, marked unplanned weight loss and acutely ill with no intake for over five days: MUST score 6 — high risk, severity escalated to severe malnutrition with complications."
+      },
+      {
+        "name": "high-bmi-18-weight-loss-7",
+        "description": "Hand-worked from the BAPEN tables: 52 kg at 170 cm is BMI 18.0 (score 2); 4 kg lost from 56 kg is 7.1% (score 1); no acute disease effect (0). Total 3, high risk."
+      },
+      {
+        "name": "partial-low-withheld",
+        "description": "Partly answered: BMI over 20 and no acute disease, weight loss blank. 0 points so far would be low, so the risk is withheld."
+      },
+      {
+        "name": "partial-at-least-medium",
+        "description": "Partly answered: BMI 18.5 to 20 (score 1), other steps blank. At least medium risk."
       }
     ]
   },
@@ -4955,15 +6051,27 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "low-midwifery-led",
-        "description": "Healthy first pregnancy with no risk factors: overall antenatal risk low — midwifery-led care."
+        "description": "Healthy first pregnancy with every risk question answered and no risk factor: low, midwifery-led care."
       },
       {
         "name": "moderate-obstetric-input",
-        "description": "Older mother with raised BMI and previous gestational diabetes: overall antenatal risk moderate — obstetric input at milestones."
+        "description": "Partly answered: older mother with raised BMI and previous gestational diabetes. At least moderate, because the unanswered questions could still raise it."
       },
       {
         "name": "high-consultant-led",
         "description": "Advanced maternal age, obesity, chronic hypertension and a twin pregnancy: overall antenatal risk high — consultant-led multidisciplinary care."
+      },
+      {
+        "name": "partial-low-withheld",
+        "description": "Partly answered first pregnancy: no risk factor so far, but most questions are blank, so no level is given."
+      },
+      {
+        "name": "moderate-complete",
+        "description": "The same person with every risk question answered: moderate, not provisional."
+      },
+      {
+        "name": "anomaly-scan-overdue",
+        "description": "Hand-worked case: 21+0 weeks is past the NICE NG201 anomaly scan window (18+0 to 20+6), and no findings are recorded, so one question is unanswered and low is withheld."
       }
     ]
   },
@@ -5002,6 +6110,14 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Housebound, unable to perform self-care after stroke",
         "description": "Performance averages 1.4 and satisfaction averages 1.2 (both Significant issues) across personal hygiene, toileting mobility, food preparation, leaving the house, and seeing friends - the patient is unable to perform self-care, functional mobility, community management, paid work, household management, active recreation, or social participation. Severe cognitive impairment, multiple home hazards, severe/chronic pain, severe lower-extremity weakness and instability, severely impaired coordination, severe vision loss, extreme fatigue, and no social support are all documented. Ten fired rules and thirteen flags: seven high (self-care, mobility, cognition, home safety, social isolation, pain, falls) and six medium (limited social support, coordination/falls, vision, fatigue, community access, unable to work)."
+      },
+      {
+        "name": "Three problems, hand-worked",
+        "description": "Hand-worked from the published method, ratings summed and divided by the number of problems: performance (3 + 5 + 4) / 3 = 4.0, Significant issues; satisfaction (2 + 6 + 8) / 3 = 5.3, Moderate concerns. Two unused activities are not missing."
+      },
+      {
+        "name": "Partly answered, second problem unrated",
+        "description": "Performance 8 with one activity unrated could still average 9, so it is Incomplete. Satisfaction 3 with one unrated averages at most 6.5, so it is at least moderate concerns."
       }
     ]
   },
@@ -5012,15 +6128,27 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "Fully active, complete response",
-        "description": "Self-reported ECOG 0, Stage I disease with no distant metastases, complete response on current treatment, no pain/fatigue/nausea, normal labs, Karnofsky 100, well-nourished, and no psychosocial distress. No rule fires (self-reported ECOG '0' has no matching rule, so the score comes entirely from the default), giving ECOG 0 with an empty audit trail and no flags."
+        "description": "ECOG 0 recorded in both sections, Stage I disease, complete response, normal labs, Karnofsky 100 and no distress: ECOG 0 and no flags."
       },
       {
         "name": "Ambulatory with progressive disease and moderate anaemia",
-        "description": "Self-reported ECOG 2 (ambulatory, capable of self-care), Stage III colorectal cancer, progressive disease on the current regimen, moderate pain (NRS 5) and moderate fatigue, moderate anaemia (Hb 95), Karnofsky 70, and a distress score of 8. Six rules fire, the highest being the ECOG-2 self-report and the Stage III and moderate-anaemia rules all tied at grade 2, giving ECOG 2. Two medium flags fire: high distress score and progressive disease on current regimen."
+        "description": "ECOG 2 recorded in both sections. Karnofsky 70 maps to about ECOG 1, one grade away, so it raises no flag. Three flags: distress score 8, progressive disease, and Hb 95."
       },
       {
         "name": "Completely disabled, metastatic disease with cord compression risk",
-        "description": "Self-reported ECOG 4, Stage IV breast cancer with spinal metastases (M1), progressive disease, severe pain/fatigue/nausea/appetite loss and >10% weight loss, Grade 4 neuropathy/mucositis/hepatotoxicity, neutropenia/thrombocytopenia/anaemia present, severe neutropenia and anaemia and thrombocytopenia on labs, hypercalcaemia, elevated LDH, hypoalbuminaemia, renal and hepatic impairment, elevated INR, Karnofsky 20, malnourished with rapidly decreasing weight, severe anxiety and depression, a distress score of 9, and advance care planning documented. Twenty-nine rules fire; the highest are the self-reported ECOG-4 rule and the Karnofsky-<30 rule, both grade 4, giving ECOG 4. Fourteen flags fire: eight high (neutropenic fever risk, severe pain, poor performance status, active bleeding risk, cord compression risk, hypercalcaemia, severe organ toxicity, severe anaemia), five medium (high distress, progressive disease, severe weight loss, malnourished, elevated INR), one low (advance care planning documented)."
+        "description": "ECOG 4 recorded in both sections, with metastatic breast cancer, grade 4 toxicity and severe laboratory changes. The findings raise flags; the grade is the recorded one."
+      },
+      {
+        "name": "Metastatic disease, still working: ECOG 1",
+        "description": "Oken et al. 1982: grade 1 is \"restricted in physically strenuous activity but ambulatory and able to carry out work of a light or sedentary nature, e.g. office work\". Stage IV disease does not change that. Karnofsky 80 fits ECOG 1. One low flag, for the stage."
+      },
+      {
+        "name": "Two ECOG grades disagree",
+        "description": "ECOG 1 in demographics and 3 in the functional section: the higher is used, with flags to check both and to check Karnofsky 90 (about ECOG 0)."
+      },
+      {
+        "name": "Partly answered: ECOG not recorded",
+        "description": "Stage III disease, NRS 8 pain and Hb 95, but no ECOG grade. The grade stays blank; the severe pain flag does not wait for it."
       }
     ]
   },
@@ -5050,7 +6178,7 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "normal-acuity",
-        "description": "Best-corrected 6/6 in both eyes with normal intraocular pressures and exam: visual-acuity grade normal."
+        "description": "Best-corrected 6/6 in both eyes with normal intraocular pressures and exam: visual-acuity grade normal. Every finding the grade depends on is answered, so \"normal\" can be given."
       },
       {
         "name": "moderate-impairment",
@@ -5059,6 +6187,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "blindness",
         "description": "Best-corrected acuity worse than 3/60 in both eyes: visual-acuity grade blindness — severe sight impairment."
+      },
+      {
+        "name": "sudden-curtain-raised-pressure",
+        "description": "Normal acuity with a sudden curtain in the vision, pressure of 34 mmHg and a relative afferent pupillary defect: the flags are urgent although the acuity grade is normal."
+      },
+      {
+        "name": "acuity-only-recorded",
+        "description": "Acuity 6/6 and normal pressure in both eyes, but no examination, field, systemic or functional answer — expect the grade withheld, not normal."
+      },
+      {
+        "name": "counts-fingers-hand-movements",
+        "description": "Acuity recorded as CF right and HM left, below any Snellen fraction — expect blindness, never normal."
       }
     ]
   },
@@ -5116,6 +6256,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "unsuitable-critical-risk",
         "description": "Active non-CNS malignancy (a Grade-4 absolute contraindication) with concurrent cardiovascular disease: unsuitable, critical risk."
+      },
+      {
+        "name": "virology-pending",
+        "description": "A deceased donor with no risk factor so far, but HIV and hepatitis C results are pending and HTLV and CJD risk are blank — expect eligibility and risk withheld, never suitable or low."
       }
     ]
   },
@@ -5163,16 +6307,32 @@ export const examples: ExampleEntry[] = [
     "description": "General ear-nose-throat (otolaryngology) consultation assessment covering presenting complaint, history, examination findings, and the SNOT-22 symptom score to quantify sinonasal quality of life and guide ENT management.",
     "personas": [
       {
-        "name": "mild-minimal-impact",
-        "description": "Intermittent rhinitis with little day-to-day burden: SNOT-22 total 5 — Mild band (minimal impact on daily life)."
+        "name": "normal-range",
+        "description": "Intermittent rhinitis with little day-to-day burden: SNOT-22 total 5 — normal range (0-7)."
       },
       {
-        "name": "moderate-targeted-management",
-        "description": "Chronic rhinosinusitis with sleep and productivity impact: SNOT-22 total 14 — Moderate band (targeted management advised)."
+        "name": "mild-band",
+        "description": "Chronic rhinosinusitis with sleep and productivity impact: SNOT-22 total 14 — Mild band (8-20)."
       },
       {
-        "name": "severe-specialist-referral",
-        "description": "Chronic rhinosinusitis with polyps and marked sleep, functional and emotional burden: SNOT-22 total 45 — Severe band (consider specialist referral)."
+        "name": "moderate-with-polyps",
+        "description": "Chronic rhinosinusitis with polyps and marked sleep, functional and emotional burden: SNOT-22 total 45 — Moderate band (21-50)."
+      },
+      {
+        "name": "published-boundary-20-is-mild",
+        "description": "Published cut-point (Toma and Hopkins 2016, mild is 8-20 inclusive): ten items at 2 and twelve at 0 total 20 — Mild."
+      },
+      {
+        "name": "published-boundary-51-is-severe",
+        "description": "Published cut-point (Toma and Hopkins 2016, severe is over 50): seventeen items at 3 and five at 0 total 51 — Severe."
+      },
+      {
+        "name": "partly-answered-withheld",
+        "description": "Only three items answered (sum 5): the total and band are withheld and the incomplete flag is raised."
+      },
+      {
+        "name": "partly-answered-provisional",
+        "description": "One item (Embarrassed) unanswered, the rest sum to 45: at least Moderate, no final total."
       }
     ]
   },
@@ -5211,6 +6371,14 @@ export const examples: ExampleEntry[] = [
       {
         "name": "foot-xray",
         "description": "Midfoot-zone pain with bony tenderness at the base of the fifth metatarsal, weight-bearing intact: foot X-ray indicated, ankle X-ray not indicated."
+      },
+      {
+        "name": "reference-unable-to-bear-weight",
+        "description": "Reference case from the published rule (JAMA 1994; 271: 827–832): pain in both zones, no tenderness at the four landmarks, unable to take four steps immediately and in the department. The weight-bearing criterion alone indicates both an ankle and a foot series."
+      },
+      {
+        "name": "partly-answered-pain-zones-blank",
+        "description": "Partly answered: lateral malleolus tender and unable to bear weight, but neither pain zone recorded. Both decisions are withheld as Incomplete, not shown as \"not indicated\"; the unable-to-bear-weight flag still fires."
       }
     ]
   },
@@ -5230,6 +6398,14 @@ export const examples: ExampleEntry[] = [
       {
         "name": "xray-age-flexion-weightbearing",
         "description": "Older patient after a fall, unable to flex the knee to 90 degrees and unable to bear weight for four steps: age, flexion and weight-bearing criteria all met — knee X-ray indicated."
+      },
+      {
+        "name": "reference-age-55-only",
+        "description": "Reference case from the published rule (JAMA 1996; 275: 611–615): age exactly 55 with the other four criteria absent. Age alone indicates a knee radiograph."
+      },
+      {
+        "name": "partly-answered-weight-bearing-blank",
+        "description": "Partly answered: four criteria absent, weight-bearing not recorded. The decision is withheld as Incomplete, not shown as \"not indicated\"."
       }
     ]
   },
@@ -5268,6 +6444,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high-risk-mechanical",
         "description": "Oncology patient with active cancer, reduced mobility and recent surgery: Padua 8 — high risk band; active high bleeding risk contraindicates anticoagulation, so mechanical thromboprophylaxis recommended."
+      },
+      {
+        "name": "worked-case-score-6",
+        "description": "Worked by hand from the published table: age 76 (1), active cancer (3), acute infection (1), BMI 31 (1) = 6, high risk; both bleeding questions answered no."
+      },
+      {
+        "name": "partly-answered-already-high",
+        "description": "Only previous VTE (3) and heart failure (1) are answered: at least 4, so high risk already, but no prophylaxis is recommended because the bleeding questions are blank."
+      },
+      {
+        "name": "partly-answered-withheld",
+        "description": "Age 52 and BMI 26 are recorded but every yes/no factor is blank: at least 0, which would be low, so the band is withheld."
       }
     ]
   },
@@ -5301,16 +6489,24 @@ export const examples: ExampleEntry[] = [
         "description": "A young child found with a saturation of 88% on room air (scores 3) before supplemental oxygen has been applied, everything else normal — the same single-parameter override as the bradycardia persona above but on a different parameter and a different age band, confirming the override is parameter-agnostic."
       },
       {
-        "name": "neonate-parent-concern-normal-vitals-routine-band",
-        "description": "A neonate with every vital sign fully within the normal range (aggregate 0) but a documented parent concern — the escalationBand computed by gradePews() stays 'routine' because parent/nurse concern is not folded into the aggregate-or-override band calculation in grader.js, only recorded as an independent firedTrigger/firedRule; the safety escalation itself is a separate high-priority flag raised by flags.js, which graderHint does not call. Verified directly against grader.js rather than assumed from AGENTS.md's summary."
+        "name": "neonate-parent-concern-normal-vitals",
+        "description": "A neonate with every vital sign within the normal range (aggregate 0) but a documented parent concern. The aggregate stays 0, and the concern raises the escalation to medium: urgent review and continuous monitoring."
       },
       {
         "name": "child-nurse-concern-with-borderline-vitals",
-        "description": "A school-age child with mildly abnormal vitals (aggregate 2, low band) and a documented nurse/staff concern — the escalationBand stays 'low' from the aggregate alone; the nurse concern is recorded as its own firedTrigger/firedRule (T-NURSE-CONCERN / R-NURSE-CONCERN-01) rather than raising the band itself, the same real engine behaviour as the parent-concern persona above."
+        "description": "A school-age child with mildly abnormal vitals (aggregate 2, low on the total alone) and a documented nurse concern. The concern raises the escalation to medium."
       },
       {
         "name": "incomplete-assessment-missing-age-band",
-        "description": "Age band not yet selected and most enum observations not yet recorded, though a respiratory rate and heart rate happen to have been charted already — with no age band, both rate parameters score null (contributing 0) regardless of the recorded numbers, per the documented invariant that the age band must be selected first; the aggregate is deceptively 0/routine despite being far from a complete assessment (`complete: false`)."
+        "description": "Age band not selected and most observations not recorded, though a respiratory rate and heart rate are charted. Without an age band neither rate can be scored, so no band or total is given (`complete: false`)."
+      },
+      {
+        "name": "hand-worked-infant-every-band",
+        "description": "Hand-worked from the form's own table (index.md; no published case exists because the thresholds are the form's own): an infant with respiratory rate 55 (above 30-50), moderate recession (2), SpO2 93% (2), low-flow oxygen (1), heart rate 130 (normal, 0), capillary refill 2-3 s (1), responds to voice (1). Respiratory rate scores 1, so the total is 8: high."
+      },
+      {
+        "name": "incomplete-parent-concern-provisional",
+        "description": "Only a parent concern and a normal respiratory rate are recorded. The concern alone calls for at least medium escalation, without waiting for the other observations."
       }
     ]
   },
@@ -5363,11 +6559,23 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "moderate-symptom-burden",
-        "description": "Progressing disease with multiple moderate symptoms: ESAS-r total 41 — Moderate band; no single symptom reaches the severe (>= 7) threshold."
+        "description": "Progressing disease with multiple moderate symptoms: ESAS-r total 39 (constipation, 2, is not added) — Moderate band; no single symptom reaches the severe (>= 7) threshold."
       },
       {
         "name": "severe-symptom-burden",
-        "description": "Deteriorating patient with uncontrolled symptoms: ESAS-r total 66 — Severe band; pain, tiredness, lack of appetite, shortness of breath, anxiety and wellbeing each flagged as severe (>= 7)."
+        "description": "Deteriorating patient with uncontrolled symptoms: ESAS-r total 62 (constipation, 4, is not added) — Severe band; pain, tiredness, lack of appetite, shortness of breath, anxiety and wellbeing each flagged as severe (>= 7)."
+      },
+      {
+        "name": "maximum-90-other-not-added",
+        "description": "Hand-worked from the published method: nine named symptoms at 10 make the maximum total of 90. An optional other symptom at 10 is flagged as severe but not added."
+      },
+      {
+        "name": "partial-none-withheld",
+        "description": "Partly answered: pain 2 and nausea 1, the rest unrated. 3 so far would be None, so no band is given."
+      },
+      {
+        "name": "partial-severe-pain-at-least-mild",
+        "description": "Partly answered: pain 9 and tiredness 4, the rest unrated. 13 so far is at least Mild, and the severe pain is flagged at once."
       }
     ]
   },
@@ -5382,7 +6590,7 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "paediatric-scald-burn",
-        "description": "Child scalded by hot bath water, 12% TBSA, assessed 1 h after injury — exercises the lower child major-burn threshold and a partially-elapsed first-phase window."
+        "description": "Child scalded by a kettle, 12% TBSA, assessed 1 h after injury: over both child thresholds (2% referral, 10% formal resuscitation), with a child urine-output target of 1.0 mL/kg/h = 18 mL/h."
       },
       {
         "name": "mid-window-partial-elapsed",
@@ -5394,19 +6602,31 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "exactly-eight-hours-boundary",
-        "description": "Assessed at exactly 8 h since injury — the boundary case: the first-8-h window has just closed (remaining = 0, not negative), which the engine treats the same as overdue rather than as a sliver of window still open."
+        "description": "Assessed at exactly 8 h since injury: the first-8-h window has just closed, so the plan and the flag both say overdue."
       },
       {
         "name": "missing-weight-and-tbsa-incomplete",
         "description": "Body weight not yet measured and %TBSA not yet estimated on arrival — no volume can be computed and none is invented; the time-offset and injury record are still complete."
       },
       {
-        "name": "injury-time-unknown-default-window",
-        "description": "Time of injury not known (found down, history unclear) — the offset cannot be computed, so the engine defaults the remaining first-phase window to the full 8 h rather than assuming any elapsed time."
+        "name": "injury-time-unknown-rate-withheld",
+        "description": "Time of injury not known (found down, history unclear): the volumes stand, but the first-phase rate is withheld. It is not assumed that all 8 hours remain."
       },
       {
         "name": "electrical-major-burn-with-critical-features",
         "description": "High-voltage electrical injury with suspected inhalation and a circumferential deep burn — a major burn (35% TBSA) with the highest-acuity feature combination, assessed 2 h after injury."
+      },
+      {
+        "name": "reference-cobis-patient-b-delay",
+        "description": "Weight, %TBSA and delay of worked example Patient B in the Care of Burns in Scotland paediatric fluid guideline (2024): 11 kg, 34%, 3 h after injury, so 5 h of the first 8 remain. By the Parkland formula, not that guideline's 1.5 mL one: 4 x 11 x 34 = 1496 mL; half is 748 mL; 748 / 5 = 149.6 mL/h; 748 / 16 = 46.75 mL/h."
+      },
+      {
+        "name": "assessment-time-blank",
+        "description": "Adult, 70 kg, 20% TBSA, time of assessment left blank: 4 x 70 x 20 = 5600 mL, but the first-phase rate and the status are Incomplete."
+      },
+      {
+        "name": "small-child-burn-refer-without-formal-fluid",
+        "description": "Child, 10 kg, 3% TBSA: over the 2% referral threshold, but below the 10% at which formal resuscitation usually starts, so the plan says not to start the volume from the formula alone."
       }
     ]
   },
@@ -5426,6 +6646,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "action-line-crossed-obstructed",
         "description": "No cervical change from 4 cm over 6 hours despite oxytocin, with maternal fever 38.4, pulse 118, ketonuria ++ and fetal tachycardia 168 — expect actionLineCrossed with both lines fired."
+      },
+      {
+        "name": "who-action-line-boundary",
+        "description": "Reference case, WHO modified partograph: the action line is 4 hours right of the alert line, so 4 cm at 4 hours is exactly on it. Action line crossed, and no progress over 4 hours."
+      },
+      {
+        "name": "full-dilatation-after-8-hours",
+        "description": "Hand-worked case: the alert line reaches 10 cm at 6 hours and the action line at 10 hours, so 10 cm at 8 hours is between them. The expected values are 10 and 8 cm."
+      },
+      {
+        "name": "partial-no-start-time-fetal-bradycardia",
+        "description": "Partly answered: 8 cm but no active-phase start time, and a fetal heart rate of 100. Progress is withheld; the fetal heart flag does not wait."
       }
     ]
   },
@@ -5464,6 +6696,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high-risk",
         "description": "Emergency presentation with three or more chronic conditions and polypharmacy: high-risk rules fire — risk level high."
+      },
+      {
+        "name": "history-questions-skipped",
+        "description": "A routine visit with no risk factor reported, but smoking, drug use and two family-history questions are blank — expect the risk level withheld, not low."
       }
     ]
   },
@@ -5478,11 +6714,19 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "Moderate cervical myelopathy - partially answered, non-driver",
-        "description": "Pre-operative baseline for a patient with degenerative cervical myelopathy. Exercises every partial-answer path: SF-36 expectHealthWorse and socialActivitiesInterferenceTime left null (so GH averages 4 items and SF averages 1), NDI driving null (non-driver, so 9 sections and a /45 denominator). Hand-derived SF-36: pf 55, rp 43.75, bp 45, gh 43.75 (50+50+50+25 over 4), vt 37.5, sf 75, re 83.333..., mh 80; pcsApprox 46.875, mcsApprox 68.958333... NDI raw 9 over 9 sections = exactly 20 % -> 'moderate'. mJOA 3+3+1+2+2+2 = 13 -> 'moderate'. EQ-5D '21221' with no level-3 dimension -> 1 - 0.081 - 0.069 - 0.036 - 0.123 = 0.691 (floating point), VAS 65."
+        "description": "Pre-operative baseline for a patient with degenerative cervical myelopathy. Exercises every partial-answer path: SF-36 expectHealthWorse and socialActivitiesInterferenceTime left null (so GH averages 4 items and SF averages 1), NDI driving null (non-driver, so 9 sections and a /45 denominator). Hand-derived SF-36: pf 55, rp 43.75, bp 45, gh 43.75 (50+50+50+25 over 4), vt 37.5, sf 75, re 83.333..., mh 80; pcsApprox 46.875, mcsApprox 68.958333... NDI raw 9 over 9 sections = exactly 20 % -> 'moderate'. mJOA 3+3+1+2+2+2 = 13 -> 'moderate'. EQ-5D '21221' with no level-3 dimension -> 1 - 0.081 - 0.069 - 0.036 - 0.123 = 0.691 (floating point), VAS 65. NDI by hand: 9 of 45 is 20%, or 10 of 50, which is mild disability."
       },
       {
         "name": "Worst possible health - severe myelopathy with complete disability",
         "description": "All-worst answers on every instrument (the AGENTS.md all-worst test case). SF-36: every item at its worst pole -> all eight domains 0, pcsApprox 0, mcsApprox 0. NDI all 5 -> raw 50, 10 sections, 100 %, band 'complete'. mJOA all 0 -> 0, band 'severe'. EQ-5D '33333' -> 1 - 0.081 - (0.314+0.214+0.094+0.386+0.236) - 0.269 = -0.594 (floating point; a negative index, worse than dead on the UK TTO scale), VAS 10."
+      },
+      {
+        "name": "Reference: NDI raw score 18 of 50",
+        "description": "Hand-worked from the published bands (Vernon and Mior 1991; original test manual): eight sections at 2 and two at 1 give 18 of 50, or 36%. 18 lies in 15-24, moderate disability. The other instruments are at their best scores."
+      },
+      {
+        "name": "Partly answered: NDI and mJOA bands are the least possible",
+        "description": "NDI: three sections add up to 11 with seven blank, so there is no percentage, but the band is at least mild. mJOA: both motor subscales are 1, so the best possible total is 1 + 1 + 2 + 2 + 2 + 3 = 11, at least severe. EQ-5D has four of five dimensions and no index. SF-36 is blank. Four flags."
       }
     ]
   },
@@ -5535,11 +6779,15 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "Boundary values everywhere - 37 weeks, Apgar 7, 3rd centile, 4 h screen, milestones unassessed",
-        "description": "Non-critical edge case: every numeric sits exactly ON a strict threshold so nothing fires - gestational age 37 (rule is <37), 5-minute Apgar 7 (<7), weight and head-circumference percentiles 3 (<3), screen time 4 (>4). The five developmental domains are left unanswered ('') because the 8-month-old was asleep, so the grader defaults each to 'pass' in domainResults without firing any rule. Immunisations are up to date but a previous vaccine adverse reaction (fever/irritability after 8-week DTaP) is recorded, and one mild egg allergy is documented. Expect overallResult 'normal', firedRules [], domainResults all 'pass', and two medium flags in push order: FLAG-IMMUN-002 then FLAG-ALLERGY-001 ('1 allergy/allergies documented'). No anaphylaxis flag because severity is 'mild'."
+        "description": "Non-critical edge case: every numeric sits exactly ON a strict threshold so nothing fires - gestational age 37 (rule is <37), 5-minute Apgar 7 (<7), weight and head-circumference percentiles 3 (<3), screen time 4 (>4). The five developmental domains are left unanswered ('') because the 8-month-old was asleep, so domainResults stays '' (not assessed) for each and the overall result is withheld as incomplete, never 'normal'. FLAG-INCOMPLETE-001 names the five domains. Flags that do not depend on a threshold (vaccine reaction, allergy) are still raised."
       },
       {
         "name": "Ex-30-week preterm toddler - failure to thrive, global delay, safeguarding, anaphylaxis",
         "description": "Critical / highest-severity persona: born at 30 weeks (fires BOTH BH-002 preterm and BH-003 very-preterm), 45-day NICU stay, 5-minute Apgar 5, birth complications, weight on the 1st and head circumference on the 2nd centile with failure to thrive, gross motor and language 'fail', fine motor and social-emotional 'concern', cognitive 'pass', immunisations behind, chronic BPD, recurring chest infections, penicillin anaphylaxis (index 0) plus mild egg allergy, family genetic condition, family developmental disorder, consanguinity, behavioural concerns, an open safeguarding concern and 6 h/day screen time. Expect overallResult 'developmental-delay'; domainResults GM fail / FM concern / LG fail / SE concern / CG pass; 18 fired rules in catalogue order GM-002, FM-001, LG-002, SE-001, GR-001, GR-002, GR-003, BH-001, BH-002, BH-003, BH-004, FH-001, FH-002, IM-001, SB-001, SB-003, MH-001, MH-002 (SB-002 silent because schoolPerformance is 'not-applicable'); and 19 flags after the stable sort - high: FLAG-FTT-001, FLAG-GROWTH-001, FLAG-GROWTH-002, FLAG-DEV-001, FLAG-SAFEGUARD-001, FLAG-PRETERM-001 (high because <32), FLAG-ALLERGY-ANAPH-0; medium: FLAG-IMMUN-001, FLAG-DEV-002, FLAG-NICU-001 ('(45 days)'), FLAG-APGAR-001, FLAG-BIRTH-001, FLAG-ALLERGY-001, FLAG-CHRONIC-001, FLAG-INFECTION-001, FLAG-GENETIC-001, FLAG-CONSANG-001, FLAG-BEHAV-001; low: FLAG-SCREEN-001."
+      },
+      {
+        "name": "Healthy 3-year-old - language and cognition not yet assessed",
+        "description": "Three milestone domains pass, but language and cognition are blank — expect the screen withheld as incomplete, and those two domains not assessed."
       }
     ]
   },
@@ -5554,15 +6802,19 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "Ex-smoker with treated iron-deficiency anaemia - IV iron in progress, clinician overrides to ready",
-        "description": "Non-critical edge case built from boundary values and 'silent' paths. A 47-year-old woman assessed 2026-09-01 for a hysterectomy on 2026-10-15 (44 days, floor -> 6 weeks). Hb 118 fires R-ANAEMIA-2 (< 120 for women) and, because the route is 'intravenous' and treatment has started, the lead time is 4 weeks <= 6 so the domain is 'in-progress'; ferritin 25 is hidden from the rules by the first-match Hb branch and does NOT raise F-IRON-DEFICIENCY-UNTREATED because treatment has started. Ex-smoker -> smoking 'optimized' (not 'not-applicable'); no diabetes with HbA1c null -> glycaemic 'not-applicable'; 14 units/week (rule is > 14) and AUDIT-C 2+1+0 = 3 (rule is >= 4 for women) -> alcohol optimized; 12.1% weight loss recorded as intentional -> MUST 0 (BMI 22.1) and R-NUTRITION-2 suppressed; ACE inhibitor in use WITH an agreed hold plan -> medication optimized with interventionStarted true; STOP-BANG 5 with a confirmed OSA diagnosis on CPAP -> silent; METs 5 / DASI 40 / 6MWT 450 all above threshold; CFS 3 with Fried 1/5 (exhaustion only) -> 'pre-frail'. Expect weeksToSurgery 6, counts optimized 7 / inProgress 1, computedReadiness 'optimization-in-progress', but the sign-off override 'ready' (reason recorded) makes finalReadiness 'ready' with overrideReason populated; gateDecision 'proceed'; recommendedEarliestSurgeryDate ''; flags []."
+        "description": "Non-critical edge case built from boundary values and 'silent' paths. A 47-year-old woman assessed 2026-09-01 for a hysterectomy on 2026-10-15 (44 days, floor -> 6 weeks). Hb 118 fires R-ANAEMIA-2 (< 120 for women) and, because the route is 'intravenous' and treatment has started, the lead time is 4 weeks <= 6 so the domain is 'in-progress'; ferritin 25 is hidden from the rules by the first-match Hb branch and does NOT raise F-IRON-DEFICIENCY-UNTREATED because treatment has started. Former smoker -> smoking 'optimized' (not 'not-applicable'); no diabetes with HbA1c null -> glycaemic 'not-applicable'; 14 units/week (rule is > 14) and AUDIT-C 2+1+0 = 3 (rule is >= 4 for women) -> alcohol optimized; 12.1% weight loss recorded as intentional -> MUST 0 (BMI 22.1) and R-NUTRITION-2 suppressed; ACE inhibitor in use WITH an agreed hold plan -> medication optimized with interventionStarted true; STOP-BANG 5 with a confirmed OSA diagnosis on CPAP -> silent; METs 5 / DASI 40 / 6MWT 450 all above threshold; CFS 3 with Fried 1/5 (exhaustion only) -> 'pre-frail'. Expect weeksToSurgery 6, counts optimized 7 / inProgress 1, computedReadiness 'optimization-in-progress', but the sign-off override 'ready' (reason recorded) makes finalReadiness 'ready' with overrideReason populated; gateDecision 'proceed'; recommendedEarliestSurgeryDate ''; flags []."
       },
       {
         "name": "Frail 71-year-old with obstructing colorectal cancer listed in 3 weeks - six domains short of time",
         "description": "Critical / highest-severity persona: assessed 2026-09-01 for a major-plus anterior resection on 2026-09-22 (exactly 3 weeks). Anaemia Hb 76 (R-ANAEMIA-5; oral/unspecified route -> 8-week lead, shortfall 5) and ferritin 12 untreated; HbA1c 72 in known type-2 diabetes on basal-bolus insulin with no diabetes-team review (R-GLYC-2, 12-week lead, shortfall 9); current smoker declining cessation (R-SMOKE-1, shortfall 1); AUDIT-C 4+3+3 = 10 with dependence features (R-ALCOHOL-4, shortfall 1); BMI 18.3 + 20.6% unintentional loss -> MUST 4 (R-NUTRITION-1) but a 3-week lead against exactly 3 weeks is NOT short and the dietitian referral is made, so nutrition is 'in-progress'; CPET AT 9.5 (R-FITNESS-4, 6-week lead, shortfall 3); apixaban + empagliflozin + weekly semaglutide with GI symptoms, GLP-1 held per guideline, and no hold plan (R-MEDICATION-1, 1-week lead -> action-required); EF 35 (R-CARDIORESP-3, shortfall 1) alongside BP 184/112, uncontrolled COPD, SpO2 90 and STOP-BANG 6 unassessed; eGFR 24; CFS 7 with Mini-Cog not done and Fried 5/5 frail; previous anaesthetic complication; severe anxiety and positive depression screen; no transport home; capacity concern. Expect weeksToSurgery 3; statuses anaemia/glycaemic-control/smoking/alcohol/physical-fitness/cardiorespiratory insufficient-time, nutrition in-progress, medication action-required; counts 0/1/1/6; computedReadiness 'defer-surgery' (also forced by Hb < 80 and HbA1c >= 69); override 'optimization-required' applied so finalReadiness 'optimization-required' with overrideReason recorded; gateDecision 'accept-unoptimized-risk'; recommendedEarliestSurgeryDate 2026-09-22 + 9 weeks = '2026-11-24'; and 25 flags after the stable sort - 16 high in push order: F-INSUFFICIENT-TIME-TO-OPTIMIZE-001 ('6 domains ... largest shortfall is 9 weeks'), F-SEVERE-ANAEMIA-001, F-HBA1C-ABOVE-THRESHOLD-001, F-SGLT2-INHIBITOR-NOT-HELD-001, F-GLP1-AGONIST-ASPIRATION-RISK-001 (GI-symptoms wording), F-ANTICOAGULATION-PLAN-MISSING-001, F-ACTIVE-SMOKER-MAJOR-SURGERY-001, F-ALCOHOL-DEPENDENCE-RISK-001 (AUDIT-C wording), F-HIGH-MALNUTRITION-RISK-001, F-SEVERE-FRAILTY-001, F-DEHYDRATION-AKI-RISK-001, F-UNCONTROLLED-HYPERTENSION-001, F-CARDIAC-OPTIMIZATION-REQUIRED-001, F-RESPIRATORY-OPTIMIZATION-REQUIRED-001 (SpO2 wording), F-RENAL-OPTIMIZATION-REQUIRED-001, F-PRIOR-ANAESTHETIC-COMPLICATION-001 (with detail); then 9 medium: F-IRON-DEFICIENCY-UNTREATED-001, F-POOR-FUNCTIONAL-CAPACITY-001, F-COGNITIVE-ASSESSMENT-INDICATED-001, F-SARCOPENIA-RISK-001, F-REBOUND-GLYCAEMIC-RISK-001, F-OSA-UNASSESSED-001, F-PSYCHOLOGICAL-SUPPORT-REQUIRED-001 (depression wording), F-SOCIAL-SUPPORT-GAP-001 (transport wording), F-CAPACITY-CONCERN-001. F-UNDIAGNOSED-DIABETES is silent because a diagnosis is recorded."
       },
       {
-        "name": "Entirely blank assessment except the two dates - all eight domains not-applicable, not falsely optimized",
-        "description": "Nothing entered anywhere except the assessment date and the planned surgery date (12 weeks away): pins the 2026-09-06 fix where all eight domain evaluators now correctly derive `applicable` from whether any of their own fields were actually answered. Before the fix, anaemia/alcohol/nutrition/physical-fitness/cardiorespiratory hard-coded applicable:true, so this exact blank state reported 'optimized' on all five (identical to a genuinely-assessed, all-clear patient); now all eight domains correctly report 'not-applicable'. computedReadiness stays 'ready' either way (both 'optimized' and 'not-applicable' map to the same readiness band, and the fleet-wide counts.optimized total is unaffected since it counts both statuses together) — the fix's real, visible effect is per-domain transparency: a report or dashboard reading domain-by-domain status can no longer mistake an unassessed patient for a confirmed-fit one."
+        "name": "Entirely blank assessment except the two dates - no domain assessed, readiness withheld",
+        "description": "Nothing entered except the assessment date and the planned surgery date, 12 weeks apart. No domain can be graded, so every status is '' (not assessed), counts.optimized is 0 and counts.notAssessed 8, computedReadiness and finalReadiness are '' (shown as Incomplete), and F-DOMAIN-NOT-ASSESSED-001 names all eight domains."
+      },
+      {
+        "name": "Partly answered - smoking, body measurements and half of AUDIT-C, 10 weeks to go",
+        "description": "A man assessed 2026-09-01 for surgery on 2026-11-10 (70 days = 10 weeks). Current smoker -> action-required (4 <= 10). 170 cm and 50 kg give BMI 17.3, which scores 2 on the BAPEN MUST chart; weight loss and acute illness are blank, so MUST is at least 2, high, and nutrition is action-required. AUDIT-C 3 + 2 with the third item blank is at least 5, positive for men -> alcohol action-required. Fried exhaustion only -> at least 1, pre-frail. The other five domains are not assessed. Expect optimization-required, provisional, and the malnutrition flag before the not-assessed flag."
       }
     ]
   },
@@ -5582,6 +6834,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "reject-solitary-pulmonary-nodule-fdg-pet-ct-pregnant-incomplete",
         "description": "An incidental solitary pulmonary nodule in a patient confirmed 8 weeks pregnant: FDG-PET-CT is the recommended (ideal) study for the solitary-pulmonary-nodule indication — there is no appropriateness mismatch here — but confirmed pregnancy is contraindicated for PET-CT radiation exposure, forcing this engine's `reject` recommendation ahead of any appropriateness or completeness check; blood glucose was also never recorded for this FDG study, and several other administrative fields are not yet captured — expect usually-appropriate + contraindicated prep safety + high dose + routine + reject, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-lymphoma-fdg-pet-ct-well-controlled-glucose",
+        "description": "The same request as \"routine-lymphoma-fdg-pet-ct-well-controlled-glucose-complete\", but nobody has confirmed that the diabetes, breastfeeding and claustrophobia questions were asked. An unanswered safety question is not a pass, so the preparation-safety band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -5601,6 +6857,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-widespread-distant-metastasis-uncommunicated-incomplete",
         "description": "A staging FDG PET-CT shows an intensely FDG-avid primary right upper lobe mass with FDG-avid mediastinal and contralateral hilar nodal disease, and multiple FDG-avid hepatic and osseous lesions in keeping with widespread distant metastatic disease: distant metastasis auto-escalates classification to critical and follow-up to critical-alert regardless of the other axes; the result has not yet been recorded as communicated, no originating request is linked, and the clinical history, comparison, and impression sections are not yet completed while an urgent MDT discussion is arranged — expect critical classification + major severity + 40% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: findings narrative and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -5658,6 +6918,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "emergency-trauma-critical",
         "description": "ASA IV emergency trauma referral with a dirty wound and complexity-4 reconstruction — critical overall risk."
+      },
+      {
+        "name": "anaesthetic-review-pending",
+        "description": "A minor elective excision with no risk factor, but the anaesthetic review is not done: ASA class, airway and malignant hyperthermia risk are blank — expect the overall risk withheld, not low."
       }
     ]
   },
@@ -5729,11 +6993,19 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "Right hemicolectomy with ileus and wound infection - one ungraded entry",
-        "description": "Non-critical edge case: ASA III, 190-minute elective procedure with three complication entries, the MIDDLE one left ungraded (grade ''). Entry 1 is post-operative ileus managed conservatively (grade-i), entry 2 is an undescribed observation with no grade chosen (skipped), entry 3 is superficial wound infection needing IV antibiotics (grade-ii). Expect overallGrade 'grade-ii', complicationCount 2, and firedRules with ids CD-1 and CD-3 (the CD-2 slot is consumed by the skipped entry). Unpinned flags: FLAG-ASA-III (medium), FLAG-DISP-HDU (medium) - no vital-sign or plan-gap triggers."
+        "description": "Non-critical edge case: ASA III, 190-minute elective procedure with three complication entries, the MIDDLE one left ungraded (grade ''). Entry 1 is post-operative ileus managed conservatively (grade-i), entry 2 is an undescribed observation with no grade chosen (skipped), entry 3 is superficial wound infection needing IV antibiotics (grade-ii). Expect overallGrade 'grade-ii' with provisional true (the ungraded entry could be worse), complicationCount 2, and firedRules with ids CD-1 and CD-3 (the CD-2 slot is consumed by the skipped entry). Flags: FLAG-INCOMPLETE-001 (medium), FLAG-ASA-III (medium), FLAG-DISP-HDU (medium) - no vital-sign or plan-gap triggers."
       },
       {
         "name": "Emergency laparotomy with return to theatre and multi-organ failure",
         "description": "Critical-highest persona: ASA IV emergency laparotomy for perforated diverticulitis with faecal peritonitis, 265 minutes, EBL 1800 mL with transfusion, hypotensive, tachycardic, hypoxic and hypothermic on ICU arrival. Three graded complications: transfusion for haemorrhage (grade-ii), return to theatre under GA for anastomotic bleeding (grade-iiib), and multi-organ dysfunction with ventilation + renal replacement therapy (grade-ivb). Expect overallGrade 'grade-ivb' (worst of orders 2, 4, 6), complicationCount 3, firedRules CD-1, CD-2, CD-3. Unpinned flags would be numerous: urgent FLAG-CD-IV, FLAG-BLOOD-MASSIVE, FLAG-VITAL-HYPOTENSION, FLAG-VITAL-HYPOXIA; high FLAG-CD-IIIB, FLAG-ASA-HIGH, FLAG-VITAL-TACHY, FLAG-VITAL-TACHYPNOEA, FLAG-DISP-ICU; medium FLAG-PROC-EMERGENCY, FLAG-DURATION-LONG, FLAG-VITAL-HYPOTHERMIA; low FLAG-PLAN-FOLLOWUP (follow-up plan intentionally blank)."
+      },
+      {
+        "name": "Published example - pacemaker under local anaesthesia is Grade IIIa",
+        "description": "Clinical example printed in the table of Dindo, Demartines and Clavien, Ann Surg 2004;240:205-213: bradyarrhythmia requiring pacemaker implantation in local anaesthesia is Grade IIIa (cardiac). Expect overallGrade 'grade-iiia', provisional false, complicationCount 1, and no flags: Grade IIIa has none of its own and the rest of the state is the uncomplicated case."
+      },
+      {
+        "name": "Part-answered - complications question not answered",
+        "description": "The uncomplicated case written up before the complications section: complicationsOccurred is '' and no complication is listed. Grade 0 is not given: expect overallGrade '' (shown as Incomplete), provisional false, FLAG-INCOMPLETE-001 (medium) and, for the blank follow-up plan, FLAG-PLAN-FOLLOWUP (low)."
       }
     ]
   },
@@ -5744,15 +7016,23 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "minimal-below-cutoff",
-        "description": "Mild residual symptoms after a road traffic collision: PCL-5 total 10 — Minimal band, below the provisional PTSD cut-off of 33; no DSM-5 pattern."
+        "description": "Mild residual symptoms after a road traffic collision: PCL-5 total 10, below the provisional cut-off of 33; no DSM-5 pattern."
       },
       {
-        "name": "moderate-probable-ptsd",
-        "description": "Combat veteran meeting the provisional threshold: PCL-5 total 33 — Moderate band, at the cut-off of 33, DSM-5 symptom pattern satisfied (probable PTSD)."
+        "name": "at-cut-off-probable-ptsd",
+        "description": "Combat veteran exactly at the provisional cut-off: PCL-5 total 33 (9 + 4 + 11 + 9), DSM-5 symptom pattern met."
       },
       {
-        "name": "severe-probable-ptsd",
-        "description": "Assault survivor with pervasive symptoms: PCL-5 total 47 — Severe band, well above cut-off, DSM-5 symptom pattern satisfied (probable PTSD)."
+        "name": "high-total-probable-ptsd",
+        "description": "Assault survivor with pervasive symptoms: PCL-5 total 47, well above the cut-off, DSM-5 symptom pattern met."
+      },
+      {
+        "name": "pattern-met-below-cut-off",
+        "description": "Reference case for the National Center for PTSD symptom-pattern rule: exactly 1 B, 1 C, 2 D and 2 E items rated 2 and the rest 0. The pattern is met although the total is only 12, below the cut-off."
+      },
+      {
+        "name": "partly-answered",
+        "description": "Eleven of 20 items answered while the trauma is still happening. The answers already total 38, so the cut-off result is provisional; there is no total and the DSM-5 pattern still depends on Cluster E."
       }
     ]
   },
@@ -5772,6 +7052,14 @@ export const examples: ExampleEntry[] = [
       {
         "name": "asa-4-critical",
         "description": "Recent MI within 3 months with active angina, severe LV impairment (EF 25%), insulin-treated diabetes and creatinine 200 for emergency major-plus laparotomy: computed ASA IV with E suffix, RCRI 5 — composite risk at the top of the scale."
+      },
+      {
+        "name": "published-asa-iii-previous-mi",
+        "description": "Published example: myocardial infarction more than 3 months ago is ASA III in the ASA classification (amended 2020). With intraperitoneal surgery it is also 2 of the 6 Lee criteria (RCRI 2). STOP-BANG 3 of 8. Worked by hand: ASA III, RCRI 2, STOP-BANG 3, composite risk High."
+      },
+      {
+        "name": "partly-answered-family-history",
+        "description": "Only blood pressure, smoking, Mallampati class and family history are answered. The ASA grade, RCRI, STOP-BANG and composite risk are withheld; the malignant hyperthermia flag still fires."
       }
     ]
   },
@@ -5795,6 +7083,14 @@ export const examples: ExampleEntry[] = [
       {
         "name": "asa-recent-stroke-tia-day-count-unrecorded",
         "description": "Elective carotid endarterectomy where the clinician has affirmed the stroke/TIA was recent (recentStrokeTia: 'yes') but has not yet entered the exact day count: pins the 2026-09-06 fail-safe fix — R-ASA-IV-02 fires and the case computes ASA IV rather than silently falling through to ASA I. See spec/index.md §3 and this file's top-level note."
+      },
+      {
+        "name": "published-asa-iii-previous-mi",
+        "description": "Published example: myocardial infarction more than 3 months ago is ASA III in the ASA classification (amended 2020). With intraperitoneal surgery it is also 2 of the 6 Lee criteria (RCRI 2). STOP-BANG 3 of 8. Worked by hand: ASA III, RCRI 2, STOP-BANG 3, composite risk High."
+      },
+      {
+        "name": "partly-answered-family-history",
+        "description": "Only blood pressure, smoking, Mallampati class and family history are answered. The ASA grade, RCRI, STOP-BANG and composite risk are withheld; the malignant hyperthermia flag still fires."
       }
     ]
   },
@@ -5808,31 +7104,51 @@ export const examples: ExampleEntry[] = [
         "description": "Baseline / best case: a never-smoker with no comorbidity, BMI 23.4 (70 kg / 173 cm), vigorous exercise (10 METs), occasional alcohol, no allergies, one uneventful previous anaesthetic, no airway predictors, not pregnant. Expect asaGrade 1, firedRules [] and additionalFlags []."
       },
       {
-        "name": "80-year-old on his birthday with IHD and an MI 20 weeks ago - rule gap, ASA II",
-        "description": "Non-critical edge case. Born 1946-09-03, so on the frozen clock (2026-09-03) he is exactly 80 and AG-001 (> 80) is silent. Ischaemic heart disease with recentMI 'yes' at 20 weeks suppresses CV-003 (stable IHD) while CV-004 needs < 12 weeks, so NO cardiovascular rule fires for the IHD - yet FLAG-CARDIAC-002 'Recent MI (20 weeks ago)' still fires (high). Controlled hypertension fires CV-001; COPD 'yes' with copdSeverity '' fires nothing; type 2 diabetes with diabetesControl '' fires nothing; BMI 29.8 (86 kg / 170 cm) is just under OB-001; 'climb-stairs' = 4 METs is just outside FC-001; OSA on CPAP fires RS-006 and FLAG-OSA-001 '(on CPAP)'; a single mild penicillin rash gives FLAG-ALLERGY-001 only; loose crown gives FLAG-DENTAL-001. Expect asaGrade 2; firedRules CV-001 then RS-006; additionalFlags after the stable sort: FLAG-CARDIAC-002 (high), FLAG-ALLERGY-001 (medium, pushed before the cardiac flag but sorted after it), FLAG-OSA-001 (medium), FLAG-DENTAL-001 (low)."
+        "name": "80-year-old on his birthday with IHD and an MI 20 weeks ago - at least ASA III",
+        "description": "Partly answered edge case. Born 1946-09-03, so on the frozen clock (2026-09-03) he is exactly 80 and AG-001 (> 80) is silent. A heart attack 20 weeks ago is ASA III (CV-011), with FLAG-CARDIAC-002. Controlled hypertension fires CV-001 and OSA on CPAP fires RS-006. COPD severity and diabetes control are not answered, so the grade is provisional ('at least') and FLAG-INCOMPLETE-001 names them. BMI 29.8 is just under OB-001; 4 METs is just outside FC-001. By hand: ASA 3, provisional; CV-001, CV-011, RS-006; flags FLAG-CARDIAC-002 (high), FLAG-ALLERGY-001, FLAG-OSA-001, FLAG-INCOMPLETE-001 (medium), FLAG-DENTAL-001 (low)."
       },
       {
         "name": "Emergency laparotomy in a 68-year-old with multi-system disease, difficult airway and anaphylaxis - ASA IV",
-        "description": "Critical / highest-severity persona: uncontrolled hypertension (CV-002), MI 6 weeks ago (CV-004 grade 4; CV-003 suppressed), NYHA IV heart failure (CV-007 grade 4), valvular disease (CV-008), AF (CV-009), pacemaker (CV-010), severe-persistent asthma (RS-002), severe COPD (RS-005), OSA without CPAP (RS-006), current smoker (RS-007), CKD stage 5 on haemodialysis (RN-002, RN-003), Child-Pugh C cirrhosis (HP-003 grade 4; HP-001 suppressed), poorly controlled insulin-treated T2DM (EN-002), hypothyroidism (EN-003), adrenal insufficiency (EN-004), previous stroke (NR-001), uncontrolled epilepsy (NR-003), von Willebrand disease (HM-001), warfarin (HM-002), anaemia (HM-004), BMI 42.5 (OB-002; 120 kg / 168 cm), unable to exercise = 1 MET (FC-001), heavy alcohol (SH-001); age 68 so AG-001 silent. Expect asaGrade 4 and 24 fired rules in that catalogue order. Airway: previous difficult airway, limited mouth opening, limited neck movement, Mallampati 4, cervical spine disease and rheumatoid arthritis; allergies penicillin (anaphylaxis, index 0) and latex (mild); family MH history; previous anaesthetic problem; GORD; recent URTI; loose teeth; emergency urgency. Expect 21 flags after the stable sort - 13 high in push order: FLAG-AIRWAY-001, -002, -003, -004 ('Mallampati Class 4'), FLAG-ALLERGY-ANAPH-0, FLAG-ANTICOAG-001 ('Warfarin'), FLAG-HAEM-001, FLAG-MH-001, FLAG-ANAES-001, FLAG-CARDIAC-001, FLAG-CARDIAC-002 ('6 weeks ago'), FLAG-ADRENAL-001, FLAG-EMERG-001; then 7 medium: FLAG-AIRWAY-005, FLAG-AIRWAY-006, FLAG-ALLERGY-001 ('2 allergy/allergies documented'), FLAG-GI-001, FLAG-OSA-001 ('(no CPAP)'), FLAG-URTI-001, FLAG-INSULIN-001; then low FLAG-DENTAL-001."
+        "description": "Critical / highest-severity persona: uncontrolled hypertension (CV-002), MI 6 weeks ago (CV-004 grade 4; CV-003 suppressed), NYHA IV heart failure (CV-007 grade 4), valvular disease (CV-008), AF (CV-009), pacemaker (CV-010), severe-persistent asthma (RS-002), severe COPD (RS-005), OSA without CPAP (RS-006), current smoker (RS-007), CKD stage 5 on haemodialysis (RN-002, RN-003), Child-Pugh C cirrhosis (HP-003 grade 4; HP-001 suppressed), poorly controlled insulin-treated T2DM (EN-002), hypothyroidism (EN-003), adrenal insufficiency (EN-004), previous stroke (NR-001), uncontrolled epilepsy (NR-003), von Willebrand disease (HM-001), warfarin (HM-002), anaemia (HM-004), BMI 42.5 (OB-002; 120 kg / 168 cm), unable to exercise = 1 MET (FC-001), heavy alcohol (SH-001); age 68 so AG-001 silent. Expect asaGrade 4 and 24 fired rules in that catalogue order. Airway: previous difficult airway, limited mouth opening, limited neck movement, Mallampati 4, cervical spine disease and rheumatoid arthritis; allergies penicillin (anaphylaxis, index 0) and latex (mild); family MH history; previous anaesthetic problem; GORD; recent URTI; loose teeth; emergency urgency. Expect 23 flags after the stable sort - 14 high in push order: FLAG-AIRWAY-001, -002, -003, -004 ('Mallampati Class 4'), FLAG-ALLERGY-ANAPH-0, FLAG-ANTICOAG-001 ('Warfarin'), FLAG-HAEM-001, FLAG-MH-001, FLAG-ANAES-001, FLAG-CARDIAC-001, FLAG-CARDIAC-002 ('6 weeks ago'), FLAG-VTE-001 (personal clot history), FLAG-ADRENAL-001, FLAG-EMERG-001; then 8 medium: FLAG-AIRWAY-005, FLAG-AIRWAY-006, FLAG-ALLERGY-001 ('2 allergy/allergies documented'), FLAG-GI-001, FLAG-OSA-001 ('(no CPAP)'), FLAG-URTI-001, FLAG-INFECTION-001 (MRSA), FLAG-INSULIN-001; then low FLAG-DENTAL-001."
+      },
+      {
+        "name": "Published ASA II examples: current smoker, BMI 32, well-controlled diabetes",
+        "description": "Published reference case: the ASA classification (amended 2020) gives current smoker, obesity (30 < BMI < 40) and well-controlled diabetes as examples of ASA II. By hand: RS-007, EN-001 and OB-001, ASA 2, complete, no flags."
       }
     ]
   },
   {
     "slug": "predicting-risk-of-cardiovascular-disease-events",
     "title": "Predicting Risk of Cardiovascular Disease Events (PREVENT)",
-    "description": "AHA PREVENT risk calculator predicting 10- and 30-year risk of total cardiovascular disease (and its subtypes atherosclerotic CVD and heart failure) in patients aged 30-79 without known CVD. Incorporates kidney function and optional metabolic factors as predictors.",
+    "description": "AHA PREVENT risk calculator predicting 10- and 30-year risk of total cardiovascular disease (and its subtypes atherosclerotic CVD and heart failure) in patients aged 30-79 without known CVD. Incorporates kidney function as a predictor. This form calculates the base equations.",
     "personas": [
       {
         "name": "low-risk",
-        "description": "Healthy 52-year-old woman with favourable lipids and normal blood pressure: estimated 10-year CVD risk 0.9% — Low category (< 5%)."
+        "description": "Healthy 52-year-old woman with favourable lipids and normal blood pressure: PREVENT 10-year total CVD risk below 5% — Low category."
       },
       {
         "name": "intermediate-risk",
-        "description": "62-year-old man with raised total cholesterol, low HDL and stage-1 hypertension: estimated 10-year CVD risk in the Intermediate category (7.5-19.9%)."
+        "description": "62-year-old man with raised total cholesterol, low HDL, stage-1 hypertension and eGFR 75: PREVENT 10-year total CVD risk 10.7% — Intermediate category (7.5-19.9%). No 30-year risk: he is over 59."
       },
       {
         "name": "high-risk",
-        "description": "65-year-old man who smokes, with diabetes, stage-2 hypertension and obesity: estimated 10-year CVD risk in the High category (>= 20%)."
+        "description": "65-year-old man who smokes, with diabetes, hypertension, obesity and eGFR 70: PREVENT 10-year total CVD risk 26.4% — High category (>= 20%). No 30-year risk: he is over 59."
+      },
+      {
+        "name": "partly-answered-already-high",
+        "description": "The high-risk man with eGFR not measured. Even with the best eGFR (140) the 10-year total CVD risk is 25.0%, so the category is at least high, with no percentages."
+      },
+      {
+        "name": "published-reference-case",
+        "description": "The worked example of the preventr R package (martingmayer.com/preventr): woman, 50, systolic 160 on treatment, total cholesterol 200, HDL 45, no statin, diabetes, non-smoker, eGFR 90, BMI 35. Published: 10-year total CVD 14.7%, ASCVD 9.2%, heart failure 8.1%; 30-year 53.0%, 35.4%, 39.0%."
+      },
+      {
+        "name": "partly-answered-incomplete",
+        "description": "The healthy 52-year-old woman with statin use, smoking and eGFR unanswered. A low risk is still possible, so the category is withheld."
+      },
+      {
+        "name": "known-cardiovascular-disease",
+        "description": "The healthy 52-year-old woman with known cardiovascular disease. PREVENT is for primary prevention only, so there is no result."
       }
     ]
   },
@@ -5871,6 +7187,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "very-high-risk",
         "description": "Prior pre-eclampsia, chronic hypertension, raised blood pressure this visit, plus new visual disturbance and severe headache: cumulative risk score 13 — Very high risk."
+      },
+      {
+        "name": "blood-pressure-and-edinburgh-missing",
+        "description": "A booking visit with one minor factor (previous cesarean section, 1 point), but blood pressure and the Edinburgh score are not recorded — expect the score and level withheld, not low."
       }
     ]
   },
@@ -5938,15 +7258,27 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "Superior functioning, no risk factors",
-        "description": "Routine follow-up: no presenting-complaint severity recorded, no psychiatric history, a fully normal mental status exam, no risk-assessment items positive, minimal PHQ-9/GAD-7 scores, minimal alcohol use, full medication compliance, stable housing, and full decision-making capacity on a voluntary basis. No rule fires, so gafScore stays at the 100 default with an empty audit trail and no flags."
+        "description": "Routine follow-up with no symptoms, no risk items and stable work and relationships. No finding is listed. The clinician rates the GAF at 92, in the published 91-100 band. No flags."
       },
       {
         "name": "Moderate depression with recent medication non-compliance",
-        "description": "Mild-severity low mood for three weeks with a depressed mood on exam, but an otherwise normal mental status exam and no risk-assessment items positive. The patient stopped their sertraline two weeks ago due to nausea. Three rules fire (mild presenting complaint, depressed mood, medication non-compliance), each deducting 15 points for gafScore 55 (Moderate symptoms). One medium flag fires for the medication non-compliance."
+        "description": "Low mood for three weeks after stopping sertraline because of nausea. Three findings are listed: mild presenting complaint, depressed mood and medication non-compliance. The clinician rates the GAF at 55, in the published 51-60 band. One medium flag, for non-compliance."
       },
       {
         "name": "Involuntary admission, acute psychotic decompensation with imminent risk",
-        "description": "Severe presenting complaint with three prior hospitalisations, two previous suicide attempts, and ongoing self-harm; flat affect, thought-blocking, command auditory hallucinations, impaired cognition, no insight, poor judgement; active suicidal ideation, plan, intent, and access to means, current self-harm, imminent violence risk, and safeguarding concerns (vulnerable adult with an abusive partner); PHQ-9 25, GAD-7 18, a positive mania screen alongside psychotic symptoms; an AUDIT score of 22 (firing BOTH the >=16 high-risk rule and the >=20 dependent rule simultaneously), daily cannabis and cocaine use, and alcohol withdrawal-seizure risk; three weeks off antipsychotic medication; homeless with a pending assault charge and financial difficulties; lacks decision-making capacity; admitted involuntarily. Thirty-one rules fire, deducting far more than 99 points, so gafScore clamps to the floor of 1. Sixteen flags fire: four urgent (suicidal ideation, plan, intent, imminent violence), eight high (access to means, both psychosis flags, involuntary status, withdrawal risk, current self-harm, safeguarding, capacity, previous suicide attempts), and three medium (medication non-compliance, mania screen positive, homelessness) — note the housing flag fires for 'homeless' specifically even though the score-side rule SOC-001 treats 'homeless' and 'temporary' identically."
+        "description": "Severe presenting complaint with three prior hospitalisations, two previous suicide attempts, and ongoing self-harm; flat affect, thought-blocking, command auditory hallucinations, impaired cognition, no insight, poor judgement; active suicidal ideation, plan, intent, and access to means, current self-harm, imminent violence risk, and safeguarding concerns (vulnerable adult with an abusive partner); PHQ-9 25, GAD-7 18, a positive mania screen alongside psychotic symptoms; an AUDIT score of 22 (firing BOTH the >=16 high-risk rule and the >=20 dependent rule simultaneously), daily cannabis and cocaine use, and alcohol withdrawal-seizure risk; three weeks off antipsychotic medication; homeless with a pending assault charge and financial difficulties; lacks decision-making capacity; admitted involuntarily. Thirty-one findings are listed. The clinician rates the GAF at 8, in the published 1-10 band (persistent danger of severely hurting self or others). Sixteen flags fire: thirteen high and three medium (medication non-compliance, mania screen positive, homelessness)."
+      },
+      {
+        "name": "Reference: suicidal ideation rated in the 41-50 band",
+        "description": "Published anchor (DSM-IV-TR, p. 34): the 41-50 band is \"serious symptoms (e.g., suicidal ideation, severe obsessional rituals, frequent shoplifting)\". The only finding is suicidal ideation, and the clinician rates 45. By hand: score 45, band 41-50, finding RA-001, flag FLAG-SUICIDE-001 only."
+      },
+      {
+        "name": "Rating does not fit suicidal ideation",
+        "description": "As the reference case, but the clinician rates 70 (mild symptoms). The scale places suicidal ideation at 50 or below, so a high flag asks for the rating to be reviewed. By hand: score 70, band 61-70, flags FLAG-SUICIDE-001 and FLAG-GAF-002."
+      },
+      {
+        "name": "Partly answered: GAF not rated",
+        "description": "Suicidal ideation is recorded but the clinician has not rated the GAF. By hand: no score, no band, the suicide flag still fires, and FLAG-GAF-001 says the rating is missing."
       }
     ]
   },
@@ -5985,6 +7317,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "extremely-severe-across-subscales",
         "description": "Severe distress presentation: DASS-21 depression scaled 30, anxiety scaled 22, stress scaled 36 — all in the Extremely Severe range."
+      },
+      {
+        "name": "life-meaningless-item-skipped",
+        "description": "Low scores on every answered item, but depression item 21 (life was meaningless) and the suicidal ideation question were skipped — expect the depression result withheld, and anxiety and stress normal."
       }
     ]
   },
@@ -6042,6 +7378,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "redirect-breathlessness-full-lung-function-haemoptysis-incomplete",
         "description": "Progressive breathlessness with an episode of haemoptysis yesterday: full lung function is itself the recommended (ideal) test for the breathlessness indication — there is no appropriateness mismatch here — but haemoptysis of unknown origin is a forced-expiration contraindication, forcing the safety band to contraindicated and, ahead of any appropriateness or completeness check, this engine's `redirect` ('Defer / redirect') recommendation; the haemoptysis independently also forces urgent triage; several administrative fields are not yet captured — expect usually-appropriate + contraindicated safety + urgent + redirect, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-suspected-asthma-spirometry-with-reversibility",
+        "description": "The same request as \"routine-suspected-asthma-spirometry-with-reversibility-complete\", but nobody has confirmed that the contraindication and infection-control questions were asked. An unanswered safety question is not a pass, so the contraindication band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -6079,12 +7419,16 @@ export const examples: ExampleEntry[] = [
         "description": "A technically unacceptable test (patient unable to complete a valid manoeuvre) — classified inconclusive regardless of whatever impression might be recorded, unlike the sub-optimal persona above which requires an empty impression; raises a high-priority inadequate-technique flag."
       },
       {
-        "name": "unmarked-interpretation-default-inconclusive",
-        "description": "A technically acceptable test where the reporting clinician recorded the raw measured values and a narrative but never explicitly ticked either 'normal spirometry' or any abnormal structured-finding box — a genuinely important, easy-to-miss default-state trap verified directly against classifyResult()'s source: because normalSpirometry defaults to false and stays false here, and no abnormal-finding box was ticked either, the study falls through every other branch to R-CLASS-INCONCLUSIVE-03 ('no structured finding was recorded and the study was not flagged as normal') and is classified inconclusive even though nothing about the measured values themselves is actually equivocal."
+        "name": "unmarked-interpretation-result-withheld",
+        "description": "Normal measured values and a narrative, but no ventilatory pattern and no interpretation box ticked. The result is withheld until the pattern is recorded, and the incomplete-report flag names it."
       },
       {
         "name": "severe-obstruction-gold-4-critical",
         "description": "Severe airflow obstruction with FEV1 25% predicted (GOLD 4, very-severe band) — the critical trigger (severe/very-severe obstruction or restriction), auto-escalating to critical-alert; not yet communicated."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: ventilatory pattern and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -6095,34 +7439,54 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "GOLD I, Group A - mild, low symptom burden",
-        "description": "FEV1 85% predicted with an obstructive ratio (0.65) gives GOLD I. CAT score 5 and mMRC grade 1 with no exacerbations in the past year keep symptom burden low and exacerbation history absent, so the ABCD group is A. No other rule or flag condition is met (ex-smoker, 10 pack-years, normal BMI, normal oximetry, no comorbidities). One fired rule (GOLD-001), no flags."
+        "description": "FEV1 85% predicted with FEV1/FVC 0.67: GOLD 1. CAT 5, mMRC 1, no exacerbations: group A. No flags."
       },
       {
         "name": "GOLD II, Group B - moderate with cardiovascular comorbidity",
-        "description": "FEV1 65% predicted with an obstructive ratio gives GOLD II; a CAT score of 15 (high symptom burden, but only one exacerbation last year and no hospitalisation) keeps exacerbation history low, so the ABCD group is B rather than E. Ischaemic heart disease is documented, and a 20-year foundry exposure is recorded. Three rules fire (GOLD-002, high symptom burden, cardiovascular comorbidity), all tied at stage 2. Two medium flags fire: occupational exposure and cardiovascular disease."
+        "description": "FEV1 65% predicted with FEV1/FVC 0.60: GOLD 2. CAT 15 and one exacerbation without admission: group B. Two medium flags: cardiovascular disease and occupational exposure."
       },
       {
         "name": "GOLD IV, Group E - very severe with lung cancer and anaphylaxis history",
-        "description": "FEV1 22% predicted with an obstructive ratio gives GOLD IV directly; CAT 28 fires BOTH the >=10 and >=20 symptom-burden rules simultaneously (they are independent conditions, not mutually exclusive tiers), and mMRC grade 4, copious sputum, 4 exacerbations with 2 hospitalisations and an ICU admission requiring intubation, long-term home oxygen, oral corticosteroids, a current 55-pack-year smoking history with ongoing coal-mining and biomass exposure, cardiovascular disease, diabetes, depression, Stage IIIA lung cancer, osteoporosis, a positive bronchodilator response, cachexia (BMI 15.6), a documented penicillin anaphylaxis, resting and exertional desaturation, and ADL dependence for bathing and dressing all independently reach GOLD IV or below. Twenty-two rules fire; the highest tie at stage 4 (spirometry, ICU admission, intubation, long-term oxygen, lung cancer, resting desaturation). Exacerbation history alone (4/year, 2 hospitalisations) puts the ABCD group at E. Twenty flags fire: ten high, nine medium, one low."
+        "description": "FEV1 22% predicted with FEV1/FVC 0.56: GOLD 4. Four exacerbations and two admissions: group E. The other findings raise flags and do not change the grade."
+      },
+      {
+        "name": "GOLD table edge: FEV1 80% with lung cancer is GOLD 1",
+        "description": "GOLD report table: FEV1/FVC 0.68 with FEV1 of 80% predicted or more is GOLD 1. mMRC 3 with one exacerbation and no admission is group B. Lung cancer, smoking and breathlessness raise flags and do not change the grade."
+      },
+      {
+        "name": "FEV1/FVC 0.75: not COPD by GOLD spirometry",
+        "description": "A ratio of 0.70 or more gives no GOLD grade and no group, whatever the symptoms or exacerbations. FEV1 62% predicted with a preserved ratio raises its own flag."
+      },
+      {
+        "name": "Partly answered: no FVC and no admissions answer",
+        "description": "Without FVC there is no FEV1/FVC, so FEV1 65% predicted alone gives no grade. The resting SpO2 of 90% is flagged without waiting."
       }
     ]
   },
   {
     "slug": "qrisk3-cardiovascular-disease-risk-score",
     "title": "QRISK3 Cardiovascular Disease Risk Score",
-    "description": "A primary-prevention risk calculator that estimates an adult's 10-year risk of a first cardiovascular disease (CVD) event — coronary heart disease, stroke, or transient ischaemic attack — from routinely available clinical data. It records demographic, lifestyle, comorbidity, and measurement inputs on a single continuous single-page wizard, applies the published QRISK3 Cox proportional-hazards model, and returns a 10-year CVD risk percentage, a risk band, and a heart age. A result of ≥ 10 % meets the NICE threshold at which a lipid-lowering statin (atorvastatin 20 mg) should be offered alongside lifestyle advice.",
+    "description": "A record of the inputs of QRISK3, the calculator that estimates an adult's 10-year risk of a first cardiovascular disease (CVD) event — coronary heart disease, stroke, or transient ischaemic attack. The form collects demographic, lifestyle, comorbidity, and measurement inputs on a single continuous single-page wizard, checks that QRISK3 is valid for the patient, lists what is missing, and raises safety flags.",
     "personas": [
       {
-        "name": "low",
-        "description": "Fit 42-year-old non-smoking woman, no comorbidities, favourable lipids and blood pressure: QRISK3 ~0.3% — low 10-year cardiovascular risk."
+        "name": "complete-few-risk-factors",
+        "description": "Fit 42-year-old non-smoking woman, no comorbidities, favourable lipids and blood pressure — expect no percentage, no band, inputStatus complete, and no flags."
       },
       {
-        "name": "raised",
-        "description": "62-year-old Pakistani man, moderate smoker with rheumatoid arthritis and a family history of CHD: QRISK3 ~15% — raised risk, statin discussion warranted."
+        "name": "complete-several-risk-factors",
+        "description": "62-year-old Pakistani man, moderate smoker with rheumatoid arthritis and a family history of CHD — expect no percentage, no band, no statin advice, inputStatus complete, and no flags."
       },
       {
-        "name": "high",
-        "description": "64-year-old Indian man with type 2 diabetes, moderate smoking, treated hypertension and a family history of CHD: QRISK3 ~35% — high risk."
+        "name": "complete-many-risk-factors",
+        "description": "64-year-old Indian man with type 2 diabetes, moderate smoking, treated hypertension and a family history of CHD — expect no percentage, no band, no statin advice, inputStatus complete, and no flags."
+      },
+      {
+        "name": "not-eligible-established-cvd",
+        "description": "The same man with a previous heart attack and a systolic pressure of 184: QRISK3 is not valid with established cardiovascular disease — expect inputStatus not-eligible, the high-priority not-eligible flag and the severe-hypertension flag, and no statin advice."
+      },
+      {
+        "name": "partly-answered",
+        "description": "The same man before his cholesterol ratio, smoking status, and migraine history are recorded — expect inputStatus incomplete with those three items named, in form order, by missingItems and by the incomplete flag, plus the missing-cholesterol flag."
       }
     ]
   },
@@ -6142,6 +7506,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "higher-score-3",
         "description": "Tachypnoea (RR 28), altered mentation (GCS 13) and hypotension (SBP 88): qSOFA 3 — positive screen, escalate for sepsis workup."
+      },
+      {
+        "name": "hand-worked-sepsis-3-criteria",
+        "description": "Worked by hand from the Sepsis-3 criteria (Singer et al., JAMA 2016;315:801-810): respiratory rate 26 = 1, Glasgow Coma Scale 14 = 1, systolic 110 mmHg = 0. Total 2, a positive screen."
+      },
+      {
+        "name": "incomplete-negative-screen-withheld",
+        "description": "Respiratory rate and mentation normal, blood pressure not recorded: the negative screen is withheld and the flag names systolic blood pressure."
+      },
+      {
+        "name": "incomplete-positive-screen-provisional",
+        "description": "Respiratory rate 24 and systolic 96 mmHg, mentation not recorded: at least 2, so the positive screen stands as provisional."
       }
     ]
   },
@@ -6199,6 +7575,22 @@ export const examples: ExampleEntry[] = [
       {
         "name": "stroke-likely-high",
         "description": "Dense hemiparesis with facial, arm and leg weakness, dysphasia and a visual field defect: ROSIER 5 — stroke very likely."
+      },
+      {
+        "name": "hand-worked-proforma-mimic-and-signs",
+        "description": "Worked by hand from the published ROSIER points: seizure activity = -1; facial weakness, arm weakness and speech disturbance = +1 each. Total +2, stroke likely."
+      },
+      {
+        "name": "incomplete-stroke-unlikely-withheld",
+        "description": "Every criterion answered no, blood glucose not recorded: \"stroke unlikely\" is withheld and the flag names blood glucose."
+      },
+      {
+        "name": "incomplete-sign-present-pathway-flag",
+        "description": "Facial weakness present, seizure question unanswered: the total could still be 0, so the result is withheld, but the stroke-pathway flag fires on the score so far (+1)."
+      },
+      {
+        "name": "incomplete-stroke-likely-provisional",
+        "description": "Three signs present and nothing else recorded: 3 less the 2 points the mimic questions could still take is +1, so stroke likely stands as provisional."
       }
     ]
   },
@@ -6285,15 +7677,23 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "MRC 1, no respiratory disease",
-        "description": "Self-reported MRC grade 1 (breathless only on strenuous exercise), no respiratory history, no pulmonary function results recorded (fev1FvcRatio deliberately left unanswered - see the engine-quirk note above), normal oximetry, never smoked, independent functional status. No rule fires, giving the MRC 1 default with an empty audit trail and no flags."
+        "description": "The patient chose the statement for grade 1. All eight STOP-Bang answers are no: 0/8, low risk. Normal oximetry, never smoked. No flags."
       },
       {
         "name": "MRC 3, moderate obstruction on oral steroids",
-        "description": "Self-reported MRC grade 3 (walks slower than peers), FEV1 65% predicted (moderate obstruction), an obstructive-range FEV1/FVC ratio of 0.68 (which also fires PF-004 under the quirk above), a short course of oral corticosteroids, an ex-smoker with 20 pack-years, and an intermediate STOP-BANG score of 4. Four rules fire (MRC-002, moderate FEV1, the ratio quirk, oral corticosteroids), the highest tied at grade 3. Two medium flags fire: intermediate OSA risk and oral corticosteroid use."
+        "description": "The patient chose the statement for grade 3. STOP-Bang: snoring, high blood pressure, age 61 and male sex score 4/8, intermediate risk. Four medium flags: OSA risk, oral corticosteroids, FEV1 65% predicted, and FEV1/FVC 68%."
       },
       {
         "name": "MRC 5, very severe multi-morbid respiratory failure",
-        "description": "Self-reported MRC grade 5 (too breathless to leave the house) with orthopnoea and PND, haemoptysis, very severe airflow obstruction (FEV1 25%) with critically low oxygen saturation (82%) and reduced DLCO, severe COPD with bronchiectasis and idiopathic pulmonary fibrosis, untreated previous TB, recurrent pneumonia, a previous pulmonary embolism, long-term home oxygen and oral corticosteroids, current smoking with 45 pack-years and both quarry-dust and asbestos exposure, a documented penicillin anaphylaxis, morbid obesity (BMI 41.9), a high STOP-BANG score of 6 with daytime somnolence, and dependent functional status. Nineteen rules fire; the highest tie at grade 5 (self-reported MRC-004, very severe FEV1). Fourteen flags fire: six high (haemoptysis, both respiratory-failure flags, previous PE, unclear TB treatment status, the anaphylaxis history), six medium (oxygen dependence, intermediate/high OSA risk, ILD, asbestos exposure, oral corticosteroids, the drug-allergy count), two low (daytime somnolence, occupational exposure)."
+        "description": "The patient chose the statement for grade 5. STOP-Bang: snoring, tiredness, high blood pressure, BMI 41.9, age 78 and neck size score 6/8, high risk. Twenty-five flags: six high (haemoptysis, two for respiratory failure, previous PE, TB treatment unclear, anaphylaxis), sixteen medium and three low."
+      },
+      {
+        "name": "Reference case: MRC 2 with severe airflow obstruction",
+        "description": "The patient chose the published statement for grade 2, \"Short of breath when hurrying on the level or walking up a slight hill\" (Fletcher et al., BMJ 1959;2:257-66). FEV1 42% predicted, FEV1/FVC 55% and severe COPD do not raise the grade: they are flags."
+      },
+      {
+        "name": "Partly answered: no MRC grade, STOP-Bang started",
+        "description": "No MRC statement chosen, so no grade. Three STOP-Bang answers are yes and five are missing: at least 3/8, so at least intermediate risk."
       }
     ]
   },
@@ -6313,6 +7713,14 @@ export const examples: ExampleEntry[] = [
       {
         "name": "not-fit",
         "description": "Employee signed off entirely following surgery, no workplace adjustments yet applicable — not fit for work, routine restriction priority."
+      },
+      {
+        "name": "safety-critical-driver-long-absence",
+        "description": "Restricted worker in a safety-critical, DVLA-notifiable role, absent 40 days with no occupational-health referral."
+      },
+      {
+        "name": "outcome-not-chosen",
+        "description": "An office worker recovering well, but the clinician has not chosen a fitness outcome or answered about a phased return — expect no fitness statement and no priority, never \"not fit\" or \"routine\" by default."
       }
     ]
   },
@@ -6370,6 +7778,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high",
         "description": "82-year-old, hypotensive (SBP 90), severe comorbidity; endoscopy shows upper-GI malignancy with high-risk stigmata: full Rockall 11 — high risk of rebleeding and death."
+      },
+      {
+        "name": "worked-case-score-9",
+        "description": "Worked by hand from the published table: age 82 (2), systolic pressure 96 mmHg (2), major comorbidity (2) = clinical 6; another diagnosis (1) and a visible vessel (2) = full 9, high risk."
+      },
+      {
+        "name": "partly-answered-already-high",
+        "description": "Hypotension (2) and severe comorbidity (3) with endoscopy done but not described and no age: at least 5 of 11, so high risk already."
+      },
+      {
+        "name": "partly-answered-withheld",
+        "description": "Young patient with normal vital signs, but comorbidity and endoscopy are unanswered: at least 0, which would be low, so the band is withheld."
       }
     ]
   },
@@ -6389,6 +7809,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical",
         "description": "Marked seasonality (SPAQ 18) with severe depression (PHQ-9 22) and active suicidal ideation: combined severity critical — urgent risk management."
+      },
+      {
+        "name": "reference-boundaries",
+        "description": "Worked by hand at the published cut-offs: GSS 2+2+2+1+2+2 = 11 (11 or more) and PHQ-9 2+2+1+1+1+1+1+1+0 = 10 (10-14, moderate). SAD likely with moderate depression: combined severity moderate."
+      },
+      {
+        "name": "incomplete-phq9-estimated",
+        "description": "Partly answered: PHQ-9 item 5 is blank and the other eight total 8, so the published rule gives 8 / 8 x 9 = 9 (mild). GSS 6. Every risk question is answered no."
+      },
+      {
+        "name": "incomplete-suicide-questions-blank",
+        "description": "Partly answered: PHQ-9 item 9 and the suicidal ideation question are blank and everything else is 0 or no. \"No SAD\" is withheld and the high-priority flag asks for the missing answers."
       }
     ]
   },
@@ -6408,6 +7840,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "ineligible",
         "description": "Personal history of medullary thyroid carcinoma (absolute contraindication): Ineligible for semaglutide."
+      },
+      {
+        "name": "thyroid-history-unanswered",
+        "description": "Weight management with BMI 28.4 and no comorbidity recorded, and the medullary thyroid carcinoma and MEN2 questions left blank — expect at best conditional, not eligible."
       }
     ]
   },
@@ -6418,15 +7854,23 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "low",
-        "description": "Mild single-system derangements across all six organs (total SOFA 3): low predicted mortality band."
+        "description": "Mild single-system derangements across all six organs (total SOFA 3): low predicted mortality band. No baseline recorded and infection ruled out, so no Sepsis-3 finding."
       },
       {
         "name": "high",
-        "description": "Multi-organ dysfunction — ventilated P/F 180, platelets 45, bilirubin 60, MAP 65, GCS 13, creatinine 200 (total SOFA 12): high predicted mortality band."
+        "description": "Multi-organ dysfunction — ventilated P/F 180, platelets 45, bilirubin 60, MAP 65, GCS 13, creatinine 200 (total SOFA 12): high predicted mortality band. Infection suspected and no baseline recorded: Sepsis-3 assumes 0, so delta is +12 and the criterion is met."
       },
       {
         "name": "extreme",
         "description": "Severe multi-organ failure — P/F 80 ventilated, platelets 15, bilirubin 250, high-dose noradrenaline, GCS 6, creatinine 450 (total SOFA 23): extreme predicted mortality, Sepsis-3 positive vs baseline 2."
+      },
+      {
+        "name": "sepsis-baseline-not-recorded",
+        "description": "Reference case from the published SOFA table, scored by hand: P/F 90/0.4 = 225 (2), platelets 90 (2), bilirubin 40 (2), MAP 65 (1), GCS 14 (1), creatinine 130 (1) = 9. Infection suspected, baseline not recorded: Sepsis-3 (JAMA 2016) assumes 0, so the rise of 9 meets the criterion."
+      },
+      {
+        "name": "partly-answered-blood-tests-awaited",
+        "description": "Partly answered: ventilated P/F 180 (3) and platelets 90 (2), four systems blank. Total at least 5, so the rise of at least 5 already meets Sepsis-3; the low mortality band of a total of 5 is withheld as Incomplete."
       }
     ]
   },
@@ -6445,7 +7889,15 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "severe-disturbance",
-        "description": "Poor sleep, 75 min to fall asleep, 4 h sleep at 44% efficiency, nightly disturbances, nightly hypnotics and marked daytime dysfunction: PSQI global 21 — severe sleep disturbance."
+        "description": "Poor sleep, 75 min to fall asleep, 4 h sleep at 44% efficiency, nightly disturbances, nightly hypnotics and marked daytime dysfunction: PSQI global 21 — poor sleep quality."
+      },
+      {
+        "name": "hand-scored-components",
+        "description": "Scored by hand from Buysse 1989: rated fairly bad (C1 2) in an excellent bedroom; 25 minutes and trouble less than once a week, 1+1 (C2 1); 6.5 h (C3 1); 6.5/8 h = 81% (C4 1); disturbances 3+3+2 and other reasons 2 = 10 (C5 2); no medicine (C6 0); 1+1 (C7 1). Global score 8, poor sleep quality."
+      },
+      {
+        "name": "partly-answered",
+        "description": "Only three scored questions answered: very bad (3), 75 minutes (3, so C2 is at least 2) and 4.5 h (3). At least 8 with 14 of 17 unanswered: no global score, and poor sleep quality is provisional."
       }
     ]
   },
@@ -6464,7 +7916,11 @@ export const examples: ExampleEntry[] = [
       },
       {
         "name": "query-referrer-suspected-narcolepsy-other-study-mismatch-incomplete",
-        "description": "Excessive daytime sleepiness with cataplexy triggered by laughter: an 'other' study was requested even though multiple sleep latency testing (with preceding polysomnography also ideal) is the recommended investigation for the suspected-narcolepsy indication, a clear mismatch that forces appropriateness to usually-not-appropriate and the recommendation to query-referrer regardless of completeness; suspected-narcolepsy is not an OSA-pathway indication, so no Epworth/STOP-BANG score adjustment applies here, but the missing Epworth still costs completeness and raises its own flag; several administrative fields are not yet captured — expect usually-not-appropriate + low priority + routine + query-referrer, completeness below 100."
+        "description": "Excessive daytime sleepiness with cataplexy triggered by laughter: an 'other' study was requested even though multiple sleep latency testing (with preceding polysomnography also ideal) is the recommended investigation for the suspected-narcolepsy indication, a clear mismatch that forces appropriateness to usually-not-appropriate and the recommendation to query-referrer regardless of completeness; suspected-narcolepsy is not an OSA-pathway indication, so no Epworth/STOP-BANG score adjustment applies here, but the missing Epworth still costs completeness and raises its own flag, and withholds the priority band; several administrative fields are not yet captured — expect usually-not-appropriate + no priority band + routine + query-referrer, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-suspected-osa-home-sleep-apnoea-test",
+        "description": "The same request as \"routine-suspected-osa-home-sleep-apnoea-test-complete\", but nobody has confirmed that the symptom, driving and heart-disease questions were asked. An unanswered safety question is not a pass, so the priority band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -6484,6 +7940,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-severe-osa-significant-desaturation-uncommunicated-incomplete",
         "description": "Polysomnography shows very frequent obstructive apnoeas and hypopnoeas (AHI 65, severe) with profound and sustained oxygen desaturation — minimum SpO2 71%, 95 minutes spent below 90% SpO2: severe OSA together with significant desaturation is a critical finding that auto-escalates classification to critical and follow-up to critical-alert regardless of the other axes, with the recommended action naming an urgent CPAP / ventilation review and DVLA driving implications; the result has not yet been recorded as communicated, no originating request is linked, and the clinical history, comparison, and impression sections are not yet completed while urgent CPAP initiation is arranged — expect critical classification + major severity + 40% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: apnoea-hypopnoea index and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -6522,6 +7982,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "not-cleared",
         "description": "Exertional chest pain reported (grade 4 red flag): not cleared — cardiology evaluation required before participation."
+      },
+      {
+        "name": "cardiac-questions-skipped",
+        "description": "A healthy athlete with every answered question reassuring, but exertional chest pain, syncope and family sudden death were skipped — expect clearance withheld, not cleared."
       }
     ]
   },
@@ -6551,15 +8015,23 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "Resolved TIA - no residual deficit, out of window",
-        "description": "Margaret Hollis, 68, walked in the day after a 20-minute episode of right-hand clumsiness that fully resolved. Symptoms recorded as 'improving', onset 2026-09-02T15:00Z (21 hours before the frozen clock, outside the 4.5-hour window). Every NIHSS item examined and scored 0; no vascular risk factors, no anticoagulant or antiplatelet, no allergies. Hand-derived: nihssScore 0, category 'No stroke symptoms', firedRules [], additionalFlags []."
+        "description": "Margaret Hollis, 68, walked in the day after a 20-minute episode of right-hand clumsiness that fully resolved. Symptoms recorded as 'improving', onset 2026-09-02T15:00 (21 hours before the frozen clock) and last known well 20 minutes earlier, both outside the 4.5-hour window. Every NIHSS item examined and scored 0; no vascular risk factors, no anticoagulant or antiplatelet, no allergies. Hand-derived: nihssScore 0, category 'No stroke symptoms', firedRules [], additionalFlags []."
       },
       {
-        "name": "Moderate left hemiparesis - NIHSS 15, ataxia untestable, exactly 4.5 h",
-        "description": "Derek Ashworth, 74, brought by ambulance with fluctuating left-sided weakness; onset 2026-09-03T07:30Z, exactly 4.5 hours before the frozen clock (inclusive boundary of the thrombolysis window). Limb ataxia left null (untestable because of the weakness) - the grader excludes it. Items: loc 1, locQ 1, locC 0, gaze 1, visual 1, facial 2, leftArm 2, rightArm 0, leftLeg 2, rightLeg 0, ataxia null, sensory 2, language 1, dysarthria 1, extinction 1. Hand-derived: nihssScore 15 (top of the moderate band, so NO FLAG-SEVERE-001), category 'Moderate stroke', 11 firedRules in item order (NIHSS-1A, 1B, 2, 3, 4, 5A, 6A, 8, 9, 10, 11 - 1C, 5B, 6B are 0 and 7 is null). loc 1 and language 1 stay below their flag thresholds; only left-sided motor so no bilateral flag. Hypertension and hyperlipidaemia yes, aspirin 75 mg antiplatelet, one mild penicillin allergy. Flags after stable sort: FLAG-THROMBOLYSIS-001 (urgent, '4.5 hours ago'), FLAG-HTN-001, FLAG-ANTIPLATELET-001, FLAG-ALLERGY-001 (medium, in push order), FLAG-LIPIDS-001 (low) - 5 flags."
+        "name": "Moderate left hemiparesis - NIHSS 15, exactly 4.5 h",
+        "description": "Reference case scored by hand from the published NIHSS item table. Derek Ashworth, 74, brought by ambulance with fluctuating left-sided weakness, witnessed at 07:30, exactly 4.5 hours before the frozen clock (the window includes 4.5). Limb ataxia is 0, as the NIHSS instructions require when there is significant weakness. Items: loc 1, questions 1, commands 0, gaze 1, visual 1, facial 2, left arm 2, right arm 0, left leg 2, right leg 0, ataxia 0, sensory 2, language 1, dysarthria 1, extinction 1 = 15, the top of the moderate band, so no severe-stroke flag."
       },
       {
-        "name": "Severe brainstem syndrome - NIHSS 33 on apixaban, sudden onset 1.2 h",
-        "description": "Patricia Okonkwo-Reid, 81, known AF on apixaban with a previous stroke, sudden collapse at 2026-09-03T10:48Z (72 minutes = 1.2 h before the frozen clock). Items: loc 2, locQ 2, locC 2, gaze 2, visual 2, facial 3, leftArm 3, rightArm 3, leftLeg 3, rightLeg 2, ataxia 0 (scored 0 as untestable per NIHSS convention), sensory 2, language 3, dysarthria 2, extinction 2. Hand-derived: nihssScore 33, 'Severe stroke', 14 firedRules (every item except NIHSS-7). Three allergies with the anaphylaxis one at index 1 (so the id is FLAG-ALLERGY-ANAPH-1, not -0). Flags after stable sort, 15 in total - urgent: FLAG-ONSET-001, FLAG-SEVERE-001 ('NIHSS score 33'), FLAG-BILATERAL-001, FLAG-THROMBOLYSIS-001 ('1.2 hours ago'), FLAG-ALLERGY-ANAPH-1; high: FLAG-LOC-001, FLAG-LANGUAGE-001, FLAG-AFIB-001, FLAG-ANTICOAG-001 ('Apixaban 5 mg twice daily'); medium: FLAG-PREV-STROKE-001, FLAG-HTN-001, FLAG-DIABETES-001, FLAG-SMOKE-001, FLAG-ALLERGY-001 ('3 allergy/allergies documented.'); low: FLAG-LIPIDS-001. Antiplatelets 'no' so no antiplatelet flag."
+        "name": "Severe brainstem syndrome - NIHSS 33 on apixaban, sudden onset",
+        "description": "Patricia Okonkwo-Reid, 81, known AF on apixaban with a previous stroke, sudden collapse at 10:48, last known well 10:45 (1.25 hours before the frozen clock). Items: 2, 2, 2, gaze 2, visual 2, facial 3, arms 3 and 3, legs 3 and 2, ataxia 0, sensory 2, language 3, dysarthria 2, extinction 2 = 33, severe stroke. Three allergies with the anaphylaxis one second, so its flag ID ends in 1. Every flag except antiplatelet use is raised."
+      },
+      {
+        "name": "Found on the floor - last known well 10 h ago",
+        "description": "Colin Barraclough, 75, found at 11:00 (1 hour before the frozen clock), last known well at 02:00 (10 hours before). The window counts from last known well, so it is not open. NIHSS: facial 2 + left arm 2 + dysarthria 1 = 5, moderate."
+      },
+      {
+        "name": "Partly answered - NIHSS interrupted for imaging",
+        "description": "Partly answered: items 1a to 6b scored (facial 2 + left arm 4 + left leg 3 = 9), the other seven blank. The total is shown as at least 9 and the category as at least moderate. Last known well is blank, so the window flag asks whether the onset was witnessed."
       }
     ]
   },
@@ -6579,6 +8051,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Care-home hyperpolypharmacy - ACB 7, lithium and warfarin unmonitored",
         "description": "Eileen Prendergast, 85 and over, severe frailty, care-home resident reviewed on a home visit. Eleven medicines, ten regular (paracetamol PRN, ACB null contributes 0). ACB = amitriptyline 3 + oxybutynin 3 + furosemide 1 = 7. STOPP criteria on amitriptyline and oxybutynin; START (folic acid) on the methotrexate row. Monitoring gaps: lithium and warfarin both monitoringRequired 'yes' / upToDate 'no', plus overdueMonitoringCount 2. Adherence partial (lithium) and poor (warfarin). High-risk without indication: warfarin (indication blank) and methotrexate (indication text present but indicationRecorded 'no' - the OR quirk); oxybutynin also has indicationRecorded 'no' but is not high-risk so it is not listed. reviewCompleted 'no'. Hand-derived: medicineCount 11, regular 10, ACB 7, 'hyperpolypharmacy' / 'significant' / 'high', reviewStatus 'incomplete', stopFlags [Amitriptyline, Oxybutynin], startFlags [Methotrexate], firedRules = 4 summary + 2 x R-STOPP-01 + 1 x R-START-01 (7 rows). flaggedIssues, all seven detectors, stable-sorted: F-HIGH-ACB-001 ('score 7'), F-STOPP-TRIGGER-001 ('2 ... (Amitriptyline, Oxybutynin)'), F-MISSING-MONITORING-001 ('2 medicine(s) with monitoring not up to date; 2 overdue monitoring item(s)'), F-HIGH-RISK-NO-INDICATION-001 ('2 ... (Warfarin, Methotrexate)') [high]; F-START-OMISSION-001 ('(Methotrexate)'), F-ADHERENCE-CONCERN-001 ('2 ... (Lithium carbonate, Warfarin)') [medium]; F-INCOMPLETE-001 [low]."
+      },
+      {
+        "name": "medicine-answers-missing",
+        "description": "Three medicines, but one has no anticholinergic points and one is not marked regular or when required — expect all three bands withheld, not low. One STOPP criterion is recorded."
       }
     ]
   },
@@ -6598,6 +8074,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-active-withdrawal-overdose-suicidality-needle-sharing",
         "description": "Alcohol dependence (AUDIT 32) with severe poly-drug use (DAST 10), currently in withdrawal with a seizure history, two previous opioid overdoses, current suicidal ideation with prior attempts, IV use with needle sharing, hepatitis C, severe depression, homelessness, and no social support: every route to 'critical' is hit at once (multiple grade-4 rules, AUDIT >= 20, DAST >= 9) — expect auditScore 32 (dependence-likely), dastScore 10 (severe), overallRisk critical, twenty-one fired rules, and eight high-priority plus three medium-priority flags."
+      },
+      {
+        "name": "reference-audit-16-harmful",
+        "description": "Worked by hand from the WHO AUDIT manual (Babor et al. 2001): 3+2+2+1+1+0+1+0+2+4 = 16, the lowest score in zone III (16-19, harmful). DAST-10 is 0. The harmful band and the injury item (Q9) are grade 3, so the overall risk is high."
+      },
+      {
+        "name": "incomplete-low-withheld",
+        "description": "Partly answered: AUDIT Q4, DAST-10 item 8 and the suicidal ideation questions are blank. AUDIT is 4 so far and Q4 could make it 8, so neither screen gives its lowest band and the overall risk is withheld."
+      },
+      {
+        "name": "incomplete-already-dependence-likely",
+        "description": "Partly answered: AUDIT Q1 to Q5 score 4 each and Q6 to Q10 are blank. 20 points already reach the top band, which no further answer can raise."
       }
     ]
   },
@@ -6608,34 +8096,54 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "mild-sundowning",
-        "description": "Occasional early-evening restlessness, redirectable: CMAI 35 — mild severity band; NPI 12 mildly elevated."
+        "description": "Hand-worked from the published scoring: CMAI 6 items at 2 and 23 at 1 = 35; NPI agitation 2 x 2, anxiety 1 x 2 and sleep 3 x 2 = 12, the other nine domains not present. Lowest CMAI band."
       },
       {
         "name": "moderate-sundowning",
-        "description": "Daily late-afternoon agitation needing intervention: CMAI 67 — moderate severity band; NPI 33 moderately elevated."
+        "description": "Daily late-afternoon agitation needing intervention: CMAI 67 (moderate band); NPI 33."
       },
       {
         "name": "severe-sundowning",
-        "description": "Aggressive evening behaviour posing a safety risk: CMAI 97 — severe severity band; NPI 68 markedly elevated across multiple domains."
+        "description": "Aggressive evening behaviour posing a safety risk: CMAI 97 (severe band); NPI 68 across seven domains."
+      },
+      {
+        "name": "partly-answered",
+        "description": "Ten CMAI items rated 5 and one NPI domain answered. The CMAI total cannot be lower than 50 + 19 = 69, so the moderate band is provisional; neither total is given, and the safety flags do not wait."
       }
     ]
   },
   {
     "slug": "systematic-coronary-risk-evaluation-2-diabetes",
     "title": "SCORE2-Diabetes",
-    "description": "SCORE2-Diabetes predicts 10-year risk of fatal and non-fatal cardiovascular disease in individuals with type 2 diabetes without prior CVD, aged 40-69 years. It extends the SCORE2 model with diabetes-specific predictors (HbA1c, eGFR, and age at diagnosis). Reference: <https://www.mdcalc.com/calc/10510/score2-diabetes>.",
+    "description": "SCORE2-Diabetes estimates the 10-year risk of fatal and non-fatal cardiovascular disease in people with type 2 diabetes, aged 40-79, who have no cardiovascular disease. It extends SCORE2 with age at diagnosis, HbA1c, and eGFR, and is recalibrated to four European risk regions. Reference: <https://doi.org/10.1093/eurheartj/ehad260>.",
     "personas": [
       {
         "name": "low-well-controlled-no-rules-fire",
-        "description": "Recently diagnosed type 2 diabetes, well controlled on metformin: HbA1c 48 mmol/mol, systolic 128, LDL 2.1, HDL 1.3, eGFR 88, ACR 1.2, BMI 25.7 (derived from 172 cm / 76 kg, no override), never-smoker, moderately active, retinopathy screen normal, 6 years' duration — none of the twenty rules fire and no flag applies — expect riskCategory low, no fired rules, no flags."
+        "description": "Recently diagnosed type 2 diabetes, well controlled on metformin: HbA1c 48 mmol/mol, systolic 128, LDL 2.1, HDL 1.3, eGFR 88, ACR 1.2, BMI 25.7 (derived from 172 cm / 76 kg, no override), never-smoker, moderately active, retinopathy screen normal, 6 years' duration — none of the twenty rules fire and no flag applies — SCORE2-Diabetes for a woman of 56 in the low-risk region is 4.7 %, worked out separately from the published coefficients — expect riskCategory low, no fired rules, no flags."
       },
       {
-        "name": "high-many-medium-rules-no-high-rule",
-        "description": "Long-standing type 2 diabetes with above-target but not very poor control (HbA1c 62), stage 1 hypertension on treatment (152/92), LDL 3.4, low HDL for a female (1.0), triglycerides 2.8, moderate CKD (eGFR 52) with albuminuria (ACR 4.5) and no ACE inhibitor/ARB, BMI 33.1, current smoker, sedentary, background retinopathy, and a family history of premature CVD — twelve medium/low rules fire but no high rule (no established CVD, systolic < 180, HbA1c < 75, eGFR >= 30, retinopathy not proliferative, duration 12 years) — expect riskCategory high (not veryHigh), with the BP-not-at-target, albuminuria-without-ACEi/ARB, and current-smoker flags."
+        "name": "very-high-severe-target-organ-damage",
+        "description": "Long-standing type 2 diabetes with above-target but not very poor control (HbA1c 62), stage 1 hypertension on treatment (152/92), LDL 3.4, low HDL for a female (1.0), triglycerides 2.8, moderate CKD (eGFR 52) with albuminuria (ACR 4.5) and no ACE inhibitor/ARB, BMI 33.1, current smoker, sedentary, background retinopathy, and a family history of premature CVD — twelve medium/low rules fire but no high rule (no established CVD, systolic < 180, HbA1c < 75, eGFR >= 30, retinopathy not proliferative, duration 12 years) — eGFR 45-59 with albuminuria is severe target-organ damage, so the category does not come from the percentage — expect riskCategory veryHigh with no percentage, and the BP-not-at-target, albuminuria-without-ACEi/ARB, and current-smoker flags."
       },
       {
         "name": "very-high-established-cvd-multiple-high-rules",
-        "description": "Type 2 diabetes for 22 years with a previous MI, atrial fibrillation, systolic 184 (hypertensive-crisis range) despite treatment, HbA1c entered as 10.2 % (converted to 88.0 mmol/mol, crossing both the >= 75 rule and the >= 86 flag), eGFR 24 with heavy albuminuria (ACR 35, on an ARB), total cholesterol 8.4, proliferative retinopathy, absent foot pulses with a prior ulcer, BMI 40.8, current dyspnoea, and — because of statin intolerance and no SGLT2i/GLP-1 — the cardioprotective-therapy gaps: seven high rules fire alongside seven medium/low ones — expect riskCategory veryHigh, and seven high-priority plus three medium-priority flags; metformin is 'no' but the first-line-metformin flag is correctly suppressed by eGFR < 30."
+        "description": "Type 2 diabetes for 22 years with a previous MI, atrial fibrillation, systolic 184 (hypertensive-crisis range) despite treatment, HbA1c entered as 10.2 % (converted to 88.0 mmol/mol, crossing both the >= 75 rule and the >= 86 flag), eGFR 24 with heavy albuminuria (ACR 35, on an ARB), total cholesterol 8.4, proliferative retinopathy, absent foot pulses with a prior ulcer, BMI 40.8, current dyspnoea, and — because of statin intolerance and no SGLT2i/GLP-1 — the cardioprotective-therapy gaps: seven high rules fire alongside seven medium/low ones — expect riskCategory veryHigh with no percentage (established cardiovascular disease and severe target-organ damage), and seven high-priority plus three medium-priority flags; metformin is 'no' but the first-line-metformin flag is correctly suppressed by eGFR < 30."
+      },
+      {
+        "name": "published-reference-case",
+        "description": "The worked example of the SCORE2-Diabetes paper (Eur Heart J 2023;44:2544-2556): a man of 60 in the moderate-risk region, non-smoker, systolic 140, total cholesterol 5.5, HDL 1.3, diagnosed at 50, HbA1c 70, eGFR 60. The paper gives 17.2 % — expect tenYearRiskPercent 17.2 and riskCategory high."
+      },
+      {
+        "name": "partly-answered-already-high",
+        "description": "The published example with eGFR not yet known. The lowest risk any eGFR from 45 to 140 allows is 13.5 %, so the category cannot be below high — expect riskCategory high, provisional, no percentage, and a flag naming eGFR."
+      },
+      {
+        "name": "partly-answered-incomplete",
+        "description": "The well-controlled patient before HDL cholesterol and smoking status are recorded. The missing answers allow a risk from 2.8 % to 9.1 %, so no category is shown — expect riskCategory '', no percentage, and a flag naming both items."
+      },
+      {
+        "name": "type-1-diabetes-not-covered",
+        "description": "The well-controlled patient with type 1 diabetes, which SCORE2-Diabetes does not cover — expect no percentage, no category, and the high-priority flag that says why."
       }
     ]
   },
@@ -6674,6 +8182,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "high-risk",
         "description": "Elderly patient with known coronary disease, multiple risk factors, prior aspirin, recurrent angina and ST deviation: TIMI 6 — high 14-day risk, early invasive strategy."
+      },
+      {
+        "name": "worked-case-score-4",
+        "description": "Worked by hand from the published table: age 70 (1), known stenosis of 50% or more (1), aspirin in the last 7 days (1), ST deviation (1) = 4, intermediate risk, 19.9% at 14 days."
+      },
+      {
+        "name": "partly-answered-at-least-intermediate",
+        "description": "ST deviation (1) and a raised troponin (1), everything else blank: at least 2, so at least intermediate, with no event rate."
+      },
+      {
+        "name": "partly-answered-withheld",
+        "description": "Under 65 with no ST deviation; troponin and the rest are blank: at least 0, which would be low, so the band is withheld."
       }
     ]
   },
@@ -6693,6 +8213,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "query-referrer-suspected-overdose-paracetamol-early-invalid-timing-incomplete",
         "description": "Vomiting after a paracetamol overdose 90 minutes ago: the paracetamol assay is itself a first-line assay for the suspected-overdose indication — there is no appropriateness mismatch here — but a level taken 1.5 hours post-ingestion is before the UK nomogram's 4-hour interpretation threshold, forcing the timing band to invalid, which this engine's `deriveRecommendation` treats as forcing query-referrer just like an appropriateness mismatch would; the patient being symptomatic independently forces stat triage; several administrative fields are not yet captured — expect usually-appropriate + invalid timing + stat + query-referrer, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-therapeutic-drug-monitoring-lithium-level",
+        "description": "The same request as \"routine-therapeutic-drug-monitoring-lithium-level-complete\", but the time since ingestion is left blank. An unanswered safety question is not a pass, so the timing band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -6726,16 +8250,20 @@ export const examples: ExampleEntry[] = [
         "description": "An insufficient specimen volume for the requested panel — classified inconclusive regardless of any partial results; raises the high-priority inadequate-technique flag."
       },
       {
-        "name": "no-result-value-no-status-inconclusive",
-        "description": "A satisfactory specimen but nothing has been recorded yet — no assay result value and no overall status — classified inconclusive on the 'nothing to interpret' rule (distinct from the insufficient-specimen path above, which is about specimen adequacy rather than missing data); raises the low-priority missing-measurement flag."
+        "name": "no-result-value-no-status-result-withheld",
+        "description": "A satisfactory specimen, but no assay result, status or narrative yet. Nothing has been measured, so the result is withheld, not called inconclusive (the insufficient-specimen persona covers a recorded inconclusive outcome). The incomplete-report flag names what is missing."
       },
       {
         "name": "drugs-of-abuse-screen-abnormal-moderate",
         "description": "A positive drugs-of-abuse screen with the clinician recording an overall 'abnormal' status, no toxic level — classification abnormal, severity moderate (via the abnormal-status rule rather than a toxic threshold), follow-up recommended; raises the abnormal-requiring-action flag."
       },
       {
-        "name": "paracetamol-below-treatment-line-minor-severity-falls-to-routine",
-        "description": "Paracetamol level plotted below the MHRA nomogram treatment line, a reassuring result — classification 'normal' (the same as a completely blank study) but abnormalitySeverity resolves to 'minor' rather than 'none' (R-SEV-MINOR-01), a distinct 'normal but minor' pairing from the lithium/carboxyhaemoglobin/salicylate gap personas above (which were 'normal but major'). A second real, verified engine characteristic: gradeFollowUp() has no explicit branch for severity 'minor' at all (unlike every sibling test-result engine authored earlier this session, which all had an explicit minor -> 'recommended, per local pathway' branch) — it simply falls through to the routine default (R-FU-ROUTINE-01), so this reassuring-but-not-blank result gets exactly the same follow-up urgency as a fully normal study."
+        "name": "paracetamol-below-treatment-line-minor-severity-status-missing",
+        "description": "A paracetamol level below the treatment line grades severity minor, but the overall result status has not been recorded. The classification, follow-up and recommendation are withheld until it is; severity is shown at once."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: overall result status and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -6778,6 +8306,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "no-marker-selected-otherwise-complete-reject",
         "description": "Fully completed referral in every other respect — clinician, patient, indication, clinical details, and triage all present — but no tumour marker checkbox was ticked at all, so there is nothing for the lab to test. Distinct from a marker/indication mismatch (query-referrer) or screening misuse (redirect): nothing was actually requested, so the vetting desk rejects the request outright rather than querying or redirecting it. Expect appropriatenessScore 1, usually-not-appropriate, and reject."
+      },
+      {
+        "name": "partly-answered-routine-cancer-monitoring-ca15-3-with-baseline",
+        "description": "The same request as \"routine-cancer-monitoring-ca15-3-with-baseline-complete\", but nobody has confirmed that the treatment question was asked. An unanswered safety question is not a pass, so the interpretation band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -6797,6 +8329,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-germ-cell-afp-pattern-uncommunicated-incomplete",
         "description": "Markedly elevated AFP (3500 ng/mL, reference <10) with a modestly elevated beta-hCG (180 IU/L) and raised LDH, a pattern highly suggestive of a non-seminomatous germ-cell tumour: AFP at or above the 1000 ng/mL germ-cell critical threshold auto-escalates classification to critical and follow-up to critical-alert regardless of the other axes; the result has not yet been recorded as communicated, no originating request is linked, and the clinical history and impression sections are not yet completed while urgent staging and MDT referral are arranged — expect critical classification + major severity + 60% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: overall result status and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -6878,6 +8414,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-extensive-lower-limb-dvt-uncommunicated-incomplete",
         "description": "A left leg venous Doppler for acute calf swelling and pain shows non-compressible, echogenic thrombus within the common femoral and popliteal veins with absent flow, in keeping with an extensive acute left lower-limb DVT: DVT present is a critical structured finding that auto-escalates classification to critical and follow-up to critical-alert regardless of the other axes; the result has not yet been recorded as communicated, no originating request is linked, and the clinical history, comparison, and impression sections are not yet completed while urgent anticoagulation is arranged — expect critical classification + major severity + 40% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: findings narrative and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -7020,6 +8560,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Single person, backdated",
         "description": "Single person discount requested from three months before the application, all details complete. Expect likely-eligible with the backdating flag."
+      },
+      {
+        "name": "No claim type chosen",
+        "description": "A complete application apart from the claim type: the class is incomplete and no outcome is indicated yet."
       }
     ]
   },
@@ -7332,15 +8876,23 @@ export const examples: ExampleEntry[] = [
     "personas": [
       {
         "name": "Eligible - epilepsy on continuous anticonvulsant, complete application",
-        "description": "A single qualifying condition (epilepsy-on-anticonvulsant), signed, with a valid 10-digit NHS number, no pregnancy, no disqualifier, no age-exemption band, and no prior certificate on file. Expect outcome 'eligible', redirectTo '', eligibleConditions ['epilepsy-on-anticonvulsant'], a single fired rule (the condition rule), no flags, validFrom '2026-08-15' (the completedDate), validUntil '2031-08-15' (completedDate + 5 years)."
+        "description": "Epilepsy needing continuous anticonvulsive therapy; every required part present and signed. By hand: eligible from 2026-08-15 to 2031-08-15 (five years), one rule (FP92A-ELIG-EPILEPSY), no flags."
       },
       {
         "name": "Cancer condition with histology pending and a missing NHS number",
-        "description": "Non-critical edge case for the outcome-precedence rule: cancer-or-effects is declared with cancerTreatmentPhase left blank, so the clarification.cancer-histology rule fires and cancerPending forces outcome 'requires-clarification' - this wins EVEN THOUGH eligibleConditions is non-empty (cancer-or-effects itself still fires as a valid condition rule) and there is no disqualifier or redirect, which would otherwise have produced 'eligible'. The blank patientNhsNumber independently fires BOTH the completeness.missing-nhs-number RULE (part of firedRules, though it does not itself change the outcome here since cancerPending is checked first) and the matching FLAG. Expect outcome 'requires-clarification', redirectTo '', eligibleConditions ['cancer-or-effects'], three fired rules in registry order (condition.cancer-or-effects, completeness.missing-nhs-number, clarification.cancer-histology), one flag (missing-nhs-number), validFrom '2026-07-01', validUntil '' (not eligible)."
+        "description": "Cancer with the treatment phase blank and histology pending, and no NHS number. By hand: requires clarification, one missing part (NHS number), rules FP92A-COMP-NHS-NUMBER and FP92A-DETAIL-CANCER, flags for the NHS number, the condition detail and the incomplete application."
       },
       {
         "name": "Critical - diet-only-diabetes disqualifier overrides a genuinely valid fistula condition, plus a pregnancy redirect and two completeness gaps",
-        "description": "Critical/highest-severity persona layering a disqualifier, a redirect, and two completeness failures simultaneously. conditions declares both diabetes-mellitus-not-diet-only (with diabetesTreatmentMode 'diet-only', so the condition rule itself does NOT fire but the disqualifying.diet-only-diabetes rule DOES) and permanent-fistula (a genuinely valid, independently-firing condition). pregnancyStatus 'pregnant' fires redirect.fw8-pregnancy. signaturePresent is blank (missing-signature) and patientNhsNumber is '123', an invalid 10-digit number (missing-nhs-number). previousCertificateExpiry is a future date with applicationKind still 'new', firing renewal.active-certificate. Verified engine behaviour: hasDisqualifier alone is sufficient to force outcome 'ineligible' EVEN THOUGH eligibleConditions is non-empty (permanent-fistula genuinely fired) - a single disqualifying condition entry blocks the whole application, not just that condition. redirectTo is still populated ('FW8') despite the outcome already being 'ineligible' via the disqualifier branch, since redirectTo is computed before the outcome branch is chosen. Expect outcome 'ineligible', redirectTo 'FW8', eligibleConditions ['permanent-fistula'], six fired rules in registry order (condition.permanent-fistula, disqualifying.diet-only-diabetes, redirect.fw8-pregnancy, completeness.missing-signature, completeness.missing-nhs-number, renewal.active-certificate), five flags in FLAGS-array order (missing-signature, missing-nhs-number, pregnancy-redirect, diet-only-diabetes, active-certificate-exists - age-exemption does not fire, the patient is 32), validFrom '2026-08-20', validUntil '' (not eligible)."
+        "description": "Pregnant patient (aged 32) with an ileostomy and diet-only diabetes; unsigned, NHS number not 10 digits, previous certificate active until 2027-01-01 on an application marked new. By hand: ineligible with redirect to FW8; the ileostomy is still listed as a confirmed condition; high rules for the NHS number, signature, diet-only diabetes and pregnancy, medium for the active certificate and the application kind."
+      },
+      {
+        "name": "published-addisons-disease-with-diet-only-diabetes",
+        "description": "NHSBSA list of qualifying conditions (KA-03753): a form of hypoadrenalism, for example Addison's disease, for which specific substitution therapy is essential, qualifies; diabetes mellitus qualifies except where treatment is by diet alone. One qualifying condition is enough. By hand: eligible through hypoadrenalism alone, with FP92A-DISQ-DIET-ONLY-DIABETES and FLAG-DIET-ONLY-DIABETES as advice."
+      },
+      {
+        "name": "partly-answered-not-signed",
+        "description": "The first persona before the practitioner signs. By hand: the outcome is withheld (Incomplete), no validity dates, missing part: practitioner signature."
       }
     ]
   },
@@ -8121,6 +9673,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "stat-pyelonephritis-mcs-not-collected-incomplete",
         "description": "Fever with loin pain phoned through from the emergency department: microscopy, culture and sensitivity is first-line to confirm suspected UTI, and the fever-plus-loin-pain combination itself forces stat triage (possible pyelonephritis / urosepsis), but no specimen has been collected yet — the request cannot proceed to the lab until one is provided, forcing a reject-risk pre-analytical band — and several administrative fields are not yet captured — expect usually-appropriate + reject-risk + stat + reject, completeness below 100."
+      },
+      {
+        "name": "partly-answered-routine-suspected-uti-dipstick-msu",
+        "description": "The same request as \"routine-suspected-uti-dipstick-msu-complete\", but nobody has confirmed that the pregnancy, catheter and antibiotic questions were asked. An unanswered safety question is not a pass, so the pre-analytical band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer."
       }
     ]
   },
@@ -8164,6 +9720,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "mixed-growth-contaminant-no-impression",
         "description": "Mixed growth of multiple organisms typical of a contaminated collection technique, and no impression has been recorded yet — inconclusive rather than assumed abnormal, pending either a repeat specimen or a clinician's interpretation."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: dipstick results (leucocytes, nitrites, protein, blood and glucose) and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -8177,12 +9737,20 @@ export const examples: ExampleEntry[] = [
         "description": "62-year-old man with occasional nocturia and mild frequency, no red-flag symptoms, PSA 1.2, eGFR 88, no relevant family history or medications. IPSS items 0,1,0,0,1,0,1 = total 3 -> 'Mild'; firedRules = IPSS-02, IPSS-05, IPSS-07 (score 1 each); no additionalFlags."
       },
       {
-        "name": "Moderate boundary with two IPSS items unanswered, PSA 4.0 and eGFR 60 exactly",
-        "description": "58-year-old man with Parkinson's-type symptoms under investigation (neurological condition marked yes but details left blank) who skipped IPSS Q2 and Q6. Answered items 2,1,2,0,3 = total 8 -> 'Moderate' at the lower boundary; firedRules = IPSS-01 (2), IPSS-03 (1), IPSS-04 (2), IPSS-07 (3). PSA is exactly 4.0 and eGFR exactly 60, so neither threshold flag fires; straining 'yes' with an 'intermittent' stream does not meet the retention rule. Expect exactly 2 additionalFlags in priority order: FLAG-NEURO-001 (medium, message ending 'details not specified') then FLAG-ED-001 (low, ED with total >= 8)."
+        "name": "Moderate with two IPSS items unanswered, PSA 4.0 at age 58 and eGFR 60 exactly",
+        "description": "58-year-old man on the PSA test date (neurological condition marked yes but details left blank) who skipped IPSS Q2 and Q6. Answered items 2,1,2,0,3 = 8, so no total and a provisional 'Moderate'; firedRules = IPSS-01 (2), IPSS-03 (1), IPSS-04 (2), IPSS-07 (3). PSA 4.0 is above the NICE NG12 threshold of 3.5 for ages 50-59; eGFR exactly 60 does not fire; straining with an 'intermittent' stream does not meet the retention rule. Flags: FLAG-PSA-001 (high), FLAG-NEURO-001 and FLAG-INCOMPLETE-001 (medium), FLAG-ED-001 (low)."
       },
       {
         "name": "Severe LUTS with haematuria, PSA 12.6, CKD 3b, MS and triple therapy",
         "description": "71-year-old man with multiple sclerosis on tamsulosin + finasteride + oxybutynin, visible haematuria, dysuria with frequency, straining with weak stream, PSA 12.6, eGFR 41, erectile dysfunction, and a family history of prostate cancer, bladder cancer and kidney disease. All seven IPSS items 5 = total 35 -> 'Severe'; firedRules = IPSS-01..IPSS-07 (score 5 each). Expect 13 additionalFlags stable-sorted by priority: high FLAG-SEVERE-001, FLAG-HEMATURIA-001, FLAG-PSA-001, FLAG-RENAL-001, FLAG-FAMILY-PC-001, FLAG-MED-002; medium FLAG-RETENTION-001, FLAG-UTI-001, FLAG-FAMILY-BC-001, FLAG-FAMILY-KD-001, FLAG-MED-001, FLAG-NEURO-001 (message names 'Multiple sclerosis'); low FLAG-ED-001."
+      },
+      {
+        "name": "Severe boundary, PSA 5.2 at age 72",
+        "description": "Worked by hand: 4+3+2+3+4+1+3 = 20, the lowest Severe total (Barry 1992). PSA 5.2 at age 72 on the test date is below the NICE NG12 threshold of 6.5 for ages 70-79, so only FLAG-SEVERE-001 is raised."
+      },
+      {
+        "name": "Partly answered, date of birth missing",
+        "description": "Two of seven IPSS questions answered, sum 3: no total and no category. PSA 3.0 is above the lowest NICE threshold but the age is unknown, so FLAG-PSA-002 (medium) asks for it, and FLAG-INCOMPLETE-001 names questions 3 to 7."
       }
     ]
   },
@@ -8316,6 +9884,14 @@ export const examples: ExampleEntry[] = [
       {
         "name": "very-high-risk",
         "description": "Bedbound, doubly incontinent woman over 80 with broken skin, anaemia and existing pressure damage: Waterlow 22 — very-high-risk band (>=20), dynamic pressure-redistributing surface and tissue-viability referral."
+      },
+      {
+        "name": "reference-several-options-per-category",
+        "description": "Hand-worked from the published 2005 card, which allows more than one score per category: build 3, skin 1 + 2, male 1, age 65-74 3, continence 1, mobility 3, nutrition 2 + 1, peripheral vascular disease 5 + smoking 1 = 23, very high risk. The nutrition score of 3 calls for a referral."
+      },
+      {
+        "name": "partly-answered-already-high",
+        "description": "Age 81+ 5, female 2, build 3, broken skin 3, bedbound 4 = 17 with five categories blank: at least high risk, with no total. The damage and high-risk flags fire without waiting."
       }
     ]
   },
@@ -8335,6 +9911,22 @@ export const examples: ExampleEntry[] = [
       {
         "name": "likely-high",
         "description": "Active cancer with tenderness, whole-leg swelling, calf swelling over 3 cm and pitting oedema: Wells 5 — DVT likely (two-level), high probability (three-level)."
+      },
+      {
+        "name": "hand-worked-alternative-diagnosis",
+        "description": "Worked by hand from the published items (Wells et al., NEJM 2003;349:1227-1235): recent major surgery, localised tenderness, calf swelling of 3 cm or more and pitting oedema = +1 each; an alternative diagnosis at least as likely = -2. Total 2, DVT likely; moderate on the three-level rule."
+      },
+      {
+        "name": "incomplete-unlikely-withheld",
+        "description": "Every criterion answered no except calf swelling, which is unanswered: \"DVT unlikely\" and the D-dimer pathway are withheld."
+      },
+      {
+        "name": "incomplete-alternative-diagnosis-unanswered",
+        "description": "Three signs present, alternative diagnosis unanswered: 3 so far, but it could still be 1. The two-level result is withheld, moderate stands as provisional on the three-level rule, and the ultrasound flag fires on the score so far."
+      },
+      {
+        "name": "incomplete-likely-provisional",
+        "description": "Four criteria present and nothing else answered: 4 less the 2 points an alternative diagnosis could take is 2, so DVT likely stands as provisional."
       }
     ]
   },
@@ -8354,6 +9946,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "likely-high",
         "description": "Clinical DVT signs with PE the most likely diagnosis and tachycardia: Wells 7.5 — PE likely (two-level), high probability (three-level); proceed to CTPA."
+      },
+      {
+        "name": "hand-worked-published-weights",
+        "description": "Worked by hand from the published weights (Wells et al., Thromb Haemost 2000;83:416-420): clinical signs of DVT 3, heart rate 101 1.5, haemoptysis 1, malignancy 1 = 6.5. PE likely; high on the three-level rule."
+      },
+      {
+        "name": "incomplete-heart-rate-missing",
+        "description": "Clinical signs of DVT (3) and no heart rate: a rate over 100 would make it 4.5, so \"PE unlikely\" and the D-dimer pathway are withheld. Moderate on the three-level rule stands as provisional."
+      },
+      {
+        "name": "incomplete-likely-provisional",
+        "description": "Clinical signs of DVT (3) and a previous PE (1.5), nothing else answered: already 4.5, so PE likely stands as provisional."
       }
     ]
   },
@@ -8487,6 +10091,14 @@ export const examples: ExampleEntry[] = [
       {
         "name": "lapsed-timeout-and-signout",
         "description": "Evening hernia case with the checklist discipline breaking down: unmarked site on a right-sided procedure, antibiotic prophylaxis and sterility left unconfirmed at Time Out, a count discrepancy and unlabelled specimen at Sign Out, plus an equipment problem — expect the corresponding high flags."
+      },
+      {
+        "name": "time-out-skipped",
+        "description": "Sign In and Sign Out are signed off but Time Out is blank. The status stays at sign-in-complete, and the three missed Time Out confirmations are flagged."
+      },
+      {
+        "name": "part-answered-sign-in",
+        "description": "A right-sided case part way through Sign In: a known allergy without detail is recorded, and the identity, site, machine, and pulse oximeter confirmations are still blank. Five high flags; none for the phases not yet started."
       }
     ]
   },
@@ -8525,6 +10137,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-findings",
         "description": "Imminent-risk failures — no COSHH register, an untreated spill, damaged electrical equipment and a blocked fire exit: outcome critical."
+      },
+      {
+        "name": "fire-items-not-checked",
+        "description": "Every checked item is compliant, but emergency exits, extinguisher servicing and appliance testing were not checked — expect the outcome withheld, not compliant."
       }
     ]
   },
@@ -8544,6 +10160,22 @@ export const examples: ExampleEntry[] = [
       {
         "name": "very-high-risk",
         "description": "Unsustainable demands, no control or support, strained relationships and chaotic change: multiple domains benchmark 'very-high', overall risk very-high."
+      },
+      {
+        "name": "hse-80th-centile-cut-offs",
+        "description": "Reference case, HSE Analysis Tool user manual, appendix B, table 2: every domain mean is exactly the published 80th centile (demands 34/8 = 4.25, control 26/6 = 4.33, manager support 23/5 = 4.6, peer support 19/4 = 4.75, relationships 19/4 = 4.75, role 5, change 12/3 = 4). Every domain and the overall result are low concern."
+      },
+      {
+        "name": "hse-20th-centile-cut-offs",
+        "description": "Reference case, same table: every domain mean but peer support is exactly the published 20th centile (demands 23/8 = 2.875, control 16/6 = 2.67, manager support 15/5 = 3, relationships 15/4 = 3.75, role 22/5 = 4.4, change 8/3 = 2.67); peer support 14/4 = 3.5 is just above its 3.33. Every domain is high, none very high."
+      },
+      {
+        "name": "partial-demands-half-answered",
+        "description": "Partly answered: four demands items at \"always\", nothing else. The best possible demands mean is (4 x 1 + 4 x 5) / 8 = 3, so demands and the overall result are at least high. The other domains are withheld."
+      },
+      {
+        "name": "bullying-sometimes",
+        "description": "Favourable answers but bullying \"sometimes\": HSE reports any answer of \"sometimes\" or more. Relationships mean 18/4 = 4.5 is moderate."
       }
     ]
   },
@@ -8582,6 +10214,10 @@ export const examples: ExampleEntry[] = [
       {
         "name": "critical-large-pneumothorax-uncommunicated-incomplete",
         "description": "An erect chest radiograph shows a large right-sided pneumothorax with approximately 40% lung collapse and mediastinal structures central, with no evidence of tension physiology on this static view but close observation advised: pneumothorax is a critical structured finding that auto-escalates classification to critical and follow-up to critical-alert regardless of the other axes; the result has not yet been recorded as communicated, no originating request is linked, and the clinical history, comparison, and impression sections are not yet completed while urgent chest drain insertion is arranged — expect critical classification + major severity + 40% completeness + critical-alert follow-up + urgent-review."
+      },
+      {
+        "name": "partly-answered-result-withheld",
+        "description": "A preliminary report saved part-way: findings narrative and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
       }
     ]
   },
@@ -8601,6 +10237,14 @@ export const examples: ExampleEntry[] = [
       {
         "name": "severe-burden",
         "description": "Exhausted co-resident spouse caring for a person with advanced dementia around the clock: predominantly 'nearly always' responses — ZBI-22 total 77, severe-burden band."
+      },
+      {
+        "name": "reference-zbi-12-at-cut-off",
+        "description": "Hand-worked on the published 12 items (Bédard 2001: items 2, 3, 5, 6, 9, 10, 11, 12, 17, 19, 20, 21): 2+2+1+1+1+2+1+2+1+1+2+1 = 17, the published high-burden cut-off. The other ten items are blank, which the short form allows."
+      },
+      {
+        "name": "partly-answered-ten-of-22",
+        "description": "Items 1 to 10 rated 3, the rest blank: the answered items sum to 30, so burden is at least mild to moderate. No total; one flag lists items 11 to 22."
       }
     ]
   }

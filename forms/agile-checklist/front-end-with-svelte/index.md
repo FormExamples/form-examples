@@ -55,20 +55,22 @@ src/
 ```ts
 {
   answeredCount: number;           // 0..57
-  teamsPercent: number | null;
-  stakeholdersPercent: number | null;
-  practicesPercent: number | null;
+  teams: SectionScore;             // counts, percent, band, provisional
+  stakeholders: SectionScore;
+  practices: SectionScore;
   overallPercent: number | null;
   maturity: 'optimising' | 'mature' | 'developing' | 'initial'
           | 'ad-hoc' | 'insufficient-data';
-  sectionBands: { teams; stakeholders; practices };
+  provisional: boolean;            // maturity is an upper limit only
+  missingItems: string[];          // ids of the blank items
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
 }
 ```
 
 `not-applicable` answers are excluded from the per-section denominator;
-fewer than 30 answers overall yields `insufficient-data`.
+fewer than 30 answers overall, or blank items that could still raise the
+result to Mature or better, yields `insufficient-data` (shown as "Incomplete").
 
 ## Run
 

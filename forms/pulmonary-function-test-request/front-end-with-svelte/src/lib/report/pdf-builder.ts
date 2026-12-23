@@ -8,7 +8,8 @@ import {
   appropriatenessLabel,
   contraindicationLabel,
   triageTierLabel,
-  recommendationLabel
+  recommendationLabel,
+  atLeast
 } from '#lib/engine/utils.js';
 
 type Margin = [number, number, number, number];
@@ -78,11 +79,11 @@ export function buildPdfDocument(
             [
               field(
                 'A. Appropriateness',
-                `${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore}/9)`
+                `${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore ?? '–'}/9)`
               ),
               field(
                 'B. Safety / contraindication',
-                contraindicationLabel(result.contraindicationBand)
+                atLeast(contraindicationLabel(result.contraindicationBand), result.provisional)
               )
             ],
             [

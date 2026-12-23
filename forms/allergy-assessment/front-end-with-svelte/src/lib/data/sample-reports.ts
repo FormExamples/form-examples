@@ -1,8 +1,8 @@
 import type { AssessmentData, SeverityLevel } from '#lib/engine/types.js';
 import { calculateAllergySeverity, calculateAllergyBurden } from '#lib/engine/allergy-grader.js';
 import { detectAdditionalFlags } from '#lib/engine/flagged-issues.js';
-import { countAllergens } from '#lib/engine/utils.js';
-import { createDefaultAssessment } from '#lib/stores/assessment.svelte.js';
+import { countAllergens, severityText } from '#lib/engine/utils.js';
+import { createDefaultAssessment } from '#lib/engine/factory.js';
 
 /** A sample assessment: an identifier and the full data the engine grades. */
 export interface SampleAssessment {
@@ -18,6 +18,8 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   severityLevel: SeverityLevel;
+  /** The severity as shown, for example "At least moderate". */
+  severityText: string;
   allergenCount: number;
   burdenScore: number;
   anaphylaxisFlag: boolean;
@@ -37,12 +39,26 @@ function mild(): AssessmentData {
   a.environmentalAllergies = {
     ...a.environmentalAllergies,
     pollenAllergy: 'yes',
+    dustMiteAllergy: 'no',
+    mouldAllergy: 'no',
+    animalDanderAllergy: 'no',
+    latexAllergy: 'no',
+    insectStingAllergy: 'no',
     seasonalPattern: 'spring'
+  };
+  a.drugAllergies = { ...a.drugAllergies, hasDrugAllergies: 'no' };
+  a.foodAllergies = { ...a.foodAllergies, hasFoodAllergies: 'no' };
+  a.anaphylaxisHistory = { ...a.anaphylaxisHistory, hasAnaphylaxisHistory: 'no' };
+  a.comorbidities = {
+    ...a.comorbidities,
+    asthma: 'no',
+    eosinophilicOesophagitis: 'no',
+    mastCellDisorders: 'no'
   };
   return a;
 }
 
-/** A moderate assessment: food + environmental allergies, no anaphylaxis. */
+/** Food and environmental allergies, with questions still blank: at least moderate. */
 function moderate(): AssessmentData {
   const a = createDefaultAssessment();
   a.demographics = {
@@ -186,12 +202,13 @@ export const sampleAssessments: SampleAssessment[] = [
 
 /** Dashboard rows derived by running the shared engine over each sample. */
 export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) => {
-  const { severityLevel } = calculateAllergySeverity(s.data);
+  const { severityLevel, provisional } = calculateAllergySeverity(s.data);
   return {
     id: s.id,
     patientName: s.patientName,
     assessedDate: s.assessedDate,
     severityLevel,
+    severityText: severityText(severityLevel, provisional),
     allergenCount: countAllergens(s.data),
     burdenScore: calculateAllergyBurden(s.data),
     anaphylaxisFlag: s.data.anaphylaxisHistory.hasAnaphylaxisHistory === 'yes',

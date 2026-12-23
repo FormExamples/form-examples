@@ -1,6 +1,6 @@
 import { gradeAssessment } from './risk-grader.js';
 import { createDefaultAssessmentData } from './types.js';
-import { calculateBmi, ckdStageFromEgfr, hba1cMmolMol, riskCategoryClass, riskCategoryLabel } from './utils.js';
+import { calculateBmi, ckdStageFromEgfr, hba1cMmolMol, riskBasisText, riskCategoryClass, riskCategoryText } from './utils.js';
 
 // SCORE2-Diabetes — clinician wizard (vanilla JS, Lily-shaped).
 //
@@ -1279,7 +1279,7 @@ function renderReport() {
   `).join('');
 
   const firedTable = firedRules.length === 0
-    ? `<p class="muted">No risk rules fired.</p>`
+    ? `<p class="muted">No findings to review.</p>`
     : `
       <table class="subscales">
         <thead>
@@ -1300,11 +1300,13 @@ function renderReport() {
 
     <h3>Overall Risk Category</h3>
     <p class="risk-summary">
-      <span class="risk-badge ${esc(riskCategoryClass(riskCategory))}">${esc(riskCategoryLabel(riskCategory))}</span>
-      <span class="muted">based on ${firedRules.length} fired rule${firedRules.length === 1 ? '' : 's'}</span>
+      <span class="risk-badge ${esc(riskCategoryClass(riskCategory))}">${esc(riskCategoryText(lastResult))}</span>
     </p>
+    <p>${esc(riskBasisText(lastResult))}</p>
+    <p class="muted">Categories (ESC 2023): low below 5%, moderate 5-9.9%, high 10-19.9%, very high 20% or more. Established cardiovascular disease or severe target-organ damage is very high without a score.</p>
 
-    <h3>Fired Risk Rules</h3>
+    <h3>Clinical Findings</h3>
+    <p class="muted">Findings to review. They do not set the risk category.</p>
     ${firedTable}
 
     <h3>Flagged Issues</h3>

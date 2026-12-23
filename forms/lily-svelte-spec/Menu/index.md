@@ -4,7 +4,7 @@ Menu is a headless Svelte 5 container using the WAI-ARIA `menu` role with full v
 
 ## What it is
 
-An accessible container for vertical menu navigation. It binds an internal `menuRef` and listens for keydown events to move focus between children that carry `role="menuitem"`. Consumers normally nest `MenuItem` components, but any element carrying `role="menuitem"` + `tabindex="-1"` works.
+An accessible container for vertical menu navigation. It binds an internal `menuRef` and listens for keydown events to roaming-focus between children that carry `role="menuitem"`. Consumers normally nest `MenuItem` components, but any element carrying `role="menuitem"` + `tabindex="-1"` works.
 
 ## What it does
 
@@ -102,45 +102,79 @@ ArrowDown/ArrowUp move focus between items (wrapping). Home/End jump to first/la
 </Menu>
 ```
 
-### Change the available actions
-
-The menu keeps one entry point as the list changes. Use the arrow keys to move through the available actions.
+### Menu used as a context menu
 
 ```svelte
 <script lang="ts">
   import Menu from "./Menu.svelte";
   import MenuItem from "../MenuItem/MenuItem.svelte";
-  let editable = $state(true);
-  let action = $state("");
+  let open = $state(false);
+
+  function onContext(e: MouseEvent) {
+    e.preventDefault();
+    open = true;
+  }
 </script>
 
-<label
-  ><input
-    type="checkbox"
-    bind:checked={editable}
-  /> Enable editing</label
->
-<Menu label="Document">
-  {#if editable}
-    <MenuItem onclick={() => (action = "Rename")}>Rename</MenuItem>
-  {/if}
-  <MenuItem onclick={() => (action = "Print")}>Print</MenuItem>
-  <MenuItem onclick={() => (action = "Download")}>Download</MenuItem>
-</Menu>
-<output>{action}</output>
+<div oncontextmenu={onContext}>Right-click me</div>
+
+{#if open}
+  <Menu label="Context menu">
+    <MenuItem onclick={() => (open = false)}>Inspect</MenuItem>
+    <MenuItem onclick={() => (open = false)}>Copy link</MenuItem>
+  </Menu>
+{/if}
 ```
 
-For a menu opened by a button, see `DropdownMenu`. For a context menu, see `ContextMenu`.
+### Menu triggered by a button with Enter/Space activation
+
+```svelte
+<script lang="ts">
+  import Menu from "./Menu.svelte";
+  import MenuItem from "../MenuItem/MenuItem.svelte";
+  let open = $state(false);
+
+  function activate(label: string) {
+    alert(label);
+    open = false;
+  }
+</script>
+
+<button
+  type="button"
+  aria-haspopup="menu"
+  aria-expanded={open}
+  onclick={() => (open = !open)}
+>
+  More
+</button>
+
+{#if open}
+  <Menu label="More actions">
+    <MenuItem
+      onclick={() => activate("Rename")}
+      onkeydown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activate("Rename");
+        }
+      }}
+    >
+      Rename
+    </MenuItem>
+    <MenuItem onclick={() => activate("Move")}>Move</MenuItem>
+  </Menu>
+{/if}
+```
 
 ## Accessibility
-
-- Tab enters the group at one available control. When that control is hidden, disabled or removed, the first available control becomes the next entry point. Adding a new control leaves the current entry point in place.
 
 - `role="menu"` identifies the container as a menu widget for actions.
 - `aria-label` provides the accessible name.
 - Child items must use `role="menuitem"` and `tabindex="-1"` (`MenuItem` handles this automatically).
 - Keyboard: ArrowDown/ArrowUp/Home/End (wrapping supported).
-- Use `onclick` for each action. The menu handles Enter and Space for a `MenuItem`.
+- Consumer is responsible for handling Enter/Space on menu items to activate actions.
+- Compliant with WAI-ARIA 1.2 Menu Pattern and WCAG 2.2 AAA when focus indicators are provided.
 
 ## Related components
 

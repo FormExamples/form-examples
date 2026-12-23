@@ -73,7 +73,7 @@ export function allRules(): RiskRule[] {
     {
       id: 'CVR-008',
       category: 'Blood Pressure',
-      description: 'Elevated blood pressure (systolic >= 140 mmHg)',
+      description: 'Elevated blood pressure (systolic 140-179 mmHg)',
       riskLevel: 'medium',
       evaluate: (d) =>
         d.bloodPressure.systolicBp != null &&
@@ -83,7 +83,7 @@ export function allRules(): RiskRule[] {
     {
       id: 'CVR-009',
       category: 'Glycaemic Control',
-      description: 'Above-target HbA1c (>= 53 mmol/mol / 7%)',
+      description: 'Above-target HbA1c (53-74 mmol/mol / 7-8.9%)',
       riskLevel: 'medium',
       evaluate: (d) => {
         const v = hba1cMmolMol(d);

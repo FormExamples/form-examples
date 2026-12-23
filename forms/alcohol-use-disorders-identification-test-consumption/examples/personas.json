@@ -4,9 +4,9 @@
   "flagsHint": "detectFlaggedIssues",
   "flagsArgs": [
     "state",
-    "result.auditcScore"
+    "result.minimumScore"
   ],
-  "note": "Realistic filled-in states in the AUDIT-C scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.flaggedIssues via flagsHint \"detectFlaggedIssues\" with flagsArgs [\"state\",\"result.auditcScore\"], mirroring form-app.js's call detectFlaggedIssues(state, grade.auditcScore); the wall clock is frozen at the oracle's default while grading.",
+  "note": "Realistic filled-in states in the AUDIT-C scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.flaggedIssues via flagsHint \"detectFlaggedIssues\" with flagsArgs [\"state\",\"result.minimumScore\"], mirroring form-app.js's call detectFlaggedIssues(state, grade.minimumScore); the wall clock is frozen at the oracle's default while grading.",
   "personas": [
     {
       "name": "lower-risk",
@@ -38,7 +38,9 @@
         "typicalQuantityPoint": 0,
         "heavyEpisodeFrequencyPoint": 0,
         "auditcScore": 1,
+        "minimumScore": 1,
         "riskBand": "lower",
+        "provisional": false,
         "positiveScreen": false,
         "firedItems": [
           {
@@ -103,7 +105,9 @@
         "typicalQuantityPoint": 2,
         "heavyEpisodeFrequencyPoint": 2,
         "auditcScore": 6,
+        "minimumScore": 6,
         "riskBand": "increasing",
+        "provisional": false,
         "positiveScreen": true,
         "firedItems": [
           {
@@ -176,7 +180,9 @@
         "typicalQuantityPoint": 3,
         "heavyEpisodeFrequencyPoint": 4,
         "auditcScore": 11,
+        "minimumScore": 11,
         "riskBand": "possible-dependence",
+        "provisional": false,
         "positiveScreen": true,
         "firedItems": [
           {
@@ -238,6 +244,291 @@
             "suggestedAction": "Advise specifically on the harms of heavy single-session drinking regardless of the total score."
           }
         ]
+      }
+    },
+    {
+      "name": "reference-higher-risk",
+      "description": "Hand-worked from the UK government (OHID, formerly PHE) AUDIT-C table: drinks 4 or more times a week (4), 5 to 6 units (2), heavy session monthly (2). 4 + 2 + 2 = 8, which the table bands as higher risk (8 to 10) and a positive screen (5 or more).",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "nurse",
+          "assessedAt": "",
+          "careSetting": "primary-care",
+          "administrationMode": "interview"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "male"
+        },
+        "items": {
+          "frequencyOfDrinking": 4,
+          "typicalQuantity": 2,
+          "heavyEpisodeFrequency": 2
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "frequencyOfDrinkingPoint": 4,
+        "typicalQuantityPoint": 2,
+        "heavyEpisodeFrequencyPoint": 2,
+        "auditcScore": 8,
+        "minimumScore": 8,
+        "riskBand": "higher",
+        "provisional": false,
+        "positiveScreen": true,
+        "firedItems": [
+          {
+            "id": "R-ITEM-1-FREQUENCY-01",
+            "item": "frequency-of-drinking",
+            "points": 4,
+            "category": "consumption-item",
+            "description": "Q1 — how often the patient has a drink containing alcohol"
+          },
+          {
+            "id": "R-ITEM-2-QUANTITY-01",
+            "item": "typical-quantity",
+            "points": 2,
+            "category": "consumption-item",
+            "description": "Q2 — typical number of UK units on a day when drinking"
+          },
+          {
+            "id": "R-ITEM-3-BINGE-01",
+            "item": "heavy-episode-frequency",
+            "points": 2,
+            "category": "consumption-item",
+            "description": "Q3 — how often the patient has >= 6 (female) / >= 8 (male) units in one session"
+          },
+          {
+            "id": "R-TOTAL-BAND-01",
+            "item": "total",
+            "points": 0,
+            "category": "total-band",
+            "description": "AUDIT-C 8 of 12 (>= 5) — positive screen (higher)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-BRIEF-INTERVENTION-001",
+            "category": "brief-intervention",
+            "priority": "high",
+            "description": "Positive AUDIT-C screen (score 8 of 12, >= 5) — increasing- or higher-risk drinking",
+            "suggestedAction": "Deliver a brief structured intervention on reducing consumption and complete the full 10-item AUDIT to characterise risk."
+          },
+          {
+            "id": "F-ESCALATE-FULL-AUDIT-001",
+            "category": "escalate-full-audit",
+            "priority": "high",
+            "description": "Higher-risk consumption (AUDIT-C 8 of 12, >= 8) — high-consumption pattern",
+            "suggestedAction": "Complete the full 10-item AUDIT now and offer an extended brief intervention; a full-AUDIT score >= 8 indicates harmful or hazardous drinking."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-already-positive",
+      "description": "Partly answered: Q1 4, Q2 1, Q3 blank. The answered items already total 5, so the screen is positive and the band is at least increasing risk; no total is given.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "nurse",
+          "assessedAt": "",
+          "careSetting": "primary-care",
+          "administrationMode": "interview"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "male"
+        },
+        "items": {
+          "frequencyOfDrinking": 4,
+          "typicalQuantity": 1,
+          "heavyEpisodeFrequency": null
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "frequencyOfDrinkingPoint": 4,
+        "typicalQuantityPoint": 1,
+        "heavyEpisodeFrequencyPoint": null,
+        "auditcScore": null,
+        "minimumScore": 5,
+        "riskBand": "increasing",
+        "provisional": true,
+        "positiveScreen": true,
+        "firedItems": [
+          {
+            "id": "R-ITEM-1-FREQUENCY-01",
+            "item": "frequency-of-drinking",
+            "points": 4,
+            "category": "consumption-item",
+            "description": "Q1 — how often the patient has a drink containing alcohol"
+          },
+          {
+            "id": "R-ITEM-2-QUANTITY-01",
+            "item": "typical-quantity",
+            "points": 1,
+            "category": "consumption-item",
+            "description": "Q2 — typical number of UK units on a day when drinking"
+          },
+          {
+            "id": "R-TOTAL-BAND-01",
+            "item": "total",
+            "points": 0,
+            "category": "total-band",
+            "description": "AUDIT-C at least 5 of 12 (>= 5) — positive screen (at least increasing)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-BRIEF-INTERVENTION-001",
+            "category": "brief-intervention",
+            "priority": "high",
+            "description": "Positive AUDIT-C screen (score at least 5 of 12, >= 5) — increasing- or higher-risk drinking",
+            "suggestedAction": "Deliver a brief structured intervention on reducing consumption and complete the full 10-item AUDIT to characterise risk."
+          },
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Unanswered item(s): Q3 heavy episodes — no total or lower-risk band is given until every item is answered",
+            "suggestedAction": "Complete the missing item(s) and re-score before reassuring the patient."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-undecided",
+      "description": "Partly answered: Q1 2, Q2 and Q3 blank. Totals from 2 to 10 are still possible, so no band and no negative screen is reported.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "nurse",
+          "assessedAt": "",
+          "careSetting": "primary-care",
+          "administrationMode": "interview"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "male"
+        },
+        "items": {
+          "frequencyOfDrinking": 2,
+          "typicalQuantity": null,
+          "heavyEpisodeFrequency": null
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "frequencyOfDrinkingPoint": 2,
+        "typicalQuantityPoint": null,
+        "heavyEpisodeFrequencyPoint": null,
+        "auditcScore": null,
+        "minimumScore": 2,
+        "riskBand": "",
+        "provisional": false,
+        "positiveScreen": null,
+        "firedItems": [
+          {
+            "id": "R-ITEM-1-FREQUENCY-01",
+            "item": "frequency-of-drinking",
+            "points": 2,
+            "category": "consumption-item",
+            "description": "Q1 — how often the patient has a drink containing alcohol"
+          },
+          {
+            "id": "R-TOTAL-BAND-01",
+            "item": "total",
+            "points": 0,
+            "category": "total-band",
+            "description": "AUDIT-C incomplete — 2 of 3 items unanswered; risk band withheld"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Unanswered item(s): Q2 typical quantity, Q3 heavy episodes — no total or lower-risk band is given until every item is answered",
+            "suggestedAction": "Complete the missing item(s) and re-score before reassuring the patient."
+          }
+        ]
+      }
+    },
+    {
+      "name": "never-drinks",
+      "description": "Answers \"Never\" to Q1. The AUDIT then skips Q2 and Q3 (WHO interview version), so the blanks score 0 and the screen is complete: 0, lower risk.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "gp",
+          "assessedAt": "",
+          "careSetting": "primary-care",
+          "administrationMode": "self-completed"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "female"
+        },
+        "items": {
+          "frequencyOfDrinking": 0,
+          "typicalQuantity": null,
+          "heavyEpisodeFrequency": null
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "frequencyOfDrinkingPoint": 0,
+        "typicalQuantityPoint": 0,
+        "heavyEpisodeFrequencyPoint": 0,
+        "auditcScore": 0,
+        "minimumScore": 0,
+        "riskBand": "lower",
+        "provisional": false,
+        "positiveScreen": false,
+        "firedItems": [
+          {
+            "id": "R-ITEM-1-FREQUENCY-01",
+            "item": "frequency-of-drinking",
+            "points": 0,
+            "category": "consumption-item",
+            "description": "Q1 — how often the patient has a drink containing alcohol"
+          },
+          {
+            "id": "R-ITEM-2-QUANTITY-01",
+            "item": "typical-quantity",
+            "points": 0,
+            "category": "consumption-item",
+            "description": "Q2 — typical number of UK units on a day when drinking"
+          },
+          {
+            "id": "R-ITEM-3-BINGE-01",
+            "item": "heavy-episode-frequency",
+            "points": 0,
+            "category": "consumption-item",
+            "description": "Q3 — how often the patient has >= 6 (female) / >= 8 (male) units in one session"
+          },
+          {
+            "id": "R-TOTAL-BAND-01",
+            "item": "total",
+            "points": 0,
+            "category": "total-band",
+            "description": "AUDIT-C 0 of 12 — below the positive-screen cut of 5 (lower risk)"
+          }
+        ],
+        "flaggedIssues": []
       }
     }
   ]

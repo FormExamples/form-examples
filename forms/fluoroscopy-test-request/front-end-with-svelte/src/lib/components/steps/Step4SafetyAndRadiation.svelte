@@ -85,4 +85,16 @@
       bind:value={d.irMeRJustification}
     />
   </Field>
+
+  <Field label="Questions asked">
+    <CheckboxGroup label="Questions asked">
+      <label>
+        <CheckboxInput
+          label="All contrast-allergy, aspiration and diabetes questions asked: anything not ticked does not apply"
+          bind:checked={d.screenComplete}
+        />
+        All contrast-allergy, aspiration and diabetes questions asked: anything not ticked does not apply
+      </label>
+    </CheckboxGroup>
+  </Field>
 </Fieldset>

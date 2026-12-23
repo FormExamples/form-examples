@@ -4,12 +4,12 @@ Server-side Rust JSON API for the Nutrition Assessment form. Pure back-end: no H
 rendering, no Tera templates, no HTMX, no Alpine.js, no CSS, no Lily
 Design System.
 
-The HTTP contract is `/api/nutrition-assessment/assessments` (list, create, read, update,
-submit, result) plus `/api/nutrition-assessment/dashboard`. The companion front-ends in
-`../front-end-with-svelte/` and `../front-end-with-html/`
-consume this API.
+The HTTP contract is one REST resource per table in [`../sql/`](../sql/), under
+`/api/nutrition-assessment/`. The crate serves its OpenAPI document at
+`/api/nutrition-assessment/openapi.yaml`
+([`../openapi/combined/openapi.yaml`](../openapi/combined/openapi.yaml)).
 
-See [AGENTS.md](AGENTS.md) for the planned project layout, [spec.md](spec.md)
+See [AGENTS.md](AGENTS.md) for the project layout, [spec/index.md](spec/index.md)
 for the JSON API contract, and the parent
 [AGENTS/back-end-with-axum.md](../../../AGENTS/back-end-with-axum.md) for
 the canonical back-end stack and conventions.

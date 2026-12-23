@@ -94,6 +94,7 @@ function legalClass(value) {
  * declared in style.css.
  */
 function gafClass(score) {
+  if (score === null || score === undefined) return '';
   if (score >= 91) return 'gaf-superior';
   if (score >= 81) return 'gaf-minimal';
   if (score >= 71) return 'gaf-transient';
@@ -107,6 +108,7 @@ function gafClass(score) {
 /** Test whether a numeric score falls inside an "NN-MM" filter range. */
 function gafInRange(score, range) {
   if (!range) return true;
+  if (score === null || score === undefined) return false;
   const parts = range.split('-').map(Number);
   if (parts.length !== 2 || parts.some(isNaN)) return true;
   return score >= parts[0] && score <= parts[1];
@@ -252,7 +254,7 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="gaf-score ${gafClass(row.gafScore)}">${esc(row.gafScore)}/100</span></td>
+      <td><span class="gaf-score ${gafClass(row.gafScore)}">${row.gafScore == null ? 'Incomplete' : `${esc(row.gafScore)}/100`}</span></td>
       <td><span class="risk-badge ${riskClass(row.riskLevel)}">${esc(titleCase(row.riskLevel))}</span></td>
       <td><span class="legal-badge ${legalClass(row.legalStatus)}">${esc(titleCase(row.legalStatus))}</span></td>
       <td>${esc(row.primaryDiagnosis)}</td>

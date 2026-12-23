@@ -14,7 +14,7 @@ import { num } from './must-rules.js';
  * Detect safety flags for a dietetic assessment.
  *
  * @param {object} data - the assessment data model
- * @param {object} context - { must, glim, sarcf, scoff, refeedingRisk, age }
+ * @param {object} context - { must, glim, sarcf, scoff, refeedingRisk, age, missing }
  * @returns {object[]} safety flags, most severe first
  */
 function detectFlags(data, context) {
@@ -22,12 +22,12 @@ function detectFlags(data, context) {
   const push = (flagId, category, priority, description, suggestedAction) =>
     flags.push({ flagId, category, priority, description, suggestedAction });
 
-  const { must, glim, sarcf, scoff, refeedingRisk, age } = context;
+  const { must, glim, sarcf, scoff, refeedingRisk, age, missing } = context;
 
   // --- Malnutrition risk ------------------------------------------------
-  if (must.total >= 2) {
+  if (must.minimumTotal >= 2) {
     push('F-HIGH-MALNUTRITION-RISK-001', 'high-malnutrition-risk', 'high',
-      `MUST score ${must.total} places the patient in the high-risk category.`,
+      `MUST score ${must.total ?? `of at least ${must.minimumTotal}`} places the patient in the high-risk category.`,
       'Treat: agree a dietetic care plan, improve and increase overall nutritional intake, and monitor against it.');
   }
   if (must.bmi !== null && must.bmi < 16.0) {
@@ -130,7 +130,7 @@ function detectFlags(data, context) {
   if (scoff.positive || data.history.conditionEatingDisorder === 'yes') {
     push('F-DISORDERED-EATING-CONCERN-001', 'disordered-eating-concern', 'high',
       scoff.positive
-        ? `SCOFF score ${scoff.score} is at or above the threshold of 2.`
+        ? `SCOFF score ${scoff.score ?? `of at least ${scoff.minimum}`} is at or above the threshold of 2.`
         : 'A diagnosed eating disorder is recorded.',
       'Refer to the eating-disorder service; avoid weight-focused goals and consider not sharing the weight reading.');
   }
@@ -152,7 +152,7 @@ function detectFlags(data, context) {
   if (sarcf.atRisk || lowGrip) {
     push('F-SARCOPENIA-RISK-001', 'sarcopenia-risk', 'medium',
       sarcf.atRisk
-        ? `SARC-F score ${sarcf.score} is at or above the at-risk threshold of 4.`
+        ? `SARC-F score ${sarcf.score ?? `of at least ${sarcf.minimum}`} is at or above the at-risk threshold of 4.`
         : `Hand-grip strength ${grip} kg is below the sex-adjusted cut-off.`,
       'Combine a higher-protein plan with resistance exercise and consider a physiotherapy referral.');
   }
@@ -231,6 +231,17 @@ function detectFlags(data, context) {
     push('F-SAFEGUARDING-001', 'safeguarding', 'high',
       'A safeguarding concern is recorded.',
       'Follow local safeguarding policy and raise a concern with the safeguarding lead the same day.');
+  }
+
+  // --- Completeness ----------------------------------------------------------------
+  if (missing.length > 0) {
+    push(
+      'F-INCOMPLETE-ASSESSMENT-001',
+      'other',
+      'low',
+      `Required answers missing: ${missing.join(', ')}.`,
+      'Complete the answers; a low nutrition risk is withheld until then.'
+    );
   }
 
   const priorityOrder = { high: 0, medium: 1, low: 2 };

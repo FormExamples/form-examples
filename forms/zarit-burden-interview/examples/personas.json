@@ -6,7 +6,7 @@
     "state",
     "result"
   ],
-  "note": "Realistic filled-in states in the Zarit Burden Interview (ZBI-22) scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.flaggedIssues via flagsHint \"detectFlaggedIssues\" with flagsArgs [\"state\",\"result\"], mirroring form-app.js's call detectFlaggedIssues(state, grade); the wall clock is frozen at the oracle's default while grading.",
+  "note": "Graded by calculateZaritGrade. The detector is separate, and flagsHint pins it as form-app.js calls it: detectFlaggedIssues(state, grade).",
   "personas": [
     {
       "name": "little-or-no-burden",
@@ -82,9 +82,11 @@
           0,
           0
         ],
+        "answeredTotal": 6,
         "totalScore": 6,
         "maxScore": 88,
         "burdenBand": "little-or-none",
+        "provisional": false,
         "firedItems": [
           {
             "id": "R-ITEM-1-SCORE",
@@ -220,9 +222,11 @@
           1,
           1
         ],
+        "answeredTotal": 33,
         "totalScore": 33,
         "maxScore": 88,
         "burdenBand": "mild-to-moderate",
+        "provisional": false,
         "firedItems": [
           {
             "id": "R-ITEM-1-SCORE",
@@ -470,9 +474,11 @@
           4,
           4
         ],
+        "answeredTotal": 77,
         "totalScore": 77,
         "maxScore": 88,
         "burdenBand": "severe",
+        "provisional": false,
         "firedItems": [
           {
             "id": "R-ITEM-1-SCORE",
@@ -664,6 +670,379 @@
             "priority": "medium",
             "description": "The carer rates their overall (global) burden as \"Nearly always\" (item 22 = 4 of 4)",
             "suggestedAction": "Explore the drivers of the high global burden and offer carer information, support, and signposting to respite and peer support."
+          }
+        ]
+      }
+    },
+    {
+      "name": "reference-zbi-12-at-cut-off",
+      "description": "Hand-worked on the published 12 items (Bédard 2001: items 2, 3, 5, 6, 9, 10, 11, 12, 17, 19, 20, 21): 2+2+1+1+1+2+1+2+1+1+2+1 = 17, the published high-burden cut-off. The other ten items are blank, which the short form allows.",
+      "state": {
+        "context": {
+          "practitionerName": "",
+          "practitionerRole": "social-care",
+          "assessedAt": "",
+          "careSetting": "community",
+          "instrumentForm": "zbi12"
+        },
+        "carer": {
+          "carerIdentifier": "",
+          "carerRelationship": "adult-child",
+          "carerCoResident": "no",
+          "careHoursPerWeek": 25
+        },
+        "recipient": {
+          "recipientIdentifier": "",
+          "recipientCondition": "dementia"
+        },
+        "items": {
+          "item1": null,
+          "item2": 2,
+          "item3": 2,
+          "item4": null,
+          "item5": 1,
+          "item6": 1,
+          "item7": null,
+          "item8": null,
+          "item9": 1,
+          "item10": 2,
+          "item11": 1,
+          "item12": 2,
+          "item13": null,
+          "item14": null,
+          "item15": null,
+          "item16": null,
+          "item17": 1,
+          "item18": null,
+          "item19": 1,
+          "item20": 2,
+          "item21": 1,
+          "item22": null
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "itemRatings": [
+          null,
+          2,
+          2,
+          null,
+          1,
+          1,
+          null,
+          null,
+          1,
+          2,
+          1,
+          2,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          1,
+          2,
+          1,
+          null
+        ],
+        "answeredTotal": 17,
+        "totalScore": 17,
+        "maxScore": 48,
+        "burdenBand": "high",
+        "provisional": false,
+        "firedItems": [
+          {
+            "id": "R-ITEM-2-SCORE",
+            "parameter": "item",
+            "points": 2,
+            "category": "item-score",
+            "description": "Item 2 (You feel that, because of the time you spend caring, you do not have enough time for yourself.) rated 2 of 4"
+          },
+          {
+            "id": "R-ITEM-3-SCORE",
+            "parameter": "item",
+            "points": 2,
+            "category": "item-score",
+            "description": "Item 3 (You feel stressed between caring for your relative and your other responsibilities.) rated 2 of 4"
+          },
+          {
+            "id": "R-ITEM-5-SCORE",
+            "parameter": "item",
+            "points": 1,
+            "category": "item-score",
+            "description": "Item 5 (You feel angry when you are around your relative.) rated 1 of 4"
+          },
+          {
+            "id": "R-ITEM-6-SCORE",
+            "parameter": "item",
+            "points": 1,
+            "category": "item-score",
+            "description": "Item 6 (You feel that your relative affects your relationships with other family members or friends in a negative way.) rated 1 of 4"
+          },
+          {
+            "id": "R-ITEM-9-SCORE",
+            "parameter": "item",
+            "points": 1,
+            "category": "item-score",
+            "description": "Item 9 (You feel strained when you are around your relative.) rated 1 of 4"
+          },
+          {
+            "id": "R-ITEM-10-SCORE",
+            "parameter": "item",
+            "points": 2,
+            "category": "item-score",
+            "description": "Item 10 (You feel that your health has suffered because of your involvement with your relative.) rated 2 of 4"
+          },
+          {
+            "id": "R-ITEM-11-SCORE",
+            "parameter": "item",
+            "points": 1,
+            "category": "item-score",
+            "description": "Item 11 (You feel that you do not have as much privacy as you would like because of your relative.) rated 1 of 4"
+          },
+          {
+            "id": "R-ITEM-12-SCORE",
+            "parameter": "item",
+            "points": 2,
+            "category": "item-score",
+            "description": "Item 12 (You feel that your social life has suffered because you are caring for your relative.) rated 2 of 4"
+          },
+          {
+            "id": "R-ITEM-17-SCORE",
+            "parameter": "item",
+            "points": 1,
+            "category": "item-score",
+            "description": "Item 17 (You feel that you have lost control of your life since your relative's illness.) rated 1 of 4"
+          },
+          {
+            "id": "R-ITEM-19-SCORE",
+            "parameter": "item",
+            "points": 1,
+            "category": "item-score",
+            "description": "Item 19 (You feel uncertain about what to do about your relative.) rated 1 of 4"
+          },
+          {
+            "id": "R-ITEM-20-SCORE",
+            "parameter": "item",
+            "points": 2,
+            "category": "item-score",
+            "description": "Item 20 (You feel that you should be doing more for your relative.) rated 2 of 4"
+          },
+          {
+            "id": "R-ITEM-21-SCORE",
+            "parameter": "item",
+            "points": 1,
+            "category": "item-score",
+            "description": "Item 21 (You feel that you could do a better job in caring for your relative.) rated 1 of 4"
+          },
+          {
+            "id": "R-TOTAL-SCORE",
+            "parameter": "total",
+            "points": 17,
+            "category": "total-score",
+            "description": "Summed ZBI-12 total 17 of 48"
+          },
+          {
+            "id": "R-BAND",
+            "parameter": "band",
+            "points": 0,
+            "category": "band-threshold",
+            "description": "Burden band derived from total: high"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SEVERE-BURDEN-001",
+            "category": "severe-burden",
+            "priority": "high",
+            "description": "ZBI-12 total 17 of 48 is at or above the high-burden cut-off (>= 17) — severe carer burden",
+            "suggestedAction": "Arrange urgent carer support and respite; screen and refer for carer mental-health support; consider the risk to the caring arrangement."
+          },
+          {
+            "id": "F-CARER-MENTAL-HEALTH-SCREEN-001",
+            "category": "carer-mental-health-screen",
+            "priority": "high",
+            "description": "Elevated carer burden — screen the carer for depression and anxiety",
+            "suggestedAction": "Screen the carer for depression and anxiety (for example PHQ-9 / GAD-7) and refer for carer mental-health support per the local pathway."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-ten-of-22",
+      "description": "Items 1 to 10 rated 3, the rest blank: the answered items sum to 30, so burden is at least mild to moderate. No total; one flag lists items 11 to 22.",
+      "state": {
+        "context": {
+          "practitionerName": "",
+          "practitionerRole": "social-care",
+          "assessedAt": "",
+          "careSetting": "community",
+          "instrumentForm": "zbi22"
+        },
+        "carer": {
+          "carerIdentifier": "",
+          "carerRelationship": "adult-child",
+          "carerCoResident": "no",
+          "careHoursPerWeek": 25
+        },
+        "recipient": {
+          "recipientIdentifier": "",
+          "recipientCondition": "dementia"
+        },
+        "items": {
+          "item1": 3,
+          "item2": 3,
+          "item3": 3,
+          "item4": 3,
+          "item5": 3,
+          "item6": 3,
+          "item7": 3,
+          "item8": 3,
+          "item9": 3,
+          "item10": 3,
+          "item11": null,
+          "item12": null,
+          "item13": null,
+          "item14": null,
+          "item15": null,
+          "item16": null,
+          "item17": null,
+          "item18": null,
+          "item19": null,
+          "item20": null,
+          "item21": null,
+          "item22": null
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "itemRatings": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "answeredTotal": 30,
+        "totalScore": null,
+        "maxScore": 88,
+        "burdenBand": "mild-to-moderate",
+        "provisional": true,
+        "firedItems": [
+          {
+            "id": "R-ITEM-1-SCORE",
+            "parameter": "item",
+            "points": 3,
+            "category": "item-score",
+            "description": "Item 1 (You feel that you are asked to do more for your relative than you should.) rated 3 of 4"
+          },
+          {
+            "id": "R-ITEM-2-SCORE",
+            "parameter": "item",
+            "points": 3,
+            "category": "item-score",
+            "description": "Item 2 (You feel that, because of the time you spend caring, you do not have enough time for yourself.) rated 3 of 4"
+          },
+          {
+            "id": "R-ITEM-3-SCORE",
+            "parameter": "item",
+            "points": 3,
+            "category": "item-score",
+            "description": "Item 3 (You feel stressed between caring for your relative and your other responsibilities.) rated 3 of 4"
+          },
+          {
+            "id": "R-ITEM-4-SCORE",
+            "parameter": "item",
+            "points": 3,
+            "category": "item-score",
+            "description": "Item 4 (You feel embarrassed by your relative's behaviour.) rated 3 of 4"
+          },
+          {
+            "id": "R-ITEM-5-SCORE",
+            "parameter": "item",
+            "points": 3,
+            "category": "item-score",
+            "description": "Item 5 (You feel angry when you are around your relative.) rated 3 of 4"
+          },
+          {
+            "id": "R-ITEM-6-SCORE",
+            "parameter": "item",
+            "points": 3,
+            "category": "item-score",
+            "description": "Item 6 (You feel that your relative affects your relationships with other family members or friends in a negative way.) rated 3 of 4"
+          },
+          {
+            "id": "R-ITEM-7-SCORE",
+            "parameter": "item",
+            "points": 3,
+            "category": "item-score",
+            "description": "Item 7 (You feel afraid about what the future holds for your relative.) rated 3 of 4"
+          },
+          {
+            "id": "R-ITEM-8-SCORE",
+            "parameter": "item",
+            "points": 3,
+            "category": "item-score",
+            "description": "Item 8 (You feel that your relative is dependent on you.) rated 3 of 4"
+          },
+          {
+            "id": "R-ITEM-9-SCORE",
+            "parameter": "item",
+            "points": 3,
+            "category": "item-score",
+            "description": "Item 9 (You feel strained when you are around your relative.) rated 3 of 4"
+          },
+          {
+            "id": "R-ITEM-10-SCORE",
+            "parameter": "item",
+            "points": 3,
+            "category": "item-score",
+            "description": "Item 10 (You feel that your health has suffered because of your involvement with your relative.) rated 3 of 4"
+          },
+          {
+            "id": "R-TOTAL-SCORE",
+            "parameter": "total",
+            "points": 30,
+            "category": "total-score",
+            "description": "Answered ZBI-22 items sum to 30; 12 unanswered, so there is no total"
+          },
+          {
+            "id": "R-BAND",
+            "parameter": "band",
+            "points": 0,
+            "category": "band-threshold",
+            "description": "Burden band from the answered items: at least mild-to-moderate"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Missing rating(s) for active item(s): 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 — there is no total until they are answered",
+            "suggestedAction": "Re-administer the outstanding item(s) and re-score."
           }
         ]
       }

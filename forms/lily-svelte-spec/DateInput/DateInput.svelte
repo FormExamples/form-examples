@@ -45,8 +45,6 @@
     // References:
     //   - MDN date input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date
 
-    import { untrack } from "svelte";
-    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
@@ -77,8 +75,6 @@
         "label" | "value" | "min" | "max" | "required" | "disabled"
     > = $props();
 
-    const initialValue = untrack(() => value);
-
     // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
     let element: HTMLInputElement | undefined = $state();
 
@@ -104,7 +100,5 @@
     {max}
     {required}
     {disabled}
-    defaultValue={initialValue}
     {...restProps}
-    {@attach inputReset(restProps.form, (field) => (value = field.value))}
 />

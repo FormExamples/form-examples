@@ -22,9 +22,11 @@ arterial pressure, lactate, base deficit) and by a specialist burns service.
   24 hours of a major burn.
 - **Users:** emergency physicians, burns and plastic-surgery teams, intensivists,
   anaesthetists, trauma nurses, and retrieval clinicians.
-- **Patients:** adults and children with significant thermal burns, typically
-  **≥ 15% total body surface area (TBSA)** in adults or **≥ 10%** in children,
-  where formal fluid resuscitation is indicated.
+- **Patients:** adults and children with significant thermal burns. Formal fluid
+  resuscitation usually starts at **≥ 15% total body surface area (TBSA)** in adults
+  or **≥ 10%** in children. Referral to a specialized burn service starts far lower:
+  **≥ 3%** in adults, **≥ 2%** in children, and any circumferential or full-thickness
+  burn.
 - **Not for:** definitive burns management, superficial (epidermal / simple
   erythema) burns which are excluded from the TBSA calculation, or as a
   substitute for specialist burns advice, airway assessment, or titration to
@@ -65,7 +67,10 @@ hoursSinceInjury      = (assessment time − time of injury) in hours
 remainingFirst8hHours = max(8 − hoursSinceInjury, 0)
 ```
 
-If more than 8 hours have already elapsed, the first phase is overdue: give the
+If the time of injury or of assessment is not known, the first-phase rate is
+withheld and shown as "Incomplete". It is not assumed that all 8 hours remain.
+
+If 8 hours or more have already elapsed, the first phase is overdue: give the
 outstanding first-phase volume as a priority and re-plan against the 24-hour
 total.
 
@@ -74,14 +79,15 @@ total.
 ```
 first8hRateMlPerHour  = remainingFirst8hHours > 0
                           ? first8hVolumeMl / remainingFirst8hHours
-                          : (overdue — give now)
+                          : (overdue — give now; or Incomplete when a time is missing)
 next16hRateMlPerHour  = next16hVolumeMl / 16
 ```
 
 **Titration target (urine output).** The formula only estimates a starting
 volume. Fluids are then titrated to a target **urine output** of **0.5–1.0
-mL/kg/h in adults** (commonly **1–2 mL/kg/h in children**, and higher for
-electrical / inhalational injury). Rising urine output allows the rate to be
+mL/kg/h in adults** and **1.0 mL/kg/h in children** (*Emergency Management of
+Severe Burns*, UK, 2024), and higher for electrical injury. A child also needs
+maintenance fluid, which this plan leaves out. Rising urine output allows the rate to be
 reduced; falling output prompts an increase and senior review.
 
 | Output | Meaning |
@@ -89,7 +95,7 @@ reduced; falling output prompts an increase and senior review.
 | `total24hVolumeMl` | total crystalloid for the first 24 h from injury |
 | `first8hVolumeMl` + `first8hRateMlPerHour` | first-phase volume and hourly rate over the remaining first-8-h window |
 | `next16hVolumeMl` + `next16hRateMlPerHour` | second-phase volume and hourly rate |
-| `targetUrineOutputMlPerHour` | titration endpoint band derived from weight |
+| `targetUrineOutputMlPerHour` | titration endpoint band derived from weight and age band |
 
 ## Assessment steps
 
@@ -134,7 +140,11 @@ Completed in order on a single continuous single-page wizard.
 - Lund C.C., Browder N.C. The estimation of areas of burns. *Surg Gynecol
   Obstet* 1944; 79:352–358.
 - American Burn Association. *Advanced Burn Life Support (ABLS) Provider Manual.*
-- National Network for Burn Care (UK). *National Burn Care Referral Guidance.*
+- National Network for Burn Care (UK). *National Burn Care Referral Guidance*
+  (2012).
+- Care of Burns in Scotland. *Paediatric guideline: Fluid resuscitation* (2024).
+- British Burn Association / ANZBA. *Emergency Management of Severe Burns*, UK, 19th
+  edition (2024).
 
 ## Verify
 

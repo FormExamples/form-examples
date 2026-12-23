@@ -1859,10 +1859,12 @@ components:
           - patient-overdue
           - age-outside-range
           - incomplete
+          - cytology-outstanding
           - other
           - ''
           description: 'Flag category: urgent-colposcopy, symptomatic-refer-regardless, missing-consent,
-            inadequate-sample, patient-overdue, age-outside-range, incomplete, or other.'
+            inadequate-sample, patient-overdue, age-outside-range, incomplete, cytology-outstanding, or
+            other.'
         priority:
           type: string
           enum:

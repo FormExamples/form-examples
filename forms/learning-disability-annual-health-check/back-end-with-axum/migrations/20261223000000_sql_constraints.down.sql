@@ -1,0 +1,2 @@
+ALTER TABLE "learning_disability_annual_health_check_grade_flags" DROP CONSTRAINT IF EXISTS "learning_disability_annual_health_check_grade_flags_ca_64ceebe0";
+ALTER TABLE "learning_disability_annual_health_check_grade_flags" ADD CONSTRAINT "learning_disability_annual_health_check_grade_flags_ca_64ceebe0" CHECK (category IN ( 'stomp', 'missing-screening-uptake', 'unaddressed-physical-health', 'no-health-action-plan', 'reasonable-adjustments-not-recorded', 'dysphagia-constipation-risk', 'incomplete', 'other', '' )) NOT VALID;

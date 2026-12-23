@@ -21,23 +21,28 @@
   const rows = $derived(
     sampleAssessmentRows.filter(
       (r) =>
-        (categoryFilter === '' || r.dmftCategory === categoryFilter) &&
+        (categoryFilter === '' || (r.dmftCategory || 'incomplete') === categoryFilter) &&
         (perioFilter === '' || r.periodontalStatus === perioFilter)
     )
   );
 
-  // SVAR DataGrid columns. The DMFT score and caries-risk category render
+  // SVAR DataGrid columns. The DMFT score and caries-experience group render
   // through the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },
     { id: 'patientName', header: 'Patient', sortable: true },
     { id: 'assessedDate', header: 'Assessed', sortable: true },
-    { id: 'dmftScore', header: 'DMFT', sortable: true },
+    {
+      id: 'dmftScore',
+      header: 'DMFT',
+      sortable: true,
+      format: (v: unknown) => (typeof v === 'number' ? String(v) : 'No total')
+    },
     {
       id: 'dmftCategory',
-      header: 'Caries risk',
+      header: 'Caries experience',
       sortable: true,
-      format: fmt((v: DMFTCategory) => dmftCategoryLabel(v))
+      format: (v: unknown) => (v ? dmftCategoryLabel(v as DMFTCategory) : 'Incomplete')
     },
 
     {
@@ -70,8 +75,8 @@
     <div>
       <h1 class="text-2xl font-bold text-base-content">Dental clinician dashboard</h1>
       <p class="mt-1 text-sm text-base-content/70">
-        DMFT score, caries-risk category, and periodontal status for assessed patients, computed by
-        the shared engine. Select a row to open the assessment.
+        DMFT score, caries-experience group, and periodontal status for assessed patients, computed
+        by the shared engine. Select a row to open the assessment.
       </p>
     </div>
     <a href="/dental-assessment/dental-assessments/new" class="button" data-variant="primary">
@@ -81,7 +86,7 @@
 
   <div class="mb-4 flex flex-wrap gap-4">
     <label class="text-sm">
-      <span class="mr-2 font-medium text-base-content/80">Caries risk</span>
+      <span class="mr-2 font-medium text-base-content/80">Caries experience</span>
       <select class="select inline-block w-auto" bind:value={categoryFilter}>
         <option value="">All</option>
         <option value="caries-free">Caries-Free</option>
@@ -90,6 +95,7 @@
         <option value="moderate">Moderate</option>
         <option value="high">High</option>
         <option value="very-high">Very High</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">

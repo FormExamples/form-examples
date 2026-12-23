@@ -22,8 +22,8 @@ export type CarerRelationship =
 export type CarerCoResident = 'yes' | 'no' | '';
 export type RecipientCondition = 'dementia' | 'chronic-illness' | 'disability' | 'other' | '';
 export type Band =
-  'little-or-none' | 'mild-to-moderate' | 'moderate-to-severe' | 'severe' | 'lower' | 'high';
-export type Priority = 'urgent' | 'high' | 'medium' | 'low';
+  'little-or-none' | 'mild-to-moderate' | 'moderate-to-severe' | 'severe' | 'lower' | 'high' | '';
+export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — assessment context. */
 export interface Context {
@@ -137,10 +137,15 @@ export interface ZaritItem {
 export interface GradingResult {
   /** Twenty-two entries, each 0..4 or null (missing → excluded from the total). */
   itemRatings: (number | null)[];
-  /** 0..88 (ZBI-22) or 0..48 (ZBI-12). */
-  totalScore: number;
+  /** Sum of the answered active items. */
+  answeredTotal: number;
+  /** 0..88 (ZBI-22) or 0..48 (ZBI-12); null while an item is blank. */
+  totalScore: number | null;
   maxScore: 88 | 48;
+  /** '' while withheld. */
   burdenBand: Band;
+  /** The band is the lowest still possible, because an item is blank. */
+  provisional: boolean;
   firedItems: FiredItem[];
   flaggedIssues: FlaggedIssue[];
   timestamp: string;

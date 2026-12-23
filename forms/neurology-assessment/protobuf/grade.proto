@@ -7,11 +7,11 @@ package form_examples.neurology_assessment;
 
 enum GradeNihssSeverityEnum {
   NIHSSSEVERITY_UNSPECIFIED = 0;
-  NIHSSSEVERITY_NO_STROKE_SYMPTOMS = 1;  // no_stroke_symptoms
-  NIHSSSEVERITY_MINOR = 2;  // minor
-  NIHSSSEVERITY_MODERATE = 3;  // moderate
-  NIHSSSEVERITY_MODERATE_TO_SEVERE = 4;  // moderate_to_severe
-  NIHSSSEVERITY_SEVERE = 5;  // severe
+  NIHSSSEVERITY_NO_STROKE_SYMPTOMS = 1;  // No stroke symptoms
+  NIHSSSEVERITY_MINOR_STROKE = 2;  // Minor stroke
+  NIHSSSEVERITY_MODERATE_STROKE = 3;  // Moderate stroke
+  NIHSSSEVERITY_MODERATE_TO_SEVERE_STROKE = 4;  // Moderate to severe stroke
+  NIHSSSEVERITY_SEVERE_STROKE = 5;  // Severe stroke
 }
 
 message Grade {
@@ -21,7 +21,7 @@ message Grade {
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
   string assessment_id = 5;  // UUID — uuid
   int32 nihss_total_score = 6;  // INTEGER
-  GradeNihssSeverityEnum nihss_severity = 7;  // VARCHAR(20)
+  GradeNihssSeverityEnum nihss_severity = 7;  // VARCHAR(30)
   int32 modified_rankin_score = 8;  // INTEGER
   int32 barthel_index = 9;  // INTEGER
   string graded_at = 10;  // TIMESTAMPTZ — iso 8601

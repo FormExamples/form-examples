@@ -54,9 +54,12 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    const { aq10Score, aq10CategoryLabel, firedRules } = calculateAQ10(assessment.data);
+    const { aq10Score, minimumScore, aq10CategoryLabel, firedRules } = calculateAQ10(
+      assessment.data
+    );
     assessment.result = {
       aq10Score,
+      minimumScore,
       aq10Category: aq10CategoryLabel,
       firedRules,
       additionalFlags: detectAdditionalFlags(assessment.data),

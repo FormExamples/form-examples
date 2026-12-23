@@ -25,8 +25,23 @@ export function escalationBandLabel(band: EscalationBand): string {
     case 'high':
       return 'High escalation';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Total for display. While items are unanswered it is a lower bound, not a result. */
+export function totalLabel(total: number | null, complete: boolean): string {
+  if (total === null) return '—';
+  return complete ? String(total) : `At least ${total}`;
+}
+
+/** Band for display, marked provisional while items are unanswered. */
+export function gradedBandLabel(band: EscalationBand, complete: boolean): string {
+  const label = escalationBandLabel(band);
+  if (band === '' || complete) return label;
+  return band === 'high'
+    ? `${label} (provisional)`
+    : `At least ${label.charAt(0).toLowerCase()}${label.slice(1)} (provisional)`;
 }
 
 /**

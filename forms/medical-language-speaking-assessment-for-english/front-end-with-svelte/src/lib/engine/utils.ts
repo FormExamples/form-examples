@@ -1,156 +1,40 @@
-import type { LinguisticCriteria, ClinicalCommunication, OetGrade, Outcome } from './types';
+import type { GradingResult, OETGrade } from './types.js';
 
-/** Maximum combined raw band total: 4×6 (linguistic) + 5×3 (communication). */
-export const LINGUISTIC_MAX = 24;
-export const COMMUNICATION_MAX = 15;
-export const RAW_MAX = LINGUISTIC_MAX + COMMUNICATION_MAX;
-
-/** Sum the four linguistic bands, treating unrated (null) criteria as 0. */
-export function linguisticTotal(c: LinguisticCriteria): number {
-  return (
-    (c.intelligibility ?? 0) +
-    (c.fluency ?? 0) +
-    (c.appropriatenessOfLanguage ?? 0) +
-    (c.resourcesOfGrammarAndExpression ?? 0)
-  );
-}
-
-/** Sum the five clinical-communication bands, treating unrated (null) as 0. */
-export function communicationTotal(c: ClinicalCommunication): number {
-  return (
-    (c.relationshipBuilding ?? 0) +
-    (c.understandingPatientPerspective ?? 0) +
-    (c.providingStructure ?? 0) +
-    (c.informationGathering ?? 0) +
-    (c.informationGiving ?? 0)
-  );
-}
-
-/** Scale a raw band total (0-39) to the OET 0-500 score. */
-export function rawToScore(rawTotal: number): number {
-  return Math.round((rawTotal / RAW_MAX) * 500);
-}
-
-/** Map an OET 0-500 score to its letter grade (per the published bands). */
-export function scoreToGrade(score: number): OetGrade {
-  if (score >= 450) return 'A';
-  if (score >= 350) return 'B';
-  if (score >= 300) return 'C+';
-  if (score >= 200) return 'C';
-  if (score >= 100) return 'D';
-  return 'E';
-}
-
-/** Registration outcome: grade A or B is a pass for most UK healthcare boards. */
-export function gradeOutcome(grade: OetGrade): Outcome {
-  return grade === 'A' || grade === 'B' ? 'pass' : 'refer';
-}
-
-/** Human-readable description of an OET grade. */
-export function gradeLabel(grade: OetGrade): string {
+/** What a grade means, in the words of spec section 3. */
+export function gradeLabel(grade: OETGrade): string {
   switch (grade) {
     case 'A':
-      return 'Grade A — High-level professional proficiency';
+      return 'High-level professional proficiency';
     case 'B':
-      return 'Grade B — Good professional proficiency';
+      return 'Good professional proficiency; the grade most UK regulators ask for';
     case 'C+':
-      return 'Grade C+ — Functional proficiency';
+      return 'Functional proficiency; below the grade most UK regulators ask for';
     case 'C':
-      return 'Grade C — Functional proficiency';
+      return 'Lower functional proficiency; further practice needed';
     case 'D':
-      return 'Grade D — Below functional threshold';
+      return 'Limited; well below the functional threshold';
     case 'E':
-      return 'Grade E — Below functional threshold';
-  }
-}
-
-/** Short grade label for compact contexts (e.g. dashboard cells). */
-export function gradeShort(grade: OetGrade): string {
-  return `Grade ${grade}`;
-}
-
-/** Lily status colour triple for an OET grade. */
-export function gradeColor(grade: OetGrade): string {
-  switch (grade) {
-    case 'A':
-    case 'B':
-      return 'bg-success text-success-content border-success';
-    case 'C+':
-    case 'C':
-      return 'bg-warning text-warning-content border-warning';
-    case 'D':
-    case 'E':
-      return 'bg-error text-error-content border-error';
-  }
-}
-
-/** Outcome label. */
-export function outcomeLabel(outcome: Outcome): string {
-  return outcome === 'pass' ? 'Pass' : 'Below threshold';
-}
-
-/** Outcome colour triple. */
-export function outcomeColor(outcome: Outcome): string {
-  return outcome === 'pass'
-    ? 'bg-success text-success-content border-success'
-    : 'bg-error text-error-content border-error';
-}
-
-// ──────────────────────────────────────────────
-// Report Badge severity helpers (fired-rule grade 1-4)
-// ──────────────────────────────────────────────
-
-/** Severity label for a fired-rule grade (used by the Badge component). */
-export function severityLabel(grade: number): string {
-  switch (grade) {
-    case 1:
-      return 'Minor';
-    case 2:
-      return 'Borderline';
-    case 3:
-      return 'Below threshold';
-    case 4:
-      return 'Severe weakness';
+      return 'Very limited; well below the functional threshold';
     default:
-      return `Grade ${grade}`;
+      return 'A criterion is not rated, so no grade is given';
   }
 }
 
-/** Severity colour triple for a fired-rule grade (used by the Badge component). */
-export function severityColor(grade: number): string {
-  switch (grade) {
-    case 1:
-      return 'bg-base-300 text-base-content border-base-300';
-    case 2:
-    case 3:
-      return 'bg-warning text-warning-content border-warning';
-    case 4:
-      return 'bg-error text-error-content border-error';
-    default:
-      return 'bg-base-300 text-base-content border-base-300';
-  }
+/** The grade as shown: "Grade B", "Grade C or lower", or "Incomplete". */
+export function gradeText(grading: Pick<GradingResult, 'grade' | 'provisional'>): string {
+  if (grading.grade === '') return 'Incomplete';
+  return grading.provisional && grading.grade !== 'E'
+    ? `Grade ${grading.grade} or lower`
+    : `Grade ${grading.grade}`;
 }
 
-/** Linguistic criterion band descriptor (0-6 scale). */
-export function linguisticBandLabel(band: number | null): string {
-  if (band === null) return 'Not rated';
-  if (band >= 5) return `${band} — Strong`;
-  if (band >= 4) return `${band} — Functional`;
-  if (band >= 3) return `${band} — Limited`;
-  return `${band} — Minimal`;
+/** A total out of its maximum, or "Incomplete". */
+export function scoreText(score: number | null, max: number): string {
+  return score === null ? 'Incomplete' : `${score} / ${max}`;
 }
 
-/** Communication criterion band descriptor (0-3 scale). */
-export function communicationBandLabel(band: number | null): string {
-  if (band === null) return 'Not rated';
-  switch (band) {
-    case 3:
-      return '3 — Adept';
-    case 2:
-      return '2 — Competent';
-    case 1:
-      return '1 — Partial';
-    default:
-      return '0 — Deficient';
-  }
+/** Up to eight names, then "and N more". */
+export function listItems(items: string[]): string {
+  if (items.length <= 8) return items.join(', ');
+  return `${items.slice(0, 8).join(', ')} and ${items.length - 8} more`;
 }

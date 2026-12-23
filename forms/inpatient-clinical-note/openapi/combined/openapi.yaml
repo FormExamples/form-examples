@@ -3752,7 +3752,7 @@ components:
           - critical
           - ''
           description: Acuity band as computed by the max-band engine, retained so that an author override
-            is visible in audit.
+            is visible in audit. Empty when nothing it needs is recorded.
         news2Total:
           type:
           - integer
@@ -3960,6 +3960,8 @@ components:
             computedAcuityBand:
               type: string
             acuityOverridden:
+              type: boolean
+            acuityProvisional:
               type: boolean
             componentStatuses:
               type: array

@@ -81,6 +81,8 @@ function urgencyClass(label) {
 }
 
 function ipssInRange(score, range) {
+  // An assessment with no total belongs to no range.
+  if (score === null) return false;
   switch (range) {
     case '0-7':   return score >= 0 && score <= 7;
     case '8-19':  return score >= 8 && score <= 19;
@@ -150,7 +152,7 @@ function compareRows(a, b) {
   }
 
   if (key === 'ipssScore') {
-    return ((av ?? 0) - (bv ?? 0)) * dir;
+    return ((av ?? -1) - (bv ?? -1)) * dir;
   }
 
   if (key === 'psaLevel') {
@@ -232,8 +234,8 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="ipss-score">${esc(row.ipssScore)}/35</span></td>
-      <td><span class="severity-badge ${severityClass(row.symptomSeverity)}">${esc(row.symptomSeverity)}</span></td>
+      <td><span class="ipss-score">${row.ipssScore === null ? 'No total' : `${esc(row.ipssScore)}/35`}</span></td>
+      <td><span class="severity-badge ${severityClass(row.symptomSeverity)}">${esc(row.symptomSeverity || 'Incomplete')}</span></td>
       <td><span class="psa-level">${esc(row.psaLevel)}</span></td>
       <td><span class="urgency-badge ${urgencyClass(row.referralUrgency)}">${esc(row.referralUrgency)}</span></td>
     `;

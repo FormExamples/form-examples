@@ -72,8 +72,8 @@ best possible outcome** (least symptomatic) and **0 is the worst**.
 | 1 | Usual knee pain severity | `oks_pain_severity` | Severe, always | None |
 | 2 | Washing and drying difficulty | `oks_washing_and_drying` | Impossible | No difficulty |
 | 3 | Getting in/out of a car or public transport | `oks_transport` | Impossible | No difficulty |
-| 4 | Walking distance before severe pain | `oks_walking_distance` | < 5 minutes / housebound | No pain, unlimited |
-| 5 | Pain sitting or lying | `oks_pain_sitting_or_lying` | Severe, always | None |
+| 4 | Walking time before pain becomes severe | `oks_walking_distance` | Not at all, or severe pain on walking | No pain, or more than 30 minutes |
+| 5 | Pain standing up from a chair after a meal | `oks_standing_from_chair` | Unbearable | Not at all painful |
 | 6 | Limping when walking | `oks_limping` | Severe, most of the time | Never / rarely |
 | 7 | Kneeling difficulty | `oks_kneeling` | Impossible | No difficulty |
 | 8 | Night pain frequency | `oks_night_pain_frequency` | Every night | Never |
@@ -109,6 +109,8 @@ X-ray (Kellgren & Lawrence, *Ann Rheum Dis* 1957).
 5. `mdt-review` — fallback for a mixed or borderline picture that satisfies
    none of the above (for example a high-severity OKS with a low Kellgren–
    Lawrence grade, or a general-health concern flagged in step 11).
+
+**Unanswered questions** ([`/spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)). A low score is a bad one, so an unanswered item must not count as 0. While any of the 12 items is unanswered the total is `null`; the engine reports `oksHighestPossible` (every unanswered item scored 4) and takes the band from it. `satisfactory` is withheld (`''`, shown as "Incomplete"); any other band is shown with `provisional: true` ("At least …"). The candidacy is given only when every total still possible leads to it; it is also withheld until it is recorded whether conservative measures are exhausted. A missing Kellgren–Lawrence grade routes to `mdt-review`, never to `not-indicated`. `F-INCOMPLETE-001` (medium) lists what is missing.
 
 ## 4. Inputs and outputs
 

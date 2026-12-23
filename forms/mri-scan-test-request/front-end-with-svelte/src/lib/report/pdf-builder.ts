@@ -8,7 +8,8 @@ import {
   contrastRenalLabel,
   triageTierLabel,
   recommendationLabel,
-  calculateAge
+  calculateAge,
+  atLeast
 } from '#lib/engine/utils.js';
 
 /** Builds the pdfmake document definition for the MRI request vetting report. */
@@ -76,9 +77,12 @@ export function buildPdfDocument(data: MriRequest, result: GradingResult): TDocu
             [
               field(
                 'A · Appropriateness',
-                `${result.appropriatenessScore}/9 — ${appropriatenessLabel(result.appropriatenessBand)}`
+                `${result.appropriatenessScore ?? '–'}/9 — ${appropriatenessLabel(result.appropriatenessBand)}`
               ),
-              field('B · MRI safety', mriSafetyLabel(result.mriSafetyBand))
+              field(
+                'B · MRI safety',
+                atLeast(mriSafetyLabel(result.mriSafetyBand), result.provisional)
+              )
             ],
             [
               field('B · Contrast / renal', contrastRenalLabel(result.contrastRenalFlag)),

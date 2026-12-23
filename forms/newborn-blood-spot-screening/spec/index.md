@@ -127,7 +127,10 @@ else                                               → 'all-not-suspected'
 ```
 
 **Referral status** is `urgent` when `overallOutcome == 'referral-required'`,
-`repeat` when `repeat-required`, otherwise `routine`.
+`repeat` when `repeat-required`, `''` when `incomplete`, otherwise `routine`.
+An outstanding result can still turn out to be `suspected`, so an incomplete screen
+has no referral status: both front ends show "Incomplete", never "no referral" (see
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)).
 
 **Sample quality** derived object: `{ adequate: sampleAdequacy == 'adequate',
 withinWindow, avoidableRepeat }` where `withinWindow = ageAtSampleDays != null
@@ -174,7 +177,7 @@ and time fields default to `null`.
     | 'repeat-required'
     | 'incomplete'
     | 'declined-only-outstanding';
-  referralStatus: 'routine' | 'repeat' | 'urgent';
+  referralStatus: 'routine' | 'repeat' | 'urgent' | '';
   sampleQuality: {
     adequate: boolean;
     withinWindow: boolean;

@@ -312,17 +312,17 @@ components:
           description: Timestamp when this row was updated.
         code:
           type: string
-          description: Human-readable rule code (e.g. DM-001). UNIQUE stable identifier used by application code and audit records.
+          description: Rule code (e.g. REBA-NECK). UNIQUE stable identifier used by application code and audit records.
         system:
           type: string
-          description: Body system or assessment category, e.g. Neck, Trunk, Workstation, Repetition, Manual Handling.
+          description: Part of the REBA worksheet, e.g. Neck, Trunk, Load, Coupling, Activity.
         description:
           type: string
           description: Human-readable description of the condition this rule detects.
         score:
           type: integer
           format: int32
-          description: REBA score contribution when the rule fires (0-15).
+          description: The most the item can score (0-15). The score given is on grading_fired_rule.
       required:
         - created_at
         - updated_at

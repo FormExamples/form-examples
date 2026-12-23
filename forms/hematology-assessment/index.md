@@ -1,16 +1,15 @@
 # Hematology Assessment
 
-Haematological evaluation covering complete blood count, coagulation studies, peripheral blood film, iron studies, haemoglobinopathy screening, bone-marrow review, transfusion history, and current treatment, producing a composite haematological risk classification.
+Haematological evaluation covering complete blood count, coagulation studies, peripheral blood film, iron studies, haemoglobinopathy screening, bone-marrow review, transfusion history, and current treatment, graded by the worst laboratory result.
 
 ## Scoring system
 
-- **Instrument**: CBC Interpretation + Haematological Risk Score
-- **Range**: Normal / Mild / Moderate / Severe abnormality
+- **Instrument**: worst laboratory result against its reference range. This is the form's own method, not a published score
+- **Range**: Normal / Mild / Moderate / Severe / Critical
 - **Categories**:
-  - Normal: All indices within reference range
-  - Mild: Isolated abnormality, non-urgent follow-up
-  - Moderate: Multi-line abnormality or coagulation disturbance requiring specialist review
-  - Severe: Pancytopenia, active bleeding diathesis, or haemolysis — urgent haematology referral
+  - Normal: every entered result is in range, and hemoglobin, white cells and platelets are entered
+  - Mild, Moderate, Severe: the worst result deviates by 1-20, 21-50 or 51-100 of 100
+  - Critical: a result crosses a critical limit (hemoglobin <7 g/dL, platelets <20, white cells <1.0 or >30 x10^9/L, INR >4.0, fibrinogen <100 mg/dL)
 
 ## Steps
 
@@ -31,7 +30,7 @@ Haematological evaluation covering complete blood count, coagulation studies, pe
 
 ```
 hematology-assessment/
-  front-end-with-svelte/
+  front-end-with-html/
   front-end-with-svelte/
   back-end-with-axum/
 ```

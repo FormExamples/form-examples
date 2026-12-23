@@ -16,10 +16,6 @@ A Svelte 5 headless component that renders `<input class="slider ..." type="rang
 
 All keyboard and drag behavior comes from the browser's native `<input type="range">`.
 
-If you narrow the range, the browser moves the thumb inside the new limits and `bind:value` follows it. The current limits also apply on reset.
-
-A form reset restores the initial number and updates `bind:value`. Supply `defaultValue` for a different reset value. Cancelling the reset preserves the current number.
-
 ## When to use it
 
 - Volume, brightness, zoom, opacity, or similar single-value numeric controls.

@@ -18,6 +18,7 @@ enum WaterlowPressureUlcerRiskAssessmentGradeRuleCategoryEnum {
   CATEGORY_MAJOR_SURGERY_TRAUMA = 9;  // major-surgery-trauma
   CATEGORY_MEDICATION = 10;  // medication
   CATEGORY_BAND = 11;  // band
+  CATEGORY_NUTRITION = 12;  // nutrition
 }
 
 message WaterlowPressureUlcerRiskAssessmentGradeRule {

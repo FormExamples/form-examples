@@ -48,9 +48,12 @@ A single logical assessment record. Fields default to `''` (text/enum) or `null`
 | `preferredLanguage` | text | language the EPDS was completed in |
 | `assistanceNeeded` | enum | none / interpreter / clinician-read / other |
 
-**Item responses.** Each item is stored as its **already-reverse-corrected**
-score, an integer 0–3 where higher = more symptomatic (see §4 for the
-option→score mapping).
+**Item responses.** The front ends hold the **printed option index** 0–3 (top to
+bottom) that the respondent chose, and the engine converts it to a score (§4). The
+SQL columns hold the **already-reverse-corrected** score, where higher = more
+symptomatic. Code that saves a front-end record must convert with
+`scoreForOption`: an unconverted item 10 would read "Never" (index 3) as the worst
+answer.
 
 | Field | Type | Item | Direction |
 | --- | --- | --- | --- |
@@ -75,24 +78,30 @@ Pure function, no I/O.
 **Option→score mapping.** Each item presents four ordered options `optionIndex`
 0..3 (top to bottom as printed). For **normal** items (1, 2, 4) the score equals
 the option index; for **reverse** items (3, 5, 6, 7, 8, 9, 10) the score is
-`3 - optionIndex`. The stored `item1..item10` values are the resulting 0–3
-scores, so the grader below operates directly on them.
+`3 - optionIndex`. An unanswered item scores `null`, never 0.
 
 ```
 itemScores = [item1, item2, item3, item4, item5,
-              item6, item7, item8, item9, item10]   // each 0..3, null → 0
+              item6, item7, item8, item9, item10]   // each 0..3 or null
 
-totalScore = sum(itemScores over non-null items)     // 0..30
+minimumScore = sum(answered itemScores)              // 0..30
+totalScore   = all ten answered ? minimumScore : null
 
-band = totalScore >= 13 ? 'likely'
-     : totalScore >= 10 ? 'possible'
-     :                    'lower'
+band = minimumScore >= 13 ? 'likely'
+     : minimumScore >= 10 ? 'possible'
+     : all ten answered   ? 'lower'
+     :                      ''                       // withheld, shown "Incomplete"
 
-selfHarmFlag = item10 != null && item10 > 0          // independent of total
+provisional  = band == 'possible' && minimumScore + 3 × unanswered >= 13
+
+selfHarmFlag = item10 == null ? null : item10 > 0    // independent of total
 ```
 
-- A missing item response contributes 0 to the total and raises a
-  data-completeness flag; the total can understate risk.
+- Unanswered items follow
+  [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md):
+  a total that can only be higher is shown as "At least N of 30", and the lower
+  band is given only when all ten items are answered.
+- An unanswered item 10 is never read as "Never".
 - `selfHarmFlag` is evaluated **regardless of the total** and always drives the
   urgent flagged issue in §5.
 
@@ -103,14 +112,16 @@ Emitted independently of the band, each with a priority:
 - **Self-harm risk** (urgent) — `item10 > 0`: any thoughts of self-harm; perform
   an immediate suicide / self-harm risk assessment and safeguarding action,
   **regardless of the total score**. Overrides all other bands.
-- **Likely depression** (high) — `totalScore >= 13`: positive at the specific
+- **Self-harm item unanswered** (high) — item 10 is blank: ask it now, before the
+  contact ends.
+- **Likely depression** (high) — `minimumScore >= 13`: positive at the specific
   threshold; arrange clinician assessment and refer per local pathway.
-- **Possible depression** (medium) — `totalScore >= 10`: positive at the
+- **Possible depression** (medium) — `minimumScore` 10–12: positive at the
   sensitive threshold; arrange further assessment and repeat / refer.
 - **Elevated anxiety** (low) — items 3, 4 and 5 sum high (anxiety subscale):
   consider perinatal anxiety alongside depression screening.
-- **Incomplete assessment** (low) — any of the ten item responses missing: score
-  may understate risk; re-administer the missing items.
+- **Incomplete assessment** (low) — any of the ten item responses missing:
+  names them; no total or lower band until they are answered.
 
 ## 6. Inputs and outputs
 
@@ -123,8 +134,10 @@ and time fields default to `null`.
 ```ts
 {
   itemScores: number[];        // ten entries, each 0..3
-  totalScore: number;          // 0..30
-  band: 'lower' | 'possible' | 'likely';
+  totalScore: number | null;   // 0..30; null until all ten items are answered
+  minimumScore: number;        // points from the answered items
+  band: 'lower' | 'possible' | 'likely' | '';   // '' = withheld
+  provisional: boolean;
   selfHarmFlag: boolean;       // item10 > 0
   firedItems: FiredItem[];
   flaggedIssues: FlaggedIssue[];
@@ -176,6 +189,10 @@ the baseline.
 ## 10. References
 
 - [`index.md`](../index.md) — form description and scoring details
+- Cox JL, Holden JM, Sagovsky R. Br J Psychiatry 1987;150:782–6 (the instrument)
+- Black Dog Institute, [EPDS and scoring guide](https://www.blackdoginstitute.org.au/wp-content/uploads/2020/04/edinburgh-postnatal-depression-scale.pdf)
+  (reverse-scored items, bands 10–12 and 13 or more, item 10 evaluated before the
+  person leaves)
 - [`AGENTS.md`](../AGENTS.md) — agent instructions
 - [`plan.md`](../plan.md) — implementation roadmap
 - [`tasks.md`](../tasks.md) — task tracking

@@ -44,7 +44,8 @@
           "familyHistoryBreastCancer": false,
           "breastImplants": false,
           "pregnancyOrLactating": "no",
-          "hormoneReplacementTherapy": false
+          "hormoneReplacementTherapy": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -63,6 +64,7 @@
         "twoWeekWaitRationale": "",
         "completenessPercent": 100,
         "priorityBand": "low",
+        "provisional": false,
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
         "firedRules": [
@@ -129,7 +131,8 @@
           "familyHistoryBreastCancer": false,
           "breastImplants": false,
           "pregnancyOrLactating": "no",
-          "hormoneReplacementTherapy": false
+          "hormoneReplacementTherapy": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -148,6 +151,7 @@
         "twoWeekWaitRationale": "NICE NG12: unexplained breast lump aged 30 or over.",
         "completenessPercent": 100,
         "priorityBand": "high",
+        "provisional": false,
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
         "firedRules": [
@@ -229,7 +233,8 @@
           "familyHistoryBreastCancer": false,
           "breastImplants": false,
           "pregnancyOrLactating": "pregnant",
-          "hormoneReplacementTherapy": false
+          "hormoneReplacementTherapy": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "",
@@ -248,6 +253,7 @@
         "twoWeekWaitRationale": "",
         "completenessPercent": 69,
         "priorityBand": "moderate",
+        "provisional": true,
         "recommendation": "query-referrer",
         "recommendationLabel": "Query the referrer",
         "firedRules": [
@@ -302,6 +308,108 @@
             "priority": "medium",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the examination should answer."
+          },
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The clinical-priority band depends on questions not yet answered: previous mammogram result.",
+            "suggestedAction": "Answer these questions before the request is accepted."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-screening-ideal-match",
+      "description": "The same request as \"routine-screening-ideal-match-complete\", but nobody has confirmed that the symptom and breast-history questions were asked. An unanswered safety question is not a pass, so the clinical-priority band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Alice",
+          "lastName": "Whitfield",
+          "dateOfBirth": "1966-04-12",
+          "nhsNumber": "943 476 5922",
+          "bodyMassIndex": 24.5
+        },
+        "request": {
+          "examType": "screening",
+          "primaryIndication": "routine-screening",
+          "laterality": "bilateral",
+          "clinicalQuestion": "Routine three-yearly NHS breast screening call.",
+          "relevantHistory": "No previous breast symptoms."
+        },
+        "symptoms": {
+          "symptomLump": false,
+          "symptomPain": false,
+          "symptomNippleDischarge": false,
+          "symptomSkinChange": false,
+          "symptomNippleInversion": false
+        },
+        "history": {
+          "previousMammogram": "normal",
+          "previousMammogramDate": "2023-04-10",
+          "familyHistoryBreastCancer": false,
+          "breastImplants": false,
+          "pregnancyOrLactating": "no",
+          "hormoneReplacementTherapy": false,
+          "screenComplete": false
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-10-01",
+          "setting": "screening-unit",
+          "siteName": "Riverbank Screening Unit",
+          "notes": "Routine screening round."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "triageTier": "routine",
+        "targetTimeframe": "Within 6 weeks (routine)",
+        "twoWeekWaitEligible": false,
+        "twoWeekWaitRationale": "",
+        "completenessPercent": 100,
+        "priorityBand": "",
+        "provisional": false,
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-ROUTINE-SCREENING-IDEAL",
+            "axis": "appropriateness",
+            "category": "routine-screening",
+            "description": "Requested screening mammography is the recommended examination for \"routine-screening\"."
+          },
+          {
+            "ruleId": "R-URGENCY-REQUESTED",
+            "axis": "urgency",
+            "category": "requested",
+            "description": "No NICE NG12 trigger fired; triage follows the requested urgency (routine)."
+          },
+          {
+            "ruleId": "R-PRIORITY-INCOMPLETE",
+            "axis": "priority",
+            "category": "unanswered",
+            "description": "Clinical-priority band withheld. Not answered: confirmation that the symptom and breast-history questions were all asked."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The clinical-priority band depends on questions not yet answered: confirmation that the symptom and breast-history questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

@@ -72,7 +72,9 @@
     <div
       class="mb-6 rounded-xl border-2 p-6 text-center {eligibilityColor(result.eligibilityStatus)}"
     >
-      <div class="text-3xl font-bold">{eligibilityLabel(result.eligibilityStatus)}</div>
+      <div class="text-3xl font-bold">
+        {result.provisional ? 'At least: ' : ''}{eligibilityLabel(result.eligibilityStatus)}
+      </div>
       {#if result.eligibilityStatus === 'temporarily-deferred' && result.deferralWindow}
         <div class="mt-2 text-sm">Deferral window: {result.deferralWindow}</div>
       {/if}
@@ -136,7 +138,7 @@
     {:else}
       <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
         <p class="text-sm text-base-content/70">
-          No deferral criteria triggered — donor is eligible based on the supplied answers.
+          No deferral criteria triggered by the answers given.
         </p>
       </div>
     {/if}

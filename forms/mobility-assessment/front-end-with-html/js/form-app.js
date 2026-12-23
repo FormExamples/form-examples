@@ -1,6 +1,6 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { calculateTinetti } from './tinetti-grader.js';
-import { emptyAssessment, tinettiCategory, tinettiCategoryClass, tugCategory } from './types.js';
+import { emptyAssessment, subscoreText, tinettiCategoryClass, tinettiCategoryText, tinettiScoreText, tugCategory } from './types.js';
 
 // Mobility Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -684,7 +684,7 @@ function renderStep5() {
   const card = sectionCard({
     stepNumber: 5,
     title: 'Gait Assessment (Tinetti)',
-    description: 'Tinetti Gait Test - 8 items, maximum 12 points.'
+    description: 'Tinetti Gait Test - 10 items, maximum 12 points.'
   });
 
   const hint = document.createElement('p');
@@ -697,18 +697,22 @@ function renderStep5() {
       label: '1. Initiation of Gait (0 = hesitancy/multiple attempts, 1 = no hesitancy)' },
     { field: 'stepLength', options: score01,
       label: '2. Step Length (right foot passes left) (0 = does not pass, 1 = passes)' },
+    { field: 'leftStepLength', options: score01,
+      label: '3. Step Length (left foot passes right) (0 = does not pass, 1 = passes)' },
     { field: 'stepHeight', options: score01,
-      label: '3. Step Height (right foot clears floor) (0 = does not clear, 1 = clears)' },
+      label: '4. Step Height (right foot clears floor) (0 = does not clear, 1 = clears)' },
+    { field: 'leftStepHeight', options: score01,
+      label: '5. Step Height (left foot clears floor) (0 = does not clear, 1 = clears)' },
     { field: 'stepSymmetry', options: score01,
-      label: '4. Step Symmetry (0 = unequal, 1 = equal)' },
+      label: '6. Step Symmetry (0 = unequal, 1 = equal)' },
     { field: 'stepContinuity', options: score01,
-      label: '5. Step Continuity (0 = stopping/discontinuity, 1 = continuous)' },
+      label: '7. Step Continuity (0 = stopping/discontinuity, 1 = continuous)' },
     { field: 'path', options: score02,
-      label: '6. Path (over 10 feet) (0 = marked deviation, 1 = mild deviation/uses aid, 2 = straight without aid)' },
+      label: '8. Path (over 10 feet) (0 = marked deviation, 1 = mild deviation/uses aid, 2 = straight without aid)' },
     { field: 'trunk', options: score02,
-      label: '7. Trunk (0 = marked sway/uses aid, 1 = no sway but flexion/arms spread, 2 = no sway/flexion/arm spread)' },
+      label: '9. Trunk (0 = marked sway/uses aid, 1 = no sway but flexion/arms spread, 2 = no sway/flexion/arm spread)' },
     { field: 'walkingStance', options: score01,
-      label: '8. Walking Stance (0 = heels apart, 1 = heels almost touching)' }
+      label: '10. Walking Stance (0 = heels apart, 1 = heels almost touching)' }
   ];
 
   for (const item of items) {
@@ -1015,10 +1019,12 @@ const TRACKED_FIELDS = [
   ['balanceAssessment', 'eyesClosed'],
   ['balanceAssessment', 'turning360'],
   ['balanceAssessment', 'sittingDown'],
-  // Gait Assessment (8 items)
+  // Gait Assessment (10 items)
   ['gaitAssessment', 'initiationOfGait'],
   ['gaitAssessment', 'stepLength'],
+  ['gaitAssessment', 'leftStepLength'],
   ['gaitAssessment', 'stepHeight'],
+  ['gaitAssessment', 'leftStepHeight'],
   ['gaitAssessment', 'stepSymmetry'],
   ['gaitAssessment', 'stepContinuity'],
   ['gaitAssessment', 'path'],
@@ -1238,10 +1244,9 @@ function renderReport() {
   if (!out) return;
 
   const {
-    tinettiTotal,
     balanceScore,
     gaitScore,
-    tinettiCategory: tinettiCategoryLabel,
+    tinettiCategory,
     firedRules,
     additionalFlags,
     timestamp
@@ -1300,18 +1305,18 @@ function renderReport() {
 
       <h3>Tinetti POMA Total</h3>
       <p class="tinetti-summary">
-        <span class="tinetti-score-badge ${tinettiCategoryClass(tinettiTotal)}">${tinettiTotal} / 28</span>
-        <span class="risk-level">${esc(tinettiCategoryLabel)}</span>
+        <span class="tinetti-score-badge ${tinettiCategoryClass(tinettiCategory)}">${esc(tinettiScoreText(lastResult))}</span>
+        <span class="risk-level">${esc(tinettiCategoryText(lastResult))}</span>
       </p>
 
       <div class="subscore-row">
         <div class="subscore-card">
           <div class="label">Balance subscore</div>
-          <div class="value">${balanceScore} / 16</div>
+          <div class="value">${esc(subscoreText(balanceScore, 16))}</div>
         </div>
         <div class="subscore-card">
           <div class="label">Gait subscore</div>
-          <div class="value">${gaitScore} / 12</div>
+          <div class="value">${esc(subscoreText(gaitScore, 12))}</div>
         </div>
       </div>
       ${tugLine}
@@ -1335,15 +1340,11 @@ function renderReport() {
 function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
-  const { tinettiTotal, balanceScore, gaitScore, tinettiCategoryLabel, firedRules } = calculateTinetti(state);
-  const additionalFlags = detectAdditionalFlags(state);
+  const { tinettiCategoryLabel, ...tinetti } = calculateTinetti(state);
   lastResult = {
-    tinettiTotal,
-    balanceScore,
-    gaitScore,
+    ...tinetti,
     tinettiCategory: tinettiCategoryLabel,
-    firedRules,
-    additionalFlags,
+    additionalFlags: detectAdditionalFlags(state),
     timestamp: new Date().toISOString()
   };
   renderReport();

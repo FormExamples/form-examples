@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import { OHS_ITEMS } from '#lib/config/ohs-items.js';
-import { CANDIDACY_LABELS, OHS_CATEGORY_LABELS } from '#lib/engine/grader.js';
+import { CANDIDACY_LABELS, ohsCategoryText, ohsTotalText } from '#lib/engine/grader.js';
 import type { GradingResult, HipReplacementSurgeryEvaluation } from '#lib/engine/types.js';
 import { titleCase } from '#lib/engine/utils.js';
 
@@ -74,7 +74,7 @@ export function buildPdfDocument(
         body: [
           [
             {
-              text: `${CANDIDACY_LABELS[result.finalCandidacy] ?? result.finalCandidacy} — ${OHS_CATEGORY_LABELS[result.ohsCategory] ?? result.ohsCategory}`,
+              text: `${CANDIDACY_LABELS[result.finalCandidacy] ?? result.finalCandidacy} — ${ohsCategoryText(result)}`,
               alignment: 'center',
               bold: true,
               fontSize: 13,
@@ -106,7 +106,7 @@ export function buildPdfDocument(
           ]),
           [
             { text: 'OHS total', bold: true },
-            { text: `${result.ohsTotal} / 48`, bold: true, alignment: 'right' }
+            { text: ohsTotalText(result), bold: true, alignment: 'right' }
           ]
         ]
       },

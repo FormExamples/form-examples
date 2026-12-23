@@ -14,7 +14,8 @@ export type PresentingComplaint = 'haematemesis' | 'coffee-ground' | 'melaena' |
 export type AgeBand = '16-39' | '40-59' | '60-74' | '75-plus' | '';
 export type Sex = 'female' | 'male' | 'intersex' | 'unknown' | '';
 export type YesNo = 'yes' | 'no' | '';
-export type RiskBand = 'very-low' | 'low-moderate' | 'high';
+/** '' = withheld: not enough answers to rule out a higher band. */
+export type RiskBand = '' | 'very-low' | 'low-moderate' | 'high';
 export type Priority = 'high' | 'medium' | 'low' | 'info';
 
 /** Step 1 — assessment context. */
@@ -123,12 +124,16 @@ export interface GradingResult {
   syncopePoint: 0 | 2;
   hepaticDiseasePoint: 0 | 2;
   cardiacFailurePoint: 0 | 2;
-  /** 0..23. */
-  gbsScore: number;
+  /** 0..23; null until every parameter is answered. */
+  gbsScore: number | null;
+  /** The total with every unanswered parameter counted as 0. */
+  minimumScore: number;
   riskBand: RiskBand;
   recommendedManagement: string;
   /** True only once all eight parameters are answered and sex is known. */
   complete: boolean;
+  /** Incomplete, but the band is already above very low and can only rise. */
+  provisional: boolean;
   firedRules: FiredRule[];
   flaggedIssues: FlaggedIssue[];
   timestamp: string;

@@ -7,7 +7,7 @@
 
 /**
  * Fluid-status classification emitted by the engine.
- * @typedef {'balanced' | 'positive' | 'negative' | 'oliguria'} FluidStatus
+ * @typedef {'balanced' | 'positive' | 'negative' | 'oliguria' | ''} FluidStatus
  */
 
 /**
@@ -30,7 +30,7 @@
  * @property {number} totalOutputMl                   - Σ output volumes (mL)
  * @property {number} netBalanceMl                    - intake − output (mL)
  * @property {number | null} urineOutputRateMlPerKgPerHour - mL/kg/h, or null
- * @property {FluidStatus} fluidStatus                - balanced | positive | negative | oliguria
+ * @property {FluidStatus} fluidStatus                - balanced | positive | negative | oliguria, or '' while incomplete
  * @property {string} chartStartAt                    - ISO date the chart started (yyyy-mm-dd)
  */
 

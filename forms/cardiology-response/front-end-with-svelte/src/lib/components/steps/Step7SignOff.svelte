@@ -10,6 +10,7 @@
   import Badge from '#lib/components/ui/Badge.svelte';
   import Alert from '#lib/components/ui/Alert.svelte';
   import { resultStore } from '#lib/stores/result.svelte.js';
+  import { missingForConclusion } from '#lib/engine/completeness-rules.js';
   import { calculateGrade } from '#lib/engine/grader.js';
   import {
     responseClassificationLabel,
@@ -24,6 +25,11 @@
 
   // Live preview of the four-axis grade as the response is edited.
   const preview = $derived(calculateGrade(d));
+  const incomplete = $derived(
+    missingForConclusion(d).length > 0
+      ? preview.flags.find((f) => f.flagId === 'F-INCOMPLETE-RESPONSE-001')
+      : undefined
+  );
 </script>
 
 <Fieldset legend="7. Sign-off">
@@ -49,6 +55,12 @@
         This response contains a critical result. Communicate it directly to the referrer, arrange
         urgent review, and record the communication below before signing.
       </p>
+    </Alert>
+  {/if}
+
+  {#if incomplete}
+    <Alert type="warning" role="status" heading="Response incomplete">
+      <p>{incomplete.description} Any result shown is provisional ("at least").</p>
     </Alert>
   {/if}
 

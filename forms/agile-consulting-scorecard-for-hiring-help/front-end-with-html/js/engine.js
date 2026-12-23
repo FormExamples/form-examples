@@ -1,14 +1,9 @@
-// Agile Consulting Scorecard for Hiring Help — pure scoring engine.
+// Agile Consulting Scorecard for Hiring Help — the items and the blank record.
 //
-// JavaScript port of front-end-with-svelte/src/lib/engine/score-grader.ts
-// (and the Axum back-end's scoring/{manifesto,principles}.rs), extracted
-// from the inline <script> in index.html so it can be imported headless
-// (bin/test-engines, bin/test-personas) as well as by the page.
-//
-// Sum-of-points: each `true` answer scores 1 (false and null score 0); the
-// 0-16 total maps to a band (0-4 low, 5 borderline, 6-10 medium, 11-16
-// high). Six readiness flags fire independently of the band. No DOM, no
-// side effects.
+// The scoring is in score-grader.js and the modules it imports, which are the
+// same as front-end-with-svelte/src/lib/engine/. No DOM, no side effects.
+
+import { gradeScorecard } from './score-grader.js';
 
 // The 16 items, in scorecard order.
 const ITEMS = [
@@ -49,19 +44,10 @@ const ITEMS = [
 const MANIFESTO_KEYS = ['m1', 'm2', 'm3', 'm4'];
 const PRINCIPLE_KEYS = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12'];
 
-const RECOMMENDATION = {
-  low:        "Don't hire agile help yet — focus on internal operations first.",
-  borderline: "Borderline — do your agile homework first; revisit in ~3 months.",
-  medium:     "Do your agile homework first; revisit the scorecard in ~3 months.",
-  high:       "Likely ready — trial an engagement and review in ~3 months.",
-};
-
 /**
- * Build a fresh, fully-blank scorecard in the shape the page exports
- * (exportJson) and gradeScorecard() consumes: every item `{ done: null,
- * evidence: '' }` (null = not yet attempted; false = explicit "no"; true =
- * explicit "yes"). `gradeScorecard(emptyScorecard())` scores 0 -> 'low'
- * with no flags (flags fire only on explicit false answers).
+ * A blank scorecard, in the shape the page exports and gradeScorecard() reads.
+ * Every item is `{ done: null, evidence: '' }`: null = not answered, false = an
+ * explicit "no", true = an explicit "yes".
  */
 function emptyScorecard() {
   const item = () => ({ done: null, evidence: '' });
@@ -69,8 +55,14 @@ function emptyScorecard() {
   for (const k of MANIFESTO_KEYS) manifesto[k] = item();
   for (const k of PRINCIPLE_KEYS) principles[k] = item();
   return {
-    organization: { organizationName: '', sector: '', sizeBand: '' },
-    respondent: { respondentName: '', respondentEmail: '', role: '' },
+    organization: {
+      organizationName: '', legalName: '', sector: '', sizeBand: '', headcount: null,
+      country: '', region: '', website: ''
+    },
+    respondent: {
+      respondentName: '', respondentEmail: '', respondentPhone: '', role: '',
+      department: '', seniority: '', timezone: '', preferredContact: ''
+    },
     assessment: { assessmentDate: '', status: 'draft' },
     manifesto,
     principles,
@@ -78,78 +70,4 @@ function emptyScorecard() {
   };
 }
 
-function answerToPoints(a) { return a === true ? 1 : 0; }
-
-function totalToBand(t) {
-  if (t <= 4) return 'low';
-  if (t === 5) return 'borderline';
-  if (t <= 10) return 'medium';
-  return 'high';
-}
-
-/** Readiness flags over the flat answers map { m1: true|false|null, … }. */
-function computeFlags(answers) {
-  const out = [];
-  if (answers.m4 === false) out.push({ p: 'high',
-    cat: 'no-senior-leadership-buyin',
-    text: 'No senior leader has read an agile change-management book and shared takeaways.' });
-  if (answers.m1 === false || answers.p1 === false) out.push({ p: 'high',
-    cat: 'no-customer-contact',
-    text: 'Customer-contact gap: leaders are not in regular conversation with customers, or NPS is not measured.' });
-  if (answers.m2 === false && answers.p7 === false) out.push({ p: 'high',
-    cat: 'no-working-software',
-    text: 'Neither "hello world" nor "fizz buzz" has been launched to production.' });
-  if (answers.p8 === false) out.push({ p: 'medium',
-    cat: 'no-sustainable-budget',
-    text: 'Less than 1 year of staff sustaining budget is secured.' });
-  if (answers.p11 === false) out.push({ p: 'medium',
-    cat: 'no-self-organization',
-    text: 'Self-organization Likert average is below "Agree".' });
-  if (answers.p12 === false) out.push({ p: 'medium',
-    cat: 'no-reflection-culture',
-    text: 'Leaders are not running or sharing retrospectives.' });
-  return out;
-}
-
-/** Flatten a scorecard's manifesto + principles items into { key: done }. */
-function answersOf(data) {
-  const answers = {};
-  for (const k of MANIFESTO_KEYS) answers[k] = data.manifesto && data.manifesto[k] ? data.manifesto[k].done : null;
-  for (const k of PRINCIPLE_KEYS) answers[k] = data.principles && data.principles[k] ? data.principles[k].done : null;
-  return answers;
-}
-
-/**
- * Composite grader over a scorecard (the exportJson shape).
- * @returns {{ scoreTotal: number, scoreBand: string, manifestoSubtotal: number,
- *   principlesSubtotal: number, recommendation: string,
- *   firedRules: { id: string, key: string, answer: boolean|null, points: number }[],
- *   additionalFlags: { p: string, cat: string, text: string }[] }}
- */
-function gradeScorecard(data) {
-  const answers = answersOf(data);
-  const manifestoSubtotal = MANIFESTO_KEYS.reduce((s, k) => s + answerToPoints(answers[k]), 0);
-  const principlesSubtotal = PRINCIPLE_KEYS.reduce((s, k) => s + answerToPoints(answers[k]), 0);
-  const scoreTotal = manifestoSubtotal + principlesSubtotal;
-  const scoreBand = totalToBand(scoreTotal);
-  const firedRules = ITEMS.map((item) => ({
-    id: 'R-' + item.key.toUpperCase(),
-    key: item.key,
-    answer: answers[item.key],
-    points: answerToPoints(answers[item.key]),
-  }));
-  return {
-    scoreTotal,
-    scoreBand,
-    manifestoSubtotal,
-    principlesSubtotal,
-    recommendation: RECOMMENDATION[scoreBand],
-    firedRules,
-    additionalFlags: computeFlags(answers),
-  };
-}
-
-export {
-  ITEMS, MANIFESTO_KEYS, PRINCIPLE_KEYS, RECOMMENDATION,
-  emptyScorecard, answerToPoints, totalToBand, computeFlags, answersOf, gradeScorecard
-};
+export { ITEMS, MANIFESTO_KEYS, PRINCIPLE_KEYS, emptyScorecard, gradeScorecard };

@@ -95,9 +95,18 @@ export interface AdditionalFlag {
   priority: 'high' | 'medium' | 'low';
 }
 
+/** '' = withheld: a pattern is unscored and the answers do not prove a raised risk. */
+export type RiskBand = 'low-risk' | 'moderate-risk' | 'at-risk' | '';
+
 export interface GradingResult {
-  fmsScore: number;
-  fmsCategory: string;
+  /** Null until all seven patterns are fully scored. */
+  totalScore: number | null;
+  highestPossibleScore: number;
+  fmsCategoryLabel: string;
+  riskBand: RiskBand;
+  /** The band is a minimum risk because patterns are unscored. */
+  provisional: boolean;
+  unansweredCount: number;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

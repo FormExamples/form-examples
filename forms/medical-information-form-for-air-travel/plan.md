@@ -26,7 +26,7 @@ final decision under the IATA Medical Manual.
   window) so the form is acceptable to the widest range of airlines.
 - **Max-grade composite scoring** — the worst-band finding sets the fitness
   band; safety flags fire independently and are listed in the report.
-- **Pure scoring engine** — `evaluateFitnessToFly()` is a pure function
+- **Pure scoring engine** — `evaluateFitness()` is a pure function
   with no side effects, fully unit-tested with Vitest.
 - **FHIR-first exchange** — the canonical interchange format is a FHIR R5
   Bundle (`Patient`, `Practitioner`, `Encounter`, `Observation`s,

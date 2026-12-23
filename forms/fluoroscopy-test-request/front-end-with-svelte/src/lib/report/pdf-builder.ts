@@ -7,7 +7,8 @@ import {
   triageTierLabel,
   recommendationLabel,
   studyTypeLabel,
-  indicationLabel
+  indicationLabel,
+  atLeast
 } from '#lib/engine/utils.js';
 
 type Margin = [number, number, number, number];
@@ -79,7 +80,7 @@ export function buildPdfDocument(
           body: [
             [
               field('A. Appropriateness', appropriatenessLabel(result.appropriatenessBand)),
-              field('B. Safety', safetyLabel(result.safetyBand))
+              field('B. Safety', atLeast(safetyLabel(result.safetyBand), result.provisional))
             ],
             [
               field('B. Radiation dose', radiationDoseLabel(result.radiationDoseBand)),

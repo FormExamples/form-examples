@@ -20,50 +20,48 @@ export function goldGradeOf(data: AssessmentData): GoldGrade {
   return 4;
 }
 
-/** Symptom axis: high when mMRC ≥ 2 or CAT ≥ 10, else low. */
+/**
+ * Symptom axis: high when mMRC ≥ 2 or CAT ≥ 10, else low. Either measure is
+ * enough on its own; '' when neither is recorded.
+ */
 export function symptomBurdenOf(data: AssessmentData): Axis {
-  const mmrc = data.symptoms.mmrcGrade;
-  const cat = data.symptoms.catScore;
-  const high =
-    (mmrc !== null && mmrc !== undefined && mmrc >= 2) ||
-    (cat !== null && cat !== undefined && cat >= 10);
-  return high ? 'high' : 'low';
+  const mmrc = data.symptoms.mmrcGrade ?? null;
+  const cat = data.symptoms.catScore ?? null;
+  if ((mmrc !== null && mmrc >= 2) || (cat !== null && cat >= 10)) return 'high';
+  return mmrc === null && cat === null ? '' : 'low';
 }
 
 /**
  * Exacerbation axis: high when ≥ 2 moderate or ≥ 1 hospitalised exacerbation in
- * the past 12 months, else low.
+ * the past 12 months. Low needs both counts; '' until they are recorded.
  */
 export function exacerbationRiskOf(data: AssessmentData): Axis {
-  const mod = data.exacerbations.exacerbationsLast12m;
-  const hosp = data.exacerbations.hospitalisationsLast12m;
-  const high =
-    (mod !== null && mod !== undefined && mod >= 2) ||
-    (hosp !== null && hosp !== undefined && hosp >= 1);
-  return high ? 'high' : 'low';
+  const moderate = data.exacerbations.exacerbationsLast12m ?? null;
+  const hospitalised = data.exacerbations.hospitalisationsLast12m ?? null;
+  if ((moderate !== null && moderate >= 2) || (hospitalised !== null && hospitalised >= 1)) {
+    return 'high';
+  }
+  return moderate === null || hospitalised === null ? '' : 'low';
 }
 
 /**
- * Whether any symptom or exacerbation datum has been recorded (needed before an
- * ABE group can be assigned).
+ * Whether group B could still become group E: symptoms are high but the
+ * exacerbation counts are not complete.
  */
-export function hasAxisData(data: AssessmentData): boolean {
-  const s = data.symptoms;
-  const e = data.exacerbations;
-  return (
-    s.mmrcGrade !== null ||
-    s.catScore !== null ||
-    e.exacerbationsLast12m !== null ||
-    e.hospitalisationsLast12m !== null
-  );
+export function abeGroupProvisional(data: AssessmentData): boolean {
+  return abeGroupOf(data) === 'B' && exacerbationRiskOf(data) === '';
 }
 
-/** Combined ABE assessment group. */
+/**
+ * Combined ABE assessment group. Group A needs both axes to be low; a group
+ * already reached is given at once; null while neither applies.
+ */
 export function abeGroupOf(data: AssessmentData): AbeGroup {
-  if (!hasAxisData(data)) return null;
-  if (exacerbationRiskOf(data) === 'high') return 'E';
-  if (symptomBurdenOf(data) === 'high') return 'B';
-  return 'A';
+  const exacerbation = exacerbationRiskOf(data);
+  const symptoms = symptomBurdenOf(data);
+  if (exacerbation === 'high') return 'E';
+  if (symptoms === 'high') return 'B';
+  return exacerbation === 'low' && symptoms === 'low' ? 'A' : null;
 }
 
 // ──────────────────────────────────────────────
@@ -138,6 +136,13 @@ export const copdRules: CopdRule[] = [
     description: 'Low symptom burden: mMRC < 2 and CAT < 10',
     evaluate: (d) => symptomBurdenOf(d) === 'low'
   },
+  {
+    id: 'R-SYMPTOM-UNGRADED-01',
+    section: 'symptom',
+    category: 'symptom-axis',
+    description: 'Neither mMRC nor CAT recorded — symptom burden cannot be assigned',
+    evaluate: (d) => symptomBurdenOf(d) === ''
+  },
 
   // ─── Exacerbation axis ────────────────────────────────────────
   {
@@ -156,6 +161,13 @@ export const copdRules: CopdRule[] = [
       'Low exacerbation risk: < 2 moderate and no hospitalised exacerbation in 12 months',
     evaluate: (d) => exacerbationRiskOf(d) === 'low'
   },
+  {
+    id: 'R-EXACERBATION-UNGRADED-01',
+    section: 'exacerbation',
+    category: 'exacerbation-axis',
+    description: 'Exacerbation counts not complete — exacerbation risk cannot be assigned',
+    evaluate: (d) => exacerbationRiskOf(d) === ''
+  },
 
   // ─── Combined ABE assessment group ────────────────────────────
   {
@@ -170,7 +182,15 @@ export const copdRules: CopdRule[] = [
     section: 'abe',
     category: 'abe-grouping',
     description: 'ABE group B: high symptom burden and low exacerbation risk',
-    evaluate: (d) => abeGroupOf(d) === 'B'
+    evaluate: (d) => abeGroupOf(d) === 'B' && !abeGroupProvisional(d)
+  },
+  {
+    id: 'R-ABE-GROUP-B-PROVISIONAL-01',
+    section: 'abe',
+    category: 'abe-grouping',
+    description:
+      'ABE group B at least: high symptom burden, but the exacerbation counts are not complete',
+    evaluate: (d) => abeGroupProvisional(d)
   },
   {
     id: 'R-ABE-GROUP-E-01',
@@ -183,7 +203,7 @@ export const copdRules: CopdRule[] = [
     id: 'R-ABE-UNGROUPED-01',
     section: 'abe',
     category: 'abe-grouping',
-    description: 'No symptom or exacerbation data recorded — ABE group cannot be assigned',
+    description: 'Symptom or exacerbation data missing — ABE group cannot be assigned',
     evaluate: (d) => abeGroupOf(d) === null
   }
 ];
@@ -207,7 +227,7 @@ export const coreComponents: Component[] = [
   {
     id: 'exacerbation-history',
     label: 'Exacerbation history',
-    present: (d) => d.exacerbations.exacerbationsLast12m !== null
+    present: (d) => exacerbationRiskOf(d) !== ''
   },
   {
     id: 'smoking-status',

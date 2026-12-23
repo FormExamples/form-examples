@@ -2123,13 +2123,26 @@ components:
           - high-risk-medication
           - capacity-concern
           - paediatric
-          - pregnancy
           - safeguarding
-          - malignant-hyperthermia
           - latex-allergy
           - sux-apnoea
           - pseudocholinesterase-deficiency
           - malnutrition-risk
+          - Airway
+          - Allergy
+          - Anticoagulation
+          - Aspiration Risk
+          - Cardiac
+          - Cognitive
+          - Endocrine
+          - Haematological
+          - Incomplete
+          - Infection Control
+          - Malignant Hyperthermia
+          - Pregnancy
+          - Previous Anaesthesia
+          - Procedure
+          - Respiratory
           - other
           - ''
           description: Flag category.

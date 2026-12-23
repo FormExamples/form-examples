@@ -35,10 +35,10 @@
 //! ```
 //! use cardiology_request_axum_crate::engine::{calculate_grade, CardiologyRequest};
 //!
-//! // An empty draft grades as usually-not-appropriate (no reason supplied).
+//! // An empty draft has no reason to judge, so its band is withheld.
 //! let request = CardiologyRequest::default();
 //! let grade = calculate_grade(&request);
-//! assert_eq!(grade.appropriateness_band, "usually-not-appropriate");
+//! assert_eq!(grade.appropriateness_band, "");
 //! ```
 //!
 // Always start with high quality coding conventions.

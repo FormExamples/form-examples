@@ -4,12 +4,12 @@ A button-triggered disclosure widget with `aria-expanded` and `aria-controls`. S
 
 ## What it is
 
-`Expander` is a richer alternative to the native `<details>` element. It uses a `<button>` trigger with `aria-expanded` and `aria-controls`, and a `<div role="region">` for the expandable content. The component uses `$props.id()` to keep the button and region linked across server rendering and hydration.
+`Expander` is a richer alternative to the native `<details>` element. It uses a `<button>` trigger with `aria-expanded` and `aria-controls`, and a `<div role="region">` for the expandable content. The component generates a unique ID via `Math.random()` so the button's `aria-controls` and the content's `id` stay in sync.
 
 ## What it does
 
 - Renders a wrapper `<div>` with a toggle `<button>` and conditionally rendered content region.
-- The button reports its state through `aria-expanded` and references the content with `aria-controls` while it is mounted.
+- Applies `aria-expanded` and `aria-controls` on the button.
 - Applies `role="region"` and `aria-label` on the content region.
 - Removes content from the DOM entirely when collapsed.
 - Binds `expanded` via `$bindable()`.
@@ -46,17 +46,13 @@ Bind `expanded` and pass a label and children.
 
 ## Props
 
-| Prop          | Type      | Default  | Description                                                                          |
-| ------------- | --------- | -------- | ------------------------------------------------------------------------------------ |
-| `class`       | `string`  | `""`     | CSS class appended to the base class.                                                |
-| `label`       | `string`  | required | Button label and region `aria-label`.                                                |
-| `expanded`    | `boolean` | `false`  | Whether the content is expanded. Bindable.                                           |
-| `focusOnOpen` | `boolean` | `false`  | Focus the first available control when opening. The first render leaves focus alone. |
-| `region`      | `boolean` | `true`   | Use a labelled region. Set this to false when the content already has its own name.  |
-| `trigger`     | `Snippet` | optional | Custom content for the trigger button.                                               |
-| `actions`     | `Snippet` | optional | Extra controls beside the trigger.                                                   |
-| `children`    | `Snippet` | required | Expandable content.                                                                  |
-| `...rest`     | `unknown` | —        | Additional HTML attributes on the wrapper.                                           |
+| Prop       | Type      | Default  | Description                                |
+| ---------- | --------- | -------- | ------------------------------------------ |
+| `class`    | `string`  | `""`     | CSS class appended to the base class.      |
+| `label`    | `string`  | required | Button label and region `aria-label`.      |
+| `expanded` | `boolean` | `false`  | Whether the content is expanded. Bindable. |
+| `children` | `Snippet` | required | Expandable content.                        |
+| `...rest`  | `unknown` | —        | Additional HTML attributes on the wrapper. |
 
 ## Usage
 
@@ -124,7 +120,7 @@ Bind `expanded` and pass a label and children.
 ## Accessibility
 
 - `aria-expanded` on the button reflects the state.
-- Collapsing the region returns focus to the button if focus was inside. Focus elsewhere stays in place.
+- `aria-controls` links the button to the content region's generated ID.
 - `role="region"` with `aria-label` makes the content a labelled landmark.
 - Content is removed from the DOM when collapsed (screen readers will not expose it).
 

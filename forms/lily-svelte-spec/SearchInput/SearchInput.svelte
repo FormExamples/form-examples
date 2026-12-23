@@ -47,8 +47,6 @@
     //   - MDN input type="search": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/search
     //   - WAI-ARIA Search Role: https://www.w3.org/WAI/ARIA/apg/patterns/search/
 
-    import { untrack } from "svelte";
-    import { syncIsolatedReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
@@ -76,30 +74,16 @@
     ) {
         onkeydown?.(event);
         const input = event.currentTarget;
-        if (
-            event.key !== "Escape" ||
-            event.defaultPrevented ||
-            event.isComposing ||
-            event.keyCode === 229 ||
-            event.repeat
-        )
-            return;
-        if (input.value === "" || input.matches(":disabled") || input.readOnly) return;
+        if (event.key !== "Escape" || event.defaultPrevented || event.isComposing) return;
+        if (input.value === "" || input.disabled || input.readOnly) return;
         event.preventDefault();
         event.stopPropagation();
         input.value = "";
-        input.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+        input.dispatchEvent(new Event("input", { bubbles: true }));
     }
 
     // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
-    const initialValue = untrack(() => value);
     let element: HTMLInputElement | undefined = $state();
-
-    $effect(() => {
-        if (element)
-            return syncIsolatedReset(element, (field) => (value = field.value), restProps.form)
-                ?.destroy;
-    });
 
     $effect(() =>
         warnMissingName(
@@ -119,7 +103,6 @@
     type="search"
     aria-label={label || undefined}
     bind:value
-    defaultValue={initialValue}
     {required}
     {disabled}
     onkeydown={handleKeydown}

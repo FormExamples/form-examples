@@ -307,9 +307,10 @@
  * @typedef {Object} GradingResult
  * @property {CompletenessStatus} status
  * @property {number} completenessPercent
- * @property {AcuityBand} acuityBand           - final band, after any override
- * @property {AcuityBand} computedAcuityBand   - what the engine computed
+ * @property {AcuityBand | ''} acuityBand      - final band, after any override
+ * @property {AcuityBand | ''} computedAcuityBand - what the engine computed; '' while "stable" is withheld
  * @property {boolean} acuityOverridden
+ * @property {boolean} acuityProvisional       - a scored item is missing, so the band could still rise
  * @property {number | null} news2Total        - the total the band was computed from
  * @property {number | null} news2DerivedTotal - derived from the seven parameters
  * @property {ComponentStatus[]} componentStatuses
@@ -613,8 +614,13 @@ function acuityLabel(band) {
     case 'watch': return 'Watch';
     case 'escalate': return 'Escalate';
     case 'critical': return 'Critical';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** The band as shown, for example "At least Watch" while an item is missing. */
+function acuityText(band, provisional) {
+  return `${provisional ? 'At least ' : ''}${acuityLabel(band)}`;
 }
 
 /** CSS class hint for the acuity badge (shared risk palette). */
@@ -687,6 +693,7 @@ export {
   statusLabel,
   statusClass,
   acuityLabel,
+  acuityText,
   acuityClass,
   acvpuLabel,
   vteStatusLabel,

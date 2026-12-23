@@ -24,6 +24,8 @@
 <recent_respiratory_infection>true</recent_respiratory_infection>
 <recent_mi_or_eye_abdominal_surgery>true</recent_mi_or_eye_abdominal_surgery>
 <suspected_active_tuberculosis>true</suspected_active_tuberculosis>
+<haemoptysis>true</haemoptysis>
+<screen_complete>true</screen_complete>
 <urgency>routine</urgency>
 <supervising_consultant></supervising_consultant>
 <requester_contact>07700900001</requester_contact>

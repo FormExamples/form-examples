@@ -1,0 +1,2 @@
+ALTER TABLE "centor_score_for_streptococcal_pharyngitis_grade_flags" DROP CONSTRAINT IF EXISTS "centor_score_for_streptococcal_pharyngitis_grade_flags_3a04727b";
+ALTER TABLE "centor_score_for_streptococcal_pharyngitis_grade_flags" ADD CONSTRAINT "centor_score_for_streptococcal_pharyngitis_grade_flags_3a04727b" CHECK (category IN ( 'airway-red-flag', 'quinsy', 'test-or-antibiotic', 'stewardship', 'incomplete', 'other', '' )) NOT VALID;

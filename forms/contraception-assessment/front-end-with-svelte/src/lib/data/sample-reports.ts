@@ -16,7 +16,8 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  ukmecCategory: UKMECCategory;
+  ukmecCategory: UKMECCategory | null;
+  provisional: boolean;
   preferredMethod: string;
   preferredMethodCategory: number | null;
   currentMethod: string;
@@ -83,7 +84,7 @@ function noRestriction(): AssessmentData {
   return d;
 }
 
-/** A UKMEC 2 assessment: mostly safe, controlled hypertension noted. */
+/** A UKMEC 2 assessment: heavy periods; a former smoker. */
 function advantagesOutweigh(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
@@ -92,7 +93,13 @@ function advantagesOutweigh(): AssessmentData {
     dateOfBirth: '1990-07-22',
     sex: 'female'
   };
-  d.reproductiveHistory = { ...d.reproductiveHistory, gravida: 2, para: 2, breastfeeding: 'no' };
+  d.reproductiveHistory = {
+    ...d.reproductiveHistory,
+    gravida: 2,
+    para: 2,
+    lastDeliveryDate: '2019-05-02',
+    breastfeeding: 'no'
+  };
   d.menstrualHistory = {
     ...d.menstrualHistory,
     cycleLength: 30,
@@ -157,7 +164,13 @@ function risksOutweigh(): AssessmentData {
     dateOfBirth: '1986-11-05',
     sex: 'female'
   };
-  d.reproductiveHistory = { ...d.reproductiveHistory, gravida: 3, para: 2, breastfeeding: 'no' };
+  d.reproductiveHistory = {
+    ...d.reproductiveHistory,
+    gravida: 3,
+    para: 2,
+    lastDeliveryDate: '2015-08-21',
+    breastfeeding: 'no'
+  };
   d.menstrualHistory = {
     ...d.menstrualHistory,
     cycleLength: 27,
@@ -226,7 +239,13 @@ function unacceptableRisk(): AssessmentData {
     dateOfBirth: '1982-05-18',
     sex: 'female'
   };
-  d.reproductiveHistory = { ...d.reproductiveHistory, gravida: 1, para: 1, breastfeeding: 'no' };
+  d.reproductiveHistory = {
+    ...d.reproductiveHistory,
+    gravida: 1,
+    para: 1,
+    lastDeliveryDate: '2012-10-30',
+    breastfeeding: 'no'
+  };
   d.menstrualHistory = {
     ...d.menstrualHistory,
     cycleLength: 29,
@@ -324,6 +343,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     patientName: s.patientName,
     assessedDate: s.assessedDate,
     ukmecCategory: g.overallHighestCategory,
+    provisional: g.provisional,
     preferredMethod: preferred ? (methodLabels[preferred] ?? preferred) : 'None',
     preferredMethodCategory: g.preferredMethodCategory,
     currentMethod: current ? (methodLabels[current] ?? current) : 'None',

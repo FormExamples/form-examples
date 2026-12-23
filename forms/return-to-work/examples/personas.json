@@ -121,6 +121,7 @@
         "computedFitness": "fit",
         "overridden": false,
         "restrictionPriority": "routine",
+        "provisional": false,
         "firedRules": [],
         "additionalFlags": []
       }
@@ -243,6 +244,7 @@
         "computedFitness": "may-be-fit",
         "overridden": false,
         "restrictionPriority": "restricted",
+        "provisional": false,
         "firedRules": [
           {
             "id": "RST-001",
@@ -390,8 +392,312 @@
         "computedFitness": "not-fit",
         "overridden": false,
         "restrictionPriority": "routine",
+        "provisional": false,
         "firedRules": [],
         "additionalFlags": []
+      }
+    },
+    {
+      "name": "safety-critical-driver-long-absence",
+      "description": "Restricted worker in a safety-critical, DVLA-notifiable role, absent 40 days with no occupational-health referral.",
+      "state": {
+        "clinician": {
+          "name": "Dr H Patel",
+          "role": "gp",
+          "registrationNumber": "GMC1234567",
+          "site": "Riverside Medical Practice",
+          "signature": "H Patel",
+          "date": "2025-06-01"
+        },
+        "patient": {
+          "nhsNumber": "4000000022",
+          "firstName": "David",
+          "lastName": "Okafor",
+          "dateOfBirth": "1985-09-22",
+          "sex": "male",
+          "phone": "07700900022",
+          "email": "david.okafor@example.com",
+          "employerName": "Logistics Co",
+          "employerOhContact": "oh@logisticsco.example.com"
+        },
+        "job": {
+          "jobTitle": "Warehouse operative",
+          "roleDescription": "Manual handling and order picking.",
+          "contractedHours": 40,
+          "shiftPattern": "rotating",
+          "safetyCritical": "yes",
+          "dvlaNotifiableRole": "yes",
+          "industrySector": "logistics"
+        },
+        "absence": {
+          "firstDayOfAbsence": "2025-04-14",
+          "totalDaysAbsent": 40,
+          "priorMed3Ref": "M3-2025-0012",
+          "previousSelfCertification": "no"
+        },
+        "diagnosis": {
+          "primaryDiagnosis": "Mechanical lower back pain.",
+          "diagnosisCode": "M54.5",
+          "comorbidConditions": "",
+          "mechanism": "injury",
+          "workplaceCause": "yes",
+          "riddorReference": "RIDDOR-2025-0456"
+        },
+        "treatment": {
+          "currentMedications": "Paracetamol as required.",
+          "ongoingTherapy": "Physiotherapy.",
+          "lastConsultationDate": "2025-05-28",
+          "recoveryTrajectory": "improving"
+        },
+        "functional": {
+          "mobility": "mildly-reduced",
+          "manualHandling": "significantly-reduced",
+          "cognition": "normal",
+          "mood": "normal",
+          "sleep": "mildly-reduced",
+          "pain": 4,
+          "drivingCapacity": "full",
+          "standingTolerance": "reduced",
+          "sittingTolerance": "reduced",
+          "screenTolerance": "full",
+          "adlIndependence": "independent"
+        },
+        "fitness": {
+          "outcome": "may-be-fit",
+          "clinicianConfidence": "moderate",
+          "validFrom": "2025-06-02",
+          "validTo": "2025-07-14",
+          "validWeeks": 6,
+          "reassessmentRequired": "yes"
+        },
+        "phasedReturn": {
+          "applicable": "yes",
+          "startHoursPerWeek": 20,
+          "targetFullHoursDate": "2025-07-14",
+          "daysPerWeek": 3,
+          "supportContact": "Line manager"
+        },
+        "adjustments": {
+          "alteredHours": true,
+          "amendedDuties": true,
+          "workplaceAdaptations": false,
+          "noHeavyLifting": true,
+          "liftingKgLimit": 5,
+          "noDriving": false,
+          "noOperatingMachinery": false,
+          "noWorkingAtHeight": false,
+          "noLoneWorking": false,
+          "noNightShifts": false,
+          "noPatientContact": false,
+          "sedentaryOnly": false,
+          "noExposure": "",
+          "screenBreakFrequency": "",
+          "workstationReviewRequired": "no",
+          "additionalAdjustments": "Light duties on return."
+        },
+        "followUp": {
+          "reviewClinic": "GP",
+          "reviewDate": "2025-07-10",
+          "ohReferralMade": "no",
+          "dvlaNotificationRequired": "no",
+          "employerOhNotified": "yes"
+        },
+        "signOff": {
+          "clinicianOverride": "no",
+          "overrideOutcome": "",
+          "overrideReason": "",
+          "finalNotes": "Phased return with lifting restriction and amended duties.",
+          "signature": "H Patel"
+        }
+      },
+      "expected": {
+        "fitnessStatement": "may-be-fit",
+        "computedFitness": "may-be-fit",
+        "overridden": false,
+        "restrictionPriority": "high-risk",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "RST-001",
+            "system": "Phased return",
+            "description": "Phased return to work in place",
+            "grade": 2
+          },
+          {
+            "id": "RST-002",
+            "system": "Hours",
+            "description": "Altered hours requested",
+            "grade": 2
+          },
+          {
+            "id": "RST-010",
+            "system": "Manual handling",
+            "description": "No heavy lifting",
+            "grade": 3
+          },
+          {
+            "id": "RST-014",
+            "system": "Duties",
+            "description": "Two or more adjustments combined",
+            "grade": 3
+          },
+          {
+            "id": "RST-025",
+            "system": "Safety-critical",
+            "description": "Safety-critical role with active restriction",
+            "grade": 4
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-SAFETY-001",
+            "category": "Safety-critical role",
+            "message": "Safety-critical role with an active restriction — formal risk assessment required.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-DVLA-001",
+            "category": "DVLA",
+            "message": "DVLA-notifiable role — confirm fitness to drive and notification status.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-OH-001",
+            "category": "Occupational health",
+            "message": "Absence of 40 days with no occupational-health referral.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outcome-not-chosen",
+      "description": "An office worker recovering well, but the clinician has not chosen a fitness outcome or answered about a phased return — expect no fitness statement and no priority, never \"not fit\" or \"routine\" by default.",
+      "state": {
+        "clinician": {
+          "name": "Dr H Patel",
+          "role": "gp",
+          "registrationNumber": "GMC1234567",
+          "site": "Riverside Medical Practice",
+          "signature": "H Patel",
+          "date": "2025-06-01"
+        },
+        "patient": {
+          "nhsNumber": "4000000011",
+          "firstName": "Sarah",
+          "lastName": "Nolan",
+          "dateOfBirth": "1990-05-14",
+          "sex": "female",
+          "phone": "07700900011",
+          "email": "sarah.nolan@example.com",
+          "employerName": "Acme Ltd",
+          "employerOhContact": ""
+        },
+        "job": {
+          "jobTitle": "Administrator",
+          "roleDescription": "Office-based administrative work.",
+          "contractedHours": 37,
+          "shiftPattern": "days",
+          "safetyCritical": "no",
+          "dvlaNotifiableRole": "no",
+          "industrySector": "office"
+        },
+        "absence": {
+          "firstDayOfAbsence": "2025-05-06",
+          "totalDaysAbsent": 14,
+          "priorMed3Ref": "",
+          "previousSelfCertification": "yes"
+        },
+        "diagnosis": {
+          "primaryDiagnosis": "Viral labyrinthitis, resolved.",
+          "diagnosisCode": "H83.0",
+          "comorbidConditions": "",
+          "mechanism": "illness",
+          "workplaceCause": "no",
+          "riddorReference": ""
+        },
+        "treatment": {
+          "currentMedications": "None.",
+          "ongoingTherapy": "None.",
+          "lastConsultationDate": "2025-05-30",
+          "recoveryTrajectory": "full-recovery"
+        },
+        "functional": {
+          "mobility": "normal",
+          "manualHandling": "normal",
+          "cognition": "normal",
+          "mood": "normal",
+          "sleep": "normal",
+          "pain": 0,
+          "drivingCapacity": "full",
+          "standingTolerance": "full",
+          "sittingTolerance": "full",
+          "screenTolerance": "full",
+          "adlIndependence": "independent"
+        },
+        "fitness": {
+          "outcome": "",
+          "clinicianConfidence": "high",
+          "validFrom": "2025-06-02",
+          "validTo": "",
+          "validWeeks": null,
+          "reassessmentRequired": "no"
+        },
+        "phasedReturn": {
+          "applicable": "",
+          "startHoursPerWeek": null,
+          "targetFullHoursDate": "",
+          "daysPerWeek": null,
+          "supportContact": ""
+        },
+        "adjustments": {
+          "alteredHours": false,
+          "amendedDuties": false,
+          "workplaceAdaptations": false,
+          "noHeavyLifting": false,
+          "liftingKgLimit": null,
+          "noDriving": false,
+          "noOperatingMachinery": false,
+          "noWorkingAtHeight": false,
+          "noLoneWorking": false,
+          "noNightShifts": false,
+          "noPatientContact": false,
+          "sedentaryOnly": false,
+          "noExposure": "",
+          "screenBreakFrequency": "",
+          "workstationReviewRequired": "",
+          "additionalAdjustments": ""
+        },
+        "followUp": {
+          "reviewClinic": "",
+          "reviewDate": "",
+          "ohReferralMade": "no",
+          "dvlaNotificationRequired": "no",
+          "employerOhNotified": "no"
+        },
+        "signOff": {
+          "clinicianOverride": "no",
+          "overrideOutcome": "",
+          "overrideReason": "",
+          "finalNotes": "Fit to resume full duties.",
+          "signature": "H Patel"
+        }
+      },
+      "expected": {
+        "fitnessStatement": "",
+        "computedFitness": "",
+        "overridden": false,
+        "restrictionPriority": "",
+        "provisional": false,
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Not yet answered: fitness outcome, phased return. The fitness statement and restriction priority are not final until these are answered.",
+            "priority": "medium"
+          }
+        ]
       }
     }
   ]

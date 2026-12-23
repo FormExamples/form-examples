@@ -1,15 +1,5 @@
-import type { AssessmentData, FlaggedIssue, GradingResult } from './types';
-
-// The six core category inputs (build, skin, sex, age, continence, mobility)
-// used for the completeness check. Each is [section, field].
-const CORE_INPUTS: [keyof AssessmentData, string][] = [
-  ['core', 'buildWeightForHeight'],
-  ['core', 'skinType'],
-  ['identification', 'sex'],
-  ['identification', 'ageBand'],
-  ['core', 'continence'],
-  ['core', 'mobility']
-];
+import type { FlaggedIssue, AssessmentData, GradingResult } from './types';
+import { chosenOptions } from './waterlow-rules';
 
 /**
  * Detect clinician-facing safety flags (red flags), independent of the numeric
@@ -22,14 +12,19 @@ const CORE_INPUTS: [keyof AssessmentData, string][] = [
  *                                              or skinType is discoloured / broken
  *   - Multiple special risk factors (medium) — two or more of the four
  *                                              special-risk groups contribute points
- *   - Incomplete assessment (low)            — any core category input missing
+ *   - Nutrition referral (medium)            — malnutrition screening score > 2
+ *   - Incomplete assessment (low)            — any scored category blank
  *
  * Rows mirror the `waterlow_pressure_ulcer_risk_assessment_grade_flag` SQL
  * table (flag_id, category, priority, description, suggested_action).
  */
 export function detectFlaggedIssues(data: AssessmentData, grade: GradingResult): FlaggedIssue[] {
   const flags: FlaggedIssue[] = [];
-  const score = grade.waterlowScore;
+
+  // Blank categories can only raise the total, so a threshold that the answered ones
+  // already reach is reached whatever the blank ones say.
+  const score = grade.answeredPoints;
+  const scoreText = grade.waterlowScore === null ? `at least ${score}` : `${score}`;
 
   // ─── Very high risk (HIGH) ──────────────────────────────────
   if (score >= 20) {
@@ -37,7 +32,7 @@ export function detectFlaggedIssues(data: AssessmentData, grade: GradingResult):
       id: 'F-VERY-HIGH-RISK-001',
       category: 'very-high-risk',
       priority: 'high',
-      description: `Very high pressure-ulcer risk — Waterlow score ${score} (20 or more)`,
+      description: `Very high pressure-ulcer risk — Waterlow score ${scoreText} (20 or more)`,
       suggestedAction:
         'Institute a high-specification dynamic support surface, frequent repositioning, and an urgent tissue-viability review; treat reversible factors (nutrition, moisture, perfusion).'
     });
@@ -47,7 +42,7 @@ export function detectFlaggedIssues(data: AssessmentData, grade: GradingResult):
       id: 'F-HIGH-RISK-001',
       category: 'high-risk',
       priority: 'high',
-      description: `High pressure-ulcer risk — Waterlow score ${score} (15-19)`,
+      description: `High pressure-ulcer risk — Waterlow score ${scoreText} (15-19)`,
       suggestedAction:
         'Escalate to an alternating-pressure / dynamic support surface, increase repositioning frequency, and refer to tissue viability with a formal skin-care plan.'
     });
@@ -57,17 +52,18 @@ export function detectFlaggedIssues(data: AssessmentData, grade: GradingResult):
       id: 'F-AT-RISK-001',
       category: 'at-risk',
       priority: 'medium',
-      description: `At risk of pressure ulceration — Waterlow score ${score} (10-14)`,
+      description: `At risk of pressure ulceration — Waterlow score ${scoreText} (10-14)`,
       suggestedAction:
         'Introduce a pressure-redistributing foam mattress and cushion, document a repositioning schedule, and review nutrition and continence.'
     });
   }
 
   // ─── Existing pressure damage (HIGH) ────────────────────────
+  const skin = chosenOptions(data.core.skinType);
   const damaged =
     data.special.existingPressureDamage === 'yes' ||
-    data.core.skinType === 'discoloured' ||
-    data.core.skinType === 'broken';
+    skin.includes('discoloured') ||
+    skin.includes('broken');
   if (damaged) {
     flags.push({
       id: 'F-EXISTING-PRESSURE-DAMAGE-001',
@@ -77,6 +73,17 @@ export function detectFlaggedIssues(data: AssessmentData, grade: GradingResult):
         'Existing pressure damage indicated (recorded damage, or discoloured / broken skin) — the skin is already compromised',
       suggestedAction:
         'Grade and treat the pressure ulcer with a validated category (EPUAP/NPIAP); do not rely on prevention alone.'
+    });
+  }
+
+  // ─── Nutrition referral (MEDIUM) ────────────────────────────
+  if (grade.nutritionPoints > 2) {
+    flags.push({
+      id: 'F-NUTRITION-REFERRAL-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Malnutrition screening score ${grade.nutritionPoints} (more than 2)`,
+      suggestedAction: 'Refer for nutrition assessment or intervention.'
     });
   }
 
@@ -99,18 +106,14 @@ export function detectFlaggedIssues(data: AssessmentData, grade: GradingResult):
   }
 
   // ─── Incomplete assessment (LOW) ────────────────────────────
-  let missing = 0;
-  for (const [section, field] of CORE_INPUTS) {
-    const obj = data[section] as unknown as Record<string, string>;
-    if (obj[field] === '' || obj[field] == null) missing++;
-  }
-  if (missing > 0) {
+  const unanswered = grade.unansweredCategories;
+  if (unanswered.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-001',
       category: 'incomplete',
       priority: 'low',
-      description: `${missing} core category input(s) unanswered — the score may understate risk`,
-      suggestedAction: 'Complete the outstanding core categories and re-score.'
+      description: `Unanswered: ${unanswered.join(', ')} — there is no total until they are answered`,
+      suggestedAction: 'Complete the outstanding categories and re-score.'
     });
   }
 

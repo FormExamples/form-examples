@@ -12,6 +12,7 @@
     (value: unknown, row: DataGridRow): string =>
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
+  import type { RiskBand } from '#lib/engine/types.js';
   import { riskBandLabel, careSettingLabel } from '#lib/engine/utils.js';
 
   const plural = 'waterlow-pressure-ulcer-risk-assessments';
@@ -59,14 +60,15 @@
     {
       id: 'waterlowScore',
       header: 'Waterlow',
-      sortable: true
+      sortable: true,
+      format: (v: unknown) => (v === null ? 'No total' : String(v))
     },
 
     {
       id: 'riskBand',
       header: 'Risk band',
       sortable: true,
-      format: fmt((v: string) => riskBandLabel(v as never))
+      format: (v: unknown) => riskBandLabel(v as RiskBand)
     },
     {
       id: 'existingDamage',

@@ -16,15 +16,36 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-- **Instrument**: GAF Scale (Global Assessment of Functioning)
+- **Instrument**: Global Assessment of Functioning (GAF), DSM-IV-TR Axis V
+- **Method**: the clinician rates it from 1 to 100, using the worse of symptom severity and functioning. The form records the rating. It never computes it.
 - **Range**: 1-100
 - **Categories**: 91-100 = Superior functioning, 81-90 = Absent or minimal symptoms, 71-80 = Transient symptoms, 61-70 = Mild symptoms, 51-60 = Moderate symptoms, 41-50 = Serious symptoms, 31-40 = Major impairment, 21-30 = Serious impairment, 11-20 = Some danger, 1-10 = Persistent danger
+- **Outside 1-100, or not a whole number**: treated as not rated. The scale reserves 0 for "inadequate information".
+
+### Engine output
+
+- `gafScore`: the clinician's rating, or `null`.
+- `gafBand`: `'91-100'` down to `'1-10'`, or `''`. With no rating, both front ends show "Incomplete".
+- `firedRules[]`: findings from the other sections for the clinician to weigh. They carry no points, because the GAF has no additive formula.
+
+### GAF flags
+
+| ID | When | Priority |
+| --- | --- | --- |
+| `FLAG-GAF-001` | No valid rating | medium |
+| `FLAG-GAF-002` | Suicidal ideation is recorded and the rating is above 50. The scale names suicidal ideation as an example of the 41-50 band | high |
+
+Safety flags do not depend on the rating, and fire as soon as their answer is given.
+
+**Source.** American Psychiatric Association, *DSM-IV-TR* (2000), p. 34. The band wording was checked against the [Physiopedia summary](https://www.physio-pedia.com/Global_Assessment_of_Functioning_Scale). DSM-5 dropped the GAF in 2013; see [`doc/scoring-rules.md`](../doc/scoring-rules.md).
+
+**Storage.** The rating belongs in `grade.gaf_score`, which is `NOT NULL` with a `CHECK` of 1 to 100, so an unrated assessment cannot be stored yet. The rationale has no column.
 
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (15 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.
 
-**Outputs.** A grading object emitted by the engine: scoring result (per the instrument named in §3), `firedRules[]`, `additionalFlags[]`, and a clinical / administrative report. Rendered as HTML in the browser, exported as PDF via the SvelteKit endpoint, and convertible to FHIR R5 Bundle, XML, JSON, CSV, or TSV.
+**Outputs.** A grading object emitted by the engine: the recorded GAF (§3), `firedRules[]`, `additionalFlags[]`, and a clinical / administrative report. Rendered as HTML in the browser, exported as PDF via the SvelteKit endpoint, and convertible to FHIR R5 Bundle, XML, JSON, CSV, or TSV.
 
 ## 5. Artefacts
 

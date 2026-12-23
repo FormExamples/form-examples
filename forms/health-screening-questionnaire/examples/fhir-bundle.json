@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:health-screening-questionnaire",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:health-screening-questionnaire",
                   "code": "name",
                   "display": "Name"
                 }
@@ -227,7 +215,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Health Screening Questionnaire grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Parq Plus Clearance: cleared; Audit C Score: 5; Audit C Band: low; Computed Risk Band: low; Final Risk Band: low; Computed Recommendation: clear-to-proceed; Final Recommendation: clear-to-proceed; Override Reason: Example text.; Notes: Example text.; Signed By Name: Example; Signed At: 2026-04-09T10:00:00+00:00"
+        "summary": "Parq Plus Clearance: cleared; Audit C Score: 5; Audit C Band: low; Computed Risk Band: low; Final Risk Band: low; Computed Recommendation: clear-to-proceed; Final Recommendation: clear-to-proceed; Override Reason: Example text.; Notes: Example text.; Signed By Name: Example; Signed At: 2026-04-09T10:00:00+00:00"
       }
     },
     {

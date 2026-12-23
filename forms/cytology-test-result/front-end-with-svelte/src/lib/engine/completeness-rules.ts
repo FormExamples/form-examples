@@ -75,3 +75,35 @@ export function gradeCompleteness(r: CytologyResult): {
   const reportCompletenessPercent = Math.round((presentCount / sections.length) * 100);
   return { reportCompletenessPercent, firedRules };
 }
+
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems: { label: string; recorded: (r: CytologyResult) => boolean }[] = [
+  {
+    label: 'specimen adequacy',
+    recorded: (r) => r.specimenAdequacy !== ''
+  },
+  {
+    label: 'microscopic description',
+    recorded: (r) => r.microscopicDescription.trim() !== ''
+  },
+  {
+    label: 'result category or diagnosis',
+    recorded: (r) => r.cytologyResultCategory.trim() !== '' || r.diagnosis.trim() !== ''
+  },
+  {
+    label: 'HPV result for a cervical sample',
+    recorded: (r) => r.specimenType !== 'cervical-smear' || r.hpvResult !== ''
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/** Labels of the items still to be recorded before the report can support a normal result. */
+export function missingForConclusion(r: CytologyResult): string[] {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}

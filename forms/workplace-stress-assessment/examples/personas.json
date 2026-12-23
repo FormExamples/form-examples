@@ -6,7 +6,7 @@
     "state",
     "result.domains"
   ],
-  "note": "Realistic filled-in states in the HSE Management Standards engine's shape. Each item is 1-5; negatively-worded (reverse-scored) items are transformed via (6 - raw) so a higher domain mean is always more favourable. Each domain mean is classified against HSE percentile benchmarks (low = good, then moderate, high, very-high); overall risk = the worst domain category. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\",\"result.domains\"], mirroring form-app.js's call detectAdditionalFlags(state, grading.domains); the wall clock is frozen at the oracle's default while grading.",
+  "note": "Realistic filled-in states in the HSE Management Standards engine's shape. Each item is 1-5; negatively-worded (reverse-scored) items are transformed via (6 - raw) so a higher domain mean is always more favourable. Each domain mean is classified against the HSE Analysis Tool cut-offs (20th, 50th and 80th centiles) (low = good, then moderate, high, very-high); overall risk = the worst domain category. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\",\"result.domains\"], mirroring form-app.js's call detectAdditionalFlags(state, grading.domains); the wall clock is frozen at the oracle's default while grading.",
   "personas": [
     {
       "name": "low-risk",
@@ -76,48 +76,63 @@
         "domains": {
           "demands": {
             "mean": 4.75,
+            "meanHighestPossible": 4.75,
             "answeredCount": 8,
             "totalCount": 8,
-            "category": "low"
+            "category": "low",
+            "provisional": false
           },
           "control": {
             "mean": 4.67,
+            "meanHighestPossible": 4.67,
             "answeredCount": 6,
             "totalCount": 6,
-            "category": "low"
+            "category": "low",
+            "provisional": false
           },
           "managerSupport": {
             "mean": 4.8,
+            "meanHighestPossible": 4.8,
             "answeredCount": 5,
             "totalCount": 5,
-            "category": "low"
+            "category": "low",
+            "provisional": false
           },
           "peerSupport": {
             "mean": 4.75,
+            "meanHighestPossible": 4.75,
             "answeredCount": 4,
             "totalCount": 4,
-            "category": "low"
+            "category": "low",
+            "provisional": false
           },
           "relationships": {
             "mean": 5,
+            "meanHighestPossible": 5,
             "answeredCount": 4,
             "totalCount": 4,
-            "category": "low"
+            "category": "low",
+            "provisional": false
           },
           "role": {
             "mean": 5,
+            "meanHighestPossible": 5,
             "answeredCount": 5,
             "totalCount": 5,
-            "category": "low"
+            "category": "low",
+            "provisional": false
           },
           "change": {
             "mean": 4.67,
+            "meanHighestPossible": 4.67,
             "answeredCount": 3,
             "totalCount": 3,
-            "category": "low"
+            "category": "low",
+            "provisional": false
           }
         },
         "overallRisk": "low",
+        "provisional": false,
         "answeredCount": 35,
         "firedRules": [
           {
@@ -472,48 +487,63 @@
         "domains": {
           "demands": {
             "mean": 4,
+            "meanHighestPossible": 4,
             "answeredCount": 8,
             "totalCount": 8,
-            "category": "moderate"
+            "category": "moderate",
+            "provisional": false
           },
           "control": {
             "mean": 4.17,
+            "meanHighestPossible": 4.17,
             "answeredCount": 6,
             "totalCount": 6,
-            "category": "low"
+            "category": "moderate",
+            "provisional": false
           },
           "managerSupport": {
             "mean": 4.6,
+            "meanHighestPossible": 4.6,
             "answeredCount": 5,
             "totalCount": 5,
-            "category": "low"
+            "category": "low",
+            "provisional": false
           },
           "peerSupport": {
             "mean": 4.5,
+            "meanHighestPossible": 4.5,
             "answeredCount": 4,
             "totalCount": 4,
-            "category": "low"
+            "category": "moderate",
+            "provisional": false
           },
           "relationships": {
             "mean": 5,
+            "meanHighestPossible": 5,
             "answeredCount": 4,
             "totalCount": 4,
-            "category": "low"
+            "category": "low",
+            "provisional": false
           },
           "role": {
             "mean": 5,
+            "meanHighestPossible": 5,
             "answeredCount": 5,
             "totalCount": 5,
-            "category": "low"
+            "category": "low",
+            "provisional": false
           },
           "change": {
             "mean": 3.33,
+            "meanHighestPossible": 3.33,
             "answeredCount": 3,
             "totalCount": 3,
-            "category": "moderate"
+            "category": "high",
+            "provisional": false
           }
         },
-        "overallRisk": "moderate",
+        "overallRisk": "high",
+        "provisional": false,
         "answeredCount": 35,
         "firedRules": [
           {
@@ -799,10 +829,10 @@
         ],
         "additionalFlags": [
           {
-            "id": "FLAG-DOMAIN-MOD",
-            "category": "Overall",
-            "message": "2 domains at moderate concern — monitor and re-survey in three months.",
-            "priority": "low"
+            "id": "FLAG-DOMAIN-H-change",
+            "category": "Organisational Change",
+            "message": "Organisational Change domain at high concern (mean 3.33).",
+            "priority": "medium"
           }
         ]
       }
@@ -875,48 +905,63 @@
         "domains": {
           "demands": {
             "mean": 1,
+            "meanHighestPossible": 1,
             "answeredCount": 8,
             "totalCount": 8,
-            "category": "very-high"
+            "category": "very-high",
+            "provisional": false
           },
           "control": {
             "mean": 1,
+            "meanHighestPossible": 1,
             "answeredCount": 6,
             "totalCount": 6,
-            "category": "very-high"
+            "category": "very-high",
+            "provisional": false
           },
           "managerSupport": {
             "mean": 1,
+            "meanHighestPossible": 1,
             "answeredCount": 5,
             "totalCount": 5,
-            "category": "very-high"
+            "category": "very-high",
+            "provisional": false
           },
           "peerSupport": {
             "mean": 1.5,
+            "meanHighestPossible": 1.5,
             "answeredCount": 4,
             "totalCount": 4,
-            "category": "very-high"
+            "category": "very-high",
+            "provisional": false
           },
           "relationships": {
             "mean": 1.5,
+            "meanHighestPossible": 1.5,
             "answeredCount": 4,
             "totalCount": 4,
-            "category": "very-high"
+            "category": "very-high",
+            "provisional": false
           },
           "role": {
             "mean": 1.8,
+            "meanHighestPossible": 1.8,
             "answeredCount": 5,
             "totalCount": 5,
-            "category": "very-high"
+            "category": "very-high",
+            "provisional": false
           },
           "change": {
             "mean": 1,
+            "meanHighestPossible": 1,
             "answeredCount": 3,
             "totalCount": 3,
-            "category": "very-high"
+            "category": "very-high",
+            "provisional": false
           }
         },
         "overallRisk": "very-high",
+        "provisional": false,
         "answeredCount": 35,
         "firedRules": [
           {
@@ -1258,7 +1303,1472 @@
           {
             "id": "FLAG-REL-BULLY",
             "category": "Relationships",
-            "message": "Employee reports being subject to bullying at work \"often\" or \"always\". Safeguarding review recommended.",
+            "message": "Employee reports being subject to bullying at work \"sometimes\", \"often\" or \"always\". Safeguarding review recommended.",
+            "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hse-80th-centile-cut-offs",
+      "description": "Reference case, HSE Analysis Tool user manual, appendix B, table 2: every domain mean is exactly the published 80th centile (demands 34/8 = 4.25, control 26/6 = 4.33, manager support 23/5 = 4.6, peer support 19/4 = 4.75, relationships 19/4 = 4.75, role 5, change 12/3 = 4). Every domain and the overall result are low concern.",
+      "state": {
+        "demographics": {
+          "department": "administration",
+          "tenureBand": "5-to-10-years",
+          "hoursBand": "full-time-35-to-44"
+        },
+        "demands": {
+          "dem1": 1,
+          "dem2": 1,
+          "dem3": 2,
+          "dem4": 2,
+          "dem5": 2,
+          "dem6": 2,
+          "dem7": 2,
+          "dem8": 2
+        },
+        "control": {
+          "ctrl1": 5,
+          "ctrl2": 5,
+          "ctrl3": 4,
+          "ctrl4": 4,
+          "ctrl5": 4,
+          "ctrl6": 4
+        },
+        "managerSupport": {
+          "ms1": 5,
+          "ms2": 5,
+          "ms3": 5,
+          "ms4": 4,
+          "ms5": 4
+        },
+        "peerSupport": {
+          "ps1": 5,
+          "ps2": 5,
+          "ps3": 5,
+          "ps4": 4
+        },
+        "relationships": {
+          "rel1": 1,
+          "rel2": 1,
+          "rel3": 1,
+          "rel4": 2
+        },
+        "role": {
+          "role1": 5,
+          "role2": 5,
+          "role3": 5,
+          "role4": 5,
+          "role5": 5
+        },
+        "change": {
+          "chg1": 4,
+          "chg2": 4,
+          "chg3": 4
+        },
+        "additionalComments": {
+          "mostStressfulAspect": "Occasional busy periods around month-end.",
+          "suggestionsForImprovement": "",
+          "otherComments": ""
+        }
+      },
+      "expected": {
+        "domains": {
+          "demands": {
+            "mean": 4.25,
+            "meanHighestPossible": 4.25,
+            "answeredCount": 8,
+            "totalCount": 8,
+            "category": "low",
+            "provisional": false
+          },
+          "control": {
+            "mean": 4.33,
+            "meanHighestPossible": 4.33,
+            "answeredCount": 6,
+            "totalCount": 6,
+            "category": "low",
+            "provisional": false
+          },
+          "managerSupport": {
+            "mean": 4.6,
+            "meanHighestPossible": 4.6,
+            "answeredCount": 5,
+            "totalCount": 5,
+            "category": "low",
+            "provisional": false
+          },
+          "peerSupport": {
+            "mean": 4.75,
+            "meanHighestPossible": 4.75,
+            "answeredCount": 4,
+            "totalCount": 4,
+            "category": "low",
+            "provisional": false
+          },
+          "relationships": {
+            "mean": 4.75,
+            "meanHighestPossible": 4.75,
+            "answeredCount": 4,
+            "totalCount": 4,
+            "category": "low",
+            "provisional": false
+          },
+          "role": {
+            "mean": 5,
+            "meanHighestPossible": 5,
+            "answeredCount": 5,
+            "totalCount": 5,
+            "category": "low",
+            "provisional": false
+          },
+          "change": {
+            "mean": 4,
+            "meanHighestPossible": 4,
+            "answeredCount": 3,
+            "totalCount": 3,
+            "category": "low",
+            "provisional": false
+          }
+        },
+        "overallRisk": "low",
+        "provisional": false,
+        "answeredCount": 35,
+        "firedRules": [
+          {
+            "id": "dem1",
+            "domain": "demands",
+            "label": "Different groups at work demand things from me that are hard to combine.",
+            "rawValue": 1,
+            "effectiveValue": 5,
+            "reverseScored": true
+          },
+          {
+            "id": "dem2",
+            "domain": "demands",
+            "label": "I have unachievable deadlines.",
+            "rawValue": 1,
+            "effectiveValue": 5,
+            "reverseScored": true
+          },
+          {
+            "id": "dem3",
+            "domain": "demands",
+            "label": "I have to work very intensively.",
+            "rawValue": 2,
+            "effectiveValue": 4,
+            "reverseScored": true
+          },
+          {
+            "id": "dem4",
+            "domain": "demands",
+            "label": "I have to neglect some tasks because I have too much to do.",
+            "rawValue": 2,
+            "effectiveValue": 4,
+            "reverseScored": true
+          },
+          {
+            "id": "dem5",
+            "domain": "demands",
+            "label": "I am unable to take sufficient breaks.",
+            "rawValue": 2,
+            "effectiveValue": 4,
+            "reverseScored": true
+          },
+          {
+            "id": "dem6",
+            "domain": "demands",
+            "label": "I am pressured to work long hours.",
+            "rawValue": 2,
+            "effectiveValue": 4,
+            "reverseScored": true
+          },
+          {
+            "id": "dem7",
+            "domain": "demands",
+            "label": "I have to work very fast.",
+            "rawValue": 2,
+            "effectiveValue": 4,
+            "reverseScored": true
+          },
+          {
+            "id": "dem8",
+            "domain": "demands",
+            "label": "I have unrealistic time pressures.",
+            "rawValue": 2,
+            "effectiveValue": 4,
+            "reverseScored": true
+          },
+          {
+            "id": "ctrl1",
+            "domain": "control",
+            "label": "I can decide when to take a break.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "ctrl2",
+            "domain": "control",
+            "label": "I have a say in my own work speed.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "ctrl3",
+            "domain": "control",
+            "label": "I have a choice in deciding how I do my work.",
+            "rawValue": 4,
+            "effectiveValue": 4,
+            "reverseScored": false
+          },
+          {
+            "id": "ctrl4",
+            "domain": "control",
+            "label": "I have a choice in deciding what I do at work.",
+            "rawValue": 4,
+            "effectiveValue": 4,
+            "reverseScored": false
+          },
+          {
+            "id": "ctrl5",
+            "domain": "control",
+            "label": "I have some say over the way I work.",
+            "rawValue": 4,
+            "effectiveValue": 4,
+            "reverseScored": false
+          },
+          {
+            "id": "ctrl6",
+            "domain": "control",
+            "label": "My working time can be flexible.",
+            "rawValue": 4,
+            "effectiveValue": 4,
+            "reverseScored": false
+          },
+          {
+            "id": "ms1",
+            "domain": "managerSupport",
+            "label": "I am given supportive feedback on the work I do.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "ms2",
+            "domain": "managerSupport",
+            "label": "I can rely on my line manager to help me out with a work problem.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "ms3",
+            "domain": "managerSupport",
+            "label": "I can talk to my line manager about something that has upset or annoyed me about work.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "ms4",
+            "domain": "managerSupport",
+            "label": "I am supported through emotionally demanding work.",
+            "rawValue": 4,
+            "effectiveValue": 4,
+            "reverseScored": false
+          },
+          {
+            "id": "ms5",
+            "domain": "managerSupport",
+            "label": "My line manager encourages me at work.",
+            "rawValue": 4,
+            "effectiveValue": 4,
+            "reverseScored": false
+          },
+          {
+            "id": "ps1",
+            "domain": "peerSupport",
+            "label": "If work gets difficult, my colleagues will help me.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "ps2",
+            "domain": "peerSupport",
+            "label": "I get help and support I need from colleagues.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "ps3",
+            "domain": "peerSupport",
+            "label": "I receive the respect at work I deserve from my colleagues.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "ps4",
+            "domain": "peerSupport",
+            "label": "My colleagues are willing to listen to my work-related problems.",
+            "rawValue": 4,
+            "effectiveValue": 4,
+            "reverseScored": false
+          },
+          {
+            "id": "rel1",
+            "domain": "relationships",
+            "label": "I am subject to personal harassment in the form of unkind words or behaviour.",
+            "rawValue": 1,
+            "effectiveValue": 5,
+            "reverseScored": true
+          },
+          {
+            "id": "rel2",
+            "domain": "relationships",
+            "label": "There is friction or anger between colleagues.",
+            "rawValue": 1,
+            "effectiveValue": 5,
+            "reverseScored": true
+          },
+          {
+            "id": "rel3",
+            "domain": "relationships",
+            "label": "I am subject to bullying at work.",
+            "rawValue": 1,
+            "effectiveValue": 5,
+            "reverseScored": true
+          },
+          {
+            "id": "rel4",
+            "domain": "relationships",
+            "label": "Relationships at work are strained.",
+            "rawValue": 2,
+            "effectiveValue": 4,
+            "reverseScored": true
+          },
+          {
+            "id": "role1",
+            "domain": "role",
+            "label": "I am clear what is expected of me at work.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "role2",
+            "domain": "role",
+            "label": "I know how to go about getting my job done.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "role3",
+            "domain": "role",
+            "label": "I am clear what my duties and responsibilities are.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "role4",
+            "domain": "role",
+            "label": "I am clear about the goals and objectives for my department.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "role5",
+            "domain": "role",
+            "label": "I understand how my work fits into the overall aim of the organisation.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "chg1",
+            "domain": "change",
+            "label": "I have sufficient opportunities to question managers about change at work.",
+            "rawValue": 4,
+            "effectiveValue": 4,
+            "reverseScored": false
+          },
+          {
+            "id": "chg2",
+            "domain": "change",
+            "label": "Staff are always consulted about change at work.",
+            "rawValue": 4,
+            "effectiveValue": 4,
+            "reverseScored": false
+          },
+          {
+            "id": "chg3",
+            "domain": "change",
+            "label": "When changes are made at work, I am clear how they will work out in practice.",
+            "rawValue": 4,
+            "effectiveValue": 4,
+            "reverseScored": false
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "hse-20th-centile-cut-offs",
+      "description": "Reference case, same table: every domain mean but peer support is exactly the published 20th centile (demands 23/8 = 2.875, control 16/6 = 2.67, manager support 15/5 = 3, relationships 15/4 = 3.75, role 22/5 = 4.4, change 8/3 = 2.67); peer support 14/4 = 3.5 is just above its 3.33. Every domain is high, none very high.",
+      "state": {
+        "demographics": {
+          "department": "administration",
+          "tenureBand": "5-to-10-years",
+          "hoursBand": "full-time-35-to-44"
+        },
+        "demands": {
+          "dem1": 3,
+          "dem2": 3,
+          "dem3": 3,
+          "dem4": 3,
+          "dem5": 3,
+          "dem6": 3,
+          "dem7": 3,
+          "dem8": 4
+        },
+        "control": {
+          "ctrl1": 3,
+          "ctrl2": 3,
+          "ctrl3": 3,
+          "ctrl4": 3,
+          "ctrl5": 2,
+          "ctrl6": 2
+        },
+        "managerSupport": {
+          "ms1": 3,
+          "ms2": 3,
+          "ms3": 3,
+          "ms4": 3,
+          "ms5": 3
+        },
+        "peerSupport": {
+          "ps1": 4,
+          "ps2": 4,
+          "ps3": 3,
+          "ps4": 3
+        },
+        "relationships": {
+          "rel1": 2,
+          "rel2": 2,
+          "rel3": 2,
+          "rel4": 3
+        },
+        "role": {
+          "role1": 5,
+          "role2": 5,
+          "role3": 4,
+          "role4": 4,
+          "role5": 4
+        },
+        "change": {
+          "chg1": 3,
+          "chg2": 3,
+          "chg3": 2
+        },
+        "additionalComments": {
+          "mostStressfulAspect": "Occasional busy periods around month-end.",
+          "suggestionsForImprovement": "",
+          "otherComments": ""
+        }
+      },
+      "expected": {
+        "domains": {
+          "demands": {
+            "mean": 2.88,
+            "meanHighestPossible": 2.88,
+            "answeredCount": 8,
+            "totalCount": 8,
+            "category": "high",
+            "provisional": false
+          },
+          "control": {
+            "mean": 2.67,
+            "meanHighestPossible": 2.67,
+            "answeredCount": 6,
+            "totalCount": 6,
+            "category": "high",
+            "provisional": false
+          },
+          "managerSupport": {
+            "mean": 3,
+            "meanHighestPossible": 3,
+            "answeredCount": 5,
+            "totalCount": 5,
+            "category": "high",
+            "provisional": false
+          },
+          "peerSupport": {
+            "mean": 3.5,
+            "meanHighestPossible": 3.5,
+            "answeredCount": 4,
+            "totalCount": 4,
+            "category": "high",
+            "provisional": false
+          },
+          "relationships": {
+            "mean": 3.75,
+            "meanHighestPossible": 3.75,
+            "answeredCount": 4,
+            "totalCount": 4,
+            "category": "high",
+            "provisional": false
+          },
+          "role": {
+            "mean": 4.4,
+            "meanHighestPossible": 4.4,
+            "answeredCount": 5,
+            "totalCount": 5,
+            "category": "high",
+            "provisional": false
+          },
+          "change": {
+            "mean": 2.67,
+            "meanHighestPossible": 2.67,
+            "answeredCount": 3,
+            "totalCount": 3,
+            "category": "high",
+            "provisional": false
+          }
+        },
+        "overallRisk": "high",
+        "provisional": false,
+        "answeredCount": 35,
+        "firedRules": [
+          {
+            "id": "dem1",
+            "domain": "demands",
+            "label": "Different groups at work demand things from me that are hard to combine.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": true
+          },
+          {
+            "id": "dem2",
+            "domain": "demands",
+            "label": "I have unachievable deadlines.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": true
+          },
+          {
+            "id": "dem3",
+            "domain": "demands",
+            "label": "I have to work very intensively.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": true
+          },
+          {
+            "id": "dem4",
+            "domain": "demands",
+            "label": "I have to neglect some tasks because I have too much to do.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": true
+          },
+          {
+            "id": "dem5",
+            "domain": "demands",
+            "label": "I am unable to take sufficient breaks.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": true
+          },
+          {
+            "id": "dem6",
+            "domain": "demands",
+            "label": "I am pressured to work long hours.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": true
+          },
+          {
+            "id": "dem7",
+            "domain": "demands",
+            "label": "I have to work very fast.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": true
+          },
+          {
+            "id": "dem8",
+            "domain": "demands",
+            "label": "I have unrealistic time pressures.",
+            "rawValue": 4,
+            "effectiveValue": 2,
+            "reverseScored": true
+          },
+          {
+            "id": "ctrl1",
+            "domain": "control",
+            "label": "I can decide when to take a break.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": false
+          },
+          {
+            "id": "ctrl2",
+            "domain": "control",
+            "label": "I have a say in my own work speed.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": false
+          },
+          {
+            "id": "ctrl3",
+            "domain": "control",
+            "label": "I have a choice in deciding how I do my work.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": false
+          },
+          {
+            "id": "ctrl4",
+            "domain": "control",
+            "label": "I have a choice in deciding what I do at work.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": false
+          },
+          {
+            "id": "ctrl5",
+            "domain": "control",
+            "label": "I have some say over the way I work.",
+            "rawValue": 2,
+            "effectiveValue": 2,
+            "reverseScored": false
+          },
+          {
+            "id": "ctrl6",
+            "domain": "control",
+            "label": "My working time can be flexible.",
+            "rawValue": 2,
+            "effectiveValue": 2,
+            "reverseScored": false
+          },
+          {
+            "id": "ms1",
+            "domain": "managerSupport",
+            "label": "I am given supportive feedback on the work I do.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": false
+          },
+          {
+            "id": "ms2",
+            "domain": "managerSupport",
+            "label": "I can rely on my line manager to help me out with a work problem.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": false
+          },
+          {
+            "id": "ms3",
+            "domain": "managerSupport",
+            "label": "I can talk to my line manager about something that has upset or annoyed me about work.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": false
+          },
+          {
+            "id": "ms4",
+            "domain": "managerSupport",
+            "label": "I am supported through emotionally demanding work.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": false
+          },
+          {
+            "id": "ms5",
+            "domain": "managerSupport",
+            "label": "My line manager encourages me at work.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": false
+          },
+          {
+            "id": "ps1",
+            "domain": "peerSupport",
+            "label": "If work gets difficult, my colleagues will help me.",
+            "rawValue": 4,
+            "effectiveValue": 4,
+            "reverseScored": false
+          },
+          {
+            "id": "ps2",
+            "domain": "peerSupport",
+            "label": "I get help and support I need from colleagues.",
+            "rawValue": 4,
+            "effectiveValue": 4,
+            "reverseScored": false
+          },
+          {
+            "id": "ps3",
+            "domain": "peerSupport",
+            "label": "I receive the respect at work I deserve from my colleagues.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": false
+          },
+          {
+            "id": "ps4",
+            "domain": "peerSupport",
+            "label": "My colleagues are willing to listen to my work-related problems.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": false
+          },
+          {
+            "id": "rel1",
+            "domain": "relationships",
+            "label": "I am subject to personal harassment in the form of unkind words or behaviour.",
+            "rawValue": 2,
+            "effectiveValue": 4,
+            "reverseScored": true
+          },
+          {
+            "id": "rel2",
+            "domain": "relationships",
+            "label": "There is friction or anger between colleagues.",
+            "rawValue": 2,
+            "effectiveValue": 4,
+            "reverseScored": true
+          },
+          {
+            "id": "rel3",
+            "domain": "relationships",
+            "label": "I am subject to bullying at work.",
+            "rawValue": 2,
+            "effectiveValue": 4,
+            "reverseScored": true
+          },
+          {
+            "id": "rel4",
+            "domain": "relationships",
+            "label": "Relationships at work are strained.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": true
+          },
+          {
+            "id": "role1",
+            "domain": "role",
+            "label": "I am clear what is expected of me at work.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "role2",
+            "domain": "role",
+            "label": "I know how to go about getting my job done.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "role3",
+            "domain": "role",
+            "label": "I am clear what my duties and responsibilities are.",
+            "rawValue": 4,
+            "effectiveValue": 4,
+            "reverseScored": false
+          },
+          {
+            "id": "role4",
+            "domain": "role",
+            "label": "I am clear about the goals and objectives for my department.",
+            "rawValue": 4,
+            "effectiveValue": 4,
+            "reverseScored": false
+          },
+          {
+            "id": "role5",
+            "domain": "role",
+            "label": "I understand how my work fits into the overall aim of the organisation.",
+            "rawValue": 4,
+            "effectiveValue": 4,
+            "reverseScored": false
+          },
+          {
+            "id": "chg1",
+            "domain": "change",
+            "label": "I have sufficient opportunities to question managers about change at work.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": false
+          },
+          {
+            "id": "chg2",
+            "domain": "change",
+            "label": "Staff are always consulted about change at work.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": false
+          },
+          {
+            "id": "chg3",
+            "domain": "change",
+            "label": "When changes are made at work, I am clear how they will work out in practice.",
+            "rawValue": 2,
+            "effectiveValue": 2,
+            "reverseScored": false
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-DOMAIN-MULTI",
+            "category": "Overall",
+            "message": "7 domains at high or very-high concern — broad organisational stressor pattern.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-DOMAIN-H-demands",
+            "category": "Demands",
+            "message": "Demands domain at high concern (mean 2.88).",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-DOMAIN-H-control",
+            "category": "Control",
+            "message": "Control domain at high concern (mean 2.67).",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-DOMAIN-H-managerSupport",
+            "category": "Manager Support",
+            "message": "Manager Support domain at high concern (mean 3). Consider prioritising — this domain frequently amplifies other stressors.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-DOMAIN-H-peerSupport",
+            "category": "Peer Support",
+            "message": "Peer Support domain at high concern (mean 3.5).",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-DOMAIN-H-relationships",
+            "category": "Relationships",
+            "message": "Relationships domain at high concern (mean 3.75).",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-DOMAIN-H-role",
+            "category": "Role Clarity",
+            "message": "Role Clarity domain at high concern (mean 4.4). Consider prioritising — this domain frequently amplifies other stressors.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-DOMAIN-H-change",
+            "category": "Organisational Change",
+            "message": "Organisational Change domain at high concern (mean 2.67).",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partial-demands-half-answered",
+      "description": "Partly answered: four demands items at \"always\", nothing else. The best possible demands mean is (4 x 1 + 4 x 5) / 8 = 3, so demands and the overall result are at least high. The other domains are withheld.",
+      "state": {
+        "demographics": {
+          "department": "administration",
+          "tenureBand": "5-to-10-years",
+          "hoursBand": "full-time-35-to-44"
+        },
+        "demands": {
+          "dem1": 5,
+          "dem2": 5,
+          "dem3": 5,
+          "dem4": 5,
+          "dem5": null,
+          "dem6": null,
+          "dem7": null,
+          "dem8": null
+        },
+        "control": {
+          "ctrl1": null,
+          "ctrl2": null,
+          "ctrl3": null,
+          "ctrl4": null,
+          "ctrl5": null,
+          "ctrl6": null
+        },
+        "managerSupport": {
+          "ms1": null,
+          "ms2": null,
+          "ms3": null,
+          "ms4": null,
+          "ms5": null
+        },
+        "peerSupport": {
+          "ps1": null,
+          "ps2": null,
+          "ps3": null,
+          "ps4": null
+        },
+        "relationships": {
+          "rel1": null,
+          "rel2": null,
+          "rel3": null,
+          "rel4": null
+        },
+        "role": {
+          "role1": null,
+          "role2": null,
+          "role3": null,
+          "role4": null,
+          "role5": null
+        },
+        "change": {
+          "chg1": null,
+          "chg2": null,
+          "chg3": null
+        },
+        "additionalComments": {
+          "mostStressfulAspect": "",
+          "suggestionsForImprovement": "",
+          "otherComments": ""
+        }
+      },
+      "expected": {
+        "domains": {
+          "demands": {
+            "mean": null,
+            "meanHighestPossible": 3,
+            "answeredCount": 4,
+            "totalCount": 8,
+            "category": "high",
+            "provisional": true
+          },
+          "control": {
+            "mean": null,
+            "meanHighestPossible": 5,
+            "answeredCount": 0,
+            "totalCount": 6,
+            "category": "",
+            "provisional": false
+          },
+          "managerSupport": {
+            "mean": null,
+            "meanHighestPossible": 5,
+            "answeredCount": 0,
+            "totalCount": 5,
+            "category": "",
+            "provisional": false
+          },
+          "peerSupport": {
+            "mean": null,
+            "meanHighestPossible": 5,
+            "answeredCount": 0,
+            "totalCount": 4,
+            "category": "",
+            "provisional": false
+          },
+          "relationships": {
+            "mean": null,
+            "meanHighestPossible": 5,
+            "answeredCount": 0,
+            "totalCount": 4,
+            "category": "",
+            "provisional": false
+          },
+          "role": {
+            "mean": null,
+            "meanHighestPossible": 5,
+            "answeredCount": 0,
+            "totalCount": 5,
+            "category": "",
+            "provisional": false
+          },
+          "change": {
+            "mean": null,
+            "meanHighestPossible": 5,
+            "answeredCount": 0,
+            "totalCount": 3,
+            "category": "",
+            "provisional": false
+          }
+        },
+        "overallRisk": "high",
+        "provisional": true,
+        "answeredCount": 4,
+        "firedRules": [
+          {
+            "id": "dem1",
+            "domain": "demands",
+            "label": "Different groups at work demand things from me that are hard to combine.",
+            "rawValue": 5,
+            "effectiveValue": 1,
+            "reverseScored": true
+          },
+          {
+            "id": "dem2",
+            "domain": "demands",
+            "label": "I have unachievable deadlines.",
+            "rawValue": 5,
+            "effectiveValue": 1,
+            "reverseScored": true
+          },
+          {
+            "id": "dem3",
+            "domain": "demands",
+            "label": "I have to work very intensively.",
+            "rawValue": 5,
+            "effectiveValue": 1,
+            "reverseScored": true
+          },
+          {
+            "id": "dem4",
+            "domain": "demands",
+            "label": "I have to neglect some tasks because I have too much to do.",
+            "rawValue": 5,
+            "effectiveValue": 1,
+            "reverseScored": true
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-DOMAIN-H-demands",
+            "category": "Demands",
+            "message": "Demands domain at high concern (mean at most 3, with items unanswered).",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Overall",
+            "message": "31 of 35 items unanswered, in: Demands, Control, Manager Support, Peer Support, Relationships, Role Clarity, Organisational Change. Concern levels are withheld or are minimums.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bullying-sometimes",
+      "description": "Favourable answers but bullying \"sometimes\": HSE reports any answer of \"sometimes\" or more. Relationships mean 18/4 = 4.5 is moderate.",
+      "state": {
+        "demographics": {
+          "department": "administration",
+          "tenureBand": "5-to-10-years",
+          "hoursBand": "full-time-35-to-44"
+        },
+        "demands": {
+          "dem1": 1,
+          "dem2": 1,
+          "dem3": 2,
+          "dem4": 1,
+          "dem5": 1,
+          "dem6": 1,
+          "dem7": 2,
+          "dem8": 1
+        },
+        "control": {
+          "ctrl1": 5,
+          "ctrl2": 5,
+          "ctrl3": 4,
+          "ctrl4": 4,
+          "ctrl5": 5,
+          "ctrl6": 5
+        },
+        "managerSupport": {
+          "ms1": 5,
+          "ms2": 5,
+          "ms3": 4,
+          "ms4": 5,
+          "ms5": 5
+        },
+        "peerSupport": {
+          "ps1": 5,
+          "ps2": 5,
+          "ps3": 4,
+          "ps4": 5
+        },
+        "relationships": {
+          "rel1": 1,
+          "rel2": 1,
+          "rel3": 3,
+          "rel4": 1
+        },
+        "role": {
+          "role1": 5,
+          "role2": 5,
+          "role3": 5,
+          "role4": 5,
+          "role5": 5
+        },
+        "change": {
+          "chg1": 5,
+          "chg2": 4,
+          "chg3": 5
+        },
+        "additionalComments": {
+          "mostStressfulAspect": "Occasional busy periods around month-end.",
+          "suggestionsForImprovement": "",
+          "otherComments": ""
+        }
+      },
+      "expected": {
+        "domains": {
+          "demands": {
+            "mean": 4.75,
+            "meanHighestPossible": 4.75,
+            "answeredCount": 8,
+            "totalCount": 8,
+            "category": "low",
+            "provisional": false
+          },
+          "control": {
+            "mean": 4.67,
+            "meanHighestPossible": 4.67,
+            "answeredCount": 6,
+            "totalCount": 6,
+            "category": "low",
+            "provisional": false
+          },
+          "managerSupport": {
+            "mean": 4.8,
+            "meanHighestPossible": 4.8,
+            "answeredCount": 5,
+            "totalCount": 5,
+            "category": "low",
+            "provisional": false
+          },
+          "peerSupport": {
+            "mean": 4.75,
+            "meanHighestPossible": 4.75,
+            "answeredCount": 4,
+            "totalCount": 4,
+            "category": "low",
+            "provisional": false
+          },
+          "relationships": {
+            "mean": 4.5,
+            "meanHighestPossible": 4.5,
+            "answeredCount": 4,
+            "totalCount": 4,
+            "category": "moderate",
+            "provisional": false
+          },
+          "role": {
+            "mean": 5,
+            "meanHighestPossible": 5,
+            "answeredCount": 5,
+            "totalCount": 5,
+            "category": "low",
+            "provisional": false
+          },
+          "change": {
+            "mean": 4.67,
+            "meanHighestPossible": 4.67,
+            "answeredCount": 3,
+            "totalCount": 3,
+            "category": "low",
+            "provisional": false
+          }
+        },
+        "overallRisk": "moderate",
+        "provisional": false,
+        "answeredCount": 35,
+        "firedRules": [
+          {
+            "id": "dem1",
+            "domain": "demands",
+            "label": "Different groups at work demand things from me that are hard to combine.",
+            "rawValue": 1,
+            "effectiveValue": 5,
+            "reverseScored": true
+          },
+          {
+            "id": "dem2",
+            "domain": "demands",
+            "label": "I have unachievable deadlines.",
+            "rawValue": 1,
+            "effectiveValue": 5,
+            "reverseScored": true
+          },
+          {
+            "id": "dem3",
+            "domain": "demands",
+            "label": "I have to work very intensively.",
+            "rawValue": 2,
+            "effectiveValue": 4,
+            "reverseScored": true
+          },
+          {
+            "id": "dem4",
+            "domain": "demands",
+            "label": "I have to neglect some tasks because I have too much to do.",
+            "rawValue": 1,
+            "effectiveValue": 5,
+            "reverseScored": true
+          },
+          {
+            "id": "dem5",
+            "domain": "demands",
+            "label": "I am unable to take sufficient breaks.",
+            "rawValue": 1,
+            "effectiveValue": 5,
+            "reverseScored": true
+          },
+          {
+            "id": "dem6",
+            "domain": "demands",
+            "label": "I am pressured to work long hours.",
+            "rawValue": 1,
+            "effectiveValue": 5,
+            "reverseScored": true
+          },
+          {
+            "id": "dem7",
+            "domain": "demands",
+            "label": "I have to work very fast.",
+            "rawValue": 2,
+            "effectiveValue": 4,
+            "reverseScored": true
+          },
+          {
+            "id": "dem8",
+            "domain": "demands",
+            "label": "I have unrealistic time pressures.",
+            "rawValue": 1,
+            "effectiveValue": 5,
+            "reverseScored": true
+          },
+          {
+            "id": "ctrl1",
+            "domain": "control",
+            "label": "I can decide when to take a break.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "ctrl2",
+            "domain": "control",
+            "label": "I have a say in my own work speed.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "ctrl3",
+            "domain": "control",
+            "label": "I have a choice in deciding how I do my work.",
+            "rawValue": 4,
+            "effectiveValue": 4,
+            "reverseScored": false
+          },
+          {
+            "id": "ctrl4",
+            "domain": "control",
+            "label": "I have a choice in deciding what I do at work.",
+            "rawValue": 4,
+            "effectiveValue": 4,
+            "reverseScored": false
+          },
+          {
+            "id": "ctrl5",
+            "domain": "control",
+            "label": "I have some say over the way I work.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "ctrl6",
+            "domain": "control",
+            "label": "My working time can be flexible.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "ms1",
+            "domain": "managerSupport",
+            "label": "I am given supportive feedback on the work I do.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "ms2",
+            "domain": "managerSupport",
+            "label": "I can rely on my line manager to help me out with a work problem.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "ms3",
+            "domain": "managerSupport",
+            "label": "I can talk to my line manager about something that has upset or annoyed me about work.",
+            "rawValue": 4,
+            "effectiveValue": 4,
+            "reverseScored": false
+          },
+          {
+            "id": "ms4",
+            "domain": "managerSupport",
+            "label": "I am supported through emotionally demanding work.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "ms5",
+            "domain": "managerSupport",
+            "label": "My line manager encourages me at work.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "ps1",
+            "domain": "peerSupport",
+            "label": "If work gets difficult, my colleagues will help me.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "ps2",
+            "domain": "peerSupport",
+            "label": "I get help and support I need from colleagues.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "ps3",
+            "domain": "peerSupport",
+            "label": "I receive the respect at work I deserve from my colleagues.",
+            "rawValue": 4,
+            "effectiveValue": 4,
+            "reverseScored": false
+          },
+          {
+            "id": "ps4",
+            "domain": "peerSupport",
+            "label": "My colleagues are willing to listen to my work-related problems.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "rel1",
+            "domain": "relationships",
+            "label": "I am subject to personal harassment in the form of unkind words or behaviour.",
+            "rawValue": 1,
+            "effectiveValue": 5,
+            "reverseScored": true
+          },
+          {
+            "id": "rel2",
+            "domain": "relationships",
+            "label": "There is friction or anger between colleagues.",
+            "rawValue": 1,
+            "effectiveValue": 5,
+            "reverseScored": true
+          },
+          {
+            "id": "rel3",
+            "domain": "relationships",
+            "label": "I am subject to bullying at work.",
+            "rawValue": 3,
+            "effectiveValue": 3,
+            "reverseScored": true
+          },
+          {
+            "id": "rel4",
+            "domain": "relationships",
+            "label": "Relationships at work are strained.",
+            "rawValue": 1,
+            "effectiveValue": 5,
+            "reverseScored": true
+          },
+          {
+            "id": "role1",
+            "domain": "role",
+            "label": "I am clear what is expected of me at work.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "role2",
+            "domain": "role",
+            "label": "I know how to go about getting my job done.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "role3",
+            "domain": "role",
+            "label": "I am clear what my duties and responsibilities are.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "role4",
+            "domain": "role",
+            "label": "I am clear about the goals and objectives for my department.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "role5",
+            "domain": "role",
+            "label": "I understand how my work fits into the overall aim of the organisation.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "chg1",
+            "domain": "change",
+            "label": "I have sufficient opportunities to question managers about change at work.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          },
+          {
+            "id": "chg2",
+            "domain": "change",
+            "label": "Staff are always consulted about change at work.",
+            "rawValue": 4,
+            "effectiveValue": 4,
+            "reverseScored": false
+          },
+          {
+            "id": "chg3",
+            "domain": "change",
+            "label": "When changes are made at work, I am clear how they will work out in practice.",
+            "rawValue": 5,
+            "effectiveValue": 5,
+            "reverseScored": false
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-REL-BULLY",
+            "category": "Relationships",
+            "message": "Employee reports being subject to bullying at work \"sometimes\", \"often\" or \"always\". Safeguarding review recommended.",
             "priority": "high"
           }
         ]

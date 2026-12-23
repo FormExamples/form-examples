@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { calculateGAF } from './gaf-grader';
+import { gradeAssessment, gradeGAF } from './gaf-grader';
 import { detectAdditionalFlags } from './flagged-issues';
 import { gafRules } from './gaf-rules';
+import { gafScoreLabel } from './utils';
 import type { AssessmentData } from './types';
 
 function createHealthyPatient(): AssessmentData {
@@ -111,59 +112,60 @@ function createHealthyPatient(): AssessmentData {
       powerOfAttorney: 'no',
       powerOfAttorneyDetails: '',
       treatmentPreferences: ''
-    }
+    },
+    globalFunctioning: { gafScore: 85, gafRationale: '' }
   };
 }
 
-describe('GAF Grading Engine', () => {
-  it('returns GAF 100 for a healthy patient with no symptoms', () => {
-    const data = createHealthyPatient();
-    const result = calculateGAF(data);
-    expect(result.gafScore).toBe(100);
+describe('GAF recording', () => {
+  it('reports the rating the clinician entered', () => {
+    const result = gradeGAF(createHealthyPatient());
+    expect(result.gafScore).toBe(85);
+    expect(result.gafBand).toBe('81-90');
     expect(result.firedRules).toHaveLength(0);
   });
 
-  it('returns moderate GAF for mild depression + mild anxiety', () => {
+  it('never computes a score from the findings', () => {
     const data = createHealthyPatient();
-    data.presentingComplaint.severity = 'mild';
-    data.moodAndAnxiety.phq9Score = 12;
-    data.moodAndAnxiety.gad7Score = 11;
-
-    const result = calculateGAF(data);
-    // 100 - 15 (PC-001) - 15 (MA-001) - 10 (MA-004) = 60
-    expect(result.gafScore).toBe(60);
-    expect(result.firedRules.length).toBeGreaterThanOrEqual(3);
+    data.riskAssessment.suicidalIdeation = 'yes';
+    data.presentingComplaint.severity = 'severe';
+    data.globalFunctioning.gafScore = 45;
+    const result = gradeGAF(data);
+    expect(result.gafScore).toBe(45);
+    expect(result.firedRules.map((r) => r.id)).toEqual(['PC-003', 'RA-001']);
   });
 
-  it('returns low GAF for severe symptoms with suicidal ideation', () => {
+  it.each([
+    [1, '1-10'],
+    [10, '1-10'],
+    [11, '11-20'],
+    [50, '41-50'],
+    [51, '51-60'],
+    [91, '91-100'],
+    [100, '91-100']
+  ])('puts a rating of %i in the published band %s', (score, band) => {
     const data = createHealthyPatient();
-    data.presentingComplaint.severity = 'severe';
-    data.riskAssessment.suicidalIdeation = 'yes';
-    data.riskAssessment.suicidalPlan = 'yes';
-    data.mentalStatusExam.mood = 'depressed';
-    data.moodAndAnxiety.phq9Score = 22;
-
-    const result = calculateGAF(data);
-    // Multiple severe impacts should result in very low GAF
-    expect(result.gafScore).toBeLessThanOrEqual(20);
+    data.globalFunctioning.gafScore = score;
+    expect(gradeGAF(data).gafBand).toBe(band);
   });
 
-  it('returns GAF >= 1 even with maximum rule impacts', () => {
+  it.each([null, 0, 101, 45.5])('gives no score or band for a rating of %s', (score) => {
     const data = createHealthyPatient();
-    data.presentingComplaint.severity = 'severe';
-    data.riskAssessment.suicidalIdeation = 'yes';
-    data.riskAssessment.suicidalPlan = 'yes';
-    data.riskAssessment.suicidalIntent = 'yes';
-    data.riskAssessment.suicidalMeans = 'yes';
-    data.riskAssessment.selfHarmCurrent = 'yes';
-    data.riskAssessment.violenceRisk = 'high';
-    data.mentalStatusExam.perceptualDisturbances = 'yes';
-    data.moodAndAnxiety.psychoticSymptoms = 'yes';
-    data.moodAndAnxiety.phq9Score = 27;
-    data.substanceUse.withdrawalRisk = 'yes';
+    data.globalFunctioning.gafScore = score;
+    const result = gradeAssessment(data);
+    expect(result.gafScore).toBeNull();
+    expect(result.gafBand).toBe('');
+    expect(result.additionalFlags.map((f) => f.id)).toEqual(['FLAG-GAF-001']);
+    expect(gafScoreLabel(result.gafScore)).toMatch(/^Incomplete/);
+  });
 
-    const result = calculateGAF(data);
-    expect(result.gafScore).toBeGreaterThanOrEqual(1);
+  it('asks for review when the rating does not fit suicidal ideation', () => {
+    const data = createHealthyPatient();
+    data.riskAssessment.suicidalIdeation = 'yes';
+    data.globalFunctioning.gafScore = 51;
+    expect(detectAdditionalFlags(data).map((f) => f.id)).toContain('FLAG-GAF-002');
+    data.globalFunctioning.gafScore = 50;
+    expect(detectAdditionalFlags(data).map((f) => f.id)).not.toContain('FLAG-GAF-002');
   });
 
   it('detects all rule IDs are unique', () => {

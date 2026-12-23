@@ -30,12 +30,26 @@ function nihssSeverityLabel(score) {
   return 'Severe stroke';
 }
 
+/** Score for display: "N / 42", "At least N / 42", or "Incomplete". */
+function nihssScoreDisplay(score, minimumScore) {
+  if (score !== null) return `${score} / 42`;
+  return minimumScore > 0 ? `At least ${minimumScore} / 42` : 'Incomplete';
+}
+
+/** Severity for display, marked "At least" while an unscored item could raise it. */
+function nihssSeverityDisplay(severity, provisional) {
+  if (severity === '') return 'Incomplete';
+  return provisional ? `At least: ${severity}` : severity;
+}
+
 /**
  * CSS class hint for the severity badge.
- * @param {number} score
+ * @param {number | null} total
+ * @param {number} score  points from the scored items
  * @returns {string}
  */
-function nihssSeverityClass(score) {
+function nihssSeverityClass(total, score) {
+  if (total === null && score === 0) return '';
   if (score === 0) return 'severity-none';
   if (score <= 4) return 'severity-minor';
   if (score <= 15) return 'severity-moderate';
@@ -48,32 +62,39 @@ function nihssSeverityClass(score) {
  * produce the total score plus per-item audit trail.
  *
  * @param {AssessmentData} data
- * @returns {{ nihssScore: number, nihssSeverity: string, firedRules: FiredRule[] }}
+ * @returns {{ nihssScore: (number|null), minimumScore: number, nihssSeverity: string,
+ *             provisional: boolean, firedRules: FiredRule[] }}
  */
 function calculateNIHSS(data) {
   /** @type {FiredRule[]} */
   const firedRules = [];
-  let totalScore = 0;
+  let minimumScore = 0;
+  let complete = true;
 
   for (const rule of nihssRules) {
-    try {
-      const score = rule.evaluate(data);
-      if (score > 0) {
-        firedRules.push({
-          id: rule.id,
-          category: rule.category,
-          description: rule.description,
-          score
-        });
-      }
-      totalScore += score;
-    } catch (e) {
-      console.warn(`NIHSS rule ${rule.id} evaluation failed:`, e);
+    const score = rule.evaluate(data);
+    // null means not scored: a blank item is never read as 0.
+    if (score === null) {
+      complete = false;
+      continue;
+    }
+    minimumScore += score;
+    if (score > 0) {
+      firedRules.push({
+        id: rule.id,
+        category: rule.category,
+        description: rule.description,
+        score
+      });
     }
   }
 
-  const nihssSeverity = nihssSeverityLabel(totalScore);
-  return { nihssScore: totalScore, nihssSeverity, firedRules };
+  // "No stroke symptoms" needs all 15 items; a higher band shows as soon as it is
+  // reached, and only the highest cannot be raised by the rest.
+  const nihssScore = complete ? minimumScore : null;
+  const nihssSeverity = complete || minimumScore > 0 ? nihssSeverityLabel(minimumScore) : '';
+  const provisional = !complete && minimumScore > 0 && minimumScore <= 20;
+  return { nihssScore, minimumScore, nihssSeverity, provisional, firedRules };
 }
 
-export { nihssSeverityLabel, nihssSeverityClass, calculateNIHSS };
+export { nihssSeverityLabel, nihssScoreDisplay, nihssSeverityDisplay, nihssSeverityClass, calculateNIHSS };

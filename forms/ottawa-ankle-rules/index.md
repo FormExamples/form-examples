@@ -84,6 +84,7 @@ footXrayIndicated =
 | Ankle X-ray **not indicated** | Criteria not met | Clinically significant ankle fracture unlikely; manage as soft-tissue injury, safety-net, and review if not improving. |
 | Foot X-ray **indicated** | Midfoot-zone criteria met | Request a foot radiograph series. |
 | Foot X-ray **not indicated** | Criteria not met | Clinically significant midfoot fracture unlikely; manage conservatively and safety-net. |
+| **Incomplete** | An unanswered finding could change the decision | Record the findings named in the incomplete-assessment flag; no decision is shown until then. |
 
 The two decisions are independent: a patient may need an ankle series, a foot
 series, both, or neither. The "unable to bear weight" finding contributes to

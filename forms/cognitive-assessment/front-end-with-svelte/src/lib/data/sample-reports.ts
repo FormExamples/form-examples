@@ -1,7 +1,6 @@
 import type { AssessmentData } from '#lib/engine/types.js';
 import { calculateMMSE } from '#lib/engine/mmse-grader.js';
 import { detectAdditionalFlags } from '#lib/engine/flagged-issues.js';
-import { mmseCategory } from '#lib/engine/utils.js';
 import { createDefaultAssessment } from '#lib/stores/assessment.svelte.js';
 
 /** A sample assessment: an identifier and the full data the engine grades. */
@@ -17,7 +16,7 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  mmseScore: number;
+  mmseScore: number | null;
   mmseCategory: string;
   referralSource: string;
   safetyFlag: boolean;
@@ -141,7 +140,7 @@ function mildImpairment(): AssessmentData {
   return d;
 }
 
-/** Moderate cognitive impairment: MMSE 14, lives alone. */
+/** Severe cognitive impairment: MMSE 14, lives alone. */
 function moderateImpairment(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
@@ -245,14 +244,14 @@ export const sampleAssessments: SampleAssessment[] = [
 
 /** Dashboard rows derived by running the shared engine over each sample. */
 export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) => {
-  const { mmseScore } = calculateMMSE(s.data);
+  const { mmseScore, mmseCategoryLabel } = calculateMMSE(s.data);
   const flags = detectAdditionalFlags(s.data);
   return {
     id: s.id,
     patientName: s.patientName,
     assessedDate: s.assessedDate,
     mmseScore,
-    mmseCategory: mmseCategory(mmseScore),
+    mmseCategory: mmseCategoryLabel,
     referralSource: s.data.referralInformation.referralSource,
     safetyFlag: s.data.functionalHistory.safetyConerns.trim().length > 0,
     flagCount: flags.length

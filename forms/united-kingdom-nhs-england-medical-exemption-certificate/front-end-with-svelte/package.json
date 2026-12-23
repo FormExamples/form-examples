@@ -230,6 +230,18 @@
       "types": "./package/data/sample-reports.d.ts",
       "default": "./package/data/sample-reports.js"
     },
+    "./engine/completeness": {
+      "types": "./package/engine/completeness.d.ts",
+      "default": "./package/engine/completeness.js"
+    },
+    "./engine/condition-status": {
+      "types": "./package/engine/condition-status.d.ts",
+      "default": "./package/engine/condition-status.js"
+    },
+    "./engine/factory": {
+      "types": "./package/engine/factory.d.ts",
+      "default": "./package/engine/factory.js"
+    },
     "./engine/flagged-issues": {
       "types": "./package/engine/flagged-issues.d.ts",
       "default": "./package/engine/flagged-issues.js"
@@ -238,13 +250,13 @@
       "types": "./package/engine/fp92a-rules.d.ts",
       "default": "./package/engine/fp92a-rules.js"
     },
-    "./engine/fp92a-validator.test": {
-      "types": "./package/engine/fp92a-validator.test.d.ts",
-      "default": "./package/engine/fp92a-validator.test.js"
-    },
     "./engine/fp92a-validator": {
       "types": "./package/engine/fp92a-validator.d.ts",
       "default": "./package/engine/fp92a-validator.js"
+    },
+    "./engine/fp92a-validator.test": {
+      "types": "./package/engine/fp92a-validator.test.d.ts",
+      "default": "./package/engine/fp92a-validator.test.js"
     },
     "./engine/types": {
       "types": "./package/engine/types.d.ts",

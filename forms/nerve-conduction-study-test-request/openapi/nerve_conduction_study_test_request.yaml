@@ -431,6 +431,9 @@ components:
         pacemaker_or_icd:
           type: boolean
           description: Whether the patient has a pacemaker or implantable cardioverter-defibrillator (stimulation-caution factor).
+        screen_complete:
+          type: boolean
+          description: Every question behind the procedural-risk band was asked; unticked ones do not apply.
         urgency:
           type: string
           enum:
@@ -472,6 +475,7 @@ components:
         - diabetes
         - taking_anticoagulant
         - pacemaker_or_icd
+        - screen_complete
         - urgency
         - supervising_consultant
         - requester_contact

@@ -35,10 +35,10 @@ pub struct Params {
     pub ohs_shopping: Option<i32>,
     pub ohs_walking_pain: Option<i32>,
     pub ohs_limping: Option<i32>,
-    pub ohs_kneeling: Option<i32>,
+    pub ohs_standing_from_chair: Option<i32>,
     pub ohs_night_pain: Option<i32>,
     pub ohs_work_interference: Option<i32>,
-    pub ohs_giving_way: Option<i32>,
+    pub ohs_sudden_pain: Option<i32>,
     pub ohs_stairs: Option<i32>,
     pub walking_distance_before_pain: String,
     pub shoes_and_socks_difficulty: String,
@@ -112,7 +112,7 @@ impl Params {
             prior_injury_or_dysplasia_history, prior_injury_or_dysplasia_detail, \
             ohs_pain_severity, ohs_washing_and_drying, ohs_transport, \
             ohs_dressing_socks, ohs_shopping, ohs_walking_pain, ohs_limping, \
-            ohs_kneeling, ohs_night_pain, ohs_work_interference, ohs_giving_way, \
+            ohs_standing_from_chair, ohs_night_pain, ohs_work_interference, ohs_sudden_pain, \
             ohs_stairs, walking_distance_before_pain, shoes_and_socks_difficulty, \
             walking_aid_use, limp_present, antalgic_gait, trendelenburg_sign, \
             leg_length_discrepancy_as_cm, flexion_degrees, internal_rotation_degrees, \
@@ -162,10 +162,10 @@ impl Params {
         .bind(self.ohs_shopping)
         .bind(self.ohs_walking_pain)
         .bind(self.ohs_limping)
-        .bind(self.ohs_kneeling)
+        .bind(self.ohs_standing_from_chair)
         .bind(self.ohs_night_pain)
         .bind(self.ohs_work_interference)
-        .bind(self.ohs_giving_way)
+        .bind(self.ohs_sudden_pain)
         .bind(self.ohs_stairs)
         .bind(&self.walking_distance_before_pain)
         .bind(&self.shoes_and_socks_difficulty)
@@ -235,8 +235,8 @@ impl Params {
             prior_hip_surgery_detail = $14, prior_injury_or_dysplasia_history = $15, \
             prior_injury_or_dysplasia_detail = $16, ohs_pain_severity = $17, \
             ohs_washing_and_drying = $18, ohs_transport = $19, ohs_dressing_socks = $20, \
-            ohs_shopping = $21, ohs_walking_pain = $22, ohs_limping = $23, ohs_kneeling \
-            = $24, ohs_night_pain = $25, ohs_work_interference = $26, ohs_giving_way = \
+            ohs_shopping = $21, ohs_walking_pain = $22, ohs_limping = $23, ohs_standing_from_chair \
+            = $24, ohs_night_pain = $25, ohs_work_interference = $26, ohs_sudden_pain = \
             $27, ohs_stairs = $28, walking_distance_before_pain = $29, \
             shoes_and_socks_difficulty = $30, walking_aid_use = $31, limp_present = $32, \
             antalgic_gait = $33, trendelenburg_sign = $34, leg_length_discrepancy_as_cm \
@@ -285,10 +285,10 @@ impl Params {
         .bind(self.ohs_shopping)
         .bind(self.ohs_walking_pain)
         .bind(self.ohs_limping)
-        .bind(self.ohs_kneeling)
+        .bind(self.ohs_standing_from_chair)
         .bind(self.ohs_night_pain)
         .bind(self.ohs_work_interference)
-        .bind(self.ohs_giving_way)
+        .bind(self.ohs_sudden_pain)
         .bind(self.ohs_stairs)
         .bind(&self.walking_distance_before_pain)
         .bind(&self.shoes_and_socks_difficulty)

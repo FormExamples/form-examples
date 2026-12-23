@@ -14,7 +14,7 @@ pub struct Model {
     pub id: Uuid,
     #[serde(skip)]
     pub deleted_at: Option<DateTimeWithTimeZone>,
-    pub overall_highest_ukmec_category: i32,
+    pub overall_highest_ukmec_category: Option<i32>,
     pub ukmec_cocp: Option<i32>,
     pub ukmec_pop: Option<i32>,
     pub ukmec_patch: Option<i32>,

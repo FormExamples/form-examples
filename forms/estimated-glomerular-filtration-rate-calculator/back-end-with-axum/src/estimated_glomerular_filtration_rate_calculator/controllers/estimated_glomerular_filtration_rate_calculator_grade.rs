@@ -15,7 +15,7 @@ pub struct Params {
     pub serum_creatinine_mg_dl: Option<f64>,
     #[validate(range(min = -99999.9, max = 99999.9))]
     pub egfr_ml_min_1_73m2: Option<f64>,
-    pub g_stage: String,
+    pub g_stage: Option<String>,
     pub g_stage_label: String,
     pub graded_at: DateTimeWithTimeZone,
 }

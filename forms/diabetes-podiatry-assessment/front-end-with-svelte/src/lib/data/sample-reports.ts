@@ -65,7 +65,7 @@ function moderateRisk(): AssessmentData {
   return d;
 }
 
-/** Two combined risk factors on one foot, no history — high risk, 3-month interval. */
+/** Two combined risk factors on one foot, no history — high risk, 2-month interval. */
 function highRiskCombined(): AssessmentData {
   const d = lowRisk();
   d.context = { assessedAt: '2026-06-18', assessmentSetting: 'foot-protection-clinic' };

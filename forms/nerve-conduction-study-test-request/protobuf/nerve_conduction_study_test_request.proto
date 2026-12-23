@@ -102,8 +102,9 @@ message NerveConductionStudyTestRequest {
   bool diabetes = 23;  // BOOLEAN
   bool taking_anticoagulant = 24;  // BOOLEAN
   bool pacemaker_or_icd = 25;  // BOOLEAN
-  NerveConductionStudyTestRequestUrgencyEnum urgency = 26;  // VARCHAR(15)
-  string supervising_consultant = 27;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 28;  // VARCHAR(255) — max 255 chars
-  string notes = 29;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 26;  // BOOLEAN
+  NerveConductionStudyTestRequestUrgencyEnum urgency = 27;  // VARCHAR(15)
+  string supervising_consultant = 28;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 29;  // VARCHAR(255) — max 255 chars
+  string notes = 30;  // VARCHAR(1000) — max 1000 chars
 }

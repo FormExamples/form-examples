@@ -1,7 +1,10 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  riskZoneLabel,
+  recommendedAction,
+  riskZoneText,
+  thresholdStatus,
+  thresholdText,
   percentileBandLabel,
   gestationBandLabel,
   priorityLabel,
@@ -39,18 +42,24 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: riskZoneLabel(result.riskZone),
+        text: riskZoneText(result),
         fontSize: 22,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `${percentileBandLabel(result.percentileBand)} · gestation band ${gestationBandLabel(result.gestationBand)}`,
+        text: `${result.riskZone === null ? '' : `${percentileBandLabel(result.percentileBand)} · `}gestation ${gestationBandLabel(result.gestationBand)}`,
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
         margin: [0, 0, 0, 20] as [number, number, number, number]
+      },
+
+      sectionHeader('Recommended action'),
+      {
+        text: recommendedAction(result),
+        margin: [0, 0, 0, 16] as [number, number, number, number]
       },
 
       sectionHeader('Assessment context'),
@@ -134,20 +143,14 @@ export function buildPdfDocument(
             [
               { text: 'Phototherapy threshold', fontSize: 9 },
               {
-                text:
-                  result.phototherapyThreshold === null
-                    ? 'N/A'
-                    : `${result.phototherapyThreshold} µmol/L — TSB ${result.abovePhototherapy ? 'at/above' : 'below'}`,
+                text: `${thresholdText(result.phototherapyThreshold, result.provisional)} — TSB ${thresholdStatus(result.abovePhototherapy).toLowerCase()}`,
                 fontSize: 9
               }
             ],
             [
               { text: 'Exchange-transfusion threshold', fontSize: 9, bold: true },
               {
-                text:
-                  result.exchangeThreshold === null
-                    ? 'N/A'
-                    : `${result.exchangeThreshold} µmol/L — TSB ${result.aboveExchange ? 'at/above' : 'below'}`,
+                text: `${thresholdText(result.exchangeThreshold, result.provisional)} — TSB ${thresholdStatus(result.aboveExchange).toLowerCase()}`,
                 fontSize: 9,
                 bold: true
               }

@@ -1,40 +1,36 @@
-// Additional safety-flag detection. Mirrors the SvelteKit
-// `src/lib/engine/flagged-issues.ts`. Pure function — same output shape and
-// flag IDs as the canonical engine.
+import { listItems, missingItems } from './completeness.js';
+import { computeFriedPhenotypeScore } from './frailty-rules.js';
 
-/**
- * Local copy of the Fried Frailty Phenotype scorer also defined in
- * `composite-grader.js`. Duplicated (rather than imported) to avoid a
- * circular import, since `composite-grader.js` imports
- * `detectAdditionalFlags` from this module.
- */
-function friedPhenotypeCategory(data) {
-  const fc = data.functionalCapacity;
-  const criteria = [
-    fc.friedWeakness,
-    fc.friedSlowness,
-    fc.friedLowPhysicalActivity,
-    fc.friedExhaustion,
-    fc.friedUnintentionalWeightLoss
-  ];
-  if (criteria.every((c) => c === '')) return '';
-  const score = criteria.filter((c) => c === 'yes').length;
-  return score === 0 ? 'robust' : score <= 2 ? 'pre-frail' : 'frail';
-}
-
-function detectAdditionalFlags(data) {
+export function detectAdditionalFlags(data) {
   const flags = [];
 
-  if (
-    data.airway.mallampatiClass === 'III' ||
-    data.airway.mallampatiClass === 'IV'
-  ) {
+  if (data.airway.mallampatiClass === 'III' || data.airway.mallampatiClass === 'IV') {
     flags.push({
       flagId: 'F-DIFFICULT-AIRWAY',
       category: 'difficult-airway',
       priority: 'high',
       description: `Mallampati class ${data.airway.mallampatiClass} — predicts difficult intubation`,
       suggestedAction: 'Prepare difficult-airway trolley; consider awake fibreoptic intubation.'
+    });
+  }
+  if (data.airway.familyHistoryAnaestheticComplications === 'yes') {
+    flags.push({
+      flagId: 'F-MALIGNANT-HYPERTHERMIA',
+      category: 'malignant-hyperthermia',
+      priority: 'high',
+      description:
+        'Family history of anaesthetic complications — malignant hyperthermia susceptibility cannot be excluded',
+      suggestedAction:
+        'Confirm details; use a trigger-free (TIVA) technique and ensure dantrolene is available if MH is not excluded.'
+    });
+  }
+  if (data.airway.previousAnaestheticIssues === 'yes') {
+    flags.push({
+      flagId: 'F-PREVIOUS-ANAESTHETIC-ISSUE',
+      category: 'other',
+      priority: 'medium',
+      description: 'Documented previous anaesthetic problem',
+      suggestedAction: 'Review prior anaesthetic records before planning technique.'
     });
   }
   if (data.airway.priorDifficultIntubation === 'yes') {
@@ -46,10 +42,7 @@ function detectAdditionalFlags(data) {
       suggestedAction: 'Senior anaesthetist review; airway alert on record.'
     });
   }
-  if (
-    data.cardiovascular.echoEfPercent !== null &&
-    data.cardiovascular.echoEfPercent < 40
-  ) {
+  if (data.cardiovascular.echoEfPercent !== null && data.cardiovascular.echoEfPercent < 40) {
     flags.push({
       flagId: 'F-SEVERE-CARDIAC',
       category: 'severe-cardiac',
@@ -61,13 +54,17 @@ function detectAdditionalFlags(data) {
   if (
     data.vitals.spo2Percent !== null &&
     data.vitals.spo2Percent < 92 &&
-    data.vitals.onRoomAir === 'yes'
+    // An unrecorded "on room air" is treated as room air, the more cautious reading.
+    data.vitals.onRoomAir !== 'no'
   ) {
     flags.push({
       flagId: 'F-SEVERE-RESPIRATORY',
       category: 'severe-respiratory',
       priority: 'high',
-      description: `SpO2 ${data.vitals.spo2Percent}% on room air`,
+      description:
+        data.vitals.onRoomAir === 'yes'
+          ? `SpO2 ${data.vitals.spo2Percent}% on room air`
+          : `SpO2 ${data.vitals.spo2Percent}%, room air or oxygen not recorded`,
       suggestedAction: 'Respiratory review; consider optimisation before surgery.'
     });
   }
@@ -93,10 +90,7 @@ function detectAdditionalFlags(data) {
       suggestedAction: 'Investigate and treat; consider iron / transfusion pre-op.'
     });
   }
-  if (
-    data.endocrine.hba1cMmolMol !== null &&
-    data.endocrine.hba1cMmolMol > 75
-  ) {
+  if (data.endocrine.hba1cMmolMol !== null && data.endocrine.hba1cMmolMol > 75) {
     flags.push({
       flagId: 'F-UNCONTROLLED-DIABETES',
       category: 'uncontrolled-diabetes',
@@ -105,10 +99,7 @@ function detectAdditionalFlags(data) {
       suggestedAction: 'Diabetes team review; defer elective surgery if possible.'
     });
   }
-  if (
-    data.renalHepatic.egfrMlMin173m2 !== null &&
-    data.renalHepatic.egfrMlMin173m2 < 30
-  ) {
+  if (data.renalHepatic.egfrMlMin173m2 !== null && data.renalHepatic.egfrMlMin173m2 < 30) {
     flags.push({
       flagId: 'F-SEVERE-RENAL',
       category: 'severe-renal',
@@ -117,10 +108,7 @@ function detectAdditionalFlags(data) {
       suggestedAction: 'Nephrology review; adjust anaesthetic drug dosing.'
     });
   }
-  if (
-    data.renalHepatic.bilirubinUmolL !== null &&
-    data.renalHepatic.bilirubinUmolL > 50
-  ) {
+  if (data.renalHepatic.bilirubinUmolL !== null && data.renalHepatic.bilirubinUmolL > 50) {
     flags.push({
       flagId: 'F-SEVERE-HEPATIC',
       category: 'severe-hepatic',
@@ -143,21 +131,22 @@ function detectAdditionalFlags(data) {
   }
   if (
     data.respiratory.covidHistory === 'recent' &&
-    data.respiratory.daysSinceCovid !== null &&
-    data.respiratory.daysSinceCovid < 49
+    // A recent infection with no day count is treated as within 7 weeks.
+    (data.respiratory.daysSinceCovid ?? 0) < 49
   ) {
     flags.push({
       flagId: 'F-RECENT-COVID',
       category: 'recent-covid-19',
       priority: 'high',
-      description: `COVID-19 within ${data.respiratory.daysSinceCovid} days`,
-      suggestedAction: 'Consider deferring elective surgery until 7 weeks post-infection (CPOC 2021).'
+      description:
+        data.respiratory.daysSinceCovid === null
+          ? 'Recent COVID-19, days since infection not recorded'
+          : `COVID-19 within ${data.respiratory.daysSinceCovid} days`,
+      suggestedAction:
+        'Consider deferring elective surgery until 7 weeks post-infection (CPOC 2021).'
     });
   }
-  if (
-    data.gastrointestinal.fastingConfirmed === 'no' &&
-    data.surgery.urgency === 'elective'
-  ) {
+  if (data.gastrointestinal.fastingConfirmed === 'no' && data.surgery.urgency === 'elective') {
     flags.push({
       flagId: 'F-FASTING-VIOLATION',
       category: 'fasting-violation',
@@ -188,13 +177,8 @@ function detectAdditionalFlags(data) {
     });
   }
   if (
-    Array.isArray(data.allergies) &&
-    data.allergies.some(
-      (a) =>
-        a.category === 'latex' &&
-        a.reactionSeverity !== 'mild' &&
-        a.reactionSeverity !== ''
-    )
+    // A latex allergy with no severity recorded is not assumed to be mild.
+    data.allergies.some((a) => a.category === 'latex' && a.reactionSeverity !== 'mild')
   ) {
     flags.push({
       flagId: 'F-LATEX',
@@ -221,7 +205,7 @@ function detectAdditionalFlags(data) {
   const glp1NotHeldOrConfirmed =
     glp1.glp1HeldPerGuideline !== 'yes' && glp1.glp1ExtendedClearFluidsConfirmed !== 'yes';
   const cfs = data.functionalCapacity.clinicalFrailtyScale;
-  const friedCategory = friedPhenotypeCategory(data);
+  const { category: friedCategory } = computeFriedPhenotypeScore(data);
   const isFrail = friedCategory === 'frail' || (cfs !== null && cfs >= 5);
 
   if (onGlp1 && (glp1.glp1GiSymptoms === 'yes' || glp1NotHeldOrConfirmed)) {
@@ -243,7 +227,8 @@ function detectAdditionalFlags(data) {
       category: 'cognitive-assessment-indicated',
       priority: 'medium',
       description: `Clinical Frailty Scale ${cfs} — Mini-Cog not yet performed`,
-      suggestedAction: 'Perform Mini-Cog and consider a Comprehensive Geriatric Assessment before surgery.'
+      suggestedAction:
+        'Perform Mini-Cog and consider a Comprehensive Geriatric Assessment before surgery.'
     });
   }
   if (onGlp1 && isFrail) {
@@ -251,8 +236,10 @@ function detectAdditionalFlags(data) {
       flagId: 'F-SARCOPENIA-RISK',
       category: 'sarcopenia-risk',
       priority: 'medium',
-      description: 'Frail patient on a GLP-1 receptor agonist — risk of accelerated sarcopenia from combined muscle and fat loss',
-      suggestedAction: 'Refer for protein supplementation and resistance-exercise prehabilitation before surgery.'
+      description:
+        'Frail patient on a GLP-1 receptor agonist — risk of accelerated sarcopenia from combined muscle and fat loss',
+      suggestedAction:
+        'Refer for protein supplementation and resistance-exercise prehabilitation before surgery.'
     });
   }
   if (onGlp1 && glp1.glp1GiSymptoms === 'yes' && isFrail) {
@@ -260,8 +247,10 @@ function detectAdditionalFlags(data) {
       flagId: 'F-DEHYDRATION-AKI-RISK',
       category: 'dehydration-aki-risk',
       priority: 'high',
-      description: 'Frail patient with GLP-1-related GI symptoms plus fasting — elevated risk of dehydration, acute kidney injury, and delirium',
-      suggestedAction: 'Consider pre-admission IV fluids, minimise fasting duration, and monitor renal function and cognition closely.'
+      description:
+        'Frail patient with GLP-1-related GI symptoms plus fasting — elevated risk of dehydration, acute kidney injury, and delirium',
+      suggestedAction:
+        'Consider pre-admission IV fluids, minimise fasting duration, and monitor renal function and cognition closely.'
     });
   }
   if (
@@ -273,12 +262,24 @@ function detectAdditionalFlags(data) {
       flagId: 'F-REBOUND-GLYCAEMIC-RISK',
       category: 'rebound-glycaemic-risk',
       priority: 'medium',
-      description: 'GLP-1 receptor agonist held or fasting extended in a patient on insulin — risk of rebound hyperglycaemia or hypoglycaemia',
-      suggestedAction: 'Agree a perioperative glycaemic monitoring and insulin-adjustment plan with the diabetes team.'
+      description:
+        'GLP-1 receptor agonist held or fasting extended in a patient on insulin — risk of rebound hyperglycaemia or hypoglycaemia',
+      suggestedAction:
+        'Agree a perioperative glycaemic monitoring and insulin-adjustment plan with the diabetes team.'
+    });
+  }
+
+  const unanswered = missingItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      flagId: 'F-INCOMPLETE',
+      category: 'other',
+      priority: 'medium',
+      description: `${unanswered.length} scored ${unanswered.length === 1 ? 'item' : 'items'} not answered: ${listItems(unanswered)}`,
+      suggestedAction:
+        'Answer the remaining items before relying on the ASA grade, the scores or the composite risk.'
     });
   }
 
   return flags;
 }
-
-export { detectAdditionalFlags };

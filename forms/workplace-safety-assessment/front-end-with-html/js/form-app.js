@@ -1067,7 +1067,7 @@ function updateProgress() {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-high';
+    case 'critical': return 'flag-high';
     case 'high':   return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low':    return 'flag-low';
@@ -1164,6 +1164,7 @@ function renderReport() {
 
   const {
     outcome,
+    provisional,
     findingsByCategory,
     firedRules,
     additionalFlags,
@@ -1224,7 +1225,7 @@ function renderReport() {
 
     <h3>Outcome</h3>
     <p class="outcome-summary">
-      <span class="outcome-badge ${outcomeClass(outcome)}">${esc(outcomeLabel(outcome) || '—')}</span>
+      <span class="outcome-badge ${outcomeClass(outcome)}">${provisional ? 'At least ' : ''}${esc(outcomeLabel(outcome))}</span>
       <span class="outcome-detail">${esc(actionTimeframe(outcome))}</span>
     </p>
     <p class="muted">Based on ${answeredCount} of ${totalCount} checklist items recorded.</p>
@@ -1261,6 +1262,7 @@ function submitForm() {
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
     outcome: grading.outcome,
+    provisional: grading.provisional,
     findingsByCategory: grading.findingsByCategory,
     firedRules: grading.firedRules,
     additionalFlags,

@@ -161,7 +161,8 @@
  * @typedef {Object} GradingResult
  * @property {GfrCategory} gfrCategory
  * @property {AlbuminuriaCategory} albuminuriaCategory
- * @property {KdigoRiskZone} kdigoRiskZone
+ * @property {KdigoRiskZone} kdigoRiskZone - null when withheld
+ * @property {boolean} kdigoRiskZoneProvisional - one stage is missing; the zone is a lower limit
  * @property {BpTarget | null} bloodPressureTarget
  * @property {boolean | null} bloodPressureAtTarget
  * @property {ReviewStatus} reviewStatus
@@ -286,8 +287,29 @@ function kdigoRiskZoneLabel(zone) {
     case 'moderate': return 'Moderate risk';
     case 'high': return 'High risk';
     case 'very-high': return 'Very high risk';
-    default: return 'Not classified';
+    default: return 'Incomplete';
   }
+}
+
+/** The risk zone as shown. One that a missing stage can still raise is "at least". */
+function zoneText(grade) {
+  const label = kdigoRiskZoneLabel(grade.kdigoRiskZone);
+  return grade.kdigoRiskZoneProvisional && grade.kdigoRiskZone !== 'very-high'
+    ? `At least ${label.toLowerCase()}`
+    : label;
+}
+
+/** The blood-pressure target as shown. */
+function bpTargetText(target) {
+  return target
+    ? `${target.systolic}/${target.diastolic} mmHg`
+    : '140/90 mmHg, or 130/80 mmHg if the ACR is 70 mg/mmol or more';
+}
+
+/** Whether the recorded blood pressure is at target, as shown. */
+function bpStatusText(atTarget) {
+  if (atTarget === null) return 'not known whether blood pressure is at target';
+  return atTarget ? 'recorded blood pressure is at target' : 'recorded blood pressure is above target';
 }
 
 /** CSS class hint for the KDIGO risk-zone badge (shared risk palette). */
@@ -364,4 +386,4 @@ function priorityClass(priority) {
   }
 }
 
-export { emptyAssessment, gfrCategoryLabel, gfrCategoryClass, albuminuriaCategoryLabel, albuminuriaCategoryClass, kdigoRiskZoneLabel, kdigoRiskZoneClass, reviewStatusLabel, reviewStatusClass, clinicianRoleLabel, referralDecisionLabel, priorityLabel, priorityClass };
+export { emptyAssessment, gfrCategoryLabel, gfrCategoryClass, albuminuriaCategoryLabel, albuminuriaCategoryClass, kdigoRiskZoneLabel, zoneText, bpTargetText, bpStatusText, kdigoRiskZoneClass, reviewStatusLabel, reviewStatusClass, clinicianRoleLabel, referralDecisionLabel, priorityLabel, priorityClass };

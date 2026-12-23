@@ -17,8 +17,8 @@ export interface DashboardRow {
   assessedDate: string;
   asaClass: AsaClass;
   mallampatiClass: MallampatiClass;
-  rcriScore: number;
-  stopbangScore: number;
+  rcriScore: number | null;
+  stopbangScore: number | null;
   riskLevel: RiskLevel;
   airwayFlag: boolean;
   flagCount: number;
@@ -41,6 +41,8 @@ function lowRisk(): AssessmentData {
     surgeryGrade: 'minor',
     proposedAnaesthesia: 'general'
   };
+  d.medicalHistory = { ...d.medicalHistory, hypertension: 'no' };
+  d.medications = { ...d.medications, onInsulin: 'no' };
   d.vitalSigns = {
     ...d.vitalSigns,
     height: 178,
@@ -52,16 +54,30 @@ function lowRisk(): AssessmentData {
   d.physicalExam = {
     ...d.physicalExam,
     mallampatiClass: 'i',
+    mouthOpening: 4.5,
+    thyromentalDistance: 7.5,
     neckMobility: 'full',
     jawProtrusion: 'normal'
   };
   d.socialHistory = {
     ...d.socialHistory,
     smoking: 'never',
+    snoresLoudly: 'no',
+    tiredDuringDay: 'no',
+    observedApnea: 'no',
     canClimbTwoFlights: 'yes',
     exerciseTolerance: 'gt-4-mets'
   };
-  d.investigationsAndPlan = { ...d.investigationsAndPlan, asaClass: 'ii', emergencyCase: 'no' };
+  d.investigationsAndPlan = {
+    ...d.investigationsAndPlan,
+    asaClass: 'ii',
+    emergencyCase: 'no',
+    rcriHighRiskSurgery: 'no',
+    rcriIschaemicHeartDisease: 'no',
+    rcriCongestiveHeartFailure: 'no',
+    rcriCerebrovascularDisease: 'no',
+    rcriHighCreatinine: 'no'
+  };
   return d;
 }
 
@@ -99,6 +115,8 @@ function moderateRisk(): AssessmentData {
   d.physicalExam = {
     ...d.physicalExam,
     mallampatiClass: 'ii',
+    mouthOpening: 4.5,
+    thyromentalDistance: 7.5,
     neckMobility: 'full',
     jawProtrusion: 'normal'
   };
@@ -106,9 +124,20 @@ function moderateRisk(): AssessmentData {
     ...d.socialHistory,
     smoking: 'ex',
     snoresLoudly: 'yes',
+    tiredDuringDay: 'no',
+    observedApnea: 'no',
     canClimbTwoFlights: 'yes'
   };
-  d.investigationsAndPlan = { ...d.investigationsAndPlan, asaClass: 'iii', emergencyCase: 'no' };
+  d.investigationsAndPlan = {
+    ...d.investigationsAndPlan,
+    asaClass: 'iii',
+    emergencyCase: 'no',
+    rcriHighRiskSurgery: 'yes',
+    rcriIschaemicHeartDisease: 'no',
+    rcriCongestiveHeartFailure: 'no',
+    rcriCerebrovascularDisease: 'no',
+    rcriHighCreatinine: 'no'
+  };
   return d;
 }
 
@@ -169,6 +198,7 @@ function highRisk(): AssessmentData {
     ...d.investigationsAndPlan,
     asaClass: 'iii',
     emergencyCase: 'no',
+    rcriHighRiskSurgery: 'no',
     rcriIschaemicHeartDisease: 'yes'
   };
   return d;
@@ -239,6 +269,7 @@ function critical(): AssessmentData {
   d.investigationsAndPlan = {
     ...d.investigationsAndPlan,
     asaClass: 'v',
+    rcriHighRiskSurgery: 'yes',
     emergencyCase: 'yes',
     rcriIschaemicHeartDisease: 'yes',
     rcriCongestiveHeartFailure: 'yes',

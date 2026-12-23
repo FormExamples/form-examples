@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:medical-operation-note",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:medical-operation-note",
                   "code": "name",
                   "display": "Name"
                 }
@@ -283,18 +271,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:medical-operation-note",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:medical-operation-note",
                   "code": "category",
                   "display": "Category"
                 }
@@ -454,18 +430,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:medical-operation-note",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:medical-operation-note",
                   "code": "device_type",
                   "display": "Device Type"
                 }
@@ -601,7 +565,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Medical Operation Note grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Computed Composite Risk: routine; Final Composite Risk: routine; Override Reason: Example text.; Worst Clavien Dindo Grade: 0; Asa Physical Status: I; Blood Loss Band: minimal; Counts Agreed: yes; Never Event Suspected: yes; Recommendation: routine-recovery; Surgeon Notes: Example text.; Signed At: 2026-04-09T10:00:00+00:00"
+        "summary": "Computed Composite Risk: routine; Final Composite Risk: routine; Override Reason: Example text.; Worst Clavien Dindo Grade: 0; Asa Physical Status: I; Blood Loss Band: minimal; Counts Agreed: yes; Never Event Suspected: yes; Recommendation: routine-recovery; Surgeon Notes: Example text.; Signed At: 2026-04-09T10:00:00+00:00"
       }
     },
     {
@@ -724,18 +688,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:medical-operation-note",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -976,18 +928,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:medical-operation-note",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:medical-operation-note",
                   "code": "role",
                   "display": "Role"
                 }
@@ -1114,18 +1054,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:medical-operation-note",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -1350,18 +1278,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:medical-operation-note",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:medical-operation-note",
                   "code": "step_number",
                   "display": "Step Number"
                 }
@@ -1436,18 +1352,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:medical-operation-note",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [

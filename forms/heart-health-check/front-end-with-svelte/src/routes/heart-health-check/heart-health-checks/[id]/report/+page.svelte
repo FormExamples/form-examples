@@ -3,7 +3,13 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { riskCategoryLabel, riskCategoryColor } from '#lib/engine/utils.js';
+  import { inputStatusColor } from '#lib/engine/utils.js';
+  import {
+    inputStatusLabel,
+    nextStepText,
+    QRISK3_URL,
+    RESULT_TEXT
+  } from '#lib/engine/qrisk3-inputs.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   const id = $derived(page.params.id ?? 'new');
@@ -72,21 +78,24 @@
   </header>
 
   <main class="mx-16 px-4 py-6">
-    <!-- Overall risk banner -->
-    <div class="mb-6 rounded-xl border-2 p-6 text-center {riskCategoryColor(result.riskCategory)}">
-      <div class="text-3xl font-bold">{riskCategoryLabel(result.riskCategory)}</div>
-      <div class="mt-2 text-lg font-semibold">{result.tenYearRiskPercent}% 10-year CVD risk</div>
-      {#if result.heartAge != null}
-        <div class="mt-1 text-sm">
-          Heart age: {result.heartAge} years{#if data.demographicsEthnicity.age != null}
-            (chronological age {data.demographicsEthnicity.age},
-            {result.heartAge - data.demographicsEthnicity.age > 0 ? '+' : ''}{result.heartAge -
-              data.demographicsEthnicity.age} years){/if}
-        </div>
-      {/if}
+    <!-- Result banner -->
+    <div class="mb-6 rounded-xl border-2 p-6 text-center {inputStatusColor(result.inputStatus)}">
+      <div class="text-3xl font-bold">10-year CVD risk (QRISK3): {RESULT_TEXT}</div>
+      <div class="mt-2 text-lg font-semibold">{inputStatusLabel(result.inputStatus)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
+    </div>
+
+    <!-- Next step -->
+    <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
+      <h2 class="mb-2 text-lg font-bold text-base-content">Next step</h2>
+      <p class="text-sm text-base-content/80">{nextStepText(result)}</p>
+      <p class="mt-2 text-sm text-base-content/80">
+        This form records the QRISK3 inputs. It does not calculate a 10-year risk percentage, a risk
+        category, or a heart age, and it gives no statin advice. The calculator is at
+        <a class="underline" href={QRISK3_URL}>{QRISK3_URL}</a>.
+      </p>
     </div>
 
     <!-- Flagged issues -->
@@ -115,7 +124,10 @@
     <!-- Fired rules -->
     {#if result.firedRules.length > 0}
       <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
-        <h2 class="mb-4 text-lg font-bold text-base-content">Risk assessment justification</h2>
+        <h2 class="mb-4 text-lg font-bold text-base-content">Findings</h2>
+        <p class="mb-4 text-sm text-base-content/70">
+          Findings to review. They do not add up to a risk score.
+        </p>
         <table class="w-full text-sm">
           <thead>
             <tr class="border-b border-base-300 text-left text-base-content/70">

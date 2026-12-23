@@ -35,5 +35,6 @@ JSON-API back-end — plus `CHANGELOG.md` and `examples/`.
   remain one continuous single-page wizard.
 - Mentation criterion accepts either a GCS value (< 15 scores) or a bedside
   "altered from baseline" flag, so it works without formal GCS.
-- Missing numeric input scores 0 for that criterion and raises a
-  data-completeness flag — the score can understate risk.
+- A missing input has no points. While one is missing, the lowest band is withheld
+  ("Incomplete"), a higher band is provisional, and a data-completeness flag names
+  the gaps.

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateCentorGrade } from '#lib/engine/centor-grader.js';
-  import { pointColor } from '#lib/engine/utils.js';
+  import { pointColor, pointLabel } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
@@ -36,7 +36,7 @@
 
   <Field label="Criterion 1 point">
     <span class="inline-block rounded-full border px-3 py-1 text-sm font-bold {pointColor(point)}">
-      {point} point {point === 1 ? '(positive)' : '(negative)'}
+      {pointLabel(point)}
     </span>
   </Field>
 </Fieldset>

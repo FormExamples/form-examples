@@ -88,7 +88,7 @@ export interface AssessmentData {
 export interface FiredRule {
   /** Stable rule id, e.g. R-TOTAL-VOLUME-01. */
   id: string;
-  /** formula | phase-split | offset | titration. */
+  /** volume | phase-split | rate | urine-output (the values the SQL accepts). */
   instrument: string;
   /** resuscitation | overdue | unknown. */
   band: string;
@@ -113,17 +113,17 @@ export interface GradingResult {
   first8hVolumeMl: number | null;
   /** Next-16-hour phase volume in mL (half of the total). */
   next16hVolumeMl: number | null;
-  /** Hours elapsed since injury (>= 0); null when a timestamp is missing. */
+  /** Hours elapsed since injury; null when a time is missing or they are out of order. */
   hoursSinceInjury: number | null;
-  /** Hours of the first-8-hour window that remain (0 when overdue). */
-  remainingFirst8hHours: number;
-  /** First-phase infusion rate in mL/h; null when overdue or inputs incomplete. */
+  /** Hours of the first-8-hour window that remain (0 when overdue); null when unknown. */
+  remainingFirst8hHours: number | null;
+  /** First-phase infusion rate in mL/h; null when overdue or withheld (Incomplete). */
   first8hRateMlPerHour: number | null;
   /** Second-phase infusion rate in mL/h. */
   next16hRateMlPerHour: number | null;
-  /** Low end of the urine-output target in mL/h (0.5 mL/kg/h). */
+  /** Low end of the urine-output target in mL/h; null without weight and age band. */
   targetUrineOutputLowMlPerHour: number | null;
-  /** High end of the urine-output target in mL/h (1.0 mL/kg/h). */
+  /** High end of the urine-output target in mL/h; the same as the low end for a child. */
   targetUrineOutputHighMlPerHour: number | null;
   /** Overall plan status for the dashboard + report banner. */
   status: PlanStatus;

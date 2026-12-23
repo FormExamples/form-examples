@@ -1,6 +1,6 @@
 import { calculateConcern } from './fertility-grader.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { ageInYears, bmiCategory, calculateBMI, concernLevelClass, concernLevelLabel, emptyAssessment } from './types.js';
+import { ageInYears, bmiCategory, calculateBMI, concernLevelClass, concernLevelDisplay, concernScoreDisplay, emptyAssessment } from './types.js';
 
 // Fertility Assessment — patient wizard (vanilla JavaScript, no build).
 //
@@ -1243,7 +1243,7 @@ function updateProgress() {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
+    case 'critical': return 'flag-critical';
     case 'high': return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low': return 'flag-low';
@@ -1256,7 +1256,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { concernScore, concernLevel, firedRules, additionalFlags, timestamp } = lastResult;
+  const { concernLevel, firedRules, additionalFlags, timestamp } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1306,10 +1306,10 @@ function renderReport() {
 
       <h3>Overall concern level</h3>
       <p class="concern-summary">
-        <span class="concern-badge ${concernLevelClass(concernLevel)}">${esc(concernLevelLabel(concernLevel))}</span>
-        <span class="concern-score">Concern score: ${concernScore}</span>
+        <span class="concern-badge ${concernLevelClass(concernLevel)}">${esc(concernLevelDisplay(lastResult))}</span>
+        <span class="concern-score">Concern score: ${esc(concernScoreDisplay(lastResult))}</span>
       </p>
-      <p class="muted">Based on NICE CG156 triage criteria and WHO 2021 semen-analysis thresholds.</p>
+      <p class="muted">The score and bands are this form's own. The thresholds follow NICE CG156 and the WHO 2021 semen-analysis limits.</p>
 
       <h3>Fired rules</h3>
       ${firedTable}
@@ -1331,12 +1331,9 @@ function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
   recomputeDerived();
-  const { concernScore, concernLevel, firedRules } = calculateConcern(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    concernScore,
-    concernLevel,
-    firedRules,
+    ...calculateConcern(state),
     additionalFlags,
     timestamp: new Date().toISOString()
   };

@@ -1,5 +1,5 @@
 import type { AssessmentData, FlaggedIssue, RiskBand } from './types';
-import { normaliseCreatinine } from './utils';
+import { missingGraceVariables, normaliseCreatinine } from './utils';
 
 /**
  * Detect clinician-facing safety flags (red flags), independent of the GRACE
@@ -19,8 +19,6 @@ import { normaliseCreatinine } from './utils';
 export function detectFlaggedIssues(data: AssessmentData, riskCategory: RiskBand): FlaggedIssue[] {
   const flags: FlaggedIssue[] = [];
 
-  const age = data.identification.ageYears;
-  const hr = data.haemodynamics.heartRate;
   const sbp = data.haemodynamics.systolicBloodPressure;
   const creatRaw = data.renal.serumCreatinine;
   const creatUnit = data.renal.serumCreatinineUnit;
@@ -28,15 +26,14 @@ export function detectFlaggedIssues(data: AssessmentData, riskCategory: RiskBand
   const killip = data.heartFailure.killipClass;
   const arrest = data.highRiskFeatures.cardiacArrestAtAdmission;
   const stDeviation = data.highRiskFeatures.stSegmentDeviation;
-  const enzymes = data.highRiskFeatures.elevatedCardiacEnzymes;
 
   // ─── High-risk category (HIGH) ──────────────────────────────
   if (riskCategory === 'high') {
     flags.push({
       id: 'F-HIGH-RISK-CATEGORY-001',
-      category: 'high-risk-category',
+      category: 'high-risk-early-angiography',
       priority: 'high',
-      description: 'High GRACE risk category — increased in-hospital and 6-month mortality',
+      description: 'High GRACE risk category — increased in-hospital mortality',
       suggestedAction:
         'Recommend an early invasive strategy: coronary angiography within 24 hours, with senior cardiology review.'
     });
@@ -58,7 +55,7 @@ export function detectFlaggedIssues(data: AssessmentData, riskCategory: RiskBand
   if (killip === 'II' || killip === 'III' || killip === 'IV') {
     flags.push({
       id: 'F-KILLIP-CLASS-001',
-      category: 'heart-failure',
+      category: 'killip-2-plus',
       priority: 'high',
       description: `Killip class ${killip} — clinical heart failure to cardiogenic shock`,
       suggestedAction:
@@ -94,7 +91,7 @@ export function detectFlaggedIssues(data: AssessmentData, riskCategory: RiskBand
   if (stDeviation === 'yes') {
     flags.push({
       id: 'F-ST-DEVIATION-001',
-      category: 'st-deviation',
+      category: 'st-segment-deviation',
       priority: 'medium',
       description: 'ST-segment deviation on the admission ECG — dynamic ischaemia',
       suggestedAction: 'Repeat the ECG, expedite review, and treat as high-risk ischaemia.'
@@ -102,19 +99,11 @@ export function detectFlaggedIssues(data: AssessmentData, riskCategory: RiskBand
   }
 
   // ─── Incomplete assessment (LOW) ────────────────────────────
-  const missing: string[] = [];
-  if (age === null) missing.push('age');
-  if (hr === null) missing.push('heart rate');
-  if (sbp === null) missing.push('systolic blood pressure');
-  if (creatRaw === null || creatUnit === '') missing.push('serum creatinine (value and unit)');
-  if (killip === '') missing.push('Killip class');
-  if (arrest === '') missing.push('cardiac arrest at admission');
-  if (stDeviation === '') missing.push('ST-segment deviation');
-  if (enzymes === '') missing.push('elevated cardiac enzymes');
+  const missing = missingGraceVariables(data);
   if (missing.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-ASSESSMENT-001',
-      category: 'incomplete-assessment',
+      category: 'incomplete',
       priority: 'low',
       description: `Missing GRACE variable input(s): ${missing.join(', ')} — the score may understate risk`,
       suggestedAction: 'Record the missing admission finding(s) and re-score.'

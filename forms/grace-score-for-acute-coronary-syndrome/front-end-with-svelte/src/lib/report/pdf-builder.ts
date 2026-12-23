@@ -1,7 +1,8 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  riskCategoryLabel,
+  riskText,
+  scoreText,
   bandLabel,
   priorityLabel,
   careSettingLabel,
@@ -47,29 +48,28 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `GRACE score: ${result.gracePoints}`,
+        text: `GRACE score: ${scoreText(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: riskCategoryLabel(result.riskCategory),
+        text: riskText(result),
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
         margin: [0, 0, 0, 20] as [number, number, number, number]
       },
 
-      sectionHeader('Mortality risk bands'),
+      sectionHeader('Mortality risk band'),
       {
         table: {
-          widths: ['*', '*', '*'],
+          widths: ['*', '*'],
           body: [
             [
               field('In-hospital', bandLabel(result.inHospitalMortalityBand)),
-              field('6-month', bandLabel(result.sixMonthMortalityBand)),
-              field('Overall', riskCategoryLabel(result.riskCategory))
+              field('6-month', 'Not calculated: needs the separate GRACE discharge model')
             ]
           ]
         },
@@ -79,7 +79,7 @@ export function buildPdfDocument(
 
       sectionHeader('Recommended strategy'),
       {
-        text: result.invasiveStrategy || 'N/A',
+        text: result.invasiveStrategy || 'Not available until every GRACE variable is recorded.',
         fontSize: 10,
         margin: [0, 0, 0, 16] as [number, number, number, number]
       },

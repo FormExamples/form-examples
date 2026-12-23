@@ -1,4 +1,10 @@
-import type { AssessmentData, AdditionalFlag, TinettiScore } from './types';
+import type { AssessmentData, AdditionalFlag } from './types';
+import {
+  scoreDomain,
+  tinettiAnswers,
+  tinettiBalanceItems,
+  tinettiGaitItems
+} from './tinetti-rules';
 
 /**
  * Detects additional flags that should be highlighted for the clinician,
@@ -8,39 +14,31 @@ import type { AssessmentData, AdditionalFlag, TinettiScore } from './types';
 export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   const flags: AdditionalFlag[] = [];
 
-  // ─── High fall risk (Tinetti 0-18) ──────────────────────
-  const bal = data.balanceAssessment;
-  const gait = data.gaitAssessment;
-  const balanceScores = [
-    bal.sittingBalance,
-    bal.risesFromChair,
-    bal.attemptingToRise,
-    bal.immediateStandingBalance,
-    bal.standingBalance,
-    bal.nudgedBalance,
-    bal.eyesClosed,
-    bal.turning360,
-    bal.sittingDown
-  ];
-  const gaitScores = [
-    gait.initiationOfGait,
-    gait.stepLength,
-    gait.stepHeight,
-    gait.stepSymmetry,
-    gait.stepContinuity,
-    gait.path,
-    gait.trunk,
-    gait.walkingStance
-  ];
-  const totalTinetti = [...balanceScores, ...gaitScores]
-    .filter((s): s is TinettiScore => s !== null)
-    .reduce((sum: number, s) => sum + s, 0);
+  const answers = tinettiAnswers(data);
+  const balance = scoreDomain(tinettiBalanceItems, answers.balance);
+  const gait = scoreDomain(tinettiGaitItems, answers.gait);
+  // A lower score is worse: with items unanswered, only the highest score still
+  // possible can prove a deficit.
+  const highestTinetti = balance.highest + gait.highest;
+  const unanswered = balance.unanswered + gait.unanswered;
+  const atMost = (count: number) => (count > 0 ? 'at most ' : '');
 
-  if (totalTinetti <= 18) {
+  // ─── Incomplete test ────────────────────────────────────
+  if (unanswered > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: `Tinetti test incomplete - ${balance.unanswered} of 9 balance and ${gait.unanswered} of 10 gait items unanswered, no final score`,
+      priority: 'medium'
+    });
+  }
+
+  // ─── High fall risk (Tinetti 0-18) ──────────────────────
+  if (highestTinetti <= 18) {
     flags.push({
       id: 'FLAG-FALLRISK-001',
       category: 'Fall Risk',
-      message: `Tinetti score ${totalTinetti}/28 indicates high fall risk - implement fall prevention protocol`,
+      message: `Tinetti score ${atMost(unanswered)}${highestTinetti}/28 indicates high fall risk - implement fall prevention protocol`,
       priority: 'high'
     });
   }
@@ -66,27 +64,21 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   }
 
   // ─── Balance deficits ───────────────────────────────────
-  const balanceTotal = balanceScores
-    .filter((s): s is TinettiScore => s !== null)
-    .reduce((sum: number, s) => sum + s, 0);
-  if (balanceTotal <= 10 && balanceScores.some((s) => s !== null)) {
+  if (balance.highest <= 10) {
     flags.push({
       id: 'FLAG-BALANCE-001',
       category: 'Balance Deficit',
-      message: `Balance subscore ${balanceTotal}/16 indicates significant balance impairment`,
+      message: `Balance subscore ${atMost(balance.unanswered)}${balance.highest}/16 indicates significant balance impairment`,
       priority: 'medium'
     });
   }
 
   // ─── Gait abnormalities ─────────────────────────────────
-  const gaitTotal = gaitScores
-    .filter((s): s is TinettiScore => s !== null)
-    .reduce((sum: number, s) => sum + s, 0);
-  if (gaitTotal <= 8 && gaitScores.some((s) => s !== null)) {
+  if (gait.highest <= 8) {
     flags.push({
       id: 'FLAG-GAIT-001',
       category: 'Gait Abnormality',
-      message: `Gait subscore ${gaitTotal}/12 indicates gait abnormalities`,
+      message: `Gait subscore ${atMost(gait.unanswered)}${gait.highest}/12 indicates gait abnormalities`,
       priority: 'medium'
     });
   }
@@ -163,7 +155,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   }
 
   // ─── No assistive device when needed ────────────────────
-  if (totalTinetti <= 18 && data.assistiveDevices.currentDevices.length === 0) {
+  if (highestTinetti <= 18 && data.assistiveDevices.currentDevices.length === 0) {
     flags.push({
       id: 'FLAG-DEVICE-001',
       category: 'Assistive Device',

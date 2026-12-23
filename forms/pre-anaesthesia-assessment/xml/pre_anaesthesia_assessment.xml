@@ -40,6 +40,10 @@
 <beard>yes</beard>
 <upper_lip_bite_test>I</upper_lip_bite_test>
 <prior_difficult_intubation>yes</prior_difficult_intubation>
+<previous_anaesthetic_issues>yes</previous_anaesthetic_issues>
+<previous_anaesthetic_issues_details>Example text.</previous_anaesthetic_issues_details>
+<family_history_anaesthetic_complications>yes</family_history_anaesthetic_complications>
+<family_history_anaesthetic_complications_details>Example text.</family_history_anaesthetic_complications_details>
 <stopbang_snoring>yes</stopbang_snoring>
 <stopbang_tired>yes</stopbang_tired>
 <stopbang_observed_apnoea>yes</stopbang_observed_apnoea>

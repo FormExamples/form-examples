@@ -1,19 +1,17 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
-import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import {
-  gradeLabel,
-  outcomeLabel,
-  linguisticBandLabel,
-  communicationBandLabel
-} from '#lib/engine/utils.js';
+import type { AssessmentData, AssessmentReport } from '#lib/engine/types.js';
+import { gradeLabel, gradeText, scoreText } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
-  result: GradingResult
+  result: AssessmentReport
 ): TDocumentDefinitions {
-  const c = data.candidateDetails;
-  const lc = data.linguisticCriteria;
-  const cc = data.clinicalCommunication;
+  const c = data.candidate;
+  const g = result.grading;
+  const scores = g.perCriterionScores.map((s) => {
+    if (s.domain === 'clinical') return `${s.label}: ${s.meanScore ?? 'not rated'} / ${s.maxScore}`;
+    return `${s.label}: ${scoreText(s.meanScore, s.maxScore)} (role-play 1: ${s.rolePlay1Score ?? 'not rated'}, role-play 2: ${s.rolePlay2Score ?? 'not rated'})`;
+  });
 
   return {
     pageSize: 'A4',
@@ -36,14 +34,14 @@ export function buildPdfDocument(
     content: [
       // Score & grade
       {
-        text: `${result.score} / 500`,
+        text: gradeText(g),
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 2]
       },
       {
-        text: gradeLabel(result.grade),
+        text: gradeLabel(g.grade),
         fontSize: 13,
         bold: true,
         alignment: 'center',
@@ -51,7 +49,7 @@ export function buildPdfDocument(
         margin: [0, 0, 0, 2]
       },
       {
-        text: `Outcome: ${outcomeLabel(result.outcome)}  •  Linguistic ${result.linguisticTotal}/${result.linguisticMax}  •  Communication ${result.communicationTotal}/${result.communicationMax}`,
+        text: `Score: ${scoreText(g.scaledScore, 500)}  •  Linguistic: ${scoreText(g.linguisticTotal, 24)}  •  Clinical: ${scoreText(g.clinicalTotal, 15)}`,
         fontSize: 10,
         alignment: 'center',
         color: '#4b5563',
@@ -65,47 +63,23 @@ export function buildPdfDocument(
           widths: ['*', '*'],
           body: [
             [
-              field('Name', `${c.firstName} ${c.lastName}`),
-              field('Candidate no.', c.candidateNumber || 'N/A')
+              field('Name', c.candidateName || 'N/A'),
+              field('Candidate ID', c.candidateId || 'N/A')
             ],
             [
-              field('Profession', c.profession || 'N/A'),
+              field('Test centre', c.testCentre || 'N/A'),
               field('First language', c.firstLanguage || 'N/A')
             ],
-            [
-              field('Date of test', c.dateOfTest || 'N/A'),
-              field('Assessor', c.assessorName || 'N/A')
-            ]
+            [field('Date of test', c.testDate || 'N/A'), field('Examiner', c.examinerName || 'N/A')]
           ]
         },
         layout: 'lightHorizontalLines',
         margin: [0, 0, 0, 16] as [number, number, number, number]
       },
 
-      // Linguistic criteria
-      sectionHeader('Linguistic Criteria (0-6)'),
-      {
-        ul: [
-          `Intelligibility: ${linguisticBandLabel(lc.intelligibility)}`,
-          `Fluency: ${linguisticBandLabel(lc.fluency)}`,
-          `Appropriateness of language: ${linguisticBandLabel(lc.appropriatenessOfLanguage)}`,
-          `Resources of grammar & expression: ${linguisticBandLabel(lc.resourcesOfGrammarAndExpression)}`
-        ],
-        margin: [0, 0, 0, 16] as [number, number, number, number]
-      },
-
-      // Clinical communication
-      sectionHeader('Clinical Communication (0-3)'),
-      {
-        ul: [
-          `Relationship-building: ${communicationBandLabel(cc.relationshipBuilding)}`,
-          `Understanding patient's perspective: ${communicationBandLabel(cc.understandingPatientPerspective)}`,
-          `Providing structure: ${communicationBandLabel(cc.providingStructure)}`,
-          `Information-gathering: ${communicationBandLabel(cc.informationGathering)}`,
-          `Information-giving: ${communicationBandLabel(cc.informationGiving)}`
-        ],
-        margin: [0, 0, 0, 16] as [number, number, number, number]
-      },
+      // Criterion scores
+      sectionHeader('Criterion Scores'),
+      { ul: scores, margin: [0, 0, 0, 16] as [number, number, number, number] },
 
       // Flagged issues
       ...(result.additionalFlags.length > 0
@@ -127,39 +101,12 @@ export function buildPdfDocument(
           ]
         : []),
 
-      // Criterion weaknesses
-      ...(result.firedRules.length > 0
+      // Examiner notes
+      ...(data.clinicalIndicators.examinerNotes
         ? [
-            sectionHeader('Criterion Weaknesses'),
+            sectionHeader('Examiner Notes'),
             {
-              table: {
-                headerRows: 1,
-                widths: [60, 110, '*'],
-                body: [
-                  [
-                    { text: 'Rule ID', bold: true, fontSize: 9 },
-                    { text: 'Criterion', bold: true, fontSize: 9 },
-                    { text: 'Finding', bold: true, fontSize: 9 }
-                  ],
-                  ...result.firedRules.map((r) => [
-                    { text: r.id, fontSize: 8, color: '#6b7280' },
-                    { text: r.criterion, fontSize: 9 },
-                    { text: r.description, fontSize: 9 }
-                  ])
-                ]
-              },
-              layout: 'lightHorizontalLines',
-              margin: [0, 0, 0, 16] as [number, number, number, number]
-            }
-          ]
-        : []),
-
-      // Examiner comments
-      ...(cc.examinerComments
-        ? [
-            sectionHeader('Examiner Comments'),
-            {
-              text: cc.examinerComments,
+              text: data.clinicalIndicators.examinerNotes,
               fontSize: 10,
               margin: [0, 0, 0, 16] as [number, number, number, number]
             }

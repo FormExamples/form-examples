@@ -18,7 +18,7 @@
  * @typedef {'nasal-cannula' | 'simple-face-mask' | 'venturi-mask' | 'non-rebreather-mask' | 'humidified' | 'cpap' | 'niv' | 'tracheostomy' | 'ventilator' | 'other' | ''} OxygenDevice
  * @typedef {'A' | 'C' | 'V' | 'P' | 'U' | ''} Acvpu
  * @typedef {'yes' | 'no' | ''} YesNo
- * @typedef {'low' | 'low-medium' | 'medium' | 'high'} RiskBand
+ * @typedef {'low' | 'low-medium' | 'medium' | 'high' | ''} RiskBand - '' while the band is withheld because observations are missing
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -133,7 +133,7 @@
  * @typedef {Object} Subscores
  * @property {0|1|2|3|null} respiratoryRate
  * @property {0|1|2|3|null} spo2
- * @property {0|2} oxygen
+ * @property {0|2|null} oxygen
  * @property {0|1|2|3|null} systolicBp
  * @property {0|1|2|3|null} pulse
  * @property {0|3|null} consciousness
@@ -143,7 +143,7 @@
 /**
  * @typedef {Object} GradingResult
  * @property {Subscores} subscores
- * @property {number} aggregate
+ * @property {number | null} aggregate - null while the band is withheld; a lower bound when `complete` is false
  * @property {boolean} redScore
  * @property {RiskBand} riskBand
  * @property {string} monitoringFrequency
@@ -215,8 +215,23 @@ function riskBandLabel(band) {
     case 'low-medium': return 'Low–medium risk';
     case 'medium': return 'Medium risk';
     case 'high': return 'High risk';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** Total for display. While items are unanswered it is a lower bound, not a result. */
+function totalLabel(total, complete) {
+  if (total === null || total === undefined) return '—';
+  return complete ? String(total) : `At least ${total}`;
+}
+
+/** Band for display, marked provisional while items are unanswered. */
+function gradedBandLabel(band, complete) {
+  const label = riskBandLabel(band);
+  if (band === '' || complete) return label;
+  return band === 'high'
+    ? `${label} (provisional)`
+    : `At least ${label.charAt(0).toLowerCase()}${label.slice(1)} (provisional)`;
 }
 
 /** CSS class hint for the risk-band badge (reuses the shared risk palette). */
@@ -299,4 +314,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, riskBandLabel, riskBandClass, clinicianRoleLabel, spo2ScaleLabel, acvpuLabel, oxygenDeviceLabel, yesNoLabel, priorityLabel };
+export { emptyAssessment, riskBandLabel, totalLabel, gradedBandLabel, riskBandClass, clinicianRoleLabel, spo2ScaleLabel, acvpuLabel, oxygenDeviceLabel, yesNoLabel, priorityLabel };

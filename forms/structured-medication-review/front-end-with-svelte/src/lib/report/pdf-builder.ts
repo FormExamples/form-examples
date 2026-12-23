@@ -2,7 +2,7 @@ import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { GradingResult, ReviewData } from '#lib/engine/types.js';
 import {
   reviewStatusLabel,
-  burdenBandLabel,
+  burdenBandDisplay,
   polypharmacyBandLabel,
   anticholinergicBandLabel,
   priorityLabel,
@@ -82,7 +82,7 @@ export function buildPdfDocument(data: ReviewData, result: GradingResult): TDocu
         margin: [0, 0, 0, 4] as [number, number, number, number]
       },
       {
-        text: `${burdenBandLabel(result.burdenBand)} · ACB ${result.anticholinergicBurdenScore} · ${result.regularMedicineCount} regular medicine(s)`,
+        text: `${burdenBandDisplay(result)} · ACB ${result.anticholinergicBurdenScore} · ${result.regularMedicineCount} regular medicine(s)`,
         fontSize: 11,
         alignment: 'center',
         color: '#6b7280',

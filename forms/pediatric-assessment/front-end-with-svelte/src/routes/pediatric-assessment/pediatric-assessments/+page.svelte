@@ -45,7 +45,7 @@
       id: 'overallResult',
       header: 'Screen result',
       sortable: true,
-      format: fmt((v: string) => devScreenLabel(v))
+      format: (v) => devScreenLabel(v as string)
     },
     {
       id: 'immunizationUpToDate',

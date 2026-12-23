@@ -5,7 +5,7 @@ description: "Explains what the Contraception Assessment form measures, its scor
 
 # Contraception Assessment
 
-Contraceptive method eligibility screening using UKMEC (UK Medical Eligibility Criteria) categories for 11 contraceptive methods.
+Contraceptive method eligibility screening using UKMEC (UK Medical Eligibility Criteria) categories. The form lists 11 methods; UKMEC classifies 8 of them.
 
 This skill is the end-user-facing guide to this specific form; for cross-form concepts and terminology shared across the monorepo, use `form-examples-skill`. For implementation work on this form's code, use `contraception-assessment-maintainer-skill` instead.
 

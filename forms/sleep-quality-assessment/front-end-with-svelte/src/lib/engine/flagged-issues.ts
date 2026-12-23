@@ -1,5 +1,10 @@
 import type { AssessmentData, AdditionalFlag } from './types';
-import { frequencyToScore } from './psqi-rules';
+import {
+  enthusiasmScores,
+  frequencyToScore,
+  psqiScoredItems,
+  unansweredPsqiItems
+} from './psqi-rules';
 
 /**
  * Detects additional flags that should be highlighted for the clinician,
@@ -142,7 +147,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
 
   // ─── Mental health concerns ─────────────────────────
   if (
-    frequencyToScore(data.daytimeDysfunction.enthusiasmProblem) >= 2 &&
+    (enthusiasmScores[data.daytimeDysfunction.enthusiasmProblem] ?? 0) >= 2 &&
     sleepHours !== null &&
     sleepHours < 5
   ) {
@@ -175,6 +180,19 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-PAIN-001',
       category: 'Pain-Related Sleep Disruption',
       message: 'Pain disrupts sleep 3+ times per week - review pain management strategy',
+      priority: 'medium'
+    });
+  }
+
+  // ─── Unanswered questions ──────────────────────────
+  const unanswered = unansweredPsqiItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete Questionnaire',
+      message:
+        `${unanswered.length} of ${psqiScoredItems.length} scored questions unanswered, so there is no PSQI global score: ` +
+        `${unanswered.join(', ')}`,
       priority: 'medium'
     });
   }

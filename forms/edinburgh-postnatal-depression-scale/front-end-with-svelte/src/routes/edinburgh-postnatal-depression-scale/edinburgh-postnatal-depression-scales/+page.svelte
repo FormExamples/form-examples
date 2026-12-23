@@ -53,17 +53,22 @@
       sortable: true,
       format: fmt((v: string) => careSettingLabel(v as never) || '—')
     },
-    { id: 'totalScore', header: 'Total', sortable: true },
+    {
+      id: 'totalScore',
+      header: 'Total',
+      sortable: true,
+      format: (v) => (v === null ? 'Incomplete' : String(v))
+    },
     {
       id: 'band',
       header: 'Band',
       sortable: true,
-      format: fmt((v: string) => bandLabel(v as never))
+      format: (v) => bandLabel(v as never)
     },
     {
       id: 'selfHarmFlag',
       header: 'Self-harm',
-      format: fmt((v: boolean) => (v ? 'FLAG' : 'No'))
+      format: (v) => (v === null ? 'Not answered' : v ? 'FLAG' : 'No')
     },
     { id: 'flagCount', header: 'Flags', sortable: true }
   ];

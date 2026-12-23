@@ -26,7 +26,6 @@
     //     described by the anchor words.
     import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack } from "svelte";
-    import { afterFormReset, formOwner } from "../after-form-reset";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -63,24 +62,22 @@
     let root: HTMLFieldSetElement | undefined = $state();
     const initialValue = untrack(() => value);
     $effect(() => {
-        const form = formOwner(root, restProps.form ?? undefined);
-        if (form) return afterFormReset(form, () => (value = initialValue));
+        const form = root?.form ?? root?.closest("form");
+        if (!form) return;
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const onReset = (event: Event) => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                if (event.defaultPrevented) return;
+                value = initialValue;
+            }, 0);
+        };
+        form.addEventListener("reset", onReset);
+        return () => {
+            clearTimeout(timer);
+            form.removeEventListener("reset", onReset);
+        };
     });
-
-    // Write the native default once. Reassigning defaultChecked after a
-    // reset can clear a newly selected radio earlier in document order.
-    function setInitialSelection(radio: HTMLInputElement) {
-        if (radio.value === initialValue) {
-            radio.checked = radio.value === value;
-            radio.defaultChecked = true;
-        }
-    }
-
-    function description(index: number) {
-        const first = index === 0 && minLabel ? `${id}-min` : undefined;
-        const last = index === steps.length - 1 && maxLabel ? `${id}-max` : undefined;
-        return first && last ? `${first} ${last}` : (first ?? last);
-    }
 </script>
 
 <!-- NumericRatingScalePicker.svelte -->
@@ -101,11 +98,13 @@
                     type="radio"
                     {name}
                     value={String(step)}
-                    form={restProps.form}
-                    use:setInitialSelection
                     checked={value === String(step)}
                     required={required && i === 0}
-                    aria-describedby={description(i)}
+                    aria-describedby={i === 0 && minLabel
+                        ? `${id}-min`
+                        : i === steps.length - 1 && maxLabel
+                          ? `${id}-max`
+                          : undefined}
                     onchange={() => (value = String(step))}
                 />{` ${step}`}</label
             >

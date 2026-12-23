@@ -47,42 +47,42 @@
             "conditions": "",
             "cancers": "",
             "ageAtDiagnosis": "",
-            "deceased": "",
+            "deceased": "no",
             "ageAtDeath": ""
           },
           "maternalGrandfather": {
             "conditions": "",
             "cancers": "",
             "ageAtDiagnosis": "",
-            "deceased": "",
+            "deceased": "no",
             "ageAtDeath": ""
           },
           "paternalGrandmother": {
             "conditions": "",
             "cancers": "",
             "ageAtDiagnosis": "",
-            "deceased": "",
+            "deceased": "no",
             "ageAtDeath": ""
           },
           "paternalGrandfather": {
             "conditions": "",
             "cancers": "",
             "ageAtDiagnosis": "",
-            "deceased": "",
+            "deceased": "no",
             "ageAtDeath": ""
           },
           "mother": {
             "conditions": "",
             "cancers": "",
             "ageAtDiagnosis": "",
-            "deceased": "",
+            "deceased": "no",
             "ageAtDeath": ""
           },
           "father": {
             "conditions": "",
             "cancers": "",
             "ageAtDiagnosis": "",
-            "deceased": "",
+            "deceased": "no",
             "ageAtDeath": ""
           },
           "siblings": "",
@@ -130,7 +130,9 @@
       },
       "expected": {
         "riskScore": 2,
+        "minimumScore": 2,
         "riskLevel": "Low",
+        "provisional": false,
         "firedRules": [
           {
             "id": "RISK-BIRTH-001",
@@ -264,8 +266,10 @@
         }
       },
       "expected": {
-        "riskScore": 5,
+        "riskScore": null,
+        "minimumScore": 5,
         "riskLevel": "Moderate",
+        "provisional": true,
         "firedRules": [
           {
             "id": "RISK-GENETIC-001",
@@ -292,6 +296,12 @@
             "category": "Reproductive Genetics",
             "message": "Recurrent miscarriages reported - consider chromosomal analysis (karyotype) for both partners",
             "priority": "medium"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Assessment incomplete - not answered: family history of maternal grandmother, family history of maternal grandfather, family history of paternal grandmother, family history of paternal grandfather, family history of mother, family history of father",
+            "priority": "low"
           }
         ]
       }
@@ -418,8 +428,10 @@
         }
       },
       "expected": {
-        "riskScore": 10,
+        "riskScore": null,
+        "minimumScore": 10,
         "riskLevel": "High",
+        "provisional": false,
         "firedRules": [
           {
             "id": "RISK-CANCER-001",
@@ -464,6 +476,156 @@
             "category": "Cardiovascular Genetics",
             "message": "Sudden cardiac death in family - urgent cardiac genetic evaluation recommended",
             "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Assessment incomplete - not answered: family history of maternal grandfather, family history of paternal grandfather, family history of father",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "isolated-birth-defect-sudden-cardiac-death-unanswered",
+      "description": "Same patient with sudden cardiac death in the family unanswered: 2 points so far, but that answer alone would add 3, so \"Low\" is withheld.",
+      "state": {
+        "demographics": {
+          "firstName": "Priya",
+          "lastName": "Anand",
+          "dateOfBirth": "1990-05-10",
+          "sex": "female"
+        },
+        "referralInformation": {
+          "referralReason": "Baby born with a cleft lip; referred for genetic assessment prior to further family planning.",
+          "referringClinician": "Dr. Femi Okafor (Paediatrics)",
+          "urgency": "routine"
+        },
+        "personalMedicalHistory": {
+          "birthDefects": "yes",
+          "birthDefectsDetails": "Unilateral cleft lip, surgically repaired at 4 months of age, isolated finding with no other anomalies.",
+          "developmentalDelay": "no",
+          "developmentalDelayDetails": "",
+          "intellectualDisability": "no",
+          "intellectualDisabilityDetails": "",
+          "multipleAnomalies": "no",
+          "multipleAnomaliesDetails": "",
+          "chromosomalCondition": "no",
+          "chromosomalConditionDetails": "",
+          "knownGeneticCondition": "no",
+          "knownGeneticConditionDetails": ""
+        },
+        "cancerHistory": {
+          "personalCancerHistory": "no",
+          "cancerType": "",
+          "ageAtDiagnosis": null,
+          "multiplePrimaryCancers": "no"
+        },
+        "familyPedigree": {
+          "maternalGrandmother": {
+            "conditions": "",
+            "cancers": "",
+            "ageAtDiagnosis": "",
+            "deceased": "no",
+            "ageAtDeath": ""
+          },
+          "maternalGrandfather": {
+            "conditions": "",
+            "cancers": "",
+            "ageAtDiagnosis": "",
+            "deceased": "no",
+            "ageAtDeath": ""
+          },
+          "paternalGrandmother": {
+            "conditions": "",
+            "cancers": "",
+            "ageAtDiagnosis": "",
+            "deceased": "no",
+            "ageAtDeath": ""
+          },
+          "paternalGrandfather": {
+            "conditions": "",
+            "cancers": "",
+            "ageAtDiagnosis": "",
+            "deceased": "no",
+            "ageAtDeath": ""
+          },
+          "mother": {
+            "conditions": "",
+            "cancers": "",
+            "ageAtDiagnosis": "",
+            "deceased": "no",
+            "ageAtDeath": ""
+          },
+          "father": {
+            "conditions": "",
+            "cancers": "",
+            "ageAtDiagnosis": "",
+            "deceased": "no",
+            "ageAtDeath": ""
+          },
+          "siblings": "",
+          "children": ""
+        },
+        "cardiovascularGenetics": {
+          "familialHypercholesterolemia": "no",
+          "cardiomyopathy": "no",
+          "aorticAneurysm": "no",
+          "suddenCardiacDeath": "",
+          "earlyOnsetCVD": "no",
+          "cardiovascularDetails": ""
+        },
+        "neurogenetics": {
+          "huntington": "no",
+          "alzheimersEarly": "no",
+          "parkinson": "no",
+          "muscularDystrophy": "no",
+          "spinocerebellarAtaxia": "no",
+          "neurologicalDetails": ""
+        },
+        "reproductiveGenetics": {
+          "recurrentMiscarriages": "no",
+          "infertility": "no",
+          "previousAffectedChild": "no",
+          "previousAffectedChildDetails": "",
+          "consanguinity": "no",
+          "carrierStatus": "no",
+          "carrierStatusDetails": ""
+        },
+        "ethnicBackground": {
+          "ethnicity": "White British",
+          "ashkenaziJewish": "no",
+          "consanguinity": "no",
+          "consanguinityDetails": ""
+        },
+        "geneticTestingHistory": {
+          "previousGeneticTests": "no",
+          "previousGeneticTestsDetails": "",
+          "testResults": "",
+          "geneticCounseling": "no",
+          "variantsOfUncertainSignificance": "no",
+          "variantsOfUncertainSignificanceDetails": ""
+        }
+      },
+      "expected": {
+        "riskScore": null,
+        "minimumScore": 2,
+        "riskLevel": "",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "RISK-BIRTH-001",
+            "category": "Personal History",
+            "description": "Birth defects present",
+            "weight": 2
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Assessment incomplete - not answered: sudden cardiac death",
+            "priority": "low"
           }
         ]
       }

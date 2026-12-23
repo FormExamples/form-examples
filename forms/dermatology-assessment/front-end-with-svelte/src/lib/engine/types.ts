@@ -176,8 +176,9 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  dlqiScore: number;
+  dlqiScore: number | null;
   dlqiCategory: string;
+  answeredCount: number;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

@@ -325,7 +325,6 @@ components:
         flag_category:
           type: string
           enum:
-            - safety-critical-role
             - dvla-notifiable
             - riddor-reportable
             - phased-return-incomplete
@@ -335,9 +334,19 @@ components:
             - pregnancy-no-mat-b1
             - clinician-low-confidence
             - equality-act-adjustment
+            - Safety-critical role
+            - DVLA
+            - RIDDOR
+            - Mental health
+            - Phased return
+            - Risk assessment
+            - Occupational health
+            - Maternity
+            - Clinician confidence
+            - Completeness
             - other
             - ""
-          description: "Flag category: safety-critical-role, dvla-notifiable, riddor-reportable, phased-return-incomplete, risk-assessment-required, long-term-absence, mental-health-no-followup, pregnancy-no-mat-b1, clinician-low-confidence, equality-act-adjustment, or other."
+          description: "Flag category: dvla-notifiable, riddor-reportable, phased-return-incomplete, risk-assessment-required, long-term-absence, mental-health-no-followup, pregnancy-no-mat-b1, clinician-low-confidence, equality-act-adjustment, Safety-critical role, DVLA, RIDDOR, Mental health, Phased return, Risk assessment, Occupational health, Maternity, Clinician confidence, Completeness, or other."
         flag_priority:
           type: string
           enum:

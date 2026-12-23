@@ -14,12 +14,12 @@
         "donorDemographics": {
           "firstName": "",
           "lastName": "",
-          "dateOfBirth": "",
+          "dateOfBirth": "1985-04-12",
           "sex": "male",
           "weight": 80,
           "height": 180,
-          "donorType": "repeat",
-          "lastDonationDate": ""
+          "donorType": "regular",
+          "lastDonationDate": "2026-01-10"
         },
         "generalHealth": {
           "feelingWellToday": "yes",
@@ -99,6 +99,7 @@
       },
       "expected": {
         "eligibilityStatus": "eligible",
+        "provisional": false,
         "deferralWindow": "",
         "firedRules": [],
         "additionalFlags": []
@@ -111,12 +112,12 @@
         "donorDemographics": {
           "firstName": "",
           "lastName": "",
-          "dateOfBirth": "",
+          "dateOfBirth": "1985-04-12",
           "sex": "female",
           "weight": 65,
           "height": 165,
-          "donorType": "repeat",
-          "lastDonationDate": ""
+          "donorType": "regular",
+          "lastDonationDate": "2026-01-10"
         },
         "generalHealth": {
           "feelingWellToday": "yes",
@@ -196,6 +197,7 @@
       },
       "expected": {
         "eligibilityStatus": "temporarily-deferred",
+        "provisional": false,
         "deferralWindow": "4 months from procedure",
         "firedRules": [
           {
@@ -223,12 +225,12 @@
         "donorDemographics": {
           "firstName": "",
           "lastName": "",
-          "dateOfBirth": "",
+          "dateOfBirth": "1985-04-12",
           "sex": "male",
           "weight": 80,
           "height": 180,
-          "donorType": "repeat",
-          "lastDonationDate": ""
+          "donorType": "regular",
+          "lastDonationDate": "2026-01-10"
         },
         "generalHealth": {
           "feelingWellToday": "yes",
@@ -308,6 +310,7 @@
       },
       "expected": {
         "eligibilityStatus": "permanently-deferred",
+        "provisional": false,
         "deferralWindow": "",
         "firedRules": [
           {
@@ -322,7 +325,112 @@
             "id": "FLAG-MED-INF-001",
             "category": "Medical History",
             "message": "Self-reported transfusion-transmissible infection — permanent deferral and counselling required.",
-            "priority": "urgent"
+            "priority": "critical"
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-medical-history",
+      "description": "No deferral found, but two medical history questions and haemoglobin are unanswered: eligibility is withheld.",
+      "state": {
+        "donorDemographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "1985-04-12",
+          "sex": "male",
+          "weight": 80,
+          "height": 180,
+          "donorType": "regular",
+          "lastDonationDate": "2026-01-10"
+        },
+        "generalHealth": {
+          "feelingWellToday": "yes",
+          "adequateSleep": "yes",
+          "adequateMealAndFluids": "yes",
+          "feelingFaintOrUnwell": "no"
+        },
+        "medicalHistory": {
+          "heartOrCirculatoryDisease": "no",
+          "cancer": "",
+          "bleedingOrClottingDisorder": "no",
+          "diabetesOnInsulin": "no",
+          "epilepsyOrSeizures": "no",
+          "hivPositive": "",
+          "hepatitisBOrC": "no",
+          "htlv": "no",
+          "cjdFamilyHistory": "no",
+          "receivedPituitaryHormone": "no",
+          "receivedDuraMaterGraft": "no",
+          "currentMedications": []
+        },
+        "recentIllness": {
+          "feverPastTwoWeeks": "no",
+          "infectionPastTwoWeeks": "no",
+          "antibioticsPastSevenDays": "no",
+          "dentalWorkPastWeek": "no",
+          "surgeryPastSixMonths": "no",
+          "covidPositivePastTwentyEightDays": "no",
+          "vaccinationPastFourWeeks": "no",
+          "vaccinationDetails": ""
+        },
+        "travelHistory": {
+          "recentTravel": [],
+          "malariaAreaPastTwelveMonths": "no",
+          "westNileVirusAreaPastTwentyEightDays": "no",
+          "ukResidence1980To1996Over12Months": "no",
+          "bloodTransfusionInUk": "no"
+        },
+        "lifestyleRisk": {
+          "ivDrugUseEver": "no",
+          "sexWithIvDrugUser": "no",
+          "sexInExchangePastTwelveMonths": "no",
+          "sexWithNewPartnerPastThreeMonths": "no",
+          "multipleSexualPartnersPastThreeMonths": "no",
+          "tattooOrPiercingPastFourMonths": "no",
+          "acupuncturePastFourMonths": "no",
+          "bodyOrEarPiercingPastFourMonths": "no",
+          "incarceratedPastTwelveMonths": "no"
+        },
+        "pregnancyTransfusion": {
+          "currentlyPregnant": "no",
+          "pregnancyPastSixMonths": "no",
+          "breastfeeding": "no",
+          "receivedTransfusionEver": "no",
+          "lastTransfusionDate": "",
+          "receivedTransplantEver": "no"
+        },
+        "vitalSigns": {
+          "hemoglobin": null,
+          "systolicBp": 120,
+          "diastolicBp": 75,
+          "pulseBpm": 65,
+          "temperatureCelsius": 36.7
+        },
+        "informedConsent": {
+          "understoodInformation": "yes",
+          "consentToDonate": "yes",
+          "consentToTesting": "yes",
+          "consentToContact": "yes"
+        },
+        "donationPlan": {
+          "plannedDonationType": "whole-blood",
+          "preferredDonationDate": "",
+          "session": "morning",
+          "notes": ""
+        }
+      },
+      "expected": {
+        "eligibilityStatus": "",
+        "provisional": false,
+        "deferralWindow": "",
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Assessment incomplete - screening questions not answered: Medical History (2), Vital Signs (1)",
+            "priority": "low"
           }
         ]
       }

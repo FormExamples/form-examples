@@ -1,11 +1,15 @@
 import type { AssessmentData, FiredRule } from './types';
 import { nihssItems } from './nihss-rules';
-import { nihssCategory } from './utils';
+import { nihssCategory } from './result-text';
 
 /**
  * Pure function: calculates the NIHSS score from patient assessment data.
  * Returns the total score (0-42), its category label, and fired rules
  * for each item that contributed to the score.
+ *
+ * An unanswered item can only raise the total, so with any missing the total is
+ * a minimum. A minimum of 0 and a category below moderate would read as
+ * reassuring, so they are withheld as null and ''.
  *
  * NIHSS Scoring:
  *   0     = No stroke symptoms
@@ -15,8 +19,10 @@ import { nihssCategory } from './utils';
  *   21-42 = Severe stroke
  */
 export function calculateNIHSS(data: AssessmentData): {
-  nihssScore: number;
+  nihssScore: number | null;
   nihssCategoryLabel: string;
+  complete: boolean;
+  missingItems: string[];
   firedRules: FiredRule[];
 } {
   const firedRules: FiredRule[] = [];
@@ -39,25 +45,22 @@ export function calculateNIHSS(data: AssessmentData): {
     data.extinctionInattention.extinctionInattention
   ];
 
-  let nihssScore = 0;
+  let sum = 0;
+  const missingItems: string[] = [];
 
-  for (let i = 0; i < scores.length; i++) {
+  for (const [i, item] of nihssItems.entries()) {
     const score = scores[i];
-    if (score !== null && score > 0) {
-      const item = nihssItems[i];
-      firedRules.push({
-        id: item.id,
-        domain: item.domain,
-        description: item.text,
-        score
-      });
-      nihssScore += score;
-    } else if (score !== null) {
-      nihssScore += score;
+    if (score === null) {
+      missingItems.push(item.name);
+    } else if (score > 0) {
+      firedRules.push({ id: item.id, domain: item.domain, description: item.text, score });
+      sum += score;
     }
   }
 
-  const nihssCategoryLabel = nihssCategory(nihssScore);
+  const complete = missingItems.length === 0;
+  const nihssScore = complete || sum > 0 ? sum : null;
+  const nihssCategoryLabel = complete || sum >= 5 ? nihssCategory(sum) : '';
 
-  return { nihssScore, nihssCategoryLabel, firedRules };
+  return { nihssScore, nihssCategoryLabel, complete, missingItems, firedRules };
 }

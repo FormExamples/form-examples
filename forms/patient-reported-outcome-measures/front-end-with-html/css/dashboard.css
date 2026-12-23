@@ -609,3 +609,10 @@ header.top p {
 
 /* Patient-reported outcome measures — form-specific addition */
 .data-table-td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* clinical-use-notice v1 — spec/clinical-use-notice/; printed on purpose. */
+.clinical-use-notice {
+  padding: 0.625rem 1rem; font-size: 0.875rem; line-height: 1.4; text-align: center;
+  color: var(--color-text, #1f2937); background: var(--color-surface, #ffffff);
+  border-bottom: 3px solid var(--color-warning, #976d00);
+}

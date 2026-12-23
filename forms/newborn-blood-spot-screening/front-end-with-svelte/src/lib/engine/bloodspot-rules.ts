@@ -170,6 +170,8 @@ export function deriveOverallOutcome(conditionResults: ConditionResult[]): Overa
 export function deriveReferralStatus(outcome: OverallOutcome): ReferralStatus {
   if (outcome === 'referral-required') return 'urgent';
   if (outcome === 'repeat-required') return 'repeat';
+  // An outstanding result can still turn out to be suspected.
+  if (outcome === 'incomplete') return '';
   return 'routine';
 }
 

@@ -12,23 +12,23 @@
     (value: unknown, row: DataGridRow): string =>
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
-  import { riskBandLabel, careSettingLabel } from '#lib/engine/utils.js';
+  import { inputStatusLabel, careSettingLabel } from '#lib/engine/utils.js';
 
   const plural = 'qrisk3-cardiovascular-disease-risk-scores';
 
   let settingFilter = $state('');
-  let bandFilter = $state('');
+  let statusFilter = $state('');
 
   const rows = $derived(
     sampleAssessmentRows.filter(
       (r) =>
         (settingFilter === '' || r.careSetting === settingFilter) &&
-        (bandFilter === '' || r.riskBand === bandFilter)
+        (statusFilter === '' || r.inputStatus === statusFilter)
     )
   );
 
-  // SVAR DataGrid columns. 10-year risk, risk band, and statin offer render
-  // through the shared engine output so the dashboard and report stay aligned.
+  // The input status and flag count come from the shared engine, so the dashboard
+  // and the report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },
     {
@@ -56,22 +56,10 @@
       format: fmt((v: string) => careSettingLabel(v as never) || '—')
     },
     {
-      id: 'tenYearRiskPercent',
-      header: '10-yr risk',
+      id: 'inputStatus',
+      header: 'Input status',
       sortable: true,
-      format: fmt((v: number | null) => (v === null ? '—' : `${v}%`))
-    },
-    {
-      id: 'riskBand',
-      header: 'Risk band',
-      sortable: true,
-      format: fmt((v: string) => riskBandLabel(v as never))
-    },
-    { id: 'heartAge', header: 'Heart age', sortable: true },
-    {
-      id: 'statinOffer',
-      header: 'Statin',
-      format: fmt((v: boolean) => (v ? 'Offer' : 'No'))
+      format: fmt((v: string) => inputStatusLabel(v as never))
     },
     { id: 'flagCount', header: 'Flags', sortable: true }
   ];
@@ -92,8 +80,8 @@
     <div>
       <h1 class="text-2xl font-bold text-base-content">QRISK3 clinician dashboard</h1>
       <p class="mt-1 text-sm text-base-content/70">
-        10-year CVD risk, risk band, and statin offer for assessed patients, computed by the shared
-        engine. Select a row to open the assessment.
+        Recorded QRISK3 inputs and their flags. This form does not calculate the QRISK3 percentage.
+        Select a row to open the assessment.
       </p>
     </div>
     <a
@@ -117,12 +105,12 @@
       </select>
     </label>
     <label class="text-sm">
-      <span class="mr-2 font-medium text-base-content/80">Risk band</span>
-      <select class="select inline-block w-auto" bind:value={bandFilter}>
+      <span class="mr-2 font-medium text-base-content/80">Input status</span>
+      <select class="select inline-block w-auto" bind:value={statusFilter}>
         <option value="">All</option>
-        <option value="low">Low (&lt; 10%)</option>
-        <option value="raised">Raised (≥ 10%)</option>
-        <option value="high">High (≥ 20%)</option>
+        <option value="complete">Inputs complete</option>
+        <option value="incomplete">Incomplete</option>
+        <option value="not-eligible">QRISK3 not valid</option>
       </select>
     </label>
   </div>

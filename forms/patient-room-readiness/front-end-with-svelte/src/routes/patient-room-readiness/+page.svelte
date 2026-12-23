@@ -8,6 +8,7 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">Patient Room Readiness</h1>
   <p class="mb-6 text-lg font-medium text-base-content">
     A room-readiness checklist for confirming a patient room is ready for occupancy.
   </p>

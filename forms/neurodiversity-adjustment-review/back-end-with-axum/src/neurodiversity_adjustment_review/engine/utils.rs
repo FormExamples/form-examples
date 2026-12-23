@@ -58,6 +58,22 @@ pub fn any_effectiveness_answered(r: &NeurodiversityAdjustmentReview) -> bool {
     eff_values(r).into_iter().any(|v| !v.is_empty())
 }
 
+/// The answers a wellbeing risk needs and does not have yet.
+#[must_use]
+pub fn unanswered_wellbeing_items(r: &NeurodiversityAdjustmentReview) -> Vec<&'static str> {
+    let mut missing = Vec::new();
+    if !any_effectiveness_answered(r) {
+        missing.push("effectiveness ratings");
+    }
+    if r.worker_satisfied.is_empty() {
+        missing.push("worker satisfaction");
+    }
+    if r.wellbeing_change.is_empty() {
+        missing.push("wellbeing change");
+    }
+    missing
+}
+
 // ──────────────────────────────────────────────
 // Display labels
 // ──────────────────────────────────────────────
@@ -82,7 +98,7 @@ pub fn wellbeing_risk_band_label(value: &str) -> String {
         "ok" => "OK",
         "caution" => "Caution",
         "high-risk" => "High risk",
-        _ => "Not graded",
+        _ => "Incomplete",
     }
     .to_string()
 }
@@ -95,7 +111,7 @@ pub fn next_step_urgency_label(value: &str) -> String {
         "review-scheduled" => "Review scheduled",
         "adjust-now" => "Adjust now",
         "escalate" => "Escalate",
-        _ => "Not graded",
+        _ => "Incomplete",
     }
     .to_string()
 }
@@ -109,7 +125,7 @@ pub fn recommendation_label(value: &str) -> String {
         "seek-occupational-health" => "Seek an occupational-health assessment",
         "schedule-next-review" => "Schedule the next review",
         "escalate-to-hr" => "Escalate to HR",
-        _ => "No recommendation",
+        _ => "Incomplete — wellbeing not judged",
     }
     .to_string()
 }

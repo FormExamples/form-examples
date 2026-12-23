@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Bhutani Bilirubin Nomogram grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Risk Zone: low; Percentile Band: <40; Phototherapy Threshold Umol L: 0.0; Exchange Threshold Umol L: 0.0; Above Phototherapy Threshold: yes; Above Exchange Threshold: yes"
+  "summary": "Risk Zone: low; Percentile Band: <40; Phototherapy Threshold Umol L: 0.0; Exchange Threshold Umol L: 0.0; Above Phototherapy Threshold: yes; Above Exchange Threshold: yes"
 }

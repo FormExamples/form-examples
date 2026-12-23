@@ -100,7 +100,7 @@ export function gradeCompleteness(r: NeurodiversityAdjustmentRequest): {
         ruleId: field.ruleId,
         axis: 'completeness',
         category: 'missing-field',
-        description: `Mandatory field missing: ${field.label}.`
+        description: `Missing ${field.label}.`
       });
     }
   }

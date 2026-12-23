@@ -75,7 +75,7 @@ function render() {
     <tr data-id="${escape(r.id)}">
       <td>${escape(r.id)}</td>
       <td>${escape(r.status)}</td>
-      <td><span class="badge ${escape(r.compositePriority)}">${escape(r.compositePriority)}</span></td>
+      <td><span class="badge ${escape(r.compositePriority)}">${escape(r.compositePriority || 'Incomplete')}</span></td>
       <td>${escape(r.scoreBySeverityOfImpact ?? '—')}</td>
       <td>${escape(r.scoreByHarmGrade ?? '—')}</td>
       <td>${escape(r.scoreByFailureCondition ?? '—')}</td>

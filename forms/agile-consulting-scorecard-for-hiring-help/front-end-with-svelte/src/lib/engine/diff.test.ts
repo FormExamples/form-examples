@@ -64,7 +64,8 @@ function assessmentWith(
       p10: blankItem(p[9]),
       p11: blankItem(p[10]),
       p12: blankItem(p[11])
-    }
+    },
+    signoff: { override: '', overrideReason: '', signedBy: '' }
   };
 }
 
@@ -111,11 +112,11 @@ describe('diffAssessments — improvement loop', () => {
   it('reports a band lift when crossing 4→5→6', () => {
     const before = assessmentWith(
       [true, true, true, true],
-      [null, null, null, null, null, null, null, null, null, null, null, null]
+      [false, false, false, false, false, false, false, false, false, false, false, false]
     );
     const after = assessmentWith(
       [true, true, true, true],
-      [true, true, null, null, null, null, null, null, null, null, null, null]
+      [true, true, false, false, false, false, false, false, false, false, false, false]
     );
     const d = diffAssessments(before, after);
     expect(d.scoreDelta).toBe(2);

@@ -12,7 +12,9 @@ enum FluidBalanceChartGradeFlagCategoryEnum {
   CATEGORY_OLIGURIA = 3;  // oliguria
   CATEGORY_ANURIA = 4;  // anuria
   CATEGORY_INCOMPLETE_RECORDING = 5;  // incomplete-recording
-  CATEGORY_OTHER = 6;  // other
+  CATEGORY_FLUID_OVERLOAD_RISK = 6;  // fluid-overload-risk
+  CATEGORY_DEHYDRATION_HYPOVOLAEMIA = 7;  // dehydration-hypovolaemia
+  CATEGORY_OTHER = 8;  // other
 }
 
 enum FluidBalanceChartGradeFlagPriorityEnum {

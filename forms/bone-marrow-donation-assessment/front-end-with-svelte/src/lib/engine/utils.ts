@@ -1,4 +1,4 @@
-import type { Eligibility, RiskLevel } from './types';
+import type { Eligibility, RiskLevel } from './types.js';
 
 /** Calculate BMI from weight (kg) and height (cm). Returns null if inputs are invalid. */
 export function calculateBMI(weightKg: number | null, heightCm: number | null): number | null {
@@ -33,7 +33,7 @@ export function calculateAge(dob: string): number | null {
 }
 
 /** Eligibility label. */
-export function eligibilityLabel(eligibility: Eligibility): string {
+export function eligibilityLabel(eligibility: Eligibility | ''): string {
   switch (eligibility) {
     case 'suitable':
       return 'Suitable';
@@ -41,11 +41,13 @@ export function eligibilityLabel(eligibility: Eligibility): string {
       return 'Conditionally Suitable';
     case 'unsuitable':
       return 'Unsuitable';
+    default:
+      return 'Incomplete';
   }
 }
 
 /** Eligibility colour class (Lily tokens). */
-export function eligibilityColor(eligibility: Eligibility): string {
+export function eligibilityColor(eligibility: Eligibility | ''): string {
   switch (eligibility) {
     case 'suitable':
       return 'bg-success text-success-content border-success';
@@ -53,11 +55,13 @@ export function eligibilityColor(eligibility: Eligibility): string {
       return 'bg-warning text-warning-content border-warning';
     case 'unsuitable':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }
 
 /** Overall risk level label. */
-export function riskLevelLabel(risk: RiskLevel): string {
+export function riskLevelLabel(risk: RiskLevel | ''): string {
   switch (risk) {
     case 'low':
       return 'Low Risk';
@@ -67,11 +71,13 @@ export function riskLevelLabel(risk: RiskLevel): string {
       return 'High Risk';
     case 'critical':
       return 'Critical Risk';
+    default:
+      return 'Risk incomplete';
   }
 }
 
 /** Risk level colour class (Lily tokens). */
-export function riskLevelColor(risk: RiskLevel): string {
+export function riskLevelColor(risk: RiskLevel | ''): string {
   switch (risk) {
     case 'low':
       return 'bg-success text-success-content border-success';
@@ -81,6 +87,8 @@ export function riskLevelColor(risk: RiskLevel): string {
       return 'bg-warning text-warning-content border-warning';
     case 'critical':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }
 
@@ -144,4 +152,9 @@ export function collectionMethodLabel(method: string): string {
     default:
       return 'Not determined';
   }
+}
+
+/** The risk as shown on the page: a provisional risk is only the least it can be. */
+export function riskLevelText(risk: RiskLevel | '', provisional: boolean): string {
+  return provisional ? `At least: ${riskLevelLabel(risk)}` : riskLevelLabel(risk);
 }

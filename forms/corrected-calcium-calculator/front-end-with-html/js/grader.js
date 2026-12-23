@@ -10,14 +10,14 @@ import { FACTOR, REF_ALBUMIN, classificationRules } from './rules.js';
 //                      : null
 //
 //   classification =
-//       correctedCalcium == null   -> 'unknown'
+//       correctedCalcium == null   -> '' (shown as "Incomplete")
 //       correctedCalcium <  2.20   -> 'hypocalcaemia'
 //       correctedCalcium <= 2.60   -> 'normal'
 //       else                       -> 'hypercalcaemia'
 //
 // The unrounded value drives classification and every flag threshold; the value
 // is rounded to two decimal places for display only. When either input is
-// missing the corrected value is null, the classification is 'unknown', and
+// missing the corrected value is null, the classification is '', and
 // `flags.js` raises an incomplete-data flag separately.
 
 /**
@@ -25,6 +25,11 @@ import { FACTOR, REF_ALBUMIN, classificationRules } from './rules.js';
  * @typedef {import('./types.js').Classification} Classification
  * @typedef {import('./types.js').FiredRule} FiredRule
  */
+
+/** Remove floating-point noise: 1.9 + 0.02 × 15 is 2.1999999999999997, not 2.2. */
+function dropFloatNoise(n) {
+  return Math.round(n * 1e6) / 1e6;
+}
 
 /** Round a number to two decimal places (returns null unchanged). */
 function roundTwo(n) {
@@ -49,14 +54,14 @@ function calculateCorrectedCalcium(data) {
   let correctedCalciumRaw = null;
   if (totalCalcium !== null && totalCalcium !== undefined &&
       albumin !== null && albumin !== undefined) {
-    correctedCalciumRaw = totalCalcium + FACTOR * (REF_ALBUMIN - albumin);
+    correctedCalciumRaw = dropFloatNoise(totalCalcium + FACTOR * (REF_ALBUMIN - albumin));
   }
 
   if (correctedCalciumRaw === null) {
     firedRules.push({
       id: 'R-CORRECTION-INCOMPLETE-01',
       instrument: 'correction',
-      band: 'unknown',
+      band: '',
       category: 'missing-input',
       description:
         'Correction not computed — total calcium and/or albumin is missing'
@@ -64,7 +69,7 @@ function calculateCorrectedCalcium(data) {
     return {
       correctedCalcium: null,
       correctedCalciumRaw: null,
-      classification: 'unknown',
+      classification: '',
       firedRules
     };
   }
@@ -72,7 +77,7 @@ function calculateCorrectedCalcium(data) {
   firedRules.push({
     id: 'R-CORRECTION-01',
     instrument: 'correction',
-    band: 'unknown',
+    band: '',
     category: 'correction',
     description:
       `Corrected calcium = ${totalCalcium} + 0.02 × (40 − ${albumin}) = ` +
@@ -81,7 +86,7 @@ function calculateCorrectedCalcium(data) {
 
   // ─── Classification ────────────────────────────────────────────
   /** @type {Classification} */
-  let classification = 'unknown';
+  let classification = '';
   for (const rule of classificationRules) {
     try {
       if (rule.evaluate(correctedCalciumRaw)) {

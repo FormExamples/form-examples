@@ -42,8 +42,8 @@
  * @property {CareSetting} careSetting    - where the EPDS was administered
  * @property {PerinatalStage} perinatalStage - antenatal or postnatal
  * @property {TotalScore} totalScore     - total EPDS score (0-30) or null
- * @property {Band} band                 - derived interpretation band
- * @property {boolean} selfHarmFlag      - true when item 10 > 0 (mandatory safety flag)
+ * @property {Band | ''} band            - derived interpretation band; '' while incomplete
+ * @property {boolean | null} selfHarmFlag - null when item 10 is unanswered; true when item 10 > 0 (mandatory safety flag)
  * @property {string} assessedAt         - ISO date of assessment (yyyy-mm-dd)
  */
 

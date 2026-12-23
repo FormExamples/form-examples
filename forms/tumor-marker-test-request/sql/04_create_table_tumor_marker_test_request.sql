@@ -40,6 +40,7 @@ CREATE TABLE tumor_marker_test_request.tumor_marker_test_request (
     clinical_details VARCHAR(1000) NOT NULL DEFAULT '',
     known_cancer_site VARCHAR(255) NOT NULL DEFAULT '',
     on_treatment BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
     previous_marker_value NUMERIC(12,2),
     previous_marker_date DATE,
 
@@ -119,6 +120,8 @@ COMMENT ON COLUMN tumor_marker_test_request.tumor_marker_test_request.known_canc
     'Known or suspected primary cancer site, if any.';
 COMMENT ON COLUMN tumor_marker_test_request.tumor_marker_test_request.on_treatment IS
     'Whether the patient is currently on cancer treatment (affects marker interpretation).';
+COMMENT ON COLUMN tumor_marker_test_request.tumor_marker_test_request.screen_complete IS
+    'Every question behind the interpretation band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN tumor_marker_test_request.tumor_marker_test_request.previous_marker_value IS
     'Most recent previous marker value, for trend / response interpretation.';
 COMMENT ON COLUMN tumor_marker_test_request.tumor_marker_test_request.previous_marker_date IS

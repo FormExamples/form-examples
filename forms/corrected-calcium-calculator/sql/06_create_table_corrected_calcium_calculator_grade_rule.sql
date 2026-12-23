@@ -45,7 +45,7 @@ COMMENT ON COLUMN corrected_calcium_calculator.corrected_calcium_calculator_grad
 COMMENT ON COLUMN corrected_calcium_calculator.corrected_calcium_calculator_grade_rule.instrument IS
     'Instrument the rule belongs to: correction, classification, severity, or composite.';
 COMMENT ON COLUMN corrected_calcium_calculator.corrected_calcium_calculator_grade_rule.band IS
-    'Classification band contributed by this rule: hypocalcaemia, normal, hypercalcaemia, or unknown.';
+    'Classification band contributed by this rule: hypocalcaemia, normal, or hypercalcaemia. Empty while an answer it needs is missing. Rows stored before 2026-12-23 may hold unknown.';
 COMMENT ON COLUMN corrected_calcium_calculator.corrected_calcium_calculator_grade_rule.category IS
     'Subject category (e.g. reference-range, severity-threshold, missing-input).';
 COMMENT ON COLUMN corrected_calcium_calculator.corrected_calcium_calculator_grade_rule.description IS

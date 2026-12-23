@@ -16,7 +16,7 @@ Clinical English-language speaking assessment for internationally educated healt
 - **Range**: 0-500 (grades A, B, C+, C, D, E)
 - **Linguistic criteria**: Intelligibility, Fluency, Appropriateness of Language, Resources of Grammar & Expression
 - **Clinical communication indicators**: Relationship-building, Understanding patient's perspective, Providing structure, Information-gathering, Information-giving
-- **Engine files**: `types.ts`, `oet-grader.ts`, `rules.ts`, `flagged-issues.ts`, `utils.ts`
+- **Engine files**: `types.ts`, `factory.ts`, `rules.ts`, `oet-grader.ts` (`gradeOET`), `flagged-issues.ts`, `utils.ts`; the HTML engine in `front-end-with-html/js/` has the same names and must give the same results
 - **Test file**: `oet-grader.test.ts`
 
 ## Assessment steps (5 total)

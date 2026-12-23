@@ -6,7 +6,8 @@ import {
   riskBandLabel,
   recommendationLabel,
   procedureLabel,
-  indicationLabel
+  indicationLabel,
+  atLeast
 } from '#lib/engine/utils.js';
 
 type Margin = [number, number, number, number];
@@ -80,13 +81,16 @@ export function buildPdfDocument(
             [
               field(
                 'A. Appropriateness',
-                `${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore}/9)`
+                `${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore ?? '–'}/9)`
               ),
               field('B. Cancer-pathway urgency', triageTierLabel(result.triageTier))
             ],
             [
               field('C. Request completeness', `${result.completenessPercent}%`),
-              field('D. Pre-procedure risk', riskBandLabel(result.riskBand))
+              field(
+                'D. Pre-procedure risk',
+                atLeast(riskBandLabel(result.riskBand), result.provisional)
+              )
             ],
             [
               field('Target timeframe', result.targetTimeframe || 'N/A'),

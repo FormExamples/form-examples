@@ -24,9 +24,10 @@ export function calculateAge(dob: string): number | null {
   const birth = new Date(dob);
   if (isNaN(birth.getTime())) return null;
   const today = new Date();
-  let age = today.getFullYear() - birth.getFullYear();
-  const m = today.getMonth() - birth.getMonth();
-  if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
+  // A date-only string is read as UTC midnight, so read its parts in UTC too.
+  let age = today.getFullYear() - birth.getUTCFullYear();
+  const m = today.getMonth() - birth.getUTCMonth();
+  if (m < 0 || (m === 0 && today.getDate() < birth.getUTCDate())) {
     age--;
   }
   return age >= 0 && age < 130 ? age : null;
@@ -37,19 +38,24 @@ export function calculateEdd(lmp: string): string {
   if (!lmp) return '';
   const d = new Date(lmp);
   if (isNaN(d.getTime())) return '';
-  d.setDate(d.getDate() + 280);
+  // Count in UTC days: local days would lose one across the clock change.
+  d.setUTCDate(d.getUTCDate() + 280);
   return d.toISOString().slice(0, 10);
 }
 
 /** Friendly label for an antenatal risk level. */
-export function riskLevelLabel(level: RiskLevel): string {
+export function riskLevelLabel(level: RiskLevel, provisional = false): string {
   switch (level) {
     case 'high':
       return 'High Risk — Consultant-led / Multidisciplinary Care';
     case 'moderate':
-      return 'Moderate Risk — Obstetric Input at Milestones';
+      return provisional
+        ? 'At least Moderate Risk — Obstetric Input at Milestones'
+        : 'Moderate Risk — Obstetric Input at Milestones';
     case 'low':
       return 'Low Risk — Midwifery-led Care';
+    default:
+      return 'Incomplete';
   }
 }
 
@@ -62,6 +68,8 @@ export function riskLevelShortLabel(level: RiskLevel): string {
       return 'Moderate Risk';
     case 'low':
       return 'Low Risk';
+    default:
+      return 'Incomplete';
   }
 }
 
@@ -74,6 +82,8 @@ export function carePathwayLabel(level: RiskLevel): string {
       return 'Shared / Obstetric';
     case 'low':
       return 'Midwifery-led';
+    default:
+      return 'Not yet determined';
   }
 }
 
@@ -86,5 +96,7 @@ export function riskLevelColor(level: RiskLevel): string {
       return 'bg-warning text-warning-content border-warning';
     case 'high':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }

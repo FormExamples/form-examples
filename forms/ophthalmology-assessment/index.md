@@ -4,9 +4,11 @@ Ophthalmic evaluation covering visual acuity, anterior and posterior segment exa
 
 ## Scoring system
 
-- **Instrument**: Visual Acuity Grade
-- **Range**: Graded by visual acuity level
-- **Categories**: Based on best-corrected visual acuity measurements and functional impact
+- **Instrument**: Vision grade (this form's own summary, not the WHO category)
+- **Range**: Normal / Mild / Moderate / Severe / Blindness; "Incomplete" while a finding
+  that "Normal" depends on is unanswered
+- **Categories**: The worst of the acuity, pressure, segment, pupil, systemic and
+  functional rules
 
 ## Steps
 

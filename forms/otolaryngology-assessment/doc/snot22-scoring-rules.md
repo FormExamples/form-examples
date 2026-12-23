@@ -39,17 +39,20 @@ The 22 items aggregate into five symptom domains (Khan A et al. 2019):
 
 ## Category cut-points used in this form
 
-The form classifies the total SNOT-22 into three operational categories
-mirroring the EPOS 2020 stratification used in the EUFOREA care pathway:
+The form uses the published stratification of Toma and Hopkins (*Rhinology*
+2016;54(2):129-133), which anchors SNOT-22 to the EPOS mild / moderate / severe
+categories:
 
-| Total | Category | Action |
-| --- | --- | --- |
-| 0-7 | Mild | Reassurance, intranasal saline, recheck in 3 months |
-| 8-19 | Moderate | Intranasal corticosteroid (mometasone, fluticasone) + saline irrigation; review at 8 weeks |
-| ≥20 | Severe | ENT referral; consider CT sinuses, biologics for CRSwNP, FESS |
+| Total | Category |
+| --- | --- |
+| 0-7 | Normal range (below the mild band) |
+| 8-20 | Mild |
+| 21-50 | Moderate |
+| 51-110 | Severe |
 
-The 7- and 20-point cut-points correspond to the EPOS 2020 VAS-equivalent
-banding for mild / moderate / severe disease impact.
+7 is the median total in adults with no sinonasal disease (Gillett S et al.
+*Clin Otolaryngol* 2009;34(5):467-469). All 22 items must be answered before a
+total is final; see [`../spec/index.md`](../spec/index.md) §3.
 
 ## Minimal clinically important difference
 
@@ -68,8 +71,6 @@ banding for mild / moderate / severe disease impact.
 
 ## Flagged-issue triggers
 
-- SNOT-22 ≥ 20 → ENT referral recommendation per EPOS 2020 / BSACI Scadding
-  2017 rhinitis guideline.
 - SNOT-22 ≥ 40 → severe CRS, consider biologics (dupilumab, mepolizumab,
   omalizumab) per NICE TA751, TA833, TA824.
 - Unilateral nasal symptoms (Step 2 + endoscopic finding) + epistaxis →

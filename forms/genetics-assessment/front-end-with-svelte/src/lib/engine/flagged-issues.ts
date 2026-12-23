@@ -8,6 +8,7 @@
 
 import type { AssessmentData, AdditionalFlag } from './types';
 import { calculateManchesterScore, countBethesdaMet } from './genetics-grader';
+import { missingRiskAnswers } from './rules';
 
 export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   const flags: AdditionalFlag[] = [];
@@ -316,6 +317,16 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-CONSENT-001',
       category: 'Consent',
       message: 'Patient currently declines testing — document and offer further information.',
+      priority: 'low'
+    });
+  }
+
+  const missing = missingRiskAnswers(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Assessment incomplete - not answered: ${missing.join(', ')}`,
       priority: 'low'
     });
   }

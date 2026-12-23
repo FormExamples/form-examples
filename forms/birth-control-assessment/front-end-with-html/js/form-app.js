@@ -1,6 +1,6 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { calculateMECGrade } from './mec-grader.js';
-import { bmiCategory, calculateAge, calculateBMI, emptyAssessment, mecCategoryClass, mecCategoryLabel, mecCategoryShort, methodDisplayName, riskLevelClass, riskLevelLabel } from './types.js';
+import { bmiCategory, calculateAge, calculateBMI, emptyAssessment, mecCategoryClass, mecCategoryLabel, mecCategoryShort, methodDisplayName, methodShortName, overallRiskLabel, riskLevelClass } from './types.js';
 
 // Birth Control Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -954,7 +954,7 @@ function renderStep9() {
     label: 'Preferred contraceptive method (if any)',
     section: 'contraceptivePreferences', field: 'preferredMethod',
     options: [
-      { value: 'coc', label: 'Combined oral contraception (COC)' },
+      { value: 'coc', label: 'Combined pill (COC)' },
       { value: 'pop', label: 'Progestogen-only pill (POP)' },
       { value: 'implant', label: 'Contraceptive implant' },
       { value: 'injection', label: 'Contraceptive injection' },
@@ -1000,14 +1000,11 @@ function renderStep9() {
     label: 'Currently breastfeeding?',
     section: 'contraceptivePreferences', field: 'breastfeeding', options: yesNo
   }));
-  const bfHost = document.createElement('div');
-  bfHost.dataset.conditional = 'contraceptivePreferences.breastfeeding=yes';
-  bfHost.appendChild(textInput({
-    label: 'Weeks postpartum',
+  card.appendChild(textInput({
+    label: 'Weeks since giving birth (leave blank if not in the last 6 months)',
     section: 'contraceptivePreferences', field: 'postpartumWeeks',
     type: 'number', min: 0, max: 200, unit: 'weeks'
   }));
-  card.appendChild(bfHost);
 
   card.appendChild(textArea({
     label: 'Other concerns or questions',
@@ -1181,7 +1178,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { methodMEC, overallRisk, firedRules, additionalFlags, timestamp } = lastResult;
+  const { methodMEC, methodStatus, overallRisk, firedRules, additionalFlags, missingItems, timestamp } = lastResult;
 
   const methods = ['coc', 'pop', 'implant', 'injection', 'iud', 'ius'];
   const methodRows = methods.map((m) => {
@@ -1189,8 +1186,8 @@ function renderReport() {
     return `
       <tr>
         <th scope="row">${esc(methodDisplayName(m))}</th>
-        <td><span class="mec-badge ${esc(mecCategoryClass(cat))}">${esc(mecCategoryShort(cat))}</span></td>
-        <td>${esc(mecCategoryLabel(cat))}</td>
+        <td><span class="mec-badge ${esc(mecCategoryClass(cat))}">${esc(mecCategoryShort(cat, methodStatus[m]))}</span></td>
+        <td>${esc(mecCategoryLabel(cat, methodStatus[m]))}</td>
       </tr>
     `;
   }).join('');
@@ -1217,12 +1214,12 @@ function renderReport() {
       <td>
         <span class="mec-badge ${esc(mecCategoryClass(r.mecCategory))}">${esc(mecCategoryShort(r.mecCategory))}</span>
       </td>
-      <td>${esc(r.affectedMethods.join(', ').toUpperCase())}</td>
+      <td>${esc(r.affectedMethods.map(methodShortName).join(', '))}</td>
     </tr>
   `).join('');
 
   const rulesTable = firedRules.length === 0
-    ? `<p class="muted">No MEC rules fired - all six methods default to MEC 1.</p>`
+    ? `<p class="muted">No answer raised a category above MEC 1.</p>`
     : `
       <table class="subscales">
         <thead>
@@ -1247,8 +1244,11 @@ function renderReport() {
 
       <h3>Overall Risk</h3>
       <p class="risk-summary">
-        <span class="risk-badge ${esc(riskLevelClass(overallRisk))}">${esc(riskLevelLabel(overallRisk))}</span>
+        <span class="risk-badge ${esc(riskLevelClass(overallRisk))}">${esc(overallRiskLabel(lastResult))}</span>
       </p>
+      ${missingItems.length > 0
+        ? `<p>${missingItems.length} unanswered ${missingItems.length === 1 ? 'question' : 'questions'}: see the incomplete assessment flag below.</p>`
+        : ''}
 
       <h3>Per-method UK MEC Categories</h3>
       <table class="subscales">
@@ -1261,6 +1261,7 @@ function renderReport() {
         </thead>
         <tbody>${methodRows}</tbody>
       </table>
+      <p class="muted">Categories: FSRH UKMEC 2016, amended September 2019. UKMEC 2025 has since replaced it: check the current edition.</p>
 
       <h3>Fired MEC Rules</h3>
       ${rulesTable}

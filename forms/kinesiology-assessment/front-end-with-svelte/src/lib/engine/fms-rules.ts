@@ -1,4 +1,4 @@
-import type { FMSRuleDefinition } from './types';
+import type { ClearingTest, FMSPatterns, FMSRuleDefinition } from './types';
 
 /**
  * The 7 FMS (Functional Movement Screen) movement patterns.
@@ -72,3 +72,53 @@ export const fmsScoreOptions = [
   { value: 2, label: '2 - Performs with compensation' },
   { value: 3, label: '3 - Performs without compensation' }
 ];
+
+export interface PatternScore {
+  definition: FMSRuleDefinition;
+  score: number | null;
+  highest: number;
+  complete: boolean;
+  /** Why the score was forced to 0, if it was. */
+  zeroedBy: 'pain' | 'clearing' | '';
+}
+
+/** The patterns in FMS-01 to FMS-07 order. */
+const patternKeys = [
+  'deepSquat',
+  'hurdleStep',
+  'inLineLunge',
+  'shoulderMobility',
+  'activeStraightLegRaise',
+  'trunkStabilityPushUp',
+  'rotaryStability'
+] as const;
+
+/** The clearing test whose pain sets each of these patterns to 0. */
+const clearingPainFor: Partial<Record<(typeof patternKeys)[number], keyof ClearingTest>> = {
+  shoulderMobility: 'shoulderClearingPain',
+  trunkStabilityPushUp: 'trunkExtensionClearingPain',
+  rotaryStability: 'trunkFlexionClearingPain'
+};
+
+/**
+ * Score every pattern. `score` is null when nothing is recorded. `highest` is the
+ * best score still possible: a lower score is worse, so an unscored pattern could
+ * still be 3, and a one-sided pattern can be no better than the side recorded.
+ */
+export function scorePatterns(patterns: FMSPatterns): PatternScore[] {
+  return patternKeys.map((key, i) => {
+    const definition = fmsPatterns[i];
+    const p = patterns[key];
+    const clearing = clearingPainFor[key];
+    if (p.painDuringMovement) {
+      return { definition, score: 0, highest: 0, complete: true, zeroedBy: 'pain' as const };
+    }
+    if (clearing && patterns.clearingTests[clearing]) {
+      return { definition, score: 0, highest: 0, complete: true, zeroedBy: 'clearing' as const };
+    }
+    const sides = [p.leftScore, p.rightScore].filter((s) => s !== null);
+    const score = sides.length > 0 ? Math.min(...sides) : p.score;
+    const complete = score === 0 || (score !== null && sides.length !== 1);
+    return { definition, score, highest: score ?? 3, complete, zeroedBy: '' as const };
+  });
+}

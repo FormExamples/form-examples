@@ -16,12 +16,35 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-- **Instrument**: NICE NG201 Antenatal Risk Assessment
+- **Instrument**: this form's own list of antenatal risk factors, informed by NICE NG201 (*Antenatal care*), NG133, NG3 and CG192. NICE publishes no low, moderate or high antenatal score; the levels and the `NG201-` rule IDs are the form's own
 - **Range**: Low Risk / Moderate Risk / High Risk
 - **Categories**:
   - Low Risk: No obstetric, medical, or social risk factors — midwifery-led care
   - Moderate Risk: Modifiable risk factors requiring obstetric input at key milestones
   - High Risk: Significant pre-existing or pregnancy-related pathology — consultant-led / multidisciplinary care
+
+### Unanswered questions
+
+Any high rule gives high at once. A moderate level is shown as "At least moderate"
+(`provisional`) until every question that a rule reads is answered. A low level is given only
+then; before that the level is `''`, shown as "Incomplete". `FLAG-INCOMPLETE-001` (medium)
+counts the unanswered questions in each section.
+
+These questions count as unanswered only when they apply:
+
+- Previous-pregnancy questions: always, unless gravidity is 1.
+- Combined test: once gestation is past 14+1 weeks; anomaly scan findings: past 20+6 weeks
+  (NICE NG201 gives 11+2 to 14+1 and 18+0 to 20+6 weeks).
+- Fetal movements and growth concern: from 24+0 weeks.
+- Glucose tolerance test: past 28 weeks (NICE NG3 gives 24 to 28 weeks). "Not indicated" is an
+  answer.
+
+The gestation itself is therefore needed for a low level.
+
+### Estimated due date
+
+The due date is the last menstrual period plus 280 days (Naegele's rule), counted in UTC days,
+so the clock change does not move it. Example: 1 January 2026 gives 8 October 2026.
 
 ## 4. Inputs and outputs
 

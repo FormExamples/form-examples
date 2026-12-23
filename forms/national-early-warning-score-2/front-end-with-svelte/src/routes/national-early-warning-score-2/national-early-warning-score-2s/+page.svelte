@@ -40,7 +40,8 @@
       id: 'riskBand',
       header: 'Risk band',
       sortable: true,
-      format: fmt((v: string) => riskBandLabel(v as never))
+      // A withheld band is '', which must read as "Incomplete", not as a dash.
+      format: (v: unknown) => riskBandLabel((v ?? '') as never)
     },
     {
       id: 'redScore',

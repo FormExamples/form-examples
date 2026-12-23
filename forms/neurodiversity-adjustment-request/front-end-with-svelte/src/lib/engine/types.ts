@@ -209,6 +209,8 @@ export interface GradingResult {
   eligibilityBand: EligibilityBand;
   // Axis B
   impactBand: ImpactBand;
+  /** True while the unanswered current impact could still raise the impact band. */
+  provisional: boolean;
   // Axis C
   completenessPercent: number;
   // Axis D

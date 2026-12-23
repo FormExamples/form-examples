@@ -9,6 +9,7 @@ import {
   scoreTemperature,
   scoreConsciousness
 } from './ed-triage-rules';
+import { news2Text, priorityText } from './result-text';
 import type { AssessmentData } from './types';
 
 /**
@@ -68,6 +69,9 @@ function createNormalPatient(): AssessmentData {
   d.vitals.consciousnessAcvpu = 'A'; // 0
   d.vitals.temperature = 37.0; // 0
   d.pain.painScore = 0;
+  for (const key of Object.keys(d.discriminators) as (keyof AssessmentData['discriminators'])[]) {
+    d.discriminators[key] = 'no';
+  }
   return d;
 }
 
@@ -186,6 +190,89 @@ describe('ED triage classification (MTS priority level)', () => {
   });
 });
 
+describe('Glasgow Coma Scale', () => {
+  it('GCS 6 is Level 1 even when ACVPU says Alert, and the disagreement is flagged', () => {
+    const d = createNormalPatient();
+    d.vitals.glasgowComaScale = 6;
+    const r = triage(d);
+    expect(r.priorityLevel).toBe(1);
+    expect(r.firedDiscriminators.map((f) => f.id)).toEqual(['D-GCS-COMA']);
+    expect(r.flaggedIssues.map((f) => f.id)).toEqual([
+      'F-RESUS-IMMEDIATE-001',
+      'F-CONSCIOUSNESS-MISMATCH-001'
+    ]);
+  });
+
+  it('level boundaries: 8 is Level 1, 9 and 14 are Level 2, 15 changes nothing', () => {
+    const level = (gcs: number) => {
+      const d = createNormalPatient();
+      d.vitals.glasgowComaScale = gcs;
+      return triage(d).priorityLevel;
+    };
+    expect([level(8), level(9), level(14), level(15)]).toEqual([1, 2, 2, 5]);
+  });
+});
+
+describe('Patients under 16', () => {
+  it('does not apply adult NEWS2 to normal observations for a child', () => {
+    const d = createNormalPatient();
+    d.identification.ageBand = 'paediatric';
+    d.vitals.respiratoryRate = 26;
+    d.vitals.pulse = 118;
+    d.vitals.systolicBp = 98;
+    const r = triage(d);
+    expect(r.news2Applies).toBe(false);
+    expect(r.news2Total).toBeNull();
+    expect(r.news2AnyParameterThree).toBe(false);
+    expect(r.priorityLevel).toBeNull();
+    expect(r.flaggedIssues.map((f) => f.id)).toEqual(['F-PAEDIATRIC-OBSERVATIONS-001']);
+
+    d.identification.ageBand = 'adult';
+    expect(triage(d).news2Total).toBe(7);
+    expect(triage(d).priorityLevel).toBe(2);
+  });
+
+  it('still applies the discriminators to a child', () => {
+    const d = createNormalPatient();
+    d.identification.ageBand = 'paediatric';
+    d.discriminators.seizureActive = 'yes';
+    expect(triage(d).priorityLevel).toBe(1);
+  });
+});
+
+describe('Incomplete triage', () => {
+  it('withholds the category for a blank form', () => {
+    const r = triage(createDefaultAssessment());
+    expect(r.priorityLevel).toBeNull();
+    expect(r.priorityName).toBe('');
+    expect(r.targetMinutes).toBeNull();
+    expect(r.news2Total).toBeNull();
+    expect(priorityText(r)).toBe('Incomplete');
+    expect(news2Text(r)).toBe('Incomplete');
+  });
+
+  it('withholds Standard and Non-urgent while one finding is missing', () => {
+    const d = createNormalPatient();
+    d.discriminators.sepsisFeatures = '';
+    const r = triage(d);
+    expect(r.priorityLevel).toBeNull();
+    expect(r.missingItems).toEqual(['1 of 11 discriminator questions']);
+  });
+
+  it('shows a part-recorded NEWS2 aggregate only once it reaches 5', () => {
+    const d = createNormalPatient();
+    d.vitals.temperature = null;
+    expect(triage(d).news2Total).toBeNull();
+    d.vitals.respiratoryRate = 22; // 2
+    d.vitals.pulse = 120; // 2
+    d.vitals.spo2 = 95; // 1
+    const r = triage(d);
+    expect(r.news2Total).toBe(5);
+    expect(news2Text(r)).toBe('at least 5');
+    expect(r.priorityLevel).toBe(3);
+  });
+});
+
 describe('NEWS2 escalation raises the MTS level', () => {
   it('aggregate 5-6 forces at least Level 3 (Urgent)', () => {
     const d = createNormalPatient();
@@ -224,11 +311,13 @@ describe('NEWS2 escalation raises the MTS level', () => {
     expect(news2Escalation(2, true)[0].level).toBe(2);
   });
 
-  it('missing vital signs never lower the category', () => {
+  it('a raised level on a part-recorded triage is shown as a minimum', () => {
     const d = createDefaultAssessment();
     d.discriminators.chestPainCardiac = 'yes'; // Level 2
     const r = triage(d);
     expect(r.priorityLevel).toBe(2);
+    expect(r.provisional).toBe(true);
+    expect(priorityText(r)).toBe('At least Level 2 — Very urgent');
     expect(r.complete).toBe(false);
   });
 });
@@ -237,11 +326,7 @@ describe('ED triage flagged-issue detection', () => {
   it('raises no safety flags for a complete normal patient', () => {
     const d = createNormalPatient();
     const r = triage(d);
-    const flags = detectFlaggedIssues(d, {
-      firedDiscriminators: r.firedDiscriminators,
-      news2Total: r.news2Total,
-      news2AnyParameterThree: r.news2AnyParameterThree
-    });
+    const flags = detectFlaggedIssues(d, r);
     expect(flags).toHaveLength(0);
   });
 

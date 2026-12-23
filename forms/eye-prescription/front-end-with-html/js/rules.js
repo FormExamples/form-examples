@@ -99,6 +99,8 @@ import { ageInYears } from './types.js';
     if (anisometropia !== null && anisometropia > 2.00) return 'complex';
     if (presbyopiaClass !== 'none' && presbyopiaClass !== '') return 'moderate';
     if (isModerateBand(rs, rc) || isModerateBand(ls, lc)) return 'moderate';
+    // Nothing raises the grade, but an eye with no sphere still could.
+    if (rs === '' || ls === '') return '';
     return 'simple';
   }
 
@@ -136,7 +138,7 @@ import { ageInYears } from './types.js';
   // ----------------------------------------------------------------------
   // Safety flags
   // ----------------------------------------------------------------------
-  function makeFlags(p, result) {
+  function makeFlags(p, result, missing) {
     const flags = [];
     let i = 0;
     function add(category, eye, priority, description, action) {
@@ -226,28 +228,42 @@ import { ageInYears } from './types.js';
           'Prescriber requests ophthalmology referral',
           p.ocularHealth.referralReason || 'See step 10 notes');
 
+    if (missing.length > 0)
+      add('other', 'both', 'low',
+          `Prescription incomplete - not answered: ${missing.join(', ')}`,
+          'Enter the sphere for each eye; enter 0 for plano');
+
     return flags;
   }
 
   // ----------------------------------------------------------------------
   // Entry point
   // ----------------------------------------------------------------------
+  /** The eyes still without a sphere, in words. */
+  function missingRefraction(p) {
+    const missing = [];
+    if (p.rightEye.sphereDiopters === null) missing.push('right sphere');
+    if (p.leftEye.sphereDiopters === null) missing.push('left sphere');
+    return missing;
+  }
+
   function classify(p) {
+    const missing = missingRefraction(p);
+    const presbyopia = classifyPresbyopia(p.rightEye.additionDiopters, p.leftEye.additionDiopters);
     const result = {
       rightEyeSphereClass: classifySphere(p.rightEye.sphereDiopters),
       leftEyeSphereClass: classifySphere(p.leftEye.sphereDiopters),
       rightEyeCylinderClass: classifyCylinder(p.rightEye.cylinderDiopters),
       leftEyeCylinderClass: classifyCylinder(p.leftEye.cylinderDiopters),
-      presbyopiaClass: classifyPresbyopia(
-        p.rightEye.additionDiopters,
-        p.leftEye.additionDiopters
-      ),
+      // A blank addition means none only once the refraction has been recorded.
+      presbyopiaClass: presbyopia === 'none' && missing.length > 0 ? '' : presbyopia,
       anisometropia: anisometropiaDiopters(p),
       prismPresent: prismPresent(p)
     };
     result.complexity = computeComplexity(result);
+    result.provisional = missing.length > 0 && result.complexity === 'moderate';
     result.firedRules = makeFiredRules(p, result);
-    result.additionalFlags = makeFlags(p, result);
+    result.additionalFlags = makeFlags(p, result, missing);
     return result;
   }
 
@@ -268,4 +284,4 @@ import { ageInYears } from './types.js';
   
   
 
-export { classify, classifySphere, classifyCylinder, classifyPresbyopia, suggestExpiry };
+export { classify, missingRefraction, classifySphere, classifyCylinder, classifyPresbyopia, suggestExpiry };

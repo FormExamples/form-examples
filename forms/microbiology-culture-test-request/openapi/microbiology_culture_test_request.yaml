@@ -425,6 +425,9 @@ components:
         immunocompromised:
           type: boolean
           description: Whether the patient is immunocompromised.
+        screen_complete:
+          type: boolean
+          description: Every question behind the pre-analytical band was asked; unticked ones do not apply.
         specimen_collected:
           type: string
           enum:
@@ -480,6 +483,7 @@ components:
         - antibiotic_name
         - recent_travel
         - immunocompromised
+        - screen_complete
         - specimen_collected
         - urgency
         - supervising_consultant

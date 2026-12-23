@@ -1,7 +1,9 @@
 import type {
+  AssessmentData,
   CareSetting,
   ClinicianRole,
   CreatinineUnit,
+  GradingResult,
   KillipClass,
   PointBand,
   PresentationType,
@@ -9,19 +11,23 @@ import type {
   RiskBand,
   Sex
 } from './types';
-import { BAND_RANK, UMOL_PER_MGDL, type BandThresholds } from './grace-rules';
+import { UMOL_PER_MGDL, type BandThresholds } from './grace-rules';
 
 // ──────────────────────────────────────────────
 // Scoring helpers
 // ──────────────────────────────────────────────
 
 /**
- * Normalise a serum-creatinine value to mg/dL. µmol/L is divided by 88.4;
- * mg/dL (or an unspecified unit) is passed through unchanged.
+ * Normalise a serum-creatinine value to mg/dL, to the two decimal places of the
+ * point table: 70 µmol/L is 0.79 mg/dL, not a value between two bands. A value
+ * without a unit cannot be read (1.2 mg/dL and 120 µmol/L differ 88-fold), so it
+ * counts as unanswered.
  */
 export function normaliseCreatinine(value: number | null, unit: CreatinineUnit): number | null {
   if (value === null || value === undefined) return null;
-  return unit === 'umol/L' ? value / UMOL_PER_MGDL : value;
+  if (unit !== 'umol/L' && unit !== 'mg/dL') return null;
+  const mgdl = unit === 'umol/L' ? value / UMOL_PER_MGDL : value;
+  return Math.round(mgdl * 100) / 100;
 }
 
 /**
@@ -52,12 +58,24 @@ export function bandForTotal(points: number, thresholds: BandThresholds): RiskBa
   return 'high';
 }
 
-/** Return the worse (higher-rank) of two bands — the max-band rule. */
-export function worseBand(a: RiskBand, b: RiskBand): RiskBand {
-  return BAND_RANK[a] >= BAND_RANK[b] ? a : b;
+/** The GRACE variables with no usable answer, by name. */
+export function missingGraceVariables(data: AssessmentData): string[] {
+  const features = data.highRiskFeatures;
+  const missing: string[] = [];
+  if (data.identification.ageYears === null) missing.push('age');
+  if (data.haemodynamics.heartRate === null) missing.push('heart rate');
+  if (data.haemodynamics.systolicBloodPressure === null) missing.push('systolic blood pressure');
+  if (normaliseCreatinine(data.renal.serumCreatinine, data.renal.serumCreatinineUnit) === null) {
+    missing.push('serum creatinine (value and unit)');
+  }
+  if (data.heartFailure.killipClass === '') missing.push('Killip class');
+  if (features.cardiacArrestAtAdmission === '') missing.push('cardiac arrest at admission');
+  if (features.stSegmentDeviation === '') missing.push('ST-segment deviation');
+  if (features.elevatedCardiacEnzymes === '') missing.push('elevated cardiac enzymes');
+  return missing;
 }
 
-/** Derived invasive-strategy recommendation keyed on the overall risk category. */
+/** Derived invasive-strategy recommendation keyed on the risk category. */
 export function invasiveStrategyText(category: RiskBand): string {
   switch (category) {
     case 'high':
@@ -85,11 +103,27 @@ export function riskCategoryLabel(band: RiskBand): string {
     case 'high':
       return 'High risk';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
-/** Short band label (in-hospital / 6-month cells). */
+/** The total as shown: final, a lower limit, or not yet available. */
+export function scoreText(
+  grade: Pick<GradingResult, 'complete' | 'provisional' | 'gracePoints' | 'minimumScore'>
+): string {
+  if (grade.complete) return `${grade.gracePoints} points`;
+  return grade.provisional ? `At least ${grade.minimumScore} points` : 'No total yet';
+}
+
+/** The category as shown. One that unanswered variables can still raise is "at least". */
+export function riskText(grade: Pick<GradingResult, 'provisional' | 'riskCategory'>): string {
+  const label = riskCategoryLabel(grade.riskCategory);
+  return grade.provisional && grade.riskCategory !== 'high'
+    ? `At least ${label.toLowerCase()}`
+    : label;
+}
+
+/** Short band label. */
 export function bandLabel(band: RiskBand): string {
   switch (band) {
     case 'low':
@@ -99,7 +133,7 @@ export function bandLabel(band: RiskBand): string {
     case 'high':
       return 'High';
     default:
-      return 'N/A';
+      return 'Incomplete';
   }
 }
 

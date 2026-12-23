@@ -1,15 +1,16 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { calculateRisk } from './risk-grader.js';
-import { bmiCategory, calculateBMI, calculateTcHdlRatio, emptyAssessment, riskCategoryClass, riskCategoryLabel } from './types.js';
+import { inputStatusLabel, nextStepText, QRISK3_URL, RESULT_TEXT } from './qrisk3-inputs.js';
+import { bmiCategory, calculateBMI, calculateTcHdlRatio, emptyAssessment } from './types.js';
 
 // Heart Health Check - patient wizard (vanilla JavaScript, no build).
 //
 // Single-page continuous wizard: every section is rendered into the page in
 // document order. The user scrolls through them; a sticky top-of-page
 // progress summary plus step-list reflects how many fields have been
-// answered. Submission runs the pure scoring engine (10-year CVD risk,
-// heart age, 20 HHC rules, 13 additional flags) and renders an inline
-// aria-live report. State is persisted to localStorage so a partial fill
+// answered. Submission checks the QRISK3 inputs, evaluates the findings and
+// flags, and renders an inline aria-live report. The form does not calculate a
+// QRISK3 result. State is persisted to localStorage so a partial fill
 // survives a page reload.
 
 // ----------------------------------------------------------------------
@@ -458,7 +459,7 @@ function renderStep2() {
   const card = sectionCard({
     stepNumber: 2,
     title: 'Demographics & Ethnicity',
-    description: 'Required for QRISK3-based risk calculation.'
+    description: 'Inputs that QRISK3 needs.'
   });
 
   const row = document.createElement('div');
@@ -775,7 +776,7 @@ function renderStep10() {
   const card = sectionCard({
     stepNumber: 10,
     title: 'Review & Calculate',
-    description: 'Clinician details and final review before risk calculation.'
+    description: 'Clinician details and final review.'
   });
 
   const row = document.createElement('div');
@@ -802,9 +803,10 @@ function renderStep10() {
   const info = document.createElement('div');
   info.className = 'info-box';
   info.innerHTML = `
-    <p><strong>Ready to calculate?</strong></p>
-    <p>Click <em>Submit and view report</em> below to compute the 10-year CVD
-    risk, heart age, fired rules, and any clinical safety flags.</p>
+    <p><strong>Ready to submit?</strong></p>
+    <p>Click <em>Submit and view report</em> below for the findings, the clinical
+    safety flags, and any QRISK3 inputs still needed. This form does not
+    calculate the 10-year risk or a heart age.</p>
   `;
   card.appendChild(info);
 
@@ -1074,14 +1076,19 @@ function ruleLevelClass(level) {
   }
 }
 
+/** Badge colour for the input status. None of them means a level of risk. */
+function inputStatusClass(status) {
+  if (status === 'not-eligible') return 'risk-high';
+  return status === 'complete' ? 'risk-draft' : 'risk-moderate';
+}
+
 function renderReport() {
   if (!lastResult) return;
   const out = document.getElementById('report');
   if (!out) return;
 
   const {
-    riskCategory, tenYearRiskPercent, heartAge,
-    firedRules, additionalFlags, timestamp
+    inputStatus, firedRules, additionalFlags, timestamp
   } = lastResult;
 
   const flagsList = additionalFlags.length === 0
@@ -1108,7 +1115,7 @@ function renderReport() {
   `).join('');
 
   const firedTable = firedRules.length === 0
-    ? `<p class="muted">No HHC rules fired.</p>`
+    ? `<p class="muted">No findings to review.</p>`
     : `
       <table class="subscales">
         <thead>
@@ -1123,32 +1130,25 @@ function renderReport() {
       </table>
     `;
 
-  const heartAgeText = heartAge == null
-    ? '<span class="muted">Not calculable (age or sex missing)</span>'
-    : `<strong>${heartAge}</strong> years`;
-
-  const draftBanner = riskCategory === 'draft'
-    ? `<p class="muted">Insufficient information for a risk estimate — please enter at least age and sex.</p>`
-    : '';
+  const nextStep = esc(nextStepText(lastResult))
+    .replace(QRISK3_URL, `<a href="${QRISK3_URL}">${QRISK3_URL}</a>`);
 
   out.innerHTML = `
     <h2>Heart Health Check Report</h2>
     <p class="muted">Generated ${esc(new Date(timestamp).toLocaleString())}</p>
 
-    ${draftBanner}
-
-    <h3>10-year CVD Risk</h3>
+    <h3>10-year CVD Risk (QRISK3)</h3>
     <p class="risk-summary">
-      <span class="risk-badge ${riskCategoryClass(riskCategory)}">
-        ${esc(riskCategoryLabel(riskCategory))}
+      <span class="risk-badge ${inputStatusClass(inputStatus)}">
+        ${esc(inputStatusLabel(inputStatus))}
       </span>
-      <span class="risk-value">${tenYearRiskPercent.toFixed(1)}%</span>
+      <span class="risk-value">${esc(RESULT_TEXT)}</span>
     </p>
+    <p>${nextStep}</p>
+    <p class="muted">This form records the QRISK3 inputs. It does not calculate a 10-year risk percentage, a risk category, or a heart age, and it gives no statin advice.</p>
 
-    <h3>Heart age</h3>
-    <p class="readout-line">${heartAgeText}</p>
-
-    <h3>Fired rules</h3>
+    <h3>Findings</h3>
+    <p class="muted">Findings to review. They do not add up to a risk score.</p>
     ${firedTable}
 
     <h3>Flagged Issues</h3>
@@ -1168,14 +1168,9 @@ function renderReport() {
 function submitForm() {
   const errors = validateForm();
   if (errors.length > 0) return;
-  const { riskCategory, tenYearRiskPercent, heartAge, firedRules } = calculateRisk(state);
-  const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    riskCategory,
-    tenYearRiskPercent,
-    heartAge,
-    firedRules,
-    additionalFlags,
+    ...calculateRisk(state),
+    additionalFlags: detectAdditionalFlags(state),
     timestamp: new Date().toISOString()
   };
   renderReport();

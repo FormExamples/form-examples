@@ -84,7 +84,7 @@ COMMENT ON COLUMN inpatient_clinical_note.inpatient_clinical_note_grade.document
 COMMENT ON COLUMN inpatient_clinical_note.inpatient_clinical_note_grade.acuity_band IS
     'Final clinical acuity band: stable, watch, escalate, or critical. Equals computed_acuity_band unless the author recorded an override.';
 COMMENT ON COLUMN inpatient_clinical_note.inpatient_clinical_note_grade.computed_acuity_band IS
-    'Acuity band as computed by the max-band engine, retained so that an author override is visible in audit.';
+    'Acuity band as computed by the max-band engine, retained so that an author override is visible in audit. Empty when nothing it needs is recorded.';
 COMMENT ON COLUMN inpatient_clinical_note.inpatient_clinical_note_grade.news2_total IS
     'NEWS2 aggregate the acuity band was computed from, 0..20.';
 COMMENT ON COLUMN inpatient_clinical_note.inpatient_clinical_note_grade.header_documented IS

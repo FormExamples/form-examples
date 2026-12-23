@@ -314,10 +314,10 @@ message HipReplacementSurgeryEvaluation {
   int32 ohs_shopping = 24;  // SMALLINT
   int32 ohs_walking_pain = 25;  // SMALLINT
   int32 ohs_limping = 26;  // SMALLINT
-  int32 ohs_kneeling = 27;  // SMALLINT
+  int32 ohs_standing_from_chair = 27;  // SMALLINT
   int32 ohs_night_pain = 28;  // SMALLINT
   int32 ohs_work_interference = 29;  // SMALLINT
-  int32 ohs_giving_way = 30;  // SMALLINT
+  int32 ohs_sudden_pain = 30;  // SMALLINT
   int32 ohs_stairs = 31;  // SMALLINT
   HipReplacementSurgeryEvaluationWalkingDistanceBeforePainEnum walking_distance_before_pain = 32;  // VARCHAR(15)
   HipReplacementSurgeryEvaluationShoesAndSocksDifficultyEnum shoes_and_socks_difficulty = 33;  // VARCHAR(10)

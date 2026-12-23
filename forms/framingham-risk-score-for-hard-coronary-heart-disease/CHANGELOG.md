@@ -17,8 +17,12 @@ file only records changes scoped to the **Framingham Risk Score for Hard Coronar
   new front-end steps, new clinical references, new examples, etc._
 
 ### Changed
-- _Pending — record schema migrations, scoring-engine behaviour changes,
-  re-banding of composite risk, front-end UX changes, breaking renames._
+- Blood pressure treatment adds one constant to the ATP III equation, above 120 mmHg
+  systolic only. Before, it raised the coefficient of systolic pressure, so treated
+  patients scored far too high.
+- An unanswered item no longer counts as normal. There is no percentage until all
+  seven items are answered; the category is "Incomplete", or "At least" the category
+  already reached. `FLAG-INCOMPLETE-001` names what is missing.
 
 ### Deprecated
 - _Pending._

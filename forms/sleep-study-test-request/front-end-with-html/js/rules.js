@@ -65,13 +65,13 @@ function scoreAppropriateness(indication, studyType, epworth, stopBang) {
 
   if (!indication || !studyType) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRules: [{
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
-        description: 'Indication or study type not yet specified — provisional appropriateness.'
+        description: 'Indication or study type not yet specified — appropriateness not scored.'
       }]
     };
   }
@@ -390,4 +390,4 @@ function scoreTriage(data) {
   };
 }
 
-export { scoreAppropriateness, appropriatenessBand, scorePriority, scoreCompleteness, scoreTriage, maxTier, maxPriority, TRIAGE_ORDER, PRIORITY_ORDER, TARGET_TIMEFRAMES, INDICATION_STUDY_MAP, EPWORTH_ABNORMAL, EPWORTH_SEVERE, STOP_BANG_HIGH_RISK, STOP_BANG_INTERMEDIATE };
+export { OSA_PATHWAY_INDICATIONS, scoreAppropriateness, appropriatenessBand, scorePriority, scoreCompleteness, scoreTriage, maxTier, maxPriority, TRIAGE_ORDER, PRIORITY_ORDER, TARGET_TIMEFRAMES, INDICATION_STUDY_MAP, EPWORTH_ABNORMAL, EPWORTH_SEVERE, STOP_BANG_HIGH_RISK, STOP_BANG_INTERMEDIATE };

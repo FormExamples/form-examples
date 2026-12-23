@@ -103,7 +103,7 @@ const sampleReports = [
     abnormalitySeverity: 'none',
     followUpUrgency: 'recommended',
     reportCompletenessPercent: 40,
-    flagCount: 2
+    flagCount: 3
   },
   {
     id: 'UR-2026-0009',
@@ -115,7 +115,19 @@ const sampleReports = [
     abnormalitySeverity: 'moderate',
     followUpUrgency: 'recommended',
     reportCompletenessPercent: 60,
-    flagCount: 3
+    flagCount: 4
+  },
+  {
+    id: 'UR-2026-0010',
+    patientName: 'Jamal Osei',
+    specimenType: 'midstream',
+    reportStatus: 'preliminary',
+    reportedDate: '2026-06-24',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
+    reportCompletenessPercent: 80,
+    flagCount: 2
   }
 ];
 

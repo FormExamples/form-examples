@@ -286,6 +286,7 @@ CREATE TABLE endoscopy_test_request.endoscopy_test_request (
     egfr_ml_min NUMERIC(5,1),
     sleep_apnoea BOOLEAN NOT NULL DEFAULT FALSE,
     neutropenia BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
     asa_grade VARCHAR(5) NOT NULL DEFAULT ''
         CHECK (asa_grade IN ('I', 'II', 'III', 'IV', 'V', '')),
 
@@ -398,6 +399,8 @@ COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request.sleep_apnoea IS
     'Whether the patient has obstructive sleep apnoea (sedation risk).';
 COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request.neutropenia IS
     'Whether the patient is neutropenic (antibiotic-prophylaxis / infection consideration).';
+COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request.screen_complete IS
+    'Every question behind the pre-procedure risk band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request.asa_grade IS
     'American Society of Anesthesiologists (ASA) physical-status grade: I, II, III, IV, V.';
 COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request.vcjd_risk IS
@@ -464,10 +467,10 @@ CREATE TABLE endoscopy_test_request.endoscopy_test_request_grade (
         CHECK (completeness_percent IS NULL OR completeness_percent BETWEEN 0 AND 100),
 
     -- Axis D: pre-procedure risk
-    glasgow_blatchford_score INTEGER
-        CHECK (glasgow_blatchford_score IS NULL OR glasgow_blatchford_score BETWEEN 0 AND 23),
-    rockall_score INTEGER
-        CHECK (rockall_score IS NULL OR rockall_score BETWEEN 0 AND 11),
+    bleeding_points INTEGER
+        CHECK (bleeding_points IS NULL OR bleeding_points BETWEEN 0 AND 13),
+    comorbidity_points INTEGER
+        CHECK (comorbidity_points IS NULL OR comorbidity_points BETWEEN 0 AND 9),
     risk_band VARCHAR(10) NOT NULL DEFAULT ''
         CHECK (risk_band IN ('low', 'moderate', 'high', '')),
     anticoagulant_action VARCHAR(500) NOT NULL DEFAULT '',
@@ -510,10 +513,10 @@ COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request_grade.two_week_w
     'Rationale explaining the two-week-wait eligibility decision.';
 COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request_grade.completeness_percent IS
     'Request completeness as a percentage of mandatory fields (0-100).';
-COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request_grade.glasgow_blatchford_score IS
-    'Glasgow-Blatchford bleeding score (0-23); 0 indicates very low risk suitable for outpatient management.';
-COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request_grade.rockall_score IS
-    'Pre-endoscopy Rockall score (0-11) for upper-GI-bleed mortality / rebleed risk.';
+COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request_grade.bleeding_points IS
+    'Local bleeding points from haemoglobin, GI bleeding, anaemia, and cardiac or renal disease (0-13). Not the Glasgow-Blatchford score.';
+COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request_grade.comorbidity_points IS
+    'Local comorbidity points from the age flag, GI bleeding, cardiac or renal disease, and ASA grade (0-9). Not the Rockall score.';
 COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request_grade.risk_band IS
     'Pre-procedure risk band: low, moderate, high.';
 COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request_grade.anticoagulant_action IS
@@ -545,7 +548,7 @@ CREATE TABLE endoscopy_test_request.endoscopy_test_request_grade_rule (
 
     endoscopy_test_request_grade_id UUID NOT NULL
         REFERENCES endoscopy_test_request.endoscopy_test_request_grade(id) ON DELETE CASCADE,
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     axis VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (axis IN ('appropriateness', 'urgency', 'completeness', 'risk', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

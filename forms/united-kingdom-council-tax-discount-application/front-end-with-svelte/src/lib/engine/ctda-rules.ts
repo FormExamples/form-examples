@@ -325,6 +325,6 @@ export function indicativeOutcome(a: Application): IndicativeOutcome {
     case 'council-tax-reduction':
       return 'means-tested-reduction';
     default:
-      return 'none';
+      return '';
   }
 }

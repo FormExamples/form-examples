@@ -16,7 +16,7 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   concernLevel: ConcernLevel;
-  concernScore: number;
+  concernScore: number | null;
   semenAnalysisDone: boolean;
   recommendation: string;
   flagCount: number;

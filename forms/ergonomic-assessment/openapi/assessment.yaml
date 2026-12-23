@@ -321,9 +321,79 @@ components:
             - completed
             - reviewed
           description: "Workflow status: in_progress (patient filling in), completed (submitted), reviewed (clinician signed off)."
+        neck_score:
+          type: [integer, 'null']
+          format: int32
+          description: REBA neck score (1-3), as judged by the assessor.
+        trunk_score:
+          type: [integer, 'null']
+          format: int32
+          description: REBA trunk score (1-5), as judged by the assessor.
+        leg_score:
+          type: [integer, 'null']
+          format: int32
+          description: REBA leg score (1-4), as judged by the assessor.
+        upper_arm_score:
+          type: [integer, 'null']
+          format: int32
+          description: REBA upper arm score (1-6), as judged by the assessor.
+        lower_arm_score:
+          type: [integer, 'null']
+          format: int32
+          description: REBA lower arm score (1-2), as judged by the assessor.
+        wrist_score:
+          type: [integer, 'null']
+          format: int32
+          description: REBA wrist score (1-3), as judged by the assessor.
+        load_weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Weight of the load handled, in kg.
+        shock_force:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Shock or rapid build-up of force: yes, no, or empty string if unanswered."
+        coupling_quality:
+          type: string
+          enum:
+            - good
+            - fair
+            - poor
+            - unacceptable
+            - ""
+          description: "REBA coupling (grip): good, fair, poor, unacceptable, or empty string if unanswered."
+        static_posture:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "A posture is held for longer than 1 minute: yes, no, or empty string if unanswered."
+        repeated_small_movements:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Small-range actions are repeated more than 4 times a minute: yes, no, or empty string if unanswered."
+        rapid_posture_change:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Rapid large changes in posture, or an unstable base: yes, no, or empty string if unanswered."
       required:
         - created_at
         - updated_at
         - patient_id
         - status
+        - shock_force
+        - coupling_quality
+        - static_posture
+        - repeated_small_movements
+        - rapid_posture_change
       description: A single ergonomic assessment visit. Child tables hold section-specific data.

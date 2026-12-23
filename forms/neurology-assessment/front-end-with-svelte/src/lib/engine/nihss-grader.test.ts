@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateNIHSS } from './nihss-grader';
 import { detectAdditionalFlags } from './flagged-issues';
 import { nihssRules } from './nihss-rules';
+import { nihssScoreDisplay, nihssSeverityDisplay } from './utils';
 import type { AssessmentData } from './types';
 
 function createHealthyPatient(): AssessmentData {
@@ -184,6 +185,48 @@ describe('NIHSS Grading Engine', () => {
     const result = calculateNIHSS(data);
     expect(result.nihssScore).toBe(42);
     expect(result.nihssSeverity).toBe('Severe stroke');
+  });
+
+  it('withholds the total and "No stroke symptoms" while an item is not scored', () => {
+    const data = createHealthyPatient();
+    data.nihssAssessment.language = null;
+    const result = calculateNIHSS(data);
+    expect(result.nihssScore).toBeNull();
+    expect(result.nihssSeverity).toBe('');
+    expect(nihssSeverityDisplay(result.nihssSeverity, result.provisional)).toBe('Incomplete');
+    const flags = detectAdditionalFlags(data);
+    expect(flags.map((f) => f.id)).toEqual(['FLAG-NIHSS-INCOMPLETE-001']);
+    expect(flags[0].message).toContain('not scored: 9 ');
+  });
+
+  it('shows a severity already reached as provisional', () => {
+    const data = createHealthyPatient();
+    Object.assign(data.nihssAssessment, { motorLeftArm: 4, motorLeftLeg: 3, sensory: null });
+    const result = calculateNIHSS(data);
+    expect(result).toMatchObject({ nihssScore: null, minimumScore: 7, provisional: true });
+    expect(nihssScoreDisplay(result.nihssScore, result.minimumScore)).toBe('At least 7 / 42');
+    expect(nihssSeverityDisplay(result.nihssSeverity, result.provisional)).toBe(
+      'At least: Moderate stroke'
+    );
+  });
+
+  it('is not provisional once the highest band is reached', () => {
+    const data = createHealthyPatient();
+    Object.assign(data.nihssAssessment, {
+      consciousness: 3,
+      consciousnessQuestions: 2,
+      motorLeftArm: 4,
+      motorRightArm: 4,
+      motorLeftLeg: 4,
+      motorRightLeg: 4,
+      gaze: null
+    });
+    expect(calculateNIHSS(data)).toMatchObject({
+      nihssScore: null,
+      minimumScore: 21,
+      nihssSeverity: 'Severe stroke',
+      provisional: false
+    });
   });
 
   it('detects all rule IDs are unique', () => {

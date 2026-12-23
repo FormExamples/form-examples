@@ -9,8 +9,7 @@ A dropdown `<select>` for choosing a visual theme, with `aria-label`, bindable `
 ## What it does
 
 - Renders `<select class="theme-select {className}" aria-label={label}>`.
-- Use `bind:value` to track the selected theme. Omit `value` to use the option marked `selected` or the first enabled option.
-- Resetting the form restores the initial selection and updates the binding. Supply `defaultValue` to choose a different reset value. Cancelling the reset preserves the current selection.
+- Binds `value` two-way via `bind:value`.
 - Delegates option rendering to `children`, expected to be `ThemeSelectOption` elements.
 - Spreads additional HTML attributes onto the `<select>`.
 
@@ -22,7 +21,7 @@ A dropdown `<select>` for choosing a visual theme, with `aria-label`, bindable `
 
 ## When not to use it
 
-- Don't use it when you want always-visible radio options — use `RadioGroup`.
+- Don't use it when you want always-visible radio options — use `ThemeSelect`.
 - Don't use it for read-only display — use `ThemeView`.
 - Don't use it for non-theme selects — use the generic `Select` component.
 - Don't use it for multiple simultaneous selections — `<select>` by default is single-select.
@@ -34,8 +33,8 @@ Import both `ThemeSelect` and `ThemeSelectOption`. Pass a `label`, bind `value`,
 ## Props
 
 - `class` — string, optional. Extra CSS class appended to `theme-select`.
-- `label` — string, optional when a visible label or `aria-labelledby` names the select.
-- `value` — string, optional, bindable via `bind:value`. The selected theme identifier.
+- `label` — string, required. Accessible name via `aria-label`.
+- `value` — string, default `""`, bindable via `bind:value`. The selected theme identifier.
 - `children` — Snippet, required. `ThemeSelectOption` elements.
 - `...restProps` — any additional HTML attributes spread onto the `<select>`.
 
@@ -132,13 +131,13 @@ Import both `ThemeSelect` and `ThemeSelectOption`. Pass a `label`, bind `value`,
 ## Accessibility
 
 - Native `<select>` provides `combobox`-like keyboard interaction: Space/Enter open, Arrow keys navigate, Escape closes, type-ahead search works.
-- Prefer a visible label. The `label` prop supplies an accessible name when there is no visible label.
+- `aria-label` supplies the accessible name.
 - The browser's OS-native dropdown is used, maximizing platform and screen reader compatibility.
 
 ## Related components
 
 - `ThemeSelectOption` — option child used inside `ThemeSelect`.
-- `RadioGroup` — displays all choices at once.
+- `ThemeSelect` — radio-group alternative.
 - `ThemeView` — read-only display of the current theme.
 - `Select` — generic select for non-theme use cases.
 

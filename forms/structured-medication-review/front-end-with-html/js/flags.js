@@ -1,3 +1,5 @@
+import { unansweredBurdenItems } from './rules.js';
+
 // Flagged-issue detection (red flags). Emitted independently of the burden
 // bands (spec §5). Each flag mirrors a category in the
 // `structured_medication_review_grade_flag` SQL table:
@@ -132,6 +134,18 @@ function detectFlaggedIssues(data, grade) {
         'Required sections are not finished — the burden indicator may understate risk',
       suggestedAction:
         'Complete the problems, medicines, monitoring, goals and plan sections, then mark the review finished.'
+    });
+  }
+
+  const unanswered = unansweredBurdenItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'F-BURDEN-INCOMPLETE-001',
+      category: 'incomplete',
+      priority: 'medium',
+      description: `Not yet answered: ${unanswered.join(', ')}`,
+      suggestedAction:
+        'Record these for every medicine; a low burden is not given until they are answered.'
     });
   }
 

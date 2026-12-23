@@ -3,7 +3,8 @@
 //! Urgency ladder `none → review-scheduled → urgent-review → escalation-needed`.
 //! Exactly one rule fires (first match wins). An escalation, or a high
 //! legal-risk band, drives the most-urgent bands regardless of the review
-//! arrangements.
+//! arrangements. Without an overall decision the urgency is withheld (empty)
+//! unless another rule fires.
 
 use super::types::{FiredRule, FollowUpUrgency, LegalRiskBand, NeurodiversityAdjustmentResponse};
 use super::utils::any_agreed;
@@ -31,14 +32,14 @@ pub fn grade_follow_up(
         (
             "escalation-needed",
             "R-FOLLOWUP-ESCALATED",
-            "escalated",
+            "escalation-needed",
             "Escalation in progress — engage HR / grievance procedure.",
         )
     } else if legal_risk_band == "high-risk" {
         (
             "urgent-review",
             "R-FOLLOWUP-LEGAL-RISK",
-            "legal-risk",
+            "urgent-review",
             "High discrimination risk — reconsider the decision urgently.",
         )
     } else if r.review_scheduled {
@@ -52,8 +53,15 @@ pub fn grade_follow_up(
         (
             "urgent-review",
             "R-FOLLOWUP-NO-REVIEW",
-            "no-review",
+            "urgent-review",
             "Adjustments agreed but no review scheduled — schedule one.",
+        )
+    } else if r.overall_decision.is_empty() {
+        (
+            "",
+            "R-FOLLOWUP-UNDECIDED",
+            "unspecified",
+            "No overall decision recorded, so the follow-up is not known.",
         )
     } else {
         ("none", "R-FOLLOWUP-NONE", "none", "No follow-up scheduled.")
@@ -66,10 +74,11 @@ pub fn grade_follow_up(
             if r.review_date.trim().is_empty() {
                 "At the scheduled review".to_string()
             } else {
-                r.review_date.trim().to_string()
+                r.review_date.clone()
             }
         }
-        _ => "No follow-up scheduled".to_string(),
+        "none" => "No follow-up scheduled".to_string(),
+        _ => String::new(),
     };
 
     FollowUp {

@@ -5,7 +5,7 @@
   "personas": [
     {
       "name": "routine-cervical-screening-smear-not-yet-collected-complete",
-      "description": "Well-formed routine cervical screening recall: cervical smear requested (first-line, the only appropriate specimen type for this indication), specimen not yet collected so pre-analytical adequacy is deterministically 'ok' pending collection, every completeness field present — expect usually-appropriate + ok + routine + accept.",
+      "description": "Well-formed routine cervical screening recall: cervical smear requested (first-line, the only appropriate specimen type for this indication), specimen not yet collected so there is nothing to assess and no pre-analytical band, every completeness field present — expect usually-appropriate + no band + routine + accept.",
       "state": {
         "clinician": {
           "clinicianName": "Dr Priya Anand",
@@ -50,7 +50,8 @@
       "expected": {
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
-        "preanalyticalBand": "ok",
+        "preanalyticalBand": "",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "routine",
         "targetTimeframe": "Within 2-6 weeks",
@@ -135,6 +136,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "preanalyticalBand": "caution",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "two-week-wait",
         "targetTimeframe": "Within 14 days (2-week-wait pathway)",
@@ -219,6 +221,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "preanalyticalBand": "reject-risk",
+        "provisional": false,
         "completenessPercent": 71,
         "triageTier": "two-week-wait",
         "targetTimeframe": "Within 14 days (2-week-wait pathway)",
@@ -269,6 +272,91 @@
             "priority": "high",
             "description": "Suspected-cancer indication recorded.",
             "suggestedAction": "Route on the NICE NG12 two-week-wait suspected-cancer pathway; do not delay for routine booking."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-cervical-screening-smear-not-yet-collected",
+      "description": "The same request as \"routine-cervical-screening-smear-not-yet-collected-complete\", but the question whether the specimen has been collected is left blank. An unanswered safety question is not a pass, so the specimen-adequacy band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1985-03-14",
+          "nhsNumber": "943 476 5922",
+          "interpreterRequired": false
+        },
+        "request": {
+          "specimenType": "cervical-smear",
+          "specimenSite": "Cervix",
+          "primaryIndication": "cervical-screening",
+          "clinicalQuestion": "Routine 3-yearly cervical screening recall.",
+          "clinicalDetails": "No symptoms. Last smear 3 years ago, normal, HPV negative."
+        },
+        "context": {
+          "hpvTestRequested": true,
+          "previousAbnormalCytology": "none",
+          "lastMenstrualPeriodDate": "2026-08-08"
+        },
+        "collection": {
+          "specimenCollected": "",
+          "collectionDatetime": ""
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-09-15",
+          "setting": "outpatient",
+          "notes": "Booked for the practice nurse-led smear clinic."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "preanalyticalBand": "",
+        "provisional": false,
+        "completenessPercent": 100,
+        "triageTier": "routine",
+        "targetTimeframe": "Within 2-6 weeks",
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-CERVICAL-SCREENING-IDEAL",
+            "axis": "appropriateness",
+            "category": "cervical-screening",
+            "description": "Requested cervical-smear specimen is the recommended examination for \"cervical-screening\"."
+          },
+          {
+            "ruleId": "R-PREANALYTICAL-INCOMPLETE",
+            "axis": "preanalytical",
+            "category": "unanswered",
+            "description": "Specimen-adequacy band withheld. Not answered: whether the specimen has been collected."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "urgency",
+            "category": "requested",
+            "description": "No escalation; triage follows the requested urgency (routine)."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The specimen-adequacy band depends on questions not yet answered: whether the specimen has been collected.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

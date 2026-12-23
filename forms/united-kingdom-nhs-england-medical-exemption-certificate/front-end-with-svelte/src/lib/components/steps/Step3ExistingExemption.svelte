@@ -4,15 +4,10 @@
   import RadioGroup from '#lib/components/ui/RadioGroup.svelte';
   import TextInput from '#lib/components/ui/TextInput.svelte';
 
-  const e = application.data.existingExemption;
-
-  const yesNoOptions = [
-    { value: 'yes', label: 'Yes' },
-    { value: 'no', label: 'No' }
-  ];
+  const data = application.data;
 
   const applicationKindOptions = [
-    { value: 'new', label: 'New' },
+    { value: 'new', label: 'New application' },
     { value: 'renewal', label: 'Renewal' },
     { value: 'replacement', label: 'Replacement (lost / damaged)' }
   ];
@@ -20,37 +15,27 @@
 
 <Fieldset
   title="Existing exemption check"
-  description="Does the patient already hold a valid medical exemption certificate? Renewals should be timed within the NHSBSA renewal window."
+  description="Is the patient renewing or replacing a certificate? Renewals should be timed within the NHSBSA renewal window."
 >
   <RadioGroup
-    label="Does the patient already hold a valid medical exemption certificate?"
-    name="hasExistingCertificate"
-    options={yesNoOptions}
-    bind:value={e.hasExistingCertificate}
+    label="Application kind"
+    name="applicationKind"
+    options={applicationKindOptions}
+    bind:value={data.applicationKind}
     required
   />
 
-  {#if e.hasExistingCertificate === 'yes'}
-    <RadioGroup
-      label="Application kind"
-      name="applicationKind"
-      options={applicationKindOptions}
-      bind:value={e.applicationKind}
-      required
-    />
+  <TextInput
+    label="Previous certificate number (if any)"
+    name="previousCertificateNumber"
+    bind:value={data.previousCertificateNumber}
+    placeholder="As printed on the existing certificate"
+  />
 
-    <TextInput
-      label="Previous certificate number"
-      name="previousCertificateNumber"
-      bind:value={e.previousCertificateNumber}
-      placeholder="As printed on the existing certificate"
-    />
-
-    <TextInput
-      label="Previous certificate expiry date"
-      name="previousCertificateExpiryDate"
-      type="date"
-      bind:value={e.previousCertificateExpiryDate}
-    />
-  {/if}
+  <TextInput
+    label="Previous certificate expiry date (if any)"
+    name="previousCertificateExpiry"
+    type="date"
+    bind:value={data.previousCertificateExpiry}
+  />
 </Fieldset>

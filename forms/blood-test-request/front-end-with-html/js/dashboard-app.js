@@ -245,8 +245,8 @@ function renderTableBody() {
       <td class="data-table-td"><strong>${esc(row.patient)}</strong></td>
       <td class="data-table-td"><span class="numeric-cell${row.testsSelectedCount === 0 ? ' numeric-zero' : ''}">${esc(row.testsSelectedCount ?? 0)}</span></td>
       <td class="data-table-td">${esc(titleCase(row.indication)) || '<span class="flag-empty">—</span>'}</td>
-      <td class="data-table-td"><span class="band-badge ${bandClass(row.appropriatenessBand)}">${esc(titleCase(row.appropriatenessBand))}</span></td>
-      <td class="data-table-td"><span class="pre-badge ${preanalyticalClass(row.preanalyticalBand)}">${esc(titleCase(row.preanalyticalBand))}</span></td>
+      <td class="data-table-td"><span class="band-badge ${bandClass(row.appropriatenessBand)}">${esc(titleCase(row.appropriatenessBand) || 'Incomplete')}</span></td>
+      <td class="data-table-td"><span class="pre-badge ${preanalyticalClass(row.preanalyticalBand)}">${esc(titleCase(row.preanalyticalBand) || 'Incomplete')}</span></td>
       <td class="data-table-td"><span class="tier-badge ${triageClass(row.triageTier)}">${esc(titleCase(row.triageTier))}</span></td>
       <td class="data-table-td"><span class="numeric-cell">${esc(row.completenessPercent)}%</span></td>
       <td class="data-table-td">${esc(row.clinician)}</td>

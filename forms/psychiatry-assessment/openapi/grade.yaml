@@ -315,9 +315,12 @@ components:
           format: uuid
           description: Foreign key to the parent assessment (unique, enforcing 1:1).
         gaf_score:
-          type: integer
+          type: [integer, 'null']
           format: int32
-          description: "GAF score (1-100): 91-100 superior functioning, 51-60 moderate symptoms, 1-10 persistent danger."
+          description: "GAF score (1-100), as rated by the clinician: 91-100 superior functioning, 51-60 moderate symptoms, 1-10 persistent danger. Null when not rated."
+        gaf_rationale:
+          type: string
+          description: Reasons the clinician gave for the GAF score.
         gaf_category:
           type: string
           enum:
@@ -370,7 +373,7 @@ components:
         - created_at
         - updated_at
         - assessment_id
-        - gaf_score
+        - gaf_rationale
         - gaf_category
         - symptom_severity
         - functional_impairment

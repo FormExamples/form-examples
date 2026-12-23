@@ -1,6 +1,7 @@
 import { ageInYears } from './types.js';
 
-// NICE CG156 Fertility Assessment scoring rules.
+// Fertility Assessment scoring rules. The clinical thresholds follow NICE CG156
+// and WHO 2021; the weights and bands are this form's own.
 //
 // Each rule contributes one point to a numeric concern score when its
 // condition is met. The grader sums fired rules to derive a Low / Moderate
@@ -114,17 +115,17 @@ const fertilityRules = [
   {
     id: 'FERT-OR-001',
     category: 'Ovarian Reserve',
-    description: 'AMH < 5.4 pmol/L — low ovarian reserve (NICE)',
+    description: 'AMH <= 5.4 pmol/L — low ovarian reserve (NICE)',
     weight: 3,
-    evaluate: (d) => d.hormoneProfile.amh !== null && d.hormoneProfile.amh < 5.4
+    evaluate: (d) => d.hormoneProfile.amh !== null && d.hormoneProfile.amh <= 5.4
   },
   {
     id: 'FERT-OR-002',
     category: 'Ovarian Reserve',
-    description: 'AMH 5.4-15.0 pmol/L — borderline ovarian reserve',
+    description: 'AMH above 5.4 and below 15.0 pmol/L — borderline ovarian reserve',
     weight: 1,
     evaluate: (d) => d.hormoneProfile.amh !== null &&
-      d.hormoneProfile.amh >= 5.4 && d.hormoneProfile.amh < 15.0
+      d.hormoneProfile.amh > 5.4 && d.hormoneProfile.amh < 15.0
   },
   {
     id: 'FERT-OR-003',
@@ -136,10 +137,10 @@ const fertilityRules = [
   {
     id: 'FERT-OR-004',
     category: 'Ovarian Reserve',
-    description: 'Antral follicle count < 7 — low ovarian reserve (NICE)',
+    description: 'Antral follicle count <= 4 — low ovarian reserve (NICE)',
     weight: 2,
     evaluate: (d) => d.investigations.antralFollicleCount !== null &&
-      d.investigations.antralFollicleCount < 7
+      d.investigations.antralFollicleCount <= 4
   },
 
   // ─── Hormonal abnormalities ───────────────────────────────
@@ -359,4 +360,74 @@ const fertilityRules = [
   }
 ];
 
-export { fertilityRules };
+/**
+ * The answers still missing before the concern score is final, in words. Tests are
+ * needed only once investigation is due: after 12 months of trying, or after 6
+ * months when the female partner is 36 or over. A result for a test that was done
+ * is always needed.
+ */
+function missingConcernAnswers(d) {
+  const missing = [];
+  const need = (label, answer) => {
+    if (answer === '' || answer === null) missing.push(label);
+  };
+  const age = ageInYears(d.demographics.patientDateOfBirth);
+  const r = d.reproductiveHistory;
+  need('female partner date of birth', age);
+  need('months trying to conceive', r.durationTryingMonths);
+  if (r.priorPregnancies !== 0) {
+    need('prior miscarriages', r.priorMiscarriages);
+    need('prior ectopic pregnancies', r.priorEctopic);
+  }
+  need('cycle regularity', d.menstrualCycle.cycleRegularity);
+  if (d.menstrualCycle.cycleRegularity !== 'absent') {
+    need('cycle length', d.menstrualCycle.cycleLengthDays);
+  }
+  const h = d.medicalSurgicalHistory;
+  need('pelvic inflammatory disease', h.pelvicInflammatoryDisease);
+  need('endometriosis', h.endometriosis);
+  need('polycystic ovary syndrome', h.polycysticOvarySyndrome);
+  need('fibroids', h.fibroids);
+  need('pelvic surgery', h.pelvicSurgery);
+  const l = d.lifestyleFactors;
+  need('BMI', l.bmi);
+  need('smoking', l.tobaccoStatus);
+  need('alcohol', l.alcoholLevel);
+  need('recreational drugs', l.recreationalDrugs);
+
+  const months = r.durationTryingMonths;
+  const investigationDue =
+    months !== null && (months >= 12 || (months >= 6 && age !== null && age >= 36));
+  // There is no semen analysis for a female partner.
+  if (d.demographics.partnerSex !== 'female') {
+    const p = d.partnerSemen;
+    need('partner age', p.partnerAgeYears ?? ageInYears(d.demographics.partnerDateOfBirth));
+    need('partner smoking', p.partnerSmoking);
+    if (p.semenAnalysisDone === 'yes') {
+      need('semen volume', p.semenVolumeMl);
+      need('sperm concentration', p.semenConcentrationMillionPerMl);
+      need('total motility', p.semenTotalMotilityPercent);
+      need('progressive motility', p.semenProgressiveMotilityPercent);
+      need('normal morphology', p.semenNormalMorphologyPercent);
+    } else if (investigationDue) {
+      missing.push('semen analysis');
+    }
+  }
+  const i = d.investigations;
+  if (
+    investigationDue &&
+    d.hormoneProfile.amh === null &&
+    d.hormoneProfile.fsh === null &&
+    i.antralFollicleCount === null
+  ) {
+    missing.push('an ovarian reserve test (AMH, FSH or antral follicle count)');
+  }
+  if (i.hysterosalpingogramDone === 'yes') {
+    need('hysterosalpingogram result', i.hysterosalpingogramResult);
+  }
+  if (i.laparoscopyDone === 'yes') need('laparoscopy result', i.laparoscopyResult);
+  if (i.hysteroscopyDone === 'yes') need('hysteroscopy result', i.hysteroscopyResult);
+  return missing;
+}
+
+export { fertilityRules, missingConcernAnswers };

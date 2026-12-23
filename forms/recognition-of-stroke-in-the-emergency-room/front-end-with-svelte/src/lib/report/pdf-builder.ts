@@ -1,7 +1,8 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  bandLabel,
+  gradedBandLabel,
+  scoreLabel,
   priorityLabel,
   signed,
   careSettingLabel,
@@ -14,7 +15,7 @@ import {
 /** The seven scored criteria, in report order, with their answer and point. */
 function criteriaRows(data: AssessmentData, result: GradingResult) {
   const yn = (v: string) => (v === 'yes' ? 'Yes' : v === 'no' ? 'No' : 'Not recorded');
-  const rows: [string, string, number][] = [
+  const rows: [string, string, number | null][] = [
     [
       'Loss of consciousness / syncope',
       yn(data.mimics.lossOfConsciousness),
@@ -30,7 +31,7 @@ function criteriaRows(data: AssessmentData, result: GradingResult) {
   return rows.map(([label, answer, point]) => [
     { text: label, fontSize: 9 },
     { text: answer, fontSize: 9 },
-    { text: signed(point), fontSize: 9, bold: true }
+    { text: point === null ? '—' : signed(point), fontSize: 9, bold: true }
   ]);
 }
 
@@ -61,14 +62,14 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `ROSIER score: ${signed(result.rosierScore)} (range -2 to +5)`,
+        text: `ROSIER score: ${scoreLabel(result.rosierScore, result.complete)} (range -2 to +5)`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: bandLabel(result.band),
+        text: gradedBandLabel(result.band, result.complete),
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -92,7 +93,11 @@ export function buildPdfDocument(
               field('Symptom onset', data.context.symptomOnsetAt || 'N/A'),
               field(
                 'Screen',
-                result.band === 'stroke-likely' ? 'Positive (> 0)' : 'Negative (<= 0)'
+                result.band === ''
+                  ? 'Incomplete'
+                  : result.band === 'stroke-likely'
+                    ? 'Positive (> 0)'
+                    : 'Negative (<= 0)'
               )
             ]
           ]

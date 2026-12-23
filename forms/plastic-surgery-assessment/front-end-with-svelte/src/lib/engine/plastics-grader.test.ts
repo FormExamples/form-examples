@@ -177,19 +177,54 @@ function lowRiskPatient(): AssessmentData {
     firstName: 'Low',
     lastName: 'Risk',
     dateOfBirth: '1990-01-01',
-    sex: 'female'
+    sex: 'female',
+    bmi: 23
   };
   d.reasonForReferral = { ...d.reasonForReferral, referralType: 'aesthetic', urgency: 'elective' };
+  d.medicalSurgicalHistory = {
+    ...d.medicalSurgicalHistory,
+    woundHealingProblems: 'no',
+    keloidScarring: 'no',
+    diabetes: 'no',
+    cardiacDisease: 'no',
+    autoimmuneDisease: 'no',
+    bleedingDisorder: 'no',
+    immunosuppressed: 'no',
+    cancerHistory: 'no'
+  };
+  d.currentCondition = {
+    ...d.currentCondition,
+    tissueLoss: 'no',
+    functionalImpairment: 'none',
+    painLevel: 0
+  };
+  d.psychologicalAssessment = {
+    ...d.psychologicalAssessment,
+    bodyDysmorphicConcern: 'no',
+    realisticExpectations: 'yes',
+    anxietyLevel: 'none'
+  };
   d.woundTissueAssessment = {
     ...d.woundTissueAssessment,
+    hasOpenWound: 'no',
     woundClassification: 'clean',
     tissueViability: 'viable',
     vascularSupply: 'adequate'
   };
-  d.anaestheticRisk = { ...d.anaestheticRisk, asaClass: '1', smokingStatus: 'never' };
+  d.anaestheticRisk = {
+    ...d.anaestheticRisk,
+    asaClass: '1',
+    anaestheticComplications: 'no',
+    difficultAirway: 'no',
+    malignantHyperthermiaRisk: 'no',
+    obstructiveSleepApnoea: 'no',
+    smokingStatus: 'never',
+    alcoholConsumption: 'none'
+  };
   d.procedurePlanningConsent = {
     ...d.procedurePlanningConsent,
     procedureComplexity: '1',
+    vteRisk: 'low',
     consentFormSigned: 'yes'
   };
   return d;
@@ -271,5 +306,36 @@ describe('plasticsRules', () => {
   it('every rule has a unique id', () => {
     const ids = plasticsRules.map((r) => r.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('withholds low while the ASA class is not recorded, and names it', () => {
+    const d = lowRiskPatient();
+    d.anaestheticRisk.asaClass = '';
+    const result = calculatePlasticsGrade(d);
+    expect(result.overallRisk).toBe('');
+    const flag = result.additionalFlags.find((f) => f.id === 'FLAG-INCOMPLETE-001');
+    expect(flag?.message).toContain('Not yet answered: ASA class.');
+  });
+
+  it('asks about the wound findings only for an open wound', () => {
+    const d = lowRiskPatient();
+    d.woundTissueAssessment.tissueViability = '';
+    expect(calculatePlasticsGrade(d).overallRisk).toBe('low');
+    d.woundTissueAssessment.hasOpenWound = 'yes';
+    expect(calculatePlasticsGrade(d).overallRisk).toBe('');
+  });
+
+  it('shows a higher risk at once, marked provisional unless critical', () => {
+    const d = lowRiskPatient();
+    d.anaestheticRisk.asaClass = '3';
+    d.anaestheticRisk.difficultAirway = '';
+    expect(calculatePlasticsGrade(d)).toMatchObject({ overallRisk: 'high', provisional: true });
+    d.anaestheticRisk.asaClass = '4';
+    expect(calculatePlasticsGrade(d)).toMatchObject({
+      overallRisk: 'critical',
+      provisional: false
+    });
   });
 });

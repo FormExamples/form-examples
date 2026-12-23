@@ -56,6 +56,12 @@ Each criterion is answered **yes** (contributes its points) or **no**
 (contributes 0). The total is the signed sum, ranging from −2 (both mimics
 present, no neurological signs) to +5 (all five signs present, no mimics).
 
+**Incomplete assessments.** An unanswered criterion is not a "no". "Stroke
+unlikely" is given only when the blood glucose and all seven criteria are
+recorded; until then the result reads "Incomplete". A total that stays above 0
+whatever the missing answers are is shown as provisional, and the stroke-pathway
+flag does not wait for the rest of the form.
+
 **Interpretation.**
 
 | Total score | Band | Recommended action |

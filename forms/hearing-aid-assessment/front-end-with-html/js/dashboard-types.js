@@ -11,10 +11,11 @@
  * and as the badge label.
  *
  *   0-8   = No handicap
- *   10-22 = Mild to moderate handicap
- *   24-40 = Significant handicap
+ *   10-24 = Mild to moderate handicap
+ *   26-40 = Significant handicap
+ *   ''    = Incomplete
  *
- * @typedef {'No handicap' | 'Mild to moderate handicap' | 'Significant handicap'} Severity
+ * @typedef {'No handicap' | 'Mild to moderate handicap' | 'Significant handicap' | ''} Severity
  */
 
 /**
@@ -37,7 +38,7 @@
  * @property {string} patientName           - "Surname, Given" display name
  * @property {number} age                   - Patient age in years
  * @property {AgeBand} ageBand              - Bucketed age band for filtering
- * @property {number} hhiesScore            - HHIE-S total score, 0-40
+ * @property {number | null} hhiesScore     - HHIE-S total score, 0-40; null while incomplete
  * @property {Severity} severity            - HHIE-S severity tier
  * @property {boolean} hearingAidUser       - True when the patient currently uses hearing aids
  * @property {boolean} occupationalNoiseExposure - True when occupational noise exposure is reported

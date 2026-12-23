@@ -110,6 +110,12 @@
     </div>
   </header>
 
+  <aside class="clinical-use-notice" aria-label="Important notice">
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not
+    enter real patient or personal data.
+  </aside>
+
   <main>
     <!-- Status banner: shown when backend fetch fails and we fall back -->
     <div
@@ -144,14 +150,15 @@
           <select id="filter-cfs" class="select">
             <option value="">All CFS scores</option>
             <option value="1">CFS 1 - Very Fit</option>
-            <option value="2">CFS 2 - Well</option>
+            <option value="2">CFS 2 - Fit</option>
             <option value="3">CFS 3 - Managing Well</option>
-            <option value="4">CFS 4 - Vulnerable</option>
-            <option value="5">CFS 5 - Mildly Frail</option>
-            <option value="6">CFS 6 - Moderately Frail</option>
-            <option value="7">CFS 7 - Severely Frail</option>
-            <option value="8">CFS 8 - Very Severely Frail</option>
+            <option value="4">CFS 4 - Very Mild Frailty</option>
+            <option value="5">CFS 5 - Mild Frailty</option>
+            <option value="6">CFS 6 - Moderate Frailty</option>
+            <option value="7">CFS 7 - Severe Frailty</option>
+            <option value="8">CFS 8 - Very Severe Frailty</option>
             <option value="9">CFS 9 - Terminally Ill</option>
+            <option value="incomplete">Incomplete</option>
           </select>
         </div>
 

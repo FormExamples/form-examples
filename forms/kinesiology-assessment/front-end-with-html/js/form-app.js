@@ -1,7 +1,7 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { gradeFMS } from './fms-grader.js';
 import { fmsScoreOptions, fmsScoreOptionsCompact } from './fms-rules.js';
-import { emptyAssessment, emptyPattern, fmsBandClass, fmsCategory, riskBand, riskBandLabel } from './types.js';
+import { emptyAssessment, emptyPattern, fmsCategoryText, fmsScoreText } from './types.js';
 
 // Kinesiology Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -951,7 +951,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { totalScore, fmsCategoryLabel, riskBand: band, firedRules, additionalFlags, timestamp } = lastResult;
+  const { riskBand: band, firedRules, additionalFlags, timestamp } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -992,17 +992,14 @@ function renderReport() {
       </table>
     `;
 
-  const riskClass = band === 'low-risk' ? 'low-risk' : 'at-risk';
-
   out.innerHTML = `
     <h2>Kinesiology Assessment Report</h2>
     <p class="muted">Generated ${esc(new Date(timestamp).toLocaleString())}</p>
 
     <h3>FMS Total Score</h3>
     <p class="fms-summary">
-      <span class="fms-score-badge ${fmsBandClass(totalScore)}">${totalScore} / 21</span>
-      <span class="fms-category-label">${esc(fmsCategoryLabel)}</span>
-      <span class="fms-risk-band ${riskClass}">${esc(riskBandLabel(band))}</span>
+      <span class="fms-score-badge ${band}">${esc(fmsScoreText(lastResult))}</span>
+      <span class="fms-category-label">${esc(fmsCategoryText(lastResult))}</span>
     </p>
     <p class="muted">Threshold for elevated injury risk is a total score at or below 14.</p>
 
@@ -1025,14 +1022,9 @@ function renderReport() {
 function submitForm() {
   const errors = validateForm();
   if (errors.length > 0) return;
-  const grading = gradeFMS(state);
-  const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    totalScore: grading.totalScore,
-    fmsCategoryLabel: grading.fmsCategoryLabel,
-    riskBand: grading.riskBand,
-    firedRules: grading.firedRules,
-    additionalFlags,
+    ...gradeFMS(state),
+    additionalFlags: detectAdditionalFlags(state),
     timestamp: new Date().toISOString()
   };
   renderReport();

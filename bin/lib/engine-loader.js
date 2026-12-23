@@ -344,4 +344,4 @@ async function loadEngine(repoRoot, slug) {
   return { ...base, ...discover(base.ns) };
 }
 
-module.exports = { loadEngine };
+module.exports = { loadEngine, discover };

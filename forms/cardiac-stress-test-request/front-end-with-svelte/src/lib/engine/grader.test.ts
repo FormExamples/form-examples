@@ -42,7 +42,8 @@ function createRoutineRequest(): StressTestRequest {
     recentAcuteCoronarySyndrome: false,
     aorticStenosis: 'none',
     uncontrolledHypertension: false,
-    betaBlocker: true
+    betaBlocker: true,
+    screenComplete: true
   };
   r.triage = {
     urgency: 'routine',
@@ -174,5 +175,40 @@ describe('Cardiac stress test request flag detection', () => {
   it('returns no flags for a complete routine appropriate request', () => {
     const flags = detectFlags(createRoutineRequest());
     expect(flags).toHaveLength(0);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('takes an unticked "able to exercise" as a no only once the questions were asked', () => {
+    const r = createRoutineRequest();
+    r.request.testType = 'exercise-treadmill-ecg';
+    r.symptoms.ableToExercise = false;
+    r.safety.screenComplete = false;
+    const isRule = (x: { ruleId: string }) => x.ruleId === 'R-SAFETY-UNABLE-TO-EXERCISE';
+    expect(calculateGrade(r).firedRules.some(isRule)).toBe(false);
+    expect(calculateGrade(r).contraindicationBand).toBe('');
+    r.safety.screenComplete = true;
+    expect(calculateGrade(r).firedRules.some(isRule)).toBe(true);
+    expect(calculateGrade(r).contraindicationBand).toBe('caution');
+  });
+
+  it('withholds the contraindication band from a blank request', () => {
+    const g = calculateGrade(createDefaultRequest());
+    expect(g.contraindicationBand).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(g.recommendation).not.toBe('accept');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-SAFETY-INCOMPLETE')).toBe(true);
+    expect(g.firedRules.some((r) => r.ruleId === 'R-SAFETY-OK')).toBe(false);
+    expect(g.appropriatenessScore).toBeNull();
+    expect(g.appropriatenessBand).toBe('');
+    expect(g.flags.some((f) => f.flagId === 'F-UNANSWERED-001')).toBe(true);
+  });
+
+  it('shows a raised band at once, marked provisional', () => {
+    const r = createDefaultRequest();
+    r.safety.uncontrolledHypertension = true;
+    const g = calculateGrade(r);
+    expect(g.contraindicationBand).toBe('caution');
+    expect(g.provisional).toBe(true);
   });
 });

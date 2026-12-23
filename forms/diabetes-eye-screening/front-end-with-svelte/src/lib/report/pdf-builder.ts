@@ -6,10 +6,11 @@ import {
   graderRoleLabel,
   imagingMediaLabel,
   maculopathyLabel,
-  outcomeLabel,
+  noWorstGrade,
+  outcomeDisplay,
   photocoagulationLabel,
   priorityLabel,
-  recallIntervalLabel,
+  recallIntervalDisplay,
   referralLabel,
   retinopathyLabel,
   statusLabel,
@@ -21,11 +22,17 @@ export function buildPdfDocument(
   result: GradingResult
 ): TDocumentDefinitions {
   const outcomeRows: [string, string][] = [
-    ['Outcome / recall pathway', outcomeLabel(result.recallPathway) || 'N/A'],
-    ['Recall interval', recallIntervalLabel(result.recallIntervalMonths)],
-    ['Referral', referralLabel(result.referral) || 'N/A'],
-    ['Worst-eye retinopathy', retinopathyLabel(result.worstRetinopathy) || result.worstRetinopathy],
-    ['Worst-eye maculopathy', maculopathyLabel(result.worstMaculopathy) || result.worstMaculopathy],
+    ['Outcome / recall pathway', outcomeDisplay(result)],
+    ['Recall interval', recallIntervalDisplay(result)],
+    ['Referral', referralLabel(result.referral)],
+    [
+      'Worst-eye retinopathy',
+      retinopathyLabel(result.worstRetinopathy) || noWorstGrade(result.status)
+    ],
+    [
+      'Worst-eye maculopathy',
+      maculopathyLabel(result.worstMaculopathy) || noWorstGrade(result.status)
+    ],
     ['Any eye ungradable', result.anyUngradable ? 'Yes' : 'No']
   ];
 
@@ -56,7 +63,7 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: outcomeLabel(result.recallPathway),
+        text: outcomeDisplay(result),
         fontSize: 22,
         bold: true,
         alignment: 'center',

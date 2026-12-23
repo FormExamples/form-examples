@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { bradenRules } from './braden-rules';
 import { calculateWoundArea } from './utils';
 
 /**
@@ -21,7 +22,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
         id: 'FLAG-WOUND-001',
         category: 'Wound',
         message: `Pressure injury ${data.woundAssessment.woundStage === 'unstageable' ? 'unstageable' : 'stage IV'} — urgent tissue-viability review.`,
-        priority: 'urgent'
+        priority: 'critical'
       });
     } else if (data.woundAssessment.woundStage === 'stage-iii') {
       flags.push({
@@ -57,7 +58,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
         id: 'FLAG-WOUND-005',
         category: 'Wound',
         message: 'Clinical signs of wound infection — consider swab and antimicrobial review.',
-        priority: 'urgent'
+        priority: 'critical'
       });
     }
 
@@ -181,7 +182,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-SKIN-004',
       category: 'Skin Colour',
       message: 'Cyanosis noted — assess oxygenation urgently.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
   if (data.skinInspection.lesionTypes.includes('ulcer')) {
@@ -284,7 +285,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Documentation',
       message:
         'Photographs taken without documented consent — review information-governance policy.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -301,8 +302,21 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // ─── Unanswered Braden subscales ──────────────────────────
+  const missing = bradenRules
+    .filter((rule) => !(rule.evaluate(data) > 0))
+    .map((rule) => rule.category);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: `Braden Scale is incomplete — not recorded: ${missing.join(', ')}.`,
+      priority: 'medium'
+    });
+  }
+
+  // Sort: critical > high > medium > low
+  const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

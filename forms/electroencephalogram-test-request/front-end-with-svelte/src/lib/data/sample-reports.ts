@@ -57,6 +57,7 @@ function routineRequest(): EegRequest {
     setting: 'outpatient',
     notes: ''
   };
+  r.redFlags.screenComplete = true;
   return r;
 }
 
@@ -98,7 +99,8 @@ function firstSeizureRequest(): EegRequest {
   };
   r.redFlags = {
     recentSeizure: true,
-    suspectedStatusEpilepticus: false
+    suspectedStatusEpilepticus: false,
+    screenComplete: true
   };
   r.triage = {
     urgency: 'routine',
@@ -148,7 +150,8 @@ function statusEpilepticusRequest(): EegRequest {
   };
   r.redFlags = {
     recentSeizure: true,
-    suspectedStatusEpilepticus: true
+    suspectedStatusEpilepticus: true,
+    screenComplete: true
   };
   r.triage = {
     urgency: 'emergency',
@@ -201,6 +204,7 @@ function queryReferrerRequest(): EegRequest {
     setting: 'community',
     notes: ''
   };
+  r.redFlags.screenComplete = true;
   return r;
 }
 

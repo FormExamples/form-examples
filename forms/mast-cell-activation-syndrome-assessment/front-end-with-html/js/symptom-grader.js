@@ -1,3 +1,4 @@
+import { unansweredSeverityCount } from './symptom-rules.js';
 import { mcasCategory } from './types.js';
 
 // MCAS Symptom Score grader. Pure functions: take an `AssessmentData`
@@ -7,7 +8,7 @@ import { mcasCategory } from './types.js';
 // Mirrors the SvelteKit `symptom-grader.ts` engine. The score is the sum of
 // individual symptom severities (each 0-3) across the 5 organ systems
 // (5 systems x 4 symptoms = 20 symptoms x max 3 = theoretical 60), capped
-// at 40 for clinical relevance.
+// at 40. It is this form's own total, not a published scale (spec §3).
 //
 // MCAS Symptom Score categories:
 //   0-10  -> Minimal
@@ -51,7 +52,7 @@ function scoreOrganSystem(domainId, domainName, symptoms, firedRules) {
 /**
  * Pure function: calculates the MCAS Symptom Score from patient data.
  * @param {AssessmentData} data
- * @returns {{ symptomScore: number, mcasCategoryLabel: string,
+ * @returns {{ symptomScore: number | null, mcasCategoryLabel: string, provisional: boolean,
  *             organSystemsAffected: number, firedRules: FiredRule[] }}
  */
 function calculateMCASScore(data) {
@@ -115,13 +116,18 @@ function calculateMCASScore(data) {
   totalScore += neuroScore;
   if (neuroScore > 0) systemsAffected++;
 
-  // Cap score at 40 for clinical relevance.
-  const symptomScore = Math.min(totalScore, 40);
+  // The sum so far is the lowest score still possible. "Minimal" needs every
+  // severity answered; a score at the cap cannot rise.
+  const total = Math.min(totalScore, 40);
+  const incomplete = unansweredSeverityCount(data) > 0;
+  const symptomScore = incomplete && total <= 10 ? null : total;
+  const provisional = incomplete && symptomScore !== null && symptomScore < 40;
   const mcasCategoryLabel = mcasCategory(symptomScore);
 
   return {
     symptomScore,
     mcasCategoryLabel,
+    provisional,
     organSystemsAffected: systemsAffected,
     firedRules
   };

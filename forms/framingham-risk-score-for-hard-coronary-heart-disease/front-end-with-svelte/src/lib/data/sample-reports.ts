@@ -16,7 +16,7 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  riskPercent: number;
+  riskPercent: number | null;
   riskCategory: string;
   smokingStatus: string;
   smokerFlag: boolean;
@@ -88,8 +88,8 @@ function intermediateRisk(): AssessmentData {
   };
   d.cholesterol = {
     ...d.cholesterol,
-    totalCholesterol: 235,
-    hdlCholesterol: 42,
+    totalCholesterol: 215,
+    hdlCholesterol: 48,
     cholesterolUnit: 'mgDl',
     fastingSample: 'yes'
   };

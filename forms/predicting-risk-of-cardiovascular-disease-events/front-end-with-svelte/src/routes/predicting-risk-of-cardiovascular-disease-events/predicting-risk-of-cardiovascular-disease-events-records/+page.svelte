@@ -48,19 +48,20 @@
       id: 'riskCategory',
       header: 'Risk category',
       sortable: true,
-      format: fmt((v: string) => riskCategoryLabel(v))
+      format: fmt((v: string) => riskCategoryLabel(v)),
+      emptyValue: 'Incomplete'
     },
     {
       id: 'tenYearRisk',
       header: '10-yr risk',
       sortable: true,
-      format: fmt((v: number) => `${v}%`)
+      format: fmt((v: number) => `${v.toFixed(1)}%`)
     },
     {
       id: 'thirtyYearRisk',
       header: '30-yr risk',
       sortable: true,
-      format: fmt((v: number) => `${v}%`)
+      format: fmt((v: number) => `${v.toFixed(1)}%`)
     },
 
     {

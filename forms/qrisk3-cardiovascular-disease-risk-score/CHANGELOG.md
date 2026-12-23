@@ -13,12 +13,12 @@ file only records changes scoped to the **QRISK3 Cardiovascular Disease Risk Sco
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
+- Personas for an ineligible patient and a partly answered record.
 
 ### Changed
-- _Pending — record schema migrations, scoring-engine behaviour changes,
-  re-banding of composite risk, front-end UX changes, breaking renames._
+- The form no longer shows a QRISK3 percentage, risk band, or heart age, and gives no statin advice. The number came from a substitute formula and was not a QRISK3 risk. The form now records the inputs, checks eligibility and completeness, and points to https://qrisk.org.
+- Removed the flags `F-STATIN-OFFER-001` and `F-HIGH-RISK-001`. `F-INCOMPLETE-ASSESSMENT-001` now names every unanswered QRISK3 input and is not raised for an ineligible patient.
+- The dashboards show the input status and flag count in place of the risk columns.
 
 ### Deprecated
 - _Pending._

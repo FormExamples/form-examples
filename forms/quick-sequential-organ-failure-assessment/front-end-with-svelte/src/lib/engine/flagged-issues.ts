@@ -13,7 +13,10 @@ import type { AssessmentData, FlaggedIssue } from './types';
  * Rows mirror the `quick_sequential_organ_failure_assessment_grade_flag` SQL
  * table (flag_id, category, priority, description, suggested_action).
  */
-export function detectFlaggedIssues(data: AssessmentData, qsofaScore: number): FlaggedIssue[] {
+export function detectFlaggedIssues(
+  data: AssessmentData,
+  qsofaScore: number | null
+): FlaggedIssue[] {
   const flags: FlaggedIssue[] = [];
 
   const rr = data.respiratory.respiratoryRate;
@@ -21,13 +24,19 @@ export function detectFlaggedIssues(data: AssessmentData, qsofaScore: number): F
   const altered = data.mentation.mentationAltered;
   const sbp = data.circulation.systolicBloodPressure;
 
+  const missing: string[] = [];
+  if (rr === null) missing.push('respiratory rate');
+  if (gcs === null && altered === '') missing.push('mentation (GCS or altered-mentation flag)');
+  if (sbp === null) missing.push('systolic blood pressure');
+
   // ─── Sepsis escalation (HIGH) ───────────────────────────────
-  if (qsofaScore >= 2) {
+  if (qsofaScore !== null && qsofaScore >= 2) {
+    const score = missing.length > 0 ? `at least ${qsofaScore}` : qsofaScore;
     flags.push({
       id: 'F-SEPSIS-ESCALATION-001',
       category: 'sepsis-escalation',
       priority: 'high',
-      description: `Positive qSOFA screen (score ${qsofaScore} of 3) — higher risk of a poor outcome`,
+      description: `Positive qSOFA screen (score ${score} of 3) — higher risk of a poor outcome`,
       suggestedAction:
         'Escalate: obtain senior / critical-care review, calculate a full SOFA score, and initiate a sepsis workup (cultures, lactate, fluids, antibiotics per local policy).'
     });
@@ -74,10 +83,6 @@ export function detectFlaggedIssues(data: AssessmentData, qsofaScore: number): F
   }
 
   // ─── Incomplete assessment (LOW) ────────────────────────────
-  const missing: string[] = [];
-  if (rr === null) missing.push('respiratory rate');
-  if (gcs === null && altered === '') missing.push('mentation (GCS or altered-mentation flag)');
-  if (sbp === null) missing.push('systolic blood pressure');
   if (missing.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-ASSESSMENT-001',

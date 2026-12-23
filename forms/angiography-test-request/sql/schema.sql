@@ -267,6 +267,7 @@ CREATE TABLE angiography_test_request.angiography_test_request (
     anticoagulant_agent VARCHAR(255) NOT NULL DEFAULT '',
     taking_antiplatelet BOOLEAN NOT NULL DEFAULT FALSE,
     bleeding_disorder BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
 
     -- Pregnancy / radiation
     pregnancy_status VARCHAR(15) NOT NULL DEFAULT ''
@@ -343,6 +344,8 @@ COMMENT ON COLUMN angiography_test_request.angiography_test_request.taking_antip
     'Whether the patient is taking an antiplatelet agent.';
 COMMENT ON COLUMN angiography_test_request.angiography_test_request.bleeding_disorder IS
     'Whether the patient has a known bleeding disorder.';
+COMMENT ON COLUMN angiography_test_request.angiography_test_request.screen_complete IS
+    'Every question behind the contrast and radiation safety band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN angiography_test_request.angiography_test_request.pregnancy_status IS
     'Pregnancy status for radiation safety: not-pregnant, pregnant, possible, unknown, not-applicable.';
 COMMENT ON COLUMN angiography_test_request.angiography_test_request.urgency IS
@@ -457,7 +460,7 @@ CREATE TABLE angiography_test_request.angiography_test_request_grade_rule (
 
     angiography_test_request_grade_id UUID NOT NULL
         REFERENCES angiography_test_request.angiography_test_request_grade(id) ON DELETE CASCADE,
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     axis VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (axis IN ('appropriateness', 'safety', 'completeness', 'triage', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

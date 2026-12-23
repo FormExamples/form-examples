@@ -3,7 +3,7 @@ import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
   completenessStatusLabel,
   sectionClassLabel,
-  urgencyLabel,
+  urgencyDisplay,
   priorityLabel,
   criterionLabel,
   locationLabel,
@@ -48,7 +48,7 @@ export function buildPdfDocument(
         margin: [0, 0, 0, 4]
       },
       {
-        text: `Documentation: ${completenessStatusLabel(result.completenessStatus)}  ·  Urgency: ${urgencyLabel(result.urgencyClass)}  ·  Signatories present: ${present} of ${total}`,
+        text: `Documentation: ${completenessStatusLabel(result.completenessStatus)}  ·  Urgency: ${urgencyDisplay(result)}  ·  Signatories present: ${present} of ${total}`,
         fontSize: 11,
         alignment: 'center' as const,
         color: '#4b5563',

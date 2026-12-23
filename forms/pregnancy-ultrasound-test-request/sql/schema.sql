@@ -431,7 +431,7 @@ CREATE TABLE pregnancy_ultrasound_test_request.pregnancy_ultrasound_test_request
     -- Axis A: appropriateness (ACR Appropriateness Criteria 1-9 scale)
     appropriateness_score INTEGER
         CHECK (appropriateness_score IS NULL OR appropriateness_score BETWEEN 1 AND 9),
-    appropriateness_band VARCHAR(20) NOT NULL DEFAULT ''
+    appropriateness_band VARCHAR(25) NOT NULL DEFAULT ''
         CHECK (appropriateness_band IN ('usually-appropriate', 'may-be-appropriate', 'usually-not-appropriate', '')),
 
     -- Axis B: gestational-age window fit
@@ -513,7 +513,7 @@ CREATE TABLE pregnancy_ultrasound_test_request.pregnancy_ultrasound_test_request
 
     pregnancy_ultrasound_test_request_grade_id UUID NOT NULL
         REFERENCES pregnancy_ultrasound_test_request.pregnancy_ultrasound_test_request_grade(id) ON DELETE CASCADE,
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     axis VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (axis IN ('appropriateness', 'window', 'completeness', 'triage', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

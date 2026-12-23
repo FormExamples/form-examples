@@ -1,4 +1,4 @@
-import type { AuditRiskCategory, DastRiskCategory, RiskLevel } from './types';
+import type { AssessmentData, AuditRiskCategory, DastRiskCategory, RiskLevel } from './types';
 
 /** Calculate BMI from weight (kg) and height (cm). Returns null if inputs are invalid. */
 export function calculateBMI(weightKg: number | null, heightCm: number | null): number | null {
@@ -32,30 +32,79 @@ export function calculateAge(dob: string): number | null {
   return age;
 }
 
-/** Calculate AUDIT total score from individual question scores. */
-export function calculateAuditScore(q: {
-  auditQ1Frequency: number;
-  auditQ2TypicalQuantity: number;
-  auditQ3BingeFrequency: number;
-  auditQ4ImpairedControl: number;
-  auditQ5FailedExpectations: number;
-  auditQ6MorningDrinking: number;
-  auditQ7Guilt: number;
-  auditQ8Blackout: number;
-  auditQ9Injury: number;
-  auditQ10Concern: number;
-}): number {
-  return (
-    q.auditQ1Frequency +
-    q.auditQ2TypicalQuantity +
-    q.auditQ3BingeFrequency +
-    q.auditQ4ImpairedControl +
-    q.auditQ5FailedExpectations +
-    q.auditQ6MorningDrinking +
-    q.auditQ7Guilt +
-    q.auditQ8Blackout +
-    q.auditQ9Injury +
+/** A questionnaire score that may be incomplete. */
+export interface ScreenScore<Category> {
+  /** Total; null until every item is answered. */
+  score: number | null;
+  /** Points from the answered items. */
+  minimumScore: number;
+  /** '' when withheld. */
+  category: Category | '';
+  /** An unanswered item could still raise the category. */
+  provisional: boolean;
+  /** Numbers of the unanswered items. */
+  unanswered: number[];
+}
+
+/**
+ * Total a list of item points, where null means unanswered (never 0). The lowest
+ * category needs every item answered; a higher one shows as soon as it is reached.
+ */
+function scoreScreen<Category extends string>(
+  points: (number | null)[],
+  itemMaximum: number,
+  categoryOf: (score: number) => Category
+): ScreenScore<Category> {
+  const unanswered = points.flatMap((p, i) => (p === null ? [i + 1] : []));
+  const minimumScore = points.reduce<number>((sum, p) => sum + (p ?? 0), 0);
+  const reached = categoryOf(minimumScore);
+  const complete = unanswered.length === 0;
+  const withheld = !complete && reached === categoryOf(0);
+  return {
+    score: complete ? minimumScore : null,
+    minimumScore,
+    category: withheld ? '' : reached,
+    provisional:
+      !complete &&
+      !withheld &&
+      categoryOf(minimumScore + itemMaximum * unanswered.length) !== reached,
+    unanswered
+  };
+}
+
+/** Score for display: "N/40", "At least N/40", or "Incomplete". */
+export function scoreDisplay(score: number | null, minimumScore: number, outOf: number): string {
+  if (score !== null) return `${score}/${outOf}`;
+  return minimumScore > 0 ? `At least ${minimumScore}/${outOf}` : 'Incomplete';
+}
+
+/** A category label, marked "At least" while an unanswered question could raise it. */
+export function provisionalLabel(label: string, provisional: boolean): string {
+  return provisional ? `At least: ${label}` : label;
+}
+
+/**
+ * Score AUDIT (0-40). The WHO interview version skips Q2-Q8 when Q1 is "Never", and
+ * Q4-Q8 when Q2 and Q3 both score 0, so blanks there score 0.
+ */
+export function gradeAudit(q: AssessmentData['alcoholUseAudit']): ScreenScore<AuditRiskCategory> {
+  const points = [
+    q.auditQ1Frequency,
+    q.auditQ2TypicalQuantity,
+    q.auditQ3BingeFrequency,
+    q.auditQ4ImpairedControl,
+    q.auditQ5FailedExpectations,
+    q.auditQ6MorningDrinking,
+    q.auditQ7Guilt,
+    q.auditQ8Blackout,
+    q.auditQ9Injury,
     q.auditQ10Concern
+  ];
+  const skippedFrom = points[0] === 0 ? 1 : points[1] === 0 && points[2] === 0 ? 3 : 8;
+  return scoreScreen(
+    points.map((p, i) => (p === null && i >= skippedFrom && i < 8 ? 0 : p)),
+    4,
+    auditRiskCategory
   );
 }
 
@@ -67,31 +116,25 @@ export function auditRiskCategory(score: number): AuditRiskCategory {
   return 'dependence-likely';
 }
 
-/** Calculate DAST-10 total score from yes/no answers. Q3 is inversely scored. */
-export function calculateDastScore(q: {
-  dastQ1NonMedicalUse: string;
-  dastQ2PolyDrug: string;
-  dastQ3AbleToStop: string;
-  dastQ4Blackouts: string;
-  dastQ5Guilt: string;
-  dastQ6Complaints: string;
-  dastQ7Neglect: string;
-  dastQ8IllegalActivities: string;
-  dastQ9Withdrawal: string;
-  dastQ10MedicalProblems: string;
-}): number {
-  let score = 0;
-  if (q.dastQ1NonMedicalUse === 'yes') score++;
-  if (q.dastQ2PolyDrug === 'yes') score++;
-  if (q.dastQ3AbleToStop === 'no') score++; // inversely scored
-  if (q.dastQ4Blackouts === 'yes') score++;
-  if (q.dastQ5Guilt === 'yes') score++;
-  if (q.dastQ6Complaints === 'yes') score++;
-  if (q.dastQ7Neglect === 'yes') score++;
-  if (q.dastQ8IllegalActivities === 'yes') score++;
-  if (q.dastQ9Withdrawal === 'yes') score++;
-  if (q.dastQ10MedicalProblems === 'yes') score++;
-  return score;
+/** Score DAST-10 (0-10): 1 point per "yes", except item 3, where "no" scores. */
+export function gradeDast(q: AssessmentData['drugUseDast']): ScreenScore<DastRiskCategory> {
+  const answers = [
+    q.dastQ1NonMedicalUse,
+    q.dastQ2PolyDrug,
+    q.dastQ3AbleToStop,
+    q.dastQ4Blackouts,
+    q.dastQ5Guilt,
+    q.dastQ6Complaints,
+    q.dastQ7Neglect,
+    q.dastQ8IllegalActivities,
+    q.dastQ9Withdrawal,
+    q.dastQ10MedicalProblems
+  ];
+  return scoreScreen(
+    answers.map((a, i) => (a === '' ? null : a === (i === 2 ? 'no' : 'yes') ? 1 : 0)),
+    1,
+    dastRiskCategory
+  );
 }
 
 /** Derive DAST-10 risk category from total score. */
@@ -115,7 +158,7 @@ export function auditRiskLabel(category: AuditRiskCategory): string {
     case 'dependence-likely':
       return 'Dependence Likely (20-40)';
     default:
-      return 'Not scored';
+      return 'Incomplete';
   }
 }
 
@@ -133,12 +176,12 @@ export function dastRiskLabel(category: DastRiskCategory): string {
     case 'severe':
       return 'Severe Level (9-10)';
     default:
-      return 'Not scored';
+      return 'Incomplete';
   }
 }
 
 /** Overall risk level label. */
-export function riskLevelLabel(risk: RiskLevel): string {
+export function riskLevelLabel(risk: RiskLevel | ''): string {
   switch (risk) {
     case 'low':
       return 'Low Risk';
@@ -148,6 +191,8 @@ export function riskLevelLabel(risk: RiskLevel): string {
       return 'High Risk';
     case 'critical':
       return 'Critical Risk';
+    default:
+      return 'Incomplete';
   }
 }
 
@@ -184,7 +229,7 @@ export function substanceGradeColor(grade: number): string {
 }
 
 /** Risk level colour class. */
-export function riskLevelColor(risk: RiskLevel): string {
+export function riskLevelColor(risk: RiskLevel | ''): string {
   switch (risk) {
     case 'low':
       return 'bg-success text-success-content border-success';
@@ -194,5 +239,88 @@ export function riskLevelColor(risk: RiskLevel): string {
       return 'bg-warning text-warning-content border-warning';
     case 'critical':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
+}
+
+/** An unanswered question, and the highest rule grade its answer could reach. */
+export interface UnansweredQuestion {
+  label: string;
+  grade: number;
+}
+
+/**
+ * The unanswered questions that the overall risk depends on. Follow-up questions
+ * count only when the question before them calls for them.
+ */
+export function unansweredQuestions(d: AssessmentData): UnansweredQuestion[] {
+  const missing: UnansweredQuestion[] = [];
+  const need = (blank: boolean, label: string, grade: number) => {
+    if (blank) missing.push({ label, grade });
+  };
+
+  const audit = gradeAudit(d.alcoholUseAudit);
+  const auditMaximum = audit.minimumScore + 4 * audit.unanswered.length;
+  const auditGrade = auditMaximum >= 20 ? 4 : auditMaximum >= 16 ? 3 : auditMaximum >= 8 ? 2 : 1;
+  // Q6 and Q9 have rules of their own.
+  const single = audit.unanswered.some((n) => n === 6 || n === 9) ? 3 : 1;
+  need(
+    audit.unanswered.length > 0,
+    `AUDIT item(s) ${audit.unanswered.join(', ')}`,
+    Math.max(auditGrade, single)
+  );
+
+  const dast = gradeDast(d.drugUseDast);
+  const dastMaximum = dast.minimumScore + dast.unanswered.length;
+  const dastGrade = dastMaximum >= 9 ? 4 : dastMaximum >= 6 ? 3 : dastMaximum >= 3 ? 2 : 1;
+  // Q2 and Q8 have rules of their own.
+  const singleDast = dast.unanswered.some((n) => n === 2 || n === 8) ? 3 : 1;
+  need(
+    dast.unanswered.length > 0,
+    `DAST-10 item(s) ${dast.unanswered.join(', ')}`,
+    Math.max(dastGrade, singleDast)
+  );
+
+  const use = d.substanceUseHistory;
+  const neverUses =
+    d.alcoholUseAudit.auditQ1Frequency === 0 && d.drugUseDast.dastQ1NonMedicalUse === 'no';
+  need(!neverUses && use.frequencyOfUse === '', 'frequency of use', 3);
+  need(!neverUses && use.durationOfUse === '', 'duration of use', 2);
+  need(!neverUses && use.currentUseStatus === '', 'current use status', 2);
+  need(use.ivDrugUse === '', 'intravenous drug use', 4);
+  need(use.ivDrugUse === 'yes' && use.needleSharing === '', 'needle sharing', 4);
+
+  const wd = d.withdrawalAssessment;
+  need(wd.currentlyInWithdrawal === '', 'current withdrawal', 4);
+  need(wd.seizureHistory === '', 'withdrawal seizures', 4);
+  need(wd.deliriumTremensHistory === '', 'delirium tremens', 4);
+  need(wd.hallucinations === '', 'hallucinations during withdrawal', 4);
+
+  const mh = d.mentalHealthComorbidities;
+  need(
+    mh.suicidalIdeationCurrent === '' && mh.suicidalIdeation !== 'no',
+    'current suicidal ideation',
+    4
+  );
+  need(mh.previousSuicideAttempts === '', 'previous suicide attempts', 3);
+  need(mh.depression === '', 'depression', 3);
+  need(mh.depression === 'yes' && mh.depressionSeverity === '', 'depression severity', 3);
+  need(mh.psychosis === '', 'psychosis', 3);
+  need(mh.ptsd === '', 'PTSD', 2);
+
+  const ph = d.physicalHealthImpact;
+  need(ph.overdoseHistory === '', 'overdose history', 4);
+  need(ph.liverDisease === '', 'liver disease', 3);
+  need(ph.liverDisease === 'yes' && ph.liverDiseaseType === '', 'liver disease type', 3);
+  need(ph.hivStatus === '', 'HIV status', 2);
+  need(ph.hepatitisC === '', 'hepatitis C', 2);
+
+  const sl = d.socialLegalImpact;
+  need(sl.childrenSafeguardingConcerns === '', 'children safeguarding concerns', 4);
+  need(sl.domesticViolence === '', 'domestic violence', 3);
+  need(sl.housingStatus === '', 'housing', 3);
+  need(sl.socialSupport === '', 'social support', 2);
+
+  return missing;
 }

@@ -47,7 +47,8 @@ A **critical finding** — high-grade dyskaryosis, malignant cells
 (`malignancyPresent`), Thy5, or breast C5 — **auto-escalates** Axis D to
 *critical-alert* (recommending urgent colposcopy / MDT referral) and raises the
 `critical-result-alert` flag regardless of the other axes. Choose the
-least-urgent band only when no rule fires.
+least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ## Conventions
 

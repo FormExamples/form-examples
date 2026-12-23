@@ -45,6 +45,7 @@ export function createDefaultRequest(): TumorMarkerRequest {
       clinicalDetails: '',
       knownCancerSite: '',
       onTreatment: false,
+      screenComplete: false,
       previousMarkerValue: null,
       previousMarkerDate: ''
     },

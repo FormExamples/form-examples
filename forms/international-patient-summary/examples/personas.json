@@ -539,7 +539,7 @@
             "id": "FLAG-CONSENT-001",
             "category": "Consent",
             "message": "Patient has NOT consented to cross-border IPS sharing — do not export.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-AUTH-002",

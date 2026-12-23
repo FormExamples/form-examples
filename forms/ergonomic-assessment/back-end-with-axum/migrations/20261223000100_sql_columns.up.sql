@@ -1,0 +1,25 @@
+-- The sql/ columns the crate lacked, with their CHECKs.
+ALTER TABLE "assessments" ADD COLUMN "neck_score" integer;
+ALTER TABLE "assessments" ADD COLUMN "trunk_score" integer;
+ALTER TABLE "assessments" ADD COLUMN "leg_score" integer;
+ALTER TABLE "assessments" ADD COLUMN "upper_arm_score" integer;
+ALTER TABLE "assessments" ADD COLUMN "lower_arm_score" integer;
+ALTER TABLE "assessments" ADD COLUMN "wrist_score" integer;
+ALTER TABLE "assessments" ADD COLUMN "load_weight_kg" double precision;
+ALTER TABLE "assessments" ADD COLUMN "shock_force" text DEFAULT '' NOT NULL;
+ALTER TABLE "assessments" ADD COLUMN "coupling_quality" text DEFAULT '' NOT NULL;
+ALTER TABLE "assessments" ADD COLUMN "static_posture" text DEFAULT '' NOT NULL;
+ALTER TABLE "assessments" ADD COLUMN "repeated_small_movements" text DEFAULT '' NOT NULL;
+ALTER TABLE "assessments" ADD COLUMN "rapid_posture_change" text DEFAULT '' NOT NULL;
+ALTER TABLE "assessments" ADD CONSTRAINT "assessments_neck_score_check" CHECK (neck_score >= 1 AND neck_score <= 3) NOT VALID;
+ALTER TABLE "assessments" ADD CONSTRAINT "assessments_trunk_score_check" CHECK (trunk_score >= 1 AND trunk_score <= 5) NOT VALID;
+ALTER TABLE "assessments" ADD CONSTRAINT "assessments_leg_score_check" CHECK (leg_score >= 1 AND leg_score <= 4) NOT VALID;
+ALTER TABLE "assessments" ADD CONSTRAINT "assessments_upper_arm_score_check" CHECK (upper_arm_score >= 1 AND upper_arm_score <= 6) NOT VALID;
+ALTER TABLE "assessments" ADD CONSTRAINT "assessments_lower_arm_score_check" CHECK (lower_arm_score >= 1 AND lower_arm_score <= 2) NOT VALID;
+ALTER TABLE "assessments" ADD CONSTRAINT "assessments_wrist_score_check" CHECK (wrist_score >= 1 AND wrist_score <= 3) NOT VALID;
+ALTER TABLE "assessments" ADD CONSTRAINT "assessments_load_weight_kg_check" CHECK (load_weight_kg >= 0) NOT VALID;
+ALTER TABLE "assessments" ADD CONSTRAINT "assessments_shock_force_check" CHECK (shock_force IN ('yes', 'no', '')) NOT VALID;
+ALTER TABLE "assessments" ADD CONSTRAINT "assessments_coupling_quality_check" CHECK (coupling_quality IN ('good', 'fair', 'poor', 'unacceptable', '')) NOT VALID;
+ALTER TABLE "assessments" ADD CONSTRAINT "assessments_static_posture_check" CHECK (static_posture IN ('yes', 'no', '')) NOT VALID;
+ALTER TABLE "assessments" ADD CONSTRAINT "assessments_repeated_small_movements_check" CHECK (repeated_small_movements IN ('yes', 'no', '')) NOT VALID;
+ALTER TABLE "assessments" ADD CONSTRAINT "assessments_rapid_posture_change_check" CHECK (rapid_posture_change IN ('yes', 'no', '')) NOT VALID;

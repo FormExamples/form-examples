@@ -78,7 +78,8 @@ a complete, well-structured report can still describe a critical finding.
 A **critical CSF result** — a **bacterial meningitis pattern**, a **suggested
 subarachnoid haemorrhage**, or a **positive culture** — **auto-escalates** Axis D
 to *critical-alert* and raises the `critical-result-alert` flag regardless of the
-other axes. Choose the least-urgent band only when no rule fires.
+other axes. Choose the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ## Wizard steps
 

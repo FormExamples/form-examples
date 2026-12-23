@@ -181,7 +181,7 @@ describe('computeSf36', () => {
     expect(result.pf).toBe(50);
     // Other domains remain null (no items answered).
     expect(result.rp).toBeNull();
-    expect(result.pcsApprox).toBe(50); // mean of [pf=50] only (rp/bp/gh null)
+    expect(result.pcsApprox).toBeNull(); // needs all four physical domains
     expect(result.mcsApprox).toBeNull();
   });
 

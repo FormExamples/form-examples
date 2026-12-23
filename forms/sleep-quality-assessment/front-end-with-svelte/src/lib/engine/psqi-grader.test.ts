@@ -17,7 +17,8 @@ function createGoodSleeper(): AssessmentData {
       usualWakeTime: '06:30',
       minutesToFallAsleep: 10,
       hoursOfSleep: 8,
-      sleepEnvironment: 'excellent'
+      sleepEnvironment: 'excellent',
+      overallSleepQuality: 'very-good'
     },
     sleepLatency: {
       timeToFallAsleep: 'not-during-past-month',
@@ -42,11 +43,12 @@ function createGoodSleeper(): AssessmentData {
       tooCold: 'not-during-past-month',
       badDreams: 'not-during-past-month',
       pain: 'not-during-past-month',
-      otherDisturbances: ''
+      otherDisturbances: '',
+      otherDisturbancesFrequency: ''
     },
     daytimeDysfunction: {
       troubleStayingAwake: 'not-during-past-month',
-      enthusiasmProblem: 'not-during-past-month',
+      enthusiasmProblem: 'no-problem',
       drivingDrowsiness: 'no'
     },
     sleepMedicationUse: {
@@ -75,9 +77,9 @@ describe('PSQI Grading Engine', () => {
     expect(result.firedRules).toHaveLength(0);
   });
 
-  it('returns Poor sleep quality (6-10) for moderate sleep issues', () => {
+  it('returns Poor sleep quality for moderate sleep issues', () => {
     const data = createGoodSleeper();
-    data.sleepHabits.sleepEnvironment = 'fair';
+    data.sleepHabits.overallSleepQuality = 'fairly-bad';
     data.sleepHabits.minutesToFallAsleep = 45;
     data.sleepLatency.timeToFallAsleep = 'once-or-twice-week';
     data.sleepDuration.actualSleepHours = 5.5;
@@ -90,9 +92,9 @@ describe('PSQI Grading Engine', () => {
     expect(result.psqiCategoryLabel).toBe('Poor sleep quality');
   });
 
-  it('returns Sleep disorder likely (11-15) for significant issues', () => {
+  it('gives no severity grade to a score of 11-15', () => {
     const data = createGoodSleeper();
-    data.sleepHabits.sleepEnvironment = 'poor';
+    data.sleepHabits.overallSleepQuality = 'very-bad';
     data.sleepHabits.minutesToFallAsleep = 60;
     data.sleepLatency.timeToFallAsleep = 'three-or-more-week';
     data.sleepDuration.actualSleepHours = 4.5;
@@ -101,17 +103,17 @@ describe('PSQI Grading Engine', () => {
     data.sleepDisturbances.wakeUpMiddleNight = 'three-or-more-week';
     data.sleepDisturbances.bathroomTrips = 'once-or-twice-week';
     data.daytimeDysfunction.troubleStayingAwake = 'once-or-twice-week';
-    data.daytimeDysfunction.enthusiasmProblem = 'once-or-twice-week';
+    data.daytimeDysfunction.enthusiasmProblem = 'somewhat-problem';
 
     const result = calculatePSQI(data);
     expect(result.psqiScore).toBeGreaterThanOrEqual(11);
     expect(result.psqiScore).toBeLessThanOrEqual(15);
-    expect(result.psqiCategoryLabel).toBe('Sleep disorder likely');
+    expect(result.psqiCategoryLabel).toBe('Poor sleep quality');
   });
 
-  it('returns Severe sleep disturbance (16-21) for maximum impact', () => {
+  it('gives no severity grade to a score of 16-21', () => {
     const data = createGoodSleeper();
-    data.sleepHabits.sleepEnvironment = 'poor';
+    data.sleepHabits.overallSleepQuality = 'very-bad';
     data.sleepHabits.minutesToFallAsleep = 90;
     data.sleepLatency.timeToFallAsleep = 'three-or-more-week';
     data.sleepDuration.actualSleepHours = 3;
@@ -124,12 +126,12 @@ describe('PSQI Grading Engine', () => {
     data.sleepDisturbances.pain = 'three-or-more-week';
     data.sleepMedicationUse.frequency = 'three-or-more-week';
     data.daytimeDysfunction.troubleStayingAwake = 'three-or-more-week';
-    data.daytimeDysfunction.enthusiasmProblem = 'three-or-more-week';
+    data.daytimeDysfunction.enthusiasmProblem = 'big-problem';
 
     const result = calculatePSQI(data);
     expect(result.psqiScore).toBeGreaterThanOrEqual(16);
     expect(result.psqiScore).toBeLessThanOrEqual(21);
-    expect(result.psqiCategoryLabel).toBe('Severe sleep disturbance');
+    expect(result.psqiCategoryLabel).toBe('Poor sleep quality');
   });
 
   it('detects all component IDs are unique', () => {
@@ -138,15 +140,49 @@ describe('PSQI Grading Engine', () => {
     expect(uniqueIds.size).toBe(ids.length);
   });
 
-  it('handles null scores gracefully (unanswered questions)', () => {
+  it('withholds the score and category while a low score is incomplete', () => {
     const data = createGoodSleeper();
-    data.sleepHabits.minutesToFallAsleep = null;
     data.sleepDuration.actualSleepHours = null;
-    data.sleepEfficiency.hoursAsleep = null;
-    data.sleepEfficiency.hoursInBed = null;
+    data.sleepDisturbances.pain = '';
 
     const result = calculatePSQI(data);
-    expect(result.psqiScore).toBe(0);
+    expect(result.psqiScore).toBeNull();
+    expect(result.psqiCategoryLabel).toBe('');
+    expect(result.provisional).toBe(false);
+    expect(result.unansweredItems).toEqual(['hours of actual sleep', 'pain']);
+    const flag = detectAdditionalFlags(data).find((f) => f.id === 'FLAG-INCOMPLETE-001');
+    expect(flag?.message).toContain('2 of 17');
+  });
+
+  it('gives a provisional category once the answers already exceed 5', () => {
+    const data = createGoodSleeper();
+    data.sleepHabits.overallSleepQuality = 'very-bad';
+    data.sleepDuration.actualSleepHours = 4;
+    data.daytimeDysfunction.troubleStayingAwake = '';
+
+    const result = calculatePSQI(data);
+    expect(result.psqiScore).toBeNull();
+    expect(result.answeredPoints).toBe(6);
+    expect(result.psqiCategoryLabel).toBe('Poor sleep quality');
+    expect(result.provisional).toBe(true);
+  });
+
+  it('scores the self-rated sleep quality, not the bedroom', () => {
+    const data = createGoodSleeper();
+    data.sleepHabits.sleepEnvironment = 'poor';
+    expect(calculatePSQI(data).psqiScore).toBe(0);
+    data.sleepHabits.overallSleepQuality = 'very-bad';
+    expect(calculatePSQI(data).psqiScore).toBe(3);
+  });
+
+  it('adds the ninth disturbance item, other reasons', () => {
+    const data = createGoodSleeper();
+    data.sleepDisturbances.wakeUpMiddleNight = 'three-or-more-week';
+    data.sleepDisturbances.bathroomTrips = 'three-or-more-week';
+    data.sleepDisturbances.tooHot = 'once-or-twice-week';
+    expect(calculatePSQI(data).psqiScore).toBe(1);
+    data.sleepDisturbances.otherDisturbancesFrequency = 'once-or-twice-week';
+    expect(calculatePSQI(data).psqiScore).toBe(2);
   });
 });
 

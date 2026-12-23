@@ -4,13 +4,14 @@ import type {
   Alertness,
   Amt4,
   AttentionMonths,
+  GradingResult,
   InterpretationBand,
   Priority,
   Setting
 } from './types';
 
 /** Interpretation-band label for display. */
-export function interpretationBandLabel(band: InterpretationBand): string {
+export function interpretationBandLabel(band: InterpretationBand | ''): string {
   switch (band) {
     case 'unlikely':
       return 'Delirium unlikely (score 0)';
@@ -19,8 +20,21 @@ export function interpretationBandLabel(band: InterpretationBand): string {
     case 'possibleDelirium':
       return 'Possible delirium (score 4 or more)';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Total for display: "N of 12", "At least N of 12", or "Incomplete". */
+export function scoreDisplay(grade: Pick<GradingResult, 'totalScore' | 'minimumScore'>): string {
+  if (grade.totalScore !== null) return `${grade.totalScore} of 12`;
+  return grade.minimumScore > 0 ? `At least ${grade.minimumScore} of 12` : 'Incomplete';
+}
+
+/** Band for display, marked "At least" while an unanswered item could raise it. */
+export function interpretationBandDisplay(
+  grade: Pick<GradingResult, 'interpretationBand' | 'provisional'>
+): string {
+  return `${grade.provisional ? 'At least: ' : ''}${interpretationBandLabel(grade.interpretationBand)}`;
 }
 
 /**
@@ -28,7 +42,7 @@ export function interpretationBandLabel(band: InterpretationBand): string {
  * Unlikely → success; possible cognitive impairment → warning; possible
  * delirium → error.
  */
-export function interpretationBandColor(band: InterpretationBand): string {
+export function interpretationBandColor(band: InterpretationBand | ''): string {
   switch (band) {
     case 'unlikely':
       return 'bg-success text-success-content border-success';
@@ -42,8 +56,8 @@ export function interpretationBandColor(band: InterpretationBand): string {
 }
 
 /** Lily-token colour utility classes for an item score pill (0 = neutral, > 0 = warning). */
-export function pointColor(point: number): string {
-  return point > 0
+export function pointColor(point: number | null): string {
+  return point !== null && point > 0
     ? 'bg-warning text-warning-content border-warning'
     : 'bg-base-300 text-base-content border-base-300';
 }

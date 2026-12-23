@@ -42,6 +42,18 @@ export const sampleReports: ReportRow[] = [
     abnormalitySeverity: 'major',
     followUpUrgency: 'critical-alert',
     reportCompletenessPercent: 40,
-    flagCount: 4
+    flagCount: 5
+  },
+  {
+    id: 'BLD-2026-0004',
+    patientName: 'David Müller',
+    overallResultStatus: '',
+    reportStatus: 'preliminary',
+    reportedDate: '2026-08-21',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
+    reportCompletenessPercent: 80,
+    flagCount: 2
   }
 ];

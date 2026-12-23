@@ -1,6 +1,6 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { calculateMRS, classifyHRTRisk } from './mrs-grader.js';
-import { bmiCategory, calculateAge, calculateBMI, emptyAssessment, mrsScoreLabel, mrsSeverityClass, mrsSeverityLabel, riskClassificationClass, riskClassificationLabel } from './types.js';
+import { evaluateHRT } from './mrs-grader.js';
+import { bmiCategory, calculateAge, calculateBMI, emptyAssessment, mrsResultLabel, mrsScoreLabel, mrsSeverityClass, mrsTotalLabel, riskClassificationClass, riskClassificationLabel, riskResultLabel, subscaleLabel } from './types.js';
 
 // Hormone Replacement Therapy (HRT) Assessment - patient wizard
 // (vanilla JavaScript, no build).
@@ -1414,7 +1414,7 @@ function renderReport() {
   if (!out) return;
 
   const { mrsResult, riskClassification, firedRules, additionalFlags, timestamp } = lastResult;
-  const { totalScore, severity, subscales } = mrsResult;
+  const { severity, subscales } = mrsResult;
 
   const severityCss = mrsSeverityClass(severity);
   const riskCss = riskClassificationClass(riskClassification);
@@ -1464,24 +1464,20 @@ function renderReport() {
         <tr>
           <th scope="col">Subscale</th>
           <th scope="col">Score</th>
-          <th scope="col">Range</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <th scope="row">Somatic</th>
-          <td class="num">${subscales.somatic}</td>
-          <td>0-16</td>
+          <td class="num">${esc(subscaleLabel(subscales.somatic, 16))}</td>
         </tr>
         <tr>
           <th scope="row">Psychological</th>
-          <td class="num">${subscales.psychological}</td>
-          <td>0-16</td>
+          <td class="num">${esc(subscaleLabel(subscales.psychological, 16))}</td>
         </tr>
         <tr>
           <th scope="row">Urogenital</th>
-          <td class="num">${subscales.urogenital}</td>
-          <td>0-12</td>
+          <td class="num">${esc(subscaleLabel(subscales.urogenital, 12))}</td>
         </tr>
       </tbody>
     </table>
@@ -1496,13 +1492,13 @@ function renderReport() {
 
       <h3>MRS Total Score</h3>
       <p class="score-summary">
-        <span class="score-badge ${severityCss}">${totalScore} / 44</span>
-        <span class="score-label">${esc(mrsSeverityLabel(severity))}</span>
+        <span class="score-badge ${severityCss}">${esc(mrsTotalLabel(mrsResult))}</span>
+        <span class="score-label">${esc(mrsResultLabel(mrsResult))}</span>
       </p>
 
       <h3>HRT Risk-Benefit Classification</h3>
       <p class="score-summary">
-        <span class="score-badge ${riskCss}">${esc(riskClassification)}</span>
+        <span class="score-badge ${riskCss}">${esc(riskResultLabel(lastResult))}</span>
         <span class="score-label">${esc(riskClassificationLabel(riskClassification))}</span>
       </p>
 
@@ -1529,14 +1525,9 @@ function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
   recomputeDerived();
-  const { mrsResult, firedRules } = calculateMRS(state);
-  const riskClassification = classifyHRTRisk(state);
-  const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    mrsResult,
-    riskClassification,
-    firedRules,
-    additionalFlags,
+    ...evaluateHRT(state),
+    additionalFlags: detectAdditionalFlags(state),
     timestamp: new Date().toISOString()
   };
   renderReport();

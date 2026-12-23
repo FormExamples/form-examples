@@ -29,6 +29,8 @@ export function fitnessStatementLabel(s: FitnessStatement): string {
       return 'May be fit for work — with adjustments';
     case 'not-fit':
       return 'Not fit for work';
+    default:
+      return 'Incomplete';
   }
 }
 
@@ -41,6 +43,8 @@ export function fitnessStatementColor(s: FitnessStatement): string {
       return 'bg-warning text-warning-content border-warning';
     case 'not-fit':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }
 
@@ -55,7 +59,18 @@ export function restrictionPriorityLabel(p: RestrictionPriority): string {
       return 'Restricted';
     case 'high-risk':
       return 'High-risk';
+    default:
+      return 'Incomplete';
   }
+}
+
+/** Priority for display; "At least" while an unanswered question could raise it. */
+export function restrictionPriorityDisplay(result: {
+  restrictionPriority: RestrictionPriority;
+  provisional: boolean;
+}): string {
+  const label = restrictionPriorityLabel(result.restrictionPriority);
+  return `${result.provisional ? 'At least ' : ''}${label}`;
 }
 
 /** Lily-token colour triple for a restriction priority. */
@@ -69,6 +84,8 @@ export function restrictionPriorityColor(p: RestrictionPriority): string {
       return 'bg-warning text-warning-content border-warning';
     case 'high-risk':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }
 

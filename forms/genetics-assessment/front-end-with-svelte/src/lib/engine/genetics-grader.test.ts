@@ -7,25 +7,55 @@ import {
   buildContext
 } from './genetics-grader';
 import { detectAdditionalFlags } from './flagged-issues';
+import { MANCHESTER_COUNTS } from './rules';
+
+/** Every needed answer given, with no risk factor. */
+function lowRisk() {
+  const d = createDefaultAssessment();
+  d.personalMedicalHistory.personalCancerHistory = 'no';
+  d.personalMedicalHistory.multiplePrimaryCancers = 'no';
+  const f = d.familyPedigree;
+  for (const r of [
+    f.maternalGrandmother,
+    f.maternalGrandfather,
+    f.paternalGrandmother,
+    f.paternalGrandfather,
+    f.mother,
+    f.father
+  ]) {
+    r.affectedWithCancer = 'no';
+  }
+  d.consanguinityAncestry.ashkenaziJewish = 'no';
+  const m = d.targetedRiskScoring.manchester;
+  for (const [field] of MANCHESTER_COUNTS) m[field] = 0;
+  d.targetedRiskScoring.bethesda = {
+    crcUnder50: 'no',
+    synchronousMetachronous: 'no',
+    msiHistology: 'no',
+    firstDegreeLynchTumour: 'no',
+    multipleRelativesLynch: 'no'
+  };
+  return d;
+}
 
 describe('calculateManchesterScore', () => {
   it('is zero for a blank assessment', () => {
     expect(calculateManchesterScore(createDefaultAssessment())).toBe(0);
   });
 
-  it('weights an ovarian <60 in a relative as 8 points', () => {
+  it('weights an ovarian <60 in a relative as 13 points (BRCA1 8 + BRCA2 5)', () => {
     const d = createDefaultAssessment();
     d.targetedRiskScoring.manchester.relativeOvarianUnder60 = 1;
-    expect(calculateManchesterScore(d)).toBe(8);
+    expect(calculateManchesterScore(d)).toBe(13);
   });
 
   it('sums proband and relative contributions', () => {
     const d = createDefaultAssessment();
-    // female breast <30 (6) + male breast (8) + ovarian <60 relative (8) = 22
+    // female breast <30 (11) + male breast (10) + ovarian <60 relative (13) = 34
     d.targetedRiskScoring.manchester.probandFemaleBreastUnder30 = 1;
     d.targetedRiskScoring.manchester.probandMaleBreast = 1;
     d.targetedRiskScoring.manchester.relativeOvarianUnder60 = 1;
-    expect(calculateManchesterScore(d)).toBe(22);
+    expect(calculateManchesterScore(d)).toBe(34);
   });
 });
 
@@ -39,19 +69,47 @@ describe('countBethesdaMet', () => {
 });
 
 describe('gradeGenetics', () => {
-  it('grades a blank assessment as low risk with no fired rules', () => {
+  it('grades low only when every needed answer is given', () => {
+    const d = lowRisk();
+    expect(gradeGenetics(d).riskLevel).toBe('low');
+    expect(gradeGenetics(d).manchesterScore).toBe(0);
+    d.targetedRiskScoring.manchester.relativeOvarianUnder60 = null;
+    d.familyPedigree.father.affectedWithCancer = '';
+    const r = gradeGenetics(d);
+    expect(r.riskLevel).toBe('');
+    expect(r.manchesterScore).toBeNull();
+    expect(r.manchesterMinimum).toBe(0);
+    expect(detectAdditionalFlags(d).map((f) => f.message)).toContain(
+      'Assessment incomplete - not answered: whether the father has had cancer, count of relatives with ovarian cancer under 60'
+    );
+  });
+
+  it('does not read "Female breast" as male breast cancer', () => {
+    const d = createDefaultAssessment();
+    d.familyPedigree.mother.cancers = [{ type: 'Female breast cancer', ageAtDiagnosis: 52 }];
+    expect(buildContext(d).hasMaleBreast).toBe(false);
+    d.familyPedigree.mother.cancers = [];
+    d.probandDemographics.sex = 'male';
+    d.personalMedicalHistory.cancers = [
+      { type: 'Breast', ageAtDiagnosis: 61, bilateral: 'no', treatment: '' }
+    ];
+    expect(buildContext(d).hasMaleBreast).toBe(true);
+  });
+
+  it('withholds the risk level of a blank assessment', () => {
     const r = gradeGenetics(createDefaultAssessment());
-    expect(r.riskLevel).toBe('low');
+    expect(r.riskLevel).toBe('');
     expect(r.firedRules).toHaveLength(0);
-    expect(r.manchesterScore).toBe(0);
+    expect(r.manchesterScore).toBeNull();
+    expect(r.bethesdaMet).toBeNull();
   });
 
   it('grades Manchester >= 30 as high risk', () => {
     const d = createDefaultAssessment();
-    // 5 ovarian <60 relatives = 40 points
-    d.targetedRiskScoring.manchester.relativeOvarianUnder60 = 5;
+    // 3 ovarian <60 relatives = 39 points
+    d.targetedRiskScoring.manchester.relativeOvarianUnder60 = 3;
     const r = gradeGenetics(d);
-    expect(r.manchesterScore).toBe(40);
+    expect(r.manchesterMinimum).toBe(39);
     expect(r.riskLevel).toBe('high');
     expect(r.firedRules.some((x) => x.id === 'GEN-MAN-003')).toBe(true);
   });
@@ -60,7 +118,7 @@ describe('gradeGenetics', () => {
     const d = createDefaultAssessment();
     d.targetedRiskScoring.bethesda.crcUnder50 = 'yes';
     const r = gradeGenetics(d);
-    expect(r.bethesdaMet).toBe(1);
+    expect(r.bethesdaMinimum).toBe(1);
     expect(r.firedRules.some((x) => x.id === 'GEN-BET-001')).toBe(true);
     expect(r.riskLevel).toBe('moderate');
   });
@@ -120,7 +178,7 @@ describe('gradeGenetics', () => {
 describe('detectAdditionalFlags', () => {
   it('raises a BRCA testing flag when Manchester >= 15', () => {
     const d = createDefaultAssessment();
-    d.targetedRiskScoring.manchester.relativeOvarianUnder60 = 2; // 16
+    d.targetedRiskScoring.manchester.relativeOvarianUnder60 = 2; // 26
     const flags = detectAdditionalFlags(d);
     expect(flags.some((f) => f.id === 'FLAG-BRCA-001')).toBe(true);
   });

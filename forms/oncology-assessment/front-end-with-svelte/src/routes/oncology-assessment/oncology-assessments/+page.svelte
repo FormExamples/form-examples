@@ -12,7 +12,12 @@
     (value: unknown, row: DataGridRow): string =>
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
-  import { cancerTypeLabel, stageLabel, responseAssessmentLabel } from '#lib/engine/utils.js';
+  import {
+    cancerTypeLabel,
+    ecogShortLabel,
+    stageLabel,
+    responseAssessmentLabel
+  } from '#lib/engine/utils.js';
 
   let ecogFilter = $state('');
   let cancerTypeFilter = $state('');
@@ -46,7 +51,7 @@
       id: 'ecogGrade',
       header: 'ECOG',
       sortable: true,
-      format: fmt((v: number) => `ECOG ${v}`)
+      format: (value) => ecogShortLabel(value as number | null)
     },
     {
       id: 'cancerType',
@@ -104,6 +109,7 @@
         <option value="2">ECOG 2</option>
         <option value="3">ECOG 3</option>
         <option value="4">ECOG 4</option>
+        <option value="null">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">

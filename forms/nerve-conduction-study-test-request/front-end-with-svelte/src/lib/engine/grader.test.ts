@@ -24,6 +24,7 @@ function createCarpalTunnelRequest(): NerveConductionStudyRequest {
   r.symptoms.symptomDuration = '3-to-12-months';
   r.triage.urgency = 'routine';
   r.triage.setting = 'outpatient';
+  r.safety.screenComplete = true;
   return r;
 }
 
@@ -38,6 +39,7 @@ function createMndRequest(): NerveConductionStudyRequest {
   r.request.clinicalQuestion = 'Assess for diffuse denervation suggestive of MND.';
   r.symptoms.symptomWeakness = true;
   r.symptoms.symptomDuration = '6-weeks-to-3-months';
+  r.safety.screenComplete = true;
   return r;
 }
 
@@ -51,6 +53,7 @@ function createAnticoagEmgRequest(): NerveConductionStudyRequest {
   r.request.primaryIndication = 'radiculopathy';
   r.request.clinicalQuestion = 'Localise the root level of the suspected L5 radiculopathy.';
   r.safety.takingAnticoagulant = true;
+  r.safety.screenComplete = true;
   return r;
 }
 
@@ -156,5 +159,27 @@ describe('Nerve conduction study flag detection', () => {
   it('returns no flags for a complete routine appropriate request', () => {
     const flags = detectFlags(createCarpalTunnelRequest());
     expect(flags).toHaveLength(0);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('withholds the procedural-risk band from a blank request', () => {
+    const g = calculateGrade(createDefaultRequest());
+    expect(g.proceduralRiskBand).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(g.recommendation).not.toBe('accept');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-RISK-INCOMPLETE')).toBe(true);
+    expect(g.firedRules.some((r) => r.ruleId === 'R-RISK-LOW')).toBe(false);
+    expect(g.appropriatenessScore).toBeNull();
+    expect(g.appropriatenessBand).toBe('');
+    expect(g.flags.some((f) => f.flagId === 'F-UNANSWERED-001')).toBe(true);
+  });
+
+  it('shows a raised band at once, marked provisional', () => {
+    const r = createDefaultRequest();
+    r.safety.pacemakerOrIcd = true;
+    const g = calculateGrade(r);
+    expect(g.proceduralRiskBand).toBe('moderate');
+    expect(g.provisional).toBe(true);
   });
 });

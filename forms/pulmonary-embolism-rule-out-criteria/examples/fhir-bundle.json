@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:pulmonary-embolism-rule-out-criteria",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:pulmonary-embolism-rule-out-criteria",
                   "code": "name",
                   "display": "Name"
                 }
@@ -298,7 +286,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Pulmonary Embolism Rule Out Criteria grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Classification: perc-negative; All Criteria Satisfied: yes; Applicable: yes; Recommended Pathway: Example Recommended Pathway"
+        "summary": "Classification: perc-negative; All Criteria Satisfied: yes; Applicable: yes; Recommended Pathway: Example Recommended Pathway"
       }
     },
     {

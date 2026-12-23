@@ -22,7 +22,7 @@ export type TestType =
   | '';
 
 /** Affected side / laterality of the examination. */
-export type Laterality = 'left' | 'right' | 'bilateral' | '';
+export type Laterality = 'left' | 'right' | 'bilateral' | 'not-applicable' | '';
 
 /** Primary clinical indication for the hearing test. */
 export type PrimaryIndication =
@@ -40,7 +40,7 @@ export type PrimaryIndication =
   | '';
 
 /** How recently a sudden onset of hearing loss began. */
-export type OnsetWithinDays = 'within-30-days' | 'more-than-30-days' | '';
+export type OnsetWithinDays = 'within-30-days' | 'over-30-days' | '';
 
 /** Requested triage urgency. */
 export type Urgency = 'routine' | 'urgent' | 'emergency' | '';
@@ -105,6 +105,8 @@ export interface SymptomsSection {
   onsetWithinDays: OnsetWithinDays;
   earDischarge: boolean;
   ototoxicMedication: boolean;
+  /** Every question behind the clinical-priority band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
 }
 
 /** Triage details and submission metadata. */
@@ -170,7 +172,7 @@ export interface Flag {
  */
 export interface GradingResult {
   // Axis A
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   // Axis B
   triageTier: TriageTier;
@@ -179,6 +181,8 @@ export interface GradingResult {
   completenessPercent: number;
   // Axis D
   priorityBand: PriorityBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   // Overall
   recommendation: Recommendation;
   recommendationLabel: string;
@@ -205,7 +209,7 @@ export interface RequestRow {
   primaryIndication: PrimaryIndication;
   referralDate: string;
   appropriatenessBand: AppropriatenessBand;
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   triageTier: TriageTier;
   completenessPercent: number;
   priorityBand: PriorityBand;

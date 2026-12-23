@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { nihssRules } from './nihss-rules';
 
 /**
  * Detects additional flags that should be highlighted for the neurologist,
@@ -178,6 +179,17 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-DISABILITY-001',
       category: 'Functional',
       message: `Modified Rankin Scale ${data.functionalSocial.mrsScore} - significant disability, care support needed`,
+      priority: 'medium'
+    });
+  }
+
+  // ─── NIHSS incomplete (MEDIUM) ──────────────────────────
+  const unscored = nihssRules.filter((rule) => rule.evaluate(data) === null);
+  if (unscored.length > 0) {
+    flags.push({
+      id: 'FLAG-NIHSS-INCOMPLETE-001',
+      category: 'NIHSS',
+      message: `NIHSS item(s) not scored: ${unscored.map((rule) => rule.id.replace('NIHSS-', '').toLowerCase()).join(', ')} - no total or "No stroke symptoms" result is given until every item is scored`,
       priority: 'medium'
     });
   }

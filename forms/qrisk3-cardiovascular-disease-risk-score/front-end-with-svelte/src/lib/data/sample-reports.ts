@@ -1,4 +1,4 @@
-import type { AssessmentData, CareSetting, RiskBand } from '#lib/engine/types.js';
+import type { AssessmentData, CareSetting, InputStatus } from '#lib/engine/types.js';
 import { calculateQrisk3Grade } from '#lib/engine/qrisk3-grader.js';
 import { createDefaultAssessment } from '#lib/stores/assessment.svelte.js';
 
@@ -17,15 +17,12 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   careSetting: CareSetting;
-  tenYearRiskPercent: number | null;
-  riskBand: RiskBand;
-  heartAge: number | null;
-  statinOffer: boolean;
+  inputStatus: InputStatus;
   flagCount: number;
 }
 
-/** Low risk — young, healthy woman well below the NICE threshold. */
-function lowRisk(): AssessmentData {
+/** Complete record — healthy woman with few risk factors. */
+function fewRiskFactors(): AssessmentData {
   const d = createDefaultAssessment();
   d.context = {
     clinicianName: 'Dr A. Shah',
@@ -61,12 +58,12 @@ function lowRisk(): AssessmentData {
     erectileDysfunction: 'no'
   };
   d.medication = { onAtypicalAntipsychotics: 'no', onCorticosteroids: 'no' };
-  d.note.clinicalNote = 'Low risk; routine lifestyle advice given.';
+  d.note.clinicalNote = 'Routine lifestyle advice given.';
   return d;
 }
 
-/** Raised risk — man over the 10% NICE threshold but below 20%. */
-function raisedRisk(): AssessmentData {
+/** Complete record — older man on blood pressure treatment. */
+function someRiskFactors(): AssessmentData {
   const d = createDefaultAssessment();
   d.context = {
     clinicianName: 'Nurse J. Owusu',
@@ -102,12 +99,12 @@ function raisedRisk(): AssessmentData {
     erectileDysfunction: 'no'
   };
   d.medication = { onAtypicalAntipsychotics: 'no', onCorticosteroids: 'no' };
-  d.note.clinicalNote = 'Over the NICE threshold; statin offer discussed.';
+  d.note.clinicalNote = 'QRISK3 to be calculated at qrisk.org.';
   return d;
 }
 
-/** High risk — older man with multiple comorbidities, well above 20%. */
-function highRisk(): AssessmentData {
+/** Complete record — older man with multiple comorbidities. */
+function manyRiskFactors(): AssessmentData {
   const d = createDefaultAssessment();
   d.context = {
     clinicianName: 'Dr M. Iqbal',
@@ -143,7 +140,7 @@ function highRisk(): AssessmentData {
     erectileDysfunction: 'yes'
   };
   d.medication = { onAtypicalAntipsychotics: 'no', onCorticosteroids: 'no' };
-  d.note.clinicalNote = 'High risk; prioritised statin and lifestyle optimisation.';
+  d.note.clinicalNote = 'QRISK3 to be calculated at qrisk.org; smoking cessation referral.';
   return d;
 }
 
@@ -194,15 +191,20 @@ export const sampleAssessments: SampleAssessment[] = [
     id: 'QR-2026-0001',
     patientName: 'Bennett, Claire',
     assessedDate: '2026-06-10',
-    data: lowRisk()
+    data: fewRiskFactors()
   },
   {
     id: 'QR-2026-0002',
     patientName: 'Sharma, Rajesh',
     assessedDate: '2026-06-12',
-    data: raisedRisk()
+    data: someRiskFactors()
   },
-  { id: 'QR-2026-0003', patientName: 'Khan, Imran', assessedDate: '2026-06-15', data: highRisk() },
+  {
+    id: 'QR-2026-0003',
+    patientName: 'Khan, Imran',
+    assessedDate: '2026-06-15',
+    data: manyRiskFactors()
+  },
   {
     id: 'QR-2026-0004',
     patientName: 'Fraser, Margaret',
@@ -220,10 +222,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     patientName: s.patientName,
     assessedDate: s.assessedDate,
     careSetting: s.data.context.careSetting,
-    tenYearRiskPercent: g.tenYearRiskPercent,
-    riskBand: g.riskBand,
-    heartAge: g.heartAge,
-    statinOffer: g.tenYearRiskPercent !== null && g.tenYearRiskPercent >= 10,
+    inputStatus: g.inputStatus,
     flagCount: g.flaggedIssues.length
   };
 });

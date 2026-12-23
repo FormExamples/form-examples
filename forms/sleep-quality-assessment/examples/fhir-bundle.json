@@ -104,18 +104,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:sleep-quality-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:sleep-quality-assessment",
                   "code": "name",
                   "display": "Name"
                 }
@@ -271,7 +259,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Sleep Quality Assessment grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Psqi Global Score: 5; Psqi Component1 Subjective Quality: 1; Psqi Component2 Sleep Latency: 1; Psqi Component3 Sleep Duration: 1; Psqi Component4 Sleep Efficiency: 1; Psqi Component5 Sleep Disturbances: 1; Psqi Component6 Sleep Medication: 1; Psqi Component7 Daytime Dysfunction: 1; Sleep Quality Category: good"
+        "summary": "Psqi Global Score: 5; Psqi Component1 Subjective Quality: 1; Psqi Component2 Sleep Latency: 1; Psqi Component3 Sleep Duration: 1; Psqi Component4 Sleep Efficiency: 1; Psqi Component5 Sleep Disturbances: 1; Psqi Component6 Sleep Medication: 1; Psqi Component7 Daytime Dysfunction: 1; Sleep Quality Category: good"
       }
     },
     {

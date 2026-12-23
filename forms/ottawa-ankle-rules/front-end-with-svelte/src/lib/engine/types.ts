@@ -123,14 +123,20 @@ export interface OttawaRule {
   /** Criterion slug. */
   criterion: string;
   description: string;
+  /** True only when the finding is recorded as positive. */
   evaluate: (data: AssessmentData) => boolean;
 }
 
-/** The two independent imaging decisions plus the shared derived input. */
+/**
+ * The two independent imaging decisions plus the shared derived input. `null`
+ * means the decision is withheld: an unanswered finding could still change it.
+ */
 export interface OttawaDecision {
-  unableToBearWeight: boolean;
-  ankleXrayIndicated: boolean;
-  footXrayIndicated: boolean;
+  unableToBearWeight: boolean | null;
+  ankleXrayIndicated: boolean | null;
+  footXrayIndicated: boolean | null;
+  /** The unanswered findings a withheld decision needs, in wizard order. */
+  missingItems: string[];
 }
 
 /** The full grading result for one assessment. */

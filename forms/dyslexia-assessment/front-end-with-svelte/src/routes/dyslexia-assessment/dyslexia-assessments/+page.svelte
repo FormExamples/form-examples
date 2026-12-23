@@ -52,7 +52,7 @@
       id: 'severity',
       header: 'Severity',
       sortable: true,
-      format: fmt((v: string) => severityLabel(v as never))
+      format: (v) => severityLabel(v as never)
     },
     {
       id: 'familyHistoryFlag',

@@ -43,6 +43,7 @@
       id: 'asaGrade',
       header: 'ASA',
       sortable: true,
+      emptyValue: 'Incomplete',
       format: fmt((v: string) => (v ? `ASA ${v}` : '—'))
     },
     { id: 'rcriScore', header: 'RCRI', sortable: true },
@@ -62,6 +63,7 @@
       id: 'compositeRisk',
       header: 'Composite risk',
       sortable: true,
+      emptyValue: 'Incomplete',
       format: fmt((v: string) => riskLabel[v] ?? v)
     },
     { id: 'flagCount', header: 'Flags', sortable: true }

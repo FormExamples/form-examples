@@ -10,6 +10,7 @@ import { gradeTriage } from './triage-rules';
 import { gradeCompleteness } from './completeness-rules';
 import { gradeRisk } from './risk-rules';
 import { detectFlags } from './flagged-issues';
+import { screenAction, screenBand, unansweredFlag, unansweredQuestions } from './unanswered';
 
 /** Human-readable label for an overall recommendation. */
 export const RECOMMENDATION_LABELS: Record<string, string> = {
@@ -28,7 +29,7 @@ export const RECOMMENDATION_LABELS: Record<string, string> = {
  * - Axis B: cancer-pathway urgency / triage tier (routine / urgent /
  *   two-week-wait / emergency) + target timeframe + two-week-wait eligibility.
  * - Axis C: request completeness percent (0–100, weighted).
- * - Axis D: pre-procedure risk (Glasgow-Blatchford + Rockall + BSG/ESGE
+ * - Axis D: pre-procedure risk (local bleeding and comorbidity points + BSG/ESGE
  *   anticoagulant stratification) → low / moderate / high band + anticoag action.
  *
  * Plus an overall recommendation, the fired-rule audit trail, and safety flags.
@@ -57,18 +58,23 @@ export function calculateGrade(request: EndoscopyRequest): GradingResult {
 
   // Axis D — pre-procedure risk.
   const risk = gradeRisk(request);
-  firedRules.push(...risk.firedRules);
+  const missing = unansweredQuestions(request);
+  const screen = screenBand(risk.riskBand, risk.firedRules, missing);
+  firedRules.push(...screen.firedRules);
 
-  const recommendation = deriveRecommendation(
-    appr.appropriatenessBand,
-    completeness.completenessPercent
-  );
+  const derived = deriveRecommendation(appr.appropriatenessBand, completeness.completenessPercent);
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = appr.appropriatenessBand === '';
+  const recommendation =
+    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(request, {
     twoWeekWaitEligible: urgency.twoWeekWaitEligible,
     twoWeekWaitRationale: urgency.twoWeekWaitRationale,
-    riskBand: risk.riskBand
+    riskBand: screen.band
   });
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore: appr.appropriatenessScore,
@@ -78,10 +84,11 @@ export function calculateGrade(request: EndoscopyRequest): GradingResult {
     twoWeekWaitEligible: urgency.twoWeekWaitEligible,
     twoWeekWaitRationale: urgency.twoWeekWaitRationale,
     completenessPercent: completeness.completenessPercent,
-    glasgowBlatchfordScore: risk.glasgowBlatchfordScore,
-    rockallScore: risk.rockallScore,
-    riskBand: risk.riskBand,
-    anticoagulantAction: risk.anticoagulantAction,
+    bleedingPoints: risk.bleedingPoints,
+    comorbidityPoints: risk.comorbidityPoints,
+    riskBand: screen.band,
+    provisional: screen.provisional,
+    anticoagulantAction: screenAction(request, risk.anticoagulantAction, missing),
     recommendation,
     recommendationLabel: RECOMMENDATION_LABELS[recommendation] ?? recommendation,
     firedRules,

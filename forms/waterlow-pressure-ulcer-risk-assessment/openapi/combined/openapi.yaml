@@ -1879,17 +1879,9 @@ components:
             obese, or below-average.'
         skinType:
           type: string
-          enum:
-          - healthy
-          - tissue-paper
-          - dry
-          - oedematous
-          - clammy-pyrexial
-          - discoloured
-          - broken
-          - ''
+          maxLength: 100
           description: 'Core category — skin type / visual risk area: healthy, tissue-paper, dry, oedematous,
-            clammy-pyrexial, discoloured, or broken.'
+            clammy-pyrexial, discoloured, or broken. Several can apply, as a comma-separated list.'
         continence:
           type: string
           enum:
@@ -1902,29 +1894,40 @@ components:
             or doubly-incontinent.'
         mobility:
           type: string
-          enum:
-          - fully-mobile
-          - restless
-          - apathetic
-          - restricted
-          - bedbound
-          - chairbound
-          - ''
+          maxLength: 100
           description: 'Core category — mobility: fully-mobile, restless, apathetic, restricted, bedbound,
-            or chairbound.'
-        tissueMalnutrition:
+            or chairbound. Several can apply, as a comma-separated list.'
+        recentWeightLoss:
           type: string
           enum:
-          - none
-          - smoking
-          - anaemia
-          - peripheral-vascular-disease
-          - single-organ-failure
-          - multiple-organ-failure
-          - terminal-cachexia
+          - 'no'
+          - 'yes'
+          - unsure
           - ''
+          description: 'Malnutrition screening: recent weight loss (no, yes, or unsure).'
+        weightLossAmount:
+          type: string
+          enum:
+          - 0-5-to-5-kg
+          - 5-to-10-kg
+          - 10-to-15-kg
+          - over-15-kg
+          - unsure
+          - ''
+          description: 'Malnutrition screening: amount of weight lost (0-5-to-5-kg is 0.5 to 5 kg).'
+        eatingPoorly:
+          type: string
+          enum:
+          - 'no'
+          - 'yes'
+          - ''
+          description: 'Malnutrition screening: eating poorly or lack of appetite (no or yes).'
+        tissueMalnutrition:
+          type: string
+          maxLength: 150
           description: 'Special-risk group — tissue malnutrition: none, smoking, anaemia, peripheral-vascular-disease,
-            single-organ-failure, multiple-organ-failure, or terminal-cachexia.'
+            single-organ-failure, multiple-organ-failure, or terminal-cachexia. Several can apply, as
+            a comma-separated list.'
         neurologicalDeficit:
           type: string
           enum:
@@ -1936,14 +1939,9 @@ components:
           description: 'Special-risk group — neurological deficit: none, mild, moderate, or severe.'
         majorSurgeryTrauma:
           type: string
-          enum:
-          - none
-          - orthopaedic-spinal
-          - on-table-over-2h
-          - on-table-over-6h
-          - ''
+          maxLength: 100
           description: 'Special-risk group — major surgery or trauma: none, orthopaedic-spinal, on-table-over-2h,
-            or on-table-over-6h.'
+            or on-table-over-6h. Several can apply, as a comma-separated list.'
         medication:
           type: string
           enum:
@@ -1977,6 +1975,9 @@ components:
       - skinType
       - continence
       - mobility
+      - recentWeightLoss
+      - weightLossAmount
+      - eatingPoorly
       - tissueMalnutrition
       - neurologicalDeficit
       - majorSurgeryTrauma
@@ -2041,6 +2042,12 @@ components:
           - 'null'
           format: int32
           description: Points contributed by the mobility category.
+        nutritionPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by malnutrition screening.
         tissueMalnutritionPoints:
           type:
           - integer
@@ -2077,11 +2084,11 @@ components:
           enum:
           - low
           - at-risk
-          - high-risk
-          - very-high-risk
+          - high
+          - very-high
           - ''
-          description: 'Derived risk band: low (< 10), at-risk (10-14), high-risk (15-19), or very-high-risk
-            (>= 20).'
+          description: 'Derived risk band: low (< 10), at-risk (10-14), high (15-19), or very-high (>=
+            20). Empty while an answer it needs is missing.'
         preventionActions:
           type: string
           description: Recommended prevention actions (support surface, repositioning, skin care) for
@@ -2198,8 +2205,9 @@ components:
           - major-surgery-trauma
           - medication
           - band
+          - nutrition
           description: 'Scored category the rule belongs to: build, skin, sex, age, continence, mobility,
-            tissue-malnutrition, neurological-deficit, major-surgery-trauma, medication, or band.'
+            tissue-malnutrition, neurological-deficit, major-surgery-trauma, medication, band, or nutrition.'
         points:
           type:
           - integer

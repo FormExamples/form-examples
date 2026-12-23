@@ -1,3 +1,5 @@
+import { unansweredIntakeItems } from './intake-rules.js';
+
 // Flagged-issue detection. Independent of risk level (which the grader
 // computes), this module raises clinician-facing flags for safety-critical
 // or administrative concerns: anaphylaxis history, latex allergy, missing
@@ -182,6 +184,16 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-GENETIC-001',
       category: 'Family History',
       message: `Genetic conditions in family: ${data.familyHistory.geneticConditionsDetails || 'details not specified'}`,
+      priority: 'medium'
+    });
+  }
+
+  const unanswered = unansweredIntakeItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Not yet answered: ${unanswered.join(', ')}. A low risk level is not given until these are answered.`,
       priority: 'medium'
     });
   }

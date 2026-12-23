@@ -529,6 +529,10 @@ function renderStep6() {
   card.appendChild(boolField({ label: 'Chronic kidney disease', section: 'comorbidities', field: 'chronicKidneyDisease' }));
   card.appendChild(boolField({ label: 'Obstructive sleep apnoea', section: 'comorbidities', field: 'sleepApnoea' }));
   card.appendChild(boolField({ label: 'Neutropenia', section: 'comorbidities', field: 'neutropenia' }));
+  card.appendChild(boolField({
+    label: 'All red-flag, medicine and condition questions asked: anything not ticked does not apply',
+    section: 'comorbidities', field: 'screenComplete'
+  }));
   return card;
 }
 
@@ -791,6 +795,12 @@ function priorityClass(priority) {
   }
 }
 
+/** A band for display: "Incomplete" when withheld, "At least" when provisional. */
+function bandLabel(band, provisional) {
+  if (!band) return 'Incomplete';
+  return provisional ? `At least: ${titleCase(band)}` : titleCase(band);
+}
+
 function titleCase(s) {
   return String(s || '')
     .replace(/[-_]/g, ' ')
@@ -810,9 +820,10 @@ function renderReport() {
     twoWeekWaitEligible,
     twoWeekWaitRationale,
     completenessPercent,
-    glasgowBlatchfordScore,
-    rockallScore,
+    bleedingPoints,
+    comorbidityPoints,
     riskBand,
+    provisional,
     anticoagulantAction,
     recommendation,
     recommendationLabel,
@@ -880,8 +891,8 @@ function renderReport() {
       <div class="axis-card">
         <span class="axis-name">A · Appropriateness</span>
         <span class="axis-value">
-          <span class="score-meter"><strong>${appropriatenessScore}</strong> / 9</span>
-          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(titleCase(appropriatenessBand))}</span>
+          <span class="score-meter"><strong>${appropriatenessScore ?? '–'}</strong> / 9</span>
+          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(bandLabel(appropriatenessBand))}</span>
         </span>
       </div>
       <div class="axis-card">
@@ -900,8 +911,8 @@ function renderReport() {
       <div class="axis-card">
         <span class="axis-name">D · Pre-procedure risk</span>
         <span class="axis-value">
-          <span class="band-badge risk-${esc(riskBand)}">${esc(titleCase(riskBand))}</span>
-          <span class="muted"> · GBS ${glasgowBlatchfordScore}/23 · Rockall ${rockallScore}/11</span>
+          <span class="band-badge risk-${esc(riskBand)}">${esc(bandLabel(riskBand, provisional))}</span>
+          <span class="muted"> · Bleeding points ${bleedingPoints} · Comorbidity points ${comorbidityPoints} (local count)</span>
         </span>
         ${anticoagulantAction ? `<div class="muted">${esc(anticoagulantAction)}</div>` : ''}
       </div>

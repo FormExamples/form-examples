@@ -9,7 +9,7 @@
   "personas": [
     {
       "name": "low-risk",
-      "description": "Healthy 52-year-old woman with favourable lipids and normal blood pressure: estimated 10-year CVD risk 0.9% — Low category (< 5%).",
+      "description": "Healthy 52-year-old woman with favourable lipids and normal blood pressure: PREVENT 10-year total CVD risk below 5% — Low category.",
       "state": {
         "patientInformation": {
           "fullName": "",
@@ -93,8 +93,15 @@
       },
       "expected": {
         "riskCategory": "low",
-        "tenYearRiskPercent": 0.9,
-        "thirtyYearRiskPercent": 2.3,
+        "provisional": false,
+        "tenYearRiskPercent": 1.8,
+        "tenYearAscvdPercent": 1.1,
+        "tenYearHeartFailurePercent": 0.8,
+        "thirtyYearRiskPercent": 12.4,
+        "thirtyYearAscvdPercent": 7,
+        "thirtyYearHeartFailurePercent": 6.3,
+        "missingItems": [],
+        "notApplicable": [],
         "firedRules": [
           {
             "id": "PVT-016",
@@ -132,7 +139,7 @@
     },
     {
       "name": "intermediate-risk",
-      "description": "62-year-old man with raised total cholesterol, low HDL and stage-1 hypertension: estimated 10-year CVD risk in the Intermediate category (7.5-19.9%).",
+      "description": "62-year-old man with raised total cholesterol, low HDL, stage-1 hypertension and eGFR 75: PREVENT 10-year total CVD risk 10.7% — Intermediate category (7.5-19.9%). No 30-year risk: he is over 59.",
       "state": {
         "patientInformation": {
           "fullName": "",
@@ -178,7 +185,7 @@
           "waistCircumferenceCm": null
         },
         "renalFunction": {
-          "egfr": null,
+          "egfr": 75,
           "creatinine": null,
           "urineAcr": null,
           "ckdStage": ""
@@ -216,8 +223,15 @@
       },
       "expected": {
         "riskCategory": "intermediate",
-        "tenYearRiskPercent": 12.8,
-        "thirtyYearRiskPercent": 32,
+        "provisional": false,
+        "tenYearRiskPercent": 10.7,
+        "tenYearAscvdPercent": 8.3,
+        "tenYearHeartFailurePercent": 4.2,
+        "thirtyYearRiskPercent": null,
+        "thirtyYearAscvdPercent": null,
+        "thirtyYearHeartFailurePercent": null,
+        "missingItems": [],
+        "notApplicable": [],
         "firedRules": [
           {
             "id": "PVT-006",
@@ -262,7 +276,150 @@
     },
     {
       "name": "high-risk",
-      "description": "65-year-old man who smokes, with diabetes, stage-2 hypertension and obesity: estimated 10-year CVD risk in the High category (>= 20%).",
+      "description": "65-year-old man who smokes, with diabetes, hypertension, obesity and eGFR 70: PREVENT 10-year total CVD risk 26.4% — High category (>= 20%). No 30-year risk: he is over 59.",
+      "state": {
+        "patientInformation": {
+          "fullName": "",
+          "dateOfBirth": "",
+          "nhsNumber": "",
+          "address": "",
+          "telephone": "",
+          "email": "",
+          "gpName": "",
+          "gpPractice": ""
+        },
+        "demographics": {
+          "age": 65,
+          "sex": "male",
+          "ethnicity": "south-asian",
+          "heightCm": 175,
+          "weightKg": 95,
+          "zipCode": ""
+        },
+        "bloodPressure": {
+          "systolicBp": 150,
+          "diastolicBp": 92,
+          "onAntihypertensive": "no",
+          "numberOfBpMedications": 0,
+          "bpAtTarget": "no"
+        },
+        "cholesterolLipids": {
+          "totalCholesterol": 220,
+          "hdlCholesterol": 40,
+          "ldlCholesterol": 150,
+          "triglycerides": 200,
+          "nonHdlCholesterol": 180,
+          "onStatin": "no",
+          "statinName": ""
+        },
+        "metabolicHealth": {
+          "hasDiabetes": "yes",
+          "diabetesType": "type-2",
+          "hba1cValue": 58,
+          "hba1cUnit": "mmolMol",
+          "fastingGlucose": null,
+          "bmi": 31,
+          "waistCircumferenceCm": null
+        },
+        "renalFunction": {
+          "egfr": 70,
+          "creatinine": null,
+          "urineAcr": null,
+          "ckdStage": ""
+        },
+        "smokingHistory": {
+          "smokingStatus": "current",
+          "cigarettesPerDay": 15,
+          "yearsSmoked": 30,
+          "yearsSinceQuit": null
+        },
+        "medicalHistory": {
+          "hasKnownCvd": "no",
+          "previousMi": "no",
+          "previousStroke": "no",
+          "heartFailure": "no",
+          "atrialFibrillation": "no",
+          "peripheralArterialDisease": "no",
+          "familyCvdHistory": "yes",
+          "familyCvdDetails": "Brother stroke aged 58"
+        },
+        "currentMedications": {
+          "onAntihypertensiveDetail": "",
+          "onStatinDetail": "",
+          "onAspirin": "no",
+          "onAnticoagulant": "no",
+          "onDiabetesMedication": "yes",
+          "otherMedications": "Metformin"
+        },
+        "reviewCalculate": {
+          "modelType": "prevent-base",
+          "clinicianName": "",
+          "reviewDate": "",
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "riskCategory": "high",
+        "provisional": false,
+        "tenYearRiskPercent": 26.4,
+        "tenYearAscvdPercent": 18.6,
+        "tenYearHeartFailurePercent": 14.5,
+        "thirtyYearRiskPercent": null,
+        "thirtyYearAscvdPercent": null,
+        "thirtyYearHeartFailurePercent": null,
+        "missingItems": [],
+        "notApplicable": [],
+        "firedRules": [
+          {
+            "id": "PVT-001",
+            "category": "Overall Risk",
+            "description": "Estimated 10-year CVD risk >= 20%",
+            "riskLevel": "high"
+          },
+          {
+            "id": "PVT-007",
+            "category": "Smoking",
+            "description": "Current smoker",
+            "riskLevel": "medium"
+          },
+          {
+            "id": "PVT-008",
+            "category": "Diabetes",
+            "description": "Diabetes present",
+            "riskLevel": "medium"
+          },
+          {
+            "id": "PVT-010",
+            "category": "Blood Pressure",
+            "description": "Systolic BP 140-179 mmHg (hypertension)",
+            "riskLevel": "medium"
+          },
+          {
+            "id": "PVT-013",
+            "category": "BMI",
+            "description": "BMI >= 30 (obese)",
+            "riskLevel": "medium"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-COMBO-001",
+            "category": "Combination Risk",
+            "message": "Smoking + diabetes + hypertension - very high-risk combination",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-MED-001",
+            "category": "Medications",
+            "message": "Intermediate/high CVD risk but not on statin therapy",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-already-high",
+      "description": "The high-risk man with eGFR not measured. Even with the best eGFR (140) the 10-year total CVD risk is 25.0%, so the category is at least high, with no percentages.",
       "state": {
         "patientInformation": {
           "fullName": "",
@@ -346,8 +503,17 @@
       },
       "expected": {
         "riskCategory": "high",
-        "tenYearRiskPercent": 45,
-        "thirtyYearRiskPercent": 95,
+        "provisional": true,
+        "tenYearRiskPercent": null,
+        "tenYearAscvdPercent": null,
+        "tenYearHeartFailurePercent": null,
+        "thirtyYearRiskPercent": null,
+        "thirtyYearAscvdPercent": null,
+        "thirtyYearHeartFailurePercent": null,
+        "missingItems": [
+          "eGFR"
+        ],
+        "notApplicable": [],
         "firedRules": [
           {
             "id": "PVT-001",
@@ -392,6 +558,435 @@
             "category": "Medications",
             "message": "Intermediate/high CVD risk but not on statin therapy",
             "priority": "medium"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "No percentages yet, but the answers so far already reach this risk category. Still needed: eGFR",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "published-reference-case",
+      "description": "The worked example of the preventr R package (martingmayer.com/preventr): woman, 50, systolic 160 on treatment, total cholesterol 200, HDL 45, no statin, diabetes, non-smoker, eGFR 90, BMI 35. Published: 10-year total CVD 14.7%, ASCVD 9.2%, heart failure 8.1%; 30-year 53.0%, 35.4%, 39.0%.",
+      "state": {
+        "patientInformation": {
+          "fullName": "",
+          "dateOfBirth": "",
+          "nhsNumber": "",
+          "address": "",
+          "telephone": "",
+          "email": "",
+          "gpName": "",
+          "gpPractice": ""
+        },
+        "demographics": {
+          "age": 50,
+          "sex": "female",
+          "ethnicity": "white",
+          "heightCm": null,
+          "weightKg": null,
+          "zipCode": ""
+        },
+        "bloodPressure": {
+          "systolicBp": 160,
+          "diastolicBp": null,
+          "onAntihypertensive": "yes",
+          "numberOfBpMedications": 1,
+          "bpAtTarget": "no"
+        },
+        "cholesterolLipids": {
+          "totalCholesterol": 200,
+          "hdlCholesterol": 45,
+          "ldlCholesterol": null,
+          "triglycerides": null,
+          "nonHdlCholesterol": 155,
+          "onStatin": "no",
+          "statinName": ""
+        },
+        "metabolicHealth": {
+          "hasDiabetes": "yes",
+          "diabetesType": "",
+          "hba1cValue": null,
+          "hba1cUnit": "",
+          "fastingGlucose": null,
+          "bmi": 35,
+          "waistCircumferenceCm": null
+        },
+        "renalFunction": {
+          "egfr": 90,
+          "creatinine": null,
+          "urineAcr": null,
+          "ckdStage": ""
+        },
+        "smokingHistory": {
+          "smokingStatus": "never",
+          "cigarettesPerDay": null,
+          "yearsSmoked": null,
+          "yearsSinceQuit": null
+        },
+        "medicalHistory": {
+          "hasKnownCvd": "no",
+          "previousMi": "no",
+          "previousStroke": "no",
+          "heartFailure": "no",
+          "atrialFibrillation": "no",
+          "peripheralArterialDisease": "no",
+          "familyCvdHistory": "no",
+          "familyCvdDetails": ""
+        },
+        "currentMedications": {
+          "onAntihypertensiveDetail": "",
+          "onStatinDetail": "",
+          "onAspirin": "no",
+          "onAnticoagulant": "no",
+          "onDiabetesMedication": "yes",
+          "otherMedications": ""
+        },
+        "reviewCalculate": {
+          "modelType": "prevent-base",
+          "clinicianName": "",
+          "reviewDate": "",
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "riskCategory": "intermediate",
+        "provisional": false,
+        "tenYearRiskPercent": 14.7,
+        "tenYearAscvdPercent": 9.2,
+        "tenYearHeartFailurePercent": 8.1,
+        "thirtyYearRiskPercent": 53,
+        "thirtyYearAscvdPercent": 35.4,
+        "thirtyYearHeartFailurePercent": 39,
+        "missingItems": [],
+        "notApplicable": [],
+        "firedRules": [
+          {
+            "id": "PVT-006",
+            "category": "Overall Risk",
+            "description": "10-year risk 7.5-19.9% (intermediate risk)",
+            "riskLevel": "medium"
+          },
+          {
+            "id": "PVT-008",
+            "category": "Diabetes",
+            "description": "Diabetes present",
+            "riskLevel": "medium"
+          },
+          {
+            "id": "PVT-010",
+            "category": "Blood Pressure",
+            "description": "Systolic BP 140-179 mmHg (hypertension)",
+            "riskLevel": "medium"
+          },
+          {
+            "id": "PVT-013",
+            "category": "BMI",
+            "description": "BMI >= 30 (obese)",
+            "riskLevel": "medium"
+          },
+          {
+            "id": "PVT-014",
+            "category": "Medications",
+            "description": "On antihypertensive medication (known hypertension)",
+            "riskLevel": "medium"
+          },
+          {
+            "id": "PVT-017",
+            "category": "Smoking",
+            "description": "Non-smoker",
+            "riskLevel": "low"
+          },
+          {
+            "id": "PVT-019",
+            "category": "Renal Function",
+            "description": "eGFR >= 90 mL/min (normal renal function)",
+            "riskLevel": "low"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-MED-001",
+            "category": "Medications",
+            "message": "Intermediate/high CVD risk but not on statin therapy",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-incomplete",
+      "description": "The healthy 52-year-old woman with statin use, smoking and eGFR unanswered. A low risk is still possible, so the category is withheld.",
+      "state": {
+        "patientInformation": {
+          "fullName": "",
+          "dateOfBirth": "",
+          "nhsNumber": "",
+          "address": "",
+          "telephone": "",
+          "email": "",
+          "gpName": "",
+          "gpPractice": ""
+        },
+        "demographics": {
+          "age": 52,
+          "sex": "female",
+          "ethnicity": "white",
+          "heightCm": 165,
+          "weightKg": 60,
+          "zipCode": ""
+        },
+        "bloodPressure": {
+          "systolicBp": 115,
+          "diastolicBp": 72,
+          "onAntihypertensive": "no",
+          "numberOfBpMedications": 0,
+          "bpAtTarget": "yes"
+        },
+        "cholesterolLipids": {
+          "totalCholesterol": 190,
+          "hdlCholesterol": 62,
+          "ldlCholesterol": 110,
+          "triglycerides": 90,
+          "nonHdlCholesterol": 128,
+          "onStatin": "",
+          "statinName": ""
+        },
+        "metabolicHealth": {
+          "hasDiabetes": "no",
+          "diabetesType": "",
+          "hba1cValue": null,
+          "hba1cUnit": "",
+          "fastingGlucose": null,
+          "bmi": 22,
+          "waistCircumferenceCm": null
+        },
+        "renalFunction": {
+          "egfr": null,
+          "creatinine": null,
+          "urineAcr": null,
+          "ckdStage": ""
+        },
+        "smokingHistory": {
+          "smokingStatus": "",
+          "cigarettesPerDay": null,
+          "yearsSmoked": null,
+          "yearsSinceQuit": null
+        },
+        "medicalHistory": {
+          "hasKnownCvd": "no",
+          "previousMi": "no",
+          "previousStroke": "no",
+          "heartFailure": "no",
+          "atrialFibrillation": "no",
+          "peripheralArterialDisease": "no",
+          "familyCvdHistory": "no",
+          "familyCvdDetails": ""
+        },
+        "currentMedications": {
+          "onAntihypertensiveDetail": "",
+          "onStatinDetail": "",
+          "onAspirin": "no",
+          "onAnticoagulant": "no",
+          "onDiabetesMedication": "no",
+          "otherMedications": ""
+        },
+        "reviewCalculate": {
+          "modelType": "prevent-base",
+          "clinicianName": "",
+          "reviewDate": "",
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "riskCategory": "",
+        "provisional": false,
+        "tenYearRiskPercent": null,
+        "tenYearAscvdPercent": null,
+        "tenYearHeartFailurePercent": null,
+        "thirtyYearRiskPercent": null,
+        "thirtyYearAscvdPercent": null,
+        "thirtyYearHeartFailurePercent": null,
+        "missingItems": [
+          "statin treatment",
+          "smoking status",
+          "eGFR"
+        ],
+        "notApplicable": [],
+        "firedRules": [
+          {
+            "id": "PVT-016",
+            "category": "Cholesterol",
+            "description": "HDL cholesterol >= 60 mg/dL (protective)",
+            "riskLevel": "low"
+          },
+          {
+            "id": "PVT-018",
+            "category": "Blood Pressure",
+            "description": "Normal BP (< 120/80 mmHg), no treatment",
+            "riskLevel": "low"
+          },
+          {
+            "id": "PVT-020",
+            "category": "BMI",
+            "description": "BMI 18.5-24.9 (normal weight)",
+            "riskLevel": "low"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "PREVENT risk not calculated. Still needed: statin treatment, smoking status, eGFR",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "known-cardiovascular-disease",
+      "description": "The healthy 52-year-old woman with known cardiovascular disease. PREVENT is for primary prevention only, so there is no result.",
+      "state": {
+        "patientInformation": {
+          "fullName": "",
+          "dateOfBirth": "",
+          "nhsNumber": "",
+          "address": "",
+          "telephone": "",
+          "email": "",
+          "gpName": "",
+          "gpPractice": ""
+        },
+        "demographics": {
+          "age": 52,
+          "sex": "female",
+          "ethnicity": "white",
+          "heightCm": 165,
+          "weightKg": 60,
+          "zipCode": ""
+        },
+        "bloodPressure": {
+          "systolicBp": 115,
+          "diastolicBp": 72,
+          "onAntihypertensive": "no",
+          "numberOfBpMedications": 0,
+          "bpAtTarget": "yes"
+        },
+        "cholesterolLipids": {
+          "totalCholesterol": 190,
+          "hdlCholesterol": 62,
+          "ldlCholesterol": 110,
+          "triglycerides": 90,
+          "nonHdlCholesterol": 128,
+          "onStatin": "no",
+          "statinName": ""
+        },
+        "metabolicHealth": {
+          "hasDiabetes": "no",
+          "diabetesType": "",
+          "hba1cValue": null,
+          "hba1cUnit": "",
+          "fastingGlucose": null,
+          "bmi": 22,
+          "waistCircumferenceCm": null
+        },
+        "renalFunction": {
+          "egfr": 92,
+          "creatinine": 70,
+          "urineAcr": null,
+          "ckdStage": ""
+        },
+        "smokingHistory": {
+          "smokingStatus": "never",
+          "cigarettesPerDay": null,
+          "yearsSmoked": null,
+          "yearsSinceQuit": null
+        },
+        "medicalHistory": {
+          "hasKnownCvd": "yes",
+          "previousMi": "no",
+          "previousStroke": "yes",
+          "heartFailure": "no",
+          "atrialFibrillation": "no",
+          "peripheralArterialDisease": "no",
+          "familyCvdHistory": "no",
+          "familyCvdDetails": ""
+        },
+        "currentMedications": {
+          "onAntihypertensiveDetail": "",
+          "onStatinDetail": "",
+          "onAspirin": "no",
+          "onAnticoagulant": "no",
+          "onDiabetesMedication": "no",
+          "otherMedications": ""
+        },
+        "reviewCalculate": {
+          "modelType": "prevent-base",
+          "clinicianName": "",
+          "reviewDate": "",
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "riskCategory": "",
+        "provisional": false,
+        "tenYearRiskPercent": null,
+        "tenYearAscvdPercent": null,
+        "tenYearHeartFailurePercent": null,
+        "thirtyYearRiskPercent": null,
+        "thirtyYearAscvdPercent": null,
+        "thirtyYearHeartFailurePercent": null,
+        "missingItems": [],
+        "notApplicable": [
+          "known cardiovascular disease"
+        ],
+        "firedRules": [
+          {
+            "id": "PVT-016",
+            "category": "Cholesterol",
+            "description": "HDL cholesterol >= 60 mg/dL (protective)",
+            "riskLevel": "low"
+          },
+          {
+            "id": "PVT-017",
+            "category": "Smoking",
+            "description": "Non-smoker",
+            "riskLevel": "low"
+          },
+          {
+            "id": "PVT-018",
+            "category": "Blood Pressure",
+            "description": "Normal BP (< 120/80 mmHg), no treatment",
+            "riskLevel": "low"
+          },
+          {
+            "id": "PVT-019",
+            "category": "Renal Function",
+            "description": "eGFR >= 90 mL/min (normal renal function)",
+            "riskLevel": "low"
+          },
+          {
+            "id": "PVT-020",
+            "category": "BMI",
+            "description": "BMI 18.5-24.9 (normal weight)",
+            "riskLevel": "low"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-CVD-001",
+            "category": "Eligibility",
+            "message": "Patient has known CVD - PREVENT is for primary prevention only",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-RANGE-001",
+            "category": "Eligibility",
+            "message": "No PREVENT result: the equations do not cover known cardiovascular disease",
+            "priority": "high"
           }
         ]
       }

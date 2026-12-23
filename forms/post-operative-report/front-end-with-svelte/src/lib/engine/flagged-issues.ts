@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { missingComplicationAnswer } from './clavien-dindo-rules';
 
 /**
  * Detect clinician-facing flags independent of the Clavien-Dindo overall grade:
@@ -27,7 +28,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
         category: 'Complications',
         message:
           'Grade V complication (death) recorded — escalate to mortality review and ensure family notification, coroner referral, and clinical governance reporting.',
-        priority: 'urgent'
+        priority: 'critical'
       });
       break;
     }
@@ -43,7 +44,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-CD-IV',
       category: 'Complications',
       message: `${ivCount} life-threatening (Grade IV) complication${ivCount > 1 ? 's' : ''} — ensure ICU/HDU level of care and continuous monitoring.`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -58,6 +59,17 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Complications',
       message: `${iiibCount} complication${iiibCount > 1 ? 's' : ''} requiring intervention under general anaesthesia (Grade IIIb).`,
       priority: 'high'
+    });
+  }
+
+  // ─── Missing complication answers ────────────────────────
+  const missing = missingComplicationAnswer(data);
+  if (missing) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `${missing} — the overall Clavien-Dindo grade is not final.`,
+      priority: 'medium'
     });
   }
 
@@ -126,7 +138,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-BLOOD-MASSIVE',
       category: 'Blood Loss',
       message: `Massive blood loss (${fluids.estimatedBloodLossMl} mL) — review haemoglobin, coagulation, and transfusion adequacy.`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   } else if (fluids.estimatedBloodLossMl !== null && fluids.estimatedBloodLossMl >= 500) {
     flags.push({
@@ -143,7 +155,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-VITAL-HYPOTENSION',
       category: 'Vital Signs',
       message: `Hypotension (SBP ${status.systolicBp} mmHg) on arrival in recovery — assess volume status and bleeding.`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -183,7 +195,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-VITAL-HYPOXIA',
       category: 'Vital Signs',
       message: `Oxygen desaturation (SpO2 ${status.oxygenSaturation}%) — escalate, supplement oxygen and review airway.`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -233,7 +245,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-CONSC-UNRESP',
       category: 'Status',
       message: 'Patient unresponsive on arrival — urgent senior review required.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -280,8 +292,8 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 } as const;
+  // Sort: critical > high > medium > low
+  const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 } as const;
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

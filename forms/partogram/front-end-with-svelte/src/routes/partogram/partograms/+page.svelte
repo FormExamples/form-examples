@@ -58,7 +58,7 @@
       id: 'progressClassification',
       header: 'Progress',
       sortable: true,
-      format: fmt((v: string) => progressLabel(v as never))
+      format: (v: unknown) => progressLabel(String(v ?? '') as never)
     },
     {
       id: 'latestDilatationCm',

@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:fluid-balance-chart",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:fluid-balance-chart",
                   "code": "name",
                   "display": "Name"
                 }
@@ -283,18 +271,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:fluid-balance-chart",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:fluid-balance-chart",
                   "code": "entry_at",
                   "display": "Entry At"
                 }
@@ -392,7 +368,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Fluid Balance Chart grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Total Intake Ml: 0.0; Total Output Ml: 0.0; Net Balance Ml: 0.0; Urine Output Ml: 0.0; Hours Observed: 0.0; Weight Kg: 70.0; Urine Output Ml Kg H: 0.0; Fluid Status: balanced"
+        "summary": "Total Intake Ml: 0.0; Total Output Ml: 0.0; Net Balance Ml: 0.0; Urine Output Ml: 0.0; Hours Observed: 0.0; Weight Kg: 70.0; Urine Output Ml Kg H: 0.0; Fluid Status: balanced"
       }
     },
     {

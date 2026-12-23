@@ -1984,9 +1984,12 @@ components:
           description: 'Computed abnormality level: draft (insufficient data), normal (0%), mildAbnormality
             (1-20%), moderateAbnormality (21-50%), severeAbnormality (51-75%), critical (76-100%).'
         abnormalityScore:
-          type: number
+          type:
+          - number
+          - 'null'
           format: double
-          description: Composite abnormality score as percentage (0.0-100.0).
+          description: Composite abnormality score as percentage (0.0-100.0). Null while an answer it
+            needs is missing.
         abnormalityLevelOverride:
           type:
           - string
@@ -2012,7 +2015,6 @@ components:
       - updatedAt
       - assessmentId
       - abnormalityLevel
-      - abnormalityScore
       - overrideReason
       - gradedAt
       description: 1:1 with assessment. Stores computed hematology abnormality level, score, and optional
@@ -2125,7 +2127,7 @@ components:
           description: Timestamp when this row was updated.
         code:
           type: string
-          description: Human-readable rule code (e.g. DM-001). UNIQUE stable identifier used by application
+          description: Human-readable rule code (e.g. HEM-001). UNIQUE stable identifier used by application
             code and audit records.
         category:
           type: string
@@ -2147,7 +2149,7 @@ components:
       - category
       - description
       - concernLevel
-      description: Catalogue of 20 hematology rules evaluated during grading.
+      description: Catalogue of 21 hematology rules evaluated during grading.
     Patient:
       type: object
       properties:

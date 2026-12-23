@@ -38,9 +38,10 @@ Generated artefacts (`xml`, `fhir`, `protobuf`, `openapi`, the Axum setup script
     heartRateScore: 0 | 1 | 2 | 3;
     capillaryRefillScore: 0 | 1 | 2 | 3;
     consciousnessScore: 0 | 1 | 2 | 3;
-    aggregateScore: number;                 // 0..21
+    aggregateScore: number | null;          // 0..21; null while withheld
     maxParameterScore: 0 | 1 | 2 | 3;
-    escalationBand: 'routine' | 'low' | 'medium' | 'high';
+    escalationBand: 'routine' | 'low' | 'medium' | 'high' | '';
+    complete: boolean;
     firedTriggers: FiredTrigger[];
     flaggedIssues: FlaggedIssue[];
   }
@@ -49,9 +50,10 @@ Generated artefacts (`xml`, `fhir`, `protobuf`, `openapi`, the Axum setup script
   ranges for respiratory rate and heart rate; score every parameter 0–3; sum to
   `aggregateScore`; map to `escalationBand` (`≥6` high, `4–5` medium, `2–3` low,
   else routine). Override triggers — `maxParameterScore == 3`, `nurseConcern`,
-  `parentConcern` — raise the effective escalation without changing the total.
-  See spec §4. A missing numeric input contributes 0 and raises a
-  data-completeness flag; an unset age band leaves the rate parameters unscored.
+  `parentConcern` — raise the effective escalation to at least medium without
+  changing the total. See spec §4. While an input is missing, a routine band is
+  withheld (`''`, total `null`) and a higher band is provisional; an unset age
+  band leaves the rate parameters unscored.
 - **Engine files:** `types.ts`, `utils.ts`, `pews-rules.ts` (age-band tables +
   per-parameter thresholds), `pews-grader.ts`, `flagged-issues.ts`.
 - **Tests:** `pews-grader.test.ts`, `pews-rules.test.ts` — cover each age band's

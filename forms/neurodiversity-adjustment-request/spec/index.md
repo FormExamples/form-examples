@@ -47,6 +47,20 @@ A worker at risk of sickness absence / burnout, or reporting severe impact,
 drives the impact axis and **auto-escalates** the priority tier regardless of the
 other axes. Choose the least-urgent band only when no rule fires.
 
+### Unanswered impact question
+
+An `ok` impact band says that the worker is coping, so it needs an answer to
+`currentImpact` (see [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)).
+Yes/no tick boxes have no unanswered state. While `currentImpact` is `''`:
+
+- an `ok` band is withheld: `impactBand` is `''`, shown as "Incomplete", with rule
+  `R-IMPACT-UNANSWERED`;
+- a `caution` band is shown with `provisional: true`, as "At least caution";
+- `F-IMPACT-UNANSWERED-001` (medium) asks for the answer.
+
+The priority tier (axis D) is the handling queue for the request. It starts at the
+requested urgency, which defaults to `routine`, and is not a finding about the worker.
+
 ### ACAS functional areas → adjustment categories
 
 | Functional difficulty | Typical adjustment category | Example adjustments (ACAS) |

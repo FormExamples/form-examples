@@ -10,7 +10,7 @@
   "personas": [
     {
       "name": "normal-without-potassium",
-      "description": "Routine ward panel, potassium not entered: anion gap 10 mmol/L, within the potassium-exclusive reference range (8-12) — normal.",
+      "description": "Routine ward panel, potassium not entered: anion gap 10 mmol/L, within the potassium-exclusive reference range (8-12) — normal, but flagged because no albumin was recorded.",
       "state": {
         "context": {
           "clinicianName": "Dr Aisha Rahman",
@@ -63,7 +63,15 @@
             "description": "Anion gap within the normal reference range"
           }
         ],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-ALBUMIN-NOT-RECORDED-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Serum albumin not recorded — a low albumin can hide a raised anion gap behind a normal value",
+            "suggestedAction": "Record the serum albumin, then re-calculate."
+          }
+        ]
       }
     },
     {
@@ -346,7 +354,7 @@
     },
     {
       "name": "incomplete-missing-bicarbonate",
-      "description": "Laboratory result still pending: sodium and chloride entered but bicarbonate not yet back — the anion gap cannot be computed and the calculation is unknown, not zero.",
+      "description": "Laboratory result still pending: sodium and chloride entered but bicarbonate not yet back — the anion gap cannot be computed and the classification is withheld, not normal.",
       "state": {
         "context": {
           "clinicianName": "",
@@ -382,7 +390,7 @@
         "normalLow": 8,
         "normalHigh": 12,
         "classificationValue": null,
-        "classification": "unknown",
+        "classification": "",
         "firedRules": [
           {
             "id": "R-FORMULA-INCOMPLETE-01",
@@ -401,6 +409,144 @@
             "suggestedAction": "Complete the serum electrolyte panel (sodium, chloride, bicarbonate), then re-calculate."
           }
         ]
+      }
+    },
+    {
+      "name": "worked-case-corrected-gap",
+      "description": "Worked by hand from the Figge correction (Crit Care Med 1998;26:1807): 140 − (100 + 24) = 16; albumin 20 g/L adds 0.25 × 20 = 5, so 21 mmol/L, very high.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr Aisha Rahman",
+          "clinicianRole": "doctor",
+          "calculatedAt": "2026-06-24T09:15",
+          "careSetting": "ward",
+          "clinicalContext": "Routine electrolyte panel, post-operative day 1"
+        },
+        "identification": {
+          "patientIdentifier": "WD-573110",
+          "ageBand": "40-64",
+          "sex": "female"
+        },
+        "electrolytes": {
+          "sodium": 140,
+          "potassium": null,
+          "chloride": 100,
+          "bicarbonate": 24
+        },
+        "albumin": {
+          "albumin": 20
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "includesPotassium": false,
+        "anionGap": 16,
+        "anionGapRaw": 16,
+        "correctedAnionGap": 21,
+        "correctedAnionGapRaw": 21,
+        "normalLow": 8,
+        "normalHigh": 12,
+        "classificationValue": 21,
+        "classification": "very-high",
+        "firedRules": [
+          {
+            "id": "R-FORMULA-WITHOUT-K-01",
+            "instrument": "formula",
+            "band": "",
+            "category": "formula",
+            "description": "Anion gap = 140 − (100 + 24) = 16 mmol/L (potassium-exclusive; normal 8–12)"
+          },
+          {
+            "id": "R-CORRECTION-01",
+            "instrument": "correction",
+            "band": "",
+            "category": "albumin-correction",
+            "description": "Corrected anion gap = 16 + 0.25 × (40 − 20) = 21 mmol/L"
+          },
+          {
+            "id": "R-CLASSIFY-VERY-HIGH-01",
+            "instrument": "classification",
+            "band": "very-high",
+            "category": "reference-range",
+            "description": "Anion gap at or above 20 mmol/L — very high, urgent"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-VERY-HIGH-001",
+            "category": "very-high",
+            "priority": "urgent",
+            "description": "The albumin-corrected anion gap 21.0 mmol/L is at or above the 20 mmol/L very-high threshold — marked elevation",
+            "suggestedAction": "Urgent: search for the cause of the metabolic acidosis without delay (GOLDMARK / MUDPILES); check lactate, ketones, renal function, and a toxicology history."
+          }
+        ]
+      }
+    },
+    {
+      "name": "normal-with-albumin",
+      "description": "Worked by hand: 140 − (105 + 25) = 10; albumin 40 g/L adds nothing, so normal with no flags.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr Aisha Rahman",
+          "clinicianRole": "doctor",
+          "calculatedAt": "2026-06-24T09:15",
+          "careSetting": "ward",
+          "clinicalContext": "Routine electrolyte panel, post-operative day 1"
+        },
+        "identification": {
+          "patientIdentifier": "WD-573110",
+          "ageBand": "40-64",
+          "sex": "female"
+        },
+        "electrolytes": {
+          "sodium": 140,
+          "potassium": null,
+          "chloride": 105,
+          "bicarbonate": 25
+        },
+        "albumin": {
+          "albumin": 40
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "includesPotassium": false,
+        "anionGap": 10,
+        "anionGapRaw": 10,
+        "correctedAnionGap": 10,
+        "correctedAnionGapRaw": 10,
+        "normalLow": 8,
+        "normalHigh": 12,
+        "classificationValue": 10,
+        "classification": "normal",
+        "firedRules": [
+          {
+            "id": "R-FORMULA-WITHOUT-K-01",
+            "instrument": "formula",
+            "band": "",
+            "category": "formula",
+            "description": "Anion gap = 140 − (105 + 25) = 10 mmol/L (potassium-exclusive; normal 8–12)"
+          },
+          {
+            "id": "R-CORRECTION-01",
+            "instrument": "correction",
+            "band": "",
+            "category": "albumin-correction",
+            "description": "Corrected anion gap = 10 + 0.25 × (40 − 40) = 10 mmol/L"
+          },
+          {
+            "id": "R-CLASSIFY-NORMAL-01",
+            "instrument": "classification",
+            "band": "normal",
+            "category": "reference-range",
+            "description": "Anion gap within the normal reference range"
+          }
+        ],
+        "flaggedIssues": []
       }
     }
   ]

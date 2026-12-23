@@ -1,7 +1,7 @@
 import type { TDocumentDefinitions, TableCell } from 'pdfmake/interfaces';
 import type { ChartData, Entry, GradingResult } from '#lib/engine/types.js';
 import {
-  fluidStatusLabel,
+  fluidStatusText,
   priorityLabel,
   clinicianRoleLabel,
   categoryLabel,
@@ -30,7 +30,7 @@ function entryBody(entries: Entry[], emptyText: string): TableCell[][] {
 export function buildPdfDocument(data: ChartData, result: GradingResult): TDocumentDefinitions {
   const rateText =
     result.urineOutputRateMlPerKgPerHour === null
-      ? 'Not computable (weight or hours missing)'
+      ? 'Not computable (weight, hours or volumes missing)'
       : `${result.urineOutputRateMlPerKgPerHour.toFixed(2)} mL/kg/h`;
 
   const intakeBody = entryBody(data.intake, 'No intake entries recorded');
@@ -56,7 +56,7 @@ export function buildPdfDocument(data: ChartData, result: GradingResult): TDocum
     }),
     content: [
       {
-        text: `Fluid status: ${fluidStatusLabel(result.fluidStatus)}`,
+        text: `Fluid status: ${fluidStatusText(result.fluidStatus, result.provisional)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',

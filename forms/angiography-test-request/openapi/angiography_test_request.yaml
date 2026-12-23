@@ -432,6 +432,9 @@ components:
         bleeding_disorder:
           type: boolean
           description: Whether the patient has a known bleeding disorder.
+        screen_complete:
+          type: boolean
+          description: Every question behind the contrast and radiation safety band was asked; unticked ones do not apply.
         pregnancy_status:
           type: string
           enum:
@@ -487,6 +490,7 @@ components:
         - anticoagulant_agent
         - taking_antiplatelet
         - bleeding_disorder
+        - screen_complete
         - pregnancy_status
         - urgency
         - ir_me_r_justification

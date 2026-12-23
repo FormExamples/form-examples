@@ -104,18 +104,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:mast-cell-activation-syndrome-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:mast-cell-activation-syndrome-assessment",
                   "code": "name",
                   "display": "Name"
                 }
@@ -271,7 +259,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Mast Cell Activation Syndrome Assessment grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Total Symptom Score: 5; Dermatological Score: 5; Gastrointestinal Score: 5; Cardiovascular Score: 5; Respiratory Score: 5; Neurological Score: 5; Organ System Count: 2; Severity Level: mild; Trigger Count: 2"
+        "summary": "Total Symptom Score: 5; Dermatological Score: 5; Gastrointestinal Score: 5; Cardiovascular Score: 5; Respiratory Score: 5; Neurological Score: 5; Organ System Count: 2; Severity Level: mild; Trigger Count: 2"
       }
     },
     {

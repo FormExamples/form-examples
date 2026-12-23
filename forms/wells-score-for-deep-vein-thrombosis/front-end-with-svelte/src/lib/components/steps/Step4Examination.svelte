@@ -1,19 +1,20 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateWellsGrade } from '#lib/engine/wells-dvt-grader.js';
-  import { pointColor } from '#lib/engine/utils.js';
+  import { pointColor, sumPoints } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 
   const e = assessment.data.examination;
-  const grade = $derived(calculateWellsGrade(assessment.data));
   const stepPoints = $derived(
-    grade.criterionPoints['localised-tenderness'] +
-      grade.criterionPoints['entire-leg-swollen'] +
-      grade.criterionPoints['calf-swelling-over-3cm'] +
-      grade.criterionPoints['pitting-oedema'] +
-      grade.criterionPoints['collateral-superficial-veins']
+    sumPoints(calculateWellsGrade(assessment.data).criterionPoints, [
+      'localised-tenderness',
+      'entire-leg-swollen',
+      'calf-swelling-over-3cm',
+      'pitting-oedema',
+      'collateral-superficial-veins'
+    ])
   );
 </script>
 

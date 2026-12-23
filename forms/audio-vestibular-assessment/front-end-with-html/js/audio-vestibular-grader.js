@@ -1,4 +1,4 @@
-import { calculatePtaFromThresholds, classifyDhiHandicap, classifyHearingLossGrade, dhiAnswerScore } from './audio-vestibular-rules.js';
+import { bandForRange, calculatePtaFromThresholds, classifyDhiHandicap, classifyHearingLossGrade, dhiAnswerScore, ptaRange } from './audio-vestibular-rules.js';
 import { DHI_ITEMS } from './types.js';
 
 // Audio-Vestibular Assessment grader. Pure functions: take an
@@ -12,87 +12,112 @@ import { DHI_ITEMS } from './types.js';
 //   - the per-item answered count for both instruments (audit trail)
 
 /**
+ * Difference between the ears in dB, averaged over the frequencies measured in
+ * both, so that an asymmetry shows before the audiogram is finished.
+ */
+function interAuralAsymmetry(right, left) {
+  const rightPta = calculatePtaFromThresholds(right);
+  const leftPta = calculatePtaFromThresholds(left);
+  if (rightPta !== null && leftPta !== null) {
+    return Math.round(Math.abs(rightPta - leftPta) * 10) / 10;
+  }
+  const differences = [];
+  for (const hz of ['hz500', 'hz1000', 'hz2000', 'hz4000']) {
+    const r = right[hz];
+    const l = left[hz];
+    if (r !== null && l !== null) differences.push(r - l);
+  }
+  if (differences.length === 0) return null;
+  const mean = differences.reduce((a, b) => a + b, 0) / differences.length;
+  return Math.round(Math.abs(mean) * 10) / 10;
+}
+
+/**
  * Compute pure-tone audiometry results: per-ear PTAs, better-ear PTA,
  * asymmetry, and the WHO hearing-loss grade.
+ *
+ * A PTA needs all four frequencies, and the better ear needs both ears. Until
+ * then the PTA is null and the grade is the least severe still possible.
  */
 function calculatePureToneAudiometry(data) {
   const right = data.pureToneAudiometry.rightEar.airConduction;
-  const left  = data.pureToneAudiometry.leftEar.airConduction;
+  const left = data.pureToneAudiometry.leftEar.airConduction;
   const rightPta = calculatePtaFromThresholds(right);
-  const leftPta  = calculatePtaFromThresholds(left);
+  const leftPta = calculatePtaFromThresholds(left);
+  const betterEarPta = rightPta !== null && leftPta !== null ? Math.min(rightPta, leftPta) : null;
 
-  let betterEarPta = null;
-  if (rightPta != null && leftPta != null) {
-    betterEarPta = Math.min(rightPta, leftPta);
-  } else if (rightPta != null) {
-    betterEarPta = rightPta;
-  } else if (leftPta != null) {
-    betterEarPta = leftPta;
-  }
-
-  const asymmetry = (rightPta != null && leftPta != null)
-    ? Math.round(Math.abs(rightPta - leftPta) * 10) / 10
-    : null;
-
-  const grade = classifyHearingLossGrade(betterEarPta);
-
-  // Per-ear grades, useful for the report.
-  const rightGrade = classifyHearingLossGrade(rightPta);
-  const leftGrade  = classifyHearingLossGrade(leftPta);
+  const rightRange = ptaRange(right);
+  const leftRange = ptaRange(left);
+  const rightGrade = bandForRange(rightRange, classifyHearingLossGrade, 'normal');
+  const leftGrade = bandForRange(leftRange, classifyHearingLossGrade, 'normal');
+  const betterGrade = bandForRange(
+    {
+      min: Math.min(rightRange.min, leftRange.min),
+      max: Math.min(rightRange.max, leftRange.max)
+    },
+    classifyHearingLossGrade,
+    'normal'
+  );
 
   return {
     rightPta,
     leftPta,
     betterEarPta,
-    asymmetry,
-    hearingLossGrade: grade,
-    rightHearingLossGrade: rightGrade,
-    leftHearingLossGrade: leftGrade
+    asymmetry: interAuralAsymmetry(right, left),
+    hearingLossGrade: betterGrade.band,
+    hearingLossProvisional: betterGrade.provisional,
+    rightHearingLossGrade: rightGrade.band,
+    rightHearingLossProvisional: rightGrade.provisional,
+    leftHearingLossGrade: leftGrade.band,
+    leftHearingLossProvisional: leftGrade.provisional
   };
 }
 
 /**
  * Compute the Dizziness Handicap Inventory total, per-subscale subtotals
  * (functional / emotional / physical), and the handicap level.
+ *
+ * The total and each subtotal are null until every item in them is answered.
+ * `minimumTotal` is the lowest total still possible.
  */
 function calculateDhi(data) {
   const answers = data.dizzinessHandicapInventory || {};
-  let total = 0;
-  let answeredCount = 0;
-  let functional = 0;
-  let emotional = 0;
-  let physical = 0;
-  /** @type {{ id: string, num: number, subscale: string, text: string, answer: string, score: number }[]} */
-  const firedItems = [];
-
-  for (const item of DHI_ITEMS) {
-    const key = 'q' + item.num;
-    const answer = answers[key] || '';
-    if (answer !== '') answeredCount++;
-    const score = dhiAnswerScore(answer);
-    total += score;
-    if (item.subscale === 'F') functional += score;
-    else if (item.subscale === 'E') emotional += score;
-    else if (item.subscale === 'P') physical  += score;
-    firedItems.push({
+  const firedItems = DHI_ITEMS.map((item) => {
+    const answer = answers['q' + item.num] || '';
+    return {
       id: 'DHI-' + String(item.num).padStart(2, '0'),
       num: item.num,
       subscale: item.subscale,
       text: item.text,
       answer,
-      score
-    });
-  }
+      score: dhiAnswerScore(answer)
+    };
+  });
 
-  const handicapLevel = classifyDhiHandicap(total);
+  const sum = (items) => items.reduce((total, i) => total + i.score, 0);
+  const totalWhenComplete = (items) =>
+    items.every((i) => i.answer !== '') ? sum(items) : null;
+  const subscale = (letter) =>
+    totalWhenComplete(firedItems.filter((i) => i.subscale === letter));
+
+  const answeredCount = firedItems.filter((i) => i.answer !== '').length;
+  const minimumTotal = sum(firedItems);
+  const maximumTotal = minimumTotal + 4 * (DHI_ITEMS.length - answeredCount);
+  const level = bandForRange(
+    { min: minimumTotal, max: maximumTotal },
+    classifyDhiHandicap,
+    'no-handicap'
+  );
 
   return {
-    total,
+    total: totalWhenComplete(firedItems),
+    minimumTotal,
     answeredCount,
-    functional,
-    emotional,
-    physical,
-    handicapLevel,
+    functional: subscale('F'),
+    emotional: subscale('E'),
+    physical: subscale('P'),
+    handicapLevel: level.band,
+    provisional: level.provisional,
     firedItems
   };
 }
@@ -111,15 +136,20 @@ function grade(data) {
     betterEarPta: pta.betterEarPta,
     asymmetry: pta.asymmetry,
     hearingLossGrade: pta.hearingLossGrade,
+    hearingLossProvisional: pta.hearingLossProvisional,
     rightHearingLossGrade: pta.rightHearingLossGrade,
+    rightHearingLossProvisional: pta.rightHearingLossProvisional,
     leftHearingLossGrade: pta.leftHearingLossGrade,
+    leftHearingLossProvisional: pta.leftHearingLossProvisional,
     // DHI fields
     dhiTotal: dhi.total,
+    dhiMinimumTotal: dhi.minimumTotal,
     dhiAnsweredCount: dhi.answeredCount,
     dhiFunctional: dhi.functional,
     dhiEmotional: dhi.emotional,
     dhiPhysical: dhi.physical,
     dhiHandicapLevel: dhi.handicapLevel,
+    dhiProvisional: dhi.provisional,
     dhiFiredItems: dhi.firedItems
   };
 }

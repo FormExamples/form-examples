@@ -65,6 +65,7 @@
         "riskBand": "low",
         "recommendedDisposition": "home-outpatient",
         "recommendedSetting": "Consider treatment at home / outpatient management.",
+        "complete": true,
         "criteria": {
           "confusion": false,
           "urea": false,
@@ -141,6 +142,7 @@
         "riskBand": "intermediate",
         "recommendedDisposition": "short-stay-supervised",
         "recommendedSetting": "Consider short-stay inpatient care or hospital-supervised outpatient treatment.",
+        "complete": true,
         "criteria": {
           "confusion": false,
           "urea": true,
@@ -231,6 +233,7 @@
         "riskBand": "high",
         "recommendedDisposition": "hospital-admission",
         "recommendedSetting": "Hospitalise and manage as severe community-acquired pneumonia; for scores 4-5 assess for intensive-care / HDU admission.",
+        "complete": true,
         "criteria": {
           "confusion": true,
           "urea": true,
@@ -317,6 +320,429 @@
             "priority": "medium",
             "description": "Oxygen saturation 89% below the 92% threshold — oxygenation concern independent of the score",
             "suggestedAction": "Give controlled oxygen, target saturations per local policy, and consider arterial blood gas."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hand-worked-curb-65",
+      "description": "Worked by hand from the published criteria (Lim et al., Thorax 2003;58:377-382): no confusion = 0, urea 9.2 mmol/L = 1, respiratory rate 32 = 1, blood pressure 118/58 = 1 (diastolic 60 or less), age 71 = 1. Total 4, high.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "sex": "female"
+        },
+        "confusion": {
+          "confusionPresent": "no",
+          "amtScore": 10
+        },
+        "urea": {
+          "ureaMeasured": "yes",
+          "ureaMmolL": 9.2
+        },
+        "respiratory": {
+          "respiratoryRate": 32
+        },
+        "bloodPressure": {
+          "systolicBp": 118,
+          "diastolicBp": 58
+        },
+        "age": {
+          "ageYears": 71
+        },
+        "adjuncts": {
+          "oxygenSaturation": 97,
+          "temperatureC": 37.8,
+          "significantComorbidity": "no",
+          "multilobarChanges": "no"
+        },
+        "disposition": {
+          "clinicianOverrideBand": "",
+          "overrideReason": "",
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "confusionScore": 0,
+        "ureaScore": 1,
+        "respiratoryRateScore": 1,
+        "bloodPressureScore": 1,
+        "ageScore": 1,
+        "curb65Score": 4,
+        "crb65Score": null,
+        "totalScore": 4,
+        "scoreVariant": "curb-65",
+        "riskBand": "high",
+        "recommendedDisposition": "hospital-admission",
+        "recommendedSetting": "Hospitalise and manage as severe community-acquired pneumonia; for scores 4-5 assess for intensive-care / HDU admission.",
+        "complete": true,
+        "criteria": {
+          "confusion": false,
+          "urea": true,
+          "respiratoryRate": true,
+          "bloodPressure": true,
+          "ageOver65": true
+        },
+        "firedCriteria": [
+          {
+            "id": "R-UREA-01",
+            "criterion": "urea",
+            "points": 1,
+            "category": "curb-65-criterion",
+            "description": "Serum urea > 7 mmol/L (blood urea nitrogen > 19 mg/dL)"
+          },
+          {
+            "id": "R-RESPIRATORY-RATE-01",
+            "criterion": "respiratory-rate",
+            "points": 1,
+            "category": "curb-65-criterion",
+            "description": "Respiratory rate >= 30 breaths per minute"
+          },
+          {
+            "id": "R-BLOOD-PRESSURE-01",
+            "criterion": "blood-pressure",
+            "points": 1,
+            "category": "curb-65-criterion",
+            "description": "Systolic blood pressure < 90 mmHg, or diastolic <= 60 mmHg"
+          },
+          {
+            "id": "R-AGE-01",
+            "criterion": "age",
+            "points": 1,
+            "category": "curb-65-criterion",
+            "description": "Age >= 65 years"
+          },
+          {
+            "id": "R-BAND-01",
+            "criterion": "band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "CURB-65 score 4 — high risk band"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HIGH-SEVERITY-ADMIT-001",
+            "category": "high-severity-admit",
+            "priority": "high",
+            "description": "CURB-65 score 4 — high mortality risk; manage as severe community-acquired pneumonia",
+            "suggestedAction": "Hospitalise and manage as severe CAP: senior review, blood cultures, oxygen, and empirical antibiotics per local policy."
+          },
+          {
+            "id": "F-CONSIDER-ICU-001",
+            "category": "consider-icu",
+            "priority": "high",
+            "description": "CURB-65 score 4 — very high mortality risk",
+            "suggestedAction": "Assess for intensive-care / high-dependency admission and involve critical care early."
+          },
+          {
+            "id": "F-HYPOTENSION-001",
+            "category": "hypotension",
+            "priority": "high",
+            "description": "Hypotension: diastolic 58 mmHg (<= 60) — risk of shock",
+            "suggestedAction": "Reassess perfusion, consider fluid resuscitation and continuous blood-pressure monitoring."
+          }
+        ]
+      }
+    },
+    {
+      "name": "crb-65-urea-not-measured",
+      "description": "Urea answered \"not measured\", age 72 the only positive criterion: CRB-65 is the published score for this, so the result is complete. CRB-65 1, intermediate (it would be low on the CURB-65 scale).",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "sex": "female"
+        },
+        "confusion": {
+          "confusionPresent": "no",
+          "amtScore": 10
+        },
+        "urea": {
+          "ureaMeasured": "no",
+          "ureaMmolL": null
+        },
+        "respiratory": {
+          "respiratoryRate": 18
+        },
+        "bloodPressure": {
+          "systolicBp": 124,
+          "diastolicBp": 78
+        },
+        "age": {
+          "ageYears": 72
+        },
+        "adjuncts": {
+          "oxygenSaturation": 97,
+          "temperatureC": 37.8,
+          "significantComorbidity": "no",
+          "multilobarChanges": "no"
+        },
+        "disposition": {
+          "clinicianOverrideBand": "",
+          "overrideReason": "",
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "confusionScore": 0,
+        "ureaScore": null,
+        "respiratoryRateScore": 0,
+        "bloodPressureScore": 0,
+        "ageScore": 1,
+        "curb65Score": null,
+        "crb65Score": 1,
+        "totalScore": 1,
+        "scoreVariant": "crb-65",
+        "riskBand": "intermediate",
+        "recommendedDisposition": "short-stay-supervised",
+        "recommendedSetting": "Consider short-stay inpatient care or hospital-supervised outpatient treatment.",
+        "complete": true,
+        "criteria": {
+          "confusion": false,
+          "urea": false,
+          "respiratoryRate": false,
+          "bloodPressure": false,
+          "ageOver65": true
+        },
+        "firedCriteria": [
+          {
+            "id": "R-AGE-01",
+            "criterion": "age",
+            "points": 1,
+            "category": "curb-65-criterion",
+            "description": "Age >= 65 years"
+          },
+          {
+            "id": "R-BAND-01",
+            "criterion": "band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "CRB-65 score 1 — intermediate risk band"
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "incomplete-urea-measured-no-value",
+      "description": "Urea said to be measured but no value entered, age 70 the only positive criterion: the low band and the home disposition are withheld, and the flag names the urea value.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "sex": "female"
+        },
+        "confusion": {
+          "confusionPresent": "no",
+          "amtScore": 10
+        },
+        "urea": {
+          "ureaMeasured": "yes",
+          "ureaMmolL": null
+        },
+        "respiratory": {
+          "respiratoryRate": 18
+        },
+        "bloodPressure": {
+          "systolicBp": 124,
+          "diastolicBp": 78
+        },
+        "age": {
+          "ageYears": 70
+        },
+        "adjuncts": {
+          "oxygenSaturation": 97,
+          "temperatureC": 37.8,
+          "significantComorbidity": "no",
+          "multilobarChanges": "no"
+        },
+        "disposition": {
+          "clinicianOverrideBand": "",
+          "overrideReason": "",
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "confusionScore": 0,
+        "ureaScore": null,
+        "respiratoryRateScore": 0,
+        "bloodPressureScore": 0,
+        "ageScore": 1,
+        "curb65Score": null,
+        "crb65Score": null,
+        "totalScore": null,
+        "scoreVariant": "curb-65",
+        "riskBand": "",
+        "recommendedDisposition": "",
+        "recommendedSetting": "Record the missing criteria and re-score before deciding the site of care.",
+        "complete": false,
+        "criteria": {
+          "confusion": false,
+          "urea": false,
+          "respiratoryRate": false,
+          "bloodPressure": false,
+          "ageOver65": true
+        },
+        "firedCriteria": [
+          {
+            "id": "R-AGE-01",
+            "criterion": "age",
+            "points": 1,
+            "category": "curb-65-criterion",
+            "description": "Age >= 65 years"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-CRITERION-001",
+            "category": "incomplete-criterion",
+            "priority": "low",
+            "description": "Missing criterion input(s): serum urea value — the score may understate risk",
+            "suggestedAction": "Record the missing input(s) and re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-high-band-provisional",
+      "description": "Confused, respiratory rate 34, blood pressure 84/50; urea and age not recorded: at least 3, so the high band stands as provisional.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "sex": "female"
+        },
+        "confusion": {
+          "confusionPresent": "yes",
+          "amtScore": 10
+        },
+        "urea": {
+          "ureaMeasured": "",
+          "ureaMmolL": null
+        },
+        "respiratory": {
+          "respiratoryRate": 34
+        },
+        "bloodPressure": {
+          "systolicBp": 84,
+          "diastolicBp": 50
+        },
+        "age": {
+          "ageYears": null
+        },
+        "adjuncts": {
+          "oxygenSaturation": 97,
+          "temperatureC": 37.8,
+          "significantComorbidity": "no",
+          "multilobarChanges": "no"
+        },
+        "disposition": {
+          "clinicianOverrideBand": "",
+          "overrideReason": "",
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "confusionScore": 1,
+        "ureaScore": null,
+        "respiratoryRateScore": 1,
+        "bloodPressureScore": 1,
+        "ageScore": null,
+        "curb65Score": 3,
+        "crb65Score": null,
+        "totalScore": 3,
+        "scoreVariant": "curb-65",
+        "riskBand": "high",
+        "recommendedDisposition": "hospital-admission",
+        "recommendedSetting": "Hospitalise and manage as severe community-acquired pneumonia; for scores 4-5 assess for intensive-care / HDU admission.",
+        "complete": false,
+        "criteria": {
+          "confusion": true,
+          "urea": false,
+          "respiratoryRate": true,
+          "bloodPressure": true,
+          "ageOver65": false
+        },
+        "firedCriteria": [
+          {
+            "id": "R-CONFUSION-01",
+            "criterion": "confusion",
+            "points": 1,
+            "category": "curb-65-criterion",
+            "description": "New-onset mental confusion (AMT <= 8, or new disorientation in person, place, or time)"
+          },
+          {
+            "id": "R-RESPIRATORY-RATE-01",
+            "criterion": "respiratory-rate",
+            "points": 1,
+            "category": "curb-65-criterion",
+            "description": "Respiratory rate >= 30 breaths per minute"
+          },
+          {
+            "id": "R-BLOOD-PRESSURE-01",
+            "criterion": "blood-pressure",
+            "points": 1,
+            "category": "curb-65-criterion",
+            "description": "Systolic blood pressure < 90 mmHg, or diastolic <= 60 mmHg"
+          },
+          {
+            "id": "R-BAND-01",
+            "criterion": "band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "CURB-65 score at least 3 — high risk band"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HIGH-SEVERITY-ADMIT-001",
+            "category": "high-severity-admit",
+            "priority": "high",
+            "description": "CURB-65 score at least 3 — high mortality risk; manage as severe community-acquired pneumonia",
+            "suggestedAction": "Hospitalise and manage as severe CAP: senior review, blood cultures, oxygen, and empirical antibiotics per local policy."
+          },
+          {
+            "id": "F-HYPOTENSION-001",
+            "category": "hypotension",
+            "priority": "high",
+            "description": "Hypotension: systolic 84 mmHg (< 90) and diastolic 50 mmHg (<= 60) — risk of shock",
+            "suggestedAction": "Reassess perfusion, consider fluid resuscitation and continuous blood-pressure monitoring."
+          },
+          {
+            "id": "F-NEW-CONFUSION-001",
+            "category": "new-confusion",
+            "priority": "high",
+            "description": "New-onset confusion recorded — possible sepsis or hypoxia",
+            "suggestedAction": "Consider urgent review; assess airway and neurology, check glucose and oxygenation."
+          },
+          {
+            "id": "F-INCOMPLETE-CRITERION-001",
+            "category": "incomplete-criterion",
+            "priority": "low",
+            "description": "Missing criterion input(s): urea (measured?), age — the score may understate risk",
+            "suggestedAction": "Record the missing input(s) and re-score."
           }
         ]
       }

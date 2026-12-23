@@ -229,21 +229,25 @@
       "types": "./package/engine/blood-loss-rules.d.ts",
       "default": "./package/engine/blood-loss-rules.js"
     },
-    "./engine/clavien-dindo-rules.test": {
-      "types": "./package/engine/clavien-dindo-rules.test.d.ts",
-      "default": "./package/engine/clavien-dindo-rules.test.js"
-    },
     "./engine/clavien-dindo-rules": {
       "types": "./package/engine/clavien-dindo-rules.d.ts",
       "default": "./package/engine/clavien-dindo-rules.js"
+    },
+    "./engine/completeness": {
+      "types": "./package/engine/completeness.d.ts",
+      "default": "./package/engine/completeness.js"
+    },
+    "./engine/composite-grader": {
+      "types": "./package/engine/composite-grader.d.ts",
+      "default": "./package/engine/composite-grader.js"
     },
     "./engine/composite-grader.test": {
       "types": "./package/engine/composite-grader.test.d.ts",
       "default": "./package/engine/composite-grader.test.js"
     },
-    "./engine/composite-grader": {
-      "types": "./package/engine/composite-grader.d.ts",
-      "default": "./package/engine/composite-grader.js"
+    "./engine/context-rules": {
+      "types": "./package/engine/context-rules.d.ts",
+      "default": "./package/engine/context-rules.js"
     },
     "./engine/count-rules": {
       "types": "./package/engine/count-rules.d.ts",

@@ -3,9 +3,52 @@ import { calculateASA } from './composite-grader.js';
 import { createEmptyAssessment } from './factory.js';
 import { ASA_RULES } from './asa-rules.js';
 
+/** A fit adult with every scored item answered. */
+function healthyAdult() {
+  const data = createEmptyAssessment();
+  Object.assign(data.patient, { weightKg: 70, heightCm: 175 });
+  Object.assign(data.vitals, { systolicBp: 118, diastolicBp: 76, spo2Percent: 99 });
+  data.vitals.onRoomAir = 'yes';
+  data.surgery.surgicalSeverity = 'minor';
+  data.airway.mallampatiClass = 'I';
+  for (const key of [
+    'stopbangSnoring',
+    'stopbangTired',
+    'stopbangObservedApnoea',
+    'stopbangPressure',
+    'stopbangBmiGt35',
+    'stopbangAgeGt50',
+    'stopbangNeckGt40',
+    'stopbangMale'
+  ] as const) {
+    data.airway[key] = 'no';
+  }
+  for (const key of [
+    'historyIhd',
+    'historyChf',
+    'historyStrokeTia',
+    'recentMiWithin3Months',
+    'pacemakerOrIcd',
+    'severeValveDysfunction',
+    'activeAngina'
+  ] as const) {
+    data.cardiovascular[key] = 'no';
+  }
+  data.neurological.recentStrokeTia = 'no';
+  Object.assign(data.respiratory, { asthma: 'none', copd: 'none', smokingStatus: 'never' });
+  data.endocrine.diabetesType = 'none';
+  Object.assign(data.renalHepatic, {
+    creatinineUmolL: 78,
+    dialysisStatus: 'none',
+    chronicLiverDisease: 'none'
+  });
+  data.functionalCapacity.clinicalFrailtyScale = 1;
+  return data;
+}
+
 describe('calculateASA', () => {
   it('returns ASA I and low risk for a healthy adult', () => {
-    const data = createEmptyAssessment();
+    const data = healthyAdult();
     const r = calculateASA(data);
     expect(r.computedAsaGrade).toBe('I');
     expect(r.compositeRisk).toBe('low');
@@ -121,7 +164,7 @@ describe('calculateASA', () => {
   });
 
   it('clinician final override is carried through', () => {
-    const data = createEmptyAssessment();
+    const data = healthyAdult();
     data.summary.finalAsaGrade = 'II';
     data.summary.overrideReason = 'Compensated mild CKD';
     const r = calculateASA(data);
@@ -133,5 +176,87 @@ describe('calculateASA', () => {
   it('has unique rule IDs across the ASA catalogue', () => {
     const ids = ASA_RULES.map((r) => r.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe('incomplete assessments', () => {
+  it('withholds every reassuring result from a blank assessment', () => {
+    const r = calculateASA(createEmptyAssessment());
+    expect(r.computedAsaGrade).toBe('');
+    expect(r.compositeRisk).toBe('');
+    expect(r.rcriScore).toBeNull();
+    expect(r.stopbangScore).toBeNull();
+    expect(r.additionalFlags.map((f) => f.flagId)).toEqual(['F-INCOMPLETE']);
+  });
+
+  it('withholds ASA I while one scored item is unanswered, and names it', () => {
+    const data = healthyAdult();
+    data.respiratory.copd = '';
+    const r = calculateASA(data);
+    expect(r.computedAsaGrade).toBe('');
+    expect(r.compositeRisk).toBe('');
+    expect(r.missingItems).toEqual(['COPD']);
+    expect(r.additionalFlags[0].description).toBe('1 scored item not answered: COPD');
+  });
+
+  it('shows a raised grade as provisional', () => {
+    const data = createEmptyAssessment();
+    data.cardiovascular.recentMiWithin3Months = 'yes';
+    const r = calculateASA(data);
+    expect(r.computedAsaGrade).toBe('IV');
+    expect(r.provisional.asa).toBe(true);
+    expect(r.compositeRisk).toBe('high');
+    expect(r.provisional.compositeRisk).toBe(true);
+  });
+
+  it('keeps a STOP-BANG score of 3 or more but withholds a lower partial score', () => {
+    const data = createEmptyAssessment();
+    data.airway.stopbangSnoring = 'yes';
+    data.airway.stopbangTired = 'yes';
+    expect(calculateASA(data).stopbangScore).toBeNull();
+    data.airway.stopbangPressure = 'yes';
+    const r = calculateASA(data);
+    expect(r.stopbangScore).toBe(3);
+    expect(r.provisional.stopbang).toBe(true);
+  });
+
+  it('grades a recent stroke with no day count as ASA IV', () => {
+    const data = healthyAdult();
+    data.neurological.recentStrokeTia = 'yes';
+    expect(calculateASA(data).computedAsaGrade).toBe('IV');
+  });
+});
+
+describe('safety flags on partial answers', () => {
+  const ids = (data: ReturnType<typeof createEmptyAssessment>) =>
+    calculateASA(data).additionalFlags.map((f) => f.flagId);
+
+  it('raises the malignant hyperthermia flag for a family history', () => {
+    const data = healthyAdult();
+    data.airway.familyHistoryAnaestheticComplications = 'yes';
+    data.airway.previousAnaestheticIssues = 'yes';
+    expect(ids(data)).toEqual(['F-MALIGNANT-HYPERTHERMIA', 'F-PREVIOUS-ANAESTHETIC-ISSUE']);
+  });
+
+  it('raises the malignant hyperthermia flag for previous malignant hyperpyrexia', () => {
+    const data = healthyAdult();
+    data.previousAnaesthesiaChecklist.malignantHyperpyrexia = true;
+    expect(ids(data)).toEqual(['F-MALIGNANT-HYPERTHERMIA']);
+  });
+
+  it('does not wait for latex severity, COVID-19 days or room air', () => {
+    const data = healthyAdult();
+    data.allergies.push({
+      allergen: 'Latex',
+      category: 'latex',
+      reactionType: '',
+      reactionSeverity: '',
+      reactionNotes: '',
+      verified: ''
+    });
+    data.respiratory.covidHistory = 'recent';
+    data.vitals.spo2Percent = 90;
+    data.vitals.onRoomAir = '';
+    expect(ids(data)).toEqual(['F-SEVERE-RESPIRATORY', 'F-RECENT-COVID', 'F-LATEX']);
   });
 });

@@ -59,7 +59,8 @@ still describe a critical finding.
 A **critical finding** (an unexpected malignancy, an involved resection margin,
 or any other unexpected significant abnormality) **auto-escalates** Axis D to
 *critical-alert* and raises the `critical-result-alert` flag regardless of the
-other axes. Choose the least-urgent band only when no rule fires.
+other axes. Choose the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Grade note (Axis B differentiation)
 

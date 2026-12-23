@@ -496,7 +496,7 @@ CREATE TABLE united_kingdom_marriage_certificate_application.united_kingdom_marr
         )),
     priority VARCHAR(10) NOT NULL DEFAULT ''
         CHECK (priority IN ('low', 'medium', 'high', '')),
-    description VARCHAR(500) NOT NULL DEFAULT '',
+    description VARCHAR(1000) NOT NULL DEFAULT '',
     suggested_action VARCHAR(500) NOT NULL DEFAULT ''
 );
 

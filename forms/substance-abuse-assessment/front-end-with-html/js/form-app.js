@@ -1,7 +1,7 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { calculateSubstanceGrade } from './substance-grader.js';
 import { emptyAssessment } from './types.js';
-import { auditRiskCategory, auditRiskLabel, bmiCategory, calculateAuditScore, calculateBMI, calculateDastScore, dastRiskCategory, dastRiskLabel, riskLevelClass, riskLevelLabel, substanceGradeLabel } from './utils.js';
+import { auditRiskLabel, bmiCategory, calculateBMI, dastRiskLabel, gradeAudit, gradeDast, provisionalLabel, riskLevelClass, riskLevelLabel, scoreDisplay, substanceGradeLabel } from './utils.js';
 
 // Substance Abuse Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -204,7 +204,7 @@ function textArea(opts) {
 
 function selectInput(opts) {
   const id = opts.section + '-' + opts.field;
-  const current = state[opts.section][opts.field] || '';
+  const current = state[opts.section][opts.field] ?? '';
   const wrapper = document.createElement('div');
   wrapper.className = 'field';
   const options = ['<option value="">— Select —</option>'];
@@ -222,7 +222,7 @@ function selectInput(opts) {
   sel.addEventListener('change', function () {
     let v = sel.value;
     // Coerce numeric AUDIT options back to numbers.
-    if (opts.numeric) v = v === '' ? 0 : Number(v);
+    if (opts.numeric) v = v === '' ? null : Number(v);
     setField(opts.section, opts.field, v);
     clearFieldError(id);
   });
@@ -453,9 +453,9 @@ function renderStep2() {
     label: 'AUDIT total',
     id: 'audit-readout',
     render: function () {
-      const s = calculateAuditScore(state.alcoholUseAudit);
-      return '<strong>' + s + ' / 40</strong> <span class="muted">(' +
-        esc(auditRiskLabel(auditRiskCategory(s))) + ')</span>';
+      const g = gradeAudit(state.alcoholUseAudit);
+      return '<strong>' + esc(scoreDisplay(g.score, g.minimumScore, 40)) + '</strong> <span class="muted">(' +
+        esc(provisionalLabel(auditRiskLabel(g.category), g.provisional)) + ')</span>';
     }
   }));
 
@@ -514,9 +514,9 @@ function renderStep3() {
     label: 'DAST-10 total',
     id: 'dast-readout',
     render: function () {
-      const s = calculateDastScore(state.drugUseDast);
-      return '<strong>' + s + ' / 10</strong> <span class="muted">(' +
-        esc(dastRiskLabel(dastRiskCategory(s))) + ')</span>';
+      const g = gradeDast(state.drugUseDast);
+      return '<strong>' + esc(scoreDisplay(g.score, g.minimumScore, 10)) + '</strong> <span class="muted">(' +
+        esc(provisionalLabel(dastRiskLabel(g.category), g.provisional)) + ')</span>';
     }
   }));
 
@@ -1388,15 +1388,15 @@ function refreshAutoCalculatedReadouts() {
   }
   const audit = document.getElementById('audit-readout');
   if (audit) {
-    const s = calculateAuditScore(state.alcoholUseAudit);
-    audit.innerHTML = '<strong>' + s + ' / 40</strong> <span class="muted">(' +
-      esc(auditRiskLabel(auditRiskCategory(s))) + ')</span>';
+    const g = gradeAudit(state.alcoholUseAudit);
+    audit.innerHTML = '<strong>' + esc(scoreDisplay(g.score, g.minimumScore, 40)) + '</strong> <span class="muted">(' +
+      esc(provisionalLabel(auditRiskLabel(g.category), g.provisional)) + ')</span>';
   }
   const dast = document.getElementById('dast-readout');
   if (dast) {
-    const s = calculateDastScore(state.drugUseDast);
-    dast.innerHTML = '<strong>' + s + ' / 10</strong> <span class="muted">(' +
-      esc(dastRiskLabel(dastRiskCategory(s))) + ')</span>';
+    const g = gradeDast(state.drugUseDast);
+    dast.innerHTML = '<strong>' + esc(scoreDisplay(g.score, g.minimumScore, 10)) + '</strong> <span class="muted">(' +
+      esc(provisionalLabel(dastRiskLabel(g.category), g.provisional)) + ')</span>';
   }
 }
 
@@ -1489,8 +1489,8 @@ function updateProgress() {
       sectionAnswered[section] = (sectionAnswered[section] || 0) + 1;
     }
   }
-  // AUDIT (10 questions) — count as answered if score > 0
-  const auditAnswered = calculateAuditScore(state.alcoholUseAudit) > 0 ? 10 : 0;
+  // AUDIT (10 questions); questions the instrument skips count as answered
+  const auditAnswered = 10 - gradeAudit(state.alcoholUseAudit).unanswered.length;
   sectionTotal['alcoholUseAudit'] = 10;
   sectionAnswered['alcoholUseAudit'] = auditAnswered;
   answered += auditAnswered;
@@ -1677,8 +1677,8 @@ function renderReport() {
   if (!out) return;
 
   const r = lastResult;
-  const auditCatLabel = auditRiskLabel(r.auditRiskCategory);
-  const dastCatLabel = dastRiskLabel(r.dastRiskCategory);
+  const auditCatLabel = provisionalLabel(auditRiskLabel(r.auditRiskCategory), r.auditProvisional);
+  const dastCatLabel = provisionalLabel(dastRiskLabel(r.dastRiskCategory), r.dastProvisional);
 
   const flagsList = r.additionalFlags.length === 0
     ? '<p class="muted">No additional flags raised.</p>'
@@ -1724,14 +1724,14 @@ function renderReport() {
       '<h3>Overall Risk</h3>' +
       '<p class="risk-summary">' +
         '<span class="risk-badge ' + riskLevelClass(r.overallRisk) + '">' +
-          esc(riskLevelLabel(r.overallRisk)) +
+          esc(provisionalLabel(riskLevelLabel(r.overallRisk), r.overallRiskProvisional)) +
         '</span>' +
       '</p>' +
 
       '<h3>AUDIT (Alcohol)</h3>' +
       '<p class="score-summary">' +
         '<span class="score-badge audit-' + esc(r.auditRiskCategory) + '">' +
-          r.auditScore + ' / 40' +
+          esc(scoreDisplay(r.auditScore, r.auditMinimumScore, 40)) +
         '</span>' +
         '<span class="score-label">' + esc(auditCatLabel) + '</span>' +
       '</p>' +
@@ -1739,7 +1739,7 @@ function renderReport() {
       '<h3>DAST-10 (Drug)</h3>' +
       '<p class="score-summary">' +
         '<span class="score-badge dast-' + esc(r.dastRiskCategory) + '">' +
-          r.dastScore + ' / 10' +
+          esc(scoreDisplay(r.dastScore, r.dastMinimumScore, 10)) +
         '</span>' +
         '<span class="score-label">' + esc(dastCatLabel) + '</span>' +
       '</p>' +

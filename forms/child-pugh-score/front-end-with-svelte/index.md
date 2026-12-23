@@ -23,7 +23,7 @@ parameters, each 1-3 points against fixed thresholds (bilirubin 34/50 µmol/L,
 albumin 28/35 g/L, INR 1.7/2.3 with a prothrombin-time-prolongation fallback,
 ascites, encephalopathy), summed to 5-15 and banded into Class A (5-6), B (7-9),
 or C (10-15). Each class fixes one- and two-year survival and peri-operative
-surgical risk. Missing parameters yield a partial total and a completeness flag.
+surgical risk. Class A is withheld until all five parameters are answered.
 Tests in `child-pugh-grader.test.ts`.
 
 ## Stack

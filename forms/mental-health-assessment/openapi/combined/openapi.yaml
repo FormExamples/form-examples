@@ -2367,24 +2367,28 @@ components:
           format: uuid
           description: Foreign key to the parent assessment (unique, enforcing 1:1).
         phq9TotalScore:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: PHQ-9 total score (0-27).
+          description: PHQ-9 total score (0-27). Null while an answer it needs is missing.
         phq9Severity:
           type: string
           enum:
           - minimal
           - mild
           - moderate
-          - moderately_severe
+          - moderately-severe
           - severe
           - ''
-          description: 'PHQ-9 severity: minimal (0-4), mild (5-9), moderate (10-14), moderately_severe
+          description: 'PHQ-9 severity: minimal (0-4), mild (5-9), moderate (10-14), moderately-severe
             (15-19), severe (20-27).'
         gad7TotalScore:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: GAD-7 total score (0-21).
+          description: GAD-7 total score (0-21). Null while an answer it needs is missing.
         gad7Severity:
           type: string
           enum:
@@ -2412,9 +2416,7 @@ components:
       - createdAt
       - updatedAt
       - assessmentId
-      - phq9TotalScore
       - phq9Severity
-      - gad7TotalScore
       - gad7Severity
       - riskLevel
       - gradedAt

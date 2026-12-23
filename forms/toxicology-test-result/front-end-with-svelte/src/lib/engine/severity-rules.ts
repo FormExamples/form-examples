@@ -10,6 +10,7 @@ import {
   CARBOXYHAEMOGLOBIN_TOXIC_PERCENT,
   SALICYLATE_TOXIC_MG_L
 } from './utils';
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Axis B — abnormality severity & structured-reporting category.
@@ -99,6 +100,22 @@ export function gradeSeverity(
     return {
       abnormalitySeverity: 'minor',
       reportingCategory: 'paracetamol-below-treatment-line',
+      firedRules
+    };
+  }
+
+  // No finding grades the severity, but the report is incomplete: "none" is not yet known.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-SEV-INCOMPLETE-01',
+      axis: 'severity',
+      category: 'incomplete-report',
+      description:
+        'No finding that grades severity is recorded, but the report is incomplete; severity withheld.'
+    });
+    return {
+      abnormalitySeverity: '',
+      reportingCategory: '',
       firedRules
     };
   }

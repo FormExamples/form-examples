@@ -1,116 +1,139 @@
 import { describe, it, expect } from 'vitest';
-import { evaluateFitnessToFly } from './composite-grader.js';
+import { evaluateFitness } from './composite-grader.js';
 import { createEmptyAssessment } from './factory.js';
 import { addDaysIso } from './utils.js';
+import type { MedifAssessment } from './types.js';
 
-describe('evaluateFitnessToFly', () => {
-  it('returns `fit` with no rules and no flags for an empty assessment', () => {
-    const data = createEmptyAssessment();
-    const r = evaluateFitnessToFly(data);
-    expect(r.fitnessBand).toBe('fit');
-    expect(r.firedRules).toHaveLength(0);
-    expect(r.safetyFlags).toHaveLength(0);
+const FLIGHT = '2026-09-10';
+const before = (days: number) => addDaysIso(FLIGHT, -days);
+
+/** A signed form with every scored question answered and nothing to declare. */
+function well(change: Partial<MedifAssessment> = {}): MedifAssessment {
+  return {
+    ...createEmptyAssessment(),
+    outboundDate: FLIGHT,
+    passengerSex: 'female',
+    reasonEquipment: 'no',
+    reasonRecentAcuteEvent: 'no',
+    reasonUnstableCondition: 'no',
+    reasonCommunicableDisease: 'no',
+    reasonPregnancy: 'no',
+    reasonMobilityEscort: 'no',
+    reasonPsychiatric: 'no',
+    unstableAngina: 'no',
+    nyhaClass: 'I',
+    restingSpo2Percent: 98,
+    asthmaSeverity: 'none',
+    copdSeverity: 'none',
+    cabinGasRisk: 'none',
+    recentFractureCast: 'no',
+    scubaDivingWithin24h: 'no',
+    isPregnant: 'no',
+    communicableDiseaseStatus: 'none',
+    isolationRequired: 'no',
+    requiresSupplementalOxygen: 'no',
+    requiresPoc: 'no',
+    requiresStretcher: 'no',
+    requiresIncubator: 'no',
+    requiresIvPump: 'no',
+    requiresMedicalEscort: 'no',
+    dangerousGoodsBatteryDeclaration: 'no',
+    physicianDeclaration: 'fit',
+    physicianSignatureDate: before(3),
+    ...change
+  };
+}
+const band = (change: Partial<MedifAssessment>) => evaluateFitness(well(change)).band;
+const ids = (change: Partial<MedifAssessment>) =>
+  evaluateFitness(well(change)).firedRules.map((r) => r.id);
+
+describe('evaluateFitness', () => {
+  it('gives no band to a blank form', () => {
+    const r = evaluateFitness(createEmptyAssessment());
+    expect(r.band).toBe('');
+    expect(r.deskRecommendation).toContain('Complete the form');
+    expect(r.safetyFlags.map((f) => f.id)).toEqual(['F-INCOMPLETE']);
   });
 
-  it('takes the worst band when multiple rules fire (max-grade semantics)', () => {
-    const data = createEmptyAssessment();
-    data.inflightNeeds.requiresMedicalEscort = 'yes'; // fit-with-conditions
-    data.cardiovascular.recentMiDate = addDaysIso(new Date().toISOString().slice(0, 10), -3); // unfit
-    const r = evaluateFitnessToFly(data);
-    expect(r.fitnessBand).toBe('unfit-to-fly');
+  it('is fit when every scored question is answered and no rule fires', () => {
+    const r = evaluateFitness(well());
+    expect(r).toMatchObject({ band: 'fit', provisional: false, missingItems: [], safetyFlags: [] });
   });
 
-  it('flags acute MI within 7 days as unfit-to-fly with a high-priority cardiac flag', () => {
-    const data = createEmptyAssessment();
-    data.cardiovascular.recentMiDate = addDaysIso(new Date().toISOString().slice(0, 10), -2);
-    const r = evaluateFitnessToFly(data);
-    expect(r.fitnessBand).toBe('unfit-to-fly');
-    expect(r.safetyFlags.some((f) => f.flagId === 'F-CARDIAC-MI-7')).toBe(true);
+  it('withholds fit while one scored question is unanswered', () => {
+    const r = evaluateFitness(well({ isolationRequired: '' }));
+    expect(r.band).toBe('');
+    expect(r.missingItems).toEqual(['isolation required']);
   });
 
-  it('classifies singleton pregnancy > 36 weeks as unfit-to-fly', () => {
-    const data = createEmptyAssessment();
-    data.pregnancy.isPregnant = 'yes';
-    data.pregnancy.pregnancyType = 'singleton';
-    data.pregnancy.gestationWeeks = 37;
-    const r = evaluateFitnessToFly(data);
-    expect(r.fitnessBand).toBe('unfit-to-fly');
-    expect(r.safetyFlags.some((f) => f.category === 'obstetric')).toBe(true);
+  it('shows a raised band as provisional while questions are unanswered', () => {
+    const r = evaluateFitness(well({ requiresStretcher: 'yes', isolationRequired: '' }));
+    expect(r).toMatchObject({ band: 'requires-review', provisional: true });
   });
 
-  it('classifies singleton pregnancy 28–36 weeks as requires-review', () => {
-    const data = createEmptyAssessment();
-    data.pregnancy.isPregnant = 'yes';
-    data.pregnancy.pregnancyType = 'singleton';
-    data.pregnancy.gestationWeeks = 30;
-    const r = evaluateFitnessToFly(data);
-    expect(r.fitnessBand).toBe('requires-review');
+  it.each([
+    ['pneumothorax recorded as a trapped-gas risk', { cabinGasRisk: 'pneumothorax' as const }],
+    ['pneumothorax 13 days before the flight', { recentPneumothoraxDate: before(13) }],
+    ['isolation required', { isolationRequired: 'yes' as const }],
+    ['a physician declaration of unfit', { physicianDeclaration: 'unfit' as const }],
+    ['infectious disease', { communicableDiseaseStatus: 'infectious' as const }],
+    ['myocardial infarction 6 days before the flight', { recentMiDate: before(6) }],
+    ['unstable angina', { unstableAngina: 'yes' as const }],
+    ['haemoglobin 74', { haemoglobinGPerL: 74 }],
+    ['resting SpO2 84', { restingSpo2Percent: 84 }],
+    ['a failed hypoxic challenge', { hypoxicChallengeResult: 'fail' as const }],
+    ['scuba diving', { scubaDivingWithin24h: 'yes' as const }],
+    [
+      'singleton pregnancy at 37 weeks',
+      { isPregnant: 'yes' as const, pregnancyType: 'singleton' as const, gestationWeeks: 37 }
+    ],
+    [
+      'twin pregnancy at 33 weeks',
+      { isPregnant: 'yes' as const, pregnancyType: 'twins' as const, gestationWeeks: 33 }
+    ],
+    ['abdominal gas with no surgery date', { cabinGasRisk: 'intra-abdominal-gas' as const }]
+  ])('is unfit to fly with %s', (_name, change) => {
+    expect(band(change)).toBe('unfit-to-fly');
   });
 
-  it('flags severe anaemia (Hb < 75) as unfit-to-fly', () => {
-    const data = createEmptyAssessment();
-    data.cabinMeds.haemoglobinGPerL = 70;
-    const r = evaluateFitnessToFly(data);
-    expect(r.fitnessBand).toBe('unfit-to-fly');
-    expect(r.safetyFlags.some((f) => f.flagId === 'F-ANAEMIA-SEVERE')).toBe(true);
+  it('measures intervals to the flight date, not to today', () => {
+    expect(ids({ recentMiDate: before(7) })).not.toContain('R-CARDIAC-ACUTE-MI-7D');
+    expect(ids({ recentStrokeDate: before(13) })).toEqual(['R-EVENT-STROKE-14D']);
+    expect(ids({ recentStrokeDate: before(14) })).toEqual([]);
   });
 
-  it('flags SpO2 < 85 % on room air as unfit-to-fly', () => {
-    const data = createEmptyAssessment();
-    data.respiratory.restingSpo2Percent = 82;
-    const r = evaluateFitnessToFly(data);
-    expect(r.fitnessBand).toBe('unfit-to-fly');
+  it('uses the surgical site for the recovery window', () => {
+    expect(ids({ lastSurgeryDate: before(13), lastSurgerySite: 'Laparotomy' })).toEqual([
+      'R-EVENT-LAPAROTOMY-14D'
+    ]);
+    expect(ids({ lastSurgeryDate: before(20), lastSurgerySite: 'Thoracotomy' })).toEqual([
+      'R-EVENT-THORACIC-21D'
+    ]);
+    expect(ids({ lastSurgeryDate: before(13), lastSurgerySite: 'Knee' })).toEqual([]);
   });
 
-  it('flags oxygen flow > 4 L/min as requires-review', () => {
-    const data = createEmptyAssessment();
-    data.inflightNeeds.requiresSupplementalOxygen = 'yes';
-    data.inflightNeeds.oxygenFlowRateLpm = 6;
-    const r = evaluateFitnessToFly(data);
-    expect(r.fitnessBand).toBe('requires-review');
-    expect(r.safetyFlags.some((f) => f.flagId === 'F-OXYGEN-HIGH-FLOW')).toBe(true);
+  it('needs review 7 to 14 days after an uncomplicated infarction', () => {
+    expect(ids({ recentMiDate: before(8) })).toEqual(['R-CARDIAC-MI-14D']);
+    expect(ids({ recentMiDate: before(15) })).toEqual([]);
   });
 
-  it('classifies oxygen flow at 2 L/min as fit-with-conditions', () => {
-    const data = createEmptyAssessment();
-    data.inflightNeeds.requiresSupplementalOxygen = 'yes';
-    data.inflightNeeds.oxygenFlowRateLpm = 2;
-    const r = evaluateFitnessToFly(data);
-    expect(r.fitnessBand).toBe('fit-with-conditions');
+  it('needs review when the physician cannot decide', () => {
+    expect(band({ physicianDeclaration: 'unable-to-determine' })).toBe('requires-review');
   });
 
-  it('flags intra-abdominal gas as unfit-to-fly with high-priority gas-expansion flag', () => {
-    const data = createEmptyAssessment();
-    data.recentEvents.cabinGasRisk = 'intra-abdominal-gas';
-    const r = evaluateFitnessToFly(data);
-    expect(r.fitnessBand).toBe('unfit-to-fly');
-    expect(r.safetyFlags.some((f) => f.category === 'gas-expansion')).toBe(true);
+  it('grades oxygen by flow rate', () => {
+    expect(band({ requiresSupplementalOxygen: 'yes', oxygenFlowRateLpm: 4 })).toBe(
+      'fit-with-conditions'
+    );
+    expect(band({ requiresSupplementalOxygen: 'yes', oxygenFlowRateLpm: 5 })).toBe(
+      'requires-review'
+    );
   });
 
-  it('classifies active communicable disease as unfit-to-fly', () => {
-    const data = createEmptyAssessment();
-    data.communicable.communicableDiseaseStatus = 'infectious';
-    const r = evaluateFitnessToFly(data);
-    expect(r.fitnessBand).toBe('unfit-to-fly');
-  });
-
-  it('classifies scuba diving within 24 hours as unfit-to-fly', () => {
-    const data = createEmptyAssessment();
-    data.recentEvents.scubaDivingWithin24h = 'yes';
-    const r = evaluateFitnessToFly(data);
-    expect(r.fitnessBand).toBe('unfit-to-fly');
-  });
-
-  it('produces a valid-until ISO date 14 days after signature', () => {
-    const data = createEmptyAssessment();
-    data.physician.signatureDate = '2026-05-01';
-    const r = evaluateFitnessToFly(data);
-    expect(r.validUntil).toBe('2026-05-15');
-  });
-
-  it('produces a desk recommendation matching the band', () => {
-    const data = createEmptyAssessment();
-    const r = evaluateFitnessToFly(data);
-    expect(r.deskRecommendation.toLowerCase()).toContain('proceed');
+  it('is valid for ten days after signature, and needs a new signature after that', () => {
+    expect(evaluateFitness(well({ physicianSignatureDate: '2026-09-07' })).validUntil).toBe(
+      '2026-09-17'
+    );
+    expect(ids({ physicianSignatureDate: before(11) })).toEqual(['R-COMP-FORM-EXPIRED']);
   });
 });

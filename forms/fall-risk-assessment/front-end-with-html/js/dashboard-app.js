@@ -230,8 +230,8 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="mfs-score">${esc(row.mfsScore)}/125</span></td>
-      <td><span class="severity-badge ${severityClass(row.severity)}">${esc(row.severity)}</span></td>
+      <td><span class="mfs-score">${row.mfsScore === null ? 'Incomplete' : `${esc(row.mfsScore)}/125`}</span></td>
+      <td><span class="severity-badge ${severityClass(row.severity)}">${esc(row.severity || 'Incomplete')}</span></td>
       <td><span class="ward-badge">${esc(row.ward)}</span></td>
       <td>
         <span class="anticoagulant-badge ${row.anticoagulant ? 'anticoagulant-yes' : 'anticoagulant-no'}">

@@ -17,9 +17,10 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   careSetting: CareSetting;
-  cageScore: number;
-  resultBand: ResultBand;
-  positiveScreen: boolean;
+  cageScore: number | null;
+  resultBand: ResultBand | '';
+  /** null while the screen is incomplete and undecided. */
+  positiveScreen: boolean | null;
   flagCount: number;
 }
 
@@ -112,7 +113,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     careSetting: s.data.context.careSetting,
     cageScore: g.cageScore,
     resultBand: g.resultBand,
-    positiveScreen: g.thresholdMet === 'yes',
+    positiveScreen: g.thresholdMet === '' ? null : g.thresholdMet === 'yes',
     flagCount: g.flaggedIssues.length
   };
 });

@@ -1,53 +1,13 @@
 import { browser } from '$app/env';
-import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
+import { emptyAssessment } from '#lib/engine/factory.js';
+import type { AssessmentData, AssessmentReport } from '#lib/engine/types.js';
 
-/** localStorage draft key for a given assessment id (defaults to `new`). */
+/**
+ * localStorage draft key for a given assessment id (defaults to `new`). v2: the
+ * state now has the shape of the HTML form, so a v1 draft cannot be read.
+ */
 function storageKey(id: string): string {
-  return `medical-language-speaking-assessment-for-english.front-end-with-svelte.${id || 'new'}.v1`;
-}
-
-/** A blank OET speaking assessment with all fields at their unanswered defaults. */
-export function createDefaultAssessment(): AssessmentData {
-  return {
-    candidateDetails: {
-      candidateNumber: '',
-      firstName: '',
-      lastName: '',
-      dateOfTest: '',
-      profession: '',
-      firstLanguage: '',
-      testVenue: '',
-      assessorName: ''
-    },
-    rolePlay1: {
-      setting: '',
-      patientRole: '',
-      candidateTask: '',
-      notes: '',
-      completed: ''
-    },
-    rolePlay2: {
-      setting: '',
-      patientRole: '',
-      candidateTask: '',
-      notes: '',
-      completed: ''
-    },
-    linguisticCriteria: {
-      intelligibility: null,
-      fluency: null,
-      appropriatenessOfLanguage: null,
-      resourcesOfGrammarAndExpression: null
-    },
-    clinicalCommunication: {
-      relationshipBuilding: null,
-      understandingPatientPerspective: null,
-      providingStructure: null,
-      informationGathering: null,
-      informationGiving: null,
-      examinerComments: ''
-    }
-  };
+  return `medical-language-speaking-assessment-for-english.front-end-with-svelte.${id || 'new'}.v2`;
 }
 
 /**
@@ -56,8 +16,8 @@ export function createDefaultAssessment(): AssessmentData {
  * keyed by assessment id so each record edits independently.
  */
 class AssessmentStore {
-  data = $state<AssessmentData>(createDefaultAssessment());
-  result = $state<GradingResult | null>(null);
+  data = $state<AssessmentData>(emptyAssessment());
+  result = $state<AssessmentReport | null>(null);
   currentStep = $state(1);
   /**
    * The id of the record currently loaded into the store (`new`
@@ -107,7 +67,7 @@ class AssessmentStore {
    *
    * The data is merged in place (nested object identities preserved) rather
    * than reassigned, so step components that captured a section reference
-   * (e.g. `const d = assessment.data.candidateDetails`) stay bound to live state.
+   * (e.g. `const d = assessment.data.candidate`) stay bound to live state.
    */
   loadForId(id: string, seed?: AssessmentData) {
     const key = id || 'new';
@@ -130,7 +90,7 @@ class AssessmentStore {
     }
     deepAssign(
       this.data as unknown as Record<string, unknown>,
-      (draft ?? seed ?? createDefaultAssessment()) as unknown as Record<string, unknown>
+      (draft ?? seed ?? emptyAssessment()) as unknown as Record<string, unknown>
     );
   }
 
@@ -138,7 +98,7 @@ class AssessmentStore {
     this.hadDraftAtLoad = false;
     deepAssign(
       this.data as unknown as Record<string, unknown>,
-      createDefaultAssessment() as unknown as Record<string, unknown>
+      emptyAssessment() as unknown as Record<string, unknown>
     );
     this.result = null;
     this.currentStep = 1;

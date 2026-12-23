@@ -1,3 +1,5 @@
+import { unansweredSafetyItems } from './rules.js';
+
 // Flagged-issue detection (safety flags). Independent of the completeness
 // status (which the grader produces), this module raises clinician-facing
 // safety flags per spec §5, each with a priority. The highest priority present
@@ -229,6 +231,21 @@ function detectFlaggedIssues(data, grade) {
         'One or more ASEPTIC domains are undocumented — the examination is partial',
       suggestedAction:
         'Complete the outstanding domains so the mental state record is whole.'
+    });
+  }
+
+  // ─── Unanswered safety questions (MODERATE) ────────────────
+  // One finding documents a whole domain, so a documented domain can still have
+  // its safety question blank.
+  const unanswered = unansweredSafetyItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'F-INCOMPLETE-002',
+      category: 'incomplete',
+      priority: 'moderate',
+      description: `Safety questions not answered: ${unanswered.join(', ')}`,
+      suggestedAction:
+        'Ask and record these before relying on the risk indicator; no reassuring level is given until then.'
     });
   }
 

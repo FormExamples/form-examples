@@ -144,9 +144,32 @@
  */
 
 /**
- * @typedef {Object} GradingResult
- * @property {number} mmseScore
- * @property {string} mmseCategoryLabel
+ * @typedef {'Normal cognition' | 'Mild cognitive impairment' | 'Severe cognitive impairment'} MMSECategory
+ */
+
+/**
+ * @typedef {Object} MMSEDomainScore
+ * @property {string} domain
+ * @property {number | null} scored - null while an item is unanswered
+ * @property {number} highest - the most the domain could still score
+ * @property {number} max
+ */
+
+/**
+ * @typedef {Object} MMSEScore
+ * @property {number | null} mmseScore - 0-30, null until all 30 items are answered
+ * @property {number} highestTotal - correct items plus unanswered items
+ * @property {number} answeredCount
+ * @property {MMSECategory | ''} mmseCategoryLabel
+ * @property {boolean} provisional - category already certain to be at least this severe
+ */
+
+/**
+ * @typedef {MMSEScore & GradingDetail} GradingResult
+ */
+
+/**
+ * @typedef {Object} GradingDetail
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp
@@ -264,29 +287,48 @@ function calculateAge(dob) {
 }
 
 /**
- * MMSE score category label.
- *   24-30 = Normal cognition
- *   18-23 = Mild cognitive impairment
- *   10-17 = Moderate cognitive impairment
- *    0-9  = Severe cognitive impairment
+ * MMSE category (Tombaugh and McIntyre, 1992): 24-30 normal cognition, 18-23
+ * mild impairment, 0-17 severe impairment.
  * @param {number} score
+ * @returns {MMSECategory}
  */
 function mmseCategory(score) {
   if (score >= 24) return 'Normal cognition';
   if (score >= 18) return 'Mild cognitive impairment';
-  if (score >= 10) return 'Moderate cognitive impairment';
   return 'Severe cognitive impairment';
 }
 
-/**
- * CSS modifier class for the MMSE total badge.
- * @param {number} score
- */
-function mmseCategoryClass(score) {
-  if (score >= 24) return 'cat-normal';
-  if (score >= 18) return 'cat-mild';
-  if (score >= 10) return 'cat-moderate';
-  return 'cat-severe';
+/** The MMSE category as shown to the reader. */
+function mmseCategoryText(category, provisional) {
+  if (category === '') return 'Incomplete';
+  return provisional ? `At least: ${category}` : category;
 }
 
-export { emptyAssessment, calculateAge, mmseCategory, mmseCategoryClass };
+/** The MMSE total as shown to the reader. */
+function mmseScoreText(result) {
+  if (result.mmseScore !== null) return `${result.mmseScore} / 30`;
+  return result.provisional ? `At most ${result.highestTotal} / 30` : 'No total';
+}
+
+/** CSS modifier class for the MMSE total badge. */
+function mmseCategoryClass(category) {
+  switch (category) {
+    case 'Normal cognition':
+      return 'cat-normal';
+    case 'Mild cognitive impairment':
+      return 'cat-mild';
+    case 'Severe cognitive impairment':
+      return 'cat-severe';
+    default:
+      return '';
+  }
+}
+
+export {
+  emptyAssessment,
+  calculateAge,
+  mmseCategory,
+  mmseCategoryClass,
+  mmseCategoryText,
+  mmseScoreText
+};

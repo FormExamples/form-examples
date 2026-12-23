@@ -23,7 +23,7 @@
     //   - ArrowLeft: scrolls left by `step`
     //   - Home: scrolls to the start
     //   - End: scrolls to the end
-    //   - Keyboard scrolling is immediate when the system or page requests reduced motion
+    //   - All scrolling is smooth; honour prefers-reduced-motion in the consumer's CSS (scroll-behavior) if needed
     //
     // Accessibility:
     //   - role="region" with aria-label makes it a named landmark
@@ -66,33 +66,27 @@
         ),
     );
 
-    function onkeydown(event: KeyboardEvent & { currentTarget: HTMLDivElement }) {
-        restProps.onkeydown?.(event);
-        if (
-            event.target !== event.currentTarget ||
-            event.defaultPrevented ||
-            event.isComposing ||
-            event.keyCode === 229 ||
-            event.altKey ||
-            event.ctrlKey ||
-            event.metaKey
-        )
-            return;
-        if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
-        const el = event.currentTarget;
-        const doc = el.ownerDocument;
-        const view = doc.defaultView;
-        const reduced =
-            doc.documentElement.dataset.motion === "reduce" ||
-            view?.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-        const behavior = reduced ? "instant" : "smooth";
-        event.preventDefault();
-        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-            el.scrollBy({ left: event.key === "ArrowRight" ? step : -step, behavior });
-        } else {
-            const rtl = view?.getComputedStyle(el).direction === "rtl";
-            const end = rtl ? -el.scrollWidth : el.scrollWidth;
-            el.scrollTo({ left: event.key === "Home" ? 0 : end, behavior });
+    let scrollerEl: HTMLDivElement | undefined = $state(undefined);
+
+    function onkeydown(event: KeyboardEvent) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const el = scrollerEl!;
+        if (event.key === "ArrowRight") {
+            event.preventDefault();
+            el.scrollBy({ left: step, behavior: "smooth" });
+        } else if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            el.scrollBy({ left: -step, behavior: "smooth" });
+        } else if (event.key === "Home") {
+            event.preventDefault();
+            el.scrollTo({ left: 0, behavior: "smooth" });
+        } else if (event.key === "End") {
+            event.preventDefault();
+            el.scrollTo({
+                left: getComputedStyle(el).direction === "rtl" ? -el.scrollWidth : el.scrollWidth,
+                behavior: "smooth",
+            });
         }
     }
 </script>
@@ -100,12 +94,13 @@
 <!-- HorizontalScroller.svelte -->
 <!-- svelte-ignore a11y_no_noninteractive_tabindex (a scrollable region must be keyboard-focusable (axe scrollable-region-focusable)) -->
 <div
+    bind:this={scrollerEl}
     class={["horizontal-scroller", className]}
     role="region"
     aria-label={label}
     tabindex="0"
-    {...restProps}
     {onkeydown}
+    {...restProps}
 >
     {@render children?.()}
 </div>

@@ -1,6 +1,6 @@
 import { calculateASRS } from './asrs-grader.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { adhdSubtypeLabel, asrsClassificationClass, asrsClassificationLabel, asrsFrequencyLabel, emptyAssessment } from './types.js';
+import { asrsClassificationClass, asrsClassificationLabel, asrsFrequencyLabel, asrsScoreText, emptyAssessment } from './types.js';
 
 // Attention Deficit Assessment — patient wizard (vanilla JavaScript, no build).
 //
@@ -1062,15 +1062,6 @@ function priorityClass(priority) {
   }
 }
 
-function classificationClassFor(c) {
-  switch (c) {
-    case 'highly-likely': return 'flag-high';
-    case 'likely': return 'flag-medium';
-    case 'possible': return 'flag-low';
-    default: return '';
-  }
-}
-
 function renderReport() {
   if (!lastResult) return;
   const out = document.getElementById('report');
@@ -1079,8 +1070,7 @@ function renderReport() {
   const {
     asrsTotal, partAScore, partBScore,
     inattentiveSubscore, hyperactiveImpulsiveSubscore,
-    partAScreenerPositive, shadedCount,
-    classification, subtype, firedRules,
+    shadedCount, classification, provisional, firedRules,
     additionalFlags, timestamp
   } = lastResult;
 
@@ -1103,7 +1093,6 @@ function renderReport() {
       <th scope="row">${esc(r.id)}</th>
       <td>${esc(r.domain)}</td>
       <td>${esc(r.description)}</td>
-      <td>${esc(asrsClassificationLabel(r.classification))}</td>
     </tr>
   `).join('');
 
@@ -1116,7 +1105,6 @@ function renderReport() {
             <th scope="col">ID</th>
             <th scope="col">Domain</th>
             <th scope="col">Description</th>
-            <th scope="col">Classification</th>
           </tr>
         </thead>
         <tbody>${ruleRows}</tbody>
@@ -1130,14 +1118,13 @@ function renderReport() {
         <p class="muted">Generated ${esc(new Date(timestamp).toLocaleString())}</p>
       </header>
 
-      <h3>ASRS Classification</h3>
+      <h3>ASRS Part A Screening Result</h3>
       <p class="act-summary">
-        <span class="act-score-badge ${asrsClassificationClass(classification)}">${esc(asrsClassificationLabel(classification))}</span>
-        <span class="control-level">Subtype: ${esc(adhdSubtypeLabel(subtype))}</span>
+        <span class="act-score-badge ${asrsClassificationClass(classification)}">${esc(asrsClassificationLabel(classification, provisional))}</span>
       </p>
       <p class="muted">
-        Part A screener: <strong>${partAScreenerPositive ? 'positive' : 'negative'}</strong>
-        (${shadedCount} of 6 items in shaded range; threshold &gt;= 4).
+        ${shadedCount} of 6 Part A answers in the shaded range; 4 or more is a positive screen.
+        The scores below have no published cut-off and do not change this result.
       </p>
 
       <h3>Scores</h3>
@@ -1146,11 +1133,11 @@ function renderReport() {
           <tr><th>Score</th><th>Value</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">ASRS total</th><td>${asrsTotal} / 72</td></tr>
-          <tr><th scope="row">Part A score</th><td>${partAScore} / 24</td></tr>
-          <tr><th scope="row">Part B score</th><td>${partBScore} / 48</td></tr>
-          <tr><th scope="row">Inattentive subscore</th><td>${inattentiveSubscore} / 32</td></tr>
-          <tr><th scope="row">Hyperactive-impulsive subscore</th><td>${hyperactiveImpulsiveSubscore} / 40</td></tr>
+          <tr><th scope="row">ASRS total</th><td>${asrsScoreText(asrsTotal, 72)}</td></tr>
+          <tr><th scope="row">Part A score</th><td>${asrsScoreText(partAScore, 24)}</td></tr>
+          <tr><th scope="row">Part B score</th><td>${asrsScoreText(partBScore, 48)}</td></tr>
+          <tr><th scope="row">Inattentive subscore</th><td>${asrsScoreText(inattentiveSubscore, 36)}</td></tr>
+          <tr><th scope="row">Hyperactive-impulsive subscore</th><td>${asrsScoreText(hyperactiveImpulsiveSubscore, 36)}</td></tr>
         </tbody>
       </table>
 

@@ -1,67 +1,39 @@
 import { allergyRules } from './allergy-rules.js';
+import { findMissingItems } from './completeness.js';
 import { calculateAllergyBurdenScore } from './types.js';
 
-// Allergy severity grader. Pure functions: take an `AssessmentData` object,
-// evaluate every classification rule, and return the maximum severity level
-// among all fired rules plus the audit trail of fired rules and the weighted
-// allergy burden score.
-//
-// Severity levels (ascending): mild < moderate < severe.
-// `mild` is the default when no rules fire (no significant allergic
-// conditions).
+const SEVERITY_ORDER = { '': 0, mild: 1, moderate: 2, severe: 3 };
 
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').SeverityLevel} SeverityLevel
- * @typedef {import('./types.js').FiredRule} FiredRule
+ * The severity is the highest level among the rules that fire. With no rule above
+ * mild it is mild, but only when every question that could raise it is answered.
  */
+export function calculateAllergySeverity(data) {
+  const firedRules = allergyRules
+    .filter((rule) => rule.evaluate(data))
+    .map(({ id, category, description, severityLevel }) => ({
+      id,
+      category,
+      description,
+      severityLevel
+    }));
+  const missingItems = findMissingItems(data);
 
-/**
- * Evaluate every severity rule against the assessment data and produce the
- * overall severity level plus per-rule audit trail.
- *
- * @param {AssessmentData} data
- * @returns {{ severityLevel: SeverityLevel, firedRules: FiredRule[] }}
- */
-function calculateAllergySeverity(data) {
-  /** @type {FiredRule[]} */
-  const firedRules = [];
-
-  for (const rule of allergyRules) {
-    try {
-      if (rule.evaluate(data)) {
-        firedRules.push({
-          id: rule.id,
-          category: rule.category,
-          description: rule.description,
-          severityLevel: rule.severityLevel
-        });
-      }
-    } catch (e) {
-      console.warn(`Allergy rule ${rule.id} evaluation failed:`, e);
-    }
+  let level = 'mild';
+  for (const rule of firedRules) {
+    if (SEVERITY_ORDER[rule.severityLevel] > SEVERITY_ORDER[level]) level = rule.severityLevel;
   }
 
-  /** @type {SeverityLevel} */
-  let severityLevel = 'mild';
-  if (firedRules.some((r) => r.severityLevel === 'severe')) {
-    severityLevel = 'severe';
-  } else if (firedRules.some((r) => r.severityLevel === 'moderate')) {
-    severityLevel = 'moderate';
-  } else if (firedRules.some((r) => r.severityLevel === 'mild')) {
-    severityLevel = 'mild';
-  }
-
-  return { severityLevel, firedRules };
+  const incomplete = missingItems.length > 0;
+  return {
+    severityLevel: incomplete && level === 'mild' ? '' : level,
+    provisional: incomplete && level === 'moderate',
+    missingItems,
+    firedRules
+  };
 }
 
-/**
- * Calculate the allergy burden score for the assessment.
- * @param {AssessmentData} data
- * @returns {number}
- */
-function calculateAllergyBurden(data) {
+/** The allergy burden score: the allergies recorded so far, weighted by severity. */
+export function calculateAllergyBurden(data) {
   return calculateAllergyBurdenScore(data);
 }
-
-export { calculateAllergySeverity, calculateAllergyBurden };

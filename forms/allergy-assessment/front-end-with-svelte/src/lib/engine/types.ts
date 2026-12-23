@@ -180,7 +180,11 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
+  /** `''` = withheld because a question that matters is blank. */
   severityLevel: SeverityLevel;
+  /** True when a blank answer could still raise the severity. */
+  provisional: boolean;
+  missingItems: string[];
   allergyBurdenScore: number;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];

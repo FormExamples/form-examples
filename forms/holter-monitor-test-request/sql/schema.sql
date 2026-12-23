@@ -263,6 +263,7 @@ CREATE TABLE holter_monitor_test_request.holter_monitor_test_request (
     known_arrhythmia VARCHAR(30) NOT NULL DEFAULT ''
         CHECK (known_arrhythmia IN ('none', 'atrial-fibrillation', 'svt', 'vt', 'heart-block', 'other', '')),
     recent_stroke_tia BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
     relevant_medications VARCHAR(1000) NOT NULL DEFAULT '',
 
     -- Requester / triage
@@ -329,6 +330,8 @@ COMMENT ON COLUMN holter_monitor_test_request.holter_monitor_test_request.known_
     'Known arrhythmia: none, atrial-fibrillation, svt, vt, heart-block, other.';
 COMMENT ON COLUMN holter_monitor_test_request.holter_monitor_test_request.recent_stroke_tia IS
     'Whether the patient has had a recent stroke or TIA (AF-detection driver).';
+COMMENT ON COLUMN holter_monitor_test_request.holter_monitor_test_request.screen_complete IS
+    'Every question behind the clinical-priority band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN holter_monitor_test_request.holter_monitor_test_request.relevant_medications IS
     'Relevant current medications (e.g. rate-control, antiarrhythmics, QT-prolonging drugs).';
 COMMENT ON COLUMN holter_monitor_test_request.holter_monitor_test_request.urgency IS
@@ -441,7 +444,7 @@ CREATE TABLE holter_monitor_test_request.holter_monitor_test_request_grade_rule 
 
     holter_monitor_test_request_grade_id UUID NOT NULL
         REFERENCES holter_monitor_test_request.holter_monitor_test_request_grade(id) ON DELETE CASCADE,
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     axis VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (axis IN ('appropriateness', 'urgency', 'completeness', 'priority', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

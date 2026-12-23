@@ -9,7 +9,8 @@ import {
   regionLabel,
   indicationLabel,
   lateralityLabel,
-  symptomDurationLabel
+  symptomDurationLabel,
+  atLeast
 } from '#lib/engine/utils.js';
 
 type Margin = [number, number, number, number];
@@ -77,9 +78,12 @@ export function buildPdfDocument(
             [
               field(
                 'A. Appropriateness',
-                `${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore}/9)`
+                `${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore ?? '–'}/9)`
               ),
-              field('B. Procedural risk', proceduralRiskLabel(result.proceduralRiskBand))
+              field(
+                'B. Procedural risk',
+                atLeast(proceduralRiskLabel(result.proceduralRiskBand), result.provisional)
+              )
             ],
             [
               field('C. Request completeness', `${result.completenessPercent}%`),

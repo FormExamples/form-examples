@@ -17,7 +17,7 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   careSetting: CareSetting;
-  totalScore: number;
+  totalScore: number | null;
   scoreVariant: ScoreVariant;
   riskBand: RiskBand;
   admitFlag: boolean;
@@ -137,7 +137,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     totalScore: g.totalScore,
     scoreVariant: g.scoreVariant,
     riskBand: g.riskBand,
-    admitFlag: g.totalScore >= 3,
+    admitFlag: g.totalScore !== null && g.totalScore >= 3,
     flagCount: g.flaggedIssues.length
   };
 });

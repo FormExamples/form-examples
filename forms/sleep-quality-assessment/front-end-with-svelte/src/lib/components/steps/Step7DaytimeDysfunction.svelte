@@ -12,6 +12,13 @@
     { value: 'three-or-more-week', label: 'Three or more times a week' }
   ];
 
+  const problemOptions = [
+    { value: 'no-problem', label: 'No problem at all' },
+    { value: 'slight-problem', label: 'Only a very slight problem' },
+    { value: 'somewhat-problem', label: 'Somewhat of a problem' },
+    { value: 'big-problem', label: 'A very big problem' }
+  ];
+
   const yesNo = [
     { value: 'yes', label: 'Yes' },
     { value: 'no', label: 'No' }
@@ -30,7 +37,7 @@
   <RadioGroup
     label="During the past month, how much of a problem has it been for you to keep up enough enthusiasm to get things done?"
     name="enthusiasmProblem"
-    options={frequencyOptions}
+    options={problemOptions}
     bind:value={d.enthusiasmProblem}
     required
   />

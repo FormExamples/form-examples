@@ -1,7 +1,7 @@
 {
   "engine": "front-end-with-html",
   "graderHint": "gradeBhutani",
-  "note": "Realistic filled-in states in the classifier's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. The measured (ageHours, TSB) point is banded against the interpolated Bhutani percentile tracks; at 24 h the term tracks are p40=101, p75=135, p95=169 µmol/L.",
+  "note": "Realistic filled-in states in the classifier's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`; it was worked out by hand first from spec/index.md §4. At 24 h the nomogram tracks are 4.9 / 6.1 / 7.8 mg/dL (83.8 / 104.3 / 133.4 µmol/L).",
   "personas": [
     {
       "name": "low-zone-reassuring",
@@ -40,15 +40,17 @@
         "ageHours": 24,
         "riskZone": "low",
         "percentileBand": "<40",
-        "p40": 101,
-        "p75": 135,
-        "p95": 169,
+        "p40": 83.8,
+        "p75": 104.3,
+        "p95": 133.4,
         "gestationBand": "term",
         "phototherapyThreshold": 200,
-        "exchangeThreshold": 250,
+        "exchangeThreshold": 300,
         "abovePhototherapy": false,
         "aboveExchange": false,
         "outOfRange": false,
+        "missingItems": [],
+        "provisional": false,
         "firedRiskFactors": [
           {
             "id": "exclusiveBreastfeeding",
@@ -59,25 +61,33 @@
           {
             "id": "R-ZONE-LOW-01",
             "category": "zone-lookup",
-            "description": "TSB 80 µmol/L at 24 h vs tracks p40=101, p75=135, p95=169 µmol/L → low zone (<40 percentile)"
+            "description": "TSB 80 µmol/L at 24 h vs tracks p40=83.8, p75=104.3, p95=133.4 µmol/L → low zone (<40 percentile)"
           },
           {
             "id": "R-PHOTOTHERAPY-THRESHOLD-01",
             "category": "phototherapy-threshold",
-            "description": "Phototherapy threshold (term) at 24 h = 200 µmol/L → TSB is below threshold"
+            "description": "Phototherapy threshold (gestation 38 weeks or more) at 24 h = 200 µmol/L → TSB is below threshold"
           },
           {
             "id": "R-EXCHANGE-THRESHOLD-01",
             "category": "exchange-threshold",
-            "description": "Exchange-transfusion threshold (term) at 24 h = 250 µmol/L → TSB is below threshold"
+            "description": "Exchange-transfusion threshold (gestation 38 weeks or more) at 24 h = 300 µmol/L → TSB is below threshold"
           }
         ],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-RISK-FACTORS-001",
+            "category": "risk-factors",
+            "priority": "medium",
+            "description": "1 recognised risk factor(s) present: Exclusively breastfed",
+            "suggestedAction": "Lower the effective threshold for concern and reassess sooner; correlate with the treatment thresholds."
+          }
+        ]
       }
     },
     {
       "name": "high-intermediate-zone",
-      "description": "Term infant, 24 h old, TSB 150 µmol/L (between the 75th and 95th percentiles) — high-intermediate risk zone with feeding and sibling-jaundice risk factors.",
+      "description": "Term infant, 24 h old, TSB 120 µmol/L (between the 75th and 95th percentiles) — high-intermediate risk zone with feeding and sibling-jaundice risk factors.",
       "state": {
         "context": {
           "clinicianName": "S Ahmed",
@@ -93,7 +103,7 @@
         },
         "measurement": {
           "ageHours": 24,
-          "totalSerumBilirubinUmolL": 150,
+          "totalSerumBilirubinUmolL": 120,
           "measurementMethod": "serum"
         },
         "riskFactors": {
@@ -112,15 +122,17 @@
         "ageHours": 24,
         "riskZone": "high-intermediate",
         "percentileBand": "75-95",
-        "p40": 101,
-        "p75": 135,
-        "p95": 169,
+        "p40": 83.8,
+        "p75": 104.3,
+        "p95": 133.4,
         "gestationBand": "term",
         "phototherapyThreshold": 200,
-        "exchangeThreshold": 250,
+        "exchangeThreshold": 300,
         "abovePhototherapy": false,
         "aboveExchange": false,
         "outOfRange": false,
+        "missingItems": [],
+        "provisional": false,
         "firedRiskFactors": [
           {
             "id": "previousSiblingJaundice",
@@ -135,20 +147,35 @@
           {
             "id": "R-ZONE-HIGH-INTERMEDIATE-01",
             "category": "zone-lookup",
-            "description": "TSB 150 µmol/L at 24 h vs tracks p40=101, p75=135, p95=169 µmol/L → high-intermediate zone (75-95 percentile)"
+            "description": "TSB 120 µmol/L at 24 h vs tracks p40=83.8, p75=104.3, p95=133.4 µmol/L → high-intermediate zone (75-95 percentile)"
           },
           {
             "id": "R-PHOTOTHERAPY-THRESHOLD-01",
             "category": "phototherapy-threshold",
-            "description": "Phototherapy threshold (term) at 24 h = 200 µmol/L → TSB is below threshold"
+            "description": "Phototherapy threshold (gestation 38 weeks or more) at 24 h = 200 µmol/L → TSB is below threshold"
           },
           {
             "id": "R-EXCHANGE-THRESHOLD-01",
             "category": "exchange-threshold",
-            "description": "Exchange-transfusion threshold (term) at 24 h = 250 µmol/L → TSB is below threshold"
+            "description": "Exchange-transfusion threshold (gestation 38 weeks or more) at 24 h = 300 µmol/L → TSB is below threshold"
           }
         ],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-RISK-FACTORS-001",
+            "category": "risk-factors",
+            "priority": "medium",
+            "description": "2 recognised risk factor(s) present: Previous sibling with neonatal jaundice; Exclusively breastfed",
+            "suggestedAction": "Lower the effective threshold for concern and reassess sooner; correlate with the treatment thresholds."
+          },
+          {
+            "id": "F-HIGH-INTERMEDIATE-ZONE-001",
+            "category": "high-risk-zone",
+            "priority": "medium",
+            "description": "TSB in the 75th–95th percentile band (high-intermediate zone) — increased probability of subsequent significant hyperbilirubinaemia",
+            "suggestedAction": "Closer surveillance and earlier re-measurement of TSB."
+          }
+        ]
       }
     },
     {
@@ -188,15 +215,17 @@
         "ageHours": 24,
         "riskZone": "high",
         "percentileBand": ">=95",
-        "p40": 101,
-        "p75": 135,
-        "p95": 169,
+        "p40": 83.8,
+        "p75": 104.3,
+        "p95": 133.4,
         "gestationBand": "term",
         "phototherapyThreshold": 200,
-        "exchangeThreshold": 250,
+        "exchangeThreshold": 300,
         "abovePhototherapy": true,
         "aboveExchange": false,
         "outOfRange": false,
+        "missingItems": [],
+        "provisional": false,
         "firedRiskFactors": [
           {
             "id": "previousSiblingJaundice",
@@ -219,20 +248,292 @@
           {
             "id": "R-ZONE-HIGH-01",
             "category": "zone-lookup",
-            "description": "TSB 210 µmol/L at 24 h vs tracks p40=101, p75=135, p95=169 µmol/L → high zone (>=95 percentile)"
+            "description": "TSB 210 µmol/L at 24 h vs tracks p40=83.8, p75=104.3, p95=133.4 µmol/L → high zone (>=95 percentile)"
           },
           {
             "id": "R-PHOTOTHERAPY-THRESHOLD-01",
             "category": "phototherapy-threshold",
-            "description": "Phototherapy threshold (term) at 24 h = 200 µmol/L → TSB is at or above threshold"
+            "description": "Phototherapy threshold (gestation 38 weeks or more) at 24 h = 200 µmol/L → TSB is at or above threshold"
           },
           {
             "id": "R-EXCHANGE-THRESHOLD-01",
             "category": "exchange-threshold",
-            "description": "Exchange-transfusion threshold (term) at 24 h = 250 µmol/L → TSB is below threshold"
+            "description": "Exchange-transfusion threshold (gestation 38 weeks or more) at 24 h = 300 µmol/L → TSB is below threshold"
           }
         ],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-ABOVE-PHOTOTHERAPY-001",
+            "category": "above-phototherapy",
+            "priority": "high",
+            "description": "TSB 210 µmol/L is at or above the phototherapy threshold (200 µmol/L, for this gestation and age)",
+            "suggestedAction": "Start phototherapy per the gestation-specific NICE chart and repeat the TSB within 4–6 hours."
+          },
+          {
+            "id": "F-HIGH-RISK-ZONE-001",
+            "category": "high-risk-zone",
+            "priority": "high",
+            "description": "TSB is at or above the 95th percentile for age (high-risk zone) — highest probability of subsequent significant hyperbilirubinaemia",
+            "suggestedAction": "Ensure timely re-testing, review against the treatment thresholds, and arrange close follow-up."
+          },
+          {
+            "id": "F-RISK-FACTORS-001",
+            "category": "risk-factors",
+            "priority": "medium",
+            "description": "4 recognised risk factor(s) present: Previous sibling with neonatal jaundice; Exclusively breastfed; Significant bruising or cephalohaematoma; Blood-group incompatibility or positive DAT",
+            "suggestedAction": "Lower the effective threshold for concern and reassess sooner; correlate with the treatment thresholds."
+          }
+        ]
+      }
+    },
+    {
+      "name": "nice-28-weeks-phototherapy",
+      "description": "Reference case from the NICE CG98 formula: 28 weeks, 96 h, TSB 220 µmol/L. Phototherapy line 28 × 10 − 100 = 180; exchange line 28 × 10 = 280. At or above phototherapy, below exchange. The nomogram does not cover this gestation.",
+      "state": {
+        "context": {
+          "clinicianName": "S Ahmed",
+          "clinicianRole": "midwife",
+          "assessedAt": "2025-06-02T09:30",
+          "careSetting": "neonatal-unit"
+        },
+        "identification": {
+          "infantIdentifier": "NB-0004",
+          "sex": "female",
+          "bornAt": "2025-05-29T09:30",
+          "gestationalAgeWeeks": 28
+        },
+        "measurement": {
+          "ageHours": 96,
+          "totalSerumBilirubinUmolL": 220,
+          "measurementMethod": "serum"
+        },
+        "riskFactors": {
+          "pretermUnder38": "yes",
+          "previousSiblingJaundice": "no",
+          "exclusiveBreastfeeding": "no",
+          "bruising": "no",
+          "bloodGroupIncompatibility": "no",
+          "earlyOnsetUnder24h": "no"
+        },
+        "note": {
+          "clinicalNote": "Preterm baby on the neonatal unit."
+        }
+      },
+      "expected": {
+        "ageHours": 96,
+        "riskZone": null,
+        "percentileBand": null,
+        "p40": null,
+        "p75": null,
+        "p95": null,
+        "gestationBand": "28",
+        "phototherapyThreshold": 180,
+        "exchangeThreshold": 280,
+        "abovePhototherapy": true,
+        "aboveExchange": false,
+        "outOfRange": false,
+        "missingItems": [],
+        "provisional": false,
+        "firedRiskFactors": [
+          {
+            "id": "pretermUnder38",
+            "label": "Gestational age below 38 weeks"
+          }
+        ],
+        "firedRules": [
+          {
+            "id": "R-PHOTOTHERAPY-THRESHOLD-01",
+            "category": "phototherapy-threshold",
+            "description": "Phototherapy threshold (gestation 28 weeks) at 96 h = 180 µmol/L → TSB is at or above threshold"
+          },
+          {
+            "id": "R-EXCHANGE-THRESHOLD-01",
+            "category": "exchange-threshold",
+            "description": "Exchange-transfusion threshold (gestation 28 weeks) at 96 h = 280 µmol/L → TSB is below threshold"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ABOVE-PHOTOTHERAPY-001",
+            "category": "above-phototherapy",
+            "priority": "high",
+            "description": "TSB 220 µmol/L is at or above the phototherapy threshold (180 µmol/L, for this gestation and age)",
+            "suggestedAction": "Start phototherapy per the gestation-specific NICE chart and repeat the TSB within 4–6 hours."
+          },
+          {
+            "id": "F-RISK-FACTORS-001",
+            "category": "risk-factors",
+            "priority": "medium",
+            "description": "1 recognised risk factor(s) present: Gestational age below 38 weeks",
+            "suggestedAction": "Lower the effective threshold for concern and reassess sooner; correlate with the treatment thresholds."
+          },
+          {
+            "id": "F-GESTATION-OUTSIDE-NOMOGRAM-001",
+            "category": "other",
+            "priority": "low",
+            "description": "The nomogram covers babies born at 35 weeks or more — no risk zone is assigned at 28 weeks",
+            "suggestedAction": "Use the gestation-specific treatment thresholds, not a risk zone."
+          }
+        ]
+      }
+    },
+    {
+      "name": "nice-term-48h-phototherapy-not-exchange",
+      "description": "Reference case from the NICE CG98 threshold table: 40 weeks, 48 h, TSB 360 µmol/L. Phototherapy line 250, exchange line 450. Phototherapy, not exchange transfusion.",
+      "state": {
+        "context": {
+          "clinicianName": "S Ahmed",
+          "clinicianRole": "midwife",
+          "assessedAt": "2025-06-02T09:30",
+          "careSetting": "postnatal-ward"
+        },
+        "identification": {
+          "infantIdentifier": "NB-0005",
+          "sex": "female",
+          "bornAt": "2025-05-31T09:30",
+          "gestationalAgeWeeks": 40
+        },
+        "measurement": {
+          "ageHours": 48,
+          "totalSerumBilirubinUmolL": 360,
+          "measurementMethod": "serum"
+        },
+        "riskFactors": {
+          "pretermUnder38": "no",
+          "previousSiblingJaundice": "no",
+          "exclusiveBreastfeeding": "yes",
+          "bruising": "no",
+          "bloodGroupIncompatibility": "no",
+          "earlyOnsetUnder24h": "no"
+        },
+        "note": {
+          "clinicalNote": "Jaundiced to the legs."
+        }
+      },
+      "expected": {
+        "ageHours": 48,
+        "riskZone": "high",
+        "percentileBand": ">=95",
+        "p40": 147.1,
+        "p75": 184.7,
+        "p95": 225.7,
+        "gestationBand": "term",
+        "phototherapyThreshold": 250,
+        "exchangeThreshold": 450,
+        "abovePhototherapy": true,
+        "aboveExchange": false,
+        "outOfRange": false,
+        "missingItems": [],
+        "provisional": false,
+        "firedRiskFactors": [
+          {
+            "id": "exclusiveBreastfeeding",
+            "label": "Exclusively breastfed"
+          }
+        ],
+        "firedRules": [
+          {
+            "id": "R-ZONE-HIGH-01",
+            "category": "zone-lookup",
+            "description": "TSB 360 µmol/L at 48 h vs tracks p40=147.1, p75=184.7, p95=225.7 µmol/L → high zone (>=95 percentile)"
+          },
+          {
+            "id": "R-PHOTOTHERAPY-THRESHOLD-01",
+            "category": "phototherapy-threshold",
+            "description": "Phototherapy threshold (gestation 38 weeks or more) at 48 h = 250 µmol/L → TSB is at or above threshold"
+          },
+          {
+            "id": "R-EXCHANGE-THRESHOLD-01",
+            "category": "exchange-threshold",
+            "description": "Exchange-transfusion threshold (gestation 38 weeks or more) at 48 h = 450 µmol/L → TSB is below threshold"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ABOVE-PHOTOTHERAPY-001",
+            "category": "above-phototherapy",
+            "priority": "high",
+            "description": "TSB 360 µmol/L is at or above the phototherapy threshold (250 µmol/L, for this gestation and age)",
+            "suggestedAction": "Start phototherapy per the gestation-specific NICE chart and repeat the TSB within 4–6 hours."
+          },
+          {
+            "id": "F-HIGH-RISK-ZONE-001",
+            "category": "high-risk-zone",
+            "priority": "high",
+            "description": "TSB is at or above the 95th percentile for age (high-risk zone) — highest probability of subsequent significant hyperbilirubinaemia",
+            "suggestedAction": "Ensure timely re-testing, review against the treatment thresholds, and arrange close follow-up."
+          },
+          {
+            "id": "F-RISK-FACTORS-001",
+            "category": "risk-factors",
+            "priority": "medium",
+            "description": "1 recognised risk factor(s) present: Exclusively breastfed",
+            "suggestedAction": "Lower the effective threshold for concern and reassess sooner; correlate with the treatment thresholds."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-gestation-missing",
+      "description": "Partly answered: 24 h, TSB 80 µmol/L, gestational age blank. The threshold line is unknown, so nothing reassuring is shown.",
+      "state": {
+        "context": {
+          "clinicianName": "S Ahmed",
+          "clinicianRole": "midwife",
+          "assessedAt": "2025-06-02T09:30",
+          "careSetting": "postnatal-ward"
+        },
+        "identification": {
+          "infantIdentifier": "NB-0006",
+          "sex": "female",
+          "bornAt": "2025-06-01T09:30",
+          "gestationalAgeWeeks": null
+        },
+        "measurement": {
+          "ageHours": 24,
+          "totalSerumBilirubinUmolL": 80,
+          "measurementMethod": "serum"
+        },
+        "riskFactors": {
+          "pretermUnder38": "no",
+          "previousSiblingJaundice": "no",
+          "exclusiveBreastfeeding": "",
+          "bruising": "no",
+          "bloodGroupIncompatibility": "no",
+          "earlyOnsetUnder24h": "no"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "ageHours": 24,
+        "riskZone": null,
+        "percentileBand": null,
+        "p40": 83.8,
+        "p75": 104.3,
+        "p95": 133.4,
+        "gestationBand": "",
+        "phototherapyThreshold": null,
+        "exchangeThreshold": null,
+        "abovePhototherapy": null,
+        "aboveExchange": null,
+        "outOfRange": false,
+        "missingItems": [
+          "gestational age (weeks)"
+        ],
+        "provisional": false,
+        "firedRiskFactors": [],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Missing input(s): gestational age (weeks) — the result is incomplete",
+            "suggestedAction": "Record the missing input(s) and re-classify."
+          }
+        ]
       }
     }
   ]

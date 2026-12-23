@@ -2134,10 +2134,12 @@ components:
           - carer-support-respite
           - carer-mental-health-screen
           - incomplete
+          - moderate-to-severe-burden
+          - high-global-burden
           - other
           - ''
           description: 'Flag category: severe-burden, carer-support-respite, carer-mental-health-screen,
-            incomplete, or other.'
+            incomplete, moderate-to-severe-burden, high-global-burden, or other.'
         priority:
           type: string
           enum:

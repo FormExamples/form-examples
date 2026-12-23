@@ -1,4 +1,4 @@
-<!ELEMENT bronchoscopy_test_request (id,created_at,updated_at,deleted_at,patient_id,clinician_id,status,site_name,setting,referral_date,requested_by_date,procedure,primary_indication,clinical_question,relevant_history,symptom_haemoptysis,symptom_cough,symptom_breathlessness,symptom_weight_loss,imaging_findings,taking_anticoagulant,anticoagulant_agent,taking_antiplatelet,antiplatelet_agent,platelet_count,oxygen_dependent,asa_grade,sedation,urgency,supervising_consultant,requester_contact,notes)>
+<!ELEMENT bronchoscopy_test_request (id,created_at,updated_at,deleted_at,patient_id,clinician_id,status,site_name,setting,referral_date,requested_by_date,procedure,primary_indication,clinical_question,relevant_history,symptom_haemoptysis,symptom_cough,symptom_breathlessness,symptom_weight_loss,imaging_findings,taking_anticoagulant,anticoagulant_agent,taking_antiplatelet,antiplatelet_agent,platelet_count,oxygen_dependent,asa_grade,sedation,haemodynamically_unstable,screen_complete,urgency,supervising_consultant,requester_contact,notes)>
 <!ATTLIST bronchoscopy_test_request xmlns CDATA #FIXED "https://formexamples.github.io/bronchoscopy-test-request/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -28,6 +28,8 @@
 <!ELEMENT oxygen_dependent (#PCDATA)>
 <!ELEMENT asa_grade (#PCDATA)>
 <!ELEMENT sedation (#PCDATA)>
+<!ELEMENT haemodynamically_unstable (#PCDATA)>
+<!ELEMENT screen_complete (#PCDATA)>
 <!ELEMENT urgency (#PCDATA)>
 <!ELEMENT supervising_consultant (#PCDATA)>
 <!ELEMENT requester_contact (#PCDATA)>

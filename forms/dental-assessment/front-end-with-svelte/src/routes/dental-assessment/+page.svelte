@@ -7,6 +7,7 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">Dental Assessment</h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/dental-assessment/{plural}/new"
@@ -25,8 +26,8 @@
     >
       <h2 class="text-lg font-semibold">Clinician dashboard</h2>
       <p class="mt-2 text-sm text-base-content/70">
-        Browse assessed patients with their computed DMFT score and caries-risk category, and filter
-        by category and periodontal status.
+        Browse assessed patients with their computed DMFT score and caries-experience group, and
+        filter by category and periodontal status.
       </p>
       <span class="mt-4 inline-block text-sm font-semibold text-primary">Open the dashboard →</span>
     </a>
@@ -41,7 +42,7 @@
           Capture a structured oral-health profile — demographics, chief complaint, dental history,
           DMFT assessment, periodontal assessment, oral examination, medical history, current
           medications, and radiographic findings — and produce a graded report — DMFT score,
-          caries-risk category, and flagged issues — to support dental review.
+          caries-experience group, and flagged issues — to support dental review.
         </dd>
       </div>
       <div>

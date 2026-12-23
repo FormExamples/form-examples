@@ -12,28 +12,25 @@
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
     <YesNoField
       label="In-flight medical equipment requested"
-      bind:value={store.data.reasons.reasonEquipment}
+      bind:value={store.data.reasonEquipment}
     />
     <YesNoField
       label="Recent acute event (MI, stroke, surgery, fracture)"
-      bind:value={store.data.reasons.reasonRecentAcuteEvent}
+      bind:value={store.data.reasonRecentAcuteEvent}
     />
     <YesNoField
       label="Unstable or potentially decompensating condition"
-      bind:value={store.data.reasons.reasonUnstableCondition}
+      bind:value={store.data.reasonUnstableCondition}
     />
-    <YesNoField
-      label="Communicable disease"
-      bind:value={store.data.reasons.reasonCommunicableDisease}
-    />
-    <YesNoField label="Late-stage pregnancy" bind:value={store.data.reasons.reasonPregnancy} />
+    <YesNoField label="Communicable disease" bind:value={store.data.reasonCommunicableDisease} />
+    <YesNoField label="Late-stage pregnancy" bind:value={store.data.reasonPregnancy} />
     <YesNoField
       label="Mobility assistance or escort"
-      bind:value={store.data.reasons.reasonMobilityEscort}
+      bind:value={store.data.reasonMobilityEscort}
     />
     <YesNoField
       label="Recent psychiatric event requiring clearance"
-      bind:value={store.data.reasons.reasonPsychiatric}
+      bind:value={store.data.reasonPsychiatric}
     />
   </div>
 </section>

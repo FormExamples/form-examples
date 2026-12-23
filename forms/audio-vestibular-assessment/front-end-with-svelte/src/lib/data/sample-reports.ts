@@ -17,7 +17,7 @@ export interface DashboardRow {
   assessedDate: string;
   betterEarPta: number | null;
   hearingLossGrade: HearingLossGrade;
-  dhiTotal: number;
+  dhiTotal: number | null;
   dhiHandicapLevel: DhiHandicapLevel;
   vestibularFlag: boolean;
   flagCount: number;
@@ -107,7 +107,8 @@ function mildHearing(): AssessmentData {
     rombergTest: 'normal',
     nystagmus: 'none'
   };
-  // Mild DHI: a handful of "sometimes" answers (total ~20).
+  // Mild DHI: ten "sometimes" answers, the rest "no" (total 20).
+  setDhi(d, 'no');
   ['q1', 'q4', 'q11', 'q13', 'q17', 'q25', 'q2', 'q10', 'q3', 'q7'].forEach(
     (q) => (d.dizzinessHandicapInventory[q] = 'sometimes')
   );

@@ -94,4 +94,22 @@ const timiRules = [
   }
 ];
 
-export { timiRules };
+/** The seven criteria that are still unanswered, by name.
+ * @param {import('./types.js').AssessmentData} data
+ * @returns {string[]}
+ */
+function missingInputs(data) {
+  const missing = [];
+  if (data.riskProfile.ageOver65 === '') missing.push('age >= 65');
+  if (data.riskProfile.threeOrMoreCadRiskFactors === '') missing.push('>= 3 coronary risk factors');
+  if (data.cardiacHistory.knownCadStenosis === '') missing.push('known CAD (stenosis >= 50%)');
+  if (data.cardiacHistory.aspirinUsePrior7Days === '') missing.push('aspirin use in prior 7 days');
+  if (data.presentation.twoOrMoreAnginaEpisodes24h === '') {
+    missing.push('>= 2 anginal episodes in 24 h');
+  }
+  if (data.investigations.stDeviation === '') missing.push('ST deviation');
+  if (data.investigations.positiveCardiacMarker === '') missing.push('positive cardiac marker');
+  return missing;
+}
+
+export { missingInputs, timiRules };

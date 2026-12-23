@@ -21,6 +21,7 @@ function createRoutineRequest(): UrinalysisRequest {
   r.specimen.specimenCollected = 'yes';
   r.triage.urgency = 'routine';
   r.triage.setting = 'community';
+  r.context.screenComplete = true;
   return r;
 }
 
@@ -32,6 +33,7 @@ function createHaematuriaRequest(): UrinalysisRequest {
   r.tests.microscopyCultureSensitivity = true;
   r.tests.cytology = true;
   r.symptoms.symptomVisibleHaematuria = true;
+  r.context.screenComplete = true;
   return r;
 }
 
@@ -41,6 +43,7 @@ function createPyelonephritisRequest(): UrinalysisRequest {
   r.tests.microscopyCultureSensitivity = true;
   r.symptoms.symptomFever = true;
   r.symptoms.symptomLoinPain = true;
+  r.context.screenComplete = true;
   return r;
 }
 
@@ -154,5 +157,27 @@ describe('Urinalysis test request flag detection', () => {
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((x, y) => order[x] - order[y]);
     expect(priorities).toEqual(sorted);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('withholds the pre-analytical band from a blank request', () => {
+    const g = calculateGrade(createDefaultRequest());
+    expect(g.preanalyticalBand).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(g.recommendation).not.toBe('accept');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-PREANALYTICAL-INCOMPLETE')).toBe(true);
+    expect(g.firedRules.some((r) => r.ruleId === 'R-PREANALYTICAL-OK')).toBe(false);
+    expect(g.appropriatenessScore).toBeNull();
+    expect(g.appropriatenessBand).toBe('');
+    expect(g.flags.some((f) => f.flagId === 'F-UNANSWERED-001')).toBe(true);
+  });
+
+  it('shows a raised band at once, marked provisional', () => {
+    const r = createDefaultRequest();
+    r.tests.twentyFourHourCollection = true;
+    const g = calculateGrade(r);
+    expect(g.preanalyticalBand).toBe('caution');
+    expect(g.provisional).toBe(true);
   });
 });

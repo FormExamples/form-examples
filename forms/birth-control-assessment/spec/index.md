@@ -16,13 +16,49 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-- **Instrument**: UK Medical Eligibility Criteria (UK MEC) for Contraceptive Use
-- **Range**: UK MEC Category 1-4
+- **Instrument**: UK Medical Eligibility Criteria for Contraceptive Use, UKMEC 2016,
+  amended September 2019 (FSRH). UKMEC 2025 has since replaced it: check the current
+  edition before clinical use
+- **Range**: UK MEC Category 1-4 for each of six methods
 - **Categories**:
   - UK MEC 1: No restriction for use of the contraceptive method
   - UK MEC 2: Advantages of using the method generally outweigh the theoretical or proven risks
   - UK MEC 3: Theoretical or proven risks usually outweigh the advantages of using the method
   - UK MEC 4: Unacceptable health risk if the contraceptive method is used
+- **Combined hormonal contraception (CHC)**: UK MEC has one column for the pill, the
+  patch and the vaginal ring. The engine's `coc` result covers all three
+- **Overall risk**: this form's own summary word for the highest category of any
+  method (1 low, 2 moderate, 3 high, 4 critical). It is not part of UK MEC
+
+A method's category is the highest that any answer gives it. The full table is in
+[`doc/eligibility-criteria.md`](../doc/eligibility-criteria.md); both engines must hold the
+same rows (`mec-rules`). A row fires one rule for each category it gives, with the methods
+that have that category.
+
+Rules that follow from this form's questions:
+
+- **Broad questions.** Some questions cover several UK MEC rows, for example "cirrhosis"
+  without its severity. The engine uses the most restrictive row that the answer could mean,
+  and the rule text names the lower category that may apply.
+- **Measured values count.** A blood pressure of 140/90 or over is used even when the
+  hypertension question is blank or "no".
+- **Starting a method.** Categories are those for starting. The form does not record a current
+  method, so where continuing has a higher category the rule text says so.
+- **Drug interactions are flags.** UKMEC 2016 gives them no category.
+
+**Unanswered questions** follow [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md):
+
+- No answer is filled in for the patient: every field starts blank.
+- A method whose category could still rise is not final. UK MEC 1 is withheld and shows as
+  "Incomplete"; UK MEC 2 or 3 shows as "At least MEC n"; UK MEC 4 is final.
+- The overall risk follows the same rule and is `''` when withheld.
+- `FLAG-INCOMPLETE-001` lists the unanswered questions. Safety flags do not wait for them.
+- A blank "weeks since giving birth" means no birth in the last 6 months, unless the patient
+  is breastfeeding.
+
+Source: FSRH, *UK Medical Eligibility Criteria for Contraceptive Use, UKMEC 2016 (amended
+September 2019)*, summary table:
+<https://www.cosrh.org/Common/Uploaded%20files/documents/fsrh-ukmec-summary-september-2019.pdf>.
 
 ## 4. Inputs and outputs
 

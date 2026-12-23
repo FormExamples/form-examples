@@ -64,7 +64,8 @@ identical across every front-end and the back-end.
 identified **vertebral fracture** **auto-escalates** Axis D to *urgent /
 critical-alert*, raises the `abnormal-requiring-action` / `urgent-referral`
 flag, and recommends a fracture-risk treatment review regardless of the other
-axes. Choose the least-urgent band only when no rule fires.
+axes. Choose the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ## Conventions
 

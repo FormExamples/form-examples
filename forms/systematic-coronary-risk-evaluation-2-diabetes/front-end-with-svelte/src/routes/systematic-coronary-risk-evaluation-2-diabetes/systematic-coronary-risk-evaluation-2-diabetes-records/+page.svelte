@@ -45,9 +45,16 @@
 
     {
       id: 'riskCategory',
-      header: '10-yr CVD risk',
+      header: 'Risk category',
       sortable: true,
-      format: fmt((v: string) => riskCategoryLabel(v))
+      format: fmt((v: string) => riskCategoryLabel(v)),
+      emptyValue: 'Incomplete'
+    },
+    {
+      id: 'tenYearRisk',
+      header: '10-yr risk',
+      sortable: true,
+      format: fmt((v: number) => `${v.toFixed(1)}%`)
     },
     {
       id: 'hba1cMmolMol',

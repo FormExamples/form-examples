@@ -81,8 +81,16 @@ export function burdenBandLabel(band: BurdenBand): string {
     case 'high':
       return 'High burden';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Burden band for display; "At least" while a missing answer could raise it. */
+export function burdenBandDisplay(result: {
+  burdenBand: BurdenBand;
+  provisional: boolean;
+}): string {
+  return `${result.provisional ? 'At least ' : ''}${burdenBandLabel(result.burdenBand)}`;
 }
 
 /** Lily-token colour utility classes for the burden-band badge/banner. */
@@ -109,7 +117,7 @@ export function polypharmacyBandLabel(band: PolypharmacyBand): string {
     case 'hyperpolypharmacy':
       return 'Hyperpolypharmacy (10 or more regular)';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
@@ -121,7 +129,7 @@ export function anticholinergicBandLabel(band: AnticholinergicBand): string {
     case 'significant':
       return 'Significant (ACB 3 or more)';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 

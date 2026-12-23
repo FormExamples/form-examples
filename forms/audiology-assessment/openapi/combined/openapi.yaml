@@ -1742,8 +1742,9 @@ components:
           - moderately_severe
           - severe
           - profound
+          - ''
           description: 'Right ear hearing level grade: normal, mild, moderate, moderately_severe, severe,
-            or profound.'
+            or profound. Empty while an answer it needs is missing.'
         leftHearingGrade:
           type: string
           enum:
@@ -1753,8 +1754,9 @@ components:
           - moderately_severe
           - severe
           - profound
+          - ''
           description: 'Left ear hearing level grade: normal, mild, moderate, moderately_severe, severe,
-            or profound.'
+            or profound. Empty while an answer it needs is missing.'
         overallHearingGrade:
           type: string
           enum:
@@ -1764,7 +1766,9 @@ components:
           - moderately_severe
           - severe
           - profound
-          description: Overall hearing level grade based on the better ear PTA.
+          - ''
+          description: Overall hearing level grade based on the better ear PTA. Empty while an answer
+            it needs is missing.
         gradedAt:
           type: string
           format: date-time

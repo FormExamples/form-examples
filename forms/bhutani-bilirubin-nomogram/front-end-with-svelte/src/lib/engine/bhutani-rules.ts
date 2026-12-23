@@ -1,176 +1,123 @@
-// Tabulated Bhutani nomogram percentile curves and NICE gestation-specific
-// treatment-threshold curves, plus the linear-interpolation helpers and
-// gestation-band selector used by the classifier in `bhutani-grader.ts`.
+// Reference data for the Bhutani nomogram (prediction) and the NICE CG98
+// treatment thresholds (treatment signal), with the interpolation helpers used
+// by the classifier in `bhutani-grader.ts`.
 //
-// Unlike an additive score, the Bhutani instrument is a *classification*: a
-// measured point (age-in-hours, TSB) is banded against interpolated percentile
-// tracks (prediction), and the same point is compared with interpolated
-// treatment-threshold curves (treatment signal). This file holds the reference
-// data — nothing here mutates state or performs I/O.
+// The two are independent. The nomogram places a measured point (age in hours,
+// TSB) between percentile tracks. The NICE thresholds depend on gestational age
+// as well as age in hours. This file holds the reference data and pure lookups.
 //
-// All TSB values are micromoles per litre (µmol/L, UK/SI convention). The
-// percentile anchors are digitised from the Bhutani 1999 hour-specific
-// predischarge nomogram (mg/dL × 17.1); the treatment thresholds are digitised
-// from the NICE CG98 gestation-specific phototherapy and exchange-transfusion
-// graphs. Values are clinically representative anchor points; the engine
-// linearly interpolates between them.
+// TSB is in micromoles per litre (µmol/L).
 
-// ─── Nomogram domain (spec §4) ──────────────────────────────────
-/** Lowest defined age on the nomogram (hours). */
-export const AGE_MIN_HOURS = 0;
-/** Highest defined age on the nomogram (hours, ≈ 7 days). */
-export const AGE_MAX_HOURS = 168;
-
-/** [ageHours, p40, p75, p95] in µmol/L; monotonic in age. */
-type PercentileAnchor = [number, number, number, number];
-/** [ageHours, thresholdUmolL]. */
-type ThresholdAnchor = [number, number];
+/** [x, y] anchor, sorted ascending by x. */
+type Anchor = [number, number];
 
 // ─── Bhutani percentile tracks (prediction) ─────────────────────
-// The engine interpolates each track at the measured age, then bands the
-// measured TSB.
-export const PERCENTILE_ANCHORS: PercentileAnchor[] = [
-  //  age   p40   p75   p95
-  [0, 34, 60, 86],
-  [12, 74, 101, 121],
-  [24, 101, 135, 169],
-  [36, 130, 169, 214],
-  [48, 147, 195, 245],
-  [60, 162, 215, 272],
-  [72, 174, 231, 291],
-  [84, 183, 241, 304],
-  [96, 190, 248, 315],
-  [120, 198, 257, 328],
-  [144, 202, 262, 335],
-  [168, 205, 265, 339]
+// Source: the hour-specific nomogram of Bhutani et al., Pediatrics 1999;103:6–14,
+// as reprinted in Figure 2 of the AAP guideline, Pediatrics 2004;114:297–316.
+// The paper prints the tracks as a figure, not a table. These are the 4-hourly
+// readings of that figure used by the open-source biligram tool, in mg/dL.
+
+/** First and last age (hours) the nomogram covers. */
+export const NOMOGRAM_MIN_HOURS = 12;
+export const NOMOGRAM_MAX_HOURS = 148;
+
+/** The nomogram describes babies born at 35 weeks or more. */
+export const NOMOGRAM_MIN_WEEKS = 35;
+
+/** Bilirubin conversion factor: 1 mg/dL is 17.1 µmol/L. */
+export const UMOL_PER_MG_DL = 17.1;
+
+/** [ageHours, p40, p75, p95] in mg/dL. */
+export const PERCENTILE_ANCHORS_MG_DL: [number, number, number, number][] = [
+  [12, 3.9, 5.1, 7.1],
+  [16, 4.3, 5.5, 7.2],
+  [20, 4.7, 5.9, 7.4],
+  [24, 4.9, 6.1, 7.8],
+  [28, 5.5, 7.0, 8.9],
+  [32, 6.3, 8.0, 10.0],
+  [36, 7.0, 8.9, 11.1],
+  [40, 7.8, 9.9, 12.2],
+  [44, 8.1, 10.3, 12.5],
+  [48, 8.6, 10.8, 13.2],
+  [52, 9.0, 11.3, 13.8],
+  [56, 9.3, 12.0, 14.4],
+  [60, 9.6, 12.6, 15.2],
+  [64, 10.2, 12.9, 15.4],
+  [68, 10.7, 13.1, 15.6],
+  [72, 11.2, 13.4, 15.9],
+  [76, 11.3, 13.8, 16.2],
+  [80, 11.4, 14.3, 16.4],
+  [84, 11.6, 14.7, 16.7],
+  [88, 11.8, 14.7, 17.0],
+  [92, 12.2, 15.0, 17.2],
+  [96, 12.3, 15.2, 17.4],
+  [100, 12.5, 15.3, 17.4],
+  [104, 12.7, 15.4, 17.5],
+  [108, 12.8, 15.5, 17.5],
+  [112, 13.0, 15.6, 17.5],
+  [116, 13.1, 15.7, 17.6],
+  [120, 13.2, 15.8, 17.7],
+  [124, 13.2, 15.7, 17.6],
+  [128, 13.2, 15.6, 17.5],
+  [132, 13.2, 15.5, 17.4],
+  [136, 13.2, 15.4, 17.4],
+  [140, 13.2, 15.3, 17.3],
+  [144, 13.2, 15.2, 17.3],
+  [148, 13.0, 15.3, 17.4]
 ];
 
-/** A gestation band's phototherapy and exchange-transfusion threshold curves. */
-export interface ThresholdCurves {
-  phototherapy: ThresholdAnchor[];
-  exchange: ThresholdAnchor[];
-}
+// ─── NICE CG98 treatment thresholds (treatment signal) ──────────
 
-// ─── NICE treatment-threshold curves (treatment signal) ─────────
-// Each gestation band maps to a phototherapy curve and an exchange curve.
-// Thresholds rise with postnatal age then plateau, and are lower for lower
-// gestation.
-export const THRESHOLD_CURVES: Record<string, ThresholdCurves> = {
-  // Term and post-term (≥ 38 completed weeks) — the NICE consolidated chart.
-  term: {
-    phototherapy: [
-      [0, 100],
-      [24, 200],
-      [48, 260],
-      [72, 300],
-      [96, 350],
-      [168, 350]
-    ],
-    exchange: [
-      [0, 150],
-      [24, 250],
-      [48, 350],
-      [72, 450],
-      [96, 450],
-      [168, 450]
-    ]
-  },
-  // 37 completed weeks.
-  '37': {
-    phototherapy: [
-      [0, 90],
-      [24, 180],
-      [48, 240],
-      [72, 280],
-      [96, 330],
-      [168, 330]
-    ],
-    exchange: [
-      [0, 140],
-      [24, 230],
-      [48, 330],
-      [72, 420],
-      [96, 420],
-      [168, 420]
-    ]
-  },
-  // 36 completed weeks.
-  '36': {
-    phototherapy: [
-      [0, 80],
-      [24, 165],
-      [48, 220],
-      [72, 260],
-      [96, 310],
-      [168, 310]
-    ],
-    exchange: [
-      [0, 130],
-      [24, 215],
-      [48, 310],
-      [72, 400],
-      [96, 400],
-      [168, 400]
-    ]
-  },
-  // 35 completed weeks (lower bound of the principally-supported range).
-  '35': {
-    phototherapy: [
-      [0, 70],
-      [24, 150],
-      [48, 200],
-      [72, 240],
-      [96, 290],
-      [168, 290]
-    ],
-    exchange: [
-      [0, 120],
-      [24, 200],
-      [48, 290],
-      [72, 380],
-      [96, 380],
-      [168, 380]
-    ]
-  },
-  // Below 35 weeks — conservative fallback; specialist charts should be used.
-  under35: {
-    phototherapy: [
-      [0, 60],
-      [24, 135],
-      [48, 180],
-      [72, 220],
-      [96, 260],
-      [168, 260]
-    ],
-    exchange: [
-      [0, 110],
-      [24, 185],
-      [48, 270],
-      [72, 350],
-      [96, 350],
-      [168, 350]
-    ]
-  }
-};
+/** NICE CG98 covers babies under 28 days old. */
+export const NICE_MAX_HOURS = 672;
+
+/** Age (hours) from which every NICE line is flat. */
+export const NICE_PLATEAU_HOURS = 96;
+
+/** Lowest gestational age (completed weeks) with a NICE threshold graph. */
+export const NICE_MIN_WEEKS = 23;
 
 /**
- * Select the gestation band whose NICE threshold curve applies. The term curve
- * is the safe default when gestational age is not recorded.
+ * NICE CG98 threshold table, babies of 38 weeks or more:
+ * [ageHours, phototherapy, exchange transfusion]. The last row is "96+".
+ */
+export const TERM_THRESHOLD_TABLE: [number, number, number][] = [
+  [0, 100, 100],
+  [6, 125, 150],
+  [12, 150, 200],
+  [18, 175, 250],
+  [24, 200, 300],
+  [30, 212, 350],
+  [36, 225, 400],
+  [42, 237, 450],
+  [48, 250, 450],
+  [54, 262, 450],
+  [60, 275, 450],
+  [66, 287, 450],
+  [72, 300, 450],
+  [78, 312, 450],
+  [84, 325, 450],
+  [90, 337, 450],
+  [96, 350, 450]
+];
+
+/**
+ * The threshold line for a gestational age: 'term' (38 weeks or more), a
+ * completed week from '23' to '37', 'under23' (NICE has no graph), or '' when
+ * gestational age is not recorded.
  */
 export function gestationBand(weeks: number | null): string {
-  if (weeks === null || weeks === undefined || Number.isNaN(weeks)) return 'term';
+  if (weeks === null || weeks === undefined || Number.isNaN(weeks)) return '';
   if (weeks >= 38) return 'term';
-  if (weeks >= 37) return '37';
-  if (weeks >= 36) return '36';
-  if (weeks >= 35) return '35';
-  return 'under35';
+  if (weeks >= NICE_MIN_WEEKS) return String(Math.floor(weeks));
+  return 'under23';
 }
 
 /**
- * Linear interpolation of a value against an array of [x, y] anchor points.
- * The lookup `x` is clamped to the anchor domain (no extrapolation).
+ * Linear interpolation against anchor points. `x` is clamped to the anchor
+ * domain, so nothing is extrapolated.
  */
-export function interpolate(anchors: ThresholdAnchor[], x: number): number {
+export function interpolate(anchors: Anchor[], x: number): number {
   const first = anchors[0];
   const last = anchors[anchors.length - 1];
   if (x <= first[0]) return first[1];
@@ -178,39 +125,63 @@ export function interpolate(anchors: ThresholdAnchor[], x: number): number {
   for (let i = 0; i < anchors.length - 1; i++) {
     const [x0, y0] = anchors[i];
     const [x1, y1] = anchors[i + 1];
-    if (x >= x0 && x <= x1) {
-      if (x1 === x0) return y0;
-      const t = (x - x0) / (x1 - x0);
-      return y0 + t * (y1 - y0);
-    }
+    if (x >= x0 && x <= x1) return y0 + ((x - x0) / (x1 - x0)) * (y1 - y0);
   }
   return last[1];
 }
 
-/** Interpolate the three Bhutani percentile tracks at a given age in hours. */
+/** The three percentile tracks (µmol/L) at an age within the nomogram. */
 export function percentileTracks(ageHours: number): { p40: number; p75: number; p95: number } {
-  const p40Anchors: ThresholdAnchor[] = PERCENTILE_ANCHORS.map((r) => [r[0], r[1]]);
-  const p75Anchors: ThresholdAnchor[] = PERCENTILE_ANCHORS.map((r) => [r[0], r[2]]);
-  const p95Anchors: ThresholdAnchor[] = PERCENTILE_ANCHORS.map((r) => [r[0], r[3]]);
-  return {
-    p40: interpolate(p40Anchors, ageHours),
-    p75: interpolate(p75Anchors, ageHours),
-    p95: interpolate(p95Anchors, ageHours)
-  };
+  const track = (column: 1 | 2 | 3): number =>
+    interpolate(
+      PERCENTILE_ANCHORS_MG_DL.map((row): Anchor => [row[0], row[column]]),
+      ageHours
+    ) * UMOL_PER_MG_DL;
+  return { p40: track(1), p75: track(2), p95: track(3) };
 }
 
 /**
- * Interpolate the phototherapy and exchange thresholds for a gestation band at
- * a given age in hours.
+ * NICE CG98 phototherapy and exchange-transfusion thresholds (µmol/L).
+ *
+ * 38 weeks or more: the threshold table, joined by straight lines as on the NICE
+ * graph. Below 38 weeks: from 72 hours, (weeks × 10) − 100 for phototherapy and
+ * weeks × 10 for exchange; before that, a straight line up from 40 and 80 at
+ * birth (NICE CG98 full guideline, section 7).
+ *
+ * @param band  'term' or a completed week from '23' to '37'
  */
 export function thresholds(
   band: string,
   ageHours: number
 ): { phototherapy: number; exchange: number } {
-  const curves = THRESHOLD_CURVES[band] || THRESHOLD_CURVES.term;
+  if (band === 'term') {
+    return {
+      phototherapy: interpolate(
+        TERM_THRESHOLD_TABLE.map((row): Anchor => [row[0], row[1]]),
+        ageHours
+      ),
+      exchange: interpolate(
+        TERM_THRESHOLD_TABLE.map((row): Anchor => [row[0], row[2]]),
+        ageHours
+      )
+    };
+  }
+  const weeks = Number(band);
   return {
-    phototherapy: interpolate(curves.phototherapy, ageHours),
-    exchange: interpolate(curves.exchange, ageHours)
+    phototherapy: interpolate(
+      [
+        [0, 40],
+        [72, weeks * 10 - 100]
+      ],
+      ageHours
+    ),
+    exchange: interpolate(
+      [
+        [0, 80],
+        [72, weeks * 10]
+      ],
+      ageHours
+    )
   };
 }
 

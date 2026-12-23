@@ -15,7 +15,7 @@ import type {
 } from './types';
 
 /** Classification label for display. */
-export function classificationLabel(classification: Classification): string {
+export function classificationLabel(classification: Classification | ''): string {
   switch (classification) {
     case 'present':
       return 'Delirium present';
@@ -24,7 +24,7 @@ export function classificationLabel(classification: Classification): string {
     case 'unable-to-assess':
       return 'Unable to assess';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
@@ -32,7 +32,7 @@ export function classificationLabel(classification: Classification): string {
  * Lily-token colour utility classes for the classification badge/banner.
  * present → error; absent → success; unable-to-assess → warning.
  */
-export function classificationColor(classification: Classification): string {
+export function classificationColor(classification: Classification | ''): string {
   switch (classification) {
     case 'present':
       return 'bg-error text-error-content border-error';

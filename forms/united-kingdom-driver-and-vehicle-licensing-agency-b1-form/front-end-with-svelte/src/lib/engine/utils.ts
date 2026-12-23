@@ -70,7 +70,7 @@ export function sectionLabel(section: SectionKey): string {
 /** Lily token colour classes for a flag priority badge. */
 export function priorityColor(priority: FlagPriority): string {
   switch (priority) {
-    case 'urgent':
+    case 'critical':
       return 'bg-error text-error-content border-error';
     case 'high':
       return 'bg-error text-error-content border-error';
@@ -106,8 +106,8 @@ export function countConditionsDeclared(data: AssessmentData): number {
 /** Human-readable label for a flag priority. */
 export function priorityLabel(priority: FlagPriority): string {
   switch (priority) {
-    case 'urgent':
-      return 'Urgent';
+    case 'critical':
+      return 'Critical';
     case 'high':
       return 'High';
     case 'medium':

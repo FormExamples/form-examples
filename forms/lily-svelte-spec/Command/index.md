@@ -32,7 +32,7 @@ The consumer provides filtering and item rendering.
 
 ## How to use it
 
-Bind `value` to filter your command list. Give each result `role="option"`, `aria-selected="false"` and a click handler. Keep help and empty-state text outside the list so that users cannot select it.
+Bind `value` to filter your command list. Render `<div role="option">` children; implement keyboard navigation between options as needed.
 
 ## Props
 
@@ -52,39 +52,119 @@ Bind `value` to filter your command list. Give each result `role="option"`, `ari
   import Command from "./Command.svelte";
 
   let q = $state("");
-  let lastAction = $state("");
-  const commands = ["New file", "Open file", "Save"];
-  const filtered = $derived(
-    commands.filter((item) => item.toLowerCase().includes(q.toLowerCase())),
-  );
+  const commands = [
+    { id: "new", name: "New file" },
+    { id: "open", name: "Open file" },
+    { id: "save", name: "Save" },
+  ];
+  let filtered = $derived(commands.filter((c) => c.name.toLowerCase().includes(q.toLowerCase())));
 </script>
 
 <Command
-  label="File actions"
-  placeholder="Search commands"
+  label="Command palette"
+  placeholder="Search commands..."
   bind:value={q}
 >
-  {#each filtered as item (item)}
-    <button
-      type="button"
+  {#each filtered as c (c.id)}
+    <div
       role="option"
-      aria-selected="false"
       tabindex="-1"
-      onclick={() => (lastAction = item)}
     >
-      {item}
-    </button>
+      {c.name}
+    </div>
   {/each}
 </Command>
-<p role="status">{filtered.length ? lastAction : "No matching actions"}</p>
+```
+
+```svelte
+<script lang="ts">
+  import Command from "./Command.svelte";
+
+  let q = $state("");
+</script>
+
+<Command
+  label="Help"
+  placeholder="Type to search help..."
+  bind:value={q}
+>
+  {#if q.trim().length === 0}
+    <div
+      role="option"
+      tabindex="-1"
+    >
+      Start typing to see suggestions.
+    </div>
+  {/if}
+</Command>
+```
+
+```svelte
+<script lang="ts">
+  import Command from "./Command.svelte";
+
+  let q = $state("");
+  const items = ["Dashboard", "Settings", "Profile", "Logout"];
+</script>
+
+<Command
+  label="Navigate"
+  bind:value={q}
+>
+  {#each items.filter((i) => i.toLowerCase().includes(q.toLowerCase())) as item}
+    <div
+      role="option"
+      tabindex="-1"
+      onclick={() => {
+        console.log("Navigate:", item);
+      }}
+    >
+      {item}
+    </div>
+  {/each}
+</Command>
+```
+
+```svelte
+<script lang="ts">
+  import Command from "./Command.svelte";
+
+  let q = $state("");
+  let showPalette = $state(false);
+</script>
+
+<button
+  type="button"
+  onclick={() => (showPalette = true)}>Open palette (Ctrl+K)</button
+>
+
+{#if showPalette}
+  <Command
+    label="Palette"
+    placeholder="Search..."
+    bind:value={q}
+  >
+    <div
+      role="option"
+      tabindex="-1"
+    >
+      Open settings
+    </div>
+    <div
+      role="option"
+      tabindex="-1"
+    >
+      Toggle theme
+    </div>
+  </Command>
+{/if}
 ```
 
 ## Accessibility
 
 - `role="search"` wraps the input and listbox as a landmark.
 - `role="listbox"` names the results container.
-- Focus stays on the search input. Up and Down wrap through available results. Enter activates the highlighted command. Escape clears the highlight.
-- Replacing the query clears the old highlight. Resetting the form also restores the initial query without activating a command.
+- Provide keyboard navigation (ArrowUp/ArrowDown) between options yourself.
 
 ## Related components
 

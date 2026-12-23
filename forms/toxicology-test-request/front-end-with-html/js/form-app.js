@@ -736,6 +736,12 @@ function priorityClass(priority) {
   }
 }
 
+/** A band for display: "Incomplete" when withheld, "At least" when provisional. */
+function bandLabel(band, provisional) {
+  if (!band) return 'Incomplete';
+  return provisional ? `At least: ${titleCase(band)}` : titleCase(band);
+}
+
 function titleCase(s) {
   return String(s || '')
     .replace(/[-_]/g, ' ')
@@ -755,6 +761,7 @@ function renderReport() {
     appropriatenessScore,
     appropriatenessBand,
     timingBand,
+    provisional,
     completenessPercent,
     triageTier,
     targetTimeframe,
@@ -769,8 +776,8 @@ function renderReport() {
   const assaysText = assays.length ? assays.join(', ') : '—';
 
   const timingValue = timingBand
-    ? `<span class="band-badge timing-${esc(timingBand)}">${esc(titleCase(timingBand))}</span>`
-    : '<span class="muted">Not assessed</span>';
+    ? `<span class="band-badge timing-${esc(timingBand)}">${esc(bandLabel(timingBand, provisional))}</span>`
+    : '<span class="muted">Incomplete</span>';
 
   const flagsList = flags.length === 0
     ? `<p class="muted">No safety flags raised.</p>`
@@ -827,8 +834,8 @@ function renderReport() {
       <div class="axis-card">
         <span class="axis-name">A · Appropriateness</span>
         <span class="axis-value">
-          <span class="score-meter"><strong>${appropriatenessScore}</strong> / 9</span>
-          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(titleCase(appropriatenessBand))}</span>
+          <span class="score-meter"><strong>${appropriatenessScore ?? '–'}</strong> / 9</span>
+          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(bandLabel(appropriatenessBand))}</span>
         </span>
       </div>
       <div class="axis-card">

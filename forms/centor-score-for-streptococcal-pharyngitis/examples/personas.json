@@ -56,6 +56,7 @@
         "ageModifier": -1,
         "mcIsaacScore": -1,
         "riskBand": "low",
+        "complete": true,
         "firedCriteria": [
           {
             "id": "R-AGE-MODIFIER-01",
@@ -131,6 +132,7 @@
         "ageModifier": 0,
         "mcIsaacScore": 2,
         "riskBand": "moderate",
+        "complete": true,
         "firedCriteria": [
           {
             "id": "R-TONSILLAR-EXUDATE-01",
@@ -220,6 +222,7 @@
         "ageModifier": 1,
         "mcIsaacScore": 5,
         "riskBand": "high",
+        "complete": true,
         "firedCriteria": [
           {
             "id": "R-TONSILLAR-EXUDATE-01",
@@ -271,6 +274,359 @@
             "priority": "high",
             "description": "High modified McIsaac score (5) — high probability of streptococcal infection",
             "suggestedAction": "Consider a rapid antigen detection test (RADT) or throat swab, or empirical antibiotics under antimicrobial-stewardship principles (e.g. phenoxymethylpenicillin per local policy), with safety-netting."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hand-worked-mcisaac-age-45",
+      "description": "Worked by hand from the published criteria (McIsaac et al., CMAJ 1998;158:75-83): exudate 1, tender nodes 1, measured 38.1 degrees 1, cough present 0 = Centor 3; age 45 takes 1 away. McIsaac 2, moderate.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "gp",
+          "assessedAt": "",
+          "careSetting": "general-practice"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 45,
+          "sex": "female"
+        },
+        "exudate": {
+          "tonsillarExudate": "yes"
+        },
+        "nodes": {
+          "tenderAnteriorCervicalNodes": "yes"
+        },
+        "fever": {
+          "feverOver38": "",
+          "measuredTemperatureCelsius": 38.1
+        },
+        "cough": {
+          "absenceOfCough": "no"
+        },
+        "redFlags": {
+          "stridorOrBreathingDifficulty": "no",
+          "droolingOrCannotSwallow": "no",
+          "trismus": "no",
+          "muffledVoice": "no",
+          "unilateralNeckSwelling": "no"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "tonsillarExudatePoint": 1,
+        "tenderNodesPoint": 1,
+        "feverPoint": 1,
+        "coughAbsentPoint": 0,
+        "centorScore": 3,
+        "ageModifier": -1,
+        "mcIsaacScore": 2,
+        "riskBand": "moderate",
+        "complete": true,
+        "firedCriteria": [
+          {
+            "id": "R-TONSILLAR-EXUDATE-01",
+            "criterion": "tonsillar-exudate",
+            "points": 1,
+            "category": "centor-criterion",
+            "description": "Tonsillar exudate or swelling present"
+          },
+          {
+            "id": "R-TENDER-NODES-01",
+            "criterion": "tender-nodes",
+            "points": 1,
+            "category": "centor-criterion",
+            "description": "Tender, swollen anterior cervical lymphadenopathy"
+          },
+          {
+            "id": "R-FEVER-01",
+            "criterion": "fever",
+            "points": 1,
+            "category": "centor-criterion",
+            "description": "Fever — temperature > 38 °C or a history of fever"
+          },
+          {
+            "id": "R-AGE-MODIFIER-01",
+            "criterion": "age-modifier",
+            "points": -1,
+            "category": "mcisaac-modifier",
+            "description": "Age 45 or over — McIsaac age modifier −1"
+          },
+          {
+            "id": "R-BAND-01",
+            "criterion": "band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "McIsaac 2–3 — moderate probability of streptococcal pharyngitis"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-TESTING-CONSIDERATION-001",
+            "category": "testing-consideration",
+            "priority": "medium",
+            "description": "Moderate modified McIsaac score (2) — intermediate probability of streptococcal infection",
+            "suggestedAction": "Consider a rapid antigen detection test (RADT) or throat swab; treat with antibiotics only if positive or clinically indicated."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-low-withheld",
+      "description": "Aged 30 with exudate only, and cough unanswered: 1 so far, 2 if cough is absent. \"Low\" and its no-antibiotic advice are withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "gp",
+          "assessedAt": "",
+          "careSetting": "general-practice"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 30,
+          "sex": "female"
+        },
+        "exudate": {
+          "tonsillarExudate": "yes"
+        },
+        "nodes": {
+          "tenderAnteriorCervicalNodes": "no"
+        },
+        "fever": {
+          "feverOver38": "no",
+          "measuredTemperatureCelsius": null
+        },
+        "cough": {
+          "absenceOfCough": ""
+        },
+        "redFlags": {
+          "stridorOrBreathingDifficulty": "no",
+          "droolingOrCannotSwallow": "no",
+          "trismus": "no",
+          "muffledVoice": "no",
+          "unilateralNeckSwelling": "no"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "tonsillarExudatePoint": 1,
+        "tenderNodesPoint": 0,
+        "feverPoint": 0,
+        "coughAbsentPoint": null,
+        "centorScore": null,
+        "ageModifier": 0,
+        "mcIsaacScore": null,
+        "riskBand": "",
+        "complete": false,
+        "firedCriteria": [
+          {
+            "id": "R-TONSILLAR-EXUDATE-01",
+            "criterion": "tonsillar-exudate",
+            "points": 1,
+            "category": "centor-criterion",
+            "description": "Tonsillar exudate or swelling present"
+          },
+          {
+            "id": "R-AGE-MODIFIER-01",
+            "criterion": "age-modifier",
+            "points": 0,
+            "category": "mcisaac-modifier",
+            "description": "Age 15–44 — McIsaac age modifier 0"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing input(s): absence of cough — the score may be inaccurate",
+            "suggestedAction": "Complete the outstanding criterion input(s) and the patient age, then re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-age-missing-provisional",
+      "description": "All four criteria present and no age: Centor 4, and at least 3 whatever the age, so moderate stands as provisional.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "gp",
+          "assessedAt": "",
+          "careSetting": "general-practice"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": null,
+          "sex": "female"
+        },
+        "exudate": {
+          "tonsillarExudate": "yes"
+        },
+        "nodes": {
+          "tenderAnteriorCervicalNodes": "yes"
+        },
+        "fever": {
+          "feverOver38": "yes",
+          "measuredTemperatureCelsius": null
+        },
+        "cough": {
+          "absenceOfCough": "yes"
+        },
+        "redFlags": {
+          "stridorOrBreathingDifficulty": "no",
+          "droolingOrCannotSwallow": "no",
+          "trismus": "no",
+          "muffledVoice": "no",
+          "unilateralNeckSwelling": "no"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "tonsillarExudatePoint": 1,
+        "tenderNodesPoint": 1,
+        "feverPoint": 1,
+        "coughAbsentPoint": 1,
+        "centorScore": 4,
+        "ageModifier": null,
+        "mcIsaacScore": 3,
+        "riskBand": "moderate",
+        "complete": false,
+        "firedCriteria": [
+          {
+            "id": "R-TONSILLAR-EXUDATE-01",
+            "criterion": "tonsillar-exudate",
+            "points": 1,
+            "category": "centor-criterion",
+            "description": "Tonsillar exudate or swelling present"
+          },
+          {
+            "id": "R-TENDER-NODES-01",
+            "criterion": "tender-nodes",
+            "points": 1,
+            "category": "centor-criterion",
+            "description": "Tender, swollen anterior cervical lymphadenopathy"
+          },
+          {
+            "id": "R-FEVER-01",
+            "criterion": "fever",
+            "points": 1,
+            "category": "centor-criterion",
+            "description": "Fever — temperature > 38 °C or a history of fever"
+          },
+          {
+            "id": "R-COUGH-ABSENT-01",
+            "criterion": "cough-absent",
+            "points": 1,
+            "category": "centor-criterion",
+            "description": "Cough absent"
+          },
+          {
+            "id": "R-BAND-01",
+            "criterion": "band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "McIsaac 2–3 — moderate probability of streptococcal pharyngitis"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-TESTING-CONSIDERATION-001",
+            "category": "testing-consideration",
+            "priority": "medium",
+            "description": "Moderate modified McIsaac score (at least 3) — intermediate probability of streptococcal infection",
+            "suggestedAction": "Consider a rapid antigen detection test (RADT) or throat swab; treat with antibiotics only if positive or clinically indicated."
+          },
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing input(s): patient age — the score may be inaccurate",
+            "suggestedAction": "Complete the outstanding criterion input(s) and the patient age, then re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "under-three-not-scored",
+      "description": "Aged 2 with exudate and tender nodes: McIsaac gives no age modifier under 3 years, so no McIsaac score or band is given.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "gp",
+          "assessedAt": "",
+          "careSetting": "general-practice"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 2,
+          "sex": "female"
+        },
+        "exudate": {
+          "tonsillarExudate": "yes"
+        },
+        "nodes": {
+          "tenderAnteriorCervicalNodes": "yes"
+        },
+        "fever": {
+          "feverOver38": "no",
+          "measuredTemperatureCelsius": null
+        },
+        "cough": {
+          "absenceOfCough": "no"
+        },
+        "redFlags": {
+          "stridorOrBreathingDifficulty": "no",
+          "droolingOrCannotSwallow": "no",
+          "trismus": "no",
+          "muffledVoice": "no",
+          "unilateralNeckSwelling": "no"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "tonsillarExudatePoint": 1,
+        "tenderNodesPoint": 1,
+        "feverPoint": 0,
+        "coughAbsentPoint": 0,
+        "centorScore": 2,
+        "ageModifier": null,
+        "mcIsaacScore": null,
+        "riskBand": "",
+        "complete": true,
+        "firedCriteria": [
+          {
+            "id": "R-TONSILLAR-EXUDATE-01",
+            "criterion": "tonsillar-exudate",
+            "points": 1,
+            "category": "centor-criterion",
+            "description": "Tonsillar exudate or swelling present"
+          },
+          {
+            "id": "R-TENDER-NODES-01",
+            "criterion": "tender-nodes",
+            "points": 1,
+            "category": "centor-criterion",
+            "description": "Tender, swollen anterior cervical lymphadenopathy"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-AGE-OUT-OF-SCOPE-001",
+            "category": "out-of-scope",
+            "priority": "medium",
+            "description": "Patient is under 3 years — the McIsaac score is defined from 3 years, so no score is given",
+            "suggestedAction": "Assess clinically, following local guidance for young children."
           }
         ]
       }

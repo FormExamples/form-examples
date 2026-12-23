@@ -36,6 +36,7 @@ function routineRequest(): HearingRequest {
   d.symptoms.hearingLoss = true;
   d.triage.urgency = 'routine';
   d.triage.setting = 'community';
+  d.symptoms.screenComplete = true;
   return d;
 }
 
@@ -70,6 +71,7 @@ function emergencySuddenRequest(): HearingRequest {
   d.symptoms.onsetWithinDays = 'within-30-days';
   d.triage.urgency = 'urgent';
   d.triage.setting = 'outpatient';
+  d.symptoms.screenComplete = true;
   return d;
 }
 
@@ -101,6 +103,7 @@ function urgentUnilateralRequest(): HearingRequest {
   d.symptoms.vertigo = true;
   d.triage.urgency = 'routine';
   d.triage.setting = 'outpatient';
+  d.symptoms.screenComplete = true;
   return d;
 }
 
@@ -130,6 +133,7 @@ function queryReferrerRequest(): HearingRequest {
   d.symptoms.tinnitus = true;
   d.triage.urgency = 'routine';
   d.triage.setting = 'community';
+  d.symptoms.screenComplete = true;
   return d;
 }
 

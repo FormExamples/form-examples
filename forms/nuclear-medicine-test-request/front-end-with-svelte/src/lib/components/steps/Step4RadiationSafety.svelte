@@ -53,6 +53,16 @@
     />
     Recent other radionuclide study
   </label>
+
+  <label class="checkbox-row">
+    <CheckboxInput
+      label="All breastfeeding and recent-scan questions asked: anything not ticked does not apply"
+      bind:checked={d.screenComplete}
+    />
+    <span>
+      All breastfeeding and recent-scan questions asked: anything not ticked does not apply
+    </span>
+  </label>
 </Fieldset>
 
 <style>

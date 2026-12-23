@@ -5,16 +5,16 @@ CREATE TABLE dental_assessment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES dental_assessment.assessment(id) ON DELETE CASCADE,
-    dmft_score INTEGER NOT NULL DEFAULT 0
+    dmft_score INTEGER
         CHECK (dmft_score >= 0 AND dmft_score <= 28),
-    decayed_count INTEGER NOT NULL DEFAULT 0
+    decayed_count INTEGER
         CHECK (decayed_count >= 0 AND decayed_count <= 28),
-    missing_count INTEGER NOT NULL DEFAULT 0
+    missing_count INTEGER
         CHECK (missing_count >= 0 AND missing_count <= 28),
-    filled_count INTEGER NOT NULL DEFAULT 0
+    filled_count INTEGER
         CHECK (filled_count >= 0 AND filled_count <= 28),
-    severity_level VARCHAR(20) NOT NULL DEFAULT 'very_low'
-        CHECK (severity_level IN ('very_low', 'low', 'moderate', 'high', 'very_high')),
+    severity_level VARCHAR(20) NOT NULL DEFAULT ''
+        CHECK (severity_level IN ('caries-free', 'very-low', 'low', 'moderate', 'high', 'very-high', '')),
     periodontal_risk VARCHAR(10) NOT NULL DEFAULT 'low'
         CHECK (periodontal_risk IN ('low', 'moderate', 'high')),
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -30,15 +30,15 @@ COMMENT ON TABLE dental_assessment.grade IS
 COMMENT ON COLUMN dental_assessment.grade.assessment_id IS
     'Foreign key to the parent assessment (unique, enforcing 1:1).';
 COMMENT ON COLUMN dental_assessment.grade.dmft_score IS
-    'Total DMFT score (D + M + F), range 0-28.';
+    'Total DMFT score (D + M + F), range 0-28. Null while an answer it needs is missing.';
 COMMENT ON COLUMN dental_assessment.grade.decayed_count IS
-    'Number of decayed teeth contributing to the score.';
+    'Number of decayed teeth contributing to the score. Null while an answer it needs is missing.';
 COMMENT ON COLUMN dental_assessment.grade.missing_count IS
-    'Number of missing teeth contributing to the score.';
+    'Number of missing teeth contributing to the score. Null while an answer it needs is missing.';
 COMMENT ON COLUMN dental_assessment.grade.filled_count IS
-    'Number of filled teeth contributing to the score.';
+    'Number of filled teeth contributing to the score. Null while an answer it needs is missing.';
 COMMENT ON COLUMN dental_assessment.grade.severity_level IS
-    'DMFT severity classification: very_low (0-4), low (5-8), moderate (9-13), high (14-17), very_high (18+).';
+    'DMFT severity classification: caries-free (0), very-low (1-4), low (5-8), moderate (9-13), high (14-17), or very-high (18 or more). Empty while an answer it needs is missing.';
 COMMENT ON COLUMN dental_assessment.grade.periodontal_risk IS
     'Overall periodontal risk level derived from the periodontal assessment.';
 COMMENT ON COLUMN dental_assessment.grade.graded_at IS

@@ -79,7 +79,7 @@ const sampleReports = [
     abnormalitySeverity: 'none',
     followUpUrgency: 'recommended',
     reportCompletenessPercent: 60,
-    flagCount: 2
+    flagCount: 3
   },
   {
     id: 'ANG-2026-0007',
@@ -127,7 +127,19 @@ const sampleReports = [
     abnormalitySeverity: 'moderate',
     followUpUrgency: 'recommended',
     reportCompletenessPercent: 20,
-    flagCount: 3
+    flagCount: 4
+  },
+  {
+    id: 'ANG-2026-0011',
+    patientName: 'Aisha Khan',
+    bodyRegion: 'carotid',
+    reportStatus: 'preliminary',
+    reportedDate: '2026-08-10',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
+    reportCompletenessPercent: 60,
+    flagCount: 2
   }
 ];
 

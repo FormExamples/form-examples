@@ -122,6 +122,12 @@
     </div>
   </header>
 
+  <aside class="clinical-use-notice" aria-label="Important notice">
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not
+    enter real patient or personal data.
+  </aside>
+
   <main id="wizard">
     <div class="intro">
       <p>
@@ -289,6 +295,27 @@
           <label class="label">SNOMED CT code<input name="snomedCode" class="text-input" type="text"></label>
           <label class="label">ICD-10 code<input name="icd10Code" class="text-input" type="text"></label>
           <label class="label full">Treatment detail<textarea name="treatmentDetail" class="text-area-input" rows="3" placeholder="e.g. levothyroxine 100 micrograms once daily; insulin glargine 24 units nocte; carbamazepine 200 mg twice daily"></textarea></label>
+          <label class="label">Hypoadrenalism: is specific substitution therapy essential?
+            <select name="hypoadrenalismSubstitutionTherapy" class="select">
+              <option value="">Choose…</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+          <label class="label">Myxoedema: is thyroid hormone replacement needed?
+            <select name="myxoedemaThyroidReplacement" class="select">
+              <option value="">Choose…</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+          <label class="label">Epilepsy: is continuous anticonvulsive therapy needed?
+            <select name="continuousAnticonvulsantTherapy" class="select">
+              <option value="">Choose…</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
           <label class="label">Diabetes treatment mode (if applicable)
             <select name="diabetesTreatmentMode" class="select">
               <option value="">N/A</option>
@@ -308,6 +335,14 @@
               <option value="effects-of-treatment">Effects of treatment</option>
               <option value="remission-with-ongoing-treatment">Remission with ongoing treatment</option>
               <option value="palliative">Palliative</option>
+            </select>
+          </label>
+          <label class="label">Cancer: histology confirmed?
+            <select name="histologyConfirmed" class="select">
+              <option value="">Choose…</option>
+              <option value="yes">Yes</option>
+              <option value="no">No, clinical diagnosis only</option>
+              <option value="pending">Pending</option>
             </select>
           </label>
         </div>
@@ -364,6 +399,13 @@
         <p class="muted">Confirm access to the patient's medical records and sign the declaration.</p>
         <label class="label full">Declaration<textarea name="practitionerDeclaration" class="text-area-input" rows="3">I confirm that I am a registered practitioner with access to the patient's medical records and that the qualifying condition(s) indicated above are clinically supported.</textarea></label>
         <div class="grid">
+          <label class="label">Access to the patient's medical records confirmed?
+            <select name="recordsAccess" class="select">
+              <option value="">Choose…</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
           <label class="label">Practitioner signature present (ink)?
             <select name="signaturePresent" class="select">
               <option value="">Choose…</option>

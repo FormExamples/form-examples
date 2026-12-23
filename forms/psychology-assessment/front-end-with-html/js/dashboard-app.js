@@ -216,9 +216,9 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="severity-badge ${severityClass(row.depressionSeverity)}">${esc(row.depressionSeverity)}</span></td>
-      <td><span class="severity-badge ${severityClass(row.anxietySeverity)}">${esc(row.anxietySeverity)}</span></td>
-      <td><span class="severity-badge ${severityClass(row.stressSeverity)}">${esc(row.stressSeverity)}</span></td>
+      <td><span class="severity-badge ${severityClass(row.depressionSeverity)}">${esc(row.depressionSeverity || 'Incomplete')}</span></td>
+      <td><span class="severity-badge ${severityClass(row.anxietySeverity)}">${esc(row.anxietySeverity || 'Incomplete')}</span></td>
+      <td><span class="severity-badge ${severityClass(row.stressSeverity)}">${esc(row.stressSeverity || 'Incomplete')}</span></td>
       <td>
         <span class="suicidal-badge ${row.suicidalIdeationFlag ? 'suicidal-yes' : 'suicidal-no'}">
           ${row.suicidalIdeationFlag ? 'Yes' : 'No'}

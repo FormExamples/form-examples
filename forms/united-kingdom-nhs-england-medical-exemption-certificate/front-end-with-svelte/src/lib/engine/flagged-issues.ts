@@ -1,148 +1,127 @@
 import type { AdditionalFlag, Fp92aApplication } from './types';
-import { ageInYears, isFilled, looksLikeNhsNumber, priorityOrder } from './utils';
+import { listItems, missingItems } from './completeness';
+import { conditionsWithStatus } from './condition-status';
+import { ageInYears, conditionLabel, looksLikeNhsNumber, priorityOrder, todayIso } from './utils';
 
 /**
- * Advisory / educational flags raised alongside the rule-based outcome.
- *
- *   - Missing NHS number          → urgent (NHSBSA cannot match the record).
- *   - Missing practitioner signature → urgent (FP92A invalid until signed).
- *   - Diet-only diabetes declared → high (educational, applicant ineligible).
- *   - Temporary disability declared → high (educational, applicant ineligible).
- *   - Pregnancy declared          → high (redirect to FW8).
- *   - Eligible on age grounds     → medium (FP92A unnecessary).
- *   - Active certificate exists   → medium (renewal-window timing).
- *   - Cancer pending histology    → medium (clarification required).
- *
- * Pure function: no mutation, no side effects.
+ * Advice for the practitioner alongside the outcome. Flags never wait for the
+ * rest of the form to be complete.
  */
 export function detectAdditionalFlags(data: Fp92aApplication): AdditionalFlag[] {
   const flags: AdditionalFlag[] = [];
 
-  // ── Urgent: missing NHS number ─────────────────────────────
-  if (!looksLikeNhsNumber(data.patient.unitedKingdomNhsNumber)) {
+  if (!looksLikeNhsNumber(data.patientNhsNumber)) {
     flags.push({
       id: 'FLAG-MISSING-NHS-NUMBER',
       category: 'completeness',
       message:
-        'NHS number is missing or not 10 digits — NHSBSA Bridge House cannot match the application to the patient record without it.',
-      priority: 'urgent'
+        'NHS number is missing or not 10 digits: NHSBSA needs it to match the application to the patient.',
+      priority: 'high'
     });
   }
 
-  // ── Urgent: missing practitioner signature ─────────────────
-  if (data.declaration.practitionerSignaturePresent !== 'yes') {
+  if (data.signaturePresent !== 'yes') {
     flags.push({
       id: 'FLAG-MISSING-SIGNATURE',
       category: 'completeness',
-      message:
-        'Practitioner signature has not been confirmed — the FP92A must be signed in ink before posting to NHSBSA.',
-      priority: 'urgent'
+      message: 'Practitioner signature is not confirmed: the FP92A must be signed in ink.',
+      priority: 'high'
     });
   }
 
-  // ── High: diet-only diabetes declared ──────────────────────
-  const diab = data.qualifyingConditions.find(
-    (c) => c.code === 'diabetes-mellitus-not-diet-only' && c.selected
-  );
-  if (diab && diab.diabetesTreatmentMode === 'diet-only') {
+  if (
+    data.conditions.includes('diabetes-mellitus-not-diet-only') &&
+    data.diabetesTreatmentMode === 'diet-only'
+  ) {
     flags.push({
       id: 'FLAG-DIET-ONLY-DIABETES',
       category: 'education',
       message:
-        'Diet-only diabetes is excluded from FP92A eligibility. Consider lifestyle support and the low-income scheme (HC1 / HC2).',
+        'Diabetes treated by diet alone does not qualify. Consider the NHS Low Income Scheme (HC1).',
       priority: 'high'
     });
   }
 
-  // ── High: temporary disability declared ────────────────────
-  const dis = data.qualifyingConditions.find(
-    (c) => c.code === 'continuing-physical-disability' && c.selected
-  );
-  if (dis && dis.disabilityExpectedToBePermanent === 'no') {
+  if (
+    data.conditions.includes('continuing-physical-disability') &&
+    data.disabilityPermanent === 'no'
+  ) {
     flags.push({
       id: 'FLAG-TEMPORARY-DISABILITY',
       category: 'education',
-      message:
-        'Disability declared as temporary — the FP92A excludes temporary disabilities such as a broken leg.',
+      message: 'A temporary disability, such as a broken leg, does not qualify.',
       priority: 'high'
     });
   }
 
-  // ── High: pregnancy → FW8 redirect ─────────────────────────
   if (
-    data.patient.pregnancyStatus === 'pregnant' ||
-    data.patient.pregnancyStatus === 'post-partum-within-12-months'
+    data.pregnancyStatus === 'pregnant' ||
+    data.pregnancyStatus === 'post-partum-within-12-months'
   ) {
     flags.push({
       id: 'FLAG-PREGNANCY-FW8',
       category: 'pregnancy',
       message:
-        'Patient is pregnant or within 12 months post-partum — apply for the FW8 maternity exemption instead of the FP92A.',
+        'Patient is pregnant or gave birth in the last 12 months: apply for the FW8 maternity exemption instead.',
       priority: 'high'
     });
   }
 
-  // ── Medium: age-based exemption ────────────────────────────
-  const age = ageInYears(data.patient.birthDate);
+  const age = ageInYears(data.patientBirthDate);
   if (age !== null) {
     if (age >= 60) {
       flags.push({
         id: 'FLAG-AGE-EXEMPTION-60-PLUS',
         category: 'age-exemption',
-        message:
-          'Patient is aged 60 or over — already entitled to free NHS prescriptions on age grounds. FP92A is not required.',
+        message: 'Patient is aged 60 or over: prescriptions are already free on age grounds.',
         priority: 'medium'
       });
     } else if (age < 16) {
       flags.push({
         id: 'FLAG-AGE-EXEMPTION-UNDER-16',
         category: 'age-exemption',
-        message:
-          'Patient is aged under 16 — already entitled to free NHS prescriptions on age grounds.',
+        message: 'Patient is aged under 16: prescriptions are already free on age grounds.',
         priority: 'medium'
       });
-    } else if (age <= 18 && data.patient.fullTimeEducation === 'yes') {
+    } else if (age <= 18 && data.fullTimeEducation === 'yes') {
       flags.push({
         id: 'FLAG-AGE-EXEMPTION-16-18-EDUCATION',
         category: 'age-exemption',
         message:
-          'Patient is aged 16-18 in full-time education — already entitled to free NHS prescriptions on age grounds.',
+          'Patient is aged 16 to 18 in full-time education: prescriptions are already free on age grounds.',
         priority: 'medium'
       });
     }
   }
 
-  // ── Medium: active certificate already exists ──────────────
-  if (
-    data.existingExemption.hasExistingCertificate === 'yes' &&
-    isFilled(data.existingExemption.previousCertificateExpiryDate)
-  ) {
-    const expiry = new Date(data.existingExemption.previousCertificateExpiryDate);
-    if (!isNaN(expiry.getTime()) && expiry.getTime() > Date.now()) {
-      flags.push({
-        id: 'FLAG-ACTIVE-CERTIFICATE-EXISTS',
-        category: 'workflow',
-        message:
-          'A medical exemption certificate is already on file and has not yet expired. Time the renewal within the NHSBSA renewal window.',
-        priority: 'medium'
-      });
-    }
-  }
-
-  // ── Medium: cancer pending histology ───────────────────────
-  const cancer = data.qualifyingConditions.find(
-    (c) => c.code === 'cancer-or-effects' && c.selected
-  );
-  if (cancer && cancer.histologyConfirmed === 'pending') {
+  if (data.previousCertificateExpiry > todayIso()) {
     flags.push({
-      id: 'FLAG-CANCER-HISTOLOGY-PENDING',
-      category: 'data-quality',
-      message:
-        'Cancer diagnosis is selected but histological confirmation is pending — application requires clarification before posting.',
+      id: 'FLAG-ACTIVE-CERTIFICATE-EXISTS',
+      category: 'workflow',
+      message: 'A medical exemption certificate is on file and has not expired yet.',
       priority: 'medium'
     });
   }
 
-  flags.sort((a, b) => priorityOrder(a.priority) - priorityOrder(b.priority));
-  return flags;
+  const needsDetail = conditionsWithStatus(data, 'needs-detail');
+  if (needsDetail.length > 0) {
+    flags.push({
+      id: 'FLAG-CONDITION-DETAIL',
+      category: 'data-quality',
+      message: `Complete the detail for: ${listItems(needsDetail.map(conditionLabel))}.`,
+      priority: 'medium'
+    });
+  }
+
+  const missing = missingItems(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE',
+      category: 'completeness',
+      message: `Application is incomplete: ${listItems(missing)}.`,
+      priority: 'medium'
+    });
+  }
+
+  return flags.sort((a, b) => priorityOrder(a.priority) - priorityOrder(b.priority));
 }

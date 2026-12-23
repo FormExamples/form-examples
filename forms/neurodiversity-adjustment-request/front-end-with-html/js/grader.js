@@ -40,6 +40,7 @@ const RECOMMENDATION_LABELS = {
  * @returns {{
  *   eligibilityBand:string,
  *   impactBand:string,
+ *   provisional:boolean,
  *   completenessPercent:number,
  *   priorityTier:string,
  *   targetTimeframe:string,
@@ -82,6 +83,7 @@ function calculateGrade(data) {
   return {
     eligibilityBand: eligibility.band,
     impactBand: impact.band,
+    provisional: impact.provisional,
     completenessPercent: completeness.percent,
     priorityTier: priority.tier,
     targetTimeframe: priority.targetTimeframe,

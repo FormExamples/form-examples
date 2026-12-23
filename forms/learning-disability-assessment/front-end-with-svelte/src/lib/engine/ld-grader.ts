@@ -8,7 +8,7 @@ import { detectAdditionalFlags } from './flagged-issues';
  * supplied assessment data and produces the mean per-item score, severity
  * category, per-item audit trail, and the flagged-issue list.
  *
- * Severity cutoffs (mean score over answered items, 0-3):
+ * Severity cutoffs (mean score of the 10 items, 0-3; the form's own, not published):
  *   < 1.0    → Mild (independent with support in complex tasks)
  *   1.0-1.99 → Moderate (significant support with daily living)
  *   2.0-2.59 → Severe (substantial support; limited communication)
@@ -39,15 +39,19 @@ export function calculateLD(data: AssessmentData): GradingResult {
     }
   }
 
-  // If no items answered, default to 0 (mild) so an empty submission doesn't
-  // claim the most severe category by accident.
-  const adaptiveScore = answeredCount === 0 ? 0 : total / answeredCount;
-  const severityCategory = classifyAdaptiveScore(adaptiveScore);
+  const complete = answeredCount === ldRules.length;
+  // Each unanswered item can add between 0 and 3, so the lowest possible mean counts it as 0.
+  // A level this minimum already reaches stands; "mild" could still rise and is withheld.
+  const minimumScore = total / ldRules.length;
+  const reached = classifyAdaptiveScore(minimumScore);
+  const severityCategory = reached === 'mild' && !complete ? '' : reached;
   const additionalFlags = detectAdditionalFlags(data);
 
   return {
-    adaptiveScore: Math.round(adaptiveScore * 100) / 100,
+    adaptiveScore: complete ? minimumScore : null,
+    minimumScore,
     severityCategory,
+    provisional: !complete && (severityCategory === 'moderate' || severityCategory === 'severe'),
     answeredCount,
     firedRules,
     additionalFlags,

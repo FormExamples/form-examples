@@ -41,6 +41,7 @@ function emptyRequest() {
       contrastAllergy: false,
       aspirationRisk: false,
       diabetes: false,
+      screenComplete: false,
       irMeRJustification: ''
     },
     triage: {

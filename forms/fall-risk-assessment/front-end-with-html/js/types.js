@@ -160,7 +160,7 @@
  */
 
 /**
- * @typedef {'low' | 'moderate' | 'high' | 'critical'} Severity
+ * @typedef {'low' | 'moderate' | 'high' | 'critical' | ''} Severity
  */
 
 /**
@@ -181,8 +181,10 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {number} mfsScore
- * @property {Severity} severity
+ * @property {number | null} mfsScore - null until all six items are answered
+ * @property {number} partialScore
+ * @property {Severity} severity - '' when withheld
+ * @property {boolean} provisional - the severity is a minimum
  * @property {boolean} criticalOverride
  * @property {string[]} criticalReasons
  * @property {number} answeredCount
@@ -311,14 +313,26 @@ function emptyAssessment() {
  * Friendly label for a Severity value.
  * @param {Severity} s
  */
-function severityLabel(s) {
+function severityLabel(s, provisional = false) {
+  const prefix = provisional ? 'At least ' : '';
   switch (s) {
-    case 'low': return 'Low Risk';
-    case 'moderate': return 'Moderate Risk';
-    case 'high': return 'High Risk';
-    case 'critical': return 'Critical Risk';
-    default: return '';
+    case 'low':
+      return 'Low Risk';
+    case 'moderate':
+      return `${prefix}Moderate Risk`;
+    case 'high':
+      return `${prefix}High Risk`;
+    case 'critical':
+      return 'Critical Risk';
+    default:
+      return 'Incomplete';
   }
+}
+
+/** The Morse total as text; a minimum while items are missing. */
+function mfsScoreText(mfsScore, partialScore) {
+  if (mfsScore !== null) return `${mfsScore} / 125`;
+  return partialScore > 0 ? `At least ${partialScore} / 125` : 'Incomplete';
 }
 
 /**
@@ -335,4 +349,4 @@ function severityClass(s) {
   }
 }
 
-export { emptyAssessment, severityLabel, severityClass };
+export { emptyAssessment, mfsScoreText, severityLabel, severityClass };

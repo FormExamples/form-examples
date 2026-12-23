@@ -98,4 +98,19 @@ const capriniRules = factorDefs.map(([section, field, points, category, descript
   };
 });
 
-export { capriniRules };
+/**
+ * Scored items (36 factors and the age band) that are still unanswered. The
+ * bleeding question does not score, so it is counted separately.
+ * @param {import('./types.js').AssessmentData} data
+ * @returns {number}
+ */
+function countUnansweredFactors(data) {
+  const sections = [data.onePoint, data.twoPoint, data.threePoint, data.fivePoint];
+  const blank = sections.reduce(
+    (n, section) => n + Object.values(section).filter((v) => v === '').length,
+    0
+  );
+  return blank + (data.identification.ageBand === '' ? 1 : 0);
+}
+
+export { capriniRules, countUnansweredFactors };

@@ -58,20 +58,25 @@ pub struct Params {
     #[validate(length(max = TEXT_MAX))]
     pub certifier_note: String,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub qualifications: Option<String>,
     #[serde(default)]
     pub attendance_mode: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub ethnicity: Option<String>,
     #[serde(default)]
     pub pregnancy_status: Option<String>,
     #[serde(default)]
     pub implanted_device_status: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub implanted_devices: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub cause_id_condition: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub cause_id_interval: Option<String>,
     #[serde(default)]
     pub bereaved_family_discussed: Option<String>,

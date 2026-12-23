@@ -215,12 +215,12 @@
               {row.weightLossPercent === null ? '—' : `${row.weightLossPercent}%`}
             </td>
             <td class="data-table-td">
-              {row.mustScore}{row.mustIsEstimated ? ' (est.)' : ''}
+              {row.mustScore ?? 'Incomplete'}{row.mustIsEstimated ? ' (est.)' : ''}
             </td>
-            <td class="data-table-td">{titleCase(row.mustRisk)}</td>
-            <td class="data-table-td">{titleCase(row.glimDiagnosis)}</td>
-            <td class="data-table-td">{titleCase(row.refeedingRisk)}</td>
-            <td class="data-table-td">{titleCase(row.compositeRisk)}</td>
+            <td class="data-table-td">{titleCase(row.mustRisk) || 'Incomplete'}</td>
+            <td class="data-table-td">{titleCase(row.glimDiagnosis) || 'Incomplete'}</td>
+            <td class="data-table-td">{titleCase(row.refeedingRisk) || 'Incomplete'}</td>
+            <td class="data-table-td">{titleCase(row.compositeRisk) || 'Incomplete'}</td>
             <td class="data-table-td">
               {RECOMMENDATION_LABELS[row.recommendation] ?? titleCase(row.recommendation)}
             </td>

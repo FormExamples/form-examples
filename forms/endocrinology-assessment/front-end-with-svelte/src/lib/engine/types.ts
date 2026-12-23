@@ -187,12 +187,15 @@ export interface AdditionalFlag {
   id: string;
   category: string;
   message: string;
-  priority: 'urgent' | 'high' | 'medium' | 'low';
+  priority: 'critical' | 'high' | 'medium' | 'low';
 }
 
 export interface GradingResult {
   axisGrades: AxisGrade[];
+  /** '' = withheld: an axis is not graded and nothing abnormal is found yet. */
   overallStatus: AxisStatus;
+  /** The status is a minimum because an axis is not graded. */
+  provisional: boolean;
   answeredCount: number;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];

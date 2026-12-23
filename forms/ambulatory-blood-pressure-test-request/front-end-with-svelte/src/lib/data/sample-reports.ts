@@ -63,6 +63,7 @@ function diagnoseRoutine(): AbpmRequest {
     requestedByDate: '2026-05-25',
     setting: 'community'
   };
+  d.symptoms.screenComplete = true;
   return d;
 }
 
@@ -100,6 +101,7 @@ function severeUrgent(): AbpmRequest {
     currentMedications: 'Amlodipine 10 mg OD'
   };
   d.triage = { ...d.triage, urgency: 'routine', setting: 'outpatient' };
+  d.symptoms.screenComplete = true;
   return d;
 }
 
@@ -138,6 +140,7 @@ function afLimited(): AbpmRequest {
   };
   d.symptoms = { ...d.symptoms, atrialFibrillation: true };
   d.triage = { ...d.triage, urgency: 'routine', setting: 'outpatient' };
+  d.symptoms.screenComplete = true;
   return d;
 }
 

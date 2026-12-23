@@ -60,16 +60,18 @@
       sortable: true,
       format: fmt((v: string) => careSettingLabel(v as never) || '—')
     },
-    { id: 'capriniScore', header: 'Caprini', sortable: true },
+    { id: 'capriniScore', header: 'Caprini', sortable: true, emptyValue: '—' },
     {
       id: 'riskBand',
       header: 'Risk band',
       sortable: true,
+      emptyValue: 'Incomplete',
       format: fmt((v: string) => riskBandLabel(v as never))
     },
     {
       id: 'recommendedProphylaxis',
       header: 'Prophylaxis',
+      emptyValue: 'Incomplete',
       format: fmt((v: string) => recommendedProphylaxisLabel(v as never))
     },
     { id: 'flagCount', header: 'Flags', sortable: true }
@@ -119,7 +121,7 @@
       <span class="mr-2 font-medium text-base-content/80">Risk band</span>
       <select class="select inline-block w-auto" bind:value={bandFilter}>
         <option value="">All</option>
-        <option value="very-low">Very low (0-1)</option>
+        <option value="very-low">Very low (0)</option>
         <option value="low">Low (2)</option>
         <option value="moderate">Moderate (3-4)</option>
         <option value="high">High (5+)</option>

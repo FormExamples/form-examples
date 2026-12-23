@@ -28,10 +28,8 @@ when one of the following events occurs:
 | Statutory basis cited in the notice is amended | Art. 13(1)(c) basis changed |
 | The patient registers with the practice for the first time | Art. 13 trigger event |
 
-The form's `practice_config` block carries an integer version number; the
-engine surfaces a `flag_acknowledgment_outdated` issue on the dashboard
-when the patient's acknowledgment version differs from the current notice
-version.
+The form does not yet record the version of the notice, so it cannot tell
+when an acknowledgment is out of date. The practice must track that itself.
 
 ## Demonstrating accountability (Art. 5(2))
 

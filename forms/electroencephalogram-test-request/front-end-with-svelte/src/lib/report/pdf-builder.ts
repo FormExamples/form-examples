@@ -7,7 +7,8 @@ import {
   appropriatenessLabel,
   triageTierLabel,
   priorityBandLabel,
-  recommendationLabel
+  recommendationLabel,
+  atLeast
 } from '#lib/engine/utils.js';
 
 type Margin = [number, number, number, number];
@@ -76,13 +77,16 @@ export function buildPdfDocument(data: EegRequest, result: GradingResult): TDocu
             [
               field(
                 'A. Appropriateness',
-                `${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore}/9)`
+                `${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore ?? '–'}/9)`
               ),
               field('B. Triage priority', triageTierLabel(result.triageTier))
             ],
             [
               field('C. Request completeness', `${result.completenessPercent}%`),
-              field('D. Clinical priority', priorityBandLabel(result.priorityBand))
+              field(
+                'D. Clinical priority',
+                atLeast(priorityBandLabel(result.priorityBand), result.provisional)
+              )
             ],
             [
               field('Target timeframe', result.targetTimeframe || 'N/A'),

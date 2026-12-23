@@ -40,5 +40,5 @@ setup script); both consolidated front-ends (`front-end-with-html` and
 - The bleeding-risk step gates pharmacological prophylaxis: a high bleeding risk
   downgrades the recommendation to mechanical and raises a contraindication
   flag.
-- A missing factor input scores 0 for that factor and raises a
-  data-completeness flag — the total can understate risk.
+- Unanswered factors count 0 in `minimumScore`; the total and a very low or low
+  band are withheld until every scored item is answered.

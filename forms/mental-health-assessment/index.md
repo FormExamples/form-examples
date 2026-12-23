@@ -7,6 +7,8 @@ Combined depression and anxiety screening using PHQ-9 (Patient Health Questionna
 - **Instrument**: PHQ-9 + GAD-7
 - **Range**: PHQ-9 (0-27), GAD-7 (0-21)
 - **Categories**: PHQ-9: 0-4 Minimal, 5-9 Mild, 10-14 Moderate, 15-19 Moderately severe, 20-27 Severe. GAD-7: 0-4 Minimal, 5-9 Mild, 10-14 Moderate, 15-21 Severe
+- A total is given only when every item of its questionnaire is answered
+- AUDIT-C alcohol screen (0-12), positive at 4 or more
 
 ## Steps
 

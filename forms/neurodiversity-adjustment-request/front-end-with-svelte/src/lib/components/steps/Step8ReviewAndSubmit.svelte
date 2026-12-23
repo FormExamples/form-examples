@@ -9,7 +9,7 @@
   import {
     eligibilityLabel,
     eligibilityColor,
-    impactLabel,
+    impactDisplay,
     impactColor,
     priorityTierLabel,
     priorityTierColor,
@@ -54,7 +54,7 @@
     </div>
     <div class="rounded-lg border border-base-300 p-3">
       <div class="mb-1 text-xs font-semibold text-base-content/60">Axis B — Impact / wellbeing</div>
-      <Badge label={impactLabel(preview.impactBand)} color={impactColor(preview.impactBand)} />
+      <Badge label={impactDisplay(preview)} color={impactColor(preview.impactBand)} />
     </div>
     <div class="rounded-lg border border-base-300 p-3">
       <div class="mb-1 text-xs font-semibold text-base-content/60">Axis C — Completeness</div>

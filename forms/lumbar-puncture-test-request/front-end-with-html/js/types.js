@@ -49,7 +49,8 @@ function emptyRequest() {
       inr: null,
       plateletCount: null,
       bleedingDisorder: false,
-      localSkinInfection: false
+      localSkinInfection: false,
+      screenComplete: false
     },
     triage: {
       openingPressureRequired: false,

@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:cardiac-stress-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:cardiac-stress-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -882,6 +870,53 @@
           {
             "action": {
               "text": "Consider repeating the test to a maximal endpoint or supplementing with imaging."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:14bf5903-fdf3-5415-b5ad-3100aec35f41",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "14bf5903-fdf3-5415-b5ad-3100aec35f41",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:cardiac-stress-test-result",
+                "code": "grading-additional-flag",
+                "display": "other"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:cardiac-stress-test-result:flags",
+              "code": "F-INCOMPLETE-REPORT-001",
+              "display": "other"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:31fb5641-7dd2-5d1b-a71a-e05e10a27004"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Report incomplete. Not recorded: test outcome (positive, negative or inconclusive).",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
             }
           }
         ]

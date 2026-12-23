@@ -27,8 +27,8 @@
  * @property {string} id                 - UUID of the assessment record
  * @property {string} nhsNumber          - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName        - "Surname, Given" display name
- * @property {number} performanceScore   - COPM performance score, 1-10
- * @property {number} satisfactionScore  - COPM satisfaction score, 1-10
+ * @property {number | null} performanceScore   - COPM performance score, 1-10
+ * @property {number | null} satisfactionScore  - COPM satisfaction score, 1-10
  * @property {string} primaryDiagnosis   - Primary diagnosis or referral reason
  * @property {string} priorityArea       - Highest-priority occupation area
  */

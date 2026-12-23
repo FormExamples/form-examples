@@ -6,6 +6,9 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">
+    Wells Score for Deep Vein Thrombosis (DVT)
+  </h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/wells-score-for-deep-vein-thrombosis/{plural}/new"

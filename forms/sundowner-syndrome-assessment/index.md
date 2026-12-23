@@ -6,12 +6,12 @@ Sundowner syndrome (sundowning) evaluation using Cohen-Mansfield Agitation Inven
 
 - **Instruments**: Cohen-Mansfield Agitation Inventory (CMAI) + Neuropsychiatric Inventory (NPI)
 - **CMAI Range**: 29-203 (29 items scored 1-7)
-- **NPI Range**: 0-144 (12 domains, frequency x severity)
-- **Severity Categories**:
-  - Mild: Occasional restlessness, redirectable, CMAI 29-45
-  - Moderate: Daily episodes, requires intervention, CMAI 46-75
-  - Severe: Aggressive behaviour, safety risk, CMAI 76-120
-  - Critical: Self-harm risk, requires constant supervision, CMAI >120
+- **NPI Range**: 0-144 (12 domains, frequency x severity, 0 for a domain that is not present)
+- **CMAI bands**: mild 29-45, moderate 46-75, severe 76-120, critical above 120.
+  These are this form's own grouping of the total. Neither instrument has
+  published severity bands, and a total does not show which behaviours occur:
+  aggression and self-harm are flagged from their own items
+- A total is given only when every item behind it is answered
 
 ## Steps
 

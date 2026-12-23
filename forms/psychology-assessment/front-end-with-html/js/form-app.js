@@ -893,7 +893,6 @@ function renderErrorSummary(errors) {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
     case 'high': return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low': return 'flag-low';
@@ -916,9 +915,9 @@ function renderReport() {
   const subscaleRow = (name, score) => `
     <tr>
       <th scope="row">${esc(name)}</th>
-      <td>${score.raw} / 21</td>
-      <td>${score.scaled} / 42</td>
-      <td><span class="severity-badge ${severityClass(score.severity)}">${esc(severityLabel(score.severity))}</span></td>
+      <td>${score.raw === null ? '-' : `${score.raw} / 21`}</td>
+      <td>${score.scaled === null ? '-' : `${score.scaled} / 42`}</td>
+      <td><span class="severity-badge ${severityClass(score.severity)}">${score.provisional ? 'At least ' : ''}${esc(severityLabel(score.severity))}</span></td>
       <td>${score.answered} / 7</td>
     </tr>
   `;

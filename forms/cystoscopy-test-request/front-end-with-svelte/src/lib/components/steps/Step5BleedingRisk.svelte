@@ -47,4 +47,16 @@
       </p>
     </Alert>
   {/if}
+
+  <Field label="Questions asked">
+    <CheckboxGroup label="Questions asked">
+      <label>
+        <CheckboxInput
+          label="All infection and bleeding-risk questions asked: anything not ticked does not apply"
+          bind:checked={b.screenComplete}
+        />
+        All infection and bleeding-risk questions asked: anything not ticked does not apply
+      </label>
+    </CheckboxGroup>
+  </Field>
 </Fieldset>

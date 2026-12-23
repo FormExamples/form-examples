@@ -5,6 +5,9 @@
 export type YesNo = 'yes' | 'no' | '';
 export type Sex = 'male' | 'female' | 'other' | '';
 export type FrequencyScore = 0 | 1 | 2 | 3;
+export type OverallSleepQuality = 'very-good' | 'fairly-good' | 'fairly-bad' | 'very-bad' | '';
+export type EnthusiasmProblem =
+  'no-problem' | 'slight-problem' | 'somewhat-problem' | 'big-problem' | '';
 export type SleepEnvironment = 'excellent' | 'good' | 'fair' | 'poor' | '';
 export type FrequencyOption =
   | 'not-during-past-month'
@@ -36,6 +39,7 @@ export interface SleepHabits {
   minutesToFallAsleep: number | null;
   hoursOfSleep: number | null;
   sleepEnvironment: SleepEnvironment;
+  overallSleepQuality: OverallSleepQuality;
 }
 
 export interface SleepLatency {
@@ -65,11 +69,12 @@ export interface SleepDisturbances {
   badDreams: FrequencyOption;
   pain: FrequencyOption;
   otherDisturbances: string;
+  otherDisturbancesFrequency: FrequencyOption;
 }
 
 export interface DaytimeDysfunction {
   troubleStayingAwake: FrequencyOption;
-  enthusiasmProblem: FrequencyOption;
+  enthusiasmProblem: EnthusiasmProblem;
   drivingDrowsiness: YesNo;
 }
 
@@ -131,8 +136,11 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  psqiScore: number;
+  psqiScore: number | null;
   psqiCategory: string;
+  provisional: boolean;
+  answeredPoints: number;
+  unansweredItems: string[];
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

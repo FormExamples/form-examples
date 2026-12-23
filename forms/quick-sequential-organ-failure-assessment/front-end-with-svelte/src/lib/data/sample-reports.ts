@@ -17,7 +17,7 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   careSetting: CareSetting;
-  qsofaScore: number;
+  qsofaScore: number | null;
   riskBand: RiskBand;
   escalationFlag: boolean;
   flagCount: number;

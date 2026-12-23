@@ -23,6 +23,7 @@
 <witnessed_apnoeas>true</witnessed_apnoeas>
 <occupational_driver>true</occupational_driver>
 <cardiovascular_disease>true</cardiovascular_disease>
+<screen_complete>true</screen_complete>
 <urgency>routine</urgency>
 <supervising_consultant></supervising_consultant>
 <requester_contact>07700900001</requester_contact>

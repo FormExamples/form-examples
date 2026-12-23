@@ -66,10 +66,10 @@
       {/each}
     </Select>
   </Field>
-  <Field label="4. Walking distance before severe pain" inputId="oks-oksWalkingDistance">
+  <Field label="4. Walking time before pain becomes severe" inputId="oks-oksWalkingDistance">
     <Select
       id="oks-oksWalkingDistance"
-      label="4. Walking distance before severe pain"
+      label="4. Walking time before pain becomes severe"
       bind:value={
         () => oksItemValue('oksWalkingDistance'), (v) => setOksItemValue('oksWalkingDistance', v)
       }
@@ -80,17 +80,17 @@
       {/each}
     </Select>
   </Field>
-  <Field label="5. Pain sitting or lying" inputId="oks-oksPainSittingOrLying">
+  <Field label="5. Pain standing up from a chair after a meal" inputId="oks-oksStandingFromChair">
     <Select
-      id="oks-oksPainSittingOrLying"
-      label="5. Pain sitting or lying"
+      id="oks-oksStandingFromChair"
+      label="5. Pain standing up from a chair after a meal"
       bind:value={
-        () => oksItemValue('oksPainSittingOrLying'),
-        (v) => setOksItemValue('oksPainSittingOrLying', v)
+        () => oksItemValue('oksStandingFromChair'),
+        (v) => setOksItemValue('oksStandingFromChair', v)
       }
     >
       <option value="">— Select —</option>
-      {#each OKS_OPTIONS.oksPainSittingOrLying as option (option.value)}
+      {#each OKS_OPTIONS.oksStandingFromChair as option (option.value)}
         <option value={option.value}>{option.label}</option>
       {/each}
     </Select>

@@ -17,7 +17,7 @@ generated files.
 Pure function over the request returning:
 `{ appropriatenessScore (1–9) + appropriatenessBand, triageTier +
 targetTimeframe, twoWeekWaitEligible + rationale, completenessPercent,
-glasgowBlatchfordScore (0–23) + rockallScore (0–11) + riskBand +
+bleedingPoints + comorbidityPoints (local counts) + riskBand + provisional +
 anticoagulantAction, recommendation, firedRules[], flags[] }`. Rule IDs are
 identical across every front-end and the back-end. Acute red-flags (active GI
 bleeding, haemodynamic instability) auto-escalate to emergency; NICE NG12 / DG56

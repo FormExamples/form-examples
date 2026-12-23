@@ -23,14 +23,19 @@ export function createDefaultAssessment(): AssessmentData {
     },
     core: {
       buildWeightForHeight: '',
-      skinType: '',
+      skinType: [],
       continence: '',
-      mobility: ''
+      mobility: []
+    },
+    nutrition: {
+      recentWeightLoss: '',
+      weightLossAmount: '',
+      eatingPoorly: ''
     },
     special: {
-      tissueMalnutrition: '',
+      tissueMalnutrition: [],
       neurologicalDeficit: '',
-      majorSurgeryTrauma: '',
+      majorSurgeryTrauma: [],
       medication: '',
       existingPressureDamage: ''
     },

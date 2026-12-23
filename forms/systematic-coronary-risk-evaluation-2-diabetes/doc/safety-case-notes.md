@@ -4,7 +4,7 @@ Safety considerations for the SCORE2-Diabetes risk calculator.
 
 ## Intended purpose
 
-To estimate 10-year risk of fatal and non-fatal CVD in adults aged 40–69
+To estimate 10-year risk of fatal and non-fatal CVD in adults aged 40–79
 with type 2 diabetes and without prior CVD using the SCORE2-Diabetes
 algorithm (Hageman 2023), recalibrated to the ESC European risk regions.
 
@@ -18,14 +18,14 @@ treatment decisions (statin intensity, SGLT2i/GLP-1RA initiation) is
 
 | Hazard | Mitigation |
 | --- | --- |
-| Wrong region recalibration (e.g. high-risk patient computed against low-risk table) | Region picker mandatory at step 1; default region configurable; PDF report names the region |
-| Coefficients diverge from Hageman 2023 | Implementation references supplemental tables; unit tests against published worked examples |
-| Use in patient < 40 or ≥ 70 y | Age check at step 1; explicit warning and suggestion to use SCORE2 (< 40 management is rare) or SCORE2-OP (70–89 y) |
-| Use in type 1 diabetes | Diabetes-type field at step 2; switching to T1D shows "Use Steno T1 Risk Engine instead" |
-| Prior CVD missed → spurious primary-prevention recommendation | Step 3 mandatory CVD-history items; affirmative answer reroutes to secondary-prevention pathway |
-| Target-organ damage missed | Step 9 mandatory; eGFR < 45 / albuminuria triggers automatic very-high-risk classification per ESC 2023 |
-| HbA1c units (mmol/mol vs %) confused | Input control accepts both; on-screen conversion; SCORE2-Diabetes coefficients use mmol/mol |
-| Non-HDL miscomputed (total − HDL) | Engine derives non-HDL server-side; lipid input collects total + HDL separately |
+| Wrong region recalibration (e.g. high-risk patient computed against low-risk table) | No default region: without one there is no percentage, and the report names it as missing |
+| Coefficients diverge from Hageman 2023 | Unit tests check all sixteen published worked examples |
+| Use in patient < 40 or > 79 y | No percentage or category; high-priority flag says why |
+| Use in type 1 diabetes | No percentage or category for any type but type 2; high-priority flag says why |
+| Prior CVD missed → spurious primary-prevention recommendation | Established disease is very high risk without a percentage; a flag says when the history is not fully answered |
+| Target-organ damage missed | Severe target-organ damage is very high risk without a percentage, per ESC 2023 |
+| HbA1c units (mmol/mol vs %) confused | Unit is a separate answer; HbA1c without its unit counts as missing |
+| Unanswered input read as normal | Percentage withheld; missing items named; a category shown only as a provisional minimum |
 
 ## Equation provenance
 
@@ -39,7 +39,7 @@ the 2023 ESC Diabetes/CVD Guidelines (DOI 10.1093/eurheartj/ehad192).
 ## Limitations communicated to operator
 
 - Validated only for type 2 diabetes; T1D should use Steno T1 RE.
-- Validated only for ages 40–69; SCORE2-OP covers 70–89.
+- For ages 40–79 only.
 - European recalibration only; for the US use ADA *Standards of Care
   2025* with PREVENT or PCE.
 - The model does not include obesity (BMI), family history of CVD, or

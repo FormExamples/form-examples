@@ -1,4 +1,4 @@
-import type { RiskRuleDefinition } from './types';
+import type { AssessmentData, FamilyMember, RiskRuleDefinition } from './types';
 
 /**
  * Risk factor definitions for genetic counseling referral.
@@ -149,3 +149,58 @@ export const riskRules: RiskRuleDefinition[] = [
     weight: 2
   }
 ];
+
+/**
+ * The answers still missing before the risk score is final, in words: every
+ * question a rule reads. A relative counts as recorded once any field about them is
+ * filled, so answering "deceased" is enough when nothing else is known.
+ */
+export function missingRiskAnswers(d: AssessmentData): string[] {
+  const missing: string[] = [];
+  const need = (label: string, answer: string | number | null) => {
+    if (answer === '' || answer === null) missing.push(label);
+  };
+  const p = d.personalMedicalHistory;
+  need('birth defects', p.birthDefects);
+  need('developmental delay', p.developmentalDelay);
+  need('intellectual disability', p.intellectualDisability);
+  need('multiple anomalies', p.multipleAnomalies);
+  need('chromosomal condition', p.chromosomalCondition);
+  need('known genetic condition', p.knownGeneticCondition);
+  const c = d.cancerHistory;
+  need('personal cancer history', c.personalCancerHistory);
+  if (c.personalCancerHistory === 'yes') need('age at cancer diagnosis', c.ageAtDiagnosis);
+  need('multiple primary cancers', c.multiplePrimaryCancers);
+  const f = d.familyPedigree;
+  const relatives: [string, FamilyMember][] = [
+    ['maternal grandmother', f.maternalGrandmother],
+    ['maternal grandfather', f.maternalGrandfather],
+    ['paternal grandmother', f.paternalGrandmother],
+    ['paternal grandfather', f.paternalGrandfather],
+    ['mother', f.mother],
+    ['father', f.father]
+  ];
+  for (const [label, relative] of relatives) {
+    need(`family history of ${label}`, Object.values(relative).join('').trim());
+  }
+  const v = d.cardiovascularGenetics;
+  need('familial hypercholesterolaemia', v.familialHypercholesterolemia);
+  need('cardiomyopathy', v.cardiomyopathy);
+  need('sudden cardiac death', v.suddenCardiacDeath);
+  const n = d.neurogenetics;
+  need('Huntington disease', n.huntington);
+  need('early-onset Alzheimer disease', n.alzheimersEarly);
+  need('muscular dystrophy', n.muscularDystrophy);
+  const r = d.reproductiveGenetics;
+  need('recurrent miscarriages', r.recurrentMiscarriages);
+  need('previous affected child', r.previousAffectedChild);
+  need('carrier status', r.carrierStatus);
+  // The form asks about consanguinity twice; one answer is enough.
+  need('consanguinity', r.consanguinity || d.ethnicBackground.consanguinity);
+  need('Ashkenazi Jewish heritage', d.ethnicBackground.ashkenaziJewish);
+  need(
+    'variants of uncertain significance',
+    d.geneticTestingHistory.variantsOfUncertainSignificance
+  );
+  return missing;
+}

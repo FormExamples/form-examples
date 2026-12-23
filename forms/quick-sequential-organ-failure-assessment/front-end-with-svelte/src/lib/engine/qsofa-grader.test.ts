@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateQsofaGrade } from './qsofa-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { qsofaRules } from './qsofa-rules';
+import { gradedBandLabel, pointLabel, riskBandLabel, totalLabel } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -115,11 +116,48 @@ describe('qSOFA grading engine', () => {
     expect(calculateQsofaGrade(d3).qsofaScore).toBe(3);
   });
 
-  it('a missing numeric input contributes 0 points', () => {
-    const d = createDefaultAssessment();
+  it('withholds the score and band when nothing is recorded', () => {
+    const r = calculateQsofaGrade(createDefaultAssessment());
+    expect(r.qsofaScore).toBeNull();
+    expect(r.riskBand).toBe('');
+    expect(r.thresholdMet).toBe('');
+    expect(r.complete).toBe(false);
+    expect(r.respiratoryRatePoint).toBeNull();
+    expect(r.firedCriteria).toEqual([]);
+    expect(riskBandLabel(r.riskBand)).toBe('Incomplete');
+    expect(pointLabel(r.mentationPoint)).toBe('Not recorded');
+  });
+
+  it('withholds a negative screen while one criterion is missing', () => {
+    const d = createNegativePatient();
+    d.circulation.systolicBloodPressure = null;
     const r = calculateQsofaGrade(d);
-    expect(r.qsofaScore).toBe(0);
-    expect(r.riskBand).toBe('lower');
+    expect(r.riskBand).toBe('');
+    expect(r.qsofaScore).toBeNull();
+  });
+
+  it('counts mentation as recorded from either the GCS or the yes/no answer', () => {
+    const d = createNegativePatient();
+    d.mentation.glasgowComaScale = null;
+    expect(calculateQsofaGrade(d).complete).toBe(true);
+    d.mentation.mentationAltered = '';
+    expect(calculateQsofaGrade(d).complete).toBe(false);
+  });
+
+  it('keeps a positive screen already reached, as provisional', () => {
+    const d = createDefaultAssessment();
+    d.respiratory.respiratoryRate = 24;
+    d.circulation.systolicBloodPressure = 96;
+    const r = calculateQsofaGrade(d);
+    expect(r.qsofaScore).toBe(2);
+    expect(r.riskBand).toBe('higher');
+    expect(r.complete).toBe(false);
+    expect(totalLabel(r.qsofaScore, r.complete)).toBe('At least 2');
+    expect(gradedBandLabel(r.riskBand, r.complete)).toBe('Higher risk (provisional)');
+    expect(r.flaggedIssues.find((f) => f.id === 'F-SEPSIS-ESCALATION-001')?.description).toContain(
+      'at least 2'
+    );
+    expect(r.flaggedIssues.some((f) => f.id === 'F-INCOMPLETE-ASSESSMENT-001')).toBe(true);
   });
 
   it('all rule IDs are unique', () => {

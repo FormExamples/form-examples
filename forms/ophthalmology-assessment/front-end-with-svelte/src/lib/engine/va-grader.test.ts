@@ -259,3 +259,39 @@ describe('Additional Flags Detection', () => {
     expect(priorities).toEqual(sortedPriorities);
   });
 });
+
+describe('unanswered findings and low-vision abbreviations', () => {
+  it('withholds normal while the macula has not been examined', () => {
+    const data = createHealthyPatient();
+    data.posteriorSegment.maculaNormal = '';
+    const result = calculateVisualAcuityGrade(data);
+    expect(result.vaGrade).toBe('');
+    const flag = detectAdditionalFlags(data).find((f) => f.id === 'FLAG-INCOMPLETE-001');
+    expect(flag?.message).toContain('Not yet answered: macula.');
+  });
+
+  it('grades counts fingers and hand movements as blindness', () => {
+    const data = createHealthyPatient();
+    data.visualAcuity.distanceVaRightCorrected = 'CF';
+    data.visualAcuity.distanceVaLeftCorrected = 'HM';
+    expect(calculateVisualAcuityGrade(data).vaGrade).toBe('blindness');
+  });
+
+  it('counts an unreadable acuity as unanswered', () => {
+    const data = createHealthyPatient();
+    data.visualAcuity.distanceVaLeftCorrected = 'not done';
+    expect(calculateVisualAcuityGrade(data).vaGrade).toBe('');
+  });
+
+  it('marks a moderate grade provisional only while no acuity is recorded', () => {
+    const data = createHealthyPatient();
+    data.posteriorSegment.maculaNormal = 'no';
+    expect(calculateVisualAcuityGrade(data)).toMatchObject({
+      vaGrade: 'moderate',
+      provisional: false
+    });
+    data.visualAcuity.distanceVaRightCorrected = '';
+    data.visualAcuity.distanceVaLeftCorrected = '';
+    expect(calculateVisualAcuityGrade(data).provisional).toBe(true);
+  });
+});

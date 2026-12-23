@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:epilepsy-review",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:epilepsy-review",
                   "code": "name",
                   "display": "Name"
                 }
@@ -259,7 +247,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Epilepsy Review grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Seizure Control: seizure-free; Review Status: complete; Completeness Score: 5"
+        "summary": "Seizure Control: seizure-free; Review Status: complete; Completeness Score: 5"
       }
     },
     {

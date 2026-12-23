@@ -56,25 +56,25 @@
       id: 'worstRetinopathy',
       header: 'Worst R',
       sortable: true,
-      format: fmt((v: string) => retinopathyLabel(v))
+      format: (v) => retinopathyLabel(v as string) || 'Not graded'
     },
     {
       id: 'worstMaculopathy',
       header: 'Worst M',
       sortable: true,
-      format: fmt((v: string) => maculopathyLabel(v))
+      format: (v) => maculopathyLabel(v as string) || 'Not graded'
     },
     {
       id: 'outcome',
       header: 'Outcome',
       sortable: true,
-      format: fmt((v: string) => outcomeLabel(v))
+      format: (v) => outcomeLabel(v as string)
     },
     {
       id: 'referral',
       header: 'Referral',
       sortable: true,
-      format: fmt((v: string) => referralLabel(v))
+      format: (v) => referralLabel(v as string)
     },
     {
       id: 'urgentFlag',

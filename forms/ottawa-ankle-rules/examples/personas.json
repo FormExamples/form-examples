@@ -1,12 +1,7 @@
 {
   "engine": "front-end-with-html",
-  "graderHint": "calculateOttawaDecision",
-  "flagsHint": "detectFlaggedIssues",
-  "flagsArgs": [
-    "state",
-    "result"
-  ],
-  "note": "Realistic filled-in states in the Ottawa Ankle/Foot Rules scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.flaggedIssues via flagsHint \"detectFlaggedIssues\" with flagsArgs [\"state\",\"result\"], mirroring form-app.js's call detectFlaggedIssues(state, grade); the wall clock is frozen at the oracle's default while grading.",
+  "graderHint": "gradeOttawaAnkleRules",
+  "note": "Realistic filled-in states in the Ottawa Ankle/Foot Rules scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`; it was worked out by hand first from the published rule (spec/index.md §4).",
   "personas": [
     {
       "name": "no-xray",
@@ -52,6 +47,7 @@
         "unableToBearWeight": false,
         "ankleXrayIndicated": false,
         "footXrayIndicated": false,
+        "missingItems": [],
         "firedCriteria": [],
         "flaggedIssues": []
       }
@@ -100,6 +96,7 @@
         "unableToBearWeight": false,
         "ankleXrayIndicated": true,
         "footXrayIndicated": false,
+        "missingItems": [],
         "firedCriteria": [
           {
             "id": "A1",
@@ -163,6 +160,7 @@
         "unableToBearWeight": false,
         "ankleXrayIndicated": false,
         "footXrayIndicated": true,
+        "missingItems": [],
         "firedCriteria": [
           {
             "id": "F1",
@@ -178,6 +176,164 @@
             "priority": "high",
             "description": "Foot X-ray indicated — midfoot-zone pain with fifth-metatarsal-base or navicular tenderness or inability to bear weight",
             "suggestedAction": "Request a foot radiograph series."
+          }
+        ]
+      }
+    },
+    {
+      "name": "reference-unable-to-bear-weight",
+      "description": "Reference case from the published rule (JAMA 1994; 271: 827–832): pain in both zones, no tenderness at the four landmarks, unable to take four steps immediately and in the department. The weight-bearing criterion alone indicates both an ankle and a foot series.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "doctor",
+          "assessedAt": "",
+          "careSetting": "emergency-department",
+          "injuredSide": "left",
+          "hoursSinceInjury": 1
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 52,
+          "sex": "male"
+        },
+        "applicability": {
+          "assessmentReliable": "yes"
+        },
+        "painZones": {
+          "malleolarZonePain": "yes",
+          "midfootZonePain": "yes"
+        },
+        "ankleTenderness": {
+          "lateralMalleolusTenderness": "no",
+          "medialMalleolusTenderness": "no"
+        },
+        "footTenderness": {
+          "fifthMetatarsalBaseTenderness": "no",
+          "navicularTenderness": "no"
+        },
+        "weightBearing": {
+          "ableToBearWeightImmediately": "no",
+          "ableToBearWeightNow": "no"
+        },
+        "note": {
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "unableToBearWeight": true,
+        "ankleXrayIndicated": true,
+        "footXrayIndicated": true,
+        "missingItems": [],
+        "firedCriteria": [
+          {
+            "id": "A3/F3",
+            "region": "both",
+            "criterion": "unable-to-bear-weight",
+            "description": "Inability to bear weight — cannot take four steps both immediately after the injury and at assessment"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ANKLE-XRAY-INDICATED-001",
+            "category": "ankle-xray-indicated",
+            "priority": "high",
+            "description": "Ankle X-ray indicated — malleolar-zone pain with lateral/medial malleolus tenderness or inability to bear weight",
+            "suggestedAction": "Request an ankle radiograph series."
+          },
+          {
+            "id": "F-FOOT-XRAY-INDICATED-001",
+            "category": "foot-xray-indicated",
+            "priority": "high",
+            "description": "Foot X-ray indicated — midfoot-zone pain with fifth-metatarsal-base or navicular tenderness or inability to bear weight",
+            "suggestedAction": "Request a foot radiograph series."
+          },
+          {
+            "id": "F-UNABLE-TO-BEAR-WEIGHT-001",
+            "category": "unable-to-bear-weight",
+            "priority": "high",
+            "description": "Unable to bear weight — cannot take four steps both immediately after the injury and at assessment; this finding drives both the ankle and the foot decisions",
+            "suggestedAction": "Apply the Ottawa criteria for both regions and image as indicated."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-pain-zones-blank",
+      "description": "Partly answered: lateral malleolus tender and unable to bear weight, but neither pain zone recorded. Both decisions are withheld as Incomplete, not shown as \"not indicated\"; the unable-to-bear-weight flag still fires.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "",
+          "careSetting": "minor-injury-unit",
+          "injuredSide": "left",
+          "hoursSinceInjury": 3
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 28,
+          "sex": "female"
+        },
+        "applicability": {
+          "assessmentReliable": "yes"
+        },
+        "painZones": {
+          "malleolarZonePain": "",
+          "midfootZonePain": ""
+        },
+        "ankleTenderness": {
+          "lateralMalleolusTenderness": "yes",
+          "medialMalleolusTenderness": ""
+        },
+        "footTenderness": {
+          "fifthMetatarsalBaseTenderness": "",
+          "navicularTenderness": ""
+        },
+        "weightBearing": {
+          "ableToBearWeightImmediately": "no",
+          "ableToBearWeightNow": "no"
+        },
+        "note": {
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "unableToBearWeight": true,
+        "ankleXrayIndicated": null,
+        "footXrayIndicated": null,
+        "missingItems": [
+          "malleolar-zone pain",
+          "midfoot-zone pain"
+        ],
+        "firedCriteria": [
+          {
+            "id": "A1",
+            "region": "ankle",
+            "criterion": "lateral-malleolus-tenderness",
+            "description": "Bone tenderness at the posterior edge or tip of the lateral malleolus (distal 6 cm of the fibula)"
+          },
+          {
+            "id": "A3/F3",
+            "region": "both",
+            "criterion": "unable-to-bear-weight",
+            "description": "Inability to bear weight — cannot take four steps both immediately after the injury and at assessment"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-UNABLE-TO-BEAR-WEIGHT-001",
+            "category": "unable-to-bear-weight",
+            "priority": "high",
+            "description": "Unable to bear weight — cannot take four steps both immediately after the injury and at assessment; this finding drives both the ankle and the foot decisions",
+            "suggestedAction": "Apply the Ottawa criteria for both regions and image as indicated."
+          },
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Not answered: malleolar-zone pain, midfoot-zone pain — the ankle and foot X-ray decision is withheld until then",
+            "suggestedAction": "Record the missing findings and re-assess."
           }
         ]
       }

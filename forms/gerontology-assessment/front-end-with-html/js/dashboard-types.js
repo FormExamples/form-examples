@@ -7,7 +7,7 @@
 
 /**
  * Clinical Frailty Scale (CFS) integer score, 1-9.
- * 1 = Very Fit, 4 = Vulnerable, 7 = Severely Frail, 9 = Terminally Ill.
+ * 1 = Very Fit, 4 = Very Mild Frailty, 7 = Severe Frailty, 9 = Terminally Ill.
  *
  * @typedef {1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9} CfsScore
  */
@@ -34,7 +34,7 @@
  * @property {string} id                       - UUID of the assessment record
  * @property {string} nhsNumber                - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName              - "Surname, Given" display name
- * @property {CfsScore} cfsScore               - Clinical Frailty Scale score, 1-9
+ * @property {CfsScore | null} cfsScore        - Clinical Frailty Scale score, 1-9; null when not recorded
  * @property {FallsRisk} fallsRisk             - Falls risk band
  * @property {CognitiveStatus} cognitiveStatus - Cognitive status category
  */

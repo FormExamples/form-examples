@@ -244,11 +244,110 @@
             "suggestedAction": "Add an impression that answers the clinical question."
           },
           {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+          },
+          {
             "flagId": "F-UNEXPECTED-FINDING-001",
             "category": "unexpected-finding",
             "priority": "low",
             "description": "A significant finding is present but no originating request reference is recorded.",
             "suggestedAction": "Link the report to the originating request to support discrepancy review."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-result-withheld",
+      "description": "A preliminary report saved part-way: findings narrative and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing.",
+      "state": {
+        "reportingClinician": "Dr Priya Anand (Radiologist)",
+        "originatingRequestReference": "REQ-2026-0820-US",
+        "reportStatus": "preliminary",
+        "performedDate": "2026-08-20",
+        "reportedDate": "2026-08-20",
+        "bodyRegion": "abdomen",
+        "laterality": "not-applicable",
+        "examinationAdequacy": "adequate",
+        "clinicalHistory": "Non-specific abdominal discomfort; abdominal ultrasound to exclude structural pathology.",
+        "comparisonWithPrevious": "No previous abdominal ultrasound on file.",
+        "findingsNarrative": "",
+        "massOrLesion": false,
+        "cyst": false,
+        "gallstones": false,
+        "hydronephrosis": false,
+        "freeFluid": false,
+        "dvtPresent": false,
+        "aneurysm": false,
+        "organEnlargement": false,
+        "incidentalFinding": false,
+        "largestLesionSizeMm": null,
+        "impression": "",
+        "reportingCategory": "",
+        "recommendedFollowUp": "No further ultrasound follow-up required for this indication.",
+        "criticalResultCommunicated": false,
+        "reportedTo": "",
+        "clinicianNotes": "",
+        "signed": false
+      },
+      "expected": {
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
+        "reportCompletenessPercent": 60,
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-INCOMPLETE-01",
+            "axis": "classification",
+            "category": "incomplete-report",
+            "description": "No abnormality is recorded, but the report is incomplete; result classification withheld."
+          },
+          {
+            "ruleId": "R-SEV-INCOMPLETE-01",
+            "axis": "severity",
+            "category": "incomplete-report",
+            "description": "No finding that grades severity is recorded, but the report is incomplete; severity withheld."
+          },
+          {
+            "ruleId": "R-COMP-FINDINGS-01",
+            "axis": "completeness",
+            "category": "findings",
+            "description": "Mandatory report section missing: findings narrative."
+          },
+          {
+            "ruleId": "R-COMP-IMPRESSION-01",
+            "axis": "completeness",
+            "category": "impression",
+            "description": "Mandatory report section missing: impression."
+          },
+          {
+            "ruleId": "R-FU-INCOMPLETE-01",
+            "axis": "follow-up",
+            "category": "incomplete-report",
+            "description": "No escalation rule fired, but the report is incomplete; follow-up advice withheld."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-MISSING-IMPRESSION-001",
+            "category": "missing-impression",
+            "priority": "medium",
+            "description": "No impression / conclusion has been recorded.",
+            "suggestedAction": "Add an impression that answers the clinical question."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: findings narrative; impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }

@@ -18,7 +18,8 @@ strict order, returning as soon as one matches:
 | 1 | `R-URGENCY-EMERGENCY-RED-FLAG` | any of the seven step-8 red flags is `yes` | `emergency` |
 | 2 | `R-URGENCY-URGENT-REDUCIBILITY` | `reducibility.reducibilityStatus` is `incarcerated` or `irreducible`, and no red flag fired | `urgent` |
 | 3 | `R-URGENCY-SOON` | `reducible`, and (`painScore0To10 > 4` or `ehsSizeGrade === '3'`) | `soon` |
-| 4 | *(default)* | none of the above | `routine` |
+| 4 | *(default)* | none of the above, and every red flag, the reducibility status, the pain score and the size grade are answered | `routine` |
+| 5 | *(withheld)* | none of the above, and an answer is missing | `''`, shown as "Incomplete" |
 
 Branch 1 is checked unconditionally before branches 2–3, so a red flag always
 wins even when reducibility looks reassuring or has not been recorded — for
@@ -30,13 +31,13 @@ entirely clear.
 
 | Field | Rule ID | Clinical meaning |
 | --- | --- | --- |
-| `redFlagSeverePain` | `R-RED-FLAG-RED-FLAG-SEVERE-PAIN` | Pain out of proportion to examination findings — suggests strangulation. |
-| `redFlagVomiting` | `R-RED-FLAG-RED-FLAG-VOMITING` | Suggests bowel obstruction. |
-| `redFlagFever` | `R-RED-FLAG-RED-FLAG-FEVER` | Suggests strangulation or bowel ischaemia. |
-| `redFlagAbsoluteConstipation` | `R-RED-FLAG-RED-FLAG-ABSOLUTE-CONSTIPATION` | No passage of flatus — suggests complete bowel obstruction. |
-| `redFlagErythemaOrDiscolouration` | `R-RED-FLAG-RED-FLAG-ERYTHEMA-OR-DISCOLOURATION` | Skin changes over the hernia — suggests strangulation. |
-| `redFlagPreviouslyReducibleNowIrreducible` | `R-RED-FLAG-RED-FLAG-PREVIOUSLY-REDUCIBLE-NOW-IRREDUCIBLE` | Classic sign of new incarceration. |
-| `redFlagTachycardia` | `R-RED-FLAG-RED-FLAG-TACHYCARDIA` | Systemic sign of strangulation or sepsis. |
+| `redFlagSeverePain` | `R-RED-FLAG-SEVERE-PAIN` | Pain out of proportion to examination findings — suggests strangulation. |
+| `redFlagVomiting` | `R-RED-FLAG-VOMITING` | Suggests bowel obstruction. |
+| `redFlagFever` | `R-RED-FLAG-FEVER` | Suggests strangulation or bowel ischaemia. |
+| `redFlagAbsoluteConstipation` | `R-RED-FLAG-ABSOLUTE-CONSTIPATION` | No passage of flatus — suggests complete bowel obstruction. |
+| `redFlagErythemaOrDiscolouration` | `R-RED-FLAG-ERYTHEMA-OR-DISCOLOURATION` | Skin changes over the hernia — suggests strangulation. |
+| `redFlagPreviouslyReducibleNowIrreducible` | `R-RED-FLAG-PREVIOUSLY-REDUCIBLE-NOW-IRREDUCIBLE` | Classic sign of new incarceration. |
+| `redFlagTachycardia` | `R-RED-FLAG-TACHYCARDIA` | Systemic sign of strangulation or sepsis. |
 
 Any single positive answer sets `anyRedFlag = true`.
 

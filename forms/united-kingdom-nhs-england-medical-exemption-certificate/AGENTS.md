@@ -28,25 +28,16 @@ table.
 
 ## Grading / eligibility engine
 
-- **Input shape:** `Fp92aApplication` TypeScript type with practitioner,
-  patient, qualifying-conditions, and declaration sub-types.
-- **Output shape:**
-  ```ts
-  evaluateFp92a(data: Fp92aApplication): {
-    outcome: 'eligible' | 'ineligible' | 'requires-clarification';
-    eligibleConditions: EligibleConditionCode[];
-    firedRules: FiredRule[];
-    additionalFlags: AdditionalFlag[];
-    validFrom: string;   // ISO date
-    validUntil: string;  // ISO date (validFrom + 5 years)
-    redirectTo: '' | 'FW8' | 'age-exemption' | 'low-income-scheme';
-  }
-  ```
-- **Algorithm:** declarative rule pass — each qualifying condition either
-  matches or does not; the outcome is `eligible` if any condition matches and
-  no disqualifying flag fires; `ineligible` if none match or only excluded
-  variants are declared; `requires-clarification` for ambiguous cases
-  (e.g. cancer awaiting histology, disability without home-care attestation).
+- **Input shape:** `Fp92aApplication`, a flat object with one key per
+  question, the same in both front-ends (`emptyApplication()` in `factory`).
+- **Output:** `outcome` (`eligible`, `ineligible`,
+  `requires-clarification`, or `''` shown as "Incomplete"),
+  `eligibleConditions[]`, `missingItems[]`, `firedRules[]`,
+  `additionalFlags[]`, `validFrom`, `validUntil`, `redirectTo`, `ageYears`.
+- **Rules:** `spec/index.md` §3. An unsigned application is never eligible;
+  an excluded condition does not cancel a confirmed one.
+- **Engine files** (both front-ends): `factory`, `utils`, `condition-status`,
+  `completeness`, `fp92a-rules`, `flagged-issues`, `fp92a-validator`.
 
 ### Eligible condition codes
 
@@ -65,14 +56,12 @@ table.
 
 ### Disqualifying / redirecting rules
 
-- **Diet-only diabetes** — `outcome = ineligible`, advise lifestyle support.
-- **Temporary disability** — `outcome = ineligible`, exclude broken leg etc.
+- **Diet-only diabetes**, **temporary disability** — excluded; ineligible unless
+  another condition is confirmed.
 - **Pregnant or within 12 months post-partum** — `redirectTo = 'FW8'`.
-- **Age >= 60** or **age < 16** or **16-18 in full-time education** —
+- **Age >= 60**, **age < 16**, or **16-18 in full-time education** —
   `redirectTo = 'age-exemption'`.
-- **No practitioner signature** — `additionalFlags += 'missing-signature'`.
-- **No NHS number** — `additionalFlags += 'missing-nhs-number'`.
-- **Active certificate already on file** — `additionalFlags += 'active-certificate-exists'`.
+- **No practitioner signature or NHS number** — outcome "Incomplete".
 
 ## Conventions
 

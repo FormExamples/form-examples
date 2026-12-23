@@ -1773,6 +1773,10 @@ components:
         suspectedStatusEpilepticus:
           type: boolean
           description: Whether status epilepticus is suspected (red flag).
+        screenComplete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not
+            apply.
         urgency:
           type: string
           enum:
@@ -1811,6 +1815,7 @@ components:
       - currentAntiepileptics
       - recentSeizure
       - suspectedStatusEpilepticus
+      - screenComplete
       - urgency
       - supervisingConsultant
       - requesterContact
@@ -1996,7 +2001,7 @@ components:
           description: Foreign key to the parent grade.
         ruleId:
           type: string
-          maxLength: 40
+          maxLength: 80
           description: Stable rule identifier (e.g. R-APPROP-SUSPECTED-EPILEPSY-01).
         axis:
           type: string

@@ -74,10 +74,10 @@ function esc(s) {
 
 /** Map an MRS score (0-44) to its severity bucket. */
 function mrsSeverity(score) {
-  if (score == null || isNaN(score)) return '';
+  if (score == null || isNaN(score)) return 'incomplete';
   if (score <= 4)  return 'minimal';
   if (score <= 8)  return 'mild';
-  if (score <= 15) return 'moderate';
+  if (score <= 16) return 'moderate';
   return 'severe';
 }
 
@@ -88,7 +88,7 @@ function mrsSeverityLabel(bucket) {
     case 'mild':     return 'Mild';
     case 'moderate': return 'Moderate';
     case 'severe':   return 'Severe';
-    default:         return '';
+    default:         return 'Incomplete';
   }
 }
 
@@ -138,7 +138,7 @@ function matchesFilters(row) {
   if (filters.mrs) {
     if (mrsSeverity(row.mrsScore) !== filters.mrs) return false;
   }
-  if (filters.risk && row.riskClassification !== filters.risk) {
+  if (filters.risk && (row.riskClassification || 'Incomplete') !== filters.risk) {
     return false;
   }
   if (filters.hrt === 'yes' && !isOnHRT(row.currentHRT)) return false;
@@ -170,7 +170,7 @@ function compareRows(a, b) {
   }
 
   if (key === 'mrsScore') {
-    return ((av ?? 0) - (bv ?? 0)) * dir;
+    return ((av ?? -1) - (bv ?? -1)) * dir;
   }
 
   // Default: string compare (nhsNumber, patientName, currentHRT)
@@ -251,11 +251,11 @@ function renderTableBody() {
       <td>${esc(row.patientName)}</td>
       <td>
         <span class="mrs-badge mrs-${esc(bucket)}">
-          ${esc(row.mrsScore)} (${esc(bucketLabel)})
+          ${row.mrsScore == null ? 'Incomplete' : `${esc(row.mrsScore)} (${esc(bucketLabel)})`}
         </span>
       </td>
       <td><span class="menopause-badge ${menopauseClass(row.menopauseStatus)}">${esc(row.menopauseStatus)}</span></td>
-      <td><span class="risk-badge ${riskClass(row.riskClassification)}">${esc(row.riskClassification)}</span></td>
+      <td><span class="risk-badge ${riskClass(row.riskClassification)}">${esc(row.riskClassification || 'Incomplete')}</span></td>
       <td><span class="hrt-text ${hrtIsNone ? 'hrt-none' : ''}">${esc(hrtValue)}</span></td>
     `;
     body.appendChild(tr);

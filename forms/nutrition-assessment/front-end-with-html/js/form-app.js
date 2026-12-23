@@ -1,5 +1,5 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { calculateMUST, classifyMUSTScore, mustRiskLabel, severityClass, severityLabel } from './nutrition-grader.js';
+import { calculateMUST, mustRiskLabel, mustScoreText, severityClass, severityLabel } from './nutrition-grader.js';
 import { bmiCategory, calculateBMI, calculateWeightLossPercent, emptyAssessment, suggestBmiCategory, suggestWeightLossCategory } from './types.js';
 
 // Nutrition Assessment - patient wizard (vanilla JavaScript, no build).
@@ -134,21 +134,24 @@ function setField(section, field, value) {
 
 /**
  * Recompute auto-calculated values that depend on other fields. Also
- * auto-prefills the MUST screening categorical answers when an objective
- * value is available — clinicians can still override the suggestion.
+ * fills in the MUST screening categories from the measurements. A category
+ * follows the measurement as it is typed or corrected, until the clinician
+ * chooses a different one.
  */
 function recomputeDerived() {
   const a = state.anthropometricMeasurements;
-  a.bmi = calculateBMI(a.weightKg, a.heightCm);
-  a.weightLossPercent = calculateWeightLossPercent(a.weightLossKg, a.usualWeightKg);
-
   const screen = state.nutritionalScreening;
-  if (a.bmi !== null && screen.bmiCategory === '') {
-    screen.bmiCategory = suggestBmiCategory(a.bmi);
+  const bmi = calculateBMI(a.weightKg, a.heightCm);
+  const weightLossPercent = calculateWeightLossPercent(a.weightLossKg, a.usualWeightKg);
+
+  if (['', suggestBmiCategory(a.bmi)].includes(screen.bmiCategory)) {
+    screen.bmiCategory = suggestBmiCategory(bmi);
   }
-  if (a.weightLossPercent !== null && screen.weightLossCategory === '') {
-    screen.weightLossCategory = suggestWeightLossCategory(a.weightLossPercent);
+  if (['', suggestWeightLossCategory(a.weightLossPercent)].includes(screen.weightLossCategory)) {
+    screen.weightLossCategory = suggestWeightLossCategory(weightLossPercent);
   }
+  a.bmi = bmi;
+  a.weightLossPercent = weightLossPercent;
 }
 
 /** Escape user-entered text for safe rendering. */
@@ -1200,6 +1203,11 @@ function refreshAutoCalculatedReadouts() {
       ? '<span class="muted">Auto-calculated</span>'
       : `<strong>${v}</strong> <span class="muted">(${esc(bmiCategory(v))})</span>`;
   }
+  for (const field of ['bmiCategory', 'weightLossCategory']) {
+    for (const input of document.getElementsByName(`nutritionalScreening-${field}`)) {
+      input.checked = input.value === state.nutritionalScreening[field];
+    }
+  }
   const wl = document.getElementById('weight-loss-readout');
   if (wl) {
     const v = state.anthropometricMeasurements.weightLossPercent;
@@ -1448,7 +1456,6 @@ function renderErrorSummary(errors) {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
     case 'high': return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low': return 'flag-low';
@@ -1462,7 +1469,7 @@ function renderReport() {
   if (!out) return;
 
   const {
-    mustScore, mustRisk, severity, answeredCount,
+    mustScore, partialScore, mustRisk, provisional, severity, severityProvisional, answeredCount,
     firedRules, additionalFlags, timestamp
   } = lastResult;
 
@@ -1514,8 +1521,8 @@ function renderReport() {
 
       <h3>MUST Total Score</h3>
       <p class="must-summary">
-        <span class="must-score-badge ${severityClass(severity)}">${mustScore} / 6</span>
-        <span class="severity-level">${esc(mustRiskLabel(mustRisk))} &mdash; ${esc(severityLabel(severity))}</span>
+        <span class="must-score-badge ${severityClass(severity)}">${esc(mustScoreText(mustScore, partialScore))}</span>
+        <span class="severity-level">${esc(mustRiskLabel(mustRisk, provisional))} &mdash; ${esc(severityLabel(severity, severityProvisional))}</span>
       </p>
       <p class="muted">Based on ${answeredCount} of 3 MUST screening steps answered.</p>
 
@@ -1539,14 +1546,10 @@ function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
   recomputeDerived();
-  const { mustScore, mustRisk, severity, answeredCount, firedRules } = calculateMUST(state);
+  const grade = calculateMUST(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    mustScore,
-    mustRisk,
-    severity,
-    answeredCount,
-    firedRules,
+    ...grade,
     additionalFlags,
     timestamp: new Date().toISOString()
   };

@@ -118,7 +118,7 @@ export function detectFlaggedIssues(data: AssessmentData, grade: GradeSummary): 
       category: 'incomplete',
       priority: 'low',
       description:
-        'An eye is missing an R or M grade and is not marked ungradable — the outcome may understate risk.',
+        'An eye is missing an R or M grade and is not marked ungradable — a routine outcome is withheld until it is.',
       suggestedAction:
         'Complete the retinopathy and maculopathy grade for each eye, or mark it ungradable.'
     });

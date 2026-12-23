@@ -60,7 +60,8 @@
       id: 'riskCategory',
       header: 'Category',
       sortable: true,
-      format: fmt((v: string) => riskLevelLabel(v))
+      format: fmt((v: string) => riskLevelLabel(v)),
+      emptyValue: 'Incomplete'
     },
     {
       id: 'smokingStatus',

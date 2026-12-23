@@ -97,10 +97,10 @@ function domainScore(data: Sf36Response, items: ItemDef[]): number | null {
   return sum / recoded.length;
 }
 
-function meanOrNull(values: Array<number | null>): number | null {
-  const present = values.filter((v): v is number => v !== null && v !== undefined);
-  if (present.length === 0) return null;
-  return present.reduce((a, b) => a + b, 0) / present.length;
+/** The mean of a summary's four domains; null unless all four have a score. */
+function summaryScore(domains: Array<number | null>): number | null {
+  if (domains.some((v) => v === null)) return null;
+  return (domains as number[]).reduce((a, b) => a + b, 0) / domains.length;
 }
 
 /**
@@ -126,7 +126,7 @@ export function computeSf36(data: Sf36Response): Sf36Result {
     sf,
     re,
     mh,
-    pcsApprox: meanOrNull([pf, rp, bp, gh]),
-    mcsApprox: meanOrNull([vt, sf, re, mh])
+    pcsApprox: summaryScore([pf, rp, bp, gh]),
+    mcsApprox: summaryScore([vt, sf, re, mh])
   };
 }

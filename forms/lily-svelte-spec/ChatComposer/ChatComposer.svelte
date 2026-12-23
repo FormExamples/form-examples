@@ -22,9 +22,8 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no inline styles, no animation, no hardcoded strings
-    import { syncIsolatedReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
-    import { untrack, type Snippet } from "svelte";
+    import type { Snippet } from "svelte";
 
     let {
         class: className = "",
@@ -78,67 +77,46 @@
         | "children"
     > = $props();
 
-    let field: HTMLTextAreaElement;
-    let button: HTMLButtonElement;
-    const initialValue = untrack(() => value);
     const empty = $derived(value.trim() === "");
-    const rows = $derived(
-        Math.max(1, Math.min(maxRows, Math.max(minRows, value.split(/\r\n?|\n/).length))),
-    );
+    const rows = $derived(Math.min(maxRows, Math.max(minRows, value.split("\n").length)));
 
-    function canSend() {
-        return !busy && !disabled && !empty && !field.matches(":disabled");
+    function trySend(): void {
+        if (disabled || busy || empty) return;
+        onSend?.(value);
     }
 
-    function onKeydown(event: KeyboardEvent & { currentTarget: HTMLFormElement }) {
-        restProps.onkeydown?.(event);
-        if (
-            event.target !== field ||
-            event.key !== "Enter" ||
-            event.defaultPrevented ||
-            event.isComposing ||
-            event.keyCode === 229 ||
-            event.shiftKey ||
-            event.ctrlKey ||
-            event.altKey ||
-            event.metaKey
-        )
-            return;
+    function onKeydown(event: KeyboardEvent): void {
+        if (event.key !== "Enter") return;
+        if (event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return;
+        // IME: Enter that confirms a composition must not send.
+        if (event.isComposing || event.keyCode === 229) return;
         event.preventDefault();
-        // Submit through the form so required controls supplied by the caller
-        // and the submit event behave just as they do with the Send button.
-        if (!event.repeat && canSend()) event.currentTarget.requestSubmit(button);
+        trySend();
     }
 
-    function onSubmit(event: SubmitEvent & { currentTarget: HTMLFormElement }) {
-        restProps.onsubmit?.(event);
-        if (event.defaultPrevented) return;
+    function onSubmit(event: SubmitEvent): void {
         event.preventDefault();
-        if (canSend()) onSend?.(value);
+        trySend();
     }
 </script>
 
 <!-- ChatComposer.svelte -->
 <form
     class={["chat-composer", className]}
-    {...restProps}
-    onkeydown={onKeydown}
     onsubmit={onSubmit}
+    {...restProps}
 >
     {@render children?.()}
     <textarea
         class="chat-composer-input"
         aria-label={label}
-        bind:this={field}
         bind:value
-        defaultValue={initialValue}
-        use:syncIsolatedReset={(input) => (value = input.value)}
         {rows}
         {placeholder}
         {name}
-        {disabled}></textarea>
+        {disabled}
+        onkeydown={onKeydown}></textarea>
     <button
-        bind:this={button}
         class="chat-composer-button"
         type={busy ? "button" : "submit"}
         data-state={busy ? "stop" : "send"}

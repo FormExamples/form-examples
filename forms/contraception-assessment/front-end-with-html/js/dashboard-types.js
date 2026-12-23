@@ -28,7 +28,7 @@
  * @property {string} id                    - UUID of the assessment record
  * @property {string} nhsNumber             - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName           - "Surname, Given" display name
- * @property {UkmecCategory} ukmecCategory  - UKMEC eligibility category (1-4)
+ * @property {UkmecCategory | null} ukmecCategory - UKMEC eligibility category (1-4); null while incomplete
  * @property {string} preferredMethod       - Patient's preferred contraceptive method
  * @property {string} currentMethod         - Patient's current contraceptive method
  * @property {ReviewStatus} reviewStatus    - Current review status

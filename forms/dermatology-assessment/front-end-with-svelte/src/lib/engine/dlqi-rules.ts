@@ -82,3 +82,11 @@ export const dlqiResponseOptions = [
   { value: 2, label: 'A lot' },
   { value: 3, label: 'Very much' }
 ];
+
+/** Question 7: "prevented from working or studying" scores 3 by itself. */
+export const dlqiWorkOptions = [
+  { value: 0, label: 'No - not at all / Not relevant' },
+  { value: 1, label: 'No - but a little of a problem' },
+  { value: 2, label: 'No - but a lot of a problem' },
+  { value: 3, label: 'Yes - prevented work or study' }
+];

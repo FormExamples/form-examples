@@ -49,7 +49,7 @@ export type ResourceType =
 export type ResourceStatus =
   'requested' | 'reserved' | 'confirmed' | 'unavailable' | 'cancelled' | '';
 
-export type ActionPriority = 'low' | 'medium' | 'high' | 'urgent' | '';
+export type ActionPriority = 'low' | 'medium' | 'high' | '';
 
 export type ActionStatus = 'open' | 'in-progress' | 'blocked' | 'done' | 'cancelled';
 

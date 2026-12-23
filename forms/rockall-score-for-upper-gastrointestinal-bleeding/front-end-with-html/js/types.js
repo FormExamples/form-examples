@@ -19,7 +19,7 @@
  * @typedef {'yes' | 'no' | ''} YesNo
  * @typedef {'mallory-weiss-or-none' | 'all-other' | 'upper-gi-malignancy' | ''} Diagnosis
  * @typedef {'none-or-dark-spot' | 'high-risk' | ''} Stigmata
- * @typedef {'low' | 'intermediate' | 'high' | 'clinical-only'} RiskBand
+ * @typedef {'' | 'low' | 'intermediate' | 'high' | 'clinical-only'} RiskBand  - '' = withheld, not enough answers
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -101,12 +101,16 @@
  * @property {0 | 1 | 2} agePoints
  * @property {0 | 1 | 2} shockPoints
  * @property {0 | 2 | 3} comorbidityPoints
- * @property {number} clinicalRockallScore     - 0..7
+ * @property {number | null} clinicalRockallScore - 0..7, or null until its items are answered
+ * @property {number} minimumClinicalScore     - unanswered items counted as 0
  * @property {0 | 1 | 2} diagnosisPoints
  * @property {0 | 2} stigmataPoints
- * @property {number | null} fullRockallScore   - 0..11 or null (no endoscopy)
+ * @property {number | null} fullRockallScore   - 0..11 or null (no endoscopy, or incomplete)
+ * @property {number} minimumScore              - the deciding score, unanswered items counted as 0
  * @property {RiskBand} riskBand
- * @property {number} score                     - fullRockallScore ?? clinicalRockallScore
+ * @property {number | null} score              - full once endoscopy is done, otherwise clinical
+ * @property {boolean} complete                 - every scored item is answered
+ * @property {boolean} provisional              - incomplete, but a band above low is already certain
  * @property {boolean} endoscopyDone
  * @property {FiredRule[]} firedRules
  * @property {FlaggedIssue[]} flaggedIssues
@@ -157,8 +161,31 @@ function riskBandLabel(band) {
     case 'intermediate': return 'Intermediate risk';
     case 'high': return 'High risk';
     case 'clinical-only': return 'Clinical score only (pre-endoscopy)';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** The clinical (pre-endoscopy) score as shown. */
+function clinicalText(grade) {
+  if (grade.clinicalRockallScore !== null) return `${grade.clinicalRockallScore} of 7`;
+  return grade.minimumClinicalScore > 0
+    ? `At least ${grade.minimumClinicalScore} of 7`
+    : 'No total yet';
+}
+
+/** The deciding score as shown: full once endoscopy is done, otherwise clinical. */
+function scoreText(grade) {
+  if (!grade.endoscopyDone) return clinicalText(grade);
+  if (grade.fullRockallScore !== null) return `${grade.fullRockallScore} of 11`;
+  return grade.provisional ? `At least ${grade.minimumScore} of 11` : 'No total yet';
+}
+
+/** The band as shown. One that unanswered items can still raise is "at least". */
+function bandText(grade) {
+  const label = riskBandLabel(grade.riskBand);
+  return grade.provisional && grade.riskBand === 'intermediate'
+    ? `At least ${label.charAt(0).toLowerCase()}${label.slice(1)}`
+    : label;
 }
 
 /** CSS class hint for the risk-band badge (reuses the shared risk palette). */
@@ -264,4 +291,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, riskBandLabel, riskBandClass, clinicianRoleLabel, careSettingLabel, sexLabel, comorbidityLabel, endoscopyPerformedLabel, diagnosisLabel, stigmataLabel, shockLabel, priorityLabel };
+export { emptyAssessment, riskBandLabel, clinicalText, scoreText, bandText, riskBandClass, clinicianRoleLabel, careSettingLabel, sexLabel, comorbidityLabel, endoscopyPerformedLabel, diagnosisLabel, stigmataLabel, shockLabel, priorityLabel };

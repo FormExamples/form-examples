@@ -48,8 +48,8 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
   - `ankleXrayIndicated = malleolarZonePain == 'yes' && (lateralMalleolusTenderness == 'yes' || medialMalleolusTenderness == 'yes' || unableToBearWeight)`
   - `footXrayIndicated = midfootZonePain == 'yes' && (fifthMetatarsalBaseTenderness == 'yes' || navicularTenderness == 'yes' || unableToBearWeight)`
   - The two decisions are independent; `unableToBearWeight` feeds both.
-  - `''` (unanswered) is treated as a negative finding for the decision but
-    raises a data-completeness flag.
+  - `''` (unanswered) is unknown, not negative: a decision it could change is
+    `null` (shown as "Incomplete") and `missingItems[]` names the findings needed.
 - **Engine files:** `types.ts`, `utils.ts`, `ottawa-ankle-rules.ts`,
   `ottawa-ankle-grader.ts`, `flagged-issues.ts`.
 - **Tests:** `ottawa-ankle-grader.test.ts`, `ottawa-ankle-rules.test.ts` — cover
@@ -63,8 +63,8 @@ Computed independently of the decision (see spec §5): ankle X-ray indicated
 (`ankleXrayIndicated`, high), foot X-ray indicated (`footXrayIndicated`, high),
 unable to bear weight (`unableToBearWeight`, high), applicability age
 (`ageYears < 18`, medium), applicability unreliable assessment
-(`assessmentReliable == 'no'`, medium), incomplete assessment (criterion input
-missing for a region with zone pain, low).
+(`assessmentReliable == 'no'`, medium), incomplete assessment (a decision is
+withheld; names the unanswered findings, low).
 
 ## Conventions
 

@@ -30,7 +30,7 @@ message CataractDiagnosticEvaluationGradeFlag {
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
   string cataract_diagnostic_evaluation_grade_id = 5;  // UUID — uuid
   string flag_id = 6;  // VARCHAR(50) — max 50 chars
-  CataractDiagnosticEvaluationGradeFlagCategoryEnum category = 7;  // VARCHAR(40)
+  CataractDiagnosticEvaluationGradeFlagCategoryEnum category = 7;  // VARCHAR(50)
   CataractDiagnosticEvaluationGradeFlagPriorityEnum priority = 8;  // VARCHAR(10)
   string description = 9;  // VARCHAR(500) — max 500 chars
   string suggested_action = 10;  // VARCHAR(500) — max 500 chars

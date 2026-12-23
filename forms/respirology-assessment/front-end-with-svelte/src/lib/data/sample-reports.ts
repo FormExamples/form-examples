@@ -1,6 +1,6 @@
 import type { AssessmentData, MRCGrade } from '#lib/engine/types.js';
 import { calculateRespirologyGrade } from '#lib/engine/mrc-grader.js';
-import { mrcSeverityLabel } from '#lib/engine/utils.js';
+import { mrcGradeLabel } from '#lib/engine/utils.js';
 import { createDefaultAssessment } from '#lib/stores/assessment.svelte.js';
 
 /** A sample assessment: an identifier and the full data the engine grades. */
@@ -16,8 +16,8 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  mrcGrade: MRCGrade;
-  severity: string;
+  mrcGrade: MRCGrade | null;
+  statement: string;
   oxygenFlag: boolean;
   allergyFlag: boolean;
   flagCount: number;
@@ -282,6 +282,21 @@ function gradeFive(): AssessmentData {
   return d;
 }
 
+/** No MRC grade recorded yet, although spirometry is abnormal. */
+function notGraded(): AssessmentData {
+  const d = createDefaultAssessment();
+  d.demographics = {
+    ...d.demographics,
+    firstName: 'Tomasz',
+    lastName: 'Nowak',
+    dateOfBirth: '1960-08-14',
+    sex: 'male'
+  };
+  d.chiefComplaint = { ...d.chiefComplaint, primarySymptom: 'Breathlessness', duration: '1 year' };
+  d.pulmonaryFunction = { ...d.pulmonaryFunction, fev1: 58, fvc: 85, fev1FvcRatio: 60 };
+  return d;
+}
+
 /** The sample assessments, keyed by stable id (used to seed the wizard). */
 export const sampleAssessments: SampleAssessment[] = [
   { id: 'RA-2026-0001', patientName: 'Smith, John', assessedDate: '2026-06-10', data: gradeOne() },
@@ -303,6 +318,12 @@ export const sampleAssessments: SampleAssessment[] = [
     patientName: 'Evans, Catherine',
     assessedDate: '2026-06-20',
     data: gradeFive()
+  },
+  {
+    id: 'RA-2026-0006',
+    patientName: 'Nowak, Tomasz',
+    assessedDate: '2026-06-21',
+    data: notGraded()
   }
 ];
 
@@ -314,7 +335,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     patientName: s.patientName,
     assessedDate: s.assessedDate,
     mrcGrade: g.mrcGrade,
-    severity: mrcSeverityLabel(g.mrcGrade),
+    statement: mrcGradeLabel(g.mrcGrade),
     oxygenFlag: s.data.currentMedications.oxygenTherapy === 'yes',
     allergyFlag: s.data.allergies.drugAllergies.length > 0,
     flagCount: g.additionalFlags.length

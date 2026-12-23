@@ -16,9 +16,38 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-- **Instrument**: Symptom Score
-- **Range**: Cumulative symptom severity score
-- **Categories**: Scored across multiple organ systems (dermatological, gastrointestinal, cardiovascular, respiratory, neurological) with trigger pattern analysis
+- **Instrument**: symptom burden score, this form's own. It is not a published or
+  validated scale, and it does not diagnose MCAS
+- **Range**: 0-40: the sum of 20 symptom severities (0-3 each), capped at 40
+- **Categories**: 0-10 Minimal, 11-20 Mild, 21-30 Moderate, 31-40 Severe symptom burden
+- **Items**: four symptoms in each of five organ systems, each 0 (none), 1 (mild), 2
+  (moderate), or 3 (severe):
+  - dermatological: flushing, urticaria, angioedema, pruritus;
+  - gastrointestinal: abdominal pain, nausea, diarrhoea, bloating;
+  - cardiovascular: tachycardia, hypotension, presyncope, syncope;
+  - respiratory: wheezing, dyspnoea, nasal congestion, throat tightening;
+  - neurological: headache, brain fog, dizziness, fatigue.
+- **Organ systems affected**: how many of the five have a severity above 0.
+- **Worked example**: every severity 1 is 20 × 1 = 20, the top of Mild.
+
+No published numeric scale matches this one. The diagnosis rests on consensus criteria,
+which are not scored here: see [`doc/scoring-rules.md`](../doc/scoring-rules.md). The
+report says so next to the score.
+
+### Unanswered questions
+
+Only an answer of "none" scores 0 (see
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)). While a
+severity is unanswered, the sum so far is the lowest score still possible:
+
+- up to 10: no category and no score are given. `mcasCategoryLabel` is `''` and
+  `symptomScore` is `null`, both shown as "Incomplete";
+- 11 to 39: both are given with `provisional: true` and shown as "At least", for example
+  "At least 14/40". "Severe" is the highest category, so only its score is marked;
+- 40: final, because the score is capped there;
+- `FLAG-INCOMPLETE-001` (medium) counts the unanswered severities.
+
+The other flags do not wait for a complete form.
 
 ## 4. Inputs and outputs
 

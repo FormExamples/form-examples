@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateEpdsGrade } from '#lib/engine/epds-grader.js';
-  import { bandLabel, bandColor } from '#lib/engine/utils.js';
+  import { bandDisplay, scoreDisplay, bandColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -20,11 +20,11 @@
 
   <Field label="Live EPDS total">
     <span class="inline-flex flex-wrap items-center gap-3">
-      <strong class="text-lg text-base-content">{grade.totalScore} of 30</strong>
+      <strong class="text-lg text-base-content">{scoreDisplay(grade)}</strong>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {bandColor(grade.band)}"
       >
-        {bandLabel(grade.band)}
+        {bandDisplay(grade)}
       </span>
       {#if missing > 0}
         <span class="text-sm text-base-content/60">

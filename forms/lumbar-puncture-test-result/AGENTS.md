@@ -48,7 +48,8 @@ A **critical CSF result** — a **bacterial meningitis pattern**, **suggested
 subarachnoid haemorrhage** (positive xanthochromia / red-cell pattern), or a
 **positive culture** — **auto-escalates** Axis D to *critical-alert* and raises
 the `critical-result-alert` flag regardless of the other axes. Choose the
-least-urgent band only when no rule fires.
+least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ## Conventions
 

@@ -1,14 +1,14 @@
 # Allergy severity grading rules
 
-The Allergy Assessment uses a four-level categorical severity model (Low /
-Moderate / High / Critical). It does not implement a published numeric scale;
+The Allergy Assessment uses a three-level categorical severity model (mild /
+moderate / severe). It does not implement a published numeric scale;
 instead, the categories are derived from the reaction-pattern phenotypes
 described in the World Allergy Organization (WAO) Anaphylaxis Guidance and the
 BSACI clinical guidelines for drug allergy, food allergy and anaphylaxis.
 
 ## Category definitions
 
-### Low — mild localized reaction
+### Mild — localized reaction
 - Symptoms confined to a single organ system (most commonly skin).
 - Typical phenotypes: localized urticaria, mild rhinoconjunctivitis, contact
   dermatitis, oral allergy syndrome confined to the mouth and pharynx.
@@ -22,11 +22,9 @@ BSACI clinical guidelines for drug allergy, food allergy and anaphylaxis.
   de Weck A. *History and classification of anaphylaxis*. Chem Immunol Allergy
   2010;95:1-11. PubMed PMID: 20519878.
 
-### High — severe reaction or multi-allergen sensitization
+### Severe — severe reaction
 - Severe bronchospasm, recurrent generalized urticaria with respiratory
   symptoms, or significant gastrointestinal involvement.
-- Multiple allergen categories (drug + food + environmental) with a history of
-  repeated reactions.
 - Mapped to **Ring & Messmer grade III** (life-threatening but not fatal
   reactions: shock, severe bronchospasm, loss of consciousness).
 - Aligned with **BSACI severe-asthma + food allergy comorbidity flag** —
@@ -34,7 +32,7 @@ BSACI clinical guidelines for drug allergy, food allergy and anaphylaxis.
   risk; see BSACI food allergy guideline (Clinical & Experimental Allergy 2014;
   44:642-672).
 
-### Critical — anaphylaxis or life-threatening
+### Severe — anaphylaxis or life-threatening
 - Any documented anaphylactic episode meeting NIAID/FAAN criteria (Sampson et
   al. 2006).
 - Prior adrenaline auto-injector use, prior emergency intubation, or
@@ -57,8 +55,10 @@ BSACI clinical guidelines for drug allergy, food allergy and anaphylaxis.
 The engine raises a flagged issue when any of the following hold:
 
 - Any answer in Step 6 (Anaphylaxis History) indicates a prior anaphylactic
-  episode → escalate to Critical and trigger an Anaphylaxis Action Plan flag.
-- Patient is on a beta-blocker or ACE inhibitor and has a history of
+  episode → severe, with an anaphylaxis flag, and an action plan flag if there is no
+  plan.
+- A listed medicine is a beta-blocker or ACE inhibitor (by the ending of its
+  name) and the patient has a history of
   anaphylaxis → flag for medication review (per BSACI anaphylaxis guideline
   2021).
 - Multiple drug allergies (≥3) → flag for drug-allergy specialist referral and

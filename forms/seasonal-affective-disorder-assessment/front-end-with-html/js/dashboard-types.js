@@ -36,8 +36,8 @@
  * @property {string} id                          - UUID of the assessment record
  * @property {string} nhsNumber                   - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName                 - "Surname, Given" display name
- * @property {number} gssScore                    - SPAQ Global Seasonality Score, 0-24
- * @property {number} phq9Score                   - PHQ-9 depression severity score, 0-27
+ * @property {number | null} gssScore             - SPAQ Global Seasonality Score, 0-24; null while incomplete
+ * @property {number | null} phq9Score            - PHQ-9 depression severity score, 0-27; null while incomplete
  * @property {CombinedSeverity} combinedSeverity  - Combined severity classification
  * @property {SeasonalPattern} seasonalPattern    - Reported seasonal pattern
  * @property {TreatmentStatus} treatmentStatus    - Current treatment modality

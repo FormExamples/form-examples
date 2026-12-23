@@ -16,6 +16,7 @@ import { scoreTriage } from './triage-rules';
 import { scoreCompleteness } from './completeness-rules';
 import { scorePriority } from './priority-rules';
 import { detectFlags } from './flagged-issues';
+import { screenBand, unansweredFlag, unansweredQuestions } from './unanswered';
 
 /**
  * Derive an overall recommendation for the cardiac physiology vetting desk from
@@ -60,7 +61,8 @@ export function calculateGrade(data: HolterRequest): GradingResult {
 
   // Combine into a final appropriateness score + band.
   const appropriatenessScore = adjustAppropriatenessForMatch(appr.score, match.fit);
-  const finalBand = appropriatenessBand(appropriatenessScore);
+  const finalBand: AppropriatenessBand =
+    appropriatenessScore === null ? '' : appropriatenessBand(appropriatenessScore);
 
   // Axis B — urgency / triage.
   const triage = scoreTriage(data);
@@ -72,14 +74,22 @@ export function calculateGrade(data: HolterRequest): GradingResult {
 
   // Axis D — clinical priority.
   const priority = scorePriority(data);
-  firedRules.push(...priority.firedRules);
+  const missing = unansweredQuestions(data);
+  const screen = screenBand(priority.band, priority.firedRules, missing);
+  firedRules.push(...screen.firedRules);
 
-  const recommendation = deriveRecommendation(finalBand, match.fit, completeness.percent);
+  const derived = deriveRecommendation(finalBand, match.fit, completeness.percent);
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = finalBand === '';
+  const recommendation =
+    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(data, {
     matchFit: match.fit,
     recommendedMonitor: match.recommendedMonitor
   });
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore,
@@ -89,7 +99,8 @@ export function calculateGrade(data: HolterRequest): GradingResult {
     triageTier: triage.tier,
     targetTimeframe: triage.targetTimeframe,
     completenessPercent: completeness.percent,
-    priorityBand: priority.band,
+    priorityBand: screen.band,
+    provisional: screen.provisional,
     recommendation,
     firedRules,
     flags,

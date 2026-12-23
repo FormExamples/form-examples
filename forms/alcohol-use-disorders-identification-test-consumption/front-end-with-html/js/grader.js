@@ -6,19 +6,17 @@ import { auditcRules } from './rules.js';
 // indicator against the >= 5 UK cut-off.
 //
 // Grading algorithm (spec §4):
-//   frequencyOfDrinkingPoint   = frequencyOfDrinking   != null ? frequencyOfDrinking   : 0
-//   typicalQuantityPoint       = typicalQuantity       != null ? typicalQuantity       : 0
-//   heavyEpisodeFrequencyPoint = heavyEpisodeFrequency != null ? heavyEpisodeFrequency : 0
-//   auditcScore = sum (0..12)
-//   riskBand =
-//       auditcScore >= 11 ? 'possible-dependence'
-//     : auditcScore >=  8 ? 'higher'
-//     : auditcScore >=  5 ? 'increasing'
-//     :                     'lower'
-//   positiveScreen = auditcScore >= 5
+//   each item point = its 0-4 answer, or null when unanswered
+//                     (Q2 and Q3 score 0 when Q1 is "Never" and they are blank)
+//   minimumScore = sum of the answered points
+//   auditcScore  = minimumScore when every item is answered, else null
+//   riskBand     = band of minimumScore (>= 11 possible-dependence, >= 8 higher,
+//                  >= 5 increasing, else lower), but '' instead of 'lower' while
+//                  an item is unanswered
+//   provisional  = an unanswered item could still raise riskBand
+//   positiveScreen = minimumScore >= 5; null while that is undecided
 //
-// A missing item input ('' / null) contributes 0 points; `flags.js` raises a
-// data-completeness flag separately.
+// `flags.js` names the unanswered items separately.
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
@@ -28,7 +26,7 @@ import { auditcRules } from './rules.js';
 
 /**
  * Evaluate the three consumption-item rules and collect one fired record per
- * item, carrying the awarded 0-4 point value.
+ * answered item, carrying the awarded 0-4 point value.
  * @param {AssessmentData} data
  * @returns {FiredItem[]}
  */
@@ -38,6 +36,7 @@ function evaluateItems(data) {
   for (const rule of auditcRules) {
     try {
       const points = rule.points(data);
+      if (points === null) continue;
       fired.push({
         id: rule.id,
         item: rule.item,
@@ -67,41 +66,53 @@ function bandForScore(auditcScore) {
 /**
  * Compute the full AUDIT-C grade for the supplied assessment data.
  * @param {AssessmentData} data
- * @returns {{ frequencyOfDrinkingPoint: number, typicalQuantityPoint: number,
- *             heavyEpisodeFrequencyPoint: number, auditcScore: number,
- *             riskBand: RiskBand, positiveScreen: boolean,
- *             firedItems: FiredItem[] }}
+ * @returns {{ frequencyOfDrinkingPoint: number | null,
+ *             typicalQuantityPoint: number | null,
+ *             heavyEpisodeFrequencyPoint: number | null,
+ *             auditcScore: number | null, minimumScore: number,
+ *             riskBand: RiskBand | '', provisional: boolean,
+ *             positiveScreen: boolean | null, firedItems: FiredItem[] }}
  */
 function calculateAuditcGrade(data) {
   const firedItems = evaluateItems(data);
   const pointFor = (item) => {
     const hit = firedItems.find((f) => f.item === item);
-    return hit ? hit.points : 0;
+    return hit ? hit.points : null;
   };
 
   const frequencyOfDrinkingPoint = pointFor('frequency-of-drinking');
   const typicalQuantityPoint = pointFor('typical-quantity');
   const heavyEpisodeFrequencyPoint = pointFor('heavy-episode-frequency');
 
-  const auditcScore =
-    frequencyOfDrinkingPoint +
-    typicalQuantityPoint +
-    heavyEpisodeFrequencyPoint;
+  // The lowest and highest totals still possible, given the unanswered items.
+  const minimumScore = firedItems.reduce((sum, f) => sum + f.points, 0);
+  const unanswered = auditcRules.length - firedItems.length;
+  const maximumScore = minimumScore + 4 * unanswered;
 
-  const riskBand = bandForScore(auditcScore);
-  const positiveScreen = auditcScore >= 5;
+  const auditcScore = unanswered === 0 ? minimumScore : null;
+
+  // An incomplete screen never reports the reassuring band, and never hides a
+  // raised one: it reports the least severe band still possible.
+  const lowestBand = bandForScore(minimumScore);
+  /** @type {RiskBand | ''} */
+  const riskBand = unanswered > 0 && lowestBand === 'lower' ? '' : lowestBand;
+  const provisional = riskBand !== '' && bandForScore(maximumScore) !== riskBand;
+  const positiveScreen = minimumScore >= 5 ? true : unanswered > 0 ? null : false;
 
   // Record the derived risk-band decision as a `total` audit row, mirroring the
   // grade_rule table's `total` parameter.
+  const atLeast = unanswered > 0 ? 'at least ' : '';
   firedItems.push({
     id: 'R-TOTAL-BAND-01',
     item: 'total',
     points: 0,
     category: 'total-band',
     description:
-      positiveScreen
-        ? `AUDIT-C ${auditcScore} of 12 (>= 5) — positive screen (${riskBand})`
-        : `AUDIT-C ${auditcScore} of 12 — below the positive-screen cut of 5 (lower risk)`
+      positiveScreen === null
+        ? `AUDIT-C incomplete — ${unanswered} of 3 items unanswered; risk band withheld`
+        : positiveScreen
+          ? `AUDIT-C ${atLeast}${minimumScore} of 12 (>= 5) — positive screen (${provisional ? 'at least ' : ''}${riskBand})`
+          : `AUDIT-C ${minimumScore} of 12 — below the positive-screen cut of 5 (lower risk)`
   });
 
   return {
@@ -109,7 +120,9 @@ function calculateAuditcGrade(data) {
     typicalQuantityPoint,
     heavyEpisodeFrequencyPoint,
     auditcScore,
+    minimumScore,
     riskBand,
+    provisional,
     positiveScreen,
     firedItems
   };

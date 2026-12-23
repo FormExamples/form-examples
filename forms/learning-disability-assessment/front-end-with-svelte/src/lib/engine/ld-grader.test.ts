@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateLD } from './ld-grader';
 import { detectAdditionalFlags } from './flagged-issues';
 import { ldRules } from './ld-rules';
-import { classifyAdaptiveScore } from './utils';
+import { classifyAdaptiveScore, severityDisplay } from './utils';
 import { createDefaultAssessment } from './defaults';
 import type { AssessmentData, SupportLevel } from './types';
 
@@ -18,11 +18,12 @@ function withAdaptive(level: SupportLevel): AssessmentData {
 }
 
 describe('Learning Disability adaptive-functioning grader', () => {
-  it('defaults a blank assessment to mild with no answered items', () => {
+  it('withholds the severity of a blank assessment', () => {
     const result = calculateLD(createDefaultAssessment());
     expect(result.answeredCount).toBe(0);
-    expect(result.adaptiveScore).toBe(0);
-    expect(result.severityCategory).toBe('mild');
+    expect(result.adaptiveScore).toBeNull();
+    expect(result.severityCategory).toBe('');
+    expect(severityDisplay(result)).toBe('Incomplete');
     expect(result.firedRules).toHaveLength(0);
   });
 
@@ -51,14 +52,35 @@ describe('Learning Disability adaptive-functioning grader', () => {
     expect(result.severityCategory).toBe('profound');
   });
 
-  it('averages over answered items only', () => {
+  it('does not average over the answered items only', () => {
     const d = createDefaultAssessment();
     d.adaptiveFunctioning.conceptualLanguage = 'significant-support'; // 2
     d.adaptiveFunctioning.socialFriendships = 'independent'; // 0
     const result = calculateLD(d);
     expect(result.answeredCount).toBe(2);
-    expect(result.adaptiveScore).toBe(1);
-    expect(result.severityCategory).toBe('moderate');
+    expect(result.adaptiveScore).toBeNull();
+    expect(result.minimumScore).toBe(0.2);
+    expect(result.severityCategory).toBe('');
+  });
+
+  it('withholds mild while one item is unanswered and names it', () => {
+    const d = withAdaptive('independent');
+    d.adaptiveFunctioning.practicalSelfCare = '';
+    const result = calculateLD(d);
+    expect(result.severityCategory).toBe('');
+    expect(result.additionalFlags.map((f) => f.message)).toContain(
+      'Assessment incomplete - not answered: personal self-care (washing, dressing, eating)'
+    );
+  });
+
+  it('keeps a level the answers already reach and marks it as provisional', () => {
+    const d = withAdaptive('full-support');
+    d.adaptiveFunctioning.practicalSelfCare = '';
+    d.adaptiveFunctioning.practicalHomeLiving = '';
+    const result = calculateLD(d);
+    expect(result.minimumScore).toBe(2.4);
+    expect(result.severityCategory).toBe('severe');
+    expect(severityDisplay(result)).toBe('At least: Severe Learning Disability');
   });
 
   it('records an answered "independent" item in firedRules with score 0', () => {
@@ -96,7 +118,7 @@ describe('Learning Disability flagged-issue detection', () => {
     d.medicalReview.seizuresPerMonth = 6;
     const flags = detectAdditionalFlags(d);
     const epi = flags.find((f) => f.id === 'FLAG-EPI-001');
-    expect(epi?.priority).toBe('urgent');
+    expect(epi?.priority).toBe('critical');
   });
 
   it('flags psychotropic medication without a STOMP review', () => {
@@ -127,7 +149,7 @@ describe('Learning Disability flagged-issue detection', () => {
     d.medicalReview.seizuresPerMonth = 8;
     d.medicalReview.hasMentalHealthDiagnosis = 'yes';
     const flags = detectAdditionalFlags(d);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 };
+    const order = { critical: 0, high: 1, medium: 2, low: 3 };
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);

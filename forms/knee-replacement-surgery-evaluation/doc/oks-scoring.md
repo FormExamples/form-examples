@@ -13,8 +13,8 @@ is the best possible outcome**.
 | 1 | Usual knee pain severity | `oks_pain_severity` | `oksPainSeverity` | Severe, always | None |
 | 2 | Washing and drying difficulty | `oks_washing_and_drying` | `oksWashingAndDrying` | Impossible | No difficulty |
 | 3 | Getting in/out of a car or public transport | `oks_transport` | `oksTransport` | Impossible | No difficulty |
-| 4 | Walking distance before severe pain | `oks_walking_distance` | `oksWalkingDistance` | < 5 minutes / housebound | No pain, unlimited |
-| 5 | Pain sitting or lying | `oks_pain_sitting_or_lying` | `oksPainSittingOrLying` | Severe, always | None |
+| 4 | Walking time before pain becomes severe | `oks_walking_distance` | `oksWalkingDistance` | Not at all, or severe pain on walking | No pain, or more than 30 minutes |
+| 5 | Pain standing up from a chair after a meal | `oks_standing_from_chair` | `oksStandingFromChair` | Unbearable | Not at all painful |
 | 6 | Limping when walking | `oks_limping` | `oksLimping` | Severe, most of the time | Never / rarely |
 | 7 | Kneeling difficulty | `oks_kneeling` | `oksKneeling` | Impossible | No difficulty |
 | 8 | Night pain frequency | `oks_night_pain_frequency` | `oksNightPainFrequency` | Every night | Never |
@@ -23,10 +23,9 @@ is the best possible outcome**.
 | 11 | Ability to do household shopping alone | `oks_shopping` | `oksShopping` | Impossible | No difficulty |
 | 12 | Ability to walk down a flight of stairs | `oks_stairs` | `oksStairs` | Impossible | No difficulty |
 
-Rule `R-OKS-TOTAL` fires with the total and its category on every grading run.
-An unanswered item is treated as 0 for the running total (rule
-`R-OKS-INCOMPLETE` also fires when fewer than 12 of the 12 items have been
-answered, so the report can flag the total as partial).
+Rule `R-OKS-TOTAL` fires with the total and its category when all 12 items are answered.
+While any item is unanswered, `R-OKS-INCOMPLETE` fires instead and the total is
+withheld (see [spec §3](../spec/index.md)).
 
 ## Category bands (this form's operational convention)
 
@@ -56,8 +55,8 @@ weight-bearing X-ray (Kellgren & Lawrence, *Ann Rheum Dis* 1957):
 | 4 | Large osteophytes, marked joint-space narrowing, severe sclerosis |
 
 The engine computes `maxKellgrenLawrenceGrade` as the highest grade recorded
-across the three compartments; a compartment left unanswered does not count
-against this maximum.
+across the three compartments; `not-indicated` needs all three
+compartments graded.
 
 ## Surgical candidacy — rule `R-CANDIDACY`
 

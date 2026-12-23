@@ -35,12 +35,19 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
   five-sign scores.
 - **Output shape:**
   ```ts
-  gradeApgar(data: ApgarAssessment): {
+  calculateApgarGrade(data: AssessmentData): {
     timepoints: Array<{
       timepointMinutes: number;
-      total: number;                                   // 0..10
-      band: 'reassuring' | 'moderately-low' | 'low';
+      total: number | null;                            // null = incomplete
+      maxTotal: number;                                // missing signs counted as 2
+      band: 'reassuring' | 'moderately-low' | 'low' | ''; // '' = withheld
+      answeredCount: number;
+      missingSigns: string[];
+      scored: boolean;
     }>;
+    lowestTotal: number | null;
+    summaryBand: 'reassuring' | 'moderately-low' | 'low' | '';
+    complete: boolean;
     trend: 'improving' | 'static' | 'falling' | 'insufficient';
     firedSigns: FiredSign[];
     flaggedIssues: FlaggedIssue[];
@@ -49,20 +56,21 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
 - **Algorithm:** additive — per timepoint, sum the five signs (each 0/1/2) to a
   total of 0–10; the total determines the band (`>= 7` reassuring, `4–6`
   moderately low, `<= 3` low). The trend compares consecutive scored timepoints.
-  See spec §4. A missing sign contributes 0 and raises a data-completeness flag.
+  See spec §4. A missing sign is not 0: the total is `null`, and a band is given
+  only when no answer could make it reassuring.
 - **Engine files:** `types.ts`, `utils.ts`, `apgar-rules.ts`, `apgar-grader.ts`,
-  `flagged-issues.ts`.
+  `flagged-issues.ts`, `result-text.ts`.
 - **Tests:** `apgar-grader.test.ts`, `apgar-rules.test.ts` — cover each band
   boundary (totals 3/4, 6/7), every trend direction, and the conditional
   10-minute rule.
 
 ## Flagged issues
 
-Computed independently of the totals (see spec §5): resuscitation required
-(any total ≤ 3, high), continue scoring (5-minute total < 7, high), falling
+See spec §5: resuscitation required (any total ≤ 3, or an absent pulse or
+respiration at an incomplete timepoint, high), continue scoring (5-minute total < 7, high), falling
 trend (a later total below an earlier total, high), support and stimulation
 (any total 4–6, medium), missing 10-minute score (5-minute < 7 without a
-10-minute record, medium), incomplete assessment (any sign missing at a scored
+10-minute record, medium), incomplete assessment (any sign missing at any
 timepoint, low).
 
 ## Conventions

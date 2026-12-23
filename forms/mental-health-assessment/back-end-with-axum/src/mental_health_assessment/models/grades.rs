@@ -20,11 +20,11 @@ pub struct Model {
     /// Assessment id.
     pub assessment_id: Uuid,
     /// Phq9 total score.
-    pub phq9_total_score: i32,
+    pub phq9_total_score: Option<i32>,
     /// Phq9 severity.
     pub phq9_severity: String,
     /// Gad7 total score.
-    pub gad7_total_score: i32,
+    pub gad7_total_score: Option<i32>,
     /// Gad7 severity.
     pub gad7_severity: String,
     /// Risk level.

@@ -42,6 +42,7 @@ function createNormal(): ScreeningData {
   const d = createDefaultAssessment();
   d.context.episodeType = 'routine-recall';
   d.identification.ageYears = 58;
+  d.identification.higherRiskSurveillance = 'no';
   d.eligibility = { symptomatic: 'no', consentGiven: 'yes' };
   d.mammogram = { viewsTaken: 'standard-four-view', imageAdequacy: 'adequate' };
   d.reading.readingOutcome = 'normal-routine-recall';
@@ -49,6 +50,26 @@ function createNormal(): ScreeningData {
 }
 
 describe('Breast-screening eligibility gate', () => {
+  it('withholds eligibility while an answer it needs is missing', () => {
+    expect(deriveEligibility(createDefaultAssessment())).toBe('');
+    const d = createNormal();
+    d.identification.ageYears = null;
+    expect(deriveEligibility(d)).toBe('');
+    // The age range does not apply to a self-referral.
+    d.context.episodeType = 'self-referral';
+    expect(deriveEligibility(d)).toBe('eligible');
+  });
+
+  it('withholds routine recall while a required answer is missing', () => {
+    const d = createNormal();
+    d.eligibility.symptomatic = '';
+    const r = calculateGrade(d);
+    expect(r.screeningOutcome).toBe('');
+    expect(r.outcomeBand).toBe('incomplete');
+    const flag = r.flaggedIssues.find((f) => f.id === 'F-INCOMPLETE-RECORD-001');
+    expect(flag?.description).toBe('Required answers missing: breast symptom');
+  });
+
   it('routes a symptomatic woman to the symptomatic pathway', () => {
     const d = createNormal();
     d.eligibility.symptomatic = 'yes';

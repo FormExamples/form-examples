@@ -38,6 +38,8 @@ function weeksBetween(assessmentDate, plannedSurgeryDate) {
  */
 function gateDomain(evaluation, weeksToSurgery) {
   if (!evaluation.triggered) {
+    // Too little is answered to rule the triggers out.
+    if (!evaluation.assessed) return { status: '', weeksShortfall: null };
     return {
       status: evaluation.applicable ? 'optimized' : 'not-applicable',
       weeksShortfall: null

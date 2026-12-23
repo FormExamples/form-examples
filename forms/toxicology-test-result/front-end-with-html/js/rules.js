@@ -96,10 +96,11 @@ function hasAnyResultValue(r) {
  * - critical: a toxic level is present (paracetamol above the treatment line,
  *   or `toxicLevelPresent`), or the clinician recorded an overall critical
  *   status.
- * - inconclusive: the specimen was insufficient, or no assay result value was
- *   recorded at all (nothing to interpret).
+ * - inconclusive: the specimen was insufficient.
  * - abnormal: the clinician recorded an overall abnormal status.
  * - normal: an interpretable assay with no toxic or abnormal status.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * Returns the classification plus the audit-trail rules that fired.
  * Rule IDs are stable and identical across every front-end and the back-end.
@@ -132,17 +133,6 @@ function classifyResult(r) {
     return { resultClassification: 'inconclusive', firedRules };
   }
 
-  if (!hasAnyResultValue(r) && r.overallResultStatus === '') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-02',
-      axis: 'classification',
-      category: 'no-result-value',
-      description:
-        'No assay result value and no overall status recorded; nothing to interpret. Classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
-  }
-
   if (r.overallResultStatus === 'abnormal') {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-01',
@@ -151,6 +141,18 @@ function classifyResult(r) {
       description: 'Overall result status recorded as abnormal; classified as abnormal.'
     });
     return { resultClassification: 'abnormal', firedRules };
+  }
+
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCOMPLETE-01',
+      axis: 'classification',
+      category: 'incomplete-report',
+      description:
+        'No abnormality is recorded, but the report is incomplete; result classification withheld.'
+    });
+    return { resultClassification: '', firedRules };
   }
 
   firedRules.push({
@@ -253,6 +255,22 @@ function gradeSeverity(r, classification) {
     return {
       abnormalitySeverity: 'minor',
       reportingCategory: 'paracetamol-below-treatment-line',
+      firedRules
+    };
+  }
+
+  // No finding grades the severity, but the report is incomplete: "none" is not yet known.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-SEV-INCOMPLETE-01',
+      axis: 'severity',
+      category: 'incomplete-report',
+      description:
+        'No finding that grades severity is recorded, but the report is incomplete; severity withheld.'
+    });
+    return {
+      abnormalitySeverity: '',
+      reportingCategory: '',
       firedRules
     };
   }
@@ -433,6 +451,18 @@ function gradeFollowUp(r, classification, severity) {
     };
   }
 
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-FU-INCOMPLETE-01',
+      axis: 'follow-up',
+      category: 'incomplete-report',
+      description:
+        'No escalation rule fired, but the report is incomplete; follow-up advice withheld.'
+    });
+    return { followUpUrgency: '', targetTimeframe: '', recommendedAction: '', firedRules };
+  }
+
   // ─── routine: least-urgent band, no rule fired ───
   firedRules.push({
     ruleId: 'R-FU-ROUTINE-01',
@@ -448,4 +478,39 @@ function gradeFollowUp(r, classification, severity) {
   };
 }
 
-export { LITHIUM_TOXIC_MMOL_L, CARBOXYHAEMOGLOBIN_TOXIC_PERCENT, SALICYLATE_TOXIC_MG_L, hasToxicResult, isCriticalResult, hasAnyResultValue, classifyResult, gradeSeverity, gradeCompleteness, gradeFollowUp };
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems = [
+  {
+    label: 'specimen condition',
+    recorded: (r) => r.specimenCondition !== ''
+  },
+  {
+    label: 'result values',
+    recorded: (r) => hasAnyResultValue(r)
+  },
+  {
+    label: 'overall result status',
+    recorded: (r) => r.overallResultStatus !== ''
+  },
+  {
+    label: 'findings narrative',
+    recorded: (r) => r.findingsNarrative.trim() !== ''
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/**
+ * Labels of the items still to be recorded before the report can support a normal result.
+ * @returns {string[]}
+ */
+function missingForConclusion(r) {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}
+
+export { LITHIUM_TOXIC_MMOL_L, CARBOXYHAEMOGLOBIN_TOXIC_PERCENT, SALICYLATE_TOXIC_MG_L, hasToxicResult, isCriticalResult, hasAnyResultValue, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

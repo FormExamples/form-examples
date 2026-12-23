@@ -6,7 +6,8 @@ import {
   preanalyticalLabel,
   triageTierLabel,
   recommendationLabel,
-  indicationLabel
+  indicationLabel,
+  atLeast
 } from '#lib/engine/utils.js';
 
 type Margin = [number, number, number, number];
@@ -78,9 +79,12 @@ export function buildPdfDocument(
             [
               field(
                 'A. Appropriateness',
-                `${result.appropriatenessScore} / 9 — ${appropriatenessLabel(result.appropriatenessBand)}`
+                `${result.appropriatenessScore ?? '–'} / 9 — ${appropriatenessLabel(result.appropriatenessBand)}`
               ),
-              field('B. Pre-analytical / specimen', preanalyticalLabel(result.preanalyticalBand))
+              field(
+                'B. Pre-analytical / specimen',
+                atLeast(preanalyticalLabel(result.preanalyticalBand), result.provisional)
+              )
             ],
             [
               field('C. Request completeness', `${result.completenessPercent}%`),

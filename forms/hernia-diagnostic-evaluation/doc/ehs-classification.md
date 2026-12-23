@@ -37,7 +37,12 @@ For every other hernia type, `herniaSubtype` is reported as `not-applicable`.
 
 `classification.laterality`: left, right, or bilateral.
 
-## EHS size grade
+## Size grade
+
+These bands are the form's own, used for every hernia type. The [EHS groin
+classification](https://pubmed.ncbi.nlm.nih.gov/17353992/) (Miserez et al., 2007) grades the
+orifice by finger-breadths, not by these measurements, so the reports do not call the result
+an EHS grade. The column and field keep the name `ehsSizeGrade`.
 
 Recorded on step 9 (`classification.ehsSizeGrade`), measured on palpation
 (step 6, `palpation.massSizeAsCm`) and banded:
@@ -56,7 +61,7 @@ on step 9 having taken that into account.
 ## Human-readable classification string
 
 `grader.ts`'s `classifyHernia()` builds a single `ehsClassification` string —
-for example `"Inguinal, Indirect, Right, EHS grade 2 (2-4cm)"` — for display on
+for example `"Inguinal, Indirect, Right, size grade 2 (2-4cm)"` — for display on
 the step-14 summary, the PDF report, and the referral letter. It is built from
 type, subtype (when inguinal), laterality, and size grade, omitting any part
 that has not yet been answered.

@@ -8,8 +8,8 @@
   "note": "Realistic filled-in states in the SNOT-22 engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading.",
   "personas": [
     {
-      "name": "mild-minimal-impact",
-      "description": "Intermittent rhinitis with little day-to-day burden: SNOT-22 total 5 — Mild band (minimal impact on daily life).",
+      "name": "normal-range",
+      "description": "Intermittent rhinitis with little day-to-day burden: SNOT-22 total 5 — normal range (0-7).",
       "state": {
         "demographics": {
           "firstName": "",
@@ -140,7 +140,9 @@
       },
       "expected": {
         "totalScore": 5,
-        "severityLevel": "mild",
+        "partialScore": 5,
+        "severityLevel": "normal",
+        "provisional": false,
         "answeredCount": 22,
         "firedRules": [
           {
@@ -280,8 +282,8 @@
       }
     },
     {
-      "name": "moderate-targeted-management",
-      "description": "Chronic rhinosinusitis with sleep and productivity impact: SNOT-22 total 14 — Moderate band (targeted management advised).",
+      "name": "mild-band",
+      "description": "Chronic rhinosinusitis with sleep and productivity impact: SNOT-22 total 14 — Mild band (8-20).",
       "state": {
         "demographics": {
           "firstName": "",
@@ -412,7 +414,9 @@
       },
       "expected": {
         "totalScore": 14,
-        "severityLevel": "moderate",
+        "partialScore": 14,
+        "severityLevel": "mild",
+        "provisional": false,
         "answeredCount": 22,
         "firedRules": [
           {
@@ -552,8 +556,8 @@
       }
     },
     {
-      "name": "severe-specialist-referral",
-      "description": "Chronic rhinosinusitis with polyps and marked sleep, functional and emotional burden: SNOT-22 total 45 — Severe band (consider specialist referral).",
+      "name": "moderate-with-polyps",
+      "description": "Chronic rhinosinusitis with polyps and marked sleep, functional and emotional burden: SNOT-22 total 45 — Moderate band (21-50).",
       "state": {
         "demographics": {
           "firstName": "",
@@ -684,7 +688,9 @@
       },
       "expected": {
         "totalScore": 45,
-        "severityLevel": "severe",
+        "partialScore": 45,
+        "severityLevel": "moderate",
+        "provisional": false,
         "answeredCount": 22,
         "firedRules": [
           {
@@ -832,6 +838,1021 @@
             "category": "Rhinoscopy",
             "message": "Left large nasal polyps — likely contributing to obstruction; consider intranasal steroid trial and ENT referral.",
             "priority": "high"
+          },
+          {
+            "id": "FLAG-SNOT-SLEEP",
+            "category": "SNOT-22",
+            "message": "High sleep-domain burden (14/20) — screen for OSA and consider sleep study.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "published-boundary-20-is-mild",
+      "description": "Published cut-point (Toma and Hopkins 2016, mild is 8-20 inclusive): ten items at 2 and twelve at 0 total 20 — Mild.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "male",
+          "occupation": "Driver"
+        },
+        "presentingComplaint": {
+          "earSymptoms": "no",
+          "noseSymptoms": "yes",
+          "throatSymptoms": "yes",
+          "neckSymptoms": "no",
+          "chiefComplaint": "Persistent nasal congestion and post-nasal drip"
+        },
+        "historyOfPresentIllness": {
+          "onsetDate": "",
+          "onsetType": "gradual",
+          "progression": "worsening",
+          "laterality": "bilateral",
+          "previousEpisodes": "yes",
+          "aggravatingFactors": "Cold weather",
+          "relievingFactors": "Nasal irrigation",
+          "associatedSymptoms": "Cough"
+        },
+        "pastEntHistory": {
+          "priorEntSurgery": "no",
+          "priorEntSurgeryDetails": "",
+          "chronicSinusitis": "yes",
+          "allergicRhinitis": "yes",
+          "hearingLoss": "no",
+          "tinnitus": "no",
+          "vertigo": "no",
+          "hearingAids": "no",
+          "headNeckCancer": "no",
+          "headNeckRadiotherapy": "no",
+          "smoking": "never",
+          "alcohol": "occasional"
+        },
+        "snot22": {
+          "needToBlowNose": 2,
+          "sneezing": 2,
+          "runnyNose": 2,
+          "nasalBlockage": 2,
+          "lossOfSmellTaste": 2,
+          "coughing": 2,
+          "postNasalDischarge": 2,
+          "thickNasalDischarge": 2,
+          "earFullness": 2,
+          "dizziness": 2,
+          "earPain": 0,
+          "facialPainPressure": 0,
+          "difficultyFallingAsleep": 0,
+          "wakingUpAtNight": 0,
+          "lackOfGoodNightsSleep": 0,
+          "wakingUpTired": 0,
+          "fatigue": 0,
+          "reducedProductivity": 0,
+          "reducedConcentration": 0,
+          "frustratedRestlessIrritable": 0,
+          "sad": 0,
+          "embarrassed": 0
+        },
+        "externalExamination": {
+          "facialAsymmetry": "no",
+          "facialSwelling": "no",
+          "skinLesions": "no",
+          "externalEarFindings": "",
+          "externalNoseFindings": "",
+          "examinationNotes": ""
+        },
+        "otoscopy": {
+          "right": {
+            "tympanicMembrane": "normal",
+            "canal": "clear",
+            "mobility": "normal"
+          },
+          "left": {
+            "tympanicMembrane": "normal",
+            "canal": "clear",
+            "mobility": "normal"
+          },
+          "otoscopyNotes": ""
+        },
+        "anteriorRhinoscopy": {
+          "right": {
+            "septum": "midline",
+            "mucosa": "oedematous",
+            "polyps": "none",
+            "discharge": "mucopurulent",
+            "turbinateHypertrophy": "moderate"
+          },
+          "left": {
+            "septum": "midline",
+            "mucosa": "oedematous",
+            "polyps": "none",
+            "discharge": "mucopurulent",
+            "turbinateHypertrophy": "moderate"
+          },
+          "rhinoscopyNotes": ""
+        },
+        "oropharyngealNeckExamination": {
+          "oralMucosa": "normal",
+          "tonsils": "normal",
+          "pharynx": "cobblestoning",
+          "palateMovement": "symmetrical",
+          "cervicalLymphadenopathy": "no",
+          "cervicalLymphadenopathyDetails": "",
+          "thyroidEnlarged": "no",
+          "neckMass": "no",
+          "neckMassDetails": "",
+          "examinationNotes": ""
+        },
+        "clinicalImpressionPlan": {
+          "workingDiagnosis": "Chronic rhinosinusitis without polyps",
+          "differentialDiagnosis": "Allergic rhinitis",
+          "investigationsRequired": "yes",
+          "investigationsDetails": "CT sinuses",
+          "medicationPrescribed": "yes",
+          "medicationDetails": "Intranasal steroid, saline irrigation",
+          "referralRequired": "no",
+          "referralDetails": "",
+          "surgeryConsidered": "no",
+          "surgeryDetails": "",
+          "followUpPlan": "Review in 8 weeks",
+          "patientEducation": "Nasal irrigation technique"
+        }
+      },
+      "expected": {
+        "totalScore": 20,
+        "partialScore": 20,
+        "severityLevel": "mild",
+        "provisional": false,
+        "answeredCount": 22,
+        "firedRules": [
+          {
+            "id": "SNOT22-001",
+            "category": "SNOT-22",
+            "description": "Need to blow nose",
+            "score": 2
+          },
+          {
+            "id": "SNOT22-002",
+            "category": "SNOT-22",
+            "description": "Sneezing",
+            "score": 2
+          },
+          {
+            "id": "SNOT22-003",
+            "category": "SNOT-22",
+            "description": "Runny nose",
+            "score": 2
+          },
+          {
+            "id": "SNOT22-004",
+            "category": "SNOT-22",
+            "description": "Nasal blockage",
+            "score": 2
+          },
+          {
+            "id": "SNOT22-005",
+            "category": "SNOT-22",
+            "description": "Loss of smell or taste",
+            "score": 2
+          },
+          {
+            "id": "SNOT22-006",
+            "category": "SNOT-22",
+            "description": "Cough",
+            "score": 2
+          },
+          {
+            "id": "SNOT22-007",
+            "category": "SNOT-22",
+            "description": "Post-nasal discharge",
+            "score": 2
+          },
+          {
+            "id": "SNOT22-008",
+            "category": "SNOT-22",
+            "description": "Thick nasal discharge",
+            "score": 2
+          },
+          {
+            "id": "SNOT22-009",
+            "category": "SNOT-22",
+            "description": "Ear fullness",
+            "score": 2
+          },
+          {
+            "id": "SNOT22-010",
+            "category": "SNOT-22",
+            "description": "Dizziness",
+            "score": 2
+          },
+          {
+            "id": "SNOT22-011",
+            "category": "SNOT-22",
+            "description": "Ear pain",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-012",
+            "category": "SNOT-22",
+            "description": "Facial pain or pressure",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-013",
+            "category": "SNOT-22",
+            "description": "Difficulty falling asleep",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-014",
+            "category": "SNOT-22",
+            "description": "Waking up at night",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-015",
+            "category": "SNOT-22",
+            "description": "Lack of a good night’s sleep",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-016",
+            "category": "SNOT-22",
+            "description": "Waking up tired",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-017",
+            "category": "SNOT-22",
+            "description": "Fatigue",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-018",
+            "category": "SNOT-22",
+            "description": "Reduced productivity",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-019",
+            "category": "SNOT-22",
+            "description": "Reduced concentration",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-020",
+            "category": "SNOT-22",
+            "description": "Frustrated, restless, or irritable",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-021",
+            "category": "SNOT-22",
+            "description": "Sad",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-022",
+            "category": "SNOT-22",
+            "description": "Embarrassed",
+            "score": 0
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "published-boundary-51-is-severe",
+      "description": "Published cut-point (Toma and Hopkins 2016, severe is over 50): seventeen items at 3 and five at 0 total 51 — Severe.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "male",
+          "occupation": "Driver"
+        },
+        "presentingComplaint": {
+          "earSymptoms": "no",
+          "noseSymptoms": "yes",
+          "throatSymptoms": "yes",
+          "neckSymptoms": "no",
+          "chiefComplaint": "Persistent nasal congestion and post-nasal drip"
+        },
+        "historyOfPresentIllness": {
+          "onsetDate": "",
+          "onsetType": "gradual",
+          "progression": "worsening",
+          "laterality": "bilateral",
+          "previousEpisodes": "yes",
+          "aggravatingFactors": "Cold weather",
+          "relievingFactors": "Nasal irrigation",
+          "associatedSymptoms": "Cough"
+        },
+        "pastEntHistory": {
+          "priorEntSurgery": "no",
+          "priorEntSurgeryDetails": "",
+          "chronicSinusitis": "yes",
+          "allergicRhinitis": "yes",
+          "hearingLoss": "no",
+          "tinnitus": "no",
+          "vertigo": "no",
+          "hearingAids": "no",
+          "headNeckCancer": "no",
+          "headNeckRadiotherapy": "no",
+          "smoking": "never",
+          "alcohol": "occasional"
+        },
+        "snot22": {
+          "needToBlowNose": 3,
+          "sneezing": 3,
+          "runnyNose": 3,
+          "nasalBlockage": 3,
+          "lossOfSmellTaste": 3,
+          "coughing": 3,
+          "postNasalDischarge": 3,
+          "thickNasalDischarge": 3,
+          "earFullness": 3,
+          "dizziness": 3,
+          "earPain": 3,
+          "facialPainPressure": 3,
+          "difficultyFallingAsleep": 3,
+          "wakingUpAtNight": 3,
+          "lackOfGoodNightsSleep": 3,
+          "wakingUpTired": 3,
+          "fatigue": 3,
+          "reducedProductivity": 0,
+          "reducedConcentration": 0,
+          "frustratedRestlessIrritable": 0,
+          "sad": 0,
+          "embarrassed": 0
+        },
+        "externalExamination": {
+          "facialAsymmetry": "no",
+          "facialSwelling": "no",
+          "skinLesions": "no",
+          "externalEarFindings": "",
+          "externalNoseFindings": "",
+          "examinationNotes": ""
+        },
+        "otoscopy": {
+          "right": {
+            "tympanicMembrane": "normal",
+            "canal": "clear",
+            "mobility": "normal"
+          },
+          "left": {
+            "tympanicMembrane": "normal",
+            "canal": "clear",
+            "mobility": "normal"
+          },
+          "otoscopyNotes": ""
+        },
+        "anteriorRhinoscopy": {
+          "right": {
+            "septum": "midline",
+            "mucosa": "oedematous",
+            "polyps": "none",
+            "discharge": "mucopurulent",
+            "turbinateHypertrophy": "moderate"
+          },
+          "left": {
+            "septum": "midline",
+            "mucosa": "oedematous",
+            "polyps": "none",
+            "discharge": "mucopurulent",
+            "turbinateHypertrophy": "moderate"
+          },
+          "rhinoscopyNotes": ""
+        },
+        "oropharyngealNeckExamination": {
+          "oralMucosa": "normal",
+          "tonsils": "normal",
+          "pharynx": "cobblestoning",
+          "palateMovement": "symmetrical",
+          "cervicalLymphadenopathy": "no",
+          "cervicalLymphadenopathyDetails": "",
+          "thyroidEnlarged": "no",
+          "neckMass": "no",
+          "neckMassDetails": "",
+          "examinationNotes": ""
+        },
+        "clinicalImpressionPlan": {
+          "workingDiagnosis": "Chronic rhinosinusitis without polyps",
+          "differentialDiagnosis": "Allergic rhinitis",
+          "investigationsRequired": "yes",
+          "investigationsDetails": "CT sinuses",
+          "medicationPrescribed": "yes",
+          "medicationDetails": "Intranasal steroid, saline irrigation",
+          "referralRequired": "no",
+          "referralDetails": "",
+          "surgeryConsidered": "no",
+          "surgeryDetails": "",
+          "followUpPlan": "Review in 8 weeks",
+          "patientEducation": "Nasal irrigation technique"
+        }
+      },
+      "expected": {
+        "totalScore": 51,
+        "partialScore": 51,
+        "severityLevel": "severe",
+        "provisional": false,
+        "answeredCount": 22,
+        "firedRules": [
+          {
+            "id": "SNOT22-001",
+            "category": "SNOT-22",
+            "description": "Need to blow nose",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-002",
+            "category": "SNOT-22",
+            "description": "Sneezing",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-003",
+            "category": "SNOT-22",
+            "description": "Runny nose",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-004",
+            "category": "SNOT-22",
+            "description": "Nasal blockage",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-005",
+            "category": "SNOT-22",
+            "description": "Loss of smell or taste",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-006",
+            "category": "SNOT-22",
+            "description": "Cough",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-007",
+            "category": "SNOT-22",
+            "description": "Post-nasal discharge",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-008",
+            "category": "SNOT-22",
+            "description": "Thick nasal discharge",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-009",
+            "category": "SNOT-22",
+            "description": "Ear fullness",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-010",
+            "category": "SNOT-22",
+            "description": "Dizziness",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-011",
+            "category": "SNOT-22",
+            "description": "Ear pain",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-012",
+            "category": "SNOT-22",
+            "description": "Facial pain or pressure",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-013",
+            "category": "SNOT-22",
+            "description": "Difficulty falling asleep",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-014",
+            "category": "SNOT-22",
+            "description": "Waking up at night",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-015",
+            "category": "SNOT-22",
+            "description": "Lack of a good night’s sleep",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-016",
+            "category": "SNOT-22",
+            "description": "Waking up tired",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-017",
+            "category": "SNOT-22",
+            "description": "Fatigue",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-018",
+            "category": "SNOT-22",
+            "description": "Reduced productivity",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-019",
+            "category": "SNOT-22",
+            "description": "Reduced concentration",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-020",
+            "category": "SNOT-22",
+            "description": "Frustrated, restless, or irritable",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-021",
+            "category": "SNOT-22",
+            "description": "Sad",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-022",
+            "category": "SNOT-22",
+            "description": "Embarrassed",
+            "score": 0
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-SNOT-SLEEP",
+            "category": "SNOT-22",
+            "message": "High sleep-domain burden (12/20) — screen for OSA and consider sleep study.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-withheld",
+      "description": "Only three items answered (sum 5): the total and band are withheld and the incomplete flag is raised.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female",
+          "occupation": "Administrator"
+        },
+        "presentingComplaint": {
+          "earSymptoms": "no",
+          "noseSymptoms": "yes",
+          "throatSymptoms": "no",
+          "neckSymptoms": "no",
+          "chiefComplaint": "Occasional runny nose"
+        },
+        "historyOfPresentIllness": {
+          "onsetDate": "",
+          "onsetType": "gradual",
+          "progression": "stable",
+          "laterality": "bilateral",
+          "previousEpisodes": "yes",
+          "aggravatingFactors": "Pollen",
+          "relievingFactors": "Antihistamines",
+          "associatedSymptoms": ""
+        },
+        "pastEntHistory": {
+          "priorEntSurgery": "no",
+          "priorEntSurgeryDetails": "",
+          "chronicSinusitis": "no",
+          "allergicRhinitis": "yes",
+          "hearingLoss": "no",
+          "tinnitus": "no",
+          "vertigo": "no",
+          "hearingAids": "no",
+          "headNeckCancer": "no",
+          "headNeckRadiotherapy": "no",
+          "smoking": "never",
+          "alcohol": "occasional"
+        },
+        "snot22": {
+          "needToBlowNose": 2,
+          "sneezing": 2,
+          "runnyNose": 1,
+          "nasalBlockage": null,
+          "lossOfSmellTaste": null,
+          "coughing": null,
+          "postNasalDischarge": null,
+          "thickNasalDischarge": null,
+          "earFullness": null,
+          "dizziness": null,
+          "earPain": null,
+          "facialPainPressure": null,
+          "difficultyFallingAsleep": null,
+          "wakingUpAtNight": null,
+          "lackOfGoodNightsSleep": null,
+          "wakingUpTired": null,
+          "fatigue": null,
+          "reducedProductivity": null,
+          "reducedConcentration": null,
+          "frustratedRestlessIrritable": null,
+          "sad": null,
+          "embarrassed": null
+        },
+        "externalExamination": {
+          "facialAsymmetry": "no",
+          "facialSwelling": "no",
+          "skinLesions": "no",
+          "externalEarFindings": "",
+          "externalNoseFindings": "",
+          "examinationNotes": ""
+        },
+        "otoscopy": {
+          "right": {
+            "tympanicMembrane": "normal",
+            "canal": "clear",
+            "mobility": "normal"
+          },
+          "left": {
+            "tympanicMembrane": "normal",
+            "canal": "clear",
+            "mobility": "normal"
+          },
+          "otoscopyNotes": ""
+        },
+        "anteriorRhinoscopy": {
+          "right": {
+            "septum": "midline",
+            "mucosa": "mild-oedema",
+            "polyps": "none",
+            "discharge": "clear",
+            "turbinateHypertrophy": "mild"
+          },
+          "left": {
+            "septum": "midline",
+            "mucosa": "mild-oedema",
+            "polyps": "none",
+            "discharge": "clear",
+            "turbinateHypertrophy": "mild"
+          },
+          "rhinoscopyNotes": ""
+        },
+        "oropharyngealNeckExamination": {
+          "oralMucosa": "normal",
+          "tonsils": "normal",
+          "pharynx": "normal",
+          "palateMovement": "symmetrical",
+          "cervicalLymphadenopathy": "no",
+          "cervicalLymphadenopathyDetails": "",
+          "thyroidEnlarged": "no",
+          "neckMass": "no",
+          "neckMassDetails": "",
+          "examinationNotes": ""
+        },
+        "clinicalImpressionPlan": {
+          "workingDiagnosis": "Allergic rhinitis",
+          "differentialDiagnosis": "",
+          "investigationsRequired": "no",
+          "investigationsDetails": "",
+          "medicationPrescribed": "yes",
+          "medicationDetails": "Intranasal steroid",
+          "referralRequired": "no",
+          "referralDetails": "",
+          "surgeryConsidered": "no",
+          "surgeryDetails": "",
+          "followUpPlan": "Review in 6 weeks",
+          "patientEducation": "Allergen avoidance advice"
+        }
+      },
+      "expected": {
+        "totalScore": null,
+        "partialScore": 5,
+        "severityLevel": "",
+        "provisional": false,
+        "answeredCount": 3,
+        "firedRules": [
+          {
+            "id": "SNOT22-001",
+            "category": "SNOT-22",
+            "description": "Need to blow nose",
+            "score": 2
+          },
+          {
+            "id": "SNOT22-002",
+            "category": "SNOT-22",
+            "description": "Sneezing",
+            "score": 2
+          },
+          {
+            "id": "SNOT22-003",
+            "category": "SNOT-22",
+            "description": "Runny nose",
+            "score": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "SNOT-22",
+            "message": "SNOT-22 incomplete — 19 of 22 items unanswered. No final total or band.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-provisional",
+      "description": "One item (Embarrassed) unanswered, the rest sum to 45: at least Moderate, no final total.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "male",
+          "occupation": "Teacher"
+        },
+        "presentingComplaint": {
+          "earSymptoms": "no",
+          "noseSymptoms": "yes",
+          "throatSymptoms": "yes",
+          "neckSymptoms": "no",
+          "chiefComplaint": "Nasal obstruction, loss of smell and poor sleep"
+        },
+        "historyOfPresentIllness": {
+          "onsetDate": "",
+          "onsetType": "gradual",
+          "progression": "worsening",
+          "laterality": "bilateral",
+          "previousEpisodes": "yes",
+          "aggravatingFactors": "Persistent throughout the year",
+          "relievingFactors": "None",
+          "associatedSymptoms": "Anosmia, facial pressure, fatigue"
+        },
+        "pastEntHistory": {
+          "priorEntSurgery": "yes",
+          "priorEntSurgeryDetails": "Previous polypectomy",
+          "chronicSinusitis": "yes",
+          "allergicRhinitis": "yes",
+          "hearingLoss": "no",
+          "tinnitus": "no",
+          "vertigo": "no",
+          "hearingAids": "no",
+          "headNeckCancer": "no",
+          "headNeckRadiotherapy": "no",
+          "smoking": "never",
+          "alcohol": "occasional"
+        },
+        "snot22": {
+          "needToBlowNose": 0,
+          "sneezing": 0,
+          "runnyNose": 0,
+          "nasalBlockage": 4,
+          "lossOfSmellTaste": 4,
+          "coughing": 0,
+          "postNasalDischarge": 3,
+          "thickNasalDischarge": 3,
+          "earFullness": 0,
+          "dizziness": 0,
+          "earPain": 0,
+          "facialPainPressure": 3,
+          "difficultyFallingAsleep": 3,
+          "wakingUpAtNight": 3,
+          "lackOfGoodNightsSleep": 4,
+          "wakingUpTired": 4,
+          "fatigue": 4,
+          "reducedProductivity": 3,
+          "reducedConcentration": 3,
+          "frustratedRestlessIrritable": 2,
+          "sad": 2,
+          "embarrassed": null
+        },
+        "externalExamination": {
+          "facialAsymmetry": "no",
+          "facialSwelling": "no",
+          "skinLesions": "no",
+          "externalEarFindings": "",
+          "externalNoseFindings": "Nasal polyps visible",
+          "examinationNotes": ""
+        },
+        "otoscopy": {
+          "right": {
+            "tympanicMembrane": "normal",
+            "canal": "clear",
+            "mobility": "normal"
+          },
+          "left": {
+            "tympanicMembrane": "normal",
+            "canal": "clear",
+            "mobility": "normal"
+          },
+          "otoscopyNotes": ""
+        },
+        "anteriorRhinoscopy": {
+          "right": {
+            "septum": "midline",
+            "mucosa": "oedematous",
+            "polyps": "large",
+            "discharge": "mucopurulent",
+            "turbinateHypertrophy": "severe"
+          },
+          "left": {
+            "septum": "midline",
+            "mucosa": "oedematous",
+            "polyps": "large",
+            "discharge": "mucopurulent",
+            "turbinateHypertrophy": "severe"
+          },
+          "rhinoscopyNotes": ""
+        },
+        "oropharyngealNeckExamination": {
+          "oralMucosa": "normal",
+          "tonsils": "normal",
+          "pharynx": "cobblestoning",
+          "palateMovement": "symmetrical",
+          "cervicalLymphadenopathy": "no",
+          "cervicalLymphadenopathyDetails": "",
+          "thyroidEnlarged": "no",
+          "neckMass": "no",
+          "neckMassDetails": "",
+          "examinationNotes": ""
+        },
+        "clinicalImpressionPlan": {
+          "workingDiagnosis": "Chronic rhinosinusitis with nasal polyps",
+          "differentialDiagnosis": "",
+          "investigationsRequired": "yes",
+          "investigationsDetails": "CT sinuses, consider biologics assessment",
+          "medicationPrescribed": "yes",
+          "medicationDetails": "Oral corticosteroid course, intranasal steroid",
+          "referralRequired": "yes",
+          "referralDetails": "Rhinology specialist clinic",
+          "surgeryConsidered": "yes",
+          "surgeryDetails": "Revision endoscopic sinus surgery",
+          "followUpPlan": "Specialist review",
+          "patientEducation": "Discussed surgical and medical options"
+        }
+      },
+      "expected": {
+        "totalScore": null,
+        "partialScore": 45,
+        "severityLevel": "moderate",
+        "provisional": true,
+        "answeredCount": 21,
+        "firedRules": [
+          {
+            "id": "SNOT22-001",
+            "category": "SNOT-22",
+            "description": "Need to blow nose",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-002",
+            "category": "SNOT-22",
+            "description": "Sneezing",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-003",
+            "category": "SNOT-22",
+            "description": "Runny nose",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-004",
+            "category": "SNOT-22",
+            "description": "Nasal blockage",
+            "score": 4
+          },
+          {
+            "id": "SNOT22-005",
+            "category": "SNOT-22",
+            "description": "Loss of smell or taste",
+            "score": 4
+          },
+          {
+            "id": "SNOT22-006",
+            "category": "SNOT-22",
+            "description": "Cough",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-007",
+            "category": "SNOT-22",
+            "description": "Post-nasal discharge",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-008",
+            "category": "SNOT-22",
+            "description": "Thick nasal discharge",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-009",
+            "category": "SNOT-22",
+            "description": "Ear fullness",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-010",
+            "category": "SNOT-22",
+            "description": "Dizziness",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-011",
+            "category": "SNOT-22",
+            "description": "Ear pain",
+            "score": 0
+          },
+          {
+            "id": "SNOT22-012",
+            "category": "SNOT-22",
+            "description": "Facial pain or pressure",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-013",
+            "category": "SNOT-22",
+            "description": "Difficulty falling asleep",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-014",
+            "category": "SNOT-22",
+            "description": "Waking up at night",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-015",
+            "category": "SNOT-22",
+            "description": "Lack of a good night’s sleep",
+            "score": 4
+          },
+          {
+            "id": "SNOT22-016",
+            "category": "SNOT-22",
+            "description": "Waking up tired",
+            "score": 4
+          },
+          {
+            "id": "SNOT22-017",
+            "category": "SNOT-22",
+            "description": "Fatigue",
+            "score": 4
+          },
+          {
+            "id": "SNOT22-018",
+            "category": "SNOT-22",
+            "description": "Reduced productivity",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-019",
+            "category": "SNOT-22",
+            "description": "Reduced concentration",
+            "score": 3
+          },
+          {
+            "id": "SNOT22-020",
+            "category": "SNOT-22",
+            "description": "Frustrated, restless, or irritable",
+            "score": 2
+          },
+          {
+            "id": "SNOT22-021",
+            "category": "SNOT-22",
+            "description": "Sad",
+            "score": 2
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-RHINO-POLYP-RIGHT",
+            "category": "Rhinoscopy",
+            "message": "Right large nasal polyps — likely contributing to obstruction; consider intranasal steroid trial and ENT referral.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-RHINO-POLYP-LEFT",
+            "category": "Rhinoscopy",
+            "message": "Left large nasal polyps — likely contributing to obstruction; consider intranasal steroid trial and ENT referral.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "SNOT-22",
+            "message": "SNOT-22 incomplete — 1 of 22 items unanswered: Embarrassed. No final total or band.",
+            "priority": "medium"
           },
           {
             "id": "FLAG-SNOT-SLEEP",

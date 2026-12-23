@@ -19,16 +19,16 @@ export function createDefaultAssessment(): AssessmentData {
       bmi: null
     },
     alcoholUseAudit: {
-      auditQ1Frequency: 0,
-      auditQ2TypicalQuantity: 0,
-      auditQ3BingeFrequency: 0,
-      auditQ4ImpairedControl: 0,
-      auditQ5FailedExpectations: 0,
-      auditQ6MorningDrinking: 0,
-      auditQ7Guilt: 0,
-      auditQ8Blackout: 0,
-      auditQ9Injury: 0,
-      auditQ10Concern: 0
+      auditQ1Frequency: null,
+      auditQ2TypicalQuantity: null,
+      auditQ3BingeFrequency: null,
+      auditQ4ImpairedControl: null,
+      auditQ5FailedExpectations: null,
+      auditQ6MorningDrinking: null,
+      auditQ7Guilt: null,
+      auditQ8Blackout: null,
+      auditQ9Injury: null,
+      auditQ10Concern: null
     },
     drugUseDast: {
       dastQ1NonMedicalUse: '',

@@ -26,7 +26,7 @@
  * @typedef {'none' | 'orthopaedic-spinal' | 'on-table-over-2h' | 'on-table-over-6h' | ''} MajorSurgeryTrauma
  * @typedef {'none' | 'high-dose-steroids-cytotoxics-anti-inflammatory' | ''} Medication
  * @typedef {'no' | 'yes' | ''} ExistingPressureDamage
- * @typedef {'low' | 'at-risk' | 'high' | 'very-high'} RiskBand
+ * @typedef {'low' | 'at-risk' | 'high' | 'very-high' | ''} RiskBand
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -52,17 +52,25 @@
  * Steps 3-6 — weighted core category inputs.
  * @typedef {Object} Core
  * @property {BuildWeightForHeight} buildWeightForHeight
- * @property {SkinType} skinType
+ * @property {SkinType[]} skinType - several can apply
  * @property {Continence} continence
- * @property {Mobility} mobility
+ * @property {Mobility[]} mobility - several can apply
+ */
+
+/**
+ * Malnutrition screening (sections A to C of the card).
+ * @typedef {Object} Nutrition
+ * @property {'no' | 'yes' | 'unsure' | ''} recentWeightLoss
+ * @property {'0-5-to-5-kg' | '5-to-10-kg' | '10-to-15-kg' | 'over-15-kg' | 'unsure' | ''} weightLossAmount
+ * @property {'no' | 'yes' | ''} eatingPoorly
  */
 
 /**
  * Steps 7-10 — special-risk group inputs plus the existing-damage flag.
  * @typedef {Object} Special
- * @property {TissueMalnutrition} tissueMalnutrition
+ * @property {TissueMalnutrition[]} tissueMalnutrition - several can apply
  * @property {NeurologicalDeficit} neurologicalDeficit
- * @property {MajorSurgeryTrauma} majorSurgeryTrauma
+ * @property {MajorSurgeryTrauma[]} majorSurgeryTrauma - several can apply
  * @property {Medication} medication
  * @property {ExistingPressureDamage} existingPressureDamage
  */
@@ -78,6 +86,7 @@
  * @property {Context} context
  * @property {Identification} identification
  * @property {Core} core
+ * @property {Nutrition} nutrition
  * @property {Special} special
  * @property {Note} note
  */
@@ -86,7 +95,7 @@
  * @typedef {Object} ContributingCategory
  * @property {string} key         - camelCase category key
  * @property {string} label       - human-readable category label
- * @property {string} optionLabel - the selected option's label
+ * @property {string} optionLabel - the label of each chosen option
  * @property {number} points      - points contributed (> 0)
  */
 
@@ -111,7 +120,11 @@
  * @property {number} neurologicalDeficitPoints
  * @property {number} majorSurgeryTraumaPoints
  * @property {number} medicationPoints
- * @property {number} waterlowScore
+ * @property {number} nutritionPoints
+ * @property {number} answeredPoints - points of the answered categories
+ * @property {number | null} waterlowScore - null while a category is blank
+ * @property {boolean} provisional - the band is the lowest still possible
+ * @property {string[]} unansweredCategories
  * @property {RiskBand} riskBand
  * @property {string} preventionAction
  * @property {ContributingCategory[]} contributingCategories
@@ -140,14 +153,19 @@ function emptyAssessment() {
     },
     core: {
       buildWeightForHeight: '',
-      skinType: '',
+      skinType: [],
       continence: '',
-      mobility: ''
+      mobility: []
+    },
+    nutrition: {
+      recentWeightLoss: '',
+      weightLossAmount: '',
+      eatingPoorly: ''
     },
     special: {
-      tissueMalnutrition: '',
+      tissueMalnutrition: [],
       neurologicalDeficit: '',
-      majorSurgeryTrauma: '',
+      majorSurgeryTrauma: [],
       medication: '',
       existingPressureDamage: ''
     },
@@ -244,6 +262,22 @@ const options = {
     { value: 'none', label: 'None (0 points)' },
     { value: 'high-dose-steroids-cytotoxics-anti-inflammatory', label: 'High-dose steroids / cytotoxics / anti-inflammatory (4 points)' }
   ],
+  recentWeightLoss: [
+    { value: 'no', label: 'No (0 points)' },
+    { value: 'yes', label: 'Yes — score the amount' },
+    { value: 'unsure', label: 'Unsure of recent weight loss (2 points)' }
+  ],
+  weightLossAmount: [
+    { value: '0-5-to-5-kg', label: 'Lost 0.5-5 kg (1 point)' },
+    { value: '5-to-10-kg', label: 'Lost 5-10 kg (2 points)' },
+    { value: '10-to-15-kg', label: 'Lost 10-15 kg (3 points)' },
+    { value: 'over-15-kg', label: 'Lost over 15 kg (4 points)' },
+    { value: 'unsure', label: 'Lost weight, amount unsure (2 points)' }
+  ],
+  eatingPoorly: [
+    { value: 'no', label: 'No (0 points)' },
+    { value: 'yes', label: 'Eating poorly or lack of appetite (1 point)' }
+  ],
   existingPressureDamage: [
     { value: 'no', label: 'No' },
     { value: 'yes', label: 'Yes' }
@@ -265,14 +299,21 @@ function optionLabel(field, value) {
 }
 
 /** Risk-band label for display. */
-function riskBandLabel(band) {
+function riskBandLabel(band, provisional = false) {
+  if (provisional) return `At least: ${riskBandLabel(band)}`;
   switch (band) {
     case 'low': return 'Low risk (Waterlow under 10)';
     case 'at-risk': return 'At risk (Waterlow 10-14)';
     case 'high': return 'High risk (Waterlow 15-19)';
     case 'very-high': return 'Very high risk (Waterlow 20 or more)';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** The score for display. A partly answered assessment has no total. */
+function scoreLabel(grade) {
+  if (grade.waterlowScore !== null) return String(grade.waterlowScore);
+  return grade.provisional ? `At least ${grade.answeredPoints}` : 'No total';
 }
 
 /** CSS class hint for the risk-band badge (reuses the shared risk palette). */
@@ -297,7 +338,8 @@ function preventionActionLabel(band) {
       return 'Escalate to an alternating-pressure / dynamic support surface; increase repositioning frequency; refer to tissue viability; formal skin-care plan.';
     case 'very-high':
       return 'High-specification dynamic mattress; frequent repositioning; urgent tissue-viability review; treat reversible factors (nutrition, moisture, perfusion).';
-    default: return '';
+    default:
+      return 'Answer every category before choosing a prevention plan. Act on any flagged issue now.';
   }
 }
 
@@ -311,4 +353,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, options, optionLabel, riskBandLabel, riskBandClass, preventionActionLabel, priorityLabel };
+export { emptyAssessment, options, optionLabel, riskBandLabel, scoreLabel, riskBandClass, preventionActionLabel, priorityLabel };

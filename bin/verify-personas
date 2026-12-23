@@ -21,6 +21,11 @@ set -eu
 # Requires e2e/ deps installed (cd e2e && pnpm install --frozen-lockfile) and browsers
 # (cd e2e && pnpm exec playwright install chromium).
 
+case "${1:-}" in
+  -h|--help) sed -n '3,/^$/{s/^# \{0,1\}//;p;}' "$0"; exit 0 ;;
+  -*) echo "error: unknown option: $1 (see --help)" >&2; exit 2 ;;
+esac
+
 top="$(git rev-parse --show-toplevel)"
 cd "$top"
 node e2e/verify-personas.mjs "$@"

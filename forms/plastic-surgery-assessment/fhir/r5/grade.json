@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Plastic Surgery Assessment grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Asa Class: I; Wound Class: clean; Complexity Score: 1; Overall Risk Level: low"
+  "summary": "Asa Class: I; Wound Class: clean; Complexity Score: 1; Overall Risk Level: low"
 }

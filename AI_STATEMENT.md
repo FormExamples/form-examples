@@ -85,7 +85,7 @@ measuring one.
 | --- | --- | --- |
 | Form specifications and clinical reference docs | ai-assisted | sourced from published instruments and public forms; the maintainer decides what a form covers |
 | SQL schemas and generated representations | ai-generated | authored in directed sessions; the generators are deterministic and their output is gate-checked |
-| Scoring engines | ai-generated | held to the published instrument they implement; cross-checked between the plain-JS and TypeScript implementations |
+| Scoring engines | ai-generated | meant to follow the published instrument they implement, but not clinically validated; `bin/test-engine-parity` compares the plain-JS and TypeScript implementations |
 | Front-end and back-end code | ai-generated | written in directed sessions; reviewed and merged by the maintainer |
 | `bin/` toolchain and its drift detectors | ai-generated | each tool carries a `--check` mode that CI runs against committed output |
 | Tests, personas, and example fixtures | ai-generated | held to the same authority as the code they test: expectations cite the form's spec |

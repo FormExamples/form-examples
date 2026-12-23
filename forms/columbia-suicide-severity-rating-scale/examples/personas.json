@@ -68,6 +68,7 @@
         "recentBehaviour": false,
         "highLethality": false,
         "riskTier": "low",
+        "provisional": false,
         "managementRecommendation": "Supportive response; document; discuss with a clinician; provide crisis resources (e.g. helpline); routine follow-up and re-screen on any change.",
         "firedCriteria": [
           {
@@ -148,6 +149,7 @@
         "recentBehaviour": false,
         "highLethality": false,
         "riskTier": "moderate",
+        "provisional": false,
         "managementRecommendation": "Timely mental-health / behavioural evaluation; safety planning; means-restriction counselling; increased monitoring and defined follow-up.",
         "firedCriteria": [
           {
@@ -250,6 +252,7 @@
         "recentBehaviour": true,
         "highLethality": true,
         "riskTier": "high",
+        "provisional": false,
         "managementRecommendation": "Urgent / immediate psychiatric or crisis response. Do not leave the person alone; ensure safety; remove or restrict access to lethal means; complete a safety plan; arrange emergency mental-health evaluation per local protocol.",
         "firedCriteria": [
           {
@@ -319,7 +322,7 @@
         "flaggedIssues": [
           {
             "id": "F-CRISIS-RESPONSE-001",
-            "category": "immediate-safety-crisis-response",
+            "category": "high-risk-crisis-response",
             "priority": "high",
             "description": "High-risk screen — urgent psychiatric or crisis-service response indicated.",
             "suggestedAction": "Do not leave the person alone. Ensure immediate safety, restrict access to lethal means, and arrange an emergency mental-health evaluation per local protocol."
@@ -365,6 +368,294 @@
             "priority": "medium",
             "description": "Preparatory acts or behaviour recorded within the past 3 months (e.g. acquiring means or writing a note).",
             "suggestedAction": "Explore intent and means; raise the level of monitoring and review the safety plan."
+          }
+        ]
+      }
+    },
+    {
+      "name": "reference-older-behaviour",
+      "description": "From the Columbia screener with triage points: Q1 yes, Q2 no (so Q3 to Q5 are not asked), Q6 behaviour yes but more than 3 months ago, which is a behavioural-health referral, not immediate notification: Moderate. Screener version, so no lethality is recorded.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "mental-health-practitioner",
+          "assessedAt": "",
+          "careSetting": "primary-care",
+          "scaleVersion": "screener",
+          "reasonForAssessment": "Low mood at routine review"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "adult",
+          "sex": "female"
+        },
+        "ideation": {
+          "wishToBeDead": "yes",
+          "nonSpecificActiveThoughts": "no",
+          "activeIdeationMethods": "",
+          "activeIdeationIntent": "",
+          "activeIdeationPlan": "",
+          "ideationTimeframe": "past-month"
+        },
+        "intensity": {
+          "ideationFrequency": 1,
+          "ideationDuration": 1,
+          "ideationControllability": 4,
+          "ideationDeterrents": 4,
+          "ideationReasons": 1
+        },
+        "behaviour": {
+          "actualAttempt": "no",
+          "interruptedAttempt": "yes",
+          "abortedAttempt": "no",
+          "preparatoryActs": "no",
+          "nonSuicidalSelfInjury": "no",
+          "behaviourRecency": "over-3-months",
+          "lifetimeAttemptCount": 0,
+          "mostRecentAttemptDate": ""
+        },
+        "lethality": {
+          "actualLethality": null,
+          "potentialLethality": null
+        },
+        "means": {
+          "accessToLethalMeans": "no",
+          "protectiveFactors": "Strong family support; engaged with care"
+        },
+        "summary": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "ideationLevel": 1,
+        "suicidalBehaviourPresent": true,
+        "recentBehaviour": false,
+        "highLethality": false,
+        "riskTier": "moderate",
+        "provisional": false,
+        "managementRecommendation": "Timely mental-health / behavioural evaluation; safety planning; means-restriction counselling; increased monitoring and defined follow-up.",
+        "firedCriteria": [
+          {
+            "id": "R-IDEATION-01",
+            "criterion": "ideation",
+            "level": 1,
+            "category": "suicidal-ideation",
+            "description": "Level 1 — wish to be dead (passive)"
+          },
+          {
+            "id": "R-BEHAVIOUR-INTERRUPTED-ATTEMPT",
+            "criterion": "behaviour",
+            "level": 0,
+            "category": "suicidal-behaviour",
+            "description": "Interrupted attempt — stopped by an outside circumstance before self-harm begins"
+          },
+          {
+            "id": "R-TIER-01",
+            "criterion": "tier",
+            "level": 0,
+            "category": "risk-tier",
+            "description": "Moderate risk tier — ideation level 1, non-recent suicidal behaviour"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SAFETY-PLAN-NEEDED-001",
+            "category": "safety-plan-needed",
+            "priority": "medium",
+            "description": "Moderate or high risk — a collaborative safety plan should be completed.",
+            "suggestedAction": "Complete a safety plan covering warning signs, coping strategies, supports, means restriction, and crisis contacts."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-first-question-only",
+      "description": "Partly answered: Q1 \"wish to be dead\" yes, everything else blank. The tier is withheld and must not read as low risk.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "mental-health-practitioner",
+          "assessedAt": "",
+          "careSetting": "primary-care",
+          "scaleVersion": "full",
+          "reasonForAssessment": "Low mood at routine review"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "adult",
+          "sex": "female"
+        },
+        "ideation": {
+          "wishToBeDead": "yes",
+          "nonSpecificActiveThoughts": "",
+          "activeIdeationMethods": "",
+          "activeIdeationIntent": "",
+          "activeIdeationPlan": "",
+          "ideationTimeframe": "past-month"
+        },
+        "intensity": {
+          "ideationFrequency": 1,
+          "ideationDuration": 1,
+          "ideationControllability": 4,
+          "ideationDeterrents": 4,
+          "ideationReasons": 1
+        },
+        "behaviour": {
+          "actualAttempt": "",
+          "interruptedAttempt": "",
+          "abortedAttempt": "",
+          "preparatoryActs": "",
+          "nonSuicidalSelfInjury": "",
+          "behaviourRecency": "",
+          "lifetimeAttemptCount": 0,
+          "mostRecentAttemptDate": ""
+        },
+        "lethality": {
+          "actualLethality": null,
+          "potentialLethality": null
+        },
+        "means": {
+          "accessToLethalMeans": "no",
+          "protectiveFactors": "Strong family support; engaged with care"
+        },
+        "summary": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "ideationLevel": 1,
+        "suicidalBehaviourPresent": null,
+        "recentBehaviour": null,
+        "highLethality": false,
+        "riskTier": "",
+        "provisional": false,
+        "managementRecommendation": "Do not treat this screen as low risk. Ask the missing questions now, before the person leaves, and re-score.",
+        "firedCriteria": [
+          {
+            "id": "R-IDEATION-01",
+            "criterion": "ideation",
+            "level": 1,
+            "category": "suicidal-ideation",
+            "description": "Level 1 — wish to be dead (passive)"
+          },
+          {
+            "id": "R-TIER-01",
+            "criterion": "tier",
+            "level": 0,
+            "category": "risk-tier",
+            "description": "Risk tier withheld — 8 unanswered input(s)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete",
+            "priority": "medium",
+            "description": "Unanswered input(s): Q2 active suicidal thoughts, Q3 thoughts of methods, Q4 intent to act, Q5 plan and intent, actual attempt, interrupted attempt, aborted attempt, preparatory acts — a missing answer is not a \"no\".",
+            "suggestedAction": "Ask the missing question(s) now, before the person leaves, and re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-attempt-date-unknown",
+      "description": "Partly answered: an actual attempt of low lethality, but not when it happened. At least Moderate; High if it was within 3 months.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "mental-health-practitioner",
+          "assessedAt": "",
+          "careSetting": "primary-care",
+          "scaleVersion": "full",
+          "reasonForAssessment": "Low mood at routine review"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "adult",
+          "sex": "female"
+        },
+        "ideation": {
+          "wishToBeDead": "yes",
+          "nonSpecificActiveThoughts": "no",
+          "activeIdeationMethods": "no",
+          "activeIdeationIntent": "no",
+          "activeIdeationPlan": "no",
+          "ideationTimeframe": "past-month"
+        },
+        "intensity": {
+          "ideationFrequency": 1,
+          "ideationDuration": 1,
+          "ideationControllability": 4,
+          "ideationDeterrents": 4,
+          "ideationReasons": 1
+        },
+        "behaviour": {
+          "actualAttempt": "yes",
+          "interruptedAttempt": "no",
+          "abortedAttempt": "no",
+          "preparatoryActs": "no",
+          "nonSuicidalSelfInjury": "no",
+          "behaviourRecency": "",
+          "lifetimeAttemptCount": 0,
+          "mostRecentAttemptDate": ""
+        },
+        "lethality": {
+          "actualLethality": 1,
+          "potentialLethality": null
+        },
+        "means": {
+          "accessToLethalMeans": "no",
+          "protectiveFactors": "Strong family support; engaged with care"
+        },
+        "summary": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "ideationLevel": 1,
+        "suicidalBehaviourPresent": true,
+        "recentBehaviour": null,
+        "highLethality": false,
+        "riskTier": "moderate",
+        "provisional": true,
+        "managementRecommendation": "Timely mental-health / behavioural evaluation; safety planning; means-restriction counselling; increased monitoring and defined follow-up. The screen is incomplete and the tier could be High: ask the missing questions now, before the person leaves.",
+        "firedCriteria": [
+          {
+            "id": "R-IDEATION-01",
+            "criterion": "ideation",
+            "level": 1,
+            "category": "suicidal-ideation",
+            "description": "Level 1 — wish to be dead (passive)"
+          },
+          {
+            "id": "R-BEHAVIOUR-ACTUAL-ATTEMPT",
+            "criterion": "behaviour",
+            "level": 0,
+            "category": "suicidal-behaviour",
+            "description": "Actual attempt — a potentially self-injurious act with at least some intent to die"
+          },
+          {
+            "id": "R-TIER-01",
+            "criterion": "tier",
+            "level": 0,
+            "category": "risk-tier",
+            "description": "At least moderate risk tier — ideation level 1, suicidal behaviour of unknown date"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SAFETY-PLAN-NEEDED-001",
+            "category": "safety-plan-needed",
+            "priority": "medium",
+            "description": "Moderate or high risk — a collaborative safety plan should be completed.",
+            "suggestedAction": "Complete a safety plan covering warning signs, coping strategies, supports, means restriction, and crisis contacts."
+          },
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete",
+            "priority": "medium",
+            "description": "Unanswered input(s): when the suicidal behaviour happened — a missing answer is not a \"no\".",
+            "suggestedAction": "Ask the missing question(s) now, before the person leaves, and re-score."
           }
         ]
       }

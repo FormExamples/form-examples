@@ -1,5 +1,6 @@
 import type { CoagulationResult, ResultClassification, FiredRule } from './types';
 import { hasCriticalValue, hasAnyAbnormalValue, hasSpecimenQualityIssue } from './utils';
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Axis A — result classification.
@@ -12,6 +13,8 @@ import { hasCriticalValue, hasAnyAbnormalValue, hasSpecimenQualityIssue } from '
  * - abnormal: the reported status is abnormal, or any result value is outside
  *   its reference range.
  * - normal: a reported normal status with no abnormal value.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * Returns the classification plus the audit-trail rules that fired.
  * Rule IDs are stable and identical across every front-end and the back-end.
@@ -33,6 +36,7 @@ export function classifyResult(r: CoagulationResult): {
     return { resultClassification: 'critical', firedRules };
   }
 
+  // Before the abnormal rule: a value from an unfit specimen may be an artefact of it.
   if (hasSpecimenQualityIssue(r) && r.impression.trim() === '') {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-01',
@@ -53,6 +57,18 @@ export function classifyResult(r: CoagulationResult): {
         'The reported status is abnormal or one or more result values are outside the reference range; classified as abnormal.'
     });
     return { resultClassification: 'abnormal', firedRules };
+  }
+
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCOMPLETE-01',
+      axis: 'classification',
+      category: 'incomplete-report',
+      description:
+        'No abnormality is recorded, but the report is incomplete; result classification withheld.'
+    });
+    return { resultClassification: '', firedRules };
   }
 
   firedRules.push({

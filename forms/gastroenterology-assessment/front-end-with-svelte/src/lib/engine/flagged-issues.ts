@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { missingAnswers } from './gi-rules';
 
 /**
  * Detects additional flags that should be highlighted for the gastroenterologist,
@@ -160,6 +161,17 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-VOMIT-001',
       category: 'Upper GI',
       message: `Vomiting reported${data.upperGISymptoms.vomitingDetails ? ': ' + data.upperGISymptoms.vomitingDetails : ''} - assess for dehydration`,
+      priority: 'medium'
+    });
+  }
+
+  // ─── Unanswered questions ────────────────────────────────
+  const missing = missingAnswers(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: `Severity score is incomplete — not answered: ${missing.join(', ')}.`,
       priority: 'medium'
     });
   }

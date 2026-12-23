@@ -1,5 +1,5 @@
 import type { AssessmentData, ClavienDindoGradeKey, FiredRule, GradingResult } from './types';
-import { clavienDindoRuleByGrade } from './clavien-dindo-rules';
+import { clavienDindoRuleByGrade, missingComplicationAnswer } from './clavien-dindo-rules';
 import { detectAdditionalFlags } from './flagged-issues';
 import { gradeOrder } from './utils';
 
@@ -8,13 +8,12 @@ import { gradeOrder } from './utils';
  * Clavien-Dindo grade (the worst single complication), a per-complication audit
  * trail, the additional safety flags, and a timestamp.
  *
- * Rules:
- *   - If the user explicitly recorded `complicationsOccurred = 'no'` and graded
- *     no complications, the overall grade is Grade 0.
- *   - Otherwise the overall grade is the worst grade across all graded
- *     complications (canonical Clavien-Dindo ordering).
- *   - Unanswered grade fields are skipped; if all are unanswered the overall
- *     grade is Grade 0.
+ * Rules (spec §3):
+ *   - The overall grade is the worst grade across all graded complications.
+ *   - With none graded, it is Grade 0 only when the answer to "Did any
+ *     complications occur?" is no. Otherwise it is '' (shown as Incomplete).
+ *   - While an answer or a grade is missing, a grade already reached is
+ *     provisional: the overall grade can only be that or worse.
  */
 export function calculateClavienDindo(data: AssessmentData): GradingResult {
   const firedRules: FiredRule[] = [];
@@ -41,18 +40,13 @@ export function calculateClavienDindo(data: AssessmentData): GradingResult {
     }
   }
 
-  // If user explicitly said "no complications" we record Grade 0.
-  if (data.complicationsAssessment.complicationsOccurred === 'no' && graded === 0) {
-    worstGrade = 'grade-0';
-  }
-
-  // If the form hasn't been touched at all, default to Grade 0.
-  if (graded === 0 && data.complicationsAssessment.complicationsOccurred !== 'yes') {
-    worstGrade = 'grade-0';
-  }
+  // Grade 0 needs the answer "no": an unanswered question is not "no complication".
+  const incomplete = missingComplicationAnswer(data) !== '';
+  const overallGrade = incomplete && worstGrade === 'grade-0' ? '' : worstGrade;
 
   return {
-    overallGrade: worstGrade,
+    overallGrade,
+    provisional: incomplete && overallGrade !== '' && overallGrade !== 'grade-v',
     complicationCount: graded,
     firedRules,
     additionalFlags: detectAdditionalFlags(data),

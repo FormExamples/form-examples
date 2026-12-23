@@ -74,7 +74,7 @@ function controlLabel(status) {
     case 'seizure-free': return 'Seizure-free';
     case 'controlled': return 'Controlled';
     case 'uncontrolled': return 'Uncontrolled';
-    default: return 'N/A';
+    default: return 'Incomplete';
   }
 }
 

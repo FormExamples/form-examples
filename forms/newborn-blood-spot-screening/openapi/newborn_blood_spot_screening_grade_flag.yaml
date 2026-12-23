@@ -328,9 +328,16 @@ components:
             - carrier
             - declined
             - incomplete
+            - Referral
+            - Sample quality
+            - Timing
+            - Haemoglobinopathy
+            - Consent
+            - Follow-up
+            - Data validity
             - other
             - ""
-          description: "Flag category: urgent-referral, inadequate-sample, out-of-window-sample, avoidable-repeat, carrier, declined, incomplete, or other (invalid result class maps to other)."
+          description: "Flag category: urgent-referral, inadequate-sample, out-of-window-sample, avoidable-repeat, carrier, declined, incomplete, Referral, Sample quality, Timing, Haemoglobinopathy, Consent, Follow-up, Data validity, or other."
         priority:
           type: string
           enum:

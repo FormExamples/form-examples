@@ -1,12 +1,14 @@
+import { missingInputs } from './rules.js';
+
 // Flagged-issue detection (red flags). Independent of the total Padua score
 // (which the grader produces), this module raises clinician-facing safety flags
 // per spec §5:
 //
-//   - High VTE risk (high)                  — paduaScore >= 4
+//   - High VTE risk (high)                  — at least 4 points
 //   - Bleeding-risk contraindication (high) — activeBleeding or highBleedingRisk == 'yes'
 //   - Active cancer (medium)                — activeCancer == 'yes'
 //   - Previous VTE (medium)                 — previousVte == 'yes'
-//   - Incomplete assessment (low)           — ageYears or bodyMassIndex missing
+//   - Incomplete assessment (low)           — a scored factor or a bleeding question unanswered
 //
 // Rows here mirror the
 // `padua_venous_thromboembolism_risk_assessment_grade_flag` SQL table
@@ -19,25 +21,23 @@
 
 /**
  * @param {AssessmentData} data
- * @param {number} paduaScore  - total 0-20 from the grader
+ * @param {Pick<import('./types.js').GradingResult, 'minimumScore' | 'complete' | 'riskBand'>} grade
  * @returns {FlaggedIssue[]}
  */
-function detectFlaggedIssues(data, paduaScore) {
+function detectFlaggedIssues(data, grade) {
   /** @type {FlaggedIssue[]} */
   const flags = [];
 
   const activeBleeding = data.bleeding.activeBleeding;
   const highBleedingRisk = data.bleeding.highBleedingRisk;
-  const ageYears = data.identification.ageYears;
-  const bodyMassIndex = data.metabolic.bodyMassIndex;
 
   // ─── High VTE risk (HIGH) ───────────────────────────────────
-  if (paduaScore >= 4) {
+  if (grade.minimumScore >= 4) {
     flags.push({
       id: 'F-HIGH-VTE-RISK-001',
-      category: 'high-vte-risk',
+      category: 'high-risk-prophylaxis',
       priority: 'high',
-      description: `High-risk Padua score (${paduaScore} of 20, at or above the threshold of 4) — heightened risk of venous thromboembolism`,
+      description: `High-risk Padua score (${grade.complete ? '' : 'at least '}${grade.minimumScore} of 20, at or above the threshold of 4) — heightened risk of venous thromboembolism`,
       suggestedAction:
         'Consider pharmacological thromboprophylaxis (e.g. low-molecular-weight heparin, unfractionated heparin, or fondaparinux) after assessing bleeding risk and contraindications.'
     });
@@ -84,15 +84,20 @@ function detectFlaggedIssues(data, paduaScore) {
   }
 
   // ─── Incomplete assessment (LOW) ────────────────────────────
-  const missing = [];
-  if (ageYears === null) missing.push('age in years');
-  if (bodyMassIndex === null) missing.push('body mass index');
+  const { scored, bleeding } = missingInputs(data);
+  const missing = [...scored, ...bleeding];
   if (missing.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-ASSESSMENT-001',
       category: 'incomplete-assessment',
       priority: 'low',
-      description: `Missing input(s): ${missing.join(', ')} — the score may understate risk`,
+      description: `Missing input(s): ${missing.join(', ')} — ${
+        scored.length === 0
+          ? 'the bleeding-risk check is incomplete'
+          : grade.riskBand === ''
+            ? 'the risk band is withheld'
+            : 'the score may understate risk'
+      }`,
       suggestedAction:
         'Record the missing value(s) and re-score.'
     });

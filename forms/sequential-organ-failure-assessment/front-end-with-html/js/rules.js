@@ -1,26 +1,37 @@
-// Declarative SOFA per-system scorers.
-//
-// SOFA scores six organ systems, each on an ordinal 0-4 scale using the
-// published thresholds in `../index.md` §Scoring system. Every scorer below is
-// a pure function of the assessment data that returns a `{ score, ruleId,
-// category, description }` object, where `score` is 0-4 or `null` when the
-// required input is missing (the engine never guesses). Cardiovascular and
-// renal take the maximum band across their two criteria; respiration sub-scores
-// of 3 and 4 apply only when the patient is receiving respiratory support.
-//
-// The P/F ratio is scored in mmHg, the internationally conventional expression
-// of the PaO2/FiO2 ratio (Berlin/ARDS cut-offs 400/300/200/100). Bilirubin and
-// creatinine are scored in SI units (umol/L), platelets in x10^9/L.
+/**
+ * Declarative SOFA per-system scorers.
+ *
+ * SOFA scores six organ systems, each on an ordinal 0-4 scale using the
+ * published thresholds in `../index.md` §Scoring system. Every scorer below is
+ * a pure function of the assessment data that returns a `SystemScore` object,
+ * where `score` is 0-4 or `null` when the required input is missing (the engine
+ * never guesses). Cardiovascular and renal take the maximum band across their
+ * two criteria; respiration sub-scores of 3 and 4 apply only when the patient
+ * is receiving respiratory support.
+ *
+ * The P/F ratio is scored in mmHg (Berlin/ARDS cut-offs 400/300/200/100).
+ * Bilirubin and creatinine are scored in SI units (umol/L), platelets in
+ * x10^9/L.
+ */
 
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- *
- * @typedef {Object} SystemScore
- * @property {0|1|2|3|4|null} score
- * @property {string} ruleId
- * @property {string} category
- * @property {string} description
+ * A sub-score from the evidence so far. A 0 is reassuring, so it is withheld
+ * (null) while an input that could raise it is missing; a 1-4 stands as a minimum.
  */
+function settle(system, band, missing, description, notScored) {
+  const score = missing.length > 0 && band === 0 ? null : band;
+  const id = system.toUpperCase();
+  return {
+    score,
+    ruleId: score === null ? `R-${id}-NA` : `R-${id}-${score}`,
+    category: 'threshold-band',
+    description:
+      score === null
+        ? notScored
+        : `${description}${missing.length > 0 ? ` A minimum: ${missing.join(' and ')} not recorded.` : ''}`,
+    missing
+  };
+}
 
 /** True when a numeric value is present (not null/undefined/NaN). */
 function has(v) {
@@ -31,10 +42,8 @@ function has(v) {
  * Respiration — PaO2/FiO2 ratio (mmHg). Prefers a directly-entered ratio;
  * otherwise derives it from PaO2 and FiO2. Bands of 3 and 4 require respiratory
  * support (mechanical ventilation or CPAP); without support the score caps at 2.
- * @param {AssessmentData} d
- * @returns {SystemScore}
  */
-function scoreRespiration(d) {
+export function scoreRespiration(d) {
   const r = d.respiration;
   let ratio = null;
   if (has(r.pao2Fio2Ratio)) {
@@ -43,11 +52,15 @@ function scoreRespiration(d) {
     ratio = r.pao2 / r.fio2;
   }
   if (ratio === null) {
-    return { score: null, ruleId: 'R-RESPIRATION-NA', category: 'threshold-band',
-      description: 'Respiration not scored — PaO2/FiO2 ratio unavailable.' };
+    return {
+      score: null,
+      ruleId: 'R-RESPIRATION-NA',
+      category: 'threshold-band',
+      description: 'Respiration not scored — PaO2/FiO2 ratio unavailable.',
+      missing: ['PaO2/FiO2 ratio']
+    };
   }
-  const supported =
-    r.respiratorySupport === 'ventilated' || r.respiratorySupport === 'cpap';
+  const supported = r.respiratorySupport === 'ventilated' || r.respiratorySupport === 'cpap';
   let band;
   if (ratio < 100) band = 4;
   else if (ratio < 200) band = 3;
@@ -60,26 +73,30 @@ function scoreRespiration(d) {
     capped = true;
   }
   const shown = Math.round(ratio);
-  return {
-    score: band,
-    ruleId: `R-RESPIRATION-${band}`,
-    category: 'threshold-band',
-    description: capped
-      ? `PaO2/FiO2 ${shown} mmHg but no respiratory support recorded — capped at 2.`
-      : `PaO2/FiO2 ${shown} mmHg — respiration sub-score ${band}.`
-  };
+  // Below 200 the answer to the respiratory-support question decides 2 or 3-4.
+  const missing = capped && r.respiratorySupport === '' ? ['respiratory support'] : [];
+  return settle(
+    'respiration',
+    band,
+    missing,
+    capped && missing.length === 0
+      ? `PaO2/FiO2 ${shown} mmHg without respiratory support — capped at 2.`
+      : `PaO2/FiO2 ${shown} mmHg — respiration sub-score ${band}.`,
+    ''
+  );
 }
 
-/**
- * Coagulation — platelet count, x10^9/L.
- * @param {AssessmentData} d
- * @returns {SystemScore}
- */
-function scoreCoagulation(d) {
+/** Coagulation — platelet count, x10^9/L. */
+export function scoreCoagulation(d) {
   const p = d.coagulation.platelets;
   if (!has(p)) {
-    return { score: null, ruleId: 'R-COAGULATION-NA', category: 'threshold-band',
-      description: 'Coagulation not scored — platelet count unavailable.' };
+    return {
+      score: null,
+      ruleId: 'R-COAGULATION-NA',
+      category: 'threshold-band',
+      description: 'Coagulation not scored — platelet count unavailable.',
+      missing: ['platelets']
+    };
   }
   let band;
   if (p < 20) band = 4;
@@ -91,20 +108,22 @@ function scoreCoagulation(d) {
     score: band,
     ruleId: `R-COAGULATION-${band}`,
     category: 'threshold-band',
-    description: `Platelets ${p} x10^9/L — coagulation sub-score ${band}.`
+    description: `Platelets ${p} x10^9/L — coagulation sub-score ${band}.`,
+    missing: []
   };
 }
 
-/**
- * Liver — total bilirubin, umol/L.
- * @param {AssessmentData} d
- * @returns {SystemScore}
- */
-function scoreLiver(d) {
+/** Liver — total bilirubin, umol/L. */
+export function scoreLiver(d) {
   const b = d.liver.bilirubin;
   if (!has(b)) {
-    return { score: null, ruleId: 'R-LIVER-NA', category: 'threshold-band',
-      description: 'Liver not scored — bilirubin unavailable.' };
+    return {
+      score: null,
+      ruleId: 'R-LIVER-NA',
+      category: 'threshold-band',
+      description: 'Liver not scored — bilirubin unavailable.',
+      missing: ['bilirubin']
+    };
   }
   let band;
   if (b < 20) band = 0;
@@ -116,7 +135,8 @@ function scoreLiver(d) {
     score: band,
     ruleId: `R-LIVER-${band}`,
     category: 'threshold-band',
-    description: `Bilirubin ${b} umol/L — liver sub-score ${band}.`
+    description: `Bilirubin ${b} umol/L — liver sub-score ${band}.`,
+    missing: []
   };
 }
 
@@ -126,15 +146,15 @@ function scoreLiver(d) {
  * dobutamine any -> 2; dopamine <= 5 -> 2, > 5 -> 3, > 15 -> 4;
  * adrenaline/noradrenaline <= 0.1 -> 3, > 0.1 -> 4. The presence of a
  * catecholamine sets that agent's floor even when the dose is not recorded.
- * @param {AssessmentData} d
- * @returns {SystemScore}
+ * SOFA gives no points for any other agent (vasopressin, for example), so
+ * 'other' adds none and the sub-score stays incomplete.
  */
-function scoreCardiovascular(d) {
+export function scoreCardiovascular(d) {
   const c = d.cardiovascular;
   let mapBand = null;
   if (has(c.map)) mapBand = c.map >= 70 ? 0 : 1;
 
-  let vasoBand = null;
+  let vasoBand;
   const dose = c.vasopressorDose;
   switch (c.vasopressor) {
     case 'dobutamine':
@@ -151,39 +171,45 @@ function scoreCardiovascular(d) {
       if (!has(dose)) vasoBand = 3;
       else vasoBand = dose > 0.1 ? 4 : 3;
       break;
-    case 'other':
-      vasoBand = 2;
-      break;
     default:
-      vasoBand = null; // 'none' or unset — no vasopressor contribution
+      vasoBand = null; // 'none', 'other' or unset — no points
   }
 
-  if (mapBand === null && vasoBand === null) {
-    return { score: null, ruleId: 'R-CARDIOVASCULAR-NA', category: 'threshold-band',
-      description: 'Cardiovascular not scored — neither MAP nor vasopressor recorded.' };
+  const band = Math.max(mapBand ?? 0, vasoBand ?? 0);
+  const missing = [];
+  // A MAP can add only 1, so it is not needed once a scored agent is recorded.
+  if (mapBand === null && vasoBand === null) missing.push('mean arterial pressure');
+  if (c.vasopressor === '') missing.push('vasopressor use');
+  if (c.vasopressor === 'other') missing.push('SOFA points for the "other" vasopressor');
+  if (
+    (c.vasopressor === 'dopamine' ||
+      c.vasopressor === 'adrenaline' ||
+      c.vasopressor === 'noradrenaline') &&
+    !has(dose)
+  ) {
+    missing.push('vasopressor dose');
   }
-  const band = Math.max(mapBand === null ? 0 : mapBand, vasoBand === null ? 0 : vasoBand);
-  const driver = (vasoBand !== null && vasoBand >= (mapBand === null ? 0 : mapBand))
-    ? 'vasopressor'
-    : 'MAP';
-  return {
-    score: band,
-    ruleId: `R-CARDIOVASCULAR-${band}`,
-    category: 'threshold-band',
-    description: `Cardiovascular sub-score ${band} (driven by ${driver}).`
-  };
+  const driver = vasoBand !== null && vasoBand >= (mapBand ?? 0) ? 'vasopressor' : 'MAP';
+  return settle(
+    'cardiovascular',
+    band,
+    missing,
+    `Cardiovascular sub-score ${band} (driven by ${driver}).`,
+    `Cardiovascular not scored — ${missing.join(' and ')} not recorded.`
+  );
 }
 
-/**
- * Central nervous system — Glasgow Coma Scale total (3-15).
- * @param {AssessmentData} d
- * @returns {SystemScore}
- */
-function scoreCns(d) {
+/** Central nervous system — Glasgow Coma Scale total (3-15). */
+export function scoreCns(d) {
   const g = d.cns.glasgowComaScale;
   if (!has(g)) {
-    return { score: null, ruleId: 'R-CNS-NA', category: 'threshold-band',
-      description: 'CNS not scored — Glasgow Coma Scale unavailable.' };
+    return {
+      score: null,
+      ruleId: 'R-CNS-NA',
+      category: 'threshold-band',
+      description: 'CNS not scored — Glasgow Coma Scale unavailable.',
+      missing: ['Glasgow Coma Scale']
+    };
   }
   let band;
   if (g >= 15) band = 0;
@@ -195,7 +221,8 @@ function scoreCns(d) {
     score: band,
     ruleId: `R-CNS-${band}`,
     category: 'threshold-band',
-    description: `Glasgow Coma Scale ${g} — CNS sub-score ${band}.`
+    description: `Glasgow Coma Scale ${g} — CNS sub-score ${band}.`,
+    missing: []
   };
 }
 
@@ -203,11 +230,10 @@ function scoreCns(d) {
  * Renal — the maximum of the creatinine band and the urine-output band.
  * Creatinine (umol/L): < 110 -> 0, 110-170 -> 1, 171-299 -> 2, 300-440 -> 3,
  * > 440 -> 4. Urine output (mL/day): < 500 -> 3, < 200 -> 4; otherwise no
- * renal points from urine.
- * @param {AssessmentData} d
- * @returns {SystemScore}
+ * renal points from urine. A 24-hour urine output is often not yet known, so
+ * creatinine is enough on its own; urine output alone is not, unless it scores 4.
  */
-function scoreRenal(d) {
+export function scoreRenal(d) {
   const cr = d.renal.creatinine;
   const uo = d.renal.urineOutput;
 
@@ -227,24 +253,20 @@ function scoreRenal(d) {
     else uoBand = 0;
   }
 
-  if (crBand === null && uoBand === null) {
-    return { score: null, ruleId: 'R-RENAL-NA', category: 'threshold-band',
-      description: 'Renal not scored — neither creatinine nor urine output recorded.' };
-  }
-  const band = Math.max(crBand === null ? 0 : crBand, uoBand === null ? 0 : uoBand);
-  const driver = (uoBand !== null && uoBand >= (crBand === null ? 0 : crBand))
-    ? 'urine output'
-    : 'creatinine';
-  return {
-    score: band,
-    ruleId: `R-RENAL-${band}`,
-    category: 'threshold-band',
-    description: `Renal sub-score ${band} (driven by ${driver}).`
-  };
+  const band = Math.max(crBand ?? 0, uoBand ?? 0);
+  const missing = crBand === null && uoBand !== 4 ? ['creatinine'] : [];
+  const driver = uoBand !== null && uoBand >= (crBand ?? 0) ? 'urine output' : 'creatinine';
+  return settle(
+    'renal',
+    band,
+    missing,
+    `Renal sub-score ${band} (driven by ${driver}).`,
+    'Renal not scored — creatinine not recorded.'
+  );
 }
 
 /** Ordered scorer registry keyed by organ-system parameter. */
-const systemScorers = {
+export const systemScorers = {
   respiration: scoreRespiration,
   coagulation: scoreCoagulation,
   liver: scoreLiver,
@@ -253,4 +275,5 @@ const systemScorers = {
   renal: scoreRenal
 };
 
-export { systemScorers, scoreRespiration, scoreCoagulation, scoreLiver, scoreCardiovascular, scoreCns, scoreRenal };
+/** The six SOFA organ systems, in scoring order. */
+export const SYSTEMS = ['respiration', 'coagulation', 'liver', 'cardiovascular', 'cns', 'renal'];

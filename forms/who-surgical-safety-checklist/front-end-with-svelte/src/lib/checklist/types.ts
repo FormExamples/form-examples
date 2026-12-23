@@ -120,23 +120,38 @@ export interface WhoSurgicalSafetyChecklist {
 
 export type SafetyFlagPriority = 'high' | 'medium' | 'low';
 
-export type SafetyFlagCode =
-  | 'identity-not-confirmed'
-  | 'site-not-marked'
-  | 'anaesthesia-check-incomplete'
-  | 'pulse-oximeter-not-functioning'
-  | 'known-allergy-flagged'
-  | 'difficult-airway-risk'
-  | 'high-blood-loss-risk'
-  | 'antibiotic-prophylaxis-missed'
-  | 'sterility-not-confirmed'
-  | 'imaging-missing'
-  | 'count-discrepancy'
-  | 'specimen-labelling-missed'
-  | 'equipment-problem';
+export type SafetyFlagId =
+  | 'F-IDENTITY-NOT-CONFIRMED'
+  | 'F-SITE-NOT-MARKED'
+  | 'F-ANAESTHESIA-CHECK-INCOMPLETE'
+  | 'F-PULSE-OXIMETER-NOT-FUNCTIONING'
+  | 'F-KNOWN-ALLERGY'
+  | 'F-DIFFICULT-AIRWAY'
+  | 'F-HIGH-BLOOD-LOSS-RISK'
+  | 'F-ANTIBIOTIC-PROPHYLAXIS-MISSED'
+  | 'F-STERILITY-NOT-CONFIRMED'
+  | 'F-IMAGING-MISSING'
+  | 'F-COUNT-DISCREPANCY'
+  | 'F-SPECIMEN-LABELLING-MISSED'
+  | 'F-EQUIPMENT-PROBLEM';
+
+export type SafetyFlagCategory =
+  | 'identification'
+  | 'anaesthesia'
+  | 'monitoring'
+  | 'allergy'
+  | 'airway'
+  | 'blood-loss'
+  | 'infection'
+  | 'sterility'
+  | 'imaging'
+  | 'counts'
+  | 'specimen'
+  | 'equipment';
 
 export interface SafetyFlag {
-  flag: SafetyFlagCode;
+  id: SafetyFlagId;
   priority: SafetyFlagPriority;
+  category: SafetyFlagCategory;
   message: string;
 }

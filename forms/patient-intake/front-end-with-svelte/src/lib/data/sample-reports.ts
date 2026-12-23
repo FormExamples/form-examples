@@ -57,6 +57,15 @@ function lowRisk(): AssessmentData {
     communicationPreference: 'email',
     advanceDirectives: 'no'
   };
+  d.familyHistory = {
+    ...d.familyHistory,
+    heartDisease: 'no',
+    cancer: 'no',
+    diabetes: 'no',
+    stroke: 'no',
+    mentalIllness: 'no',
+    geneticConditions: 'no'
+  };
   return d;
 }
 

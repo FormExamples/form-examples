@@ -137,7 +137,7 @@ function matchesFilters(row) {
       row.surgeon.toLowerCase().includes(term);
     if (!matches) return false;
   }
-  if (filters.grade && row.clavienDindoGrade !== filters.grade) {
+  if (filters.grade && (row.clavienDindoGrade || 'Incomplete') !== filters.grade) {
     return false;
   }
   if (filters.disposition && row.disposition !== filters.disposition) {
@@ -260,7 +260,7 @@ function renderTableBody() {
       <td class="data-table-td">${esc(row.surgeon)}</td>
       <td class="data-table-td">${esc(row.operationDate)}</td>
       <td class="data-table-td"><span class="ebl-value">${esc(formatEbl(row.estimatedBloodLossMl))}</span></td>
-      <td class="data-table-td"><span class="grade-badge ${gradeClass(row.clavienDindoGrade)}">${esc(row.clavienDindoGrade)}</span></td>
+      <td class="data-table-td"><span class="grade-badge ${gradeClass(row.clavienDindoGrade)}">${esc(row.clavienDindoGrade || 'Incomplete')}</span></td>
       <td class="data-table-td"><span class="disposition-badge ${dispositionClass(row.disposition)}">${esc(row.disposition)}</span></td>
       <td class="data-table-td">
         <span class="flagged-badge ${row.flagged ? 'flagged-yes' : 'flagged-no'}">

@@ -1,7 +1,8 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  riskBandLabel,
+  bandText,
+  clinicalText,
   priorityLabel,
   careSettingLabel,
   clinicianRoleLabel,
@@ -11,7 +12,7 @@ import {
   sexLabel,
   shockLabel,
   stigmataLabel,
-  formatScore
+  scoreText
 } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
@@ -60,7 +61,7 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `Rockall ${formatScore(result)} — ${riskBandLabel(result.riskBand)}`,
+        text: `Rockall score: ${scoreText(result)} — ${bandText(result)}`,
         fontSize: 22,
         bold: true,
         alignment: 'center',
@@ -68,8 +69,8 @@ export function buildPdfDocument(
       },
       {
         text: result.endoscopyDone
-          ? `Full (post-endoscopy) Rockall score · clinical component ${result.clinicalRockallScore} of 7`
-          : `Pre-endoscopy (clinical) Rockall score of 7 · full score pending endoscopy`,
+          ? `Full (post-endoscopy) Rockall score · clinical component: ${clinicalText(result)}`
+          : `Pre-endoscopy (clinical) Rockall score · full score pending endoscopy`,
         fontSize: 11,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -151,7 +152,7 @@ export function buildPdfDocument(
             [
               { text: 'Clinical Rockall score', fontSize: 9, bold: true },
               { text: '', fontSize: 9 },
-              { text: `${result.clinicalRockallScore} / 7`, fontSize: 9, bold: true }
+              { text: clinicalText(result), fontSize: 9, bold: true }
             ],
             ...endoscopicRows,
             [
@@ -168,7 +169,7 @@ export function buildPdfDocument(
                 fontSize: 9
               },
               {
-                text: result.endoscopyDone ? `${result.fullRockallScore} / 11` : '—',
+                text: result.endoscopyDone ? scoreText(result) : '—',
                 fontSize: 9,
                 bold: true
               }

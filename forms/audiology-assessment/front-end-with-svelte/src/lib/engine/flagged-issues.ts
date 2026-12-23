@@ -202,6 +202,22 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     });
   }
 
+  // ─── Completeness ───────────────────────────────────────
+  const missing = [
+    ...(data.audiometricResults.pureToneAverageRight === null
+      ? ['pure tone average, right ear']
+      : []),
+    ...(data.audiometricResults.pureToneAverageLeft === null ? ['pure tone average, left ear'] : [])
+  ];
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Assessment incomplete - not answered: ${missing.join(', ')}`,
+      priority: 'low'
+    });
+  }
+
   // Sort: high > medium > low
   const priorityOrder = { high: 0, medium: 1, low: 2 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);

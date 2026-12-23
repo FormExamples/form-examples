@@ -1789,6 +1789,10 @@ components:
         ototoxicMedication:
           type: boolean
           description: Whether the patient is on ototoxic medication requiring monitoring.
+        screenComplete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not
+            apply.
         urgency:
           type: string
           enum:
@@ -1829,6 +1833,7 @@ components:
       - suddenOnset
       - earDischarge
       - ototoxicMedication
+      - screenComplete
       - urgency
       - supervisingConsultant
       - requesterContact
@@ -1881,7 +1886,7 @@ components:
           description: 'Assigned urgency triage tier: routine, urgent, emergency.'
         targetTimeframe:
           type: string
-          maxLength: 50
+          maxLength: 100
           description: Target timeframe implied by the triage tier (e.g. sudden sensorineural hearing
             loss -> urgent, within days).
         completenessPercent:
@@ -2015,7 +2020,7 @@ components:
           description: Foreign key to the parent grade.
         ruleId:
           type: string
-          maxLength: 40
+          maxLength: 80
           description: Stable rule identifier (e.g. R-APPROP-SUDDEN-01).
         axis:
           type: string

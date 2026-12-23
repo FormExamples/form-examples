@@ -24,9 +24,9 @@
   <Field label="Age band" inputId="identification-ageBand">
     <Select id="identification-ageBand" label="Age band" bind:value={i.ageBand}>
       <option value="">— Select —</option>
-      <option value="paediatric">Paediatric</option>
-      <option value="adult">Adult</option>
-      <option value="older-adult">Older adult</option>
+      <option value="paediatric">Paediatric (under 16)</option>
+      <option value="adult">Adult (16 to 64)</option>
+      <option value="older-adult">Older adult (65 or over)</option>
     </Select>
   </Field>
 

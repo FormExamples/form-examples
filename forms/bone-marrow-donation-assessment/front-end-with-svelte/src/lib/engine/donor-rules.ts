@@ -1,5 +1,5 @@
-import type { DonorRule } from './types';
-import { calculateAge } from './utils';
+import type { DonorRule } from './types.js';
+import { calculateAge } from './utils.js';
 
 /**
  * Declarative donor eligibility grading rules.
@@ -208,6 +208,14 @@ export const donorRules: DonorRule[] = [
     grade: 2,
     evaluate: (d) => d.infectiousDiseaseScreening.recentInfection === 'yes'
   },
+  // HBsAg can be negative while the donor still carries the virus.
+  {
+    id: 'ID-008',
+    category: 'Infectious Disease',
+    description: 'Hepatitis B core antibody positive - risk assessment needed',
+    grade: 3,
+    evaluate: (d) => d.infectiousDiseaseScreening.hepatitisBCoreAntibody === 'positive'
+  },
 
   // ─── ANAESTHETIC ───────────────────────────────────────────
   {
@@ -313,6 +321,13 @@ export const donorRules: DonorRule[] = [
     description: 'Donor unwilling to proceed',
     grade: 4,
     evaluate: (d) => d.psychologicalReadiness.willingToProceed === 'no'
+  },
+  {
+    id: 'PS-005',
+    category: 'Psychological',
+    description: 'Decision to donate is not voluntary',
+    grade: 4,
+    evaluate: (d) => d.psychologicalReadiness.voluntaryDecision === 'no'
   },
 
   // ─── DEMOGRAPHICS ──────────────────────────────────────────

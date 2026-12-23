@@ -15,13 +15,29 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  symptomScore: number;
+  symptomScore: number | null;
   mcasCategory: string;
   organSystemsAffected: number;
   tryptaseLevel: number | null;
   tryptaseFlag: boolean;
   anaphylaxisFlag: boolean;
   flagCount: number;
+}
+
+/** Answer every severity still blank with "none", so the sample is complete. */
+function answerTheRest(d: AssessmentData): AssessmentData {
+  for (const section of [
+    d.dermatologicalSymptoms,
+    d.gastrointestinalSymptoms,
+    d.cardiovascularSymptoms,
+    d.respiratorySymptoms,
+    d.neurologicalSymptoms
+  ]) {
+    for (const symptom of Object.values(section)) {
+      if (symptom.severity === null) Object.assign(symptom, { severity: 0, frequency: 'never' });
+    }
+  }
+  return d;
 }
 
 /** A minimal-burden assessment: isolated mild symptoms, normal labs. */
@@ -55,7 +71,7 @@ function minimal(): AssessmentData {
     leukotrienInhibitors: 'no',
     epinephrine: 'no'
   };
-  return d;
+  return answerTheRest(d);
 }
 
 /** A mild-burden assessment: a few moderate symptoms across two systems. */
@@ -98,7 +114,7 @@ function mild(): AssessmentData {
     leukotrienInhibitors: 'no',
     epinephrine: 'no'
   };
-  return d;
+  return answerTheRest(d);
 }
 
 /** A moderate-burden assessment: several moderate symptoms, elevated tryptase. */
@@ -147,7 +163,7 @@ function moderate(): AssessmentData {
     leukotrienInhibitors: 'no',
     epinephrine: 'no'
   };
-  return d;
+  return answerTheRest(d);
 }
 
 /** A severe-burden assessment: widespread severe symptoms, anaphylaxis risk. */
@@ -202,7 +218,7 @@ function severe(): AssessmentData {
     leukotrienInhibitors: 'yes',
     epinephrine: 'no'
   };
-  return d;
+  return answerTheRest(d);
 }
 
 /** The sample assessments, keyed by stable id (used to seed the wizard). */

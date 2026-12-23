@@ -18,12 +18,9 @@ table. The unmodified design seed lives in [`seed.md`](./seed.md).
 - `./tasks.md` — task tracking
 - `./seed.md` — original design seed (preserved verbatim)
 - `./doc/` — `AGENTS.md` (references), `running.md` (how to run each
-  subcomponent), `api-reference.md` (request/response shapes for the
-  9 HTTP endpoints, with curl examples)
+  part), `scoring-protocol.md` (the engine's rules)
 - `./samples/` — golden-file fixtures (`sample-assessment.json`,
-  `sample-grade.json`) used by engine-parity tests on both the
-  TypeScript and Rust sides
-- `./scripts/` — `demo.sh` runs the whole pipeline end-to-end in ~10s
+  `sample-grade.json`) used by the TypeScript engine's tests
 - `./sql/` — Liquibase-formatted Postgres schema (8 files)
 - `./xml/` — generated XML + DTD per SQL table
 - `./fhir/r5/` — generated FHIR HL7 R5 JSON per SQL entity
@@ -32,15 +29,9 @@ table. The unmodified design seed lives in [`seed.md`](./seed.md).
 - `./front-end-with-svelte/` — SvelteKit wizard with the scoring
   engine, zod schema, pdfmake export, pre-tender summary, diff,
   recommendations, and `/report/pdf` server endpoint
-- `./front-end-with-html/` — static reviewer table with
-  inline samples
-- `./front-end-with-svelte/` — SVAR DataGrid dashboard with
-  same-origin endpoints, per-row report drilldown at `/report/[id]`,
-  bulk-import UI at `/import`, and a band-distribution stats panel
-- `./back-end-with-axum/` — Rust axum server (nine
-  HTTP endpoints), CLI grader, in-memory `ScorecardStore`, and the
-  full scoring engine (grader + recommendations + pre-tender + diff +
-  bulk-import; parity-tested against the TypeScript engine)
+- `./back-end-with-axum/` — Rust JSON API over PostgreSQL, one controller per
+  domain table. It has no scoring engine: it stores and serves what the front end
+  graded
 
 ## Scoring engine
 
@@ -52,10 +43,13 @@ table. The unmodified design seed lives in [`seed.md`](./seed.md).
   ```ts
   gradeScorecard(data: AgileConsultingScorecardAssessment): {
     scoreTotal: number;                       // 0..16
-    scoreBand: 'low' | 'borderline' | 'medium' | 'high';
+    computedBand: 'low' | 'borderline' | 'medium' | 'high' | '';   // '' = incomplete
+    provisional: boolean;                     // the band is only an upper limit
+    missingItems: string[];
+    recommendation: Recommendation;           // slug, as in sql/
     manifestoSubtotal: number;                // 0..4
     principlesSubtotal: number;               // 0..12
-    firedRules: FiredRule[];                  // one per item, recording the answer
+    firedRules: FiredRule[];                  // one per item, plus the band
     additionalFlags: AdditionalFlag[];        // readiness flags
   }
   ```
@@ -67,7 +61,9 @@ table. The unmodified design seed lives in [`seed.md`](./seed.md).
   - 11–16 → `high`
 - **Engine files:**
   `types.ts`, `utils.ts`, `manifesto-rules.ts`, `principles-rules.ts`,
-  `score-grader.ts`, `flagged-issues.ts`.
+  `score-grader.ts`, `flagged-issues.ts`, `factory.ts`. The modules of the same
+  name in `front-end-with-html/js/` must give the same results; `engine.js` there
+  holds the items and the blank record.
 - **Tests:** `score-grader.test.ts`, `manifesto-rules.test.ts`,
   `principles-rules.test.ts`, `flagged-issues.test.ts`.
 
@@ -77,15 +73,15 @@ These fire independently of the band:
 
 - **No senior leadership buy-in** — manifesto item 4 false →
   `flag_no_senior_leadership_buyin` (high priority).
-- **No customer contact** — manifesto item 1 or principle 5 false →
+- **No customer contact** — manifesto item 1 or principle 1 (item 5) false →
   `flag_no_customer_contact` (high).
-- **No working software** — manifesto item 2 *and* principle 11 both
+- **No working software** — manifesto item 2 *and* principle 7 (item 11) both
   false → `flag_no_working_software` (high).
-- **No sustainable budget** — principle 12 false →
+- **No sustainable budget** — principle 8 (item 12) false →
   `flag_no_sustainable_budget` (medium).
-- **No self-organization** — principle 15 false →
+- **No self-organization** — principle 11 (item 15) false →
   `flag_no_self_organization` (medium).
-- **No reflection culture** — principle 16 false →
+- **No reflection culture** — principle 12 (item 16) false →
   `flag_no_reflection_culture` (medium).
 
 ## Reviewer override

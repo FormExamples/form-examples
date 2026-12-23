@@ -37,7 +37,8 @@ export function createDefault(): NuclearMedicineRequest {
       pregnancyStatus: '',
       breastfeeding: false,
       egfr: null,
-      recentOtherNuclearScan: false
+      recentOtherNuclearScan: false,
+      screenComplete: false
     },
     justification: {
       irMeRJustification: '',

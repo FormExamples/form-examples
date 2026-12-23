@@ -47,8 +47,9 @@ function routineRequest(): HolterRequest {
     symptomFrequency: 'daily'
   };
   r.cardiac = {
-    knownArrhythmia: '',
+    knownArrhythmia: 'none',
     recentStrokeTia: false,
+    screenComplete: true,
     relevantMedications: 'Bisoprolol 2.5 mg OD.'
   };
   r.triage = { urgency: 'routine', requestedByDate: '', setting: 'community', notes: '' };
@@ -92,8 +93,9 @@ function syncopeRequest(): HolterRequest {
     symptomFrequency: 'monthly'
   };
   r.cardiac = {
-    knownArrhythmia: '',
+    knownArrhythmia: 'none',
     recentStrokeTia: false,
+    screenComplete: true,
     relevantMedications: 'Ramipril 5 mg OD.'
   };
   r.triage = { urgency: 'urgent', requestedByDate: '2026-06-19', setting: 'outpatient', notes: '' };
@@ -137,8 +139,9 @@ function postStrokeRequest(): HolterRequest {
     symptomFrequency: 'weekly'
   };
   r.cardiac = {
-    knownArrhythmia: '',
+    knownArrhythmia: 'none',
     recentStrokeTia: true,
+    screenComplete: true,
     relevantMedications: 'Clopidogrel, atorvastatin.'
   };
   r.triage = { urgency: 'urgent', requestedByDate: '', setting: 'inpatient', notes: '' };
@@ -182,7 +185,12 @@ function mismatchRequest(): HolterRequest {
     breathlessness: false,
     symptomFrequency: 'rare'
   };
-  r.cardiac = { knownArrhythmia: '', recentStrokeTia: false, relevantMedications: '' };
+  r.cardiac = {
+    knownArrhythmia: 'none',
+    recentStrokeTia: false,
+    screenComplete: true,
+    relevantMedications: ''
+  };
   r.triage = { urgency: 'routine', requestedByDate: '', setting: 'community', notes: '' };
   return r;
 }

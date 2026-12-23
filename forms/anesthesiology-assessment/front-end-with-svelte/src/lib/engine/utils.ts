@@ -24,26 +24,49 @@ export function calculateAge(dob: string): number | null {
   const birth = new Date(dob);
   if (isNaN(birth.getTime())) return null;
   const today = new Date();
-  let age = today.getFullYear() - birth.getFullYear();
-  const m = today.getMonth() - birth.getMonth();
-  if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
+  // A date-only string is read as UTC midnight, so read its parts in UTC too.
+  let age = today.getFullYear() - birth.getUTCFullYear();
+  const m = today.getMonth() - birth.getUTCMonth();
+  if (m < 0 || (m === 0 && today.getDate() < birth.getUTCDate())) {
     age--;
   }
   return age;
 }
 
 /** Friendly label for an overall perioperative risk level. */
-export function riskLevelLabel(level: RiskLevel): string {
+export function riskLevelLabel(level: RiskLevel, provisional = false): string {
+  const prefix = provisional ? 'At least ' : '';
   switch (level) {
     case 'low':
-      return 'Low Risk';
+      return `${prefix}Low Risk`;
     case 'medium':
-      return 'Moderate Risk';
+      return `${prefix}Moderate Risk`;
     case 'high':
-      return 'High Risk';
+      return `${prefix}High Risk`;
     case 'critical':
-      return 'Critical Risk';
+      return `${prefix}Critical Risk`;
+    default:
+      return 'Incomplete';
   }
+}
+
+/**
+ * A score as text. While items are unanswered the total is withheld, and the points so far
+ * are shown as a minimum.
+ */
+export function scoreText(
+  result: { score: number | null; partialScore: number },
+  max: number
+): string {
+  if (result.score !== null) return `${result.score} / ${max}`;
+  return result.partialScore > 0 ? `At least ${result.partialScore} / ${max}` : 'Incomplete';
+}
+
+/** The RCRI major cardiac event rate as text. */
+export function maceText(macePercent: number | null): string {
+  return macePercent === null
+    ? 'Event rate withheld'
+    : `Major cardiac events about ${macePercent}%`;
 }
 
 /** Lily token colour triple for a risk level (used by badges and banners). */
@@ -57,13 +80,15 @@ export function riskLevelColor(level: RiskLevel): string {
       return 'bg-warning text-warning-content border-warning';
     case 'critical':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }
 
 /** Lily token colour triple for a flag priority. */
-export function priorityColor(priority: 'urgent' | 'high' | 'medium' | 'low'): string {
+export function priorityColor(priority: 'critical' | 'high' | 'medium' | 'low'): string {
   switch (priority) {
-    case 'urgent':
+    case 'critical':
       return 'bg-error text-error-content border-error';
     case 'high':
       return 'bg-error text-error-content border-error';
@@ -76,7 +101,7 @@ export function priorityColor(priority: 'urgent' | 'high' | 'medium' | 'low'): s
 
 /** Compare two risk levels; returns the worse (higher) of the two. */
 export function worstRisk(a: RiskLevel, b: RiskLevel): RiskLevel {
-  const order: Record<RiskLevel, number> = { low: 0, medium: 1, high: 2, critical: 3 };
+  const order: Record<RiskLevel, number> = { '': -1, low: 0, medium: 1, high: 2, critical: 3 };
   return order[a] >= order[b] ? a : b;
 }
 

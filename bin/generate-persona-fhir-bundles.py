@@ -14,7 +14,8 @@ patient, clinician, a single main <slug>_result table, and a
 shape", verified fleet-wide 2026-09-06). Reuses
 bin/fhir-r5/generate-fhir-r5-representations.py's SQL column parser and
 value-typing helpers, substituting persona state/expected values in place
-of its generic guess_fhir_value() placeholders.
+of its generic guess_fhir_value() placeholders. A column and a persona field match
+when they are the same without underscores and case, as in `ca19_9` and `ca199`.
 
 Mapping (deliberately not fhir-r5's per-entity classify_table() — this is a
 different, persona-driven artefact, not a schema-level template):
@@ -23,10 +24,8 @@ different, persona-driven artefact, not a schema-level template):
                           in this form family)
   main <slug>_result    -> Observation, one component per column with a
                           non-empty persona.state value (an unanswered `''`
-                          / `null` field is omitted, not fabricated; a
-                          column absent from state falls back to the
-                          generic guessed example, as a schema-drift safety
-                          net)
+                          / `null` field, or a column with no persona field, is
+                          omitted, not fabricated)
   <table>_grade         -> ClinicalImpression summary built from
                           persona.expected's four-axis fields
   <table>_grade_rule    -> one DetectedIssue per persona.expected.firedRules
@@ -69,9 +68,14 @@ _spec.loader.exec_module(fhirgen)
 TIMESTAMP = fhirgen.TIMESTAMP
 
 
-def to_camel(snake: str) -> str:
-    parts = snake.split("_")
-    return parts[0] + "".join(p.capitalize() for p in parts[1:])
+def field_key(name: str) -> str:
+    """One spelling for a column and its persona field: `ca19_9` and `ca199` both
+    become `ca199`, so a digit after an underscore does not hide the value."""
+    return name.replace("_", "").lower()
+
+
+def by_field(values: dict) -> dict:
+    return {field_key(k): v for k, v in values.items()}
 
 
 def slugify(text: str) -> str:
@@ -148,21 +152,15 @@ def component_value(col: dict, raw):
 
 def build_persona_observation(table_name, columns, form_slug, persona_state, res_id):
     components = []
+    answers = by_field(persona_state)
     for col in columns:
         name = col["name"]
         if name in SKIP_COLUMNS or name.endswith("_id"):
             continue
-        camel = to_camel(name)
-        if camel in persona_state:
-            raw = persona_state[camel]
-            if raw is None or raw == "":
-                continue  # unanswered, per the empty-string/null convention
-            value = raw
-        else:
-            fhir_type = fhirgen.determine_fhir_type(name, col["type"], col["check_values"])
-            value = fhirgen.guess_fhir_value(name, col["type"], col["check_values"], fhir_type)
-            if value is None or value == "":
-                continue
+        # A column with no answer, or no persona field, is left out. Never invent one.
+        value = answers.get(field_key(name))
+        if value is None or value == "":
+            continue
         component = {
             "code": {
                 "coding": [
@@ -213,14 +211,12 @@ def build_persona_observation(table_name, columns, form_slug, persona_state, res
 
 def build_persona_clinical_impression(table_name, columns, form_slug, expected, persona_name, res_id):
     summary_parts = []
+    results = by_field(expected)
     for col in columns:
         name = col["name"]
         if name in SKIP_COLUMNS or name.endswith("_id"):
             continue
-        camel = to_camel(name)
-        if camel not in expected:
-            continue
-        value = expected[camel]
+        value = results.get(field_key(name))
         if value is None or value == "" or isinstance(value, (list, dict)):
             continue
         summary_parts.append(f"{fhirgen.col_name_to_display(name)}: {value}")

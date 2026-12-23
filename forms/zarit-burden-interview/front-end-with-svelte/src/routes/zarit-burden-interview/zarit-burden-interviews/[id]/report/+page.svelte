@@ -10,6 +10,7 @@
   } from '#lib/engine/zarit-rules.js';
   import {
     bandLabel,
+    totalLabel,
     bandColor,
     priorityLabel,
     priorityColor,
@@ -81,9 +82,9 @@
   <main class="mx-16 px-4 py-6">
     <!-- Score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {bandColor(result.burdenBand)}">
-      <div class="text-3xl font-bold">ZBI {result.totalScore} of {result.maxScore}</div>
+      <div class="text-3xl font-bold">ZBI: {totalLabel(result)}</div>
       <div class="mt-2 text-sm font-semibold">
-        {instrumentFormLabel(instrumentForm)} — {bandLabel(result.burdenBand)}
+        {instrumentFormLabel(instrumentForm)} — {bandLabel(result.burdenBand, result.provisional)}
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
@@ -108,6 +109,10 @@
         <p class="text-sm text-base-content/80">
           The total is in the <strong>mild-to-moderate-burden</strong> range (22-40). Offer carer information
           and support; signpost respite and peer support; plan a review.
+        </p>
+      {:else if result.burdenBand === ''}
+        <p class="text-sm text-base-content/80">
+          There is no result yet: some scored items are unanswered. Complete them and re-score.
         </p>
       {:else}
         <p class="text-sm text-base-content/80">

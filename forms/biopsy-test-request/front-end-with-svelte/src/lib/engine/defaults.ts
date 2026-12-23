@@ -55,7 +55,8 @@ export function createDefaultRequest(): BiopsyRequestData {
       inr: null,
       plateletCount: null,
       bleedingDisorder: false,
-      immunosuppressed: false
+      immunosuppressed: false,
+      screenComplete: false
     },
     triage: {
       urgency: '',

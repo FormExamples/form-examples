@@ -24,6 +24,23 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - Temporarily unfit: Significant gaps, re-assessment required within defined period
   - Permanently unfit: Unable to meet minimum competency requirements
 
+**Domain and overall level.** Each domain takes its worst item, and the overall level takes
+the worst domain. "Not competent" and "developing" stand as soon as one item shows them.
+
+**Incomplete assessments.** Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer. A domain level
+of competent or expert is withheld (`''`, shown as "Incomplete") until every item of the
+domain is rated. "Fit for duty" and "low risk" are withheld until every answer in
+`missingFitnessAnswers` (`responder-rules`) is given: the rated competencies, patient carry
+ability, daily vehicle inspection, PTSD screening, critical incident exposure, sleep, burnout
+risk, vision, hearing, immunisation, substance misuse screen, musculoskeletal issues,
+sickness absence, mandatory training and CPD hours. A VO2 max reading is optional. A worse
+result already reached is marked provisional ("At best" for fitness and competency, "At
+least" for risk). The low-priority flag `FLAG-INCOMPLETE-001` names the missing answers.
+
+The assessor's own decision in step 10 is always used as given, complete or not. For a role
+that does not need a skill, such as ambulance driving for a first aider, the form has no
+"not applicable" answer, so the assessor records the decision there.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

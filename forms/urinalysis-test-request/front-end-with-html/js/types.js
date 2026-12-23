@@ -45,7 +45,8 @@ function emptyRequest() {
       clinicalDetails: '',
       pregnant: false,
       catheterised: false,
-      currentAntibiotics: false
+      currentAntibiotics: false,
+      screenComplete: false
     },
     symptoms: {
       symptomDysuria: false,

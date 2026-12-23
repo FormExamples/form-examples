@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:blood-cross-match-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:blood-cross-match-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -496,18 +484,6 @@
               ]
             },
             "valueString": "New sample groups as A RhD-positive, but the historical record on file shows group O RhD-negative \u2014 a discordant result requiring a fresh group-check sample before any issue."
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:blood-cross-match-test-result",
-                  "code": "reporting_category",
-                  "display": "Reporting Category"
-                }
-              ]
-            },
-            "valueString": "General"
           },
           {
             "code": {
@@ -1015,6 +991,53 @@
           {
             "action": {
               "text": "Add an impression that answers the compatibility question."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:dec35d78-3c6d-5c1c-bed8-b8de86062aa8",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "dec35d78-3c6d-5c1c-bed8-b8de86062aa8",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:blood-cross-match-test-result",
+                "code": "grading-additional-flag",
+                "display": "other"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:blood-cross-match-test-result:flags",
+              "code": "F-INCOMPLETE-REPORT-001",
+              "display": "other"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:008ebc73-cf1b-5b73-a3f3-af87a4fcbec9"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Report incomplete. Not recorded: antibody screen; impression.",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
             }
           }
         ]

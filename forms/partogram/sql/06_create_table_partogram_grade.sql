@@ -13,7 +13,7 @@ CREATE TABLE partogram.partogram_grade (
         REFERENCES partogram.partogram(id) ON DELETE CASCADE,
 
     progress_status VARCHAR(25) NOT NULL DEFAULT ''
-        CHECK (progress_status IN ('normal', 'alert-line-crossed', 'action-line-crossed', '')),
+        CHECK (progress_status IN ('normal', 'alertLineCrossed', 'actionLineCrossed', '')),
     latest_dilatation_cm NUMERIC(3,1)
         CHECK (latest_dilatation_cm IS NULL OR latest_dilatation_cm BETWEEN 0 AND 10),
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -37,7 +37,7 @@ COMMENT ON COLUMN partogram.partogram_grade.deleted_at IS
 COMMENT ON COLUMN partogram.partogram_grade.partogram_id IS
     'Foreign key to the parent partogram labour record (unique, 1:1).';
 COMMENT ON COLUMN partogram.partogram_grade.progress_status IS
-    'Overall labour-progress classification: normal, alert-line-crossed, or action-line-crossed.';
+    'Labour progress against the partogram lines: normal, alertLineCrossed, or actionLineCrossed. Empty while an answer it needs is missing.';
 COMMENT ON COLUMN partogram.partogram_grade.latest_dilatation_cm IS
     'Latest observed cervical dilatation in centimetres (0-10) that the engine plotted against the reference lines.';
 COMMENT ON COLUMN partogram.partogram_grade.graded_at IS

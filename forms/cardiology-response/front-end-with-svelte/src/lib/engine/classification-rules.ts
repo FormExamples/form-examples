@@ -1,17 +1,20 @@
 import type { CardiologyResponse, ResponseClassification, FiredRule } from './types';
-import { hasCriticalFinding, hasAnyCardiacFinding } from './utils';
+import { hasCriticalFinding, hasAnyCardiacFinding, hasCardiacDiagnosis } from './utils';
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Axis A — response classification.
  *
  * Determines the overall assessment conclusion:
  * - critical: a critical result is present (auto-escalation invariant).
- * - inconclusive: no clinical summary recorded, or no diagnosis category and no
- *   structured finding (the assessment did not reach a conclusion).
+ * - inconclusive: a complete response whose diagnosis category is blank or "other",
+ *   with no structured finding.
  * - cardiac-condition: any structured cardiac finding is present, or the
  *   diagnosis category is a cardiac one.
  * - no-abnormality: no cardiac finding and a non-cardiac / no-abnormality
  *   conclusion on a completed assessment.
+ * - '' (shown as Incomplete): no cardiac condition is recorded, but an item that a
+ *   no-abnormality conclusion rests on is missing.
  *
  * Returns the classification plus the audit-trail rules that fired.
  * Rule IDs are stable and identical across every front-end and the back-end.
@@ -33,25 +36,7 @@ export function classifyResponse(r: CardiologyResponse): {
     return { responseClassification: 'critical', firedRules };
   }
 
-  if (r.clinicalSummary.trim() === '') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-01',
-      axis: 'classification',
-      category: 'no-summary',
-      description: 'No clinical summary recorded; classified as inconclusive.'
-    });
-    return { responseClassification: 'inconclusive', firedRules };
-  }
-
-  const cardiacDiagnosis =
-    r.primaryDiagnosisCategory === 'coronary-artery-disease' ||
-    r.primaryDiagnosisCategory === 'heart-failure' ||
-    r.primaryDiagnosisCategory === 'arrhythmia' ||
-    r.primaryDiagnosisCategory === 'valve-disease' ||
-    r.primaryDiagnosisCategory === 'hypertension' ||
-    r.primaryDiagnosisCategory === 'cardiomyopathy';
-
-  if (hasAnyCardiacFinding(r) || cardiacDiagnosis) {
+  if (hasAnyCardiacFinding(r) || hasCardiacDiagnosis(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-CARDIAC-01',
       axis: 'classification',
@@ -60,6 +45,18 @@ export function classifyResponse(r: CardiologyResponse): {
         'One or more structured cardiac findings or a cardiac diagnosis are present; classified as a cardiac condition.'
     });
     return { responseClassification: 'cardiac-condition', firedRules };
+  }
+
+  // Nothing abnormal is recorded, but the evidence for that conclusion is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCOMPLETE-01',
+      axis: 'classification',
+      category: 'incomplete-response',
+      description:
+        'No cardiac condition is recorded, but the response is incomplete; response classification withheld.'
+    });
+    return { responseClassification: '', firedRules };
   }
 
   if (
@@ -77,13 +74,13 @@ export function classifyResponse(r: CardiologyResponse): {
     return { responseClassification: 'no-abnormality', firedRules };
   }
 
-  // A summary exists but no diagnosis and no structured finding: not concluded.
+  // The response is complete, but its diagnosis is narrative only, or "other": not concluded.
   firedRules.push({
     ruleId: 'R-CLASS-INCONCLUSIVE-02',
     axis: 'classification',
     category: 'no-diagnosis',
     description:
-      'A clinical summary exists but no diagnosis category and no structured finding were recorded; classified as inconclusive.'
+      'The diagnosis category is blank or "other", and no structured finding was recorded; classified as inconclusive.'
   });
   return { responseClassification: 'inconclusive', firedRules };
 }

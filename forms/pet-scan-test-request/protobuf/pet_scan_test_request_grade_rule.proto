@@ -19,7 +19,7 @@ message PetScanTestRequestGradeRule {
   string updated_at = 3;  // TIMESTAMPTZ — iso 8601
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
   string pet_scan_test_request_grade_id = 5;  // UUID — uuid
-  string rule_id = 6;  // VARCHAR(40) — max 40 chars
+  string rule_id = 6;  // VARCHAR(80) — max 80 chars
   PetScanTestRequestGradeRuleAxisEnum axis = 7;  // VARCHAR(20)
   string category = 8;  // VARCHAR(50) — max 50 chars
   string description = 9;  // VARCHAR(500) — max 500 chars

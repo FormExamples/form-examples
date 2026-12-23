@@ -1,6 +1,6 @@
 import { calculateGrades } from './endocrine-grader.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { axisStatusClass, axisStatusLabel, bmiCategory, calculateBMI, emptyAssessment } from './types.js';
+import { axisStatusClass, axisStatusLabel, bmiCategory, calculateBMI, emptyAssessment, overallStatusText } from './types.js';
 
 // Endocrinology Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -1289,7 +1289,7 @@ function renderErrorSummary(errors) {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
+    case 'critical': return 'flag-critical';
     case 'high': return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low': return 'flag-low';
@@ -1335,8 +1335,8 @@ function renderReport() {
 
       <h3>Overall Endocrine Status</h3>
       <p class="overall-summary">
-        <span class="status-badge ${axisStatusClass(overallStatus)}">${esc(axisStatusLabel(overallStatus))}</span>
-        <span class="overall-detail">Most-severe axis status across ${answeredCount} of 6 graded axes.</span>
+        <span class="status-badge ${axisStatusClass(overallStatus)}">${esc(overallStatusText(lastResult))}</span>
+        <span class="overall-detail">Most-severe axis status; ${answeredCount} of 6 axes graded.</span>
       </p>
 
       <h3>Per-axis grades</h3>
@@ -1368,14 +1368,9 @@ function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
   recomputeDerived();
-  const { axisGrades, overallStatus, answeredCount, firedRules } = calculateGrades(state);
-  const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    axisGrades,
-    overallStatus,
-    answeredCount,
-    firedRules,
-    additionalFlags,
+    ...calculateGrades(state),
+    additionalFlags: detectAdditionalFlags(state),
     timestamp: new Date().toISOString()
   };
   renderReport();

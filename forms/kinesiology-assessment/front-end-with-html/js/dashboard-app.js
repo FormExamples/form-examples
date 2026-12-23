@@ -22,7 +22,7 @@ let patients = [];
 
 const filters = {
   search: '',
-  riskBand: '',  // '', 'low-risk', 'at-risk'
+  riskBand: '',  // '', 'low-risk', 'moderate-risk', 'at-risk'
   pain: '',      // '', 'yes', 'no'
   asymmetry: ''  // '', 'yes', 'no'
 };
@@ -51,13 +51,15 @@ const columns = [
 // than 'at-risk' regardless of locale or string ordering.
 const riskBandRank = {
   'low-risk': 0,
-  'at-risk':  1
+  'moderate-risk': 1,
+  'at-risk': 2
 };
 
 // Pretty labels for the risk-band badges.
 const riskBandLabel = {
   'low-risk': 'Low risk',
-  'at-risk':  'At risk'
+  'moderate-risk': 'Moderate risk',
+  'at-risk':  'Increased risk'
 };
 
 // ----------------------------------------------------------------------
@@ -206,7 +208,7 @@ function renderTableBody() {
       tr.classList.add('row-painful');
     }
 
-    const bandLabel = riskBandLabel[row.riskBand] || row.riskBand;
+    const bandLabel = riskBandLabel[row.riskBand] || 'Incomplete';
 
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>

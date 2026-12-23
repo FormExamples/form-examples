@@ -1,4 +1,5 @@
 import type {
+  GradingResult,
   AssessmentSetting,
   DiabetesType,
   NeuropathyStatus,
@@ -25,8 +26,16 @@ export function riskLabel(risk: Risk | string): string {
     case 'active-urgent':
       return 'Active / urgent';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** The overall risk as shown to the reader, marked when it is only a minimum. */
+export function overallRiskText(
+  result: Pick<GradingResult, 'overallRisk' | 'provisional'>
+): string {
+  const label = riskLabel(result.overallRisk);
+  return result.provisional ? `At least ${label.toLowerCase()} (provisional)` : label;
 }
 
 /**
@@ -59,7 +68,7 @@ export function reviewPathwayLabel(pathway: ReviewPathway | string): string {
     case 'annual-review':
       return 'Annual review';
     default:
-      return '';
+      return 'Not decided: examination incomplete';
   }
 }
 
@@ -75,14 +84,18 @@ export function referralLabel(referral: Referral | string): string {
     case 'urgent-mdt':
       return 'Urgent multidisciplinary foot team (same/next working day)';
     default:
-      return '';
+      return 'Not decided';
   }
 }
 
 /** Review-interval label. */
-export function reviewIntervalLabel(months: 1 | 3 | 6 | 12 | null): string {
+export function reviewIntervalLabel(
+  months: GradingResult['reviewIntervalMonths'],
+  pathway: ReviewPathway
+): string {
+  if (pathway === '') return 'Not decided';
   if (months === 1) return '1 month';
-  if (months === 3) return '3 months';
+  if (months === 2) return '2 months';
   if (months === 6) return '6 months';
   if (months === 12) return '12 months';
   return 'No routine interval (urgent referral)';

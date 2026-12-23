@@ -66,6 +66,10 @@ score's principal clinical value is to highlight **modifiable** bleeding-risk
 factors that can be corrected rather than to decide for or against
 anticoagulation.
 
+**Partly answered forms.** The total and a low band are shown only when all nine
+criteria are answered; until then the result is "Incomplete". A higher band that
+is already certain is shown as "at least".
+
 ## Assessment steps
 
 Completed in order on a single continuous single-page wizard. Each step records

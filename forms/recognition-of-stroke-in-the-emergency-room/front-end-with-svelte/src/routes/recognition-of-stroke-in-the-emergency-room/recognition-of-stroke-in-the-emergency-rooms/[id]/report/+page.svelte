@@ -4,7 +4,8 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    bandLabel,
+    gradedBandLabel,
+    scoreLabel,
     bandColor,
     priorityLabel,
     priorityColor,
@@ -124,8 +125,10 @@
   <main class="mx-16 px-4 py-6">
     <!-- Score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {bandColor(result.band)}">
-      <div class="text-3xl font-bold">ROSIER {signed(result.rosierScore)} (range -2 to +5)</div>
-      <div class="mt-2 text-sm font-semibold">{bandLabel(result.band)}</div>
+      <div class="text-3xl font-bold">
+        ROSIER {scoreLabel(result.rosierScore, result.complete)} (range -2 to +5)
+      </div>
+      <div class="mt-2 text-sm font-semibold">{gradedBandLabel(result.band, result.complete)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
@@ -134,7 +137,13 @@
     <!-- Recommended action -->
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommended action</h2>
-      {#if result.band === 'stroke-likely'}
+      {#if result.band === ''}
+        <p class="text-sm text-base-content/80">
+          One or more inputs have not been recorded, so there is no ROSIER result yet. Record the
+          blood glucose and every criterion, then re-score. Do not read this as a negative screen:
+          if stroke is suspected, escalate now.
+        </p>
+      {:else if result.band === 'stroke-likely'}
         <p class="text-sm text-base-content/80">
           This is a <strong>positive ROSIER screen</strong>. Activate the acute stroke pathway:
           urgent stroke-team referral, immediate CT / imaging, and start the thrombolysis /
@@ -185,7 +194,7 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(c.point)}"
                 >
-                  {signed(c.point)}
+                  {c.point === null ? '—' : signed(c.point)}
                 </span>
               </td>
             </tr>

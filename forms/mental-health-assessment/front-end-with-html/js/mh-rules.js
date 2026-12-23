@@ -11,6 +11,20 @@
  * @typedef {import('./types.js').SeverityLevel} SeverityLevel
  */
 
+/**
+ * Add up the items answered so far. An unanswered item can only raise a total,
+ * so `answeredTotal` is the lowest total still possible.
+ * @param {(number | null | undefined)[]} values
+ */
+function tallyItems(values) {
+  const answered = values.filter((v) => v !== null && v !== undefined);
+  return {
+    answeredTotal: answered.reduce((sum, v) => sum + v, 0),
+    answeredCount: answered.length,
+    complete: answered.length === values.length
+  };
+}
+
 // ──────────────────────────────────────────────
 // PHQ-9 Scoring Rules
 // ──────────────────────────────────────────────
@@ -48,17 +62,6 @@ const phqAnswerOptions = [
   { value: 2, label: 'More than half the days' },
   { value: 3, label: 'Nearly every day' }
 ];
-
-/**
- * Calculate PHQ-9 total score (0-27). Returns null if any item is unanswered.
- * @param {PhqResponses} responses
- * @returns {number | null}
- */
-function calculatePhq9Score(responses) {
-  const values = phqKeys.map((k) => responses[k]);
-  if (values.some((v) => v === null || v === undefined)) return null;
-  return values.reduce((sum, v) => sum + v, 0);
-}
 
 /** @param {number} score @returns {SeverityLevel} */
 function phq9Severity(score) {
@@ -110,17 +113,6 @@ const gadKeys = [
 /** GAD-7 answer options (same scale as PHQ-9). */
 const gadAnswerOptions = phqAnswerOptions;
 
-/**
- * Calculate GAD-7 total score (0-21). Returns null if any item is unanswered.
- * @param {GadResponses} responses
- * @returns {number | null}
- */
-function calculateGad7Score(responses) {
-  const values = gadKeys.map((k) => responses[k]);
-  if (values.some((v) => v === null || v === undefined)) return null;
-  return values.reduce((sum, v) => sum + v, 0);
-}
-
 /** @param {number} score @returns {SeverityLevel} */
 function gad7Severity(score) {
   if (score <= 4) return 'minimal';
@@ -144,45 +136,57 @@ function gad7SeverityLabel(severity) {
 // AUDIT-C Scoring Rules
 // ──────────────────────────────────────────────
 
+/** Lowest AUDIT-C total this form treats as a positive screen. */
+const auditCThreshold = 4;
+
+const auditCFrequency = {
+  never: 0,
+  'monthly-or-less': 1,
+  '2-4-per-month': 2,
+  '2-3-per-week': 3,
+  '4-or-more-per-week': 4
+};
+const auditCQuantity = {
+  '1-2': 0,
+  '3-4': 1,
+  '5-6': 2,
+  '7-9': 3,
+  '10-or-more': 4
+};
+const auditCBinge = {
+  never: 0,
+  'less-than-monthly': 1,
+  monthly: 2,
+  weekly: 3,
+  'daily-or-almost': 4
+};
+
 /**
- * Calculate AUDIT-C score (0-12) from substance use selections.
- * Returns null if any of the three items is unanswered.
- * @param {string} frequency
- * @param {string} quantity
- * @param {string} binge
- * @returns {number | null}
+ * AUDIT-C (0-12). A person who never drinks is not asked about quantity or
+ * binge drinking, so scores 0 with nothing missing.
+ * @param {import('./types.js').SubstanceUse} use
  */
-function calculateAuditCScore(frequency, quantity, binge) {
-  const freqScore = {
-    'never': 0,
-    'monthly-or-less': 1,
-    '2-4-per-month': 2,
-    '2-3-per-week': 3,
-    '4-or-more-per-week': 4
-  };
-  const qtyScore = {
-    '1-2': 0,
-    '3-4': 1,
-    '5-6': 2,
-    '7-9': 3,
-    '10-or-more': 4
-  };
-  const bingeScore = {
-    'never': 0,
-    'less-than-monthly': 1,
-    'monthly': 2,
-    'weekly': 3,
-    'daily-or-almost': 4
-  };
-
-  if (!frequency || !quantity || !binge) return null;
-
-  const f = freqScore[frequency];
-  const q = qtyScore[quantity];
-  const b = bingeScore[binge];
-
-  if (f === undefined || q === undefined || b === undefined) return null;
-  return f + q + b;
+function tallyAuditC(use) {
+  if (use.alcoholFrequency === 'never') return { answeredTotal: 0, answeredCount: 3, complete: true };
+  return tallyItems([
+    auditCFrequency[use.alcoholFrequency],
+    auditCQuantity[use.alcoholQuantity],
+    auditCBinge[use.bingeDrinking]
+  ]);
 }
 
-export { phq9Questions, phqKeys, phqAnswerOptions, calculatePhq9Score, phq9Severity, phq9SeverityLabel, gad7Questions, gadKeys, gadAnswerOptions, calculateGad7Score, gad7Severity, gad7SeverityLabel, calculateAuditCScore };
+export {
+  tallyItems,
+  phq9Questions,
+  phqKeys,
+  phqAnswerOptions,
+  phq9Severity,
+  phq9SeverityLabel,
+  gad7Questions,
+  gadKeys,
+  gadAnswerOptions,
+  gad7Severity,
+  gad7SeverityLabel,
+  auditCThreshold,
+  tallyAuditC
+};

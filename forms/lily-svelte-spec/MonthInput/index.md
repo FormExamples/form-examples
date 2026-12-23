@@ -14,8 +14,6 @@ A thin wrapper around `<input type="month">`. The browser handles the picker UI 
 - Forwards `required` and `disabled` HTML attributes.
 - Spreads `...restProps` onto the `<input>` — consumers typically pass `min`, `max`, `step`, or `name`.
 
-A form reset restores the initial `value` and updates `bind:value`. Supply `defaultValue` to choose a different reset value. Cancelling the reset preserves edits.
-
 ## When to use it
 
 - Credit-card expiration date entry.
@@ -37,7 +35,7 @@ Import the component, pass a `label`, and bind the `value` (which will be a `YYY
 ## Props
 
 - `class` (string, optional) — consumer CSS class appended to the base class.
-- `label` (string, optional with a visible label or `aria-labelledby`) — accessible name applied via `aria-label`.
+- `label` (string, required) — accessible name applied via `aria-label`.
 - `value` (string, optional, default `""`) — bindable month value in `YYYY-MM` format.
 - `required` (boolean, optional, default `false`) — whether the input is required.
 - `disabled` (boolean, optional, default `false`) — whether the input is disabled.

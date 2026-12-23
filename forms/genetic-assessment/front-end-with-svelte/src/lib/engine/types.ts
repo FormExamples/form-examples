@@ -125,7 +125,7 @@ export interface AssessmentData {
 // Risk grading types
 // ──────────────────────────────────────────────
 
-export type RiskLevel = 'Low' | 'Moderate' | 'High';
+export type RiskLevel = 'Low' | 'Moderate' | 'High' | '';
 
 export interface RiskRuleDefinition {
   id: string;
@@ -149,8 +149,13 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  riskScore: number;
+  /** Sum of the fired rule weights; null while an answer is missing. */
+  riskScore: number | null;
+  /** The score so far; a missing answer can only add to it. */
+  minimumScore: number;
   riskLevel: RiskLevel;
+  /** True while a missing answer could still raise the risk level. */
+  provisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

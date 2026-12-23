@@ -10,7 +10,8 @@
  * @typedef {'yes' | 'no' | ''} YesNo
  * @typedef {'mild' | 'moderate' | 'anaphylaxis' | ''} AllergySeverity
  * @typedef {'current' | 'ex' | 'never' | ''} SmokingStatus
- * @typedef {'1' | '2' | '3' | '4' | '5' | ''} DyspnoeaGrade
+ * @typedef {'1' | '2' | '3' | '4' | '5' | ''} DyspnoeaGrade - MRC scale
+ * @typedef {'0' | '1' | '2' | '3' | '4' | ''} MmrcGrade
  * @typedef {'none' | 'occasional' | 'daily' | 'copious' | ''} SputumFrequency
  */
 
@@ -44,7 +45,7 @@
 /**
  * @typedef {Object} SymptomAssessment
  * @property {number | null} catScore
- * @property {DyspnoeaGrade} mmrcDyspnoea
+ * @property {MmrcGrade} mmrcDyspnoea
  * @property {'none' | 'occasional' | 'daily' | 'persistent' | ''} coughFrequency
  * @property {SputumFrequency} sputumProduction
  */
@@ -132,6 +133,7 @@
 /**
  * @typedef {1 | 2 | 3 | 4} GoldStage
  * @typedef {'A' | 'B' | 'E'} AbcdGroup
+ * @typedef {'graded' | 'not-copd' | 'incomplete'} GoldStatus
  */
 
 /**
@@ -152,8 +154,10 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {GoldStage} goldStage
- * @property {AbcdGroup} abcdGroup
+ * @property {GoldStatus} goldStatus - 'not-copd' is FEV1/FVC of 0.70 or more
+ * @property {GoldStage | null} goldStage - null unless goldStatus is 'graded'
+ * @property {AbcdGroup | ''} abcdGroup - '' without a GOLD grade, or while still open
+ * @property {string[]} missingItems - unanswered questions that hold back the grade or group
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp
@@ -285,7 +289,7 @@ function goldStageClass(stage) {
   }
 }
 
-/** Friendly label for an ABCD group. */
+/** GOLD A/B/E group label. */
 function abcdGroupLabel(group) {
   switch (group) {
     case 'A': return 'Group A - Low risk, fewer symptoms';
@@ -295,34 +299,25 @@ function abcdGroupLabel(group) {
   }
 }
 
-/**
- * Determine ABCD Group from symptoms (CAT/mMRC) and exacerbation history.
- * Mirrors `utils.ts` `determineAbcdGroup`.
- * @param {number | null} catScore
- * @param {string} mmrcDyspnoea
- * @param {number | null} exacerbationsPerYear
- * @param {number | null} hospitalizationsPerYear
- * @returns {AbcdGroup}
- */
-function determineAbcdGroup(catScore, mmrcDyspnoea, exacerbationsPerYear, hospitalizationsPerYear) {
-  const highSymptoms =
-    (catScore !== null && catScore >= 10) ||
-    (mmrcDyspnoea >= '2');
-  const highExacerbations =
-    (exacerbationsPerYear !== null && exacerbationsPerYear >= 2) ||
-    (hospitalizationsPerYear !== null && hospitalizationsPerYear >= 1);
-  if (highExacerbations) return 'E';
-  if (highSymptoms) return 'B';
-  return 'A';
+/** What to show for the GOLD grade, including when there is none. */
+function goldResultLabel(status, stage) {
+  if (status === 'not-copd') return 'Not COPD by GOLD spirometry (FEV1/FVC 0.70 or more)';
+  return stage === null ? 'Incomplete' : goldStageLabel(stage);
 }
 
-/** Plain-language label for the CAT impact band. */
+/** What to show for the GOLD group, including when there is none. */
+function goldGroupLabel(status, group) {
+  if (status === 'not-copd') return 'Not applicable';
+  return group === '' ? 'Incomplete' : abcdGroupLabel(group);
+}
+
+/** CAT impact band: under 10 low, 10-20 medium, 21-30 high, over 30 very high. */
 function catImpactLabel(score) {
   if (score === null || score === undefined) return '';
   if (score < 10) return 'Low impact';
-  if (score < 20) return 'Medium impact';
-  if (score < 30) return 'High impact';
+  if (score <= 20) return 'Medium impact';
+  if (score <= 30) return 'High impact';
   return 'Very high impact';
 }
 
-export { emptyAssessment, calculateBMI, bmiCategory, calculateFev1FvcRatio, goldStageLabel, goldStageClass, abcdGroupLabel, determineAbcdGroup, catImpactLabel };
+export { emptyAssessment, calculateBMI, bmiCategory, calculateFev1FvcRatio, goldStageLabel, goldStageClass, goldResultLabel, abcdGroupLabel, goldGroupLabel, catImpactLabel };

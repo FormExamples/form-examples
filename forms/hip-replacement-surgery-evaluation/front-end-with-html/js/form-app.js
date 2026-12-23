@@ -1,8 +1,8 @@
-import { calculateHipEvaluation } from './composite-grader.js';
+import {
+  calculateHipEvaluation, CANDIDACY_LABELS, ohsCategoryText, ohsTotalText
+} from './composite-grader.js';
 import { titleCase } from './ohs-rules.js';
 import {
-  CANDIDACY_LABELS,
-  OHS_CATEGORY_LABELS,
   emptyEvaluation,
   labelFor
 } from './types.js';
@@ -330,14 +330,6 @@ function grid(cols, children) {
 // Option lists (values match the SQL CHECK constraints in ../../sql/)
 // ----------------------------------------------------------------------
 
-const OHS_SCALE = [
-  { value: '0', label: '0 — Worst' },
-  { value: '1', label: '1' },
-  { value: '2', label: '2' },
-  { value: '3', label: '3' },
-  { value: '4', label: '4 — Best' }
-];
-
 const OPTIONS = {
   clinicianRole: [
     { value: 'orthopaedic-surgeon', label: 'Orthopaedic surgeon' },
@@ -450,18 +442,66 @@ const OPTIONS = {
 // the copyrighted exact instrument wording (see doc/safety-case-notes.md
 // §Instrument licensing).
 const OHS_ITEMS = [
-  { field: 'painSeverity', label: 'Usual hip pain severity' },
-  { field: 'washingAndDrying', label: 'Difficulty washing and drying yourself because of your hip' },
-  { field: 'transport', label: 'Difficulty getting in or out of a car, or using public transport, because of your hip' },
-  { field: 'dressingSocks', label: 'Difficulty putting on a pair of socks or stockings because of your hip' },
-  { field: 'shopping', label: 'Ability to do the household shopping on your own' },
-  { field: 'walkingPain', label: 'Pain experienced walking' },
-  { field: 'limping', label: 'Limping when walking, because of your hip' },
-  { field: 'kneeling', label: 'Difficulty kneeling and getting up again afterwards, because of your hip' },
-  { field: 'nightPain', label: 'How often has hip pain troubled you in bed at night' },
-  { field: 'workInterference', label: 'How much has hip pain interfered with your usual work' },
-  { field: 'givingWay', label: 'How often has the hip felt like it might suddenly give way or let you down' },
-  { field: 'stairs', label: 'Ability to walk down a flight of stairs' }
+  {
+    field: 'painSeverity',
+    label: 'How would you describe the pain you usually have from your hip?',
+    answers: ['None', 'Very mild', 'Mild', 'Moderate', 'Severe']
+  },
+  {
+    field: 'nightPain',
+    label: 'How often has your hip pain troubled you in bed at night?',
+    answers: ['No nights', 'Only 1 or 2 nights', 'Some nights', 'Most nights', 'Every night']
+  },
+  {
+    field: 'suddenPain',
+    label: 'How often have you had sudden, severe pain (shooting, stabbing, or spasms) from your hip?',
+    answers: ['No days', 'Only 1 or 2 days', 'Some days', 'Most days', 'Every day']
+  },
+  {
+    field: 'limping',
+    label: 'Have you been limping when walking, because of your hip?',
+    answers: ['Rarely or never', 'Sometimes, or just at first', 'Often, not just at first', 'Most of the time', 'All of the time']
+  },
+  {
+    field: 'walkingPain',
+    label: 'How long have you been able to walk before the pain from your hip becomes severe?',
+    answers: ['No pain, or more than 30 minutes', '16 to 30 minutes', '5 to 15 minutes', 'Around the house only', 'Not at all']
+  },
+  {
+    field: 'stairs',
+    label: 'Have you been able to climb a flight of stairs?',
+    answers: ['Yes, easily', 'With little difficulty', 'With moderate difficulty', 'With extreme difficulty', 'No, impossible']
+  },
+  {
+    field: 'dressingSocks',
+    label: 'Have you been able to put on a pair of socks, stockings, or tights?',
+    answers: ['Yes, easily', 'With little difficulty', 'With moderate difficulty', 'With extreme difficulty', 'No, impossible']
+  },
+  {
+    field: 'standingFromChair',
+    label: 'How painful has it been to stand up from a chair after a meal, because of your hip?',
+    answers: ['Not at all painful', 'Slightly painful', 'Moderately painful', 'Very painful', 'Unbearable']
+  },
+  {
+    field: 'transport',
+    label: 'How much trouble have you had getting in or out of a car, or using public transport, because of your hip?',
+    answers: ['No trouble at all', 'Very little trouble', 'Moderate trouble', 'Extreme difficulty', 'Impossible to do']
+  },
+  {
+    field: 'washingAndDrying',
+    label: 'How much trouble have you had washing and drying yourself because of your hip?',
+    answers: ['No trouble at all', 'Very little trouble', 'Moderate trouble', 'Extreme difficulty', 'Impossible to do']
+  },
+  {
+    field: 'shopping',
+    label: 'Could you do the household shopping on your own?',
+    answers: ['Yes, easily', 'With little difficulty', 'With moderate difficulty', 'With extreme difficulty', 'No, impossible']
+  },
+  {
+    field: 'workInterference',
+    label: 'How much has your hip pain interfered with your usual work, including housework?',
+    answers: ['Not at all', 'A little bit', 'Moderately', 'Greatly', 'Totally']
+  }
 ];
 
 // ----------------------------------------------------------------------
@@ -550,9 +590,14 @@ function renderStep4() {
     title: 'Oxford Hip Score',
     description: 'The validated 12-item Oxford Hip Score (Dawson et al. 1996). Each item is scored 0 (worst) to 4 (best); the total, 0–48, drives the OHS category and the surgical-candidacy recommendation.'
   });
-  for (const item of OHS_ITEMS) {
+  for (const [index, item] of OHS_ITEMS.entries()) {
     card.appendChild(selectInput({
-      label: item.label, section: 'ohs', field: item.field, options: OHS_SCALE, required: true
+      label: `${index + 1}. ${item.label}`,
+      section: 'ohs',
+      field: item.field,
+      // Answers run from the best (4) to the worst (0).
+      options: item.answers.map((answer, i) => ({ value: String(4 - i), label: `${4 - i} — ${answer}` })),
+      required: true
     }));
   }
   return card;
@@ -834,8 +879,8 @@ function updateDerived() {
         <div class="axis-card">
           <span class="axis-name">Oxford Hip Score</span>
           <span class="axis-value">
-            <strong>${preview.ohsTotal}</strong> of 48 ·
-            <span class="band-badge ohs-${esc(preview.ohsCategory || 'severe')}">${esc(labelFor(OHS_CATEGORY_LABELS, preview.ohsCategory))}</span>
+            <strong>${esc(ohsTotalText(preview))}</strong> ·
+            <span class="band-badge ohs-${esc(preview.ohsCategory || 'incomplete')}">${esc(ohsCategoryText(preview))}</span>
           </span>
         </div>
         <div class="axis-card">
@@ -844,11 +889,11 @@ function updateDerived() {
         </div>
         <div class="axis-card">
           <span class="axis-name">Computed candidacy</span>
-          <span class="axis-value"><span class="band-badge candidacy-${esc(preview.computedCandidacy || 'mdt-review')}">${esc(labelFor(CANDIDACY_LABELS, preview.computedCandidacy))}</span></span>
+          <span class="axis-value"><span class="band-badge candidacy-${esc(preview.computedCandidacy || 'incomplete')}">${esc(labelFor(CANDIDACY_LABELS, preview.computedCandidacy))}</span></span>
         </div>
         <div class="axis-card">
           <span class="axis-name">Final candidacy (with override)</span>
-          <span class="axis-value"><span class="band-badge candidacy-${esc(preview.finalCandidacy || 'mdt-review')}">${esc(labelFor(CANDIDACY_LABELS, preview.finalCandidacy))}</span></span>
+          <span class="axis-value"><span class="band-badge candidacy-${esc(preview.finalCandidacy || 'incomplete')}">${esc(labelFor(CANDIDACY_LABELS, preview.finalCandidacy))}</span></span>
         </div>
       </div>
       <h3>Safety flags</h3>
@@ -1111,19 +1156,19 @@ function renderReport() {
     ${overrideBlock}
 
     <div class="recommendation-banner">
-      <span class="band-badge ohs-${esc(r.ohsCategory || 'severe')}">${esc(labelFor(OHS_CATEGORY_LABELS, r.ohsCategory))}</span>
-      <span class="band-badge candidacy-${esc(r.finalCandidacy || 'mdt-review')}">${esc(labelFor(CANDIDACY_LABELS, r.finalCandidacy))}</span>
+      <span class="band-badge ohs-${esc(r.ohsCategory || 'incomplete')}">${esc(ohsCategoryText(r))}</span>
+      <span class="band-badge candidacy-${esc(r.finalCandidacy || 'incomplete')}">${esc(labelFor(CANDIDACY_LABELS, r.finalCandidacy))}</span>
     </div>
 
     <h3>Oxford Hip Score</h3>
     <div class="axis-grid">
       <div class="axis-card">
         <span class="axis-name">Total</span>
-        <span class="axis-value"><strong>${r.ohsTotal}</strong> of 48</span>
+        <span class="axis-value"><strong>${esc(ohsTotalText(r))}</strong></span>
       </div>
       <div class="axis-card">
         <span class="axis-name">Category</span>
-        <span class="axis-value"><span class="band-badge ohs-${esc(r.ohsCategory || 'severe')}">${esc(labelFor(OHS_CATEGORY_LABELS, r.ohsCategory))}</span></span>
+        <span class="axis-value"><span class="band-badge ohs-${esc(r.ohsCategory || 'incomplete')}">${esc(ohsCategoryText(r))}</span></span>
       </div>
       <div class="axis-card">
         <span class="axis-name">Kellgren and Lawrence grade</span>
@@ -1139,11 +1184,11 @@ function renderReport() {
     <div class="axis-grid">
       <div class="axis-card">
         <span class="axis-name">Computed candidacy</span>
-        <span class="axis-value"><span class="band-badge candidacy-${esc(r.computedCandidacy || 'mdt-review')}">${esc(labelFor(CANDIDACY_LABELS, r.computedCandidacy))}</span></span>
+        <span class="axis-value"><span class="band-badge candidacy-${esc(r.computedCandidacy || 'incomplete')}">${esc(labelFor(CANDIDACY_LABELS, r.computedCandidacy))}</span></span>
       </div>
       <div class="axis-card">
         <span class="axis-name">Final candidacy</span>
-        <span class="axis-value"><span class="band-badge candidacy-${esc(r.finalCandidacy || 'mdt-review')}">${esc(labelFor(CANDIDACY_LABELS, r.finalCandidacy))}</span></span>
+        <span class="axis-value"><span class="band-badge candidacy-${esc(r.finalCandidacy || 'incomplete')}">${esc(labelFor(CANDIDACY_LABELS, r.finalCandidacy))}</span></span>
       </div>
     </div>
 

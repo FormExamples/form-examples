@@ -10,7 +10,8 @@ export type CareSetting =
   'general-practice' | 'urgent-care' | 'pharmacy' | 'emergency-department' | 'other' | '';
 export type Sex = 'female' | 'male' | 'intersex' | 'unknown' | '';
 export type YesNo = 'yes' | 'no' | '';
-export type RiskBand = 'low' | 'moderate' | 'high';
+/** '' while the band is withheld: something is unanswered, or the patient is under 3. */
+export type RiskBand = 'low' | 'moderate' | 'high' | '';
 export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — assessment context. */
@@ -118,15 +119,20 @@ export interface CentorRule {
 
 /** The full grading result for one assessment. */
 export interface GradingResult {
-  tonsillarExudatePoint: 0 | 1;
-  tenderNodesPoint: 0 | 1;
-  feverPoint: 0 | 1;
-  coughAbsentPoint: 0 | 1;
-  centorScore: 0 | 1 | 2 | 3 | 4;
-  ageModifier: -1 | 0 | 1;
-  /** Modified McIsaac score, -1..5. */
-  mcIsaacScore: number;
+  /** Each point is null when its criterion is unanswered. */
+  tonsillarExudatePoint: 0 | 1 | null;
+  tenderNodesPoint: 0 | 1 | null;
+  feverPoint: 0 | 1 | null;
+  coughAbsentPoint: 0 | 1 | null;
+  /** 0..4; null while a criterion is unanswered. */
+  centorScore: number | null;
+  /** null when the age is missing or under 3. */
+  ageModifier: -1 | 0 | 1 | null;
+  /** Modified McIsaac score, -1..5; null while withheld; a lower bound when `complete` is false. */
+  mcIsaacScore: number | null;
   riskBand: RiskBand;
+  /** False while a criterion or the age is unanswered. */
+  complete: boolean;
   firedCriteria: FiredCriterion[];
   flaggedIssues: FlaggedIssue[];
   timestamp: string;

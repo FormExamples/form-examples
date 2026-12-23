@@ -53,8 +53,8 @@ Relative (require senior clinician risk-benefit assessment):
 ## Validity computation (form engine)
 
 - `validFrom = vaccinationDate + 10 days` (IHR Annex 6).
-- `validUntil = 'lifetime'` per 2016 IHR amendment unless the operator
-  explicitly enters an end date.
+- `validUntil = 'lifetime'` per the 2016 IHR amendment, whatever end date is
+  written on the certificate. This applies to yellow fever only.
 - Pre-2016 certificates retain their printed 10-year expiry but State
   Parties must accept them as lifetime-valid (WHO operational guidance).
 
@@ -69,9 +69,9 @@ The form records vaccine brand to support pharmacovigilance.
 | Code | Severity | Rule |
 | --- | --- | --- |
 | VAL003 | error | YF validFrom must be vaccinationDate + 10 days |
-| VAL004 | warning | YF validUntil overridden to "lifetime" per 2016 IHR if not set |
+| VAL004 | warning | YF validUntil is "lifetime"; warns when the entry is not marked so |
 | VAL008 | warning | Age < 9 months — clinician confirmation required |
-| VAL009 | warning | Age > 60 years — clinician confirmation required |
+| VAL009 | warning | Age 60 years or over — clinician confirmation required |
 | VAL010 | warning | Declared pregnancy or breastfeeding — YF contraindication |
 | VAL011 | warning | Declared immunosuppression — YF contraindication |
 

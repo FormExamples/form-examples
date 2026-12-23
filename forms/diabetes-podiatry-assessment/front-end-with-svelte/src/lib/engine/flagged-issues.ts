@@ -1,5 +1,5 @@
-import type { AssessmentData, FlaggedIssue, Risk, Status } from './types';
-import { perFootRiskFactorCount, RISK_SEVERITY } from './podiatry-rules';
+import type { FootExam, AssessmentData, FlaggedIssue, Risk, Status } from './types';
+import { missingFootItems, perFootBaseRisk, RISK_SEVERITY } from './podiatry-rules';
 
 /** The grade summary the flag detector reads (produced by the grader). */
 export interface GradeSummary {
@@ -16,10 +16,10 @@ export interface GradeSummary {
 //   - Critical limb ischaemia (high)         — either foot's ulcerSeverity == 'critical-ischaemia'
 //   - Previous major amputation (high)       — either foot's previousAmputation == 'major'
 //   - Renal replacement therapy (high)       — onRenalReplacementTherapy == 'yes'
-//   - Combined risk factors (medium)         — either foot's risk-factor count >= 2, no active ulcer
+//   - Combined risk factors (medium)         — either foot high on the NG19 table, no active ulcer
 //   - Footwear (medium)                      — footwearAppropriate == 'no' and overall risk >= moderate
-//   - Self-care (medium)                     — selfCareAbility != 'independent' without support noted
-//   - Incomplete examination (low)           — either foot's neuropathy/pulses status not tested
+//   - Self-care (medium)                     — selfCareAbility 'partial' or 'unable' without support noted
+//   - Incomplete examination (medium)           — any finding or the renal question not recorded
 //
 // Rows here mirror the `diabetes_podiatry_assessment_grade_flag` SQL table
 // (flag_id, category, priority, description, suggested_action).
@@ -95,12 +95,9 @@ export function detectFlaggedIssues(data: AssessmentData, grade: GradeSummary): 
   }
 
   // ─── Combined risk factors (MEDIUM) ─────────────────────────
-  const rightCount = perFootRiskFactorCount(data.rightFoot);
-  const leftCount = perFootRiskFactorCount(data.leftFoot);
-  if (
-    (rightCount >= 2 && data.rightFoot.activeUlcer !== 'yes') ||
-    (leftCount >= 2 && data.leftFoot.activeUlcer !== 'yes')
-  ) {
+  const combined = (foot: FootExam) =>
+    perFootBaseRisk(foot) === 'high' && foot.activeUlcer !== 'yes';
+  if (combined(data.rightFoot) || combined(data.leftFoot)) {
     flags.push({
       id: 'F-COMBINED-RISK-FACTORS-001',
       category: 'combined-risk-factors',
@@ -127,7 +124,8 @@ export function detectFlaggedIssues(data: AssessmentData, grade: GradeSummary): 
 
   // ─── Self-care (MEDIUM) ──────────────────────────────────────
   const selfCareImpaired =
-    data.riskFactors.selfCareAbility !== 'independent' ||
+    data.riskFactors.selfCareAbility === 'partial' ||
+    data.riskFactors.selfCareAbility === 'unable' ||
     data.riskFactors.visualAcuityImpairment === 'yes';
   const supportNoted = /carer|support|family|assist/i.test(data.note.clinicalContext || '');
   if (selfCareImpaired && !supportNoted) {
@@ -142,15 +140,19 @@ export function detectFlaggedIssues(data: AssessmentData, grade: GradeSummary): 
     });
   }
 
-  // ─── Incomplete examination (LOW) ────────────────────────────
+  // ─── Incomplete examination (MEDIUM) ────────────────────────────
   if (grade.status === 'incomplete') {
+    const missing = [
+      ...missingFootItems(data.rightFoot).map((name) => `right foot ${name}`),
+      ...missingFootItems(data.leftFoot).map((name) => `left foot ${name}`),
+      ...(data.riskFactors.onRenalReplacementTherapy === '' ? ['renal replacement therapy'] : [])
+    ];
     flags.push({
       id: 'F-INCOMPLETE-001',
       category: 'incomplete',
-      priority: 'low',
-      description:
-        'A foot is missing a neuropathy or pulses test result — the risk classification may understate risk.',
-      suggestedAction: 'Complete the sensory neuropathy and pedal pulses test for each foot.'
+      priority: 'medium',
+      description: `Not recorded or not tested (${missing.length}): ${missing.join(', ')}.`,
+      suggestedAction: 'Complete the examination of both feet; the risk may be higher than shown.'
     });
   }
 

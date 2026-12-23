@@ -83,7 +83,7 @@ export function resultClassificationLabel(value: string): string {
     case 'inconclusive':
       return 'Inconclusive';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 
@@ -99,7 +99,7 @@ export function abnormalitySeverityLabel(value: string): string {
     case 'major':
       return 'Major';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 
@@ -115,7 +115,7 @@ export function followUpUrgencyLabel(value: string): string {
     case 'critical-alert':
       return 'Critical alert';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 

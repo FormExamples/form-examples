@@ -91,7 +91,7 @@ function abeClass(group) {
 }
 
 function abeLabel(group) {
-  return group ? `Group ${group}` : 'N/A';
+  return group ? `Group ${group}` : 'Incomplete';
 }
 
 function statusClass(status) {

@@ -51,11 +51,16 @@ export function createDefaultAssessment(): AssessmentData {
       durationPerSession: '',
       forceRequired: '',
       vibrationExposure: '',
-      cycleTimeSeconds: null
+      cycleTimeSeconds: null,
+      staticPosture: '',
+      repeatedSmallMovements: '',
+      rapidPostureChange: ''
     },
     manualHandling: {
       liftingFrequency: '',
       loadWeightKg: null,
+      shockForce: '',
+      couplingQuality: '',
       carryDistanceMetres: null,
       pushPullForces: '',
       teamLifting: '',

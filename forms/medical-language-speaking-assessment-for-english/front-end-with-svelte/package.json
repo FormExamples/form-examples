@@ -87,11 +87,6 @@
       "svelte": "./package/components/ui/Alert.svelte",
       "default": "./package/components/ui/Alert.svelte"
     },
-    "./components/ui/Badge.svelte": {
-      "types": "./package/components/ui/Badge.svelte.d.ts",
-      "svelte": "./package/components/ui/Badge.svelte",
-      "default": "./package/components/ui/Badge.svelte"
-    },
     "./components/ui/Button.svelte": {
       "types": "./package/components/ui/Button.svelte.d.ts",
       "svelte": "./package/components/ui/Button.svelte",
@@ -236,17 +231,21 @@
       "types": "./package/data/sample-reports.d.ts",
       "default": "./package/data/sample-reports.js"
     },
+    "./engine/factory": {
+      "types": "./package/engine/factory.d.ts",
+      "default": "./package/engine/factory.js"
+    },
     "./engine/flagged-issues": {
       "types": "./package/engine/flagged-issues.d.ts",
       "default": "./package/engine/flagged-issues.js"
     },
-    "./engine/oet-grader.test": {
-      "types": "./package/engine/oet-grader.test.d.ts",
-      "default": "./package/engine/oet-grader.test.js"
-    },
     "./engine/oet-grader": {
       "types": "./package/engine/oet-grader.d.ts",
       "default": "./package/engine/oet-grader.js"
+    },
+    "./engine/oet-grader.test": {
+      "types": "./package/engine/oet-grader.test.d.ts",
+      "default": "./package/engine/oet-grader.test.js"
     },
     "./engine/rules": {
       "types": "./package/engine/rules.d.ts",
@@ -297,9 +296,6 @@
       ],
       "components/ui/Alert.svelte": [
         "./package/components/ui/Alert.svelte.d.ts"
-      ],
-      "components/ui/Badge.svelte": [
-        "./package/components/ui/Badge.svelte.d.ts"
       ],
       "components/ui/Button.svelte": [
         "./package/components/ui/Button.svelte.d.ts"

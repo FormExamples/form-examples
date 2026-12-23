@@ -22,12 +22,25 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   ];
   const totalAQ10 = aq10Scores.reduce<number>((sum, s) => sum + (s ?? 0), 0);
 
+  const unanswered = aq10Scores.flatMap((score, i) => (score === null ? [i + 1] : []));
+  const atLeast = unanswered.length > 0 ? 'at least ' : '';
+
   if (totalAQ10 >= 6) {
     flags.push({
       id: 'FLAG-AQ10-HIGH-001',
       category: 'AQ-10 Score',
-      message: `AQ-10 score ${totalAQ10}/10 meets threshold (>=6) - refer for comprehensive autism assessment`,
+      message: `AQ-10 score ${atLeast}${totalAQ10}/10 meets threshold (>=6) - refer for comprehensive autism assessment`,
       priority: 'high'
+    });
+  }
+
+  // ─── AQ-10 incomplete ───────────────────────────────────
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-AQ10-INCOMPLETE-001',
+      category: 'AQ-10 Score',
+      message: `Unanswered AQ-10 item(s): ${unanswered.join(', ')} - no "Below threshold" result is given until every item is answered`,
+      priority: 'low'
     });
   }
 

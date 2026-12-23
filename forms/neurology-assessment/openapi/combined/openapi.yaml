@@ -1716,20 +1716,23 @@ components:
           format: uuid
           description: Foreign key to the parent assessment (unique, enforcing 1:1).
         nihssTotalScore:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: NIHSS total score (0-42).
+          description: NIHSS total score (0-42). Null while an answer it needs is missing.
         nihssSeverity:
           type: string
           enum:
-          - no_stroke_symptoms
-          - minor
-          - moderate
-          - moderate_to_severe
-          - severe
+          - No stroke symptoms
+          - Minor stroke
+          - Moderate stroke
+          - Moderate to severe stroke
+          - Severe stroke
           - ''
-          description: 'NIHSS severity: no_stroke_symptoms (0), minor (1-4), moderate (5-15), moderate_to_severe
-            (16-20), severe (21-42).'
+          description: 'NIHSS severity: No stroke symptoms (0), Minor stroke (1-4), Moderate stroke (5-15),
+            Moderate to severe stroke (16-20), or Severe stroke (21-42). Empty while an answer it needs
+            is missing.'
         modifiedRankinScore:
           type:
           - integer
@@ -1750,7 +1753,6 @@ components:
       - createdAt
       - updatedAt
       - assessmentId
-      - nihssTotalScore
       - nihssSeverity
       - gradedAt
       description: Computed NIHSS grading result for the neurology assessment. One-to-one child of assessment.

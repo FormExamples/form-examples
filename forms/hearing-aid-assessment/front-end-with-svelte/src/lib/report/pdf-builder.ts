@@ -1,6 +1,11 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { calculateAge, hearingLossGrade } from '#lib/engine/utils.js';
+import {
+  calculateAge,
+  hearingLossGrade,
+  hhiesCategoryText,
+  hhiesScoreText
+} from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,14 +34,17 @@ export function buildPdfDocument(
     content: [
       // Title & HHIE-S Score
       {
-        text: `HHIE-S Score: ${result.hhiesScore}/40`,
+        text: `HHIE-S Score: ${hhiesScoreText(result.hhiesScore, result.provisional)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: result.hhiesCategory,
+        // A withheld total already says Incomplete.
+        text: result.hhiesCategory
+          ? hhiesCategoryText(result.hhiesCategory, result.provisional)
+          : 'Not all questions are answered',
         fontSize: 14,
         alignment: 'center',
         color: '#4b5563',

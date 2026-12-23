@@ -1,4 +1,4 @@
-import type { AgileConsultingScorecardAssessment } from './types';
+import type { AgileConsultingScorecardAssessment } from './types.js';
 
 export interface RecommendedAction {
   /** Item key as used in the assessment shape: `m1`..`m4`, `p1`..`p12`. */

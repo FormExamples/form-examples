@@ -103,7 +103,8 @@ function eligible(): AssessmentData {
     sex: 'female',
     weight: 68,
     height: 168,
-    donorType: 'regular'
+    donorType: 'regular',
+    lastDonationDate: '2025-11-20'
   };
   d.vitalSigns = {
     hemoglobin: 13.8,
@@ -178,7 +179,8 @@ function temporaryPregnancy(): AssessmentData {
     sex: 'male',
     weight: 88,
     height: 182,
-    donorType: 'regular'
+    donorType: 'regular',
+    lastDonationDate: '2025-12-02'
   };
   d.generalHealth.feelingWellToday = 'no';
   d.recentIllness.feverPastTwoWeeks = 'yes';
@@ -227,6 +229,6 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     donorType: s.data.donorDemographics.donorType,
     hemoglobin: s.data.vitalSigns.hemoglobin,
     flagCount: g.additionalFlags.length,
-    riskFlag: g.additionalFlags.some((f) => f.priority === 'urgent')
+    riskFlag: g.additionalFlags.some((f) => f.priority === 'critical')
   };
 });

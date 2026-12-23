@@ -1,5 +1,6 @@
 import { detectFlags } from './flags.js';
 import { scoreAppropriateness, scoreCompleteness, scorePriority, scoreUrgency } from './rules.js';
+import { screenBand, unansweredFlag, unansweredQuestions } from './unanswered.js';
 
 // Four-axis grader for the Mammography Test Request.
 //
@@ -65,18 +66,26 @@ function calculateGrade(data) {
 
   // Axis D — clinical priority.
   const priority = scorePriority(data);
-  for (const r of priority.firedRules) firedRules.push(r);
+  const missing = unansweredQuestions(data);
+  const screen = screenBand(priority.band, priority.firedRules, missing);
+  for (const r of screen.firedRules) firedRules.push(r);
 
-  const recommendation = deriveRecommendation(
+  const derived = deriveRecommendation(
     appr.band,
     completeness.percent,
     urgency.twoWeekWaitEligible
   );
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = appr.band === '';
+  const recommendation =
+    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(data, {
     twoWeekWaitEligible: urgency.twoWeekWaitEligible,
     twoWeekWaitRationale: urgency.twoWeekWaitRationale
   });
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore: appr.score,
@@ -86,7 +95,8 @@ function calculateGrade(data) {
     twoWeekWaitEligible: urgency.twoWeekWaitEligible,
     twoWeekWaitRationale: urgency.twoWeekWaitRationale,
     completenessPercent: completeness.percent,
-    priorityBand: priority.band,
+    priorityBand: screen.band,
+    provisional: screen.provisional,
     recommendation,
     recommendationLabel: RECOMMENDATION_LABELS[recommendation] || recommendation,
     firedRules,

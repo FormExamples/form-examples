@@ -74,6 +74,10 @@ demonstrably does this today; `false` = it does not). Source: `seed.md`.
 | 6 – 10 | Medium | Do the agile homework first; revisit the scorecard in ~3 months |
 | 11 – 16 | High | Likely ready; trial an engagement and review in ~3 months |
 
+While items are blank, the total is a minimum and the band is withheld
+("Incomplete") or shown as an upper limit ("At best medium"); see
+[`spec/index.md`](./spec/index.md) §3.
+
 The score and the band are **independent**: the band is a recommendation
 band, not a sum, so future tunings (e.g. weighting manifesto vs.
 principles) leave the raw score intact.
@@ -85,19 +89,19 @@ item is `false` and would block a successful consulting engagement:
 
 - `flag_no_senior_leadership_buyin` — manifesto item 4 is `false`
   (no senior leader has read an agile change book).
-- `flag_no_customer_contact` — manifesto item 1 or principle 5 is `false`
+- `flag_no_customer_contact` — manifesto item 1 or principle 1 (item 5) is `false`
   (leaders not talking to customers, or no NPS measurement).
-- `flag_no_working_software` — manifesto item 2 *and* principle 11 are
+- `flag_no_working_software` — manifesto item 2 *and* principle 7 (item 11) are
   both `false` (team has not shipped any of the warm-up programs).
-- `flag_no_sustainable_budget` — principle 12 is `false`
+- `flag_no_sustainable_budget` — principle 8 (item 12) is `false`
   (< 1 year of staff budget secured).
-- `flag_no_self_organization` — principle 15 is `false`
+- `flag_no_self_organization` — principle 11 (item 15) is `false`
   (self-organization Likert average below "Agree").
-- `flag_no_reflection_culture` — principle 16 is `false`
+- `flag_no_reflection_culture` — principle 12 (item 16) is `false`
   (leaders are not running or sharing retrospectives).
 
 A `High` band combined with any flag downgrades the practical
-recommendation: the engagement can proceed, but the consultant should be
+recommendation to `hire-with-focus-areas`: the engagement can proceed, but the consultant should be
 briefed on the flagged area as the first focus.
 
 ## 6-step single-page wizard
@@ -134,9 +138,8 @@ agile-consulting-scorecard-for-hiring-help/
   plan.md                                           # implementation roadmap
   tasks.md                                          # task tracking
   seed.md                                           # original design seed (preserved verbatim)
-  doc/                                              # documentation (AGENTS, running, api-reference)
-  samples/                                          # golden-file fixtures for engine-parity tests
-  scripts/                                          # demo.sh — end-to-end pipeline smoke test
+  doc/                                              # documentation (AGENTS, running, references)
+  samples/                                          # golden sample for the TypeScript engine
   sql/                                   # Liquibase Postgres migrations (8 files, 7 tables)
   xml/                              # XML + DTD per SQL table
   fhir/r5/                                          # FHIR HL7 R5 JSON resources
@@ -144,22 +147,14 @@ agile-consulting-scorecard-for-hiring-help/
   front-end-with-svelte/                       # SvelteKit wizard + /report + /report/pdf + /diff
   front-end-with-html/                    # static reviewer table (11 columns)
   front-end-with-svelte/                  # SVAR Grid dashboard + /report/[id] + /import + stats panel
-  back-end-with-axum/            # Rust axum server + scoring engine + CLI
+  back-end-with-axum/            # Rust JSON API over PostgreSQL (no scoring engine)
   back-end-with-axum-setup       # Axum scaffold-generator shell script
 ```
 
 ## Quick start
 
-The shortest path from clone to running pipeline:
-
-```sh
-scripts/demo.sh
-```
-
-Boots the Rust axum server, exercises every one of the nine HTTP
-endpoints with the golden sample, and tears down — about 10 seconds.
-For per-component instructions see [`doc/running.md`](./doc/running.md).
-For wire-level integration see [`doc/api-reference.md`](./doc/api-reference.md).
+See [`doc/running.md`](./doc/running.md) to run each part. The HTTP contract is
+[`openapi/combined/openapi.yaml`](./openapi/combined/openapi.yaml).
 
 ## References
 

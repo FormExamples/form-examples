@@ -1,4 +1,4 @@
-import { calculateKneeEvaluation, CANDIDACY_LABELS, OKS_CATEGORY_LABELS } from './composite-grader.js';
+import { calculateKneeEvaluation, CANDIDACY_LABELS, oksCategoryText, oksTotalText } from './composite-grader.js';
 import { emptyEvaluation, labelFor, PLAN_RECOMMENDATION_LABELS } from './types.js';
 
 // Knee Replacement Surgery Evaluation — clinician wizard (vanilla JS, native
@@ -456,18 +456,18 @@ const OKS_ITEM_OPTIONS = {
     { value: '0', label: '0 — Impossible to do' }
   ],
   oksWalkingDistance: [
-    { value: '4', label: '4 — No pain / unlimited walking' },
-    { value: '3', label: '3 — More than 30 minutes, but with some pain' },
-    { value: '2', label: '2 — 16 to 30 minutes' },
+    { value: '4', label: '4 — No pain, or more than 30 minutes' },
+    { value: '3', label: '3 — 16 to 30 minutes' },
+    { value: '2', label: '2 — 5 to 15 minutes' },
     { value: '1', label: '1 — Around the house only' },
-    { value: '0', label: '0 — Not at all — pain severe on walking' }
+    { value: '0', label: '0 — Not at all, or severe pain on walking' }
   ],
-  oksPainSittingOrLying: [
-    { value: '4', label: '4 — None' },
-    { value: '3', label: '3 — Mild' },
-    { value: '2', label: '2 — Moderate' },
-    { value: '1', label: '1 — Severe' },
-    { value: '0', label: '0 — Severe, all the time' }
+  oksStandingFromChair: [
+    { value: '4', label: '4 — Not at all painful' },
+    { value: '3', label: '3 — Slightly painful' },
+    { value: '2', label: '2 — Moderately painful' },
+    { value: '1', label: '1 — Very painful' },
+    { value: '0', label: '0 — Unbearable' }
   ],
   oksLimping: [
     { value: '4', label: '4 — Rarely / never' },
@@ -499,10 +499,10 @@ const OKS_ITEM_OPTIONS = {
   ],
   oksGivingWay: [
     { value: '4', label: '4 — Rarely / never' },
-    { value: '3', label: '3 — Sometimes, not on stairs' },
-    { value: '2', label: '2 — Often, not on stairs' },
-    { value: '1', label: '1 — Sometimes, on stairs' },
-    { value: '0', label: '0 — Often, on stairs, or every time' }
+    { value: '3', label: '3 — Sometimes, or just at first' },
+    { value: '2', label: '2 — Often, not just at first' },
+    { value: '1', label: '1 — Most of the time' },
+    { value: '0', label: '0 — All of the time' }
   ],
   oksShopping: [
     { value: '4', label: '4 — No difficulty at all' },
@@ -640,8 +640,8 @@ function renderStep4() {
   card.appendChild(oksItem('oksPainSeverity', '1. Usual knee pain severity'));
   card.appendChild(oksItem('oksWashingAndDrying', '2. Washing and drying difficulty'));
   card.appendChild(oksItem('oksTransport', '3. Getting in or out of a car, or using public transport'));
-  card.appendChild(oksItem('oksWalkingDistance', '4. Walking distance before pain becomes severe'));
-  card.appendChild(oksItem('oksPainSittingOrLying', '5. Pain sitting or lying'));
+  card.appendChild(oksItem('oksWalkingDistance', '4. Walking time before pain becomes severe'));
+  card.appendChild(oksItem('oksStandingFromChair', '5. Pain standing up from a chair after a meal'));
   card.appendChild(oksItem('oksLimping', '6. Limping when walking'));
   card.appendChild(oksItem('oksKneeling', '7. Kneeling difficulty'));
   card.appendChild(oksItem('oksNightPainFrequency', '8. Night pain frequency'));
@@ -898,11 +898,11 @@ function updateDerived() {
 
   const totalEl = document.getElementById('oks-derivedTotal');
   if (totalEl) {
-    totalEl.value = `${preview.oksTotal} of 48 · ${labelFor(OKS_CATEGORY_LABELS, preview.computedOksCategory)}`;
+    totalEl.value = `${oksTotalText(preview)} · ${oksCategoryText(preview)}`;
   }
 
   const catEl = document.getElementById('summary-derivedOksCategory');
-  if (catEl) catEl.value = labelFor(OKS_CATEGORY_LABELS, preview.computedOksCategory);
+  if (catEl) catEl.value = oksCategoryText(preview);
 
   const candEl = document.getElementById('summary-derivedCandidacy');
   if (candEl) candEl.value = labelFor(CANDIDACY_LABELS, preview.computedCandidacy);
@@ -917,7 +917,7 @@ const TRACKED_FIELDS = [
   ['patient', 'name'], ['patient', 'birthDate'], ['patient', 'heightAsCm'], ['patient', 'weightAsKg'],
   ['history', 'kneeSide'], ['history', 'symptomDurationMonths'], ['history', 'nightPain'],
   ['oks', 'oksPainSeverity'], ['oks', 'oksWashingAndDrying'], ['oks', 'oksTransport'],
-  ['oks', 'oksWalkingDistance'], ['oks', 'oksPainSittingOrLying'], ['oks', 'oksLimping'],
+  ['oks', 'oksWalkingDistance'], ['oks', 'oksStandingFromChair'], ['oks', 'oksLimping'],
   ['oks', 'oksKneeling'], ['oks', 'oksNightPainFrequency'], ['oks', 'oksPainInterferingWithWork'],
   ['oks', 'oksGivingWay'], ['oks', 'oksShopping'], ['oks', 'oksStairs'],
   ['functional', 'walkingDistanceBeforePain'], ['functional', 'walkingAid'],
@@ -1195,20 +1195,20 @@ function renderReport() {
     ${overrideBlock}
 
     <div class="recommendation-banner">
-      <span class="band-badge oks-${esc(r.finalOksCategory)}">${esc(labelFor(OKS_CATEGORY_LABELS, r.finalOksCategory))}</span>
-      <span class="band-badge candidacy-${esc(r.finalCandidacy)}">${esc(labelFor(CANDIDACY_LABELS, r.finalCandidacy))}</span>
-      <span class="band-badge candidacy-${esc(r.finalCandidacy)}">${esc(labelFor(PLAN_RECOMMENDATION_LABELS, state.plan.planRecommendation))}</span>
+      <span class="band-badge oks-${esc(r.finalOksCategory || 'incomplete')}">${esc(oksCategoryText(r))}</span>
+      <span class="band-badge candidacy-${esc(r.finalCandidacy || 'incomplete')}">${esc(labelFor(CANDIDACY_LABELS, r.finalCandidacy))}</span>
+      <span class="band-badge candidacy-${esc(r.finalCandidacy || 'incomplete')}">${esc(labelFor(PLAN_RECOMMENDATION_LABELS, state.plan.planRecommendation))}</span>
     </div>
 
     <h3>Oxford Knee Score</h3>
     <div class="axis-grid">
       <div class="axis-card">
         <span class="axis-name">OKS total</span>
-        <span class="axis-value"><strong>${r.oksTotal}</strong> of 48</span>
+        <span class="axis-value"><strong>${esc(oksTotalText(r))}</strong></span>
       </div>
       <div class="axis-card">
         <span class="axis-name">Computed category</span>
-        <span class="axis-value"><span class="band-badge oks-${esc(r.computedOksCategory)}">${esc(labelFor(OKS_CATEGORY_LABELS, r.computedOksCategory))}</span></span>
+        <span class="axis-value"><span class="band-badge oks-${esc(r.computedOksCategory || 'incomplete')}">${esc(oksCategoryText(r))}</span></span>
       </div>
       <div class="axis-card">
         <span class="axis-name">Highest Kellgren-Lawrence grade</span>
@@ -1216,7 +1216,7 @@ function renderReport() {
       </div>
       <div class="axis-card">
         <span class="axis-name">Computed surgical candidacy</span>
-        <span class="axis-value"><span class="band-badge candidacy-${esc(r.computedCandidacy)}">${esc(labelFor(CANDIDACY_LABELS, r.computedCandidacy))}</span></span>
+        <span class="axis-value"><span class="band-badge candidacy-${esc(r.computedCandidacy || 'incomplete')}">${esc(labelFor(CANDIDACY_LABELS, r.computedCandidacy))}</span></span>
       </div>
     </div>
 

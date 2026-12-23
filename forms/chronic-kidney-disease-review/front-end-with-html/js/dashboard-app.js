@@ -101,7 +101,7 @@ function zoneLabel(zone) {
     case 'moderate': return 'Moderate';
     case 'high': return 'High';
     case 'very-high': return 'Very high';
-    default: return 'N/A';
+    default: return 'Incomplete';
   }
 }
 

@@ -33,11 +33,14 @@ function lengthOfStayDays(data) {
  * Detect every safety flag for a note.
  *
  * @param {AssessmentData} data
- * @param {{acuityBand: AcuityBand, documentedRequired: number, totalRequired: number}} context
+ * @param {{acuityBand: AcuityBand | '', computedAcuityBand: AcuityBand | '',
+ *          missingAcuityItems: string[], documentedRequired: number,
+ *          totalRequired: number}} context
  * @returns {FlaggedIssue[]}
  */
 function detectFlaggedIssues(data, context) {
-  const { acuityBand, documentedRequired, totalRequired } = context;
+  const { acuityBand, computedAcuityBand, missingAcuityItems, documentedRequired, totalRequired } =
+    context;
   const a = data.assessment;
   const med = data.medications;
   const pl = data.planning;
@@ -191,6 +194,22 @@ function detectFlaggedIssues(data, context) {
       description: `Length of stay is ${los} days with no estimated discharge date recorded.`,
       suggestedAction:
         'Set an estimated date of discharge and record the outstanding blockers to it.'
+    });
+  }
+
+  // Nothing is worse than critical, so a missing item cannot change it.
+  if (missingAcuityItems.length > 0 && computedAcuityBand !== 'critical') {
+    const effect =
+      computedAcuityBand === ''
+        ? 'The acuity band is not given, because "Stable" needs every scored item'
+        : 'The computed acuity band could still rise';
+    flags.push({
+      id: 'F-ACUITY-INCOMPLETE-001',
+      category: 'other',
+      priority: 'medium',
+      description: `${effect}. Not recorded: ${missingAcuityItems.join(', ')}.`,
+      suggestedAction:
+        'Record the missing items, or set the band yourself on step 12 with a reason.'
     });
   }
 

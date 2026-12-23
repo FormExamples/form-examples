@@ -1,59 +1,30 @@
-import { goldRules } from './gold-rules.js';
-import { determineAbcdGroup } from './types.js';
-
-// GOLD COPD grader. Pure functions: take an `AssessmentData` object,
-// return the GOLD stage (1-4), the ABCD group (A/B/E), and the list of
-// fired rules.
-//
-// Mirrors `src/lib/engine/gold-grader.ts` from the SvelteKit reference.
+import { abeGroup, gradeSpirometry, missingItems } from './gold-rules.js';
+import { detectAdditionalFlags } from './flagged-issues.js';
 
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').GoldStage} GoldStage
- * @typedef {import('./types.js').AbcdGroup} AbcdGroup
- * @typedef {import('./types.js').FiredRule} FiredRule
- */
-
-/**
- * Evaluate the GOLD rule set against the supplied assessment data and
- * return the maximum stage among fired rules together with the ABCD group.
- *
- * @param {AssessmentData} data
- * @returns {{ goldStage: GoldStage, abcdGroup: AbcdGroup, firedRules: FiredRule[] }}
+ * Pure function: the GOLD grade from post-bronchodilator spirometry, and the GOLD A/B/E
+ * group. goldStage is null when the airflow is not obstructed ('not-copd') or the
+ * spirometry is not entered ('incomplete').
  */
 function calculateGold(data) {
-  /** @type {FiredRule[]} */
-  const firedRules = [];
-
-  for (const rule of goldRules) {
-    try {
-      if (rule.evaluate(data)) {
-        firedRules.push({
-          id: rule.id,
-          system: rule.system,
-          description: rule.description,
-          stage: rule.stage
-        });
-      }
-    } catch (e) {
-      console.warn(`GOLD rule ${rule.id} evaluation failed:`, e);
-    }
-  }
-
-  /** @type {GoldStage} */
-  const goldStage =
-    firedRules.length === 0
-      ? 1
-      : /** @type {GoldStage} */ (Math.max(...firedRules.map((r) => r.stage)));
-
-  const abcdGroup = determineAbcdGroup(
-    data.symptomAssessment.catScore,
-    data.symptomAssessment.mmrcDyspnoea,
-    data.exacerbationHistory.exacerbationsPerYear,
-    data.exacerbationHistory.hospitalizationsPerYear
-  );
-
-  return { goldStage, abcdGroup, firedRules };
+  return {
+    ...gradeSpirometry(data),
+    abcdGroup: abeGroup(data),
+    missingItems: missingItems(data)
+  };
 }
 
-export { calculateGold };
+/**
+ * Full grading entry point: computes the GOLD grade, group, fired rules and safety flags,
+ * stamping the result with the time of grading. Both the wizard and the dashboard derive
+ * their output from this one function.
+ */
+function gradeAssessment(data) {
+  return {
+    ...calculateGold(data),
+    additionalFlags: detectAdditionalFlags(data),
+    timestamp: new Date().toISOString()
+  };
+}
+
+export { calculateGold, gradeAssessment };

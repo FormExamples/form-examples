@@ -162,7 +162,7 @@ Default: `[]` (empty array). User can add/remove entries dynamically.
 | oxygenFlowRate      | number \| null  | Conditional (if supplementalOxygen=yes), number 0.5--15.0       | `null`  |
 | temperature         | number \| null  | Optional, number 30.0--45.0, one decimal place                  | `null`  |
 | bloodGlucose        | number \| null  | Optional, number 1.0--40.0                                      | `null`  |
-| consciousnessLevel  | string          | Optional, one of: alert, confusion, voice, pain, unresponsive   | `''`    |
+| consciousnessLevel  | string          | Optional, one of: alert, confusion, verbal, pain, unresponsive  | `''`    |
 | pupilLeftSize       | number \| null  | Optional, integer 1--9 (mm)                                     | `null`  |
 | pupilLeftReactive   | boolean \| null | Optional                                                        | `null`  |
 | pupilRightSize      | number \| null  | Optional, integer 1--9 (mm)                                     | `null`  |
@@ -175,7 +175,7 @@ Default: `[]` (empty array). User can add/remove entries dynamically.
 | Derived Field          | Type            | Description                              |
 |------------------------|-----------------|------------------------------------------|
 | news2TotalScore        | number \| null  | Sum of 7 parameter sub-scores (0--20)    |
-| news2ClinicalResponse  | string \| null  | low, low-medium, medium, or high         |
+| news2ClinicalResponse  | string \| null  | low, low-medium, medium, or high; empty while incomplete |
 | news2HasSingleParam3   | boolean         | True if any sub-score equals 3           |
 
 NEWS2 is automatically computed from: heartRate, systolicBP, respiratoryRate, oxygenSaturation, supplementalOxygen, temperature, consciousnessLevel.

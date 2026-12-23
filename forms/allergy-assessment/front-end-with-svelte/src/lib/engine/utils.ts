@@ -25,14 +25,27 @@ export function calculateAge(dob: string): number | null {
 export function severityLabel(level: string): string {
   switch (level) {
     case 'mild':
-      return 'Mild - Localised reactions only';
+      return 'Mild - no systemic or severe reaction recorded';
     case 'moderate':
-      return 'Moderate - Systemic, non-life-threatening';
+      return 'Moderate - systemic, non-life-threatening, or raised risk';
     case 'severe':
-      return 'Severe - Anaphylaxis risk';
+      return 'Severe - anaphylaxis risk';
     default:
-      return `Severity: ${level}`;
+      return 'Incomplete - a question that could raise the severity is not answered';
   }
+}
+
+/** The overall severity as shown: "Incomplete", "At least moderate", or the level. */
+export function severityText(level: string, provisional: boolean): string {
+  if (level === '') return 'Incomplete';
+  if (provisional) return `At least ${level}`;
+  return level.charAt(0).toUpperCase() + level.slice(1);
+}
+
+/** The burden score as shown. It counts what is recorded, so it can only grow. */
+export function burdenText(score: number, missingItems: string[]): string {
+  if (missingItems.length === 0) return String(score);
+  return score === 0 ? 'Incomplete' : `At least ${score}`;
 }
 
 /** Severity level colour class. */

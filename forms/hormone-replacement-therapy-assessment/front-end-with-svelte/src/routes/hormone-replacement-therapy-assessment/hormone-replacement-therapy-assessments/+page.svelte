@@ -19,8 +19,8 @@
   const rows = $derived(
     sampleAssessmentRows.filter(
       (r) =>
-        (severityFilter === '' || r.severity === severityFilter) &&
-        (riskFilter === '' || r.riskClassification === riskFilter)
+        (severityFilter === '' || (r.severity || 'Incomplete') === severityFilter) &&
+        (riskFilter === '' || (r.riskClassification || 'Incomplete') === riskFilter)
     )
   );
 
@@ -45,13 +45,20 @@
       id: 'mrsScore',
       header: 'MRS',
       sortable: true,
-      format: fmt((v: number) => `${v}/44`)
+      format: (_value, row) => String(row.mrsLabel)
     },
-    { id: 'severity', header: 'Severity', sortable: true },
+    {
+      id: 'severity',
+      header: 'Severity',
+      sortable: true,
+      format: (value, row) =>
+        value === '' ? 'Incomplete' : row.provisional ? `At least ${value}` : String(value)
+    },
     {
       id: 'riskClassification',
       header: 'HRT risk',
-      sortable: true
+      sortable: true,
+      format: (_value, row) => String(row.riskLabel)
     },
 
     {
@@ -100,6 +107,7 @@
         <option value="Mild">Mild</option>
         <option value="Moderate">Moderate</option>
         <option value="Severe">Severe</option>
+        <option value="Incomplete">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">
@@ -110,6 +118,7 @@
         <option value="Acceptable">Acceptable</option>
         <option value="Cautious">Cautious</option>
         <option value="Contraindicated">Contraindicated</option>
+        <option value="Incomplete">Incomplete</option>
       </select>
     </label>
   </div>

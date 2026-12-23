@@ -4,16 +4,8 @@ import { resolve } from 'node:path';
 import { gradeScorecard } from './score-grader';
 import type { AgileConsultingScorecardAssessment, GradeResult } from './types';
 
-// Engine-parity guard. The TypeScript engine here, the Rust engine in
-// `full-stack-with-loco-tera-htmx-alpine/src/scoring/grader.rs`, and the
-// vanilla JS engine in `front-end-form-with-html/index.html` must all
-// produce the same `GradeResult` for `samples/sample-assessment.json`.
-//
-// To regenerate the golden file when the engine changes, run:
-//   cd full-stack-with-loco-tera-htmx-alpine
-//   cargo run --quiet --bin agile-consulting-scorecard-cli \
-//       < ../samples/sample-assessment.json \
-//       > ../samples/sample-grade.json
+// The golden sample. bin/test-engine-parity compares this engine with the vanilla
+// JavaScript one. When a rule changes on purpose, update sample-grade.json by hand.
 const SAMPLES_DIR = resolve(__dirname, '../../../../samples');
 
 describe('engine parity — golden samples', () => {

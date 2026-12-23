@@ -39,13 +39,17 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
 - **Output shape:**
   ```ts
   triage(data: TriageNote): {
-    news2Total: number;
+    news2Applies: boolean;
+    news2Total: number | null;
+    news2Complete: boolean;
     news2AnyParameterThree: boolean;
     firedDiscriminators: FiredDiscriminator[];
-    priorityLevel: 1 | 2 | 3 | 4 | 5;
-    priorityColour: 'red' | 'orange' | 'yellow' | 'green' | 'blue';
-    priorityName: 'Immediate' | 'Very urgent' | 'Urgent' | 'Standard' | 'Non-urgent';
-    targetMinutes: 0 | 10 | 60 | 120 | 240;
+    priorityLevel: 1 | 2 | 3 | 4 | 5 | null; // null = Incomplete
+    priorityColour: 'red' | 'orange' | 'yellow' | 'green' | 'blue' | '';
+    priorityName: 'Immediate' | 'Very urgent' | 'Urgent' | 'Standard' | 'Non-urgent' | '';
+    targetMinutes: 0 | 10 | 60 | 120 | 240 | null;
+    provisional: boolean;
+    missingItems: string[];
     flaggedIssues: FlaggedIssue[];
   }
   ```
@@ -53,8 +57,10 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
   discriminators, compute a supporting NEWS2 aggregate, apply NEWS2 escalation
   (≥ 7 or any parameter 3 → at least Level 2; 5–6 → at least Level 3), then assign
   `priorityLevel` = the most urgent (lowest number) level. `priorityColour`,
-  `priorityName`, and `targetMinutes` derive directly from the level. Missing
-  vital signs never lower the category and raise a data-completeness flag.
+  `priorityName`, and `targetMinutes` derive directly from the level. The
+  Glasgow Coma Scale is a discriminator (8 or less → Level 1, 9–14 → Level 2). NEWS2
+  is not applied under 16. Levels 4 and 5 are withheld (`null`, "Incomplete") until
+  every finding is recorded and the vital signs have been scored.
 - **Engine files:** `types.ts`, `utils.ts`, `triage-rules.ts`,
   `triage-grader.ts`, `flagged-issues.ts`.
 - **Tests:** `triage-grader.test.ts`, `triage-rules.test.ts` — cover each MTS
@@ -77,7 +83,9 @@ Computed independently of the assigned level (see spec §5): life threat /
 category 1 (any Level-1 discriminator, high), sepsis / high NEWS2
 (`sepsisFeatures` or NEWS2 ≥ 7 or any parameter 3, high), time-critical
 presentation (chest pain / stroke / paediatric red flag, high), severe pain
-(`painScore ≥ 7`, medium), incomplete triage (any core vital sign missing, low).
+(`painScore ≥ 7`, medium), ACVPU and Glasgow Coma Scale disagree
+(medium), under 16 so vital signs not scored (medium), incomplete triage (any finding
+missing, low).
 
 ## Conventions
 

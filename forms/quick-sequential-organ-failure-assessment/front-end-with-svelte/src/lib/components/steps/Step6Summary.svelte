@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateQsofaGrade } from '#lib/engine/qsofa-grader.js';
-  import { riskBandLabel, riskBandColor } from '#lib/engine/utils.js';
+  import { totalLabel, gradedBandLabel, riskBandColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -17,13 +17,15 @@
 
   <Field label="Live qSOFA score">
     <span class="inline-flex items-center gap-3">
-      <strong class="text-lg text-base-content">{grade.qsofaScore} of 3</strong>
+      <strong class="text-lg text-base-content">
+        {totalLabel(grade.qsofaScore, grade.complete)} of 3
+      </strong>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {riskBandColor(
           grade.riskBand
         )}"
       >
-        {riskBandLabel(grade.riskBand)}
+        {gradedBandLabel(grade.riskBand, grade.complete)}
       </span>
     </span>
   </Field>

@@ -42,6 +42,7 @@ setup script); both consolidated front-ends (`front-end-with-html` and
   nurse/staff concern, and parent/carer concern each escalate on their own.
 - Parent / carer concern is a first-class, recorded escalation trigger — a
   recognized predictor of deterioration, not an afterthought.
-- Missing numeric input scores 0 for that parameter and raises a
-  data-completeness flag — the score can understate risk.
+- A missing input has no points. While one is missing, the lowest band is withheld
+  ("Incomplete"), a higher band is provisional, and a data-completeness flag names
+  the gaps.
 - Must remain one continuous single-page wizard (7 steps).

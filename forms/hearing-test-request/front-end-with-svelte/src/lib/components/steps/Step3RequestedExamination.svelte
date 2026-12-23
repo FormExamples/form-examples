@@ -43,6 +43,7 @@
       <option value="left">Left</option>
       <option value="right">Right</option>
       <option value="bilateral">Bilateral</option>
+      <option value="not-applicable">Not applicable</option>
     </Select>
   </Field>
 

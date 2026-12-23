@@ -1063,8 +1063,8 @@ components:
           - severe
           - complete
           - ''
-          description: 'NDI interpretation band: no-disability (0-4%), mild (5-14%), moderate (15-24%),
-            severe (25-34%), complete (>=35%).'
+          description: 'NDI interpretation band, cut on the 0-50 score and not on the percentage: no-disability
+            (0-4), mild (5-14), moderate (15-24), severe (25-34), complete (>=35).'
         mjoaTotalScore:
           type:
           - integer

@@ -5,7 +5,7 @@
   "personas": [
     {
       "name": "stable-complete-progress-note",
-      "description": "Day-4 CAP progress note with every required component documented, NEWS2 1 improving on room air — expect complete (100%), stable acuity, no flags.",
+      "description": "Day-4 CAP progress note with every required component documented, NEWS2 1 improving on room air, every deterioration marker answered — expect complete (100%), stable acuity, no flags.",
       "state": {
         "header": {
           "noteType": "progress",
@@ -56,7 +56,7 @@
           "respiratoryRate": 16,
           "oxygenSaturation": 96,
           "spo2Scale": "scale-1",
-          "oxygenDelivery": "room-air",
+          "oxygenDelivery": "air",
           "oxygenFlowLitresPerMinute": null,
           "systolicBloodPressure": 124,
           "diastolicBloodPressure": 72,
@@ -86,7 +86,9 @@
               "category": "blood",
               "requestedDate": "2026-08-25",
               "resultDate": "2026-08-26",
-              "resultSummary": "CRP 42, down from 180 on admission"
+              "resultSummary": "CRP 42, down from 180 on admission",
+              "abnormal": "yes",
+              "actioned": "yes"
             }
           ],
           "noInvestigationsReviewed": ""
@@ -147,9 +149,9 @@
           "newOxygenRequirement": "no",
           "newConfusion": "no",
           "sepsisScreen": "negative",
-          "arrestCall": "",
-          "criticalCareReferral": "",
-          "newOrganSupport": ""
+          "arrestCall": "none",
+          "criticalCareReferral": "no",
+          "newOrganSupport": "none"
         },
         "planning": {
           "plan": "Complete 5-day antibiotic course. Repeat CRP tomorrow. Physio review for stairs assessment.",
@@ -191,8 +193,9 @@
         "acuityBand": "stable",
         "computedAcuityBand": "stable",
         "acuityOverridden": false,
+        "acuityProvisional": false,
         "news2Total": 1,
-        "news2DerivedTotal": 2,
+        "news2DerivedTotal": 0,
         "componentStatuses": [
           {
             "component": "header",
@@ -393,7 +396,7 @@
     },
     {
       "name": "deteriorating-sepsis-event-note",
-      "description": "03:15 event note: NEWS2 7 worsening, new oxygen requirement, positive sepsis screen, critical-care outreach informed — expect escalate acuity with NEWS2-high, new-oxygen, and sepsis rules fired.",
+      "description": "03:15 event note: NEWS2 7 worsening, new oxygen requirement, positive sepsis screen, critical-care outreach informed but no referral made — expect escalate acuity with NEWS2-high, new-oxygen, and sepsis rules fired; arrest call, organ support and whether the results are abnormal are blank, so the band is provisional and F-ACUITY-INCOMPLETE-001 names them.",
       "state": {
         "header": {
           "noteType": "event",
@@ -550,7 +553,7 @@
           "newConfusion": "no",
           "sepsisScreen": "positive",
           "arrestCall": "",
-          "criticalCareReferral": "discussed",
+          "criticalCareReferral": "no",
           "newOrganSupport": ""
         },
         "planning": {
@@ -600,6 +603,7 @@
         "acuityBand": "escalate",
         "computedAcuityBand": "escalate",
         "acuityOverridden": false,
+        "acuityProvisional": true,
         "news2Total": 7,
         "news2DerivedTotal": 12,
         "componentStatuses": [
@@ -821,12 +825,20 @@
             "description": "All 9 required components documented — entry complete (100%)"
           }
         ],
-        "flags": []
+        "flags": [
+          {
+            "id": "F-ACUITY-INCOMPLETE-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The computed acuity band could still rise. Not recorded: whether each investigation result is abnormal, arrest call, new organ support.",
+            "suggestedAction": "Record the missing items, or set the band yourself on step 12 with a reason."
+          }
+        ]
       }
     },
     {
       "name": "sparse-overnight-note-with-override",
-      "description": "Brief FY2 overnight entry: NEWS2 4 recorded but problems, medications, risks, plan, and escalation undocumented; author overrides acuity to watch WITH a recorded reason — expect incomplete completeness and the override honoured.",
+      "description": "Brief FY2 overnight entry: NEWS2 4 recorded but problems, medications, risks, plan, and escalation undocumented; author overrides acuity to watch WITH a recorded reason — expect incomplete completeness and the override honoured; the six deterioration markers are blank, so the computed band is '' (not stable) and the flag names them.",
       "state": {
         "header": {
           "noteType": "progress",
@@ -877,7 +889,7 @@
           "respiratoryRate": 22,
           "oxygenSaturation": 95,
           "spo2Scale": "scale-1",
-          "oxygenDelivery": "room-air",
+          "oxygenDelivery": "air",
           "oxygenFlowLitresPerMinute": null,
           "systolicBloodPressure": 118,
           "diastolicBloodPressure": 70,
@@ -978,10 +990,11 @@
         "status": "incomplete",
         "completenessPercent": 44,
         "acuityBand": "watch",
-        "computedAcuityBand": "stable",
+        "computedAcuityBand": "",
         "acuityOverridden": true,
+        "acuityProvisional": false,
         "news2Total": 4,
-        "news2DerivedTotal": 6,
+        "news2DerivedTotal": 4,
         "componentStatuses": [
           {
             "component": "header",
@@ -1119,7 +1132,323 @@
             "component": "acuity",
             "band": "watch",
             "category": "override",
-            "description": "Author overrode the computed acuity band (stable) to watch: RR trending up over the evening despite aggregate NEWS2 4; asked night staff for 2-hourly obs."
+            "description": "Author overrode the computed acuity band (incomplete) to watch: RR trending up over the evening despite aggregate NEWS2 4; asked night staff for 2-hourly obs."
+          }
+        ],
+        "flags": [
+          {
+            "id": "F-NO-PLAN-001",
+            "category": "no-plan-documented",
+            "priority": "high",
+            "description": "No plan and no jobs are recorded on this note.",
+            "suggestedAction": "Record the management plan and the outstanding jobs, so the next clinician can safely continue care."
+          },
+          {
+            "id": "F-ACUITY-INCOMPLETE-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The acuity band is not given, because \"Stable\" needs every scored item. Not recorded: new oxygen requirement, new confusion, sepsis screen, arrest call, critical-care referral, new organ support.",
+            "suggestedAction": "Record the missing items, or set the band yourself on step 12 with a reason."
+          },
+          {
+            "id": "F-INCOMPLETE-ENTRY-001",
+            "category": "incomplete-entry",
+            "priority": "low",
+            "description": "5 of 9 required components for this note type are not documented.",
+            "suggestedAction": "Complete the missing components before signing the entry."
+          }
+        ]
+      }
+    },
+    {
+      "name": "rcp-medium-risk-aggregate-of-five",
+      "description": "Hand-scored from the RCP 2017 NEWS2 chart: respiratory rate 22 scores 2, SpO2 94% on scale 1 scores 1, air 0, systolic 105 scores 1, pulse 95 scores 1, alert 0, 36.5 °C 0. Total 5, no single 3: the RCP medium band, so watch. No total is entered, and every other acuity item is answered, so the band is final.",
+      "state": {
+        "header": {
+          "noteType": "progress",
+          "hospitalName": "City General Hospital",
+          "wardName": "Ward 7B",
+          "bedNumber": "12",
+          "noteAt": "2026-08-26T02:10",
+          "authorName": "Dr Lee Fenwick",
+          "authorGrade": "fy2",
+          "authorRegistrationNumber": "7654321",
+          "parentSpecialty": "general-medicine",
+          "responsibleConsultantName": "Dr James Okoro",
+          "consultQuestion": "",
+          "consultRequestingTeam": "",
+          "procedurePerformed": "",
+          "procedureDetail": "",
+          "procedureConsent": "",
+          "procedureComplications": "",
+          "transferFromWard": "",
+          "transferToWard": "",
+          "transferReason": ""
+        },
+        "admission": {
+          "patientName": "Gordon Ashworth",
+          "nhsNumber": "943 476 5925",
+          "hospitalMrn": "MRN0071822",
+          "birthDate": "1946-10-05",
+          "sex": "male",
+          "admissionAt": "2026-08-22T19:40",
+          "admittingSpecialty": "general-medicine",
+          "admissionMethod": "emergency-department",
+          "admissionReason": "Community-acquired pneumonia"
+        },
+        "interval": {
+          "intervalHistory": "",
+          "noIntervalEvents": "yes",
+          "overnightEvents": "",
+          "patientReportedSymptoms": "",
+          "nursingConcerns": "",
+          "painScore": null,
+          "sleepQuality": "",
+          "oralIntake": "",
+          "bowelsLastOpened": "",
+          "mobilityStatus": ""
+        },
+        "observations": {
+          "observedAt": "2026-08-26T08:00",
+          "respiratoryRate": 22,
+          "oxygenSaturation": 94,
+          "spo2Scale": "scale-1",
+          "oxygenDelivery": "air",
+          "oxygenFlowLitresPerMinute": null,
+          "systolicBloodPressure": 105,
+          "diastolicBloodPressure": 70,
+          "pulseRate": 95,
+          "acvpu": "alert",
+          "temperatureCelsius": 36.5,
+          "news2Total": null,
+          "news2Trend": "stable",
+          "news2Applicable": "yes",
+          "news2NotApplicableReason": ""
+        },
+        "examination": {
+          "general": "",
+          "cardiovascular": "",
+          "respiratory": "",
+          "abdominal": "",
+          "neurological": "",
+          "musculoskeletal": "",
+          "skinAndWounds": "",
+          "linesAndDrains": "",
+          "other": ""
+        },
+        "investigations": {
+          "rows": [],
+          "noInvestigationsReviewed": ""
+        },
+        "problems": {
+          "rows": []
+        },
+        "medications": {
+          "rows": [],
+          "noMedicationChanges": "",
+          "allergyChecked": "",
+          "medicinesReconciliationStatus": "",
+          "antimicrobialReviewStatus": ""
+        },
+        "risks": {
+          "vteStatus": "",
+          "vteProphylaxis": "",
+          "vteNotes": "",
+          "fallsRisk": "",
+          "fallsInterventions": "",
+          "pressureUlcerRisk": "",
+          "skinIntegrity": "",
+          "pressureUlcerGrade": "",
+          "pressureUlcerSites": "",
+          "deliriumScreen": "",
+          "delirium4atScore": null,
+          "deliriumNotes": "",
+          "nutritionScreen": "",
+          "mustScore": null,
+          "nutritionPlan": "",
+          "infectionStatus": "",
+          "isolationStatus": "",
+          "organism": "",
+          "safeguardingConcern": "",
+          "safeguardingNotes": "",
+          "safeguardingReferralMade": ""
+        },
+        "assessment": {
+          "clinicalImpression": "Early chest infection; repeat observations within the hour.",
+          "differentialDiagnosis": "",
+          "responseToTreatment": "",
+          "newOxygenRequirement": "no",
+          "newConfusion": "no",
+          "sepsisScreen": "negative",
+          "arrestCall": "none",
+          "criticalCareReferral": "no",
+          "newOrganSupport": "none"
+        },
+        "planning": {
+          "plan": "",
+          "jobs": [],
+          "escalationStatus": "",
+          "escalationAction": "",
+          "ceilingOfCare": "",
+          "respectStatus": "",
+          "dnacprStatus": "",
+          "seniorReviewNeeded": "",
+          "seniorReviewBy": "",
+          "estimatedDischargeDate": "",
+          "dischargePlanningNotes": ""
+        },
+        "signOff": {
+          "familyCommunication": "",
+          "patientCommunication": "",
+          "teamHandover": "",
+          "consentStatus": "",
+          "capacityAssessed": "",
+          "capacityNotes": "",
+          "authorOverrideAcuity": "",
+          "authorOverrideReason": "",
+          "attestationText": "",
+          "electronicSignature": "L. Fenwick FY2"
+        }
+      },
+      "expected": {
+        "status": "incomplete",
+        "completenessPercent": 44,
+        "acuityBand": "watch",
+        "computedAcuityBand": "watch",
+        "acuityOverridden": false,
+        "acuityProvisional": false,
+        "news2Total": 5,
+        "news2DerivedTotal": 5,
+        "componentStatuses": [
+          {
+            "component": "header",
+            "label": "Note header",
+            "required": true,
+            "present": true
+          },
+          {
+            "component": "interval-history",
+            "label": "Interval history",
+            "required": true,
+            "present": true
+          },
+          {
+            "component": "observations",
+            "label": "Observations and NEWS2",
+            "required": true,
+            "present": true
+          },
+          {
+            "component": "examination",
+            "label": "Examination",
+            "required": false,
+            "present": false
+          },
+          {
+            "component": "investigations",
+            "label": "Investigations reviewed",
+            "required": false,
+            "present": false
+          },
+          {
+            "component": "problems",
+            "label": "Problem list",
+            "required": true,
+            "present": false
+          },
+          {
+            "component": "medications",
+            "label": "Medications",
+            "required": true,
+            "present": false
+          },
+          {
+            "component": "risk-assessments",
+            "label": "Risk assessments",
+            "required": true,
+            "present": false
+          },
+          {
+            "component": "impression",
+            "label": "Clinical impression",
+            "required": true,
+            "present": true
+          },
+          {
+            "component": "plan",
+            "label": "Plan and jobs",
+            "required": true,
+            "present": false
+          },
+          {
+            "component": "escalation",
+            "label": "Escalation status",
+            "required": true,
+            "present": false
+          },
+          {
+            "component": "communication",
+            "label": "Communication",
+            "required": false,
+            "present": false
+          }
+        ],
+        "documentedComponents": [
+          "header",
+          "interval-history",
+          "observations",
+          "impression"
+        ],
+        "documentedRequired": 4,
+        "totalRequired": 9,
+        "firedRules": [
+          {
+            "id": "R-HEADER-DOCUMENTED-01",
+            "engine": "completeness",
+            "component": "header",
+            "band": "",
+            "category": "required-component",
+            "description": "Header: note type, date and time, author name and grade recorded"
+          },
+          {
+            "id": "R-INTERVAL-DOCUMENTED-01",
+            "engine": "completeness",
+            "component": "interval-history",
+            "band": "",
+            "category": "required-component",
+            "description": "Interval history: events since the last entry recorded, or an explicit \"no events\""
+          },
+          {
+            "id": "R-OBSERVATIONS-DOCUMENTED-01",
+            "engine": "completeness",
+            "component": "observations",
+            "band": "",
+            "category": "required-component",
+            "description": "Observations: a NEWS2 total recorded, or a full set of the seven NEWS2 parameters"
+          },
+          {
+            "id": "R-IMPRESSION-DOCUMENTED-01",
+            "engine": "completeness",
+            "component": "impression",
+            "band": "",
+            "category": "required-component",
+            "description": "Impression: a clinical impression recorded"
+          },
+          {
+            "id": "A-NEWS2-MEDIUM",
+            "engine": "acuity",
+            "component": "acuity",
+            "band": "watch",
+            "category": "news2",
+            "description": "NEWS2 5 — RCP medium-risk band, urgent review by a clinician competent in acute illness"
+          },
+          {
+            "id": "R-COMPLETENESS-01",
+            "engine": "completeness",
+            "component": "completeness",
+            "band": "",
+            "category": "completeness",
+            "description": "4 of 9 required components documented — entry incomplete (44%)"
           }
         ],
         "flags": [
@@ -1135,6 +1464,313 @@
             "category": "incomplete-entry",
             "priority": "low",
             "description": "5 of 9 required components for this note type are not documented.",
+            "suggestedAction": "Complete the missing components before signing the entry."
+          }
+        ]
+      }
+    },
+    {
+      "name": "part-recorded-observations-single-three",
+      "description": "Only a respiratory rate of 26 is recorded, which scores 3 on the RCP chart. The NEWS2 total is null, the single 3 still fires, and the band is watch, provisional.",
+      "state": {
+        "header": {
+          "noteType": "progress",
+          "hospitalName": "City General Hospital",
+          "wardName": "Ward 7B",
+          "bedNumber": "12",
+          "noteAt": "2026-08-26T02:10",
+          "authorName": "Dr Lee Fenwick",
+          "authorGrade": "fy2",
+          "authorRegistrationNumber": "7654321",
+          "parentSpecialty": "general-medicine",
+          "responsibleConsultantName": "Dr James Okoro",
+          "consultQuestion": "",
+          "consultRequestingTeam": "",
+          "procedurePerformed": "",
+          "procedureDetail": "",
+          "procedureConsent": "",
+          "procedureComplications": "",
+          "transferFromWard": "",
+          "transferToWard": "",
+          "transferReason": ""
+        },
+        "admission": {
+          "patientName": "Gordon Ashworth",
+          "nhsNumber": "943 476 5925",
+          "hospitalMrn": "MRN0071822",
+          "birthDate": "1946-10-05",
+          "sex": "male",
+          "admissionAt": "2026-08-22T19:40",
+          "admittingSpecialty": "general-medicine",
+          "admissionMethod": "emergency-department",
+          "admissionReason": "Community-acquired pneumonia"
+        },
+        "interval": {
+          "intervalHistory": "",
+          "noIntervalEvents": "yes",
+          "overnightEvents": "",
+          "patientReportedSymptoms": "",
+          "nursingConcerns": "",
+          "painScore": null,
+          "sleepQuality": "",
+          "oralIntake": "",
+          "bowelsLastOpened": "",
+          "mobilityStatus": ""
+        },
+        "observations": {
+          "observedAt": "2026-08-26T08:00",
+          "respiratoryRate": 26,
+          "oxygenSaturation": null,
+          "spo2Scale": "scale-1",
+          "oxygenDelivery": "",
+          "oxygenFlowLitresPerMinute": null,
+          "systolicBloodPressure": null,
+          "diastolicBloodPressure": null,
+          "pulseRate": null,
+          "acvpu": "",
+          "temperatureCelsius": null,
+          "news2Total": null,
+          "news2Trend": "",
+          "news2Applicable": "yes",
+          "news2NotApplicableReason": ""
+        },
+        "examination": {
+          "general": "",
+          "cardiovascular": "",
+          "respiratory": "",
+          "abdominal": "",
+          "neurological": "",
+          "musculoskeletal": "",
+          "skinAndWounds": "",
+          "linesAndDrains": "",
+          "other": ""
+        },
+        "investigations": {
+          "rows": [],
+          "noInvestigationsReviewed": ""
+        },
+        "problems": {
+          "rows": []
+        },
+        "medications": {
+          "rows": [],
+          "noMedicationChanges": "",
+          "allergyChecked": "",
+          "medicinesReconciliationStatus": "",
+          "antimicrobialReviewStatus": ""
+        },
+        "risks": {
+          "vteStatus": "",
+          "vteProphylaxis": "",
+          "vteNotes": "",
+          "fallsRisk": "",
+          "fallsInterventions": "",
+          "pressureUlcerRisk": "",
+          "skinIntegrity": "",
+          "pressureUlcerGrade": "",
+          "pressureUlcerSites": "",
+          "deliriumScreen": "",
+          "delirium4atScore": null,
+          "deliriumNotes": "",
+          "nutritionScreen": "",
+          "mustScore": null,
+          "nutritionPlan": "",
+          "infectionStatus": "",
+          "isolationStatus": "",
+          "organism": "",
+          "safeguardingConcern": "",
+          "safeguardingNotes": "",
+          "safeguardingReferralMade": ""
+        },
+        "assessment": {
+          "clinicalImpression": "Observations interrupted.",
+          "differentialDiagnosis": "",
+          "responseToTreatment": "",
+          "newOxygenRequirement": "",
+          "newConfusion": "",
+          "sepsisScreen": "",
+          "arrestCall": "",
+          "criticalCareReferral": "",
+          "newOrganSupport": ""
+        },
+        "planning": {
+          "plan": "",
+          "jobs": [],
+          "escalationStatus": "",
+          "escalationAction": "",
+          "ceilingOfCare": "",
+          "respectStatus": "",
+          "dnacprStatus": "",
+          "seniorReviewNeeded": "",
+          "seniorReviewBy": "",
+          "estimatedDischargeDate": "",
+          "dischargePlanningNotes": ""
+        },
+        "signOff": {
+          "familyCommunication": "",
+          "patientCommunication": "",
+          "teamHandover": "",
+          "consentStatus": "",
+          "capacityAssessed": "",
+          "capacityNotes": "",
+          "authorOverrideAcuity": "",
+          "authorOverrideReason": "",
+          "attestationText": "",
+          "electronicSignature": "L. Fenwick FY2"
+        }
+      },
+      "expected": {
+        "status": "incomplete",
+        "completenessPercent": 33,
+        "acuityBand": "watch",
+        "computedAcuityBand": "watch",
+        "acuityOverridden": false,
+        "acuityProvisional": true,
+        "news2Total": null,
+        "news2DerivedTotal": null,
+        "componentStatuses": [
+          {
+            "component": "header",
+            "label": "Note header",
+            "required": true,
+            "present": true
+          },
+          {
+            "component": "interval-history",
+            "label": "Interval history",
+            "required": true,
+            "present": true
+          },
+          {
+            "component": "observations",
+            "label": "Observations and NEWS2",
+            "required": true,
+            "present": false
+          },
+          {
+            "component": "examination",
+            "label": "Examination",
+            "required": false,
+            "present": false
+          },
+          {
+            "component": "investigations",
+            "label": "Investigations reviewed",
+            "required": false,
+            "present": false
+          },
+          {
+            "component": "problems",
+            "label": "Problem list",
+            "required": true,
+            "present": false
+          },
+          {
+            "component": "medications",
+            "label": "Medications",
+            "required": true,
+            "present": false
+          },
+          {
+            "component": "risk-assessments",
+            "label": "Risk assessments",
+            "required": true,
+            "present": false
+          },
+          {
+            "component": "impression",
+            "label": "Clinical impression",
+            "required": true,
+            "present": true
+          },
+          {
+            "component": "plan",
+            "label": "Plan and jobs",
+            "required": true,
+            "present": false
+          },
+          {
+            "component": "escalation",
+            "label": "Escalation status",
+            "required": true,
+            "present": false
+          },
+          {
+            "component": "communication",
+            "label": "Communication",
+            "required": false,
+            "present": false
+          }
+        ],
+        "documentedComponents": [
+          "header",
+          "interval-history",
+          "impression"
+        ],
+        "documentedRequired": 3,
+        "totalRequired": 9,
+        "firedRules": [
+          {
+            "id": "R-HEADER-DOCUMENTED-01",
+            "engine": "completeness",
+            "component": "header",
+            "band": "",
+            "category": "required-component",
+            "description": "Header: note type, date and time, author name and grade recorded"
+          },
+          {
+            "id": "R-INTERVAL-DOCUMENTED-01",
+            "engine": "completeness",
+            "component": "interval-history",
+            "band": "",
+            "category": "required-component",
+            "description": "Interval history: events since the last entry recorded, or an explicit \"no events\""
+          },
+          {
+            "id": "R-IMPRESSION-DOCUMENTED-01",
+            "engine": "completeness",
+            "component": "impression",
+            "band": "",
+            "category": "required-component",
+            "description": "Impression: a clinical impression recorded"
+          },
+          {
+            "id": "A-NEWS2-SINGLE-3",
+            "engine": "acuity",
+            "component": "acuity",
+            "band": "watch",
+            "category": "news2",
+            "description": "A single NEWS2 parameter scores 3 — RCP low-medium band, review regardless of the aggregate"
+          },
+          {
+            "id": "R-COMPLETENESS-01",
+            "engine": "completeness",
+            "component": "completeness",
+            "band": "",
+            "category": "completeness",
+            "description": "3 of 9 required components documented — entry incomplete (33%)"
+          }
+        ],
+        "flags": [
+          {
+            "id": "F-NO-PLAN-001",
+            "category": "no-plan-documented",
+            "priority": "high",
+            "description": "No plan and no jobs are recorded on this note.",
+            "suggestedAction": "Record the management plan and the outstanding jobs, so the next clinician can safely continue care."
+          },
+          {
+            "id": "F-ACUITY-INCOMPLETE-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The computed acuity band could still rise. Not recorded: NEWS2 total, NEWS2 trend, new oxygen requirement, new confusion, sepsis screen, arrest call, critical-care referral, new organ support.",
+            "suggestedAction": "Record the missing items, or set the band yourself on step 12 with a reason."
+          },
+          {
+            "id": "F-INCOMPLETE-ENTRY-001",
+            "category": "incomplete-entry",
+            "priority": "low",
+            "description": "6 of 9 required components for this note type are not documented.",
             "suggestedAction": "Complete the missing components before signing the entry."
           }
         ]

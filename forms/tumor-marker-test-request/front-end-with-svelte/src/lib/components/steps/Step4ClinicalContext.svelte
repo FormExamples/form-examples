@@ -89,4 +89,15 @@
       bind:value={d.previousMarkerDate}
     />
   </Field>
+
+  <label class="flex items-center gap-2">
+    <CheckboxInput
+      label="The treatment question has been asked: if it is not ticked, the patient is not on cancer treatment"
+      bind:checked={d.screenComplete}
+    />
+    <span>
+      The treatment question has been asked: if it is not ticked, the patient is not on cancer
+      treatment
+    </span>
+  </label>
 </Fieldset>

@@ -22,7 +22,7 @@ pub struct Model {
     /// Abnormality level.
     pub abnormality_level: String,
     /// Abnormality score.
-    pub abnormality_score: f64,
+    pub abnormality_score: Option<f64>,
     /// Abnormality level override.
     pub abnormality_level_override: Option<String>,
     /// Override reason.

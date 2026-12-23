@@ -56,6 +56,17 @@ left (OS) eye.
 | Moderate | moderate sphere / cyl, includes addition, no prism, anisometropia ≤ 2 D |
 | Complex | any of: high myopia / hyperopia / astigmatism, prism present, anisometropia > 2 D, or multifocal with high addition |
 
+### Incomplete prescriptions
+
+Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer. The complexity "simple"
+and the presbyopia class "none" are withheld (`''`, shown as "Incomplete" and "—") until both
+eyes have a sphere; plano is entered as 0. "Moderate" is marked "at least" (`provisional`)
+until then, and "complex" cannot rise. The low-priority flag in category `other` names the
+missing eye.
+
+Once an eye has a sphere, a blank cylinder, prism or addition means that none is prescribed,
+because a written prescription leaves these boxes empty. They are not reported as missing.
+
 ### Safety flags (computed independently of classification)
 
 | Flag | Trigger |
@@ -71,6 +82,7 @@ left (OS) eye.
 | `significant-change-from-prior` | sphere change > 1.00 D vs. previous prescription |
 | `ocular-pathology` | any positive ocular-health finding recorded |
 | `refer-ophthalmology` | clinician override flag |
+| `other` | an eye has no sphere |
 
 ## 4. Inputs and outputs
 

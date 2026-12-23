@@ -128,13 +128,13 @@ function emptyAssessment() {
 
 // ─── Label helpers (ported from engine/utils.ts) ──────────────────────
 
-/** Human-readable fitness-statement label. Never blank. */
+/** Human-readable fitness-statement label; "Incomplete" when none is chosen. */
 function fitnessStatementLabel(s) {
   switch (s) {
     case 'fit': return 'Fit for work';
     case 'may-be-fit': return 'May be fit for work — with adjustments';
     case 'not-fit': return 'Not fit for work';
-    default: return s || '';
+    default: return s || 'Incomplete';
   }
 }
 
@@ -145,7 +145,7 @@ function restrictionPriorityLabel(p) {
     case 'standard': return 'Standard';
     case 'restricted': return 'Restricted';
     case 'high-risk': return 'High-risk';
-    default: return p || '';
+    default: return p || 'Incomplete';
   }
 }
 

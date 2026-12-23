@@ -77,7 +77,7 @@ export function appropriatenessLabel(value: AppropriatenessBand | string): strin
     case 'usually-not-appropriate':
       return 'Usually not appropriate';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 
@@ -93,7 +93,7 @@ export function mriSafetyLabel(value: MriSafetyBand | string): string {
     case 'contraindicated':
       return 'Contraindicated';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 
@@ -109,7 +109,7 @@ export function contrastRenalLabel(value: ContrastRenalFlag | string): string {
     case 'unknown':
       return 'eGFR unknown';
     default:
-      return 'Not assessed';
+      return 'Incomplete';
   }
 }
 
@@ -247,4 +247,9 @@ export function calculateAge(dateOfBirth: string): number | null {
   const m = now.getMonth() - dob.getMonth();
   if (m < 0 || (m === 0 && now.getDate() < dob.getDate())) age--;
   return age >= 0 ? age : null;
+}
+
+/** A band reached before every question is answered is the least it can be. */
+export function atLeast(label: string, provisional: boolean): string {
+  return provisional ? `At least: ${label}` : label;
 }

@@ -19,7 +19,7 @@ pub struct Params {
     pub risk_category: String,
     /// Ten year risk percent.
     #[validate(range(min = -9999.9, max = 9999.9))]
-    pub ten_year_risk_percent: f64,
+    pub ten_year_risk_percent: Option<f64>,
     /// Heart age.
     pub heart_age: Option<i32>,
     /// Graded at.

@@ -18,11 +18,38 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 - **Instrument**: PCL-5 (PTSD Checklist for DSM-5) — 20 items scored 0-4
 - **Range**: 0-80 total score
-- **Categories**:
-  - Minimal (0-20): Below clinical concern
-  - Mild (21-32): Sub-threshold symptoms; monitor and offer support
-  - Moderate (33-37): Probable PTSD (≥33 is the recommended provisional cut-off); diagnostic interview recommended
-  - Severe (38-80): Clinically significant PTSD; trauma-focused therapy indicated
+- **Cut-off**: a total of 33 or more is at or above the provisional PTSD cut-off
+- **DSM-5 symptom pattern**: at least 1 B, 1 C, 2 D and 2 E items rated 2 or more
+- The two results are separate screening methods; either one leads to a
+  recommendation for a structured clinical interview
+- There are no published severity bands for the PCL-5, so the form gives none
+
+Rules for the engines:
+
+- `calculatePcl5(data)` is the entry function in both front ends.
+- `totalScore` is `null` until all 20 items are answered; `answeredTotal` is the
+  sum of the items answered so far. A cluster sub-score is `null` while one of
+  its items is unanswered.
+- `category` is `'Below cut-off'`, `'At or above cut-off'` or `''`. Unanswered
+  items can only raise the total, so "below" is withheld (shown as "Incomplete")
+  until every item is answered; "at or above" is shown as soon as the answers
+  reach 33, with `provisional: true`.
+- `probableDsm5Diagnosis` is `true` once the pattern is met, `false` once it
+  cannot be met, and `null` while it depends on unanswered items. It does not
+  need the cut-off to be reached.
+- Rules: `PCL-001` cut-off reached; `PCL-002` pattern met.
+- Flags: `FLAG-SELFHARM-001` (critical, item 16 rated 3 or more),
+  `FLAG-DISSOCIATION-001` (high, items 3 and 8 both 3 or more),
+  `FLAG-TRAUMA-ONGOING-001` (high), `FLAG-STRUCTURED-INTERVIEW-001` (medium,
+  either method positive), `FLAG-NOT-ASSESSED-001` (medium, nothing answered),
+  `FLAG-NOT-ASSESSED-002` (medium, counts the items answered),
+  `FLAG-TRAUMA-UNSPECIFIED-001` (medium). None waits for the other items.
+
+Source: Weathers et al. (2013), *The PTSD Checklist for DSM-5 (PCL-5)*, US
+National Center for PTSD,
+<https://www.ptsd.va.gov/professional/assessment/adult-sr/ptsd-checklist.asp>.
+The Center suggests a cut-off of 31-33, lower for screening and higher for a
+provisional diagnosis; this form uses 33.
 
 ## 4. Inputs and outputs
 

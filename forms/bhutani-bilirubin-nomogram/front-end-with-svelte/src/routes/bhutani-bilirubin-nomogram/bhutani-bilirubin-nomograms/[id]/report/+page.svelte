@@ -4,7 +4,10 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    riskZoneLabel,
+    recommendedAction,
+    riskZoneText,
+    thresholdStatus,
+    thresholdText,
     riskZoneColor,
     percentileBandLabel,
     gestationBandLabel,
@@ -74,11 +77,10 @@
   <main class="mx-16 px-4 py-6">
     <!-- Result banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskZoneColor(result.riskZone)}">
-      <div class="text-2xl font-bold">{riskZoneLabel(result.riskZone)}</div>
+      <div class="text-2xl font-bold">{riskZoneText(result)}</div>
       <div class="mt-2 text-sm font-semibold">
-        {percentileBandLabel(result.percentileBand)} · gestation band {gestationBandLabel(
-          result.gestationBand
-        )}
+        {#if result.riskZone !== null}{percentileBandLabel(result.percentileBand)} ·{/if}
+        gestation {gestationBandLabel(result.gestationBand)}
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
@@ -88,33 +90,7 @@
     <!-- Recommended action -->
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommended action</h2>
-      {#if result.riskZone === null}
-        <p class="text-sm text-base-content/80">
-          Both the age at measurement and the total serum bilirubin are required to assign a risk
-          zone. Record the missing input and re-classify.
-        </p>
-      {:else if result.aboveExchange}
-        <p class="text-sm text-base-content/80">
-          <strong>Medical emergency</strong>: the TSB is at or above the exchange-transfusion
-          threshold. Seek urgent senior / neonatal review, start intensive phototherapy immediately,
-          and prepare for exchange transfusion per local protocol.
-        </p>
-      {:else if result.abovePhototherapy}
-        <p class="text-sm text-base-content/80">
-          The TSB is <strong>at or above the phototherapy threshold</strong>. Start phototherapy per
-          the gestation-specific NICE chart and repeat the TSB within 4&ndash;6 hours.
-        </p>
-      {:else if result.riskZone === 'high' || result.riskZone === 'high-intermediate'}
-        <p class="text-sm text-base-content/80">
-          The TSB is <strong>below the treatment thresholds</strong> but in a higher-risk zone. Ensure
-          timely re-testing, closer surveillance, and review against the treatment thresholds.
-        </p>
-      {:else}
-        <p class="text-sm text-base-content/80">
-          The TSB is <strong>below the treatment thresholds</strong> and in a lower-risk zone. Interpret
-          in clinical context and re-test as indicated; this is a prediction, not a diagnosis.
-        </p>
-      {/if}
+      <p class="text-sm text-base-content/80">{recommendedAction(result)}</p>
     </div>
 
     <!-- Measurement and classification -->
@@ -147,17 +123,15 @@
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Phototherapy threshold</td>
             <td class="py-2">
-              {result.phototherapyThreshold === null
-                ? 'N/A'
-                : `${result.phototherapyThreshold} µmol/L`} — TSB
-              {result.abovePhototherapy ? 'at/above' : 'below'}
+              {thresholdText(result.phototherapyThreshold, result.provisional)} — TSB
+              {thresholdStatus(result.abovePhototherapy).toLowerCase()}
             </td>
           </tr>
           <tr class="border-b border-base-200 font-semibold">
             <td class="py-2 pr-4">Exchange-transfusion threshold</td>
             <td class="py-2">
-              {result.exchangeThreshold === null ? 'N/A' : `${result.exchangeThreshold} µmol/L`} — TSB
-              {result.aboveExchange ? 'at/above' : 'below'}
+              {thresholdText(result.exchangeThreshold, result.provisional)} — TSB
+              {thresholdStatus(result.aboveExchange).toLowerCase()}
             </td>
           </tr>
         </tbody>

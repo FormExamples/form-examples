@@ -16,7 +16,6 @@ CREATE TABLE return_to_work.return_to_work_grade_flag (
     flag_title VARCHAR(255) NOT NULL DEFAULT '',
     flag_category VARCHAR(40) NOT NULL DEFAULT ''
         CHECK (flag_category IN (
-            'safety-critical-role',
             'dvla-notifiable',
             'riddor-reportable',
             'phased-return-incomplete',
@@ -26,6 +25,16 @@ CREATE TABLE return_to_work.return_to_work_grade_flag (
             'pregnancy-no-mat-b1',
             'clinician-low-confidence',
             'equality-act-adjustment',
+            'Safety-critical role',
+            'DVLA',
+            'RIDDOR',
+            'Mental health',
+            'Phased return',
+            'Risk assessment',
+            'Occupational health',
+            'Maternity',
+            'Clinician confidence',
+            'Completeness',
             'other',
             '')),
     flag_priority VARCHAR(10) NOT NULL DEFAULT ''
@@ -56,7 +65,7 @@ COMMENT ON COLUMN return_to_work.return_to_work_grade_flag.flag_code IS
 COMMENT ON COLUMN return_to_work.return_to_work_grade_flag.flag_title IS
     'Human-readable flag title for display.';
 COMMENT ON COLUMN return_to_work.return_to_work_grade_flag.flag_category IS
-    'Flag category: safety-critical-role, dvla-notifiable, riddor-reportable, phased-return-incomplete, risk-assessment-required, long-term-absence, mental-health-no-followup, pregnancy-no-mat-b1, clinician-low-confidence, equality-act-adjustment, or other.';
+    'Flag category: dvla-notifiable, riddor-reportable, phased-return-incomplete, risk-assessment-required, long-term-absence, mental-health-no-followup, pregnancy-no-mat-b1, clinician-low-confidence, equality-act-adjustment, Safety-critical role, DVLA, RIDDOR, Mental health, Phased return, Risk assessment, Occupational health, Maternity, Clinician confidence, Completeness, or other.';
 COMMENT ON COLUMN return_to_work.return_to_work_grade_flag.flag_priority IS
     'Flag priority: low, medium, or high.';
 COMMENT ON COLUMN return_to_work.return_to_work_grade_flag.flag_evidence IS

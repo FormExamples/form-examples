@@ -95,13 +95,41 @@ fn grades_a_moderate_cardiac_finding_as_recommended_follow_up() {
 }
 
 #[test]
-fn classifies_a_response_with_no_clinical_summary_as_inconclusive() {
+fn withholds_no_abnormality_while_the_clinical_summary_is_missing() {
     let mut r = create_no_abnormality_response();
     r.clinical_summary = String::new();
     let g = calculate_grade(&r);
+    assert_eq!(g.response_classification, "");
+    assert_eq!(g.severity, "");
+    assert_eq!(g.follow_up_urgency, "");
+    assert_eq!(g.recommendation, "");
+}
+
+#[test]
+fn classifies_a_complete_response_with_diagnosis_other_as_inconclusive() {
+    let mut r = create_no_abnormality_response();
+    r.non_cardiac_cause = false;
+    r.primary_diagnosis_category = "other".to_string();
+    let g = calculate_grade(&r);
     assert_eq!(g.response_classification, "inconclusive");
+    assert_eq!(g.severity_category, "indeterminate");
     assert_eq!(g.follow_up_urgency, "recommended");
     assert_eq!(g.recommendation, "further-investigation");
+}
+
+#[test]
+fn withholds_severity_for_a_cardiac_diagnosis_with_no_finding_behind_it() {
+    let mut r = create_no_abnormality_response();
+    r.non_cardiac_cause = false;
+    r.primary_diagnosis_category = "valve-disease".to_string();
+    let g = calculate_grade(&r);
+    assert_eq!(g.response_classification, "cardiac-condition");
+    assert_eq!(g.severity, "");
+    assert_eq!(g.follow_up_urgency, "");
+    assert!(g.flags.iter().any(|f| {
+        f.description
+            .contains("structured finding behind the cardiac diagnosis")
+    }));
 }
 
 #[test]

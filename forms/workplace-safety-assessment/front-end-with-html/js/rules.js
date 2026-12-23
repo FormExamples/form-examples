@@ -458,4 +458,14 @@ const safetyRules = [
   }
 ];
 
-export { safetyRules };
+/** Checklist rules with no answer yet, grouped by category: "Fire Safety WS-025, WS-028". */
+function unansweredChecklistItems(data) {
+  const groups = new Map();
+  for (const rule of safetyRules) {
+    if (rule.evaluate(data) !== 0) continue;
+    groups.set(rule.category, [...(groups.get(rule.category) ?? []), rule.id]);
+  }
+  return [...groups].map(([category, ids]) => `${category} ${ids.join(', ')}`);
+}
+
+export { safetyRules, unansweredChecklistItems };

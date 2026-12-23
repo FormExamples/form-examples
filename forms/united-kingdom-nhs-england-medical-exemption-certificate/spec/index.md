@@ -23,9 +23,71 @@ Full design description: [`index.md`](../index.md).
 
 In scope: the schema, scoring engine, four front-ends (form + dashboard, each in HTML and SvelteKit), and the Rust full-stack crate listed in §5. Out of scope: hosted deployment, authentication, multi-tenancy.
 
-## 3. Scoring system
+## 3. Eligibility rules
 
-See [`index.md`](../index.md) for the scoring instrument, ranges, and categories applicable to this form.
+There is no score. `evaluateFp92a(data)` decides one application.
+
+**Each selected condition** is `confirmed`, `excluded`, or `needs-detail`,
+according to the published wording:
+
+| Condition | Confirmed when | Excluded when |
+| --- | --- | --- |
+| Permanent fistula | site and appliance or dressing given | — |
+| Hypoadrenalism | specific substitution therapy is essential | it is not |
+| Diabetes insipidus, other hypopituitarism | selected | — |
+| Diabetes mellitus | treatment is more than diet | treated by diet alone |
+| Hypoparathyroidism, myasthenia gravis | selected | — |
+| Myxoedema | thyroid hormone replacement is needed | it is not |
+| Epilepsy | continuous anticonvulsive therapy is needed | it is not |
+| Continuing physical disability | cannot go out without help, and permanent | either answer is "no" |
+| Cancer | treatment phase given and histology confirmed | — |
+
+Any other state is `needs-detail`. Asking for confirmed histology is this
+form's own rule; the published wording does not ask for it.
+
+**Required parts** (`missingItems`): practitioner name, registration body and
+number, practice name, date of completion, patient name, date of birth, address
+and postcode, 10-digit NHS number, full-time education when aged 16 to 18,
+pregnancy status unless sex is male, confirmed access to the medical records, and
+the practitioner's signature.
+
+**Outcome**, first match wins:
+
+1. Pregnant or within 12 months after birth (`redirectTo` `FW8`), or aged under
+   16, 60 or over, or 16 to 18 in full-time education (`age-exemption`):
+   `ineligible`, because the patient has another route.
+2. At least one confirmed condition: `eligible` when no required part is missing,
+   otherwise `''`, shown as "Incomplete". An unsigned application is never
+   called eligible.
+3. A condition needs detail: `requires-clarification`.
+4. Only excluded conditions: `ineligible`.
+5. No condition selected: `ineligible` when no required part is missing,
+   otherwise `''`, "Incomplete".
+
+One confirmed condition is enough: an excluded condition on the same form is
+reported but does not cancel it. `validFrom` is the date of completion and
+`validUntil` five years later, only when eligible.
+
+**Rule IDs.** `FP92A-COMP-*` (missing part, high), `FP92A-DISQ-*` (exclusion,
+high), `FP92A-REDIRECT-*` (pregnancy high, age medium), `FP92A-DETAIL-*`
+(detail missing, medium), `FP92A-RENEWAL-*` (medium), `FP92A-ELIG-*` (low).
+
+| Flag | Priority |
+| --- | --- |
+| `FLAG-MISSING-NHS-NUMBER`, `FLAG-MISSING-SIGNATURE` | high |
+| `FLAG-DIET-ONLY-DIABETES`, `FLAG-TEMPORARY-DISABILITY` | high |
+| `FLAG-PREGNANCY-FW8` | high |
+| `FLAG-AGE-EXEMPTION-60-PLUS`, `-UNDER-16`, `-16-18-EDUCATION` | medium |
+| `FLAG-ACTIVE-CERTIFICATE-EXISTS` | medium |
+| `FLAG-CONDITION-DETAIL` | medium |
+| `FLAG-INCOMPLETE` (names the missing parts) | medium |
+
+Both front-ends hold the same flat object, one key per question
+(`emptyApplication()`).
+
+**Source.** NHS Business Services Authority, knowledge base article KA-03753,
+list of conditions for a medical exemption certificate; Regulations 2015
+(SI 2015/570). See `doc/regulatory-framework.md`.
 
 ## 4. Inputs and outputs
 

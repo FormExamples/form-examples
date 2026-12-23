@@ -26,7 +26,10 @@ const MIMIC_FIELDS: [keyof Mimics, string][] = [
  * Rows mirror the `recognition_of_stroke_in_the_emergency_room_grade_flag` SQL
  * table (flag_id, category, priority, description, suggested_action).
  */
-export function detectFlaggedIssues(data: AssessmentData, rosierScore: number): FlaggedIssue[] {
+export function detectFlaggedIssues(
+  data: AssessmentData,
+  rosierScore: number | null
+): FlaggedIssue[] {
   const flags: FlaggedIssue[] = [];
 
   const glucose = data.precondition.bloodGlucose;
@@ -36,13 +39,33 @@ export function detectFlaggedIssues(data: AssessmentData, rosierScore: number): 
     ([, label]) => label
   );
 
+  const missing: string[] = [];
+  if (glucose === null) missing.push('blood glucose');
+  for (const [field, label] of MIMIC_FIELDS) {
+    if (data.mimics[field] === '') missing.push(label);
+  }
+  for (const [field, label] of SIGN_FIELDS) {
+    if (data.signs[field] === '') missing.push(label);
+  }
+
+  // While the total is withheld, the known answers still justify a flag.
+  const mimicsPresent = MIMIC_FIELDS.filter(([field]) => data.mimics[field] === 'yes').length;
+  const score = rosierScore ?? signsPresent.length - mimicsPresent;
+  const signed = score > 0 ? `+${score}` : String(score);
+
   // ─── Activate stroke pathway (HIGH) ─────────────────────────
-  if (rosierScore > 0) {
+  if (score > 0) {
+    const basis =
+      rosierScore === null
+        ? `score so far ${signed}`
+        : missing.length > 0
+          ? `score at least ${signed}`
+          : `score ${signed}`;
     flags.push({
       id: 'F-ACTIVATE-STROKE-PATHWAY-001',
       category: 'activate-stroke-pathway',
       priority: 'high',
-      description: `Positive ROSIER screen (score ${rosierScore > 0 ? '+' : ''}${rosierScore}) — stroke likely; time is brain`,
+      description: `Positive ROSIER screen (${basis}) — stroke likely; time is brain`,
       suggestedAction:
         'Activate the acute stroke pathway: urgent stroke-team referral, immediate CT / imaging, and start the thrombolysis / reperfusion clock.'
     });
@@ -76,26 +99,22 @@ export function detectFlaggedIssues(data: AssessmentData, rosierScore: number): 
   }
 
   // ─── Clinical suspicion override (MEDIUM) ───────────────────
-  if (rosierScore <= 0 && signsPresent.length > 0) {
+  if (score <= 0 && signsPresent.length > 0) {
+    const basis =
+      rosierScore === null
+        ? `Score so far is ${signed}, not above 0,`
+        : `Stroke unlikely by score (${signed})`;
     flags.push({
       id: 'F-CLINICAL-SUSPICION-OVERRIDE-001',
       category: 'clinical-suspicion-override',
       priority: 'medium',
-      description: `Stroke unlikely by score (${rosierScore}) yet focal sign(s) recorded: ${signsPresent.join(', ')}`,
+      description: `${basis} yet focal sign(s) recorded: ${signsPresent.join(', ')}`,
       suggestedAction:
         'Stroke is not excluded — consider mimics and alternative diagnoses, and escalate if clinical suspicion of stroke remains.'
     });
   }
 
   // ─── Incomplete assessment (LOW) ────────────────────────────
-  const missing: string[] = [];
-  if (glucose === null) missing.push('blood glucose');
-  for (const [field, label] of MIMIC_FIELDS) {
-    if (data.mimics[field] === '') missing.push(label);
-  }
-  for (const [field, label] of SIGN_FIELDS) {
-    if (data.signs[field] === '') missing.push(label);
-  }
   if (missing.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-ASSESSMENT-001',

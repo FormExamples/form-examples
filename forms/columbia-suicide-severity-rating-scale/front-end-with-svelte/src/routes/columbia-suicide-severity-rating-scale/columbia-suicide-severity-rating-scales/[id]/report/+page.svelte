@@ -4,7 +4,8 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    riskTierLabel,
+    behaviourSummary,
+    riskTierDisplay,
     riskTierColor,
     ideationLevelLabel,
     priorityLabel,
@@ -116,7 +117,7 @@
   <main class="mx-16 px-4 py-6">
     <!-- Risk-tier banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskTierColor(result.riskTier)}">
-      <div class="text-3xl font-bold">{riskTierLabel(result.riskTier)}</div>
+      <div class="text-3xl font-bold">{riskTierDisplay(result)}</div>
       <div class="mt-2 text-sm font-semibold">{ideationLevelLabel(result.ideationLevel)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
@@ -128,11 +129,7 @@
       <h2 class="mb-2 text-lg font-bold text-base-content">Management recommendation</h2>
       <p class="text-sm text-base-content/80">{result.managementRecommendation}</p>
       <p class="mt-2 text-sm text-base-content/70">
-        {result.suicidalBehaviourPresent
-          ? result.recentBehaviour
-            ? 'Suicidal behaviour present, within the past 3 months.'
-            : 'Suicidal behaviour present, more than 3 months ago / lifetime.'
-          : 'No suicidal behaviour recorded.'}
+        {behaviourSummary(result)}
         {result.highLethality ? ' High-lethality attempt recorded.' : ''}
       </p>
     </div>

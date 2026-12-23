@@ -1,12 +1,14 @@
+import { missingInputs } from './rules.js';
+
 // Flagged-issue detection (red flags). Independent of the total TIMI score
 // (which the grader produces), this module raises clinician-facing safety flags
 // per spec §5:
 //
-//   - High-risk score (high)             — timiScore >= 5
+//   - High-risk score (high)             — at least 5 points
 //   - Positive troponin with ST dev (high) — positiveCardiacMarker == 'yes' && stDeviation == 'yes'
 //   - Positive cardiac marker (high)     — positiveCardiacMarker == 'yes'
 //   - ST deviation (medium)              — stDeviation == 'yes'
-//   - Intermediate-risk score (medium)   — timiScore 2-4
+//   - Intermediate-risk score (medium)   — 2 to 4 points
 //   - Incomplete assessment (low)        — any of the seven criterion inputs missing ('')
 //
 // Rows here mirror the
@@ -20,23 +22,25 @@
 
 /**
  * @param {AssessmentData} data
- * @param {number} timiScore  - total 0-7 from the grader
+ * @param {Pick<import('./types.js').GradingResult, 'minimumScore' | 'complete' | 'riskBand'>} grade
  * @returns {FlaggedIssue[]}
  */
-function detectFlaggedIssues(data, timiScore) {
+function detectFlaggedIssues(data, grade) {
   /** @type {FlaggedIssue[]} */
   const flags = [];
 
+  const { minimumScore, complete } = grade;
+  const atLeast = complete ? '' : 'at least ';
   const stDeviation = data.investigations.stDeviation;
   const marker = data.investigations.positiveCardiacMarker;
 
   // ─── High-risk score (HIGH) ─────────────────────────────────
-  if (timiScore >= 5) {
+  if (minimumScore >= 5) {
     flags.push({
       id: 'F-HIGH-RISK-SCORE-001',
-      category: 'high-risk-score',
+      category: 'high-score-early-invasive',
       priority: 'high',
-      description: `High TIMI score (${timiScore} of 7) — high 14-day risk of death, MI, or urgent revascularisation`,
+      description: `High TIMI score (${atLeast}${minimumScore} of 7) — high 14-day risk of death, MI, or urgent revascularisation`,
       suggestedAction:
         'Pursue an early invasive strategy with urgent cardiology / coronary-care involvement and intensified antithrombotic therapy.'
     });
@@ -46,7 +50,7 @@ function detectFlaggedIssues(data, timiScore) {
   if (marker === 'yes' && stDeviation === 'yes') {
     flags.push({
       id: 'F-MARKER-WITH-ST-DEVIATION-001',
-      category: 'marker-with-st-deviation',
+      category: 'positive-troponin-st-deviation',
       priority: 'high',
       description:
         'Positive cardiac marker with ST deviation — objective evidence of NSTEMI with a dynamic ECG change',
@@ -82,32 +86,27 @@ function detectFlaggedIssues(data, timiScore) {
   }
 
   // ─── Intermediate-risk score (MEDIUM) ───────────────────────
-  if (timiScore >= 2 && timiScore <= 4) {
+  if (minimumScore >= 2 && minimumScore <= 4) {
     flags.push({
       id: 'F-INTERMEDIATE-RISK-SCORE-001',
-      category: 'intermediate-risk-score',
+      category: 'intermediate-score',
       priority: 'medium',
-      description: `Intermediate TIMI score (${timiScore} of 7) — an early invasive strategy should be considered`,
+      description: `Intermediate TIMI score (${atLeast}${minimumScore} of 7) — an early invasive strategy should be considered`,
       suggestedAction:
         'Admit for observation with guideline-directed medical therapy; consider an early invasive strategy and cardiology review.'
     });
   }
 
   // ─── Incomplete assessment (LOW) ────────────────────────────
-  const missing = [];
-  if (data.riskProfile.ageOver65 === '') missing.push('age >= 65');
-  if (data.riskProfile.threeOrMoreCadRiskFactors === '') missing.push('>= 3 coronary risk factors');
-  if (data.cardiacHistory.knownCadStenosis === '') missing.push('known CAD (stenosis >= 50%)');
-  if (data.cardiacHistory.aspirinUsePrior7Days === '') missing.push('aspirin use in prior 7 days');
-  if (data.presentation.twoOrMoreAnginaEpisodes24h === '') missing.push('>= 2 anginal episodes in 24 h');
-  if (data.investigations.stDeviation === '') missing.push('ST deviation');
-  if (data.investigations.positiveCardiacMarker === '') missing.push('positive cardiac marker');
+  const missing = missingInputs(data);
   if (missing.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-ASSESSMENT-001',
       category: 'incomplete-assessment',
       priority: 'low',
-      description: `Missing criterion input(s): ${missing.join(', ')} — the score may understate risk`,
+      description: `Missing criterion input(s): ${missing.join(', ')} — ${
+        grade.riskBand === '' ? 'the risk band is withheld' : 'the score may understate risk'
+      }`,
       suggestedAction:
         'Record the missing criterion(s) and re-score.'
     });

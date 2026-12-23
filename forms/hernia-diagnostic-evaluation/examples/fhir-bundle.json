@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:hernia-diagnostic-evaluation",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:hernia-diagnostic-evaluation",
                   "code": "name",
                   "display": "Name"
                 }
@@ -271,7 +259,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Hernia Diagnostic Evaluation grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Hernia Type: inguinal; Hernia Subtype: direct; Ehs Classification: Example Ehs Classification; Ehs Size Grade: 1; Reducibility Status: reducible; Computed Urgency: routine; Final Urgency: routine; Override Reason: Example text.; Recommendation: watchful-waiting; Clinician Notes: Example text.; Signed By Name: Example; Signed At: 2026-04-09T10:00:00+00:00"
+        "summary": "Hernia Type: inguinal; Hernia Subtype: direct; Ehs Classification: Example Ehs Classification; Ehs Size Grade: 1; Reducibility Status: reducible; Computed Urgency: routine; Final Urgency: routine; Override Reason: Example text.; Recommendation: watchful-waiting; Clinician Notes: Example text.; Signed By Name: Example; Signed At: 2026-04-09T10:00:00+00:00"
       }
     },
     {

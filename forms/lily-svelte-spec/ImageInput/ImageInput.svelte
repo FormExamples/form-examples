@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { buttonActivation } from "../Button/disabled-activation";
     import type { SvelteHTMLElements } from "svelte/elements";
     // ImageInput component
     //
@@ -83,5 +82,4 @@
     {height}
     {disabled}
     {...restProps}
-    {...buttonActivation(restProps, disabled)}
 />

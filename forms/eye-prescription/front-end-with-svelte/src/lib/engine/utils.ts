@@ -10,8 +10,18 @@ export function complexityLabel(c: Complexity): string {
     case 'complex':
       return 'Complex';
     default:
-      return 'Not classified';
+      return 'Incomplete';
   }
+}
+
+/** The effective complexity as shown: the prescriber's override, else the computed grade. */
+export function complexityDisplay(
+  override: Complexity,
+  result: { complexity: Complexity; provisional: boolean }
+): string {
+  if (override !== '') return complexityLabel(override);
+  const label = complexityLabel(result.complexity);
+  return result.provisional ? `At least: ${label}` : label;
 }
 
 /** Lily token colour triple for a prescription-complexity grade. */
@@ -64,7 +74,7 @@ export function lensTypeLabel(t: string): string {
 
 /** Title-case a hyphenated classification token (e.g. `high-myopia` → `High myopia`). */
 export function classLabel(c: string): string {
-  if (!c || c === 'none') return '—';
+  if (!c) return '—';
   return c.replace(/-/g, ' ');
 }
 

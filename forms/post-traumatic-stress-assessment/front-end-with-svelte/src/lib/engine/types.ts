@@ -71,13 +71,15 @@ export interface AssessmentData {
 // Grading result types
 // ──────────────────────────────────────────────
 
-export type SeverityCategory = 'Minimal' | 'Mild' | 'Moderate' | 'Severe';
+/** Total against the provisional PTSD cut-off; '' while unanswered items could change it. */
+export type CutOffCategory = 'Below cut-off' | 'At or above cut-off' | '';
 
+/** `null` for a cluster with an unanswered item. */
 export interface ClusterScores {
-  b: number;
-  c: number;
-  d: number;
-  e: number;
+  b: number | null;
+  c: number | null;
+  d: number | null;
+  e: number | null;
 }
 
 export interface FiredRule {
@@ -91,14 +93,21 @@ export interface AdditionalFlag {
   id: string;
   category: string;
   message: string;
-  priority: 'high' | 'medium' | 'low';
+  priority: 'critical' | 'high' | 'medium' | 'low';
 }
 
 export interface GradingResult {
-  totalScore: number; // 0-80
-  category: SeverityCategory;
-  probableDsm5Diagnosis: boolean; // cluster thresholds met at item-level ≥ 2
+  /** 0-80, or `null` until all 20 items are answered. */
+  totalScore: number | null;
+  /** Sum of the items answered so far. */
+  answeredTotal: number;
+  category: CutOffCategory;
+  /** The cut-off is already reached although items are unanswered. */
+  provisional: boolean;
+  /** DSM-5 symptom pattern; `null` while it depends on unanswered items. */
+  probableDsm5Diagnosis: boolean | null;
   clusterScores: ClusterScores;
+  answeredCount: number;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

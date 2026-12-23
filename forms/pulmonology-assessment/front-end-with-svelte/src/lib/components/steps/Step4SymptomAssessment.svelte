@@ -1,5 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import { catImpactLabel } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -26,17 +27,7 @@
     { value: 'copious', label: 'Copious / large amounts' }
   ];
 
-  const catImpact = $derived(
-    s.catScore === null
-      ? ''
-      : s.catScore < 10
-        ? 'Low impact'
-        : s.catScore < 20
-          ? 'Medium impact'
-          : s.catScore < 30
-            ? 'High impact'
-            : 'Very high impact'
-  );
+  const catImpact = $derived(catImpactLabel(s.catScore));
 </script>
 
 <Fieldset legend="Symptom Assessment">

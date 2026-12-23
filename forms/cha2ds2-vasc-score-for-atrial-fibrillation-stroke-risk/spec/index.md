@@ -82,21 +82,30 @@ sexPoint                    = sex == 'female'                         ? 1 : 0
 cha2ds2VascScore = congestiveHeartFailurePoint + hypertensionPoint + agePoint
                  + diabetesPoint + strokePoint + vascularDiseasePoint + sexPoint  // 0..9
 
-riskBand =
-    (sex == 'male'   && cha2ds2VascScore == 0)                       ? 'low'
-  | (sex == 'female' && cha2ds2VascScore == 1)                       ? 'low'    // sex point only
-  | (sex == 'male'   && cha2ds2VascScore == 1)                       ? 'intermediate'
-  | otherwise                                                        ? 'high'
+riskBand = cha2ds2VascScore - sexPoint == 0 ? 'low'           // 0, or 1 from sex alone
+         : cha2ds2VascScore == 1           ? 'intermediate'  // one risk factor, no sex point
+         :                                   'high'          // 2 or more
 
-annualStrokeRatePercent = LOOKUP[cha2ds2VascScore]   // 0..9 → 0.2,1.3,2.2,3.2,4.0,6.7,9.8,9.6,6.7,15.2
+annualStrokeRatePercent = LOOKUP[cha2ds2VascScore]   // 0..9 → 0,1.3,2.2,3.2,4.0,6.7,9.8,9.6,6.7,15.2
 ```
 
 - `annualStrokeRatePercent` is a fixed lookup table indexed by total score, from
-  Lip *et al.* (*Chest* 2010) adjusted annual stroke rates.
+  Lip *et al.* *Stroke* 2010;41:2731–2738 (adjusted annual rates). The bands
+  follow NICE NG196: offer anticoagulation at 2 or more, consider it for a man at
+  1. The 2020 ESC guideline puts a woman at 2 in the "consider" group instead.
 - `anticoagulationRecommendation` mirrors the risk band: `none` (low),
   `consider` (intermediate), `recommended` (high).
-- A missing enum input is treated as `no` (criterion absent) and raises a
-  data-completeness flag; a missing `ageYears` scores 0 for age and flags.
+- **Unanswered items** ([`/spec/incomplete-assessment`](../../../spec/incomplete-assessment/index.md)).
+  An
+  unanswered criterion scores 0. That gives `minimumScore`, the
+  least severe result still possible. `cha2ds2VascScore` is `null` until every item is
+  answered. If `minimumScore` still falls in the low band, `riskBand` and the
+  recommendation are withheld (`''`, shown "Incomplete"). If it already falls in a
+  higher band, that band is shown and `provisional` is true ("at least"). The
+  annual rate is `null` until the total is final. The female-sex flag needs a
+  complete form.
+- **Worked case.** A woman of 76 (2 + 1) with hypertension (1) and diabetes (1)
+  scores 5: high risk, 6.7% a year.
 
 ## 5. Flagged issues (red flags)
 
@@ -115,7 +124,7 @@ Emitted independently of the total, each with a priority:
 - **Female sex modifier** (low) — `sex == 'female'` and total is 1: score driven
   by sex alone; manage as low risk, no anticoagulation for sex category alone.
 - **Incomplete assessment** (low) — any criterion input or `ageYears` missing:
-  score may misstate risk; complete all fields.
+  the band is withheld or may understate risk; complete all fields.
 
 ## 6. Inputs and outputs
 
@@ -134,10 +143,13 @@ and time fields default to `null`.
   strokePoint: 0 | 2;
   vascularDiseasePoint: 0 | 1;
   sexPoint: 0 | 1;
-  cha2ds2VascScore: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
-  riskBand: 'low' | 'intermediate' | 'high';
-  annualStrokeRatePercent: number;
-  anticoagulationRecommendation: 'none' | 'consider' | 'recommended';
+  cha2ds2VascScore: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | null;  // null until complete
+  minimumScore: number;                // unanswered criteria counted as 0
+  complete: boolean;
+  provisional: boolean;                // incomplete, already above low
+  riskBand: '' | 'low' | 'intermediate' | 'high';  // '' = withheld
+  annualStrokeRatePercent: number | null;
+  anticoagulationRecommendation: '' | 'none' | 'consider' | 'recommended';
   firedCriteria: FiredCriterion[];
   flaggedIssues: FlaggedIssue[];
 }

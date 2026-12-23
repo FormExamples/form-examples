@@ -1,7 +1,12 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateApgarGrade } from '#lib/engine/apgar-grader.js';
-  import { bandColor, bandLabel, trendLabel } from '#lib/engine/utils.js';
+  import {
+    bandColor,
+    timepointBandText,
+    timepointTotalText,
+    trendLabel
+  } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -41,9 +46,9 @@
           <span
             class="inline-block rounded-full border px-3 py-1 text-xs font-bold {bandColor(g.band)}"
           >
-            {g.timepointMinutes == null ? '?' : g.timepointMinutes} min: {g.total}/10 — {bandLabel(
-              g.band
-            )}
+            {g.timepointMinutes == null ? '?' : g.timepointMinutes} min: {timepointTotalText(
+              g
+            )}{g.band === '' ? '' : ` — ${timepointBandText(g)}`}
           </span>
         {/each}
         <span class="text-sm text-base-content/70">Trend: {trendLabel(grade.trend)}</span>

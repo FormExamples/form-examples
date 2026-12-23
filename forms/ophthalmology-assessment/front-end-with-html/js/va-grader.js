@@ -1,4 +1,5 @@
-import { vaRules } from './va-rules.js';
+import { snellenToDecimal } from './types.js';
+import { unansweredVisionItems, vaRules } from './va-rules.js';
 
 // Visual Acuity grader. Pure functions: take an `AssessmentData` object,
 // evaluate every VA rule, and return the worst grade plus the list of fired
@@ -12,6 +13,7 @@ import { vaRules } from './va-rules.js';
 
 /** VA grade severity ordering for comparison. */
 const gradeOrder = {
+  '': 0,
   normal: 0,
   mild: 1,
   moderate: 2,
@@ -46,14 +48,24 @@ function calculateVisualAcuityGrade(data) {
   }
 
   /** @type {VAGrade} */
-  let vaGrade = 'normal';
+  let worst = 'normal';
   if (firedRules.length > 0) {
-    vaGrade = firedRules.reduce((worst, rule) => {
-      return gradeOrder[rule.grade] > gradeOrder[worst] ? rule.grade : worst;
+    worst = firedRules.reduce((max, rule) => {
+      return gradeOrder[rule.grade] > gradeOrder[max] ? rule.grade : max;
     }, /** @type {VAGrade} */ ('normal'));
   }
 
-  return { vaGrade, firedRules };
+  // Findings other than acuity reach "moderate" at most, so a moderate grade can
+  // only get worse while neither eye has a readable acuity.
+  const va = data.visualAcuity;
+  const noAcuity =
+    snellenToDecimal(va.distanceVaRightCorrected) === null &&
+    snellenToDecimal(va.distanceVaLeftCorrected) === null;
+  const incomplete = unansweredVisionItems(data).length > 0;
+  const provisional = (incomplete && worst === 'mild') || (noAcuity && worst === 'moderate');
+  const vaGrade = incomplete && worst === 'normal' ? '' : worst;
+
+  return { vaGrade, provisional, firedRules };
 }
 
 export { calculateVisualAcuityGrade };

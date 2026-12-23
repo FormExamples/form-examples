@@ -5,7 +5,7 @@ import { calculateAge } from './utils';
  * Declarative ASA grading rules.
  * Each rule evaluates patient data and returns true if the condition is present.
  * The ASA grade is determined by the highest-grade rule that fires.
- * ASA I is the default when no rules fire (healthy patient).
+ * ASA I is the default when no rules fire and every scored item is answered.
  */
 export const asaRules: ASARule[] = [
   // ─── CARDIOVASCULAR ──────────────────────────────────────
@@ -39,9 +39,8 @@ export const asaRules: ASARule[] = [
     description: 'Recent myocardial infarction (<3 months)',
     grade: 4,
     evaluate: (d) =>
-      d.cardiovascular.recentMI === 'yes' &&
-      d.cardiovascular.recentMIWeeks !== null &&
-      d.cardiovascular.recentMIWeeks < 12
+      // A recent heart attack with no week count is treated as within 3 months.
+      d.cardiovascular.recentMI === 'yes' && (d.cardiovascular.recentMIWeeks ?? 0) < 12
   },
   {
     id: 'CV-005',
@@ -88,6 +87,15 @@ export const asaRules: ASARule[] = [
     description: 'Pacemaker/ICD in situ',
     grade: 2,
     evaluate: (d) => d.cardiovascular.pacemaker === 'yes'
+  },
+
+  {
+    id: 'CV-011',
+    system: 'Cardiovascular',
+    description: 'Myocardial infarction more than 3 months ago',
+    grade: 3,
+    evaluate: (d) =>
+      d.cardiovascular.recentMI === 'yes' && (d.cardiovascular.recentMIWeeks ?? 0) >= 12
   },
 
   // ─── RESPIRATORY ─────────────────────────────────────────

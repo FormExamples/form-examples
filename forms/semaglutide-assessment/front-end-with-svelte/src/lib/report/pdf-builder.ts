@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions, Content } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { eligibilityLabel, calculateAge } from '#lib/engine/utils.js';
+import { eligibilityDisplay, calculateAge } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,20 +29,20 @@ export function buildPdfDocument(
     content: [
       // Title & Eligibility Status
       {
-        text: result.eligibilityStatus,
+        text: result.eligibilityStatus || 'Incomplete',
         fontSize: 24,
         bold: true,
         alignment: 'center',
         color:
           result.eligibilityStatus === 'Eligible'
             ? '#16a34a'
-            : result.eligibilityStatus === 'Conditional'
-              ? '#d97706'
-              : '#dc2626',
+            : result.eligibilityStatus === 'Ineligible'
+              ? '#dc2626'
+              : '#d97706',
         margin: [0, 0, 0, 4]
       },
       {
-        text: eligibilityLabel(result.eligibilityStatus),
+        text: eligibilityDisplay(result),
         fontSize: 14,
         alignment: 'center',
         color: '#4b5563',

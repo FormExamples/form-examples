@@ -1,7 +1,10 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { calculateMCASScore } from './symptom-grader.js';
 import { frequencyOptions, severityOptions } from './symptom-rules.js';
-import { emptyAssessment, emptySymptomDetail, mcasCategory, mcasCategoryClass } from './types.js';
+import {
+  emptyAssessment, emptySymptomDetail, mcasCategory, mcasCategoryClass, mcasCategoryText,
+  mcasScoreText, SCORE_NOTE
+} from './types.js';
 
 // Mast Cell Activation Syndrome (MCAS) Assessment - patient wizard
 // (vanilla JavaScript, no build).
@@ -912,6 +915,7 @@ function renderReport() {
   const {
     symptomScore,
     mcasCategory: catLabel,
+    provisional,
     organSystemsAffected,
     firedRules,
     additionalFlags,
@@ -966,9 +970,10 @@ function renderReport() {
 
       <h3>MCAS Symptom Score</h3>
       <p class="mcas-summary">
-        <span class="mcas-score-badge ${mcasCategoryClass(symptomScore)}">${symptomScore} / 40</span>
-        <span class="mcas-category">${esc(catLabel)} symptom burden</span>
+        <span class="mcas-score-badge ${mcasCategoryClass(symptomScore)}">${esc(mcasScoreText(symptomScore, provisional))}</span>
+        ${catLabel ? `<span class="mcas-category">${esc(mcasCategoryText(catLabel, provisional))}</span>` : ''}
       </p>
+      <p class="muted">${esc(SCORE_NOTE)}</p>
       <p class="systems-summary">
         Organ systems affected:
         <strong>${organSystemsAffected} of 5</strong>
@@ -997,6 +1002,7 @@ function submitForm() {
   const {
     symptomScore,
     mcasCategoryLabel,
+    provisional,
     organSystemsAffected,
     firedRules
   } = calculateMCASScore(state);
@@ -1004,6 +1010,7 @@ function submitForm() {
   lastResult = {
     symptomScore,
     mcasCategory: mcasCategoryLabel,
+    provisional,
     organSystemsAffected,
     firedRules,
     additionalFlags,

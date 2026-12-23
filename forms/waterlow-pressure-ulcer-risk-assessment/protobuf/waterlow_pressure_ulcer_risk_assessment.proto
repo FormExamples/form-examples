@@ -52,17 +52,6 @@ enum WaterlowPressureUlcerRiskAssessmentBuildWeightForHeightEnum {
   BUILDWEIGHTFORHEIGHT_BELOW_AVERAGE = 4;  // below-average
 }
 
-enum WaterlowPressureUlcerRiskAssessmentSkinTypeEnum {
-  SKINTYPE_UNSPECIFIED = 0;
-  SKINTYPE_HEALTHY = 1;  // healthy
-  SKINTYPE_TISSUE_PAPER = 2;  // tissue-paper
-  SKINTYPE_DRY = 3;  // dry
-  SKINTYPE_OEDEMATOUS = 4;  // oedematous
-  SKINTYPE_CLAMMY_PYREXIAL = 5;  // clammy-pyrexial
-  SKINTYPE_DISCOLOURED = 6;  // discoloured
-  SKINTYPE_BROKEN = 7;  // broken
-}
-
 enum WaterlowPressureUlcerRiskAssessmentContinenceEnum {
   CONTINENCE_UNSPECIFIED = 0;
   CONTINENCE_COMPLETE_CATHETERISED = 1;  // complete-catheterised
@@ -71,25 +60,26 @@ enum WaterlowPressureUlcerRiskAssessmentContinenceEnum {
   CONTINENCE_DOUBLY_INCONTINENT = 4;  // doubly-incontinent
 }
 
-enum WaterlowPressureUlcerRiskAssessmentMobilityEnum {
-  MOBILITY_UNSPECIFIED = 0;
-  MOBILITY_FULLY_MOBILE = 1;  // fully-mobile
-  MOBILITY_RESTLESS = 2;  // restless
-  MOBILITY_APATHETIC = 3;  // apathetic
-  MOBILITY_RESTRICTED = 4;  // restricted
-  MOBILITY_BEDBOUND = 5;  // bedbound
-  MOBILITY_CHAIRBOUND = 6;  // chairbound
+enum WaterlowPressureUlcerRiskAssessmentRecentWeightLossEnum {
+  RECENTWEIGHTLOSS_UNSPECIFIED = 0;
+  RECENTWEIGHTLOSS_NO = 1;  // no
+  RECENTWEIGHTLOSS_YES = 2;  // yes
+  RECENTWEIGHTLOSS_UNSURE = 3;  // unsure
 }
 
-enum WaterlowPressureUlcerRiskAssessmentTissueMalnutritionEnum {
-  TISSUEMALNUTRITION_UNSPECIFIED = 0;
-  TISSUEMALNUTRITION_NONE = 1;  // none
-  TISSUEMALNUTRITION_SMOKING = 2;  // smoking
-  TISSUEMALNUTRITION_ANAEMIA = 3;  // anaemia
-  TISSUEMALNUTRITION_PERIPHERAL_VASCULAR_DISEASE = 4;  // peripheral-vascular-disease
-  TISSUEMALNUTRITION_SINGLE_ORGAN_FAILURE = 5;  // single-organ-failure
-  TISSUEMALNUTRITION_MULTIPLE_ORGAN_FAILURE = 6;  // multiple-organ-failure
-  TISSUEMALNUTRITION_TERMINAL_CACHEXIA = 7;  // terminal-cachexia
+enum WaterlowPressureUlcerRiskAssessmentWeightLossAmountEnum {
+  WEIGHTLOSSAMOUNT_UNSPECIFIED = 0;
+  WEIGHTLOSSAMOUNT_V_0_5_TO_5_KG = 1;  // 0-5-to-5-kg
+  WEIGHTLOSSAMOUNT_V_5_TO_10_KG = 2;  // 5-to-10-kg
+  WEIGHTLOSSAMOUNT_V_10_TO_15_KG = 3;  // 10-to-15-kg
+  WEIGHTLOSSAMOUNT_OVER_15_KG = 4;  // over-15-kg
+  WEIGHTLOSSAMOUNT_UNSURE = 5;  // unsure
+}
+
+enum WaterlowPressureUlcerRiskAssessmentEatingPoorlyEnum {
+  EATINGPOORLY_UNSPECIFIED = 0;
+  EATINGPOORLY_NO = 1;  // no
+  EATINGPOORLY_YES = 2;  // yes
 }
 
 enum WaterlowPressureUlcerRiskAssessmentNeurologicalDeficitEnum {
@@ -98,14 +88,6 @@ enum WaterlowPressureUlcerRiskAssessmentNeurologicalDeficitEnum {
   NEUROLOGICALDEFICIT_MILD = 2;  // mild
   NEUROLOGICALDEFICIT_MODERATE = 3;  // moderate
   NEUROLOGICALDEFICIT_SEVERE = 4;  // severe
-}
-
-enum WaterlowPressureUlcerRiskAssessmentMajorSurgeryTraumaEnum {
-  MAJORSURGERYTRAUMA_UNSPECIFIED = 0;
-  MAJORSURGERYTRAUMA_NONE = 1;  // none
-  MAJORSURGERYTRAUMA_ORTHOPAEDIC_SPINAL = 2;  // orthopaedic-spinal
-  MAJORSURGERYTRAUMA_ON_TABLE_OVER_2H = 3;  // on-table-over-2h
-  MAJORSURGERYTRAUMA_ON_TABLE_OVER_6H = 4;  // on-table-over-6h
 }
 
 enum WaterlowPressureUlcerRiskAssessmentMedicationEnum {
@@ -136,13 +118,16 @@ message WaterlowPressureUlcerRiskAssessment {
   WaterlowPressureUlcerRiskAssessmentAgeBandEnum age_band = 13;  // VARCHAR(10)
   WaterlowPressureUlcerRiskAssessmentSexEnum sex = 14;  // VARCHAR(20)
   WaterlowPressureUlcerRiskAssessmentBuildWeightForHeightEnum build_weight_for_height = 15;  // VARCHAR(20)
-  WaterlowPressureUlcerRiskAssessmentSkinTypeEnum skin_type = 16;  // VARCHAR(20)
+  string skin_type = 16;  // VARCHAR(100) — max 100 chars
   WaterlowPressureUlcerRiskAssessmentContinenceEnum continence = 17;  // VARCHAR(30)
-  WaterlowPressureUlcerRiskAssessmentMobilityEnum mobility = 18;  // VARCHAR(20)
-  WaterlowPressureUlcerRiskAssessmentTissueMalnutritionEnum tissue_malnutrition = 19;  // VARCHAR(30)
-  WaterlowPressureUlcerRiskAssessmentNeurologicalDeficitEnum neurological_deficit = 20;  // VARCHAR(20)
-  WaterlowPressureUlcerRiskAssessmentMajorSurgeryTraumaEnum major_surgery_trauma = 21;  // VARCHAR(30)
-  WaterlowPressureUlcerRiskAssessmentMedicationEnum medication = 22;  // VARCHAR(50)
-  WaterlowPressureUlcerRiskAssessmentExistingPressureDamageEnum existing_pressure_damage = 23;  // VARCHAR(5)
-  string clinical_note = 24;  // TEXT
+  string mobility = 18;  // VARCHAR(100) — max 100 chars
+  WaterlowPressureUlcerRiskAssessmentRecentWeightLossEnum recent_weight_loss = 19;  // VARCHAR(10)
+  WaterlowPressureUlcerRiskAssessmentWeightLossAmountEnum weight_loss_amount = 20;  // VARCHAR(20)
+  WaterlowPressureUlcerRiskAssessmentEatingPoorlyEnum eating_poorly = 21;  // VARCHAR(5)
+  string tissue_malnutrition = 22;  // VARCHAR(150) — max 150 chars
+  WaterlowPressureUlcerRiskAssessmentNeurologicalDeficitEnum neurological_deficit = 23;  // VARCHAR(20)
+  string major_surgery_trauma = 24;  // VARCHAR(100) — max 100 chars
+  WaterlowPressureUlcerRiskAssessmentMedicationEnum medication = 25;  // VARCHAR(50)
+  WaterlowPressureUlcerRiskAssessmentExistingPressureDamageEnum existing_pressure_damage = 26;  // VARCHAR(5)
+  string clinical_note = 27;  // TEXT
 }

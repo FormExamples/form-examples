@@ -4,9 +4,12 @@ import { createEmptyAssessment } from '#lib/engine/factory.js';
 
 export const TOTAL_STEPS = 14;
 
-/** localStorage draft key for a given MEDIF id (defaults to `new`). */
+/**
+ * localStorage draft key for a given MEDIF id (defaults to `new`). v2: the assessment
+ * is flat, as in the HTML form; a v1 draft held one object per step.
+ */
 function storageKey(id: string): string {
-  return `medical-information-form-for-air-travel.front-end-with-svelte.${id || 'new'}.v1`;
+  return `medical-information-form-for-air-travel.front-end-with-svelte.${id || 'new'}.v2`;
 }
 
 /** A blank MEDIF with all fields at their unanswered defaults. */
@@ -71,7 +74,7 @@ class AssessmentStore {
    *
    * The data is merged in place (nested object identities preserved) rather
    * than reassigned, so step components that bind directly to a section
-   * (e.g. `store.data.passenger.firstName`) stay bound to live state.
+   * (e.g. `store.data.passengerName`) stay bound to live state.
    */
   loadForId(id: string, seed?: MedifAssessment) {
     const key = id || 'new';

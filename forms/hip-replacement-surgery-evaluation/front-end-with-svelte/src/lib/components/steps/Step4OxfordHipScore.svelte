@@ -6,6 +6,7 @@
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
   import { OHS_ITEMS } from '#lib/config/ohs-items.js';
+  import { ohsCategoryText, ohsTotalText } from '#lib/engine/grader.js';
   import { evaluationStore } from '#lib/stores/evaluation.svelte.js';
 
   const d = evaluationStore.data;
@@ -15,8 +16,9 @@
 <Fieldset legend="4. Oxford Hip Score">
   <p class="hint">
     Twelve items, each scored 0 (worst) to 4 (best); the total is 0–48, where 48 is the best
-    possible outcome. Running total: <strong>{result.ohsTotal} / 48</strong> ({result.ohsCategory ||
-      'not yet scored'}).
+    possible outcome. Running total: <strong>{ohsTotalText(result)}</strong> ({ohsCategoryText(
+      result
+    )}).
   </p>
 
   {#each OHS_ITEMS as item (item.key)}

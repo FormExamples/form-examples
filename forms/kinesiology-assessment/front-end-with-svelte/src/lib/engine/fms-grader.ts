@@ -1,78 +1,58 @@
-import type { AssessmentData, FiredRule } from './types';
-import { fmsPatterns } from './fms-rules';
-import { fmsCategory } from './utils';
+import type { AssessmentData, FiredRule, RiskBand } from './types';
+import { scorePatterns } from './fms-rules';
+import { fmsCategory, riskBand } from './utils';
 
 /**
  * Pure function: calculates the FMS score from patient movement screen data.
  * Returns the total score (0-21), its category label, and fired rules
  * for each pattern that contributed to the score.
  *
- * FMS Scoring:
- *   18-21 = Excellent
- *   14-17 = Good
- *   10-13 = Fair
- *    0-9  = Poor
+ *    0-14 = Increased injury risk (published threshold)
+ *   15-17 = Moderate injury risk
+ *   18-21 = Low injury risk
  *
  * For bilateral patterns (hurdle step, in-line lunge, shoulder mobility,
  * active straight leg raise, rotary stability), the lower of the left/right
- * scores is used. If pain is present during any movement, the score is 0.
+ * scores is used. Pain during a movement, or on its clearing test, sets that
+ * pattern to 0.
  */
-export function calculateFMS(data: AssessmentData): {
-  fmsScore: number;
+export function gradeFMS(data: AssessmentData): {
+  totalScore: number | null;
+  highestPossibleScore: number;
   fmsCategoryLabel: string;
+  riskBand: RiskBand;
+  provisional: boolean;
+  unansweredCount: number;
   firedRules: FiredRule[];
 } {
   const firedRules: FiredRule[] = [];
-  const p = data.fmsPatterns;
+  const patterns = scorePatterns(data.fmsPatterns);
 
-  const patternScores = [
-    p.deepSquat,
-    p.hurdleStep,
-    p.inLineLunge,
-    p.shoulderMobility,
-    p.activeStraightLegRaise,
-    p.trunkStabilityPushUp,
-    p.rotaryStability
-  ];
-
-  let fmsScore = 0;
-
-  for (let i = 0; i < patternScores.length; i++) {
-    const pattern = patternScores[i];
-    const definition = fmsPatterns[i];
-
-    // If pain during movement, score is 0
-    if (pattern.painDuringMovement) {
-      firedRules.push({
-        id: definition.id,
-        pattern: definition.pattern,
-        description: `Pain during ${definition.pattern} - score set to 0`,
-        score: 0
-      });
-      continue;
+  for (const { definition, score, zeroedBy } of patterns) {
+    if (score === null) continue;
+    let description = definition.description;
+    if (zeroedBy === 'pain') description = `Pain during ${definition.pattern} - score set to 0`;
+    if (zeroedBy === 'clearing') {
+      description = `Pain on the clearing test for ${definition.pattern} - score set to 0`;
     }
-
-    // For bilateral tests, use the lower of left/right scores
-    let effectiveScore: number | null = pattern.score;
-
-    if (pattern.leftScore !== null && pattern.rightScore !== null) {
-      effectiveScore = Math.min(pattern.leftScore, pattern.rightScore);
-    } else if (pattern.leftScore !== null || pattern.rightScore !== null) {
-      effectiveScore = pattern.leftScore ?? pattern.rightScore;
-    }
-
-    if (effectiveScore !== null) {
-      firedRules.push({
-        id: definition.id,
-        pattern: definition.pattern,
-        description: definition.description,
-        score: effectiveScore
-      });
-      fmsScore += effectiveScore;
-    }
+    firedRules.push({ id: definition.id, pattern: definition.pattern, description, score });
   }
 
-  const fmsCategoryLabel = fmsCategory(fmsScore);
+  // A lower score is worse, so an incomplete screen is judged on the highest score
+  // still possible. That can prove a raised risk, but it cannot prove a low one.
+  const unansweredCount = patterns.filter((p) => !p.complete).length;
+  const highestPossibleScore = patterns.reduce((sum, p) => sum + p.highest, 0);
+  const complete = unansweredCount === 0;
+  const best = riskBand(highestPossibleScore);
+  const band = complete || best !== 'low-risk' ? best : '';
 
-  return { fmsScore, fmsCategoryLabel, firedRules };
+  return {
+    totalScore: complete ? highestPossibleScore : null,
+    highestPossibleScore,
+    fmsCategoryLabel: band === '' ? '' : fmsCategory(highestPossibleScore),
+    riskBand: band,
+    provisional: !complete && band !== '',
+    unansweredCount,
+    firedRules
+  };
 }

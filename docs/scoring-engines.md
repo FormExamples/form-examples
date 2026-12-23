@@ -2,8 +2,10 @@
 
 Every form has a **pure** grading engine: given a filled assessment it returns a
 grade, the audit trail of rules that fired, and any safety flags — with **no side
-effects, no I/O, no network**. The same logic is implemented three times (vanilla
-JS, TypeScript, Rust) and kept in agreement by shared golden vectors.
+effects, no I/O, no network**. The same logic is implemented twice, in vanilla JS
+and in TypeScript, and `bin/test-engine-parity` fails when the two disagree. Seven
+Axum crates also have a Rust engine, which a test in the crate compares with the
+same personas.
 
 This mirrors the data model: the engine's output is exactly what lands in the
 `<slug>_grade`, `<slug>_grade_rule`, and `<slug>_grade_flag` tables — see
@@ -23,7 +25,7 @@ An engine is decomposed into one small file per concern:
   grade, and returns the result.
 - **utils** — small shared pure helpers.
 
-The invariant across all three implementations: **same rule IDs, same flag IDs,
+The invariant across the implementations: **same rule IDs, same flag IDs,
 same output shape** (spec.md §3.2). The least-alarming band is chosen only when
 no rule fires; a red flag escalates the result regardless of the other axes.
 
@@ -49,9 +51,9 @@ grader.test.ts            vitest tests over the golden vectors
 and the safety flags, and returns a single `GradingResult`. Its doc comment
 states the contract explicitly: "No side effects, no network calls, no I/O."
 
-## The same logic, three languages
+## The same logic, two or three languages
 
-The three implementations share structure and identifiers:
+The implementations share structure and identifiers:
 
 | Concern | HTML (`front-end-with-html/js/`) | Svelte (`src/lib/engine/`) | Rust (`back-end-with-axum/.../engine/`) |
 |---------|----------------------------------|----------------------------|------------------------------------------|
@@ -65,22 +67,32 @@ The HTML front-end's `js/` also holds the non-engine glue (`form-app.js`,
 must match the other stacks. The Rust engine is a plain module under the crate's
 `src/<form_snake_case>/engine/` (see [Back end](back-end.md)); it is pure Rust
 with no database access, called by the controllers after deserializing a request.
+Most crates have none: they store and serve what the front end graded.
 
 ## Keeping them in agreement: golden vectors
 
-The source of truth for engine behaviour is the shared fixture set. Each form's
-`examples/assessment.json` is a filled form; the expected grade is the golden
-output. All three implementations must reproduce it:
+The source of truth for engine behaviour is `forms/<slug>/spec/index.md`. Each form's
+`examples/personas.json` holds filled forms with the grade and flags expected of them:
 
+- **HTML** — `bin/test-personas` grades every persona and compares the whole result.
+- **Both front ends** — `bin/test-engine-parity` grades every persona, the blank form
+  and generated answers in both engines, and compares scores, bands, rule IDs and
+  flags. `etc/engine-parity-baseline.tsv` lists the exceptions, which may only shrink.
+- **Blank forms** — `bin/test-blank-assessment` fails a form that reassures when
+  nothing is answered ([`spec/incomplete-assessment/`](../spec/incomplete-assessment/index.md)).
+- **Values the database accepts** — `bin/test-engine-sql-values` compares every result
+  with the form's grade tables.
+- **Flag priorities** — `bin/test-flag-priority` checks them against the SQL.
 - **Svelte** — `grader.test.ts` runs under **vitest** (`vitest run`), part of the
   sharded Svelte CI matrix.
-- **Rust** — engine unit tests under `cargo test`, part of the sharded Rust CI
-  matrix; the crate also has `tests/engine/`.
+- **Rust** — where a crate has an engine, `tests/engine/personas_test.rs` grades every
+  persona and the blank form under `cargo test`, and compares the whole result.
 - **Examples conformance** — `bin/test-examples-conformance` checks that every
   entity/property in `examples/assessment.json` maps to a real SQL
   table/column, so the golden input can never drift from the schema.
 
-Because all three read the same fixtures and assert the same rule and flag IDs, a
-divergence in any one implementation fails a gate. See
+A persona's `expected` records what the engine did, so it is not proof that a score is
+right. A form named after a published instrument also needs a reference case worked
+from the published method. See
 [Verification](verification.md) for the full CI picture, and
 [`CONTRIBUTING.md`](../CONTRIBUTING.md) for running the tests locally.

@@ -173,9 +173,6 @@ With extra attributes on the tablist:
 
 ## Accessibility
 
-- Tab enters on the selected tab. If that tab is unavailable or no tab is selected, Tab enters on the first available tab. This fallback leaves the selection and displayed panel unchanged.
-- Arrows move focus. Enter, Space or a click activates the focused tab. Update the selection and panel together in the click handler.
-
 - `role="tablist"` + `aria-label` announces the tab list.
 - Each child `TabBarButton` provides `role="tab"`, `aria-selected`, `aria-controls`, and a roving `tabindex`.
 - Arrow / Home / End navigation is built in.

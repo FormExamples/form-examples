@@ -107,6 +107,26 @@ function detectFlags(data, context) {
     );
   }
 
+  // --- Unanswered questions -------------------------------------------------
+  const missing = [];
+  if (context.unansweredItems.length > 0) {
+    missing.push(
+      `${context.unansweredItems.length} of 12 Oxford Knee Score items (${context.unansweredItems.join(', ')})`
+    );
+  }
+  if (data.conservative.conservativeMeasuresExhausted === '') {
+    missing.push('whether conservative measures are exhausted');
+  }
+  if (missing.length > 0) {
+    push(
+      'F-INCOMPLETE-001',
+      'other',
+      'medium',
+      `Not answered: ${missing.join('; ')}.`,
+      'Complete these before relying on the Oxford Knee Score or the candidacy recommendation.'
+    );
+  }
+
   const priorityOrder = { high: 0, medium: 1, low: 2 };
   return flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 }

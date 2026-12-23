@@ -17,7 +17,7 @@
  * @typedef {'mild' | 'moderate' | 'anaphylaxis' | ''} AllergySeverity
  * @typedef {'drug' | 'food' | 'environmental' | 'latex' | 'other' | ''} AllergyType
  * @typedef {'phone' | 'email' | 'text' | 'post' | ''} CommunicationPreference
- * @typedef {'low' | 'medium' | 'high'} RiskLevel
+ * @typedef {'low' | 'medium' | 'high' | ''} RiskLevel
  */
 
 /**
@@ -269,7 +269,7 @@ function riskLevelLabel(level) {
     case 'low': return 'Low Risk - Healthy, minimal risk factors';
     case 'medium': return 'Medium Risk - Controlled chronic conditions, some risk factors';
     case 'high': return 'High Risk - Uncontrolled conditions, multiple comorbidities';
-    default: return `Risk: ${level}`;
+    default: return 'Incomplete - some questions are not answered';
   }
 }
 

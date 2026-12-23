@@ -100,7 +100,7 @@ export function buildPdfDocument(
               ul: result.additionalFlags.map((f) => ({
                 text: `[${f.priority.toUpperCase()}] ${f.category}: ${f.message}`,
                 color:
-                  f.priority === 'urgent' || f.priority === 'high'
+                  f.priority === 'critical' || f.priority === 'high'
                     ? '#dc2626'
                     : f.priority === 'medium'
                       ? '#d97706'

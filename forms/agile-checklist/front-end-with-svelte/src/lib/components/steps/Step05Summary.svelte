@@ -3,6 +3,7 @@
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
+  import { bandText, maturityText, percentText } from '#lib/engine/utils.js';
   import FlagBanner from '../ui/FlagBanner.svelte';
 
   const r = $derived(store.result);
@@ -13,10 +14,6 @@
     if (b === 'low') return 'band-low';
     return 'band-unanswered';
   }
-
-  function pctOrDash(p: number | null): string {
-    return p === null ? '—' : `${p.toFixed(0)}%`;
-  }
 </script>
 
 <Fieldset legend="Step 5 — Summary, maturity &amp; action plan">
@@ -24,12 +21,12 @@
     <p><strong>Items answered:</strong> {r.answeredCount} / 57</p>
     <p>
       <strong>Overall:</strong>
-      {r.overallPercent !== null ? `${r.overallPercent.toFixed(0)}% yes` : '— (insufficient data)'}
+      {percentText(r.overallPercent, r.missingItems.length)}
     </p>
-    <p><strong>Composite maturity:</strong> {r.maturity.toUpperCase()}</p>
+    <p><strong>Composite maturity:</strong> {maturityText(r.maturity, r.provisional)}</p>
   </div>
 
-  <FlagBanner flags={r.additionalFlags} maturity={r.maturity} />
+  <FlagBanner flags={r.additionalFlags} maturity={r.maturity} provisional={r.provisional} />
 
   <div class="band-list">
     <h3>Per-section bands</h3>
@@ -37,19 +34,28 @@
       <li>
         <span>Teams ({r.teams.yesCount}/{r.teams.applicableCount} yes)</span>
         <span class={bandClass(r.teams.band)}>
-          {pctOrDash(r.teams.percent)} · {r.teams.band.toUpperCase()}
+          {percentText(r.teams.percent, r.teams.unansweredCount)} · {bandText(
+            r.teams.band,
+            r.teams.provisional
+          )}
         </span>
       </li>
       <li>
         <span>Stakeholders ({r.stakeholders.yesCount}/{r.stakeholders.applicableCount} yes)</span>
         <span class={bandClass(r.stakeholders.band)}>
-          {pctOrDash(r.stakeholders.percent)} · {r.stakeholders.band.toUpperCase()}
+          {percentText(r.stakeholders.percent, r.stakeholders.unansweredCount)} · {bandText(
+            r.stakeholders.band,
+            r.stakeholders.provisional
+          )}
         </span>
       </li>
       <li>
         <span>Practices ({r.practices.yesCount}/{r.practices.applicableCount} yes)</span>
         <span class={bandClass(r.practices.band)}>
-          {pctOrDash(r.practices.percent)} · {r.practices.band.toUpperCase()}
+          {percentText(r.practices.percent, r.practices.unansweredCount)} · {bandText(
+            r.practices.band,
+            r.practices.provisional
+          )}
         </span>
       </li>
     </ul>

@@ -84,9 +84,10 @@ message LumbarPunctureTestRequest {
   double platelet_count = 25;  // NUMERIC(6,1) — numeric(6,1)
   bool bleeding_disorder = 26;  // BOOLEAN
   bool local_skin_infection = 27;  // BOOLEAN
-  bool opening_pressure_required = 28;  // BOOLEAN
-  LumbarPunctureTestRequestUrgencyEnum urgency = 29;  // VARCHAR(15)
-  string supervising_consultant = 30;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 31;  // VARCHAR(255) — max 255 chars
-  string notes = 32;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 28;  // BOOLEAN
+  bool opening_pressure_required = 29;  // BOOLEAN
+  LumbarPunctureTestRequestUrgencyEnum urgency = 30;  // VARCHAR(15)
+  string supervising_consultant = 31;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 32;  // VARCHAR(255) — max 255 chars
+  string notes = 33;  // VARCHAR(1000) — max 1000 chars
 }

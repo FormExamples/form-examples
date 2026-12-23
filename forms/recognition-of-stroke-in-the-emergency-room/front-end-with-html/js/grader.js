@@ -17,8 +17,11 @@ import { rosierRules } from './rules.js';
 //   band        = rosierScore > 0 ? 'stroke-likely' : 'stroke-unlikely'
 //
 // The `> 0` threshold is strict: a total of exactly 0 is `stroke-unlikely`. An
-// unanswered criterion contributes 0 points for that criterion (absent, not
-// positive); `flags.js` raises a data-completeness flag separately. The score
+// unanswered criterion has no point (null). While one is unanswered, or the
+// blood glucose is not recorded, "stroke unlikely" is withheld (rosierScore
+// null, band ''); a total that stays above 0 whatever the missing answers are is
+// given as provisional (complete false).
+// The score
 // is only clinically valid once hypoglycaemia has been excluded / corrected —
 // a low `bloodGlucose` raises a flag regardless of the total.
 
@@ -65,39 +68,60 @@ function evaluateCriteria(data) {
  */
 function calculateRosierGrade(data) {
   const firedCriteria = evaluateCriteria(data);
-  const pointFor = (criterion) => {
+  // An unanswered criterion has no point: it is not a "no".
+  const pointFor = (criterion, answer) => {
+    if (answer === '') return null;
     const hit = firedCriteria.find((f) => f.criterion === criterion);
     return hit ? hit.points : 0;
   };
 
-  const lossOfConsciousnessPoint = pointFor('loss-of-consciousness');
-  const seizureActivityPoint = pointFor('seizure-activity');
-  const facialWeaknessPoint = pointFor('facial-weakness');
-  const armWeaknessPoint = pointFor('arm-weakness');
-  const legWeaknessPoint = pointFor('leg-weakness');
-  const speechDisturbancePoint = pointFor('speech-disturbance');
-  const visualFieldDefectPoint = pointFor('visual-field-defect');
+  const lossOfConsciousnessPoint = pointFor('loss-of-consciousness', data.mimics.lossOfConsciousness);
+  const seizureActivityPoint = pointFor('seizure-activity', data.mimics.seizureActivity);
+  const facialWeaknessPoint = pointFor('facial-weakness', data.signs.facialWeakness);
+  const armWeaknessPoint = pointFor('arm-weakness', data.signs.armWeakness);
+  const legWeaknessPoint = pointFor('leg-weakness', data.signs.legWeakness);
+  const speechDisturbancePoint = pointFor('speech-disturbance', data.signs.speechDisturbance);
+  const visualFieldDefectPoint = pointFor('visual-field-defect', data.signs.visualFieldDefect);
 
-  const rosierScore =
-    lossOfConsciousnessPoint + seizureActivityPoint +
-    facialWeaknessPoint + armWeaknessPoint + legWeaknessPoint +
-    speechDisturbancePoint + visualFieldDefectPoint;
+  const mimicPoints = [lossOfConsciousnessPoint, seizureActivityPoint];
+  const signPoints = [
+    facialWeaknessPoint,
+    armWeaknessPoint,
+    legWeaknessPoint,
+    speechDisturbancePoint,
+    visualFieldDefectPoint
+  ];
+  // The method needs the blood glucose as well as the seven criteria.
+  const complete =
+    data.precondition.bloodGlucose !== null &&
+    [...mimicPoints, ...signPoints].every((p) => p !== null);
 
-  /** @type {Band} */
-  const band = rosierScore > 0 ? 'stroke-likely' : 'stroke-unlikely';
+  // Lowest total still possible: an unanswered mimic could yet subtract 1, and an
+  // unanswered sign could yet add nothing.
+  const sum = (points, unanswered) =>
+    points.reduce((total, p) => total + (p ?? unanswered), 0);
+  const lowestScore = sum(mimicPoints, -1) + sum(signPoints, 0);
+
+  // "Stroke unlikely" is given only for a full assessment. A total that no
+  // missing answer can bring down to 0 stands, as provisional.
+  const withheld = !complete && lowestScore <= 0;
+  const rosierScore = withheld ? null : lowestScore;
+  const band = withheld ? '' : lowestScore > 0 ? 'stroke-likely' : 'stroke-unlikely';
 
   // Record the derived band decision as a `band` audit row, mirroring the
   // grade_rule table's `band` criterion.
-  firedCriteria.push({
-    id: 'R-BAND-01',
-    criterion: 'band',
-    points: 0,
-    category: 'band',
-    description:
-      rosierScore > 0
-        ? 'ROSIER > 0 — positive screen; stroke likely, activate the acute stroke pathway'
-        : 'ROSIER <= 0 — stroke unlikely but not excluded'
-  });
+  if (!withheld) {
+    firedCriteria.push({
+      id: 'R-BAND-01',
+      criterion: 'band',
+      points: 0,
+      category: 'band',
+      description:
+        lowestScore > 0
+          ? 'ROSIER > 0 — positive screen; stroke likely, activate the acute stroke pathway'
+          : 'ROSIER <= 0 — stroke unlikely but not excluded'
+    });
+  }
 
   return {
     lossOfConsciousnessPoint,
@@ -109,6 +133,7 @@ function calculateRosierGrade(data) {
     visualFieldDefectPoint,
     rosierScore,
     band,
+    complete,
     firedCriteria
   };
 }

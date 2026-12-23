@@ -1,5 +1,6 @@
 import type { CytologyResult, ResultClassification, FiredRule } from './types';
 import { hasCriticalFinding, hasAnyAbnormalFinding } from './utils';
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Axis A — result classification.
@@ -7,11 +8,12 @@ import { hasCriticalFinding, hasAnyAbnormalFinding } from './utils';
  * Determines the overall reporting conclusion:
  * - critical: malignant cells, or a high-grade dyskaryosis / Thy5 / breast C5 /
  *   malignant reporting category, is present.
- * - inconclusive: the specimen was unsatisfactory / inadequate, or no diagnosis
- *   could be reached.
+ * - inconclusive: the specimen was unsatisfactory / inadequate.
  * - abnormal: any abnormal cytology finding (dysplasia, HPV-driven, low-grade)
  *   is present.
  * - normal: no abnormal finding and a satisfactory specimen.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * Returns the classification plus the audit-trail rules that fired.
  * Rule IDs are stable and identical across every front-end and the back-end.
@@ -43,16 +45,6 @@ export function classifyResult(r: CytologyResult): {
     return { resultClassification: 'inconclusive', firedRules };
   }
 
-  if (r.cytologyResultCategory.trim() === '' && r.diagnosis.trim() === '') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-02',
-      axis: 'classification',
-      category: 'no-diagnosis',
-      description: 'No result category and no diagnosis were recorded; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
-  }
-
   if (hasAnyAbnormalFinding(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-01',
@@ -73,6 +65,18 @@ export function classifyResult(r: CytologyResult): {
         'HPV positive with negative cytology; classified as abnormal (HPV surveillance pathway).'
     });
     return { resultClassification: 'abnormal', firedRules };
+  }
+
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCOMPLETE-01',
+      axis: 'classification',
+      category: 'incomplete-report',
+      description:
+        'No abnormality is recorded, but the report is incomplete; result classification withheld.'
+    });
+    return { resultClassification: '', firedRules };
   }
 
   firedRules.push({

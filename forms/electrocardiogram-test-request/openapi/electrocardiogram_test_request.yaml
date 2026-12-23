@@ -406,6 +406,9 @@ components:
         suspected_acs:
           type: boolean
           description: Whether acute coronary syndrome is suspected (red flag).
+        screen_complete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not apply.
         known_arrhythmia:
           type: string
           enum:
@@ -460,6 +463,7 @@ components:
         - symptom_dizziness
         - currently_symptomatic
         - suspected_acs
+        - screen_complete
         - known_arrhythmia
         - relevant_medications
         - urgency

@@ -12,8 +12,7 @@
     (value: unknown, row: DataGridRow): string =>
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
-  import { careSettingLabel, riskZoneLabel, formatTsb } from '#lib/engine/utils.js';
-  import type { RiskZone } from '#lib/engine/types.js';
+  import { careSettingLabel, thresholdStatus, formatTsb } from '#lib/engine/utils.js';
 
   let settingFilter = $state('');
   let zoneFilter = $state('');
@@ -60,12 +59,13 @@
       id: 'riskZone',
       header: 'Risk zone',
       sortable: true,
-      format: fmt((v: RiskZone) => riskZoneLabel(v))
+      // The row carries the text, so a withheld zone reads "Incomplete", not blank.
+      format: (_value, row) => String(row.riskZoneText)
     },
     {
       id: 'aboveExchange',
       header: 'Exchange',
-      format: fmt((v: boolean) => (v ? 'At/above' : 'Below'))
+      format: (value) => thresholdStatus(value as boolean | null)
     },
     { id: 'flagCount', header: 'Flags', sortable: true }
   ];

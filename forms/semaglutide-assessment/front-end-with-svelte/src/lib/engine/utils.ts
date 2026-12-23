@@ -47,8 +47,16 @@ export function eligibilityLabel(status: string): string {
     case 'Ineligible':
       return 'Ineligible for Semaglutide';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Eligibility for display; "At best" while an unanswered question could rule it out. */
+export function eligibilityDisplay(result: {
+  eligibilityStatus: string;
+  provisional: boolean;
+}): string {
+  return `${result.provisional ? 'At best: ' : ''}${eligibilityLabel(result.eligibilityStatus)}`;
 }
 
 /** Eligibility status Lily token colour classes. */

@@ -99,7 +99,7 @@ export interface OverallContext {
   leftFootRisk: Risk;
   worstFootRisk: Risk;
   onRenalReplacementTherapy: boolean;
-  /** True when the worse foot also carries a previous-ulcer/amputation history. */
+  /** True when either foot carries a previous-ulcer/amputation history. */
   tighterHighRiskInterval: boolean;
 }
 
@@ -128,7 +128,7 @@ export interface ReviewRule {
   category: string;
   reviewPathway: ReviewPathway;
   referral: Referral;
-  intervalMonths: 1 | 3 | 6 | 12 | null;
+  intervalMonths: 1 | 2 | 6 | 12 | null;
   description: string;
   /** true when this rule's gated condition matches. */
   evaluate: (ctx: OverallContext) => boolean;
@@ -138,9 +138,12 @@ export interface ReviewRule {
 export interface GradingResult {
   rightFootRisk: Risk;
   leftFootRisk: Risk;
+  /** '' = withheld: no raised risk is found, but the examination is unfinished. */
   overallRisk: Risk;
+  /** The risk is a minimum because the examination is unfinished. */
+  provisional: boolean;
   reviewPathway: ReviewPathway;
-  reviewIntervalMonths: 1 | 3 | 6 | 12 | null;
+  reviewIntervalMonths: 1 | 2 | 6 | 12 | null;
   referral: Referral;
   status: Status;
   firedRules: FiredRule[];

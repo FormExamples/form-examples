@@ -44,6 +44,7 @@ function routineRequest(): FluoroscopyRequest {
     contrastAllergy: false,
     aspirationRisk: false,
     diabetes: false,
+    screenComplete: true,
     irMeRJustification: 'Investigate progressive dysphagia; no recent equivalent imaging.'
   };
   r.triage = {
@@ -89,6 +90,7 @@ function urgentObstructionRequest(): FluoroscopyRequest {
     contrastAllergy: false,
     aspirationRisk: false,
     diabetes: true,
+    screenComplete: true,
     irMeRJustification: 'Assess suspected partial small-bowel obstruction; plain films equivocal.'
   };
   r.triage = {
@@ -135,6 +137,7 @@ function perforationRequest(): FluoroscopyRequest {
     contrastAllergy: false,
     aspirationRisk: true,
     diabetes: false,
+    screenComplete: true,
     irMeRJustification: 'Exclude oesophageal perforation following instrumentation.'
   };
   r.triage = {
@@ -181,6 +184,7 @@ function pregnancyContraindicatedRequest(): FluoroscopyRequest {
     contrastAllergy: false,
     aspirationRisk: false,
     diabetes: false,
+    screenComplete: true,
     irMeRJustification: ''
   };
   r.triage = {

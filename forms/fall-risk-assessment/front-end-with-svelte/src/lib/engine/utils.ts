@@ -15,17 +15,26 @@ export function calculateAge(dob: string): number | null {
 }
 
 /** Friendly label for a Severity value. */
-export function severityLabel(s: Severity): string {
+export function severityLabel(s: Severity, provisional = false): string {
+  const prefix = provisional ? 'At least ' : '';
   switch (s) {
     case 'low':
       return 'Low Risk';
     case 'moderate':
-      return 'Moderate Risk';
+      return `${prefix}Moderate Risk`;
     case 'high':
-      return 'High Risk';
+      return `${prefix}High Risk`;
     case 'critical':
       return 'Critical Risk';
+    default:
+      return 'Incomplete';
   }
+}
+
+/** The Morse total as text; a minimum while items are missing. */
+export function mfsScoreText(mfsScore: number | null, partialScore: number): string {
+  if (mfsScore !== null) return `${mfsScore} / 125`;
+  return partialScore > 0 ? `At least ${partialScore} / 125` : 'Incomplete';
 }
 
 /** Lily token colour triple for a Severity badge / banner. */
@@ -39,6 +48,8 @@ export function severityColor(s: Severity): string {
       return 'bg-warning text-warning-content border-warning';
     case 'critical':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }
 

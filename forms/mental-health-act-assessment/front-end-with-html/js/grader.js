@@ -1,4 +1,4 @@
-import { CRITERIA, SIGNATORIES, nonEmpty, sectionToClass } from './rules.js';
+import { CRITERIA, SIGNATORIES, nonEmpty, sectionToClass, unansweredClassItems } from './rules.js';
 
 // Mental Health Act legal-completeness grader. Pure functions: take a
 // `MentalHealthActAssessment` object, classify the recommended section, look up
@@ -20,6 +20,7 @@ import { CRITERIA, SIGNATORIES, nonEmpty, sectionToClass } from './rules.js';
 //   urgencyClass:
 //     'emergency' when class in {s4, s5-2, s5-4, s136} OR riskImminence=='imminent'
 //     'urgent'    when class in {s2, s3}
+//     ''          when the section or the risk imminence is unanswered
 //     'routine'   otherwise
 
 /**
@@ -74,6 +75,7 @@ function evaluateCriteria(data, cls) {
  * @returns {CompletenessStatus}
  */
 function deriveCompleteness(data, cls, signatories, criteria) {
+  if (cls === '') return 'incomplete';
   if (cls === 'none') {
     const outcome = data.recommendation.outcome;
     const resolved =
@@ -106,7 +108,8 @@ function deriveUrgency(data, cls) {
     return 'emergency';
   }
   if (cls === 'section-2' || cls === 'section-3') return 'urgent';
-  return 'routine';
+  // Routine means no detaining section and a risk that is known not to be imminent.
+  return unansweredClassItems(data).length > 0 ? '' : 'routine';
 }
 
 /**
@@ -133,11 +136,13 @@ function gradeMentalHealthActAssessment(data) {
     criteriaSummary
   );
   const urgencyClass = deriveUrgency(data, recommendedSectionClass);
+  const provisional = urgencyClass === 'urgent' && unansweredClassItems(data).length > 0;
 
   return {
     completenessStatus,
     recommendedSectionClass,
     urgencyClass,
+    provisional,
     requiredSignatories,
     criteriaSummary
   };

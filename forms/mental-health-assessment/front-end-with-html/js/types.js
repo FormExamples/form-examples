@@ -155,9 +155,13 @@
  *
  * @typedef {Object} ScoreResult
  * @property {string} instrument
- * @property {number} score
+ * @property {number | null} score - null until every item is answered
+ * @property {number} answeredTotal - total of the items answered so far
+ * @property {number} answeredCount
+ * @property {number} itemCount
  * @property {number} maxScore
- * @property {SeverityLevel} severity
+ * @property {SeverityLevel | ''} severity - '' while unanswered items leave the lowest band possible
+ * @property {boolean} provisional - severity already certain to be at least this
  * @property {string} label
  * @property {{ id: string, question: string, score: number }[]} itemScores
  *
@@ -165,12 +169,13 @@
  * @property {string} id
  * @property {string} category
  * @property {string} message
- * @property {'urgent' | 'high' | 'medium' | 'low'} priority
+ * @property {'high' | 'medium' | 'low'} priority
  *
  * @typedef {Object} GradingResult
  * @property {ScoreResult} phq9
  * @property {ScoreResult} gad7
- * @property {number | null} auditC
+ * @property {number | null} auditC - null until the three items are answered
+ * @property {number} auditCAnsweredTotal
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp
  */

@@ -13,8 +13,8 @@ CREATE TABLE alcohol_use_disorders_identification_test_consumption.audit_c_grade
         REFERENCES alcohol_use_disorders_identification_test_consumption.audit_c_grade(id) ON DELETE CASCADE,
 
     rule_id VARCHAR(40) NOT NULL,
-    item VARCHAR(20) NOT NULL
-        CHECK (item IN ('frequency', 'quantity', 'binge-frequency', 'band')),
+    item VARCHAR(30) NOT NULL
+        CHECK (item IN ('frequency-of-drinking', 'typical-quantity', 'heavy-episode-frequency', 'total')),
     points INT,
     category VARCHAR(50) NOT NULL DEFAULT '',
     description VARCHAR(500) NOT NULL DEFAULT ''
@@ -43,7 +43,7 @@ COMMENT ON COLUMN alcohol_use_disorders_identification_test_consumption.audit_c_
 COMMENT ON COLUMN alcohol_use_disorders_identification_test_consumption.audit_c_grade_rule.rule_id IS
     'Stable rule identifier (e.g. R-FREQUENCY-3POINT-01).';
 COMMENT ON COLUMN alcohol_use_disorders_identification_test_consumption.audit_c_grade_rule.item IS
-    'Scored item the rule belongs to: frequency (Q1), quantity (Q2), binge-frequency (Q3), or band (total risk band).';
+    'Scored item the rule belongs to: frequency-of-drinking (Q1), typical-quantity (Q2), heavy-episode-frequency (Q3), or total (total risk band).';
 COMMENT ON COLUMN alcohol_use_disorders_identification_test_consumption.audit_c_grade_rule.points IS
     'Points (0-4) contributed by this rule for its item.';
 COMMENT ON COLUMN alcohol_use_disorders_identification_test_consumption.audit_c_grade_rule.category IS

@@ -8,6 +8,9 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">
+    Framingham Risk Score for Hard Coronary Heart Disease
+  </h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/framingham-risk-score-for-hard-coronary-heart-disease/{plural}/new"
@@ -16,7 +19,7 @@
       <h2 class="text-lg font-semibold">Start a new assessment</h2>
       <p class="mt-2 text-sm text-primary-content/80">
         Open the step-by-step assessment form. One continuous single-page wizard that computes the
-        10-year risk as you complete it.
+        10-year risk when you submit it.
       </p>
       <span class="mt-4 inline-block text-sm font-semibold">Open the form →</span>
     </a>
@@ -56,8 +59,8 @@
       <div>
         <dt class="font-semibold text-base-content">Documentation</dt>
         <dd class="mt-1 text-base-content/70">
-          Uses the Framingham Heart Study 'Hard' CHD outcomes model (Wilson / D'Agostino 1998, ATP
-          III). Categories: low (&lt; 10 %), intermediate (10 – &lt; 20 %), high (≥ 20 %).
+          Uses the Framingham Heart Study 'Hard' CHD outcomes model (ATP III equation, 2002).
+          Categories: low (&lt; 10 %), intermediate (10 – &lt; 20 %), high (≥ 20 %).
         </dd>
       </div>
     </dl>

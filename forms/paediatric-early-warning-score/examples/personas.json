@@ -1,7 +1,7 @@
 {
   "engine": "front-end-with-html",
   "graderHint": "gradePews",
-  "note": "Realistic filled-in states in the scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. gradePews() always returns `flaggedIssues: []` — the safety flags are computed separately by flags.js/detectFlaggedIssues, which graderHint does not call, so no persona here exercises them.",
+  "note": "Realistic filled-in states in the scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. gradePews() raises the safety flags itself, so they are pinned here as `flaggedIssues`.",
   "personas": [
     {
       "name": "routine-well-child-young-child-normal",
@@ -150,7 +150,15 @@
           }
         ],
         "firedTriggers": [],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-DETERIORATING-TREND-001",
+            "category": "deteriorating-trend",
+            "priority": "medium",
+            "description": "Aggregate PEWS total 2 (2–3) — low escalation; watch for a rising trend.",
+            "suggestedAction": "Increase observation frequency (e.g. hourly), inform the nurse in charge, and compare against the previous score."
+          }
+        ]
       }
     },
     {
@@ -249,7 +257,15 @@
           }
         ],
         "firedTriggers": [],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-URGENT-REVIEW-MEDIUM-001",
+            "category": "urgent-review",
+            "priority": "high",
+            "description": "Aggregate PEWS total 5 (4–5) — medium escalation.",
+            "suggestedAction": "Urgent review by the nurse in charge and a doctor within 30 minutes; continuous monitoring; consider outreach."
+          }
+        ]
       }
     },
     {
@@ -356,7 +372,15 @@
           }
         ],
         "firedTriggers": [],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-URGENT-REVIEW-HIGH-001",
+            "category": "urgent-review",
+            "priority": "high",
+            "description": "Aggregate PEWS total 8 (≥ 6) — high escalation.",
+            "suggestedAction": "Immediate review by a senior doctor / registrar; consider critical-care outreach; continuous monitoring."
+          }
+        ]
       }
     },
     {
@@ -445,7 +469,22 @@
             "description": "Single parameter scored 3 — urgent review (at least medium escalation) regardless of the total."
           }
         ],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-SINGLE-PARAMETER-3-001",
+            "category": "single-parameter-3",
+            "priority": "high",
+            "description": "Single parameter grossly abnormal: heart rate scored 3 — a derangement the aggregate can mask.",
+            "suggestedAction": "Urgent review regardless of the aggregate total; escalate to at least medium and treat the deranged parameter."
+          },
+          {
+            "id": "F-DETERIORATING-TREND-001",
+            "category": "deteriorating-trend",
+            "priority": "medium",
+            "description": "Aggregate PEWS total 3 (2–3) — low escalation; watch for a rising trend.",
+            "suggestedAction": "Increase observation frequency (e.g. hourly), inform the nurse in charge, and compare against the previous score."
+          }
+        ]
       }
     },
     {
@@ -534,12 +573,27 @@
             "description": "Single parameter scored 3 — urgent review (at least medium escalation) regardless of the total."
           }
         ],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-SINGLE-PARAMETER-3-001",
+            "category": "single-parameter-3",
+            "priority": "high",
+            "description": "Single parameter grossly abnormal: oxygen saturation scored 3 — a derangement the aggregate can mask.",
+            "suggestedAction": "Urgent review regardless of the aggregate total; escalate to at least medium and treat the deranged parameter."
+          },
+          {
+            "id": "F-DETERIORATING-TREND-001",
+            "category": "deteriorating-trend",
+            "priority": "medium",
+            "description": "Aggregate PEWS total 3 (2–3) — low escalation; watch for a rising trend.",
+            "suggestedAction": "Increase observation frequency (e.g. hourly), inform the nurse in charge, and compare against the previous score."
+          }
+        ]
       }
     },
     {
-      "name": "neonate-parent-concern-normal-vitals-routine-band",
-      "description": "A neonate with every vital sign fully within the normal range (aggregate 0) but a documented parent concern — the escalationBand computed by gradePews() stays 'routine' because parent/nurse concern is not folded into the aggregate-or-override band calculation in grader.js, only recorded as an independent firedTrigger/firedRule; the safety escalation itself is a separate high-priority flag raised by flags.js, which graderHint does not call. Verified directly against grader.js rather than assumed from AGENTS.md's summary.",
+      "name": "neonate-parent-concern-normal-vitals",
+      "description": "A neonate with every vital sign within the normal range (aggregate 0) but a documented parent concern. The aggregate stays 0, and the concern raises the escalation to medium: urgent review and continuous monitoring.",
       "state": {
         "context": {
           "clinicianName": "Dr Helena Kowalski",
@@ -586,41 +640,49 @@
         "aggregateScore": 0,
         "maxParameterScore": 0,
         "singleParameterTrigger": false,
-        "escalationBand": "routine",
-        "monitoringFrequency": "Routine (e.g. 4-hourly)",
-        "recommendation": "Continue routine observations at the scheduled frequency (e.g. 4-hourly).",
+        "escalationBand": "medium",
+        "monitoringFrequency": "Continuous monitoring",
+        "recommendation": "Urgent review by the nurse in charge and a doctor within 30 minutes; continuous monitoring; consider outreach.",
         "complete": true,
         "firedRules": [
           {
             "id": "R-PARENT-CONCERN-01",
             "instrument": "concern",
-            "band": "",
+            "band": "medium",
             "points": null,
             "category": "parent-concern",
-            "description": "Documented parent / carer concern — an independent escalation trigger."
+            "description": "Documented parent / carer concern — escalate to at least medium regardless of the aggregate total."
           },
           {
             "id": "R-AGGREGATE-01",
             "instrument": "aggregate",
-            "band": "routine",
+            "band": "medium",
             "points": 0,
             "category": "aggregate",
-            "description": "Aggregate PEWS total 0 — routine escalation band."
+            "description": "Aggregate PEWS total 0 — medium escalation band."
           }
         ],
         "firedTriggers": [
           {
             "id": "T-PARENT-CONCERN",
             "category": "parent-concern",
-            "description": "Documented parent / carer concern."
+            "description": "Documented parent / carer concern — urgent review (at least medium escalation) regardless of the total."
           }
         ],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-PARENT-CONCERN-001",
+            "category": "parent-nurse-concern",
+            "priority": "high",
+            "description": "Documented parent / carer concern — a recognised predictor of deterioration.",
+            "suggestedAction": "Escalate and act on the documented concern; record it and inform the nurse in charge."
+          }
+        ]
       }
     },
     {
       "name": "child-nurse-concern-with-borderline-vitals",
-      "description": "A school-age child with mildly abnormal vitals (aggregate 2, low band) and a documented nurse/staff concern — the escalationBand stays 'low' from the aggregate alone; the nurse concern is recorded as its own firedTrigger/firedRule (T-NURSE-CONCERN / R-NURSE-CONCERN-01) rather than raising the band itself, the same real engine behaviour as the parent-concern persona above.",
+      "description": "A school-age child with mildly abnormal vitals (aggregate 2, low on the total alone) and a documented nurse concern. The concern raises the escalation to medium.",
       "state": {
         "context": {
           "clinicianName": "Dr Marcus Webb",
@@ -667,9 +729,9 @@
         "aggregateScore": 2,
         "maxParameterScore": 1,
         "singleParameterTrigger": false,
-        "escalationBand": "low",
-        "monitoringFrequency": "Minimum hourly",
-        "recommendation": "Increase observation frequency (e.g. hourly); inform the nurse in charge; clinical review within 1 hour.",
+        "escalationBand": "medium",
+        "monitoringFrequency": "Continuous monitoring",
+        "recommendation": "Urgent review by the nurse in charge and a doctor within 30 minutes; continuous monitoring; consider outreach.",
         "complete": true,
         "firedRules": [
           {
@@ -691,33 +753,48 @@
           {
             "id": "R-NURSE-CONCERN-01",
             "instrument": "concern",
-            "band": "",
+            "band": "medium",
             "points": null,
             "category": "nurse-concern",
-            "description": "Documented nurse / staff concern — an independent escalation trigger."
+            "description": "Documented nurse / staff concern — escalate to at least medium regardless of the aggregate total."
           },
           {
             "id": "R-AGGREGATE-01",
             "instrument": "aggregate",
-            "band": "low",
+            "band": "medium",
             "points": 2,
             "category": "aggregate",
-            "description": "Aggregate PEWS total 2 — low escalation band."
+            "description": "Aggregate PEWS total 2 — medium escalation band."
           }
         ],
         "firedTriggers": [
           {
             "id": "T-NURSE-CONCERN",
             "category": "nurse-concern",
-            "description": "Documented nurse / staff concern."
+            "description": "Documented nurse / staff concern — urgent review (at least medium escalation) regardless of the total."
           }
         ],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-NURSE-CONCERN-001",
+            "category": "parent-nurse-concern",
+            "priority": "high",
+            "description": "Documented nurse / staff concern — escalate to at least medium.",
+            "suggestedAction": "Escalate on the documented concern regardless of the aggregate total."
+          },
+          {
+            "id": "F-DETERIORATING-TREND-001",
+            "category": "deteriorating-trend",
+            "priority": "medium",
+            "description": "Aggregate PEWS total 2 (2–3) — low escalation; watch for a rising trend.",
+            "suggestedAction": "Increase observation frequency (e.g. hourly), inform the nurse in charge, and compare against the previous score."
+          }
+        ]
       }
     },
     {
       "name": "incomplete-assessment-missing-age-band",
-      "description": "Age band not yet selected and most enum observations not yet recorded, though a respiratory rate and heart rate happen to have been charted already — with no age band, both rate parameters score null (contributing 0) regardless of the recorded numbers, per the documented invariant that the age band must be selected first; the aggregate is deceptively 0/routine despite being far from a complete assessment (`complete: false`).",
+      "description": "Age band not selected and most observations not recorded, though a respiratory rate and heart rate are charted. Without an age band neither rate can be scored, so no band or total is given (`complete: false`).",
       "state": {
         "context": {
           "clinicianName": "",
@@ -761,25 +838,243 @@
           "capillaryRefill": null,
           "consciousness": null
         },
-        "aggregateScore": 0,
+        "aggregateScore": null,
         "maxParameterScore": 0,
         "singleParameterTrigger": false,
-        "escalationBand": "routine",
-        "monitoringFrequency": "Routine (e.g. 4-hourly)",
-        "recommendation": "Continue routine observations at the scheduled frequency (e.g. 4-hourly).",
+        "escalationBand": "",
+        "monitoringFrequency": "Incomplete",
+        "recommendation": "Record the missing observations and the age band, then re-score. Do not use the partial score to continue routine observations.",
         "complete": false,
+        "firedRules": [],
+        "firedTriggers": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Missing input(s): age band, respiratory effort, oxygen saturation, supplemental oxygen, capillary refill, consciousness (ACVPU) — the score may understate risk.",
+            "suggestedAction": "Record the missing observation(s) and the age band, then re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hand-worked-infant-every-band",
+      "description": "Hand-worked from the form's own table (index.md; no published case exists because the thresholds are the form's own): an infant with respiratory rate 55 (above 30-50), moderate recession (2), SpO2 93% (2), low-flow oxygen (1), heart rate 130 (normal, 0), capillary refill 2-3 s (1), responds to voice (1). Respiratory rate scores 1, so the total is 8: high.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr Elena Vasquez",
+          "clinicianRole": "nurse",
+          "observationAt": "2026-06-24T09:00",
+          "careSetting": "ward"
+        },
+        "identification": {
+          "patientIdentifier": "PEWS-100221",
+          "ageBand": "infant",
+          "sex": "female"
+        },
+        "respiratory": {
+          "respiratoryRate": 55,
+          "respiratoryEffort": "moderate",
+          "oxygenSaturation": 93,
+          "supplementalOxygen": "low-flow"
+        },
+        "cardiovascular": {
+          "heartRate": 130,
+          "capillaryRefill": "2-3s"
+        },
+        "behaviour": {
+          "consciousness": "voice"
+        },
+        "concern": {
+          "nurseConcern": "no",
+          "parentConcern": "no"
+        },
+        "note": {
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "subscores": {
+          "respiratoryRate": 1,
+          "respiratoryEffort": 2,
+          "oxygenSaturation": 2,
+          "supplementalOxygen": 1,
+          "heartRate": 0,
+          "capillaryRefill": 1,
+          "consciousness": 1
+        },
+        "aggregateScore": 8,
+        "maxParameterScore": 2,
+        "singleParameterTrigger": false,
+        "escalationBand": "high",
+        "monitoringFrequency": "Continuous monitoring",
+        "recommendation": "Immediate review by a senior doctor / registrar; consider critical-care outreach; continuous monitoring of vital signs.",
+        "complete": true,
         "firedRules": [
+          {
+            "id": "R-RESP-RATE-1-01",
+            "instrument": "respiratory-rate",
+            "band": "",
+            "points": 1,
+            "category": "respiratory-rate",
+            "description": "respiratory-rate scored 1"
+          },
+          {
+            "id": "R-RESP-EFFORT-2-01",
+            "instrument": "respiratory-effort",
+            "band": "",
+            "points": 2,
+            "category": "respiratory-effort",
+            "description": "respiratory-effort scored 2"
+          },
+          {
+            "id": "R-SPO2-2-01",
+            "instrument": "oxygen-saturation",
+            "band": "",
+            "points": 2,
+            "category": "hypoxia",
+            "description": "oxygen-saturation scored 2"
+          },
+          {
+            "id": "R-OXYGEN-1-01",
+            "instrument": "supplemental-oxygen",
+            "band": "",
+            "points": 1,
+            "category": "supplemental-oxygen",
+            "description": "supplemental-oxygen scored 1"
+          },
+          {
+            "id": "R-CAP-REFILL-1-01",
+            "instrument": "capillary-refill",
+            "band": "",
+            "points": 1,
+            "category": "prolonged-refill",
+            "description": "capillary-refill scored 1"
+          },
+          {
+            "id": "R-CONSCIOUSNESS-1-01",
+            "instrument": "consciousness",
+            "band": "",
+            "points": 1,
+            "category": "reduced-consciousness",
+            "description": "consciousness scored 1"
+          },
           {
             "id": "R-AGGREGATE-01",
             "instrument": "aggregate",
-            "band": "routine",
-            "points": 0,
+            "band": "high",
+            "points": 8,
             "category": "aggregate",
-            "description": "Aggregate PEWS total 0 — routine escalation band."
+            "description": "Aggregate PEWS total 8 — high escalation band."
           }
         ],
         "firedTriggers": [],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-URGENT-REVIEW-HIGH-001",
+            "category": "urgent-review",
+            "priority": "high",
+            "description": "Aggregate PEWS total 8 (≥ 6) — high escalation.",
+            "suggestedAction": "Immediate review by a senior doctor / registrar; consider critical-care outreach; continuous monitoring."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-parent-concern-provisional",
+      "description": "Only a parent concern and a normal respiratory rate are recorded. The concern alone calls for at least medium escalation, without waiting for the other observations.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr Elena Vasquez",
+          "clinicianRole": "nurse",
+          "observationAt": "2026-06-24T09:00",
+          "careSetting": "ward"
+        },
+        "identification": {
+          "patientIdentifier": "PEWS-100221",
+          "ageBand": "young-child",
+          "sex": "female"
+        },
+        "respiratory": {
+          "respiratoryRate": 30,
+          "respiratoryEffort": "",
+          "oxygenSaturation": null,
+          "supplementalOxygen": ""
+        },
+        "cardiovascular": {
+          "heartRate": null,
+          "capillaryRefill": ""
+        },
+        "behaviour": {
+          "consciousness": ""
+        },
+        "concern": {
+          "nurseConcern": "",
+          "parentConcern": "yes"
+        },
+        "note": {
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "subscores": {
+          "respiratoryRate": 0,
+          "respiratoryEffort": null,
+          "oxygenSaturation": null,
+          "supplementalOxygen": null,
+          "heartRate": null,
+          "capillaryRefill": null,
+          "consciousness": null
+        },
+        "aggregateScore": 0,
+        "maxParameterScore": 0,
+        "singleParameterTrigger": false,
+        "escalationBand": "medium",
+        "monitoringFrequency": "Continuous monitoring",
+        "recommendation": "Urgent review by the nurse in charge and a doctor within 30 minutes; continuous monitoring; consider outreach.",
+        "complete": false,
+        "firedRules": [
+          {
+            "id": "R-PARENT-CONCERN-01",
+            "instrument": "concern",
+            "band": "medium",
+            "points": null,
+            "category": "parent-concern",
+            "description": "Documented parent / carer concern — escalate to at least medium regardless of the aggregate total."
+          },
+          {
+            "id": "R-AGGREGATE-01",
+            "instrument": "aggregate",
+            "band": "medium",
+            "points": 0,
+            "category": "aggregate",
+            "description": "Aggregate PEWS total at least 0 — medium escalation band."
+          }
+        ],
+        "firedTriggers": [
+          {
+            "id": "T-PARENT-CONCERN",
+            "category": "parent-concern",
+            "description": "Documented parent / carer concern — urgent review (at least medium escalation) regardless of the total."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PARENT-CONCERN-001",
+            "category": "parent-nurse-concern",
+            "priority": "high",
+            "description": "Documented parent / carer concern — a recognised predictor of deterioration.",
+            "suggestedAction": "Escalate and act on the documented concern; record it and inform the nurse in charge."
+          },
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Missing input(s): respiratory effort, oxygen saturation, supplemental oxygen, heart rate, capillary refill, consciousness (ACVPU) — the score may understate risk.",
+            "suggestedAction": "Record the missing observation(s) and the age band, then re-score."
+          }
+        ]
       }
     }
   ]

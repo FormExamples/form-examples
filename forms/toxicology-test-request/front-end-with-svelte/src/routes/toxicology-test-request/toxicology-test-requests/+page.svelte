@@ -56,12 +56,12 @@
     {
       id: 'appropriatenessBand',
       header: 'Appropriateness',
-      format: fmt((v: string) => appropriatenessLabel(v as never))
+      format: (v: unknown) => appropriatenessLabel((v ?? '') as never)
     },
     {
       id: 'timingBand',
       header: 'Timing',
-      format: fmt((v: string) => timingLabel(v as never))
+      format: (v: unknown) => timingLabel((v ?? '') as never)
     },
 
     {

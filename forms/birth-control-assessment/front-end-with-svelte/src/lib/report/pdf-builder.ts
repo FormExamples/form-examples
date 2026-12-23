@@ -2,7 +2,7 @@ import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
   mecCategoryLabel,
-  riskLevelLabel,
+  overallRiskLabel,
   bmiCategory,
   calculateAge,
   methodDisplayName,
@@ -39,7 +39,7 @@ export function buildPdfDocument(
     content: [
       // Title & Risk Level
       {
-        text: `Overall Risk: ${riskLevelLabel(result.overallRisk)}`,
+        text: `Overall Risk: ${overallRiskLabel(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
@@ -51,7 +51,7 @@ export function buildPdfDocument(
       {
         table: {
           headerRows: 1,
-          widths: ['*', 60],
+          widths: ['*', 210],
           body: [
             [
               { text: 'Contraceptive Method', bold: true, fontSize: 9 },
@@ -59,11 +59,20 @@ export function buildPdfDocument(
             ],
             ...methods.map((m) => [
               { text: methodDisplayName(m), fontSize: 9 },
-              { text: mecCategoryLabel(result.methodMEC[m]), fontSize: 9, bold: true }
+              {
+                text: mecCategoryLabel(result.methodMEC[m], result.methodStatus[m]),
+                fontSize: 9,
+                bold: true
+              }
             ])
           ]
         },
         layout: 'lightHorizontalLines',
+        margin: [0, 0, 0, 4] as [number, number, number, number]
+      },
+      {
+        text: 'Categories: FSRH UKMEC 2016, amended September 2019. UKMEC 2025 has since replaced it: check the current edition.',
+        fontSize: 8,
         margin: [0, 0, 0, 16] as [number, number, number, number]
       },
 

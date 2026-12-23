@@ -1537,7 +1537,8 @@ components:
           - integer
           - 'null'
           format: int32
-          description: 'Oxford Hip Score item 6: pain experienced walking, 0 (worst) to 4 (best).'
+          description: 'Oxford Hip Score: how long you can walk before the pain in your hip becomes severe,
+            0 (worst) to 4 (best).'
         ohsLimping:
           type:
           - integer
@@ -1545,12 +1546,12 @@ components:
           format: int32
           description: 'Oxford Hip Score item 7: limping when walking because of your hip, 0 (worst) to
             4 (best).'
-        ohsKneeling:
+        ohsStandingFromChair:
           type:
           - integer
           - 'null'
           format: int32
-          description: 'Oxford Hip Score item 8: difficulty kneeling and getting up again afterwards because
+          description: 'Oxford Hip Score: how painful it is to stand up from a chair after a meal because
             of your hip, 0 (worst) to 4 (best).'
         ohsNightPain:
           type:
@@ -1566,20 +1567,19 @@ components:
           format: int32
           description: 'Oxford Hip Score item 10: how much has hip pain interfered with your usual work,
             0 (worst) to 4 (best).'
-        ohsGivingWay:
+        ohsSuddenPain:
           type:
           - integer
           - 'null'
           format: int32
-          description: 'Oxford Hip Score item 11: how often has the hip felt like it might suddenly give
-            way or let you down, 0 (worst) to 4 (best).'
+          description: 'Oxford Hip Score: sudden, severe pain (shooting, stabbing or spasms) from the
+            affected hip, 0 (worst) to 4 (best).'
         ohsStairs:
           type:
           - integer
           - 'null'
           format: int32
-          description: 'Oxford Hip Score item 12: ability to walk down a flight of stairs, 0 (worst) to
-            4 (best).'
+          description: 'Oxford Hip Score: ability to climb a flight of stairs, 0 (worst) to 4 (best).'
         walkingDistanceBeforePain:
           type: string
           enum:

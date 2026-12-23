@@ -414,7 +414,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     primaryDiagnosis: s.data.situation.primaryDiagnosis,
     completeness: v.complete ? 'complete' : 'incomplete',
     completionPercent: pct,
-    urgentFlagCount: flags.filter((f) => f.priority === 'urgent').length,
+    urgentFlagCount: flags.filter((f) => f.priority === 'critical').length,
     flagCount: flags.length
   };
 });

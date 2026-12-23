@@ -196,8 +196,13 @@ function legalRiskBandLabel(value) {
     case 'ok': return 'OK';
     case 'caution': return 'Caution';
     case 'high-risk': return 'High risk';
-    default: return 'Not graded';
+    default: return 'Incomplete';
   }
+}
+
+/** Legal risk for display; "At least" while the missing decision could raise it. */
+function legalRiskDisplay(result) {
+  return `${result.provisional ? 'At least ' : ''}${legalRiskBandLabel(result.legalRiskBand)}`;
 }
 
 /** Axis D follow-up / review-urgency display label. */
@@ -207,7 +212,7 @@ function followUpUrgencyLabel(value) {
     case 'review-scheduled': return 'Review scheduled';
     case 'urgent-review': return 'Urgent review';
     case 'escalation-needed': return 'Escalation needed';
-    default: return 'Not graded';
+    default: return 'Incomplete';
   }
 }
 
@@ -272,8 +277,8 @@ function recommendationLabel(value) {
     case 'reconsider-decision': return 'Reconsider the decision';
     case 'escalate-to-hr': return 'Escalate to HR';
     case 'record-decline': return 'Record the decline and retain the justification';
-    default: return 'Not graded';
+    default: return 'Incomplete — no decision recorded';
   }
 }
 
-export { emptyResponse, flatten, anyAgreed, hasAlternative, declineJustified, daysBetween, outcomeClassificationLabel, legalRiskBandLabel, followUpUrgencyLabel, overallDecisionLabel, responseStatusLabel, handlingMethodLabel, declineReasonCategoryLabel, recommendationLabel };
+export { emptyResponse, flatten, anyAgreed, hasAlternative, declineJustified, daysBetween, outcomeClassificationLabel, legalRiskBandLabel, legalRiskDisplay, followUpUrgencyLabel, overallDecisionLabel, responseStatusLabel, handlingMethodLabel, declineReasonCategoryLabel, recommendationLabel };

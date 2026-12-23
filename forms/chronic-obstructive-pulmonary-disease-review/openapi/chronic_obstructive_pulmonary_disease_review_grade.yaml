@@ -338,13 +338,14 @@ components:
             - ""
           description: "Exacerbation axis: high when >= 2 moderate or >= 1 hospitalised exacerbation in 12 months, else low."
         abe_group:
-          type: string
+          type: [string, 'null']
           enum:
             - A
             - B
             - E
             - ""
-          description: "Combined ABE assessment group: E when exacerbation risk high; else B when symptom burden high; else A; empty when no symptom/exacerbation data."
+            - null
+          description: "Combined ABE assessment group: E when exacerbation risk high; else B when symptom burden high; else A (null when no symptom/exacerbation data)."
         review_status:
           type: string
           enum:
@@ -364,7 +365,6 @@ components:
         - gold_airflow_grade
         - symptom_burden
         - exacerbation_risk
-        - abe_group
         - review_status
         - graded_at
       description: "Computed GOLD airflow-grade, ABE-group and completeness grading result for a COPD annual review: GOLD airflow-limitation grade (1-4), symptom and exacerbation axes, combined ABE assessment group, and review-completeness status. 1:1 with the parent review."

@@ -164,7 +164,7 @@
 /**
  * @typedef {1 | 2 | 3 | 4} CCSClass
  * @typedef {1 | 2 | 3 | 4} NYHAClass
- * @typedef {'low' | 'moderate' | 'high' | 'critical'} RiskLevel
+ * @typedef {'' | 'low' | 'moderate' | 'high' | 'critical'} RiskLevel  - '' = withheld, not enough answers
  */
 
 /**
@@ -180,7 +180,7 @@
  * @property {string} id
  * @property {string} category
  * @property {string} message
- * @property {'urgent' | 'high' | 'medium' | 'low'} priority
+ * @property {'high' | 'medium' | 'low'} priority
  */
 
 /**
@@ -188,6 +188,8 @@
  * @property {CCSClass | null} ccsClass
  * @property {NYHAClass | null} nyhaClass
  * @property {RiskLevel} overallRisk
+ * @property {boolean} complete     - every item that could raise the risk is answered
+ * @property {boolean} provisional  - incomplete, but already above low
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp
@@ -381,8 +383,16 @@ function riskLevelLabel(risk) {
     case 'moderate': return 'Moderate Risk';
     case 'high': return 'High Risk';
     case 'critical': return 'Critical Risk';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** The overall risk as shown. One that unanswered items can still raise is "at least". */
+function riskText(grade) {
+  const label = riskLevelLabel(grade.overallRisk);
+  return grade.provisional && grade.overallRisk !== 'critical'
+    ? `At least ${label.toLowerCase()}`
+    : label;
 }
 
 /** CSS class hint for the risk-level badge. */
@@ -396,4 +406,4 @@ function riskLevelClass(risk) {
   }
 }
 
-export { emptyAssessment, calculateBMI, bmiCategory, calculateAge, estimateMETs, ccsClassLabel, nyhaClassLabel, riskLevelLabel, riskLevelClass };
+export { emptyAssessment, calculateBMI, bmiCategory, calculateAge, estimateMETs, ccsClassLabel, nyhaClassLabel, riskLevelLabel, riskText, riskLevelClass };

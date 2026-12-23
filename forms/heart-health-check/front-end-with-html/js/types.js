@@ -4,8 +4,7 @@
 // This file builds and exports the canonical empty AssessmentData shape used
 // by the wizard, so that newly-added fields automatically default correctly
 // when older saved state is rehydrated from localStorage. It also exports
-// the small pure helper functions (BMI, TC/HDL ratio, smoking points, draft
-// detection, label formatters) that the grader and rules depend on.
+// the small pure helper functions (BMI, TC/HDL ratio, smoker check) that the grader and rules depend on.
 
 /**
  * @typedef {Object} PatientInformation
@@ -131,9 +130,11 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {string} riskCategory
- * @property {number} tenYearRiskPercent
- * @property {number | null} heartAge
+ * @property {''} riskCategory          - always withheld
+ * @property {null} tenYearRiskPercent   - always withheld
+ * @property {null} heartAge             - always withheld
+ * @property {'incomplete' | 'complete' | 'not-eligible'} inputStatus
+ * @property {string[]} missingItems
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp
@@ -250,46 +251,4 @@ function isSmoker(status) {
   return status === 'lightSmoker' || status === 'moderateSmoker' || status === 'heavySmoker';
 }
 
-/** Smoking points contribution mirrors the SvelteKit engine. */
-function smokingPoints(status) {
-  switch (status) {
-    case 'heavySmoker': return 15;
-    case 'moderateSmoker': return 10;
-    case 'lightSmoker': return 5;
-    case 'exSmoker': return 2;
-    default: return 0;
-  }
-}
-
-/**
- * A submission is "draft" when neither age nor sex is filled in: there is
- * not enough information to even attempt a risk estimate.
- * @param {AssessmentData} data
- */
-function isLikelyDraft(data) {
-  return data.demographicsEthnicity.age == null && data.demographicsEthnicity.sex === '';
-}
-
-/** Friendly label for a risk category. */
-function riskCategoryLabel(level) {
-  switch (level) {
-    case 'low': return 'Low Risk';
-    case 'moderate': return 'Moderate Risk';
-    case 'high': return 'High Risk';
-    case 'draft': return 'Draft';
-    default: return 'Unknown';
-  }
-}
-
-/** CSS class hint for the risk-category badge. */
-function riskCategoryClass(level) {
-  switch (level) {
-    case 'low': return 'risk-low';
-    case 'moderate': return 'risk-moderate';
-    case 'high': return 'risk-high';
-    case 'draft': return 'risk-draft';
-    default: return '';
-  }
-}
-
-export { emptyAssessment, calculateBMI, bmiCategory, calculateTcHdlRatio, isSmoker, smokingPoints, isLikelyDraft, riskCategoryLabel, riskCategoryClass };
+export { emptyAssessment, calculateBMI, bmiCategory, calculateTcHdlRatio, isSmoker };

@@ -413,8 +413,8 @@ CREATE TABLE pediatric_assessment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES pediatric_assessment.assessment(id) ON DELETE CASCADE,
-    overall_outcome VARCHAR(10) NOT NULL DEFAULT 'pass'
-        CHECK (overall_outcome IN ('pass', 'concern', 'refer')),
+    overall_outcome VARCHAR(30) NOT NULL DEFAULT ''
+        CHECK (overall_outcome IN ('normal', 'developmental-concern', 'developmental-delay', '')),
     developmental_score INTEGER
         CHECK (developmental_score IS NULL OR developmental_score >= 0),
     growth_classification VARCHAR(20) NOT NULL DEFAULT ''
@@ -434,7 +434,7 @@ COMMENT ON TABLE pediatric_assessment.grade IS
 COMMENT ON COLUMN pediatric_assessment.grade.assessment_id IS
     'Foreign key to the parent assessment (unique, enforcing 1:1).';
 COMMENT ON COLUMN pediatric_assessment.grade.overall_outcome IS
-    'Overall developmental screening outcome: pass, concern, or refer.';
+    'Overall developmental screening outcome: normal, developmental-concern, or developmental-delay. Empty while an answer it needs is missing.';
 COMMENT ON COLUMN pediatric_assessment.grade.developmental_score IS
     'Aggregate developmental milestone score.';
 COMMENT ON COLUMN pediatric_assessment.grade.growth_classification IS

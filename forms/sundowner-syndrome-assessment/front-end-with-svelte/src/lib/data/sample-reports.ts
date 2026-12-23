@@ -17,15 +17,19 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   severity: Severity;
-  cmaiScore: number;
-  npiScore: number;
+  cmaiScore: number | null;
+  npiScore: number | null;
   highPriorityFlags: number;
   flagCount: number;
 }
 
-/** Set every CMAI item to `base`, then apply per-item overrides (id -> 1..7). */
+/**
+ * Set every CMAI item to `base`, then apply per-item overrides (id -> 1..7), and
+ * mark every NPI domain as not present until the sample rates it.
+ */
 function setCmai(d: AssessmentData, base: number, overrides: Record<string, number> = {}) {
   for (const id of CMAI_ITEM_IDS) d.behaviouralSymptoms.cmai[id] = base;
+  for (const domain of Object.values(d.behaviouralSymptoms.npi)) domain.present = 'no';
   for (const [id, v] of Object.entries(overrides)) d.behaviouralSymptoms.cmai[id] = v;
 }
 
@@ -92,7 +96,7 @@ function moderate(): AssessmentData {
     priorDeliriumHistory: 'no'
   };
   setCmai(d, 2, { cmai06: 5, cmai18: 5 }); // total ~64 -> moderate
-  d.behaviouralSymptoms.npi.sleep = { frequency: 4, severity: 2 };
+  d.behaviouralSymptoms.npi.sleep = { present: 'yes', frequency: 4, severity: 2 };
   d.temporalPattern = {
     ...d.temporalPattern,
     episodeFrequency: 'frequent',
@@ -138,7 +142,7 @@ function severe(): AssessmentData {
     priorDeliriumHistory: 'yes'
   };
   setCmai(d, 2, { cmai04: 5, cmai07: 5, cmai13: 6 }); // aggression; total ~86 -> severe
-  d.behaviouralSymptoms.npi.agitationAggression = { frequency: 4, severity: 3 };
+  d.behaviouralSymptoms.npi.agitationAggression = { present: 'yes', frequency: 4, severity: 3 };
   d.temporalPattern = { ...d.temporalPattern, episodeFrequency: 'frequent', worseAtDusk: 'yes' };
   d.triggerIdentification = { ...d.triggerIdentification, pain: 'yes', infection: 'yes' };
   d.medicationReview = {
@@ -177,8 +181,8 @@ function critical(): AssessmentData {
     priorDeliriumHistory: 'yes'
   };
   setCmai(d, 5, { cmai07: 7, cmai17: 4, cmai21: 6 }); // total ~150 -> critical
-  d.behaviouralSymptoms.npi.agitationAggression = { frequency: 4, severity: 3 };
-  d.behaviouralSymptoms.npi.sleep = { frequency: 4, severity: 3 };
+  d.behaviouralSymptoms.npi.agitationAggression = { present: 'yes', frequency: 4, severity: 3 };
+  d.behaviouralSymptoms.npi.sleep = { present: 'yes', frequency: 4, severity: 3 };
   d.temporalPattern = { ...d.temporalPattern, episodeFrequency: 'continuous', worseAtDusk: 'yes' };
   d.triggerIdentification = {
     ...d.triggerIdentification,

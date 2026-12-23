@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateTimiGrade } from './grader.js';
-import { emptyAssessment, priorityLabel, riskBandClass, riskBandLabel, workingDiagnosisLabel } from './types.js';
+import { bandText, emptyAssessment, eventRiskText, priorityLabel, riskBandClass, scoreText, workingDiagnosisLabel } from './types.js';
 
 // TIMI Risk Score for Acute Coronary Syndrome (UA/NSTEMI) — bedside wizard
 // (vanilla JavaScript, no build).
@@ -573,9 +573,9 @@ function renderPointReadout(criterion) {
 function renderLiveScore() {
   const grade = calculateTimiGrade(state);
   const badge =
-    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(riskBandLabel(grade.riskBand))}</span>`;
-  return `<strong>${grade.timiScore} of 7</strong> ${badge} ` +
-    `<span class="muted">~${grade.fourteenDayRiskPercent}% 14-day event risk</span>`;
+    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(bandText(grade))}</span>`;
+  return `<strong>${esc(scoreText(grade))}</strong> ${badge} ` +
+    `<span class="muted">14-day event risk: ${esc(eventRiskText(grade))}</span>`;
 }
 
 function refreshLiveScore() {
@@ -686,8 +686,7 @@ function renderReport() {
 
   const {
     agePoint, riskFactorPoint, knownCadPoint, aspirinPoint, anginaPoint,
-    stDeviationPoint, cardiacMarkerPoint, timiScore, riskBand,
-    fourteenDayRiskPercent, flaggedIssues, timestamp
+    stDeviationPoint, cardiacMarkerPoint, riskBand, provisional, flaggedIssues, timestamp
   } = lastResult;
 
   const rp = state.riskProfile;
@@ -730,8 +729,14 @@ function renderReport() {
     escalation = `<p>This is a <strong>high-risk</strong> TIMI score. Pursue an <strong>early invasive strategy</strong> with urgent cardiology / coronary-care involvement and intensified antithrombotic and anti-ischaemic therapy.</p>`;
   } else if (riskBand === 'intermediate') {
     escalation = `<p>This is an <strong>intermediate-risk</strong> TIMI score. Admit for observation with guideline-directed medical therapy; an <strong>early invasive strategy should be considered</strong>, with cardiology review.</p>`;
+  } else if (riskBand === '') {
+    escalation = '<p>Not available until all seven criteria are answered.</p>';
   } else {
     escalation = `<p>This is a <strong>low-risk</strong> TIMI score. Consider a conservative, ischaemia-guided strategy with continued monitoring and serial troponin. A low score does not exclude an acute coronary syndrome — re-score if the patient deteriorates.</p>`;
+  }
+
+  if (provisional && riskBand === 'intermediate') {
+    escalation += '<p>Some criteria are unanswered, so the score and risk band may be higher.</p>';
   }
 
   const dxLabel = workingDiagnosisLabel(state.context.workingDiagnosis);
@@ -746,13 +751,13 @@ function renderReport() {
       <div class="risk-banner ${riskBandClass(riskBand)}">
         <div>
           <span class="risk-banner-label">TIMI score</span>
-          <span class="risk-banner-value">${timiScore} of 7</span>
+          <span class="risk-banner-value">${esc(scoreText(lastResult))}</span>
         </div>
         <div>
           <span class="risk-banner-label">14-day event risk</span>
-          <span class="risk-banner-value">~${fourteenDayRiskPercent}%</span>
+          <span class="risk-banner-value">${esc(eventRiskText(lastResult))}</span>
         </div>
-        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(riskBandLabel(riskBand))}</span>
+        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(bandText(lastResult))}</span>
       </div>
 
       <h3>Criteria</h3>
@@ -787,7 +792,7 @@ function submitForm() {
   const _errors = validateForm();
   if (_errors.length > 0) return;
   const grade = calculateTimiGrade(state);
-  const flaggedIssues = detectFlaggedIssues(state, grade.timiScore);
+  const flaggedIssues = detectFlaggedIssues(state, grade);
   lastResult = {
     agePoint: grade.agePoint,
     riskFactorPoint: grade.riskFactorPoint,
@@ -797,6 +802,9 @@ function submitForm() {
     stDeviationPoint: grade.stDeviationPoint,
     cardiacMarkerPoint: grade.cardiacMarkerPoint,
     timiScore: grade.timiScore,
+    minimumScore: grade.minimumScore,
+    complete: grade.complete,
+    provisional: grade.provisional,
     riskBand: grade.riskBand,
     fourteenDayRiskPercent: grade.fourteenDayRiskPercent,
     firedCriteria: grade.firedCriteria,

@@ -66,10 +66,11 @@ message TumorMarkerTestRequest {
   string clinical_details = 23;  // VARCHAR(1000) — max 1000 chars
   string known_cancer_site = 24;  // VARCHAR(255) — max 255 chars
   bool on_treatment = 25;  // BOOLEAN
-  double previous_marker_value = 26;  // NUMERIC(12,2) — numeric(12,2)
-  string previous_marker_date = 27;  // DATE — iso 8601 date
-  TumorMarkerTestRequestUrgencyEnum urgency = 28;  // VARCHAR(15)
-  string supervising_consultant = 29;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 30;  // VARCHAR(255) — max 255 chars
-  string notes = 31;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 26;  // BOOLEAN
+  double previous_marker_value = 27;  // NUMERIC(12,2) — numeric(12,2)
+  string previous_marker_date = 28;  // DATE — iso 8601 date
+  TumorMarkerTestRequestUrgencyEnum urgency = 29;  // VARCHAR(15)
+  string supervising_consultant = 30;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 31;  // VARCHAR(255) — max 255 chars
+  string notes = 32;  // VARCHAR(1000) — max 1000 chars
 }

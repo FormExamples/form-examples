@@ -45,10 +45,10 @@
           "shopping": 2,
           "walkingPain": 2,
           "limping": 3,
-          "kneeling": 2,
+          "standingFromChair": 2,
           "nightPain": 2,
           "workInterference": 2,
-          "givingWay": 2,
+          "suddenPain": 2,
           "stairs": 2
         },
         "function": {
@@ -134,7 +134,10 @@
       },
       "expected": {
         "ohsTotal": 26,
+        "ohsHighestPossible": 26,
+        "ohsItemsAnswered": 12,
         "ohsCategory": "moderate",
+        "provisional": false,
         "bmi": 27,
         "kellgrenLawrenceGrade": 2,
         "computedCandidacy": "continue-conservative",
@@ -229,10 +232,10 @@
           "shopping": 3,
           "walkingPain": 3,
           "limping": 2,
-          "kneeling": 3,
+          "standingFromChair": 3,
           "nightPain": 3,
           "workInterference": 3,
-          "givingWay": 2,
+          "suddenPain": 2,
           "stairs": 3
         },
         "function": {
@@ -318,7 +321,10 @@
       },
       "expected": {
         "ohsTotal": 34,
+        "ohsHighestPossible": 34,
+        "ohsItemsAnswered": 12,
         "ohsCategory": "mild-to-moderate",
+        "provisional": false,
         "bmi": 41.1,
         "kellgrenLawrenceGrade": 3,
         "computedCandidacy": "mdt-review",
@@ -420,10 +426,10 @@
           "shopping": 1,
           "walkingPain": 1,
           "limping": 1,
-          "kneeling": 2,
+          "standingFromChair": 2,
           "nightPain": 1,
           "workInterference": 1,
-          "givingWay": 2,
+          "suddenPain": 2,
           "stairs": 1
         },
         "function": {
@@ -509,7 +515,10 @@
       },
       "expected": {
         "ohsTotal": 14,
+        "ohsHighestPossible": 14,
+        "ohsItemsAnswered": 12,
         "ohsCategory": "severe",
+        "provisional": false,
         "bmi": 26.5,
         "kellgrenLawrenceGrade": 4,
         "computedCandidacy": "strong-candidate",
@@ -551,6 +560,581 @@
             "priority": "medium",
             "description": "Measured leg-length discrepancy of 2.5cm exceeds 2cm.",
             "suggestedAction": "Factor the discrepancy into templating and surgical planning, and discuss expectations for correction with the patient."
+          },
+          {
+            "flagId": "F-BILATERAL-SYMPTOMATIC-001",
+            "category": "bilateral-symptomatic",
+            "priority": "low",
+            "description": "Both hips are symptomatic.",
+            "suggestedAction": "Discuss staged versus simultaneous bilateral surgery and plan rehabilitation accordingly."
+          }
+        ]
+      }
+    },
+    {
+      "name": "worked-from-published-answers",
+      "description": "Hand-worked from the published questionnaire (Dawson et al. 1996): pain moderate 1, night pain some nights 2, sudden pain some days 2, limping most of the time 1, walks 5 to 15 minutes 2, stairs with moderate difficulty 2, socks with extreme difficulty 1, chair very painful 1, car moderate trouble 2, washing very little trouble 3, shopping extreme difficulty 1, work greatly 1 = 19 of 48, the top of the severe band. KL 3 and conservative measures exhausted: strong candidate.",
+      "state": {
+        "status": "reviewed",
+        "clinician": {
+          "clinicianName": "Mr. Wei Zhang",
+          "role": "orthopaedic-surgeon",
+          "gmcNumber": "1122334",
+          "siteName": "City General Hospital — Orthopaedic Clinic",
+          "assessmentDate": "2026-08-30",
+          "assessmentTime": "09:00"
+        },
+        "patient": {
+          "name": "Thomas Reyes",
+          "birthDate": "1955-03-10",
+          "sex": "male",
+          "nhsNumber": "",
+          "email": "",
+          "phone": "",
+          "heightAsCm": 178,
+          "weightAsKg": 84
+        },
+        "history": {
+          "affectedSide": "bilateral",
+          "symptomDurationMonths": 48,
+          "painAtRest0To10": 6,
+          "painOnActivity0To10": 9,
+          "nightPain": "yes",
+          "priorHipSurgery": "no",
+          "priorHipSurgeryDetail": "",
+          "priorInjuryOrDysplasiaHistory": "no",
+          "priorInjuryOrDysplasiaDetail": ""
+        },
+        "ohs": {
+          "painSeverity": 1,
+          "washingAndDrying": 3,
+          "transport": 2,
+          "dressingSocks": 1,
+          "shopping": 1,
+          "walkingPain": 2,
+          "limping": 1,
+          "standingFromChair": 1,
+          "nightPain": 2,
+          "workInterference": 1,
+          "suddenPain": 2,
+          "stairs": 2
+        },
+        "function": {
+          "walkingDistanceBeforePain": "under-100m",
+          "shoesAndSocksDifficulty": "unable",
+          "walkingAidUse": "stick"
+        },
+        "gait": {
+          "limpPresent": "yes",
+          "antalgicGait": "yes",
+          "trendelenburgSign": "no",
+          "legLengthDiscrepancyAsCm": 2.5
+        },
+        "rangeOfMotion": {
+          "flexionDegrees": 70,
+          "internalRotationDegrees": 0,
+          "externalRotationDegrees": 10,
+          "abductionDegrees": 15,
+          "adductionDegrees": 10,
+          "fixedFlexionDeformityPresent": "yes"
+        },
+        "stability": {
+          "hipAbductorStrengthMrc": 3,
+          "jointStability": "stable",
+          "tendernessSite": "groin"
+        },
+        "imaging": {
+          "weightBearingXrayPerformed": "yes",
+          "kellgrenLawrenceGrade": 3,
+          "jointSpaceNarrowing": "severe",
+          "subchondralSclerosisOrCystsPresent": "yes",
+          "mriPerformed": "no",
+          "mriFindings": "",
+          "ctPerformed": "no",
+          "ctIndication": ""
+        },
+        "conservative": {
+          "physiotherapyTried": "yes",
+          "physiotherapyDurationWeeks": 24,
+          "weightManagementAdviceGiven": "yes",
+          "steroidInjectionGiven": "yes",
+          "steroidInjectionCount": 3,
+          "steroidInjectionResponse": "no-relief",
+          "analgesicTrialGiven": "yes",
+          "analgesicTrialResponse": "no-relief",
+          "walkingAidTrial": "yes",
+          "conservativeMeasuresExhausted": "yes"
+        },
+        "fitness": {
+          "diabetesControlled": "not-diabetic",
+          "cardiacDiseasePresent": "yes",
+          "bleedingDisorderOrAnticoagulantUse": "yes",
+          "smokingStatus": "ex-smoker",
+          "generalFitnessNote": "Atrial fibrillation on apixaban; ischaemic heart disease with stent 2022."
+        },
+        "baselineTests": {
+          "fullBloodCountDone": "yes",
+          "renalFunctionDone": "yes",
+          "clottingOrInrDone": "yes",
+          "ecgDone": "yes",
+          "mrsaScreenDone": "yes",
+          "urinalysisDone": "yes"
+        },
+        "decisionMaking": {
+          "risksAndBenefitsDiscussed": "yes",
+          "realisticExpectationsDiscussed": "yes",
+          "patientDecisionAidGiven": "yes",
+          "interpreterRequired": "no",
+          "interpreterLanguage": ""
+        },
+        "plan": {
+          "recommendation": "mdt-review",
+          "targetListDate": "",
+          "responsibleSurgeon": "Mr. Wei Zhang"
+        },
+        "summary": {
+          "overrideCandidacy": "",
+          "overrideReason": "",
+          "clinicianNotes": "",
+          "additionalNotes": "Consider staged bilateral replacement, right first.",
+          "signedByName": "Mr. Wei Zhang"
+        }
+      },
+      "expected": {
+        "ohsTotal": 19,
+        "ohsHighestPossible": 19,
+        "ohsItemsAnswered": 12,
+        "ohsCategory": "severe",
+        "provisional": false,
+        "bmi": 26.5,
+        "kellgrenLawrenceGrade": 3,
+        "computedCandidacy": "strong-candidate",
+        "finalCandidacy": "strong-candidate",
+        "overrideReason": "",
+        "firedRules": [
+          {
+            "ruleId": "R-OHS-TOTAL",
+            "instrument": "ohs",
+            "component": "total",
+            "score": 19,
+            "band": "severe",
+            "category": "oxford-hip-score",
+            "description": "Oxford Hip Score total 19 of 48 falls in the severe band."
+          },
+          {
+            "ruleId": "R-IMAGING-KL-GRADE",
+            "instrument": "imaging",
+            "component": "kellgren-lawrence",
+            "score": 3,
+            "band": "3",
+            "category": "radiographic-grading",
+            "description": "Kellgren and Lawrence grade 3."
+          },
+          {
+            "ruleId": "R-CANDIDACY-STRONG",
+            "instrument": "composite",
+            "component": "candidacy",
+            "score": 19,
+            "band": "strong-candidate",
+            "category": "candidacy",
+            "description": "Oxford Hip Score 19 is 19 or below with Kellgren and Lawrence grade 3: a strong candidate for surgery."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-LEG-LENGTH-DISCREPANCY-SIGNIFICANT-001",
+            "category": "leg-length-discrepancy-significant",
+            "priority": "medium",
+            "description": "Measured leg-length discrepancy of 2.5cm exceeds 2cm.",
+            "suggestedAction": "Factor the discrepancy into templating and surgical planning, and discuss expectations for correction with the patient."
+          },
+          {
+            "flagId": "F-BILATERAL-SYMPTOMATIC-001",
+            "category": "bilateral-symptomatic",
+            "priority": "low",
+            "description": "Both hips are symptomatic.",
+            "suggestedAction": "Discuss staged versus simultaneous bilateral surgery and plan rehabilitation accordingly."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-withheld",
+      "description": "Partly answered: 8 of 12 OHS items at 2 (16 so far), 4 unanswered, so the total could be as high as 32 of 48. The band is at least mild-to-moderate (provisional); the candidacy is withheld because 16 to 32 spans strong candidate to MDT review.",
+      "state": {
+        "status": "reviewed",
+        "clinician": {
+          "clinicianName": "Mr. Wei Zhang",
+          "role": "orthopaedic-surgeon",
+          "gmcNumber": "1122334",
+          "siteName": "City General Hospital — Orthopaedic Clinic",
+          "assessmentDate": "2026-08-30",
+          "assessmentTime": "09:00"
+        },
+        "patient": {
+          "name": "Thomas Reyes",
+          "birthDate": "1955-03-10",
+          "sex": "male",
+          "nhsNumber": "",
+          "email": "",
+          "phone": "",
+          "heightAsCm": 178,
+          "weightAsKg": 84
+        },
+        "history": {
+          "affectedSide": "bilateral",
+          "symptomDurationMonths": 48,
+          "painAtRest0To10": 6,
+          "painOnActivity0To10": 9,
+          "nightPain": "yes",
+          "priorHipSurgery": "no",
+          "priorHipSurgeryDetail": "",
+          "priorInjuryOrDysplasiaHistory": "no",
+          "priorInjuryOrDysplasiaDetail": ""
+        },
+        "ohs": {
+          "painSeverity": 2,
+          "washingAndDrying": 2,
+          "transport": 2,
+          "dressingSocks": 2,
+          "shopping": null,
+          "walkingPain": 2,
+          "limping": 2,
+          "standingFromChair": null,
+          "nightPain": 2,
+          "workInterference": 2,
+          "suddenPain": null,
+          "stairs": null
+        },
+        "function": {
+          "walkingDistanceBeforePain": "under-100m",
+          "shoesAndSocksDifficulty": "unable",
+          "walkingAidUse": "stick"
+        },
+        "gait": {
+          "limpPresent": "yes",
+          "antalgicGait": "yes",
+          "trendelenburgSign": "no",
+          "legLengthDiscrepancyAsCm": 2.5
+        },
+        "rangeOfMotion": {
+          "flexionDegrees": 70,
+          "internalRotationDegrees": 0,
+          "externalRotationDegrees": 10,
+          "abductionDegrees": 15,
+          "adductionDegrees": 10,
+          "fixedFlexionDeformityPresent": "yes"
+        },
+        "stability": {
+          "hipAbductorStrengthMrc": 3,
+          "jointStability": "stable",
+          "tendernessSite": "groin"
+        },
+        "imaging": {
+          "weightBearingXrayPerformed": "yes",
+          "kellgrenLawrenceGrade": 4,
+          "jointSpaceNarrowing": "severe",
+          "subchondralSclerosisOrCystsPresent": "yes",
+          "mriPerformed": "no",
+          "mriFindings": "",
+          "ctPerformed": "no",
+          "ctIndication": ""
+        },
+        "conservative": {
+          "physiotherapyTried": "yes",
+          "physiotherapyDurationWeeks": 24,
+          "weightManagementAdviceGiven": "yes",
+          "steroidInjectionGiven": "yes",
+          "steroidInjectionCount": 3,
+          "steroidInjectionResponse": "no-relief",
+          "analgesicTrialGiven": "yes",
+          "analgesicTrialResponse": "no-relief",
+          "walkingAidTrial": "yes",
+          "conservativeMeasuresExhausted": "yes"
+        },
+        "fitness": {
+          "diabetesControlled": "not-diabetic",
+          "cardiacDiseasePresent": "yes",
+          "bleedingDisorderOrAnticoagulantUse": "yes",
+          "smokingStatus": "ex-smoker",
+          "generalFitnessNote": "Atrial fibrillation on apixaban; ischaemic heart disease with stent 2022."
+        },
+        "baselineTests": {
+          "fullBloodCountDone": "yes",
+          "renalFunctionDone": "yes",
+          "clottingOrInrDone": "yes",
+          "ecgDone": "yes",
+          "mrsaScreenDone": "yes",
+          "urinalysisDone": "yes"
+        },
+        "decisionMaking": {
+          "risksAndBenefitsDiscussed": "yes",
+          "realisticExpectationsDiscussed": "yes",
+          "patientDecisionAidGiven": "yes",
+          "interpreterRequired": "no",
+          "interpreterLanguage": ""
+        },
+        "plan": {
+          "recommendation": "mdt-review",
+          "targetListDate": "",
+          "responsibleSurgeon": "Mr. Wei Zhang"
+        },
+        "summary": {
+          "overrideCandidacy": "",
+          "overrideReason": "",
+          "clinicianNotes": "",
+          "additionalNotes": "Consider staged bilateral replacement, right first.",
+          "signedByName": "Mr. Wei Zhang"
+        }
+      },
+      "expected": {
+        "ohsTotal": null,
+        "ohsHighestPossible": 32,
+        "ohsItemsAnswered": 8,
+        "ohsCategory": "mild-to-moderate",
+        "provisional": true,
+        "bmi": 26.5,
+        "kellgrenLawrenceGrade": 4,
+        "computedCandidacy": "",
+        "finalCandidacy": "",
+        "overrideReason": "",
+        "firedRules": [
+          {
+            "ruleId": "R-OHS-INCOMPLETE",
+            "instrument": "ohs",
+            "component": "total",
+            "score": null,
+            "band": "mild-to-moderate",
+            "category": "oxford-hip-score",
+            "description": "8 of the 12 Oxford Hip Score items are answered, so the total is at most 32 of 48. The band is at least mild to moderate."
+          },
+          {
+            "ruleId": "R-IMAGING-KL-GRADE",
+            "instrument": "imaging",
+            "component": "kellgren-lawrence",
+            "score": 4,
+            "band": "4",
+            "category": "radiographic-grading",
+            "description": "Kellgren and Lawrence grade 4."
+          },
+          {
+            "ruleId": "R-CANDIDACY-INCOMPLETE",
+            "instrument": "composite",
+            "component": "candidacy",
+            "score": null,
+            "band": "",
+            "category": "candidacy",
+            "description": "No recommendation: too many Oxford Hip Score items are unanswered to decide between surgery and no surgery."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-LEG-LENGTH-DISCREPANCY-SIGNIFICANT-001",
+            "category": "leg-length-discrepancy-significant",
+            "priority": "medium",
+            "description": "Measured leg-length discrepancy of 2.5cm exceeds 2cm.",
+            "suggestedAction": "Factor the discrepancy into templating and surgical planning, and discuss expectations for correction with the patient."
+          },
+          {
+            "flagId": "F-INCOMPLETE-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Not answered: 4 of 12 Oxford Hip Score items (3, 6, 8, 11).",
+            "suggestedAction": "Complete these before relying on the Oxford Hip Score or the candidacy recommendation."
+          },
+          {
+            "flagId": "F-BILATERAL-SYMPTOMATIC-001",
+            "category": "bilateral-symptomatic",
+            "priority": "low",
+            "description": "Both hips are symptomatic.",
+            "suggestedAction": "Discuss staged versus simultaneous bilateral surgery and plan rehabilitation accordingly."
+          }
+        ]
+      }
+    },
+    {
+      "name": "mostly-good-answers-withheld",
+      "description": "Partly answered: 8 items at 4 (32 so far), 4 unanswered. 48 is still possible, so neither the band nor the candidacy is given.",
+      "state": {
+        "status": "reviewed",
+        "clinician": {
+          "clinicianName": "Mr. Wei Zhang",
+          "role": "orthopaedic-surgeon",
+          "gmcNumber": "1122334",
+          "siteName": "City General Hospital — Orthopaedic Clinic",
+          "assessmentDate": "2026-08-30",
+          "assessmentTime": "09:00"
+        },
+        "patient": {
+          "name": "Thomas Reyes",
+          "birthDate": "1955-03-10",
+          "sex": "male",
+          "nhsNumber": "",
+          "email": "",
+          "phone": "",
+          "heightAsCm": 178,
+          "weightAsKg": 84
+        },
+        "history": {
+          "affectedSide": "bilateral",
+          "symptomDurationMonths": 48,
+          "painAtRest0To10": 6,
+          "painOnActivity0To10": 9,
+          "nightPain": "yes",
+          "priorHipSurgery": "no",
+          "priorHipSurgeryDetail": "",
+          "priorInjuryOrDysplasiaHistory": "no",
+          "priorInjuryOrDysplasiaDetail": ""
+        },
+        "ohs": {
+          "painSeverity": 4,
+          "washingAndDrying": 4,
+          "transport": 4,
+          "dressingSocks": 4,
+          "shopping": null,
+          "walkingPain": 4,
+          "limping": 4,
+          "standingFromChair": null,
+          "nightPain": 4,
+          "workInterference": 4,
+          "suddenPain": null,
+          "stairs": null
+        },
+        "function": {
+          "walkingDistanceBeforePain": "under-100m",
+          "shoesAndSocksDifficulty": "unable",
+          "walkingAidUse": "stick"
+        },
+        "gait": {
+          "limpPresent": "yes",
+          "antalgicGait": "yes",
+          "trendelenburgSign": "no",
+          "legLengthDiscrepancyAsCm": 2.5
+        },
+        "rangeOfMotion": {
+          "flexionDegrees": 70,
+          "internalRotationDegrees": 0,
+          "externalRotationDegrees": 10,
+          "abductionDegrees": 15,
+          "adductionDegrees": 10,
+          "fixedFlexionDeformityPresent": "yes"
+        },
+        "stability": {
+          "hipAbductorStrengthMrc": 3,
+          "jointStability": "stable",
+          "tendernessSite": "groin"
+        },
+        "imaging": {
+          "weightBearingXrayPerformed": "yes",
+          "kellgrenLawrenceGrade": 4,
+          "jointSpaceNarrowing": "severe",
+          "subchondralSclerosisOrCystsPresent": "yes",
+          "mriPerformed": "no",
+          "mriFindings": "",
+          "ctPerformed": "no",
+          "ctIndication": ""
+        },
+        "conservative": {
+          "physiotherapyTried": "yes",
+          "physiotherapyDurationWeeks": 24,
+          "weightManagementAdviceGiven": "yes",
+          "steroidInjectionGiven": "yes",
+          "steroidInjectionCount": 3,
+          "steroidInjectionResponse": "no-relief",
+          "analgesicTrialGiven": "yes",
+          "analgesicTrialResponse": "no-relief",
+          "walkingAidTrial": "yes",
+          "conservativeMeasuresExhausted": "yes"
+        },
+        "fitness": {
+          "diabetesControlled": "not-diabetic",
+          "cardiacDiseasePresent": "yes",
+          "bleedingDisorderOrAnticoagulantUse": "yes",
+          "smokingStatus": "ex-smoker",
+          "generalFitnessNote": "Atrial fibrillation on apixaban; ischaemic heart disease with stent 2022."
+        },
+        "baselineTests": {
+          "fullBloodCountDone": "yes",
+          "renalFunctionDone": "yes",
+          "clottingOrInrDone": "yes",
+          "ecgDone": "yes",
+          "mrsaScreenDone": "yes",
+          "urinalysisDone": "yes"
+        },
+        "decisionMaking": {
+          "risksAndBenefitsDiscussed": "yes",
+          "realisticExpectationsDiscussed": "yes",
+          "patientDecisionAidGiven": "yes",
+          "interpreterRequired": "no",
+          "interpreterLanguage": ""
+        },
+        "plan": {
+          "recommendation": "mdt-review",
+          "targetListDate": "",
+          "responsibleSurgeon": "Mr. Wei Zhang"
+        },
+        "summary": {
+          "overrideCandidacy": "",
+          "overrideReason": "",
+          "clinicianNotes": "",
+          "additionalNotes": "Consider staged bilateral replacement, right first.",
+          "signedByName": "Mr. Wei Zhang"
+        }
+      },
+      "expected": {
+        "ohsTotal": null,
+        "ohsHighestPossible": 48,
+        "ohsItemsAnswered": 8,
+        "ohsCategory": "",
+        "provisional": false,
+        "bmi": 26.5,
+        "kellgrenLawrenceGrade": 4,
+        "computedCandidacy": "",
+        "finalCandidacy": "",
+        "overrideReason": "",
+        "firedRules": [
+          {
+            "ruleId": "R-OHS-INCOMPLETE",
+            "instrument": "ohs",
+            "component": "total",
+            "score": null,
+            "band": "",
+            "category": "oxford-hip-score",
+            "description": "8 of the 12 Oxford Hip Score items are answered, so the total is at most 48 of 48. No band can be given yet."
+          },
+          {
+            "ruleId": "R-IMAGING-KL-GRADE",
+            "instrument": "imaging",
+            "component": "kellgren-lawrence",
+            "score": 4,
+            "band": "4",
+            "category": "radiographic-grading",
+            "description": "Kellgren and Lawrence grade 4."
+          },
+          {
+            "ruleId": "R-CANDIDACY-INCOMPLETE",
+            "instrument": "composite",
+            "component": "candidacy",
+            "score": null,
+            "band": "",
+            "category": "candidacy",
+            "description": "No recommendation: too many Oxford Hip Score items are unanswered to decide between surgery and no surgery."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-LEG-LENGTH-DISCREPANCY-SIGNIFICANT-001",
+            "category": "leg-length-discrepancy-significant",
+            "priority": "medium",
+            "description": "Measured leg-length discrepancy of 2.5cm exceeds 2cm.",
+            "suggestedAction": "Factor the discrepancy into templating and surgical planning, and discuss expectations for correction with the patient."
+          },
+          {
+            "flagId": "F-INCOMPLETE-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Not answered: 4 of 12 Oxford Hip Score items (3, 6, 8, 11).",
+            "suggestedAction": "Complete these before relying on the Oxford Hip Score or the candidacy recommendation."
           },
           {
             "flagId": "F-BILATERAL-SYMPTOMATIC-001",

@@ -58,6 +58,7 @@
       id: 'riskCategory',
       header: 'Risk category',
       sortable: true,
+      emptyValue: 'Incomplete',
       format: fmt((v: string) => riskCategoryLabel(v as never))
     },
     {

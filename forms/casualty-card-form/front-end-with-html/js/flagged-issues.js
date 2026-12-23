@@ -6,19 +6,21 @@
 function detectFlaggedIssues(data, news2) {
   const flags = [];
 
+  const total = news2.complete ? news2.totalScore : `at least ${news2.totalScore}`;
+
   // NEWS2 >= 7
-  if (news2.totalScore >= 7) {
+  if (news2.totalScore !== null && news2.totalScore >= 7) {
     flags.push({
       id: 'news2-critical',
       category: 'NEWS2',
-      message: `NEWS2 score ${news2.totalScore} \u2014 emergency assessment by critical care team required`,
+      message: `NEWS2 score ${total} \u2014 emergency assessment by critical care team required`,
       priority: 'high'
     });
-  } else if (news2.totalScore >= 5) {
+  } else if (news2.totalScore !== null && news2.totalScore >= 5) {
     flags.push({
       id: 'news2-medium',
       category: 'NEWS2',
-      message: `NEWS2 score ${news2.totalScore} \u2014 urgent review required`,
+      message: `NEWS2 score ${total} \u2014 urgent review required`,
       priority: 'high'
     });
   }
@@ -33,6 +35,17 @@ function detectFlaggedIssues(data, news2) {
       category: 'NEWS2',
       message: `Single parameter score of 3 in: ${params3.join(', ')} \u2014 urgent ward review`,
       priority: 'high'
+    });
+  }
+
+  // NEWS2 observations not recorded
+  if (!news2.complete) {
+    const missing = news2.parameterScores.filter((p) => p.score === null).map((p) => p.parameter);
+    flags.push({
+      id: 'news2-incomplete',
+      category: 'NEWS2',
+      message: `NEWS2 incomplete. Not recorded: ${missing.join(', ')}`,
+      priority: 'low'
     });
   }
 

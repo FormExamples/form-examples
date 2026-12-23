@@ -5,25 +5,30 @@ use crate::support::prelude::*;
 use serde::{Deserialize, Serialize};
 
 use crate::models::grades::Model;
+use crate::support::validation::unprocessable;
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, Validate)]
 #[serde(rename_all = "camelCase")]
 pub struct Params {
     pub assessment_id: Uuid,
     pub risk_category: String,
     pub graded_at: DateTimeWithTimeZone,
+    #[serde(default)]
+    #[validate(range(min = -999.9, max = 999.9))]
+    pub ten_year_risk_percent: Option<f64>,
 }
 
 impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO grades (assessment_id, risk_category, graded_at) VALUES ($1, $2, \
-            $3) RETURNING *",
+            "INSERT INTO grades (assessment_id, risk_category, graded_at, \
+            ten_year_risk_percent) VALUES ($1, $2, $3, $4) RETURNING *",
         )
         .bind(self.assessment_id)
         .bind(&self.risk_category)
         .bind(self.graded_at)
+        .bind(self.ten_year_risk_percent)
         .fetch_one(db)
         .await
     }
@@ -32,12 +37,14 @@ impl Params {
     async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
             "UPDATE grades SET assessment_id = $2, risk_category = $3, graded_at = $4, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            ten_year_risk_percent = $5, updated_at = now() WHERE id = $1 AND deleted_at \
+            IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.assessment_id)
         .bind(&self.risk_category)
         .bind(self.graded_at)
+        .bind(self.ten_year_risk_percent)
         .fetch_optional(db)
         .await
     }
@@ -60,6 +67,7 @@ pub async fn list(
 
 #[debug_handler]
 pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> Result<Response> {
+    params.validate().map_err(|e| unprocessable(&e))?;
     let item = params.insert(&db(&ctx)).await?;
     format::json(item)
 }
@@ -70,6 +78,7 @@ pub async fn update(
     State(ctx): State<AppContext>,
     Json(params): Json<Params>,
 ) -> Result<Response> {
+    params.validate().map_err(|e| unprocessable(&e))?;
     let item = params.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
     format::json(item)
 }

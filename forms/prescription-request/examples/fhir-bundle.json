@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:prescription-request",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:prescription-request",
                   "code": "name",
                   "display": "Name"
                 }
@@ -228,7 +216,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Prescription Request grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Priority Level: routine; Rule Count: 2"
+        "summary": "Priority Level: routine; Rule Count: 2"
       }
     },
     {
@@ -390,18 +378,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:prescription-request",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -573,18 +549,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:prescription-request",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:prescription-request",
                   "code": "is_new_prescription",
                   "display": "Is New Prescription"
                 }
@@ -675,18 +639,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:prescription-request",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [

@@ -19,6 +19,32 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 - **Instrument**: Risk Stratification
 - **Range**: Low / Moderate / High
 - **Categories**: Low = uncomplicated pregnancy, Moderate = risk factors requiring monitoring, High = significant risk factors requiring specialist referral
+- The engine adds the weights of the rules that fire: 0–2 Low, 3–5 Moderate, 6–9 High,
+  10 or more Very high. The weights and bands are this form's own, not a published
+  antenatal risk score.
+- The Edinburgh Postnatal Depression Scale rule fires at 13 or more, a published cut-off.
+  A [2020 meta-analysis](https://ora.ox.ac.uk/objects/uuid:81e19359-719b-4051-bc8d-b7d56b850e3e)
+  (Levis and others, BMJ 371:m4022) found that 11 or more gives the best balance of
+  sensitivity and specificity, and that 13 or more misses more women.
+
+### Unanswered questions
+
+"Low" needs an answer to every question the rules read (see
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)), with these
+limits:
+
+- the placental site is needed from 21 weeks, after the anomaly scan, and fetal movements
+  from 24 weeks;
+- fetal heart rate, glucose and group B streptococcus are not needed, because they are not
+  routine at every visit. If recorded, they still count.
+
+While an answer is missing:
+
+- "Low" is withheld: `riskLevel` is `''`, shown as "Incomplete", and `riskScore` is
+  `null`;
+- "Moderate" and "High" have `provisional: true`, shown as "At least …", with the points so
+  far; "Very high" is final;
+- `FLAG-INCOMPLETE-001` (medium) names the unanswered questions.
 
 ## 4. Inputs and outputs
 

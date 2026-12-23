@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { MedifAssessment, GradingResult } from '#lib/engine/types.js';
-import { fitnessBandLabel } from '#lib/engine/utils.js';
+import { fitnessBandLabel, fitnessBandText } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: MedifAssessment,
@@ -26,14 +26,17 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `Fitness to fly: ${fitnessBandLabel(result.fitnessBand)}`,
+        text: `Fitness to fly: ${fitnessBandText(result.band, result.provisional)}`,
         fontSize: 22,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: result.deskRecommendation,
+        text:
+          result.missingItems.length > 0
+            ? `${result.deskRecommendation}\nNot answered: ${result.missingItems.join(', ')}`
+            : result.deskRecommendation,
         fontSize: 11,
         alignment: 'center',
         color: '#4b5563',
@@ -46,19 +49,19 @@ export function buildPdfDocument(
           widths: ['*', '*'],
           body: [
             [
-              field('Passenger', `${data.passenger.firstName} ${data.passenger.lastName}`),
-              field('Date of birth', data.passenger.dateOfBirth || 'N/A')
+              field('Passenger', data.passengerName || 'N/A'),
+              field('Date of birth', data.passengerDateOfBirth || 'N/A')
             ],
             [
-              field('Airline', data.trip.airlineName || 'N/A'),
+              field('Airline', data.airlineName || 'N/A'),
               field(
                 'Flight',
-                `${data.trip.outboundFlightNumber || 'N/A'} (${data.trip.outboundOriginIata || '?'} → ${data.trip.outboundDestinationIata || '?'})`
+                `${data.outboundFlightNumber || 'N/A'} (${data.outboundOriginIata || '?'} → ${data.outboundDestinationIata || '?'})`
               )
             ],
             [
-              field('Departure', data.trip.outboundDate || 'N/A'),
-              field('Physician', data.physician.physicianName || 'N/A')
+              field('Departure', data.outboundDate || 'N/A'),
+              field('Physician', data.physicianName || 'N/A')
             ]
           ]
         },
@@ -71,7 +74,7 @@ export function buildPdfDocument(
             sectionHeader('Safety flags for the medical desk'),
             {
               ul: result.safetyFlags.map((f) => ({
-                text: `[${f.priority.toUpperCase()}] ${f.category}: ${f.description} — ${f.suggestedAction}`,
+                text: `[${f.priority.toUpperCase()}] ${f.category}: ${f.message} — ${f.suggestedAction}`,
                 color:
                   f.priority === 'high'
                     ? '#dc2626'
@@ -100,7 +103,7 @@ export function buildPdfDocument(
                     { text: 'Band', bold: true, fontSize: 9 }
                   ],
                   ...result.firedRules.map((r) => [
-                    { text: r.ruleId, fontSize: 8, color: '#6b7280' },
+                    { text: r.id, fontSize: 8, color: '#6b7280' },
                     { text: r.category, fontSize: 9 },
                     { text: r.description, fontSize: 9 },
                     { text: fitnessBandLabel(r.band), fontSize: 9, bold: true }

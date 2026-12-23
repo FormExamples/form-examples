@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:mammography-test-request",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:mammography-test-request",
                   "code": "name",
                   "display": "Name"
                 }
@@ -271,7 +259,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Mammography Test Request grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Appropriateness Score: 5; Appropriateness Band: usually-appropriate; Triage Tier: routine; Target Timeframe: Example Target Timeframe; Two Week Wait Eligible: True; Two Week Wait Rationale: Example Two Week Wait Rationale; Completeness Percent: 1; Priority Band: low; Recommendation: accept; Clinician Notes: Example text.; Signed At: 2026-04-09T10:00:00+00:00"
+        "summary": "Appropriateness Score: 5; Appropriateness Band: usually-appropriate; Triage Tier: routine; Target Timeframe: Example Target Timeframe; Two Week Wait Eligible: True; Two Week Wait Rationale: Example Two Week Wait Rationale; Completeness Percent: 1; Priority Band: low; Recommendation: accept; Clinician Notes: Example text.; Signed At: 2026-04-09T10:00:00+00:00"
       }
     },
     {

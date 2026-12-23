@@ -42,7 +42,7 @@ both consolidated front-ends (`front-end-with-html` and
   engine, so the raw value is retained for audit.
 - Risk band is taken from the full score when available, otherwise the clinical
   score stands and the band is `clinical-only` (a clinical 0 is `low`).
-- Missing numeric inputs score 0 for their parameter and raise a
-  data-completeness flag — the score can understate risk.
+- Unanswered items count 0 in `minimumScore`; the totals and a low band are
+  withheld until every scored item is answered.
 - The wizard must remain one continuous single-page wizard; the endoscopy step
   reveals its two endoscopic fields only when endoscopy has been performed.

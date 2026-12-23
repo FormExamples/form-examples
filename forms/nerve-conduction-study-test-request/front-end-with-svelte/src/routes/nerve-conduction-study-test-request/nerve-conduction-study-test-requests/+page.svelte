@@ -63,12 +63,12 @@
     {
       id: 'appropriatenessBand',
       header: 'Appropriateness',
-      format: fmt((v: string) => appropriatenessLabel(v as never))
+      format: (v: unknown) => appropriatenessLabel((v ?? '') as never)
     },
     {
       id: 'proceduralRiskBand',
       header: 'Risk',
-      format: fmt((v: string) => proceduralRiskLabel(v as never))
+      format: (v: unknown) => proceduralRiskLabel((v ?? '') as never)
     },
 
     {

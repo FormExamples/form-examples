@@ -402,6 +402,9 @@ components:
         suspected_status_epilepticus:
           type: boolean
           description: Whether status epilepticus is suspected (red flag).
+        screen_complete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not apply.
         urgency:
           type: string
           enum:
@@ -440,6 +443,7 @@ components:
         - current_antiepileptics
         - recent_seizure
         - suspected_status_epilepticus
+        - screen_complete
         - urgency
         - supervising_consultant
         - requester_contact

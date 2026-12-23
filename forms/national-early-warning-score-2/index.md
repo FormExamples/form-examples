@@ -47,7 +47,7 @@ judgement.
 | Respiration rate (breaths/min) | ≤ 8 | | 9–11 | 12–20 | | 21–24 | ≥ 25 |
 | SpO₂ **Scale 1** (%) | ≤ 91 | 92–93 | 94–95 | ≥ 96 | | | |
 | SpO₂ **Scale 2** (%) — on oxygen | ≤ 83 | 84–85 | 86–87 | 88–92 | 93–94 | 95–96 | ≥ 97 |
-| SpO₂ **Scale 2** (%) — on air | | | | 88–92 | ≥ 93 | | |
+| SpO₂ **Scale 2** (%) — on air | ≤ 83 | 84–85 | 86–87 | ≥ 88 | | | |
 | Air or oxygen | | Oxygen | | Air | | | |
 | Systolic blood pressure (mmHg) | ≤ 90 | 91–100 | 101–110 | 111–219 | | | ≥ 220 |
 | Pulse (beats/min) | ≤ 40 | | 41–50 | 51–90 | 91–110 | 111–130 | ≥ 131 |
@@ -55,7 +55,8 @@ judgement.
 | Temperature (°C) | ≤ 35.0 | | 35.1–36.0 | 36.1–38.0 | 38.1–39.0 | ≥ 39.1 | |
 
 Notes: Scale 2 scores SpO₂ against a target range of 88–92 %; a patient on air
-whose SpO₂ is ≥ 93 % on Scale 2 scores 1. **ACVPU** — new-onset Confusion,
+whose SpO₂ is ≥ 93 % on Scale 2 scores 0, because nothing needs turning down.
+**ACVPU** — new-onset Confusion,
 Voice, Pain, and Unresponsive all score 3; only **Alert** scores 0. Any patient
 receiving supplemental oxygen scores 2 for the air-or-oxygen item.
 
@@ -72,6 +73,14 @@ receiving supplemental oxygen scores 2 for the air-or-oxygen item.
 The **red score** (a single parameter scoring 3) escalates a patient into the
 low–medium band even when the aggregate is 1–4, because an extreme derangement
 in one system carries risk that the aggregate can mask.
+
+### Incomplete observation sets
+
+All seven items above are needed for a NEWS2. While any is unrecorded, a low
+band is withheld and shown as "Incomplete", with no total. If the recorded
+observations already reach a higher band, that band and the total so far are
+shown as provisional ("at least"). If the SpO₂ scale is not chosen, Scale 1 is
+used, as the RCP directs for everyone without a prescribed 88–92 % target.
 
 ## Assessment steps
 
@@ -105,6 +114,7 @@ Computed independently of the aggregate band. Priority: high / medium / low.
   be interpreted against the prescribed target.
 - **out-of-scope** — patient age < 16, pregnancy, or spinal-cord injury; NEWS2 is
   not validated (high).
+- **incomplete-observation** — names each observation not yet recorded (low).
 
 ## Output
 

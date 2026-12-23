@@ -3,15 +3,15 @@
 // Independent of the cluster-based fired rules, this module raises
 // clinician-facing flags for:
 //
-//   - Suicidal ideation / self-destructive behaviour (urgent)
+//   - Suicidal ideation / self-destructive behaviour (critical)
 //   - Possible dissociative features (high)
-//   - Probable DSM-5 pattern → recommend structured interview (medium)
-//   - All-zero or unanswered PCL items (medium)
+//   - Ongoing trauma exposure (high)
+//   - Either screening method positive: recommend structured interview (medium)
+//   - Unanswered PCL-5 items (medium)
 //   - Trauma event description not recorded (medium)
 //
-// Item 16 (reckless / self-destructive behaviour) rated ≥ 3 is treated as
-// the suicidality-screen trigger and emits an URGENT flag, in line with the
-// task brief.
+// Item 16 (reckless / self-destructive behaviour) rated 3 or more is the prompt
+// to screen for suicidality. These flags do not wait for the other items.
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
@@ -20,17 +20,17 @@
 
 /**
  * @param {AssessmentData} data
- * @param {number} total
- * @param {boolean} probableDsm5
+ * @param {import('./types.js').CutOffCategory} category
+ * @param {boolean | null} probableDsm5
  * @param {number} answeredCount
  * @returns {AdditionalFlag[]}
  */
-function detectAdditionalFlags(data, total, probableDsm5, answeredCount) {
+function detectAdditionalFlags(data, category, probableDsm5, answeredCount) {
   /** @type {AdditionalFlag[]} */
   const flags = [];
 
   // ─── Suicidal ideation / self-destructive behaviour ────────
-  // Item 16 ≥ 3 → urgent: prompt clinician to screen for suicidality.
+  // Item 16 ≥ 3 → critical: prompt clinician to screen for suicidality.
   const item16 = data.clusterEArousalReactivity.item16RecklessOrSelfDestructive ?? 0;
   if (item16 >= 3) {
     flags.push({
@@ -38,7 +38,7 @@ function detectAdditionalFlags(data, total, probableDsm5, answeredCount) {
       category: 'Self-harm / suicidality risk',
       message:
         'Item 16 (taking too many risks or doing things that could cause harm) rated Quite a bit or Extremely — screen for suicidal ideation and complete a safety plan before the patient leaves the consultation.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -56,25 +56,14 @@ function detectAdditionalFlags(data, total, probableDsm5, answeredCount) {
     });
   }
 
-  // ─── DSM-5 pattern met → structured interview recommended ──
-  if (probableDsm5) {
+  // ─── Either method positive → structured interview ────────
+  if (probableDsm5 || category === 'At or above cut-off') {
     flags.push({
       id: 'FLAG-STRUCTURED-INTERVIEW-001',
       category: 'Structured clinical interview recommended',
       message:
-        'Provisional diagnosis met — arrange a CAPS-5 or equivalent structured interview to confirm the diagnosis and inform treatment planning.',
+        'PCL-5 screen positive for probable PTSD — arrange a CAPS-5 or equivalent structured interview to confirm the diagnosis and inform treatment planning.',
       priority: 'medium'
-    });
-  }
-
-  // ─── Severe symptom burden alert ──────────────────────────
-  if (total >= 38) {
-    flags.push({
-      id: 'FLAG-SEVERE-001',
-      category: 'Severe symptom burden',
-      message:
-        'Total score ≥ 38 — trauma-focused psychotherapy (e.g. CPT, PE, EMDR) is indicated; consider pharmacotherapy review.',
-      priority: 'high'
     });
   }
 
@@ -91,7 +80,7 @@ function detectAdditionalFlags(data, total, probableDsm5, answeredCount) {
     flags.push({
       id: 'FLAG-NOT-ASSESSED-002',
       category: 'Assessment incomplete',
-      message: `Only ${answeredCount} of 20 PCL-5 items answered — total score may under-estimate symptom burden.`,
+      message: `Only ${answeredCount} of 20 PCL-5 items answered — the total is not final and may under-estimate symptom burden.`,
       priority: 'medium'
     });
   }
@@ -118,8 +107,8 @@ function detectAdditionalFlags(data, total, probableDsm5, answeredCount) {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // Sort: critical > high > medium > low
+  const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

@@ -20,7 +20,7 @@ CREATE TABLE chronic_obstructive_pulmonary_disease_review.chronic_obstructive_pu
         CHECK (symptom_burden IN ('low', 'high', '')),
     exacerbation_risk VARCHAR(5) NOT NULL DEFAULT ''
         CHECK (exacerbation_risk IN ('low', 'high', '')),
-    abe_group VARCHAR(1) NOT NULL DEFAULT ''
+    abe_group VARCHAR(1)
         CHECK (abe_group IN ('A', 'B', 'E', '')),
     review_status VARCHAR(15) NOT NULL DEFAULT ''
         CHECK (review_status IN ('complete', 'partial', 'incomplete', '')),
@@ -52,7 +52,7 @@ COMMENT ON COLUMN chronic_obstructive_pulmonary_disease_review.chronic_obstructi
 COMMENT ON COLUMN chronic_obstructive_pulmonary_disease_review.chronic_obstructive_pulmonary_disease_review_grade.exacerbation_risk IS
     'Exacerbation axis: high when >= 2 moderate or >= 1 hospitalised exacerbation in 12 months, else low.';
 COMMENT ON COLUMN chronic_obstructive_pulmonary_disease_review.chronic_obstructive_pulmonary_disease_review_grade.abe_group IS
-    'Combined ABE assessment group: E when exacerbation risk high; else B when symptom burden high; else A; empty when no symptom/exacerbation data.';
+    'Combined ABE assessment group: E when exacerbation risk high; else B when symptom burden high; else A (null when no symptom/exacerbation data).';
 COMMENT ON COLUMN chronic_obstructive_pulmonary_disease_review.chronic_obstructive_pulmonary_disease_review_grade.review_status IS
     'Review completeness: complete, partial, or incomplete.';
 COMMENT ON COLUMN chronic_obstructive_pulmonary_disease_review.chronic_obstructive_pulmonary_disease_review_grade.graded_at IS

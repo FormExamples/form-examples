@@ -7,6 +7,7 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">Fertility Assessment</h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/fertility-assessment/{plural}/new"
@@ -40,16 +41,16 @@
         <dd class="mt-1 text-base-content/70">
           Capture a structured fertility history — reproductive history, menstrual cycle, medical
           and surgical history, lifestyle factors, medications and supplements, partner factors and
-          semen analysis, hormone profile, and investigations — and produce a graded report — NICE
-          CG156 concern level (Low / Moderate / High), numeric concern score, and flagged issues —
-          to support investigation and referral decisions.
+          semen analysis, hormone profile, and investigations — and produce a graded report —
+          concern level (Low / Moderate / High), numeric concern score, and flagged issues — to
+          support investigation and referral decisions.
         </dd>
       </div>
       <div>
         <dt class="font-semibold text-base-content">Specification</dt>
         <dd class="mt-1 text-base-content/70">
-          Spec-driven: the living domain spec defines the data model, the NICE CG156 grading engine,
-          and the flag rules. The same engine grades both the form and the dashboard.
+          Spec-driven: the living domain spec defines the data model, the grading engine, and the
+          flag rules. The same engine grades both the form and the dashboard.
         </dd>
       </div>
       <div>

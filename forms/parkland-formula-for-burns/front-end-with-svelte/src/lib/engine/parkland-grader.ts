@@ -3,10 +3,12 @@ import {
   PARKLAND_COEFFICIENT,
   FIRST_PHASE_HOURS,
   SECOND_PHASE_HOURS,
+  URINE_CHILD_FACTOR,
   URINE_LOW_FACTOR,
   URINE_HIGH_FACTOR
 } from './parkland-rules';
 import { detectFlaggedIssues } from './flagged-issues';
+import { urineTargetText } from './result-text';
 
 /** Round a number to one decimal place (returns null unchanged). */
 export function roundOne(n: number | null): number | null {
@@ -20,9 +22,9 @@ function isNum(n: number | null): n is number {
 }
 
 /**
- * Compute the hours elapsed (as a float) between two datetime-local strings,
- * clamped to be non-negative. Returns null when either timestamp is missing or
- * unparseable.
+ * Compute the hours elapsed (as a float) between two datetime-local strings.
+ * Returns null when either is missing or unparseable, or when the assessment is
+ * before the injury: one of the two times is then wrong.
  */
 export function computeHoursSinceInjury(injuryAt: string, assessedAt: string): number | null {
   if (!injuryAt || !assessedAt) return null;
@@ -30,7 +32,7 @@ export function computeHoursSinceInjury(injuryAt: string, assessedAt: string): n
   const assessed = new Date(assessedAt).getTime();
   if (Number.isNaN(injury) || Number.isNaN(assessed)) return null;
   const hours = (assessed - injury) / 3600000;
-  return hours >= 0 ? hours : 0;
+  return hours >= 0 ? hours : null;
 }
 
 /**
@@ -43,22 +45,22 @@ export function computeHoursSinceInjury(injuryAt: string, assessedAt: string): n
  *   first8hVolumeMl  = total24hVolumeMl != null ? total24hVolumeMl / 2 : null
  *   next16hVolumeMl  = total24hVolumeMl != null ? total24hVolumeMl / 2 : null
  *
- *   hoursSinceInjury      = (injuryAt != null && assessedAt != null)
- *                             ? max((assessedAt − injuryAt) in hours, 0) : null
- *   remainingFirst8hHours = hoursSinceInjury != null ? max(8 − hoursSinceInjury, 0) : 8
+ *   hoursSinceInjury      = both times known and in order ? hours between them : null
+ *   remainingFirst8hHours = hoursSinceInjury != null ? max(8 − hoursSinceInjury, 0) : null
  *
- *   first8hRateMlPerHour  = (first8hVolumeMl != null && remainingFirst8hHours > 0)
+ *   first8hRateMlPerHour  = remainingFirst8hHours > 0
  *                             ? first8hVolumeMl / remainingFirst8hHours
- *                             : null   // null when overdue: give outstanding volume now
+ *                             : null   // overdue: give outstanding volume now; or unknown
  *   next16hRateMlPerHour  = next16hVolumeMl != null ? next16hVolumeMl / 16 : null
  *
- *   targetUrineOutputLowMlPerHour  = weightKg != null ? 0.5 × weightKg : null
- *   targetUrineOutputHighMlPerHour = weightKg != null ? 1.0 × weightKg : null
+ *   urine-output target   = adult 0.5–1.0 × weightKg, child 1.0 × weightKg,
+ *                           null when weight or age band is missing
  *
  * The 8h/16h split is measured from the TIME OF INJURY, not from arrival, so the
  * remaining first-phase window shrinks as time passes and the first-phase rate
- * rises accordingly. Missing weight or %TBSA yields null derived volumes; no
- * partial arithmetic is invented.
+ * rises accordingly. Missing weight or %TBSA yields null derived volumes, and
+ * a missing time yields a null first-phase rate. It is never assumed that all 8
+ * hours remain, because that would give too slow a rate.
  */
 export function calculateParkland(data: AssessmentData): GradingResult {
   const weightKg = data.weight.weightKg;
@@ -79,7 +81,7 @@ export function calculateParkland(data: AssessmentData): GradingResult {
     next16hVolumeMl = total24hVolumeMl / 2;
     firedRules.push({
       id: 'R-TOTAL-VOLUME-01',
-      instrument: 'formula',
+      instrument: 'volume',
       band: 'resuscitation',
       category: 'total-volume',
       description:
@@ -98,7 +100,7 @@ export function calculateParkland(data: AssessmentData): GradingResult {
   } else {
     firedRules.push({
       id: 'R-TOTAL-VOLUME-INCOMPLETE-01',
-      instrument: 'formula',
+      instrument: 'volume',
       band: 'unknown',
       category: 'missing-input',
       description: 'Total volume not computed — body weight and/or %TBSA is missing'
@@ -108,34 +110,41 @@ export function calculateParkland(data: AssessmentData): GradingResult {
   // ─── Time-since-injury offset ──────────────────────────────────
   const hoursSinceInjury = computeHoursSinceInjury(injuryAt, assessedAt);
   const remainingFirst8hHours =
-    hoursSinceInjury !== null
-      ? Math.max(FIRST_PHASE_HOURS - hoursSinceInjury, 0)
-      : FIRST_PHASE_HOURS;
+    hoursSinceInjury !== null ? Math.max(FIRST_PHASE_HOURS - hoursSinceInjury, 0) : null;
 
-  if (hoursSinceInjury !== null) {
+  if (hoursSinceInjury !== null && remainingFirst8hHours !== null) {
     firedRules.push({
       id: 'R-OFFSET-01',
-      instrument: 'offset',
+      instrument: 'rate',
       band: remainingFirst8hHours > 0 ? 'resuscitation' : 'overdue',
       category: 'time-offset',
       description:
         `${roundOne(hoursSinceInjury)} h elapsed since injury; ` +
         `${roundOne(remainingFirst8hHours)} h of the first-8-h window remain`
     });
+  } else {
+    firedRules.push({
+      id: 'R-OFFSET-INCOMPLETE-01',
+      instrument: 'rate',
+      band: 'unknown',
+      category: 'missing-input',
+      description:
+        'First-phase rate not computed — the time since injury is not known, and a full 8 h is not assumed'
+    });
   }
 
   // ─── Infusion rates ────────────────────────────────────────────
   let first8hRateMlPerHour: number | null = null;
-  if (first8hVolumeMl !== null && remainingFirst8hHours > 0) {
+  if (first8hVolumeMl !== null && remainingFirst8hHours !== null && remainingFirst8hHours > 0) {
     first8hRateMlPerHour = first8hVolumeMl / remainingFirst8hHours;
   }
   const next16hRateMlPerHour =
     next16hVolumeMl !== null ? next16hVolumeMl / SECOND_PHASE_HOURS : null;
 
-  if (first8hVolumeMl !== null && remainingFirst8hHours <= 0) {
+  if (first8hVolumeMl !== null && remainingFirst8hHours === 0) {
     firedRules.push({
       id: 'R-OVERDUE-01',
-      instrument: 'offset',
+      instrument: 'rate',
       band: 'overdue',
       category: 'overdue',
       description:
@@ -145,26 +154,32 @@ export function calculateParkland(data: AssessmentData): GradingResult {
   }
 
   // ─── Urine-output titration target ─────────────────────────────
-  const targetUrineOutputLowMlPerHour = isNum(weightKg) ? URINE_LOW_FACTOR * weightKg : null;
-  const targetUrineOutputHighMlPerHour = isNum(weightKg) ? URINE_HIGH_FACTOR * weightKg : null;
+  const ageBand = data.identification.ageBand;
+  let targetUrineOutputLowMlPerHour: number | null = null;
+  let targetUrineOutputHighMlPerHour: number | null = null;
 
-  if (isNum(weightKg)) {
+  if (isNum(weightKg) && ageBand !== '') {
+    const child = ageBand === 'child';
+    targetUrineOutputLowMlPerHour = (child ? URINE_CHILD_FACTOR : URINE_LOW_FACTOR) * weightKg;
+    targetUrineOutputHighMlPerHour = (child ? URINE_CHILD_FACTOR : URINE_HIGH_FACTOR) * weightKg;
+    const target = urineTargetText(
+      { targetUrineOutputLowMlPerHour, targetUrineOutputHighMlPerHour },
+      ageBand
+    );
     firedRules.push({
       id: 'R-TITRATION-01',
-      instrument: 'titration',
+      instrument: 'urine-output',
       band: 'resuscitation',
       category: 'urine-output',
-      description:
-        `Titrate to a urine output of ${roundOne(targetUrineOutputLowMlPerHour)}` +
-        `-${roundOne(targetUrineOutputHighMlPerHour)} mL/h (0.5-1.0 mL/kg/h)`
+      description: `Titrate to a urine output of ${target}`
     });
   }
 
   // ─── Overall plan status ───────────────────────────────────────
   let status: PlanStatus;
-  if (total24hVolumeMl === null) {
+  if (total24hVolumeMl === null || remainingFirst8hHours === null) {
     status = 'incomplete';
-  } else if (remainingFirst8hHours <= 0 && hoursSinceInjury !== null) {
+  } else if (remainingFirst8hHours === 0) {
     status = 'overdue';
   } else {
     status = 'planned';

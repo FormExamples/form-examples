@@ -43,13 +43,13 @@ const INDICATION_TEST_MAP = {
 function scoreAppropriateness(indication, testType) {
   if (!indication || !testType) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
-        description: 'Indication or test type not yet specified — provisional appropriateness.'
+        description: 'Indication or test type not yet specified — appropriateness not scored.'
       }
     };
   }
@@ -148,7 +148,11 @@ const SAFETY_RULES = [
   {
     ruleId: 'R-SAFETY-UNABLE-TO-EXERCISE',
     band: 'caution',
-    fires: (d) => isExerciseTest(d.request.testType) && d.symptoms.ableToExercise !== true,
+    // Unticked means "cannot exercise" only once the questions have been asked.
+    fires: (d) =>
+      isExerciseTest(d.request.testType) &&
+      d.safety.screenComplete === true &&
+      d.symptoms.ableToExercise !== true,
     description: 'Exercise test requested but patient cannot exercise — redirect to a pharmacological / imaging modality.'
   },
   {

@@ -76,8 +76,9 @@ message AllergySkinTestRequest {
   bool on_antihistamines = 23;  // BOOLEAN
   bool on_beta_blocker = 24;  // BOOLEAN
   bool current_skin_disease = 25;  // BOOLEAN
-  AllergySkinTestRequestUrgencyEnum urgency = 26;  // VARCHAR(15)
-  string supervising_consultant = 27;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 28;  // VARCHAR(255) — max 255 chars
-  string notes = 29;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 26;  // BOOLEAN
+  AllergySkinTestRequestUrgencyEnum urgency = 27;  // VARCHAR(15)
+  string supervising_consultant = 28;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 29;  // VARCHAR(255) — max 255 chars
+  string notes = 30;  // VARCHAR(1000) — max 1000 chars
 }

@@ -32,7 +32,7 @@
 
   <Field label="Points from this step (heart rate > 100)">
     <span class="inline-block rounded-full border px-3 py-1 text-sm font-bold {pointColor(point)}">
-      +{point}
+      {point === null ? 'Not recorded' : `+${point}`}
     </span>
   </Field>
 </Fieldset>

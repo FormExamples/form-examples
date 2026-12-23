@@ -3,14 +3,24 @@ import type {
   CareSetting,
   CarerCoResident,
   CarerRelationship,
+  GradingResult,
   InstrumentForm,
   PractitionerRole,
   Priority,
   RecipientCondition
 } from './types';
 
+/** The total for display. A partly answered form has no total. */
+export function totalLabel(
+  grade: Pick<GradingResult, 'answeredTotal' | 'totalScore' | 'maxScore' | 'provisional'>
+): string {
+  if (grade.totalScore !== null) return `${grade.totalScore} of ${grade.maxScore}`;
+  return grade.provisional ? `At least ${grade.answeredTotal} of ${grade.maxScore}` : 'No total';
+}
+
 /** Interpretation-band label for display. */
-export function bandLabel(band: Band): string {
+export function bandLabel(band: Band, provisional = false): string {
+  if (provisional) return `At least: ${bandLabel(band)}`;
   switch (band) {
     case 'little-or-none':
       return 'Little or no burden (0-21)';
@@ -23,9 +33,9 @@ export function bandLabel(band: Band): string {
     case 'lower':
       return 'Lower burden (0-16)';
     case 'high':
-      return 'High burden (>= 17)';
+      return 'High burden (17-48)';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
@@ -60,8 +70,6 @@ export function itemRatingColor(rating: number): string {
 /** Lily-token colour utility classes for a flag priority. */
 export function priorityColor(priority: Priority): string {
   switch (priority) {
-    case 'urgent':
-      return 'bg-error text-error-content border-error';
     case 'high':
       return 'bg-error text-error-content border-error';
     case 'medium':
@@ -76,8 +84,6 @@ export function priorityColor(priority: Priority): string {
 /** Flag-priority label. */
 export function priorityLabel(priority: Priority): string {
   switch (priority) {
-    case 'urgent':
-      return 'URGENT';
     case 'high':
       return 'HIGH';
     case 'medium':

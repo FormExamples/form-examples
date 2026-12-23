@@ -33,6 +33,8 @@ pub struct Params {
     pub supervising_consultant: String,
     pub requester_contact: String,
     pub notes: String,
+    #[serde(default)]
+    pub screen_complete: Option<bool>,
 }
 
 impl Params {
@@ -44,8 +46,9 @@ impl Params {
             primary_indication, clinical_question, relevant_history, seizure_frequency, \
             first_seizure, known_epilepsy, current_antiepileptics, recent_seizure, \
             suspected_status_epilepticus, urgency, supervising_consultant, \
-            requester_contact, notes) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, \
-            $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21) RETURNING *",
+            requester_contact, notes, screen_complete) VALUES ($1, $2, $3, $4, $5, $6, \
+            $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, \
+            COALESCE($22, FALSE)) RETURNING *",
         )
         .bind(self.patient_id)
         .bind(self.clinician_id)
@@ -68,6 +71,7 @@ impl Params {
         .bind(&self.supervising_consultant)
         .bind(&self.requester_contact)
         .bind(&self.notes)
+        .bind(self.screen_complete)
         .fetch_one(db)
         .await
     }
@@ -82,7 +86,8 @@ impl Params {
             first_seizure = $14, known_epilepsy = $15, current_antiepileptics = $16, \
             recent_seizure = $17, suspected_status_epilepticus = $18, urgency = $19, \
             supervising_consultant = $20, requester_contact = $21, notes = $22, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            screen_complete = COALESCE($23, screen_complete), updated_at = now() WHERE \
+            id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.patient_id)
@@ -106,6 +111,7 @@ impl Params {
         .bind(&self.supervising_consultant)
         .bind(&self.requester_contact)
         .bind(&self.notes)
+        .bind(self.screen_complete)
         .fetch_optional(db)
         .await
     }

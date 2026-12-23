@@ -13,7 +13,8 @@ enum ModelForEndStageLiverDiseaseScoreGradeFlagCategoryEnum {
   CATEGORY_HYPONATRAEMIA = 4;  // hyponatraemia
   CATEGORY_COAGULOPATHY = 5;  // coagulopathy
   CATEGORY_INCOMPLETE = 6;  // incomplete
-  CATEGORY_OTHER = 7;  // other
+  CATEGORY_INCOMPLETE_ASSESSMENT = 7;  // incomplete-assessment
+  CATEGORY_OTHER = 8;  // other
 }
 
 enum ModelForEndStageLiverDiseaseScoreGradeFlagPriorityEnum {

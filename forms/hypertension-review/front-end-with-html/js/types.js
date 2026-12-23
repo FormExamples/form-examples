@@ -23,8 +23,8 @@
  * @typedef {'clinic-only' | 'hbpm' | 'abpm' | ''} MonitoringMethod
  * @typedef {'good' | 'partial' | 'poor' | ''} Adherence
  * @typedef {'never' | 'ex' | 'current' | ''} SmokingStatus
- * @typedef {'controlled' | 'uncontrolled' | 'severe-uncontrolled'} ControlClass
- * @typedef {'none' | 'stage-1' | 'stage-2' | 'stage-3-severe'} HypertensionStage
+ * @typedef {'controlled' | 'uncontrolled' | 'severe-uncontrolled' | ''} ControlClass
+ * @typedef {'none' | 'stage-1' | 'stage-2' | 'stage-3-severe' | ''} HypertensionStage
  * @typedef {'complete' | 'partial' | 'incomplete'} ReviewStatus
  * @typedef {'home' | 'clinic' | 'none'} PrimarySource
  * @typedef {'high' | 'medium' | 'low'} Priority
@@ -276,7 +276,7 @@ function controlStatusLabel(controlClass) {
     case 'controlled': return 'Controlled';
     case 'uncontrolled': return 'Uncontrolled';
     case 'severe-uncontrolled': return 'Severe uncontrolled';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -317,7 +317,7 @@ function hypertensionStageLabel(stage) {
     case 'stage-1': return 'Stage 1';
     case 'stage-2': return 'Stage 2';
     case 'stage-3-severe': return 'Stage 3 (severe)';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 

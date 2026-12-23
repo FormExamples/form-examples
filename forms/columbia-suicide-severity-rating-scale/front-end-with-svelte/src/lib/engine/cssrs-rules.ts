@@ -1,4 +1,4 @@
-import type { CssrsRule } from './types';
+import type { AssessmentData, CssrsRule } from './types';
 
 /**
  * Declarative C-SSRS classification rules (the audit trail of what fired).
@@ -120,3 +120,63 @@ export const cssrsRules: CssrsRule[] = [
     evaluate: (d) => d.lethality.potentialLethality !== null && d.lethality.potentialLethality === 2
   }
 ];
+
+/** An unanswered input the tier needs; `high` is true when an answer could make the tier High. */
+export interface UnansweredItem {
+  label: string;
+  high: boolean;
+}
+
+/**
+ * The inputs the risk tier still needs. The published screener skips Q3-Q5 when
+ * Q2 is "no", so blanks there are not missing. Lethality is only recorded in the
+ * full version, and only for an actual attempt.
+ */
+export function unansweredItems(d: AssessmentData): UnansweredItem[] {
+  const ide = d.ideation;
+  const beh = d.behaviour;
+  const leth = d.lethality;
+  const missing: UnansweredItem[] = [];
+  const need = (blank: boolean, label: string, high: boolean) => {
+    if (blank) missing.push({ label, high });
+  };
+
+  need(ide.wishToBeDead === '', 'Q1 wish to be dead', false);
+  need(ide.nonSpecificActiveThoughts === '', 'Q2 active suicidal thoughts', false);
+  if (ide.nonSpecificActiveThoughts !== 'no') {
+    need(ide.activeIdeationMethods === '', 'Q3 thoughts of methods', false);
+    need(ide.activeIdeationIntent === '', 'Q4 intent to act', true);
+    need(ide.activeIdeationPlan === '', 'Q5 plan and intent', true);
+  }
+
+  need(beh.actualAttempt === '', 'actual attempt', true);
+  need(beh.interruptedAttempt === '', 'interrupted attempt', true);
+  need(beh.abortedAttempt === '', 'aborted attempt', true);
+  need(beh.preparatoryActs === '', 'preparatory acts', true);
+
+  const behaviour = [
+    beh.actualAttempt,
+    beh.interruptedAttempt,
+    beh.abortedAttempt,
+    beh.preparatoryActs
+  ];
+  need(
+    behaviour.includes('yes') && beh.behaviourRecency === '',
+    'when the suicidal behaviour happened',
+    true
+  );
+
+  if (beh.actualAttempt === 'yes' && d.context.scaleVersion !== 'screener') {
+    need(
+      leth.actualLethality === null && leth.potentialLethality === null,
+      'lethality of the attempt',
+      true
+    );
+    need(
+      leth.actualLethality === 0 && leth.potentialLethality === null,
+      'potential lethality of the attempt',
+      true
+    );
+  }
+  return missing;
+}

@@ -78,6 +78,14 @@
       Immunosuppressed
     </label>
   </Field>
+
+  <label class="checkbox-row">
+    <CheckboxInput
+      label="All bleeding-risk questions asked: anything not ticked does not apply"
+      bind:checked={d.screenComplete}
+    />
+    <span>All bleeding-risk questions asked: anything not ticked does not apply</span>
+  </label>
 </Fieldset>
 
 <style>

@@ -1,10 +1,12 @@
 import type {
   AgeBand,
   AlbuminuriaCategory,
+  BpTarget,
   CareSetting,
   ClinicianRole,
   DiabetesStatus,
   GfrCategory,
+  GradingResult,
   KdigoRiskZone,
   PrimaryCause,
   Priority,
@@ -97,8 +99,33 @@ export function kdigoRiskZoneLabel(zone: KdigoRiskZone): string {
     case 'very-high':
       return 'Very high risk';
     default:
-      return 'Not classified';
+      return 'Incomplete';
   }
+}
+
+/** The risk zone as shown. One that a missing stage can still raise is "at least". */
+export function zoneText(
+  grade: Pick<GradingResult, 'kdigoRiskZone' | 'kdigoRiskZoneProvisional'>
+): string {
+  const label = kdigoRiskZoneLabel(grade.kdigoRiskZone);
+  return grade.kdigoRiskZoneProvisional && grade.kdigoRiskZone !== 'very-high'
+    ? `At least ${label.toLowerCase()}`
+    : label;
+}
+
+/** The blood-pressure target as shown. */
+export function bpTargetText(target: BpTarget | null): string {
+  return target
+    ? `${target.systolic}/${target.diastolic} mmHg`
+    : '140/90 mmHg, or 130/80 mmHg if the ACR is 70 mg/mmol or more';
+}
+
+/** Whether the recorded blood pressure is at target, as shown. */
+export function bpStatusText(atTarget: boolean | null): string {
+  if (atTarget === null) return 'not known whether blood pressure is at target';
+  return atTarget
+    ? 'recorded blood pressure is at target'
+    : 'recorded blood pressure is above target';
 }
 
 /**

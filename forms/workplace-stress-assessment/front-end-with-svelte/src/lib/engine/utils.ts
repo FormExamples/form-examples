@@ -7,20 +7,14 @@ import {
   type DomainMeta
 } from './rules';
 
-/** Friendly label for a concern RiskLevel. */
-export function riskLevelLabel(level: RiskLevel): string {
-  switch (level) {
-    case 'low':
-      return 'Low concern';
-    case 'moderate':
-      return 'Moderate concern';
-    case 'high':
-      return 'High concern';
-    case 'very-high':
-      return 'Very high concern';
-    default:
-      return 'Not assessed';
-  }
+/**
+ * Label for a concern level. A provisional level is a minimum, because items are
+ * unanswered; an empty one is withheld for the same reason.
+ */
+export function riskLevelLabel(level: RiskLevel, provisional = false): string {
+  const name = riskLevelShortLabel(level);
+  if (level === '') return name;
+  return `${provisional ? `At least ${name.toLowerCase()}` : name.charAt(0) + name.slice(1).toLowerCase()} concern`;
 }
 
 /** Short label for compact contexts (dashboard cells, badges). */
@@ -35,7 +29,7 @@ export function riskLevelShortLabel(level: RiskLevel): string {
     case 'very-high':
       return 'Very High';
     default:
-      return '—';
+      return 'Incomplete';
   }
 }
 
@@ -83,10 +77,10 @@ export function domainTitle(key: DomainKey): string {
   return meta ? meta.title : key;
 }
 
-/** Format a domain mean to one decimal place, or '—' when unanswered. */
+/** Format a domain mean, or '—' until every item is answered. */
 export function formatMean(mean: number | null): string {
   if (mean === null || Number.isNaN(mean)) return '—';
-  return mean.toFixed(1);
+  return mean.toFixed(2);
 }
 
 /** Friendly label for a department value. */

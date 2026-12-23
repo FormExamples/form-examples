@@ -1,9 +1,10 @@
 import { browser } from '$app/env';
 import { emptyCertificate, type Certificate, type ValidationReport } from '#lib/engine/types.js';
 
+/** v2: one key per question, the same shape as the HTML form. */
 /** localStorage draft key for a given certificate id (defaults to `new`). */
 function storageKey(id: string): string {
-  return `international-certificate-of-vaccination-or-prophylaxis.front-end-with-svelte.${id || 'new'}.v1`;
+  return `international-certificate-of-vaccination-or-prophylaxis.front-end-with-svelte.${id || 'new'}.v2`;
 }
 
 /** A blank certificate with all fields at their unanswered defaults. */

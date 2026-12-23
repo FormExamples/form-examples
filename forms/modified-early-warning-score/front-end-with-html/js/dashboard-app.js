@@ -73,14 +73,14 @@ function bandClass(band) {
   if (!band) return '';
   if (band === 'high') return 'risk-high';
   if (band === 'medium') return 'risk-medium';
-  return 'risk-low';
+  return band === 'low' ? 'risk-low' : '';
 }
 
 function bandLabel(band) {
   if (band === 'high') return 'High';
   if (band === 'medium') return 'Medium';
   if (band === 'low') return 'Low';
-  return 'N/A';
+  return 'Incomplete';
 }
 
 function settingLabel(setting) {

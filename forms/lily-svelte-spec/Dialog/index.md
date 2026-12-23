@@ -4,14 +4,14 @@ A modal or non-modal dialog built on the native `<dialog>` element with a bindab
 
 ## What it is
 
-`Dialog` conditionally renders a `<dialog>` element with `aria-label`, optional `aria-modal`, and an Escape key listener. When `open` is `false` the element is fully removed from the DOM. Modal dialogs use `showModal()` when available. A non-modal dialog uses the native `open` attribute.
+`Dialog` conditionally renders a `<dialog>` element with `aria-label`, optional `aria-modal`, and an Escape key listener. When `open` is `false` the element is fully removed from the DOM. The component drives the element's `open` attribute directly rather than calling `.showModal()`.
 
 ## What it does
 
 - Renders `<dialog open>` only when `open` is `true`.
 - Applies `aria-label` for the accessible name.
 - Applies `aria-modal="true"` when `modal` is `true`.
-- A dismissible dialog closes on Escape. An open popover inside it gets the first Escape. You can observe key and cancel events with `onkeydown` and `oncancel`. Call `preventDefault()` to consume the event and keep the dialog open.
+- Closes on Escape by setting `open = false`.
 - Allows programmatic focus via `tabindex="-1"`.
 
 ## When to use it
@@ -54,18 +54,14 @@ Bind `open` to a state variable and toggle it with a trigger.
 
 ## Props
 
-| Prop              | Type          | Default  | Description                                                    |
-| ----------------- | ------------- | -------- | -------------------------------------------------------------- |
-| `class`           | `string`      | `""`     | CSS class appended to the base class.                          |
-| `open`            | `boolean`     | `false`  | Whether the dialog is visible. Bindable.                       |
-| `label`           | `string`      | required | Accessible name via `aria-label`.                              |
-| `modal`           | `boolean`     | `true`   | Whether the dialog is modal (`aria-modal`).                    |
-| `dismissible`     | `boolean`     | `true`   | Allow Escape and native cancel requests to dismiss the dialog. |
-| `closeOnBackdrop` | `boolean`     | `false`  | Allow a press and click outside the dialog to dismiss it.      |
-| `initialFocus`    | `FocusTarget` | optional | Element or function choosing the opening focus target.         |
-| `returnFocus`     | `FocusTarget` | optional | Element or function choosing where focus goes on close.        |
-| `children`        | `Snippet`     | required | Dialog body content.                                           |
-| `...rest`         | `unknown`     | —        | Additional HTML attributes on the `<dialog>`.                  |
+| Prop       | Type      | Default  | Description                                   |
+| ---------- | --------- | -------- | --------------------------------------------- |
+| `class`    | `string`  | `""`     | CSS class appended to the base class.         |
+| `open`     | `boolean` | `false`  | Whether the dialog is visible. Bindable.      |
+| `label`    | `string`  | required | Accessible name via `aria-label`.             |
+| `modal`    | `boolean` | `true`   | Whether the dialog is modal (`aria-modal`).   |
+| `children` | `Snippet` | required | Dialog body content.                          |
+| `...rest`  | `unknown` | —        | Additional HTML attributes on the `<dialog>`. |
 
 ## Usage
 
@@ -152,8 +148,8 @@ Bind `open` to a state variable and toggle it with a trigger.
 ## Accessibility
 
 - Implicit `role="dialog"` from `<dialog>`, with `aria-label` and optional `aria-modal="true"`.
-- The browser keeps Tab inside a native modal. In the fallback, the component marks the surrounding page inert while the dialog is open.
-- On close, focus returns to the opener unless focus has already moved elsewhere. If a rerender replaces the opener, give the new element the same id in the same document or shadow root.
+- Escape key closes the dialog.
+- `tabindex="-1"` allows programmatic focus management. Focus trapping is the consumer's responsibility when needed.
 
 ## Related components
 

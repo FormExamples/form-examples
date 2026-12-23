@@ -18,7 +18,17 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 - **Instrument**: ASRS Screener (Adult ADHD Self-Report Scale v1.1)
 - **Range**: Part A (6 questions, screener) + Part B (12 questions, supplemental)
-- **Categories**: Part A items scored against clinically validated thresholds; 4+ darkly shaded responses in Part A = highly consistent with ADHD diagnosis
+- **Categories**: 4 or more Part A answers in the darkly shaded range = symptoms highly consistent with adult ADHD; 0 to 3 = screen negative. Totals and subscores have no published cut-off and do not change the result
+- **Subscores**: inattentive = questions 1-4 and 7-11, hyperactive-impulsive = questions 5-6 and 12-18 (nine each, 0-36). No presentation or subtype is derived: the ASRS does not define one.
+- **Source**: WHO ASRS v1.1 symptom checklist; Kessler RC et al., Psychological Medicine 2005;35:245-256. Details in [`doc/scoring-rules.md`](../doc/scoring-rules.md).
+
+### Incomplete questionnaires
+
+Follows [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/).
+
+- The six Part A questions are the scored items for the result. While one is unanswered and fewer than 4 answers are shaded, `classification` is `''`, shown as "Incomplete". With 4 or more shaded, the result is shown and `provisional` is true.
+- `asrsTotal`, `partAScore`, `partBScore` and the two subscores are `null` while a question they add up is unanswered.
+- `FLAG-INCOMPLETE-001` (medium) counts the unanswered questions out of 18.
 
 ## 4. Inputs and outputs
 

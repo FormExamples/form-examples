@@ -1,90 +1,119 @@
 //! Axis A — referral appropriateness.
 //!
-//! Ported from `front-end-with-svelte/src/lib/engine/appropriateness-rules.ts`.
+//! Matches `front-end-with-svelte/src/lib/engine/appropriateness-rules.ts`.
 //! Rule IDs are stable and identical across every front-end and the back-end.
 
 use super::types::{CardiologyRequest, FiredRule};
-use super::utils::service_matches_reason;
 
 /// The result of grading axis A.
 pub struct Appropriateness {
-    /// The appropriateness band.
+    /// The appropriateness band; empty until the reason and the service are chosen.
     pub appropriateness_band: String,
     /// The audit-trail rules that fired.
     pub fired_rules: Vec<FiredRule>,
 }
 
-/// Grade axis A — referral appropriateness (a right-service / right-reason
-/// check against NICE referral criteria).
+impl Appropriateness {
+    /// A band with the one rule that gave it.
+    fn new(band: &str, rule_id: &str, category: &str, description: &str) -> Self {
+        Self {
+            appropriateness_band: band.to_string(),
+            fired_rules: vec![FiredRule::new(
+                rule_id,
+                "appropriateness",
+                category,
+                description,
+            )],
+        }
+    }
+}
+
+/// The services each reason belongs to, and the services that can also see it.
+/// `None` for a reason that is not in the map.
+fn reason_services(reason: &str) -> Option<(&'static [&'static str], &'static [&'static str])> {
+    match reason {
+        "chest-pain" => Some((
+            &["rapid-access-chest-pain"],
+            &["general-cardiology", "pre-operative-cardiac"],
+        )),
+        "breathlessness" => Some((&["heart-failure"], &["general-cardiology", "valve-clinic"])),
+        "palpitations" | "arrhythmia" => Some((&["arrhythmia-ep"], &["general-cardiology"])),
+        "syncope" => Some((&["general-cardiology", "arrhythmia-ep"], &["heart-failure"])),
+        "heart-failure-symptoms" => Some((&["heart-failure"], &["general-cardiology"])),
+        "murmur-or-valve" => Some((&["valve-clinic"], &["general-cardiology"])),
+        "abnormal-ecg" => Some((&["general-cardiology"], &["arrhythmia-ep"])),
+        "hypertension" => Some((&["general-cardiology"], &[])),
+        "pre-operative-assessment" => Some((&["pre-operative-cardiac"], &["general-cardiology"])),
+        _ => None,
+    }
+}
+
+/// Grade axis A — does the requested service suit the reason? The band is empty
+/// until both are chosen.
 #[must_use]
 pub fn grade_appropriateness(r: &CardiologyRequest) -> Appropriateness {
-    let mut fired_rules: Vec<FiredRule> = Vec::new();
+    let reason = r.referral_reason.as_str();
+    let service = r.requested_service.as_str();
 
-    // No reason supplied → cannot justify a cardiology referral.
-    if r.referral_reason.is_empty() {
-        fired_rules.push(FiredRule::new(
-            "R-APPROP-NO-REASON-01",
-            "appropriateness",
-            "missing-reason",
-            "No primary reason for referral supplied; the referral cannot be judged appropriate.",
-        ));
-        return Appropriateness {
-            appropriateness_band: "usually-not-appropriate".to_string(),
-            fired_rules,
-        };
+    if reason.is_empty() || service.is_empty() {
+        return Appropriateness::new(
+            "",
+            "R-APPROP-UNSPECIFIED",
+            if reason.is_empty() {
+                "unspecified"
+            } else {
+                reason
+            },
+            "Referral reason or requested service not yet chosen; appropriateness not graded.",
+        );
     }
 
-    // Non-cardiac / context-light reasons routed to cardiology.
-    if r.referral_reason == "hypertension" && !r.symptom_chest_pain && !r.symptom_breathlessness {
-        fired_rules.push(FiredRule::new(
-            "R-APPROP-LOW-YIELD-01",
-            "appropriateness",
-            "low-yield",
-            "Uncomplicated hypertension without cardiac symptoms is usually managed in primary care, not cardiology.",
-        ));
-        return Appropriateness {
-            appropriateness_band: "usually-not-appropriate".to_string(),
-            fired_rules,
-        };
-    }
+    // "other", the one reason outside the map: a person decides.
+    let Some((ideal, plausible)) = reason_services(reason) else {
+        return Appropriateness::new(
+            "may-be-appropriate",
+            "R-APPROP-OTHER",
+            "other",
+            "Referral reason recorded as \"other\"; appropriateness requires clinician vetting.",
+        );
+    };
+    let key = reason.to_uppercase();
 
-    // Recognised cardiac reason with a matching service and a clinical question.
-    if service_matches_reason(r) && !r.clinical_question.trim().is_empty() {
-        fired_rules.push(FiredRule::new(
-            "R-APPROP-MATCH-01",
-            "appropriateness",
-            "right-service-right-reason",
-            "A recognised cardiac reason with a matching requested service and a clinical question; usually appropriate.",
-        ));
-        return Appropriateness {
-            appropriateness_band: "usually-appropriate".to_string(),
-            fired_rules,
-        };
+    if ideal.contains(&service) {
+        return Appropriateness::new(
+            "usually-appropriate",
+            &format!("R-APPROP-{key}-IDEAL"),
+            reason,
+            &format!("Requested {service} is the recommended service for \"{reason}\"."),
+        );
     }
-
-    // Cardiac reason but the requested service does not match the typical pathway.
-    if !service_matches_reason(r) {
-        fired_rules.push(FiredRule::new(
-            "R-APPROP-SERVICE-MISMATCH-01",
-            "appropriateness",
-            "service-mismatch",
-            "The requested service does not match the typical pathway for the referral reason; may be appropriate but consider redirection.",
-        ));
-        return Appropriateness {
-            appropriateness_band: "may-be-appropriate".to_string(),
-            fired_rules,
-        };
+    if plausible.contains(&service) {
+        return Appropriateness::new(
+            "may-be-appropriate",
+            &format!("R-APPROP-{key}-PLAUSIBLE"),
+            reason,
+            &format!(
+                "Requested {service} may be appropriate for \"{reason}\" but is not the first-line service."
+            ),
+        );
     }
-
-    // Matching service but no clinical question to vet against.
-    fired_rules.push(FiredRule::new(
-        "R-APPROP-NO-QUESTION-01",
-        "appropriateness",
-        "missing-clinical-question",
-        "A cardiac reason with a matching service but no specific clinical question; may be appropriate pending clarification.",
-    ));
-    Appropriateness {
-        appropriateness_band: "may-be-appropriate".to_string(),
-        fired_rules,
+    // The reason and service map says nothing about these two, so a person decides.
+    if matches!(service, "other" | "inherited-cardiac-conditions") {
+        return Appropriateness::new(
+            "may-be-appropriate",
+            "R-APPROP-SERVICE-UNMAPPED",
+            reason,
+            &format!(
+                "Requested {service} is not in the reason and service map; requires clinician vetting."
+            ),
+        );
     }
+    Appropriateness::new(
+        "usually-not-appropriate",
+        &format!("R-APPROP-{key}-MISMATCH"),
+        reason,
+        &format!(
+            "Requested {service} is not usually appropriate for \"{reason}\"; query or redirect the referrer."
+        ),
+    )
 }

@@ -27,10 +27,10 @@
 <ohs_shopping>1</ohs_shopping>
 <ohs_walking_pain>1</ohs_walking_pain>
 <ohs_limping>1</ohs_limping>
-<ohs_kneeling>1</ohs_kneeling>
+<ohs_standing_from_chair>1</ohs_standing_from_chair>
 <ohs_night_pain>1</ohs_night_pain>
 <ohs_work_interference>1</ohs_work_interference>
-<ohs_giving_way>1</ohs_giving_way>
+<ohs_sudden_pain>1</ohs_sudden_pain>
 <ohs_stairs>1</ohs_stairs>
 <walking_distance_before_pain>unlimited</walking_distance_before_pain>
 <shoes_and_socks_difficulty>none</shoes_and_socks_difficulty>

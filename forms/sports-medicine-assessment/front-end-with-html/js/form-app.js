@@ -1241,7 +1241,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { clearance, answeredCount, firedRules, additionalFlags, timestamp } = lastResult;
+  const { clearance, provisional, answeredCount, firedRules, additionalFlags, timestamp } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1267,7 +1267,7 @@ function renderReport() {
   `).join('');
 
   const firedTable = firedRules.length === 0
-    ? `<p class="muted">No PPE rules fired — no clearance concerns identified.</p>`
+    ? `<p class="muted">No PPE rules fired on the answers given.</p>`
     : `
       <table class="subscales">
         <thead>
@@ -1292,7 +1292,7 @@ function renderReport() {
       <h3>Recommended Clearance</h3>
       <p class="ppe-summary">
         <span class="clearance-badge ${clearanceClass(clearance)}">
-          ${esc(clearanceLabel(clearance))}
+          ${provisional ? 'At best: ' : ''}${esc(clearanceLabel(clearance))}
         </span>
       </p>
       <p class="muted">Based on ${answeredCount} field${answeredCount === 1 ? '' : 's'} answered and ${firedRules.length} rule${firedRules.length === 1 ? '' : 's'} fired.</p>
@@ -1317,10 +1317,11 @@ function submitForm() {
   const errors = validateForm();
   if (errors.length > 0) return;
   recomputeDerived();
-  const { clearance, firedRules } = gradePPE(state);
+  const { clearance, provisional, firedRules } = gradePPE(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
     clearance,
+    provisional,
     answeredCount: countAnswered(),
     firedRules,
     additionalFlags,

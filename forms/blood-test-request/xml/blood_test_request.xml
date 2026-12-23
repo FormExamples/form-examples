@@ -41,6 +41,7 @@
 <collection_datetime>2026-04-09T10:00:00Z</collection_datetime>
 <known_blood_borne_virus>true</known_blood_borne_virus>
 <difficult_venous_access>true</difficult_venous_access>
+<screen_complete>true</screen_complete>
 <urgency>routine</urgency>
 <supervising_consultant></supervising_consultant>
 <requester_contact>07700900001</requester_contact>

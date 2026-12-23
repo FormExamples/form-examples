@@ -36,18 +36,16 @@ const columns = [
   { key: 'nhsNumber',             label: 'NHS Number' },
   { key: 'patientName',           label: 'Patient Name' },
   { key: 'pcl5Score',             label: 'PCL-5 Score' },
-  { key: 'severityCategory',      label: 'Severity' },
+  { key: 'severityCategory',      label: 'Cut-off result' },
   { key: 'probableDsm5Diagnosis', label: 'Probable DSM-5' },
   { key: 'ongoingTraumaFlag',     label: 'Ongoing Trauma' }
 ];
 
-// Rank used when sorting the severityCategory column so 'Minimal' is
-// always less than 'Severe' regardless of locale.
+// Rank used when sorting the severityCategory column; a withheld result ('')
+// sorts before both.
 const severityRank = {
-  'Minimal': 0,
-  'Mild': 1,
-  'Moderate': 2,
-  'Severe': 3
+  'Below cut-off': 0,
+  'At or above cut-off': 1
 };
 
 // ----------------------------------------------------------------------
@@ -94,11 +92,11 @@ function matchesFilters(row) {
       row.patientName.toLowerCase().includes(term);
     if (!matches) return false;
   }
-  if (filters.severity && row.severityCategory !== filters.severity) {
+  if (filters.severity && (row.severityCategory || 'incomplete') !== filters.severity) {
     return false;
   }
   if (filters.diagnosis === 'yes' && !row.probableDsm5Diagnosis) return false;
-  if (filters.diagnosis === 'no' && row.probableDsm5Diagnosis) return false;
+  if (filters.diagnosis === 'no' && row.probableDsm5Diagnosis !== false) return false;
   if (filters.ongoing === 'yes' && !row.ongoingTraumaFlag) return false;
   if (filters.ongoing === 'no' && row.ongoingTraumaFlag) return false;
   return true;
@@ -126,7 +124,7 @@ function compareRows(a, b) {
   }
 
   if (key === 'pcl5Score') {
-    return ((av ?? 0) - (bv ?? 0)) * dir;
+    return ((av ?? -1) - (bv ?? -1)) * dir;
   }
 
   // Default: string compare (nhsNumber, patientName)
@@ -193,18 +191,18 @@ function renderTableBody() {
 
   for (const row of rows) {
     const tr = document.createElement('tr');
-    if (row.severityCategory === 'Severe') {
-      tr.classList.add('row-severe');
+    if (row.severityCategory === 'At or above cut-off') {
+      tr.classList.add('row-above-cut-off');
     }
 
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="pcl5-score">${esc(row.pcl5Score)}/80</span></td>
-      <td><span class="severity-badge ${severityClass(row.severityCategory)}">${esc(row.severityCategory)}</span></td>
+      <td><span class="pcl5-score">${row.pcl5Score === null ? 'No total' : `${esc(row.pcl5Score)}/80`}</span></td>
+      <td><span class="severity-badge ${severityClass(row.severityCategory)}">${esc(row.severityCategory || 'Incomplete')}</span></td>
       <td>
         <span class="diagnosis-badge ${row.probableDsm5Diagnosis ? 'diagnosis-yes' : 'diagnosis-no'}">
-          ${row.probableDsm5Diagnosis ? 'Yes' : 'No'}
+          ${row.probableDsm5Diagnosis === null ? 'Incomplete' : row.probableDsm5Diagnosis ? 'Yes' : 'No'}
         </span>
       </td>
       <td>

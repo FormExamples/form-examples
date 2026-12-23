@@ -1,6 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import { ndiBandLabel } from '#lib/engine/ndi-rules.js';
+  import { mjoaBandLabel } from '#lib/engine/mjoa-rules.js';
 
   const result = $derived(assessment.result);
 
@@ -61,11 +63,11 @@
   <h3 class="mt-4 text-sm font-semibold text-base-content">Neck Disability Index (NDI)</h3>
   <p class="text-sm">
     {result.ndi.percentageScore === null ? '—' : `${result.ndi.percentageScore.toFixed(1)}%`}
-    {#if result.ndi.band}
-      <span class="ml-2 inline-block rounded-full border px-2 py-0.5 text-xs font-bold">
-        {result.ndi.band}
-      </span>
-    {/if}
+
+    <span class="ml-2 inline-block rounded-full border px-2 py-0.5 text-xs font-bold">
+      {ndiBandLabel(result.ndi)}
+    </span>
+
     <span class="ml-2 text-base-content/60">
       ({result.ndi.rawScore} raw / {result.ndi.answeredSections} sections answered)
     </span>
@@ -74,11 +76,10 @@
   <h3 class="mt-4 text-sm font-semibold text-base-content">modified JOA (mJOA)</h3>
   <p class="text-sm">
     {result.mjoa.totalScore === null ? '—' : `${result.mjoa.totalScore} of 17`}
-    {#if result.mjoa.band}
-      <span class="ml-2 inline-block rounded-full border px-2 py-0.5 text-xs font-bold">
-        {result.mjoa.band}
-      </span>
-    {/if}
+
+    <span class="ml-2 inline-block rounded-full border px-2 py-0.5 text-xs font-bold">
+      {mjoaBandLabel(result.mjoa)}
+    </span>
   </p>
 
   <h3 class="mt-4 text-sm font-semibold text-base-content">EQ-5D-3L</h3>
@@ -87,4 +88,13 @@
     {result.eq5d.ukIndexValue === null ? '—' : result.eq5d.ukIndexValue.toFixed(3)} &middot; VAS:
     {result.eq5d.vasScore ?? '—'}
   </p>
+
+  {#if result.flaggedIssues.length > 0}
+    <h3 class="mt-4 text-sm font-semibold text-base-content">Flagged issues</h3>
+    <ul class="list-disc pl-5 text-sm">
+      {#each result.flaggedIssues as flag (flag.id)}
+        <li><strong>{flag.category}:</strong> {flag.description}</li>
+      {/each}
+    </ul>
+  {/if}
 </Fieldset>

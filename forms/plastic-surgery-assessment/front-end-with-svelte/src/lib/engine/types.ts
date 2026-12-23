@@ -267,7 +267,7 @@ export interface AssessmentData {
 // Plastic surgery grading types
 // ──────────────────────────────────────────────
 
-export type RiskLevel = 'low' | 'moderate' | 'high' | 'critical';
+export type RiskLevel = 'low' | 'moderate' | 'high' | 'critical' | '';
 
 export interface PlasticsRule {
   id: string;
@@ -296,6 +296,8 @@ export interface GradingResult {
   woundClass: WoundClass | null;
   complexityScore: ComplexityScore | null;
   overallRisk: RiskLevel;
+  /** True while an unanswered question could still raise the overall risk. */
+  provisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

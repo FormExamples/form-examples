@@ -1,4 +1,4 @@
-import { hasAnyCardiacFinding, hasCriticalFinding, hasReducedEjectionFraction } from './types.js';
+import { hasAnyCardiacFinding, hasCardiacDiagnosis, hasCriticalFinding, hasReducedEjectionFraction } from './types.js';
 
 // Four-axis rule catalogue for the Cardiology Response interpretation engine.
 //
@@ -18,12 +18,14 @@ import { hasAnyCardiacFinding, hasCriticalFinding, hasReducedEjectionFraction } 
 // ----------------------------------------------------------------------
 //
 // - critical: a critical result is present (auto-escalation invariant).
-// - inconclusive: no clinical summary recorded, or no diagnosis category and no
-//   structured finding (the assessment did not reach a conclusion).
+// - inconclusive: a complete response whose diagnosis category is blank or "other",
+//   with no structured finding.
 // - cardiac-condition: any structured cardiac finding is present, or the
 //   diagnosis category is a cardiac one.
 // - no-abnormality: no cardiac finding and a non-cardiac / no-abnormality
 //   conclusion on a completed assessment.
+// - '' (shown as Incomplete): no cardiac condition is recorded, but an item that a
+//   no-abnormality conclusion rests on is missing.
 
 /** @returns {{ responseClassification:string, firedRules:object[] }} */
 function classifyResponse(r) {
@@ -39,25 +41,7 @@ function classifyResponse(r) {
     return { responseClassification: 'critical', firedRules };
   }
 
-  if (r.clinicalSummary.trim() === '') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-01',
-      axis: 'classification',
-      category: 'no-summary',
-      description: 'No clinical summary recorded; classified as inconclusive.'
-    });
-    return { responseClassification: 'inconclusive', firedRules };
-  }
-
-  const cardiacDiagnosis =
-    r.primaryDiagnosisCategory === 'coronary-artery-disease' ||
-    r.primaryDiagnosisCategory === 'heart-failure' ||
-    r.primaryDiagnosisCategory === 'arrhythmia' ||
-    r.primaryDiagnosisCategory === 'valve-disease' ||
-    r.primaryDiagnosisCategory === 'hypertension' ||
-    r.primaryDiagnosisCategory === 'cardiomyopathy';
-
-  if (hasAnyCardiacFinding(r) || cardiacDiagnosis) {
+  if (hasAnyCardiacFinding(r) || hasCardiacDiagnosis(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-CARDIAC-01',
       axis: 'classification',
@@ -65,6 +49,18 @@ function classifyResponse(r) {
       description: 'One or more structured cardiac findings or a cardiac diagnosis are present; classified as a cardiac condition.'
     });
     return { responseClassification: 'cardiac-condition', firedRules };
+  }
+
+  // Nothing abnormal is recorded, but the evidence for that conclusion is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCOMPLETE-01',
+      axis: 'classification',
+      category: 'incomplete-response',
+      description:
+        'No cardiac condition is recorded, but the response is incomplete; response classification withheld.'
+    });
+    return { responseClassification: '', firedRules };
   }
 
   if (
@@ -81,12 +77,12 @@ function classifyResponse(r) {
     return { responseClassification: 'no-abnormality', firedRules };
   }
 
-  // A summary exists but no diagnosis and no structured finding: not concluded.
+  // The response is complete, but its diagnosis is narrative only, or "other": not concluded.
   firedRules.push({
     ruleId: 'R-CLASS-INCONCLUSIVE-02',
     axis: 'classification',
     category: 'no-diagnosis',
-    description: 'A clinical summary exists but no diagnosis category and no structured finding were recorded; classified as inconclusive.'
+    description: 'The diagnosis category is blank or "other", and no structured finding was recorded; classified as inconclusive.'
   });
   return { responseClassification: 'inconclusive', firedRules };
 }
@@ -188,15 +184,16 @@ function gradeSeverity(r, classification) {
     return { severity: 'none', severityCategory: 'indeterminate', firedRules };
   }
 
-  // Defensive: no finding but somehow flagged as a cardiac condition.
-  if (hasAnyCardiacFinding(r)) {
+  // No finding grades the severity, but the response is incomplete: "none" is not yet known.
+  if (missingForConclusion(r).length > 0) {
     firedRules.push({
-      ruleId: 'R-SEVERITY-MODERATE-02',
+      ruleId: 'R-SEVERITY-INCOMPLETE-01',
       axis: 'severity',
-      category: 'cardiac-finding',
-      description: 'A structured cardiac finding is present; severity graded moderate.'
+      category: 'incomplete-response',
+      description:
+        'No finding that grades severity is recorded, but the response is incomplete; severity withheld.'
     });
-    return { severity: 'moderate', severityCategory: 'cardiac-finding', firedRules };
+    return { severity: '', severityCategory: '', firedRules };
   }
 
   firedRules.push({
@@ -354,6 +351,18 @@ function gradeFollowUp(r, classification, severity) {
     };
   }
 
+  // Nothing abnormal is recorded, but the evidence for that conclusion is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-FOLLOWUP-INCOMPLETE-01',
+      axis: 'follow-up',
+      category: 'incomplete-response',
+      description:
+        'No escalation rule fired, but the response is incomplete; follow-up advice withheld.'
+    });
+    return { followUpUrgency: '', targetTimeframe: '', recommendedAction: '', firedRules };
+  }
+
   // ─── routine: least-urgent band, no rule fired ───
   firedRules.push({
     ruleId: 'R-FOLLOWUP-ROUTINE-01',
@@ -369,4 +378,27 @@ function gradeFollowUp(r, classification, severity) {
   };
 }
 
-export { classifyResponse, gradeSeverity, gradeCompleteness, gradeFollowUp, COMPLETENESS_SECTIONS };
+/**
+ * What a no-abnormality conclusion rests on (spec section 3). The management plan and the
+ * recommended follow-up are advice, not evidence, so they are not on the list.
+ */
+const conclusionItems = [
+  { label: 'clinical summary', recorded: (r) => r.clinicalSummary.trim() !== '' },
+  { label: 'examination findings', recorded: (r) => r.examinationFindings.trim() !== '' },
+  {
+    label: 'diagnosis',
+    recorded: (r) => r.primaryDiagnosisCategory !== '' || r.diagnosisNarrative.trim() !== ''
+  },
+  {
+    // A cardiac diagnosis alone says that something is wrong, but not how severe it is.
+    label: 'structured finding behind the cardiac diagnosis',
+    recorded: (r) => !hasCardiacDiagnosis(r) || hasAnyCardiacFinding(r) || hasCriticalFinding(r)
+  }
+];
+
+/** Labels of the items still to be recorded before the response can support no abnormality. */
+function missingForConclusion(r) {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}
+
+export { classifyResponse, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp, COMPLETENESS_SECTIONS };

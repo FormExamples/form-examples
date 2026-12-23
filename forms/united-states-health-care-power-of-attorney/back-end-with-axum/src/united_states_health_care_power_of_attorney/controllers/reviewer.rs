@@ -18,6 +18,7 @@ pub struct Params {
     pub phone: Option<String>,
     pub role: String,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub bar_or_license_number: Option<String>,
 }
 

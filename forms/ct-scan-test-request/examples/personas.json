@@ -41,7 +41,8 @@
           "previousContrastReaction": "none",
           "metformin": false,
           "diabetes": false,
-          "renalImpairment": false
+          "renalImpairment": false,
+          "screenComplete": true
         },
         "radiation": {
           "pregnancyStatus": "not-applicable",
@@ -58,6 +59,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "contrastSafetyBand": "safe",
+        "provisional": false,
         "estimatedDoseBand": "high",
         "renalRisk": false,
         "completenessPercent": 100,
@@ -140,7 +142,8 @@
           "previousContrastReaction": "none",
           "metformin": true,
           "diabetes": true,
-          "renalImpairment": true
+          "renalImpairment": true,
+          "screenComplete": true
         },
         "radiation": {
           "pregnancyStatus": "not-applicable",
@@ -157,6 +160,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "contrastSafetyBand": "caution",
+        "provisional": false,
         "estimatedDoseBand": "moderate",
         "renalRisk": true,
         "completenessPercent": 100,
@@ -252,7 +256,8 @@
           "previousContrastReaction": "severe",
           "metformin": false,
           "diabetes": false,
-          "renalImpairment": false
+          "renalImpairment": false,
+          "screenComplete": true
         },
         "radiation": {
           "pregnancyStatus": "not-applicable",
@@ -269,6 +274,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "contrastSafetyBand": "contraindicated",
+        "provisional": false,
         "estimatedDoseBand": "high",
         "renalRisk": false,
         "completenessPercent": 61,
@@ -361,6 +367,121 @@
             "priority": "medium",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the scan should answer."
+          },
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "The contrast-safety band depends on questions not yet answered: eGFR.",
+            "suggestedAction": "Answer these questions before the request is accepted."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-cancer-staging-abdomen-pelvis",
+      "description": "The same request as \"routine-cancer-staging-abdomen-pelvis-complete\", but nobody has confirmed that the contrast and renal questions were asked. An unanswered safety question is not a pass, so the contrast-safety band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "oncologist",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "St Aldhelm's Hospital Oncology",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1958-03-14",
+          "nhsNumber": "943 476 5922",
+          "weightKg": 78,
+          "interpreterRequired": false
+        },
+        "request": {
+          "bodyRegion": "abdomen-pelvis",
+          "primaryIndication": "cancer-staging",
+          "clinicalQuestion": "Newly diagnosed colorectal cancer on colonoscopy biopsy — staging CT chest/abdomen/pelvis before the MDT."
+        },
+        "context": {
+          "relevantHistory": "No previous malignancy. No significant comorbidity.",
+          "relevantPreviousImaging": "Colonoscopy report attached."
+        },
+        "contrast": {
+          "contrastRequired": "iv-iodinated",
+          "egfr": 88,
+          "iodineContrastAllergy": false,
+          "previousContrastReaction": "none",
+          "metformin": false,
+          "diabetes": false,
+          "renalImpairment": false,
+          "screenComplete": false
+        },
+        "radiation": {
+          "pregnancyStatus": "not-applicable",
+          "irMeRJustification": "Newly diagnosed colorectal cancer requiring staging — justified under IR(ME)R by the requesting oncologist."
+        },
+        "triage": {
+          "urgency": "routine",
+          "setting": "outpatient",
+          "requestedByDate": "2026-09-05",
+          "notes": "Staging CT to be completed before the colorectal MDT on 2026-09-08."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "contrastSafetyBand": "",
+        "provisional": false,
+        "estimatedDoseBand": "high",
+        "renalRisk": false,
+        "completenessPercent": 100,
+        "triageTier": "routine",
+        "targetTimeframe": "Within 4-6 weeks",
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-CANCER-STAGING-IDEAL",
+            "axis": "appropriateness",
+            "category": "cancer-staging",
+            "description": "CT abdomen-pelvis is the recommended examination for \"cancer-staging\"."
+          },
+          {
+            "ruleId": "R-SAFETY-DOSE-ABDOMEN-PELVIS",
+            "axis": "safety",
+            "category": "radiation-dose",
+            "description": "Estimated radiation dose for CT abdomen-pelvis is high."
+          },
+          {
+            "ruleId": "R-SAFETY-CONTRAST-INCOMPLETE",
+            "axis": "safety",
+            "category": "unanswered",
+            "description": "Contrast-safety band withheld. Not answered: confirmation that the contrast and renal questions were all asked."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "triage",
+            "category": "requested",
+            "description": "No acuity escalation; triage follows the requested urgency (routine)."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-HIGH-RADIATION-DOSE-001",
+            "category": "high-radiation-dose",
+            "priority": "medium",
+            "description": "Requested study carries a high estimated effective radiation dose.",
+            "suggestedAction": "Confirm the study is justified and optimised (ALARP); consider a more targeted protocol."
+          },
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "The contrast-safety band depends on questions not yet answered: confirmation that the contrast and renal questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

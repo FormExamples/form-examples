@@ -5,7 +5,7 @@
   "personas": [
     {
       "name": "routine-reducible-indirect-inguinal-hernia",
-      "description": "A gradually-enlarging, freely reducible left indirect inguinal hernia in a warehouse worker, low pain (2/10), EHS grade 1, no red flags, confirmed by a positive cough impulse: expect computedUrgency routine, finalUrgency routine, recommendation watchful-waiting, and no safety flags.",
+      "description": "A gradually-enlarging, freely reducible left indirect inguinal hernia in a warehouse worker, low pain (2/10), size grade 1, no red flags, confirmed by a positive cough impulse: expect computedUrgency routine, finalUrgency routine, recommendation watchful-waiting, and no safety flags.",
       "state": {
         "status": "submitted",
         "clinician": {
@@ -134,10 +134,12 @@
       "expected": {
         "herniaType": "inguinal",
         "herniaSubtype": "indirect",
-        "ehsClassification": "Inguinal, Indirect, Left, EHS grade 1 (< 2cm)",
+        "ehsClassification": "Inguinal, Indirect, Left, size grade 1 (< 2cm)",
         "ehsSizeGrade": "1",
         "reducibilityStatus": "reducible",
         "anyRedFlag": false,
+        "redFlagScreenComplete": true,
+        "provisional": false,
         "computedUrgency": "routine",
         "finalUrgency": "routine",
         "overrideReason": "",
@@ -150,7 +152,7 @@
             "score": null,
             "band": "",
             "category": "clinical classification",
-            "description": "Classified as Inguinal, Indirect, Left, EHS grade 1 (< 2cm)."
+            "description": "Classified as Inguinal, Indirect, Left, size grade 1 (< 2cm)."
           }
         ],
         "flags": []
@@ -287,10 +289,12 @@
       "expected": {
         "herniaType": "umbilical",
         "herniaSubtype": "not-applicable",
-        "ehsClassification": "Umbilical, EHS grade 2 (2-4cm)",
+        "ehsClassification": "Umbilical, size grade 2 (2-4cm)",
         "ehsSizeGrade": "2",
         "reducibilityStatus": "irreducible",
         "anyRedFlag": false,
+        "redFlagScreenComplete": true,
+        "provisional": false,
         "computedUrgency": "urgent",
         "finalUrgency": "urgent",
         "overrideReason": "",
@@ -303,7 +307,7 @@
             "score": null,
             "band": "",
             "category": "clinical classification",
-            "description": "Classified as Umbilical, EHS grade 2 (2-4cm)."
+            "description": "Classified as Umbilical, size grade 2 (2-4cm)."
           },
           {
             "ruleId": "R-REDUCIBILITY-IRREDUCIBLE",
@@ -466,10 +470,12 @@
       "expected": {
         "herniaType": "inguinal",
         "herniaSubtype": "indirect",
-        "ehsClassification": "Inguinal, Indirect, Right, EHS grade 2 (2-4cm)",
+        "ehsClassification": "Inguinal, Indirect, Right, size grade 2 (2-4cm)",
         "ehsSizeGrade": "2",
         "reducibilityStatus": "irreducible",
         "anyRedFlag": true,
+        "redFlagScreenComplete": true,
+        "provisional": false,
         "computedUrgency": "emergency",
         "finalUrgency": "emergency",
         "overrideReason": "",
@@ -482,7 +488,7 @@
             "score": null,
             "band": "",
             "category": "clinical classification",
-            "description": "Classified as Inguinal, Indirect, Right, EHS grade 2 (2-4cm)."
+            "description": "Classified as Inguinal, Indirect, Right, size grade 2 (2-4cm)."
           },
           {
             "ruleId": "R-REDUCIBILITY-IRREDUCIBLE",
@@ -571,6 +577,169 @@
             "priority": "high",
             "description": "Red-flag symptom screen positive: severe pain out of proportion to examination, vomiting, fever, erythema or skin discolouration over the hernia, a previously reducible hernia now irreducible, tachycardia.",
             "suggestedAction": "Refer immediately for emergency surgical assessment; do not delay for outpatient imaging."
+          }
+        ]
+      }
+    },
+    {
+      "name": "reducible-hernia-vomiting-and-fever-unanswered",
+      "description": "Same reducible inguinal hernia, but the vomiting and fever red flags are unanswered: expect computedUrgency and finalUrgency withheld, no recommendation, redFlagScreenComplete false, and only F-INCOMPLETE-001.",
+      "state": {
+        "status": "submitted",
+        "clinician": {
+          "clinicianName": "Dr. Priya Anand",
+          "role": "general-practitioner",
+          "registrationBody": "GMC",
+          "registrationNumber": "7654321",
+          "assessmentDate": "2026-08-20",
+          "assessmentTime": "09:30",
+          "siteName": "Riverside Health Centre"
+        },
+        "patient": {
+          "firstName": "David",
+          "lastName": "Chen",
+          "birthDate": "1985-06-15",
+          "sex": "male",
+          "nhsNumber": "",
+          "email": "",
+          "phone": ""
+        },
+        "history": {
+          "durationOfBulge": "1-6-months",
+          "painScore0To10": 2,
+          "painOnset": "gradual",
+          "aggravatedByStraining": "yes",
+          "aggravatedByLifting": "yes",
+          "aggravatedByCoughing": "no",
+          "priorHerniaHistory": "no",
+          "priorHerniaRepair": "no",
+          "priorHerniaRepairMesh": "",
+          "priorHerniaRepairSite": "",
+          "historyNotes": "Noticed a gradually enlarging groin bulge over several months, worse with straining and lifting."
+        },
+        "riskFactors": {
+          "riskChronicCough": "no",
+          "riskConstipationOrStraining": "no",
+          "riskHeavyLiftingOccupation": "yes",
+          "riskObesity": "no",
+          "riskSmoking": "no",
+          "riskFamilyHistory": "no",
+          "riskPriorAbdominalSurgery": "no",
+          "riskPregnancy": "no",
+          "riskConnectiveTissueDisorder": "no",
+          "riskAscites": "no",
+          "riskFactorsNotes": "Works as a warehouse operative with regular heavy lifting."
+        },
+        "inspection": {
+          "inspectionLocation": "groin",
+          "inspectionLocationOther": "",
+          "bulgeVisibleAtRest": "yes",
+          "bulgeEnlargesOnStandingOrStraining": "yes",
+          "skinChanges": "none",
+          "inspectionNotes": "Visible left groin bulge, enlarges on standing and Valsalva."
+        },
+        "palpation": {
+          "palpableMass": "yes",
+          "coughImpulsePositive": "yes",
+          "tenderness": "no",
+          "massSizeAsCm": 1.5,
+          "palpationNotes": "Soft, non-tender, expansile cough impulse palpable."
+        },
+        "reducibility": {
+          "reducibilityStatus": "reducible",
+          "reducesSpontaneously": "yes",
+          "reducesWithManualPressure": "yes",
+          "doesNotReduce": "no",
+          "reducibilityNotes": "Reduces spontaneously on lying down."
+        },
+        "redFlags": {
+          "redFlagSeverePain": "no",
+          "redFlagVomiting": "",
+          "redFlagFever": "",
+          "redFlagAbsoluteConstipation": "no",
+          "redFlagErythemaOrDiscolouration": "no",
+          "redFlagPreviouslyReducibleNowIrreducible": "no",
+          "redFlagTachycardia": "no",
+          "redFlagNotes": ""
+        },
+        "classification": {
+          "herniaType": "inguinal",
+          "herniaTypeOther": "",
+          "inguinalSubtype": "indirect",
+          "laterality": "left",
+          "ehsSizeGrade": "1",
+          "classificationNotes": ""
+        },
+        "imaging": {
+          "ultrasoundPerformed": "no",
+          "ultrasoundFindings": "",
+          "ctPerformed": "no",
+          "ctFindings": "",
+          "mriPerformed": "no",
+          "mriFindings": "",
+          "imagingIndication": "not-indicated",
+          "imagingNotes": ""
+        },
+        "differential": {
+          "differentialLipoma": "no",
+          "differentialLymphadenopathy": "no",
+          "differentialHydrocele": "no",
+          "differentialUndescendedTestis": "no",
+          "differentialFemoralAneurysm": "no",
+          "differentialAbscess": "no",
+          "differentialOther": "no",
+          "differentialNotes": ""
+        },
+        "functionalImpact": {
+          "painInterferesWithWorkOrActivity": "no",
+          "functionalImpactScale0To10": 1,
+          "activityLimitation": ""
+        },
+        "management": {
+          "managementPlan": "watchful-waiting",
+          "conservativeDetail": "",
+          "referralMade": "yes",
+          "referralTargetTimeframe": "within-18-weeks",
+          "managementNotes": "Referred to general surgery for elective assessment; watchful waiting discussed as an option given minimal symptoms."
+        },
+        "summary": {
+          "overrideUrgency": "",
+          "overrideReason": "",
+          "additionalNotes": "",
+          "signedByName": "Dr. Priya Anand"
+        }
+      },
+      "expected": {
+        "herniaType": "inguinal",
+        "herniaSubtype": "indirect",
+        "ehsClassification": "Inguinal, Indirect, Left, size grade 1 (< 2cm)",
+        "ehsSizeGrade": "1",
+        "reducibilityStatus": "reducible",
+        "anyRedFlag": false,
+        "redFlagScreenComplete": false,
+        "provisional": false,
+        "computedUrgency": "",
+        "finalUrgency": "",
+        "overrideReason": "",
+        "recommendation": "",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASSIFICATION-TYPE",
+            "instrument": "classification",
+            "component": "hernia-type",
+            "score": null,
+            "band": "",
+            "category": "clinical classification",
+            "description": "Classified as Inguinal, Indirect, Left, size grade 1 (< 2cm)."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-INCOMPLETE-001",
+            "category": "other",
+            "priority": "low",
+            "description": "Assessment incomplete - not answered: red flag vomiting, red flag fever",
+            "suggestedAction": "Complete these answers before relying on the urgency band."
           }
         ]
       }

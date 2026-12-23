@@ -32,6 +32,7 @@
 <pregnant>true</pregnant>
 <catheterised>true</catheterised>
 <current_antibiotics>true</current_antibiotics>
+<screen_complete>true</screen_complete>
 <urgency>routine</urgency>
 <supervising_consultant></supervising_consultant>
 <requester_contact>07700900001</requester_contact>

@@ -17,7 +17,18 @@ export async function renderPdf(body: unknown): Promise<Response> {
   const docDefinition = buildPdfDocument(data, result);
 
   const pdfMake = await loadPdfMake();
-  const pdf = pdfMake.createPdf(docDefinition);
+  const pdf = pdfMake.createPdf({
+    ...docDefinition,
+    // spec/clinical-use-notice/: on every page of the PDF.
+    background: {
+      text: 'Example only. Not for clinical or official use. Results have not been validated.',
+      alignment: 'center',
+      fontSize: 8,
+      bold: true,
+      color: '#7a5700',
+      margin: [0, 8, 0, 0]
+    }
+  });
   return new Response(await pdf.getBlob(), { headers: { 'Content-Type': 'application/pdf' } });
 }
 

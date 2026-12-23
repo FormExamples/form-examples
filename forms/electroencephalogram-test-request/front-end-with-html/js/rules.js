@@ -43,13 +43,13 @@ const INDICATION_EEG_MAP = {
 function scoreAppropriateness(indication, eegType) {
   if (!indication || !eegType) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
-        description: 'Indication or EEG type not yet specified — provisional appropriateness.'
+        description: 'Indication or EEG type not yet specified — appropriateness not scored.'
       }
     };
   }

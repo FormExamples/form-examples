@@ -36,6 +36,8 @@ pub struct Params {
     pub supervising_consultant: String,
     pub requester_contact: String,
     pub notes: String,
+    #[serde(default)]
+    pub screen_complete: Option<bool>,
 }
 
 impl Params {
@@ -47,9 +49,9 @@ impl Params {
             primary_indication, clinical_question, relevant_history, epworth_score, \
             stop_bang_score, body_mass_index, neck_circumference_cm, witnessed_apnoeas, \
             occupational_driver, cardiovascular_disease, urgency, \
-            supervising_consultant, requester_contact, notes) VALUES ($1, $2, $3, $4, \
-            $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, \
-            $21, $22) RETURNING *",
+            supervising_consultant, requester_contact, notes, screen_complete) VALUES \
+            ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, \
+            $18, $19, $20, $21, $22, COALESCE($23, FALSE)) RETURNING *",
         )
         .bind(self.patient_id)
         .bind(self.clinician_id)
@@ -73,6 +75,7 @@ impl Params {
         .bind(&self.supervising_consultant)
         .bind(&self.requester_contact)
         .bind(&self.notes)
+        .bind(self.screen_complete)
         .fetch_one(db)
         .await
     }
@@ -87,8 +90,8 @@ impl Params {
             stop_bang_score = $14, body_mass_index = $15, neck_circumference_cm = $16, \
             witnessed_apnoeas = $17, occupational_driver = $18, cardiovascular_disease = \
             $19, urgency = $20, supervising_consultant = $21, requester_contact = $22, \
-            notes = $23, updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
-            RETURNING *",
+            notes = $23, screen_complete = COALESCE($24, screen_complete), updated_at = \
+            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.patient_id)
@@ -113,6 +116,7 @@ impl Params {
         .bind(&self.supervising_consultant)
         .bind(&self.requester_contact)
         .bind(&self.notes)
+        .bind(self.screen_complete)
         .fetch_optional(db)
         .await
     }

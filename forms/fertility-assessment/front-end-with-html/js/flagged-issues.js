@@ -1,3 +1,4 @@
+import { missingConcernAnswers } from './rules.js';
 import { ageInYears } from './types.js';
 
 // Flagged-issue detection for the Fertility Assessment.
@@ -23,7 +24,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-AGE-001',
       category: 'Age',
       message: `Female partner age ${femaleAge} — significant age-related fertility decline; urgent specialist referral.`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   } else if (femaleAge !== null && femaleAge >= 36) {
     flags.push({
@@ -56,7 +57,7 @@ function detectAdditionalFlags(data) {
   }
 
   // ─── Ovarian reserve ──────────────────────────────────────
-  if (data.hormoneProfile.amh !== null && data.hormoneProfile.amh < 5.4) {
+  if (data.hormoneProfile.amh !== null && data.hormoneProfile.amh <= 5.4) {
     flags.push({
       id: 'FLAG-OR-001',
       category: 'Ovarian Reserve',
@@ -76,7 +77,7 @@ function detectAdditionalFlags(data) {
 
   if (
     data.investigations.antralFollicleCount !== null &&
-    data.investigations.antralFollicleCount < 7
+    data.investigations.antralFollicleCount <= 4
   ) {
     flags.push({
       id: 'FLAG-OR-003',
@@ -133,7 +134,7 @@ function detectAdditionalFlags(data) {
         id: 'FLAG-SEM-001',
         category: 'Semen Analysis',
         message: `Severe oligozoospermia (${c} million/mL) — likely ICSI indicated.`,
-        priority: 'urgent'
+        priority: 'critical'
       });
     } else if (c !== null && c < 16) {
       flags.push({
@@ -319,8 +320,19 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // ─── Completeness ─────────────────────────────────────────
+  const missing = missingConcernAnswers(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Assessment incomplete - not answered: ${missing.join(', ')}`,
+      priority: 'low'
+    });
+  }
+
+  // Sort: critical > high > medium > low
+  const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

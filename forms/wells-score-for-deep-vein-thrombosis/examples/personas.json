@@ -61,6 +61,7 @@
         "twoLevelBand": "unlikely",
         "threeLevelBand": "low",
         "recommendedInvestigation": "d-dimer",
+        "complete": true,
         "firedCriteria": [
           {
             "id": "R-TWO-LEVEL-BAND-01",
@@ -141,6 +142,7 @@
         "twoLevelBand": "likely",
         "threeLevelBand": "moderate",
         "recommendedInvestigation": "proximal-leg-vein-ultrasound",
+        "complete": true,
         "firedCriteria": [
           {
             "id": "R-LOCALISED-TENDERNESS-01",
@@ -235,6 +237,7 @@
         "twoLevelBand": "likely",
         "threeLevelBand": "high",
         "recommendedInvestigation": "proximal-leg-vein-ultrasound",
+        "complete": true,
         "firedCriteria": [
           {
             "id": "R-ACTIVE-CANCER-01",
@@ -300,6 +303,413 @@
             "priority": "high",
             "description": "Active cancer recorded — malignancy raises venous thromboembolism risk and affects anticoagulation choice",
             "suggestedAction": "Factor malignancy into anticoagulation selection and consider the occult-cancer context when interpreting results."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hand-worked-alternative-diagnosis",
+      "description": "Worked by hand from the published items (Wells et al., NEJM 2003;349:1227-1235): recent major surgery, localised tenderness, calf swelling of 3 cm or more and pitting oedema = +1 each; an alternative diagnosis at least as likely = -2. Total 2, DVT likely; moderate on the three-level rule.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "",
+          "sex": "female",
+          "symptomaticLeg": ""
+        },
+        "predisposing": {
+          "activeCancer": "no",
+          "paralysisOrImmobilisation": "no",
+          "recentlyBedriddenOrSurgery": "yes",
+          "previouslyDocumentedDvt": "no"
+        },
+        "examination": {
+          "localisedTenderness": "yes",
+          "entireLegSwollen": "no",
+          "calfSwellingOver3cm": "yes",
+          "pittingOedema": "yes",
+          "collateralSuperficialVeins": "no"
+        },
+        "alternative": {
+          "alternativeDiagnosisAsLikely": "yes"
+        },
+        "note": {
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "criterionPoints": {
+          "active-cancer": 0,
+          "paralysis-or-immobilisation": 0,
+          "recently-bedridden-or-surgery": 1,
+          "localised-tenderness": 1,
+          "entire-leg-swollen": 0,
+          "calf-swelling-over-3cm": 1,
+          "pitting-oedema": 1,
+          "collateral-superficial-veins": 0,
+          "previously-documented-dvt": 0,
+          "alternative-diagnosis-as-likely": -2
+        },
+        "wellsScore": 2,
+        "twoLevelBand": "likely",
+        "threeLevelBand": "moderate",
+        "recommendedInvestigation": "proximal-leg-vein-ultrasound",
+        "complete": true,
+        "firedCriteria": [
+          {
+            "id": "R-BEDRIDDEN-OR-SURGERY-01",
+            "criterion": "recently-bedridden-or-surgery",
+            "points": 1,
+            "category": "wells-criterion",
+            "description": "Recently bedridden >= 3 days, or major surgery within the previous 12 weeks requiring general or regional anaesthesia"
+          },
+          {
+            "id": "R-LOCALISED-TENDERNESS-01",
+            "criterion": "localised-tenderness",
+            "points": 1,
+            "category": "wells-criterion",
+            "description": "Localised tenderness along the distribution of the deep venous system"
+          },
+          {
+            "id": "R-CALF-SWELLING-OVER-3CM-01",
+            "criterion": "calf-swelling-over-3cm",
+            "points": 1,
+            "category": "wells-criterion",
+            "description": "Calf swelling >= 3 cm larger than the asymptomatic side (measured 10 cm below the tibial tuberosity)"
+          },
+          {
+            "id": "R-PITTING-OEDEMA-01",
+            "criterion": "pitting-oedema",
+            "points": 1,
+            "category": "wells-criterion",
+            "description": "Pitting oedema confined to the symptomatic leg"
+          },
+          {
+            "id": "R-ALTERNATIVE-DIAGNOSIS-01",
+            "criterion": "alternative-diagnosis-as-likely",
+            "points": -2,
+            "category": "wells-adjustment",
+            "description": "An alternative diagnosis is at least as likely as DVT (−2)"
+          },
+          {
+            "id": "R-TWO-LEVEL-BAND-01",
+            "criterion": "two-level-band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "Wells >= 2 — DVT likely; offer a proximal leg vein ultrasound"
+          },
+          {
+            "id": "R-THREE-LEVEL-BAND-01",
+            "criterion": "three-level-band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "Wells 1-2 — moderate probability (original three-level rule)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-DVT-LIKELY-ULTRASOUND-001",
+            "category": "dvt-likely-ultrasound",
+            "priority": "high",
+            "description": "DVT likely (Wells score 2) — offer a proximal leg vein ultrasound, ideally within 4 hours",
+            "suggestedAction": "Arrange a proximal leg vein ultrasound. If it cannot be done within 4 hours, offer a D-dimer test and interim anticoagulation, then scan within 24 hours."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-unlikely-withheld",
+      "description": "Every criterion answered no except calf swelling, which is unanswered: \"DVT unlikely\" and the D-dimer pathway are withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "",
+          "sex": "female",
+          "symptomaticLeg": ""
+        },
+        "predisposing": {
+          "activeCancer": "no",
+          "paralysisOrImmobilisation": "no",
+          "recentlyBedriddenOrSurgery": "no",
+          "previouslyDocumentedDvt": "no"
+        },
+        "examination": {
+          "localisedTenderness": "no",
+          "entireLegSwollen": "no",
+          "calfSwellingOver3cm": "",
+          "pittingOedema": "no",
+          "collateralSuperficialVeins": "no"
+        },
+        "alternative": {
+          "alternativeDiagnosisAsLikely": "no"
+        },
+        "note": {
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "criterionPoints": {
+          "active-cancer": 0,
+          "paralysis-or-immobilisation": 0,
+          "recently-bedridden-or-surgery": 0,
+          "localised-tenderness": 0,
+          "entire-leg-swollen": 0,
+          "calf-swelling-over-3cm": null,
+          "pitting-oedema": 0,
+          "collateral-superficial-veins": 0,
+          "previously-documented-dvt": 0,
+          "alternative-diagnosis-as-likely": 0
+        },
+        "wellsScore": null,
+        "twoLevelBand": "",
+        "threeLevelBand": "",
+        "recommendedInvestigation": "",
+        "complete": false,
+        "firedCriteria": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing criterion input(s): calf swelling >= 3 cm — the score may understate or overstate probability",
+            "suggestedAction": "Record the missing criterion answer(s) and re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-alternative-diagnosis-unanswered",
+      "description": "Three signs present, alternative diagnosis unanswered: 3 so far, but it could still be 1. The two-level result is withheld, moderate stands as provisional on the three-level rule, and the ultrasound flag fires on the score so far.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "",
+          "sex": "female",
+          "symptomaticLeg": ""
+        },
+        "predisposing": {
+          "activeCancer": "no",
+          "paralysisOrImmobilisation": "no",
+          "recentlyBedriddenOrSurgery": "no",
+          "previouslyDocumentedDvt": "no"
+        },
+        "examination": {
+          "localisedTenderness": "yes",
+          "entireLegSwollen": "no",
+          "calfSwellingOver3cm": "yes",
+          "pittingOedema": "yes",
+          "collateralSuperficialVeins": "no"
+        },
+        "alternative": {
+          "alternativeDiagnosisAsLikely": ""
+        },
+        "note": {
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "criterionPoints": {
+          "active-cancer": 0,
+          "paralysis-or-immobilisation": 0,
+          "recently-bedridden-or-surgery": 0,
+          "localised-tenderness": 1,
+          "entire-leg-swollen": 0,
+          "calf-swelling-over-3cm": 1,
+          "pitting-oedema": 1,
+          "collateral-superficial-veins": 0,
+          "previously-documented-dvt": 0,
+          "alternative-diagnosis-as-likely": null
+        },
+        "wellsScore": null,
+        "twoLevelBand": "",
+        "threeLevelBand": "moderate",
+        "recommendedInvestigation": "",
+        "complete": false,
+        "firedCriteria": [
+          {
+            "id": "R-LOCALISED-TENDERNESS-01",
+            "criterion": "localised-tenderness",
+            "points": 1,
+            "category": "wells-criterion",
+            "description": "Localised tenderness along the distribution of the deep venous system"
+          },
+          {
+            "id": "R-CALF-SWELLING-OVER-3CM-01",
+            "criterion": "calf-swelling-over-3cm",
+            "points": 1,
+            "category": "wells-criterion",
+            "description": "Calf swelling >= 3 cm larger than the asymptomatic side (measured 10 cm below the tibial tuberosity)"
+          },
+          {
+            "id": "R-PITTING-OEDEMA-01",
+            "criterion": "pitting-oedema",
+            "points": 1,
+            "category": "wells-criterion",
+            "description": "Pitting oedema confined to the symptomatic leg"
+          },
+          {
+            "id": "R-THREE-LEVEL-BAND-01",
+            "criterion": "three-level-band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "Wells 1-2 — moderate probability (original three-level rule)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-DVT-LIKELY-ULTRASOUND-001",
+            "category": "dvt-likely-ultrasound",
+            "priority": "high",
+            "description": "DVT likely (Wells score so far 3) — offer a proximal leg vein ultrasound, ideally within 4 hours",
+            "suggestedAction": "Arrange a proximal leg vein ultrasound. If it cannot be done within 4 hours, offer a D-dimer test and interim anticoagulation, then scan within 24 hours."
+          },
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing criterion input(s): alternative diagnosis at least as likely — the score may understate or overstate probability",
+            "suggestedAction": "Record the missing criterion answer(s) and re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-likely-provisional",
+      "description": "Four criteria present and nothing else answered: 4 less the 2 points an alternative diagnosis could take is 2, so DVT likely stands as provisional.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "",
+          "sex": "female",
+          "symptomaticLeg": ""
+        },
+        "predisposing": {
+          "activeCancer": "yes",
+          "paralysisOrImmobilisation": "",
+          "recentlyBedriddenOrSurgery": "",
+          "previouslyDocumentedDvt": ""
+        },
+        "examination": {
+          "localisedTenderness": "yes",
+          "entireLegSwollen": "yes",
+          "calfSwellingOver3cm": "",
+          "pittingOedema": "yes",
+          "collateralSuperficialVeins": ""
+        },
+        "alternative": {
+          "alternativeDiagnosisAsLikely": ""
+        },
+        "note": {
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "criterionPoints": {
+          "active-cancer": 1,
+          "paralysis-or-immobilisation": null,
+          "recently-bedridden-or-surgery": null,
+          "localised-tenderness": 1,
+          "entire-leg-swollen": 1,
+          "calf-swelling-over-3cm": null,
+          "pitting-oedema": 1,
+          "collateral-superficial-veins": null,
+          "previously-documented-dvt": null,
+          "alternative-diagnosis-as-likely": null
+        },
+        "wellsScore": 2,
+        "twoLevelBand": "likely",
+        "threeLevelBand": "moderate",
+        "recommendedInvestigation": "proximal-leg-vein-ultrasound",
+        "complete": false,
+        "firedCriteria": [
+          {
+            "id": "R-ACTIVE-CANCER-01",
+            "criterion": "active-cancer",
+            "points": 1,
+            "category": "wells-criterion",
+            "description": "Active cancer — treatment ongoing, within the previous 6 months, or palliative"
+          },
+          {
+            "id": "R-LOCALISED-TENDERNESS-01",
+            "criterion": "localised-tenderness",
+            "points": 1,
+            "category": "wells-criterion",
+            "description": "Localised tenderness along the distribution of the deep venous system"
+          },
+          {
+            "id": "R-ENTIRE-LEG-SWOLLEN-01",
+            "criterion": "entire-leg-swollen",
+            "points": 1,
+            "category": "wells-criterion",
+            "description": "Entire leg swollen"
+          },
+          {
+            "id": "R-PITTING-OEDEMA-01",
+            "criterion": "pitting-oedema",
+            "points": 1,
+            "category": "wells-criterion",
+            "description": "Pitting oedema confined to the symptomatic leg"
+          },
+          {
+            "id": "R-TWO-LEVEL-BAND-01",
+            "criterion": "two-level-band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "Wells >= 2 — DVT likely; offer a proximal leg vein ultrasound"
+          },
+          {
+            "id": "R-THREE-LEVEL-BAND-01",
+            "criterion": "three-level-band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "Wells 1-2 — moderate probability (original three-level rule)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-DVT-LIKELY-ULTRASOUND-001",
+            "category": "dvt-likely-ultrasound",
+            "priority": "high",
+            "description": "DVT likely (Wells score at least 2) — offer a proximal leg vein ultrasound, ideally within 4 hours",
+            "suggestedAction": "Arrange a proximal leg vein ultrasound. If it cannot be done within 4 hours, offer a D-dimer test and interim anticoagulation, then scan within 24 hours."
+          },
+          {
+            "id": "F-ACTIVE-CANCER-001",
+            "category": "active-cancer",
+            "priority": "high",
+            "description": "Active cancer recorded — malignancy raises venous thromboembolism risk and affects anticoagulation choice",
+            "suggestedAction": "Factor malignancy into anticoagulation selection and consider the occult-cancer context when interpreting results."
+          },
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing criterion input(s): paralysis / immobilisation, recently bedridden or major surgery, calf swelling >= 3 cm, collateral superficial veins, previously documented DVT, alternative diagnosis at least as likely — the score may understate or overstate probability",
+            "suggestedAction": "Record the missing criterion answer(s) and re-score."
           }
         ]
       }

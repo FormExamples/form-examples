@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculatePaduaGrade } from './padua-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { paduaRules } from './padua-rules';
+import { riskBandLabel, scoreText } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -140,11 +141,46 @@ describe('Padua grading engine', () => {
     expect(calculatePaduaGrade(d).paduaScore).toBe(0);
   });
 
-  it('a missing numeric input contributes 0 points', () => {
-    const d = createDefaultAssessment();
+  it('withholds the total, band and recommendation on a blank form', () => {
+    const r = calculatePaduaGrade(createDefaultAssessment());
+    expect(r.paduaScore).toBeNull();
+    expect(r.riskBand).toBe('');
+    expect(r.prophylaxisRecommendation).toBe('');
+    expect(riskBandLabel(r.riskBand)).toBe('Incomplete');
+    expect(scoreText(r)).toBe('No total yet');
+    expect(r.firedFactors).toHaveLength(0);
+  });
+
+  it('withholds a low band while one yes/no factor is unanswered', () => {
+    const d = createNegativePatient();
+    d.history.activeCancer = '';
     const r = calculatePaduaGrade(d);
-    expect(r.paduaScore).toBe(0);
-    expect(r.riskBand).toBe('low');
+    expect(r.riskBand).toBe('');
+    expect(r.flaggedIssues.map((f) => f.id)).toEqual(['F-INCOMPLETE-ASSESSMENT-001']);
+  });
+
+  it('is high risk as soon as the answers so far reach 4', () => {
+    const d = createDefaultAssessment();
+    d.history.activeCancer = 'yes'; // 3
+    d.cardiorespiratory.acuteInfectionOrRheumatological = 'yes'; // 1
+    const r = calculatePaduaGrade(d);
+    expect(r.riskBand).toBe('high');
+    expect(r.provisional).toBe(true);
+    expect(scoreText(r)).toBe('At least 4 of 20');
+    expect(r.prophylaxisRecommendation).toBe(''); // bleeding risk not yet checked
+  });
+
+  it('does not recommend an anticoagulant until both bleeding questions are answered', () => {
+    const d = createNegativePatient();
+    d.history.activeCancer = 'yes';
+    d.mobility.reducedMobility = 'yes';
+    d.bleeding.highBleedingRisk = '';
+    expect(calculatePaduaGrade(d).prophylaxisRecommendation).toBe('');
+    d.bleeding.highBleedingRisk = 'no';
+    expect(calculatePaduaGrade(d).prophylaxisRecommendation).toBe('pharmacological');
+    d.bleeding.activeBleeding = 'yes';
+    d.bleeding.highBleedingRisk = '';
+    expect(calculatePaduaGrade(d).prophylaxisRecommendation).toBe('mechanical');
   });
 
   it('sums the maximum possible score to 20', () => {
@@ -169,19 +205,31 @@ describe('Padua grading engine', () => {
 
 describe('Padua flagged-issue detection', () => {
   it('raises no red flags for a complete negative patient', () => {
-    const flags = detectFlaggedIssues(createNegativePatient(), 0);
+    const flags = detectFlaggedIssues(createNegativePatient(), {
+      minimumScore: 0,
+      complete: true,
+      riskBand: 'low'
+    });
     expect(flags).toHaveLength(0);
   });
 
   it('raises the high-VTE-risk flag when Padua >= 4', () => {
-    const flags = detectFlaggedIssues(createNegativePatient(), 6);
+    const flags = detectFlaggedIssues(createNegativePatient(), {
+      minimumScore: 6,
+      complete: true,
+      riskBand: 'high'
+    });
     expect(flags.some((f) => f.id === 'F-HIGH-VTE-RISK-001')).toBe(true);
   });
 
   it('raises the bleeding-contraindication flag', () => {
     const d = createNegativePatient();
     d.bleeding.activeBleeding = 'yes';
-    const flags = detectFlaggedIssues(d, 6);
+    const flags = detectFlaggedIssues(d, {
+      minimumScore: 6,
+      complete: true,
+      riskBand: 'high'
+    });
     expect(flags.some((f) => f.id === 'F-BLEEDING-CONTRAINDICATION-001')).toBe(true);
   });
 
@@ -189,14 +237,18 @@ describe('Padua flagged-issue detection', () => {
     const d = createNegativePatient();
     d.history.activeCancer = 'yes';
     d.history.previousVte = 'yes';
-    const flags = detectFlaggedIssues(d, 6);
+    const flags = detectFlaggedIssues(d, {
+      minimumScore: 6,
+      complete: true,
+      riskBand: 'high'
+    });
     expect(flags.some((f) => f.id === 'F-ACTIVE-CANCER-001')).toBe(true);
     expect(flags.some((f) => f.id === 'F-PREVIOUS-VTE-001')).toBe(true);
   });
 
   it('raises the incomplete-assessment flag when a numeric input is missing', () => {
     const d = createDefaultAssessment();
-    const flags = detectFlaggedIssues(d, 0);
+    const flags = detectFlaggedIssues(d, calculatePaduaGrade(d));
     expect(flags.some((f) => f.id === 'F-INCOMPLETE-ASSESSMENT-001')).toBe(true);
   });
 
@@ -204,7 +256,11 @@ describe('Padua flagged-issue detection', () => {
     const d = createNegativePatient();
     d.history.activeCancer = 'yes'; // medium
     d.bleeding.activeBleeding = 'yes'; // high
-    const flags = detectFlaggedIssues(d, 6);
+    const flags = detectFlaggedIssues(d, {
+      minimumScore: 6,
+      complete: true,
+      riskBand: 'high'
+    });
     const order: Record<string, number> = { high: 0, medium: 1, low: 2 };
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);

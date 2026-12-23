@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculatePaduaGrade } from './grader.js';
-import { emptyAssessment, priorityLabel, prophylaxisLabel, riskBandClass, riskBandLabel } from './types.js';
+import { emptyAssessment, priorityLabel, prophylaxisText, riskBandClass, riskBandLabel, scoreText } from './types.js';
 
 // Padua Venous Thromboembolism Risk Assessment (Padua Prediction Score) —
 // bedside wizard (vanilla JavaScript, no build).
@@ -613,8 +613,8 @@ function renderLiveScore() {
   const badge =
     `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(riskBandLabel(grade.riskBand))}</span>`;
   const rec =
-    `<span class="muted">${esc(prophylaxisLabel(grade.prophylaxisRecommendation))}</span>`;
-  return `<strong>${grade.paduaScore} of 20</strong> ${badge}<br>${rec}`;
+    `<span class="muted">${esc(prophylaxisText(grade))}</span>`;
+  return `<strong>${esc(scoreText(grade))}</strong> ${badge}<br>${rec}`;
 }
 
 function refreshLiveScore() {
@@ -748,7 +748,7 @@ function renderReport() {
   if (!out) return;
 
   const {
-    factorPoints, paduaScore, riskBand, prophylaxisRecommendation,
+    factorPoints, riskBand, prophylaxisRecommendation,
     flaggedIssues, timestamp
   } = lastResult;
 
@@ -778,7 +778,9 @@ function renderReport() {
     `;
 
   let recommendation;
-  if (riskBand === 'high' && prophylaxisRecommendation === 'pharmacological') {
+  if (prophylaxisRecommendation === '') {
+    recommendation = `<p>${esc(prophylaxisText(lastResult))}.</p>`;
+  } else if (riskBand === 'high' && prophylaxisRecommendation === 'pharmacological') {
     recommendation = `<p>This is a <strong>high-risk Padua score</strong>. Consider <strong>pharmacological thromboprophylaxis</strong> (e.g. low-molecular-weight heparin, unfractionated heparin, or fondaparinux) after confirming there is no bleeding contraindication, alongside early mobilisation.</p>`;
   } else if (riskBand === 'high' && prophylaxisRecommendation === 'mechanical') {
     recommendation = `<p>This is a <strong>high-risk Padua score</strong>, but a <strong>bleeding contraindication</strong> is recorded. Use <strong>mechanical prophylaxis</strong> (e.g. intermittent pneumatic compression) and seek senior review before starting any anticoagulant.</p>`;
@@ -796,7 +798,7 @@ function renderReport() {
       <div class="risk-banner ${riskBandClass(riskBand)}">
         <div>
           <span class="risk-banner-label">Padua score</span>
-          <span class="risk-banner-value">${paduaScore} of 20</span>
+          <span class="risk-banner-value">${esc(scoreText(lastResult))}</span>
         </div>
         <span class="risk-badge ${riskBandClass(riskBand)}">${esc(riskBandLabel(riskBand))}</span>
       </div>
@@ -833,10 +835,13 @@ function submitForm() {
   const _errors = validateForm();
   if (_errors.length > 0) return;
   const grade = calculatePaduaGrade(state);
-  const flaggedIssues = detectFlaggedIssues(state, grade.paduaScore);
+  const flaggedIssues = detectFlaggedIssues(state, grade);
   lastResult = {
     factorPoints: grade.factorPoints,
     paduaScore: grade.paduaScore,
+    minimumScore: grade.minimumScore,
+    complete: grade.complete,
+    provisional: grade.provisional,
     riskBand: grade.riskBand,
     prophylaxisRecommendation: grade.prophylaxisRecommendation,
     firedFactors: grade.firedFactors,

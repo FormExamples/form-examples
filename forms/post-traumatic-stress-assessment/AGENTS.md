@@ -14,11 +14,8 @@ Post-traumatic stress symptom screen based on the DSM-5-aligned PCL-5 (PTSD Chec
 
 - **Instrument**: PCL-5 (PTSD Checklist for DSM-5) — 20 items scored 0-4
 - **Range**: 0-80 total score
-- **Categories**:
-  - Minimal (0-20)
-  - Mild (21-32)
-  - Moderate (33-37) — probable PTSD threshold
-  - Severe (38-80)
+- **Results**: total against the provisional cut-off of 33, and the DSM-5 symptom
+  pattern; no severity bands (none are published). See `spec/index.md` §3
 - **Engine files**: `types.ts`, `pcl5-grader.ts`, `rules.ts`, `flagged-issues.ts`, `utils.ts`
 - **Test file**: `pcl5-grader.test.ts`
 

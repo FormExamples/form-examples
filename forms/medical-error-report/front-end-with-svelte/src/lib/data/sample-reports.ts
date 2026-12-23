@@ -52,7 +52,21 @@ function nearMiss(): AssessmentData {
     preventability: 'probably-preventable',
     recurrenceLikelihood: 'unlikely'
   };
+  d.patientInvolvement = { ...d.patientInvolvement, patientInvolved: 'no' };
+  d.contributingFactors = {
+    ...d.contributingFactors,
+    staffFatigue: 'no',
+    inadequateTraining: 'no',
+    communicationFailure: 'no',
+    handoverFailure: 'no',
+    equipmentFailure: 'no',
+    environmentalFactors: 'no',
+    policyNotFollowed: 'no',
+    workloadPressure: 'yes',
+    patientFactors: 'no'
+  };
   d.patientOutcome = { ...d.patientOutcome, harmReachedPatient: 'no', harmLevel: 'none' };
+  d.rootCauseAnalysis = { ...d.rootCauseAnalysis, similarIncidents: 'no' };
   return d;
 }
 

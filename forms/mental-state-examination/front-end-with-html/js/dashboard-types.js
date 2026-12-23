@@ -16,7 +16,7 @@
  * strings matching the SvelteKit dashboard so the same backend payload can drive
  * either UI without translation.
  *
- * @typedef {'none' | 'low' | 'moderate' | 'high'} RiskLevel
+ * @typedef {'none' | 'low' | 'moderate' | 'high' | ''} RiskLevel
  */
 
 /**

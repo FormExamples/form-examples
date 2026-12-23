@@ -16,7 +16,8 @@ to benign prostatic hyperplasia (BPH) in adult males.
 
 ## Scoring
 
-Seven symptom items each scored 0-5 over the past month:
+Seven symptom items each scored 0-5 over the past month (item 7 is the number
+of times a night, 0 to "5 or more"):
 
 | # | Item | Range |
 | --- | --- | --- |
@@ -61,7 +62,7 @@ and use the Barry 1992 cut-offs.
 
 | Rule ID | Behaviour |
 | --- | --- |
-| R-IPSS-MISS | If any item is unanswered, total is null and band is "Incomplete". |
+| R-IPSS-MISS | If any item is unanswered, total is null and band is "Incomplete", unless the answers already reach Moderate or Severe; then the band is shown as "At least". |
 | R-IPSS-BAND | Banding follows Barry 1992 (0-7 / 8-19 / 20-35). |
 | R-IPSS-QOL | Bother ≥ 4 ("Mostly dissatisfied" / "Unhappy" / "Terrible") raises a "consider intervention" flag regardless of symptom score. |
 | R-IPSS-RETENTION | Patient-reported episode of acute urinary retention raises an urgent referral flag (independent of IPSS). |
@@ -72,5 +73,5 @@ and use the Barry 1992 cut-offs.
 | Rule ID | Behaviour |
 | --- | --- |
 | R-UROL-CKD | eGFR < 60 mL/min/1.73 m² on Step 6 raises a renal-function flag (NICE NG203 CKD). |
-| R-UROL-PSA | PSA above the age-banded threshold raises a 2-week-wait suspected prostate cancer flag per NICE NG12. |
+| R-UROL-PSA | PSA above the NICE NG12 threshold for the age on the test date raises `FLAG-PSA-001`: 40-49 > 2.5, 50-59 > 3.5, 60-69 > 4.5, 70-79 > 6.5 ng/mL. Below 40 and above 79 NG12 gives no number, so `FLAG-PSA-002` asks for clinical judgement. |
 | R-UROL-VISIBLE-HAEM | Painless visible haematuria in adult ≥ 45 raises a 2-week-wait bladder cancer flag per NICE NG12. |

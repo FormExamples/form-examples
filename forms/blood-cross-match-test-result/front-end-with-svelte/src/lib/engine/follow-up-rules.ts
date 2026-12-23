@@ -6,6 +6,7 @@ import type {
   FiredRule
 } from './types';
 import { hasCriticalResult, insufficientUnits } from './utils';
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Axis D — follow-up urgency, plus the target timeframe and recommended action.
@@ -96,6 +97,18 @@ export function gradeFollowUp(
     };
   }
 
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-FU-INCOMPLETE-01',
+      axis: 'follow-up',
+      category: 'incomplete-report',
+      description:
+        'No escalation rule fired, but the report is incomplete; follow-up advice withheld.'
+    });
+    return { followUpUrgency: '', targetTimeframe: '', recommendedAction: '', firedRules };
+  }
+
   // ─── routine: least-urgent band, no rule fired ───
   firedRules.push({
     ruleId: 'R-FU-ROUTINE-01',
@@ -107,7 +120,9 @@ export function gradeFollowUp(
     followUpUrgency: 'routine',
     targetTimeframe: 'no specific follow-up',
     recommendedAction:
-      'Issue compatible units per the standard transfusion pathway; manage per usual care.',
+      r.crossmatchResult === 'not-performed'
+        ? 'Group and screen only: no unit has been shown to be compatible. Crossmatch before issue, or use electronic issue where local criteria are met.'
+        : 'Issue compatible units per the standard transfusion pathway; manage per usual care.',
     firedRules
   };
 }

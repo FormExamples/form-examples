@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateCssrsGrade } from '#lib/engine/cssrs-grader.js';
-  import { riskTierLabel, riskTierColor } from '#lib/engine/utils.js';
+  import { riskTierDisplay, riskTierColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
@@ -46,7 +46,7 @@
         grade.riskTier
       )}"
     >
-      {riskTierLabel(grade.riskTier)}
+      {riskTierDisplay(grade)}
     </span>
   </Field>
 </Fieldset>

@@ -1,5 +1,6 @@
 import type { AssessmentData, FlaggedIssue } from './types';
-import { FIRST_PHASE_HOURS, referralThreshold } from './parkland-rules';
+import { FIRST_PHASE_HOURS, referralThreshold, resuscitationThreshold } from './parkland-rules';
+import { urineFactorText } from './result-text';
 
 /** Round a number to one decimal place (returns null unchanged). */
 function roundOne(n: number | null): number | null {
@@ -11,13 +12,16 @@ function roundOne(n: number | null): number | null {
  * Detect clinician-facing safety flags (red flags), independently of the
  * arithmetic (spec §5):
  *
- *   - Major burn — burns-unit referral (high) — tbsaPercent >= 15 (adult) / >= 10 (child)
+ *   - Burn referral (high)                    — tbsaPercent >= 3 (adult) / >= 2 (child),
+ *                                               or circumferential / deep
+ *   - Resuscitation indicated (high)          — tbsaPercent >= 15 (adult) / >= 10 (child)
+ *   - Below fluid threshold (medium)          — a plan is produced below that size
  *   - Inhalation / airway risk (high)         — inhalationSuspected == 'yes'
  *   - Escharotomy risk (high)                 — circumferentialOrDeep == 'yes'
- *   - Resuscitation overdue (high)            — hoursSinceInjury > 8
+ *   - Resuscitation overdue (high)            — hoursSinceInjury >= 8
  *   - Titrate to urine output (medium)        — always when a plan is produced
  *   - Special mechanism (medium)              — mechanism electrical / chemical
- *   - Incomplete assessment (low)             — weight, %TBSA, or time of injury missing
+ *   - Incomplete assessment (low)             — weight, %TBSA, age band or a time missing
  *
  * Rows mirror the `parkland_formula_for_burns_grade_flag` SQL table
  * (flag_id, category, priority, description, suggested_action).
@@ -31,7 +35,6 @@ export function detectFlaggedIssues(
   const weightKg = data.weight.weightKg;
   const tbsaPercent = data.burn.tbsaPercent;
   const ageBand = data.identification.ageBand;
-  const injuryAt = data.injury.injuryAt;
   const inhalation = data.features.inhalationSuspected;
   const circumferentialOrDeep = data.features.circumferentialOrDeep;
   const mechanism = data.features.mechanism;
@@ -39,27 +42,50 @@ export function detectFlaggedIssues(
   const hoursSinceInjury = grade.hoursSinceInjury;
   const total24hVolumeMl = grade.total24hVolumeMl;
 
-  const weightPresent = weightKg !== null && weightKg !== undefined;
-  const tbsaPresent = tbsaPercent !== null && tbsaPercent !== undefined;
-  const injuryPresent = injuryAt !== '' && injuryAt !== null && injuryAt !== undefined;
+  // An unrecorded age band is judged as a child, whose thresholds are lower.
+  const person =
+    ageBand === 'adult' ? 'adult' : ageBand === 'child' ? 'child' : 'child (age band not recorded)';
 
-  // ─── Major burn — burns-unit referral (HIGH) ────────────────
-  if (tbsaPresent) {
-    const threshold = referralThreshold(ageBand);
-    if ((tbsaPercent as number) >= threshold) {
-      const bandLabel = ageBand === 'child' ? 'child' : 'adult';
-      flags.push({
-        id: 'F-MAJOR-BURN-REFERRAL-001',
-        category: 'major-burn-referral',
-        priority: 'high',
-        description:
-          `%TBSA ${tbsaPercent}% at or above the ${threshold}% ${bandLabel} ` +
-          'major-burn threshold — formal fluid resuscitation is indicated',
-        suggestedAction:
-          'Refer to a specialist burns service, commence Parkland resuscitation, ' +
-          'and arrange transfer per National Burn Care Referral Guidance.'
-      });
-    }
+  // ─── Burn referral (HIGH) ───────────────────────────────────
+  const reasons: string[] = [];
+  const referral = referralThreshold(ageBand);
+  if (tbsaPercent !== null && tbsaPercent >= referral) {
+    reasons.push(
+      `%TBSA ${tbsaPercent}% is at or above the ${referral}% ${person} referral threshold`
+    );
+  }
+  if (circumferentialOrDeep === 'yes') reasons.push('the burn is circumferential or deep');
+  if (reasons.length > 0) {
+    flags.push({
+      id: 'F-MAJOR-BURN-REFERRAL-001',
+      category: 'major-burn-referral',
+      priority: 'high',
+      description: `Referral criteria met: ${reasons.join('; ')}`,
+      suggestedAction:
+        'Refer to a specialized burn service per the National Burn Care Referral Guidance.'
+    });
+  }
+
+  // ─── Formal resuscitation (HIGH), or a plan below that size (MEDIUM) ──
+  const fluid = resuscitationThreshold(ageBand);
+  if (tbsaPercent !== null && tbsaPercent >= fluid) {
+    flags.push({
+      id: 'F-RESUSCITATION-INDICATED-001',
+      category: 'other',
+      priority: 'high',
+      description: `%TBSA ${tbsaPercent}% is at or above the ${fluid}% ${person} threshold for formal intravenous fluid resuscitation`,
+      suggestedAction:
+        'Start fluid resuscitation and arrange transfer with the specialized burn service.'
+    });
+  } else if (total24hVolumeMl !== null) {
+    flags.push({
+      id: 'F-BELOW-FLUID-THRESHOLD-001',
+      category: 'other',
+      priority: 'medium',
+      description: `%TBSA ${tbsaPercent}% is below the ${fluid}% ${person} threshold at which formal intravenous fluid resuscitation usually starts`,
+      suggestedAction:
+        'Do not start this volume from the formula alone; seek specialist burns advice on fluids.'
+    });
   }
 
   // ─── Inhalation / airway risk (HIGH) ────────────────────────
@@ -79,7 +105,7 @@ export function detectFlaggedIssues(
   if (circumferentialOrDeep === 'yes') {
     flags.push({
       id: 'F-ESCHAROTOMY-RISK-001',
-      category: 'escharotomy-risk',
+      category: 'escharotomy',
       priority: 'high',
       description:
         'Circumferential or deep burn present — risk of constriction and ' + 'compartment syndrome',
@@ -90,7 +116,9 @@ export function detectFlaggedIssues(
   }
 
   // ─── Resuscitation overdue (HIGH) ───────────────────────────
-  if (hoursSinceInjury !== null && hoursSinceInjury > FIRST_PHASE_HOURS) {
+  // Not for a burn too small to need the formal volume.
+  const smallBurn = tbsaPercent !== null && tbsaPercent < fluid;
+  if (hoursSinceInjury !== null && hoursSinceInjury >= FIRST_PHASE_HOURS && !smallBurn) {
     flags.push({
       id: 'F-RESUSCITATION-OVERDUE-001',
       category: 'resuscitation-overdue',
@@ -99,8 +127,8 @@ export function detectFlaggedIssues(
         `${roundOne(hoursSinceInjury)} h have elapsed since injury — the ` +
         'first-8-h resuscitation window has passed',
       suggestedAction:
-        'Give the outstanding first-phase volume now as a priority and re-plan ' +
-        'the remainder against the 24 h total.'
+        'Give the outstanding first-phase volume, less any fluid already given, as a ' +
+        'priority and re-plan the remainder against the 24 h total.'
     });
   }
 
@@ -114,8 +142,11 @@ export function detectFlaggedIssues(
         'The Parkland volume is a starting estimate only — fluids must be ' +
         'titrated to physiological endpoints',
       suggestedAction:
-        'Titrate to a urine output of 0.5-1.0 mL/kg/h (adults); adjust the rate ' +
-        'up or down and seek senior review if output falls.'
+        `Titrate to a urine output of ${urineFactorText(ageBand)}; adjust the rate ` +
+        'up or down and seek senior review if output falls.' +
+        (ageBand === 'adult'
+          ? ''
+          : ' A child also needs maintenance fluid, which this plan leaves out.')
     });
   }
 
@@ -129,20 +160,25 @@ export function detectFlaggedIssues(
       description:
         `${mechLabel} injury — higher fluid requirement and risk of occult ` + 'deep-tissue damage',
       suggestedAction:
-        'Seek specialist advice; for electrical injury monitor for ' +
+        'Discuss with a specialized burn service; for electrical injury monitor for ' +
         'rhabdomyolysis and arrhythmia and maintain a higher urine-output target.'
     });
   }
 
   // ─── Incomplete assessment (LOW) ────────────────────────────
-  if (!weightPresent || !tbsaPresent || !injuryPresent) {
-    const missing: string[] = [];
-    if (!weightPresent) missing.push('body weight');
-    if (!tbsaPresent) missing.push('%TBSA');
-    if (!injuryPresent) missing.push('time of injury');
+  const missing: string[] = [];
+  if (weightKg === null) missing.push('body weight');
+  if (tbsaPercent === null) missing.push('%TBSA');
+  if (ageBand === '') missing.push('age band');
+  if (data.injury.injuryAt === '') missing.push('time of injury');
+  if (data.context.assessedAt === '') missing.push('time of assessment');
+  if (missing.length === 0 && hoursSinceInjury === null) {
+    missing.push('a time of assessment that is after the time of injury');
+  }
+  if (missing.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-DATA-001',
-      category: 'incomplete-assessment',
+      category: 'incomplete',
       priority: 'low',
       description: `Missing input(s): ${missing.join(', ')} — the plan cannot be fully derived`,
       suggestedAction: 'Record the missing value(s) and re-calculate the resuscitation plan.'

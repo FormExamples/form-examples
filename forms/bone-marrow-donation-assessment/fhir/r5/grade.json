@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Bone Marrow Donation Assessment grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Eligibility: suitable; Overall Risk Level: low; Hla Match Level: 10-of-10; Collection Method: pbsc"
+  "summary": "Eligibility: suitable; Overall Risk Level: low; Hla Match Level: 10-of-10; Collection Method: pbsc"
 }

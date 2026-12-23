@@ -96,13 +96,21 @@ recommendation:
 
 | Total score | Risk band | Recommended prophylaxis |
 | --- | --- | --- |
-| 0–1 | Very low | Early ambulation; no specific mechanical or pharmacological prophylaxis. |
-| 2 | Low | Mechanical prophylaxis (intermittent pneumatic compression and/or graduated compression stockings). |
+| 0 | Very low | Early ambulation; no specific mechanical or pharmacological prophylaxis. |
+| 1–2 | Low | Mechanical prophylaxis (intermittent pneumatic compression and/or graduated compression stockings). |
 | 3–4 | Moderate | Pharmacological prophylaxis (low-molecular-weight heparin or low-dose unfractionated heparin) or mechanical prophylaxis; consider combining. |
 | ≥ 5 | High | Pharmacological prophylaxis **plus** mechanical prophylaxis; consider extended-duration prophylaxis. Confirm no bleeding contraindication first. |
 
 Where the bleeding risk is high, mechanical prophylaxis substitutes for
 pharmacological prophylaxis until the bleeding risk resolves.
+
+The bands are those of the ACCP 2012 guideline for non-orthopaedic surgical
+patients.
+
+**Partly answered forms.** The total and a very low or low band are shown only
+when every factor is answered; until then the result is "Incomplete". Three
+points or more is shown as "at least". No pharmacological prophylaxis is
+recommended until the bleeding-risk question is answered.
 
 ## Assessment steps
 

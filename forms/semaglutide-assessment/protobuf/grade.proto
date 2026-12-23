@@ -7,9 +7,9 @@ package form_examples.semaglutide_assessment;
 
 enum GradeEligibilityStatusEnum {
   ELIGIBILITYSTATUS_UNSPECIFIED = 0;
-  ELIGIBILITYSTATUS_ELIGIBLE = 1;  // eligible
-  ELIGIBILITYSTATUS_CONDITIONAL = 2;  // conditional
-  ELIGIBILITYSTATUS_INELIGIBLE = 3;  // ineligible
+  ELIGIBILITYSTATUS_ELIGIBLE = 1;  // Eligible
+  ELIGIBILITYSTATUS_CONDITIONAL = 2;  // Conditional
+  ELIGIBILITYSTATUS_INELIGIBLE = 3;  // Ineligible
 }
 
 message Grade {

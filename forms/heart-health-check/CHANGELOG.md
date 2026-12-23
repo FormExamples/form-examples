@@ -13,12 +13,13 @@ file only records changes scoped to the **Heart Health Check** form.
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
+- Personas for a patient outside the QRISK3 age range and a partly answered record.
 
 ### Changed
-- _Pending — record schema migrations, scoring-engine behaviour changes,
-  re-banding of composite risk, front-end UX changes, breaking renames._
+- The form no longer shows a 10-year risk percentage, a risk category, or a heart age, and gives no statin advice. The numbers came from an invented points model and were not a QRISK3 risk. The form now records the inputs, names those still needed, and points to https://qrisk.org.
+- Retired the findings `HHC-001`, `HHC-006`, and `HHC-015` and the flags `FLAG-HEART-001` and `FLAG-MED-001`, which rested on those numbers. Added `FLAG-INCOMPLETE-001`.
+- `HHC-017` and `FLAG-DM-001` need the treatment question answered "no"; an unanswered question no longer counts as "no".
+- The dashboards show the input status in place of the risk columns.
 
 ### Deprecated
 - _Pending._

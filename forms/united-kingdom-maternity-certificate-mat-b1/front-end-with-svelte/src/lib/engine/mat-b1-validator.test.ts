@@ -120,7 +120,7 @@ describe('MAT B1 validator — empty assessment', () => {
   it('sorts fired rules by priority (urgent → low)', () => {
     const data = emptyAssessment();
     const r = validateMatB1(data);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 } as const;
+    const order = { critical: 0, high: 1, medium: 2, low: 3 } as const;
     const priorities = r.firedRules.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);
@@ -234,7 +234,7 @@ describe('MAT B1 — flagged issues', () => {
     const flags = detectAdditionalFlags(data);
     const urgent = flags.find((f) => f.id === 'FLAG-CERT-NUMBER-URGENT-001');
     expect(urgent).toBeDefined();
-    expect(urgent?.priority).toBe('urgent');
+    expect(urgent?.priority).toBe('critical');
   });
 
   it('flags > 20 weeks before EWC as high', () => {
@@ -276,7 +276,7 @@ describe('MAT B1 — flagged issues', () => {
     data.issuer.isDuplicate = 'yes';
     data.issuer.duplicateMarkerApplied = 'no'; // medium
     const flags = detectAdditionalFlags(data);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 } as const;
+    const order = { critical: 0, high: 1, medium: 2, low: 3 } as const;
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);

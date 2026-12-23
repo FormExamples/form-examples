@@ -1,3 +1,4 @@
+import { resultText } from './completeness.js';
 import { calculateASA } from './composite-grader.js';
 import { bmiCategory, computeBmi, emptyAssessment, riskLabel } from './types.js';
 
@@ -802,6 +803,17 @@ function renderStep4() {
 
   card.appendChild(radioGroup({ label: 'Beard?', section: 'airway', field: 'beard', options: yesNo }));
   card.appendChild(radioGroup({ label: 'Prior difficult intubation?', section: 'airway', field: 'priorDifficultIntubation', options: yesNo }));
+
+  card.appendChild(radioGroup({ label: 'Previous anaesthetic issues?', section: 'airway', field: 'previousAnaestheticIssues', options: yesNo }));
+  const paiBox = document.createElement('div');
+  paiBox.dataset.conditional = 'airway.previousAnaestheticIssues=yes';
+  paiBox.appendChild(textInput({ label: 'Previous anaesthetic issue details', section: 'airway', field: 'previousAnaestheticIssuesDetails' }));
+  card.appendChild(paiBox);
+  card.appendChild(radioGroup({ label: 'Family history of anaesthetic complications?', section: 'airway', field: 'familyHistoryAnaestheticComplications', options: yesNo }));
+  const fhBox = document.createElement('div');
+  fhBox.dataset.conditional = 'airway.familyHistoryAnaestheticComplications=yes';
+  fhBox.appendChild(textInput({ label: 'Family history details', section: 'airway', field: 'familyHistoryAnaestheticComplicationsDetails' }));
+  card.appendChild(fhBox);
 
   const sbHead = document.createElement('h3');
   sbHead.textContent = 'STOP-BANG screen for OSA';
@@ -2007,6 +2019,8 @@ const TRACKED_FIELDS = [
   ['vitals', 'onRoomAir'],
   // Airway (4)
   ['airway', 'mallampatiClass'], ['airway', 'priorDifficultIntubation'],
+  ['airway', 'previousAnaestheticIssues'],
+  ['airway', 'familyHistoryAnaestheticComplications'],
   ['airway', 'stopbangSnoring'], ['airway', 'stopbangTired'],
   ['airway', 'stopbangObservedApnoea'], ['airway', 'stopbangPressure'],
   ['airway', 'stopbangBmiGt35'], ['airway', 'stopbangAgeGt50'],
@@ -2243,6 +2257,8 @@ function renderReport() {
     compositeRisk,
     firedRules,
     additionalFlags,
+    missingItems,
+    provisional,
     timestamp
   } = lastResult;
 
@@ -2272,7 +2288,7 @@ function renderReport() {
   `).join('');
 
   const firedTable = firedRules.length === 0
-    ? `<p class="muted">No rules fired (default ASA I).</p>`
+    ? `<p class="muted">No rules fired.</p>`
     : `
       <table class="subscales">
         <thead>
@@ -2288,6 +2304,16 @@ function renderReport() {
       </table>
     `;
 
+  // A clinician's own grade is final; a computed one may still be incomplete.
+  const finalAsaProvisional = provisional.asa && finalAsaGrade === computedAsaGrade;
+  const finalAsaText = finalAsaGrade
+    ? resultText(`${finalAsaGrade}${asaEmergencySuffix}`, finalAsaProvisional)
+    : 'Incomplete';
+
+  const incompleteBlock = missingItems.length > 0
+    ? `<p class="muted">Incomplete assessment. Not answered: ${esc(missingItems.join(', '))}.</p>`
+    : '';
+
   const overrideBlock = overrideReason
     ? `<p class="muted">Override reason: ${esc(overrideReason)}</p>`
     : '';
@@ -2298,21 +2324,22 @@ function renderReport() {
 
     <h3>ASA Physical Status</h3>
     <p class="asa-summary">
-      <span class="asa-score-badge asa-${esc(finalAsaGrade)}">${esc(finalAsaGrade)}${esc(asaEmergencySuffix)}</span>
-      <span class="risk-pill risk-${esc(compositeRisk)}">${esc(riskLabel(compositeRisk))}</span>
+      <span class="asa-score-badge asa-${esc(finalAsaGrade)}">${esc(finalAsaText)}</span>
+      <span class="risk-pill risk-${esc(compositeRisk)}">${esc(resultText(riskLabel(compositeRisk), provisional.compositeRisk))}</span>
     </p>
     <p class="muted">
-      Computed grade: <strong>${esc(computedAsaGrade)}</strong>${
+      Computed grade: <strong>${esc(resultText(computedAsaGrade, provisional.asa))}</strong>${
         finalAsaGrade !== computedAsaGrade ? ` · Final: <strong>${esc(finalAsaGrade)}</strong>` : ''
       }
     </p>
+    ${incompleteBlock}
     ${overrideBlock}
 
     <h3>Subscale scores</h3>
     <div class="subscale-chips">
       <span class="subscale-chip">Mallampati: <strong>${esc(mallampatiClass || '—')}</strong></span>
-      <span class="subscale-chip">RCRI: <strong>${rcriScore}</strong> / 6</span>
-      <span class="subscale-chip">STOP-BANG: <strong>${stopbangScore}</strong> / 8</span>
+      <span class="subscale-chip">RCRI: <strong>${esc(resultText(rcriScore, provisional.rcri))}</strong> / 6</span>
+      <span class="subscale-chip">STOP-BANG: <strong>${esc(resultText(stopbangScore, provisional.stopbang))}</strong> / 8</span>
       <span class="subscale-chip">CFS: <strong>${frailtyScale ?? '—'}</strong> / 9</span>
     </div>
 

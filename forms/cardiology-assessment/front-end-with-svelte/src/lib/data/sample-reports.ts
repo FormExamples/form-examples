@@ -23,9 +23,43 @@ export interface DashboardRow {
   flagCount: number;
 }
 
+/** Every item the overall risk depends on, answered with no finding. */
+function noFindings(): AssessmentData {
+  const d = createDefaultAssessment();
+  d.chestPainAngina.chestPain = 'no';
+  Object.assign(d.heartFailureSymptoms, {
+    dyspnoea: 'no',
+    orthopnoea: 'no',
+    pnd: 'no',
+    peripheralOedema: 'no'
+  });
+  Object.assign(d.cardiacHistory, {
+    previousMI: 'no',
+    pci: 'no',
+    cabg: 'no',
+    valvularDisease: 'no',
+    cardiomyopathy: 'no',
+    pericarditis: 'no'
+  });
+  Object.assign(d.arrhythmiaConduction, {
+    atrialFibrillation: 'no',
+    otherArrhythmia: 'no',
+    pacemaker: 'no',
+    syncope: 'no'
+  });
+  Object.assign(d.riskFactors, { obesity: 'no' });
+  Object.assign(d.diagnosticResults, {
+    ecgNormal: 'yes',
+    echoPerformed: 'no',
+    stressTestPerformed: 'no'
+  });
+  Object.assign(d.socialFunctional, { alcohol: 'none' });
+  return d;
+}
+
 /** A low-risk assessment: stable, minimal symptoms, well-controlled. */
 function lowRisk(): AssessmentData {
-  const d = createDefaultAssessment();
+  const d = noFindings();
   d.demographics = {
     ...d.demographics,
     firstName: 'John',
@@ -57,7 +91,7 @@ function lowRisk(): AssessmentData {
 
 /** A moderate-risk assessment: CCS II angina, several risk factors. */
 function moderateRisk(): AssessmentData {
-  const d = createDefaultAssessment();
+  const d = noFindings();
   d.demographics = {
     ...d.demographics,
     firstName: 'Priya',
@@ -80,7 +114,7 @@ function moderateRisk(): AssessmentData {
   d.riskFactors = {
     ...d.riskFactors,
     hypertension: 'yes',
-    hypertensionControlled: 'no',
+    hypertensionControlled: 'yes',
     diabetes: 'yes',
     diabetesType: 'type2',
     hyperlipidaemia: 'yes',
@@ -113,7 +147,7 @@ function moderateRisk(): AssessmentData {
 
 /** A high-risk assessment: CCS III angina, NYHA III heart failure, prior MI. */
 function highRisk(): AssessmentData {
-  const d = createDefaultAssessment();
+  const d = noFindings();
   d.demographics = {
     ...d.demographics,
     firstName: 'Margaret',
@@ -145,6 +179,7 @@ function highRisk(): AssessmentData {
     ...d.cardiacHistory,
     previousMI: 'yes',
     miDate: '2021-06-01',
+    recentMI: 'no',
     pci: 'yes',
     pciDetails: 'LAD stent 2021'
   };
@@ -176,7 +211,7 @@ function highRisk(): AssessmentData {
 
 /** A critical assessment: unstable angina with recent MI. */
 function critical(): AssessmentData {
-  const d = createDefaultAssessment();
+  const d = noFindings();
   d.demographics = {
     ...d.demographics,
     firstName: 'David',

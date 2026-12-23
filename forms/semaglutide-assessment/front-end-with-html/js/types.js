@@ -11,7 +11,7 @@
  * @typedef {'type2-diabetes' | 'weight-management' | 'cardiovascular-risk-reduction' | ''} PrimaryIndication
  * @typedef {'low' | 'moderate' | 'high' | ''} MotivationLevel
  * @typedef {'subcutaneous-weekly' | 'oral-daily' | ''} SelectedFormulation
- * @typedef {'Eligible' | 'Conditional' | 'Ineligible'} EligibilityStatus
+ * @typedef {'Eligible' | 'Conditional' | 'Ineligible' | ''} EligibilityStatus
  */
 
 /**
@@ -322,7 +322,7 @@ function eligibilityLabel(status) {
     case 'Eligible': return 'Eligible for Semaglutide';
     case 'Conditional': return 'Conditional - Requires Clinical Review';
     case 'Ineligible': return 'Ineligible for Semaglutide';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 

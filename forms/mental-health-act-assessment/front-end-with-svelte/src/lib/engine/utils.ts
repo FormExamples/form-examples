@@ -56,7 +56,7 @@ export function sectionClassLabel(cls: RecommendedSectionClass): string {
     case 'none':
       return 'No detaining section (informal admission or community outcome)';
     default:
-      return '';
+      return 'Incomplete — no section recorded';
   }
 }
 
@@ -78,13 +78,13 @@ export function sectionClassShort(cls: RecommendedSectionClass): string {
     case 'none':
       return 'None';
     default:
-      return 'N/A';
+      return 'Incomplete';
   }
 }
 
 /** Lily-token colour utility classes for the recommended-section-class pill. */
 export function sectionClassColor(cls: RecommendedSectionClass): string {
-  if (cls === 'none') return 'bg-base-300 text-base-content border-base-300';
+  if (cls === 'none' || cls === '') return 'bg-base-300 text-base-content border-base-300';
   return 'bg-primary text-primary-content border-primary';
 }
 
@@ -98,8 +98,16 @@ export function urgencyLabel(urgency: UrgencyClass): string {
     case 'emergency':
       return 'Emergency';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Urgency for display; "At least" while an unanswered question could raise it. */
+export function urgencyDisplay(result: {
+  urgencyClass: UrgencyClass;
+  provisional: boolean;
+}): string {
+  return `${result.provisional ? 'At least ' : ''}${urgencyLabel(result.urgencyClass)}`;
 }
 
 /** Lily-token colour utility classes for the urgency badge. */

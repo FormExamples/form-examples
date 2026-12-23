@@ -32,19 +32,7 @@ A headless form-reset button using the native HTML `<input type="reset">` elemen
 Import and place inside a `<form>`. Override `value` to localize the button text.
 
 ```svelte
-<script lang="ts">
-  import ResetInput from "./ResetInput.svelte";
-</script>
-
-<form>
-  <label
-    >Title <input
-      type="text"
-      value="Draft"
-    /></label
-  >
-  <ResetInput value="Restore title" />
-</form>
+import ResetInput from './ResetInput.svelte';
 ```
 
 ## Props
@@ -130,8 +118,6 @@ Import and place inside a `<form>`. Override `value` to localize the button text
 ```
 
 ## Accessibility
-
-- With `disabled`, the control leaves the tab order. Use `aria-disabled="true"` to keep it focusable while blocking activation. Remove the attribute or set it to `false` to enable the control again.
 
 - Native `<input type="reset">` has an implicit `button` role; the `value` attribute serves as the accessible name.
 - Keyboard: Enter and Space activate the button (native behavior).

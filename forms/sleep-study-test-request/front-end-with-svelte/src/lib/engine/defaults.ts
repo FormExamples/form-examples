@@ -39,7 +39,8 @@ export function createDefaultRequest(): SleepStudyRequest {
     symptoms: {
       witnessedApnoeas: false,
       occupationalDriver: false,
-      cardiovascularDisease: false
+      cardiovascularDisease: false,
+      screenComplete: false
     },
     triage: {
       urgency: '',

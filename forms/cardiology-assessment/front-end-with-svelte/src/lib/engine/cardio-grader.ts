@@ -6,7 +6,7 @@ import type {
   FiredRule,
   GradingResult
 } from './types';
-import { cardioRules } from './cardio-rules';
+import { cardioRules, missingInputs } from './cardio-rules';
 import { detectAdditionalFlags } from './flagged-issues';
 
 /**
@@ -38,8 +38,12 @@ export function calculateCardioGrade(data: AssessmentData): GradingResult {
   // Determine NYHA class from patient input
   const nyhaClass = deriveNYHAClass(data);
 
-  // Determine overall risk from worst fired rule grade
-  const overallRisk = deriveOverallRisk(firedRules, ccsClass, nyhaClass);
+  const complete = missingInputs(data).length === 0;
+  // The rules treat a blank as "no", so this is the least severe result still
+  // possible. A low one could turn out higher, so it is not reported.
+  const minimumRisk = deriveOverallRisk(firedRules, ccsClass, nyhaClass);
+  const overallRisk: RiskLevel = !complete && minimumRisk === 'low' ? '' : minimumRisk;
+  const provisional = !complete && overallRisk !== '';
 
   const additionalFlags = detectAdditionalFlags(data);
 
@@ -47,6 +51,8 @@ export function calculateCardioGrade(data: AssessmentData): GradingResult {
     ccsClass,
     nyhaClass,
     overallRisk,
+    complete,
+    provisional,
     firedRules,
     additionalFlags,
     timestamp: new Date().toISOString()

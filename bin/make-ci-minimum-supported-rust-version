@@ -40,7 +40,7 @@ next="$major.$((minor + 1))"
 echo "Minimum supported Rust version (N-2): $msrv; next (N-1): $next"
 
 for toolchain in "$msrv" "$next"; do
-  if ! rustup toolchain list | grep -q "^$toolchain"; then
+  if ! grep -q "^$toolchain" <<<"$(rustup toolchain list)"; then
     echo "error: Rust toolchain $toolchain is not installed; run: rustup toolchain install $toolchain" >&2
     exit 1
   fi

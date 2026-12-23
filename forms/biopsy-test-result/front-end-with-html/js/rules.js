@@ -66,6 +66,8 @@ function hasAnyAbnormalFinding(r) {
  *   confident diagnosis recorded.
  * - abnormal: malignancy or any abnormal diagnostic feature is present.
  * - normal: no abnormal feature on an adequate specimen.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * @param {BiopsyResult} r
  * @returns {{ resultClassification: ResultClassification, firedRules: FiredRule[] }}
@@ -95,6 +97,17 @@ function classifyResult(r) {
     return { resultClassification: 'inconclusive', firedRules };
   }
 
+  if (hasAnyAbnormalFinding(r)) {
+    firedRules.push({
+      ruleId: 'R-CLASS-ABNORMAL-01',
+      axis: 'classification',
+      category: 'abnormal-finding',
+      description:
+        'Malignancy or an abnormal diagnostic feature is present; classified as abnormal.'
+    });
+    return { resultClassification: 'abnormal', firedRules };
+  }
+
   if (r.specimenAdequacy === 'suboptimal' && r.diagnosis.trim() === '') {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-02',
@@ -106,15 +119,16 @@ function classifyResult(r) {
     return { resultClassification: 'inconclusive', firedRules };
   }
 
-  if (hasAnyAbnormalFinding(r)) {
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
     firedRules.push({
-      ruleId: 'R-CLASS-ABNORMAL-01',
+      ruleId: 'R-CLASS-INCOMPLETE-01',
       axis: 'classification',
-      category: 'abnormal-finding',
+      category: 'incomplete-report',
       description:
-        'Malignancy or an abnormal diagnostic feature is present; classified as abnormal.'
+        'No abnormality is recorded, but the report is incomplete; result classification withheld.'
     });
-    return { resultClassification: 'abnormal', firedRules };
+    return { resultClassification: '', firedRules };
   }
 
   firedRules.push({
@@ -268,6 +282,22 @@ function gradeSeverity(r, classification) {
     return {
       abnormalitySeverity: 'none',
       reportingCategory: category || 'indeterminate',
+      firedRules
+    };
+  }
+
+  // No finding grades the severity, but the report is incomplete: "none" is not yet known.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-SEV-INCOMPLETE-01',
+      axis: 'severity',
+      category: 'incomplete-report',
+      description:
+        'No finding that grades severity is recorded, but the report is incomplete; severity withheld.'
+    });
+    return {
+      abnormalitySeverity: '',
+      reportingCategory: r.reportingCategory.trim(),
       firedRules
     };
   }
@@ -463,6 +493,18 @@ function gradeFollowUp(r, classification, severity) {
     };
   }
 
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-FU-INCOMPLETE-01',
+      axis: 'follow-up',
+      category: 'incomplete-report',
+      description:
+        'No escalation rule fired, but the report is incomplete; follow-up advice withheld.'
+    });
+    return { followUpUrgency: '', targetTimeframe: '', recommendedAction: '', firedRules };
+  }
+
   // ─── routine: least-urgent band, no rule fired ───
   firedRules.push({
     ruleId: 'R-FU-ROUTINE-01',
@@ -479,4 +521,35 @@ function gradeFollowUp(r, classification, severity) {
   };
 }
 
-export { hasInvolvedMargin, hasCriticalFinding, hasAnyAbnormalFinding, classifyResult, gradeSeverity, gradeCompleteness, gradeFollowUp };
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems = [
+  {
+    label: 'specimen adequacy',
+    recorded: (r) => r.specimenAdequacy !== ''
+  },
+  {
+    label: 'microscopic description',
+    recorded: (r) => r.microscopicDescription.trim() !== ''
+  },
+  {
+    label: 'diagnosis',
+    recorded: (r) => r.diagnosis.trim() !== ''
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/**
+ * Labels of the items still to be recorded before the report can support a normal result.
+ * @returns {string[]}
+ */
+function missingForConclusion(r) {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}
+
+export { hasInvolvedMargin, hasCriticalFinding, hasAnyAbnormalFinding, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

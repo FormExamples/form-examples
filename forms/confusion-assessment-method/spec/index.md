@@ -47,8 +47,12 @@ Supporting fields: assessor identity, encounter metadata, `variant`
 (hallucinations, delusions, sleep–wake disturbance).
 
 Each feature is a tri-state at data-entry time: `present`, `absent`, or unset.
-An unset feature is treated as `absent` for algorithm evaluation but is
-distinguished in storage so an incomplete assessment can be detected.
+An unset feature is **not known**, never absent. Feature 4 is also read from the
+observations, because the published criterion is any answer other than "alert": it
+is present when `alteredConsciousness` is present, `consciousnessLevel` is
+anything but alert, or (CAM-ICU only) `rassScore` is anything but 0. This holds
+even when `alteredConsciousness` says absent, so the contradiction cannot hide a
+positive screen.
 
 ## 4. Algorithm (boolean logic)
 
@@ -63,7 +67,16 @@ deliriumPresent = feature1 AND feature2 AND (feature3 OR feature4)
 - `feature3` = disorganized thinking is present
 - `feature4` = altered level of consciousness is present
 
-Classification: `deliriumPresent ? 'present' : 'absent'`.
+The function is three-valued, per
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md):
+
+| Recorded features | `deliriumPresent` | Classification |
+| --- | --- | --- |
+| 1 and 2 present, and 3 or 4 present | true | `present` |
+| 1 absent, or 2 absent, or both 3 and 4 absent | false | `absent` |
+| anything else | null | `''` — withheld, shown as "Incomplete" |
+
+A feature that cannot change the result may stay blank.
 
 The engine also returns `positiveFeatures: number[]` — the subset of `{1,2,3,4}`
 that were present — so the reasoning is auditable. CAM and CAM-ICU share this
@@ -77,14 +90,14 @@ is not evaluated.
 
 **Input.** A typed `CamAssessment` object whose shape mirrors the SQL schema.
 Unanswered text and enum fields default to `''`; unanswered numeric, date, and
-time fields default to `null`; unset features default to `absent` at evaluation.
+time fields default to `null`; unset features are not known at evaluation.
 
 **Output.** A grading object from the engine:
 
 ```ts
 gradeCam(data: CamAssessment): {
-  classification: 'present' | 'absent' | 'unableToAssess';
-  deliriumPresent: boolean;
+  classification: 'present' | 'absent' | 'unable-to-assess' | '';
+  deliriumPresent: boolean | null;    // null: withheld, or unable to assess
   positiveFeatures: number[];        // subset of [1,2,3,4]
   motoricSubtype: 'hypoactive' | 'hyperactive' | 'mixed' | 'normal' | '';
   flaggedIssues: FlaggedIssue[];
@@ -107,7 +120,9 @@ Derived independently of the classification; priority high / medium / low:
 - **Deliriogenic medication** (medium) — recent high-risk drug noted.
 - **Unable to assess** (medium) — CAM-ICU RASS −4/−5 or incomplete attention
   test; re-assess when arousal improves.
-- **Repeat screening** (low) — a single negative screen does not exclude
+- **Incomplete assessment** (medium) — the classification is withheld; names each
+  feature not recorded.
+- **Repeat screening** (low) — classification `absent`; a single negative screen does not exclude
   delirium; re-screen at least once per shift in at-risk patients.
 
 ## 7. Artefacts
@@ -152,6 +167,13 @@ drives clinical management of delirium) is recorded in [`index.md`](../index.md)
 ## 10. References
 
 - [`index.md`](../index.md) — form description and scoring details
+- Inouye SK et al. Clarifying confusion: the Confusion Assessment Method. Ann
+  Intern Med 1990;113:941–8, as reproduced in the Hartford Institute's
+  [Try This: General Assessment 13](https://hign.org/sites/default/files/2020-06/Try%20This%20General%20Assessment%2013.pdf)
+  ("features 1 and 2 and either 3 or 4"; feature 4 "any answer other than alert")
+- [CAM-ICU worksheet](https://uploads-ssl.webflow.com/5b0849daec50243a0a1e5e0c/5bad3d007cb3f184ca3a6907_CAM-ICU-worksheet.pdf)
+  (altered consciousness: actual RASS anything other than 0; there it is numbered
+  feature 3)
 - [`AGENTS.md`](../AGENTS.md) — agent instructions
 - [`plan.md`](../plan.md) — implementation roadmap
 - [`tasks.md`](../tasks.md) — task tracking

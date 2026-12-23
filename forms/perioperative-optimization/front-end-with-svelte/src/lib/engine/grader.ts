@@ -22,6 +22,8 @@ import {
   computeFriedPhenotypeScore,
   computeMustScore,
   computeWeightLossPercent,
+  isAuditCProvisional,
+  isMustProvisional,
   mustRisk
 } from './domain-rules';
 import { detectFlags } from './flagged-issues';
@@ -35,7 +37,7 @@ export const READINESS_ORDER: Readiness[] = [
 ];
 
 /** Map a domain status onto the readiness band it implies. */
-export const STATUS_TO_READINESS: Record<DomainStatus, Readiness> = {
+export const STATUS_TO_READINESS: Record<Exclude<DomainStatus, ''>, Readiness> = {
   optimized: 'ready',
   'not-applicable': 'ready',
   'in-progress': 'optimization-in-progress',
@@ -79,9 +81,9 @@ export function calculateOptimization(data: PerioperativeOptimization): GradingR
   });
 
   // --- Composite readiness (max-grade) --------------------------------------
-  let computedReadiness: Readiness = 'ready';
+  let computedReadiness: Readiness | '' = 'ready';
   for (const d of domains) {
-    computedReadiness = worse(computedReadiness, STATUS_TO_READINESS[d.status] ?? 'ready');
+    if (d.status) computedReadiness = worse(computedReadiness, STATUS_TO_READINESS[d.status]);
   }
 
   // Two findings force a deferral regardless of the time available, because
@@ -91,22 +93,33 @@ export function calculateOptimization(data: PerioperativeOptimization): GradingR
   if (hb !== null && hb < 80) computedReadiness = 'defer-surgery';
   if (hba1c !== null && hba1c >= 69) computedReadiness = 'defer-surgery';
 
+  // "Ready" needs every domain assessed. A worse band stands, but it is the least
+  // severe still possible, except that nothing is worse than deferral.
+  const notAssessed = domains.filter((d) => d.status === '').length;
+  if (notAssessed > 0 && computedReadiness === 'ready') computedReadiness = '';
+
   // --- Clinician override -----------------------------------------------------
   // Changes the band only. Safety flags below are computed independently.
   const override = data.signoff.overrideReadiness;
-  const finalReadiness: Readiness = READINESS_ORDER.includes(override as Readiness)
-    ? (override as Readiness)
-    : computedReadiness;
+  const overridden = READINESS_ORDER.includes(override as Readiness);
+  const finalReadiness = overridden ? override : computedReadiness;
   const overrideReason = finalReadiness !== computedReadiness ? data.signoff.overrideReason : '';
+
+  const provisional =
+    !overridden && notAssessed > 0 && finalReadiness !== '' && finalReadiness !== 'defer-surgery';
 
   // --- Derived instrument scores ------------------------------------------------
   const mustScore = computeMustScore(data);
+  const mustProvisional = isMustProvisional(data);
   const auditCScore = computeAuditCScore(data);
+  const auditCProvisional = isAuditCProvisional(data);
 
   const flags = detectFlags(data, {
     domains,
     mustScore,
+    mustProvisional,
     auditCScore,
+    auditCProvisional,
     weeksToSurgery
   });
   const fried = computeFriedPhenotypeScore(data);
@@ -116,7 +129,8 @@ export function calculateOptimization(data: PerioperativeOptimization): GradingR
       .length,
     inProgress: domains.filter((d) => d.status === 'in-progress').length,
     actionRequired: domains.filter((d) => d.status === 'action-required').length,
-    insufficientTime: domains.filter((d) => d.status === 'insufficient-time').length
+    insufficientTime: domains.filter((d) => d.status === 'insufficient-time').length,
+    notAssessed
   };
 
   return {
@@ -127,15 +141,19 @@ export function calculateOptimization(data: PerioperativeOptimization): GradingR
     bmi: computeBmi(data),
     weightLossPercent: computeWeightLossPercent(data),
     mustScore,
+    mustProvisional,
     mustRisk: mustRisk(mustScore),
     auditCScore,
+    auditCProvisional,
     stopBangScore: num(data.cardioresp.stopBangScore),
     dukeActivityStatusIndex: num(data.fitness.dukeActivityStatusIndex),
     clinicalFrailtyScale: num(data.frailty.clinicalFrailtyScale),
     friedPhenotypeScore: fried.score,
     friedFrailtyCategory: fried.category,
+    friedProvisional: fried.provisional,
     computedReadiness,
     finalReadiness,
+    provisional,
     overrideReason,
     gateDecision: data.signoff.gateDecision as GradingResult['gateDecision'],
     recommendedEarliestSurgeryDate: recommendedEarliestSurgeryDate(

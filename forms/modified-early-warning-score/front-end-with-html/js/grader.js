@@ -1,151 +1,191 @@
-import { mewsParameters } from './rules.js';
+import { scoreAvpu, scoreHeartRate, scoreRespiratoryRate, scoreSystolicBloodPressure, scoreTemperature } from './rules.js';
 
-// MEWS grader. Pure functions: take an `ObservationData` object, map each of
-// the five parameters to a 0-3 sub-score via the Subbe (2001) allocation table
-// in `rules.js`, sum the aggregate (0-14), derive the risk band, and detect the
-// single-parameter=3 trigger.
+// MEWS grader. Pure functions: take an `ObservationData` object, score each of
+// the five parameters via the Subbe (2001) band tables in `rules.js`, sum the
+// aggregate (0-14), derive the risk band, and detect the single-parameter=3
+// trigger with the recommended monitoring frequency and escalation response.
 //
 // Grading algorithm (spec §4):
-//   systolicBloodPressurePoint = allocation(systolicBloodPressure)  // 0..3
-//   heartRatePoint             = allocation(heartRate)              // 0..3
-//   respiratoryRatePoint       = allocation(respiratoryRate)        // 0..3
-//   temperaturePoint           = allocation(temperature)           // 0..2
-//   avpuPoint                  = allocation(avpu)                   // 0..3
-//   mewsScore = sum (0..14)
-//   riskBand  = mewsScore >= 5 ? 'high' : mewsScore >= 2 ? 'medium' : 'low'
-//   singleParameterTrigger = any sub-score == 3
+//   1. Score each parameter to 0-3 (temperature caps at 2).
+//   2. mewsScore = sum of the five parameter subscores.
+//   3. riskBand = mewsScore >= 5 ? 'high' : mewsScore >= 2 ? 'medium' : 'low'.
+//   4. singleParameterTrigger = true when any single subscore == 3.
+//   5. While a parameter is unrecorded, the sum is only the lowest total still
+//      possible. A low band is then withheld (riskBand '', mewsScore null); a
+//      higher band already reached is given as provisional (complete false).
+//      `flags.js` names the missing observations.
 //
-// A missing numeric input contributes 0 points for that parameter (treated as
-// not scored, not normal); `flags.js` raises a data-completeness flag
-// separately.
+// Both riskBand == 'high' and singleParameterTrigger indicate urgent medical
+// review / critical-care outreach.
 
 /**
  * @typedef {import('./types.js').ObservationData} ObservationData
  * @typedef {import('./types.js').RiskBand} RiskBand
- * @typedef {import('./types.js').FiredParameter} FiredParameter
+ * @typedef {import('./types.js').Subscores} Subscores
+ * @typedef {import('./types.js').FiredRule} FiredRule
  */
 
-/** Derive the risk band from the aggregate. */
-function bandForScore(score) {
-  if (score >= 5) return 'high';
-  if (score >= 2) return 'medium';
+/** The five scored physiological parameters. */
+const SUBSCORE_KEYS = [
+  'systolicBloodPressure', 'heartRate', 'respiratoryRate', 'temperature', 'avpu'
+];
+
+/**
+ * Compute the five subscores for the supplied observation data.
+ * @param {ObservationData} data
+ * @returns {Subscores}
+ */
+function computeSubscores(data) {
+  return {
+    systolicBloodPressure: scoreSystolicBloodPressure(data.bloodPressure.systolicBloodPressure),
+    heartRate: scoreHeartRate(data.heartRate.heartRate),
+    respiratoryRate: scoreRespiratoryRate(data.respiratory.respiratoryRate),
+    temperature: scoreTemperature(data.temperature.temperature),
+    avpu: scoreAvpu(data.consciousness.avpu)
+  };
+}
+
+/**
+ * Derive the risk band from the aggregate.
+ * @param {number} mewsScore
+ * @returns {RiskBand}
+ */
+function aggregateBand(mewsScore) {
+  if (mewsScore >= 5) return 'high';
+  if (mewsScore >= 2) return 'medium';
   return 'low';
 }
 
-/** Recommended monitoring frequency / response for a risk band. */
-function monitoringFrequencyForBand(band) {
+/**
+ * Monitoring frequency + recommendation for the final band.
+ * @param {RiskBand} band
+ * @returns {{ monitoringFrequency: string, recommendation: string }}
+ */
+function response(band) {
   switch (band) {
+    case '':
+      return {
+        monitoringFrequency: 'Incomplete',
+        recommendation:
+          'Record the missing observations and re-score. Do not use the partial ' +
+          'score to continue routine observations.'
+      };
     case 'high':
-      return 'Urgent medical review; consider critical-care outreach and continuous monitoring.';
+      return {
+        monitoringFrequency: 'Continuous monitoring',
+        recommendation:
+          'Urgent medical review; consider critical-care outreach and continuous ' +
+          'monitoring of vital signs.'
+      };
     case 'medium':
-      return 'Increase observation frequency; inform the nurse in charge; consider medical review.';
+      return {
+        monitoringFrequency: 'Increased observation frequency',
+        recommendation:
+          'Increase observation frequency; inform the nurse in charge; consider ' +
+          'medical review.'
+      };
     case 'low':
     default:
-      return 'Routine observations at the standard ward frequency.';
+      return {
+        monitoringFrequency: 'Routine ward frequency',
+        recommendation: 'Routine observations at the standard ward frequency.'
+      };
   }
 }
 
 /**
- * Evaluate the five parameter allocations and collect per-parameter audit rows.
- * @param {ObservationData} data
- * @returns {{ points: Object, fired: FiredParameter[] }}
+ * Collect an audit row per parameter that contributed points, plus the
+ * aggregate and (when present) single-parameter-trigger rows. Mirrors the
+ * grade_rule table.
+ * @param {Subscores} s
+ * @param {number | null} mewsScore
+ * @param {boolean} singleParameterTrigger
+ * @param {RiskBand} band
+ * @param {boolean} complete
+ * @returns {FiredRule[]}
  */
-function evaluateParameters(data) {
-  const points = {};
-  /** @type {FiredParameter[]} */
+function collectFiredRules(s, mewsScore, singleParameterTrigger, band, complete) {
+  /** @type {FiredRule[]} */
   const fired = [];
-  for (const param of mewsParameters) {
-    let point = 0;
-    try {
-      point = param.score(data);
-    } catch (e) {
-      console.warn(`MEWS parameter ${param.id} scoring failed:`, e);
-    }
-    points[param.instrument] = point;
-    const value = param.valueOf(data);
+  const rows = [
+    ['R-SBP', 'systolic-blood-pressure', s.systolicBloodPressure, 'blood-pressure'],
+    ['R-HR', 'heart-rate', s.heartRate, 'heart-rate'],
+    ['R-RR', 'respiratory-rate', s.respiratoryRate, 'respiratory-rate'],
+    ['R-TEMP', 'temperature', s.temperature, 'temperature'],
+    ['R-AVPU', 'avpu', s.avpu, 'consciousness']
+  ];
+  for (const [idBase, instrument, points, category] of rows) {
+    if (points === null || points === 0) continue;
     fired.push({
-      id: `${param.id}-${point}`,
-      instrument: param.instrument,
-      points: point,
-      band: point >= 3 ? 'high' : point >= 2 ? 'medium' : point >= 1 ? 'low' : '',
-      category: 'parameter-sub-score',
-      description: param.describe(point, value)
+      id: `${idBase}-${points}-01`,
+      instrument,
+      band: points === 3 ? 'high' : points === 2 ? 'medium' : 'low',
+      points,
+      category,
+      description: `${instrument} scored ${points}`
     });
   }
-  return { points, fired };
+  if (singleParameterTrigger) {
+    fired.push({
+      id: 'R-SINGLE-PARAMETER-3-01',
+      instrument: 'single-parameter',
+      band: 'high',
+      points: 3,
+      category: 'single-parameter-trigger',
+      description: 'A single parameter scored the maximum 3 — urgent medical review regardless of the aggregate.'
+    });
+  }
+  if (mewsScore !== null) {
+    fired.push({
+      id: 'R-AGGREGATE-01',
+      instrument: 'aggregate',
+      band,
+      points: mewsScore,
+      category: 'aggregate',
+      description: `Aggregate MEWS ${complete ? '' : 'at least '}${mewsScore} of 14 — ${band} risk band.`
+    });
+  }
+  return fired;
 }
 
 /**
  * Compute the full MEWS grade for the supplied observation data.
  * @param {ObservationData} data
- * @returns {{ systolicBloodPressurePoint: 0|1|2|3, heartRatePoint: 0|1|2|3,
- *             respiratoryRatePoint: 0|1|2|3, temperaturePoint: 0|1|2|3,
- *             avpuPoint: 0|1|2|3, mewsScore: number, riskBand: RiskBand,
+ * @returns {{ subscores: Subscores, mewsScore: number | null, riskBand: RiskBand,
  *             singleParameterTrigger: boolean, monitoringFrequency: string,
- *             firedParameters: FiredParameter[] }}
+ *             recommendation: string, complete: boolean, firedRules: FiredRule[] }}
  */
-function calculateMewsGrade(data) {
-  const { points, fired } = evaluateParameters(data);
+function gradeMews(data) {
+  const subscores = computeSubscores(data);
+  const complete = SUBSCORE_KEYS.every((k) => subscores[k] !== null);
 
-  const systolicBloodPressurePoint = points['systolic-blood-pressure'];
-  const heartRatePoint = points['heart-rate'];
-  const respiratoryRatePoint = points['respiratory-rate'];
-  const temperaturePoint = points['temperature'];
-  const avpuPoint = points['avpu'];
+  // Sum of the recorded subscores. Every subscore is 0 or more, so while an
+  // observation is missing this is the lowest total still possible.
+  const lowestTotal = SUBSCORE_KEYS.reduce((sum, k) => sum + (subscores[k] ?? 0), 0);
+  const lowestBand = aggregateBand(lowestTotal);
+  const singleParameterTrigger = SUBSCORE_KEYS.some((k) => subscores[k] === 3);
 
-  const mewsScore =
-    systolicBloodPressurePoint +
-    heartRatePoint +
-    respiratoryRatePoint +
-    temperaturePoint +
-    avpuPoint;
+  // An unrecorded observation is not a normal one: the low band is given only
+  // for a full set. A band the recorded observations already reach is kept.
+  const withheld = !complete && lowestBand === 'low';
+  const riskBand = withheld ? '' : lowestBand;
+  const mewsScore = withheld ? null : lowestTotal;
 
-  /** @type {RiskBand} */
-  const riskBand = bandForScore(mewsScore);
-  const singleParameterTrigger = fired.some((f) => f.points === 3);
-  const monitoringFrequency = monitoringFrequencyForBand(riskBand);
-
-  // Record the derived aggregate band as an `aggregate` audit row, mirroring the
-  // grade_rule table's `aggregate` instrument.
-  fired.push({
-    id: `R-AGGREGATE-${riskBand}`,
-    instrument: 'aggregate',
-    points: 0,
-    band: riskBand,
-    category: 'risk-band',
-    description:
-      `Aggregate MEWS ${mewsScore} of 14 — ${riskBand} risk band. ${monitoringFrequency}`
-  });
-
-  // Record the single-parameter trigger as its own audit row when it fires.
-  if (singleParameterTrigger) {
-    const which = fired
-      .filter((f) => f.instrument !== 'aggregate' && f.points === 3)
-      .map((f) => f.instrument)
-      .join(', ');
-    fired.push({
-      id: 'R-SINGLE-PARAMETER-3',
-      instrument: 'single-parameter',
-      points: 3,
-      band: 'high',
-      category: 'single-parameter-trigger',
-      description:
-        `Single-parameter trigger: ${which} scored 3 — urgent medical review regardless of aggregate.`
-    });
-  }
+  const { monitoringFrequency, recommendation } = response(riskBand);
+  const firedRules = collectFiredRules(
+    subscores, mewsScore, singleParameterTrigger, riskBand, complete
+  );
 
   return {
-    systolicBloodPressurePoint,
-    heartRatePoint,
-    respiratoryRatePoint,
-    temperaturePoint,
-    avpuPoint,
+    subscores,
     mewsScore,
     riskBand,
     singleParameterTrigger,
     monitoringFrequency,
-    firedParameters: fired
+    recommendation,
+    complete,
+    firedRules
   };
 }
 
-export { bandForScore, monitoringFrequencyForBand, evaluateParameters, calculateMewsGrade };
+export { computeSubscores, aggregateBand, gradeMews };

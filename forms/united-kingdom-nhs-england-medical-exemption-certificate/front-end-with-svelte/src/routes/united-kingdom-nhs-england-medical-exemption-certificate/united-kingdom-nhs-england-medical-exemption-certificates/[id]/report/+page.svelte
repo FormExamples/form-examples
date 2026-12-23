@@ -3,7 +3,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { application } from '#lib/stores/application.svelte.js';
-  import { conditionLabel } from '#lib/engine/utils.js';
+  import { conditionLabel, nextAction, outcomeLabel } from '#lib/engine/utils.js';
   import Badge from '#lib/components/ui/Badge.svelte';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
@@ -23,24 +23,8 @@
     eligible: 'bg-success text-success-content border-success',
     ineligible: 'bg-error text-error-content border-error',
     'requires-clarification': 'bg-warning text-warning-content border-warning',
-    '': 'bg-base-300 text-base-content border-base-300'
+    '': 'bg-warning text-warning-content border-warning'
   };
-
-  const outcomeLabel: Record<string, string> = {
-    eligible: 'Eligible',
-    ineligible: 'Ineligible',
-    'requires-clarification': 'Requires clarification',
-    '': 'Not yet determined'
-  };
-
-  function nextAction(r: NonNullable<typeof result>): string {
-    if (r.redirectTo === 'FW8') return 'Apply for the FW8 maternity exemption';
-    if (r.redirectTo === 'age-exemption') return 'Use age-based exemption — no FP92A needed';
-    if (r.outcome === 'eligible')
-      return 'Print, sign in ink, and post the FP92A to NHSBSA Bridge House';
-    if (r.outcome === 'requires-clarification') return 'Resolve flags and re-evaluate';
-    return 'Review the fired rules and flags';
-  }
 
   let pdfError = $state('');
 
@@ -53,7 +37,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `fp92a-${data.patient.surname || id}.pdf`;
+        a.download = `fp92a-${data.patientSurname || id}.pdf`;
         a.click();
         URL.revokeObjectURL(url);
       } else {
@@ -89,14 +73,11 @@
   <main class="mx-16 px-4 py-6">
     <!-- Outcome banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {outcomeBanner[result.outcome]}">
-      <div class="text-3xl font-bold">{outcomeLabel[result.outcome]}</div>
-      <div class="mt-2 text-sm">{nextAction(result)}</div>
+      <div class="text-3xl font-bold">{outcomeLabel(result.outcome)}</div>
+      <div class="mt-2 text-sm">{nextAction(result.outcome, result.redirectTo)}</div>
       <div class="mt-2 flex justify-center gap-6 text-sm opacity-90">
         {#if result.validFrom}<span>Valid from {result.validFrom}</span>{/if}
         {#if result.validUntil}<span>Valid until {result.validUntil}</span>{/if}
-      </div>
-      <div class="mt-2 text-sm opacity-75">
-        Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
 
@@ -156,21 +137,21 @@
       <div class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
         <div>
           <span class="font-medium text-base-content/70">Name:</span>
-          {data.patient.forenames}
-          {data.patient.surname}
+          {data.patientForenames}
+          {data.patientSurname}
         </div>
         <div>
           <span class="font-medium text-base-content/70">DOB:</span>
-          {data.patient.birthDate}{#if result.ageYears !== null}
+          {data.patientBirthDate}{#if result.ageYears !== null}
             (Age {result.ageYears}){/if}
         </div>
         <div>
           <span class="font-medium text-base-content/70">NHS number:</span>
-          {data.patient.unitedKingdomNhsNumber || 'N/A'}
+          {data.patientNhsNumber || 'N/A'}
         </div>
         <div>
           <span class="font-medium text-base-content/70">Practitioner:</span>
-          {data.practitioner.name || 'N/A'}
+          {data.practitionerName || 'N/A'}
         </div>
       </div>
     </div>

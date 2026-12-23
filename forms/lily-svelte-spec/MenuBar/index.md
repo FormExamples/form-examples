@@ -168,13 +168,12 @@ ArrowRight/ArrowLeft move focus horizontally between items. Home/End jump to fir
 
 ## Accessibility
 
-- Tab enters the group at one available control. When that control is hidden, disabled or removed, the first available control becomes the next entry point. Adding a new control leaves the current entry point in place.
-
 - `role="menubar"` identifies the container as a horizontal menu bar widget.
 - `aria-label` provides the accessible name.
 - Child `MenuBarButton` elements carry `role="menuitem"` + `tabindex="-1"`.
 - Keyboard: ArrowLeft/ArrowRight/Home/End (wrapping supported).
-- For a submenu, set `aria-haspopup="menu"`, `aria-expanded="false"` and `aria-controls` pointing to the hidden menu. Enter, Space or ArrowDown opens it. Escape returns to its trigger.
+- Consumers are responsible for handling Enter/Space/Down to open submenus.
+- Compliant with WAI-ARIA 1.2 Menu Bar Pattern and WCAG 2.2 AAA when focus indicators are provided.
 
 ## Related components
 

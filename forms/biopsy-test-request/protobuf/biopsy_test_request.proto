@@ -106,8 +106,9 @@ message BiopsyTestRequest {
   double platelet_count = 25;  // NUMERIC(6,0) — numeric(6,0)
   bool bleeding_disorder = 26;  // BOOLEAN
   bool immunosuppressed = 27;  // BOOLEAN
-  BiopsyTestRequestUrgencyEnum urgency = 28;  // VARCHAR(15)
-  string supervising_consultant = 29;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 30;  // VARCHAR(255) — max 255 chars
-  string notes = 31;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 28;  // BOOLEAN
+  BiopsyTestRequestUrgencyEnum urgency = 29;  // VARCHAR(15)
+  string supervising_consultant = 30;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 31;  // VARCHAR(255) — max 255 chars
+  string notes = 32;  // VARCHAR(1000) — max 1000 chars
 }

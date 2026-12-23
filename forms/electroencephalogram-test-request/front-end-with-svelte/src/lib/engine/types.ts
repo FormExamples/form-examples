@@ -91,6 +91,8 @@ export interface ContextSection {
 export interface RedFlagsSection {
   recentSeizure: boolean;
   suspectedStatusEpilepticus: boolean;
+  /** Every question behind the clinical-priority band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
 }
 
 /** Triage details. */
@@ -157,7 +159,7 @@ export interface Flag {
  */
 export interface GradingResult {
   // Axis A
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   // Axis B
   triageTier: TriageTier;
@@ -166,6 +168,8 @@ export interface GradingResult {
   completenessPercent: number;
   // Axis D
   priorityBand: PriorityBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   // Overall
   recommendation: Recommendation;
   recommendationLabel: string;
@@ -191,7 +195,7 @@ export interface RequestRow {
   eegType: EegType;
   primaryIndication: Indication;
   referralDate: string;
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   triageTier: TriageTier;
   completenessPercent: number;

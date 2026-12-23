@@ -19,6 +19,9 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 - **Instrument**: NIHSS (National Institutes of Health Stroke Scale)
 - **Range**: 0-42
 - **Categories**: 0 = No stroke symptoms, 1-4 = Minor, 5-15 = Moderate, 16-20 = Moderate to severe, 21-42 = Severe
+- **Unscored items**: per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), the total is `null` until all 15 items are scored, and `minimumScore` holds the points so far. "No stroke symptoms" is then withheld (`''`, shown as "Incomplete"); a higher category shows as soon as it is reached, marked "At least" while the rest could raise it. The medium-priority flag `FLAG-NIHSS-INCOMPLETE-001` names the items
+- **Untestable items**: the scale lets the examiner record UN for the limb items (amputation or joint fusion), ataxia and dysarthria (intubation). The form cannot record UN yet, so leave such an item blank: the score then reads "At least N / 42"
+- **Source**: NIH Stroke Scale items, points and instructions, [reproduced by Alberta Health Services](https://www.albertahealthservices.ca/frm-05553.pdf)
 
 ## 4. Inputs and outputs
 

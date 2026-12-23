@@ -64,6 +64,7 @@ function emptyRequest() {
       egfrMlMin: null,
       sleepApnoea: false,
       neutropenia: false,
+      screenComplete: false,
       asaGrade: ''
     },
     infectionPrep: {

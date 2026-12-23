@@ -107,3 +107,44 @@ describe('MRI scan request four-axis vetting engine', () => {
     expect(g.flags.some((f) => f.flagId === 'F-MISSING-SAFETY-SCREEN-001')).toBe(true);
   });
 });
+
+describe('unanswered questions', () => {
+  it('never clears a request that the referrer marked conditional or needing review', () => {
+    const r = createAppropriateRequest();
+    r.safety.mriSafetyStatus = 'conditional';
+    expect(calculateGrade(r).mriSafetyBand).toBe('conditional');
+    r.safety.mriSafetyStatus = 'needs-review';
+    expect(calculateGrade(r).mriSafetyBand).toBe('needs-mri-physics-review');
+  });
+
+  it('gives no renal result until it is known whether contrast is needed', () => {
+    const r = createAppropriateRequest();
+    r.contrast.contrastRequired = 'unknown';
+    const g = calculateGrade(r);
+    expect(g.contrastRenalFlag).toBe('');
+    expect(g.recommendation).toBe('query-referrer');
+    r.contrast.contrastRequired = 'none';
+    expect(calculateGrade(r).contrastRenalFlag).toBe('none');
+    expect(calculateGrade(r).recommendation).toBe('accept');
+  });
+
+  it('withholds the MRI safety band from a blank request', () => {
+    const g = calculateGrade(createDefault());
+    expect(g.mriSafetyBand).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(g.recommendation).not.toBe('accept');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-SAFETY-INCOMPLETE')).toBe(true);
+    expect(g.firedRules.some((r) => r.ruleId === 'R-SAFETY-CLEARED')).toBe(false);
+    expect(g.appropriatenessScore).toBeNull();
+    expect(g.appropriatenessBand).toBe('');
+    expect(g.flags.some((f) => f.flagId === 'F-MISSING-SAFETY-SCREEN-001')).toBe(true);
+  });
+
+  it('shows a raised band at once, marked provisional', () => {
+    const r = createDefault();
+    r.safety.metalImplantOrProsthesis = true;
+    const g = calculateGrade(r);
+    expect(g.mriSafetyBand).toBe('conditional');
+    expect(g.provisional).toBe(true);
+  });
+});

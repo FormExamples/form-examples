@@ -11,9 +11,10 @@ enum PostAnaesthesiaCareUnitRecordGradeRuleParameterEnum {
   PARAMETER_RESPIRATION = 2;  // respiration
   PARAMETER_CIRCULATION = 3;  // circulation
   PARAMETER_CONSCIOUSNESS = 4;  // consciousness
-  PARAMETER_OXYGEN_SATURATION = 5;  // oxygen-saturation
-  PARAMETER_PADSS = 6;  // padss
-  PARAMETER_READINESS = 7;  // readiness
+  PARAMETER_PADSS = 5;  // padss
+  PARAMETER_READINESS = 6;  // readiness
+  PARAMETER_OXYGENSATURATION = 7;  // oxygenSaturation
+  PARAMETER_BAND = 8;  // band
 }
 
 message PostAnaesthesiaCareUnitRecordGradeRule {

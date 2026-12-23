@@ -1,4 +1,4 @@
-import type { PaduaRule } from './types';
+import type { AssessmentData, PaduaRule } from './types';
 
 /**
  * Declarative Padua Prediction Score grading rules.
@@ -123,3 +123,34 @@ export const paduaRules: PaduaRule[] = [
     evaluate: (d) => d.metabolic.ongoingHormonalTreatment === 'yes'
   }
 ];
+
+/**
+ * Unanswered questions, split into the eleven scored factors and the bleeding-risk
+ * check, which does not score but gates the recommendation.
+ */
+export function missingInputs(d: AssessmentData): { scored: string[]; bleeding: string[] } {
+  const unanswered = (items: [string, unknown][]) =>
+    items.filter(([, value]) => value === '' || value === null).map(([name]) => name);
+  return {
+    scored: unanswered([
+      ['active cancer', d.history.activeCancer],
+      ['previous VTE', d.history.previousVte],
+      ['reduced mobility', d.mobility.reducedMobility],
+      ['known thrombophilia', d.history.knownThrombophilia],
+      ['recent trauma or surgery', d.mobility.recentTraumaOrSurgery],
+      ['age in years', d.identification.ageYears],
+      ['heart or respiratory failure', d.cardiorespiratory.heartOrRespiratoryFailure],
+      ['acute myocardial infarction or stroke', d.cardiorespiratory.acuteMiOrIschaemicStroke],
+      [
+        'acute infection or rheumatological disorder',
+        d.cardiorespiratory.acuteInfectionOrRheumatological
+      ],
+      ['body mass index', d.metabolic.bodyMassIndex],
+      ['ongoing hormonal treatment', d.metabolic.ongoingHormonalTreatment]
+    ]),
+    bleeding: unanswered([
+      ['active bleeding', d.bleeding.activeBleeding],
+      ['high bleeding-risk factors', d.bleeding.highBleedingRisk]
+    ])
+  };
+}

@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Paediatric Early Warning Score grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Aggregate Score: 5; Max Parameter Score: 5; Respiratory Rate Score: 5; Respiratory Effort Score: 5; Oxygen Saturation Score: 5; Supplemental Oxygen Score: 5; Heart Rate Score: 5; Capillary Refill Score: 5; Consciousness Score: 5; Risk Band: routine; Single Parameter Trigger: yes; Concern Trigger: yes; Monitoring Frequency: twice daily"
+  "summary": "Aggregate Score: 5; Max Parameter Score: 5; Respiratory Rate Score: 5; Respiratory Effort Score: 5; Oxygen Saturation Score: 5; Supplemental Oxygen Score: 5; Heart Rate Score: 5; Capillary Refill Score: 5; Consciousness Score: 5; Risk Band: routine; Single Parameter Trigger: yes; Concern Trigger: yes; Monitoring Frequency: twice daily"
 }

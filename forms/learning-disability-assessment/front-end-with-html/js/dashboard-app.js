@@ -38,7 +38,7 @@ const columns = [
   { key: 'nhsNumber',                     label: 'NHS Number' },
   { key: 'patientName',                   label: 'Patient Name' },
   { key: 'severity',                      label: 'Severity' },
-  { key: 'iqBand',                        label: 'IQ Band' },
+  { key: 'iqBand',                        label: 'Usual IQ range' },
   { key: 'communicationNeed',             label: 'Communication' },
   { key: 'capacityStatus',                label: 'Mental Capacity' },
   { key: 'reasonableAdjustmentsRequired', label: 'Reasonable Adjustments' }
@@ -256,7 +256,7 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="severity-badge ${severityClass(row.severity)}">${esc(row.severity)}</span></td>
+      <td><span class="severity-badge ${severityClass(row.severity)}">${esc(row.severity || 'Incomplete')}</span></td>
       <td><span class="iq-band">${esc(row.iqBand)}</span></td>
       <td><span class="communication-badge ${communicationClass(row.communicationNeed)}">${esc(row.communicationNeed)}</span></td>
       <td><span class="capacity-badge ${capacityClass(row.capacityStatus)}">${esc(row.capacityStatus)}</span></td>

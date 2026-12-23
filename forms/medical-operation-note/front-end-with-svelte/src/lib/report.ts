@@ -1,4 +1,24 @@
 import type { OperationNote, GradingResult } from '#lib/engine/types.js';
+import {
+  bloodLossBandLabel,
+  clavienDindoLabel,
+  compositeRiskText,
+  countsLabel
+} from '#lib/engine/utils.js';
+
+/** Role, name and GMC number of every named member of the team. */
+export function teamMembers(data: OperationNote): string[][] {
+  return [
+    ['Lead surgeon', data.team.leadSurgeonName, data.team.leadSurgeonGmc],
+    ['First assistant', data.team.firstAssistant, ''],
+    ['Second assistant', data.team.secondAssistant, ''],
+    ['Anaesthetist', data.team.anaesthetistName, data.team.anaesthetistGmc],
+    ['ODP', data.team.odp, ''],
+    ['Scrub nurse', data.team.scrubNurse, ''],
+    ['Circulating nurse', data.team.circulatingNurse, ''],
+    ['Students', data.team.studentsPresent, '']
+  ].filter(([, name]) => name !== '');
+}
 
 /**
  * Build a pdfmake document definition for a Medical Operation Note.
@@ -22,11 +42,8 @@ export function buildPdfDoc(data: OperationNote, result: GradingResult) {
       }))
   ];
 
-  const team = data.team
-    .map(
-      (m) =>
-        `${m.role || '—'}: ${m.name || '—'}${m.registrationNumber ? ` (${m.registrationBody} ${m.registrationNumber})` : ''}`
-    )
+  const team = teamMembers(data)
+    .map(([role, name, gmc]) => `${role}: ${name}${gmc ? ` (GMC ${gmc})` : ''}`)
     .join('\n');
 
   return {
@@ -37,8 +54,8 @@ export function buildPdfDoc(data: OperationNote, result: GradingResult) {
           [
             { text: `${data.operation.hospital || '—'}`, bold: true },
             `Theatre: ${data.operation.theatreNumber || '—'} · List: ${data.operation.listType || '—'}`,
-            `Knife to skin: ${data.operation.knifeToSkinAt || '—'}`,
-            `End of surgery: ${data.operation.endOfSurgeryAt || '—'}`
+            `Knife to skin: ${data.operation.knifeToSkinTime || '—'}`,
+            `End of surgery: ${data.operation.endOfSurgeryTime || '—'}`
           ],
           [
             { text: `${data.patient.firstName} ${data.patient.lastName}`, bold: true },
@@ -52,75 +69,70 @@ export function buildPdfDoc(data: OperationNote, result: GradingResult) {
       },
       ...rows('Surgical team', team ? team.split('\n') : ['(no team recorded)']),
       ...rows('Diagnoses and procedures', [
-        `Pre-op diagnosis: ${data.diagnosesAndProcedures.preOperativeDiagnosis || '—'}`,
-        `Post-op diagnosis: ${data.diagnosesAndProcedures.postOperativeDiagnosis || '—'}`,
-        `Planned: ${data.diagnosesAndProcedures.plannedProcedures || '—'}`,
-        `Performed: ${data.diagnosesAndProcedures.performedProcedures || '—'}`,
-        `OPCS-4: ${data.diagnosesAndProcedures.opcs4Codes || '—'}`,
-        `Urgency: ${data.diagnosesAndProcedures.urgency || '—'} · Laterality: ${data.diagnosesAndProcedures.laterality || '—'}`
+        `Pre-op diagnosis: ${data.diagnoses.preOperativeDiagnosis || '—'}`,
+        `Post-op diagnosis: ${data.diagnoses.postOperativeDiagnosis || '—'}`,
+        `Planned: ${data.diagnoses.plannedProcedure || '—'}`,
+        `Performed: ${data.diagnoses.procedurePerformed || '—'}`,
+        `OPCS-4: ${data.diagnoses.opcs4Codes || '—'}`,
+        `Urgency: ${data.diagnoses.urgency || '—'} · Laterality: ${data.diagnoses.laterality || '—'}`
       ]),
       ...rows('Anaesthesia', [
         `Type: ${data.anaesthesia.type || '—'} · Airway: ${data.anaesthesia.airway || '—'}`,
         `Induction: ${data.anaesthesia.inductionAgent || '—'} · Maintenance: ${data.anaesthesia.maintenanceAgent || '—'}`,
         `Lines / monitoring: ${data.anaesthesia.linesAndMonitoring || '—'}`,
         `Fluids: crystalloid ${data.anaesthesia.crystalloidMl ?? 0} mL · colloid ${data.anaesthesia.colloidMl ?? 0} mL · blood ${data.anaesthesia.bloodMl ?? 0} mL`,
-        data.anaesthesia.events ? `Events: ${data.anaesthesia.events}` : ''
+        data.anaesthesia.anaestheticEvent ? `Events: ${data.anaesthesia.anaestheticEvent}` : ''
       ]),
       ...rows('Position, prep and approach', [
-        `Position: ${data.positionPrepApproach.patientPosition || '—'} · Prep: ${data.positionPrepApproach.prepSolution || '—'}`,
-        `Approach: ${data.positionPrepApproach.surgicalApproach || '—'} · Incision: ${data.positionPrepApproach.incisionType || '—'} (${data.positionPrepApproach.incisionLengthCm ?? '—'} cm)`
+        `Position: ${data.approach.patientPosition || '—'} · Prep: ${data.approach.prepSolution || '—'}`,
+        `Approach: ${data.approach.surgicalApproach || '—'} · Incision: ${data.approach.incisionType || '—'} (${data.approach.incisionLengthCm ?? '—'} cm)`
       ]),
       ...rows('Operative findings and technique', [
-        data.operativeFindings.techniqueSteps || '(no technique recorded)',
-        data.operativeFindings.pathologyFound
-          ? `Pathology: ${data.operativeFindings.pathologyFound}`
-          : ''
+        data.findings.techniqueSteps || '(no technique recorded)',
+        data.findings.pathologyFound ? `Pathology: ${data.findings.pathologyFound}` : ''
       ]),
       ...rows('Materials, implants and prostheses', [
-        data.materialsImplants.sutures ? `Sutures: ${data.materialsImplants.sutures}` : '',
-        data.materialsImplants.mesh ? `Mesh: ${data.materialsImplants.mesh}` : '',
-        data.materialsImplants.screwsPlates
-          ? `Screws/plates: ${data.materialsImplants.screwsPlates}`
-          : '',
-        data.materialsImplants.prostheticJoints
-          ? `Prosthetic joints: ${data.materialsImplants.prostheticJoints}`
-          : '',
-        data.materialsImplants.lotSerialBatchExpiry
-          ? `Lot/serial/batch/expiry: ${data.materialsImplants.lotSerialBatchExpiry}`
-          : '',
-        `Registry submitted: ${data.materialsImplants.registrySubmitted || '—'}`
+        data.materials.suturesUsed ? `Sutures: ${data.materials.suturesUsed}` : '',
+        data.materials.meshUsed ? `Mesh: ${data.materials.meshUsed}` : '',
+        data.materials.screwsUsed ? `Screws: ${data.materials.screwsUsed}` : '',
+        data.materials.platesUsed ? `Plates: ${data.materials.platesUsed}` : '',
+        data.materials.prostheticJoint ? `Prosthetic joint: ${data.materials.prostheticJoint}` : '',
+        data.materials.vascularGraft ? `Vascular graft: ${data.materials.vascularGraft}` : '',
+        `Lot: ${data.materials.implantLot || '—'} · Serial: ${data.materials.implantSerial || '—'} · Batch: ${data.materials.implantBatch || '—'} · Expiry: ${data.materials.implantExpiry || '—'}`,
+        `Registry submitted: ${data.materials.registrySubmitted || '—'}`
       ]),
       ...rows('Drains, packs, specimens', [
-        data.drainsPacksSpecimens.drainsPlaced
-          ? `Drains: ${data.drainsPacksSpecimens.drainsPlaced}`
+        data.drains.drainsPlaced === 'yes'
+          ? `Drain: ${data.drains.drainSite || 'site not recorded'}`
           : '',
-        data.drainsPacksSpecimens.packsLeftInSitu
-          ? `Packs in situ: ${data.drainsPacksSpecimens.packsLeftInSitu} (remove by ${data.drainsPacksSpecimens.packsRemovalByDate || '—'})`
+        data.drains.packsLeftInSitu === 'yes'
+          ? `Packs in situ: ${data.drains.packCount ?? 'number not recorded'} (remove by ${data.drains.packRemovalByDate || '—'})`
           : '',
-        data.drainsPacksSpecimens.specimensSent
-          ? `Specimens: ${data.drainsPacksSpecimens.specimensSent}`
+        data.drains.specimensSent === 'yes'
+          ? `Specimens: ${data.drains.specimenLabel || 'label not recorded'} to ${data.drains.specimenDestination || '—'}`
           : ''
       ]),
       ...rows('Counts, EBL and complications', [
-        `Counts agreed: ${result.countsAgreed ? 'Yes' : 'No / pending'}`,
-        `Swab: ${data.safetyCountsEbl.swabCountFirst ?? '—'} → ${data.safetyCountsEbl.swabCountFinal ?? '—'} (${data.safetyCountsEbl.swabCountAgreed || '—'})`,
-        `Needle: ${data.safetyCountsEbl.needleCountFirst ?? '—'} → ${data.safetyCountsEbl.needleCountFinal ?? '—'} (${data.safetyCountsEbl.needleCountAgreed || '—'})`,
-        `Instrument: ${data.safetyCountsEbl.instrumentCountFirst ?? '—'} → ${data.safetyCountsEbl.instrumentCountFinal ?? '—'} (${data.safetyCountsEbl.instrumentCountAgreed || '—'})`,
-        `EBL: ${data.safetyCountsEbl.estimatedBloodLossMl ?? 0} mL (${result.bloodLossBand})`,
-        `Transfusion: PRBC ${data.safetyCountsEbl.prbcUnits ?? 0} · FFP ${data.safetyCountsEbl.ffpUnits ?? 0} · Plt ${data.safetyCountsEbl.plateletsUnits ?? 0} · Cryo ${data.safetyCountsEbl.cryoUnits ?? 0}`,
-        `Clavien–Dindo: ${result.clavienDindoGrade}`
+        `Counts: ${countsLabel(result.countsAgreed)}`,
+        `Swab: ${data.safety.swabCountFirst ?? '—'} → ${data.safety.swabCountFinal ?? '—'} (${data.safety.swabCountAgreed || '—'})`,
+        `Needle: ${data.safety.needleCountFirst ?? '—'} → ${data.safety.needleCountFinal ?? '—'} (${data.safety.needleCountAgreed || '—'})`,
+        `Instrument: ${data.safety.instrumentCountFirst ?? '—'} → ${data.safety.instrumentCountFinal ?? '—'} (${data.safety.instrumentCountAgreed || '—'})`,
+        `EBL: ${data.safety.estimatedBloodLossMl ?? '—'} mL (${bloodLossBandLabel(result.bloodLossBand)})`,
+        `Transfusion: PRBC ${data.safety.transfusionPrbcUnits ?? 0} · FFP ${data.safety.transfusionFfpUnits ?? 0} · Plt ${data.safety.transfusionPlateletsUnits ?? 0} · Cryo ${data.safety.transfusionCryoUnits ?? 0}`,
+        `Clavien–Dindo: ${clavienDindoLabel(result.clavienDindoGrade)}`
       ]),
       ...rows('Post-operative plan', [
-        `Recovery: ${data.postOperativePlan.recoveryDestination || '—'}`,
-        `Monitoring: ${data.postOperativePlan.monitoringFrequency || '—'}`,
-        `Analgesia: ${data.postOperativePlan.analgesiaPlan || '—'}`,
-        `Antibiotics: ${data.postOperativePlan.antibioticsPlan || '—'}`,
-        `VTE prophylaxis: ${data.postOperativePlan.vteProphylaxis || '—'}`,
-        `WHO Sign-Out: ${data.postOperativePlan.whoSignOutCompleted || '—'} · Debrief: ${data.postOperativePlan.debriefCompleted || '—'}`
+        `Recovery: ${data.postOp.recoveryDestination || '—'}`,
+        `Monitoring: ${data.postOp.monitoringFrequency || '—'}`,
+        `Analgesia: ${data.postOp.analgesiaPlan || '—'}`,
+        `Antibiotics: ${data.postOp.antibioticsPlan || '—'}`,
+        `VTE prophylaxis: ${data.postOp.vteProphylaxisPlan || '—'}`,
+        `WHO Sign-Out: ${data.postOp.whoSignOutCompleted || '—'} · Debrief: ${data.postOp.debriefCompleted || '—'}`
       ]),
       ...rows('Composite risk and flags', [
-        `Computed composite risk: ${result.compositeRisk.toUpperCase()}`,
-        `Final composite risk: ${result.finalRisk.toUpperCase()}`,
+        `Computed composite risk: ${compositeRiskText(result.computedCompositeRisk, result.provisional)}`,
+        `Final composite risk: ${compositeRiskText(result.compositeRisk, result.provisional && !result.surgeonOverride)}`,
+        result.missingItems.length > 0 ? `Not answered: ${result.missingItems.join(', ')}` : '',
         result.surgeonOverrideReason ? `Override reason: ${result.surgeonOverrideReason}` : '',
         `ASA Physical Status: ${result.asaPhysicalStatus ?? '—'}`,
         ...(result.additionalFlags.length === 0
@@ -130,7 +142,7 @@ export function buildPdfDoc(data: OperationNote, result: GradingResult) {
             ))
       ]),
       {
-        text: `\n\nSigned electronically: ${data.signOff.electronicSignatureName || '____________________________'}    Dictated: ${data.signOff.dictationTimestamp || '_______________'}`,
+        text: `\n\nSigned electronically: ${data.summary.electronicSignature || '____________________________'}    Dictated: ${data.summary.dictationTimestamp || '_______________'}`,
         margin: [0, 30, 0, 0] as [number, number, number, number]
       }
     ],
@@ -172,10 +184,10 @@ export function buildHtmlPreview(data: OperationNote, result: GradingResult): st
     ${line('Name', `${data.patient.firstName} ${data.patient.lastName}`.trim())}
     ${line('NHS / MRN', `${data.patient.nhsNumber || '—'} / ${data.patient.mrn || '—'}`)}
     <h3>Composite risk</h3>
-    ${line('Computed', result.compositeRisk.toUpperCase())}
-    ${line('Final (after override)', result.finalRisk.toUpperCase())}
-    ${line('Clavien–Dindo', result.clavienDindoGrade)}
-    ${line('Blood-loss band', result.bloodLossBand)}
+    ${line('Computed', compositeRiskText(result.computedCompositeRisk, result.provisional))}
+    ${line('Final (after override)', compositeRiskText(result.compositeRisk, result.provisional && !result.surgeonOverride))}
+    ${line('Clavien–Dindo', clavienDindoLabel(result.clavienDindoGrade))}
+    ${line('Blood-loss band', bloodLossBandLabel(result.bloodLossBand))}
     <h3>Safety flags</h3>
     ${flagList}
   `;

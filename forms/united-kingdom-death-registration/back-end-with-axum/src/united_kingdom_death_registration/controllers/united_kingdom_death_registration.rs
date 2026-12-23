@@ -5,7 +5,7 @@ use crate::support::prelude::*;
 use serde::{Deserialize, Serialize};
 
 use crate::models::united_kingdom_death_registrations::Model;
-use crate::support::validation::unprocessable;
+use crate::support::validation::{TEXT_MAX, plausible_date, unprocessable};
 
 #[derive(Clone, Debug, Serialize, Deserialize, Validate)]
 #[serde(rename_all = "camelCase")]
@@ -13,14 +13,18 @@ pub struct Params {
     pub patient_id: Uuid,
     pub informant_id: Option<Uuid>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub deceased_name: Option<String>,
     #[serde(default)]
     pub sex: Option<String>,
     #[serde(default)]
+    #[validate(custom(function = "plausible_date"))]
     pub date_of_birth: Option<Date>,
     #[serde(default)]
+    #[validate(custom(function = "plausible_date"))]
     pub date_of_death: Option<Date>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub place_of_death: Option<String>,
     #[serde(default)]
     pub death_jurisdiction: Option<String>,
@@ -31,6 +35,7 @@ pub struct Params {
     #[serde(default)]
     pub medical_examiner_status: Option<String>,
     #[serde(default)]
+    #[validate(custom(function = "plausible_date"))]
     pub medical_examiner_confirmation_date: Option<Date>,
     #[serde(default)]
     pub referred_to_coroner: Option<String>,
@@ -39,20 +44,25 @@ pub struct Params {
     #[serde(default)]
     pub coroner_certificate_received: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub informant_name: Option<String>,
     #[serde(default)]
     pub informant_relationship: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub informant_address: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub register_office: Option<String>,
     #[serde(default)]
     pub appointment_booked: Option<String>,
     #[serde(default)]
     pub supporting_documents_available: Option<String>,
     #[serde(default)]
+    #[validate(custom(function = "plausible_date"))]
     pub registration_date: Option<Date>,
     #[serde(default)]
+    #[validate(custom(function = "plausible_date"))]
     pub as_of_date: Option<Date>,
     #[serde(default)]
     pub disposal_method: Option<String>,
@@ -61,12 +71,14 @@ pub struct Params {
     #[serde(default)]
     pub tell_us_once_status: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub tell_us_once_reference: Option<String>,
     #[serde(default)]
     pub copies_requested: Option<i32>,
     #[serde(default)]
     pub copy_order_channel: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub gro_index_reference: Option<String>,
     #[serde(default)]
     pub priority_service: Option<String>,

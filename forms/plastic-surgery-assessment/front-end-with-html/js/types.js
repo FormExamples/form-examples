@@ -213,7 +213,7 @@
  */
 
 /**
- * @typedef {'low' | 'moderate' | 'high' | 'critical'} RiskLevel
+ * @typedef {'low' | 'moderate' | 'high' | 'critical' | ''} RiskLevel
  *
  * @typedef {Object} FiredRule
  * @property {string} id
@@ -478,7 +478,7 @@ function riskLevelLabel(risk) {
     case 'moderate': return 'Moderate Risk';
     case 'high': return 'High Risk';
     case 'critical': return 'Critical Risk';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 

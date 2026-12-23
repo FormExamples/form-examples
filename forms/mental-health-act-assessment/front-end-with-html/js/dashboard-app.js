@@ -87,7 +87,7 @@ function urgencyLabel(value) {
   if (value === 'routine') return 'Routine';
   if (value === 'urgent') return 'Urgent';
   if (value === 'emergency') return 'Emergency';
-  return 'N/A';
+  return 'Incomplete';
 }
 
 function sectionLabel(cls) {
@@ -99,7 +99,7 @@ function sectionLabel(cls) {
     case 'section-5-4': return 'Section 5(4)';
     case 'section-136': return 'Section 136';
     case 'none': return 'None';
-    default: return 'N/A';
+    default: return 'Incomplete';
   }
 }
 

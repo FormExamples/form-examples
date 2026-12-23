@@ -250,6 +250,103 @@
             "priority": "medium",
             "description": "No impression / conclusion has been recorded.",
             "suggestedAction": "Add an impression that answers the compatibility question."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: antibody screen; impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-result-withheld",
+      "description": "A preliminary report saved part-way: crossmatch outcome and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing.",
+      "state": {
+        "reportingClinician": "Dr Priya Anand (Biomedical Scientist)",
+        "originatingRequestReference": "REQ-2026-0820-XM",
+        "reportStatus": "preliminary",
+        "performedDate": "2026-08-20",
+        "reportedDate": "2026-08-20",
+        "requestType": "crossmatch",
+        "clinicalHistory": "Elective hip replacement; pre-operative group and crossmatch for 2 units.",
+        "aboGroup": "o",
+        "rhdGroup": "negative",
+        "historicalGroupConcordant": true,
+        "antibodyScreenResult": "negative",
+        "antibodiesIdentified": "",
+        "crossmatchResult": "",
+        "component": "red-cells",
+        "unitsCrossmatched": 2,
+        "unitsAvailable": 2,
+        "specialRequirements": "",
+        "twoSampleRuleMet": true,
+        "overallResultStatus": "normal",
+        "findingsNarrative": "Group and screen concordant with historical record; crossmatch compatible by electronic/serological method.",
+        "impression": "",
+        "recommendedFollowUp": "Issue per standard pathway when clinically required.",
+        "criticalResultCommunicated": false,
+        "reportedTo": "",
+        "clinicianNotes": "",
+        "signed": false
+      },
+      "expected": {
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
+        "reportCompletenessPercent": 60,
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-INCOMPLETE-01",
+            "axis": "classification",
+            "category": "incomplete-report",
+            "description": "No abnormality is recorded, but the report is incomplete; result classification withheld."
+          },
+          {
+            "ruleId": "R-SEV-INCOMPLETE-01",
+            "axis": "severity",
+            "category": "incomplete-report",
+            "description": "No finding that grades severity is recorded, but the report is incomplete; severity withheld."
+          },
+          {
+            "ruleId": "R-COMP-CROSSMATCH-01",
+            "axis": "completeness",
+            "category": "crossmatch",
+            "description": "Mandatory report section missing: crossmatch / compatibility outcome."
+          },
+          {
+            "ruleId": "R-COMP-IMPRESSION-01",
+            "axis": "completeness",
+            "category": "impression",
+            "description": "Mandatory report section missing: impression."
+          },
+          {
+            "ruleId": "R-FU-INCOMPLETE-01",
+            "axis": "follow-up",
+            "category": "incomplete-report",
+            "description": "No escalation rule fired, but the report is incomplete; follow-up advice withheld."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-MISSING-IMPRESSION-001",
+            "category": "missing-impression",
+            "priority": "medium",
+            "description": "No impression / conclusion has been recorded.",
+            "suggestedAction": "Add an impression that answers the compatibility question."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: crossmatch outcome; impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }

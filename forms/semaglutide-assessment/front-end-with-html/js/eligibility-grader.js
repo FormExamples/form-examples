@@ -1,4 +1,4 @@
-import { absoluteContraindications, bmiThresholds, relativeContraindications } from './eligibility-rules.js';
+import { absoluteContraindications, bmiThresholds, hasRecordedComorbidity, relativeContraindications, unansweredEligibilityItems } from './eligibility-rules.js';
 import { bmiCategory, calculateBMI } from './types.js';
 
 // Semaglutide eligibility grader. Pure functions: take an `AssessmentData`
@@ -26,6 +26,7 @@ import { bmiCategory, calculateBMI } from './types.js';
  * @param {AssessmentData} data
  * @returns {{
  *   eligibilityStatus: EligibilityStatus,
+ *   provisional: boolean,
  *   bmi: number | null,
  *   bmiCategoryLabel: string,
  *   absoluteContraindications: FiredRule[],
@@ -101,6 +102,13 @@ function evaluateEligibility(data) {
         description: `BMI ${bmi.toFixed(1)} below minimum threshold of ${thresholds.minimumBmiWithComorbidity} for weight management indication`,
         type: 'relative'
       });
+    } else if (bmi < thresholds.minimumBmi && !hasRecordedComorbidity(data)) {
+      firedRelative.push({
+        id: 'BMI-LOW-002',
+        category: 'Body Composition',
+        description: `BMI ${bmi.toFixed(1)} is under ${thresholds.minimumBmi}, so weight management needs a weight-related comorbidity, and none is recorded`,
+        type: 'relative'
+      });
     }
   }
 
@@ -115,8 +123,14 @@ function evaluateEligibility(data) {
     eligibilityStatus = 'Eligible';
   }
 
+  // An unanswered question could still be a contraindication.
+  const incomplete = unansweredEligibilityItems(data).length > 0;
+  const provisional = incomplete && eligibilityStatus === 'Conditional';
+  if (incomplete && eligibilityStatus === 'Eligible') eligibilityStatus = '';
+
   return {
     eligibilityStatus,
+    provisional,
     bmi,
     bmiCategoryLabel,
     absoluteContraindications: firedAbsolute,

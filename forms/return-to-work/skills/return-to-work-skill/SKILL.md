@@ -18,7 +18,7 @@ This skill is the end-user-facing guide to this specific form; for cross-form co
 - **Output shape:**
   ```ts
   calculateReturnToWork(data: ReturnToWorkAssessment): {
-    fitnessStatement: 'fit' | 'may-be-fit' | 'not-fit';
+    fitnessStatement: 'fit' | 'may-be-fit' | 'not-fit' | '';
     restrictionPriority: 'routine' | 'standard' | 'restricted' | 'high-risk';
     firedRules: FiredRule[];
     additionalFlags: AdditionalFlag[];

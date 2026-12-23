@@ -57,6 +57,10 @@ guarantees for an individual patient. Class C in particular signals decompensate
 cirrhosis with poor prognosis and prohibitive elective surgical risk, and should
 prompt transplant consideration.
 
+**Partly answered forms.** The score, Class A and the prognosis are shown only when
+all five parameters are answered; until then the result is "Incomplete". If the
+answers so far already reach Class B or C, that class is shown as "at least".
+
 ## Assessment steps
 
 Completed in order on a single continuous single-page wizard. Steps 3-7 each

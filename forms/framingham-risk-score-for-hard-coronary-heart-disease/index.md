@@ -1,12 +1,20 @@
 # Framingham Risk Score for Hard Coronary Heart Disease
 
-Estimates 10-year risk of heart attack (myocardial infarction or coronary death) in patients aged 30-79 years with no history of CHD or diabetes, using the Wilson/D'Agostino 1998 Cox regression model.
+Estimates 10-year risk of heart attack (myocardial infarction or coronary death) in patients aged 30-79 years with no history of CHD or diabetes, using the ATP III (NCEP 2002) Framingham equation for hard coronary heart disease.
 
 ## Scoring system
 
 - **Instrument**: Framingham Hard CHD Risk Score
 - **Range**: 0-100% (10-year probability)
 - **Categories**: <10% = Low, 10-19.9% = Intermediate, >=20% = High
+- **Items needed**: age, sex, total cholesterol, HDL cholesterol, systolic blood
+  pressure, blood pressure treatment, smoking status
+- **Incomplete**: while any of the seven is unanswered there is no percentage. The
+  category is shown as "Incomplete", or as "At least …" when the answers so far
+  already reach a higher category.
+
+The equation, its coefficients and their source are in
+[`doc/scoring-equations.md`](doc/scoring-equations.md).
 
 ## Steps
 

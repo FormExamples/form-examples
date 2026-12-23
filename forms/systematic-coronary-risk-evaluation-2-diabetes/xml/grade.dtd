@@ -1,4 +1,4 @@
-<!ELEMENT grade (id,created_at,updated_at,deleted_at,assessment_id,risk_category,graded_at)>
+<!ELEMENT grade (id,created_at,updated_at,deleted_at,assessment_id,risk_category,ten_year_risk_percent,graded_at)>
 <!ATTLIST grade xmlns CDATA #FIXED "https://formexamples.github.io/systematic-coronary-risk-evaluation-2-diabetes/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -6,4 +6,5 @@
 <!ELEMENT deleted_at (#PCDATA)>
 <!ELEMENT assessment_id (#PCDATA)>
 <!ELEMENT risk_category (#PCDATA)>
+<!ELEMENT ten_year_risk_percent (#PCDATA)>
 <!ELEMENT graded_at (#PCDATA)>

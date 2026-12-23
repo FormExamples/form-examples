@@ -436,6 +436,12 @@ components:
             - general
             - ""
           description: "Planned sedation level: conscious, deep, general."
+        haemodynamically_unstable:
+          type: boolean
+          description: Whether the patient is haemodynamically unstable.
+        screen_complete:
+          type: boolean
+          description: Every question behind the pre-procedure risk band was asked; unticked ones do not apply.
         urgency:
           type: string
           enum:
@@ -481,6 +487,8 @@ components:
         - oxygen_dependent
         - asa_grade
         - sedation
+        - haemodynamically_unstable
+        - screen_complete
         - urgency
         - supervising_consultant
         - requester_contact

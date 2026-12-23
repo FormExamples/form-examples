@@ -30,6 +30,23 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - Wound Class IV (Dirty): Old traumatic wounds with clinical infection
 - **Risk levels**: low (minor procedure, ASA I-II), moderate (intermediate procedure, controlled comorbidities), high (major reconstruction, ASA III), critical (emergency reconstruction, ASA IV-V, significant tissue loss)
 
+The overall risk is this form's own summary (the worst grade of any rule), not a
+published score. ASA, wound and complexity class are the surgeon's own selections.
+
+### Unanswered questions
+
+"Low" needs an answer to every question that can raise the risk (see
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)): the ASA,
+wound and complexity classes, age, BMI, referral type and urgency, comorbidities,
+impairment, tissue loss, pain, anaesthetic history, smoking, alcohol, the psychological
+questions and VTE risk. Diabetes control, the percentage of tissue loss and the wound
+findings are needed only when diabetes, tissue loss or an open wound is recorded.
+
+- While one is missing, "Low" is withheld: `overallRisk` is `''`, shown as "Incomplete".
+- "Moderate" and "High" have `provisional: true`, shown as "At least …"; "Critical" is
+  final.
+- `FLAG-INCOMPLETE-001` (medium) names the unanswered questions.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

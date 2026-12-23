@@ -18,7 +18,8 @@ export type AgeBand = 'under-18' | '18-25' | '26-39' | '40-64' | '65-plus' | '';
 export type Sex = 'female' | 'male' | 'intersex' | 'unknown' | '';
 
 export type CompletenessStatus = 'complete' | 'partial';
-export type RiskLevel = 'none' | 'low' | 'moderate' | 'high';
+/** '' while unanswered safety questions leave a none or low risk unproven. */
+export type RiskLevel = 'none' | 'low' | 'moderate' | 'high' | '';
 export type Priority = 'high' | 'moderate' | 'low';
 
 /** Step 1 — assessment context. */
@@ -176,6 +177,8 @@ export interface DomainRule {
 export interface GradingResult {
   status: CompletenessStatus;
   riskLevel: RiskLevel;
+  /** True while an unanswered question could still raise the risk level. */
+  provisional: boolean;
   /** 0..100. */
   completenessPercent: number;
   domainStatuses: DomainStatus[];

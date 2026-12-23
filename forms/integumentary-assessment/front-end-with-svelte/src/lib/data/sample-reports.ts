@@ -15,7 +15,7 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  bradenScore: number;
+  bradenScore: number | null;
   riskLevel: RiskLevel;
   woundFlag: boolean;
   urgentFlag: boolean;
@@ -286,7 +286,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     bradenScore: g.bradenScore,
     riskLevel: g.riskLevel,
     woundFlag: s.data.woundAssessment.woundPresent === 'yes',
-    urgentFlag: g.additionalFlags.some((f) => f.priority === 'urgent'),
+    urgentFlag: g.additionalFlags.some((f) => f.priority === 'critical'),
     flagCount: g.additionalFlags.length
   };
 });

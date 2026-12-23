@@ -260,17 +260,25 @@
       "types": "./package/data/sample-reports.d.ts",
       "default": "./package/data/sample-reports.js"
     },
-    "./engine/donor-grader.test": {
-      "types": "./package/engine/donor-grader.test.d.ts",
-      "default": "./package/engine/donor-grader.test.js"
+    "./engine/completeness": {
+      "types": "./package/engine/completeness.d.ts",
+      "default": "./package/engine/completeness.js"
     },
     "./engine/donor-grader": {
       "types": "./package/engine/donor-grader.d.ts",
       "default": "./package/engine/donor-grader.js"
     },
+    "./engine/donor-grader.test": {
+      "types": "./package/engine/donor-grader.test.d.ts",
+      "default": "./package/engine/donor-grader.test.js"
+    },
     "./engine/donor-rules": {
       "types": "./package/engine/donor-rules.d.ts",
       "default": "./package/engine/donor-rules.js"
+    },
+    "./engine/factory": {
+      "types": "./package/engine/factory.d.ts",
+      "default": "./package/engine/factory.js"
     },
     "./engine/flagged-issues": {
       "types": "./package/engine/flagged-issues.d.ts",

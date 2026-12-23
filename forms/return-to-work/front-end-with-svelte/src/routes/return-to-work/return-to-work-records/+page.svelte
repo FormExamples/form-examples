@@ -46,13 +46,13 @@
       id: 'fitnessStatement',
       header: 'Fitness',
       sortable: true,
-      format: fmt((v: string) => fitnessStatementLabel(v as FitnessStatement))
+      format: (v) => fitnessStatementLabel(v as FitnessStatement)
     },
     {
       id: 'restrictionPriority',
       header: 'Priority',
       sortable: true,
-      format: fmt((v: string) => restrictionPriorityLabel(v as RestrictionPriority))
+      format: (v) => restrictionPriorityLabel(v as RestrictionPriority)
     },
     {
       id: 'phasedReturnFlag',

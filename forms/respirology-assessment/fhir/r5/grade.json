@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Respirology Assessment grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Mrc Grade: 1; Mrc Description: Example text.; Overall Severity: mild; Functional Impairment: minimal; Composite Score: 5"
+  "summary": "Mrc Grade: 1; Mrc Description: Example text.; Overall Severity: mild; Functional Impairment: minimal; Composite Score: 5"
 }

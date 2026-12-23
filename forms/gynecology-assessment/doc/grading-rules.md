@@ -2,9 +2,9 @@
 
 The gynecology-assessment form is a symptom-led intake questionnaire. There
 is no single canonical "gynaecology symptom severity score" used universally
-across UK practice; the form therefore takes a composite approach grounded
-in symptom-specific NICE guidance and produces three severity bands per
-symptom cluster (menstrual, pelvic pain, urogynaecological, sexual health).
+across UK practice. The form adds six patient ratings into its own Symptom
+Severity Score, 0 to 18, with four bands (see [`spec/index.md`](../spec/index.md) §3),
+and raises flags. The guidance below is background for the reviewer.
 
 The output is intended to support triage and referral decisions, not to
 make a diagnosis.
@@ -66,9 +66,9 @@ Sexual symptom screening follows BASHH (British Association for Sexual
 Health and HIV) guidance for routine symptom screening:
 <https://www.bashh.org/guidelines/>
 
-## Three-level severity bands
+## Reading severity by domain
 
-The composite engine produces a per-domain severity band:
+The engine does not compute these bands. They are a guide for the reviewer:
 
 | Band | Trigger |
 | ---- | ------- |

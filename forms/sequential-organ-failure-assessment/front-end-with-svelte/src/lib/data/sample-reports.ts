@@ -17,10 +17,11 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   careLocation: CareLocation;
-  totalSofa: number;
+  /** null, '' and null = withheld (Incomplete); see the engine's GradingResult. */
+  totalSofa: number | null;
   deltaSofa: number | null;
-  mortalityBand: MortalityBand;
-  sepsis3: boolean;
+  mortalityBand: MortalityBand | '';
+  sepsis3: boolean | null;
   flagCount: number;
 }
 

@@ -252,7 +252,7 @@ function renderTableBody() {
       <td>${esc(row.registrationNumber)}</td>
       <td>${esc(row.responderName)}</td>
       <td>${esc(row.roleType)}</td>
-      <td><span class="competency-badge ${competencyClass(row.competencyLevel)}">${esc(row.competencyLevel)}</span></td>
+      <td><span class="competency-badge ${competencyClass(row.competencyLevel)}">${esc(row.competencyLevel || 'Incomplete')}</span></td>
       <td><span class="readiness-badge ${readinessClass(row.readinessLevel)}">${esc(row.readinessLevel)}</span></td>
       <td><span class="training-badge ${trainingClass(row.trainingStatus)}">${esc(row.trainingStatus)}</span></td>
       <td class="date-cell">${esc(row.lastCallOutDate)}</td>

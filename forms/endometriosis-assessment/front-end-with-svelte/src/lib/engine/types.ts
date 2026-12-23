@@ -9,7 +9,7 @@ export type ImpactLevel = 'none' | 'mild' | 'moderate' | 'severe' | '';
 // Revised ASRM Staging (I-IV)
 export type ASRMStage = 1 | 2 | 3 | 4;
 // Overall severity
-export type SeverityLevel = 'mild' | 'moderate' | 'severe' | 'critical';
+export type SeverityLevel = 'mild' | 'moderate' | 'severe' | 'critical' | '';
 
 export interface Demographics {
   firstName: string;
@@ -219,9 +219,10 @@ export interface AdditionalFlag {
 
 export interface GradingResult {
   asrmStage: ASRMStage | null;
-  asrmPoints: number;
   ehp30Score: number | null;
   overallSeverity: SeverityLevel;
+  /** True while a missing answer could still raise the severity. */
+  provisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

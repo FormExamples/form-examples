@@ -39,7 +39,11 @@
   <Field label="Hours elapsed since injury">
     <strong class="text-lg text-base-content">{formatHours(grade.hoursSinceInjury)}</strong>
     <span class="ml-2 text-sm text-base-content/70">
-      ({formatHours(grade.remainingFirst8hHours)} of the first 8 h remain)
+      {#if grade.remainingFirst8hHours === null}
+        (needs the time of injury and a later time of assessment)
+      {:else}
+        ({formatHours(grade.remainingFirst8hHours)} of the first 8 h remain)
+      {/if}
     </span>
   </Field>
 </Fieldset>

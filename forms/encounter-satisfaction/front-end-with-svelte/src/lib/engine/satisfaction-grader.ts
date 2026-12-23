@@ -27,7 +27,8 @@ export function calculateSatisfaction(data: AssessmentData): {
 
   for (const question of satisfactionQuestions) {
     const score = getScoreForQuestion(data, question.domain, question.field);
-    if (score === null) continue;
+    // An imported file can hold a value outside the 1 to 5 scale.
+    if (typeof score !== 'number' || score < 1 || score > 5) continue;
 
     totalSum += score;
     totalCount++;

@@ -16,12 +16,33 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-- **Instrument**: NICE CG156 Fertility Assessment
+- **Instrument**: a concern score of this form's own, not a published instrument. The clinical thresholds follow NICE CG156 and the WHO 2021 semen-analysis limits
 - **Range**: Low / Moderate / High concern
 - **Categories**:
   - Low concern: Normal cycles, duration trying < 12 months (< 6 months if female partner ≥ 36), normal ovarian reserve, normal partner factors — advise continued attempts and lifestyle optimization
   - Moderate concern: Investigations completed with one or two modifiable factors identified — targeted treatment or optimization
   - High concern: Multiple abnormal investigations, known cause (e.g. tubal, severe male factor), or age-related reserve decline — early specialist/ART referral
+
+**Score.** `concernScore` is the sum of the weights of the fired rules (`rules`): 0-2 low,
+3-6 moderate, 7 or more high. NICE publishes no such score. NICE published an updated
+fertility guideline, [NG257](https://www.nice.org.uk/guidance/ng257), on 31 March 2026; the
+thresholds here are still those of
+[CG156](https://www.nice.org.uk/guidance/cg156). Low ovarian reserve is an AMH of
+5.4 pmol/L or less, an antral follicle count of 4 or less, or an FSH above 8.9 IU/L.
+
+**Incomplete assessments.** Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer. The required
+answers (`missingConcernAnswers`) are the female partner's date of birth, months trying,
+cycle regularity and length, prior miscarriages and ectopic pregnancies (unless there was no
+prior pregnancy), pelvic and surgical history, BMI, smoking, alcohol, drugs, and the male
+partner's age and smoking. A result is required for every test marked as done. A semen
+analysis and one ovarian reserve test are required only once investigation is due: after 12
+months of trying, or after 6 months when the female partner is 36 or over. Before that, low
+concern means "continue trying", not "tests are normal".
+
+While an answer is missing, "low" is withheld (`''`, shown as "Incomplete"), `concernScore`
+is `null` and `minimumScore` holds the sum so far. A moderate level already reached is marked
+"at least" (`provisional`), because a missing answer can only add to the score. The
+low-priority flag `FLAG-INCOMPLETE-001` names the missing answers.
 
 ## 4. Inputs and outputs
 

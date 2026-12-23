@@ -6,7 +6,7 @@ then computes the first-24-hour crystalloid volume by the Parkland formula
 (`4 mL × weightKg × %TBSA`), splits it 50/50 into the first-8-hour and
 next-16-hour phases measured **from the time of injury**, derives an infusion
 rate for each phase (offsetting for elapsed time), and reports a urine-output
-titration target of 0.5–1.0 mL/kg/h (adults).
+titration target of 0.5–1.0 mL/kg/h (adults) or 1.0 mL/kg/h (children).
 
 See [`index.md`](./index.md) for the full design and the assessment-step table,
 and [`spec/index.md`](./spec/index.md) for the living domain spec.
@@ -40,35 +40,36 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
     first8hVolumeMl: number | null;
     next16hVolumeMl: number | null;
     hoursSinceInjury: number | null;
-    remainingFirst8hHours: number;
+    remainingFirst8hHours: number | null;
     first8hRateMlPerHour: number | null;
     next16hRateMlPerHour: number | null;
     targetUrineOutputLowMlPerHour: number | null;
     targetUrineOutputHighMlPerHour: number | null;
+    status: 'planned' | 'overdue' | 'incomplete';
+    firedRules: FiredRule[];
     flaggedIssues: FlaggedIssue[];
   }
   ```
 - **Algorithm:** `total24hVolumeMl = 4 × weightKg × tbsaPercent`; each phase is
   half the total; `remainingFirst8hHours = max(8 − hoursSinceInjury, 0)` from the
   **time of injury**; `first8hRateMlPerHour = first8hVolumeMl / remainingFirst8hHours`
-  (null when overdue); `next16hRateMlPerHour = next16hVolumeMl / 16`; urine-output
-  band is `0.5×weight … 1.0×weight` mL/h. See spec §4. Missing weight or %TBSA
+  (null when overdue, and withheld when a time is missing); `next16hRateMlPerHour = next16hVolumeMl / 16`; urine-output
+  target is `0.5×weight … 1.0×weight` mL/h (adult) or `1.0×weight` (child). See spec §4. Missing weight or %TBSA
   yields `null` volumes and a data-completeness flag; no partial arithmetic.
 - **Engine files:** `types.ts`, `utils.ts`, `parkland-rules.ts`,
-  `parkland-calculator.ts`, `flagged-issues.ts`.
-- **Tests:** `parkland-calculator.test.ts`, `parkland-rules.test.ts` — cover the
+  `parkland-grader.ts`, `flagged-issues.ts`, `result-text.ts`.
+- **Tests:** `parkland-grader.test.ts` — covers the
   base formula, the 50/50 split, the time-offset (0 h / mid-window / exactly 8 h
   / overdue > 8 h), both phase rates, the urine-output band, and every flag.
 
 ## Flagged issues
 
-Computed independently of the arithmetic (see spec §5): major-burn referral
-(`tbsaPercent ≥ 15` adult / `≥ 10` child, high), inhalation / airway risk
-(`inhalationSuspected == 'yes'`, high), escharotomy risk
-(`circumferentialOrDeep == 'yes'`, high), resuscitation overdue
-(`hoursSinceInjury > 8`, high), titrate-to-urine-output (always, medium),
-special mechanism (electrical / chemical, medium), incomplete assessment
-(weight, %TBSA, or time of injury missing, low).
+See spec §5: burn referral (`tbsaPercent ≥ 3` adult / `≥ 2` child, or
+circumferential or deep, high), formal resuscitation indicated (`≥ 15` / `≥ 10`,
+high), a plan below that size (medium), inhalation / airway risk (high), escharotomy
+risk (high), resuscitation overdue (`hoursSinceInjury ≥ 8`, high),
+titrate-to-urine-output (always, medium), special mechanism (electrical / chemical,
+medium), incomplete assessment (weight, %TBSA, age band or a time missing, low).
 
 ## Conventions
 

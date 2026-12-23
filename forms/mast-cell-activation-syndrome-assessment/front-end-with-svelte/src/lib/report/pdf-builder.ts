@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { calculateAge } from '#lib/engine/utils.js';
+import { calculateAge, mcasCategoryText, mcasScoreText, SCORE_NOTE } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,15 +29,22 @@ export function buildPdfDocument(
     content: [
       // Title & MCAS Score
       {
-        text: `MCAS Symptom Score: ${result.symptomScore}/40`,
+        text: `MCAS Symptom Score: ${mcasScoreText(result.symptomScore, result.provisional)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `${result.mcasCategory} | ${result.organSystemsAffected} organ system(s) affected`,
+        text: `${mcasCategoryText(result.mcasCategory, result.provisional)} | ${result.organSystemsAffected} organ system(s) affected`,
         fontSize: 14,
+        alignment: 'center',
+        color: '#4b5563',
+        margin: [0, 0, 0, 4]
+      },
+      {
+        text: SCORE_NOTE,
+        fontSize: 9,
         alignment: 'center',
         color: '#4b5563',
         margin: [0, 0, 0, 20]

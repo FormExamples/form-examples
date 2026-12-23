@@ -78,7 +78,8 @@ A **pathogenic / likely-pathogenic actionable variant** (or a secondary
 actionable finding) **auto-escalates** the result classification toward *abnormal
 or critical* and Axis D toward *urgent / critical-alert*, and raises the
 `critical-result-alert` / `pathogenic-variant-found` flags regardless of the
-other axes. Choose the least-urgent band only when no rule fires.
+other axes. Choose the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Structured findings
 

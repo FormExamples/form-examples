@@ -22,7 +22,7 @@ export interface DashboardRow {
   patientName: string;
   referralDate: string;
   testType: string;
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   validitySafetyBand: ValidityBand;
   completenessPercent: number;
@@ -64,6 +64,7 @@ function acceptable(): RequestData {
     clinicalDetails: 'Lip swelling and urticaria minutes after peanut exposure.'
   };
   d.triage = { ...d.triage, urgency: 'routine', setting: 'outpatient' };
+  d.safety.screenComplete = true;
   return d;
 }
 
@@ -95,6 +96,7 @@ function caution(): RequestData {
   };
   d.safety = { ...d.safety, previousAnaphylaxis: true, onBetaBlocker: true };
   d.triage = { ...d.triage, urgency: 'routine', setting: 'outpatient' };
+  d.safety.screenComplete = true;
   return d;
 }
 
@@ -126,6 +128,7 @@ function contraindicated(): RequestData {
   };
   d.safety = { ...d.safety, onAntihistamines: true, currentSkinDisease: true };
   d.triage = { ...d.triage, urgency: 'routine', setting: 'outpatient' };
+  d.safety.screenComplete = true;
   return d;
 }
 
@@ -149,6 +152,7 @@ function queryReferrer(): RequestData {
     clinicalQuestion: 'Identify the contact allergen causing a hand rash.'
   };
   d.triage = { ...d.triage, urgency: 'routine' };
+  d.safety.screenComplete = true;
   return d;
 }
 

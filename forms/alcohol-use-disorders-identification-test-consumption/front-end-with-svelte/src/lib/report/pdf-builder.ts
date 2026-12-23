@@ -1,7 +1,8 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  riskBandLabel,
+  riskBandDisplay,
+  scoreDisplay,
   priorityLabel,
   careSettingLabel,
   administrationModeLabel,
@@ -40,14 +41,14 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `AUDIT-C score: ${result.auditcScore} of 12`,
+        text: `AUDIT-C score: ${scoreDisplay(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: riskBandLabel(result.riskBand),
+        text: riskBandDisplay(result),
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -72,7 +73,14 @@ export function buildPdfDocument(
                 'Administration',
                 administrationModeLabel(data.context.administrationMode) || 'N/A'
               ),
-              field('Screen', result.positiveScreen ? 'Positive (>= 5)' : 'Negative (< 5)')
+              field(
+                'Screen',
+                result.positiveScreen === null
+                  ? 'Incomplete'
+                  : result.positiveScreen
+                    ? 'Positive (>= 5)'
+                    : 'Negative (< 5)'
+              )
             ]
           ]
         },
@@ -110,22 +118,22 @@ export function buildPdfDocument(
             [
               { text: 'Q1 — Frequency of drinking', fontSize: 9 },
               { text: optionLabel(FREQUENCY_OPTIONS, frequencyOfDrinking), fontSize: 9 },
-              { text: String(result.frequencyOfDrinkingPoint), fontSize: 9, bold: true }
+              { text: String(result.frequencyOfDrinkingPoint ?? '—'), fontSize: 9, bold: true }
             ],
             [
               { text: 'Q2 — Typical quantity (UK units)', fontSize: 9 },
               { text: optionLabel(QUANTITY_OPTIONS, typicalQuantity), fontSize: 9 },
-              { text: String(result.typicalQuantityPoint), fontSize: 9, bold: true }
+              { text: String(result.typicalQuantityPoint ?? '—'), fontSize: 9, bold: true }
             ],
             [
               { text: 'Q3 — Heavy episodic drinking', fontSize: 9 },
               { text: optionLabel(HEAVY_EPISODE_OPTIONS, heavyEpisodeFrequency), fontSize: 9 },
-              { text: String(result.heavyEpisodeFrequencyPoint), fontSize: 9, bold: true }
+              { text: String(result.heavyEpisodeFrequencyPoint ?? '—'), fontSize: 9, bold: true }
             ],
             [
               { text: 'Total', fontSize: 9, bold: true },
               { text: '', fontSize: 9 },
-              { text: `${result.auditcScore} of 12`, fontSize: 9, bold: true }
+              { text: scoreDisplay(result), fontSize: 9, bold: true }
             ]
           ]
         },

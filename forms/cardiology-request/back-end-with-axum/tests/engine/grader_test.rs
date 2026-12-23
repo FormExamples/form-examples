@@ -40,7 +40,7 @@ fn create_routine_referral() -> CardiologyRequest {
         ecg_done: true,
         ecg_findings: "Sinus rhythm, no acute ST changes.".to_string(),
         troponin_status: "normal".to_string(),
-        bnp_status: String::new(),
+        bnp_status: "not-done".to_string(),
         known_coronary_artery_disease: false,
         previous_mi: false,
         heart_failure: false,
@@ -106,12 +106,12 @@ fn grades_a_complete_appropriate_routine_referral_as_accept_routine() {
     assert!(
         g.fired_rules
             .iter()
-            .any(|r| r.rule_id == "R-APPROP-MATCH-01")
+            .any(|r| r.rule_id == "R-APPROP-CHEST-PAIN-IDEAL")
     );
     assert!(
         g.fired_rules
             .iter()
-            .any(|r| r.rule_id == "R-TRIAGE-ROUTINE-01")
+            .any(|r| r.rule_id == "R-TRIAGE-REQUESTED")
     );
 }
 
@@ -120,15 +120,19 @@ fn auto_escalates_suspected_acs_to_red_flag_emergency() {
     let g = calculate_grade(&create_acs_referral());
     assert_eq!(g.safety_band, "red-flag");
     assert_eq!(g.triage_tier, "emergency");
-    assert_eq!(g.target_timeframe, "immediate (emergency pathway)");
+    assert_eq!(g.target_timeframe, "Same day / immediate");
     // Emergency referrals are accepted onto the acute pathway.
     assert_eq!(g.recommendation, "accept");
     assert!(
         g.fired_rules
             .iter()
-            .any(|r| r.rule_id == "R-TRIAGE-EMERGENCY-01")
+            .any(|r| r.rule_id == "R-TRIAGE-SUSPECTED-ACS")
     );
-    assert!(g.fired_rules.iter().any(|r| r.rule_id == "R-SAFETY-ACS-01"));
+    assert!(
+        g.fired_rules
+            .iter()
+            .any(|r| r.rule_id == "R-SAFETY-SUSPECTED-ACS")
+    );
     assert!(g.flags.iter().any(|f| f.category == "suspected-acs"));
 }
 
@@ -140,12 +144,12 @@ fn escalates_new_onset_heart_failure_to_red_flag_urgent() {
     assert!(
         g.fired_rules
             .iter()
-            .any(|r| r.rule_id == "R-SAFETY-NEW-HF-01")
+            .any(|r| r.rule_id == "R-SAFETY-NEW-ONSET-HEART-FAILURE")
     );
     assert!(
         g.fired_rules
             .iter()
-            .any(|r| r.rule_id == "R-TRIAGE-URGENT-01")
+            .any(|r| r.rule_id == "R-TRIAGE-NEW-ONSET-HEART-FAILURE")
     );
     assert!(
         g.flags
@@ -164,41 +168,48 @@ fn treats_typical_angina_chest_pain_as_red_flag_urgent() {
     assert!(
         g.fired_rules
             .iter()
-            .any(|r| r.rule_id == "R-SAFETY-TYPICAL-ANGINA-01")
+            .any(|r| r.rule_id == "R-SAFETY-TYPICAL-ANGINA")
     );
 }
 
 #[test]
-fn marks_uncomplicated_hypertension_as_usually_not_appropriate_reject() {
+fn accepts_hypertension_for_general_cardiology_as_usually_appropriate() {
     let mut r = create_routine_referral();
     r.requested_service = "general-cardiology".to_string();
     r.referral_reason = "hypertension".to_string();
     r.symptom_chest_pain = false;
     r.chest_pain_character = String::new();
-    r.symptom_breathlessness = false;
     let g = calculate_grade(&r);
-    assert_eq!(g.appropriateness_band, "usually-not-appropriate");
-    assert_eq!(g.safety_band, "ok");
-    assert_eq!(g.recommendation, "reject");
-    assert!(
-        g.fired_rules
-            .iter()
-            .any(|r| r.rule_id == "R-APPROP-LOW-YIELD-01")
-    );
+    assert_eq!(g.appropriateness_band, "usually-appropriate");
+    assert_eq!(g.recommendation, "accept");
 }
 
 #[test]
-fn flags_a_service_mismatch_as_may_be_appropriate() {
+fn redirects_a_service_mismatch_and_never_rejects_it() {
     let mut r = create_routine_referral();
     r.requested_service = "valve-clinic".to_string();
     r.referral_reason = "chest-pain".to_string();
     let g = calculate_grade(&r);
-    assert_eq!(g.appropriateness_band, "may-be-appropriate");
+    assert_eq!(g.appropriateness_band, "usually-not-appropriate");
+    assert_eq!(g.recommendation, "redirect");
     assert!(
         g.fired_rules
             .iter()
-            .any(|r| r.rule_id == "R-APPROP-SERVICE-MISMATCH-01")
+            .any(|r| r.rule_id == "R-APPROP-CHEST-PAIN-MISMATCH")
     );
+}
+
+#[test]
+fn withholds_ok_and_routine_while_a_screening_question_is_unanswered() {
+    let mut r = create_routine_referral();
+    r.troponin_status = String::new();
+    let g = calculate_grade(&r);
+    assert_eq!(g.safety_band, "");
+    assert_eq!(g.triage_tier, "");
+    assert_eq!(g.target_timeframe, "");
+    assert_eq!(g.recommendation, "query-referrer");
+    assert!(g.provisional);
+    assert_eq!(g.missing_items, ["troponin status"]);
 }
 
 #[test]
@@ -212,12 +223,12 @@ fn computes_weighted_partial_completeness() {
     assert!(
         g.fired_rules
             .iter()
-            .any(|r| r.rule_id == "R-COMP-REASON-01")
+            .any(|r| r.rule_id == "R-COMPLETE-REASON")
     );
     assert!(
         g.fired_rules
             .iter()
-            .any(|r| r.rule_id == "R-COMP-QUESTION-01")
+            .any(|r| r.rule_id == "R-COMPLETE-CLINICAL-QUESTION")
     );
 }
 

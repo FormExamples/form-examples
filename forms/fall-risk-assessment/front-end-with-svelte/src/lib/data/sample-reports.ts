@@ -16,7 +16,7 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   careSetting: string;
-  mfsScore: number;
+  mfsScore: number | null;
   severity: Severity;
   anticoagulantFlag: boolean;
   recurrentFallsFlag: boolean;
@@ -57,6 +57,7 @@ function lowRisk(): AssessmentData {
     unsteadyGait: 'no',
     balanceImpairment: 'no'
   };
+  d.medicationReview = { ...d.medicationReview, anticoagulants: 'no' };
   d.environmental = { ...d.environmental, hipProtectorsUsed: 'no' };
   return d;
 }
@@ -102,7 +103,8 @@ function moderateRisk(): AssessmentData {
     ...d.medicationReview,
     polypharmacy: 'no',
     sedativesOrHypnotics: 'yes',
-    antihypertensives: 'yes'
+    antihypertensives: 'yes',
+    anticoagulants: 'no'
   };
   d.visionSensory = { ...d.visionSensory, visionImpairment: 'yes', visionCorrected: 'no' };
   d.environmental = {
@@ -163,7 +165,8 @@ function highRisk(): AssessmentData {
     ],
     polypharmacy: 'yes',
     sedativesOrHypnotics: 'yes',
-    diuretics: 'yes'
+    diuretics: 'yes',
+    anticoagulants: 'no'
   };
   d.visionSensory = {
     ...d.visionSensory,

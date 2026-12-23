@@ -55,19 +55,30 @@ Pure function, no I/O:
 
 ```
 curb65Score = C + U + R + B + A65
-  C   = confusionPresent === true                          ? 1 : 0
-  U   = ureaMeasured && ureaMmolL  > 7                      ? 1 : 0
+  C   = confusionPresent === 'yes'                         ? 1 : 0
+  U   = ureaMeasured === 'yes' && ureaMmolL > 7             ? 1 : 0
   R   = respiratoryRate            >= 30                    ? 1 : 0
   B   = (systolicBp < 90) || (diastolicBp <= 60)            ? 1 : 0
   A65 = ageYears                   >= 65                    ? 1 : 0
 ```
 
-- **Missing input:** a criterion whose inputs are `null` scores 0 but raises a
-  low-priority `incomplete-criterion` flag so the total is not silently
-  under-counted.
-- **CRB-65 fallback:** when `ureaMeasured === false`, compute `crb65Score`
-  from C + R + B + A65 (0–4) and band it on the CRB-65 scale; `curb65Score` is
-  left partial and the report presents CRB-65 as the primary result.
+- **Source.** Lim WS et al., "Defining community acquired pneumonia severity on
+  presentation to hospital", *Thorax* 2003;58:377–382, as reviewed at
+  <https://mdcalc.scholasticahq.com/article/171841-review-of-the-curb-65-score-for-pneumonia-severity>.
+- **CRB-65:** when urea was not measured (`ureaMeasured === 'no'`), compute
+  `crb65Score` from C + R + B + A65 (0–4) and band it on the CRB-65 scale;
+  `curb65Score` is `null`. This is the published score for a missing urea, so the
+  result is complete. An unanswered "was urea measured?" is not a "no": the
+  engine then expects a urea value, as CURB-65 does.
+- **Incomplete assessments:** a criterion that is not recorded has no point
+  (`null`, shown "—"), not 0. This includes urea said to be measured with no value
+  entered. Blood pressure counts as recorded when one reading is low, or when
+  both readings are given. While any criterion of the chosen score is missing, the
+  engine counts the positive criteria: the lowest total still possible. In the low
+  band, the total, band and disposition are withheld (`null`, `''`, `''`, shown
+  "Incomplete"); a higher band already reached is given as provisional
+  ("At least"). `complete` is false in both cases. See
+  [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md).
 - **Banding (CURB-65):** 0–1 → low; 2 → intermediate; 3–5 → high.
 - **Banding (CRB-65):** 0 → low; 1–2 → intermediate; 3–4 → high.
 - **Disposition:** low → consider home/outpatient; intermediate → consider
@@ -88,15 +99,17 @@ Fired independently of the numeric band; priority high / medium / low.
   hypoxia; consider urgent review).
 - **`hypoxia`** (medium) — advisory SpO₂ < 92% recorded (oxygenation concern
   independent of CURB-65).
-- **`incomplete-criterion`** (low) — one or more criterion inputs missing.
+- **`incomplete-criterion`** (low) — names the criterion inputs still missing; a
+  low band is withheld until they are recorded.
 
 ## 6. Inputs and outputs
 
 **Input.** A typed assessment object mirroring the SQL schema. Unanswered
 text/enum → `''`; unanswered numeric/date/time → `null`.
 
-**Output.** A grading object: `curb65Score`, optional `crb65Score`, `riskBand`,
-`recommendedDisposition`, per-criterion breakdown, `firedFlags[]`, and a
+**Output.** A grading object: `totalScore`, `scoreVariant`, `curb65Score` or
+`crb65Score` (the other is `null`), `riskBand`, `recommendedDisposition`,
+`complete`, per-criterion breakdown, `firedFlags[]`, and a
 clinical report. Rendered as HTML, exportable to PDF, and convertible to FHIR R5
 Bundle, XML, JSON, CSV, or TSV.
 

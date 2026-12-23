@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:genetic-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:genetic-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -934,6 +922,53 @@
           {
             "action": {
               "text": "Record the overall ACMG/AMP (ACGS) five-tier variant classification."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:858fe9ee-4d8a-5e27-9798-7c63a58ff6b6",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "858fe9ee-4d8a-5e27-9798-7c63a58ff6b6",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:genetic-test-result",
+                "code": "grading-additional-flag",
+                "display": "other"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:genetic-test-result:flags",
+              "code": "F-INCOMPLETE-REPORT-001",
+              "display": "other"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:56736f01-f271-55f5-9e2d-a5bdbda5ae7f"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Report incomplete. Not recorded: variant classification.",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
             }
           }
         ]

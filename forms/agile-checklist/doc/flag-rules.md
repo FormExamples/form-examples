@@ -19,6 +19,7 @@ from the headline percentage alone. Each flag is stored as a row in
 | `F-LEARNING-STALLED` | learning-stalled | medium | `t17 = no` AND `t18 = no` |
 | `F-PSYCHOLOGICAL-SAFETY` | psychological-safety-risk | high | any of `t22 = no`, `s08 = no`, `p14 = no` |
 | `F-INSUFFICIENT-DATA` | insufficient-data | medium | `answeredCount < 30` |
+| `F-INCOMPLETE` | insufficient-data | medium | `answeredCount >= 30` and any item blank |
 
 ## Why each predicate is shaped this way
 

@@ -41,5 +41,5 @@ both consolidated front-ends (`front-end-with-html` and
   display conventional units (mg/dL) for reference.
 - The class banding (A 5-6, B 7-9, C 10-15) fixes the survival and surgical-risk
   estimates; these are banded strings, not per-patient predictions.
-- A missing parameter yields a provisional (partial) score plus a
-  data-completeness flag — a valid total requires all five parameters.
+- A missing parameter counts 1; the score, Class A and the prognosis are withheld
+  until all five parameters are answered.

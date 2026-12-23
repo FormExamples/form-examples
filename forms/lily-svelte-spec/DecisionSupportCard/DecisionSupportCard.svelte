@@ -40,7 +40,6 @@
     // References:
     //   - CDS Hooks 2.0, Card: https://cds-hooks.hl7.org/2.0/
     //   - AHRQ PSNet primer, alert fatigue: https://psnet.ahrq.gov/primer/alert-fatigue
-    import { resetEdits } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack, type Snippet } from "svelte";
 
@@ -107,10 +106,7 @@
 
     // A chosen reason belongs to one card, and to the reasons it offers.
     const identity = $derived(cardId ?? JSON.stringify([summary, indicator, sourceLabel]));
-    // The empty value is reserved for the placeholder. Keep the field
-    // required even if the caller supplies only blank codes.
-    const choices = $derived(overrideReasons.filter((option) => option.code.trim()));
-    const offered = $derived(choices.some((option) => option.code === reason));
+    const offered = $derived(overrideReasons.some((option) => option.code === reason));
     $effect.pre(() => {
         void identity;
         untrack(() => {
@@ -119,29 +115,12 @@
         });
     });
     $effect.pre(() => {
-        if (!dismissLabel || !overrideReasons.length) {
-            reason = "";
-            invalid = false;
-        } else if (reason && !offered) reason = "";
+        if (reason && !offered) reason = "";
     });
-
-    // A submit in the same task as a reset can already have reported a new error.
-    const edits = resetEdits<"submit">();
-    function resetReason(form: HTMLFormElement) {
-        return {
-            destroy: edits.listen(form, (changed) => {
-                if (!select?.value) {
-                    reason = "";
-                    if (!changed.has("submit")) invalid = false;
-                }
-            }),
-        };
-    }
 
     function dismiss(event: SubmitEvent) {
         event.preventDefault();
-        edits.record("submit");
-        if (overrideReasons.length > 0 && (!offered || select?.value !== reason)) {
+        if (overrideReasons.length > 0 && !offered) {
             invalid = true;
             select?.focus();
             return;
@@ -188,7 +167,6 @@
         <form
             class="decision-support-card-override"
             novalidate
-            use:resetReason
             onsubmit={dismiss}
         >
             {#if overrideReasons.length > 0}
@@ -203,8 +181,8 @@
                         onchange={() => (invalid = false)}
                     >
                         <option value="">{overrideReasonPlaceholder}</option>
-                        {#each choices as option (option.code)}<option value={`${option.code}`}
-                                >{option.display}</option
+                        {#each overrideReasons as option (option.code)}<option
+                                value={`${option.code}`}>{option.display}</option
                             >{/each}
                     </select></label
                 >

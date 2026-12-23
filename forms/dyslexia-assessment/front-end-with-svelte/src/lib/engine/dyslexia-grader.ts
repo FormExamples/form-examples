@@ -7,12 +7,12 @@ import { detectAdditionalFlags } from './flagged-issues';
  * Pure function: evaluates the dyslexia battery against the supplied data.
  *
  * The overall severity is driven by the lowest non-null standardised score
- * (the most-impaired domain), matching the per-domain rules. If no domain has
- * been answered, the overall severity is 'none' and `lowestScore` is null.
+ * (the most-impaired domain), matching the per-domain rules. While a
+ * score is missing, 'none' is withheld as '' and a raised severity is provisional.
  */
 export function gradeDyslexia(data: AssessmentData): GradingResult {
   const domainScores: DomainScore[] = [];
-  let overall: Severity = 'none';
+  let overall: Severity = '';
   let lowestScore: number | null = null;
   let answeredCount = 0;
 
@@ -40,8 +40,15 @@ export function gradeDyslexia(data: AssessmentData): GradingResult {
     }
   }
 
+  // "No dyslexia" means every score is within normal limits, so it waits for all
+  // of them; a raised severity stands, and a missing score could still raise it.
+  const complete = answeredCount === dyslexiaRules.length;
+  if (!complete && overall === 'none') overall = '';
+  const provisional = !complete && overall !== '' && overall !== 'severe';
+
   return {
     overallSeverity: overall,
+    provisional,
     lowestScore,
     answeredCount,
     domainScores,

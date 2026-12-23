@@ -1,132 +1,140 @@
-// ──────────────────────────────────────────────
-// Core assessment data types
-//
-// Models the Occupational English Test (OET) Speaking sub-test (Medicine
-// profession): two role-play scenarios assessed against four linguistic
-// criteria (0-6 band scale) and five clinical-communication criteria (0-3
-// band scale). The engine scales the combined raw band total to the OET
-// 0-500 score and derives the letter grade A–E.
-// ──────────────────────────────────────────────
+// The state and result of the speaking assessment. Both front-ends use this
+// shape: it is the one the HTML form keeps, exports and imports.
 
-/** A linguistic criterion band: OET uses a 0-6 scale; null = not yet rated. */
-export type LinguisticBand = 0 | 1 | 2 | 3 | 4 | 5 | 6 | null;
-/** A clinical-communication criterion band: 0-3 scale; null = not yet rated. */
-export type CommunicationBand = 0 | 1 | 2 | 3 | null;
+/** A linguistic rating, 0-6; null = not yet rated. */
+export type LinguisticBand = number | null;
+/** A clinical communication rating, 0-3; null = not yet rated. */
+export type ClinicalBand = number | null;
 
-/** Healthcare profession of the candidate sitting the Medicine sub-test. */
-export type Profession =
-  'medicine' | 'nursing' | 'dentistry' | 'pharmacy' | 'physiotherapy' | 'other' | '';
-
-export type YesNo = 'yes' | 'no' | '';
+export type SafetyCriticality = 'low' | 'standard' | 'high' | '';
 
 export interface CandidateDetails {
-  candidateNumber: string;
-  firstName: string;
-  lastName: string;
-  dateOfTest: string;
-  profession: Profession;
+  candidateId: string;
+  candidateName: string;
+  examinerName: string;
+  testCentre: string;
+  testDate: string;
+  /** Always `medicine` on this form. */
+  profession: string;
   firstLanguage: string;
-  testVenue: string;
-  assessorName: string;
+  countryOfTraining: string;
+  yearsOfExperience: '0-2' | '3-5' | '6-10' | '11+' | '';
 }
 
-/** A single role-play scenario (Interview / Clinical explanation). */
-export interface RolePlay {
-  setting: string;
+export interface RolePlayContext {
+  scenarioTitle: string;
+  scenarioSummary: string;
   patientRole: string;
-  candidateTask: string;
-  notes: string;
-  completed: YesNo;
+  setting: string;
+  safetyCriticality: SafetyCriticality;
+  examinerNotes: string;
 }
 
-/** The four linguistic criteria, each scored 0-6. */
-export interface LinguisticCriteria {
+/** The four linguistic criteria, rated once in each role-play. */
+export interface LinguisticRating {
   intelligibility: LinguisticBand;
   fluency: LinguisticBand;
   appropriatenessOfLanguage: LinguisticBand;
   resourcesOfGrammarAndExpression: LinguisticBand;
 }
 
-/** The five clinical-communication criteria, each scored 0-3. */
-export interface ClinicalCommunication {
-  relationshipBuilding: CommunicationBand;
-  understandingPatientPerspective: CommunicationBand;
-  providingStructure: CommunicationBand;
-  informationGathering: CommunicationBand;
-  informationGiving: CommunicationBand;
-  examinerComments: string;
+/** The five clinical communication indicators, rated once over both role-plays. */
+export interface ClinicalIndicators {
+  relationshipBuilding: ClinicalBand;
+  understandingPatientPerspective: ClinicalBand;
+  providingStructure: ClinicalBand;
+  informationGathering: ClinicalBand;
+  informationGiving: ClinicalBand;
+  examinerNotes: string;
 }
-
-// ──────────────────────────────────────────────
-// Full assessment data model
-// ──────────────────────────────────────────────
 
 export interface AssessmentData {
-  candidateDetails: CandidateDetails;
-  rolePlay1: RolePlay;
-  rolePlay2: RolePlay;
-  linguisticCriteria: LinguisticCriteria;
-  clinicalCommunication: ClinicalCommunication;
+  candidate: CandidateDetails;
+  rolePlay1: RolePlayContext;
+  rolePlay2: RolePlayContext;
+  linguisticRolePlay1: LinguisticRating;
+  linguisticRolePlay2: LinguisticRating;
+  clinicalIndicators: ClinicalIndicators;
 }
 
-// ──────────────────────────────────────────────
-// OET grading types
-// ──────────────────────────────────────────────
+/** `''` = withheld because a criterion is not rated. */
+export type OETGrade = 'A' | 'B' | 'C+' | 'C' | 'D' | 'E' | '';
 
-/** The OET letter grade (Medicine speaking sub-test). */
-export type OetGrade = 'A' | 'B' | 'C+' | 'C' | 'D' | 'E';
+export type FlagPriority = 'high' | 'medium' | 'low';
 
-/** Registration-relevant outcome derived from the grade. */
-export type Outcome = 'pass' | 'refer';
-
-export interface OetRule {
-  id: string;
-  criterion: string;
+export interface Anchor {
+  value: number;
+  label: string;
   description: string;
-  /** Severity 1 (minor) – 4 (severe weakness), used for the report Badge. */
-  grade: number;
-  evaluate: (data: AssessmentData) => boolean;
+}
+
+interface CriterionBase {
+  id: string;
+  label: string;
+  description: string;
+  maxScore: number;
+  anchors: Anchor[];
+}
+
+export interface LinguisticCriterion extends CriterionBase {
+  domain: 'linguistic';
+  dataField: keyof LinguisticRating;
+}
+
+export interface ClinicalCriterion extends CriterionBase {
+  domain: 'clinical';
+  dataField: Exclude<keyof ClinicalIndicators, 'examinerNotes'>;
+}
+
+export type Criterion = LinguisticCriterion | ClinicalCriterion;
+
+export interface CriterionScore {
+  id: string;
+  domain: 'linguistic' | 'clinical';
+  label: string;
+  maxScore: number;
+  rolePlay1Score: number | null;
+  rolePlay2Score: number | null;
+  /** The score that counts; null until every rating it needs is given. */
+  meanScore: number | null;
 }
 
 export interface FiredRule {
   id: string;
-  criterion: string;
+  category: string;
   description: string;
-  grade: number;
+  score: number;
+}
+
+export interface GradingResult {
+  linguisticTotal: number | null;
+  clinicalTotal: number | null;
+  rawTotal: number | null;
+  scaledScore: number | null;
+  grade: OETGrade;
+  /** True when `grade` is the best still possible, not the final grade. */
+  provisional: boolean;
+  missingItems: string[];
+  perCriterionScores: CriterionScore[];
+  firedRules: FiredRule[];
 }
 
 export interface AdditionalFlag {
   id: string;
   category: string;
   message: string;
-  priority: 'high' | 'medium' | 'low';
+  priority: FlagPriority;
 }
 
-export interface GradingResult {
-  /** Sum of the four linguistic bands (0-24). */
-  linguisticTotal: number;
-  linguisticMax: number;
-  /** Sum of the five clinical-communication bands (0-15). */
-  communicationTotal: number;
-  communicationMax: number;
-  /** Combined raw band total (0-39). */
-  rawTotal: number;
-  /** OET 0-500 scaled score. */
-  score: number;
-  grade: OetGrade;
-  outcome: Outcome;
-  firedRules: FiredRule[];
+export interface AssessmentReport {
+  grading: GradingResult;
   additionalFlags: AdditionalFlag[];
   timestamp: string;
 }
-
-// ──────────────────────────────────────────────
-// Step configuration
-// ──────────────────────────────────────────────
 
 export interface StepConfig {
   number: number;
   title: string;
   shortTitle: string;
-  section: keyof AssessmentData;
+  section: string;
 }

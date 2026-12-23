@@ -11,8 +11,8 @@ GRACE engine from the HTML front-end.
       creatinine unit normalization, preserving the exact lookup logic
 - [x] Vitest tests covering each band-lookup boundary (age, heart rate, systolic
       BP, creatinine), the Killip and yes/no contributors, the mortality-band
-      boundaries (88/89, 108/109, 118/119, 140/141), µmol/L normalization, the
-      max-band rule, and flagged-issue detection
+      boundaries (108/109, 140/141), µmol/L normalization, partly answered
+      forms, and flagged-issue detection
 - [x] id-keyed Svelte 5 store with in-place `deepAssign` + localStorage
       (`grace-score-for-acute-coronary-syndrome.front-end-with-svelte.<id>.v1`)
 - [x] Seven wizard step components + live per-variable point read-outs and a

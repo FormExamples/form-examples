@@ -8,7 +8,11 @@
     priorityLabel,
     priorityColor,
     subscoreColor,
-    targetLabel,
+    completenessNote,
+    news2Text,
+    noDiscriminatorText,
+    priorityText,
+    targetText,
     careSettingLabel,
     arrivalModeLabel,
     ageBandLabel,
@@ -126,13 +130,15 @@
       class="mb-6 rounded-xl border-2 p-6 text-center {priorityLevelColor(result.priorityLevel)}"
     >
       <div class="text-3xl font-bold">
-        Priority {result.priorityLevel} — {result.priorityName}
+        {priorityText(result)}
       </div>
       <div class="mt-2 text-sm font-semibold">
-        {result.priorityColour.toUpperCase()} · {targetLabel(result.priorityLevel)}
+        {result.priorityColour ? `${result.priorityColour.toUpperCase()} · ` : ''}{targetText(
+          result
+        )}
       </div>
       <div class="mt-2 text-sm opacity-75">
-        Supporting NEWS2 aggregate {result.news2Total} · generated
+        Supporting NEWS2 aggregate: {news2Text(result)} · generated
         {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
@@ -141,8 +147,8 @@
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-2 text-lg font-bold text-base-content">Classification basis</h2>
       <p class="text-sm text-base-content/80">
-        The priority level is the most urgent (lowest) level any finding forces; missing vital signs
-        never lower the category.
+        The priority level is the most urgent (lowest) level any finding forces. Standard and
+        Non-urgent need every finding to be recorded.
       </p>
       {#if result.firedDiscriminators.length > 0}
         <ul class="mt-3 space-y-1 text-sm">
@@ -155,14 +161,11 @@
         </ul>
       {:else}
         <p class="mt-3 text-sm text-base-content/70">
-          No discriminators fired — default {result.priorityName} category.
+          {noDiscriminatorText(result)}
         </p>
       {/if}
-      {#if !result.complete}
-        <p class="mt-3 text-sm text-error">
-          Note: one or more core observations were not recorded — the supporting NEWS2 aggregate may
-          understate risk.
-        </p>
+      {#if completenessNote(result)}
+        <p class="mt-3 text-sm text-error">{completenessNote(result)}</p>
       {/if}
     </div>
 
@@ -256,6 +259,10 @@
         <div>
           <span class="font-medium text-base-content/70">Triaged at:</span>
           {data.context.triagedAt || 'N/A'}
+        </div>
+        <div>
+          <span class="font-medium text-base-content/70">Glasgow Coma Scale:</span>
+          {data.vitals.glasgowComaScale === null ? 'N/A' : `${data.vitals.glasgowComaScale}/15`}
         </div>
         <div>
           <span class="font-medium text-base-content/70">Pain score:</span>

@@ -64,7 +64,8 @@ flags:
 - **Findings suggesting urosepsis or visible haematuria** — escalate and consider
   onward referral.
 
-Choose the least-urgent band only when no rule fires.
+Choose the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Result fields
 

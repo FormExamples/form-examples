@@ -11,7 +11,7 @@
 
 /**
  * @typedef {'yes' | 'no' | ''} YesNo
- * @typedef {'low' | 'moderate' | 'high'} RiskLevel
+ * @typedef {'low' | 'moderate' | 'high' | ''} RiskLevel
  */
 
 /**
@@ -197,12 +197,13 @@
  * @property {string} id
  * @property {string} category
  * @property {string} message
- * @property {'urgent' | 'high' | 'medium' | 'low'} priority
+ * @property {'critical' | 'high' | 'medium' | 'low'} priority
  */
 
 /**
  * @typedef {Object} GradingResult
- * @property {RiskLevel} riskLevel
+ * @property {RiskLevel} riskLevel  '' while unanswered questions could raise it.
+ * @property {boolean} provisional   The level is a minimum.
  * @property {number} answeredCount
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
@@ -376,12 +377,13 @@ function bmiCategory(bmi) {
 /** Calculate age from date of birth (yyyy-mm-dd). Returns null if invalid. */
 function calculateAge(dateOfBirth) {
   if (!dateOfBirth) return null;
-  const dob = new Date(dateOfBirth);
-  if (isNaN(dob.getTime())) return null;
-  const now = new Date();
-  let age = now.getFullYear() - dob.getFullYear();
-  const monthDiff = now.getMonth() - dob.getMonth();
-  if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < dob.getDate())) {
+  const birth = new Date(dateOfBirth);
+  if (isNaN(birth.getTime())) return null;
+  const today = new Date();
+  // A date-only string is read as UTC midnight, so read its parts in UTC too.
+  let age = today.getFullYear() - birth.getUTCFullYear();
+  const m = today.getMonth() - birth.getUTCMonth();
+  if (m < 0 || (m === 0 && today.getDate() < birth.getUTCDate())) {
     age--;
   }
   return age >= 0 && age < 130 ? age : null;
@@ -392,7 +394,8 @@ function calculateEdd(lmp) {
   if (!lmp) return '';
   const d = new Date(lmp);
   if (isNaN(d.getTime())) return '';
-  d.setDate(d.getDate() + 280);
+  // Count in UTC days: local days would lose one across the clock change.
+  d.setUTCDate(d.getUTCDate() + 280);
   return d.toISOString().slice(0, 10);
 }
 

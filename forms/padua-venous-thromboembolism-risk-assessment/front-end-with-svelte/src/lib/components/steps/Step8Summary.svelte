@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculatePaduaGrade } from '#lib/engine/padua-grader.js';
-  import { riskBandLabel, riskBandColor, prophylaxisLabel } from '#lib/engine/utils.js';
+  import { riskBandLabel, riskBandColor, prophylaxisText, scoreText } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -18,7 +18,7 @@
 
   <Field label="Live Padua score">
     <span class="inline-flex flex-wrap items-center gap-3">
-      <strong class="text-lg text-base-content">{grade.paduaScore} of 20</strong>
+      <strong class="text-lg text-base-content">{scoreText(grade)}</strong>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {riskBandColor(
           grade.riskBand
@@ -27,7 +27,7 @@
         {riskBandLabel(grade.riskBand)}
       </span>
       <span class="text-sm text-base-content/70">
-        {prophylaxisLabel(grade.prophylaxisRecommendation)}
+        {prophylaxisText(grade)}
       </span>
     </span>
   </Field>

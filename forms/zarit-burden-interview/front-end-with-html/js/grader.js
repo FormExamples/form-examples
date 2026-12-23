@@ -7,7 +7,7 @@ import { activeItemNumbers, maxScoreFor, ratingValue, zaritItems } from './rules
 //
 // Grading algorithm (spec §4):
 //   activeItems = instrumentForm == 'zbi12' ? SHORT_FORM_ITEMS : ALL_22_ITEMS
-//   totalScore  = sum(item[i] for i in activeItems where item[i] != null)  // missing -> 0
+//   totalScore  = sum(item[i] for i in activeItems), or null while one is blank
 //   maxScore    = instrumentForm == 'zbi12' ? 48 : 88
 //
 //   ZBI-22 band (total 0..88):
@@ -19,9 +19,8 @@ import { activeItemNumbers, maxScoreFor, ratingValue, zaritItems } from './rules
 //     0..16  -> 'lower'   (below the high-burden cut-off)
 //     17..48 -> 'high'    (>= 17)
 //
-// A missing item rating contributes 0 to the total (absent, not zero-burden)
-// and `flags.js` raises a data-completeness flag separately, so the total can
-// understate burden. The band is derived from the total only; flagged issues
+// With an item blank there is no total, and the reassuring band is withheld
+// (spec §4). The band is derived from the total only; flagged issues
 // (see `flags.js`) are computed independently and may fire on individual items.
 
 /**
@@ -49,8 +48,8 @@ function burdenBandFor(totalScore, instrumentForm) {
 /**
  * Compute the full ZBI grade for the supplied assessment data.
  * @param {AssessmentData} data
- * @returns {{ itemRatings: (number | null)[], totalScore: number,
- *             maxScore: 88 | 48, burdenBand: Band, firedItems: FiredItem[] }}
+ * @returns {{ itemRatings: (number | null)[], answeredTotal: number, totalScore: number | null,
+ *             maxScore: 88 | 48, burdenBand: Band, provisional: boolean, firedItems: FiredItem[] }}
  */
 function calculateZaritGrade(data) {
   const instrumentForm = data.context.instrumentForm === 'zbi12'
@@ -65,14 +64,23 @@ function calculateZaritGrade(data) {
   );
 
   // Total: sum answered ratings over the active item set; missing contributes 0.
-  let totalScore = 0;
+  let answeredTotal = 0;
   zaritItems.forEach((item, i) => {
     if (!active.has(item.number)) return;
     const r = itemRatings[i];
-    if (r !== null) totalScore += r;
+    if (r !== null) answeredTotal += r;
   });
 
-  const burdenBand = burdenBandFor(totalScore, instrumentForm);
+  // Every item adds burden, so blank items can only raise the total. The answered
+  // items give the lowest total still possible: its band is shown as "at least",
+  // unless it is the reassuring one, which is withheld.
+  const missing = activeItemNumbers(instrumentForm).filter((n) => itemRatings[n - 1] === null);
+  const complete = missing.length === 0;
+  const totalScore = complete ? answeredTotal : null;
+  const lowestBand = burdenBandFor(answeredTotal, instrumentForm);
+  const reassuring = lowestBand === 'little-or-none' || lowestBand === 'lower';
+  const provisional = !complete && !reassuring;
+  const burdenBand = complete || provisional ? lowestBand : '';
 
   /** @type {FiredItem[]} */
   const firedItems = [];
@@ -95,14 +103,15 @@ function calculateZaritGrade(data) {
   });
 
   // Total audit row.
+  const formName = instrumentForm === 'zbi12' ? 'ZBI-12' : 'ZBI-22';
   firedItems.push({
     id: 'R-TOTAL-SCORE',
     parameter: 'total',
-    points: totalScore,
+    points: answeredTotal,
     category: 'total-score',
-    description:
-      `Summed ${instrumentForm === 'zbi12' ? 'ZBI-12' : 'ZBI-22'} total ` +
-      `${totalScore} of ${maxScore}`
+    description: complete
+      ? `Summed ${formName} total ${answeredTotal} of ${maxScore}`
+      : `Answered ${formName} items sum to ${answeredTotal}; ${missing.length} unanswered, so there is no total`
   });
 
   // Band audit row.
@@ -111,10 +120,14 @@ function calculateZaritGrade(data) {
     parameter: 'band',
     points: 0,
     category: 'band-threshold',
-    description: `Burden band derived from total: ${burdenBand}`
+    description: complete
+      ? `Burden band derived from total: ${burdenBand}`
+      : provisional
+        ? `Burden band from the answered items: at least ${burdenBand}`
+        : 'Burden band withheld until every item is answered'
   });
 
-  return { itemRatings, totalScore, maxScore, burdenBand, firedItems };
+  return { itemRatings, answeredTotal, totalScore, maxScore, burdenBand, provisional, firedItems };
 }
 
 export { burdenBandFor, calculateZaritGrade };

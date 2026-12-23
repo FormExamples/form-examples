@@ -138,8 +138,15 @@
 /**
  * @typedef {Object} GradingResult
  * @property {string} riskCategory
- * @property {number} tenYearRiskPercent
- * @property {number} thirtyYearRiskPercent
+ * @property {boolean} provisional
+ * @property {number | null} tenYearRiskPercent
+ * @property {number | null} tenYearAscvdPercent
+ * @property {number | null} tenYearHeartFailurePercent
+ * @property {number | null} thirtyYearRiskPercent
+ * @property {number | null} thirtyYearAscvdPercent
+ * @property {number | null} thirtyYearHeartFailurePercent
+ * @property {string[]} missingItems
+ * @property {string[]} notApplicable
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp
@@ -251,11 +258,6 @@ function isSmoker(status) {
   return lower === 'current' || lower === 'yes' || lower === 'currentsmoker';
 }
 
-/** Check if the assessment is likely a draft (missing key required fields). */
-function isLikelyDraft(data) {
-  return data.demographics.age === null && data.demographics.sex === '';
-}
-
 /**
  * Convert HbA1c from mmol/mol to percent if needed.
  * If unit is "mmolMol", converts using IFCC formula: % = (mmol/mol / 10.929) + 2.15
@@ -269,109 +271,27 @@ function hba1cToPercent(value, unit) {
   return value;
 }
 
-/**
- * Estimate 10-year CVD risk using a point-based scoring system
- * that approximates the PREVENT Base model outcomes.
- * Mirrors the Svelte engine's utils.estimateTenYearRisk().
- */
-function estimateTenYearRisk(data) {
-  const age = data.demographics.age;
-  if (age === null || age === undefined) return 0.0;
-
-  const isMale = String(data.demographics.sex || '').toLowerCase() === 'male';
-
-  let points;
-  if (isMale) {
-    if (age >= 75) points = 16.0;
-    else if (age >= 70) points = 14.0;
-    else if (age >= 65) points = 12.0;
-    else if (age >= 60) points = 10.0;
-    else if (age >= 55) points = 8.0;
-    else if (age >= 50) points = 6.0;
-    else if (age >= 45) points = 4.0;
-    else if (age >= 40) points = 2.0;
-    else points = 0.0;
-  } else {
-    if (age >= 75) points = 13.0;
-    else if (age >= 70) points = 11.0;
-    else if (age >= 65) points = 9.0;
-    else if (age >= 60) points = 7.0;
-    else if (age >= 55) points = 5.0;
-    else if (age >= 50) points = 4.0;
-    else if (age >= 45) points = 2.0;
-    else if (age >= 40) points = 1.0;
-    else points = 0.0;
-  }
-
-  const tc = data.cholesterolLipids.totalCholesterol;
-  if (tc !== null && tc !== undefined) {
-    if (tc >= 280.0) points += 3.0;
-    else if (tc >= 240.0) points += 2.0;
-    else if (tc >= 200.0) points += 1.0;
-  }
-
-  const hdl = data.cholesterolLipids.hdlCholesterol;
-  if (hdl !== null && hdl !== undefined) {
-    if (hdl < 35.0) points += 3.0;
-    else if (hdl < 40.0) points += 2.0;
-    else if (hdl < 50.0) points += 1.0;
-    else if (hdl >= 60.0) points -= 1.0;
-  }
-
-  const sbp = data.bloodPressure.systolicBp;
-  if (sbp !== null && sbp !== undefined) {
-    if (sbp >= 180.0) points += 5.0;
-    else if (sbp >= 160.0) points += 4.0;
-    else if (sbp >= 140.0) points += 3.0;
-    else if (sbp >= 130.0) points += 2.0;
-    else if (sbp >= 120.0) points += 1.0;
-  }
-
-  if (data.metabolicHealth.hasDiabetes === 'yes') points += 3.0;
-  if (isSmoker(data.smokingHistory.smokingStatus)) points += 3.0;
-
-  const egfr = data.renalFunction.egfr;
-  if (egfr !== null && egfr !== undefined) {
-    if (egfr < 30.0) points += 4.0;
-    else if (egfr < 45.0) points += 3.0;
-    else if (egfr < 60.0) points += 2.0;
-    else if (egfr < 90.0) points += 1.0;
-  }
-
-  const bmi = (data.metabolicHealth.bmi !== null && data.metabolicHealth.bmi !== undefined)
-    ? data.metabolicHealth.bmi
-    : calculateBmi(data.demographics.heightCm, data.demographics.weightKg);
-  if (bmi !== null && bmi !== undefined) {
-    if (bmi >= 35.0) points += 3.0;
-    else if (bmi >= 30.0) points += 2.0;
-    else if (bmi >= 25.0) points += 1.0;
-  }
-
-  if (data.bloodPressure.onAntihypertensive === 'yes') points += 1.0;
-  if (data.cholesterolLipids.onStatin === 'yes') points += 0.5;
-
-  let risk = 0.5 * Math.exp(0.18 * points);
-  risk = Math.round(risk * 10.0) / 10.0;
-  return Math.max(0.1, Math.min(95.0, risk));
-}
-
-/** Estimate 30-year risk from 10-year risk. */
-function estimateThirtyYearRisk(tenYear) {
-  let thirty = tenYear * 2.5;
-  thirty = Math.round(thirty * 10.0) / 10.0;
-  return Math.min(95.0, thirty);
-}
-
 /** Returns a human-readable label for a risk category. */
-function riskCategoryLabel(level) {
+function riskCategoryLabel(level, provisional = false) {
+  if (provisional) return `At least ${riskCategoryLabel(level)} (provisional)`;
   switch (level) {
     case 'low': return 'Low Risk';
     case 'borderline': return 'Borderline Risk';
     case 'intermediate': return 'Intermediate Risk';
     case 'high': return 'High Risk';
-    case 'draft': return 'Draft';
-    default: return 'Unknown';
+    default: return 'Incomplete';
   }
+}
+
+/** The category of an estimate as the report shows it. */
+function riskCategoryText(risk) {
+  if (risk.notApplicable.length > 0) return 'Not calculated';
+  return riskCategoryLabel(risk.riskCategory, risk.provisional);
+}
+
+/** A percentage as the report shows it. */
+function percentText(percent) {
+  return percent === null ? 'Not calculated' : `${percent.toFixed(1)}%`;
 }
 
 /** CSS class name suffix for a risk category badge. */
@@ -381,9 +301,8 @@ function riskCategoryClass(level) {
     case 'borderline': return 'risk-borderline';
     case 'intermediate': return 'risk-intermediate';
     case 'high': return 'risk-high';
-    case 'draft': return 'risk-draft';
     default: return 'risk-draft';
   }
 }
 
-export { emptyAssessment, calculateBmi, isSmoker, isLikelyDraft, hba1cToPercent, estimateTenYearRisk, estimateThirtyYearRisk, riskCategoryLabel, riskCategoryClass };
+export { emptyAssessment, calculateBmi, isSmoker, hba1cToPercent, riskCategoryLabel, riskCategoryText, percentText, riskCategoryClass };

@@ -14,9 +14,9 @@ pub struct Model {
     pub id: Uuid,
     #[serde(skip)]
     pub deleted_at: Option<DateTimeWithTimeZone>,
-    pub balance_score: i32,
-    pub gait_score: i32,
-    pub total_tinetti_score: i32,
+    pub balance_score: Option<i32>,
+    pub gait_score: Option<i32>,
+    pub total_tinetti_score: Option<i32>,
     pub fall_risk_category: String,
     pub tug_time_seconds: Option<f64>,
     pub tug_risk_category: String,

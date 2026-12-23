@@ -39,6 +39,34 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 See [`index.md`](../index.md) for the scoring instrument, ranges, and categories applicable to this form.
 
+### Incomplete reports
+
+A blank or partly filled report must not say that the test was normal. This
+rule is the same in every `-test-result` form, and follows [incomplete
+assessments](../../../spec/incomplete-assessment/index.md). In this form, a
+normal result rests on:
+
+- specimen condition
+- result values
+- overall result status
+- findings narrative
+- impression
+
+While any of these is missing:
+
+- a normal classification, a severity of none, its reporting category, routine
+  follow-up (urgency, timeframe and action) and the recommendation are
+  withheld: each is empty, and shown as "Incomplete";
+- an abnormal or critical finding is still classified, graded and escalated at
+  once, and is provisional ("at least");
+- the flag `F-INCOMPLETE-REPORT-001` (medium) names the missing items.
+
+Clinical history, comparison with earlier results and similar context lower the
+completeness score, but do not hold back the result. Inconclusive is a recorded
+outcome, not a synonym for blank: a specimen with a quality problem with no
+impression is inconclusive even beside an abnormal value, which may be an
+artefact of the specimen. Severity, follow-up and flags still show that value.
+
 `gradeFollowUp`'s isolated-APTT-prolongation branch (R-FU-RECOMMENDED-03, the more specific mixing-studies/factor-work-up recommendation) was dead code: `gradeSeverity` always grades an isolated APTT prolongation 'moderate', so the generic `severity === 'moderate'` branch (R-FU-RECOMMENDED-01) was checked first in `gradeFollowUp` and always intercepted before the dedicated branch could run. Fixed by reordering the isolated-APTT check ahead of the generic moderate-severity check in both `js/rules.js` and `src/lib/engine/follow-up-rules.ts`. Fixed 2026-09-06; previously verified and documented (not silently patched) in `examples/personas.json`.
 
 ## 4. Inputs and outputs

@@ -16,7 +16,7 @@ pub struct Model {
     pub deleted_at: Option<DateTimeWithTimeZone>,
     pub serum_creatinine_mg_dl: Option<f64>,
     pub egfr_ml_min_1_73m2: Option<f64>,
-    pub g_stage: String,
+    pub g_stage: Option<String>,
     pub g_stage_label: String,
     pub graded_at: DateTimeWithTimeZone,
     pub estimated_glomerular_filtration_rate_calculator_id: Uuid,

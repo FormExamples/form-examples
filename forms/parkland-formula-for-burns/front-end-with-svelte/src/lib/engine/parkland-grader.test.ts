@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { calculateParkland, roundOne, computeHoursSinceInjury } from './parkland-grader';
 import { detectFlaggedIssues } from './flagged-issues';
+import { firstRateText, urineTargetText } from './result-text';
 import type { AssessmentData } from './types';
 
 /**
@@ -81,7 +82,7 @@ describe('parkland-formula engine', () => {
     expect(r.flaggedIssues.some((f) => f.id === 'F-RESUSCITATION-OVERDUE-001')).toBe(true);
   });
 
-  it('derives the 0.5-1.0 mL/kg/h urine-output target from weight', () => {
+  it('derives the adult 0.5–1.0 mL/kg/h urine-output target from weight', () => {
     const r = calculateParkland(createResuscitationPatient());
     expect(r.targetUrineOutputLowMlPerHour).toBe(35);
     expect(r.targetUrineOutputHighMlPerHour).toBe(70);
@@ -97,21 +98,60 @@ describe('parkland-formula engine', () => {
     expect(r.status).toBe('incomplete');
   });
 
-  it('defaults remainingFirst8hHours to 8 when no injury time is set', () => {
+  it.each(['injury', 'assessment'])('withholds the first-phase rate without the %s time', (t) => {
     const d = createResuscitationPatient();
-    d.injury.injuryAt = '';
+    if (t === 'injury') d.injury.injuryAt = '';
+    else d.context.assessedAt = '';
     const r = calculateParkland(d);
     expect(r.hoursSinceInjury).toBeNull();
-    expect(r.remainingFirst8hHours).toBe(8);
-    // 4200 / 8 = 525 mL/h.
-    expect(r.first8hRateMlPerHour).toBe(525);
+    expect(r.remainingFirst8hHours).toBeNull();
+    expect(r.first8hRateMlPerHour).toBeNull();
+    expect(firstRateText(r)).toBe('Incomplete');
+    expect(r.status).toBe('incomplete');
+    // The volumes do not depend on the times.
+    expect(r.total24hVolumeMl).toBe(8400);
+    const flag = r.flaggedIssues.find((f) => f.id === 'F-INCOMPLETE-DATA-001');
+    expect(flag?.description).toContain(`time of ${t}`);
   });
 
-  it('rounds to one decimal place and clamps elapsed time to non-negative', () => {
+  it('withholds the rate when the assessment is before the injury', () => {
+    const d = createResuscitationPatient();
+    d.context.assessedAt = '2026-06-20T08:00';
+    const r = calculateParkland(d);
+    expect(r.first8hRateMlPerHour).toBeNull();
+    expect(r.flaggedIssues.some((f) => f.id === 'F-INCOMPLETE-DATA-001')).toBe(true);
+  });
+
+  it('uses a 1.0 mL/kg/h urine-output target for a child', () => {
+    const d = createResuscitationPatient();
+    d.identification.ageBand = 'child';
+    d.weight.weightKg = 18;
+    const r = calculateParkland(d);
+    expect(r.targetUrineOutputLowMlPerHour).toBe(18);
+    expect(r.targetUrineOutputHighMlPerHour).toBe(18);
+    expect(urineTargetText(r, 'child')).toBe('18 mL/h (1.0 mL/kg/h)');
+  });
+
+  it('withholds the urine-output target when the age band is blank', () => {
+    const d = createResuscitationPatient();
+    d.identification.ageBand = '';
+    const r = calculateParkland(d);
+    expect(r.targetUrineOutputLowMlPerHour).toBeNull();
+    expect(urineTargetText(r, '')).toBe('Incomplete');
+  });
+
+  it('raises the overdue flag at exactly 8 h, when the window closes', () => {
+    const d = createResuscitationPatient();
+    d.injury.injuryAt = '2026-06-20T03:00';
+    const r = calculateParkland(d);
+    expect(r.status).toBe('overdue');
+    expect(r.flaggedIssues.some((f) => f.id === 'F-RESUSCITATION-OVERDUE-001')).toBe(true);
+  });
+
+  it('rounds to one decimal place and rejects times that are out of order', () => {
     expect(roundOne(262.55)).toBe(262.6);
     expect(roundOne(null)).toBeNull();
-    // Assessment before injury clamps to 0.
-    expect(computeHoursSinceInjury('2026-06-20T09:00', '2026-06-20T08:00')).toBe(0);
+    expect(computeHoursSinceInjury('2026-06-20T09:00', '2026-06-20T08:00')).toBeNull();
     expect(computeHoursSinceInjury('', '2026-06-20T08:00')).toBeNull();
   });
 });
@@ -123,18 +163,42 @@ describe('parkland flagged-issue detection', () => {
     expect(flags.some((f) => f.id === 'F-INCOMPLETE-DATA-001')).toBe(true);
   });
 
-  it('raises the adult major-burn referral flag at or above 15% TBSA', () => {
-    const d = createResuscitationPatient(); // 30% adult
-    const flags = detectFlaggedIssues(d, { total24hVolumeMl: 8400, hoursSinceInjury: 2 });
-    expect(flags.some((f) => f.id === 'F-MAJOR-BURN-REFERRAL-001')).toBe(true);
+  it.each([
+    ['adult', 2.9, false],
+    ['adult', 3, true],
+    ['child', 1.9, false],
+    ['child', 2, true],
+    ['', 2, true]
+  ] as const)('referral: age band "%s", %s%% TBSA -> %s', (ageBand, tbsa, expected) => {
+    const d = createResuscitationPatient();
+    d.identification.ageBand = ageBand;
+    d.burn.tbsaPercent = tbsa;
+    const ids = calculateParkland(d).flaggedIssues.map((f) => f.id);
+    expect(ids.includes('F-MAJOR-BURN-REFERRAL-001')).toBe(expected);
+    // Below the size at which formal resuscitation starts, the plan says so.
+    expect(ids).toContain('F-BELOW-FLUID-THRESHOLD-001');
   });
 
-  it('uses the lower 10% child threshold for the referral flag', () => {
+  it.each([
+    ['adult', 14.9, false],
+    ['adult', 15, true],
+    ['child', 9.9, false],
+    ['child', 10, true]
+  ] as const)('formal resuscitation: %s, %s%% TBSA -> %s', (ageBand, tbsa, expected) => {
     const d = createResuscitationPatient();
-    d.identification.ageBand = 'child';
-    d.burn.tbsaPercent = 12; // below adult 15, at/above child 10
-    const flags = detectFlaggedIssues(d, { total24hVolumeMl: 4800, hoursSinceInjury: 1 });
-    expect(flags.some((f) => f.id === 'F-MAJOR-BURN-REFERRAL-001')).toBe(true);
+    d.identification.ageBand = ageBand;
+    d.burn.tbsaPercent = tbsa;
+    const ids = calculateParkland(d).flaggedIssues.map((f) => f.id);
+    expect(ids.includes('F-RESUSCITATION-INDICATED-001')).toBe(expected);
+    expect(ids.includes('F-BELOW-FLUID-THRESHOLD-001')).toBe(!expected);
+  });
+
+  it('refers a circumferential burn of any size', () => {
+    const d = createResuscitationPatient();
+    d.burn.tbsaPercent = 1;
+    d.features.circumferentialOrDeep = 'yes';
+    const ids = calculateParkland(d).flaggedIssues.map((f) => f.id);
+    expect(ids).toContain('F-MAJOR-BURN-REFERRAL-001');
   });
 
   it('raises inhalation, escharotomy and special-mechanism flags from features', () => {

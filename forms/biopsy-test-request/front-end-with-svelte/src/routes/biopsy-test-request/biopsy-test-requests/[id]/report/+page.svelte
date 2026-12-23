@@ -15,7 +15,8 @@
     biopsySiteLabel,
     biopsyMethodLabel,
     indicationLabel,
-    calculateAge
+    calculateAge,
+    atLeast
   } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
@@ -101,7 +102,9 @@
         <div class="text-sm font-semibold text-base-content/70">A · Appropriateness</div>
         <div class="mt-2 flex items-center gap-3">
           <span class="text-2xl font-bold text-base-content">
-            {result.appropriatenessScore}<span class="text-base font-normal text-base-content/60">
+            {result.appropriatenessScore ?? '–'}<span
+              class="text-base font-normal text-base-content/60"
+            >
               / 9
             </span>
           </span>
@@ -122,7 +125,7 @@
               result.bleedingRiskBand
             )}"
           >
-            {bleedingRiskLabel(result.bleedingRiskBand)}
+            {atLeast(bleedingRiskLabel(result.bleedingRiskBand), result.provisional)}
           </span>
         </div>
         <p class="mt-2 text-sm text-base-content/70">{result.anticoagulantAction}</p>

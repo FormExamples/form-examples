@@ -7,7 +7,30 @@ const NDI_FIELDS = [
   'concentration', 'work', 'driving', 'sleeping', 'recreation'
 ];
 
+/** The published method accepts at most this many unanswered sections. */
+const NDI_MAX_UNANSWERED = 2;
+
+const BAND_LABEL = {
+  'no-disability': 'No disability',
+  mild: 'Mild disability',
+  moderate: 'Moderate disability',
+  severe: 'Severe disability',
+  complete: 'Complete disability'
+};
+
+/** The published bands, which are cut on the 0-50 score and not on the percentage. */
+function bandForScore(score) {
+  if (score < 5) return 'no-disability';
+  if (score < 15) return 'mild';
+  if (score < 25) return 'moderate';
+  if (score < 35) return 'severe';
+  return 'complete';
+}
+
 /**
+ * One or two unanswered sections are allowed: the score is scaled to 50. With
+ * more missing there is no percentage, and a band appears only when the answers
+ * already reach mild disability; it is then the least it can be (provisional).
  * @param {Record<string, number|null>} data - NdiResponse
  */
 function computeNdi(data) {
@@ -17,20 +40,33 @@ function computeNdi(data) {
 
   const rawScore = answered.reduce((a, b) => a + b, 0);
   const answeredSections = answered.length;
-  const percentageScore = answeredSections === 0
-    ? null
-    : (rawScore / (5 * answeredSections)) * 100;
 
-  let band = '';
-  if (percentageScore !== null) {
-    if (percentageScore < 5) band = 'no-disability';
-    else if (percentageScore < 15) band = 'mild';
-    else if (percentageScore < 25) band = 'moderate';
-    else if (percentageScore < 35) band = 'severe';
-    else band = 'complete';
+  if (NDI_FIELDS.length - answeredSections > NDI_MAX_UNANSWERED) {
+    const least = bandForScore(rawScore);
+    const provisional = least !== 'no-disability';
+    return {
+      rawScore,
+      answeredSections,
+      percentageScore: null,
+      band: provisional ? least : '',
+      provisional
+    };
   }
 
-  return { rawScore, answeredSections, percentageScore, band };
+  const percentageScore = (rawScore / (5 * answeredSections)) * 100;
+  return {
+    rawScore,
+    answeredSections,
+    percentageScore,
+    band: bandForScore(percentageScore / 2),
+    provisional: false
+  };
 }
 
-export { computeNdi, NDI_FIELDS };
+/** Display text for an NDI result's band. */
+function ndiBandLabel(ndi) {
+  if (!ndi.band) return 'Incomplete';
+  return (ndi.provisional ? 'At least: ' : '') + BAND_LABEL[ndi.band];
+}
+
+export { computeNdi, ndiBandLabel, NDI_FIELDS, NDI_MAX_UNANSWERED };

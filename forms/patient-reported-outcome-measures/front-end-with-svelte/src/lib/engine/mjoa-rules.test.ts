@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeMjoa } from './mjoa-rules';
+import { computeMjoa, mjoaBandLabel } from './mjoa-rules';
 import type { MjoaResponse } from './types';
 
 function emptyMjoa(): MjoaResponse {
@@ -89,6 +89,17 @@ describe('computeMjoa', () => {
     const result = computeMjoa(data);
     expect(result.totalScore).toBeNull();
     expect(result.band).toBe('');
+  });
+
+  it('shows a moderate or severe band that no missing answer can improve', () => {
+    const data = emptyMjoa();
+    data.motorArms = 1;
+    data.motorLegs = 1;
+    // Best possible: 1 + 1 + 2 + 2 + 2 + 3 = 11, still severe.
+    const result = computeMjoa(data);
+    expect(result.totalScore).toBeNull();
+    expect(result.band).toBe('severe');
+    expect(mjoaBandLabel(result)).toBe('At least: Severe myelopathy');
   });
 
   it('returns null when nothing at all is answered', () => {

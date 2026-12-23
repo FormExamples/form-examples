@@ -16,7 +16,7 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  news2Score: number;
+  news2Score: number | null;
   news2Response: NEWS2ClinicalResponse;
   mtsCategory: MTSCategory;
   chiefComplaint: string;

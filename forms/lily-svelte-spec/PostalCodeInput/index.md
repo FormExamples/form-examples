@@ -16,8 +16,6 @@ A headless text input for postal or ZIP codes. Renders a native `<input type="te
 - Exposes `bind:value` for two-way data binding.
 - Forwards `required`, `disabled`, and all other attributes onto the `<input>`.
 
-A form reset restores the initial text and updates `bind:value`. Supply `defaultValue` for a different reset value. Cancelling a reset preserves the edit.
-
 ## When to use it
 
 - Address forms, checkout, and shipping calculators.
@@ -41,7 +39,7 @@ import PostalCodeInput from './PostalCodeInput.svelte';
 ## Props
 
 - `class` (`className`): string, default `""`. CSS class appended to `postal-code-input`.
-- `label`: string, optional with a visible label or `aria-labelledby`. Accessible name via `aria-label`.
+- `label`: string, required. Accessible name via `aria-label`.
 - `value`: string, default `""`. Bindable with `bind:value`.
 - `required`: boolean, default `false`.
 - `disabled`: boolean, default `false`.

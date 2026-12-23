@@ -1,6 +1,6 @@
 //! Axis C — request completeness.
 //!
-//! Ported from `front-end-with-svelte/src/lib/engine/completeness-rules.ts`.
+//! Matches `front-end-with-svelte/src/lib/engine/completeness-rules.ts`.
 //! Completeness is the weighted percentage (0–100, rounded) of mandatory
 //! request fields that are present.
 
@@ -9,7 +9,6 @@ use super::types::{CardiologyRequest, FiredRule};
 /// A mandatory request field, used to compute Axis C completeness.
 struct FieldCheck {
     rule_id: &'static str,
-    category: &'static str,
     label: &'static str,
     weight: i32,
     present: fn(&CardiologyRequest) -> bool,
@@ -19,60 +18,58 @@ struct FieldCheck {
 /// weighted highest (total weight = 14).
 const FIELDS: &[FieldCheck] = &[
     FieldCheck {
-        rule_id: "R-COMP-REASON-01",
-        category: "reason",
+        rule_id: "R-COMPLETE-REASON",
         label: "referral reason",
         weight: 3,
-        present: |r| !r.referral_reason.is_empty(),
+        present: |r| !r.referral_reason.trim().is_empty(),
     },
     FieldCheck {
-        rule_id: "R-COMP-QUESTION-01",
-        category: "clinical-question",
+        rule_id: "R-COMPLETE-CLINICAL-QUESTION",
         label: "clinical question",
         weight: 3,
         present: |r| !r.clinical_question.trim().is_empty(),
     },
     FieldCheck {
-        rule_id: "R-COMP-SERVICE-01",
-        category: "requested-service",
+        rule_id: "R-COMPLETE-SERVICE",
         label: "requested service",
         weight: 2,
-        present: |r| !r.requested_service.is_empty(),
+        present: |r| !r.requested_service.trim().is_empty(),
     },
     FieldCheck {
-        rule_id: "R-COMP-PATIENT-01",
-        category: "patient-identification",
-        label: "patient identification (NHS number)",
-        weight: 2,
+        rule_id: "R-COMPLETE-PATIENT-NAME",
+        label: "patient name",
+        weight: 1,
+        present: |r| !r.patient_name.trim().is_empty(),
+    },
+    FieldCheck {
+        rule_id: "R-COMPLETE-NHS-NUMBER",
+        label: "NHS number",
+        weight: 1,
         present: |r| !r.nhs_number.trim().is_empty(),
     },
     FieldCheck {
-        rule_id: "R-COMP-CLINICIAN-01",
-        category: "referring-clinician",
+        rule_id: "R-COMPLETE-DOB",
+        label: "date of birth",
+        weight: 1,
+        present: |r| !r.date_of_birth.trim().is_empty(),
+    },
+    FieldCheck {
+        rule_id: "R-COMPLETE-CLINICIAN",
         label: "referring clinician",
         weight: 1,
         present: |r| !r.referring_clinician.trim().is_empty(),
     },
     FieldCheck {
-        rule_id: "R-COMP-HISTORY-01",
-        category: "relevant-history",
-        label: "relevant history",
+        rule_id: "R-COMPLETE-REFERRAL-DATE",
+        label: "referral date",
         weight: 1,
-        present: |r| !r.relevant_history.trim().is_empty(),
+        present: |r| !r.referral_date.trim().is_empty(),
     },
     FieldCheck {
-        rule_id: "R-COMP-ECG-01",
-        category: "investigations",
-        label: "resting ECG",
+        rule_id: "R-COMPLETE-URGENCY",
+        label: "requested urgency",
         weight: 1,
-        present: |r| r.ecg_done,
-    },
-    FieldCheck {
-        rule_id: "R-COMP-CONTACT-01",
-        category: "referrer-contact",
-        label: "referrer contact details",
-        weight: 1,
-        present: |r| !r.requester_contact.trim().is_empty(),
+        present: |r| !r.urgency.trim().is_empty(),
     },
 ];
 
@@ -99,8 +96,8 @@ pub fn grade_completeness(r: &CardiologyRequest) -> Completeness {
             fired_rules.push(FiredRule::new(
                 field.rule_id,
                 "completeness",
-                field.category,
-                &format!("Mandatory field missing: {}.", field.label),
+                "missing-field",
+                &format!("Missing {}.", field.label),
             ));
         }
     }

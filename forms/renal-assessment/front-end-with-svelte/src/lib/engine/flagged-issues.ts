@@ -27,7 +27,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-K-001',
       category: 'Electrolytes',
       message: `SEVERE hyperkalemia (K+ ${k} mmol/L) - urgent ECG and emergency management indicated.`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   } else if (k !== null && k >= 6.0) {
     flags.push({
@@ -68,7 +68,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-EGFR-001',
       category: 'CKD Stage',
       message: `eGFR ${egfr} mL/min/1.73 m² (G5) - kidney failure; urgent nephrology referral and renal replacement therapy planning.`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   } else if (egfr !== null && egfr < 30) {
     flags.push({
@@ -147,7 +147,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Acute Kidney Injury',
       message:
         'Acute kidney injury superimposed on CKD - identify and reverse precipitants; hold nephrotoxins.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
   if (data.presentingSymptoms.reducedUrineOutput === 'yes') {
@@ -163,7 +163,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-UREMIA-001',
       category: 'Uremia',
       message: 'Confusion with advanced CKD - assess for uremic encephalopathy.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -173,7 +173,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-BP-001',
       category: 'Blood Pressure',
       message: `Severe hypertension (SBP ${sbp} mmHg) - urgent BP review.`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   } else if (sbp !== null && sbp >= 140) {
     flags.push({
@@ -302,8 +302,8 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // Sort: critical > high > medium > low
+  const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

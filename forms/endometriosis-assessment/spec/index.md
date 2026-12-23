@@ -23,11 +23,29 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - Stage II (Mild): 6-15 points
   - Stage III (Moderate): 16-40 points
   - Stage IV (Severe): >40 points
-- **Severity**:
-  - Mild: Stage I-II, manageable symptoms
-  - Moderate: Stage II-III, significant impact
-  - Severe: Stage III-IV, debilitating
-  - Critical: Bowel/urinary obstruction, fertility crisis
+- **Stage.** The revised ASRM stage is scored from what is seen at surgery
+  ([ASRM, 1997](https://pubmed.ncbi.nlm.nih.gov/9130884/)), so the engine reports only the
+  stage recorded there. It is `null`, shown as "Not staged", when none is recorded. No
+  stage or points are derived from symptoms.
+- **EHP-30.** Each of the five core domains has its own 0-100 score
+  ([Jones et al., 2001](https://doi.org/10.1016/s0029-7844(01)01433-8)); the EHP-30 has no
+  total. `ehp30Score` is this form's mean of the five domains, and is `null` until all five
+  are entered.
+- **Severity** is a band of this form, not part of either instrument. The first match wins:
+  - Critical: a grade 4 rule, rule grades above 40 in total, or stage IV
+  - Severe: a grade 3 rule, rule grades above 15 in total, stage III, or EHP-30 mean above 75
+  - Moderate: a grade 2 rule, rule grades above 5 in total, stage II, or EHP-30 mean above 50
+  - Mild: none of these, with every required answer given
+
+**Incomplete assessments.** Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer. The required
+answers are those that could raise the severity on their own (`missingSeverityAnswers` in
+`endo-rules`): period pain, flow and days off work, unless periods are absent; pelvic pain,
+dyspareunia and dyschezia; bowel and urinary symptoms; fertility; opioid and hormonal
+treatment; previous surgery; the EHP-30 domains; and work, sleep and mental health impact.
+Follow-up questions are required only when they apply. An AMH result and the stage at
+surgery are optional. While an answer is missing, "mild" is withheld (`''`, shown as
+"Incomplete") and a moderate or severe band is marked "at least" (`provisional`). The
+low-priority flag `FLAG-INCOMPLETE-001` names the missing answers.
 
 ## 4. Inputs and outputs
 

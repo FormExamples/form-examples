@@ -155,8 +155,12 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  hhiesScore: number;
+  /** null while the total is withheld. */
+  hhiesScore: number | null;
+  /** '' while the band is withheld. */
   hhiesCategory: string;
+  /** The score and band are the lowest still possible: questions are unanswered. */
+  provisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

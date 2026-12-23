@@ -284,3 +284,55 @@ describe('Additional Flags Detection', () => {
     expect(priorities).toEqual(sortedPriorities);
   });
 });
+
+describe('incomplete assessments', () => {
+  it('withholds ASA I while a scored question is unanswered', () => {
+    const data = createHealthyPatient();
+    data.respiratory.copd = '';
+    const result = calculateASA(data);
+    expect(result.asaGrade).toBeNull();
+    expect(result.provisional).toBe(false);
+    expect(result.missingItems).toEqual(['COPD']);
+    expect(detectAdditionalFlags(data).map((f) => f.message)).toEqual([
+      '1 scored question not answered: COPD'
+    ]);
+  });
+
+  it('gives the least possible grade when a condition has no detail', () => {
+    const data = createHealthyPatient();
+    data.hepatic.liverDisease = 'yes';
+    data.hepatic.cirrhosis = 'yes';
+    data.hepatic.childPughScore = '';
+    const result = calculateASA(data);
+    expect(result.asaGrade).toBe(3);
+    expect(result.provisional).toBe(true);
+  });
+
+  it('treats a recent heart attack with no week count as within 3 months', () => {
+    const data = createHealthyPatient();
+    data.cardiovascular.recentMI = 'yes';
+    expect(calculateASA(data).asaGrade).toBe(4);
+  });
+
+  it('grades a heart attack more than 3 months ago as ASA III', () => {
+    const data = createHealthyPatient();
+    data.cardiovascular.recentMI = 'yes';
+    data.cardiovascular.recentMIWeeks = 20;
+    expect(calculateASA(data).asaGrade).toBe(3);
+  });
+});
+
+describe('clot, infection and capacity flags', () => {
+  it('raises a flag for each', () => {
+    const data = createHealthyPatient();
+    data.haematological.personalVteHistory = 'yes';
+    data.haematological.familyVteHistory = 'yes';
+    data.demographics.mrsaHistory = 'yes';
+    data.cognitiveMentalHealth.dementiaDiagnosis = 'yes';
+    expect(detectAdditionalFlags(data).map((f) => f.id)).toEqual([
+      'FLAG-VTE-001',
+      'FLAG-COGNITIVE-001',
+      'FLAG-INFECTION-001'
+    ]);
+  });
+});

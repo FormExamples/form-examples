@@ -40,6 +40,7 @@ export function createDefaultRequest(): HolterRequest {
     cardiac: {
       knownArrhythmia: '',
       recentStrokeTia: false,
+      screenComplete: false,
       relevantMedications: ''
     },
     triage: {

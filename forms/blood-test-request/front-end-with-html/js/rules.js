@@ -65,13 +65,13 @@ function scoreAppropriateness(indication, panels) {
 
   if (!indication) {
     return {
-      score: 4,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: 'unspecified',
-        description: 'Primary indication not yet specified — provisional appropriateness.'
+        description: 'Primary indication not yet specified — appropriateness not scored.'
       }
     };
   }

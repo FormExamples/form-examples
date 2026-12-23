@@ -14,9 +14,9 @@ pub struct Model {
     pub id: Uuid,
     #[serde(skip)]
     pub deleted_at: Option<DateTimeWithTimeZone>,
-    pub gfr_category: String,
-    pub albuminuria_category: String,
-    pub kdigo_risk_zone: String,
+    pub gfr_category: Option<String>,
+    pub albuminuria_category: Option<String>,
+    pub kdigo_risk_zone: Option<String>,
     pub review_status: String,
     pub blood_pressure_target_systolic: Option<i32>,
     pub blood_pressure_target_diastolic: Option<i32>,

@@ -158,6 +158,13 @@
  */
 
 /**
+ * The clinician's own GAF rating. It is entered, never computed.
+ * @typedef {Object} GlobalFunctioning
+ * @property {number | null} gafScore
+ * @property {string} gafRationale
+ */
+
+/**
  * @typedef {Object} AssessmentData
  * @property {Demographics} demographics
  * @property {PresentingComplaint} presentingComplaint
@@ -170,6 +177,7 @@
  * @property {MedicalHistory} medicalHistory
  * @property {SocialHistory} socialHistory
  * @property {CapacityAndConsent} capacityAndConsent
+ * @property {GlobalFunctioning} globalFunctioning
  */
 
 /**
@@ -177,7 +185,6 @@
  * @property {string} id
  * @property {string} domain
  * @property {string} description
- * @property {number} scoreImpact
  */
 
 /**
@@ -185,12 +192,13 @@
  * @property {string} id
  * @property {string} category
  * @property {string} message
- * @property {'urgent' | 'high' | 'medium' | 'low'} priority
+ * @property {'high' | 'medium' | 'low'} priority
  */
 
 /**
  * @typedef {Object} GradingResult
- * @property {number} gafScore
+ * @property {number | null} gafScore - as rated by the clinician; null when not rated
+ * @property {string} gafBand - '91-100' down to '1-10', or '' when not rated
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp
@@ -308,12 +316,20 @@ function emptyAssessment() {
       powerOfAttorney: '',
       powerOfAttorneyDetails: '',
       treatmentPreferences: ''
+    },
+    globalFunctioning: {
+      gafScore: null,
+      gafRationale: ''
     }
   };
 }
 
+/** Shown wherever a GAF rating is missing. */
+const GAF_NOT_RECORDED = 'Incomplete - GAF not recorded';
+
 /** GAF full label (range and bracket name). */
 function gafScoreLabel(score) {
+  if (score === null) return GAF_NOT_RECORDED;
   if (score >= 91) return 'GAF 91-100 - Superior functioning';
   if (score >= 81) return 'GAF 81-90 - Absent/minimal symptoms';
   if (score >= 71) return 'GAF 71-80 - Transient/expectable reactions';
@@ -328,6 +344,7 @@ function gafScoreLabel(score) {
 
 /** GAF bracket short label. */
 function gafBracketLabel(score) {
+  if (score === null) return GAF_NOT_RECORDED;
   if (score >= 91) return 'Superior functioning';
   if (score >= 81) return 'Absent/minimal symptoms';
   if (score >= 71) return 'Transient/expectable reactions';
@@ -342,6 +359,7 @@ function gafBracketLabel(score) {
 
 /** Visual class name for the GAF score badge. */
 function gafBracketClass(score) {
+  if (score === null) return 'bracket-incomplete';
   if (score >= 81) return 'bracket-superior';
   if (score >= 61) return 'bracket-mild';
   if (score >= 41) return 'bracket-moderate';

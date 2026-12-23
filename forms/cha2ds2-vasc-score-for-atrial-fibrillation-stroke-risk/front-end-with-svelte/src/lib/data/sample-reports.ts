@@ -17,7 +17,7 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   careSetting: CareSetting;
-  cha2ds2VascScore: number;
+  cha2ds2VascScore: number | null;
   riskBand: RiskBand;
   anticoagulationFlag: boolean;
   flagCount: number;

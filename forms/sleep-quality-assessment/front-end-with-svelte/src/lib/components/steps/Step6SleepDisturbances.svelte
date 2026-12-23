@@ -70,4 +70,11 @@
     bind:value={s.otherDisturbances}
     placeholder="Describe any other reasons that have disturbed your sleep..."
   />
+
+  <RadioGroup
+    label="How often have these other reasons disturbed your sleep?"
+    name="otherDisturbancesFrequency"
+    options={frequencyOptions}
+    bind:value={s.otherDisturbancesFrequency}
+  />
 </Fieldset>

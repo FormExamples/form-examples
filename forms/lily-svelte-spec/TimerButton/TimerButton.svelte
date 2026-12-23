@@ -35,18 +35,16 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no styles -- consumer provides all styling
-    //   - Recomputes from the deadline after a throttled background tab catches up
+    //   - Counts with a 250 ms interval against Date.now(), so a throttled background tab catches up
     //   - Fires once; data-remaining-seconds is the only visual output
     //
     // References:
     //   - WCAG 2.2.1 Timing Adjustable: https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html
     //   - MDN <button>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button
 
-    import { buttonUnavailable, disabledActivation } from "../Button/disabled-activation";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
-    import { buttonCountdown, countdownSeconds } from "../button-countdown";
-    import { untrack, type Snippet } from "svelte";
+    import { onMount, type Snippet } from "svelte";
     let {
         class: className = "",
         live = "polite",
@@ -84,22 +82,31 @@
         ),
     );
 
-    let remaining = $state(untrack(() => countdownSeconds(duration)));
-    const countdown = buttonCountdown(
-        (seconds) => {
-            remaining = seconds;
-        },
-        () => onclick?.(),
-    );
+    let remaining = $state(0);
+    let fired = false;
+    let timer: ReturnType<typeof setInterval> | undefined;
 
-    // A parent can replace its entire props object for a new label or
-    // callback. Only changes to the two primitive values restart the timer.
-    const seconds = $derived(duration);
-    const inactive = $derived(buttonUnavailable(restProps, disabled));
-    $effect(() => countdown.start(seconds, inactive));
+    function fire() {
+        if (fired) return;
+        fired = true;
+        clearInterval(timer);
+        onclick?.();
+    }
+
+    onMount(() => {
+        remaining = duration;
+        if (disabled) return;
+        const start = Date.now();
+        timer = setInterval(() => {
+            remaining = Math.max(0, duration - Math.floor((Date.now() - start) / 1000));
+            if (remaining === 0) fire();
+        }, 250);
+        return () => clearInterval(timer);
+    });
 
     function handleClick() {
-        if (!inactive) countdown.fire();
+        if (disabled) return;
+        fire();
     }
 </script>
 
@@ -114,7 +121,6 @@
     {disabled}
     onclick={handleClick}
     {...restProps}
-    {...inactive ? disabledActivation(restProps) : {}}
 >
     {@render children?.()}
 </button>

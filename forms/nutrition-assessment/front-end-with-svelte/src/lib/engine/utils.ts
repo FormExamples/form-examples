@@ -71,7 +71,7 @@ export function mustRiskToSeverity(risk: MUSTRisk): SeverityLevel {
     case 'high':
       return 'high';
     default:
-      return 'low';
+      return '';
   }
 }
 
@@ -89,33 +89,39 @@ export function calculateAge(dob: string): number | null {
   return age;
 }
 
+/** The MUST total as text; a minimum while steps are missing. */
+export function mustScoreText(mustScore: number | null, partialScore: number): string {
+  if (mustScore !== null) return `${mustScore} / 6`;
+  return partialScore > 0 ? `At least ${partialScore} / 6` : 'Incomplete';
+}
+
 /** Friendly label for a MUST risk band. */
-export function mustRiskLabel(risk: MUSTRisk): string {
+export function mustRiskLabel(risk: MUSTRisk, provisional = false): string {
   switch (risk) {
     case 'low':
       return 'Low Risk';
     case 'medium':
-      return 'Medium Risk';
+      return provisional ? 'At least Medium Risk' : 'Medium Risk';
     case 'high':
       return 'High Risk';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
 /** Friendly label for an overall severity level. */
-export function severityLabel(level: SeverityLevel): string {
+export function severityLabel(level: SeverityLevel, provisional = false): string {
   switch (level) {
     case 'low':
       return 'Well-Nourished';
     case 'moderate':
-      return 'At Risk of Malnutrition';
+      return provisional ? 'At least At Risk of Malnutrition' : 'At Risk of Malnutrition';
     case 'high':
-      return 'Malnourished';
+      return provisional ? 'At least Malnourished' : 'Malnourished';
     case 'critical':
       return 'Severe Malnutrition with Complications';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
@@ -150,10 +156,8 @@ export function mustRiskColor(risk: MUSTRisk): string {
 }
 
 /** Flag priority colour class (Lily tokens). */
-export function flagPriorityColor(priority: 'urgent' | 'high' | 'medium' | 'low'): string {
+export function flagPriorityColor(priority: 'high' | 'medium' | 'low'): string {
   switch (priority) {
-    case 'urgent':
-      return 'bg-error text-error-content border-error';
     case 'high':
       return 'bg-warning text-warning-content border-warning';
     case 'medium':

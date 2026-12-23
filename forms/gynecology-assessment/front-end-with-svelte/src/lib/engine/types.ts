@@ -136,8 +136,12 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  symptomScore: number;
+  /** `null` until every rating that applies is recorded. */
+  symptomScore: number | null;
+  partialScore: number;
   symptomCategory: string;
+  /** The band is a minimum, because ratings are missing. */
+  provisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

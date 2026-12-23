@@ -6,7 +6,7 @@
   import {
     statusLabel,
     statusColor,
-    riskLevelLabel,
+    riskLevelDisplay,
     riskLevelColor,
     priorityLabel,
     priorityColor,
@@ -85,7 +85,7 @@
         </div>
       </div>
       <div class="rounded-xl border-2 p-6 text-center {riskLevelColor(result.riskLevel)}">
-        <div class="text-3xl font-bold">Risk: {riskLevelLabel(result.riskLevel)}</div>
+        <div class="text-3xl font-bold">Risk: {riskLevelDisplay(result)}</div>
         <div class="mt-2 text-sm font-semibold">
           {result.flags.length
             ? `${result.flags.length} safety ${result.flags.length === 1 ? 'flag' : 'flags'} raised`
@@ -112,8 +112,11 @@
         {/if}
         {#if result.riskLevel === 'none'}
           No safety flags were raised.
+        {:else if result.riskLevel === ''}
+          The risk indicator is <strong>withheld</strong>: safety questions or domains are
+          unanswered. Complete them before drawing any conclusion about risk.
         {:else}
-          The risk indicator is <strong>{riskLevelLabel(result.riskLevel)}</strong>, driven by the
+          The risk indicator is <strong>{riskLevelDisplay(result)}</strong>, driven by the
           highest-priority safety flag raised. This is not a diagnosis and does not replace a full
           risk assessment.
         {/if}

@@ -65,4 +65,16 @@
       <option value="general-anaesthetic">General anaesthetic</option>
     </Select>
   </Field>
+
+  <Field label="Questions asked">
+    <CheckboxGroup label="Questions asked">
+      <label>
+        <CheckboxInput
+          label="All bleeding-risk and procedural-risk questions asked: anything not ticked does not apply"
+          bind:checked={d.screenComplete}
+        />
+        All bleeding-risk and procedural-risk questions asked: anything not ticked does not apply
+      </label>
+    </CheckboxGroup>
+  </Field>
 </Fieldset>

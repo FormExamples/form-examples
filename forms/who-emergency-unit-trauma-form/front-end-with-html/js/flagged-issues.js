@@ -10,7 +10,7 @@ import { hasAirwayIntervention, hasBreathingIntervention, hasCirculationInterven
 // loss of consciousness, or other findings that warrant the
 // clinician's immediate attention.
 //
-// Priorities (urgent > high > medium > low) drive sort order in the
+// Priorities (critical > high > medium > low) drive sort order in the
 // report.
 
 function detectFlaggedIssues(data) {
@@ -33,7 +33,7 @@ function detectFlaggedIssues(data) {
       id: 'FLAG-DOA',
       category: 'Mortality',
       message: 'Patient marked as dead on arrival — confirm and complete certification.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -45,7 +45,7 @@ function detectFlaggedIssues(data) {
         category: 'Triage',
         message:
           'RED triage patient has no airway intervention and airway is not marked Normal — reassess airway management urgently.',
-        priority: 'urgent'
+        priority: 'critical'
       });
     }
     if (!data.breathing.normal && !hasBreathingIntervention(data)) {
@@ -54,7 +54,7 @@ function detectFlaggedIssues(data) {
         category: 'Triage',
         message:
           'RED triage patient has no breathing / oxygen intervention and breathing is not marked Normal — escalate ventilatory support.',
-        priority: 'urgent'
+        priority: 'critical'
       });
     }
   }
@@ -67,7 +67,7 @@ function detectFlaggedIssues(data) {
       id: 'FLAG-AVPU-AIRWAY',
       category: 'Airway',
       message: `AVPU = ${avpu} (abnormal) without any airway intervention recorded — reassess airway management.`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -77,7 +77,7 @@ function detectFlaggedIssues(data) {
       id: 'FLAG-AVPU-U',
       category: 'Neurological',
       message: 'Patient is unresponsive (AVPU = U) — manage airway, perform full neuro work-up.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   } else if (avpu === 'P') {
     flags.push({
@@ -85,7 +85,7 @@ function detectFlaggedIssues(data) {
       category: 'Neurological',
       message:
         'Patient responds only to pain (AVPU = P) — depressed level of consciousness, escalate care.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -97,7 +97,7 @@ function detectFlaggedIssues(data) {
         id: 'FLAG-GCS-LOW',
         category: 'Neurological',
         message: `GCS ${gcs} — severe head injury / depressed consciousness, definitive airway likely required.`,
-        priority: 'urgent'
+        priority: 'critical'
       });
     } else if (gcs <= 12) {
       flags.push({
@@ -125,7 +125,7 @@ function detectFlaggedIssues(data) {
       id: 'FLAG-SPO2-CRIT',
       category: 'Breathing',
       message: `SpO2 ${v.spo2}% is critically low (< 90%).`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -136,7 +136,7 @@ function detectFlaggedIssues(data) {
       category: 'Airway',
       message:
         'Stridor flagged as red sign — impending airway obstruction, prepare definitive airway.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
   if (r.redCyanosis) {
@@ -144,7 +144,7 @@ function detectFlaggedIssues(data) {
       id: 'FLAG-CYANOSIS',
       category: 'Breathing',
       message: 'Cyanosis flagged — assess and treat hypoxia immediately.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
   if (r.redRespiratoryDistress) {
@@ -164,7 +164,7 @@ function detectFlaggedIssues(data) {
       category: 'Circulation',
       message:
         'Heavy bleeding flagged with no circulation intervention recorded — apply pressure / tourniquet, secure IV access, give fluids.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -223,7 +223,7 @@ function detectFlaggedIssues(data) {
         id: 'FLAG-VIT-RR',
         category: 'Vital signs',
         message: `Respiratory rate ${rr}/min is outside the safe range (8–30).`,
-        priority: 'urgent'
+        priority: 'critical'
       });
     }
   }
@@ -250,7 +250,7 @@ function detectFlaggedIssues(data) {
       id: 'FLAG-GLUC-LOW',
       category: 'Metabolic',
       message: `Blood glucose ${data.disability.bloodGlucose} mg/dL indicates hypoglycaemia (< 65).`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -325,7 +325,7 @@ function detectFlaggedIssues(data) {
       category: 'Circulation',
       message:
         'Unstable pelvis — apply pelvic binder, anticipate massive transfusion and surgical consult.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -335,7 +335,7 @@ function detectFlaggedIssues(data) {
       id: 'FLAG-FAST-PERIT',
       category: 'FAST',
       message: 'FAST positive: free fluid in peritoneum — surgical consultation indicated.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
   if (
@@ -347,7 +347,7 @@ function detectFlaggedIssues(data) {
       id: 'FLAG-FAST-CHEST',
       category: 'FAST',
       message: `FAST chest finding (${data.exposureAndFast.fastChest}) — emergent intervention required.`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -399,7 +399,7 @@ function detectFlaggedIssues(data) {
       message: hasText(data.disposition.diedCause)
         ? `Patient died — cause: ${data.disposition.diedCause.trim()}.`
         : 'Patient died — record cause of death (NOT cardiopulmonary arrest).',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -428,8 +428,8 @@ function detectFlaggedIssues(data) {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // Sort: critical > high > medium > low
+  const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

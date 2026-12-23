@@ -336,3 +336,66 @@ export const ppeRules: PPERule[] = [
     fires: (d) => isYes(d.visionSkin.openWoundsOrLesions)
   }
 ];
+
+/**
+ * The answers "cleared" needs and does not have: every question a PPE rule
+ * reads. Some are asked only when they apply.
+ */
+export function unansweredScreeningItems(d: AssessmentData): string[] {
+  const mh = d.medicalHistory;
+  const fh = d.familyHistory;
+  const cv = d.cardiovascularScreening;
+  const ms = d.musculoskeletalScreening;
+  const nc = d.neurologicalConcussionBaseline;
+  const vs = d.visionSkin;
+  const reds = d.menstrualHistoryREDS;
+  const items: [string, string | number | null][] = [
+    ['sex', d.demographics.sex],
+    ['contact level', d.sportPositionDetails.contactLevel],
+    ['chronic illness', mh.chronicIllness],
+    ['sickle cell', mh.sickleCellTraitOrDisease],
+    ['heat illness', mh.heatIllnessHistory],
+    ['eating disorder', mh.eatingDisorderHistory],
+    ['asthma', mh.asthmaOrExerciseInducedBronchospasm],
+    ['diabetes', mh.diabetes],
+    ['hospitalised in the last year', mh.hospitalisedLastYear],
+    ['family sudden cardiac death', fh.suddenCardiacDeathUnder50],
+    ['family hypertrophic cardiomyopathy', fh.hypertrophicCardiomyopathy],
+    ['family Marfan syndrome', fh.marfanSyndrome],
+    ['family long-QT syndrome', fh.longQTSyndrome],
+    ['family arrhythmia', fh.arrhythmiaOrPacemaker],
+    ['family seizure or fainting', fh.unexplainedSeizureOrFainting],
+    ['chest pain', cv.chestPainWithExertion],
+    ['syncope', cv.unexplainedSyncope],
+    ['breathlessness', cv.excessiveBreathlessness],
+    ['palpitations', cv.palpitationsOrIrregularBeat],
+    ['hypertension', cv.highBloodPressureDiagnosis],
+    ['heart murmur', cv.heartMurmurDetected],
+    ['restricted for the heart', cv.restrictedActivityForHeart],
+    ['systolic blood pressure', cv.restingSystolic],
+    ['diastolic blood pressure', cv.restingDiastolic],
+    ['major injury', ms.uncorrectedMajorInjury],
+    ['joint instability', ms.jointInstability],
+    ['pain or swelling', ms.ongoingPainOrSwelling],
+    ['range of motion', ms.fullRangeOfMotion],
+    ['strength', ms.normalStrengthBilateral],
+    ['total concussions', nc.totalConcussions],
+    ['concussion in the last 6 months', nc.concussionLastSixMonths],
+    ['post-concussive symptoms', nc.ongoingPostConcussiveSymptoms],
+    ['seizures', nc.historyOfSeizures],
+    ['stinger', nc.stinger],
+    ['monocular athlete', vs.monocularAthlete],
+    ['impetigo or MRSA', vs.impetigoOrMRSA],
+    ['herpes gladiatorum', vs.herpesGladiatorum],
+    ['open wounds', vs.openWoundsOrLesions]
+  ];
+  if (reds.applicable) {
+    items.push(['amenorrhoea', reds.amenorrhoeaSixMonths]);
+    items.push(['restrictive eating', reds.restrictiveEatingPattern]);
+    items.push(['stress fracture', reds.stressFractureHistory]);
+  }
+  if (isYes(vs.monocularAthlete) && isHighContact(d)) {
+    items.push(['protective eyewear', vs.protectiveEyewearAvailable]);
+  }
+  return items.filter(([, value]) => value === '' || value === null).map(([label]) => label);
+}

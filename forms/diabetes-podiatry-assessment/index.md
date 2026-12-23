@@ -67,9 +67,9 @@ patient-wide risk factors that apply regardless of the current foot exam.
 
 | Risk category | Typical trigger | Review pathway |
 | --- | --- | --- |
-| `low` | no risk factors on either foot | annual review |
-| `moderate` | one risk factor on the worse foot (neuropathy alone, PAD alone, or deformity alone) | 6-monthly review by the foot protection service |
-| `high` | previous ulceration or amputation, renal replacement therapy, or more than one risk factor combined on one foot (e.g. neuropathy + PAD, or either combined with callus/deformity) | 1–3-monthly review by the multidisciplinary foot team |
+| `low` | no risk factors on either foot, or callus alone | annual review |
+| `moderate` | neuropathy, PAD, or deformity on the worse foot | 6-monthly review by the foot protection service |
+| `high` | previous ulceration or amputation, renal replacement therapy, or neuropathy + PAD, or either combined with callus/deformity, on one foot | 1–2-monthly review by the multidisciplinary foot team |
 | `active-urgent` | active ulceration, suspected Charcot foot, or signs of critical limb ischaemia | urgent referral to the multidisciplinary foot team (same or next working day) |
 
 The overall category is the worse of the two feet, raised by whichever

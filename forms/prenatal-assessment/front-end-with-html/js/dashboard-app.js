@@ -232,7 +232,7 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="risk-badge ${riskClass(row.riskLevel)}">${esc(riskLabel[row.riskLevel] || row.riskLevel)}</span></td>
+      <td><span class="risk-badge ${riskClass(row.riskLevel)}">${esc(riskLabel[row.riskLevel] || row.riskLevel || 'Incomplete')}</span></td>
       <td>
         <span class="gestational-weeks">${esc(row.gestationalWeeks)} weeks</span>
         <span class="trimester-label">(${esc(trimesterLabel(row.gestationalWeeks))})</span>

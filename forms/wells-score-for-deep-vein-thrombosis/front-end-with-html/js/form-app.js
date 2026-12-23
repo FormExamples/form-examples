@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateWellsGrade } from './grader.js';
-import { bandClass, emptyAssessment, priorityLabel, recommendedInvestigationLabel, threeLevelBandLabel, twoLevelBandLabel, yesNoLabel } from './types.js';
+import { bandClass, emptyAssessment, gradedThreeLevelBandLabel, gradedTwoLevelBandLabel, priorityLabel, recommendedInvestigationLabel, totalLabel, yesNoLabel } from './types.js';
 
 // Wells Score for Deep Vein Thrombosis (DVT) — bedside wizard
 // (vanilla JavaScript, no build).
@@ -577,6 +577,9 @@ function renderSectionSubtotal(section) {
 
 /** Render the −2 adjustment readout. */
 function renderAdjustmentReadout() {
+  if (state.alternative.alternativeDiagnosisAsLikely === '') {
+    return `<span class="muted">Not recorded</span>`;
+  }
   const applied = state.alternative.alternativeDiagnosisAsLikely === 'yes';
   const cls = applied ? 'warn' : 'ok';
   const value = applied ? '−2' : '0';
@@ -590,10 +593,10 @@ function renderAdjustmentReadout() {
 function renderLiveScore() {
   const grade = calculateWellsGrade(state);
   const twoBadge =
-    `<span class="risk-badge ${bandClass(grade.twoLevelBand)}">${esc(twoLevelBandLabel(grade.twoLevelBand))}</span>`;
+    `<span class="risk-badge ${bandClass(grade.twoLevelBand)}">${esc(gradedTwoLevelBandLabel(grade.twoLevelBand, grade.complete))}</span>`;
   const threeBadge =
-    `<span class="risk-badge ${bandClass(grade.threeLevelBand)}">${esc(threeLevelBandLabel(grade.threeLevelBand))}</span>`;
-  return `<strong>${grade.wellsScore}</strong> <span class="muted">(range −2 to 9)</span> ${twoBadge} ${threeBadge}` +
+    `<span class="risk-badge ${bandClass(grade.threeLevelBand)}">${esc(gradedThreeLevelBandLabel(grade.threeLevelBand, grade.complete))}</span>`;
+  return `<strong>${esc(totalLabel(grade.wellsScore, grade.complete))}</strong> <span class="muted">(range −2 to 9)</span> ${twoBadge} ${threeBadge}` +
     `<div class="muted">First investigation: ${esc(recommendedInvestigationLabel(grade.recommendedInvestigation))}</div>`;
 }
 
@@ -715,14 +718,14 @@ function renderReport() {
 
   const {
     wellsScore, twoLevelBand, threeLevelBand, recommendedInvestigation,
-    flaggedIssues, timestamp
+    complete, flaggedIssues, timestamp
   } = lastResult;
 
   const criteriaRows = REPORT_CRITERIA.map(([name, section, field, weight]) => {
     const value = state[section][field];
     const positive = value === 'yes';
     const point = positive ? weight : 0;
-    const pointText = point === 0 ? '0' : (point > 0 ? `+${point}` : String(point));
+    const pointText = value === '' ? '—' : point === 0 ? '0' : (point > 0 ? `+${point}` : String(point));
     return `
       <tr>
         <th scope="row">${esc(name)}</th>
@@ -746,7 +749,9 @@ function renderReport() {
       </ul>
     `;
 
-  const pathway = twoLevelBand === 'likely'
+  const pathway = twoLevelBand === ''
+    ? `<p>One or more criteria have not been answered, so there is no Wells result yet. Answer every criterion and re-score. Do not read this as "DVT unlikely", and do not use a D-dimer alone to exclude DVT.</p>`
+    : twoLevelBand === 'likely'
     ? `<p><strong>DVT likely (Wells >= 2).</strong> Offer a <strong>proximal leg vein ultrasound</strong>, ideally within 4 hours. If the scan cannot be done within 4 hours, offer a D-dimer test and interim anticoagulation, then a scan within 24 hours.</p>`
     : `<p><strong>DVT unlikely (Wells <= 1).</strong> Offer a <strong>D-dimer</strong> test with a result available within 4 hours (or interim anticoagulation if not). A negative D-dimer effectively excludes DVT; a positive D-dimer triggers a proximal leg vein ultrasound.</p>`;
 
@@ -760,16 +765,16 @@ function renderReport() {
       <div class="risk-banner ${bandClass(twoLevelBand)}">
         <div>
           <span class="risk-banner-label">Wells score</span>
-          <span class="risk-banner-value">${wellsScore} <span class="muted">(range −2 to 9)</span></span>
+          <span class="risk-banner-value">${esc(totalLabel(wellsScore, complete))} <span class="muted">(range −2 to 9)</span></span>
         </div>
-        <span class="risk-badge ${bandClass(twoLevelBand)}">${esc(twoLevelBandLabel(twoLevelBand))}</span>
+        <span class="risk-badge ${bandClass(twoLevelBand)}">${esc(gradedTwoLevelBandLabel(twoLevelBand, complete))}</span>
       </div>
 
       <h3>Bands</h3>
       <p>
-        Two-level (NICE NG158): <span class="risk-badge ${bandClass(twoLevelBand)}">${esc(twoLevelBandLabel(twoLevelBand))}</span>
+        Two-level (NICE NG158): <span class="risk-badge ${bandClass(twoLevelBand)}">${esc(gradedTwoLevelBandLabel(twoLevelBand, complete))}</span>
         &nbsp;·&nbsp;
-        Three-level (original Wells): <span class="risk-badge ${bandClass(threeLevelBand)}">${esc(threeLevelBandLabel(threeLevelBand))}</span>
+        Three-level (original Wells): <span class="risk-badge ${bandClass(threeLevelBand)}">${esc(gradedThreeLevelBandLabel(threeLevelBand, complete))}</span>
       </p>
       <p>Recommended first investigation: <strong>${esc(recommendedInvestigationLabel(recommendedInvestigation))}</strong></p>
 
@@ -812,6 +817,7 @@ function submitForm() {
     twoLevelBand: grade.twoLevelBand,
     threeLevelBand: grade.threeLevelBand,
     recommendedInvestigation: grade.recommendedInvestigation,
+    complete: grade.complete,
     firedCriteria: grade.firedCriteria,
     flaggedIssues,
     timestamp: new Date().toISOString()

@@ -140,8 +140,10 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {number} symptomScore
+ * @property {number | null} symptomScore
+ * @property {number} partialScore
  * @property {string} symptomCategory
+ * @property {boolean} provisional
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp
@@ -234,24 +236,33 @@ function calculateAge(dob) {
 
 /**
  * Symptom Severity Score category label.
- *   0-5  = Minimal
- *   6-10 = Mild
- *   11-20 = Moderate
- *   21-30 = Severe
+ *   0-2   = Minimal
+ *   3-6   = Mild
+ *   7-12  = Moderate
+ *   13-18 = Severe
  */
 function severityCategory(score) {
-  if (score <= 5) return 'Minimal';
-  if (score <= 10) return 'Mild';
-  if (score <= 20) return 'Moderate';
+  if (score <= 2) return 'Minimal';
+  if (score <= 6) return 'Mild';
+  if (score <= 12) return 'Moderate';
   return 'Severe';
 }
 
-/** CSS class for severity badge. */
-function severityClass(score) {
-  if (score <= 5) return 'severity-minimal';
-  if (score <= 10) return 'severity-mild';
-  if (score <= 20) return 'severity-moderate';
-  return 'severity-severe';
+/** CSS class for a severity badge; none when the band is withheld. */
+function severityClass(category) {
+  return category ? `severity-${category.toLowerCase()}` : '';
+}
+
+/** The score as text; a minimum while ratings are missing. */
+function scoreText(score, partialScore) {
+  if (score !== null) return `${score}/18`;
+  return partialScore > 0 ? `At least ${partialScore}/18` : 'Incomplete';
+}
+
+/** The band as text: 'Incomplete' when withheld, "At least …" while it can still rise. */
+function categoryText(category, provisional = false) {
+  if (!category) return 'Incomplete';
+  return provisional ? `At least ${category}` : category;
 }
 
 /** Menopausal status display label. */
@@ -265,4 +276,4 @@ function menopausalStatusLabel(status) {
   }
 }
 
-export { emptyAssessment, calculateAge, severityCategory, severityClass, menopausalStatusLabel };
+export { emptyAssessment, calculateAge, severityCategory, categoryText, scoreText, severityClass, menopausalStatusLabel };

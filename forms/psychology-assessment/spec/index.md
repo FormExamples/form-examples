@@ -30,6 +30,34 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - Severe
   - Extremely Severe
 
+Severity cut-offs, on the doubled score (Lovibond and Lovibond 1995, checked against a
+[published summary](https://www.labvanced.com/content/research/en/questionnaires-and-scales/dass-21-scoring-and-interpretation)):
+
+| Severity | Depression | Anxiety | Stress |
+| --- | --- | --- | --- |
+| Normal | 0–9 | 0–7 | 0–14 |
+| Mild | 10–13 | 8–9 | 15–18 |
+| Moderate | 14–20 | 10–14 | 19–25 |
+| Severe | 21–27 | 15–19 | 26–33 |
+| Extremely severe | 28+ | 20+ | 34+ |
+
+Reference case: depression items 1, 1, 1, 1, 1, 1, 1 sum to 7; doubled, 14: Moderate.
+
+### Unanswered questions
+
+Each subscale needs all seven of its items (see
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)). Secondary
+sources disagree on whether one missing item may be replaced by the mean of the others, and
+the authors' own guidance could not be checked, so no missing item is estimated.
+
+- While an item is missing, "Normal" is withheld: `severity` is `''`, shown as
+  "Incomplete", and `raw` and `scaled` are `null`.
+- A higher severity already reached has `provisional: true`, shown as "At least …", with
+  the points so far. "Extremely severe" is final.
+- `FLAG-INCOMPLETE-001` (medium) names the unanswered items by subscale and number.
+- `FLAG-INCOMPLETE-002` (medium) names unanswered risk-screen questions: suicidal
+  ideation, self-harm and harm to others. DASS-21 has no suicide item.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (6 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

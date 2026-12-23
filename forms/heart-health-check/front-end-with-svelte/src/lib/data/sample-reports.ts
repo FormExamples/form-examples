@@ -1,4 +1,4 @@
-import type { AssessmentData } from '#lib/engine/types.js';
+import type { AssessmentData, InputStatus } from '#lib/engine/types.js';
 import { gradeAssessment } from '#lib/engine/risk-grader.js';
 import { createDefaultAssessment } from '#lib/stores/assessment.svelte.js';
 
@@ -17,14 +17,12 @@ export interface DashboardRow {
   assessedDate: string;
   age: number | null;
   sex: string;
-  riskCategory: string;
-  tenYearRisk: number;
-  heartAge: number | null;
+  inputStatus: InputStatus;
   flagCount: number;
 }
 
-/** A low-risk check: younger non-smoker, normal BP and cholesterol. */
-function lowRisk(): AssessmentData {
+/** Few risk factors: younger non-smoker, normal BP and cholesterol. */
+function fewRiskFactors(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientInformation = {
     ...d.patientInformation,
@@ -58,8 +56,8 @@ function lowRisk(): AssessmentData {
   return d;
 }
 
-/** A moderate-risk check: middle-aged ex-smoker with raised BP and ratio. */
-function moderateRisk(): AssessmentData {
+/** Some risk factors: middle-aged ex-smoker with raised BP and ratio. */
+function someRiskFactors(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientInformation = {
     ...d.patientInformation,
@@ -109,8 +107,8 @@ function moderateRisk(): AssessmentData {
   return d;
 }
 
-/** A high-risk check: older smoker with diabetes and high BP. */
-function highRisk(): AssessmentData {
+/** Several risk factors: older smoker with diabetes and high BP. */
+function severalRiskFactors(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientInformation = {
     ...d.patientInformation,
@@ -172,8 +170,8 @@ function highRisk(): AssessmentData {
   return d;
 }
 
-/** A very high-risk check: severe hypertension, heavy smoker, type 2 diabetes, AF. */
-function veryHighRisk(): AssessmentData {
+/** Many risk factors: severe hypertension, heavy smoker, type 2 diabetes, AF. */
+function manyRiskFactors(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientInformation = {
     ...d.patientInformation,
@@ -249,20 +247,25 @@ export const sampleAssessments: SampleAssessment[] = [
     id: 'HHC-2026-0001',
     patientName: 'Jones, Margaret',
     assessedDate: '2026-03-08',
-    data: lowRisk()
+    data: fewRiskFactors()
   },
   {
     id: 'HHC-2026-0002',
     patientName: 'Taylor, James',
     assessedDate: '2026-03-06',
-    data: moderateRisk()
+    data: someRiskFactors()
   },
-  { id: 'HHC-2026-0003', patientName: 'Smith, John', assessedDate: '2026-03-01', data: highRisk() },
+  {
+    id: 'HHC-2026-0003',
+    patientName: 'Smith, John',
+    assessedDate: '2026-03-01',
+    data: severalRiskFactors()
+  },
   {
     id: 'HHC-2026-0004',
     patientName: 'Clark, George',
     assessedDate: '2026-02-15',
-    data: veryHighRisk()
+    data: manyRiskFactors()
   }
 ];
 
@@ -275,9 +278,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     assessedDate: s.assessedDate,
     age: s.data.demographicsEthnicity.age,
     sex: s.data.demographicsEthnicity.sex,
-    riskCategory: g.riskCategory,
-    tenYearRisk: g.tenYearRiskPercent,
-    heartAge: g.heartAge,
+    inputStatus: g.inputStatus,
     flagCount: g.additionalFlags.length
   };
 });

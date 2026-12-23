@@ -8,10 +8,10 @@
 // front-end serde / examples convention.
 
 /** Periprocedural bleeding-risk band emitted by Axis B. */
-export type BleedingRiskBand = 'low' | 'moderate' | 'high';
+export type BleedingRiskBand = 'low' | 'moderate' | 'high' | '';
 /** ACR appropriateness band emitted by Axis A. */
 export type AppropriatenessBand =
-  'usually-appropriate' | 'may-be-appropriate' | 'usually-not-appropriate';
+  'usually-appropriate' | 'may-be-appropriate' | 'usually-not-appropriate' | '';
 /** Urgency / cancer-pathway triage tier emitted by Axis D. */
 export type TriageTier = 'routine' | 'urgent' | 'two-week-wait' | 'emergency';
 /** Overall vetting recommendation derived from the four axes. */
@@ -69,6 +69,8 @@ export interface Bleeding {
   plateletCount: number | null;
   bleedingDisorder: boolean;
   immunosuppressed: boolean;
+  /** Every question behind the bleeding-risk band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
 }
 
 export interface Triage {
@@ -114,9 +116,11 @@ export interface SafetyFlag {
 
 /** The complete, deterministic four-axis grading result. */
 export interface GradingResult {
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   bleedingRiskBand: BleedingRiskBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   anticoagulantAction: string;
   completenessPercent: number;
   triageTier: TriageTier;

@@ -5,82 +5,28 @@ import type {
   ArrivalMode,
   CareSetting,
   Priority,
-  PriorityColour,
   PriorityLevel,
   Sex,
   Subscores,
-  TargetMinutes,
   YesNo
 } from './types';
 
 // ─── Priority (MTS level) display helpers ───────────────────────────
 
-/** MTS priority colour token for a level. */
-export function priorityColour(level: PriorityLevel): PriorityColour {
-  switch (level) {
-    case 1:
-      return 'red';
-    case 2:
-      return 'orange';
-    case 3:
-      return 'yellow';
-    case 4:
-      return 'green';
-    case 5:
-      return 'blue';
-    default:
-      return 'green';
-  }
-}
-
-/** MTS priority name for a level. */
-export function priorityName(level: PriorityLevel): string {
-  switch (level) {
-    case 1:
-      return 'Immediate';
-    case 2:
-      return 'Very urgent';
-    case 3:
-      return 'Urgent';
-    case 4:
-      return 'Standard';
-    case 5:
-      return 'Non-urgent';
-    default:
-      return '';
-  }
-}
-
-/** Target time to first clinical assessment (minutes) for a level. */
-export function targetMinutes(level: PriorityLevel): TargetMinutes {
-  switch (level) {
-    case 1:
-      return 0;
-    case 2:
-      return 10;
-    case 3:
-      return 60;
-    case 4:
-      return 120;
-    case 5:
-      return 240;
-    default:
-      return 120;
-  }
-}
-
-/** Human-friendly target-time label. */
-export function targetLabel(level: PriorityLevel): string {
-  const m = targetMinutes(level);
-  return m === 0 ? 'Immediately (0 min)' : `Within ${m} min`;
-}
+export {
+  completenessNote,
+  news2Text,
+  noDiscriminatorText,
+  priorityText,
+  targetText
+} from './result-text';
 
 /**
  * Lily-token colour utility classes for the priority-level badge/banner. MTS
  * levels 1-5 map onto the shared severity palette (error > warning > info >
  * success).
  */
-export function priorityLevelColor(level: PriorityLevel): string {
+export function priorityLevelColor(level: PriorityLevel | null): string {
   switch (level) {
     case 1:
       return 'bg-error text-error-content border-error';
@@ -168,11 +114,11 @@ export function arrivalModeLabel(value: ArrivalMode): string {
 export function ageBandLabel(value: AgeBand): string {
   switch (value) {
     case 'paediatric':
-      return 'Paediatric';
+      return 'Paediatric (under 16)';
     case 'adult':
-      return 'Adult';
+      return 'Adult (16 to 64)';
     case 'older-adult':
-      return 'Older adult';
+      return 'Older adult (65 or over)';
     default:
       return '';
   }

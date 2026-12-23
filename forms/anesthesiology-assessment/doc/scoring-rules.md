@@ -70,7 +70,9 @@ One point each is scored for:
 5. Preoperative insulin treatment for diabetes mellitus
 6. Preoperative serum creatinine > 2.0 mg/dL (177 µmol/L)
 
-Risk estimates (Lee 1999): 0 → 0.4 %, 1 → 0.9 %, 2 → 6.6 %, ≥ 3 → 11 %.
+Risk estimates in Lee 1999: 0 → 0.4 %, 1 → 0.9 %, 2 → 6.6 %, ≥ 3 → 11 %.
+The form shows the later pooled estimates of Devereaux et al., CMAJ 2005;173:627-34:
+0 → 0.4 %, 1 → 1.0 %, 2 → 2.4 %, ≥ 3 → 5.4 %.
 
 ## STOP-BANG
 
@@ -88,7 +90,5 @@ Pressure, BMI > 35, Age > 50, Neck circumference > 40 cm, male Gender. Scores
 
 ## Composite risk algorithm
 
-The composite grade is the **maximum** of the per-instrument risk bands. Any
-single critical driver (ASA IV/V, Mallampati IV with comorbidity, RCRI ≥ 3,
-STOP-BANG ≥ 7 with hypercapnia, or a hard safety flag) escalates the
-composite to High or Critical regardless of the other instruments.
+The composite grade is the **maximum** of the per-instrument risk bands. The bands
+are this form's own; see [`spec/index.md`](../spec/index.md) §3.

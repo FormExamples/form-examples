@@ -135,10 +135,11 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {IdeationLevel} ideationLevel
- * @property {boolean} suicidalBehaviourPresent
- * @property {boolean} recentBehaviour
- * @property {RiskTier} riskTier
+ * @property {IdeationLevel | null} ideationLevel        - null when not known (incomplete)
+ * @property {boolean | null} suicidalBehaviourPresent    - null when not known
+ * @property {boolean | null} recentBehaviour             - null when the date is not recorded
+ * @property {RiskTier | ''} riskTier                     - '' when withheld (incomplete)
+ * @property {boolean} provisional                        - an unanswered input could raise riskTier
  * @property {FiredCriterion[]} firedCriteria
  * @property {FlaggedIssue[]} flaggedIssues
  * @property {string} managementRecommendation
@@ -210,8 +211,23 @@ function riskTierLabel(tier) {
     case 'low': return 'Low risk';
     case 'moderate': return 'Moderate risk';
     case 'high': return 'High risk';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** Risk tier of a grade, marked "At least" while an unanswered input could raise it. */
+function riskTierDisplay(grade) {
+  return `${grade.provisional ? 'At least: ' : ''}${riskTierLabel(grade.riskTier)}`;
+}
+
+/** One sentence on suicidal behaviour; null means the answer is not known. */
+function behaviourSummary(grade) {
+  if (grade.suicidalBehaviourPresent === null) return 'Suicidal behaviour not fully answered.';
+  if (!grade.suicidalBehaviourPresent) return 'No suicidal behaviour recorded.';
+  if (grade.recentBehaviour === null) return 'Suicidal behaviour present, date not recorded.';
+  return grade.recentBehaviour
+    ? 'Suicidal behaviour present, within the past 3 months.'
+    : 'Suicidal behaviour present, more than 3 months ago / lifetime.';
 }
 
 /** CSS class hint for the risk-tier badge (reuses the shared risk palette). */
@@ -233,7 +249,7 @@ function ideationLevelLabel(level) {
     case 3: return 'Level 3 — active ideation with any methods (no plan)';
     case 4: return 'Level 4 — active ideation with some intent to act';
     case 5: return 'Level 5 — active ideation with specific plan and intent';
-    default: return '';
+    default: return 'Ideation level incomplete';
   }
 }
 
@@ -292,4 +308,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, riskTierLabel, riskTierClass, ideationLevelLabel, clinicianRoleLabel, careSettingLabel, sexLabel, ageBandLabel, priorityLabel };
+export { emptyAssessment, riskTierLabel, riskTierDisplay, behaviourSummary, riskTierClass, ideationLevelLabel, clinicianRoleLabel, careSettingLabel, sexLabel, ageBandLabel, priorityLabel };

@@ -1,5 +1,13 @@
 import type { ExpenseReimbursement, Flag } from './types.js';
-import { POLICY, PERSONAL_PATTERN, daysBetween, isNum, label, usedItems } from './rules.js';
+import {
+  POLICY,
+  PERSONAL_PATTERN,
+  daysBetween,
+  isNum,
+  label,
+  missingComplianceAnswers,
+  usedItems
+} from './rules.js';
 
 // Fraud-prevention and policy flag detection for the Expense Reimbursement
 // engine.
@@ -118,6 +126,17 @@ export function detectFlags(data: ExpenseReimbursement): Flag[] {
       priority: 'high',
       description: 'The worker has not declared this is not a duplicate claim.',
       suggestedAction: 'Ask the worker to complete the declarations before approval.'
+    });
+  }
+
+  const missing = missingComplianceAnswers(data);
+  if (missing.length > 0) {
+    flags.push({
+      flagId: 'F-INCOMPLETE-001',
+      category: 'other',
+      priority: 'low',
+      description: `Policy compliance is not checked in full - not answered: ${missing.join(', ')}.`,
+      suggestedAction: 'Ask the worker to complete the missing details.'
     });
   }
 

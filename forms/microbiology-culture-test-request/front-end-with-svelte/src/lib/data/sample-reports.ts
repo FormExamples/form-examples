@@ -46,7 +46,8 @@ function routineUrineRequest(): MicrobiologyRequest {
     currentAntibiotics: false,
     antibioticName: '',
     recentTravel: false,
-    immunocompromised: false
+    immunocompromised: false,
+    screenComplete: true
   };
   r.triage = { urgency: 'routine', requestedByDate: '', setting: 'community', notes: '' };
   return r;
@@ -90,7 +91,8 @@ function sepsisBloodCultureRequest(): MicrobiologyRequest {
     currentAntibiotics: false,
     antibioticName: '',
     recentTravel: false,
-    immunocompromised: false
+    immunocompromised: false,
+    screenComplete: true
   };
   r.triage = { urgency: 'urgent', requestedByDate: '', setting: 'emergency', notes: '' };
   return r;
@@ -133,7 +135,8 @@ function bloodCultureOnAntibioticsRequest(): MicrobiologyRequest {
     currentAntibiotics: true,
     antibioticName: 'Co-amoxiclav',
     recentTravel: false,
-    immunocompromised: false
+    immunocompromised: false,
+    screenComplete: true
   };
   r.triage = { urgency: 'urgent', requestedByDate: '', setting: 'inpatient', notes: '' };
   return r;
@@ -175,7 +178,8 @@ function incompleteWoundRequest(): MicrobiologyRequest {
     currentAntibiotics: false,
     antibioticName: '',
     recentTravel: false,
-    immunocompromised: false
+    immunocompromised: false,
+    screenComplete: false
   };
   r.triage = { urgency: 'routine', requestedByDate: '', setting: 'community', notes: '' };
   return r;

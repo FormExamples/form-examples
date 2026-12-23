@@ -16,11 +16,14 @@ function gradeAssessment(d) {
   const rcri = evaluateRcri(d);
   const stopbang = evaluateStopbang(d);
 
-  let overallRisk = 'low';
-  overallRisk = worstRisk(overallRisk, asa.riskLevel);
-  overallRisk = worstRisk(overallRisk, airway.riskLevel);
-  overallRisk = worstRisk(overallRisk, rcri.riskLevel);
-  overallRisk = worstRisk(overallRisk, stopbang.riskLevel);
+  // The worst sub-risk. An incomplete instrument can only raise it, so 'low' needs all four.
+  const worst = [asa, airway, rcri, stopbang]
+    .map((r) => r.riskLevel)
+    .reduce((a, b) => worstRisk(a, b), '');
+  const complete =
+    asa.riskLevel !== '' && [airway, rcri, stopbang].every((r) => r.missing.length === 0);
+  const overallRisk = worst === 'low' && !complete ? '' : worst;
+  const provisional = !complete && overallRisk !== '' && overallRisk !== 'critical';
 
   const firedRules = [
     ...asa.firedRules,
@@ -35,6 +38,7 @@ function gradeAssessment(d) {
     rcri,
     stopbang,
     overallRisk,
+    provisional,
     firedRules
   };
 }

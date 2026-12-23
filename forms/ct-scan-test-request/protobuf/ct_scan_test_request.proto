@@ -112,10 +112,11 @@ message CtScanTestRequest {
   bool metformin = 21;  // BOOLEAN
   bool diabetes = 22;  // BOOLEAN
   bool renal_impairment = 23;  // BOOLEAN
-  double weight_kg = 24;  // NUMERIC(5,1) — numeric(5,1)
-  string relevant_previous_imaging = 25;  // VARCHAR(1000) — max 1000 chars
-  CtScanTestRequestUrgencyEnum urgency = 26;  // VARCHAR(15)
-  string supervising_consultant = 27;  // VARCHAR(255) — max 255 chars
-  string ir_me_r_justification = 28;  // VARCHAR(1000) — max 1000 chars
-  string notes = 29;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 24;  // BOOLEAN
+  double weight_kg = 25;  // NUMERIC(5,1) — numeric(5,1)
+  string relevant_previous_imaging = 26;  // VARCHAR(1000) — max 1000 chars
+  CtScanTestRequestUrgencyEnum urgency = 27;  // VARCHAR(15)
+  string supervising_consultant = 28;  // VARCHAR(255) — max 255 chars
+  string ir_me_r_justification = 29;  // VARCHAR(1000) — max 1000 chars
+  string notes = 30;  // VARCHAR(1000) — max 1000 chars
 }

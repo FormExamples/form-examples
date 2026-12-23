@@ -4,6 +4,7 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
+    mfsScoreText,
     severityLabel,
     severityColor,
     priorityColor,
@@ -68,8 +69,10 @@
   <main class="mx-16 px-4 py-6">
     <!-- Score / severity banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {severityColor(result.severity)}">
-      <div class="text-3xl font-bold">{result.mfsScore} / 125</div>
-      <div class="mt-2 text-lg font-semibold">{severityLabel(result.severity)}</div>
+      <div class="text-3xl font-bold">{mfsScoreText(result.mfsScore, result.partialScore)}</div>
+      <div class="mt-2 text-lg font-semibold">
+        {severityLabel(result.severity, result.provisional)}
+      </div>
       <div class="mt-1 text-sm opacity-75">
         Based on {result.answeredCount} of 6 MFS items answered.
       </div>
@@ -132,7 +135,9 @@
           <tfoot>
             <tr>
               <td class="pt-2 pr-4 font-bold" colspan="3">Total MFS</td>
-              <td class="pt-2 text-right font-bold">{result.mfsScore} / 125</td>
+              <td class="pt-2 text-right font-bold">
+                {mfsScoreText(result.mfsScore, result.partialScore)}
+              </td>
             </tr>
           </tfoot>
         </table>

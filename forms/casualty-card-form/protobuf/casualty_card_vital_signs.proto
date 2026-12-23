@@ -14,9 +14,10 @@ enum CasualtyCardVitalSignsSupplementalOxygenEnum {
 enum CasualtyCardVitalSignsConsciousnessLevelEnum {
   CONSCIOUSNESSLEVEL_UNSPECIFIED = 0;
   CONSCIOUSNESSLEVEL_ALERT = 1;  // alert
-  CONSCIOUSNESSLEVEL_VERBAL = 2;  // verbal
-  CONSCIOUSNESSLEVEL_PAIN = 3;  // pain
-  CONSCIOUSNESSLEVEL_UNRESPONSIVE = 4;  // unresponsive
+  CONSCIOUSNESSLEVEL_CONFUSION = 2;  // confusion
+  CONSCIOUSNESSLEVEL_VERBAL = 3;  // verbal
+  CONSCIOUSNESSLEVEL_PAIN = 4;  // pain
+  CONSCIOUSNESSLEVEL_UNRESPONSIVE = 5;  // unresponsive
 }
 
 enum CasualtyCardVitalSignsPupilLeftReactiveEnum {

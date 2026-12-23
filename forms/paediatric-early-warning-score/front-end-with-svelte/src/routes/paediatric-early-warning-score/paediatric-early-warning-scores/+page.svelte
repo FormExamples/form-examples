@@ -45,7 +45,8 @@
       id: 'escalationBand',
       header: 'Escalation',
       sortable: true,
-      format: fmt((v: string) => escalationBandLabel(v as never))
+      // A withheld band is '', which must read as "Incomplete", not as a dash.
+      format: (v: unknown) => escalationBandLabel((v ?? '') as never)
     },
     {
       id: 'singleParameterTrigger',

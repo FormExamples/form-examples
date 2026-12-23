@@ -12,7 +12,7 @@
 
 /**
  * Referral status derived from the overall outcome.
- * @typedef {'routine' | 'repeat' | 'urgent'} ReferralStatus
+ * @typedef {'routine' | 'repeat' | 'urgent' | ''} ReferralStatus
  */
 
 /**

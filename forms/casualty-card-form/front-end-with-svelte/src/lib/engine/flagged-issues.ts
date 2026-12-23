@@ -3,19 +3,21 @@ import type { CasualtyCardData, FlaggedIssue, NEWS2Result } from './types';
 export function detectFlaggedIssues(data: CasualtyCardData, news2: NEWS2Result): FlaggedIssue[] {
   const flags: FlaggedIssue[] = [];
 
+  const total = news2.complete ? news2.totalScore : `at least ${news2.totalScore}`;
+
   // NEWS2 >= 7
-  if (news2.totalScore >= 7) {
+  if (news2.totalScore !== null && news2.totalScore >= 7) {
     flags.push({
       id: 'news2-critical',
       category: 'NEWS2',
-      message: `NEWS2 score ${news2.totalScore} — emergency assessment by critical care team required`,
+      message: `NEWS2 score ${total} — emergency assessment by critical care team required`,
       priority: 'high'
     });
-  } else if (news2.totalScore >= 5) {
+  } else if (news2.totalScore !== null && news2.totalScore >= 5) {
     flags.push({
       id: 'news2-medium',
       category: 'NEWS2',
-      message: `NEWS2 score ${news2.totalScore} — urgent review required`,
+      message: `NEWS2 score ${total} — urgent review required`,
       priority: 'high'
     });
   }
@@ -28,6 +30,17 @@ export function detectFlaggedIssues(data: CasualtyCardData, news2: NEWS2Result):
       category: 'NEWS2',
       message: `Single parameter score of 3 in: ${params3.join(', ')} — urgent ward review`,
       priority: 'high'
+    });
+  }
+
+  // NEWS2 observations not recorded
+  if (!news2.complete) {
+    const missing = news2.parameterScores.filter((p) => p.score === null).map((p) => p.parameter);
+    flags.push({
+      id: 'news2-incomplete',
+      category: 'NEWS2',
+      message: `NEWS2 incomplete. Not recorded: ${missing.join(', ')}`,
+      priority: 'low'
     });
   }
 

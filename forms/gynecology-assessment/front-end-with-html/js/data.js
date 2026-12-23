@@ -12,7 +12,7 @@ const samplePatients = [
     id: '1',
     nhsNumber: '943 476 5919',
     patientName: 'Smith, Emily',
-    symptomScore: 3,
+    symptomScore: 2,
     primaryConcern: 'Routine cervical screening',
     menopausalStatus: 'Pre-menopausal',
     screeningStatus: 'Up to date'
@@ -21,7 +21,7 @@ const samplePatients = [
     id: '2',
     nhsNumber: '721 938 4102',
     patientName: 'Patel, Priya',
-    symptomScore: 14,
+    symptomScore: 8,
     primaryConcern: 'Heavy menstrual bleeding',
     menopausalStatus: 'Pre-menopausal',
     screeningStatus: 'Up to date'
@@ -30,7 +30,7 @@ const samplePatients = [
     id: '3',
     nhsNumber: '384 615 7230',
     patientName: 'Jones, Margaret',
-    symptomScore: 22,
+    symptomScore: 14,
     primaryConcern: 'Post-menopausal bleeding',
     menopausalStatus: 'Post-menopausal',
     screeningStatus: 'Overdue'
@@ -48,7 +48,7 @@ const samplePatients = [
     id: '5',
     nhsNumber: '167 293 8451',
     patientName: 'Brown, Rachel',
-    symptomScore: 26,
+    symptomScore: 15,
     primaryConcern: 'Severe dysmenorrhoea with suspected endometriosis',
     menopausalStatus: 'Pre-menopausal',
     screeningStatus: 'Up to date'
@@ -57,7 +57,7 @@ const samplePatients = [
     id: '6',
     nhsNumber: '835 162 4097',
     patientName: 'Taylor, Helen',
-    symptomScore: 8,
+    symptomScore: 4,
     primaryConcern: 'Irregular periods',
     menopausalStatus: 'Peri-menopausal',
     screeningStatus: 'Up to date'
@@ -66,7 +66,7 @@ const samplePatients = [
     id: '7',
     nhsNumber: '294 708 5316',
     patientName: 'Davies, Catherine',
-    symptomScore: 16,
+    symptomScore: 9,
     primaryConcern: 'Pelvic pain and abnormal discharge',
     menopausalStatus: 'Pre-menopausal',
     screeningStatus: 'Abnormal result'
@@ -75,7 +75,7 @@ const samplePatients = [
     id: '8',
     nhsNumber: '608 341 2975',
     patientName: 'Wilson, Angela',
-    symptomScore: 5,
+    symptomScore: 2,
     primaryConcern: 'Urinary incontinence',
     menopausalStatus: 'Post-menopausal',
     screeningStatus: 'Up to date'
@@ -84,7 +84,7 @@ const samplePatients = [
     id: '9',
     nhsNumber: '473 926 1084',
     patientName: 'Evans, Laura',
-    symptomScore: 18,
+    symptomScore: 10,
     primaryConcern: 'Ovarian cyst follow-up',
     menopausalStatus: 'Pre-menopausal',
     screeningStatus: 'Up to date'
@@ -93,7 +93,7 @@ const samplePatients = [
     id: '10',
     nhsNumber: '159 684 7302',
     patientName: 'Thomas, Jennifer',
-    symptomScore: 2,
+    symptomScore: 1,
     primaryConcern: 'HRT review',
     menopausalStatus: 'Post-menopausal',
     screeningStatus: 'Up to date'
@@ -102,7 +102,7 @@ const samplePatients = [
     id: '11',
     nhsNumber: '742 051 3896',
     patientName: 'Robinson, Claire',
-    symptomScore: 12,
+    symptomScore: 7,
     primaryConcern: 'PCOS management',
     menopausalStatus: 'Pre-menopausal',
     screeningStatus: 'Overdue'
@@ -111,7 +111,7 @@ const samplePatients = [
     id: '12',
     nhsNumber: '386 219 5740',
     patientName: 'Clark, Patricia',
-    symptomScore: 24,
+    symptomScore: 13,
     primaryConcern: 'Fibroid-related heavy bleeding',
     menopausalStatus: 'Peri-menopausal',
     screeningStatus: 'Up to date'

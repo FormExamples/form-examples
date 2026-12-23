@@ -75,6 +75,17 @@ export interface PrinciplesItems {
 }
 
 // ──────────────────────────────────────────────
+// Step 6: Sign-off
+// ──────────────────────────────────────────────
+
+/** An override counts only with a reason and a name (see `utils.finalBand`). */
+export interface SignOff {
+  override: Band;
+  overrideReason: string;
+  signedBy: string;
+}
+
+// ──────────────────────────────────────────────
 // Top-level assessment
 // ──────────────────────────────────────────────
 
@@ -84,6 +95,7 @@ export interface AgileConsultingScorecardAssessment {
   assessment: AssessmentMetadata;
   manifesto: ManifestoItems;
   principles: PrinciplesItems;
+  signoff: SignOff;
 }
 
 // ──────────────────────────────────────────────
@@ -151,7 +163,8 @@ export type AssessmentStatus = 'draft' | 'in-progress' | 'submitted' | 'finalize
 // Output: bands, instruments, fired rules, flags
 // ──────────────────────────────────────────────
 
-export type Band = 'low' | 'borderline' | 'medium' | 'high';
+/** `''` = withheld: blank items could still make the organization look ready. */
+export type Band = 'low' | 'borderline' | 'medium' | 'high' | '';
 
 export type Instrument = 'manifesto' | 'principles' | 'composite';
 
@@ -161,7 +174,7 @@ export interface FiredRule {
   ruleId: string;
   instrument: Instrument;
   itemNumber: number | null; // 1..16; null for composite rules
-  grade: ItemAnswerGrade | Band; // 'yes'/'no'/'unanswered' for items, band string for composite
+  grade: ItemAnswerGrade | ''; // '' for the composite rule
   pointsAwarded: 0 | 1;
   category: string;
   description: string;
@@ -193,10 +206,13 @@ export type Recommendation =
   | '';
 
 export interface GradeResult {
-  scoreTotal: number; // 0..16
+  scoreTotal: number; // 0..16: the "yes" answers so far
   manifestoSubtotal: number; // 0..4
   principlesSubtotal: number; // 0..12
-  computedBand: Band;
+  computedBand: Band; // the best band still possible, or ''
+  /** True when `computedBand` is only an upper limit, because items are blank. */
+  provisional: boolean;
+  missingItems: string[];
   recommendation: Recommendation;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];

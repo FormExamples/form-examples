@@ -4,6 +4,7 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
+    bandDisplay,
     calculateAge,
     hearingLossGradeLabel,
     hearingLossGradeColor,
@@ -82,20 +83,25 @@
         </div>
         <div class="mt-3">
           <Badge
-            label={hearingLossGradeLabel(result.hearingLossGrade)}
+            label={bandDisplay(
+              hearingLossGradeLabel(result.hearingLossGrade),
+              result.hearingLossProvisional
+            )}
             colorClass="bg-base-100 text-base-content border-base-100"
           />
         </div>
       </div>
       <div class="rounded-xl border-2 p-6 text-center {dhiHandicapColor(result.dhiHandicapLevel)}">
         <div class="text-sm font-semibold uppercase tracking-wide opacity-80">DHI total</div>
-        <div class="mt-1 text-3xl font-bold">{result.dhiTotal} / 100</div>
+        <div class="mt-1 text-3xl font-bold">
+          {result.dhiTotal ?? `At least ${result.dhiMinimumTotal}`} / 100
+        </div>
         <div class="mt-1 text-sm opacity-80">
           Based on {result.dhiAnsweredCount} of 25 items answered
         </div>
         <div class="mt-3">
           <Badge
-            label={dhiHandicapLabel(result.dhiHandicapLevel)}
+            label={bandDisplay(dhiHandicapLabel(result.dhiHandicapLevel), result.dhiProvisional)}
             colorClass="bg-base-100 text-base-content border-base-100"
           />
         </div>
@@ -143,12 +149,22 @@
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4 font-medium">Right</td>
             <td class="py-2 pr-4">{result.rightPta == null ? '—' : result.rightPta}</td>
-            <td class="py-2">{hearingLossGradeLabel(result.rightHearingLossGrade)}</td>
+            <td class="py-2">
+              {bandDisplay(
+                hearingLossGradeLabel(result.rightHearingLossGrade),
+                result.rightHearingLossProvisional
+              )}
+            </td>
           </tr>
           <tr>
             <td class="py-2 pr-4 font-medium">Left</td>
             <td class="py-2 pr-4">{result.leftPta == null ? '—' : result.leftPta}</td>
-            <td class="py-2">{hearingLossGradeLabel(result.leftHearingLossGrade)}</td>
+            <td class="py-2">
+              {bandDisplay(
+                hearingLossGradeLabel(result.leftHearingLossGrade),
+                result.leftHearingLossProvisional
+              )}
+            </td>
           </tr>
         </tbody>
       </table>
@@ -160,15 +176,21 @@
       <div class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-3">
         <div>
           <div class="text-base-content/70">Functional (max 36)</div>
-          <div class="text-2xl font-bold text-base-content">{result.dhiFunctional}</div>
+          <div class="text-2xl font-bold text-base-content">
+            {result.dhiFunctional ?? 'Incomplete'}
+          </div>
         </div>
         <div>
           <div class="text-base-content/70">Emotional (max 36)</div>
-          <div class="text-2xl font-bold text-base-content">{result.dhiEmotional}</div>
+          <div class="text-2xl font-bold text-base-content">
+            {result.dhiEmotional ?? 'Incomplete'}
+          </div>
         </div>
         <div>
           <div class="text-base-content/70">Physical (max 28)</div>
-          <div class="text-2xl font-bold text-base-content">{result.dhiPhysical}</div>
+          <div class="text-2xl font-bold text-base-content">
+            {result.dhiPhysical ?? 'Incomplete'}
+          </div>
         </div>
       </div>
     </div>

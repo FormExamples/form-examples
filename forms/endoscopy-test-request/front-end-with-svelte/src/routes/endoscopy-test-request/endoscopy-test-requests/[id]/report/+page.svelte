@@ -17,7 +17,8 @@
     recommendationColor,
     priorityColor,
     procedureLabel,
-    indicationLabel
+    indicationLabel,
+    atLeast
   } from '#lib/engine/utils.js';
 
   const id = $derived(page.params.id ?? 'new');
@@ -109,7 +110,7 @@
       <div class="rounded-xl border border-base-300 bg-base-100 p-4 text-center">
         <div class="mb-2 text-xs font-semibold uppercase text-base-content/60">Appropriateness</div>
         <Badge
-          label={`${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore}/9)`}
+          label={`${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore ?? '–'}/9)`}
           color={appropriatenessColor(result.appropriatenessBand)}
         />
       </div>
@@ -131,9 +132,13 @@
         <div class="mb-2 text-xs font-semibold uppercase text-base-content/60">
           Pre-procedure risk
         </div>
-        <Badge label={riskBandLabel(result.riskBand)} color={riskBandColor(result.riskBand)} />
+        <Badge
+          label={atLeast(riskBandLabel(result.riskBand), result.provisional)}
+          color={riskBandColor(result.riskBand)}
+        />
         <div class="mt-1 text-xs text-base-content/60">
-          GBS {result.glasgowBlatchfordScore} / Rockall {result.rockallScore}
+          Bleeding points {result.bleedingPoints}, comorbidity points {result.comorbidityPoints} (local
+          count)
         </div>
       </div>
     </div>

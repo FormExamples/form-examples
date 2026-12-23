@@ -1,51 +1,49 @@
-import type { AssessmentData, SeverityLevel, FiredRule } from './types';
-import { allergyRules } from './allergy-rules';
-import { calculateAllergyBurdenScore } from './utils';
+import { allergyRules } from './allergy-rules.js';
+import { findMissingItems } from './completeness.js';
+import type { AssessmentData, FiredRule, SeverityLevel } from './types.js';
+import { calculateAllergyBurdenScore } from './utils.js';
 
-/**
- * Pure function: evaluates all allergy severity rules against patient data.
- * Returns the maximum severity level among all fired rules,
- * defaulting to 'mild' for patients with only localised reactions or no fired rules.
- */
-export function calculateAllergySeverity(data: AssessmentData): {
+const SEVERITY_ORDER: Record<SeverityLevel, number> = { '': 0, mild: 1, moderate: 2, severe: 3 };
+
+export interface SeverityResult {
+  /** `''` = withheld: nothing found so far, but a question that matters is blank. */
   severityLevel: SeverityLevel;
+  /** True when a blank answer could still raise the severity. */
+  provisional: boolean;
+  missingItems: string[];
   firedRules: FiredRule[];
-} {
-  const firedRules: FiredRule[] = [];
-
-  for (const rule of allergyRules) {
-    try {
-      if (rule.evaluate(data)) {
-        firedRules.push({
-          id: rule.id,
-          category: rule.category,
-          description: rule.description,
-          severityLevel: rule.severityLevel
-        });
-      }
-    } catch (e) {
-      // Rule evaluation failed - log for debugging but continue grading
-      console.warn(`Allergy rule ${rule.id} evaluation failed:`, e);
-    }
-  }
-
-  const severityOrder: Record<string, number> = { mild: 1, moderate: 2, severe: 3 };
-
-  const severityLevel: SeverityLevel =
-    firedRules.length === 0
-      ? 'mild'
-      : ((Object.entries(severityOrder)
-          .sort(([, a], [, b]) => b - a)
-          .find(([level]) =>
-            firedRules.some((r) => r.severityLevel === level)
-          )?.[0] as SeverityLevel) ?? 'mild');
-
-  return { severityLevel, firedRules };
 }
 
 /**
- * Calculate the allergy burden score for the assessment.
+ * The severity is the highest level among the rules that fire. With no rule above
+ * mild it is mild, but only when every question that could raise it is answered.
  */
+export function calculateAllergySeverity(data: AssessmentData): SeverityResult {
+  const firedRules: FiredRule[] = allergyRules
+    .filter((rule) => rule.evaluate(data))
+    .map(({ id, category, description, severityLevel }) => ({
+      id,
+      category,
+      description,
+      severityLevel
+    }));
+  const missingItems = findMissingItems(data);
+
+  let level: SeverityLevel = 'mild';
+  for (const rule of firedRules) {
+    if (SEVERITY_ORDER[rule.severityLevel] > SEVERITY_ORDER[level]) level = rule.severityLevel;
+  }
+
+  const incomplete = missingItems.length > 0;
+  return {
+    severityLevel: incomplete && level === 'mild' ? '' : level,
+    provisional: incomplete && level === 'moderate',
+    missingItems,
+    firedRules
+  };
+}
+
+/** The allergy burden score: the allergies recorded so far, weighted by severity. */
 export function calculateAllergyBurden(data: AssessmentData): number {
   return calculateAllergyBurdenScore(data);
 }

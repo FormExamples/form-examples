@@ -82,7 +82,13 @@ function bandLabel(band) {
   if (band === 'positive') return 'Positive';
   if (band === 'low') return 'Sub-threshold';
   if (band === 'negative') return 'Negative';
-  return 'N/A';
+  return 'Incomplete';
+}
+
+/** null means the screen is incomplete and the answer is not yet decided. */
+function positiveLabel(positive) {
+  if (positive === null || positive === undefined) return 'Incomplete';
+  return positive ? 'Yes' : 'No';
 }
 
 function settingLabel(setting) {
@@ -127,7 +133,7 @@ function matchesFilters(row) {
   }
   if (filters.band && row.resultBand !== filters.band) return false;
   if (filters.positive === 'yes' && !row.positiveScreen) return false;
-  if (filters.positive === 'no' && row.positiveScreen) return false;
+  if (filters.positive === 'no' && row.positiveScreen !== false) return false;
   return true;
 }
 
@@ -242,7 +248,7 @@ function renderTableBody() {
       <td><span class="risk-badge ${bandClass(row.resultBand)}">${esc(bandLabel(row.resultBand))}</span></td>
       <td>
         <span class="flag-badge ${row.positiveScreen ? 'flag-yes' : 'flag-no'}">
-          ${row.positiveScreen ? 'Yes' : 'No'}
+          ${positiveLabel(row.positiveScreen)}
         </span>
       </td>
     `;

@@ -79,6 +79,9 @@
           "5-point": 0
         },
         "capriniScore": 2,
+        "minimumScore": 2,
+        "complete": true,
+        "provisional": false,
         "riskBand": "low",
         "baseProphylaxis": "mechanical",
         "recommendedProphylaxis": "mechanical",
@@ -198,6 +201,9 @@
           "5-point": 0
         },
         "capriniScore": 3,
+        "minimumScore": 3,
+        "complete": true,
+        "provisional": false,
         "riskBand": "moderate",
         "baseProphylaxis": "pharmacological-or-mechanical",
         "recommendedProphylaxis": "pharmacological-or-mechanical",
@@ -317,6 +323,9 @@
           "5-point": 5
         },
         "capriniScore": 13,
+        "minimumScore": 13,
+        "complete": true,
+        "provisional": false,
         "riskBand": "high",
         "baseProphylaxis": "pharmacological-plus-mechanical",
         "recommendedProphylaxis": "pharmacological-plus-mechanical",
@@ -389,7 +398,541 @@
             "description": "Hip, pelvis, or leg fracture"
           }
         ],
+        "flaggedIssues": [
+          {
+            "id": "F-HIGH-VTE-RISK-001",
+            "category": "high-vte-risk",
+            "priority": "high",
+            "description": "High VTE risk — Caprini score 13 (5 or more)",
+            "suggestedAction": "Commence pharmacological prophylaxis plus mechanical prophylaxis after a bleeding-risk review; consider extended-duration prophylaxis."
+          },
+          {
+            "id": "F-PRIOR-VTE-001",
+            "category": "prior-vte",
+            "priority": "medium",
+            "description": "Personal history of venous thromboembolism — a strong independent risk factor",
+            "suggestedAction": "Confirm prophylaxis is prescribed and consider extended-duration prophylaxis."
+          }
+        ]
+      }
+    },
+    {
+      "name": "worked-case-score-7",
+      "description": "Worked by hand from the published table: age 61-74 (2), major open surgery (2), malignancy (2), obesity (1) = 7, high risk; bleeding risk not high.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "nurse",
+          "assessedAt": "",
+          "careSetting": "surgical-ward",
+          "admissionType": "surgical"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "61-74",
+          "sex": "female"
+        },
+        "onePoint": {
+          "minorSurgery": "no",
+          "recentMajorSurgery": "no",
+          "varicoseVeins": "no",
+          "inflammatoryBowelDisease": "no",
+          "swollenLegs": "no",
+          "obesity": "yes",
+          "acuteMyocardialInfarction": "no",
+          "congestiveHeartFailure": "no",
+          "sepsis": "no",
+          "seriousLungDisease": "no",
+          "abnormalPulmonaryFunction": "no",
+          "medicalPatientBedRest": "no",
+          "oralContraceptiveOrHrt": "no",
+          "pregnancyOrPostpartum": "no",
+          "adversePregnancyHistory": "no"
+        },
+        "twoPoint": {
+          "arthroscopicSurgery": "no",
+          "majorOpenSurgery": "yes",
+          "laparoscopicSurgery": "no",
+          "malignancy": "yes",
+          "confinedToBed": "no",
+          "immobilisingCast": "no",
+          "centralVenousAccess": "no"
+        },
+        "threePoint": {
+          "historyOfVte": "no",
+          "familyHistoryOfThrombosis": "no",
+          "factorVLeiden": "no",
+          "prothrombin20210a": "no",
+          "lupusAnticoagulant": "no",
+          "anticardiolipinAntibodies": "no",
+          "elevatedHomocysteine": "no",
+          "heparinInducedThrombocytopenia": "no",
+          "otherThrombophilia": "no"
+        },
+        "fivePoint": {
+          "stroke": "no",
+          "electiveArthroplasty": "no",
+          "hipPelvisLegFracture": "no",
+          "acuteSpinalCordInjury": "no",
+          "multipleTrauma": "no"
+        },
+        "bleeding": {
+          "highBleedingRisk": "no"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "ageBandPoints": 2,
+        "groupSubtotals": {
+          "1-point": 1,
+          "2-point": 4,
+          "3-point": 0,
+          "5-point": 0
+        },
+        "capriniScore": 7,
+        "minimumScore": 7,
+        "complete": true,
+        "provisional": false,
+        "riskBand": "high",
+        "baseProphylaxis": "pharmacological-plus-mechanical",
+        "recommendedProphylaxis": "pharmacological-plus-mechanical",
+        "bleedingDowngraded": false,
+        "firedFactors": [
+          {
+            "id": "R-AGE-BAND-01",
+            "factor": "age_band",
+            "weightGroup": "age",
+            "points": 2,
+            "category": "age-band",
+            "description": "Age band 61-74 contributes 2 points"
+          },
+          {
+            "id": "R-OBESITY-1POINT-01",
+            "factor": "obesity",
+            "weightGroup": "1-point",
+            "points": 1,
+            "category": "medical",
+            "description": "Obesity (BMI >= 25)"
+          },
+          {
+            "id": "R-MAJOR-OPEN-SURGERY-2POINT-01",
+            "factor": "major_open_surgery",
+            "weightGroup": "2-point",
+            "points": 2,
+            "category": "surgical",
+            "description": "Major open surgery (> 45 minutes)"
+          },
+          {
+            "id": "R-MALIGNANCY-2POINT-01",
+            "factor": "malignancy",
+            "weightGroup": "2-point",
+            "points": 2,
+            "category": "oncology",
+            "description": "Malignancy (present or previous)"
+          }
+        ],
+        "factorPoints": [
+          {
+            "id": "R-AGE-BAND-01",
+            "factor": "age_band",
+            "weightGroup": "age",
+            "points": 2,
+            "category": "age-band",
+            "description": "Age band 61-74 contributes 2 points"
+          },
+          {
+            "id": "R-OBESITY-1POINT-01",
+            "factor": "obesity",
+            "weightGroup": "1-point",
+            "points": 1,
+            "category": "medical",
+            "description": "Obesity (BMI >= 25)"
+          },
+          {
+            "id": "R-MAJOR-OPEN-SURGERY-2POINT-01",
+            "factor": "major_open_surgery",
+            "weightGroup": "2-point",
+            "points": 2,
+            "category": "surgical",
+            "description": "Major open surgery (> 45 minutes)"
+          },
+          {
+            "id": "R-MALIGNANCY-2POINT-01",
+            "factor": "malignancy",
+            "weightGroup": "2-point",
+            "points": 2,
+            "category": "oncology",
+            "description": "Malignancy (present or previous)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HIGH-VTE-RISK-001",
+            "category": "high-vte-risk",
+            "priority": "high",
+            "description": "High VTE risk — Caprini score 7 (5 or more)",
+            "suggestedAction": "Commence pharmacological prophylaxis plus mechanical prophylaxis after a bleeding-risk review; consider extended-duration prophylaxis."
+          }
+        ]
+      }
+    },
+    {
+      "name": "low-score-1",
+      "description": "45-year-old with no other factor: Caprini 1 (age 41-60), which the ACCP 2012 table puts in the low band, not very low.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "nurse",
+          "assessedAt": "",
+          "careSetting": "surgical-ward",
+          "admissionType": "surgical"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "41-60",
+          "sex": "female"
+        },
+        "onePoint": {
+          "minorSurgery": "no",
+          "recentMajorSurgery": "no",
+          "varicoseVeins": "no",
+          "inflammatoryBowelDisease": "no",
+          "swollenLegs": "no",
+          "obesity": "no",
+          "acuteMyocardialInfarction": "no",
+          "congestiveHeartFailure": "no",
+          "sepsis": "no",
+          "seriousLungDisease": "no",
+          "abnormalPulmonaryFunction": "no",
+          "medicalPatientBedRest": "no",
+          "oralContraceptiveOrHrt": "no",
+          "pregnancyOrPostpartum": "no",
+          "adversePregnancyHistory": "no"
+        },
+        "twoPoint": {
+          "arthroscopicSurgery": "no",
+          "majorOpenSurgery": "no",
+          "laparoscopicSurgery": "no",
+          "malignancy": "no",
+          "confinedToBed": "no",
+          "immobilisingCast": "no",
+          "centralVenousAccess": "no"
+        },
+        "threePoint": {
+          "historyOfVte": "no",
+          "familyHistoryOfThrombosis": "no",
+          "factorVLeiden": "no",
+          "prothrombin20210a": "no",
+          "lupusAnticoagulant": "no",
+          "anticardiolipinAntibodies": "no",
+          "elevatedHomocysteine": "no",
+          "heparinInducedThrombocytopenia": "no",
+          "otherThrombophilia": "no"
+        },
+        "fivePoint": {
+          "stroke": "no",
+          "electiveArthroplasty": "no",
+          "hipPelvisLegFracture": "no",
+          "acuteSpinalCordInjury": "no",
+          "multipleTrauma": "no"
+        },
+        "bleeding": {
+          "highBleedingRisk": "no"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "ageBandPoints": 1,
+        "groupSubtotals": {
+          "1-point": 0,
+          "2-point": 0,
+          "3-point": 0,
+          "5-point": 0
+        },
+        "capriniScore": 1,
+        "minimumScore": 1,
+        "complete": true,
+        "provisional": false,
+        "riskBand": "low",
+        "baseProphylaxis": "mechanical",
+        "recommendedProphylaxis": "mechanical",
+        "bleedingDowngraded": false,
+        "firedFactors": [
+          {
+            "id": "R-AGE-BAND-01",
+            "factor": "age_band",
+            "weightGroup": "age",
+            "points": 1,
+            "category": "age-band",
+            "description": "Age band 41-60 contributes 1 point"
+          }
+        ],
+        "factorPoints": [
+          {
+            "id": "R-AGE-BAND-01",
+            "factor": "age_band",
+            "weightGroup": "age",
+            "points": 1,
+            "category": "age-band",
+            "description": "Age band 41-60 contributes 1 point"
+          }
+        ],
         "flaggedIssues": []
+      }
+    },
+    {
+      "name": "partly-answered-already-high",
+      "description": "Only a hip fracture (5) is recorded: at least 5, so high risk already, but no prophylaxis is recommended because the bleeding question is blank.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "admissionType": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "",
+          "sex": ""
+        },
+        "onePoint": {
+          "minorSurgery": "",
+          "recentMajorSurgery": "",
+          "varicoseVeins": "",
+          "inflammatoryBowelDisease": "",
+          "swollenLegs": "",
+          "obesity": "",
+          "acuteMyocardialInfarction": "",
+          "congestiveHeartFailure": "",
+          "sepsis": "",
+          "seriousLungDisease": "",
+          "abnormalPulmonaryFunction": "",
+          "medicalPatientBedRest": "",
+          "oralContraceptiveOrHrt": "",
+          "pregnancyOrPostpartum": "",
+          "adversePregnancyHistory": ""
+        },
+        "twoPoint": {
+          "arthroscopicSurgery": "",
+          "majorOpenSurgery": "",
+          "laparoscopicSurgery": "",
+          "malignancy": "",
+          "confinedToBed": "",
+          "immobilisingCast": "",
+          "centralVenousAccess": ""
+        },
+        "threePoint": {
+          "historyOfVte": "",
+          "familyHistoryOfThrombosis": "",
+          "factorVLeiden": "",
+          "prothrombin20210a": "",
+          "lupusAnticoagulant": "",
+          "anticardiolipinAntibodies": "",
+          "elevatedHomocysteine": "",
+          "heparinInducedThrombocytopenia": "",
+          "otherThrombophilia": ""
+        },
+        "fivePoint": {
+          "stroke": "",
+          "electiveArthroplasty": "",
+          "hipPelvisLegFracture": "yes",
+          "acuteSpinalCordInjury": "",
+          "multipleTrauma": ""
+        },
+        "bleeding": {
+          "highBleedingRisk": ""
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "ageBandPoints": 0,
+        "groupSubtotals": {
+          "1-point": 0,
+          "2-point": 0,
+          "3-point": 0,
+          "5-point": 5
+        },
+        "capriniScore": null,
+        "minimumScore": 5,
+        "complete": false,
+        "provisional": true,
+        "riskBand": "high",
+        "baseProphylaxis": "pharmacological-plus-mechanical",
+        "recommendedProphylaxis": "",
+        "bleedingDowngraded": false,
+        "firedFactors": [
+          {
+            "id": "R-HIP-PELVIS-LEG-FRACTURE-5POINT-01",
+            "factor": "hip_pelvis_leg_fracture",
+            "weightGroup": "5-point",
+            "points": 5,
+            "category": "trauma",
+            "description": "Hip, pelvis, or leg fracture"
+          }
+        ],
+        "factorPoints": [
+          {
+            "id": "R-HIP-PELVIS-LEG-FRACTURE-5POINT-01",
+            "factor": "hip_pelvis_leg_fracture",
+            "weightGroup": "5-point",
+            "points": 5,
+            "category": "trauma",
+            "description": "Hip, pelvis, or leg fracture"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HIGH-VTE-RISK-001",
+            "category": "high-vte-risk",
+            "priority": "high",
+            "description": "High VTE risk — Caprini score at least 5 (5 or more)",
+            "suggestedAction": "Commence pharmacological prophylaxis plus mechanical prophylaxis after a bleeding-risk review; consider extended-duration prophylaxis."
+          },
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "37 risk-factor or bleeding input(s) unanswered — the score may understate risk",
+            "suggestedAction": "Complete the outstanding items and re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-withheld",
+      "description": "Age 41-60 (1) and minor surgery (1) are recorded and the rest is blank: at least 2, which would be low, so the band is withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "admissionType": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "41-60",
+          "sex": ""
+        },
+        "onePoint": {
+          "minorSurgery": "yes",
+          "recentMajorSurgery": "",
+          "varicoseVeins": "",
+          "inflammatoryBowelDisease": "",
+          "swollenLegs": "",
+          "obesity": "",
+          "acuteMyocardialInfarction": "",
+          "congestiveHeartFailure": "",
+          "sepsis": "",
+          "seriousLungDisease": "",
+          "abnormalPulmonaryFunction": "",
+          "medicalPatientBedRest": "",
+          "oralContraceptiveOrHrt": "",
+          "pregnancyOrPostpartum": "",
+          "adversePregnancyHistory": ""
+        },
+        "twoPoint": {
+          "arthroscopicSurgery": "",
+          "majorOpenSurgery": "",
+          "laparoscopicSurgery": "",
+          "malignancy": "",
+          "confinedToBed": "",
+          "immobilisingCast": "",
+          "centralVenousAccess": ""
+        },
+        "threePoint": {
+          "historyOfVte": "",
+          "familyHistoryOfThrombosis": "",
+          "factorVLeiden": "",
+          "prothrombin20210a": "",
+          "lupusAnticoagulant": "",
+          "anticardiolipinAntibodies": "",
+          "elevatedHomocysteine": "",
+          "heparinInducedThrombocytopenia": "",
+          "otherThrombophilia": ""
+        },
+        "fivePoint": {
+          "stroke": "",
+          "electiveArthroplasty": "",
+          "hipPelvisLegFracture": "",
+          "acuteSpinalCordInjury": "",
+          "multipleTrauma": ""
+        },
+        "bleeding": {
+          "highBleedingRisk": ""
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "ageBandPoints": 1,
+        "groupSubtotals": {
+          "1-point": 1,
+          "2-point": 0,
+          "3-point": 0,
+          "5-point": 0
+        },
+        "capriniScore": null,
+        "minimumScore": 2,
+        "complete": false,
+        "provisional": false,
+        "riskBand": "",
+        "baseProphylaxis": "",
+        "recommendedProphylaxis": "",
+        "bleedingDowngraded": false,
+        "firedFactors": [
+          {
+            "id": "R-AGE-BAND-01",
+            "factor": "age_band",
+            "weightGroup": "age",
+            "points": 1,
+            "category": "age-band",
+            "description": "Age band 41-60 contributes 1 point"
+          },
+          {
+            "id": "R-MINOR-SURGERY-1POINT-01",
+            "factor": "minor_surgery",
+            "weightGroup": "1-point",
+            "points": 1,
+            "category": "surgical",
+            "description": "Minor surgery planned (< 45 minutes)"
+          }
+        ],
+        "factorPoints": [
+          {
+            "id": "R-AGE-BAND-01",
+            "factor": "age_band",
+            "weightGroup": "age",
+            "points": 1,
+            "category": "age-band",
+            "description": "Age band 41-60 contributes 1 point"
+          },
+          {
+            "id": "R-MINOR-SURGERY-1POINT-01",
+            "factor": "minor_surgery",
+            "weightGroup": "1-point",
+            "points": 1,
+            "category": "surgical",
+            "description": "Minor surgery planned (< 45 minutes)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "36 risk-factor or bleeding input(s) unanswered — the risk band is withheld",
+            "suggestedAction": "Complete the outstanding items and re-score."
+          }
+        ]
       }
     }
   ]

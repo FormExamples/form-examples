@@ -5,7 +5,7 @@
 // rule for the report's audit trail, and attaches the independent flagged
 // issues.
 
-import type { AssessmentData, FiredRule, GradingResult } from './types';
+import type { AssessmentData, FiredRule, GradingResult, RiskLevel } from './types';
 import { evaluateAsa } from './asa-rules';
 import { evaluateAirway } from './mallampati-rules';
 import { evaluateRcri } from './rcri-rules';
@@ -23,10 +23,14 @@ export function gradeAssessment(d: AssessmentData): GradingResult {
   const rcri = evaluateRcri(d);
   const stopbang = evaluateStopbang(d);
 
-  let overallRisk = worstRisk('low', asa.riskLevel);
-  overallRisk = worstRisk(overallRisk, airway.riskLevel);
-  overallRisk = worstRisk(overallRisk, rcri.riskLevel);
-  overallRisk = worstRisk(overallRisk, stopbang.riskLevel);
+  // The worst sub-risk. An incomplete instrument can only raise it, so 'low' needs all four.
+  const worst = [asa, airway, rcri, stopbang]
+    .map((r) => r.riskLevel)
+    .reduce<RiskLevel>((a, b) => worstRisk(a, b), '');
+  const complete =
+    asa.riskLevel !== '' && [airway, rcri, stopbang].every((r) => r.missing.length === 0);
+  const overallRisk = worst === 'low' && !complete ? '' : worst;
+  const provisional = !complete && overallRisk !== '' && overallRisk !== 'critical';
 
   const firedRules: FiredRule[] = [
     ...asa.firedRules,
@@ -41,6 +45,7 @@ export function gradeAssessment(d: AssessmentData): GradingResult {
     rcri,
     stopbang,
     overallRisk,
+    provisional,
     firedRules,
     additionalFlags: detectAdditionalFlags(d),
     timestamp: new Date().toISOString()

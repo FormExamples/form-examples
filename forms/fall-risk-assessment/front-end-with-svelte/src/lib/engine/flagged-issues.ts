@@ -156,6 +156,16 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     });
   }
 
+  const missing = ancillaryRules.missingAnswers(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: `Fall risk not fully assessed — not recorded: ${missing.join(', ')}.`,
+      priority: 'medium'
+    });
+  }
+
   // ─── LOW priority ───────────────────────────────────────────
   if (data.previousInterventions.interventionDeclined === 'yes') {
     flags.push({

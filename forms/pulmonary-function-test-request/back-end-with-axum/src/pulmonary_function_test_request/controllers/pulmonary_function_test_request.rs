@@ -35,6 +35,10 @@ pub struct Params {
     pub supervising_consultant: String,
     pub requester_contact: String,
     pub notes: String,
+    #[serde(default)]
+    pub haemoptysis: Option<bool>,
+    #[serde(default)]
+    pub screen_complete: Option<bool>,
 }
 
 impl Params {
@@ -47,9 +51,10 @@ impl Params {
             symptom_breathlessness, symptom_cough, symptom_wheeze, smoking_status, \
             current_inhalers, recent_respiratory_infection, \
             recent_mi_or_eye_abdominal_surgery, suspected_active_tuberculosis, urgency, \
-            supervising_consultant, requester_contact, notes) VALUES ($1, $2, $3, $4, \
-            $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, \
-            $21, $22, $23) RETURNING *",
+            supervising_consultant, requester_contact, notes, haemoptysis, \
+            screen_complete) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, \
+            $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, COALESCE($24, FALSE), \
+            COALESCE($25, FALSE)) RETURNING *",
         )
         .bind(self.patient_id)
         .bind(self.clinician_id)
@@ -74,6 +79,8 @@ impl Params {
         .bind(&self.supervising_consultant)
         .bind(&self.requester_contact)
         .bind(&self.notes)
+        .bind(self.haemoptysis)
+        .bind(self.screen_complete)
         .fetch_one(db)
         .await
     }
@@ -89,8 +96,9 @@ impl Params {
             current_inhalers = $17, recent_respiratory_infection = $18, \
             recent_mi_or_eye_abdominal_surgery = $19, suspected_active_tuberculosis = \
             $20, urgency = $21, supervising_consultant = $22, requester_contact = $23, \
-            notes = $24, updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
-            RETURNING *",
+            notes = $24, haemoptysis = COALESCE($25, haemoptysis), screen_complete = \
+            COALESCE($26, screen_complete), updated_at = now() WHERE id = $1 AND \
+            deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.patient_id)
@@ -116,6 +124,8 @@ impl Params {
         .bind(&self.supervising_consultant)
         .bind(&self.requester_contact)
         .bind(&self.notes)
+        .bind(self.haemoptysis)
+        .bind(self.screen_complete)
         .fetch_optional(db)
         .await
     }

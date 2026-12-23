@@ -9,7 +9,7 @@
   import {
     outcomeClassificationLabel,
     outcomeClassificationColor,
-    legalRiskBandLabel,
+    legalRiskDisplay,
     legalRiskBandColor,
     followUpUrgencyLabel,
     followUpUrgencyColor,
@@ -113,10 +113,7 @@
         <div class="mb-2 text-xs font-semibold uppercase text-base-content/60">
           Legal / discrimination risk
         </div>
-        <Badge
-          label={legalRiskBandLabel(result.legalRiskBand)}
-          color={legalRiskBandColor(result.legalRiskBand)}
-        />
+        <Badge label={legalRiskDisplay(result)} color={legalRiskBandColor(result.legalRiskBand)} />
       </div>
       <div class="rounded-xl border border-base-300 bg-base-100 p-4 text-center">
         <div class="mb-2 text-xs font-semibold uppercase text-base-content/60">Completeness</div>

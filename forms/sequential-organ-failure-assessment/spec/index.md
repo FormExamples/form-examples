@@ -33,12 +33,12 @@ numeric, date, and time fields default to `null`.
 
 | System | Inputs | Sub-score driver |
 | --- | --- | --- |
-| Respiration | `pao2`, `fio2` (or `pao2Fio2Ratio`), `respiratorySupport` | PaO₂/FiO₂ ratio; scores 3–4 require respiratory support |
+| Respiration | `pao2` (mmHg), `fio2` (0.21–1.0) or `pao2Fio2Ratio` (mmHg), `respiratorySupport` | PaO₂/FiO₂ ratio; scores 3–4 require respiratory support |
 | Coagulation | `platelets` (×10⁹/L) | platelet count |
-| Liver | `bilirubin` (µmol/L or mg/dL) | bilirubin |
+| Liver | `bilirubin` (µmol/L) | bilirubin |
 | Cardiovascular | `map`, `vasopressor` (agent), `vasopressorDose` (µg/kg/min) | highest of MAP band and vasopressor band |
 | CNS | `glasgowComaScale` (3–15), `sedated` | GCS |
-| Renal | `creatinine` (µmol/L or mg/dL), `urineOutput` (mL/day) | higher of creatinine band and urine-output band |
+| Renal | `creatinine` (µmol/L), `urineOutput` (mL/day) | higher of creatinine band and urine-output band |
 
 Context/baseline fields: `assessorName`, `assessorRole`, `assessedAt`,
 `patientId`, `admissionDiagnosis`, `suspectedInfection`, `baselineSofaTotal`,
@@ -53,16 +53,38 @@ Context/baseline fields: `assessorName`, `assessorRole`, `assessedAt`,
    criteria (MAP vs vasopressor; creatinine vs urine output).
 3. **Respiration** sub-scores of 3 and 4 apply only when `respiratorySupport` is
    truthy; otherwise cap at 2.
-4. `totalSofa = sum(subScores)` in `0..24`.
-5. `deltaSofa = totalSofa − baselineSofaTotal` when a baseline is present; else
-   `null`. Baseline is assumed 0 for patients with no known pre-existing organ
-   dysfunction.
-6. `mortalityBand` derived from `totalSofa`: 0–6 low, 7–9 moderate, 10–12 high,
-   13–14 very high, 15–24 extreme.
-7. `sepsis3` is `true` when `suspectedInfection` is affirmative **and**
-   `deltaSofa ≥ 2`.
-8. A missing input yields a `null` sub-score for that system, an incomplete
-   total, and a completeness flag; the engine never guesses.
+   With a ratio below 200 and the support question blank, the sub-score is a minimum
+   of 2.
+4. SOFA scores dopamine, dobutamine, adrenaline and noradrenaline only. Another
+   agent (`other`) adds no points and leaves the sub-score incomplete. A scored
+   agent without a dose gives that agent's lowest band as a minimum.
+5. Creatinine alone is enough for the renal sub-score, because a 24-hour urine
+   output is often not yet known. Urine output alone is enough only below
+   200 mL/day (4, the maximum).
+6. `totalSofa = sum(subScores)` in `0..24`.
+7. **Baseline.** `deltaSofa = totalSofa − baselineSofaTotal`. When no baseline is
+   recorded it is assumed to be 0 and `baselineAssumed` is `true`; the report, PDF,
+   rule trail and flag all say so. Sepsis-3 (Singer *et al.*, *JAMA* 2016, Box 3):
+   "The baseline SOFA score can be assumed to be zero in patients not known to have
+   preexisting organ dysfunction."
+8. `mortalityBand` derived from `totalSofa`: 0–6 low, 7–9 moderate, 10–12 high,
+   13–14 very high, 15–24 extreme. These cut-offs are this form's own grouping, not
+   a published table, so no percentage is shown with them.
+9. `sepsis3` is `true` when `suspectedInfection` is `yes` **and** `deltaSofa ≥ 2`;
+   `false` when infection is `no`, or the score is complete and `deltaSofa < 2`;
+   otherwise `null`, shown as "Incomplete".
+10. **Missing inputs**
+    ([`/spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)).
+    `missingItems` names each input that could still raise a sub-score. A sub-score
+    of 0 is withheld (`null`) while such an input is missing. A missing input can
+    only raise the total, so `totalSofa` and `deltaSofa` are shown as "at least" once
+    the change is 2 or more or the band is above low, and are `null` ("Incomplete")
+    before that. A low band is withheld (`''`).
+
+Reference case, worked by hand from the published table: PaO₂ 90 mmHg on FiO₂ 0.4 with
+CPAP (225: 2), platelets 90 (2), bilirubin 40 µmol/L (2), MAP 65 mmHg without
+vasopressors (1), GCS 14 (1), creatinine 130 µmol/L (1): total 9. With infection
+suspected and no baseline recorded, delta-SOFA is +9 and the Sepsis-3 criterion is met.
 
 The engine is **pure** — no side effects, no I/O — and fully unit-tested.
 
@@ -100,10 +122,13 @@ are never hand-edited; re-run the generators in [`/AGENTS.md`](../../../AGENTS.m
     cns: 0|1|2|3|4|null;
     renal: 0|1|2|3|4|null;
   };
-  totalSofa: number;            // 0..24
-  deltaSofa: number | null;     // totalSofa - baselineSofaTotal
-  mortalityBand: 'low' | 'moderate' | 'high' | 'veryHigh' | 'extreme';
-  sepsis3: boolean;
+  totalSofa: number | null;     // 0..24; a minimum when incomplete; null = withheld
+  complete: boolean;
+  missingItems: string[];
+  deltaSofa: number | null;     // a minimum when incomplete; null = withheld
+  baselineAssumed: boolean;     // no baseline recorded, 0 used
+  mortalityBand: 'low' | 'moderate' | 'high' | 'veryHigh' | 'extreme' | '';
+  sepsis3: boolean | null;      // null = cannot be judged yet
   firedRules: FiredRule[];
   flaggedIssues: FlaggedIssue[];
 }
@@ -119,11 +144,13 @@ Computed independently of the total score. Priority: high / medium / low.
 - **Severe single-organ failure** — any system sub-score = 4 (high).
 - **Multi-organ failure** — two or more systems sub-scored ≥ 3 (high).
 - **Rising SOFA** — `deltaSofa ≥ 2` (high; drives the Sepsis-3 flag when
-  infection is suspected).
-- **Marked deterioration** — `deltaSofa ≥ 4` over the interval (high).
-- **High mortality risk** — `totalSofa ≥ 12` (high).
+  infection is suspected). Against an assumed baseline it is not raised when infection
+  is `no`.
+- **Marked deterioration** — `deltaSofa ≥ 4` from a recorded baseline (high).
+- **High mortality risk** — `totalSofa ≥ 12` (high). Ferreira *et al.* (2001): an
+  initial or highest score above 11 had a mortality above 80 %.
 - **Improving trajectory** — `deltaSofa ≤ −2` (low; informational).
-- **Incomplete assessment** — one or more sub-scores `null` (medium).
+- **Incomplete assessment** — `missingItems` is not empty; names them (medium).
 
 ## 8. Acceptance criteria
 
@@ -149,6 +176,10 @@ and [`AGENTS.md`](../AGENTS.md).
 
 ## 10. References
 
+- Singer M. *et al.* The Third International Consensus Definitions for Sepsis and Septic
+  Shock (Sepsis-3). *JAMA* 2016; 315:801–10. <https://jamanetwork.com/journals/jama/fullarticle/2492881>
+- The six threshold tables were checked against
+  <https://en.wikipedia.org/wiki/SOFA_score> (after Vincent *et al.* 1996).
 - [`index.md`](../index.md) — form description and scoring details
 - [`AGENTS.md`](../AGENTS.md) — agent instructions
 - [`plan.md`](../plan.md) — implementation roadmap

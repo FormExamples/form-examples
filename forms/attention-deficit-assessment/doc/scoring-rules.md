@@ -58,12 +58,14 @@ total **must not be used as a diagnostic threshold**.
 
 The grading engine produces:
 
-- `partAPositiveCount` — number of Part A items at or above threshold (0–6).
-- `partAFlag` — `true` when `partAPositiveCount >= 4`.
-- `partBTotal` — sum of Part B item codes (0–48).
-- `severityBand`:
-  - `unlikely` — Part A positive count 0–3.
-  - `likely` — Part A positive count 4–6.
+- `shadedCount` — number of Part A items at or above threshold (0–6).
+- `classification`:
+  - `highly-consistent` — 4 to 6 shaded.
+  - `unlikely` — 0 to 3 shaded, all six answered; shown as "Screen negative".
+  - `''` — not yet known; shown as "Incomplete".
+- `partAScore`, `partBScore`, `asrsTotal` and two subscores — sums of the
+  frequency codes, for information only. Inattentive: items 1–4 and 7–11.
+  Hyperactive-impulsive: items 5–6 and 12–18.
 
 ## Important limitations
 

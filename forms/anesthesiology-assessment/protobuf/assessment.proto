@@ -13,6 +13,12 @@ enum AssessmentStatusEnum {
   STATUS_URGENT = 4;  // urgent
 }
 
+enum AssessmentRcriHighRiskSurgeryEnum {
+  RCRIHIGHRISKSURGERY_UNSPECIFIED = 0;
+  RCRIHIGHRISKSURGERY_YES = 1;  // yes
+  RCRIHIGHRISKSURGERY_NO = 2;  // no
+}
+
 message Assessment {
   string id = 1;  // UUID — uuid
   string created_at = 2;  // TIMESTAMPTZ — iso 8601
@@ -20,4 +26,5 @@ message Assessment {
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
   string patient_id = 5;  // UUID — uuid
   AssessmentStatusEnum status = 6;  // VARCHAR(20)
+  AssessmentRcriHighRiskSurgeryEnum rcri_high_risk_surgery = 7;  // VARCHAR(5)
 }

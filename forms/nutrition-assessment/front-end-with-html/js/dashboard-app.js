@@ -241,9 +241,9 @@ function renderTableBody() {
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
       <td><span class="bmi ${bmiClass(row.bmi)}">${esc(bmiText)}</span></td>
-      <td><span class="must-score">${esc(row.mustTotalScore)}/6</span></td>
-      <td><span class="must-risk-badge ${mustRiskClass(row.mustRiskCategory)}">${esc(titleCase(row.mustRiskCategory))}</span></td>
-      <td><span class="overall-risk-badge ${overallRiskClass(row.overallRiskLevel)}">${esc(titleCase(row.overallRiskLevel))}</span></td>
+      <td><span class="must-score">${row.mustTotalScore === null ? 'Incomplete' : `${esc(row.mustTotalScore)}/6`}</span></td>
+      <td><span class="must-risk-badge ${mustRiskClass(row.mustRiskCategory)}">${esc(titleCase(row.mustRiskCategory) || 'Incomplete')}</span></td>
+      <td><span class="overall-risk-badge ${overallRiskClass(row.overallRiskLevel)}">${esc(titleCase(row.overallRiskLevel) || 'Incomplete')}</span></td>
       <td>
         <span class="support-badge ${row.nutritionalSupportFlag ? 'support-yes' : 'support-no'}">
           ${row.nutritionalSupportFlag ? 'Yes' : 'No'}

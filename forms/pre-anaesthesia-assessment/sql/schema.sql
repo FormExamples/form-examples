@@ -461,6 +461,10 @@ CREATE TABLE pre_anaesthesia_assessment.pre_anaesthesia_assessment (
     beard VARCHAR(5) NOT NULL DEFAULT '' CHECK (beard IN ('yes', 'no', '')),
     upper_lip_bite_test VARCHAR(5) NOT NULL DEFAULT '' CHECK (upper_lip_bite_test IN ('I', 'II', 'III', '')),
     prior_difficult_intubation VARCHAR(5) NOT NULL DEFAULT '' CHECK (prior_difficult_intubation IN ('yes', 'no', '')),
+    previous_anaesthetic_issues VARCHAR(5) NOT NULL DEFAULT '' CHECK (previous_anaesthetic_issues IN ('yes', 'no', '')),
+    previous_anaesthetic_issues_details TEXT NOT NULL DEFAULT '',
+    family_history_anaesthetic_complications VARCHAR(5) NOT NULL DEFAULT '' CHECK (family_history_anaesthetic_complications IN ('yes', 'no', '')),
+    family_history_anaesthetic_complications_details TEXT NOT NULL DEFAULT '',
     stopbang_snoring VARCHAR(5) NOT NULL DEFAULT '' CHECK (stopbang_snoring IN ('yes', 'no', '')),
     stopbang_tired VARCHAR(5) NOT NULL DEFAULT '' CHECK (stopbang_tired IN ('yes', 'no', '')),
     stopbang_observed_apnoea VARCHAR(5) NOT NULL DEFAULT '' CHECK (stopbang_observed_apnoea IN ('yes', 'no', '')),
@@ -919,6 +923,14 @@ COMMENT ON COLUMN pre_anaesthesia_assessment.pre_anaesthesia_assessment.upper_li
     'Upper lip bite test grade I, II, or III.';
 COMMENT ON COLUMN pre_anaesthesia_assessment.pre_anaesthesia_assessment.prior_difficult_intubation IS
     'Documented history of previous difficult intubation.';
+COMMENT ON COLUMN pre_anaesthesia_assessment.pre_anaesthesia_assessment.previous_anaesthetic_issues IS
+    'Whether the patient has had problems with an anaesthetic before (yes, no, or empty string if unanswered).';
+COMMENT ON COLUMN pre_anaesthesia_assessment.pre_anaesthesia_assessment.previous_anaesthetic_issues_details IS
+    'Details of any earlier problems with an anaesthetic.';
+COMMENT ON COLUMN pre_anaesthesia_assessment.pre_anaesthesia_assessment.family_history_anaesthetic_complications IS
+    'Whether a relative has had complications of an anaesthetic (yes, no, or empty string if unanswered).';
+COMMENT ON COLUMN pre_anaesthesia_assessment.pre_anaesthesia_assessment.family_history_anaesthetic_complications_details IS
+    'Details of any complications of an anaesthetic in a relative.';
 COMMENT ON COLUMN pre_anaesthesia_assessment.pre_anaesthesia_assessment.stopbang_snoring IS
     'STOP-BANG item: loud snoring.';
 COMMENT ON COLUMN pre_anaesthesia_assessment.pre_anaesthesia_assessment.stopbang_tired IS
@@ -1764,7 +1776,7 @@ CREATE TABLE pre_anaesthesia_assessment.pre_anaesthesia_assessment_grade_rule (
     rule_id VARCHAR(30) NOT NULL,
     instrument VARCHAR(20) NOT NULL
         CHECK (instrument IN ('asa', 'mallampati', 'rcri', 'stopbang', 'frailty')),
-    grade VARCHAR(5) NOT NULL DEFAULT '',
+    grade VARCHAR(20) NOT NULL DEFAULT '',
     category VARCHAR(50) NOT NULL DEFAULT '',
     description VARCHAR(500) NOT NULL DEFAULT ''
 );

@@ -77,7 +77,7 @@ describe('Symptom Severity Grading Engine', () => {
     const data = createHealthyPatient();
     data.menstrualHistory.flowHeaviness = 'light';
     const result = calculateSymptomScore(data);
-    expect(result.symptomScore).toBeLessThanOrEqual(5);
+    expect(result.symptomScore).toBe(0);
     expect(result.symptomCategoryLabel).toBe('Minimal');
   });
 
@@ -88,8 +88,7 @@ describe('Symptom Severity Grading Engine', () => {
     data.gynecologicalSymptoms.pelvicPain = 1;
 
     const result = calculateSymptomScore(data);
-    expect(result.symptomScore).toBeGreaterThanOrEqual(6);
-    expect(result.symptomScore).toBeLessThanOrEqual(10);
+    expect(result.symptomScore).toBe(5);
     expect(result.symptomCategoryLabel).toBe('Mild');
   });
 
@@ -102,8 +101,7 @@ describe('Symptom Severity Grading Engine', () => {
     data.gynecologicalSymptoms.discharge = 1;
 
     const result = calculateSymptomScore(data);
-    expect(result.symptomScore).toBeGreaterThanOrEqual(11);
-    expect(result.symptomScore).toBeLessThanOrEqual(20);
+    expect(result.symptomScore).toBe(11);
     expect(result.symptomCategoryLabel).toBe('Moderate');
   });
 
@@ -117,7 +115,7 @@ describe('Symptom Severity Grading Engine', () => {
     data.gynecologicalSymptoms.urinarySymptoms = 3;
 
     const result = calculateSymptomScore(data);
-    expect(result.symptomScore).toBeGreaterThanOrEqual(21);
+    expect(result.symptomScore).toBe(18);
     expect(result.symptomCategoryLabel).toBe('Severe');
   });
 
@@ -127,15 +125,42 @@ describe('Symptom Severity Grading Engine', () => {
     expect(uniqueIds.size).toBe(ids.length);
   });
 
-  it('handles null scores gracefully (unanswered questions)', () => {
-    const data = createHealthyPatient();
-    data.menstrualHistory.painSeverity = 2;
-    data.gynecologicalSymptoms.pelvicPain = null;
-    data.gynecologicalSymptoms.abnormalBleeding = 1;
-    data.menstrualHistory.flowHeaviness = 'light';
+  it('counts only the six ratings the form asks for', () => {
+    expect(symptomDefinitions).toHaveLength(6);
+  });
 
-    const result = calculateSymptomScore(data);
-    expect(result.symptomScore).toBeGreaterThanOrEqual(3);
+  it('withholds Minimal while a rating is missing', () => {
+    const data = createHealthyPatient();
+    data.gynecologicalSymptoms.pelvicPain = null;
+    expect(calculateSymptomScore(data)).toMatchObject({
+      symptomScore: null,
+      partialScore: 1,
+      symptomCategoryLabel: '',
+      missing: ['Pelvic pain']
+    });
+    expect(detectAdditionalFlags(data).some((f) => f.id === 'FLAG-INCOMPLETE-001')).toBe(true);
+  });
+
+  it('shows a proven band as a minimum', () => {
+    const data = createHealthyPatient();
+    data.menstrualHistory.painSeverity = 3;
+    data.gynecologicalSymptoms.pelvicPain = null;
+    expect(calculateSymptomScore(data)).toMatchObject({
+      symptomScore: null,
+      symptomCategoryLabel: 'Mild',
+      provisional: true
+    });
+  });
+
+  it('does not need period pain or flow after the menopause', () => {
+    const data = createHealthyPatient();
+    data.demographics.menopausalStatus = 'post-menopausal';
+    data.menstrualHistory.painSeverity = null;
+    data.menstrualHistory.flowHeaviness = '';
+    expect(calculateSymptomScore(data)).toMatchObject({
+      symptomScore: 0,
+      symptomCategoryLabel: 'Minimal'
+    });
   });
 });
 

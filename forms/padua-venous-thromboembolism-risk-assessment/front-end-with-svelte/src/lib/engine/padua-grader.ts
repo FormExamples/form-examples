@@ -5,7 +5,7 @@ import type {
   ProphylaxisRecommendation,
   RiskBand
 } from './types';
-import { paduaRules } from './padua-rules';
+import { missingInputs, paduaRules } from './padua-rules';
 import { detectFlaggedIssues } from './flagged-issues';
 
 /**
@@ -61,37 +61,52 @@ export function calculatePaduaGrade(data: AssessmentData): GradingResult {
     factorPoints[f.factor] = f.points;
   }
 
-  const paduaScore = firedFactors.reduce((sum, f) => sum + f.points, 0);
+  const missing = missingInputs(data);
+  const complete = missing.scored.length === 0;
+  // An unanswered factor scores 0 here: the least severe result still possible.
+  const minimumScore = firedFactors.reduce((sum, f) => sum + f.points, 0);
+  const paduaScore = complete ? minimumScore : null;
 
-  const riskBand: RiskBand = paduaScore >= 4 ? 'high' : 'low';
+  const riskBand: RiskBand = minimumScore >= 4 ? 'high' : complete ? 'low' : '';
+  const provisional = !complete && riskBand === 'high';
 
   let prophylaxisRecommendation: ProphylaxisRecommendation;
-  if (riskBand === 'high') {
-    prophylaxisRecommendation = hasBleedingContraindication(data)
-      ? 'mechanical'
-      : 'pharmacological';
+  if (riskBand === '') {
+    prophylaxisRecommendation = '';
+  } else if (riskBand === 'high') {
+    if (hasBleedingContraindication(data)) {
+      prophylaxisRecommendation = 'mechanical';
+    } else {
+      // Withheld until both bleeding questions are answered "no".
+      prophylaxisRecommendation = missing.bleeding.length === 0 ? 'pharmacological' : '';
+    }
   } else {
     prophylaxisRecommendation = 'none';
   }
 
   // Record the derived risk-band decision as a `band` audit row, mirroring the
   // grade_rule table's `band` category.
-  firedFactors.push({
-    id: 'R-BAND-01',
-    factor: 'band',
-    points: 0,
-    category: 'risk-band',
-    description:
-      paduaScore >= 4
-        ? 'Padua >= 4 — high risk band; consider pharmacological thromboprophylaxis subject to bleeding-risk check'
-        : 'Padua < 4 — low risk band; routine pharmacological prophylaxis not indicated on risk grounds'
-  });
+  if (riskBand !== '') {
+    firedFactors.push({
+      id: 'R-BAND-01',
+      factor: 'band',
+      points: 0,
+      category: 'risk-band',
+      description:
+        riskBand === 'high'
+          ? 'Padua >= 4 — high risk band; consider pharmacological thromboprophylaxis subject to bleeding-risk check'
+          : 'Padua < 4 — low risk band; routine pharmacological prophylaxis not indicated on risk grounds'
+    });
+  }
 
-  const flaggedIssues = detectFlaggedIssues(data, paduaScore);
+  const flaggedIssues = detectFlaggedIssues(data, { minimumScore, complete, riskBand });
 
   return {
     factorPoints,
     paduaScore,
+    minimumScore,
+    complete,
+    provisional,
     riskBand,
     prophylaxisRecommendation,
     firedFactors,

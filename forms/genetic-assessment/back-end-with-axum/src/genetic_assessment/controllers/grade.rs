@@ -17,7 +17,7 @@ pub struct Params {
     /// Risk level.
     pub risk_level: String,
     /// Total risk score.
-    pub total_risk_score: i32,
+    pub total_risk_score: Option<i32>,
     /// Cancer genetics score.
     pub cancer_genetics_score: i32,
     /// Cardiovascular genetics score.

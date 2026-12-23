@@ -82,6 +82,8 @@ export function frequencyLabel(value: SymptomFrequency | string): string {
 /** Human-readable known-arrhythmia label. */
 export function arrhythmiaLabel(value: KnownArrhythmia | string): string {
   switch (value) {
+    case 'none':
+      return 'None';
     case 'atrial-fibrillation':
       return 'Atrial fibrillation';
     case 'svt':
@@ -93,7 +95,7 @@ export function arrhythmiaLabel(value: KnownArrhythmia | string): string {
     case 'other':
       return 'Other';
     default:
-      return 'None recorded';
+      return 'Not answered';
   }
 }
 
@@ -123,7 +125,7 @@ export function appropriatenessLabel(value: AppropriatenessBand | string): strin
     case 'usually-not-appropriate':
       return 'Usually not appropriate';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 
@@ -165,7 +167,7 @@ export function priorityLabel(value: PriorityBand | string): string {
     case 'high':
       return 'High';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 
@@ -273,4 +275,9 @@ export function priorityColor(value: string): string {
     default:
       return 'bg-base-300 text-base-content border-base-300';
   }
+}
+
+/** A band reached before every question is answered is the least it can be. */
+export function atLeast(label: string, provisional: boolean): string {
+  return provisional ? `At least: ${label}` : label;
 }

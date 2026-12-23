@@ -1,6 +1,7 @@
 import type { AgileConsultingScorecardAssessment, Band } from '#lib/engine/types.js';
 import { gradeScorecard } from '#lib/engine/score-grader.js';
-import { createDefaultAssessment } from '#lib/stores/assessment.svelte.js';
+import { bandText, scoreText } from '#lib/engine/utils.js';
+import { createDefaultAssessment } from '#lib/engine/factory.js';
 
 /** A sample scorecard: an identifier plus the full data the engine grades. */
 export interface SampleAssessment {
@@ -22,6 +23,8 @@ export interface DashboardRow {
   manifestoSubtotal: number;
   principlesSubtotal: number;
   computedBand: Band;
+  bandText: string;
+  scoreText: string;
   flagCount: number;
 }
 
@@ -213,6 +216,8 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     manifestoSubtotal: g.manifestoSubtotal,
     principlesSubtotal: g.principlesSubtotal,
     computedBand: g.computedBand,
+    bandText: bandText(g.computedBand, g.provisional),
+    scoreText: `${scoreText(g.scoreTotal, g.missingItems)} / 16`,
     flagCount: g.additionalFlags.length
   };
 });

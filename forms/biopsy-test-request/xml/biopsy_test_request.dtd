@@ -1,4 +1,4 @@
-<!ELEMENT biopsy_test_request (id,created_at,updated_at,deleted_at,patient_id,clinician_id,status,site_name,setting,referral_date,requested_by_date,biopsy_site,biopsy_method,laterality,primary_indication,clinical_question,relevant_history,lesion_description,imaging_guidance_required,taking_anticoagulant,anticoagulant_agent,taking_antiplatelet,antiplatelet_agent,inr,platelet_count,bleeding_disorder,immunosuppressed,urgency,supervising_consultant,requester_contact,notes)>
+<!ELEMENT biopsy_test_request (id,created_at,updated_at,deleted_at,patient_id,clinician_id,status,site_name,setting,referral_date,requested_by_date,biopsy_site,biopsy_method,laterality,primary_indication,clinical_question,relevant_history,lesion_description,imaging_guidance_required,taking_anticoagulant,anticoagulant_agent,taking_antiplatelet,antiplatelet_agent,inr,platelet_count,bleeding_disorder,immunosuppressed,screen_complete,urgency,supervising_consultant,requester_contact,notes)>
 <!ATTLIST biopsy_test_request xmlns CDATA #FIXED "https://formexamples.github.io/biopsy-test-request/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -27,6 +27,7 @@
 <!ELEMENT platelet_count (#PCDATA)>
 <!ELEMENT bleeding_disorder (#PCDATA)>
 <!ELEMENT immunosuppressed (#PCDATA)>
+<!ELEMENT screen_complete (#PCDATA)>
 <!ELEMENT urgency (#PCDATA)>
 <!ELEMENT supervising_consultant (#PCDATA)>
 <!ELEMENT requester_contact (#PCDATA)>

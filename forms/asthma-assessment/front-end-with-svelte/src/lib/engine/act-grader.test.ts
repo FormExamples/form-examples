@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateACT } from './act-grader';
 import { detectAdditionalFlags } from './flagged-issues';
 import { actRules } from './act-rules';
+import { controlLevelLabel } from './utils';
 import type { AssessmentData } from './types';
 
 function createWellControlledPatient(): AssessmentData {
@@ -144,6 +145,45 @@ describe('ACT Scoring Engine', () => {
     const result = calculateACT(data);
     expect(result.actScore).toBe(5);
     expect(result.controlLevel).toBe('very-poorly-controlled');
+  });
+
+  it('gives a blank questionnaire no total and no control level', () => {
+    const data = createWellControlledPatient();
+    data.symptomFrequency = {
+      daytimeSymptoms: '',
+      nighttimeAwakening: '',
+      rescueInhalerUse: '',
+      activityLimitation: '',
+      selfRatedControl: ''
+    };
+    const result = calculateACT(data);
+    expect(result.actScore).toBeNull();
+    expect(result.controlLevel).toBe('');
+    expect(result.provisional).toBe(false);
+    expect(controlLevelLabel(result.controlLevel)).toBe('Incomplete');
+    expect(detectAdditionalFlags(data).map((f) => f.id)).toEqual(['FLAG-ACT-001']);
+  });
+
+  it('withholds the level when a blank question could still give good control', () => {
+    const data = createWellControlledPatient();
+    data.symptomFrequency.selfRatedControl = '';
+    // 20 from four answers; the total could be 21 to 25.
+    const result = calculateACT(data);
+    expect(result.actScore).toBeNull();
+    expect(result.controlLevel).toBe('');
+  });
+
+  it('shows the best level still possible once control cannot be good', () => {
+    const data = createWellControlledPatient();
+    data.symptomFrequency.daytimeSymptoms = 'more-than-once-a-day';
+    data.symptomFrequency.nighttimeAwakening = 'four-or-more-nights';
+    data.symptomFrequency.selfRatedControl = '';
+    // 1 + 1 + 5 + 5, and at best 5 more: 17.
+    const result = calculateACT(data);
+    expect(result.actScore).toBeNull();
+    expect(result.controlLevel).toBe('not-well-controlled');
+    expect(result.provisional).toBe(true);
+    expect(controlLevelLabel(result.controlLevel, true)).toBe('At best: Not Well Controlled');
   });
 
   it('detects all rule IDs are unique', () => {

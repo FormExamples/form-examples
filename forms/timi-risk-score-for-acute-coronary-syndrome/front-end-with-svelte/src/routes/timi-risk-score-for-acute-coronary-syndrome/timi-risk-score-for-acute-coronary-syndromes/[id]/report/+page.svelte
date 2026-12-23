@@ -4,7 +4,9 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    riskBandLabel,
+    bandText,
+    eventRiskText,
+    scoreText,
     riskBandColor,
     priorityLabel,
     priorityColor,
@@ -117,10 +119,10 @@
   <main class="mx-16 px-4 py-6">
     <!-- Score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskBandColor(result.riskBand)}">
-      <div class="text-3xl font-bold">TIMI {result.timiScore} of 7</div>
-      <div class="mt-2 text-sm font-semibold">{riskBandLabel(result.riskBand)}</div>
+      <div class="text-3xl font-bold">TIMI score: {scoreText(result)}</div>
+      <div class="mt-2 text-sm font-semibold">{bandText(result)}</div>
       <div class="mt-1 text-sm font-semibold">
-        ~{result.fourteenDayRiskPercent}% 14-day risk of death, MI, or urgent revascularisation
+        14-day risk of death, MI, or urgent revascularisation: {eventRiskText(result)}
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
@@ -139,6 +141,15 @@
         <p class="text-sm text-base-content/80">
           <strong>Intermediate risk.</strong> Admit for observation with guideline-directed medical therapy;
           an early invasive strategy should be considered for most, with cardiology review.
+        </p>
+        {#if result.provisional}
+          <p class="mt-2 text-sm text-base-content/80">
+            Some criteria are unanswered, so the score and risk band may be higher.
+          </p>
+        {/if}
+      {:else if result.riskBand === ''}
+        <p class="text-sm text-base-content/80">
+          Not available until all seven criteria are answered.
         </p>
       {:else}
         <p class="text-sm text-base-content/80">

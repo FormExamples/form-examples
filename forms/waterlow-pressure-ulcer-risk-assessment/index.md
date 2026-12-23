@@ -35,9 +35,11 @@ a **summed weighted score** in which a *higher* total means *worse* risk.
 ## Scoring system
 
 **Primary instrument:** the Waterlow score — a sum of weighted category points
-plus special-risk-factor points. Higher total = higher risk. Each category
-contributes the points of the **single** selected option; each special-risk
-group contributes the points of the highest applicable option within that group.
+plus special-risk-factor points. Higher total = higher risk. The published card
+says that "more than 1 score/category can be used", so the skin, mobility, tissue
+malnutrition, and surgery categories each accept several options and add their
+points. An option that a larger one includes (over 2 hours within over 6 hours on
+the table, single within multiple organ failure) is not counted twice.
 
 ### Core categories
 
@@ -92,9 +94,24 @@ group contributes the points of the highest applicable option within that group.
 | Bedbound (e.g. traction) | 4 |
 | Chairbound (e.g. wheelchair) | 5 |
 
-### Special risk factors
+**Malnutrition screening** (sections A to C of the 2005 card).
 
-Each group contributes the points of its **highest** applicable option.
+| Question | Answer | Points |
+| --- | --- | --- |
+| Lost weight recently? | No | 0 |
+| | Unsure | 2 |
+| | Yes: 0.5–5 kg | 1 |
+| | Yes: 5–10 kg | 2 |
+| | Yes: 10–15 kg | 3 |
+| | Yes: over 15 kg | 4 |
+| | Yes: amount unsure | 2 |
+| Eating poorly, or lacking appetite? | No | 0 |
+| | Yes | 1 |
+
+A malnutrition score of more than 2 calls for a nutrition referral. The score is
+part of the Waterlow total.
+
+### Special risk factors
 
 **Tissue malnutrition.**
 
@@ -133,6 +150,9 @@ higher risk.
 | 15–19 | High risk | Escalate to an alternating-pressure / dynamic support surface; increase repositioning frequency; refer to tissue viability; formal skin-care plan. |
 | ≥ 20 | Very high risk | High-specification dynamic mattress; frequent repositioning; urgent tissue-viability review; treat reversible factors (nutrition, moisture, perfusion). |
 
+While any category is unanswered there is no total. The "low" band is withheld
+("Incomplete"); a higher band that the answers already reach is shown as "At least".
+
 The score is **cumulative**: reassess whenever the patient's condition, mobility,
 continence, or nutrition changes, and after any procedure that adds special-risk
 points.
@@ -150,11 +170,12 @@ one weighted category or special-risk group.
 | 4 | Skin type / visual risk | skin condition option; note any existing pressure damage |
 | 5 | Continence | continence option |
 | 6 | Mobility | mobility option |
-| 7 | Tissue malnutrition | highest applicable option (cachexia, organ failure, PVD, anaemia, smoking) |
-| 8 | Neurological deficit | presence and severity (4–6) |
-| 9 | Major surgery or trauma | orthopaedic/spinal, time on table |
-| 10 | Medication | steroids / cytotoxics / anti-inflammatory |
-| 11 | Summary and score | computed Waterlow total, risk band, contributing categories, red-flag issues, prevention recommendation, free-text clinical note |
+| 7 | Malnutrition screening | recent weight loss, amount, appetite |
+| 8 | Tissue malnutrition | every option that applies (cachexia, organ failure, PVD, anaemia, smoking) |
+| 9 | Neurological deficit | presence and severity (4–6) |
+| 10 | Major surgery or trauma | orthopaedic/spinal, time on table |
+| 11 | Medication | steroids / cytotoxics / anti-inflammatory |
+| 12 | Summary and score | computed Waterlow total, risk band, contributing categories, red-flag issues, prevention recommendation, free-text clinical note |
 
 ## Conventions
 

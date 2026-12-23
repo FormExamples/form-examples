@@ -109,6 +109,8 @@ export interface SafetySection {
   diabetes: boolean;
   takingAnticoagulant: boolean;
   pacemakerOrIcd: boolean;
+  /** Every question behind the procedural-risk band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
 }
 
 /** Triage section. */
@@ -169,10 +171,12 @@ export interface Flag {
 /** The computed four-axis vetting grade. */
 export interface GradingResult {
   // Axis A
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   // Axis B
   proceduralRiskBand: ProceduralRiskBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   // Axis C
   completenessPercent: number;
   // Axis D

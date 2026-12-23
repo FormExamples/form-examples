@@ -80,7 +80,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Cha2Ds2 Vasc Score For Atrial Fibrillation Stroke Risk grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Congestive Heart Failure Points: 1; Hypertension Points: 1; Age Points: 45; Diabetes Points: 1; Stroke Points: 1; Vascular Disease Points: 1; Sex Points: 1; Total Score: 5; Risk Band: low; Annual Stroke Risk Percent: 0.0; Anticoagulation Recommendation: Example text."
+        "summary": "Congestive Heart Failure Points: 1; Hypertension Points: 1; Age Points: 45; Diabetes Points: 1; Stroke Points: 1; Vascular Disease Points: 1; Sex Points: 1; Total Score: 5; Risk Band: low; Annual Stroke Risk Percent: 0.0; Anticoagulation Recommendation: Example text."
       }
     },
     {
@@ -203,18 +203,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:cha2ds2-vasc-score-for-atrial-fibrillation-stroke-risk",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [

@@ -1,20 +1,21 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateWellsGrade } from '#lib/engine/wells-pe-grader.js';
-  import { pointColor } from '#lib/engine/utils.js';
+  import { pointColor, sumPoints } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 
   const c = assessment.data.criteria;
-  const grade = $derived(calculateWellsGrade(assessment.data));
   const stepPoints = $derived(
-    grade.criterionPoints['dvt-signs'] +
-      grade.criterionPoints['pe-most-likely'] +
-      grade.criterionPoints['immobilisation-surgery'] +
-      grade.criterionPoints['previous-dvt-pe'] +
-      grade.criterionPoints['haemoptysis'] +
-      grade.criterionPoints['malignancy']
+    sumPoints(calculateWellsGrade(assessment.data).criterionPoints, [
+      'dvt-signs',
+      'pe-most-likely',
+      'immobilisation-surgery',
+      'previous-dvt-pe',
+      'haemoptysis',
+      'malignancy'
+    ])
   );
 </script>
 

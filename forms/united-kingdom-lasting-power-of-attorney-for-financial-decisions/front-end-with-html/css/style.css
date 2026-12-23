@@ -739,7 +739,7 @@ main {
   color: white;
 }
 .priority-badge.priority-critical { background: var(--color-danger); }
-.priority-badge.priority-high     { background: #ea580c; }
+.priority-badge.priority-high     { background: #c2410c; }
 .priority-badge.priority-moderate { background: var(--color-warning); }
 .priority-badge.priority-low      { background: var(--color-primary); }
 
@@ -896,3 +896,16 @@ main {
   white-space: nowrap;
   border: 0;
 }
+
+/* clinical-use-notice v1 — spec/clinical-use-notice/; printed on purpose. */
+.clinical-use-notice {
+  padding: 0.625rem 1rem; font-size: 0.875rem; line-height: 1.4; text-align: center;
+  color: var(--color-text, #1f2937); background: var(--color-surface, #ffffff);
+  border-bottom: 3px solid var(--color-warning, #976d00);
+}
+
+/* The theme sets display on alerts and fields, which would show the hidden ones. */
+[hidden] { display: none !important; }
+
+/* The theme sizes .checkbox-input and .radio-input for the input, not for a label. */
+label:is(.checkbox-input, .radio-input) { width: auto; height: auto; }

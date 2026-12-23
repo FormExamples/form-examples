@@ -21,7 +21,7 @@
  * @typedef {'intact' | 'clear' | 'meconium' | 'blood-stained' | 'absent' | ''} LiquorState
  * @typedef {'0' | '+' | '++' | '+++' | ''} Moulding
  * @typedef {'negative' | 'trace' | '+' | '++' | '+++' | ''} Dipstick
- * @typedef {'normal' | 'alertLineCrossed' | 'actionLineCrossed'} ProgressClassification
+ * @typedef {'normal' | 'alertLineCrossed' | 'actionLineCrossed' | ''} ProgressClassification
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -291,7 +291,7 @@ function progressLabel(classification) {
     case 'normal': return 'Normal';
     case 'alertLineCrossed': return 'Alert line crossed';
     case 'actionLineCrossed': return 'Action line crossed';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 

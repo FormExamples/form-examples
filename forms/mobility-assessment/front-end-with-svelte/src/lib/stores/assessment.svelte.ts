@@ -46,7 +46,9 @@ export function createDefaultAssessment(): AssessmentData {
     gaitAssessment: {
       initiationOfGait: null,
       stepLength: null,
+      leftStepLength: null,
       stepHeight: null,
+      leftStepHeight: null,
       stepSymmetry: null,
       stepContinuity: null,
       path: null,

@@ -37,7 +37,7 @@
  * @property {string} patientName        - "Surname, Given" display name
  * @property {CareSetting} careSetting    - where the assessment was performed
  * @property {IdeationLevel} ideationLevel - highest affirmative ideation level (0-5) or null
- * @property {RiskTier} riskTier         - derived Low / Moderate / High risk tier
+ * @property {RiskTier | ''} riskTier    - derived Low / Moderate / High risk tier; '' while incomplete
  * @property {boolean} escalationFlag    - true when riskTier == 'high' (urgent response)
  * @property {string} assessedAt         - ISO date of assessment (yyyy-mm-dd)
  */

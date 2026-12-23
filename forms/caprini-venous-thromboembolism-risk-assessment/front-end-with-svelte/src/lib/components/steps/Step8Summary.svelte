@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateCapriniGrade } from '#lib/engine/caprini-grader.js';
-  import { riskBandLabel, riskBandColor, recommendedProphylaxisLabel } from '#lib/engine/utils.js';
+  import { bandText, prophylaxisText, riskBandColor, scoreText } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -18,20 +18,20 @@
 
   <Field label="Live Caprini score">
     <span class="inline-flex flex-wrap items-center gap-3">
-      <strong class="text-lg text-base-content">{grade.capriniScore}</strong>
+      <strong class="text-lg text-base-content">{scoreText(grade)}</strong>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {riskBandColor(
           grade.riskBand
         )}"
       >
-        {riskBandLabel(grade.riskBand)}
+        {bandText(grade)}
       </span>
     </span>
   </Field>
 
   <Field label="Recommended prophylaxis">
     <p class="text-sm text-base-content/80">
-      {recommendedProphylaxisLabel(grade.recommendedProphylaxis)}
+      {prophylaxisText(grade)}
       {#if grade.bleedingDowngraded}
         <span class="mt-1 block font-semibold text-error">
           Downgraded from pharmacological to mechanical because of a high bleeding risk.

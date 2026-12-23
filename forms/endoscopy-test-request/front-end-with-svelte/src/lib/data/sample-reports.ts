@@ -37,6 +37,8 @@ function routineDyspepsiaRequest(): EndoscopyRequest {
   r.infectionPrep.sedation = 'throat-spray';
   r.triage.urgency = 'routine';
   r.triage.setting = 'outpatient';
+  r.comorbidities.screenComplete = true;
+  r.comorbidities.cardiacNyhaClass = 'I';
   return r;
 }
 
@@ -75,13 +77,15 @@ function twoWeekWaitColonoscopyRequest(): EndoscopyRequest {
   r.infectionPrep.escortAvailable = true;
   r.triage.urgency = 'two-week-wait';
   r.triage.setting = 'outpatient';
+  r.comorbidities.screenComplete = true;
+  r.comorbidities.cardiacNyhaClass = 'I';
   return r;
 }
 
 /**
  * An emergency request: active upper-GI bleeding for an inpatient OGD with a low
  * haemoglobin. The acute red flag auto-escalates triage to emergency and the
- * Glasgow-Blatchford score drives a high risk band.
+ * bleeding-point count drives a high risk band.
  */
 function emergencyBleedRequest(): EndoscopyRequest {
   const r = createDefaultRequest();
@@ -114,6 +118,7 @@ function emergencyBleedRequest(): EndoscopyRequest {
   r.infectionPrep.sedation = 'conscious-sedation';
   r.triage.urgency = 'emergency';
   r.triage.setting = 'inpatient';
+  r.comorbidities.screenComplete = true;
   return r;
 }
 
@@ -152,6 +157,7 @@ function highRiskErcpRequest(): EndoscopyRequest {
   r.infectionPrep.escortAvailable = true;
   r.triage.urgency = 'urgent';
   r.triage.setting = 'day-case';
+  r.comorbidities.screenComplete = true;
   return r;
 }
 

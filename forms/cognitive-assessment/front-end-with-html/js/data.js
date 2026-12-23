@@ -31,7 +31,7 @@ const samplePatients = [
     nhsNumber: '384 615 7230',
     patientName: 'Jones, Margaret',
     mmseScore: 14,
-    cognitiveLevel: 'Moderate cognitive impairment',
+    cognitiveLevel: 'Severe cognitive impairment',
     ageGroup: '85+',
     referralSource: 'Geriatrician'
   },
@@ -85,7 +85,7 @@ const samplePatients = [
     nhsNumber: '473 926 1084',
     patientName: 'Evans, Catherine',
     mmseScore: 12,
-    cognitiveLevel: 'Moderate cognitive impairment',
+    cognitiveLevel: 'Severe cognitive impairment',
     ageGroup: '85+',
     referralSource: 'Geriatrician'
   },
@@ -103,7 +103,7 @@ const samplePatients = [
     nhsNumber: '742 051 3896',
     patientName: 'Robinson, Emma',
     mmseScore: 16,
-    cognitiveLevel: 'Moderate cognitive impairment',
+    cognitiveLevel: 'Severe cognitive impairment',
     ageGroup: '75-84',
     referralSource: 'Neurologist'
   },

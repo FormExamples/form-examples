@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Diabetes Assessment grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Control Level: wellControlled; Control Score: 5"
+  "summary": "Control Level: wellControlled; Control Score: 5"
 }

@@ -3,7 +3,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { outcomeLabel, outcomeColor, actionTimeframe } from '#lib/engine/utils.js';
+  import { outcomeDisplay, outcomeColor, actionTimeframe } from '#lib/engine/utils.js';
   import Badge from '#lib/components/ui/Badge.svelte';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
@@ -44,7 +44,7 @@
   }
 
   const priorityColor: Record<string, string> = {
-    urgent: 'bg-error text-error-content border-error',
+    critical: 'bg-error text-error-content border-error',
     high: 'bg-error text-error-content border-error',
     medium: 'bg-warning text-warning-content border-warning',
     low: 'bg-base-300 text-base-content border-base-300'
@@ -74,7 +74,7 @@
   <main class="mx-16 px-4 py-6">
     <!-- Outcome banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {outcomeColor(result.outcome)}">
-      <div class="text-3xl font-bold">{outcomeLabel(result.outcome)}</div>
+      <div class="text-3xl font-bold">{outcomeDisplay(result)}</div>
       <div class="mt-2 text-sm">{actionTimeframe(result.outcome)}</div>
       <div class="mt-2 text-sm opacity-75">
         {result.answeredCount} checklist items assessed · Generated {new Date(

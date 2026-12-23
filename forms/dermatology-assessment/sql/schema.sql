@@ -275,10 +275,10 @@ CREATE TABLE dermatology_assessment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES dermatology_assessment.assessment(id) ON DELETE CASCADE,
-    dlqi_score INTEGER NOT NULL DEFAULT 0
+    dlqi_score INTEGER
         CHECK (dlqi_score >= 0 AND dlqi_score <= 30),
-    impact_level VARCHAR(20) NOT NULL DEFAULT 'no_effect'
-        CHECK (impact_level IN ('no_effect', 'small', 'moderate', 'very_large', 'extremely_large')),
+    impact_level VARCHAR(20) NOT NULL DEFAULT ''
+        CHECK (impact_level IN ('no_effect', 'small', 'moderate', 'very_large', 'extremely_large', '')),
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
@@ -292,9 +292,9 @@ COMMENT ON TABLE dermatology_assessment.grade IS
 COMMENT ON COLUMN dermatology_assessment.grade.assessment_id IS
     'Foreign key to the parent assessment (unique, enforcing 1:1).';
 COMMENT ON COLUMN dermatology_assessment.grade.dlqi_score IS
-    'Total DLQI score (0-30).';
+    'Total DLQI score (0-30). Null while an answer it needs is missing.';
 COMMENT ON COLUMN dermatology_assessment.grade.impact_level IS
-    'DLQI impact classification: no_effect (0-1), small (2-5), moderate (6-10), very_large (11-20), extremely_large (21-30).';
+    'DLQI impact classification: no_effect (0-1), small (2-5), moderate (6-10), very_large (11-20), extremely_large (21-30). Empty while an answer it needs is missing.';
 COMMENT ON COLUMN dermatology_assessment.grade.graded_at IS
     'Timestamp when the grading was computed.';
 

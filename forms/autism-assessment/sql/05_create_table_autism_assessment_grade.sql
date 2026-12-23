@@ -5,7 +5,7 @@ CREATE TABLE autism_assessment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES autism_assessment.assessment(id) ON DELETE CASCADE,
-    aq10_score INTEGER NOT NULL DEFAULT 0
+    aq10_score INTEGER
         CHECK (aq10_score >= 0 AND aq10_score <= 10),
     threshold_category VARCHAR(30) NOT NULL DEFAULT ''
         CHECK (threshold_category IN ('below_threshold', 'referral_recommended', '')),
@@ -22,7 +22,7 @@ COMMENT ON TABLE autism_assessment.grade IS
 COMMENT ON COLUMN autism_assessment.grade.assessment_id IS
     'Foreign key to the parent assessment (unique, enforcing 1:1).';
 COMMENT ON COLUMN autism_assessment.grade.aq10_score IS
-    'Total AQ-10 score, range 0 to 10.';
+    'Total AQ-10 score, range 0 to 10. Null while an answer it needs is missing.';
 COMMENT ON COLUMN autism_assessment.grade.threshold_category IS
     'Classification: below_threshold (0-5) or referral_recommended (6-10).';
 COMMENT ON COLUMN autism_assessment.grade.graded_at IS

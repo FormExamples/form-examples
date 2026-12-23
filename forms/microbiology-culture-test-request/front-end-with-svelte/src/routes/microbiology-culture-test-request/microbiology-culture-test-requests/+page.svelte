@@ -55,12 +55,12 @@
     {
       id: 'appropriatenessBand',
       header: 'Appropriateness',
-      format: fmt((v: string) => appropriatenessLabel(v as never))
+      format: (v: unknown) => appropriatenessLabel((v ?? '') as never)
     },
     {
       id: 'preanalyticalBand',
       header: 'Pre-analytical',
-      format: fmt((v: string) => preanalyticalLabel(v as never))
+      format: (v: unknown) => preanalyticalLabel((v ?? '') as never)
     },
 
     {

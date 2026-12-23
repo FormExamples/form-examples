@@ -13,7 +13,7 @@ import { isRapidDecline, present } from './rules.js';
 //   - Nephrology referral — ACR >= 70 (high)      — acr >= 70
 //   - Rapid eGFR decline (high)                   — decline rule in rules.js
 //   - Hyperkalaemia (high >= 6.0; medium 5.5–5.9) — potassium raised
-//   - Anaemia of CKD (medium)                     — haemoglobin < 110 g/L
+//   - Anaemia of CKD (medium)                     — haemoglobin <= 110 g/L
 //   - Uncontrolled blood pressure (medium)        — bloodPressureAtTarget == false
 //   - Nephrotoxic drug without dose adjustment (high)
 //   - Missing ACR (medium)                        — acrMeasured != 'yes' or acr == null
@@ -52,7 +52,7 @@ function detectFlaggedIssues(data, grade) {
       priority: 'high',
       description: 'KDIGO risk zone is very high',
       suggestedAction:
-        'Consider or arrange nephrology referral and increase monitoring frequency per NICE NG203.'
+        'Consider or arrange nephrology referral and increase monitoring frequency.'
     });
   }
 
@@ -75,9 +75,9 @@ function detectFlaggedIssues(data, grade) {
       id: 'F-ACR-REFERRAL-001',
       category: 'acr-referral',
       priority: 'high',
-      description: `Urine ACR ${alb.acr} mg/mmol is >= 70 (severe albuminuria)`,
+      description: `Urine ACR ${alb.acr} mg/mmol is ≥ 70 (severe albuminuria)`,
       suggestedAction:
-        'Refer to nephrology for severe albuminuria (ACR >= 70) per NICE NG203.'
+        'Refer to nephrology for severe albuminuria (ACR ≥ 70) per NICE NG203.'
     });
   }
 
@@ -100,7 +100,7 @@ function detectFlaggedIssues(data, grade) {
       id: 'F-HYPERKALAEMIA-001',
       category: 'hyperkalaemia',
       priority: 'high',
-      description: `Serum potassium ${bloods.potassium} mmol/L is >= 6.0`,
+      description: `Serum potassium ${bloods.potassium} mmol/L is ≥ 6.0`,
       suggestedAction:
         'Assess urgently for the cause; recheck potassium, review RAAS blockade and diet, and treat per local protocol.'
     });
@@ -116,12 +116,12 @@ function detectFlaggedIssues(data, grade) {
   }
 
   // ─── Anaemia of CKD (MEDIUM) ───────────────────────────────
-  if (present(bloods.haemoglobin) && bloods.haemoglobin < 110) {
+  if (present(bloods.haemoglobin) && bloods.haemoglobin <= 110) {
     flags.push({
       id: 'F-ANAEMIA-001',
       category: 'anaemia',
       priority: 'medium',
-      description: `Haemoglobin ${bloods.haemoglobin} g/L is < 110`,
+      description: `Haemoglobin ${bloods.haemoglobin} g/L is 110 or below`,
       suggestedAction:
         'Assess iron status and exclude other causes; consider ESA therapy or renal referral for anaemia of CKD.'
     });

@@ -61,6 +61,7 @@ export function calculateGrade(response: NeurodiversityAdjustmentResponse): Grad
   return {
     outcomeClassification: a.outcomeClassification,
     legalRiskBand: b.legalRiskBand,
+    provisional: b.provisional,
     completenessPercent: c.completenessPercent,
     followUpUrgency: d.followUpUrgency,
     targetTimeframe: d.targetTimeframe,
@@ -98,5 +99,7 @@ function deriveRecommendation(
   if (r.overallDecision === declined) {
     return 'record-decline';
   }
+  // Nothing has been decided, so there is nothing to implement.
+  if (r.overallDecision === '') return '';
   return 'implement';
 }

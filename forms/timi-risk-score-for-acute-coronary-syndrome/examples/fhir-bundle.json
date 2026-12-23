@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:timi-risk-score-for-acute-coronary-syndrome",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:timi-risk-score-for-acute-coronary-syndrome",
                   "code": "name",
                   "display": "Name"
                 }
@@ -298,7 +286,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Timi Risk Score For Acute Coronary Syndrome grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Total Score: 5; Risk Band: low; Fourteen Day Event Risk Percent: 0.0; Management: Example Management"
+        "summary": "Total Score: 5; Risk Band: low; Fourteen Day Event Risk Percent: 0.0; Management: Example Management"
       }
     },
     {

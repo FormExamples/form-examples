@@ -1,6 +1,6 @@
-import { detectFlaggedIssues } from './flags.js';
-import { calculateOttawaDecision } from './grader.js';
-import { decisionClass, decisionLabel, emptyAssessment, priorityLabel, yesNoLabel } from './types.js';
+import { calculateOttawaDecision, gradeOttawaAnkleRules } from './grader.js';
+import { decisionLabel, decisionSummaryLabel, painGateLabel, pathwayText, weightBearingLabel, weightBearingNote } from './result-text.js';
+import { decisionClass, emptyAssessment, priorityLabel, yesNoLabel } from './types.js';
 
 // Ottawa Ankle Rules (and Ottawa Foot Rules) — bedside wizard
 // (vanilla JavaScript, no build).
@@ -607,9 +607,7 @@ function renderAnkleDecision() {
   const grade = calculateOttawaDecision(state);
   const badge =
     `<span class="risk-badge ${decisionClass(grade.ankleXrayIndicated)}">${esc(decisionLabel(grade.ankleXrayIndicated))}</span>`;
-  const gate = state.painZones.malleolarZonePain === 'yes'
-    ? 'malleolar-zone pain present'
-    : 'no malleolar-zone pain (precondition not met)';
+  const gate = painGateLabel('malleolar', state.painZones.malleolarZonePain);
   return `${badge} <span class="muted">(${esc(gate)})</span>`;
 }
 
@@ -618,21 +616,16 @@ function renderFootDecision() {
   const grade = calculateOttawaDecision(state);
   const badge =
     `<span class="risk-badge ${decisionClass(grade.footXrayIndicated)}">${esc(decisionLabel(grade.footXrayIndicated))}</span>`;
-  const gate = state.painZones.midfootZonePain === 'yes'
-    ? 'midfoot-zone pain present'
-    : 'no midfoot-zone pain (precondition not met)';
+  const gate = painGateLabel('midfoot', state.painZones.midfootZonePain);
   return `${badge} <span class="muted">(${esc(gate)})</span>`;
 }
 
 /** Render the derived unable-to-bear-weight readout. */
 function renderWeightBearingReadout() {
   const grade = calculateOttawaDecision(state);
-  const cls = grade.unableToBearWeight ? 'warn' : 'ok';
-  const value = grade.unableToBearWeight ? 'Yes' : 'No';
-  const note = grade.unableToBearWeight
-    ? '(cannot take four steps both immediately and now — feeds both decisions)'
-    : '(able at either time point, or not yet answered)';
-  return `<strong class="${cls}">${value}</strong> <span class="muted">${note}</span>`;
+  const unable = grade.unableToBearWeight;
+  const cls = unable === null ? 'muted' : unable ? 'warn' : 'ok';
+  return `<strong class="${cls}">${esc(weightBearingLabel(unable))}</strong> <span class="muted">(${esc(weightBearingNote(unable))})</span>`;
 }
 
 /** Render the combined live imaging decisions. */
@@ -757,7 +750,7 @@ function renderReport() {
 
   const {
     unableToBearWeight, ankleXrayIndicated, footXrayIndicated,
-    flaggedIssues, timestamp
+    missingItems, flaggedIssues, timestamp
   } = lastResult;
 
   const criteriaRows = REPORT_CRITERIA.map(([name, region, section, field]) => {
@@ -785,12 +778,14 @@ function renderReport() {
       </ul>
     `;
 
-  const anklePathway = ankleXrayIndicated
-    ? `<p><strong>Ankle X-ray indicated.</strong> Malleolar-zone pain with malleolus tenderness or inability to bear weight — request an <strong>ankle radiograph series</strong>.</p>`
-    : `<p><strong>Ankle X-ray not indicated.</strong> A clinically significant ankle fracture is unlikely — manage as a soft-tissue injury, safety-net, and review if not improving.</p>`;
-  const footPathway = footXrayIndicated
-    ? `<p><strong>Foot X-ray indicated.</strong> Midfoot-zone pain with fifth-metatarsal-base or navicular tenderness or inability to bear weight — request a <strong>foot radiograph series</strong>.</p>`
-    : `<p><strong>Foot X-ray not indicated.</strong> A clinically significant midfoot fracture is unlikely — manage conservatively and safety-net.</p>`;
+  const pathway = (region, indicated) => {
+    const p = pathwayText(region, indicated);
+    return `<p><strong>${esc(p.lead)}</strong> ${esc(p.text)}</p>`;
+  };
+  // Red when either region is indicated; no colour while either decision is withheld.
+  const overall = ankleXrayIndicated || footXrayIndicated
+    ? true
+    : missingItems.length > 0 ? null : false;
 
   out.innerHTML = `
     <div class="report-card">
@@ -799,9 +794,9 @@ function renderReport() {
         <p class="muted">Generated ${esc(new Date(timestamp).toLocaleString())}</p>
       </header>
 
-      <div class="risk-banner ${decisionClass(ankleXrayIndicated || footXrayIndicated)}">
+      <div class="risk-banner ${decisionClass(overall)}">
         <div>
-          <span class="risk-banner-label">Imaging decisions</span>
+          <span class="risk-banner-label">Imaging decisions — ${esc(decisionSummaryLabel(ankleXrayIndicated, footXrayIndicated))}</span>
           <span class="risk-banner-value">
             <span class="risk-badge ${decisionClass(ankleXrayIndicated)}">Ankle: ${esc(decisionLabel(ankleXrayIndicated))}</span>
             <span class="risk-badge ${decisionClass(footXrayIndicated)}">Foot: ${esc(decisionLabel(footXrayIndicated))}</span>
@@ -812,8 +807,8 @@ function renderReport() {
       <p class="muted">
         This is a boolean decision rule, not a score. The two decisions are
         independent; "unable to bear weight" is
-        <strong>${unableToBearWeight ? 'present' : 'absent'}</strong> and, when
-        present, drives both regions.
+        <strong>${esc(weightBearingLabel(unableToBearWeight).toLowerCase())}</strong>
+        and is part of both.
       </p>
 
       <h3>Criteria</h3>
@@ -829,8 +824,8 @@ function renderReport() {
       </table>
 
       <h3>Recommended pathway</h3>
-      ${anklePathway}
-      ${footPathway}
+      ${pathway('ankle', ankleXrayIndicated)}
+      ${pathway('foot', footXrayIndicated)}
 
       <h3>Flagged issues (${flaggedIssues.length})</h3>
       ${flagsList}
@@ -848,16 +843,7 @@ function renderReport() {
 function submitForm() {
   const _errors = validateForm();
   if (_errors.length > 0) return;
-  const grade = calculateOttawaDecision(state);
-  const flaggedIssues = detectFlaggedIssues(state, grade);
-  lastResult = {
-    unableToBearWeight: grade.unableToBearWeight,
-    ankleXrayIndicated: grade.ankleXrayIndicated,
-    footXrayIndicated: grade.footXrayIndicated,
-    firedCriteria: grade.firedCriteria,
-    flaggedIssues,
-    timestamp: new Date().toISOString()
-  };
+  lastResult = gradeOttawaAnkleRules(state);
   renderReport();
 }
 

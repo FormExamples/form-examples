@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Autism Assessment grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Aq10 Score: 5; Threshold Category: below_threshold"
+  "summary": "Aq10 Score: 5; Threshold Category: below_threshold"
 }

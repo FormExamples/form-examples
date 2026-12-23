@@ -46,7 +46,7 @@ const INDICATION_REGION_MAP: Record<string, { ideal: string[]; plausible: string
 
 /** The result of grading Axis A. */
 export interface AppropriatenessResult {
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   firedRules: FiredRule[];
 }
@@ -68,14 +68,14 @@ export function gradeAppropriateness(
 ): AppropriatenessResult {
   if (!indication || !bodyRegion) {
     return {
-      appropriatenessScore: 5,
-      appropriatenessBand: 'may-be-appropriate',
+      appropriatenessScore: null,
+      appropriatenessBand: '',
       firedRules: [
         {
           ruleId: 'R-APPROP-UNSPECIFIED',
           axis: 'appropriateness',
           category: indication || 'unspecified',
-          description: 'Indication or body region not yet specified — provisional appropriateness.'
+          description: 'Indication or body region not yet specified — appropriateness not scored.'
         }
       ]
     };

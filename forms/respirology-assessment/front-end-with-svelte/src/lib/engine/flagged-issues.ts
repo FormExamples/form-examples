@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { STOP_BANG_ITEMS, stopBang } from './utils';
 
 /**
  * Detects additional flags that should be highlighted for the clinician,
@@ -62,24 +63,12 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   }
 
   // ─── OSA (MEDIUM) ───────────────────────────────────────
-  if (data.sleepFunctional.stopBangScore !== null && data.sleepFunctional.stopBangScore >= 5) {
+  const osa = stopBang(data.sleepFunctional);
+  if (osa.band === 'high' || osa.band === 'intermediate') {
     flags.push({
-      id: 'FLAG-OSA-001',
+      id: osa.band === 'high' ? 'FLAG-OSA-001' : 'FLAG-OSA-002',
       category: 'Obstructive Sleep Apnoea',
-      message: `STOP-BANG score ${data.sleepFunctional.stopBangScore}/7 - high risk of OSA`,
-      priority: 'medium'
-    });
-  }
-
-  if (
-    data.sleepFunctional.stopBangScore !== null &&
-    data.sleepFunctional.stopBangScore >= 3 &&
-    data.sleepFunctional.stopBangScore < 5
-  ) {
-    flags.push({
-      id: 'FLAG-OSA-002',
-      category: 'Obstructive Sleep Apnoea',
-      message: `STOP-BANG score ${data.sleepFunctional.stopBangScore}/7 - intermediate risk of OSA`,
+      message: `STOP-Bang score ${osa.label}`,
       priority: 'medium'
     });
   }
@@ -166,6 +155,159 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Occupational Exposure',
       message: `Occupational respiratory exposure${data.smokingExposures.occupationalDetails ? ': ' + data.smokingExposures.occupationalDetails : ''}`,
       priority: 'low'
+    });
+  }
+
+  // ─── Findings that do not change the MRC grade ──────────
+  const { fev1, fev1FvcRatio, oxygenSaturation, dlco } = data.pulmonaryFunction;
+  const history = data.respiratoryHistory;
+  const { bmi } = data.demographics;
+  const { packYears, smokingStatus } = data.smokingExposures;
+  const { functionalStatus } = data.sleepFunctional;
+
+  const findings: [boolean, AdditionalFlag][] = [
+    [
+      fev1 !== null && fev1 >= 30 && fev1 < 80,
+      {
+        id: 'FLAG-FEV1-001',
+        category: 'Pulmonary Function',
+        message: `FEV1 ${fev1}% predicted - reduced`,
+        priority: 'medium'
+      }
+    ],
+    [
+      fev1FvcRatio !== null && fev1FvcRatio < 70,
+      {
+        id: 'FLAG-SPIRO-001',
+        category: 'Pulmonary Function',
+        message: `FEV1/FVC ${fev1FvcRatio}% (<70%) - obstructive pattern, confirm after bronchodilator`,
+        priority: 'medium'
+      }
+    ],
+    [
+      oxygenSaturation !== null && oxygenSaturation >= 88 && oxygenSaturation < 93,
+      {
+        id: 'FLAG-SPO2-001',
+        category: 'Pulmonary Function',
+        message: `SpO2 ${oxygenSaturation}% - low, assess oxygenation`,
+        priority: 'medium'
+      }
+    ],
+    [
+      dlco !== null && dlco < 60,
+      {
+        id: 'FLAG-DLCO-001',
+        category: 'Pulmonary Function',
+        message: `DLCO ${dlco}% predicted (<60%) - reduced gas transfer`,
+        priority: 'medium'
+      }
+    ],
+    [
+      data.dyspnoeaAssessment.orthopnoea === 'yes',
+      {
+        id: 'FLAG-DYSP-001',
+        category: 'Dyspnoea',
+        message: 'Orthopnoea - consider cardiac causes',
+        priority: 'medium'
+      }
+    ],
+    [
+      data.dyspnoeaAssessment.pnd === 'yes',
+      {
+        id: 'FLAG-DYSP-002',
+        category: 'Dyspnoea',
+        message: 'Paroxysmal nocturnal dyspnoea - consider cardiac causes',
+        priority: 'medium'
+      }
+    ],
+    [
+      history.copd === 'yes',
+      {
+        id: 'FLAG-HIST-001',
+        category: 'Respiratory History',
+        message: `COPD${history.copdSeverity ? ` (${history.copdSeverity})` : ''}`,
+        priority: 'medium'
+      }
+    ],
+    [
+      history.bronchiectasis === 'yes',
+      {
+        id: 'FLAG-HIST-002',
+        category: 'Respiratory History',
+        message: 'Bronchiectasis',
+        priority: 'medium'
+      }
+    ],
+    [
+      history.pneumonia === 'yes' && history.pneumoniaRecurrent === 'yes',
+      {
+        id: 'FLAG-HIST-003',
+        category: 'Respiratory History',
+        message: 'Recurrent pneumonia - look for an underlying cause',
+        priority: 'medium'
+      }
+    ],
+    [
+      history.asthma === 'yes',
+      {
+        id: 'FLAG-HIST-004',
+        category: 'Respiratory History',
+        message: 'Asthma',
+        priority: 'low'
+      }
+    ],
+    [
+      smokingStatus === 'current',
+      {
+        id: 'FLAG-SMOKE-001',
+        category: 'Smoking',
+        message: 'Current smoker - offer help to stop',
+        priority: 'medium'
+      }
+    ],
+    [
+      packYears !== null && packYears > 30,
+      {
+        id: 'FLAG-SMOKE-002',
+        category: 'Smoking',
+        message: `Heavy smoking history (${packYears} pack-years)`,
+        priority: 'medium'
+      }
+    ],
+    [
+      functionalStatus === 'limited' || functionalStatus === 'dependent',
+      {
+        id: 'FLAG-FUNC-001',
+        category: 'Functional',
+        message: `Functional status: ${functionalStatus}`,
+        priority: 'medium'
+      }
+    ],
+    [
+      bmi !== null && bmi >= 30,
+      {
+        id: 'FLAG-BMI-001',
+        category: 'Obesity',
+        message: `BMI ${bmi} (30 or more)`,
+        priority: 'low'
+      }
+    ]
+  ];
+  for (const [present, flag] of findings) if (present) flags.push(flag);
+
+  // ─── Incomplete assessment ───────────────────────────────
+  const missing: string[] = [];
+  if (!data.dyspnoeaAssessment.mrcGrade) missing.push('MRC dyspnoea grade');
+  // STOP-Bang is optional, so it is only incomplete once started. High risk is final.
+  if (osa.missing.length < STOP_BANG_ITEMS.length && osa.band !== 'high') {
+    missing.push(...osa.missing.map((name) => `STOP-Bang ${name}`));
+  }
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete assessment',
+      message: `Not answered: ${missing.join(', ')}`,
+      priority: 'medium'
     });
   }
 

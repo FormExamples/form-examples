@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { gradeScorecard } from './score-grader';
+import { bandText, finalBand } from './utils';
 import type {
   AgileConsultingScorecardAssessment,
   Answer,
@@ -75,8 +76,18 @@ function blankAssessment(
       status: 'draft'
     },
     manifesto,
-    principles
+    principles,
+    signoff: { override: '', overrideReason: '', signedBy: '' }
   };
+}
+
+/** The given items are "yes" and all the others "no". */
+function yesOnly(...keys: string[]): AgileConsultingScorecardAssessment {
+  const a = blankAssessment();
+  for (const [k, item] of Object.entries({ ...a.manifesto, ...a.principles })) {
+    item.done = keys.includes(k);
+  }
+  return a;
 }
 
 function allTrue(): AgileConsultingScorecardAssessment {
@@ -121,13 +132,16 @@ function allFalse(): AgileConsultingScorecardAssessment {
 }
 
 describe('gradeScorecard — totals and bands', () => {
-  it('all unanswered → score 0, band low', () => {
+  it('all unanswered → score 0, band withheld', () => {
     const r = gradeScorecard(blankAssessment());
     expect(r.scoreTotal).toBe(0);
     expect(r.manifestoSubtotal).toBe(0);
     expect(r.principlesSubtotal).toBe(0);
-    expect(r.computedBand).toBe('low');
-    expect(r.recommendation).toBe('do-not-hire-yet');
+    expect(r.computedBand).toBe('');
+    expect(r.provisional).toBe(false);
+    expect(r.recommendation).toBe('');
+    expect(r.missingItems).toHaveLength(16);
+    expect(bandText(r.computedBand, r.provisional)).toBe('Incomplete');
   });
 
   it('all true → score 16, band high', () => {
@@ -146,35 +160,26 @@ describe('gradeScorecard — totals and bands', () => {
   });
 
   it('boundary: total 4 → low', () => {
-    const r = gradeScorecard(blankAssessment({ m1: true, m2: true, m3: true, m4: true }, {}));
+    const r = gradeScorecard(yesOnly('m1', 'm2', 'm3', 'm4'));
     expect(r.scoreTotal).toBe(4);
     expect(r.computedBand).toBe('low');
   });
 
   it('boundary: total 5 → borderline', () => {
-    const r = gradeScorecard(
-      blankAssessment({ m1: true, m2: true, m3: true, m4: true }, { p1: true })
-    );
+    const r = gradeScorecard(yesOnly('m1', 'm2', 'm3', 'm4', 'p1'));
     expect(r.scoreTotal).toBe(5);
     expect(r.computedBand).toBe('borderline');
     expect(r.recommendation).toBe('do-homework-first');
   });
 
   it('boundary: total 6 → medium', () => {
-    const r = gradeScorecard(
-      blankAssessment({ m1: true, m2: true, m3: true, m4: true }, { p1: true, p2: true })
-    );
+    const r = gradeScorecard(yesOnly('m1', 'm2', 'm3', 'm4', 'p1', 'p2'));
     expect(r.scoreTotal).toBe(6);
     expect(r.computedBand).toBe('medium');
   });
 
   it('boundary: total 10 → medium', () => {
-    const r = gradeScorecard(
-      blankAssessment(
-        { m1: true, m2: true, m3: true, m4: true },
-        { p1: true, p2: true, p3: true, p4: true, p5: true, p6: true }
-      )
-    );
+    const r = gradeScorecard(yesOnly('m1', 'm2', 'm3', 'm4', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6'));
     expect(r.scoreTotal).toBe(10);
     expect(r.computedBand).toBe('medium');
   });
@@ -271,8 +276,59 @@ describe('gradeScorecard — readiness flags', () => {
     expect(cats).toContain('no-reflection-culture');
   });
 
-  it('null (unanswered) does NOT fire any flag', () => {
+  it('null (unanswered) fires only the incomplete flag', () => {
     const r = gradeScorecard(blankAssessment());
-    expect(r.additionalFlags).toHaveLength(0);
+    expect(r.additionalFlags.map((f) => f.flagId)).toEqual(['F-INCOMPLETE-001']);
+  });
+});
+
+describe('gradeScorecard — unanswered items', () => {
+  it('withholds the band while the blanks could make it high', () => {
+    const a = yesOnly('m1', 'm2', 'm3', 'm4', 'p1', 'p2');
+    a.principles.p3.done = null;
+    a.principles.p4.done = null;
+    a.principles.p5.done = null;
+    a.principles.p6.done = null;
+    a.principles.p7.done = null; // 6 yes and 5 blank: 11 is still possible
+    const r = gradeScorecard(a);
+    expect([r.scoreTotal, r.computedBand, r.recommendation]).toEqual([6, '', '']);
+    expect(r.firedRules.some((x) => x.instrument === 'composite')).toBe(false);
+
+    a.principles.p7.done = false; // 10 at most: medium whatever the answers
+    expect(gradeScorecard(a)).toMatchObject({ computedBand: 'medium', provisional: false });
+  });
+
+  it('gives an upper limit when high is out of reach', () => {
+    const a = yesOnly('m1');
+    a.manifesto.m2.done = null;
+    a.manifesto.m3.done = null;
+    a.principles.p2.done = null;
+    a.principles.p3.done = null;
+    const r = gradeScorecard(a);
+    expect(bandText(r.computedBand, r.provisional)).toBe('At best borderline');
+  });
+
+  it('keeps a high band that the blanks cannot lower', () => {
+    const a = allTrue();
+    a.principles.p12.done = null;
+    expect(gradeScorecard(a)).toMatchObject({ computedBand: 'high', provisional: false });
+  });
+});
+
+describe('gradeScorecard — recommendation and override', () => {
+  it('starts with the flagged area when the band is high', () => {
+    const a = allTrue();
+    a.principles.p8.done = false;
+    expect(gradeScorecard(a).recommendation).toBe('hire-with-focus-areas');
+  });
+
+  it('uses an override only with a reason and a name', () => {
+    const a = allTrue();
+    const g = gradeScorecard(a);
+    a.signoff.override = 'medium';
+    expect(finalBand(a, g)).toBe('high');
+    a.signoff.overrideReason = 'Budget review is due next month.';
+    a.signoff.signedBy = 'Asha Patel';
+    expect(finalBand(a, g)).toBe('medium');
   });
 });

@@ -9,6 +9,7 @@ import {
   scoreTemperature,
   scoreConsciousness
 } from './news2-rules';
+import { gradedBandLabel, totalLabel } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -95,8 +96,11 @@ describe('NEWS2 per-parameter scoring bands', () => {
     expect(scoreSpo2(83, 'scale-2', 'air')).toBe(3);
     expect(scoreSpo2(88, 'scale-2', 'air')).toBe(0);
     expect(scoreSpo2(92, 'scale-2', 'air')).toBe(0);
-    // Above target: on air scores 1, on oxygen scores 1/2/3.
-    expect(scoreSpo2(95, 'scale-2', 'air')).toBe(1);
+    // Above target: on air scores 0, on oxygen scores 1/2/3.
+    expect(scoreSpo2(93, 'scale-2', 'air')).toBe(0);
+    expect(scoreSpo2(95, 'scale-2', 'air')).toBe(0);
+    expect(scoreSpo2(100, 'scale-2', 'air')).toBe(0);
+    expect(scoreSpo2(95, 'scale-2', '')).toBeNull();
     expect(scoreSpo2(94, 'scale-2', 'oxygen')).toBe(1);
     expect(scoreSpo2(96, 'scale-2', 'oxygen')).toBe(2);
     expect(scoreSpo2(98, 'scale-2', 'oxygen')).toBe(3);
@@ -183,10 +187,52 @@ describe('NEWS2 aggregate grading engine', () => {
     expect(r.monitoringFrequency).toContain('Continuous');
   });
 
-  it('unanswered parameters contribute 0 and mark the grade incomplete', () => {
+  it('withholds the band and total for a blank assessment', () => {
     const r = gradeNews2(createDefaultAssessment());
-    expect(r.aggregate).toBe(0);
+    expect(r.aggregate).toBeNull();
+    expect(r.riskBand).toBe('');
     expect(r.complete).toBe(false);
+    expect(r.monitoringFrequency).not.toContain('hourly');
+    expect(r.firedRules).toHaveLength(0);
+  });
+
+  it('withholds a low band when any one observation is missing', () => {
+    const d = createNormalPatient();
+    d.oxygenSupport.onOxygen = '';
+    const r = gradeNews2(d);
+    expect(r.subscores.oxygen).toBeNull();
+    expect(r.riskBand).toBe('');
+    expect(r.aggregate).toBeNull();
+  });
+
+  it('keeps a raised band, as provisional, when observations are missing', () => {
+    const d = createDefaultAssessment();
+    d.respiration.respiratoryRate = 26; // scores 3
+    const r = gradeNews2(d);
+    expect(r.riskBand).toBe('low-medium');
+    expect(r.aggregate).toBe(3);
+    expect(r.complete).toBe(false);
+    expect(gradedBandLabel(r.riskBand, r.complete)).toBe('At least low–medium risk (provisional)');
+    expect(totalLabel(r.aggregate, r.complete)).toBe('At least 3');
+  });
+
+  it('labels a withheld band as incomplete', () => {
+    expect(gradedBandLabel('', false)).toBe('Incomplete');
+    expect(totalLabel(null, false)).toBe('—');
+  });
+
+  it('scores the published 13-point case (NCT04320615 protocol)', () => {
+    const d = createNormalPatient();
+    d.respiration.respiratoryRate = 26;
+    d.oxygenSaturation.spo2 = 95;
+    d.oxygenSupport.onOxygen = 'oxygen';
+    d.bloodPressure.systolicBloodPressure = 95;
+    d.pulse.pulse = 109;
+    d.consciousness.consciousnessAcvpu = 'C';
+    d.temperature.temperature = 39;
+    const r = gradeNews2(d);
+    expect(r.aggregate).toBe(13);
+    expect(r.riskBand).toBe('high');
   });
 
   it('all fired-rule IDs are unique', () => {
@@ -205,7 +251,8 @@ describe('NEWS2 flagged-issue detection', () => {
     const flags = detectFlaggedIssues(d, {
       subscores: g.subscores,
       aggregate: g.aggregate,
-      redScore: g.redScore
+      redScore: g.redScore,
+      complete: g.complete
     });
     expect(flags).toHaveLength(0);
   });
@@ -218,7 +265,8 @@ describe('NEWS2 flagged-issue detection', () => {
     const flags = detectFlaggedIssues(d, {
       subscores: g.subscores,
       aggregate: g.aggregate,
-      redScore: g.redScore
+      redScore: g.redScore,
+      complete: g.complete
     });
     expect(flags.some((f) => f.id === 'F-SINGLE-PARAMETER-3-001')).toBe(true);
     expect(flags.some((f) => f.id === 'F-HYPOXIA-001')).toBe(true);
@@ -231,7 +279,8 @@ describe('NEWS2 flagged-issue detection', () => {
     const flags = detectFlaggedIssues(d, {
       subscores: g.subscores,
       aggregate: g.aggregate,
-      redScore: g.redScore
+      redScore: g.redScore,
+      complete: g.complete
     });
     expect(flags.some((f) => f.id === 'F-NEW-CONFUSION-001')).toBe(true);
   });
@@ -243,7 +292,8 @@ describe('NEWS2 flagged-issue detection', () => {
     const flags = detectFlaggedIssues(d, {
       subscores: g.subscores,
       aggregate: g.aggregate,
-      redScore: g.redScore
+      redScore: g.redScore,
+      complete: g.complete
     });
     expect(flags.some((f) => f.id === 'F-HYPOTENSION-001')).toBe(true);
   });
@@ -255,7 +305,8 @@ describe('NEWS2 flagged-issue detection', () => {
     const flags = detectFlaggedIssues(d, {
       subscores: g.subscores,
       aggregate: g.aggregate,
-      redScore: g.redScore
+      redScore: g.redScore,
+      complete: g.complete
     });
     expect(flags.some((f) => f.id === 'F-OUT-OF-SCOPE-001')).toBe(true);
   });
@@ -266,7 +317,8 @@ describe('NEWS2 flagged-issue detection', () => {
     const flags = detectFlaggedIssues(d, {
       subscores: g.subscores,
       aggregate: g.aggregate,
-      redScore: g.redScore
+      redScore: g.redScore,
+      complete: g.complete
     });
     expect(flags.some((f) => f.id === 'F-INCOMPLETE-OBSERVATION-001')).toBe(true);
   });
@@ -279,7 +331,8 @@ describe('NEWS2 flagged-issue detection', () => {
     const flags = detectFlaggedIssues(d, {
       subscores: g.subscores,
       aggregate: g.aggregate,
-      redScore: g.redScore
+      redScore: g.redScore,
+      complete: g.complete
     });
     const order: Record<string, number> = { high: 0, medium: 1, low: 2 };
     const priorities = flags.map((f) => f.priority);

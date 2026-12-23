@@ -19,6 +19,25 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 - **Instrument**: Developmental Screen
 - **Range**: Pass / Concern / Refer
 - **Categories**: Based on developmental milestone achievement, growth parameters, and environmental risk factors
+- This is the form's own summary of a clinician's findings, not a published screening
+  instrument such as ASQ-3.
+
+### Unanswered questions
+
+A "Normal" screen needs the five milestone domains, failure to thrive, weight centile,
+gestational age, NICU stay, family developmental disorders, consanguinity, immunizations,
+behavioural concerns, chronic conditions and recurring infections (see
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)):
+
+- a milestone domain that was not assessed is `''` in `domainResults`, shown as "Not
+  Assessed", never "Pass";
+- while an answer is missing, "Normal" is withheld: `overallResult` is `''`, shown as
+  "Incomplete";
+- a "Concern" has `provisional: true` and is shown as "At least Developmental Concern";
+- `FLAG-INCOMPLETE-001` (medium) names the unanswered questions.
+
+The Apgar score, head circumference centile, school performance and screen time are not
+required, because they are often not known or do not apply at every age.
 
 ## 4. Inputs and outputs
 

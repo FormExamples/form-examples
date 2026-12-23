@@ -1,7 +1,13 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { calculateMMSE, domainBreakdown } from './mmse-grader.js';
 import { mmseDomains } from './mmse-rules.js';
-import { calculateAge, emptyAssessment, mmseCategory, mmseCategoryClass } from './types.js';
+import {
+  calculateAge,
+  emptyAssessment,
+  mmseCategoryClass,
+  mmseCategoryText,
+  mmseScoreText
+} from './types.js';
 
 // Cognitive Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -647,9 +653,8 @@ function renderStep6() {
 }
 
 function renderStep7() {
-  // Naming-only step: this mirrors the Svelte Step 7. In the engine,
-  // the language scoring is stored in `repetitionCommands`. To match the
-  // Svelte UI we record the naming inputs in `languageScores`.
+  // Naming-only step: the two naming scores are kept in `languageScores`, the
+  // other language items in `repetitionCommands`. The grader reads both.
   const card = sectionCard({
     stepNumber: 7,
     title: 'Language',
@@ -672,8 +677,7 @@ function renderStep7() {
 }
 
 function renderStep8() {
-  // Repetition, three-stage command, reading, and writing - scored into
-  // `repetitionCommands` (which the grader uses for the language total).
+  // Repetition, three-stage command, reading, and writing.
   const card = sectionCard({
     stepNumber: 8,
     title: 'Repetition & Commands',
@@ -717,9 +721,6 @@ function renderStep8() {
     instruction: 'Ask patient to write a sentence (must contain a subject and a verb, and make sense).'
   }));
 
-  // Mirror naming from Step 7 into `repetitionCommands` so the grader can
-  // pick them up. We do this on the fly via the live state; nothing needed
-  // in the DOM, but we do make sure the grader sees them via syncNaming().
   return card;
 }
 
@@ -835,17 +836,6 @@ function updateConditionalSections() {
 }
 
 // ----------------------------------------------------------------------
-// Bridging Step 7 (languageScores.naming1/2) → grader (repetitionCommands)
-// ----------------------------------------------------------------------
-
-/** Copy `languageScores.naming1/naming2` into `repetitionCommands` so
- *  the grader (which reads `repetitionCommands` only) sees them. */
-function syncNamingForGrader() {
-  state.repetitionCommands.naming1 = state.languageScores.naming1;
-  state.repetitionCommands.naming2 = state.languageScores.naming2;
-}
-
-// ----------------------------------------------------------------------
 // Progress
 // ----------------------------------------------------------------------
 
@@ -888,7 +878,7 @@ const TRACKED_FIELDS = [
   ['recallScores', 'object1'],
   ['recallScores', 'object2'],
   ['recallScores', 'object3'],
-  // Naming (stored in languageScores for UI, mirrored to repetitionCommands)
+  // Naming
   ['languageScores', 'naming1'],
   ['languageScores', 'naming2'],
   // Repetition / Commands / Reading / Writing
@@ -958,7 +948,8 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { mmseScore, mmseCategoryLabel, firedRules, additionalFlags, timestamp } = lastResult;
+  const { mmseCategoryLabel, provisional, answeredCount, firedRules, additionalFlags, timestamp } =
+    lastResult;
   const breakdown = domainBreakdown(state);
   const age = calculateAge(state.demographics.dateOfBirth);
 
@@ -979,7 +970,7 @@ function renderReport() {
   const breakdownRows = breakdown.map((d) => `
     <tr>
       <th scope="row">${esc(d.domain)}</th>
-      <td class="num">${d.scored} / ${d.max}</td>
+      <td class="num">${d.scored === null ? 'Incomplete' : `${d.scored} / ${d.max}`}</td>
     </tr>
   `).join('');
 
@@ -1021,11 +1012,11 @@ function renderReport() {
 
       <h3>MMSE Total Score</h3>
       <p class="mmse-summary">
-        <span class="mmse-score-badge ${mmseCategoryClass(mmseScore)}">${mmseScore} / 30</span>
-        <span class="mmse-category">${esc(mmseCategoryLabel)}</span>
+        <span class="mmse-score-badge ${mmseCategoryClass(mmseCategoryLabel)}">${esc(mmseScoreText(lastResult))}</span>
+        <span class="mmse-category">${esc(mmseCategoryText(mmseCategoryLabel, provisional))}</span>
       </p>
       <p class="muted">
-        Categories: 24-30 normal · 18-23 mild · 10-17 moderate · 0-9 severe.
+        Based on ${answeredCount} of 30 items answered. Categories: 24-30 normal · 18-23 mild · 0-17 severe.
       </p>
 
       <h3>Domain breakdown</h3>
@@ -1058,14 +1049,9 @@ function renderReport() {
 function submitForm() {
   const _errors = validateForm();
   if (_errors.length > 0) return;
-  syncNamingForGrader();
-  const { mmseScore, mmseCategoryLabel, firedRules } = calculateMMSE(state);
-  const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    mmseScore,
-    mmseCategoryLabel,
-    firedRules,
-    additionalFlags,
+    ...calculateMMSE(state),
+    additionalFlags: detectAdditionalFlags(state),
     timestamp: new Date().toISOString()
   };
   saveState(state);
@@ -1251,7 +1237,6 @@ function renderForm() {
 }
 
 function init() {
-  syncNamingForGrader();
   renderStepList();
   renderForm();
   updateProgress();

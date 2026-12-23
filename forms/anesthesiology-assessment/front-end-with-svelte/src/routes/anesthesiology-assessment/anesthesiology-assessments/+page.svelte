@@ -55,18 +55,19 @@
       sortable: true,
       format: fmt((v: MallampatiClass) => mallampatiShort(v))
     },
-    { id: 'rcriScore', header: 'RCRI', sortable: true },
+    { id: 'rcriScore', header: 'RCRI', sortable: true, emptyValue: 'Incomplete' },
     {
       id: 'stopbangScore',
       header: 'STOP-BANG',
-      sortable: true
+      sortable: true,
+      emptyValue: 'Incomplete'
     },
 
     {
       id: 'riskLevel',
       header: 'Overall risk',
       sortable: true,
-      format: fmt((v: RiskLevel) => riskLevelLabel(v))
+      format: (v: unknown) => riskLevelLabel(String(v ?? '') as RiskLevel)
     },
 
     {

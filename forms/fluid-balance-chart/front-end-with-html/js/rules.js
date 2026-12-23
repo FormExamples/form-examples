@@ -16,6 +16,7 @@
 //     oliguria  when urineRate != null && hoursObserved >= 6 && urineRate < 0.5
 //     positive  when netBalanceMl >=  positiveThresholdMl
 //     negative  when netBalanceMl <= -negativeThresholdMl
+//     ''        when the chart is incomplete (shown as "Incomplete")
 //     balanced  otherwise
 
 /**
@@ -53,6 +54,29 @@ function significantBalanceThresholdMl(hoursObserved) {
 }
 
 /**
+ * Whether the chart is too incomplete to be called balanced (spec §4). A volume
+ * of 0 is a recorded volume; an empty one is not.
+ *
+ * @param {Object} args
+ * @param {(number | null)[]} args.intakeVolumes
+ * @param {(number | null)[]} args.outputVolumes
+ * @param {number | null} args.weightKg
+ * @param {number} args.hoursObserved
+ * @returns {boolean}
+ */
+function isChartIncomplete(args) {
+  const { intakeVolumes, outputVolumes, weightKg, hoursObserved } = args;
+  const noVolume = (volumes) => !volumes.some((v) => v !== null);
+  return (
+    noVolume(intakeVolumes) ||
+    noVolume(outputVolumes) ||
+    [...intakeVolumes, ...outputVolumes].some((v) => v === null) ||
+    !(weightKg !== null && weightKg > 0) ||
+    !(hoursObserved > 0)
+  );
+}
+
+/**
  * Classify fluid status in precedence order (spec §4). Oliguria takes
  * precedence because low urine output is the highest-priority monitoring
  * signal, independent of the net-balance sign.
@@ -63,6 +87,7 @@ function significantBalanceThresholdMl(hoursObserved) {
  * @param {number} args.hoursObserved
  * @param {number} args.positiveThresholdMl
  * @param {number} args.negativeThresholdMl
+ * @param {boolean} args.incomplete
  * @returns {FluidStatus}
  */
 function classifyFluidStatus(args) {
@@ -71,7 +96,8 @@ function classifyFluidStatus(args) {
     urineOutputRateMlPerKgPerHour,
     hoursObserved,
     positiveThresholdMl,
-    negativeThresholdMl
+    negativeThresholdMl,
+    incomplete
   } = args;
 
   if (
@@ -83,7 +109,8 @@ function classifyFluidStatus(args) {
   }
   if (netBalanceMl >= positiveThresholdMl) return 'positive';
   if (netBalanceMl <= -negativeThresholdMl) return 'negative';
-  return 'balanced';
+  // 'balanced' reassures, so it waits for a complete chart.
+  return incomplete ? '' : 'balanced';
 }
 
-export { SIGNIFICANT_BALANCE_ML_PER_24H, OLIGURIA_RATE_ML_PER_KG_PER_HOUR, ANURIA_RATE_ML_PER_KG_PER_HOUR, OLIGURIA_MIN_HOURS, ANURIA_MIN_HOURS, ANURIA_ABSOLUTE_ML, significantBalanceThresholdMl, classifyFluidStatus };
+export { SIGNIFICANT_BALANCE_ML_PER_24H, OLIGURIA_RATE_ML_PER_KG_PER_HOUR, ANURIA_RATE_ML_PER_KG_PER_HOUR, OLIGURIA_MIN_HOURS, ANURIA_MIN_HOURS, ANURIA_ABSOLUTE_ML, significantBalanceThresholdMl, isChartIncomplete, classifyFluidStatus };

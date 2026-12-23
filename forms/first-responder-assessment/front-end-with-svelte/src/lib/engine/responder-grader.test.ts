@@ -35,8 +35,18 @@ function competentResponder(): AssessmentData {
   d.psychologicalReadiness.emotionalRegulation = 'competent';
   d.occupationalHealth.visionTest = 'pass';
   d.occupationalHealth.hearingTest = 'pass';
+  d.psychologicalReadiness.ptsdScreening = 'yes';
+  d.psychologicalReadiness.ptsdScreeningResult = 'negative';
+  d.psychologicalReadiness.criticalIncidentExposure = 'no';
+  d.psychologicalReadiness.sleepQuality = 'good';
+  d.psychologicalReadiness.burnoutRisk = 'low';
+  d.occupationalHealth.immunisationStatus = 'up-to-date';
   d.occupationalHealth.substanceMisuseScreen = 'negative';
+  d.occupationalHealth.musculoskeletalIssues = 'no';
+  d.occupationalHealth.sicknessAbsenceDays = 2;
   d.cpdTraining.mandatoryTrainingComplete = 'yes';
+  d.cpdTraining.cpdHoursLastYear = 35;
+  d.cpdTraining.cpdHoursRequired = 30;
   return d;
 }
 
@@ -66,6 +76,30 @@ describe('calculateResponderGrade', () => {
     expect(result.firedRules.some((r) => r.id === 'PF-002')).toBe(true);
     expect(result.overallFitness).toBe('fit-with-restrictions');
     expect(result.overallRisk).toBe('moderate');
+  });
+
+  it('withholds fit for duty, low risk and the domain level when items are missing', () => {
+    const d = competentResponder();
+    d.clinicalSkills.airwayManagement = '';
+    d.occupationalHealth.visionTest = '';
+    const result = calculateResponderGrade(d);
+    expect(result.domainLevels.clinicalSkills).toBe('');
+    expect(result.domainLevels.physicalFitness).toBe('competent');
+    expect(result.overallCompetency).toBe('');
+    expect(result.overallFitness).toBe('');
+    expect(result.overallRisk).toBe('');
+    expect(result.additionalFlags.map((f) => f.message)).toEqual([
+      'Assessment incomplete - not answered: airway management, vision test'
+    ]);
+  });
+
+  it('keeps a worse result when incomplete, marked provisional', () => {
+    const d = competentResponder();
+    d.clinicalSkills.triageCompetency = 'developing';
+    d.occupationalHealth.visionTest = '';
+    const result = calculateResponderGrade(d);
+    expect(result.overallFitness).toBe('fit-with-restrictions');
+    expect(result.provisional).toEqual({ competency: true, fitness: true, risk: true });
   });
 
   it('honours an assessor-supplied overall fitness decision', () => {

@@ -60,7 +60,8 @@ A **critical finding** (e.g. a high-probability pulmonary embolism on a V/Q
 study, a widespread metastatic pattern on a bone scan, or an unexpected
 significant abnormality) **auto-escalates** Axis D to *critical-alert* and raises
 the `critical-result-alert` flag regardless of the other axes. Choose the
-least-urgent band only when no rule fires.
+least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Structured findings
 

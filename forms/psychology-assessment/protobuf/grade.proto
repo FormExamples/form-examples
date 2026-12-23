@@ -11,7 +11,7 @@ enum GradeDepressionSeverityEnum {
   DEPRESSIONSEVERITY_MILD = 2;  // mild
   DEPRESSIONSEVERITY_MODERATE = 3;  // moderate
   DEPRESSIONSEVERITY_SEVERE = 4;  // severe
-  DEPRESSIONSEVERITY_EXTREMELY_SEVERE = 5;  // extremely_severe
+  DEPRESSIONSEVERITY_EXTREMELY_SEVERE = 5;  // extremely-severe
 }
 
 enum GradeAnxietySeverityEnum {
@@ -20,7 +20,7 @@ enum GradeAnxietySeverityEnum {
   ANXIETYSEVERITY_MILD = 2;  // mild
   ANXIETYSEVERITY_MODERATE = 3;  // moderate
   ANXIETYSEVERITY_SEVERE = 4;  // severe
-  ANXIETYSEVERITY_EXTREMELY_SEVERE = 5;  // extremely_severe
+  ANXIETYSEVERITY_EXTREMELY_SEVERE = 5;  // extremely-severe
 }
 
 enum GradeStressSeverityEnum {
@@ -29,7 +29,7 @@ enum GradeStressSeverityEnum {
   STRESSSEVERITY_MILD = 2;  // mild
   STRESSSEVERITY_MODERATE = 3;  // moderate
   STRESSSEVERITY_SEVERE = 4;  // severe
-  STRESSSEVERITY_EXTREMELY_SEVERE = 5;  // extremely_severe
+  STRESSSEVERITY_EXTREMELY_SEVERE = 5;  // extremely-severe
 }
 
 message Grade {

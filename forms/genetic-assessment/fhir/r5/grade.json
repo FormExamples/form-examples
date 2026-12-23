@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Genetic Assessment grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Risk Level: low; Total Risk Score: 5; Cancer Genetics Score: 5; Cardiovascular Genetics Score: 5; Neurogenetics Score: 5; Reproductive Genetics Score: 5"
+  "summary": "Risk Level: Low; Total Risk Score: 5; Cancer Genetics Score: 5; Cardiovascular Genetics Score: 5; Neurogenetics Score: 5; Reproductive Genetics Score: 5"
 }

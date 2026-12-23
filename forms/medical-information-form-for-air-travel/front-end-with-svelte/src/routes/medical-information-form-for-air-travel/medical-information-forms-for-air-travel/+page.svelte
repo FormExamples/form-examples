@@ -23,7 +23,7 @@
   const rows = $derived(
     sampleAssessmentRows.filter(
       (r) =>
-        (bandFilter === '' || r.band === bandFilter) &&
+        (bandFilter === '' || (r.band || 'incomplete') === bandFilter) &&
         (airlineFilter === '' || r.airline === airlineFilter)
     )
   );
@@ -45,6 +45,7 @@
       id: 'band',
       header: 'Fitness band',
       sortable: true,
+      emptyValue: 'Incomplete',
       format: fmt((v: FitnessBand) => fitnessBandLabel(v))
     },
     { id: 'flagCount', header: 'Flags', sortable: true },
@@ -100,6 +101,7 @@
         <option value="fit-with-conditions">Fit with conditions</option>
         <option value="requires-review">Requires review</option>
         <option value="unfit-to-fly">Unfit to fly</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">

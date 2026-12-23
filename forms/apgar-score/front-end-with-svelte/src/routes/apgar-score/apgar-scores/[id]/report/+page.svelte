@@ -6,6 +6,10 @@
   import {
     bandLabel,
     bandColor,
+    guidanceText,
+    lowestText,
+    timepointBandText,
+    timepointTotalText,
     trendLabel,
     priorityLabel,
     priorityColor,
@@ -27,10 +31,6 @@
   });
 
   const scored = $derived((result?.timepoints ?? []).filter((t) => t.scored));
-  const worst = $derived(
-    scored.length ? scored.reduce((a, b) => (b.total < a.total ? b : a)) : null
-  );
-
   let pdfError = $state('');
 
   async function downloadPDF() {
@@ -73,16 +73,14 @@
 
   <main class="mx-16 px-4 py-6">
     <!-- Score banner -->
-    <div
-      class="mb-6 rounded-xl border-2 p-6 text-center {bandColor(
-        worst ? worst.band : 'reassuring'
-      )}"
-    >
+    <div class="mb-6 rounded-xl border-2 p-6 text-center {bandColor(result.summaryBand)}">
       <div class="text-3xl font-bold">
-        {worst ? `${worst.total} of 10` : '—'}
+        {lowestText(result)}
       </div>
       <div class="mt-2 text-sm font-semibold">
-        {worst ? `Lowest scored total — ${bandLabel(worst.band)}` : 'No timepoints scored'}
+        {result.summaryBand === ''
+          ? 'Lowest total withheld: not every sign is recorded'
+          : `Lowest total — ${bandLabel(result.summaryBand)}${result.complete ? '' : ' or lower'}`}
       </div>
       <div class="mt-1 text-sm opacity-75">Trend across timepoints: {trendLabel(result.trend)}</div>
       <div class="mt-2 text-sm opacity-75">
@@ -93,23 +91,7 @@
     <!-- Recommended action -->
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommended action</h2>
-      {#if worst && worst.total <= 3}
-        <p class="text-sm text-base-content/80">
-          A timepoint total of 3 or below indicates a <strong>severely depressed newborn</strong>.
-          Commence active resuscitation per the newborn-life-support algorithm and obtain senior /
-          neonatal support immediately.
-        </p>
-      {:else if worst && worst.total <= 6}
-        <p class="text-sm text-base-content/80">
-          A moderately low total (4-6) prompts <strong>support and stimulation</strong> (drying, warmth,
-          airway positioning, tactile stimulation, oxygen as indicated). Continue to reassess.
-        </p>
-      {:else}
-        <p class="text-sm text-base-content/80">
-          Totals in the reassuring range (7-10) indicate the newborn has adapted well. Continue
-          routine care and observation; re-score if the condition changes.
-        </p>
-      {/if}
+      <p class="text-sm text-base-content/80">{guidanceText(result.summaryBand)}</p>
     </div>
 
     <!-- Per-timepoint scores -->
@@ -139,10 +121,10 @@
                   <span
                     class="rounded-full border px-2 py-0.5 text-xs font-bold {bandColor(g.band)}"
                   >
-                    {g.total} of 10
+                    {timepointTotalText(g)}
                   </span>
                 </td>
-                <td class="py-2 pr-4">{bandLabel(g.band)}</td>
+                <td class="py-2 pr-4">{timepointBandText(g)}</td>
                 <td class="py-2">
                   {g.answeredCount === 5 ? 'All 5 signs' : `${g.answeredCount} of 5 signs`}
                 </td>

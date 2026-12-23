@@ -12,7 +12,7 @@
     (value: unknown, row: DataGridRow): string =>
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
-  import { riskBandLabel, careSettingLabel } from '#lib/engine/utils.js';
+  import { riskBandLabel, positiveScreenLabel, careSettingLabel } from '#lib/engine/utils.js';
 
   const plural = 'alcohol-use-disorders-identification-test-consumptions';
 
@@ -60,12 +60,12 @@
       id: 'riskBand',
       header: 'Risk band',
       sortable: true,
-      format: fmt((v: string) => riskBandLabel(v as never))
+      format: (v) => riskBandLabel(v as never)
     },
     {
       id: 'positiveScreen',
       header: 'Positive',
-      format: fmt((v: boolean) => (v ? 'Yes' : 'No'))
+      format: (v) => positiveScreenLabel(v as boolean | null)
     },
     { id: 'flagCount', header: 'Flags', sortable: true }
   ];

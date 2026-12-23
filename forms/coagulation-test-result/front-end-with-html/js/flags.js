@@ -1,4 +1,4 @@
-import { hasAnyResultValue, hasCriticalValue, hasDicPicture, hasIsolatedApttProlongation, hasSpecimenQualityIssue } from './rules.js';
+import { hasAnyResultValue, hasCriticalValue, hasDicPicture, hasIsolatedApttProlongation, hasSpecimenQualityIssue, missingForConclusion } from './rules.js';
 
 // Safety-critical flag detection for the Coagulation Test Result.
 //
@@ -129,6 +129,19 @@ function detectFlags(r) {
       description:
         'A significant result is present but no originating request reference is recorded.',
       suggestedAction: 'Link the report to the originating request to support discrepancy review.'
+    });
+  }
+
+  // ─── incomplete report: names what a normal result still needs ───
+  const missing = missingForConclusion(r);
+  if (missing.length > 0) {
+    flags.push({
+      flagId: 'F-INCOMPLETE-REPORT-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Report incomplete. Not recorded: ${missing.join('; ')}.`,
+      suggestedAction:
+        'Record the missing items. Until then a normal result is withheld, and any other result is provisional ("at least").'
     });
   }
 

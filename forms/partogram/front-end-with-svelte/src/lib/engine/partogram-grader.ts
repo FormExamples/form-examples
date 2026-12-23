@@ -9,14 +9,14 @@
 //   latestDilatationCm    = dilatation of the latest timed observation carrying
 //                           a non-null cervical dilatation (D)
 //   elapsedHours          = hours from activePhaseStartAt to that observation (t)
-//   alertLineExpectedCm   = 4 + t
-//   actionLineExpectedCm  = t
-//   progressClassification = normal | alertLineCrossed | actionLineCrossed
+//   alertLineExpectedCm   = 4 + t, at most 10
+//   actionLineExpectedCm  = t, at most 10
+//   progressClassification = normal | alertLineCrossed | actionLineCrossed | ''
 //   firedLines[]          = which reference lines the latest point has crossed
 //   flaggedIssues[]       = threshold flags scanned across the whole series
 //
-// With no dilatation observation, or a null activePhaseStartAt, the
-// classification is `normal`, the line-expected values are null, and an
+// With no timed dilatation observation, or no activePhaseStartAt, the
+// classification is '' (shown as "Incomplete"), the line-expected values are null, and an
 // incomplete-observation flag is raised by `flagged-issues.ts`.
 
 import type { AssessmentData, GradingResult, FiredLine, Observation } from './types';
@@ -57,13 +57,12 @@ export function latestDilatationObservation(observations: Observation[]): Observ
  */
 export function calculateGrade(data: AssessmentData): GradingResult {
   const observations = data.observations || [];
-  const activePhaseStartAt = data.context.activePhaseStartAt || null;
+  const activePhaseStartAt = data.context?.activePhaseStartAt || null;
 
   const latest = latestDilatationObservation(observations);
   const latestDilatationCm = latest ? num(latest.cervicalDilatationCm) : null;
 
-  // No plottable point, or no reference time: classification defaults to normal
-  // and the line-expected values are null (spec §4).
+  // No plottable point, or no reference time: progress is unknown, not normal (spec §4).
   const t =
     latest && activePhaseStartAt ? elapsedHours(activePhaseStartAt, latest.observedAt) : null;
 
@@ -76,7 +75,7 @@ export function calculateGrade(data: AssessmentData): GradingResult {
       elapsedHours: null,
       alertLineExpectedCm: null,
       actionLineExpectedCm: null,
-      progressClassification: 'normal',
+      progressClassification: '',
       firedLines: []
     };
   } else {
@@ -88,13 +87,13 @@ export function calculateGrade(data: AssessmentData): GradingResult {
     if (latestDilatationCm < alert) {
       firedLines.push({
         id: 'alert',
-        description: `Latest dilatation ${latestDilatationCm} cm is below the alert-line expectation of ${alert.toFixed(1)} cm at ${t.toFixed(1)} h`
+        description: `Latest dilatation ${latestDilatationCm} cm at ${t.toFixed(1)} h is right of the alert line`
       });
     }
     if (latestDilatationCm <= action) {
       firedLines.push({
         id: 'action',
-        description: `Latest dilatation ${latestDilatationCm} cm is on or right of the action line (${action.toFixed(1)} cm at ${t.toFixed(1)} h)`
+        description: `Latest dilatation ${latestDilatationCm} cm at ${t.toFixed(1)} h is on or right of the action line`
       });
     }
 
@@ -102,8 +101,9 @@ export function calculateGrade(data: AssessmentData): GradingResult {
       activePhaseStartAt,
       latestDilatationCm,
       elapsedHours: t,
-      alertLineExpectedCm: alert,
-      actionLineExpectedCm: action,
+      // The lines end at full dilatation, 10 cm.
+      alertLineExpectedCm: Math.min(10, alert),
+      actionLineExpectedCm: Math.min(10, action),
       progressClassification,
       firedLines
     };

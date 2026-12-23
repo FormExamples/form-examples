@@ -19,7 +19,7 @@ pub struct Params {
     pub total_score: Option<i32>,
     pub delta_sofa: Option<i32>,
     pub mortality_band: String,
-    pub sepsis3: bool,
+    pub sepsis3: Option<bool>,
     pub graded_at: DateTimeWithTimeZone,
 }
 

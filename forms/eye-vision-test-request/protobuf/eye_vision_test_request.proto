@@ -90,8 +90,9 @@ message EyeVisionTestRequest {
   bool symptom_red_eye = 21;  // BOOLEAN
   bool diabetes = 22;  // BOOLEAN
   bool known_glaucoma = 23;  // BOOLEAN
-  EyeVisionTestRequestUrgencyEnum urgency = 24;  // VARCHAR(15)
-  string supervising_consultant = 25;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 26;  // VARCHAR(255) — max 255 chars
-  string notes = 27;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 24;  // BOOLEAN
+  EyeVisionTestRequestUrgencyEnum urgency = 25;  // VARCHAR(15)
+  string supervising_consultant = 26;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 27;  // VARCHAR(255) — max 255 chars
+  string notes = 28;  // VARCHAR(1000) — max 1000 chars
 }

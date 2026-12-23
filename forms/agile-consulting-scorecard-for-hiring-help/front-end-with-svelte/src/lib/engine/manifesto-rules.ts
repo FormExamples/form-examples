@@ -1,5 +1,5 @@
-import type { FiredRule, ManifestoItems } from './types';
-import { answerToGrade, answerToPoints } from './utils';
+import type { FiredRule, ManifestoItems } from './types.js';
+import { answerToGrade, answerToPoints } from './utils.js';
 
 interface ManifestoSpec {
   itemNumber: 1 | 2 | 3 | 4;

@@ -1,4 +1,4 @@
-import type { DMFTCategory } from './types';
+import type { DMFTAssessment, DMFTCategory, DMFTScore } from './types';
 
 /** Calculate age from date of birth string. */
 export function calculateAge(dob: string): number | null {
@@ -34,18 +34,80 @@ export function dmftCategoryLabel(category: DMFTCategory): string {
   }
 }
 
-/** DMFT score label for display. */
-export function dmftScoreLabel(score: number): string {
-  if (score === 0) return 'Caries-Free';
-  if (score <= 5) return 'Very Low';
-  if (score <= 10) return 'Low';
-  if (score <= 15) return 'Moderate';
-  if (score <= 20) return 'High';
-  return 'Very High';
+/** Short label of a rule's or group's level. */
+export function dmftShortLabel(category: DMFTCategory): string {
+  switch (category) {
+    case 'caries-free':
+      return 'Caries-Free';
+    case 'very-low':
+      return 'Very Low';
+    case 'low':
+      return 'Low';
+    case 'moderate':
+      return 'Moderate';
+    case 'high':
+      return 'High';
+    case 'very-high':
+      return 'Very High';
+  }
+}
+
+/** Teeth counted: the permanent teeth without the third molars. */
+export const DMFT_MAX = 28;
+
+/** Caries-experience group for a DMFT total. The groups are this form's own. */
+export function getDMFTCategory(score: number): DMFTCategory {
+  if (score === 0) return 'caries-free';
+  if (score <= 5) return 'very-low';
+  if (score <= 10) return 'low';
+  if (score <= 15) return 'moderate';
+  if (score <= 20) return 'high';
+  return 'very-high';
+}
+
+/**
+ * Score the three DMFT counts. The total is `null` until all three are entered,
+ * and when they add up to more teeth than are counted. A blank count can only
+ * raise the total, so while one is blank the two lowest groups are withheld
+ * (`''`) and a higher group is provisional.
+ */
+export function scoreDMFT(dmft: DMFTAssessment): DMFTScore {
+  const counts = [dmft.decayedTeeth, dmft.missingTeeth, dmft.filledTeeth];
+  const complete = counts.every((n) => n !== null && n !== undefined);
+  const enteredTotal = counts.reduce<number>((sum, n) => sum + (n ?? 0), 0);
+  const inRange = enteredTotal <= DMFT_MAX;
+  const group = getDMFTCategory(enteredTotal);
+  const reassuring = group === 'caries-free' || group === 'very-low';
+  const dmftCategory = !inRange || (!complete && reassuring) ? '' : group;
+  return {
+    dmftScore: complete && inRange ? enteredTotal : null,
+    enteredTotal,
+    dmftCategory,
+    provisional: !complete && dmftCategory !== ''
+  };
+}
+
+/** The DMFT total as shown to the reader. */
+export function dmftScoreText(
+  result: Pick<DMFTScore, 'dmftScore' | 'enteredTotal' | 'provisional'>
+): string {
+  if (result.dmftScore !== null) return String(result.dmftScore);
+  return result.provisional ? `At least ${result.enteredTotal}` : 'No total';
+}
+
+/** The caries-experience group as shown to the reader. */
+export function dmftCategoryText(category: DMFTCategory | '', provisional: boolean): string {
+  if (category === '') return 'Incomplete';
+  return provisional ? `At least: ${dmftCategoryLabel(category)}` : dmftCategoryLabel(category);
+}
+
+/** A tooth count as shown to the reader. */
+export function countText(count: number | null): string {
+  return count === null || count === undefined ? 'not entered' : String(count);
 }
 
 /** DMFT category colour class using Lily Design System tokens. */
-export function dmftCategoryColor(category: DMFTCategory): string {
+export function dmftCategoryColor(category: DMFTCategory | ''): string {
   switch (category) {
     case 'caries-free':
       return 'bg-success text-success-content border-success';
@@ -62,16 +124,6 @@ export function dmftCategoryColor(category: DMFTCategory): string {
     default:
       return 'bg-base-300 text-base-content border-base-300';
   }
-}
-
-/** DMFT score colour class using Lily Design System tokens (by numeric score). */
-export function dmftScoreColor(score: number): string {
-  if (score === 0) return 'bg-success text-success-content border-success';
-  if (score <= 5) return 'bg-success text-success-content border-success';
-  if (score <= 10) return 'bg-warning text-warning-content border-warning';
-  if (score <= 15) return 'bg-warning text-warning-content border-warning';
-  if (score <= 20) return 'bg-error text-error-content border-error';
-  return 'bg-error text-error-content border-error';
 }
 
 /** Tooth number labels for the dental chart (FDI notation, permanent teeth 1-32). */

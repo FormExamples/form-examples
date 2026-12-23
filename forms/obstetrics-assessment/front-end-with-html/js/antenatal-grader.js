@@ -1,13 +1,14 @@
-import { ng201Rules } from './rules.js';
+import { ng201Rules, unansweredRiskQuestions } from './rules.js';
 
-// NICE NG201 Antenatal Risk grader. Pure functions: take an
+// Antenatal risk grader. Pure functions: take an
 // `AssessmentData` object, evaluate every NG201 rule, and return the
 // overall risk level plus the audit trail of fired rules.
 //
 // Risk stratification:
 //   any rule fires 'high'      -> overall 'high'      (consultant-led care)
 //   else any 'moderate' fires  -> overall 'moderate'  (obstetric input at milestones)
-//   otherwise                  -> overall 'low'       (midwifery-led care)
+//   every question answered                  -> overall 'low'       (midwifery-led care)
+//   otherwise the level is withheld ('')
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
@@ -19,12 +20,15 @@ import { ng201Rules } from './rules.js';
  * Friendly label for a RiskLevel.
  * @param {RiskLevel} level
  */
-function riskLevelLabel(level) {
+function riskLevelLabel(level, provisional = false) {
   switch (level) {
     case 'high': return 'High Risk — Consultant-led / Multidisciplinary Care';
-    case 'moderate': return 'Moderate Risk — Obstetric Input at Milestones';
+    case 'moderate':
+      return provisional
+        ? 'At least Moderate Risk — Obstetric Input at Milestones'
+        : 'Moderate Risk — Obstetric Input at Milestones';
     case 'low': return 'Low Risk — Midwifery-led Care';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -46,7 +50,7 @@ function riskLevelClass(level) {
  * combine the per-rule risk levels into an overall risk stratification.
  *
  * @param {AssessmentData} data
- * @returns {{ riskLevel: RiskLevel, answeredCount: number, firedRules: FiredRule[] }}
+ * @returns {{ riskLevel: RiskLevel, provisional: boolean, answeredCount: number, firedRules: FiredRule[] }}
  */
 function calculateAntenatalRisk(data) {
   /** @type {FiredRule[]} */
@@ -69,12 +73,15 @@ function calculateAntenatalRisk(data) {
   }
 
   /** @type {RiskLevel} */
-  let riskLevel = 'low';
+  const complete = unansweredRiskQuestions(data).length === 0;
+  let riskLevel = complete ? 'low' : '';
   if (firedRules.some((r) => r.risk === 'high')) {
     riskLevel = 'high';
   } else if (firedRules.some((r) => r.risk === 'moderate')) {
     riskLevel = 'moderate';
   }
+
+  const provisional = riskLevel === 'moderate' && !complete;
 
   // Sort fired rules: high first, then moderate, then low (by id within bucket).
   const order = { high: 0, moderate: 1, low: 2 };
@@ -83,7 +90,7 @@ function calculateAntenatalRisk(data) {
   // Count answered fields used as primary inputs (a proxy for completeness).
   const answeredCount = countAnsweredInputs(data);
 
-  return { riskLevel, answeredCount, firedRules };
+  return { riskLevel, provisional, answeredCount, firedRules };
 }
 
 /**

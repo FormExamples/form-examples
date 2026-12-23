@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { GradeResult, IssueTrackerAssessment } from '#lib/engine/types.js';
-import { priorityLabel, bandLabel, instrumentLabel } from '#lib/engine/utils.js';
+import { priorityDisplay, bandLabel, instrumentLabel } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: IssueTrackerAssessment,
@@ -29,7 +29,7 @@ export function buildPdfDocument(
     content: [
       // Composite priority
       {
-        text: `Composite priority: ${priorityLabel(result.compositePriority)}`,
+        text: `Composite priority: ${priorityDisplay(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',

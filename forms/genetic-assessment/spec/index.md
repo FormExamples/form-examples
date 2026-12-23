@@ -20,6 +20,21 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 - **Range**: 0-6+
 - **Categories**: 0-2 = Low, 3-5 = Moderate, 6+ = High
 
+The score is this form's own sum of rule weights, not a published instrument.
+
+**Incomplete assessments.** Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer. The low band
+means "no referral required", so it needs every question a rule reads
+(`missingRiskAnswers` in the rules module): the six personal history questions, cancer
+history, the parents and grandparents, the three cardiovascular and three neurological
+questions, miscarriages, a previous affected child, carrier status, consanguinity, Ashkenazi
+Jewish heritage and variants of uncertain significance. A relative counts as recorded once
+any field about them is filled; "deceased: no" is enough when there is nothing to report.
+
+While an answer is missing, "Low" is withheld (`''`, shown as "Incomplete"), `riskScore` is
+`null` and `minimumScore` holds the sum so far. "Moderate" is marked "at least"
+(`provisional`), because a missing answer can only add to the score. The low-priority flag
+`FLAG-INCOMPLETE-001` names the missing answers.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (17 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

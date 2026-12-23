@@ -60,7 +60,7 @@
     "oksWashingAndDrying": 2,
     "oksTransport": 2,
     "oksWalkingDistance": 2,
-    "oksPainSittingOrLying": 2,
+    "oksStandingFromChair": 2,
     "oksLimping": 2,
     "oksKneeling": 2,
     "oksNightPainFrequency": 2,

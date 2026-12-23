@@ -1,9 +1,10 @@
 import { hearingRules } from './hearing-rules.js';
-import { GRADE_ORDER, classifyDbHL, worseGrade } from './types.js';
+import { classifyDbHL, worseGrade } from './types.js';
 
 // Pure function: evaluates all hearing rules against patient data and
 // returns the maximum grade among all fired rules and per-ear PTA
-// classification, defaulting to 'normal' for patients with no fired rules.
+// classification, or 'normal' when both ears are measured and no rule fired.
+// While an ear is unmeasured the grade is withheld ('') or provisional.
 //
 // Mirrors src/lib/engine/hearing-grader.ts in the SvelteKit form.
 
@@ -31,15 +32,14 @@ function calculateHearingGrade(data) {
   const ptaGrade = worseGrade(rightGrade, leftGrade);
 
   // Then consider fired rules that may elevate the grade.
-  let hearingGrade = ptaGrade;
-  if (firedRules.length > 0) {
-    const maxRuleGrade = firedRules.reduce(function (max, r) {
-      return GRADE_ORDER[r.grade] > GRADE_ORDER[max] ? r.grade : max;
-    }, 'normal');
-    hearingGrade = worseGrade(ptaGrade, maxRuleGrade);
-  }
+  const hearingGrade = firedRules.reduce((worst, r) => worseGrade(worst, r.grade), ptaGrade);
 
-  return { hearingGrade, firedRules, ptaGrade, rightGrade, leftGrade };
+  // While an ear is unmeasured, 'normal' is withheld ('' outranks it) and a loss
+  // already found is the least it can be.
+  const provisional =
+    (rightGrade === '' || leftGrade === '') && hearingGrade !== '' && hearingGrade !== 'profound';
+
+  return { hearingGrade, provisional, firedRules, ptaGrade, rightGrade, leftGrade };
 }
 
 export { calculateHearingGrade };

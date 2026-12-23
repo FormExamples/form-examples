@@ -16,11 +16,11 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   procedure: string;
-  asaGrade: AsaGrade;
-  rcriScore: number;
-  stopbangScore: number;
+  asaGrade: AsaGrade | '';
+  rcriScore: number | null;
+  stopbangScore: number | null;
   frailtyScale: number | null;
-  compositeRisk: CompositeRisk;
+  compositeRisk: CompositeRisk | '';
   flagCount: number;
 }
 
@@ -63,7 +63,37 @@ function lowRisk(): ClinicianAssessment {
     spo2Percent: 99,
     onRoomAir: 'yes'
   };
-  d.airway = { ...d.airway, mallampatiClass: 'I' };
+  d.airway = {
+    ...d.airway,
+    mallampatiClass: 'I',
+    stopbangSnoring: 'no',
+    stopbangTired: 'no',
+    stopbangObservedApnoea: 'no',
+    stopbangPressure: 'no',
+    stopbangBmiGt35: 'no',
+    stopbangAgeGt50: 'no',
+    stopbangNeckGt40: 'no',
+    stopbangMale: 'yes'
+  };
+  d.cardiovascular = {
+    ...d.cardiovascular,
+    historyIhd: 'no',
+    historyChf: 'no',
+    historyStrokeTia: 'no',
+    recentMiWithin3Months: 'no',
+    pacemakerOrIcd: 'no',
+    severeValveDysfunction: 'no',
+    activeAngina: 'no'
+  };
+  d.neurological = { ...d.neurological, recentStrokeTia: 'no' };
+  d.respiratory = { ...d.respiratory, asthma: 'none', copd: 'none', smokingStatus: 'never' };
+  d.endocrine = { ...d.endocrine, diabetesType: 'none' };
+  d.renalHepatic = {
+    ...d.renalHepatic,
+    creatinineUmolL: 82,
+    dialysisStatus: 'none',
+    chronicLiverDisease: 'none'
+  };
   d.functionalCapacity = {
     ...d.functionalCapacity,
     metsEstimate: 8,

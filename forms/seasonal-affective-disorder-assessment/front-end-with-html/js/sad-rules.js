@@ -62,7 +62,7 @@ const PHQ9_OPTIONS = [
 const spaqItems = [
   {
     id: 'SPAQ-001',
-    category: 'Mood',
+    category: 'Sleep',
     label: 'Sleep length — how much do the seasons change your sleep length?',
     section: 'sleepEnergy',
     subsection: 'spaq',
@@ -71,7 +71,7 @@ const spaqItems = [
   },
   {
     id: 'SPAQ-002',
-    category: 'Energy',
+    category: 'Social',
     label: 'Social activity — how much do the seasons change your level of social activity?',
     section: 'socialOccupational',
     subsection: 'spaq',
@@ -212,7 +212,7 @@ function spaqBandLabel(band) {
     case 'no-sad': return 'No SAD';
     case 'subsyndromal': return 'Subsyndromal SAD';
     case 'sad-likely': return 'SAD likely';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -224,7 +224,7 @@ function phq9BandLabel(band) {
     case 'moderate': return 'Moderate depression';
     case 'moderately-severe': return 'Moderately severe depression';
     case 'severe': return 'Severe depression';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -236,13 +236,30 @@ function combinedSeverityLabel(severity) {
     case 'moderate': return 'Moderate';
     case 'severe': return 'Severe';
     case 'critical': return 'Critical — urgent review';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** Score for display: "N / max", "At least N / max", or "Incomplete". */
+function scoreDisplay(score, minimumScore, maximum) {
+  if (score !== null) return `${score} / ${maximum}`;
+  return minimumScore > 0 ? `At least ${minimumScore} / ${maximum}` : 'Incomplete';
+}
+
+/** A band label, marked "At least" while an unanswered question could raise it. */
+function provisionalLabel(label, provisional) {
+  return provisional ? `At least: ${label}` : label;
+}
+
+/** Says when the mean stands in for blank PHQ-9 items; '' when it does not. */
+function phq9SubstitutionNote(items) {
+  if (items === 0) return '';
+  return `Estimated: ${items} blank PHQ-9 item${items === 1 ? '' : 's'} counted as the mean of the answered items.`;
 }
 
 /** CSS class hint for the combined severity badge. */
 function combinedSeverityClass(severity) {
-  return `severity-${severity}`;
+  return severity === '' ? '' : `severity-${severity}`;
 }
 
-export { SPAQ_OPTIONS, PHQ9_OPTIONS, spaqItems, phq9Items, classifySpaq, classifyPhq9, spaqBandLabel, phq9BandLabel, combinedSeverityLabel, combinedSeverityClass };
+export { SPAQ_OPTIONS, PHQ9_OPTIONS, spaqItems, phq9Items, classifySpaq, classifyPhq9, spaqBandLabel, phq9BandLabel, combinedSeverityLabel, combinedSeverityClass, scoreDisplay, provisionalLabel, phq9SubstitutionNote };

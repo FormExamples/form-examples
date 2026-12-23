@@ -56,7 +56,8 @@ The **BI-RADS final assessment category** is the key structured score, recorded
 on the main table as `bi_rads_category`. A **BI-RADS 4 or 5** assessment, or any
 unexpected significant finding, **auto-escalates** Axis D and raises the
 `abnormal-requiring-action` / `urgent-referral` flags regardless of the other
-axes. Choose the least-urgent band only when no rule fires.
+axes. Choose the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### BI-RADS → axes mapping
 

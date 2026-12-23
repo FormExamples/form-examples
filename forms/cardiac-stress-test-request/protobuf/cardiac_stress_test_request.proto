@@ -86,8 +86,9 @@ message CardiacStressTestRequest {
   CardiacStressTestRequestAorticStenosisEnum aortic_stenosis = 23;  // VARCHAR(15)
   bool uncontrolled_hypertension = 24;  // BOOLEAN
   bool beta_blocker = 25;  // BOOLEAN
-  CardiacStressTestRequestUrgencyEnum urgency = 26;  // VARCHAR(15)
-  string supervising_consultant = 27;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 28;  // VARCHAR(255) — max 255 chars
-  string notes = 29;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 26;  // BOOLEAN
+  CardiacStressTestRequestUrgencyEnum urgency = 27;  // VARCHAR(15)
+  string supervising_consultant = 28;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 29;  // VARCHAR(255) — max 255 chars
+  string notes = 30;  // VARCHAR(1000) — max 1000 chars
 }

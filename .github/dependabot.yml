@@ -14,6 +14,9 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    ignore:
+      # Its versions are Rust toolchains, chosen by spec/rust-msrv-n-minus-2/.
+      - dependency-name: dtolnay/rust-toolchain
   - package-ecosystem: npm
     directory: /formexamples.github.io
     schedule:

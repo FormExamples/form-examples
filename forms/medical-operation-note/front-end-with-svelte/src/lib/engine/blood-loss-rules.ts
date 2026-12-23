@@ -1,60 +1,70 @@
 import type { BloodLossBand, CompositeRisk, FiredRule, OperationNote } from './types.js';
-import { bloodLossBand } from './utils.js';
+import { classifyBloodLoss } from './utils.js';
 
-/**
- * Map a blood-loss band to the composite-risk band it drives.
- *
- *   minimal, mild → routine
- *   moderate      → complicated   (EBL 501-1500 mL band per spec)
- *   severe        → high-risk     (EBL 1501-3000 mL)
- *   massive       → critical      (EBL > 3000 mL)
- */
-export function bloodLossToRisk(band: BloodLossBand): CompositeRisk {
-  switch (band) {
-    case 'minimal':
-    case 'mild':
-      return 'routine';
-    case 'moderate':
-      return 'complicated';
-    case 'severe':
-      return 'high-risk';
-    case 'massive':
-      return 'critical';
-  }
+const BAND_RISK: Record<BloodLossBand, CompositeRisk> = {
+  minimal: 'routine',
+  mild: 'routine',
+  moderate: 'complicated',
+  severe: 'high-risk',
+  massive: 'critical'
+};
+
+/** Units of any blood product given, or blood recorded in the anaesthetic fluids. */
+export function wasTransfused(d: OperationNote): boolean {
+  const s = d.safety;
+  return [
+    s.transfusionPrbcUnits,
+    s.transfusionFfpUnits,
+    s.transfusionPlateletsUnits,
+    s.transfusionCryoUnits,
+    d.anaesthesia.bloodMl
+  ].some((n) => (n ?? 0) > 0);
 }
 
-/**
- * Apply blood-loss + transfusion rules. The numeric EBL drives the band;
- * additionally, EBL > 1500 mL flags massive haemorrhage as a separate
- * fired rule (also rendered as an AdditionalFlag in flagged-issues.ts).
- */
-export function applyBloodLossRules(data: OperationNote): {
-  band: BloodLossBand;
-  firedRules: FiredRule[];
-} {
-  const ebl = data.safetyCountsEbl.estimatedBloodLossMl;
-  const band = bloodLossBand(ebl);
-  const firedRules: FiredRule[] = [];
+/** Four or more red cell units, or the massive haemorrhage protocol. */
+export function isMassiveTransfusion(d: OperationNote): boolean {
+  return (
+    (d.safety.transfusionPrbcUnits ?? 0) >= 4 ||
+    d.safety.massiveHaemorrhageProtocolActivated === 'yes'
+  );
+}
 
-  if (band !== 'minimal' && band !== 'mild') {
-    firedRules.push({
-      ruleId: `R-EBL-${band.toUpperCase()}`,
+/** Blood loss over 500 mL, and any transfusion. */
+export function applyBloodLossRules(d: OperationNote): FiredRule[] {
+  const fired: FiredRule[] = [];
+  const ml = d.safety.estimatedBloodLossMl;
+  const band = classifyBloodLoss(ml);
+  if (band !== '' && BAND_RISK[band] !== 'routine') {
+    fired.push({
+      ruleId: `R-EBL-${band}`,
       instrument: 'blood-loss',
       grade: band,
+      band: BAND_RISK[band],
       category: 'haemorrhage',
-      description: `Estimated blood loss ${ebl ?? 0} mL — ${band} band`
+      description: `Estimated blood loss ${ml} mL (${band})`
     });
   }
-
-  if ((ebl ?? 0) > 1500) {
-    firedRules.push({
-      ruleId: 'R-EBL-MASSIVE-HAEMORRHAGE',
-      instrument: 'blood-loss',
+  if (isMassiveTransfusion(d)) {
+    fired.push({
+      ruleId: 'R-TRANSFUSION-massive',
+      instrument: 'transfusion',
       grade: 'massive',
-      category: 'haemorrhage',
-      description: `EBL ${ebl ?? 0} mL exceeds 1500 mL — massive haemorrhage threshold`
+      band: 'high-risk',
+      category: 'transfusion',
+      description:
+        d.safety.massiveHaemorrhageProtocolActivated === 'yes'
+          ? 'Massive haemorrhage protocol activated'
+          : `${d.safety.transfusionPrbcUnits} units of red cells transfused (4 or more)`
+    });
+  } else if (wasTransfused(d)) {
+    fired.push({
+      ruleId: 'R-TRANSFUSION-required',
+      instrument: 'transfusion',
+      grade: 'required',
+      band: 'high-risk',
+      category: 'transfusion',
+      description: 'Blood products transfused'
     });
   }
-
-  return { band, firedRules };
+  return fired;
 }

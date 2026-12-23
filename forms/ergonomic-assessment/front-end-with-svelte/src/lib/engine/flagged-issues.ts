@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { rebaInputs } from './reba-rules';
 
 /**
  * Detects additional flags that should be highlighted for the ergonomic assessor,
@@ -6,6 +7,29 @@ import type { AssessmentData, AdditionalFlag } from './types';
  */
 export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   const flags: AdditionalFlag[] = [];
+
+  // ─── REBA inputs not recorded ────────────────────────────
+  const inputs = rebaInputs(data);
+  const missing = inputs.filter((i) => i.score === null).map((i) => i.label);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete assessment',
+      message: `REBA score not final. Not recorded (${missing.length} of ${inputs.length}): ${missing.join('; ')}`,
+      priority: 'medium'
+    });
+  }
+
+  // ─── Regional score lower than the recorded posture allows ──
+  const tooLow = inputs.filter((i) => i.score !== null && i.score < i.least).map((i) => i.label);
+  if (tooLow.length > 0) {
+    flags.push({
+      id: 'FLAG-REBA-CHECK-001',
+      category: 'Posture',
+      message: `Check against the recorded posture, which scores higher: ${tooLow.join('; ')}`,
+      priority: 'medium'
+    });
+  }
 
   // ─── Very high REBA posture scores ───────────────────────
   if (
@@ -17,6 +41,19 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Posture',
       message: 'Extreme posture detected - immediate intervention required',
       priority: 'high'
+    });
+  }
+
+  if (
+    data.postureAssessment.sittingPosture === 'slouched' ||
+    data.postureAssessment.sittingPosture === 'leaning-forward' ||
+    data.postureAssessment.standingPosture === 'asymmetric'
+  ) {
+    flags.push({
+      id: 'FLAG-POSTURE-002',
+      category: 'Posture',
+      message: 'Poor sitting or standing posture - give posture advice',
+      priority: 'low'
     });
   }
 
@@ -74,6 +111,36 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     });
   }
 
+  if (data.manualHandling.pushPullForces === 'heavy') {
+    flags.push({
+      id: 'FLAG-MANUAL-003',
+      category: 'Manual Handling',
+      message: 'Heavy push or pull forces - assess the handling task',
+      priority: 'medium'
+    });
+  }
+
+  if (
+    data.manualHandling.liftingFrequency === 'frequent' ||
+    data.manualHandling.liftingFrequency === 'constant'
+  ) {
+    flags.push({
+      id: 'FLAG-MANUAL-004',
+      category: 'Manual Handling',
+      message: 'Frequent lifting - assess the handling task',
+      priority: 'low'
+    });
+  }
+
+  if (data.repetitiveTasks.forceRequired === 'heavy') {
+    flags.push({
+      id: 'FLAG-FORCE-001',
+      category: 'Repetitive Tasks',
+      message: 'Heavy force in a repetitive task - review the task design',
+      priority: 'medium'
+    });
+  }
+
   // ─── No breaks taken ─────────────────────────────────────
   if (data.psychosocialFactors.breaksTaken === 'none') {
     flags.push({
@@ -126,6 +193,9 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   if (data.workstationSetup.lighting === 'glare-present') {
     wsIssues.push('screen glare');
   }
+  if (data.workstationSetup.mousePlacement === 'awkward-reach') {
+    wsIssues.push('mouse reach');
+  }
 
   if (wsIssues.length >= 3) {
     flags.push({
@@ -133,6 +203,13 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Workstation',
       message: `Multiple workstation issues: ${wsIssues.join(', ')}`,
       priority: 'medium'
+    });
+  } else if (wsIssues.length > 0) {
+    flags.push({
+      id: 'FLAG-WS-003',
+      category: 'Workstation',
+      message: `Workstation setup to correct: ${wsIssues.join(', ')}`,
+      priority: 'low'
     });
   }
 
@@ -153,6 +230,28 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Symptoms',
       message: `Severe pain reported (${data.currentSymptoms.painSeverity}/10) - urgent clinical review`,
       priority: 'high'
+    });
+  }
+
+  if (
+    data.currentSymptoms.painSeverity !== null &&
+    data.currentSymptoms.painSeverity >= 5 &&
+    data.currentSymptoms.painSeverity <= 7
+  ) {
+    flags.push({
+      id: 'FLAG-PAIN-003',
+      category: 'Symptoms',
+      message: `Moderate pain reported (${data.currentSymptoms.painSeverity}/10) - review symptoms`,
+      priority: 'medium'
+    });
+  }
+
+  if (data.currentSymptoms.impactOnWork === 'severe') {
+    flags.push({
+      id: 'FLAG-WORK-002',
+      category: 'Symptoms',
+      message: 'Severe impact on work - occupational health review',
+      priority: 'medium'
     });
   }
 

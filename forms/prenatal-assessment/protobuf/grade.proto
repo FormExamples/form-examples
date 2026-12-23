@@ -10,6 +10,7 @@ enum GradeRiskLevelEnum {
   RISKLEVEL_LOW = 1;  // low
   RISKLEVEL_MODERATE = 2;  // moderate
   RISKLEVEL_HIGH = 3;  // high
+  RISKLEVEL_VERY_HIGH = 4;  // very-high
 }
 
 enum GradeObstetricRiskEnum {

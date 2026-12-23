@@ -45,6 +45,8 @@ impl SubScores {
 pub struct Derivation {
     /// `None` when any of the seven parameters is missing.
     pub total: Option<i32>,
+    /// The sum of the recorded parameters: the lowest the total can be.
+    pub lowest: i32,
     /// The per-parameter sub-scores.
     pub sub_scores: SubScores,
     /// Whether any single parameter scores 3.
@@ -174,14 +176,12 @@ pub fn derive_news2(obs: &Observations) -> Derivation {
     };
     let all = sub_scores.all();
     let complete = all.iter().all(Option::is_some);
-    let total = if complete {
-        Some(all.iter().map(|v| v.unwrap_or(0)).sum())
-    } else {
-        None
-    };
+    let lowest = all.iter().flatten().sum();
+    let total = complete.then_some(lowest);
     let any_parameter_scores_three = all.contains(&Some(3));
     Derivation {
         total,
+        lowest,
         sub_scores,
         any_parameter_scores_three,
         complete,
@@ -197,6 +197,8 @@ pub struct Effective {
     pub entered: Option<i32>,
     /// The total derived from the seven parameters.
     pub derived: Option<i32>,
+    /// The sum of the recorded parameters: the lowest the total can be.
+    pub lowest: i32,
     /// Whether any single parameter scores 3.
     pub any_parameter_scores_three: bool,
 }
@@ -209,6 +211,7 @@ pub fn effective_news2(obs: &Observations) -> Effective {
         effective: obs.news2_total.or(d.total),
         entered: obs.news2_total,
         derived: d.total,
+        lowest: d.lowest,
         any_parameter_scores_three: d.any_parameter_scores_three,
     }
 }

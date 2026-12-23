@@ -1,38 +1,30 @@
-// Flagged-issue detection for the hematology assessment. Independent of the
-// composite abnormality score, this module raises clinician-facing flags for
-// pancytopenia, severe leukopenia, polycythemia, suspected DIC, prolonged
-// aPTT, severely elevated D-dimer, iron deficiency / overload patterns,
-// abnormal blood film, positive hemoglobinopathy screens, prior transfusion
-// reactions, and high clinical urgency.
+import { missingCoreResults } from './lab-ranges.js';
 
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').AdditionalFlag} AdditionalFlag
- */
-
-/**
- * @param {AssessmentData} data
- * @returns {AdditionalFlag[]}
+ * Detects additional flags that should be highlighted for the clinician,
+ * independent of the abnormality score. These are actionable alerts.
  */
 function detectAdditionalFlags(data) {
-  /** @type {AdditionalFlag[]} */
   const flags = [];
 
   // ─── Pancytopenia detection ─────────────────────────────
   if (
-    data.bloodCountAnalysis.hemoglobin !== null && data.bloodCountAnalysis.hemoglobin < 10.0 &&
-    data.bloodCountAnalysis.whiteBloodCellCount !== null && data.bloodCountAnalysis.whiteBloodCellCount < 4.0 &&
-    data.bloodCountAnalysis.plateletCount !== null && data.bloodCountAnalysis.plateletCount < 150.0
+    data.bloodCountAnalysis.hemoglobin !== null &&
+    data.bloodCountAnalysis.hemoglobin < 10.0 &&
+    data.bloodCountAnalysis.whiteBloodCellCount !== null &&
+    data.bloodCountAnalysis.whiteBloodCellCount < 4.0 &&
+    data.bloodCountAnalysis.plateletCount !== null &&
+    data.bloodCountAnalysis.plateletCount < 150.0
   ) {
     flags.push({
       id: 'FLAG-CBC-001',
       category: 'Blood Count',
-      message: 'Pancytopenia detected - all three cell lines depressed, urgent hematology review.',
+      message: 'Pancytopenia detected - all three cell lines depressed, urgent hematology review',
       priority: 'high'
     });
   }
 
-  // ─── Severe neutropenia / leukopenia risk ───────────────
+  // ─── Severe neutropenia risk ─────────────────────────────
   if (
     data.bloodCountAnalysis.whiteBloodCellCount !== null &&
     data.bloodCountAnalysis.whiteBloodCellCount < 1.0
@@ -40,38 +32,37 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-CBC-002',
       category: 'Blood Count',
-      message: 'Severe leukopenia (WBC <1.0) - high infection risk, consider protective isolation.',
+      message: 'Severe leukopenia (WBC <1.0) - high infection risk, consider protective isolation',
       priority: 'high'
     });
   }
 
-  // ─── Polycythemia ───────────────────────────────────────
-  if (
-    data.bloodCountAnalysis.hemoglobin !== null &&
-    data.bloodCountAnalysis.hemoglobin > 18.5
-  ) {
+  // ─── Polycythemia ────────────────────────────────────────
+  if (data.bloodCountAnalysis.hemoglobin !== null && data.bloodCountAnalysis.hemoglobin > 18.5) {
     flags.push({
       id: 'FLAG-CBC-003',
       category: 'Blood Count',
-      message: 'Elevated hemoglobin >18.5 g/dL - evaluate for polycythemia.',
+      message: 'Elevated hemoglobin >18.5 g/dL - evaluate for polycythemia',
       priority: 'medium'
     });
   }
 
-  // ─── DIC suspected ──────────────────────────────────────
+  // ─── DIC suspected ───────────────────────────────────────
   if (
-    data.coagulationStudies.fibrinogen !== null && data.coagulationStudies.fibrinogen < 100.0 &&
-    data.coagulationStudies.dDimer !== null && data.coagulationStudies.dDimer > 2.0
+    data.coagulationStudies.fibrinogen !== null &&
+    data.coagulationStudies.fibrinogen < 100.0 &&
+    data.coagulationStudies.dDimer !== null &&
+    data.coagulationStudies.dDimer > 2.0
   ) {
     flags.push({
       id: 'FLAG-COAG-001',
       category: 'Coagulation',
-      message: 'Low fibrinogen with elevated D-dimer - DIC workup recommended.',
+      message: 'Low fibrinogen with elevated D-dimer - DIC workup recommended',
       priority: 'high'
     });
   }
 
-  // ─── Prolonged aPTT ─────────────────────────────────────
+  // ─── Prolonged aPTT ──────────────────────────────────────
   if (
     data.coagulationStudies.activatedPartialThromboplastinTime !== null &&
     data.coagulationStudies.activatedPartialThromboplastinTime > 60.0
@@ -79,118 +70,164 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-COAG-002',
       category: 'Coagulation',
-      message: 'Markedly prolonged aPTT (>60s) - evaluate for factor deficiency or lupus anticoagulant.',
+      message:
+        'Markedly prolonged aPTT (>60s) - evaluate for factor deficiency or lupus anticoagulant',
       priority: 'high'
     });
   }
 
-  // ─── Severely elevated D-dimer ──────────────────────────
-  if (
-    data.coagulationStudies.dDimer !== null &&
-    data.coagulationStudies.dDimer > 5.0
-  ) {
+  // ─── Elevated D-dimer ────────────────────────────────────
+  if (data.coagulationStudies.dDimer !== null && data.coagulationStudies.dDimer > 5.0) {
     flags.push({
       id: 'FLAG-COAG-003',
       category: 'Coagulation',
-      message: 'Severely elevated D-dimer (>5.0 mg/L) - consider PE/DVT workup.',
+      message: 'Severely elevated D-dimer (>5.0 mg/L) - consider PE/DVT workup',
       priority: 'high'
     });
   }
 
-  // ─── Iron deficiency pattern ────────────────────────────
+  // ─── Iron deficiency pattern ─────────────────────────────
   if (
-    data.ironStudies.serumFerritin !== null && data.ironStudies.serumFerritin < 10.0 &&
-    data.ironStudies.transferrinSaturation !== null && data.ironStudies.transferrinSaturation < 15.0
+    data.ironStudies.serumFerritin !== null &&
+    data.ironStudies.serumFerritin < 10.0 &&
+    data.ironStudies.transferrinSaturation !== null &&
+    data.ironStudies.transferrinSaturation < 15.0
   ) {
     flags.push({
       id: 'FLAG-IRON-001',
       category: 'Iron Studies',
-      message: 'Iron deficiency pattern - low ferritin with low transferrin saturation.',
+      message: 'Iron deficiency pattern - low ferritin with low transferrin saturation',
       priority: 'medium'
     });
   }
 
-  // ─── Iron overload pattern ──────────────────────────────
-  if (
-    data.ironStudies.serumFerritin !== null &&
-    data.ironStudies.serumFerritin > 1000.0
-  ) {
+  // ─── Iron overload pattern ───────────────────────────────
+  if (data.ironStudies.serumFerritin !== null && data.ironStudies.serumFerritin > 1000.0) {
     flags.push({
       id: 'FLAG-IRON-002',
       category: 'Iron Studies',
-      message: 'Markedly elevated ferritin (>1000 ng/mL) - evaluate for hemochromatosis or secondary overload.',
+      message:
+        'Markedly elevated ferritin (>1000 ng/mL) - evaluate for hemochromatosis or secondary overload',
       priority: 'high'
     });
   }
 
-  // ─── Abnormal blood film ────────────────────────────────
-  const abnormalCells = (data.peripheralBloodFilm.abnormalCellMorphology || '').trim().toLowerCase();
+  // ─── Abnormal blood film ─────────────────────────────────
   if (
-    abnormalCells !== '' &&
-    abnormalCells !== 'none' &&
-    abnormalCells !== 'normal'
+    data.peripheralBloodFilm.abnormalCellMorphology !== '' &&
+    data.peripheralBloodFilm.abnormalCellMorphology !== 'none' &&
+    data.peripheralBloodFilm.abnormalCellMorphology !== 'normal'
   ) {
     flags.push({
       id: 'FLAG-FILM-001',
       category: 'Blood Film',
-      message: 'Abnormal cell morphology reported on peripheral blood film - review recommended.',
+      message: 'Abnormal cell morphology reported on peripheral blood film - review recommended',
       priority: 'medium'
     });
   }
 
-  // ─── Positive sickle cell screen ────────────────────────
+  // ─── Positive sickle cell screen ─────────────────────────
   if (data.hemoglobinopathyScreening.sickleCellScreen === 'positive') {
     flags.push({
       id: 'FLAG-HGB-001',
       category: 'Hemoglobinopathy',
-      message: 'Positive sickle cell screen - confirmatory testing recommended.',
+      message: 'Positive sickle cell screen - confirmatory testing recommended',
       priority: 'medium'
     });
   }
 
-  // ─── Positive thalassemia screen ────────────────────────
+  // ─── Positive thalassemia screen ─────────────────────────
   if (data.hemoglobinopathyScreening.thalassemiaScreen === 'positive') {
     flags.push({
       id: 'FLAG-HGB-002',
       category: 'Hemoglobinopathy',
-      message: 'Positive thalassemia screen - genetic counseling may be indicated.',
+      message: 'Positive thalassemia screen - genetic counseling may be indicated',
       priority: 'medium'
     });
   }
 
-  // ─── Transfusion reaction history ───────────────────────
-  const reactions = data.transfusionHistory.transfusionReactions;
+  // ─── Transfusion reaction history ────────────────────────
   if (
-    reactions !== '' &&
-    reactions !== 'none' &&
-    reactions !== 'no'
+    data.transfusionHistory.transfusionReactions !== '' &&
+    data.transfusionHistory.transfusionReactions !== 'none' &&
+    data.transfusionHistory.transfusionReactions !== 'no'
   ) {
     flags.push({
       id: 'FLAG-TRANS-001',
       category: 'Transfusion',
-      message: 'Previous transfusion reactions reported - special precautions needed.',
+      message: 'Previous transfusion reactions reported - special precautions needed',
       priority: 'medium'
     });
   }
 
-  // ─── Urgent clinical review ─────────────────────────────
-  if (
-    data.clinicalReview.urgencyLevel !== null &&
-    data.clinicalReview.urgencyLevel >= 4
-  ) {
+  // ─── Urgent clinical review ──────────────────────────────
+  if (data.clinicalReview.urgencyLevel !== null && data.clinicalReview.urgencyLevel >= 4) {
     flags.push({
       id: 'FLAG-CLIN-001',
       category: 'Clinical',
-      message: 'High urgency level indicated - expedited specialist review required.',
+      message: 'High urgency level indicated - expedited specialist review required',
       priority: 'high'
+    });
+  }
+
+  // ─── Critical results ────────────────────────────────────
+  const { hemoglobin, plateletCount, whiteBloodCellCount } = data.bloodCountAnalysis;
+  const { inr, fibrinogen } = data.coagulationStudies;
+  if (hemoglobin !== null && hemoglobin < 7.0) {
+    flags.push({
+      id: 'FLAG-CBC-004',
+      category: 'Blood Count',
+      message: `Hemoglobin ${hemoglobin} g/dL (<7) - severe anemia, urgent review`,
+      priority: 'high'
+    });
+  }
+  if (plateletCount !== null && plateletCount < 20.0) {
+    flags.push({
+      id: 'FLAG-CBC-005',
+      category: 'Blood Count',
+      message: `Platelets ${plateletCount} x10^9/L (<20) - bleeding risk, urgent review`,
+      priority: 'high'
+    });
+  }
+  if (whiteBloodCellCount !== null && whiteBloodCellCount > 30.0) {
+    flags.push({
+      id: 'FLAG-CBC-006',
+      category: 'Blood Count',
+      message: `WBC ${whiteBloodCellCount} x10^9/L (>30) - urgent blood film review`,
+      priority: 'high'
+    });
+  }
+  if (inr !== null && inr > 4.0) {
+    flags.push({
+      id: 'FLAG-COAG-004',
+      category: 'Coagulation',
+      message: `INR ${inr} (>4.0) - bleeding risk, urgent review`,
+      priority: 'high'
+    });
+  }
+  if (fibrinogen !== null && fibrinogen < 100.0) {
+    flags.push({
+      id: 'FLAG-COAG-005',
+      category: 'Coagulation',
+      message: `Fibrinogen ${fibrinogen} mg/dL (<100) - bleeding risk, urgent review`,
+      priority: 'high'
+    });
+  }
+
+  // ─── Incomplete assessment ───────────────────────────────
+  const missing = missingCoreResults(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete assessment',
+      message: `Normal level withheld. Not entered: ${missing.join(', ')}`,
+      priority: 'medium'
     });
   }
 
   // Sort: high > medium > low
   const priorityOrder = { high: 0, medium: 1, low: 2 };
-  flags.sort((a, b) =>
-    (priorityOrder[a.priority] ?? 3) - (priorityOrder[b.priority] ?? 3)
-  );
+  flags.sort((a, b) => (priorityOrder[a.priority] ?? 3) - (priorityOrder[b.priority] ?? 3));
 
   return flags;
 }

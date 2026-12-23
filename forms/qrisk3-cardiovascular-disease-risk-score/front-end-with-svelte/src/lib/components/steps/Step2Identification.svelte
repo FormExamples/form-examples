@@ -10,9 +10,7 @@
 </script>
 
 <Fieldset legend="Step 2 of 8 — Patient identification">
-  <p class="hint">
-    Demographics that select the model and centre the risk. QRISK3 is valid for ages 25 to 84.
-  </p>
+  <p class="hint">Demographics that QRISK3 uses. QRISK3 is valid for ages 25 to 84.</p>
 
   <Field label="Patient identifier" required inputId="identification-patientIdentifier">
     <TextInput
@@ -65,7 +63,7 @@
 
   <Field
     label="Townsend deprivation score"
-    description="Optional. Leave blank to use the cohort mean (neutral contribution)."
+    description="Optional. The QRISK3 calculator works it out from the postcode."
     inputId="identification-townsendScore"
   >
     <NumberInput

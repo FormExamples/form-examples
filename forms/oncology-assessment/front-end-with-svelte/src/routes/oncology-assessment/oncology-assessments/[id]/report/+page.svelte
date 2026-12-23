@@ -5,6 +5,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
     ecogGradeLabel,
+    ecogShortLabel,
     ecogGradeColor,
     bmiCategory,
     calculateAge,
@@ -79,7 +80,7 @@
   <main class="mx-16 px-4 py-6">
     <!-- ECOG grade banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {ecogGradeColor(result.ecogGrade)}">
-      <div class="text-3xl font-bold">ECOG {result.ecogGrade}</div>
+      <div class="text-3xl font-bold">{ecogShortLabel(result.ecogGrade)}</div>
       <div class="mt-1 text-lg">{ecogGradeLabel(result.ecogGrade)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
@@ -112,7 +113,7 @@
     <!-- Fired rules -->
     {#if result.firedRules.length > 0}
       <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
-        <h2 class="mb-4 text-lg font-bold text-base-content">ECOG grade justification</h2>
+        <h2 class="mb-4 text-lg font-bold text-base-content">Recorded ECOG grades</h2>
         <table class="w-full text-sm">
           <thead>
             <tr class="border-b border-base-300 text-left text-base-content/70">

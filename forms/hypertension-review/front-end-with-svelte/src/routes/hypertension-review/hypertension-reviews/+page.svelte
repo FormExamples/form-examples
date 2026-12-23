@@ -25,8 +25,8 @@
     sampleAssessmentRows
       .map((r) => ({
         ...r,
-        // A review with no reading is "not classified" rather than controlled.
-        controlDisplay: r.primarySource === 'none' ? 'not-classified' : r.controlClass
+        // A withheld class is '', which the filter cannot select, so give it a name.
+        controlDisplay: r.controlClass || 'not-classified'
       }))
       .filter(
         (r) =>
@@ -36,7 +36,7 @@
   );
 
   function controlDisplayLabel(v: string): string {
-    return v === 'not-classified' ? 'Not classified' : controlStatusLabel(v as never);
+    return v === 'not-classified' ? 'Incomplete' : controlStatusLabel(v as never);
   }
 
   // SVAR DataGrid columns. Control class, hypertension stage, and review
@@ -78,7 +78,7 @@
       id: 'hypertensionStage',
       header: 'Stage',
       sortable: true,
-      format: fmt((v: string) => hypertensionStageLabel(v as never))
+      format: (v: unknown) => hypertensionStageLabel(String(v ?? '') as never)
     },
     {
       id: 'reviewStatus',
@@ -123,7 +123,7 @@
         <option value="controlled">Controlled</option>
         <option value="uncontrolled">Uncontrolled</option>
         <option value="severe-uncontrolled">Severe uncontrolled</option>
-        <option value="not-classified">Not classified</option>
+        <option value="not-classified">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">

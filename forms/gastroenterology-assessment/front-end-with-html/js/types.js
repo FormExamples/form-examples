@@ -12,7 +12,7 @@
  * @typedef {'current' | 'ex' | 'never' | ''} SmokingStatus
  * @typedef {'1' | '2' | '3' | '4' | '5' | '6' | '7' | ''} BristolStoolType
  * @typedef {'cramping' | 'burning' | 'sharp' | 'dull' | 'colicky' | ''} PainCharacter
- * @typedef {'constant' | 'intermittent' | 'episodic' | ''} PainFrequency
+ * @typedef {'none' | 'constant' | 'intermittent' | 'episodic' | ''} PainFrequency
  * @typedef {'epigastric' | 'right-upper-quadrant' | 'left-upper-quadrant' |
  *           'periumbilical' | 'right-lower-quadrant' | 'left-lower-quadrant' |
  *           'suprapubic' | 'diffuse' | ''} AbdominalLocation
@@ -195,8 +195,10 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {number} severityScore
- * @property {SeverityLevel} severityLevel
+ * @property {number | null} severityScore - null until every scored question is answered
+ * @property {number} partialScore
+ * @property {SeverityLevel | ''} severityLevel - '' when withheld
+ * @property {boolean} provisional - the level is a minimum
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp
@@ -350,15 +352,28 @@ function severityLevelFromScore(score) {
 }
 
 /** Friendly label for a SeverityLevel. */
-function severityLabel(level) {
+function severityLabel(level, provisional = false) {
+  const prefix = provisional ? 'At least ' : '';
   switch (level) {
-    case 'minimal':     return 'Minimal Symptoms (0-10)';
-    case 'mild':        return 'Mild (11-20)';
-    case 'moderate':    return 'Moderate (21-30)';
-    case 'severe':      return 'Severe (31-40)';
-    case 'very-severe': return 'Very Severe (41+)';
-    default:            return 'Unknown';
+    case 'minimal':
+      return 'Minimal Symptoms (0-10)';
+    case 'mild':
+      return `${prefix}Mild (11-20)`;
+    case 'moderate':
+      return `${prefix}Moderate (21-30)`;
+    case 'severe':
+      return `${prefix}Severe (31-40)`;
+    case 'very-severe':
+      return 'Very Severe (41+)';
+    default:
+      return 'Incomplete';
   }
+}
+
+/** The score as text; a minimum while questions are unanswered. */
+function severityScoreText(score, partialScore) {
+  if (score !== null) return String(score);
+  return partialScore > 0 ? `At least ${partialScore}` : 'Incomplete';
 }
 
 /** CSS-class hint for the severity badge. */
@@ -387,4 +402,4 @@ function bristolStoolDescription(type) {
   }
 }
 
-export { emptyAssessment, calculateBMI, bmiCategory, severityLevelFromScore, severityLabel, severityClass, bristolStoolDescription };
+export { emptyAssessment, calculateBMI, bmiCategory, severityLevelFromScore, severityLabel, severityScoreText, severityClass, bristolStoolDescription };

@@ -42,7 +42,8 @@
           "previousAnaphylaxis": false,
           "onAntihistamines": false,
           "onBetaBlocker": false,
-          "currentSkinDisease": false
+          "currentSkinDisease": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -55,6 +56,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "validitySafetyBand": "ok",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "routine",
         "targetTimeframe": "Within 6-12 weeks",
@@ -122,7 +124,8 @@
           "previousAnaphylaxis": true,
           "onAntihistamines": false,
           "onBetaBlocker": true,
-          "currentSkinDisease": false
+          "currentSkinDisease": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -135,6 +138,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "validitySafetyBand": "caution",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "urgent",
         "targetTimeframe": "Within 1-2 weeks",
@@ -223,7 +227,8 @@
           "previousAnaphylaxis": false,
           "onAntihistamines": true,
           "onBetaBlocker": false,
-          "currentSkinDisease": false
+          "currentSkinDisease": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "",
@@ -236,6 +241,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "validitySafetyBand": "contraindicated",
+        "provisional": false,
         "completenessPercent": 72,
         "triageTier": "routine",
         "targetTimeframe": "Within 6-12 weeks",
@@ -286,6 +292,96 @@
             "priority": "high",
             "description": "Patient is on antihistamines — skin-prick / intradermal testing will be invalid.",
             "suggestedAction": "Stop antihistamines for an appropriate washout (typically five half-lives) before testing, or use specific-IgE blood testing instead."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-rhinitis-aeroallergen-skin-prick",
+      "description": "The same request as \"routine-rhinitis-aeroallergen-skin-prick-complete\", but nobody has confirmed that the validity and safety questions were asked. An unanswered safety question is not a pass, so the validity and safety band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1991-03-14",
+          "nhsNumber": "943 476 5922",
+          "interpreterRequired": false
+        },
+        "test": {
+          "testType": "skin-prick-test",
+          "allergenAeroallergens": true,
+          "allergenFood": false,
+          "allergenDrug": false,
+          "allergenVenom": false,
+          "allergenLatex": false,
+          "allergenContact": false
+        },
+        "indication": {
+          "primaryIndication": "rhinitis-asthma",
+          "clinicalQuestion": "Perennial nasal congestion and sneezing worse indoors — assess for house dust mite / animal dander sensitisation.",
+          "clinicalDetails": "Symptoms year-round, worse at home; two cats in the household. No asthma diagnosis."
+        },
+        "safety": {
+          "previousAnaphylaxis": false,
+          "onAntihistamines": false,
+          "onBetaBlocker": false,
+          "currentSkinDisease": false,
+          "screenComplete": false
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-10-01",
+          "setting": "outpatient",
+          "notes": "Patient to stop antihistamines 5 days before the appointment (advice already given)."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "validitySafetyBand": "",
+        "provisional": false,
+        "completenessPercent": 100,
+        "triageTier": "routine",
+        "targetTimeframe": "Within 6-12 weeks",
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-RHINITIS-ASTHMA-IDEAL",
+            "axis": "appropriateness",
+            "category": "rhinitis-asthma",
+            "description": "Requested skin-prick-test is the recommended test for \"rhinitis-asthma\"."
+          },
+          {
+            "ruleId": "R-VALIDITY-INCOMPLETE",
+            "axis": "validity",
+            "category": "unanswered",
+            "description": "Validity and safety band withheld. Not answered: confirmation that the validity and safety questions were all asked."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "triage",
+            "category": "requested",
+            "description": "No escalation rules fired; triage follows the requested urgency (routine)."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "The validity and safety band depends on questions not yet answered: confirmation that the validity and safety questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

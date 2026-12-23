@@ -93,8 +93,12 @@ impl CompletenessStatus {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum AcuityBand {
-    /// NEWS2 0–4 with no single parameter scoring 3, no deterioration markers.
+    /// No band: nothing raises it, but a scored item is not recorded.
     #[default]
+    #[serde(rename = "")]
+    Incomplete,
+    /// NEWS2 0–4 with no single parameter scoring 3, no deterioration markers,
+    /// and every scored item recorded.
     Stable,
     /// NEWS2 5–6, a single parameter scoring 3, or a worsening trend.
     Watch,
@@ -109,6 +113,7 @@ impl AcuityBand {
     #[must_use]
     pub const fn as_str(self) -> &'static str {
         match self {
+            Self::Incomplete => "",
             Self::Stable => "stable",
             Self::Watch => "watch",
             Self::Escalate => "escalate",
@@ -301,6 +306,8 @@ pub struct Observations {
     pub news2_total: Option<i32>,
     /// `improving`, `stable`, `worsening`, or `unknown`.
     pub news2_trend: String,
+    /// Whether NEWS2 applies to this patient (`yes` / `no` / empty).
+    pub news2_applicable: String,
 }
 
 /// One investigations-reviewed row.
@@ -309,6 +316,10 @@ pub struct Observations {
 pub struct InvestigationRow {
     /// Test name.
     pub test_name: String,
+    /// When the result was reported.
+    pub result_date: String,
+    /// What the result showed.
+    pub result_summary: String,
     /// Whether the result is abnormal (`yes` / `no` / empty).
     pub abnormal: String,
     /// Whether it has been actioned (`yes` / `no` / empty).
@@ -429,12 +440,15 @@ pub struct NoteGrade {
     pub status: CompletenessStatus,
     /// Completeness percentage, 0..=100.
     pub completeness_percent: i32,
-    /// Final acuity band, after any author override.
+    /// Final acuity band, after any author override; empty while `Stable` is
+    /// withheld.
     pub acuity_band: AcuityBand,
     /// What the acuity engine computed, retained for audit.
     pub computed_acuity_band: AcuityBand,
     /// Whether the author overrode the band.
     pub acuity_overridden: bool,
+    /// Whether a scored item is missing, so the band shown could still rise.
+    pub acuity_provisional: bool,
     /// The NEWS2 total the band was computed from.
     pub news2_total: Option<i32>,
     /// The total derived from the seven parameters.

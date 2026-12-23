@@ -63,6 +63,8 @@ pub struct Params {
     pub requester_contact: String,
     pub interpreter_required: bool,
     pub notes: String,
+    #[serde(default)]
+    pub screen_complete: Option<bool>,
 }
 
 impl Params {
@@ -80,10 +82,11 @@ impl Params {
             egfr_ml_min, sleep_apnoea, neutropenia, asa_grade, vcjd_risk, cpe_carriage, \
             mrsa, blood_borne_virus, fit_for_bowel_prep, bowel_prep_agent, sedation, \
             escort_available, urgency, supervising_consultant, requester_contact, \
-            interpreter_required, notes) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, \
-            $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, \
-            $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, \
-            $40, $41, $42, $43, $44, $45, $46, $47) RETURNING *",
+            interpreter_required, notes, screen_complete) VALUES ($1, $2, $3, $4, $5, \
+            $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, \
+            $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, \
+            $37, $38, $39, $40, $41, $42, $43, $44, $45, $46, $47, COALESCE($48, FALSE)) \
+            RETURNING *",
         )
         .bind(self.patient_id)
         .bind(self.clinician_id)
@@ -132,6 +135,7 @@ impl Params {
         .bind(&self.requester_contact)
         .bind(self.interpreter_required)
         .bind(&self.notes)
+        .bind(self.screen_complete)
         .fetch_one(db)
         .await
     }
@@ -154,8 +158,9 @@ impl Params {
             mrsa = $38, blood_borne_virus = $39, fit_for_bowel_prep = $40, \
             bowel_prep_agent = $41, sedation = $42, escort_available = $43, urgency = \
             $44, supervising_consultant = $45, requester_contact = $46, \
-            interpreter_required = $47, notes = $48, updated_at = now() WHERE id = $1 \
-            AND deleted_at IS NULL RETURNING *",
+            interpreter_required = $47, notes = $48, screen_complete = COALESCE($49, \
+            screen_complete), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.patient_id)
@@ -205,6 +210,7 @@ impl Params {
         .bind(&self.requester_contact)
         .bind(self.interpreter_required)
         .bind(&self.notes)
+        .bind(self.screen_complete)
         .fetch_optional(db)
         .await
     }

@@ -31,9 +31,9 @@ export type DomainKey =
   | 'medication'
   | 'cardiorespiratory';
 
-/** Per-domain status after time-to-surgery gating. */
+/** Per-domain status after time-to-surgery gating. '' means not assessed. */
 export type DomainStatus =
-  'optimized' | 'in-progress' | 'action-required' | 'insufficient-time' | 'not-applicable';
+  'optimized' | 'in-progress' | 'action-required' | 'insufficient-time' | 'not-applicable' | '';
 
 /** Composite surgical readiness band, by max-grade across the domains. */
 export type Readiness =
@@ -427,6 +427,8 @@ export interface PerioperativeOptimization {
 export interface DomainEvaluation {
   triggered: boolean;
   applicable: boolean;
+  /** Enough is answered to rule the triggers out. */
+  assessed: boolean;
   leadTimeWeeks: number;
   started: boolean;
   ruleId: string;
@@ -458,19 +460,29 @@ export interface GradingResult {
     inProgress: number;
     actionRequired: number;
     insufficientTime: number;
+    notAssessed: number;
   };
   bmi: number | null;
   weightLossPercent: number | null;
   mustScore: number | null;
+  /** The MUST total could still rise. */
+  mustProvisional: boolean;
   mustRisk: MustRisk;
   auditCScore: number | null;
+  /** The AUDIT-C total could still rise. */
+  auditCProvisional: boolean;
   stopBangScore: number | null;
   dukeActivityStatusIndex: number | null;
   clinicalFrailtyScale: number | null;
   friedPhenotypeScore: number | null;
   friedFrailtyCategory: 'robust' | 'pre-frail' | 'frail' | '';
-  computedReadiness: Readiness;
-  finalReadiness: Readiness;
+  /** The Fried count could still rise. */
+  friedProvisional: boolean;
+  /** '' while "ready" is withheld, because a domain is not assessed. */
+  computedReadiness: Readiness | '';
+  finalReadiness: Readiness | '';
+  /** A domain is not assessed, so the final band could still get worse. */
+  provisional: boolean;
   overrideReason: string;
   gateDecision: GateDecision;
   recommendedEarliestSurgeryDate: string;
@@ -487,7 +499,7 @@ export interface AssessmentRow {
   nhs: string;
   procedure: string;
   severity: string;
-  readiness: Readiness;
+  readiness: Readiness | '';
   domainsShortOnTime: string[];
   actionRequired: number;
   gateDecision: GateDecision;

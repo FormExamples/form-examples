@@ -46,9 +46,9 @@
       id: 'severity',
       header: 'Severity',
       sortable: true,
-      format: fmt((v: SeverityCategory) => severityLabel(v))
+      format: (v) => severityLabel(v as SeverityCategory)
     },
-    { id: 'iqBand', header: 'IQ band' },
+    { id: 'iqBand', header: 'Usual IQ range' },
     {
       id: 'communicationNeed',
       header: 'Communication',

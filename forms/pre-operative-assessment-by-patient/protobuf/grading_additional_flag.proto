@@ -22,14 +22,27 @@ enum GradingAdditionalFlagCategoryEnum {
   CATEGORY_HIGH_RISK_MEDICATION = 13;  // high-risk-medication
   CATEGORY_CAPACITY_CONCERN = 14;  // capacity-concern
   CATEGORY_PAEDIATRIC = 15;  // paediatric
-  CATEGORY_PREGNANCY = 16;  // pregnancy
-  CATEGORY_SAFEGUARDING = 17;  // safeguarding
-  CATEGORY_MALIGNANT_HYPERTHERMIA = 18;  // malignant-hyperthermia
-  CATEGORY_LATEX_ALLERGY = 19;  // latex-allergy
-  CATEGORY_SUX_APNOEA = 20;  // sux-apnoea
-  CATEGORY_PSEUDOCHOLINESTERASE_DEFICIENCY = 21;  // pseudocholinesterase-deficiency
-  CATEGORY_MALNUTRITION_RISK = 22;  // malnutrition-risk
-  CATEGORY_OTHER = 23;  // other
+  CATEGORY_SAFEGUARDING = 16;  // safeguarding
+  CATEGORY_LATEX_ALLERGY = 17;  // latex-allergy
+  CATEGORY_SUX_APNOEA = 18;  // sux-apnoea
+  CATEGORY_PSEUDOCHOLINESTERASE_DEFICIENCY = 19;  // pseudocholinesterase-deficiency
+  CATEGORY_MALNUTRITION_RISK = 20;  // malnutrition-risk
+  CATEGORY_AIRWAY = 21;  // Airway
+  CATEGORY_ALLERGY = 22;  // Allergy
+  CATEGORY_ANTICOAGULATION = 23;  // Anticoagulation
+  CATEGORY_ASPIRATION_RISK = 24;  // Aspiration Risk
+  CATEGORY_CARDIAC = 25;  // Cardiac
+  CATEGORY_COGNITIVE = 26;  // Cognitive
+  CATEGORY_ENDOCRINE = 27;  // Endocrine
+  CATEGORY_HAEMATOLOGICAL = 28;  // Haematological
+  CATEGORY_INCOMPLETE = 29;  // Incomplete
+  CATEGORY_INFECTION_CONTROL = 30;  // Infection Control
+  CATEGORY_MALIGNANT_HYPERTHERMIA = 31;  // Malignant Hyperthermia
+  CATEGORY_PREGNANCY = 32;  // Pregnancy
+  CATEGORY_PREVIOUS_ANAESTHESIA = 33;  // Previous Anaesthesia
+  CATEGORY_PROCEDURE = 34;  // Procedure
+  CATEGORY_RESPIRATORY = 35;  // Respiratory
+  CATEGORY_OTHER = 36;  // other
 }
 
 enum GradingAdditionalFlagPriorityEnum {

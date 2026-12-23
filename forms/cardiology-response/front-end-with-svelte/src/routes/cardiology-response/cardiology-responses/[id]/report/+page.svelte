@@ -6,6 +6,7 @@
   import Badge from '#lib/components/ui/Badge.svelte';
   import { Button } from '@lilydesignsystem/svelte-headless';
   import Alert from '#lib/components/ui/Alert.svelte';
+  import { missingForConclusion } from '#lib/engine/completeness-rules.js';
   import {
     responseClassificationLabel,
     responseClassificationColor,
@@ -22,6 +23,11 @@
   const id = $derived(page.params.id);
   const data = $derived(resultStore.data);
   const result = $derived(resultStore.result);
+  const incomplete = $derived(
+    missingForConclusion(data).length > 0
+      ? result?.flags.find((f) => f.flagId === 'F-INCOMPLETE-RESPONSE-001')
+      : undefined
+  );
 
   $effect(() => {
     if (!resultStore.result) {
@@ -96,6 +102,12 @@
       </Alert>
     {/if}
 
+    {#if incomplete}
+      <Alert type="warning" role="status" heading="Response incomplete" class="mb-6">
+        <p>{incomplete.description} Any result shown is provisional ("at least").</p>
+      </Alert>
+    {/if}
+
     <!-- Four-axis interpretation grade -->
     <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <div class="rounded-xl border border-base-300 bg-base-100 p-4 text-center">
@@ -130,9 +142,14 @@
 
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommendation</h2>
-      <p class="text-sm text-base-content/80">{result.recommendedAction}</p>
+      <p class="text-sm text-base-content/80">
+        {result.recommendedAction || 'Incomplete: record the missing items first.'}
+      </p>
       <p class="mt-2 text-xs text-base-content/60">
-        Overall recommendation: <span class="font-semibold">{result.recommendation}</span> · Graded
+        Overall recommendation: <span class="font-semibold">
+          {result.recommendation || 'Incomplete'}
+        </span>
+        · Graded
         {new Date(result.gradedAt).toLocaleString()}
       </p>
     </div>

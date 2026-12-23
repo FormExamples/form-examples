@@ -3,7 +3,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { riskCategoryLabel, riskCategoryColor } from '#lib/engine/utils.js';
+  import { percentText, riskCategoryColor, riskCategoryText } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   const plural = 'predicting-risk-of-cardiovascular-disease-events-records';
@@ -17,6 +17,28 @@
       goto(`/predicting-risk-of-cardiovascular-disease-events/${plural}/${id}`);
     }
   });
+
+  const predictedRisk = $derived(
+    result
+      ? [
+          {
+            outcome: 'Total CVD',
+            tenYear: result.tenYearRiskPercent,
+            thirtyYear: result.thirtyYearRiskPercent
+          },
+          {
+            outcome: 'Atherosclerotic CVD',
+            tenYear: result.tenYearAscvdPercent,
+            thirtyYear: result.thirtyYearAscvdPercent
+          },
+          {
+            outcome: 'Heart failure',
+            tenYear: result.tenYearHeartFailurePercent,
+            thirtyYear: result.thirtyYearHeartFailurePercent
+          }
+        ]
+      : []
+  );
 
   let pdfError = $state('');
 
@@ -76,14 +98,45 @@
   <main class="mx-16 px-4 py-6">
     <!-- Risk category banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskCategoryColor(result.riskCategory)}">
-      <div class="text-3xl font-bold">{riskCategoryLabel(result.riskCategory)}</div>
+      <div class="text-3xl font-bold">{riskCategoryText(result)}</div>
       <div class="mt-2 flex justify-center gap-6 text-sm">
-        <span><strong>10-year risk:</strong> {result.tenYearRiskPercent}%</span>
-        <span><strong>30-year risk:</strong> {result.thirtyYearRiskPercent}%</span>
+        <span><strong>10-year risk:</strong> {percentText(result.tenYearRiskPercent)}</span>
+        <span><strong>30-year risk:</strong> {percentText(result.thirtyYearRiskPercent)}</span>
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
+    </div>
+
+    <!-- Predicted risk by outcome -->
+    <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
+      <h2 class="mb-4 text-lg font-bold text-base-content">Predicted risk</h2>
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-base-300 text-left text-base-content/70">
+            <th class="pb-2 pr-4">Outcome</th>
+            <th class="pb-2 pr-4">10-year risk</th>
+            <th class="pb-2">30-year risk</th>
+          </tr>
+        </thead>
+        <tbody>
+          {#each predictedRisk as row (row.outcome)}
+            <tr class="border-b border-base-200">
+              <td class="py-2 pr-4">{row.outcome}</td>
+              <td class="py-2 pr-4">{percentText(row.tenYear)}</td>
+              <td class="py-2">{percentText(row.thirtyYear)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+      <p class="mt-4 text-sm text-base-content/70">
+        30-year risk is published for ages 30 to 59. Heart failure risk also needs BMI.
+      </p>
+      <p class="mt-2 text-sm text-base-content/70">
+        Categories (10-year total CVD): low below 5%, borderline 5-7.4%, intermediate 7.5-19.9%,
+        high 20% or more. PREVENT has no categories of its own; these are the 2019 ACC/AHA
+        cut-points, set for ASCVD risk.
+      </p>
     </div>
 
     <!-- Flagged issues -->

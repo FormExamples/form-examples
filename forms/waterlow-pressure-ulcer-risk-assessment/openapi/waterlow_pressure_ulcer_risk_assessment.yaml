@@ -385,16 +385,8 @@ components:
           description: "Core category — build / weight for height (BMI proxy): average, above-average, obese, or below-average."
         skin_type:
           type: string
-          enum:
-            - healthy
-            - tissue-paper
-            - dry
-            - oedematous
-            - clammy-pyrexial
-            - discoloured
-            - broken
-            - ""
-          description: "Core category — skin type / visual risk area: healthy, tissue-paper, dry, oedematous, clammy-pyrexial, discoloured, or broken."
+          maxLength: 100
+          description: "Core category — skin type / visual risk area: healthy, tissue-paper, dry, oedematous, clammy-pyrexial, discoloured, or broken. Several can apply, as a comma-separated list."
         continence:
           type: string
           enum:
@@ -406,27 +398,37 @@ components:
           description: "Core category — continence: complete-catheterised, incontinent-urine, incontinent-faeces, or doubly-incontinent."
         mobility:
           type: string
-          enum:
-            - fully-mobile
-            - restless
-            - apathetic
-            - restricted
-            - bedbound
-            - chairbound
-            - ""
-          description: "Core category — mobility: fully-mobile, restless, apathetic, restricted, bedbound, or chairbound."
-        tissue_malnutrition:
+          maxLength: 100
+          description: "Core category — mobility: fully-mobile, restless, apathetic, restricted, bedbound, or chairbound. Several can apply, as a comma-separated list."
+        recent_weight_loss:
           type: string
           enum:
-            - none
-            - smoking
-            - anaemia
-            - peripheral-vascular-disease
-            - single-organ-failure
-            - multiple-organ-failure
-            - terminal-cachexia
+            - "no"
+            - "yes"
+            - unsure
             - ""
-          description: "Special-risk group — tissue malnutrition: none, smoking, anaemia, peripheral-vascular-disease, single-organ-failure, multiple-organ-failure, or terminal-cachexia."
+          description: "Malnutrition screening: recent weight loss (no, yes, or unsure)."
+        weight_loss_amount:
+          type: string
+          enum:
+            - 0-5-to-5-kg
+            - 5-to-10-kg
+            - 10-to-15-kg
+            - over-15-kg
+            - unsure
+            - ""
+          description: "Malnutrition screening: amount of weight lost (0-5-to-5-kg is 0.5 to 5 kg)."
+        eating_poorly:
+          type: string
+          enum:
+            - "no"
+            - "yes"
+            - ""
+          description: "Malnutrition screening: eating poorly or lack of appetite (no or yes)."
+        tissue_malnutrition:
+          type: string
+          maxLength: 150
+          description: "Special-risk group — tissue malnutrition: none, smoking, anaemia, peripheral-vascular-disease, single-organ-failure, multiple-organ-failure, or terminal-cachexia. Several can apply, as a comma-separated list."
         neurological_deficit:
           type: string
           enum:
@@ -438,13 +440,8 @@ components:
           description: "Special-risk group — neurological deficit: none, mild, moderate, or severe."
         major_surgery_trauma:
           type: string
-          enum:
-            - none
-            - orthopaedic-spinal
-            - on-table-over-2h
-            - on-table-over-6h
-            - ""
-          description: "Special-risk group — major surgery or trauma: none, orthopaedic-spinal, on-table-over-2h, or on-table-over-6h."
+          maxLength: 100
+          description: "Special-risk group — major surgery or trauma: none, orthopaedic-spinal, on-table-over-2h, or on-table-over-6h. Several can apply, as a comma-separated list."
         medication:
           type: string
           enum:
@@ -477,6 +474,9 @@ components:
         - skin_type
         - continence
         - mobility
+        - recent_weight_loss
+        - weight_loss_amount
+        - eating_poorly
         - tissue_malnutrition
         - neurological_deficit
         - major_surgery_trauma

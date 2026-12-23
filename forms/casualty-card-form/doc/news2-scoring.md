@@ -42,13 +42,13 @@ Scale 1 is used for patients with a normal target SpO2 of >= 96%.
 |---------|---------|
 | Alert   | Confusion, Voice, Pain, or Unresponsive (CVPU) |
 
-NEWS2 uses the ACVPU scale (Alert, Confusion, Voice, Pain, Unresponsive). Any level other than "Alert" scores 3.
+NEWS2 uses the ACVPU scale (Alert, Confusion, Voice, Pain, Unresponsive). Any level other than "Alert" scores 3. In the form the values are `alert`, `confusion`, `verbal`, `pain` and `unresponsive`. If it is not clear whether confusion is new, record it as new.
 
 ### 6. Temperature (degrees Celsius)
 
 | Score 3   | Score 2     | Score 1     | Score 0     | Score 1     | Score 2 | Score 3 |
 |-----------|-------------|-------------|-------------|-------------|---------|---------|
-| <=35.0    |             | 35.1--36.0  | 36.1--38.0  | 38.1--39.0  |         | >=39.1  |
+| <=35.0    |             | 35.1--36.0  | 36.1--38.0  | 38.1--39.0  | >=39.1  |         |
 
 ### 7. Supplemental Oxygen
 
@@ -70,11 +70,16 @@ NEWS2 Total = RR score + SpO2 score + Systolic BP score + Pulse score
 Minimum possible score: 0 (all parameters within normal range, no supplemental O2)
 Maximum possible score: 20 (all parameters at extreme derangement, on supplemental O2)
 
+### Incomplete Observations
+
+All seven parameters are needed. A parameter that is not recorded has no sub-score; it is not scored as 0. While any is missing, a Low response is withheld and shown as "Incomplete". If the recorded parameters already reach a higher response, that response and the total so far are shown as provisional ("at least").
+
 ## Clinical Response Thresholds
 
 | Aggregate Score          | Clinical Risk | Suggested Response                                                                                       |
 |--------------------------|---------------|----------------------------------------------------------------------------------------------------------|
-| 0--4                     | Low           | Routine monitoring. Minimum 12-hourly observations.                                                      |
+| 0                        | Low           | Routine monitoring. Minimum 12-hourly observations.                                                      |
+| 1--4                     | Low           | Registered nurse assesses. Minimum 4--6 hourly observations.                                             |
 | 3 in any single parameter| Low-Medium    | Urgent ward-based review by a clinician competent to assess acute illness. Minimum 1-hourly observations. |
 | 5--6                     | Medium        | Urgent review by a clinician with core competencies in acute illness. Minimum 1-hourly observations.      |
 | >= 7                     | High          | Emergency assessment by a clinical team with critical care competencies, including airway management.      |
@@ -83,7 +88,7 @@ Maximum possible score: 20 (all parameters at extreme derangement, on supplement
 
 #### Low (score 0--4)
 
-- Continue routine observations at a minimum frequency of every 12 hours.
+- Continue routine observations: at least every 12 hours for a score of 0, and every 4--6 hours for a score of 1--4.
 - The registered nurse on duty decides whether increased frequency of monitoring or clinical escalation is required.
 
 #### Low-Medium (single parameter score 3)
@@ -115,7 +120,7 @@ SpO2 Scale 2 is used for patients with a prescribed target oxygen saturation of 
 |---------|---------|---------|---------|---------|---------|---------|
 | <=83    | 84--85  | 86--87  | 88--92 or >=93 on air |93--94 on O2|95--96 on O2|>=97 on O2|
 
-Scale 2 is not currently implemented and is recorded here for future development.
+Scale 2 is not currently implemented and is recorded here for future development. Until it is, do not rely on this form's NEWS2 for a patient with a prescribed target of 88--92%.
 
 ## References
 

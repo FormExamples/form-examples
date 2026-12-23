@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:quick-sequential-organ-failure-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:quick-sequential-organ-failure-assessment",
                   "code": "name",
                   "display": "Name"
                 }
@@ -298,7 +286,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Quick Sequential Organ Failure Assessment grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Respiratory Rate Point: 1; Mentation Point: 1; Systolic Blood Pressure Point: 1; Total Score: 5; Risk Band: lower; Threshold Met: yes"
+        "summary": "Respiratory Rate Point: 1; Mentation Point: 1; Systolic Blood Pressure Point: 1; Total Score: 5; Risk Band: lower; Threshold Met: yes"
       }
     },
     {

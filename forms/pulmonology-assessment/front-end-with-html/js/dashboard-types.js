@@ -28,8 +28,8 @@
  * @property {string} id            - UUID of the assessment record
  * @property {string} nhsNumber     - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName   - "Surname, Given" display name
- * @property {GoldStage} goldStage  - GOLD COPD stage 1..4
- * @property {AbcdGroup} abcdGroup  - GOLD ABCD assessment group
+ * @property {GoldStage | null} goldStage - GOLD COPD stage 1..4; null when not graded
+ * @property {AbcdGroup | ''} abcdGroup - GOLD A/B/E group; '' when not graded
  * @property {boolean} allergyFlag  - True when allergy comorbidity present
  * @property {boolean} oxygenTherapy - True when long-term oxygen therapy in use
  */

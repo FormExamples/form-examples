@@ -17,7 +17,7 @@ pub struct Params {
     pub assessment_id: Uuid,
     /// Dash score.
     #[validate(range(min = -9999.9, max = 9999.9))]
-    pub dash_score: f64,
+    pub dash_score: Option<f64>,
     /// Disability category.
     pub disability_category: String,
     /// Graded at.

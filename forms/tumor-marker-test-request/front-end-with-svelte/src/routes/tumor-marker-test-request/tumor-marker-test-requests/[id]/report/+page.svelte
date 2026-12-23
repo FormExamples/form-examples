@@ -16,7 +16,8 @@
     recommendationLabel,
     recommendationColor,
     priorityColor,
-    urgencyLabel
+    urgencyLabel,
+    atLeast
   } from '#lib/engine/utils.js';
   import { MARKERS, indicationLabel } from '#lib/engine/markers.js';
 
@@ -103,12 +104,14 @@
           label={appropriatenessLabel(result.appropriatenessBand)}
           color={appropriatenessColor(result.appropriatenessBand)}
         />
-        <div class="mt-1 text-xs text-base-content/60">{result.appropriatenessScore} / 9</div>
+        <div class="mt-1 text-xs text-base-content/60">
+          {result.appropriatenessScore ?? '–'} / 9
+        </div>
       </div>
       <div class="rounded-xl border border-base-300 bg-base-100 p-4 text-center">
         <div class="mb-2 text-xs font-semibold uppercase text-base-content/60">Interpretation</div>
         <Badge
-          label={interpretationLabel(result.interpretationBand)}
+          label={atLeast(interpretationLabel(result.interpretationBand), result.provisional)}
           color={interpretationColor(result.interpretationBand)}
         />
       </div>

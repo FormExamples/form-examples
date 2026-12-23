@@ -74,7 +74,7 @@ function progressLabel(p) {
     case 'actionLineCrossed': return 'Action line crossed';
     case 'alertLineCrossed': return 'Alert line crossed';
     case 'normal': return 'Normal';
-    default: return 'N/A';
+    default: return 'Incomplete';
   }
 }
 

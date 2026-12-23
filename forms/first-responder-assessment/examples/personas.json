@@ -153,6 +153,11 @@
         "overallCompetency": "expert",
         "overallFitness": "fit-for-duty",
         "overallRisk": "low",
+        "provisional": {
+          "competency": false,
+          "fitness": false,
+          "risk": false
+        },
         "domainLevels": {
           "physicalFitness": "expert",
           "clinicalSkills": "expert",
@@ -314,6 +319,11 @@
         "overallCompetency": "developing",
         "overallFitness": "fit-with-restrictions",
         "overallRisk": "moderate",
+        "provisional": {
+          "competency": false,
+          "fitness": false,
+          "risk": false
+        },
         "domainLevels": {
           "physicalFitness": "developing",
           "clinicalSkills": "developing",
@@ -501,6 +511,11 @@
         "overallCompetency": "developing",
         "overallFitness": "permanently-unfit",
         "overallRisk": "critical",
+        "provisional": {
+          "competency": false,
+          "fitness": false,
+          "risk": false
+        },
         "domainLevels": {
           "physicalFitness": "competent",
           "clinicalSkills": "developing",
@@ -593,6 +608,179 @@
             "id": "FLAG-CPD-001",
             "category": "Training",
             "message": "CPD shortfall: 15 of 30 required hours completed",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "expert-airway-and-vision-not-assessed",
+      "description": "Same responder with airway management and the vision test not assessed: \"fit for duty\", \"low risk\" and the clinical level are withheld.",
+      "state": {
+        "demographics": {
+          "firstName": "Daniel",
+          "lastName": "Whitfield",
+          "dateOfBirth": "1986-02-11",
+          "sex": "male",
+          "weight": 82,
+          "height": 181,
+          "bmi": 25
+        },
+        "roleQualifications": {
+          "roleType": "paramedic",
+          "roleTypeOther": "",
+          "employerOrganisation": "Regional Ambulance Service",
+          "stationBase": "Central",
+          "yearsOfService": 14,
+          "registrationNumber": "PA123456",
+          "registrationBody": "hcpc",
+          "registrationExpiryDate": "2027-03-31",
+          "highestQualification": "bachelors",
+          "qualificationDetails": "BSc Paramedic Science",
+          "drivingLicenceCategory": "c1",
+          "blueLightTrained": "yes"
+        },
+        "physicalFitness": {
+          "cardiovascularFitness": "expert",
+          "shuttleRunLevel": 11,
+          "vo2Max": 52,
+          "muscularStrength": "expert",
+          "gripStrengthKg": 55,
+          "manualHandlingCompetency": "expert",
+          "patientCarryAbility": "yes",
+          "flexibilityMobility": "expert",
+          "balanceCoordination": "expert",
+          "restingHeartRateBpm": 56,
+          "bloodPressureSystolic": 118,
+          "bloodPressureDiastolic": 74,
+          "physicalFitnessNotes": ""
+        },
+        "clinicalSkills": {
+          "basicLifeSupport": "expert",
+          "advancedLifeSupport": "expert",
+          "airwayManagement": "",
+          "ivCannulation": "expert",
+          "drugAdministration": "expert",
+          "traumaAssessment": "expert",
+          "immobilisationSplinting": "expert",
+          "ecgInterpretation": "expert",
+          "patientAssessment": "expert",
+          "triageCompetency": "expert",
+          "paediatricCompetency": "competent",
+          "obstetricCompetency": "competent",
+          "clinicalSkillsNotes": ""
+        },
+        "equipmentVehicle": {
+          "defibrillatorCompetency": "expert",
+          "monitorCompetency": "expert",
+          "ventilatorCompetency": "expert",
+          "suctionCompetency": "expert",
+          "stretcherCompetency": "expert",
+          "scoopCompetency": "expert",
+          "ambulanceDriving": "expert",
+          "emergencyDriving": "expert",
+          "vehicleDailyInspection": "yes",
+          "equipmentCheckCompetency": "expert",
+          "radioCommunications": "expert",
+          "equipmentVehicleNotes": ""
+        },
+        "communicationSkills": {
+          "patientCommunication": "expert",
+          "relativeCommunication": "expert",
+          "handoverCompetency": "expert",
+          "documentationCompetency": "expert",
+          "multidisciplinaryTeamwork": "expert",
+          "conflictResolution": "expert",
+          "safeguardingAwareness": "expert",
+          "breakingBadNews": "expert",
+          "communicationNotes": ""
+        },
+        "psychologicalReadiness": {
+          "stressManagement": "expert",
+          "resilienceLevel": "excellent",
+          "ptsdScreening": "yes",
+          "ptsdScreeningResult": "negative",
+          "criticalIncidentExposure": "yes",
+          "criticalIncidentDetails": "Major RTC last year.",
+          "criticalIncidentDebriefed": "yes",
+          "sleepQuality": "good",
+          "burnoutRisk": "low",
+          "decisionMakingUnderPressure": "expert",
+          "emotionalRegulation": "expert",
+          "psychologicalNotes": ""
+        },
+        "occupationalHealth": {
+          "visionTest": "",
+          "visionCorrected": "no",
+          "hearingTest": "pass",
+          "hearingAidRequired": "no",
+          "immunisationStatus": "up-to-date",
+          "hepatitisBImmune": "yes",
+          "currentMedications": "",
+          "substanceMisuseScreen": "negative",
+          "musculoskeletalIssues": "no",
+          "musculoskeletalDetails": "",
+          "respiratoryIssues": "no",
+          "respiratoryDetails": "",
+          "skinConditions": "no",
+          "skinConditionDetails": "",
+          "sicknessAbsenceDays": 3,
+          "occupationalHealthNotes": ""
+        },
+        "cpdTraining": {
+          "cpdHoursLastYear": 40,
+          "cpdHoursRequired": 30,
+          "mandatoryTrainingComplete": "yes",
+          "blsRecertificationDate": "2025-01-15",
+          "alsRecertificationDate": "2025-01-15",
+          "manualHandlingRecertificationDate": "2025-02-01",
+          "safeguardingTrainingDate": "2025-01-20",
+          "infectionControlTrainingDate": "2025-01-20",
+          "majorIncidentTraining": "yes",
+          "majorIncidentTrainingDate": "2024-11-10",
+          "mentoringCapability": "expert",
+          "clinicalSupervisionAttendance": "yes",
+          "reflectivePractice": "expert",
+          "cpdTrainingNotes": ""
+        },
+        "fitnessDecision": {
+          "overallFitness": "",
+          "restrictionsDetails": "",
+          "reassessmentRequired": "no",
+          "reassessmentDate": "",
+          "remedialActions": "",
+          "referralsRequired": "",
+          "assessorName": "Dr M Shah",
+          "assessorRole": "Occupational Health Physician",
+          "assessorRegistration": "GMC7654321",
+          "assessmentDate": "2025-06-01",
+          "countersignatureName": "",
+          "countersignatureDate": "",
+          "fitnessDecisionNotes": ""
+        }
+      },
+      "expected": {
+        "overallCompetency": "",
+        "overallFitness": "",
+        "overallRisk": "",
+        "provisional": {
+          "competency": false,
+          "fitness": false,
+          "risk": false
+        },
+        "domainLevels": {
+          "physicalFitness": "expert",
+          "clinicalSkills": "",
+          "equipmentVehicle": "expert",
+          "communication": "expert",
+          "psychological": "expert"
+        },
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Assessment incomplete - not answered: airway management, vision test",
             "priority": "low"
           }
         ]

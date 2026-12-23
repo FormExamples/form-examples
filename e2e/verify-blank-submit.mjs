@@ -94,6 +94,11 @@ async function checkOne(browser, dir) {
     await page.goto(`${server.url}/index.html`, { waitUntil: 'networkidle' });
     const submitBtn = page.locator('#submit-btn');
     if ((await submitBtn.count()) === 0) return { crashed: false, note: 'no #submit-btn after load' };
+    // A form that shows one step at a time hides the button until its last step.
+    const nextBtn = page.locator('#next-btn');
+    for (let i = 0; i < 30 && !(await submitBtn.isVisible()) && (await nextBtn.isVisible().catch(() => false)); i++) {
+      await nextBtn.click();
+    }
     await submitBtn.click();
     await page.waitForTimeout(200);
     if (pageErrors.length > 0) {

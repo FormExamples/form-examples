@@ -1,5 +1,6 @@
-import type { AssessmentData, AdditionalFlag } from './types';
-import { calculateMMSE } from './mmse-grader';
+import type { AssessmentData, AdditionalFlag, MMSEDomainScore } from './types';
+import { calculateMMSE, domainBreakdown } from './mmse-grader';
+import { calculateAge } from './utils';
 
 /**
  * Detects additional flags that should be highlighted for the clinician,
@@ -8,55 +9,44 @@ import { calculateMMSE } from './mmse-grader';
  */
 export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   const flags: AdditionalFlag[] = [];
-  const { mmseScore } = calculateMMSE(data);
+  const { mmseScore, highestTotal, answeredCount } = calculateMMSE(data);
+  // A deficit is flagged once it is certain, whatever the unanswered items turn out to be.
+  const [time, place, registration, attention, recall, language] = domainBreakdown(data);
+  const points = (d: MMSEDomainScore): string =>
+    `${d.scored === null ? 'at most ' : ''}${d.highest}/${d.max}`;
 
   // ─── Severe cognitive impairment ────────────────────────
-  if (mmseScore <= 9) {
+  if (highestTotal <= 9) {
     flags.push({
       id: 'FLAG-SEVERE-001',
       category: 'Severe Impairment',
-      message: `MMSE score ${mmseScore}/30 indicates severe cognitive impairment - urgent specialist review recommended`,
+      message: `MMSE score ${mmseScore === null ? 'at most ' : ''}${highestTotal}/30, below 10 - urgent specialist review recommended`,
       priority: 'high'
     });
   }
 
   // ─── Orientation loss (time) ────────────────────────────
-  const ot = data.orientationScores;
-  const timeScore = [ot.year, ot.season, ot.date, ot.day, ot.month]
-    .filter((s) => s !== null)
-    .reduce<number>((sum, s) => sum + (s ?? 0), 0);
-
-  if (timeScore <= 1) {
+  if (time.highest <= 1) {
     flags.push({
       id: 'FLAG-ORIENT-TIME-001',
       category: 'Orientation Loss',
-      message: `Significant temporal disorientation (time orientation score: ${timeScore}/5) - assess for delirium or progressive dementia`,
+      message: `Significant temporal disorientation (time orientation score: ${points(time)}) - assess for delirium or progressive dementia`,
       priority: 'high'
     });
   }
 
   // ─── Orientation loss (place) ───────────────────────────
-  const placeScore = [ot.country, ot.county, ot.town, ot.hospital, ot.floor]
-    .filter((s) => s !== null)
-    .reduce<number>((sum, s) => sum + (s ?? 0), 0);
-
-  if (placeScore <= 1) {
+  if (place.highest <= 1) {
     flags.push({
       id: 'FLAG-ORIENT-PLACE-001',
       category: 'Orientation Loss',
-      message: `Significant spatial disorientation (place orientation score: ${placeScore}/5) - assess for delirium or advanced dementia`,
+      message: `Significant spatial disorientation (place orientation score: ${points(place)}) - assess for delirium or advanced dementia`,
       priority: 'high'
     });
   }
 
   // ─── Complete memory deficit (recall 0/3) ───────────────
-  const rec = data.recallScores;
-  const recallScore = [rec.object1, rec.object2, rec.object3]
-    .filter((s) => s !== null)
-    .reduce<number>((sum, s) => sum + (s ?? 0), 0);
-  const recallAnswered = [rec.object1, rec.object2, rec.object3].some((s) => s !== null);
-
-  if (recallAnswered && recallScore === 0) {
+  if (recall.highest === 0) {
     flags.push({
       id: 'FLAG-MEMORY-001',
       category: 'Memory Deficit',
@@ -67,57 +57,27 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   }
 
   // ─── Registration failure ───────────────────────────────
-  const reg = data.registrationScores;
-  const regScore = [reg.object1, reg.object2, reg.object3]
-    .filter((s) => s !== null)
-    .reduce<number>((sum, s) => sum + (s ?? 0), 0);
-  const regAnswered = [reg.object1, reg.object2, reg.object3].some((s) => s !== null);
-
-  if (regAnswered && regScore <= 1) {
+  if (registration.highest <= 1) {
     flags.push({
       id: 'FLAG-MEMORY-002',
       category: 'Memory Deficit',
-      message: `Poor registration (${regScore}/3) - possible attention or encoding deficit`,
+      message: `Poor registration (${points(registration)}) - possible attention or encoding deficit`,
       priority: 'medium'
     });
   }
 
   // ─── Language difficulties ──────────────────────────────
-  const lang = data.repetitionCommands;
-  const langScore = [
-    lang.naming1,
-    lang.naming2,
-    lang.repetition,
-    lang.command1,
-    lang.command2,
-    lang.command3,
-    lang.reading,
-    lang.writing
-  ]
-    .filter((s) => s !== null)
-    .reduce<number>((sum, s) => sum + (s ?? 0), 0);
-  const langAnswered = [
-    lang.naming1,
-    lang.naming2,
-    lang.repetition,
-    lang.command1,
-    lang.command2,
-    lang.command3,
-    lang.reading,
-    lang.writing
-  ].some((s) => s !== null);
-
-  if (langAnswered && langScore <= 3) {
+  if (language.highest <= 3) {
     flags.push({
       id: 'FLAG-LANGUAGE-001',
       category: 'Language Difficulty',
-      message: `Significant language impairment (${langScore}/8) - assess for aphasia or frontotemporal involvement`,
+      message: `Significant language impairment (${points(language)}) - assess for aphasia or frontotemporal involvement`,
       priority: 'medium'
     });
   }
 
   // ─── Naming failure (both items failed) ─────────────────
-  if (lang.naming1 === 0 && lang.naming2 === 0) {
+  if (data.languageScores.naming1 === 0 && data.languageScores.naming2 === 0) {
     flags.push({
       id: 'FLAG-LANGUAGE-002',
       category: 'Language Difficulty',
@@ -127,15 +87,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   }
 
   // ─── Attention & calculation deficit ─────────────────────
-  const att = data.attentionScores;
-  const attScore = [att.serial1, att.serial2, att.serial3, att.serial4, att.serial5]
-    .filter((s) => s !== null)
-    .reduce<number>((sum, s) => sum + (s ?? 0), 0);
-  const attAnswered = [att.serial1, att.serial2, att.serial3, att.serial4, att.serial5].some(
-    (s) => s !== null
-  );
-
-  if (attAnswered && attScore === 0) {
+  if (attention.highest === 0) {
     flags.push({
       id: 'FLAG-ATTENTION-001',
       category: 'Attention Deficit',
@@ -146,7 +98,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   }
 
   // ─── Safety concerns documented ─────────────────────────
-  if (data.functionalHistory.safetyConerns.trim().length > 0) {
+  if ((data.functionalHistory.safetyConerns || '').trim().length > 0) {
     flags.push({
       id: 'FLAG-SAFETY-001',
       category: 'Safety Concern',
@@ -168,7 +120,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     (a) => a === 'fully-dependent' || a === 'needs-significant-help'
   ).length;
 
-  if (dependentCount >= 3 && mmseScore <= 23) {
+  if (dependentCount >= 3 && highestTotal <= 23) {
     flags.push({
       id: 'FLAG-FUNCTIONAL-001',
       category: 'Functional Decline',
@@ -178,18 +130,18 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   }
 
   // ─── Lives alone with impairment ────────────────────────
-  if (data.functionalHistory.livingArrangement === 'alone' && mmseScore <= 17) {
+  if (data.functionalHistory.livingArrangement === 'alone' && highestTotal <= 17) {
     flags.push({
       id: 'FLAG-LIVING-001',
       category: 'Living Situation',
       message:
-        'Patient lives alone with moderate-to-severe cognitive impairment - assess safety and consider supported living',
+        'Patient lives alone with severe cognitive impairment - assess safety and consider supported living',
       priority: 'high'
     });
   }
 
   // ─── No carers available ────────────────────────────────
-  if (data.functionalHistory.carersAvailable === 'no' && mmseScore <= 23) {
+  if (data.functionalHistory.carersAvailable === 'no' && highestTotal <= 23) {
     flags.push({
       id: 'FLAG-CARER-001',
       category: 'Support Network',
@@ -210,22 +162,24 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   }
 
   // ─── Young onset (under 65) ─────────────────────────────
-  if (data.demographics.dateOfBirth) {
-    const birth = new Date(data.demographics.dateOfBirth);
-    const today = new Date();
-    let age = today.getFullYear() - birth.getFullYear();
-    const m = today.getMonth() - birth.getMonth();
-    if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
-      age--;
-    }
-    if (age < 65 && mmseScore <= 23) {
-      flags.push({
-        id: 'FLAG-YOUNG-001',
-        category: 'Young Onset',
-        message: `Patient age ${age} with cognitive impairment - consider early-onset dementia differential and specialist referral`,
-        priority: 'high'
-      });
-    }
+  const age = calculateAge(data.demographics.dateOfBirth);
+  if (age !== null && age < 65 && highestTotal <= 23) {
+    flags.push({
+      id: 'FLAG-YOUNG-001',
+      category: 'Young Onset',
+      message: `Patient age ${age} with cognitive impairment - consider early-onset dementia differential and specialist referral`,
+      priority: 'high'
+    });
+  }
+
+  // ─── Unanswered items ───────────────────────────────────
+  if (answeredCount < 30) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete MMSE',
+      message: `${30 - answeredCount} of 30 MMSE items unanswered - the total is given only when every item is answered`,
+      priority: 'medium'
+    });
   }
 
   // Sort: high > medium > low

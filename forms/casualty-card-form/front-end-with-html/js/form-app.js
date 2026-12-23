@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flagged-issues.js';
 import { calculateNEWS2 } from './news2-calculator.js';
-import { calculateGCSTotal, emptyCasualtyCard, news2ResponseClass, news2ResponseLabel } from './types.js';
+import { calculateGCSTotal, emptyCasualtyCard, gradedBandLabel, news2ResponseClass, totalLabel } from './types.js';
 
 // Casualty Card Form — patient wizard (vanilla JavaScript, no build).
 //
@@ -885,6 +885,7 @@ function renderStep7() {
     path: 'vitalSigns.consciousnessLevel',
     options: [
       { value: 'alert', label: 'Alert' },
+      { value: 'confusion', label: 'New Confusion' },
       { value: 'verbal', label: 'Verbal' },
       { value: 'pain', label: 'Pain' },
       { value: 'unresponsive', label: 'Unresponsive' }
@@ -941,7 +942,7 @@ function renderStep7() {
 
 function renderNews2Readout() {
   const r = calculateNEWS2(state.vitalSigns);
-  return `<strong>${r.totalScore}</strong> <span class="muted">(${esc(news2ResponseLabel(r.clinicalResponse))})</span>`;
+  return `<strong>${esc(totalLabel(r.totalScore, r.complete))}</strong> <span class="muted">(${esc(gradedBandLabel(r.clinicalResponse, r.complete))})</span>`;
 }
 
 function renderStep8() {
@@ -1678,7 +1679,7 @@ function renderReport() {
     <tr class="${p.score === 3 ? 'score-3' : ''}">
       <th scope="row">${esc(p.parameter)}</th>
       <td>${esc(p.value)}</td>
-      <td class="num">${p.score}</td>
+      <td class="num">${p.score ?? '—'}</td>
     </tr>
   `).join('');
 
@@ -1688,8 +1689,8 @@ function renderReport() {
 
     <h3>NEWS2 Total Score</h3>
     <p class="news2-summary">
-      <span class="news2-score-badge ${news2ResponseClass(news2.clinicalResponse)}">${news2.totalScore}</span>
-      <span class="news2-response">${esc(news2ResponseLabel(news2.clinicalResponse))}</span>
+      <span class="news2-score-badge ${news2ResponseClass(news2.clinicalResponse)}">${esc(totalLabel(news2.totalScore, news2.complete))}</span>
+      <span class="news2-response">${esc(gradedBandLabel(news2.clinicalResponse, news2.complete))}</span>
     </p>
 
     <h3>NEWS2 Parameter Scores</h3>

@@ -3,6 +3,7 @@ import {
   agePoints,
   comorbidityPoints,
   diagnosisPoints,
+  missingInputs,
   riskBand,
   rockallRules,
   shockPoints,
@@ -58,40 +59,56 @@ export function calculateRockallGrade(data: AssessmentData): GradingResult {
   const age = agePoints(data);
   const shock = shockPoints(data);
   const comorbidity = comorbidityPoints(data);
-  const clinicalRockallScore = age + shock + comorbidity;
+  const minimumClinicalScore = age + shock + comorbidity;
+  const missing = missingInputs(data);
+  const clinicalRockallScore = missing.clinical.length === 0 ? minimumClinicalScore : null;
 
   const endoscopyDone = data.endoscopy.endoscopyPerformed === 'yes';
   const diagnosis = diagnosisPoints(data);
   const stigmata = stigmataPoints(data);
-  const fullRockallScore = endoscopyDone ? clinicalRockallScore + diagnosis + stigmata : null;
-
-  const band = riskBand(clinicalRockallScore, fullRockallScore);
-  const score = fullRockallScore !== null ? fullRockallScore : clinicalRockallScore;
+  const complete = missing.clinical.length === 0 && missing.endoscopic.length === 0;
+  // The least severe result still possible: an unanswered item scores 0 here.
+  const minimumScore = endoscopyDone
+    ? minimumClinicalScore + diagnosis + stigmata
+    : minimumClinicalScore;
+  const minimumBand = riskBand(minimumClinicalScore, endoscopyDone ? minimumScore : null);
+  // A low band is withheld until every item is answered.
+  const band = !complete && minimumBand === 'low' ? '' : minimumBand;
+  const provisional = !complete && band !== '';
+  const fullRockallScore = endoscopyDone && complete ? minimumScore : null;
+  const score = endoscopyDone ? fullRockallScore : clinicalRockallScore;
 
   const firedRules = evaluateRules(data);
 
   // Record the derived risk-band decision as a `band` audit row, mirroring the
   // grade_rule table's `band` parameter.
-  firedRules.push({
-    id: `R-BAND-${band.toUpperCase()}-01`,
-    parameter: 'band',
-    points: null,
-    category: 'risk-band',
-    description: endoscopyDone
-      ? `Full Rockall score ${fullRockallScore} of 11 → ${band} risk`
-      : `Clinical Rockall score ${clinicalRockallScore} of 7 (pre-endoscopy) → ${band}`
-  });
+  if (band !== '') {
+    const atLeast = complete ? '' : 'at least ';
+    firedRules.push({
+      id: `R-BAND-${band.toUpperCase()}-01`,
+      parameter: 'band',
+      points: null,
+      category: 'risk-band',
+      description: endoscopyDone
+        ? `Full Rockall score ${atLeast}${minimumScore} of 11 → ${band} risk`
+        : `Clinical Rockall score ${atLeast}${minimumScore} of 7 (pre-endoscopy) → ${band}`
+    });
+  }
 
   const result: GradingResult = {
     agePoints: age,
     shockPoints: shock,
     comorbidityPoints: comorbidity,
     clinicalRockallScore,
+    minimumClinicalScore,
     diagnosisPoints: diagnosis,
     stigmataPoints: stigmata,
     fullRockallScore,
+    minimumScore,
     riskBand: band,
     score,
+    complete,
+    provisional,
     endoscopyDone,
     firedRules,
     flaggedIssues: [],

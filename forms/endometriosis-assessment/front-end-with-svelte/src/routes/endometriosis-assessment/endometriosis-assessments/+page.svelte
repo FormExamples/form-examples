@@ -47,20 +47,19 @@
       id: 'asrmStage',
       header: 'ASRM stage',
       sortable: true,
-      format: fmt((v: number | null) => asrmStageShort((v as 1 | 2 | 3 | 4) ?? null))
+      format: (v) => asrmStageShort((v as 1 | 2 | 3 | 4 | null) ?? null)
     },
-    { id: 'asrmPoints', header: 'Points', sortable: true },
     {
       id: 'ehp30Score',
       header: 'EHP-30',
       sortable: true,
-      format: fmt((v: number | null) => (v === null ? '—' : `${v} (${ehp30Label(v)})`))
+      format: (v) => (typeof v === 'number' ? `${v} (${ehp30Label(v)})` : 'Incomplete')
     },
     {
       id: 'overallSeverity',
       header: 'Severity',
       sortable: true,
-      format: fmt((v: string) => severityLabel(v as SeverityLevel))
+      format: (v) => severityLabel(v as SeverityLevel)
     },
     {
       id: 'infertilityFlag',

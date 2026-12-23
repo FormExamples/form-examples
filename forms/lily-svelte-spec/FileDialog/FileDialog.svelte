@@ -49,7 +49,7 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
-    import { modalDialog, dialogDismissHandlers } from "../Dialog/modal.js";
+    import { modalDialog, popupTakesEscape } from "../Dialog/modal.js";
     let {
         class: className = "",
         label,
@@ -65,10 +65,16 @@
     $effect(() =>
         warnMissingName("FileDialog", label, restProps["aria-label"], restProps["aria-labelledby"]),
     );
-    const dismissHandlers = dialogDismissHandlers(
-        () => restProps,
-        () => (open = false),
-    );
+    function onkeydown(event: KeyboardEvent) {
+        if (
+            event.key === "Escape" &&
+            !event.defaultPrevented &&
+            !popupTakesEscape(event.currentTarget as Element)
+        ) {
+            event.preventDefault();
+            open = false;
+        }
+    }
 </script>
 
 <!-- FileDialog.svelte -->
@@ -76,11 +82,19 @@
     <dialog
         class={["file-dialog", className]}
         use:modalDialog={true}
+        oncancel={(event) => {
+            event.preventDefault();
+            open = false;
+        }}
+        onclose={(event) => {
+            // A dialog already taken out of the page closes late; ignore it (P85-T19).
+            if (event.currentTarget.isConnected) open = false;
+        }}
         tabindex="-1"
         aria-label={label}
         aria-modal="true"
+        {onkeydown}
         {...restProps}
-        {...dismissHandlers}
     >
         {@render children?.()}
     </dialog>

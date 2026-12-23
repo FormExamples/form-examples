@@ -7,14 +7,14 @@ export const steps: StepConfig[] = [
     number: 1,
     title: 'Practice Configuration',
     shortTitle: 'Practice',
-    section: 'practiceConfiguration'
+    section: 'config'
   },
   { number: 2, title: 'Privacy Notice', shortTitle: 'Notice', section: 'privacyNotice' },
   {
     number: 3,
     title: 'Acknowledgment & Signature',
     shortTitle: 'Acknowledgment',
-    section: 'acknowledgmentSignature'
+    section: 'acknowledgment'
   }
 ];
 

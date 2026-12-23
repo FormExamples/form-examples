@@ -45,23 +45,21 @@
       id: 'spaqScore',
       header: 'SPAQ GSS',
       sortable: true,
-      format: fmt(
-        (v: number, row: DataGridRow) => `${v}/24 (${spaqBandLabel(row.spaqBand as never)})`
-      )
+      format: (v, row) =>
+        v === null ? 'Incomplete' : `${v}/24 (${spaqBandLabel(row.spaqBand as never)})`
     },
     {
       id: 'phq9Score',
       header: 'PHQ-9',
       sortable: true,
-      format: fmt(
-        (v: number, row: DataGridRow) => `${v}/27 (${phq9BandLabel(row.phq9Band as never)})`
-      )
+      format: (v, row) =>
+        v === null ? 'Incomplete' : `${v}/27 (${phq9BandLabel(row.phq9Band as never)})`
     },
     {
       id: 'combinedSeverity',
       header: 'Combined severity',
       sortable: true,
-      format: fmt((v: string) => combinedSeverityLabel(v as never))
+      format: (v) => combinedSeverityLabel(v as never)
     },
 
     {

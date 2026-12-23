@@ -87,6 +87,8 @@ function hasAbnormalRhythm(r) {
  * - inconclusive: the recording quality was poor with no confident impression.
  * - abnormal: any abnormal structured finding or abnormal rhythm is present.
  * - normal: no abnormal finding on an interpretable trace.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * Returns the classification plus the audit-trail rules that fired.
  * Rule IDs are stable and identical across every front-end and the back-end.
@@ -109,6 +111,17 @@ function classifyResult(r) {
     return { resultClassification: 'critical', firedRules };
   }
 
+  if (hasAnyAbnormalFinding(r) || hasAbnormalRhythm(r)) {
+    firedRules.push({
+      ruleId: 'R-CLASS-ABNORMAL-01',
+      axis: 'classification',
+      category: 'abnormal-finding',
+      description:
+        'One or more abnormal structured findings or an abnormal rhythm are present; classified as abnormal.'
+    });
+    return { resultClassification: 'abnormal', firedRules };
+  }
+
   if (r.recordingQuality === 'poor' && r.impression.trim() === '') {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-01',
@@ -120,15 +133,16 @@ function classifyResult(r) {
     return { resultClassification: 'inconclusive', firedRules };
   }
 
-  if (hasAnyAbnormalFinding(r) || hasAbnormalRhythm(r)) {
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
     firedRules.push({
-      ruleId: 'R-CLASS-ABNORMAL-01',
+      ruleId: 'R-CLASS-INCOMPLETE-01',
       axis: 'classification',
-      category: 'abnormal-finding',
+      category: 'incomplete-report',
       description:
-        'One or more abnormal structured findings or an abnormal rhythm are present; classified as abnormal.'
+        'No abnormality is recorded, but the report is incomplete; result classification withheld.'
     });
-    return { resultClassification: 'abnormal', firedRules };
+    return { resultClassification: '', firedRules };
   }
 
   firedRules.push({
@@ -222,6 +236,22 @@ function gradeSeverity(r, classification) {
       description: 'Inconclusive study; abnormality severity not established.'
     });
     return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+  }
+
+  // No finding grades the severity, but the report is incomplete: "none" is not yet known.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-SEV-INCOMPLETE-01',
+      axis: 'severity',
+      category: 'incomplete-report',
+      description:
+        'No finding that grades severity is recorded, but the report is incomplete; severity withheld.'
+    });
+    return {
+      abnormalitySeverity: '',
+      reportingCategory: '',
+      firedRules
+    };
   }
 
   firedRules.push({
@@ -416,6 +446,18 @@ function gradeFollowUp(r, classification, severity) {
     };
   }
 
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-FU-INCOMPLETE-01',
+      axis: 'follow-up',
+      category: 'incomplete-report',
+      description:
+        'No escalation rule fired, but the report is incomplete; follow-up advice withheld.'
+    });
+    return { followUpUrgency: '', targetTimeframe: '', recommendedAction: '', firedRules };
+  }
+
   // ─── routine: least-urgent band, no rule fired ───
   firedRules.push({
     ruleId: 'R-FU-ROUTINE-01',
@@ -431,4 +473,45 @@ function gradeFollowUp(r, classification, severity) {
   };
 }
 
-export { QTC_PROLONGED_MS, hasCriticalFinding, hasAnyAbnormalFinding, hasAbnormalRhythm, classifyResult, gradeSeverity, gradeCompleteness, gradeFollowUp };
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems = [
+  {
+    label: 'recording quality',
+    recorded: (r) => r.recordingQuality !== ''
+  },
+  {
+    label: 'ventricular rate and rhythm',
+    recorded: (r) => r.ventricularRateBpm !== null && r.rhythm !== ''
+  },
+  {
+    label: 'PR / QRS / QT / QTc intervals',
+    // An arrhythmia such as atrial fibrillation has no PR interval to measure.
+    recorded: (r) =>
+      hasAbnormalRhythm(r) ||
+      (r.prIntervalMs !== null &&
+        r.qrsDurationMs !== null &&
+        r.qtIntervalMs !== null &&
+        r.qtcMs !== null)
+  },
+  {
+    label: 'interpretation',
+    recorded: (r) => r.interpretation.trim() !== ''
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/**
+ * Labels of the items still to be recorded before the report can support a normal result.
+ * @returns {string[]}
+ */
+function missingForConclusion(r) {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}
+
+export { QTC_PROLONGED_MS, hasCriticalFinding, hasAnyAbnormalFinding, hasAbnormalRhythm, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

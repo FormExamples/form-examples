@@ -517,6 +517,13 @@ CREATE TABLE newborn_blood_spot_screening.newborn_blood_spot_screening_grade_fla
             'carrier',
             'declined',
             'incomplete',
+            'Referral',
+            'Sample quality',
+            'Timing',
+            'Haemoglobinopathy',
+            'Consent',
+            'Follow-up',
+            'Data validity',
             'other',
             ''
         )),
@@ -549,7 +556,7 @@ COMMENT ON COLUMN newborn_blood_spot_screening.newborn_blood_spot_screening_grad
 COMMENT ON COLUMN newborn_blood_spot_screening.newborn_blood_spot_screening_grade_flag.flag_id IS
     'Stable flag identifier (e.g. F-URGENT-REFERRAL-001).';
 COMMENT ON COLUMN newborn_blood_spot_screening.newborn_blood_spot_screening_grade_flag.category IS
-    'Flag category: urgent-referral, inadequate-sample, out-of-window-sample, avoidable-repeat, carrier, declined, incomplete, or other (invalid result class maps to other).';
+    'Flag category: urgent-referral, inadequate-sample, out-of-window-sample, avoidable-repeat, carrier, declined, incomplete, Referral, Sample quality, Timing, Haemoglobinopathy, Consent, Follow-up, Data validity, or other.';
 COMMENT ON COLUMN newborn_blood_spot_screening.newborn_blood_spot_screening_grade_flag.priority IS
     'Priority: low, medium, high.';
 COMMENT ON COLUMN newborn_blood_spot_screening.newborn_blood_spot_screening_grade_flag.description IS

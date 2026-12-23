@@ -275,8 +275,10 @@ CREATE TABLE systematic_coronary_risk_evaluation_2_diabetes.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES systematic_coronary_risk_evaluation_2_diabetes.assessment(id) ON DELETE CASCADE,
-    risk_category VARCHAR(20) NOT NULL DEFAULT 'low'
-        CHECK (risk_category IN ('low', 'moderate', 'high', 'veryHigh')),
+    risk_category VARCHAR(20) NOT NULL DEFAULT ''
+        CHECK (risk_category IN ('low', 'moderate', 'high', 'veryHigh', '')),
+    ten_year_risk_percent NUMERIC(4,1)
+        CHECK (ten_year_risk_percent >= 0 AND ten_year_risk_percent <= 100),
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
@@ -288,7 +290,9 @@ CREATE TRIGGER trigger_grade_updated_at
 COMMENT ON TABLE systematic_coronary_risk_evaluation_2_diabetes.grade IS
     'Computed SCORE2-Diabetes risk grading result. One-to-one child of assessment.';
 COMMENT ON COLUMN systematic_coronary_risk_evaluation_2_diabetes.grade.risk_category IS
-    'Overall risk classification: low, moderate, high, or veryHigh.';
+    'Overall risk classification: low, moderate, high, or veryHigh. Empty while an answer it needs is missing.';
+COMMENT ON COLUMN systematic_coronary_risk_evaluation_2_diabetes.grade.ten_year_risk_percent IS
+    'SCORE2-Diabetes 10-year risk of cardiovascular disease, as a percentage. Null while an answer it needs is missing, or where the score does not apply.';
 COMMENT ON COLUMN systematic_coronary_risk_evaluation_2_diabetes.grade.graded_at IS
     'Timestamp when the grading was computed.';
 

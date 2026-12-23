@@ -139,10 +139,15 @@ export interface AssessmentData {
 // UKMEC grading types
 // ──────────────────────────────────────────────
 
+/** at-least: an unanswered question could still raise the category. */
+export type UKMECStatus = 'final' | 'at-least' | 'incomplete' | 'not-covered';
+
 export interface UKMECMethodResult {
   method: string;
   methodLabel: string;
-  category: UKMECCategory;
+  /** null when withheld (incomplete), or when UKMEC does not classify the method. */
+  category: UKMECCategory | null;
+  status: UKMECStatus;
   reasons: string[];
 }
 
@@ -160,11 +165,18 @@ export interface AdditionalFlag {
   priority: 'high' | 'medium' | 'low';
 }
 
-export interface GradingResult {
+export interface UKMECEvaluation {
   ukmecResults: UKMECMethodResult[];
-  overallHighestCategory: UKMECCategory;
+  /** The highest category of any method, or null while it could still be UKMEC 1. */
+  overallHighestCategory: UKMECCategory | null;
+  /** True when overallHighestCategory could still rise. */
+  provisional: boolean;
   preferredMethodCategory: UKMECCategory | null;
+  missingItems: string[];
   firedRules: FiredRule[];
+}
+
+export interface GradingResult extends UKMECEvaluation {
   additionalFlags: AdditionalFlag[];
   timestamp: string;
 }

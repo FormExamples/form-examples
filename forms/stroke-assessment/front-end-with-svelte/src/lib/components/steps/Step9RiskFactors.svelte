@@ -43,7 +43,7 @@
   />
 
   <RadioGroup
-    label="Hyperlipidemia"
+    label="Hyperlipidaemia"
     name="hyperlipidemia"
     options={yesNoOptions}
     bind:value={rf.hyperlipidemia}

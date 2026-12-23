@@ -115,5 +115,17 @@ export const sampleReports: ReportRow[] = [
     followUpUrgency: 'critical-alert',
     reportCompletenessPercent: 100,
     flagCount: 2
+  },
+  {
+    id: 'ECG-2026-0010',
+    patientName: 'Jamal Osei',
+    ecgType: 'resting-12-lead',
+    reportStatus: 'preliminary',
+    reportedDate: '2026-06-24',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
+    reportCompletenessPercent: 60,
+    flagCount: 3
   }
 ];

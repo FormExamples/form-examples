@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { calculateSymptomScore } from './symptom-grader';
 
 /**
  * Detects additional flags that should be highlighted for the gynaecologist,
@@ -182,6 +183,17 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Symptom Progression',
       message: 'Symptoms reported as worsening - prioritise investigation',
       priority: 'high'
+    });
+  }
+
+  // ─── Unrecorded symptom ratings ──────────────────────
+  const { missing } = calculateSymptomScore(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: `Symptom score incomplete - not recorded: ${missing.join(', ')}`,
+      priority: 'medium'
     });
   }
 

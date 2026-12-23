@@ -19,7 +19,8 @@ export type Sex = 'female' | 'male' | 'intersex' | 'unknown' | '';
 export type KillipClass = 'I' | 'II' | 'III' | 'IV' | '';
 export type CreatinineUnit = 'mg/dL' | 'umol/L' | '';
 export type YesNo = 'yes' | 'no' | '';
-export type RiskBand = 'low' | 'intermediate' | 'high';
+/** '' = withheld: not enough answers to rule out a higher band. */
+export type RiskBand = '' | 'low' | 'intermediate' | 'high';
 export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — assessment context. */
@@ -135,9 +136,14 @@ export interface GradingResult {
   arrestPoints: number;
   stPoints: number;
   enzymePoints: number;
-  gracePoints: number;
+  /** null until all eight variables are answered. */
+  gracePoints: number | null;
+  /** The total with every unanswered variable at its fewest points. */
+  minimumScore: number;
+  complete: boolean;
+  /** Incomplete, but the category is already above Low and can only rise. */
+  provisional: boolean;
   inHospitalMortalityBand: RiskBand;
-  sixMonthMortalityBand: RiskBand;
   riskCategory: RiskBand;
   invasiveStrategy: string;
   firedContributors: FiredContributor[];

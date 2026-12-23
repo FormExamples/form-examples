@@ -1934,10 +1934,11 @@ components:
           - hyponatraemia
           - coagulopathy
           - incomplete
+          - incomplete-assessment
           - other
           - ''
           description: 'Flag category: transplant-referral, urgent-review, on-dialysis, hyponatraemia,
-            coagulopathy, incomplete, or other.'
+            coagulopathy, incomplete, incomplete-assessment, or other.'
         priority:
           type: string
           enum:

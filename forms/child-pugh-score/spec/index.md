@@ -89,9 +89,20 @@ Class banding also fixes the prognostic estimates:
 
 - INR is preferred; when only prothrombin-time prolongation (seconds) is
   recorded, the coagulation point uses the < 4 / 4-6 / > 6 second bands.
-- A parameter with no input cannot be scored; the engine computes a partial total
-  over the answered parameters and raises a data-completeness flag. A total is
-  only clinically valid once all five parameters are answered.
+- **Unanswered items** ([`/spec/incomplete-assessment`](../../../spec/incomplete-assessment/index.md)).
+  Every
+  parameter scores at least 1, so an unanswered one counts 1. That gives `minimumScore`, the
+  least severe result still possible. `childPughScore` is `null` until every item is
+  answered. If `minimumScore` still falls in the Class A band, `childPughClass` and the
+  recommendation are withheld (`''`, shown "Incomplete"). If it already falls in a
+  higher band, that band is shown and `provisional` is true ("at least"). The
+  survival figures are given only for a complete form or for Class C, which no
+  further answer can worsen; `surgicalRisk` follows the class. Severe ascites and
+  grade 3-4 encephalopathy alone are at least 3 + 3 + 1 + 1 + 1 = 9, Class B.
+- **Source.** Pugh RNH *et al.* Transection of the oesophagus for bleeding
+  oesophageal varices. *Br J Surg* 1973;60:646–649, with INR in place of
+  prothrombin time as now used. Worked case: bilirubin 40 µmol/L (2), albumin
+  26 g/L (3), INR 1.8 (2), mild ascites (2), no encephalopathy (1) = 10, Class C.
 
 ## 5. Flagged issues (red flags)
 
@@ -111,7 +122,7 @@ Emitted independently of the total, each with a priority:
 - **Severe coagulopathy** (medium) — `coagulationPoint == 3`: markedly prolonged
   INR / prothrombin time.
 - **Incomplete assessment** (low) — any of the five parameter inputs missing:
-  the score and class are provisional; complete all parameters.
+  the score and class are provisional or withheld; complete all parameters.
 
 ## 6. Inputs and outputs
 
@@ -123,16 +134,19 @@ and time fields default to `null`.
 
 ```ts
 {
-  bilirubinPoint: 1 | 2 | 3;
-  albuminPoint: 1 | 2 | 3;
-  coagulationPoint: 1 | 2 | 3;
-  ascitesPoint: 1 | 2 | 3;
-  encephalopathyPoint: 1 | 2 | 3;
-  childPughScore: number;              // 5..15
-  childPughClass: 'A' | 'B' | 'C';
-  oneYearSurvival: string;
+  bilirubinPoint: 1 | 2 | 3 | null;    // null = unanswered
+  albuminPoint: 1 | 2 | 3 | null;
+  coagulationPoint: 1 | 2 | 3 | null;
+  ascitesPoint: 1 | 2 | 3 | null;
+  encephalopathyPoint: 1 | 2 | 3 | null;
+  childPughScore: number | null;       // 5..15; null until all five are answered
+  minimumScore: number;                // unanswered parameters counted as 1
+  complete: boolean;
+  provisional: boolean;                // incomplete, already Class B or C
+  childPughClass: '' | 'A' | 'B' | 'C';  // '' = withheld
+  oneYearSurvival: string;             // '' when not settled
   twoYearSurvival: string;
-  surgicalRisk: 'low' | 'moderate' | 'high';
+  surgicalRisk: '' | 'low' | 'moderate' | 'high';
   flaggedIssues: FlaggedIssue[];
 }
 ```

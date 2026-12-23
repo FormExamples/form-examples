@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Chronic Obstructive Pulmonary Disease Review grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Gold Airflow Grade: 1; Symptom Burden: low; Exacerbation Risk: low; Abe Group: A; Review Status: complete"
+  "summary": "Gold Airflow Grade: 1; Symptom Burden: low; Exacerbation Risk: low; Abe Group: A; Review Status: complete"
 }

@@ -15,6 +15,7 @@ import type {
 } from './types';
 import { scoreAppropriateness, scoreBleedingRisk, scoreCompleteness, scoreTriage } from './rules';
 import { detectFlags } from './flags';
+import { screenAction, screenBand, unansweredFlag, unansweredQuestions } from './unanswered';
 
 /**
  * Derive an overall recommendation for the pathology / imaging vetting desk
@@ -48,7 +49,9 @@ export function calculateGrade(data: BiopsyRequestData): GradingResult {
 
   // Axis B — periprocedural bleeding risk.
   const bleeding = scoreBleedingRisk(data);
-  for (const r of bleeding.firedRules) firedRules.push(r);
+  const missing = unansweredQuestions(data);
+  const screen = screenBand(bleeding.band, bleeding.firedRules, missing);
+  for (const r of screen.firedRules) firedRules.push(r);
 
   // Axis C — completeness.
   const completeness = scoreCompleteness(data);
@@ -58,18 +61,25 @@ export function calculateGrade(data: BiopsyRequestData): GradingResult {
   const triage = scoreTriage(data);
   for (const r of triage.firedRules) firedRules.push(r);
 
-  const recommendation = deriveRecommendation(appr.band, bleeding.band, completeness.percent);
+  const derived = deriveRecommendation(appr.band, screen.band, completeness.percent);
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = appr.band === '';
+  const recommendation =
+    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(data, {
-    bleedingRiskBand: bleeding.band,
+    bleedingRiskBand: screen.band,
     twoWeekWaitEligible: triage.twoWeekWaitEligible
   });
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore: appr.score,
     appropriatenessBand: appr.band,
-    bleedingRiskBand: bleeding.band,
-    anticoagulantAction: bleeding.anticoagulantAction,
+    bleedingRiskBand: screen.band,
+    provisional: screen.provisional,
+    anticoagulantAction: screenAction(screen.band, bleeding.anticoagulantAction, missing),
     completenessPercent: completeness.percent,
     triageTier: triage.tier,
     targetTimeframe: triage.targetTimeframe,

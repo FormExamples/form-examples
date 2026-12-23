@@ -8,7 +8,8 @@ import {
   prepSafetyLabel,
   radiationDoseLabel,
   triageTierLabel,
-  recommendationLabel
+  recommendationLabel,
+  atLeast
 } from '#lib/engine/utils.js';
 
 type Margin = [number, number, number, number];
@@ -80,9 +81,12 @@ export function buildPdfDocument(
             [
               field(
                 'A. Appropriateness',
-                `${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore}/9)`
+                `${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore ?? '–'}/9)`
               ),
-              field('B. Preparation safety', prepSafetyLabel(result.prepSafetyBand))
+              field(
+                'B. Preparation safety',
+                atLeast(prepSafetyLabel(result.prepSafetyBand), result.provisional)
+              )
             ],
             [
               field('B. Radiation dose', radiationDoseLabel(result.radiationDoseBand)),

@@ -5071,7 +5071,9 @@ components:
           - mild
           - moderate
           - severe
-          description: 'Overall severity classification: mild, moderate, or severe.'
+          - ''
+          description: 'Overall severity classification: mild, moderate, or severe. Empty while an answer
+            it needs is missing.'
         allergyBurdenScore:
           type: integer
           format: int32

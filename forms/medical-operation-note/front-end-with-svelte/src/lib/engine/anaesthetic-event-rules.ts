@@ -1,68 +1,47 @@
 import type { CompositeRisk, FiredRule, OperationNote } from './types.js';
 
-/**
- * Parse intra-operative anaesthetic events from
- * `anaesthesia.events` (comma-separated tokens). Each known major event
- * is a high-priority fired rule and lifts composite risk.
- *
- * Tokens (lowercased, trimmed):
- *   failed-intubation, awareness, anaphylaxis, malignant-hyperthermia,
- *   sux-apnoea, hypotension, hypertension, bronchospasm, laryngospasm
- *
- * Major events → composite risk ≥ High-risk.
- * Minor events (hypotension, hypertension, bronchospasm, laryngospasm)
- * → composite risk ≥ Complicated.
- */
-const MAJOR = new Set([
-  'failed-intubation',
-  'awareness',
-  'anaphylaxis',
-  'malignant-hyperthermia',
-  'sux-apnoea'
-]);
-const MINOR = new Set(['hypotension', 'hypertension', 'bronchospasm', 'laryngospasm']);
+export const ANAESTHETIC_EVENTS: Record<string, { label: string; band: CompositeRisk }> = {
+  'failed-intubation': { label: 'Failed intubation', band: 'high-risk' },
+  awareness: { label: 'Awareness under anaesthesia', band: 'high-risk' },
+  anaphylaxis: { label: 'Anaphylaxis', band: 'high-risk' },
+  'malignant-hyperthermia': { label: 'Malignant hyperthermia', band: 'critical' },
+  'sux-apnoea': { label: 'Suxamethonium apnoea', band: 'high-risk' },
+  aspiration: { label: 'Pulmonary aspiration', band: 'high-risk' },
+  'cardiac-arrest': { label: 'Cardiac arrest', band: 'critical' },
+  'dental-injury': { label: 'Dental injury', band: 'complicated' },
+  hypotension: { label: 'Sustained intra-operative hypotension', band: 'complicated' },
+  other: { label: 'Other anaesthetic event', band: 'complicated' }
+};
 
-export function applyAnaestheticEventRules(data: OperationNote): {
-  risk: CompositeRisk;
-  firedRules: FiredRule[];
-  majorTokens: string[];
-  minorTokens: string[];
-} {
-  const raw = data.anaesthesia.events || '';
-  const tokens = raw
-    .split(',')
-    .map((t) => t.trim().toLowerCase())
-    .filter((t) => t.length > 0);
+/** The recorded event; one that is not on the list is treated as "other". */
+export function anaestheticEvent(d: OperationNote): { label: string; band: CompositeRisk } | null {
+  const event = d.anaesthesia.anaestheticEvent;
+  if (event === '' || event === 'none') return null;
+  return ANAESTHETIC_EVENTS[event] ?? { label: event, band: 'complicated' };
+}
 
-  const majorTokens: string[] = [];
-  const minorTokens: string[] = [];
-  const firedRules: FiredRule[] = [];
-
-  for (const t of tokens) {
-    if (MAJOR.has(t)) {
-      majorTokens.push(t);
-      firedRules.push({
-        ruleId: `R-AN-MAJOR-${t.toUpperCase()}`,
-        instrument: 'anaesthetic-event',
-        grade: 'major',
-        category: 'anaesthesia',
-        description: `Major anaesthetic event: ${t}`
-      });
-    } else if (MINOR.has(t)) {
-      minorTokens.push(t);
-      firedRules.push({
-        ruleId: `R-AN-MINOR-${t.toUpperCase()}`,
-        instrument: 'anaesthetic-event',
-        grade: 'minor',
-        category: 'anaesthesia',
-        description: `Minor anaesthetic event: ${t}`
-      });
-    }
+export function applyAnaestheticEventRules(d: OperationNote): FiredRule[] {
+  const fired: FiredRule[] = [];
+  const event = anaestheticEvent(d);
+  if (event) {
+    fired.push({
+      ruleId: `R-AE-${d.anaesthesia.anaestheticEvent}`,
+      instrument: 'anaesthetic-event',
+      grade: event.band === 'complicated' ? 'minor' : 'major',
+      band: event.band,
+      category: 'anaesthetic-event',
+      description: event.label
+    });
   }
-
-  let risk: CompositeRisk = 'routine';
-  if (majorTokens.length > 0) risk = 'high-risk';
-  else if (minorTokens.length > 0) risk = 'complicated';
-
-  return { risk, firedRules, majorTokens, minorTokens };
+  if (d.safety.intraOpArrest === 'yes') {
+    fired.push({
+      ruleId: 'R-AE-intra-op-arrest',
+      instrument: 'anaesthetic-event',
+      grade: 'major',
+      band: 'critical',
+      category: 'anaesthetic-event',
+      description: 'Intra-operative cardiac or respiratory arrest'
+    });
+  }
+  return fired;
 }

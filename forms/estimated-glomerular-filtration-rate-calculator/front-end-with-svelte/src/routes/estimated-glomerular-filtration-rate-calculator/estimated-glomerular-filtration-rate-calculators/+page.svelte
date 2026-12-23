@@ -57,13 +57,15 @@
       id: 'egfr',
       header: 'eGFR',
       sortable: true,
+      emptyValue: '—',
       format: fmt((v: number | null) => formatEgfr(v))
     },
     {
       id: 'egfrStage',
       header: 'CKD G-stage',
       sortable: true,
-      format: fmt((v: string | null) => (v ? stageLabel(v as never) : 'Unknown'))
+      emptyValue: 'Incomplete',
+      format: fmt((v: string) => stageLabel(v as never))
     },
     {
       id: 'referralFlag',

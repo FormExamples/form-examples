@@ -3,7 +3,7 @@
 ## Intended use
 
 A structured-data capture form for clinical allergy history. It applies a
-deterministic categorical grading rule (Low/Moderate/High/Critical) to the
+deterministic categorical grading rule (mild/moderate/severe) to the
 captured history and flags issues that warrant clinician escalation.
 
 ## Intended user
@@ -30,7 +30,7 @@ self-diagnosis or to substitute for clinician judgement.
 | Use for self-diagnosis | Plain-language disclaimer on Step 1 stating "for clinician use" |
 | Omission of beta-blocker / ACEi check | Mandatory medication section in Step 8 |
 | Ignoring biphasic anaphylaxis follow-up | Auto-flag in Step 6 if any prior anaphylaxis |
-| Failure to issue adrenaline auto-injectors | Hard flag in summary if Critical category and no AAI prescribed |
+| Failure to issue adrenaline auto-injectors | Hard flag in summary if there is a history of anaphylaxis and no AAI prescribed |
 
 ## Regulatory framework
 

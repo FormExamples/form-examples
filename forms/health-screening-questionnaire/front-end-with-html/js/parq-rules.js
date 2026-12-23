@@ -44,8 +44,8 @@ function evaluateParqPlus(data) {
       category: 'parq-plus-clearance',
       description:
         clearance === 'cleared'
-          ? 'All 7 PAR-Q+ general health items are no: cleared for general physical activity.'
-          : 'At least one PAR-Q+ general health item is yes: further assessment required before starting.'
+          ? 'All 7 items adapted from the PAR-Q+ are no.'
+          : 'At least one item adapted from the PAR-Q+ is yes: further assessment required before starting.'
     }
   ];
 }

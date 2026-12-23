@@ -35,17 +35,20 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
   ```ts
   gradePadua(data: PaduaAssessment): {
     factorPoints: Record<string, number>; // per-factor contribution
-    paduaScore: number;                   // 0..20
-    riskBand: 'low' | 'high';
+    paduaScore: number | null;            // 0..20; null until all are answered
+    minimumScore: number;                 // unanswered factors counted as 0
+    complete: boolean;
+    provisional: boolean;
+    riskBand: '' | 'low' | 'high';        // '' = withheld
     firedFactors: FiredFactor[];
     flaggedIssues: FlaggedIssue[];
-    prophylaxisRecommendation: 'pharmacological' | 'mechanical' | 'none';
+    prophylaxisRecommendation: '' | 'pharmacological' | 'mechanical' | 'none';
   }
   ```
 - **Algorithm:** additive weighted — each factor contributes its weight when
   present; the total 0–20 determines the risk band (`≥ 4` → `high`). See spec
-  §4. A missing numeric input (`ageYears`, `bodyMassIndex`) contributes 0 points
-  and raises a data-completeness flag.
+  §4. The total and a low band are withheld until all eleven factors are
+  answered.
   - active cancer (3), previous VTE (3), reduced mobility ≥ 3 days (3), known
     thrombophilia (3)
   - recent trauma/surgery ≤ 1 month (2)
@@ -63,7 +66,7 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
 Computed independently of the total (see spec §5): high VTE risk
 (`paduaScore ≥ 4`, high), bleeding-risk contraindication (`activeBleeding` or
 `highBleedingRisk` = yes, high), active cancer (medium), previous VTE (medium),
-incomplete assessment (`ageYears` or `bodyMassIndex` missing, low). The
+incomplete assessment (a factor or a bleeding question unanswered, low). The
 bleeding-risk fields gate `prophylaxisRecommendation` but never change
 `paduaScore`.
 

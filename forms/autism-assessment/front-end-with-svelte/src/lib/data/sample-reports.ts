@@ -16,7 +16,7 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  aq10Score: number;
+  aq10Score: number | null;
   aq10Category: string;
   flagCount: number;
 }

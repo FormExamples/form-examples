@@ -1,4 +1,4 @@
-import type { MRSSeverity, HRTRiskClassification } from './types';
+import type { HRTEvaluation, HRTRiskClassification, MRSResult, MRSSeverity } from './types';
 
 /** Calculate BMI from weight (kg) and height (cm). Returns null if inputs are invalid. */
 export function calculateBMI(weightKg: number | null, heightCm: number | null): number | null {
@@ -32,6 +32,32 @@ export function calculateAge(dob: string): number | null {
   return age;
 }
 
+/** MRS total: "13/44", or "At least 9/44" while items are unanswered. */
+export function mrsTotalLabel(result: MRSResult): string {
+  return result.totalScore === null
+    ? `At least ${result.minimumScore}/44`
+    : `${result.totalScore}/44`;
+}
+
+/** MRS severity of a result: "Moderate Symptoms (9-16)", "At least ..." or "Incomplete". */
+export function mrsResultLabel(result: MRSResult): string {
+  const label = mrsSeverityLabel(result.severity);
+  return result.provisional ? `At least ${label}` : label;
+}
+
+/** Subscale score: "5/16" or "Incomplete". */
+export function subscaleLabel(score: number | null, maximum: number): string {
+  return score === null ? 'Incomplete' : `${score}/${maximum}`;
+}
+
+/** HRT risk classification of a result: "Cautious", "At least Cautious" or "Incomplete". */
+export function riskResultLabel(result: HRTEvaluation): string {
+  if (result.riskClassification === '') return 'Incomplete';
+  return result.riskProvisional
+    ? `At least ${result.riskClassification}`
+    : result.riskClassification;
+}
+
 /** MRS severity label with score range. */
 export function mrsSeverityLabel(severity: MRSSeverity): string {
   switch (severity) {
@@ -40,11 +66,11 @@ export function mrsSeverityLabel(severity: MRSSeverity): string {
     case 'Mild':
       return 'Mild Symptoms (5-8)';
     case 'Moderate':
-      return 'Moderate Symptoms (9-15)';
+      return 'Moderate Symptoms (9-16)';
     case 'Severe':
-      return 'Severe Symptoms (16-44)';
+      return 'Severe Symptoms (17-44)';
     default:
-      return severity;
+      return 'Incomplete';
   }
 }
 
@@ -76,7 +102,7 @@ export function riskClassificationLabel(classification: HRTRiskClassification): 
     case 'Contraindicated':
       return 'Contraindicated - Absolute contraindication(s) present';
     default:
-      return classification;
+      return 'Withheld until every contraindication and caution question is answered';
   }
 }
 

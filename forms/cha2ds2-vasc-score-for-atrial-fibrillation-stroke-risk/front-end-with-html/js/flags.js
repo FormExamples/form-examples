@@ -1,3 +1,5 @@
+import { missingInputs } from './rules.js';
+
 // Flagged-issue detection (red flags). Independent of the total CHA2DS2-VASc
 // score (which the grader produces), this module raises clinician-facing safety
 // flags per spec §5:
@@ -20,18 +22,14 @@
 
 /**
  * @param {AssessmentData} data
- * @param {{ riskBand: 'low'|'intermediate'|'high', cha2ds2VascScore: number }} grade
+ * @param {Pick<import('./types.js').GradingResult, 'riskBand' | 'minimumScore' | 'complete'>} grade
  * @returns {FlaggedIssue[]}
  */
 function detectFlaggedIssues(data, grade) {
   /** @type {FlaggedIssue[]} */
   const flags = [];
 
-  const { riskBand, cha2ds2VascScore } = grade;
-  const chf = data.cardiac.congestiveHeartFailure;
-  const htn = data.cardiac.hypertension;
-  const vasc = data.cardiac.vascularDisease;
-  const dm = data.metabolic.diabetes;
+  const { riskBand, minimumScore, complete } = grade;
   const stroke = data.metabolic.priorStrokeTiaThromboembolism;
   const ageYears = data.identification.ageYears;
   const sex = data.identification.sex;
@@ -42,7 +40,7 @@ function detectFlaggedIssues(data, grade) {
       id: 'F-ANTICOAGULATION-RECOMMENDED-001',
       category: 'anticoagulation-recommended',
       priority: 'high',
-      description: `High CHA2DS2-VASc score (${cha2ds2VascScore} of 9) — oral anticoagulation is recommended unless contraindicated`,
+      description: `High CHA2DS2-VASc score (${complete ? '' : 'at least '}${minimumScore} of 9) — oral anticoagulation is recommended unless contraindicated`,
       suggestedAction:
         'Offer oral anticoagulation (DOAC preferred, or warfarin with good time-in-therapeutic-range) as part of shared decision-making.'
     });
@@ -97,7 +95,7 @@ function detectFlaggedIssues(data, grade) {
   }
 
   // ─── Female sex modifier (LOW) ──────────────────────────────
-  if (sex === 'female' && cha2ds2VascScore === 1) {
+  if (complete && sex === 'female' && minimumScore === 1) {
     flags.push({
       id: 'F-FEMALE-SEX-MODIFIER-001',
       category: 'female-sex-modifier',
@@ -109,20 +107,15 @@ function detectFlaggedIssues(data, grade) {
   }
 
   // ─── Incomplete assessment (LOW) ────────────────────────────
-  const missing = [];
-  if (chf === '') missing.push('congestive heart failure');
-  if (htn === '') missing.push('hypertension');
-  if (vasc === '') missing.push('vascular disease');
-  if (dm === '') missing.push('diabetes');
-  if (stroke === '') missing.push('prior stroke / TIA / thromboembolism');
-  if (ageYears === null) missing.push('age (years)');
-  if (sex === '') missing.push('sex');
+  const missing = missingInputs(data);
   if (missing.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-ASSESSMENT-001',
       category: 'incomplete-assessment',
       priority: 'low',
-      description: `Missing input(s): ${missing.join(', ')} — the score may misstate risk`,
+      description: `Missing input(s): ${missing.join(', ')} — ${
+        riskBand === '' ? 'the risk band is withheld' : 'the score may understate risk'
+      }`,
       suggestedAction:
         'Complete every criterion and re-score.'
     });

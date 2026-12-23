@@ -1,6 +1,7 @@
 import { detectFlags } from './flags.js';
 import { scoreAppropriateness, scoreCompleteness, scorePreanalytical, scoreTriage } from './rules.js';
 import { countSelectedTests } from './types.js';
+import { screenBand, unansweredFlag, unansweredQuestions } from './unanswered.js';
 
 // Four-axis grader for the Urinalysis Test Request.
 //
@@ -55,7 +56,9 @@ function calculateGrade(data) {
 
   // Axis B — preanalytical specimen suitability.
   const preanalytical = scorePreanalytical(data);
-  for (const r of preanalytical.firedRules) firedRules.push(r);
+  const missing = unansweredQuestions(data);
+  const screen = screenBand(preanalytical.band, preanalytical.firedRules, missing);
+  for (const r of screen.firedRules) firedRules.push(r);
 
   // Axis C — completeness.
   const completeness = scoreCompleteness(data);
@@ -67,22 +70,29 @@ function calculateGrade(data) {
 
   const noTestSelected = countSelectedTests(data.tests) === 0;
 
-  const recommendation = deriveRecommendation(
+  const derived = deriveRecommendation(
     appr.band,
-    preanalytical.band,
+    screen.band,
     completeness.percent,
     noTestSelected
   );
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = appr.band === '';
+  const recommendation =
+    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(data, {
-    preanalyticalBand: preanalytical.band
+    preanalyticalBand: screen.band
   });
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore: appr.score,
     appropriatenessBand: appr.band,
-    preanalyticalBand: preanalytical.band,
-    fastingOrSpecimen: preanalytical.note,
+    preanalyticalBand: screen.band,
+    provisional: screen.provisional,
+    fastingOrSpecimen: open ? 'Specimen handling not assessed: questions are unanswered.' : preanalytical.note,
     completenessPercent: completeness.percent,
     triageTier: triage.tier,
     targetTimeframe: triage.targetTimeframe,

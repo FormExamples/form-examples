@@ -1825,6 +1825,19 @@ components:
           type: string
           maxLength: 1000
           description: Relevant cardiac and other medications.
+        suspectedEndocarditis:
+          type: boolean
+          description: Whether infective endocarditis is suspected.
+        severeSymptomaticValve:
+          type: boolean
+          description: Whether the patient has severe symptomatic valve disease.
+        acuteHeartFailure:
+          type: boolean
+          description: Whether the patient has acute heart failure.
+        screenComplete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not
+            apply.
         urgency:
           type: string
           enum:
@@ -1868,6 +1881,10 @@ components:
       - previousEcho
       - onCardiotoxicChemotherapy
       - relevantMedications
+      - suspectedEndocarditis
+      - severeSymptomaticValve
+      - acuteHeartFailure
+      - screenComplete
       - urgency
       - supervisingConsultant
       - requesterContact
@@ -2058,7 +2075,7 @@ components:
           description: Foreign key to the parent grade.
         ruleId:
           type: string
-          maxLength: 40
+          maxLength: 80
           description: Stable rule identifier (e.g. R-APPROP-MURMUR-01).
         axis:
           type: string

@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { countUnansweredAsrs } from './utils';
 
 /**
  * Detects additional flags that should be highlighted for the clinician,
@@ -168,6 +169,17 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'History',
       message: `Previous ADHD diagnosis: ${data.socialSupport.previousDiagnosisDetails || 'details not specified'}`,
       priority: 'low'
+    });
+  }
+
+  // ─── Unanswered questions ──────────────────────────────
+  const unanswered = countUnansweredAsrs(data);
+  if (unanswered > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete Questionnaire',
+      message: `${unanswered} of 18 ASRS questions unanswered - scores that need them are withheld`,
+      priority: 'medium'
     });
   }
 

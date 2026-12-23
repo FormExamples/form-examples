@@ -73,7 +73,7 @@ This document provides test scenarios, expected outcomes, and procedures for val
 | Input        | Expected Score | Notes                    |
 |--------------|---------------|--------------------------|
 | Alert        | 0             | Normal consciousness     |
-| Confusion    | 3             | CVPU (non-alert)         |
+| New confusion | 3            | CVPU (non-alert)         |
 | Voice        | 3             | CVPU (non-alert)         |
 | Pain         | 3             | CVPU (non-alert)         |
 | Unresponsive | 3             | CVPU (non-alert)         |
@@ -90,8 +90,8 @@ This document provides test scenarios, expected outcomes, and procedures for val
 | 38.0  | 0             | Upper bound 36.1-38.0|
 | 38.1  | 1             | Transition 0->1   |
 | 39.0  | 1             | Upper bound 38.1-39.0|
-| 39.1  | 3             | Transition 1->3   |
-| 40.0  | 3             | Above upper bound |
+| 39.1  | 2             | Transition 1->2   |
+| 40.0  | 2             | Above upper bound |
 
 #### Supplemental Oxygen
 
@@ -132,7 +132,7 @@ Expected clinical response: Low risk. Routine monitoring.
 
 Expected clinical response: Medium risk. Urgent review.
 
-#### Scenario C: Severe Derangement (Score 12)
+#### Scenario C: Severe Derangement (Score 18)
 
 | Parameter         | Value       | Sub-score |
 |-------------------|-------------|-----------|
@@ -194,7 +194,7 @@ Expected clinical response: Low-Medium risk (single parameter score of 3). Urgen
 ### Flag 3: Single Parameter Score 3
 
 - **Input**: Consciousness = "Voice" (score 3), all others normal (aggregate 3)
-- **Expected**: `news2-single-param-3` flag raised, priority Warning
+- **Expected**: `news2-single-3` flag raised, priority Warning
 - **Verify**: Flag clears when consciousness returns to "Alert"
 
 ### Flag 4: Safeguarding Concern
@@ -257,14 +257,20 @@ Expected clinical response: Low-Medium risk (single parameter score of 3). Urgen
 ### All Null Vitals
 
 - **Input**: All vital sign fields are `null`
-- **Expected**: NEWS2 score is `null` (not calculable). No NEWS2-related flags are raised. The UI displays a message indicating insufficient data for scoring.
+- **Expected**: NEWS2 score is `null` (not calculable). The only NEWS2 flag is `news2-incomplete`. The UI shows "Incomplete".
 - **Rationale**: Partial or absent vital signs should not produce a misleading score of 0.
 
 ### Single Vital Entry
 
 - **Input**: Only `heartRate` = 45 is entered; all other vitals are `null`
-- **Expected**: NEWS2 score is `null` (insufficient parameters). Individual parameter sub-score for pulse would be 1, but the aggregate is not computed.
+- **Expected**: NEWS2 score is `null` (insufficient parameters). The pulse sub-score is 1, but no aggregate or response is given.
 - **Rationale**: A valid NEWS2 requires all seven parameters.
+
+### Partial Set That Already Scores High
+
+- **Input**: Only `respiratoryRate` = 28 is entered; all other vitals are `null`
+- **Expected**: Clinical response = Low-Medium, total = 3, both shown as provisional ("At least 3"). `news2-single-3` and `news2-incomplete` are raised.
+- **Rationale**: An incomplete set must never hide a raised result.
 
 ### Maximum Scores
 

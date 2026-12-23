@@ -1,8 +1,9 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  twoLevelBandLabel,
-  threeLevelBandLabel,
+  totalLabel,
+  gradedTwoLevelBandLabel,
+  gradedThreeLevelBandLabel,
   recommendedInvestigationLabel,
   priorityLabel,
   careSettingLabel,
@@ -66,14 +67,14 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `Wells score: ${result.wellsScore}`,
+        text: `Wells score: ${totalLabel(result.wellsScore, result.complete)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `${twoLevelBandLabel(result.twoLevelBand)}  •  ${threeLevelBandLabel(result.threeLevelBand)}`,
+        text: `${gradedTwoLevelBandLabel(result.twoLevelBand, result.complete)}  •  ${gradedThreeLevelBandLabel(result.threeLevelBand, result.complete)}`,
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',

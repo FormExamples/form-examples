@@ -4,7 +4,8 @@
 
 export type YesNo = 'yes' | 'no' | '';
 export type Sex = 'male' | 'female' | 'other' | '';
-export type Severity = 'mild' | 'moderate' | 'severe' | 'critical';
+/** CMAI band; '' while unanswered items could still raise the lowest band. */
+export type Severity = 'mild' | 'moderate' | 'severe' | 'critical' | '';
 
 export type CognitiveImpairment = 'none' | 'mild' | 'moderate' | 'severe' | '';
 export type DementiaStage = 'normal' | 'mild' | 'moderate' | 'severe' | '';
@@ -34,8 +35,12 @@ export interface CognitiveStatus {
 /** Map of CMAI item id (`cmai01`..`cmai29`) -> 1..7 score. 0 means unanswered. */
 export type CMAIResponses = Record<string, number>;
 
-/** A single NPI domain rating: frequency 0..4, severity 0..3 (0 = unanswered). */
+/**
+ * A single NPI domain rating: the screening answer, then frequency 1..4 and
+ * severity 1..3 when the symptom is present (0 = unanswered).
+ */
 export interface NPIDomainScore {
+  present: YesNo;
   frequency: number;
   severity: number;
 }
@@ -177,15 +182,22 @@ export interface AdditionalFlag {
 export interface NPIDomainResult {
   key: string;
   label: string;
-  score: number;
+  /** 0-12, or `null` while the domain is unanswered. */
+  score: number | null;
   frequency: number;
   severity: number;
 }
 
 export interface GradingResult {
-  cmaiScore: number;
-  npiScore: number;
+  /** 29-203, or `null` until all 29 items are rated. */
+  cmaiScore: number | null;
+  /** The lowest total still possible, counting unanswered items as 1. */
+  cmaiLowestTotal: number;
+  /** 0-144, or `null` until all 12 domains are answered. */
+  npiScore: number | null;
   severity: Severity;
+  /** The band is already reached although CMAI items are unanswered. */
+  provisional: boolean;
   cmaiAnsweredCount: number;
   npiAnsweredCount: number;
   npiPerDomain: NPIDomainResult[];

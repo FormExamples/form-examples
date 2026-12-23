@@ -77,6 +77,10 @@ endoscopy, but NICE recommends the Glasgow-Blatchford score for that first
 decision. Regardless of the total, shock and high-risk endoscopic stigmata are
 independent prompts to escalate.
 
+**Partly answered forms.** The totals and a low band are shown only when every
+scored item is answered; until then the result is "Incomplete". A higher band
+that is already certain is shown as "at least".
+
 ## Assessment steps
 
 Completed in order on a single continuous single-page wizard. Clinical

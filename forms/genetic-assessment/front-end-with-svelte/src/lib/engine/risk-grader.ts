@@ -1,5 +1,5 @@
 import type { AssessmentData, FiredRule, RiskLevel, GradingResult } from './types';
-import { riskRules } from './risk-rules';
+import { missingRiskAnswers, riskRules } from './risk-rules';
 import { riskCategory } from './utils';
 import { detectAdditionalFlags } from './flagged-issues';
 
@@ -10,11 +10,8 @@ import { detectAdditionalFlags } from './flagged-issues';
  * the wizard, report, and dashboard.
  */
 export function calculateGrade(data: AssessmentData): GradingResult {
-  const { riskScore, riskLevel, firedRules } = calculateRisk(data);
   return {
-    riskScore,
-    riskLevel,
-    firedRules,
+    ...calculateRisk(data),
     additionalFlags: detectAdditionalFlags(data),
     timestamp: new Date().toISOString()
   };
@@ -31,8 +28,10 @@ export function calculateGrade(data: AssessmentData): GradingResult {
  *   6+   = High Risk (urgent genetic counseling referral)
  */
 export function calculateRisk(data: AssessmentData): {
-  riskScore: number;
+  riskScore: number | null;
+  minimumScore: number;
   riskLevel: RiskLevel;
+  provisional: boolean;
   firedRules: FiredRule[];
 } {
   const firedRules: FiredRule[] = [];
@@ -323,7 +322,16 @@ export function calculateRisk(data: AssessmentData): {
     riskScore += rule.weight;
   }
 
-  const riskLevel = riskCategory(riskScore);
+  // An unanswered item can only add to the score, so a raised level already stands.
+  const complete = missingRiskAnswers(data).length === 0;
+  const level = riskCategory(riskScore);
+  const riskLevel = level === 'Low' && !complete ? '' : level;
 
-  return { riskScore, riskLevel, firedRules };
+  return {
+    riskScore: complete ? riskScore : null,
+    minimumScore: riskScore,
+    riskLevel,
+    provisional: !complete && riskLevel === 'Moderate',
+    firedRules
+  };
 }

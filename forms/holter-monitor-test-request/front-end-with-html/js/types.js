@@ -46,6 +46,7 @@ function emptyRequest() {
     cardiac: {
       knownArrhythmia: '',
       recentStrokeTia: false,
+      screenComplete: false,
       relevantMedications: ''
     },
     triage: {

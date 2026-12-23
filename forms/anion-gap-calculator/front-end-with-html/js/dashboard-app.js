@@ -18,7 +18,7 @@ let assessments = [];
 const filters = {
   search: '',
   setting: '',         // '' | 'emergency-department' | 'ward' | ...
-  classification: '',  // '' | 'low' | 'normal' | 'high' | 'very-high' | 'unknown'
+  classification: '',  // '' | 'low' | 'normal' | 'high' | 'very-high' | 'incomplete'
   raised: ''           // '' | 'yes' | 'no'
 };
 
@@ -41,13 +41,12 @@ const columns = [
 ];
 
 // Rank used when sorting the classification column so the bands order from
-// low gap to very high, with unknown last, regardless of locale.
+// low gap to very high, with incomplete last, regardless of locale.
 const classificationRank = {
   'low': 0,
   'normal': 1,
   'high': 2,
-  'very-high': 3,
-  'unknown': 4
+  'very-high': 3
 };
 
 const settingLabels = {
@@ -62,8 +61,7 @@ const classificationLabels = {
   'low': 'Low',
   'normal': 'Normal',
   'high': 'High',
-  'very-high': 'Very high',
-  'unknown': 'Unknown'
+  'very-high': 'Very high'
 };
 
 // ----------------------------------------------------------------------
@@ -91,7 +89,7 @@ function classificationClass(classification) {
 }
 
 function classificationLabel(classification) {
-  return classificationLabels[classification] || 'N/A';
+  return classificationLabels[classification] || 'Incomplete';
 }
 
 function settingLabel(setting) {
@@ -128,7 +126,7 @@ function matchesFilters(row) {
     if (!matches) return false;
   }
   if (filters.setting && row.careSetting !== filters.setting) return false;
-  if (filters.classification && row.classification !== filters.classification) return false;
+  if (filters.classification && (row.classification || 'incomplete') !== filters.classification) return false;
   if (filters.raised === 'yes' && !row.raisedFlag) return false;
   if (filters.raised === 'no' && row.raisedFlag) return false;
   return true;

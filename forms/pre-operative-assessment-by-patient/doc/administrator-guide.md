@@ -6,7 +6,7 @@ This guide covers system configuration, rule customization, audit capabilities, 
 
 The Pre-Operative Assessment system is a web application that:
 - Presents a 16-step health questionnaire to patients
-- Evaluates responses against 42 ASA grading rules
+- Evaluates responses against 43 ASA grading rules
 - Generates 20+ safety flags for the anaesthetist
 - Produces an on-screen report and downloadable PDF
 
@@ -67,7 +67,7 @@ Each ASA rule in `src/lib/engine/asa-rules.ts` is a JavaScript object:
 
 ```typescript
 {
-    id: 'CV-011',
+    id: 'CV-012',
     system: 'Cardiovascular',
     description: 'Severe aortic stenosis',
     grade: 4,

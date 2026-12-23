@@ -1,7 +1,27 @@
 import type { AssessmentData, FiredRule, GradingResult } from './types';
-import { copmActivities } from './copm-rules';
+import { copmActivities, listedActivities } from './copm-rules';
 import { copmPerformanceCategory } from './utils';
 import { detectAdditionalFlags } from './flagged-issues';
+
+/**
+ * One scale's mean and category. While a listed activity is unrated there is no mean: it is
+ * counted as 10, the best rating, and the category shown is the least severe still possible.
+ */
+function gradeScale(
+  total: number,
+  rated: number,
+  listed: number
+): { score: number | null; category: string } {
+  if (listed === 0) return { score: null, category: 'Incomplete' };
+  const mean = Math.round(((total + 10 * (listed - rated)) / listed) * 10) / 10;
+  const category = copmPerformanceCategory(mean);
+  if (rated === listed) return { score: mean, category };
+  if (category === 'Good performance') return { score: null, category: 'Incomplete' };
+  return {
+    score: null,
+    category: category === 'Moderate concerns' ? 'At least moderate concerns' : category
+  };
+}
 
 /**
  * Pure function: calculates the COPM scores from patient assessment data.
@@ -20,8 +40,8 @@ import { detectAdditionalFlags } from './flagged-issues';
  *     > 7  = Good satisfaction
  */
 export function calculateCOPM(data: AssessmentData): {
-  performanceScore: number;
-  satisfactionScore: number;
+  performanceScore: number | null;
+  satisfactionScore: number | null;
   performanceCategoryLabel: string;
   satisfactionCategoryLabel: string;
   firedRules: FiredRule[];
@@ -95,17 +115,15 @@ export function calculateCOPM(data: AssessmentData): {
     }
   }
 
-  const performanceScore = perfCount > 0 ? Math.round((perfTotal / perfCount) * 10) / 10 : 0;
-  const satisfactionScore = satCount > 0 ? Math.round((satTotal / satCount) * 10) / 10 : 0;
-
-  const performanceCategoryLabel = copmPerformanceCategory(performanceScore);
-  const satisfactionCategoryLabel = copmPerformanceCategory(satisfactionScore);
+  const listed = listedActivities(data).filter(Boolean).length;
+  const performance = gradeScale(perfTotal, perfCount, listed);
+  const satisfaction = gradeScale(satTotal, satCount, listed);
 
   return {
-    performanceScore,
-    satisfactionScore,
-    performanceCategoryLabel,
-    satisfactionCategoryLabel,
+    performanceScore: performance.score,
+    satisfactionScore: satisfaction.score,
+    performanceCategoryLabel: performance.category,
+    satisfactionCategoryLabel: satisfaction.category,
     firedRules
   };
 }

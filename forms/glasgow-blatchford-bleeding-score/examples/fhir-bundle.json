@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:glasgow-blatchford-bleeding-score",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:glasgow-blatchford-bleeding-score",
                   "code": "name",
                   "display": "Name"
                 }
@@ -259,7 +247,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Glasgow Blatchford Bleeding Score grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Blood Urea Points: 1; Haemoglobin Points: 1; Systolic Blood Pressure Points: 1; Pulse Point: 1; Melaena Point: 1; Syncope Point: 1; Hepatic Disease Point: 1; Cardiac Failure Point: 1; Total Score: 5; Risk Band: very-low; Recommended Management: Example Recommended Management"
+        "summary": "Blood Urea Points: 1; Haemoglobin Points: 1; Systolic Blood Pressure Points: 1; Pulse Point: 1; Melaena Point: 1; Syncope Point: 1; Hepatic Disease Point: 1; Cardiac Failure Point: 1; Total Score: 5; Risk Band: very-low; Recommended Management: Example Recommended Management"
       }
     },
     {

@@ -4,13 +4,13 @@ A conditionally rendered ordered list of guided walkthrough steps, rendered as a
 
 ## What it is
 
-`TourList` is a headless Svelte 5 component that renders an ordered list when `active` is true. It is designed to hold `TourListItem` children representing each step of a guided walkthrough. Use it inside a `Tour` or as a standalone list.
+`TourList` is a headless Svelte 5 component that renders an `<ol>` styled as a dialog when `active` is true. It is designed to hold `TourListItem` children representing each step of a guided walkthrough. It may be used as the child of a `Tour` wrapper or directly as its own dialog container.
 
 ## What it does
 
 - When `active` is true, renders `<ol class="tour-list {className}" aria-label={label} tabindex="-1">`.
 - When `active` is false, renders nothing.
-- Escape closes a standalone list. Inside a `Tour`, the outer dialog handles dismissal, so cancelling Escape keeps the steps visible. A supplied `onkeydown` can cancel with `preventDefault()`.
+- Listens for `Escape` and sets `active = false`.
 - Binds `active` via `$bindable`.
 - Renders the `children` snippet inside — typically `TourListItem` elements.
 - Spreads additional HTML attributes onto the `<ol>`.

@@ -97,6 +97,8 @@ export interface SymptomsSection {
   witnessedApnoeas: boolean;
   occupationalDriver: boolean;
   cardiovascularDisease: boolean;
+  /** Every question behind the priority band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
 }
 
 /** Triage details. */
@@ -158,10 +160,12 @@ export interface Flag {
 /** The computed four-axis vetting grade. */
 export interface GradingResult {
   // Axis A
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   // Axis B
   priorityBand: PriorityBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   // Axis C
   completenessPercent: number;
   // Axis D
@@ -192,7 +196,7 @@ export interface RequestRow {
   studyType: StudyType;
   primaryIndication: Indication;
   referralDate: string;
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   priorityBand: PriorityBand;
   completenessPercent: number;

@@ -1,4 +1,6 @@
-import { calculateMaturity } from './engine.js';
+import { calculateMaturity } from './composite-grader.js';
+import { createEmptyChecklist } from './factory.js';
+import { bandText, maturityText, percentText } from './utils.js';
 import { ALL_ITEMS, PRACTICES_ITEMS, SECTION_LABEL, STAKEHOLDERS_ITEMS, TEAMS_ITEMS } from './items.js';
 
 // Agile Checklist — single-page wizard (vanilla JS, Lily-classes contract).
@@ -49,35 +51,6 @@ const YES_NO_NA = [
 
 const STORAGE_KEY = 'agile-checklist:v1';
 
-function emptyAnswers() {
-  const a = {};
-  ALL_ITEMS.forEach(function (i) { a[i.id] = ''; });
-  return a;
-}
-
-function emptyState() {
-  return {
-    respondent: {
-      fullName: '',
-      email: '',
-      role: '',
-      yearsInAgile: null,
-      teamName: '',
-      organisationName: '',
-      assessmentDate: '',
-      assessmentPeriod: '',
-    },
-    answers: emptyAnswers(),
-    actionPlan: {
-      topAction1: '',
-      topAction2: '',
-      topAction3: '',
-      coachNotes: '',
-      overallNotes: '',
-    },
-  };
-}
-
 function safeLs() {
   try { return window.localStorage; } catch (_) { return null; }
 }
@@ -89,7 +62,7 @@ function loadDraft() {
   if (!raw) return null;
   try {
     const parsed = JSON.parse(raw);
-    const fresh = emptyState();
+    const fresh = createEmptyChecklist();
     return {
       savedAt: parsed.savedAt || '',
       data: {
@@ -138,7 +111,7 @@ function setSavedLabel(iso) {
   } catch (_) { el.textContent = ''; }
 }
 
-let state = emptyState();
+let state = createEmptyChecklist();
 let draftRestored = false;
 const restored = loadDraft();
 if (restored) {
@@ -699,6 +672,7 @@ function buildCsv(result) {
     lines.push(['respondent', k, state.respondent[k]].map(csvEsc).join(','));
   });
   lines.push(['summary', 'maturity', result.maturity].map(csvEsc).join(','));
+  lines.push(['summary', 'maturityIsUpperLimit', result.provisional ? 'yes' : 'no'].map(csvEsc).join(','));
   lines.push(['summary', 'overallPercent',
     result.overallPercent === null ? '' : result.overallPercent.toFixed(0)].map(csvEsc).join(','));
   lines.push(['summary', 'teamsPercent',
@@ -744,28 +718,20 @@ function downloadCsv(filename, csv) {
 // Report
 // ----------------------------------------------------------------------
 
-function maturityLabel(m) {
-  return m.toUpperCase().replace(/-/g, ' ');
-}
-
-function pctOrDash(p) {
-  return p === null ? '—' : p.toFixed(0) + '%';
-}
-
 function renderReport() {
-  const result = calculateMaturity(state.answers);
+  const result = calculateMaturity(state);
   const reportEl = document.getElementById('report');
   if (!reportEl) return;
 
   const bannerHtml =
     '<div class="maturity-banner maturity-' + esc(result.maturity) + '">' +
-      '<p><strong>Composite maturity: </strong>' + esc(maturityLabel(result.maturity)) + '</p>' +
-      '<p><strong>Overall: </strong>' + esc(pctOrDash(result.overallPercent)) + ' yes' +
+      '<p><strong>Composite maturity: </strong>' + esc(maturityText(result.maturity, result.provisional)) + '</p>' +
+      '<p><strong>Overall: </strong>' + esc(percentText(result.overallPercent, result.missingItems.length)) +
         ' (' + result.answeredCount + '/' + ALL_ITEMS.length + ' answered)</p>' +
       '<p><strong>Sections: </strong>' +
-        'Teams ' + esc(pctOrDash(result.teams.percent)) + ' (' + esc(result.teams.band) + ')  ·  ' +
-        'Stakeholders ' + esc(pctOrDash(result.stakeholders.percent)) + ' (' + esc(result.stakeholders.band) + ')  ·  ' +
-        'Practices ' + esc(pctOrDash(result.practices.percent)) + ' (' + esc(result.practices.band) + ')' +
+        'Teams ' + esc(percentText(result.teams.percent, result.teams.unansweredCount)) + ' (' + esc(bandText(result.teams.band, result.teams.provisional)) + ')  ·  ' +
+        'Stakeholders ' + esc(percentText(result.stakeholders.percent, result.stakeholders.unansweredCount)) + ' (' + esc(bandText(result.stakeholders.band, result.stakeholders.provisional)) + ')  ·  ' +
+        'Practices ' + esc(percentText(result.practices.percent, result.practices.unansweredCount)) + ' (' + esc(bandText(result.practices.band, result.practices.provisional)) + ')' +
       '</p>' +
       (result.additionalFlags.length
         ? '<ul class="flag-list">' +
@@ -845,7 +811,7 @@ function renderForm() {
 
 function resetAll() {
   if (!confirm('Clear all answers and start a fresh assessment?')) return;
-  state = emptyState();
+  state = createEmptyChecklist();
   clearDraft();
   hideDraftBanner();
   const out = document.getElementById('report');

@@ -15,7 +15,7 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  nihssScore: number;
+  nihssScore: number | null;
   nihssSeverity: string;
   mrsScore: number | null;
   anticoagulantFlag: boolean;

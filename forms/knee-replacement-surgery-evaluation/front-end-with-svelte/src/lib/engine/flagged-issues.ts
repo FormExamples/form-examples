@@ -18,6 +18,8 @@ export interface FlagContext {
   candidacy: Candidacy;
   maxKellgrenLawrenceGrade: number | null;
   age: number | null;
+  /** Published numbers of the score items with no answer. */
+  unansweredItems: number[];
 }
 
 const SURGICAL_RECOMMENDATIONS = ['total-knee-replacement', 'partial-knee-replacement'];
@@ -119,6 +121,26 @@ export function detectFlags(
       'high',
       `The patient is ${age} years old; the Oxford Knee Score is not validated below 16 years.`,
       'Refer to a paediatric orthopaedic pathway. Treat the score on this report as invalid.'
+    );
+  }
+
+  // --- Unanswered questions -------------------------------------------------
+  const missing: string[] = [];
+  if (context.unansweredItems.length > 0) {
+    missing.push(
+      `${context.unansweredItems.length} of 12 Oxford Knee Score items (${context.unansweredItems.join(', ')})`
+    );
+  }
+  if (data.conservative.conservativeMeasuresExhausted === '') {
+    missing.push('whether conservative measures are exhausted');
+  }
+  if (missing.length > 0) {
+    push(
+      'F-INCOMPLETE-001',
+      'other',
+      'medium',
+      `Not answered: ${missing.join('; ')}.`,
+      'Complete these before relying on the Oxford Knee Score or the candidacy recommendation.'
     );
   }
 

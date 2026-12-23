@@ -1,0 +1,12 @@
+ALTER TABLE "padua_venous_thromboembolism_risk_assessment_grade_rules" DROP CONSTRAINT IF EXISTS "padua_venous_thromboembolism_risk_assessment_grade_rul_569f687b";
+UPDATE "padua_venous_thromboembolism_risk_assessment_grade_rules" SET "factor" = 'active-cancer' WHERE "factor" = 'activeCancer';
+UPDATE "padua_venous_thromboembolism_risk_assessment_grade_rules" SET "factor" = 'previous-vte' WHERE "factor" = 'previousVte';
+UPDATE "padua_venous_thromboembolism_risk_assessment_grade_rules" SET "factor" = 'reduced-mobility' WHERE "factor" = 'reducedMobility';
+UPDATE "padua_venous_thromboembolism_risk_assessment_grade_rules" SET "factor" = 'known-thrombophilia' WHERE "factor" = 'knownThrombophilia';
+UPDATE "padua_venous_thromboembolism_risk_assessment_grade_rules" SET "factor" = 'recent-trauma-or-surgery' WHERE "factor" = 'recentTraumaOrSurgery';
+UPDATE "padua_venous_thromboembolism_risk_assessment_grade_rules" SET "factor" = 'elderly-age' WHERE "factor" = 'elderlyAge';
+UPDATE "padua_venous_thromboembolism_risk_assessment_grade_rules" SET "factor" = 'heart-or-respiratory-failure' WHERE "factor" = 'heartOrRespiratoryFailure';
+UPDATE "padua_venous_thromboembolism_risk_assessment_grade_rules" SET "factor" = 'acute-mi-or-ischaemic-stroke' WHERE "factor" = 'acuteMiOrIschaemicStroke';
+UPDATE "padua_venous_thromboembolism_risk_assessment_grade_rules" SET "factor" = 'acute-infection-or-rheumatological' WHERE "factor" = 'acuteInfectionOrRheumatological';
+UPDATE "padua_venous_thromboembolism_risk_assessment_grade_rules" SET "factor" = 'ongoing-hormonal-treatment' WHERE "factor" = 'ongoingHormonalTreatment';
+ALTER TABLE "padua_venous_thromboembolism_risk_assessment_grade_rules" ADD CONSTRAINT "padua_venous_thromboembolism_risk_assessment_grade_rul_569f687b" CHECK (factor IN ( 'active-cancer', 'previous-vte', 'reduced-mobility', 'known-thrombophilia', 'recent-trauma-or-surgery', 'elderly-age', 'heart-or-respiratory-failure', 'acute-mi-or-ischaemic-stroke', 'acute-infection-or-rheumatological', 'obesity', 'ongoing-hormonal-treatment', 'band' )) NOT VALID;

@@ -1,222 +1,148 @@
 import { describe, it, expect } from 'vitest';
-import { calculateDonorGrade } from './donor-grader';
-import type { AssessmentData } from './types';
+import { SCORED_ITEMS } from './completeness.js';
+import { gradeDonor } from './donor-grader.js';
+import { createDefaultAssessment } from './factory.js';
+import type { AssessmentData } from './types.js';
 
-/** A blank assessment built inline (no store import — keeps vitest free of $app). */
-function base(): AssessmentData {
-  return {
-    demographics: {
-      firstName: '',
-      lastName: '',
-      dateOfBirth: '',
-      sex: '',
-      weight: null,
-      height: null,
-      bmi: null
-    },
-    donorRegistrationHlaTyping: {
-      donorRegistry: '',
-      donorRegistryId: '',
-      registrationDate: '',
-      donationType: '',
-      recipientRelationship: '',
-      hlaA: '',
-      hlaB: '',
-      hlaC: '',
-      hlaDrb1: '',
-      hlaDqb1: '',
-      hlaDpb1: '',
-      hlaMatchLevel: '',
-      crossmatchResult: '',
-      previousDonation: '',
-      previousDonationDetails: ''
-    },
-    medicalHistory: {
-      hasAutoimmuneDisease: '',
-      autoimmuneDetails: '',
-      hasMalignancy: '',
-      malignancyDetails: '',
-      hasCardiovascularDisease: '',
-      cardiovascularDetails: '',
-      hasRespiratoryDisease: '',
-      respiratoryDetails: '',
-      hasRenalDisease: '',
-      renalDetails: '',
-      hasHepaticDisease: '',
-      hepaticDetails: '',
-      hasBleedingDisorder: '',
-      bleedingDisorderDetails: '',
-      hasNeurologicalCondition: '',
-      neurologicalDetails: '',
-      currentMedications: '',
-      drugAllergies: '',
-      previousSurgery: '',
-      surgeryDetails: ''
-    },
-    physicalExamination: {
-      bpSystolic: null,
-      bpDiastolic: null,
-      heartRate: null,
-      temperature: null,
-      respiratoryRate: null,
-      oxygenSaturation: null,
-      generalAppearance: '',
-      cardiovascularExamination: '',
-      cardiovascularFindings: '',
-      respiratoryExamination: '',
-      respiratoryFindings: '',
-      abdominalExamination: '',
-      abdominalFindings: '',
-      venousAccessAssessment: '',
-      posteriorIliacCrestAssessment: ''
-    },
-    haematologicalAssessment: {
-      haemoglobin: null,
-      whiteCellCount: null,
-      plateletCount: null,
-      neutrophilCount: null,
-      lymphocyteCount: null,
-      haematocrit: null,
-      mcv: null,
-      bloodGroup: '',
-      coagulationScreen: '',
-      coagulationDetails: '',
-      ferritin: null,
-      creatinine: null,
-      liverFunction: '',
-      liverFunctionDetails: ''
-    },
-    infectiousDiseaseScreening: {
-      hivStatus: '',
-      hepatitisBSurfaceAntigen: '',
-      hepatitisBCoreAntibody: '',
-      hepatitisCAbntibody: '',
-      htlvStatus: '',
-      syphilisScreen: '',
-      cmvStatus: '',
-      ebvStatus: '',
-      toxoplasmaStatus: '',
-      tuberculosisScreen: '',
-      recentTravel: '',
-      travelDetails: '',
-      recentInfection: '',
-      infectionDetails: '',
-      vaccinationUpToDate: ''
-    },
-    anaestheticAssessment: {
-      asaGrade: '',
-      previousAnaesthetic: '',
-      anaestheticComplications: '',
-      complicationDetails: '',
-      familyAnaestheticProblems: '',
-      familyProblemDetails: '',
-      mallampatiScore: '',
-      airwayConcerns: '',
-      airwayDetails: '',
-      nilByMouthConfirmed: '',
-      smokingStatus: '',
-      alcoholUse: '',
-      anaestheticPlan: ''
-    },
-    collectionMethodAssessment: {
-      preferredMethod: '',
-      recipientPreference: '',
-      finalCollectionMethod: '',
-      gcsfEligible: '',
-      gcsfContraindications: '',
-      venousAccessSuitableForApheresis: '',
-      centralLineRequired: '',
-      estimatedDonorWeightKg: null,
-      targetCd34Dose: null,
-      estimatedCollectionDays: null,
-      boneMarrowHarvestVolumeMl: null,
-      autologousBloodDonation: ''
-    },
-    psychologicalReadiness: {
-      understandsProcedure: '',
-      understandsRisks: '',
-      voluntaryDecision: '',
-      coercionConcerns: '',
-      coercionDetails: '',
-      anxietyAboutProcedure: '',
-      previousPsychologicalIssues: '',
-      psychologicalIssueDetails: '',
-      supportNetwork: '',
-      timeOffWorkArranged: '',
-      donorAdvocateConsulted: '',
-      willingToProceed: ''
-    },
-    consentEligibility: {
-      informedConsentGiven: '',
-      consentFormSigned: '',
-      consentDate: '',
-      witnessName: '',
-      witnessRole: '',
-      informationLeafletProvided: '',
-      questionsAnswered: '',
-      eligibilityDecision: '',
-      eligibilityConditions: '',
-      deferralReason: '',
-      deferralDuration: '',
-      assessorName: '',
-      assessorRole: '',
-      assessmentDate: ''
-    }
-  };
+/** A healthy, fully matched donor with every scored answer given. */
+function ideal(): AssessmentData {
+  const d = createDefaultAssessment();
+  d.demographics.dateOfBirth = '1995-05-15';
+  Object.assign(d.donorRegistrationHlaTyping, {
+    hlaMatchLevel: '10-of-10',
+    crossmatchResult: 'negative'
+  });
+  for (const key of Object.keys(d.medicalHistory)) {
+    if (key.startsWith('has')) Object.assign(d.medicalHistory, { [key]: 'no' });
+  }
+  Object.assign(d.physicalExamination, {
+    generalAppearance: 'well',
+    cardiovascularExamination: 'normal',
+    respiratoryExamination: 'normal',
+    oxygenSaturation: 99,
+    posteriorIliacCrestAssessment: 'suitable'
+  });
+  Object.assign(d.haematologicalAssessment, {
+    haemoglobin: 14,
+    plateletCount: 250,
+    coagulationScreen: 'normal',
+    liverFunction: 'normal',
+    creatinine: 70
+  });
+  Object.assign(d.infectiousDiseaseScreening, {
+    hivStatus: 'negative',
+    hepatitisBSurfaceAntigen: 'negative',
+    hepatitisBCoreAntibody: 'negative',
+    hepatitisCAbntibody: 'negative',
+    htlvStatus: 'negative',
+    syphilisScreen: 'negative',
+    tuberculosisScreen: 'negative',
+    recentInfection: 'no'
+  });
+  Object.assign(d.anaestheticAssessment, {
+    asaGrade: 'I',
+    previousAnaesthetic: 'no',
+    mallampatiScore: 'I',
+    familyAnaestheticProblems: 'no'
+  });
+  Object.assign(d.collectionMethodAssessment, {
+    finalCollectionMethod: 'pbsc',
+    gcsfEligible: 'yes',
+    venousAccessSuitableForApheresis: 'yes',
+    centralLineRequired: 'no'
+  });
+  Object.assign(d.psychologicalReadiness, {
+    understandsProcedure: 'yes',
+    understandsRisks: 'yes',
+    voluntaryDecision: 'yes',
+    coercionConcerns: 'no',
+    anxietyAboutProcedure: 'none',
+    willingToProceed: 'yes'
+  });
+  return d;
 }
 
-describe('calculateDonorGrade', () => {
-  it('grades an ideal donor as suitable / low risk', () => {
-    const d = base();
-    d.donorRegistrationHlaTyping.hlaMatchLevel = '10-of-10';
-    d.anaestheticAssessment.asaGrade = 'I';
-    const g = calculateDonorGrade(d);
-    expect(g.overallRisk).toBe('low');
-    expect(g.eligibility).toBe('suitable');
+describe('gradeDonor', () => {
+  it('calls a fully assessed, healthy, matched donor suitable', () => {
+    expect(gradeDonor(ideal())).toMatchObject({
+      eligibility: 'suitable',
+      suggestedEligibility: 'suitable',
+      overallRisk: 'low',
+      provisional: false,
+      missingItems: [],
+      additionalFlags: []
+    });
   });
 
-  it('fires HLA and anaesthetic rules and derives moderate risk for a 9/10 ASA II donor', () => {
-    const d = base();
+  it('withholds the band on a blank form', () => {
+    const g = gradeDonor(createDefaultAssessment());
+    expect(g).toMatchObject({ eligibility: '', suggestedEligibility: '', overallRisk: '' });
+    expect(g.missingItems).toHaveLength(SCORED_ITEMS.length);
+    expect(g.additionalFlags.map((f) => f.id)).toEqual(['FLAG-INCOMPLETE']);
+  });
+
+  it('does not call a donor suitable while one screen is pending', () => {
+    const d = ideal();
+    d.infectiousDiseaseScreening.hivStatus = 'pending';
+    expect(gradeDonor(d)).toMatchObject({
+      eligibility: '',
+      overallRisk: '',
+      missingItems: ['HIV']
+    });
+  });
+
+  it('shows a raised risk at once, as provisional', () => {
+    const d = createDefaultAssessment();
     d.donorRegistrationHlaTyping.hlaMatchLevel = '9-of-10';
-    d.anaestheticAssessment.asaGrade = 'II';
-    const g = calculateDonorGrade(d);
-    expect(g.firedRules.some((r) => r.id === 'HLA-002')).toBe(true);
-    expect(g.overallRisk).toBe('moderate');
-    expect(g.eligibility).toBe('conditionally-suitable');
-  });
-
-  it('grades a critical contraindication as critical risk / unsuitable', () => {
-    const d = base();
+    expect(gradeDonor(d)).toMatchObject({
+      eligibility: 'conditionally-suitable',
+      overallRisk: 'moderate',
+      provisional: true
+    });
     d.infectiousDiseaseScreening.hivStatus = 'positive';
-    const g = calculateDonorGrade(d);
-    expect(g.overallRisk).toBe('critical');
-    expect(g.eligibility).toBe('unsuitable');
-    expect(g.firedRules.some((r) => r.id === 'ID-001')).toBe(true);
+    expect(gradeDonor(d)).toMatchObject({
+      eligibility: 'unsuitable',
+      overallRisk: 'critical',
+      provisional: false
+    });
   });
 
-  it('honours an explicit eligibility decision over the derived value', () => {
-    const d = base();
-    d.donorRegistrationHlaTyping.hlaMatchLevel = '10-of-10';
+  // Directive 2006/17/EC, Annex II: anti-HBc positive with HBsAg negative needs a risk assessment
+  it('does not pass a donor with hepatitis B core antibody', () => {
+    const d = ideal();
+    d.infectiousDiseaseScreening.hepatitisBCoreAntibody = 'positive';
+    const g = gradeDonor(d);
+    expect(g).toMatchObject({ eligibility: 'conditionally-suitable', overallRisk: 'high' });
+    expect(g.firedRules.map((r) => r.id)).toContain('ID-008');
+    expect(g.additionalFlags.map((f) => f.id)).toContain('FLAG-ID-HBCAB');
+  });
+
+  it("keeps the assessor's decision and flags one less cautious than the findings", () => {
+    const d = ideal();
     d.consentEligibility.eligibilityDecision = 'unsuitable';
-    const g = calculateDonorGrade(d);
+    expect(gradeDonor(d)).toMatchObject({
+      eligibility: 'unsuitable',
+      suggestedEligibility: 'suitable'
+    });
+    d.consentEligibility.eligibilityDecision = 'suitable';
+    d.infectiousDiseaseScreening.hivStatus = 'positive';
+    const g = gradeDonor(d);
+    expect(g).toMatchObject({ eligibility: 'suitable', suggestedEligibility: 'unsuitable' });
+    expect(g.additionalFlags[0]).toMatchObject({ id: 'FLAG-CE-005', priority: 'high' });
+  });
+
+  it('rules out a donor whose decision is not voluntary', () => {
+    const d = ideal();
+    d.psychologicalReadiness.voluntaryDecision = 'no';
+    const g = gradeDonor(d);
     expect(g.eligibility).toBe('unsuitable');
+    expect(g.additionalFlags.map((f) => f.id)).toContain('FLAG-PS-008');
   });
 
-  it('reports a positive crossmatch as a high-priority flag', () => {
-    const d = base();
-    d.donorRegistrationHlaTyping.crossmatchResult = 'positive';
-    const g = calculateDonorGrade(d);
-    expect(g.additionalFlags.some((f) => f.id === 'FLAG-XM-001' && f.priority === 'high')).toBe(
-      true
-    );
-  });
-
-  it('exposes the HLA match and collection method labels', () => {
-    const d = base();
-    d.donorRegistrationHlaTyping.hlaMatchLevel = '8-of-10';
-    d.collectionMethodAssessment.finalCollectionMethod = 'bone-marrow';
-    const g = calculateDonorGrade(d);
-    expect(g.hlaMatchLevel).toContain('8/10');
-    expect(g.collectionMethod).toContain('Bone Marrow');
+  it('shows only a final collection method', () => {
+    const d = ideal();
+    d.collectionMethodAssessment.finalCollectionMethod = '';
+    d.collectionMethodAssessment.preferredMethod = 'bone-marrow';
+    expect(gradeDonor(d).collectionMethod).toBe('');
   });
 });

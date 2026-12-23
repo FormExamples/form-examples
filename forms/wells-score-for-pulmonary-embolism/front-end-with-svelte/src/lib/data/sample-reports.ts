@@ -17,7 +17,7 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   careSetting: CareSetting;
-  wellsScore: number;
+  wellsScore: number | null;
   twoLevelBand: TwoLevelBand;
   likelyFlag: boolean;
   flagCount: number;

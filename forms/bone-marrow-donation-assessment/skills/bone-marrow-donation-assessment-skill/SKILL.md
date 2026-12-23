@@ -17,7 +17,8 @@ This skill is the end-user-facing guide to this specific form; for cross-form co
   - Suitable: Ideal match, healthy donor, no contraindications
   - Conditionally suitable: Minor health issues, partial match, requires further evaluation
   - Unsuitable: Contraindicated, significant health risks, poor match
-- **Engine files**: `types.ts`, `donor-grader.ts`, `flagged-issues.ts`, `utils.ts`
+- **Engine files**: `types.ts`, `factory.ts`, `completeness.ts`, `donor-rules.ts`,
+  `flagged-issues.ts`, `donor-grader.ts`, `utils.ts`
 - **Test file**: `donor-grader.test.ts`
 
 ## Worked examples

@@ -275,8 +275,14 @@ import { emptyPrescription, snapQuarter } from './types.js';
   // Live summary on step 11
   // ------------------------------------------------------------------
   function classLabel(c) {
-    if (!c || c === 'none') return '—';
+    if (!c) return '—';
     return c.replace(/-/g, ' ');
+  }
+  /** The effective complexity as shown: the prescriber's override, else the computed grade. */
+  function complexityText(r) {
+    if (state.grade.overrideComplexity) return state.grade.overrideComplexity;
+    if (!r.complexity) return 'Incomplete';
+    return r.provisional ? `at least ${r.complexity}` : r.complexity;
   }
   function updateLiveSummary() {
     const host = document.getElementById('live-summary');
@@ -300,12 +306,12 @@ import { emptyPrescription, snapQuarter } from './types.js';
       <div class="row">
         <strong>Presbyopia:</strong> <span class="pill">${esc(classLabel(r.presbyopiaClass))}</span>
         <strong>Anisometropia:</strong> ${r.anisometropia === null ? '—' : fmt(r.anisometropia)} D
-        <strong>Prism:</strong> ${r.prismPresent ? 'present' : 'none'}
+        <strong>Prism:</strong> ${r.prismPresent ? 'present' : r.anisometropia === null ? '—' : 'none'}
       </div>
       <div class="row">
         <strong>Complexity:</strong>
-        <span class="pill ${effective === 'complex' ? 'danger' : effective === 'moderate' ? 'warn' : ''}">${esc(effective)}</span>
-        ${state.grade.overrideComplexity ? `<span class="pill">overridden from ${esc(r.complexity)}</span>` : ''}
+        <span class="pill ${effective === 'complex' ? 'danger' : effective === 'moderate' ? 'warn' : ''}">${esc(complexityText(r))}</span>
+        ${state.grade.overrideComplexity ? `<span class="pill">overridden from ${esc(r.complexity || 'incomplete')}</span>` : ''}
       </div>
       <div class="row">
         <strong>Flags:</strong>
@@ -392,8 +398,8 @@ import { emptyPrescription, snapQuarter } from './types.js';
           <strong>Presbyopia:</strong> ${esc(classLabel(r.presbyopiaClass))}<br>
           <strong>Anisometropia:</strong> ${r.anisometropia === null ? '—' : fmt(r.anisometropia) + ' D'}<br>
           <strong>Complexity:</strong>
-          <span class="complex-pill complex-${esc(effective)}">${esc(effective)}</span>
-          ${state.grade.overrideComplexity ? `(overridden from ${esc(r.complexity)} — reason: ${esc(state.grade.overrideReason || 'not given')})` : ''}
+          <span class="complex-pill complex-${esc(effective)}">${esc(complexityText(r))}</span>
+          ${state.grade.overrideComplexity ? `(overridden from ${esc(r.complexity || 'incomplete')} — reason: ${esc(state.grade.overrideReason || 'not given')})` : ''}
         </p>
 
         <h3>Safety flags (${flags.length})</h3>

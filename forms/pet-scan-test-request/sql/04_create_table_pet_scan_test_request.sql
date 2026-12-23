@@ -37,6 +37,7 @@ CREATE TABLE pet_scan_test_request.pet_scan_test_request (
         CHECK (egfr IS NULL OR egfr BETWEEN 0 AND 200),
     recent_chemo_radiotherapy VARCHAR(1000) NOT NULL DEFAULT '',
     claustrophobia BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
     weight_kg NUMERIC(5,1)
         CHECK (weight_kg IS NULL OR weight_kg BETWEEN 0 AND 500),
 
@@ -107,6 +108,8 @@ COMMENT ON COLUMN pet_scan_test_request.pet_scan_test_request.recent_chemo_radio
     'Recent chemotherapy / radiotherapy details and dates (affect timing and uptake).';
 COMMENT ON COLUMN pet_scan_test_request.pet_scan_test_request.claustrophobia IS
     'Whether the patient has claustrophobia (may need support or sedation).';
+COMMENT ON COLUMN pet_scan_test_request.pet_scan_test_request.screen_complete IS
+    'Every question behind the preparation-safety band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN pet_scan_test_request.pet_scan_test_request.weight_kg IS
     'Patient weight in kg, used for tracer dosing and table limits.';
 COMMENT ON COLUMN pet_scan_test_request.pet_scan_test_request.urgency IS

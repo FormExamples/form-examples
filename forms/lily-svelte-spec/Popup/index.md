@@ -13,7 +13,7 @@ A headless overlay dialog that temporarily appears over the main content for inf
 
 - Renders a `<div popover="auto" role="dialog">` with `aria-label`; the native Popover API shows it in the top layer and closes it on Escape or a click outside (light dismiss); `open` follows the element's `toggle` event, with a `hidden` fallback where `showPopover` is missing.
 - Unmounts completely when closed.
-- Use `bind:open` to follow browser dismissal. A supplied `ontoggle` handler receives the native event after the binding updates. The `hidden` fallback does not fire native toggle events.
+- Supports `bind:open` for two-way binding.
 - Spreads additional attributes onto the dialog `<div>`.
 
 ## When to use it
@@ -165,16 +165,14 @@ import Popup from './Popup.svelte';
   label="Menu"
   bind:open
   data-anchor="top-center"
->
-  <p>Choose an item.</p>
-</Popup>
+/>
 ```
 
 ## Accessibility
 
 - `role="dialog"` + `aria-label` expose the popup as a named dialog region.
-- The browser handles Escape and outside presses. In the `hidden` fallback, handle dismissal by setting `open` to false.
-- Keep Tab navigation available outside this non-modal dialog. Return focus to the trigger when a close button dismisses it. Leave focus on an outside control when the user selects it.
+- Consumer must implement Escape-to-close, focus trap, and focus restoration as appropriate.
+- Consider moving focus to the popup on open and restoring it to the trigger on close.
 
 ## Related components
 

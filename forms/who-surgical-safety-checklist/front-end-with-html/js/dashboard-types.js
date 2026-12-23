@@ -111,7 +111,7 @@
  * @property {string} specialty
  * @property {Laterality} laterality
  * @property {ChecklistStatus} status
- * @property {string[]} flags         - Kebab-case safety-flag identifiers
+ * @property {string[]} flags         - Safety-flag identifiers, e.g. 'F-SITE-NOT-MARKED'
  * @property {SignInPhase} phase1
  * @property {TimeOutPhase} phase2
  * @property {SignOutPhase} phase3

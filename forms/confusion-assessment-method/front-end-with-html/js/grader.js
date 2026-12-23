@@ -7,7 +7,8 @@ import { camRules } from './rules.js';
 //
 // Diagnostic algorithm (spec §4):
 //   deliriumPresent = feature1 AND feature2 AND (feature3 OR feature4)
-//   classification  = deliriumPresent ? 'present' : 'absent'
+//   classification  = deliriumPresent ? 'present' : 'absent'; '' (withheld) when a
+//                     missing feature leaves the algorithm undecided
 //
 // Edge case (spec §4): for the CAM-ICU variant, a patient who is unrousable
 // (RASS -4 or -5) cannot be assessed. The algorithm is NOT evaluated and the
@@ -41,17 +42,18 @@ function isUnableToAssess(data) {
 /**
  * Evaluate the four CAM feature rules.
  * @param {AssessmentData} data
- * @returns {{ positives: Object.<number, boolean>, firedRules: FiredRule[] }}
+ * @returns {{ positives: Object.<number, (boolean|null)>, firedRules: FiredRule[] }}
  */
 function evaluateFeatures(data) {
-  /** @type {Object.<number, boolean>} */
+  /** @type {Object.<number, (boolean|null)>} */
   const positives = {};
   /** @type {FiredRule[]} */
   const firedRules = [];
   for (const rule of camRules) {
-    let positive = false;
+    /** @type {boolean | null} */
+    let positive = null;
     try {
-      positive = rule.evaluate(data) === true;
+      positive = rule.evaluate(data);
     } catch (e) {
       console.warn(`CAM rule ${rule.id} evaluation failed:`, e);
     }
@@ -61,7 +63,7 @@ function evaluateFeatures(data) {
       feature: rule.feature,
       positive,
       category: rule.category,
-      description: `${rule.description} — ${positive ? 'POSITIVE' : 'negative'}`
+      description: `${rule.description} — ${positive === null ? 'not recorded' : positive ? 'POSITIVE' : 'negative'}`
     });
   }
   return { positives, firedRules };
@@ -70,7 +72,7 @@ function evaluateFeatures(data) {
 /**
  * Compute the full CAM classification for the supplied assessment data.
  * @param {AssessmentData} data
- * @returns {{ classification: Classification, deliriumPresent: (boolean|null),
+ * @returns {{ classification: (Classification|''), deliriumPresent: (boolean|null),
  *             positiveFeatures: number[],
  *             feature1Positive: (boolean|null), feature2Positive: (boolean|null),
  *             feature3Positive: (boolean|null), feature4Positive: (boolean|null),
@@ -110,9 +112,14 @@ function calculateCamGrade(data) {
   const f4 = positives[4];
 
   // ─── Fixed CAM diagnostic algorithm ─────────────────────────────
-  const deliriumPresent = f1 && f2 && (f3 || f4);
-  /** @type {Classification} */
-  const classification = deliriumPresent ? 'present' : 'absent';
+  // Three-valued: a missing feature withholds the result unless the recorded ones
+  // already decide it.
+  const f34 = f3 || f4 ? true : f3 === null || f4 === null ? null : false;
+  const needed = [f1, f2, f34];
+  const deliriumPresent = needed.includes(false) ? false : needed.includes(null) ? null : true;
+  /** @type {Classification | ''} */
+  const classification =
+    deliriumPresent === null ? '' : deliriumPresent ? 'present' : 'absent';
 
   const positiveFeatures = [1, 2, 3, 4].filter((n) => positives[n]);
 
@@ -123,9 +130,12 @@ function calculateCamGrade(data) {
     feature: 'algorithm',
     positive: null,
     category: 'algorithm-combiner',
-    description: deliriumPresent
-      ? '1 AND 2 AND (3 OR 4) satisfied — delirium present'
-      : '1 AND 2 AND (3 OR 4) not satisfied — delirium absent'
+    description:
+      deliriumPresent === null
+        ? '1 AND 2 AND (3 OR 4) cannot be decided — a feature is not recorded'
+        : deliriumPresent
+          ? '1 AND 2 AND (3 OR 4) satisfied — delirium present'
+          : '1 AND 2 AND (3 OR 4) not satisfied — delirium absent'
   });
 
   return {

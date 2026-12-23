@@ -14,7 +14,13 @@ enum PartogramGradeFlagCategoryEnum {
   CATEGORY_MATERNAL_OBS_ABNORMAL = 5;  // maternal-obs-abnormal
   CATEGORY_POOR_PROGRESS = 6;  // poor-progress
   CATEGORY_INCOMPLETE = 7;  // incomplete
-  CATEGORY_OTHER = 8;  // other
+  CATEGORY_MATERNAL_FEVER = 8;  // maternal-fever
+  CATEGORY_KETONURIA = 9;  // ketonuria
+  CATEGORY_MATERNAL_HYPERTENSION = 10;  // maternal-hypertension
+  CATEGORY_MATERNAL_TACHYCARDIA = 11;  // maternal-tachycardia
+  CATEGORY_PROTEINURIA = 12;  // proteinuria
+  CATEGORY_MATERNAL_HYPOTENSION = 13;  // maternal-hypotension
+  CATEGORY_OTHER = 14;  // other
 }
 
 enum PartogramGradeFlagPriorityEnum {

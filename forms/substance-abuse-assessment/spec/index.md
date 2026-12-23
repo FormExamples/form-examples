@@ -29,6 +29,12 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - Substantial level (6-8): Intensive assessment and treatment
   - Severe level (9-10): Intensive assessment and treatment, referral to specialist
 - **Combined Severity**: low, moderate, high, critical (active withdrawal/overdose risk)
+- **Unanswered questions**: per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), a blank is never read as "Never" or "No".
+  - A score is `null` until every item is answered; `auditMinimumScore` and `dastMinimumScore` hold the points so far. "Low risk" and "No problems" need every item. A higher band shows as soon as it is reached, marked "At least" while a blank could raise it.
+  - AUDIT skips, as in the WHO interview version: when Q1 is "Never", Q2 to Q8 count as 0; when Q2 and Q3 both score 0, Q4 to Q8 count as 0. Q9 and Q10 are always needed.
+  - The combined severity is the worst fired rule. `low` is withheld (`''`, shown as "Incomplete") until AUDIT, DAST-10 and the other questions that have a rule are answered.
+  - The medium-priority flag `FLAG-INCOMPLETE-001` names what is unanswered.
+- **Sources**: Babor et al., [*AUDIT: Guidelines for Use in Primary Care*](https://www.who.int/publications/i/item/WHO-MSD-MSB-01.6a), 2nd edition, WHO 2001 (bands 0-7, 8-15, 16-19, 20-40); AUDIT interview version with its skip instructions, [reproduced by bpac NZ](https://bpac.org.nz/magazine/2010/june/docs/addiction_all_screening_tools_web.pdf); [DAST-10](https://cd.trihealth.com/-/media/trihealth/documents/institutes-and-services/alcohol-and-drug-treatment/early-detection/dast-test.pdf) with item 3 reversed and bands 0, 1-2, 3-5, 6-8, 9-10
 
 ## 4. Inputs and outputs
 

@@ -42,7 +42,7 @@ export const sampleReports: ReportRow[] = [
     abnormalitySeverity: 'moderate',
     followUpUrgency: 'critical-alert',
     reportCompletenessPercent: 100,
-    flagCount: 5
+    flagCount: 6
   },
   {
     id: 'GEN-2026-0004',
@@ -54,7 +54,7 @@ export const sampleReports: ReportRow[] = [
     abnormalitySeverity: 'moderate',
     followUpUrgency: 'urgent',
     reportCompletenessPercent: 100,
-    flagCount: 3
+    flagCount: 4
   },
   {
     id: 'GEN-2026-0005',
@@ -66,7 +66,7 @@ export const sampleReports: ReportRow[] = [
     abnormalitySeverity: 'moderate',
     followUpUrgency: 'recommended',
     reportCompletenessPercent: 100,
-    flagCount: 2
+    flagCount: 3
   },
   {
     id: 'GEN-2026-0006',
@@ -98,11 +98,11 @@ export const sampleReports: ReportRow[] = [
     testType: 'gene-panel',
     reportStatus: 'preliminary',
     reportedDate: '2026-06-30',
-    resultClassification: 'normal',
-    abnormalitySeverity: 'none',
-    followUpUrgency: 'routine',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
     reportCompletenessPercent: 80,
-    flagCount: 2
+    flagCount: 3
   },
   {
     id: 'GEN-2026-0009',
@@ -115,5 +115,17 @@ export const sampleReports: ReportRow[] = [
     followUpUrgency: 'critical-alert',
     reportCompletenessPercent: 100,
     flagCount: 5
+  },
+  {
+    id: 'GEN-2026-0010',
+    patientName: 'Jamal Osei',
+    testType: 'diagnostic-single-gene',
+    reportStatus: 'preliminary',
+    reportedDate: '2026-06-30',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
+    reportCompletenessPercent: 80,
+    flagCount: 3
   }
 ];

@@ -219,6 +219,19 @@ function detectAdditionalFlags(data) {
     });
   }
 
+  // ─── MEDIUM: unrated symptoms ──────────────────────────────────────
+  const missing = ESAS_ITEMS.filter(
+    (item) => item.key !== 'other' && esasScore(data, item.key) === null
+  ).map((item) => item.label);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-PALL-INCOMPLETE',
+      category: 'Incomplete',
+      message: `ESAS-r is incomplete — not rated: ${missing.join(', ')}.`,
+      priority: 'medium'
+    });
+  }
+
   // ─── LOW: mild symptoms (1-3) ──────────────────────────────────────
   for (const key of moderateItems) {
     const v = esasScore(data, key);

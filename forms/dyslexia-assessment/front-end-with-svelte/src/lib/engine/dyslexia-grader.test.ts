@@ -134,7 +134,7 @@ describe('scoreSeverity', () => {
     expect(scoreSeverity(69)).toBe('moderate');
     expect(scoreSeverity(55)).toBe('moderate');
     expect(scoreSeverity(54)).toBe('severe');
-    expect(scoreSeverity(null)).toBe('none');
+    expect(scoreSeverity(null)).toBe('');
   });
 
   it('labels score bands', () => {
@@ -148,22 +148,35 @@ describe('scoreSeverity', () => {
 });
 
 describe('Dyslexia Grading Engine', () => {
-  it('returns no dyslexia when no scores are entered', () => {
+  it('withholds the severity when no scores are entered', () => {
     const result = gradeDyslexia(base());
-    expect(result.overallSeverity).toBe('none');
+    expect(result.overallSeverity).toBe('');
+    expect(result.provisional).toBe(false);
     expect(result.lowestScore).toBeNull();
     expect(result.answeredCount).toBe(0);
     expect(result.domainScores).toHaveLength(dyslexiaRules.length);
+    expect(result.domainScores.every((d) => d.severity === '')).toBe(true);
   });
 
-  it('returns no dyslexia for all-average scores', () => {
+  it('withholds "no dyslexia" until every score is entered', () => {
     const d = base();
     d.readingAssessment.readingFluencyScore = 100;
     d.writingSpelling.spellingAccuracyScore = 95;
-    const result = gradeDyslexia(d);
-    expect(result.overallSeverity).toBe('none');
-    expect(result.answeredCount).toBe(2);
-    expect(result.lowestScore).toBe(95);
+    const partial = gradeDyslexia(d);
+    expect(partial.overallSeverity).toBe('');
+    expect(partial.answeredCount).toBe(2);
+    expect(partial.lowestScore).toBe(95);
+    d.readingAssessment.readingComprehensionScore = 100;
+    d.writingSpelling.writtenExpressionScore = 100;
+    d.phonologicalProcessing.phonologicalAwarenessScore = 100;
+    d.phonologicalProcessing.phonologicalMemoryScore = 100;
+    d.phonologicalProcessing.rapidNamingScore = 100;
+    d.workingMemoryProcessingSpeed.workingMemoryScore = 100;
+    d.workingMemoryProcessingSpeed.processingSpeedScore = 100;
+    const full = gradeDyslexia(d);
+    expect(full.overallSeverity).toBe('none');
+    expect(full.provisional).toBe(false);
+    expect(detectAdditionalFlags(d)).toHaveLength(0);
   });
 
   it('returns mild for a below-average reading fluency score', () => {
@@ -171,6 +184,7 @@ describe('Dyslexia Grading Engine', () => {
     d.readingAssessment.readingFluencyScore = 78;
     const result = gradeDyslexia(d);
     expect(result.overallSeverity).toBe('mild');
+    expect(result.provisional).toBe(true);
     expect(result.lowestScore).toBe(78);
   });
 
@@ -199,8 +213,10 @@ describe('Dyslexia Grading Engine', () => {
 });
 
 describe('Dyslexia Flagged Issues Detection', () => {
-  it('returns no flags for an empty assessment', () => {
-    expect(detectAdditionalFlags(base())).toHaveLength(0);
+  it('names the missing scores and raises nothing else for an empty assessment', () => {
+    const flags = detectAdditionalFlags(base());
+    expect(flags.map((f) => f.id)).toEqual(['FLAG-INCOMPLETE-001']);
+    expect(flags[0].message).toContain('Reading fluency');
   });
 
   it('flags a severe reading fluency score', () => {
@@ -238,7 +254,7 @@ describe('Dyslexia Flagged Issues Detection', () => {
     d.writingSpelling.reversesLettersOrNumbers = 'yes'; // low
     d.developmentalHistory.speechDelay = 'yes'; // medium
     const flags = detectAdditionalFlags(d);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 };
+    const order = { high: 0, medium: 1, low: 2 };
     const priorities = flags.map((f) => order[f.priority]);
     const sorted = [...priorities].sort((a, b) => a - b);
     expect(priorities).toEqual(sorted);

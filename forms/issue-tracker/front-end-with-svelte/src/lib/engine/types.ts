@@ -199,7 +199,8 @@ export type ReportedVia =
 
 export type FailureCondition = 'A' | 'B' | 'C' | 'D' | 'E' | '';
 
-export type CompositePriority = 'low' | 'moderate' | 'high' | 'critical';
+/** `''` while a score that could raise it is missing. */
+export type CompositePriority = 'low' | 'moderate' | 'high' | 'critical' | '';
 
 export type Instrument =
   'priority' | 'severity' | 'magnitude' | 'harm' | 'failure' | 'moscow' | 'frequency' | 'composite';
@@ -251,6 +252,8 @@ export interface GradeResult {
   scoreByMoscowRequirement: 1 | 2 | 3 | 4 | null;
   scoreByFrequencyPercent: number | null;
   compositePriority: CompositePriority;
+  /** True while a missing score could still raise the composite priority. */
+  provisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
 }

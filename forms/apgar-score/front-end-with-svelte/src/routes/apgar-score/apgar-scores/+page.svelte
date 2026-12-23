@@ -53,18 +53,24 @@
       sortable: true,
       format: fmt((v: string) => careSettingLabel(v as never) || '—')
     },
-    { id: 'lowestTotal', header: 'Lowest', sortable: true },
+    {
+      id: 'lowestTotal',
+      header: 'Lowest',
+      sortable: true,
+      format: (v: unknown) => (v == null ? 'Incomplete' : String(v))
+    },
     {
       id: 'fiveMinuteTotal',
       header: '5-min',
-      sortable: true
+      sortable: true,
+      format: (v: unknown) => (v == null ? 'Incomplete' : String(v))
     },
 
     {
       id: 'summaryBand',
       header: 'Band',
       sortable: true,
-      format: fmt((v: string) => bandLabel(v as never))
+      format: (v: unknown) => bandLabel((v ?? '') as never)
     },
     {
       id: 'trend',

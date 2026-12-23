@@ -28,6 +28,7 @@
 <breast_implants>true</breast_implants>
 <pregnancy_or_lactating>no</pregnancy_or_lactating>
 <hormone_replacement_therapy>true</hormone_replacement_therapy>
+<screen_complete>true</screen_complete>
 <urgency>routine</urgency>
 <supervising_consultant></supervising_consultant>
 <requester_contact>07700900001</requester_contact>

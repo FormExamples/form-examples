@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { calculateECOG } from './ecog-grader';
 import { detectAdditionalFlags } from './flagged-issues';
-import { ecogRules } from './ecog-rules';
 import type { AssessmentData } from './types';
+import { ecogShortLabel } from './utils';
 
 function createHealthyPatient(): AssessmentData {
   return {
@@ -113,59 +113,57 @@ function createHealthyPatient(): AssessmentData {
   };
 }
 
-describe('ECOG Grading Engine', () => {
-  it('returns ECOG 0 for a fully active patient', () => {
+describe('ECOG grade', () => {
+  it.each(['0', '1', '2', '3', '4'] as const)('returns the recorded grade %s', (grade) => {
     const data = createHealthyPatient();
-    const result = calculateECOG(data);
-    expect(result.ecogGrade).toBe(0);
+    data.demographics.ecogPerformanceStatus = grade;
+    data.functionalNutritional.ecogDetailed = grade;
+    expect(calculateECOG(data).ecogGrade).toBe(Number(grade));
   });
 
-  it('returns ECOG 1 for moderate pain and moderate fatigue', () => {
+  it('does not change with stage, symptoms, toxicity or laboratory results', () => {
     const data = createHealthyPatient();
-    data.demographics.ecogPerformanceStatus = '1';
-    data.symptomAssessment.painNRS = 5;
-    data.symptomAssessment.fatigue = 'moderate';
-
-    const result = calculateECOG(data);
-    expect(result.ecogGrade).toBe(1);
-    expect(result.firedRules.length).toBeGreaterThanOrEqual(2);
-  });
-
-  it('returns ECOG 2 for severe pain and progressive disease', () => {
-    const data = createHealthyPatient();
-    data.demographics.ecogPerformanceStatus = '2';
-    data.symptomAssessment.painNRS = 8;
-    data.currentTreatment.responseAssessment = 'progressive-disease';
-
-    const result = calculateECOG(data);
-    expect(result.ecogGrade).toBe(2);
-    expect(result.firedRules.length).toBeGreaterThanOrEqual(3);
-  });
-
-  it('returns ECOG 3 for metastatic cancer with severe neutropenia', () => {
-    const data = createHealthyPatient();
-    data.demographics.ecogPerformanceStatus = '3';
     data.cancerDiagnosis.overallStage = 'IV';
     data.cancerDiagnosis.stageM = '1';
-    data.laboratoryResults.neutrophils = 0.3;
-
-    const result = calculateECOG(data);
-    expect(result.ecogGrade).toBe(3);
+    data.symptomAssessment.painNRS = 9;
+    data.symptomAssessment.weightChange = 'losing-more-10';
+    data.sideEffects.organToxicityGrade = '4';
+    data.laboratoryResults.haemoglobin = 70;
+    data.functionalNutritional.nutritionalStatus = 'malnourished';
+    const { ecogGrade, firedRules } = calculateECOG(data);
+    expect(ecogGrade).toBe(0);
+    expect(firedRules).toHaveLength(2);
+    const ids = detectAdditionalFlags(data).map((f) => f.id);
+    expect(ids).toEqual(
+      expect.arrayContaining(['FLAG-STAGE-001', 'FLAG-PAIN-001', 'FLAG-ANAEMIA-001'])
+    );
   });
 
-  it('returns ECOG 4 for completely disabled patient with very low Karnofsky', () => {
+  it('is null, not 0, when no ECOG question is answered', () => {
     const data = createHealthyPatient();
-    data.demographics.ecogPerformanceStatus = '4';
-    data.functionalNutritional.karnofskyScore = 20;
-
-    const result = calculateECOG(data);
-    expect(result.ecogGrade).toBe(4);
+    data.demographics.ecogPerformanceStatus = '';
+    data.functionalNutritional.ecogDetailed = '';
+    const { ecogGrade, firedRules } = calculateECOG(data);
+    expect(ecogGrade).toBeNull();
+    expect(firedRules).toEqual([]);
+    expect(ecogShortLabel(ecogGrade)).toBe('Incomplete');
+    expect(detectAdditionalFlags(data).map((f) => f.id)).toContain('FLAG-INCOMPLETE-001');
   });
 
-  it('detects all rule IDs are unique', () => {
-    const ids = ecogRules.map((r) => r.id);
-    const uniqueIds = new Set(ids);
-    expect(uniqueIds.size).toBe(ids.length);
+  it('uses the higher of two different grades and flags them', () => {
+    const data = createHealthyPatient();
+    data.demographics.ecogPerformanceStatus = '1';
+    data.functionalNutritional.ecogDetailed = '2';
+    expect(calculateECOG(data).ecogGrade).toBe(2);
+    expect(detectAdditionalFlags(data).map((f) => f.id)).toContain('FLAG-ECOG-002');
+  });
+
+  it('flags a Karnofsky score two or more grades away', () => {
+    const data = createHealthyPatient();
+    data.functionalNutritional.karnofskyScore = 70;
+    expect(detectAdditionalFlags(data)).toEqual([]);
+    data.functionalNutritional.karnofskyScore = 50;
+    expect(detectAdditionalFlags(data).map((f) => f.id)).toEqual(['FLAG-ECOG-003']);
   });
 });
 

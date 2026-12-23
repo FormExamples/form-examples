@@ -23,13 +23,14 @@
 
 /**
  * @param {AssessmentData} data
- * @param {{ subscores: Subscores, aggregate: number, redScore: boolean }} grade
+ * @param {{ subscores: Subscores, aggregate: number | null, redScore: boolean, complete: boolean }} grade
  * @returns {Flag[]}
  */
 function detectFlaggedIssues(data, grade) {
   /** @type {Flag[]} */
   const flags = [];
-  const { subscores, aggregate, redScore } = grade;
+  const { subscores, aggregate, redScore, complete } = grade;
+  const total = complete ? aggregate : `at least ${aggregate}`;
 
   const scale = data.context.spo2Scale;
   const spo2 = data.oxygenSaturation.spo2;
@@ -57,22 +58,22 @@ function detectFlaggedIssues(data, grade) {
   }
 
   // ─── Aggregate high (HIGH) ──────────────────────────────────
-  if (aggregate >= 7) {
+  if (aggregate !== null && aggregate >= 7) {
     flags.push({
       id: 'F-HIGH-SCORE-ESCALATE-001',
       category: 'aggregate-high',
       priority: 'high',
-      description: `Aggregate NEWS2 total ${aggregate} (≥ 7) — high clinical risk.`,
+      description: `Aggregate NEWS2 total ${total} (≥ 7) — high clinical risk.`,
       suggestedAction:
         'Emergency assessment by a critical-care-competent team; continuous vital-sign monitoring; consider transfer to a higher level of care.'
     });
-  } else if (aggregate >= 5) {
+  } else if (aggregate !== null && aggregate >= 5) {
     // ─── Aggregate medium (MEDIUM) ────────────────────────────
     flags.push({
       id: 'F-HIGH-SCORE-ESCALATE-002',
       category: 'aggregate-medium',
       priority: 'medium',
-      description: `Aggregate NEWS2 total ${aggregate} (5–6) — medium clinical risk.`,
+      description: `Aggregate NEWS2 total ${total} (5–6) — medium clinical risk.`,
       suggestedAction:
         'Urgent review by a clinician or team competent in acute illness; monitor at least 1-hourly.'
     });

@@ -27,6 +27,24 @@ if ! command -v cargo-llvm-cov >/dev/null 2>&1; then
   exit 1
 fi
 
+# cargo llvm-cov needs llvm-profdata and llvm-cov from the compiler's own toolchain.
+# Homebrew's Rust has neither, and the report would fail only after the slow build.
+if [ -z "${LLVM_PROFDATA:-}" ] || [ -z "${LLVM_COV:-}" ]; then
+  release=$(rustc -vV | sed -n 's/^release: //p')
+  host=$(rustc -vV | sed -n 's/^host: //p')
+  for sysroot in "$(rustc --print sysroot)" "${RUSTUP_HOME:-$HOME/.rustup}/toolchains/$release-$host" "${RUSTUP_HOME:-$HOME/.rustup}/toolchains/stable-$host"; do
+    tools="$sysroot/lib/rustlib/$host/bin"
+    if [ -x "$tools/llvm-profdata" ] && [ -x "$tools/llvm-cov" ]; then
+      export LLVM_PROFDATA="$tools/llvm-profdata" LLVM_COV="$tools/llvm-cov"
+      break
+    fi
+  done
+  if [ -z "${LLVM_PROFDATA:-}" ] || [ -z "${LLVM_COV:-}" ]; then
+    echo "error: no llvm-profdata and llvm-cov for Rust $release; run: rustup component add llvm-tools" >&2
+    exit 1
+  fi
+fi
+
 if [ "$#" -gt 0 ]; then
   slugs=("$@")
 else

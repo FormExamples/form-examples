@@ -41,7 +41,7 @@ const INDICATION_STUDY_MAP: Record<string, { ideal: string[]; plausible: string[
 };
 
 /** Indications whose pathway is OSA-centric and expects Epworth / STOP-BANG. */
-const OSA_PATHWAY_INDICATIONS = [
+export const OSA_PATHWAY_INDICATIONS = [
   'suspected-osa',
   'snoring',
   'daytime-sleepiness',
@@ -71,7 +71,7 @@ export function appropriatenessBandFor(score: number): AppropriatenessBand {
  * identical across every front-end and the back-end.
  */
 export function gradeAppropriateness(r: SleepStudyRequest): {
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   firedRules: FiredRule[];
 } {
@@ -86,9 +86,9 @@ export function gradeAppropriateness(r: SleepStudyRequest): {
       ruleId: 'R-APPROP-UNSPECIFIED',
       axis: 'appropriateness',
       category: indication || 'unspecified',
-      description: 'Indication or study type not yet specified — provisional appropriateness.'
+      description: 'Indication or study type not yet specified — appropriateness not scored.'
     });
-    return { appropriatenessScore: 5, appropriatenessBand: 'may-be-appropriate', firedRules };
+    return { appropriatenessScore: null, appropriatenessBand: '', firedRules };
   }
 
   const map = INDICATION_STUDY_MAP[indication] ?? { ideal: [], plausible: [] };

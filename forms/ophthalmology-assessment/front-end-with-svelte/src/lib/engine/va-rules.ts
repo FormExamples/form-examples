@@ -1,4 +1,4 @@
-import type { VARule } from './types';
+import type { AssessmentData, VARule } from './types';
 import { snellenToDecimal } from './utils';
 
 /**
@@ -223,3 +223,42 @@ export const vaRules: VARule[] = [
     evaluate: (d) => d.functionalImpact.drivingStatus === 'ceased-driving'
   }
 ];
+
+/**
+ * The answers a "normal" grade needs and does not have. An acuity that cannot be
+ * read as a Snellen fraction or a low-vision abbreviation counts as unanswered.
+ */
+export function unansweredVisionItems(d: AssessmentData): string[] {
+  const va = d.visualAcuity;
+  const as = d.anteriorSegment;
+  const ps = d.posteriorSegment;
+  const vf = d.visualFieldPupils;
+  const sc = d.systemicConditions;
+  const fi = d.functionalImpact;
+  const items: [string, string | number | null][] = [
+    ['right best-corrected acuity', snellenToDecimal(va.distanceVaRightCorrected)],
+    ['left best-corrected acuity', snellenToDecimal(va.distanceVaLeftCorrected)],
+    ['cornea', as.corneaNormal],
+    ['lens', as.lensNormal],
+    ['right intraocular pressure', as.iopRight],
+    ['left intraocular pressure', as.iopLeft],
+    ['fundus', ps.fundusNormal],
+    ['optic disc', ps.opticDiscNormal],
+    ['macula', ps.maculaNormal],
+    ['retinal vessels', ps.retinalVesselsNormal],
+    ['vitreous', ps.vitreousNormal],
+    ['visual field test', vf.visualFieldTestPerformed],
+    ['RAPD', vf.rapdPresent],
+    ['diabetes', sc.diabetes],
+    ['thyroid eye disease', sc.thyroidEyeDisease],
+    ['driving', fi.drivingStatus],
+    ['reading', fi.readingAbility],
+    ['falls risk', fi.fallsRisk]
+  ];
+  if (vf.visualFieldTestPerformed === 'yes') {
+    items.push(['right visual field', vf.visualFieldResultRight]);
+    items.push(['left visual field', vf.visualFieldResultLeft]);
+  }
+  if (sc.diabetes === 'yes') items.push(['diabetic retinopathy', sc.diabeticRetinopathy]);
+  return items.filter(([, value]) => value === '' || value === null).map(([label]) => label);
+}

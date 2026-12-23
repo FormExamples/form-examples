@@ -4,9 +4,12 @@ MCAS symptom evaluation across dermatological, gastrointestinal, cardiovascular,
 
 ## Scoring system
 
-- **Instrument**: Symptom Score
-- **Range**: Cumulative symptom severity score
-- **Categories**: Scored across multiple organ systems (dermatological, gastrointestinal, cardiovascular, respiratory, neurological) with trigger pattern analysis
+- **Instrument**: symptom burden score, this form's own. It is not a published or
+  validated scale, and it does not diagnose MCAS
+- **Range**: 0-40: the sum of 20 symptom severities (0-3 each), capped at 40
+- **Categories**: 0-10 Minimal, 11-20 Mild, 21-30 Moderate, 31-40 Severe symptom burden
+- **Incomplete**: no category is given while unanswered symptoms could change "Minimal";
+  see [`spec/`](spec/index.md) §3
 
 ## Steps
 

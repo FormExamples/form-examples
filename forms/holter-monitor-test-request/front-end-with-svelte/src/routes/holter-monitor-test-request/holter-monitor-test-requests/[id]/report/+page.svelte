@@ -20,7 +20,8 @@
     indicationLabel,
     frequencyLabel,
     arrhythmiaLabel,
-    settingLabel
+    settingLabel,
+    atLeast
   } from '#lib/engine/utils.js';
 
   const id = $derived(page.params.id ?? 'new');
@@ -110,7 +111,7 @@
       <div class="rounded-xl border border-base-300 bg-base-100 p-4 text-center">
         <div class="mb-2 text-xs font-semibold uppercase text-base-content/60">Appropriateness</div>
         <Badge
-          label={`${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore}/9)`}
+          label={`${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore ?? '–'}/9)`}
           color={appropriatenessColor(result.appropriatenessBand)}
         />
       </div>
@@ -131,7 +132,7 @@
           Clinical priority
         </div>
         <Badge
-          label={priorityLabel(result.priorityBand)}
+          label={atLeast(priorityLabel(result.priorityBand), result.provisional)}
           color={priorityBandColor(result.priorityBand)}
         />
       </div>

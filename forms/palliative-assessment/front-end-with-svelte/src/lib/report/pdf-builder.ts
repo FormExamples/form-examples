@@ -1,6 +1,12 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { severityBandLabel, ppsBand, ppsBandLabel, calculateAge } from '#lib/engine/utils.js';
+import {
+  severityBandLabel,
+  esasTotalText,
+  ppsBand,
+  ppsBandLabel,
+  calculateAge
+} from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -30,14 +36,14 @@ export function buildPdfDocument(
     content: [
       // Title & severity band
       {
-        text: `${severityBandLabel(result.severityBand)} symptom burden`,
+        text: `Symptom burden: ${severityBandLabel(result.severityBand, result.provisional)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `ESAS-r total ${result.esasTotal} / 100  ·  ${result.answeredCount} / 10 symptoms scored`,
+        text: `ESAS-r total ${esasTotalText(result.esasTotal, result.partialTotal)}  ·  ${result.answeredCount} / 9 symptoms scored`,
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',

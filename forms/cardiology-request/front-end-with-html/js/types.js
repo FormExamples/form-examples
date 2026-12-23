@@ -108,4 +108,12 @@ function reasonLabel(value) {
   return REASON_LABELS[value] || value || '';
 }
 
-export { emptyRequest, serviceLabel, reasonLabel, SERVICE_LABELS, REASON_LABELS };
+/** Pretty label for the vetting recommendation. */
+const RECOMMENDATION_LABELS = {
+  'accept': 'Accept and book',
+  'query-referrer': 'Query the referrer',
+  'redirect': 'Redirect to a more suitable service',
+  'reject': 'Reject'
+};
+
+export { RECOMMENDATION_LABELS, emptyRequest, serviceLabel, reasonLabel, SERVICE_LABELS, REASON_LABELS };

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateRosierGrade } from '#lib/engine/rosier-grader.js';
-  import { pointColor, signed } from '#lib/engine/utils.js';
+  import { pointColor, pointLabel } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
@@ -56,7 +56,7 @@
           grade[c.pointKey]
         )}"
       >
-        {signed(grade[c.pointKey])} point {grade[c.pointKey] === 0 ? '(not present)' : '(present)'}
+        {pointLabel(grade[c.pointKey])}
       </span>
     </Field>
   {/each}

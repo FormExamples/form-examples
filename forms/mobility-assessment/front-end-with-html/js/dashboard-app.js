@@ -225,9 +225,9 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="tinetti-score">${esc(row.tinettiScore)}/28</span></td>
+      <td><span class="tinetti-score">${row.tinettiScore == null ? '—' : `${esc(row.tinettiScore)}/28`}</span></td>
       <td><span class="tug-time">${esc(row.tugTime)}s</span></td>
-      <td><span class="risk-badge ${fallRiskClass(row.fallRisk)}">${esc(row.fallRisk)}</span></td>
+      <td><span class="risk-badge ${fallRiskClass(row.fallRisk)}">${esc(row.fallRisk || 'Incomplete')}</span></td>
       <td><span class="device-badge">${esc(row.assistiveDevice)}</span></td>
     `;
     body.appendChild(tr);

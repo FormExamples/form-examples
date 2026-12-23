@@ -14,15 +14,19 @@ the combination of:
 
 Two diagnostic frameworks are in widespread use:
 
-- **Consensus-1 (Valent et al. 2012, 2019)** — restrictive WHO-aligned
-  criteria; requires a tryptase rise of ≥(1.2 × baseline + 2 ng/mL) during a
+- **Consensus-1 (Akin et al. 2010; Valent et al. 2012, 2019)** — restrictive
+  WHO-aligned criteria; requires a tryptase rise of ≥(1.2 × baseline + 2 ng/mL) during a
   symptomatic episode.
-- **Consensus-2 (Akin et al. 2010; expanded by Afrin and Molderings 2020)** —
-  broader symptom-based criteria suitable for primary care screening.
+- **Consensus-2 (Afrin et al. 2020)** — broader criteria with more weight on
+  symptoms.
 
-The form implements a hybrid symptom score that supports the Consensus-2
-phenotype assessment; final diagnosis still requires laboratory and treatment
-response confirmation per Consensus-1.
+The form implements neither. Its score is this form's own total of symptom
+severity: it describes how much a patient is troubled by symptoms, and it does
+not say how likely MCAS is. Diagnosis needs the criteria above.
+
+Worked example of the Consensus-1 tryptase rule: with a baseline of 8 ng/mL, the
+level during an episode must reach 1.2 × 8 + 2 = 11.6 ng/mL. The form records one
+tryptase level, so it cannot test this rule.
 
 ## References
 
@@ -40,50 +44,46 @@ response confirmation per Consensus-1.
   activation syndrome: a global "consensus-2"*. Diagnosis (Berl) 2020;8:137-152.
   PMID: 32324159
 
-## Organ-system symptom score
+## Symptom burden score
 
-Each of the five organ systems is scored 0-3 by frequency and severity.
+Twenty symptoms, four in each of five organ systems, are each scored 0-3 for
+severity. Frequency is recorded but not scored.
 
-| Score | Frequency | Functional impact |
-| --- | --- | --- |
-| 0 | None | None |
-| 1 | <1×/week | None or trivial |
-| 2 | Several times/week | Some functional limitation |
-| 3 | Daily or near-daily | Marked functional limitation |
+| Score | Severity |
+| --- | --- |
+| 0 | None |
+| 1 | Mild |
+| 2 | Moderate |
+| 3 | Severe |
 
-Cumulative range: **0-15** across the five organ systems.
+The score is the sum of the twenty, capped at 40. See
+[`../spec/index.md`](../spec/index.md) §3 for unanswered symptoms.
 
 ### Dermatological symptoms (Step 3)
-Flushing, urticaria, pruritus, angioedema, dermatographism.
+Flushing, urticaria, angioedema, pruritus.
 
 ### Gastrointestinal symptoms (Step 4)
-Abdominal pain, bloating, diarrhoea, nausea, vomiting, reflux, eosinophilic
-oesophagitis-like swallowing difficulty.
+Abdominal pain, nausea, diarrhoea, bloating.
 
 ### Cardiovascular symptoms (Step 5)
-Lightheadedness, presyncope, syncope, palpitations, postural hypotension,
-postural orthostatic tachycardia syndrome (POTS) overlap.
+Tachycardia, hypotension, presyncope, syncope.
 
 ### Respiratory symptoms (Step 6)
-Bronchospasm, dyspnoea, throat tightness, chronic rhinitis, post-nasal drip.
+Wheezing, dyspnoea, nasal congestion, throat tightening.
 
 ### Neurological symptoms (Step 7)
-Headache, "brain fog", paraesthesia, anxiety, sleep disturbance.
+Headache, "brain fog", dizziness, fatigue.
 
-## Category cut-points (symptom score only)
+## Category cut-points
 
-- **0-3**: Minimal / unlikely MCAS — consider alternative diagnoses.
-- **4-7**: Possible MCAS — proceed to tryptase and 24h urinary mediator
-  testing.
-- **8-11**: Probable MCAS — refer to allergist / haematologist;
-  laboratory workup mandatory.
-- **12-15**: High likelihood — refer urgently and start empirical
-  mast-cell-directed therapy per Akin et al. 2010.
+- **0-10**: Minimal symptom burden
+- **11-20**: Mild symptom burden
+- **21-30**: Moderate symptom burden
+- **31-40**: Severe symptom burden
 
-These cut-points are not a published validated cutoff. They are an internal
-operational scheme to triage referrals; a published numeric MCAS scale does
-not exist in the peer-reviewed literature, hence the Consensus criteria are
-qualitative.
+These cut-points divide the range evenly. They are not published or validated, so a
+category must not be read as a likelihood of MCAS or used to decide on tests or
+treatment by itself.
 
 ## Trigger pattern analysis (Step 8)
 
@@ -112,13 +112,15 @@ The engine records but does not score:
 
 ## Flagged-issue triggers
 
-- Score ≥8 → refer for allergist/haematologist evaluation.
-- Tryptase >20 ng/mL → suspect systemic mastocytosis; refer for bone marrow
-  biopsy per WHO criteria.
-- History of anaphylaxis with Hymenoptera trigger and elevated baseline
-  tryptase → flag for clonal mast cell disease workup (`KIT D816V`).
-- Severe cutaneous flushing or unexplained syncope + high score → flag for
-  inpatient observation if first presentation.
+The flags do not depend on the score:
+
+- syncope and hypotension both moderate or severe: anaphylaxis risk (high);
+- serum tryptase above 11.4 ng/mL (high);
+- cardiovascular or respiratory symptoms that need urgent review (high);
+- several gastrointestinal symptoms, or three or more organ systems (medium);
+- symptoms of anaphylaxis risk without adrenaline prescribed (high);
+- raised histamine or prostaglandin D2 (medium);
+- unanswered symptom severities (medium).
 
 ## See also
 

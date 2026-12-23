@@ -35,10 +35,12 @@ Eight weighted criteria summed to a total of 0–9:
 - Prior stroke / TIA / thromboembolism → 2 when present.
 - Age ≥ 75 → 2; age 65–74 → 1 (mutually exclusive, never both).
 - Female sex category → 1.
-- Risk band edge cases: male total 0 = low, female total 1 (sex point only) =
-  low, male total 1 = intermediate, otherwise high.
+- Risk band edge cases: no point apart from sex = low, total 1 without a sex
+  point = intermediate, otherwise high.
+- The total, the rate and a low band are withheld until every criterion is
+  answered.
 - `annualStrokeRatePercent` is a fixed lookup indexed by total score
-  (0→0.2 … 9→15.2, Lip et al. Chest 2010).
+  (0→0 … 9→15.2, Lip et al. Stroke 2010).
 
 ## Conventions
 

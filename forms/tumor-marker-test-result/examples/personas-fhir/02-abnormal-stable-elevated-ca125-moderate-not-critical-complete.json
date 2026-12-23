@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:tumor-marker-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:tumor-marker-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -390,34 +378,6 @@
             },
             "valueQuantity": {
               "value": 420.0
-            }
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:tumor-marker-test-result",
-                  "code": "ca19_9",
-                  "display": "Ca19 9"
-                }
-              ]
-            },
-            "valueQuantity": {
-              "value": 0.0
-            }
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:tumor-marker-test-result",
-                  "code": "ca15_3",
-                  "display": "Ca15 3"
-                }
-              ]
-            },
-            "valueQuantity": {
-              "value": 0.0
             }
           },
           {

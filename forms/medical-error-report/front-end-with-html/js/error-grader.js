@@ -1,4 +1,4 @@
-import { errorRules } from './error-rules.js';
+import { errorRules, unansweredRiskItems } from './error-rules.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
 
 // Medical-error grader. Pure functions: take an `AssessmentData` object,
@@ -42,13 +42,19 @@ function calculateErrorGrade(data) {
 
   const whoSeverity = data.errorClassification.whoSeverity || '';
   const nccMerpCategory = data.errorClassification.nccMerpCategory || '';
-  const overallRisk = deriveOverallRisk(firedRules, whoSeverity, nccMerpCategory);
+  const incomplete = unansweredRiskItems(data).length > 0;
+  const derivedRisk = deriveOverallRisk(firedRules, whoSeverity, nccMerpCategory);
+  // "Low" is a conclusion about the whole incident, so it waits for every answer.
+  const overallRisk = incomplete && derivedRisk === 'low' ? '' : derivedRisk;
+  // The answers so far may already justify a raised risk that could still rise.
+  const provisional = incomplete && overallRisk !== '' && overallRisk !== 'critical';
   const additionalFlags = detectAdditionalFlags(data);
 
   return {
     whoSeverity,
     nccMerpCategory,
     overallRisk,
+    provisional,
     firedRules,
     additionalFlags,
     timestamp: new Date().toISOString()

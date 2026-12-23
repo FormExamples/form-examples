@@ -31,6 +31,7 @@ CREATE TABLE fluoroscopy_test_request.fluoroscopy_test_request (
     contrast_allergy BOOLEAN NOT NULL DEFAULT FALSE,
     aspiration_risk BOOLEAN NOT NULL DEFAULT FALSE,
     diabetes BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
 
     -- Requester / triage
     urgency VARCHAR(15) NOT NULL DEFAULT 'routine'
@@ -91,6 +92,8 @@ COMMENT ON COLUMN fluoroscopy_test_request.fluoroscopy_test_request.aspiration_r
     'Whether the patient is at risk of aspiration (favours water-soluble contrast).';
 COMMENT ON COLUMN fluoroscopy_test_request.fluoroscopy_test_request.diabetes IS
     'Whether the patient has diabetes.';
+COMMENT ON COLUMN fluoroscopy_test_request.fluoroscopy_test_request.screen_complete IS
+    'Every question behind the safety band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN fluoroscopy_test_request.fluoroscopy_test_request.urgency IS
     'Requested triage urgency: routine, urgent, emergency.';
 COMMENT ON COLUMN fluoroscopy_test_request.fluoroscopy_test_request.ir_me_r_justification IS

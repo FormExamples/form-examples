@@ -17,7 +17,8 @@ export interface ComplexityInputs {
   prismPresent: boolean;
 }
 
-export function computeComplexity(i: ComplexityInputs): Exclude<Complexity, ''> {
+/** '' while nothing raises the grade but an eye has no sphere recorded. */
+export function computeComplexity(i: ComplexityInputs): Complexity {
   if (
     isHighBand(i.rightEyeSphereClass, i.rightEyeCylinderClass) ||
     isHighBand(i.leftEyeSphereClass, i.leftEyeCylinderClass)
@@ -31,5 +32,6 @@ export function computeComplexity(i: ComplexityInputs): Exclude<Complexity, ''> 
     isModerateBand(i.leftEyeSphereClass, i.leftEyeCylinderClass)
   )
     return 'moderate';
+  if (i.rightEyeSphereClass === '' || i.leftEyeSphereClass === '') return '';
   return 'simple';
 }

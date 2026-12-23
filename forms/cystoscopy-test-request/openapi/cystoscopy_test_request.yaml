@@ -410,6 +410,9 @@ components:
         previous_bladder_cancer:
           type: boolean
           description: Whether the patient has a history of bladder cancer (surveillance context).
+        screen_complete:
+          type: boolean
+          description: Every question behind the pre-procedure risk band was asked; unticked ones do not apply.
         urgency:
           type: string
           enum:
@@ -453,6 +456,7 @@ components:
         - anticoagulant_agent
         - taking_antiplatelet
         - previous_bladder_cancer
+        - screen_complete
         - urgency
         - supervising_consultant
         - requester_contact

@@ -26,19 +26,27 @@ import { DHI_ITEMS } from './types.js';
 // supplied; this function module is the rule registry, with each rule
 // being a per-frequency / per-ear measurement extractor.
 
-/** Calculate a four-frequency PTA from {hz500, hz1000, hz2000, hz4000}. */
-function calculatePtaFromThresholds(thr) {
-  if (!thr) return null;
-  const vs = [thr.hz500, thr.hz1000, thr.hz2000, thr.hz4000]
-    .filter((v) => typeof v === 'number' && !Number.isNaN(v));
-  if (vs.length === 0) return null;
-  const sum = vs.reduce((a, b) => a + b, 0);
-  return Math.round((sum / vs.length) * 10) / 10;
+/**
+ * Lowest and highest four-frequency PTA still possible for one ear. A threshold
+ * that has not been measured could lie anywhere in the range the form accepts
+ * (-10 to 120 dB HL).
+ */
+function ptaRange(thr) {
+  const all = [thr?.hz500, thr?.hz1000, thr?.hz2000, thr?.hz4000];
+  const average = (missing) =>
+    Math.round((all.reduce((sum, v) => sum + (v ?? missing), 0) / all.length) * 10) / 10;
+  return { min: average(-10), max: average(120) };
 }
 
-/** Classify a numeric better-ear PTA into a WHO hearing-loss grade. */
+/** Four-frequency PTA from {hz500, hz1000, hz2000, hz4000}; null until all four are measured. */
+function calculatePtaFromThresholds(thr) {
+  const range = ptaRange(thr);
+  return range.min === range.max ? range.min : null;
+}
+
+/** Classify a numeric better-ear PTA into a WHO hearing-loss grade; '' when there is no PTA. */
 function classifyHearingLossGrade(pta) {
-  if (pta === null || pta === undefined || Number.isNaN(pta)) return 'unknown';
+  if (pta === null || pta === undefined || Number.isNaN(pta)) return '';
   if (pta < 20) return 'normal';
   if (pta < 35) return 'mild';
   if (pta < 50) return 'moderate';
@@ -56,7 +64,7 @@ function hearingLossGradeLabel(grade) {
     case 'moderately-severe':   return 'Moderately severe hearing loss';
     case 'severe':              return 'Severe hearing loss';
     case 'profound':            return 'Profound hearing loss';
-    default:                    return 'Not assessed';
+    default:                    return 'Incomplete';
   }
 }
 
@@ -70,6 +78,27 @@ function hearingLossGradeClass(grade) {
     case 'profound':            return 'grade-profound';
     default:                    return 'grade-unknown';
   }
+}
+
+/**
+ * Band for a score known only to lie between `min` and `max`. The least severe
+ * band still possible is reported, and marked provisional while a missing answer
+ * could raise it; the reassuring band is withheld ('') until it is certain.
+ */
+function bandForRange(
+  range,
+  classify,
+  reassuring
+) {
+  const band = classify(range.min);
+  const certain = classify(range.max) === band;
+  if (!certain && band === reassuring) return { band: '', provisional: false };
+  return { band, provisional: !certain };
+}
+
+/** A band as shown: "Incomplete" when withheld, "At least: …" while it could still be worse. */
+function bandDisplay(label, provisional) {
+  return provisional ? `At least: ${label}` : label;
 }
 
 /** Score one DHI answer ('yes' = 4, 'sometimes' = 2, 'no' = 0, '' = 0). */
@@ -93,7 +122,7 @@ function dhiHandicapLabel(level) {
     case 'mild':        return 'Mild handicap';
     case 'moderate':    return 'Moderate handicap';
     case 'severe':      return 'Severe handicap';
-    default:            return '';
+    default:            return 'Incomplete';
   }
 }
 
@@ -103,8 +132,8 @@ function dhiHandicapClass(level) {
     case 'mild':        return 'dhi-mild';
     case 'moderate':    return 'dhi-moderate';
     case 'severe':      return 'dhi-severe';
-    default:            return '';
+    default:            return 'grade-unknown';
   }
 }
 
-export { calculatePtaFromThresholds, classifyHearingLossGrade, hearingLossGradeLabel, hearingLossGradeClass, dhiAnswerScore, classifyDhiHandicap, dhiHandicapLabel, dhiHandicapClass };
+export { calculatePtaFromThresholds, classifyHearingLossGrade, hearingLossGradeLabel, hearingLossGradeClass, dhiAnswerScore, classifyDhiHandicap, dhiHandicapLabel, dhiHandicapClass, bandDisplay, ptaRange, bandForRange };

@@ -37,9 +37,26 @@ function goodClaim(): ExpenseReimbursement {
 const ruleIds = (c: ExpenseReimbursement) => calculateGrade(c).firedRules.map((r) => r.ruleId);
 
 describe('expense reimbursement grader', () => {
-  it('grades a blank claim as compliant, 0% complete, request-more-information', () => {
+  it('does not call a claim compliant while a line has no amount or exchange rate', () => {
+    const c = goodClaim();
+    c.items[0].amount = null;
+    let g = calculateGrade(c);
+    expect(g.complianceBand).toBe('');
+    expect(g.completenessPercent).toBe(92);
+    expect(g.recommendation).toBe('request-more-information');
+    expect(g.flags.find((f) => f.flagId === 'F-INCOMPLETE-001')?.description).toBe(
+      'Policy compliance is not checked in full - not answered: line 1 amount.'
+    );
+    c.items[0].amount = 42.5;
+    c.items[0].currency = 'EUR';
+    g = calculateGrade(c);
+    expect(g.complianceBand).toBe('');
+    expect(g.recommendation).toBe('request-more-information');
+  });
+
+  it('grades a blank claim as 0% complete, with compliance withheld', () => {
     const g = calculateGrade(createDefaultClaim());
-    expect(g.complianceBand).toBe('compliant');
+    expect(g.complianceBand).toBe('');
     expect(g.completenessPercent).toBe(0);
     expect(g.recommendation).toBe('request-more-information');
     expect(g.total).toBe(0);

@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateApgarGrade } from '#lib/engine/apgar-grader.js';
   import { SIGNS } from '#lib/engine/apgar-rules.js';
-  import { bandLabel, bandColor } from '#lib/engine/utils.js';
+  import { bandColor, timepointBandText, timepointTotalText } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -33,7 +33,9 @@
               graded[index].band
             )}"
           >
-            {graded[index].total} of 10 — {bandLabel(graded[index].band)}
+            {timepointTotalText(graded[index])}{graded[index].band === ''
+              ? ` — ${graded[index].answeredCount} of 5 signs`
+              : ` — ${timepointBandText(graded[index])}`}
           </span>
         {:else}
           <span class="text-xs text-base-content/60">Not yet scored</span>

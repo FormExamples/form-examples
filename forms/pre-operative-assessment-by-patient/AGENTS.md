@@ -26,14 +26,14 @@ form from this self-report.
 
 - Requires a patient-completed questionnaire
 - Covering 11 body systems across 16 assessment steps
-- To produce an ASA grade (I-VI) using 42 declarative rules
+- To produce an ASA grade (I-VI) using 43 declarative rules
 - And identify 20+ safety flags that might affect fitness for surgery
 
 ## Documentation using Markdown in folder ./doc
 
 Comprehensive documentation:
 
-- [ASA Grading Rules Reference](doc/asa-grading-rules.md) - 42 rules across 11 body systems
+- [ASA Grading Rules Reference](doc/asa-grading-rules.md) - 43 rules across 11 body systems
 - [Medical Capabilities](doc/medical-capabilities.md) - Clinical assessment scope
 - [Risk Factors and Flagged Issues](doc/risk-factors-and-flagged-issues.md) - 20+ safety flags
 - [Questionnaire Specification](doc/questionnaire-specification.md) - All 16 steps detailed
@@ -84,7 +84,7 @@ Patient intake questionnaire application:
 - Svelte 5 runes ($state, $derived, $bindable, $props)
 - Tailwind CSS 4 styling
 - 16-step patient questionnaire wizard
-- ASA grading engine (42 rules, 11 body systems)
+- ASA grading engine (43 rules, 11 body systems)
 - Safety flag detection (20+ alert categories)
 - PDF report generation (server-side pdfmake)
 - Vitest unit tests
@@ -110,7 +110,7 @@ Dashboard application:
 - sqlx for database access
 - PostgreSQL 19, relational per-table schema (one table per entity)
 - REST API for assessment CRUD
-- ASA grading engine (42 rules, ported from frontend)
+- ASA grading engine (43 rules, ported from frontend)
 - Safety flag detection
 - Text report generation
 - CORS configuration for frontend integration

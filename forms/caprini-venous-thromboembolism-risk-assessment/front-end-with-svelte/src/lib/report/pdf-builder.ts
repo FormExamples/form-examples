@@ -1,8 +1,9 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  riskBandLabel,
-  recommendedProphylaxisLabel,
+  bandText,
+  prophylaxisText,
+  scoreText,
   priorityLabel,
   careSettingLabel,
   admissionTypeLabel,
@@ -36,21 +37,21 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `Caprini score: ${result.capriniScore}`,
+        text: `Caprini score: ${scoreText(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: riskBandLabel(result.riskBand),
+        text: bandText(result),
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
         margin: [0, 0, 0, 4] as [number, number, number, number]
       },
       {
-        text: recommendedProphylaxisLabel(result.recommendedProphylaxis),
+        text: prophylaxisText(result),
         fontSize: 10,
         alignment: 'center' as const,
         color: '#4b5563',

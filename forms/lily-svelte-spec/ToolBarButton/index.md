@@ -94,8 +94,6 @@ Import and place inside a `ToolBar`. Provide content via `children` and wire `on
 
 ## Accessibility
 
-- Use `disabled` for native disabling. With `aria-disabled="true"`, the button blocks clicks, Enter and Space, including clicks on its children. Set the attribute to `false` or remove it to restore activation.
-
 - Implicit `button` role from the native `<button>`.
 - `type="button"` prevents accidental form submission.
 - `disabled` removes the button from the tab sequence and is conveyed to assistive technology.

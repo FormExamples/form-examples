@@ -50,7 +50,8 @@
           "oxygenDependent": false,
           "asaGrade": "I",
           "sedation": "conscious",
-          "haemodynamicallyUnstable": false
+          "haemodynamicallyUnstable": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -67,6 +68,7 @@
         "twoWeekWaitEligible": false,
         "completenessPercent": 100,
         "riskBand": "low",
+        "provisional": false,
         "anticoagulantAction": "No anticoagulant or antiplatelet recorded; standard bleeding precautions apply.",
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
@@ -140,7 +142,8 @@
           "oxygenDependent": false,
           "asaGrade": "II",
           "sedation": "conscious",
-          "haemodynamicallyUnstable": false
+          "haemodynamicallyUnstable": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -157,6 +160,7 @@
         "twoWeekWaitEligible": true,
         "completenessPercent": 100,
         "riskBand": "moderate",
+        "provisional": false,
         "anticoagulantAction": "Review the antiplatelet agent (Clopidogrel); aspirin may usually continue, but clopidogrel / dual therapy should be discussed before biopsy.",
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
@@ -244,7 +248,8 @@
           "oxygenDependent": false,
           "asaGrade": "",
           "sedation": "",
-          "haemodynamicallyUnstable": false
+          "haemodynamicallyUnstable": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "",
@@ -261,6 +266,7 @@
         "twoWeekWaitEligible": true,
         "completenessPercent": 65,
         "riskBand": "high",
+        "provisional": false,
         "anticoagulantAction": "Withhold the anticoagulant (Warfarin) before the procedure per BTS bleeding-risk guidance; confirm the omission interval and any bridging plan with the responsible team.",
         "recommendation": "query-referrer",
         "recommendationLabel": "Query the referrer",
@@ -342,6 +348,113 @@
             "priority": "medium",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the procedure should answer."
+          },
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "The pre-procedure risk band depends on questions not yet answered: ASA grade.",
+            "suggestedAction": "Answer these questions before the request is accepted."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-persistent-cough-flexible-bronchoscopy",
+      "description": "The same request as \"routine-persistent-cough-flexible-bronchoscopy-complete\", but nobody has confirmed that the bleeding-risk and procedural-risk questions were asked. An unanswered safety question is not a pass, so the pre-procedure risk band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1965-03-14",
+          "nhsNumber": "943 476 5922",
+          "bodyMassIndex": 26.1,
+          "interpreterRequired": false
+        },
+        "request": {
+          "procedure": "flexible-bronchoscopy",
+          "primaryIndication": "persistent-cough",
+          "clinicalQuestion": "Persistent cough for 8 weeks despite treatment — exclude endobronchial pathology.",
+          "relevantHistory": "Ex-smoker (20 pack-years, stopped 5 years ago). No haemoptysis."
+        },
+        "symptoms": {
+          "symptomHaemoptysis": false,
+          "haemoptysisSeverity": "",
+          "symptomCough": true,
+          "symptomBreathlessness": false,
+          "symptomWeightLoss": false,
+          "imagingFindings": "Chest x-ray unremarkable."
+        },
+        "bleeding": {
+          "takingAnticoagulant": false,
+          "anticoagulantAgent": "",
+          "takingAntiplatelet": false,
+          "antiplateletAgent": "",
+          "plateletCount": null
+        },
+        "procedural": {
+          "oxygenDependent": false,
+          "asaGrade": "I",
+          "sedation": "conscious",
+          "haemodynamicallyUnstable": false,
+          "screenComplete": false
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-09-20",
+          "setting": "outpatient",
+          "notes": "Patient fit for day case."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "triageTier": "routine",
+        "targetTimeframe": "Within 6 weeks",
+        "twoWeekWaitEligible": false,
+        "completenessPercent": 100,
+        "riskBand": "",
+        "provisional": false,
+        "anticoagulantAction": "Not assessed. Answer the open questions before planning anticoagulant or antiplatelet treatment.",
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-PERSISTENT-COUGH-IDEAL",
+            "axis": "appropriateness",
+            "category": "persistent-cough",
+            "description": "Requested flexible-bronchoscopy is the recommended procedure for \"persistent-cough\"."
+          },
+          {
+            "ruleId": "R-URGENCY-REQUESTED",
+            "axis": "urgency",
+            "category": "requested",
+            "description": "No escalation rule fired; urgency follows the requested tier (routine)."
+          },
+          {
+            "ruleId": "R-RISK-INCOMPLETE",
+            "axis": "risk",
+            "category": "unanswered",
+            "description": "Pre-procedure risk band withheld. Not answered: confirmation that the bleeding-risk and procedural-risk questions were all asked."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "The pre-procedure risk band depends on questions not yet answered: confirmation that the bleeding-risk and procedural-risk questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

@@ -139,8 +139,8 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  performanceScore: number;
-  satisfactionScore: number;
+  performanceScore: number | null;
+  satisfactionScore: number | null;
   performanceCategory: string;
   satisfactionCategory: string;
   firedRules: FiredRule[];

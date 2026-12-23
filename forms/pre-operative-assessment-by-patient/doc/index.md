@@ -7,7 +7,7 @@ Comprehensive documentation for the Pre-Operative Assessment web application, a 
 ### Clinical and Medical
 
 - **[ASA Grading Rules Reference](asa-grading-rules.md)**
-  Complete reference of all 42 implemented ASA classification rules, organized by body system, with rule IDs, grade assignments, and clinical rationale.
+  Complete reference of all 43 implemented ASA classification rules, organized by body system, with rule IDs, grade assignments, and clinical rationale.
 
 - **[Medical Capabilities](medical-capabilities.md)**
   Detailed overview of the clinical assessments covered, body systems evaluated, scoring methodologies, and the medical knowledge encoded in the system.

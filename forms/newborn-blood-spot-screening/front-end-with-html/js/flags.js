@@ -123,8 +123,8 @@ function detectFlaggedIssues(data, ctx) {
     });
   }
 
-  // Sort: urgent > high > medium > low.
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // Sort: high > medium > low.
+  const priorityOrder = { high: 0, medium: 1, low: 2 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

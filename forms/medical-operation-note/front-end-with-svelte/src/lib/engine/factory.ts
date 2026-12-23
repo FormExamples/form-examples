@@ -1,27 +1,25 @@
 import type { OperationNote } from './types.js';
 
-/**
- * Construct an empty Medical Operation Note. Empty strings for unanswered
- * text / enum fields; null for unanswered numeric / date / time fields.
- */
+/** A blank operation note: '' for text and choices, null for numbers, dates and times. */
 export function createEmptyOperationNote(): OperationNote {
   return {
     operation: {
       hospital: '',
       theatreNumber: '',
       listType: '',
-      caseStartAt: '',
-      anaesthesiaStartAt: '',
-      knifeToSkinAt: '',
-      endOfSurgeryAt: '',
-      caseEndAt: ''
+      caseStartTime: null,
+      anaesthesiaStartTime: null,
+      knifeToSkinTime: null,
+      endOfSurgeryTime: null,
+      caseEndTime: null,
+      operationDate: null
     },
     patient: {
       nhsNumber: '',
       mrn: '',
       firstName: '',
       lastName: '',
-      dateOfBirth: '',
+      dateOfBirth: null,
       sex: '',
       weightKg: null,
       heightCm: null,
@@ -30,12 +28,23 @@ export function createEmptyOperationNote(): OperationNote {
       sideMarked: '',
       whoSignInCompleted: ''
     },
-    team: [],
-    diagnosesAndProcedures: {
+    team: {
+      leadSurgeonName: '',
+      leadSurgeonGmc: '',
+      firstAssistant: '',
+      secondAssistant: '',
+      anaesthetistName: '',
+      anaesthetistGmc: '',
+      odp: '',
+      scrubNurse: '',
+      circulatingNurse: '',
+      studentsPresent: ''
+    },
+    diagnoses: {
       preOperativeDiagnosis: '',
       postOperativeDiagnosis: '',
-      plannedProcedures: '',
-      performedProcedures: '',
+      plannedProcedure: '',
+      procedurePerformed: '',
       opcs4Codes: '',
       urgency: '',
       laterality: '',
@@ -52,9 +61,9 @@ export function createEmptyOperationNote(): OperationNote {
       crystalloidMl: null,
       colloidMl: null,
       bloodMl: null,
-      events: ''
+      anaestheticEvent: ''
     },
-    positionPrepApproach: {
+    approach: {
       patientPosition: '',
       pressureAreaProtection: '',
       prepSolution: '',
@@ -63,41 +72,53 @@ export function createEmptyOperationNote(): OperationNote {
       incisionType: '',
       incisionLengthCm: null,
       tableTilt: '',
+      tourniquetUsed: '',
       tourniquetSite: '',
       tourniquetPressureMmHg: null,
-      tourniquetTimeOnAt: '',
-      tourniquetTimeOffAt: ''
+      tourniquetTimeOn: null,
+      tourniquetTimeOff: null
     },
-    operativeFindings: {
+    findings: {
       techniqueSteps: '',
       pathologyFound: '',
       anatomicalAnomalies: '',
-      intraOpPhotographsTaken: '',
+      photographsTaken: '',
       frozenSectionRequested: ''
     },
-    materialsImplants: {
-      sutures: '',
-      staples: '',
-      clips: '',
-      mesh: '',
-      screwsPlates: '',
-      prostheticJoints: '',
-      vascularGrafts: '',
-      lotSerialBatchExpiry: '',
+    materials: {
+      suturesUsed: '',
+      staplesUsed: '',
+      clipsUsed: '',
+      meshUsed: '',
+      screwsUsed: '',
+      platesUsed: '',
+      prostheticJoint: '',
+      vascularGraft: '',
+      implantLot: '',
+      implantSerial: '',
+      implantBatch: '',
+      implantExpiry: null,
       manufacturer: '',
       registrySubmitted: ''
     },
-    drainsPacksSpecimens: {
+    drains: {
       drainsPlaced: '',
+      drainSite: '',
+      drainOutputTargetMl: null,
+      drainRemovalPlan: '',
       packsLeftInSitu: '',
-      packsRemovalByDate: '',
+      packCount: null,
+      packRemovalByDate: null,
       urinaryCatheter: '',
       ngTube: '',
       specimensSent: '',
-      specimensPathologyDestination: '',
-      specimensUrgent: ''
+      specimenLabel: '',
+      specimenContainer: '',
+      specimenFixative: '',
+      specimenDestination: '',
+      specimenUrgency: ''
     },
-    safetyCountsEbl: {
+    safety: {
       swabCountFirst: null,
       swabCountFinal: null,
       swabCountAgreed: '',
@@ -109,45 +130,46 @@ export function createEmptyOperationNote(): OperationNote {
       instrumentCountAgreed: '',
       countDiscrepancyResolution: '',
       estimatedBloodLossMl: null,
-      prbcUnits: null,
-      ffpUnits: null,
-      plateletsUnits: null,
-      cryoUnits: null,
+      transfusionPrbcUnits: null,
+      transfusionFfpUnits: null,
+      transfusionPlateletsUnits: null,
+      transfusionCryoUnits: null,
       massiveHaemorrhageProtocolActivated: '',
-      clavienDindoGrade: '',
+      intraOpComplication: '',
       complicationDescription: '',
+      clavienDindoGrade: '',
+      neverEventFlagged: '',
+      neverEventType: '',
+      retainedItemSuspected: '',
       conversionToOpen: '',
-      retainedForeignBody: '',
-      neverEventFlags: '',
-      intraOperativeArrest: '',
-      specimenLabellingIssue: '',
-      equipmentProblem: ''
+      intraOpArrest: '',
+      equipmentProblem: '',
+      sterilityBreach: ''
     },
-    postOperativePlan: {
+    postOp: {
       recoveryDestination: '',
-      unplannedEscalation: '',
+      preOpPlannedDestination: '',
       monitoringFrequency: '',
       ivFluidsPlan: '',
       analgesiaPlan: '',
       antibioticsPlan: '',
-      vteProphylaxis: '',
-      diet: '',
-      mobilisation: '',
-      woundCare: '',
+      vteProphylaxisPlan: '',
+      dietPlan: '',
+      mobilisationPlan: '',
+      woundCarePlan: '',
       drainRemovalPlan: '',
       followUpPlan: '',
       specialInstructions: '',
       whoSignOutCompleted: '',
       debriefCompleted: ''
     },
-    signOff: {
+    summary: {
       asaPhysicalStatus: null,
-      surgeonOverrideRisk: '',
+      surgeonOverrideGrade: '',
       surgeonOverrideReason: '',
-      attestation: '',
-      electronicSignatureName: '',
-      dictationTimestamp: '',
-      documentationGap: ''
+      finalAttestation: '',
+      electronicSignature: '',
+      dictationTimestamp: null
     }
   };
 }

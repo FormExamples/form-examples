@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Seasonal Affective Disorder Assessment grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Gss Total: 5; Gss Category: no-sad; Phq9 Total: 5; Phq9 Severity: minimal; Combined Severity: no-sad"
+  "summary": "Gss Total: 5; Gss Category: no-sad; Phq9 Total: 5; Phq9 Severity: minimal; Combined Severity: no-sad"
 }

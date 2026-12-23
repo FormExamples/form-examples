@@ -1,44 +1,23 @@
-// Flagged-issue detection (red flags). Independent of the imaging decision
-// (which the grader produces), this module raises clinician-facing safety flags
-// per spec §5:
-//
-//   - X-ray indicated (high)          — xrayIndicated == true
-//   - Unable to bear weight (high)    — unableToBearWeight == 'yes'
-//   - Other bony tenderness (medium)  — otherBonyTenderness == 'yes'
-//   - Applicability caution (medium)  — hoursSinceInjury missing, or > 168 (7 days)
-//   - Incomplete assessment (low)     — any criterion input missing
-//
-// Rows here mirror the `ottawa_knee_rule_grade_flag` SQL table
-// (flag_id, category, priority, description, suggested_action).
-
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').FlaggedIssue} FlaggedIssue
+ * Hours beyond which the rule's acute-injury validation no longer strictly
+ * applies (7 days = 168 hours).
  */
-
-// Hours beyond which the rule's acute-injury validation no longer strictly
-// applies (7 days = 168 hours).
 const ACUTE_HOURS_LIMIT = 168;
 
-// The criterion inputs, in wizard order, with a human label for the
-// incomplete-assessment flag. `ageYears` is numeric (null when unanswered);
-// the tenderness / flexion / weight-bearing inputs are yes/no enums ('' blank).
-const CRITERION_INPUTS = [
-  ['age', 'ageYears', 'age in years', 'number'],
-  ['tenderness', 'patellarTenderness', 'patellar tenderness', 'enum'],
-  ['tenderness', 'otherBonyTenderness', 'other bony tenderness', 'enum'],
-  ['tenderness', 'fibularHeadTenderness', 'fibular head tenderness', 'enum'],
-  ['flexion', 'unableToFlex90', 'ability to flex the knee to 90 degrees', 'enum'],
-  ['weightBearing', 'unableToBearWeight', 'ability to bear weight', 'enum']
-];
-
 /**
- * @param {AssessmentData} data
- * @param {boolean} xrayIndicated  - from the grader
- * @returns {FlaggedIssue[]}
+ * Detect clinician-facing safety flags (red flags), independent of the imaging
+ * decision (which the grader produces), per spec §5:
+ *
+ *   - X-ray indicated (high)          — xrayIndicated == true
+ *   - Unable to bear weight (high)    — unableToBearWeight == 'yes'
+ *   - Other bony tenderness (medium)  — otherBonyTenderness == 'yes'
+ *   - Applicability caution (medium)  — hoursSinceInjury missing, or > 168 (7 days)
+ *   - Incomplete assessment (low)     — names any missing criterion input
+ *
+ * Rows mirror the `ottawa_knee_rule_grade_flag` SQL table
+ * (flag_id, category, priority, description, suggested_action).
  */
-function detectFlaggedIssues(data, xrayIndicated) {
-  /** @type {FlaggedIssue[]} */
+export function detectFlaggedIssues(data, xrayIndicated, missingItems) {
   const flags = [];
 
   // ─── X-ray indicated (HIGH) ─────────────────────────────────
@@ -97,28 +76,24 @@ function detectFlaggedIssues(data, xrayIndicated) {
       id: 'F-APPLICABILITY-002',
       category: 'applicability',
       priority: 'medium',
-      description:
-        `Injury is not acute (${hours} hours since injury, over 7 days) — the rule is validated for acute injury; interpret with care`,
+      description: `Injury is not acute (${hours} hours since injury, over 7 days) — the rule is validated for acute injury; interpret with care`,
       suggestedAction:
         'Interpret the decision with clinical judgement; the rule may not apply outside the acute window.'
     });
   }
 
   // ─── Incomplete assessment (LOW) ────────────────────────────
-  const missing = [];
-  for (const [section, field, label, kind] of CRITERION_INPUTS) {
-    const v = data[section][field];
-    const blank = kind === 'number' ? (v == null) : (v === '');
-    if (blank) missing.push(label);
-  }
-  if (missing.length > 0) {
+  if (missingItems.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-ASSESSMENT-001',
       category: 'incomplete',
       priority: 'low',
-      description: `Missing criterion input(s): ${missing.join(', ')} — the decision may understate the need for imaging`,
-      suggestedAction:
-        'Record the missing criterion answer(s) and re-evaluate.'
+      description: `Not answered: ${missingItems.join(', ')} — ${
+        xrayIndicated === null
+          ? 'the imaging decision is withheld'
+          : 'the imaging decision does not depend on it'
+      }`,
+      suggestedAction: 'Record the missing criterion answer(s) and re-evaluate.'
     });
   }
 
@@ -128,5 +103,3 @@ function detectFlaggedIssues(data, xrayIndicated) {
 
   return flags;
 }
-
-export { detectFlaggedIssues };

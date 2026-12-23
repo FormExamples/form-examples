@@ -1,18 +1,14 @@
 // Adaptive Functioning scoring rules.
 //
 // Each of the 10 adaptive-functioning items maps a single 4-option
-// SupportLevel response to a numeric score (0-3). The total adaptive score
-// is the sum of all 10 items (range 0-30). Unanswered items return 0 and
-// are excluded from the answered-count tracker.
+// SupportLevel response to a numeric score (0-3). The adaptive score is
+// the mean of the ten items (range 0-3), once all are answered.
 //
 // Score → support requirement:
 //   0 → independent
 //   1 → some support
 //   2 → significant support
 //   3 → full support
-//
-// Severity is derived from the total over the *answered* items
-// (proportional), so partial completion is still meaningful.
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData

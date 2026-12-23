@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:grace-score-for-acute-coronary-syndrome",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:grace-score-for-acute-coronary-syndrome",
                   "code": "name",
                   "display": "Name"
                 }
@@ -259,7 +247,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Grace Score For Acute Coronary Syndrome grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Grace Score: 5; In Hospital Risk Band: low; Six Month Risk Band: low; Overall Band: low; Invasive Strategy: Example Invasive Strategy"
+        "summary": "Grace Score: 5; In Hospital Risk Band: low; Six Month Risk Band: low; Overall Band: low; Invasive Strategy: Example Invasive Strategy"
       }
     },
     {

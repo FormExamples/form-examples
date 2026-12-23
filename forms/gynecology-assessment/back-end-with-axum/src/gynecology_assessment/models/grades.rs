@@ -22,13 +22,13 @@ pub struct Model {
     /// Severity level.
     pub severity_level: String,
     /// Total symptom score.
-    pub total_symptom_score: i32,
+    pub total_symptom_score: Option<i32>,
     /// Menstrual domain score.
-    pub menstrual_domain_score: i32,
+    pub menstrual_domain_score: Option<i32>,
     /// Pelvic symptom score.
-    pub pelvic_symptom_score: i32,
+    pub pelvic_symptom_score: Option<i32>,
     /// Urogenital symptom score.
-    pub urogenital_symptom_score: i32,
+    pub urogenital_symptom_score: Option<i32>,
     /// Graded at.
     pub graded_at: DateTimeWithTimeZone,
 }

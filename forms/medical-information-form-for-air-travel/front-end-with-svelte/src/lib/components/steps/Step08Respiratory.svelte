@@ -14,7 +14,7 @@
       min={50}
       max={100}
       step={0.1}
-      bind:value={store.data.respiratory.restingSpo2Percent}
+      bind:value={store.data.restingSpo2Percent}
     />
     <NumberField
       label="Predicted in-flight SpO₂"
@@ -22,11 +22,11 @@
       min={50}
       max={100}
       step={0.1}
-      bind:value={store.data.respiratory.predictedInflightSpo2Percent}
+      bind:value={store.data.predictedInflightSpo2Percent}
     />
     <SelectField
       label="Hypoxic challenge result"
-      bind:value={store.data.respiratory.hypoxicChallengeResult}
+      bind:value={store.data.hypoxicChallengeResult}
       options={[
         { value: 'pass', label: 'Pass' },
         { value: 'borderline', label: 'Borderline' },
@@ -37,11 +37,11 @@
     <TextField
       label="Most recent pneumothorax date"
       type="date"
-      bind:value={store.data.respiratory.recentPneumothoraxDate}
+      bind:value={store.data.recentPneumothoraxDate}
     />
     <SelectField
       label="Asthma severity"
-      bind:value={store.data.respiratory.asthmaSeverity}
+      bind:value={store.data.asthmaSeverity}
       options={[
         { value: 'none', label: 'None' },
         { value: 'mild-controlled', label: 'Mild controlled' },
@@ -51,7 +51,7 @@
     />
     <SelectField
       label="COPD severity"
-      bind:value={store.data.respiratory.copdSeverity}
+      bind:value={store.data.copdSeverity}
       options={[
         { value: 'none', label: 'None' },
         { value: 'mild', label: 'Mild' },
@@ -61,7 +61,7 @@
     />
     <SelectField
       label="CPAP / BiPAP at home"
-      bind:value={store.data.respiratory.cpapOrBipapUse}
+      bind:value={store.data.cpapOrBipapUse}
       options={[
         { value: 'none', label: 'None' },
         { value: 'cpap', label: 'CPAP' },
@@ -72,7 +72,7 @@
     <TextField
       label="Most recent PE date"
       type="date"
-      bind:value={store.data.respiratory.recentPulmonaryEmbolismDate}
+      bind:value={store.data.recentPulmonaryEmbolismDate}
     />
   </div>
 </section>

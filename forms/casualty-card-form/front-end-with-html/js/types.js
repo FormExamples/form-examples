@@ -217,12 +217,27 @@ function news2ResponseLabel(response) {
     case 'low-medium': return 'Low-Medium — urgent ward review';
     case 'medium': return 'Medium — urgent review';
     case 'high': return 'High — emergency assessment';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
-function news2ResponseClass(response) {
-  return `response-${response || 'low'}`;
+/** Total for display. While items are unanswered it is a lower bound, not a result. */
+function totalLabel(total, complete) {
+  if (total === null || total === undefined) return '—';
+  return complete ? String(total) : `At least ${total}`;
 }
 
-export { emptyCasualtyCard, calculateGCSTotal, news2ResponseLabel, news2ResponseClass };
+/** Band for display, marked provisional while items are unanswered. */
+function gradedBandLabel(band, complete) {
+  const label = news2ResponseLabel(band);
+  if (band === '' || complete) return label;
+  return band === 'high'
+    ? `${label} (provisional)`
+    : `At least ${label.charAt(0).toLowerCase()}${label.slice(1)} (provisional)`;
+}
+
+function news2ResponseClass(response) {
+  return response ? `response-${response}` : '';
+}
+
+export { emptyCasualtyCard, calculateGCSTotal, totalLabel, gradedBandLabel, news2ResponseLabel, news2ResponseClass };

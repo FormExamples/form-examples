@@ -85,6 +85,8 @@ function calculateGrade(result) {
  * @returns {Recommendation}
  */
 function deriveRecommendation(classification, severity, urgency) {
+  // No urgency was given because the report is incomplete, so no recommendation is either.
+  if (urgency === '') return '';
   if (urgency === 'critical-alert') return 'urgent-review';
   if (severity === 'major') return 'specialist-referral';
   if (classification === 'inconclusive') return 'further-testing';

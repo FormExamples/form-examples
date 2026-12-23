@@ -79,10 +79,13 @@ The form derives a combined severity from AUDIT and DAST-10:
 
 | Combined band | Trigger                                                       |
 | ------------- | ------------------------------------------------------------- |
-| Low           | AUDIT 0–7 AND DAST-10 0–2                                     |
+| Low           | AUDIT 0–7 AND DAST-10 0–2, with every question answered       |
 | Moderate      | AUDIT 8–15 OR DAST-10 3–5                                     |
 | High          | AUDIT 16–19 OR DAST-10 6–8                                    |
 | Critical      | AUDIT ≥ 20, DAST-10 ≥ 9, current withdrawal, or overdose risk |
+
+The other steps have rules too (for example daily use, injecting, suicidal
+ideation, homelessness), and the worst rule that fires sets the band.
 
 The Critical band always triggers same-day specialist input.
 
@@ -90,12 +93,13 @@ The Critical band always triggers same-day specialist input.
 
 The grading engine produces:
 
-- `auditTotal`, `auditBand`.
-- `dast10Total`, `dast10Band`.
-- `combinedSeverity` — `low` / `moderate` / `high` / `critical`.
-- `withdrawalRisk` — derived from the Withdrawal Assessment step.
-- `overdoseRisk` — derived from substance class, quantities, route, and
-  combinations.
+- `auditScore`, `auditMinimumScore`, `auditRiskCategory`, `auditProvisional`.
+- `dastScore`, `dastMinimumScore`, `dastRiskCategory`, `dastProvisional`.
+- `overallRisk` — `low` / `moderate` / `high` / `critical`, or `''` when withheld —
+  and `overallRiskProvisional`.
+- `firedRules`, `additionalFlags`.
+
+A score is `null`, and the lowest band `''`, while a question is unanswered.
 
 ## Important limitations
 

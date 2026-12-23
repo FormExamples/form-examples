@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateRosierGrade } from './rosier-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { rosierRules } from './rosier-rules';
+import { bandLabel, gradedBandLabel, pointLabel, scoreLabel } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -124,11 +125,47 @@ describe('ROSIER grading engine', () => {
     expect(r.band).toBe('stroke-likely');
   });
 
-  it('an unanswered criterion contributes 0 points', () => {
-    const d = createDefaultAssessment();
+  it('withholds the band and the total when nothing is recorded', () => {
+    const r = calculateRosierGrade(createDefaultAssessment());
+    expect(r.rosierScore).toBeNull();
+    expect(r.band).toBe('');
+    expect(r.complete).toBe(false);
+    expect(r.facialWeaknessPoint).toBeNull();
+    expect(r.firedCriteria).toEqual([]);
+    expect(bandLabel(r.band)).toBe('Incomplete');
+    expect(pointLabel(r.facialWeaknessPoint)).toBe('Not recorded');
+  });
+
+  it('withholds "stroke unlikely" while one sign or the glucose is missing', () => {
+    const sign = createNegativePatient();
+    sign.signs.legWeakness = '';
+    expect(calculateRosierGrade(sign).band).toBe('');
+    const glucose = createNegativePatient();
+    glucose.precondition.bloodGlucose = null;
+    expect(calculateRosierGrade(glucose).band).toBe('');
+  });
+
+  it('withholds the band when a missing mimic could bring the total to 0, but still flags', () => {
+    const d = createNegativePatient();
+    d.signs.facialWeakness = 'yes';
+    d.mimics.seizureActivity = '';
     const r = calculateRosierGrade(d);
-    expect(r.rosierScore).toBe(0);
-    expect(r.band).toBe('stroke-unlikely');
+    expect(r.band).toBe('');
+    const flag = r.flaggedIssues.find((f) => f.id === 'F-ACTIVATE-STROKE-PATHWAY-001');
+    expect(flag?.description).toContain('score so far +1');
+  });
+
+  it('keeps "stroke likely" when no missing answer can change it, as provisional', () => {
+    const d = createDefaultAssessment();
+    d.signs.facialWeakness = 'yes';
+    d.signs.armWeakness = 'yes';
+    d.signs.speechDisturbance = 'yes';
+    const r = calculateRosierGrade(d); // 3 signs - 2 possible mimics
+    expect(r.rosierScore).toBe(1);
+    expect(r.band).toBe('stroke-likely');
+    expect(r.complete).toBe(false);
+    expect(scoreLabel(r.rosierScore, r.complete)).toBe('At least +1');
+    expect(gradedBandLabel(r.band, r.complete)).toBe('Stroke likely (ROSIER > 0, provisional)');
   });
 
   it('all rule IDs are unique', () => {

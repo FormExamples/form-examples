@@ -65,23 +65,21 @@ A single logical assessment record. Fields default to `''` (text/enum) or `null`
 
 ## 4. Decision algorithm
 
-Pure function, no I/O. Each criterion resolves to a boolean; the decision is the
-logical OR of the five:
+Pure function, no I/O. Each criterion resolves to true, false, or `null` (unknown,
+because an answer is missing); the decision is the logical OR of the five:
 
 ```
-ageCriterion              = ageYears != null && ageYears >= 55
-isolatedPatellarCriterion = patellarTenderness == 'yes' && otherBonyTenderness == 'no'
-fibularHeadCriterion      = fibularHeadTenderness == 'yes'
-flexionCriterion          = unableToFlex90 == 'yes'
-weightBearingCriterion    = unableToBearWeight == 'yes'
+ageCriterion              = ageYears >= 55                       (null when ageYears is null)
+isolatedPatellarCriterion = patellarTenderness AND NOT otherBonyTenderness
+fibularHeadCriterion      = fibularHeadTenderness
+flexionCriterion          = unableToFlex90
+weightBearingCriterion    = unableToBearWeight
 
-xrayIndicated = ageCriterion
-             || isolatedPatellarCriterion
-             || fibularHeadCriterion
-             || flexionCriterion
-             || weightBearingCriterion
+xrayIndicated = true   if any criterion is true
+                false  if all five are false
+                null   otherwise
 
-decision = xrayIndicated ? 'xray-indicated' : 'xray-not-indicated'
+decision = 'xray-indicated' | 'xray-not-indicated' | '' (Incomplete)
 ```
 
 - **ANY-of, not additive.** There is no total; one true criterion is sufficient.
@@ -90,10 +88,18 @@ decision = xrayIndicated ? 'xray-indicated' : 'xray-not-indicated'
   **only when it is isolated** (no other bony tenderness). Patellar tenderness
   *with* other bony tenderness does not fire criterion 2 — but that "other bony
   tenderness" is itself a clinically meaningful finding and is surfaced as a
-  flagged issue prompting clinician review.
-- **Missing input is treated as criterion-absent** (a `null`/`''` input does not
-  fire its criterion) and raises a data-completeness flag, because an unanswered
-  criterion can cause the rule to understate the need for imaging.
+  flagged issue prompting clinician review. Criterion 2 is false as soon as the
+  patella is not tender or other bony tenderness is present; otherwise it needs both
+  answers.
+- **Unanswered findings.** The rule is used to rule a fracture out, so "not
+  indicated" needs all five criteria to be known and absent
+  ([`/spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)).
+  Until then the decision is `''`, shown as "Incomplete", and `missingItems[]` names
+  the unanswered findings. One positive criterion settles "X-ray indicated" at once.
+
+Reference cases, worked by hand from the published rule: age 54 with the other four
+criteria absent → not indicated; age 55 with the other four absent → indicated; age 30,
+four criteria absent and weight-bearing unanswered → Incomplete.
 
 ## 5. Flagged issues (red flags)
 
@@ -110,8 +116,8 @@ Emitted independently of the decision, each with a priority:
   is not acute (e.g. > 168 hours / 7 days): the rule is validated for acute
   injury; interpret with care.
 - **Incomplete assessment** (low) — any criterion input missing (`ageYears`
-  null, or any tenderness / flexion / weight-bearing enum `''`): decision may
-  understate the need for imaging; complete the assessment.
+  null, or any tenderness / flexion / weight-bearing enum `''`): names the missing
+  findings and says whether the decision is withheld or already settled.
 
 ## 6. Inputs and outputs
 
@@ -123,13 +129,14 @@ and time fields default to `null`.
 
 ```ts
 {
-  ageCriterion: boolean;
-  isolatedPatellarCriterion: boolean;
-  fibularHeadCriterion: boolean;
-  flexionCriterion: boolean;
-  weightBearingCriterion: boolean;
-  xrayIndicated: boolean;
-  decision: 'xray-indicated' | 'xray-not-indicated';
+  ageCriterion: boolean | null;        // null = not answered
+  isolatedPatellarCriterion: boolean | null;
+  fibularHeadCriterion: boolean | null;
+  flexionCriterion: boolean | null;
+  weightBearingCriterion: boolean | null;
+  xrayIndicated: boolean | null;       // null = Incomplete
+  decision: 'xray-indicated' | 'xray-not-indicated' | '';
+  missingItems: string[];
   firedCriteria: FiredCriterion[];
   flaggedIssues: FlaggedIssue[];
 }
@@ -161,7 +168,8 @@ Generated artefacts are never hand-edited; re-run the generators in
 - The decision engine is pure (no side effects, no I/O) and unit-tested,
   covering: the age boundary (54/55), each single-criterion trigger in
   isolation, the isolated-vs-non-isolated patellar distinction, the all-absent
-  negative case, and multi-criterion cases.
+  negative case, a withheld decision while an answer is missing, and multi-criterion
+  cases.
 - The HTML front-ends conform to the Lily HTML headless contract
   ([`forms/AGENTS-front-end-html.md`](../../AGENTS-front-end-html.md)).
 - The SvelteKit front-ends conform to the Lily Svelte headless contract
@@ -179,6 +187,9 @@ the baseline.
 
 ## 10. References
 
+- Stiell I.G. *et al.* Prospective validation of a decision rule for the use of
+  radiography in acute knee injuries. *JAMA* 1996; 275(8):611–615. The criteria were
+  checked against the published summary in <https://en.wikipedia.org/wiki/Ottawa_knee_rules>.
 - [`index.md`](../index.md) — form description and decision-rule details
 - [`AGENTS.md`](../AGENTS.md) — agent instructions
 - [`plan.md`](../plan.md) — implementation roadmap

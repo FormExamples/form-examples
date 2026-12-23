@@ -1,4 +1,4 @@
-import { cmaiItems } from './cmai-rules.js';
+import { cmaiItems, npiDomains, npiDomainScore } from './cmai-rules.js';
 
 // Flagged-issue detection for the sundowner syndrome assessment.
 //
@@ -51,12 +51,7 @@ function detectAdditionalFlags(data) {
     const v = cmai[id];
     return typeof v === 'number' ? v : 0;
   };
-  const npiScore = (key) => {
-    const e = npi[key] || { frequency: 0, severity: 0 };
-    const f = Number(e.frequency) || 0;
-    const s = Number(e.severity) || 0;
-    return (f >= 1 && f <= 4 && s >= 1 && s <= 3) ? f * s : 0;
-  };
+  const npiScore = (key) => npiDomainScore(npi[key]) ?? 0;
 
   // ─── HIGH priority ───────────────────────────────────────────
 
@@ -299,6 +294,18 @@ function detectAdditionalFlags(data) {
       category: 'Environmental',
       message: 'Unfamiliar environment reported — orientation aids (clocks, calendars, signage) recommended.',
       priority: 'low'
+    });
+  }
+
+  // Not every scored item is answered
+  const cmaiRated = cmaiItems.filter((item) => cmaiAt(item.number) >= 1).length;
+  const npiRated = npiDomains.filter((d) => npiDomainScore(npi[d.key]) !== null).length;
+  if (cmaiRated < cmaiItems.length || npiRated < npiDomains.length) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete Assessment',
+      message: `${cmaiRated} of 29 CMAI items and ${npiRated} of 12 NPI domains answered — a total is given only when every item is answered.`,
+      priority: 'medium'
     });
   }
 

@@ -244,8 +244,8 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="risk-badge ${riskClass(row.riskLevel)}">${esc(row.riskLevel)}</span></td>
-      <td><span class="risk-score">${esc(row.riskScore)}</span></td>
+      <td><span class="risk-badge ${riskClass(row.riskLevel)}">${esc(row.riskLevel || 'Incomplete')}</span></td>
+      <td><span class="risk-score">${row.riskScore === null ? '—' : esc(row.riskScore)}</span></td>
       <td><span class="concern-pill">${esc(row.presentingConcern)}</span></td>
       <td><span class="${familyCountCls}">${esc(row.familyAffectedCount)}</span></td>
       <td>${renderManchesterCell(row)}</td>

@@ -87,7 +87,7 @@ describe('bloodspot classification engine', () => {
   it('classifies a blank record as incomplete', () => {
     const r = gradeBloodspot(createDefaultAssessment());
     expect(r.overallOutcome).toBe('incomplete');
-    expect(r.referralStatus).toBe('routine');
+    expect(r.referralStatus).toBe('');
     expect(r.ageAtSampleDays).toBeNull();
   });
 
@@ -260,9 +260,28 @@ describe('bloodspot flagged-issue detection', () => {
     d.conditions.cfResult = 'suspected'; // high
     d.conditions.scdResult = 'carrier'; // low
     const flags = flagsFor(d);
-    const order: Record<string, number> = { urgent: 0, high: 1, medium: 2, low: 3 };
+    const order: Record<string, number> = { high: 0, medium: 1, low: 2 };
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);
+  });
+});
+
+describe('outstanding results', () => {
+  it('gives no referral status while a result is pending or blank', () => {
+    for (const outstanding of ['pending', ''] as const) {
+      const d = createAllNotSuspected();
+      d.conditions.cfResult = outstanding;
+      const r = gradeBloodspot(d);
+      expect(r.overallOutcome).toBe('incomplete');
+      expect(r.referralStatus).toBe('');
+    }
+  });
+
+  it('still refers urgently when another result is outstanding', () => {
+    const d = createAllNotSuspected();
+    d.conditions.cfResult = '';
+    d.conditions.pkuResult = 'suspected';
+    expect(gradeBloodspot(d).referralStatus).toBe('urgent');
   });
 });

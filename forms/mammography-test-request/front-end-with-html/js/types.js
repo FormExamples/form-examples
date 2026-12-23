@@ -50,7 +50,8 @@ function emptyRequest() {
       familyHistoryBreastCancer: false,
       breastImplants: false,
       pregnancyOrLactating: '',
-      hormoneReplacementTherapy: false
+      hormoneReplacementTherapy: false,
+      screenComplete: false
     },
     triage: {
       urgency: '',

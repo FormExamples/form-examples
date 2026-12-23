@@ -38,8 +38,9 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
 - **Output shape:**
   ```ts
   gradeRosier(data: RosierAssessment): {
-    rosierScore: number;          // -2..+5
-    band: 'stroke-unlikely' | 'stroke-likely';
+    rosierScore: number | null;   // -2..+5; null while the band is withheld
+    band: 'stroke-unlikely' | 'stroke-likely' | '';
+    complete: boolean;
     firedCriteria: FiredCriterion[];
     flaggedIssues: FlaggedIssue[];
   }
@@ -47,7 +48,8 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
 - **Algorithm:** signed additive — each mimic contributes 0 or −1, each sign
   contributes 0 or +1; the total −2..+5 determines the band (`> 0` →
   `stroke-likely`). See spec §4. The `> 0` threshold is strict (exactly 0 is
-  `stroke-unlikely`).
+  `stroke-unlikely`). While an input is missing, `stroke-unlikely` is withheld and
+  a total that must stay above 0 is provisional.
   - loss of consciousness / syncope = yes → −1
   - seizure activity = yes → −1
   - asymmetric facial weakness = yes → +1

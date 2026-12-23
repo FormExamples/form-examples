@@ -1,6 +1,6 @@
 # TreeMenu
 
-A hierarchical tree menu. Tab enters at one visible item. Up and Down wrap through available items, and Home and End move to the first and last. Items in hidden, inert or collapsed branches are skipped. Embedded controls keep their own keyboard handling.
+A hierarchical tree menu with expandable branches.
 
 ## Canonical documentation
 
@@ -13,20 +13,7 @@ See [components/tree-menu/index.md](../../../components/tree-menu/index.md) for 
   import TreeMenu from "./TreeMenu.svelte";
 </script>
 
-<TreeMenu label="Sections">
-  <li
-    role="treeitem"
-    tabindex="0"
-  >
-    Overview
-  </li>
-  <li
-    role="treeitem"
-    tabindex="-1"
-  >
-    Settings
-  </li>
-</TreeMenu>
+<TreeMenu />
 ```
 
 ## Files

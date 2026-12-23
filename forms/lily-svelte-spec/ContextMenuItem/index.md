@@ -12,8 +12,6 @@ ContextMenuItem is a Svelte 5 component that emits `<div role="menuitem" tabinde
 - Accepts children for the label, shortcut hint, etc.
 - Spreads `restProps` onto the `<div>`.
 
-Set `aria-disabled="true"` to keep an unavailable item visible. Clicks on the item or its contents, Enter and Space cannot activate it. Navigation keys still reach the parent menu.
-
 ## When to use it
 
 - As a direct child of `ContextMenu`.
@@ -98,7 +96,7 @@ Place inside `ContextMenu`. Add click handlers via `restProps` (`onclick`) to im
 
 - `role="menuitem"` signals membership in a menu.
 - `tabindex="-1"` removes the item from the normal tab order so the parent menu can manage focus with arrow keys.
-- The parent `ContextMenu` turns Enter and Space into a click on the focused action.
+- Consumers should attach Enter/Space handlers if they need click-equivalent activation.
 
 ## Related components
 

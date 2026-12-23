@@ -44,13 +44,13 @@ const INDICATION_MONITOR_MAP = {
 function scoreAppropriateness(indication, monitorType) {
   if (!indication || !monitorType) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
-        description: 'Indication or monitor type not yet specified — provisional appropriateness.'
+        description: 'Indication or monitor type not yet specified — appropriateness not scored.'
       }
     };
   }
@@ -217,6 +217,7 @@ function evaluateFrequencyMatch(symptomFrequency, monitorType) {
  * to 1-9. A mismatch downgrades; a match nudges up.
  */
 function adjustAppropriatenessForMatch(rawScore, matchFit) {
+  if (rawScore === null) return null;
   let score = rawScore;
   if (matchFit === 'matched') score += 1;
   else if (matchFit === 'borderline') score -= 1;

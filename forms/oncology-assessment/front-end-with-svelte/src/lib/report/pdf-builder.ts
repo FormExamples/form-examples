@@ -2,6 +2,7 @@ import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
   ecogGradeLabel,
+  ecogShortLabel,
   bmiCategory,
   calculateAge,
   cancerTypeLabel,
@@ -38,7 +39,7 @@ export function buildPdfDocument(
     content: [
       // Title & ECOG Grade
       {
-        text: `ECOG Grade: ${result.ecogGrade}`,
+        text: `ECOG Performance Status: ${ecogShortLabel(result.ecogGrade)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',

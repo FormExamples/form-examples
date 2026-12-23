@@ -59,7 +59,8 @@
       id: 'twoLevelBand',
       header: 'Two-level band',
       sortable: true,
-      format: fmt((v: string) => twoLevelBandLabel(v as never))
+      // A withheld band is '', which must read as "Incomplete", not as a dash.
+      format: (v: unknown) => twoLevelBandLabel((v ?? '') as never)
     },
     {
       id: 'likelyFlag',

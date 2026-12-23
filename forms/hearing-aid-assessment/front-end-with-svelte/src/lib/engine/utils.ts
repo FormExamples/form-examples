@@ -15,24 +15,35 @@ export function calculateAge(dob: string): number | null {
 /**
  * HHIE-S score category label.
  *   0-8   = No handicap
- *   10-22 = Mild to moderate handicap
- *   24-40 = Significant handicap
+ *   10-24 = Mild to moderate handicap
+ *   26-40 = Significant handicap
  */
-export function hhiesCategory(score: number): string {
+export function hhiesCategory(score: number | null): string {
+  if (score === null) return '';
   if (score <= 8) return 'No handicap';
-  if (score <= 22) return 'Mild to moderate handicap';
+  if (score <= 24) return 'Mild to moderate handicap';
   return 'Significant handicap';
 }
 
-/** HHIE-S score label for display. */
-export function hhiesScoreLabel(score: number): string {
-  return `HHIE-S ${score}/40 - ${hhiesCategory(score)}`;
+/** The total as shown: "At least" while questions are unanswered. */
+export function hhiesScoreText(score: number | null, provisional: boolean): string {
+  if (score === null) return 'Incomplete';
+  return `${provisional ? 'At least ' : ''}${score}/40`;
+}
+
+/** The band as shown. The highest band cannot rise, so it is never "at least". */
+export function hhiesCategoryText(category: string, provisional: boolean): string {
+  if (!category) return 'Incomplete';
+  return provisional && category !== 'Significant handicap'
+    ? `At least ${category.toLowerCase()}`
+    : category;
 }
 
 /** HHIE-S score colour class. */
-export function hhiesScoreColor(score: number): string {
+export function hhiesScoreColor(score: number | null): string {
+  if (score === null) return 'bg-base-300 text-base-content border-base-300';
   if (score <= 8) return 'bg-success text-success-content border-success';
-  if (score <= 22) return 'bg-warning text-warning-content border-warning';
+  if (score <= 24) return 'bg-warning text-warning-content border-warning';
   return 'bg-error text-error-content border-error';
 }
 

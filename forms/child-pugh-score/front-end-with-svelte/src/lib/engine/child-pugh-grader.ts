@@ -44,12 +44,12 @@ export function evaluateRules(data: AssessmentData): FiredRule[] {
  *   coagulationPoint    = inr < 1.7 ? 1 : <= 2.3 ? 2 : 3 (INR preferred; PT fallback)
  *   ascitesPoint        = none ? 1 : mild ? 2 : 3
  *   encephalopathyPoint = none ? 1 : grade-1-2 ? 2 : 3
- *   childPughScore      = sum of answered points (5..15 when complete)
+ *   childPughScore      = sum of the five points (5..15), null until complete
  *   childPughClass      = childPughScore <= 6 ? 'A' : <= 9 ? 'B' : 'C'
  *
- * A missing parameter contributes no points to the (partial) total;
- * `flagged-issues.ts` raises a data-completeness flag separately. `complete` is
- * true only once all five parameters are answered.
+ * A missing parameter counts 1, the least it can score. If that total is still
+ * Class A the class, score and prognosis are withheld ('' and null); Class B or C
+ * is shown as provisional, because more answers can only raise the total.
  */
 export function calculateChildPughGrade(data: AssessmentData): GradingResult {
   const bilirubinPoint = bilirubinPoints(data);
@@ -66,24 +66,36 @@ export function calculateChildPughGrade(data: AssessmentData): GradingResult {
     encephalopathyPoint
   ];
   const complete = points.every((p) => p !== null);
-  const childPughScore = points.reduce<number>((sum, p) => sum + (p ?? 0), 0);
-
-  const band = classBand(childPughScore);
+  // Every parameter scores at least 1, so an unanswered one counts 1 here: the
+  // least severe result still possible.
+  const minimumScore = points.reduce<number>((sum, p) => sum + (p ?? 1), 0);
+  const band = classBand(minimumScore);
+  const withheld = !complete && band.childPughClass === 'A';
+  const provisional = !complete && !withheld;
+  const childPughScore = complete ? minimumScore : null;
+  // A survival figure is a point estimate for the class, so one for Class B would
+  // reassure when the missing answers can still make it Class C.
+  const survivalKnown = complete || band.childPughClass === 'C';
   const firedRules = evaluateRules(data);
 
   // Record the derived class decision as a `class` audit row, mirroring the
   // grade_rule table's `class` parameter.
-  firedRules.push({
-    id: `R-CLASS-${band.childPughClass}-01`,
-    parameter: 'class',
-    points: null,
-    category: 'class-band',
-    description:
-      `Child-Pugh total ${childPughScore}${complete ? '' : ' (partial)'} → ` +
-      `Class ${band.childPughClass}; ~1-year survival ${band.oneYearSurvival}, ` +
-      `~2-year survival ${band.twoYearSurvival}; ` +
-      `peri-operative risk ${band.surgicalRisk}`
-  });
+  if (!withheld) {
+    firedRules.push({
+      id: `R-CLASS-${band.childPughClass}-01`,
+      parameter: 'class',
+      points: null,
+      category: 'class-band',
+      description:
+        `Child-Pugh total ${complete ? '' : 'at least '}${minimumScore} → ` +
+        `Class ${band.childPughClass}; ` +
+        (survivalKnown
+          ? `~1-year survival ${band.oneYearSurvival}, ` +
+            `~2-year survival ${band.twoYearSurvival}; `
+          : '') +
+        `peri-operative risk ${band.surgicalRisk}`
+    });
+  }
 
   const result: GradingResult = {
     bilirubinPoint,
@@ -92,11 +104,13 @@ export function calculateChildPughGrade(data: AssessmentData): GradingResult {
     ascitesPoint,
     encephalopathyPoint,
     childPughScore,
-    childPughClass: band.childPughClass,
-    oneYearSurvival: band.oneYearSurvival,
-    twoYearSurvival: band.twoYearSurvival,
-    surgicalRisk: band.surgicalRisk,
+    minimumScore,
+    childPughClass: withheld ? '' : band.childPughClass,
+    oneYearSurvival: survivalKnown ? band.oneYearSurvival : '',
+    twoYearSurvival: survivalKnown ? band.twoYearSurvival : '',
+    surgicalRisk: withheld ? '' : band.surgicalRisk,
     complete,
+    provisional,
     firedRules,
     flaggedIssues: [],
     timestamp: new Date().toISOString()

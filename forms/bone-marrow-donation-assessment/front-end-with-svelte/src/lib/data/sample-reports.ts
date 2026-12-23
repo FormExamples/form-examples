@@ -1,6 +1,7 @@
 import type { AssessmentData, Eligibility, RiskLevel } from '#lib/engine/types.js';
-import { calculateDonorGrade } from '#lib/engine/donor-grader.js';
-import { createDefaultAssessment } from '#lib/stores/assessment.svelte.js';
+import { gradeDonor } from '#lib/engine/donor-grader.js';
+import { collectionMethodLabel, hlaMatchLabel } from '#lib/engine/utils.js';
+import { createDefaultAssessment } from '#lib/engine/factory.js';
 
 /** A sample assessment: an identifier and the full data the engine grades. */
 export interface SampleAssessment {
@@ -15,16 +16,38 @@ export interface DashboardRow {
   id: string;
   donorName: string;
   assessedDate: string;
-  eligibility: Eligibility;
-  riskLevel: RiskLevel;
+  eligibility: Eligibility | '';
+  riskLevel: RiskLevel | '';
   hlaMatchLevel: string;
   collectionMethod: string;
   flagCount: number;
 }
 
+/** Clear answers to the screening questions; each sample then changes some. */
+function answerScreening(d: AssessmentData): void {
+  for (const key of Object.keys(d.medicalHistory) as (keyof AssessmentData['medicalHistory'])[]) {
+    if (key.startsWith('has')) Object.assign(d.medicalHistory, { [key]: 'no' });
+  }
+  Object.assign(d.infectiousDiseaseScreening, {
+    hivStatus: 'negative',
+    hepatitisBSurfaceAntigen: 'negative',
+    hepatitisBCoreAntibody: 'negative',
+    hepatitisCAbntibody: 'negative',
+    htlvStatus: 'negative',
+    syphilisScreen: 'negative',
+    tuberculosisScreen: 'negative',
+    recentInfection: 'no'
+  });
+  Object.assign(d.anaestheticAssessment, {
+    previousAnaesthetic: 'no',
+    familyAnaestheticProblems: 'no'
+  });
+}
+
 /** A suitable donor: full match, healthy, no contraindications. */
 function suitable(): AssessmentData {
   const d = createDefaultAssessment();
+  answerScreening(d);
   d.demographics = {
     ...d.demographics,
     firstName: 'Olivia',
@@ -96,6 +119,7 @@ function suitable(): AssessmentData {
 /** A conditionally-suitable donor: 9/10 match, minor findings. */
 function conditional(): AssessmentData {
   const d = createDefaultAssessment();
+  answerScreening(d);
   d.demographics = {
     ...d.demographics,
     firstName: 'Marcus',
@@ -174,6 +198,7 @@ function conditional(): AssessmentData {
 /** A high-risk donor: 8/10 match, renal disease, abnormal coagulation. */
 function highRisk(): AssessmentData {
   const d = createDefaultAssessment();
+  answerScreening(d);
   d.demographics = {
     ...d.demographics,
     firstName: 'Sofia',
@@ -256,6 +281,7 @@ function highRisk(): AssessmentData {
 /** An unsuitable donor: critical contraindications. */
 function unsuitable(): AssessmentData {
   const d = createDefaultAssessment();
+  answerScreening(d);
   d.demographics = {
     ...d.demographics,
     firstName: 'James',
@@ -363,15 +389,15 @@ export const sampleAssessments: SampleAssessment[] = [
 
 /** Dashboard rows derived by running the shared engine over each sample. */
 export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) => {
-  const g = calculateDonorGrade(s.data);
+  const g = gradeDonor(s.data);
   return {
     id: s.id,
     donorName: s.donorName,
     assessedDate: s.assessedDate,
     eligibility: g.eligibility,
     riskLevel: g.overallRisk,
-    hlaMatchLevel: g.hlaMatchLevel,
-    collectionMethod: g.collectionMethod,
+    hlaMatchLevel: hlaMatchLabel(g.hlaMatchLevel),
+    collectionMethod: collectionMethodLabel(g.collectionMethod),
     flagCount: g.additionalFlags.length
   };
 });

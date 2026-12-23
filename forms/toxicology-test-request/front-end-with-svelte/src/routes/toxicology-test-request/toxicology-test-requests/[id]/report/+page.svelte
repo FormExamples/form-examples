@@ -14,7 +14,8 @@
     recommendationColor,
     indicationLabel,
     priorityColor,
-    selectedAssayLabels
+    selectedAssayLabels,
+    atLeast
   } from '#lib/engine/utils.js';
   import Badge from '#lib/components/ui/Badge.svelte';
   import { Button } from '@lilydesignsystem/svelte-headless';
@@ -89,7 +90,7 @@
       <div class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
         <div class="flex items-center justify-between gap-2">
           <span class="font-medium text-base-content/70">
-            A. Appropriateness ({result.appropriatenessScore}/9)
+            A. Appropriateness ({result.appropriatenessScore ?? '–'}/9)
           </span>
           <Badge
             label={appropriatenessLabel(result.appropriatenessBand)}
@@ -98,7 +99,10 @@
         </div>
         <div class="flex items-center justify-between gap-2">
           <span class="font-medium text-base-content/70">B. Ingestion timing</span>
-          <Badge label={timingLabel(result.timingBand)} color={timingColor(result.timingBand)} />
+          <Badge
+            label={atLeast(timingLabel(result.timingBand), result.provisional)}
+            color={timingColor(result.timingBand)}
+          />
         </div>
         <div class="flex items-center justify-between gap-2">
           <span class="font-medium text-base-content/70">C. Request completeness</span>

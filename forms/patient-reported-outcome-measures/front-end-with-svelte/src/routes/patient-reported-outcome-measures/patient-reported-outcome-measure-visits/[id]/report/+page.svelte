@@ -4,6 +4,8 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
+  import { ndiBandLabel } from '#lib/engine/ndi-rules.js';
+  import { mjoaBandLabel } from '#lib/engine/mjoa-rules.js';
 
   const id = $derived(page.params.id ?? 'new');
   const data = $derived(assessment.data);
@@ -76,6 +78,18 @@
     </div>
   </div>
 
+  <!-- Flagged issues -->
+  {#if result.flaggedIssues.length > 0}
+    <div class="mb-6 rounded-xl border border-warning bg-base-100 p-6">
+      <h2 class="mb-4 text-lg font-bold text-base-content">Flagged issues</h2>
+      <ul class="list-disc space-y-1 pl-5 text-sm">
+        {#each result.flaggedIssues as flag (flag.id)}
+          <li><strong>{flag.category}:</strong> {flag.description} {flag.suggestedAction}</li>
+        {/each}
+      </ul>
+    </div>
+  {/if}
+
   <!-- SF-36 -->
   <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
     <h2 class="mb-4 text-lg font-bold text-base-content">
@@ -144,11 +158,11 @@
     <h2 class="mb-4 text-lg font-bold text-base-content">Neck Disability Index (NDI)</h2>
     <p class="text-sm">
       {result.ndi.percentageScore === null ? '—' : `${fmt(result.ndi.percentageScore)}%`}
-      {#if result.ndi.band}
-        <span class="ml-2 inline-block rounded-full border px-2 py-0.5 text-xs font-bold">
-          {result.ndi.band}
-        </span>
-      {/if}
+
+      <span class="ml-2 inline-block rounded-full border px-2 py-0.5 text-xs font-bold">
+        {ndiBandLabel(result.ndi)}
+      </span>
+
       <span class="ml-2 text-base-content/60">
         ({result.ndi.rawScore} raw / {result.ndi.answeredSections} sections answered)
       </span>
@@ -160,11 +174,10 @@
     <h2 class="mb-4 text-lg font-bold text-base-content">modified JOA (mJOA)</h2>
     <p class="text-sm">
       {result.mjoa.totalScore === null ? '—' : `${result.mjoa.totalScore} of 17`}
-      {#if result.mjoa.band}
-        <span class="ml-2 inline-block rounded-full border px-2 py-0.5 text-xs font-bold">
-          {result.mjoa.band}
-        </span>
-      {/if}
+
+      <span class="ml-2 inline-block rounded-full border px-2 py-0.5 text-xs font-bold">
+        {mjoaBandLabel(result.mjoa)}
+      </span>
     </p>
   </div>
 

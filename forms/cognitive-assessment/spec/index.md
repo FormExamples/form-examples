@@ -23,6 +23,22 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - 18-23: Mild cognitive impairment
   - 0-17: Severe cognitive impairment
 
+Rules for the engines:
+
+- `mmseScore` is `null` until all 30 items are answered. `highestTotal` is the
+  highest total still possible: an unanswered item can only add a point.
+- A lower total is worse. While items are unanswered, "normal cognition" is
+  withheld (`''`, shown as "Incomplete"); an impairment category is shown as soon
+  as `highestTotal` is inside it, with `provisional: true`.
+- The two naming items are recorded in `languageScores` (step 7) and the other
+  six language items in `repetitionCommands` (step 8). The grader reads both.
+- A domain flag (orientation, recall, registration, language, attention) fires
+  once the domain is certain to be at or below its limit, not because items are
+  blank. `FLAG-INCOMPLETE-001` (medium) counts the unanswered items.
+
+Source for the categories: Tombaugh and McIntyre (1992), The Mini-Mental State
+Examination: a comprehensive review, *J Am Geriatr Soc* 40(9) 922-35.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

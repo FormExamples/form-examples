@@ -411,10 +411,10 @@ components:
           type: [integer, 'null']
           format: int32
           description: "Oxford Knee Score item 4: walking distance before knee pain becomes severe, 0 (worst) to 4 (best)."
-        oks_pain_sitting_or_lying:
+        oks_standing_from_chair:
           type: [integer, 'null']
           format: int32
-          description: "Oxford Knee Score item 5: pain sitting or lying, 0 (worst) to 4 (best)."
+          description: "Oxford Knee Score item 5: how painful it is to stand up from a chair after a meal because of your knee, 0 (worst) to 4 (best)."
         oks_limping:
           type: [integer, 'null']
           format: int32

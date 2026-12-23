@@ -131,14 +131,18 @@ export interface AssessmentData {
 // ──────────────────────────────────────────────
 
 export interface DomainResult {
-  /** Mean of all answered, reverse-coded items in the domain (1.00-5.00). */
+  /** Mean of the reverse-coded items (1.00-5.00); `null` until all are answered. */
   mean: number | null;
+  /** The mean if every unanswered item had the best answer. */
+  meanHighestPossible: number;
   /** Items answered in this domain. */
   answeredCount: number;
   /** Total items in this domain. */
   totalCount: number;
   /** Concern category derived from the mean against HSE benchmarks. */
   category: RiskLevel;
+  /** The category is a minimum, because items are unanswered. */
+  provisional: boolean;
 }
 
 export type DomainResults = Record<DomainKey, DomainResult>;
@@ -164,6 +168,8 @@ export interface GradingResult {
   domains: DomainResults;
   /** Worst (highest concern) of the seven domain categories. */
   overallRisk: RiskLevel;
+  /** The overall risk is a minimum, because items are unanswered. */
+  provisional: boolean;
   /** Total items answered across all domains (max 35). */
   answeredCount: number;
   /** Per-item audit trail. */

@@ -1721,11 +1721,16 @@ components:
           - low
           - moderate
           - high
-          description: 'Overall prenatal risk level: low, moderate, or high.'
+          - very-high
+          - ''
+          description: 'Overall prenatal risk level: low, moderate, high, or very-high. Empty while an
+            answer it needs is missing.'
         riskScore:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: Aggregate risk score across all domains.
+          description: Aggregate risk score across all domains. Null while an answer it needs is missing.
         obstetricRisk:
           type: string
           enum:
@@ -1759,7 +1764,6 @@ components:
       - updatedAt
       - assessmentId
       - riskLevel
-      - riskScore
       - obstetricRisk
       - medicalRisk
       - mentalHealthRisk

@@ -20,11 +20,41 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 - **Instruments**: ASA Physical Status (I-VI), Mallampati Airway Class (I-IV), RCRI (0-6), STOP-BANG (0-8)
 - **Range**: Composite perioperative risk — Low / Moderate / High / Critical
-- **Categories**:
-  - Low: ASA I-II, Mallampati I-II, RCRI 0, STOP-BANG 0-2 — routine anaesthesia
-  - Moderate: any single marker in the mid-band — additional planning
-  - High: ASA III, Mallampati III-IV, RCRI ≥ 2, or STOP-BANG ≥ 5 — senior anaesthetist review
-  - Critical: ASA IV-V, anatomy predicting difficult airway plus significant cardiac / respiratory comorbidity — MDT pre-op review
+- **Categories** (this form's own; none of the four instruments publishes a composite):
+
+| Level | ASA class | Airway | RCRI | STOP-BANG |
+| --- | --- | --- | --- | --- |
+| Low | I, II | no factor | 0 | 0 to 2 |
+| Moderate | III | one factor | 1 | 3 to 4 |
+| High | IV | Mallampati IV, fixed neck, past difficult intubation, or two factors | 2 | 5 to 8 |
+| Critical | V, VI | none | 3 or more | none |
+
+  The overall risk is the worst of the four. Airway factors: Mallampati III, mouth opening under 3 cm, thyromental distance under 6.5 cm, limited neck movement, loose teeth or prominent incisors, limited jaw protrusion
+
+### RCRI
+
+One point each: high-risk surgery (intraperitoneal, intrathoracic or suprainguinal vascular),
+ischaemic heart disease, heart failure, cerebrovascular disease, insulin treatment, and
+creatinine over 177 µmol/L (Lee et al., *Circulation* 1999;100:1043-9). The clinician answers
+the surgery question: the surgical grade does not decide it, because many major operations,
+such as a hip replacement, are not high-risk surgery in this index.
+
+Major cardiac event rates are the pooled figures of Devereaux et al., *CMAJ* 2005;173:627-34:
+0.4%, 1.0%, 2.4% and 5.4% for 0, 1, 2 and 3 or more criteria. Lee's own validation cohort had
+0.4%, 0.9%, 6.6% and 11%.
+
+### Unanswered items
+
+- ASA: no class, no band.
+- Airway: low needs all five findings (Mallampati, mouth opening, thyromental distance, neck
+  mobility, jaw protrusion). The dentition and past difficult intubation boxes cannot show
+  "not asked"; unticked means no.
+- RCRI and STOP-BANG: the score is `null` until every item is answered, and `partialScore`
+  holds the points so far. A band above low that is already proven is shown as "At least …"
+  (`provisional`). The top band is final. The event rate is shown only when it is final.
+- Overall: low needs all four instruments complete. Otherwise the worst proven band is shown
+  as "At least …", or `''` ("Incomplete") if none is above low.
+- `FLAG-INCOMPLETE` (medium) names what is missing.
 
 ## 4. Inputs and outputs
 

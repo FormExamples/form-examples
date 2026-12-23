@@ -2,6 +2,7 @@ import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
   gradeLabel,
+  overallGradeText,
   gradeDescription,
   dispositionLabel,
   formatDuration,
@@ -36,7 +37,7 @@ export function buildPdfDocument(
     content: [
       // Overall Clavien-Dindo grade
       {
-        text: `Overall Clavien-Dindo: ${gradeLabel(result.overallGrade)}`,
+        text: `Overall Clavien-Dindo: ${overallGradeText(result.overallGrade, result.provisional)}`,
         fontSize: 22,
         bold: true,
         alignment: 'center',
@@ -97,7 +98,7 @@ export function buildPdfDocument(
               ul: result.additionalFlags.map((f) => ({
                 text: `[${f.priority.toUpperCase()}] ${f.category}: ${f.message}`,
                 color:
-                  f.priority === 'urgent' || f.priority === 'high'
+                  f.priority === 'critical' || f.priority === 'high'
                     ? '#dc2626'
                     : f.priority === 'medium'
                       ? '#d97706'

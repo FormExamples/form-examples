@@ -322,9 +322,17 @@ components:
             - reviewed
             - urgent
           description: "Lifecycle status: draft, submitted, reviewed, or urgent."
+        rcri_high_risk_surgery:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Revised Cardiac Risk Index: high-risk surgery, as confirmed by the clinician (yes, no, or empty string if unanswered)."
       required:
         - created_at
         - updated_at
         - patient_id
         - status
+        - rcri_high_risk_surgery
       description: Top-level assessment instance for anesthesiology-assessment. Parent entity for domain-specific sections and the grading result.

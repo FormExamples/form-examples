@@ -14,7 +14,7 @@ export type BloodType = 'A' | 'B' | 'AB' | 'O' | '';
 export type AnxietyLevel = 'none' | 'mild' | 'moderate' | 'severe' | '';
 export type ExerciseLevel = 'none' | 'light' | 'moderate' | 'vigorous' | '';
 export type DietQuality = 'poor' | 'fair' | 'good' | 'excellent' | '';
-export type RiskLevel = 'low' | 'moderate' | 'high' | 'very-high';
+export type RiskLevel = 'low' | 'moderate' | 'high' | 'very-high' | '';
 
 export interface Demographics {
   firstName: string;
@@ -162,8 +162,11 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  riskScore: number;
+  /** null while the level is withheld; a partial total would read as final. */
+  riskScore: number | null;
   riskLevel: RiskLevel;
+  /** True while an unanswered question could still raise the risk level. */
+  provisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

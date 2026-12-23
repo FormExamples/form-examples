@@ -180,12 +180,14 @@
       "expected": {
         "asaGrade": 1,
         "firedRules": [],
+        "missingItems": [],
+        "provisional": false,
         "additionalFlags": []
       }
     },
     {
-      "name": "80-year-old on his birthday with IHD and an MI 20 weeks ago - rule gap, ASA II",
-      "description": "Non-critical edge case. Born 1946-09-03, so on the frozen clock (2026-09-03) he is exactly 80 and AG-001 (> 80) is silent. Ischaemic heart disease with recentMI 'yes' at 20 weeks suppresses CV-003 (stable IHD) while CV-004 needs < 12 weeks, so NO cardiovascular rule fires for the IHD - yet FLAG-CARDIAC-002 'Recent MI (20 weeks ago)' still fires (high). Controlled hypertension fires CV-001; COPD 'yes' with copdSeverity '' fires nothing; type 2 diabetes with diabetesControl '' fires nothing; BMI 29.8 (86 kg / 170 cm) is just under OB-001; 'climb-stairs' = 4 METs is just outside FC-001; OSA on CPAP fires RS-006 and FLAG-OSA-001 '(on CPAP)'; a single mild penicillin rash gives FLAG-ALLERGY-001 only; loose crown gives FLAG-DENTAL-001. Expect asaGrade 2; firedRules CV-001 then RS-006; additionalFlags after the stable sort: FLAG-CARDIAC-002 (high), FLAG-ALLERGY-001 (medium, pushed before the cardiac flag but sorted after it), FLAG-OSA-001 (medium), FLAG-DENTAL-001 (low).",
+      "name": "80-year-old on his birthday with IHD and an MI 20 weeks ago - at least ASA III",
+      "description": "Partly answered edge case. Born 1946-09-03, so on the frozen clock (2026-09-03) he is exactly 80 and AG-001 (> 80) is silent. A heart attack 20 weeks ago is ASA III (CV-011), with FLAG-CARDIAC-002. Controlled hypertension fires CV-001 and OSA on CPAP fires RS-006. COPD severity and diabetes control are not answered, so the grade is provisional ('at least') and FLAG-INCOMPLETE-001 names them. BMI 29.8 is just under OB-001; 4 METs is just outside FC-001. By hand: ASA 3, provisional; CV-001, CV-011, RS-006; flags FLAG-CARDIAC-002 (high), FLAG-ALLERGY-001, FLAG-OSA-001, FLAG-INCOMPLETE-001 (medium), FLAG-DENTAL-001 (low).",
       "state": {
         "demographics": {
           "firstName": "Arthur",
@@ -390,7 +392,7 @@
         }
       },
       "expected": {
-        "asaGrade": 2,
+        "asaGrade": 3,
         "firedRules": [
           {
             "id": "CV-001",
@@ -399,12 +401,23 @@
             "grade": 2
           },
           {
+            "id": "CV-011",
+            "system": "Cardiovascular",
+            "description": "Myocardial infarction more than 3 months ago",
+            "grade": 3
+          },
+          {
             "id": "RS-006",
             "system": "Respiratory",
             "description": "Obstructive sleep apnoea",
             "grade": 2
           }
         ],
+        "missingItems": [
+          "COPD severity",
+          "diabetes control"
+        ],
+        "provisional": true,
         "additionalFlags": [
           {
             "id": "FLAG-CARDIAC-002",
@@ -425,6 +438,12 @@
             "priority": "medium"
           },
           {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "2 scored questions not answered: COPD severity, diabetes control",
+            "priority": "medium"
+          },
+          {
             "id": "FLAG-DENTAL-001",
             "category": "Airway",
             "message": "Dental issues: Loose crown upper left incisor",
@@ -435,7 +454,7 @@
     },
     {
       "name": "Emergency laparotomy in a 68-year-old with multi-system disease, difficult airway and anaphylaxis - ASA IV",
-      "description": "Critical / highest-severity persona: uncontrolled hypertension (CV-002), MI 6 weeks ago (CV-004 grade 4; CV-003 suppressed), NYHA IV heart failure (CV-007 grade 4), valvular disease (CV-008), AF (CV-009), pacemaker (CV-010), severe-persistent asthma (RS-002), severe COPD (RS-005), OSA without CPAP (RS-006), current smoker (RS-007), CKD stage 5 on haemodialysis (RN-002, RN-003), Child-Pugh C cirrhosis (HP-003 grade 4; HP-001 suppressed), poorly controlled insulin-treated T2DM (EN-002), hypothyroidism (EN-003), adrenal insufficiency (EN-004), previous stroke (NR-001), uncontrolled epilepsy (NR-003), von Willebrand disease (HM-001), warfarin (HM-002), anaemia (HM-004), BMI 42.5 (OB-002; 120 kg / 168 cm), unable to exercise = 1 MET (FC-001), heavy alcohol (SH-001); age 68 so AG-001 silent. Expect asaGrade 4 and 24 fired rules in that catalogue order. Airway: previous difficult airway, limited mouth opening, limited neck movement, Mallampati 4, cervical spine disease and rheumatoid arthritis; allergies penicillin (anaphylaxis, index 0) and latex (mild); family MH history; previous anaesthetic problem; GORD; recent URTI; loose teeth; emergency urgency. Expect 21 flags after the stable sort - 13 high in push order: FLAG-AIRWAY-001, -002, -003, -004 ('Mallampati Class 4'), FLAG-ALLERGY-ANAPH-0, FLAG-ANTICOAG-001 ('Warfarin'), FLAG-HAEM-001, FLAG-MH-001, FLAG-ANAES-001, FLAG-CARDIAC-001, FLAG-CARDIAC-002 ('6 weeks ago'), FLAG-ADRENAL-001, FLAG-EMERG-001; then 7 medium: FLAG-AIRWAY-005, FLAG-AIRWAY-006, FLAG-ALLERGY-001 ('2 allergy/allergies documented'), FLAG-GI-001, FLAG-OSA-001 ('(no CPAP)'), FLAG-URTI-001, FLAG-INSULIN-001; then low FLAG-DENTAL-001.",
+      "description": "Critical / highest-severity persona: uncontrolled hypertension (CV-002), MI 6 weeks ago (CV-004 grade 4; CV-003 suppressed), NYHA IV heart failure (CV-007 grade 4), valvular disease (CV-008), AF (CV-009), pacemaker (CV-010), severe-persistent asthma (RS-002), severe COPD (RS-005), OSA without CPAP (RS-006), current smoker (RS-007), CKD stage 5 on haemodialysis (RN-002, RN-003), Child-Pugh C cirrhosis (HP-003 grade 4; HP-001 suppressed), poorly controlled insulin-treated T2DM (EN-002), hypothyroidism (EN-003), adrenal insufficiency (EN-004), previous stroke (NR-001), uncontrolled epilepsy (NR-003), von Willebrand disease (HM-001), warfarin (HM-002), anaemia (HM-004), BMI 42.5 (OB-002; 120 kg / 168 cm), unable to exercise = 1 MET (FC-001), heavy alcohol (SH-001); age 68 so AG-001 silent. Expect asaGrade 4 and 24 fired rules in that catalogue order. Airway: previous difficult airway, limited mouth opening, limited neck movement, Mallampati 4, cervical spine disease and rheumatoid arthritis; allergies penicillin (anaphylaxis, index 0) and latex (mild); family MH history; previous anaesthetic problem; GORD; recent URTI; loose teeth; emergency urgency. Expect 23 flags after the stable sort - 14 high in push order: FLAG-AIRWAY-001, -002, -003, -004 ('Mallampati Class 4'), FLAG-ALLERGY-ANAPH-0, FLAG-ANTICOAG-001 ('Warfarin'), FLAG-HAEM-001, FLAG-MH-001, FLAG-ANAES-001, FLAG-CARDIAC-001, FLAG-CARDIAC-002 ('6 weeks ago'), FLAG-VTE-001 (personal clot history), FLAG-ADRENAL-001, FLAG-EMERG-001; then 8 medium: FLAG-AIRWAY-005, FLAG-AIRWAY-006, FLAG-ALLERGY-001 ('2 allergy/allergies documented'), FLAG-GI-001, FLAG-OSA-001 ('(no CPAP)'), FLAG-URTI-001, FLAG-INFECTION-001 (MRSA), FLAG-INSULIN-001; then low FLAG-DENTAL-001.",
       "state": {
         "demographics": {
           "firstName": "Raymond",
@@ -787,6 +806,8 @@
             "grade": 2
           }
         ],
+        "missingItems": [],
+        "provisional": false,
         "additionalFlags": [
           {
             "id": "FLAG-AIRWAY-001",
@@ -855,6 +876,12 @@
             "priority": "high"
           },
           {
+            "id": "FLAG-VTE-001",
+            "category": "Haematological",
+            "message": "Personal history of DVT/PE - review VTE prophylaxis plan",
+            "priority": "high"
+          },
+          {
             "id": "FLAG-ADRENAL-001",
             "category": "Endocrine",
             "message": "Adrenal insufficiency - stress-dose steroids may be required",
@@ -897,6 +924,12 @@
             "priority": "medium"
           },
           {
+            "id": "FLAG-INFECTION-001",
+            "category": "Infection Control",
+            "message": "History of MRSA/MSSA - screen and isolate per local policy",
+            "priority": "medium"
+          },
+          {
             "id": "FLAG-URTI-001",
             "category": "Respiratory",
             "message": "Recent URTI - consider postponing elective surgery",
@@ -915,6 +948,203 @@
             "priority": "low"
           }
         ]
+      }
+    },
+    {
+      "name": "Published ASA II examples: current smoker, BMI 32, well-controlled diabetes",
+      "description": "Published reference case: the ASA classification (amended 2020) gives current smoker, obesity (30 < BMI < 40) and well-controlled diabetes as examples of ASA II. By hand: RS-007, EN-001 and OB-001, ASA 2, complete, no flags.",
+      "state": {
+        "demographics": {
+          "firstName": "Sophie",
+          "lastName": "Hartley",
+          "dateOfBirth": "1992-03-18",
+          "sex": "female",
+          "weight": 96,
+          "height": 173,
+          "bmi": 32.1,
+          "plannedProcedure": "Left knee arthroscopy and partial medial meniscectomy",
+          "procedureUrgency": "elective",
+          "cancerHistory": "no",
+          "cancerHistoryDetails": "",
+          "mrsaHistory": "no",
+          "recentHospitalOrCareHomeAdmission": "no"
+        },
+        "cardiovascular": {
+          "hypertension": "no",
+          "hypertensionControlled": "",
+          "ischemicHeartDisease": "no",
+          "ihdDetails": "",
+          "heartFailure": "no",
+          "heartFailureNYHA": "",
+          "valvularDisease": "no",
+          "valvularDetails": "",
+          "arrhythmia": "no",
+          "arrhythmiaType": "",
+          "pacemaker": "no",
+          "recentMI": "no",
+          "recentMIWeeks": null,
+          "palpitationsOrBlackouts": "no",
+          "heartOrArterySurgery": "no",
+          "swollenAnkles": "no"
+        },
+        "respiratory": {
+          "asthma": "no",
+          "asthmaFrequency": "",
+          "copd": "no",
+          "copdSeverity": "",
+          "osa": "no",
+          "osaCPAP": "",
+          "smoking": "current",
+          "smokingPackYears": null,
+          "recentURTI": "no",
+          "snoring": "no",
+          "snoringLoud": "",
+          "collarSizeInches": 14,
+          "daytimeSleepiness": "no",
+          "observedApnoeaEpisodes": "no"
+        },
+        "renal": {
+          "ckd": "no",
+          "ckdStage": "",
+          "dialysis": "no",
+          "dialysisType": "",
+          "urinarySymptoms": "no",
+          "urinaryCatheterHistory": "no",
+          "prostateProblems": "no"
+        },
+        "hepatic": {
+          "liverDisease": "no",
+          "cirrhosis": "no",
+          "childPughScore": "",
+          "hepatitis": "no",
+          "hepatitisType": ""
+        },
+        "endocrine": {
+          "diabetes": "type2",
+          "diabetesControl": "well-controlled",
+          "diabetesOnInsulin": "no",
+          "thyroidDisease": "no",
+          "thyroidType": "",
+          "adrenalInsufficiency": "no"
+        },
+        "neurological": {
+          "strokeOrTIA": "no",
+          "strokeDetails": "",
+          "epilepsy": "no",
+          "epilepsyControlled": "",
+          "neuromuscularDisease": "no",
+          "neuromuscularDetails": "",
+          "raisedICP": "no"
+        },
+        "haematological": {
+          "bleedingDisorder": "no",
+          "bleedingDetails": "",
+          "onAnticoagulants": "no",
+          "anticoagulantType": "",
+          "sickleCellDisease": "no",
+          "sickleCellTrait": "no",
+          "anaemia": "no",
+          "personalVteHistory": "no",
+          "familyVteHistory": "no",
+          "bloodTransfusionHistory": "no"
+        },
+        "musculoskeletalAirway": {
+          "rheumatoidArthritis": "no",
+          "cervicalSpineIssues": "no",
+          "limitedNeckMovement": "no",
+          "limitedMouthOpening": "no",
+          "dentalIssues": "no",
+          "dentalDetails": "",
+          "previousDifficultAirway": "no",
+          "mallampatiScore": "1",
+          "jointOrArthritisProblems": "no",
+          "backOrNeckProblems": "no",
+          "skinConditions": "no",
+          "pressureSoreRisk": "no"
+        },
+        "gastrointestinal": {
+          "gord": "no",
+          "hiatusHernia": "no",
+          "nausea": "no",
+          "bowelProblems": "no",
+          "foodIntolerances": "no",
+          "foodIntolerancesDetails": ""
+        },
+        "medications": [
+          {
+            "name": "Combined oral contraceptive (Rigevidon)",
+            "dose": "1 tablet",
+            "frequency": "once daily"
+          }
+        ],
+        "allergies": [],
+        "previousAnaesthesia": {
+          "previousAnaesthesia": "yes",
+          "anaesthesiaProblems": "no",
+          "anaesthesiaProblemDetails": "",
+          "familyMHHistory": "no",
+          "familyMHDetails": "",
+          "ponv": "no"
+        },
+        "socialHistory": {
+          "alcohol": "occasional",
+          "alcoholUnitsPerWeek": 4,
+          "recreationalDrugs": "no",
+          "drugDetails": "",
+          "bloodDonor": "yes",
+          "bodyPiercings": "yes"
+        },
+        "functionalCapacity": {
+          "exerciseTolerance": "vigorous-exercise",
+          "estimatedMETs": 10,
+          "mobilityAids": "no",
+          "recentDecline": "no",
+          "hearingProblems": "no",
+          "visionProblems": "no",
+          "balanceIssues": "no"
+        },
+        "pregnancy": {
+          "possiblyPregnant": "no",
+          "pregnancyConfirmed": "",
+          "gestationWeeks": null,
+          "contraceptiveOrHrtUse": "yes",
+          "lastMenstrualPeriod": "2026-08-20"
+        },
+        "cognitiveMentalHealth": {
+          "headInjuryRequiringHospitalisation": "no",
+          "memoryConcerns": "no",
+          "dementiaDiagnosis": "no",
+          "depressionOrAnxietyHistory": "no",
+          "depressionAnxietyImpactsDailyLife": "",
+          "depressionAnxietySeenDoctor": "",
+          "learningDifficulties": "no"
+        }
+      },
+      "expected": {
+        "asaGrade": 2,
+        "firedRules": [
+          {
+            "id": "RS-007",
+            "system": "Respiratory",
+            "description": "Current smoker",
+            "grade": 2
+          },
+          {
+            "id": "EN-001",
+            "system": "Endocrine",
+            "description": "Well-controlled diabetes",
+            "grade": 2
+          },
+          {
+            "id": "OB-001",
+            "system": "Obesity",
+            "description": "BMI 30-39 (Obese)",
+            "grade": 2
+          }
+        ],
+        "missingItems": [],
+        "provisional": false,
+        "additionalFlags": []
       }
     }
   ]

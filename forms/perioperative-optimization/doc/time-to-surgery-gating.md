@@ -19,6 +19,7 @@ For each domain:
 | --- | --- | --- |
 | domain does not apply (no diabetes, never smoked, …) | `not-applicable` | nothing to do |
 | domain applies but the trigger is absent | `optimized` | already where it should be |
+| no trigger met, but answers needed to rule them out are missing | `''` | not assessed: see [`../spec/index.md`](../spec/index.md) §4 |
 | triggered, intervention started, `weeksToSurgery >= leadTime` | `in-progress` | on track; keep going |
 | triggered, not started, `weeksToSurgery >= leadTime` | `action-required` | start now and it will work |
 | triggered, `weeksToSurgery < leadTime` | `insufficient-time` | it cannot work before the listed date |

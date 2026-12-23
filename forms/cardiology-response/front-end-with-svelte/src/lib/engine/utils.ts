@@ -23,7 +23,7 @@ export function hasCriticalFinding(r: CardiologyResponse): boolean {
   return r.criticalResult;
 }
 
-/** Whether any structured cardiac finding is present. */
+/** Whether any structured cardiac finding is present, including an LVEF below 50 %. */
 export function hasAnyCardiacFinding(r: CardiologyResponse): boolean {
   return (
     r.ischaemiaOrCad ||
@@ -31,7 +31,20 @@ export function hasAnyCardiacFinding(r: CardiologyResponse): boolean {
     r.reducedEjectionFraction ||
     r.significantValveDisease ||
     r.structuralAbnormality ||
-    r.uncontrolledHypertension
+    r.uncontrolledHypertension ||
+    (r.lvEjectionFractionPercent !== null && r.lvEjectionFractionPercent < 50)
+  );
+}
+
+/** Whether the diagnosis category is a cardiac one. */
+export function hasCardiacDiagnosis(r: CardiologyResponse): boolean {
+  return (
+    r.primaryDiagnosisCategory === 'coronary-artery-disease' ||
+    r.primaryDiagnosisCategory === 'heart-failure' ||
+    r.primaryDiagnosisCategory === 'arrhythmia' ||
+    r.primaryDiagnosisCategory === 'valve-disease' ||
+    r.primaryDiagnosisCategory === 'hypertension' ||
+    r.primaryDiagnosisCategory === 'cardiomyopathy'
   );
 }
 
@@ -59,7 +72,7 @@ export function responseClassificationLabel(value: string): string {
     case 'inconclusive':
       return 'Inconclusive';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 
@@ -75,7 +88,7 @@ export function severityLabel(value: string): string {
     case 'major':
       return 'Major';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 
@@ -91,7 +104,7 @@ export function followUpUrgencyLabel(value: string): string {
     case 'critical-alert':
       return 'Critical alert';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 

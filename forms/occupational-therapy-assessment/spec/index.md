@@ -20,6 +20,20 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 - **Range**: Performance (1-10), Satisfaction (1-10)
 - **Categories**: <5 = Significant issues, 5-7 = Moderate concerns, >7 = Good performance
 
+Each score is the sum of the ratings divided by the number of problems rated, as in the COPM
+manual (Law et al., *Can J Occup Ther* 1990;57:82-87). COPM allows up to five problems, so an
+activity left wholly blank is not missing. COPM publishes no categories: the three above are this
+form's own.
+
+An activity is listed when it has a name, an importance or a rating. While a listed activity is
+unrated on a scale, or when none is listed:
+
+- That scale's score is `null`.
+- Its category is the least severe still possible, counting each missing rating as 10. If that is
+  Good performance the category is "Incomplete"; Moderate concerns is shown as "At least moderate
+  concerns"; Significant issues is final.
+- `FLAG-INCOMPLETE-001` (medium) names the missing ratings. Other flags do not wait.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (17 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

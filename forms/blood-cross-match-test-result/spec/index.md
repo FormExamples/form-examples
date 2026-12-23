@@ -41,6 +41,39 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 See [`index.md`](../index.md) for the scoring instrument, ranges, and categories applicable to this form.
 
+### Incomplete reports
+
+A blank or partly filled report must not say that the test was normal. This
+rule is the same in every `-test-result` form, and follows [incomplete
+assessments](../../../spec/incomplete-assessment/index.md). In this form, a
+normal result rests on:
+
+- ABO and RhD group
+- antibody screen
+- crossmatch outcome
+- impression
+
+While any of these is missing:
+
+- a normal classification, a severity of none, its reporting category, routine
+  follow-up (urgency, timeframe and action) and the recommendation are
+  withheld: each is empty, and shown as "Incomplete";
+- an abnormal or critical finding is still classified, graded and escalated at
+  once, and is provisional ("at least");
+- the flag `F-INCOMPLETE-REPORT-001` (medium) names the missing items.
+
+Clinical history, comparison with earlier results and similar context lower the
+completeness score, but do not hold back the result. Inconclusive is a recorded
+outcome, not a synonym for blank.
+
+A group and screen (crossmatch recorded as not performed) shows no unit to be
+compatible. Its reporting category is `group-and-screen-only`, and the
+recommended action asks for a crossmatch, or for electronic issue where local
+criteria are met. Electronic issue needs a complete, authorised group and a
+negative antibody screen, among other criteria ([Milkins et al., Transfusion
+Medicine 2013; 23: 3–35](https://doi.org/10.1111/j.1365-3148.2012.01199.x),
+section 7.5).
+
 `hasAnyAbnormalFinding` (Axis A's classification predicate) did not check for a non-compatible crossmatch with special requirements recorded, so that combination classified `normal` on Axis A while Axis B graded it independently. Fixed by adding `(specialRequirements.trim() !== '' && crossmatchResult !== 'compatible')` to `hasAnyAbnormalFinding` in both `js/rules.js` and `src/lib/engine/utils.ts`. Fixed 2026-09-06; previously verified and documented (not silently patched) in `examples/personas.json`.
 
 ## 4. Inputs and outputs

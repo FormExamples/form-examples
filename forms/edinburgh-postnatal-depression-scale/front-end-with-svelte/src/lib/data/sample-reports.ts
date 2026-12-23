@@ -17,9 +17,9 @@ export interface DashboardRow {
   respondentName: string;
   assessedDate: string;
   careSetting: CareSetting;
-  totalScore: number;
-  band: Band;
-  selfHarmFlag: boolean;
+  totalScore: number | null;
+  band: Band | '';
+  selfHarmFlag: boolean | null;
   flagCount: number;
 }
 

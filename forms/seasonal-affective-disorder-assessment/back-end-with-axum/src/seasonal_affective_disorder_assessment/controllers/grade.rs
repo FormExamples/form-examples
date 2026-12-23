@@ -10,9 +10,9 @@ use crate::models::grades::Model;
 #[serde(rename_all = "camelCase")]
 pub struct Params {
     pub assessment_id: Uuid,
-    pub gss_total: i32,
+    pub gss_total: Option<i32>,
     pub gss_category: String,
-    pub phq9_total: i32,
+    pub phq9_total: Option<i32>,
     pub phq9_severity: String,
     pub combined_severity: String,
     pub graded_at: DateTimeWithTimeZone,

@@ -40,6 +40,7 @@ export function createDefaultRequest(): EcgRequest {
       symptomDizziness: false,
       currentlySymptomatic: false,
       suspectedAcs: false,
+      screenComplete: false,
       knownArrhythmia: ''
     },
     medications: {

@@ -53,7 +53,8 @@ export function createDefaultRequest(): EchoRequest {
     redFlags: {
       suspectedEndocarditis: false,
       severeSymptomaticValve: false,
-      acuteHeartFailure: false
+      acuteHeartFailure: false,
+      screenComplete: false
     },
     triage: {
       urgency: '',

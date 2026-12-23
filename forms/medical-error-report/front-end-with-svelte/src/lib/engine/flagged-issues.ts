@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { unansweredRiskItems } from './error-rules';
 
 /**
  * Detects additional flags that should be highlighted for the safety team,
@@ -179,6 +180,17 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-RCA-001',
       category: 'Root Cause',
       message: 'Root cause analysis pending - schedule investigation',
+      priority: 'medium'
+    });
+  }
+
+  // ─── Unanswered risk questions (MEDIUM) ────────────────────
+  const unanswered = unansweredRiskItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Not yet answered: ${unanswered.join(', ')}. A low overall risk is not given until these are answered.`,
       priority: 'medium'
     });
   }

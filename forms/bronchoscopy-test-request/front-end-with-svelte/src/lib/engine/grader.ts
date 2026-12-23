@@ -10,6 +10,7 @@ import { gradeUrgency } from './urgency-rules';
 import { gradeCompleteness } from './completeness-rules';
 import { gradeRisk } from './risk-rules';
 import { detectFlags } from './flagged-issues';
+import { screenAction, screenBand, unansweredFlag, unansweredQuestions } from './unanswered';
 
 /**
  * Pure four-axis vetting engine for a bronchoscopy request.
@@ -46,11 +47,19 @@ export function calculateGrade(request: BronchoscopyRequest): GradingResult {
 
   // Axis D — pre-procedure risk.
   const d = gradeRisk(request);
-  firedRules.push(...d.firedRules);
+  const missing = unansweredQuestions(request);
+  const screen = screenBand(d.riskBand, d.firedRules, missing);
+  firedRules.push(...screen.firedRules);
 
-  const recommendation = deriveRecommendation(a.appropriatenessBand, c.completenessPercent);
+  const derived = deriveRecommendation(a.appropriatenessBand, c.completenessPercent);
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = a.appropriatenessBand === '';
+  const recommendation =
+    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(request, { twoWeekWaitEligible: b.twoWeekWaitEligible });
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore: a.appropriatenessScore,
@@ -59,8 +68,9 @@ export function calculateGrade(request: BronchoscopyRequest): GradingResult {
     targetTimeframe: b.targetTimeframe,
     twoWeekWaitEligible: b.twoWeekWaitEligible,
     completenessPercent: c.completenessPercent,
-    riskBand: d.riskBand,
-    anticoagulantAction: d.anticoagulantAction,
+    riskBand: screen.band,
+    provisional: screen.provisional,
+    anticoagulantAction: screenAction(request, d.anticoagulantAction, missing),
     recommendation,
     firedRules,
     flags,

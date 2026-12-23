@@ -100,8 +100,9 @@ message BloodTestRequest {
   string collection_datetime = 38;  // TIMESTAMPTZ — iso 8601
   bool known_blood_borne_virus = 39;  // BOOLEAN
   bool difficult_venous_access = 40;  // BOOLEAN
-  BloodTestRequestUrgencyEnum urgency = 41;  // VARCHAR(15)
-  string supervising_consultant = 42;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 43;  // VARCHAR(255) — max 255 chars
-  string notes = 44;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 41;  // BOOLEAN
+  BloodTestRequestUrgencyEnum urgency = 42;  // VARCHAR(15)
+  string supervising_consultant = 43;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 44;  // VARCHAR(255) — max 255 chars
+  string notes = 45;  // VARCHAR(1000) — max 1000 chars
 }

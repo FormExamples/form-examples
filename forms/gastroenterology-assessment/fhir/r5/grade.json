@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Gastroenterology Assessment grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Severity Score: 5; Severity Level: mild; Red Flag Count: 2; Urgent Referral Recommended: True"
+  "summary": "Severity Score: 5; Severity Level: minimal; Red Flag Count: 2; Urgent Referral Recommended: True"
 }

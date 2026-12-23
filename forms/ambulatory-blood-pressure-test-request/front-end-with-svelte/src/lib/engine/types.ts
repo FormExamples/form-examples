@@ -67,6 +67,8 @@ export interface Symptoms {
   symptomHeadache: boolean;
   atrialFibrillation: boolean;
   pregnant: boolean;
+  /** Every question behind the suitability band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
 }
 
 export interface Triage {
@@ -95,10 +97,10 @@ export interface AbpmRequest {
 
 /** Axis A — appropriateness band (NICE NG136 1-9 ordinal). */
 export type AppropriatenessBand =
-  'usually-appropriate' | 'may-be-appropriate' | 'usually-not-appropriate';
+  'usually-appropriate' | 'may-be-appropriate' | 'usually-not-appropriate' | '';
 
 /** Axis B — oscillometric measurement suitability band (BIHS). */
-export type SuitabilityBand = 'ok' | 'caution' | 'limited';
+export type SuitabilityBand = 'ok' | 'caution' | 'limited' | '';
 
 /** Axis D — triage tier (NICE NG136 severe-BP escalation). */
 export type TriageTier = 'routine' | 'urgent' | 'emergency';
@@ -127,9 +129,11 @@ export interface SafetyFlag {
 
 /** The full grading result produced by `calculateGrade`. */
 export interface GradingResult {
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   suitabilityBand: SuitabilityBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   completenessPercent: number;
   triageTier: TriageTier;
   targetTimeframe: string;

@@ -1,4 +1,4 @@
-<!ELEMENT waterlow_pressure_ulcer_risk_assessment (id,created_at,updated_at,deleted_at,patient_id,clinician_id,nurse_name,nurse_role,assessed_at,care_setting,assessment_reason,patient_identifier,age_band,sex,build_weight_for_height,skin_type,continence,mobility,tissue_malnutrition,neurological_deficit,major_surgery_trauma,medication,existing_pressure_damage,clinical_note)>
+<!ELEMENT waterlow_pressure_ulcer_risk_assessment (id,created_at,updated_at,deleted_at,patient_id,clinician_id,nurse_name,nurse_role,assessed_at,care_setting,assessment_reason,patient_identifier,age_band,sex,build_weight_for_height,skin_type,continence,mobility,recent_weight_loss,weight_loss_amount,eating_poorly,tissue_malnutrition,neurological_deficit,major_surgery_trauma,medication,existing_pressure_damage,clinical_note)>
 <!ATTLIST waterlow_pressure_ulcer_risk_assessment xmlns CDATA #FIXED "https://formexamples.github.io/waterlow-pressure-ulcer-risk-assessment/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -18,6 +18,9 @@
 <!ELEMENT skin_type (#PCDATA)>
 <!ELEMENT continence (#PCDATA)>
 <!ELEMENT mobility (#PCDATA)>
+<!ELEMENT recent_weight_loss (#PCDATA)>
+<!ELEMENT weight_loss_amount (#PCDATA)>
+<!ELEMENT eating_poorly (#PCDATA)>
 <!ELEMENT tissue_malnutrition (#PCDATA)>
 <!ELEMENT neurological_deficit (#PCDATA)>
 <!ELEMENT major_surgery_trauma (#PCDATA)>

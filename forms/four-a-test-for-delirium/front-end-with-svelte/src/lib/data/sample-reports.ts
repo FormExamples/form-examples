@@ -17,9 +17,9 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   setting: Setting;
-  totalScore: number;
-  interpretationBand: InterpretationBand;
-  deliriumFlag: boolean;
+  totalScore: number | null;
+  interpretationBand: InterpretationBand | '';
+  deliriumFlag: boolean | null;
   flagCount: number;
 }
 
@@ -137,7 +137,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     setting: s.data.identification.setting,
     totalScore: g.totalScore,
     interpretationBand: g.interpretationBand,
-    deliriumFlag: g.totalScore >= 4,
+    deliriumFlag: g.minimumScore >= 4 ? true : g.totalScore === null ? null : false,
     flagCount: g.flaggedIssues.length
   };
 });

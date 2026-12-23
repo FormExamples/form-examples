@@ -2,14 +2,14 @@
   "engine": "front-end-with-html",
   "graderHint": "evaluateFp92a",
   "clock": "2026-09-03T12:00:00Z",
-  "note": "Three hand-authored personas for the FP92A eligibility validator. evaluateFp92a(data) evaluates 18 declarative RULES (10 eligible-condition, 2 disqualifying, 2 redirect, 2 completeness, 1 renewal, 1 clarification) in registry order with NO re-sort of firedRules or additionalFlags (unlike MEDIF/ICVP, both stay in registry order); FLAGS are a SEPARATE 6-entry list evaluated independently against the same data plus the fired-rule-id list, so completeness/renewal/redirect conditions are typically covered by BOTH a rule (affecting eligibility) and a flag (practitioner-facing, cosmetic) - e.g. an invalid NHS number fires both fp92a.rule.completeness.missing-nhs-number AND fp92a.flag.missing-nhs-number. outcome precedence: cancerPending (a cancer condition declared with cancerTreatmentPhase blank) always wins as 'requires-clarification' REGARDLESS of any disqualifier or redirect also present; otherwise hasDisqualifier (ANY disqualifying rule, even alongside an otherwise-valid eligible condition) or zero eligible conditions makes it 'ineligible'; otherwise hasRedirect makes it 'ineligible' too (redirectTo is still populated); only with a non-empty eligibleConditions, no disqualifier, and no redirect is it 'eligible'. validFrom falls back to the real wall clock only when completedDate is blank (not exercised here - all three personas set completedDate explicitly, so validFrom is deterministic regardless of the oracle's frozen clock, pinned via the top-level 'clock' key only for consistency with the rest of this batch). validUntil is completedDate + 5 years, but ONLY when outcome is exactly 'eligible' - it is '' for every other outcome, even redirectTo cases. Regenerate 'expected' with: bin/test-personas united-kingdom-nhs-england-medical-exemption-certificate --update",
+  "note": "Personas for the FP92A eligibility engine (spec/index.md section 3). The clock is frozen because age and certificate expiry are compared with today. Work the expected answer out by hand first, then run bin/test-personas united-kingdom-nhs-england-medical-exemption-certificate --update.",
   "personas": [
     {
       "name": "Eligible - epilepsy on continuous anticonvulsant, complete application",
-      "description": "A single qualifying condition (epilepsy-on-anticonvulsant), signed, with a valid 10-digit NHS number, no pregnancy, no disqualifier, no age-exemption band, and no prior certificate on file. Expect outcome 'eligible', redirectTo '', eligibleConditions ['epilepsy-on-anticonvulsant'], a single fired rule (the condition rule), no flags, validFrom '2026-08-15' (the completedDate), validUntil '2031-08-15' (completedDate + 5 years).",
+      "description": "Epilepsy needing continuous anticonvulsive therapy; every required part present and signed. By hand: eligible from 2026-08-15 to 2031-08-15 (five years), one rule (FP92A-ELIG-EPILEPSY), no flags.",
       "state": {
         "practitionerName": "Dr Wilhelmina Osei",
-        "practitionerRole": "GP",
+        "practitionerRole": "gp",
         "registrationBody": "GMC",
         "registrationNumber": "6154471",
         "practiceName": "Fenwick Road Surgery",
@@ -48,35 +48,42 @@
         "cannotLeaveHomeUnaided": "",
         "disabilityPermanent": "",
         "carerDetail": "",
-        "practitionerDeclaration": "yes",
+        "practitionerDeclaration": "",
         "signaturePresent": "yes",
-        "signedDate": "2026-08-15"
+        "signedDate": "2026-08-15",
+        "hypoadrenalismSubstitutionTherapy": "",
+        "myxoedemaThyroidReplacement": "",
+        "continuousAnticonvulsantTherapy": "yes",
+        "histologyConfirmed": "",
+        "recordsAccess": "yes"
       },
       "expected": {
         "outcome": "eligible",
         "eligibleConditions": [
           "epilepsy-on-anticonvulsant"
         ],
+        "missingItems": [],
         "firedRules": [
           {
-            "ruleId": "fp92a.rule.condition.epilepsy-on-anticonvulsant",
+            "id": "FP92A-ELIG-EPILEPSY",
             "category": "eligible-condition",
-            "severity": "info",
-            "description": "Epilepsy on continuous anticonvulsant therapy declared."
+            "priority": "low",
+            "message": "Epilepsy needing continuous anticonvulsive therapy."
           }
         ],
         "additionalFlags": [],
         "validFrom": "2026-08-15",
         "validUntil": "2031-08-15",
-        "redirectTo": ""
+        "redirectTo": "",
+        "ageYears": 40
       }
     },
     {
       "name": "Cancer condition with histology pending and a missing NHS number",
-      "description": "Non-critical edge case for the outcome-precedence rule: cancer-or-effects is declared with cancerTreatmentPhase left blank, so the clarification.cancer-histology rule fires and cancerPending forces outcome 'requires-clarification' - this wins EVEN THOUGH eligibleConditions is non-empty (cancer-or-effects itself still fires as a valid condition rule) and there is no disqualifier or redirect, which would otherwise have produced 'eligible'. The blank patientNhsNumber independently fires BOTH the completeness.missing-nhs-number RULE (part of firedRules, though it does not itself change the outcome here since cancerPending is checked first) and the matching FLAG. Expect outcome 'requires-clarification', redirectTo '', eligibleConditions ['cancer-or-effects'], three fired rules in registry order (condition.cancer-or-effects, completeness.missing-nhs-number, clarification.cancer-histology), one flag (missing-nhs-number), validFrom '2026-07-01', validUntil '' (not eligible).",
+      "description": "Cancer with the treatment phase blank and histology pending, and no NHS number. By hand: requires clarification, one missing part (NHS number), rules FP92A-COMP-NHS-NUMBER and FP92A-DETAIL-CANCER, flags for the NHS number, the condition detail and the incomplete application.",
       "state": {
         "practitionerName": "Dr Wilhelmina Osei",
-        "practitionerRole": "GP",
+        "practitionerRole": "gp",
         "registrationBody": "GMC",
         "registrationNumber": "6154471",
         "practiceName": "Fenwick Road Surgery",
@@ -85,7 +92,7 @@
         "practicePostcode": "S11 8BZ",
         "practicePhone": "0114 496 0033",
         "completedDate": "2026-07-01",
-        "patientTitle": "Mr",
+        "patientTitle": "Ms",
         "patientSurname": "Delacroix-Whitfield",
         "patientForenames": "Margot",
         "patientBirthDate": "1991-09-19",
@@ -99,14 +106,14 @@
         "previousCertificateNumber": "",
         "previousCertificateExpiry": "",
         "fullTimeEducation": "",
-        "pregnancyStatus": "",
+        "pregnancyStatus": "not-pregnant",
         "conditions": [
           "cancer-or-effects"
         ],
         "diagnosisDate": "2018-03-01",
         "snomedCode": "",
         "icd10Code": "",
-        "treatmentDetail": "Lamotrigine 200mg BD",
+        "treatmentDetail": "",
         "diabetesTreatmentMode": "",
         "cancerSite": "Breast",
         "cancerTreatmentPhase": "",
@@ -115,54 +122,67 @@
         "cannotLeaveHomeUnaided": "",
         "disabilityPermanent": "",
         "carerDetail": "",
-        "practitionerDeclaration": "yes",
+        "practitionerDeclaration": "",
         "signaturePresent": "yes",
-        "signedDate": "2026-08-15"
+        "signedDate": "2026-08-15",
+        "hypoadrenalismSubstitutionTherapy": "",
+        "myxoedemaThyroidReplacement": "",
+        "continuousAnticonvulsantTherapy": "",
+        "histologyConfirmed": "pending",
+        "recordsAccess": "yes"
       },
       "expected": {
         "outcome": "requires-clarification",
-        "eligibleConditions": [
-          "cancer-or-effects"
+        "eligibleConditions": [],
+        "missingItems": [
+          "10-digit NHS number"
         ],
         "firedRules": [
           {
-            "ruleId": "fp92a.rule.condition.cancer-or-effects",
-            "category": "eligible-condition",
-            "severity": "info",
-            "description": "Cancer-related qualifying condition declared."
+            "id": "FP92A-COMP-NHS-NUMBER",
+            "category": "completeness",
+            "priority": "high",
+            "message": "Missing: 10-digit NHS number."
           },
           {
-            "ruleId": "fp92a.rule.completeness.missing-nhs-number",
+            "id": "FP92A-DETAIL-CANCER",
             "category": "completeness",
-            "severity": "medium",
-            "description": "NHS number missing — NHSBSA cannot match the application."
-          },
-          {
-            "ruleId": "fp92a.rule.clarification.cancer-histology",
-            "category": "completeness",
-            "severity": "medium",
-            "description": "Cancer declared but histology not confirmed — clarification required."
+            "priority": "medium",
+            "message": "Condition selected but its detail is not complete. The published wording is: Treatment for cancer, the effects of cancer, or the effects of cancer treatment."
           }
         ],
         "additionalFlags": [
           {
-            "flagId": "fp92a.flag.missing-nhs-number",
+            "id": "FLAG-MISSING-NHS-NUMBER",
             "category": "completeness",
-            "priority": "high",
-            "description": "An NHS number is needed for NHSBSA to match the application."
+            "message": "NHS number is missing or not 10 digits: NHSBSA needs it to match the application to the patient.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-CONDITION-DETAIL",
+            "category": "data-quality",
+            "message": "Complete the detail for: Cancer (active treatment, effects of cancer, or effects of treatment).",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-INCOMPLETE",
+            "category": "completeness",
+            "message": "Application is incomplete: 10-digit NHS number.",
+            "priority": "medium"
           }
         ],
-        "validFrom": "2026-07-01",
+        "validFrom": "",
         "validUntil": "",
-        "redirectTo": ""
+        "redirectTo": "",
+        "ageYears": 34
       }
     },
     {
       "name": "Critical - diet-only-diabetes disqualifier overrides a genuinely valid fistula condition, plus a pregnancy redirect and two completeness gaps",
-      "description": "Critical/highest-severity persona layering a disqualifier, a redirect, and two completeness failures simultaneously. conditions declares both diabetes-mellitus-not-diet-only (with diabetesTreatmentMode 'diet-only', so the condition rule itself does NOT fire but the disqualifying.diet-only-diabetes rule DOES) and permanent-fistula (a genuinely valid, independently-firing condition). pregnancyStatus 'pregnant' fires redirect.fw8-pregnancy. signaturePresent is blank (missing-signature) and patientNhsNumber is '123', an invalid 10-digit number (missing-nhs-number). previousCertificateExpiry is a future date with applicationKind still 'new', firing renewal.active-certificate. Verified engine behaviour: hasDisqualifier alone is sufficient to force outcome 'ineligible' EVEN THOUGH eligibleConditions is non-empty (permanent-fistula genuinely fired) - a single disqualifying condition entry blocks the whole application, not just that condition. redirectTo is still populated ('FW8') despite the outcome already being 'ineligible' via the disqualifier branch, since redirectTo is computed before the outcome branch is chosen. Expect outcome 'ineligible', redirectTo 'FW8', eligibleConditions ['permanent-fistula'], six fired rules in registry order (condition.permanent-fistula, disqualifying.diet-only-diabetes, redirect.fw8-pregnancy, completeness.missing-signature, completeness.missing-nhs-number, renewal.active-certificate), five flags in FLAGS-array order (missing-signature, missing-nhs-number, pregnancy-redirect, diet-only-diabetes, active-certificate-exists - age-exemption does not fire, the patient is 32), validFrom '2026-08-20', validUntil '' (not eligible).",
+      "description": "Pregnant patient (aged 32) with an ileostomy and diet-only diabetes; unsigned, NHS number not 10 digits, previous certificate active until 2027-01-01 on an application marked new. By hand: ineligible with redirect to FW8; the ileostomy is still listed as a confirmed condition; high rules for the NHS number, signature, diet-only diabetes and pregnancy, medium for the active certificate and the application kind.",
       "state": {
         "practitionerName": "Dr Wilhelmina Osei",
-        "practitionerRole": "GP",
+        "practitionerRole": "gp",
         "registrationBody": "GMC",
         "registrationNumber": "6154471",
         "practiceName": "Fenwick Road Surgery",
@@ -171,7 +191,7 @@
         "practicePostcode": "S11 8BZ",
         "practicePhone": "0114 496 0033",
         "completedDate": "2026-08-20",
-        "patientTitle": "Mr",
+        "patientTitle": "Ms",
         "patientSurname": "Ibragimova",
         "patientForenames": "Zarina",
         "patientBirthDate": "1994-05-01",
@@ -193,97 +213,302 @@
         "diagnosisDate": "2018-03-01",
         "snomedCode": "",
         "icd10Code": "",
-        "treatmentDetail": "Lamotrigine 200mg BD",
+        "treatmentDetail": "",
         "diabetesTreatmentMode": "diet-only",
         "cancerSite": "",
         "cancerTreatmentPhase": "",
-        "fistulaSite": "Ileostomy",
-        "applianceType": "",
+        "fistulaSite": "ileostomy",
+        "applianceType": "two-piece-bag",
         "cannotLeaveHomeUnaided": "",
         "disabilityPermanent": "",
         "carerDetail": "",
-        "practitionerDeclaration": "yes",
+        "practitionerDeclaration": "",
         "signaturePresent": "",
-        "signedDate": ""
+        "signedDate": "",
+        "hypoadrenalismSubstitutionTherapy": "",
+        "myxoedemaThyroidReplacement": "",
+        "continuousAnticonvulsantTherapy": "",
+        "histologyConfirmed": "",
+        "recordsAccess": "yes"
       },
       "expected": {
         "outcome": "ineligible",
         "eligibleConditions": [
           "permanent-fistula"
         ],
+        "missingItems": [
+          "10-digit NHS number",
+          "practitioner signature"
+        ],
         "firedRules": [
           {
-            "ruleId": "fp92a.rule.condition.permanent-fistula",
-            "category": "eligible-condition",
-            "severity": "info",
-            "description": "Permanent fistula declared."
+            "id": "FP92A-COMP-NHS-NUMBER",
+            "category": "completeness",
+            "priority": "high",
+            "message": "Missing: 10-digit NHS number."
           },
           {
-            "ruleId": "fp92a.rule.disqualifying.diet-only-diabetes",
+            "id": "FP92A-COMP-SIGNATURE",
+            "category": "completeness",
+            "priority": "high",
+            "message": "Missing: practitioner signature."
+          },
+          {
+            "id": "FP92A-DISQ-DIET-ONLY-DIABETES",
             "category": "disqualifying",
-            "severity": "high",
-            "description": "Diabetes treated by diet alone — not eligible for FP92A."
+            "priority": "high",
+            "message": "Diabetes treated by diet alone does not qualify."
           },
           {
-            "ruleId": "fp92a.rule.redirect.fw8-pregnancy",
+            "id": "FP92A-REDIRECT-PREGNANCY",
             "category": "redirect",
-            "severity": "medium",
-            "description": "Pregnant or recently post-partum — redirect to FW8 maternity exemption."
+            "priority": "high",
+            "message": "Patient is pregnant or gave birth in the last 12 months: apply for the FW8 maternity exemption instead."
           },
           {
-            "ruleId": "fp92a.rule.completeness.missing-signature",
-            "category": "completeness",
-            "severity": "high",
-            "description": "Practitioner signature missing — application incomplete."
-          },
-          {
-            "ruleId": "fp92a.rule.completeness.missing-nhs-number",
-            "category": "completeness",
-            "severity": "medium",
-            "description": "NHS number missing — NHSBSA cannot match the application."
-          },
-          {
-            "ruleId": "fp92a.rule.renewal.active-certificate",
+            "id": "FP92A-RENEWAL-ACTIVE-CERT",
             "category": "renewal",
-            "severity": "low",
-            "description": "An active certificate is already on file — this should be marked as a renewal."
+            "priority": "medium",
+            "message": "The previous certificate has not expired yet: time the renewal to follow it."
+          },
+          {
+            "id": "FP92A-RENEWAL-KIND",
+            "category": "renewal",
+            "priority": "medium",
+            "message": "A previous certificate is recorded but the application is marked as new: choose renewal or replacement."
+          },
+          {
+            "id": "FP92A-ELIG-PERMANENT-FISTULA",
+            "category": "eligible-condition",
+            "priority": "low",
+            "message": "Permanent fistula needing continuous surgical dressing or an appliance."
           }
         ],
         "additionalFlags": [
           {
-            "flagId": "fp92a.flag.missing-signature",
+            "id": "FLAG-MISSING-NHS-NUMBER",
             "category": "completeness",
-            "priority": "high",
-            "description": "Practitioner signature is required before the FP92A can be posted."
+            "message": "NHS number is missing or not 10 digits: NHSBSA needs it to match the application to the patient.",
+            "priority": "high"
           },
           {
-            "flagId": "fp92a.flag.missing-nhs-number",
+            "id": "FLAG-MISSING-SIGNATURE",
             "category": "completeness",
-            "priority": "high",
-            "description": "An NHS number is needed for NHSBSA to match the application."
+            "message": "Practitioner signature is not confirmed: the FP92A must be signed in ink.",
+            "priority": "high"
           },
           {
-            "flagId": "fp92a.flag.pregnancy-redirect",
-            "category": "pregnancy",
-            "priority": "medium",
-            "description": "Direct the applicant to FW8 (maternity exemption)."
-          },
-          {
-            "flagId": "fp92a.flag.diet-only-diabetes",
+            "id": "FLAG-DIET-ONLY-DIABETES",
             "category": "education",
-            "priority": "low",
-            "description": "Diet-only diabetes is not eligible for FP92A; advise lifestyle support."
+            "message": "Diabetes treated by diet alone does not qualify. Consider the NHS Low Income Scheme (HC1).",
+            "priority": "high"
           },
           {
-            "flagId": "fp92a.flag.active-certificate-exists",
+            "id": "FLAG-PREGNANCY-FW8",
+            "category": "pregnancy",
+            "message": "Patient is pregnant or gave birth in the last 12 months: apply for the FW8 maternity exemption instead.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-ACTIVE-CERTIFICATE-EXISTS",
             "category": "workflow",
-            "priority": "low",
-            "description": "An active certificate is already on file — mark as renewal."
+            "message": "A medical exemption certificate is on file and has not expired yet.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-INCOMPLETE",
+            "category": "completeness",
+            "message": "Application is incomplete: 10-digit NHS number, practitioner signature.",
+            "priority": "medium"
           }
         ],
-        "validFrom": "2026-08-20",
+        "validFrom": "",
         "validUntil": "",
-        "redirectTo": "FW8"
+        "redirectTo": "FW8",
+        "ageYears": 32
+      }
+    },
+    {
+      "name": "published-addisons-disease-with-diet-only-diabetes",
+      "description": "NHSBSA list of qualifying conditions (KA-03753): a form of hypoadrenalism, for example Addison's disease, for which specific substitution therapy is essential, qualifies; diabetes mellitus qualifies except where treatment is by diet alone. One qualifying condition is enough. By hand: eligible through hypoadrenalism alone, with FP92A-DISQ-DIET-ONLY-DIABETES and FLAG-DIET-ONLY-DIABETES as advice.",
+      "state": {
+        "practitionerName": "Dr Wilhelmina Osei",
+        "practitionerRole": "gp",
+        "registrationBody": "GMC",
+        "registrationNumber": "6154471",
+        "practiceName": "Fenwick Road Surgery",
+        "practiceCode": "Y02345",
+        "practiceAddress": "22 Fenwick Road, Sheffield",
+        "practicePostcode": "S11 8BZ",
+        "practicePhone": "0114 496 0033",
+        "completedDate": "2026-08-15",
+        "patientTitle": "Mr",
+        "patientSurname": "Ashworth",
+        "patientForenames": "Callum",
+        "patientBirthDate": "1986-02-11",
+        "patientSex": "male",
+        "patientNhsNumber": "485 777 3456",
+        "patientAddress": "9 Orchard Close, Sheffield",
+        "patientPostcode": "S8 0RW",
+        "patientPhone": "",
+        "patientEmail": "",
+        "applicationKind": "new",
+        "previousCertificateNumber": "",
+        "previousCertificateExpiry": "",
+        "fullTimeEducation": "",
+        "pregnancyStatus": "",
+        "conditions": [
+          "hypoadrenalism",
+          "diabetes-mellitus-not-diet-only"
+        ],
+        "diagnosisDate": "2018-03-01",
+        "snomedCode": "",
+        "icd10Code": "",
+        "treatmentDetail": "Hydrocortisone and fludrocortisone",
+        "diabetesTreatmentMode": "diet-only",
+        "cancerSite": "",
+        "cancerTreatmentPhase": "",
+        "fistulaSite": "",
+        "applianceType": "",
+        "cannotLeaveHomeUnaided": "",
+        "disabilityPermanent": "",
+        "carerDetail": "",
+        "practitionerDeclaration": "",
+        "signaturePresent": "yes",
+        "signedDate": "2026-08-15",
+        "hypoadrenalismSubstitutionTherapy": "yes",
+        "myxoedemaThyroidReplacement": "",
+        "continuousAnticonvulsantTherapy": "",
+        "histologyConfirmed": "",
+        "recordsAccess": "yes"
+      },
+      "expected": {
+        "outcome": "eligible",
+        "eligibleConditions": [
+          "hypoadrenalism"
+        ],
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "FP92A-DISQ-DIET-ONLY-DIABETES",
+            "category": "disqualifying",
+            "priority": "high",
+            "message": "Diabetes treated by diet alone does not qualify."
+          },
+          {
+            "id": "FP92A-ELIG-HYPOADRENALISM",
+            "category": "eligible-condition",
+            "priority": "low",
+            "message": "Hypoadrenalism for which specific substitution therapy is essential."
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-DIET-ONLY-DIABETES",
+            "category": "education",
+            "message": "Diabetes treated by diet alone does not qualify. Consider the NHS Low Income Scheme (HC1).",
+            "priority": "high"
+          }
+        ],
+        "validFrom": "2026-08-15",
+        "validUntil": "2031-08-15",
+        "redirectTo": "",
+        "ageYears": 40
+      }
+    },
+    {
+      "name": "partly-answered-not-signed",
+      "description": "The first persona before the practitioner signs. By hand: the outcome is withheld (Incomplete), no validity dates, missing part: practitioner signature.",
+      "state": {
+        "practitionerName": "Dr Wilhelmina Osei",
+        "practitionerRole": "gp",
+        "registrationBody": "GMC",
+        "registrationNumber": "6154471",
+        "practiceName": "Fenwick Road Surgery",
+        "practiceCode": "Y02345",
+        "practiceAddress": "22 Fenwick Road, Sheffield",
+        "practicePostcode": "S11 8BZ",
+        "practicePhone": "0114 496 0033",
+        "completedDate": "2026-08-15",
+        "patientTitle": "Mr",
+        "patientSurname": "Ashworth",
+        "patientForenames": "Callum",
+        "patientBirthDate": "1986-02-11",
+        "patientSex": "male",
+        "patientNhsNumber": "485 777 3456",
+        "patientAddress": "9 Orchard Close, Sheffield",
+        "patientPostcode": "S8 0RW",
+        "patientPhone": "",
+        "patientEmail": "",
+        "applicationKind": "new",
+        "previousCertificateNumber": "",
+        "previousCertificateExpiry": "",
+        "fullTimeEducation": "",
+        "pregnancyStatus": "",
+        "conditions": [
+          "epilepsy-on-anticonvulsant"
+        ],
+        "diagnosisDate": "2018-03-01",
+        "snomedCode": "",
+        "icd10Code": "",
+        "treatmentDetail": "Lamotrigine 200mg BD",
+        "diabetesTreatmentMode": "",
+        "cancerSite": "",
+        "cancerTreatmentPhase": "",
+        "fistulaSite": "",
+        "applianceType": "",
+        "cannotLeaveHomeUnaided": "",
+        "disabilityPermanent": "",
+        "carerDetail": "",
+        "practitionerDeclaration": "",
+        "signaturePresent": "",
+        "signedDate": "",
+        "hypoadrenalismSubstitutionTherapy": "",
+        "myxoedemaThyroidReplacement": "",
+        "continuousAnticonvulsantTherapy": "yes",
+        "histologyConfirmed": "",
+        "recordsAccess": "yes"
+      },
+      "expected": {
+        "outcome": "",
+        "eligibleConditions": [
+          "epilepsy-on-anticonvulsant"
+        ],
+        "missingItems": [
+          "practitioner signature"
+        ],
+        "firedRules": [
+          {
+            "id": "FP92A-COMP-SIGNATURE",
+            "category": "completeness",
+            "priority": "high",
+            "message": "Missing: practitioner signature."
+          },
+          {
+            "id": "FP92A-ELIG-EPILEPSY",
+            "category": "eligible-condition",
+            "priority": "low",
+            "message": "Epilepsy needing continuous anticonvulsive therapy."
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-MISSING-SIGNATURE",
+            "category": "completeness",
+            "message": "Practitioner signature is not confirmed: the FP92A must be signed in ink.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE",
+            "category": "completeness",
+            "message": "Application is incomplete: practitioner signature.",
+            "priority": "medium"
+          }
+        ],
+        "validFrom": "",
+        "validUntil": "",
+        "redirectTo": "",
+        "ageYears": 40
       }
     }
   ]

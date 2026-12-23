@@ -105,7 +105,7 @@ function matchesFilters(row) {
       row.patientName.toLowerCase().includes(term);
     if (!matches) return false;
   }
-  if (filters.cfs && row.cfsScore !== Number(filters.cfs)) {
+  if (filters.cfs && String(row.cfsScore ?? 'incomplete') !== filters.cfs) {
     return false;
   }
   if (filters.falls && row.fallsRisk !== filters.falls) {
@@ -217,7 +217,7 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="cfs-score">CFS ${esc(row.cfsScore)}</span></td>
+      <td><span class="cfs-score">${row.cfsScore == null ? 'Incomplete' : `CFS ${esc(row.cfsScore)}`}</span></td>
       <td><span class="falls-badge ${fallsClass(row.fallsRisk)}">${esc(row.fallsRisk)}</span></td>
       <td><span class="cognitive-badge ${cognitiveClass(row.cognitiveStatus)}">${esc(row.cognitiveStatus)}</span></td>
     `;

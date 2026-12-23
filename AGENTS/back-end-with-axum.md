@@ -19,16 +19,16 @@ Slug: back-end-with-axum
 | --- | --- | --- |
 | [Rust](https://rust-lang.org/) | 1.98+ | Systems programming language |
 | [axum](https://crates.io/crates/axum) | 0.8 | Web application framework |
-| [axa](https://crates.io/crates/axa) | 0.6 | Routes, middleware, errors, configuration, command line, job queue, test helpers |
-| [axa-sqlx](https://crates.io/crates/axa-sqlx) | 0.1 | Pooling, migrations, and test resets, as `axa::sqlx` |
-| [axa-problem](https://crates.io/crates/axa-problem) | 0.1 | RFC 9457 error responses, as `axa::problem` |
+| [axa](https://crates.io/crates/axa) | 0.27 | Routes, middleware, errors, configuration, command line, job queue, test helpers |
+| [axa-postgres-sqlx](https://crates.io/crates/axa-postgres-sqlx) | 0.2 | Pooling, migrations, and test resets, as `axa::postgres_sqlx` |
+| [axa-problem](https://crates.io/crates/axa-problem) | 0.2 | RFC 9457 error responses, as `axa::problem` |
 | [sqlx](https://crates.io/crates/sqlx) | 0.9 | Hand-written SQL against PostgreSQL |
-| [PostgreSQL](https://www.postgresql.org/) | 18 | Database server |
+| [PostgreSQL](https://www.postgresql.org/) | 19 | Database server |
 | [serde](https://serde.rs/) | 1.x | Serialization with `rename_all = "camelCase"` |
 | [uuid](https://crates.io/crates/uuid) | 1.x | UUIDv4 primary keys |
 | [tokio](https://tokio.rs/) | 1.x | Async runtime |
-| [jiff](https://crates.io/crates/jiff) + [jiff-sqlx](https://crates.io/crates/jiff-sqlx) | 0.2 | Dates, times and timestamps; `jiff-sqlx` wraps them for sqlx Postgres and serde, since sqlx has no jiff feature. `Date`, `Time` and `DateTimeWithTimeZone` in `support/prelude.rs` alias the wrappers; call `.to_jiff()` to format or compute |
-| [validator](https://crates.io/crates/validator) | 0.20 | Model validation |
+| [jiff](https://crates.io/crates/jiff) + [jiff-sqlx](https://crates.io/crates/jiff-sqlx) | 1 | Dates, times and timestamps; `jiff-sqlx` wraps them for sqlx Postgres and serde, since sqlx has no jiff feature. `Date`, `Time` and `DateTimeWithTimeZone` in `support/prelude.rs` alias the wrappers; call `.to_jiff()` to format or compute |
+| [validator](https://crates.io/crates/validator) | 0.21 | Model validation |
 
 ## Crate layout
 
@@ -67,7 +67,7 @@ edition 2024 crates:
 | --- | --- |
 | `mod.rs` | `db(&ctx)`, the pool from `ctx.db`; `PAGE_LIMITS`, `cursor_key` and `cursor_page`; the rate limit; `yaml` |
 | `model.rs` | `ModelError` and its HTTP mapping |
-| `problem.rs` | The router under the standard middleware, with every failure rewritten as a problem |
+| `validation.rs` | The `422` answer that names the field a request got wrong |
 | `seed.rs` | Loading a YAML fixture into a table |
 | `prelude.rs` | Common imports for handlers and models |
 
@@ -99,7 +99,9 @@ The database enforces the CHECK constraints from `sql/`, through the migration
 `20261107600000_check_constraints` that `bin/axum-check-constraints` writes, and the
 `VARCHAR(n)` lengths, through `20261107700000_length_constraints`. Each is
 `NOT VALID`, so new writes are checked and rows already stored are not; run `ALTER
-TABLE ... VALIDATE CONSTRAINT` once old rows are fixed. `build.rs` makes Cargo rebuild
+TABLE ... VALIDATE CONSTRAINT` once old rows are fixed. A migration already written is
+never edited: when `sql/` changes, `bin/axum-sql-constraints` and `bin/axum-sql-columns`
+write the difference as new ones. `build.rs` makes Cargo rebuild
 when `migrations/` changes, because `sqlx::migrate!` embeds the files at compile time.
 
 ## JSON API contract
@@ -267,12 +269,13 @@ Every crate's `Cargo.lock` is committed, because each is a binary crate. See
 - `bin/axum-tests-main [--check] [--all|<slug>…]` — one integration-test binary per crate, for build speed: `tests/mod.rs` becomes `tests/main.rs`, a crate with several top-level `tests/*.rs` gets a `tests/main.rs` declaring each as a module, and `Cargo.toml` gets `autotests = false` and one `[[test]] name = "main"`. Tests that share the database carry `#[serial]`
 - `bin/axum-chrono-to-jiff [--check] [--no-lock] [--all|<slug>…]` — move every crate from chrono to jiff: `jiff` and `jiff-sqlx` in `Cargo.toml` (and no sqlx `chrono` feature), the `support/prelude.rs` aliases, the few direct chrono uses, then `cargo metadata` for the lock. Timestamps serialize with a `Z` suffix rather than `+00:00`. `--check` is the CI drift detector
 - `bin/axum-cursor-pagination [--check] [--root <dir>] [--all|<slug>…]` — page every generated list by signed cursor instead of offset: `cursor_key` and `cursor_page` in `support/`, lists read the URI, models drop their `COUNT(*)`, tests follow `Link`; `--check` also names a hand-written list still paging by offset
-- `bin/axum-check-constraints [--check] [--root <dir>] [--all|<slug>…]` — migrate every `sql/` CHECK constraint the crate's tables can hold, `NOT VALID`, and write the `build.rs` that rebuilds when `migrations/` changes. Run after changing `sql/`, then run `bin/axum-fixture-checks`
+- `bin/axum-check-constraints [--check] [--root <dir>] [--all|<slug>…]` — migrate every `sql/` CHECK constraint the crate's tables can hold, `NOT VALID`, and write the `build.rs` that rebuilds when `migrations/` changes. Written once: a database may have run the migrations, so later changes to `sql/` go through `bin/axum-sql-constraints`
+- `bin/axum-sql-constraints [--check] [--stamp <14 digits>] [--word <slug>:<table>.<column>:<old>=<new>] [--rename <slug>:<table>.<old>=<new>] [--root <dir>] [--all|<slug>…]` — after a change to `sql/`, write one new migration per crate with the difference: CHECKs and lengths (`NOT VALID`), `NOT NULL`, defaults and renamed columns, and updates of stored words that a CHECK no longer lists. Also makes newly nullable `Model` and `Params` fields `Option`. Refuses a dropped word with no successor, and a column that becomes `NOT NULL`. Never edits a migration already written. Run it before `bin/axum-sql-columns` and `bin/axum-fixture-checks`
 - `bin/axum-api-namespace [--check] [--dry-run] [--all|<slug>…]` — serve every domain route under `/api/<slug>/` per [`spec/form-namespacing/`](../spec/form-namespacing/): rewrites each not-yet-namespaced `api/` path token in the crate's `src/`, `tests/` and docs, `openapi/hand/routes.yaml`, `examples/api-create.http`, both front-ends' fetch paths, and the form's own docs; leaves `openapi/`, `lib/api/` module paths and other hosts' URLs alone. The served OpenAPI document moves to `/api/<slug>/openapi.yaml`; `/_health/*` stays outside. Run it on a newly scaffolded crate, then regenerate the OpenAPI files. Idempotent
 - `bin/axum-request-validation [--check] [--root <dir>] [--all|<slug>…]` — derive `Validate` on each controller's `Params` from the column types (`text` length cap, `NUMERIC(p,s)` range from `sql/`, `date` plausible-year window) and call it in `add` and `update`; a failure is a `422` naming the fields in camelCase with the rule codes, never the values. Writes the identical `support/validation.rs` into every crate. Idempotent
 - `bin/axum-fixture-checks [--check] [--all|<slug>…]` — put an allowed value wherever a fixture or a test's literal `INSERT` breaks a CHECK constraint; needs Postgres
 - `bin/axum-entity-routes [--check] [--root <dir>] [--all|<slug>…]` — give every `sql/` table a migration, model, controller, and test, unless a hand-written controller already reaches it. Run after adding a table, then run `bin/axum-soft-delete`
-- `bin/axum-sql-columns [--check] [--root <dir>] [--all|<slug>…]` — add each `sql/` column a crate's table lacks, under its `sql/` name: one migration with the column and its CHECKs, `NOT VALID`, a model field, and an optional `Params` field in the insert and update. Refuses a `NOT NULL` column without a default. Run after adding a column to `sql/`
+- `bin/axum-sql-columns [--check] [--root <dir>] [--all|<slug>…]` — add each `sql/` column a crate's table lacks, under its `sql/` name: one new migration, dated by `--stamp` or today, with the column and its CHECKs, `NOT VALID`, a model field, and an optional `Params` field in the insert and update. Refuses a `NOT NULL` column without a default. Run after adding a column to `sql/`
 - `bin/axum-soft-delete [--check] [--root <dir>] [--all|<slug>…]` — make `DELETE` mark and cascade, make reads and updates skip marked rows, narrow uniqueness to live rows, and take `deleted_at` out of every body
 - `bin/test-axum-routes` — assert every crate exposes its domain HTTP API
 - `bin/generate-api-transcripts [--check] [<slug>…]` — record a real `examples/api-create.http` transcript

@@ -12,9 +12,9 @@
  */
 
 /**
- * Clinical acuity band emitted by the acuity engine.
+ * Clinical acuity band emitted by the acuity engine; '' while incomplete.
  *
- * @typedef {'stable' | 'watch' | 'escalate' | 'critical'} AcuityBand
+ * @typedef {'stable' | 'watch' | 'escalate' | 'critical' | ''} AcuityBand
  */
 
 /**

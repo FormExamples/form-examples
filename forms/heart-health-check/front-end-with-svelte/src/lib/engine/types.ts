@@ -155,10 +155,16 @@ export interface AdditionalFlag {
   priority: 'high' | 'medium' | 'low';
 }
 
+/** Whether the record is ready for the QRISK3 calculator. */
+export type InputStatus = 'incomplete' | 'complete' | 'not-eligible';
+
 export interface GradingResult {
-  riskCategory: string;
-  tenYearRiskPercent: number;
-  heartAge: number | null;
+  /** Always withheld: this form does not calculate QRISK3. */
+  riskCategory: '';
+  tenYearRiskPercent: null;
+  heartAge: null;
+  inputStatus: InputStatus;
+  missingItems: string[];
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

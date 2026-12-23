@@ -53,6 +53,7 @@
         "visualFieldDefectPoint": 0,
         "rosierScore": -1,
         "band": "stroke-unlikely",
+        "complete": true,
         "firedCriteria": [
           {
             "id": "R-LOSS-OF-CONSCIOUSNESS-01",
@@ -125,6 +126,7 @@
         "visualFieldDefectPoint": 0,
         "rosierScore": 3,
         "band": "stroke-likely",
+        "complete": true,
         "firedCriteria": [
           {
             "id": "R-FACIAL-WEAKNESS-01",
@@ -211,6 +213,7 @@
         "visualFieldDefectPoint": 1,
         "rosierScore": 5,
         "band": "stroke-likely",
+        "complete": true,
         "firedCriteria": [
           {
             "id": "R-FACIAL-WEAKNESS-01",
@@ -262,6 +265,332 @@
             "priority": "high",
             "description": "Positive ROSIER screen (score +5) — stroke likely; time is brain",
             "suggestedAction": "Activate the acute stroke pathway: urgent stroke-team referral, immediate CT / imaging, and start the thrombolysis / reperfusion clock."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hand-worked-proforma-mimic-and-signs",
+      "description": "Worked by hand from the published ROSIER points: seizure activity = -1; facial weakness, arm weakness and speech disturbance = +1 each. Total +2, stroke likely.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "doctor",
+          "assessedAt": "",
+          "careSetting": "emergency-department",
+          "symptomOnsetAt": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "female"
+        },
+        "precondition": {
+          "bloodGlucose": 6.2,
+          "hypoglycaemiaCorrected": "na"
+        },
+        "mimics": {
+          "lossOfConsciousness": "no",
+          "seizureActivity": "yes"
+        },
+        "signs": {
+          "facialWeakness": "yes",
+          "armWeakness": "yes",
+          "legWeakness": "no",
+          "speechDisturbance": "yes",
+          "visualFieldDefect": "no"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "lossOfConsciousnessPoint": 0,
+        "seizureActivityPoint": -1,
+        "facialWeaknessPoint": 1,
+        "armWeaknessPoint": 1,
+        "legWeaknessPoint": 0,
+        "speechDisturbancePoint": 1,
+        "visualFieldDefectPoint": 0,
+        "rosierScore": 2,
+        "band": "stroke-likely",
+        "complete": true,
+        "firedCriteria": [
+          {
+            "id": "R-SEIZURE-ACTIVITY-01",
+            "criterion": "seizure-activity",
+            "points": -1,
+            "category": "rosier-mimic",
+            "description": "Seizure activity (mimic) — subtracts 1 point"
+          },
+          {
+            "id": "R-FACIAL-WEAKNESS-01",
+            "criterion": "facial-weakness",
+            "points": 1,
+            "category": "rosier-sign",
+            "description": "New acute onset of asymmetric facial weakness — adds 1 point"
+          },
+          {
+            "id": "R-ARM-WEAKNESS-01",
+            "criterion": "arm-weakness",
+            "points": 1,
+            "category": "rosier-sign",
+            "description": "New acute onset of asymmetric arm weakness — adds 1 point"
+          },
+          {
+            "id": "R-SPEECH-DISTURBANCE-01",
+            "criterion": "speech-disturbance",
+            "points": 1,
+            "category": "rosier-sign",
+            "description": "New acute onset of speech disturbance — adds 1 point"
+          },
+          {
+            "id": "R-BAND-01",
+            "criterion": "band",
+            "points": 0,
+            "category": "band",
+            "description": "ROSIER > 0 — positive screen; stroke likely, activate the acute stroke pathway"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ACTIVATE-STROKE-PATHWAY-001",
+            "category": "activate-stroke-pathway",
+            "priority": "high",
+            "description": "Positive ROSIER screen (score +2) — stroke likely; time is brain",
+            "suggestedAction": "Activate the acute stroke pathway: urgent stroke-team referral, immediate CT / imaging, and start the thrombolysis / reperfusion clock."
+          },
+          {
+            "id": "F-SEIZURE-LOC-CAUTION-001",
+            "category": "seizure-loc-caution",
+            "priority": "medium",
+            "description": "Mimic present (seizure activity) pulling the score down — a negative total does not exclude stroke",
+            "suggestedAction": "Weigh clinical suspicion: a mimic subtracts a point, so a low total may understate stroke risk. Escalate if suspicion remains."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-stroke-unlikely-withheld",
+      "description": "Every criterion answered no, blood glucose not recorded: \"stroke unlikely\" is withheld and the flag names blood glucose.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "doctor",
+          "assessedAt": "",
+          "careSetting": "emergency-department",
+          "symptomOnsetAt": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "female"
+        },
+        "precondition": {
+          "bloodGlucose": null,
+          "hypoglycaemiaCorrected": "na"
+        },
+        "mimics": {
+          "lossOfConsciousness": "no",
+          "seizureActivity": "no"
+        },
+        "signs": {
+          "facialWeakness": "no",
+          "armWeakness": "no",
+          "legWeakness": "no",
+          "speechDisturbance": "no",
+          "visualFieldDefect": "no"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "lossOfConsciousnessPoint": 0,
+        "seizureActivityPoint": 0,
+        "facialWeaknessPoint": 0,
+        "armWeaknessPoint": 0,
+        "legWeaknessPoint": 0,
+        "speechDisturbancePoint": 0,
+        "visualFieldDefectPoint": 0,
+        "rosierScore": null,
+        "band": "",
+        "complete": false,
+        "firedCriteria": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing precondition or criterion input(s): blood glucose — the total may be unreliable",
+            "suggestedAction": "Record the missing blood glucose and / or criterion answer(s) and re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-sign-present-pathway-flag",
+      "description": "Facial weakness present, seizure question unanswered: the total could still be 0, so the result is withheld, but the stroke-pathway flag fires on the score so far (+1).",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "doctor",
+          "assessedAt": "",
+          "careSetting": "emergency-department",
+          "symptomOnsetAt": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "female"
+        },
+        "precondition": {
+          "bloodGlucose": 5.4,
+          "hypoglycaemiaCorrected": "na"
+        },
+        "mimics": {
+          "lossOfConsciousness": "no",
+          "seizureActivity": ""
+        },
+        "signs": {
+          "facialWeakness": "yes",
+          "armWeakness": "no",
+          "legWeakness": "no",
+          "speechDisturbance": "no",
+          "visualFieldDefect": "no"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "lossOfConsciousnessPoint": 0,
+        "seizureActivityPoint": null,
+        "facialWeaknessPoint": 1,
+        "armWeaknessPoint": 0,
+        "legWeaknessPoint": 0,
+        "speechDisturbancePoint": 0,
+        "visualFieldDefectPoint": 0,
+        "rosierScore": null,
+        "band": "",
+        "complete": false,
+        "firedCriteria": [
+          {
+            "id": "R-FACIAL-WEAKNESS-01",
+            "criterion": "facial-weakness",
+            "points": 1,
+            "category": "rosier-sign",
+            "description": "New acute onset of asymmetric facial weakness — adds 1 point"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ACTIVATE-STROKE-PATHWAY-001",
+            "category": "activate-stroke-pathway",
+            "priority": "high",
+            "description": "Positive ROSIER screen (score so far +1) — stroke likely; time is brain",
+            "suggestedAction": "Activate the acute stroke pathway: urgent stroke-team referral, immediate CT / imaging, and start the thrombolysis / reperfusion clock."
+          },
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing precondition or criterion input(s): seizure activity — the total may be unreliable",
+            "suggestedAction": "Record the missing blood glucose and / or criterion answer(s) and re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-stroke-likely-provisional",
+      "description": "Three signs present and nothing else recorded: 3 less the 2 points the mimic questions could still take is +1, so stroke likely stands as provisional.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "doctor",
+          "assessedAt": "",
+          "careSetting": "emergency-department",
+          "symptomOnsetAt": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "female"
+        },
+        "precondition": {
+          "bloodGlucose": null,
+          "hypoglycaemiaCorrected": "na"
+        },
+        "mimics": {
+          "lossOfConsciousness": "",
+          "seizureActivity": ""
+        },
+        "signs": {
+          "facialWeakness": "yes",
+          "armWeakness": "yes",
+          "legWeakness": "",
+          "speechDisturbance": "yes",
+          "visualFieldDefect": ""
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "lossOfConsciousnessPoint": null,
+        "seizureActivityPoint": null,
+        "facialWeaknessPoint": 1,
+        "armWeaknessPoint": 1,
+        "legWeaknessPoint": null,
+        "speechDisturbancePoint": 1,
+        "visualFieldDefectPoint": null,
+        "rosierScore": 1,
+        "band": "stroke-likely",
+        "complete": false,
+        "firedCriteria": [
+          {
+            "id": "R-FACIAL-WEAKNESS-01",
+            "criterion": "facial-weakness",
+            "points": 1,
+            "category": "rosier-sign",
+            "description": "New acute onset of asymmetric facial weakness — adds 1 point"
+          },
+          {
+            "id": "R-ARM-WEAKNESS-01",
+            "criterion": "arm-weakness",
+            "points": 1,
+            "category": "rosier-sign",
+            "description": "New acute onset of asymmetric arm weakness — adds 1 point"
+          },
+          {
+            "id": "R-SPEECH-DISTURBANCE-01",
+            "criterion": "speech-disturbance",
+            "points": 1,
+            "category": "rosier-sign",
+            "description": "New acute onset of speech disturbance — adds 1 point"
+          },
+          {
+            "id": "R-BAND-01",
+            "criterion": "band",
+            "points": 0,
+            "category": "band",
+            "description": "ROSIER > 0 — positive screen; stroke likely, activate the acute stroke pathway"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ACTIVATE-STROKE-PATHWAY-001",
+            "category": "activate-stroke-pathway",
+            "priority": "high",
+            "description": "Positive ROSIER screen (score at least +1) — stroke likely; time is brain",
+            "suggestedAction": "Activate the acute stroke pathway: urgent stroke-team referral, immediate CT / imaging, and start the thrombolysis / reperfusion clock."
+          },
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing precondition or criterion input(s): blood glucose, loss of consciousness / syncope, seizure activity, asymmetric leg weakness, visual field defect — the total may be unreliable",
+            "suggestedAction": "Record the missing blood glucose and / or criterion answer(s) and re-score."
           }
         ]
       }

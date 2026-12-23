@@ -1,6 +1,6 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { calculateMRC } from './mrc-grader.js';
-import { bmiCategory, calculateBMI, calculateStopBang, emptyAssessment, mrcGradeClass, mrcGradeLabel, mrcSeverityLabel } from './types.js';
+import { bmiCategory, calculateBMI, emptyAssessment, MRC_STATEMENTS, mrcGradeClass, mrcGradeLabel, mrcGradeName, STOP_BANG_ITEMS, stopBang } from './types.js';
 
 // Respirology Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -126,15 +126,7 @@ function recomputeDerived() {
     state.demographics.weight,
     state.demographics.height
   );
-  state.sleepFunctional.stopBangScore = calculateStopBang(
-    state.sleepFunctional.osaScreenSnoring,
-    state.sleepFunctional.osaScreenTired,
-    state.sleepFunctional.osaScreenObservedApnoea,
-    state.sleepFunctional.osaScreenBMIOver35,
-    state.sleepFunctional.osaScreenAge50Plus,
-    state.sleepFunctional.osaScreenNeckOver40cm,
-    state.sleepFunctional.osaScreenMale
-  );
+  state.sleepFunctional.stopBangScore = stopBang(state.sleepFunctional).score;
 }
 
 function esc(s) {
@@ -620,13 +612,10 @@ function renderStep3() {
   card.appendChild(selectInput({
     label: 'MRC Dyspnoea Grade',
     section: 'dyspnoeaAssessment', field: 'mrcGrade',
-    options: [
-      { value: '1', label: 'Grade 1 - Breathless only on strenuous exercise' },
-      { value: '2', label: 'Grade 2 - Breathless when hurrying on level / walking up slight hill' },
-      { value: '3', label: 'Grade 3 - Walks slower than peers on level / stops after ~15 min' },
-      { value: '4', label: 'Grade 4 - Stops for breath after ~100 yards on level' },
-      { value: '5', label: 'Grade 5 - Too breathless to leave house / breathless dressing' }
-    ]
+    options: Object.entries(MRC_STATEMENTS).map(([value, statement]) => ({
+      value,
+      label: `Grade ${value} - ${statement}`
+    }))
   }));
 
   card.appendChild(textArea({
@@ -1071,31 +1060,21 @@ function renderStep10() {
   const sbHeader = document.createElement('div');
   sbHeader.className = 'list-section-header';
   sbHeader.innerHTML = `
-    <h3>STOP-BANG OSA screening</h3>
+    <h3>STOP-Bang OSA screening</h3>
     <p class="hint">Each "yes" adds 1 point. Score >=5 indicates high risk of obstructive sleep apnoea.</p>
   `;
   card.appendChild(sbHeader);
 
-  card.appendChild(radioGroup({ label: 'Do you SNORE loudly?', section: 'sleepFunctional', field: 'osaScreenSnoring', options: yesNo }));
-  card.appendChild(radioGroup({ label: 'Do you feel TIRED or sleepy during the day?', section: 'sleepFunctional', field: 'osaScreenTired', options: yesNo }));
-  card.appendChild(radioGroup({ label: 'Has anyone OBSERVED you stop breathing during sleep?', section: 'sleepFunctional', field: 'osaScreenObservedApnoea', options: yesNo }));
-  card.appendChild(radioGroup({ label: 'Is your BMI over 35?', section: 'sleepFunctional', field: 'osaScreenBMIOver35', options: yesNo }));
-  card.appendChild(radioGroup({ label: 'Are you aged 50 or over?', section: 'sleepFunctional', field: 'osaScreenAge50Plus', options: yesNo }));
-  card.appendChild(radioGroup({ label: 'Is your neck circumference over 40 cm?', section: 'sleepFunctional', field: 'osaScreenNeckOver40cm', options: yesNo }));
-  card.appendChild(radioGroup({ label: 'Are you male?', section: 'sleepFunctional', field: 'osaScreenMale', options: yesNo }));
+  for (const { key, question } of STOP_BANG_ITEMS) {
+    card.appendChild(radioGroup({
+      label: question, section: 'sleepFunctional', field: key, options: yesNo
+    }));
+  }
 
   card.appendChild(readOnlyReadout({
-    label: 'STOP-BANG score',
+    label: 'STOP-Bang score',
     id: 'stopbang-readout',
-    render: () => {
-      const v = state.sleepFunctional.stopBangScore;
-      if (v == null) return '<span class="muted">Auto-calculated</span>';
-      let risk;
-      if (v >= 5) risk = 'High risk of OSA';
-      else if (v >= 3) risk = 'Intermediate risk of OSA';
-      else risk = 'Low risk of OSA';
-      return `<strong>${v}/7</strong> <span class="muted">(${risk})</span>`;
-    }
+    render: () => esc(stopBang(state.sleepFunctional).label)
   }));
 
   card.appendChild(radioGroup({
@@ -1155,18 +1134,7 @@ function refreshAutoCalculatedReadouts() {
       : `<strong>${v}</strong> <span class="muted">(${esc(bmiCategory(v))})</span>`;
   }
   const sb = document.getElementById('stopbang-readout');
-  if (sb) {
-    const v = state.sleepFunctional.stopBangScore;
-    if (v == null) {
-      sb.innerHTML = '<span class="muted">Auto-calculated</span>';
-    } else {
-      let risk;
-      if (v >= 5) risk = 'High risk of OSA';
-      else if (v >= 3) risk = 'Intermediate risk of OSA';
-      else risk = 'Low risk of OSA';
-      sb.innerHTML = `<strong>${v}/7</strong> <span class="muted">(${esc(risk)})</span>`;
-    }
-  }
+  if (sb) sb.textContent = stopBang(state.sleepFunctional).label;
 }
 
 // ----------------------------------------------------------------------
@@ -1220,6 +1188,7 @@ const TRACKED_FIELDS = [
   ['sleepFunctional', 'osaScreenSnoring'],
   ['sleepFunctional', 'osaScreenTired'],
   ['sleepFunctional', 'osaScreenObservedApnoea'],
+  ['sleepFunctional', 'osaScreenHypertension'],
   ['sleepFunctional', 'osaScreenBMIOver35'],
   ['sleepFunctional', 'osaScreenAge50Plus'],
   ['sleepFunctional', 'osaScreenNeckOver40cm'],
@@ -1444,7 +1413,7 @@ function renderReport() {
   `).join('');
 
   const firedTable = firedRules.length === 0
-    ? `<p class="muted">No grading rules fired (default MRC 1).</p>`
+    ? `<p class="muted">No MRC grade recorded.</p>`
     : `
       <table class="subscales">
         <thead>
@@ -1468,10 +1437,10 @@ function renderReport() {
 
       <h3>MRC Dyspnoea Grade</h3>
       <p class="mrc-summary">
-        <span class="mrc-grade-badge ${mrcGradeClass(mrcGrade)}">MRC ${mrcGrade}</span>
-        <span class="mrc-severity">${esc(mrcSeverityLabel(mrcGrade))}</span>
+        <span class="mrc-grade-badge ${mrcGradeClass(mrcGrade)}">${esc(mrcGradeName(mrcGrade))}</span>
       </p>
-      <p class="muted">${esc(mrcGradeLabel(mrcGrade))}</p>
+      <p>${esc(mrcGradeLabel(mrcGrade))}</p>
+      <p class="muted">The patient's own rating of breathlessness. Read it with the flags.</p>
 
       <h3>Fired grading rules</h3>
       ${firedTable}
@@ -1493,12 +1462,9 @@ function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
   recomputeDerived();
-  const { mrcGrade, firedRules } = calculateMRC(state);
-  const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    mrcGrade,
-    firedRules,
-    additionalFlags,
+    ...calculateMRC(state),
+    additionalFlags: detectAdditionalFlags(state),
     timestamp: new Date().toISOString()
   };
   renderReport();

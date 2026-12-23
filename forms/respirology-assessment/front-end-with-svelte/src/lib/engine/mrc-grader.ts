@@ -3,51 +3,28 @@ import { mrcRules } from './mrc-rules';
 import { detectAdditionalFlags } from './flagged-issues';
 
 /**
- * Pure function: evaluates all MRC rules against patient data.
- * Returns the maximum grade among all fired rules (worst finding),
- * defaulting to MRC 1 for patients with no fired rules.
+ * Pure function: returns the MRC dyspnoea grade that was recorded, or null when none was.
+ * An unanswered scale is not grade 1.
  */
 export function calculateMRC(data: AssessmentData): {
-  mrcGrade: MRCGrade;
+  mrcGrade: MRCGrade | null;
+  missingItems: string[];
   firedRules: FiredRule[];
 } {
-  const firedRules: FiredRule[] = [];
-
-  for (const rule of mrcRules) {
-    try {
-      if (rule.evaluate(data)) {
-        firedRules.push({
-          id: rule.id,
-          system: rule.system,
-          description: rule.description,
-          grade: rule.grade
-        });
-      }
-    } catch (e) {
-      // Rule evaluation failed - log for debugging but continue grading
-      console.warn(`MRC rule ${rule.id} evaluation failed:`, e);
-    }
-  }
-
-  const mrcGrade: MRCGrade =
-    firedRules.length === 0 ? 1 : (Math.max(...firedRules.map((r) => r.grade)) as MRCGrade);
-
-  return { mrcGrade, firedRules };
+  const rule = mrcRules.find((r) => r.evaluate(data));
+  if (!rule) return { mrcGrade: null, missingItems: ['MRC dyspnoea grade'], firedRules: [] };
+  const { id, system, description, grade } = rule;
+  return { mrcGrade: grade, missingItems: [], firedRules: [{ id, system, description, grade }] };
 }
 
 /**
- * Pure function: grades the full assessment, combining the MRC dyspnoea grade,
- * the rules that fired, and the safety-critical additional flags into a single
- * timestamped {@link GradingResult}. This is the shared engine entry point used
- * by both the wizard (on submit) and the dashboard (to derive rows).
+ * Pure function: the recorded MRC grade, its rule, and the additional flags. This is the
+ * shared engine entry point used by both the wizard (on submit) and the dashboard.
  */
 export function calculateRespirologyGrade(data: AssessmentData): GradingResult {
-  const { mrcGrade, firedRules } = calculateMRC(data);
-  const additionalFlags = detectAdditionalFlags(data);
   return {
-    mrcGrade,
-    firedRules,
-    additionalFlags,
+    ...calculateMRC(data),
+    additionalFlags: detectAdditionalFlags(data),
     timestamp: new Date().toISOString()
   };
 }

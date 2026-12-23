@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { calculateGrade, computeStatus, footComplete } from './podiatry-grader';
 import { detectFlaggedIssues } from './flagged-issues';
+import { overallRiskText } from './utils';
 import type { AssessmentData, FootExam } from './types';
 
 /**
@@ -40,18 +41,25 @@ function createDefaultAssessment(): AssessmentData {
   };
 }
 
-/**
- * A fully-tested foot (both feet default here), so completeness is
- * satisfied unless overridden. `previousAmputation` is left at its
- * unanswered `''` default on both feet, which `hasHistory()` correctly
- * treats as no history (only `'minor'`/`'major'` count).
- */
+/** Both feet fully examined with nothing abnormal, and no renal replacement therapy. */
 function tested(): AssessmentData {
   const d = createDefaultAssessment();
-  d.rightFoot.neuropathyStatus = 'sensate';
-  d.rightFoot.pulsesStatus = 'normal';
-  d.leftFoot.neuropathyStatus = 'sensate';
-  d.leftFoot.pulsesStatus = 'normal';
+  const clear: FootExam = {
+    neuropathyStatus: 'sensate',
+    pulsesStatus: 'normal',
+    deformity: 'no',
+    callus: 'no',
+    skinBreakdown: 'no',
+    activeUlcer: 'no',
+    ulcerSeverity: '',
+    previousUlcer: 'no',
+    previousAmputation: 'none',
+    suspectedCharcot: 'no'
+  };
+  d.riskFactors.onRenalReplacementTherapy = 'no';
+  d.riskFactors.selfCareAbility = 'independent';
+  d.rightFoot = { ...clear };
+  d.leftFoot = { ...clear };
   return d;
 }
 
@@ -76,14 +84,14 @@ describe('diabetes-podiatry-assessment classification engine — risk category b
     expect(r.referral).toBe('foot-protection-service');
   });
 
-  it('routes two combined risk factors on one foot to high risk / 3-monthly review (no history)', () => {
+  it('routes two combined risk factors on one foot to high risk / 2-monthly review (no history)', () => {
     const d = tested();
-    d.rightFoot.deformity = 'yes';
+    d.rightFoot.neuropathyStatus = 'insensate';
     d.rightFoot.callus = 'yes';
     const r = calculateGrade(d);
     expect(r.overallRisk).toBe('high');
     expect(r.reviewPathway).toBe('high-risk-review');
-    expect(r.reviewIntervalMonths).toBe(3);
+    expect(r.reviewIntervalMonths).toBe(2);
     expect(r.referral).toBe('multidisciplinary-foot-team');
   });
 
@@ -128,13 +136,13 @@ describe('diabetes-podiatry-assessment classification engine — overrides', () 
     expect(r.reviewIntervalMonths).toBe(1);
   });
 
-  it('combined risk factors without history use the looser 3-month interval', () => {
+  it('combined risk factors without history use the looser 2-month interval', () => {
     const d = tested();
     d.rightFoot.neuropathyStatus = 'insensate';
     d.rightFoot.pulsesStatus = 'diminished';
     const r = calculateGrade(d);
     expect(r.overallRisk).toBe('high');
-    expect(r.reviewIntervalMonths).toBe(3);
+    expect(r.reviewIntervalMonths).toBe(2);
   });
 
   it('renal replacement therapy alone forces overall high risk even with two low-risk feet', () => {
@@ -145,7 +153,7 @@ describe('diabetes-podiatry-assessment classification engine — overrides', () 
     expect(r.leftFootRisk).toBe('low');
     expect(r.overallRisk).toBe('high');
     expect(r.reviewPathway).toBe('high-risk-review');
-    expect(r.reviewIntervalMonths).toBe(3);
+    expect(r.reviewIntervalMonths).toBe(2);
   });
 
   it('renal replacement therapy does not override an active-urgent foot', () => {
@@ -161,7 +169,7 @@ describe('diabetes-podiatry-assessment classification engine — overrides', () 
 describe('diabetes-podiatry-assessment classification engine — mismatched feet', () => {
   it('takes the worse foot when one is low-risk and the other is high-risk', () => {
     const d = tested();
-    d.rightFoot.deformity = 'yes';
+    d.rightFoot.neuropathyStatus = 'insensate';
     d.rightFoot.callus = 'yes';
     // leftFoot stays at its tested-but-clean baseline (low).
     const r = calculateGrade(d);
@@ -181,6 +189,35 @@ describe('diabetes-podiatry-assessment classification engine — mismatched feet
 });
 
 describe('diabetes-podiatry-assessment completeness', () => {
+  it('gives no risk, pathway or referral for a blank record', () => {
+    const r = calculateGrade(createDefaultAssessment());
+    expect(r).toMatchObject({
+      overallRisk: '',
+      provisional: false,
+      reviewPathway: '',
+      reviewIntervalMonths: null,
+      referral: ''
+    });
+    expect(r.flaggedIssues.map((f) => f.id)).toEqual(['F-INCOMPLETE-001']);
+    expect(overallRiskText(r)).toBe('Incomplete');
+  });
+
+  it('withholds a low risk until renal replacement therapy is answered', () => {
+    const d = tested();
+    d.riskFactors.onRenalReplacementTherapy = '';
+    expect(calculateGrade(d).overallRisk).toBe('');
+  });
+
+  it('marks a raised risk provisional while the examination is unfinished', () => {
+    const d = tested();
+    d.rightFoot.neuropathyStatus = 'insensate';
+    d.leftFoot.pulsesStatus = 'not-tested';
+    const r = calculateGrade(d);
+    expect(r.overallRisk).toBe('moderate');
+    expect(r.provisional).toBe(true);
+    expect(overallRiskText(r)).toBe('At least moderate risk (provisional)');
+  });
+
   it('a foot with neither neuropathy nor pulses status is incomplete', () => {
     expect(footComplete(createDefaultFoot())).toBe(false);
   });
@@ -192,11 +229,8 @@ describe('diabetes-podiatry-assessment completeness', () => {
     expect(footComplete(foot)).toBe(false);
   });
 
-  it('a foot with both statuses tested is complete', () => {
-    const foot = createDefaultFoot();
-    foot.neuropathyStatus = 'sensate';
-    foot.pulsesStatus = 'normal';
-    expect(footComplete(foot)).toBe(true);
+  it('a foot with every finding recorded is complete', () => {
+    expect(footComplete(tested().rightFoot)).toBe(true);
   });
 
   it('the overall record is complete only when both feet are complete', () => {
@@ -251,7 +285,7 @@ describe('diabetes-podiatry-assessment flagged-issue detection', () => {
 
   it('raises the combined-risk-factors flag when a foot has 2+ factors and no active ulcer', () => {
     const d = tested();
-    d.rightFoot.deformity = 'yes';
+    d.rightFoot.neuropathyStatus = 'insensate';
     d.rightFoot.callus = 'yes';
     const flags = detectFlaggedIssues(d, okGrade);
     expect(flags.some((f) => f.id === 'F-COMBINED-RISK-FACTORS-001')).toBe(true);
@@ -259,7 +293,7 @@ describe('diabetes-podiatry-assessment flagged-issue detection', () => {
 
   it('does not raise the combined-risk-factors flag when the foot also has an active ulcer', () => {
     const d = tested();
-    d.rightFoot.deformity = 'yes';
+    d.rightFoot.neuropathyStatus = 'insensate';
     d.rightFoot.callus = 'yes';
     d.rightFoot.activeUlcer = 'yes';
     const flags = detectFlaggedIssues(d, okGrade);
@@ -306,7 +340,7 @@ describe('diabetes-podiatry-assessment flagged-issue detection', () => {
   it('sorts flags by priority (high first)', () => {
     const d = tested();
     d.rightFoot.activeUlcer = 'yes'; // high
-    d.leftFoot.deformity = 'yes';
+    d.leftFoot.neuropathyStatus = 'insensate';
     d.leftFoot.callus = 'yes'; // medium (combined)
     const flags = detectFlaggedIssues(d, { status: 'incomplete', overallRisk: 'high' }); // + low
     const order: Record<string, number> = { high: 0, medium: 1, low: 2 };

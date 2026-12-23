@@ -492,7 +492,7 @@ CREATE TABLE advance_statement_about_care.grade (
         REFERENCES advance_statement_about_care.assessment(id) ON DELETE CASCADE,
 
     completeness_level VARCHAR(12) NOT NULL DEFAULT 'incomplete'
-        CHECK (completeness_level IN ('complete', 'partial', 'incomplete')),
+        CHECK (completeness_level IN ('incomplete', 'partial', 'complete', 'verified')),
     sections_completed INTEGER NOT NULL DEFAULT 0
         CHECK (sections_completed >= 0),
     total_sections INTEGER NOT NULL DEFAULT 9
@@ -518,7 +518,7 @@ COMMENT ON COLUMN advance_statement_about_care.grade.deleted_at IS
 COMMENT ON COLUMN advance_statement_about_care.grade.assessment_id IS
     'Foreign key to the parent assessment (unique, enforcing 1:1).';
 COMMENT ON COLUMN advance_statement_about_care.grade.completeness_level IS
-    'Overall completeness classification: complete, partial, or incomplete.';
+    'Overall completeness classification: incomplete, partial, complete, or verified.';
 COMMENT ON COLUMN advance_statement_about_care.grade.sections_completed IS
     'Number of sections that have been adequately completed.';
 COMMENT ON COLUMN advance_statement_about_care.grade.total_sections IS

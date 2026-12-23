@@ -70,12 +70,9 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    const { riskCategory, tenYearRiskPercent, firedRules } = calculateRisk(assessment.data);
     const additionalFlags = detectAdditionalFlags(assessment.data);
     assessment.result = {
-      riskCategory,
-      tenYearRiskPercent,
-      firedRules,
+      ...calculateRisk(assessment.data),
       additionalFlags,
       timestamp: new Date().toISOString()
     };

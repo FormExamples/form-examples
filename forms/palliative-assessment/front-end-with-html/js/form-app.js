@@ -1,6 +1,6 @@
 import { gradeESAS } from './esas-grader.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { ESAS_ITEMS, classifyESASTotal, classifyIndividualSymptom, emptyAssessment, severityBandClass, severityBandLabel } from './types.js';
+import { ESAS_ITEMS, classifyIndividualSymptom, emptyAssessment, esasTotalText, severityBandClass, severityBandLabel } from './types.js';
 
 // Palliative Assessment - patient / carer wizard (vanilla JavaScript, no
 // build step). Single-page continuous wizard: every section is rendered
@@ -653,7 +653,7 @@ function renderStep3() {
   intro.innerHTML = `
     Please rate each of the following symptoms <strong>right now</strong>
     (or, if you prefer, your average over the last 24 hours). The total
-    ESAS-r score is the sum of all answered items (0–100).
+    is the sum of the nine named symptoms (0–90).
   `;
   card.appendChild(intro);
 
@@ -1455,7 +1455,9 @@ function renderReport() {
 
   const {
     esasTotal,
+    partialTotal,
     severityBand,
+    provisional,
     answeredCount,
     firedRules,
     individualFlags,
@@ -1526,10 +1528,10 @@ function renderReport() {
 
     <h3>ESAS-r Total Score</h3>
     <p class="esas-summary">
-      <span class="esas-score-badge ${severityBandClass(severityBand)}">${esasTotal} / 100</span>
-      <span class="severity-level">${esc(severityBandLabel(severityBand))}</span>
+      <span class="esas-score-badge ${severityBandClass(severityBand)}">${esc(esasTotalText(esasTotal, partialTotal))}</span>
+      <span class="severity-level">${esc(severityBandLabel(severityBand, provisional))}</span>
     </p>
-    <p class="muted">Based on ${answeredCount} of 10 ESAS-r items answered.</p>
+    <p class="muted">Based on ${answeredCount} of the 9 named symptoms. An "other" symptom is not part of the total.</p>
 
     <h3>Per-symptom breakdown</h3>
     ${esasTable}
@@ -1552,14 +1554,10 @@ function renderReport() {
 function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
-  const { esasTotal, severityBand, answeredCount, firedRules, individualFlags } = gradeESAS(state);
+  const grade = gradeESAS(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    esasTotal,
-    severityBand,
-    answeredCount,
-    firedRules,
-    individualFlags,
+    ...grade,
     additionalFlags,
     timestamp: new Date().toISOString()
   };

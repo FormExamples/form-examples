@@ -1,23 +1,27 @@
 <script lang="ts">
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import { Panel, TextInput } from '@lilydesignsystem/svelte-headless';
+  import { Panel, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
+  import Select from '#lib/components/ui/Select.svelte';
   import Badge from '#lib/components/ui/Badge.svelte';
   import Alert from '#lib/components/ui/Alert.svelte';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { bandColor, bandShortLabel, recommendationCopy } from '#lib/engine/utils.js';
+  import { bandColor, bandText, recommendationCopy, scoreText } from '#lib/engine/utils.js';
 
+  const d = $state(assessment.data);
   const grade = $derived(assessment.grade);
   const bandClass = $derived(bandColor(grade.computedBand));
-
-  let signedBy = $state('');
+  const overrideIncomplete = $derived(
+    d.signoff.override !== '' &&
+      (d.signoff.overrideReason.trim() === '' || d.signoff.signedBy.trim() === '')
+  );
 </script>
 
 <Fieldset legend="6. Score &amp; sign-off">
   <Panel label="Computed readiness score" class="score-panel">
     <div class="score-grid">
       <div class="score-cell">
-        <div class="score-number">{grade.scoreTotal}</div>
+        <div class="score-number">{scoreText(grade.scoreTotal, grade.missingItems)}</div>
         <div class="score-caption">/ 16 total</div>
       </div>
       <div class="score-cell">
@@ -31,8 +35,10 @@
     </div>
 
     <div class="score-band">
-      <Badge label={bandShortLabel(grade.computedBand)} color={bandClass} />
-      <span class="score-recommendation">{recommendationCopy(grade.computedBand)}</span>
+      <Badge label={bandText(grade.computedBand, grade.provisional)} color={bandClass} />
+      <span class="score-recommendation">
+        {recommendationCopy(grade.computedBand, grade.recommendation)}
+      </span>
     </div>
   </Panel>
 
@@ -52,6 +58,38 @@
   {/if}
 
   <Field
+    label="Override band (optional)"
+    inputId="override"
+    description="An override needs a reason and a name. Both bands are then shown."
+  >
+    <Select
+      id="override"
+      aria-describedby="override-desc"
+      label="Override band (optional)"
+      bind:value={d.signoff.override}
+    >
+      <option value="">Use the computed band</option>
+      <option value="low">Low</option>
+      <option value="borderline">Borderline</option>
+      <option value="medium">Medium</option>
+      <option value="high">High</option>
+    </Select>
+  </Field>
+
+  <Field label="Override reason" inputId="overrideReason">
+    <TextAreaInput
+      id="overrideReason"
+      label="Override reason"
+      rows={2}
+      bind:value={d.signoff.overrideReason}
+    />
+  </Field>
+
+  {#if overrideIncomplete}
+    <p class="hint">The override is not used until it has a reason and a name.</p>
+  {/if}
+
+  <Field
     label="Signed by"
     inputId="signedBy"
     description="Enter your name to sign off this scorecard."
@@ -61,7 +99,7 @@
       aria-describedby="signedBy-desc"
       label="Signed by"
       placeholder="Your name"
-      bind:value={signedBy}
+      bind:value={d.signoff.signedBy}
     />
   </Field>
 </Fieldset>

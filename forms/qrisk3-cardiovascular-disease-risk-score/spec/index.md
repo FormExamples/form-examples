@@ -9,13 +9,11 @@ Slug: `qrisk3-cardiovascular-disease-risk-score`
 
 ## 1. Purpose
 
-A primary-prevention CVD risk calculator for UK primary care. It records
-demographic, lifestyle, comorbidity, and measurement inputs, applies the
-sex-specific **QRISK3 Cox proportional-hazards model**, and produces a **10-year
-CVD risk percentage**, a risk band, and a **heart age**. A result **≥ 10 %** meets
-the NICE threshold at which a statin (atorvastatin 20 mg) plus lifestyle advice
-should be offered. It estimates risk; it is not a diagnosis and does not
-prescribe.
+A record of the QRISK3 inputs for UK primary care. It collects demographic,
+lifestyle, comorbidity, and measurement inputs, checks that QRISK3 is valid for the
+patient, lists what is missing, and raises safety flags. **It does not calculate a
+QRISK3 result**: it shows no percentage, no risk band, no heart age, and no statin
+advice, and it points to the QRISK3 calculator at <https://qrisk.org>.
 
 Full design description: [`index.md`](../index.md).
 
@@ -49,7 +47,7 @@ A single logical assessment record. Fields default to `''` (text/enum) or `null`
 | `age` | numeric (years) | valid 25–84 |
 | `sex` | enum | female / male (sex-specific model) |
 | `ethnicity` | enum | nine-category QRISK3 ethnicity |
-| `townsendScore` | numeric | deprivation score from postcode; optional (defaults to cohort mean when null) |
+| `townsendScore` | numeric | deprivation score from postcode; optional |
 | `smokingStatus` | enum | non / ex / light / moderate / heavy |
 | `bodyMassIndex` | numeric (kg/m²) | may be derived from height and weight |
 | `diabetesStatus` | enum | none / type1 / type2 |
@@ -72,51 +70,41 @@ A single logical assessment record. Fields default to `''` (text/enum) or `null`
 `hasFamilialHypercholesterolaemia` — either being `yes` makes QRISK3
 inappropriate (see §5).
 
-**Derived (never stored as input).** `linearPredictor`, `tenYearRiskPercent`,
-`riskBand`, `heartAge`, `flaggedIssues[]`.
+**Derived (never stored as input).** `inputStatus`, `eligibilityReasons[]`,
+`missingItems[]`, `inputs[]`, `flaggedIssues[]`.
 
-## 4. Grading algorithm (weighted risk engine)
+## 4. Grading (no risk is calculated)
 
-Pure function, no I/O. **Not** an additive point score — QRISK3 is a Cox
-proportional-hazards model with sex-specific coefficients.
+QRISK3 is licensed software of ClinRisk Ltd. The form holds none of its
+coefficients, and must not hold a substitute formula: its number would not be a
+QRISK3 risk. Until the maintainer decides on the licence, the engine is a pure
+function, no I/O, that does this:
 
-1. **Select model** by `sex` (female vs male coefficient set and baseline
-   survival).
-2. **Transform inputs.** Continuous variables (age, BMI, cholesterol:HDL ratio,
-   systolic BP, SBP SD, Townsend) are centred on the cohort mean and, where the
-   published model specifies, raised to fractional-polynomial powers. Categorical
-   variables (ethnicity, smoking, CKD stage) select their category coefficient.
-3. **Weight and sum.** Multiply each transformed value by its fitted coefficient
-   and add the age-interaction terms to form the **linear predictor** `LP`.
-4. **Map to risk.** `tenYearRiskPercent = 100 × (1 − S0^exp(LP))`, where `S0` is
-   the model's 10-year baseline survival. Round to one decimal place; clamp to
-   `[0, 99.9]`.
-5. **Band.** `riskBand = tenYearRiskPercent >= 10 ? 'raised' : 'low'`; a
-   `'high'` sub-band is noted at `>= 20`.
-6. **Heart age.** Invert the risk function with all modifiable factors set to
-   optimal (non-smoker, no comorbidities, ideal BMI/BP/ratio) to find the age
-   giving the same risk for the same sex.
-
-Missing optional `townsendScore` defaults to the cohort mean (neutral
-contribution). A missing **required** numeric input (age, BMI, ratio, systolic
-BP) blocks a valid result and raises a data-completeness flag rather than
-substituting a value.
+1. **Eligibility.** `eligibilityReasons` lists established CVD, familial
+   hypercholesterolaemia, age below 25, and age above 84.
+2. **Completeness.** `missingItems` names each unanswered eligibility question and
+   QRISK3 input. Townsend score and systolic BP SD are optional. Erectile
+   dysfunction is needed only for men.
+3. **Input status.** `not-eligible` when there is an eligibility reason; otherwise
+   `incomplete` when an item is missing; otherwise `complete`.
+4. **Recorded inputs.** Each QRISK3 input in words, `''` when unanswered, shown as
+   "Not recorded".
+5. **Withheld.** `tenYearRiskPercent`, `heartAge`, and `linearPredictor` are always
+   `null`, and `riskBand` is always `''`. The UIs show "Not calculated by this
+   form".
 
 ## 5. Flagged issues (red flags)
 
-Emitted independently of the numeric result, each with a priority:
+Each flag rests on the recorded inputs alone and has a priority. No flag gives
+treatment advice, and statin advice never appears.
 
-- **Statin offer** (high) — `tenYearRiskPercent >= 10`: meets the NICE threshold;
-  offer atorvastatin 20 mg plus lifestyle advice after informed discussion.
-- **High risk** (high) — `tenYearRiskPercent >= 20`: prioritize statin and
-  intensive lifestyle optimization.
 - **Not eligible** (high) — `hasEstablishedCvd == 'yes'` or
   `hasFamilialHypercholesterolaemia == 'yes'` or `age < 25` or `age > 84`: QRISK3
   is not valid; assess by the appropriate pathway instead.
-- **Missing cholesterol ratio** (medium) — `cholesterolHdlRatio == null`: result
-  cannot be computed accurately; obtain a lipid profile.
-- **Incomplete assessment** (medium) — any required model input missing: result
-  may be unreliable or unavailable.
+- **Missing cholesterol ratio** (medium) — `cholesterolHdlRatio == null`: obtain a
+  lipid profile.
+- **Incomplete assessment** (medium) — any item of `missingItems`, unless the
+  patient is not eligible: names what QRISK3 still needs.
 - **Severe hypertension** (medium) — `systolicBloodPressure >= 180`: review blood
   pressure independently of the CVD score.
 
@@ -130,10 +118,14 @@ and time fields default to `null`.
 
 ```ts
 {
-  linearPredictor: number;
-  tenYearRiskPercent: number;   // 0.0..99.9, one decimal
-  riskBand: 'low' | 'raised' | 'high';
-  heartAge: number | null;      // years; null when not computable
+  tenYearRiskPercent: null;     // always withheld
+  riskBand: '';                 // always withheld
+  heartAge: null;               // always withheld
+  linearPredictor: null;        // always withheld
+  inputStatus: 'incomplete' | 'complete' | 'not-eligible';
+  eligibilityReasons: string[];
+  missingItems: string[];
+  inputs: { id: string; factor: string; value: string }[];
   flaggedIssues: FlaggedIssue[];
 }
 ```
@@ -161,10 +153,9 @@ Generated artefacts are never hand-edited; re-run the generators in
 ## 8. Acceptance criteria
 
 - `bin/test-form qrisk3-cardiovascular-disease-risk-score` exits cleanly.
-- The scoring engine is pure (no side effects, no I/O) and unit-tested, covering
-  the 10 % and 20 % band boundaries, the male/female model split, the optional
-  Townsend default, and the eligibility guards (age 24/25/84/85, established CVD,
-  FH).
+- The engine is pure (no side effects, no I/O) and unit-tested, covering the withheld
+  result, the absence of statin advice, completeness, and the eligibility guards
+  (age 24/25/84/85, established CVD, FH).
 - The HTML front-ends conform to the Lily HTML headless contract
   ([`forms/AGENTS-front-end-html.md`](../../AGENTS-front-end-html.md)).
 - The SvelteKit front-ends conform to the Lily Svelte headless contract

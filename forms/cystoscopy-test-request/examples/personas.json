@@ -42,7 +42,8 @@
           "takingAnticoagulant": false,
           "anticoagulantAgent": "",
           "takingAntiplatelet": false,
-          "previousBladderCancer": false
+          "previousBladderCancer": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -59,6 +60,7 @@
         "twoWeekWaitEligible": false,
         "completenessPercent": 100,
         "riskBand": "low",
+        "provisional": false,
         "anticoagulantAction": "",
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
@@ -124,7 +126,8 @@
           "takingAnticoagulant": false,
           "anticoagulantAgent": "",
           "takingAntiplatelet": true,
-          "previousBladderCancer": false
+          "previousBladderCancer": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -141,6 +144,7 @@
         "twoWeekWaitEligible": true,
         "completenessPercent": 100,
         "riskBand": "moderate",
+        "provisional": false,
         "anticoagulantAction": "Note antiplatelet therapy; diagnostic flexible cystoscopy is usually safe to proceed without stopping it.",
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
@@ -227,7 +231,8 @@
           "takingAnticoagulant": false,
           "anticoagulantAgent": "",
           "takingAntiplatelet": false,
-          "previousBladderCancer": false
+          "previousBladderCancer": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "",
@@ -244,6 +249,7 @@
         "twoWeekWaitEligible": false,
         "completenessPercent": 60,
         "riskBand": "high",
+        "provisional": false,
         "anticoagulantAction": "Defer the cystoscopy: treat the active UTI first and reschedule once the infection has resolved.",
         "recommendation": "query-referrer",
         "recommendationLabel": "Query the referrer",
@@ -305,6 +311,98 @@
             "priority": "medium",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the cystoscopy should answer."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-lower-urinary-tract-symptoms-flexible-cystoscopy",
+      "description": "The same request as \"routine-lower-urinary-tract-symptoms-flexible-cystoscopy-complete\", but nobody has confirmed that the infection and bleeding-risk questions were asked. An unanswered safety question is not a pass, so the pre-procedure risk band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1970-03-14",
+          "age": 56,
+          "nhsNumber": "943 476 5922"
+        },
+        "request": {
+          "procedure": "flexible-cystoscopy",
+          "primaryIndication": "lower-urinary-tract-symptoms",
+          "clinicalQuestion": "Worsening urinary frequency and hesitancy over 3 months — assess for bladder outflow pathology.",
+          "relevantHistory": "No haematuria. Benign prostatic enlargement suspected."
+        },
+        "symptoms": {
+          "symptomHaematuria": false,
+          "symptomDysuria": false,
+          "symptomFrequency": true,
+          "symptomRetention": false,
+          "visibleHaematuria": false,
+          "currentUti": false
+        },
+        "bleeding": {
+          "takingAnticoagulant": false,
+          "anticoagulantAgent": "",
+          "takingAntiplatelet": false,
+          "previousBladderCancer": false,
+          "screenComplete": false
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-10-01",
+          "setting": "outpatient",
+          "notes": "Flow studies arranged in parallel."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "triageTier": "routine",
+        "targetTimeframe": "Within 6-18 weeks",
+        "twoWeekWaitEligible": false,
+        "completenessPercent": 100,
+        "riskBand": "",
+        "provisional": false,
+        "anticoagulantAction": "Not assessed. Answer the open questions before planning anticoagulant or antiplatelet treatment.",
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-LOWER-URINARY-TRACT-SYMPTOMS-IDEAL",
+            "axis": "appropriateness",
+            "category": "lower-urinary-tract-symptoms",
+            "description": "Requested flexible-cystoscopy is the recommended examination for \"lower-urinary-tract-symptoms\"."
+          },
+          {
+            "ruleId": "R-URGENCY-REQUESTED",
+            "axis": "urgency",
+            "category": "requested",
+            "description": "No red flags; triage follows the requested urgency (routine)."
+          },
+          {
+            "ruleId": "R-RISK-INCOMPLETE",
+            "axis": "risk",
+            "category": "unanswered",
+            "description": "Pre-procedure risk band withheld. Not answered: confirmation that the infection and bleeding-risk questions were all asked."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "The pre-procedure risk band depends on questions not yet answered: confirmation that the infection and bleeding-risk questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

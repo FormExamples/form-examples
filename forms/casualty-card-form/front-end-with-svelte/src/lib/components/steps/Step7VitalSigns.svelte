@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateNEWS2 } from '#lib/engine/news2-calculator.js';
-  import { news2ResponseLabel, news2ResponseColor } from '#lib/engine/utils.js';
+  import { totalLabel, gradedBandLabel, news2ResponseColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import RadioGroup from '#lib/components/ui/RadioGroup.svelte';
@@ -16,6 +16,7 @@
       v.respiratoryRate !== null ||
       v.oxygenSaturation !== null ||
       v.temperature !== null ||
+      v.supplementalOxygen !== '' ||
       v.consciousnessLevel !== ''
   );
 </script>
@@ -101,6 +102,7 @@
     bind:value={v.consciousnessLevel}
     options={[
       { value: 'alert', label: 'Alert' },
+      { value: 'confusion', label: 'New Confusion' },
       { value: 'verbal', label: 'Responds to Voice' },
       { value: 'pain', label: 'Responds to Pain' },
       { value: 'unresponsive', label: 'Unresponsive' }
@@ -182,14 +184,16 @@
     <h3 class="mb-3 text-lg font-semibold text-base-content">NEWS2 Score (Auto-calculated)</h3>
     <div class="rounded-lg border-2 p-4 {news2ResponseColor(news2.clinicalResponse)}">
       <div class="text-center">
-        <div class="text-3xl font-bold">{news2.totalScore}</div>
-        <div class="mt-1 text-sm font-medium">{news2ResponseLabel(news2.clinicalResponse)}</div>
+        <div class="text-3xl font-bold">{totalLabel(news2.totalScore, news2.complete)}</div>
+        <div class="mt-1 text-sm font-medium">
+          {gradedBandLabel(news2.clinicalResponse, news2.complete)}
+        </div>
       </div>
       <div class="mt-3 space-y-1 text-sm">
         {#each news2.parameterScores as ps (ps.parameter)}
           <div class="flex justify-between">
             <span>{ps.parameter}: {ps.value}</span>
-            <span class="font-medium">{ps.score}</span>
+            <span class="font-medium">{ps.score ?? '—'}</span>
           </div>
         {/each}
       </div>

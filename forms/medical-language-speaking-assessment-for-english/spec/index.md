@@ -16,13 +16,54 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-- **Instrument**: OET Speaking Sub-test (Medicine profession)
-- **Range**: 0-500 raw; graded A (450-500), B (350-440), C+ (300-340), C (200-290), D (100-190), E (0-90)
-- **Categories**:
-  - A: High-level professional proficiency (pass for UK healthcare registration)
-  - B: Good professional proficiency (pass)
-  - C+ / C: Functional proficiency; further practice required for many regulators
-  - D / E: Below functional threshold
+- **Instrument**: OET Speaking Sub-test (Medicine profession), as a practice assessment. Only a formal OET sitting is evidence of English for registration ([`doc/safety-case-notes.md`](../doc/safety-case-notes.md)).
+- **Engine**: `gradeOET` gives the scores and `detectAdditionalFlags` the flags. Both front-ends have the same engine and the same state shape.
+
+### Ratings and scores
+
+- Four linguistic criteria, each 0-6, rated once in **each** role-play. The mean of the two role-plays counts (0-24 in all).
+- Five clinical communication indicators, each 0-3, rated once over both role-plays (0-15 in all).
+- Raw total = linguistic + clinical (0-39). Scaled score = raw / 39 × 500, rounded.
+
+OET publishes the criteria, their maximum marks and the grade bands, but not how raw marks become the 0-500 score. **The straight-line conversion is this form's own**, so the scaled score is an estimate, not an OET score. OET's speaking guide says that a grade B candidate has mostly 5 of 6 on the linguistic criteria and 2 of 3 on the clinical ones; that profile gives 30/39, 385, grade B here.
+
+| Grade | Score | Meaning |
+| --- | --- | --- |
+| A | 450-500 | High-level professional proficiency |
+| B | 350-440 | Good professional proficiency; the grade most UK regulators ask for |
+| C+ | 300-340 | Functional proficiency; below the grade most UK regulators ask for |
+| C | 200-290 | Lower functional proficiency; further practice needed |
+| D | 100-190 | Limited; well below the functional threshold |
+| E | 0-90 | Very limited; well below the functional threshold |
+
+OET reports in steps of ten. A score here between two bands (341-349, for example) takes the lower grade.
+
+### Unrated criteria
+
+This follows [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md). An unrated criterion is not a zero, and one role-play does not stand in for the other. While any of the 13 ratings is missing:
+
+- the totals that need it are null;
+- the engine works out the best grade still possible. If that is A or B, the grade is withheld (`''`, shown as "Incomplete"). If it is lower, that grade is shown as provisional ("Grade C or lower");
+- `FLAG-INCOMPLETE-001` names the missing ratings.
+
+### Flags
+
+| Flag | When | Priority |
+| --- | --- | --- |
+| `FLAG-GRADE-001` | Grade D or E | high |
+| `FLAG-GRADE-002` | Grade C | high |
+| `FLAG-GRADE-003` | Grade C+ | high |
+| `FLAG-GRADE-004` | Score 330-359, near the B boundary: a second examiner should mark it | medium |
+| `FLAG-INCOMPLETE-001` | A rating is missing | medium |
+| `FLAG-LING-INT-001` | Intelligibility 0-2 in either role-play | high |
+| `FLAG-LING-INT-002` | Intelligibility 3 | medium |
+| `FLAG-LING-FLU-001` | Fluency 0-3 in either role-play | medium |
+| `FLAG-LING-APP-001`, `FLAG-LING-GRM-001` | Appropriateness, or grammar, 0-2 in either role-play | medium |
+| `FLAG-CLIN-<indicator>-0` | Indicator not demonstrated | high for information-gathering and information-giving, and for every indicator when either scenario is highly safety-critical; otherwise medium |
+| `FLAG-CLIN-<indicator>-1`, `-2` | Indicator partly demonstrated, or satisfactory | medium, low |
+| `FLAG-LING-LOW-<criterion>` | Mean of 3 or less although the grade is A or B | medium |
+| `FLAG-RP-DIFF-<criterion>` | The two role-plays differ by 2 or more | low |
+| `FLAG-NOTES-RP1`, `-RP2`, `-CLIN` | The examiner wrote notes | low |
 
 ## 4. Inputs and outputs
 
@@ -41,8 +82,8 @@ Required artefacts and their current status:
 | `fhir` | generated |
 | `protobuf` | generated |
 | `openapi` | generated |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
-| `front-end-with-svelte` | SvelteKit (wizard + dashboard) — not implemented |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
+| `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 | `back-end-with-axum-setup` | generated scaffold script |
 
@@ -61,7 +102,7 @@ Generated artefacts (XML, FHIR R5, Protocol Buffers, OpenAPI, Axum setup script)
 - `bin/lily-html-refactor --check medical-language-speaking-assessment-for-english` reports no drift.
 - LocalStorage keys preserve draft state across reloads:
   - `medical-language-speaking-assessment-for-english.front-end-with-html.v1` (HTML)
-  - `medical-language-speaking-assessment-for-english.front-end-with-svelte.v1` (SvelteKit)
+  - `medical-language-speaking-assessment-for-english.front-end-with-svelte.<id>.v2` (SvelteKit; v2 since the state took the HTML form's shape)
 
 ## 7. Compliance
 

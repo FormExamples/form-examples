@@ -6,7 +6,7 @@
 // JavaScript engine, so the two implementations cannot silently diverge.
 
 import { describe, expect, it } from 'vitest';
-import { calculateHealthScreening, computeBodyMassIndex } from './grader';
+import { calculateHealthScreening, computeBodyMassIndex, riskBandDisplay } from './grader';
 import { createDefaultQuestionnaire } from './defaults';
 import type {
   HealthScreeningQuestionnaire,
@@ -37,6 +37,38 @@ function allParqNo(): HealthScreeningQuestionnaire {
   });
 }
 
+/** Every needed answer given, with no risk factor. */
+function complete(): HealthScreeningQuestionnaire {
+  const d = allParqNo();
+  d.context.assessmentDate = '2026-01-01';
+  d.patient.birthDate = '1990-01-01';
+  Object.assign(d.smokingAlcohol, {
+    auditCFrequency: 0,
+    auditCTypicalQuantity: 0,
+    auditCBingeFrequency: 0
+  });
+  Object.assign(d.medicalHistory, {
+    conditionDiabetes: 'no',
+    conditionHypertension: 'no',
+    conditionAsthma: 'no',
+    conditionCopd: 'no',
+    conditionHeartDisease: 'no',
+    conditionKidneyDisease: 'no',
+    conditionThyroid: 'no'
+  });
+  d.familyHistory.familyHistoryPrematureCardiacEvent = 'no';
+  Object.assign(d.symptoms, {
+    symptomUnexplainedChestPain: 'no',
+    symptomDizzySpellsOrFainting: 'no',
+    symptomPersistentCoughOver3Weeks: 'no',
+    symptomUnexplainedWeightLoss: 'no',
+    symptomJointPainRestrictingMovement: 'no',
+    symptomShortnessOfBreathOnExertion: 'no',
+    symptomPalpitations: 'no'
+  });
+  return d;
+}
+
 function withAuditC(over: Partial<SmokingAlcoholSection>): HealthScreeningQuestionnaire {
   const d = blank();
   Object.assign(d.smokingAlcohol, over);
@@ -50,14 +82,57 @@ function withSymptom(over: Partial<SymptomSection>): HealthScreeningQuestionnair
 }
 
 describe('empty questionnaire', () => {
-  it('scores low with no flags and no PAR-Q+/AUDIT-C result yet', () => {
+  it('withholds the risk band and names what is missing', () => {
     const r = calculateHealthScreening(blank());
     expect(r.parqPlusClearance).toBe('');
     expect(r.auditCScore).toBeNull();
     expect(r.auditCBand).toBe('');
+    expect(r.computedRiskBand).toBe('');
+    expect(r.finalRiskBand).toBe('');
+    expect(r.computedRecommendation).toBe('');
+    expect(r.flags.map((f) => f.flagId)).toEqual(['F-INCOMPLETE-001']);
+    expect(r.flags[0].description.length).toBeLessThanOrEqual(500);
+    expect(riskBandDisplay(r, r.finalRiskBand)).toBe('Incomplete');
+  });
+});
+
+describe('incomplete assessments', () => {
+  it('grades low only when every needed answer is given', () => {
+    const d = complete();
+    const r = calculateHealthScreening(d);
     expect(r.computedRiskBand).toBe('low');
     expect(r.computedRecommendation).toBe('clear-to-proceed');
-    expect(r.flags).toHaveLength(0);
+    d.symptoms.symptomUnexplainedChestPain = '';
+    expect(calculateHealthScreening(d).computedRiskBand).toBe('');
+  });
+
+  it('does not count a missing AUDIT-C item as zero', () => {
+    const d = complete();
+    d.smokingAlcohol.auditCFrequency = 3;
+    d.smokingAlcohol.auditCBingeFrequency = null;
+    const r = calculateHealthScreening(d);
+    expect(r.auditCScore).toBeNull();
+    expect(r.minimumAuditCScore).toBe(3);
+    expect(r.auditCBand).toBe('');
+    expect(r.computedRiskBand).toBe('');
+  });
+
+  it('needs only the first AUDIT-C item from a person who never drinks', () => {
+    const d = complete();
+    d.smokingAlcohol.auditCTypicalQuantity = null;
+    d.smokingAlcohol.auditCBingeFrequency = null;
+    expect(calculateHealthScreening(d).auditCScore).toBe(0);
+  });
+
+  it('keeps a raised band and marks it as provisional', () => {
+    const d = complete();
+    d.medicalHistory.conditionAsthma = 'yes';
+    expect(calculateHealthScreening(d).provisional).toBe(false);
+    d.symptoms.symptomPalpitations = '';
+    const r = calculateHealthScreening(d);
+    expect(r.computedRiskBand).toBe('moderate');
+    expect(r.provisional).toBe(true);
+    expect(riskBandDisplay(r, r.finalRiskBand)).toBe('At least: Moderate');
   });
 });
 
@@ -206,7 +281,7 @@ describe('composite risk band — high', () => {
   it('does not fire on family history alone, without a chronic condition', () => {
     const d = blank();
     d.familyHistory.familyHistoryPrematureCardiacEvent = 'yes';
-    expect(calculateHealthScreening(d).computedRiskBand).toBe('low');
+    expect(calculateHealthScreening(d).firedRules).toHaveLength(0);
   });
 });
 
@@ -223,7 +298,14 @@ describe('composite risk band — moderate', () => {
     expect(calculateHealthScreening(d).computedRiskBand).toBe('moderate');
   });
 
-  it('fires on exactly one chronic condition without a red-flag symptom', () => {
+  it('fires on two chronic conditions, not only on one', () => {
+    const d = complete();
+    d.medicalHistory.conditionAsthma = 'yes';
+    d.medicalHistory.conditionThyroid = 'yes';
+    expect(calculateHealthScreening(d).computedRiskBand).toBe('moderate');
+  });
+
+  it('fires on one chronic condition without a red-flag symptom', () => {
     const d = blank();
     d.medicalHistory.conditionAsthma = 'yes';
     expect(calculateHealthScreening(d).computedRiskBand).toBe('moderate');

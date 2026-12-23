@@ -4,6 +4,7 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
+    complexityDisplay,
     complexityLabel,
     complexityColor,
     priorityColor,
@@ -17,9 +18,7 @@
   const id = $derived(page.params.id ?? 'new');
   const data = $derived(assessment.data);
   const result = $derived(assessment.result);
-  const effective = $derived(
-    (data.grade.overrideComplexity || result.complexity) as 'simple' | 'moderate' | 'complex'
-  );
+  const effective = $derived(data.grade.overrideComplexity || result.complexity);
   const age = $derived(ageInYears(data.patient.birthDate, data.examination.issueDate));
 
   let pdfError = $state('');
@@ -67,7 +66,9 @@
 <main class="mx-16 px-4 py-6">
   <!-- Complexity banner -->
   <div class="mb-6 rounded-xl border-2 p-6 text-center {complexityColor(effective)}">
-    <div class="text-3xl font-bold">{complexityLabel(effective)} prescription</div>
+    <div class="text-3xl font-bold">
+      Prescription complexity: {complexityDisplay(data.grade.overrideComplexity, result)}
+    </div>
     <div class="mt-2 flex justify-center gap-6 text-sm">
       <span>
         Right: {classLabel(result.rightEyeSphereClass)} / {classLabel(result.rightEyeCylinderClass)}

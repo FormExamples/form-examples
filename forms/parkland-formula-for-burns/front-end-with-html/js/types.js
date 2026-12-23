@@ -90,7 +90,7 @@
 /**
  * @typedef {Object} FiredRule
  * @property {string} id           - stable rule id, e.g. R-TOTAL-VOLUME-01
- * @property {string} instrument   - formula | phase-split | offset | titration
+ * @property {string} instrument   - volume | phase-split | rate | urine-output
  * @property {string} band         - resuscitation | overdue | unknown
  * @property {string} category
  * @property {string} description
@@ -111,11 +111,12 @@
  * @property {number | null} first8hVolumeMl
  * @property {number | null} next16hVolumeMl
  * @property {number | null} hoursSinceInjury
- * @property {number} remainingFirst8hHours
+ * @property {number | null} remainingFirst8hHours - null when a time is missing
  * @property {number | null} first8hRateMlPerHour
  * @property {number | null} next16hRateMlPerHour
  * @property {number | null} targetUrineOutputLowMlPerHour
  * @property {number | null} targetUrineOutputHighMlPerHour
+ * @property {'planned' | 'overdue' | 'incomplete'} status
  * @property {FiredRule[]} firedRules
  * @property {FlaggedIssue[]} flaggedIssues
  * @property {string} timestamp

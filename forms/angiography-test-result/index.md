@@ -61,7 +61,8 @@ A **critical finding** (e.g. active contrast extravasation / active bleeding,
 arterial dissection, critical stenosis or occlusion of a vital territory)
 **auto-escalates** Axis D to *critical-alert* and raises the
 `critical-result-alert` flag regardless of the other axes. Choose the
-least-urgent band only when no rule fires.
+least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Modality, region, and findings
 

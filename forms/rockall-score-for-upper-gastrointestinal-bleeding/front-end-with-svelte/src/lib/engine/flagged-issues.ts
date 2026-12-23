@@ -1,4 +1,5 @@
 import type { AssessmentData, FlaggedIssue, GradingResult } from './types';
+import { missingInputs } from './rockall-rules';
 
 /**
  * Detect clinician-facing safety flags (red flags), independent of the total
@@ -9,8 +10,7 @@ import type { AssessmentData, FlaggedIssue, GradingResult } from './types';
  *   - Shock (high)                            — shockPoints >= 1 (hypotension is worse)
  *   - High-risk endoscopic stigmata (high)    — stigmata == 'high-risk'
  *   - Upper GI malignancy (medium)            — diagnosis == 'upper-gi-malignancy'
- *   - Incomplete assessment (low)             — age / heart rate / systolic BP
- *     missing, or (when endoscopy performed) the endoscopic parameters unrecorded
+ *   - Incomplete assessment (low)             — any scored item unanswered
  *
  * Rows mirror the
  * `rockall_score_for_upper_gastrointestinal_bleeding_grade_flag` SQL table
@@ -19,14 +19,15 @@ import type { AssessmentData, FlaggedIssue, GradingResult } from './types';
 export function detectFlaggedIssues(data: AssessmentData, grade: GradingResult): FlaggedIssue[] {
   const flags: FlaggedIssue[] = [];
 
-  const { clinicalRockallScore, fullRockallScore, shockPoints, endoscopyDone } = grade;
+  const { minimumScore, complete, shockPoints, endoscopyDone } = grade;
 
   // ─── High mortality / rebleeding risk (HIGH) ─────────────────
-  const highRisk = endoscopyDone ? (fullRockallScore ?? 0) >= 5 : clinicalRockallScore >= 3;
+  const highRisk = endoscopyDone ? minimumScore >= 5 : minimumScore >= 3;
   if (highRisk) {
+    const atLeast = complete ? '' : 'at least ';
     const detail = endoscopyDone
-      ? `Full Rockall score ${fullRockallScore} of 11`
-      : `Pre-endoscopy (clinical) Rockall score ${clinicalRockallScore} of 7`;
+      ? `Full Rockall score ${atLeast}${minimumScore} of 11`
+      : `Pre-endoscopy (clinical) Rockall score ${atLeast}${minimumScore} of 7`;
     flags.push({
       id: 'F-HIGH-MORTALITY-RISK-001',
       category: 'high-mortality-risk',
@@ -78,20 +79,16 @@ export function detectFlaggedIssues(data: AssessmentData, grade: GradingResult):
   }
 
   // ─── Incomplete assessment (LOW) ─────────────────────────────
-  const missing: string[] = [];
-  if (data.identification.ageYears === null) missing.push('age (years)');
-  if (data.shock.heartRate === null) missing.push('heart rate');
-  if (data.shock.systolicBloodPressure === null) missing.push('systolic blood pressure');
-  if (endoscopyDone) {
-    if (data.endoscopy.diagnosis === '') missing.push('endoscopic diagnosis');
-    if (data.endoscopy.stigmata === '') missing.push('stigmata of recent haemorrhage');
-  }
+  const { clinical, endoscopic } = missingInputs(data);
+  const missing = [...clinical, ...endoscopic];
   if (missing.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-ASSESSMENT-001',
-      category: 'incomplete-assessment',
+      category: 'incomplete',
       priority: 'low',
-      description: `Missing input(s): ${missing.join(', ')} — the score may understate risk.`,
+      description: `Missing input(s): ${missing.join(', ')} — ${
+        grade.riskBand === '' ? 'the risk band is withheld' : 'the score may understate risk'
+      }.`,
       suggestedAction: 'Record the missing parameter(s) and re-score.'
     });
   }

@@ -1,9 +1,13 @@
-import type { AdditionalFlag, AgileConsultingScorecardAssessment } from './types';
+import type { AdditionalFlag, AgileConsultingScorecardAssessment } from './types.js';
+import { listItems } from './utils.js';
 
 // Readiness flags that fire independently of the band. Each flag identifies
 // a specific gap in the organization's agile readiness that would block a
 // successful consulting engagement until addressed.
-export function computeFlags(data: AgileConsultingScorecardAssessment): AdditionalFlag[] {
+export function computeFlags(
+  data: AgileConsultingScorecardAssessment,
+  missingItems: string[] = []
+): AdditionalFlag[] {
   const out: AdditionalFlag[] = [];
   const { manifesto, principles } = data;
 
@@ -80,6 +84,16 @@ export function computeFlags(data: AgileConsultingScorecardAssessment): Addition
       description: 'Principle 12 not satisfied: leaders are not running or sharing retrospectives.',
       suggestedAction:
         'Establish a regular leader-level retrospective cadence and require sharing the last two with stakeholders.'
+    });
+  }
+
+  if (missingItems.length > 0) {
+    out.push({
+      flagId: 'F-INCOMPLETE-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Not answered: ${listItems(missingItems)}.`,
+      suggestedAction: 'Answer every item: the score can only go up, and the band may change.'
     });
   }
 

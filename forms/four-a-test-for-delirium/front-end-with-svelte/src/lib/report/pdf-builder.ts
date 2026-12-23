@@ -1,7 +1,8 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  interpretationBandLabel,
+  interpretationBandDisplay,
+  scoreDisplay,
   priorityLabel,
   settingLabel,
   alertnessLabel,
@@ -35,14 +36,14 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `4AT score: ${result.totalScore} of 12`,
+        text: `4AT score: ${scoreDisplay(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: interpretationBandLabel(result.interpretationBand),
+        text: interpretationBandDisplay(result),
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -90,22 +91,22 @@ export function buildPdfDocument(
             [
               { text: '1. Alertness', fontSize: 9 },
               { text: alertnessLabel(data.item1.alertness) || 'Not recorded', fontSize: 9 },
-              { text: String(result.item1Score), fontSize: 9, bold: true }
+              { text: String(result.item1Score ?? '—'), fontSize: 9, bold: true }
             ],
             [
               { text: '2. AMT4', fontSize: 9 },
               { text: amt4Label(data.item2.amt4) || 'Not recorded', fontSize: 9 },
-              { text: String(result.item2Score), fontSize: 9, bold: true }
+              { text: String(result.item2Score ?? '—'), fontSize: 9, bold: true }
             ],
             [
               { text: '3. Attention (months backwards)', fontSize: 9 },
               { text: attentionLabel(data.item3.attentionMonths) || 'Not recorded', fontSize: 9 },
-              { text: String(result.item3Score), fontSize: 9, bold: true }
+              { text: String(result.item3Score ?? '—'), fontSize: 9, bold: true }
             ],
             [
               { text: '4. Acute change or fluctuating course', fontSize: 9 },
               { text: acuteChangeLabel(data.item4.acuteChange) || 'Not recorded', fontSize: 9 },
-              { text: String(result.item4Score), fontSize: 9, bold: true }
+              { text: String(result.item4Score ?? '—'), fontSize: 9, bold: true }
             ]
           ]
         },

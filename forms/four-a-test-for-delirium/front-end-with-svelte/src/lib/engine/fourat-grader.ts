@@ -48,19 +48,31 @@ export function calculateFourATGrade(data: AssessmentData): GradingResult {
   const pointsFor = (item: string) =>
     firedRules.filter((f) => f.item === item).reduce((sum, f) => sum + f.points, 0);
 
-  const item1Score = pointsFor('alertness') as 0 | 4; // 0 or 4
-  const item2Score = pointsFor('amt4') as 0 | 1 | 2; // 0, 1, or 2
-  const item3Score = pointsFor('attention') as 0 | 1 | 2; // 0, 1, or 2
-  const item4Score = pointsFor('acute-change') as 0 | 4; // 0 or 4
+  // null means unanswered: a blank is never read as 0 points.
+  const itemScore = (value: string, item: string) => (value === '' ? null : pointsFor(item));
 
-  const totalScore = item1Score + item2Score + item3Score + item4Score;
+  const item1Score = itemScore(data.item1.alertness, 'alertness') as 0 | 4 | null; // 0 or 4
+  const item2Score = itemScore(data.item2.amt4, 'amt4') as 0 | 1 | 2 | null; // 0, 1, or 2
+  const item3Score = itemScore(data.item3.attentionMonths, 'attention') as 0 | 1 | 2 | null; // 0, 1, or 2
+  const item4Score = itemScore(data.item4.acuteChange, 'acute-change') as 0 | 4 | null; // 0 or 4
 
-  const interpretationBand: InterpretationBand =
-    totalScore >= 4
+  const scores = [item1Score, item2Score, item3Score, item4Score];
+  const itemMaximum = [4, 2, 2, 4];
+  const minimumScore = scores.reduce<number>((sum, p) => sum + (p ?? 0), 0);
+  const maximumScore = scores.reduce<number>((sum, p, i) => sum + (p ?? itemMaximum[i]), 0);
+  const complete = !scores.includes(null);
+  const totalScore = complete ? minimumScore : null;
+
+  // "Unlikely" needs every item answered; a higher band shows as soon as it is reached.
+  const interpretationBand: InterpretationBand | '' =
+    minimumScore >= 4
       ? 'possibleDelirium'
-      : totalScore >= 1
+      : minimumScore >= 1
         ? 'possibleCognitiveImpairment'
-        : 'unlikely';
+        : complete
+          ? 'unlikely'
+          : '';
+  const provisional = interpretationBand === 'possibleCognitiveImpairment' && maximumScore >= 4;
 
   // Record the derived interpretation as a `band` audit row, mirroring the
   // grade_rule table's `band` item.
@@ -70,14 +82,18 @@ export function calculateFourATGrade(data: AssessmentData): GradingResult {
     points: 0,
     category: 'interpretation-band',
     description:
-      totalScore >= 4
+      minimumScore >= 4
         ? 'Total 4 or more — possible delirium; prompt full clinical assessment'
-        : totalScore >= 1
-          ? 'Total 1-3 — possible cognitive impairment; further cognitive testing'
-          : 'Total 0 — delirium or severe cognitive impairment unlikely'
+        : provisional
+          ? 'Total at least ${minimumScore} — possible cognitive impairment; delirium possible until every item is answered'
+          : minimumScore >= 1
+            ? 'Total 1-3 — possible cognitive impairment; further cognitive testing'
+            : complete
+              ? 'Total 0 — delirium or severe cognitive impairment unlikely'
+              : 'Interpretation withheld — not every item is answered'
   });
 
-  const flaggedIssues = detectFlaggedIssues(data, totalScore);
+  const flaggedIssues = detectFlaggedIssues(data, minimumScore);
 
   return {
     item1Score,
@@ -85,7 +101,9 @@ export function calculateFourATGrade(data: AssessmentData): GradingResult {
     item3Score,
     item4Score,
     totalScore,
+    minimumScore,
     interpretationBand,
+    provisional,
     firedRules,
     flaggedIssues,
     timestamp: new Date().toISOString()

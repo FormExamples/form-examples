@@ -41,7 +41,7 @@
  * @property {RiskCategory} overallRisk     - overall (worse-foot) risk category
  * @property {ReviewPathway} reviewPathway  - recommended review pathway
  * @property {Referral} referral            - referral destination
- * @property {1 | 3 | 6 | 12 | null} reviewIntervalMonths - review interval
+ * @property {1 | 2 | 6 | 12 | null} reviewIntervalMonths - review interval
  * @property {boolean} urgentFlag           - true when active-urgent risk (urgent MDT referral)
  */
 

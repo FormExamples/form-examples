@@ -2,7 +2,6 @@ import type {
   AssessorRole,
   CareLocation,
   MortalityBand,
-  OrganSystem,
   Priority,
   RespiratorySupport,
   Sex,
@@ -11,29 +10,21 @@ import type {
   Vasopressor
 } from './types';
 
-/** Mortality-band label for display. */
-export function mortalityBandLabel(band: MortalityBand): string {
-  switch (band) {
-    case 'low':
-      return 'Low (< 10%)';
-    case 'moderate':
-      return 'Moderate (~15-20%)';
-    case 'high':
-      return 'High (~40-50%)';
-    case 'veryHigh':
-      return 'Very high (~50-60%)';
-    case 'extreme':
-      return 'Extreme (> 80%)';
-    default:
-      return '';
-  }
-}
+export {
+  bandText,
+  completenessNote,
+  deltaText,
+  mortalityBandLabel,
+  sepsisText,
+  systemLabel,
+  totalText
+} from './result-text';
 
 /**
  * Lily-token colour utility classes for the mortality-band badge/banner.
  * low → success; moderate → warning; high/veryHigh/extreme → error.
  */
-export function mortalityBandColor(band: MortalityBand): string {
+export function mortalityBandColor(band: MortalityBand | ''): string {
   switch (band) {
     case 'low':
       return 'bg-success text-success-content border-success';
@@ -82,26 +73,6 @@ export function priorityLabel(priority: Priority): string {
       return 'LOW';
     default:
       return '';
-  }
-}
-
-/** Organ-system label for display. */
-export function systemLabel(system: OrganSystem | string): string {
-  switch (system) {
-    case 'respiration':
-      return 'Respiration';
-    case 'coagulation':
-      return 'Coagulation';
-    case 'liver':
-      return 'Liver';
-    case 'cardiovascular':
-      return 'Cardiovascular';
-    case 'cns':
-      return 'Central nervous system';
-    case 'renal':
-      return 'Renal';
-    default:
-      return String(system);
   }
 }
 

@@ -289,11 +289,11 @@ function renderTableBody() {
       <td class="data-table-td">${esc(row.nhs)}</td>
       <td class="data-table-td">${esc(row.procedure)}</td>
       <td class="data-table-td"><span class="urgency-badge ${urgencyClass(row.urgency)}">${esc(row.urgency)}</span></td>
-      <td class="data-table-td"><span class="asa-badge ${asaClass(row.asa)}">${esc(row.asa)}</span></td>
-      <td class="data-table-td"><span class="numeric-cell">${esc(row.rcri)}</span></td>
-      <td class="data-table-td"><span class="numeric-cell">${esc(row.stopbang)}</span></td>
+      <td class="data-table-td"><span class="asa-badge ${asaClass(row.asa)}">${esc(row.asa || 'Incomplete')}</span></td>
+      <td class="data-table-td"><span class="numeric-cell">${esc(row.rcri ?? '—')}</span></td>
+      <td class="data-table-td"><span class="numeric-cell">${esc(row.stopbang ?? '—')}</span></td>
       <td class="data-table-td"><span class="numeric-cell">${cfsDisplay}</span></td>
-      <td class="data-table-td"><span class="risk-badge ${riskClass(row.composite)}">${esc(row.composite)}</span></td>
+      <td class="data-table-td"><span class="risk-badge ${riskClass(row.composite)}">${esc(row.composite || 'Incomplete')}</span></td>
       <td class="data-table-td">${renderFlagsCell(row.flags)}</td>
       <td class="data-table-td">${esc(row.clinician)}</td>
     `;

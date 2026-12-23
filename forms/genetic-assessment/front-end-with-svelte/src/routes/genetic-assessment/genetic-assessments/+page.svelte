@@ -49,7 +49,8 @@
     {
       id: 'riskLevel',
       header: 'Risk level',
-      sortable: true
+      sortable: true,
+      format: (v) => String(v || 'Incomplete')
     },
 
     {

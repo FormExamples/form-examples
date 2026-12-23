@@ -2,93 +2,70 @@ import type {
   AssessmentData,
   MECCategory,
   MethodMEC,
+  MethodStatus,
   RiskLevel,
   FiredRule,
   GradingResult
 } from './types';
-import { mecRules } from './mec-rules';
+import { categoryFor, openQuestions, selectRows, type Method } from './mec-rules';
 import { detectAdditionalFlags } from './flagged-issues';
 
+const methods: Method[] = ['coc', 'pop', 'implant', 'injection', 'iud', 'ius'];
+const restrictive: MECCategory[] = [4, 3, 2];
+
 /**
- * Pure function: evaluates all UK MEC rules against patient data.
- * Returns per-method MEC categories, overall risk level, and all fired rules.
+ * The UK MEC category of each method: the highest that any answer gives it.
+ *
+ * An unanswered question that could still raise a method's category leaves that
+ * method unfinished. UK MEC 1 is then withheld; a higher category is shown as the
+ * least it can be.
  */
 export function calculateMECGrade(data: AssessmentData): GradingResult {
-  const firedRules: FiredRule[] = [];
+  const selected = selectRows(data);
+  const open = openQuestions(data);
 
-  for (const rule of mecRules) {
-    try {
-      if (rule.evaluate(data)) {
-        firedRules.push({
-          id: rule.id,
-          category: rule.category,
-          description: rule.description,
-          mecCategory: rule.mecCategory,
-          affectedMethods: rule.affectedMethods
-        });
-      }
-    } catch (e) {
-      // Rule evaluation failed - log for debugging but continue grading
-      console.warn(`MEC rule ${rule.id} evaluation failed:`, e);
-    }
+  // One fired rule for each category that a row gives, with the methods it applies to.
+  const firedRules: FiredRule[] = selected.flatMap((row) =>
+    restrictive
+      .map((mecCategory) => ({
+        id: `MEC-${row.code}-${mecCategory}`,
+        category: row.category,
+        description: row.description,
+        mecCategory,
+        affectedMethods: methods.filter((method) => categoryFor(row, method) === mecCategory)
+      }))
+      .filter((rule) => rule.affectedMethods.length > 0)
+  );
+
+  const methodMEC = {} as MethodMEC;
+  const methodStatus = {} as MethodStatus;
+  let highest: MECCategory = 1;
+  for (const method of methods) {
+    const category = Math.max(1, ...selected.map((row) => categoryFor(row, method))) as MECCategory;
+    const couldRise = open.some((q) => q.rows.some((row) => categoryFor(row, method) > category));
+    if (category > highest) highest = category;
+    methodMEC[method] = couldRise && category === 1 ? null : category;
+    methodStatus[method] = !couldRise ? 'final' : category === 1 ? 'incomplete' : 'at-least';
   }
-
-  // Determine per-method MEC categories (worst category wins)
-  const methodMEC = deriveMethodMEC(firedRules);
-
-  // Determine overall risk from worst MEC category
-  const overallRisk = deriveOverallRisk(methodMEC);
-
-  const additionalFlags = detectAdditionalFlags(data);
+  const unfinished = methods.some((method) => methodStatus[method] !== 'final');
 
   return {
     methodMEC,
-    overallRisk,
+    methodStatus,
+    // Low risk would be reassuring, so it waits for every method.
+    overallRisk: unfinished && highest === 1 ? '' : riskLevel(highest),
+    provisional: unfinished && highest > 1 && highest < 4,
+    missingItems: open.map((q) => q.label),
     firedRules,
-    additionalFlags,
+    additionalFlags: detectAdditionalFlags(data),
     timestamp: new Date().toISOString()
   };
 }
 
-/** Derive per-method MEC categories from fired rules. */
-function deriveMethodMEC(firedRules: FiredRule[]): MethodMEC {
-  const methods: (keyof MethodMEC)[] = ['coc', 'pop', 'implant', 'injection', 'iud', 'ius'];
-  const result: MethodMEC = {
-    coc: 1,
-    pop: 1,
-    implant: 1,
-    injection: 1,
-    iud: 1,
-    ius: 1
-  };
-
-  for (const rule of firedRules) {
-    for (const method of methods) {
-      if (rule.affectedMethods.includes(method)) {
-        const current = result[method];
-        if (rule.mecCategory > current) {
-          result[method] = rule.mecCategory as MECCategory;
-        }
-      }
-    }
-  }
-
-  return result;
-}
-
-/** Derive overall risk from worst MEC category across all methods. */
-function deriveOverallRisk(methodMEC: MethodMEC): RiskLevel {
-  const worstMEC = Math.max(
-    methodMEC.coc,
-    methodMEC.pop,
-    methodMEC.implant,
-    methodMEC.injection,
-    methodMEC.iud,
-    methodMEC.ius
-  );
-
-  if (worstMEC >= 4) return 'critical';
-  if (worstMEC >= 3) return 'high';
-  if (worstMEC >= 2) return 'moderate';
+/** This form's own summary word for the highest category of any method. */
+function riskLevel(highest: MECCategory): RiskLevel {
+  if (highest === 4) return 'critical';
+  if (highest === 3) return 'high';
+  if (highest === 2) return 'moderate';
   return 'low';
 }

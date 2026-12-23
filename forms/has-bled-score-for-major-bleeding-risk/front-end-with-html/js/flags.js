@@ -1,9 +1,11 @@
+import { missingInputs } from './rules.js';
+
 // Flagged-issue detection (red flags). Independent of the total HAS-BLED score
 // (which the grader produces), this module raises clinician-facing flags per
 // spec §5. The four modifiable-factor flags are the point of HAS-BLED: they
 // surface correctable bleeding-risk factors rather than gate anticoagulation.
 //
-//   - High bleeding risk (high)        — totalScore >= 3
+//   - High bleeding risk (high)        — at least 3 points
 //   - Modifiable: hypertension (medium)— hypertensionUncontrolled == 'yes'
 //   - Modifiable: labile INR (medium)  — labileInr == 'yes'
 //   - Modifiable: drugs (medium)       — antiplateletOrNsaid == 'yes'
@@ -20,22 +22,22 @@
 
 /**
  * @param {AssessmentData} data
- * @param {number} totalScore  - total 0-9 from the grader
+ * @param {Pick<import('./types.js').GradingResult, 'minimumScore' | 'complete' | 'riskBand'>} grade
  * @returns {FlaggedIssue[]}
  */
-function detectFlaggedIssues(data, totalScore) {
+function detectFlaggedIssues(data, grade) {
   /** @type {FlaggedIssue[]} */
   const flags = [];
 
   const alcohol = data.drugsAlcohol.alcoholUnitsPerWeek;
 
   // ─── High bleeding risk (HIGH) ──────────────────────────────
-  if (totalScore >= 3) {
+  if (grade.minimumScore >= 3) {
     flags.push({
       id: 'F-HIGH-BLEEDING-RISK-001',
       category: 'high-bleeding-risk',
       priority: 'high',
-      description: `HAS-BLED score ${totalScore} of 9 (>= 3) — higher estimated risk of major bleeding`,
+      description: `HAS-BLED score ${grade.complete ? '' : 'at least '}${grade.minimumScore} of 9 (>= 3) — higher estimated risk of major bleeding`,
       suggestedAction:
         'Not a contraindication to anticoagulation: exercise caution, review more frequently, correct modifiable factors, and weigh against the CHA2DS2-VASc stroke risk.'
     });
@@ -90,22 +92,15 @@ function detectFlaggedIssues(data, totalScore) {
   }
 
   // ─── Incomplete assessment (LOW) ───────────────────────────
-  const missing = [];
-  if (data.hypertension.hypertensionUncontrolled === '') missing.push('hypertension');
-  if (data.organFunction.abnormalRenalFunction === '') missing.push('abnormal renal function');
-  if (data.organFunction.abnormalLiverFunction === '') missing.push('abnormal liver function');
-  if (data.stroke.strokeHistory === '') missing.push('stroke history');
-  if (data.bleeding.bleedingHistory === '') missing.push('bleeding history');
-  if (data.labileInr.labileInr === '') missing.push('labile INR');
-  if (data.identification.ageYears === null) missing.push('age (elderly criterion)');
-  if (data.drugsAlcohol.antiplateletOrNsaid === '') missing.push('drugs (antiplatelets/NSAIDs)');
-  if (alcohol === null) missing.push('alcohol units per week');
+  const missing = missingInputs(data);
   if (missing.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-ASSESSMENT-001',
       category: 'incomplete-assessment',
       priority: 'low',
-      description: `Missing criterion input(s): ${missing.join(', ')} — the score may understate risk`,
+      description: `Missing criterion input(s): ${missing.join(', ')} — ${
+        grade.riskBand === '' ? 'the risk band is withheld' : 'the score may understate risk'
+      }`,
       suggestedAction:
         'Record the missing item(s) and re-score.'
     });

@@ -174,126 +174,38 @@
         warnMissingName("Listbox", label, restProps["aria-label"], restProps["aria-labelledby"]),
     );
 
-    // Keep the consumer's indexes across groups. A hidden option still has
-    // an index, even though the keyboard must move past it.
-    function readOptions(root: HTMLElement, readLabels: boolean) {
-        const items: HTMLElement[] = [];
-        const indexes: number[] = [];
-        const positions = new Map<number, number>();
-        const focusPositions = new Map<Element, number>();
-        let index = 0;
-        for (const option of root.querySelectorAll<HTMLElement>('[role="option"]')) {
-            if (option.closest('[role="listbox"]') !== root) continue;
-            const original = index++;
-            // A picker may mount this list inside a hidden popup. Only
-            // visibility changes within the list affect its option indexes.
-            const hidden = option.closest('[hidden],[inert],[aria-hidden="true"]');
-            if (hidden && hidden !== root && root.contains(hidden)) continue;
-            focusPositions.set(option, items.length);
-            positions.set(original, items.length);
-            indexes.push(original);
-            items.push(option);
-        }
-        // The machine only needs the option count outside typeahead.
-        const labels = readLabels
-            ? items.map((item) =>
-                  (item.getAttribute("aria-label") || item.textContent || "").trim(),
-              )
-            : new Array<string>(items.length);
-        return { items, indexes, positions, focusPositions, labels };
+    // Every keyboard decision lives in the framework-free machine (shared/listbox-machine.ts, copied here by
+    // bin/sync-shared-modules); this component only reads the DOM and applies the transition it returns.
+    function options(): HTMLElement[] {
+        return ref ? Array.from(ref.querySelectorAll<HTMLElement>("[role='option']")) : [];
     }
 
-    let options = $state.raw<ReturnType<typeof readOptions>>();
-    let observer: MutationObserver | undefined;
     let typeaheadState = initialListboxState().typeahead;
 
-    $effect(() => {
-        const root = ref;
-        const readLabels = navigation === "active-descendant" && typeahead;
-        typeaheadState = initialListboxState().typeahead;
-        if (!root) return;
-        const refresh = () => {
-            options = readOptions(root, readLabels);
-        };
-        refresh();
-        const Observer = root.ownerDocument.defaultView?.MutationObserver;
-        if (!Observer) return;
-        observer = new Observer(refresh);
-        observer.observe(root, {
-            subtree: true,
-            childList: true,
-            characterData: readLabels,
-            attributes: true,
-            attributeFilter: [
-                "id",
-                "role",
-                "hidden",
-                "inert",
-                "aria-hidden",
-                ...(readLabels ? ["aria-label"] : []),
-            ],
-        });
-        return () => {
-            observer?.disconnect();
-            observer = undefined;
-        };
-    });
-
     function onkeydown(event: KeyboardEvent) {
-        if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
-        if (event.altKey || event.metaKey || event.ctrlKey || !ref) return;
-        const target = event.target as Element;
-        if (
-            target.closest('[role="listbox"]') !== ref ||
-            target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])')
-        )
-            return;
-
-        // DOM edits and key presses can occur in the same task, before the
-        // observer callback. Never activate an option that just disappeared.
-        if (!options || !observer || observer.takeRecords().length) {
-            options = readOptions(ref, navigation === "active-descendant" && typeahead);
-        }
-        const { items, indexes, positions, focusPositions, labels } = options;
-        let active = positions.get(activeIndex) ?? -1;
-        // If the current option was just hidden, continue from that gap.
-        if (
-            active < 0 &&
-            activeIndex >= 0 &&
-            (event.key === "ArrowDown" || event.key === "ArrowUp")
-        ) {
-            const after = indexes.findIndex((index) => index > activeIndex);
-            const gap = after < 0 ? indexes.length : after;
-            active = event.key === "ArrowDown" ? gap - 1 : gap;
-        }
-        const focused = (ref.getRootNode() as Document | ShadowRoot).activeElement;
+        const opts = options();
         const t = listboxKeydown(
-            { activeIndex: active, typeahead: typeaheadState },
+            { activeIndex, typeahead: typeaheadState },
             event,
             {
-                labels,
-                focusedIndex: focused ? (focusPositions.get(focused) ?? -1) : -1,
+                labels: opts.map((option) => option.textContent!.trim()),
+                focusedIndex: opts.indexOf(document.activeElement as HTMLElement),
                 now: Date.now(),
             },
             { navigation, clamp, typeahead, pageSize },
         );
         typeaheadState = t.state.typeahead;
         if (t.preventDefault) event.preventDefault();
-        if (t.focus !== undefined) items[t.focus]?.focus();
-        if (t.setActiveIndex !== undefined) activeIndex = indexes[t.setActiveIndex] ?? -1;
-        if (t.activate !== undefined) {
-            const item = items[t.activate];
-            if (item && !item.matches(':disabled,[aria-disabled="true"]'))
-                onActivate?.(indexes[t.activate]);
-        }
+        if (t.focus !== undefined) opts[t.focus]?.focus();
+        if (t.setActiveIndex !== undefined) activeIndex = t.setActiveIndex;
+        if (t.activate !== undefined) onActivate?.(t.activate);
         if (t.escape) onEscape?.();
-        if (t.tabOut) onTabOut?.(event);
+        if (t.tabOut) onTabOut?.(event); // never prevented: Tab proceeds from wherever onTabOut leaves focus
     }
 
     const activeId = $derived.by(() => {
-        if (navigation !== "active-descendant" || !options) return undefined;
-        const position = options.positions.get(activeIndex);
-        return position === undefined ? undefined : options.items[position].id || undefined;
+        if (navigation !== "active-descendant" || activeIndex < 0) return undefined;
+        return options()[activeIndex]?.id || undefined;
     });
 </script>
 

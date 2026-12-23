@@ -58,6 +58,15 @@ export function anyEffectivenessAnswered(r: NeurodiversityAdjustmentReview): boo
   return effValues(r).some((v) => v !== '');
 }
 
+/** The answers a wellbeing risk needs and does not have yet. */
+export function unansweredWellbeingItems(r: NeurodiversityAdjustmentReview): string[] {
+  const missing: string[] = [];
+  if (!anyEffectivenessAnswered(r)) missing.push('effectiveness ratings');
+  if (r.workerSatisfied === '') missing.push('worker satisfaction');
+  if (r.wellbeingChange === '') missing.push('wellbeing change');
+  return missing;
+}
+
 /**
  * Whole calendar days between two ISO `YYYY-MM-DD` strings (b − a). Returns null
  * if either date is empty or unparseable, so callers can skip the rule.
@@ -100,8 +109,16 @@ export function wellbeingRiskBandLabel(value: string): string {
     case 'high-risk':
       return 'High risk';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
+}
+
+/** Wellbeing risk for display; "At least" while an unanswered question could raise it. */
+export function wellbeingRiskDisplay(result: {
+  wellbeingRiskBand: string;
+  provisional: boolean;
+}): string {
+  return `${result.provisional ? 'At least ' : ''}${wellbeingRiskBandLabel(result.wellbeingRiskBand)}`;
 }
 
 /** Axis D next-step-urgency display label. */
@@ -116,7 +133,7 @@ export function nextStepUrgencyLabel(value: string): string {
     case 'escalate':
       return 'Escalate';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 
@@ -134,7 +151,7 @@ export function recommendationLabel(value: Recommendation | string): string {
     case 'escalate-to-hr':
       return 'Escalate to HR';
     default:
-      return 'No recommendation';
+      return 'Incomplete — wellbeing not judged';
   }
 }
 

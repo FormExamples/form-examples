@@ -3,7 +3,7 @@
   import { page } from '$app/state';
   import { store } from '#lib/stores/assessment.svelte.js';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
-  import { evaluateFitnessToFly } from '#lib/engine/composite-grader.js';
+  import { evaluateFitness } from '#lib/engine/composite-grader.js';
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
@@ -48,13 +48,13 @@
   function validate(): boolean {
     const d = store.data;
     const found: { id: string; message: string }[] = [];
-    if (d.passenger.lastName.trim() === '') {
-      found.push({ id: 'passengerLastName', message: 'Passenger last name is required.' });
+    if (d.passengerName.trim() === '') {
+      found.push({ id: 'passengerName', message: 'Passenger name is required.' });
     }
-    if (d.passenger.dateOfBirth === '') {
+    if (!d.passengerDateOfBirth) {
       found.push({ id: 'passengerDateOfBirth', message: 'Passenger date of birth is required.' });
     }
-    if (d.physician.physicianName.trim() === '') {
+    if (d.physicianName.trim() === '') {
       found.push({ id: 'physicianName', message: 'Attending physician name is required.' });
     }
     errors = found;
@@ -66,7 +66,7 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    store.result = evaluateFitnessToFly(store.data);
+    store.result = evaluateFitness(store.data);
     goto(
       `/medical-information-form-for-air-travel/medical-information-forms-for-air-travel/${id}/report`
     );

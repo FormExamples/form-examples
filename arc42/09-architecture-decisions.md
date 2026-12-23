@@ -223,7 +223,8 @@ CHECK whose columns the crate's table has (7,781; 22 name a column the crate lac
 Each is added `NOT VALID`, so a database holding an old bad row still migrates and
 starts. `bin/axum-fixture-checks` gives the fixtures and test rows allowed values,
 judged by Postgres. Each crate gains a `build.rs`, because `sqlx::migrate!` embeds the
-migrations and Cargo did not rebuild when one was added.
+migrations and Cargo did not rebuild when one was added. When `sql/` changes later,
+`bin/axum-sql-constraints` writes the difference as a new migration.
 
 The crates' columns had also lost the lengths of `sql/`'s `VARCHAR(n)` and `CHAR(n)`,
 so a second migration adds each as a `char_length(column) <= n` check, `NOT VALID`

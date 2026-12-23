@@ -16,6 +16,7 @@ pub struct Model {
     pub deleted_at: Option<DateTimeWithTimeZone>,
     pub status: String,
     pub patient_id: Uuid,
+    pub clinical_frailty_scale: String,
 }
 
 impl Model {

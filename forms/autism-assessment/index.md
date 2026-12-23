@@ -7,6 +7,7 @@ Autism spectrum screening using the AQ-10 questionnaire with sensory and develop
 - **Instrument**: AQ-10 Score (Autism Spectrum Quotient - 10 item)
 - **Range**: 0-10
 - **Categories**: 0-5 = Below threshold, >=6 = Referral for diagnostic assessment recommended
+- **Incomplete**: no total, and no "below threshold" result, until all ten items are answered
 
 ## Steps
 

@@ -23,6 +23,7 @@
 <symptom_frequency>daily</symptom_frequency>
 <known_arrhythmia>none</known_arrhythmia>
 <recent_stroke_tia>true</recent_stroke_tia>
+<screen_complete>true</screen_complete>
 <relevant_medications>Paracetamol</relevant_medications>
 <urgency>routine</urgency>
 <supervising_consultant></supervising_consultant>

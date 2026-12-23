@@ -246,7 +246,7 @@ describe('Flag Detection', () => {
   it('returns no urgent flag for a low-risk Yes-branch form', () => {
     const d = fullyAnsweredYesBranch();
     const flags = detectAdditionalFlags(d);
-    expect(flags.some((f) => f.priority === 'urgent')).toBe(false);
+    expect(flags.some((f) => f.priority === 'critical')).toBe(false);
   });
 
   it('escalates suicidal-thoughts variant to URGENT', () => {
@@ -255,8 +255,8 @@ describe('Flag Detection', () => {
     const flags = detectAdditionalFlags(d);
     const urgent = flags.find((f) => f.id === 'FLAG-MH-URGENT-001');
     expect(urgent).toBeDefined();
-    expect(urgent?.priority).toBe('urgent');
-    expect(flags[0].priority).toBe('urgent');
+    expect(urgent?.priority).toBe('critical');
+    expect(flags[0].priority).toBe('critical');
   });
 
   it('flags schizophrenia/psychosis as HIGH', () => {
@@ -297,7 +297,7 @@ describe('Flag Detection', () => {
     d.mentalHealthConditions.bipolarAffectiveDisorder = 'yes';
     d.recentContact.hadRecentContact = 'no';
     const flags = detectAdditionalFlags(d);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 } as const;
+    const order = { critical: 0, high: 1, medium: 2, low: 3 } as const;
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);

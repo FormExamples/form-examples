@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-states-hipaa-authorization-form",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-states-hipaa-authorization-form",
                   "code": "recipient_name",
                   "display": "Recipient Name"
                 }
@@ -208,18 +196,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-states-hipaa-authorization-form",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-states-hipaa-authorization-form",
                   "code": "identification_mode",
                   "display": "Identification Mode"
                 }
@@ -342,18 +318,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-states-hipaa-authorization-form",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -547,18 +511,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-states-hipaa-authorization-form",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-states-hipaa-authorization-form",
                   "code": "acknowledged_right_to_revoke",
                   "display": "Acknowledged Right To Revoke"
                 }
@@ -722,18 +674,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-states-hipaa-authorization-form",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-states-hipaa-authorization-form",
                   "code": "purposes",
                   "display": "Purposes"
                 }
@@ -816,18 +756,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-states-hipaa-authorization-form",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -1172,18 +1100,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-states-hipaa-authorization-form",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-states-hipaa-authorization-form",
                   "code": "individual_signature_confirmed",
                   "display": "Individual Signature Confirmed"
                 }
@@ -1403,18 +1319,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-states-hipaa-authorization-form",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-states-hipaa-authorization-form",
                   "code": "relationship",
                   "display": "Relationship"
                 }
@@ -1522,18 +1426,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-states-hipaa-authorization-form",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-states-hipaa-authorization-form",
                   "code": "category",
                   "display": "Category"
                 }
@@ -1624,18 +1516,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-states-hipaa-authorization-form",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -1743,18 +1623,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-states-hipaa-authorization-form",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [

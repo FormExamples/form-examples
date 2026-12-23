@@ -32,7 +32,13 @@
     { id: 'patientName', header: 'Patient', sortable: true },
     { id: 'assessedDate', header: 'Assessed', sortable: true },
     { id: 'tinettiTotal', header: 'Tinetti /28', sortable: true },
-    { id: 'fallRisk', header: 'Fall risk', sortable: true },
+    {
+      id: 'fallRisk',
+      header: 'Fall risk',
+      sortable: true,
+      // Not through fmt(): a withheld category must read "Incomplete", not as a gap.
+      format: (v: unknown) => String(v || 'Incomplete')
+    },
     {
       id: 'tugSeconds',
       header: 'TUG (s)',

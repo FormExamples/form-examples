@@ -20,7 +20,7 @@
  * @typedef {'emergency-department' | 'ward' | 'intensive-care' | 'laboratory' | 'other' | ''} CareSetting
  * @typedef {'18-39' | '40-64' | '65-74' | '75-84' | '85-plus' | ''} AgeBand
  * @typedef {'female' | 'male' | 'intersex' | 'unknown' | ''} Sex
- * @typedef {'low' | 'normal' | 'high' | 'very-high' | 'unknown'} Classification
+ * @typedef {'low' | 'normal' | 'high' | 'very-high' | ''} Classification
  * @typedef {'urgent' | 'high' | 'medium' | 'low'} Priority
  */
 
@@ -149,8 +149,7 @@ function classificationLabel(classification) {
     case 'normal': return 'Normal anion gap';
     case 'high': return 'High anion gap';
     case 'very-high': return 'Very high anion gap (≥ 20)';
-    case 'unknown': return 'Awaiting the electrolyte panel';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 

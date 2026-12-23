@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { riskLevelLabel, bmiCategory, calculateAge } from '#lib/engine/utils.js';
+import { riskLevelLabel, bradenScoreText, bmiCategory, calculateAge } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -30,14 +30,14 @@ export function buildPdfDocument(
     content: [
       // Braden score & risk level
       {
-        text: `Braden Score: ${result.bradenScore} / 23`,
+        text: `Braden Score: ${bradenScoreText(result.bradenScore, result.bradenHighestPossible)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: riskLevelLabel(result.riskLevel),
+        text: riskLevelLabel(result.riskLevel, result.provisional),
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -79,7 +79,7 @@ export function buildPdfDocument(
               ul: result.additionalFlags.map((f) => ({
                 text: `[${f.priority.toUpperCase()}] ${f.category}: ${f.message}`,
                 color:
-                  f.priority === 'urgent' || f.priority === 'high'
+                  f.priority === 'critical' || f.priority === 'high'
                     ? '#dc2626'
                     : f.priority === 'medium'
                       ? '#d97706'

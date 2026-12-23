@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { riskCategoryLabel, calculateAge, hba1cMmolMol } from '#lib/engine/utils.js';
+import { calculateAge, hba1cMmolMol, riskBasisText, riskCategoryText } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,10 +29,24 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `10-year CVD risk: ${riskCategoryLabel(result.riskCategory)}`,
+        text: riskCategoryText(result),
         fontSize: 22,
         bold: true,
         alignment: 'center',
+        margin: [0, 0, 0, 4]
+      },
+      {
+        text: riskBasisText(result),
+        fontSize: 12,
+        alignment: 'center',
+        color: '#4b5563',
+        margin: [0, 0, 0, 4]
+      },
+      {
+        text: 'Categories (ESC 2023): low below 5%, moderate 5-9.9%, high 10-19.9%, very high 20% or more. Established cardiovascular disease or severe target-organ damage is very high without a score.',
+        fontSize: 8,
+        alignment: 'center',
+        color: '#6b7280',
         margin: [0, 0, 0, 20]
       },
 
@@ -102,7 +116,7 @@ export function buildPdfDocument(
 
       ...(result.firedRules.length > 0
         ? [
-            sectionHeader('Risk Classification Justification'),
+            sectionHeader('Clinical Findings'),
             {
               table: {
                 headerRows: 1,

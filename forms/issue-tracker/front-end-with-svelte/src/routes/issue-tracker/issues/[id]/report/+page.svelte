@@ -4,7 +4,7 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    priorityLabel,
+    priorityDisplay,
     bandColor,
     instrumentLabel,
     flagPriorityColor
@@ -67,7 +67,7 @@
   <main class="mx-16 px-4 py-6">
     <!-- Composite priority banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {bandColor(result.compositePriority)}">
-      <div class="text-3xl font-bold">{priorityLabel(result.compositePriority)}</div>
+      <div class="text-3xl font-bold">{priorityDisplay(result)}</div>
       <div class="mt-2 text-sm opacity-75">
         Worst single band across all seven scoring scales (max-grade).
       </div>

@@ -2,6 +2,10 @@ import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
   bandLabel,
+  guidanceText,
+  lowestText,
+  timepointBandText,
+  timepointTotalText,
   trendLabel,
   priorityLabel,
   careSettingLabel,
@@ -15,7 +19,6 @@ export function buildPdfDocument(
   result: GradingResult
 ): TDocumentDefinitions {
   const scored = result.timepoints.filter((t) => t.scored);
-  const worst = scored.length ? scored.reduce((a, b) => (b.total < a.total ? b : a)) : null;
 
   const timepointBody = [
     [
@@ -35,8 +38,8 @@ export function buildPdfDocument(
         ]
       : scored.map((g) => [
           { text: g.timepointMinutes == null ? '—' : `${g.timepointMinutes} min`, fontSize: 9 },
-          { text: `${g.total} of 10`, fontSize: 9, bold: true },
-          { text: bandLabel(g.band), fontSize: 9 },
+          { text: timepointTotalText(g), fontSize: 9, bold: true },
+          { text: timepointBandText(g), fontSize: 9 },
           {
             text: g.answeredCount === 5 ? 'All 5 signs' : `${g.answeredCount} of 5 signs`,
             fontSize: 9
@@ -64,14 +67,17 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: worst ? `Lowest scored total: ${worst.total} of 10` : 'No timepoints scored',
+        text: `Lowest total: ${lowestText(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: worst ? bandLabel(worst.band) : '',
+        text:
+          result.summaryBand === ''
+            ? guidanceText('')
+            : `${bandLabel(result.summaryBand)}${result.complete ? '' : ' or lower'}`,
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',

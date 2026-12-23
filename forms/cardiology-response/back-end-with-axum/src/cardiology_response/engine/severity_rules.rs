@@ -10,9 +10,11 @@
 //! - minor: a mild reduction in ejection fraction (40–49 %, `HFmrEF`) with no
 //!   other finding.
 //! - none: no structured cardiac finding.
+//! - `""` (shown as Incomplete): no finding that grades severity, on an
+//!   incomplete response.
 
 use super::types::{CardiologyResponse, FiredRule, ResponseClassification, Severity};
-use super::utils::{has_any_cardiac_finding, has_critical_finding, has_reduced_ejection_fraction};
+use super::utils::{has_critical_finding, has_reduced_ejection_fraction, missing_for_conclusion};
 
 /// Grade severity, returning the level, the structured-finding category, and
 /// the fired rules.
@@ -131,20 +133,17 @@ pub fn grade_severity(
         return ("none".to_string(), "indeterminate".to_string(), fired_rules);
     }
 
-    // Defensive: no finding but somehow flagged as a cardiac condition.
-    if has_any_cardiac_finding(r) {
+    // No finding grades the severity, but the response is incomplete: "none" is not yet known.
+    if !missing_for_conclusion(r).is_empty() {
         fired_rules.push(FiredRule {
-            rule_id: "R-SEVERITY-MODERATE-02".to_string(),
+            rule_id: "R-SEVERITY-INCOMPLETE-01".to_string(),
             axis: "severity".to_string(),
-            category: "cardiac-finding".to_string(),
-            description: "A structured cardiac finding is present; severity graded moderate."
-                .to_string(),
+            category: "incomplete-response".to_string(),
+            description:
+                "No finding that grades severity is recorded, but the response is incomplete; severity withheld."
+                    .to_string(),
         });
-        return (
-            "moderate".to_string(),
-            "cardiac-finding".to_string(),
-            fired_rules,
-        );
+        return (String::new(), String::new(), fired_rules);
     }
 
     fired_rules.push(FiredRule {

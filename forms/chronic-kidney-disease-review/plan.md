@@ -39,10 +39,10 @@ JSON-API crate. `CHANGELOG.md` and `examples/` are in place.
   bundle.
 - The KDIGO heat-map is the canonical KDIGO 2012/2024 6×3 grid; the risk zone
   must be derived from the two stages, never entered directly.
-- Missing eGFR or ACR yields a `null` category/zone and a data-completeness flag
-  — the classification can understate risk when staging data is absent.
-- The BP target is derived (< 130/80 when ACR ≥ 70 or diabetes; else < 140/90),
-  so the "at target" flag depends on the ACR and diabetes fields.
+- Missing eGFR or ACR yields a `null` category and a data-completeness flag; the
+  zone is withheld when low, and otherwise shown as a lower limit.
+- The BP target is derived (< 130/80 when ACR ≥ 70; else < 140/90), so the
+  "at target" flag depends on the ACR.
 - Rapid-decline detection needs both current and previous eGFR with sample
   dates; when either is absent the flag is simply not raised.
 - The wizard has eight sections but must remain one continuous single-page

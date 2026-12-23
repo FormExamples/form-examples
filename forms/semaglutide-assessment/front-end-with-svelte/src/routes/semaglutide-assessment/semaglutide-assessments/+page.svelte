@@ -52,7 +52,7 @@
       id: 'eligibilityStatus',
       header: 'Eligibility',
       sortable: true,
-      format: fmt((v: string) => eligibilityLabel(v))
+      format: (v) => eligibilityLabel(v as string)
     },
     {
       id: 'bmi',

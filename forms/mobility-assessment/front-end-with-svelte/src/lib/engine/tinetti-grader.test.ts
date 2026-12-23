@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { calculateTinetti } from './tinetti-grader';
+import { calculateTinetti, gradeMobility } from './tinetti-grader';
 import { detectAdditionalFlags } from './flagged-issues';
 import { allTinettiItems } from './tinetti-rules';
+import { tinettiScoreText } from './utils';
 import type { AssessmentData } from './types';
 
 function createHealthyPatient(): AssessmentData {
@@ -43,7 +44,9 @@ function createHealthyPatient(): AssessmentData {
     gaitAssessment: {
       initiationOfGait: 1,
       stepLength: 1,
+      leftStepLength: 1,
       stepHeight: 1,
+      leftStepHeight: 1,
       stepSymmetry: 1,
       stepContinuity: 1,
       path: 2,
@@ -90,9 +93,9 @@ describe('Tinetti Grading Engine', () => {
   it('returns perfect score (28) for a patient with no deficits', () => {
     const data = createHealthyPatient();
     const result = calculateTinetti(data);
-    expect(result.tinettiTotal).toBe(26);
+    expect(result.tinettiTotal).toBe(28);
     expect(result.balanceScore).toBe(16);
-    expect(result.gaitScore).toBe(10);
+    expect(result.gaitScore).toBe(12);
     expect(result.tinettiCategoryLabel).toBe('Low fall risk');
   });
 
@@ -112,7 +115,9 @@ describe('Tinetti Grading Engine', () => {
     data.gaitAssessment = {
       initiationOfGait: 0,
       stepLength: 0,
+      leftStepLength: 0,
       stepHeight: 0,
+      leftStepHeight: 0,
       stepSymmetry: 0,
       stepContinuity: 0,
       path: 0,
@@ -141,7 +146,9 @@ describe('Tinetti Grading Engine', () => {
     data.gaitAssessment = {
       initiationOfGait: 1,
       stepLength: 1,
+      leftStepLength: 1,
       stepHeight: 1,
+      leftStepHeight: 1,
       stepSymmetry: 1,
       stepContinuity: 1,
       path: 1,
@@ -149,9 +156,9 @@ describe('Tinetti Grading Engine', () => {
       walkingStance: 1
     };
 
-    // Balance subscore 12 + gait subscore 8 = 20 (within the 19-24 band).
+    // Balance subscore 12 + gait subscore 10 = 22 (within the 19-24 band).
     const result = calculateTinetti(data);
-    expect(result.tinettiTotal).toBe(20);
+    expect(result.tinettiTotal).toBe(22);
     expect(result.tinettiCategoryLabel).toBe('Moderate fall risk');
   });
 
@@ -160,7 +167,7 @@ describe('Tinetti Grading Engine', () => {
     const result = calculateTinetti(data);
     expect(result.balanceScore).toBeLessThanOrEqual(16);
     expect(result.gaitScore).toBeLessThanOrEqual(12);
-    expect(result.tinettiTotal).toBe(result.balanceScore + result.gaitScore);
+    expect(result.tinettiTotal).toBe((result.balanceScore ?? 0) + (result.gaitScore ?? 0));
   });
 
   it('detects all item IDs are unique', () => {
@@ -169,16 +176,42 @@ describe('Tinetti Grading Engine', () => {
     expect(uniqueIds.size).toBe(ids.length);
   });
 
-  it('handles null scores gracefully (unanswered items)', () => {
+  it('has the published maxima: balance 16, gait 12, total 28', () => {
+    const max = (domain: string) =>
+      allTinettiItems.filter((i) => i.domain === domain).reduce((sum, i) => sum + i.maxScore, 0);
+    expect(max('balance')).toBe(16);
+    expect(max('gait')).toBe(12);
+  });
+
+  it('withholds the total and a low-risk category while items are unanswered', () => {
     const data = createHealthyPatient();
     data.balanceAssessment.sittingBalance = null;
     data.balanceAssessment.risesFromChair = null;
     data.gaitAssessment.initiationOfGait = null;
 
     const result = calculateTinetti(data);
-    // Should only count answered items
-    expect(result.balanceScore).toBe(13); // 16 - 1 (sitting) - 2 (rises)
-    expect(result.gaitScore).toBe(9); // 10 - 1 (initiation)
+    expect(result.tinettiTotal).toBeNull();
+    expect(result.balanceScore).toBeNull();
+    expect(result.gaitScore).toBeNull();
+    expect(result.unansweredCount).toBe(3);
+    expect(result.tinettiCategoryLabel).toBe('');
+    expect(detectAdditionalFlags(data).map((f) => f.id)).toEqual(['FLAG-INCOMPLETE-001']);
+    expect(tinettiScoreText(gradeMobility(data))).toBe('Incomplete');
+  });
+
+  it('shows a raised risk as provisional when it is already certain', () => {
+    const data = createHealthyPatient();
+    for (const k of Object.keys(data.balanceAssessment)) {
+      data.balanceAssessment[k as keyof typeof data.balanceAssessment] = 0;
+    }
+    data.gaitAssessment.path = null;
+    // 0 balance + 10 gait answered + 2 for the blank path item = 12 at most.
+    const result = calculateTinetti(data);
+    expect(result.highestPossibleScore).toBe(12);
+    expect(result.tinettiCategoryLabel).toBe('High fall risk');
+    expect(result.provisional).toBe(true);
+    const flags = detectAdditionalFlags(data);
+    expect(flags.find((f) => f.id === 'FLAG-FALLRISK-001')?.message).toContain('at most 12/28');
   });
 });
 

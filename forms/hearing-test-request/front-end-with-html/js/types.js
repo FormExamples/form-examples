@@ -44,7 +44,8 @@ function emptyRequest() {
       suddenOnset: false,
       onsetWithinDays: '',
       earDischarge: false,
-      ototoxicMedication: false
+      ototoxicMedication: false,
+      screenComplete: false
     },
     triage: {
       urgency: '',

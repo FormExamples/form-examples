@@ -82,7 +82,7 @@ function bandLabel(band) {
   if (band === 'high') return 'High';
   if (band === 'moderate') return 'Moderate';
   if (band === 'low') return 'Low';
-  return 'N/A';
+  return 'Incomplete';
 }
 
 function settingLabel(setting) {

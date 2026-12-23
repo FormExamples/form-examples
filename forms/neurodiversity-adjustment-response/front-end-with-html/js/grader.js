@@ -34,6 +34,8 @@ function deriveRecommendation(r, legalRiskBand) {
   if (r.overallDecision === 'declined') {
     return 'record-decline';
   }
+  // Nothing has been decided, so there is nothing to implement.
+  if (r.overallDecision === '') return '';
   return 'implement';
 }
 
@@ -85,6 +87,7 @@ function calculateGrade(data) {
   return {
     outcomeClassification: a.outcomeClassification,
     legalRiskBand: b.legalRiskBand,
+    provisional: b.provisional,
     completenessPercent: c.completenessPercent,
     followUpUrgency: d.followUpUrgency,
     targetTimeframe: d.targetTimeframe,

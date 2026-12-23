@@ -41,7 +41,7 @@ export function calculateKneeEvaluation(data: KneeReplacementSurgeryEvaluation):
   firedRules.push(...oks.firedRules);
 
   // --- Surgical candidacy -----------------------------------------------------
-  const candidacyResult = scoreCandidacy(data, oks.total);
+  const candidacyResult = scoreCandidacy(data, oks.lowestPossible, oks.highestPossible);
   firedRules.push(...candidacyResult.firedRules);
 
   // --- Clinician override ------------------------------------------------------
@@ -66,12 +66,16 @@ export function calculateKneeEvaluation(data: KneeReplacementSurgeryEvaluation):
   const flags = detectFlags(data, {
     candidacy: finalCandidacy,
     maxKellgrenLawrenceGrade: candidacyResult.maxKellgrenLawrenceGrade,
-    age
+    age,
+    unansweredItems: oks.unansweredItems
   });
 
   return {
     oksItemScores: oks.itemScores,
     oksTotal: oks.total,
+    oksHighestPossible: oks.highestPossible,
+    oksItemsAnswered: oks.itemsAnswered,
+    provisional: oks.provisional,
     computedOksCategory,
     finalOksCategory,
     maxKellgrenLawrenceGrade: candidacyResult.maxKellgrenLawrenceGrade,
@@ -89,7 +93,7 @@ export const OKS_CATEGORY_LABELS: Record<OksCategory, string> = {
   moderate: 'Moderate (20–29)',
   'mild-to-moderate': 'Mild to moderate (30–39)',
   satisfactory: 'Satisfactory (40–48)',
-  '': 'Not yet scored'
+  '': 'Incomplete'
 };
 
 /** Display labels for the surgical-candidacy recommendation. */
@@ -99,5 +103,23 @@ export const CANDIDACY_LABELS: Record<Candidacy, string> = {
   'continue-conservative': 'Continue conservative management',
   'not-indicated': 'Surgery not indicated',
   'mdt-review': 'Refer for multidisciplinary team review',
-  '': 'Not yet assessed'
+  '': 'Incomplete'
 };
+
+/** The total as shown to the reader: a partly answered score is only an upper limit. */
+export function oksTotalText(
+  result: Pick<GradingResult, 'oksTotal' | 'oksHighestPossible'>
+): string {
+  if (result.oksTotal !== null) return `${result.oksTotal} / 48`;
+  return result.oksHighestPossible === 48
+    ? 'Incomplete'
+    : `At most ${result.oksHighestPossible} / 48`;
+}
+
+/** The band as shown to the reader. A withheld band is never blank. */
+export function oksCategoryText(
+  result: Pick<GradingResult, 'finalOksCategory' | 'provisional'>
+): string {
+  const label = OKS_CATEGORY_LABELS[result.finalOksCategory];
+  return result.provisional ? `At least ${label} (provisional)` : label;
+}

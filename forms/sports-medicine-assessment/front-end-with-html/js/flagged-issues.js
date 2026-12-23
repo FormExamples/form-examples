@@ -1,3 +1,5 @@
+import { unansweredScreeningItems } from './rules.js';
+
 // Flagged-issue detection for the Sports Medicine PPE.
 //
 // Independent of the rule-driven clearance decision (which the grader
@@ -279,6 +281,16 @@ function detectAdditionalFlags(data) {
       category: 'Allergies',
       message: 'Allergies reported but no details captured — document allergens and reactions.',
       priority: 'low'
+    });
+  }
+
+  const unanswered = unansweredScreeningItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Not yet answered: ${unanswered.join(', ')}. "Cleared" is not given until these are answered.`,
+      priority: 'medium'
     });
   }
 

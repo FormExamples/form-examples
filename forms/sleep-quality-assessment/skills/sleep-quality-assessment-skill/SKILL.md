@@ -13,7 +13,7 @@ This skill is the end-user-facing guide to this specific form; for cross-form co
 
 - **Instrument**: PSQI (Pittsburgh Sleep Quality Index)
 - **Range**: 0-21
-- **Categories**: 0-5 = Good sleep quality, 6-10 = Poor sleep quality, 11-21 = Very poor sleep quality
+- **Categories**: 0-5 = Good sleep quality, 6-21 = Poor sleep quality. This is the one published cut-point (global score above 5, Buysse 1989); the form gives no severity grades above it
 - **Engine files**: `types.ts`, `psqi-grader.ts`, `psqi-rules.ts`, `flagged-issues.ts`, `utils.ts`
 - **Test file**: `psqi-grader.test.ts`
 

@@ -13,7 +13,8 @@ enum BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlagCategoryEnum {
   CATEGORY_ASIAN_HIGH_RISK = 4;  // asian-high-risk
   CATEGORY_ASIAN_INCREASED_RISK = 5;  // asian-increased-risk
   CATEGORY_INCOMPLETE = 6;  // incomplete
-  CATEGORY_OTHER = 7;  // other
+  CATEGORY_INCOMPLETE_DATA = 7;  // incomplete-data
+  CATEGORY_OTHER = 8;  // other
 }
 
 enum BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlagPriorityEnum {

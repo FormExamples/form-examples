@@ -5,11 +5,11 @@
   "flagsArgs": [
     "state"
   ],
-  "note": "Realistic filled-in states in the mental-health scoring engine's shape. Graded on the PHQ-9 depression instrument (deterministic; the full gradeAssessment stamps a timestamp). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading. graderHint re-pinned 2026-09-03 from \"calculatePHQ9\" to \"gradeAssessment\", the composite that form-app.js actually calls at submit (the earlier hint pinned a sub-axis result).",
+  "note": "Realistic filled-in states in the mental-health scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading. graderHint re-pinned 2026-09-03 from \"calculatePHQ9\" to \"gradeAssessment\", the composite that form-app.js actually calls at submit (the earlier hint pinned a sub-axis result).",
   "personas": [
     {
       "name": "minimal-depression",
-      "description": "Occasional low interest and disturbed sleep only: PHQ-9 total 2 — minimal depression.",
+      "description": "Occasional low interest and disturbed sleep only: PHQ-9 total 2 — minimal depression. Never drinks, so AUDIT-C is complete at 0.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -58,7 +58,7 @@
           "safetyPlanDetails": ""
         },
         "substanceUse": {
-          "alcoholFrequency": "",
+          "alcoholFrequency": "never",
           "alcoholQuantity": "",
           "bingeDrinking": "",
           "drugUse": "",
@@ -90,8 +90,12 @@
         "phq9": {
           "instrument": "PHQ-9",
           "score": 2,
+          "answeredTotal": 2,
+          "answeredCount": 9,
+          "itemCount": 9,
           "maxScore": 27,
           "severity": "minimal",
+          "provisional": false,
           "label": "Minimal Depression (0-4)",
           "itemScores": [
             {
@@ -144,8 +148,12 @@
         "gad7": {
           "instrument": "GAD-7",
           "score": 2,
+          "answeredTotal": 2,
+          "answeredCount": 7,
+          "itemCount": 7,
           "maxScore": 21,
           "severity": "minimal",
+          "provisional": false,
           "label": "Minimal Anxiety (0-4)",
           "itemScores": [
             {
@@ -185,13 +193,14 @@
             }
           ]
         },
-        "auditC": null,
+        "auditC": 0,
+        "auditCAnsweredTotal": 0,
         "additionalFlags": []
       }
     },
     {
       "name": "moderate-depression",
-      "description": "Most-days low mood, anhedonia, poor sleep and low energy: PHQ-9 total 11 — moderate depression.",
+      "description": "Most-days low mood, anhedonia, poor sleep and low energy: PHQ-9 total 11 — moderate depression. Never drinks, so AUDIT-C is complete at 0.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -240,7 +249,7 @@
           "safetyPlanDetails": ""
         },
         "substanceUse": {
-          "alcoholFrequency": "",
+          "alcoholFrequency": "never",
           "alcoholQuantity": "",
           "bingeDrinking": "",
           "drugUse": "",
@@ -272,8 +281,12 @@
         "phq9": {
           "instrument": "PHQ-9",
           "score": 11,
+          "answeredTotal": 11,
+          "answeredCount": 9,
+          "itemCount": 9,
           "maxScore": 27,
           "severity": "moderate",
+          "provisional": false,
           "label": "Moderate Depression (10-14)",
           "itemScores": [
             {
@@ -326,8 +339,12 @@
         "gad7": {
           "instrument": "GAD-7",
           "score": 8,
+          "answeredTotal": 8,
+          "answeredCount": 7,
+          "itemCount": 7,
           "maxScore": 21,
           "severity": "mild",
+          "provisional": false,
           "label": "Mild Anxiety (5-9)",
           "itemScores": [
             {
@@ -367,7 +384,8 @@
             }
           ]
         },
-        "auditC": null,
+        "auditC": 0,
+        "auditCAnsweredTotal": 0,
         "additionalFlags": []
       }
     },
@@ -454,8 +472,12 @@
         "phq9": {
           "instrument": "PHQ-9",
           "score": 23,
+          "answeredTotal": 23,
+          "answeredCount": 9,
+          "itemCount": 9,
           "maxScore": 27,
           "severity": "severe",
+          "provisional": false,
           "label": "Severe Depression (20-27)",
           "itemScores": [
             {
@@ -508,8 +530,12 @@
         "gad7": {
           "instrument": "GAD-7",
           "score": 16,
+          "answeredTotal": 16,
+          "answeredCount": 7,
+          "itemCount": 7,
           "maxScore": 21,
           "severity": "severe",
+          "provisional": false,
           "label": "Severe Anxiety (15-21)",
           "itemScores": [
             {
@@ -550,18 +576,13 @@
           ]
         },
         "auditC": null,
+        "auditCAnsweredTotal": 0,
         "additionalFlags": [
           {
             "id": "FLAG-PHQ9-SI",
             "category": "Suicidal Ideation",
             "message": "PHQ-9 Item 9 (thoughts of self-harm) scored 2/3 - requires follow-up",
-            "priority": "urgent"
-          },
-          {
-            "id": "FLAG-SAFETY-001",
-            "category": "Safety Planning",
-            "message": "Suicidal ideation present but NO safety plan in place",
-            "priority": "urgent"
+            "priority": "high"
           },
           {
             "id": "FLAG-DEP-001",
@@ -570,9 +591,378 @@
             "priority": "high"
           },
           {
+            "id": "FLAG-SAFETY-001",
+            "category": "Safety Planning",
+            "message": "Suicidal ideation present but NO safety plan in place",
+            "priority": "high"
+          },
+          {
             "id": "FLAG-ANX-001",
             "category": "Anxiety",
             "message": "Severe anxiety (GAD-7: 16/21) - clinical review recommended",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete Assessment",
+            "message": "Unanswered: 3 of 3 AUDIT-C items - a total is given only when every item is answered",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "at-published-cut-offs",
+      "description": "Reference case for the published cut-offs of 10 (PHQ-9: Kroenke 2001; GAD-7: Spitzer 2006). PHQ-9 2+2+2+2+1+1 = 10, moderate. GAD-7 2+2+2+2+1+1 = 10, moderate. AUDIT-C 3 + 0 + 1 = 4, a positive screen.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female",
+          "emergencyContactName": "",
+          "emergencyContactPhone": "",
+          "emergencyContactRelationship": ""
+        },
+        "phqResponses": {
+          "interest": 2,
+          "depression": 2,
+          "sleep": 2,
+          "energy": 2,
+          "appetite": 1,
+          "selfEsteem": 1,
+          "concentration": 0,
+          "psychomotor": 0,
+          "suicidalThoughts": 0
+        },
+        "gadResponses": {
+          "nervousness": 2,
+          "uncontrollableWorry": 2,
+          "excessiveWorry": 2,
+          "troubleRelaxing": 2,
+          "restlessness": 1,
+          "irritability": 1,
+          "fearfulness": 0
+        },
+        "moodAffect": {
+          "currentMood": "",
+          "sleepQuality": "",
+          "appetiteChanges": "",
+          "energyLevel": "",
+          "concentration": ""
+        },
+        "riskAssessment": {
+          "suicidalIdeation": "no",
+          "suicidalIdeationDetails": "",
+          "selfHarm": "no",
+          "selfHarmDetails": "",
+          "harmToOthers": "no",
+          "harmToOthersDetails": "",
+          "hasSafetyPlan": "",
+          "safetyPlanDetails": ""
+        },
+        "substanceUse": {
+          "alcoholFrequency": "2-3-per-week",
+          "alcoholQuantity": "1-2",
+          "bingeDrinking": "less-than-monthly",
+          "drugUse": "",
+          "drugDetails": "",
+          "tobaccoUse": "",
+          "tobaccoDetails": ""
+        },
+        "currentMedications": {
+          "psychiatricMedications": [],
+          "otherMedications": []
+        },
+        "treatmentHistory": {
+          "previousTherapy": "",
+          "therapyDetails": "",
+          "previousHospitalizations": "",
+          "hospitalizationDetails": "",
+          "currentProviders": ""
+        },
+        "socialFunctional": {
+          "employmentStatus": "",
+          "relationshipStatus": "",
+          "housingStatus": "",
+          "supportSystem": "",
+          "functionalImpairment": "",
+          "additionalNotes": ""
+        }
+      },
+      "expected": {
+        "phq9": {
+          "instrument": "PHQ-9",
+          "score": 10,
+          "answeredTotal": 10,
+          "answeredCount": 9,
+          "itemCount": 9,
+          "maxScore": 27,
+          "severity": "moderate",
+          "provisional": false,
+          "label": "Moderate Depression (10-14)",
+          "itemScores": [
+            {
+              "id": "PHQ9-01",
+              "question": "Little interest or pleasure in doing things",
+              "score": 2
+            },
+            {
+              "id": "PHQ9-02",
+              "question": "Feeling down, depressed, or hopeless",
+              "score": 2
+            },
+            {
+              "id": "PHQ9-03",
+              "question": "Trouble falling or staying asleep, or sleeping too much",
+              "score": 2
+            },
+            {
+              "id": "PHQ9-04",
+              "question": "Feeling tired or having little energy",
+              "score": 2
+            },
+            {
+              "id": "PHQ9-05",
+              "question": "Poor appetite or overeating",
+              "score": 1
+            },
+            {
+              "id": "PHQ9-06",
+              "question": "Feeling bad about yourself, or that you are a failure, or have let yourself or your family down",
+              "score": 1
+            },
+            {
+              "id": "PHQ9-07",
+              "question": "Trouble concentrating on things, such as reading the newspaper or watching television",
+              "score": 0
+            },
+            {
+              "id": "PHQ9-08",
+              "question": "Moving or speaking so slowly that other people could have noticed, or the opposite — being so fidgety or restless",
+              "score": 0
+            },
+            {
+              "id": "PHQ9-09",
+              "question": "Thoughts that you would be better off dead, or of hurting yourself in some way",
+              "score": 0
+            }
+          ]
+        },
+        "gad7": {
+          "instrument": "GAD-7",
+          "score": 10,
+          "answeredTotal": 10,
+          "answeredCount": 7,
+          "itemCount": 7,
+          "maxScore": 21,
+          "severity": "moderate",
+          "provisional": false,
+          "label": "Moderate Anxiety (10-14)",
+          "itemScores": [
+            {
+              "id": "GAD7-01",
+              "question": "Feeling nervous, anxious, or on edge",
+              "score": 2
+            },
+            {
+              "id": "GAD7-02",
+              "question": "Not being able to stop or control worrying",
+              "score": 2
+            },
+            {
+              "id": "GAD7-03",
+              "question": "Worrying too much about different things",
+              "score": 2
+            },
+            {
+              "id": "GAD7-04",
+              "question": "Trouble relaxing",
+              "score": 2
+            },
+            {
+              "id": "GAD7-05",
+              "question": "Being so restless that it is hard to sit still",
+              "score": 1
+            },
+            {
+              "id": "GAD7-06",
+              "question": "Becoming easily annoyed or irritable",
+              "score": 1
+            },
+            {
+              "id": "GAD7-07",
+              "question": "Feeling afraid, as if something awful might happen",
+              "score": 0
+            }
+          ]
+        },
+        "auditC": 4,
+        "auditCAnsweredTotal": 4,
+        "additionalFlags": [
+          {
+            "id": "FLAG-SUB-001",
+            "category": "Substance Use",
+            "message": "Elevated AUDIT-C score (4/12) - hazardous drinking screen positive",
+            "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered",
+      "description": "Five PHQ-9 items at 3 = 15, so at least moderately severe with four items blank. Two GAD-7 items at 1 = 2: no severity is given. AUDIT-C is blank.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female",
+          "emergencyContactName": "",
+          "emergencyContactPhone": "",
+          "emergencyContactRelationship": ""
+        },
+        "phqResponses": {
+          "interest": 3,
+          "depression": 3,
+          "sleep": 3,
+          "energy": 3,
+          "appetite": 3,
+          "selfEsteem": null,
+          "concentration": null,
+          "psychomotor": null,
+          "suicidalThoughts": null
+        },
+        "gadResponses": {
+          "nervousness": 1,
+          "uncontrollableWorry": 1,
+          "excessiveWorry": null,
+          "troubleRelaxing": null,
+          "restlessness": null,
+          "irritability": null,
+          "fearfulness": null
+        },
+        "moodAffect": {
+          "currentMood": "",
+          "sleepQuality": "",
+          "appetiteChanges": "",
+          "energyLevel": "",
+          "concentration": ""
+        },
+        "riskAssessment": {
+          "suicidalIdeation": "no",
+          "suicidalIdeationDetails": "",
+          "selfHarm": "no",
+          "selfHarmDetails": "",
+          "harmToOthers": "no",
+          "harmToOthersDetails": "",
+          "hasSafetyPlan": "",
+          "safetyPlanDetails": ""
+        },
+        "substanceUse": {
+          "alcoholFrequency": "",
+          "alcoholQuantity": "",
+          "bingeDrinking": "",
+          "drugUse": "",
+          "drugDetails": "",
+          "tobaccoUse": "",
+          "tobaccoDetails": ""
+        },
+        "currentMedications": {
+          "psychiatricMedications": [],
+          "otherMedications": []
+        },
+        "treatmentHistory": {
+          "previousTherapy": "",
+          "therapyDetails": "",
+          "previousHospitalizations": "",
+          "hospitalizationDetails": "",
+          "currentProviders": ""
+        },
+        "socialFunctional": {
+          "employmentStatus": "",
+          "relationshipStatus": "",
+          "housingStatus": "",
+          "supportSystem": "",
+          "functionalImpairment": "",
+          "additionalNotes": ""
+        }
+      },
+      "expected": {
+        "phq9": {
+          "instrument": "PHQ-9",
+          "score": null,
+          "answeredTotal": 15,
+          "answeredCount": 5,
+          "itemCount": 9,
+          "maxScore": 27,
+          "severity": "moderately-severe",
+          "provisional": true,
+          "label": "At least: Moderately Severe Depression (15-19)",
+          "itemScores": [
+            {
+              "id": "PHQ9-01",
+              "question": "Little interest or pleasure in doing things",
+              "score": 3
+            },
+            {
+              "id": "PHQ9-02",
+              "question": "Feeling down, depressed, or hopeless",
+              "score": 3
+            },
+            {
+              "id": "PHQ9-03",
+              "question": "Trouble falling or staying asleep, or sleeping too much",
+              "score": 3
+            },
+            {
+              "id": "PHQ9-04",
+              "question": "Feeling tired or having little energy",
+              "score": 3
+            },
+            {
+              "id": "PHQ9-05",
+              "question": "Poor appetite or overeating",
+              "score": 3
+            }
+          ]
+        },
+        "gad7": {
+          "instrument": "GAD-7",
+          "score": null,
+          "answeredTotal": 2,
+          "answeredCount": 2,
+          "itemCount": 7,
+          "maxScore": 21,
+          "severity": "",
+          "provisional": false,
+          "label": "Incomplete",
+          "itemScores": [
+            {
+              "id": "GAD7-01",
+              "question": "Feeling nervous, anxious, or on edge",
+              "score": 1
+            },
+            {
+              "id": "GAD7-02",
+              "question": "Not being able to stop or control worrying",
+              "score": 1
+            }
+          ]
+        },
+        "auditC": null,
+        "auditCAnsweredTotal": 0,
+        "additionalFlags": [
+          {
+            "id": "FLAG-DEP-002",
+            "category": "Depression",
+            "message": "Moderately severe depression (PHQ-9: at least 15/27) - treatment adjustment may be needed",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete Assessment",
+            "message": "Unanswered: 4 of 9 PHQ-9 items, 5 of 7 GAD-7 items, 3 of 3 AUDIT-C items - a total is given only when every item is answered",
             "priority": "medium"
           }
         ]

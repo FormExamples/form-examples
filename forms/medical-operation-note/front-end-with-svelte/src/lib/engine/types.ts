@@ -23,11 +23,12 @@ export interface OperationIdentification {
   hospital: string;
   theatreNumber: string;
   listType: 'elective' | 'cepod' | 'trauma' | 'obstetric' | 'day-case' | 'endoscopy' | '';
-  caseStartAt: string;
-  anaesthesiaStartAt: string;
-  knifeToSkinAt: string;
-  endOfSurgeryAt: string;
-  caseEndAt: string;
+  caseStartTime: string | null;
+  anaesthesiaStartTime: string | null;
+  knifeToSkinTime: string | null;
+  endOfSurgeryTime: string | null;
+  caseEndTime: string | null;
+  operationDate: string | null;
 }
 
 export interface PatientIdentification {
@@ -35,38 +36,41 @@ export interface PatientIdentification {
   mrn: string;
   firstName: string;
   lastName: string;
-  dateOfBirth: string;
-  sex: 'male' | 'female' | 'other' | '';
+  dateOfBirth: string | null;
+  sex: 'male' | 'female' | 'intersex' | 'unknown' | '';
   weightKg: number | null;
   heightCm: number | null;
   allergiesSummary: string;
-  consentStatus: 'valid' | 'not-required' | 'emergency-best-interest' | 'mca-best-interest' | '';
-  sideMarked: YesNo;
+  consentStatus:
+    | 'signed-form-1'
+    | 'signed-form-2'
+    | 'signed-form-3'
+    | 'signed-form-4'
+    | 'verbal-emergency'
+    | 'not-required'
+    | '';
+  sideMarked: 'yes' | 'no' | 'na' | '';
   whoSignInCompleted: YesNo;
 }
 
-export interface SurgicalTeamMember {
-  role:
-    | 'lead-surgeon'
-    | 'first-assistant'
-    | 'second-assistant'
-    | 'anaesthetist'
-    | 'odp'
-    | 'scrub-nurse'
-    | 'circulating-nurse'
-    | 'student'
-    | 'other'
-    | '';
-  name: string;
-  registrationBody: 'GMC' | 'NMC' | 'HCPC' | 'other' | '';
-  registrationNumber: string;
+export interface SurgicalTeam {
+  leadSurgeonName: string;
+  leadSurgeonGmc: string;
+  firstAssistant: string;
+  secondAssistant: string;
+  anaesthetistName: string;
+  anaesthetistGmc: string;
+  odp: string;
+  scrubNurse: string;
+  circulatingNurse: string;
+  studentsPresent: string;
 }
 
 export interface DiagnosesAndProcedures {
   preOperativeDiagnosis: string;
   postOperativeDiagnosis: string;
-  plannedProcedures: string;
-  performedProcedures: string;
+  plannedProcedure: string;
+  procedurePerformed: string;
   opcs4Codes: string;
   urgency: 'elective' | 'scheduled' | 'urgent' | 'immediate' | '';
   laterality: 'left' | 'right' | 'bilateral' | 'midline' | 'na' | '';
@@ -74,9 +78,8 @@ export interface DiagnosesAndProcedures {
 }
 
 export interface Anaesthesia {
-  type:
-    'ga' | 'regional' | 'neuraxial' | 'sedation' | 'mac' | 'local' | 'combined-ga-regional' | '';
-  airway: 'face-mask' | 'supraglottic' | 'ett' | 'awake-fibreoptic' | 'surgical-airway' | '';
+  type: 'ga' | 'regional' | 'neuraxial' | 'sedation' | 'mac' | 'local' | '';
+  airway: 'face-mask' | 'supraglottic' | 'ett' | 'awake-foi' | 'surgical-airway' | 'na' | '';
   inductionAgent: string;
   maintenanceAgent: string;
   neuromuscularBlockade: string;
@@ -85,55 +88,87 @@ export interface Anaesthesia {
   crystalloidMl: number | null;
   colloidMl: number | null;
   bloodMl: number | null;
-  /** Comma-separated list of anaesthetic event tokens — see anaesthetic-event-rules.ts */
-  events: string;
+  anaestheticEvent:
+    | 'none'
+    | 'failed-intubation'
+    | 'awareness'
+    | 'anaphylaxis'
+    | 'malignant-hyperthermia'
+    | 'sux-apnoea'
+    | 'aspiration'
+    | 'dental-injury'
+    | 'hypotension'
+    | 'other'
+    | '';
 }
 
 export interface PositionPrepApproach {
-  patientPosition: 'supine' | 'prone' | 'lateral' | 'lithotomy' | 'beach-chair' | 'jack-knife' | '';
+  patientPosition:
+    | 'supine'
+    | 'prone'
+    | 'lateral'
+    | 'lithotomy'
+    | 'jackknife'
+    | 'beach-chair'
+    | 'trendelenburg'
+    | 'reverse-trendelenburg'
+    | '';
   pressureAreaProtection: string;
-  prepSolution: 'chlorhexidine' | 'povidone-iodine' | 'alcohol' | 'other' | '';
+  prepSolution: string;
   drapes: string;
-  surgicalApproach: string;
+  surgicalApproach:
+    'open' | 'laparoscopic' | 'endoscopic' | 'arthroscopic' | 'robotic' | 'percutaneous' | '';
   incisionType: string;
   incisionLengthCm: number | null;
   tableTilt: string;
+  tourniquetUsed: YesNo;
   tourniquetSite: string;
   tourniquetPressureMmHg: number | null;
-  tourniquetTimeOnAt: string;
-  tourniquetTimeOffAt: string;
+  tourniquetTimeOn: string | null;
+  tourniquetTimeOff: string | null;
 }
 
 export interface OperativeFindings {
   techniqueSteps: string;
   pathologyFound: string;
   anatomicalAnomalies: string;
-  intraOpPhotographsTaken: YesNo;
+  photographsTaken: YesNo;
   frozenSectionRequested: YesNo;
 }
 
 export interface MaterialsImplants {
-  sutures: string;
-  staples: string;
-  clips: string;
-  mesh: string;
-  screwsPlates: string;
-  prostheticJoints: string;
-  vascularGrafts: string;
-  lotSerialBatchExpiry: string;
+  suturesUsed: string;
+  staplesUsed: string;
+  clipsUsed: string;
+  meshUsed: YesNo;
+  screwsUsed: string;
+  platesUsed: string;
+  prostheticJoint: YesNo;
+  vascularGraft: YesNo;
+  implantLot: string;
+  implantSerial: string;
+  implantBatch: string;
+  implantExpiry: string | null;
   manufacturer: string;
-  registrySubmitted: YesNo;
+  registrySubmitted: 'yes' | 'no' | 'na' | '';
 }
 
 export interface DrainsPacksSpecimens {
-  drainsPlaced: string;
-  packsLeftInSitu: string;
-  packsRemovalByDate: string;
+  drainsPlaced: YesNo;
+  drainSite: string;
+  drainOutputTargetMl: number | null;
+  drainRemovalPlan: string;
+  packsLeftInSitu: YesNo;
+  packCount: number | null;
+  packRemovalByDate: string | null;
   urinaryCatheter: YesNo;
   ngTube: YesNo;
-  specimensSent: string;
-  specimensPathologyDestination: string;
-  specimensUrgent: YesNo;
+  specimensSent: YesNo;
+  specimenLabel: string;
+  specimenContainer: string;
+  specimenFixative: string;
+  specimenDestination: string;
+  specimenUrgency: 'urgent' | 'routine' | '';
 }
 
 export interface SafetyCountsEbl {
@@ -148,35 +183,41 @@ export interface SafetyCountsEbl {
   instrumentCountAgreed: YesNo;
   countDiscrepancyResolution: string;
   estimatedBloodLossMl: number | null;
-  prbcUnits: number | null;
-  ffpUnits: number | null;
-  plateletsUnits: number | null;
-  cryoUnits: number | null;
+  transfusionPrbcUnits: number | null;
+  transfusionFfpUnits: number | null;
+  transfusionPlateletsUnits: number | null;
+  transfusionCryoUnits: number | null;
   massiveHaemorrhageProtocolActivated: YesNo;
-  clavienDindoGrade: ClavienDindoGrade | '';
+  intraOpComplication: YesNo;
   complicationDescription: string;
-  conversionToOpen: YesNo;
-  retainedForeignBody: YesNo;
-  /** Comma-separated never-event tokens — see never-event-rules.ts */
-  neverEventFlags: string;
-  intraOperativeArrest: YesNo;
-  specimenLabellingIssue: YesNo;
+  clavienDindoGrade: ClavienDindoGrade | '';
+  neverEventFlagged: YesNo;
+  neverEventType:
+    | 'wrong-site'
+    | 'wrong-side'
+    | 'wrong-patient'
+    | 'wrong-procedure'
+    | 'wrong-implant'
+    | 'retained-item'
+    | '';
+  retainedItemSuspected: YesNo;
+  conversionToOpen: 'yes' | 'no' | 'na' | '';
+  intraOpArrest: YesNo;
   equipmentProblem: YesNo;
+  sterilityBreach: YesNo;
 }
 
 export interface PostOperativePlan {
-  recoveryDestination:
-    'pacu' | 'ward' | 'enhanced-care' | 'hdu' | 'icu' | 'day-case-discharge' | '';
-  /** True if the actual disposition is more intensive than the planned one (driver for unplanned-icu flag) */
-  unplannedEscalation: YesNo;
+  recoveryDestination: 'day-case' | 'ward' | 'pacu' | 'enhanced-care' | 'hdu' | 'icu' | '';
+  preOpPlannedDestination: 'day-case' | 'ward' | 'pacu' | 'enhanced-care' | 'hdu' | 'icu' | '';
   monitoringFrequency: string;
   ivFluidsPlan: string;
   analgesiaPlan: string;
   antibioticsPlan: string;
-  vteProphylaxis: string;
-  diet: string;
-  mobilisation: string;
-  woundCare: string;
+  vteProphylaxisPlan: string;
+  dietPlan: string;
+  mobilisationPlan: string;
+  woundCarePlan: string;
   drainRemovalPlan: string;
   followUpPlan: string;
   specialInstructions: string;
@@ -186,36 +227,44 @@ export interface PostOperativePlan {
 
 export interface SignOff {
   asaPhysicalStatus: AsaPhysicalStatus;
-  /** Surgeon's documented override of the computed composite risk, if any. */
-  surgeonOverrideRisk: CompositeRisk | '';
+  surgeonOverrideGrade: CompositeRisk | '';
   surgeonOverrideReason: string;
-  attestation: string;
-  electronicSignatureName: string;
-  dictationTimestamp: string;
-  /** True if a required field was missing at sign-off — drives documentation-gap flag. */
-  documentationGap: YesNo;
+  finalAttestation: string;
+  electronicSignature: string;
+  dictationTimestamp: string | null;
 }
 
 export interface OperationNote {
   operation: OperationIdentification;
   patient: PatientIdentification;
-  team: SurgicalTeamMember[];
-  diagnosesAndProcedures: DiagnosesAndProcedures;
+  team: SurgicalTeam;
+  diagnoses: DiagnosesAndProcedures;
   anaesthesia: Anaesthesia;
-  positionPrepApproach: PositionPrepApproach;
-  operativeFindings: OperativeFindings;
-  materialsImplants: MaterialsImplants;
-  drainsPacksSpecimens: DrainsPacksSpecimens;
-  safetyCountsEbl: SafetyCountsEbl;
-  postOperativePlan: PostOperativePlan;
-  signOff: SignOff;
+  approach: PositionPrepApproach;
+  findings: OperativeFindings;
+  materials: MaterialsImplants;
+  drains: DrainsPacksSpecimens;
+  safety: SafetyCountsEbl;
+  postOp: PostOperativePlan;
+  summary: SignOff;
 }
 
 export interface FiredRule {
   ruleId: string;
   instrument:
-    'composite' | 'clavien-dindo' | 'blood-loss' | 'counts' | 'never-event' | 'anaesthetic-event';
+    | 'blood-loss'
+    | 'transfusion'
+    | 'clavien-dindo'
+    | 'counts'
+    | 'never-event'
+    | 'anaesthetic-event'
+    | 'conversion'
+    | 'asa'
+    | 'composite';
+  /** The grade in the instrument's own terms. */
   grade: string;
+  /** The composite band this rule drives. */
+  band: CompositeRisk;
   category: string;
   description: string;
 }
@@ -244,14 +293,20 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  compositeRisk: CompositeRisk;
-  /** Final risk after optional surgeon override (defaults to compositeRisk). */
-  finalRisk: CompositeRisk;
+  /** The surgeon's override when there is one, otherwise the computed band. */
+  compositeRisk: CompositeRisk | '';
+  /** '' while an unanswered question could still raise "routine". */
+  computedCompositeRisk: CompositeRisk | '';
+  /** True when the computed band is only the least it can be. */
+  provisional: boolean;
+  missingItems: string[];
+  surgeonOverride: CompositeRisk | null;
   surgeonOverrideReason: string;
-  clavienDindoGrade: ClavienDindoGrade;
+  clavienDindoGrade: ClavienDindoGrade | '';
   asaPhysicalStatus: AsaPhysicalStatus;
-  bloodLossBand: BloodLossBand;
-  countsAgreed: boolean;
+  bloodLossBand: BloodLossBand | '';
+  estimatedBloodLossMl: number | null;
+  countsAgreed: YesNo;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
 }

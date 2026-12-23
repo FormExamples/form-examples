@@ -10,25 +10,19 @@ import type {
 } from './types';
 import { SIGNS } from './apgar-rules';
 
-/** Band label for display. */
-export function bandLabel(band: Band): string {
-  switch (band) {
-    case 'reassuring':
-      return 'Reassuring (7-10)';
-    case 'moderately-low':
-      return 'Moderately low (4-6)';
-    case 'low':
-      return 'Low (0-3)';
-    default:
-      return '';
-  }
-}
+export {
+  bandLabel,
+  guidanceText,
+  lowestText,
+  timepointBandText,
+  timepointTotalText
+} from './result-text';
 
 /**
  * Lily-token colour utility classes for the band badge/banner.
  * reassuring → success; moderately-low → warning; low → error.
  */
-export function bandColor(band: Band): string {
+export function bandColor(band: Band | ''): string {
   switch (band) {
     case 'reassuring':
       return 'bg-success text-success-content border-success';

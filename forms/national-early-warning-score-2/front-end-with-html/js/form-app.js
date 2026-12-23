@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { gradeNews2 } from './grader.js';
-import { acvpuLabel, emptyAssessment, priorityLabel, riskBandClass, riskBandLabel } from './types.js';
+import { acvpuLabel, emptyAssessment, priorityLabel, gradedBandLabel, riskBandClass, totalLabel } from './types.js';
 
 // National Early Warning Score 2 (NEWS2) — bedside wizard
 // (vanilla JavaScript, no build).
@@ -683,11 +683,11 @@ function renderSubscoreReadout(key) {
 function renderLiveScore() {
   const grade = gradeNews2(state);
   const badge =
-    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(riskBandLabel(grade.riskBand))}</span>`;
+    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(gradedBandLabel(grade.riskBand, grade.complete))}</span>`;
   const red = grade.redScore
     ? ` <span class="flag-priority flag-high">RED SCORE</span>`
     : '';
-  return `<strong>${grade.aggregate}</strong> aggregate ${badge}${red}` +
+  return `<strong>${esc(totalLabel(grade.aggregate, grade.complete))}</strong> aggregate ${badge}${red}` +
     `<br><span class="muted">${esc(grade.monitoringFrequency)}</span>`;
 }
 
@@ -838,7 +838,7 @@ function renderReport() {
 
   const incompleteNote = complete
     ? ''
-    : `<p class="muted">One or more parameters have not been recorded; the aggregate may understate risk until the full observation set is complete.</p>`;
+    : `<p class="muted">One or more parameters have not been recorded, so this is not a full NEWS2. A low risk band is given only for a full observation set.</p>`;
 
   out.innerHTML = `
     <div class="report-card">
@@ -850,9 +850,9 @@ function renderReport() {
       <div class="risk-banner ${riskBandClass(riskBand)}">
         <div>
           <span class="risk-banner-label">Aggregate NEWS2</span>
-          <span class="risk-banner-value">${aggregate}${redScore ? ' · red score' : ''}</span>
+          <span class="risk-banner-value">${esc(totalLabel(aggregate, complete))}${redScore ? ' · red score' : ''}</span>
         </div>
-        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(riskBandLabel(riskBand))}</span>
+        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(gradedBandLabel(riskBand, complete))}</span>
       </div>
 
       <h3>Parameters</h3>

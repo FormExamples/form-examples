@@ -96,12 +96,14 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {0 | 4} item1Score
- * @property {0 | 1 | 2} item2Score
- * @property {0 | 1 | 2} item3Score
- * @property {0 | 4} item4Score
- * @property {number} totalScore                    - 0..12
- * @property {InterpretationBand} interpretationBand
+ * @property {0 | 4 | null} item1Score              - null when unanswered
+ * @property {0 | 1 | 2 | null} item2Score
+ * @property {0 | 1 | 2 | null} item3Score
+ * @property {0 | 4 | null} item4Score
+ * @property {number | null} totalScore             - 0..12; null until every item is answered
+ * @property {number} minimumScore                  - points from the answered items
+ * @property {InterpretationBand | ''} interpretationBand - '' when withheld
+ * @property {boolean} provisional                  - an unanswered item could raise the band
  * @property {FiredRule[]} firedRules
  * @property {FlaggedIssue[]} flaggedIssues
  * @property {string} timestamp
@@ -153,8 +155,19 @@ function interpretationBandLabel(band) {
     case 'possibleDelirium':
       return 'Possible delirium (score 4 or more)';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Total for display: "N of 12", "At least N of 12", or "Incomplete". */
+function scoreDisplay(grade) {
+  if (grade.totalScore !== null) return `${grade.totalScore} of 12`;
+  return grade.minimumScore > 0 ? `At least ${grade.minimumScore} of 12` : 'Incomplete';
+}
+
+/** Band for display, marked "At least" while an unanswered item could raise it. */
+function interpretationBandDisplay(grade) {
+  return `${grade.provisional ? 'At least: ' : ''}${interpretationBandLabel(grade.interpretationBand)}`;
 }
 
 /** CSS class hint for the interpretation-band badge (shared risk palette). */
@@ -240,4 +253,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, interpretationBandLabel, interpretationBandClass, settingLabel, alertnessLabel, amt4Label, attentionLabel, acuteChangeLabel, acuteChangeSourceLabel, priorityLabel };
+export { emptyAssessment, interpretationBandLabel, interpretationBandDisplay, scoreDisplay, interpretationBandClass, settingLabel, alertnessLabel, amt4Label, attentionLabel, acuteChangeLabel, acuteChangeSourceLabel, priorityLabel };

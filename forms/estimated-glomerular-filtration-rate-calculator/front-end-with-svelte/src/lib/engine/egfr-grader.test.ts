@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateEgfr, roundWhole, roundThree } from './egfr-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { stageRules, G1_MIN, G2_MIN, G3A_MIN, G3B_MIN, G4_MIN } from './egfr-rules';
+import { formatEgfr, stageLabel } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -88,6 +89,45 @@ describe('CKD-EPI 2021 creatinine engine', () => {
     const noAge = createPatient();
     noAge.identification.ageYears = null;
     expect(calculateEgfr(noAge).egfr).toBeNull();
+  });
+
+  it('gives no eGFR below 18, or for a creatinine of 0', () => {
+    const child = createPatient();
+    child.identification.ageYears = 17;
+    const r = calculateEgfr(child);
+    expect(r.egfr).toBeNull();
+    expect(r.egfrStage).toBeNull();
+    expect(r.flaggedIssues.map((f) => f.id)).toEqual(['F-UNDER-18-001']);
+
+    const zero = createPatient();
+    zero.creatinine.serumCreatinine = 0;
+    expect(calculateEgfr(zero).egfrStage).toBeNull();
+  });
+
+  it('matches hand-worked cases', () => {
+    // 143.704 × 0.9938^50 (creatinine at κ, so both power terms are 1)
+    const a = createPatient();
+    a.identification = { patientIdentifier: 'GP-1', ageYears: 50, sex: 'female' };
+    a.creatinine.serumCreatinine = 0.7 * 88.42;
+    expect(calculateEgfr(a).egfr).toBe(105);
+    // 143.704 × 2.0034^-1.2 × 0.9938^60 = 42.97
+    const b = createPatient();
+    b.identification = { patientIdentifier: 'GP-2', ageYears: 60, sex: 'female' };
+    b.creatinine.serumCreatinine = 124;
+    expect(calculateEgfr(b).egfr).toBe(43);
+    expect(calculateEgfr(b).egfrStage).toBe('G3b');
+  });
+
+  it('shows a missing stage as incomplete, and 89.6 as 90 rather than above 90', () => {
+    expect(stageLabel(null)).toBe('Incomplete');
+    expect(formatEgfr(89.6)).toBe('90 mL/min/1.73 m²');
+    expect(formatEgfr(90)).toBe('> 90 mL/min/1.73 m²');
+  });
+
+  it('asks for the steady state when it is not recorded', () => {
+    const d = createPatient();
+    d.creatinine.steadyState = '';
+    expect(calculateEgfr(d).flaggedIssues.map((f) => f.id)).toEqual(['F-STEADY-STATE-UNKNOWN-001']);
   });
 
   it('rounds display values', () => {

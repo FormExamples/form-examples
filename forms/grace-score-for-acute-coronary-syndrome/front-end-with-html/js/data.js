@@ -54,7 +54,7 @@ const sampleAssessments = [
     patientName: 'Fletcher, Rosemary',
     careSetting: 'cardiology-ward',
     gracePoints: 96,
-    riskCategory: 'intermediate',
+    riskCategory: 'low',
     escalationFlag: false,
     assessedAt: '2026-06-27'
   },

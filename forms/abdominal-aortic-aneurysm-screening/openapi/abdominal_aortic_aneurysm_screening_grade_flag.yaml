@@ -326,9 +326,10 @@ components:
             - rapid-growth
             - non-visualised
             - incomplete
+            - incomplete-assessment
             - other
             - ""
-          description: "Flag category: vascular-referral, symptomatic-aneurysm, rapid-growth, non-visualised, incomplete, or other."
+          description: "Flag category: vascular-referral, symptomatic-aneurysm, rapid-growth, non-visualised, incomplete, incomplete-assessment, or other."
         priority:
           type: string
           enum:

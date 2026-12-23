@@ -7,7 +7,7 @@ Alpine.js, no CSS, no Lily Design System.**
 
 ## Layout
 
-- [`medical_operation_note/`](./medical_operation_note/) — the Axum crate: `src/medical_operation_note/` holds `app.rs`
+- This directory is the Axum crate: `src/medical_operation_note/` holds `app.rs`
   (route registration), `controllers/`, `models/`, `bin/main.rs`; alongside
   `migrations/` (plain SQL) and `tests/`. Settings come from the environment.
 - **Relational per-table schema** mirroring [`../sql/`](../sql/): one sqlx
@@ -39,12 +39,12 @@ supporting list (`GET`), create (`POST`), and `GET` / `PUT` / `PATCH` /
 
 ## Engine
 
-`src/medical_operation_note/` also carries the form-specific scoring engine (types + a grader
-/ calculator + rules + flagged-issues), exercised by `cargo test` and matching
-the front-end engine and the form's `spec/`.
+`src/medical_operation_note/engine/` is a pure Rust copy of the front-end scoring engine.
+`tests/engine/personas_test.rs` grades every entry of `../examples/personas.json`
+and compares the whole result.
 
 ## Verify
 
 ```sh
-cd medical_operation_note && cargo check --all-targets && cargo test
+cargo check --all-targets && cargo test
 ```

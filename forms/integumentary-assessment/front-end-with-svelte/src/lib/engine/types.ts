@@ -147,7 +147,9 @@ export interface AssessmentData {
 // ──────────────────────────────────────────────
 
 // Braden Scale pressure-ulcer risk levels (lower total score = higher risk).
-export type RiskLevel = 'no-risk' | 'mild-risk' | 'moderate-risk' | 'high-risk' | 'very-high-risk';
+// `''` when withheld because subscales are missing.
+export type RiskLevel =
+  'no-risk' | 'mild-risk' | 'moderate-risk' | 'high-risk' | 'very-high-risk' | '';
 
 export interface BradenRule {
   id: string;
@@ -169,12 +171,16 @@ export interface AdditionalFlag {
   id: string;
   category: string;
   message: string;
-  priority: 'urgent' | 'high' | 'medium' | 'low';
+  priority: 'critical' | 'high' | 'medium' | 'low';
 }
 
 export interface GradingResult {
-  bradenScore: number;
+  /** `null` until all six subscales are answered. */
+  bradenScore: number | null;
+  bradenHighestPossible: number;
   riskLevel: RiskLevel;
+  /** The risk is a minimum, because subscales are missing. */
+  provisional: boolean;
   answeredCount: number;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];

@@ -97,8 +97,10 @@ message BronchoscopyTestRequest {
   bool oxygen_dependent = 26;  // BOOLEAN
   BronchoscopyTestRequestAsaGradeEnum asa_grade = 27;  // VARCHAR(5)
   BronchoscopyTestRequestSedationEnum sedation = 28;  // VARCHAR(15)
-  BronchoscopyTestRequestUrgencyEnum urgency = 29;  // VARCHAR(15)
-  string supervising_consultant = 30;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 31;  // VARCHAR(255) — max 255 chars
-  string notes = 32;  // VARCHAR(1000) — max 1000 chars
+  bool haemodynamically_unstable = 29;  // BOOLEAN
+  bool screen_complete = 30;  // BOOLEAN
+  BronchoscopyTestRequestUrgencyEnum urgency = 31;  // VARCHAR(15)
+  string supervising_consultant = 32;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 33;  // VARCHAR(255) — max 255 chars
+  string notes = 34;  // VARCHAR(1000) — max 1000 chars
 }

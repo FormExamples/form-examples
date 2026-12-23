@@ -1,5 +1,6 @@
 import { detectFlags } from './flags.js';
 import { adjustAppropriatenessForMatch, appropriatenessBand, evaluateFrequencyMatch, scoreAppropriateness, scoreCompleteness, scorePriority, scoreTriage } from './rules.js';
+import { screenBand, unansweredFlag, unansweredQuestions } from './unanswered.js';
 
 // Four-axis grader for the Holter Monitor Test Request.
 //
@@ -64,7 +65,8 @@ function calculateGrade(data) {
 
   // Combine into a final appropriateness score + band.
   const appropriatenessScore = adjustAppropriatenessForMatch(appr.score, match.fit);
-  const finalBand = appropriatenessBand(appropriatenessScore);
+  const finalBand =
+    appropriatenessScore === null ? '' : appropriatenessBand(appropriatenessScore);
 
   // Axis B — urgency / triage.
   const triage = scoreTriage(data);
@@ -76,18 +78,26 @@ function calculateGrade(data) {
 
   // Axis D — clinical priority.
   const priority = scorePriority(data);
-  for (const r of priority.firedRules) firedRules.push(r);
+  const missing = unansweredQuestions(data);
+  const screen = screenBand(priority.band, priority.firedRules, missing);
+  for (const r of screen.firedRules) firedRules.push(r);
 
-  const recommendation = deriveRecommendation(
+  const derived = deriveRecommendation(
     finalBand,
     match.fit,
     completeness.percent
   );
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = finalBand === '';
+  const recommendation =
+    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(data, {
     matchFit: match.fit,
     recommendedMonitor: match.recommendedMonitor
   });
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore,
@@ -97,7 +107,8 @@ function calculateGrade(data) {
     triageTier: triage.tier,
     targetTimeframe: triage.targetTimeframe,
     completenessPercent: completeness.percent,
-    priorityBand: priority.band,
+    priorityBand: screen.band,
+    provisional: screen.provisional,
     recommendation,
     recommendationLabel: RECOMMENDATION_LABELS[recommendation] || recommendation,
     firedRules,

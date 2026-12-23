@@ -169,6 +169,41 @@ describe('diabetes-eye-screening classification engine', () => {
     expect(calculateGrade(d).status).toBe('incomplete');
   });
 
+  it('withholds the routine outcome, R0 and M0 while a grade is missing', () => {
+    const d = createGraded('R0', 'M0', 'R0', '');
+    const g = calculateGrade(d);
+    expect(g.worstRetinopathy).toBe('');
+    expect(g.worstMaculopathy).toBe('');
+    expect(g.recallPathway).toBe('');
+    expect(g.recallIntervalMonths).toBeNull();
+    expect(g.referral).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(calculateGrade(createGraded('R1', 'M0', '', '')).recallPathway).toBe('');
+    expect(calculateGrade(createDefaultAssessment()).recallPathway).toBe('');
+  });
+
+  it('gives a pathway already reached at once, marked provisional', () => {
+    const r2 = calculateGrade(createGraded('R2', 'M0', '', ''));
+    expect(r2.worstRetinopathy).toBe('R2');
+    expect(r2.recallPathway).toBe('surveillance-6-month');
+    expect(r2.referral).toBe('');
+    expect(r2.provisional).toBe(true);
+    const r3a = calculateGrade(createGraded('R3A', 'M0', '', ''));
+    expect(r3a.recallPathway).toBe('refer-hes-urgent');
+    expect(r3a.provisional).toBe(false);
+  });
+
+  it('does not report R0 or M0 when both eyes are ungradable', () => {
+    const d = createDefaultAssessment();
+    d.rightEye.ungradable = 'yes';
+    d.leftEye.ungradable = 'yes';
+    const g = calculateGrade(d);
+    expect(g.worstRetinopathy).toBe('');
+    expect(g.worstMaculopathy).toBe('');
+    expect(g.recallPathway).toBe('refer-slit-lamp');
+    expect(g.status).toBe('complete');
+  });
+
   it('all rule IDs are unique', () => {
     const ids = classificationRules.map((r) => r.id);
     expect(new Set(ids).size).toBe(ids.length);

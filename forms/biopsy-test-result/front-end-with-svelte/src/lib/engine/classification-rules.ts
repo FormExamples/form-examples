@@ -1,5 +1,6 @@
 import type { BiopsyResult, ResultClassification, FiredRule } from './types';
 import { hasCriticalFinding, hasAnyAbnormalFinding } from './utils';
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Axis A — result classification.
@@ -11,6 +12,8 @@ import { hasCriticalFinding, hasAnyAbnormalFinding } from './utils';
  *   confident diagnosis recorded.
  * - abnormal: malignancy or any abnormal diagnostic feature is present.
  * - normal: no abnormal feature on an adequate specimen.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * Returns the classification plus the audit-trail rules that fired.
  * Rule IDs are stable and identical across every front-end and the back-end.
@@ -42,6 +45,17 @@ export function classifyResult(r: BiopsyResult): {
     return { resultClassification: 'inconclusive', firedRules };
   }
 
+  if (hasAnyAbnormalFinding(r)) {
+    firedRules.push({
+      ruleId: 'R-CLASS-ABNORMAL-01',
+      axis: 'classification',
+      category: 'abnormal-finding',
+      description:
+        'Malignancy or an abnormal diagnostic feature is present; classified as abnormal.'
+    });
+    return { resultClassification: 'abnormal', firedRules };
+  }
+
   if (r.specimenAdequacy === 'suboptimal' && r.diagnosis.trim() === '') {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-02',
@@ -53,15 +67,16 @@ export function classifyResult(r: BiopsyResult): {
     return { resultClassification: 'inconclusive', firedRules };
   }
 
-  if (hasAnyAbnormalFinding(r)) {
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
     firedRules.push({
-      ruleId: 'R-CLASS-ABNORMAL-01',
+      ruleId: 'R-CLASS-INCOMPLETE-01',
       axis: 'classification',
-      category: 'abnormal-finding',
+      category: 'incomplete-report',
       description:
-        'Malignancy or an abnormal diagnostic feature is present; classified as abnormal.'
+        'No abnormality is recorded, but the report is incomplete; result classification withheld.'
     });
-    return { resultClassification: 'abnormal', firedRules };
+    return { resultClassification: '', firedRules };
   }
 
   firedRules.push({

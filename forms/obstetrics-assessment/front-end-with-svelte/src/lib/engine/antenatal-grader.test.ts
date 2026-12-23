@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateAntenatalRisk } from './antenatal-grader';
 import { detectAdditionalFlags } from './flagged-issues';
 import { ng201Rules } from './antenatal-rules';
+import { calculateEdd } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -164,6 +165,35 @@ function lowRiskPregnancy(): AssessmentData {
   d.lifestyleSocialFactors.smokingStatus = 'never';
   d.lifestyleSocialFactors.alcoholUse = 'none';
   d.lifestyleSocialFactors.substanceUse = 'none';
+  d.currentPregnancy.gestationWeeks = 12;
+  d.currentPregnancy.gestationDays = 0;
+  d.obstetricHistory.previousStillbirths = 0;
+  d.obstetricHistory.previousNeonatalDeaths = 0;
+  d.mentalHealthAssessment.gad2Q1 = 'not-at-all';
+  d.mentalHealthAssessment.gad2Q2 = 'not-at-all';
+  // Every yes or no question that a rule reads.
+  const answerNo = (section: object, fields: string[]) =>
+    Object.assign(section, Object.fromEntries(fields.map((f) => [f, 'no'])));
+  answerNo(d.obstetricHistory, [
+    ...['previousPretermBirth', 'previousPreEclampsia', 'previousGestationalDiabetes'],
+    ...['previousCaesarean', 'previousShoulderDystocia', 'previousPostpartumHaemorrhage'],
+    'previousCongenitalAnomaly'
+  ]);
+  answerNo(d.medicalHistory, [
+    ...['cardiacDisease', 'preExistingDiabetes', 'chronicHypertension', 'renalDisease'],
+    ...['previousVte', 'thrombophilia', 'hivPositive', 'autoimmuneDisease', 'epilepsy'],
+    ...['thyroidDisease', 'hepatitis', 'bariatricSurgery']
+  ]);
+  answerNo(d.currentPregnancy, ['multiplePregnancy', 'ivfConception']);
+  answerNo(d.lifestyleSocialFactors, [
+    ...['domesticAbuse', 'safeguardingConcerns', 'femaleGenitalMutilation'],
+    ...['asylumOrRefugee', 'housingInsecurity']
+  ]);
+  answerNo(d.screeningResults, ['antibodyScreenPositive', 'infectionScreenAbnormal']);
+  answerNo(d.mentalHealthAssessment, [
+    ...['whooley1', 'whooley2', 'previousPostnatalDepression'],
+    ...['previousSevereMentalIllness', 'selfHarmIdeation']
+  ]);
   return d;
 }
 
@@ -172,6 +202,29 @@ describe('NG201 Antenatal Risk Grader', () => {
     const result = calculateAntenatalRisk(lowRiskPregnancy());
     expect(result.riskLevel).toBe('low');
     expect(result.firedRules).toHaveLength(0);
+  });
+
+  it('withholds the level while unanswered questions could raise it', () => {
+    expect(calculateAntenatalRisk(blankAssessment()).riskLevel).toBe('');
+    const d = lowRiskPregnancy();
+    d.medicalHistory.cardiacDisease = '';
+    const result = calculateAntenatalRisk(d);
+    expect(result.riskLevel).toBe('');
+    const flag = result.additionalFlags.find((f) => f.id === 'FLAG-INCOMPLETE-001');
+    expect(flag?.message).toBe('1 risk question unanswered - Medical history: 1.');
+    d.maternalDemographics.ageAtBooking = 37;
+    expect(calculateAntenatalRisk(d)).toMatchObject({ riskLevel: 'moderate', provisional: true });
+  });
+
+  it('needs the anomaly scan findings only once the scan is overdue', () => {
+    const d = lowRiskPregnancy();
+    d.screeningResults.combinedTestResult = 'lower-chance';
+    d.currentPregnancy.gestationWeeks = 20;
+    d.currentPregnancy.gestationDays = 6;
+    expect(calculateAntenatalRisk(d).riskLevel).toBe('low');
+    d.currentPregnancy.gestationWeeks = 21;
+    d.currentPregnancy.gestationDays = 0;
+    expect(calculateAntenatalRisk(d).riskLevel).toBe('');
   });
 
   it('returns moderate risk for maternal age 35-39 plus current smoking', () => {
@@ -231,7 +284,7 @@ describe('Antenatal Flagged Issues Detection', () => {
     const d = lowRiskPregnancy();
     d.mentalHealthAssessment.selfHarmIdeation = 'yes';
     const flags = detectAdditionalFlags(d);
-    expect(flags.some((f) => f.id === 'FLAG-MH-001' && f.priority === 'urgent')).toBe(true);
+    expect(flags.some((f) => f.id === 'FLAG-MH-001' && f.priority === 'critical')).toBe(true);
   });
 
   it('raises an urgent flag for domestic abuse', () => {
@@ -253,8 +306,20 @@ describe('Antenatal Flagged Issues Detection', () => {
     d.mentalHealthAssessment.selfHarmIdeation = 'yes'; // urgent
     d.obstetricHistory.previousGestationalDiabetes = 'yes'; // medium
     const flags = detectAdditionalFlags(d);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 };
+    const order = { critical: 0, high: 1, medium: 2, low: 3 };
     const priorities = flags.map((f) => order[f.priority]);
     expect(priorities).toEqual([...priorities].sort((a, b) => a - b));
+  });
+});
+
+describe('calculateEdd', () => {
+  it('adds 280 days in any time zone and across a clock change', () => {
+    const zone = process.env.TZ;
+    for (const tz of ['Europe/London', 'America/New_York', 'Pacific/Auckland', 'UTC']) {
+      process.env.TZ = tz;
+      expect(calculateEdd('2026-01-01')).toBe('2026-10-08');
+      expect(calculateEdd('2026-06-30')).toBe('2027-04-06');
+    }
+    process.env.TZ = zone;
   });
 });

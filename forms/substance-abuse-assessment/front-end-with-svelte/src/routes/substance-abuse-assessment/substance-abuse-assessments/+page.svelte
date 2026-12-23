@@ -45,25 +45,25 @@
       id: 'auditScore',
       header: 'AUDIT',
       sortable: true,
-      format: fmt((v: number) => `${v}/40`)
+      format: (v) => (v === null ? 'Incomplete' : `${v}/40`)
     },
     {
       id: 'auditCategory',
       header: 'AUDIT band',
       sortable: true,
-      format: fmt((v: string) => auditRiskLabel(v as never))
+      format: (v) => auditRiskLabel(v as never)
     },
     {
       id: 'dastScore',
       header: 'DAST-10',
       sortable: true,
-      format: fmt((v: number) => `${v}/10`)
+      format: (v) => (v === null ? 'Incomplete' : `${v}/10`)
     },
     {
       id: 'riskLevel',
       header: 'Overall risk',
       sortable: true,
-      format: fmt((v: string) => riskLevelLabel(v as never))
+      format: (v) => riskLevelLabel(v as never)
     },
 
     {

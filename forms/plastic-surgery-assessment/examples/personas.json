@@ -173,6 +173,7 @@
         "woundClass": 1,
         "complexityScore": 1,
         "overallRisk": "low",
+        "provisional": false,
         "firedRules": [
           {
             "id": "ASA-001",
@@ -366,6 +367,7 @@
         "woundClass": 2,
         "complexityScore": 3,
         "overallRisk": "high",
+        "provisional": false,
         "firedRules": [
           {
             "id": "ASA-003",
@@ -596,6 +598,7 @@
         "woundClass": 4,
         "complexityScore": 4,
         "overallRisk": "critical",
+        "provisional": false,
         "firedRules": [
           {
             "id": "ASA-004",
@@ -765,6 +768,201 @@
             "id": "FLAG-VTE-001",
             "category": "VTE Risk",
             "message": "High VTE risk - ensure thromboprophylaxis plan in place",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "anaesthetic-review-pending",
+      "description": "A minor elective excision with no risk factor, but the anaesthetic review is not done: ASA class, airway and malignant hyperthermia risk are blank — expect the overall risk withheld, not low.",
+      "state": {
+        "demographics": {
+          "firstName": "George",
+          "lastName": "Hale",
+          "dateOfBirth": "1990-04-05",
+          "sex": "male",
+          "weight": 78,
+          "height": 180,
+          "bmi": 24.1
+        },
+        "reasonForReferral": {
+          "referralType": "elective",
+          "referralTypeOther": "",
+          "urgency": "routine",
+          "primaryComplaint": "Benign mole on forearm for removal.",
+          "affectedBodyArea": "upper-limb",
+          "affectedBodyAreaOther": "",
+          "laterality": "left",
+          "durationOfCondition": "2-years",
+          "previousConsultations": "no",
+          "previousConsultationsDetails": ""
+        },
+        "medicalSurgicalHistory": {
+          "previousPlasticSurgery": "no",
+          "previousPlasticSurgeryDetails": "",
+          "previousGeneralSurgery": "no",
+          "previousGeneralSurgeryDetails": "",
+          "woundHealingProblems": "no",
+          "woundHealingDetails": "",
+          "keloidScarring": "no",
+          "scarringDetails": "",
+          "diabetes": "no",
+          "diabetesControlled": "",
+          "hypertension": "no",
+          "cardiacDisease": "no",
+          "cardiacDiseaseDetails": "",
+          "respiratoryDisease": "no",
+          "respiratoryDiseaseDetails": "",
+          "autoimmuneDisease": "no",
+          "autoimmuneDiseaseDetails": "",
+          "bleedingDisorder": "no",
+          "bleedingDisorderDetails": "",
+          "immunosuppressed": "no",
+          "immunosuppressedDetails": "",
+          "cancerHistory": "no",
+          "cancerHistoryDetails": ""
+        },
+        "currentCondition": {
+          "conditionCategory": "benign-lesion",
+          "conditionDescription": "Small pigmented naevus.",
+          "lesionLengthMm": 6,
+          "lesionWidthMm": 5,
+          "lesionDepthMm": 2,
+          "tissueLoss": "no",
+          "tissueLossPercentage": null,
+          "functionalImpairment": "none",
+          "functionalImpairmentDetails": "",
+          "painLevel": 0,
+          "cosmeticConcern": "mild",
+          "impactOnDailyActivities": "none"
+        },
+        "woundTissueAssessment": {
+          "hasOpenWound": "no",
+          "woundClassification": "clean",
+          "woundAge": "",
+          "woundAetiology": "",
+          "woundBedTissue": "",
+          "woundExudate": "",
+          "woundInfectionSigns": "no",
+          "woundInfectionDetails": "",
+          "tissueViability": "viable",
+          "surroundingSkin": "healthy",
+          "vascularSupply": "normal",
+          "sensoryStatus": "normal",
+          "previousWoundTreatments": ""
+        },
+        "psychologicalAssessment": {
+          "bodyDysmorphicConcern": "no",
+          "bodyDysmorphicDetails": "",
+          "realisticExpectations": "yes",
+          "expectationsDetails": "",
+          "motivation": "functional",
+          "motivationOther": "",
+          "previousMentalHealth": "no",
+          "mentalHealthDetails": "",
+          "anxietyLevel": "none",
+          "depressionScreen": "negative",
+          "socialImpact": "minimal",
+          "socialImpactDetails": "",
+          "psychologicalReferralNeeded": "no"
+        },
+        "anaestheticRisk": {
+          "asaClass": "",
+          "previousAnaesthetic": "yes",
+          "anaestheticComplications": "no",
+          "anaestheticComplicationsDetails": "",
+          "difficultAirway": "",
+          "difficultAirwayDetails": "",
+          "malignantHyperthermiaRisk": "",
+          "familyAnaestheticProblems": "no",
+          "familyAnaestheticDetails": "",
+          "smokingStatus": "never",
+          "packYears": 0,
+          "alcoholConsumption": "within-guidelines",
+          "recreationalDrugs": "no",
+          "recreationalDrugsDetails": "",
+          "obstructiveSleepApnoea": "no",
+          "anaestheticPreference": "local"
+        },
+        "photographyDocumentation": {
+          "clinicalPhotosTaken": "yes",
+          "photoConsentObtained": "yes",
+          "numberOfPhotos": 2,
+          "photoViewsTaken": "single",
+          "standardisedViews": "yes",
+          "measurementsRecorded": "yes",
+          "measurementDetails": "6 x 5 mm",
+          "diagramsDrawn": "no",
+          "diagramNotes": "",
+          "previousImaging": "no",
+          "previousImagingType": "",
+          "previousImagingFindings": ""
+        },
+        "medicationsAllergies": {
+          "onAnticoagulants": "no",
+          "anticoagulantDetails": "",
+          "onAntiplatelets": "no",
+          "antiplateletDetails": "",
+          "onSteroids": "no",
+          "steroidDetails": "",
+          "onImmunosuppressants": "no",
+          "immunosuppressantDetails": "",
+          "onChemotherapy": "no",
+          "chemotherapyDetails": "",
+          "onHormoneTherapy": "no",
+          "hormoneTherapyDetails": "",
+          "otherMedications": "",
+          "hasDrugAllergies": "no",
+          "allergies": [],
+          "latexAllergy": "no",
+          "adhesiveAllergy": "no",
+          "otherAllergies": ""
+        },
+        "procedurePlanningConsent": {
+          "proposedProcedure": "Excision of benign naevus under local anaesthetic.",
+          "procedureComplexity": "1",
+          "surgicalApproach": "direct-closure",
+          "expectedDurationMinutes": 30,
+          "expectedHospitalStay": "day-case",
+          "flapType": "none",
+          "implantRequired": "no",
+          "implantDetails": "",
+          "vteRisk": "low",
+          "antibioticProphylaxis": "no",
+          "anticipatedRisks": "Scar, bleeding, infection.",
+          "alternativeTreatments": "Monitoring.",
+          "consentDiscussion": "Discussed.",
+          "consentFormSigned": "yes",
+          "coolingOffPeriodOffered": "not-applicable",
+          "followUpPlan": "Suture removal at 10 days."
+        }
+      },
+      "expected": {
+        "asaClass": null,
+        "woundClass": 1,
+        "complexityScore": 1,
+        "overallRisk": "",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "WND-001",
+            "category": "Wound",
+            "description": "Clean wound (Class I)",
+            "grade": 1
+          },
+          {
+            "id": "CX-001",
+            "category": "Surgical Complexity",
+            "description": "Minor procedure (Complexity 1)",
+            "grade": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Not yet answered: ASA class, difficult airway, malignant hyperthermia risk. A low overall risk is not given until these are answered.",
             "priority": "medium"
           }
         ]

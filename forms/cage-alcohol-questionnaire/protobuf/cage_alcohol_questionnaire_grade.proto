@@ -8,7 +8,8 @@ package form_examples.cage_alcohol_questionnaire;
 enum CageAlcoholQuestionnaireGradeInterpretationEnum {
   INTERPRETATION_UNSPECIFIED = 0;
   INTERPRETATION_NEGATIVE = 1;  // negative
-  INTERPRETATION_POSITIVE = 2;  // positive
+  INTERPRETATION_LOW = 2;  // low
+  INTERPRETATION_POSITIVE = 3;  // positive
 }
 
 message CageAlcoholQuestionnaireGrade {

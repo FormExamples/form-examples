@@ -59,4 +59,17 @@
     bind:value={h.sleepEnvironment}
     required
   />
+
+  <Select
+    label="During the past month, how would you rate your sleep quality overall?"
+    name="overallSleepQuality"
+    options={[
+      { value: 'very-good', label: 'Very good' },
+      { value: 'fairly-good', label: 'Fairly good' },
+      { value: 'fairly-bad', label: 'Fairly bad' },
+      { value: 'very-bad', label: 'Very bad' }
+    ]}
+    bind:value={h.overallSleepQuality}
+    required
+  />
 </Fieldset>

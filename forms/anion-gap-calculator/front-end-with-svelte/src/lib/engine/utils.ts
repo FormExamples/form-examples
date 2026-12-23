@@ -11,10 +11,8 @@ export function classificationLabel(classification: Classification): string {
       return 'High anion gap';
     case 'very-high':
       return 'Very high anion gap (≥ 20)';
-    case 'unknown':
-      return 'Awaiting the electrolyte panel';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 

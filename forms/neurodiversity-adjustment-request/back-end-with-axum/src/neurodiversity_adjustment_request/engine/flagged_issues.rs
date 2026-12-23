@@ -129,6 +129,17 @@ pub fn detect_flags(
         ));
     }
 
+    // ─── impact not answered ───
+    if r.current_impact.is_empty() {
+        flags.push(flag(
+            "F-IMPACT-UNANSWERED-001",
+            "other",
+            "medium",
+            "The current impact on work and wellbeing is not answered.",
+            "Ask the worker about the current impact; the wellbeing risk is not judged until then.",
+        ));
+    }
+
     // Sort: high > medium > low (stable sort preserves insertion order within a band).
     flags.sort_by_key(|f| priority_order(&f.priority));
 

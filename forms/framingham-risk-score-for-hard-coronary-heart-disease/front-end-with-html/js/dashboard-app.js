@@ -212,7 +212,7 @@ function renderTableBody() {
       <td class="data-table-td"><span class="age-cell">${esc(row.age)}</span></td>
       <td class="data-table-td"><span class="sex-badge">${esc(row.sex)}</span></td>
       <td class="data-table-td"><span class="risk-percent">${esc(formatRiskPercent(row.tenYearRiskPercent))}</span></td>
-      <td class="data-table-td"><span class="category-badge ${categoryClass(row.riskCategory)}">${esc(row.riskCategory)}</span></td>
+      <td class="data-table-td"><span class="category-badge ${categoryClass(row.riskCategory)}">${esc(row.riskCategory || 'Incomplete')}</span></td>
       <td class="data-table-td">
         <span class="smoker-badge ${row.smokerFlag ? 'smoker-yes' : 'smoker-no'}">
           ${row.smokerFlag ? 'Yes' : 'No'}

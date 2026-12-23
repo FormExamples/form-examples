@@ -2356,14 +2356,14 @@ components:
           type: string
           enum:
           - normal
-          - mild-impairment
-          - moderate-impairment
-          - severe-impairment
+          - mild
+          - moderate
+          - severe
           - near-blindness
           - blindness
           - ''
-          description: 'Overall visual acuity grade: normal, mild-impairment, moderate-impairment, severe-impairment,
-            near-blindness, blindness, or empty.'
+          description: 'Overall visual acuity grade: normal, mild, moderate, severe, or blindness. Empty
+            while an answer it needs is missing. Rows stored before 2026-12-23 may hold near-blindness.'
         bestCorrectedVaRight:
           type: string
           maxLength: 20

@@ -85,7 +85,7 @@ function riskLabel(level) {
     case 'moderate': return 'Moderate';
     case 'low': return 'Low';
     case 'none': return 'None';
-    default: return 'N/A';
+    default: return 'Incomplete';
   }
 }
 

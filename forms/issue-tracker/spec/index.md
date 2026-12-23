@@ -31,6 +31,13 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 See [`index.md`](../index.md) for the scoring instrument, ranges, and categories applicable to this form.
 
+**Incomplete assessments.** Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer. The composite is the
+worst band of seven scores, so "low" needs all seven (`missingScores`): an unrecorded harm
+grade could be severe harm to a patient. While one is missing, "low" is withheld (`''`, shown
+as "Incomplete"), and "moderate" and "high" are marked "at least" (`provisional`). A score of
+no harm, no effect or 0 % is an answer. The low-priority flag `F-INCOMPLETE-001` (category
+`other`) names the missing scores.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

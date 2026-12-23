@@ -225,9 +225,9 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="hearing-badge ${hearingClass(row.hearingLossGrade)}">${esc(row.hearingLossGrade)}</span></td>
-      <td><span class="dhi-score">${esc(row.dhiScore)}/100</span></td>
-      <td><span class="handicap-badge ${handicapClass(row.dhiHandicapLevel)}">${esc(row.dhiHandicapLevel)}</span></td>
+      <td><span class="hearing-badge ${hearingClass(row.hearingLossGrade)}">${esc(row.hearingLossGrade || 'Incomplete')}</span></td>
+      <td><span class="dhi-score">${row.dhiScore === null ? 'Incomplete' : `${esc(row.dhiScore)}/100`}</span></td>
+      <td><span class="handicap-badge ${handicapClass(row.dhiHandicapLevel)}">${esc(row.dhiHandicapLevel || 'Incomplete')}</span></td>
       <td>
         <span class="vestibular-badge ${row.vestibularFlag ? 'vestibular-yes' : 'vestibular-no'}">
           ${row.vestibularFlag ? 'Yes' : 'No'}

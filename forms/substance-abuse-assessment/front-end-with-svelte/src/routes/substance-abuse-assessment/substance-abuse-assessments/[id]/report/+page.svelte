@@ -4,6 +4,8 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
+    provisionalLabel,
+    scoreDisplay,
     riskLevelLabel,
     riskLevelColor,
     auditRiskLabel,
@@ -17,6 +19,20 @@
   const id = $derived(page.params.id ?? 'new');
   const data = $derived(assessment.data);
   const result = $derived(assessment.result);
+  const auditText = $derived(
+    result ? scoreDisplay(result.auditScore, result.auditMinimumScore, 40) : ''
+  );
+  const auditBand = $derived(
+    result
+      ? provisionalLabel(auditRiskLabel(result.auditRiskCategory), result.auditProvisional)
+      : ''
+  );
+  const dastText = $derived(
+    result ? scoreDisplay(result.dastScore, result.dastMinimumScore, 10) : ''
+  );
+  const dastBand = $derived(
+    result ? provisionalLabel(dastRiskLabel(result.dastRiskCategory), result.dastProvisional) : ''
+  );
 
   $effect(() => {
     if (!assessment.result) {
@@ -76,10 +92,12 @@
   <main class="mx-16 px-4 py-6">
     <!-- Overall risk banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskLevelColor(result.overallRisk)}">
-      <div class="text-3xl font-bold">{riskLevelLabel(result.overallRisk)}</div>
+      <div class="text-3xl font-bold">
+        {provisionalLabel(riskLevelLabel(result.overallRisk), result.overallRiskProvisional)}
+      </div>
       <div class="mt-2 flex flex-wrap justify-center gap-6 text-sm">
-        <span>AUDIT {result.auditScore}/40 — {auditRiskLabel(result.auditRiskCategory)}</span>
-        <span>DAST-10 {result.dastScore}/10 — {dastRiskLabel(result.dastRiskCategory)}</span>
+        <span>AUDIT {auditText} — {auditBand}</span>
+        <span>DAST-10 {dastText} — {dastBand}</span>
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
@@ -93,18 +111,18 @@
           AUDIT (alcohol)
         </h2>
         <p class="mt-2 text-3xl font-bold text-base-content">
-          {result.auditScore}<span class="text-lg text-base-content/60">/40</span>
+          {auditText}
         </p>
-        <p class="mt-1 text-sm text-base-content/70">{auditRiskLabel(result.auditRiskCategory)}</p>
+        <p class="mt-1 text-sm text-base-content/70">{auditBand}</p>
       </div>
       <div class="rounded-xl border border-base-300 bg-base-100 p-6">
         <h2 class="text-sm font-semibold uppercase tracking-wide text-base-content/60">
           DAST-10 (drugs)
         </h2>
         <p class="mt-2 text-3xl font-bold text-base-content">
-          {result.dastScore}<span class="text-lg text-base-content/60">/10</span>
+          {dastText}
         </p>
-        <p class="mt-1 text-sm text-base-content/70">{dastRiskLabel(result.dastRiskCategory)}</p>
+        <p class="mt-1 text-sm text-base-content/70">{dastBand}</p>
       </div>
     </div>
 

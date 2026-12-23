@@ -44,6 +44,14 @@ pub struct Params {
     pub supervising_consultant: String,
     pub requester_contact: String,
     pub notes: String,
+    #[serde(default)]
+    pub suspected_endocarditis: Option<bool>,
+    #[serde(default)]
+    pub severe_symptomatic_valve: Option<bool>,
+    #[serde(default)]
+    pub acute_heart_failure: Option<bool>,
+    #[serde(default)]
+    pub screen_complete: Option<bool>,
 }
 
 impl Params {
@@ -56,9 +64,12 @@ impl Params {
             chest_pain, palpitations, syncope, oedema, nyha_class, ecg_findings, \
             bnp_or_nt_probnp, known_murmur, previous_echo, previous_echo_date, \
             ejection_fraction_known, on_cardiotoxic_chemotherapy, relevant_medications, \
-            urgency, supervising_consultant, requester_contact, notes) VALUES ($1, $2, \
-            $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, \
-            $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29) RETURNING *",
+            urgency, supervising_consultant, requester_contact, notes, \
+            suspected_endocarditis, severe_symptomatic_valve, acute_heart_failure, \
+            screen_complete) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, \
+            $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, \
+            $28, $29, COALESCE($30, FALSE), COALESCE($31, FALSE), COALESCE($32, FALSE), \
+            COALESCE($33, FALSE)) RETURNING *",
         )
         .bind(self.patient_id)
         .bind(self.clinician_id)
@@ -89,6 +100,10 @@ impl Params {
         .bind(&self.supervising_consultant)
         .bind(&self.requester_contact)
         .bind(&self.notes)
+        .bind(self.suspected_endocarditis)
+        .bind(self.severe_symptomatic_valve)
+        .bind(self.acute_heart_failure)
+        .bind(self.screen_complete)
         .fetch_one(db)
         .await
     }
@@ -105,7 +120,11 @@ impl Params {
             $21, previous_echo = $22, previous_echo_date = $23, ejection_fraction_known \
             = $24, on_cardiotoxic_chemotherapy = $25, relevant_medications = $26, \
             urgency = $27, supervising_consultant = $28, requester_contact = $29, notes \
-            = $30, updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            = $30, suspected_endocarditis = COALESCE($31, suspected_endocarditis), \
+            severe_symptomatic_valve = COALESCE($32, severe_symptomatic_valve), \
+            acute_heart_failure = COALESCE($33, acute_heart_failure), screen_complete = \
+            COALESCE($34, screen_complete), updated_at = now() WHERE id = $1 AND \
+            deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.patient_id)
@@ -137,6 +156,10 @@ impl Params {
         .bind(&self.supervising_consultant)
         .bind(&self.requester_contact)
         .bind(&self.notes)
+        .bind(self.suspected_endocarditis)
+        .bind(self.severe_symptomatic_valve)
+        .bind(self.acute_heart_failure)
+        .bind(self.screen_complete)
         .fetch_optional(db)
         .await
     }

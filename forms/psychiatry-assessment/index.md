@@ -4,7 +4,8 @@ Comprehensive psychiatric evaluation using the GAF (Global Assessment of Functio
 
 ## Scoring system
 
-- **Instrument**: GAF Scale (Global Assessment of Functioning)
+- **Instrument**: Global Assessment of Functioning (GAF), DSM-IV-TR Axis V
+- **Method**: the clinician rates it from 1 to 100, using the worse of symptom severity and functioning. The form records the rating. It never computes it.
 - **Range**: 1-100
 - **Categories**: 91-100 = Superior functioning, 81-90 = Absent or minimal symptoms, 71-80 = Transient symptoms, 61-70 = Mild symptoms, 51-60 = Moderate symptoms, 41-50 = Serious symptoms, 31-40 = Major impairment, 21-30 = Serious impairment, 11-20 = Some danger, 1-10 = Persistent danger
 
@@ -23,6 +24,7 @@ Comprehensive psychiatric evaluation using the GAF (Global Assessment of Functio
 | 9   | Medical History      |
 | 10  | Social History       |
 | 11  | Capacity & Consent   |
+| 12  | Global Functioning (GAF) |
 
 ## Directory structure
 

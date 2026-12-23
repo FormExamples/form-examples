@@ -17,7 +17,7 @@
  * @typedef {'16-39' | '40-59' | '60-74' | '75-plus' | ''} AgeBand
  * @typedef {'female' | 'male' | 'intersex' | 'unknown' | ''} Sex
  * @typedef {'yes' | 'no' | ''} YesNo
- * @typedef {'very-low' | 'low-moderate' | 'high'} RiskBand
+ * @typedef {'' | 'very-low' | 'low-moderate' | 'high'} RiskBand
  * @typedef {'high' | 'medium' | 'low' | 'info'} Priority
  */
 
@@ -106,10 +106,12 @@
  * @property {0 | 2} syncopePoint
  * @property {0 | 2} hepaticDiseasePoint
  * @property {0 | 2} cardiacFailurePoint
- * @property {number} gbsScore                 - 0..23
+ * @property {number | null} gbsScore          - 0..23; null until every parameter is answered
+ * @property {number} minimumScore             - unanswered parameters counted as 0
  * @property {RiskBand} riskBand
  * @property {string} recommendedManagement
  * @property {boolean} complete                - true when all eight parameters + sex answered
+ * @property {boolean} provisional             - incomplete, but the band is already above very low
  * @property {FiredRule[]} firedRules
  * @property {FlaggedIssue[]} flaggedIssues
  * @property {string} timestamp
@@ -160,8 +162,22 @@ function riskBandLabel(band) {
     case 'very-low': return 'Very low risk';
     case 'low-moderate': return 'Low–moderate risk';
     case 'high': return 'High risk';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** The total as shown: final, a lower limit, or not yet available. */
+function scoreText(grade) {
+  if (grade.complete) return `${grade.gbsScore} of 23`;
+  return grade.provisional ? `At least ${grade.minimumScore} of 23` : 'No total yet';
+}
+
+/** The band as shown. One that unanswered items can still raise is "at least". */
+function bandText(grade) {
+  const label = riskBandLabel(grade.riskBand);
+  return grade.provisional && grade.riskBand !== 'high'
+    ? `At least ${label.charAt(0).toLowerCase()}${label.slice(1)}`
+    : label;
 }
 
 /** CSS class hint for the risk badge (reuses the shared risk palette). */
@@ -249,4 +265,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, riskBandLabel, riskBandCss, clinicianRoleLabel, careSettingLabel, presentingComplaintLabel, sexLabel, ageBandLabel, yesNoLabel, priorityLabel };
+export { emptyAssessment, riskBandLabel, scoreText, bandText, riskBandCss, clinicianRoleLabel, careSettingLabel, presentingComplaintLabel, sexLabel, ageBandLabel, yesNoLabel, priorityLabel };

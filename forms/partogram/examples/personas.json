@@ -182,7 +182,7 @@
         "firedLines": [
           {
             "id": "alert",
-            "description": "Latest dilatation 5 cm is below the alert-line expectation of 8.0 cm at 4.0 h"
+            "description": "Latest dilatation 5 cm at 4.0 h is right of the alert line"
           }
         ],
         "flaggedIssues": [
@@ -300,11 +300,11 @@
         "firedLines": [
           {
             "id": "alert",
-            "description": "Latest dilatation 4 cm is below the alert-line expectation of 10.0 cm at 6.0 h"
+            "description": "Latest dilatation 4 cm at 6.0 h is right of the alert line"
           },
           {
             "id": "action",
-            "description": "Latest dilatation 4 cm is on or right of the action line (6.0 cm at 6.0 h)"
+            "description": "Latest dilatation 4 cm at 6.0 h is on or right of the action line"
           }
         ],
         "flaggedIssues": [
@@ -342,6 +342,289 @@
             "priority": "low",
             "description": "Urine ketones present",
             "suggestedAction": "Review hydration and caloric intake in labour; consider oral or intravenous fluids."
+          }
+        ]
+      }
+    },
+    {
+      "name": "who-action-line-boundary",
+      "description": "Reference case, WHO modified partograph: the action line is 4 hours right of the alert line, so 4 cm at 4 hours is exactly on it. Action line crossed, and no progress over 4 hours.",
+      "state": {
+        "context": {
+          "clinicianName": "Midwife Joy Mensah",
+          "clinicianRole": "midwife",
+          "careSetting": "labour-ward",
+          "activePhaseStartAt": "2026-08-26T02:00"
+        },
+        "patient": {
+          "patientIdentifier": "LW-2026-0771",
+          "ageBand": "25-34",
+          "parity": "multiparous",
+          "gestationWeeks": 39
+        },
+        "admission": {
+          "membranesOnAdmission": "ruptured",
+          "riskFactors": "",
+          "plannedCare": "Routine active-phase partogram monitoring"
+        },
+        "observations": [
+          {
+            "observedAt": "2026-08-26T02:00",
+            "cervicalDilatationCm": 4,
+            "descentFifths": 3,
+            "contractionsPer10Min": 3,
+            "contractionDurationBand": "20-40s",
+            "contractionStrength": "moderate",
+            "fetalHeartRate": 140,
+            "liquorState": "clear",
+            "moulding": "0",
+            "systolicBloodPressure": 118,
+            "diastolicBloodPressure": 72,
+            "pulse": 82,
+            "temperature": 36.8,
+            "urineVolumeMl": 150,
+            "urineProtein": "negative",
+            "urineKetones": "negative",
+            "urineGlucose": "negative",
+            "oxytocinRate": null,
+            "drugsAndFluids": ""
+          },
+          {
+            "observedAt": "2026-08-26T06:00",
+            "cervicalDilatationCm": 4,
+            "descentFifths": 3,
+            "contractionsPer10Min": 3,
+            "contractionDurationBand": "20-40s",
+            "contractionStrength": "moderate",
+            "fetalHeartRate": 140,
+            "liquorState": "clear",
+            "moulding": "0",
+            "systolicBloodPressure": 118,
+            "diastolicBloodPressure": 72,
+            "pulse": 82,
+            "temperature": 36.8,
+            "urineVolumeMl": 150,
+            "urineProtein": "negative",
+            "urineKetones": "negative",
+            "urineGlucose": "negative",
+            "oxytocinRate": null,
+            "drugsAndFluids": ""
+          }
+        ]
+      },
+      "expected": {
+        "activePhaseStartAt": "2026-08-26T02:00",
+        "latestDilatationCm": 4,
+        "elapsedHours": 4,
+        "alertLineExpectedCm": 8,
+        "actionLineExpectedCm": 4,
+        "progressClassification": "actionLineCrossed",
+        "firedLines": [
+          {
+            "id": "alert",
+            "description": "Latest dilatation 4 cm at 4.0 h is right of the alert line"
+          },
+          {
+            "id": "action",
+            "description": "Latest dilatation 4 cm at 4.0 h is on or right of the action line"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ACTION-LINE-001",
+            "category": "action-line-crossed",
+            "priority": "high",
+            "description": "Latest dilatation 4 cm is on or right of the action line at 4.0 h of active labour",
+            "suggestedAction": "Obstetric review required: reassess for obstructed labour and consider augmentation or operative delivery."
+          },
+          {
+            "id": "F-POOR-PROGRESS-001",
+            "category": "poor-progress",
+            "priority": "medium",
+            "description": "No increase in cervical dilatation across at least 4 h of active labour",
+            "suggestedAction": "Reassess progress, contractions, and fetal position; consider amniotomy or oxytocin augmentation per protocol."
+          }
+        ]
+      }
+    },
+    {
+      "name": "full-dilatation-after-8-hours",
+      "description": "Hand-worked case: the alert line reaches 10 cm at 6 hours and the action line at 10 hours, so 10 cm at 8 hours is between them. The expected values are 10 and 8 cm.",
+      "state": {
+        "context": {
+          "clinicianName": "Midwife Joy Mensah",
+          "clinicianRole": "midwife",
+          "careSetting": "labour-ward",
+          "activePhaseStartAt": "2026-08-26T02:00"
+        },
+        "patient": {
+          "patientIdentifier": "LW-2026-0771",
+          "ageBand": "25-34",
+          "parity": "multiparous",
+          "gestationWeeks": 39
+        },
+        "admission": {
+          "membranesOnAdmission": "ruptured",
+          "riskFactors": "",
+          "plannedCare": "Routine active-phase partogram monitoring"
+        },
+        "observations": [
+          {
+            "observedAt": "2026-08-26T02:00",
+            "cervicalDilatationCm": 4,
+            "descentFifths": 3,
+            "contractionsPer10Min": 3,
+            "contractionDurationBand": "20-40s",
+            "contractionStrength": "moderate",
+            "fetalHeartRate": 140,
+            "liquorState": "clear",
+            "moulding": "0",
+            "systolicBloodPressure": 118,
+            "diastolicBloodPressure": 72,
+            "pulse": 82,
+            "temperature": 36.8,
+            "urineVolumeMl": 150,
+            "urineProtein": "negative",
+            "urineKetones": "negative",
+            "urineGlucose": "negative",
+            "oxytocinRate": null,
+            "drugsAndFluids": ""
+          },
+          {
+            "observedAt": "2026-08-26T05:30",
+            "cervicalDilatationCm": 7,
+            "descentFifths": 3,
+            "contractionsPer10Min": 3,
+            "contractionDurationBand": "20-40s",
+            "contractionStrength": "moderate",
+            "fetalHeartRate": 140,
+            "liquorState": "clear",
+            "moulding": "0",
+            "systolicBloodPressure": 118,
+            "diastolicBloodPressure": 72,
+            "pulse": 82,
+            "temperature": 36.8,
+            "urineVolumeMl": 150,
+            "urineProtein": "negative",
+            "urineKetones": "negative",
+            "urineGlucose": "negative",
+            "oxytocinRate": null,
+            "drugsAndFluids": ""
+          },
+          {
+            "observedAt": "2026-08-26T10:00",
+            "cervicalDilatationCm": 10,
+            "descentFifths": 3,
+            "contractionsPer10Min": 3,
+            "contractionDurationBand": "20-40s",
+            "contractionStrength": "moderate",
+            "fetalHeartRate": 140,
+            "liquorState": "clear",
+            "moulding": "0",
+            "systolicBloodPressure": 118,
+            "diastolicBloodPressure": 72,
+            "pulse": 82,
+            "temperature": 36.8,
+            "urineVolumeMl": 150,
+            "urineProtein": "negative",
+            "urineKetones": "negative",
+            "urineGlucose": "negative",
+            "oxytocinRate": null,
+            "drugsAndFluids": ""
+          }
+        ]
+      },
+      "expected": {
+        "activePhaseStartAt": "2026-08-26T02:00",
+        "latestDilatationCm": 10,
+        "elapsedHours": 8,
+        "alertLineExpectedCm": 10,
+        "actionLineExpectedCm": 8,
+        "progressClassification": "alertLineCrossed",
+        "firedLines": [
+          {
+            "id": "alert",
+            "description": "Latest dilatation 10 cm at 8.0 h is right of the alert line"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ALERT-LINE-001",
+            "category": "alert-line-crossed",
+            "priority": "medium",
+            "description": "Latest dilatation 10 cm is between the alert and action lines at 8.0 h of active labour",
+            "suggestedAction": "Slow progress: review, reassess, consider amniotomy, and transfer if in a peripheral unit."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partial-no-start-time-fetal-bradycardia",
+      "description": "Partly answered: 8 cm but no active-phase start time, and a fetal heart rate of 100. Progress is withheld; the fetal heart flag does not wait.",
+      "state": {
+        "context": {
+          "clinicianName": "Midwife Joy Mensah",
+          "clinicianRole": "midwife",
+          "careSetting": "labour-ward",
+          "activePhaseStartAt": ""
+        },
+        "patient": {
+          "patientIdentifier": "LW-2026-0771",
+          "ageBand": "25-34",
+          "parity": "multiparous",
+          "gestationWeeks": 39
+        },
+        "admission": {
+          "membranesOnAdmission": "ruptured",
+          "riskFactors": "",
+          "plannedCare": "Routine active-phase partogram monitoring"
+        },
+        "observations": [
+          {
+            "observedAt": "2026-08-26T06:00",
+            "cervicalDilatationCm": 8,
+            "descentFifths": 3,
+            "contractionsPer10Min": 3,
+            "contractionDurationBand": "20-40s",
+            "contractionStrength": "moderate",
+            "fetalHeartRate": 100,
+            "liquorState": "clear",
+            "moulding": "0",
+            "systolicBloodPressure": 118,
+            "diastolicBloodPressure": 72,
+            "pulse": 82,
+            "temperature": 36.8,
+            "urineVolumeMl": 150,
+            "urineProtein": "negative",
+            "urineKetones": "negative",
+            "urineGlucose": "negative",
+            "oxytocinRate": null,
+            "drugsAndFluids": ""
+          }
+        ]
+      },
+      "expected": {
+        "activePhaseStartAt": null,
+        "latestDilatationCm": 8,
+        "elapsedHours": null,
+        "alertLineExpectedCm": null,
+        "actionLineExpectedCm": null,
+        "progressClassification": "",
+        "firedLines": [],
+        "flaggedIssues": [
+          {
+            "id": "F-FHR-001",
+            "category": "fetal-heart-abnormal",
+            "priority": "high",
+            "description": "Fetal heart rate outside 110-160 bpm recorded (100 bpm)",
+            "suggestedAction": "Assess fetal wellbeing; consider continuous cardiotocography, maternal repositioning, and obstetric review."
+          },
+          {
+            "id": "F-INCOMPLETE-START-001",
+            "category": "incomplete",
+            "priority": "medium",
+            "description": "Active-phase start time not recorded — labour progress cannot be classified",
+            "suggestedAction": "Record when the active phase began (cervical dilatation 4 cm)."
           }
         ]
       }

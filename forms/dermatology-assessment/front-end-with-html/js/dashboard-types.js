@@ -22,7 +22,7 @@
  * @property {string} id                 - UUID of the assessment record
  * @property {string} nhsNumber          - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName        - "Surname, Given" display name
- * @property {number} dlqiScore          - DLQI total score, 0-30
+ * @property {number|null} dlqiScore     - DLQI total score, 0-30; null when it cannot be scored
  * @property {string} primaryCondition   - Primary dermatological condition
  * @property {Severity} severity         - DLQI severity band
  * @property {boolean} allergyFlag       - True when allergy comorbidity present

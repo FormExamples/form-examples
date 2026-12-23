@@ -48,19 +48,19 @@
       id: 'depressionSeverity',
       header: 'Depression',
       sortable: true,
-      format: fmt((v: DassSeverity) => severityLabel(v))
+      format: (v) => severityLabel(v as DassSeverity)
     },
     {
       id: 'anxietySeverity',
       header: 'Anxiety',
       sortable: true,
-      format: fmt((v: DassSeverity) => severityLabel(v))
+      format: (v) => severityLabel(v as DassSeverity)
     },
     {
       id: 'stressSeverity',
       header: 'Stress',
       sortable: true,
-      format: fmt((v: DassSeverity) => severityLabel(v))
+      format: (v) => severityLabel(v as DassSeverity)
     },
     {
       id: 'suicidalIdeationFlag',

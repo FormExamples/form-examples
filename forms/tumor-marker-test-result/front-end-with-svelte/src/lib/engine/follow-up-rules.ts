@@ -6,6 +6,7 @@ import type {
   FiredRule
 } from './types';
 import { isCriticalResult, hasActionSignal } from './utils';
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Axis D — follow-up urgency, plus the target timeframe and recommended action.
@@ -95,6 +96,18 @@ export function gradeFollowUp(
         'Recommend repeat assay on a satisfactory specimen to resolve the inconclusive result.',
       firedRules
     };
+  }
+
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-FU-INCOMPLETE-01',
+      axis: 'follow-up',
+      category: 'incomplete-report',
+      description:
+        'No escalation rule fired, but the report is incomplete; follow-up advice withheld.'
+    });
+    return { followUpUrgency: '', targetTimeframe: '', recommendedAction: '', firedRules };
   }
 
   // ─── routine: least-urgent band, no rule fired ───

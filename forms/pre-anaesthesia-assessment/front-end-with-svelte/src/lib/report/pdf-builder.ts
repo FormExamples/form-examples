@@ -1,4 +1,5 @@
 import type { ClinicianAssessment, GradingResult } from '#lib/engine/types.js';
+import { resultText } from '#lib/engine/completeness.js';
 
 /**
  * Build a pdfmake document definition for a clinician pre-op assessment.
@@ -8,6 +9,11 @@ export function buildPdfDoc(data: ClinicianAssessment, result: GradingResult) {
     { text: title, style: 'sectionHeader', margin: [0, 8, 0, 4] },
     ...lines.map((l) => ({ text: l, margin: [0, 0, 0, 2] }))
   ];
+
+  const { provisional } = result;
+  const suffixed = (grade: string) => (grade ? `${grade}${result.asaEmergencySuffix}` : '');
+  // A clinician's own grade is final; a computed one may still be incomplete.
+  const finalProvisional = provisional.asa && result.finalAsaGrade === result.computedAsaGrade;
 
   return {
     content: [
@@ -39,12 +45,12 @@ export function buildPdfDoc(data: ClinicianAssessment, result: GradingResult) {
         `Urgency: ${data.surgery.urgency} · Severity: ${data.surgery.surgicalSeverity}`
       ]),
       ...rows('Scoring', [
-        `Computed ASA: ${result.computedAsaGrade}${result.asaEmergencySuffix}`,
-        `Final ASA: ${result.finalAsaGrade}${result.asaEmergencySuffix}`,
+        `Computed ASA: ${resultText(suffixed(result.computedAsaGrade), provisional.asa)}`,
+        `Final ASA: ${resultText(suffixed(result.finalAsaGrade), finalProvisional)}`,
         result.overrideReason ? `Override reason: ${result.overrideReason}` : '',
         `Mallampati: ${result.mallampatiClass || '—'}`,
-        `RCRI: ${result.rcriScore} · STOP-BANG: ${result.stopbangScore} · CFS: ${result.frailtyScale ?? '—'}`,
-        `Composite risk: ${result.compositeRisk.toUpperCase()}`
+        `RCRI: ${resultText(result.rcriScore, provisional.rcri)} · STOP-BANG: ${resultText(result.stopbangScore, provisional.stopbang)} · CFS: ${result.frailtyScale ?? '—'}`,
+        `Composite risk: ${resultText(result.compositeRisk.toUpperCase(), provisional.compositeRisk)}`
       ]).filter((x) => !('text' in x) || x.text),
       ...rows(
         'Safety flags',

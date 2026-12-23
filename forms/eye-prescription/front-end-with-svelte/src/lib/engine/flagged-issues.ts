@@ -3,7 +3,8 @@ import { ageInYears } from './utils.js';
 
 export function flaggedIssues(
   p: EyePrescription,
-  partial: Pick<ClassificationResult, 'anisometropia' | 'prismPresent' | 'presbyopiaClass'>
+  partial: Pick<ClassificationResult, 'anisometropia' | 'prismPresent' | 'presbyopiaClass'>,
+  missing: string[] = []
 ): AdditionalFlag[] {
   const flags: AdditionalFlag[] = [];
   let i = 0;
@@ -174,6 +175,16 @@ export function flaggedIssues(
       'high',
       'Prescriber requests ophthalmology referral',
       p.ocularHealth.referralReason || 'See step 10 notes'
+    );
+  }
+
+  if (missing.length > 0) {
+    add(
+      'other',
+      'both',
+      'low',
+      `Prescription incomplete - not answered: ${missing.join(', ')}`,
+      'Enter the sphere for each eye; enter 0 for plano'
     );
   }
 

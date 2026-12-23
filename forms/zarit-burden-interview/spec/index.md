@@ -50,8 +50,9 @@ default to `''` (text/enum) or `null` (numeric/date/time) when unanswered.
 
 **Item inputs.** `item1` … `item22`, each an integer **0–4** (or `null` when
 unanswered). The 12-item short form (`instrumentForm == 'zbi12'`) scores the
-short-form subset (items **1, 2, 3, 6, 9, 10, 11, 12, 17, 20, 21, 22**); the
-remaining items are ignored for the total but may still be recorded.
+short form of Bédard *et al.* (2001), *The Gerontologist* 41(5):652–657: items
+**2, 3, 5, 6, 9, 10, 11, 12, 17, 19, 20, 21**. The remaining items, including the
+global item 22, are ignored for the total but may still be recorded.
 
 **Derived (never stored as input).** `firedItems[]`, `totalScore`, `maxScore`,
 `burdenBand`, `flaggedIssues[]`.
@@ -62,7 +63,8 @@ Pure function, no I/O. Additive sum of the answered items in the active item set
 
 ```
 activeItems = instrumentForm == 'zbi12' ? SHORT_FORM_ITEMS : ALL_22_ITEMS
-totalScore  = sum(item[i] for i in activeItems where item[i] != null)   // missing => contributes 0
+answeredTotal = sum(item[i] for i in activeItems where item[i] != null)
+totalScore  = answeredTotal if every active item is answered, else null
 maxScore    = instrumentForm == 'zbi12' ? 48 : 88
 ```
 
@@ -82,8 +84,15 @@ Short form (ZBI-12), applied to `totalScore` over 0–48:
 17..48 -> 'high'       (>= 17: high burden)
 ```
 
-- Each item contributes its own 0–4 rating. A missing item rating contributes 0
-  and raises a data-completeness flag; the total can therefore understate burden.
+- Each item contributes its own 0–4 rating.
+- While an active item is blank, `answeredTotal` is the lowest total still
+  possible. If it falls in `little-or-none` or `lower`, `burdenBand` is `''`,
+  shown as "Incomplete". If it is higher, that band is given with `provisional`
+  true, shown as "At least".
+- Sources differ on whether 21 is in the first or second ZBI-22 band (0–20 or
+  0–21). This form uses 0–21.
+- Bédard *et al.* took 17 from the top quarter of their sample. It is not a
+  validated diagnostic cut-off.
 - The band is derived from the total only; flagged issues (§5) are computed
   independently and may fire on individual items.
 
@@ -91,18 +100,19 @@ Short form (ZBI-12), applied to `totalScore` over 0–48:
 
 Emitted independently of the band, each with a priority:
 
-- **Severe burden** (high) — ZBI-22 `totalScore >= 61`, or ZBI-12
-  `totalScore >= 17`: arrange urgent carer support and respite; screen and refer
+The burden flags use `answeredTotal`, so they do not wait for a blank item.
+
+- **Severe burden** (high) — ZBI-22 `>= 61`, or ZBI-12 `>= 17`: arrange urgent carer support and respite; screen and refer
   for carer mental-health support.
-- **Moderate-to-severe burden** (high) — ZBI-22 `totalScore` in 41–60: arrange a
+- **Moderate-to-severe burden** (high) — ZBI-22 total in 41–60: arrange a
   carer-support assessment and respite; screen for depression and anxiety.
 - **Carer mental-health screen** (high) — high or severe burden, or a maximal
   rating (`4`) on the global burden item (`item22`): screen the carer for
   depression and anxiety.
 - **High global burden** (medium) — `item22 >= 3`: the carer rates their overall
   burden as quite frequent or nearly always.
-- **Incomplete assessment** (low) — any active item rating missing: the total may
-  understate burden; complete the outstanding items.
+- **Incomplete assessment** (low) — any active item rating missing: lists the
+  items to complete.
 
 ## 6. Inputs and outputs
 
@@ -115,11 +125,14 @@ and time fields default to `null`; unanswered item ratings default to `null`.
 ```ts
 {
   firedItems: FiredItem[];      // answered items with rating >= 1
-  totalScore: number;           // 0..88 (ZBI-22) or 0..48 (ZBI-12)
+  answeredTotal: number;        // sum of the answered active items
+  totalScore: number | null;    // 0..88 (ZBI-22) or 0..48 (ZBI-12); null while incomplete
+  provisional: boolean;         // the band is the lowest still possible
   maxScore: 88 | 48;
   burdenBand:
     | 'little-or-none' | 'mild-to-moderate' | 'moderate-to-severe' | 'severe'  // ZBI-22
-    | 'lower' | 'high';                                                        // ZBI-12
+    | 'lower' | 'high'                                                         // ZBI-12
+    | '';                                                                      // withheld
   flaggedIssues: FlaggedIssue[];
 }
 ```

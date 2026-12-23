@@ -28,7 +28,7 @@ function detectAdditionalFlags(data) {
         message:
           `High-criticality allergy: ${a.substance || '(substance not specified)'}` +
           (a.reaction ? ` — reaction: ${a.reaction}` : '') + '.',
-        priority: 'urgent'
+        priority: 'critical'
       });
     }
   }
@@ -161,7 +161,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-CONSENT-001',
       category: 'Consent',
       message: 'Patient has NOT consented to cross-border IPS sharing — do not export.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   } else if (data.advanceDirectives.consentToShareEu === '') {
     flags.push({
@@ -226,8 +226,8 @@ function detectAdditionalFlags(data) {
     }
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // Sort: critical > high > medium > low
+  const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

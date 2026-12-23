@@ -1982,10 +1982,19 @@ components:
           - deteriorating-trend
           - out-of-scope-population
           - incomplete-observation
+          - red-score
+          - aggregate-high
+          - aggregate-medium
+          - new-confusion
+          - hypoxia
+          - hypotension
+          - on-oxygen
+          - out-of-scope
           - other
           - ''
           description: 'Flag category: high-score-escalate, single-parameter-3, deteriorating-trend, out-of-scope-population,
-            incomplete-observation, or other.'
+            incomplete-observation, red-score, aggregate-high, aggregate-medium, new-confusion, hypoxia,
+            hypotension, on-oxygen, out-of-scope, or other.'
         priority:
           type: string
           enum:

@@ -19,7 +19,7 @@
   const rows = $derived(
     sampleAssessmentRows.filter(
       (r) =>
-        (categoryFilter === '' || r.mcasCategory === categoryFilter) &&
+        (categoryFilter === '' || (r.mcasCategory || 'Incomplete') === categoryFilter) &&
         (anaphylaxisFilter === '' || String(r.anaphylaxisFlag) === anaphylaxisFilter)
     )
   );
@@ -47,7 +47,12 @@
       sortable: true,
       format: fmt((v: number) => `${v}/40`)
     },
-    { id: 'mcasCategory', header: 'Burden', sortable: true },
+    {
+      id: 'mcasCategory',
+      header: 'Burden',
+      sortable: true,
+      format: (v: unknown) => (v ? String(v) : 'Incomplete')
+    },
     {
       id: 'organSystemsAffected',
       header: 'Systems',
@@ -108,6 +113,7 @@
         <option value="Mild">Mild</option>
         <option value="Moderate">Moderate</option>
         <option value="Severe">Severe</option>
+        <option value="Incomplete">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">

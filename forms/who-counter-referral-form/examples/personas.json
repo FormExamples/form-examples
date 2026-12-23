@@ -752,13 +752,13 @@
             "id": "FLAG-FU-001",
             "category": "Follow-up",
             "message": "Urgent follow-up required within 24 hours — primary care facility must be alerted immediately.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-DET-001",
             "category": "Deterioration plan",
             "message": "No instructions provided for what to do if the patient's condition deteriorates.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-COM-001",

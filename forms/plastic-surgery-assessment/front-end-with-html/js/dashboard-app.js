@@ -241,7 +241,7 @@ function renderTableBody() {
       <td><span class="asa-badge ${asaClassName(row.asaClass)}">ASA ${esc(row.asaClass)}</span></td>
       <td><span class="wound-badge ${woundClassName(row.woundClass)}">Class ${esc(row.woundClass)}</span></td>
       <td><span class="complexity-cell">${esc(row.complexity)}/4</span></td>
-      <td><span class="risk-badge ${riskClassName(row.riskLevel)}">${esc(row.riskLevel)}</span></td>
+      <td><span class="risk-badge ${riskClassName(row.riskLevel)}">${esc(row.riskLevel || 'Incomplete')}</span></td>
     `;
     body.appendChild(tr);
   }

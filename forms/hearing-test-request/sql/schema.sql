@@ -261,6 +261,7 @@ CREATE TABLE hearing_test_request.hearing_test_request (
     sudden_onset BOOLEAN NOT NULL DEFAULT FALSE,
     ear_discharge BOOLEAN NOT NULL DEFAULT FALSE,
     ototoxic_medication BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
 
     -- Requester / triage
     urgency VARCHAR(15) NOT NULL DEFAULT 'routine'
@@ -328,6 +329,8 @@ COMMENT ON COLUMN hearing_test_request.hearing_test_request.ear_discharge IS
     'Whether the patient has ear discharge / otorrhoea (red flag).';
 COMMENT ON COLUMN hearing_test_request.hearing_test_request.ototoxic_medication IS
     'Whether the patient is on ototoxic medication requiring monitoring.';
+COMMENT ON COLUMN hearing_test_request.hearing_test_request.screen_complete IS
+    'Every question behind the clinical-priority band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN hearing_test_request.hearing_test_request.urgency IS
     'Requested triage urgency: routine, urgent, emergency.';
 COMMENT ON COLUMN hearing_test_request.hearing_test_request.supervising_consultant IS
@@ -366,7 +369,7 @@ CREATE TABLE hearing_test_request.hearing_test_request_grade (
     -- Axis B: urgency
     triage_tier VARCHAR(15) NOT NULL DEFAULT ''
         CHECK (triage_tier IN ('routine', 'urgent', 'emergency', '')),
-    target_timeframe VARCHAR(50) NOT NULL DEFAULT '',
+    target_timeframe VARCHAR(100) NOT NULL DEFAULT '',
 
     -- Axis C: request completeness
     completeness_percent INTEGER
@@ -439,7 +442,7 @@ CREATE TABLE hearing_test_request.hearing_test_request_grade_rule (
 
     hearing_test_request_grade_id UUID NOT NULL
         REFERENCES hearing_test_request.hearing_test_request_grade(id) ON DELETE CASCADE,
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     axis VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (axis IN ('appropriateness', 'urgency', 'completeness', 'priority', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

@@ -14,7 +14,7 @@
 /**
  * Derived risk band emitted by the scoring engine.
  *
- * @typedef {'very-low' | 'low-moderate' | 'high'} RiskBand
+ * @typedef {'' | 'very-low' | 'low-moderate' | 'high'} RiskBand
  */
 
 /**

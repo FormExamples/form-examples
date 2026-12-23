@@ -8,7 +8,7 @@ prevention guidelines.
 - ATP III 2002 — *Detection, Evaluation, and Treatment of High Blood
   Cholesterol in Adults (Adult Treatment Panel III).* NCEP, NHLBI.
   <https://www.nhlbi.nih.gov/files/docs/resources/heart/atp-3-cholesterol-full-report.pdf>
-  ATP III adopts the Wilson Hard CHD equation and defines treatment
+  ATP III publishes the hard CHD equation used here and defines treatment
   intensities by 10-year risk band (< 10 %, 10–20 %, > 20 %).
 - 2018 AHA/ACC Multisociety Cholesterol Guideline.
   Circulation 2019;139(25):e1082-e1143.

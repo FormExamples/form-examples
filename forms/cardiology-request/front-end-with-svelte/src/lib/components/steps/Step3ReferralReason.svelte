@@ -15,7 +15,7 @@
     <Select
       id="requestedService"
       label="Requested service"
-      bind:value={d.requestedService}
+      bind:value={d.request.requestedService}
       required
     >
       <option value="">Select…</option>
@@ -34,7 +34,7 @@
     <Select
       id="referralReason"
       label="Primary reason for referral"
-      bind:value={d.referralReason}
+      bind:value={d.request.referralReason}
       required
     >
       <option value="">Select…</option>
@@ -58,7 +58,7 @@
       label="Specific clinical question"
       rows={3}
       placeholder="The specific question the cardiology team is asked to answer…"
-      bind:value={d.clinicalQuestion}
+      bind:value={d.request.clinicalQuestion}
     />
   </Field>
 
@@ -68,7 +68,7 @@
       label="Relevant history"
       rows={3}
       placeholder="Relevant clinical history and context for the referral…"
-      bind:value={d.relevantHistory}
+      bind:value={d.request.relevantHistory}
     />
   </Field>
 </Fieldset>

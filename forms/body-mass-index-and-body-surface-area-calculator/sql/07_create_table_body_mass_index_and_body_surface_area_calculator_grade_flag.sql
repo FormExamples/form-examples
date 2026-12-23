@@ -19,6 +19,7 @@ CREATE TABLE body_mass_index_and_body_surface_area_calculator.body_mass_index_an
             'asian-high-risk',
             'asian-increased-risk',
             'incomplete',
+            'incomplete-data',
             'other',
             ''
         )),
@@ -51,7 +52,7 @@ COMMENT ON COLUMN body_mass_index_and_body_surface_area_calculator.body_mass_ind
 COMMENT ON COLUMN body_mass_index_and_body_surface_area_calculator.body_mass_index_and_body_surface_area_calculator_grade_flag.flag_id IS
     'Stable flag identifier (e.g. F-SEVERE-OBESITY-001).';
 COMMENT ON COLUMN body_mass_index_and_body_surface_area_calculator.body_mass_index_and_body_surface_area_calculator_grade_flag.category IS
-    'Flag category: severe-obesity, underweight, extreme-value, asian-high-risk, asian-increased-risk, incomplete, or other.';
+    'Flag category: severe-obesity, underweight, extreme-value, asian-high-risk, asian-increased-risk, incomplete, incomplete-data, or other.';
 COMMENT ON COLUMN body_mass_index_and_body_surface_area_calculator.body_mass_index_and_body_surface_area_calculator_grade_flag.priority IS
     'Priority: low, medium, high.';
 COMMENT ON COLUMN body_mass_index_and_body_surface_area_calculator.body_mass_index_and_body_surface_area_calculator_grade_flag.description IS

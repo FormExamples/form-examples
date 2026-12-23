@@ -913,7 +913,7 @@ function renderErrorSummary(errors) {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
+    case 'critical': return 'flag-critical';
     case 'high': return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low': return 'flag-low';
@@ -958,7 +958,7 @@ function renderReport() {
     message: f.message
   }));
   const allItems = ruleItems.concat(flagItems).sort((a, b) => {
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 };
+    const order = { critical: 0, high: 1, medium: 2, low: 3 };
     return (order[a.priority] || 99) - (order[b.priority] || 99);
   });
 

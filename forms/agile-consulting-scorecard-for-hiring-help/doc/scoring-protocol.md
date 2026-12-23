@@ -13,9 +13,9 @@ The engine consumes an `AgileConsultingScorecardAssessment` object with:
 - Sixteen boolean fields `item01`..`item16`.
 - Optional evidence text per item.
 
-A `null` answer represents an unanswered item; the engine treats `null`
-as `false` for scoring (i.e. no points) but surfaces it on the dashboard
-separately so the reviewer can see the difference between "we
+A `null` answer represents an unanswered item. It gives no points, but it is
+not a "no": the total is then a minimum, and the band is withheld or shown as an
+upper limit (see `spec/index.md` §3), so the reviewer can see the difference between "we
 demonstrably don't do this" and "we haven't yet checked".
 
 ## Sum-of-points
@@ -64,11 +64,11 @@ recommendation even where the score is high.
 | Flag | Trigger | Priority |
 | --- | --- | --- |
 | `flag_no_senior_leadership_buyin` | manifesto item 4 = `false` | high |
-| `flag_no_customer_contact` | manifesto item 1 = `false` OR principle 5 (item 5) = `false` | high |
-| `flag_no_working_software` | manifesto item 2 = `false` AND principle 11 (item 11) = `false` | high |
-| `flag_no_sustainable_budget` | principle 12 (item 12) = `false` | medium |
-| `flag_no_self_organization` | principle 15 (item 15) = `false` | medium |
-| `flag_no_reflection_culture` | principle 16 (item 16) = `false` | medium |
+| `flag_no_customer_contact` | manifesto item 1 = `false` OR principle 1 (item 5) = `false` | high |
+| `flag_no_working_software` | manifesto item 2 = `false` AND principle 7 (item 11) = `false` | high |
+| `flag_no_sustainable_budget` | principle 8 (item 12) = `false` | medium |
+| `flag_no_self_organization` | principle 11 (item 15) = `false` | medium |
+| `flag_no_reflection_culture` | principle 12 (item 16) = `false` | medium |
 
 A `high` band combined with any flag downgrades the practical
 recommendation: the engagement can proceed, but the consultant should be
@@ -76,16 +76,13 @@ briefed on the flagged area as the first focus.
 
 ## Algorithm verification
 
-The engine has parity tests across the TypeScript (Vitest) and Rust
-(cargo test) implementations:
+The TypeScript and HTML engines are compared by `bin/test-engine-parity`:
 
 - Engine files (TypeScript): `score-grader.ts`, `manifesto-rules.ts`,
   `principles-rules.ts`, `flagged-issues.ts`.
-- Engine files (Rust): mirror module names under
-  `back-end-with-axum/src/engine/`.
+- The Axum back-end has no scoring engine.
 - Test files: `score-grader.test.ts`, `manifesto-rules.test.ts`,
-  `principles-rules.test.ts`, `flagged-issues.test.ts` (TS); equivalent
-  Rust tests.
+  `principles-rules.test.ts`, `flagged-issues.test.ts` (TS).
 - Golden fixtures: `samples/sample-assessment.json` and
   `samples/sample-grade.json`.
 

@@ -21,7 +21,7 @@ CREATE TABLE sequential_organ_failure_assessment.sequential_organ_failure_assess
     delta_sofa INT,
     mortality_band VARCHAR(10) NOT NULL DEFAULT ''
         CHECK (mortality_band IN ('low', 'moderate', 'high', 'veryHigh', 'extreme', '')),
-    sepsis3 BOOLEAN NOT NULL DEFAULT false,
+    sepsis3 BOOLEAN,
 
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
@@ -62,6 +62,6 @@ COMMENT ON COLUMN sequential_organ_failure_assessment.sequential_organ_failure_a
 COMMENT ON COLUMN sequential_organ_failure_assessment.sequential_organ_failure_assessment_grade.mortality_band IS
     'Derived mortality-risk band: low (0-6), moderate (7-9), high (10-12), veryHigh (13-14), or extreme (15-24).';
 COMMENT ON COLUMN sequential_organ_failure_assessment.sequential_organ_failure_assessment_grade.sepsis3 IS
-    'Sepsis-3 flag: true when infection is suspected and delta-SOFA is >= 2.';
+    'Sepsis-3 flag: true when infection is suspected and delta-SOFA is >= 2. Null while an answer it needs is missing.';
 COMMENT ON COLUMN sequential_organ_failure_assessment.sequential_organ_failure_assessment_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';

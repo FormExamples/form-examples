@@ -1,93 +1,113 @@
+// PCL-5 grader. Pure functions: take an `AssessmentData` object, return the
+// total score (0-80), the cluster sub-totals, whether the total reaches the
+// provisional PTSD cut-off, and whether the DSM-5 symptom pattern is met.
+//
+// The two results are the two screening methods the US National Center for PTSD
+// describes, and each stands alone:
+//   cut-off:  total of 33 or more (its suggested range is 31-33)
+//   pattern:  at least 1 B, 1 C, 2 D and 2 E items rated 2 (Moderately) or more
+// There are no published severity bands for the PCL-5, so none are given.
+//
+// A total is given only when all 20 items are answered. Before that, the cut-off
+// result is shown only once the answers so far already reach it.
+
 import type {
   AssessmentData,
-  GradingResult,
-  SeverityCategory,
   ClusterScores,
+  CutOffCategory,
+  GradingResult,
   PclItemScore
 } from './types';
 import { detectFiredRules } from './rules';
 import { detectAdditionalFlags } from './flagged-issues';
 
-const CUT_OFF = 33; // Provisional PTSD threshold
+export const CUT_OFF = 33;
+export const ITEM_COUNT = 20;
+
+/** Items rated 2 or more that the DSM-5 pattern needs from each cluster. */
+const PATTERN = { b: 1, c: 1, d: 2, e: 2 };
+const CLUSTERS = ['b', 'c', 'd', 'e'] as const;
+
+/**
+ * The item scores of each cluster.
+ */
+function clusterItems(d: AssessmentData): Record<(typeof CLUSTERS)[number], PclItemScore[]> {
+  return {
+    b: Object.values(d.clusterBIntrusion),
+    c: Object.values(d.clusterCAvoidance),
+    d: Object.values(d.clusterDNegativeAlterations),
+    e: Object.values(d.clusterEArousalReactivity)
+  };
+}
 
 function sum(items: PclItemScore[]): number {
   return items.reduce<number>((acc, v) => acc + (v ?? 0), 0);
 }
 
-function computeClusterScores(data: AssessmentData): ClusterScores {
-  return {
-    b: sum([
-      data.clusterBIntrusion.item1RepeatedDisturbingMemories,
-      data.clusterBIntrusion.item2RepeatedDisturbingDreams,
-      data.clusterBIntrusion.item3FeelingReliving,
-      data.clusterBIntrusion.item4FeelingUpsetByReminders,
-      data.clusterBIntrusion.item5StrongPhysicalReactions
-    ]),
-    c: sum([
-      data.clusterCAvoidance.item6AvoidingMemoriesThoughtsFeelings,
-      data.clusterCAvoidance.item7AvoidingExternalReminders
-    ]),
-    d: sum([
-      data.clusterDNegativeAlterations.item8TroubleRememberingImportantParts,
-      data.clusterDNegativeAlterations.item9StrongNegativeBeliefs,
-      data.clusterDNegativeAlterations.item10BlamingSelfOrOthers,
-      data.clusterDNegativeAlterations.item11StrongNegativeFeelings,
-      data.clusterDNegativeAlterations.item12LossOfInterest,
-      data.clusterDNegativeAlterations.item13FeelingDistantFromOthers,
-      data.clusterDNegativeAlterations.item14TroubleExperiencingPositiveFeelings
-    ]),
-    e: sum([
-      data.clusterEArousalReactivity.item15IrritableOrAggressive,
-      data.clusterEArousalReactivity.item16RecklessOrSelfDestructive,
-      data.clusterEArousalReactivity.item17SuperAlertOrOnGuard,
-      data.clusterEArousalReactivity.item18JumpyOrEasilyStartled,
-      data.clusterEArousalReactivity.item19DifficultyConcentrating,
-      data.clusterEArousalReactivity.item20TroubleSleeping
-    ])
-  };
-}
-
-function categorise(total: number): SeverityCategory {
-  if (total <= 20) return 'Minimal';
-  if (total <= 32) return 'Mild';
-  if (total <= 37) return 'Moderate';
-  return 'Severe';
-}
-
-function countItemsAtOrAbove(items: PclItemScore[], threshold: number): number {
-  return items.filter((v) => (v ?? 0) >= threshold).length;
+function answered(items: PclItemScore[]): number {
+  return items.filter((v) => v !== null && v !== undefined).length;
 }
 
 /**
- * DSM-5 provisional diagnosis: ≥ 1 B item, ≥ 1 C item, ≥ 2 D items, ≥ 2 E items,
- * each rated ≥ 2 (Moderately), AND total ≥ CUT_OFF.
+ * Per-cluster sums, `null` for a cluster with an unanswered item.
  */
-function meetsDsm5Pattern(data: AssessmentData, total: number): boolean {
-  if (total < CUT_OFF) return false;
-  const b = countItemsAtOrAbove(Object.values(data.clusterBIntrusion) as PclItemScore[], 2) >= 1;
-  const c = countItemsAtOrAbove(Object.values(data.clusterCAvoidance) as PclItemScore[], 2) >= 1;
-  const d =
-    countItemsAtOrAbove(Object.values(data.clusterDNegativeAlterations) as PclItemScore[], 2) >= 2;
-  const e =
-    countItemsAtOrAbove(Object.values(data.clusterEArousalReactivity) as PclItemScore[], 2) >= 2;
-  return b && c && d && e;
+export function computeClusterScores(d: AssessmentData): ClusterScores {
+  const items = clusterItems(d);
+  const score = (cluster: PclItemScore[]) =>
+    answered(cluster) === cluster.length ? sum(cluster) : null;
+  return { b: score(items.b), c: score(items.c), d: score(items.d), e: score(items.e) };
 }
 
-export function gradeAssessment(data: AssessmentData): GradingResult {
-  const clusterScores = computeClusterScores(data);
-  const totalScore = clusterScores.b + clusterScores.c + clusterScores.d + clusterScores.e;
-  const category = categorise(totalScore);
-  const probableDsm5Diagnosis = meetsDsm5Pattern(data, totalScore);
-  const firedRules = detectFiredRules(data, totalScore, category, probableDsm5Diagnosis);
-  const additionalFlags = detectAdditionalFlags(data, totalScore, probableDsm5Diagnosis);
+/**
+ * The cut-off result, or '' while an unanswered item could still change
+ * "below" to "at or above".
+ */
+export function categorise(answeredTotal: number, complete: boolean): CutOffCategory {
+  if (answeredTotal >= CUT_OFF) return 'At or above cut-off';
+  return complete ? 'Below cut-off' : '';
+}
 
+/**
+ * DSM-5 symptom pattern: `true` once met, `false` once it cannot be met, and
+ * `null` while that depends on unanswered items.
+ */
+export function meetsDsm5Pattern(d: AssessmentData): boolean | null {
+  const items = clusterItems(d);
+  const endorsed = (cluster: PclItemScore[]) => cluster.filter((v) => (v ?? 0) >= 2).length;
+  if (CLUSTERS.every((c) => endorsed(items[c]) >= PATTERN[c])) return true;
+  const possible = CLUSTERS.every(
+    (c) => endorsed(items[c]) + items[c].length - answered(items[c]) >= PATTERN[c]
+  );
+  return possible ? null : false;
+}
+
+/**
+ * Number of the 20 items answered.
+ */
+export function answeredItemCount(d: AssessmentData): number {
+  return Object.values(clusterItems(d)).reduce((acc, items) => acc + answered(items), 0);
+}
+
+export function calculatePcl5(data: AssessmentData): GradingResult {
+  const answeredTotal = Object.values(clusterItems(data)).reduce(
+    (acc, items) => acc + sum(items),
+    0
+  );
+  const answeredCount = answeredItemCount(data);
+  const complete = answeredCount === ITEM_COUNT;
+  const category = categorise(answeredTotal, complete);
+  const probableDsm5Diagnosis = meetsDsm5Pattern(data);
+  const provisional = !complete && category !== '';
   return {
-    totalScore,
+    totalScore: complete ? answeredTotal : null,
+    answeredTotal,
     category,
+    provisional,
     probableDsm5Diagnosis,
-    clusterScores,
-    firedRules,
-    additionalFlags,
+    clusterScores: computeClusterScores(data),
+    answeredCount,
+    firedRules: detectFiredRules(answeredTotal, category, provisional, probableDsm5Diagnosis),
+    additionalFlags: detectAdditionalFlags(data, category, probableDsm5Diagnosis, answeredCount),
     timestamp: new Date().toISOString()
   };
 }

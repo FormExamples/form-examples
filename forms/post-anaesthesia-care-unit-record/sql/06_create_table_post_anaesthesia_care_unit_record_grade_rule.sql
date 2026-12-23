@@ -14,7 +14,7 @@ CREATE TABLE post_anaesthesia_care_unit_record.post_anaesthesia_care_unit_record
 
     rule_id VARCHAR(40) NOT NULL,
     parameter VARCHAR(20) NOT NULL
-        CHECK (parameter IN ('activity', 'respiration', 'circulation', 'consciousness', 'oxygen-saturation', 'padss', 'readiness')),
+        CHECK (parameter IN ('activity', 'respiration', 'circulation', 'consciousness', 'padss', 'readiness', 'oxygenSaturation', 'band')),
     points INT,
     category VARCHAR(50) NOT NULL DEFAULT '',
     description VARCHAR(500) NOT NULL DEFAULT ''
@@ -43,7 +43,7 @@ COMMENT ON COLUMN post_anaesthesia_care_unit_record.post_anaesthesia_care_unit_r
 COMMENT ON COLUMN post_anaesthesia_care_unit_record.post_anaesthesia_care_unit_record_grade_rule.rule_id IS
     'Stable rule identifier (e.g. R-OXYGEN-SATURATION-2POINT-01).';
 COMMENT ON COLUMN post_anaesthesia_care_unit_record.post_anaesthesia_care_unit_record_grade_rule.parameter IS
-    'Scored parameter the rule belongs to: activity, respiration, circulation, consciousness, oxygen-saturation, padss, or readiness.';
+    'Scored parameter the rule belongs to: activity, respiration, circulation, consciousness, padss, readiness, oxygenSaturation, or band.';
 COMMENT ON COLUMN post_anaesthesia_care_unit_record.post_anaesthesia_care_unit_record_grade_rule.points IS
     'Points (0-2) contributed by this rule for its parameter.';
 COMMENT ON COLUMN post_anaesthesia_care_unit_record.post_anaesthesia_care_unit_record_grade_rule.category IS

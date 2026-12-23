@@ -1,5 +1,5 @@
-import type { FiredRule, PrinciplesItems } from './types';
-import { answerToGrade, answerToPoints } from './utils';
+import type { FiredRule, PrinciplesItems } from './types.js';
+import { answerToGrade, answerToPoints } from './utils.js';
 
 interface PrincipleSpec {
   itemNumber: number; // 5..16 in scorecard numbering; principles 1..12

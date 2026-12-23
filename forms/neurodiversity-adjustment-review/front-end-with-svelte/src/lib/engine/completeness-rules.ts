@@ -100,7 +100,7 @@ export function gradeCompleteness(r: NeurodiversityAdjustmentReview): {
         ruleId: section.ruleId,
         axis: 'completeness',
         category: 'missing-field',
-        description: `Mandatory review section missing: ${section.label}.`
+        description: `Mandatory review field missing: ${section.label}.`
       });
     }
   }

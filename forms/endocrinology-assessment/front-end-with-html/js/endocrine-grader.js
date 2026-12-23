@@ -61,7 +61,13 @@ function calculateGrades(data) {
   // Count tracked / answered fields contributed by graded axes (informational).
   const answeredCount = axisGrades.filter((g) => g.status !== '').length;
 
-  return { axisGrades, overallStatus: overall || 'normal', answeredCount, firedRules };
+  // An axis that is not graded could still be abnormal, so it blocks an overall
+  // "normal" and makes any other status a minimum.
+  const complete = answeredCount === axisRules.length;
+  const overallStatus = !complete && overall === 'normal' ? '' : overall;
+  const provisional = !complete && overallStatus !== '';
+
+  return { axisGrades, overallStatus, provisional, answeredCount, firedRules };
 }
 
 export { calculateGrades };

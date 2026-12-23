@@ -105,9 +105,26 @@ function evaluateStopbang(d) {
     });
   }
 
+  const missing = [
+    ...(sh.snoresLoudly ? [] : ['snoring']),
+    ...(sh.tiredDuringDay ? [] : ['tiredness']),
+    ...(sh.observedApnea ? [] : ['observed apnoea']),
+    ...(mh.hypertension ? [] : ['hypertension']),
+    ...((vs.bmi ?? null) === null ? ['BMI'] : []),
+    ...(age === null ? ['date of birth'] : []),
+    ...((vs.neckCircumference ?? null) === null ? ['neck circumference'] : []),
+    ...(dem.sex ? [] : ['sex'])
+  ];
+  // Unanswered items can only add points. From 5 the band is final.
+  const complete = missing.length === 0;
+  const riskLevel = stopbangRiskFromScore(score);
+
   return {
-    score,
-    riskLevel: stopbangRiskFromScore(score),
+    score: complete ? score : null,
+    partialScore: score,
+    riskLevel: complete || riskLevel !== 'low' ? riskLevel : '',
+    provisional: !complete && riskLevel === 'medium',
+    missing,
     firedRules
   };
 }

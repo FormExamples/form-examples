@@ -51,6 +51,43 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 | High     | ASA III, Mallampati III–IV, RCRI ≥ 2, STOP-BANG ≥ 5, CFS 5–6 — senior anaesthetist review, consider enhanced care                                  |
 | Critical | ASA IV–V, predicted difficult airway plus significant cardiorespiratory comorbidity, CFS ≥ 7 — MDT pre-op review, consider critical care admission |
 
+### Incomplete assessments
+
+Implements [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/). An
+unanswered question is not a normal answer.
+
+- **Scored items.** ASA: systolic and diastolic blood pressure, oxygen saturation,
+  weight, height, ischaemic heart disease, MI within 3 months, active angina, severe
+  valve dysfunction, pacemaker or ICD, stroke or TIA, recent stroke or TIA, asthma,
+  COPD, smoking status, diabetes type, diabetes control (unless there is no diabetes),
+  dialysis, chronic liver disease and Clinical Frailty Scale. RCRI: the six Lee
+  criteria. STOP-BANG: the eight questions. Mallampati class. The five Fried
+  criteria count once one of them is answered.
+- **Test results are not required** (eGFR, HbA1c, glucose, ECG, echocardiogram, FEV₁),
+  because NICE NG45 does not ask for them in every patient. They count when recorded.
+  Creatinine is the exception: it is a Lee criterion.
+- **Withheld.** While an item is unanswered, ASA I, RCRI 0, STOP-BANG 0–2, Fried "robust"
+  and composite Low are not shown: the grade or band is `''`, the score is `null`, and
+  the page says "Incomplete".
+- **Provisional.** A higher result is shown as "At least …" (`provisional`).
+- `missingItems` lists the unanswered items, and `F-INCOMPLETE` (medium) names them.
+- A clinician's final ASA grade is always shown as entered.
+
+### Safety flags that do not wait
+
+- `F-MALIGNANT-HYPERTHERMIA` (high): a family history of anaesthetic complications.
+- `F-PREVIOUS-ANAESTHETIC-ISSUE` (medium): any previous anaesthetic problem.
+- SpO₂ below 92% counts as "on room air" unless the clinician says it was not.
+- Recent COVID-19 with no day count counts as within 7 weeks.
+- A latex allergy with no severity recorded is not assumed to be mild.
+
+### Published sources for the reference personas
+
+- American Society of Anesthesiologists, _Statement on ASA Physical Status
+  Classification System_ (amended 13 December 2020): a history of MI more than 3 months
+  ago is ASA III. <https://www.asahq.org/standards-and-practice-parameters/statement-on-asa-physical-status-classification-system>
+- Lee T.H. _et al._, _Circulation_ 1999; 100:1043–9: one point for each of six criteria.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (13 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

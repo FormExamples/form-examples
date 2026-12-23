@@ -317,20 +317,20 @@ components:
         risk_category:
           type: string
           enum:
-            - draft
             - low
             - borderline
             - intermediate
             - high
-          description: "Computed risk category: draft (insufficient data), low (<5%), borderline (5-7.4%), intermediate (7.5-19.9%), high (>=20%)."
+            - ""
+          description: "Computed risk category: low (<5%), borderline (5-7.4%), intermediate (7.5-19.9%), or high (>=20%). Empty while an answer it needs is missing."
         ten_year_risk_percent:
-          type: number
+          type: [number, 'null']
           format: double
-          description: Estimated 10-year CVD risk percentage (0.0-95.0).
+          description: Estimated 10-year CVD risk percentage (0.0-95.0). Null while an answer it needs is missing.
         thirty_year_risk_percent:
-          type: number
+          type: [number, 'null']
           format: double
-          description: Estimated 30-year CVD risk percentage (0.0-95.0). Calculated as 10-year risk * 2.5, capped at 95%.
+          description: Estimated 30-year CVD risk percentage (0.0-95.0). Calculated as 10-year risk * 2.5, capped at 95%. Null while an answer it needs is missing.
         risk_category_override:
           type: [string, 'null']
           enum:
@@ -352,8 +352,6 @@ components:
         - updated_at
         - assessment_id
         - risk_category
-        - ten_year_risk_percent
-        - thirty_year_risk_percent
         - override_reason
         - graded_at
       description: 1:1 with assessment. Stores computed PREVENT risk category, 10-year and 30-year risk percentages, and optional clinician override.

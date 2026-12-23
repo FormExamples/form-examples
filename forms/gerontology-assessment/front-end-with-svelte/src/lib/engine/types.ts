@@ -43,6 +43,8 @@ export interface FunctionalAssessment {
   shoppingIADL: ADLIndependence;
   financesIADL: ADLIndependence;
   medicationManagementIADL: ADLIndependence;
+  /** Clinical Frailty Scale score, '1' to '9', as judged by the clinician. */
+  clinicalFrailtyScale: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '';
 }
 
 export interface CognitiveScreen {
@@ -150,14 +152,6 @@ export interface AssessmentData {
 
 export type CFSScore = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 
-export interface CFSRule {
-  id: string;
-  domain: string;
-  description: string;
-  score: CFSScore;
-  evaluate: (data: AssessmentData) => boolean;
-}
-
 export interface FiredRule {
   id: string;
   domain: string;
@@ -173,7 +167,8 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  cfsScore: CFSScore;
+  /** null: no clinician has recorded it. */
+  cfsScore: CFSScore | null;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

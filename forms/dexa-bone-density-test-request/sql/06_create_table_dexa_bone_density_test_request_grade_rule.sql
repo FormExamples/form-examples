@@ -8,7 +8,7 @@ CREATE TABLE dexa_bone_density_test_request.dexa_bone_density_test_request_grade
 
     dexa_bone_density_test_request_grade_id UUID NOT NULL
         REFERENCES dexa_bone_density_test_request.dexa_bone_density_test_request_grade(id) ON DELETE CASCADE,
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     axis VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (axis IN ('appropriateness', 'safety', 'completeness', 'triage', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

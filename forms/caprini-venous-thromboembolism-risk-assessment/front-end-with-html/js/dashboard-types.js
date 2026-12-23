@@ -16,13 +16,13 @@
  * the SvelteKit dashboard so the same backend payload can drive either UI
  * without translation.
  *
- * @typedef {'very-low' | 'low' | 'moderate' | 'high'} RiskBand
+ * @typedef {'' | 'very-low' | 'low' | 'moderate' | 'high'} RiskBand
  */
 
 /**
  * Recommended prophylaxis strategy emitted by the engine.
  *
- * @typedef {'early-ambulation' | 'mechanical' | 'pharmacological-or-mechanical' | 'pharmacological-plus-mechanical'} Prophylaxis
+ * @typedef {'' | 'early-ambulation' | 'mechanical' | 'pharmacological-or-mechanical' | 'pharmacological-plus-mechanical'} Prophylaxis
  */
 
 /**

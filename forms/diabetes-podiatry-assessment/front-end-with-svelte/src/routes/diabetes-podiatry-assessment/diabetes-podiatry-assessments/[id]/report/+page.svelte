@@ -4,6 +4,7 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
+    overallRiskText,
     riskLabel,
     riskColor,
     reviewPathwayLabel,
@@ -58,13 +59,16 @@
   const outcomeRows = $derived(
     result
       ? [
-          { label: 'Review interval', value: reviewIntervalLabel(result.reviewIntervalMonths) },
+          {
+            label: 'Review interval',
+            value: reviewIntervalLabel(result.reviewIntervalMonths, result.reviewPathway)
+          },
           { label: 'Referral', value: referralLabel(result.referral) || 'N/A' },
           {
             label: 'Right foot risk',
-            value: riskLabel(result.rightFootRisk) || result.rightFootRisk
+            value: riskLabel(result.rightFootRisk)
           },
-          { label: 'Left foot risk', value: riskLabel(result.leftFootRisk) || result.leftFootRisk }
+          { label: 'Left foot risk', value: riskLabel(result.leftFootRisk) }
         ]
       : []
   );
@@ -93,10 +97,11 @@
   <main class="mx-16 px-4 py-6">
     <!-- Outcome banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskColor(result.overallRisk)}">
-      <div class="text-3xl font-bold">{riskLabel(result.overallRisk)}</div>
+      <div class="text-3xl font-bold">{overallRiskText(result)}</div>
       <div class="mt-2 text-sm font-semibold">
         {reviewPathwayLabel(result.reviewPathway)} · {referralLabel(result.referral)} · {reviewIntervalLabel(
-          result.reviewIntervalMonths
+          result.reviewIntervalMonths,
+          result.reviewPathway
         )} · {statusLabel(result.status)}
       </div>
       <div class="mt-2 text-sm opacity-75">
@@ -116,8 +121,8 @@
         </p>
       {:else if result.reviewPathway === 'high-risk-review'}
         <p class="text-sm text-base-content/80">
-          High risk from previous ulceration/amputation history, renal replacement therapy, or two
-          or more combined risk factors on one foot — <strong>
+          High risk from previous ulceration or amputation, renal replacement therapy, or neuropathy
+          or arterial disease combined with another finding on one foot — <strong>
             review by the multidisciplinary foot team
           </strong>.
         </p>
@@ -127,16 +132,15 @@
             6-monthly review by the foot protection service
           </strong>.
         </p>
-      {:else if result.status === 'incomplete'}
+      {:else if result.reviewPathway === ''}
         <p class="text-sm text-base-content/80">
-          This record is <strong>incomplete</strong>: a foot is missing its neuropathy or pulses
-          test result. Complete the outstanding test(s) so the classification does not understate
-          risk.
+          No risk is given: the examination is <strong>incomplete</strong>. The flagged issues list
+          what is missing.
         </p>
       {:else}
         <p class="text-sm text-base-content/80">
-          No risk factors on either foot — <strong>annual review</strong>. A risk classification is
-          not a diagnosis.
+          No risk factors on either foot except callus alone — <strong>annual review</strong>. A
+          risk classification is not a diagnosis.
         </p>
       {/if}
     </div>

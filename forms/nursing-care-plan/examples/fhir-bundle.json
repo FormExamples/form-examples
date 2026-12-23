@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:nursing-care-plan",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:nursing-care-plan",
                   "code": "name",
                   "display": "Name"
                 }
@@ -283,18 +271,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:nursing-care-plan",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:nursing-care-plan",
                   "code": "goal_text",
                   "display": "Goal Text"
                 }
@@ -358,7 +334,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Nursing Care Plan grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Status: complete; Completeness Percent: 1"
+        "summary": "Status: complete; Completeness Percent: 1"
       }
     },
     {
@@ -486,18 +462,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:nursing-care-plan",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:nursing-care-plan",
                   "code": "intervention_text",
                   "display": "Intervention Text"
                 }
@@ -568,18 +532,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:nursing-care-plan",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [

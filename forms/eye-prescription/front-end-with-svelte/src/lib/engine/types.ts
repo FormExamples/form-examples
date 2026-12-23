@@ -225,7 +225,9 @@ export interface ClassificationResult {
   presbyopiaClass: PresbyopiaClass;
   anisometropia: number | null;
   prismPresent: boolean;
-  complexity: Exclude<Complexity, ''>;
+  complexity: Complexity;
+  /** True while a missing sphere could still raise the complexity. */
+  provisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
 }

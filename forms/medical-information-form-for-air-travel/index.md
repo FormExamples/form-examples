@@ -59,10 +59,10 @@ the overall band. The band drives the airline-medical-desk recommendation.
 
 | Band | Drivers | Recommendation |
 | --- | --- | --- |
-| `fit` | stable condition, no equipment, no recent acute event, pregnancy < 28 weeks | proceed; no medical clearance needed beyond the form |
+| `fit` | every scored question answered, stable condition, no equipment, no recent acute event, pregnancy < 28 weeks | proceed; no medical clearance needed beyond the form |
 | `fit-with-conditions` | stable chronic condition + supplemental oxygen at low flow, simple POC, or a single mobility accommodation | clear with documented conditions (oxygen flow rate, seat allocation) |
-| `requires-review` | recent surgery within 14 days, unstable angina with recent stent, late pregnancy 32–36 weeks, complex equipment, communicable disease in convalescence | submit to airline medical desk; senior physician review required |
-| `unfit-to-fly` | acute MI within 7 days, recent pneumothorax, uncontrolled seizures, infectious communicable disease, Hb < 75 g/L, late pregnancy > 36 weeks for singleton or > 32 weeks for multiple | do not fly until reassessed |
+| `requires-review` | recent surgery within 14 days, late pregnancy 28–36 weeks (24–32 multiple), complex equipment, communicable disease in convalescence, a physician who cannot decide | submit to airline medical desk; senior physician review required |
+| `unfit-to-fly` | the physician declares the passenger unfit, unstable angina, isolation required, acute MI within 7 days, recent pneumothorax, uncontrolled seizures, infectious communicable disease, Hb < 75 g/L, late pregnancy > 36 weeks for singleton or > 32 weeks for multiple | do not fly until reassessed |
 
 ## 14-step single-page wizard
 
@@ -87,16 +87,17 @@ Completed in order on one continuous page; no multi-page flow.
 
 ## Safety flags
 
-Computed independently of the fitness band. Priority: high / medium / low.
+Computed independently of the fitness band. Priority: high / medium / low. The priority of
+each flag is in [`doc/fitness-band-rules.md`](doc/fitness-band-rules.md).
 
-- **High:** acute MI within 7 days; pneumothorax within 14 days; cabin gas
+- **High:** physician declares unfit; unstable angina; isolation required; acute MI within 7 days; pneumothorax within 14 days; cabin gas
   expansion risk (recent intra-ocular / intra-cranial / intra-abdominal gas);
   uncontrolled seizures; active communicable disease; severe anaemia
   (Hb < 75 g/L); pregnancy > 36 weeks (singleton) or > 32 weeks (multiple);
   oxygen flow > 4 L/min sustained; resting SpO₂ < 85 % on room air;
   contagious infectious disease.
 - **Medium:** recent surgery 8–14 days; pulmonary embolism within 6 weeks;
-  unstable angina; uncontrolled diabetes (glucose lability with insulin);
+  uncontrolled diabetes (glucose lability with insulin);
   cabin pressure–sensitive surgical fixation; sickle-cell history; deep vein
   thrombosis risk factors stacked; cognitive impairment without escort.
 - **Low:** mobility assistance only; mild stable asthma; controlled

@@ -145,7 +145,7 @@ export function indicativeOutcomeLabel(value: IndicativeOutcome): string {
     case 'none':
       return 'No discount indicated';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 

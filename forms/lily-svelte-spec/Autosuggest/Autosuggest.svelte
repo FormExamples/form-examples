@@ -10,7 +10,7 @@
     //
     // Props:
     //   class — string, optional. Appended to the root's class list.
-    //   label — string, optional with a visible label. Accessible name of the input and the listbox.
+    //   label — string, required. Accessible name of the input and the listbox.
     //   inputId — string, optional. Put on the inner control, so a <label for> (Field's inputId) names it; label is then
     //     optional, and an empty label renders no aria-label (tasks.md P85-T24).
     //   value — string, default "". Bindable. The input's text.
@@ -46,10 +46,7 @@
     // References:
     //   - WAI-ARIA APG combobox pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
-    import { afterFormReset } from "../after-form-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
-    import { autosuggestKey, suggestionIndex } from "../autosuggest-keys";
-    import { compositeAria } from "../Field/composite-aria";
     import { warnMissingName } from "../dev-warning";
     import { untrack } from "svelte";
 
@@ -74,7 +71,7 @@
         label?: string;
         /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
         inputId?: string;
-        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby. Takes precedence over the forwarded name (tasks.md P85-T24). */
+        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby: aria-labelledby passed through the rest props lands on the root, which names nothing a screen reader stops on (tasks.md P85-T24). */
         labelledBy?: string;
         /** The input's text. Bindable. */
         value?: string;
@@ -93,8 +90,6 @@
         "label" | "value" | "suggestions" | "onInput" | "onSelect" | "placeholder" | "name"
     > = $props();
 
-    const aria = $derived(compositeAria(restProps, { label, inputId, labelledBy }));
-
     $effect(() =>
         warnMissingName(
             "Autosuggest",
@@ -111,22 +106,8 @@
     // `wanted` is what the user asked for (typing or arrowing asks for the list; Escape, choosing and blur withdraw it). The list is open only
     // when it is wanted AND there is something to show, so suggestions arriving late from a fetch open it, and an empty result closes it.
     let wanted = $state(false);
-    let field: HTMLInputElement;
-    $effect(() => {
-        if (field.form)
-            return afterFormReset(field.form, () => {
-                if (field.value !== field.defaultValue) return;
-                value = field.value;
-                onblur();
-            });
-    });
-    let list: HTMLUListElement;
-    let activeValue = $state<string>();
-    const active = $derived(suggestionIndex(suggestions, activeValue));
-    $effect(() => {
-        if (active < 0) activeValue = undefined;
-        else list.children[active]?.scrollIntoView?.({ block: "nearest" });
-    });
+    // The highlighted option's index, -1 for none. It resets on typing, choosing, Escape and blur, so Enter never picks a row from an earlier list.
+    let active = $state(-1);
     const open = $derived(wanted && suggestions.length > 0);
 
     function choose(index: number) {
@@ -135,30 +116,76 @@
         if (!suggestion) return;
         value = suggestion.value;
         wanted = false;
-        activeValue = undefined;
+        active = -1;
         onSelect?.(suggestion.value);
     }
 
     function oninput(event: Event) {
         value = (event.currentTarget as HTMLInputElement).value;
         wanted = true;
-        activeValue = undefined;
+        active = -1;
         onInput?.(value);
     }
 
     function onkeydown(event: KeyboardEvent) {
-        const action = autosuggestKey(event, suggestions.length, wanted, active);
-        if (!action) return;
-        if (action.kind !== "close" || open) event.preventDefault();
-        if (action.kind === "close") return onblur();
-        if (action.kind === "choose") return choose(active);
-        wanted = true;
-        activeValue = suggestions[action.index]?.value;
+        if (event.isComposing || event.ctrlKey || event.metaKey) return; // The key is the IME's or the browser's.
+        // Alt means something only with ArrowDown and ArrowUp (APG; tasks.md P69-T2).
+        if (event.altKey && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+        const count = suggestions.length;
+        switch (event.key) {
+            case "ArrowDown":
+                if (count === 0) return;
+                // Alt: open without moving the highlight.
+                if (event.altKey) {
+                    if (open) return;
+                    wanted = true;
+                    break;
+                }
+                // Closed: open on the first option. Open: step down, wrapping from the last to the first.
+                active = open ? (active + 1) % count : 0;
+                wanted = true;
+                break;
+            case "ArrowUp":
+                // Alt: close.
+                if (event.altKey) {
+                    if (!open) return;
+                    wanted = false;
+                    active = -1;
+                    break;
+                }
+                if (count === 0) return;
+                // Closed, or at the first option (or none): go to the last. Otherwise step up.
+                active = open && active > 0 ? active - 1 : count - 1;
+                wanted = true;
+                break;
+            // Home, End, Enter and Escape return without preventDefault when closed, so the input keeps its normal editing keys (Home moves the caret).
+            case "Home":
+                if (!open) return;
+                active = 0;
+                break;
+            case "End":
+                if (!open) return;
+                active = count - 1;
+                break;
+            case "Enter":
+                if (!open || active < 0) return;
+                choose(active);
+                break;
+            case "Escape":
+                if (!open) return;
+                wanted = false;
+                active = -1;
+                break;
+            default:
+                return;
+        }
+        // Only keys this component acted on reach here; the rest (typing, Tab) keep their native behaviour.
+        event.preventDefault();
     }
 
     function onblur() {
         wanted = false;
-        activeValue = undefined;
+        active = -1;
     }
 </script>
 
@@ -166,16 +193,15 @@
 <div
     class={["autosuggest", className]}
     {...restProps}
-    {...aria.wrapper}
 >
     <input
-        bind:this={field}
         class="autosuggest-input"
         type="text"
         role="combobox"
         autocomplete="off"
         id={inputId}
-        {...aria.control}
+        aria-labelledby={labelledBy}
+        aria-label={label || undefined}
         aria-autocomplete="list"
         aria-expanded={open}
         aria-controls={listId}
@@ -190,11 +216,11 @@
     />
     <!-- svelte-ignore a11y_no_noninteractive_element_interactions (keeps focus in the input while an option is pressed) -->
     <ul
-        bind:this={list}
         class="autosuggest-list"
         role="listbox"
         id={listId}
-        {...aria.name}
+        aria-labelledby={labelledBy}
+        aria-label={label || undefined}
         hidden={!open}
         onmousedown={(event) => event.preventDefault()}
     >

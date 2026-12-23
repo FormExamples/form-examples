@@ -23,6 +23,26 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - Moderate: Family history meets risk thresholds requiring specialist genetics input (e.g. Manchester Score 10-15)
   - High: Family history meets testing thresholds (e.g. Manchester Score ≥ 15, known pathogenic variant, early-onset cancers)
 
+**Level.** The risk level is the highest severity of any fired rule. The Manchester score
+uses the published combined BRCA1 and BRCA2 points (see
+[`doc/scoring-rules.md`](../doc/scoring-rules.md)). It is a lower bound, because the form
+does not ask for breast cancer from age 50, or ovarian or prostate cancer from age 60.
+
+**Incomplete assessments.** Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer. "Low" needs
+every answer in `missingRiskAnswers` (the rules module): personal cancer history and
+multiple primaries, whether each parent, grandparent and listed relative has had cancer,
+with the type and age of each cancer, Ashkenazi Jewish ancestry, all twelve Manchester counts
+(0 when there is none) and all five Revised Bethesda criteria. "Unknown" is an accepted
+answer for a relative. PREMM5 and Tyrer-Cuzick come from external tools and are optional. An
+empty list of siblings, children, aunts, uncles or cousins cannot be told from an
+unanswered one, so it is not reported.
+
+While an answer is missing, "low" is withheld (`''`, shown as "Incomplete") and "moderate" is
+marked "at least" (`provisional`). `manchesterScore` and `bethesdaMet` are `null` until
+their own inputs are complete; `manchesterMinimum` and `bethesdaMinimum` hold the result so
+far, and rules and flags use them. The low-priority flag `FLAG-INCOMPLETE-001` names the
+missing answers.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

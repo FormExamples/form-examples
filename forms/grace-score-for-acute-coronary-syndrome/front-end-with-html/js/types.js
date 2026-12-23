@@ -19,7 +19,7 @@
  * @typedef {'I' | 'II' | 'III' | 'IV' | ''} KillipClass
  * @typedef {'mg/dL' | 'umol/L' | ''} CreatinineUnit
  * @typedef {'yes' | 'no' | ''} YesNo
- * @typedef {'low' | 'intermediate' | 'high'} RiskBand
+ * @typedef {'' | 'low' | 'intermediate' | 'high'} RiskBand  - '' = withheld, not enough answers
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -116,9 +116,11 @@
  * @property {number} arrestPoints
  * @property {number} stPoints
  * @property {number} enzymePoints
- * @property {number} gracePoints
+ * @property {number | null} gracePoints   - null until all eight variables are answered
+ * @property {number} minimumScore         - unanswered variables at their fewest points
+ * @property {boolean} complete
+ * @property {boolean} provisional         - incomplete, but the category is already above Low
  * @property {RiskBand} inHospitalMortalityBand
- * @property {RiskBand} sixMonthMortalityBand
  * @property {RiskBand} riskCategory
  * @property {string} invasiveStrategy
  * @property {FiredContributor[]} firedContributors
@@ -173,17 +175,31 @@ function riskCategoryLabel(band) {
     case 'low': return 'Low risk';
     case 'intermediate': return 'Intermediate risk';
     case 'high': return 'High risk';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
-/** Short band label (in-hospital / 6-month cells). */
+/** The total as shown: final, a lower limit, or not yet available. */
+function scoreText(grade) {
+  if (grade.complete) return `${grade.gracePoints} points`;
+  return grade.provisional ? `At least ${grade.minimumScore} points` : 'No total yet';
+}
+
+/** The category as shown. One that unanswered variables can still raise is "at least". */
+function riskText(grade) {
+  const label = riskCategoryLabel(grade.riskCategory);
+  return grade.provisional && grade.riskCategory !== 'high'
+    ? `At least ${label.toLowerCase()}`
+    : label;
+}
+
+/** Short band label. */
 function bandLabel(band) {
   switch (band) {
     case 'low': return 'Low';
     case 'intermediate': return 'Intermediate';
     case 'high': return 'High';
-    default: return 'N/A';
+    default: return 'Incomplete';
   }
 }
 
@@ -263,4 +279,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, riskCategoryLabel, bandLabel, riskCategoryClass, clinicianRoleLabel, careSettingLabel, presentationTypeLabel, sexLabel, killipClassLabel, priorityLabel };
+export { emptyAssessment, riskCategoryLabel, bandLabel, scoreText, riskText, riskCategoryClass, clinicianRoleLabel, careSettingLabel, presentationTypeLabel, sexLabel, killipClassLabel, priorityLabel };

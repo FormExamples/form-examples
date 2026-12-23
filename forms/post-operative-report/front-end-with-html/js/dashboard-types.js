@@ -9,7 +9,7 @@
  * Clavien-Dindo classification grade — match the strings emitted by the
  * scoring engine. Used both as filter values and as the badge label.
  *
- * @typedef {'Grade 0' | 'Grade I' | 'Grade II' | 'Grade IIIa' | 'Grade IIIb' | 'Grade IVa' | 'Grade IVb' | 'Grade V'} ClavienDindoGrade
+ * @typedef {'Grade 0' | 'Grade I' | 'Grade II' | 'Grade IIIa' | 'Grade IIIb' | 'Grade IVa' | 'Grade IVb' | 'Grade V' | ''} ClavienDindoGrade
  */
 
 /**

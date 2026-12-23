@@ -15,8 +15,9 @@ import { dlqiCategory } from './utils';
  *   21-30 = Extremely large effect on patient's life
  */
 export function calculateDLQI(data: AssessmentData): {
-  dlqiScore: number;
+  dlqiScore: number | null;
   dlqiCategoryLabel: string;
+  answeredCount: number;
   firedRules: FiredRule[];
 } {
   const firedRules: FiredRule[] = [];
@@ -24,25 +25,31 @@ export function calculateDLQI(data: AssessmentData): {
 
   const scores: (number | null)[] = [q.q1, q.q2, q.q3, q.q4, q.q5, q.q6, q.q7, q.q8, q.q9, q.q10];
 
-  let dlqiScore = 0;
+  let answeredTotal = 0;
+  let answeredCount = 0;
 
   for (let i = 0; i < scores.length; i++) {
     const score = scores[i];
-    if (score !== null && score > 0) {
-      const question = dlqiQuestions[i];
-      firedRules.push({
-        id: question.id,
-        domain: question.domain,
-        description: question.text,
-        score
-      });
-      dlqiScore += score;
-    } else if (score !== null) {
-      dlqiScore += score;
-    }
+    if (score === null || score === undefined) continue;
+    answeredCount++;
+    answeredTotal += score;
+    if (score === 0) continue;
+    const question = dlqiQuestions[i];
+    firedRules.push({
+      id: question.id,
+      domain: question.domain,
+      description: question.text,
+      score
+    });
   }
 
-  const dlqiCategoryLabel = dlqiCategory(dlqiScore);
-
-  return { dlqiScore, dlqiCategoryLabel, firedRules };
+  // The Cardiff instructions score one unanswered question as 0 and do not
+  // score a questionnaire with two or more unanswered.
+  const scorable = answeredCount >= scores.length - 1;
+  return {
+    dlqiScore: scorable ? answeredTotal : null,
+    dlqiCategoryLabel: scorable ? dlqiCategory(answeredTotal) : '',
+    answeredCount,
+    firedRules
+  };
 }

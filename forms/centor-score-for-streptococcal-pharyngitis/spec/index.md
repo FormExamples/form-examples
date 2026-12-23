@@ -83,8 +83,8 @@ coughAbsentPoint      = coughAbsent == 'yes'                 ? 1 : 0
 
 centorScore = tonsillarExudatePoint + tenderNodesPoint + feverPoint + coughAbsentPoint  // 0..4
 
-ageModifier = patientAge == null           ? 0
-            : patientAge >= 3 && patientAge <= 14 ? +1
+ageModifier = patientAge == null || patientAge < 3 ? null
+            : patientAge <= 14                    ? +1
             : patientAge >= 45                    ? -1
             : 0                                    // 15..44
 
@@ -98,9 +98,23 @@ riskBand = mcIsaacScore <= 1 ? 'low'
 - The fever criterion scores when either the yes/no flag is `'yes'` **or** a
   measured temperature exceeds 38 °C, so the tool works at the bedside with or
   without a thermometer.
-- A missing age (`patientAge == null`) applies a modifier of 0 (the adult
-  15–44 default) and raises a data-completeness flag; the McIsaac adjustment is
-  then absent.
+- **Source.** McIsaac WJ et al., *CMAJ* 1998;158:75–83 (four criteria plus the age
+  modifier from 3 years), with the 0–1 / 2–3 / 4 or more grouping as given at
+  <https://www.mdcalc.com/calc/104/centor-score-modified-mcisaac-strep-pharyngitis>.
+- **Incomplete assessments.** An unanswered criterion has no point (`null`, shown
+  "—"); it is not a "no". Fever is answered by the question or by a measured
+  temperature. `centorScore` is `null` while a criterion is unanswered. While a
+  criterion or the age is missing, the engine works out the lowest McIsaac score
+  still possible: a missing criterion counts 0, a missing age −1.
+  - At 1 or less, "low" is withheld: `mcIsaacScore = null`, `riskBand = ''`,
+    shown "Incomplete". The antimicrobial-stewardship flag does not fire, so a
+    blank answer never leads to "no swab, no antibiotic".
+  - At 2 or more, the band stands, marked provisional ("At least").
+
+  `complete` is false in both cases. See
+  [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md).
+- **Under 3 years.** McIsaac gives no modifier under 3, so no McIsaac score or band
+  is given (shown "Not scored (under 3 years)") and an out-of-scope flag is raised.
 - The original Centor total is retained; banding uses the McIsaac score.
 
 ## 5. Flagged issues (red flags)
@@ -118,10 +132,13 @@ Emitted independently of the total, each with a priority:
 - **Testing consideration** (medium) — `mcIsaacScore` is 2 or 3: consider a
   rapid antigen detection test or throat swab; treat only if positive or
   clinically indicated.
-- **Antimicrobial stewardship** (low) — `mcIsaacScore <= 1`: low probability;
+- **Antimicrobial stewardship** (low) — a complete `mcIsaacScore <= 1`: low
+  probability;
   avoid antibiotics and a swab, give self-care and safety-netting advice.
+- **Age out of scope** (medium) — `patientAge < 3`: no score is given; assess
+  clinically.
 - **Incomplete assessment** (low) — a criterion input or `patientAge` is
-  missing: the score may be inaccurate; complete the assessment.
+  missing: names what is missing; complete the assessment.
 
 ## 6. Inputs and outputs
 
@@ -133,14 +150,15 @@ and time fields default to `null`.
 
 ```ts
 {
-  tonsillarExudatePoint: 0 | 1;
-  tenderNodesPoint: 0 | 1;
-  feverPoint: 0 | 1;
-  coughAbsentPoint: 0 | 1;
-  centorScore: 0 | 1 | 2 | 3 | 4;
-  ageModifier: -1 | 0 | 1;
-  mcIsaacScore: number; // -1..5
-  riskBand: 'low' | 'moderate' | 'high';
+  tonsillarExudatePoint: 0 | 1 | null;   // null: unanswered
+  tenderNodesPoint: 0 | 1 | null;
+  feverPoint: 0 | 1 | null;
+  coughAbsentPoint: 0 | 1 | null;
+  centorScore: 0 | 1 | 2 | 3 | 4 | null;
+  ageModifier: -1 | 0 | 1 | null;        // null: age missing or under 3
+  mcIsaacScore: number | null;           // -1..5; null while withheld
+  riskBand: 'low' | 'moderate' | 'high' | '';
+  complete: boolean;                     // false: any score given is a lower bound
   firedCriteria: FiredCriterion[];
   flaggedIssues: FlaggedIssue[];
 }

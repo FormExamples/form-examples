@@ -1,4 +1,4 @@
-import type { EligibilityRuleDefinition } from './types';
+import type { AssessmentData, EligibilityRuleDefinition } from './types';
 
 /**
  * Absolute contraindications - these make a patient ineligible for semaglutide.
@@ -116,3 +116,55 @@ export const bmiThresholds = {
     description: 'No BMI threshold for cardiovascular risk reduction'
   }
 };
+
+/**
+ * A weight-related comorbidity recorded in the form: cardiovascular disease, or
+ * treatment for high blood pressure, high lipids or diabetes.
+ */
+export function hasRecordedComorbidity(d: AssessmentData): boolean {
+  const cv = d.cardiovascularRisk;
+  const m = d.currentMedications;
+  return (
+    [
+      cv.previousMI,
+      cv.heartFailure,
+      cv.peripheralVascularDisease,
+      cv.cerebrovascularDisease
+    ].includes('yes') ||
+    m.insulinTherapy === 'yes' ||
+    m.sulfonylureas === 'yes' ||
+    m.otherDiabetesMedications.length > 0 ||
+    m.antihypertensives.length > 0 ||
+    m.lipidLowering.length > 0
+  );
+}
+
+/**
+ * The answers "Eligible" needs and does not have. Pregnancy and breastfeeding
+ * are not asked of men; height and weight are needed only for weight management.
+ */
+export function unansweredEligibilityItems(d: AssessmentData): string[] {
+  const cs = d.contraindicationsScreening;
+  const items: [string, string | number | null][] = [
+    ['primary indication', d.indicationGoals.primaryIndication],
+    ['personal history of medullary thyroid carcinoma', cs.personalHistoryMTC],
+    ['family history of medullary thyroid carcinoma', cs.familyHistoryMTC],
+    ['MEN2 syndrome', cs.men2Syndrome],
+    ['pancreatitis', cs.pancreatitisHistory],
+    ['severe gastrointestinal disease', cs.severeGIDisease],
+    ['type 1 diabetes', cs.type1Diabetes],
+    ['severe diabetic retinopathy', cs.diabeticRetinopathySevere],
+    ['semaglutide allergy', cs.allergySemaglutide],
+    ['gastroparesis', d.gastrointestinalHistory.gastroparesis],
+    ['gallstones', d.gastrointestinalHistory.gallstoneHistory],
+    ['eating disorder', d.mentalHealthScreening.eatingDisorderHistory],
+    ['suicidal ideation', d.mentalHealthScreening.suicidalIdeation]
+  ];
+  if (d.demographics.sex !== 'male') {
+    items.push(['pregnancy', cs.pregnancyPlanned], ['breastfeeding', cs.breastfeeding]);
+  }
+  if (d.indicationGoals.primaryIndication === 'weight-management') {
+    items.push(['height', d.bodyComposition.heightCm], ['weight', d.bodyComposition.weightKg]);
+  }
+  return items.filter(([, value]) => value === '' || value === null).map(([label]) => label);
+}

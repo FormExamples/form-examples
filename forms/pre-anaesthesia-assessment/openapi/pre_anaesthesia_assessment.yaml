@@ -502,6 +502,26 @@ components:
             - "no"
             - ""
           description: Documented history of previous difficult intubation.
+        previous_anaesthetic_issues:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient has had problems with an anaesthetic before (yes, no, or empty string if unanswered).
+        previous_anaesthetic_issues_details:
+          type: string
+          description: Details of any earlier problems with an anaesthetic.
+        family_history_anaesthetic_complications:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a relative has had complications of an anaesthetic (yes, no, or empty string if unanswered).
+        family_history_anaesthetic_complications_details:
+          type: string
+          description: Details of any complications of an anaesthetic in a relative.
         stopbang_snoring:
           type: string
           enum:
@@ -2213,6 +2233,10 @@ components:
         - beard
         - upper_lip_bite_test
         - prior_difficult_intubation
+        - previous_anaesthetic_issues
+        - previous_anaesthetic_issues_details
+        - family_history_anaesthetic_complications
+        - family_history_anaesthetic_complications_details
         - stopbang_snoring
         - stopbang_tired
         - stopbang_observed_apnoea

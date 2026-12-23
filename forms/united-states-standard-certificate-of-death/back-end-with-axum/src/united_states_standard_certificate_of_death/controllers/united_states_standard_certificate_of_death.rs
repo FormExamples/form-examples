@@ -64,6 +64,7 @@ pub struct Params {
     #[serde(default)]
     pub state_of_residence: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub cause_id_condition: Option<String>,
     #[serde(default)]
     pub cause_id_interval: Option<String>,
@@ -76,26 +77,32 @@ pub struct Params {
     #[serde(default)]
     pub pregnancy_status: Option<String>,
     #[serde(default)]
+    #[validate(custom(function = "plausible_date"))]
     pub injury_date: Option<Date>,
     #[serde(default)]
     pub injury_time: Option<Time>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub injury_place: Option<String>,
     #[serde(default)]
     pub injury_at_work: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub injury_location: Option<String>,
     #[serde(default)]
     pub transportation_injury_role: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub funeral_director_name: Option<String>,
     #[serde(default)]
     pub funeral_director_license_number: Option<String>,
     #[serde(default)]
     pub disposition_method: Option<String>,
     #[serde(default)]
+    #[validate(custom(function = "plausible_date"))]
     pub disposition_date: Option<Date>,
     #[serde(default)]
+    #[validate(custom(function = "plausible_date"))]
     pub filed_date: Option<Date>,
     #[serde(default)]
     pub certified_copies_requested: Option<i32>,
@@ -104,6 +111,7 @@ pub struct Params {
     #[serde(default)]
     pub requester_identity_verified: Option<String>,
     #[serde(default)]
+    #[validate(range(min = -999999.99, max = 999999.99))]
     pub fee_paid_in_usd: Option<f64>,
 }
 

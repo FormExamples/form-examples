@@ -43,7 +43,6 @@
     // References:
     //   - WAI-ARIA Menu Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/menu/
 
-    import { disabledActivation } from "../Button/disabled-activation";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -56,10 +55,6 @@
         children: Snippet;
         /** Additional HTML attributes */
     } & Omit<SvelteHTMLElements["div"], "children"> = $props();
-
-    const disabled = $derived(
-        restProps["aria-disabled"] === true || restProps["aria-disabled"] === "true",
-    );
 </script>
 
 <!-- ContextMenuItem: a menu item for use in a context (right-click) menu -->
@@ -68,7 +63,6 @@
     role="menuitem"
     tabindex="-1"
     {...restProps}
-    {...disabled ? disabledActivation(restProps) : {}}
 >
     {@render children?.()}
 </div>

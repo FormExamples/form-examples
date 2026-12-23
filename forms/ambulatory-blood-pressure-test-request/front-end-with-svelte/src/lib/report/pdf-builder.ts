@@ -7,7 +7,8 @@ import {
   testTypeLabel,
   indicationLabel,
   formatBloodPressure,
-  calculateAge
+  calculateAge,
+  atLeast
 } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(data: AbpmRequest, result: GradingResult): TDocumentDefinitions {
@@ -59,9 +60,12 @@ export function buildPdfDocument(data: AbpmRequest, result: GradingResult): TDoc
             [
               field(
                 'A · Appropriateness',
-                `${result.appropriatenessScore}/9 — ${appropriatenessBandLabel(result.appropriatenessBand)}`
+                `${result.appropriatenessScore ?? '–'}/9 — ${appropriatenessBandLabel(result.appropriatenessBand)}`
               ),
-              field('B · Suitability', suitabilityBandLabel(result.suitabilityBand))
+              field(
+                'B · Suitability',
+                atLeast(suitabilityBandLabel(result.suitabilityBand), result.provisional)
+              )
             ],
             [
               field('C · Completeness', `${result.completenessPercent}%`),

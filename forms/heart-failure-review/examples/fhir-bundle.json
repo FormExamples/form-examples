@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:heart-failure-review",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:heart-failure-review",
                   "code": "name",
                   "display": "Name"
                 }
@@ -259,7 +247,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Heart Failure Review grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Nyha Status: stable; Medication Optimisation Status: optimised; Review Status: complete; Indicated Pillars: 1; Prescribed Pillars: 1; Missing Pillars: Example Missing Pillars; Completeness Score: 5"
+        "summary": "Nyha Status: stable; Medication Optimisation Status: optimised; Review Status: complete; Indicated Pillars: 1; Prescribed Pillars: 1; Missing Pillars: Example Missing Pillars; Completeness Score: 5"
       }
     },
     {

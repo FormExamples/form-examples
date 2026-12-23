@@ -1,8 +1,8 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  childPughClassLabel,
-  surgicalRiskLabel,
+  classText,
+  prognosisText,
   priorityLabel,
   careSettingLabel,
   clinicianRoleLabel,
@@ -12,7 +12,7 @@ import {
   ascitesLabel,
   encephalopathyLabel,
   formatPoint,
-  formatScore
+  scoreText
 } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
@@ -43,14 +43,14 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `Child-Pugh ${formatScore(result.childPughScore, result.complete)} — ${childPughClassLabel(result.childPughClass)}`,
+        text: `Child-Pugh score: ${scoreText(result)} — ${classText(result)}`,
         fontSize: 22,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `~1-year survival ${result.oneYearSurvival} · ~2-year survival ${result.twoYearSurvival} · peri-operative risk ${surgicalRiskLabel(result.surgicalRisk)}`,
+        text: prognosisText(result),
         fontSize: 11,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -133,7 +133,7 @@ export function buildPdfDocument(
               { text: 'Child-Pugh total', fontSize: 9, bold: true },
               { text: '', fontSize: 9 },
               {
-                text: formatScore(result.childPughScore, result.complete),
+                text: scoreText(result),
                 fontSize: 9,
                 bold: true
               }

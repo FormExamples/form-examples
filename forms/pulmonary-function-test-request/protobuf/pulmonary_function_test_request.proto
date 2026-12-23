@@ -83,8 +83,10 @@ message PulmonaryFunctionTestRequest {
   bool recent_respiratory_infection = 21;  // BOOLEAN
   bool recent_mi_or_eye_abdominal_surgery = 22;  // BOOLEAN
   bool suspected_active_tuberculosis = 23;  // BOOLEAN
-  PulmonaryFunctionTestRequestUrgencyEnum urgency = 24;  // VARCHAR(15)
-  string supervising_consultant = 25;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 26;  // VARCHAR(255) — max 255 chars
-  string notes = 27;  // VARCHAR(1000) — max 1000 chars
+  bool haemoptysis = 24;  // BOOLEAN
+  bool screen_complete = 25;  // BOOLEAN
+  PulmonaryFunctionTestRequestUrgencyEnum urgency = 26;  // VARCHAR(15)
+  string supervising_consultant = 27;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 28;  // VARCHAR(255) — max 255 chars
+  string notes = 29;  // VARCHAR(1000) — max 1000 chars
 }

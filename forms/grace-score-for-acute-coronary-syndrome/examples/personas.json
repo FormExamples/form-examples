@@ -10,7 +10,7 @@
   "personas": [
     {
       "name": "low-risk",
-      "description": "45-year-old with normal haemodynamics, normal creatinine, Killip I and no high-risk features: GRACE 75 — low in-hospital and 6-month mortality risk.",
+      "description": "45-year-old with normal haemodynamics, normal creatinine, Killip I and no high-risk features: GRACE 75 — low in-hospital mortality risk.",
       "state": {
         "context": {
           "clinicianName": "",
@@ -54,8 +54,10 @@
         "stPoints": 0,
         "enzymePoints": 0,
         "gracePoints": 75,
+        "minimumScore": 75,
+        "complete": true,
+        "provisional": false,
         "inHospitalMortalityBand": "low",
-        "sixMonthMortalityBand": "low",
         "riskCategory": "low",
         "invasiveStrategy": "Selective invasive strategy: non-invasive testing for ischaemia first, with angiography if positive.",
         "firedContributors": [
@@ -99,7 +101,7 @@
             "variable": "band",
             "points": 0,
             "category": "risk-band",
-            "description": "GRACE 75 — in-hospital low, 6-month low; overall low (worse band)."
+            "description": "GRACE 75 — in-hospital mortality risk low"
           }
         ],
         "flaggedIssues": []
@@ -151,8 +153,10 @@
         "stPoints": 0,
         "enzymePoints": 0,
         "gracePoints": 117,
+        "minimumScore": 117,
+        "complete": true,
+        "provisional": false,
         "inHospitalMortalityBand": "intermediate",
-        "sixMonthMortalityBand": "intermediate",
         "riskCategory": "intermediate",
         "invasiveStrategy": "Invasive strategy: coronary angiography within 72 hours.",
         "firedContributors": [
@@ -196,7 +200,7 @@
             "variable": "band",
             "points": 0,
             "category": "risk-band",
-            "description": "GRACE 117 — in-hospital intermediate, 6-month intermediate; overall intermediate (worse band)."
+            "description": "GRACE 117 — in-hospital mortality risk intermediate"
           }
         ],
         "flaggedIssues": []
@@ -248,8 +252,10 @@
         "stPoints": 28,
         "enzymePoints": 14,
         "gracePoints": 309,
+        "minimumScore": 309,
+        "complete": true,
+        "provisional": false,
         "inHospitalMortalityBand": "high",
-        "sixMonthMortalityBand": "high",
         "riskCategory": "high",
         "invasiveStrategy": "Early invasive strategy: coronary angiography within 24 hours, with senior cardiology review.",
         "firedContributors": [
@@ -314,15 +320,15 @@
             "variable": "band",
             "points": 0,
             "category": "risk-band",
-            "description": "GRACE 309 — in-hospital high, 6-month high; overall high (worse band)."
+            "description": "GRACE 309 — in-hospital mortality risk high"
           }
         ],
         "flaggedIssues": [
           {
             "id": "F-HIGH-RISK-CATEGORY-001",
-            "category": "high-risk-category",
+            "category": "high-risk-early-angiography",
             "priority": "high",
-            "description": "High GRACE risk category — increased in-hospital and 6-month mortality",
+            "description": "High GRACE risk category — increased in-hospital mortality",
             "suggestedAction": "Recommend an early invasive strategy: coronary angiography within 24 hours, with senior cardiology review."
           },
           {
@@ -334,7 +340,7 @@
           },
           {
             "id": "F-KILLIP-CLASS-001",
-            "category": "heart-failure",
+            "category": "killip-2-plus",
             "priority": "high",
             "description": "Killip class III — clinical heart failure to cardiogenic shock",
             "suggestedAction": "Escalate: assess perfusion and oxygenation, treat heart failure, and involve critical care as needed."
@@ -355,10 +361,458 @@
           },
           {
             "id": "F-ST-DEVIATION-001",
-            "category": "st-deviation",
+            "category": "st-segment-deviation",
             "priority": "medium",
             "description": "ST-segment deviation on the admission ECG — dynamic ischaemia",
             "suggestedAction": "Repeat the ECG, expedite review, and treat as high-risk ischaemia."
+          }
+        ]
+      }
+    },
+    {
+      "name": "worked-case-killip-ii-nstemi",
+      "description": "Worked by hand from the Granger 2003 in-hospital point table: age 65 (58), heart rate 100 (15), systolic BP 99 (53), creatinine 1.0 mg/dL (7), Killip II (20), no arrest (0), ST deviation (28), raised enzymes (14) = 195, High.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "presentationType": "nstemi"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 65,
+          "sex": "male"
+        },
+        "haemodynamics": {
+          "heartRate": 100,
+          "systolicBloodPressure": 99
+        },
+        "renal": {
+          "serumCreatinine": 1,
+          "serumCreatinineUnit": "mg/dL"
+        },
+        "heartFailure": {
+          "killipClass": "II"
+        },
+        "highRiskFeatures": {
+          "cardiacArrestAtAdmission": "no",
+          "stSegmentDeviation": "yes",
+          "elevatedCardiacEnzymes": "yes"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "agePoints": 58,
+        "heartRatePoints": 15,
+        "sbpPoints": 53,
+        "creatininePoints": 7,
+        "killipPoints": 20,
+        "arrestPoints": 0,
+        "stPoints": 28,
+        "enzymePoints": 14,
+        "gracePoints": 195,
+        "minimumScore": 195,
+        "complete": true,
+        "provisional": false,
+        "inHospitalMortalityBand": "high",
+        "riskCategory": "high",
+        "invasiveStrategy": "Early invasive strategy: coronary angiography within 24 hours, with senior cardiology review.",
+        "firedContributors": [
+          {
+            "id": "R-AGE-01",
+            "variable": "age",
+            "points": 58,
+            "category": "grace-variable",
+            "description": "Age band 60–69 years"
+          },
+          {
+            "id": "R-HEART-RATE-01",
+            "variable": "heart-rate",
+            "points": 15,
+            "category": "grace-variable",
+            "description": "Heart rate band 90–109 beats/min"
+          },
+          {
+            "id": "R-SYSTOLIC-BLOOD-PRESSURE-01",
+            "variable": "systolic-blood-pressure",
+            "points": 53,
+            "category": "grace-variable",
+            "description": "Systolic BP band 80–99 mmHg (inverse weight)"
+          },
+          {
+            "id": "R-CREATININE-01",
+            "variable": "creatinine",
+            "points": 7,
+            "category": "grace-variable",
+            "description": "Serum creatinine band 0.8–1.19 mg/dL"
+          },
+          {
+            "id": "R-KILLIP-01",
+            "variable": "killip",
+            "points": 20,
+            "category": "grace-variable",
+            "description": "Killip class II"
+          },
+          {
+            "id": "R-ST-DEVIATION-01",
+            "variable": "st-deviation",
+            "points": 28,
+            "category": "grace-variable",
+            "description": "ST-segment deviation on admission ECG"
+          },
+          {
+            "id": "R-ELEVATED-ENZYMES-01",
+            "variable": "elevated-enzymes",
+            "points": 14,
+            "category": "grace-variable",
+            "description": "Elevated cardiac enzymes / troponin"
+          },
+          {
+            "id": "R-BAND-01",
+            "variable": "band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "GRACE 195 — in-hospital mortality risk high"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HIGH-RISK-CATEGORY-001",
+            "category": "high-risk-early-angiography",
+            "priority": "high",
+            "description": "High GRACE risk category — increased in-hospital mortality",
+            "suggestedAction": "Recommend an early invasive strategy: coronary angiography within 24 hours, with senior cardiology review."
+          },
+          {
+            "id": "F-KILLIP-CLASS-001",
+            "category": "killip-2-plus",
+            "priority": "high",
+            "description": "Killip class II — clinical heart failure to cardiogenic shock",
+            "suggestedAction": "Escalate: assess perfusion and oxygenation, treat heart failure, and involve critical care as needed."
+          },
+          {
+            "id": "F-ST-DEVIATION-001",
+            "category": "st-segment-deviation",
+            "priority": "medium",
+            "description": "ST-segment deviation on the admission ECG — dynamic ischaemia",
+            "suggestedAction": "Repeat the ECG, expedite review, and treat as high-risk ischaemia."
+          }
+        ]
+      }
+    },
+    {
+      "name": "creatinine-70-umol",
+      "description": "Creatinine 70 µmol/L is 0.79 mg/dL, in the 0.4–0.79 band (4 points). Age 70 (75), heart rate 65 (3), systolic BP 145 (24), Killip I = 106: Low on the in-hospital limits, where the 6-month limits gave Intermediate.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "presentationType": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 70,
+          "sex": "female"
+        },
+        "haemodynamics": {
+          "heartRate": 65,
+          "systolicBloodPressure": 145
+        },
+        "renal": {
+          "serumCreatinine": 70,
+          "serumCreatinineUnit": "umol/L"
+        },
+        "heartFailure": {
+          "killipClass": "I"
+        },
+        "highRiskFeatures": {
+          "cardiacArrestAtAdmission": "no",
+          "stSegmentDeviation": "no",
+          "elevatedCardiacEnzymes": "no"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "agePoints": 75,
+        "heartRatePoints": 3,
+        "sbpPoints": 24,
+        "creatininePoints": 4,
+        "killipPoints": 0,
+        "arrestPoints": 0,
+        "stPoints": 0,
+        "enzymePoints": 0,
+        "gracePoints": 106,
+        "minimumScore": 106,
+        "complete": true,
+        "provisional": false,
+        "inHospitalMortalityBand": "low",
+        "riskCategory": "low",
+        "invasiveStrategy": "Selective invasive strategy: non-invasive testing for ischaemia first, with angiography if positive.",
+        "firedContributors": [
+          {
+            "id": "R-AGE-01",
+            "variable": "age",
+            "points": 75,
+            "category": "grace-variable",
+            "description": "Age band 70–79 years"
+          },
+          {
+            "id": "R-HEART-RATE-01",
+            "variable": "heart-rate",
+            "points": 3,
+            "category": "grace-variable",
+            "description": "Heart rate band 50–69 beats/min"
+          },
+          {
+            "id": "R-SYSTOLIC-BLOOD-PRESSURE-01",
+            "variable": "systolic-blood-pressure",
+            "points": 24,
+            "category": "grace-variable",
+            "description": "Systolic BP band 140–159 mmHg (inverse weight)"
+          },
+          {
+            "id": "R-CREATININE-01",
+            "variable": "creatinine",
+            "points": 4,
+            "category": "grace-variable",
+            "description": "Serum creatinine band 0.4–0.79 mg/dL"
+          },
+          {
+            "id": "R-KILLIP-01",
+            "variable": "killip",
+            "points": 0,
+            "category": "grace-variable",
+            "description": "Killip class I"
+          },
+          {
+            "id": "R-BAND-01",
+            "variable": "band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "GRACE 106 — in-hospital mortality risk low"
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "partly-answered-at-least-intermediate",
+      "description": "Age 82 (91), heart rate 95 (15) and creatinine 120 with no unit: at least 91 + 15 + 1 = 107 would be Low; systolic BP 165 (10) makes it 117, so at least Intermediate, with five variables still missing. The creatinine value without a unit is not read.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "presentationType": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 82,
+          "sex": ""
+        },
+        "haemodynamics": {
+          "heartRate": 95,
+          "systolicBloodPressure": 165
+        },
+        "renal": {
+          "serumCreatinine": 120,
+          "serumCreatinineUnit": ""
+        },
+        "heartFailure": {
+          "killipClass": ""
+        },
+        "highRiskFeatures": {
+          "cardiacArrestAtAdmission": "",
+          "stSegmentDeviation": "",
+          "elevatedCardiacEnzymes": ""
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "agePoints": 91,
+        "heartRatePoints": 15,
+        "sbpPoints": 10,
+        "creatininePoints": 0,
+        "killipPoints": 0,
+        "arrestPoints": 0,
+        "stPoints": 0,
+        "enzymePoints": 0,
+        "gracePoints": null,
+        "minimumScore": 117,
+        "complete": false,
+        "provisional": true,
+        "inHospitalMortalityBand": "intermediate",
+        "riskCategory": "intermediate",
+        "invasiveStrategy": "Invasive strategy: coronary angiography within 72 hours. Provisional: the variables not yet recorded may raise the risk category.",
+        "firedContributors": [
+          {
+            "id": "R-AGE-01",
+            "variable": "age",
+            "points": 91,
+            "category": "grace-variable",
+            "description": "Age band 80–89 years"
+          },
+          {
+            "id": "R-HEART-RATE-01",
+            "variable": "heart-rate",
+            "points": 15,
+            "category": "grace-variable",
+            "description": "Heart rate band 90–109 beats/min"
+          },
+          {
+            "id": "R-SYSTOLIC-BLOOD-PRESSURE-01",
+            "variable": "systolic-blood-pressure",
+            "points": 10,
+            "category": "grace-variable",
+            "description": "Systolic BP band 160–199 mmHg (inverse weight)"
+          },
+          {
+            "id": "R-CREATININE-01",
+            "variable": "creatinine",
+            "points": 0,
+            "category": "grace-variable",
+            "description": "Serum creatinine band not recorded mg/dL"
+          },
+          {
+            "id": "R-KILLIP-01",
+            "variable": "killip",
+            "points": 0,
+            "category": "grace-variable",
+            "description": "Killip class not recorded"
+          },
+          {
+            "id": "R-BAND-01",
+            "variable": "band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "GRACE at least 117 — in-hospital mortality risk at least intermediate"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Missing GRACE variable input(s): serum creatinine (value and unit), Killip class, cardiac arrest at admission, ST-segment deviation, elevated cardiac enzymes — the score may understate risk",
+            "suggestedAction": "Record the missing admission finding(s) and re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-withheld",
+      "description": "Only age 45 (25) and heart rate 70 (9) recorded: at least 35 points, which would be Low, so the category, the total and the strategy are withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "presentationType": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 45,
+          "sex": ""
+        },
+        "haemodynamics": {
+          "heartRate": 70,
+          "systolicBloodPressure": null
+        },
+        "renal": {
+          "serumCreatinine": null,
+          "serumCreatinineUnit": ""
+        },
+        "heartFailure": {
+          "killipClass": ""
+        },
+        "highRiskFeatures": {
+          "cardiacArrestAtAdmission": "",
+          "stSegmentDeviation": "",
+          "elevatedCardiacEnzymes": ""
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "agePoints": 25,
+        "heartRatePoints": 9,
+        "sbpPoints": 0,
+        "creatininePoints": 0,
+        "killipPoints": 0,
+        "arrestPoints": 0,
+        "stPoints": 0,
+        "enzymePoints": 0,
+        "gracePoints": null,
+        "minimumScore": 35,
+        "complete": false,
+        "provisional": false,
+        "inHospitalMortalityBand": "",
+        "riskCategory": "",
+        "invasiveStrategy": "",
+        "firedContributors": [
+          {
+            "id": "R-AGE-01",
+            "variable": "age",
+            "points": 25,
+            "category": "grace-variable",
+            "description": "Age band 40–49 years"
+          },
+          {
+            "id": "R-HEART-RATE-01",
+            "variable": "heart-rate",
+            "points": 9,
+            "category": "grace-variable",
+            "description": "Heart rate band 70–89 beats/min"
+          },
+          {
+            "id": "R-SYSTOLIC-BLOOD-PRESSURE-01",
+            "variable": "systolic-blood-pressure",
+            "points": 0,
+            "category": "grace-variable",
+            "description": "Systolic BP band not recorded mmHg (inverse weight)"
+          },
+          {
+            "id": "R-CREATININE-01",
+            "variable": "creatinine",
+            "points": 0,
+            "category": "grace-variable",
+            "description": "Serum creatinine band not recorded mg/dL"
+          },
+          {
+            "id": "R-KILLIP-01",
+            "variable": "killip",
+            "points": 0,
+            "category": "grace-variable",
+            "description": "Killip class not recorded"
+          },
+          {
+            "id": "R-BAND-01",
+            "variable": "band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "GRACE incomplete — risk category withheld until every variable is recorded"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Missing GRACE variable input(s): systolic blood pressure, serum creatinine (value and unit), Killip class, cardiac arrest at admission, ST-segment deviation, elevated cardiac enzymes — the score may understate risk",
+            "suggestedAction": "Record the missing admission finding(s) and re-score."
           }
         ]
       }

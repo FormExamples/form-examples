@@ -10,7 +10,7 @@
  * produces and gradeIssue() consumes: the reporter block, the nine SOAP-style
  * sections (cc / pt / sx / fx / hx / ix / dx / txpx), and the seven scores.
  * Text fields default to '', numeric scores to null, the failure condition
- * (an enum) to ''. `gradeIssue(emptyIssue())` is the all-low baseline.
+ * (an enum) to ''. `gradeIssue(emptyIssue())` has every score missing.
  */
 function emptyIssue() {
   return {
@@ -67,6 +67,25 @@ function maxBand(...bands) {
   let worst = 0;
   for (const b of bands) if (BAND_RANK[b] > worst) worst = BAND_RANK[b];
   return BAND_BY_RANK[worst];
+}
+
+/** The scores not recorded yet, in words. A low priority needs all seven. */
+function missingScores(scores) {
+  const missing = [];
+  if (scores.scoreByPriorityRank === null) missing.push('priority rank');
+  if (scores.scoreBySeverityOfImpact === null) missing.push('severity of impact');
+  if (scores.scoreByMagnitudeOfDamage === null) missing.push('magnitude of damage');
+  if (scores.scoreByHarmGrade === null) missing.push('harm grade');
+  if (scores.scoreByFailureCondition === '') missing.push('failure condition');
+  if (scores.scoreByMoscowRequirement === null) missing.push('MoSCoW requirement');
+  if (scores.scoreByFrequencyPercent === null) missing.push('frequency');
+  return missing;
+}
+
+/** Composite priority as shown, marked "at least" while a missing score could raise it. */
+function priorityDisplay(result) {
+  if (!result.compositePriority) return 'Incomplete';
+  return (result.provisional ? 'At least: ' : '') + result.compositePriority;
 }
 
 const SEVERITY_LABELS = {
@@ -268,6 +287,17 @@ function computeFlags(data) {
       suggestedAction: 'Notify compliance / legal; prepare LFPSE / ICO / RIDDOR / MHRA report as appropriate.',
     });
   }
+  const missing = missingScores(s);
+  if (missing.length > 0) {
+    out.push({
+      flagId: 'F-INCOMPLETE-001',
+      category: 'other',
+      priority: 'low',
+      description: `Assessment incomplete - not answered: ${missing.join(', ')}`,
+      suggestedAction: 'Record the missing scores before relying on the composite priority.'
+    });
+  }
+
   return out;
 }
 
@@ -286,6 +316,12 @@ function gradeIssue(data) {
     failure.band, moscow.band, frequency.band,
   );
 
+  // A missing score can only raise the priority, so a raised priority already stands.
+  const complete = missingScores(s).length === 0;
+  const compositePriority = compositeBand === 'low' && !complete ? '' : compositeBand;
+  const provisional =
+    !complete && (compositePriority === 'moderate' || compositePriority === 'high');
+
   const firedRules = [
     ...priority.firedRules,
     ...severity.firedRules,
@@ -294,20 +330,23 @@ function gradeIssue(data) {
     ...failure.firedRules,
     ...moscow.firedRules,
     ...frequency.firedRules,
-    {
-      ruleId: `R-COMPOSITE-${compositeBand.toUpperCase()}`,
-      instrument: 'composite', grade: compositeBand, category: 'composite',
-      description: `Composite priority is ${compositeBand} — the worst band across all seven instruments.`,
-      band: compositeBand,
-    },
   ];
+  if (compositePriority !== '') {
+    firedRules.push({
+      ruleId: `R-COMPOSITE-${compositePriority.toUpperCase()}`,
+      instrument: 'composite', grade: compositePriority, category: 'composite',
+      description: `Composite priority is ${compositePriority} — the worst band across all seven instruments.`,
+      band: compositeBand,
+    });
+  }
 
   return {
     ...s,
-    compositePriority: compositeBand,
+    compositePriority,
+    provisional,
     firedRules,
     additionalFlags: computeFlags(data),
   };
 }
 
-export { emptyIssue, gradeIssue, maxBand };
+export { emptyIssue, gradeIssue, maxBand, missingScores, priorityDisplay };

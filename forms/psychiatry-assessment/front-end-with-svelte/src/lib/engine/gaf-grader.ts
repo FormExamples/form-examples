@@ -2,14 +2,24 @@ import type { AssessmentData, GAFScore, FiredRule, GradingResult } from './types
 import { gafRules } from './gaf-rules';
 import { detectAdditionalFlags } from './flagged-issues';
 
+/** The ten published GAF bands, by their lowest score. */
+export function gafBandFor(score: GAFScore): string {
+  if (score === null) return '';
+  const low = Math.floor((score - 1) / 10) * 10 + 1;
+  return `${low}-${low + 9}`;
+}
+
 /**
- * Pure function: evaluates all GAF rules against patient data.
- * Starts at 100 (superior functioning) and subtracts score impacts
- * for each fired rule. The final score is clamped to 1-100.
- * A score of 100 with no fired rules indicates superior functioning.
+ * Records the clinician's GAF rating and lists the findings to weigh with it.
+ *
+ * The GAF is a clinician's judgement: symptom severity or functioning,
+ * whichever is worse. It has no additive formula, so the score is never
+ * computed here. A missing or out-of-range rating gives no score and no band
+ * (the scale reserves 0 for "inadequate information").
  */
-export function calculateGAF(data: AssessmentData): {
+export function gradeGAF(data: AssessmentData): {
   gafScore: GAFScore;
+  gafBand: string;
   firedRules: FiredRule[];
 } {
   const firedRules: FiredRule[] = [];
@@ -20,8 +30,7 @@ export function calculateGAF(data: AssessmentData): {
         firedRules.push({
           id: rule.id,
           domain: rule.domain,
-          description: rule.description,
-          scoreImpact: rule.scoreImpact
+          description: rule.description
         });
       }
     } catch (e) {
@@ -30,23 +39,21 @@ export function calculateGAF(data: AssessmentData): {
     }
   }
 
-  // Calculate GAF score: start at 100, subtract impacts, clamp to 1-100
-  const totalImpact = firedRules.reduce((sum, r) => sum + r.scoreImpact, 0);
-  const gafScore: GAFScore = Math.max(1, Math.min(100, 100 - totalImpact));
+  const rated = data.globalFunctioning?.gafScore ?? null;
+  const gafScore: GAFScore =
+    rated !== null && Number.isInteger(rated) && rated >= 1 && rated <= 100 ? rated : null;
 
-  return { gafScore, firedRules };
+  return { gafScore, gafBand: gafBandFor(gafScore), firedRules };
 }
 
 /**
- * Full grading entry point: computes the GAF score, the fired rules, and the
- * safety-critical additional flags, returning the complete {@link GradingResult}
- * used by both the wizard report and the clinician dashboard.
+ * Full grading entry point: the recorded GAF, the findings to weigh with it, and
+ * the safety-critical additional flags. Used by both the wizard report and the
+ * clinician dashboard.
  */
 export function gradeAssessment(data: AssessmentData): GradingResult {
-  const { gafScore, firedRules } = calculateGAF(data);
   return {
-    gafScore,
-    firedRules,
+    ...gradeGAF(data),
     additionalFlags: detectAdditionalFlags(data),
     timestamp: new Date().toISOString()
   };

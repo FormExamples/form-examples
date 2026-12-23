@@ -18,6 +18,7 @@ CREATE TABLE abdominal_aortic_aneurysm_screening.abdominal_aortic_aneurysm_scree
             'rapid-growth',
             'non-visualised',
             'incomplete',
+            'incomplete-assessment',
             'other',
             ''
         )),
@@ -50,7 +51,7 @@ COMMENT ON COLUMN abdominal_aortic_aneurysm_screening.abdominal_aortic_aneurysm_
 COMMENT ON COLUMN abdominal_aortic_aneurysm_screening.abdominal_aortic_aneurysm_screening_grade_flag.flag_id IS
     'Stable flag identifier (e.g. F-VASCULAR-REFERRAL-001).';
 COMMENT ON COLUMN abdominal_aortic_aneurysm_screening.abdominal_aortic_aneurysm_screening_grade_flag.category IS
-    'Flag category: vascular-referral, symptomatic-aneurysm, rapid-growth, non-visualised, incomplete, or other.';
+    'Flag category: vascular-referral, symptomatic-aneurysm, rapid-growth, non-visualised, incomplete, incomplete-assessment, or other.';
 COMMENT ON COLUMN abdominal_aortic_aneurysm_screening.abdominal_aortic_aneurysm_screening_grade_flag.priority IS
     'Priority: low, medium, high.';
 COMMENT ON COLUMN abdominal_aortic_aneurysm_screening.abdominal_aortic_aneurysm_screening_grade_flag.description IS

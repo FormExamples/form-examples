@@ -1,4 +1,4 @@
-import { anyNotWorking } from './types.js';
+import { anyNotWorking, unansweredWellbeingItems } from './types.js';
 
 // Review-flag detection for the Neurodiversity Adjustment Review engine.
 //
@@ -104,6 +104,19 @@ function detectFlags(r, axes) {
       priority: 'medium',
       description: 'Mandatory review sections are missing.',
       suggestedAction: 'Complete the effectiveness ratings, worker feedback, and next review date.'
+    });
+  }
+
+  // ─── wellbeing questions unanswered ───
+  const unanswered = unansweredWellbeingItems(r);
+  if (unanswered.length > 0) {
+    flags.push({
+      flagId: 'F-WELLBEING-UNANSWERED-001',
+      category: 'incomplete-review',
+      priority: 'medium',
+      description: `Not yet answered: ${unanswered.join(', ')}.`,
+      suggestedAction:
+        'Ask the worker; the wellbeing risk is not judged until these are answered.'
     });
   }
 

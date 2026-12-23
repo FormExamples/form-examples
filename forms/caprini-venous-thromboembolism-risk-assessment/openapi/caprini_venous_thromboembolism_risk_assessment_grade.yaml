@@ -326,7 +326,7 @@ components:
             - moderate
             - high
             - ""
-          description: "Derived risk band: very-low (0-1), low (2), moderate (3-4), or high (>= 5)."
+          description: "Derived risk band: very-low (0), low (1-2), moderate (3-4), or high (>= 5). Empty while an answer it needs is missing."
         prophylaxis_recommendation:
           type: string
           description: "Recommended prophylaxis strategy: early-ambulation, mechanical, pharmacological-or-mechanical, or pharmacological-plus-mechanical (downgraded to mechanical when the bleeding risk is high)."

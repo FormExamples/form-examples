@@ -16,7 +16,7 @@
 //   - Ashkenazi Jewish + breast/ovarian/pancreatic in family -> moderate
 //   - paediatric / early-onset cluster (<= 50) -> high
 
-import type { GeneticsRule } from './types';
+import type { AssessmentData, GeneticsRule, ManchesterInputs } from './types';
 
 export const rules: GeneticsRule[] = [
   // ─── Manchester Score thresholds (BRCA1/2) ────────────────
@@ -192,3 +192,85 @@ export const rules: GeneticsRule[] = [
       d.patientUnderstandingConcerns.reproductiveImplications === 'yes' ? 'low' : ''
   }
 ];
+
+/** The Manchester Score counts, in words. Enter 0 when there is no such cancer. */
+export const MANCHESTER_COUNTS: [keyof ManchesterInputs, string][] = [
+  ['probandFemaleBreastUnder30', 'proband breast cancer under 30'],
+  ['probandFemaleBreast30to39', 'proband breast cancer 30-39'],
+  ['probandFemaleBreast40to49', 'proband breast cancer 40-49'],
+  ['probandOvarianUnder60', 'proband ovarian cancer under 60'],
+  ['probandMaleBreast', 'proband male breast cancer'],
+  ['relativeFemaleBreastUnder30', 'relatives with breast cancer under 30'],
+  ['relativeFemaleBreast30to39', 'relatives with breast cancer 30-39'],
+  ['relativeFemaleBreast40to49', 'relatives with breast cancer 40-49'],
+  ['relativeOvarianUnder60', 'relatives with ovarian cancer under 60'],
+  ['relativeMaleBreast', 'relatives with male breast cancer'],
+  ['relativePancreaticUnder60', 'relatives with pancreatic cancer under 60'],
+  ['relativeProstateUnder60', 'relatives with prostate cancer under 60']
+];
+
+/** The Manchester Score counts not entered yet. */
+export function missingManchesterCounts(d: AssessmentData): string[] {
+  return MANCHESTER_COUNTS.filter(
+    ([field]) => d.targetedRiskScoring.manchester[field] === null
+  ).map(([, label]) => `count of ${label}`);
+}
+
+/** The Revised Bethesda criteria not answered yet. */
+export function missingBethesdaAnswers(d: AssessmentData): string[] {
+  const b = d.targetedRiskScoring.bethesda;
+  const missing: string[] = [];
+  if (b.crcUnder50 === '') missing.push('Bethesda criterion 1');
+  if (b.synchronousMetachronous === '') missing.push('Bethesda criterion 2');
+  if (b.msiHistology === '') missing.push('Bethesda criterion 3');
+  if (b.firstDegreeLynchTumour === '') missing.push('Bethesda criterion 4');
+  if (b.multipleRelativesLynch === '') missing.push('Bethesda criterion 5');
+  return missing;
+}
+
+/**
+ * The answers still missing before a low risk can be reported, in words. PREMM5 and
+ * Tyrer-Cuzick come from external tools and do not apply to everybody, so they are
+ * optional.
+ */
+export function missingRiskAnswers(d: AssessmentData): string[] {
+  const missing: string[] = [];
+  const p = d.personalMedicalHistory;
+  if (p.personalCancerHistory === '') missing.push('personal cancer history');
+  if (
+    p.personalCancerHistory === 'yes' &&
+    (p.cancers.length === 0 || p.cancers.some((c) => c.type === '' || c.ageAtDiagnosis === null))
+  ) {
+    missing.push('type and age at diagnosis of each personal cancer');
+  }
+  if (p.multiplePrimaryCancers === '') missing.push('multiple primary cancers');
+
+  const f = d.familyPedigree;
+  const relatives = [
+    f.maternalGrandmother,
+    f.maternalGrandfather,
+    f.paternalGrandmother,
+    f.paternalGrandfather,
+    f.mother,
+    f.father,
+    ...f.maternalAuntsUncles,
+    ...f.paternalAuntsUncles,
+    ...f.siblings,
+    ...f.children,
+    ...f.maternalCousins,
+    ...f.paternalCousins
+  ];
+  for (const r of relatives) {
+    const name = r.relation.toLowerCase();
+    if (r.affectedWithCancer === '') {
+      missing.push(`whether the ${name} has had cancer`);
+    } else if (
+      r.affectedWithCancer === 'yes' &&
+      (r.cancers.length === 0 || r.cancers.some((c) => c.type === '' || c.ageAtDiagnosis === null))
+    ) {
+      missing.push(`type and age at diagnosis of each cancer in the ${name}`);
+    }
+  }
+  if (d.consanguinityAncestry.ashkenaziJewish === '') missing.push('Ashkenazi Jewish ancestry');
+  return [...missing, ...missingManchesterCounts(d), ...missingBethesdaAnswers(d)];
+}

@@ -31,17 +31,18 @@ Generated artefacts (`xml`, `fhir`, `protobuf`, `openapi`, the Axum setup script
 - **Output shape:**
   ```ts
   gradeWellsPe(data: WellsPeAssessment): {
-    dvtSignsPoints: 0 | 3;
-    peMostLikelyPoints: 0 | 3;
-    heartRatePoints: 0 | 1.5;
-    immobilisationSurgeryPoints: 0 | 1.5;
-    previousDvtPePoints: 0 | 1.5;
-    haemoptysisPoints: 0 | 1;
-    malignancyPoints: 0 | 1;
-    wellsScore: number;            // 0 .. 12.5
-    twoLevelBand: 'unlikely' | 'likely';
-    threeLevelBand: 'low' | 'moderate' | 'high';
-    recommendedPathway: 'd-dimer' | 'ctpa';
+    dvtSignsPoints: 0 | 3 | null;  // null: unanswered
+    peMostLikelyPoints: 0 | 3 | null;
+    heartRatePoints: 0 | 1.5 | null;
+    immobilisationSurgeryPoints: 0 | 1.5 | null;
+    previousDvtPePoints: 0 | 1.5 | null;
+    haemoptysisPoints: 0 | 1 | null;
+    malignancyPoints: 0 | 1 | null;
+    wellsScore: number | null;     // 0 .. 12.5; null while withheld
+    twoLevelBand: 'unlikely' | 'likely' | '';
+    threeLevelBand: 'low' | 'moderate' | 'high' | '';
+    recommendedPathway: 'd-dimer' | 'ctpa' | '';
+    complete: boolean;
     firedCriteria: FiredCriterion[];
     flaggedIssues: FlaggedIssue[];
   }
@@ -58,8 +59,9 @@ Generated artefacts (`xml`, `fhir`, `protobuf`, `openapi`, the Axum setup script
   - `twoLevelBand = wellsScore > 4 ? 'likely' : 'unlikely'`
   - `recommendedPathway = twoLevelBand == 'likely' ? 'ctpa' : 'd-dimer'`
   - `threeLevelBand = wellsScore < 2 ? 'low' : wellsScore <= 6 ? 'moderate' : 'high'`
-  - A missing numeric heart rate contributes 0 points and raises a
-    data-completeness flag.
+  - While a criterion or the heart rate is missing, `unlikely` is withheld, a
+    `likely` already reached is provisional, and a data-completeness flag names
+    the gaps.
 - **Engine files:** `types.ts`, `utils.ts`, `wells-pe-rules.ts`,
   `wells-pe-grader.ts`, `flagged-issues.ts`.
 - **Tests:** `wells-pe-grader.test.ts`, `wells-pe-rules.test.ts` — cover each

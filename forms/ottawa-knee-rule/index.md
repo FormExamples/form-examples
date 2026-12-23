@@ -53,6 +53,7 @@ five criteria is present.
 | Condition | Decision | Recommended action |
 | --- | --- | --- |
 | **All five** criteria absent | **X-ray not indicated** | A knee radiograph is not required. Provide symptomatic treatment, safety-netting, and follow-up advice; re-assess if symptoms fail to settle. |
+| No criterion present, but one or more **not answered** | **Incomplete** | The decision is withheld; record the findings named in the incomplete-assessment flag. |
 | **Any** criterion present | **X-ray indicated** | Obtain a knee radiograph series per local protocol and manage findings accordingly. |
 
 The decision is driven by presence, not by a total: exactly one positive

@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:hearing-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:hearing-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -1047,10 +1035,57 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:7f6be1ed-870f-5383-9ae9-916de2945e05",
+      "fullUrl": "urn:uuid:20735735-73e2-5353-9675-8814a147c5b9",
       "resource": {
         "resourceType": "DetectedIssue",
-        "id": "7f6be1ed-870f-5383-9ae9-916de2945e05",
+        "id": "20735735-73e2-5353-9675-8814a147c5b9",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:hearing-test-result",
+                "code": "grading-additional-flag",
+                "display": "other"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:hearing-test-result:flags",
+              "code": "F-INCOMPLETE-REPORT-001",
+              "display": "other"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:8a4dfe25-2ac7-5e5b-a349-f9568a5ff75d"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Report incomplete. Not recorded: impression.",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:82c6fd51-282a-591e-8eed-2db7d7c174cd",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "82c6fd51-282a-591e-8eed-2db7d7c174cd",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/StructureDefinition/DetectedIssue"

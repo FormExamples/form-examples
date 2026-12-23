@@ -46,7 +46,11 @@ const SAFETY_RULES: SafetyRuleDef[] = [
   {
     ruleId: 'R-SAFETY-UNABLE-TO-EXERCISE',
     band: 'caution',
-    fires: (d) => isExerciseTest(d.request.testType) && d.symptoms.ableToExercise !== true,
+    // Unticked means "cannot exercise" only once the questions have been asked.
+    fires: (d) =>
+      isExerciseTest(d.request.testType) &&
+      d.safety.screenComplete === true &&
+      d.symptoms.ableToExercise !== true,
     description:
       'Exercise test requested but patient cannot exercise — redirect to a pharmacological / imaging modality.'
   },

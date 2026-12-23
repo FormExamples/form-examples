@@ -171,3 +171,23 @@ describe('Neurodiversity adjustment request flag detection', () => {
     expect(g.flags).toHaveLength(0);
   });
 });
+
+describe('unanswered current impact', () => {
+  it('withholds an ok impact band and flags the question', () => {
+    const g = calculateGrade({ ...createRoutineRequest(), currentImpact: '' });
+    expect(g.impactBand).toBe('');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-IMPACT-UNANSWERED')).toBe(true);
+    expect(g.firedRules.some((r) => r.ruleId === 'R-IMPACT-OK')).toBe(false);
+    expect(g.flags.map((f) => f.flagId)).toEqual(['F-IMPACT-UNANSWERED-001']);
+  });
+
+  it('keeps a raised band, marked provisional while it could still rise', () => {
+    const g = calculateGrade({
+      ...createRoutineRequest(),
+      currentImpact: '',
+      difficultyBurnoutWellbeing: true
+    });
+    expect(g.impactBand).toBe('caution');
+    expect(g.provisional).toBe(true);
+  });
+});

@@ -1,12 +1,7 @@
 {
   "engine": "front-end-with-html",
   "graderHint": "triage",
-  "flagsHint": "detectFlaggedIssues",
-  "flagsArgs": [
-    "state",
-    "result"
-  ],
-  "note": "Realistic filled-in states in the scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.flaggedIssues via flagsHint \"detectFlaggedIssues\" with flagsArgs [\"state\",\"result\"], mirroring form-app.js's call detectFlaggedIssues(state, result); the wall clock is frozen at the oracle's default while grading.",
+  "note": "Realistic filled-in states in the scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`; it was worked out by hand first from spec/index.md §4.",
   "personas": [
     {
       "name": "non-urgent-dressing-check",
@@ -24,7 +19,7 @@
         },
         "identification": {
           "patientIdentifier": "ED-2026-18344",
-          "ageBand": "adult-18-64",
+          "ageBand": "adult",
           "sex": "female"
         },
         "complaint": {
@@ -35,7 +30,7 @@
         "vitals": {
           "respiratoryRate": 14,
           "spo2": 98,
-          "onOxygen": "no",
+          "onOxygen": "air",
           "systolicBp": 122,
           "pulse": 72,
           "consciousnessAcvpu": "A",
@@ -72,13 +67,17 @@
           "consciousness": 0,
           "temperature": 0
         },
+        "news2Applies": true,
         "news2Total": 0,
+        "news2Complete": true,
         "news2AnyParameterThree": false,
         "firedDiscriminators": [],
         "priorityLevel": 5,
         "priorityColour": "blue",
         "priorityName": "Non-urgent",
         "targetMinutes": 240,
+        "provisional": false,
+        "missingItems": [],
         "complete": true,
         "flaggedIssues": []
       }
@@ -99,7 +98,7 @@
         },
         "identification": {
           "patientIdentifier": "ED-2026-18359",
-          "ageBand": "adult-65-plus",
+          "ageBand": "older-adult",
           "sex": "male"
         },
         "complaint": {
@@ -110,7 +109,7 @@
         "vitals": {
           "respiratoryRate": 18,
           "spo2": 96,
-          "onOxygen": "no",
+          "onOxygen": "air",
           "systolicBp": 148,
           "pulse": 92,
           "consciousnessAcvpu": "A",
@@ -147,7 +146,9 @@
           "consciousness": 0,
           "temperature": 0
         },
+        "news2Applies": true,
         "news2Total": 1,
+        "news2Complete": true,
         "news2AnyParameterThree": false,
         "firedDiscriminators": [
           {
@@ -167,6 +168,8 @@
         "priorityColour": "orange",
         "priorityName": "Very urgent",
         "targetMinutes": 10,
+        "provisional": false,
+        "missingItems": [],
         "complete": true,
         "flaggedIssues": [
           {
@@ -178,7 +181,7 @@
           },
           {
             "id": "F-SEVERE-PAIN-001",
-            "category": "severe-pain",
+            "category": "other",
             "priority": "medium",
             "description": "Severe pain (score 8/10).",
             "suggestedAction": "Offer prompt analgesia and Very-urgent (Level 2) clinical review; reassess pain after treatment."
@@ -188,7 +191,7 @@
     },
     {
       "name": "shocked-gi-bleed-immediate",
-      "description": "Variceal haematemesis in shock: SBP 82, pulse 128, RR 28, SpO2 91 on oxygen, V on ACVPU — expect Level 1 (Immediate) via the shock and major-haemorrhage discriminators with a high NEWS2 aggregate.",
+      "description": "Reference case from the RCP NEWS2 chart, scored by hand: RR 28 (3), SpO2 91 (3) on oxygen (2), SBP 82 (3), pulse 128 (2), V (3), 35.8 °C (1) = 17. Variceal haematemesis in shock: Level 1 (Immediate) via the shock and major-haemorrhage discriminators.",
       "state": {
         "context": {
           "nurseName": "SN Rachel Adebayo",
@@ -202,7 +205,7 @@
         },
         "identification": {
           "patientIdentifier": "ED-2026-18211",
-          "ageBand": "adult-65-plus",
+          "ageBand": "older-adult",
           "sex": "male"
         },
         "complaint": {
@@ -213,7 +216,7 @@
         "vitals": {
           "respiratoryRate": 28,
           "spo2": 91,
-          "onOxygen": "yes",
+          "onOxygen": "oxygen",
           "systolicBp": 82,
           "pulse": 128,
           "consciousnessAcvpu": "V",
@@ -244,13 +247,15 @@
         "subscores": {
           "respiratoryRate": 3,
           "spo2": 3,
-          "oxygen": 0,
+          "oxygen": 2,
           "systolicBp": 3,
           "pulse": 2,
           "consciousness": 3,
           "temperature": 1
         },
-        "news2Total": 15,
+        "news2Applies": true,
+        "news2Total": 17,
+        "news2Complete": true,
         "news2AnyParameterThree": true,
         "firedDiscriminators": [
           {
@@ -278,6 +283,12 @@
             "description": "Reduced consciousness on ACVPU (V)"
           },
           {
+            "id": "D-GCS-REDUCED",
+            "category": "disability",
+            "level": 2,
+            "description": "Glasgow Coma Scale 12 (9-14) — altered conscious level"
+          },
+          {
             "id": "D-HYPOXIA",
             "category": "breathing",
             "level": 2,
@@ -287,13 +298,15 @@
             "id": "D-NEWS2-HIGH",
             "category": "news2",
             "level": 2,
-            "description": "NEWS2 aggregate 15 (≥ 7) — escalate to at least Very urgent"
+            "description": "NEWS2 aggregate 17 (>= 7) — escalate to at least Very urgent"
           }
         ],
         "priorityLevel": 1,
         "priorityColour": "red",
         "priorityName": "Immediate",
         "targetMinutes": 0,
+        "provisional": false,
+        "missingItems": [],
         "complete": true,
         "flaggedIssues": [
           {
@@ -307,8 +320,287 @@
             "id": "F-SEPSIS-ESCALATE-001",
             "category": "sepsis-escalate",
             "priority": "high",
-            "description": "Deterioration / sepsis risk (NEWS2 15 (≥ 7)).",
+            "description": "Deterioration / sepsis risk (NEWS2 17 (>= 7)).",
             "suggestedAction": "Start the sepsis screen and Sepsis Six as indicated; escalate for senior clinical review and continuous monitoring."
+          }
+        ]
+      }
+    },
+    {
+      "name": "gcs-6-recorded-alert",
+      "description": "Glasgow Coma Scale 6 with ACVPU recorded as Alert and every other observation normal. The score of 6 forces Level 1 (Immediate) although NEWS2 is 0, and a flag says the two entries disagree.",
+      "state": {
+        "context": {
+          "nurseName": "SN Rachel Adebayo",
+          "triagedAt": "2026-08-26T10:20",
+          "careSetting": "emergency-department"
+        },
+        "arrival": {
+          "arrivalMode": "ambulance",
+          "arrivedAt": "2026-08-26T10:05",
+          "referralSource": "999"
+        },
+        "identification": {
+          "patientIdentifier": "ED-2026-18402",
+          "ageBand": "adult",
+          "sex": "male"
+        },
+        "complaint": {
+          "presentingComplaint": "Found drowsy at home",
+          "briefHistory": "No history available. Observations otherwise normal.",
+          "symptomOnset": "Unknown"
+        },
+        "vitals": {
+          "respiratoryRate": 14,
+          "spo2": 98,
+          "onOxygen": "air",
+          "systolicBp": 122,
+          "pulse": 72,
+          "consciousnessAcvpu": "A",
+          "temperature": 36.7,
+          "glasgowComaScale": 6
+        },
+        "pain": {
+          "painScore": 0
+        },
+        "discriminators": {
+          "airwayThreat": "no",
+          "breathingInadequate": "no",
+          "circulationShock": "no",
+          "haemorrhageMajor": "no",
+          "consciousnessReduced": "no",
+          "seizureActive": "no",
+          "focalNeurology": "no",
+          "sepsisFeatures": "no",
+          "chestPainCardiac": "no",
+          "strokeFeatures": "no",
+          "paediatricRedFlag": "no"
+        },
+        "note": {
+          "clinicalNotes": "Conscious level entries disagree: re-check."
+        }
+      },
+      "expected": {
+        "subscores": {
+          "respiratoryRate": 0,
+          "spo2": 0,
+          "oxygen": 0,
+          "systolicBp": 0,
+          "pulse": 0,
+          "consciousness": 0,
+          "temperature": 0
+        },
+        "news2Applies": true,
+        "news2Total": 0,
+        "news2Complete": true,
+        "news2AnyParameterThree": false,
+        "firedDiscriminators": [
+          {
+            "id": "D-GCS-COMA",
+            "category": "disability",
+            "level": 1,
+            "description": "Glasgow Coma Scale 6 (8 or less) — airway at risk"
+          }
+        ],
+        "priorityLevel": 1,
+        "priorityColour": "red",
+        "priorityName": "Immediate",
+        "targetMinutes": 0,
+        "provisional": false,
+        "missingItems": [],
+        "complete": true,
+        "flaggedIssues": [
+          {
+            "id": "F-RESUS-IMMEDIATE-001",
+            "category": "resus-immediate",
+            "priority": "high",
+            "description": "Life-threatening finding (Glasgow Coma Scale 6 (8 or less) — airway at risk) — Category 1 / Immediate.",
+            "suggestedAction": "Move to the resuscitation room immediately; summon the resuscitation team and manage airway, breathing, and circulation."
+          },
+          {
+            "id": "F-CONSCIOUSNESS-MISMATCH-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Recorded as Alert on ACVPU but Glasgow Coma Scale 6/15. The category uses the Glasgow Coma Scale. NEWS2 uses ACVPU, so the aggregate may be too low.",
+            "suggestedAction": "Re-check the conscious level and correct whichever entry is wrong."
+          }
+        ]
+      }
+    },
+    {
+      "name": "child-normal-observations",
+      "description": "Child of 5 with RR 26, pulse 118 and SBP 98. Adult NEWS2 would score 3 + 2 + 2 = 7 and escalate to Level 2; it is not applied under 16. No discriminator fires, so the category is withheld until a paediatric chart is scored.",
+      "state": {
+        "context": {
+          "nurseName": "SN Rachel Adebayo",
+          "triagedAt": "2026-08-26T10:20",
+          "careSetting": "emergency-department"
+        },
+        "arrival": {
+          "arrivalMode": "walk-in",
+          "arrivedAt": "2026-08-26T10:05",
+          "referralSource": "self"
+        },
+        "identification": {
+          "patientIdentifier": "ED-2026-18410",
+          "ageBand": "paediatric",
+          "sex": "female"
+        },
+        "complaint": {
+          "presentingComplaint": "Grazed knee, aged 5",
+          "briefHistory": "Fell in the playground. Playing and drinking normally.",
+          "symptomOnset": "1 hour ago"
+        },
+        "vitals": {
+          "respiratoryRate": 26,
+          "spo2": 98,
+          "onOxygen": "air",
+          "systolicBp": 98,
+          "pulse": 118,
+          "consciousnessAcvpu": "A",
+          "temperature": 36.7,
+          "glasgowComaScale": null
+        },
+        "pain": {
+          "painScore": 0
+        },
+        "discriminators": {
+          "airwayThreat": "no",
+          "breathingInadequate": "no",
+          "circulationShock": "no",
+          "haemorrhageMajor": "no",
+          "consciousnessReduced": "no",
+          "seizureActive": "no",
+          "focalNeurology": "no",
+          "sepsisFeatures": "no",
+          "chestPainCardiac": "no",
+          "strokeFeatures": "no",
+          "paediatricRedFlag": "no"
+        },
+        "note": {
+          "clinicalNotes": "PEWS to be scored separately."
+        }
+      },
+      "expected": {
+        "subscores": {
+          "respiratoryRate": null,
+          "spo2": null,
+          "oxygen": null,
+          "systolicBp": null,
+          "pulse": null,
+          "consciousness": null,
+          "temperature": null
+        },
+        "news2Applies": false,
+        "news2Total": null,
+        "news2Complete": false,
+        "news2AnyParameterThree": false,
+        "firedDiscriminators": [],
+        "priorityLevel": null,
+        "priorityColour": "",
+        "priorityName": "",
+        "targetMinutes": null,
+        "provisional": false,
+        "missingItems": [],
+        "complete": true,
+        "flaggedIssues": [
+          {
+            "id": "F-PAEDIATRIC-OBSERVATIONS-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Under 16: adult NEWS2 does not apply, so the vital signs have not been scored and the category is withheld.",
+            "suggestedAction": "Score the observations on a paediatric early-warning chart (PEWS) for the child’s age before accepting any category."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-triage",
+      "description": "Partly answered: temperature, pain score and five discriminator questions not recorded, everything else normal. The category and NEWS2 are withheld as Incomplete, not shown as Standard or Non-urgent.",
+      "state": {
+        "context": {
+          "nurseName": "SN Rachel Adebayo",
+          "triagedAt": "2026-08-26T10:20",
+          "careSetting": "emergency-department"
+        },
+        "arrival": {
+          "arrivalMode": "walk-in",
+          "arrivedAt": "2026-08-26T10:05",
+          "referralSource": "self"
+        },
+        "identification": {
+          "patientIdentifier": "ED-2026-18415",
+          "ageBand": "adult",
+          "sex": "female"
+        },
+        "complaint": {
+          "presentingComplaint": "Feels generally unwell",
+          "briefHistory": "Triage interrupted before it was finished.",
+          "symptomOnset": "Today"
+        },
+        "vitals": {
+          "respiratoryRate": 14,
+          "spo2": 98,
+          "onOxygen": "air",
+          "systolicBp": 122,
+          "pulse": 72,
+          "consciousnessAcvpu": "A",
+          "temperature": null,
+          "glasgowComaScale": null
+        },
+        "pain": {
+          "painScore": null
+        },
+        "discriminators": {
+          "airwayThreat": "no",
+          "breathingInadequate": "no",
+          "circulationShock": "no",
+          "haemorrhageMajor": "no",
+          "consciousnessReduced": "no",
+          "seizureActive": "no",
+          "focalNeurology": "",
+          "sepsisFeatures": "",
+          "chestPainCardiac": "",
+          "strokeFeatures": "",
+          "paediatricRedFlag": ""
+        },
+        "note": {
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "subscores": {
+          "respiratoryRate": 0,
+          "spo2": 0,
+          "oxygen": 0,
+          "systolicBp": 0,
+          "pulse": 0,
+          "consciousness": 0,
+          "temperature": null
+        },
+        "news2Applies": true,
+        "news2Total": null,
+        "news2Complete": false,
+        "news2AnyParameterThree": false,
+        "firedDiscriminators": [],
+        "priorityLevel": null,
+        "priorityColour": "",
+        "priorityName": "",
+        "targetMinutes": null,
+        "provisional": false,
+        "missingItems": [
+          "temperature",
+          "pain score",
+          "5 of 11 discriminator questions"
+        ],
+        "complete": false,
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-VITALS-001",
+            "category": "incomplete-vitals",
+            "priority": "low",
+            "description": "Not recorded: temperature, pain score, 5 of 11 discriminator questions — the category is withheld.",
+            "suggestedAction": "Complete the missing finding(s) and re-triage."
           }
         ]
       }

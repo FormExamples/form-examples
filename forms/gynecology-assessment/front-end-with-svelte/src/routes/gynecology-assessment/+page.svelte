@@ -7,6 +7,7 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">Gynecology Assessment</h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/gynecology-assessment/{plural}/new"
@@ -54,8 +55,8 @@
       <div>
         <dt class="font-semibold text-base-content">Documentation</dt>
         <dd class="mt-1 text-base-content/70">
-          Uses a Menstrual Symptom Severity Score (0–30) banded into Minimal, Mild, Moderate, and
-          Severe categories.
+          Adds six symptom ratings to a Symptom Severity Score (0–18), banded into Minimal, Mild,
+          Moderate, and Severe. The score belongs to this form; it is not a published instrument.
         </dd>
       </div>
     </dl>

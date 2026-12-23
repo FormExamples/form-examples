@@ -5083,7 +5083,7 @@ components:
           description: 'Scoring instrument the rule belongs to: asa, mallampati, rcri, stopbang, frailty.'
         grade:
           type: string
-          maxLength: 5
+          maxLength: 20
           description: Grade contributed by this rule (e.g. III for ASA).
         category:
           type: string

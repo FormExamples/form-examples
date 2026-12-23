@@ -90,7 +90,9 @@
       },
       "expected": {
         "riskCategory": "low",
+        "provisional": false,
         "tenYearRiskPercent": 1.7,
+        "missingItems": [],
         "firedRules": [
           {
             "id": "FRS-017",
@@ -203,7 +205,9 @@
       },
       "expected": {
         "riskCategory": "intermediate",
+        "provisional": false,
         "tenYearRiskPercent": 13.8,
+        "missingItems": [],
         "firedRules": [
           {
             "id": "FRS-006",
@@ -323,7 +327,9 @@
       },
       "expected": {
         "riskCategory": "high",
+        "provisional": false,
         "tenYearRiskPercent": 26.9,
+        "missingItems": [],
         "firedRules": [
           {
             "id": "FRS-001",
@@ -385,6 +391,365 @@
             "id": "FLAG-MED-002",
             "category": "Medications",
             "message": "Hypertension detected but not on antihypertensive treatment",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "treated-blood-pressure-worked-example",
+      "description": "55-year-old non-smoking man, total cholesterol 213, HDL 50, systolic 140 on treatment. Worked by hand from the ATP III equation in doc/scoring-equations.md: 9.9%, low. The treatment term adds 0.24 to the sum; 7.9% without treatment.",
+      "state": {
+        "patientInformation": {
+          "fullName": "",
+          "dateOfBirth": "",
+          "nhsNumber": "",
+          "address": "",
+          "telephone": "",
+          "email": "",
+          "gpName": "",
+          "gpPractice": ""
+        },
+        "demographics": {
+          "age": 55,
+          "sex": "male",
+          "ethnicity": "",
+          "heightCm": null,
+          "weightKg": null
+        },
+        "smokingHistory": {
+          "smokingStatus": "never",
+          "cigarettesPerDay": null,
+          "yearsSmoked": null,
+          "yearsSinceQuit": null
+        },
+        "bloodPressure": {
+          "systolicBp": 140,
+          "diastolicBp": null,
+          "onBpTreatment": "yes",
+          "bpMedicationName": "",
+          "bpMeasurementMethod": ""
+        },
+        "cholesterol": {
+          "totalCholesterol": 213,
+          "hdlCholesterol": 50,
+          "ldlCholesterol": null,
+          "triglycerides": null,
+          "cholesterolUnit": "mgDl",
+          "fastingSample": ""
+        },
+        "medicalHistory": {
+          "hasDiabetes": "",
+          "hasPriorChd": "",
+          "hasPeripheralVascularDisease": "",
+          "hasCerebrovascularDisease": "",
+          "hasHeartFailure": "",
+          "hasAtrialFibrillation": "",
+          "otherConditions": ""
+        },
+        "familyHistory": {
+          "familyChdHistory": "",
+          "familyChdAgeOnset": "",
+          "familyChdRelationship": "",
+          "familyStrokeHistory": "",
+          "familyDiabetesHistory": ""
+        },
+        "lifestyleFactors": {
+          "physicalActivity": "",
+          "alcoholConsumption": "",
+          "dietQuality": "",
+          "bmi": null,
+          "waistCircumferenceCm": null,
+          "stressLevel": ""
+        },
+        "currentMedications": {
+          "onStatin": "",
+          "statinName": "",
+          "onAspirin": "",
+          "onAntihypertensive": "",
+          "antihypertensiveName": "",
+          "otherMedications": ""
+        },
+        "reviewCalculate": {
+          "clinicianName": "",
+          "reviewDate": "",
+          "clinicalNotes": "",
+          "patientConsent": ""
+        }
+      },
+      "expected": {
+        "riskCategory": "low",
+        "provisional": false,
+        "tenYearRiskPercent": 9.9,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "FRS-008",
+            "category": "Blood Pressure",
+            "description": "Systolic BP 140-179 mmHg (stage 2 hypertension)",
+            "riskLevel": "medium"
+          },
+          {
+            "id": "FRS-011",
+            "category": "Blood Pressure",
+            "description": "On BP treatment (indicating known hypertension)",
+            "riskLevel": "medium"
+          },
+          {
+            "id": "FRS-017",
+            "category": "Smoking",
+            "description": "Non-smoker",
+            "riskLevel": "low"
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "partly-answered-already-raised",
+      "description": "68-year-old man who smokes, total cholesterol 290, systolic 165 on treatment, HDL not measured. Even with the highest HDL (100) the equation gives 16.5%, so the category is at least intermediate, with no percentage.",
+      "state": {
+        "patientInformation": {
+          "fullName": "",
+          "dateOfBirth": "",
+          "nhsNumber": "",
+          "address": "",
+          "telephone": "",
+          "email": "",
+          "gpName": "",
+          "gpPractice": ""
+        },
+        "demographics": {
+          "age": 68,
+          "sex": "male",
+          "ethnicity": "",
+          "heightCm": null,
+          "weightKg": null
+        },
+        "smokingHistory": {
+          "smokingStatus": "current",
+          "cigarettesPerDay": null,
+          "yearsSmoked": null,
+          "yearsSinceQuit": null
+        },
+        "bloodPressure": {
+          "systolicBp": 165,
+          "diastolicBp": null,
+          "onBpTreatment": "yes",
+          "bpMedicationName": "",
+          "bpMeasurementMethod": ""
+        },
+        "cholesterol": {
+          "totalCholesterol": 290,
+          "hdlCholesterol": null,
+          "ldlCholesterol": null,
+          "triglycerides": null,
+          "cholesterolUnit": "mgDl",
+          "fastingSample": ""
+        },
+        "medicalHistory": {
+          "hasDiabetes": "",
+          "hasPriorChd": "",
+          "hasPeripheralVascularDisease": "",
+          "hasCerebrovascularDisease": "",
+          "hasHeartFailure": "",
+          "hasAtrialFibrillation": "",
+          "otherConditions": ""
+        },
+        "familyHistory": {
+          "familyChdHistory": "",
+          "familyChdAgeOnset": "",
+          "familyChdRelationship": "",
+          "familyStrokeHistory": "",
+          "familyDiabetesHistory": ""
+        },
+        "lifestyleFactors": {
+          "physicalActivity": "",
+          "alcoholConsumption": "",
+          "dietQuality": "",
+          "bmi": null,
+          "waistCircumferenceCm": null,
+          "stressLevel": ""
+        },
+        "currentMedications": {
+          "onStatin": "",
+          "statinName": "",
+          "onAspirin": "",
+          "onAntihypertensive": "",
+          "antihypertensiveName": "",
+          "otherMedications": ""
+        },
+        "reviewCalculate": {
+          "clinicianName": "",
+          "reviewDate": "",
+          "clinicalNotes": "",
+          "patientConsent": ""
+        }
+      },
+      "expected": {
+        "riskCategory": "intermediate",
+        "provisional": true,
+        "tenYearRiskPercent": null,
+        "missingItems": [
+          "HDL cholesterol"
+        ],
+        "firedRules": [
+          {
+            "id": "FRS-005",
+            "category": "Combined Risk",
+            "description": "Multiple risk factors: age >= 60, smoker, BP >= 140, TC >= 240",
+            "riskLevel": "high"
+          },
+          {
+            "id": "FRS-007",
+            "category": "Smoking",
+            "description": "Current smoker",
+            "riskLevel": "medium"
+          },
+          {
+            "id": "FRS-008",
+            "category": "Blood Pressure",
+            "description": "Systolic BP 140-179 mmHg (stage 2 hypertension)",
+            "riskLevel": "medium"
+          },
+          {
+            "id": "FRS-009",
+            "category": "Cholesterol",
+            "description": "Total cholesterol 240-309 mg/dL (elevated)",
+            "riskLevel": "medium"
+          },
+          {
+            "id": "FRS-011",
+            "category": "Blood Pressure",
+            "description": "On BP treatment (indicating known hypertension)",
+            "riskLevel": "medium"
+          },
+          {
+            "id": "FRS-015",
+            "category": "Demographics",
+            "description": "Age >= 65",
+            "riskLevel": "medium"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-SMOKE-001",
+            "category": "Smoking",
+            "message": "Current smoker — smoking cessation counselling recommended",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "No percentage yet, but the answers so far already reach this risk category. Still needed: HDL cholesterol",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-incomplete",
+      "description": "62-year-old woman with cholesterol results but no blood pressure, treatment or smoking answer. The lowest risk still possible is 1.4%, so the category is withheld.",
+      "state": {
+        "patientInformation": {
+          "fullName": "",
+          "dateOfBirth": "",
+          "nhsNumber": "",
+          "address": "",
+          "telephone": "",
+          "email": "",
+          "gpName": "",
+          "gpPractice": ""
+        },
+        "demographics": {
+          "age": 62,
+          "sex": "female",
+          "ethnicity": "",
+          "heightCm": null,
+          "weightKg": null
+        },
+        "smokingHistory": {
+          "smokingStatus": "",
+          "cigarettesPerDay": null,
+          "yearsSmoked": null,
+          "yearsSinceQuit": null
+        },
+        "bloodPressure": {
+          "systolicBp": null,
+          "diastolicBp": null,
+          "onBpTreatment": "",
+          "bpMedicationName": "",
+          "bpMeasurementMethod": ""
+        },
+        "cholesterol": {
+          "totalCholesterol": 250,
+          "hdlCholesterol": 48,
+          "ldlCholesterol": null,
+          "triglycerides": null,
+          "cholesterolUnit": "mgDl",
+          "fastingSample": ""
+        },
+        "medicalHistory": {
+          "hasDiabetes": "",
+          "hasPriorChd": "",
+          "hasPeripheralVascularDisease": "",
+          "hasCerebrovascularDisease": "",
+          "hasHeartFailure": "",
+          "hasAtrialFibrillation": "",
+          "otherConditions": ""
+        },
+        "familyHistory": {
+          "familyChdHistory": "",
+          "familyChdAgeOnset": "",
+          "familyChdRelationship": "",
+          "familyStrokeHistory": "",
+          "familyDiabetesHistory": ""
+        },
+        "lifestyleFactors": {
+          "physicalActivity": "",
+          "alcoholConsumption": "",
+          "dietQuality": "",
+          "bmi": null,
+          "waistCircumferenceCm": null,
+          "stressLevel": ""
+        },
+        "currentMedications": {
+          "onStatin": "",
+          "statinName": "",
+          "onAspirin": "",
+          "onAntihypertensive": "",
+          "antihypertensiveName": "",
+          "otherMedications": ""
+        },
+        "reviewCalculate": {
+          "clinicianName": "",
+          "reviewDate": "",
+          "clinicalNotes": "",
+          "patientConsent": ""
+        }
+      },
+      "expected": {
+        "riskCategory": "",
+        "provisional": false,
+        "tenYearRiskPercent": null,
+        "missingItems": [
+          "systolic blood pressure",
+          "blood pressure treatment",
+          "smoking status"
+        ],
+        "firedRules": [
+          {
+            "id": "FRS-009",
+            "category": "Cholesterol",
+            "description": "Total cholesterol 240-309 mg/dL (elevated)",
+            "riskLevel": "medium"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "10-year risk not calculated. Still needed: systolic blood pressure, blood pressure treatment, smoking status",
             "priority": "medium"
           }
         ]

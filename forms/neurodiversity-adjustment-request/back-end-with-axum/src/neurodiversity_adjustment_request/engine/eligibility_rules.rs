@@ -31,7 +31,7 @@ pub fn grade_eligibility(r: &NeurodiversityAdjustmentRequest) -> Eligibility {
         fired_rules.push(FiredRule::new(
             "R-ELIG-SUBSTANTIAL-LONG-TERM",
             "eligibility",
-            "substantial-long-term",
+            "eligibility",
             "Substantial and long-term adverse effect reported — meets the Equality Act 2010 disability test; the duty to make reasonable adjustments is likely engaged.",
         ));
         return Eligibility {
@@ -45,7 +45,7 @@ pub fn grade_eligibility(r: &NeurodiversityAdjustmentRequest) -> Eligibility {
         fired_rules.push(FiredRule::new(
             "R-ELIG-DIAGNOSED-IMPACT",
             "eligibility",
-            "diagnosed-impact",
+            "eligibility",
             "Diagnosed neurodivergence with material impact on work — likely a disability under the Equality Act 2010.",
         ));
         return Eligibility {
@@ -62,7 +62,7 @@ pub fn grade_eligibility(r: &NeurodiversityAdjustmentRequest) -> Eligibility {
         fired_rules.push(FiredRule::new(
             "R-ELIG-POSSIBLE",
             "eligibility",
-            "possible",
+            "eligibility",
             "Neurodivergence with disability self-assessment or high impact — may amount to a disability; assess the substantial + long-term test.",
         ));
         return Eligibility {
@@ -76,7 +76,7 @@ pub fn grade_eligibility(r: &NeurodiversityAdjustmentRequest) -> Eligibility {
         fired_rules.push(FiredRule::new(
             "R-ELIG-NEURODIVERGENCE-PRESENT",
             "eligibility",
-            "neurodivergence-present",
+            "eligibility",
             "Neurodivergence recorded; being neurodivergent will often amount to a disability under the Equality Act 2010 (ACAS).",
         ));
         return Eligibility {
@@ -89,7 +89,7 @@ pub fn grade_eligibility(r: &NeurodiversityAdjustmentRequest) -> Eligibility {
     fired_rules.push(FiredRule::new(
         "R-ELIG-UNCLEAR",
         "eligibility",
-        "unclear",
+        "eligibility",
         "Insufficient information to judge Equality Act eligibility; clarify the neurodivergent profile and its impact.",
     ));
     Eligibility {

@@ -5,7 +5,7 @@
   import Select from '#lib/components/ui/Select.svelte';
   import TextAreaInput from '#lib/components/ui/TextAreaInput.svelte';
 
-  const p = application.data.practitioner;
+  const data = application.data;
 
   const roleOptions = [
     { value: 'gp', label: 'General practitioner (GP)' },
@@ -28,22 +28,33 @@
   title="Practitioner identification"
   description="The FP92A must be completed by a registered medical practitioner or health professional with access to the patient's medical records."
 >
-  <TextInput label="Practitioner full name" name="practitionerName" bind:value={p.name} required />
+  <TextInput
+    label="Practitioner full name"
+    name="practitionerName"
+    bind:value={data.practitionerName}
+    required
+  />
 
-  <Select label="Role" name="practitionerRole" options={roleOptions} bind:value={p.role} required />
+  <Select
+    label="Role"
+    name="practitionerRole"
+    options={roleOptions}
+    bind:value={data.practitionerRole}
+    required
+  />
 
   <div class="grid grid-cols-1 gap-x-4 md:grid-cols-2">
     <Select
       label="Registration body"
       name="practitionerRegistrationBody"
       options={registrationBodyOptions}
-      bind:value={p.registrationBody}
+      bind:value={data.registrationBody}
       required
     />
     <TextInput
       label="Registration number"
       name="practitionerRegistrationNumber"
-      bind:value={p.registrationNumber}
+      bind:value={data.registrationNumber}
       placeholder="e.g. 1234567"
       required
     />
@@ -52,50 +63,39 @@
   <TextInput
     label="Practice / surgery name"
     name="practiceName"
-    bind:value={p.practiceName}
+    bind:value={data.practiceName}
     required
   />
 
-  <div class="grid grid-cols-1 gap-x-4 md:grid-cols-2">
-    <TextInput
-      label="Practice code"
-      name="practiceCode"
-      bind:value={p.practiceCode}
-      placeholder="NHS practice code"
-    />
-    <TextInput
-      label="Practitioner code"
-      name="practitionerCode"
-      bind:value={p.practitionerCode}
-      placeholder="NHS practitioner code"
-    />
-  </div>
+  <TextInput
+    label="Practice code"
+    name="practiceCode"
+    bind:value={data.practiceCode}
+    placeholder="NHS practice code"
+  />
 
   <TextAreaInput
     label="Practice postal address"
     name="practiceAddress"
-    bind:value={p.postalAddressAsFullText}
+    bind:value={data.practiceAddress}
     rows={3}
   />
 
   <div class="grid grid-cols-1 gap-x-4 md:grid-cols-2">
-    <TextInput label="Postcode" name="practitionerPostcode" bind:value={p.postcode} />
-    <TextInput label="Telephone" name="practitionerPhone" type="tel" bind:value={p.phone} />
+    <TextInput label="Postcode" name="practitionerPostcode" bind:value={data.practicePostcode} />
+    <TextInput
+      label="Telephone"
+      name="practitionerPhone"
+      type="tel"
+      bind:value={data.practicePhone}
+    />
   </div>
-
-  <TextInput
-    label="Email"
-    name="practitionerEmail"
-    type="email"
-    bind:value={p.email}
-    placeholder="Optional"
-  />
 
   <TextInput
     label="Date of completion"
     name="practitionerCompletionDate"
     type="date"
-    bind:value={p.completionDate}
+    bind:value={data.completedDate}
     required
   />
 </Fieldset>

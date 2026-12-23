@@ -1,12 +1,7 @@
 {
   "engine": "front-end-with-html",
   "graderHint": "calculateParkland",
-  "flagsHint": "detectFlaggedIssues",
-  "flagsArgs": [
-    "state",
-    "result"
-  ],
-  "note": "Realistic filled-in states in the scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.flaggedIssues via flagsHint \"detectFlaggedIssues\" with flagsArgs [\"state\",\"result\"], mirroring form-app.js's call detectFlaggedIssues(state, grade); the wall clock is frozen at the oracle's default while grading.",
+  "note": "Realistic filled-in states in the calculation engine's shape. Each `expected` was worked out by hand from spec/index.md before `bin/test-personas --update` wrote it. The grader raises its own flags. The wall clock is frozen at the oracle's default while grading.",
   "personas": [
     {
       "name": "standard-adult-burn-immediate-assessment",
@@ -52,10 +47,11 @@
         "next16hRateMlPerHour": 200,
         "targetUrineOutputLowMlPerHour": 40,
         "targetUrineOutputHighMlPerHour": 80,
+        "status": "planned",
         "firedRules": [
           {
             "id": "R-TOTAL-VOLUME-01",
-            "instrument": "formula",
+            "instrument": "volume",
             "band": "resuscitation",
             "category": "total-volume",
             "description": "Total 24 h volume = 4 × 80 kg × 20% = 6400 mL crystalloid"
@@ -69,14 +65,14 @@
           },
           {
             "id": "R-OFFSET-01",
-            "instrument": "offset",
+            "instrument": "rate",
             "band": "resuscitation",
             "category": "time-offset",
             "description": "0 h elapsed since injury; 8 h of the first-8-h window remain"
           },
           {
             "id": "R-TITRATION-01",
-            "instrument": "titration",
+            "instrument": "urine-output",
             "band": "resuscitation",
             "category": "urine-output",
             "description": "Titrate to a urine output of 40–80 mL/h (0.5–1.0 mL/kg/h)"
@@ -87,22 +83,29 @@
             "id": "F-MAJOR-BURN-REFERRAL-001",
             "category": "major-burn-referral",
             "priority": "high",
-            "description": "%TBSA 20% at or above the 15% adult major-burn threshold — formal fluid resuscitation is indicated",
-            "suggestedAction": "Refer to a specialist burns service, commence Parkland resuscitation, and arrange transfer per National Burn Care Referral Guidance."
+            "description": "Referral criteria met: %TBSA 20% is at or above the 3% adult referral threshold",
+            "suggestedAction": "Refer to a specialized burn service per the National Burn Care Referral Guidance."
+          },
+          {
+            "id": "F-RESUSCITATION-INDICATED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "%TBSA 20% is at or above the 15% adult threshold for formal intravenous fluid resuscitation",
+            "suggestedAction": "Start fluid resuscitation and arrange transfer with the specialized burn service."
           },
           {
             "id": "F-TITRATE-URINE-OUTPUT-001",
             "category": "titrate-to-urine-output",
             "priority": "medium",
             "description": "The Parkland volume is a starting estimate only — fluids must be titrated to physiological endpoints",
-            "suggestedAction": "Titrate to a urine output of 0.5–1.0 mL/kg/h (adults); adjust the rate up or down and seek senior review if output falls."
+            "suggestedAction": "Titrate to a urine output of 0.5–1.0 mL/kg/h; adjust the rate up or down and seek senior review if output falls."
           }
         ]
       }
     },
     {
       "name": "paediatric-scald-burn",
-      "description": "Child scalded by hot bath water, 12% TBSA, assessed 1 h after injury — exercises the lower child major-burn threshold and a partially-elapsed first-phase window.",
+      "description": "Child scalded by a kettle, 12% TBSA, assessed 1 h after injury: over both child thresholds (2% referral, 10% formal resuscitation), with a child urine-output target of 1.0 mL/kg/h = 18 mL/h.",
       "state": {
         "context": {
           "clinicianName": "Dr Tobias Lindqvist",
@@ -142,12 +145,13 @@
         "remainingFirst8hHours": 7,
         "first8hRateMlPerHour": 61.714285714285715,
         "next16hRateMlPerHour": 27,
-        "targetUrineOutputLowMlPerHour": 9,
+        "targetUrineOutputLowMlPerHour": 18,
         "targetUrineOutputHighMlPerHour": 18,
+        "status": "planned",
         "firedRules": [
           {
             "id": "R-TOTAL-VOLUME-01",
-            "instrument": "formula",
+            "instrument": "volume",
             "band": "resuscitation",
             "category": "total-volume",
             "description": "Total 24 h volume = 4 × 18 kg × 12% = 864 mL crystalloid"
@@ -161,17 +165,17 @@
           },
           {
             "id": "R-OFFSET-01",
-            "instrument": "offset",
+            "instrument": "rate",
             "band": "resuscitation",
             "category": "time-offset",
             "description": "1 h elapsed since injury; 7 h of the first-8-h window remain"
           },
           {
             "id": "R-TITRATION-01",
-            "instrument": "titration",
+            "instrument": "urine-output",
             "band": "resuscitation",
             "category": "urine-output",
-            "description": "Titrate to a urine output of 9–18 mL/h (0.5–1.0 mL/kg/h)"
+            "description": "Titrate to a urine output of 18 mL/h (1.0 mL/kg/h)"
           }
         ],
         "flaggedIssues": [
@@ -179,15 +183,22 @@
             "id": "F-MAJOR-BURN-REFERRAL-001",
             "category": "major-burn-referral",
             "priority": "high",
-            "description": "%TBSA 12% at or above the 10% child major-burn threshold — formal fluid resuscitation is indicated",
-            "suggestedAction": "Refer to a specialist burns service, commence Parkland resuscitation, and arrange transfer per National Burn Care Referral Guidance."
+            "description": "Referral criteria met: %TBSA 12% is at or above the 2% child referral threshold",
+            "suggestedAction": "Refer to a specialized burn service per the National Burn Care Referral Guidance."
+          },
+          {
+            "id": "F-RESUSCITATION-INDICATED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "%TBSA 12% is at or above the 10% child threshold for formal intravenous fluid resuscitation",
+            "suggestedAction": "Start fluid resuscitation and arrange transfer with the specialized burn service."
           },
           {
             "id": "F-TITRATE-URINE-OUTPUT-001",
             "category": "titrate-to-urine-output",
             "priority": "medium",
             "description": "The Parkland volume is a starting estimate only — fluids must be titrated to physiological endpoints",
-            "suggestedAction": "Titrate to a urine output of 0.5–1.0 mL/kg/h (adults); adjust the rate up or down and seek senior review if output falls."
+            "suggestedAction": "Titrate to a urine output of 1.0 mL/kg/h; adjust the rate up or down and seek senior review if output falls. A child also needs maintenance fluid, which this plan leaves out."
           }
         ]
       }
@@ -236,10 +247,11 @@
         "next16hRateMlPerHour": 262.5,
         "targetUrineOutputLowMlPerHour": 35,
         "targetUrineOutputHighMlPerHour": 70,
+        "status": "planned",
         "firedRules": [
           {
             "id": "R-TOTAL-VOLUME-01",
-            "instrument": "formula",
+            "instrument": "volume",
             "band": "resuscitation",
             "category": "total-volume",
             "description": "Total 24 h volume = 4 × 70 kg × 30% = 8400 mL crystalloid"
@@ -253,14 +265,14 @@
           },
           {
             "id": "R-OFFSET-01",
-            "instrument": "offset",
+            "instrument": "rate",
             "band": "resuscitation",
             "category": "time-offset",
             "description": "4 h elapsed since injury; 4 h of the first-8-h window remain"
           },
           {
             "id": "R-TITRATION-01",
-            "instrument": "titration",
+            "instrument": "urine-output",
             "band": "resuscitation",
             "category": "urine-output",
             "description": "Titrate to a urine output of 35–70 mL/h (0.5–1.0 mL/kg/h)"
@@ -271,15 +283,22 @@
             "id": "F-MAJOR-BURN-REFERRAL-001",
             "category": "major-burn-referral",
             "priority": "high",
-            "description": "%TBSA 30% at or above the 15% adult major-burn threshold — formal fluid resuscitation is indicated",
-            "suggestedAction": "Refer to a specialist burns service, commence Parkland resuscitation, and arrange transfer per National Burn Care Referral Guidance."
+            "description": "Referral criteria met: %TBSA 30% is at or above the 3% adult referral threshold",
+            "suggestedAction": "Refer to a specialized burn service per the National Burn Care Referral Guidance."
+          },
+          {
+            "id": "F-RESUSCITATION-INDICATED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "%TBSA 30% is at or above the 15% adult threshold for formal intravenous fluid resuscitation",
+            "suggestedAction": "Start fluid resuscitation and arrange transfer with the specialized burn service."
           },
           {
             "id": "F-TITRATE-URINE-OUTPUT-001",
             "category": "titrate-to-urine-output",
             "priority": "medium",
             "description": "The Parkland volume is a starting estimate only — fluids must be titrated to physiological endpoints",
-            "suggestedAction": "Titrate to a urine output of 0.5–1.0 mL/kg/h (adults); adjust the rate up or down and seek senior review if output falls."
+            "suggestedAction": "Titrate to a urine output of 0.5–1.0 mL/kg/h; adjust the rate up or down and seek senior review if output falls."
           }
         ]
       }
@@ -328,10 +347,11 @@
         "next16hRateMlPerHour": 203.125,
         "targetUrineOutputLowMlPerHour": 32.5,
         "targetUrineOutputHighMlPerHour": 65,
+        "status": "overdue",
         "firedRules": [
           {
             "id": "R-TOTAL-VOLUME-01",
-            "instrument": "formula",
+            "instrument": "volume",
             "band": "resuscitation",
             "category": "total-volume",
             "description": "Total 24 h volume = 4 × 65 kg × 25% = 6500 mL crystalloid"
@@ -345,21 +365,21 @@
           },
           {
             "id": "R-OFFSET-01",
-            "instrument": "offset",
+            "instrument": "rate",
             "band": "overdue",
             "category": "time-offset",
             "description": "10 h elapsed since injury; 0 h of the first-8-h window remain"
           },
           {
             "id": "R-OVERDUE-01",
-            "instrument": "offset",
+            "instrument": "rate",
             "band": "overdue",
             "category": "overdue",
             "description": "First-8-h window from injury has elapsed — give the outstanding first-phase volume as a priority and re-plan against the 24 h total"
           },
           {
             "id": "R-TITRATION-01",
-            "instrument": "titration",
+            "instrument": "urine-output",
             "band": "resuscitation",
             "category": "urine-output",
             "description": "Titrate to a urine output of 32.5–65 mL/h (0.5–1.0 mL/kg/h)"
@@ -370,29 +390,36 @@
             "id": "F-MAJOR-BURN-REFERRAL-001",
             "category": "major-burn-referral",
             "priority": "high",
-            "description": "%TBSA 25% at or above the 15% adult major-burn threshold — formal fluid resuscitation is indicated",
-            "suggestedAction": "Refer to a specialist burns service, commence Parkland resuscitation, and arrange transfer per National Burn Care Referral Guidance."
+            "description": "Referral criteria met: %TBSA 25% is at or above the 3% adult referral threshold",
+            "suggestedAction": "Refer to a specialized burn service per the National Burn Care Referral Guidance."
+          },
+          {
+            "id": "F-RESUSCITATION-INDICATED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "%TBSA 25% is at or above the 15% adult threshold for formal intravenous fluid resuscitation",
+            "suggestedAction": "Start fluid resuscitation and arrange transfer with the specialized burn service."
           },
           {
             "id": "F-RESUSCITATION-OVERDUE-001",
             "category": "resuscitation-overdue",
             "priority": "high",
             "description": "10 h have elapsed since injury — the first-8-h resuscitation window has passed",
-            "suggestedAction": "Give the outstanding first-phase volume now as a priority and re-plan the remainder against the 24 h total."
+            "suggestedAction": "Give the outstanding first-phase volume, less any fluid already given, as a priority and re-plan the remainder against the 24 h total."
           },
           {
             "id": "F-TITRATE-URINE-OUTPUT-001",
             "category": "titrate-to-urine-output",
             "priority": "medium",
             "description": "The Parkland volume is a starting estimate only — fluids must be titrated to physiological endpoints",
-            "suggestedAction": "Titrate to a urine output of 0.5–1.0 mL/kg/h (adults); adjust the rate up or down and seek senior review if output falls."
+            "suggestedAction": "Titrate to a urine output of 0.5–1.0 mL/kg/h; adjust the rate up or down and seek senior review if output falls."
           }
         ]
       }
     },
     {
       "name": "exactly-eight-hours-boundary",
-      "description": "Assessed at exactly 8 h since injury — the boundary case: the first-8-h window has just closed (remaining = 0, not negative), which the engine treats the same as overdue rather than as a sliver of window still open.",
+      "description": "Assessed at exactly 8 h since injury: the first-8-h window has just closed, so the plan and the flag both say overdue.",
       "state": {
         "context": {
           "clinicianName": "Dr Miriam Solheim",
@@ -434,10 +461,11 @@
         "next16hRateMlPerHour": 168.75,
         "targetUrineOutputLowMlPerHour": 37.5,
         "targetUrineOutputHighMlPerHour": 75,
+        "status": "overdue",
         "firedRules": [
           {
             "id": "R-TOTAL-VOLUME-01",
-            "instrument": "formula",
+            "instrument": "volume",
             "band": "resuscitation",
             "category": "total-volume",
             "description": "Total 24 h volume = 4 × 75 kg × 18% = 5400 mL crystalloid"
@@ -451,21 +479,21 @@
           },
           {
             "id": "R-OFFSET-01",
-            "instrument": "offset",
+            "instrument": "rate",
             "band": "overdue",
             "category": "time-offset",
             "description": "8 h elapsed since injury; 0 h of the first-8-h window remain"
           },
           {
             "id": "R-OVERDUE-01",
-            "instrument": "offset",
+            "instrument": "rate",
             "band": "overdue",
             "category": "overdue",
             "description": "First-8-h window from injury has elapsed — give the outstanding first-phase volume as a priority and re-plan against the 24 h total"
           },
           {
             "id": "R-TITRATION-01",
-            "instrument": "titration",
+            "instrument": "urine-output",
             "band": "resuscitation",
             "category": "urine-output",
             "description": "Titrate to a urine output of 37.5–75 mL/h (0.5–1.0 mL/kg/h)"
@@ -476,15 +504,29 @@
             "id": "F-MAJOR-BURN-REFERRAL-001",
             "category": "major-burn-referral",
             "priority": "high",
-            "description": "%TBSA 18% at or above the 15% adult major-burn threshold — formal fluid resuscitation is indicated",
-            "suggestedAction": "Refer to a specialist burns service, commence Parkland resuscitation, and arrange transfer per National Burn Care Referral Guidance."
+            "description": "Referral criteria met: %TBSA 18% is at or above the 3% adult referral threshold",
+            "suggestedAction": "Refer to a specialized burn service per the National Burn Care Referral Guidance."
+          },
+          {
+            "id": "F-RESUSCITATION-INDICATED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "%TBSA 18% is at or above the 15% adult threshold for formal intravenous fluid resuscitation",
+            "suggestedAction": "Start fluid resuscitation and arrange transfer with the specialized burn service."
+          },
+          {
+            "id": "F-RESUSCITATION-OVERDUE-001",
+            "category": "resuscitation-overdue",
+            "priority": "high",
+            "description": "8 h have elapsed since injury — the first-8-h resuscitation window has passed",
+            "suggestedAction": "Give the outstanding first-phase volume, less any fluid already given, as a priority and re-plan the remainder against the 24 h total."
           },
           {
             "id": "F-TITRATE-URINE-OUTPUT-001",
             "category": "titrate-to-urine-output",
             "priority": "medium",
             "description": "The Parkland volume is a starting estimate only — fluids must be titrated to physiological endpoints",
-            "suggestedAction": "Titrate to a urine output of 0.5–1.0 mL/kg/h (adults); adjust the rate up or down and seek senior review if output falls."
+            "suggestedAction": "Titrate to a urine output of 0.5–1.0 mL/kg/h; adjust the rate up or down and seek senior review if output falls."
           }
         ]
       }
@@ -533,17 +575,18 @@
         "next16hRateMlPerHour": null,
         "targetUrineOutputLowMlPerHour": null,
         "targetUrineOutputHighMlPerHour": null,
+        "status": "incomplete",
         "firedRules": [
           {
             "id": "R-TOTAL-VOLUME-INCOMPLETE-01",
-            "instrument": "formula",
+            "instrument": "volume",
             "band": "unknown",
             "category": "missing-input",
             "description": "Total volume not computed — body weight and/or %TBSA is missing"
           },
           {
             "id": "R-OFFSET-01",
-            "instrument": "offset",
+            "instrument": "rate",
             "band": "resuscitation",
             "category": "time-offset",
             "description": "2 h elapsed since injury; 6 h of the first-8-h window remain"
@@ -552,7 +595,7 @@
         "flaggedIssues": [
           {
             "id": "F-INCOMPLETE-DATA-001",
-            "category": "incomplete-assessment",
+            "category": "incomplete",
             "priority": "low",
             "description": "Missing input(s): body weight, %TBSA — the plan cannot be fully derived",
             "suggestedAction": "Record the missing value(s) and re-calculate the resuscitation plan."
@@ -561,8 +604,8 @@
       }
     },
     {
-      "name": "injury-time-unknown-default-window",
-      "description": "Time of injury not known (found down, history unclear) — the offset cannot be computed, so the engine defaults the remaining first-phase window to the full 8 h rather than assuming any elapsed time.",
+      "name": "injury-time-unknown-rate-withheld",
+      "description": "Time of injury not known (found down, history unclear): the volumes stand, but the first-phase rate is withheld. It is not assumed that all 8 hours remain.",
       "state": {
         "context": {
           "clinicianName": "Dr Helena Kowalski",
@@ -599,15 +642,16 @@
         "first8hVolumeMl": 2640,
         "next16hVolumeMl": 2640,
         "hoursSinceInjury": null,
-        "remainingFirst8hHours": 8,
-        "first8hRateMlPerHour": 330,
+        "remainingFirst8hHours": null,
+        "first8hRateMlPerHour": null,
         "next16hRateMlPerHour": 165,
         "targetUrineOutputLowMlPerHour": 30,
         "targetUrineOutputHighMlPerHour": 60,
+        "status": "incomplete",
         "firedRules": [
           {
             "id": "R-TOTAL-VOLUME-01",
-            "instrument": "formula",
+            "instrument": "volume",
             "band": "resuscitation",
             "category": "total-volume",
             "description": "Total 24 h volume = 4 × 60 kg × 22% = 5280 mL crystalloid"
@@ -620,8 +664,15 @@
             "description": "Half (2640 mL) in the first 8 h from injury; half (2640 mL) over the next 16 h"
           },
           {
+            "id": "R-OFFSET-INCOMPLETE-01",
+            "instrument": "rate",
+            "band": "unknown",
+            "category": "missing-input",
+            "description": "First-phase rate not computed — the time since injury is not known, and a full 8 h is not assumed"
+          },
+          {
             "id": "R-TITRATION-01",
-            "instrument": "titration",
+            "instrument": "urine-output",
             "band": "resuscitation",
             "category": "urine-output",
             "description": "Titrate to a urine output of 30–60 mL/h (0.5–1.0 mL/kg/h)"
@@ -632,19 +683,26 @@
             "id": "F-MAJOR-BURN-REFERRAL-001",
             "category": "major-burn-referral",
             "priority": "high",
-            "description": "%TBSA 22% at or above the 15% adult major-burn threshold — formal fluid resuscitation is indicated",
-            "suggestedAction": "Refer to a specialist burns service, commence Parkland resuscitation, and arrange transfer per National Burn Care Referral Guidance."
+            "description": "Referral criteria met: %TBSA 22% is at or above the 3% adult referral threshold",
+            "suggestedAction": "Refer to a specialized burn service per the National Burn Care Referral Guidance."
+          },
+          {
+            "id": "F-RESUSCITATION-INDICATED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "%TBSA 22% is at or above the 15% adult threshold for formal intravenous fluid resuscitation",
+            "suggestedAction": "Start fluid resuscitation and arrange transfer with the specialized burn service."
           },
           {
             "id": "F-TITRATE-URINE-OUTPUT-001",
             "category": "titrate-to-urine-output",
             "priority": "medium",
             "description": "The Parkland volume is a starting estimate only — fluids must be titrated to physiological endpoints",
-            "suggestedAction": "Titrate to a urine output of 0.5–1.0 mL/kg/h (adults); adjust the rate up or down and seek senior review if output falls."
+            "suggestedAction": "Titrate to a urine output of 0.5–1.0 mL/kg/h; adjust the rate up or down and seek senior review if output falls."
           },
           {
             "id": "F-INCOMPLETE-DATA-001",
-            "category": "incomplete-assessment",
+            "category": "incomplete",
             "priority": "low",
             "description": "Missing input(s): time of injury — the plan cannot be fully derived",
             "suggestedAction": "Record the missing value(s) and re-calculate the resuscitation plan."
@@ -696,10 +754,11 @@
         "next16hRateMlPerHour": 393.75,
         "targetUrineOutputLowMlPerHour": 45,
         "targetUrineOutputHighMlPerHour": 90,
+        "status": "planned",
         "firedRules": [
           {
             "id": "R-TOTAL-VOLUME-01",
-            "instrument": "formula",
+            "instrument": "volume",
             "band": "resuscitation",
             "category": "total-volume",
             "description": "Total 24 h volume = 4 × 90 kg × 35% = 12600 mL crystalloid"
@@ -713,14 +772,14 @@
           },
           {
             "id": "R-OFFSET-01",
-            "instrument": "offset",
+            "instrument": "rate",
             "band": "resuscitation",
             "category": "time-offset",
             "description": "2 h elapsed since injury; 6 h of the first-8-h window remain"
           },
           {
             "id": "R-TITRATION-01",
-            "instrument": "titration",
+            "instrument": "urine-output",
             "band": "resuscitation",
             "category": "urine-output",
             "description": "Titrate to a urine output of 45–90 mL/h (0.5–1.0 mL/kg/h)"
@@ -731,8 +790,15 @@
             "id": "F-MAJOR-BURN-REFERRAL-001",
             "category": "major-burn-referral",
             "priority": "high",
-            "description": "%TBSA 35% at or above the 15% adult major-burn threshold — formal fluid resuscitation is indicated",
-            "suggestedAction": "Refer to a specialist burns service, commence Parkland resuscitation, and arrange transfer per National Burn Care Referral Guidance."
+            "description": "Referral criteria met: %TBSA 35% is at or above the 3% adult referral threshold; the burn is circumferential or deep",
+            "suggestedAction": "Refer to a specialized burn service per the National Burn Care Referral Guidance."
+          },
+          {
+            "id": "F-RESUSCITATION-INDICATED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "%TBSA 35% is at or above the 15% adult threshold for formal intravenous fluid resuscitation",
+            "suggestedAction": "Start fluid resuscitation and arrange transfer with the specialized burn service."
           },
           {
             "id": "F-INHALATION-AIRWAY-001",
@@ -743,7 +809,7 @@
           },
           {
             "id": "F-ESCHAROTOMY-RISK-001",
-            "category": "escharotomy-risk",
+            "category": "escharotomy",
             "priority": "high",
             "description": "Circumferential or deep burn present — risk of constriction and compartment syndrome",
             "suggestedAction": "Monitor distal perfusion and compartment pressures; seek surgical review for possible escharotomy."
@@ -753,14 +819,321 @@
             "category": "titrate-to-urine-output",
             "priority": "medium",
             "description": "The Parkland volume is a starting estimate only — fluids must be titrated to physiological endpoints",
-            "suggestedAction": "Titrate to a urine output of 0.5–1.0 mL/kg/h (adults); adjust the rate up or down and seek senior review if output falls."
+            "suggestedAction": "Titrate to a urine output of 0.5–1.0 mL/kg/h; adjust the rate up or down and seek senior review if output falls."
           },
           {
             "id": "F-SPECIAL-MECHANISM-001",
             "category": "special-mechanism",
             "priority": "medium",
             "description": "Electrical injury — higher fluid requirement and risk of occult deep-tissue damage",
-            "suggestedAction": "Seek specialist advice; for electrical injury monitor for rhabdomyolysis and arrhythmia and maintain a higher urine-output target."
+            "suggestedAction": "Discuss with a specialized burn service; for electrical injury monitor for rhabdomyolysis and arrhythmia and maintain a higher urine-output target."
+          }
+        ]
+      }
+    },
+    {
+      "name": "reference-cobis-patient-b-delay",
+      "description": "Weight, %TBSA and delay of worked example Patient B in the Care of Burns in Scotland paediatric fluid guideline (2024): 11 kg, 34%, 3 h after injury, so 5 h of the first 8 remain. By the Parkland formula, not that guideline's 1.5 mL one: 4 x 11 x 34 = 1496 mL; half is 748 mL; 748 / 5 = 149.6 mL/h; 748 / 16 = 46.75 mL/h.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-06-20T13:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "child",
+          "sex": "female"
+        },
+        "weight": {
+          "weightKg": 11
+        },
+        "burn": {
+          "tbsaPercent": 34
+        },
+        "injury": {
+          "injuryAt": "2026-06-20T10:00",
+          "injuryTimeKnown": "known"
+        },
+        "features": {
+          "inhalationSuspected": "no",
+          "circumferentialOrDeep": "no",
+          "mechanism": "thermal"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "total24hVolumeMl": 1496,
+        "first8hVolumeMl": 748,
+        "next16hVolumeMl": 748,
+        "hoursSinceInjury": 3,
+        "remainingFirst8hHours": 5,
+        "first8hRateMlPerHour": 149.6,
+        "next16hRateMlPerHour": 46.75,
+        "targetUrineOutputLowMlPerHour": 11,
+        "targetUrineOutputHighMlPerHour": 11,
+        "status": "planned",
+        "firedRules": [
+          {
+            "id": "R-TOTAL-VOLUME-01",
+            "instrument": "volume",
+            "band": "resuscitation",
+            "category": "total-volume",
+            "description": "Total 24 h volume = 4 × 11 kg × 34% = 1496 mL crystalloid"
+          },
+          {
+            "id": "R-PHASE-SPLIT-01",
+            "instrument": "phase-split",
+            "band": "resuscitation",
+            "category": "phase-split",
+            "description": "Half (748 mL) in the first 8 h from injury; half (748 mL) over the next 16 h"
+          },
+          {
+            "id": "R-OFFSET-01",
+            "instrument": "rate",
+            "band": "resuscitation",
+            "category": "time-offset",
+            "description": "3 h elapsed since injury; 5 h of the first-8-h window remain"
+          },
+          {
+            "id": "R-TITRATION-01",
+            "instrument": "urine-output",
+            "band": "resuscitation",
+            "category": "urine-output",
+            "description": "Titrate to a urine output of 11 mL/h (1.0 mL/kg/h)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MAJOR-BURN-REFERRAL-001",
+            "category": "major-burn-referral",
+            "priority": "high",
+            "description": "Referral criteria met: %TBSA 34% is at or above the 2% child referral threshold",
+            "suggestedAction": "Refer to a specialized burn service per the National Burn Care Referral Guidance."
+          },
+          {
+            "id": "F-RESUSCITATION-INDICATED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "%TBSA 34% is at or above the 10% child threshold for formal intravenous fluid resuscitation",
+            "suggestedAction": "Start fluid resuscitation and arrange transfer with the specialized burn service."
+          },
+          {
+            "id": "F-TITRATE-URINE-OUTPUT-001",
+            "category": "titrate-to-urine-output",
+            "priority": "medium",
+            "description": "The Parkland volume is a starting estimate only — fluids must be titrated to physiological endpoints",
+            "suggestedAction": "Titrate to a urine output of 1.0 mL/kg/h; adjust the rate up or down and seek senior review if output falls. A child also needs maintenance fluid, which this plan leaves out."
+          }
+        ]
+      }
+    },
+    {
+      "name": "assessment-time-blank",
+      "description": "Adult, 70 kg, 20% TBSA, time of assessment left blank: 4 x 70 x 20 = 5600 mL, but the first-phase rate and the status are Incomplete.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "doctor",
+          "assessedAt": "",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "adult",
+          "sex": "female"
+        },
+        "weight": {
+          "weightKg": 70
+        },
+        "burn": {
+          "tbsaPercent": 20
+        },
+        "injury": {
+          "injuryAt": "2026-06-20T10:00",
+          "injuryTimeKnown": "known"
+        },
+        "features": {
+          "inhalationSuspected": "no",
+          "circumferentialOrDeep": "no",
+          "mechanism": "thermal"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "total24hVolumeMl": 5600,
+        "first8hVolumeMl": 2800,
+        "next16hVolumeMl": 2800,
+        "hoursSinceInjury": null,
+        "remainingFirst8hHours": null,
+        "first8hRateMlPerHour": null,
+        "next16hRateMlPerHour": 175,
+        "targetUrineOutputLowMlPerHour": 35,
+        "targetUrineOutputHighMlPerHour": 70,
+        "status": "incomplete",
+        "firedRules": [
+          {
+            "id": "R-TOTAL-VOLUME-01",
+            "instrument": "volume",
+            "band": "resuscitation",
+            "category": "total-volume",
+            "description": "Total 24 h volume = 4 × 70 kg × 20% = 5600 mL crystalloid"
+          },
+          {
+            "id": "R-PHASE-SPLIT-01",
+            "instrument": "phase-split",
+            "band": "resuscitation",
+            "category": "phase-split",
+            "description": "Half (2800 mL) in the first 8 h from injury; half (2800 mL) over the next 16 h"
+          },
+          {
+            "id": "R-OFFSET-INCOMPLETE-01",
+            "instrument": "rate",
+            "band": "unknown",
+            "category": "missing-input",
+            "description": "First-phase rate not computed — the time since injury is not known, and a full 8 h is not assumed"
+          },
+          {
+            "id": "R-TITRATION-01",
+            "instrument": "urine-output",
+            "band": "resuscitation",
+            "category": "urine-output",
+            "description": "Titrate to a urine output of 35–70 mL/h (0.5–1.0 mL/kg/h)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MAJOR-BURN-REFERRAL-001",
+            "category": "major-burn-referral",
+            "priority": "high",
+            "description": "Referral criteria met: %TBSA 20% is at or above the 3% adult referral threshold",
+            "suggestedAction": "Refer to a specialized burn service per the National Burn Care Referral Guidance."
+          },
+          {
+            "id": "F-RESUSCITATION-INDICATED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "%TBSA 20% is at or above the 15% adult threshold for formal intravenous fluid resuscitation",
+            "suggestedAction": "Start fluid resuscitation and arrange transfer with the specialized burn service."
+          },
+          {
+            "id": "F-TITRATE-URINE-OUTPUT-001",
+            "category": "titrate-to-urine-output",
+            "priority": "medium",
+            "description": "The Parkland volume is a starting estimate only — fluids must be titrated to physiological endpoints",
+            "suggestedAction": "Titrate to a urine output of 0.5–1.0 mL/kg/h; adjust the rate up or down and seek senior review if output falls."
+          },
+          {
+            "id": "F-INCOMPLETE-DATA-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Missing input(s): time of assessment — the plan cannot be fully derived",
+            "suggestedAction": "Record the missing value(s) and re-calculate the resuscitation plan."
+          }
+        ]
+      }
+    },
+    {
+      "name": "small-child-burn-refer-without-formal-fluid",
+      "description": "Child, 10 kg, 3% TBSA: over the 2% referral threshold, but below the 10% at which formal resuscitation usually starts, so the plan says not to start the volume from the formula alone.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-06-20T11:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "child",
+          "sex": "female"
+        },
+        "weight": {
+          "weightKg": 10
+        },
+        "burn": {
+          "tbsaPercent": 3
+        },
+        "injury": {
+          "injuryAt": "2026-06-20T10:00",
+          "injuryTimeKnown": "known"
+        },
+        "features": {
+          "inhalationSuspected": "no",
+          "circumferentialOrDeep": "no",
+          "mechanism": "thermal"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "total24hVolumeMl": 120,
+        "first8hVolumeMl": 60,
+        "next16hVolumeMl": 60,
+        "hoursSinceInjury": 1,
+        "remainingFirst8hHours": 7,
+        "first8hRateMlPerHour": 8.571428571428571,
+        "next16hRateMlPerHour": 3.75,
+        "targetUrineOutputLowMlPerHour": 10,
+        "targetUrineOutputHighMlPerHour": 10,
+        "status": "planned",
+        "firedRules": [
+          {
+            "id": "R-TOTAL-VOLUME-01",
+            "instrument": "volume",
+            "band": "resuscitation",
+            "category": "total-volume",
+            "description": "Total 24 h volume = 4 × 10 kg × 3% = 120 mL crystalloid"
+          },
+          {
+            "id": "R-PHASE-SPLIT-01",
+            "instrument": "phase-split",
+            "band": "resuscitation",
+            "category": "phase-split",
+            "description": "Half (60 mL) in the first 8 h from injury; half (60 mL) over the next 16 h"
+          },
+          {
+            "id": "R-OFFSET-01",
+            "instrument": "rate",
+            "band": "resuscitation",
+            "category": "time-offset",
+            "description": "1 h elapsed since injury; 7 h of the first-8-h window remain"
+          },
+          {
+            "id": "R-TITRATION-01",
+            "instrument": "urine-output",
+            "band": "resuscitation",
+            "category": "urine-output",
+            "description": "Titrate to a urine output of 10 mL/h (1.0 mL/kg/h)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MAJOR-BURN-REFERRAL-001",
+            "category": "major-burn-referral",
+            "priority": "high",
+            "description": "Referral criteria met: %TBSA 3% is at or above the 2% child referral threshold",
+            "suggestedAction": "Refer to a specialized burn service per the National Burn Care Referral Guidance."
+          },
+          {
+            "id": "F-BELOW-FLUID-THRESHOLD-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "%TBSA 3% is below the 10% child threshold at which formal intravenous fluid resuscitation usually starts",
+            "suggestedAction": "Do not start this volume from the formula alone; seek specialist burns advice on fluids."
+          },
+          {
+            "id": "F-TITRATE-URINE-OUTPUT-001",
+            "category": "titrate-to-urine-output",
+            "priority": "medium",
+            "description": "The Parkland volume is a starting estimate only — fluids must be titrated to physiological endpoints",
+            "suggestedAction": "Titrate to a urine output of 1.0 mL/kg/h; adjust the rate up or down and seek senior review if output falls. A child also needs maintenance fluid, which this plan leaves out."
           }
         ]
       }

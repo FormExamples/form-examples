@@ -133,23 +133,38 @@ G3b             high      very-high  very-high
 G4 / G5         very-high very-high  very-high
 ```
 
-When either stage is `null` the zone is `null` and a data-completeness flag is
-raised (missing ACR and/or missing eGFR).
+**One stage missing**
+([`/spec/incomplete-assessment`](../../../spec/incomplete-assessment/index.md)).
+The zone is the least severe one the recorded stage allows, with
+`kdigoRiskZoneProvisional` true, shown "at least": G4 or G5 alone is very high,
+G3b or A3 alone at least high, G3a or A2 alone at least moderate. When that is
+low, or both stages are missing, the zone is `null`, shown "Incomplete". A
+data-completeness flag is raised either way.
 
 **Blood-pressure target** (NICE NG203):
 
 ```
-target = (acr != null && acr >= 70) || diabetesStatus in {type1,type2}
-         ? { systolic: 130, diastolic: 80 }
-         : { systolic: 140, diastolic: 90 }
-bloodPressureAtTarget = systolicBloodPressure != null && diastolicBloodPressure != null
-         ? systolicBloodPressure < target.systolic && diastolicBloodPressure < target.diastolic
-         : null
+target = acr == null ? null
+       : acr >= 70   ? { systolic: 130, diastolic: 80 }
+       :               { systolic: 140, diastolic: 90 }
+
+atTarget(t) = systolic >= t.systolic || diastolic >= t.diastolic  → false
+              both readings recorded                              → true
+              otherwise                                           → null
+bloodPressureAtTarget = target != null ? atTarget(target)
+       : both possible targets agree   ? that answer
+       : null
 ```
 
+NG203 (2021) recommendations 1.6.1 and 1.6.2 set the target by the ACR alone,
+with or without diabetes. The 130/80 target for diabetes belonged to the earlier
+guideline, CG182. One reading at or above the target is enough for "no".
+
 **Rapid decline** — true when current and previous eGFR are both present and:
-a fall of `≥ 25 %` from previous **and** a change in G-stage, **or** an
-annualized fall of `≥ 15 mL/min/1.73 m²` between the two sample dates.
+a fall of `≥ 25 %` from previous **and** a change in G-stage within 12 months,
+**or** an annualized fall of `≥ 15 mL/min/1.73 m²` between the two sample dates
+(NG203, accelerated progression). When a sample date is missing the interval is
+unknown, and the check assumes it was within 12 months.
 
 **Review completeness** — count the recorded bundle items (eGFR, ACR, BP,
 `medicationReviewCompleted == 'yes'`, and the core bloods potassium and
@@ -168,11 +183,13 @@ incomplete → eGFR missing, or ≥ 2 core items missing
 Emitted independently of the risk zone, each with a priority:
 
 - **Nephrology referral — very-high risk** (high) — `kdigoRiskZone == 'very-high'`.
-- **Nephrology referral — eGFR < 30** (high) — G4 or G5.
+- **Nephrology referral — eGFR < 30** (high) — G4 or G5. This is KDIGO's
+  threshold. NG203 refers on a five-year kidney-failure risk above 5%, which
+  this form does not calculate.
 - **Nephrology referral — ACR ≥ 70** (high) — `acr >= 70`.
 - **Rapid eGFR decline** (high) — decline rule in §4 satisfied.
 - **Hyperkalaemia** (high when `potassium >= 6.0`; medium when `5.5 <= potassium < 6.0`).
-- **Anaemia of CKD** (medium) — `haemoglobin < 110`.
+- **Anaemia of CKD** (medium) — `haemoglobin <= 110` (NG203).
 - **Uncontrolled blood pressure** (medium) — `bloodPressureAtTarget == false`.
 - **Nephrotoxic drug without dose adjustment** (high) —
   `nephrotoxicDrugPresent == 'yes'` and `nephrotoxicDoseAdjusted != 'yes'`.
@@ -192,6 +209,7 @@ fields default to `null`.
   gfrCategory: 'G1' | 'G2' | 'G3a' | 'G3b' | 'G4' | 'G5' | null;
   albuminuriaCategory: 'A1' | 'A2' | 'A3' | null;
   kdigoRiskZone: 'low' | 'moderate' | 'high' | 'very-high' | null;
+  kdigoRiskZoneProvisional: boolean;   // one stage missing; the zone is a lower limit
   bloodPressureTarget: { systolic: number; diastolic: number } | null;
   bloodPressureAtTarget: boolean | null;
   reviewStatus: 'complete' | 'partial' | 'incomplete';

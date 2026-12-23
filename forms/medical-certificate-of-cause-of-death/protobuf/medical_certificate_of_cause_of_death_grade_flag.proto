@@ -14,7 +14,15 @@ enum MedicalCertificateOfCauseOfDeathGradeFlagCategoryEnum {
   CATEGORY_MEDICAL_EXAMINER_SCRUTINY = 5;  // medical-examiner-scrutiny
   CATEGORY_MISSING_INTERVAL = 6;  // missing-interval
   CATEGORY_INCOMPLETE_CERTIFIER = 7;  // incomplete-certifier
-  CATEGORY_OTHER = 8;  // other
+  CATEGORY_CERTIFIER_NOT_ATTENDING = 8;  // certifier-not-attending
+  CATEGORY_TRAUMA_IN_CAUSE = 9;  // trauma-in-cause
+  CATEGORY_PROHIBITED_ABBREVIATION = 10;  // prohibited-abbreviation
+  CATEGORY_INSUFFICIENT_SPECIFICITY = 11;  // insufficient-specificity
+  CATEGORY_IMPLANTED_DEVICE_PRESENT = 12;  // implanted-device-present
+  CATEGORY_IMPLANTED_DEVICE_NOT_RECORDED = 13;  // implanted-device-not-recorded
+  CATEGORY_ETHNICITY_NOT_RECORDED = 14;  // ethnicity-not-recorded
+  CATEGORY_PREGNANCY_STATUS_NOT_RECORDED = 15;  // pregnancy-status-not-recorded
+  CATEGORY_OTHER = 16;  // other
 }
 
 enum MedicalCertificateOfCauseOfDeathGradeFlagPriorityEnum {

@@ -6,13 +6,10 @@
 // engineers can read the canonical shape of the dashboard data in one place.
 
 /**
- * Sundowner severity categories — emitted by the CMAI scoring engine.
- *   Mild     — Occasional restlessness, redirectable, CMAI 29-45
- *   Moderate — Daily episodes, requires intervention, CMAI 46-75
- *   Severe   — Aggressive behaviour, safety risk, CMAI 76-120
- *   Critical — Self-harm risk, requires constant supervision, CMAI >120
+ * CMAI bands — this form's own grouping of the CMAI total, '' when incomplete:
+ * Mild 29-45, Moderate 46-75, Severe 76-120, Critical above 120.
  *
- * @typedef {'Mild' | 'Moderate' | 'Severe' | 'Critical'} Severity
+ * @typedef {'Mild' | 'Moderate' | 'Severe' | 'Critical' | ''} Severity
  */
 
 /**
@@ -39,8 +36,8 @@
  * @property {string}             nhsNumber           - NHS number, formatted "NNN NNN NNNN"
  * @property {string}             patientName         - "Surname, Given" display name
  * @property {number}             age                 - Patient age in years
- * @property {number}             cmaiScore           - CMAI total, 29-203
- * @property {number}             npiScore            - NPI total, 0-144
+ * @property {number | null}      cmaiScore           - CMAI total 29-203, null when incomplete
+ * @property {number | null}      npiScore            - NPI total 0-144, null when incomplete
  * @property {Severity}           severity            - Sundowner severity category
  * @property {DementiaType}       dementiaType        - Underlying dementia diagnosis
  * @property {ResidentialSetting} residentialSetting  - Where the patient lives

@@ -43,7 +43,8 @@ function emptyRequest() {
     },
     redFlags: {
       recentSeizure: false,
-      suspectedStatusEpilepticus: false
+      suspectedStatusEpilepticus: false,
+      screenComplete: false
     },
     triage: {
       urgency: '',

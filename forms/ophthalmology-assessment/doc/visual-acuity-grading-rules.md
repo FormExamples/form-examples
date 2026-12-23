@@ -36,14 +36,16 @@ Source: World Health Organization *ICD-11 — Visual impairment*
 
 | Category | Distance VA in better eye (with available correction) |
 | --- | --- |
-| Mild or no impairment | Better than 6/18 (logMAR < 0.5) |
-| Moderate impairment | 6/18 to better than 6/60 (logMAR 0.5 to < 1.0) |
-| Severe impairment | 6/60 to better than 3/60 (logMAR 1.0 to < 1.3) |
-| Blindness — category 3 | 3/60 to better than 1/60 (logMAR 1.3 to < 1.8) |
-| Blindness — category 4 | Worse than 1/60 to light perception (logMAR ≥ 1.8 to LP) |
-| Blindness — category 5 | No light perception |
+| No impairment | 6/12 or better |
+| 1 Mild impairment | Worse than 6/12, down to 6/18 |
+| 2 Moderate impairment | Worse than 6/18, down to 6/60 |
+| 3 Severe impairment | Worse than 6/60, down to 3/60 |
+| 4 Blindness | Worse than 3/60, down to 1/60 or counts fingers at 1 metre |
+| 5 Blindness | Worse than 1/60, down to light perception |
+| 6 Blindness | No light perception |
 
-These thresholds are the basis of the impairment-band field on Step 3.
+The form's vision grade uses its own, more cautious limits for "mild" and "moderate";
+see `spec/index.md` section 3.
 
 ## UK sight-impairment certification
 

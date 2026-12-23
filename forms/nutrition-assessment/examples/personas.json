@@ -121,8 +121,11 @@
       },
       "expected": {
         "mustScore": 0,
+        "partialScore": 0,
         "mustRisk": "low",
+        "provisional": false,
         "severity": "low",
+        "severityProvisional": false,
         "answeredCount": 3,
         "firedRules": [
           {
@@ -261,8 +264,11 @@
       },
       "expected": {
         "mustScore": 1,
+        "partialScore": 1,
         "mustRisk": "medium",
+        "provisional": false,
         "severity": "moderate",
+        "severityProvisional": false,
         "answeredCount": 3,
         "firedRules": [
           {
@@ -300,11 +306,11 @@
           "primaryLanguage": ""
         },
         "anthropometricMeasurements": {
-          "weightKg": null,
-          "heightCm": null,
+          "weightKg": 41,
+          "heightCm": 162.6,
           "bmi": 15.5,
-          "usualWeightKg": null,
-          "weightLossKg": null,
+          "usualWeightKg": 50,
+          "weightLossKg": 9,
           "weightLossPercent": 18,
           "midUpperArmCircumferenceCm": null,
           "tricepsSkinfoldMm": null,
@@ -401,8 +407,11 @@
       },
       "expected": {
         "mustScore": 6,
+        "partialScore": 6,
         "mustRisk": "high",
+        "provisional": false,
         "severity": "critical",
+        "severityProvisional": false,
         "answeredCount": 3,
         "firedRules": [
           {
@@ -429,19 +438,457 @@
             "id": "FLAG-BMI-001",
             "category": "Anthropometrics",
             "message": "BMI 15.5 - severe underweight (<16); urgent dietetic review recommended.",
-            "priority": "urgent"
+            "priority": "high"
           },
           {
             "id": "FLAG-WL-001",
             "category": "Weight Loss",
             "message": "18% unplanned weight loss - severe loss; urgent assessment recommended.",
-            "priority": "urgent"
+            "priority": "high"
           },
           {
             "id": "FLAG-ACUTE-001",
             "category": "Acute Illness",
             "message": "Acutely ill with no nutritional intake for >5 days - immediate intervention indicated.",
-            "priority": "urgent"
+            "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "high-bmi-18-weight-loss-7",
+      "description": "Hand-worked from the BAPEN tables: 52 kg at 170 cm is BMI 18.0 (score 2); 4 kg lost from 56 kg is 7.1% (score 1); no acute disease effect (0). Total 3, high risk.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "male",
+          "ethnicity": "",
+          "primaryLanguage": ""
+        },
+        "anthropometricMeasurements": {
+          "weightKg": 52,
+          "heightCm": 170,
+          "bmi": 18,
+          "usualWeightKg": 56,
+          "weightLossKg": 4,
+          "weightLossPercent": 7.1,
+          "midUpperArmCircumferenceCm": null,
+          "tricepsSkinfoldMm": null,
+          "measurementDate": ""
+        },
+        "dietaryHistory": {
+          "typicalDiet": "",
+          "dietPattern": "",
+          "dietPatternOther": "",
+          "mealsPerDay": null,
+          "snacksPerDay": null,
+          "appetiteDecreased": "",
+          "appetiteChangeNotes": "",
+          "foodIntakeReduced": "",
+          "reducedIntakeDays": null,
+          "fluidIntakeAdequate": "",
+          "fluidIntakeMlPerDay": null,
+          "alcoholUse": "",
+          "alcoholUnitsPerWeek": null,
+          "culturalReligiousRestrictions": "",
+          "culturalReligiousDetails": ""
+        },
+        "nutritionalScreening": {
+          "bmiCategory": "<18.5",
+          "weightLossCategory": "5-10",
+          "acuteDisease": "none",
+          "unintentionalWeightLoss": "",
+          "reducedAppetite7Days": "",
+          "additionalScreeningNotes": ""
+        },
+        "swallowingOralHealth": {
+          "swallowingDifficulty": "",
+          "coughingWhileEating": "",
+          "chokingEpisodes": "",
+          "dentureUse": "",
+          "denturesFitWell": "",
+          "dentalPain": "",
+          "mouthSores": "",
+          "dryMouth": "",
+          "tasteChanges": "",
+          "swallowingNotes": ""
+        },
+        "gastrointestinalFunction": {
+          "nausea": "",
+          "vomiting": "",
+          "diarrhea": "",
+          "constipation": "",
+          "abdominalPain": "",
+          "bloating": "",
+          "reflux": "",
+          "earlysatiety": "",
+          "bowelHabitNotes": ""
+        },
+        "foodAllergiesIntolerances": {
+          "foodAllergies": [],
+          "foodIntolerances": [],
+          "lactoseIntolerance": "",
+          "glutenIntolerance": "",
+          "allergyTestingDone": "",
+          "allergyTestResults": ""
+        },
+        "nutritionalRequirements": {
+          "estimatedEnergyKcal": null,
+          "estimatedProteinG": null,
+          "estimatedFluidMl": null,
+          "requirementsBasis": "",
+          "increasedRequirements": "",
+          "increasedRequirementsReason": ""
+        },
+        "currentNutritionalSupport": {
+          "oralSupplements": "",
+          "oralSupplementList": [],
+          "enteralFeeding": "",
+          "enteralRoute": "",
+          "enteralFormula": "",
+          "parenteralNutrition": "",
+          "parenteralDetails": "",
+          "vitaminMineralSupplements": "",
+          "vitaminMineralList": [],
+          "dieticianInvolvement": "",
+          "lastDieticianReviewDate": ""
+        },
+        "carePlanMonitoring": {
+          "nutritionGoals": "",
+          "interventionsPlanned": "",
+          "weightMonitoringPlanned": "",
+          "weightMonitoringFrequency": "",
+          "foodIntakeMonitoringPlanned": "",
+          "referralRequired": "",
+          "referralDetails": "",
+          "followUpDate": "",
+          "additionalNotes": ""
+        }
+      },
+      "expected": {
+        "mustScore": 3,
+        "partialScore": 3,
+        "mustRisk": "high",
+        "provisional": false,
+        "severity": "high",
+        "severityProvisional": false,
+        "answeredCount": 3,
+        "firedRules": [
+          {
+            "id": "MUST-001",
+            "category": "BMI Score",
+            "description": "Body Mass Index (BMI) category.",
+            "score": 2
+          },
+          {
+            "id": "MUST-002",
+            "category": "Weight Loss Score",
+            "description": "Unplanned weight loss in the past 3-6 months.",
+            "score": 1
+          },
+          {
+            "id": "MUST-003",
+            "category": "Acute Disease Effect Score",
+            "description": "Acutely ill and there has been or is likely to be no nutritional intake for >5 days.",
+            "score": 0
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-BMI-002",
+            "category": "Anthropometrics",
+            "message": "BMI 18 - underweight (<18.5).",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-WL-003",
+            "category": "Weight Loss",
+            "message": "7.1% unplanned weight loss in the past 3-6 months.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partial-low-withheld",
+      "description": "Partly answered: BMI over 20 and no acute disease, weight loss blank. 0 points so far would be low, so the risk is withheld.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "male",
+          "ethnicity": "",
+          "primaryLanguage": ""
+        },
+        "anthropometricMeasurements": {
+          "weightKg": null,
+          "heightCm": null,
+          "bmi": null,
+          "usualWeightKg": null,
+          "weightLossKg": null,
+          "weightLossPercent": null,
+          "midUpperArmCircumferenceCm": null,
+          "tricepsSkinfoldMm": null,
+          "measurementDate": ""
+        },
+        "dietaryHistory": {
+          "typicalDiet": "",
+          "dietPattern": "",
+          "dietPatternOther": "",
+          "mealsPerDay": null,
+          "snacksPerDay": null,
+          "appetiteDecreased": "",
+          "appetiteChangeNotes": "",
+          "foodIntakeReduced": "",
+          "reducedIntakeDays": null,
+          "fluidIntakeAdequate": "",
+          "fluidIntakeMlPerDay": null,
+          "alcoholUse": "",
+          "alcoholUnitsPerWeek": null,
+          "culturalReligiousRestrictions": "",
+          "culturalReligiousDetails": ""
+        },
+        "nutritionalScreening": {
+          "bmiCategory": ">=20",
+          "weightLossCategory": "",
+          "acuteDisease": "none",
+          "unintentionalWeightLoss": "",
+          "reducedAppetite7Days": "",
+          "additionalScreeningNotes": ""
+        },
+        "swallowingOralHealth": {
+          "swallowingDifficulty": "",
+          "coughingWhileEating": "",
+          "chokingEpisodes": "",
+          "dentureUse": "",
+          "denturesFitWell": "",
+          "dentalPain": "",
+          "mouthSores": "",
+          "dryMouth": "",
+          "tasteChanges": "",
+          "swallowingNotes": ""
+        },
+        "gastrointestinalFunction": {
+          "nausea": "",
+          "vomiting": "",
+          "diarrhea": "",
+          "constipation": "",
+          "abdominalPain": "",
+          "bloating": "",
+          "reflux": "",
+          "earlysatiety": "",
+          "bowelHabitNotes": ""
+        },
+        "foodAllergiesIntolerances": {
+          "foodAllergies": [],
+          "foodIntolerances": [],
+          "lactoseIntolerance": "",
+          "glutenIntolerance": "",
+          "allergyTestingDone": "",
+          "allergyTestResults": ""
+        },
+        "nutritionalRequirements": {
+          "estimatedEnergyKcal": null,
+          "estimatedProteinG": null,
+          "estimatedFluidMl": null,
+          "requirementsBasis": "",
+          "increasedRequirements": "",
+          "increasedRequirementsReason": ""
+        },
+        "currentNutritionalSupport": {
+          "oralSupplements": "",
+          "oralSupplementList": [],
+          "enteralFeeding": "",
+          "enteralRoute": "",
+          "enteralFormula": "",
+          "parenteralNutrition": "",
+          "parenteralDetails": "",
+          "vitaminMineralSupplements": "",
+          "vitaminMineralList": [],
+          "dieticianInvolvement": "",
+          "lastDieticianReviewDate": ""
+        },
+        "carePlanMonitoring": {
+          "nutritionGoals": "",
+          "interventionsPlanned": "",
+          "weightMonitoringPlanned": "",
+          "weightMonitoringFrequency": "",
+          "foodIntakeMonitoringPlanned": "",
+          "referralRequired": "",
+          "referralDetails": "",
+          "followUpDate": "",
+          "additionalNotes": ""
+        }
+      },
+      "expected": {
+        "mustScore": null,
+        "partialScore": 0,
+        "mustRisk": "",
+        "provisional": false,
+        "severity": "",
+        "severityProvisional": false,
+        "answeredCount": 2,
+        "firedRules": [
+          {
+            "id": "MUST-001",
+            "category": "BMI Score",
+            "description": "Body Mass Index (BMI) category.",
+            "score": 0
+          },
+          {
+            "id": "MUST-003",
+            "category": "Acute Disease Effect Score",
+            "description": "Acutely ill and there has been or is likely to be no nutritional intake for >5 days.",
+            "score": 0
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "MUST is incomplete - not recorded: Weight Loss Score.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partial-at-least-medium",
+      "description": "Partly answered: BMI 18.5 to 20 (score 1), other steps blank. At least medium risk.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "male",
+          "ethnicity": "",
+          "primaryLanguage": ""
+        },
+        "anthropometricMeasurements": {
+          "weightKg": null,
+          "heightCm": null,
+          "bmi": null,
+          "usualWeightKg": null,
+          "weightLossKg": null,
+          "weightLossPercent": null,
+          "midUpperArmCircumferenceCm": null,
+          "tricepsSkinfoldMm": null,
+          "measurementDate": ""
+        },
+        "dietaryHistory": {
+          "typicalDiet": "",
+          "dietPattern": "",
+          "dietPatternOther": "",
+          "mealsPerDay": null,
+          "snacksPerDay": null,
+          "appetiteDecreased": "",
+          "appetiteChangeNotes": "",
+          "foodIntakeReduced": "",
+          "reducedIntakeDays": null,
+          "fluidIntakeAdequate": "",
+          "fluidIntakeMlPerDay": null,
+          "alcoholUse": "",
+          "alcoholUnitsPerWeek": null,
+          "culturalReligiousRestrictions": "",
+          "culturalReligiousDetails": ""
+        },
+        "nutritionalScreening": {
+          "bmiCategory": "18.5-20",
+          "weightLossCategory": "",
+          "acuteDisease": "",
+          "unintentionalWeightLoss": "",
+          "reducedAppetite7Days": "",
+          "additionalScreeningNotes": ""
+        },
+        "swallowingOralHealth": {
+          "swallowingDifficulty": "",
+          "coughingWhileEating": "",
+          "chokingEpisodes": "",
+          "dentureUse": "",
+          "denturesFitWell": "",
+          "dentalPain": "",
+          "mouthSores": "",
+          "dryMouth": "",
+          "tasteChanges": "",
+          "swallowingNotes": ""
+        },
+        "gastrointestinalFunction": {
+          "nausea": "",
+          "vomiting": "",
+          "diarrhea": "",
+          "constipation": "",
+          "abdominalPain": "",
+          "bloating": "",
+          "reflux": "",
+          "earlysatiety": "",
+          "bowelHabitNotes": ""
+        },
+        "foodAllergiesIntolerances": {
+          "foodAllergies": [],
+          "foodIntolerances": [],
+          "lactoseIntolerance": "",
+          "glutenIntolerance": "",
+          "allergyTestingDone": "",
+          "allergyTestResults": ""
+        },
+        "nutritionalRequirements": {
+          "estimatedEnergyKcal": null,
+          "estimatedProteinG": null,
+          "estimatedFluidMl": null,
+          "requirementsBasis": "",
+          "increasedRequirements": "",
+          "increasedRequirementsReason": ""
+        },
+        "currentNutritionalSupport": {
+          "oralSupplements": "",
+          "oralSupplementList": [],
+          "enteralFeeding": "",
+          "enteralRoute": "",
+          "enteralFormula": "",
+          "parenteralNutrition": "",
+          "parenteralDetails": "",
+          "vitaminMineralSupplements": "",
+          "vitaminMineralList": [],
+          "dieticianInvolvement": "",
+          "lastDieticianReviewDate": ""
+        },
+        "carePlanMonitoring": {
+          "nutritionGoals": "",
+          "interventionsPlanned": "",
+          "weightMonitoringPlanned": "",
+          "weightMonitoringFrequency": "",
+          "foodIntakeMonitoringPlanned": "",
+          "referralRequired": "",
+          "referralDetails": "",
+          "followUpDate": "",
+          "additionalNotes": ""
+        }
+      },
+      "expected": {
+        "mustScore": null,
+        "partialScore": 1,
+        "mustRisk": "medium",
+        "provisional": true,
+        "severity": "moderate",
+        "severityProvisional": true,
+        "answeredCount": 1,
+        "firedRules": [
+          {
+            "id": "MUST-001",
+            "category": "BMI Score",
+            "description": "Body Mass Index (BMI) category.",
+            "score": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "MUST is incomplete - not recorded: Weight Loss Score, Acute Disease Effect Score.",
+            "priority": "medium"
           }
         ]
       }

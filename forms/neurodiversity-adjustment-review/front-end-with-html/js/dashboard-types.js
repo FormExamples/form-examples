@@ -69,7 +69,7 @@ function wellbeingRiskBandLabel(value) {
     case 'ok': return 'OK';
     case 'caution': return 'Caution';
     case 'high-risk': return 'High risk';
-    default: return 'Not graded';
+    default: return 'Incomplete';
   }
 }
 
@@ -80,7 +80,7 @@ function nextStepUrgencyLabel(value) {
     case 'review-scheduled': return 'Review scheduled';
     case 'adjust-now': return 'Adjust now';
     case 'escalate': return 'Escalate';
-    default: return 'Not graded';
+    default: return 'Incomplete';
   }
 }
 

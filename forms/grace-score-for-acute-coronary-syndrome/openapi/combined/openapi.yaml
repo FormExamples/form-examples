@@ -1859,7 +1859,8 @@ components:
           - intermediate
           - high
           - ''
-          description: 'Six-month mortality band: low (<=88), intermediate (89-118), or high (>118).'
+          description: 'Always empty: the engine gives no six-month band, because its limits (88 and 118)
+            belong to the separate GRACE discharge-to-six-months model.'
         overallBand:
           type: string
           enum:
@@ -1867,8 +1868,8 @@ components:
           - intermediate
           - high
           - ''
-          description: 'Overall risk category: the worse of the in-hospital and six-month bands (max-band
-            rule).'
+          description: 'Overall risk category, the same as the in-hospital band: low, intermediate, or
+            high. Empty while an answer it needs is missing.'
         invasiveStrategy:
           type: string
           description: Derived invasive-strategy recommendation keyed on the overall risk category (e.g.
@@ -1981,15 +1982,15 @@ components:
           enum:
           - age
           - heart-rate
-          - systolic-bp
+          - systolic-blood-pressure
           - creatinine
           - killip
           - cardiac-arrest
           - st-deviation
-          - cardiac-enzymes
+          - elevated-enzymes
           - band
-          description: 'GRACE variable the contributor belongs to: age, heart-rate, systolic-bp, creatinine,
-            killip, cardiac-arrest, st-deviation, cardiac-enzymes, or band.'
+          description: 'GRACE variable the contributor belongs to: age, heart-rate, systolic-blood-pressure,
+            creatinine, killip, cardiac-arrest, st-deviation, elevated-enzymes, or band.'
         points:
           type:
           - integer

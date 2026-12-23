@@ -10,7 +10,7 @@
   import {
     eligibilityLabel,
     eligibilityColor,
-    impactLabel,
+    impactDisplay,
     impactColor,
     priorityTierLabel,
     priorityTierColor,
@@ -183,7 +183,7 @@
         <div class="mb-2 text-xs font-semibold uppercase text-base-content/60">
           Impact / wellbeing
         </div>
-        <Badge label={impactLabel(result.impactBand)} color={impactColor(result.impactBand)} />
+        <Badge label={impactDisplay(result)} color={impactColor(result.impactBand)} />
       </div>
       <div class="rounded-xl border border-base-300 bg-base-100 p-4 text-center">
         <div class="mb-2 text-xs font-semibold uppercase text-base-content/60">Completeness</div>

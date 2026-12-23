@@ -3,13 +3,23 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { ukmecColor, ukmecCategory, calculateAge } from '#lib/engine/utils.js';
+  import {
+    ukmecColor,
+    ukmecCategory,
+    ukmecLabel,
+    ukmecShortLabel,
+    overallStatus,
+    calculateAge
+  } from '#lib/engine/utils.js';
   import { methodLabels } from '#lib/engine/ukmec-rules.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   const id = $derived(page.params.id ?? 'new');
   const data = $derived(assessment.data);
   const result = $derived(assessment.result);
+  const preferred = $derived(
+    result?.ukmecResults.find((r) => r.method === data.preferencesPriorities.preferredMethod)
+  );
 
   $effect(() => {
     if (!assessment.result) {
@@ -71,13 +81,17 @@
     <div
       class="mb-6 rounded-xl border-2 p-6 text-center {ukmecColor(result.overallHighestCategory)}"
     >
-      <div class="text-3xl font-bold">UKMEC Category {result.overallHighestCategory}</div>
-      <div class="mt-1 text-lg">{ukmecCategory(result.overallHighestCategory)}</div>
-      {#if result.preferredMethodCategory !== null}
+      <div class="text-3xl font-bold">
+        {ukmecShortLabel(result.overallHighestCategory, overallStatus(result))}
+      </div>
+      <div class="mt-1 text-lg">
+        {result.overallHighestCategory === null
+          ? 'UKMEC questions are not all answered'
+          : ukmecCategory(result.overallHighestCategory)}
+      </div>
+      {#if preferred}
         <div class="mt-2 text-sm opacity-75">
-          Preferred method: UKMEC {result.preferredMethodCategory} — {ukmecCategory(
-            result.preferredMethodCategory
-          )}
+          Preferred method: {ukmecLabel(preferred.category, preferred.status)}
         </div>
       {/if}
       <div class="mt-2 text-sm opacity-75">
@@ -129,14 +143,20 @@
                     methodResult.category
                   )}"
                 >
-                  UKMEC {methodResult.category}
+                  {ukmecShortLabel(methodResult.category, methodResult.status)}
                 </span>
               </td>
-              <td class="py-2 text-base-content/70">{ukmecCategory(methodResult.category)}</td>
+              <td class="py-2 text-base-content/70">
+                {methodResult.category === null ? '' : ukmecCategory(methodResult.category)}
+              </td>
             </tr>
           {/each}
         </tbody>
       </table>
+      <p class="mt-3 text-xs text-base-content/70">
+        Categories: FSRH UKMEC 2016, amended September 2019. UKMEC 2025 has since replaced it: check
+        the current edition.
+      </p>
     </div>
 
     <!-- UKMEC rule details -->

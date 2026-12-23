@@ -20,7 +20,7 @@ pub struct Model {
     /// Assessment id.
     pub assessment_id: Uuid,
     /// Dash score.
-    pub dash_score: f64,
+    pub dash_score: Option<f64>,
     /// Disability category.
     pub disability_category: String,
     /// Graded at.

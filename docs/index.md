@@ -15,6 +15,8 @@ the repo.
   Protocol Buffers, OpenAPI, and the Axum setup script.
 - [Scoring engines](scoring-engines.md) — the pure grading-engine pattern and
   how the HTML, Svelte, and Rust implementations stay in agreement.
+- [Questions for clinical review](clinical-review.md) — what a clinician or the
+  maintainer still needs to decide about the scores.
 - [Lily Design System](lily.md) — the headless HTML and Svelte UI contracts and
   the sync/refactor/status tooling.
 - [Back end](back-end.md) — the Rust + axum + axa + sqlx JSON API, one crate per form.

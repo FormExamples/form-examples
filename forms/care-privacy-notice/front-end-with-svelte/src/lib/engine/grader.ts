@@ -1,20 +1,18 @@
-import type { AssessmentData, GradingResult } from './types';
-import { validateForm } from './form-validator';
-import { detectAdditionalFlags } from './flagged-issues';
+import { detectAdditionalFlags } from './flagged-issues.js';
+import { validationRules } from './validation-rules.js';
+import type { AssessmentData, GradingResult } from './types.js';
 
-/**
- * Grader entry point: validate completeness, detect additional flags, and
- * assemble the full {@link GradingResult} used by both the report view and the
- * dashboard. Pure — no side effects.
- */
-export function gradeForm(data: AssessmentData): GradingResult {
-  const { completeness, status, firedRules } = validateForm(data);
-  const additionalFlags = detectAdditionalFlags(data);
+/** Check that the record is complete. Pure: no clock, no storage. */
+export function grade(data: AssessmentData): GradingResult {
+  const firedRules = validationRules
+    .filter((rule) => !rule.answered(data))
+    .map(({ id, category, description, field }) => ({ id, category, description, field }));
+  const total = validationRules.length;
+
   return {
-    completenessPercent: completeness,
-    status,
+    overallStatus: firedRules.length === 0 ? 'complete' : 'incomplete',
+    completenessPercent: Math.round(((total - firedRules.length) / total) * 100),
     firedRules,
-    additionalFlags,
-    timestamp: new Date().toISOString()
+    additionalFlags: detectAdditionalFlags(data)
   };
 }

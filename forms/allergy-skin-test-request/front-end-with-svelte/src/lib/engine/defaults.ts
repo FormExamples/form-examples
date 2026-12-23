@@ -44,7 +44,8 @@ export function createDefaultRequest(): RequestData {
       previousAnaphylaxis: false,
       onAntihistamines: false,
       onBetaBlocker: false,
-      currentSkinDisease: false
+      currentSkinDisease: false,
+      screenComplete: false
     },
     triage: {
       urgency: '',

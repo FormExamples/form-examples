@@ -1,4 +1,4 @@
-import { gradeDyslexia, severityClass, severityLabel } from './dyslexia-grader.js';
+import { gradeDyslexia, overallSeverityDisplay, severityClass, severityLabel } from './dyslexia-grader.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { emptyAssessment, scoreBandLabel, scoreSeverity } from './types.js';
 
@@ -1380,7 +1380,6 @@ function renderErrorSummary(errors) {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
     case 'high': return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low': return 'flag-low';
@@ -1457,7 +1456,7 @@ function renderReport() {
 
       <h3>Overall severity</h3>
       <p class="severity-summary">
-        <span class="severity-badge ${severityClass(overallSeverity)}">${esc(severityLabel(overallSeverity))}</span>
+        <span class="severity-badge ${severityClass(overallSeverity)}">${esc(overallSeverityDisplay(lastResult))}</span>
         <span class="severity-label">${lowestText}</span>
       </p>
       <p class="muted">Based on ${answeredCount} of ${domainScores.length} domain scores entered.</p>

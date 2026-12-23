@@ -182,14 +182,6 @@ export interface AssessmentData {
 
 export type ECOGGrade = 0 | 1 | 2 | 3 | 4;
 
-export interface ECOGRule {
-  id: string;
-  system: string;
-  description: string;
-  grade: ECOGGrade;
-  evaluate: (data: AssessmentData) => boolean;
-}
-
 export interface FiredRule {
   id: string;
   system: string;
@@ -205,7 +197,8 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  ecogGrade: ECOGGrade;
+  /** null: no clinician has recorded it. */
+  ecogGrade: ECOGGrade | null;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

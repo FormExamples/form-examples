@@ -66,15 +66,18 @@ Reference: <https://www.who.int/publications/i/item/9789240088542>
 - Thrombocytosis: platelets > 400 × 10⁹/L.
 - Erythrocytosis: Hb > 165 g/L (women) / > 175 g/L (men).
 
-## Severity rule of thumb (this form)
+## Severity (this form)
 
-- **Normal**: all indices within reference range.
-- **Mild**: isolated abnormality, non-urgent follow-up.
-- **Moderate**: multi-line abnormality or coagulation disturbance
-  requiring specialist review.
-- **Severe**: pancytopenia, active bleeding diathesis, haemolysis, blast
-  cells or other features of acute leukaemia — urgent haematology
-  referral.
+The level follows the worst entered result. It is this form's own method,
+not a published score; see [`spec/index.md`](../spec/index.md) section 3.
+
+- **Normal**: every entered result in range, with haemoglobin, white cells
+  and platelets entered.
+- **Mild / Moderate / Severe**: worst deviation 1-20, 21-50, 51-100 of 100.
+- **Critical**: haemoglobin < 70 g/L, platelets < 20 or white cells < 1.0 or
+  > 30 × 10⁹/L, INR > 4.0, or fibrinogen < 1.0 g/L.
+
+Pancytopenia, abnormal blood film cells and suspected DIC raise flags.
 
 ## Coagulation reference intervals
 

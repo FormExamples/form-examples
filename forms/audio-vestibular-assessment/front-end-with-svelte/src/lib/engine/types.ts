@@ -19,9 +19,9 @@ export type Side = 'right' | 'left' | 'both' | '';
 export type DhiAnswer = 'yes' | 'sometimes' | 'no' | '';
 
 export type HearingLossGrade =
-  'normal' | 'mild' | 'moderate' | 'moderately-severe' | 'severe' | 'profound' | 'unknown';
+  'normal' | 'mild' | 'moderate' | 'moderately-severe' | 'severe' | 'profound' | '';
 
-export type DhiHandicapLevel = 'no-handicap' | 'mild' | 'moderate' | 'severe';
+export type DhiHandicapLevel = 'no-handicap' | 'mild' | 'moderate' | 'severe' | '';
 
 export interface Demographics {
   firstName: string;
@@ -177,7 +177,7 @@ export interface AdditionalFlag {
   id: string;
   category: string;
   message: string;
-  priority: 'urgent' | 'high' | 'medium' | 'low';
+  priority: 'critical' | 'high' | 'medium' | 'low';
 }
 
 export interface GradingResult {
@@ -186,16 +186,25 @@ export interface GradingResult {
   leftPta: number | null;
   betterEarPta: number | null;
   asymmetry: number | null;
+  // A grade is '' (withheld) while an unmeasured threshold means it could still
+  // be normal; `...Provisional` is true while it could still be worse.
   hearingLossGrade: HearingLossGrade;
+  hearingLossProvisional: boolean;
   rightHearingLossGrade: HearingLossGrade;
+  rightHearingLossProvisional: boolean;
   leftHearingLossGrade: HearingLossGrade;
+  leftHearingLossProvisional: boolean;
   // Dizziness Handicap Inventory
-  dhiTotal: number;
+  /** Null until all 25 items are answered. */
+  dhiTotal: number | null;
+  /** Lowest total still possible. */
+  dhiMinimumTotal: number;
   dhiAnsweredCount: number;
-  dhiFunctional: number;
-  dhiEmotional: number;
-  dhiPhysical: number;
+  dhiFunctional: number | null;
+  dhiEmotional: number | null;
+  dhiPhysical: number | null;
   dhiHandicapLevel: DhiHandicapLevel;
+  dhiProvisional: boolean;
   dhiFiredItems: DhiFiredItem[];
   // Flags
   additionalFlags: AdditionalFlag[];

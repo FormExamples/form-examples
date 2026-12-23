@@ -120,7 +120,9 @@
       },
       "expected": {
         "mfsScore": 15,
+        "partialScore": 15,
         "severity": "low",
+        "provisional": false,
         "criticalOverride": false,
         "criticalReasons": [],
         "answeredCount": 6,
@@ -278,7 +280,9 @@
       },
       "expected": {
         "mfsScore": 40,
+        "partialScore": 40,
         "severity": "moderate",
+        "provisional": false,
         "criticalOverride": false,
         "criticalReasons": [],
         "answeredCount": 6,
@@ -436,7 +440,9 @@
       },
       "expected": {
         "mfsScore": 60,
+        "partialScore": 60,
         "severity": "high",
+        "provisional": false,
         "criticalOverride": false,
         "criticalReasons": [],
         "answeredCount": 6,
@@ -479,6 +485,491 @@
           }
         ],
         "additionalFlags": []
+      }
+    },
+    {
+      "name": "high-risk-at-45-with-flags",
+      "description": "Hand-worked from the Morse item table: fallen (25) with an intravenous line (20) is 45, the first high-risk total. A recent injurious fall, dementia, no hip protectors and sedatives each raise a flag.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "age": null,
+          "careSetting": "",
+          "primaryDiagnosis": ""
+        },
+        "fallHistory": {
+          "hasFallenInPastYear": "yes",
+          "numberOfFallsPastYear": null,
+          "lastFallDate": "",
+          "mostRecentFallInjurious": "yes",
+          "mostRecentFallInjuryDetails": "Wrist fracture",
+          "recurrentFallsWithInjury": "no",
+          "fearOfFalling": "",
+          "fallCircumstances": ""
+        },
+        "mfs": {
+          "historyOfFalling": 25,
+          "secondaryDiagnosis": 0,
+          "ambulatoryAid": 0,
+          "ivOrHeparinLock": 20,
+          "gaitTransferring": 0,
+          "mentalStatus": 0
+        },
+        "mobilityGait": {
+          "mobilityLevel": "",
+          "assistiveDeviceUsed": "",
+          "unsteadyGait": "",
+          "difficultyRisingFromChair": "",
+          "balanceImpairment": "",
+          "weaknessLowerExtremity": "",
+          "orthostaticHypotension": "",
+          "orthostaticHypotensionSevere": "",
+          "timedUpAndGoSeconds": "",
+          "mobilityNotes": ""
+        },
+        "medicationReview": {
+          "medications": [],
+          "polypharmacy": "",
+          "sedativesOrHypnotics": "yes",
+          "antihypertensives": "",
+          "diuretics": "",
+          "anticoagulants": "no",
+          "opioids": "",
+          "antidepressants": "",
+          "antipsychotics": "",
+          "recentMedicationChange": "",
+          "medicationNotes": ""
+        },
+        "visionSensory": {
+          "visionImpairment": "",
+          "visionCorrected": "",
+          "hearingImpairment": "",
+          "peripheralNeuropathy": "",
+          "cataracts": "",
+          "glaucoma": "",
+          "macularDegeneration": "",
+          "visionLastChecked": "",
+          "sensoryNotes": ""
+        },
+        "environmental": {
+          "loosThrowRugs": "",
+          "clutteredWalkways": "",
+          "poorLighting": "",
+          "stairsWithoutHandrails": "",
+          "bathroomGrabBarsAbsent": "",
+          "unsuitableFootwear": "",
+          "bedHeightProblem": "",
+          "hipProtectorsUsed": "no",
+          "environmentalNotes": ""
+        },
+        "cognitive": {
+          "dementiaDiagnosis": "yes",
+          "confusionOrDisorientation": "",
+          "impulsivity": "",
+          "overestimatesAbility": "",
+          "delirium": "",
+          "cognitiveScreenTool": "",
+          "cognitiveScreenScore": "",
+          "cognitiveNotes": ""
+        },
+        "previousInterventions": {
+          "fallsClinicReferral": "",
+          "physiotherapyProvided": "",
+          "occupationalTherapyProvided": "",
+          "medicationReviewCompleted": "",
+          "homeSafetyAssessment": "",
+          "interventionDeclined": "",
+          "missedReferral": "",
+          "interventionNotes": ""
+        },
+        "preventionPlan": {
+          "bedAlarm": "",
+          "chairAlarm": "",
+          "nonSlipFootwear": "",
+          "hipProtectorsRecommended": "",
+          "exerciseProgramme": "",
+          "vitaminDSupplement": "",
+          "environmentalModifications": "",
+          "medicationDeprescribing": "",
+          "carerEducationProvided": "",
+          "planNotes": ""
+        }
+      },
+      "expected": {
+        "mfsScore": 45,
+        "partialScore": 45,
+        "severity": "high",
+        "provisional": false,
+        "criticalOverride": false,
+        "criticalReasons": [],
+        "answeredCount": 6,
+        "firedRules": [
+          {
+            "id": "MFS-001",
+            "category": "History of falling",
+            "description": "Yes",
+            "score": 25
+          },
+          {
+            "id": "MFS-002",
+            "category": "Secondary diagnosis",
+            "description": "No",
+            "score": 0
+          },
+          {
+            "id": "MFS-003",
+            "category": "Ambulatory aid",
+            "description": "None / bed rest / wheelchair / nurse",
+            "score": 0
+          },
+          {
+            "id": "MFS-004",
+            "category": "IV / heparin lock",
+            "description": "Yes",
+            "score": 20
+          },
+          {
+            "id": "MFS-005",
+            "category": "Gait / transferring",
+            "description": "Normal / bed rest / immobile",
+            "score": 0
+          },
+          {
+            "id": "MFS-006",
+            "category": "Mental status",
+            "description": "Oriented to own ability",
+            "score": 0
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-FALL-001",
+            "category": "Fall History",
+            "message": "Recent injurious fall: Wrist fracture",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-COG-001",
+            "category": "Cognition",
+            "message": "Diagnosis of dementia — increased fall risk; consider supervision, environmental cues, and carer education.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-ENV-001",
+            "category": "Environment",
+            "message": "High fall risk without hip protectors — consider hip protectors for fracture prevention.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-MED-003",
+            "category": "Medications",
+            "message": "Sedatives or hypnotics in use — consider deprescribing; counsel on night-time fall risk.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partial-low-withheld",
+      "description": "Partly answered: secondary diagnosis (15) and three zero items; ambulatory aid, gait and anticoagulants are blank. 15 so far would be low, so no severity is given.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "age": null,
+          "careSetting": "",
+          "primaryDiagnosis": ""
+        },
+        "fallHistory": {
+          "hasFallenInPastYear": "no",
+          "numberOfFallsPastYear": null,
+          "lastFallDate": "",
+          "mostRecentFallInjurious": "",
+          "mostRecentFallInjuryDetails": "",
+          "recurrentFallsWithInjury": "",
+          "fearOfFalling": "",
+          "fallCircumstances": ""
+        },
+        "mfs": {
+          "historyOfFalling": 0,
+          "secondaryDiagnosis": 15,
+          "ambulatoryAid": null,
+          "ivOrHeparinLock": 0,
+          "gaitTransferring": null,
+          "mentalStatus": 0
+        },
+        "mobilityGait": {
+          "mobilityLevel": "",
+          "assistiveDeviceUsed": "",
+          "unsteadyGait": "",
+          "difficultyRisingFromChair": "",
+          "balanceImpairment": "",
+          "weaknessLowerExtremity": "",
+          "orthostaticHypotension": "",
+          "orthostaticHypotensionSevere": "",
+          "timedUpAndGoSeconds": "",
+          "mobilityNotes": ""
+        },
+        "medicationReview": {
+          "medications": [],
+          "polypharmacy": "",
+          "sedativesOrHypnotics": "",
+          "antihypertensives": "",
+          "diuretics": "",
+          "anticoagulants": "",
+          "opioids": "",
+          "antidepressants": "",
+          "antipsychotics": "",
+          "recentMedicationChange": "",
+          "medicationNotes": ""
+        },
+        "visionSensory": {
+          "visionImpairment": "",
+          "visionCorrected": "",
+          "hearingImpairment": "",
+          "peripheralNeuropathy": "",
+          "cataracts": "",
+          "glaucoma": "",
+          "macularDegeneration": "",
+          "visionLastChecked": "",
+          "sensoryNotes": ""
+        },
+        "environmental": {
+          "loosThrowRugs": "",
+          "clutteredWalkways": "",
+          "poorLighting": "",
+          "stairsWithoutHandrails": "",
+          "bathroomGrabBarsAbsent": "",
+          "unsuitableFootwear": "",
+          "bedHeightProblem": "",
+          "hipProtectorsUsed": "",
+          "environmentalNotes": ""
+        },
+        "cognitive": {
+          "dementiaDiagnosis": "",
+          "confusionOrDisorientation": "",
+          "impulsivity": "",
+          "overestimatesAbility": "",
+          "delirium": "",
+          "cognitiveScreenTool": "",
+          "cognitiveScreenScore": "",
+          "cognitiveNotes": ""
+        },
+        "previousInterventions": {
+          "fallsClinicReferral": "",
+          "physiotherapyProvided": "",
+          "occupationalTherapyProvided": "",
+          "medicationReviewCompleted": "",
+          "homeSafetyAssessment": "",
+          "interventionDeclined": "",
+          "missedReferral": "",
+          "interventionNotes": ""
+        },
+        "preventionPlan": {
+          "bedAlarm": "",
+          "chairAlarm": "",
+          "nonSlipFootwear": "",
+          "hipProtectorsRecommended": "",
+          "exerciseProgramme": "",
+          "vitaminDSupplement": "",
+          "environmentalModifications": "",
+          "medicationDeprescribing": "",
+          "carerEducationProvided": "",
+          "planNotes": ""
+        }
+      },
+      "expected": {
+        "mfsScore": null,
+        "partialScore": 15,
+        "severity": "",
+        "provisional": false,
+        "criticalOverride": false,
+        "criticalReasons": [],
+        "answeredCount": 4,
+        "firedRules": [
+          {
+            "id": "MFS-001",
+            "category": "History of falling",
+            "description": "No",
+            "score": 0
+          },
+          {
+            "id": "MFS-002",
+            "category": "Secondary diagnosis",
+            "description": "Yes",
+            "score": 15
+          },
+          {
+            "id": "MFS-004",
+            "category": "IV / heparin lock",
+            "description": "No",
+            "score": 0
+          },
+          {
+            "id": "MFS-006",
+            "category": "Mental status",
+            "description": "Oriented to own ability",
+            "score": 0
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "Fall risk not fully assessed — not recorded: Ambulatory aid, Gait / transferring, Anticoagulants.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partial-anticoagulated-critical",
+      "description": "Partly answered: only a past fall (25) recorded on the Morse scale, and the patient takes an anticoagulant, so the severity is critical whatever the other answers are.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "age": null,
+          "careSetting": "",
+          "primaryDiagnosis": ""
+        },
+        "fallHistory": {
+          "hasFallenInPastYear": "yes",
+          "numberOfFallsPastYear": null,
+          "lastFallDate": "",
+          "mostRecentFallInjurious": "",
+          "mostRecentFallInjuryDetails": "",
+          "recurrentFallsWithInjury": "no",
+          "fearOfFalling": "",
+          "fallCircumstances": ""
+        },
+        "mfs": {
+          "historyOfFalling": 25,
+          "secondaryDiagnosis": null,
+          "ambulatoryAid": null,
+          "ivOrHeparinLock": null,
+          "gaitTransferring": null,
+          "mentalStatus": null
+        },
+        "mobilityGait": {
+          "mobilityLevel": "",
+          "assistiveDeviceUsed": "",
+          "unsteadyGait": "",
+          "difficultyRisingFromChair": "",
+          "balanceImpairment": "",
+          "weaknessLowerExtremity": "",
+          "orthostaticHypotension": "",
+          "orthostaticHypotensionSevere": "",
+          "timedUpAndGoSeconds": "",
+          "mobilityNotes": ""
+        },
+        "medicationReview": {
+          "medications": [],
+          "polypharmacy": "",
+          "sedativesOrHypnotics": "",
+          "antihypertensives": "",
+          "diuretics": "",
+          "anticoagulants": "yes",
+          "opioids": "",
+          "antidepressants": "",
+          "antipsychotics": "",
+          "recentMedicationChange": "",
+          "medicationNotes": ""
+        },
+        "visionSensory": {
+          "visionImpairment": "",
+          "visionCorrected": "",
+          "hearingImpairment": "",
+          "peripheralNeuropathy": "",
+          "cataracts": "",
+          "glaucoma": "",
+          "macularDegeneration": "",
+          "visionLastChecked": "",
+          "sensoryNotes": ""
+        },
+        "environmental": {
+          "loosThrowRugs": "",
+          "clutteredWalkways": "",
+          "poorLighting": "",
+          "stairsWithoutHandrails": "",
+          "bathroomGrabBarsAbsent": "",
+          "unsuitableFootwear": "",
+          "bedHeightProblem": "",
+          "hipProtectorsUsed": "",
+          "environmentalNotes": ""
+        },
+        "cognitive": {
+          "dementiaDiagnosis": "",
+          "confusionOrDisorientation": "",
+          "impulsivity": "",
+          "overestimatesAbility": "",
+          "delirium": "",
+          "cognitiveScreenTool": "",
+          "cognitiveScreenScore": "",
+          "cognitiveNotes": ""
+        },
+        "previousInterventions": {
+          "fallsClinicReferral": "",
+          "physiotherapyProvided": "",
+          "occupationalTherapyProvided": "",
+          "medicationReviewCompleted": "",
+          "homeSafetyAssessment": "",
+          "interventionDeclined": "",
+          "missedReferral": "",
+          "interventionNotes": ""
+        },
+        "preventionPlan": {
+          "bedAlarm": "",
+          "chairAlarm": "",
+          "nonSlipFootwear": "",
+          "hipProtectorsRecommended": "",
+          "exerciseProgramme": "",
+          "vitaminDSupplement": "",
+          "environmentalModifications": "",
+          "medicationDeprescribing": "",
+          "carerEducationProvided": "",
+          "planNotes": ""
+        }
+      },
+      "expected": {
+        "mfsScore": null,
+        "partialScore": 25,
+        "severity": "critical",
+        "provisional": false,
+        "criticalOverride": true,
+        "criticalReasons": [
+          "Anticoagulated patient"
+        ],
+        "answeredCount": 1,
+        "firedRules": [
+          {
+            "id": "MFS-001",
+            "category": "History of falling",
+            "description": "Yes",
+            "score": 25
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-MED-001",
+            "category": "Medications",
+            "message": "Patient is on anticoagulant therapy — markedly elevated bleeding risk if a fall occurs.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "Fall risk not fully assessed — not recorded: Secondary diagnosis, Ambulatory aid, IV / heparin lock, Gait / transferring, Mental status.",
+            "priority": "medium"
+          }
+        ]
       }
     }
   ]

@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:blood-cross-match-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:blood-cross-match-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -551,18 +539,6 @@
               ]
             },
             "valueString": "Compatible for the 2 units available; 2 further units on order from the regional blood centre."
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:blood-cross-match-test-result",
-                  "code": "reporting_category",
-                  "display": "Reporting Category"
-                }
-              ]
-            },
-            "valueString": "General"
           },
           {
             "code": {

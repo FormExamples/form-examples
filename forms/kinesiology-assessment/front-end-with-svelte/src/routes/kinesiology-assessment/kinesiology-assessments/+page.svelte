@@ -50,7 +50,9 @@
     {
       id: 'fmsCategory',
       header: 'Category',
-      sortable: true
+      sortable: true,
+      // Not through fmt(): a withheld band must read "Incomplete", not as a gap.
+      format: (v: unknown) => String(v || 'Incomplete')
     },
 
     {
@@ -101,10 +103,9 @@
       <span class="mr-2 font-medium text-base-content/80">Category</span>
       <select class="select inline-block w-auto" bind:value={categoryFilter}>
         <option value="">All</option>
-        <option value="Excellent">Excellent</option>
-        <option value="Good">Good</option>
-        <option value="Fair">Fair</option>
-        <option value="Poor">Poor</option>
+        <option value="Low injury risk">Low injury risk</option>
+        <option value="Moderate injury risk">Moderate injury risk</option>
+        <option value="Increased injury risk">Increased injury risk</option>
       </select>
     </label>
     <label class="text-sm">

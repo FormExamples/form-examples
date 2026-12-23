@@ -1,5 +1,6 @@
 import { detectFlags } from './flags.js';
 import { evaluateContrastSafety, evaluateDose, scoreAppropriateness, scoreCompleteness, scoreTriage } from './rules.js';
+import { screenBand, unansweredFlag, unansweredQuestions } from './unanswered.js';
 
 // Four-axis grader for the CT Scan Test Request.
 //
@@ -60,7 +61,9 @@ function calculateGrade(data) {
   const dose = evaluateDose(data.request.bodyRegion);
   if (dose.firedRule) firedRules.push(dose.firedRule);
   const contrast = evaluateContrastSafety(data.contrast);
-  for (const r of contrast.firedRules) firedRules.push(r);
+  const missing = unansweredQuestions(data);
+  const screen = screenBand(contrast.band, contrast.firedRules, missing);
+  for (const r of screen.firedRules) firedRules.push(r);
 
   // Axis C — completeness.
   const completeness = scoreCompleteness(data);
@@ -70,22 +73,29 @@ function calculateGrade(data) {
   const triage = scoreTriage(data);
   for (const r of triage.firedRules) firedRules.push(r);
 
-  const recommendation = deriveRecommendation(
+  const derived = deriveRecommendation(
     appr.band,
-    contrast.band,
+    screen.band,
     completeness.percent
   );
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = appr.band === '';
+  const recommendation =
+    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(data, {
     estimatedDoseBand: dose.band,
-    contrastSafetyBand: contrast.band,
+    contrastSafetyBand: screen.band,
     renalRisk: contrast.renalRisk
   });
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore: appr.score,
     appropriatenessBand: appr.band,
-    contrastSafetyBand: contrast.band,
+    contrastSafetyBand: screen.band,
+    provisional: screen.provisional,
     estimatedDoseBand: dose.band,
     renalRisk: contrast.renalRisk,
     completenessPercent: completeness.percent,

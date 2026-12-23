@@ -19,7 +19,7 @@
   const rows = $derived(
     sampleAssessmentRows.filter(
       (r) =>
-        (categoryFilter === '' || r.hhiesCategory === categoryFilter) &&
+        (categoryFilter === '' || (r.hhiesCategory || 'Incomplete') === categoryFilter) &&
         (lossFilter === '' || r.hearingLossGrade === lossFilter)
     )
   );
@@ -51,7 +51,8 @@
     {
       id: 'hhiesCategory',
       header: 'Category',
-      sortable: true
+      sortable: true,
+      format: (v: unknown) => (v ? String(v) : 'Incomplete')
     },
 
     {
@@ -105,6 +106,7 @@
         <option value="No handicap">No handicap</option>
         <option value="Mild to moderate handicap">Mild to moderate handicap</option>
         <option value="Significant handicap">Significant handicap</option>
+        <option value="Incomplete">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">

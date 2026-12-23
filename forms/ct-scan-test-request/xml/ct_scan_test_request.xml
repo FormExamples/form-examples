@@ -24,6 +24,7 @@
 <metformin>true</metformin>
 <diabetes>true</diabetes>
 <renal_impairment>true</renal_impairment>
+<screen_complete>true</screen_complete>
 <weight_kg>70.0</weight_kg>
 <relevant_previous_imaging></relevant_previous_imaging>
 <urgency>routine</urgency>

@@ -3,7 +3,13 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { dmftCategoryLabel, dmftCategoryColor, calculateAge } from '#lib/engine/utils.js';
+  import {
+    dmftCategoryText,
+    dmftCategoryColor,
+    dmftScoreText,
+    countText,
+    calculateAge
+  } from '#lib/engine/utils.js';
   import Badge from '#lib/components/ui/Badge.svelte';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
@@ -69,12 +75,17 @@
   <main class="mx-16 px-4 py-6">
     <!-- DMFT score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {dmftCategoryColor(result.dmftCategory)}">
-      <div class="text-3xl font-bold">DMFT {result.dmftScore}</div>
-      <div class="mt-2 text-sm">{dmftCategoryLabel(result.dmftCategory)}</div>
+      <div class="text-3xl font-bold">DMFT {dmftScoreText(result)}</div>
+      <div class="mt-2 text-sm">
+        {dmftCategoryText(result.dmftCategory, result.provisional)}
+      </div>
+      <div class="mt-1 text-sm opacity-75">
+        The groups are this form's own: DMFT has no published cut-offs for one patient.
+      </div>
       <div class="mt-2 flex justify-center gap-6 text-sm">
-        <span>D = {data.dmftAssessment.decayedTeeth ?? 0}</span>
-        <span>M = {data.dmftAssessment.missingTeeth ?? 0}</span>
-        <span>F = {data.dmftAssessment.filledTeeth ?? 0}</span>
+        <span>D = {countText(data.dmftAssessment.decayedTeeth)}</span>
+        <span>M = {countText(data.dmftAssessment.missingTeeth)}</span>
+        <span>F = {countText(data.dmftAssessment.filledTeeth)}</span>
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}

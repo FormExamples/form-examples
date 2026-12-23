@@ -17,7 +17,7 @@
  * @typedef {'18-39' | '40-64' | '65-74' | '75-84' | '85-plus' | ''} AgeBand
  * @typedef {'female' | 'male' | 'intersex' | 'unknown' | ''} Sex
  * @typedef {'yes' | 'no' | ''} YesNo
- * @typedef {'hypocalcaemia' | 'normal' | 'hypercalcaemia' | 'unknown'} Classification
+ * @typedef {'hypocalcaemia' | 'normal' | 'hypercalcaemia' | ''} Classification
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -77,7 +77,7 @@
  * @typedef {Object} FiredRule
  * @property {string} id           - stable rule id, e.g. R-CLASSIFY-NORMAL-01
  * @property {string} instrument   - correction | classification | severity | composite
- * @property {string} band         - hypocalcaemia | normal | hypercalcaemia | unknown
+ * @property {string} band         - hypocalcaemia | normal | hypercalcaemia, or '' when none
  * @property {string} category
  * @property {string} description
  */
@@ -141,8 +141,7 @@ function classificationLabel(classification) {
     case 'hypocalcaemia': return 'Hypocalcaemia (< 2.20 mmol/L)';
     case 'normal': return 'Normal (2.20–2.60 mmol/L)';
     case 'hypercalcaemia': return 'Hypercalcaemia (> 2.60 mmol/L)';
-    case 'unknown': return 'Awaiting both inputs';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 

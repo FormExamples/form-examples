@@ -318,7 +318,7 @@ function renderTableBody() {
       <td class="data-table-td"><strong>${esc(row.patient)}</strong></td>
       <td class="data-table-td">${esc(row.procedure)}<span class="opcs-code">${esc(row.opcs)}</span></td>
       <td class="data-table-td"><span class="urgency-badge ${urgencyClass(row.urgency)}">${esc(row.urgency)}</span></td>
-      <td class="data-table-td"><span class="risk-badge ${riskClass(row.compositeRisk)}">${esc(row.compositeRisk)}</span></td>
+      <td class="data-table-td"><span class="risk-badge ${riskClass(row.compositeRisk)}">${esc(row.compositeRisk || 'Incomplete')}</span></td>
       <td class="data-table-td"><span class="clavien-badge ${clavienClass(row.clavienDindo)}">${esc(row.clavienDindo)}</span></td>
       <td class="data-table-td"><span class="${eblClass(row.estimatedBloodLoss)}">${eblText}</span></td>
       <td class="data-table-td"><span class="counts-badge ${yesNoClass('counts', row.countsAgreed)}">${esc(countsLabel)}</span></td>

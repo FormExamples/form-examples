@@ -6,7 +6,7 @@
   import {
     reviewStatusLabel,
     reviewStatusColor,
-    burdenBandLabel,
+    burdenBandDisplay,
     burdenBandColor,
     polypharmacyBandLabel,
     anticholinergicBandLabel,
@@ -87,7 +87,7 @@
         </div>
       </div>
       <div class="rounded-xl border-2 p-6 text-center {burdenBandColor(result.burdenBand)}">
-        <div class="text-3xl font-bold">{burdenBandLabel(result.burdenBand)}</div>
+        <div class="text-3xl font-bold">{burdenBandDisplay(result)}</div>
         <div class="mt-2 text-sm font-semibold">Composite medicines burden</div>
         <div class="mt-2 text-sm opacity-75">
           ACB {result.anticholinergicBurdenScore} · {result.regularMedicineCount} regular medicine(s)

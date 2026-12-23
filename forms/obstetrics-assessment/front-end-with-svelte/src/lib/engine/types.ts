@@ -8,7 +8,7 @@
 // ──────────────────────────────────────────────
 
 export type YesNo = 'yes' | 'no' | '';
-export type RiskLevel = 'low' | 'moderate' | 'high';
+export type RiskLevel = 'low' | 'moderate' | 'high' | '';
 
 export interface MaternalDemographics {
   firstName: string;
@@ -182,25 +182,28 @@ export interface NG201Rule {
   id: string;
   category: string;
   description: string;
-  evaluate: (data: AssessmentData) => RiskLevel | null;
+  evaluate: (data: AssessmentData) => 'low' | 'moderate' | 'high' | null;
 }
 
 export interface FiredRule {
   id: string;
   category: string;
   description: string;
-  risk: RiskLevel;
+  risk: 'low' | 'moderate' | 'high';
 }
 
 export interface AdditionalFlag {
   id: string;
   category: string;
   message: string;
-  priority: 'urgent' | 'high' | 'medium' | 'low';
+  priority: 'critical' | 'high' | 'medium' | 'low';
 }
 
 export interface GradingResult {
+  /** '' while unanswered questions could raise it. */
   riskLevel: RiskLevel;
+  /** The level is a minimum, because questions are unanswered. */
+  provisional: boolean;
   answeredCount: number;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];

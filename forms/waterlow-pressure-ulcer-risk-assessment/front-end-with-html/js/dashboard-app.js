@@ -89,7 +89,7 @@ function bandClass(band) {
 }
 
 function bandLabel(band) {
-  return bandLabels[band] || 'N/A';
+  return bandLabels[band] || 'Incomplete';
 }
 
 function settingLabel(setting) {
@@ -97,7 +97,7 @@ function settingLabel(setting) {
 }
 
 function scoreLabel(score) {
-  return (score === null || score === undefined) ? 'N/A' : String(score);
+  return (score === null || score === undefined) ? 'No total' : String(score);
 }
 
 function hasActiveFilters() {

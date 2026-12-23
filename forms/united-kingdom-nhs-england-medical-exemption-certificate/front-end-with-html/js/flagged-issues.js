@@ -1,58 +1,132 @@
+import { listItems, missingItems } from './completeness.js';
+import { conditionsWithStatus } from './condition-status.js';
+import {
+  ageInYears,
+  conditionLabel,
+  looksLikeNhsNumber,
+  priorityOrder,
+  todayIso
+} from './utils.js';
+
 /**
- * FP92A — advisory flags (distinct from rules that determine the outcome).
- *
- * Flags raise practitioner attention but do not by themselves change the
- * computed eligibility. Each flag has an id, category, priority, and a
- * `fires(data, ruleHits)` predicate.
+ * Advice for the practitioner alongside the outcome. Flags never wait for the
+ * rest of the form to be complete.
  */
+export function detectAdditionalFlags(data) {
+  const flags = [];
 
-  
+  if (!looksLikeNhsNumber(data.patientNhsNumber)) {
+    flags.push({
+      id: 'FLAG-MISSING-NHS-NUMBER',
+      category: 'completeness',
+      message:
+        'NHS number is missing or not 10 digits: NHSBSA needs it to match the application to the patient.',
+      priority: 'high'
+    });
+  }
 
-  export const FLAGS = [
-    {
-      id: "fp92a.flag.missing-signature",
-      category: "completeness",
-      priority: "high",
-      description: "Practitioner signature is required before the FP92A can be posted.",
-      fires: (d) => d.signaturePresent !== "yes",
-    },
-    {
-      id: "fp92a.flag.missing-nhs-number",
-      category: "completeness",
-      priority: "high",
-      description: "An NHS number is needed for NHSBSA to match the application.",
-      fires: (d) => !d.patientNhsNumber || d.patientNhsNumber.replace(/\D/g, "").length !== 10,
-    },
-    {
-      id: "fp92a.flag.pregnancy-redirect",
-      category: "pregnancy",
-      priority: "medium",
-      description: "Direct the applicant to FW8 (maternity exemption).",
-      fires: (d) =>
-        d.pregnancyStatus === "pregnant" ||
-        d.pregnancyStatus === "post-partum-within-12-months",
-    },
-    {
-      id: "fp92a.flag.age-exemption",
-      category: "age-exemption",
-      priority: "medium",
-      description: "Patient is automatically entitled on age grounds; FP92A is not required.",
-      fires: (d, hits) => hits.includes("fp92a.rule.redirect.age-exemption"),
-    },
-    {
-      id: "fp92a.flag.diet-only-diabetes",
-      category: "education",
-      priority: "low",
-      description: "Diet-only diabetes is not eligible for FP92A; advise lifestyle support.",
-      fires: (d) =>
-        d.conditions.includes("diabetes-mellitus-not-diet-only") &&
-        d.diabetesTreatmentMode === "diet-only",
-    },
-    {
-      id: "fp92a.flag.active-certificate-exists",
-      category: "workflow",
-      priority: "low",
-      description: "An active certificate is already on file — mark as renewal.",
-      fires: (d, hits) => hits.includes("fp92a.rule.renewal.active-certificate"),
-    },
-  ];
+  if (data.signaturePresent !== 'yes') {
+    flags.push({
+      id: 'FLAG-MISSING-SIGNATURE',
+      category: 'completeness',
+      message: 'Practitioner signature is not confirmed: the FP92A must be signed in ink.',
+      priority: 'high'
+    });
+  }
+
+  if (
+    data.conditions.includes('diabetes-mellitus-not-diet-only') &&
+    data.diabetesTreatmentMode === 'diet-only'
+  ) {
+    flags.push({
+      id: 'FLAG-DIET-ONLY-DIABETES',
+      category: 'education',
+      message:
+        'Diabetes treated by diet alone does not qualify. Consider the NHS Low Income Scheme (HC1).',
+      priority: 'high'
+    });
+  }
+
+  if (
+    data.conditions.includes('continuing-physical-disability') &&
+    data.disabilityPermanent === 'no'
+  ) {
+    flags.push({
+      id: 'FLAG-TEMPORARY-DISABILITY',
+      category: 'education',
+      message: 'A temporary disability, such as a broken leg, does not qualify.',
+      priority: 'high'
+    });
+  }
+
+  if (
+    data.pregnancyStatus === 'pregnant' ||
+    data.pregnancyStatus === 'post-partum-within-12-months'
+  ) {
+    flags.push({
+      id: 'FLAG-PREGNANCY-FW8',
+      category: 'pregnancy',
+      message:
+        'Patient is pregnant or gave birth in the last 12 months: apply for the FW8 maternity exemption instead.',
+      priority: 'high'
+    });
+  }
+
+  const age = ageInYears(data.patientBirthDate);
+  if (age !== null) {
+    if (age >= 60) {
+      flags.push({
+        id: 'FLAG-AGE-EXEMPTION-60-PLUS',
+        category: 'age-exemption',
+        message: 'Patient is aged 60 or over: prescriptions are already free on age grounds.',
+        priority: 'medium'
+      });
+    } else if (age < 16) {
+      flags.push({
+        id: 'FLAG-AGE-EXEMPTION-UNDER-16',
+        category: 'age-exemption',
+        message: 'Patient is aged under 16: prescriptions are already free on age grounds.',
+        priority: 'medium'
+      });
+    } else if (age <= 18 && data.fullTimeEducation === 'yes') {
+      flags.push({
+        id: 'FLAG-AGE-EXEMPTION-16-18-EDUCATION',
+        category: 'age-exemption',
+        message:
+          'Patient is aged 16 to 18 in full-time education: prescriptions are already free on age grounds.',
+        priority: 'medium'
+      });
+    }
+  }
+
+  if (data.previousCertificateExpiry > todayIso()) {
+    flags.push({
+      id: 'FLAG-ACTIVE-CERTIFICATE-EXISTS',
+      category: 'workflow',
+      message: 'A medical exemption certificate is on file and has not expired yet.',
+      priority: 'medium'
+    });
+  }
+
+  const needsDetail = conditionsWithStatus(data, 'needs-detail');
+  if (needsDetail.length > 0) {
+    flags.push({
+      id: 'FLAG-CONDITION-DETAIL',
+      category: 'data-quality',
+      message: `Complete the detail for: ${listItems(needsDetail.map(conditionLabel))}.`,
+      priority: 'medium'
+    });
+  }
+
+  const missing = missingItems(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE',
+      category: 'completeness',
+      message: `Application is incomplete: ${listItems(missing)}.`,
+      priority: 'medium'
+    });
+  }
+
+  return flags.sort((a, b) => priorityOrder(a.priority) - priorityOrder(b.priority));
+}

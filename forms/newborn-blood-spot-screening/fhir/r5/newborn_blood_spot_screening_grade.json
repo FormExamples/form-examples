@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Newborn Blood Spot Screening grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Overall Outcome: referral-required; Referral Status: routine; Sample Adequate: True; Within Window: True; Avoidable Repeat: True"
+  "summary": "Overall Outcome: referral-required; Referral Status: routine; Sample Adequate: True; Within Window: True; Avoidable Repeat: True"
 }

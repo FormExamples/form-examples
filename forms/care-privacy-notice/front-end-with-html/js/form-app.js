@@ -104,8 +104,11 @@ window.__FORM_STATE__ = {
   setState: (raw) => {
     state = mergeIntoDefaults(raw);
     saveState(state);
-    state.acknowledgment.date = new Date().toISOString().slice(0, 10);
-    saveState(state);
+    // An imported record keeps the date the patient gave.
+    if (!state.acknowledgment.date) {
+      state.acknowledgment.date = new Date().toISOString().slice(0, 10);
+      saveState(state);
+    }
     lastResult = null;
     const report = document.getElementById('report');
     if (report) {
@@ -580,8 +583,8 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { overallStatus, firedRules, timestamp } = lastResult;
-  const statusLabel = overallStatus === 'complete' ? 'Acknowledged' : 'Incomplete';
+  const { overallStatus, completenessPercent, firedRules, additionalFlags, timestamp } = lastResult;
+  const statusLabel = overallStatus === 'complete' ? 'Complete' : 'Incomplete';
   const statusClass = overallStatus === 'complete'
     ? 'status-acknowledged'
     : 'status-incomplete';
@@ -589,7 +592,7 @@ function renderReport() {
   const firedRows = firedRules.map((r) => `
     <tr>
       <th scope="row">${esc(r.id)}</th>
-      <td>${esc(r.message)}</td>
+      <td>${esc(r.description)}</td>
     </tr>
   `).join('');
   const firedTable = firedRules.length === 0
@@ -606,6 +609,12 @@ function renderReport() {
       </table>
     `;
 
+  const flagList = additionalFlags.length === 0
+    ? `<p class="muted">No flags raised.</p>`
+    : `<ul>${additionalFlags.map((f) => `
+        <li><strong>${esc(f.priority.toUpperCase())}</strong> ${esc(f.category)}: ${esc(f.message)}</li>`).join('')}
+      </ul>`;
+
   out.innerHTML = `
     <h2>Care Privacy Notice — Acknowledgement Report</h2>
     <p class="muted">Generated ${esc(new Date(timestamp).toLocaleString())}</p>
@@ -614,6 +623,10 @@ function renderReport() {
     <p class="status-summary">
       <span class="status-badge ${statusClass}">${esc(statusLabel)}</span>
     </p>
+    <p class="muted">${completenessPercent}% of the required answers given</p>
+
+    <h3>Flagged issues</h3>
+    ${flagList}
 
     <h3>Patient details</h3>
     <dl class="ack-summary">
@@ -638,11 +651,7 @@ function submitForm() {
   const errors = validateForm();
   if (errors.length > 0) return;
   const result = grade(state);
-  lastResult = {
-    overallStatus: result.overallStatus,
-    firedRules: result.firedRules,
-    timestamp: new Date().toISOString()
-  };
+  lastResult = { ...result, timestamp: new Date().toISOString() };
   state.submittedAt = lastResult.timestamp;
   saveState(state);
   renderReport();

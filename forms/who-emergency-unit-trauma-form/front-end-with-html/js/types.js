@@ -481,7 +481,7 @@ function sectionLabel(section) {
 /** Human-readable label for a flag priority. */
 function priorityLabel(priority) {
   switch (priority) {
-    case 'urgent': return 'Urgent';
+    case 'critical': return 'Critical';
     case 'high': return 'High';
     case 'medium': return 'Medium';
     case 'low': return 'Low';

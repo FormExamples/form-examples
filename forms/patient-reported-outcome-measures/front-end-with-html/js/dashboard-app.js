@@ -42,7 +42,7 @@ function el(tag, attrs, children) {
 
 function uniqueNdiBands(rows) {
   const set = new Set();
-  rows.forEach(function (r) { set.add(r.ndiBand); });
+  rows.forEach(function (r) { if (r.ndiBand) set.add(r.ndiBand); });
   return Array.from(set).sort();
 }
 
@@ -118,8 +118,8 @@ function renderTable() {
       el('td', { class: 'data-table-td' }, [r.subjectId]),
       el('td', { class: 'data-table-td' }, [r.visit]),
       el('td', { class: 'data-table-td' }, [r.assessmentDate]),
-      el('td', { class: 'data-table-td' }, [NDI_BAND_LABEL[r.ndiBand] || r.ndiBand || '—']),
-      el('td', { class: 'data-table-td' }, [MJOA_BAND_LABEL[r.mjoaBand] || r.mjoaBand || '—']),
+      el('td', { class: 'data-table-td' }, [NDI_BAND_LABEL[r.ndiBand] || r.ndiBand || 'Incomplete']),
+      el('td', { class: 'data-table-td' }, [MJOA_BAND_LABEL[r.mjoaBand] || r.mjoaBand || 'Incomplete']),
       el('td', { class: 'data-table-td num' }, [r.eq5dIndex === null || r.eq5dIndex === undefined ? '—' : r.eq5dIndex.toFixed(3)])
     ]));
   });

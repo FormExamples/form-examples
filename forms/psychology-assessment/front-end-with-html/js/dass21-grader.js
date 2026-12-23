@@ -62,8 +62,34 @@ function severityLabel(severity) {
     case 'moderate': return 'Moderate';
     case 'severe': return 'Severe';
     case 'extremely-severe': return 'Extremely Severe';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+const ITEMS_PER_SUBSCALE = 7;
+
+/**
+ * One subscale result. Items only add points, so while one is unanswered the
+ * total can only rise: a "normal" result is withheld and a higher band is a
+ * minimum. "Extremely severe" is the top band, so it is final.
+ */
+function subscaleScore(
+  raw,
+  answered,
+  classify
+) {
+  const severity = classify(raw * 2);
+  const incomplete = answered < ITEMS_PER_SUBSCALE;
+  if (incomplete && severity === 'normal') {
+    return { raw: null, scaled: null, severity: '', provisional: false, answered };
+  }
+  return {
+    raw,
+    scaled: raw * 2,
+    severity,
+    provisional: incomplete && severity !== 'extremely-severe',
+    answered
+  };
 }
 
 /**
@@ -103,28 +129,12 @@ function calculateDass21(data) {
   }
 
   /** @type {SubscaleScore} */
-  const depression = {
-    raw: totals.depression,
-    scaled: totals.depression * 2,
-    severity: classifyDassDepression(totals.depression * 2),
-    answered: answered.depression
+  return {
+    depression: subscaleScore(totals.depression, answered.depression, classifyDassDepression),
+    anxiety: subscaleScore(totals.anxiety, answered.anxiety, classifyDassAnxiety),
+    stress: subscaleScore(totals.stress, answered.stress, classifyDassStress),
+    firedRules
   };
-  /** @type {SubscaleScore} */
-  const anxiety = {
-    raw: totals.anxiety,
-    scaled: totals.anxiety * 2,
-    severity: classifyDassAnxiety(totals.anxiety * 2),
-    answered: answered.anxiety
-  };
-  /** @type {SubscaleScore} */
-  const stress = {
-    raw: totals.stress,
-    scaled: totals.stress * 2,
-    severity: classifyDassStress(totals.stress * 2),
-    answered: answered.stress
-  };
-
-  return { depression, anxiety, stress, firedRules };
 }
 
 export { classifyDassDepression, classifyDassAnxiety, classifyDassStress, severityLabel, calculateDass21 };

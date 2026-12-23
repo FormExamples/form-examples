@@ -2,9 +2,10 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateWellsGrade } from '#lib/engine/wells-pe-grader.js';
   import {
-    twoLevelBandLabel,
+    totalLabel,
+    gradedTwoLevelBandLabel,
     twoLevelBandColor,
-    threeLevelBandLabel,
+    gradedThreeLevelBandLabel,
     threeLevelBandColor,
     recommendedPathwayLabel
   } from '#lib/engine/utils.js';
@@ -23,20 +24,22 @@
 
   <Field label="Live Wells score">
     <span class="inline-flex flex-wrap items-center gap-3">
-      <strong class="text-lg text-base-content">{grade.wellsScore}</strong>
+      <strong class="text-lg text-base-content">
+        {totalLabel(grade.wellsScore, grade.complete)}
+      </strong>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {twoLevelBandColor(
           grade.twoLevelBand
         )}"
       >
-        {twoLevelBandLabel(grade.twoLevelBand)}
+        {gradedTwoLevelBandLabel(grade.twoLevelBand, grade.complete)}
       </span>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {threeLevelBandColor(
           grade.threeLevelBand
         )}"
       >
-        {threeLevelBandLabel(grade.threeLevelBand)}
+        {gradedThreeLevelBandLabel(grade.threeLevelBand, grade.complete)}
       </span>
     </span>
   </Field>

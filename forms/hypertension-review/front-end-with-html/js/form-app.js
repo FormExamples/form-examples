@@ -414,7 +414,7 @@ function renderStep3() {
   card.appendChild(selectInput({
     label: 'Chronic kidney disease (CKD)', section: 'diagnosis',
     field: 'chronicKidneyDisease', options: YES_NO,
-    hint: 'With diabetes or ACR >= 70 tightens the target to 130/80.'
+    hint: 'The target is 140/90 at any age, or 130/80 if the urine ACR is 70 mg/mmol or more.'
   }));
   card.appendChild(selectInput({
     label: 'Established cardiovascular disease', section: 'diagnosis',
@@ -622,8 +622,8 @@ function renderLiveSummary() {
   const documented = g.componentStatuses.filter((c) => c.documented).length;
   const total = g.componentStatuses.length;
 
-  const controlBadge = cs.primarySource === 'none'
-    ? `<span class="risk-badge">Not classified</span>`
+  const controlBadge = cs.controlClass === ''
+    ? `<span class="risk-badge">Incomplete</span>`
     : `<span class="risk-badge ${controlStatusClass(cs.controlClass)}">${esc(controlStatusLabel(cs.controlClass))}</span>`;
   const reviewBadge =
     `<span class="risk-badge ${reviewStatusClass(g.reviewStatus)}">${esc(reviewStatusLabel(g.reviewStatus))}</span>`;
@@ -716,7 +716,7 @@ function renderReport() {
   const documented = componentStatuses.filter((c) => c.documented).length;
   const total = componentStatuses.length;
 
-  const notClassified = cs.primarySource === 'none';
+  const notClassified = cs.controlClass === '';
 
   const componentRows = componentStatuses.map((c) => `
     <tr>
@@ -755,17 +755,17 @@ function renderReport() {
   `;
 
   const controlAdvice = notClassified
-    ? `<p>No blood-pressure reading was recorded, so control cannot be classified. Record a clinic or home/ambulatory reading.</p>`
+    ? `<p>Control cannot be classified: a blood pressure value, or an answer that sets the target, is missing. Record the items listed in the incomplete flag.</p>`
     : cs.controlClass === 'severe-uncontrolled'
     ? `<p>Clinic blood pressure is <strong>>= 180/120 mmHg</strong>. Arrange <strong>same-day</strong> clinical assessment for accelerated hypertension and target-organ damage.</p>`
     : cs.controlClass === 'uncontrolled'
-    ? `<p>Blood pressure is <strong>above the applicable target</strong>. Review adherence and step up antihypertensive medication per NICE NG136.</p>`
-    : `<p>Blood pressure is <strong>at or below the applicable target</strong>. Continue current management and routine recall.</p>`;
+    ? `<p>Blood pressure is <strong>at or above the applicable target</strong>. Review adherence and step up antihypertensive medication per NICE NG136.</p>`
+    : `<p>Blood pressure is <strong>below the applicable target</strong>. Continue current management and routine recall.</p>`;
 
   const reviewAdvice = reviewStatus === 'complete'
     ? `<p>All ${total} core review components are recorded.</p>`
     : reviewStatus === 'incomplete'
-    ? `<p>No blood pressure recorded — the review is incomplete and control cannot be classified.</p>`
+    ? `<p>No complete blood pressure reading is recorded — the review is incomplete.</p>`
     : `<p><strong>${total - documented}</strong> component(s) remain outstanding — complete them for a whole annual review.</p>`;
 
   out.innerHTML = `
@@ -778,7 +778,7 @@ function renderReport() {
       <div class="risk-banner ${notClassified ? '' : controlStatusClass(cs.controlClass)}">
         <div>
           <span class="risk-banner-label">Control status</span>
-          <span class="risk-banner-value">${notClassified ? 'Not classified' : esc(controlStatusLabel(cs.controlClass))}</span>
+          <span class="risk-banner-value">${notClassified ? 'Incomplete' : esc(controlStatusLabel(cs.controlClass))}</span>
         </div>
         <span class="risk-badge ${hypertensionStageClass(cs.hypertensionStage)}">${esc(hypertensionStageLabel(cs.hypertensionStage))}</span>
       </div>

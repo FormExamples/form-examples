@@ -36,6 +36,7 @@ export function createDefaultRequest(): FluoroscopyRequest {
       contrastAllergy: false,
       aspirationRisk: false,
       diabetes: false,
+      screenComplete: false,
       irMeRJustification: ''
     },
     triage: {

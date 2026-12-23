@@ -56,9 +56,12 @@
           0
         ],
         "totalScore": 5,
+        "minimumScore": 5,
         "band": "lower",
+        "provisional": false,
         "item10Score": 0,
         "selfHarmFlag": false,
+        "anxietySubscale": 2,
         "firedItems": [
           {
             "id": "R-ITEM-1-SCORE",
@@ -154,9 +157,12 @@
           0
         ],
         "totalScore": 11,
+        "minimumScore": 11,
         "band": "possible",
+        "provisional": false,
         "item10Score": 0,
         "selfHarmFlag": false,
+        "anxietySubscale": 5,
         "firedItems": [
           {
             "id": "R-ITEM-1-SCORE",
@@ -302,9 +308,12 @@
           2
         ],
         "totalScore": 25,
+        "minimumScore": 25,
         "band": "likely",
+        "provisional": false,
         "item10Score": 2,
         "selfHarmFlag": true,
+        "anxietySubscale": 8,
         "firedItems": [
           {
             "id": "R-ITEM-1-SCORE",
@@ -426,6 +435,382 @@
             "priority": "low",
             "description": "Anxiety subscale (items 3, 4, 5) scored 8 of 9 (EPDS-3A >= 4) — features of perinatal anxiety",
             "suggestedAction": "Consider perinatal anxiety alongside the depression screen when planning assessment and support."
+          }
+        ]
+      }
+    },
+    {
+      "name": "reference-boundary-13",
+      "description": "Worked by hand from the published scoring guide (items 1, 2, 4 scored 0 to 3 down the page, the rest 3 to 0). Options 1,1,1,2,1,2,2,1,2,3 score 1+1+2+2+2+1+1+2+1+0 = 13, the lowest total in the 13-and-above band; item 10 is \"Never\".",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "health-visitor",
+          "careSetting": "community",
+          "assessedAt": "",
+          "perinatalStage": "postnatal",
+          "perinatalWeek": 8
+        },
+        "identification": {
+          "respondentIdentifier": "",
+          "ageBand": "30-39",
+          "preferredLanguage": "en",
+          "assistanceNeeded": "none"
+        },
+        "items": {
+          "item1": 1,
+          "item2": 1,
+          "item3": 1,
+          "item4": 2,
+          "item5": 1,
+          "item6": 2,
+          "item7": 2,
+          "item8": 1,
+          "item9": 2,
+          "item10": 3
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "itemScores": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          1,
+          2,
+          1,
+          0
+        ],
+        "totalScore": 13,
+        "minimumScore": 13,
+        "band": "likely",
+        "provisional": false,
+        "item10Score": 0,
+        "selfHarmFlag": false,
+        "anxietySubscale": 6,
+        "firedItems": [
+          {
+            "id": "R-ITEM-1-SCORE",
+            "parameter": "item",
+            "points": 1,
+            "category": "item-score",
+            "description": "Item 1 (I have been able to laugh and see the funny side of things) scored 1 of 3"
+          },
+          {
+            "id": "R-ITEM-2-SCORE",
+            "parameter": "item",
+            "points": 1,
+            "category": "item-score",
+            "description": "Item 2 (I have looked forward with enjoyment to things) scored 1 of 3"
+          },
+          {
+            "id": "R-ITEM-3-SCORE",
+            "parameter": "item",
+            "points": 2,
+            "category": "item-score",
+            "description": "Item 3 (I have blamed myself unnecessarily when things went wrong) scored 2 of 3 (reverse-scored)"
+          },
+          {
+            "id": "R-ITEM-4-SCORE",
+            "parameter": "item",
+            "points": 2,
+            "category": "item-score",
+            "description": "Item 4 (I have been anxious or worried for no good reason) scored 2 of 3"
+          },
+          {
+            "id": "R-ITEM-5-SCORE",
+            "parameter": "item",
+            "points": 2,
+            "category": "item-score",
+            "description": "Item 5 (I have felt scared or panicky for no very good reason) scored 2 of 3 (reverse-scored)"
+          },
+          {
+            "id": "R-ITEM-6-SCORE",
+            "parameter": "item",
+            "points": 1,
+            "category": "item-score",
+            "description": "Item 6 (Things have been getting on top of me) scored 1 of 3 (reverse-scored)"
+          },
+          {
+            "id": "R-ITEM-7-SCORE",
+            "parameter": "item",
+            "points": 1,
+            "category": "item-score",
+            "description": "Item 7 (I have been so unhappy that I have had difficulty sleeping) scored 1 of 3 (reverse-scored)"
+          },
+          {
+            "id": "R-ITEM-8-SCORE",
+            "parameter": "item",
+            "points": 2,
+            "category": "item-score",
+            "description": "Item 8 (I have felt sad or miserable) scored 2 of 3 (reverse-scored)"
+          },
+          {
+            "id": "R-ITEM-9-SCORE",
+            "parameter": "item",
+            "points": 1,
+            "category": "item-score",
+            "description": "Item 9 (I have been so unhappy that I have been crying) scored 1 of 3 (reverse-scored)"
+          },
+          {
+            "id": "R-TOTAL-SCORE",
+            "parameter": "total",
+            "points": 13,
+            "category": "total-score",
+            "description": "Summed EPDS total 13 of 30"
+          },
+          {
+            "id": "R-BAND",
+            "parameter": "band",
+            "points": 0,
+            "category": "band-threshold",
+            "description": "Total >= 13 — likely depression band"
+          },
+          {
+            "id": "R-ANXIETY-SUBSCALE",
+            "parameter": "anxiety-subscale",
+            "points": 6,
+            "category": "anxiety-subscale",
+            "description": "Anxiety subscale (items 3, 4, 5) scored 6 of 9 (EPDS-3A >= 4)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-LIKELY-DEPRESSION-001",
+            "category": "likely-depression",
+            "priority": "high",
+            "description": "Total EPDS score 13 of 30 is at or above the specific threshold (>= 13) — likely depressive illness",
+            "suggestedAction": "Arrange assessment by an appropriately qualified clinician and refer per the local perinatal mental-health pathway. This is a screen, not a diagnosis."
+          },
+          {
+            "id": "F-ELEVATED-ANXIETY-001",
+            "category": "elevated-anxiety",
+            "priority": "low",
+            "description": "Anxiety subscale (items 3, 4, 5) scored 6 of 9 (EPDS-3A >= 4) — features of perinatal anxiety",
+            "suggestedAction": "Consider perinatal anxiety alongside the depression screen when planning assessment and support."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-item-10-blank",
+      "description": "Partly answered: items 1 to 9 score 5, item 10 (self-harm) blank. No total or band, and a high-priority flag to ask item 10.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "health-visitor",
+          "careSetting": "community",
+          "assessedAt": "",
+          "perinatalStage": "postnatal",
+          "perinatalWeek": 8
+        },
+        "identification": {
+          "respondentIdentifier": "",
+          "ageBand": "30-39",
+          "preferredLanguage": "en",
+          "assistanceNeeded": "none"
+        },
+        "items": {
+          "item1": 1,
+          "item2": 1,
+          "item3": 3,
+          "item4": 2,
+          "item5": 3,
+          "item6": 3,
+          "item7": 2,
+          "item8": 3,
+          "item9": 3,
+          "item10": null
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "itemScores": [
+          1,
+          1,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          null
+        ],
+        "totalScore": null,
+        "minimumScore": 5,
+        "band": "",
+        "provisional": false,
+        "item10Score": null,
+        "selfHarmFlag": null,
+        "anxietySubscale": 2,
+        "firedItems": [
+          {
+            "id": "R-ITEM-1-SCORE",
+            "parameter": "item",
+            "points": 1,
+            "category": "item-score",
+            "description": "Item 1 (I have been able to laugh and see the funny side of things) scored 1 of 3"
+          },
+          {
+            "id": "R-ITEM-2-SCORE",
+            "parameter": "item",
+            "points": 1,
+            "category": "item-score",
+            "description": "Item 2 (I have looked forward with enjoyment to things) scored 1 of 3"
+          },
+          {
+            "id": "R-ITEM-4-SCORE",
+            "parameter": "item",
+            "points": 2,
+            "category": "item-score",
+            "description": "Item 4 (I have been anxious or worried for no good reason) scored 2 of 3"
+          },
+          {
+            "id": "R-ITEM-7-SCORE",
+            "parameter": "item",
+            "points": 1,
+            "category": "item-score",
+            "description": "Item 7 (I have been so unhappy that I have had difficulty sleeping) scored 1 of 3 (reverse-scored)"
+          },
+          {
+            "id": "R-TOTAL-SCORE",
+            "parameter": "total",
+            "points": 5,
+            "category": "total-score",
+            "description": "Summed EPDS total at least 5 of 30"
+          },
+          {
+            "id": "R-BAND",
+            "parameter": "band",
+            "points": 0,
+            "category": "band-threshold",
+            "description": "Band withheld — 1 item(s) unanswered"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SELF-HARM-UNANSWERED-001",
+            "category": "incomplete",
+            "priority": "high",
+            "description": "Item 10 (thoughts of self-harm) is unanswered — the self-harm risk is not known, whatever the total score",
+            "suggestedAction": "Ask item 10 now, in person, before the contact ends."
+          },
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Missing response(s) for item(s): 10 — no total or lower-likelihood band is given until every item is answered",
+            "suggestedAction": "Re-administer the missing item(s) and re-score. Review item 10 in every case, regardless of the total."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-only-item-10",
+      "description": "Partly answered: only item 10, \"Sometimes\" (score 2). The urgent self-harm flag fires on that answer alone; the band is withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "health-visitor",
+          "careSetting": "community",
+          "assessedAt": "",
+          "perinatalStage": "postnatal",
+          "perinatalWeek": 8
+        },
+        "identification": {
+          "respondentIdentifier": "",
+          "ageBand": "30-39",
+          "preferredLanguage": "en",
+          "assistanceNeeded": "none"
+        },
+        "items": {
+          "item1": null,
+          "item2": null,
+          "item3": null,
+          "item4": null,
+          "item5": null,
+          "item6": null,
+          "item7": null,
+          "item8": null,
+          "item9": null,
+          "item10": 1
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "itemScores": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          2
+        ],
+        "totalScore": null,
+        "minimumScore": 2,
+        "band": "",
+        "provisional": false,
+        "item10Score": 2,
+        "selfHarmFlag": true,
+        "anxietySubscale": null,
+        "firedItems": [
+          {
+            "id": "R-ITEM-10-SCORE",
+            "parameter": "item",
+            "points": 2,
+            "category": "item-score",
+            "description": "Item 10 (The thought of harming myself has occurred to me) scored 2 of 3 (reverse-scored)"
+          },
+          {
+            "id": "R-TOTAL-SCORE",
+            "parameter": "total",
+            "points": 2,
+            "category": "total-score",
+            "description": "Summed EPDS total at least 2 of 30"
+          },
+          {
+            "id": "R-BAND",
+            "parameter": "band",
+            "points": 0,
+            "category": "band-threshold",
+            "description": "Band withheld — 9 item(s) unanswered"
+          },
+          {
+            "id": "R-ITEM-10-SELF-HARM",
+            "parameter": "self-harm",
+            "points": 2,
+            "category": "safety",
+            "description": "Item 10 (thoughts of self-harm) scored 2 of 3 — mandatory self-harm flag regardless of the total score"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SELF-HARM-URGENT-001",
+            "category": "self-harm-urgent",
+            "priority": "urgent",
+            "description": "Item 10 (thoughts of self-harm) is positive (score 2 of 3) — any response other than \"Never\" is a mandatory red flag, regardless of the total score",
+            "suggestedAction": "Perform an immediate suicide / self-harm risk assessment and take appropriate safeguarding action; do not leave the person alone if acute risk is identified. Escalate per local perinatal mental-health and safeguarding pathways."
+          },
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Missing response(s) for item(s): 1, 2, 3, 4, 5, 6, 7, 8, 9 — no total or lower-likelihood band is given until every item is answered",
+            "suggestedAction": "Re-administer the missing item(s) and re-score. Review item 10 in every case, regardless of the total."
           }
         ]
       }

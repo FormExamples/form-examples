@@ -133,8 +133,6 @@ Place inside a `<form>`. Pass `src` and `alt`. Optionally set `width`, `height`,
 
 ## Accessibility
 
-- With `disabled`, the control leaves the tab order. Use `aria-disabled="true"` to keep it focusable while blocking activation. Remove the attribute or set it to `false` to enable the control again.
-
 - `alt` is the accessible name (required).
 - The native `<input type="image">` has an implicit button role and supports Enter/Space activation via browser behaviour.
 - `disabled` removes it from the Tab sequence and prevents activation.

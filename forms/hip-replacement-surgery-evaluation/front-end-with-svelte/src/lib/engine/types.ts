@@ -112,10 +112,10 @@ export interface OhsSection {
   shopping: number | null;
   walkingPain: number | null;
   limping: number | null;
-  kneeling: number | null;
+  standingFromChair: number | null;
   nightPain: number | null;
   workInterference: number | null;
-  givingWay: number | null;
+  suddenPain: number | null;
   stairs: number | null;
 }
 
@@ -243,7 +243,13 @@ export interface HipReplacementSurgeryEvaluation {
 
 /** The engine's output, mirroring the hip_replacement_surgery_evaluation_grade table. */
 export interface GradingResult {
-  ohsTotal: number;
+  /** The total, or null until all 12 items are answered. */
+  ohsTotal: number | null;
+  /** The total if every unanswered item had the best answer. */
+  ohsHighestPossible: number;
+  ohsItemsAnswered: number;
+  /** The band is a minimum because items are unanswered. */
+  provisional: boolean;
   ohsCategory: OhsCategory;
   bmi: number | null;
   kellgrenLawrenceGrade: number | null;
@@ -261,7 +267,7 @@ export interface EvaluationRow {
   patient: string;
   nhs: string;
   bmi: number | null;
-  ohsTotal: number;
+  ohsTotal: number | null;
   ohsCategory: OhsCategory;
   kellgrenLawrenceGrade: number | null;
   candidacy: Candidacy;

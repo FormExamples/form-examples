@@ -73,9 +73,10 @@ answer "how risky is this patient?" instead, it belongs in one of the siblings.
     weeksToSurgery: number | null;
     domains: DomainResult[];          // one per domain, in DOMAIN_ORDER
     computedReadiness: 'ready' | 'optimization-in-progress'
-                     | 'optimization-required' | 'defer-surgery';
+                     | 'optimization-required' | 'defer-surgery' | '';
     finalReadiness: 'ready' | 'optimization-in-progress'
-                  | 'optimization-required' | 'defer-surgery';
+                  | 'optimization-required' | 'defer-surgery' | '';
+    provisional: boolean;             // a domain is not assessed
     overrideReason: string;
     gateDecision: GateDecision;
     mustScore: number | null;         // 0..6
@@ -91,7 +92,8 @@ answer "how risky is this patient?" instead, it belongs in one of the siblings.
   interface DomainResult {
     domain: DomainKey;
     status: 'optimized' | 'in-progress' | 'action-required'
-          | 'insufficient-time' | 'not-applicable';
+          | 'insufficient-time' | 'not-applicable'
+          | '';                       // not assessed: spec/index.md §4
     triggered: boolean;
     leadTimeWeeks: number;
     weeksShortfall: number | null;    // positive when time is short
@@ -134,7 +136,7 @@ same table. Do not duplicate the thresholds inline.
 ```
 weeksToSurgery = (plannedSurgeryDate - assessmentDate) / 7   // null if either is absent
 
-not triggered                                  -> 'optimized' | 'not-applicable'
+not triggered                                  -> 'optimized' | 'not-applicable' | '' (not assessed)
 triggered, started, weeks >= leadTime          -> 'in-progress'
 triggered, weeks >= leadTime                   -> 'action-required'
 triggered, weeks <  leadTime                   -> 'insufficient-time'

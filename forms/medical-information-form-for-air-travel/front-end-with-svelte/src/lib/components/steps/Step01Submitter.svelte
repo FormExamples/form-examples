@@ -11,10 +11,10 @@
     clinician, or family member) and the airline booking reference.
   </p>
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    <TextField label="Name" bind:value={store.data.submitter.submitterName} />
+    <TextField label="Name" bind:value={store.data.submitterName} />
     <SelectField
       label="Role"
-      bind:value={store.data.submitter.submitterRole}
+      bind:value={store.data.submitterRole}
       options={[
         { value: 'passenger', label: 'Passenger' },
         { value: 'agent', label: 'Accessible-travel agent' },
@@ -22,12 +22,12 @@
         { value: 'family-member', label: 'Family member' }
       ]}
     />
-    <TextField label="Email" type="email" bind:value={store.data.submitter.submitterEmail} />
-    <TextField label="Phone" type="tel" bind:value={store.data.submitter.submitterPhone} />
-    <TextField label="Organisation" bind:value={store.data.submitter.submitterOrganisation} />
+    <TextField label="Email" type="email" bind:value={store.data.submitterEmail} />
+    <TextField label="Phone" type="tel" bind:value={store.data.submitterPhone} />
+    <TextField label="Organisation" bind:value={store.data.submitterOrganisation} />
     <TextField
       label="Airline booking reference (PNR)"
-      bind:value={store.data.submitter.airlineBookingReference}
+      bind:value={store.data.airlineBookingReference}
     />
   </div>
 </section>

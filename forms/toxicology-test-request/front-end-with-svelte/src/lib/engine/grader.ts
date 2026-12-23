@@ -12,6 +12,7 @@ import { scoreCompleteness } from './completeness-rules';
 import { scoreTriage } from './triage-rules';
 import { detectFlags } from './flagged-issues';
 import { recommendationLabel } from './utils';
+import { screenBand, unansweredFlag, unansweredQuestions } from './unanswered';
 
 /**
  * Pure four-axis vetting engine for a toxicology test request.
@@ -37,7 +38,9 @@ export function calculateGrade(request: ToxicologyRequest): GradingResult {
 
   // Axis B — ingestion-timing validity.
   const b = evaluateTiming(request);
-  firedRules.push(...b.firedRules);
+  const missing = unansweredQuestions(request);
+  const screen = screenBand(b.band, b.firedRules, missing);
+  firedRules.push(...screen.firedRules);
 
   // Axis C — completeness.
   const c = scoreCompleteness(request);
@@ -47,14 +50,24 @@ export function calculateGrade(request: ToxicologyRequest): GradingResult {
   const d = scoreTriage(request);
   firedRules.push(...d.firedRules);
 
-  const recommendation = deriveRecommendation(a.band, b.band, c.completenessPercent);
+  const derived = deriveRecommendation(a.band, screen.band, c.completenessPercent);
+  // An unanswered question is the referrer's to answer, so nothing open is accepted,
+  // except a stat sample: testing must not wait for the answer. The flag asks for it.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = a.band === '';
+  const recommendation =
+    derived === 'accept' && d.triageTier !== 'stat' && (open || screen.provisional || unscored)
+      ? 'query-referrer'
+      : derived;
 
-  const flags = detectFlags(request, { timingBand: b.band });
+  const flags = detectFlags(request, { timingBand: screen.band });
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore: a.score,
     appropriatenessBand: a.band,
-    timingBand: b.band,
+    timingBand: screen.band,
+    provisional: screen.provisional,
     completenessPercent: c.completenessPercent,
     triageTier: d.triageTier,
     targetTimeframe: d.targetTimeframe,

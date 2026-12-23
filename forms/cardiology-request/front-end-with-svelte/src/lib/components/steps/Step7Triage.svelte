@@ -20,8 +20,9 @@
       id="urgency"
       aria-describedby="urgency-desc"
       label="Requested urgency"
-      bind:value={d.urgency}
+      bind:value={d.triage.urgency}
     >
+      <option value="">Select…</option>
       <option value="routine">Routine</option>
       <option value="urgent">Urgent</option>
       <option value="emergency">Emergency</option>
@@ -37,12 +38,12 @@
       id="requestedByDate"
       aria-describedby="requestedByDate-desc"
       label="Requested-by date"
-      bind:value={d.requestedByDate}
+      bind:value={d.triage.requestedByDate}
     />
   </Field>
 
   <Field label="Care setting" inputId="setting">
-    <Select id="setting" label="Care setting" bind:value={d.setting}>
+    <Select id="setting" label="Care setting" bind:value={d.request.setting}>
       <option value="">Select…</option>
       <option value="outpatient">Outpatient</option>
       <option value="inpatient">Inpatient</option>
@@ -56,7 +57,7 @@
       id="siteName"
       label="Referring site / practice / ward"
       placeholder="e.g. Headington Medical Practice"
-      bind:value={d.siteName}
+      bind:value={d.clinician.siteName}
     />
   </Field>
 </Fieldset>

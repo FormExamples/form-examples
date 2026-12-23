@@ -6,7 +6,7 @@
   import {
     whoSeverityLabel,
     nccMerpLabel,
-    riskLevelLabel,
+    overallRiskDisplay,
     riskLevelColor,
     errorTypeLabel
   } from '#lib/engine/utils.js';
@@ -75,7 +75,7 @@
   <main class="mx-16 px-4 py-6">
     <!-- Overall risk banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskLevelColor(result.overallRisk)}">
-      <div class="text-3xl font-bold">{riskLevelLabel(result.overallRisk)}</div>
+      <div class="text-3xl font-bold">{overallRiskDisplay(result)}</div>
       <div class="mt-2 flex flex-wrap justify-center gap-6 text-sm">
         <span>{whoSeverityLabel(result.whoSeverity)}</span>
         {#if result.nccMerpCategory}<span>{nccMerpLabel(result.nccMerpCategory)}</span>{/if}

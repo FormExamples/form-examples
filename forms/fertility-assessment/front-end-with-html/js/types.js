@@ -180,7 +180,7 @@ function concernLevelLabel(level) {
     case 'low': return 'Low concern';
     case 'moderate': return 'Moderate concern';
     case 'high': return 'High concern';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -194,4 +194,18 @@ function concernLevelClass(level) {
   }
 }
 
-export { emptyAssessment, calculateBMI, bmiCategory, ageInYears, concernLevelLabel, concernLevelClass };
+
+/** Concern level as shown, marked "at least" while a missing answer could raise it. */
+function concernLevelDisplay(result) {
+  const label = concernLevelLabel(result.concernLevel);
+  return result.provisional ? `At least: ${label}` : label;
+}
+
+/** Concern score as shown; a partial score is marked as a minimum. */
+function concernScoreDisplay(result) {
+  return result.concernScore === null
+    ? `at least ${result.minimumScore} (incomplete)`
+    : String(result.concernScore);
+}
+
+export { emptyAssessment, concernLevelDisplay, concernScoreDisplay, calculateBMI, bmiCategory, ageInYears, concernLevelLabel, concernLevelClass };

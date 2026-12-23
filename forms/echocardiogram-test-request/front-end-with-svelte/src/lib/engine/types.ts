@@ -119,6 +119,8 @@ export interface RedFlags {
   suspectedEndocarditis: boolean;
   severeSymptomaticValve: boolean;
   acuteHeartFailure: boolean;
+  /** Every question behind the clinical-priority band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
 }
 
 /** Triage and submission details (wizard step 8). */
@@ -191,7 +193,7 @@ export interface Flag {
  */
 export interface GradingResult {
   // Axis A
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   // Axis B
   triageTier: TriageTier;
@@ -200,6 +202,8 @@ export interface GradingResult {
   completenessPercent: number;
   // Axis D
   priorityBand: PriorityBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   // Overall
   recommendation: Recommendation;
   recommendationLabel: string;

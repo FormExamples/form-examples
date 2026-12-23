@@ -140,8 +140,8 @@ function renderRow(row) {
     : `${esc(row.weightLossPercent)}%`;
 
   const mustCell = row.mustIsEstimated
-    ? `${esc(row.mustScore)} <abbr title="This MUST score relies on an estimate">est.</abbr>`
-    : esc(row.mustScore);
+    ? `${esc(row.mustScore ?? 'Incomplete')} <abbr title="This MUST score relies on an estimate">est.</abbr>`
+    : esc(row.mustScore ?? 'Incomplete');
 
   return `
     <tr class="data-table-row">
@@ -151,11 +151,11 @@ function renderRow(row) {
       <td class="data-table-td">${bmi}</td>
       <td class="data-table-td">${weightLoss}</td>
       <td class="data-table-td">${mustCell}</td>
-      <td class="data-table-td"><span class="band-badge must-${esc(row.mustRisk)}">${esc(titleCase(row.mustRisk))}</span></td>
-      <td class="data-table-td"><span class="band-badge glim-${esc(row.glimDiagnosis)}">${esc(titleCase(row.glimDiagnosis))}</span></td>
-      <td class="data-table-td"><span class="band-badge refeed-${esc(row.refeedingRisk)}">${esc(titleCase(row.refeedingRisk))}</span></td>
-      <td class="data-table-td"><span class="band-badge band-${esc(row.compositeRisk)}">${esc(titleCase(row.compositeRisk))}</span></td>
-      <td class="data-table-td"><span class="band-badge rec-${esc(row.recommendation)}">${esc(RECOMMENDATION_LABELS[row.recommendation] || titleCase(row.recommendation))}</span></td>
+      <td class="data-table-td"><span class="band-badge must-${esc(row.mustRisk)}">${esc(titleCase(row.mustRisk) || 'Incomplete')}</span></td>
+      <td class="data-table-td"><span class="band-badge glim-${esc(row.glimDiagnosis)}">${esc(titleCase(row.glimDiagnosis) || 'Incomplete')}</span></td>
+      <td class="data-table-td"><span class="band-badge refeed-${esc(row.refeedingRisk)}">${esc(titleCase(row.refeedingRisk) || 'Incomplete')}</span></td>
+      <td class="data-table-td"><span class="band-badge band-${esc(row.compositeRisk)}">${esc(titleCase(row.compositeRisk) || 'Incomplete')}</span></td>
+      <td class="data-table-td"><span class="band-badge rec-${esc(row.recommendation)}">${esc(RECOMMENDATION_LABELS[row.recommendation] || titleCase(row.recommendation) || 'Incomplete')}</span></td>
       <td class="data-table-td">${flags}</td>
       <td class="data-table-td">${esc(row.dietitian)}</td>
       <td class="data-table-td">${esc(row.reviewDate)}</td>
@@ -170,8 +170,8 @@ function renderSummary(rows) {
   const cards = [
     { label: 'Assessments', value: rows.length },
     { label: 'MUST high risk', value: count((r) => r.mustRisk === 'high') },
-    { label: 'GLIM malnutrition', value: count((r) => r.glimDiagnosis !== 'none') },
-    { label: 'Refeeding risk', value: count((r) => r.refeedingRisk !== 'none') },
+    { label: 'GLIM malnutrition', value: count((r) => r.glimDiagnosis === 'moderate' || r.glimDiagnosis === 'severe') },
+    { label: 'Refeeding risk', value: count((r) => r.refeedingRisk === 'high' || r.refeedingRisk === 'highest') },
     { label: 'Critical composite risk', value: count((r) => r.compositeRisk === 'critical') },
     { label: 'With safety flags', value: count((r) => r.flags.length > 0) }
   ];

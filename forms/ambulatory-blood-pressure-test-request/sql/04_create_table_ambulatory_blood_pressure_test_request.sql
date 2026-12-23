@@ -40,6 +40,7 @@ CREATE TABLE ambulatory_blood_pressure_test_request.ambulatory_blood_pressure_te
     symptom_headache BOOLEAN NOT NULL DEFAULT FALSE,
     atrial_fibrillation BOOLEAN NOT NULL DEFAULT FALSE,
     pregnant BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
 
     -- Requester / triage
     urgency VARCHAR(15) NOT NULL DEFAULT 'routine'
@@ -107,6 +108,8 @@ COMMENT ON COLUMN ambulatory_blood_pressure_test_request.ambulatory_blood_pressu
     'Whether the patient has atrial fibrillation, which reduces oscillometric measurement accuracy.';
 COMMENT ON COLUMN ambulatory_blood_pressure_test_request.ambulatory_blood_pressure_test_request.pregnant IS
     'Whether the patient is pregnant, affecting thresholds and device validation.';
+COMMENT ON COLUMN ambulatory_blood_pressure_test_request.ambulatory_blood_pressure_test_request.screen_complete IS
+    'Every question behind the suitability band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN ambulatory_blood_pressure_test_request.ambulatory_blood_pressure_test_request.urgency IS
     'Requested triage urgency: routine, urgent, emergency.';
 COMMENT ON COLUMN ambulatory_blood_pressure_test_request.ambulatory_blood_pressure_test_request.supervising_consultant IS

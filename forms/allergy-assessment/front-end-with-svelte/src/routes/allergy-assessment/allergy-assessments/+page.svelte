@@ -12,7 +12,6 @@
     (value: unknown, row: DataGridRow): string =>
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
-  import { severityLabel } from '#lib/engine/utils.js';
 
   let severityFilter = $state('');
   let anaphylaxisFilter = $state('');
@@ -20,7 +19,8 @@
   const rows = $derived(
     sampleAssessmentRows.filter(
       (r) =>
-        (severityFilter === '' || r.severityLevel === severityFilter) &&
+        (severityFilter === '' ||
+          r.severityLevel === (severityFilter === 'incomplete' ? '' : severityFilter)) &&
         (anaphylaxisFilter === '' || String(r.anaphylaxisFlag) === anaphylaxisFilter)
     )
   );
@@ -40,10 +40,9 @@
     },
 
     {
-      id: 'severityLevel',
+      id: 'severityText',
       header: 'Severity',
-      sortable: true,
-      format: fmt((v: string) => severityLabel(v as never))
+      sortable: true
     },
     { id: 'allergenCount', header: 'Allergens', sortable: true },
     { id: 'burdenScore', header: 'Burden', sortable: true },
@@ -88,6 +87,7 @@
         <option value="mild">Mild</option>
         <option value="moderate">Moderate</option>
         <option value="severe">Severe</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">

@@ -96,7 +96,7 @@ function matchesFilters(row) {
       String(row.primaryCondition || '').toLowerCase().includes(term);
     if (!matches) return false;
   }
-  if (filters.mrc && Number(row.mrcGrade) !== Number(filters.mrc)) {
+  if (filters.mrc && String(row.mrcGrade ?? 'incomplete') !== filters.mrc) {
     return false;
   }
   if (filters.oxygen === 'room-air' && !isRoomAir(row.oxygenStatus)) return false;
@@ -192,7 +192,7 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="mrc-badge ${mrcClass(row.mrcGrade)}">MRC ${esc(row.mrcGrade)}</span></td>
+      <td><span class="mrc-badge ${mrcClass(row.mrcGrade)}">${row.mrcGrade == null ? 'Incomplete' : `MRC ${esc(row.mrcGrade)}`}</span></td>
       <td class="primary-condition">${esc(row.primaryCondition)}</td>
       <td><span class="oxygen-badge ${oxygenClass(row.oxygenStatus)}">${esc(row.oxygenStatus)}</span></td>
     `;

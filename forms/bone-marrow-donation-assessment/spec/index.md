@@ -28,6 +28,36 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - High: Partial match, borderline fitness, significant comorbidities
   - Critical: Contraindicated, serious health risks, donor safety concerns
 
+### Rules
+
+Each rule has a grade from 1 to 4. The worst grade sets the risk: 4 critical,
+3 high, 2 moderate, otherwise low. Critical suggests `unsuitable`, high and
+moderate `conditionally-suitable`, low `suitable`. This grading is the form's
+own; it is not a published instrument.
+
+- **Hepatitis B core antibody (ID-008, grade 3).** A positive result needs
+  further tests and a risk assessment even when HBsAg is negative: Directive
+  2006/17/EC, Annex II, retained in UK law. It is also a high-priority flag.
+- **Not voluntary (PS-005, grade 4).** A donor who does not say the decision is
+  their own cannot donate.
+- **Assessor's decision.** `eligibility` is the decision recorded on step 10,
+  when there is one. `suggestedEligibility` is what the findings suggest, and
+  the report shows both when they differ. A decision less cautious than the
+  findings raises FLAG-CE-005 (high).
+- **Collection method** is the final method only. A preference is not a decision,
+  so without a final method the result is "Not determined".
+- **Flags** for positive screens are `FLAG-ID-HIV`, `-HBSAG`, `-HBCAB`, `-HCV`,
+  `-HTLV`, `-SYPHILIS` and `-TB`.
+
+### Incomplete assessments
+
+The band follows [`spec/incomplete-assessment`](../../../spec/incomplete-assessment/index.md).
+The scored answers are those that a donor rule reads (`SCORED_ITEMS` in the
+engine). Blank, "pending" and "undecided" all count as unanswered. While any is
+unanswered, `suitable` and `low` are withheld (`''`, shown as "Incomplete"); a
+worse result is shown at once, as "At least …" until it is critical.
+`missingItems` lists the answers and FLAG-INCOMPLETE (medium) names them.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (10 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

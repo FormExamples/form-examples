@@ -1,4 +1,5 @@
-import type { AssessmentData, FlaggedIssue, RiskBand } from './types';
+import type { AssessmentData, FlaggedIssue, GradingResult } from './types';
+import { countUnansweredFactors } from './caprini-rules';
 
 // The 3-point thrombophilia factors (excludes historyOfVte, which has its own
 // prior-VTE flag).
@@ -11,15 +12,6 @@ const THROMBOPHILIA_FIELDS: (keyof AssessmentData['threePoint'])[] = [
   'elevatedHomocysteine',
   'heparinInducedThrombocytopenia',
   'otherThrombophilia'
-];
-
-// Every yes/no risk-factor and bleeding input, used for the completeness check.
-const FACTOR_SECTIONS: ('onePoint' | 'twoPoint' | 'threePoint' | 'fivePoint' | 'bleeding')[] = [
-  'onePoint',
-  'twoPoint',
-  'threePoint',
-  'fivePoint',
-  'bleeding'
 ];
 
 /**
@@ -38,19 +30,19 @@ const FACTOR_SECTIONS: ('onePoint' | 'twoPoint' | 'threePoint' | 'fivePoint' | '
  */
 export function detectFlaggedIssues(
   data: AssessmentData,
-  capriniScore: number,
-  riskBand: RiskBand
+  grade: Pick<GradingResult, 'minimumScore' | 'complete' | 'riskBand'>
 ): FlaggedIssue[] {
   const flags: FlaggedIssue[] = [];
+  const { minimumScore, complete, riskBand } = grade;
   const highBleeding = data.bleeding.highBleedingRisk === 'yes';
 
   // ─── High VTE risk (HIGH) ───────────────────────────────────
-  if (capriniScore >= 5) {
+  if (minimumScore >= 5) {
     flags.push({
       id: 'F-HIGH-VTE-RISK-001',
       category: 'high-vte-risk',
       priority: 'high',
-      description: `High VTE risk — Caprini score ${capriniScore} (5 or more)`,
+      description: `High VTE risk — Caprini score ${complete ? '' : 'at least '}${minimumScore} (5 or more)`,
       suggestedAction:
         'Commence pharmacological prophylaxis plus mechanical prophylaxis after a bleeding-risk review; consider extended-duration prophylaxis.'
     });
@@ -94,20 +86,20 @@ export function detectFlaggedIssues(
   }
 
   // ─── Incomplete assessment (LOW) ────────────────────────────
-  let unanswered = 0;
-  for (const section of FACTOR_SECTIONS) {
-    const obj = data[section] as unknown as Record<string, string>;
-    for (const key of Object.keys(obj)) {
-      if (obj[key] === '') unanswered++;
-    }
-  }
-  if (data.identification.ageBand === '') unanswered++;
+  const unansweredFactors = countUnansweredFactors(data);
+  const unanswered = unansweredFactors + (data.bleeding.highBleedingRisk === '' ? 1 : 0);
   if (unanswered > 0) {
     flags.push({
       id: 'F-INCOMPLETE-ASSESSMENT-001',
       category: 'incomplete-assessment',
       priority: 'low',
-      description: `${unanswered} risk-factor or bleeding input(s) unanswered — the score may understate risk`,
+      description: `${unanswered} risk-factor or bleeding input(s) unanswered — ${
+        unansweredFactors === 0
+          ? 'the bleeding-risk check is incomplete'
+          : grade.riskBand === ''
+            ? 'the risk band is withheld'
+            : 'the score may understate risk'
+      }`,
       suggestedAction: 'Complete the outstanding items and re-score.'
     });
   }

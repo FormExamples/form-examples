@@ -3,14 +3,8 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import {
-    gradeLabel,
-    gradeColor,
-    outcomeLabel,
-    linguisticBandLabel,
-    communicationBandLabel
-  } from '#lib/engine/utils.js';
-  import Badge from '#lib/components/ui/Badge.svelte';
+  import { gradeLabel, gradeText, scoreText } from '#lib/engine/utils.js';
+  import { gradeColor } from '#lib/config/grade-color.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   const id = $derived(page.params.id ?? 'new');
@@ -36,7 +30,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `oet-speaking-assessment-${data.candidateDetails.lastName || id}.pdf`;
+        a.download = `oet-speaking-assessment-${data.candidate.candidateId || id}.pdf`;
         a.click();
         URL.revokeObjectURL(url);
       } else {
@@ -53,29 +47,16 @@
     low: 'bg-base-300 text-base-content border-base-300'
   };
 
-  const linguisticRows = $derived([
-    { label: 'Intelligibility', value: data.linguisticCriteria.intelligibility },
-    { label: 'Fluency', value: data.linguisticCriteria.fluency },
-    {
-      label: 'Appropriateness of language',
-      value: data.linguisticCriteria.appropriatenessOfLanguage
-    },
-    {
-      label: 'Resources of grammar & expression',
-      value: data.linguisticCriteria.resourcesOfGrammarAndExpression
-    }
-  ]);
+  const linguisticRows = $derived(
+    (result?.grading.perCriterionScores ?? []).filter((s) => s.domain === 'linguistic')
+  );
+  const clinicalRows = $derived(
+    (result?.grading.perCriterionScores ?? []).filter((s) => s.domain === 'clinical')
+  );
 
-  const communicationRows = $derived([
-    { label: 'Relationship-building', value: data.clinicalCommunication.relationshipBuilding },
-    {
-      label: "Understanding patient's perspective",
-      value: data.clinicalCommunication.understandingPatientPerspective
-    },
-    { label: 'Providing structure', value: data.clinicalCommunication.providingStructure },
-    { label: 'Information-gathering', value: data.clinicalCommunication.informationGathering },
-    { label: 'Information-giving', value: data.clinicalCommunication.informationGiving }
-  ]);
+  /** A rating out of its maximum, or "Not rated". */
+  const rated = (score: number | null, max: number) =>
+    score === null ? 'Not rated' : `${score} / ${max}`;
 </script>
 
 {#if result}
@@ -103,13 +84,13 @@
 
   <main class="mx-16 px-4 py-6">
     <!-- Overall grade banner -->
-    <div class="mb-6 rounded-xl border-2 p-6 text-center {gradeColor(result.grade)}">
-      <div class="text-3xl font-bold">{result.score} / 500</div>
-      <div class="mt-1 text-xl font-semibold">{gradeLabel(result.grade)}</div>
+    <div class="mb-6 rounded-xl border-2 p-6 text-center {gradeColor(result.grading.grade)}">
+      <div class="text-3xl font-bold">{gradeText(result.grading)}</div>
+      <div class="mt-1 text-xl font-semibold">{gradeLabel(result.grading.grade)}</div>
       <div class="mt-2 flex justify-center gap-6 text-sm">
-        <span>Linguistic: {result.linguisticTotal} / {result.linguisticMax}</span>
-        <span>Communication: {result.communicationTotal} / {result.communicationMax}</span>
-        <span>Outcome: {outcomeLabel(result.outcome)}</span>
+        <span>Score: {scoreText(result.grading.scaledScore, 500)}</span>
+        <span>Linguistic: {scoreText(result.grading.linguisticTotal, 24)}</span>
+        <span>Clinical: {scoreText(result.grading.clinicalTotal, 15)}</span>
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
@@ -140,57 +121,36 @@
     {/if}
 
     <!-- Criterion scores -->
-    <div class="mb-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
-      <div class="rounded-xl border border-base-300 bg-base-100 p-6">
-        <h2 class="mb-4 text-lg font-bold text-base-content">Linguistic criteria (0-6)</h2>
-        <ul class="space-y-1 text-sm text-base-content/80">
-          {#each linguisticRows as row (row.label)}
-            <li class="flex justify-between gap-4">
-              <span>{row.label}</span>
-              <span class="font-medium">{linguisticBandLabel(row.value)}</span>
-            </li>
-          {/each}
-        </ul>
-      </div>
-      <div class="rounded-xl border border-base-300 bg-base-100 p-6">
-        <h2 class="mb-4 text-lg font-bold text-base-content">Clinical communication (0-3)</h2>
-        <ul class="space-y-1 text-sm text-base-content/80">
-          {#each communicationRows as row (row.label)}
-            <li class="flex justify-between gap-4">
-              <span>{row.label}</span>
-              <span class="font-medium">{communicationBandLabel(row.value)}</span>
-            </li>
-          {/each}
-        </ul>
-      </div>
-    </div>
-
-    <!-- Fired rules -->
-    {#if result.firedRules.length > 0}
-      <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
-        <h2 class="mb-4 text-lg font-bold text-base-content">Criterion weaknesses</h2>
-        <table class="w-full text-sm">
-          <thead>
-            <tr class="border-b border-base-300 text-left text-base-content/70">
-              <th class="pb-2 pr-4">Rule</th>
-              <th class="pb-2 pr-4">Criterion</th>
-              <th class="pb-2 pr-4">Finding</th>
-              <th class="pb-2">Severity</th>
+    <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
+      <h2 class="mb-4 text-lg font-bold text-base-content">Criterion scores</h2>
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-base-300 text-left text-base-content/70">
+            <th class="pb-2 pr-4">Criterion</th>
+            <th class="pb-2 pr-4">Role-play 1</th>
+            <th class="pb-2 pr-4">Role-play 2</th>
+            <th class="pb-2">Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          {#each linguisticRows as row (row.id)}
+            <tr class="border-b border-base-200">
+              <td class="py-2 pr-4">{row.label}</td>
+              <td class="py-2 pr-4">{rated(row.rolePlay1Score, row.maxScore)}</td>
+              <td class="py-2 pr-4">{rated(row.rolePlay2Score, row.maxScore)}</td>
+              <td class="py-2">{scoreText(row.meanScore, row.maxScore)}</td>
             </tr>
-          </thead>
-          <tbody>
-            {#each result.firedRules as rule (rule.id)}
-              <tr class="border-b border-base-200">
-                <td class="py-2 pr-4 font-mono text-xs text-base-content/60">{rule.id}</td>
-                <td class="py-2 pr-4">{rule.criterion}</td>
-                <td class="py-2 pr-4">{rule.description}</td>
-                <td class="py-2"><Badge grade={rule.grade} /></td>
-              </tr>
-            {/each}
-          </tbody>
-        </table>
-      </div>
-    {/if}
+          {/each}
+          {#each clinicalRows as row (row.id)}
+            <tr class="border-b border-base-200">
+              <td class="py-2 pr-4">{row.label}</td>
+              <td class="py-2 pr-4" colspan="2">Rated over both role-plays</td>
+              <td class="py-2">{rated(row.meanScore, row.maxScore)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
 
     <!-- Candidate summary -->
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
@@ -198,37 +158,36 @@
       <div class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
         <div>
           <span class="font-medium text-base-content/70">Name:</span>
-          {data.candidateDetails.firstName}
-          {data.candidateDetails.lastName}
+          {data.candidate.candidateName || 'N/A'}
         </div>
         <div>
-          <span class="font-medium text-base-content/70">Candidate no.:</span>
-          {data.candidateDetails.candidateNumber || 'N/A'}
+          <span class="font-medium text-base-content/70">Candidate ID:</span>
+          {data.candidate.candidateId || 'N/A'}
         </div>
         <div>
-          <span class="font-medium text-base-content/70">Profession:</span>
-          {data.candidateDetails.profession || 'N/A'}
+          <span class="font-medium text-base-content/70">Test centre:</span>
+          {data.candidate.testCentre || 'N/A'}
         </div>
         <div>
           <span class="font-medium text-base-content/70">First language:</span>
-          {data.candidateDetails.firstLanguage || 'N/A'}
+          {data.candidate.firstLanguage || 'N/A'}
         </div>
         <div>
           <span class="font-medium text-base-content/70">Date of test:</span>
-          {data.candidateDetails.dateOfTest || 'N/A'}
+          {data.candidate.testDate || 'N/A'}
         </div>
         <div>
-          <span class="font-medium text-base-content/70">Assessor:</span>
-          {data.candidateDetails.assessorName || 'N/A'}
+          <span class="font-medium text-base-content/70">Examiner:</span>
+          {data.candidate.examinerName || 'N/A'}
         </div>
       </div>
     </div>
 
-    <!-- Examiner comments -->
-    {#if data.clinicalCommunication.examinerComments}
+    <!-- Examiner notes -->
+    {#if data.clinicalIndicators.examinerNotes}
       <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
-        <h2 class="mb-4 text-lg font-bold text-base-content">Examiner comments</h2>
-        <p class="text-sm text-base-content/80">{data.clinicalCommunication.examinerComments}</p>
+        <h2 class="mb-4 text-lg font-bold text-base-content">Examiner notes</h2>
+        <p class="text-sm text-base-content/80">{data.clinicalIndicators.examinerNotes}</p>
       </div>
     {/if}
   </main>

@@ -1,5 +1,5 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { calculateGAF } from './gaf-grader.js';
+import { gradeGAF } from './gaf-grader.js';
 import { emptyAssessment, gafBracketClass, gafBracketLabel, gafScoreLabel } from './types.js';
 
 // Psychiatry Assessment - patient wizard (vanilla JavaScript, no build).
@@ -7,7 +7,7 @@ import { emptyAssessment, gafBracketClass, gafBracketLabel, gafScoreLabel } from
 // Single-page continuous wizard: every section is rendered into the page in
 // document order. The user scrolls through them; a sticky top-of-page
 // progress summary reflects how many fields have been answered. Submission
-// runs the pure GAF scoring engine and renders an inline report. State is
+// grades the answers (the GAF is entered by the clinician, not computed) and renders an inline report. State is
 // persisted to localStorage so a partial fill survives a page reload.
 
 // ----------------------------------------------------------------------
@@ -1097,6 +1097,28 @@ function renderStep11() {
   return card;
 }
 
+function renderStep12() {
+  const card = sectionCard({
+    stepNumber: 12,
+    title: 'Global Functioning (GAF)',
+    description: 'The clinician\'s own rating on the Global Assessment of Functioning scale.'
+  });
+
+  card.appendChild(textInput({
+    label: 'GAF Score',
+    section: 'globalFunctioning', field: 'gafScore',
+    type: 'number', min: 1, max: 100, step: 1,
+    hint: 'Rate from 1 to 100. Use the worse of symptom severity and functioning. The form does not calculate it.'
+  }));
+  card.appendChild(textArea({
+    label: 'Reason for the rating',
+    section: 'globalFunctioning', field: 'gafRationale',
+    placeholder: 'Symptoms and functioning that decided the rating'
+  }));
+
+  return card;
+}
+
 // ----------------------------------------------------------------------
 // Conditional sections
 // ----------------------------------------------------------------------
@@ -1188,7 +1210,9 @@ const TRACKED_FIELDS = [
   // Capacity & consent (3)
   ['capacityAndConsent', 'decisionMakingCapacity'],
   ['capacityAndConsent', 'advanceDirectives'],
-  ['capacityAndConsent', 'powerOfAttorney']
+  ['capacityAndConsent', 'powerOfAttorney'],
+  // Global functioning (1)
+  ['globalFunctioning', 'gafScore']
 ];
 
 function updateProgress() {
@@ -1227,7 +1251,8 @@ const STEP_DEFINITIONS = [
   { step: 8,  section: 'currentMedications',   title: 'Medications' },
   { step: 9,  section: 'medicalHistory',       title: 'Medical' },
   { step: 10, section: 'socialHistory',        title: 'Social' },
-  { step: 11, section: 'capacityAndConsent',   title: 'Capacity' }
+  { step: 11, section: 'capacityAndConsent',   title: 'Capacity' },
+  { step: 12, section: 'globalFunctioning',    title: 'GAF' }
 ];
 
 function renderStepList() {
@@ -1344,7 +1369,6 @@ function renderErrorSummary(errors) {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
     case 'high': return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low': return 'flag-low';
@@ -1378,12 +1402,11 @@ function renderReport() {
       <th scope="row">${esc(r.id)}</th>
       <td>${esc(r.domain)}</td>
       <td>${esc(r.description)}</td>
-      <td class="num">-${r.scoreImpact}</td>
     </tr>
   `).join('');
 
   const firedTable = firedRules.length === 0
-    ? `<p class="muted">No GAF rules fired — superior functioning.</p>`
+    ? `<p class="muted">No findings recorded.</p>`
     : `
       <table class="subscales">
         <thead>
@@ -1391,7 +1414,6 @@ function renderReport() {
             <th scope="col">ID</th>
             <th scope="col">Domain</th>
             <th scope="col">Description</th>
-            <th scope="col">Impact</th>
           </tr>
         </thead>
         <tbody>${firedRows}</tbody>
@@ -1405,14 +1427,15 @@ function renderReport() {
         <p class="muted">Generated ${esc(new Date(timestamp).toLocaleString())}</p>
       </header>
 
-      <h3>GAF Total Score</h3>
+      <h3>GAF (clinician's rating)</h3>
       <p class="gaf-summary">
-        <span class="gaf-score-badge ${gafBracketClass(gafScore)}">${gafScore} / 100</span>
+        <span class="gaf-score-badge ${gafBracketClass(gafScore)}">${gafScore === null ? 'Incomplete' : `${gafScore} / 100`}</span>
         <span class="gaf-bracket">${esc(gafBracketLabel(gafScore))}</span>
       </p>
       <p class="muted">${esc(gafScoreLabel(gafScore))}</p>
+      ${state.globalFunctioning.gafRationale ? `<p>${esc(state.globalFunctioning.gafRationale)}</p>` : ''}
 
-      <h3>Fired Rules</h3>
+      <h3>Findings to weigh in the GAF rating</h3>
       ${firedTable}
 
       <h3>Flagged Issues</h3>
@@ -1431,10 +1454,11 @@ function renderReport() {
 function submitForm() {
   const errors = validateForm();
   if (errors.length > 0) return;
-  const { gafScore, firedRules } = calculateGAF(state);
+  const { gafScore, gafBand, firedRules } = gradeGAF(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
     gafScore,
+    gafBand,
     firedRules,
     additionalFlags,
     timestamp: new Date().toISOString()
@@ -1474,6 +1498,7 @@ function renderForm() {
   host.appendChild(renderStep9());
   host.appendChild(renderStep10());
   host.appendChild(renderStep11());
+  host.appendChild(renderStep12());
 }
 
 function init() {

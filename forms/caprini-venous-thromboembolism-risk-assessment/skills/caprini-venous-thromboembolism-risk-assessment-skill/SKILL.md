@@ -18,21 +18,24 @@ This skill is the end-user-facing guide to this specific form; for cross-form co
   ```ts
   gradeCaprini(data: CapriniAssessment): {
     factorPoints: FactorPoints[];   // each fired factor with its weight
-    capriniScore: number;           // 0..40+
-    riskBand: 'very-low' | 'low' | 'moderate' | 'high';
+    capriniScore: number | null;    // null until every scored item is answered
+    minimumScore: number;           // unanswered items counted as 0
+    complete: boolean;
+    provisional: boolean;
+    riskBand: '' | 'very-low' | 'low' | 'moderate' | 'high';
     recommendedProphylaxis:
-      'early-ambulation' | 'mechanical'
+      '' | 'early-ambulation' | 'mechanical'
       | 'pharmacological-or-mechanical' | 'pharmacological-plus-mechanical';
     firedFactors: FiredFactor[];
     flaggedIssues: FlaggedIssue[];
   }
   ```
 - **Algorithm:** additive — sum the age-band weight plus the fixed weight of
-  every fired factor; the total maps to the risk band (0–1 → very-low, 2 → low,
+  every fired factor; the total maps to the risk band (0 → very-low, 1–2 → low,
   3–4 → moderate, ≥ 5 → high) and prophylaxis recommendation. See spec §4. A
   high bleeding risk downgrades any pharmacological recommendation to mechanical
-  and raises a contraindication flag. A missing input contributes 0 points and
-  raises a data-completeness flag.
+  and raises a contraindication flag. The total and a very low or low
+  band are withheld until every scored item is answered.
 - **Engine files:** `types.ts`, `utils.ts`, `caprini-rules.ts`,
   `caprini-grader.ts`, `flagged-issues.ts`.
 - **Tests:** `caprini-grader.test.ts`, `caprini-rules.test.ts` — cover each band

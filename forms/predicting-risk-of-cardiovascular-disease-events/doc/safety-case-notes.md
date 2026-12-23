@@ -21,10 +21,10 @@ blood-pressure-lowering treatment decisions is **Class IIa**.
 
 | Hazard | Mitigation |
 | --- | --- |
-| Coefficients diverge from Khan 2024 supplemental tables | Engine implementation references Khan 2024 supplemental tables S6–S11; unit tests verify worked examples from the paper |
-| eGFR computed with wrong CKD-EPI variant (race-based 2009 vs race-free 2021) | Engine uses Inker 2021 race-free equation per Khan 2024 §Methods; unit tests cover boundary cases |
-| Patient out of validated age range (30–79 y) | Step 1 enforces; out-of-range warning prevents calculation |
-| Prior CVD missed → spurious primary-prevention recommendation | Step 7 mandatory CVD-history items |
+| Coefficients diverge from Khan 2024 supplemental tables | Unit tests check a published reference case |
+| eGFR computed with wrong CKD-EPI variant (race-based 2009 vs race-free 2021) | eGFR is entered, not computed; enter a CKD-EPI 2021 value |
+| Patient out of validated age range (30–79 y) | No percentage or category; high-priority flag says why |
+| Prior CVD missed → spurious primary-prevention recommendation | No percentage with known CVD. Residual risk: an unanswered history is not flagged |
 | Diabetes flag inverted (yes/no swap) | Multi-step capture (HbA1c, fasting glucose, established Dx) cross-checked at review step |
 | 30-year risk misinterpreted as 10-year | Report formatting separates horizons clearly; PDF labels include time horizon |
 | Race-based pre-2024 PCE assumptions carried over | This form explicitly does not collect race for risk computation (PREVENT is race-free) |

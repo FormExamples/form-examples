@@ -5,7 +5,7 @@
   "flagsArgs": [
     "state"
   ],
-  "note": "Split engine. calculateIPSS(state) returns { ipssScore, ipssCategoryLabel, firedRules } — the sum of the seven IPSS items (null items are skipped entirely, with no completeness penalty), the label Mild (0-7) / Moderate (8-19) / Severe (20-35), and one fired rule IPSS-0N per item whose answer is > 0 (a 0 answer counts toward the total but fires nothing), in question order. form-app.js then calls detectAdditionalFlags(state) separately and stores it as additionalFlags, so flagsHint/flagsArgs mirror that single-argument call; the oracle stores its output under expected.additionalFlags. Quirks verified: the detector recomputes its own IPSS total treating null as 0 (same result as the grader); PSA fires only when > 4.0 (4.0 exactly is silent) and eGFR only when < 60 (60 exactly is silent); retention needs straining 'yes' AND stream exactly 'weak' ('intermittent' does not count); FLAG-NEURO-001 embeds 'details not specified' when neurologicConditionDetails is blank; flags are stable-sorted high > medium > low so within a priority they keep detection order. ipssCategoryKey/qolScore/timestamp are assembled by form-app.js, not the grader, so they are not part of expected. Regenerate expected with: bin/test-personas urology-assessment --update",
+  "note": "Split engine. calculateIPSS(state) returns { ipssScore, ipssCategoryLabel, provisional, answeredTotal, firedRules }: the sum of the seven IPSS items, null while one is unanswered; the label Mild (0-7) / Moderate (8-19) / Severe (20-35), '' while an incomplete form could still be Mild; and one fired rule IPSS-0N per item whose answer is above 0, in question order. form-app.js then calls detectAdditionalFlags(state) separately, so flagsHint/flagsArgs mirror that call. PSA is compared with the NICE NG12 threshold for the age on the test date; eGFR fires only when < 60; retention needs straining 'yes' and stream exactly 'weak'; flags are stable-sorted high > medium > low.",
   "personas": [
     {
       "name": "Mild LUTS - routine GP review, normal PSA and renal function",
@@ -88,6 +88,8 @@
       "expected": {
         "ipssScore": 3,
         "ipssCategoryLabel": "Mild",
+        "provisional": false,
+        "answeredTotal": 3,
         "firedRules": [
           {
             "id": "IPSS-02",
@@ -112,8 +114,8 @@
       }
     },
     {
-      "name": "Moderate boundary with two IPSS items unanswered, PSA 4.0 and eGFR 60 exactly",
-      "description": "58-year-old man with Parkinson's-type symptoms under investigation (neurological condition marked yes but details left blank) who skipped IPSS Q2 and Q6. Answered items 2,1,2,0,3 = total 8 -> 'Moderate' at the lower boundary; firedRules = IPSS-01 (2), IPSS-03 (1), IPSS-04 (2), IPSS-07 (3). PSA is exactly 4.0 and eGFR exactly 60, so neither threshold flag fires; straining 'yes' with an 'intermittent' stream does not meet the retention rule. Expect exactly 2 additionalFlags in priority order: FLAG-NEURO-001 (medium, message ending 'details not specified') then FLAG-ED-001 (low, ED with total >= 8).",
+      "name": "Moderate with two IPSS items unanswered, PSA 4.0 at age 58 and eGFR 60 exactly",
+      "description": "58-year-old man on the PSA test date (neurological condition marked yes but details left blank) who skipped IPSS Q2 and Q6. Answered items 2,1,2,0,3 = 8, so no total and a provisional 'Moderate'; firedRules = IPSS-01 (2), IPSS-03 (1), IPSS-04 (2), IPSS-07 (3). PSA 4.0 is above the NICE NG12 threshold of 3.5 for ages 50-59; eGFR exactly 60 does not fire; straining with an 'intermittent' stream does not meet the retention rule. Flags: FLAG-PSA-001 (high), FLAG-NEURO-001 and FLAG-INCOMPLETE-001 (medium), FLAG-ED-001 (low).",
       "state": {
         "demographics": {
           "firstName": "Terence",
@@ -184,8 +186,10 @@
         }
       },
       "expected": {
-        "ipssScore": 8,
+        "ipssScore": null,
         "ipssCategoryLabel": "Moderate",
+        "provisional": true,
+        "answeredTotal": 8,
         "firedRules": [
           {
             "id": "IPSS-01",
@@ -214,9 +218,21 @@
         ],
         "additionalFlags": [
           {
+            "id": "FLAG-PSA-001",
+            "category": "Elevated PSA",
+            "message": "PSA 4 ng/mL at age 58 is above the NICE NG12 threshold of 3.5 for ages 50-59 - consider suspected cancer pathway referral",
+            "priority": "high"
+          },
+          {
             "id": "FLAG-NEURO-001",
             "category": "Neurogenic Bladder",
             "message": "Neurological condition present: details not specified - consider neurogenic bladder evaluation",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete IPSS",
+            "message": "2 of 7 IPSS questions unanswered (2, 6) - no total score",
             "priority": "medium"
           },
           {
@@ -327,6 +343,8 @@
       "expected": {
         "ipssScore": 35,
         "ipssCategoryLabel": "Severe",
+        "provisional": false,
+        "answeredTotal": 35,
         "firedRules": [
           {
             "id": "IPSS-01",
@@ -387,7 +405,7 @@
           {
             "id": "FLAG-PSA-001",
             "category": "Elevated PSA",
-            "message": "PSA level 12.6 ng/mL exceeds normal range (>4.0) - consider prostate biopsy referral",
+            "message": "PSA 12.6 ng/mL at age 71 is above the NICE NG12 threshold of 6.5 for ages 70-79 - consider suspected cancer pathway referral",
             "priority": "high"
           },
           {
@@ -449,6 +467,256 @@
             "category": "Sexual Health",
             "message": "Erectile dysfunction with moderate-to-severe LUTS - consider shared pathophysiology assessment",
             "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Severe boundary, PSA 5.2 at age 72",
+      "description": "Worked by hand: 4+3+2+3+4+1+3 = 20, the lowest Severe total (Barry 1992). PSA 5.2 at age 72 on the test date is below the NICE NG12 threshold of 6.5 for ages 70-79, so only FLAG-SEVERE-001 is raised.",
+      "state": {
+        "demographics": {
+          "firstName": "Harold",
+          "lastName": "Pryce",
+          "dateOfBirth": "1954-03-02",
+          "sex": "male"
+        },
+        "chiefComplaint": {
+          "primaryConcern": "Getting up once at night to pass urine; otherwise well",
+          "duration": "About 6 months",
+          "urgency": "routine"
+        },
+        "ipssQuestionnaire": {
+          "q1": 4,
+          "q2": 3,
+          "q3": 2,
+          "q4": 3,
+          "q5": 4,
+          "q6": 1,
+          "q7": 3
+        },
+        "qualityOfLife": {
+          "qolScore": 4,
+          "qolImpact": "Up three times a night"
+        },
+        "urinarySymptoms": {
+          "frequency": "no",
+          "urgency": "no",
+          "nocturia": "yes",
+          "hesitancy": "no",
+          "stream": "normal",
+          "straining": "no",
+          "hematuria": "no",
+          "dysuria": "no",
+          "incontinence": "none"
+        },
+        "renalFunction": {
+          "creatinine": 84,
+          "eGFR": 88,
+          "urinalysis": "Dipstick negative for blood, protein, leucocytes and nitrites",
+          "psa": 5.2,
+          "psaDate": "2026-08-12"
+        },
+        "sexualHealth": {
+          "erectileDysfunction": "no",
+          "libidoChanges": "no",
+          "ejaculatoryProblems": "no"
+        },
+        "medicalHistory": {
+          "previousUrologicConditions": "",
+          "surgicalHistory": "Appendicectomy 1985",
+          "diabetes": "no",
+          "hypertension": "yes",
+          "neurologicConditions": "no",
+          "neurologicConditionDetails": ""
+        },
+        "currentMedications": {
+          "alphaBlockers": [],
+          "fiveAlphaReductaseInhibitors": [],
+          "anticholinergics": [],
+          "otherMedications": [
+            {
+              "name": "Amlodipine",
+              "dose": "5 mg",
+              "frequency": "once daily"
+            }
+          ]
+        },
+        "familyHistory": {
+          "prostateCancer": "no",
+          "bladderCancer": "no",
+          "kidneyDisease": "no",
+          "otherDetails": ""
+        }
+      },
+      "expected": {
+        "ipssScore": 20,
+        "ipssCategoryLabel": "Severe",
+        "provisional": false,
+        "answeredTotal": 20,
+        "firedRules": [
+          {
+            "id": "IPSS-01",
+            "domain": "Incomplete emptying",
+            "description": "Over the past month, how often have you had a sensation of not emptying your bladder completely after you finished urinating?",
+            "score": 4
+          },
+          {
+            "id": "IPSS-02",
+            "domain": "Frequency",
+            "description": "Over the past month, how often have you had to urinate again less than two hours after you finished urinating?",
+            "score": 3
+          },
+          {
+            "id": "IPSS-03",
+            "domain": "Intermittency",
+            "description": "Over the past month, how often have you found you stopped and started again several times when you urinated?",
+            "score": 2
+          },
+          {
+            "id": "IPSS-04",
+            "domain": "Urgency",
+            "description": "Over the past month, how often have you found it difficult to postpone urination?",
+            "score": 3
+          },
+          {
+            "id": "IPSS-05",
+            "domain": "Weak stream",
+            "description": "Over the past month, how often have you had a weak urinary stream?",
+            "score": 4
+          },
+          {
+            "id": "IPSS-06",
+            "domain": "Straining",
+            "description": "Over the past month, how often have you had to push or strain to begin urination?",
+            "score": 1
+          },
+          {
+            "id": "IPSS-07",
+            "domain": "Nocturia",
+            "description": "Over the past month, how many times did you most typically get up to urinate from the time you went to bed at night until the time you got up in the morning?",
+            "score": 3
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-SEVERE-001",
+            "category": "Severe Symptoms",
+            "message": "IPSS score 20/35 indicates severe lower urinary tract symptoms - urgent urological referral recommended",
+            "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Partly answered, date of birth missing",
+      "description": "Two of seven IPSS questions answered, sum 3: no total and no category. PSA 3.0 is above the lowest NICE threshold but the age is unknown, so FLAG-PSA-002 (medium) asks for it, and FLAG-INCOMPLETE-001 names questions 3 to 7.",
+      "state": {
+        "demographics": {
+          "firstName": "Graham",
+          "lastName": "Ellis",
+          "dateOfBirth": "",
+          "sex": "male"
+        },
+        "chiefComplaint": {
+          "primaryConcern": "Getting up once at night to pass urine; otherwise well",
+          "duration": "About 6 months",
+          "urgency": "routine"
+        },
+        "ipssQuestionnaire": {
+          "q1": 2,
+          "q2": 1,
+          "q3": null,
+          "q4": null,
+          "q5": null,
+          "q6": null,
+          "q7": null
+        },
+        "qualityOfLife": {
+          "qolScore": 1,
+          "qolImpact": "Barely notices it; sleeps well"
+        },
+        "urinarySymptoms": {
+          "frequency": "no",
+          "urgency": "no",
+          "nocturia": "yes",
+          "hesitancy": "no",
+          "stream": "normal",
+          "straining": "no",
+          "hematuria": "no",
+          "dysuria": "no",
+          "incontinence": "none"
+        },
+        "renalFunction": {
+          "creatinine": 84,
+          "eGFR": 88,
+          "urinalysis": "Dipstick negative for blood, protein, leucocytes and nitrites",
+          "psa": 3,
+          "psaDate": ""
+        },
+        "sexualHealth": {
+          "erectileDysfunction": "no",
+          "libidoChanges": "no",
+          "ejaculatoryProblems": "no"
+        },
+        "medicalHistory": {
+          "previousUrologicConditions": "",
+          "surgicalHistory": "Appendicectomy 1985",
+          "diabetes": "no",
+          "hypertension": "yes",
+          "neurologicConditions": "no",
+          "neurologicConditionDetails": ""
+        },
+        "currentMedications": {
+          "alphaBlockers": [],
+          "fiveAlphaReductaseInhibitors": [],
+          "anticholinergics": [],
+          "otherMedications": [
+            {
+              "name": "Amlodipine",
+              "dose": "5 mg",
+              "frequency": "once daily"
+            }
+          ]
+        },
+        "familyHistory": {
+          "prostateCancer": "no",
+          "bladderCancer": "no",
+          "kidneyDisease": "no",
+          "otherDetails": ""
+        }
+      },
+      "expected": {
+        "ipssScore": null,
+        "ipssCategoryLabel": "",
+        "provisional": false,
+        "answeredTotal": 3,
+        "firedRules": [
+          {
+            "id": "IPSS-01",
+            "domain": "Incomplete emptying",
+            "description": "Over the past month, how often have you had a sensation of not emptying your bladder completely after you finished urinating?",
+            "score": 2
+          },
+          {
+            "id": "IPSS-02",
+            "domain": "Frequency",
+            "description": "Over the past month, how often have you had to urinate again less than two hours after you finished urinating?",
+            "score": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-PSA-002",
+            "category": "PSA Needs Judgement",
+            "message": "PSA 3 ng/mL cannot be compared with the NICE NG12 age thresholds without a date of birth",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete IPSS",
+            "message": "5 of 7 IPSS questions unanswered (3, 4, 5, 6, 7) - no total score",
+            "priority": "medium"
           }
         ]
       }

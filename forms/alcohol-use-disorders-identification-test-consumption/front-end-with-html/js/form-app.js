@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateAuditcGrade } from './grader.js';
-import { emptyAssessment, itemLabel, priorityLabel, riskBandClass, riskBandLabel } from './types.js';
+import { emptyAssessment, itemLabel, positiveScreenLabel, priorityLabel, riskBandClass, riskBandDisplay, scoreDisplay } from './types.js';
 
 // Alcohol Use Disorders Identification Test — Consumption (AUDIT-C) —
 // screening wizard (vanilla JavaScript, no build).
@@ -126,7 +126,7 @@ const FREQUENCY_OPTIONS = [
 ];
 
 const QUANTITY_OPTIONS = [
-  { value: 0, label: '1-2 units' },
+  { value: 0, label: '0-2 units' },
   { value: 1, label: '3-4 units' },
   { value: 2, label: '5-6 units' },
   { value: 3, label: '7-9 units' },
@@ -559,25 +559,22 @@ function renderPointReadout(item) {
     item === 'frequency-of-drinking' ? grade.frequencyOfDrinkingPoint
     : item === 'typical-quantity' ? grade.typicalQuantityPoint
     : grade.heavyEpisodeFrequencyPoint;
-  const answered =
-    item === 'frequency-of-drinking' ? state.items.frequencyOfDrinking
-    : item === 'typical-quantity' ? state.items.typicalQuantity
-    : state.items.heavyEpisodeFrequency;
-  const isMissing = answered === null || answered === undefined || answered === '';
+  if (point === null) return '<span class="muted">Not answered</span>';
   const cls = point >= 3 ? 'warn' : 'ok';
-  const note = isMissing ? '(not recorded — counts as 0)' : `of 4`;
-  return `<strong class="${cls}">${point} point</strong> <span class="muted">${note}</span>`;
+  return `<strong class="${cls}">${point} point</strong> <span class="muted">of 4</span>`;
 }
 
 /** Render the live overall AUDIT-C score and band. */
 function renderLiveScore() {
   const grade = calculateAuditcGrade(state);
   const badge =
-    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(riskBandLabel(grade.riskBand))}</span>`;
-  const screen = grade.positiveScreen
+    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(riskBandDisplay(grade))}</span>`;
+  const screen = grade.positiveScreen === null
+    ? ` <span class="muted">answer all three items for a result</span>`
+    : grade.positiveScreen
     ? ` <span class="muted">positive screen (>= 5)</span>`
     : ` <span class="muted">below the positive-screen cut of 5</span>`;
-  return `<strong>${grade.auditcScore} of 12</strong> ${badge}${screen}`;
+  return `<strong>${esc(scoreDisplay(grade))}</strong> ${badge}${screen}`;
 }
 
 function refreshLiveScore() {
@@ -680,7 +677,7 @@ function renderReport() {
 
   const {
     frequencyOfDrinkingPoint, typicalQuantityPoint, heavyEpisodeFrequencyPoint,
-    auditcScore, riskBand, positiveScreen, flaggedIssues, timestamp
+    riskBand, positiveScreen, flaggedIssues, timestamp
   } = lastResult;
 
   const { frequencyOfDrinking, typicalQuantity, heavyEpisodeFrequency } =
@@ -694,7 +691,7 @@ function renderReport() {
     <tr>
       <th scope="row">${esc(itemLabel(item))}</th>
       <td>${esc(answer)}</td>
-      <td class="num"><span class="grade-pill">${point} point${point === 1 ? '' : 's'}</span></td>
+      <td class="num"><span class="grade-pill">${point === null ? 'Not answered' : `${point} point${point === 1 ? '' : 's'}`}</span></td>
     </tr>
   `).join('');
 
@@ -712,14 +709,17 @@ function renderReport() {
       </ul>
     `;
 
+  const scoreText = scoreDisplay(lastResult).toLowerCase();
   const recommendation =
-    riskBand === 'possible-dependence'
-      ? `<p>This is a <strong>positive AUDIT-C screen</strong> (score ${auditcScore} of 12, possible dependence). Complete the full 10-item AUDIT; a full-AUDIT score >= 20 or clinical features of dependence warrant referral to specialist alcohol services. A raised score is a prompt to assess further, not a diagnosis of dependence.</p>`
+    riskBand === ''
+      ? `<p>This screen is <strong>incomplete</strong> (score ${scoreText}), so no result is given. Answer the missing item(s) and re-score; do not reassure the patient on this result.</p>`
+    : riskBand === 'possible-dependence'
+      ? `<p>This is a <strong>positive AUDIT-C screen</strong> (score ${scoreText}, possible dependence). Complete the full 10-item AUDIT; a full-AUDIT score >= 20 or clinical features of dependence warrant referral to specialist alcohol services. A raised score is a prompt to assess further, not a diagnosis of dependence.</p>`
     : riskBand === 'higher'
-      ? `<p>This is a <strong>positive AUDIT-C screen</strong> (score ${auditcScore} of 12, higher risk). Deliver brief advice plus an offer of an extended brief intervention, and complete the full 10-item AUDIT to characterise risk.</p>`
+      ? `<p>This is a <strong>positive AUDIT-C screen</strong> (score ${scoreText}, higher risk). Deliver brief advice plus an offer of an extended brief intervention, and complete the full 10-item AUDIT to characterise risk.</p>`
     : riskBand === 'increasing'
-      ? `<p>This is a <strong>positive AUDIT-C screen</strong> (score ${auditcScore} of 12, increasing risk). Deliver brief structured advice on reducing consumption and complete the full 10-item AUDIT.</p>`
-      : `<p>This is a <strong>negative AUDIT-C screen</strong> (score ${auditcScore} of 12, lower risk). Reinforce the UK Chief Medical Officers' low-risk drinking guidance (<= 14 units/week, spread over 3 or more days). A low score does not exclude an alcohol problem where other concerns exist.</p>`;
+      ? `<p>This is a <strong>positive AUDIT-C screen</strong> (score ${scoreText}, increasing risk). Deliver brief structured advice on reducing consumption and complete the full 10-item AUDIT.</p>`
+      : `<p>This is a <strong>negative AUDIT-C screen</strong> (score ${scoreText}, lower risk). Reinforce the UK Chief Medical Officers' low-risk drinking guidance (<= 14 units/week, spread over 3 or more days). A low score does not exclude an alcohol problem where other concerns exist.</p>`;
 
   out.innerHTML = `
     <div class="report-card">
@@ -731,12 +731,12 @@ function renderReport() {
       <div class="risk-banner ${riskBandClass(riskBand)}">
         <div>
           <span class="risk-banner-label">AUDIT-C score</span>
-          <span class="risk-banner-value">${auditcScore} of 12</span>
+          <span class="risk-banner-value">${esc(scoreDisplay(lastResult))}</span>
         </div>
-        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(riskBandLabel(riskBand))}</span>
+        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(riskBandDisplay(lastResult))}</span>
       </div>
 
-      <p class="muted">Positive screen (AUDIT-C >= 5): <strong>${positiveScreen ? 'Yes' : 'No'}</strong></p>
+      <p class="muted">Positive screen (AUDIT-C >= 5): <strong>${positiveScreenLabel(positiveScreen)}</strong></p>
 
       <h3>Consumption items</h3>
       <table class="subscales">
@@ -770,13 +770,15 @@ function submitForm() {
   const _errors = validateForm();
   if (_errors.length > 0) return;
   const grade = calculateAuditcGrade(state);
-  const flaggedIssues = detectFlaggedIssues(state, grade.auditcScore);
+  const flaggedIssues = detectFlaggedIssues(state, grade.minimumScore);
   lastResult = {
     frequencyOfDrinkingPoint: grade.frequencyOfDrinkingPoint,
     typicalQuantityPoint: grade.typicalQuantityPoint,
     heavyEpisodeFrequencyPoint: grade.heavyEpisodeFrequencyPoint,
     auditcScore: grade.auditcScore,
+    minimumScore: grade.minimumScore,
     riskBand: grade.riskBand,
+    provisional: grade.provisional,
     positiveScreen: grade.positiveScreen,
     firedItems: grade.firedItems,
     flaggedIssues,

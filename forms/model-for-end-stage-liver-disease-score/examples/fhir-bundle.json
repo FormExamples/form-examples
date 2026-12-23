@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:model-for-end-stage-liver-disease-score",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:model-for-end-stage-liver-disease-score",
                   "code": "name",
                   "display": "Name"
                 }
@@ -259,7 +247,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Model For End Stage Liver Disease Score grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Bilirubin Mg Dl: 0.0; Creatinine Mg Dl: 0.0; Creatinine Adjusted: 0.0; Dialysis Rule Applied: True; Meld Score: 5; Mortality Band: low; Estimated Mortality Percent: 0.0"
+        "summary": "Bilirubin Mg Dl: 0.0; Creatinine Mg Dl: 0.0; Creatinine Adjusted: 0.0; Dialysis Rule Applied: True; Meld Score: 5; Mortality Band: low; Estimated Mortality Percent: 0.0"
       }
     },
     {

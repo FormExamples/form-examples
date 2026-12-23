@@ -205,8 +205,8 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="reba-score">REBA ${esc(row.rebaScore)}</span></td>
-      <td><span class="risk-badge ${riskClass(row.riskLevel)}">${esc(row.riskLevel)}</span></td>
+      <td><span class="reba-score">${row.rebaScore == null ? 'Incomplete' : `REBA ${esc(row.rebaScore)}`}</span></td>
+      <td><span class="risk-badge ${riskClass(row.riskLevel)}">${esc(row.riskLevel || 'Incomplete')}</span></td>
       <td>${esc(row.occupation)}</td>
       <td>
         <span class="pain-cell">

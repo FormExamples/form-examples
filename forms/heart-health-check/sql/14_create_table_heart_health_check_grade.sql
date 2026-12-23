@@ -5,9 +5,9 @@ CREATE TABLE heart_health_check.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES heart_health_check.assessment(id) ON DELETE CASCADE,
-    risk_category VARCHAR(20) NOT NULL DEFAULT 'draft'
-        CHECK (risk_category IN ('draft', 'low', 'moderate', 'high')),
-    ten_year_risk_percent NUMERIC(5, 1) NOT NULL DEFAULT 0
+    risk_category VARCHAR(20) NOT NULL DEFAULT ''
+        CHECK (risk_category IN ('low', 'moderate', 'high', '')),
+    ten_year_risk_percent NUMERIC(5, 1)
         CHECK (ten_year_risk_percent >= 0 AND ten_year_risk_percent <= 100),
     heart_age SMALLINT
         CHECK (heart_age IS NULL OR (heart_age >= 0 AND heart_age <= 150)),
@@ -24,9 +24,9 @@ COMMENT ON TABLE heart_health_check.grade IS
 COMMENT ON COLUMN heart_health_check.grade.assessment_id IS
     'Foreign key to the parent assessment (unique, enforcing 1:1).';
 COMMENT ON COLUMN heart_health_check.grade.risk_category IS
-    'Risk classification: draft, low, moderate, or high.';
+    'Risk classification: low, moderate, or high. Empty when the form gives none.';
 COMMENT ON COLUMN heart_health_check.grade.ten_year_risk_percent IS
-    'Estimated 10-year cardiovascular disease risk percentage.';
+    'Estimated 10-year cardiovascular disease risk percentage. Null when the form gives none.';
 COMMENT ON COLUMN heart_health_check.grade.heart_age IS
     'Estimated heart age in years.';
 COMMENT ON COLUMN heart_health_check.grade.graded_at IS

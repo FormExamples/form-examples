@@ -11,7 +11,7 @@
  * without translation. `clinical-only` is reported when endoscopy has not been
  * performed and the clinical score is non-zero.
  *
- * @typedef {'low' | 'intermediate' | 'high' | 'clinical-only'} RiskBand
+ * @typedef {'' | 'low' | 'intermediate' | 'high' | 'clinical-only'} RiskBand
  */
 
 /**
@@ -31,7 +31,7 @@
  * @property {string} patientIdentifier      - local patient identifier
  * @property {string} patientName            - "Surname, Given" display name
  * @property {CareSetting} careSetting        - where the assessment was performed
- * @property {number} clinicalRockallScore   - pre-endoscopy (clinical) score 0-7
+ * @property {number | null} clinicalRockallScore   - pre-endoscopy (clinical) score 0-7
  * @property {number | null} fullRockallScore - full post-endoscopy score 0-11, or null
  * @property {RiskBand} riskBand             - derived risk band
  * @property {boolean} escalationFlag        - true when high mortality / rebleeding risk

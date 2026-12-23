@@ -104,18 +104,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:psychiatry-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:psychiatry-assessment",
                   "code": "name",
                   "display": "Name"
                 }
@@ -271,7 +259,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Psychiatry Assessment grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Gaf Score: 5; Gaf Category: superior-functioning; Symptom Severity: minimal; Functional Impairment: minimal; Risk Classification: low"
+        "summary": "Gaf Score: 5; Gaf Rationale: Example Gaf Rationale; Gaf Category: superior-functioning; Symptom Severity: minimal; Functional Impairment: minimal; Risk Classification: low"
       }
     },
     {

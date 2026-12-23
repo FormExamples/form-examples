@@ -120,7 +120,7 @@ export interface OksSection {
   oksWashingAndDrying: number | null;
   oksTransport: number | null;
   oksWalkingDistance: number | null;
-  oksPainSittingOrLying: number | null;
+  oksStandingFromChair: number | null;
   oksLimping: number | null;
   oksKneeling: number | null;
   oksNightPainFrequency: number | null;
@@ -136,7 +136,7 @@ export const OKS_ITEM_KEYS: (keyof OksSection)[] = [
   'oksWashingAndDrying',
   'oksTransport',
   'oksWalkingDistance',
-  'oksPainSittingOrLying',
+  'oksStandingFromChair',
   'oksLimping',
   'oksKneeling',
   'oksNightPainFrequency',
@@ -272,7 +272,13 @@ export interface KneeReplacementSurgeryEvaluation {
 /** The engine's output, mirroring the knee_replacement_surgery_evaluation_grade table. */
 export interface GradingResult {
   oksItemScores: Record<string, number | null>;
-  oksTotal: number;
+  /** The total, or null until all 12 items are answered. */
+  oksTotal: number | null;
+  /** The total if every unanswered item had the best answer. */
+  oksHighestPossible: number;
+  oksItemsAnswered: number;
+  /** The band is a minimum because items are unanswered. */
+  provisional: boolean;
   computedOksCategory: OksCategory;
   finalOksCategory: OksCategory;
   maxKellgrenLawrenceGrade: number | null;
@@ -290,7 +296,7 @@ export interface EvaluationRow {
   patient: string;
   nhs: string;
   kneeSide: string;
-  oksTotal: number;
+  oksTotal: number | null;
   oksCategory: OksCategory;
   candidacy: Candidacy;
   clinician: string;

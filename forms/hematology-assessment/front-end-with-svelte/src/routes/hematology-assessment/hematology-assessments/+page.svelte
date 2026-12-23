@@ -12,7 +12,7 @@
     (value: unknown, row: DataGridRow): string =>
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
-  import { abnormalityLevelLabel } from '#lib/engine/utils.js';
+  import { abnormalityResultLabel } from '#lib/engine/utils.js';
   import type { AbnormalityLevel } from '#lib/engine/types.js';
 
   let levelFilter = $state('');
@@ -61,11 +61,12 @@
       id: 'abnormalityLevel',
       header: 'Classification',
       sortable: true,
-      format: fmt((v: string) => abnormalityLevelLabel(v as AbnormalityLevel))
+      format: (value, row) =>
+        abnormalityResultLabel(value as AbnormalityLevel, row.provisional === true)
     },
     {
       id: 'abnormalityScore',
-      header: 'Score',
+      header: 'Worst deviation',
       sortable: true,
       format: fmt((v: number) => `${v}%`)
     },
@@ -99,7 +100,7 @@
     <div>
       <h1 class="text-2xl font-bold text-base-content">Hematology clinician dashboard</h1>
       <p class="mt-1 text-sm text-base-content/70">
-        Composite abnormality classification and score for assessed patients, computed by the shared
+        Abnormality level and worst laboratory result for assessed patients, computed by the shared
         engine. Select a row to open the assessment.
       </p>
     </div>
@@ -122,7 +123,7 @@
         <option value="moderateAbnormality">Moderate Abnormality</option>
         <option value="severeAbnormality">Severe Abnormality</option>
         <option value="critical">Critical</option>
-        <option value="draft">Draft</option>
+        <option value="draft">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">

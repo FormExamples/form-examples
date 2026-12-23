@@ -78,3 +78,27 @@ export function gradeCompleteness(r: MicrobiologyCultureResult): {
   const reportCompletenessPercent = Math.round((presentCount / sections.length) * 100);
   return { reportCompletenessPercent, firedRules };
 }
+
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems: { label: string; recorded: (r: MicrobiologyCultureResult) => boolean }[] = [
+  {
+    label: 'specimen condition',
+    recorded: (r) => r.specimenCondition !== ''
+  },
+  {
+    label: 'culture result',
+    recorded: (r) => r.cultureResult !== ''
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/** Labels of the items still to be recorded before the report can support a normal result. */
+export function missingForConclusion(r: MicrobiologyCultureResult): string[] {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}

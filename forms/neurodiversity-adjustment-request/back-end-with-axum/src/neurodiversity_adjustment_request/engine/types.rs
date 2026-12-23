@@ -204,8 +204,11 @@ pub struct Flag {
 pub struct GradingResult {
     /// Axis A — Equality Act 2010 eligibility.
     pub eligibility_band: String,
-    /// Axis B — impact / wellbeing risk.
+    /// Axis B — impact / wellbeing risk; empty while it cannot be judged.
     pub impact_band: String,
+    /// Whether the impact band is provisional ("at least"): the current impact is
+    /// not answered, and could still raise it.
+    pub provisional: bool,
     /// Axis C — request completeness (0–100, weighted).
     pub completeness_percent: i32,
     /// Axis D — handling priority.

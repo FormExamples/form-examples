@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:echocardiogram-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:echocardiogram-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -629,18 +617,6 @@
               ]
             },
             "valueString": "Normal transthoracic echocardiogram."
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:echocardiogram-test-result",
-                  "code": "reporting_category",
-                  "display": "Reporting Category"
-                }
-              ]
-            },
-            "valueString": "General"
           },
           {
             "code": {

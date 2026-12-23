@@ -1,5 +1,5 @@
 import type { BurdenBand, CareSetting, ReviewData, ReviewStatus } from '#lib/engine/types.js';
-import { calculateReview } from '#lib/engine/structured-medication-review-grader.js';
+import { calculateSmrGrade } from '#lib/engine/structured-medication-review-grader.js';
 import { detectFlaggedIssues } from '#lib/engine/flagged-issues.js';
 import { createDefaultReview } from '#lib/stores/assessment.svelte.js';
 
@@ -533,7 +533,7 @@ export const sampleReviews: SampleReview[] = [
 
 /** Dashboard rows derived by running the shared engine over each sample. */
 export const sampleReviewRows: DashboardRow[] = sampleReviews.map((s) => {
-  const g = calculateReview(s.data);
+  const g = calculateSmrGrade(s.data);
   const flags = detectFlaggedIssues(s.data, g).length;
   return {
     id: s.id,

@@ -466,13 +466,20 @@
             "priority": "medium",
             "description": "No lowest T-score was recorded; the WHO densitometric classification cannot be derived.",
             "suggestedAction": "Record the lowest (most negative) T-score across the measured skeletal sites."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: lowest T-score or WHO classification.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }
     },
     {
-      "name": "no-quantitative-finding-inconclusive",
-      "description": "No lowest T-score was ever recorded — the WHO classification cannot be derived, so the study is inconclusive rather than assumed normal, and the missing-measurement flag fires.",
+      "name": "no-quantitative-finding-result-withheld",
+      "description": "No lowest T-score or WHO classification was recorded, so the result is withheld rather than assumed normal, and the missing-measurement and incomplete-report flags fire.",
       "state": {
         "reportingClinician": "",
         "originatingRequestReference": "DEXA-REQ-100913",
@@ -503,26 +510,26 @@
         "signed": false
       },
       "expected": {
-        "resultClassification": "inconclusive",
-        "abnormalitySeverity": "none",
-        "reportingCategory": "indeterminate",
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
         "reportCompletenessPercent": 20,
-        "followUpUrgency": "recommended",
-        "targetTimeframe": "within 3 months",
-        "recommendedAction": "Recommend a repeat or alternative-site DEXA to resolve the inconclusive study.",
-        "recommendation": "further-imaging",
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
         "firedRules": [
           {
-            "ruleId": "R-CLASS-INCONCLUSIVE-03",
+            "ruleId": "R-CLASS-INCOMPLETE-01",
             "axis": "classification",
-            "category": "no-quantitative-finding",
-            "description": "No lowest T-score / WHO classification was recorded; classified as inconclusive."
+            "category": "incomplete-report",
+            "description": "No abnormality is recorded, but the report is incomplete; result classification withheld."
           },
           {
-            "ruleId": "R-SEV-NONE-02",
+            "ruleId": "R-SEV-INCOMPLETE-01",
             "axis": "severity",
-            "category": "inconclusive",
-            "description": "Inconclusive study; abnormality severity not established."
+            "category": "incomplete-report",
+            "description": "No finding that grades severity is recorded, but the report is incomplete; severity withheld."
           },
           {
             "ruleId": "R-COMP-HISTORY-01",
@@ -549,10 +556,10 @@
             "description": "Mandatory report section missing: impression."
           },
           {
-            "ruleId": "R-FU-RECOMMENDED-02",
+            "ruleId": "R-FU-INCOMPLETE-01",
             "axis": "follow-up",
-            "category": "inconclusive",
-            "description": "Inconclusive study; repeat or alternative assessment recommended."
+            "category": "incomplete-report",
+            "description": "No escalation rule fired, but the report is incomplete; follow-up advice withheld."
           }
         ],
         "flags": [
@@ -569,6 +576,111 @@
             "priority": "medium",
             "description": "No lowest T-score was recorded; the WHO densitometric classification cannot be derived.",
             "suggestedAction": "Record the lowest (most negative) T-score across the measured skeletal sites."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: lowest T-score or WHO classification; impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-result-withheld",
+      "description": "A preliminary report saved part-way: lowest T-score or WHO classification and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing.",
+      "state": {
+        "reportingClinician": "Dr Elena Vasquez",
+        "originatingRequestReference": "DEXA-REQ-100221",
+        "reportStatus": "preliminary",
+        "performedDate": "2026-06-24",
+        "reportedDate": "2026-06-25",
+        "scanRegion": "hip-and-spine",
+        "examinationAdequacy": "adequate",
+        "clinicalHistory": "Routine post-menopausal bone health screening",
+        "lumbarSpineTScore": -0.3,
+        "lumbarSpineZScore": 0.1,
+        "femoralNeckTScore": -0.5,
+        "femoralNeckZScore": -0.1,
+        "totalHipTScore": -0.4,
+        "lowestTScore": null,
+        "boneMineralDensityGCm2": 1.05,
+        "whoClassification": "",
+        "fraxMajorFracturePercent": 4.2,
+        "fraxHipFracturePercent": 0.6,
+        "vertebralFractureIdentified": false,
+        "comparisonWithPrevious": "No prior study available",
+        "percentChangeSincePrevious": null,
+        "impression": "",
+        "recommendedFollowUp": "Routine surveillance per national screening interval",
+        "criticalResultCommunicated": false,
+        "reportedTo": "",
+        "clinicianNotes": "",
+        "signed": false
+      },
+      "expected": {
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
+        "reportCompletenessPercent": 60,
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-INCOMPLETE-01",
+            "axis": "classification",
+            "category": "incomplete-report",
+            "description": "No abnormality is recorded, but the report is incomplete; result classification withheld."
+          },
+          {
+            "ruleId": "R-SEV-INCOMPLETE-01",
+            "axis": "severity",
+            "category": "incomplete-report",
+            "description": "No finding that grades severity is recorded, but the report is incomplete; severity withheld."
+          },
+          {
+            "ruleId": "R-COMP-FINDINGS-01",
+            "axis": "completeness",
+            "category": "findings",
+            "description": "Mandatory report section missing: quantitative findings (lowest T-score / WHO classification)."
+          },
+          {
+            "ruleId": "R-COMP-IMPRESSION-01",
+            "axis": "completeness",
+            "category": "impression",
+            "description": "Mandatory report section missing: impression."
+          },
+          {
+            "ruleId": "R-FU-INCOMPLETE-01",
+            "axis": "follow-up",
+            "category": "incomplete-report",
+            "description": "No escalation rule fired, but the report is incomplete; follow-up advice withheld."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-MISSING-IMPRESSION-001",
+            "category": "missing-impression",
+            "priority": "medium",
+            "description": "No impression / conclusion has been recorded.",
+            "suggestedAction": "Add an impression that answers the clinical question."
+          },
+          {
+            "flagId": "F-MISSING-MEASUREMENT-001",
+            "category": "missing-measurement",
+            "priority": "medium",
+            "description": "No lowest T-score was recorded; the WHO densitometric classification cannot be derived.",
+            "suggestedAction": "Record the lowest (most negative) T-score across the measured skeletal sites."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: lowest T-score or WHO classification; impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }

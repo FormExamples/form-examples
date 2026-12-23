@@ -317,8 +317,8 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="esas-total">${esc(row.esasTotal)}/100</span></td>
-      <td><span class="severity-badge ${severityClass(row.severityBand)}">${esc(row.severityBand)}</span></td>
+      <td><span class="esas-total">${row.esasTotal === null ? 'Incomplete' : `${esc(row.esasTotal)}/90`}</span></td>
+      <td><span class="severity-badge ${severityClass(row.severityBand)}">${esc(row.severityBand || 'Incomplete')}</span></td>
       <td>
         <span class="diagnosis-badge ${diagnosisClass(row.diagnosisCategory)}">${esc(row.diagnosisCategory)}</span>
         <span class="diagnosis-detail" title="${esc(row.primaryDiagnosis)}">${esc(row.primaryDiagnosis)}</span>

@@ -669,7 +669,7 @@ CREATE TABLE cataract_diagnostic_evaluation.cataract_diagnostic_evaluation_grade
     cataract_diagnostic_evaluation_grade_id UUID NOT NULL
         REFERENCES cataract_diagnostic_evaluation.cataract_diagnostic_evaluation_grade(id) ON DELETE CASCADE,
     flag_id VARCHAR(50) NOT NULL,
-    category VARCHAR(40) NOT NULL DEFAULT ''
+    category VARCHAR(50) NOT NULL DEFAULT ''
         CHECK (category IN (
             'competing-pathology-suspected',
             'raised-iop',

@@ -8,7 +8,7 @@
 //! working and must be acted on promptly.
 
 use super::types::{Flag, NeurodiversityAdjustmentReview};
-use super::utils::any_not_working;
+use super::utils::{any_not_working, unanswered_wellbeing_items};
 
 fn priority_order(priority: &str) -> u8 {
     match priority {
@@ -111,6 +111,20 @@ pub fn detect_flags(r: &NeurodiversityAdjustmentReview, completeness_percent: i3
             description: "Mandatory review sections are missing.".to_string(),
             suggested_action:
                 "Complete the effectiveness ratings, worker feedback, and next review date."
+                    .to_string(),
+        });
+    }
+
+    // ─── wellbeing questions unanswered ───
+    let unanswered = unanswered_wellbeing_items(r);
+    if !unanswered.is_empty() {
+        flags.push(Flag {
+            flag_id: "F-WELLBEING-UNANSWERED-001".to_string(),
+            category: "incomplete-review".to_string(),
+            priority: "medium".to_string(),
+            description: format!("Not yet answered: {}.", unanswered.join(", ")),
+            suggested_action:
+                "Ask the worker; the wellbeing risk is not judged until these are answered."
                     .to_string(),
         });
     }

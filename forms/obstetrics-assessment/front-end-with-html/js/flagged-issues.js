@@ -1,3 +1,5 @@
+import { unansweredRiskQuestions } from './rules.js';
+
 // Flagged-issue detection. Independent of the NG201 risk stratification,
 // this module raises clinician-facing flags for safeguarding, mental
 // health, screening abnormalities, fetal concerns, prophylaxis indications,
@@ -22,7 +24,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-MH-001',
       category: 'Mental Health',
       message: 'Self-harm or suicidal ideation disclosed - urgent perinatal mental health referral.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -31,7 +33,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-SAFEGUARD-001',
       category: 'Safeguarding',
       message: 'Domestic abuse disclosed - follow local safeguarding pathway.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -40,7 +42,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-SAFEGUARD-002',
       category: 'Safeguarding',
       message: 'Safeguarding concerns identified - refer to safeguarding midwife.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -50,7 +52,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-FETAL-001',
       category: 'Fetal Assessment',
       message: 'Reduced fetal movements - requires same-day assessment.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -271,7 +273,7 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-FGM-001',
       category: 'Safeguarding',
-      message: 'FGM disclosed - mandatory reporting and specialist FGM clinic referral.',
+      message: 'FGM disclosed - specialist FGM clinic referral; a duty to report to the police applies if she is under 18.',
       priority: 'high'
     });
   }
@@ -353,8 +355,20 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // ─── Unanswered risk questions ────────────────────────────
+  const unanswered = unansweredRiskQuestions(data);
+  if (unanswered.length > 0) {
+    const total = unanswered.reduce((n, u) => n + u.count, 0);
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: `${total} risk question${total === 1 ? '' : 's'} unanswered - ${unanswered.map((u) => `${u.section}: ${u.count}`).join(', ')}.`,
+      priority: 'medium'
+    });
+  }
+
+  // Sort: critical > high > medium > low
+  const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

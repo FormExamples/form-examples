@@ -57,6 +57,8 @@ Airway management is the single most critical safety domain in anaesthesia. Fail
 | FLAG-ANTICOAG-001 | Anticoagulation | On anticoagulants: {type} | High | Anticoagulants = yes |
 | FLAG-HAEM-001 | Haematological | Bleeding disorder reported | High | Bleeding disorder = yes |
 | FLAG-SICKLE-001 | Haematological | Sickle cell disease - avoid hypoxia, hypothermia, dehydration | High | Sickle cell disease = yes |
+| FLAG-VTE-001 | Haematological | Personal history of DVT/PE - review VTE prophylaxis plan | High | Personal clot history = yes |
+| FLAG-VTE-002 | Haematological | Family history of DVT/PE - consider thrombophilia screening | Medium | Family clot history = yes and no personal history |
 
 **Clinical Context:**
 - **FLAG-ANTICOAG-001** is one of the most operationally important flags. Anticoagulant management requires:
@@ -67,6 +69,14 @@ Airway management is the single most critical safety domain in anaesthesia. Fail
   - INR/anti-Xa level checking if appropriate
 - **FLAG-HAEM-001** Bleeding disorders require haematology input for factor replacement planning, desmopressin consideration, and surgical haemostasis strategy.
 - **FLAG-SICKLE-001** The specific perioperative precautions listed (avoid hypoxia, hypothermia, dehydration) are evidence-based interventions to prevent sickle cell crisis.
+
+### Cognitive, Infection Control and Completeness Flags
+
+| Flag ID | Category | Message | Priority | Trigger |
+|---------|----------|---------|----------|---------|
+| FLAG-COGNITIVE-001 | Cognitive | Dementia diagnosis - assess capacity to consent; involve family/advocate | High | Dementia diagnosis = yes |
+| FLAG-INFECTION-001 | Infection Control | History of MRSA/MSSA - screen and isolate per local policy | Medium | MRSA or MSSA history = yes |
+| FLAG-INCOMPLETE-001 | Incomplete | {N} scored questions not answered: {names} | Medium | Any scored question unanswered |
 
 ### Malignant Hyperthermia and Anaesthetic History Flags
 

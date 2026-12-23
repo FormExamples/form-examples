@@ -12,7 +12,8 @@ each prompts escalation and senior review.
 PEWS is a screening and monitoring aid, **not** a diagnosis. It standardizes the
 recognition of the deteriorating child so that concern is escalated early and
 consistently. This design follows the concept of the UK **national Paediatric
-Early Warning System (PEWS)** chart, which is **age-banded** because a heart or
+Early Warning System (PEWS)** chart, but its age bands, scores and thresholds are
+**the form's own, not the national chart's**. Both are **age-banded** because a heart or
 respiratory rate that is normal for a neonate is dangerously abnormal for a
 teenager, and vice versa. Age-banding is therefore central to every parameter
 score.
@@ -76,10 +77,15 @@ above or below the range scores **1**, **2**, or **3**.
 
 - **Single parameter = 3** — any one parameter scoring 3 triggers urgent review
   (at least medium escalation) regardless of the total.
-- **Nurse concern** — documented concern by any member of staff is an escalation
-  trigger in its own right.
-- **Parent / carer concern** — documented concern by a parent or carer is an
-  escalation trigger in its own right; it must be recorded and acted upon.
+- **Nurse concern** — documented concern by any member of staff triggers urgent
+  review (at least medium escalation) regardless of the total.
+- **Parent / carer concern** — documented concern by a parent or carer triggers
+  urgent review (at least medium escalation) regardless of the total; it must be
+  recorded and acted upon.
+
+**Incomplete sets.** The score needs the age band and all seven parameters. While
+one is missing, a routine band is withheld and shown as "Incomplete", with no
+total. A higher band already reached is shown as provisional ("at least").
 
 ## Assessment steps
 

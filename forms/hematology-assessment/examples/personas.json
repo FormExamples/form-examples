@@ -5,11 +5,11 @@
   "flagsArgs": [
     "state"
   ],
-  "note": "calculateAbnormality() returns abnormalityLevel 'draft' with an empty firedRules array when fewer than 3 of the 18 scored numeric lab values are answered; all three personas below answer 18/18 so this never triggers. The composite abnormalityScore is the average of each answered value's normalised deviation from its reference range (0 in range, capped at 1.0 at or beyond the severe threshold), rounded to a 0-100 percentage: 0 normal, 1-20 mild, 21-50 moderate, 51-75 severe, 76-100 critical.",
+  "note": "calculateAbnormality() grades the entered results by the worst one: a high-concern rule is critical, otherwise the largest deviation from the reference range (1-20 mild, 21-50 moderate, 51-100 severe). Without hemoglobin, white cells and platelets a normal level is withheld (draft) and a higher one is provisional.",
   "personas": [
     {
       "name": "Normal complete blood count and coagulation panel",
-      "description": "All 18 scored values (blood count, coagulation, iron studies) fall within their reference ranges, so every deviation is 0 and the composite abnormalityScore is 0 - Normal. Three low-concern audit rules fire to record that each panel (blood count, coagulation, iron studies) was checked and found normal (HEM-016, HEM-017, HEM-018); no flags fire.",
+      "description": "All 18 results are inside their reference ranges: Normal. HEM-016, HEM-017 and HEM-018 record that each panel was checked. No flags.",
       "state": {
         "patientInformation": {
           "patientName": "Elena Vasquez",
@@ -62,25 +62,28 @@
       },
       "expected": {
         "abnormalityLevel": "normal",
+        "provisional": false,
         "abnormalityScore": 0,
+        "worstResult": "",
         "answeredCount": 18,
+        "missingItems": [],
         "firedRules": [
           {
             "id": "HEM-016",
             "category": "Blood Count",
-            "description": "All blood count values within normal range",
+            "description": "All entered blood count results within the reference range",
             "concernLevel": "low"
           },
           {
             "id": "HEM-017",
             "category": "Coagulation",
-            "description": "All coagulation studies within normal range",
+            "description": "All entered coagulation results within the reference range",
             "concernLevel": "low"
           },
           {
             "id": "HEM-018",
             "category": "Iron Studies",
-            "description": "Iron studies within normal range",
+            "description": "All entered iron results within the reference range",
             "concernLevel": "low"
           }
         ],
@@ -88,8 +91,8 @@
       }
     },
     {
-      "name": "Iron-deficiency anaemia, moderate abnormality",
-      "description": "Moderate anaemia (haemoglobin 8.0 g/dL) with microcytosis (MCV 65 fL) and severely depleted ferritin (8 ng/mL) with low transferrin saturation (10%) - a classic iron-deficiency picture. White cells and platelets are normal, and the full coagulation panel is normal. The composite abnormalityScore lands at 25 (Moderate Abnormality). Five rules fire: three medium (moderate anaemia, microcytosis, depleted ferritin) and two low (coagulation panel normal, elevated RDW/anisocytosis). One medium flag fires for the iron-deficiency pattern (low ferritin with low transferrin saturation).",
+      "name": "Iron-deficiency anaemia, severe deviation",
+      "description": "Hemoglobin 8.0 g/dL deviates by (12-8)/(12-6) = 67. Ferritin 8 ng/mL deviates by (20-8)/(20-5) = 80, the worst result, so the level is Severe. No critical limit is crossed. One medium flag for the iron-deficiency pattern.",
       "state": {
         "patientInformation": {
           "patientName": "Marcus Ionescu",
@@ -143,9 +146,12 @@
         }
       },
       "expected": {
-        "abnormalityLevel": "moderateAbnormality",
-        "abnormalityScore": 25,
+        "abnormalityLevel": "severeAbnormality",
+        "provisional": false,
+        "abnormalityScore": 80,
+        "worstResult": "Ferritin",
         "answeredCount": 18,
+        "missingItems": [],
         "firedRules": [
           {
             "id": "HEM-006",
@@ -168,7 +174,7 @@
           {
             "id": "HEM-017",
             "category": "Coagulation",
-            "description": "All coagulation studies within normal range",
+            "description": "All entered coagulation results within the reference range",
             "concernLevel": "low"
           },
           {
@@ -182,7 +188,7 @@
           {
             "id": "FLAG-IRON-001",
             "category": "Iron Studies",
-            "message": "Iron deficiency pattern - low ferritin with low transferrin saturation.",
+            "message": "Iron deficiency pattern - low ferritin with low transferrin saturation",
             "priority": "medium"
           }
         ]
@@ -190,7 +196,7 @@
     },
     {
       "name": "Pancytopenia with suspected DIC and blast cells, critical",
-      "description": "Severe anaemia (haemoglobin 5.5 g/dL), severe thrombocytopenia (platelets 15) and leukopenia (WBC 2.0) together meet the pancytopenia pattern; a critically elevated INR (4.5) with severely low fibrinogen (80 mg/dL) and a severely elevated D-dimer (6.0 mg/L) indicates suspected DIC, compounded by a markedly prolonged aPTT (70s); ferritin is markedly elevated (1200 ng/mL); the blood film shows blasts suspicious for acute leukaemia; both the sickle cell and thalassaemia screens are positive; a prior transfusion reaction is documented; and the clinician has flagged urgency level 5. The composite abnormalityScore is 77 - Critical. Ten rules fire (four high, five medium, one low) and ten flags fire (six high, four medium).",
+      "description": "Hemoglobin 5.5, platelets 15, INR 4.5 and fibrinogen 80 each cross a critical limit: Critical. Hemoglobin is the first result at 100. White cells 2.0 with the other two lines low is pancytopenia.",
       "state": {
         "patientInformation": {
           "patientName": "Grace Okonkwo",
@@ -249,8 +255,11 @@
       },
       "expected": {
         "abnormalityLevel": "critical",
-        "abnormalityScore": 77,
+        "provisional": false,
+        "abnormalityScore": 100,
+        "worstResult": "Hemoglobin",
         "answeredCount": 18,
+        "missingItems": [],
         "firedRules": [
           {
             "id": "HEM-001",
@@ -303,7 +312,7 @@
           {
             "id": "HEM-015",
             "category": "Blood Count",
-            "description": "Blood count dimension score above 60% - multiple abnormalities",
+            "description": "Two or more of hemoglobin, white cells and platelets out of range",
             "concernLevel": "medium"
           },
           {
@@ -317,61 +326,249 @@
           {
             "id": "FLAG-CBC-001",
             "category": "Blood Count",
-            "message": "Pancytopenia detected - all three cell lines depressed, urgent hematology review.",
+            "message": "Pancytopenia detected - all three cell lines depressed, urgent hematology review",
             "priority": "high"
           },
           {
             "id": "FLAG-COAG-001",
             "category": "Coagulation",
-            "message": "Low fibrinogen with elevated D-dimer - DIC workup recommended.",
+            "message": "Low fibrinogen with elevated D-dimer - DIC workup recommended",
             "priority": "high"
           },
           {
             "id": "FLAG-COAG-002",
             "category": "Coagulation",
-            "message": "Markedly prolonged aPTT (>60s) - evaluate for factor deficiency or lupus anticoagulant.",
+            "message": "Markedly prolonged aPTT (>60s) - evaluate for factor deficiency or lupus anticoagulant",
             "priority": "high"
           },
           {
             "id": "FLAG-COAG-003",
             "category": "Coagulation",
-            "message": "Severely elevated D-dimer (>5.0 mg/L) - consider PE/DVT workup.",
+            "message": "Severely elevated D-dimer (>5.0 mg/L) - consider PE/DVT workup",
             "priority": "high"
           },
           {
             "id": "FLAG-IRON-002",
             "category": "Iron Studies",
-            "message": "Markedly elevated ferritin (>1000 ng/mL) - evaluate for hemochromatosis or secondary overload.",
+            "message": "Markedly elevated ferritin (>1000 ng/mL) - evaluate for hemochromatosis or secondary overload",
             "priority": "high"
           },
           {
             "id": "FLAG-CLIN-001",
             "category": "Clinical",
-            "message": "High urgency level indicated - expedited specialist review required.",
+            "message": "High urgency level indicated - expedited specialist review required",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-CBC-004",
+            "category": "Blood Count",
+            "message": "Hemoglobin 5.5 g/dL (<7) - severe anemia, urgent review",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-CBC-005",
+            "category": "Blood Count",
+            "message": "Platelets 15 x10^9/L (<20) - bleeding risk, urgent review",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-COAG-004",
+            "category": "Coagulation",
+            "message": "INR 4.5 (>4.0) - bleeding risk, urgent review",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-COAG-005",
+            "category": "Coagulation",
+            "message": "Fibrinogen 80 mg/dL (<100) - bleeding risk, urgent review",
             "priority": "high"
           },
           {
             "id": "FLAG-FILM-001",
             "category": "Blood Film",
-            "message": "Abnormal cell morphology reported on peripheral blood film - review recommended.",
+            "message": "Abnormal cell morphology reported on peripheral blood film - review recommended",
             "priority": "medium"
           },
           {
             "id": "FLAG-HGB-001",
             "category": "Hemoglobinopathy",
-            "message": "Positive sickle cell screen - confirmatory testing recommended.",
+            "message": "Positive sickle cell screen - confirmatory testing recommended",
             "priority": "medium"
           },
           {
             "id": "FLAG-HGB-002",
             "category": "Hemoglobinopathy",
-            "message": "Positive thalassemia screen - genetic counseling may be indicated.",
+            "message": "Positive thalassemia screen - genetic counseling may be indicated",
             "priority": "medium"
           },
           {
             "id": "FLAG-TRANS-001",
             "category": "Transfusion",
-            "message": "Previous transfusion reactions reported - special precautions needed.",
+            "message": "Previous transfusion reactions reported - special precautions needed",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hemoglobin 5 g/dL among normal results",
+      "description": "WHO grades hemoglobin below 8.0 g/dL as severe anemia in adults. Seventeen normal results must not hide it: Critical by HEM-001, with a high flag.",
+      "state": {
+        "patientInformation": {
+          "patientName": "Ines Duarte",
+          "dateOfBirth": "1990-06-12",
+          "medicalRecordNumber": "MRN-90117",
+          "referringPhysician": "Dr. Adeyemi",
+          "clinicalIndication": "Routine annual blood count",
+          "specimenDate": "2026-08-20",
+          "specimenType": "venous-blood"
+        },
+        "bloodCountAnalysis": {
+          "hemoglobin": 5,
+          "hematocrit": 44,
+          "redBloodCellCount": 5,
+          "whiteBloodCellCount": 6.5,
+          "plateletCount": 250,
+          "meanCorpuscularVolume": 90,
+          "meanCorpuscularHemoglobin": 30,
+          "redCellDistributionWidth": 13
+        },
+        "coagulationStudies": {
+          "prothrombinTime": 12,
+          "inr": 1,
+          "activatedPartialThromboplastinTime": 30,
+          "fibrinogen": 300,
+          "dDimer": 0.2,
+          "bleedingTime": null
+        },
+        "ironStudies": {
+          "serumIron": 100,
+          "totalIronBindingCapacity": 300,
+          "transferrinSaturation": 30,
+          "serumFerritin": 100,
+          "reticulocyteCount": 1
+        },
+        "peripheralBloodFilm": {
+          "abnormalCellMorphology": "none"
+        },
+        "hemoglobinopathyScreening": {
+          "sickleCellScreen": "negative",
+          "thalassemiaScreen": "negative"
+        },
+        "transfusionHistory": {
+          "transfusionReactions": "none"
+        },
+        "clinicalReview": {
+          "urgencyLevel": 1,
+          "clinicalSummary": "No abnormal findings; routine follow-up in 12 months."
+        }
+      },
+      "expected": {
+        "abnormalityLevel": "critical",
+        "provisional": false,
+        "abnormalityScore": 100,
+        "worstResult": "Hemoglobin",
+        "answeredCount": 18,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "HEM-001",
+            "category": "Blood Count",
+            "description": "Critical hemoglobin level (<7 g/dL) - severe anemia",
+            "concernLevel": "high"
+          },
+          {
+            "id": "HEM-017",
+            "category": "Coagulation",
+            "description": "All entered coagulation results within the reference range",
+            "concernLevel": "low"
+          },
+          {
+            "id": "HEM-018",
+            "category": "Iron Studies",
+            "description": "All entered iron results within the reference range",
+            "concernLevel": "low"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-CBC-004",
+            "category": "Blood Count",
+            "message": "Hemoglobin 5 g/dL (<7) - severe anemia, urgent review",
+            "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Partly answered: no white cells or platelets",
+      "description": "Hemoglobin 10.5 deviates by (12-10.5)/6 = 25 and hematocrit 33 by 3/16 = 19: at least Moderate, and provisional because white cells and platelets are missing.",
+      "state": {
+        "patientInformation": {
+          "patientName": "Colin Webb",
+          "dateOfBirth": "1990-06-12",
+          "medicalRecordNumber": "MRN-90233",
+          "referringPhysician": "Dr. Adeyemi",
+          "clinicalIndication": "Routine annual blood count",
+          "specimenDate": "2026-08-20",
+          "specimenType": "venous-blood"
+        },
+        "bloodCountAnalysis": {
+          "hemoglobin": 10.5,
+          "hematocrit": 33,
+          "redBloodCellCount": null,
+          "whiteBloodCellCount": null,
+          "plateletCount": null,
+          "meanCorpuscularVolume": null,
+          "meanCorpuscularHemoglobin": null,
+          "redCellDistributionWidth": null
+        },
+        "coagulationStudies": {
+          "prothrombinTime": null,
+          "inr": null,
+          "activatedPartialThromboplastinTime": null,
+          "fibrinogen": null,
+          "dDimer": null,
+          "bleedingTime": null
+        },
+        "ironStudies": {
+          "serumIron": null,
+          "totalIronBindingCapacity": null,
+          "transferrinSaturation": null,
+          "serumFerritin": null,
+          "reticulocyteCount": null
+        },
+        "peripheralBloodFilm": {
+          "abnormalCellMorphology": "none"
+        },
+        "hemoglobinopathyScreening": {
+          "sickleCellScreen": "negative",
+          "thalassemiaScreen": "negative"
+        },
+        "transfusionHistory": {
+          "transfusionReactions": "none"
+        },
+        "clinicalReview": {
+          "urgencyLevel": 1,
+          "clinicalSummary": "No abnormal findings; routine follow-up in 12 months."
+        }
+      },
+      "expected": {
+        "abnormalityLevel": "moderateAbnormality",
+        "provisional": true,
+        "abnormalityScore": 25,
+        "worstResult": "Hemoglobin",
+        "answeredCount": 2,
+        "missingItems": [
+          "white cell count",
+          "platelet count"
+        ],
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete assessment",
+            "message": "Normal level withheld. Not entered: white cell count, platelet count",
             "priority": "medium"
           }
         ]

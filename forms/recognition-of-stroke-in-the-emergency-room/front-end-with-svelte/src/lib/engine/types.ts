@@ -11,7 +11,8 @@ export type AgeBand = '16-39' | '40-59' | '60-74' | '75-plus' | '';
 export type Sex = 'female' | 'male' | 'intersex' | 'unknown' | '';
 export type YesNo = 'yes' | 'no' | '';
 export type YesNoNa = 'yes' | 'no' | 'na' | '';
-export type Band = 'stroke-unlikely' | 'stroke-likely';
+/** '' while "stroke unlikely" is withheld because inputs are unanswered. */
+export type Band = 'stroke-unlikely' | 'stroke-likely' | '';
 export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — assessment context. */
@@ -119,16 +120,19 @@ export interface RosierRule {
 
 /** The full grading result for one assessment. */
 export interface GradingResult {
-  lossOfConsciousnessPoint: 0 | -1;
-  seizureActivityPoint: 0 | -1;
-  facialWeaknessPoint: 0 | 1;
-  armWeaknessPoint: 0 | 1;
-  legWeaknessPoint: 0 | 1;
-  speechDisturbancePoint: 0 | 1;
-  visualFieldDefectPoint: 0 | 1;
+  /** Each point is null while its criterion is unanswered. */
+  lossOfConsciousnessPoint: 0 | -1 | null;
+  seizureActivityPoint: 0 | -1 | null;
+  facialWeaknessPoint: 0 | 1 | null;
+  armWeaknessPoint: 0 | 1 | null;
+  legWeaknessPoint: 0 | 1 | null;
+  speechDisturbancePoint: 0 | 1 | null;
+  visualFieldDefectPoint: 0 | 1 | null;
   /** Signed total -2..+5. */
-  rosierScore: number;
+  rosierScore: number | null;
   band: Band;
+  /** False while a criterion or the blood glucose is not recorded. */
+  complete: boolean;
   firedCriteria: FiredCriterion[];
   flaggedIssues: FlaggedIssue[];
   timestamp: string;

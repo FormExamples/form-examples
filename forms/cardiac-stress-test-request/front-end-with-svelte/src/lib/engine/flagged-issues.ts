@@ -44,7 +44,11 @@ export function detectFlags(data: StressTestRequest): Flag[] {
       suggestedAction: 'Relative contraindication; control blood pressure before stress testing.'
     });
   }
-  if (isExerciseTest(data.request.testType) && data.symptoms.ableToExercise !== true) {
+  if (
+    isExerciseTest(data.request.testType) &&
+    data.safety.screenComplete === true &&
+    data.symptoms.ableToExercise !== true
+  ) {
     flags.push({
       flagId: 'F-UNABLE-TO-EXERCISE-001',
       category: 'unable-to-exercise',

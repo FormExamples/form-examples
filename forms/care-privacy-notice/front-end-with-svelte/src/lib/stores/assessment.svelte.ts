@@ -1,28 +1,13 @@
 import { browser } from '$app/env';
-import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
+import { createDefaultData } from '#lib/engine/factory.js';
+import type { AssessmentData, AssessmentReport } from '#lib/engine/types.js';
 
-/** localStorage draft key for a given acknowledgment id (defaults to `new`). */
+/**
+ * localStorage draft key for a given acknowledgment id (defaults to `new`). v2:
+ * the state now has the shape of the HTML form, so a v1 draft cannot be read.
+ */
 function storageKey(id: string): string {
-  return `care-privacy-notice.front-end-with-svelte.${id || 'new'}.v1`;
-}
-
-/** A blank care privacy notice with all fields at their unanswered defaults. */
-export function createDefaultAssessment(): AssessmentData {
-  return {
-    practiceConfiguration: {
-      practiceName: '',
-      practiceAddress: '',
-      dpoName: '',
-      dpoContactDetails: '',
-      researchOrganisations: '',
-      dataSharingPartners: ''
-    },
-    acknowledgmentSignature: {
-      agreed: false,
-      patientTypedFullName: '',
-      patientTypedDate: ''
-    }
-  };
+  return `care-privacy-notice.front-end-with-svelte.${id || 'new'}.v2`;
 }
 
 /**
@@ -31,8 +16,8 @@ export function createDefaultAssessment(): AssessmentData {
  * by acknowledgment id so each record edits independently.
  */
 class AssessmentStore {
-  data = $state<AssessmentData>(createDefaultAssessment());
-  result = $state<GradingResult | null>(null);
+  data = $state<AssessmentData>(createDefaultData());
+  result = $state<AssessmentReport | null>(null);
   currentStep = $state(1);
   /**
    * The id of the record currently loaded into the store (`new`
@@ -82,7 +67,7 @@ class AssessmentStore {
    *
    * The data is merged in place (nested object identities preserved) rather
    * than reassigned, so step components that captured a section reference
-   * (e.g. `const pc = assessment.data.practiceConfiguration`) stay bound to
+   * (e.g. `const pc = assessment.data.config`) stay bound to
    * live state.
    */
   loadForId(id: string, seed?: AssessmentData) {
@@ -106,7 +91,7 @@ class AssessmentStore {
     }
     deepAssign(
       this.data as unknown as Record<string, unknown>,
-      (draft ?? seed ?? createDefaultAssessment()) as unknown as Record<string, unknown>
+      (draft ?? seed ?? createDefaultData()) as unknown as Record<string, unknown>
     );
   }
 
@@ -114,7 +99,7 @@ class AssessmentStore {
     this.hadDraftAtLoad = false;
     deepAssign(
       this.data as unknown as Record<string, unknown>,
-      createDefaultAssessment() as unknown as Record<string, unknown>
+      createDefaultData() as unknown as Record<string, unknown>
     );
     this.result = null;
     this.currentStep = 1;

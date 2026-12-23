@@ -70,6 +70,7 @@
       "expected": {
         "outcomeClassification": "fully-agreed",
         "legalRiskBand": "ok",
+        "provisional": false,
         "completenessPercent": 100,
         "followUpUrgency": "review-scheduled",
         "targetTimeframe": "2026-11-27",
@@ -165,6 +166,7 @@
       "expected": {
         "outcomeClassification": "declined",
         "legalRiskBand": "caution",
+        "provisional": false,
         "completenessPercent": 75,
         "followUpUrgency": "none",
         "targetTimeframe": "No follow-up scheduled",
@@ -278,6 +280,7 @@
       "expected": {
         "outcomeClassification": "declined",
         "legalRiskBand": "high-risk",
+        "provisional": false,
         "completenessPercent": 38,
         "followUpUrgency": "escalation-needed",
         "targetTimeframe": "Escalate now",
@@ -391,6 +394,159 @@
             "priority": "medium",
             "description": "Mandatory response sections are missing.",
             "suggestedAction": "Complete the decision, rationale, review arrangements, and point of contact."
+          }
+        ]
+      }
+    },
+    {
+      "name": "draft-no-decision-yet",
+      "description": "A draft response with no overall decision — expect legal risk, follow-up and recommendation withheld, not ok, none and implement.",
+      "state": {
+        "manager": {
+          "name": "Priya Shah",
+          "role": "line-manager",
+          "jobTitle": "Engineering Manager",
+          "department": "Engineering",
+          "email": "priya.shah@example.com",
+          "phone": "07700 900456"
+        },
+        "worker": {
+          "name": "Jordan Ellis",
+          "jobTitle": "Software Engineer",
+          "department": "Engineering",
+          "employeeReference": "EMP-4821",
+          "email": "jordan.ellis@example.com",
+          "phone": "07700 900123"
+        },
+        "response": {
+          "responseStatus": "draft",
+          "requestReference": "REQ-2026-0820-NDA",
+          "handlingMethod": "meeting",
+          "assessedDate": "2026-08-22",
+          "respondedDate": "",
+          "effectiveDate": ""
+        },
+        "decision": {
+          "overallDecision": "",
+          "decisionRationale": "",
+          "declineReasonCategory": ""
+        },
+        "adjustments": {
+          "agreedWorkingEnvironment": false,
+          "agreedEquipmentTechnology": false,
+          "agreedWorkingArrangements": false,
+          "agreedCommunication": false,
+          "agreedSupportMentoring": false,
+          "agreedRecruitmentProcess": false,
+          "agreedPolicyDress": false,
+          "agreedOther": false,
+          "agreedAdjustmentsDetail": "",
+          "alternativeAdjustmentsDetail": ""
+        },
+        "review": {
+          "trialPeriod": false,
+          "trialPeriodWeeks": null,
+          "reviewScheduled": false,
+          "reviewDate": ""
+        },
+        "support": {
+          "occupationalHealthReferred": false,
+          "accessToWorkReferred": false,
+          "supportResourcesDetail": "ACAS neurodiversity adjustments guidance shared with the worker and manager.",
+          "responsibilitiesDetail": "",
+          "pointOfContact": "Priya Shah, Engineering Manager"
+        },
+        "signOff": {
+          "escalated": false,
+          "escalationDetail": "",
+          "notes": ""
+        }
+      },
+      "expected": {
+        "outcomeClassification": "",
+        "legalRiskBand": "",
+        "provisional": false,
+        "completenessPercent": 19,
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendation": "",
+        "recommendationLabel": "Incomplete — no decision recorded",
+        "firedRules": [
+          {
+            "ruleId": "R-OUTCOME-UNSPECIFIED",
+            "axis": "outcome",
+            "category": "unspecified",
+            "description": "No overall decision recorded yet."
+          },
+          {
+            "ruleId": "R-LEGAL-UNDECIDED",
+            "axis": "legal-risk",
+            "category": "unspecified",
+            "description": "No overall decision recorded, so the discrimination risk is not judged."
+          },
+          {
+            "ruleId": "R-COMPLETE-DECISION",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Mandatory response section missing: overall decision."
+          },
+          {
+            "ruleId": "R-COMPLETE-RATIONALE",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Mandatory response section missing: decision rationale."
+          },
+          {
+            "ruleId": "R-COMPLETE-AGREED-DETAIL",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Mandatory response section missing: agreed-adjustments detail."
+          },
+          {
+            "ruleId": "R-COMPLETE-REVIEW",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Mandatory response section missing: review arrangements."
+          },
+          {
+            "ruleId": "R-COMPLETE-EFFECTIVE-DATE",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Mandatory response section missing: effective date."
+          },
+          {
+            "ruleId": "R-COMPLETE-RESPONDED-DATE",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Mandatory response section missing: responded date."
+          },
+          {
+            "ruleId": "R-COMPLETE-RESPONSIBILITIES",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Mandatory response section missing: responsibilities."
+          },
+          {
+            "ruleId": "R-FOLLOWUP-UNDECIDED",
+            "axis": "follow-up",
+            "category": "unspecified",
+            "description": "No overall decision recorded, so the follow-up is not known."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-INCOMPLETE-001",
+            "category": "incomplete-response",
+            "priority": "medium",
+            "description": "Mandatory response sections are missing.",
+            "suggestedAction": "Complete the decision, rationale, review arrangements, and point of contact."
+          },
+          {
+            "flagId": "F-NO-DECISION-001",
+            "category": "incomplete-response",
+            "priority": "medium",
+            "description": "No overall decision is recorded.",
+            "suggestedAction": "Record the overall decision; the legal risk, follow-up and recommendation depend on it."
           }
         ]
       }

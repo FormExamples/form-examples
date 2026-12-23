@@ -15,11 +15,11 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  spaqScore: number;
-  spaqBand: SpaqBand;
-  phq9Score: number;
-  phq9Band: Phq9Band;
-  combinedSeverity: CombinedSeverity;
+  spaqScore: number | null;
+  spaqBand: SpaqBand | '';
+  phq9Score: number | null;
+  phq9Band: Phq9Band | '';
+  combinedSeverity: CombinedSeverity | '';
   riskFlag: boolean;
   flagCount: number;
 }
@@ -66,6 +66,7 @@ function noSad(): AssessmentData {
   d.riskAssessment = {
     ...d.riskAssessment,
     suicidalIdeation: 'no',
+    suicidalIntent: 'no',
     selfHarm: 'no',
     previousAttempt: 'no',
     safetyPlanInPlace: 'yes'
@@ -120,6 +121,7 @@ function mild(): AssessmentData {
   d.riskAssessment = {
     ...d.riskAssessment,
     suicidalIdeation: 'no',
+    suicidalIntent: 'no',
     selfHarm: 'no',
     previousAttempt: 'no',
     safetyPlanInPlace: 'yes'
@@ -189,6 +191,7 @@ function moderate(): AssessmentData {
   d.riskAssessment = {
     ...d.riskAssessment,
     suicidalIdeation: 'no',
+    suicidalIntent: 'no',
     selfHarm: 'no',
     previousAttempt: 'no',
     safetyPlanInPlace: 'yes'

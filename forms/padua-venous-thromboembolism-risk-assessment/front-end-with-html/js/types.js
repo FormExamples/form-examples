@@ -15,8 +15,8 @@
  * @typedef {'acute-medical' | 'general-medical' | 'admissions-unit' | 'other' | ''} CareSetting
  * @typedef {'female' | 'male' | 'intersex' | 'unknown' | ''} Sex
  * @typedef {'yes' | 'no' | ''} YesNo
- * @typedef {'low' | 'high'} RiskBand
- * @typedef {'pharmacological' | 'mechanical' | 'none'} ProphylaxisRecommendation
+ * @typedef {'' | 'low' | 'high'} RiskBand  - '' = withheld, not enough answers
+ * @typedef {'' | 'pharmacological' | 'mechanical' | 'none'} ProphylaxisRecommendation  - '' = withheld
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -115,7 +115,10 @@
 /**
  * @typedef {Object} GradingResult
  * @property {Record<string, number>} factorPoints
- * @property {number} paduaScore
+ * @property {number | null} paduaScore   - 0..20; null until all eleven factors are answered
+ * @property {number} minimumScore        - unanswered factors counted as 0
+ * @property {boolean} complete           - all eleven factors are answered
+ * @property {boolean} provisional        - incomplete, but already high risk
  * @property {RiskBand} riskBand
  * @property {ProphylaxisRecommendation} prophylaxisRecommendation
  * @property {FiredFactor[]} firedFactors
@@ -175,7 +178,7 @@ function riskBandLabel(band) {
   switch (band) {
     case 'low': return 'Low risk (Padua < 4)';
     case 'high': return 'High risk (Padua >= 4)';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -194,8 +197,24 @@ function prophylaxisLabel(recommendation) {
     case 'pharmacological': return 'Consider pharmacological thromboprophylaxis';
     case 'mechanical': return 'Mechanical prophylaxis and review';
     case 'none': return 'Routine pharmacological prophylaxis not indicated';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** The total as shown: final, a lower limit, or not yet available. */
+function scoreText(grade) {
+  if (grade.complete) return `${grade.paduaScore} of 20`;
+  return grade.provisional ? `At least ${grade.minimumScore} of 20` : 'No total yet';
+}
+
+
+/** The recommendation as shown, or what is still needed before there is one. */
+function prophylaxisText(grade) {
+  if (grade.riskBand === '') return 'Recommendation not available until every risk factor is answered';
+  if (grade.prophylaxisRecommendation === '') {
+    return 'Answer the bleeding-risk questions before choosing prophylaxis';
+  }
+  return prophylaxisLabel(grade.prophylaxisRecommendation);
 }
 
 /** Assessing-clinician role label. */
@@ -241,4 +260,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, riskBandLabel, riskBandClass, prophylaxisLabel, clinicianRoleLabel, careSettingLabel, sexLabel, priorityLabel };
+export { emptyAssessment, riskBandLabel, riskBandClass, prophylaxisLabel, prophylaxisText, scoreText, clinicianRoleLabel, careSettingLabel, sexLabel, priorityLabel };

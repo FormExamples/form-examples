@@ -1,7 +1,8 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  riskBandLabel,
+  totalLabel,
+  gradedBandLabel,
   priorityLabel,
   careSettingLabel,
   clinicianRoleLabel,
@@ -41,14 +42,14 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `qSOFA score: ${result.qsofaScore} of 3`,
+        text: `qSOFA score: ${totalLabel(result.qsofaScore, result.complete)} of 3`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: riskBandLabel(result.riskBand),
+        text: gradedBandLabel(result.riskBand, result.complete),
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -70,7 +71,14 @@ export function buildPdfDocument(
             ],
             [
               field('Suspected source', data.context.suspectedSource || 'N/A'),
-              field('Screen', result.thresholdMet === 'yes' ? 'Positive (>= 2)' : 'Negative (< 2)')
+              field(
+                'Screen',
+                result.thresholdMet === ''
+                  ? 'Incomplete'
+                  : result.thresholdMet === 'yes'
+                    ? 'Positive (>= 2)'
+                    : 'Negative (< 2)'
+              )
             ]
           ]
         },
@@ -108,17 +116,17 @@ export function buildPdfDocument(
             [
               { text: 'Respiratory rate >= 22/min', fontSize: 9 },
               { text: rr === null ? 'Not recorded' : `${rr} breaths/min`, fontSize: 9 },
-              { text: String(result.respiratoryRatePoint), fontSize: 9, bold: true }
+              { text: String(result.respiratoryRatePoint ?? '—'), fontSize: 9, bold: true }
             ],
             [
               { text: 'Altered mentation (GCS < 15)', fontSize: 9 },
               { text: mentationValue, fontSize: 9 },
-              { text: String(result.mentationPoint), fontSize: 9, bold: true }
+              { text: String(result.mentationPoint ?? '—'), fontSize: 9, bold: true }
             ],
             [
               { text: 'Systolic BP <= 100 mmHg', fontSize: 9 },
               { text: sbp === null ? 'Not recorded' : `${sbp} mmHg`, fontSize: 9 },
-              { text: String(result.systolicBloodPressurePoint), fontSize: 9, bold: true }
+              { text: String(result.systolicBloodPressurePoint ?? '—'), fontSize: 9, bold: true }
             ]
           ]
         },

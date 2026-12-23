@@ -1,8 +1,8 @@
-import { estimateTenYearRisk, hba1cToPercent, isSmoker } from './types.js';
+import { estimatePreventRisk } from './prevent-equations.js';
+import { hba1cToPercent, isSmoker } from './types.js';
 
 // PREVENT additional-flag detection. Mirrors src/lib/engine/flagged-issues.ts
-// in the SvelteKit form. These are clinician-facing alerts independent of
-// the numeric risk score.
+// in the SvelteKit form. These are clinician-facing alerts.
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
@@ -11,9 +11,10 @@ import { estimateTenYearRisk, hba1cToPercent, isSmoker } from './types.js';
 
 /**
  * @param {AssessmentData} data
+ * @param {ReturnType<typeof estimatePreventRisk>} risk
  * @returns {AdditionalFlag[]}
  */
-function detectAdditionalFlags(data) {
+function detectAdditionalFlags(data, risk = estimatePreventRisk(data)) {
   /** @type {AdditionalFlag[]} */
   const flags = [];
 
@@ -137,16 +138,16 @@ function detectAdditionalFlags(data) {
   }
 
   // FLAG-MED-001: Intermediate/high risk but no statin
-  {
-    const tenYear = estimateTenYearRisk(data);
-    if (tenYear >= 7.5 && data.cholesterolLipids.onStatin !== 'yes') {
-      flags.push({
-        id: 'FLAG-MED-001',
-        category: 'Medications',
-        message: 'Intermediate/high CVD risk but not on statin therapy',
-        priority: 'medium'
-      });
-    }
+  if (
+    (risk.riskCategory === 'intermediate' || risk.riskCategory === 'high') &&
+    data.cholesterolLipids.onStatin === 'no'
+  ) {
+    flags.push({
+      id: 'FLAG-MED-001',
+      category: 'Medications',
+      message: 'Intermediate/high CVD risk but not on statin therapy',
+      priority: 'medium'
+    });
   }
 
   // FLAG-MED-002: Diabetes but no diabetes medication
@@ -174,6 +175,49 @@ function detectAdditionalFlags(data) {
       category: 'Combination Risk',
       message: 'Smoking + diabetes + hypertension - very high-risk combination',
       priority: 'high'
+    });
+  }
+
+  // FLAG-RANGE-001: The equations do not apply, so there is no result
+  if (risk.notApplicable.length > 0) {
+    flags.push({
+      id: 'FLAG-RANGE-001',
+      category: 'Eligibility',
+      message: `No PREVENT result: the equations do not cover ${risk.notApplicable.join(', ')}`,
+      priority: 'high'
+    });
+  }
+
+  // FLAG-INCOMPLETE-001: Inputs the equations still need
+  if (risk.missingItems.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: risk.provisional
+        ? `No percentages yet, but the answers so far already reach this risk category. Still needed: ${risk.missingItems.join(', ')}`
+        : `PREVENT risk not calculated. Still needed: ${risk.missingItems.join(', ')}`,
+      priority: 'medium'
+    });
+  }
+
+  // FLAG-INCOMPLETE-002: Heart failure needs BMI, which total CVD and ASCVD do not
+  if (risk.tenYearRiskPercent !== null && risk.tenYearHeartFailurePercent === null) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-002',
+      category: 'Incomplete',
+      message: 'Heart failure risk not calculated: it needs a BMI from 18.5 to 39.9',
+      priority: 'low'
+    });
+  }
+
+  // FLAG-MODEL-001: Only the base equations are built
+  if (data.reviewCalculate.modelType === 'full') {
+    flags.push({
+      id: 'FLAG-MODEL-001',
+      category: 'Method',
+      message:
+        'Full model selected, but this form calculates the base model only: HbA1c and uACR do not change the result',
+      priority: 'medium'
     });
   }
 

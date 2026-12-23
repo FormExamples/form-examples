@@ -1826,12 +1826,12 @@ components:
         item:
           type: string
           enum:
-          - frequency
-          - quantity
-          - binge-frequency
-          - band
-          description: 'Scored item the rule belongs to: frequency (Q1), quantity (Q2), binge-frequency
-            (Q3), or band (total risk band).'
+          - frequency-of-drinking
+          - typical-quantity
+          - heavy-episode-frequency
+          - total
+          description: 'Scored item the rule belongs to: frequency-of-drinking (Q1), typical-quantity
+            (Q2), heavy-episode-frequency (Q3), or total (total risk band).'
         points:
           type:
           - integer

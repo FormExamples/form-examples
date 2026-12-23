@@ -8,10 +8,9 @@ import type { ChecklistStatus, WhoSurgicalSafetyChecklist } from './types.js';
  *
  * | Phase status        | Driver                                                     |
  * | ------------------- | ---------------------------------------------------------- |
- * | Not started         | No items answered                                          |
+ * | Not started         | Sign In is not signed off                                  |
  * | Sign In complete    | All Sign In items answered + coordinator sign-off          |
  * | Time Out complete   | All Time Out items answered + coordinator sign-off         |
- * | Sign Out complete   | All Sign Out items answered + coordinator sign-off         |
  * | Completed           | All three phases completed                                 |
  * | Abandoned           | Case cancelled before sign-out, with reason                |
  *

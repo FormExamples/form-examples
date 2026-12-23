@@ -60,7 +60,8 @@ demyelinating) pattern — **auto-escalates** Axis D to *critical-alert* and rai
 the `critical-result-alert` flag regardless of the other axes, because early
 confirmation changes management, access to disease-modifying therapy, and the
 urgency of inpatient review. Choose the least-urgent band only when no rule
-fires.
+fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Structured findings
 

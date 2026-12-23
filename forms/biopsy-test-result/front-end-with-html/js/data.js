@@ -115,7 +115,19 @@ const sampleReports = [
     abnormalitySeverity: 'none',
     followUpUrgency: 'recommended',
     reportCompletenessPercent: 80,
-    flagCount: 1
+    flagCount: 2
+  },
+  {
+    id: 'BX-2026-0010',
+    patientName: 'Jamal Osei',
+    biopsySite: 'skin',
+    reportStatus: 'preliminary',
+    reportedDate: '2026-06-24',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
+    reportCompletenessPercent: 60,
+    flagCount: 2
   }
 ];
 

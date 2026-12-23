@@ -152,7 +152,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     conditionsDeclared: countVisionConditionsDeclared(s.data),
     completeness: Math.round(v.completionRatio * 100),
     complete: v.isComplete,
-    highPriorityFlagCount: flags.filter((f) => f.priority === 'urgent' || f.priority === 'high')
+    highPriorityFlagCount: flags.filter((f) => f.priority === 'critical' || f.priority === 'high')
       .length,
     flagCount: flags.length
   };

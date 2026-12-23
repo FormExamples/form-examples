@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { dyslexiaRules } from './dyslexia-rules';
 
 // Flagged-issue detection for the Dyslexia Assessment.
 //
@@ -253,12 +254,24 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     });
   }
 
-  // Sort: urgent > high > medium > low
+  // ── Completeness ─────────────────────────────────────────
+  const missing = dyslexiaRules
+    .filter((rule) => (rule.evaluate(data) ?? null) === null)
+    .map((rule) => rule.description.replace(' standardised score', ''));
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Assessment incomplete - no score for: ${missing.join(', ')}`,
+      priority: 'low'
+    });
+  }
+
+  // Sort: high > medium > low
   const priorityOrder: Record<AdditionalFlag['priority'], number> = {
-    urgent: 0,
-    high: 1,
-    medium: 2,
-    low: 3
+    high: 0,
+    medium: 1,
+    low: 2
   };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 

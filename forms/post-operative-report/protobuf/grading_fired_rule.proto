@@ -20,7 +20,7 @@ message GradingFiredRule {
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
   string grade_id = 5;  // UUID — uuid
   string rule_id = 6;  // VARCHAR(50) — max 50 chars
-  string category = 7;  // VARCHAR(100) — max 100 chars
+  string category = 7;  // VARCHAR(255) — max 255 chars
   string description = 8;  // TEXT
   GradingFiredRuleSeverityLevelEnum severity_level = 9;  // VARCHAR(20)
 }

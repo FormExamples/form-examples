@@ -1,13 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { EligibilityResult, Fp92aApplication } from '#lib/engine/types.js';
-import { conditionLabel } from '#lib/engine/utils.js';
-
-const OUTCOME_LABEL: Record<string, string> = {
-  eligible: 'Eligible',
-  ineligible: 'Ineligible',
-  'requires-clarification': 'Requires clarification',
-  '': 'Not yet determined'
-};
+import { conditionLabel, nextAction, outcomeLabel } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: Fp92aApplication,
@@ -25,7 +18,7 @@ export function buildPdfDocument(
       bold: true
     },
     footer: (currentPage: number, pageCount: number) => ({
-      text: `Page ${currentPage} of ${pageCount} | Generated ${new Date(result.timestamp).toLocaleString()}`,
+      text: `Page ${currentPage} of ${pageCount} | Generated ${new Date().toLocaleString()}`,
       alignment: 'center',
       margin: [0, 20, 0, 0],
       fontSize: 8,
@@ -33,9 +26,15 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `Outcome: ${OUTCOME_LABEL[result.outcome]}`,
+        text: `Outcome: ${outcomeLabel(result.outcome)}`,
         fontSize: 24,
         bold: true,
+        alignment: 'center',
+        margin: [0, 0, 0, 4]
+      },
+      {
+        text: nextAction(result.outcome, result.redirectTo),
+        fontSize: 12,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
@@ -58,15 +57,15 @@ export function buildPdfDocument(
           widths: ['*', '*'],
           body: [
             [
-              field('Name', `${data.patient.forenames} ${data.patient.surname}`),
+              field('Name', `${data.patientForenames} ${data.patientSurname}`),
               field(
                 'DOB',
-                `${data.patient.birthDate}${result.ageYears !== null ? ` (Age ${result.ageYears})` : ''}`
+                `${data.patientBirthDate}${result.ageYears !== null ? ` (Age ${result.ageYears})` : ''}`
               )
             ],
             [
-              field('NHS number', data.patient.unitedKingdomNhsNumber || 'N/A'),
-              field('Practitioner', data.practitioner.name || 'N/A')
+              field('NHS number', data.patientNhsNumber || 'N/A'),
+              field('Practitioner', data.practitionerName || 'N/A')
             ]
           ]
         },
@@ -93,7 +92,7 @@ export function buildPdfDocument(
               ul: result.additionalFlags.map((f) => ({
                 text: `[${f.priority.toUpperCase()}] ${f.category}: ${f.message}`,
                 color:
-                  f.priority === 'urgent' || f.priority === 'high'
+                  f.priority === 'high'
                     ? '#dc2626'
                     : f.priority === 'medium'
                       ? '#d97706'

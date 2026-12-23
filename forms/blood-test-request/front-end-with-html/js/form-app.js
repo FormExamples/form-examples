@@ -518,6 +518,10 @@ function renderStep6() {
   });
   card.appendChild(boolField({ label: 'Known blood-borne virus', section: 'safety', field: 'knownBloodBorneVirus' }));
   card.appendChild(boolField({ label: 'Difficult venous access', section: 'safety', field: 'difficultVenousAccess' }));
+  card.appendChild(boolField({
+    label: 'All patient-safety questions asked: anything not ticked does not apply',
+    section: 'safety', field: 'screenComplete'
+  }));
   return card;
 }
 
@@ -736,6 +740,12 @@ function priorityClass(priority) {
   }
 }
 
+/** A band for display: "Incomplete" when withheld, "At least" when provisional. */
+function bandLabel(band, provisional) {
+  if (!band) return 'Incomplete';
+  return provisional ? `At least: ${titleCase(band)}` : titleCase(band);
+}
+
 function titleCase(s) {
   return String(s || '')
     .replace(/[-_]/g, ' ')
@@ -751,6 +761,7 @@ function renderReport() {
     appropriatenessScore,
     appropriatenessBand,
     preanalyticalBand,
+    provisional,
     fastingViolation,
     completenessPercent,
     triageTier,
@@ -818,13 +829,13 @@ function renderReport() {
       <div class="axis-card">
         <span class="axis-name">A · Appropriateness</span>
         <span class="axis-value">
-          <span class="score-meter"><strong>${appropriatenessScore}</strong> / 9</span>
-          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(titleCase(appropriatenessBand))}</span>
+          <span class="score-meter"><strong>${appropriatenessScore ?? '–'}</strong> / 9</span>
+          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(bandLabel(appropriatenessBand))}</span>
         </span>
       </div>
       <div class="axis-card">
         <span class="axis-name">B · Pre-analytical / specimen</span>
-        <span class="axis-value"><span class="band-badge pre-${esc(preanalyticalBand)}">${esc(titleCase(preanalyticalBand))}</span></span>
+        <span class="axis-value"><span class="band-badge pre-${esc(preanalyticalBand)}">${esc(bandLabel(preanalyticalBand, provisional))}</span></span>
       </div>
       <div class="axis-card">
         <span class="axis-name">C · Completeness</span>

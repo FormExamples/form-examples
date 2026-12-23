@@ -52,22 +52,44 @@ function detectFlaggedIssues(data, egfr, egfrStage) {
   // ─── Incomplete assessment (LOW) ────────────────────────────────
   if (egfr === null || egfr === undefined || egfrStage === null) {
     const missing = [];
-    if (scr === null || scr === undefined) missing.push('serum creatinine');
+    if (scr === null || scr === undefined || scr <= 0) missing.push('serum creatinine');
     if (ageYears === null || ageYears === undefined) missing.push('age');
     if (sex === '' || sex === null || sex === undefined) missing.push('sex');
-    flags.push({
-      id: 'F-INCOMPLETE-001',
-      category: 'incomplete',
-      priority: 'low',
-      description: `Missing input(s): ${missing.join(', ')} — no eGFR can be computed`,
-      suggestedAction:
-        'Record the serum creatinine, age, and sex, then re-calculate.'
-    });
+    if (missing.length > 0) {
+      flags.push({
+        id: 'F-INCOMPLETE-001',
+        category: 'incomplete',
+        priority: 'low',
+        description: `Missing input(s): ${missing.join(', ')} — no eGFR can be computed`,
+        suggestedAction: 'Record the serum creatinine, age, and sex, then re-calculate.'
+      });
+    }
+    if (ageYears !== null && ageYears < 18) {
+      flags.push({
+        id: 'F-UNDER-18-001',
+        category: 'other',
+        priority: 'medium',
+        description: `Age ${ageYears} — the CKD-EPI equation is for adults, so no eGFR is given`,
+        suggestedAction: 'Use a paediatric equation, such as the bedside Schwartz formula.'
+      });
+    }
     // No stage-dependent flags when the eGFR is not available.
     return sortByPriority(flags);
   }
 
   const shown = `${Math.round(egfr)} mL/min/1.73 m²`;
+
+  // ─── Steady state not recorded (LOW) ────────────────────────
+  if (steadyState === '') {
+    flags.push({
+      id: 'F-STEADY-STATE-UNKNOWN-001',
+      category: 'incomplete',
+      priority: 'low',
+      description:
+        'Steady state not recorded — the eGFR and G-stage apply only when renal function is stable',
+      suggestedAction: 'Compare with earlier creatinine results and record whether it is stable.'
+    });
+  }
 
   // ─── Kidney failure — nephrology referral (HIGH) ────────────────
   if (egfrStage === 'G5') {
@@ -77,7 +99,7 @@ function detectFlaggedIssues(data, egfr, egfrStage) {
       priority: 'high',
       description: `eGFR ${shown} (G5) — established kidney failure`,
       suggestedAction:
-        'Refer to nephrology urgently for renal replacement / conservative-care planning per NICE NG203.'
+        'Refer to nephrology urgently for renal replacement / conservative-care planning.'
     });
   }
 
@@ -89,7 +111,7 @@ function detectFlaggedIssues(data, egfr, egfrStage) {
       priority: 'high',
       description: `eGFR ${shown} (G4) — severely decreased renal function`,
       suggestedAction:
-        'Refer to nephrology per NICE NG203; assess complications of CKD (anaemia, bone-mineral, acidosis).'
+        'Refer to nephrology (KDIGO: eGFR below 30); assess complications of CKD (anaemia, bone-mineral, acidosis).'
     });
   }
 

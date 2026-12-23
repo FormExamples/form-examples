@@ -8,20 +8,22 @@ is the sum of the 12 items, 0–48, where 48 is the best possible outcome.
 
 ## The 12 items
 
-| # | SQL column | Item concept |
+| # | Item | Column |
 | --- | --- | --- |
-| 1 | `ohs_pain_severity` | Usual hip pain severity |
-| 2 | `ohs_washing_and_drying` | Difficulty washing and drying yourself |
-| 3 | `ohs_transport` | Difficulty getting in/out of a car, or using public transport |
-| 4 | `ohs_dressing_socks` | Difficulty putting on socks or stockings |
-| 5 | `ohs_shopping` | Ability to do the household shopping alone |
-| 6 | `ohs_walking_pain` | Pain experienced walking |
-| 7 | `ohs_limping` | Limping when walking |
-| 8 | `ohs_kneeling` | Difficulty kneeling and getting up again |
-| 9 | `ohs_night_pain` | How often hip pain troubles you in bed at night |
-| 10 | `ohs_work_interference` | How much hip pain interferes with usual work |
-| 11 | `ohs_giving_way` | How often the hip feels like it might give way |
-| 12 | `ohs_stairs` | Ability to walk down a flight of stairs |
+| 1 | Usual hip pain | `ohs_pain_severity` |
+| 2 | Pain in bed at night | `ohs_night_pain` |
+| 3 | Sudden, severe pain: shooting, stabbing, or spasms | `ohs_sudden_pain` |
+| 4 | Limping when walking | `ohs_limping` |
+| 5 | Walking time before the pain becomes severe | `ohs_walking_pain` |
+| 6 | Climbing a flight of stairs | `ohs_stairs` |
+| 7 | Putting on socks, stockings, or tights | `ohs_dressing_socks` |
+| 8 | Pain standing up from a chair after a meal | `ohs_standing_from_chair` |
+| 9 | Getting in or out of a car, or using public transport | `ohs_transport` |
+| 10 | Washing and drying | `ohs_washing_and_drying` |
+| 11 | Household shopping alone | `ohs_shopping` |
+| 12 | Pain interfering with usual work | `ohs_work_interference` |
+
+Items and answers follow the published questionnaire, in its order. Kneeling and giving way belong to the Oxford *Knee* Score and are not asked here.
 
 Rule ID: `R-OHS-TOTAL` (engine: `js/ohs-rules.js` / `src/lib/engine/ohs-rules.ts`,
 function `scoreOhs`).
@@ -52,6 +54,9 @@ Evaluated in this order — the first matching rule wins:
 | `R-CANDIDACY-STRONG` | `ohsTotal <= 19` and `kellgrenLawrenceGrade >= 3` | `strong-candidate` |
 | `R-CANDIDACY-CANDIDATE` | `ohsTotal <= 29` and `kellgrenLawrenceGrade >= 2` | `candidate` |
 | `R-CANDIDACY-MDT-REVIEW` | none of the above | `mdt-review` (fallback) |
+
+While items are unanswered the total is a range; see [spec §3](../spec/index.md). `R-OHS-INCOMPLETE`
+replaces `R-OHS-TOTAL`, and `R-CANDIDACY-INCOMPLETE` fires when no recommendation can be given.
 
 A `null` Kellgren and Lawrence grade never satisfies a `>=` threshold, so a
 missing imaging grade routes to `mdt-review` rather than silently passing a

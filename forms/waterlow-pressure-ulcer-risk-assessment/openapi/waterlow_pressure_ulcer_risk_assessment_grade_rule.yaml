@@ -332,7 +332,8 @@ components:
             - major-surgery-trauma
             - medication
             - band
-          description: "Scored category the rule belongs to: build, skin, sex, age, continence, mobility, tissue-malnutrition, neurological-deficit, major-surgery-trauma, medication, or band."
+            - nutrition
+          description: "Scored category the rule belongs to: build, skin, sex, age, continence, mobility, tissue-malnutrition, neurological-deficit, major-surgery-trauma, medication, band, or nutrition."
         points:
           type: [integer, 'null']
           format: int32

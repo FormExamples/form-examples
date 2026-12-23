@@ -8,6 +8,9 @@ Acute stroke evaluation using the NIHSS (National Institutes of Health Stroke Sc
 - **Range**: 0-42
 - **Categories**: 0 = No stroke symptoms, 1-4 = Minor, 5-15 = Moderate, 16-20 = Moderate to severe, 21-42 = Severe
 
+- **Missing items**: shown as "at least" the recorded total, or "Incomplete" while that would be reassuring
+- **Thrombolysis window**: 4.5 hours, counted from last known well, not from when symptoms were noticed
+
 ## Steps
 
 | #   | Step                     |

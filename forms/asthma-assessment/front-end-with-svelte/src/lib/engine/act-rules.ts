@@ -58,7 +58,8 @@ export const actRules: ACTRule[] = [
   {
     id: 'ACT-003',
     category: 'Nighttime Awakening',
-    description: 'How often did your asthma symptoms wake you up at night or earlier than usual?',
+    description:
+      'How often did your asthma symptoms wake you up at night or earlier than usual in the morning?',
     evaluate: (d) => {
       switch (d.symptomFrequency.nighttimeAwakening) {
         case 'not-at-all':
@@ -100,7 +101,7 @@ export const actRules: ACTRule[] = [
   {
     id: 'ACT-005',
     category: 'Self-Rated Control',
-    description: 'How would you rate your asthma control?',
+    description: 'How would you rate your asthma control during the past 4 weeks?',
     evaluate: (d) => {
       switch (d.symptomFrequency.selfRatedControl) {
         case 'completely-controlled':

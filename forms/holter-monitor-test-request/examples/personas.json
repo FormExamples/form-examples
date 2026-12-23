@@ -40,7 +40,8 @@
         "cardiac": {
           "knownArrhythmia": "none",
           "recentStrokeTia": false,
-          "relevantMedications": ""
+          "relevantMedications": "",
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -58,6 +59,7 @@
         "targetTimeframe": "Within 4-6 weeks",
         "completenessPercent": 100,
         "priorityBand": "low",
+        "provisional": false,
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
         "firedRules": [
@@ -132,7 +134,8 @@
         "cardiac": {
           "knownArrhythmia": "none",
           "recentStrokeTia": false,
-          "relevantMedications": "Amlodipine 5mg od"
+          "relevantMedications": "Amlodipine 5mg od",
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -150,6 +153,7 @@
         "targetTimeframe": "Within 1-2 weeks",
         "completenessPercent": 100,
         "priorityBand": "moderate",
+        "provisional": false,
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
         "firedRules": [
@@ -230,7 +234,8 @@
         "cardiac": {
           "knownArrhythmia": "none",
           "recentStrokeTia": false,
-          "relevantMedications": ""
+          "relevantMedications": "",
+          "screenComplete": true
         },
         "triage": {
           "urgency": "",
@@ -248,6 +253,7 @@
         "targetTimeframe": "Within 4-6 weeks",
         "completenessPercent": 69,
         "priorityBand": "low",
+        "provisional": false,
         "recommendation": "redirect",
         "recommendationLabel": "Redirect to a more suitable monitor",
         "firedRules": [
@@ -314,6 +320,108 @@
             "priority": "medium",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the monitoring should answer."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-palpitations-24-hour-daily-matched",
+      "description": "The same request as \"routine-palpitations-24-hour-daily-matched-complete\", but nobody has confirmed that the symptom and cardiac-history questions were asked. An unanswered safety question is not a pass, so the clinical-priority band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1970-03-14",
+          "nhsNumber": "943 476 5922",
+          "bodyMassIndex": 26
+        },
+        "request": {
+          "monitorType": "24-hour",
+          "primaryIndication": "palpitations",
+          "clinicalQuestion": "Daily palpitations for 2 weeks, no syncope — correlate symptoms with cardiac rhythm.",
+          "relevantHistory": "No known cardiac history. Not on rate-control medication."
+        },
+        "symptoms": {
+          "palpitations": true,
+          "syncope": false,
+          "presyncope": false,
+          "breathlessness": false,
+          "symptomFrequency": "daily"
+        },
+        "cardiac": {
+          "knownArrhythmia": "none",
+          "recentStrokeTia": false,
+          "relevantMedications": "",
+          "screenComplete": false
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-09-20",
+          "setting": "outpatient",
+          "notes": "Diary card provided to correlate symptoms with the monitor trace."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 9,
+        "appropriatenessBand": "usually-appropriate",
+        "matchFit": "matched",
+        "recommendedMonitor": "",
+        "triageTier": "routine",
+        "targetTimeframe": "Within 4-6 weeks",
+        "completenessPercent": 100,
+        "priorityBand": "",
+        "provisional": false,
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-PALPITATIONS-IDEAL",
+            "axis": "appropriateness",
+            "category": "palpitations",
+            "description": "Requested 24-hour monitor is a recommended choice for \"palpitations\"."
+          },
+          {
+            "ruleId": "R-MATCH-DAILY-MATCHED",
+            "axis": "appropriateness",
+            "category": "symptom-frequency",
+            "description": "24-hour monitor matches daily symptoms."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "urgency",
+            "category": "requested",
+            "description": "No red flags; triage follows the requested urgency (routine)."
+          },
+          {
+            "ruleId": "R-PRIORITY-PALPITATIONS",
+            "axis": "priority",
+            "category": "acuity",
+            "description": "Palpitations recorded."
+          },
+          {
+            "ruleId": "R-PRIORITY-INCOMPLETE",
+            "axis": "priority",
+            "category": "unanswered",
+            "description": "Clinical-priority band withheld. Not answered: confirmation that the symptom and cardiac-history questions were all asked."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The clinical-priority band depends on questions not yet answered: confirmation that the symptom and cardiac-history questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

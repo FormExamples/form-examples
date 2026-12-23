@@ -16,7 +16,19 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-See [`index.md`](../index.md) for the scoring instrument, ranges, and categories applicable to this form.
+The form scores one instrument, **NEWS2** (Royal College of Physicians, 2017), from the vital signs in step 7. The tables are in [`doc/news2-scoring.md`](../doc/news2-scoring.md).
+
+Pure function `calculateNEWS2(vitalSigns)`, the same in both front ends. It returns `totalScore`, `clinicalResponse` (`low`, `low-medium`, `medium`, `high` or `''`), `parameterScores[]`, `hasAnySingleScore3` and `complete`.
+
+1. Seven scored items: respiratory rate, SpO2, systolic blood pressure, pulse, consciousness, temperature, supplemental oxygen. An unrecorded item scores `null`, not 0.
+2. Consciousness is ACVPU: `alert` scores 0; `confusion` (new confusion), `verbal`, `pain` and `unresponsive` score 3. The RCP says to take confusion as new when it is not clear.
+3. SpO2 uses Scale 1 only. **Do not use the score for a patient with a prescribed 88–92% target** (Scale 2 is not offered; see [`doc/news2-scoring.md`](../doc/news2-scoring.md)).
+4. Response: 7 or more is `high`; 5–6 is `medium`; any single 3 is at least `low-medium`; otherwise `low`.
+5. Incomplete sets follow [`spec/incomplete-assessment`](../../../spec/incomplete-assessment/index.md). While an item is unrecorded, a `low` response is withheld (`clinicalResponse` `''`, `totalScore` `null`, shown as "Incomplete"). A higher response already reached is kept and shown as provisional ("At least 5"). The `news2-incomplete` flag (low) names the missing items. Other flags do not wait.
+
+Reference case, NEWS2 13: clinical trial protocol WA42380, NCT04320615, NEWS2 appendix, <https://cdn.clinicaltrials.gov/large-docs/15/NCT04320615/Prot_000.pdf>. Bands: RCP, <https://www.rcp.ac.uk/media/a4ibkkbf/news2-final-report_0_0.pdf>.
+
+The safety flags are in [`doc/flagged-issues.md`](../doc/flagged-issues.md).
 
 ## 4. Inputs and outputs
 

@@ -6877,12 +6877,13 @@ components:
           type: string
           enum:
           - alert
+          - confusion
           - verbal
           - pain
           - unresponsive
           - ''
-          description: 'AVPU consciousness level: alert, verbal, pain, unresponsive, or empty string if
-            unanswered.'
+          description: 'ACVPU consciousness level: alert, confusion (new), verbal, pain, unresponsive,
+            or empty string if unanswered.'
         pupilLeftSize:
           type:
           - integer
@@ -7077,9 +7078,12 @@ components:
           format: uuid
           description: FK to casualty_card (UNIQUE = 1:1 relationship).
         totalScore:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: NEWS2 aggregate score (0-20). Sum of 7 parameter scores.
+          description: NEWS2 aggregate score (0-20). Sum of 7 parameter scores. Null while an answer it
+            needs is missing.
         clinicalResponse:
           type: string
           enum:
@@ -7106,7 +7110,6 @@ components:
       - createdAt
       - updatedAt
       - casualtyCardId
-      - totalScore
       - clinicalResponse
       - hasAnySingleScore3
       - parameterScores

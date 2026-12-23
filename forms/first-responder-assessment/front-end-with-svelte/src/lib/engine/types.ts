@@ -195,7 +195,7 @@ export interface AssessmentData {
 // Grading types
 // ──────────────────────────────────────────────
 
-export type RiskLevel = 'low' | 'moderate' | 'high' | 'critical';
+export type RiskLevel = 'low' | 'moderate' | 'high' | 'critical' | '';
 
 export interface ResponderRule {
   id: string;
@@ -223,6 +223,8 @@ export interface GradingResult {
   overallCompetency: CompetencyLevel;
   overallFitness: FitnessDecision;
   overallRisk: RiskLevel;
+  /** True for a result that a missing answer could still make worse. */
+  provisional: { competency: boolean; fitness: boolean; risk: boolean };
   domainLevels: {
     physicalFitness: CompetencyLevel;
     clinicalSkills: CompetencyLevel;

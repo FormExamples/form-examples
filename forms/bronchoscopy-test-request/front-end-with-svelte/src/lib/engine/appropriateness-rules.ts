@@ -44,7 +44,7 @@ export function appropriatenessBand(score: number): AppropriatenessBand {
  * Rule IDs are stable and identical across every front-end and the back-end.
  */
 export function gradeAppropriateness(r: BronchoscopyRequest): {
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   firedRules: FiredRule[];
 } {
@@ -53,14 +53,14 @@ export function gradeAppropriateness(r: BronchoscopyRequest): {
 
   if (!indication || !procedure) {
     return {
-      appropriatenessScore: 5,
-      appropriatenessBand: 'may-be-appropriate',
+      appropriatenessScore: null,
+      appropriatenessBand: '',
       firedRules: [
         {
           ruleId: 'R-APPROP-UNSPECIFIED',
           axis: 'appropriateness',
           category: indication || 'unspecified',
-          description: 'Indication or procedure not yet specified — provisional appropriateness.'
+          description: 'Indication or procedure not yet specified — appropriateness not scored.'
         }
       ]
     };

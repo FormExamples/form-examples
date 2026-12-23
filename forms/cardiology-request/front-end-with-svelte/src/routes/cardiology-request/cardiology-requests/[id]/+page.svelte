@@ -41,19 +41,19 @@
   function validate(): boolean {
     const d = requestStore.data;
     const found: { id: string; message: string }[] = [];
-    if (d.referringClinician.trim() === '') {
+    if (d.clinician.clinicianName.trim() === '') {
       found.push({ id: 'referringClinician', message: 'Referring clinician is required.' });
     }
-    if (d.nhsNumber.trim() === '') {
+    if (d.patient.nhsNumber.trim() === '') {
       found.push({ id: 'nhsNumber', message: 'NHS number is required.' });
     }
-    if (d.requestedService === '') {
+    if (d.request.requestedService === '') {
       found.push({ id: 'requestedService', message: 'Requested service is required.' });
     }
-    if (d.referralReason === '') {
+    if (d.request.referralReason === '') {
       found.push({ id: 'referralReason', message: 'Primary reason for referral is required.' });
     }
-    if (d.clinicalQuestion.trim() === '') {
+    if (d.request.clinicalQuestion.trim() === '') {
       found.push({ id: 'clinicalQuestion', message: 'Specific clinical question is required.' });
     }
     errors = found;

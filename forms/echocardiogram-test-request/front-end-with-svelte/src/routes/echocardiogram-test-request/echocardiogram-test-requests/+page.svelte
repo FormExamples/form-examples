@@ -62,7 +62,7 @@
     {
       id: 'appropriatenessBand',
       header: 'Appropriateness',
-      format: fmt((v: string) => appropriatenessLabel(v as never))
+      format: (v: unknown) => appropriatenessLabel((v ?? '') as never)
     },
     {
       id: 'triageTier',
@@ -80,7 +80,7 @@
     {
       id: 'priorityBand',
       header: 'Priority',
-      format: fmt((v: string) => priorityLabel(v as never))
+      format: (v: unknown) => priorityLabel((v ?? '') as never)
     },
     {
       id: 'recommendation',

@@ -102,7 +102,9 @@
         "parqPlusClearance": "cleared",
         "bodyMassIndex": 23.4,
         "auditCScore": 0,
+        "minimumAuditCScore": 0,
         "auditCBand": "low",
+        "provisional": false,
         "computedRiskBand": "low",
         "finalRiskBand": "low",
         "computedRecommendation": "clear-to-proceed",
@@ -117,7 +119,7 @@
             "score": null,
             "band": "cleared",
             "category": "parq-plus-clearance",
-            "description": "All 7 PAR-Q+ general health items are no: cleared for general physical activity."
+            "description": "All 7 items adapted from the PAR-Q+ are no."
           },
           {
             "ruleId": "R-AUDITC-SCORE",
@@ -236,7 +238,9 @@
         "parqPlusClearance": "further-assessment-required",
         "bodyMassIndex": 25.7,
         "auditCScore": 2,
+        "minimumAuditCScore": 2,
         "auditCBand": "low",
+        "provisional": false,
         "computedRiskBand": "moderate",
         "finalRiskBand": "moderate",
         "computedRecommendation": "routine-review",
@@ -251,7 +255,7 @@
             "score": null,
             "band": "further-assessment-required",
             "category": "parq-plus-clearance",
-            "description": "At least one PAR-Q+ general health item is yes: further assessment required before starting."
+            "description": "At least one item adapted from the PAR-Q+ is yes: further assessment required before starting."
           },
           {
             "ruleId": "R-AUDITC-SCORE",
@@ -399,7 +403,9 @@
         "parqPlusClearance": "further-assessment-required",
         "bodyMassIndex": 31.1,
         "auditCScore": 12,
+        "minimumAuditCScore": 12,
         "auditCBand": "higher-risk",
+        "provisional": false,
         "computedRiskBand": "refer-urgently",
         "finalRiskBand": "refer-urgently",
         "computedRecommendation": "refer-urgently",
@@ -414,7 +420,7 @@
             "score": null,
             "band": "further-assessment-required",
             "category": "parq-plus-clearance",
-            "description": "At least one PAR-Q+ general health item is yes: further assessment required before starting."
+            "description": "At least one item adapted from the PAR-Q+ is yes: further assessment required before starting."
           },
           {
             "ruleId": "R-AUDITC-SCORE",
@@ -513,6 +519,136 @@
             "priority": "low",
             "description": "Influenza and pneumococcal vaccination overdue",
             "suggestedAction": "Signpost to the GP practice or occupational-health service to review and complete the vaccination schedule."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Incomplete, chest pain and binge drinking unanswered",
+      "description": "Same adult, but unexplained chest pain and the AUDIT-C question on six or more drinks are unanswered, and AUDIT-C question 1 scores 2: the low band, clear to proceed and the AUDIT-C score are withheld; the points so far are 2.",
+      "state": {
+        "context": {
+          "screeningPurpose": "gp-health-check",
+          "siteName": "Riverside Health Centre",
+          "assessmentDate": "2026-08-15",
+          "assessmentMode": "in-person"
+        },
+        "assessor": {
+          "name": "Priya Anand",
+          "role": "practice-nurse",
+          "employer": "Riverside Health Centre"
+        },
+        "patient": {
+          "name": "Sam Okafor",
+          "birthDate": "1996-04-10",
+          "sex": "male"
+        },
+        "activityDiet": {
+          "usualActivityLevel": "moderately-active",
+          "moderateExerciseDaysPerWeek": 4,
+          "fruitAndVegetablePortionsPerDay": 5
+        },
+        "smokingAlcohol": {
+          "smokingStatus": "never",
+          "cigarettesPerDay": null,
+          "auditCFrequency": 2,
+          "auditCTypicalQuantity": 0,
+          "auditCBingeFrequency": null
+        },
+        "medicalHistory": {
+          "conditionDiabetes": "no",
+          "conditionHypertension": "no",
+          "conditionAsthma": "no",
+          "conditionCopd": "no",
+          "conditionHeartDisease": "no",
+          "conditionKidneyDisease": "no",
+          "conditionThyroid": "no",
+          "conditionOther": ""
+        },
+        "familyHistory": {
+          "familyHistoryPrematureCardiacEvent": "no",
+          "familyHistoryOther": ""
+        },
+        "symptoms": {
+          "symptomUnexplainedChestPain": "",
+          "symptomDizzySpellsOrFainting": "no",
+          "symptomPersistentCoughOver3Weeks": "no",
+          "symptomUnexplainedWeightLoss": "no",
+          "symptomJointPainRestrictingMovement": "no",
+          "symptomShortnessOfBreathOnExertion": "no",
+          "symptomPalpitations": "no"
+        },
+        "parq": {
+          "parqDiagnosedHeartCondition": "no",
+          "parqChestPainAtRest": "no",
+          "parqChestPainDuringActivity": "no",
+          "parqDizzinessOrLossOfConsciousness": "no",
+          "parqOtherChronicMedicalCondition": "no",
+          "parqPrescribedMedicationForChronicCondition": "no",
+          "parqBoneOrJointProblem": "no"
+        },
+        "vitals": {
+          "heightAsCm": 178,
+          "weightAsKg": 74,
+          "restingBloodPressureSystolic": 118,
+          "restingBloodPressureDiastolic": 76,
+          "restingHeartRate": 62
+        },
+        "occupational": {
+          "jobRole": "",
+          "physicalDemandsOfRole": "",
+          "exposureNoise": "",
+          "exposureChemicals": "",
+          "exposureManualHandling": "",
+          "exposureOther": "",
+          "exposureOtherDetail": ""
+        },
+        "vaccination": {
+          "vaccinationUpToDate": "yes"
+        },
+        "consent": {
+          "consentToScreening": "yes",
+          "informationAccurateConfirmed": "yes",
+          "interpreterRequired": "no"
+        },
+        "summary": {
+          "overrideRiskBand": "",
+          "overrideReason": "",
+          "notes": "",
+          "signedByName": ""
+        }
+      },
+      "expected": {
+        "parqPlusClearance": "cleared",
+        "bodyMassIndex": 23.4,
+        "auditCScore": null,
+        "minimumAuditCScore": 2,
+        "auditCBand": "",
+        "provisional": false,
+        "computedRiskBand": "",
+        "finalRiskBand": "",
+        "computedRecommendation": "",
+        "finalRecommendation": "",
+        "overrideReason": "",
+        "isPaediatric": false,
+        "firedRules": [
+          {
+            "ruleId": "R-PARQ-CLEARANCE",
+            "instrument": "parq-plus",
+            "component": "PAR-Q+ general health screen",
+            "score": null,
+            "band": "cleared",
+            "category": "parq-plus-clearance",
+            "description": "All 7 items adapted from the PAR-Q+ are no."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-INCOMPLETE-001",
+            "category": "other",
+            "priority": "low",
+            "description": "Assessment incomplete - not answered: AUDIT-C question 3, chest pain",
+            "suggestedAction": "Complete these answers before relying on the risk band."
           }
         ]
       }

@@ -58,11 +58,8 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    const { mmseScore, mmseCategoryLabel, firedRules } = calculateMMSE(assessment.data);
     assessment.result = {
-      mmseScore,
-      mmseCategory: mmseCategoryLabel,
-      firedRules,
+      ...calculateMMSE(assessment.data),
       additionalFlags: detectAdditionalFlags(assessment.data),
       timestamp: new Date().toISOString()
     };

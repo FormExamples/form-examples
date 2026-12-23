@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>QRISK3 — clinician dashboard</title>
-  <meta name="description" content="QRISK3 clinician dashboard: review assessments with 10-year CVD risk %, risk band, care setting, and the NICE statin-threshold flag.">
+  <meta name="description" content="QRISK3 clinician dashboard: review the recorded inputs by care setting and input status.">
   <link rel="stylesheet" href="css/dashboard.css">
   <link rel="stylesheet" id="theme-stylesheet" href="css/themes/light.css">
   <script>
@@ -27,8 +27,7 @@
         <div class="page-header-title">
           <h1>QRISK3 — Clinician Dashboard</h1>
           <p class="subtitle">
-        Cardiovascular disease risk assessments with 10-year CVD risk,
-        risk band, care setting, and the NICE statin-threshold flag.
+        QRISK3 input records, with care setting, input status, and flags.
       </p>
         </div>
         <div class="page-header-controls no-print">
@@ -111,6 +110,12 @@
     </div>
   </header>
 
+  <aside class="clinical-use-notice" aria-label="Important notice">
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not
+    enter real patient or personal data.
+  </aside>
+
   <main>
     <!-- Status banner: shown when backend fetch fails and we fall back -->
     <div
@@ -152,21 +157,12 @@
         </div>
 
         <div class="filter-field">
-          <label for="filter-band">Risk Band</label>
-          <select id="filter-band" class="select">
-            <option value="">All bands</option>
-            <option value="low">Low</option>
-            <option value="raised">Raised</option>
-            <option value="high">High</option>
-          </select>
-        </div>
-
-        <div class="filter-field">
-          <label for="filter-statin">Statin</label>
-          <select id="filter-statin" class="select">
+          <label for="filter-status">Input Status</label>
+          <select id="filter-status" class="select">
             <option value="">All</option>
-            <option value="yes">Yes</option>
-            <option value="no">No</option>
+            <option value="complete">Inputs complete</option>
+            <option value="incomplete">Incomplete</option>
+            <option value="not-eligible">QRISK3 not valid</option>
           </select>
         </div>
 
@@ -220,11 +216,9 @@
 
     <footer class="page-footer">
       <p>
-        QRISK3 is a validated primary-prevention CVD risk instrument
-        recommended by NICE. This dashboard is a clinical-review tool built on a
-        representative approximation and is not a diagnosis. A 10-year risk of
-        10% or more meets the NICE threshold at which a statin should be
-        offered.
+        This dashboard lists recorded QRISK3 inputs. It shows no risk percentage
+        and no treatment advice: the QRISK3 calculator is at
+        <a href="https://qrisk.org">https://qrisk.org</a>.
       </p>
     </footer>
 

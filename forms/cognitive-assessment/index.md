@@ -10,6 +10,7 @@ Cognitive function screening using the MMSE (Mini-Mental State Examination) with
   - 24-30: Normal cognition
   - 18-23: Mild cognitive impairment
   - 0-17: Severe cognitive impairment
+- The total is given only when all 30 items are answered
 
 ## Steps
 

@@ -58,7 +58,8 @@
           "egfrMlMin": 95,
           "sleepApnoea": false,
           "neutropenia": false,
-          "asaGrade": "I"
+          "asaGrade": "I",
+          "screenComplete": true
         },
         "infectionPrep": {
           "vcjdRisk": false,
@@ -85,9 +86,10 @@
         "twoWeekWaitEligible": false,
         "twoWeekWaitRationale": "",
         "completenessPercent": 100,
-        "glasgowBlatchfordScore": 0,
-        "rockallScore": 0,
+        "bleedingPoints": 0,
+        "comorbidityPoints": 0,
         "riskBand": "low",
+        "provisional": false,
         "anticoagulantAction": "No anticoagulant / antiplatelet management required.",
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
@@ -105,10 +107,10 @@
             "description": "No suspected-cancer or acute criteria; triage follows the requested urgency (routine)."
           },
           {
-            "ruleId": "R-RISK-SCORE-LOW",
+            "ruleId": "R-RISK-POINTS-LOW",
             "axis": "risk",
             "category": "bleeding-score",
-            "description": "Glasgow-Blatchford 0 / Rockall 0 — low bleeding risk."
+            "description": "Bleeding points 0, comorbidity points 0 (local count) — low bleeding risk."
           }
         ],
         "flags": []
@@ -169,7 +171,8 @@
           "egfrMlMin": 78,
           "sleepApnoea": false,
           "neutropenia": false,
-          "asaGrade": "II"
+          "asaGrade": "II",
+          "screenComplete": true
         },
         "infectionPrep": {
           "vcjdRisk": false,
@@ -196,9 +199,10 @@
         "twoWeekWaitEligible": true,
         "twoWeekWaitRationale": "Age >= 55 with weight loss plus upper-GI symptoms (NICE NG12) — urgent endoscopy. Suspected GI malignancy — suspected-cancer two-week-wait pathway.",
         "completenessPercent": 100,
-        "glasgowBlatchfordScore": 1,
-        "rockallScore": 1,
+        "bleedingPoints": 1,
+        "comorbidityPoints": 1,
         "riskBand": "high",
+        "provisional": false,
         "anticoagulantAction": "DOAC (apixaban): omit on the day (and the day before for high-risk procedures) per BSG/ESGE; confirm renal function.",
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
@@ -222,10 +226,10 @@
             "description": "Suspected GI malignancy — suspected-cancer two-week-wait pathway."
           },
           {
-            "ruleId": "R-RISK-SCORE-LOW",
+            "ruleId": "R-RISK-POINTS-LOW",
             "axis": "risk",
             "category": "bleeding-score",
-            "description": "Glasgow-Blatchford 1 / Rockall 1 — low bleeding risk."
+            "description": "Bleeding points 1, comorbidity points 1 (local count) — low bleeding risk."
           },
           {
             "ruleId": "R-RISK-ANTICOAG-HIGH-PROCEDURE",
@@ -253,8 +257,8 @@
       }
     },
     {
-      "name": "emergency-upper-gi-bleeding-high-gbs-incomplete",
-      "description": "Acute haematemesis phoned through from the emergency department: OGD is first-line for upper-GI bleeding and active bleeding is itself an acute red flag forcing emergency triage; a low haemoglobin, active GI bleeding, anaemia, and chronic kidney disease combine into a Glasgow-Blatchford score of 11 (>=7), forcing the risk band to high, and several administrative fields are not yet captured — expect usually-appropriate + emergency + high risk + accept, completeness below 100.",
+      "name": "emergency-upper-gi-bleeding-high-points-incomplete",
+      "description": "Acute haematemesis phoned through from the emergency department: OGD is first-line for upper-GI bleeding and active bleeding is itself an acute red flag forcing emergency triage; a low haemoglobin, active GI bleeding, anaemia, and chronic kidney disease combine into 11 local bleeding points (>=7), forcing the risk band to high, and several administrative fields are not yet captured — expect usually-appropriate + emergency + high risk + accept, completeness below 100.",
       "state": {
         "clinician": {
           "clinicianName": "Dr Wei Zhang",
@@ -307,7 +311,8 @@
           "egfrMlMin": 42,
           "sleepApnoea": false,
           "neutropenia": false,
-          "asaGrade": ""
+          "asaGrade": "",
+          "screenComplete": true
         },
         "infectionPrep": {
           "vcjdRisk": false,
@@ -334,10 +339,11 @@
         "twoWeekWaitEligible": false,
         "twoWeekWaitRationale": "",
         "completenessPercent": 67,
-        "glasgowBlatchfordScore": 11,
-        "rockallScore": 4,
+        "bleedingPoints": 11,
+        "comorbidityPoints": 4,
         "riskBand": "high",
-        "anticoagulantAction": "No anticoagulant / antiplatelet management required.",
+        "provisional": false,
+        "anticoagulantAction": "Not assessed. Answer the open questions before planning anticoagulant or antiplatelet treatment.",
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
         "firedRules": [
@@ -372,10 +378,10 @@
             "description": "Missing requested urgency."
           },
           {
-            "ruleId": "R-RISK-SCORE-HIGH",
+            "ruleId": "R-RISK-POINTS-HIGH",
             "axis": "risk",
             "category": "bleeding-score",
-            "description": "Glasgow-Blatchford 11 / Rockall 4 — high bleeding / mortality risk."
+            "description": "Bleeding points 11, comorbidity points 4 (local count) — high bleeding / mortality risk."
           }
         ],
         "flags": [
@@ -392,6 +398,134 @@
             "priority": "medium",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the procedure should answer."
+          },
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "The pre-procedure risk band depends on questions not yet answered: NYHA class; ASA grade.",
+            "suggestedAction": "Answer these questions before the request is accepted."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-dyspepsia-ogd-low-risk",
+      "description": "The same request as \"routine-dyspepsia-ogd-low-risk-complete\", but nobody has confirmed that the red-flag, medicine and condition questions were asked. An unanswered safety question is not a pass, so the pre-procedure risk band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1985-03-14",
+          "nhsNumber": "943 476 5922",
+          "bodyMassIndex": 26.1,
+          "interpreterRequired": false
+        },
+        "request": {
+          "requestedProcedure": "ogd",
+          "primaryIndication": "dyspepsia",
+          "clinicalQuestion": "Six weeks of epigastric discomfort and early satiety, no response to a PPI trial — exclude peptic ulcer disease.",
+          "relevantHistory": "No alarm symptoms. No NSAID use. H. pylori stool antigen negative."
+        },
+        "redFlags": {
+          "redFlagDysphagia": false,
+          "redFlagWeightLoss": false,
+          "redFlagAnaemia": false,
+          "redFlagGiBleeding": false,
+          "redFlagAbdominalMass": false,
+          "redFlagAgeOver55": false,
+          "fitResultUgG": null,
+          "haemoglobinGL": 142,
+          "ferritinUgL": null
+        },
+        "medication": {
+          "takingAnticoagulant": false,
+          "anticoagulantAgent": "",
+          "takingAntiplatelet": false,
+          "antiplateletAgent": "",
+          "diabetesMedication": "none",
+          "allergies": "None known.",
+          "latexAllergy": false
+        },
+        "comorbidities": {
+          "cardiacNyhaClass": "I",
+          "pacemakerIcd": false,
+          "chronicKidneyDisease": false,
+          "egfrMlMin": 95,
+          "sleepApnoea": false,
+          "neutropenia": false,
+          "asaGrade": "I",
+          "screenComplete": false
+        },
+        "infectionPrep": {
+          "vcjdRisk": false,
+          "cpeCarriage": false,
+          "mrsa": false,
+          "bloodBorneVirus": false,
+          "fitForBowelPrep": false,
+          "bowelPrepAgent": "none",
+          "sedation": "throat-spray",
+          "escortAvailable": true
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-09-15",
+          "setting": "outpatient",
+          "notes": "Patient keen on throat spray rather than sedation; driving self home."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "triageTier": "routine",
+        "targetTimeframe": "Within 6 weeks",
+        "twoWeekWaitEligible": false,
+        "twoWeekWaitRationale": "",
+        "completenessPercent": 100,
+        "bleedingPoints": 0,
+        "comorbidityPoints": 0,
+        "riskBand": "",
+        "provisional": false,
+        "anticoagulantAction": "Not assessed. Answer the open questions before planning anticoagulant or antiplatelet treatment.",
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-DYSPEPSIA-IDEAL",
+            "axis": "appropriateness",
+            "category": "dyspepsia",
+            "description": "Requested ogd procedure is the recommended examination for \"dyspepsia\"."
+          },
+          {
+            "ruleId": "R-URGENCY-REQUESTED",
+            "axis": "urgency",
+            "category": "requested",
+            "description": "No suspected-cancer or acute criteria; triage follows the requested urgency (routine)."
+          },
+          {
+            "ruleId": "R-RISK-INCOMPLETE",
+            "axis": "risk",
+            "category": "unanswered",
+            "description": "Pre-procedure risk band withheld. Not answered: confirmation that the red-flag, medicine and condition questions were all asked."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "The pre-procedure risk band depends on questions not yet answered: confirmation that the red-flag, medicine and condition questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

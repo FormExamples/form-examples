@@ -1,6 +1,6 @@
 import type { StepConfig, AssessmentData } from '#lib/engine/types.js';
 
-export const TOTAL_STEPS = 11;
+export const TOTAL_STEPS = 12;
 
 export const steps: StepConfig[] = [
   { number: 1, title: 'Demographics', shortTitle: 'Demographics', section: 'demographics' },
@@ -23,7 +23,18 @@ export const steps: StepConfig[] = [
   { number: 8, title: 'Current Medications', shortTitle: 'Meds', section: 'currentMedications' },
   { number: 9, title: 'Medical History', shortTitle: 'Medical', section: 'medicalHistory' },
   { number: 10, title: 'Social History', shortTitle: 'Social', section: 'socialHistory' },
-  { number: 11, title: 'Capacity & Consent', shortTitle: 'Capacity', section: 'capacityAndConsent' }
+  {
+    number: 11,
+    title: 'Capacity & Consent',
+    shortTitle: 'Capacity',
+    section: 'capacityAndConsent'
+  },
+  {
+    number: 12,
+    title: 'Global Functioning (GAF)',
+    shortTitle: 'GAF',
+    section: 'globalFunctioning'
+  }
 ];
 
 export function getVisibleSteps(_data: AssessmentData): StepConfig[] {

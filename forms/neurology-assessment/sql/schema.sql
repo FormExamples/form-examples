@@ -275,10 +275,10 @@ CREATE TABLE neurology_assessment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES neurology_assessment.assessment(id) ON DELETE CASCADE,
-    nihss_total_score INTEGER NOT NULL DEFAULT 0
+    nihss_total_score INTEGER
         CHECK (nihss_total_score >= 0 AND nihss_total_score <= 42),
-    nihss_severity VARCHAR(20) NOT NULL DEFAULT ''
-        CHECK (nihss_severity IN ('no_stroke_symptoms', 'minor', 'moderate', 'moderate_to_severe', 'severe', '')),
+    nihss_severity VARCHAR(30) NOT NULL DEFAULT ''
+        CHECK (nihss_severity IN ('No stroke symptoms', 'Minor stroke', 'Moderate stroke', 'Moderate to severe stroke', 'Severe stroke', '')),
     modified_rankin_score INTEGER
         CHECK (modified_rankin_score IS NULL OR (modified_rankin_score >= 0 AND modified_rankin_score <= 6)),
     barthel_index INTEGER
@@ -296,9 +296,9 @@ COMMENT ON TABLE neurology_assessment.grade IS
 COMMENT ON COLUMN neurology_assessment.grade.assessment_id IS
     'Foreign key to the parent assessment (unique, enforcing 1:1).';
 COMMENT ON COLUMN neurology_assessment.grade.nihss_total_score IS
-    'NIHSS total score (0-42).';
+    'NIHSS total score (0-42). Null while an answer it needs is missing.';
 COMMENT ON COLUMN neurology_assessment.grade.nihss_severity IS
-    'NIHSS severity: no_stroke_symptoms (0), minor (1-4), moderate (5-15), moderate_to_severe (16-20), severe (21-42).';
+    'NIHSS severity: No stroke symptoms (0), Minor stroke (1-4), Moderate stroke (5-15), Moderate to severe stroke (16-20), or Severe stroke (21-42). Empty while an answer it needs is missing.';
 COMMENT ON COLUMN neurology_assessment.grade.modified_rankin_score IS
     'Modified Rankin Scale score (0-6) at time of grading.';
 COMMENT ON COLUMN neurology_assessment.grade.barthel_index IS

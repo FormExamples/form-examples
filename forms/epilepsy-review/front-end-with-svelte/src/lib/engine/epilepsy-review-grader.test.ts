@@ -81,6 +81,8 @@ describe('seizure-control classification', () => {
   it('is seizure-free when there are no seizures', () => {
     const d = createDefaultAssessment();
     d.seizures.seizureFrequency = 'none';
+    d.seizures.seizureTrend = 'stable';
+    d.injuries.statusEpilepticus = 'no';
     expect(classifyControl(d)).toBe('seizure-free');
   });
 
@@ -88,6 +90,7 @@ describe('seizure-control classification', () => {
     const d = createDefaultAssessment();
     d.seizures.seizureFrequency = 'less-than-monthly';
     d.seizures.seizureTrend = 'seizure-free';
+    d.injuries.statusEpilepticus = 'no';
     expect(classifyControl(d)).toBe('seizure-free');
   });
 
@@ -95,7 +98,23 @@ describe('seizure-control classification', () => {
     const d = createDefaultAssessment();
     d.seizures.seizureFrequency = 'monthly';
     d.seizures.seizureTrend = 'stable';
+    d.injuries.statusEpilepticus = 'no';
     expect(classifyControl(d)).toBe('controlled');
+  });
+
+  it('is withheld while frequency, trend or status epilepticus is unanswered', () => {
+    expect(classifyControl(createDefaultAssessment())).toBe('');
+    const d = createDefaultAssessment();
+    d.seizures.seizureFrequency = 'none';
+    d.seizures.seizureTrend = 'seizure-free';
+    expect(classifyControl(d)).toBe('');
+    const r = review(d);
+    expect(r.firedRules[0].description).toBe(
+      'Seizure control not classified, not answered: Status epilepticus'
+    );
+    expect(r.flags.find((f) => f.id === 'F-INCOMPLETE-001')?.description).toContain(
+      'Status epilepticus'
+    );
   });
 
   it('is uncontrolled on an increasing trend', () => {
@@ -169,9 +188,10 @@ describe('review completeness', () => {
 });
 
 describe('full review engine', () => {
-  it('grades an empty review incomplete and seizure-free with flags', () => {
+  it('grades an empty review incomplete, with no seizure control, and flags it', () => {
     const r = review(createDefaultAssessment());
     expect(r.reviewStatus).toBe('incomplete');
+    expect(r.seizureControl).toBe('');
     expect(r.flags.some((f) => f.id === 'F-INCOMPLETE-001')).toBe(true);
   });
 

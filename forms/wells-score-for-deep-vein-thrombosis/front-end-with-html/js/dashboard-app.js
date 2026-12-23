@@ -82,7 +82,7 @@ function bandClass(band) {
 function bandLabel(band) {
   if (band === 'likely') return 'Likely';
   if (band === 'unlikely') return 'Unlikely';
-  return 'N/A';
+  return 'Incomplete';
 }
 
 function settingLabel(setting) {

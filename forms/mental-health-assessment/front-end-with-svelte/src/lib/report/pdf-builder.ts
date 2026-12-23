@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { severityLabel, calculateAge } from '#lib/engine/utils.js';
+import { auditCText, calculateAge, scoreText } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -34,8 +34,8 @@ export function buildPdfDocument(
             width: '*',
             text: [
               { text: 'PHQ-9 Depression: ', bold: true, fontSize: 14 },
-              { text: `${result.phq9.score}/${result.phq9.maxScore}`, fontSize: 14, bold: true },
-              { text: `\n${severityLabel(result.phq9.severity)}`, fontSize: 11, color: '#4b5563' }
+              { text: scoreText(result.phq9), fontSize: 14, bold: true },
+              { text: `\n${result.phq9.label}`, fontSize: 11, color: '#4b5563' }
             ],
             alignment: 'center'
           },
@@ -43,12 +43,18 @@ export function buildPdfDocument(
             width: '*',
             text: [
               { text: 'GAD-7 Anxiety: ', bold: true, fontSize: 14 },
-              { text: `${result.gad7.score}/${result.gad7.maxScore}`, fontSize: 14, bold: true },
-              { text: `\n${severityLabel(result.gad7.severity)}`, fontSize: 11, color: '#4b5563' }
+              { text: scoreText(result.gad7), fontSize: 14, bold: true },
+              { text: `\n${result.gad7.label}`, fontSize: 11, color: '#4b5563' }
             ],
             alignment: 'center'
           }
         ],
+        margin: [0, 0, 0, 8] as [number, number, number, number]
+      },
+      {
+        text: `AUDIT-C alcohol screen: ${auditCText(result).score} (${auditCText(result).label})`,
+        fontSize: 11,
+        alignment: 'center',
         margin: [0, 0, 0, 20] as [number, number, number, number]
       },
 

@@ -76,3 +76,31 @@ export function gradeCompleteness(r: TumorMarkerResult): {
   const reportCompletenessPercent = Math.round((presentCount / sections.length) * 100);
   return { reportCompletenessPercent, firedRules };
 }
+
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems: { label: string; recorded: (r: TumorMarkerResult) => boolean }[] = [
+  {
+    label: 'specimen condition',
+    recorded: (r) => r.specimenCondition !== ''
+  },
+  {
+    label: 'measured marker values',
+    recorded: (r) => hasAnyMeasuredMarker(r)
+  },
+  {
+    label: 'overall result status',
+    recorded: (r) => r.overallResultStatus !== ''
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/** Labels of the items still to be recorded before the report can support a normal result. */
+export function missingForConclusion(r: TumorMarkerResult): string[] {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}

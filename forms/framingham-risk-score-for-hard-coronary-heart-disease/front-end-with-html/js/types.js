@@ -87,13 +87,13 @@
   }
 
   /** Human-readable label for a risk level. */
-  function riskLevelLabel(level) {
+  function riskLevelLabel(level, provisional = false) {
+    if (provisional) return `At least ${riskLevelLabel(level)} (provisional)`;
     switch (level) {
       case 'low': return 'Low Risk';
       case 'intermediate': return 'Intermediate Risk';
       case 'high': return 'High Risk';
-      case 'draft': return 'Draft (incomplete)';
-      default: return 'Unknown';
+      default: return 'Incomplete';
     }
   }
 
@@ -103,7 +103,6 @@
       case 'low': return 'risk-low';
       case 'intermediate': return 'risk-intermediate';
       case 'high': return 'risk-high';
-      case 'draft': return 'risk-draft';
       default: return 'risk-draft';
     }
   }
@@ -125,13 +124,8 @@
     return status === 'current';
   }
 
-  /** Treat data as draft if age and sex are both missing. */
-  function isLikelyDraft(data) {
-    return data.demographics.age === null && data.demographics.sex === '';
-  }
-
   // Attach to namespace
   
   
 
-export { emptyAssessment, riskLevelLabel, riskLevelClass, convertMmolToMg, calculateBmi, isSmoker, isLikelyDraft };
+export { emptyAssessment, riskLevelLabel, riskLevelClass, convertMmolToMg, calculateBmi, isSmoker };

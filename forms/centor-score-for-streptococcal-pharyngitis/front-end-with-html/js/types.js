@@ -172,8 +172,29 @@ function riskBandLabel(band) {
     case 'low': return 'Low risk (McIsaac ≤ 1)';
     case 'moderate': return 'Moderate risk (McIsaac 2–3)';
     case 'high': return 'High risk (McIsaac 4–5)';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** Band for display, marked provisional while criteria or age are unanswered. */
+function gradedBandLabel(band, complete) {
+  if (band === '') return complete ? 'Not scored (under 3 years)' : 'Incomplete';
+  if (complete) return riskBandLabel(band);
+  return band === 'high'
+    ? 'High risk (McIsaac 4–5, provisional)'
+    : 'At least moderate risk (provisional)';
+}
+
+/** Total for display. While anything is unanswered it is a lower bound, not a result. */
+function totalLabel(total, complete) {
+  if (total === null || total === undefined) return '—';
+  return complete ? String(total) : `At least ${total}`;
+}
+
+/** One criterion's point for display. */
+function pointLabel(point) {
+  if (point === null || point === undefined) return 'Not recorded';
+  return `${point} point ${point === 1 ? '(positive)' : '(negative)'}`;
 }
 
 /** CSS class hint for the risk-band badge (reuses the shared risk palette). */
@@ -188,6 +209,7 @@ function riskBandClass(band) {
 
 /** Human-readable label for the McIsaac age modifier. */
 function ageModifierLabel(modifier) {
+  if (modifier === null || modifier === undefined) return 'None (needs an age of 3 or over)';
   if (modifier > 0) return `+${modifier} (age 3–14)`;
   if (modifier < 0) return `${modifier} (age ≥ 45)`;
   return '0 (age 15–44)';
@@ -237,4 +259,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, riskBandLabel, riskBandClass, ageModifierLabel, clinicianRoleLabel, careSettingLabel, sexLabel, priorityLabel };
+export { emptyAssessment, riskBandLabel, gradedBandLabel, totalLabel, pointLabel, riskBandClass, ageModifierLabel, clinicianRoleLabel, careSettingLabel, sexLabel, priorityLabel };

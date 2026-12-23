@@ -1,9 +1,9 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import {
-  AUDIT_C_BAND_LABELS,
   PARQ_CLEARANCE_LABELS,
-  RECOMMENDATION_LABELS,
-  RISK_BAND_LABELS
+  auditCDisplay,
+  recommendationDisplay,
+  riskBandDisplay
 } from '#lib/engine/grader.js';
 import type { HealthScreeningQuestionnaire, GradingResult } from '#lib/engine/types.js';
 import { titleCase } from '#lib/engine/utils.js';
@@ -71,8 +71,8 @@ export function buildPdfDocument(
   } else if (result.finalRiskBand !== result.computedRiskBand) {
     content.push({
       text:
-        `Assessor override. Computed risk band was ${titleCase(result.computedRiskBand)}; ` +
-        `the assessor recorded ${titleCase(result.finalRiskBand)}. ` +
+        `Assessor override. Computed risk band was ${riskBandDisplay(result, result.computedRiskBand)}; ` +
+        `the assessor recorded ${riskBandDisplay(result, result.finalRiskBand)}. ` +
         `Reason: ${result.overrideReason || 'not stated'}. ` +
         'Safety flags below are unaffected by the override.',
       fontSize: 9,
@@ -89,7 +89,7 @@ export function buildPdfDocument(
         body: [
           [
             {
-              text: `${result.isPaediatric ? 'Not scored — paediatric' : RISK_BAND_LABELS[result.finalRiskBand || 'low']} — ${RECOMMENDATION_LABELS[result.finalRecommendation || 'clear-to-proceed']}`,
+              text: `${riskBandDisplay(result, result.finalRiskBand)} — ${recommendationDisplay(result.finalRecommendation)}`,
               alignment: 'center',
               bold: true,
               fontSize: 13,
@@ -123,9 +123,7 @@ export function buildPdfDocument(
       margin: [0, 0, 0, 6] as Margin
     },
     {
-      text:
-        (result.auditCScore === null ? 'Not completed' : `${result.auditCScore} / 12`) +
-        (result.auditCBand ? ` — ${AUDIT_C_BAND_LABELS[result.auditCBand]}` : ''),
+      text: auditCDisplay(result),
       fontSize: 10,
       margin: [0, 0, 0, 16] as Margin
     }

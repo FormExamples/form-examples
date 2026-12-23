@@ -16,12 +16,30 @@ export interface DashboardRow {
   patientIdentifier: string;
   careSetting: string;
   triagedDate: string;
-  priorityLevel: PriorityLevel;
+  /** null = withheld (Incomplete). */
+  priorityLevel: PriorityLevel | null;
   priorityName: string;
-  priorityColour: PriorityColour;
-  news2Total: number;
-  targetMinutes: number;
+  priorityColour: PriorityColour | '';
+  news2Total: number | null;
+  targetMinutes: number | null;
   flagCount: number;
+}
+
+/** Every discriminator question answered "no"; each sample then sets its own. */
+function noDiscriminators(): AssessmentData['discriminators'] {
+  return {
+    airwayThreat: 'no',
+    breathingInadequate: 'no',
+    circulationShock: 'no',
+    haemorrhageMajor: 'no',
+    consciousnessReduced: 'no',
+    seizureActive: 'no',
+    focalNeurology: 'no',
+    sepsisFeatures: 'no',
+    chestPainCardiac: 'no',
+    strokeFeatures: 'no',
+    paediatricRedFlag: 'no'
+  };
 }
 
 /** Level 1 — Immediate. Life-threat discriminator (airway) + high NEWS2. */
@@ -51,6 +69,7 @@ function immediate(): AssessmentData {
   d.vitals.consciousnessAcvpu = 'V'; // 3
   d.vitals.temperature = 38.4; // 1
   d.pain.painScore = 5;
+  d.discriminators = noDiscriminators();
   d.discriminators.airwayThreat = 'yes';
   d.discriminators.breathingInadequate = 'yes';
   d.note.clinicalNotes = 'To resus; airway support and senior review on arrival.';
@@ -84,6 +103,7 @@ function veryUrgent(): AssessmentData {
   d.vitals.consciousnessAcvpu = 'A'; // 0
   d.vitals.temperature = 36.9; // 0
   d.pain.painScore = 8;
+  d.discriminators = noDiscriminators();
   d.discriminators.chestPainCardiac = 'yes';
   d.note.clinicalNotes = 'ECG within 10 minutes; ACS pathway; analgesia given.';
   return d;
@@ -112,6 +132,7 @@ function urgent(): AssessmentData {
   d.vitals.consciousnessAcvpu = 'A'; // 0
   d.vitals.temperature = 37.6; // 0
   d.pain.painScore = 5;
+  d.discriminators = noDiscriminators();
   d.note.clinicalNotes = 'Moderate pain; analgesia and observations, review within 60 minutes.';
   return d;
 }
@@ -143,6 +164,7 @@ function nonUrgent(): AssessmentData {
   d.vitals.consciousnessAcvpu = 'A'; // 0
   d.vitals.temperature = 36.7; // 0
   d.pain.painScore = 0;
+  d.discriminators = noDiscriminators();
   d.note.clinicalNotes = 'Clean and dress the wound; routine review.';
   return d;
 }

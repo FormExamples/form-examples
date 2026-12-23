@@ -777,9 +777,9 @@ function renderStep8() {
 /** Render the live burden / status summary. */
 function renderLiveSummary() {
   const g = calculateSmrGrade(state);
-  const burden = `<span class="risk-badge ${burdenBandClass(g.burdenBand)}">${esc(burdenBandLabel(g.burdenBand))}</span>`;
+  const burden = `<span class="risk-badge ${burdenBandClass(g.burdenBand)}">${g.provisional ? 'At least ' : ''}${esc(burdenBandLabel(g.burdenBand))}</span>`;
   const status = `<span class="risk-badge ${reviewStatusClass(g.reviewStatus)}">${esc(reviewStatusLabel(g.reviewStatus))}</span>`;
-  const acbCls = g.anticholinergicBand === 'significant' ? 'warn' : 'ok';
+  const acbCls = { significant: 'warn', low: 'ok' }[g.anticholinergicBand] || 'muted';
   return (
     `<div class="readout-line"><strong>${g.medicineCount}</strong> medicine(s), ` +
     `<strong>${g.regularMedicineCount}</strong> regular</div>` +
@@ -888,7 +888,7 @@ function renderReport() {
 
   const {
     medicineCount, regularMedicineCount, anticholinergicBurdenScore,
-    polypharmacyBand, anticholinergicBand, burdenBand, reviewStatus,
+    polypharmacyBand, anticholinergicBand, burdenBand, provisional, reviewStatus,
     stopFlags, startFlags, flaggedIssues, timestamp
   } = lastResult;
 
@@ -900,7 +900,7 @@ function renderReport() {
         <td>${esc(m.indication || '—')}</td>
         <td>${esc(m.isRegular === 'yes' ? 'Regular' : (m.isRegular === 'no' ? 'When required' : '—'))}${m.isHighRisk === 'yes' ? ` · high-risk ${esc(highRiskClassLabel(m.highRiskClass) || '')}` : ''}</td>
         <td>${esc(adherenceLabel(m.adherence) || '—')}</td>
-        <td class="num"><span class="grade-pill">${m.anticholinergicBurdenPoints === null ? 0 : m.anticholinergicBurdenPoints}</span></td>
+        <td class="num"><span class="grade-pill">${m.anticholinergicBurdenPoints ?? '—'}</span></td>
       </tr>
     `).join('');
 
@@ -935,7 +935,7 @@ function renderReport() {
       <div class="risk-banner ${burdenBandClass(burdenBand)}">
         <div>
           <span class="risk-banner-label">Composite burden band</span>
-          <span class="risk-banner-value">${esc(burdenBandLabel(burdenBand))}</span>
+          <span class="risk-banner-value">${provisional ? 'At least ' : ''}${esc(burdenBandLabel(burdenBand))}</span>
         </div>
         <span class="risk-badge ${reviewStatusClass(reviewStatus)}">${esc(reviewStatusLabel(reviewStatus))}</span>
       </div>

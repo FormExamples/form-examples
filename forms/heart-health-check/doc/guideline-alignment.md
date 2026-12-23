@@ -31,7 +31,7 @@ How the Heart Health Check form maps to NICE and ESC guidance.
 | 7 | Smoking & Alcohol | NICE NG209 *Tobacco*; NICE CG115 *Alcohol use disorders* |
 | 8 | Physical Activity & Diet | NICE PH44 (Physical activity brief advice); CMO physical activity guidelines |
 | 9 | Body Measurements | NICE CG189 *Obesity: identification, assessment and management* |
-| 10 | Review & Calculate | NICE CG181 §1.3 (risk discussion and statin offer) |
+| 10 | Review & Calculate | QRISK3 input check; NICE CG181 §1.3 applies once QRISK3 is calculated elsewhere |
 
 ## NICE CG181 statin thresholds
 

@@ -3,7 +3,13 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { severityLabel, severityColor, priorityColor, calculateAge } from '#lib/engine/utils.js';
+  import {
+    scoreText,
+    severityText,
+    severityColor,
+    priorityColor,
+    calculateAge
+  } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   const id = $derived(page.params.id ?? 'new');
@@ -62,8 +68,8 @@
   <main class="mx-16 px-4 py-6">
     <!-- SNOT-22 result banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {severityColor(result.severityLevel)}">
-      <div class="text-3xl font-bold">SNOT-22: {result.totalScore} / 110</div>
-      <div class="mt-2 text-sm">{severityLabel(result.severityLevel)}</div>
+      <div class="text-3xl font-bold">SNOT-22: {scoreText(result)}</div>
+      <div class="mt-2 text-sm">{severityText(result)}</div>
       <div class="mt-2 text-sm opacity-75">
         {result.answeredCount} of 22 items answered · Generated {new Date(
           result.timestamp

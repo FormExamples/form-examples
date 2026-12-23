@@ -1,79 +1,71 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
   const d = assessment.data.rolePlay2;
+
+  const safetyOptions = [
+    { value: 'low', label: 'Low — routine, non-urgent' },
+    { value: 'standard', label: 'Standard — typical clinical encounter' },
+    { value: 'high', label: 'High — urgent, high-stakes, or breaking bad news' }
+  ];
 </script>
 
 <Fieldset legend="Role-play 2 — Clinical explanation">
   <p class="hint">
-    The candidate explains a diagnosis or management plan to the patient. Record the scenario
-    context and the assessor's observations.
+    A clinical-explanation scenario: explaining a diagnosis, treatment, or procedure to the patient
+    or a relative.
   </p>
-
-  <Field
-    label="Clinical setting"
-    inputId="rp2Setting"
-    description="e.g. Outpatient clinic, emergency department"
-  >
+  <Field label="Scenario title" required inputId="rolePlay2-scenarioTitle">
     <TextInput
-      id="rp2Setting"
-      aria-describedby="rp2Setting-desc"
-      label="Clinical setting"
-      bind:value={d.setting}
+      id="rolePlay2-scenarioTitle"
+      label="Scenario title"
+      required
+      bind:value={d.scenarioTitle}
     />
   </Field>
-
-  <Field
-    label="Patient role"
-    inputId="rp2PatientRole"
-    description="The role played by the interlocutor"
-  >
+  <Field label="Scenario summary" inputId="rolePlay2-scenarioSummary">
+    <TextAreaInput
+      id="rolePlay2-scenarioSummary"
+      label="Scenario summary"
+      rows={3}
+      bind:value={d.scenarioSummary}
+    />
+  </Field>
+  <Field label="Patient (interlocutor) role" inputId="rolePlay2-patientRole">
     <TextInput
-      id="rp2PatientRole"
-      aria-describedby="rp2PatientRole-desc"
-      label="Patient role"
+      id="rolePlay2-patientRole"
+      label="Patient (interlocutor) role"
       bind:value={d.patientRole}
     />
   </Field>
-
-  <Field label="Candidate task" inputId="rp2CandidateTask">
-    <TextAreaInput
-      id="rp2CandidateTask"
-      label="Candidate task"
-      rows={2}
-      bind:value={d.candidateTask}
-    />
+  <Field label="Clinical setting" inputId="rolePlay2-setting">
+    <TextInput id="rolePlay2-setting" label="Clinical setting" bind:value={d.setting} />
   </Field>
-
-  <Field label="Assessor notes" inputId="rp2Notes">
-    <TextAreaInput id="rp2Notes" label="Assessor notes" rows={3} bind:value={d.notes} />
-  </Field>
-
-  <Field label="Role-play completed">
-    <RadioGroup label="Role-play 2 completed">
-      <label>
-        <input
-          type="radio"
-          class="radio-input"
-          name="rp2Completed"
-          value="yes"
-          bind:group={d.completed}
-        />
-        Yes
-      </label>
-      <label>
-        <input
-          type="radio"
-          class="radio-input"
-          name="rp2Completed"
-          value="no"
-          bind:group={d.completed}
-        />
-        No
-      </label>
+  <Field label="Safety-criticality of the scenario">
+    <RadioGroup label="Safety-criticality of the scenario">
+      {#each safetyOptions as opt (opt.value)}
+        <label>
+          <input
+            type="radio"
+            class="radio-input"
+            name="rolePlay2-safetyCriticality"
+            value={opt.value}
+            bind:group={d.safetyCriticality}
+          />
+          {opt.label}
+        </label>
+      {/each}
     </RadioGroup>
+  </Field>
+  <Field label="Examiner notes for this role-play" inputId="rolePlay2-examinerNotes">
+    <TextAreaInput
+      id="rolePlay2-examinerNotes"
+      label="Examiner notes for this role-play"
+      rows={4}
+      bind:value={d.examinerNotes}
+    />
   </Field>
 </Fieldset>

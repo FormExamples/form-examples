@@ -64,7 +64,7 @@ function responseClassificationLabel(value) {
     case 'cardiac-condition': return 'Cardiac condition';
     case 'critical': return 'Critical';
     case 'inconclusive': return 'Inconclusive';
-    default: return 'Not graded';
+    default: return 'Incomplete';
   }
 }
 
@@ -75,7 +75,7 @@ function severityLabel(value) {
     case 'minor': return 'Minor';
     case 'moderate': return 'Moderate';
     case 'major': return 'Major';
-    default: return 'Not graded';
+    default: return 'Incomplete';
   }
 }
 
@@ -86,7 +86,7 @@ function followUpUrgencyLabel(value) {
     case 'recommended': return 'Recommended';
     case 'urgent': return 'Urgent';
     case 'critical-alert': return 'Critical alert';
-    default: return 'Not graded';
+    default: return 'Incomplete';
   }
 }
 

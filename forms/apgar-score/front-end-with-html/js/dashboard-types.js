@@ -12,7 +12,7 @@
  */
 
 /**
- * Derived band emitted by the scoring engine for the latest scored timepoint.
+ * Derived band emitted by the scoring engine for the lowest total across timepoints.
  * Lower-case strings matching the SvelteKit dashboard so the same backend
  * payload can drive either UI without translation.
  *
@@ -27,7 +27,7 @@
 
 /**
  * Assessment row displayed in the clinician dashboard. Each row summarises one
- * Apgar assessment: the 1- and 5-minute totals, the band for the latest scored
+ * Apgar assessment: the 1- and 5-minute totals, the band for the lowest total of any scored
  * timepoint, and a resuscitation flag (raised when any timepoint total <= 3).
  *
  * Mirrors `AssessmentRow` in
@@ -40,7 +40,7 @@
  * @property {CareSetting} careSetting    - where the birth was attended
  * @property {ApgarTotal} oneMinuteScore - 1-minute total (0-10) or null
  * @property {ApgarTotal} fiveMinuteScore - 5-minute total (0-10) or null
- * @property {Band} band                 - band of the latest scored timepoint
+ * @property {Band} band                 - band of the lowest total; '' = withheld (Incomplete)
  * @property {boolean} resuscitationFlag - true when any timepoint total <= 3
  * @property {string} assessedAt         - ISO date of birth (yyyy-mm-dd)
  */

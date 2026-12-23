@@ -1,8 +1,8 @@
-// ──────────────────────────────────────────────
-// Core care privacy notice data types
-// ──────────────────────────────────────────────
+// The state and result of the privacy notice. Both front-ends use this shape: it
+// is the one the HTML form keeps, exports and imports.
 
-export interface PracticeConfiguration {
+/** The practice details printed in the notice. */
+export interface PracticeConfig {
   practiceName: string;
   practiceAddress: string;
   dpoName: string;
@@ -11,35 +11,33 @@ export interface PracticeConfiguration {
   dataSharingPartners: string;
 }
 
-export interface AcknowledgmentSignature {
-  agreed: boolean;
-  patientTypedFullName: string;
-  patientTypedDate: string;
+export interface Acknowledgment {
+  checked: boolean;
+  patientName: string;
+  date: string;
 }
-
-// ──────────────────────────────────────────────
-// Full assessment data model
-// ──────────────────────────────────────────────
 
 export interface AssessmentData {
-  practiceConfiguration: PracticeConfiguration;
-  acknowledgmentSignature: AcknowledgmentSignature;
+  config: PracticeConfig;
+  acknowledgment: Acknowledgment;
+  /** When the form was submitted, or null. */
+  submittedAt: string | null;
 }
 
-// ──────────────────────────────────────────────
-// Validation result types
-// ──────────────────────────────────────────────
+export type CompletenessStatus = 'complete' | 'incomplete';
 
+/** One required answer. The rule fires while the answer is missing. */
 export interface ValidationRule {
   id: string;
-  section: string;
+  category: string;
+  description: string;
   field: string;
-  message: string;
+  answered: (data: AssessmentData) => boolean;
 }
 
 export interface FiredRule {
   id: string;
-  section: string;
+  category: string;
   description: string;
   field: string;
 }
@@ -52,20 +50,20 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
+  overallStatus: CompletenessStatus;
   completenessPercent: number;
-  status: 'Complete' | 'Incomplete';
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
-  timestamp: string;
 }
 
-// ──────────────────────────────────────────────
-// Step configuration
-// ──────────────────────────────────────────────
+/** The grading, and when it was made. */
+export interface AssessmentReport extends GradingResult {
+  timestamp: string;
+}
 
 export interface StepConfig {
   number: number;
   title: string;
   shortTitle: string;
-  section: keyof AssessmentData | 'privacyNotice';
+  section: 'config' | 'acknowledgment' | 'privacyNotice';
 }

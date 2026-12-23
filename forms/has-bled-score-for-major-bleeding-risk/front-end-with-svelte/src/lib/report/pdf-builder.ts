@@ -1,7 +1,8 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  riskBandLabel,
+  bandText,
+  scoreText,
   priorityLabel,
   careSettingLabel,
   clinicianRoleLabel,
@@ -40,14 +41,14 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `HAS-BLED score: ${result.hasBledScore} of 9`,
+        text: `HAS-BLED score: ${scoreText(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: riskBandLabel(result.riskBand),
+        text: bandText(result),
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',

@@ -4,8 +4,11 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    riskBandLabel,
-    riskBandColor,
+    inputStatusLabel,
+    inputStatusColor,
+    nextStepText,
+    QRISK3_URL,
+    RESULT_TEXT,
     priorityLabel,
     priorityColor,
     careSettingLabel,
@@ -51,18 +54,12 @@
       pdfError = 'Failed to generate PDF. Please check your connection and try again.';
     }
   }
-
-  const riskText = $derived(
-    result && result.tenYearRiskPercent !== null
-      ? `${result.tenYearRiskPercent}%`
-      : 'Not computable'
-  );
 </script>
 
 {#if result}
   <header class="border-b border-base-300 bg-base-100 shadow-sm no-print">
     <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-4">
-      <h1 class="text-lg font-bold text-base-content">QRISK3 assessment report</h1>
+      <h1 class="text-lg font-bold text-base-content">QRISK3 input record</h1>
       <div class="flex items-center gap-3">
         {#if pdfError}
           <span class="text-sm text-error">{pdfError}</span>
@@ -80,72 +77,43 @@
   </header>
 
   <main class="mx-16 px-4 py-6">
-    <!-- Representative-model disclaimer -->
-    <div
-      class="mb-4 rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm text-base-content/80"
-    >
-      <strong>Representative model.</strong> This is a documented approximation in the shape of QRISK3,
-      not the official QRISK3-2017 algorithm, and must not be used for real clinical decision-making.
-    </div>
-
-    <!-- Risk banner -->
-    <div class="mb-6 rounded-xl border-2 p-6 text-center {riskBandColor(result.riskBand)}">
-      <div class="text-3xl font-bold">10-year CVD risk: {riskText}</div>
-      <div class="mt-2 text-sm font-semibold">{riskBandLabel(result.riskBand)}</div>
-      {#if result.heartAge !== null}
-        <div class="mt-2 text-sm">Estimated heart age: {result.heartAge} years</div>
-      {/if}
+    <!-- Result banner -->
+    <div class="mb-6 rounded-xl border-2 p-6 text-center {inputStatusColor(result.inputStatus)}">
+      <div class="text-3xl font-bold">QRISK3 10-year risk: {RESULT_TEXT}</div>
+      <div class="mt-2 text-sm font-semibold">{inputStatusLabel(result.inputStatus)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
 
-    <!-- Recommended action -->
+    <!-- Next step -->
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
-      <h2 class="mb-2 text-lg font-bold text-base-content">Recommended action</h2>
-      {#if !result.computable}
-        <p class="text-sm text-base-content/80">
-          The risk could not be computed. Record age, sex, body mass index, cholesterol : HDL ratio,
-          and systolic blood pressure, then re-calculate.
-        </p>
-      {:else if result.riskBand === 'low'}
-        <p class="text-sm text-base-content/80">
-          10-year CVD risk is <strong>below the 10% NICE threshold</strong>. Offer structured
-          lifestyle advice and reassess per local recall policy.
-        </p>
-      {:else}
-        <p class="text-sm text-base-content/80">
-          10-year CVD risk is <strong>at or above the 10% NICE threshold</strong>. Offer a
-          lipid-lowering statin (atorvastatin 20 mg) for primary prevention after informed
-          discussion, alongside structured lifestyle advice.
-        </p>
-      {/if}
+      <h2 class="mb-2 text-lg font-bold text-base-content">Next step</h2>
+      <p class="text-sm text-base-content/80">{nextStepText(result)}</p>
+      <p class="mt-2 text-sm text-base-content/80">
+        This form records the QRISK3 inputs. It does not calculate the QRISK3 percentage, a risk
+        band, or a heart age, and it gives no treatment advice. The calculator is at
+        <a class="underline" href={QRISK3_URL}>{QRISK3_URL}</a>.
+      </p>
     </div>
 
-    <!-- Weighted contributions -->
+    <!-- Recorded inputs -->
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
-      <h2 class="mb-4 text-lg font-bold text-base-content">Weighted contributions</h2>
+      <h2 class="mb-4 text-lg font-bold text-base-content">Recorded inputs</h2>
       <table class="w-full text-sm">
         <thead>
           <tr class="border-b border-base-300 text-left text-base-content/70">
-            <th class="pb-2 pr-4">Factor</th>
-            <th class="pb-2 pr-4">Value</th>
-            <th class="pb-2">Weight</th>
+            <th class="pb-2 pr-4">Input</th>
+            <th class="pb-2">Recorded value</th>
           </tr>
         </thead>
         <tbody>
-          {#each result.contributions as c (c.id)}
+          {#each result.inputs as input (input.id)}
             <tr class="border-b border-base-200">
-              <td class="py-2 pr-4">{c.factor}</td>
-              <td class="py-2 pr-4">{c.value}</td>
-              <td class="py-2 font-mono">{c.weight.toFixed(3)}</td>
+              <td class="py-2 pr-4">{input.factor}</td>
+              <td class="py-2">{input.value || 'Not recorded'}</td>
             </tr>
           {/each}
-          <tr class="border-t border-base-300 font-bold">
-            <td class="py-2 pr-4">Linear predictor</td>
-            <td class="py-2 pr-4"></td>
-            <td class="py-2 font-mono">{result.linearPredictor.toFixed(3)}</td>
-          </tr>
         </tbody>
       </table>
     </div>

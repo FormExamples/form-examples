@@ -10,12 +10,70 @@ function withDemographics(over: Partial<AssessmentData['demographics']>): Assess
   return d;
 }
 
+/** A complete set of answers: man, 55, non-smoker, treated. */
+function workedExample(): AssessmentData {
+  const d = withDemographics({ age: 55, sex: 'male' });
+  d.smokingHistory.smokingStatus = 'never';
+  d.bloodPressure = { ...d.bloodPressure, systolicBp: 140, onBpTreatment: 'yes' };
+  d.cholesterol = { ...d.cholesterol, totalCholesterol: 213, hdlCholesterol: 50 };
+  return d;
+}
+
 describe('calculateRisk', () => {
-  it('returns draft when age and sex are missing', () => {
-    const d = createDefaultAssessment();
+  it('gives the worked example in doc/scoring-equations.md', () => {
+    const r = calculateRisk(workedExample());
+    expect(r.tenYearRiskPercent).toBe(9.9);
+    expect(r.riskCategory).toBe('low');
+    expect(r.provisional).toBe(false);
+    expect(r.missingItems).toEqual([]);
+  });
+
+  it('adds the treatment term only above 120 mmHg systolic', () => {
+    const percent = (systolicBp: number, onBpTreatment: 'yes' | 'no') => {
+      const d = workedExample();
+      d.bloodPressure = { ...d.bloodPressure, systolicBp, onBpTreatment };
+      return calculateRisk(d).tenYearRiskPercent;
+    };
+    expect(percent(140, 'no')).toBe(7.9);
+    expect(percent(120, 'yes')).toBe(6.5);
+    expect(percent(120, 'no')).toBe(6.5);
+  });
+
+  it('withholds the result of a blank assessment and names all seven items', () => {
+    const r = calculateRisk(createDefaultAssessment());
+    expect(r.riskCategory).toBe('');
+    expect(r.provisional).toBe(false);
+    expect(r.tenYearRiskPercent).toBeNull();
+    expect(r.missingItems).toHaveLength(7);
+  });
+
+  it.each([
+    ['smoking status', (d: AssessmentData) => (d.smokingHistory.smokingStatus = '')],
+    ['blood pressure treatment', (d: AssessmentData) => (d.bloodPressure.onBpTreatment = '')],
+    ['systolic blood pressure', (d: AssessmentData) => (d.bloodPressure.systolicBp = null)],
+    ['HDL cholesterol', (d: AssessmentData) => (d.cholesterol.hdlCholesterol = null)],
+    ['total cholesterol', (d: AssessmentData) => (d.cholesterol.totalCholesterol = null)]
+  ])('does not replace an unanswered %s with a normal value', (name, clear) => {
+    const d = workedExample();
+    clear(d);
     const r = calculateRisk(d);
-    expect(r.riskCategory).toBe('draft');
-    expect(r.tenYearRiskPercent).toBe(0);
+    expect(r.tenYearRiskPercent).toBeNull();
+    expect(r.riskCategory).toBe('');
+    expect(r.missingItems).toEqual([name]);
+    const flag = detectAdditionalFlags(d).find((f) => f.id === 'FLAG-INCOMPLETE-001');
+    expect(flag?.message).toContain(name);
+  });
+
+  it('shows a raised category as provisional when the answers already reach it', () => {
+    const d = withDemographics({ age: 68, sex: 'male' });
+    d.smokingHistory.smokingStatus = 'current';
+    d.bloodPressure = { ...d.bloodPressure, systolicBp: 165, onBpTreatment: 'yes' };
+    d.cholesterol = { ...d.cholesterol, totalCholesterol: 290 };
+    const r = calculateRisk(d);
+    expect(r.riskCategory).toBe('intermediate');
+    expect(r.provisional).toBe(true);
+    expect(r.tenYearRiskPercent).toBeNull();
+    expect(r.firedRules.some((f) => f.id === 'FRS-006')).toBe(false);
   });
 
   it('produces a low category for a favourable middle-aged non-smoker', () => {
@@ -65,20 +123,20 @@ describe('calculateRisk', () => {
     treated.bloodPressure = { ...treated.bloodPressure, systolicBp: 150, onBpTreatment: 'yes' };
 
     expect(calculateRisk(treated).tenYearRiskPercent).toBeGreaterThan(
-      calculateRisk(untreated).tenYearRiskPercent
+      calculateRisk(untreated).tenYearRiskPercent ?? Infinity
     );
   });
 
   it('converts mmol/L cholesterol before scoring', () => {
-    const mg = withDemographics({ age: 55, sex: 'male' });
+    const mg = workedExample();
     mg.cholesterol = {
       ...mg.cholesterol,
-      totalCholesterol: 232,
+      totalCholesterol: 6 * 38.67,
       hdlCholesterol: 38.67,
       cholesterolUnit: 'mgDl'
     };
 
-    const mmol = withDemographics({ age: 55, sex: 'male' });
+    const mmol = workedExample();
     mmol.cholesterol = {
       ...mmol.cholesterol,
       totalCholesterol: 6,
@@ -86,10 +144,7 @@ describe('calculateRisk', () => {
       cholesterolUnit: 'mmolL'
     };
 
-    expect(calculateRisk(mmol).tenYearRiskPercent).toBeCloseTo(
-      calculateRisk(mg).tenYearRiskPercent,
-      0
-    );
+    expect(calculateRisk(mmol).tenYearRiskPercent).toBe(calculateRisk(mg).tenYearRiskPercent);
   });
 });
 

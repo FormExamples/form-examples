@@ -15,7 +15,7 @@ pub struct Model {
     #[serde(skip)]
     pub deleted_at: Option<DateTimeWithTimeZone>,
     pub handicap_level: String,
-    pub hhies_total_score: i32,
+    pub hhies_total_score: Option<i32>,
     pub hearing_aid_candidacy: String,
     pub left_ear_recommendation: String,
     pub right_ear_recommendation: String,

@@ -141,6 +141,8 @@ export interface SystemScore {
   ruleId: string;
   category: string;
   description: string;
+  /** Missing inputs that could raise this sub-score; empty when it is final. */
+  missing: string[];
 }
 
 /** A single scored/derived rule row (mirrors the grade_rule SQL table). */
@@ -167,14 +169,26 @@ export interface FlaggedIssue {
 /** The full grading result for one assessment. */
 export interface GradingResult {
   subScores: SubScores;
-  /** sum of the non-null sub-scores, 0..24. */
-  totalSofa: number;
-  /** true when all six sub-scores are non-null. */
+  /**
+   * Sum of the sub-scores, 0..24. When incomplete it is a minimum, or null if
+   * that minimum raises no concern yet.
+   */
+  totalSofa: number | null;
+  /** true when nothing is missing that could raise a sub-score. */
   complete: boolean;
-  /** totalSofa - baselineSofaTotal, or null when no baseline. */
+  /** what is missing, in organ-system order. */
+  missingItems: string[];
+  /**
+   * totalSofa minus the baseline. When incomplete it is a minimum, or null if
+   * that minimum is below 2.
+   */
   deltaSofa: number | null;
-  mortalityBand: MortalityBand;
-  sepsis3: boolean;
+  /** true when no baseline was recorded, so 0 was assumed (Sepsis-3 rule). */
+  baselineAssumed: boolean;
+  /** '' = withheld (Incomplete). When incomplete, the band is a minimum. */
+  mortalityBand: MortalityBand | '';
+  /** null = cannot be judged from the answers so far. */
+  sepsis3: boolean | null;
   firedRules: FiredRule[];
   flaggedIssues: FlaggedIssue[];
   timestamp: string;

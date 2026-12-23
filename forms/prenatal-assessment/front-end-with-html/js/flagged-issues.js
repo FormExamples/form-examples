@@ -1,3 +1,5 @@
+import { unansweredRiskItems } from './risk-rules.js';
+
 // Detects additional safety-critical flags independent of the cumulative risk
 // score. Mirrors `src/lib/engine/flagged-issues.ts` from the SvelteKit
 // reference.
@@ -206,6 +208,16 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-ANEMIA-001',
       category: 'Anemia',
       message: 'Low hemoglobin (' + data.laboratoryResults.hemoglobin + ' g/dL) - iron supplementation and dietary counselling recommended',
+      priority: 'medium'
+    });
+  }
+
+  const unanswered = unansweredRiskItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Not yet answered: ${unanswered.join(', ')}. A low risk level is not given until these are answered.`,
       priority: 'medium'
     });
   }

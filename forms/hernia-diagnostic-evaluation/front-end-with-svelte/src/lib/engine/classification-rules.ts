@@ -48,7 +48,7 @@ export function classifyHernia(data: HerniaDiagnosticEvaluation): Classification
   if (typeLabel) parts.push(typeLabel);
   if (herniaType === 'inguinal' && inguinalSubtype) parts.push(titleCase(inguinalSubtype));
   if (laterality) parts.push(titleCase(laterality));
-  if (ehsSizeGrade) parts.push(`EHS ${EHS_SIZE_LABEL[ehsSizeGrade] ?? ehsSizeGrade}`);
+  if (ehsSizeGrade) parts.push(`size ${EHS_SIZE_LABEL[ehsSizeGrade] ?? ehsSizeGrade}`);
   const ehsClassification = parts.join(', ');
 
   if (herniaType) {
@@ -73,7 +73,7 @@ export function classifyHernia(data: HerniaDiagnosticEvaluation): Classification
         null,
         'soon',
         'clinical classification',
-        'European Hernia Society size grade 3 (> 4cm) contributes to the soon urgency band.'
+        'Size grade 3 (> 4cm) contributes to the soon urgency band.'
       )
     );
   }
@@ -121,6 +121,8 @@ export function assessReducibility(data: HerniaDiagnosticEvaluation): Reducibili
 export interface RedFlagResult {
   anyRedFlag: boolean;
   positiveFlags: string[];
+  /** The red flags not answered yet. */
+  missingFlags: string[];
   firedRules: FiredRule[];
 }
 
@@ -142,9 +144,11 @@ const RED_FLAG_LABELS: Record<string, string> = {
 export function screenRedFlags(data: HerniaDiagnosticEvaluation): RedFlagResult {
   const firedRules: FiredRule[] = [];
   const positiveFlags: string[] = [];
+  const missingFlags: string[] = [];
 
   for (const [key, label] of Object.entries(RED_FLAG_LABELS)) {
     const value = (data.redFlags as unknown as Record<string, string>)[key];
+    if (value === '') missingFlags.push(label);
     if (value === 'yes') {
       positiveFlags.push(label);
       // `key` is always `redFlag<Name>`; strip that prefix before
@@ -168,12 +172,27 @@ export function screenRedFlags(data: HerniaDiagnosticEvaluation): RedFlagResult 
     }
   }
 
-  return { anyRedFlag: positiveFlags.length > 0, positiveFlags, firedRules };
+  return { anyRedFlag: positiveFlags.length > 0, positiveFlags, missingFlags, firedRules };
 }
 
 export interface UrgencyResult {
   urgency: UrgencyBand;
   firedRules: FiredRule[];
+}
+
+/**
+ * The answers still missing before the urgency can be routine, in words. No red flag is
+ * assumed absent because its question was left blank.
+ */
+export function missingUrgencyAnswers(
+  data: HerniaDiagnosticEvaluation,
+  redFlag: RedFlagResult
+): string[] {
+  const missing = redFlag.missingFlags.map((label) => `red flag ${label}`);
+  if (data.reducibility.reducibilityStatus === '') missing.push('reducibility');
+  if (num(data.history.painScore0To10) === null) missing.push('pain score');
+  if (data.classification.ehsSizeGrade === '') missing.push('size grade');
+  return missing;
 }
 
 /**
@@ -214,7 +233,7 @@ export function computeUrgency(
         null,
         'urgent',
         'urgency',
-        `Urgent urgency: the hernia is ${reducibility.status} with no red flags.`
+        `Urgent urgency: the hernia is ${reducibility.status} with no red flags${redFlag.missingFlags.length > 0 ? ' so far; the red-flag screen is incomplete' : ''}.`
       )
     );
     return { urgency: 'urgent', firedRules };
@@ -231,11 +250,14 @@ export function computeUrgency(
         'urgency',
         painScore !== null && painScore > 4
           ? `Soon urgency: pain score ${painScore}/10 in a reducible hernia.`
-          : 'Soon urgency: European Hernia Society size grade 3.'
+          : 'Soon urgency: size grade 3.'
       )
     );
     return { urgency: 'soon', firedRules };
   }
 
-  return { urgency: 'routine', firedRules };
+  return {
+    urgency: missingUrgencyAnswers(data, redFlag).length > 0 ? '' : 'routine',
+    firedRules
+  };
 }

@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Outpatient Outcome grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Overall Grade: A; Clinical Grade: A; Prom Grade: A; Prem Grade: A; Operational Grade: A; Result Notes: Example text."
+  "summary": "Overall Grade: A; Clinical Grade: A; Prom Grade: A; Prem Grade: A; Operational Grade: A; Result Notes: Example text."
 }

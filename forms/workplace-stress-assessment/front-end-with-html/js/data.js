@@ -60,8 +60,8 @@ const sampleTeams = [
       role: 3.6,
       change: 2.8
     },
-    overallRisk: 'High',
-    worstDomain: 'Control'
+    overallRisk: 'Very High',
+    worstDomain: 'Demands'
   },
   {
     id: '4',
@@ -77,7 +77,7 @@ const sampleTeams = [
       role: 3.5,
       change: 2.6
     },
-    overallRisk: 'High',
+    overallRisk: 'Very High',
     worstDomain: 'Manager Support'
   },
   {
@@ -86,16 +86,16 @@ const sampleTeams = [
     responsesCount: 18,
     tenureBand: '5-10 years',
     domainMeans: {
-      demands: 2.7,
+      demands: 3.0,
       control: 3.4,
       managerSupport: 3.2,
-      peerSupport: 2.5,
-      relationships: 3.1,
-      role: 3.7,
+      peerSupport: 3.4,
+      relationships: 3.9,
+      role: 4.5,
       change: 2.9
     },
     overallRisk: 'High',
-    worstDomain: 'Peer Support'
+    worstDomain: 'Change'
   },
   {
     id: '6',
@@ -103,16 +103,16 @@ const sampleTeams = [
     responsesCount: 24,
     tenureBand: '3-5 years',
     domainMeans: {
-      demands: 3.1,
+      demands: 3.2,
       control: 3.3,
       managerSupport: 3.4,
-      peerSupport: 3.5,
-      relationships: 2.6,
-      role: 3.6,
+      peerSupport: 3.6,
+      relationships: 3.8,
+      role: 4.6,
       change: 3.0
     },
-    overallRisk: 'Moderate',
-    worstDomain: 'Relationships'
+    overallRisk: 'High',
+    worstDomain: 'Change'
   },
   {
     id: '7',
@@ -124,12 +124,12 @@ const sampleTeams = [
       control: 3.5,
       managerSupport: 3.2,
       peerSupport: 3.8,
-      relationships: 3.4,
-      role: 2.7,
+      relationships: 4.0,
+      role: 4.4,
       change: 2.9
     },
-    overallRisk: 'Moderate',
-    worstDomain: 'Role'
+    overallRisk: 'High',
+    worstDomain: 'Change'
   },
   {
     id: '8',
@@ -141,11 +141,11 @@ const sampleTeams = [
       control: 3.0,
       managerSupport: 3.3,
       peerSupport: 3.5,
-      relationships: 3.4,
-      role: 3.6,
-      change: 2.4
+      relationships: 4.0,
+      role: 4.6,
+      change: 2.8
     },
-    overallRisk: 'Moderate',
+    overallRisk: 'High',
     worstDomain: 'Change'
   },
   {
@@ -154,15 +154,15 @@ const sampleTeams = [
     responsesCount: 12,
     tenureBand: '5-10 years',
     domainMeans: {
-      demands: 3.6,
-      control: 3.8,
-      managerSupport: 3.7,
-      peerSupport: 3.9,
-      relationships: 3.8,
-      role: 4.0,
-      change: 3.4
+      demands: 3.8,
+      control: 3.9,
+      managerSupport: 4.0,
+      peerSupport: 4.3,
+      relationships: 4.5,
+      role: 5.0,
+      change: 3.7
     },
-    overallRisk: 'Low',
+    overallRisk: 'Moderate',
     worstDomain: 'Change'
   },
   {
@@ -171,15 +171,15 @@ const sampleTeams = [
     responsesCount: 22,
     tenureBand: '1-3 years',
     domainMeans: {
-      demands: 3.5,
-      control: 4.1,
-      managerSupport: 3.9,
-      peerSupport: 4.0,
-      relationships: 3.9,
-      role: 4.2,
-      change: 3.6
+      demands: 3.6,
+      control: 4.4,
+      managerSupport: 4.1,
+      peerSupport: 4.4,
+      relationships: 4.6,
+      role: 5.0,
+      change: 3.8
     },
-    overallRisk: 'Low',
+    overallRisk: 'Moderate',
     worstDomain: 'Demands'
   },
   {
@@ -188,13 +188,13 @@ const sampleTeams = [
     responsesCount: 9,
     tenureBand: '<1 year',
     domainMeans: {
-      demands: 3.8,
-      control: 3.9,
-      managerSupport: 4.1,
-      peerSupport: 4.2,
-      relationships: 4.0,
-      role: 4.1,
-      change: 3.7
+      demands: 4.4,
+      control: 4.5,
+      managerSupport: 4.7,
+      peerSupport: 4.8,
+      relationships: 4.8,
+      role: 5.0,
+      change: 4.1
     },
     overallRisk: 'Low',
     worstDomain: 'Change'
@@ -205,15 +205,15 @@ const sampleTeams = [
     responsesCount: 50,
     tenureBand: 'Mixed',
     domainMeans: {
-      demands: 2.8,
-      control: 3.1,
-      managerSupport: 3.0,
-      peerSupport: 3.3,
-      relationships: 3.2,
-      role: 3.4,
-      change: 2.7
+      demands: 4.4,
+      control: 4.5,
+      managerSupport: 4.7,
+      peerSupport: 4.8,
+      relationships: 4.8,
+      role: 5.0,
+      change: 4.2
     },
-    overallRisk: 'High',
+    overallRisk: 'Low',
     worstDomain: 'Change'
   }
 ];

@@ -1,5 +1,5 @@
 import { calculateBmi, convertMmolToMg, isSmoker } from './types.js';
-import { calculateFraminghamRisk } from './utils.js';
+import { calculateRisk } from './risk-grader.js';
 
 // Framingham Risk Score — additional flagged issues.
 //
@@ -16,6 +16,7 @@ import { calculateFraminghamRisk } from './utils.js';
    */
   function detectAdditionalFlags(data) {
     const flags = [];
+    const { riskCategory, provisional, missingItems } = calculateRisk(data);
 
     // Total cholesterol in mg/dL (or null).
     const tcMg = data.cholesterol.totalCholesterol != null
@@ -142,8 +143,7 @@ import { calculateFraminghamRisk } from './utils.js';
     }
 
     // ─── FLAG-MED-001: High risk but not on statin ────────
-    const riskPct = calculateFraminghamRisk(data);
-    if (riskPct >= 20.0 && data.currentMedications.onStatin !== 'yes') {
+    if (riskCategory === 'high' && data.currentMedications.onStatin !== 'yes') {
       flags.push({
         id: 'FLAG-MED-001',
         category: 'Medications',
@@ -185,6 +185,18 @@ import { calculateFraminghamRisk } from './utils.js';
         id: 'FLAG-AGE-001',
         category: 'Demographics',
         message: 'Age >= 75 — limited evidence for Framingham risk prediction in this age group',
+        priority: 'medium'
+      });
+    }
+
+    // ─── FLAG-INCOMPLETE-001: Items the equation still needs ──
+    if (missingItems.length > 0) {
+      flags.push({
+        id: 'FLAG-INCOMPLETE-001',
+        category: 'Incomplete',
+        message: provisional
+          ? `No percentage yet, but the answers so far already reach this risk category. Still needed: ${missingItems.join(', ')}`
+          : `10-year risk not calculated. Still needed: ${missingItems.join(', ')}`,
         priority: 'medium'
       });
     }

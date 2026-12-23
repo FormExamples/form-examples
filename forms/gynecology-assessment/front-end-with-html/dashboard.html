@@ -110,6 +110,12 @@
     </div>
   </header>
 
+  <aside class="clinical-use-notice" aria-label="Important notice">
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not
+    enter real patient or personal data.
+  </aside>
+
   <main>
     <!-- Status banner: shown when backend fetch fails and we fall back -->
     <div
@@ -143,10 +149,10 @@
           <label for="filter-score">Symptom Score</label>
           <select id="filter-score" class="select">
             <option value="">All scores</option>
-            <option value="0-5">Minimal (0-5)</option>
-            <option value="6-10">Mild (6-10)</option>
-            <option value="11-20">Moderate (11-20)</option>
-            <option value="21-30">Severe (21-30)</option>
+            <option value="0-2">Minimal (0-2)</option>
+            <option value="3-6">Mild (3-6)</option>
+            <option value="7-12">Moderate (7-12)</option>
+            <option value="13-18">Severe (13-18)</option>
           </select>
         </div>
 

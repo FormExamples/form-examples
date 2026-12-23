@@ -1,5 +1,5 @@
-import { gradeAssessment, severityClass } from './mh-grader.js';
-import { calculateAuditCScore, calculateGad7Score, calculatePhq9Score, gad7Questions, gadAnswerOptions, gadKeys, phq9Questions, phqAnswerOptions, phqKeys } from './mh-rules.js';
+import { auditCText, gradeAssessment, scoreText, severityClass } from './mh-grader.js';
+import { gad7Questions, gadAnswerOptions, gadKeys, phq9Questions, phqAnswerOptions, phqKeys } from './mh-rules.js';
 import { calculateAge, emptyAssessment } from './types.js';
 
 // Mental Health Assessment - patient wizard (vanilla JavaScript, no build).
@@ -1225,7 +1225,6 @@ function renderErrorSummary(errors) {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
     case 'high':   return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low':    return 'flag-low';
@@ -1262,10 +1261,10 @@ function renderScoreSection(scoreResult) {
   return `
     <h3>${esc(scoreResult.instrument)} Total Score</h3>
     <p class="score-summary">
-      <span class="score-badge ${sevCls}">${scoreResult.score} / ${scoreResult.maxScore}</span>
+      <span class="score-badge ${sevCls}">${esc(scoreText(scoreResult))}</span>
       <span class="severity-label">${esc(scoreResult.label)}</span>
     </p>
-    <p class="muted">Based on ${items.length} of ${scoreResult.instrument === 'PHQ-9' ? 9 : 7} items answered.</p>
+    <p class="muted">Based on ${scoreResult.answeredCount} of ${scoreResult.itemCount} items answered.</p>
     <h3>Per-item scores (${esc(scoreResult.instrument)})</h3>
     ${itemsTable}
   `;
@@ -1276,7 +1275,8 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { phq9, gad7, auditC, additionalFlags, timestamp } = lastResult;
+  const { phq9, gad7, additionalFlags, timestamp } = lastResult;
+  const auditC = auditCText(lastResult);
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1292,13 +1292,11 @@ function renderReport() {
       </ul>
     `;
 
-  const auditCBlock = auditC === null
-    ? ''
-    : `
+  const auditCBlock = `
       <h3>AUDIT-C Score</h3>
       <p class="score-summary">
-        <span class="score-badge ${auditC >= 4 ? 'severity-moderate' : 'severity-minimal'}">${auditC} / 12</span>
-        <span class="severity-label">${auditC >= 4 ? 'Hazardous drinking screen positive' : 'Within low-risk range'}</span>
+        <span class="score-badge ${auditC.positive ? 'severity-moderate' : ''}">${esc(auditC.score)}</span>
+        <span class="severity-label">${esc(auditC.label)}</span>
       </p>
     `;
 

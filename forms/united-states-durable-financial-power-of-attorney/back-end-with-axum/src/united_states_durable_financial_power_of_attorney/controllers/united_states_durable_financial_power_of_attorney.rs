@@ -18,6 +18,7 @@ pub struct Params {
     pub date_of_birth: Option<Date>,
     pub state: String,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub principal_address: Option<String>,
     #[serde(default)]
     pub capacity_confirmed: Option<String>,
@@ -30,6 +31,7 @@ pub struct Params {
     #[serde(default)]
     pub statutory_notice_included: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub agent_name: Option<String>,
     #[serde(default)]
     pub agent_relationship: Option<String>,
@@ -38,12 +40,14 @@ pub struct Params {
     #[serde(default)]
     pub agent_signed_acknowledgment: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub successor_agent_name: Option<String>,
     #[serde(default)]
     pub co_agents_mode: Option<String>,
     #[serde(default)]
     pub compensation: Option<String>,
     #[serde(default)]
+    #[validate(range(min = -9999999999.99, max = 9999999999.99))]
     pub compensation_amount: Option<f64>,
     #[serde(default)]
     pub grant_banking: Option<String>,
@@ -84,6 +88,7 @@ pub struct Params {
     #[serde(default)]
     pub gift_limit_type: Option<String>,
     #[serde(default)]
+    #[validate(range(min = -9999999999.99, max = 9999999999.99))]
     pub gift_limit_amount: Option<f64>,
     #[serde(default)]
     pub self_gifting_allowed: Option<String>,

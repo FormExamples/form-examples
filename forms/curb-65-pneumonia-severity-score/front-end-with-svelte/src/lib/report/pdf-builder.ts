@@ -2,6 +2,8 @@ import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
   riskBandLabel,
+  totalLabel,
+  gradedBandLabel,
   priorityLabel,
   scoreVariantLabel,
   dispositionLabel,
@@ -50,7 +52,7 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `${scoreVariantLabel(result.scoreVariant)} score: ${result.totalScore} of ${
+        text: `${scoreVariantLabel(result.scoreVariant)} score: ${totalLabel(result.totalScore, result.complete)} of ${
           result.scoreVariant === 'curb-65' ? 5 : 4
         }`,
         fontSize: 24,
@@ -59,7 +61,7 @@ export function buildPdfDocument(
         margin: [0, 0, 0, 4]
       },
       {
-        text: `${riskBandLabel(result.riskBand)} — ${dispositionLabel(result.recommendedDisposition)}`,
+        text: `${gradedBandLabel(result.riskBand, result.complete)} — ${dispositionLabel(result.recommendedDisposition)}`,
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -118,13 +120,13 @@ export function buildPdfDocument(
             [
               { text: 'Confusion (new-onset)', fontSize: 9 },
               { text: confusionValue(data), fontSize: 9 },
-              { text: String(result.confusionScore), fontSize: 9, bold: true }
+              { text: String(result.confusionScore ?? '—'), fontSize: 9, bold: true }
             ],
             [
               { text: 'Urea > 7 mmol/L', fontSize: 9 },
               { text: ureaValue, fontSize: 9 },
               {
-                text: result.scoreVariant === 'crb-65' ? '—' : String(result.ureaScore),
+                text: String(result.ureaScore ?? '—'),
                 fontSize: 9,
                 bold: true
               }
@@ -132,17 +134,17 @@ export function buildPdfDocument(
             [
               { text: 'Respiratory rate >= 30/min', fontSize: 9 },
               { text: rr === null ? 'Not recorded' : `${rr} breaths/min`, fontSize: 9 },
-              { text: String(result.respiratoryRateScore), fontSize: 9, bold: true }
+              { text: String(result.respiratoryRateScore ?? '—'), fontSize: 9, bold: true }
             ],
             [
               { text: 'Systolic < 90 or diastolic <= 60 mmHg', fontSize: 9 },
               { text: bpValue, fontSize: 9 },
-              { text: String(result.bloodPressureScore), fontSize: 9, bold: true }
+              { text: String(result.bloodPressureScore ?? '—'), fontSize: 9, bold: true }
             ],
             [
               { text: 'Age >= 65 years', fontSize: 9 },
               { text: age === null ? 'Not recorded' : `${age} years`, fontSize: 9 },
-              { text: String(result.ageScore), fontSize: 9, bold: true }
+              { text: String(result.ageScore ?? '—'), fontSize: 9, bold: true }
             ]
           ]
         },

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { dlqiQuestions, dlqiResponseOptions } from '#lib/engine/dlqi-rules.js';
+  import { dlqiQuestions, dlqiResponseOptions, dlqiWorkOptions } from '#lib/engine/dlqi-rules.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import type { DLQIScore } from '#lib/engine/types.js';
 
@@ -23,7 +23,7 @@
       <p class="dlqi-q"><span class="dlqi-num">{i + 1}.</span> {question.text}</p>
       <p class="dlqi-domain">Domain: {question.domain}</p>
       <fieldset class="radio-group" aria-label={question.text}>
-        {#each dlqiResponseOptions as opt (opt.value)}
+        {#each questionKeys[i] === 'q7' ? dlqiWorkOptions : dlqiResponseOptions as opt (opt.value)}
           <label>
             <input
               type="radio"

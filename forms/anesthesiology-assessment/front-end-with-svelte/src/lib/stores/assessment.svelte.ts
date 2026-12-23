@@ -158,6 +158,7 @@ export function createDefaultAssessment(): AssessmentData {
       echoNotes: '',
       otherInvestigation: '',
       otherInvestigationStatus: '',
+      rcriHighRiskSurgery: '',
       rcriIschaemicHeartDisease: '',
       rcriCongestiveHeartFailure: '',
       rcriCerebrovascularDisease: '',

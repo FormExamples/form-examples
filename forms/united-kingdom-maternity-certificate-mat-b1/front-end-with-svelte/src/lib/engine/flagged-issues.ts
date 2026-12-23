@@ -25,7 +25,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Certificate',
       message:
         'Unique certificate number is missing - the DWP cannot accept a MAT B1 without an official pre-printed certificate number.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 

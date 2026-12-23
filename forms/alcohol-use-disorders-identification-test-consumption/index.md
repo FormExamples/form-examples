@@ -38,11 +38,16 @@ scale. Total score 0–12.
 | # | Question | 0 | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | How often do you have a drink containing alcohol? | Never | Monthly or less | 2–4 times a month | 2–3 times a week | 4+ times a week |
-| 2 | How many units of alcohol do you drink on a typical day when you are drinking? | 1–2 | 3–4 | 5–6 | 7–9 | 10+ |
+| 2 | How many units of alcohol do you drink on a typical day when you are drinking? | 0–2 | 3–4 | 5–6 | 7–9 | 10+ |
 | 3 | How often have you had 6 or more units (female) / 8 or more units (male) on a single occasion in the last year? | Never | Less than monthly | Monthly | Weekly | Daily or almost daily |
 
 A **unit** is 8 g / 10 mL of pure alcohol (UK definition). Question 1 answered
-"Never" scores 0; a lifetime abstainer scores 0 overall.
+"Never" scores 0, and the AUDIT then skips questions 2 and 3, so a person who
+never drinks scores 0 overall.
+
+**Incomplete screens.** No total and no "lower risk" band is given until every
+item is answered. If the answered items already reach 5, the screen is positive
+and the band is shown as "At least".
 
 **Interpretation.**
 
@@ -101,7 +106,8 @@ one self-reported item.
 - Bush K. *et al.* The AUDIT Alcohol Consumption Questions (AUDIT-C). *Arch
   Intern Med* 1998; 158(16):1789–1795.
 - NICE PH24. *Alcohol-use disorders: prevention* (2010).
-- Public Health England. *Alcohol use screening tests* (AUDIT / AUDIT-C).
+- Public Health England / OHID. [*Alcohol use screening tests*](https://www.gov.uk/government/publications/alcohol-use-screening-tests)
+  (AUDIT / AUDIT-C).
 - UK Chief Medical Officers' *Low Risk Drinking Guidelines* (2016).
 
 ## Verify

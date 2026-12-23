@@ -61,6 +61,7 @@
       "expected": {
         "effectivenessBand": "effective",
         "wellbeingRiskBand": "ok",
+        "provisional": false,
         "completenessPercent": 100,
         "nextStepUrgency": "review-scheduled",
         "targetTimeframe": "2026-11-10",
@@ -147,6 +148,7 @@
       "expected": {
         "effectivenessBand": "partially-effective",
         "wellbeingRiskBand": "caution",
+        "provisional": false,
         "completenessPercent": 100,
         "nextStepUrgency": "adjust-now",
         "targetTimeframe": "Within 2 weeks",
@@ -241,6 +243,7 @@
       "expected": {
         "effectivenessBand": "ineffective",
         "wellbeingRiskBand": "high-risk",
+        "provisional": false,
         "completenessPercent": 88,
         "nextStepUrgency": "escalate",
         "targetTimeframe": "Escalate now",
@@ -332,6 +335,126 @@
             "priority": "medium",
             "description": "No next review date has been set.",
             "suggestedAction": "Schedule the next review."
+          }
+        ]
+      }
+    },
+    {
+      "name": "worker-not-yet-asked",
+      "description": "Every adjustment is rated as working well by the manager, but the worker has not answered on satisfaction or wellbeing — expect the wellbeing risk withheld and no recommendation to maintain.",
+      "state": {
+        "manager": {
+          "name": "J. Fielding",
+          "role": "",
+          "jobTitle": "",
+          "department": "",
+          "email": "",
+          "phone": ""
+        },
+        "worker": {
+          "name": "Sam Reyes",
+          "jobTitle": "",
+          "department": "",
+          "employeeReference": "",
+          "email": "",
+          "phone": ""
+        },
+        "review": {
+          "reviewStatus": "draft",
+          "responseReference": "",
+          "reviewMethod": "meeting",
+          "reviewDate": "2026-05-10",
+          "nextReviewDate": "2026-11-10"
+        },
+        "effectiveness": {
+          "effectivenessWorkingEnvironment": "working-well",
+          "effectivenessEquipmentTechnology": "working-well",
+          "effectivenessWorkingArrangements": "working-well",
+          "effectivenessCommunication": "working-well",
+          "effectivenessSupportMentoring": "working-well",
+          "effectivenessRecruitmentProcess": "not-in-place",
+          "effectivenessPolicyDress": "not-in-place",
+          "effectivenessOther": "not-in-place"
+        },
+        "experience": {
+          "workerFeedback": "",
+          "workerSatisfied": "",
+          "wellbeingChange": "",
+          "barriersDetail": ""
+        },
+        "changes": {
+          "changesNeeded": false,
+          "changesDetail": "",
+          "updatedAdjustmentsDetail": "",
+          "occupationalHealthRereferral": false
+        },
+        "meta": {
+          "escalated": false,
+          "escalationDetail": "",
+          "notes": ""
+        }
+      },
+      "expected": {
+        "effectivenessBand": "effective",
+        "wellbeingRiskBand": "",
+        "provisional": false,
+        "completenessPercent": 59,
+        "nextStepUrgency": "review-scheduled",
+        "targetTimeframe": "2026-11-10",
+        "recommendation": "",
+        "recommendationLabel": "Incomplete — wellbeing not judged",
+        "firedRules": [
+          {
+            "ruleId": "R-EFFECT-EFFECTIVE",
+            "axis": "effectiveness",
+            "category": "effective",
+            "description": "All rated adjustments are working well."
+          },
+          {
+            "ruleId": "R-WELL-UNANSWERED",
+            "axis": "wellbeing",
+            "category": "unanswered",
+            "description": "Wellbeing risk not judged; not answered: worker satisfaction, wellbeing change."
+          },
+          {
+            "ruleId": "R-COMPLETE-WORKER-FEEDBACK",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Mandatory review field missing: worker feedback."
+          },
+          {
+            "ruleId": "R-COMPLETE-SATISFACTION",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Mandatory review field missing: worker satisfaction."
+          },
+          {
+            "ruleId": "R-COMPLETE-WELLBEING",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Mandatory review field missing: wellbeing change."
+          },
+          {
+            "ruleId": "R-NEXT-REVIEW-SCHEDULED",
+            "axis": "next-step",
+            "category": "review-scheduled",
+            "description": "Next review is scheduled."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-INCOMPLETE-REVIEW-001",
+            "category": "incomplete-review",
+            "priority": "medium",
+            "description": "Mandatory review sections are missing.",
+            "suggestedAction": "Complete the effectiveness ratings, worker feedback, and next review date."
+          },
+          {
+            "flagId": "F-WELLBEING-UNANSWERED-001",
+            "category": "incomplete-review",
+            "priority": "medium",
+            "description": "Not yet answered: worker satisfaction, wellbeing change.",
+            "suggestedAction": "Ask the worker; the wellbeing risk is not judged until these are answered."
           }
         ]
       }

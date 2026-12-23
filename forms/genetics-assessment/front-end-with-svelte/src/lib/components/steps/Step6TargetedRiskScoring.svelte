@@ -1,6 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { calculateManchesterScore, countBethesdaMet } from '#lib/engine/genetics-grader.js';
+  import { gradeGenetics } from '#lib/engine/genetics-grader.js';
+  import { MANCHESTER_NOTE, bethesdaDisplay, manchesterDisplay } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -17,8 +18,7 @@
     { value: 'no', label: 'No' }
   ];
 
-  const manchesterScore = $derived(calculateManchesterScore(assessment.data));
-  const bethesdaMet = $derived(countBethesdaMet(assessment.data));
+  const result = $derived(gradeGenetics(assessment.data));
   const premm5 = $derived(pm.externalPREMM5Percent);
   const tcLifetime = $derived(tc.externalLifetimeRisk);
 </script>
@@ -33,7 +33,7 @@
   <p class="hint">
     Enter a count for each cancer category in the proband and in first/second-degree relatives. Each
     entry contributes pre-defined points; summed across both columns the total is the Manchester
-    score.
+    score. Enter 0 where there is no such cancer; a blank count leaves the score incomplete. {MANCHESTER_NOTE}
   </p>
 
   <div class="field-grid-3">
@@ -554,14 +554,14 @@
     <dl class="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
       <div class="flex items-center justify-between rounded border border-base-300 px-3 py-2">
         <dt class="text-base-content/70">Manchester Score (BRCA1/2)</dt>
-        <dd class="font-bold {manchesterScore >= 15 ? 'text-error' : 'text-base-content'}">
-          {manchesterScore}
+        <dd class="font-bold {result.manchesterMinimum >= 15 ? 'text-error' : 'text-base-content'}">
+          {manchesterDisplay(result)}
         </dd>
       </div>
       <div class="flex items-center justify-between rounded border border-base-300 px-3 py-2">
         <dt class="text-base-content/70">Bethesda criteria met</dt>
-        <dd class="font-bold {bethesdaMet >= 1 ? 'text-warning' : 'text-base-content'}">
-          {bethesdaMet} / 5
+        <dd class="font-bold {result.bethesdaMinimum >= 1 ? 'text-warning' : 'text-base-content'}">
+          {bethesdaDisplay(result)}
         </dd>
       </div>
       <div class="flex items-center justify-between rounded border border-base-300 px-3 py-2">

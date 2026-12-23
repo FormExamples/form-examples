@@ -228,7 +228,7 @@ describe('DASS-21 Scoring Engine', () => {
     const data = emptyAssessment();
     setSubscale(data, 'depression', null);
     const r = calculateDass21(data);
-    expect(r.depression.raw).toBe(0);
+    expect(r.depression.raw).toBeNull();
     expect(r.depression.answered).toBe(0);
     // firedRules excludes the unanswered depression items but still has anxiety+stress
     expect(r.firedRules.filter((f) => f.subscale === 'depression')).toHaveLength(0);
@@ -252,9 +252,9 @@ describe('Flag Detection', () => {
     const flags = detectAdditionalFlags(data, r.depression, r.anxiety, r.stress);
     const urgent = flags.find((f) => f.id === 'FLAG-RISK-001');
     expect(urgent).toBeDefined();
-    expect(urgent?.priority).toBe('urgent');
+    expect(urgent?.priority).toBe('high');
     // Ensure urgent sorts first
-    expect(flags[0].priority).toBe('urgent');
+    expect(flags[0].priority).toBe('high');
   });
 
   it('flags extremely severe depression', () => {
@@ -274,7 +274,7 @@ describe('Flag Detection', () => {
     expect(flags.some((f) => f.id === 'FLAG-FUNC-001')).toBe(true);
   });
 
-  it('sorts flags by priority (urgent > high > medium > low)', () => {
+  it('sorts flags by priority (high > medium > low)', () => {
     const data = emptyAssessment();
     data.riskScreen.suicidalIdeation = 'yes';
     data.riskScreen.selfHarm = 'yes';
@@ -283,9 +283,45 @@ describe('Flag Detection', () => {
     data.supportAndHistory.socialSupport = 'isolated';
     const r = calculateDass21(data);
     const flags = detectAdditionalFlags(data, r.depression, r.anxiety, r.stress);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 } as const;
+    const order = { high: 0, medium: 1, low: 2 } as const;
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);
+  });
+});
+
+describe('unanswered items', () => {
+  it('withholds normal for the subscale with a missing item, and names it', () => {
+    const data = emptyAssessment();
+    data.dassDepression.item21LifeMeaningless = null;
+    const r = calculateDass21(data);
+    expect(r.depression).toMatchObject({ raw: null, scaled: null, severity: '', answered: 6 });
+    expect(r.anxiety.severity).toBe('normal');
+    const flags = detectAdditionalFlags(data, r.depression, r.anxiety, r.stress);
+    expect(flags.find((f) => f.id === 'FLAG-INCOMPLETE-001')?.message).toContain(
+      'Not yet answered: depression item 21.'
+    );
+  });
+
+  it('shows a higher severity at once, as a minimum', () => {
+    const data = emptyAssessment();
+    setSubscale(data, 'depression', 1);
+    data.dassDepression.item21LifeMeaningless = null;
+    // 6 x 2 = 12, mild; the missing item could make it 18, moderate.
+    expect(calculateDass21(data).depression).toMatchObject({
+      scaled: 12,
+      severity: 'mild',
+      provisional: true
+    });
+  });
+
+  it('names an unanswered risk-screen question', () => {
+    const data = emptyAssessment();
+    data.riskScreen.suicidalIdeation = '';
+    const r = calculateDass21(data);
+    const flags = detectAdditionalFlags(data, r.depression, r.anxiety, r.stress);
+    expect(flags.find((f) => f.id === 'FLAG-INCOMPLETE-002')?.message).toContain(
+      'suicidal ideation'
+    );
   });
 });

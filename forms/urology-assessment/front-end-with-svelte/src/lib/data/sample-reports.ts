@@ -16,7 +16,7 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  ipssScore: number;
+  ipssScore: number | null;
   ipssCategory: string;
   qolScore: number | null;
   psa: number | null;
@@ -66,7 +66,7 @@ function mild(): AssessmentData {
   return d;
 }
 
-/** A moderate assessment: several LUTS, mildly raised PSA. */
+/** A moderate assessment: several LUTS, PSA within the NICE threshold for his age. */
 function moderate(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = { firstName: 'Raj', lastName: 'Patel', dateOfBirth: '1959-09-30', sex: 'male' };

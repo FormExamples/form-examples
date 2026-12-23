@@ -2,8 +2,8 @@ import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { Certificate, ValidationReport } from '#lib/engine/types.js';
 import {
   diseaseLabel,
+  validityPeriodLabel,
   validityStatusLabel,
-  overallValidityStatus,
   calculateAge
 } from '#lib/engine/utils.js';
 
@@ -11,8 +11,7 @@ export function buildPdfDocument(
   data: Certificate,
   result: ValidationReport
 ): TDocumentDefinitions {
-  const age = calculateAge(data.patient.birthDate);
-  const status = overallValidityStatus(result.overallValid);
+  const age = calculateAge(data.patientBirthDate);
 
   return {
     pageSize: 'A4',
@@ -26,7 +25,7 @@ export function buildPdfDocument(
       bold: true
     },
     footer: (currentPage: number, pageCount: number) => ({
-      text: `Page ${currentPage} of ${pageCount} | Validated ${new Date(result.validityComputedAt).toLocaleString()}`,
+      text: `Page ${currentPage} of ${pageCount} | Validated ${new Date().toLocaleString()}`,
       alignment: 'center',
       margin: [0, 20, 0, 0],
       fontSize: 8,
@@ -34,7 +33,7 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `Overall validity: ${validityStatusLabel(status)}`,
+        text: `Overall validity: ${validityStatusLabel(result.validityStatus)}`,
         fontSize: 22,
         bold: true,
         alignment: 'center',
@@ -47,12 +46,12 @@ export function buildPdfDocument(
           widths: ['*', '*'],
           body: [
             [
-              field('Name', `${data.patient.givenNames} ${data.patient.surname}`),
-              field('DOB', `${data.patient.birthDate}${age ? ` (Age ${age})` : ''}`)
+              field('Name', `${data.patientGivenNames} ${data.patientSurname}`),
+              field('DOB', `${data.patientBirthDate}${age ? ` (Age ${age})` : ''}`)
             ],
             [
-              field('Sex', data.patient.sex || 'N/A'),
-              field('Nationality', data.patient.nationalityAsIso31661Alpha3 || 'N/A')
+              field('Sex', data.patientSex || 'N/A'),
+              field('Nationality', data.patientNationalityAlpha3 || 'N/A')
             ]
           ]
         },
@@ -66,8 +65,8 @@ export function buildPdfDocument(
           widths: ['*', '*'],
           body: [
             [
-              field('Centre', `${data.center.name} (${data.center.countryAsIso31661Alpha3})`),
-              field('Clinician', data.clinician.name || 'N/A')
+              field('Centre', `${data.centreName} (${data.centreCountryAlpha3})`),
+              field('Clinician', data.clinicianName || 'N/A')
             ]
           ]
         },
@@ -75,13 +74,18 @@ export function buildPdfDocument(
         margin: [0, 0, 0, 16] as [number, number, number, number]
       },
 
-      sectionHeader('Vaccination entries'),
+      sectionHeader('Vaccination entry'),
       {
-        ul: data.entries.map((e) => {
-          const validUntil =
-            e.validityIsLifetime === 'yes' || !e.validityEndsOn ? 'lifetime' : e.validityEndsOn;
-          return `${diseaseLabel(e.disease)} — ${e.vaccineOrProphylaxisName || '—'} | vaccinated ${e.vaccinationDate || '—'} | ${e.manufacturer || '—'} / batch ${e.batchNumber || '—'} | valid ${e.validityStartsOn || '—'} → ${validUntil}`;
-        }),
+        ul: [
+          `${diseaseLabel(data.entryDisease)} — ${data.entryVaccineName || '—'}`,
+          `Vaccinated ${data.entryVaccinationDate || '—'}`,
+          `Manufacturer ${data.entryManufacturer || '—'}, batch ${data.entryBatchNumber || '—'}`,
+          `Clinician signature: ${data.entryClinicianSignature ? 'recorded' : 'MISSING'}`,
+          `Validity period: ${validityPeriodLabel(result.validFrom, result.validUntil)}`,
+          ...(data.medicalWaiver === 'yes'
+            ? [`Medical waiver: ${data.medicalWaiverReason || 'no reason recorded'}`]
+            : [])
+        ],
         margin: [0, 0, 0, 16] as [number, number, number, number]
       },
 
@@ -91,12 +95,7 @@ export function buildPdfDocument(
             {
               ul: result.firedRules.map((r) => ({
                 text: `[${r.severity.toUpperCase()}] ${r.code}: ${r.message}`,
-                color:
-                  r.severity === 'error'
-                    ? '#dc2626'
-                    : r.severity === 'warning'
-                      ? '#d97706'
-                      : '#2563eb',
+                color: r.severity === 'error' ? '#dc2626' : '#d97706',
                 margin: [0, 2, 0, 2] as [number, number, number, number]
               })),
               margin: [0, 0, 0, 16] as [number, number, number, number]

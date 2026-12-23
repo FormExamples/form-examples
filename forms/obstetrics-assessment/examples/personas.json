@@ -9,7 +9,7 @@
   "personas": [
     {
       "name": "low-midwifery-led",
-      "description": "Healthy first pregnancy with no risk factors: overall antenatal risk low — midwifery-led care.",
+      "description": "Healthy first pregnancy with every risk question answered and no risk factor: low, midwifery-led care.",
       "state": {
         "maternalDemographics": {
           "firstName": "",
@@ -26,37 +26,37 @@
         "obstetricHistory": {
           "gravidity": 1,
           "parity": 0,
-          "previousMiscarriages": null,
+          "previousMiscarriages": 0,
           "previousTerminations": null,
-          "previousStillbirths": null,
-          "previousNeonatalDeaths": null,
-          "previousPretermBirth": "",
-          "previousPreEclampsia": "",
-          "previousGestationalDiabetes": "",
-          "previousCaesarean": "",
+          "previousStillbirths": 0,
+          "previousNeonatalDeaths": 0,
+          "previousPretermBirth": "no",
+          "previousPreEclampsia": "no",
+          "previousGestationalDiabetes": "no",
+          "previousCaesarean": "no",
           "previousCaesareanCount": null,
-          "previousShoulderDystocia": "",
-          "previousPostpartumHaemorrhage": "",
+          "previousShoulderDystocia": "no",
+          "previousPostpartumHaemorrhage": "no",
           "previousLargeBaby": "",
           "previousSmallBaby": "",
-          "previousCongenitalAnomaly": "",
+          "previousCongenitalAnomaly": "no",
           "obstetricNotes": ""
         },
         "medicalHistory": {
           "chronicHypertension": "no",
-          "cardiacDisease": "",
+          "cardiacDisease": "no",
           "preExistingDiabetes": "no",
-          "thyroidDisease": "",
-          "renalDisease": "",
-          "epilepsy": "",
+          "thyroidDisease": "no",
+          "renalDisease": "no",
+          "epilepsy": "no",
           "asthma": "",
-          "autoimmuneDisease": "",
-          "hivPositive": "",
-          "hepatitis": "",
-          "previousVte": "",
-          "thrombophilia": "",
+          "autoimmuneDisease": "no",
+          "hivPositive": "no",
+          "hepatitis": "no",
+          "previousVte": "no",
+          "thrombophilia": "no",
           "mentalHealthHistory": "",
-          "bariatricSurgery": "",
+          "bariatricSurgery": "no",
           "otherMedicalConditions": "",
           "currentMedications": ""
         },
@@ -64,28 +64,28 @@
           "lastMenstrualPeriod": "",
           "estimatedDueDate": "",
           "datingScanDate": "",
-          "gestationWeeks": null,
-          "gestationDays": null,
+          "gestationWeeks": 12,
+          "gestationDays": 0,
           "multiplePregnancy": "no",
           "chorionicity": "",
-          "ivfConception": "",
+          "ivfConception": "no",
           "folicAcidPreconception": "",
           "firstAntenatalContact": "",
           "bookingDate": ""
         },
         "lifestyleSocialFactors": {
-          "smokingStatus": "",
+          "smokingStatus": "never",
           "cigarettesPerDay": null,
-          "alcoholUse": "",
-          "substanceUse": "",
-          "domesticAbuse": "",
-          "safeguardingConcerns": "",
-          "housingInsecurity": "",
+          "alcoholUse": "none",
+          "substanceUse": "none",
+          "domesticAbuse": "no",
+          "safeguardingConcerns": "no",
+          "housingInsecurity": "no",
           "financialDifficulty": "",
           "requiresInterpreter": "",
           "interpreterLanguage": "",
-          "asylumOrRefugee": "",
-          "femaleGenitalMutilation": "",
+          "asylumOrRefugee": "no",
+          "femaleGenitalMutilation": "no",
           "socialNotes": ""
         },
         "screeningResults": {
@@ -98,21 +98,21 @@
           "gttTwoHour": null,
           "bloodGroup": "",
           "rhesusStatus": "",
-          "antibodyScreenPositive": "",
-          "infectionScreenAbnormal": "",
+          "antibodyScreenPositive": "no",
+          "infectionScreenAbnormal": "no",
           "infectionScreenDetails": "",
           "haemoglobin": "",
           "screeningNotes": ""
         },
         "mentalHealthAssessment": {
-          "whooley1": "",
-          "whooley2": "",
-          "gad2Q1": "",
-          "gad2Q2": "",
-          "previousPostnatalDepression": "",
-          "previousSevereMentalIllness": "",
+          "whooley1": "no",
+          "whooley2": "no",
+          "gad2Q1": "not-at-all",
+          "gad2Q2": "not-at-all",
+          "previousPostnatalDepression": "no",
+          "previousSevereMentalIllness": "no",
           "currentlyOnPsychotropicMeds": "",
-          "selfHarmIdeation": "",
+          "selfHarmIdeation": "no",
           "mentalHealthNotes": ""
         },
         "fetalAssessment": {
@@ -150,14 +150,15 @@
       },
       "expected": {
         "riskLevel": "low",
-        "answeredCount": 7,
+        "provisional": false,
+        "answeredCount": 47,
         "firedRules": [],
         "additionalFlags": []
       }
     },
     {
       "name": "moderate-obstetric-input",
-      "description": "Older mother with raised BMI and previous gestational diabetes: overall antenatal risk moderate — obstetric input at milestones.",
+      "description": "Partly answered: older mother with raised BMI and previous gestational diabetes. At least moderate, because the unanswered questions could still raise it.",
       "state": {
         "maternalDemographics": {
           "firstName": "",
@@ -298,6 +299,7 @@
       },
       "expected": {
         "riskLevel": "moderate",
+        "provisional": true,
         "answeredCount": 8,
         "firedRules": [
           {
@@ -331,6 +333,12 @@
             "category": "Obstetric History",
             "message": "Previous GDM - early OGTT (16-18 wks) and again at 24-28 wks.",
             "priority": "medium"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "38 risk questions unanswered - Obstetric history: 9, Medical history: 10, Current pregnancy: 2, Lifestyle: 8, Screening: 2, Mental health: 7.",
+            "priority": "medium"
           }
         ]
       }
@@ -354,6 +362,205 @@
         "obstetricHistory": {
           "gravidity": 4,
           "parity": 3,
+          "previousMiscarriages": 0,
+          "previousTerminations": null,
+          "previousStillbirths": 0,
+          "previousNeonatalDeaths": 0,
+          "previousPretermBirth": "no",
+          "previousPreEclampsia": "no",
+          "previousGestationalDiabetes": "no",
+          "previousCaesarean": "no",
+          "previousCaesareanCount": null,
+          "previousShoulderDystocia": "no",
+          "previousPostpartumHaemorrhage": "no",
+          "previousLargeBaby": "",
+          "previousSmallBaby": "",
+          "previousCongenitalAnomaly": "no",
+          "obstetricNotes": ""
+        },
+        "medicalHistory": {
+          "chronicHypertension": "yes",
+          "cardiacDisease": "no",
+          "preExistingDiabetes": "no",
+          "thyroidDisease": "no",
+          "renalDisease": "no",
+          "epilepsy": "no",
+          "asthma": "",
+          "autoimmuneDisease": "no",
+          "hivPositive": "no",
+          "hepatitis": "no",
+          "previousVte": "no",
+          "thrombophilia": "no",
+          "mentalHealthHistory": "",
+          "bariatricSurgery": "no",
+          "otherMedicalConditions": "",
+          "currentMedications": ""
+        },
+        "currentPregnancy": {
+          "lastMenstrualPeriod": "",
+          "estimatedDueDate": "",
+          "datingScanDate": "",
+          "gestationWeeks": 12,
+          "gestationDays": 0,
+          "multiplePregnancy": "yes",
+          "chorionicity": "",
+          "ivfConception": "no",
+          "folicAcidPreconception": "",
+          "firstAntenatalContact": "",
+          "bookingDate": ""
+        },
+        "lifestyleSocialFactors": {
+          "smokingStatus": "never",
+          "cigarettesPerDay": null,
+          "alcoholUse": "none",
+          "substanceUse": "none",
+          "domesticAbuse": "no",
+          "safeguardingConcerns": "no",
+          "housingInsecurity": "no",
+          "financialDifficulty": "",
+          "requiresInterpreter": "",
+          "interpreterLanguage": "",
+          "asylumOrRefugee": "no",
+          "femaleGenitalMutilation": "no",
+          "socialNotes": ""
+        },
+        "screeningResults": {
+          "combinedTestResult": "",
+          "combinedTestRisk": "",
+          "anomalyScanCompleted": "",
+          "anomalyScanFindings": "",
+          "gttResult": "",
+          "gttFasting": null,
+          "gttTwoHour": null,
+          "bloodGroup": "",
+          "rhesusStatus": "",
+          "antibodyScreenPositive": "no",
+          "infectionScreenAbnormal": "no",
+          "infectionScreenDetails": "",
+          "haemoglobin": "",
+          "screeningNotes": ""
+        },
+        "mentalHealthAssessment": {
+          "whooley1": "no",
+          "whooley2": "no",
+          "gad2Q1": "not-at-all",
+          "gad2Q2": "not-at-all",
+          "previousPostnatalDepression": "no",
+          "previousSevereMentalIllness": "no",
+          "currentlyOnPsychotropicMeds": "",
+          "selfHarmIdeation": "no",
+          "mentalHealthNotes": ""
+        },
+        "fetalAssessment": {
+          "fundalHeight": null,
+          "fetalLie": "",
+          "fetalPresentation": "",
+          "engaged": "",
+          "fetalMovementsReported": "",
+          "fetalHeartRate": null,
+          "reducedFetalMovements": "",
+          "growthConcern": "",
+          "growthConcernDetails": "",
+          "fetalNotes": ""
+        },
+        "birthPreferences": {
+          "preferredBirthSetting": "",
+          "preferredAnalgesia": "",
+          "birthPartnerPlanned": "",
+          "birthPlanCompleted": "",
+          "feedingChoiceBreast": "",
+          "feedingChoiceFormula": "",
+          "vbacRequested": "",
+          "birthPreferenceNotes": ""
+        },
+        "carePlanFollowup": {
+          "recommendedCarePathway": "",
+          "consultantReferralRequired": "",
+          "mentalHealthReferralRequired": "",
+          "safeguardingReferralRequired": "",
+          "aspirinProphylaxisIndicated": "",
+          "vteProphylaxisIndicated": "",
+          "nextAppointmentDate": "",
+          "carePlanNotes": ""
+        }
+      },
+      "expected": {
+        "riskLevel": "high",
+        "provisional": false,
+        "answeredCount": 47,
+        "firedRules": [
+          {
+            "id": "NG201-AGE-001",
+            "category": "Maternal Age",
+            "description": "Maternal age 40 or over at booking — high risk.",
+            "risk": "high"
+          },
+          {
+            "id": "NG201-BMI-001",
+            "category": "Body Mass Index",
+            "description": "BMI 35 or higher — high risk.",
+            "risk": "high"
+          },
+          {
+            "id": "NG201-MED-003",
+            "category": "Medical History",
+            "description": "Chronic hypertension — high risk.",
+            "risk": "high"
+          },
+          {
+            "id": "NG201-PREG-001",
+            "category": "Current Pregnancy",
+            "description": "Multiple pregnancy — high risk.",
+            "risk": "high"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-MED-003",
+            "category": "Medical History",
+            "message": "Chronic hypertension - review antihypertensives, aspirin prophylaxis indicated.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-BMI-001",
+            "category": "Body Mass Index",
+            "message": "BMI 36 - obstetric anaesthetic review and VTE / GDM screening.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-AGE-001",
+            "category": "Maternal Age",
+            "message": "Maternal age >=40 - increased risk of pre-eclampsia, GDM, and stillbirth.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-PREG-001",
+            "category": "Current Pregnancy",
+            "message": "Multiple pregnancy - twin clinic and serial scans.",
+            "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partial-low-withheld",
+      "description": "Partly answered first pregnancy: no risk factor so far, but most questions are blank, so no level is given.",
+      "state": {
+        "maternalDemographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "ageAtBooking": 28,
+          "ethnicity": "",
+          "weight": null,
+          "height": null,
+          "bmi": 23,
+          "occupation": "",
+          "partnerStatus": ""
+        },
+        "obstetricHistory": {
+          "gravidity": 1,
+          "parity": 0,
           "previousMiscarriages": null,
           "previousTerminations": null,
           "previousStillbirths": null,
@@ -371,7 +578,7 @@
           "obstetricNotes": ""
         },
         "medicalHistory": {
-          "chronicHypertension": "yes",
+          "chronicHypertension": "no",
           "cardiacDisease": "",
           "preExistingDiabetes": "no",
           "thyroidDisease": "",
@@ -394,7 +601,7 @@
           "datingScanDate": "",
           "gestationWeeks": null,
           "gestationDays": null,
-          "multiplePregnancy": "yes",
+          "multiplePregnancy": "no",
           "chorionicity": "",
           "ivfConception": "",
           "folicAcidPreconception": "",
@@ -477,58 +684,353 @@
         }
       },
       "expected": {
-        "riskLevel": "high",
+        "riskLevel": "",
+        "provisional": false,
         "answeredCount": 7,
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "29 risk questions unanswered - Medical history: 10, Current pregnancy: 2, Lifestyle: 8, Screening: 2, Mental health: 7.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "moderate-complete",
+      "description": "The same person with every risk question answered: moderate, not provisional.",
+      "state": {
+        "maternalDemographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "ageAtBooking": 37,
+          "ethnicity": "",
+          "weight": null,
+          "height": null,
+          "bmi": 31,
+          "occupation": "",
+          "partnerStatus": ""
+        },
+        "obstetricHistory": {
+          "gravidity": 3,
+          "parity": 2,
+          "previousMiscarriages": 0,
+          "previousTerminations": null,
+          "previousStillbirths": 0,
+          "previousNeonatalDeaths": 0,
+          "previousPretermBirth": "no",
+          "previousPreEclampsia": "no",
+          "previousGestationalDiabetes": "yes",
+          "previousCaesarean": "no",
+          "previousCaesareanCount": null,
+          "previousShoulderDystocia": "no",
+          "previousPostpartumHaemorrhage": "no",
+          "previousLargeBaby": "",
+          "previousSmallBaby": "",
+          "previousCongenitalAnomaly": "no",
+          "obstetricNotes": ""
+        },
+        "medicalHistory": {
+          "chronicHypertension": "no",
+          "cardiacDisease": "no",
+          "preExistingDiabetes": "no",
+          "thyroidDisease": "no",
+          "renalDisease": "no",
+          "epilepsy": "no",
+          "asthma": "",
+          "autoimmuneDisease": "no",
+          "hivPositive": "no",
+          "hepatitis": "no",
+          "previousVte": "no",
+          "thrombophilia": "no",
+          "mentalHealthHistory": "",
+          "bariatricSurgery": "no",
+          "otherMedicalConditions": "",
+          "currentMedications": ""
+        },
+        "currentPregnancy": {
+          "lastMenstrualPeriod": "",
+          "estimatedDueDate": "",
+          "datingScanDate": "",
+          "gestationWeeks": 12,
+          "gestationDays": 0,
+          "multiplePregnancy": "no",
+          "chorionicity": "",
+          "ivfConception": "no",
+          "folicAcidPreconception": "",
+          "firstAntenatalContact": "",
+          "bookingDate": ""
+        },
+        "lifestyleSocialFactors": {
+          "smokingStatus": "never",
+          "cigarettesPerDay": null,
+          "alcoholUse": "none",
+          "substanceUse": "none",
+          "domesticAbuse": "no",
+          "safeguardingConcerns": "no",
+          "housingInsecurity": "no",
+          "financialDifficulty": "",
+          "requiresInterpreter": "",
+          "interpreterLanguage": "",
+          "asylumOrRefugee": "no",
+          "femaleGenitalMutilation": "no",
+          "socialNotes": ""
+        },
+        "screeningResults": {
+          "combinedTestResult": "",
+          "combinedTestRisk": "",
+          "anomalyScanCompleted": "",
+          "anomalyScanFindings": "",
+          "gttResult": "",
+          "gttFasting": null,
+          "gttTwoHour": null,
+          "bloodGroup": "",
+          "rhesusStatus": "",
+          "antibodyScreenPositive": "no",
+          "infectionScreenAbnormal": "no",
+          "infectionScreenDetails": "",
+          "haemoglobin": "",
+          "screeningNotes": ""
+        },
+        "mentalHealthAssessment": {
+          "whooley1": "no",
+          "whooley2": "no",
+          "gad2Q1": "not-at-all",
+          "gad2Q2": "not-at-all",
+          "previousPostnatalDepression": "no",
+          "previousSevereMentalIllness": "no",
+          "currentlyOnPsychotropicMeds": "",
+          "selfHarmIdeation": "no",
+          "mentalHealthNotes": ""
+        },
+        "fetalAssessment": {
+          "fundalHeight": null,
+          "fetalLie": "",
+          "fetalPresentation": "",
+          "engaged": "",
+          "fetalMovementsReported": "",
+          "fetalHeartRate": null,
+          "reducedFetalMovements": "",
+          "growthConcern": "",
+          "growthConcernDetails": "",
+          "fetalNotes": ""
+        },
+        "birthPreferences": {
+          "preferredBirthSetting": "",
+          "preferredAnalgesia": "",
+          "birthPartnerPlanned": "",
+          "birthPlanCompleted": "",
+          "feedingChoiceBreast": "",
+          "feedingChoiceFormula": "",
+          "vbacRequested": "",
+          "birthPreferenceNotes": ""
+        },
+        "carePlanFollowup": {
+          "recommendedCarePathway": "",
+          "consultantReferralRequired": "",
+          "mentalHealthReferralRequired": "",
+          "safeguardingReferralRequired": "",
+          "aspirinProphylaxisIndicated": "",
+          "vteProphylaxisIndicated": "",
+          "nextAppointmentDate": "",
+          "carePlanNotes": ""
+        }
+      },
+      "expected": {
+        "riskLevel": "moderate",
+        "provisional": false,
+        "answeredCount": 47,
         "firedRules": [
           {
-            "id": "NG201-AGE-001",
+            "id": "NG201-AGE-002",
             "category": "Maternal Age",
-            "description": "Maternal age 40 or over at booking — high risk.",
-            "risk": "high"
+            "description": "Maternal age 35-39 at booking — moderate risk.",
+            "risk": "moderate"
           },
           {
-            "id": "NG201-BMI-001",
+            "id": "NG201-BMI-002",
             "category": "Body Mass Index",
-            "description": "BMI 35 or higher — high risk.",
-            "risk": "high"
+            "description": "BMI 30-34.9 — moderate risk.",
+            "risk": "moderate"
           },
           {
-            "id": "NG201-MED-003",
-            "category": "Medical History",
-            "description": "Chronic hypertension — high risk.",
-            "risk": "high"
-          },
-          {
-            "id": "NG201-PREG-001",
-            "category": "Current Pregnancy",
-            "description": "Multiple pregnancy — high risk.",
-            "risk": "high"
+            "id": "NG201-OBS-004",
+            "category": "Obstetric History",
+            "description": "Previous gestational diabetes — moderate risk.",
+            "risk": "moderate"
           }
         ],
         "additionalFlags": [
           {
-            "id": "FLAG-MED-003",
-            "category": "Medical History",
-            "message": "Chronic hypertension - review antihypertensives, aspirin prophylaxis indicated.",
-            "priority": "high"
-          },
-          {
-            "id": "FLAG-BMI-001",
+            "id": "FLAG-BMI-002",
             "category": "Body Mass Index",
-            "message": "BMI 36 - obstetric anaesthetic review and VTE / GDM screening.",
-            "priority": "high"
+            "message": "BMI 31 - schedule GDM screening and discuss healthy weight.",
+            "priority": "medium"
           },
           {
-            "id": "FLAG-AGE-001",
-            "category": "Maternal Age",
-            "message": "Maternal age >=40 - increased risk of pre-eclampsia, GDM, and stillbirth.",
-            "priority": "high"
-          },
+            "id": "FLAG-OBS-005",
+            "category": "Obstetric History",
+            "message": "Previous GDM - early OGTT (16-18 wks) and again at 24-28 wks.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "anomaly-scan-overdue",
+      "description": "Hand-worked case: 21+0 weeks is past the NICE NG201 anomaly scan window (18+0 to 20+6), and no findings are recorded, so one question is unanswered and low is withheld.",
+      "state": {
+        "maternalDemographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "ageAtBooking": 28,
+          "ethnicity": "",
+          "weight": null,
+          "height": null,
+          "bmi": 23,
+          "occupation": "",
+          "partnerStatus": ""
+        },
+        "obstetricHistory": {
+          "gravidity": 1,
+          "parity": 0,
+          "previousMiscarriages": 0,
+          "previousTerminations": null,
+          "previousStillbirths": 0,
+          "previousNeonatalDeaths": 0,
+          "previousPretermBirth": "no",
+          "previousPreEclampsia": "no",
+          "previousGestationalDiabetes": "no",
+          "previousCaesarean": "no",
+          "previousCaesareanCount": null,
+          "previousShoulderDystocia": "no",
+          "previousPostpartumHaemorrhage": "no",
+          "previousLargeBaby": "",
+          "previousSmallBaby": "",
+          "previousCongenitalAnomaly": "no",
+          "obstetricNotes": ""
+        },
+        "medicalHistory": {
+          "chronicHypertension": "no",
+          "cardiacDisease": "no",
+          "preExistingDiabetes": "no",
+          "thyroidDisease": "no",
+          "renalDisease": "no",
+          "epilepsy": "no",
+          "asthma": "",
+          "autoimmuneDisease": "no",
+          "hivPositive": "no",
+          "hepatitis": "no",
+          "previousVte": "no",
+          "thrombophilia": "no",
+          "mentalHealthHistory": "",
+          "bariatricSurgery": "no",
+          "otherMedicalConditions": "",
+          "currentMedications": ""
+        },
+        "currentPregnancy": {
+          "lastMenstrualPeriod": "",
+          "estimatedDueDate": "",
+          "datingScanDate": "",
+          "gestationWeeks": 21,
+          "gestationDays": 0,
+          "multiplePregnancy": "no",
+          "chorionicity": "",
+          "ivfConception": "no",
+          "folicAcidPreconception": "",
+          "firstAntenatalContact": "",
+          "bookingDate": ""
+        },
+        "lifestyleSocialFactors": {
+          "smokingStatus": "never",
+          "cigarettesPerDay": null,
+          "alcoholUse": "none",
+          "substanceUse": "none",
+          "domesticAbuse": "no",
+          "safeguardingConcerns": "no",
+          "housingInsecurity": "no",
+          "financialDifficulty": "",
+          "requiresInterpreter": "",
+          "interpreterLanguage": "",
+          "asylumOrRefugee": "no",
+          "femaleGenitalMutilation": "no",
+          "socialNotes": ""
+        },
+        "screeningResults": {
+          "combinedTestResult": "lower-chance",
+          "combinedTestRisk": "",
+          "anomalyScanCompleted": "",
+          "anomalyScanFindings": "",
+          "gttResult": "",
+          "gttFasting": null,
+          "gttTwoHour": null,
+          "bloodGroup": "",
+          "rhesusStatus": "",
+          "antibodyScreenPositive": "no",
+          "infectionScreenAbnormal": "no",
+          "infectionScreenDetails": "",
+          "haemoglobin": "",
+          "screeningNotes": ""
+        },
+        "mentalHealthAssessment": {
+          "whooley1": "no",
+          "whooley2": "no",
+          "gad2Q1": "not-at-all",
+          "gad2Q2": "not-at-all",
+          "previousPostnatalDepression": "no",
+          "previousSevereMentalIllness": "no",
+          "currentlyOnPsychotropicMeds": "",
+          "selfHarmIdeation": "no",
+          "mentalHealthNotes": ""
+        },
+        "fetalAssessment": {
+          "fundalHeight": null,
+          "fetalLie": "",
+          "fetalPresentation": "",
+          "engaged": "",
+          "fetalMovementsReported": "",
+          "fetalHeartRate": null,
+          "reducedFetalMovements": "",
+          "growthConcern": "",
+          "growthConcernDetails": "",
+          "fetalNotes": ""
+        },
+        "birthPreferences": {
+          "preferredBirthSetting": "",
+          "preferredAnalgesia": "",
+          "birthPartnerPlanned": "",
+          "birthPlanCompleted": "",
+          "feedingChoiceBreast": "",
+          "feedingChoiceFormula": "",
+          "vbacRequested": "",
+          "birthPreferenceNotes": ""
+        },
+        "carePlanFollowup": {
+          "recommendedCarePathway": "",
+          "consultantReferralRequired": "",
+          "mentalHealthReferralRequired": "",
+          "safeguardingReferralRequired": "",
+          "aspirinProphylaxisIndicated": "",
+          "vteProphylaxisIndicated": "",
+          "nextAppointmentDate": "",
+          "carePlanNotes": ""
+        }
+      },
+      "expected": {
+        "riskLevel": "",
+        "provisional": false,
+        "answeredCount": 48,
+        "firedRules": [],
+        "additionalFlags": [
           {
-            "id": "FLAG-PREG-001",
-            "category": "Current Pregnancy",
-            "message": "Multiple pregnancy - twin clinic and serial scans.",
-            "priority": "high"
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "1 risk question unanswered - Screening: 1.",
+            "priority": "medium"
           }
         ]
       }

@@ -46,6 +46,16 @@
     />
     <span>Known bleeding disorder</span>
   </label>
+
+  <label class="checkbox-field">
+    <CheckboxInput
+      label="All contrast, metformin and bleeding questions asked: anything not ticked does not apply"
+      bind:checked={b.screenComplete}
+    />
+    <span>
+      All contrast, metformin and bleeding questions asked: anything not ticked does not apply
+    </span>
+  </label>
 </Fieldset>
 
 <style>

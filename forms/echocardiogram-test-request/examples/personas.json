@@ -53,7 +53,8 @@
         "redFlags": {
           "suspectedEndocarditis": false,
           "severeSymptomaticValve": false,
-          "acuteHeartFailure": false
+          "acuteHeartFailure": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -69,6 +70,7 @@
         "targetTimeframe": "Within 6 weeks",
         "completenessPercent": 100,
         "priorityBand": "low",
+        "provisional": false,
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
         "firedRules": [
@@ -144,7 +146,8 @@
         "redFlags": {
           "suspectedEndocarditis": false,
           "severeSymptomaticValve": false,
-          "acuteHeartFailure": false
+          "acuteHeartFailure": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -160,6 +163,7 @@
         "targetTimeframe": "Within 2 weeks",
         "completenessPercent": 100,
         "priorityBand": "moderate",
+        "provisional": false,
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
         "firedRules": [
@@ -235,7 +239,8 @@
         "redFlags": {
           "suspectedEndocarditis": true,
           "severeSymptomaticValve": false,
-          "acuteHeartFailure": false
+          "acuteHeartFailure": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "",
@@ -251,6 +256,7 @@
         "targetTimeframe": "Same day / inpatient",
         "completenessPercent": 60,
         "priorityBand": "high",
+        "provisional": false,
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
         "firedRules": [
@@ -311,6 +317,114 @@
             "priority": "medium",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the echo should answer."
+          },
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The clinical-priority band depends on questions not yet answered: NYHA class.",
+            "suggestedAction": "Answer these questions before the request is accepted."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-heart-failure-tte-low-priority",
+      "description": "The same request as \"routine-heart-failure-tte-low-priority-complete\", but nobody has confirmed that the symptom and red-flag questions were asked. An unanswered safety question is not a pass, so the clinical-priority band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1958-03-14",
+          "nhsNumber": "943 476 5922",
+          "heightAsCm": 178,
+          "weightAsKg": 82,
+          "bodyMassIndex": 25.9
+        },
+        "request": {
+          "echoType": "transthoracic-tte",
+          "primaryIndication": "heart-failure",
+          "clinicalQuestion": "Mild ankle swelling and reduced exercise tolerance over 3 months — assess left ventricular function.",
+          "relevantHistory": "Hypertension on amlodipine. No previous cardiac history.",
+          "relevantMedications": "Amlodipine 5mg od",
+          "previousEcho": "none",
+          "previousEchoDate": "",
+          "ejectionFractionKnown": null
+        },
+        "symptoms": {
+          "breathlessness": false,
+          "chestPain": false,
+          "palpitations": false,
+          "syncope": false,
+          "oedema": true,
+          "nyhaClass": "i"
+        },
+        "investigations": {
+          "ecgFindings": "Normal sinus rhythm.",
+          "bnpOrNtProbnp": 250,
+          "knownMurmur": false,
+          "onCardiotoxicChemotherapy": false
+        },
+        "redFlags": {
+          "suspectedEndocarditis": false,
+          "severeSymptomaticValve": false,
+          "acuteHeartFailure": false,
+          "screenComplete": false
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-09-15",
+          "setting": "outpatient",
+          "notes": "Patient mobile and independent."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "appropriate",
+        "triageTier": "routine",
+        "targetTimeframe": "Within 6 weeks",
+        "completenessPercent": 100,
+        "priorityBand": "",
+        "provisional": false,
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-HEART-FAILURE-IDEAL",
+            "axis": "appropriateness",
+            "category": "heart-failure",
+            "description": "Requested transthoracic-tte study is the recommended examination for \"heart-failure\"."
+          },
+          {
+            "ruleId": "R-URGENCY-REQUESTED",
+            "axis": "urgency",
+            "category": "requested",
+            "description": "No red flags; urgency follows the requested tier (routine)."
+          },
+          {
+            "ruleId": "R-PRIORITY-INCOMPLETE",
+            "axis": "priority",
+            "category": "unanswered",
+            "description": "Clinical-priority band withheld. Not answered: confirmation that the symptom and red-flag questions were all asked."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The clinical-priority band depends on questions not yet answered: confirmation that the symptom and red-flag questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

@@ -16,8 +16,8 @@ export interface DashboardRow {
   patientIdentifier: string;
   patientName: string;
   careSetting: CareSetting;
-  ideationLevel: number;
-  riskTier: RiskTier;
+  ideationLevel: number | null;
+  riskTier: RiskTier | '';
   escalationFlag: boolean;
   flagCount: number;
   assessedDate: string;

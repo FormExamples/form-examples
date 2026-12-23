@@ -76,6 +76,18 @@ const ipssResponseOptions = [
   { value: 5, label: 'Almost always' }
 ];
 
+/**
+ * Question 7 counts the times a night, not how often (Barry 1992).
+ */
+const ipssNocturiaOptions = [
+  { value: 0, label: 'None' },
+  { value: 1, label: '1 time' },
+  { value: 2, label: '2 times' },
+  { value: 3, label: '3 times' },
+  { value: 4, label: '4 times' },
+  { value: 5, label: '5 times or more' }
+];
+
 const qolResponseOptions = [
   { value: 0, label: 'Delighted' },
   { value: 1, label: 'Pleased' },
@@ -86,4 +98,4 @@ const qolResponseOptions = [
   { value: 6, label: 'Terrible' }
 ];
 
-export { ipssQuestions, ipssResponseOptions, qolResponseOptions };
+export { ipssQuestions, ipssResponseOptions, ipssNocturiaOptions, qolResponseOptions };

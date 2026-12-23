@@ -269,11 +269,11 @@ main {
   color: var(--color-primary);
 }
 
-/* Severe-row emphasis */
-.patients-table tbody tr.row-severe {
+/* Emphasis for rows at or above the cut-off */
+.patients-table tbody tr.row-above-cut-off {
   background: var(--color-danger-row-bg);
 }
-.patients-table tbody tr.row-severe:hover {
+.patients-table tbody tr.row-above-cut-off:hover {
   background: #fee2e2;
 }
 
@@ -286,10 +286,8 @@ main {
   font-weight: 500;
   border: 1px solid;
 }
-.severity-minimal  { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
-.severity-mild     { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
-.severity-moderate { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
-.severity-severe   { background: #fecaca; color: #7f1d1d; border-color: #f87171; }
+.severity-below-cut-off       { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+.severity-at-or-above-cut-off { background: #fecaca; color: #7f1d1d; border-color: #f87171; }
 
 /* PCL-5 score cell */
 .pcl5-score {
@@ -451,4 +449,11 @@ main {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* clinical-use-notice v1 — spec/clinical-use-notice/; printed on purpose. */
+.clinical-use-notice {
+  padding: 0.625rem 1rem; font-size: 0.875rem; line-height: 1.4; text-align: center;
+  color: var(--color-text, #1f2937); background: var(--color-surface, #ffffff);
+  border-bottom: 3px solid var(--color-warning, #976d00);
 }

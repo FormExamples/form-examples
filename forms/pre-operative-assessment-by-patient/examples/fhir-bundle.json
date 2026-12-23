@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:pre-operative-assessment-by-patient",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:pre-operative-assessment-by-patient",
                   "code": "code",
                   "display": "Code"
                 }
@@ -159,18 +147,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:pre-operative-assessment-by-patient",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -331,7 +307,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Pre Operative Assessment By Patient grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Computed Asa Grade: I; Final Asa Grade: I; Asa Emergency Suffix: E; Override Reason: Example text.; Mallampati Class: I; Rcri Score: 5; Stopbang Score: 5; Frailty Scale: 1; Composite Risk: low; Recommendation: proceed; Clinician Notes: Example text.; Signed At: 2026-04-09T10:00:00+00:00"
+        "summary": "Computed Asa Grade: I; Final Asa Grade: I; Asa Emergency Suffix: E; Override Reason: Example text.; Mallampati Class: I; Rcri Score: 5; Stopbang Score: 5; Frailty Scale: 1; Composite Risk: low; Recommendation: proceed; Clinician Notes: Example text.; Signed At: 2026-04-09T10:00:00+00:00"
       }
     },
     {

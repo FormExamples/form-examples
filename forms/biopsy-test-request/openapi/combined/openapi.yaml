@@ -1738,6 +1738,9 @@ components:
         immunosuppressed:
           type: boolean
           description: Whether the patient is immunosuppressed.
+        screenComplete:
+          type: boolean
+          description: Every question behind the bleeding-risk band was asked; unticked ones do not apply.
         urgency:
           type: string
           enum:
@@ -1781,6 +1784,7 @@ components:
       - antiplateletAgent
       - bleedingDisorder
       - immunosuppressed
+      - screenComplete
       - urgency
       - supervisingConsultant
       - requesterContact

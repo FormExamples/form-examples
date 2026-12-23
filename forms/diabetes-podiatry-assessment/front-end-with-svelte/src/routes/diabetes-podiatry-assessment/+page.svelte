@@ -6,6 +6,7 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">Diabetes Podiatry Assessment</h1>
   <p class="max-w-2xl text-lg text-base-content/80">
     A structured diabetic foot risk-screening record aligned with NICE NG19, classifying each foot's
     risk and the overall review pathway from a single continuous single-page examination.

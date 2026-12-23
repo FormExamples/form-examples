@@ -4,7 +4,7 @@ Organ donation assessment evaluates potential organ donors (living and deceased)
 
 ## Scoring system
 
-- **Instrument**: Donor Risk Index + Organ-Specific Suitability Scoring
+- **Instrument**: this form's own rule-based donor suitability grade (not the published Donor Risk Index)
 - **Eligibility categories**:
   - Suitable: ideal donor, meets all criteria
   - Conditionally suitable: expanded criteria donor, acceptable with additional evaluation

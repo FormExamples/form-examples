@@ -59,13 +59,10 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    const { symptomScore, symptomCategoryLabel, firedRules } = calculateSymptomScore(
-      assessment.data
-    );
+    const { symptomCategoryLabel, ...grade } = calculateSymptomScore(assessment.data);
     assessment.result = {
-      symptomScore,
+      ...grade,
       symptomCategory: symptomCategoryLabel,
-      firedRules,
       additionalFlags: detectAdditionalFlags(assessment.data),
       timestamp: new Date().toISOString()
     };

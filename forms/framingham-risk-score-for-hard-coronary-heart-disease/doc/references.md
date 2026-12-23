@@ -4,12 +4,17 @@ Annotated bibliography for the Framingham Hard CHD risk score.
 
 ## Primary equation
 
+- The ATP III equation: see [`scoring-equations.md`](scoring-equations.md) for the
+  coefficients and their source.
+
+## Earlier Framingham CHD model
+
 - Wilson PWF, D'Agostino RB, Levy D, Belanger AM, Silbershatz H, Kannel WB.
   *Prediction of coronary heart disease using risk factor categories.*
   Circulation 1998;97(18):1837-1847.
   DOI: 10.1161/01.CIR.97.18.1837. PMID: 9603539.
 
-## Point-system simplification
+## ATP III
 
 - National Cholesterol Education Program Expert Panel. *Third Report of
   the Expert Panel on Detection, Evaluation, and Treatment of High Blood

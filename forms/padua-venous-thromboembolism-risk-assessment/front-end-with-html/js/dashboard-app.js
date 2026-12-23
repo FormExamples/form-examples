@@ -81,7 +81,7 @@ function bandClass(band) {
 function bandLabel(band) {
   if (band === 'high') return 'High';
   if (band === 'low') return 'Low';
-  return 'N/A';
+  return 'Incomplete';
 }
 
 function settingLabel(setting) {
@@ -89,7 +89,7 @@ function settingLabel(setting) {
 }
 
 function prophylaxisLabel(rec) {
-  return prophylaxisLabels[rec] || rec || 'N/A';
+  return prophylaxisLabels[rec] || rec || 'Incomplete';
 }
 
 function scoreLabel(score) {

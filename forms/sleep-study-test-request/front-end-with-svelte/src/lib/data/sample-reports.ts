@@ -42,7 +42,12 @@ function routineRequest(): SleepStudyRequest {
       relevantHistory: 'Snoring and witnessed pauses reported by partner over six months.'
     },
     scores: { epworthScore: 8, stopBangScore: 4, neckCircumferenceCm: 41 },
-    symptoms: { witnessedApnoeas: true, occupationalDriver: false, cardiovascularDisease: false },
+    symptoms: {
+      screenComplete: true,
+      witnessedApnoeas: true,
+      occupationalDriver: false,
+      cardiovascularDisease: false
+    },
     triage: { urgency: 'routine', requestedByDate: '', setting: 'outpatient', notes: '' }
   };
 }
@@ -80,7 +85,12 @@ function driverRequest(): SleepStudyRequest {
       relevantHistory: 'Falling asleep at the wheel; loud snoring and witnessed apnoeas.'
     },
     scores: { epworthScore: 18, stopBangScore: 6, neckCircumferenceCm: 45 },
-    symptoms: { witnessedApnoeas: true, occupationalDriver: true, cardiovascularDisease: true },
+    symptoms: {
+      screenComplete: true,
+      witnessedApnoeas: true,
+      occupationalDriver: true,
+      cardiovascularDisease: true
+    },
     triage: { urgency: 'urgent', requestedByDate: '2026-06-26', setting: 'outpatient', notes: '' }
   };
 }
@@ -118,7 +128,12 @@ function narcolepsyRequest(): SleepStudyRequest {
       relevantHistory: 'Daytime sleep attacks and possible cataplexy on laughing.'
     },
     scores: { epworthScore: 14, stopBangScore: 1, neckCircumferenceCm: 38 },
-    symptoms: { witnessedApnoeas: false, occupationalDriver: false, cardiovascularDisease: false },
+    symptoms: {
+      screenComplete: true,
+      witnessedApnoeas: false,
+      occupationalDriver: false,
+      cardiovascularDisease: false
+    },
     triage: { urgency: 'routine', requestedByDate: '', setting: 'outpatient', notes: '' }
   };
 }
@@ -156,7 +171,12 @@ function incompleteRequest(): SleepStudyRequest {
       relevantHistory: 'Difficulty initiating sleep.'
     },
     scores: { epworthScore: null, stopBangScore: null, neckCircumferenceCm: null },
-    symptoms: { witnessedApnoeas: false, occupationalDriver: false, cardiovascularDisease: false },
+    symptoms: {
+      witnessedApnoeas: false,
+      occupationalDriver: false,
+      cardiovascularDisease: false,
+      screenComplete: false
+    },
     triage: { urgency: '', requestedByDate: '', setting: 'community', notes: '' }
   };
 }

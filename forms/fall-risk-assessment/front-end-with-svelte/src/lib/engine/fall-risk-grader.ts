@@ -39,14 +39,14 @@ function mfsOptionLabel(item: MfsItem, score: number | null): string {
  */
 export function calculateFallRiskGrade(data: AssessmentData): GradingResult {
   const firedRules: FiredRule[] = [];
-  let mfsScore = 0;
+  let partialScore = 0;
   let answeredCount = 0;
 
   for (const item of mfsItems) {
     const value = data.mfs ? data.mfs[item.field] : null;
     if (value !== null && value !== undefined) {
       answeredCount++;
-      mfsScore += value;
+      partialScore += value;
       firedRules.push({
         id: item.id,
         category: item.label,
@@ -56,7 +56,7 @@ export function calculateFallRiskGrade(data: AssessmentData): GradingResult {
     }
   }
 
-  const baseSeverity = classifyMfsScore(mfsScore);
+  const baseSeverity = classifyMfsScore(partialScore);
 
   const criticalReasons: string[] = [];
   if (ancillaryRules.hasRecurrentFallsWithInjury(data)) {
@@ -65,16 +65,25 @@ export function calculateFallRiskGrade(data: AssessmentData): GradingResult {
   if (ancillaryRules.isAnticoagulated(data)) {
     criticalReasons.push('Anticoagulated patient');
   }
-  if (mfsScore >= 75) {
-    criticalReasons.push(`MFS ${mfsScore} (>= 75)`);
+  if (partialScore >= 75) {
+    criticalReasons.push(`MFS ${partialScore} (>= 75)`);
   }
 
   const criticalOverride = criticalReasons.length > 0;
-  const severity: Severity = criticalOverride ? 'critical' : baseSeverity;
+
+  // Missing answers can only raise the severity: critical is final, moderate and high are
+  // minimums, and low is withheld.
+  const missing = ancillaryRules.missingAnswers(data);
+  const complete = missing.length === 0;
+  let severity: Severity = criticalOverride ? 'critical' : baseSeverity;
+  if (severity === 'low' && !complete) severity = '';
+  const provisional = !complete && severity !== '' && severity !== 'critical';
 
   return {
-    mfsScore,
+    mfsScore: answeredCount === mfsItems.length ? partialScore : null,
+    partialScore,
     severity,
+    provisional,
     criticalOverride,
     criticalReasons,
     answeredCount,

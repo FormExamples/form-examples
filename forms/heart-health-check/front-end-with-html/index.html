@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Heart Health Check — patient questionnaire</title>
-  <meta name="description" content="NHS Heart Health Check 10-year cardiovascular risk assessment with QRISK3-based scoring and heart age calculation.">
+  <meta name="description" content="NHS Heart Health Check: records the cardiovascular risk factors and QRISK3 inputs, with findings and clinical safety flags.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" id="theme-stylesheet" href="css/themes/light.css">
   <script>
@@ -26,7 +26,7 @@
       <div class="page-header-bar">
         <div class="page-header-title">
           <h1>Heart Health Check</h1>
-          <p class="subtitle">10-year cardiovascular risk, heart age, and clinical safety flags.</p>
+          <p class="subtitle">Cardiovascular risk factors, findings, and clinical safety flags.</p>
         </div>
         <div class="page-header-controls no-print">
                 <label class="visually-hidden" for="locale-select">Language</label>
@@ -122,6 +122,12 @@
     </div>
   </header>
 
+  <aside class="clinical-use-notice" aria-label="Important notice">
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not
+    enter real patient or personal data.
+  </aside>
+
   <main>
     <div class="intro">
       <p>
@@ -133,6 +139,11 @@
         Your answers are saved automatically in your browser as you go.
         This screening tool is not a diagnosis; please discuss your results
         with a clinician.
+      </p>
+      <p>
+        <strong>This form does not calculate a 10-year risk or a heart age.</strong>
+        It records the inputs of QRISK3. The QRISK3 calculator is at
+        <a href="https://qrisk.org">https://qrisk.org</a>.
       </p>
     </div>
 
@@ -194,9 +205,9 @@
 
     <footer class="page-footer">
       <p>
-        Heart Health Check uses simplified QRISK3-shaped scoring. The
-        20 HHC rules and 13 additional clinical flags are intended to
-        support — not replace — clinical judgement. For information only.
+        Heart Health Check records risk factors and does not calculate QRISK3.
+        Its findings and clinical flags are intended to support — not replace —
+        clinical judgement. For information only.
       </p>
     </footer>
 

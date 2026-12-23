@@ -1,7 +1,16 @@
-import type { AdditionalFlag, AssessmentData } from './types.js';
-import { hasEstablishedCvd, hba1cMmolMol, calculateBmi } from './utils.js';
+import type { AdditionalFlag, AssessmentData, Score2DiabetesEstimate } from './types.js';
+import { estimateScore2Diabetes } from './score2-diabetes.js';
+import {
+  calculateBmi,
+  cardiovascularHistoryUnanswered,
+  hasEstablishedCvd,
+  hba1cMmolMol
+} from './utils.js';
 
-export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
+export function detectAdditionalFlags(
+  data: AssessmentData,
+  risk: Score2DiabetesEstimate = estimateScore2Diabetes(data)
+): AdditionalFlag[] {
   const flags: AdditionalFlag[] = [];
 
   // Hypertensive crisis
@@ -171,6 +180,39 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Medications',
       message: 'Type 2 diabetes without metformin (eGFR adequate) - consider first-line therapy',
       priority: 'low'
+    });
+  }
+
+  // The score does not apply, so there is no result
+  if (risk.notApplicable.length > 0) {
+    flags.push({
+      id: 'FLAG-RANGE-001',
+      category: 'Eligibility',
+      message: `No SCORE2-Diabetes result: the score does not cover ${risk.notApplicable.join(', ')}`,
+      priority: 'high'
+    });
+  }
+
+  // Inputs the score still needs
+  if (risk.missingItems.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: risk.provisional
+        ? `No percentage yet, but the answers so far already reach this risk category. Still needed: ${risk.missingItems.join(', ')}`
+        : `SCORE2-Diabetes risk not calculated. Still needed: ${risk.missingItems.join(', ')}`,
+      priority: 'medium'
+    });
+  }
+
+  // The score is only for people without cardiovascular disease
+  if (!hasEstablishedCvd(data) && cardiovascularHistoryUnanswered(data)) {
+    flags.push({
+      id: 'FLAG-CVD-002',
+      category: 'Eligibility',
+      message:
+        'Cardiovascular history not fully answered - SCORE2-Diabetes applies only without previous cardiovascular disease, which would make the risk very high',
+      priority: 'medium'
     });
   }
 

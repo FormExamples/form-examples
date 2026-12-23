@@ -6,10 +6,10 @@
 // engineers can read the canonical shape of the dashboard data in one place.
 
 /**
- * PCL-5 severity category labels — match the strings emitted by the
+ * PCL-5 cut-off result labels — match the strings emitted by the
  * scoring engine. Used both as filter values and as the badge label.
  *
- * @typedef {'Minimal' | 'Mild' | 'Moderate' | 'Severe'} SeverityCategory
+ * @typedef {'Below cut-off' | 'At or above cut-off' | ''} CutOffCategory
  */
 
 /**
@@ -22,9 +22,9 @@
  * @property {string} id                       - UUID of the assessment record
  * @property {string} nhsNumber                - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName              - "Surname, Given" display name
- * @property {number} pcl5Score                - PCL-5 total score, 0-80
- * @property {SeverityCategory} severityCategory - PCL-5 severity category
- * @property {boolean} probableDsm5Diagnosis   - True when DSM-5 cluster thresholds met
+ * @property {number | null} pcl5Score         - PCL-5 total score 0-80, null when incomplete
+ * @property {CutOffCategory} severityCategory - result against the cut-off of 33, '' when incomplete
+ * @property {boolean | null} probableDsm5Diagnosis - DSM-5 symptom pattern met; null when incomplete
  * @property {boolean} ongoingTraumaFlag       - True when patient reports ongoing trauma
  */
 

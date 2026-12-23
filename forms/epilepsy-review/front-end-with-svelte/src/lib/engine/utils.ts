@@ -36,7 +36,7 @@ export function seizureControlLabel(control: SeizureControl): string {
     case 'uncontrolled':
       return 'Uncontrolled';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 

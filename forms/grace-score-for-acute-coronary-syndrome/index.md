@@ -7,8 +7,8 @@ unstable angina). It combines eight admission variables — **age**, **heart
 rate**, **systolic blood pressure**, **serum creatinine**, **Killip class**,
 **cardiac arrest at admission**, **ST-segment deviation**, and **elevated
 cardiac enzymes / troponin** — into a **weighted point total** that maps to an
-estimated **in-hospital** and **6-month all-cause mortality** risk, and to a
-**Low / Intermediate / High** risk category.
+estimated **in-hospital mortality** risk and a **Low / Intermediate / High** risk
+category.
 
 Unlike a simple additive checklist, GRACE is derived from a **multivariable
 logistic-regression model**: each variable contributes a differently weighted,
@@ -41,9 +41,9 @@ for risk assessment after ACS.
 
 **Primary instrument:** GRACE — a **weighted regression point model** over eight
 admission variables. Each variable maps to a band of points; the points are
-**summed** into a total (roughly **0–350+**) that is read against calibrated
-mortality bands. The weights below are representative of the published GRACE
-point tables; the canonical coefficients live in
+**summed** into a total (roughly **0–350+**) that is read against the in-hospital
+mortality bands. The weights are the published in-hospital point table (Granger
+*et al.* 2003); the values live in
 [`spec/index.md`](spec/index.md) §4 and drive the engine.
 
 | # | Variable | Type | Contribution (weighted) |
@@ -65,17 +65,15 @@ point tables; the canonical coefficients live in
 | 109–140 | Intermediate | 1–3 % |
 | > 140 | High | > 3 % |
 
-**Interpretation — 6-month post-discharge mortality.**
+The **risk category** is the in-hospital band. This form does **not** estimate
+6-month mortality: the 88 / 118 limits often quoted for it belong to the separate
+GRACE discharge model (Eagle *et al.*, *JAMA* 2004), which uses other variables
+and other points.
 
-| Point total | Risk category | Estimated 6-month mortality |
-| --- | --- | --- |
-| ≤ 88 | Low | < 3 % |
-| 89–118 | Intermediate | 3–8 % |
-| > 118 | High | > 8 % |
-
-The overall **risk category** reported to the clinician is the **worse** of the
-two bands (max-band rule), so a patient in the High band on either horizon is
-flagged High.
+**Partly answered forms.** The total is shown only when all eight variables are
+recorded. Until then a Low category is withheld and shown as "Incomplete"; a
+category that is already Intermediate or High, however the rest is answered, is
+shown as "at least".
 
 **Guidance on invasive strategy** (aligned with ESC NSTE-ACS guidelines; final
 timing is a clinical decision):
@@ -99,7 +97,7 @@ an **objective admission finding**.
 | 4 | Renal function | serum creatinine (with unit mg/dL or µmol/L) |
 | 5 | Heart failure severity | Killip class (I–IV) |
 | 6 | High-risk features | cardiac arrest at admission, ST-segment deviation, elevated cardiac enzymes / troponin |
-| 7 | Summary and score | computed GRACE point total, in-hospital and 6-month mortality bands, overall risk category, fired contributors, red-flag issues, invasive-strategy recommendation, free-text clinical note |
+| 7 | Summary and score | computed GRACE point total, in-hospital mortality band and risk category, fired contributors, red-flag issues, invasive-strategy recommendation, free-text clinical note |
 
 ## Conventions
 

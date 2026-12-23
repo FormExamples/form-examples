@@ -77,3 +77,36 @@ export function gradeCompleteness(r: AmbulatoryBloodPressureResult): {
   const reportCompletenessPercent = Math.round((presentCount / sections.length) * 100);
   return { reportCompletenessPercent, firedRules };
 }
+
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems: {
+  label: string;
+  recorded: (r: AmbulatoryBloodPressureResult) => boolean;
+}[] = [
+  {
+    label: 'recording adequacy',
+    recorded: (r) => r.recordingAdequate || r.validReadingsPercent !== null
+  },
+  {
+    label: 'daytime or 24-hour average blood pressure',
+    recorded: (r) =>
+      (r.daytimeAverageSystolic !== null && r.daytimeAverageDiastolic !== null) ||
+      (r.twentyFourHourAverageSystolic !== null && r.twentyFourHourAverageDiastolic !== null)
+  },
+  {
+    label: 'findings narrative',
+    recorded: (r) => r.findingsNarrative.trim() !== ''
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/** Labels of the items still to be recorded before the report can support a normal result. */
+export function missingForConclusion(r: AmbulatoryBloodPressureResult): string[] {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}

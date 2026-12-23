@@ -89,7 +89,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       flags.push({
         id: `FLAG-ALLERGY-ANAPH-${i}`,
         category: 'Allergy',
-        message: `ANAPHYLAXIS history: ${allergy.allergen}`,
+        message: `ANAPHYLAXIS history: ${allergy.allergen || '(allergen not specified)'}`,
         priority: 'high'
       });
     }
@@ -175,10 +175,31 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
 
   // ─── Biologic therapy ───────────────────────────────────
   if (data.currentMedications.biologics.length > 0) {
+    const names = data.currentMedications.biologics
+      .map((b) => b.name)
+      .filter(Boolean)
+      .join(', ');
     flags.push({
       id: 'FLAG-BIOLOGIC-001',
       category: 'Treatment',
-      message: `On biologic therapy (${data.currentMedications.biologics.map((b) => b.name).join(', ')}) - monitor for infections and malignancy`,
+      message: `On biologic therapy${names ? ` (${names})` : ''} - monitor for infections and malignancy`,
+      priority: 'medium'
+    });
+  }
+
+  // ─── Unanswered DLQI questions ──────────────────────────
+  const answers = Object.values(data.dlqiQuestionnaire);
+  const unanswered = answers.flatMap((answer, i) =>
+    answer === null || answer === undefined ? [i + 1] : []
+  );
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete DLQI',
+      message:
+        unanswered.length === 1
+          ? `Question ${unanswered[0]} of the DLQI is unanswered and scored as 0`
+          : `${unanswered.length} of 10 DLQI questions unanswered (${unanswered.join(', ')}) - the DLQI cannot be scored`,
       priority: 'medium'
     });
   }

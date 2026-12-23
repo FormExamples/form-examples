@@ -1,4 +1,4 @@
-import { hasAnyAbnormalFinding, hasCriticalResult, hasExertionalHypotension, hasHighRiskDukeScore } from './rules.js';
+import { hasAnyAbnormalFinding, hasCriticalResult, hasExertionalHypotension, hasHighRiskDukeScore, missingForConclusion } from './rules.js';
 
 // Safety-critical flag detection for the Cardiac Stress Test Result.
 //
@@ -123,6 +123,19 @@ function detectFlags(r) {
       description:
         'A high-risk Duke treadmill score is recorded but the test conclusion is not marked positive.',
       suggestedAction: 'Reconcile the Duke score risk band with the recorded conclusion.'
+    });
+  }
+
+  // ─── incomplete report: names what a normal result still needs ───
+  const missing = missingForConclusion(r);
+  if (missing.length > 0) {
+    flags.push({
+      flagId: 'F-INCOMPLETE-REPORT-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Report incomplete. Not recorded: ${missing.join('; ')}.`,
+      suggestedAction:
+        'Record the missing items. Until then a normal result is withheld, and any other result is provisional ("at least").'
     });
   }
 

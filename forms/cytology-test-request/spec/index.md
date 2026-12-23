@@ -60,6 +60,28 @@ of the other axes.
 | Fine-needle aspiration — breast | Breast lump |
 | CSF cytology | Suspected CNS / meningeal involvement |
 
+### Unanswered questions
+
+A safety question that nobody answered is not a pass. The specimen-adequacy band depends on:
+
+- whether the specimen has been collected
+
+While any of these is open:
+
+- The lowest band (`ok`) is withheld: the band is `''`, shown as "Incomplete", and `R-PREANALYTICAL-INCOMPLETE`
+  names the open questions.
+- An answer that raises the band raises it at once. Below `reject-risk` it is shown as
+  "At least" and `provisional` is true, because another answer could still raise it.
+- The request is not accepted: "accept" becomes `query-referrer`.
+- The `F-UNANSWERED-001` flag (medium) lists the open questions.
+
+Appropriateness is not scored until the request says what is wanted and why: the score is
+`null` and its band `''`. The triage tier `routine` on a blank request is the default queue,
+not a finding.
+
+A specimen that is not yet collected ("no") has nothing to assess. It gets no band
+either, but no question is open, so the request can still be accepted.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

@@ -50,7 +50,8 @@ function emptyRequest() {
       previousAnaphylaxis: false,
       onAntihistamines: false,
       onBetaBlocker: false,
-      currentSkinDisease: false
+      currentSkinDisease: false,
+      screenComplete: false
     },
     triage: {
       urgency: '',

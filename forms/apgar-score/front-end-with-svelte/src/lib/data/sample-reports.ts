@@ -1,5 +1,5 @@
 import type { AssessmentData, Band, CareSetting, Trend } from '#lib/engine/types.js';
-import { bandForTotal, calculateApgarGrade } from '#lib/engine/apgar-grader.js';
+import { calculateApgarGrade } from '#lib/engine/apgar-grader.js';
 import { createDefaultAssessment, createTimepoint } from '#lib/stores/assessment.svelte.js';
 
 /** A sample assessment: an identifier and the full data the engine grades. */
@@ -17,12 +17,12 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   careSetting: CareSetting;
-  /** The lowest scored total observed across timepoints (0-10). */
-  lowestTotal: number;
-  /** The 5-minute total when scored, else the latest scored total. */
+  /** The lowest total across timepoints; null = withheld (Incomplete). */
+  lowestTotal: number | null;
+  /** The 5-minute total; null when it is not complete. */
   fiveMinuteTotal: number | null;
-  /** The worst (lowest) band observed across scored timepoints. */
-  summaryBand: Band;
+  /** The band of the lowest total; '' = withheld (Incomplete). */
+  summaryBand: Band | '';
   trend: Trend;
   flagCount: number;
 }
@@ -216,19 +216,16 @@ export const sampleAssessments: SampleAssessment[] = [
 /** Dashboard rows derived by running the shared engine over each sample. */
 export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) => {
   const g = calculateApgarGrade(s.data);
-  const scored = g.timepoints.filter((t) => t.scored);
-  const lowestTotal = scored.reduce((min, t) => Math.min(min, t.total), 10);
-  const five = scored.find((t) => t.timepointMinutes === 5);
-  const latest = scored[scored.length - 1];
+  const five = g.timepoints.find((t) => t.timepointMinutes === 5);
   return {
     id: s.id,
     newbornIdentifier: s.data.identification.newbornIdentifier,
     patientName: s.patientName,
     assessedDate: s.assessedDate,
     careSetting: s.data.context.careSetting,
-    lowestTotal: scored.length > 0 ? lowestTotal : 0,
-    fiveMinuteTotal: five ? five.total : latest ? latest.total : null,
-    summaryBand: bandForTotal(scored.length > 0 ? lowestTotal : 0),
+    lowestTotal: g.lowestTotal,
+    fiveMinuteTotal: five?.total ?? null,
+    summaryBand: g.summaryBand,
     trend: g.trend,
     flagCount: g.flaggedIssues.length
   };

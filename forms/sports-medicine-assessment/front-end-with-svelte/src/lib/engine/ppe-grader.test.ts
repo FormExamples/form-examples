@@ -172,7 +172,9 @@ function healthyAthlete(): AssessmentData {
     palpitationsOrIrregularBeat: 'no',
     highBloodPressureDiagnosis: 'no',
     heartMurmurDetected: 'no',
-    restrictedActivityForHeart: 'no'
+    restrictedActivityForHeart: 'no',
+    restingSystolic: 118,
+    restingDiastolic: 72
   };
   d.musculoskeletalScreening = {
     ...d.musculoskeletalScreening,
@@ -306,5 +308,36 @@ describe('PPE flagged-issue detection', () => {
     const priorities = detectAdditionalFlags(d).map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('withholds cleared while a cardiac question is not answered, and names it', () => {
+    const d = healthyAthlete();
+    d.cardiovascularScreening.chestPainWithExertion = '';
+    const result = gradePPE(d);
+    expect(result.clearance).toBe('');
+    const flag = result.additionalFlags.find((f) => f.id === 'FLAG-INCOMPLETE-001');
+    expect(flag?.message).toContain('Not yet answered: chest pain.');
+  });
+
+  it('asks the RED-S questions only when they apply', () => {
+    const d = healthyAthlete();
+    d.demographics.sex = 'female';
+    d.menstrualHistoryREDS.applicable = true;
+    expect(gradePPE(d).clearance).toBe('');
+    d.menstrualHistoryREDS.amenorrhoeaSixMonths = 'no';
+    d.menstrualHistoryREDS.restrictiveEatingPattern = 'no';
+    d.menstrualHistoryREDS.stressFractureHistory = 'no';
+    expect(gradePPE(d).clearance).toBe('cleared');
+  });
+
+  it('marks conditional provisional, and not cleared final', () => {
+    const d = healthyAthlete();
+    d.medicalHistory.diabetes = 'yes';
+    d.familyHistory.hypertrophicCardiomyopathy = '';
+    expect(gradePPE(d)).toMatchObject({ clearance: 'conditional', provisional: true });
+    d.cardiovascularScreening.unexplainedSyncope = 'yes';
+    expect(gradePPE(d)).toMatchObject({ clearance: 'not-cleared', provisional: false });
   });
 });

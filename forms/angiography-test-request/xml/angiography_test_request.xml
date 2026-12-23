@@ -26,6 +26,7 @@
 <anticoagulant_agent></anticoagulant_agent>
 <taking_antiplatelet>true</taking_antiplatelet>
 <bleeding_disorder>true</bleeding_disorder>
+<screen_complete>true</screen_complete>
 <pregnancy_status>not-pregnant</pregnancy_status>
 <urgency>routine</urgency>
 <ir_me_r_justification></ir_me_r_justification>

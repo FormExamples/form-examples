@@ -124,6 +124,19 @@ pub fn detect_flags(
         });
     }
 
+    // ─── no overall decision ───
+    if r.overall_decision.is_empty() {
+        flags.push(Flag {
+            flag_id: "F-NO-DECISION-001".to_string(),
+            category: "incomplete-response".to_string(),
+            priority: "medium".to_string(),
+            description: "No overall decision is recorded.".to_string(),
+            suggested_action:
+                "Record the overall decision; the legal risk, follow-up and recommendation depend on it."
+                    .to_string(),
+        });
+    }
+
     // Sort: high > medium > low (stable, preserves insertion order within a tier).
     flags.sort_by_key(|f| priority_order(&f.priority));
 

@@ -1,5 +1,5 @@
 import type { AssessmentData, EligibilityStatus, FiredRule, GradingResult } from './types';
-import { dsgRules } from './donor-rules';
+import { dsgRules, missingScreeningAnswers } from './donor-rules';
 import { detectAdditionalFlags } from './flagged-issues';
 import { countAnswered } from './utils';
 
@@ -9,9 +9,11 @@ import { countAnswered } from './utils';
  *
  * Status hierarchy (most severe wins):
  *   permanently-deferred  >  temporarily-deferred  >  eligible
+ * '' (withheld) replaces eligible while a screening question is unanswered.
  */
 export function gradeDonor(data: AssessmentData): {
   eligibilityStatus: EligibilityStatus;
+  provisional: boolean;
   deferralWindow: string;
   firedRules: FiredRule[];
 } {
@@ -44,7 +46,13 @@ export function gradeDonor(data: AssessmentData): {
     }
   }
 
-  return { eligibilityStatus, deferralWindow, firedRules };
+  // A donor is eligible only when every screening question has been answered. A
+  // temporary deferral already found could still turn out to be permanent.
+  const incomplete = missingScreeningAnswers(data).length > 0;
+  if (incomplete && eligibilityStatus === 'eligible') eligibilityStatus = '';
+  const provisional = incomplete && eligibilityStatus === 'temporarily-deferred';
+
+  return { eligibilityStatus, provisional, deferralWindow, firedRules };
 }
 
 /**
@@ -53,11 +61,12 @@ export function gradeDonor(data: AssessmentData): {
  * issues, the answered-field count, and a timestamp.
  */
 export function calculateDonorGrade(data: AssessmentData): GradingResult {
-  const { eligibilityStatus, deferralWindow, firedRules } = gradeDonor(data);
+  const { eligibilityStatus, provisional, deferralWindow, firedRules } = gradeDonor(data);
   const additionalFlags = detectAdditionalFlags(data);
 
   return {
     eligibilityStatus,
+    provisional,
     deferralWindow,
     firedRules,
     additionalFlags,

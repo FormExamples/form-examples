@@ -139,3 +139,41 @@ describe('Toxicology flag detection', () => {
     expect(flags).toHaveLength(0);
   });
 });
+
+describe('unanswered questions', () => {
+  it('does not hold back a stat sample because the ingestion time is unknown', () => {
+    const r = createDefaultRequest();
+    r.patient.firstName = 'Test';
+    r.patient.lastName = 'Patient';
+    r.assays.paracetamolLevel = true;
+    r.clinical.primaryIndication = 'suspected-overdose';
+    r.clinical.clinicalDetails = 'Found drowsy with empty packets.';
+    r.clinical.deliberateOverdose = true;
+    const g = calculateGrade(r);
+    expect(g.triageTier).toBe('stat');
+    expect(g.timingBand).toBe('caution');
+    expect(g.provisional).toBe(true);
+    expect(g.recommendation).toBe('accept');
+    expect(g.flags.some((f) => f.flagId === 'F-UNANSWERED-001')).toBe(true);
+  });
+
+  it('withholds the timing band from a blank request', () => {
+    const g = calculateGrade(createDefaultRequest());
+    expect(g.timingBand).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(g.recommendation).not.toBe('accept');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-TIMING-INCOMPLETE')).toBe(true);
+    expect(g.firedRules.some((r) => r.ruleId === 'R-TIMING-OK')).toBe(false);
+    // No test is selected, which the form already treats as not appropriate.
+    expect(g.appropriatenessBand).toBe('usually-not-appropriate');
+    expect(g.flags.some((f) => f.flagId === 'F-UNANSWERED-001')).toBe(true);
+  });
+
+  it('shows a raised band at once, marked provisional', () => {
+    const r = createDefaultRequest();
+    r.assays.paracetamolLevel = true;
+    const g = calculateGrade(r);
+    expect(g.timingBand).toBe('caution');
+    expect(g.provisional).toBe(true);
+  });
+});

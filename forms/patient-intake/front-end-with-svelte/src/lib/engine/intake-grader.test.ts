@@ -226,3 +226,24 @@ describe('Additional Flags Detection', () => {
     expect(priorities).toEqual(sortedPriorities);
   });
 });
+
+describe('unanswered questions', () => {
+  it('withholds Low while a question is unanswered, and names it', () => {
+    const data = createHealthyPatient();
+    data.socialHistory.drugUse = '';
+    const result = calculateRiskLevel(data);
+    expect(result.riskLevel).toBe('');
+    expect(result.provisional).toBe(false);
+    const flag = detectAdditionalFlags(data).find((f) => f.id === 'FLAG-INCOMPLETE-001');
+    expect(flag?.message).toContain('Not yet answered: drug use.');
+  });
+
+  it('shows Medium as provisional and High as final', () => {
+    const data = createHealthyPatient();
+    data.consentAndPreferences.consentToTreatment = '';
+    data.socialHistory.smokingStatus = 'current';
+    expect(calculateRiskLevel(data)).toMatchObject({ riskLevel: 'medium', provisional: true });
+    data.reasonForVisit.urgencyLevel = 'emergency';
+    expect(calculateRiskLevel(data)).toMatchObject({ riskLevel: 'high', provisional: false });
+  });
+});

@@ -29,7 +29,7 @@ function detectFlaggedIssues(data) {
       id: 'V1-FLAG-EYE-001',
       category: 'Eyesight Standard',
       message: 'Patient declares they do not meet the Snellen 6/12 eyesight standard for driving.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -149,7 +149,7 @@ function detectFlaggedIssues(data) {
           id: 'V1-FLAG-DV-002',
           category: 'Double Vision',
           message: 'Uncontrolled diplopia not yet stable for 6 months — patient must not drive until controlled or stable adaptation achieved.',
-          priority: 'urgent'
+          priority: 'critical'
         });
       }
     } else {
@@ -182,8 +182,8 @@ function detectFlaggedIssues(data) {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // Sort: critical > high > medium > low
+  const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

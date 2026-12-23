@@ -40,10 +40,12 @@ to identify sepsis.
 - **Sepsis-3 flag:** an acute increase in total SOFA of **≥ 2 points** from
   baseline, in a patient with suspected infection, meets the Sepsis-3
   operational criterion for sepsis. In patients with no known pre-existing
-  organ dysfunction the baseline SOFA is assumed to be 0.
+  organ dysfunction the baseline SOFA is assumed to be 0; when no baseline is
+  recorded the form does this and says so in the report.
 
 Each organ system is scored on objective criteria as follows. Where two units
-are given, either may be entered; SI units (kPa, µmol/L) are preferred in the UK.
+are given, both are shown for reference: the form takes the PaO₂ or the ratio in mmHg
+(kPa × 7.5) and bilirubin and creatinine in µmol/L.
 
 ### 1. Respiration — PaO₂/FiO₂ ratio
 
@@ -122,19 +124,19 @@ sub-score.
 ### Total score and mortality bands
 
 The six sub-scores are summed to a **total of 0–24**. Higher totals correspond
-to higher observed ICU mortality (indicative bands from Vincent *et al.* 1998
-and Ferreira *et al.* 2001):
+to higher observed ICU mortality. The form groups them into five bands:
 
-| Total SOFA | Indicative mortality band |
+| Total SOFA | Mortality-risk band |
 | --- | --- |
-| 0–6 | Low (< 10 %) |
-| 7–9 | Moderate (~15–20 %) |
-| 10–12 | High (~40–50 %) |
-| 13–14 | Very high (~50–60 %) |
-| 15–24 | Extreme (> 80 %) |
+| 0–6 | Low |
+| 7–9 | Moderate |
+| 10–12 | High |
+| 13–14 | Very high |
+| 15–24 | Extreme |
 
-These bands are indicative only; observed mortality varies with case-mix,
-timing, and whether the initial, maximum, or mean score is used. Rising and
+The cut-offs are this form's own, not a published table, so no mortality percentage is
+given with them. Published figures: in Ferreira *et al.* 2001 an initial or highest score
+above 11 had a mortality above 80 %; the form flags a total of 12 or more. Rising and
 maximum scores are more strongly associated with mortality than the admission
 score alone.
 

@@ -6,7 +6,7 @@ CREATE TABLE post_operative_report.grading_fired_rule (
     grade_id UUID NOT NULL
         REFERENCES post_operative_report.grade(id) ON DELETE CASCADE,
     rule_id VARCHAR(50) NOT NULL,
-    category VARCHAR(100) NOT NULL DEFAULT '',
+    category VARCHAR(255) NOT NULL DEFAULT '',
     description TEXT NOT NULL DEFAULT '',
     severity_level VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (severity_level IN ('low', 'medium', 'high', 'critical', ''))

@@ -68,6 +68,13 @@ const IDENTIFYING_PATTERNS = [
   /[\w.+-]+@[\w-]+\.[\w.-]+/                      // email address
 ];
 
+/** The domain mean, or its highest possible value while items are unanswered. */
+function meanText(result) {
+  return result.mean === null
+    ? `mean at most ${result.meanHighestPossible}, with items unanswered`
+    : `mean ${result.mean}`;
+}
+
 /**
  * @param {AssessmentData} data
  * @param {DomainResults} domains
@@ -94,7 +101,7 @@ function detectAdditionalFlags(data, domains) {
     flags.push({
       id: `FLAG-DOMAIN-VH-${key}`,
       category: DOMAIN_LABELS[key],
-      message: `${DOMAIN_LABELS[key]} domain at very-high concern (mean ${domains[key].mean ?? '?'}). Immediate review recommended.`,
+      message: `${DOMAIN_LABELS[key]} domain at very-high concern (${meanText(domains[key])}). Immediate review recommended.`,
       priority: 'high'
     });
   }
@@ -115,17 +122,15 @@ function detectAdditionalFlags(data, domains) {
     flags.push({
       id: `FLAG-DOMAIN-H-${key}`,
       category: DOMAIN_LABELS[key],
-      message: `${DOMAIN_LABELS[key]} domain at high concern (mean ${domains[key].mean ?? '?'}).` +
+      message: `${DOMAIN_LABELS[key]} domain at high concern (${meanText(domains[key])}).` +
                (isCascading ? ' Consider prioritising — this domain frequently amplifies other stressors.' : ''),
-      priority: isCascading ? 'medium' : 'medium'
+      priority: 'medium'
     });
   }
 
   // ─── Bullying / harassment items in Relationships domain ─────
-  // rel1 (harassment) and rel3 (bullying) are reverse-scored, so a *raw*
-  // value of 4 (Often) or 5 (Always) is a direct, individually-reported
-  // experience of mistreatment and should be flagged regardless of the
-  // domain mean.
+  // rel1 (harassment) is flagged from a raw 4 (Often) and rel3 (bullying) from a raw
+  // 3 (Sometimes), the level HSE reports, whatever the domain mean.
   if (data.relationships) {
     const rawRel1 = data.relationships.rel1;
     const rawRel3 = data.relationships.rel3;
@@ -137,11 +142,11 @@ function detectAdditionalFlags(data, domains) {
         priority: 'high'
       });
     }
-    if (rawRel3 !== null && rawRel3 !== undefined && rawRel3 >= 4) {
+    if (rawRel3 !== null && rawRel3 !== undefined && rawRel3 >= 3) {
       flags.push({
         id: 'FLAG-REL-BULLY',
         category: 'Relationships',
-        message: 'Employee reports being subject to bullying at work "often" or "always". Safeguarding review recommended.',
+        message: 'Employee reports being subject to bullying at work "sometimes", "often" or "always". Safeguarding review recommended.',
         priority: 'high'
       });
     }
@@ -192,6 +197,22 @@ function detectAdditionalFlags(data, domains) {
         priority: 'low'
       });
     }
+  }
+
+  const unfinished = Object.keys(DOMAIN_LABELS).filter(
+    (key) => domains[key] && domains[key].answeredCount < domains[key].totalCount
+  );
+  if (unfinished.length > 0) {
+    const missing = unfinished.reduce(
+      (n, key) => n + domains[key].totalCount - domains[key].answeredCount,
+      0
+    );
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Overall',
+      message: `${missing} of 35 items unanswered, in: ${unfinished.map((key) => DOMAIN_LABELS[key]).join(', ')}. Concern levels are withheld or are minimums.`,
+      priority: 'medium'
+    });
   }
 
   // Sort: high > medium > low.

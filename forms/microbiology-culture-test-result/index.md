@@ -58,7 +58,8 @@ producing Enterobacterales (CPE), or any record flagged `critical_organism`)
 `critical-result-alert` flag regardless of the other axes — mirroring the RCPath
 requirement to actively (usually telephonically) communicate critical and
 unexpected results to the requesting / infection team. Choose the least-urgent
-band only when no rule fires.
+band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Structured findings
 

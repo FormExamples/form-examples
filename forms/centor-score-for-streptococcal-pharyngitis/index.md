@@ -71,6 +71,12 @@ when present and 0 when absent. Centor total 0–4.
 | 2–3 | Moderate | ~ 11–35 % | Consider a rapid antigen detection test (RADT) or throat swab; treat with antibiotics only if positive or clinically indicated. |
 | 4–5 | High | ~ 50 % or more | Consider a RADT/throat swab, or empirical antibiotics under antimicrobial-stewardship principles (e.g. phenoxymethylpenicillin per local policy), with safety-netting. |
 
+**Incomplete assessments.** An unanswered criterion is not a "no", and a missing age
+is not an adult age. "Low", with its "no swab, no antibiotic" advice, is given only
+when all four criteria and the age are recorded; until then the result reads
+"Incomplete". A moderate or high band that no missing answer can bring down is
+shown, marked provisional. Under 3 years no McIsaac score is given.
+
 The original Centor total (0–4) is retained alongside the McIsaac score; banding
 uses the McIsaac score so the age-related probability is reflected. Higher scores
 increase the probability of streptococcal infection and hence the potential

@@ -1,3 +1,5 @@
+import { unansweredActItems } from './act-grader.js';
+
 // Flagged-issue detection. Independent of ACT score (which the grader
 // computes), this module raises clinician-facing flags for high-risk
 // exacerbation history, oral steroid dependence, poor adherence, low FEV1
@@ -16,6 +18,17 @@
 function detectAdditionalFlags(data) {
   /** @type {AdditionalFlag[]} */
   const flags = [];
+
+  // ─── Incomplete ACT ────────────────────────────────────────
+  const unanswered = unansweredActItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-ACT-001',
+      category: 'Incomplete',
+      message: `ACT incomplete - unanswered: ${unanswered.map((r) => r.category).join(', ')}. Complete them before using the control level.`,
+      priority: 'medium'
+    });
+  }
 
   // ─── Exacerbation alerts ───────────────────────────────────
   if (data.exacerbationHistory.icuAdmissions === 'yes') {
@@ -157,7 +170,7 @@ function detectAdditionalFlags(data) {
         id: `FLAG-ALLERGY-ANAPH-${i}`,
         category: 'Allergy',
         message: `ANAPHYLAXIS history: ${allergy.allergen || '(allergen not specified)'}.`,
-        priority: 'urgent'
+        priority: 'high'
       });
     }
   }
@@ -268,8 +281,8 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // Sort: high > medium > low
+  const priorityOrder = { high: 0, medium: 1, low: 2 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

@@ -1,5 +1,5 @@
 import { detectFlaggedIssues } from './flags.js';
-import { COMPONENTS, classifyControl, componentApplicable } from './rules.js';
+import { COMPONENTS, classifyControl, componentApplicable, missingControlAnswers } from './rules.js';
 import { reviewStatusLabel, seizureControlLabel } from './types.js';
 
 // Epilepsy-review seizure-control classification and completeness grader. Pure
@@ -81,7 +81,9 @@ function gradeEpilepsyReview(data) {
     id: 'R-SEIZURE-CONTROL-01',
     section: 'seizure-control',
     category: 'control-classification',
-    description: `Seizure control classified ${seizureControlLabel(seizureControl)}`
+    description: seizureControl
+      ? `Seizure control classified ${seizureControlLabel(seizureControl)}`
+      : `Seizure control not classified, not answered: ${missingControlAnswers(data).join(', ')}`
   });
 
   if (data.injuries.statusEpilepticus === 'yes') {

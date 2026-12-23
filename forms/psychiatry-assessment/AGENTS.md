@@ -14,12 +14,13 @@ Comprehensive psychiatric evaluation using the GAF (Global Assessment of Functio
 ## Scoring system
 
 - **Instrument**: GAF Scale (Global Assessment of Functioning)
+- **Method**: the clinician rates it; the engine records it and never computes it
 - **Range**: 1-100
 - **Categories**: 91-100 = Superior functioning, 51-60 = Moderate symptoms, 1-10 = Persistent danger
 - **Engine files**: `types.ts`, `gaf-grader.ts`, `gaf-rules.ts`, `flagged-issues.ts`, `utils.ts`
 - **Test file**: `gaf-grader.test.ts`
 
-## Assessment steps (11 total)
+## Assessment steps (12 total)
 
 1. Demographics - `Step1Demographics.svelte`
 2. Presenting Complaint - `Step2PresentingComplaint.svelte`
@@ -32,6 +33,7 @@ Comprehensive psychiatric evaluation using the GAF (Global Assessment of Functio
 9. Medical History - `Step9MedicalHistory.svelte`
 10. Social History - `Step10SocialHistory.svelte`
 11. Capacity & Consent - `Step11CapacityAndConsent.svelte`
+12. Global Functioning (GAF) - `Step12GlobalFunctioning.svelte`
 
 ## Patient form architecture
 

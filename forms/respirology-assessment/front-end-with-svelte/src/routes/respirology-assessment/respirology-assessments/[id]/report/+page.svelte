@@ -6,7 +6,7 @@
   import {
     mrcGradeLabel,
     mrcGradeColor,
-    mrcSeverityLabel,
+    mrcGradeName,
     bmiCategory,
     calculateAge
   } from '#lib/engine/utils.js';
@@ -75,9 +75,11 @@
   <main class="mx-16 px-4 py-6">
     <!-- MRC grade banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {mrcGradeColor(result.mrcGrade)}">
-      <div class="text-3xl font-bold">MRC Grade {result.mrcGrade}</div>
+      <div class="text-3xl font-bold">{mrcGradeName(result.mrcGrade)}</div>
       <div class="mt-1 text-lg">{mrcGradeLabel(result.mrcGrade)}</div>
-      <div class="mt-1 text-sm font-semibold">{mrcSeverityLabel(result.mrcGrade)}</div>
+      <div class="mt-1 text-sm">
+        The patient's own rating of breathlessness. Read it with the flags.
+      </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>

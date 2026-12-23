@@ -15,13 +15,13 @@ pub struct Params {
     /// Assessment id.
     pub assessment_id: Uuid,
     /// Mrs total score.
-    pub mrs_total_score: i32,
+    pub mrs_total_score: Option<i32>,
     /// Somatic subscale score.
-    pub somatic_subscale_score: i32,
+    pub somatic_subscale_score: Option<i32>,
     /// Psychological subscale score.
-    pub psychological_subscale_score: i32,
+    pub psychological_subscale_score: Option<i32>,
     /// Urogenital subscale score.
-    pub urogenital_subscale_score: i32,
+    pub urogenital_subscale_score: Option<i32>,
     /// Overall severity.
     pub overall_severity: String,
     /// Hrt eligibility.

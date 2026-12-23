@@ -42,25 +42,32 @@ export function severityLevelFromScore(score: number): SeverityLevel {
 }
 
 /** GI severity level display label. */
-export function severityLabel(level: SeverityLevel): string {
+export function severityLabel(level: SeverityLevel | '', provisional = false): string {
+  const prefix = provisional ? 'At least ' : '';
   switch (level) {
     case 'minimal':
       return 'Minimal Symptoms (0-10)';
     case 'mild':
-      return 'Mild (11-20)';
+      return `${prefix}Mild (11-20)`;
     case 'moderate':
-      return 'Moderate (21-30)';
+      return `${prefix}Moderate (21-30)`;
     case 'severe':
-      return 'Severe (31-40)';
+      return `${prefix}Severe (31-40)`;
     case 'very-severe':
       return 'Very Severe (41+)';
     default:
-      return 'Unknown';
+      return 'Incomplete';
   }
 }
 
+/** The score as text; a minimum while questions are unanswered. */
+export function severityScoreText(score: number | null, partialScore: number): string {
+  if (score !== null) return String(score);
+  return partialScore > 0 ? `At least ${partialScore}` : 'Incomplete';
+}
+
 /** GI severity colour class. */
-export function severityColor(level: SeverityLevel): string {
+export function severityColor(level: SeverityLevel | ''): string {
   switch (level) {
     case 'minimal':
       return 'bg-success text-success-content border-success';

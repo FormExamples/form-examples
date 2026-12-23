@@ -75,7 +75,7 @@ function controlLabel(status) {
     case 'controlled': return 'Controlled';
     case 'uncontrolled': return 'Uncontrolled';
     case 'severe-uncontrolled': return 'Severe uncontrolled';
-    default: return 'N/A';
+    default: return 'Incomplete';
   }
 }
 
@@ -113,7 +113,7 @@ function stageLabel(stage) {
     case 'stage-1': return 'Stage 1';
     case 'stage-2': return 'Stage 2';
     case 'stage-3-severe': return 'Stage 3';
-    default: return 'N/A';
+    default: return 'Incomplete';
   }
 }
 

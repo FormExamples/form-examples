@@ -1,52 +1,53 @@
 import type { ClavienDindoGrade, CompositeRisk, FiredRule, OperationNote } from './types.js';
 
-/**
- * Map a Clavien–Dindo grade to the composite-risk band it drives.
- *
- *   0          → routine
- *   I, II      → complicated
- *   IIIa, IIIb → high-risk
- *   IVa, IVb, V → critical
- */
-export function clavienDindoToRisk(grade: ClavienDindoGrade): CompositeRisk {
-  switch (grade) {
-    case '0':
-      return 'routine';
-    case 'I':
-    case 'II':
-      return 'complicated';
-    case 'IIIa':
-    case 'IIIb':
-      return 'high-risk';
-    case 'IVa':
-    case 'IVb':
-    case 'V':
-      return 'critical';
-  }
-}
+/** Dindo D, Demartines N, Clavien PA. Ann Surg 2004;240(2):205-213. */
+export const CLAVIEN_DINDO: Record<
+  ClavienDindoGrade,
+  { band: CompositeRisk; description: string }
+> = {
+  '0': { band: 'routine', description: 'No complication' },
+  I: {
+    band: 'complicated',
+    description:
+      'Deviation from the normal course needing at most simple drugs such as antiemetics or analgesics'
+  },
+  II: {
+    band: 'complicated',
+    description: 'Drug treatment required, including blood transfusion and parenteral nutrition'
+  },
+  IIIa: { band: 'high-risk', description: 'Intervention not under general anaesthesia' },
+  IIIb: { band: 'high-risk', description: 'Intervention under general anaesthesia' },
+  IVa: { band: 'critical', description: 'Life-threatening: single-organ dysfunction' },
+  IVb: { band: 'critical', description: 'Life-threatening: multi-organ dysfunction' },
+  V: { band: 'critical', description: 'Death of the patient' }
+};
 
-/**
- * Resolve the recorded Clavien–Dindo grade (defaults to '0' when not yet
- * recorded), and emit a FiredRule describing the contribution.
- */
-export function applyClavienDindoRules(data: OperationNote): {
-  grade: ClavienDindoGrade;
-  firedRules: FiredRule[];
-} {
-  const recorded = data.safetyCountsEbl.clavienDindoGrade;
-  const grade: ClavienDindoGrade = recorded === '' ? '0' : recorded;
-  if (grade === '0') return { grade, firedRules: [] };
-
-  return {
-    grade,
-    firedRules: [
+/** The recorded grade; a complication with no grade is at least "complicated". */
+export function applyClavienDindoRules(d: OperationNote): FiredRule[] {
+  const grade = d.safety.clavienDindoGrade;
+  if (grade !== '' && grade !== '0') {
+    return [
       {
         ruleId: `R-CD-${grade}`,
         instrument: 'clavien-dindo',
         grade,
+        band: CLAVIEN_DINDO[grade].band,
         category: 'complication',
-        description: `Clavien–Dindo grade ${grade} intra-operative complication`
+        description: `Clavien–Dindo ${grade}: ${CLAVIEN_DINDO[grade].description}`
       }
-    ]
-  };
+    ];
+  }
+  if (d.safety.intraOpComplication === 'yes') {
+    return [
+      {
+        ruleId: 'R-CD-ungraded',
+        instrument: 'clavien-dindo',
+        grade: 'ungraded',
+        band: 'complicated',
+        category: 'complication',
+        description: 'Intra-operative complication with no Clavien–Dindo grade'
+      }
+    ];
+  }
+  return [];
 }

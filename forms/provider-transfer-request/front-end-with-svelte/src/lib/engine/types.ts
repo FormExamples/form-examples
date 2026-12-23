@@ -13,7 +13,7 @@ export type TransferType =
 export type TransportMode =
   'self' | 'wheelchair' | 'stretcher' | 'ambulance' | 'critical-care-transport' | '';
 export type ConsciousLevel = 'awake' | 'drowsy' | 'unresponsive' | '';
-export type FlagPriority = 'urgent' | 'high' | 'medium' | 'low';
+export type FlagPriority = 'critical' | 'high' | 'medium' | 'low';
 export type CompletenessLevel = 'complete' | 'partial' | 'incomplete';
 
 export interface ProviderDetails {

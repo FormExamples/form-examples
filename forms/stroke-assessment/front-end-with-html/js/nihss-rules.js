@@ -1,27 +1,29 @@
-// NIHSS (National Institutes of Health Stroke Scale) item definitions.
-//
-// 15 items, total range 0-42:
-//   1a. Level of Consciousness (0-3)
-//   1b. LOC Questions (0-2)
-//   1c. LOC Commands (0-2)
-//   2.  Best Gaze (0-2)
-//   3.  Visual (0-3)
-//   4.  Facial Palsy (0-3)
-//   5a. Motor Arm Left (0-4)
-//   5b. Motor Arm Right (0-4)
-//   6a. Motor Leg Left (0-4)
-//   6b. Motor Leg Right (0-4)
-//   7.  Limb Ataxia (0-2)
-//   8.  Sensory (0-2)
-//   9.  Best Language (0-3)
-//   10. Dysarthria (0-2)
-//   11. Extinction and Inattention (0-2)
-
-const nihssItems = [
+/**
+ * The 15 NIHSS (National Institutes of Health Stroke Scale) items.
+ * Total score range: 0-42
+ *
+ * 1a. Level of Consciousness (0-3)
+ * 1b. LOC Questions (0-2)
+ * 1c. LOC Commands (0-2)
+ * 2.  Best Gaze (0-2)
+ * 3.  Visual (0-3)
+ * 4.  Facial Palsy (0-3)
+ * 5a. Motor Arm - Left (0-4)
+ * 5b. Motor Arm - Right (0-4)
+ * 6a. Motor Leg - Left (0-4)
+ * 6b. Motor Leg - Right (0-4)
+ * 7.  Limb Ataxia (0-2)
+ * 8.  Sensory (0-2)
+ * 9.  Best Language (0-3)
+ * 10. Dysarthria (0-2)
+ * 11. Extinction and Inattention (0-2)
+ */
+export const nihssItems = [
   {
     id: 'NIHSS-1A',
     itemNumber: 1,
     domain: 'Level of Consciousness',
+    name: 'level of consciousness (1a)',
     text: '1a. LOC: 0=Alert, 1=Not alert but arousable, 2=Not alert requiring repeated stimulation, 3=Unresponsive',
     maxScore: 3
   },
@@ -29,6 +31,7 @@ const nihssItems = [
     id: 'NIHSS-1B',
     itemNumber: 2,
     domain: 'Level of Consciousness',
+    name: 'LOC questions (1b)',
     text: '1b. LOC Questions (month, age): 0=Both correct, 1=One correct, 2=Neither correct',
     maxScore: 2
   },
@@ -36,6 +39,7 @@ const nihssItems = [
     id: 'NIHSS-1C',
     itemNumber: 3,
     domain: 'Level of Consciousness',
+    name: 'LOC commands (1c)',
     text: '1c. LOC Commands (open/close eyes, grip/release): 0=Both correct, 1=One correct, 2=Neither correct',
     maxScore: 2
   },
@@ -43,6 +47,7 @@ const nihssItems = [
     id: 'NIHSS-2',
     itemNumber: 4,
     domain: 'Best Gaze',
+    name: 'best gaze (2)',
     text: '2. Best Gaze: 0=Normal, 1=Partial gaze palsy, 2=Forced deviation or total gaze paresis',
     maxScore: 2
   },
@@ -50,6 +55,7 @@ const nihssItems = [
     id: 'NIHSS-3',
     itemNumber: 5,
     domain: 'Visual',
+    name: 'visual fields (3)',
     text: '3. Visual fields: 0=No visual loss, 1=Partial hemianopia, 2=Complete hemianopia, 3=Bilateral hemianopia (blind)',
     maxScore: 3
   },
@@ -57,6 +63,7 @@ const nihssItems = [
     id: 'NIHSS-4',
     itemNumber: 6,
     domain: 'Facial Palsy',
+    name: 'facial palsy (4)',
     text: '4. Facial Palsy: 0=Normal, 1=Minor paralysis, 2=Partial paralysis, 3=Complete paralysis',
     maxScore: 3
   },
@@ -64,6 +71,7 @@ const nihssItems = [
     id: 'NIHSS-5A',
     itemNumber: 7,
     domain: 'Motor Arm',
+    name: 'left arm (5a)',
     text: '5a. Motor Arm Left: 0=No drift, 1=Drift before 10s, 2=Some effort against gravity, 3=No effort against gravity, 4=No movement',
     maxScore: 4
   },
@@ -71,6 +79,7 @@ const nihssItems = [
     id: 'NIHSS-5B',
     itemNumber: 8,
     domain: 'Motor Arm',
+    name: 'right arm (5b)',
     text: '5b. Motor Arm Right: 0=No drift, 1=Drift before 10s, 2=Some effort against gravity, 3=No effort against gravity, 4=No movement',
     maxScore: 4
   },
@@ -78,6 +87,7 @@ const nihssItems = [
     id: 'NIHSS-6A',
     itemNumber: 9,
     domain: 'Motor Leg',
+    name: 'left leg (6a)',
     text: '6a. Motor Leg Left: 0=No drift, 1=Drift before 5s, 2=Some effort against gravity, 3=No effort against gravity, 4=No movement',
     maxScore: 4
   },
@@ -85,6 +95,7 @@ const nihssItems = [
     id: 'NIHSS-6B',
     itemNumber: 10,
     domain: 'Motor Leg',
+    name: 'right leg (6b)',
     text: '6b. Motor Leg Right: 0=No drift, 1=Drift before 5s, 2=Some effort against gravity, 3=No effort against gravity, 4=No movement',
     maxScore: 4
   },
@@ -92,6 +103,7 @@ const nihssItems = [
     id: 'NIHSS-7',
     itemNumber: 11,
     domain: 'Limb Ataxia',
+    name: 'limb ataxia (7)',
     text: '7. Limb Ataxia: 0=Absent, 1=Present in one limb, 2=Present in two or more limbs',
     maxScore: 2
   },
@@ -99,6 +111,7 @@ const nihssItems = [
     id: 'NIHSS-8',
     itemNumber: 12,
     domain: 'Sensory',
+    name: 'sensory (8)',
     text: '8. Sensory: 0=Normal, 1=Mild-to-moderate sensory loss, 2=Severe or total sensory loss',
     maxScore: 2
   },
@@ -106,6 +119,7 @@ const nihssItems = [
     id: 'NIHSS-9',
     itemNumber: 13,
     domain: 'Best Language',
+    name: 'best language (9)',
     text: '9. Best Language: 0=No aphasia, 1=Mild-to-moderate aphasia, 2=Severe aphasia, 3=Mute or global aphasia',
     maxScore: 3
   },
@@ -113,6 +127,7 @@ const nihssItems = [
     id: 'NIHSS-10',
     itemNumber: 14,
     domain: 'Dysarthria',
+    name: 'dysarthria (10)',
     text: '10. Dysarthria: 0=Normal, 1=Mild-to-moderate slurring, 2=Near unintelligible or worse',
     maxScore: 2
   },
@@ -120,9 +135,8 @@ const nihssItems = [
     id: 'NIHSS-11',
     itemNumber: 15,
     domain: 'Extinction and Inattention',
+    name: 'extinction and inattention (11)',
     text: '11. Extinction/Inattention: 0=No abnormality, 1=Inattention to one modality, 2=Profound hemi-inattention or extinction to more than one modality',
     maxScore: 2
   }
 ];
-
-export { nihssItems };

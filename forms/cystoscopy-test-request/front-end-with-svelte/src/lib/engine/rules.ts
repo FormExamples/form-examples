@@ -59,16 +59,16 @@ const INDICATION_PROCEDURE_MAP: Record<string, ProcedureMap> = {
 export function scoreAppropriateness(
   indication: Indication,
   procedure: Procedure
-): { score: number; band: AppropriatenessBand; firedRule: FiredRule | null } {
+): { score: number | null; band: AppropriatenessBand; firedRule: FiredRule | null } {
   if (!indication || !procedure) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
-        description: 'Indication or procedure not yet specified — provisional appropriateness.'
+        description: 'Indication or procedure not yet specified — appropriateness not scored.'
       }
     };
   }

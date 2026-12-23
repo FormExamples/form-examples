@@ -1,36 +1,42 @@
+import { daysSinceDelivery, openQuestions, smokingStatus } from './ukmec-rules.js';
 import { calculateAge } from './types.js';
 
-// Detects additional flags that should be highlighted for the clinician,
-// independent of UKMEC categorisation. Mirrors the SvelteKit reference
-// engine in `src/lib/engine/flagged-issues.ts`.
-
 /**
- * @param {Object} data
- * @param {Object[]} ukmecResults
- * @returns {Object[]}
+ * Detects additional flags that should be highlighted for the clinician,
+ * independent of UKMEC categorisation. These are safety-critical or clinically
+ * significant alerts.
  */
 function detectAdditionalFlags(data, ukmecResults) {
   const flags = [];
   const age = calculateAge(data.demographics.dateOfBirth);
 
-  // Preferred method has UKMEC 3 or 4
+  // ─── Questions UKMEC needs that are not answered ──────
+  const missing = openQuestions(data).map((q) => q.label);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete assessment',
+      message: `UKMEC categories not final. Not answered (${missing.length}): ${missing.join('; ')}`,
+      priority: 'medium'
+    });
+  }
+
+  // ─── UKMEC 3/4 for preferred method ───────────────────
   if (data.preferencesPriorities.preferredMethod) {
     const preferredResult = ukmecResults.find(
       (r) => r.method === data.preferencesPriorities.preferredMethod
     );
-    if (preferredResult && preferredResult.category >= 3) {
+    if (preferredResult && (preferredResult.category ?? 1) >= 3) {
       flags.push({
         id: 'FLAG-PREFERRED-UKMEC',
         category: 'Preferred Method Contraindication',
-        message:
-          `Patient's preferred method (${preferredResult.methodLabel}) has UKMEC category ` +
-          `${preferredResult.category} - ${preferredResult.reasons.join('; ')}`,
+        message: `Patient's preferred method (${preferredResult.methodLabel}) has UKMEC category ${preferredResult.category} - ${preferredResult.reasons.join('; ')}`,
         priority: 'high'
       });
     }
   }
 
-  // Migraine with aura + combined hormonal
+  // ─── Migraine with aura + combined hormonal ──────────
   if (data.medicalHistory.migraineWithAura === 'yes') {
     flags.push({
       id: 'FLAG-MIGRAINE-AURA',
@@ -41,25 +47,21 @@ function detectAdditionalFlags(data, ukmecResults) {
     });
   }
 
-  // Smoker aged >= 35 + combined hormonal
+  // ─── Smoker aged >= 35 + combined hormonal ───────────
   if (
     age !== null &&
     age >= 35 &&
-    (data.cardiovascularRisk.smoking === 'current-light' ||
-      data.cardiovascularRisk.smoking === 'current-heavy' ||
-      data.lifestyleFactors.smokingStatus === 'current-light' ||
-      data.lifestyleFactors.smokingStatus === 'current-heavy')
+    ['current-light', 'current-heavy'].includes(smokingStatus(data))
   ) {
     flags.push({
       id: 'FLAG-SMOKER-35',
       category: 'Cardiovascular Risk',
-      message:
-        `Smoker aged ${age} (>= 35) - combined hormonal contraception carries increased cardiovascular risk`,
+      message: `Smoker aged ${age} (>= 35) - combined hormonal contraception carries increased cardiovascular risk`,
       priority: 'high'
     });
   }
 
-  // DVT / VTE history
+  // ─── DVT / VTE history ──────────────────────────────
   if (data.medicalHistory.dvtHistory === 'yes') {
     flags.push({
       id: 'FLAG-DVT',
@@ -69,56 +71,43 @@ function detectAdditionalFlags(data, ukmecResults) {
     });
   }
 
-  // Breastfeeding < 6 weeks postpartum
+  // ─── Breastfeeding < 6 weeks postpartum ─────────────
   if (data.reproductiveHistory.breastfeeding === 'yes') {
-    const deliveryDate = data.reproductiveHistory.lastDeliveryDate;
-    if (deliveryDate) {
-      const delivery = new Date(deliveryDate);
-      if (!isNaN(delivery.getTime())) {
-        const today = new Date();
-        const weeksSinceDelivery =
-          (today.getTime() - delivery.getTime()) / (1000 * 60 * 60 * 24 * 7);
-        if (weeksSinceDelivery < 6) {
-          flags.push({
-            id: 'FLAG-BREASTFEEDING',
-            category: 'Postpartum',
-            message:
-              `Breastfeeding and ${Math.round(weeksSinceDelivery)} weeks postpartum (< 6 weeks) - CHC is UKMEC 4`,
-            priority: 'high'
-          });
-        }
-      }
+    const days = daysSinceDelivery(data);
+    if (days !== null && days < 42) {
+      flags.push({
+        id: 'FLAG-BREASTFEEDING',
+        category: 'Postpartum',
+        message: `Breastfeeding and ${Math.floor(days / 7)} complete weeks postpartum (< 6 weeks) - CHC is UKMEC 4`,
+        priority: 'high'
+      });
     }
   }
 
-  // Uncontrolled hypertension
-  if (
-    data.medicalHistory.hypertension === 'yes' &&
-    data.cardiovascularRisk.bloodPressureSystolic !== null &&
-    data.cardiovascularRisk.bloodPressureSystolic !== undefined &&
-    data.cardiovascularRisk.bloodPressureSystolic >= 160
-  ) {
+  // ─── Uncontrolled hypertension ──────────────────────
+  const systolic = data.cardiovascularRisk.bloodPressureSystolic;
+  const diastolic = data.cardiovascularRisk.bloodPressureDiastolic;
+  if ((systolic ?? 0) >= 160 || (diastolic ?? 0) >= 100) {
     flags.push({
       id: 'FLAG-HYPERTENSION',
       category: 'Hypertension',
-      message:
-        `Uncontrolled hypertension (systolic ${data.cardiovascularRisk.bloodPressureSystolic} mmHg) - CHC is UKMEC 4`,
+      message: `Severe hypertension (${systolic ?? '?'}/${diastolic ?? '?'} mmHg) - CHC is UKMEC 4`,
       priority: 'high'
     });
   }
 
-  // Breast cancer
+  // ─── Breast cancer ─────────────────────────────────
   if (data.medicalHistory.breastCancer === 'yes') {
     flags.push({
       id: 'FLAG-BREAST-CANCER',
       category: 'Oncology',
       message:
-        'Current or recent breast cancer - all hormonal contraception is UKMEC 4. Consider copper IUD or barrier methods.',
+        'Breast cancer - all hormonal contraception is UKMEC 4 if current, and UKMEC 3 if in the past. Consider copper IUD or barrier methods.',
       priority: 'high'
     });
   }
 
-  // HIV positive
+  // ─── HIV positive ──────────────────────────────────
   if (data.medicalHistory.hiv === 'yes') {
     flags.push({
       id: 'FLAG-HIV',
@@ -129,59 +118,61 @@ function detectAdditionalFlags(data, ukmecResults) {
     });
   }
 
-  // STI history
+  // ─── Epilepsy ──────────────────────────────────────
+  if (data.medicalHistory.epilepsy === 'yes') {
+    flags.push({
+      id: 'FLAG-EPILEPSY',
+      category: 'Drug interaction',
+      message:
+        'Epilepsy is UKMEC 1 for every method, but check for enzyme-inducing antiepileptic drugs, which make CHC, the progestogen-only pill and the implant less effective',
+      priority: 'medium'
+    });
+  }
+
+  // ─── STI history ───────────────────────────────────
   if (data.medicalHistory.stiHistory === 'yes') {
     flags.push({
       id: 'FLAG-STI',
       category: 'Sexual Health',
-      message:
-        'History of STI - ensure barrier method counselling alongside chosen contraception',
+      message: 'History of STI - ensure barrier method counselling alongside chosen contraception',
       priority: 'medium'
     });
   }
 
-  // High BMI
-  if (
-    data.cardiovascularRisk.bmi !== null &&
-    data.cardiovascularRisk.bmi !== undefined &&
-    data.cardiovascularRisk.bmi >= 35
-  ) {
+  // ─── High BMI ──────────────────────────────────────
+  if (data.cardiovascularRisk.bmi !== null && data.cardiovascularRisk.bmi >= 35) {
     flags.push({
       id: 'FLAG-OBESITY',
       category: 'Obesity',
-      message:
-        `BMI ${data.cardiovascularRisk.bmi} (>= 35) - CHC is UKMEC 3, consider progestogen-only or non-hormonal methods`,
+      message: `BMI ${data.cardiovascularRisk.bmi} (>= 35) - CHC is UKMEC 3, consider progestogen-only or non-hormonal methods`,
       priority: 'medium'
     });
   }
 
-  // Liver disease
+  // ─── Liver disease ─────────────────────────────────
   if (data.medicalHistory.liverDisease === 'yes') {
     flags.push({
       id: 'FLAG-LIVER',
       category: 'Hepatic',
       message:
-        'Active liver disease - CHC and POP carry increased risk. Consider copper IUD or barrier methods.',
+        'Liver disease - confirm the type. In severe cirrhosis or a liver tumour CHC is UKMEC 4 and progestogen-only methods are UKMEC 3. Consider copper IUD or barrier methods.',
       priority: 'medium'
     });
   }
 
-  // Cervical screening overdue (> 3 years)
+  // ─── Cervical screening overdue ────────────────────
   if (data.breastCervicalScreening.lastCervicalScreening) {
     const lastScreen = new Date(data.breastCervicalScreening.lastCervicalScreening);
-    if (!isNaN(lastScreen.getTime())) {
-      const today = new Date();
-      const yearsSinceScreen =
-        (today.getTime() - lastScreen.getTime()) / (1000 * 60 * 60 * 24 * 365.25);
-      if (yearsSinceScreen > 3) {
-        flags.push({
-          id: 'FLAG-CERVICAL-OVERDUE',
-          category: 'Screening',
-          message:
-            `Cervical screening may be overdue (last: ${data.breastCervicalScreening.lastCervicalScreening}) - advise scheduling`,
-          priority: 'low'
-        });
-      }
+    const today = new Date();
+    const yearsSinceScreen =
+      (today.getTime() - lastScreen.getTime()) / (1000 * 60 * 60 * 24 * 365.25);
+    if (yearsSinceScreen > 3) {
+      flags.push({
+        id: 'FLAG-CERVICAL-OVERDUE',
+        category: 'Screening',
+        message: `Cervical screening may be overdue (last: ${data.breastCervicalScreening.lastCervicalScreening}) - advise scheduling`,
+        priority: 'low'
+      });
     }
   }
 

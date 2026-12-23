@@ -79,6 +79,16 @@ export function gradeFollowUp(
     };
   }
 
+  if (r.overallDecision === '') {
+    firedRules.push({
+      ruleId: 'R-FOLLOWUP-UNDECIDED',
+      axis: 'follow-up',
+      category: 'unspecified',
+      description: 'No overall decision recorded, so the follow-up is not known.'
+    });
+    return { followUpUrgency: '', targetTimeframe: '', firedRules };
+  }
+
   firedRules.push({
     ruleId: 'R-FOLLOWUP-NONE',
     axis: 'follow-up',

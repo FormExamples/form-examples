@@ -18,8 +18,7 @@
 - [x] Generated FHIR HL7 R5 JSON per SQL entity via
       `bin/fhir-r5/generate-fhir-r5-representations.py`
 - [x] Golden-file fixtures in `samples/` (`sample-assessment.json`,
-      `sample-grade.json`) used by engine-parity tests on both the
-      TypeScript and Rust sides
+      `sample-grade.json`), used by the TypeScript engine's tests
 
 ## Scoring engine
 
@@ -71,26 +70,10 @@
 
 ## Rust backend
 
-- [x] Pure scoring engine in `src/scoring/`
-      (`types.rs`, `utils.rs`, `manifesto.rs`, `principles.rs`,
-      `flags.rs`, `grader.rs`) — port of the TypeScript engine
-- [x] CLI binary `agile-consulting-scorecard-cli` (stdin JSON → stdout
-      grade JSON)
-- [x] Minimal axum HTTP server (`agile-consulting-scorecard-server`)
-      with `GET /api/dashboard/scorecards`, `GET /api/scorecards/{id}`,
-      and `POST /api/grade`. Same wire shape as the SvelteKit endpoints
-- [x] Cargo tests: 8 grader cases (incl. golden-sample parity), 6 axum
-      integration cases via `tower::ServiceExt::oneshot` —
-      **14 tests total**
-- [x] `templates/base.html.tera` with HTMX 2.0.8 + Alpine.js 3.14.8
 - [x] `back-end-with-axum-setup` scaffold-generator
       shell script ready to run
 - [x] Relational per-table Axum crate on axa and sqlx — replaced the thin
       axum server
-- [ ] Tera templates: `assessment.html.tera`, `report.html.tera`,
-      `dashboard.html.tera` (HTMX filter / sort / search)
-- [ ] Loco-level integration tests for the assessment, grade, and
-      dashboard controllers
 
 ## Adapters
 

@@ -47,11 +47,12 @@ adopted by the NICE quality standard QS51 and clinical guideline CG142.
 
 The grading engine produces:
 
-- `aq10Score` — integer 0–10.
-- `referralRecommended` — `true` when `aq10Score >= 6`.
-- `severityBand`:
-  - `belowThreshold` — score 0–5.
-  - `referralRecommended` — score 6–10.
+- `aq10Score` — integer 0–10, or `null` until all ten items are answered.
+- `minimumScore` — the points from the answered items.
+- `aq10CategoryLabel`:
+  - `At or above threshold` — 6 points or more, as soon as they are reached.
+  - `Below threshold` — 0–5 points with every item answered.
+  - `''` — withheld, shown as "Incomplete".
 
 ## Important limitations
 

@@ -9,6 +9,7 @@ import type {
 } from './types';
 import {
   abeGroupOf,
+  abeGroupProvisional,
   coreComponents,
   copdRules,
   exacerbationRiskOf,
@@ -23,7 +24,10 @@ import { detectFlaggedIssues } from './flagged-issues';
  *   goldGrade        = FEV₁ % predicted banded ≥80→1, ≥50→2, ≥30→3, <30→4; null when unrecorded
  *   symptomBurden    = (mMRC ≥ 2) or (CAT ≥ 10)                     ? 'high' : 'low'
  *   exacerbationRisk = (≥ 2 moderate) or (≥ 1 hospitalised)          ? 'high' : 'low'
- *   abeGroup         = no axis data ? null : exac high ? 'E' : symptom high ? 'B' : 'A'
+ *   Each axis is '' until its answers are recorded: either symptom measure, and
+ *   both exacerbation counts (one is enough when it already makes the risk high).
+ *   abeGroup         = exac high ? 'E' : symptom high ? 'B' : both low ? 'A' : null
+ *   abeProvisional   = group B while the exacerbation counts are not complete
  *   reviewStatus     = any core missing ? 'incomplete'
  *                      : any supporting missing ? 'partial' : 'complete'
  *
@@ -110,6 +114,7 @@ export function calculateGrade(data: AssessmentData): {
   symptomBurden: Axis;
   exacerbationRisk: Axis;
   abeGroup: AbeGroup;
+  abeProvisional: boolean;
   reviewStatus: ReviewStatus;
   firedRules: FiredRule[];
 } {
@@ -118,9 +123,18 @@ export function calculateGrade(data: AssessmentData): {
   const symptomBurden = symptomBurdenOf(data);
   const exacerbationRisk = exacerbationRiskOf(data);
   const abeGroup = abeGroupOf(data);
+  const abeProvisional = abeGroupProvisional(data);
   const reviewStatus = computeReviewStatus(data, firedRules);
 
-  return { goldGrade, symptomBurden, exacerbationRisk, abeGroup, reviewStatus, firedRules };
+  return {
+    goldGrade,
+    symptomBurden,
+    exacerbationRisk,
+    abeGroup,
+    abeProvisional,
+    reviewStatus,
+    firedRules
+  };
 }
 
 /**
@@ -141,6 +155,7 @@ export function gradeCopdReview(data: AssessmentData): GradingResult {
     symptomBurden: grade.symptomBurden,
     exacerbationRisk: grade.exacerbationRisk,
     abeGroup: grade.abeGroup,
+    abeProvisional: grade.abeProvisional,
     reviewStatus: grade.reviewStatus,
     firedRules: grade.firedRules,
     flags,

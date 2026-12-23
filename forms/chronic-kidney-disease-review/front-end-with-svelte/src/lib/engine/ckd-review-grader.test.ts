@@ -100,45 +100,70 @@ describe('A-stage boundaries', () => {
 });
 
 describe('KDIGO risk-zone heat-map', () => {
-  it('is null when either stage is missing', () => {
-    expect(kdigoRiskZone(null, 'A1')).toBe(null);
-    expect(kdigoRiskZone('G1', null)).toBe(null);
+  it('withholds a low zone, and shows a higher one as a lower limit, with one stage missing', () => {
+    const withheld = { zone: null, provisional: false };
+    expect(kdigoRiskZone(null, null)).toEqual(withheld);
+    expect(kdigoRiskZone(null, 'A1')).toEqual(withheld);
+    expect(kdigoRiskZone('G2', null)).toEqual(withheld);
+    expect(kdigoRiskZone('G3b', null)).toEqual({ zone: 'high', provisional: true });
+    expect(kdigoRiskZone('G4', null)).toEqual({ zone: 'very-high', provisional: true });
+    expect(kdigoRiskZone(null, 'A3')).toEqual({ zone: 'high', provisional: true });
   });
 
   it('indexes every heat-map cell correctly', () => {
     // G1/G2 row
-    expect(kdigoRiskZone('G1', 'A1')).toBe('low');
-    expect(kdigoRiskZone('G1', 'A2')).toBe('moderate');
-    expect(kdigoRiskZone('G1', 'A3')).toBe('high');
-    expect(kdigoRiskZone('G2', 'A1')).toBe('low');
-    expect(kdigoRiskZone('G2', 'A2')).toBe('moderate');
-    expect(kdigoRiskZone('G2', 'A3')).toBe('high');
+    expect(kdigoRiskZone('G1', 'A1').zone).toBe('low');
+    expect(kdigoRiskZone('G1', 'A2').zone).toBe('moderate');
+    expect(kdigoRiskZone('G1', 'A3').zone).toBe('high');
+    expect(kdigoRiskZone('G2', 'A1').zone).toBe('low');
+    expect(kdigoRiskZone('G2', 'A2').zone).toBe('moderate');
+    expect(kdigoRiskZone('G2', 'A3').zone).toBe('high');
     // G3a row
-    expect(kdigoRiskZone('G3a', 'A1')).toBe('moderate');
-    expect(kdigoRiskZone('G3a', 'A2')).toBe('high');
-    expect(kdigoRiskZone('G3a', 'A3')).toBe('very-high');
+    expect(kdigoRiskZone('G3a', 'A1').zone).toBe('moderate');
+    expect(kdigoRiskZone('G3a', 'A2').zone).toBe('high');
+    expect(kdigoRiskZone('G3a', 'A3').zone).toBe('very-high');
     // G3b row
-    expect(kdigoRiskZone('G3b', 'A1')).toBe('high');
-    expect(kdigoRiskZone('G3b', 'A2')).toBe('very-high');
-    expect(kdigoRiskZone('G3b', 'A3')).toBe('very-high');
+    expect(kdigoRiskZone('G3b', 'A1').zone).toBe('high');
+    expect(kdigoRiskZone('G3b', 'A2').zone).toBe('very-high');
+    expect(kdigoRiskZone('G3b', 'A3').zone).toBe('very-high');
     // G4/G5 rows
-    expect(kdigoRiskZone('G4', 'A1')).toBe('very-high');
-    expect(kdigoRiskZone('G4', 'A3')).toBe('very-high');
-    expect(kdigoRiskZone('G5', 'A1')).toBe('very-high');
-    expect(kdigoRiskZone('G5', 'A3')).toBe('very-high');
+    expect(kdigoRiskZone('G4', 'A1').zone).toBe('very-high');
+    expect(kdigoRiskZone('G4', 'A3').zone).toBe('very-high');
+    expect(kdigoRiskZone('G5', 'A1').zone).toBe('very-high');
+    expect(kdigoRiskZone('G5', 'A3').zone).toBe('very-high');
   });
 });
 
 describe('blood-pressure target selection', () => {
-  it('defaults to 140/90 with no qualifying comorbidity', () => {
+  it('has no single target until the ACR is recorded', () => {
     const d = createDefaultAssessment();
+    expect(selectBpTarget(d).target).toBeNull();
+    d.albuminuria.acr = 69.9;
     expect(selectBpTarget(d).target).toEqual({ systolic: 140, diastolic: 90 });
   });
 
-  it('tightens to 130/80 for diabetes', () => {
+  it('does not tighten the target for diabetes alone (NICE NG203 1.6)', () => {
     const d = createDefaultAssessment();
     d.patient.diabetesStatus = 'type2';
-    expect(selectBpTarget(d).target).toEqual({ systolic: 130, diastolic: 80 });
+    d.albuminuria.acr = 15;
+    expect(selectBpTarget(d).target).toEqual({ systolic: 140, diastolic: 90 });
+  });
+
+  it('judges the pressure against both possible targets when the ACR is missing', () => {
+    const d = createDefaultAssessment();
+    const at = (systolic: number | null, diastolic: number | null) => {
+      d.bloodPressure = {
+        ...d.bloodPressure,
+        systolicBloodPressure: systolic,
+        diastolicBloodPressure: diastolic
+      };
+      return bloodPressureAtTarget(d, null);
+    };
+    expect(at(125, 75)).toBe(true);
+    expect(at(135, 75)).toBeNull();
+    expect(at(150, 75)).toBe(false);
+    expect(at(150, null)).toBe(false);
+    expect(at(125, null)).toBeNull();
   });
 
   it('tightens to 130/80 for ACR ≥ 70', () => {
@@ -151,6 +176,7 @@ describe('blood-pressure target selection', () => {
 
   it('flags at-target only when both readings are below target', () => {
     const d = createDefaultAssessment();
+    d.albuminuria.acr = 2;
     const t = selectBpTarget(d).target; // 140/90
     expect(bloodPressureAtTarget(d, t)).toBe(null);
     d.bloodPressure.systolicBloodPressure = 138;
@@ -175,6 +201,17 @@ describe('rapid eGFR decline', () => {
     d.renal.egfr = 60; // 20 fall over 1 year
     d.renal.previousEgfrDate = '2025-06-01';
     d.renal.egfrSampleDate = '2026-06-01';
+    expect(isRapidDecline(d)).toBe(true);
+  });
+
+  it('needs a 25 % fall to happen within 12 months', () => {
+    const d = createDefaultAssessment();
+    d.renal.previousEgfr = 60;
+    d.renal.egfr = 44; // 27 % and G2 to G3b, but 5 a year
+    d.renal.previousEgfrDate = '2023-06-01';
+    d.renal.egfrSampleDate = '2026-06-01';
+    expect(isRapidDecline(d)).toBe(false);
+    d.renal.previousEgfrDate = '2025-06-01';
     expect(isRapidDecline(d)).toBe(true);
   });
 
@@ -277,10 +314,12 @@ describe('flagged-issue detection', () => {
     expect(k?.priority).toBe('medium');
   });
 
-  it('raises the anaemia flag for haemoglobin < 110', () => {
+  it('raises the anaemia flag for haemoglobin of 110 or below', () => {
     const d = createFullyDocumented();
-    d.bloods.haemoglobin = 98;
+    d.bloods.haemoglobin = 110;
     expect(detectFlaggedIssues(d, {}).some((f) => f.id === 'F-ANAEMIA-001')).toBe(true);
+    d.bloods.haemoglobin = 111;
+    expect(detectFlaggedIssues(d, {}).some((f) => f.id === 'F-ANAEMIA-001')).toBe(false);
   });
 
   it('raises the nephrotoxic-drug flag when a present nephrotoxin is not adjusted', () => {

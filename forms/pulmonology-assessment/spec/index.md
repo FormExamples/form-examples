@@ -16,9 +16,31 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-- **Instrument**: GOLD Stage
+- **Instrument**: GOLD grade and GOLD A/B/E group
+- **Gate**: post-bronchodilator FEV1/FVC below 0.70. At 0.70 or more there is no GOLD grade
 - **Range**: I-IV
-- **Categories**: I = Mild (FEV1 >= 80%), II = Moderate (50-79%), III = Severe (30-49%), IV = Very severe (<30%)
+- **Categories**: I = Mild (FEV1 >= 80% predicted), II = Moderate (50-79%), III = Severe (30-49%), IV = Very severe (<30%)
+- **Group**: E = two or more exacerbations or any admission in the past year; otherwise B = mMRC 2 or more, or CAT 10 or more; A = neither
+
+Rules:
+
+- The form asks for post-bronchodilator values. FEV1/FVC is worked out from the two volumes,
+  unrounded, so 0.697 counts as below 0.70.
+- Only spirometry sets the grade. Symptoms, exacerbations, oxygen, corticosteroids, smoking,
+  exercise tolerance, comorbidities and BMI raise flags and never change it.
+- `goldStatus` is `graded`, `not-copd` (ratio 0.70 or more) or `incomplete`. `goldStage` is
+  `null` unless graded. The group describes confirmed COPD, so it is `''` without a grade.
+- A missing ratio or FEV1 % predicted shows "Incomplete", never GOLD I. Group E is given as soon
+  as it is certain; A and B wait for exacerbations, admissions, and CAT or mMRC.
+  `missingItems` and `FLAG-INCOMPLETE-001` name what is not answered. Other flags do not wait.
+  See [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md).
+- FEV1 below 80% predicted with a ratio of 0.70 or more raises `FLAG-SPIRO-002`.
+
+Source: Global Initiative for Chronic Obstructive Lung Disease, *Global Strategy for the
+Diagnosis, Management, and Prevention of COPD* (<https://goldcopd.org/2024-gold-report/>);
+grade and group tables checked against
+<https://gpnotebook.com/pages/respiratory-and-chest-medicine/global-initiative-for-chronic-obstructive-lung-disease-gold-criteria>.
+The other flag thresholds are this form's own review triggers.
 
 ## 4. Inputs and outputs
 

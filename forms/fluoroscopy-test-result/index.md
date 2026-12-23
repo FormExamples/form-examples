@@ -58,7 +58,8 @@ still describe a critical finding.
 A **critical finding** (perforation or contrast leak, or high-grade
 obstruction) **auto-escalates** Axis D to *critical-alert* and raises the
 `critical-result-alert` flag regardless of the other axes. Choose the
-least-urgent band only when no rule fires.
+least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Structured findings
 

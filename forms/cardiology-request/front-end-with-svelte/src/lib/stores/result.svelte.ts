@@ -1,74 +1,19 @@
 import { browser } from '$app/env';
+import { createDefaultRequest } from '#lib/engine/factory.js';
 import type { CardiologyRequest, GradingResult } from '#lib/engine/types.js';
 
-/** localStorage draft key for a given referral id (defaults to `new`). */
+/** localStorage draft key for a referral id. v2: sections as in the HTML form. */
 function storageKey(id: string): string {
-  return `cardiology-request.front-end-with-svelte.${id || 'new'}.v1`;
+  return `cardiology-request.front-end-with-svelte.${id || 'new'}.v2`;
 }
 
-/** A blank cardiology request with all fields at their unanswered defaults. */
-export function createDefaultRequest(): CardiologyRequest {
-  return {
-    // Referring clinician
-    referringClinician: '',
-    referrerRole: '',
-    registrationBody: '',
-    registrationNumber: '',
-    supervisingConsultant: '',
-    requesterContact: '',
-    referralDate: '',
-
-    // Patient identification
-    nhsNumber: '',
-    patientName: '',
-    dateOfBirth: '',
-
-    // Referral lifecycle / setting
-    status: 'draft',
-    siteName: '',
-    setting: '',
-    requestedByDate: '',
-
-    // Requested service and reason
-    requestedService: '',
-    referralReason: '',
-    clinicalQuestion: '',
-    relevantHistory: '',
-
-    // Symptoms
-    symptomChestPain: false,
-    chestPainCharacter: '',
-    symptomBreathlessness: false,
-    nyhaClass: '',
-    symptomPalpitations: false,
-    symptomSyncope: false,
-    symptomOedema: false,
-
-    // Red flags / acuity
-    suspectedAcs: false,
-    exertionalSyncope: false,
-    newOnsetHeartFailure: false,
-
-    // Investigations already performed
-    ecgDone: false,
-    ecgFindings: '',
-    troponinStatus: '',
-    bnpStatus: '',
-
-    // Cardiac history and risk factors
-    knownCoronaryArteryDisease: false,
-    previousMi: false,
-    heartFailure: false,
-    valveDisease: false,
-    arrhythmia: false,
-    hypertension: false,
-    diabetes: false,
-    currentMedications: '',
-
-    // Triage
-    urgency: 'routine',
-    notes: ''
-  };
+/** Copies the known sections of a saved or imported request onto `base`. */
+function mergeRequest(base: CardiologyRequest, raw: Partial<CardiologyRequest>): CardiologyRequest {
+  const out = JSON.parse(JSON.stringify(base)) as CardiologyRequest;
+  for (const key of Object.keys(out) as (keyof CardiologyRequest)[]) {
+    if (raw[key] && typeof raw[key] === 'object') Object.assign(out[key], raw[key]);
+  }
+  return out;
 }
 
 /**
@@ -149,7 +94,7 @@ class RequestStore {
     }
 
     const base = seed ?? createDefaultRequest();
-    this.data = draft ? { ...base, ...draft } : { ...base };
+    this.data = mergeRequest(base, draft ?? {});
     this.hadDraftAtLoad = draft !== null;
     this.#loaded = true;
   }
@@ -167,13 +112,12 @@ class RequestStore {
   /**
    * Replace the current draft with an imported object, tolerating a
    * partial or foreign-shaped file the same way `loadForId`'s saved-draft
-   * restore already does (shallow-merged onto a fresh default request --
-   * this form's state has no nested sections, unlike some others'), and
+   * restore already does, and
    * resetting any derived/result state. Used by
    * `#lib/components/ui/FormDataTransfer.svelte`'s JSON import.
    */
   importData(raw: Record<string, unknown>) {
-    this.data = { ...createDefaultRequest(), ...(raw as Partial<CardiologyRequest>) };
+    this.data = mergeRequest(createDefaultRequest(), raw as Partial<CardiologyRequest>);
     this.result = null;
     this.currentStep = 1;
   }

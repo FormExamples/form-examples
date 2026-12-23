@@ -1,65 +1,64 @@
 import { evaluateRules } from './hematology-rules.js';
-import { calculateAbnormalityScore, collectNumericItems } from './types.js';
-
-// Hematology grader. Pure functions: take an `AssessmentData` object,
-// return the abnormality level, composite score (0-100), and fired rules.
-// If fewer than 3 numeric items are answered, returns "draft" status.
-//
-// Abnormality-level cutoffs (composite score, 0-100):
-//   0       -> Normal
-//   1-20    -> Mild Abnormality
-//   21-50   -> Moderate Abnormality
-//   51-75   -> Severe Abnormality
-//   76-100  -> Critical
+import { detectAdditionalFlags } from './flagged-issues.js';
+import { deviations, missingCoreResults, worstDeviation } from './lab-ranges.js';
 
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').AbnormalityLevel} AbnormalityLevel
- * @typedef {import('./types.js').FiredRule} FiredRule
- */
-
-/**
- * Calculate the composite abnormality from assessment data.
- * @param {AssessmentData} data
- * @returns {{ abnormalityLevel: AbnormalityLevel, abnormalityScore: number,
- *            answeredCount: number, firedRules: FiredRule[] }}
+ * Pure function: grades the entered laboratory results by the worst one.
+ *
+ * A result past a critical limit (a high-concern rule) is critical whatever the others are.
+ * Otherwise the level follows the largest deviation from the reference range. "Normal" needs
+ * hemoglobin, white cells and platelets; without them it is withheld ('draft', shown as
+ * "Incomplete"), and a level above normal is provisional because a missing result could be
+ * worse. Rules always run, however few results are entered.
  */
 function calculateAbnormality(data) {
-  const items = collectNumericItems(data);
-  const answeredCount = items.filter((x) => x !== null).length;
+  const firedRules = evaluateRules(data);
+  const missingItems = missingCoreResults(data);
+  const answeredCount = deviations(data).length;
+  const worst = worstDeviation(data);
+  const score = worst?.score ?? 0;
 
-  if (answeredCount < 3) {
+  if (worst === null || (score === 0 && missingItems.length > 0)) {
     return {
       abnormalityLevel: 'draft',
-      abnormalityScore: 0,
+      provisional: false,
+      abnormalityScore: null,
+      worstResult: '',
       answeredCount,
-      firedRules: []
+      missingItems,
+      firedRules
     };
   }
 
-  const score = calculateAbnormalityScore(data) ?? 0;
-  const firedRules = evaluateRules(data);
-
-  /** @type {AbnormalityLevel} */
   let level;
-  if (score === 0) {
-    level = 'normal';
-  } else if (score <= 20) {
-    level = 'mildAbnormality';
-  } else if (score <= 50) {
-    level = 'moderateAbnormality';
-  } else if (score <= 75) {
-    level = 'severeAbnormality';
-  } else {
-    level = 'critical';
-  }
+  if (firedRules.some((rule) => rule.concernLevel === 'high')) level = 'critical';
+  else if (score > 50) level = 'severeAbnormality';
+  else if (score > 20) level = 'moderateAbnormality';
+  else if (score > 0) level = 'mildAbnormality';
+  else level = 'normal';
 
   return {
     abnormalityLevel: level,
+    provisional: missingItems.length > 0 && level !== 'critical',
     abnormalityScore: score,
+    worstResult: score > 0 ? worst.label : '',
     answeredCount,
+    missingItems,
     firedRules
   };
 }
 
-export { calculateAbnormality };
+/**
+ * Full grading entry point: runs the abnormality engine and the additional-flag
+ * detector and returns the complete {@link GradingResult} consumed by the wizard,
+ * report, and dashboard. Pure function (no side effects).
+ */
+function gradeAssessment(data) {
+  return {
+    ...calculateAbnormality(data),
+    additionalFlags: detectAdditionalFlags(data),
+    timestamp: new Date().toISOString()
+  };
+}
+
+export { calculateAbnormality, gradeAssessment };

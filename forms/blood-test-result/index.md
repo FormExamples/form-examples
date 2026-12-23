@@ -80,7 +80,8 @@ platelets <20 ×10⁹/L, neutrophils <0.5 ×10⁹/L) **auto-escalates** Axis A t
 *critical* and Axis D to *critical-alert*, and raises the `critical-result-alert`
 flag regardless of the other axes. An **abnormal-but-not-critical** result maps
 to Axis A *abnormal* and Axis D *recommended*. Choose the least-urgent band only
-when no rule fires.
+when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Overall summary fields
 

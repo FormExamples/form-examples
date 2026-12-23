@@ -80,28 +80,45 @@ first8hVolumeMl  = total24hVolumeMl != null ? total24hVolumeMl / 2 : null
 next16hVolumeMl  = total24hVolumeMl != null ? total24hVolumeMl / 2 : null
 
 // time-since-injury offset
-hoursSinceInjury      = (injuryAt != null && assessedAt != null)
-                          ? (assessedAt - injuryAt) in hours (>= 0)
+hoursSinceInjury      = (injuryAt and assessedAt known, and assessedAt >= injuryAt)
+                          ? (assessedAt - injuryAt) in hours
                           : null
-remainingFirst8hHours = hoursSinceInjury != null ? max(8 - hoursSinceInjury, 0) : 8
+remainingFirst8hHours = hoursSinceInjury != null ? max(8 - hoursSinceInjury, 0) : null
 
 // infusion rates
 first8hRateMlPerHour  = (first8hVolumeMl != null && remainingFirst8hHours > 0)
                           ? first8hVolumeMl / remainingFirst8hHours
-                          : null   // null when overdue: give outstanding volume now
+                          : null   // overdue: give outstanding volume now; or not known
 next16hRateMlPerHour  = next16hVolumeMl != null ? next16hVolumeMl / 16 : null
 
-// titration target derived from weight (adult band 0.5–1.0 mL/kg/h)
-targetUrineOutputLowMlPerHour  = weightKg != null ? 0.5 * weightKg : null
-targetUrineOutputHighMlPerHour = weightKg != null ? 1.0 * weightKg : null
+// titration target derived from weight and age band
+targetUrineOutputLowMlPerHour  = adult: 0.5 * weightKg   child: 1.0 * weightKg
+targetUrineOutputHighMlPerHour = adult: 1.0 * weightKg   child: 1.0 * weightKg
+                                 null when weight or age band is missing
+
+status = total24hVolumeMl == null || remainingFirst8hHours == null ? 'incomplete'
+       : remainingFirst8hHours == 0                                ? 'overdue'
+       :                                                             'planned'
 ```
 
 - The **coefficient is 4** mL/kg/%TBSA. The **8h / 16h split is measured from the
   time of injury**, not from arrival, so `remainingFirst8hHours` shrinks as time
   passes and the first-phase rate rises accordingly.
-- When `hoursSinceInjury > 8` the first phase is **overdue**:
+- When `hoursSinceInjury >= 8` the first phase is **overdue**:
   `remainingFirst8hHours = 0`, `first8hRateMlPerHour = null`, and an overdue flag
   fires — the outstanding first-phase volume is given as a priority.
+- When either time is missing, or the assessment is before the injury, the
+  first-phase rate is withheld and shown as "Incomplete". It is never assumed that
+  all 8 hours remain: that gives too slow a rate. The volumes still stand, because
+  they do not depend on the times.
+- The adult urine-output target is 0.5–1.0 mL/kg/h. The child target is
+  1.0 mL/kg/h (*Emergency Management of Severe Burns*, UK, 19th edition, 2024).
+  Sources differ: the Care of Burns in Scotland (COBIS) paediatric guideline (2024)
+  quotes 0.5–1 mL/kg/h for young children.
+- The plan leaves out a child's maintenance fluid, which is given as well; the
+  report says so.
+- COBIS uses a different first-phase formula for children, 1.5 mL/kg/%TBSA over
+  8 hours, then albumin. This form computes only the 4 mL Parkland formula.
 - A missing weight or %TBSA yields `null` derived volumes and a
   data-completeness flag; no partial arithmetic is invented.
 - Superficial (epidermal) burns are excluded from `tbsaPercent` by definition;
@@ -111,21 +128,32 @@ targetUrineOutputHighMlPerHour = weightKg != null ? 1.0 * weightKg : null
 
 Emitted independently of the arithmetic, each with a priority:
 
-- **Major burn — burns-unit referral** (high) —
-  `tbsaPercent >= 15` (adult) or `>= 10` (child): refer to a specialist burns
-  service and commence formal resuscitation.
+- **Burn referral** (high, `F-MAJOR-BURN-REFERRAL-001`) — `tbsaPercent >= 3`
+  (adult) or `>= 2` (child), or `circumferentialOrDeep == 'yes'` at any size: refer
+  to a specialized burn service. These are the minimum thresholds of the National
+  Network for Burn Care, *National Burn Care Referral Guidance* (2012), section 3.
+- **Formal resuscitation indicated** (high, `F-RESUSCITATION-INDICATED-001`) —
+  `tbsaPercent >= 15` (adult) or `>= 10` (child). These are the commonest starting
+  points in a survey of UK and Irish burn intensive care units (PMC3118694); COBIS (2024) gives 10% for
+  children. *Emergency Management of Severe Burns* (2024) gives 20% for adults.
+- **Below the fluid threshold** (medium, `F-BELOW-FLUID-THRESHOLD-001`) — a volume is
+  computed for a smaller burn: do not start it from the formula alone.
+- An unrecorded age band is judged by the child thresholds, which are lower, and the
+  flag says so.
 - **Inhalation / airway risk** (high) — `inhalationSuspected == 'yes'`: assess
   airway early; consider intubation before oedema develops.
 - **Escharotomy risk** (high) — `circumferentialOrDeep == 'yes'`: circumferential
   or deep burn; monitor perfusion and compartment pressures.
-- **Resuscitation overdue** (high) — `hoursSinceInjury > 8`: first-phase window
-  from injury has passed; give outstanding volume now and re-plan.
+- **Resuscitation overdue** (high) — `hoursSinceInjury >= 8`, unless the burn is
+  below the fluid threshold: the first-phase window has passed; give the
+  outstanding volume, less fluid already given, and re-plan.
 - **Titrate to urine output** (medium) — always when a plan is produced: the
-  formula is a starting estimate; titrate to 0.5–1.0 mL/kg/h (adult) and adjust.
+  formula is a starting estimate; titrate to the target for the age band and adjust.
 - **Special mechanism** (medium) — `mechanism` is `electrical` or `chemical`:
   higher fluid requirement / occult injury; seek specialist advice.
-- **Incomplete assessment** (low) — `weightKg`, `tbsaPercent`, or `injuryAt`
-  missing: the plan cannot be fully derived; complete and re-calculate.
+- **Incomplete assessment** (low) — `weightKg`, `tbsaPercent`, `ageBand`,
+  `injuryAt` or `assessedAt` missing, or the two times out of order: the flag names
+  what is missing.
 
 ## 6. Inputs and outputs
 
@@ -141,11 +169,13 @@ and time fields default to `null`.
   first8hVolumeMl: number | null;
   next16hVolumeMl: number | null;
   hoursSinceInjury: number | null;
-  remainingFirst8hHours: number;
+  remainingFirst8hHours: number | null;
   first8hRateMlPerHour: number | null;
   next16hRateMlPerHour: number | null;
   targetUrineOutputLowMlPerHour: number | null;
   targetUrineOutputHighMlPerHour: number | null;
+  status: 'planned' | 'overdue' | 'incomplete';
+  firedRules: FiredRule[];
   flaggedIssues: FlaggedIssue[];
 }
 ```
@@ -175,8 +205,9 @@ Generated artefacts are never hand-edited; re-run the generators in
 - `bin/test-form parkland-formula-for-burns` exits cleanly.
 - The calculation engine is pure (no side effects, no I/O) and unit-tested,
   covering: the base formula (`4 × weight × %TBSA`), the exact 50/50 phase split,
-  the time-offset (`remainingFirst8hHours` at 0 h, mid-window, exactly 8 h, and
-  overdue > 8 h), both phase rates, the urine-output band, and every flag.
+  the time-offset (`remainingFirst8hHours` at 0 h, mid-window, exactly 8 h,
+  overdue, and either time missing), both phase rates, the adult and child
+  urine-output targets, and every flag.
 - The HTML front-ends conform to the Lily HTML headless contract
   ([`forms/AGENTS-front-end-html.md`](../../AGENTS-front-end-html.md)).
 - The SvelteKit front-ends conform to the Lily Svelte headless contract

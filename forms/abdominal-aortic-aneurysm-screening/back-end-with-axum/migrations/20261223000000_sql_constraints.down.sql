@@ -1,0 +1,2 @@
+ALTER TABLE "abdominal_aortic_aneurysm_screening_grade_flags" DROP CONSTRAINT IF EXISTS "abdominal_aortic_aneurysm_screening_grade_flags_category_check";
+ALTER TABLE "abdominal_aortic_aneurysm_screening_grade_flags" ADD CONSTRAINT "abdominal_aortic_aneurysm_screening_grade_flags_category_check" CHECK (category IN ( 'vascular-referral', 'symptomatic-aneurysm', 'rapid-growth', 'non-visualised', 'incomplete', 'other', '' )) NOT VALID;

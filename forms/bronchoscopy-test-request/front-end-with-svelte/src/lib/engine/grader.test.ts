@@ -22,6 +22,7 @@ function createRoutineRequest(): BronchoscopyRequest {
   r.procedural.asaGrade = 'II';
   r.procedural.sedation = 'conscious';
   r.triage.urgency = 'routine';
+  r.procedural.screenComplete = true;
   return r;
 }
 
@@ -35,6 +36,7 @@ function createCancerRequest(): BronchoscopyRequest {
   r.request.clinicalQuestion = 'Mediastinal node sampling for suspected lung cancer.';
   r.symptoms.symptomWeightLoss = true;
   r.triage.urgency = 'two-week-wait';
+  r.procedural.screenComplete = true;
   return r;
 }
 
@@ -53,6 +55,7 @@ function createEmergencyRequest(): BronchoscopyRequest {
   r.procedural.oxygenDependent = true;
   r.procedural.asaGrade = 'IV';
   r.triage.urgency = 'urgent';
+  r.procedural.screenComplete = true;
   return r;
 }
 
@@ -163,5 +166,27 @@ describe('Bronchoscopy request flag detection', () => {
   it('returns no flags for a complete routine appropriate request', () => {
     const flags = detectFlags(createRoutineRequest());
     expect(flags).toHaveLength(0);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('withholds the pre-procedure risk band from a blank request', () => {
+    const g = calculateGrade(createDefaultRequest());
+    expect(g.riskBand).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(g.recommendation).not.toBe('accept');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-RISK-INCOMPLETE')).toBe(true);
+    expect(g.firedRules.some((r) => r.ruleId === 'R-RISK-LOW')).toBe(false);
+    expect(g.appropriatenessScore).toBeNull();
+    expect(g.appropriatenessBand).toBe('');
+    expect(g.flags.some((f) => f.flagId === 'F-UNANSWERED-001')).toBe(true);
+  });
+
+  it('shows a raised band at once, marked provisional', () => {
+    const r = createDefaultRequest();
+    r.bleeding.takingAntiplatelet = true;
+    const g = calculateGrade(r);
+    expect(g.riskBand).toBe('moderate');
+    expect(g.provisional).toBe(true);
   });
 });

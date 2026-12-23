@@ -1,5 +1,5 @@
-import { classifyFluidStatus, significantBalanceThresholdMl } from './rules.js';
-import { categoryLabel, fluidStatusLabel } from './types.js';
+import { classifyFluidStatus, isChartIncomplete, significantBalanceThresholdMl } from './rules.js';
+import { categoryLabel, fluidStatusText } from './types.js';
 
 // Fluid Balance Chart grader. Pure functions: take a `ChartData` object (a
 // parent chart header plus its repeating timed intake/output entry list) and
@@ -15,7 +15,9 @@ import { categoryLabel, fluidStatusLabel } from './types.js';
 //   urineOutputMl                 = outputByCategory['urine']
 //   hoursObserved                 = chartPeriodHours (fallback: span of entryAt)
 //   urineOutputRateMlPerKgPerHour = urineOutputMl / weightKg / hoursObserved
-//   fluidStatus                   = balanced | positive | negative | oliguria
+//   fluidStatus                   = balanced | positive | negative | oliguria,
+//                                   or '' while the chart is too incomplete
+//   provisional                   = a status given for an incomplete chart
 //
 // A missing `volumeMl` contributes nothing (treated as absent, not zero-valued).
 
@@ -82,11 +84,16 @@ function gradeFluidBalance(data) {
   const netBalanceMl = totalIntakeMl - totalOutputMl;
 
   // Running balance: time-sorted entries with a recorded volume; intake adds,
-  // output subtracts. The final accumulated value equals netBalanceMl.
+  // output subtracts. The final accumulated value equals netBalanceMl. At the same
+  // time, intake comes first, as in the Svelte engine.
   const sorted = entries
     .filter((e) => num(e.volumeMl) !== null && e.entryAt)
     .slice()
-    .sort((a, b) => String(a.entryAt).localeCompare(String(b.entryAt)));
+    .sort(
+      (a, b) =>
+        String(a.entryAt).localeCompare(String(b.entryAt)) ||
+        Number(b.direction === 'intake') - Number(a.direction === 'intake')
+    );
   let acc = 0;
   /** @type {RunningBalancePoint[]} */
   const runningBalance = sorted.map((e) => {
@@ -102,8 +109,17 @@ function gradeFluidBalance(data) {
   const periodHours = num(data.context.chartPeriodHours);
   let hoursObserved = periodHours !== null && periodHours > 0 ? periodHours : spanHours(entries);
 
+  const volumesOf = (direction) =>
+    entries.filter((e) => e.direction === direction).map((e) => num(e.volumeMl));
+  const intakeVolumes = volumesOf('intake');
+  const outputVolumes = volumesOf('output');
+  const incomplete = isChartIncomplete({ intakeVolumes, outputVolumes, weightKg, hoursObserved });
+
+  // Nothing recorded is not the same as no urine, so there is no rate yet.
+  const anyVolume = [...intakeVolumes, ...outputVolumes].some((v) => v !== null);
+
   const urineOutputRateMlPerKgPerHour =
-    weightKg !== null && weightKg > 0 && hoursObserved > 0
+    anyVolume && weightKg !== null && weightKg > 0 && hoursObserved > 0
       ? urineOutputMl / weightKg / hoursObserved
       : null;
 
@@ -115,8 +131,10 @@ function gradeFluidBalance(data) {
     urineOutputRateMlPerKgPerHour,
     hoursObserved,
     positiveThresholdMl,
-    negativeThresholdMl
+    negativeThresholdMl,
+    incomplete
   });
+  const provisional = incomplete && fluidStatus !== '';
 
   // Audit trail mirroring the grade_rule table.
   /** @type {FiredRule[]} */
@@ -136,13 +154,13 @@ function gradeFluidBalance(data) {
       category: 'urine-rate',
       description:
         urineOutputRateMlPerKgPerHour === null
-          ? 'Urine output rate not computable (weight or hours missing)'
+          ? 'Urine output rate not computable (weight, hours or volumes missing)'
           : `Urine output rate ${urineOutputRateMlPerKgPerHour.toFixed(2)} mL/kg/h`
     },
     {
       id: 'R-FLUID-STATUS-01',
       category: 'fluid-status',
-      description: `Fluid status: ${fluidStatusLabel(fluidStatus)}`
+      description: `Fluid status: ${fluidStatusText(fluidStatus, provisional)}`
     }
   ];
   for (const c of Object.keys(intakeByCategory)) {
@@ -174,6 +192,7 @@ function gradeFluidBalance(data) {
     positiveThresholdMl,
     negativeThresholdMl,
     fluidStatus,
+    provisional,
     firedRules
   };
 }

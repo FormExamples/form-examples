@@ -1,4 +1,4 @@
-<!ELEMENT fluoroscopy_test_request (id,created_at,updated_at,deleted_at,patient_id,clinician_id,status,site_name,setting,referral_date,requested_by_date,study_type,primary_indication,clinical_question,relevant_history,pregnancy_status,contrast_allergy,aspiration_risk,diabetes,urgency,ir_me_r_justification,supervising_consultant,requester_contact,notes)>
+<!ELEMENT fluoroscopy_test_request (id,created_at,updated_at,deleted_at,patient_id,clinician_id,status,site_name,setting,referral_date,requested_by_date,study_type,primary_indication,clinical_question,relevant_history,pregnancy_status,contrast_allergy,aspiration_risk,diabetes,screen_complete,urgency,ir_me_r_justification,supervising_consultant,requester_contact,notes)>
 <!ATTLIST fluoroscopy_test_request xmlns CDATA #FIXED "https://formexamples.github.io/fluoroscopy-test-request/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -19,6 +19,7 @@
 <!ELEMENT contrast_allergy (#PCDATA)>
 <!ELEMENT aspiration_risk (#PCDATA)>
 <!ELEMENT diabetes (#PCDATA)>
+<!ELEMENT screen_complete (#PCDATA)>
 <!ELEMENT urgency (#PCDATA)>
 <!ELEMENT ir_me_r_justification (#PCDATA)>
 <!ELEMENT supervising_consultant (#PCDATA)>

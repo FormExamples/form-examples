@@ -1,9 +1,16 @@
-import type { DMFTRule } from './types';
+import type { AssessmentData, DMFTCategory, DMFTRule } from './types';
+import { scoreDMFT } from './utils';
+
+/** True when the DMFT total is final and falls in the group. */
+function hasTotalIn(d: AssessmentData, category: DMFTCategory): boolean {
+  const { dmftScore, dmftCategory } = scoreDMFT(d.dmftAssessment);
+  return dmftScore !== null && dmftCategory === category;
+}
 
 /**
  * Declarative DMFT grading rules.
  * Each rule evaluates patient data and returns true if the condition is present.
- * The DMFT score is the sum of Decayed + Missing + Filled teeth (0-32).
+ * The DMFT score is the sum of Decayed + Missing + Filled teeth (0-28).
  * The category is determined by the score range.
  */
 export const dmftRules: DMFTRule[] = [
@@ -13,84 +20,42 @@ export const dmftRules: DMFTRule[] = [
     system: 'DMFT',
     description: 'Caries-free (DMFT = 0)',
     category: 'caries-free',
-    evaluate: (d) => {
-      const score = getDMFTScore(
-        d.dmftAssessment.decayedTeeth,
-        d.dmftAssessment.missingTeeth,
-        d.dmftAssessment.filledTeeth
-      );
-      return score === 0;
-    }
+    evaluate: (d) => hasTotalIn(d, 'caries-free')
   },
   {
     id: 'DMFT-002',
     system: 'DMFT',
     description: 'Very low caries experience (DMFT 1-5)',
     category: 'very-low',
-    evaluate: (d) => {
-      const score = getDMFTScore(
-        d.dmftAssessment.decayedTeeth,
-        d.dmftAssessment.missingTeeth,
-        d.dmftAssessment.filledTeeth
-      );
-      return score >= 1 && score <= 5;
-    }
+    evaluate: (d) => hasTotalIn(d, 'very-low')
   },
   {
     id: 'DMFT-003',
     system: 'DMFT',
     description: 'Low caries experience (DMFT 6-10)',
     category: 'low',
-    evaluate: (d) => {
-      const score = getDMFTScore(
-        d.dmftAssessment.decayedTeeth,
-        d.dmftAssessment.missingTeeth,
-        d.dmftAssessment.filledTeeth
-      );
-      return score >= 6 && score <= 10;
-    }
+    evaluate: (d) => hasTotalIn(d, 'low')
   },
   {
     id: 'DMFT-004',
     system: 'DMFT',
     description: 'Moderate caries experience (DMFT 11-15)',
     category: 'moderate',
-    evaluate: (d) => {
-      const score = getDMFTScore(
-        d.dmftAssessment.decayedTeeth,
-        d.dmftAssessment.missingTeeth,
-        d.dmftAssessment.filledTeeth
-      );
-      return score >= 11 && score <= 15;
-    }
+    evaluate: (d) => hasTotalIn(d, 'moderate')
   },
   {
     id: 'DMFT-005',
     system: 'DMFT',
     description: 'High caries experience (DMFT 16-20)',
     category: 'high',
-    evaluate: (d) => {
-      const score = getDMFTScore(
-        d.dmftAssessment.decayedTeeth,
-        d.dmftAssessment.missingTeeth,
-        d.dmftAssessment.filledTeeth
-      );
-      return score >= 16 && score <= 20;
-    }
+    evaluate: (d) => hasTotalIn(d, 'high')
   },
   {
     id: 'DMFT-006',
     system: 'DMFT',
     description: 'Very high caries experience (DMFT 21+)',
     category: 'very-high',
-    evaluate: (d) => {
-      const score = getDMFTScore(
-        d.dmftAssessment.decayedTeeth,
-        d.dmftAssessment.missingTeeth,
-        d.dmftAssessment.filledTeeth
-      );
-      return score >= 21;
-    }
+    evaluate: (d) => hasTotalIn(d, 'very-high')
   },
 
   // ─── PERIODONTAL ────────────────────────────────────────
@@ -190,12 +155,3 @@ export const dmftRules: DMFTRule[] = [
     evaluate: (d) => d.medicalHistory.radiationTherapyHeadNeck === 'yes'
   }
 ];
-
-/** Helper to calculate DMFT score from component counts. */
-function getDMFTScore(
-  decayed: number | null,
-  missing: number | null,
-  filled: number | null
-): number {
-  return (decayed ?? 0) + (missing ?? 0) + (filled ?? 0);
-}

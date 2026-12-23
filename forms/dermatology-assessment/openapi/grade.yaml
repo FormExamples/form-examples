@@ -315,9 +315,9 @@ components:
           format: uuid
           description: Foreign key to the parent assessment (unique, enforcing 1:1).
         dlqi_score:
-          type: integer
+          type: [integer, 'null']
           format: int32
-          description: Total DLQI score (0-30).
+          description: Total DLQI score (0-30). Null while an answer it needs is missing.
         impact_level:
           type: string
           enum:
@@ -326,7 +326,8 @@ components:
             - moderate
             - very_large
             - extremely_large
-          description: "DLQI impact classification: no_effect (0-1), small (2-5), moderate (6-10), very_large (11-20), extremely_large (21-30)."
+            - ""
+          description: "DLQI impact classification: no_effect (0-1), small (2-5), moderate (6-10), very_large (11-20), extremely_large (21-30). Empty while an answer it needs is missing."
         graded_at:
           type: string
           format: date-time
@@ -335,7 +336,6 @@ components:
         - created_at
         - updated_at
         - assessment_id
-        - dlqi_score
         - impact_level
         - graded_at
       description: Computed DLQI grading result for dermatology assessment. One-to-one child of assessment.

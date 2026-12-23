@@ -1,6 +1,11 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { axisStatusLabel, bmiCategory, calculateAge } from '#lib/engine/utils.js';
+import {
+  axisStatusLabel,
+  bmiCategory,
+  calculateAge,
+  overallStatusText
+} from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,7 +34,7 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `Overall endocrine status: ${axisStatusLabel(result.overallStatus)}`,
+        text: `Overall endocrine status: ${overallStatusText(result)}`,
         fontSize: 22,
         bold: true,
         alignment: 'center',
@@ -87,7 +92,7 @@ export function buildPdfDocument(
               ul: result.additionalFlags.map((f) => ({
                 text: `[${f.priority.toUpperCase()}] ${f.category}: ${f.message}`,
                 color:
-                  f.priority === 'urgent'
+                  f.priority === 'critical'
                     ? '#dc2626'
                     : f.priority === 'high'
                       ? '#d97706'

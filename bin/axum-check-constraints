@@ -22,10 +22,11 @@ A second migration, `20261107700000_length_constraints`, holds the lengths of
 `sql/`'s `VARCHAR(n)` and `CHAR(n)` columns as `char_length(column) <= n` checks,
 `NOT VALID` likewise, because the crates' columns were migrated without a length.
 
-A CHECK naming a column the crate's table lacks is skipped and counted. The tool
-reads only the migrations older than its own, so a column added later never
-rewrites a migration a database has already run: that column's CHECKs go in the
-migration that adds it (see bin/axum-sql-columns).
+A CHECK naming a column the crate's table lacks is skipped and counted.
+
+Both migrations are written once. A database may have run them, so they are left
+as they are when `sql/` changes: bin/axum-sql-constraints writes the difference as
+a new migration, and its --check compares the CHECKs.
 
 Usage:
   bin/axum-check-constraints <slug>...          # named forms
@@ -178,16 +179,18 @@ def length_migration(crate: Path) -> tuple[str, str, int]:
 
 
 def wanted_files(crate: Path) -> dict[Path, str]:
-    """Every file this tool owns in a crate, with its content."""
+    """Every file this tool owns in a crate, with its content. A migration already
+    there keeps its own."""
     up, down, _, _ = migration(crate)
     length_up, length_down, _ = length_migration(crate)
-    return {
+    files = {
         crate / "migrations" / f"{NAME}.up.sql": up,
         crate / "migrations" / f"{NAME}.down.sql": down,
         crate / "migrations" / f"{LENGTHS}.up.sql": length_up,
         crate / "migrations" / f"{LENGTHS}.down.sql": length_down,
-        crate / "build.rs": BUILD_RS,
     }
+    return {p: p.read_text() if p.is_file() else text for p, text in files.items()} \
+        | {crate / "build.rs": BUILD_RS}
 
 
 def main() -> int:

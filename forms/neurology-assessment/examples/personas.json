@@ -5,7 +5,7 @@
   "flagsArgs": [
     "state"
   ],
-  "note": "calculateNIHSS(data) returns { nihssScore, nihssSeverity, firedRules } — no flags — so this is a SPLIT engine: the oracle pins detectAdditionalFlags(state) as expected.additionalFlags with flagsArgs [\"state\"], mirroring form-app.js's `detectAdditionalFlags(state)`. The 15 NIHSS items are summed with `?? 0`, so an unanswered item scores 0 and a blank form scores 0 = 'No stroke symptoms'; firedRules lists only items > 0 in catalogue order NIHSS-1A,1B,1C,2,3,4,5A,5B,6A,6B,7,8,9,10,11. Severity: 0 'No stroke symptoms', 1-4 'Minor stroke', 5-15 'Moderate stroke', 16-20 'Moderate to severe stroke', 21-42 'Severe stroke' — the label is always stroke-worded even for a non-stroke referral such as an epilepsy review (QUIRK). Flags verified: FLAG-STROKE-001 needs consciousness >= 2, any motor limb >= 3, or language >= 2; FLAG-STROKE-002 onsetType 'sudden'; FLAG-SEIZURE-001 statusEpilepticus 'yes'; FLAG-ICP-001 consciousness >= 2 AND redFlagWorstEver 'yes'; FLAG-ICP-002 mriCtFinding 'mass' or 'haemorrhage'; FLAG-IMAGING-001 mriCtFinding 'haemorrhage' — so a haemorrhage fires BOTH ICP-002 and IMAGING-001 (double-flag QUIRK); FLAG-HEADACHE-001/-002/-003 read the red-flag yes/no fields without checking headachePresent (QUIRK); HEADACHE-002 needs fever AND neck stiffness both 'yes'; FLAG-ANTICOAG-001 medium; FLAG-COGNITIVE-001 orientation 'disoriented'; FLAG-COGNITIVE-002 mmseScore < 24 (24 exactly does not fire); FLAG-MOBILITY-001 gait 'ataxic' or 'unable'; FLAG-EEG-001 eegFinding 'epileptiform'; FLAG-DISABILITY-001 mrsScore >= 4; FLAG-DRIVING-001 drivingStatus 'not-driving-medical' (low). Flags are stable-sorted high > medium > low; FLAG-ANTICOAG-001 is pushed before the headache flags but sorts after them. Regenerate expected with: bin/test-personas neurology-assessment --update",
+  "note": "calculateNIHSS(data) returns { nihssScore, minimumScore, nihssSeverity, provisional, firedRules } — no flags — so this is a SPLIT engine: the oracle pins detectAdditionalFlags(state) as expected.additionalFlags with flagsArgs [\"state\"], mirroring form-app.js's `detectAdditionalFlags(state)`. An unscored item is null, never 0: the total is then null and 'No stroke symptoms' is withheld (''); firedRules lists only items > 0 in catalogue order NIHSS-1A,1B,1C,2,3,4,5A,5B,6A,6B,7,8,9,10,11. Severity: 0 'No stroke symptoms', 1-4 'Minor stroke', 5-15 'Moderate stroke', 16-20 'Moderate to severe stroke', 21-42 'Severe stroke' — the label is always stroke-worded even for a non-stroke referral such as an epilepsy review (QUIRK). Flags verified: FLAG-STROKE-001 needs consciousness >= 2, any motor limb >= 3, or language >= 2; FLAG-STROKE-002 onsetType 'sudden'; FLAG-SEIZURE-001 statusEpilepticus 'yes'; FLAG-ICP-001 consciousness >= 2 AND redFlagWorstEver 'yes'; FLAG-ICP-002 mriCtFinding 'mass' or 'haemorrhage'; FLAG-IMAGING-001 mriCtFinding 'haemorrhage' — so a haemorrhage fires BOTH ICP-002 and IMAGING-001 (double-flag QUIRK); FLAG-HEADACHE-001/-002/-003 read the red-flag yes/no fields without checking headachePresent (QUIRK); HEADACHE-002 needs fever AND neck stiffness both 'yes'; FLAG-ANTICOAG-001 medium; FLAG-COGNITIVE-001 orientation 'disoriented'; FLAG-COGNITIVE-002 mmseScore < 24 (24 exactly does not fire); FLAG-MOBILITY-001 gait 'ataxic' or 'unable'; FLAG-EEG-001 eegFinding 'epileptiform'; FLAG-DISABILITY-001 mrsScore >= 4; FLAG-DRIVING-001 drivingStatus 'not-driving-medical' (low). Flags are stable-sorted high > medium > low; FLAG-ANTICOAG-001 is pushed before the headache flags but sorts after them. Regenerate expected with: bin/test-personas neurology-assessment --update",
   "personas": [
     {
       "name": "Migraine follow-up, normal neurological examination",
@@ -143,7 +143,9 @@
       },
       "expected": {
         "nihssScore": 0,
+        "minimumScore": 0,
         "nihssSeverity": "No stroke symptoms",
+        "provisional": false,
         "firedRules": [],
         "additionalFlags": []
       }
@@ -289,7 +291,9 @@
       },
       "expected": {
         "nihssScore": 4,
+        "minimumScore": 4,
         "nihssSeverity": "Minor stroke",
+        "provisional": false,
         "firedRules": [
           {
             "id": "NIHSS-4",
@@ -473,7 +477,9 @@
       },
       "expected": {
         "nihssScore": 28,
+        "minimumScore": 28,
         "nihssSeverity": "Severe stroke",
+        "provisional": false,
         "firedRules": [
           {
             "id": "NIHSS-1A",
@@ -620,6 +626,554 @@
             "category": "Functional",
             "message": "Patient not driving due to medical reasons - DVLA notification may be required",
             "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Reference - coma, worked from the NIH Stroke Scale instructions",
+      "description": "Worked by hand: coma (item 1a = 3) automatically scores 2 for sensory and 3 for language; ataxia is absent (0) in a paralysed patient. With 1b 2, 1c 2, gaze 0, visual 3, facial 0, no movement in four limbs (4 x 4), dysarthria 2 and extinction 2 the total is 3+2+2+0+3+0+16+0+2+3+2+2 = 35, severe.",
+      "state": {
+        "demographics": {
+          "firstName": "Chloe",
+          "lastName": "Sandford",
+          "dateOfBirth": "1992-04-22",
+          "sex": "female",
+          "weight": 61,
+          "height": 167
+        },
+        "chiefComplaint": {
+          "primarySymptom": "Recurrent unilateral throbbing headache with visual aura",
+          "onsetDate": "2024-11-01",
+          "onsetType": "gradual",
+          "duration": "Episodes of 6-12 hours, 2-3 per month",
+          "progression": "improving",
+          "associatedSymptoms": "Photophobia, nausea",
+          "precipitatingEvent": "Sleep deprivation, missed meals"
+        },
+        "nihssAssessment": {
+          "consciousness": 3,
+          "consciousnessQuestions": 2,
+          "consciousnessCommands": 2,
+          "gaze": 0,
+          "visual": 3,
+          "facialPalsy": 0,
+          "motorLeftArm": 4,
+          "motorRightArm": 4,
+          "motorLeftLeg": 4,
+          "motorRightLeg": 4,
+          "limbAtaxia": 0,
+          "sensory": 2,
+          "language": 3,
+          "dysarthria": 2,
+          "extinctionInattention": 2
+        },
+        "headacheAssessment": {
+          "headachePresent": "yes",
+          "headacheType": "migraine",
+          "frequency": "2-3 per month",
+          "severity": 6,
+          "aura": "yes",
+          "auraDescription": "Scintillating scotoma lasting 20 minutes before headache",
+          "triggers": "Sleep deprivation, red wine",
+          "redFlagSuddenOnset": "no",
+          "redFlagWorstEver": "no",
+          "redFlagFever": "no",
+          "redFlagNeckStiffness": "no",
+          "redFlagNeurologicalDeficit": "no"
+        },
+        "seizureHistory": {
+          "seizureHistory": "no",
+          "seizureType": "",
+          "frequency": "",
+          "lastSeizureDate": "",
+          "triggers": "",
+          "aura": "",
+          "auraDescription": "",
+          "postIctalState": "",
+          "statusEpilepticus": "no"
+        },
+        "motorSensoryExam": {
+          "strengthUpperLeft": "5/5",
+          "strengthUpperRight": "5/5",
+          "strengthLowerLeft": "5/5",
+          "strengthLowerRight": "5/5",
+          "tone": "normal",
+          "reflexes": "normal",
+          "plantarResponseLeft": "flexor",
+          "plantarResponseRight": "flexor",
+          "sensation": "normal",
+          "sensationDetails": "",
+          "coordination": "yes",
+          "coordinationDetails": "",
+          "gait": "normal"
+        },
+        "cognitiveAssessment": {
+          "orientation": "fully-oriented",
+          "attentionNormal": "yes",
+          "memoryShortTerm": "yes",
+          "memoryLongTerm": "yes",
+          "languageNormal": "yes",
+          "languageDetails": "",
+          "visuospatialNormal": "yes",
+          "executiveFunctionNormal": "yes",
+          "mmseScore": 30
+        },
+        "currentMedications": {
+          "medications": [
+            {
+              "name": "Propranolol",
+              "dose": "40 mg",
+              "frequency": "twice daily"
+            },
+            {
+              "name": "Sumatriptan",
+              "dose": "50 mg",
+              "frequency": "as required"
+            }
+          ],
+          "anticonvulsants": "no",
+          "anticonvulsantDetails": "",
+          "migraineProphylaxis": "yes",
+          "migraineProphylaxisDetails": "Propranolol 40 mg BD since March 2026",
+          "neuropathicPainMeds": "no",
+          "neuropathicPainDetails": "",
+          "anticoagulants": "no",
+          "anticoagulantDetails": ""
+        },
+        "diagnosticResults": {
+          "mriCtPerformed": "yes",
+          "mriCtFinding": "normal",
+          "mriCtDetails": "MRI brain May 2026: normal",
+          "eegPerformed": "no",
+          "eegFinding": "",
+          "eegDetails": "",
+          "emgNcsPerformed": "no",
+          "emgNcsDetails": "",
+          "lumbarPuncturePerformed": "no",
+          "lumbarPunctureDetails": ""
+        },
+        "functionalSocial": {
+          "mrsScore": 0,
+          "drivingStatus": "driving",
+          "drivingRestrictionDetails": "",
+          "employmentStatus": "employed",
+          "employmentImpact": "Occasional day off during attacks",
+          "supportNeeds": "",
+          "livingSituation": "Lives with partner",
+          "carePlanRequired": "no"
+        }
+      },
+      "expected": {
+        "nihssScore": 35,
+        "minimumScore": 35,
+        "nihssSeverity": "Severe stroke",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "NIHSS-1A",
+            "category": "Consciousness",
+            "description": "Level of consciousness",
+            "score": 3
+          },
+          {
+            "id": "NIHSS-1B",
+            "category": "Consciousness",
+            "description": "LOC questions (month, age)",
+            "score": 2
+          },
+          {
+            "id": "NIHSS-1C",
+            "category": "Consciousness",
+            "description": "LOC commands (open/close eyes, grip/release)",
+            "score": 2
+          },
+          {
+            "id": "NIHSS-3",
+            "category": "Cranial Nerves",
+            "description": "Visual fields",
+            "score": 3
+          },
+          {
+            "id": "NIHSS-5A",
+            "category": "Motor",
+            "description": "Motor arm - left",
+            "score": 4
+          },
+          {
+            "id": "NIHSS-5B",
+            "category": "Motor",
+            "description": "Motor arm - right",
+            "score": 4
+          },
+          {
+            "id": "NIHSS-6A",
+            "category": "Motor",
+            "description": "Motor leg - left",
+            "score": 4
+          },
+          {
+            "id": "NIHSS-6B",
+            "category": "Motor",
+            "description": "Motor leg - right",
+            "score": 4
+          },
+          {
+            "id": "NIHSS-8",
+            "category": "Sensory",
+            "description": "Sensory",
+            "score": 2
+          },
+          {
+            "id": "NIHSS-9",
+            "category": "Language",
+            "description": "Best language (aphasia)",
+            "score": 3
+          },
+          {
+            "id": "NIHSS-10",
+            "category": "Language",
+            "description": "Dysarthria",
+            "score": 2
+          },
+          {
+            "id": "NIHSS-11",
+            "category": "Neglect",
+            "description": "Extinction and inattention",
+            "score": 2
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-STROKE-001",
+            "category": "Acute Stroke",
+            "message": "Significant neurological deficit detected - consider acute stroke pathway",
+            "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Incomplete - right arm not tested, moderate already reached",
+      "description": "Partly scored: left arm 4, left leg 3 and facial palsy 1 give 8 points; the right arm is blank. No total, but the moderate category is already reached.",
+      "state": {
+        "demographics": {
+          "firstName": "Chloe",
+          "lastName": "Sandford",
+          "dateOfBirth": "1992-04-22",
+          "sex": "female",
+          "weight": 61,
+          "height": 167
+        },
+        "chiefComplaint": {
+          "primarySymptom": "Recurrent unilateral throbbing headache with visual aura",
+          "onsetDate": "2024-11-01",
+          "onsetType": "gradual",
+          "duration": "Episodes of 6-12 hours, 2-3 per month",
+          "progression": "improving",
+          "associatedSymptoms": "Photophobia, nausea",
+          "precipitatingEvent": "Sleep deprivation, missed meals"
+        },
+        "nihssAssessment": {
+          "consciousness": 0,
+          "consciousnessQuestions": 0,
+          "consciousnessCommands": 0,
+          "gaze": 0,
+          "visual": 0,
+          "facialPalsy": 1,
+          "motorLeftArm": 4,
+          "motorRightArm": null,
+          "motorLeftLeg": 3,
+          "motorRightLeg": 0,
+          "limbAtaxia": 0,
+          "sensory": 0,
+          "language": 0,
+          "dysarthria": 0,
+          "extinctionInattention": 0
+        },
+        "headacheAssessment": {
+          "headachePresent": "yes",
+          "headacheType": "migraine",
+          "frequency": "2-3 per month",
+          "severity": 6,
+          "aura": "yes",
+          "auraDescription": "Scintillating scotoma lasting 20 minutes before headache",
+          "triggers": "Sleep deprivation, red wine",
+          "redFlagSuddenOnset": "no",
+          "redFlagWorstEver": "no",
+          "redFlagFever": "no",
+          "redFlagNeckStiffness": "no",
+          "redFlagNeurologicalDeficit": "no"
+        },
+        "seizureHistory": {
+          "seizureHistory": "no",
+          "seizureType": "",
+          "frequency": "",
+          "lastSeizureDate": "",
+          "triggers": "",
+          "aura": "",
+          "auraDescription": "",
+          "postIctalState": "",
+          "statusEpilepticus": "no"
+        },
+        "motorSensoryExam": {
+          "strengthUpperLeft": "5/5",
+          "strengthUpperRight": "5/5",
+          "strengthLowerLeft": "5/5",
+          "strengthLowerRight": "5/5",
+          "tone": "normal",
+          "reflexes": "normal",
+          "plantarResponseLeft": "flexor",
+          "plantarResponseRight": "flexor",
+          "sensation": "normal",
+          "sensationDetails": "",
+          "coordination": "yes",
+          "coordinationDetails": "",
+          "gait": "normal"
+        },
+        "cognitiveAssessment": {
+          "orientation": "fully-oriented",
+          "attentionNormal": "yes",
+          "memoryShortTerm": "yes",
+          "memoryLongTerm": "yes",
+          "languageNormal": "yes",
+          "languageDetails": "",
+          "visuospatialNormal": "yes",
+          "executiveFunctionNormal": "yes",
+          "mmseScore": 30
+        },
+        "currentMedications": {
+          "medications": [
+            {
+              "name": "Propranolol",
+              "dose": "40 mg",
+              "frequency": "twice daily"
+            },
+            {
+              "name": "Sumatriptan",
+              "dose": "50 mg",
+              "frequency": "as required"
+            }
+          ],
+          "anticonvulsants": "no",
+          "anticonvulsantDetails": "",
+          "migraineProphylaxis": "yes",
+          "migraineProphylaxisDetails": "Propranolol 40 mg BD since March 2026",
+          "neuropathicPainMeds": "no",
+          "neuropathicPainDetails": "",
+          "anticoagulants": "no",
+          "anticoagulantDetails": ""
+        },
+        "diagnosticResults": {
+          "mriCtPerformed": "yes",
+          "mriCtFinding": "normal",
+          "mriCtDetails": "MRI brain May 2026: normal",
+          "eegPerformed": "no",
+          "eegFinding": "",
+          "eegDetails": "",
+          "emgNcsPerformed": "no",
+          "emgNcsDetails": "",
+          "lumbarPuncturePerformed": "no",
+          "lumbarPunctureDetails": ""
+        },
+        "functionalSocial": {
+          "mrsScore": 0,
+          "drivingStatus": "driving",
+          "drivingRestrictionDetails": "",
+          "employmentStatus": "employed",
+          "employmentImpact": "Occasional day off during attacks",
+          "supportNeeds": "",
+          "livingSituation": "Lives with partner",
+          "carePlanRequired": "no"
+        }
+      },
+      "expected": {
+        "nihssScore": null,
+        "minimumScore": 8,
+        "nihssSeverity": "Moderate stroke",
+        "provisional": true,
+        "firedRules": [
+          {
+            "id": "NIHSS-4",
+            "category": "Cranial Nerves",
+            "description": "Facial palsy",
+            "score": 1
+          },
+          {
+            "id": "NIHSS-5A",
+            "category": "Motor",
+            "description": "Motor arm - left",
+            "score": 4
+          },
+          {
+            "id": "NIHSS-6A",
+            "category": "Motor",
+            "description": "Motor leg - left",
+            "score": 3
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-STROKE-001",
+            "category": "Acute Stroke",
+            "message": "Significant neurological deficit detected - consider acute stroke pathway",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-NIHSS-INCOMPLETE-001",
+            "category": "NIHSS",
+            "message": "NIHSS item(s) not scored: 5b - no total or \"No stroke symptoms\" result is given until every item is scored",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Incomplete - all zeros so far, language blank",
+      "description": "Partly scored: 14 items are 0 and language is blank, so \"No stroke symptoms\" is withheld.",
+      "state": {
+        "demographics": {
+          "firstName": "Chloe",
+          "lastName": "Sandford",
+          "dateOfBirth": "1992-04-22",
+          "sex": "female",
+          "weight": 61,
+          "height": 167
+        },
+        "chiefComplaint": {
+          "primarySymptom": "Recurrent unilateral throbbing headache with visual aura",
+          "onsetDate": "2024-11-01",
+          "onsetType": "gradual",
+          "duration": "Episodes of 6-12 hours, 2-3 per month",
+          "progression": "improving",
+          "associatedSymptoms": "Photophobia, nausea",
+          "precipitatingEvent": "Sleep deprivation, missed meals"
+        },
+        "nihssAssessment": {
+          "consciousness": 0,
+          "consciousnessQuestions": 0,
+          "consciousnessCommands": 0,
+          "gaze": 0,
+          "visual": 0,
+          "facialPalsy": 0,
+          "motorLeftArm": 0,
+          "motorRightArm": 0,
+          "motorLeftLeg": 0,
+          "motorRightLeg": 0,
+          "limbAtaxia": 0,
+          "sensory": 0,
+          "language": null,
+          "dysarthria": 0,
+          "extinctionInattention": 0
+        },
+        "headacheAssessment": {
+          "headachePresent": "yes",
+          "headacheType": "migraine",
+          "frequency": "2-3 per month",
+          "severity": 6,
+          "aura": "yes",
+          "auraDescription": "Scintillating scotoma lasting 20 minutes before headache",
+          "triggers": "Sleep deprivation, red wine",
+          "redFlagSuddenOnset": "no",
+          "redFlagWorstEver": "no",
+          "redFlagFever": "no",
+          "redFlagNeckStiffness": "no",
+          "redFlagNeurologicalDeficit": "no"
+        },
+        "seizureHistory": {
+          "seizureHistory": "no",
+          "seizureType": "",
+          "frequency": "",
+          "lastSeizureDate": "",
+          "triggers": "",
+          "aura": "",
+          "auraDescription": "",
+          "postIctalState": "",
+          "statusEpilepticus": "no"
+        },
+        "motorSensoryExam": {
+          "strengthUpperLeft": "5/5",
+          "strengthUpperRight": "5/5",
+          "strengthLowerLeft": "5/5",
+          "strengthLowerRight": "5/5",
+          "tone": "normal",
+          "reflexes": "normal",
+          "plantarResponseLeft": "flexor",
+          "plantarResponseRight": "flexor",
+          "sensation": "normal",
+          "sensationDetails": "",
+          "coordination": "yes",
+          "coordinationDetails": "",
+          "gait": "normal"
+        },
+        "cognitiveAssessment": {
+          "orientation": "fully-oriented",
+          "attentionNormal": "yes",
+          "memoryShortTerm": "yes",
+          "memoryLongTerm": "yes",
+          "languageNormal": "yes",
+          "languageDetails": "",
+          "visuospatialNormal": "yes",
+          "executiveFunctionNormal": "yes",
+          "mmseScore": 30
+        },
+        "currentMedications": {
+          "medications": [
+            {
+              "name": "Propranolol",
+              "dose": "40 mg",
+              "frequency": "twice daily"
+            },
+            {
+              "name": "Sumatriptan",
+              "dose": "50 mg",
+              "frequency": "as required"
+            }
+          ],
+          "anticonvulsants": "no",
+          "anticonvulsantDetails": "",
+          "migraineProphylaxis": "yes",
+          "migraineProphylaxisDetails": "Propranolol 40 mg BD since March 2026",
+          "neuropathicPainMeds": "no",
+          "neuropathicPainDetails": "",
+          "anticoagulants": "no",
+          "anticoagulantDetails": ""
+        },
+        "diagnosticResults": {
+          "mriCtPerformed": "yes",
+          "mriCtFinding": "normal",
+          "mriCtDetails": "MRI brain May 2026: normal",
+          "eegPerformed": "no",
+          "eegFinding": "",
+          "eegDetails": "",
+          "emgNcsPerformed": "no",
+          "emgNcsDetails": "",
+          "lumbarPuncturePerformed": "no",
+          "lumbarPunctureDetails": ""
+        },
+        "functionalSocial": {
+          "mrsScore": 0,
+          "drivingStatus": "driving",
+          "drivingRestrictionDetails": "",
+          "employmentStatus": "employed",
+          "employmentImpact": "Occasional day off during attacks",
+          "supportNeeds": "",
+          "livingSituation": "Lives with partner",
+          "carePlanRequired": "no"
+        }
+      },
+      "expected": {
+        "nihssScore": null,
+        "minimumScore": 0,
+        "nihssSeverity": "",
+        "provisional": false,
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-NIHSS-INCOMPLETE-001",
+            "category": "NIHSS",
+            "message": "NIHSS item(s) not scored: 9 - no total or \"No stroke symptoms\" result is given until every item is scored",
+            "priority": "medium"
           }
         ]
       }

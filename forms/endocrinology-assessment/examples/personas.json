@@ -8,8 +8,206 @@
   "note": "Realistic filled-in states in the endocrine axis-grading engine's shape; overall status is the most-severe axis. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading.",
   "personas": [
     {
-      "name": "euthyroid-normal",
-      "description": "Screening review with thyroid and glucose indices within reference range and no symptoms — every assessed axis normal: overall status Normal.",
+      "name": "all-axes-normal",
+      "description": "Every axis has its key items recorded and in range (morning cortisol 420 nmol/L is above the NICE NG243 threshold of 300): overall status Normal, no flags.",
+      "state": {
+        "demographics": {
+          "firstName": "Helen",
+          "lastName": "Barnes",
+          "dateOfBirth": "",
+          "sex": "female",
+          "weight": 68,
+          "height": 165,
+          "bmi": null,
+          "ethnicity": "white-british"
+        },
+        "presentingSymptoms": {
+          "fatigue": "no",
+          "weightChange": "",
+          "weightChangeDirection": "",
+          "heatIntolerance": "no",
+          "coldIntolerance": "no",
+          "palpitations": "no",
+          "tremor": "no",
+          "sweating": "",
+          "polyuria": "",
+          "polydipsia": "",
+          "mood": "",
+          "skinChanges": "",
+          "hairChanges": "",
+          "symptomDuration": "",
+          "otherSymptoms": ""
+        },
+        "thyroidAxis": {
+          "tsh": 2.1,
+          "ft4": 15,
+          "ft3": 5,
+          "antibodiesPositive": "no",
+          "goitre": "no",
+          "familyHistoryThyroid": "",
+          "thyroidNotes": ""
+        },
+        "adrenalAxis": {
+          "morningCortisol": 420,
+          "acth": null,
+          "aldosterone": null,
+          "renin": null,
+          "hyperpigmentation": "",
+          "cushingoidFeatures": "",
+          "posturalHypotension": "",
+          "adrenalNotes": ""
+        },
+        "glucoseMetabolism": {
+          "hba1c": 36,
+          "fastingGlucose": 5,
+          "randomGlucose": null,
+          "knownDiabetes": "no",
+          "diabetesType": "",
+          "hypoglycaemiaEpisodes": "",
+          "glucoseNotes": ""
+        },
+        "reproductiveAxis": {
+          "fsh": null,
+          "lh": null,
+          "testosterone": null,
+          "oestradiol": null,
+          "menstrualIrregularity": "no",
+          "infertility": "no",
+          "libidoChange": "no",
+          "galactorrhoea": "no",
+          "reproductiveNotes": ""
+        },
+        "pituitaryFunction": {
+          "prolactin": 210,
+          "igf1": null,
+          "growthHormone": null,
+          "headaches": "",
+          "visualDisturbance": "no",
+          "acromegalicFeatures": "",
+          "pituitaryImagingDone": "",
+          "pituitaryImagingFindings": "",
+          "pituitaryNotes": ""
+        },
+        "boneCalcium": {
+          "pth": null,
+          "vitaminD": null,
+          "calciumCorrected": 2.38,
+          "phosphate": null,
+          "fragilityFracture": "",
+          "bonePain": "",
+          "dexaScanDone": "",
+          "dexaResult": "",
+          "boneNotes": ""
+        },
+        "medicationsLifestyle": {
+          "currentMedications": [],
+          "steroidUse": "",
+          "steroidDetails": "",
+          "hormoneTherapy": "",
+          "hormoneTherapyDetails": "",
+          "smoking": "",
+          "alcoholUnits": "",
+          "exerciseLevel": "",
+          "dietPattern": "",
+          "familyHistoryEndocrine": ""
+        },
+        "clinicalImpression": {
+          "workingDiagnosis": "",
+          "differentialDiagnoses": "",
+          "investigationsRequested": "",
+          "managementPlan": "",
+          "followUpPlan": "",
+          "referralRequired": "",
+          "referralSpecialty": "",
+          "clinicianNotes": ""
+        }
+      },
+      "expected": {
+        "axisGrades": [
+          {
+            "axis": "Thyroid",
+            "status": "normal",
+            "rationale": "Indices within reference range.",
+            "contributingFindings": []
+          },
+          {
+            "axis": "Adrenal",
+            "status": "normal",
+            "rationale": "Indices within reference range.",
+            "contributingFindings": []
+          },
+          {
+            "axis": "Glucose",
+            "status": "normal",
+            "rationale": "Indices within reference range.",
+            "contributingFindings": []
+          },
+          {
+            "axis": "Reproductive",
+            "status": "normal",
+            "rationale": "Indices within reference range.",
+            "contributingFindings": []
+          },
+          {
+            "axis": "Pituitary",
+            "status": "normal",
+            "rationale": "Indices within reference range.",
+            "contributingFindings": []
+          },
+          {
+            "axis": "Bone & Calcium",
+            "status": "normal",
+            "rationale": "Indices within reference range.",
+            "contributingFindings": []
+          }
+        ],
+        "overallStatus": "normal",
+        "provisional": false,
+        "answeredCount": 6,
+        "firedRules": [
+          {
+            "id": "AXIS-THY",
+            "category": "Thyroid",
+            "description": "Thyroid axis grading from TSH/FT4/FT3 and clinical features.",
+            "status": "normal"
+          },
+          {
+            "id": "AXIS-ADR",
+            "category": "Adrenal",
+            "description": "Adrenal axis grading from cortisol/ACTH/aldosterone and clinical features.",
+            "status": "normal"
+          },
+          {
+            "id": "AXIS-GLU",
+            "category": "Glucose",
+            "description": "Glucose metabolism grading from HbA1c, fasting glucose, and history.",
+            "status": "normal"
+          },
+          {
+            "id": "AXIS-REP",
+            "category": "Reproductive",
+            "description": "Reproductive axis grading from gonadotropins, sex steroids, and history.",
+            "status": "normal"
+          },
+          {
+            "id": "AXIS-PIT",
+            "category": "Pituitary",
+            "description": "Pituitary grading from prolactin/IGF-1/GH and visual / mass effect features.",
+            "status": "normal"
+          },
+          {
+            "id": "AXIS-BON",
+            "category": "Bone & Calcium",
+            "description": "Bone and calcium grading from PTH, vitamin D, calcium, and skeletal events.",
+            "status": "normal"
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "two-axes-graded-withheld",
+      "description": "Partly answered: thyroid and glucose are in range but the other four axes have no results, so the overall status is withheld.",
       "state": {
         "demographics": {
           "firstName": "Helen",
@@ -133,8 +331,10 @@
           {
             "axis": "Adrenal",
             "status": "",
-            "rationale": "No data provided.",
-            "contributingFindings": []
+            "rationale": "Not graded: morning cortisol not recorded.",
+            "contributingFindings": [
+              "Not graded: morning cortisol not recorded."
+            ]
           },
           {
             "axis": "Glucose",
@@ -145,23 +345,30 @@
           {
             "axis": "Reproductive",
             "status": "",
-            "rationale": "No data provided.",
-            "contributingFindings": []
+            "rationale": "Not graded: menstrual irregularity, infertility, libido change, galactorrhoea not recorded.",
+            "contributingFindings": [
+              "Not graded: menstrual irregularity, infertility, libido change, galactorrhoea not recorded."
+            ]
           },
           {
             "axis": "Pituitary",
             "status": "",
-            "rationale": "No data provided.",
-            "contributingFindings": []
+            "rationale": "Not graded: prolactin, visual disturbance not recorded.",
+            "contributingFindings": [
+              "Not graded: prolactin, visual disturbance not recorded."
+            ]
           },
           {
             "axis": "Bone & Calcium",
             "status": "",
-            "rationale": "No data provided.",
-            "contributingFindings": []
+            "rationale": "Not graded: corrected calcium not recorded.",
+            "contributingFindings": [
+              "Not graded: corrected calcium not recorded."
+            ]
           }
         ],
-        "overallStatus": "normal",
+        "overallStatus": "",
+        "provisional": false,
         "answeredCount": 2,
         "firedRules": [
           {
@@ -177,12 +384,19 @@
             "status": "normal"
           }
         ],
-        "additionalFlags": []
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "Not graded: Adrenal, Reproductive, Pituitary, Bone & Calcium. The overall status covers the other axes only.",
+            "priority": "medium"
+          }
+        ]
       }
     },
     {
       "name": "type2-diabetes-moderate",
-      "description": "Sub-optimally controlled type 2 diabetes (HbA1c 62 mmol/mol, fasting glucose 8.4 mmol/L) with normal thyroid — worst axis is glucose at moderate: overall status Moderate.",
+      "description": "Sub-optimally controlled type 2 diabetes (HbA1c 62 mmol/mol, fasting glucose 8.4 mmol/L) with normal thyroid — worst axis is glucose at moderate: overall status at least Moderate (provisional, four axes not graded).",
       "state": {
         "demographics": {
           "firstName": "Raymond",
@@ -306,8 +520,10 @@
           {
             "axis": "Adrenal",
             "status": "",
-            "rationale": "No data provided.",
-            "contributingFindings": []
+            "rationale": "Not graded: morning cortisol not recorded.",
+            "contributingFindings": [
+              "Not graded: morning cortisol not recorded."
+            ]
           },
           {
             "axis": "Glucose",
@@ -321,23 +537,30 @@
           {
             "axis": "Reproductive",
             "status": "",
-            "rationale": "No data provided.",
-            "contributingFindings": []
+            "rationale": "Not graded: infertility, libido change, galactorrhoea not recorded.",
+            "contributingFindings": [
+              "Not graded: infertility, libido change, galactorrhoea not recorded."
+            ]
           },
           {
             "axis": "Pituitary",
             "status": "",
-            "rationale": "No data provided.",
-            "contributingFindings": []
+            "rationale": "Not graded: prolactin, visual disturbance not recorded.",
+            "contributingFindings": [
+              "Not graded: prolactin, visual disturbance not recorded."
+            ]
           },
           {
             "axis": "Bone & Calcium",
             "status": "",
-            "rationale": "No data provided.",
-            "contributingFindings": []
+            "rationale": "Not graded: corrected calcium not recorded.",
+            "contributingFindings": [
+              "Not graded: corrected calcium not recorded."
+            ]
           }
         ],
         "overallStatus": "moderate",
+        "provisional": true,
         "answeredCount": 2,
         "firedRules": [
           {
@@ -353,12 +576,19 @@
             "status": "moderate"
           }
         ],
-        "additionalFlags": []
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "Not graded: Adrenal, Reproductive, Pituitary, Bone & Calcium. The overall status covers the other axes only.",
+            "priority": "medium"
+          }
+        ]
       }
     },
     {
       "name": "overt-hypothyroid-severe",
-      "description": "Overt autoimmune hypothyroidism (TSH 48 mIU/L, low FT4, positive antibodies, goitre) with classic symptoms — thyroid axis severe: overall status Severe.",
+      "description": "Overt autoimmune hypothyroidism (TSH 48 mIU/L, low FT4, positive antibodies, goitre) with classic symptoms — thyroid axis severe: overall status at least Severe (provisional, five axes not graded).",
       "state": {
         "demographics": {
           "firstName": "Priya",
@@ -476,9 +706,9 @@
           {
             "axis": "Thyroid",
             "status": "severe",
-            "rationale": "TSH 48 mIU/L — overt hypothyroidism range. FT4 5 pmol/L — low. FT3 2.8 pmol/L — low. Positive thyroid autoantibodies. Goitre present on examination.",
+            "rationale": "TSH 48 mIU/L with low FT4 — overt hypothyroidism. FT4 5 pmol/L — low. FT3 2.8 pmol/L — low. Positive thyroid autoantibodies. Goitre present on examination.",
             "contributingFindings": [
-              "TSH 48 mIU/L — overt hypothyroidism range.",
+              "TSH 48 mIU/L with low FT4 — overt hypothyroidism.",
               "FT4 5 pmol/L — low.",
               "FT3 2.8 pmol/L — low.",
               "Positive thyroid autoantibodies.",
@@ -488,35 +718,46 @@
           {
             "axis": "Adrenal",
             "status": "",
-            "rationale": "No data provided.",
-            "contributingFindings": []
+            "rationale": "Not graded: morning cortisol not recorded.",
+            "contributingFindings": [
+              "Not graded: morning cortisol not recorded."
+            ]
           },
           {
             "axis": "Glucose",
             "status": "",
-            "rationale": "No data provided.",
-            "contributingFindings": []
+            "rationale": "Not graded: HbA1c or fasting glucose not recorded.",
+            "contributingFindings": [
+              "Not graded: HbA1c or fasting glucose not recorded."
+            ]
           },
           {
             "axis": "Reproductive",
             "status": "",
-            "rationale": "No data provided.",
-            "contributingFindings": []
+            "rationale": "Not graded: menstrual irregularity, infertility, libido change, galactorrhoea not recorded.",
+            "contributingFindings": [
+              "Not graded: menstrual irregularity, infertility, libido change, galactorrhoea not recorded."
+            ]
           },
           {
             "axis": "Pituitary",
             "status": "",
-            "rationale": "No data provided.",
-            "contributingFindings": []
+            "rationale": "Not graded: prolactin, visual disturbance not recorded.",
+            "contributingFindings": [
+              "Not graded: prolactin, visual disturbance not recorded."
+            ]
           },
           {
             "axis": "Bone & Calcium",
             "status": "",
-            "rationale": "No data provided.",
-            "contributingFindings": []
+            "rationale": "Not graded: corrected calcium not recorded.",
+            "contributingFindings": [
+              "Not graded: corrected calcium not recorded."
+            ]
           }
         ],
         "overallStatus": "severe",
+        "provisional": true,
         "answeredCount": 1,
         "firedRules": [
           {
@@ -530,7 +771,7 @@
           {
             "id": "FLAG-THY-002",
             "category": "Thyroid",
-            "message": "TSH 48 mIU/L — overt hypothyroidism; commence levothyroxine titration.",
+            "message": "TSH 48 mIU/L — low FT4 confirms overt hypothyroidism; offer levothyroxine and titrate.",
             "priority": "high"
           },
           {
@@ -538,6 +779,426 @@
             "category": "Thyroid",
             "message": "Positive thyroid autoantibodies — autoimmune thyroid disease likely.",
             "priority": "medium"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "Not graded: Adrenal, Glucose, Reproductive, Pituitary, Bone & Calcium. The overall status covers the other axes only.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "published-cortisol-120-suspected-insufficiency",
+      "description": "NICE NG243 reference case: morning cortisol 120 nmol/L is below 150, so adrenal insufficiency is suspected (adrenal axis severe, FLAG-ADR-001); every other axis normal.",
+      "state": {
+        "demographics": {
+          "firstName": "Helen",
+          "lastName": "Barnes",
+          "dateOfBirth": "",
+          "sex": "female",
+          "weight": 68,
+          "height": 165,
+          "bmi": null,
+          "ethnicity": "white-british"
+        },
+        "presentingSymptoms": {
+          "fatigue": "no",
+          "weightChange": "",
+          "weightChangeDirection": "",
+          "heatIntolerance": "no",
+          "coldIntolerance": "no",
+          "palpitations": "no",
+          "tremor": "no",
+          "sweating": "",
+          "polyuria": "",
+          "polydipsia": "",
+          "mood": "",
+          "skinChanges": "",
+          "hairChanges": "",
+          "symptomDuration": "",
+          "otherSymptoms": ""
+        },
+        "thyroidAxis": {
+          "tsh": 2.1,
+          "ft4": 15,
+          "ft3": 5,
+          "antibodiesPositive": "no",
+          "goitre": "no",
+          "familyHistoryThyroid": "",
+          "thyroidNotes": ""
+        },
+        "adrenalAxis": {
+          "morningCortisol": 120,
+          "acth": null,
+          "aldosterone": null,
+          "renin": null,
+          "hyperpigmentation": "",
+          "cushingoidFeatures": "",
+          "posturalHypotension": "",
+          "adrenalNotes": ""
+        },
+        "glucoseMetabolism": {
+          "hba1c": 36,
+          "fastingGlucose": 5,
+          "randomGlucose": null,
+          "knownDiabetes": "no",
+          "diabetesType": "",
+          "hypoglycaemiaEpisodes": "",
+          "glucoseNotes": ""
+        },
+        "reproductiveAxis": {
+          "fsh": null,
+          "lh": null,
+          "testosterone": null,
+          "oestradiol": null,
+          "menstrualIrregularity": "no",
+          "infertility": "no",
+          "libidoChange": "no",
+          "galactorrhoea": "no",
+          "reproductiveNotes": ""
+        },
+        "pituitaryFunction": {
+          "prolactin": 210,
+          "igf1": null,
+          "growthHormone": null,
+          "headaches": "",
+          "visualDisturbance": "no",
+          "acromegalicFeatures": "",
+          "pituitaryImagingDone": "",
+          "pituitaryImagingFindings": "",
+          "pituitaryNotes": ""
+        },
+        "boneCalcium": {
+          "pth": null,
+          "vitaminD": null,
+          "calciumCorrected": 2.38,
+          "phosphate": null,
+          "fragilityFracture": "",
+          "bonePain": "",
+          "dexaScanDone": "",
+          "dexaResult": "",
+          "boneNotes": ""
+        },
+        "medicationsLifestyle": {
+          "currentMedications": [],
+          "steroidUse": "",
+          "steroidDetails": "",
+          "hormoneTherapy": "",
+          "hormoneTherapyDetails": "",
+          "smoking": "",
+          "alcoholUnits": "",
+          "exerciseLevel": "",
+          "dietPattern": "",
+          "familyHistoryEndocrine": ""
+        },
+        "clinicalImpression": {
+          "workingDiagnosis": "",
+          "differentialDiagnoses": "",
+          "investigationsRequested": "",
+          "managementPlan": "",
+          "followUpPlan": "",
+          "referralRequired": "",
+          "referralSpecialty": "",
+          "clinicianNotes": ""
+        }
+      },
+      "expected": {
+        "axisGrades": [
+          {
+            "axis": "Thyroid",
+            "status": "normal",
+            "rationale": "Indices within reference range.",
+            "contributingFindings": []
+          },
+          {
+            "axis": "Adrenal",
+            "status": "severe",
+            "rationale": "Morning cortisol 120 nmol/L — adrenal insufficiency suspected.",
+            "contributingFindings": [
+              "Morning cortisol 120 nmol/L — adrenal insufficiency suspected."
+            ]
+          },
+          {
+            "axis": "Glucose",
+            "status": "normal",
+            "rationale": "Indices within reference range.",
+            "contributingFindings": []
+          },
+          {
+            "axis": "Reproductive",
+            "status": "normal",
+            "rationale": "Indices within reference range.",
+            "contributingFindings": []
+          },
+          {
+            "axis": "Pituitary",
+            "status": "normal",
+            "rationale": "Indices within reference range.",
+            "contributingFindings": []
+          },
+          {
+            "axis": "Bone & Calcium",
+            "status": "normal",
+            "rationale": "Indices within reference range.",
+            "contributingFindings": []
+          }
+        ],
+        "overallStatus": "severe",
+        "provisional": false,
+        "answeredCount": 6,
+        "firedRules": [
+          {
+            "id": "AXIS-THY",
+            "category": "Thyroid",
+            "description": "Thyroid axis grading from TSH/FT4/FT3 and clinical features.",
+            "status": "normal"
+          },
+          {
+            "id": "AXIS-ADR",
+            "category": "Adrenal",
+            "description": "Adrenal axis grading from cortisol/ACTH/aldosterone and clinical features.",
+            "status": "severe"
+          },
+          {
+            "id": "AXIS-GLU",
+            "category": "Glucose",
+            "description": "Glucose metabolism grading from HbA1c, fasting glucose, and history.",
+            "status": "normal"
+          },
+          {
+            "id": "AXIS-REP",
+            "category": "Reproductive",
+            "description": "Reproductive axis grading from gonadotropins, sex steroids, and history.",
+            "status": "normal"
+          },
+          {
+            "id": "AXIS-PIT",
+            "category": "Pituitary",
+            "description": "Pituitary grading from prolactin/IGF-1/GH and visual / mass effect features.",
+            "status": "normal"
+          },
+          {
+            "id": "AXIS-BON",
+            "category": "Bone & Calcium",
+            "description": "Bone and calcium grading from PTH, vitamin D, calcium, and skeletal events.",
+            "status": "normal"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-ADR-001",
+            "category": "Adrenal",
+            "message": "Morning cortisol 120 nmol/L — adrenal insufficiency suspected; refer to endocrinology and arrange short Synacthen test.",
+            "priority": "critical"
+          }
+        ]
+      }
+    },
+    {
+      "name": "published-tsh-14-normal-ft4-subclinical",
+      "description": "NICE NG145 reference case: TSH 14 mIU/L with FT4 15 pmol/L (in range) is subclinical hypothyroidism on one result; the flag asks for a repeat after 3 months, not for treatment.",
+      "state": {
+        "demographics": {
+          "firstName": "Helen",
+          "lastName": "Barnes",
+          "dateOfBirth": "",
+          "sex": "female",
+          "weight": 68,
+          "height": 165,
+          "bmi": null,
+          "ethnicity": "white-british"
+        },
+        "presentingSymptoms": {
+          "fatigue": "no",
+          "weightChange": "",
+          "weightChangeDirection": "",
+          "heatIntolerance": "no",
+          "coldIntolerance": "no",
+          "palpitations": "no",
+          "tremor": "no",
+          "sweating": "",
+          "polyuria": "",
+          "polydipsia": "",
+          "mood": "",
+          "skinChanges": "",
+          "hairChanges": "",
+          "symptomDuration": "",
+          "otherSymptoms": ""
+        },
+        "thyroidAxis": {
+          "tsh": 14,
+          "ft4": 15,
+          "ft3": 5,
+          "antibodiesPositive": "no",
+          "goitre": "no",
+          "familyHistoryThyroid": "",
+          "thyroidNotes": ""
+        },
+        "adrenalAxis": {
+          "morningCortisol": 420,
+          "acth": null,
+          "aldosterone": null,
+          "renin": null,
+          "hyperpigmentation": "",
+          "cushingoidFeatures": "",
+          "posturalHypotension": "",
+          "adrenalNotes": ""
+        },
+        "glucoseMetabolism": {
+          "hba1c": 36,
+          "fastingGlucose": 5,
+          "randomGlucose": null,
+          "knownDiabetes": "no",
+          "diabetesType": "",
+          "hypoglycaemiaEpisodes": "",
+          "glucoseNotes": ""
+        },
+        "reproductiveAxis": {
+          "fsh": null,
+          "lh": null,
+          "testosterone": null,
+          "oestradiol": null,
+          "menstrualIrregularity": "no",
+          "infertility": "no",
+          "libidoChange": "no",
+          "galactorrhoea": "no",
+          "reproductiveNotes": ""
+        },
+        "pituitaryFunction": {
+          "prolactin": 210,
+          "igf1": null,
+          "growthHormone": null,
+          "headaches": "",
+          "visualDisturbance": "no",
+          "acromegalicFeatures": "",
+          "pituitaryImagingDone": "",
+          "pituitaryImagingFindings": "",
+          "pituitaryNotes": ""
+        },
+        "boneCalcium": {
+          "pth": null,
+          "vitaminD": null,
+          "calciumCorrected": 2.38,
+          "phosphate": null,
+          "fragilityFracture": "",
+          "bonePain": "",
+          "dexaScanDone": "",
+          "dexaResult": "",
+          "boneNotes": ""
+        },
+        "medicationsLifestyle": {
+          "currentMedications": [],
+          "steroidUse": "",
+          "steroidDetails": "",
+          "hormoneTherapy": "",
+          "hormoneTherapyDetails": "",
+          "smoking": "",
+          "alcoholUnits": "",
+          "exerciseLevel": "",
+          "dietPattern": "",
+          "familyHistoryEndocrine": ""
+        },
+        "clinicalImpression": {
+          "workingDiagnosis": "",
+          "differentialDiagnoses": "",
+          "investigationsRequested": "",
+          "managementPlan": "",
+          "followUpPlan": "",
+          "referralRequired": "",
+          "referralSpecialty": "",
+          "clinicianNotes": ""
+        }
+      },
+      "expected": {
+        "axisGrades": [
+          {
+            "axis": "Thyroid",
+            "status": "subclinical",
+            "rationale": "TSH 14 mIU/L with FT4 not low — subclinical hypothyroidism range.",
+            "contributingFindings": [
+              "TSH 14 mIU/L with FT4 not low — subclinical hypothyroidism range."
+            ]
+          },
+          {
+            "axis": "Adrenal",
+            "status": "normal",
+            "rationale": "Indices within reference range.",
+            "contributingFindings": []
+          },
+          {
+            "axis": "Glucose",
+            "status": "normal",
+            "rationale": "Indices within reference range.",
+            "contributingFindings": []
+          },
+          {
+            "axis": "Reproductive",
+            "status": "normal",
+            "rationale": "Indices within reference range.",
+            "contributingFindings": []
+          },
+          {
+            "axis": "Pituitary",
+            "status": "normal",
+            "rationale": "Indices within reference range.",
+            "contributingFindings": []
+          },
+          {
+            "axis": "Bone & Calcium",
+            "status": "normal",
+            "rationale": "Indices within reference range.",
+            "contributingFindings": []
+          }
+        ],
+        "overallStatus": "subclinical",
+        "provisional": false,
+        "answeredCount": 6,
+        "firedRules": [
+          {
+            "id": "AXIS-THY",
+            "category": "Thyroid",
+            "description": "Thyroid axis grading from TSH/FT4/FT3 and clinical features.",
+            "status": "subclinical"
+          },
+          {
+            "id": "AXIS-ADR",
+            "category": "Adrenal",
+            "description": "Adrenal axis grading from cortisol/ACTH/aldosterone and clinical features.",
+            "status": "normal"
+          },
+          {
+            "id": "AXIS-GLU",
+            "category": "Glucose",
+            "description": "Glucose metabolism grading from HbA1c, fasting glucose, and history.",
+            "status": "normal"
+          },
+          {
+            "id": "AXIS-REP",
+            "category": "Reproductive",
+            "description": "Reproductive axis grading from gonadotropins, sex steroids, and history.",
+            "status": "normal"
+          },
+          {
+            "id": "AXIS-PIT",
+            "category": "Pituitary",
+            "description": "Pituitary grading from prolactin/IGF-1/GH and visual / mass effect features.",
+            "status": "normal"
+          },
+          {
+            "id": "AXIS-BON",
+            "category": "Bone & Calcium",
+            "description": "Bone and calcium grading from PTH, vitamin D, calcium, and skeletal events.",
+            "status": "normal"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-THY-002",
+            "category": "Thyroid",
+            "message": "TSH 14 mIU/L — FT4 not low, so subclinical; repeat after 3 months and consider levothyroxine only if TSH is still 10 or higher.",
+            "priority": "high"
           }
         ]
       }

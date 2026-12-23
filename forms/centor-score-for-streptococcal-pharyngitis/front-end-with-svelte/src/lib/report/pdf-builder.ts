@@ -1,7 +1,8 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  riskBandLabel,
+  gradedBandLabel,
+  totalLabel,
   priorityLabel,
   careSettingLabel,
   clinicianRoleLabel,
@@ -43,14 +44,14 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `Modified McIsaac score: ${result.mcIsaacScore}`,
+        text: `Modified McIsaac score: ${totalLabel(result.mcIsaacScore, result.complete)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `Centor total ${result.centorScore} of 4 · ${riskBandLabel(result.riskBand)}`,
+        text: `Centor total ${result.centorScore ?? '—'} of 4 · ${gradedBandLabel(result.riskBand, result.complete)}`,
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -114,22 +115,22 @@ export function buildPdfDocument(
             [
               { text: 'Tonsillar exudate or swelling', fontSize: 9 },
               { text: yesNo(data.exudate.tonsillarExudate), fontSize: 9 },
-              { text: String(result.tonsillarExudatePoint), fontSize: 9, bold: true }
+              { text: String(result.tonsillarExudatePoint ?? '—'), fontSize: 9, bold: true }
             ],
             [
               { text: 'Tender anterior cervical nodes', fontSize: 9 },
               { text: yesNo(data.nodes.tenderAnteriorCervicalNodes), fontSize: 9 },
-              { text: String(result.tenderNodesPoint), fontSize: 9, bold: true }
+              { text: String(result.tenderNodesPoint ?? '—'), fontSize: 9, bold: true }
             ],
             [
               { text: 'Fever (> 38 °C or history)', fontSize: 9 },
               { text: feverValue, fontSize: 9 },
-              { text: String(result.feverPoint), fontSize: 9, bold: true }
+              { text: String(result.feverPoint ?? '—'), fontSize: 9, bold: true }
             ],
             [
               { text: 'Cough absent', fontSize: 9 },
               { text: yesNo(data.cough.absenceOfCough), fontSize: 9 },
-              { text: String(result.coughAbsentPoint), fontSize: 9, bold: true }
+              { text: String(result.coughAbsentPoint ?? '—'), fontSize: 9, bold: true }
             ]
           ]
         },

@@ -104,18 +104,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:contraception-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:contraception-assessment",
                   "code": "name",
                   "display": "Name"
                 }
@@ -271,7 +259,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Contraception Assessment grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Overall Highest Ukmec Category: 1; Ukmec Cocp: 1; Ukmec Pop: 1; Ukmec Patch: 1; Ukmec Ring: 1; Ukmec Injection: 1; Ukmec Implant: 1; Ukmec Cu Iud: 1; Ukmec Lng Ius: 1; Ukmec Condom Male: 1; Ukmec Condom Female: 1; Ukmec Diaphragm: 1"
+        "summary": "Overall Highest Ukmec Category: 1; Ukmec Cocp: 1; Ukmec Pop: 1; Ukmec Patch: 1; Ukmec Ring: 1; Ukmec Injection: 1; Ukmec Implant: 1; Ukmec Cu Iud: 1; Ukmec Lng Ius: 1; Ukmec Condom Male: 1; Ukmec Condom Female: 1; Ukmec Diaphragm: 1"
       }
     },
     {

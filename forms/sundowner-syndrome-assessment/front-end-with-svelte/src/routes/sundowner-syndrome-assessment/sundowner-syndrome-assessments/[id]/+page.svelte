@@ -74,7 +74,7 @@
     {isNew ? 'New sundowner syndrome assessment' : `Sundowner syndrome assessment ${id}`}
   </h1>
   <p class="mt-1 text-sm text-base-content/70">
-    Complete the ten sections; the CMAI / NPI totals and severity band are computed on submit.
+    Complete the ten sections; the CMAI / NPI totals and CMAI band are computed on submit.
   </p>
   <Progress label="Assessment sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
   <StepList label="Assessment sections" current={TOTAL_STEPS}>

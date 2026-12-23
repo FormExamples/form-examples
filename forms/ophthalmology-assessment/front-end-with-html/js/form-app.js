@@ -1481,7 +1481,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { vaGrade, firedRules, additionalFlags, timestamp } = lastResult;
+  const { vaGrade, provisional, firedRules, additionalFlags, timestamp } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1529,10 +1529,10 @@ function renderReport() {
         <p class="muted">Generated ${esc(new Date(timestamp).toLocaleString())}</p>
       </header>
 
-      <h3>Visual Acuity Grade</h3>
+      <h3>Vision Grade</h3>
       <p class="va-summary">
-        <span class="va-badge ${vaGradeClass(vaGrade)}">${esc(vaGrade.toUpperCase())}</span>
-        <span class="va-grade-label">${esc(vaGradeLabel(vaGrade))}</span>
+        <span class="va-badge ${vaGradeClass(vaGrade)}">${esc((vaGrade || 'incomplete').toUpperCase())}</span>
+        <span class="va-grade-label">${provisional ? 'At least ' : ''}${esc(vaGradeLabel(vaGrade))}</span>
       </p>
       <p class="muted">Based on the worst-grade rule that fired across visual acuity, IOP, optic disc, macula, visual field, pupil, segment, systemic and functional categories.</p>
 
@@ -1555,10 +1555,11 @@ function renderReport() {
 function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
-  const { vaGrade, firedRules } = calculateVisualAcuityGrade(state);
+  const { vaGrade, provisional, firedRules } = calculateVisualAcuityGrade(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
     vaGrade,
+    provisional,
     firedRules,
     additionalFlags,
     timestamp: new Date().toISOString()

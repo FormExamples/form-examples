@@ -9,7 +9,7 @@
  * NICE CG156 fertility-concern bands — match the strings emitted by the
  * scoring engine. Used both as filter values and as the badge label.
  *
- * @typedef {'Low' | 'Moderate' | 'High'} ConcernLevel
+ * @typedef {'Low' | 'Moderate' | 'High' | ''} ConcernLevel
  */
 
 /**
@@ -40,7 +40,7 @@
  * @property {CycleRegularity} cycleRegularity - Menstrual-cycle regularity
  * @property {OvarianReserve} ovarianReserve   - Ovarian-reserve band (AMH/AFC)
  * @property {boolean} semenAnalysisAbnormal   - True when partner semen analysis is abnormal (WHO 2021)
- * @property {ConcernLevel} concernLevel       - Overall NICE CG156 concern band
+ * @property {ConcernLevel} concernLevel       - Overall concern band; '' when incomplete
  */
 
 /**

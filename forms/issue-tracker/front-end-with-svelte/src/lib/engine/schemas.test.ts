@@ -71,9 +71,9 @@ describe('issueTrackerAssessmentSchema', () => {
     expect(a.cc).toBeDefined();
     expect(a.scores.scoreBySeverityOfImpact).toBeNull();
     expect(a.scores.scoreByFailureCondition).toBe('');
-    // And the parsed default still grades cleanly.
+    // And the parsed default grades without a reassuring priority.
     const r = gradeIssue(a);
-    expect(r.compositePriority).toBe('low');
+    expect(r.compositePriority).toBe('');
   });
 
   it('rejects an unknown issue category enum', () => {

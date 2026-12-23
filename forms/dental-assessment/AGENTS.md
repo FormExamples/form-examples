@@ -14,12 +14,16 @@ Oral health evaluation using the DMFT (Decayed, Missing, Filled Teeth) Index wit
 ## Scoring system
 
 - **Instrument**: DMFT (Decayed, Missing, Filled Teeth) Index
-- **Range**: 0-28 (for permanent teeth)
-- **Categories**:
+- **Range**: 0-28 (permanent teeth, third molars excluded)
+- **Counts**:
   - D: Number of decayed teeth
-  - M: Number of missing teeth
+  - M: Number of teeth missing because of caries
   - F: Number of filled teeth
   - Total DMFT: Sum of D + M + F
+- **Caries-experience groups**: caries-free 0, very low 1-5, low 6-10, moderate
+  11-15, high 16-20, very high 21-28. These are this form's own. The WHO levels
+  apply to the mean DMFT of a population, not to one patient. DMFT measures past
+  and present caries, not the risk of new caries
 - **Engine files**: `types.ts`, `dmft-grader.ts`, `flagged-issues.ts`, `utils.ts`
 - **Test file**: `dmft-grader.test.ts`
 

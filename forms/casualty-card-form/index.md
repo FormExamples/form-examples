@@ -6,7 +6,7 @@ A clinical document used in Emergency Departments (ED) and Minor Injury Units (M
 
 - 14-step questionnaire wizard
 - NEWS2 auto-calculation (National Early Warning Score 2)
-- Safety flag detection (11 clinical alerts)
+- Safety flag detection (13 clinical alerts and an incomplete-NEWS2 notice)
 - Report generation
 
 ## Directory Structure

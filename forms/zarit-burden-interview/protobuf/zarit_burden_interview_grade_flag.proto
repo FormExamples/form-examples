@@ -11,7 +11,9 @@ enum ZaritBurdenInterviewGradeFlagCategoryEnum {
   CATEGORY_CARER_SUPPORT_RESPITE = 2;  // carer-support-respite
   CATEGORY_CARER_MENTAL_HEALTH_SCREEN = 3;  // carer-mental-health-screen
   CATEGORY_INCOMPLETE = 4;  // incomplete
-  CATEGORY_OTHER = 5;  // other
+  CATEGORY_MODERATE_TO_SEVERE_BURDEN = 5;  // moderate-to-severe-burden
+  CATEGORY_HIGH_GLOBAL_BURDEN = 6;  // high-global-burden
+  CATEGORY_OTHER = 7;  // other
 }
 
 enum ZaritBurdenInterviewGradeFlagPriorityEnum {

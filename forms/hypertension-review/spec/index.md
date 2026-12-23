@@ -94,55 +94,56 @@ A single logical review record. Fields default to `''` (text/enum) or `null`
 
 Pure function, no I/O.
 
-### 4.1 Target selection (NICE NG136)
+### 4.1 Target selection (NICE NG136 tables 1 and 2)
 
-```
-clinicTarget = { systolic: 140, diastolic: 90 }             // default, age < 80
-if ageBand == '>=80'                    -> { 150, 90 }
-if type2Diabetes == 'yes'               -> { 140, 90 }
-if chronicKidneyDisease == 'yes'
-   && (type2Diabetes == 'yes' || urineAcr >= 70) -> { 130, 80 }   // tightest target wins
-homeTarget = { systolic: clinicTarget.systolic - 5, diastolic: clinicTarget.diastolic - 5 }
-```
+| Person | Clinic target | Home or ambulatory target |
+| --- | --- | --- |
+| Under 80, with or without type 2 diabetes | below 140/90 | below 135/85 |
+| 80 and over, with or without type 2 diabetes | below 150/90 | below 145/85 |
+| CKD with urine ACR under 70 mg/mmol, any age | below 140/90 | below 135/85 |
+| CKD with urine ACR 70 mg/mmol or more, any age | below 130/80 | below 125/75 |
 
-The tightest applicable target wins. `bpTarget` records both the clinic and
-home/ambulatory target and the group that selected it.
+Type 2 diabetes does not change the target. The home or ambulatory target is 5 mmHg
+lower than the clinic target (NG136 1.4.22). The home figures for CKD apply the same
+5 mmHg difference; NICE does not print them.
+
+`bpTarget` holds both targets and the group that selected them. An unanswered age counts
+as under 80 and unanswered CKD as none, and the group text then says "provisional" and
+names what is missing.
 
 ### 4.2 Control class
 
-```
-severe = clinicSystolic != null && clinicDiastolic != null
-         && (clinicSystolic >= 180 || clinicDiastolic >= 120)
+Every NICE target means "below", so a value equal to the target is uncontrolled:
+140/90 is not controlled.
 
-// primary reading: home/ambulatory if present, else clinic
-if home readings present -> compare (homeSystolic, homeDiastolic) to homeTarget
-else                     -> compare (clinicSystolic, clinicDiastolic) to clinicTarget
+1. Clinic systolic 180 or more, **or** clinic diastolic 120 or more: `severe-uncontrolled`.
+   One value is enough; the other may be blank.
+2. Otherwise the home or ambulatory reading decides if both its values are recorded, else
+   the clinic reading, else a part-recorded home reading.
+3. Either value at or above the loosest target that the unanswered questions still allow:
+   `uncontrolled`.
+4. Both values below the tightest target still possible: `controlled`.
+5. Anything else: `''`, shown as "Incomplete", with the flag `F-INCOMPLETE-001`.
 
-aboveTarget = primarySystolic > target.systolic || primaryDiastolic > target.diastolic
-
-controlClass = severe        ? 'severe-uncontrolled'
-             : aboveTarget    ? 'uncontrolled'
-             : 'controlled'
-```
-
-`controlStatus` bundles `controlClass`, `bpTarget`, the primary reading source
-(`home` | `clinic`), and `hypertensionStage`.
+The questions that can move the target are age band, CKD, and urine ACR unless CKD is
+"no".
 
 ### 4.3 Hypertension stage (raw readings)
 
 ```
 stage3 = clinicSystolic >= 180 || clinicDiastolic >= 120
-stage2 = clinic >= 160/100 && home >= 150/95
+stage2 = clinic >= 160/100 && home >= 150/95     // either value of a pair is enough
 stage1 = clinic >= 140/90  && home >= 135/85
-hypertensionStage = stage3 ? 'stage-3-severe' : stage2 ? 'stage-2' : stage1 ? 'stage-1' : 'none'
 ```
 
-Where a home reading is absent, staging falls back to the clinic reading only.
+Where only one of the clinic and home readings is present, it is used alone. `none` needs
+a complete reading (both values) below stage 1. With no such reading the stage is `''`,
+shown as "Incomplete".
 
 ### 4.4 Review status (completeness)
 
 ```
-hasBp        = clinic or home readings present
+hasBp        = a clinic or home reading with both values
 coreComplete = medication & adherence, U&E, HbA1c, lipids, urineAcr,
                qriskPercent, lifestyle all present
 reviewStatus = !hasBp        ? 'incomplete'
@@ -154,7 +155,8 @@ reviewStatus = !hasBp        ? 'incomplete'
 
 Emitted independently of the control class, each with a priority:
 
-- **Severe hypertension** (high) — clinic BP ≥ 180/120: arrange same-day
+- **Severe hypertension** (high) — clinic systolic ≥ 180 or diastolic ≥ 120, even if the
+  other value is blank: arrange same-day
   assessment.
 - **Uncontrolled blood pressure** (high) — `controlClass == 'uncontrolled'`:
   review and step up antihypertensive medication.
@@ -165,6 +167,7 @@ Emitted independently of the control class, each with a priority:
   `statinTherapy != 'yes'`.
 - **Adherence concern** (medium) — `adherence == 'poor'` or `sideEffects == 'yes'`.
 - **Postural drop** (medium) — `posturalDrop == 'yes'`.
+- **Incomplete** (medium) — `controlClass == ''`: names the missing reading or answers.
 
 ## 6. Inputs and outputs
 
@@ -177,12 +180,12 @@ fields default to `null`.
 ```ts
 review(data: HypertensionReview): {
   controlStatus: {
-    controlClass: 'controlled' | 'uncontrolled' | 'severe-uncontrolled';
+    controlClass: 'controlled' | 'uncontrolled' | 'severe-uncontrolled' | '';
     bpTarget: { clinic: { systolic: number; diastolic: number };
                 home:   { systolic: number; diastolic: number };
                 group: string };
     primarySource: 'home' | 'clinic' | 'none';
-    hypertensionStage: 'none' | 'stage-1' | 'stage-2' | 'stage-3-severe';
+    hypertensionStage: 'none' | 'stage-1' | 'stage-2' | 'stage-3-severe' | '';
   };
   reviewStatus: 'complete' | 'partial' | 'incomplete';
   firedRules: FiredRule[];

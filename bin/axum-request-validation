@@ -16,7 +16,7 @@ the failed fields in camelCase and the rule codes, never the values:
 
 It writes `support/validation.rs` (identical in every crate) and registers it in
 `support/mod.rs`. A `Params` with none of those columns is left alone. Idempotent:
-a controller already deriving `Validate` is skipped.
+a controller already deriving `Validate` only gains rules for its new fields.
 
 Usage:
   bin/axum-request-validation <slug>...          # named forms
@@ -42,6 +42,7 @@ TEMPLATE = REPO / "forms" / "four-a-test-for-delirium" / "back-end-with-axum" / 
 
 NUMERIC = re.compile(r"^\s*\"?(\w+)\"?\s+(?:NUMERIC|DECIMAL)\s*\(\s*(\d+)\s*,\s*(\d+)\s*\)", re.I | re.M)
 STRUCT = re.compile(r"(#\[derive\(Clone, Debug, Serialize, Deserialize)\)\](\n#\[serde\(rename_all = \"camelCase\"\)\]\npub struct Params \{\n)(.*?)(\n\}\n)", re.S)
+VALIDATED = re.compile(STRUCT.pattern.replace(r"Deserialize)\)\]", r"Deserialize), Validate\)\]"), re.S)
 FIELD = re.compile(r"^    pub (\w+): (.+),$")
 INSERT = re.compile(r"INSERT INTO\s+\"?(\w+)\"?", re.I)
 IMPORT = "use crate::support::validation::{%s};\n"
@@ -83,9 +84,8 @@ def rules_for(field: str, rust: str, column, ranges: dict[str, tuple[int, int]])
 
 def rewrite(source: str, tables: dict, numerics: dict, sql_tables: dict) -> str:
     """The controller with Validate derived and called, or unchanged."""
-    if "derive(Clone, Debug, Serialize, Deserialize, Validate)" in source:
-        return source
-    match = STRUCT.search(source)
+    validated = "derive(Clone, Debug, Serialize, Deserialize, Validate)" in source
+    match = (VALIDATED if validated else STRUCT).search(source)
     insert = INSERT.search(source)
     if not match or not insert or insert[1] not in tables:
         return source
@@ -99,7 +99,7 @@ def rewrite(source: str, tables: dict, numerics: dict, sql_tables: dict) -> str:
         field = FIELD.match(line)
         if field:
             attr, uses = rules_for(field[1], field[2], by_name.get(field[1]), ranges)
-            if attr:
+            if attr and not (lines and lines[-1].startswith("    #[validate(")):
                 lines.append(f"    #[validate({attr})]")
                 helpers |= uses
                 used += 1
@@ -109,6 +109,13 @@ def rewrite(source: str, tables: dict, numerics: dict, sql_tables: dict) -> str:
     out = source[:match.start()] + match[1] + ", Validate)]" + match[2] + "\n".join(lines) + match[4] \
         + source[match.end():]
     names = sorted(helpers | {"unprocessable"})
+    if validated:
+        imported = re.search(r"use crate::support::validation::\{?([^;]*?)\}?;\n", out)
+        have = {n.strip() for n in imported[1].split(",") if n.strip()}
+        if set(names) <= have:
+            return out
+        names = sorted(have | set(names))
+        return out[:imported.start()] + IMPORT % ", ".join(names) + out[imported.end():]
     out = re.sub(r"(use crate::models::\w+::Model;\n)", lambda m: m[1] + IMPORT % ", ".join(names), out, 1)
     for call in ("let item = params.insert(", "let item = params.update("):
         out = out.replace(f"    {call}", f"    params.validate().map_err(|e| unprocessable(&e))?;\n    {call}", 1)

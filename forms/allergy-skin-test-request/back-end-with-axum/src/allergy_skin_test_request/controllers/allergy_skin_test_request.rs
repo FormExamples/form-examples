@@ -37,6 +37,8 @@ pub struct Params {
     pub supervising_consultant: String,
     pub requester_contact: String,
     pub notes: String,
+    #[serde(default)]
+    pub screen_complete: Option<bool>,
 }
 
 impl Params {
@@ -49,8 +51,9 @@ impl Params {
             allergen_latex, allergen_contact, primary_indication, clinical_question, \
             clinical_details, previous_anaphylaxis, on_antihistamines, on_beta_blocker, \
             current_skin_disease, urgency, supervising_consultant, requester_contact, \
-            notes) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, \
-            $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25) RETURNING *",
+            notes, screen_complete) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, \
+            $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, \
+            COALESCE($26, FALSE)) RETURNING *",
         )
         .bind(self.patient_id)
         .bind(self.clinician_id)
@@ -77,6 +80,7 @@ impl Params {
         .bind(&self.supervising_consultant)
         .bind(&self.requester_contact)
         .bind(&self.notes)
+        .bind(self.screen_complete)
         .fetch_one(db)
         .await
     }
@@ -92,7 +96,8 @@ impl Params {
             clinical_question = $17, clinical_details = $18, previous_anaphylaxis = $19, \
             on_antihistamines = $20, on_beta_blocker = $21, current_skin_disease = $22, \
             urgency = $23, supervising_consultant = $24, requester_contact = $25, notes \
-            = $26, updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            = $26, screen_complete = COALESCE($27, screen_complete), updated_at = now() \
+            WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.patient_id)
@@ -120,6 +125,7 @@ impl Params {
         .bind(&self.supervising_consultant)
         .bind(&self.requester_contact)
         .bind(&self.notes)
+        .bind(self.screen_complete)
         .fetch_optional(db)
         .await
     }

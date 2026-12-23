@@ -2,6 +2,13 @@ import { describe, it, expect } from 'vitest';
 import { calculateWellsGrade } from './wells-dvt-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { wellsRules } from './wells-dvt-rules';
+import {
+  gradedThreeLevelBandLabel,
+  gradedTwoLevelBandLabel,
+  recommendedInvestigationLabel,
+  totalLabel,
+  twoLevelBandLabel
+} from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -146,11 +153,56 @@ describe('Wells DVT grading engine', () => {
     expect(r.threeLevelBand).toBe('high');
   });
 
-  it('a blank criterion contributes 0 points', () => {
-    const d = createDefaultAssessment();
+  it('withholds the score, bands and investigation when nothing is answered', () => {
+    const r = calculateWellsGrade(createDefaultAssessment());
+    expect(r.wellsScore).toBeNull();
+    expect(r.twoLevelBand).toBe('');
+    expect(r.threeLevelBand).toBe('');
+    expect(r.recommendedInvestigation).toBe('');
+    expect(r.complete).toBe(false);
+    expect(r.criterionPoints['active-cancer']).toBeNull();
+    expect(r.firedCriteria).toEqual([]);
+    expect(twoLevelBandLabel(r.twoLevelBand)).toBe('Incomplete');
+    expect(recommendedInvestigationLabel(r.recommendedInvestigation)).toBe('Incomplete');
+  });
+
+  it('withholds "DVT unlikely" and the D-dimer flag while one criterion is missing', () => {
+    const d = createNegativePatient();
+    d.examination.calfSwellingOver3cm = '';
     const r = calculateWellsGrade(d);
-    expect(r.wellsScore).toBe(0);
-    expect(r.twoLevelBand).toBe('unlikely');
+    expect(r.twoLevelBand).toBe('');
+    expect(r.flaggedIssues.map((f) => f.id)).toEqual(['F-INCOMPLETE-ASSESSMENT-001']);
+  });
+
+  it('counts an unanswered alternative diagnosis as the 2 points it could take away', () => {
+    const d = createNegativePatient();
+    d.examination.localisedTenderness = 'yes';
+    d.examination.calfSwellingOver3cm = 'yes';
+    d.examination.pittingOedema = 'yes';
+    d.alternative.alternativeDiagnosisAsLikely = '';
+    const r = calculateWellsGrade(d); // 3 so far, possibly 1
+    expect(r.wellsScore).toBeNull();
+    expect(r.twoLevelBand).toBe('');
+    expect(gradedThreeLevelBandLabel(r.threeLevelBand, r.complete)).toBe(
+      'At least moderate probability (provisional)'
+    );
+    const flag = r.flaggedIssues.find((f) => f.id === 'F-DVT-LIKELY-ULTRASOUND-001');
+    expect(flag?.description).toContain('Wells score so far 3');
+  });
+
+  it('keeps "DVT likely" when no missing answer can change it, as provisional', () => {
+    const d = createDefaultAssessment();
+    d.predisposing.activeCancer = 'yes';
+    d.examination.localisedTenderness = 'yes';
+    d.examination.entireLegSwollen = 'yes';
+    d.examination.pittingOedema = 'yes';
+    const r = calculateWellsGrade(d); // 4 - 2
+    expect(r.wellsScore).toBe(2);
+    expect(r.twoLevelBand).toBe('likely');
+    expect(totalLabel(r.wellsScore, r.complete)).toBe('At least 2');
+    expect(gradedTwoLevelBandLabel(r.twoLevelBand, r.complete)).toBe(
+      'DVT likely (Wells >= 2, provisional)'
+    );
   });
 
   it('all rule IDs are unique', () => {

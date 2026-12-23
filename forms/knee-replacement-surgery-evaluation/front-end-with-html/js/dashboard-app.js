@@ -148,8 +148,8 @@ function renderRow(row) {
       <td class="data-table-td">${esc(row.patient)}</td>
       <td class="data-table-td">${esc(row.nhs)}</td>
       <td class="data-table-td">${esc(titleCase(row.kneeSide))}</td>
-      <td class="data-table-td numeric-cell">${esc(row.oksTotal)} / 48</td>
-      <td class="data-table-td"><span class="band-badge oks-${esc(row.oksCategory)}">${esc(titleCase(row.oksCategory))}</span></td>
+      <td class="data-table-td numeric-cell">${row.oksTotal === null ? 'Incomplete' : `${esc(row.oksTotal)} / 48`}</td>
+      <td class="data-table-td"><span class="band-badge oks-${esc(row.oksCategory)}">${esc(titleCase(row.oksCategory) || 'Incomplete')}</span></td>
       <td class="data-table-td"><span class="band-badge candidacy-${esc(row.candidacy)}">${esc(CANDIDACY_LABELS[row.candidacy] || titleCase(row.candidacy))}</span></td>
       <td class="data-table-td">${esc(PLAN_RECOMMENDATION_LABELS[row.planRecommendation] || titleCase(row.planRecommendation))}</td>
       <td class="data-table-td">${flags}</td>

@@ -2,7 +2,7 @@
 //
 // Mirrors the SvelteKit dashboard's `src/lib/data.ts` so the two
 // implementations show identical demo content when the backend is offline.
-// Twelve realistic rows: spans every classification level and subtype, with
+// Twelve realistic rows: spans both screening results, with
 // comorbidities populated for a subset; NHS numbers in the canonical
 // "NNN NNN NNNN" display form.
 
@@ -13,8 +13,8 @@ const samplePatients = [
     nhsNumber: '943 476 5919',
     patientName: 'Smith, John',
     asrsScore: 52,
-    classification: 'highly-likely',
-    subtype: 'combined',
+    classification: 'highly-consistent',
+    shadedCount: 6,
     comorbidities: 'Anxiety, Depression'
   },
   {
@@ -22,8 +22,8 @@ const samplePatients = [
     nhsNumber: '721 938 4102',
     patientName: 'Patel, Priya',
     asrsScore: 34,
-    classification: 'likely',
-    subtype: 'inattentive',
+    classification: 'highly-consistent',
+    shadedCount: 5,
     comorbidities: 'None'
   },
   {
@@ -32,7 +32,7 @@ const samplePatients = [
     patientName: 'Jones, Margaret',
     asrsScore: 18,
     classification: 'unlikely',
-    subtype: 'unspecified',
+    shadedCount: 1,
     comorbidities: 'Sleep disorder'
   },
   {
@@ -40,8 +40,8 @@ const samplePatients = [
     nhsNumber: '512 847 9063',
     patientName: 'Williams, David',
     asrsScore: 42,
-    classification: 'likely',
-    subtype: 'hyperactive-impulsive',
+    classification: 'highly-consistent',
+    shadedCount: 5,
     comorbidities: 'Substance use'
   },
   {
@@ -49,8 +49,8 @@ const samplePatients = [
     nhsNumber: '167 293 8451',
     patientName: 'Brown, Sarah',
     asrsScore: 58,
-    classification: 'highly-likely',
-    subtype: 'combined',
+    classification: 'highly-consistent',
+    shadedCount: 6,
     comorbidities: 'Anxiety, ASD'
   },
   {
@@ -59,7 +59,7 @@ const samplePatients = [
     patientName: 'Taylor, James',
     asrsScore: 12,
     classification: 'unlikely',
-    subtype: 'unspecified',
+    shadedCount: 0,
     comorbidities: 'None'
   },
   {
@@ -67,8 +67,8 @@ const samplePatients = [
     nhsNumber: '294 708 5316',
     patientName: 'Davies, Helen',
     asrsScore: 26,
-    classification: 'possible',
-    subtype: 'inattentive',
+    classification: 'unlikely',
+    shadedCount: 3,
     comorbidities: 'Depression'
   },
   {
@@ -76,8 +76,8 @@ const samplePatients = [
     nhsNumber: '608 341 2975',
     patientName: 'Wilson, Robert',
     asrsScore: 38,
-    classification: 'likely',
-    subtype: 'combined',
+    classification: 'highly-consistent',
+    shadedCount: 5,
     comorbidities: 'None'
   },
   {
@@ -85,8 +85,8 @@ const samplePatients = [
     nhsNumber: '473 926 1084',
     patientName: 'Evans, Catherine',
     asrsScore: 48,
-    classification: 'highly-likely',
-    subtype: 'inattentive',
+    classification: 'highly-consistent',
+    shadedCount: 5,
     comorbidities: 'Anxiety, Learning disability'
   },
   {
@@ -94,8 +94,8 @@ const samplePatients = [
     nhsNumber: '159 684 7302',
     patientName: 'Thomas, Michael',
     asrsScore: 22,
-    classification: 'possible',
-    subtype: 'hyperactive-impulsive',
+    classification: 'unlikely',
+    shadedCount: 2,
     comorbidities: 'None'
   },
   {
@@ -103,8 +103,8 @@ const samplePatients = [
     nhsNumber: '742 051 3896',
     patientName: 'Robinson, Emma',
     asrsScore: 30,
-    classification: 'likely',
-    subtype: 'inattentive',
+    classification: 'highly-consistent',
+    shadedCount: 4,
     comorbidities: 'Anxiety'
   },
   {
@@ -112,8 +112,8 @@ const samplePatients = [
     nhsNumber: '386 219 5740',
     patientName: 'Clark, George',
     asrsScore: 56,
-    classification: 'highly-likely',
-    subtype: 'combined',
+    classification: 'highly-consistent',
+    shadedCount: 6,
     comorbidities: 'Depression, Substance use'
   }
 ];

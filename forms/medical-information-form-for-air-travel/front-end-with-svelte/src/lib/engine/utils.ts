@@ -2,60 +2,73 @@ import type { FitnessBand } from './types.js';
 
 const BAND_ORDER: FitnessBand[] = ['fit', 'fit-with-conditions', 'requires-review', 'unfit-to-fly'];
 
+export function bandRank(band: FitnessBand): number {
+  return BAND_ORDER.indexOf(band);
+}
+
 export function maxBand(a: FitnessBand, b: FitnessBand): FitnessBand {
-  return BAND_ORDER.indexOf(a) >= BAND_ORDER.indexOf(b) ? a : b;
+  return bandRank(a) >= bandRank(b) ? a : b;
 }
 
-export function daysBetween(isoDate: string, referenceIso?: string): number | null {
+/** Whole days from one ISO date to another; null when either is missing or invalid. */
+export function daysBetween(isoDate: string | null, referenceIso: string): number | null {
   if (!isoDate) return null;
-  const a = new Date(isoDate);
-  const b = referenceIso ? new Date(referenceIso) : new Date();
-  if (Number.isNaN(a.valueOf()) || Number.isNaN(b.valueOf())) return null;
-  const ms = b.getTime() - a.getTime();
-  return Math.floor(ms / (1000 * 60 * 60 * 24));
+  const a = Date.parse(isoDate + 'T00:00:00Z');
+  const b = Date.parse(referenceIso + 'T00:00:00Z');
+  if (Number.isNaN(a) || Number.isNaN(b)) return null;
+  return Math.round((b - a) / 86400000);
 }
 
-export function addDaysIso(isoDate: string, days: number): string {
-  const base = isoDate ? new Date(isoDate) : new Date();
-  if (Number.isNaN(base.valueOf())) return '';
-  base.setDate(base.getDate() + days);
-  return base.toISOString().slice(0, 10);
+export function todayIso(): string {
+  return new Date().toISOString().slice(0, 10);
 }
 
-export function isInPast(isoDate: string): boolean {
-  const n = daysBetween(isoDate);
-  return n !== null && n >= 0;
+export function addDaysIso(isoDate: string | null, days: number): string {
+  if (!isoDate) return '';
+  const t = Date.parse(isoDate + 'T00:00:00Z');
+  if (Number.isNaN(t)) return '';
+  return new Date(t + days * 86400000).toISOString().slice(0, 10);
 }
 
-export function deskRecommendationFor(band: FitnessBand): string {
+export function deskRecommendationFor(band: FitnessBand | ''): string {
   switch (band) {
     case 'fit':
-      return 'Proceed; no further medical clearance needed beyond this form.';
+      return 'Proceed; no medical clearance needed beyond this form.';
     case 'fit-with-conditions':
       return 'Clear with documented conditions (oxygen flow rate, seat allocation, escort).';
     case 'requires-review':
-      return 'Submit to airline medical desk; senior physician review required before clearance.';
+      return 'Submit to airline medical desk; senior physician review required.';
     case 'unfit-to-fly':
-      return 'Do not fly until reassessed by the attending physician and airline medical desk.';
+      return 'Do not fly until reassessed by the treating physician and the airline medical desk.';
+    default:
+      return 'Complete the form; fitness to fly cannot be decided from these answers.';
   }
 }
 
 /** Human-readable label for a fitness-to-fly band. */
-export function fitnessBandLabel(band: FitnessBand): string {
+export function fitnessBandLabel(band: FitnessBand | ''): string {
   switch (band) {
     case 'fit':
       return 'Fit to fly';
     case 'fit-with-conditions':
       return 'Fit with conditions';
     case 'requires-review':
-      return 'Requires review';
+      return 'Requires airline-medical-desk review';
     case 'unfit-to-fly':
       return 'Unfit to fly';
+    default:
+      return 'Incomplete';
   }
 }
 
+/** The band as shown on the page: a provisional band is only the least it can be. */
+export function fitnessBandText(band: FitnessBand | '', provisional: boolean): string {
+  const label = fitnessBandLabel(band);
+  return provisional ? `At least: ${label}` : label;
+}
+
 /** Lily-token colour triple for a fitness-to-fly band. */
-export function fitnessBandColor(band: FitnessBand): string {
+export function fitnessBandColor(band: FitnessBand | ''): string {
   switch (band) {
     case 'fit':
       return 'bg-success text-success-content border-success';
@@ -65,6 +78,8 @@ export function fitnessBandColor(band: FitnessBand): string {
       return 'bg-warning text-warning-content border-warning';
     case 'unfit-to-fly':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }
 

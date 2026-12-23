@@ -46,7 +46,8 @@ function emptyRequest() {
       previousContrastReaction: '',
       metformin: false,
       diabetes: false,
-      renalImpairment: false
+      renalImpairment: false,
+      screenComplete: false
     },
     radiation: {
       pregnancyStatus: '',

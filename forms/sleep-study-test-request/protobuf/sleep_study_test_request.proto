@@ -75,8 +75,9 @@ message SleepStudyTestRequest {
   bool witnessed_apnoeas = 20;  // BOOLEAN
   bool occupational_driver = 21;  // BOOLEAN
   bool cardiovascular_disease = 22;  // BOOLEAN
-  SleepStudyTestRequestUrgencyEnum urgency = 23;  // VARCHAR(15)
-  string supervising_consultant = 24;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 25;  // VARCHAR(255) — max 255 chars
-  string notes = 26;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 23;  // BOOLEAN
+  SleepStudyTestRequestUrgencyEnum urgency = 24;  // VARCHAR(15)
+  string supervising_consultant = 25;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 26;  // VARCHAR(255) — max 255 chars
+  string notes = 27;  // VARCHAR(1000) — max 1000 chars
 }

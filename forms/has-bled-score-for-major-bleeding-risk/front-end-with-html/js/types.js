@@ -16,7 +16,7 @@
  * @typedef {'on' | 'considering' | ''} AnticoagulationStatus
  * @typedef {'female' | 'male' | 'intersex' | 'unknown' | ''} Sex
  * @typedef {'yes' | 'no' | ''} YesNo
- * @typedef {'low' | 'moderate' | 'high'} RiskBand
+ * @typedef {'' | 'low' | 'moderate' | 'high'} RiskBand  - '' = withheld, not enough answers
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -126,7 +126,10 @@
  * @property {0 | 1} elderlyPoints
  * @property {0 | 1} drugsPoints
  * @property {0 | 1} alcoholPoints
- * @property {number} totalScore   - 0-9
+ * @property {number | null} totalScore   - 0-9; null until all nine criteria are answered
+ * @property {number} minimumScore         - unanswered criteria counted as 0
+ * @property {boolean} complete            - all nine criteria are answered
+ * @property {boolean} provisional         - incomplete, but already above low
  * @property {RiskBand} riskBand
  * @property {string} modifiableFactors
  * @property {FiredCriterion[]} firedCriteria
@@ -186,8 +189,22 @@ function riskBandLabel(band) {
     case 'low': return 'Low risk (HAS-BLED 0)';
     case 'moderate': return 'Moderate risk (HAS-BLED 1-2)';
     case 'high': return 'High risk (HAS-BLED 3 or more)';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** The total as shown: final, a lower limit, or not yet available. */
+function scoreText(grade) {
+  if (grade.complete) return `${grade.totalScore} of 9`;
+  return grade.provisional ? `At least ${grade.minimumScore} of 9` : 'No total yet';
+}
+
+/** The band as shown. One that unanswered items can still raise is "at least". */
+function bandText(grade) {
+  const label = riskBandLabel(grade.riskBand);
+  return grade.provisional && grade.riskBand !== 'high'
+    ? `At least ${label.charAt(0).toLowerCase()}${label.slice(1)}`
+    : label;
 }
 
 /** CSS class hint for the risk-band badge (reuses the shared risk palette). */
@@ -253,4 +270,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, riskBandLabel, riskBandClass, clinicianRoleLabel, careSettingLabel, anticoagulationStatusLabel, sexLabel, priorityLabel };
+export { emptyAssessment, riskBandLabel, scoreText, bandText, riskBandClass, clinicianRoleLabel, careSettingLabel, anticoagulationStatusLabel, sexLabel, priorityLabel };

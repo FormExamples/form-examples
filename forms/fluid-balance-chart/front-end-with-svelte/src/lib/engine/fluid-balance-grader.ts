@@ -12,7 +12,9 @@
 //   urineOutputMl                 = outputByCategory['urine']
 //   hoursObserved                 = chartPeriodHours (fallback: span of entryAt)
 //   urineOutputRateMlPerKgPerHour = urineOutputMl / weightKg / hoursObserved
-//   fluidStatus                   = balanced | positive | negative | oliguria
+//   fluidStatus                   = balanced | positive | negative | oliguria,
+//                                   or '' while the chart is too incomplete
+//   provisional                   = a status given for an incomplete chart
 //
 // A missing `volumeMl` contributes nothing (treated as absent, not zero-valued).
 
@@ -24,8 +26,12 @@ import type {
   GradingResult,
   RunningBalancePoint
 } from './types';
-import { categoryLabel, fluidStatusLabel } from './utils';
-import { classifyFluidStatus, significantBalanceThresholdMl } from './fluid-balance-rules';
+import { categoryLabel, fluidStatusText } from './utils';
+import {
+  classifyFluidStatus,
+  isChartIncomplete,
+  significantBalanceThresholdMl
+} from './fluid-balance-rules';
 import { detectFlaggedIssues } from './flagged-issues';
 
 /** Coerce a value to a finite number, or null when absent / non-numeric. */
@@ -99,8 +105,15 @@ export function calculateGrade(data: ChartData): GradingResult {
   const hoursObserved =
     periodHours !== null && periodHours > 0 ? periodHours : spanHours([...intake, ...output]);
 
+  const intakeVolumes = intake.map((e) => num(e.volumeMl));
+  const outputVolumes = output.map((e) => num(e.volumeMl));
+  const incomplete = isChartIncomplete({ intakeVolumes, outputVolumes, weightKg, hoursObserved });
+
+  // Nothing recorded is not the same as no urine, so there is no rate yet.
+  const anyVolume = [...intakeVolumes, ...outputVolumes].some((v) => v !== null);
+
   const urineOutputRateMlPerKgPerHour =
-    weightKg !== null && weightKg > 0 && hoursObserved > 0
+    anyVolume && weightKg !== null && weightKg > 0 && hoursObserved > 0
       ? urineOutputMl / weightKg / hoursObserved
       : null;
 
@@ -112,8 +125,10 @@ export function calculateGrade(data: ChartData): GradingResult {
     urineOutputRateMlPerKgPerHour,
     hoursObserved,
     positiveThresholdMl,
-    negativeThresholdMl
+    negativeThresholdMl,
+    incomplete
   });
+  const provisional = incomplete && fluidStatus !== '';
 
   // Audit trail mirroring the grade_rule table.
   const firedRules: FiredRule[] = [
@@ -132,13 +147,13 @@ export function calculateGrade(data: ChartData): GradingResult {
       category: 'urine-rate',
       description:
         urineOutputRateMlPerKgPerHour === null
-          ? 'Urine output rate not computable (weight or hours missing)'
+          ? 'Urine output rate not computable (weight, hours or volumes missing)'
           : `Urine output rate ${urineOutputRateMlPerKgPerHour.toFixed(2)} mL/kg/h`
     },
     {
       id: 'R-FLUID-STATUS-01',
       category: 'fluid-status',
-      description: `Fluid status: ${fluidStatusLabel(fluidStatus)}`
+      description: `Fluid status: ${fluidStatusText(fluidStatus, provisional)}`
     }
   ];
   for (const c of Object.keys(intakeByCategory)) {
@@ -170,6 +185,7 @@ export function calculateGrade(data: ChartData): GradingResult {
     positiveThresholdMl,
     negativeThresholdMl,
     fluidStatus,
+    provisional,
     firedRules
   };
 

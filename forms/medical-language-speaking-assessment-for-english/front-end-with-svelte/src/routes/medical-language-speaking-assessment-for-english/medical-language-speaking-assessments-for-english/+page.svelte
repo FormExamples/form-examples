@@ -5,52 +5,30 @@
     type DataGridRow
   } from '@lilydesignsystem/svelte-data-grid';
 
-  // A column's template, typed as it was written, as a DataGrid format. A missing
-  // value (null, undefined or '') is left to the grid's emptyValue.
-  const fmt =
-    <T,>(template: (value: T, row: DataGridRow) => string) =>
-    (value: unknown, row: DataGridRow): string =>
-      value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
-  import { gradeShort, outcomeLabel } from '#lib/engine/utils.js';
 
   let gradeFilter = $state('');
-  let outcomeFilter = $state('');
 
   const rows = $derived(
     sampleAssessmentRows.filter(
-      (r) =>
-        (gradeFilter === '' || r.grade === gradeFilter) &&
-        (outcomeFilter === '' || r.outcome === outcomeFilter)
+      (r) => gradeFilter === '' || r.grade === (gradeFilter === 'incomplete' ? '' : gradeFilter)
     )
   );
 
-  // SVAR DataGrid columns. The OET grade, 0-500 score and pass/refer outcome
-  // render through the shared engine output so the dashboard and report stay
-  // aligned.
+  // The grade and score come from the shared engine, so the dashboard and the
+  // report agree.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },
     { id: 'candidateName', header: 'Candidate', sortable: true },
     { id: 'testDate', header: 'Tested', sortable: true },
-    {
-      id: 'profession',
-      header: 'Profession',
-      sortable: true
-    },
+    { id: 'examinerName', header: 'Examiner', sortable: true },
 
     {
-      id: 'grade',
+      id: 'gradeText',
       header: 'OET grade',
-      sortable: true,
-      format: fmt((v: string) => gradeShort(v as never))
+      sortable: true
     },
     { id: 'score', header: 'Score / 500', sortable: true },
-    {
-      id: 'outcome',
-      header: 'Outcome',
-      sortable: true,
-      format: fmt((v: string) => outcomeLabel(v as never))
-    },
     { id: 'flagCount', header: 'Flags', sortable: true }
   ];
 
@@ -72,8 +50,8 @@
     <div>
       <h1 class="text-2xl font-bold text-base-content">Speaking assessment dashboard</h1>
       <p class="mt-1 text-sm text-base-content/70">
-        OET Medicine speaking sub-test results — letter grade, 0-500 score and registration outcome
-        for assessed candidates, computed by the shared engine. Select a row to open the assessment.
+        OET Medicine speaking sub-test results — letter grade and 0-500 score for assessed
+        candidates, computed by the shared engine. Select a row to open the assessment.
       </p>
     </div>
     <a
@@ -96,14 +74,7 @@
         <option value="C">Grade C</option>
         <option value="D">Grade D</option>
         <option value="E">Grade E</option>
-      </select>
-    </label>
-    <label class="text-sm">
-      <span class="mr-2 font-medium text-base-content/80">Outcome</span>
-      <select class="select inline-block w-auto" bind:value={outcomeFilter}>
-        <option value="">All</option>
-        <option value="pass">Pass</option>
-        <option value="refer">Below threshold</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
   </div>

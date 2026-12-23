@@ -43,7 +43,8 @@ export function createDefault(): PetScanRequest {
       pregnancyStatus: '',
       breastfeeding: false,
       egfr: null,
-      claustrophobia: false
+      claustrophobia: false,
+      screenComplete: false
     },
     justification: {
       irMeRJustification: '',

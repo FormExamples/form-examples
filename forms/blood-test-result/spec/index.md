@@ -40,6 +40,34 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 See [`index.md`](../index.md) for the scoring instrument, ranges, and categories applicable to this form.
 
+### Incomplete reports
+
+A blank or partly filled report must not say that the test was normal. This
+rule is the same in every `-test-result` form, and follows [incomplete
+assessments](../../../spec/incomplete-assessment/index.md). In this form, a
+normal result rests on:
+
+- specimen condition
+- result values
+- overall result status
+- findings narrative
+- impression
+
+While any of these is missing:
+
+- a normal classification, a severity of none, its reporting category, routine
+  follow-up (urgency, timeframe and action) and the recommendation are
+  withheld: each is empty, and shown as "Incomplete";
+- an abnormal or critical finding is still classified, graded and escalated at
+  once, and is provisional ("at least");
+- the flag `F-INCOMPLETE-REPORT-001` (medium) names the missing items.
+
+Clinical history, comparison with earlier results and similar context lower the
+completeness score, but do not hold back the result. Inconclusive is a recorded
+outcome, not a synonym for blank: an insufficient specimen with no
+impression is inconclusive even beside an abnormal value, which may be an
+artefact of the specimen. Severity, follow-up and flags still show that value.
+
 `hasAnyAbnormalFinding`-equivalent `hasAbnormalResult` (Axis A's classification predicate) did not look at a deviating structured band (eGFR CKD stage or HbA1c band), so a report with only that kind of finding classified `normal` on Axis A while Axis B graded it independently. Fixed via a new, separate `hasAnyClassifiableAbnormality` predicate used only by `classifyResult` — deliberately **not** folded into `hasAbnormalResult` itself, since `gradeSeverity` calls the narrower predicate first for its own 'moderate' tier and folding the structured-band check in directly would have made its dedicated 'minor' branch unreachable dead code (caught by a real Vitest regression during the fix, not by inspection). Fixed 2026-09-06; previously verified and documented (not silently patched) in `examples/personas.json`.
 
 ## 4. Inputs and outputs

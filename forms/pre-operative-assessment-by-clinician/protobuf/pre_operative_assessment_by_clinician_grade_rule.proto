@@ -22,7 +22,7 @@ message PreOperativeAssessmentByClinicianGradeRule {
   string grade_id = 5;  // UUID — uuid
   string rule_id = 6;  // VARCHAR(30) — max 30 chars
   PreOperativeAssessmentByClinicianGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(20)
-  string grade = 8;  // VARCHAR(5) — max 5 chars
+  string grade = 8;  // VARCHAR(20) — max 20 chars
   string category = 9;  // VARCHAR(50) — max 50 chars
   string description = 10;  // VARCHAR(500) — max 500 chars
 }

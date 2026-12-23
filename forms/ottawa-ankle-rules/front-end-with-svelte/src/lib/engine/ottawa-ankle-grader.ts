@@ -1,5 +1,5 @@
-import type { AssessmentData, FiredCriterion, GradingResult, OttawaDecision } from './types';
-import { ottawaRules, unableToBearWeight } from './ottawa-ankle-rules';
+import type { AssessmentData, FiredCriterion, GradingResult, OttawaDecision, YesNo } from './types';
+import { allOf, anyOf, known, ottawaRules, unableToBearWeight } from './ottawa-ankle-rules';
 import { detectFlaggedIssues } from './flagged-issues';
 
 /**
@@ -44,42 +44,68 @@ export function evaluateCriteria(data: AssessmentData): FiredCriterion[] {
 /**
  * Pure function: compute the two independent Ottawa imaging decisions.
  *
- * Algorithm (spec §4):
- *   unableToBearWeight = ableToBearWeightImmediately == 'no'
- *                        && ableToBearWeightNow == 'no'
- *   ankleXrayIndicated = malleolarZonePain == 'yes'
- *     && ( lateralMalleolusTenderness == 'yes'
- *          || medialMalleolusTenderness == 'yes'
- *          || unableToBearWeight )
- *   footXrayIndicated  = midfootZonePain == 'yes'
- *     && ( fifthMetatarsalBaseTenderness == 'yes'
- *          || navicularTenderness == 'yes'
- *          || unableToBearWeight )
+ * Algorithm (spec §4), over three truth values (true, false, null = unknown):
+ *   unableToBearWeight = not able immediately AND not able now
+ *   ankleXrayIndicated = malleolarZonePain AND
+ *     ( lateralMalleolusTenderness OR medialMalleolusTenderness OR unableToBearWeight )
+ *   footXrayIndicated  = midfootZonePain AND
+ *     ( fifthMetatarsalBaseTenderness OR navicularTenderness OR unableToBearWeight )
  *
  * The two decisions are independent (ankle only, foot only, both, or neither is
- * valid); `unableToBearWeight` feeds both. An unanswered ('') finding is treated
- * as negative for the decision itself; `flagged-issues.ts` raises a
- * data-completeness flag separately.
+ * valid); `unableToBearWeight` feeds both. The rule is used to rule a fracture
+ * out, so an unanswered finding is never read as negative: a decision it could
+ * change is null, and `missingItems` names the findings that are needed.
  */
 export function calculateOttawaDecision(data: AssessmentData): OttawaDecision {
+  const { painZones, ankleTenderness, footTenderness, weightBearing } = data;
   const cannotBearWeight = unableToBearWeight(data);
 
-  const ankleXrayIndicated =
-    data.painZones.malleolarZonePain === 'yes' &&
-    (data.ankleTenderness.lateralMalleolusTenderness === 'yes' ||
-      data.ankleTenderness.medialMalleolusTenderness === 'yes' ||
-      cannotBearWeight);
+  const ankleFinding = anyOf([
+    known(ankleTenderness.lateralMalleolusTenderness),
+    known(ankleTenderness.medialMalleolusTenderness),
+    cannotBearWeight
+  ]);
+  const ankleXrayIndicated = allOf([known(painZones.malleolarZonePain), ankleFinding]);
 
-  const footXrayIndicated =
-    data.painZones.midfootZonePain === 'yes' &&
-    (data.footTenderness.fifthMetatarsalBaseTenderness === 'yes' ||
-      data.footTenderness.navicularTenderness === 'yes' ||
-      cannotBearWeight);
+  const footFinding = anyOf([
+    known(footTenderness.fifthMetatarsalBaseTenderness),
+    known(footTenderness.navicularTenderness),
+    cannotBearWeight
+  ]);
+  const footXrayIndicated = allOf([known(painZones.midfootZonePain), footFinding]);
+
+  // Name only the answers that could still change a withheld decision.
+  const ankleFindingNeeded = ankleXrayIndicated === null && ankleFinding === null;
+  const footFindingNeeded = footXrayIndicated === null && footFinding === null;
+  const missingItems: string[] = [];
+  const need = (answer: YesNo, label: string): void => {
+    if (answer === '') missingItems.push(label);
+  };
+  if (ankleXrayIndicated === null) need(painZones.malleolarZonePain, 'malleolar-zone pain');
+  if (footXrayIndicated === null) need(painZones.midfootZonePain, 'midfoot-zone pain');
+  if (ankleFindingNeeded) {
+    need(ankleTenderness.lateralMalleolusTenderness, 'lateral malleolus tenderness');
+    need(ankleTenderness.medialMalleolusTenderness, 'medial malleolus tenderness');
+  }
+  if (footFindingNeeded) {
+    need(footTenderness.fifthMetatarsalBaseTenderness, 'fifth-metatarsal-base tenderness');
+    need(footTenderness.navicularTenderness, 'navicular tenderness');
+  }
+  if (ankleFindingNeeded || footFindingNeeded) {
+    if (cannotBearWeight === null) {
+      need(
+        weightBearing.ableToBearWeightImmediately,
+        'able to bear weight immediately after the injury'
+      );
+      need(weightBearing.ableToBearWeightNow, 'able to bear weight at assessment');
+    }
+  }
 
   return {
     unableToBearWeight: cannotBearWeight,
     ankleXrayIndicated,
-    footXrayIndicated
+    footXrayIndicated,
+    missingItems
   };
 }
 

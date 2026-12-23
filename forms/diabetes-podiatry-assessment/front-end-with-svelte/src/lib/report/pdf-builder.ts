@@ -10,6 +10,7 @@ import {
   referralLabel,
   reviewIntervalLabel,
   reviewPathwayLabel,
+  overallRiskText,
   riskLabel,
   selfCareAbilityLabel,
   statusLabel,
@@ -23,11 +24,11 @@ export function buildPdfDocument(
 ): TDocumentDefinitions {
   const outcomeRows: [string, string][] = [
     ['Review pathway', reviewPathwayLabel(result.reviewPathway) || 'N/A'],
-    ['Review interval', reviewIntervalLabel(result.reviewIntervalMonths)],
+    ['Review interval', reviewIntervalLabel(result.reviewIntervalMonths, result.reviewPathway)],
     ['Referral', referralLabel(result.referral) || 'N/A'],
-    ['Right foot risk', riskLabel(result.rightFootRisk) || result.rightFootRisk],
-    ['Left foot risk', riskLabel(result.leftFootRisk) || result.leftFootRisk],
-    ['Overall risk', riskLabel(result.overallRisk) || result.overallRisk]
+    ['Right foot risk', riskLabel(result.rightFootRisk)],
+    ['Left foot risk', riskLabel(result.leftFootRisk)],
+    ['Overall risk', overallRiskText(result)]
   ];
 
   const footRow = (foot: AssessmentData['rightFoot']): string[] => [
@@ -64,7 +65,7 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: riskLabel(result.overallRisk),
+        text: overallRiskText(result),
         fontSize: 22,
         bold: true,
         alignment: 'center',

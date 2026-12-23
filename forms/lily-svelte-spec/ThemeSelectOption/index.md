@@ -21,7 +21,7 @@ A single `<option>` element designed to be used inside a `ThemeSelect`, carrying
 ## When not to use it
 
 - Don't use it outside of a `<select>` — an `<option>` element is invalid elsewhere.
-- Don't use it for radio-style theme choice — use `RadioGroup` instead.
+- Don't use it for radio-style theme choice — use `ThemeSelect` instead.
 - Don't use it for generic non-theme options — use the generic `Option` component.
 - Don't add ARIA roles — the native `<option>` provides all semantics through its parent `<select>`.
 
@@ -33,7 +33,7 @@ Import and place inside `ThemeSelect`. Provide a unique `value` and label conten
 
 - `class` — string, optional. Extra CSS class appended to `theme-select-option`.
 - `value` — string, required. The theme identifier submitted when selected.
-- `selected` — boolean, default `false`. Preselects the option when the parent omits `value`. An explicit parent value takes precedence.
+- `selected` — boolean, default `false`. Whether this option is pre-selected.
 - `disabled` — boolean, default `false`. Whether this option is disabled.
 - `children` — Snippet, required. The visible label for this option.
 - `...restProps` — any additional HTML attributes spread onto the `<option>`.
@@ -61,9 +61,14 @@ Import and place inside `ThemeSelect`. Provide a unique `value` and label conten
 <script lang="ts">
   import ThemeSelect from "../ThemeSelect/ThemeSelect.svelte";
   import ThemeSelectOption from "./ThemeSelectOption.svelte";
+
+  let theme = $state("");
 </script>
 
-<ThemeSelect label="Theme">
+<ThemeSelect
+  label="Theme"
+  bind:value={theme}
+>
   <ThemeSelectOption
     value=""
     disabled>Select a theme…</ThemeSelectOption
@@ -134,7 +139,8 @@ Import and place inside `ThemeSelect`. Provide a unique `value` and label conten
 
 - `ThemeSelect` — the parent `<select>` container.
 - `Option` — generic option for use with the generic `Select`.
-- `RadioGroup` — displays all choices at once.
+- `ThemeSelect` — radio-group alternative.
+- `ThemeSelectButton` — swatch-button alternative.
 
 ---
 

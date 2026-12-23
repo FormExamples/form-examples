@@ -58,16 +58,16 @@ const INDICATION_ECHO_MAP: Record<string, { ideal: string[]; plausible: string[]
 export function scoreAppropriateness(
   indication: string,
   echoType: string
-): { score: number; band: AppropriatenessBand; firedRule: FiredRule | null } {
+): { score: number | null; band: AppropriatenessBand; firedRule: FiredRule | null } {
   if (!indication || !echoType) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
-        description: 'Indication or echo type not yet specified — provisional appropriateness.'
+        description: 'Indication or echo type not yet specified — appropriateness not scored.'
       }
     };
   }

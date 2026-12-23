@@ -6,7 +6,12 @@ import type {
   ReviewStatus,
   SeizureControl
 } from './types';
-import { COMPONENTS, classifyControl, componentApplicable } from './epilepsy-review-rules';
+import {
+  COMPONENTS,
+  classifyControl,
+  componentApplicable,
+  missingControlAnswers
+} from './epilepsy-review-rules';
 import { detectFlaggedIssues } from './flagged-issues';
 import { seizureControlLabel } from './utils';
 
@@ -67,7 +72,9 @@ export function review(data: AssessmentData): GradingResult {
     id: 'R-SEIZURE-CONTROL-01',
     section: 'seizure-control',
     category: 'control-classification',
-    description: `Seizure control classified ${seizureControlLabel(seizureControl)}`
+    description: seizureControl
+      ? `Seizure control classified ${seizureControlLabel(seizureControl)}`
+      : `Seizure control not classified, not answered: ${missingControlAnswers(data).join(', ')}`
   });
 
   if (data.injuries.statusEpilepticus === 'yes') {

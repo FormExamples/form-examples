@@ -22,6 +22,7 @@
 <current_antiepileptics></current_antiepileptics>
 <recent_seizure>true</recent_seizure>
 <suspected_status_epilepticus>true</suspected_status_epilepticus>
+<screen_complete>true</screen_complete>
 <urgency>routine</urgency>
 <supervising_consultant></supervising_consultant>
 <requester_contact>07700900001</requester_contact>

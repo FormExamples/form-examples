@@ -30,17 +30,8 @@
   </div>
 
   <div class="field-grid">
-    <Field
-      label="Surgery grade"
-      description="Higher grades count toward the RCRI cardiac index."
-      inputId="surgeryGrade"
-    >
-      <Select
-        id="surgeryGrade"
-        aria-describedby="surgeryGrade-desc"
-        label="Surgery grade"
-        bind:value={d.surgeryGrade}
-      >
+    <Field label="Surgery grade" inputId="surgeryGrade">
+      <Select id="surgeryGrade" label="Surgery grade" bind:value={d.surgeryGrade}>
         <option value="">Select…</option>
         <option value="minor">Minor</option>
         <option value="intermediate">Intermediate</option>

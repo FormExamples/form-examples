@@ -109,10 +109,11 @@ message AngiographyTestRequest {
   string anticoagulant_agent = 23;  // VARCHAR(255) — max 255 chars
   bool taking_antiplatelet = 24;  // BOOLEAN
   bool bleeding_disorder = 25;  // BOOLEAN
-  AngiographyTestRequestPregnancyStatusEnum pregnancy_status = 26;  // VARCHAR(15)
-  AngiographyTestRequestUrgencyEnum urgency = 27;  // VARCHAR(15)
-  string ir_me_r_justification = 28;  // VARCHAR(1000) — max 1000 chars
-  string supervising_consultant = 29;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 30;  // VARCHAR(255) — max 255 chars
-  string notes = 31;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 26;  // BOOLEAN
+  AngiographyTestRequestPregnancyStatusEnum pregnancy_status = 27;  // VARCHAR(15)
+  AngiographyTestRequestUrgencyEnum urgency = 28;  // VARCHAR(15)
+  string ir_me_r_justification = 29;  // VARCHAR(1000) — max 1000 chars
+  string supervising_consultant = 30;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 31;  // VARCHAR(255) — max 255 chars
+  string notes = 32;  // VARCHAR(1000) — max 1000 chars
 }

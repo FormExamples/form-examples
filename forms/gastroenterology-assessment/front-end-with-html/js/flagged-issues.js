@@ -1,3 +1,5 @@
+import { missingAnswers } from './gi-rules.js';
+
 // Flagged-issue detection. Independent of the composite GI severity score
 // (which the grader computes), this module raises clinician-facing safety
 // alerts for rectal bleeding, dysphagia, weight loss, jaundice, family GI
@@ -188,6 +190,17 @@ function detectAdditionalFlags(data) {
       message: 'Vomiting reported' +
         (data.upperGISymptoms.vomitingDetails ? ': ' + data.upperGISymptoms.vomitingDetails : '') +
         ' - assess for dehydration',
+      priority: 'medium'
+    });
+  }
+
+  // ─── Unanswered questions ────────────────────────────────
+  const missing = missingAnswers(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: `Severity score is incomplete — not answered: ${missing.join(', ')}.`,
       priority: 'medium'
     });
   }

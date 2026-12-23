@@ -2,17 +2,21 @@
 //!
 //! Determines the overall assessment conclusion:
 //! - critical: a critical result is present (auto-escalation invariant).
-//! - inconclusive: no clinical summary recorded, or no diagnosis category and no
-//!   structured finding (the assessment did not reach a conclusion).
+//! - inconclusive: a complete response whose diagnosis category is blank or
+//!   "other", with no structured finding.
 //! - cardiac-condition: any structured cardiac finding is present, or the
 //!   diagnosis category is a cardiac one.
 //! - no-abnormality: no cardiac finding and a non-cardiac / no-abnormality
 //!   conclusion on a completed assessment.
+//! - `""` (shown as Incomplete): no cardiac condition is recorded, but an item
+//!   that a no-abnormality conclusion rests on is missing.
 //!
 //! Rule IDs are stable and identical across every front-end and the back-end.
 
 use super::types::{CardiologyResponse, FiredRule, ResponseClassification};
-use super::utils::{has_any_cardiac_finding, has_critical_finding};
+use super::utils::{
+    has_any_cardiac_finding, has_cardiac_diagnosis, has_critical_finding, missing_for_conclusion,
+};
 
 /// Classify a response, returning the classification plus the fired rules.
 #[must_use]
@@ -31,27 +35,7 @@ pub fn classify_response(r: &CardiologyResponse) -> (ResponseClassification, Vec
         return ("critical".to_string(), fired_rules);
     }
 
-    if r.clinical_summary.trim().is_empty() {
-        fired_rules.push(FiredRule {
-            rule_id: "R-CLASS-INCONCLUSIVE-01".to_string(),
-            axis: "classification".to_string(),
-            category: "no-summary".to_string(),
-            description: "No clinical summary recorded; classified as inconclusive.".to_string(),
-        });
-        return ("inconclusive".to_string(), fired_rules);
-    }
-
-    let cardiac_diagnosis = matches!(
-        r.primary_diagnosis_category.as_str(),
-        "coronary-artery-disease"
-            | "heart-failure"
-            | "arrhythmia"
-            | "valve-disease"
-            | "hypertension"
-            | "cardiomyopathy"
-    );
-
-    if has_any_cardiac_finding(r) || cardiac_diagnosis {
+    if has_any_cardiac_finding(r) || has_cardiac_diagnosis(r) {
         fired_rules.push(FiredRule {
             rule_id: "R-CLASS-CARDIAC-01".to_string(),
             axis: "classification".to_string(),
@@ -61,6 +45,19 @@ pub fn classify_response(r: &CardiologyResponse) -> (ResponseClassification, Vec
                     .to_string(),
         });
         return ("cardiac-condition".to_string(), fired_rules);
+    }
+
+    // Nothing abnormal is recorded, but the evidence for that conclusion is not all there.
+    if !missing_for_conclusion(r).is_empty() {
+        fired_rules.push(FiredRule {
+            rule_id: "R-CLASS-INCOMPLETE-01".to_string(),
+            axis: "classification".to_string(),
+            category: "incomplete-response".to_string(),
+            description:
+                "No cardiac condition is recorded, but the response is incomplete; response classification withheld."
+                    .to_string(),
+        });
+        return (String::new(), fired_rules);
     }
 
     if r.primary_diagnosis_category == "non-cardiac"
@@ -78,13 +75,13 @@ pub fn classify_response(r: &CardiologyResponse) -> (ResponseClassification, Vec
         return ("no-abnormality".to_string(), fired_rules);
     }
 
-    // A summary exists but no diagnosis and no structured finding: not concluded.
+    // The response is complete, but its diagnosis is narrative only, or "other": not concluded.
     fired_rules.push(FiredRule {
         rule_id: "R-CLASS-INCONCLUSIVE-02".to_string(),
         axis: "classification".to_string(),
         category: "no-diagnosis".to_string(),
         description:
-            "A clinical summary exists but no diagnosis category and no structured finding were recorded; classified as inconclusive."
+            "The diagnosis category is blank or \"other\", and no structured finding was recorded; classified as inconclusive."
                 .to_string(),
     });
     ("inconclusive".to_string(), fired_rules)

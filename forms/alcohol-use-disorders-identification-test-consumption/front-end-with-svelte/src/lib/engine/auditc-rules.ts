@@ -1,11 +1,25 @@
-import type { AuditcRule, ItemScore } from './types';
+import type { AssessmentData, AuditcRule, ItemScore } from './types';
 
-/** Coerce an item value (0-4 or null) to a clamped 0-4 point. */
-export function toPoint(v: ItemScore | number | string | null | undefined): number {
-  if (v === null || v === undefined || v === '') return 0;
+/** Is an item value unanswered? */
+export function isMissing(v: ItemScore | number | string | null | undefined): boolean {
+  return v === null || v === undefined || v === '';
+}
+
+/** Coerce an item value to a 0-4 point, or null when it is unanswered. */
+export function toPoint(v: ItemScore | number | string | null | undefined): number | null {
+  if (isMissing(v)) return null;
   const n = Number(v);
-  if (!Number.isFinite(n)) return 0;
+  if (!Number.isFinite(n)) return null;
   return Math.max(0, Math.min(4, Math.round(n)));
+}
+
+/**
+ * Point for Q2 or Q3. The AUDIT skips both when Q1 is "Never" (WHO interview
+ * version), so a blank answer then scores 0 instead of counting as unanswered.
+ */
+function pointUnlessSkipped(d: AssessmentData, v: ItemScore): number | null {
+  const point = toPoint(v);
+  return point === null && toPoint(d.items.frequencyOfDrinking) === 0 ? 0 : point;
 }
 
 /**
@@ -13,7 +27,7 @@ export function toPoint(v: ItemScore | number | string | null | undefined): numb
  *
  * The AUDIT-C instrument has exactly three scored consumption items, each
  * contributing its chosen response's point value (an integer 0-4). Each rule
- * reads its item from the patient data and returns that point value; the grader
+ * reads its item and returns that point value, or null when unanswered; the grader
  * (`auditc-grader.ts`) sums the three into the total AUDIT-C score (0-12) and
  * derives the risk band. Rows mirror the `audit_c_grade_rule` SQL table.
  */
@@ -35,7 +49,7 @@ export const auditcRules: AuditcRule[] = [
     field: 'typicalQuantity',
     category: 'consumption-item',
     description: 'Q2 — typical number of UK units on a day when drinking',
-    points: (d) => toPoint(d.items.typicalQuantity)
+    points: (d) => pointUnlessSkipped(d, d.items.typicalQuantity)
   },
 
   // ─── ITEM 3: HEAVY EPISODIC DRINKING (Q3) ─────────────────────
@@ -45,6 +59,6 @@ export const auditcRules: AuditcRule[] = [
     field: 'heavyEpisodeFrequency',
     category: 'consumption-item',
     description: 'Q3 — how often the patient has >= 6 (female) / >= 8 (male) units in one session',
-    points: (d) => toPoint(d.items.heavyEpisodeFrequency)
+    points: (d) => pointUnlessSkipped(d, d.items.heavyEpisodeFrequency)
   }
 ];

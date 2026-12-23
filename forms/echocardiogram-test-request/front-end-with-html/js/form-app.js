@@ -518,6 +518,10 @@ function renderStep7() {
   card.appendChild(boolField({ label: 'Suspected infective endocarditis', section: 'redFlags', field: 'suspectedEndocarditis' }));
   card.appendChild(boolField({ label: 'Severe symptomatic valve disease', section: 'redFlags', field: 'severeSymptomaticValve' }));
   card.appendChild(boolField({ label: 'Acute heart failure', section: 'redFlags', field: 'acuteHeartFailure' }));
+  card.appendChild(boolField({
+    label: 'All symptom and red-flag questions asked: anything not ticked does not apply',
+    section: 'redFlags', field: 'screenComplete'
+  }));
   return card;
 }
 
@@ -757,6 +761,12 @@ function priorityClass(priority) {
   }
 }
 
+/** A band for display: "Incomplete" when withheld, "At least" when provisional. */
+function bandLabel(band, provisional) {
+  if (!band) return 'Incomplete';
+  return provisional ? `At least: ${titleCase(band)}` : titleCase(band);
+}
+
 function titleCase(s) {
   return String(s || '')
     .replace(/[-_]/g, ' ')
@@ -775,6 +785,7 @@ function renderReport() {
     targetTimeframe,
     completenessPercent,
     priorityBand,
+    provisional,
     recommendation,
     recommendationLabel,
     firedRules,
@@ -829,7 +840,7 @@ function renderReport() {
     <div class="recommendation-banner">
       <span class="band-badge rec-${esc(recommendation)}">${esc(recommendationLabel)}</span>
       <span class="band-badge tier-${esc(triageTier)}">${esc(titleCase(triageTier))}${targetTimeframe ? ` · ${esc(targetTimeframe)}` : ''}</span>
-      <span class="band-badge priority-${esc(priorityBand)}">Priority: ${esc(titleCase(priorityBand))}</span>
+      <span class="band-badge priority-${esc(priorityBand)}">Priority: ${esc(bandLabel(priorityBand, provisional))}</span>
     </div>
 
     <h3>Four-axis grade</h3>
@@ -837,8 +848,8 @@ function renderReport() {
       <div class="axis-card">
         <span class="axis-name">A · Appropriateness</span>
         <span class="axis-value">
-          <span class="score-meter"><strong>${appropriatenessScore}</strong> / 9</span>
-          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(titleCase(appropriatenessBand))}</span>
+          <span class="score-meter"><strong>${appropriatenessScore ?? '–'}</strong> / 9</span>
+          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(bandLabel(appropriatenessBand))}</span>
         </span>
       </div>
       <div class="axis-card">
@@ -852,7 +863,7 @@ function renderReport() {
       </div>
       <div class="axis-card">
         <span class="axis-name">D · Clinical priority</span>
-        <span class="axis-value"><span class="band-badge priority-${esc(priorityBand)}">${esc(titleCase(priorityBand))}</span></span>
+        <span class="axis-value"><span class="band-badge priority-${esc(priorityBand)}">${esc(bandLabel(priorityBand, provisional))}</span></span>
       </div>
     </div>
 

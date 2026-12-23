@@ -5,7 +5,7 @@ status examination procedure, and the use of corroborating sources.
 
 ## Interview structure
 
-The 11 form steps follow the conventional ordering of a comprehensive
+The 12 form steps follow the conventional ordering of a comprehensive
 psychiatric assessment. Suggested time allocation for a 90-minute
 initial assessment:
 
@@ -22,6 +22,7 @@ initial assessment:
 | Medical History       |  5 min           |
 | Social History        |  5 min           |
 | Capacity & Consent    |  5 min           |
+| Global Functioning    |  as needed       |
 
 The clinician adjusts allocation based on the presenting issue.
 

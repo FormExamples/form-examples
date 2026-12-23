@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:newborn-and-infant-physical-examination",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:newborn-and-infant-physical-examination",
                   "code": "name",
                   "display": "Name"
                 }
@@ -259,7 +247,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Newborn And Infant Physical Examination grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Eyes Result: satisfactory; Heart Result: satisfactory; Hips Result: satisfactory; Testes Result: satisfactory; Overall Outcome: satisfactory; Completeness: complete; Completeness Percent: 1"
+        "summary": "Eyes Result: satisfactory; Heart Result: satisfactory; Hips Result: satisfactory; Testes Result: satisfactory; Overall Outcome: satisfactory; Completeness: complete; Completeness Percent: 1"
       }
     },
     {

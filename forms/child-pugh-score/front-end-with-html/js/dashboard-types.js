@@ -14,7 +14,7 @@
 /**
  * Derived Child-Pugh class emitted by the scoring engine.
  *
- * @typedef {'A' | 'B' | 'C'} ChildPughClass
+ * @typedef {'' | 'A' | 'B' | 'C'} ChildPughClass
  */
 
 /**

@@ -157,7 +157,7 @@
  */
 
 /**
- * @typedef {'none' | 'mild' | 'moderate' | 'severe'} Severity
+ * @typedef {'none' | 'mild' | 'moderate' | 'severe' | ''} Severity
  *
  * @typedef {Object} DomainScore
  * @property {string} id
@@ -170,10 +170,11 @@
  * @property {string} id
  * @property {string} category
  * @property {string} message
- * @property {'urgent' | 'high' | 'medium' | 'low'} priority
+ * @property {'high' | 'medium' | 'low'} priority
  *
  * @typedef {Object} GradingResult
  * @property {Severity} overallSeverity
+ * @property {boolean} provisional
  * @property {number | null} lowestScore
  * @property {number} answeredCount
  * @property {DomainScore[]} domainScores
@@ -309,12 +310,13 @@ function emptyAssessment() {
  * - 70-84       → 'mild'    (below average)
  * - 55-69       → 'moderate'(well below average)
  * - <55         → 'severe'  (significantly below average)
+ * - no score    → ''        (not known)
  *
  * @param {number | null | undefined} score
  * @returns {Severity}
  */
 function scoreSeverity(score) {
-  if (score === null || score === undefined || Number.isNaN(score)) return 'none';
+  if (score === null || score === undefined || Number.isNaN(score)) return '';
   if (score >= 85) return 'none';
   if (score >= 70) return 'mild';
   if (score >= 55) return 'moderate';

@@ -18,7 +18,7 @@ let patients = [];
 
 const filters = {
   search: '',
-  mmse: '',      // '', '24-30', '18-23', '10-17', '0-9'
+  mmse: '',      // '', '24-30', '18-23', '0-17', 'incomplete'
   cognitive: '', // '', or one of the four cognitive-level labels
   age: '',       // '', '55-64', '65-74', '75-84', '85+'
   referral: ''   // '', 'GP', 'Neurologist', 'Psychiatrist', ...
@@ -47,8 +47,7 @@ const columns = [
 const cognitiveRank = {
   'Normal cognition': 0,
   'Mild cognitive impairment': 1,
-  'Moderate cognitive impairment': 2,
-  'Severe cognitive impairment': 3
+  'Severe cognitive impairment': 2
 };
 
 // Rank used when sorting the ageGroup column.
@@ -83,12 +82,12 @@ function cognitiveClass(label) {
  * exposed in the MMSE-Score filter dropdown.
  */
 function mmseInRange(score, range) {
+  if (score === null) return range === 'incomplete';
   switch (range) {
     case '24-30': return score >= 24 && score <= 30;
     case '18-23': return score >= 18 && score <= 23;
-    case '10-17': return score >= 10 && score <= 17;
-    case '0-9':   return score >= 0  && score <= 9;
-    default:      return true;
+    case '0-17':  return score >= 0  && score <= 17;
+    default:      return false;
   }
 }
 
@@ -122,7 +121,7 @@ function matchesFilters(row) {
   if (filters.mmse && !mmseInRange(row.mmseScore, filters.mmse)) {
     return false;
   }
-  if (filters.cognitive && row.cognitiveLevel !== filters.cognitive) {
+  if (filters.cognitive && (row.cognitiveLevel || 'incomplete') !== filters.cognitive) {
     return false;
   }
   if (filters.age && row.ageGroup !== filters.age) {
@@ -158,7 +157,7 @@ function compareRows(a, b) {
   }
 
   if (key === 'mmseScore') {
-    return ((av ?? 0) - (bv ?? 0)) * dir;
+    return ((av ?? -1) - (bv ?? -1)) * dir;
   }
 
   // Default: string compare (nhsNumber, patientName, referralSource)
@@ -232,8 +231,8 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="mmse-score">${esc(row.mmseScore)}/30</span></td>
-      <td><span class="cognitive-badge ${cognitiveClass(row.cognitiveLevel)}">${esc(row.cognitiveLevel)}</span></td>
+      <td><span class="mmse-score">${row.mmseScore === null ? 'No total' : `${esc(row.mmseScore)}/30`}</span></td>
+      <td><span class="cognitive-badge ${cognitiveClass(row.cognitiveLevel)}">${esc(row.cognitiveLevel || 'Incomplete')}</span></td>
       <td><span class="pill">${esc(row.ageGroup)}</span></td>
       <td><span class="pill">${esc(row.referralSource)}</span></td>
     `;

@@ -14,9 +14,9 @@ CREATE TABLE bhutani_bilirubin_nomogram.bhutani_bilirubin_nomogram_grade (
     bhutani_bilirubin_nomogram_id UUID NOT NULL UNIQUE
         REFERENCES bhutani_bilirubin_nomogram.bhutani_bilirubin_nomogram(id) ON DELETE CASCADE,
 
-    risk_zone VARCHAR(20) NOT NULL DEFAULT ''
+    risk_zone VARCHAR(20)
         CHECK (risk_zone IN ('low', 'low-intermediate', 'high-intermediate', 'high', '')),
-    percentile_band VARCHAR(10) NOT NULL DEFAULT ''
+    percentile_band VARCHAR(10)
         CHECK (percentile_band IN ('<40', '40-75', '75-95', '>=95', '')),
 
     phototherapy_threshold_umol_l NUMERIC(6,1),
@@ -48,9 +48,9 @@ COMMENT ON COLUMN bhutani_bilirubin_nomogram.bhutani_bilirubin_nomogram_grade.de
 COMMENT ON COLUMN bhutani_bilirubin_nomogram.bhutani_bilirubin_nomogram_grade.bhutani_bilirubin_nomogram_id IS
     'Foreign key to the parent assessment (unique, 1:1).';
 COMMENT ON COLUMN bhutani_bilirubin_nomogram.bhutani_bilirubin_nomogram_grade.risk_zone IS
-    'Percentile risk zone assigned by the nomogram: low, low-intermediate, high-intermediate, or high (empty when age or TSB is missing).';
+    'Percentile risk zone assigned by the nomogram: low, low-intermediate, high-intermediate, or high (null when age or TSB is missing).';
 COMMENT ON COLUMN bhutani_bilirubin_nomogram.bhutani_bilirubin_nomogram_grade.percentile_band IS
-    'Percentile band mirroring the risk zone: <40, 40-75, 75-95, or >=95.';
+    'Percentile band mirroring the risk zone: <40, 40-75, 75-95, or >=95. Null while an answer it needs is missing.';
 COMMENT ON COLUMN bhutani_bilirubin_nomogram.bhutani_bilirubin_nomogram_grade.phototherapy_threshold_umol_l IS
     'Interpolated gestation-specific phototherapy threshold at the infant age in micromoles per litre (umol/L).';
 COMMENT ON COLUMN bhutani_bilirubin_nomogram.bhutani_bilirubin_nomogram_grade.exchange_threshold_umol_l IS

@@ -74,8 +74,9 @@ message ElectroencephalogramTestRequest {
   string current_antiepileptics = 19;  // VARCHAR(1000) — max 1000 chars
   bool recent_seizure = 20;  // BOOLEAN
   bool suspected_status_epilepticus = 21;  // BOOLEAN
-  ElectroencephalogramTestRequestUrgencyEnum urgency = 22;  // VARCHAR(15)
-  string supervising_consultant = 23;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 24;  // VARCHAR(255) — max 255 chars
-  string notes = 25;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 22;  // BOOLEAN
+  ElectroencephalogramTestRequestUrgencyEnum urgency = 23;  // VARCHAR(15)
+  string supervising_consultant = 24;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 25;  // VARCHAR(255) — max 255 chars
+  string notes = 26;  // VARCHAR(1000) — max 1000 chars
 }

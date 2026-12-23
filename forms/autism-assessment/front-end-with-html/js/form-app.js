@@ -1,7 +1,7 @@
 import { calculateAQ10 } from './aq10-grader.js';
 import { aq10Questions, aq10ResponseOptions, aq10ScoreFromResponse } from './aq10-rules.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { aq10Category, aq10ScoreClass, emptyAssessment } from './types.js';
+import { aq10ScoreClass, aq10ScoreDisplay, emptyAssessment } from './types.js';
 
 // Autism Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -1127,7 +1127,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { aq10Score, aq10Category: cat, firedRules, additionalFlags, timestamp } = lastResult;
+  const { aq10Score, minimumScore, aq10Category: cat, firedRules, additionalFlags, timestamp } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1177,8 +1177,8 @@ function renderReport() {
 
       <h3>AQ-10 Total Score</h3>
       <p class="aq10-summary">
-        <span class="aq10-score-badge ${aq10ScoreClass(aq10Score)}">${aq10Score} / 10</span>
-        <span class="aq10-category">${esc(cat)}</span>
+        <span class="aq10-score-badge ${aq10ScoreClass(aq10Score, minimumScore)}">${esc(aq10ScoreDisplay(aq10Score, minimumScore))}</span>
+        <span class="aq10-category">${esc(cat || 'Incomplete')}</span>
       </p>
       <p class="muted">Threshold: a score of 6 or above suggests further diagnostic assessment may be helpful.</p>
 
@@ -1201,10 +1201,11 @@ function renderReport() {
 function submitForm() {
   const errors = validateForm();
   if (errors.length > 0) return;
-  const { aq10Score, aq10CategoryLabel, firedRules } = calculateAQ10(state);
+  const { aq10Score, minimumScore, aq10CategoryLabel, firedRules } = calculateAQ10(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
     aq10Score,
+    minimumScore,
     aq10Category: aq10CategoryLabel,
     firedRules,
     additionalFlags,

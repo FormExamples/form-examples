@@ -3,7 +3,12 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { riskColor, calculateAge } from '#lib/engine/utils.js';
+  import {
+    riskLevelColor,
+    riskLevelDisplay,
+    riskScoreDisplay,
+    calculateAge
+  } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   const id = $derived(page.params.id ?? 'new');
@@ -67,9 +72,9 @@
 
   <main class="mx-16 px-4 py-6">
     <!-- Risk score banner -->
-    <div class="mb-6 rounded-xl border-2 p-6 text-center {riskColor(result.riskScore)}">
-      <div class="text-3xl font-bold">{result.riskLevel} Risk</div>
-      <div class="mt-1 text-lg">Risk score: {result.riskScore}</div>
+    <div class="mb-6 rounded-xl border-2 p-6 text-center {riskLevelColor(result.riskLevel)}">
+      <div class="text-3xl font-bold">{riskLevelDisplay(result)}</div>
+      <div class="mt-1 text-lg">Risk score: {riskScoreDisplay(result)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>

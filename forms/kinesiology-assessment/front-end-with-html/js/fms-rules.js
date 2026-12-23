@@ -89,4 +89,45 @@ const fmsScoreOptionsCompact = [
   { value: 3, label: '3 - Without compensation' }
 ];
 
-export { fmsPatterns, fmsScoreOptions, fmsScoreOptionsCompact };
+/** The patterns in FMS-01 to FMS-07 order. */
+const patternKeys = [
+  'deepSquat',
+  'hurdleStep',
+  'inLineLunge',
+  'shoulderMobility',
+  'activeStraightLegRaise',
+  'trunkStabilityPushUp',
+  'rotaryStability'
+];
+
+/** The clearing test whose pain sets each of these patterns to 0. */
+const clearingPainFor = {
+  shoulderMobility: 'shoulderClearingPain',
+  trunkStabilityPushUp: 'trunkExtensionClearingPain',
+  rotaryStability: 'trunkFlexionClearingPain'
+};
+
+/**
+ * Score every pattern. `score` is null when nothing is recorded. `highest` is the
+ * best score still possible: a lower score is worse, so an unscored pattern could
+ * still be 3, and a one-sided pattern can be no better than the side recorded.
+ */
+function scorePatterns(patterns) {
+  return patternKeys.map((key, i) => {
+    const definition = fmsPatterns[i];
+    const p = patterns[key];
+    const clearing = clearingPainFor[key];
+    if (p.painDuringMovement) {
+      return { definition, score: 0, highest: 0, complete: true, zeroedBy: 'pain' };
+    }
+    if (clearing && patterns.clearingTests[clearing]) {
+      return { definition, score: 0, highest: 0, complete: true, zeroedBy: 'clearing' };
+    }
+    const sides = [p.leftScore, p.rightScore].filter((s) => s !== null);
+    const score = sides.length > 0 ? Math.min(...sides) : p.score;
+    const complete = score === 0 || (score !== null && sides.length !== 1);
+    return { definition, score, highest: score ?? 3, complete, zeroedBy: '' };
+  });
+}
+
+export { fmsPatterns, scorePatterns, fmsScoreOptions, fmsScoreOptionsCompact };

@@ -75,7 +75,7 @@ function createHealthyPatient(): AssessmentData {
       previousPregnancies: null,
       liveBirths: null,
       miscarriages: null,
-      ectopicPregnancies: null,
+      ectopicPregnancies: 0,
       previousFertilityTreatment: 'no',
       fertilityTreatmentDetails: '',
       amhLevel: null,
@@ -118,11 +118,11 @@ function createHealthyPatient(): AssessmentData {
       surgicalNotes: ''
     },
     qualityOfLife: {
-      painDomainScore: null,
-      controlPowerlessnessScore: null,
-      emotionalWellbeingScore: null,
-      socialSupportScore: null,
-      selfImageScore: null,
+      painDomainScore: 10,
+      controlPowerlessnessScore: 10,
+      emotionalWellbeingScore: 10,
+      socialSupportScore: 10,
+      selfImageScore: 10,
       workImpact: 'none',
       relationshipImpact: 'none',
       sleepImpact: 'none',
@@ -155,6 +155,39 @@ describe('Endometriosis Grading Engine', () => {
     expect(result.overallSeverity).toBe('mild');
     expect(result.asrmStage).toBeNull();
     expect(result.firedRules).toHaveLength(0);
+  });
+
+  it('never derives an ASRM stage from symptoms', () => {
+    const data = createHealthyPatient();
+    data.painAssessment.hasPelvicPain = 'yes';
+    data.painAssessment.pelvicPainSeverity = 9;
+    data.painAssessment.pelvicPainTiming = 'constant';
+    const result = calculateEndoGrade(data);
+    expect(result.overallSeverity).toBe('critical');
+    expect(result.asrmStage).toBeNull();
+  });
+
+  it('withholds mild while an answer that could raise it is missing', () => {
+    const data = createHealthyPatient();
+    data.gastrointestinalSymptoms.hasGiSymptoms = 'yes';
+    data.gastrointestinalSymptoms.bowelObstructionSymptoms = '';
+    const result = calculateEndoGrade(data);
+    expect(result.overallSeverity).toBe('');
+    const flag = detectAdditionalFlags(data).find((f) => f.id === 'FLAG-INCOMPLETE-001');
+    expect(flag?.message).toBe('Assessment incomplete - not answered: bowel obstruction symptoms');
+  });
+
+  it('needs all five EHP-30 domains for the mean, and reports a raised severity early', () => {
+    const data = createHealthyPatient();
+    data.qualityOfLife.painDomainScore = 70;
+    data.qualityOfLife.controlPowerlessnessScore = 70;
+    data.qualityOfLife.emotionalWellbeingScore = 70;
+    data.qualityOfLife.socialSupportScore = 70;
+    data.qualityOfLife.selfImageScore = null;
+    const result = calculateEndoGrade(data);
+    expect(result.ehp30Score).toBeNull();
+    expect(result.overallSeverity).toBe('moderate'); // at least (4 x 70) / 5 = 56
+    expect(result.provisional).toBe(true);
   });
 
   it('returns moderate severity for moderate dysmenorrhoea + deep dyspareunia', () => {

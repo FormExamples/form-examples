@@ -84,12 +84,18 @@ export interface AssessmentData {
 /** The derived per-timepoint result (0-10 total + band). */
 export interface GradedTimepoint {
   timepointMinutes: number | null;
-  /** 0-10 — the sum of the five signs. */
-  total: number;
-  /** reassuring | moderately-low | low. */
-  band: Band;
+  /** 0-10 — the sum of the five signs; null until all five are answered. */
+  total: number | null;
+  /** The highest total still possible: missing signs counted as 2. */
+  maxTotal: number;
+  /**
+   * '' = withheld (Incomplete). With signs missing, a band is given only when
+   * even `maxTotal` is below 7; the true band is that one or lower.
+   */
+  band: Band | '';
   /** How many of the five signs were answered. */
   answeredCount: number;
+  missingSigns: SignField[];
   /** True when at least one sign was answered. */
   scored: boolean;
 }
@@ -132,6 +138,12 @@ export interface ApgarRule {
 /** The full grading result for one assessment. */
 export interface GradingResult {
   timepoints: GradedTimepoint[];
+  /** The lowest total; a maximum when incomplete; null = withheld (Incomplete). */
+  lowestTotal: number | null;
+  /** The band of `lowestTotal`; '' = withheld (Incomplete). */
+  summaryBand: Band | '';
+  /** True when all five signs are answered at every timepoint. */
+  complete: boolean;
   trend: Trend;
   firedSigns: FiredSign[];
   flaggedIssues: FlaggedIssue[];

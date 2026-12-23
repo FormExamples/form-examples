@@ -1,124 +1,203 @@
-// REBA (Rapid Entire Body Assessment) scoring rules.
+// The published REBA scoring tables and the inputs they need.
 //
-// Ported from the SvelteKit reference engine `src/lib/engine/reba-rules.ts`.
-// Each rule evaluates assessment data and returns true if the condition
-// is present. The REBA score is the sum of fired-rule scores, clamped to
-// the 1-15 range.
+// Source: Hignett S, McAtamney L. Rapid Entire Body Assessment (REBA).
+// Applied Ergonomics 2000;31(2):201-205, as set out in the REBA employee
+// assessment worksheet. See doc/scoring-rules.md.
 
-/**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {Object} RebaRule
- * @property {string} id
- * @property {string} system
- * @property {string} description
- * @property {number} score
- * @property {(d: AssessmentData) => boolean} evaluate
- */
-
-/** @type {RebaRule[]} */
-const rebaRules = [
-  // ─── NECK POSTURE ────────────────────────────────────────
-  { id: 'NECK-001', system: 'Neck', description: 'Neck flexed 0-20 degrees', score: 1,
-    evaluate: (d) => d.postureAssessment.neckAngle === 'flexed-0-20' },
-  { id: 'NECK-002', system: 'Neck', description: 'Neck flexed >20 degrees', score: 2,
-    evaluate: (d) => d.postureAssessment.neckAngle === 'flexed-20-plus' },
-  { id: 'NECK-003', system: 'Neck', description: 'Neck extended', score: 2,
-    evaluate: (d) => d.postureAssessment.neckAngle === 'extended' },
-  { id: 'NECK-004', system: 'Neck', description: 'Neck twisted or side-bending', score: 3,
-    evaluate: (d) => d.postureAssessment.neckAngle === 'twisted' },
-
-  // ─── TRUNK POSTURE ───────────────────────────────────────
-  { id: 'TRUNK-001', system: 'Trunk', description: 'Trunk upright (neutral)', score: 1,
-    evaluate: (d) => d.postureAssessment.trunkAngle === 'neutral' },
-  { id: 'TRUNK-002', system: 'Trunk', description: 'Trunk flexed 0-20 degrees', score: 2,
-    evaluate: (d) => d.postureAssessment.trunkAngle === 'flexed-0-20' },
-  { id: 'TRUNK-003', system: 'Trunk', description: 'Trunk flexed 20-60 degrees', score: 3,
-    evaluate: (d) => d.postureAssessment.trunkAngle === 'flexed-20-60' },
-  { id: 'TRUNK-004', system: 'Trunk', description: 'Trunk flexed >60 degrees', score: 4,
-    evaluate: (d) => d.postureAssessment.trunkAngle === 'flexed-60-plus' },
-  { id: 'TRUNK-005', system: 'Trunk', description: 'Trunk twisted', score: 3,
-    evaluate: (d) => d.postureAssessment.trunkAngle === 'twisted' },
-
-  // ─── SHOULDER / UPPER ARM ────────────────────────────────
-  { id: 'SHLDR-001', system: 'Shoulder', description: 'Shoulders raised or hunched', score: 2,
-    evaluate: (d) => d.postureAssessment.shoulderPosition === 'raised' },
-  { id: 'SHLDR-002', system: 'Shoulder', description: 'Arms abducted', score: 2,
-    evaluate: (d) => d.postureAssessment.shoulderPosition === 'abducted' },
-  { id: 'SHLDR-003', system: 'Shoulder', description: 'Arms flexed forward', score: 3,
-    evaluate: (d) => d.postureAssessment.shoulderPosition === 'flexed' },
-
-  // ─── WRIST ───────────────────────────────────────────────
-  { id: 'WRIST-001', system: 'Wrist', description: 'Wrist flexed', score: 2,
-    evaluate: (d) => d.postureAssessment.wristDeviation === 'flexed' },
-  { id: 'WRIST-002', system: 'Wrist', description: 'Wrist extended', score: 2,
-    evaluate: (d) => d.postureAssessment.wristDeviation === 'extended' },
-  { id: 'WRIST-003', system: 'Wrist', description: 'Wrist ulnar deviation', score: 3,
-    evaluate: (d) => d.postureAssessment.wristDeviation === 'ulnar-deviated' },
-  { id: 'WRIST-004', system: 'Wrist', description: 'Wrist radial deviation', score: 2,
-    evaluate: (d) => d.postureAssessment.wristDeviation === 'radial-deviated' },
-
-  // ─── SITTING / STANDING POSTURE ──────────────────────────
-  { id: 'POST-001', system: 'Posture', description: 'Slouched sitting posture', score: 2,
-    evaluate: (d) => d.postureAssessment.sittingPosture === 'slouched' },
-  { id: 'POST-002', system: 'Posture', description: 'Leaning forward while sitting', score: 2,
-    evaluate: (d) => d.postureAssessment.sittingPosture === 'leaning-forward' },
-  { id: 'POST-003', system: 'Posture', description: 'Asymmetric standing posture', score: 2,
-    evaluate: (d) => d.postureAssessment.standingPosture === 'asymmetric' },
-
-  // ─── WORKSTATION ─────────────────────────────────────────
-  { id: 'WS-001', system: 'Workstation', description: 'Desk height incorrect', score: 1,
-    evaluate: (d) =>
-      d.workstationSetup.deskHeight === 'too-low' || d.workstationSetup.deskHeight === 'too-high' },
-  { id: 'WS-002', system: 'Workstation', description: 'Monitor not at eye level', score: 1,
-    evaluate: (d) =>
-      d.workstationSetup.monitorHeight !== '' && d.workstationSetup.monitorHeight !== 'at-eye-level' },
-  { id: 'WS-003', system: 'Workstation', description: 'Keyboard placement incorrect', score: 1,
-    evaluate: (d) =>
-      d.workstationSetup.keyboardPlacement !== '' && d.workstationSetup.keyboardPlacement !== 'correct' },
-  { id: 'WS-004', system: 'Workstation', description: 'Mouse awkward reach', score: 1,
-    evaluate: (d) => d.workstationSetup.mousePlacement === 'awkward-reach' },
-
-  // ─── REPETITIVE TASKS ────────────────────────────────────
-  { id: 'REP-001', system: 'Repetition', description: 'Constant repetitive tasks', score: 2,
-    evaluate: (d) => d.repetitiveTasks.frequency === 'constantly' },
-  { id: 'REP-002', system: 'Repetition', description: 'Frequent repetitive tasks', score: 1,
-    evaluate: (d) => d.repetitiveTasks.frequency === 'frequently' },
-  { id: 'REP-003', system: 'Repetition', description: 'Heavy force required', score: 3,
-    evaluate: (d) => d.repetitiveTasks.forceRequired === 'heavy' },
-  { id: 'REP-004', system: 'Repetition', description: 'Moderate force required', score: 2,
-    evaluate: (d) => d.repetitiveTasks.forceRequired === 'moderate' },
-
-  // ─── MANUAL HANDLING ─────────────────────────────────────
-  { id: 'MH-001', system: 'Manual Handling', description: 'Heavy load lifting (>20kg)', score: 3,
-    evaluate: (d) => d.manualHandling.loadWeightKg !== null && d.manualHandling.loadWeightKg > 20 },
-  { id: 'MH-002', system: 'Manual Handling', description: 'Moderate load lifting (10-20kg)', score: 2,
-    evaluate: (d) =>
-      d.manualHandling.loadWeightKg !== null &&
-      d.manualHandling.loadWeightKg >= 10 &&
-      d.manualHandling.loadWeightKg <= 20 },
-  { id: 'MH-003', system: 'Manual Handling', description: 'Frequent lifting required', score: 2,
-    evaluate: (d) =>
-      d.manualHandling.liftingFrequency === 'frequent' ||
-      d.manualHandling.liftingFrequency === 'constant' },
-  { id: 'MH-004', system: 'Manual Handling', description: 'Heavy push/pull forces', score: 2,
-    evaluate: (d) => d.manualHandling.pushPullForces === 'heavy' },
-
-  // ─── VIBRATION ───────────────────────────────────────────
-  { id: 'VIB-001', system: 'Vibration', description: 'Vibration exposure present', score: 2,
-    evaluate: (d) => d.repetitiveTasks.vibrationExposure === 'yes' },
-
-  // ─── SYMPTOMS ────────────────────────────────────────────
-  { id: 'SYM-001', system: 'Symptoms', description: 'Severe pain (8-10)', score: 3,
-    evaluate: (d) => d.currentSymptoms.painSeverity !== null && d.currentSymptoms.painSeverity >= 8 },
-  { id: 'SYM-002', system: 'Symptoms', description: 'Moderate pain (5-7)', score: 2,
-    evaluate: (d) =>
-      d.currentSymptoms.painSeverity !== null &&
-      d.currentSymptoms.painSeverity >= 5 &&
-      d.currentSymptoms.painSeverity <= 7 },
-  { id: 'SYM-003', system: 'Symptoms', description: 'Unable to work due to symptoms', score: 3,
-    evaluate: (d) => d.currentSymptoms.impactOnWork === 'unable-to-work' },
-  { id: 'SYM-004', system: 'Symptoms', description: 'Severe impact on work', score: 2,
-    evaluate: (d) => d.currentSymptoms.impactOnWork === 'severe' }
+/** Table A, read as [neck - 1][trunk - 1][legs - 1]. */
+const tableA = [
+  [
+    [1, 2, 3, 4],
+    [2, 3, 4, 5],
+    [2, 4, 5, 6],
+    [3, 5, 6, 7],
+    [4, 6, 7, 8]
+  ],
+  [
+    [1, 2, 3, 4],
+    [3, 4, 5, 6],
+    [4, 5, 6, 7],
+    [5, 6, 7, 8],
+    [6, 7, 8, 9]
+  ],
+  [
+    [3, 3, 5, 6],
+    [4, 5, 6, 7],
+    [5, 6, 7, 8],
+    [6, 7, 8, 9],
+    [7, 8, 9, 9]
+  ]
 ];
 
-export { rebaRules };
+/** Table B, read as [lower arm - 1][upper arm - 1][wrist - 1]. */
+const tableB = [
+  [
+    [1, 2, 2],
+    [1, 2, 3],
+    [3, 4, 5],
+    [4, 5, 5],
+    [6, 7, 8],
+    [7, 8, 8]
+  ],
+  [
+    [1, 2, 3],
+    [2, 3, 4],
+    [4, 5, 5],
+    [5, 6, 7],
+    [7, 8, 8],
+    [8, 9, 9]
+  ]
+];
+
+/** Table C, read as [score A - 1][score B - 1]. */
+const tableC = [
+  [1, 1, 1, 2, 3, 3, 4, 5, 6, 7, 7, 7],
+  [1, 2, 2, 3, 4, 4, 5, 6, 6, 7, 7, 8],
+  [2, 3, 3, 3, 4, 5, 6, 7, 7, 8, 8, 8],
+  [3, 4, 4, 4, 5, 6, 7, 8, 8, 9, 9, 9],
+  [4, 4, 4, 5, 6, 7, 8, 8, 9, 9, 9, 9],
+  [6, 6, 6, 7, 8, 8, 9, 9, 10, 10, 10, 10],
+  [7, 7, 7, 8, 9, 9, 9, 10, 10, 11, 11, 11],
+  [8, 8, 8, 9, 10, 10, 10, 10, 10, 11, 11, 11],
+  [9, 9, 9, 10, 10, 10, 11, 11, 11, 12, 12, 12],
+  [10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 12],
+  [11, 11, 11, 11, 12, 12, 12, 12, 12, 12, 12, 12],
+  [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12]
+];
+
+/** One REBA input: its score, or null when unanswered, and the least it can be. */
+
+/** A recorded regional score, or null when it is blank or outside the published range. */
+function regionalScore(value, max) {
+  return value !== null && Number.isInteger(value) && value >= 1 && value <= max ? value : null;
+}
+
+/** Load score: under 5 kg 0, 5 to 10 kg 1, over 10 kg 2. No handling means no load. */
+function loadScore(data) {
+  const m = data.manualHandling;
+  if (m.loadWeightKg !== null) {
+    if (m.loadWeightKg > 10) return 2;
+    return m.loadWeightKg >= 5 ? 1 : 0;
+  }
+  return m.liftingFrequency === 'none' && m.pushPullForces === 'none' ? 0 : null;
+}
+
+/** One point for yes, none for no, null when unanswered. */
+function yesNoScore(value) {
+  if (value === 'yes') return 1;
+  return value === 'no' ? 0 : null;
+}
+
+const couplingScores = { good: 0, fair: 1, poor: 2, unacceptable: 3 };
+
+/** The least neck score that the recorded neck angle allows. */
+function leastNeck(angle) {
+  return ['flexed-20-plus', 'extended', 'twisted'].includes(angle) ? 2 : 1;
+}
+
+/** The least trunk score that the recorded trunk angle allows. */
+function leastTrunk(angle) {
+  if (angle === 'flexed-60-plus') return 4;
+  if (angle === 'flexed-20-60') return 3;
+  return ['flexed-0-20', 'twisted'].includes(angle) ? 2 : 1;
+}
+
+/** The least wrist score that the recorded wrist position allows. */
+function leastWrist(position) {
+  return ['ulnar-deviated', 'radial-deviated'].includes(position) ? 2 : 1;
+}
+
+/** Every input the published method needs, in worksheet order. */
+function rebaInputs(data) {
+  const p = data.postureAssessment;
+  const r = data.repetitiveTasks;
+  const m = data.manualHandling;
+  return [
+    {
+      id: 'REBA-NECK',
+      system: 'Neck',
+      label: 'Neck score',
+      score: regionalScore(p.neckScore, 3),
+      least: leastNeck(p.neckAngle)
+    },
+    {
+      id: 'REBA-TRUNK',
+      system: 'Trunk',
+      label: 'Trunk score',
+      score: regionalScore(p.trunkScore, 5),
+      least: leastTrunk(p.trunkAngle)
+    },
+    {
+      id: 'REBA-LEGS',
+      system: 'Legs',
+      label: 'Leg score',
+      score: regionalScore(p.legScore, 4),
+      least: 1
+    },
+    {
+      id: 'REBA-LOAD',
+      system: 'Load',
+      label: 'Load weight',
+      score: loadScore(data),
+      least: 0
+    },
+    {
+      id: 'REBA-SHOCK',
+      system: 'Load',
+      label: 'Shock or rapid build-up of force',
+      score: yesNoScore(m.shockForce),
+      least: 0
+    },
+    {
+      id: 'REBA-UPPER-ARM',
+      system: 'Upper arm',
+      label: 'Upper arm score',
+      score: regionalScore(p.upperArmScore, 6),
+      least: 1
+    },
+    {
+      id: 'REBA-LOWER-ARM',
+      system: 'Lower arm',
+      label: 'Lower arm score',
+      score: regionalScore(p.lowerArmScore, 2),
+      least: 1
+    },
+    {
+      id: 'REBA-WRIST',
+      system: 'Wrist',
+      label: 'Wrist score',
+      score: regionalScore(p.wristScore, 3),
+      least: leastWrist(p.wristDeviation)
+    },
+    {
+      id: 'REBA-COUPLING',
+      system: 'Coupling',
+      label: 'Coupling (grip)',
+      score: couplingScores[m.couplingQuality] ?? null,
+      least: 0
+    },
+    {
+      id: 'REBA-STATIC',
+      system: 'Activity',
+      label: 'Posture held for longer than 1 minute',
+      score: yesNoScore(r.staticPosture),
+      least: 0
+    },
+    {
+      id: 'REBA-REPEATED',
+      system: 'Activity',
+      label: 'Small-range actions repeated more than 4 times a minute',
+      score: yesNoScore(r.repeatedSmallMovements),
+      least: 0
+    },
+    {
+      id: 'REBA-RAPID',
+      system: 'Activity',
+      label: 'Rapid large changes in posture, or an unstable base',
+      score: yesNoScore(r.rapidPostureChange),
+      least: 0
+    }
+  ];
+}
+
+export { tableA, tableB, tableC, rebaInputs };

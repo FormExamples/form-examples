@@ -18,7 +18,8 @@ import { deriveEligibility, outcomeRules } from './rules.js';
 //       classification 4–5                          → urgent-breast-clinic / urgent
 //     otherwise                                     → '' / incomplete
 //
-// Completeness: the record is `complete` when eligibility inputs, consent, the
+// Completeness: a routine outcome is withheld while a required answer is missing.
+// The record is `complete` when eligibility inputs, consent, the
 // views taken, image adequacy, the reading outcome, and — after a recall — the
 // imaging classification are all present; otherwise `incomplete`.
 
@@ -28,29 +29,41 @@ import { deriveEligibility, outcomeRules } from './rules.js';
  * @typedef {import('./types.js').FiredRule} FiredRule
  */
 
-/**
- * Determine whether every required input for a final classification is present.
- * @param {ScreeningData} d
- * @returns {boolean}
- */
-function isComplete(d) {
-  // A symptomatic record is a complete (short-circuit) classification.
-  if (d.eligibility.symptomatic === 'yes') return true;
+/** The required answers still missing before a routine result can be final, in words. */
+function missingInputs(d) {
+  // A symptom alone settles the pathway, so nothing else is needed.
+  if (d.eligibility.symptomatic === 'yes') return [];
 
-  if (d.eligibility.symptomatic === '') return false;
-  if (d.eligibility.consentGiven === '') return false;
-  if (d.mammogram.viewsTaken === '') return false;
-  if (d.mammogram.imageAdequacy === '') return false;
-  if (d.reading.readingOutcome === '') return false;
-
-  // After a recall, a classification is required once assessment is performed.
-  if (d.reading.readingOutcome === 'recall-for-assessment') {
-    if (d.assessment.assessmentPerformed === 'yes' &&
-        d.assessment.imagingClassification === null) {
-      return false;
-    }
+  const missing = [];
+  const need = (label, unanswered) => {
+    if (unanswered) missing.push(label);
+  };
+  const episode = d.context.episodeType;
+  need('breast symptom', d.eligibility.symptomatic === '');
+  need('episode type', episode === '');
+  if (episode !== 'higher-risk-surveillance') {
+    need('higher-risk surveillance', d.identification.higherRiskSurveillance === '');
   }
-  return true;
+  // The age range applies to routine-recall episodes only.
+  if (episode === 'routine-recall' || episode === '') {
+    need('age', d.identification.ageYears === null);
+  }
+  need('consent', d.eligibility.consentGiven === '');
+  need('views taken', d.mammogram.viewsTaken === '');
+  need('image adequacy', d.mammogram.imageAdequacy === '');
+  need('reading outcome', d.reading.readingOutcome === '');
+  need(
+    'imaging classification',
+    d.reading.readingOutcome === 'recall-for-assessment' &&
+      d.assessment.assessmentPerformed === 'yes' &&
+      d.assessment.imagingClassification === null
+  );
+  return missing;
+}
+
+/** Whether every required input for a final classification is present. */
+function isComplete(d) {
+  return missingInputs(d).length === 0;
 }
 
 /**
@@ -81,6 +94,8 @@ function calculateGrade(data) {
     } catch (e) {
       console.warn(`Breast-screening rule ${rule.id} evaluation failed:`, e);
     }
+    // A routine result is reassuring, so it waits until the record is complete.
+    if (matched && rule.outcomeBand === 'routine' && !isComplete(data)) break;
     if (matched) {
       screeningOutcome = rule.screeningOutcome;
       outcomeBand = rule.outcomeBand;
@@ -101,7 +116,9 @@ function calculateGrade(data) {
   firedRules.unshift({
     id: 'R-ELIGIBILITY-01',
     category: 'eligibility',
-    description: `Eligibility status derived as "${eligibilityStatus}"`
+    description: eligibilityStatus
+      ? `Eligibility status derived as "${eligibilityStatus}"`
+      : 'Eligibility status not derived: a required answer is missing'
   });
 
   return {
@@ -115,4 +132,4 @@ function calculateGrade(data) {
   };
 }
 
-export { isComplete, calculateGrade };
+export { missingInputs, isComplete, calculateGrade };

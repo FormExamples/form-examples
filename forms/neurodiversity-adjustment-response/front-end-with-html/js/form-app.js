@@ -1,5 +1,5 @@
 import { calculateGrade } from './grader.js';
-import { emptyResponse, followUpUrgencyLabel, legalRiskBandLabel, outcomeClassificationLabel, overallDecisionLabel, responseStatusLabel } from './types.js';
+import { emptyResponse, followUpUrgencyLabel, legalRiskDisplay, outcomeClassificationLabel, overallDecisionLabel, responseStatusLabel } from './types.js';
 
 // Neurodiversity Adjustment Response — employer-reply wizard (vanilla JS).
 //
@@ -866,7 +866,7 @@ function renderReport() {
       <div class="axis-card">
         <span class="axis-name">B · Legal / discrimination risk</span>
         <span class="axis-value">
-          <span class="band-badge legal-${esc(legalRiskBand)}">${esc(legalRiskBandLabel(legalRiskBand))}</span>
+          <span class="band-badge legal-${esc(legalRiskBand)}">${esc(legalRiskDisplay(lastResult))}</span>
         </span>
       </div>
       <div class="axis-card">

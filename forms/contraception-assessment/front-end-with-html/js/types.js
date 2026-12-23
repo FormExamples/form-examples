@@ -120,25 +120,64 @@ function calculateAge(dob) {
   return age;
 }
 
-/** UKMEC category descriptive label. */
-function ukmecCategoryLabel(category) {
+/** Whole days since a date, or null when it is blank or not a date. */
+function daysSince(date) {
+  if (!date) return null;
+  const then = new Date(date).getTime();
+  return isNaN(then) ? null : Math.floor((Date.now() - then) / (1000 * 60 * 60 * 24));
+}
+
+/**
+ * UKMEC category label.
+ *   1 = No restriction (method can be used in any circumstances)
+ *   2 = Advantages outweigh risks (method can generally be used)
+ *   3 = Risks outweigh advantages (method not usually recommended)
+ *   4 = Unacceptable health risk (method should not be used)
+ */
+function ukmecCategory(category) {
   switch (category) {
-    case 1: return 'No restriction';
-    case 2: return 'Advantages outweigh risks';
-    case 3: return 'Risks outweigh advantages';
-    case 4: return 'Unacceptable health risk';
-    default: return '';
+    case 1:
+      return 'No restriction';
+    case 2:
+      return 'Advantages outweigh risks';
+    case 3:
+      return 'Risks outweigh advantages';
+    case 4:
+      return 'Unacceptable health risk';
   }
 }
 
-/** Long UKMEC label e.g. "UKMEC 3 - Risks outweigh advantages". */
-function ukmecLabel(category) {
-  return `UKMEC ${category} - ${ukmecCategoryLabel(category)}`;
+/** Short label for a method or overall result: "UKMEC 3", "At least UKMEC 3" or "Incomplete". */
+function ukmecShortLabel(category, status) {
+  if (status === 'not-covered') return 'Not covered by UKMEC';
+  if (category === null) return 'Incomplete';
+  return status === 'at-least' ? `At least UKMEC ${category}` : `UKMEC ${category}`;
+}
+
+/** Status of the overall result, for the same labels. */
+function overallStatus(result) {
+  if (result.overallHighestCategory === null) return 'incomplete';
+  return result.provisional ? 'at-least' : 'final';
+}
+
+/** UKMEC category label for display. */
+function ukmecLabel(category, status) {
+  const label = ukmecShortLabel(category, status);
+  return category === null ? label : `${label} - ${ukmecCategory(category)}`;
 }
 
 /** CSS class hint for a UKMEC-category badge. */
 function ukmecBadgeClass(category) {
-  return `ukmec-cat-${category}`;
+  return category === null ? '' : `ukmec-cat-${category}`;
 }
 
-export { emptyAssessment, calculateAge, ukmecCategoryLabel, ukmecLabel, ukmecBadgeClass };
+export {
+  emptyAssessment,
+  calculateAge,
+  daysSince,
+  ukmecCategory,
+  ukmecShortLabel,
+  overallStatus,
+  ukmecLabel,
+  ukmecBadgeClass
+};

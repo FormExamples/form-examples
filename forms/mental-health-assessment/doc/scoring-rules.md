@@ -80,12 +80,11 @@ evaluation of generalized anxiety disorder (Spitzer et al., 2006).
 
 The grading engine produces:
 
-- `phq9Total`, `phq9Band`.
-- `gad7Total`, `gad7Band`.
-- `suicidalityFlag` — `true` if PHQ-9 item 9 score > 0.
-- `functionalImpairmentScore` — from the PHQ-9 functional-impact follow-up
-  question ("how difficult have these problems made it for you...").
-- Risk-stratification level: `routine` / `urgent` / `emergency`.
+- `phq9` and `gad7`, each with `score` (`null` until every item is answered),
+  `severity` (empty while the lowest band is only possible, not certain),
+  `provisional` and `itemScores`.
+- `auditC` — AUDIT-C total, or `null` until its items are answered.
+- `additionalFlags` — includes `FLAG-PHQ9-SI` if PHQ-9 item 9 scores above 0.
 
 ## Important limitations
 

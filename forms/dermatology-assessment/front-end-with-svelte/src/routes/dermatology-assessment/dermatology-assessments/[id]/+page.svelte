@@ -56,11 +56,10 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    const { dlqiScore, dlqiCategoryLabel, firedRules } = calculateDLQI(assessment.data);
+    const { dlqiCategoryLabel, ...grade } = calculateDLQI(assessment.data);
     assessment.result = {
-      dlqiScore,
+      ...grade,
       dlqiCategory: dlqiCategoryLabel,
-      firedRules,
       additionalFlags: detectAdditionalFlags(assessment.data),
       timestamp: new Date().toISOString()
     };

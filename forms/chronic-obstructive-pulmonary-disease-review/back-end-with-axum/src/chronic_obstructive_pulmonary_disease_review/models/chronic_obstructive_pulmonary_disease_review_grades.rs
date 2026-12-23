@@ -17,7 +17,7 @@ pub struct Model {
     pub gold_airflow_grade: String,
     pub symptom_burden: String,
     pub exacerbation_risk: String,
-    pub abe_group: String,
+    pub abe_group: Option<String>,
     pub review_status: String,
     pub graded_at: DateTimeWithTimeZone,
     pub chronic_obstructive_pulmonary_disease_review_id: Uuid,

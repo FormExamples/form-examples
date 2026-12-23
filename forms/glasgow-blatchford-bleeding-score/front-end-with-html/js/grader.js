@@ -17,8 +17,9 @@ import { bloodUreaPoints, cardiacFailurePoint, gbsRules, haemoglobinPoints, hepa
 //   gbsScore  = sum of the eight contributions (0..23)
 //   riskBand  = gbsScore == 0 ? 'very-low' : gbsScore <= 5 ? 'low-moderate' : 'high'
 //
-// A missing numeric input contributes 0 points; `flags.js` raises a
-// data-completeness flag separately. `complete` is true only once all eight
+// The very-low band leads to discharge, so it needs every answer: until then the
+// band and total are withheld ('' and null). A band that is already higher is
+// shown as provisional, because more answers can only raise the score. `complete` is true only once all eight
 // parameters are answered and the patient's sex is known.
 
 /**
@@ -83,8 +84,9 @@ function evaluateRules(data) {
  * @returns {{ bloodUreaPoints: 0|2|3|4|6, haemoglobinPoints: 0|1|3|6,
  *             systolicBloodPressurePoints: 0|1|2|3, pulsePoint: 0|1,
  *             melaenaPoint: 0|1, syncopePoint: 0|2, hepaticDiseasePoint: 0|2,
- *             cardiacFailurePoint: 0|2, gbsScore: number, riskBand: RiskBand,
- *             recommendedManagement: string, complete: boolean,
+ *             cardiacFailurePoint: 0|2, gbsScore: number | null, minimumScore: number,
+ *             riskBand: RiskBand, recommendedManagement: string,
+ *             complete: boolean, provisional: boolean,
  *             firedRules: FiredRule[] }}
  */
 function calculateGbsGrade(data) {
@@ -97,23 +99,28 @@ function calculateGbsGrade(data) {
   const hepatic = hepaticDiseasePoint(data);
   const cardiac = cardiacFailurePoint(data);
 
-  const gbsScore =
+  // Every unanswered parameter counts 0, the fewest points it can score, and an
+  // unknown sex uses the women's table, so this is the least severe result possible.
+  const minimumScore =
     urea + hb + sbp + pulse + melaena + syncope + hepatic + cardiac;
-
-  const band = riskBandFor(gbsScore);
   const complete = isComplete(data);
+  const band = riskBandFor(minimumScore);
+  const withheld = !complete && band.riskBand === 'very-low';
+  const provisional = !complete && !withheld;
+  const gbsScore = complete ? minimumScore : null;
   const firedRules = evaluateRules(data);
 
   // Record the derived band decision as a `band` audit row, mirroring the
   // grade_rule table's `band` parameter.
-  firedRules.push({
-    id: `R-BAND-${band.riskBand.toUpperCase()}-01`,
-    parameter: 'band',
-    points: null,
-    category: 'band-band',
-    description:
-      `GBS total ${gbsScore}${complete ? '' : ' (partial)'} → ${band.riskBand} risk`
-  });
+  if (!withheld) {
+    firedRules.push({
+      id: `R-BAND-${band.riskBand.toUpperCase()}-01`,
+      parameter: 'band',
+      points: null,
+      category: 'band-band',
+      description: `GBS total ${complete ? '' : 'at least '}${minimumScore} → ${band.riskBand} risk`
+    });
+  }
 
   return {
     bloodUreaPoints: urea,
@@ -125,9 +132,14 @@ function calculateGbsGrade(data) {
     hepaticDiseasePoint: hepatic,
     cardiacFailurePoint: cardiac,
     gbsScore,
-    riskBand: band.riskBand,
-    recommendedManagement: band.recommendedManagement,
+    minimumScore,
+    riskBand: withheld ? '' : band.riskBand,
+    recommendedManagement: withheld
+      ? ''
+      : band.recommendedManagement +
+        (provisional && band.riskBand !== 'high' ? ' Provisional: the unanswered items may raise the score.' : ''),
     complete,
+    provisional,
     firedRules
   };
 }

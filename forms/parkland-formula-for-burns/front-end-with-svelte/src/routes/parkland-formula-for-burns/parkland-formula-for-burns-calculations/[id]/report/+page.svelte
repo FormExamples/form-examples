@@ -16,7 +16,10 @@
     mechanismLabel,
     formatVolume,
     formatRate,
-    formatHours
+    formatHours,
+    firstRateText,
+    guidanceText,
+    urineTargetText
   } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
@@ -51,8 +54,6 @@
       pdfError = 'Failed to generate PDF. Please check your connection and try again.';
     }
   }
-
-  const isOverdue = $derived(!!result && result.status === 'overdue');
 </script>
 
 {#if result}
@@ -90,25 +91,9 @@
     <!-- Recommended action -->
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommended action</h2>
-      {#if result.status === 'incomplete'}
-        <p class="text-sm text-base-content/80">
-          Body weight and %TBSA are both required to compute the resuscitation volume. Record the
-          missing input and re-calculate.
-        </p>
-      {:else if isOverdue}
-        <p class="text-sm text-base-content/80">
-          The first-8-h window from injury has <strong>elapsed</strong>. Give the outstanding
-          first-phase volume now as a priority, then re-plan the remainder against the 24 h total,
-          and continue titrating to urine output.
-        </p>
-      {:else}
-        <p class="text-sm text-base-content/80">
-          Commence crystalloid at the first-phase rate below and <strong>
-            titrate to a urine output of 0.5-1.0 mL/kg/h
-          </strong>. The Parkland volume is a starting estimate only and does not replace specialist
-          burns advice.
-        </p>
-      {/if}
+      <p class="text-sm text-base-content/80">
+        {guidanceText(result, data.burn.tbsaPercent, data.identification.ageBand)}
+      </p>
     </div>
 
     <!-- Resuscitation plan -->
@@ -141,11 +126,7 @@
           <tr class="border-b border-base-200 font-semibold">
             <td class="py-2 pr-4">First-phase rate (remaining window)</td>
             <td class="py-2">
-              {#if result.total24hVolumeMl !== null && result.first8hRateMlPerHour === null}
-                Overdue — give outstanding volume now
-              {:else}
-                {formatRate(result.first8hRateMlPerHour)}
-              {/if}
+              {firstRateText(result)}
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -153,15 +134,9 @@
             <td class="py-2">{formatRate(result.next16hRateMlPerHour)}</td>
           </tr>
           <tr class="border-b border-base-200">
-            <td class="py-2 pr-4">Urine-output target (0.5-1.0 mL/kg/h)</td>
+            <td class="py-2 pr-4">Urine-output target</td>
             <td class="py-2">
-              {#if result.targetUrineOutputLowMlPerHour === null}
-                —
-              {:else}
-                {formatRate(result.targetUrineOutputLowMlPerHour)} - {formatRate(
-                  result.targetUrineOutputHighMlPerHour
-                )}
-              {/if}
+              {urineTargetText(result, data.identification.ageBand)}
             </td>
           </tr>
         </tbody>

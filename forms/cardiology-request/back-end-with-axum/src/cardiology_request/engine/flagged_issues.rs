@@ -1,11 +1,11 @@
 //! Safety-critical flag detection, independent of the four axes.
 //!
-//! Ported from `front-end-with-svelte/src/lib/engine/flagged-issues.ts`. Flag
+//! Matches `front-end-with-svelte/src/lib/engine/flagged-issues.ts`. Flag
 //! categories mirror `sql/07_create_table_cardiology_request_grade_flag.sql`.
 //! Flags are returned sorted high → medium → low priority.
 
 use super::types::{CardiologyRequest, Flag};
-use super::utils::has_typical_angina;
+use super::utils::{has_typical_angina, missing_triage_items};
 
 fn flag(
     flag_id: &str,
@@ -44,7 +44,7 @@ pub fn detect_flags(r: &CardiologyRequest) -> Vec<Flag> {
             "F-SUSPECTED-ACS-001",
             "suspected-acs",
             "high",
-            "Suspected acute coronary syndrome (or elevated troponin) is present.",
+            "Suspected acute coronary syndrome (red flag or elevated troponin).",
             "Divert to the emergency ACS pathway now; do not wait for a routine cardiology clinic.",
         ));
     }
@@ -55,30 +55,30 @@ pub fn detect_flags(r: &CardiologyRequest) -> Vec<Flag> {
             "F-EXERTIONAL-SYNCOPE-001",
             "exertional-syncope",
             "high",
-            "Exertional syncope is reported.",
-            "Arrange urgent assessment for a structural or arrhythmic cause; advise driving / activity precautions.",
+            "Exertional syncope reported.",
+            "Arrange urgent assessment for a structural or arrhythmic cause; advise driving and activity precautions.",
         ));
     }
 
     // ─── new-onset-heart-failure ───
     if r.new_onset_heart_failure {
         flags.push(flag(
-            "F-NEW-ONSET-HF-001",
+            "F-NEW-ONSET-HEART-FAILURE-001",
             "new-onset-heart-failure",
             "high",
-            "New-onset heart failure is reported.",
+            "New-onset heart failure reported.",
             "Arrange urgent assessment per NICE NG106; check BNP / NT-proBNP and arrange echocardiography.",
         ));
     }
 
     // ─── red-flag-chest-pain ───
-    if has_typical_angina(r) && !r.suspected_acs {
+    if has_typical_angina(r) {
         flags.push(flag(
             "F-RED-FLAG-CHEST-PAIN-001",
             "red-flag-chest-pain",
             "medium",
-            "Typical-angina chest pain is reported without a coded ACS red flag.",
-            "Vet for urgent rapid-access chest-pain review rather than a routine clinic.",
+            "Typical-angina chest pain reported.",
+            "Expedite rapid-access chest-pain assessment (NICE CG95).",
         ));
     }
 
@@ -88,8 +88,8 @@ pub fn detect_flags(r: &CardiologyRequest) -> Vec<Flag> {
             "F-MISSING-REASON-001",
             "missing-reason",
             "medium",
-            "No primary reason for referral was supplied.",
-            "Query the referrer for the primary reason before the referral can be vetted.",
+            "No referral reason recorded.",
+            "Query the referrer for the primary reason for referral before vetting.",
         ));
     }
 
@@ -98,16 +98,31 @@ pub fn detect_flags(r: &CardiologyRequest) -> Vec<Flag> {
         flags.push(flag(
             "F-MISSING-CLINICAL-QUESTION-001",
             "missing-clinical-question",
-            "low",
-            "No specific clinical question was supplied.",
-            "Ask the referrer for the specific question the cardiology team should answer.",
+            "medium",
+            "No specific clinical question recorded.",
+            "Query the referrer for the specific question the cardiology team should answer.",
+        ));
+    }
+
+    // ─── other: unanswered screening questions ───
+    let missing = missing_triage_items(r);
+    if !missing.is_empty() {
+        flags.push(flag(
+            "F-INCOMPLETE-SCREEN-001",
+            "other",
+            "medium",
+            &format!(
+                "Safety screen incomplete: {} not answered.",
+                missing.join(", ")
+            ),
+            "Answer these before treating the referral as safe or routine.",
         ));
     }
 
     // ─── other: ECG abnormality with no ECG actually performed ───
     if r.referral_reason == "abnormal-ecg" && !r.ecg_done {
         flags.push(flag(
-            "F-OTHER-001",
+            "F-ECG-NOT-RECORDED-001",
             "other",
             "low",
             "Referral reason is an abnormal ECG but no resting ECG is recorded as performed.",

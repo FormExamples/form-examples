@@ -35,7 +35,7 @@
  * @property {string} id                  - UUID of the assessment record
  * @property {string} nhsNumber           - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName         - "Surname, Given" display name
- * @property {number} aq10Score           - AQ-10 total score, 0-10
+ * @property {number | null} aq10Score    - AQ-10 total score, 0-10; null while incomplete
  * @property {ScreeningOutcome} screeningOutcome - Below or at/above threshold
  * @property {AgeGroup} ageGroup          - Child, Adolescent, or Adult
  * @property {ReferralStatus} referralStatus - Referral pathway status

@@ -6,11 +6,11 @@
     "state"
   ],
   "clock": "2026-09-03T12:00:00Z",
-  "note": "calculateCFS evaluates cfs-rules.js and takes the MAX score among fired rules (CFS 1 default when none fire). detectAdditionalFlags is independent of the CFS score. calculateAge() uses new Date() for 'today', so dates of birth are chosen relative to the frozen clock (2026-09-03) to keep age-gated rules (CFS-002 >=75, FLAG-AGE-001 >=90) stable.",
+  "note": "calculateCFS returns the Clinical Frailty Scale score the clinician recorded, or null. No other finding changes it. detectAdditionalFlags flags a score below the lowest one whose description fits the recorded daily activities. calculateAge() uses today, so dates of birth are chosen relative to the frozen clock (2026-09-03) to keep FLAG-AGE-001 (90 or over) stable.",
   "personas": [
     {
       "name": "Very fit older adult, fully independent",
-      "description": "68-year-old living independently, all ADLs and IADLs independent, normal cognition, normal gait/balance with Timed Up and Go 8s, no falls, MNA 26 (well-nourished), 2 medications, no comorbidities, no depression or isolation. No CFS rule fires (all thresholds are for impairment, not normal function), so the score defaults to CFS 1 - Very Fit with an empty fired-rules audit trail. No flags fire either.",
+      "description": "68-year-old, independent in every activity, normal cognition and mobility. The clinician recorded CFS 1. No flags.",
       "state": {
         "demographics": {
           "firstName": "Alice",
@@ -31,7 +31,8 @@
           "cleaningIADL": "independent",
           "shoppingIADL": "independent",
           "financesIADL": "independent",
-          "medicationManagementIADL": "independent"
+          "medicationManagementIADL": "independent",
+          "clinicalFrailtyScale": "1"
         },
         "cognitiveScreen": {
           "mmseScore": 29,
@@ -106,13 +107,20 @@
       },
       "expected": {
         "cfsScore": 1,
-        "firedRules": [],
+        "firedRules": [
+          {
+            "id": "CFS-1",
+            "domain": "Clinical judgement",
+            "description": "CFS 1 - Very Fit, recorded by the clinician",
+            "score": 1
+          }
+        ],
         "additionalFlags": []
       }
     },
     {
       "name": "Vulnerable older adult, early frailty markers",
-      "description": "78-year-old living with family: one ADL (bathing) needs assistance and two IADLs (cooking, cleaning) need assistance, unsteady gait with no fall history, mild cognitive impairment, well-nourished (MNA 25), 7 medications with good adherence, controlled hypertension. Three rules fire at score 4 (CFS-006 1-2 ADLs needing assistance, CFS-007 unsteady gait without falls, CFS-008 mild cognitive impairment), giving CFS 4 - Vulnerable. Exactly one medium flag fires for the 7-medication polypharmacy count.",
+      "description": "The clinician recorded CFS 4. The patient needs help with bathing, which the scale describes under CFS 6, so a flag asks for both to be checked. Other medium flags: 7 medicines, mild cognitive impairment, unsteady gait.",
       "state": {
         "demographics": {
           "firstName": "Robert",
@@ -133,7 +141,8 @@
           "cleaningIADL": "needs-assistance",
           "shoppingIADL": "independent",
           "financesIADL": "independent",
-          "medicationManagementIADL": "independent"
+          "medicationManagementIADL": "independent",
+          "clinicalFrailtyScale": "4"
         },
         "cognitiveScreen": {
           "mmseScore": 24,
@@ -210,21 +219,9 @@
         "cfsScore": 4,
         "firedRules": [
           {
-            "id": "CFS-006",
-            "domain": "Functional",
-            "description": "1-2 ADLs need assistance",
-            "score": 4
-          },
-          {
-            "id": "CFS-007",
-            "domain": "Mobility",
-            "description": "Unsteady gait without recent falls",
-            "score": 4
-          },
-          {
-            "id": "CFS-008",
-            "domain": "Cognition",
-            "description": "Mild cognitive impairment",
+            "id": "CFS-4",
+            "domain": "Clinical judgement",
+            "description": "CFS 4 - Living with Very Mild Frailty, recorded by the clinician",
             "score": 4
           }
         ],
@@ -234,13 +231,31 @@
             "category": "Polypharmacy",
             "message": "7 medications - polypharmacy review recommended",
             "priority": "medium"
+          },
+          {
+            "id": "FLAG-CFS-001",
+            "category": "Frailty",
+            "message": "CFS 4 recorded, but the patient needs help with personal care, which the scale describes as CFS 6 or higher - check both",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-COGNITION-001",
+            "category": "Cognition",
+            "message": "Mild cognitive impairment - further assessment",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-MOBILITY-001",
+            "category": "Mobility",
+            "message": "Unsteady gait or severely impaired balance - physiotherapy assessment",
+            "priority": "medium"
           }
         ]
       }
     },
     {
-      "name": "Terminally ill, nursing-home resident",
-      "description": "92-year-old nursing-home resident: all 5 ADLs and IADLs dependent, severe cognitive impairment (MMSE 5) with delirium risk, unable to walk with severely impaired balance, 5 falls in the past year, poor appetite with swallowing difficulties and 12kg weight loss (MNA 10), 14 medications with poor adherence and both Beers-criteria and high-risk-medication flags, poorly-controlled diabetes with heart failure and renal disease, severe depression and severe social isolation with advance directives (DNACPR) in place, continuous urinary and faecal incontinence, Braden 8 with a Stage 4 pressure injury. Sixteen rules fire; the highest is CFS-027 (severe malnutrition with inability to eat, all ADLs dependent) at score 9, so CFS 9 - Terminally Ill. Nineteen flags fire: ten high, eight medium, one low (advance directives).",
+      "name": "Very severe frailty, nursing-home resident",
+      "description": "92-year-old, completely dependent for personal care and approaching the end of life. The scale keeps CFS 9 for people who are not otherwise living with severe frailty, so the clinician recorded CFS 8. The other findings raise flags.",
       "state": {
         "demographics": {
           "firstName": "Margaret",
@@ -261,7 +276,8 @@
           "cleaningIADL": "dependent",
           "shoppingIADL": "dependent",
           "financesIADL": "dependent",
-          "medicationManagementIADL": "dependent"
+          "medicationManagementIADL": "dependent",
+          "clinicalFrailtyScale": "8"
         },
         "cognitiveScreen": {
           "mmseScore": 5,
@@ -335,103 +351,13 @@
         }
       },
       "expected": {
-        "cfsScore": 9,
+        "cfsScore": 8,
         "firedRules": [
           {
-            "id": "CFS-014",
-            "domain": "Polypharmacy",
-            "description": "Taking ≥10 medications (polypharmacy)",
-            "score": 5
-          },
-          {
-            "id": "CFS-015",
-            "domain": "Nutrition",
-            "description": "Poor appetite or MNA score indicating malnutrition risk",
-            "score": 5
-          },
-          {
-            "id": "CFS-017",
-            "domain": "Mobility",
-            "description": "Unable to walk independently with severe balance impairment",
-            "score": 6
-          },
-          {
-            "id": "CFS-018",
-            "domain": "Mobility",
-            "description": "Multiple falls (≥3) in the past year",
-            "score": 6
-          },
-          {
-            "id": "CFS-019",
-            "domain": "Comorbidities",
-            "description": "Poorly controlled diabetes with comorbidities",
-            "score": 6
-          },
-          {
-            "id": "CFS-020",
-            "domain": "Psychosocial",
-            "description": "Moderate to severe depression",
-            "score": 6
-          },
-          {
-            "id": "CFS-021",
-            "domain": "Functional",
-            "description": "All 5 ADLs dependent",
-            "score": 7
-          },
-          {
-            "id": "CFS-022",
-            "domain": "Cognition",
-            "description": "Severe cognitive impairment",
-            "score": 7
-          },
-          {
-            "id": "CFS-023",
-            "domain": "Cognition",
-            "description": "MMSE score <10 indicating severe dementia",
-            "score": 7
-          },
-          {
-            "id": "CFS-024",
-            "domain": "Continence",
-            "description": "Continuous urinary and faecal incontinence",
-            "score": 7
-          },
-          {
-            "id": "CFS-025",
-            "domain": "Functional",
-            "description": "Completely dependent with severe cognitive impairment and bedbound",
+            "id": "CFS-8",
+            "domain": "Clinical judgement",
+            "description": "CFS 8 - Living with Very Severe Frailty, recorded by the clinician",
             "score": 8
-          },
-          {
-            "id": "CFS-026",
-            "domain": "Skin",
-            "description": "Advanced pressure injuries (Stage 3-4)",
-            "score": 8
-          },
-          {
-            "id": "CFS-027",
-            "domain": "Nutrition",
-            "description": "Severe malnutrition with weight loss and inability to eat",
-            "score": 9
-          },
-          {
-            "id": "CFS-028",
-            "domain": "Polypharmacy",
-            "description": "Beers criteria flags with high-risk medications",
-            "score": 5
-          },
-          {
-            "id": "CFS-029",
-            "domain": "Cognition",
-            "description": "Delirium risk with cognitive impairment",
-            "score": 6
-          },
-          {
-            "id": "CFS-030",
-            "domain": "Skin",
-            "description": "Braden scale score ≤12 (high pressure injury risk)",
-            "score": 6
           }
         ],
         "additionalFlags": [
@@ -544,10 +470,266 @@
             "priority": "medium"
           },
           {
+            "id": "FLAG-FUNCTION-001",
+            "category": "Function",
+            "message": "Dependent for 5 of 5 basic activities of daily living - review care needs",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-MOBILITY-001",
+            "category": "Mobility",
+            "message": "Unsteady gait or severely impaired balance - physiotherapy assessment",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-NUTR-005",
+            "category": "Nutrition",
+            "message": "Reduced or poor appetite - nutritional assessment",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-DIABETES-001",
+            "category": "Comorbidities",
+            "message": "Poorly controlled diabetes - review treatment",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-CONT-002",
+            "category": "Continence",
+            "message": "Faecal incontinence - assess underlying cause",
+            "priority": "medium"
+          },
+          {
             "id": "FLAG-PSYCH-003",
             "category": "Psychosocial",
             "message": "Advance directives in place: DNACPR in place",
             "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CFS 5 from the published description",
+      "description": "CFS version 2.0, level 5: people who need help with high-order activities such as finances, heavy housework and medications. Recorded as CFS 5, which fits, so no flag.",
+      "state": {
+        "demographics": {
+          "firstName": "Edwin",
+          "lastName": "Marsh",
+          "dateOfBirth": "1958-03-15",
+          "sex": "male",
+          "weight": 64,
+          "height": 162,
+          "livingSituation": "independent"
+        },
+        "functionalAssessment": {
+          "bathingADL": "independent",
+          "dressingADL": "independent",
+          "toiletingADL": "independent",
+          "transferringADL": "independent",
+          "feedingADL": "independent",
+          "cookingIADL": "independent",
+          "cleaningIADL": "needs-assistance",
+          "shoppingIADL": "independent",
+          "financesIADL": "needs-assistance",
+          "medicationManagementIADL": "needs-assistance",
+          "clinicalFrailtyScale": "5"
+        },
+        "cognitiveScreen": {
+          "mmseScore": 29,
+          "mocaScore": null,
+          "orientationIntact": "yes",
+          "memoryImpairment": "no",
+          "executiveFunctionImpairment": "no",
+          "deliriumRisk": "no",
+          "cognitiveStatus": "normal"
+        },
+        "mobilityFalls": {
+          "gaitAssessment": "normal",
+          "balanceAssessment": "normal",
+          "fallHistory": "no",
+          "fallsLastYear": 0,
+          "fearOfFalling": "no",
+          "mobilityAids": "no",
+          "mobilityAidType": "",
+          "timedUpAndGo": 8
+        },
+        "nutrition": {
+          "weightChangeLastSixMonths": "no",
+          "weightChangeKg": null,
+          "weightChangeDirection": "",
+          "appetite": "normal",
+          "swallowingDifficulties": "no",
+          "dentalStatus": "good",
+          "mnaScore": 26
+        },
+        "polypharmacyReview": {
+          "numberOfMedications": 2,
+          "highRiskMedications": "no",
+          "highRiskMedicationDetails": "",
+          "beersCriteriaFlags": "no",
+          "beersCriteriaDetails": "",
+          "medicationAdherence": "good"
+        },
+        "medications": [],
+        "comorbidities": {
+          "cardiovascularDisease": "no",
+          "cardiovascularDetails": "",
+          "diabetes": "no",
+          "diabetesControl": "",
+          "renalDisease": "no",
+          "renalDetails": "",
+          "respiratoryDisease": "no",
+          "respiratoryDetails": "",
+          "musculoskeletalDisease": "no",
+          "musculoskeletalDetails": "",
+          "visualDeficit": "no",
+          "hearingDeficit": "no"
+        },
+        "psychosocial": {
+          "depressionScreen": "normal",
+          "gds15Score": null,
+          "socialIsolation": "none",
+          "hasCaregiver": "no",
+          "caregiverDetails": "",
+          "advanceDirectives": "no",
+          "advanceDirectiveDetails": ""
+        },
+        "continenceSkin": {
+          "urinaryIncontinence": "no",
+          "urinaryIncontinenceFrequency": "",
+          "faecalIncontinence": "no",
+          "faecalIncontinenceFrequency": "",
+          "bradenScale": 20,
+          "pressureInjuryPresent": "no",
+          "pressureInjuryStage": "",
+          "skinIntegrity": "intact"
+        }
+      },
+      "expected": {
+        "cfsScore": 5,
+        "firedRules": [
+          {
+            "id": "CFS-5",
+            "domain": "Clinical judgement",
+            "description": "CFS 5 - Living with Mild Frailty, recorded by the clinician",
+            "score": 5
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "Partly answered: CFS not recorded",
+      "description": "Every other answer is favourable except two falls. The score stays blank and is not CFS 1. The falls flag does not wait.",
+      "state": {
+        "demographics": {
+          "firstName": "Ruth",
+          "lastName": "Adeyemi",
+          "dateOfBirth": "1958-03-15",
+          "sex": "female",
+          "weight": 64,
+          "height": 162,
+          "livingSituation": "independent"
+        },
+        "functionalAssessment": {
+          "bathingADL": "independent",
+          "dressingADL": "independent",
+          "toiletingADL": "independent",
+          "transferringADL": "independent",
+          "feedingADL": "independent",
+          "cookingIADL": "independent",
+          "cleaningIADL": "independent",
+          "shoppingIADL": "independent",
+          "financesIADL": "independent",
+          "medicationManagementIADL": "independent",
+          "clinicalFrailtyScale": ""
+        },
+        "cognitiveScreen": {
+          "mmseScore": 29,
+          "mocaScore": null,
+          "orientationIntact": "yes",
+          "memoryImpairment": "no",
+          "executiveFunctionImpairment": "no",
+          "deliriumRisk": "no",
+          "cognitiveStatus": "normal"
+        },
+        "mobilityFalls": {
+          "gaitAssessment": "normal",
+          "balanceAssessment": "normal",
+          "fallHistory": "yes",
+          "fallsLastYear": 2,
+          "fearOfFalling": "no",
+          "mobilityAids": "no",
+          "mobilityAidType": "",
+          "timedUpAndGo": 8
+        },
+        "nutrition": {
+          "weightChangeLastSixMonths": "no",
+          "weightChangeKg": null,
+          "weightChangeDirection": "",
+          "appetite": "normal",
+          "swallowingDifficulties": "no",
+          "dentalStatus": "good",
+          "mnaScore": 26
+        },
+        "polypharmacyReview": {
+          "numberOfMedications": 2,
+          "highRiskMedications": "no",
+          "highRiskMedicationDetails": "",
+          "beersCriteriaFlags": "no",
+          "beersCriteriaDetails": "",
+          "medicationAdherence": "good"
+        },
+        "medications": [],
+        "comorbidities": {
+          "cardiovascularDisease": "no",
+          "cardiovascularDetails": "",
+          "diabetes": "no",
+          "diabetesControl": "",
+          "renalDisease": "no",
+          "renalDetails": "",
+          "respiratoryDisease": "no",
+          "respiratoryDetails": "",
+          "musculoskeletalDisease": "no",
+          "musculoskeletalDetails": "",
+          "visualDeficit": "no",
+          "hearingDeficit": "no"
+        },
+        "psychosocial": {
+          "depressionScreen": "normal",
+          "gds15Score": null,
+          "socialIsolation": "none",
+          "hasCaregiver": "no",
+          "caregiverDetails": "",
+          "advanceDirectives": "no",
+          "advanceDirectiveDetails": ""
+        },
+        "continenceSkin": {
+          "urinaryIncontinence": "no",
+          "urinaryIncontinenceFrequency": "",
+          "faecalIncontinence": "no",
+          "faecalIncontinenceFrequency": "",
+          "bradenScale": 20,
+          "pressureInjuryPresent": "no",
+          "pressureInjuryStage": "",
+          "skinIntegrity": "intact"
+        }
+      },
+      "expected": {
+        "cfsScore": null,
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-FALLS-001",
+            "category": "Falls Risk",
+            "message": "Fall history reported (2 falls in past year)",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete assessment",
+            "message": "Clinical Frailty Scale score not recorded - a clinician must judge it. Other findings cannot replace it",
+            "priority": "medium"
           }
         ]
       }

@@ -10,7 +10,7 @@ export function riskLevelLabel(level: RiskLevel): string {
     case 'high':
       return 'High Risk - Uncontrolled conditions, multiple comorbidities';
     default:
-      return `Risk: ${level}`;
+      return 'Incomplete - some questions are not answered';
   }
 }
 
@@ -38,8 +38,13 @@ export function riskLevelShort(level: RiskLevel): string {
     case 'high':
       return 'High';
     default:
-      return String(level);
+      return 'Incomplete';
   }
+}
+
+/** Risk level for display; "At least" while an unanswered question could raise it. */
+export function riskLevelDisplay(result: { riskLevel: RiskLevel; provisional: boolean }): string {
+  return `${result.provisional ? 'At least ' : ''}${riskLevelShort(result.riskLevel)}`;
 }
 
 /** Calculate age from date of birth string. */

@@ -24,6 +24,7 @@
 <egfr>0.0</egfr>
 <recent_chemo_radiotherapy>Example treatment</recent_chemo_radiotherapy>
 <claustrophobia>true</claustrophobia>
+<screen_complete>true</screen_complete>
 <weight_kg>70.0</weight_kg>
 <urgency>routine</urgency>
 <ir_me_r_justification></ir_me_r_justification>

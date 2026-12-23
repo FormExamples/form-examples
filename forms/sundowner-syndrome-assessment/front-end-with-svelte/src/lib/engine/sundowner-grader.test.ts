@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { gradeSundowner, sumCMAI, sumNPI } from './sundowner-grader';
+import { gradeSundowner, sumNPI } from './sundowner-grader';
 import { detectAdditionalFlags } from './flagged-issues';
 import { createDefaultAssessment } from './defaults';
+import { cmaiText, severityText } from './utils';
 import type { AssessmentData } from './types';
 
 /** Set every CMAI item to the same 1..7 score. */
@@ -12,15 +13,34 @@ function setAllCMAI(data: AssessmentData, score: number) {
 }
 
 describe('Sundowner CMAI / NPI scoring', () => {
-  it('blank assessment scores at the floor and classifies mild', () => {
+  it('gives no total and no band for a blank assessment', () => {
+    const result = gradeSundowner(createDefaultAssessment());
+    expect(result.cmaiScore).toBeNull();
+    expect(result.npiScore).toBeNull();
+    expect(result.severity).toBe('');
+    expect(result.firedRules).toHaveLength(0);
+    expect(severityText(result.severity, result.provisional)).toBe('Incomplete');
+  });
+
+  it('withholds the lowest band while one CMAI item is unanswered', () => {
     const data = createDefaultAssessment();
-    const cmai = sumCMAI(data);
-    expect(cmai.total).toBe(29); // 29 items × 1 (unanswered treated as "Never")
-    expect(cmai.answered).toBe(0);
+    setAllCMAI(data, 1);
+    data.behaviouralSymptoms.cmai.cmai29 = 0;
     const result = gradeSundowner(data);
-    expect(result.cmaiScore).toBe(29);
-    expect(result.npiScore).toBe(0);
-    expect(result.severity).toBe('mild');
+    expect(result.cmaiLowestTotal).toBe(29);
+    expect(result.cmaiScore).toBeNull();
+    expect(result.severity).toBe('');
+  });
+
+  it('shows a higher band as provisional once the answers reach it', () => {
+    const data = createDefaultAssessment();
+    for (let i = 1; i <= 9; i++) data.behaviouralSymptoms.cmai[`cmai0${i}`] = 5;
+    const result = gradeSundowner(data); // 9 × 5 + 20 × 1 = 65
+    expect(result.cmaiLowestTotal).toBe(65);
+    expect(result.cmaiScore).toBeNull();
+    expect(result.severity).toBe('moderate');
+    expect(result.provisional).toBe(true);
+    expect(cmaiText(result)).toBe('CMAI at least 65 / 203');
   });
 
   it('all items rated 2 → moderate band', () => {
@@ -46,18 +66,34 @@ describe('Sundowner CMAI / NPI scoring', () => {
 
   it('sums NPI domains as frequency × severity', () => {
     const data = createDefaultAssessment();
-    data.behaviouralSymptoms.npi.sleep = { frequency: 4, severity: 3 }; // 12
-    data.behaviouralSymptoms.npi.agitationAggression = { frequency: 3, severity: 2 }; // 6
+    for (const d of Object.values(data.behaviouralSymptoms.npi)) d.present = 'no';
+    data.behaviouralSymptoms.npi.sleep = { present: 'yes', frequency: 4, severity: 3 }; // 12
+    data.behaviouralSymptoms.npi.agitationAggression = {
+      present: 'yes',
+      frequency: 3,
+      severity: 2
+    }; // 6
     const npi = sumNPI(data);
     expect(npi.total).toBe(18);
-    expect(npi.answered).toBe(2);
+    expect(npi.answered).toBe(12);
     expect(gradeSundowner(data).npiScore).toBe(18);
+  });
+
+  it('gives no NPI total while a domain is unanswered or only half rated', () => {
+    const data = createDefaultAssessment();
+    for (const d of Object.values(data.behaviouralSymptoms.npi)) d.present = 'no';
+    data.behaviouralSymptoms.npi.sleep = { present: 'yes', frequency: 4, severity: 0 };
+    const result = gradeSundowner(data);
+    expect(result.npiAnsweredCount).toBe(11);
+    expect(result.npiScore).toBeNull();
   });
 });
 
 describe('Sundowner flagged-issue detection', () => {
-  it('returns no flags for a blank assessment', () => {
-    expect(detectAdditionalFlags(createDefaultAssessment())).toHaveLength(0);
+  it('flags only the unanswered items for a blank assessment', () => {
+    expect(detectAdditionalFlags(createDefaultAssessment()).map((f) => f.id)).toEqual([
+      'FLAG-INCOMPLETE-001'
+    ]);
   });
 
   it('flags aggressive behaviour (CMAI item rated ≥ 4)', () => {

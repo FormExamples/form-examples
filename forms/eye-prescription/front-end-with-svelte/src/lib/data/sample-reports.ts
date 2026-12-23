@@ -16,7 +16,7 @@ export interface DashboardRow {
   patientName: string;
   issueDate: string;
   expiryDate: string;
-  complexity: Exclude<Complexity, ''>;
+  complexity: Complexity;
   lensType: string;
   prismFlag: boolean;
   referralFlag: boolean;
@@ -208,7 +208,7 @@ export const sampleAssessments: SampleAssessment[] = [
 /** Dashboard rows derived by running the shared engine over each sample. */
 export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) => {
   const r = classify(s.data);
-  const effective = (s.data.grade.overrideComplexity || r.complexity) as Exclude<Complexity, ''>;
+  const effective = s.data.grade.overrideComplexity || r.complexity;
   return {
     id: s.id,
     patientName: s.patientName,

@@ -91,7 +91,7 @@
     <!-- Recommended action -->
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommended action</h2>
-      {#if result.classification === 'unknown'}
+      {#if result.classification === ''}
         <p class="text-sm text-base-content/80">
           Sodium, chloride, and bicarbonate are all required to compute the anion gap. Complete the
           electrolyte panel and re-calculate.

@@ -16,10 +16,12 @@ pub struct Params {
     pub sex: String,
     #[validate(length(max = TEXT_MAX))]
     pub email: Option<String>,
+    #[validate(length(max = TEXT_MAX))]
     pub phone: Option<String>,
     #[validate(length(max = TEXT_MAX))]
     pub postal_address_as_full_text: Option<String>,
     pub country_as_iso_3166_1_alpha_2: Option<String>,
+    #[validate(length(max = TEXT_MAX))]
     pub postcode: Option<String>,
     pub united_kingdom_nhs_number: Option<String>,
     pub hospital_mrn: Option<String>,

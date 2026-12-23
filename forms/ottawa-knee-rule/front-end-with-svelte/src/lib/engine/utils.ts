@@ -9,17 +9,12 @@ import type {
   YesNo
 } from './types';
 
-/** Imaging-decision label for display. */
-export function decisionLabel(decision: Decision): string {
-  switch (decision) {
-    case 'xray-indicated':
-      return 'X-ray indicated';
-    case 'xray-not-indicated':
-      return 'X-ray not indicated';
-    default:
-      return '';
-  }
-}
+export {
+  criterionStateLabel,
+  decisionLabel,
+  decisionReason,
+  recommendedAction
+} from './result-text';
 
 /**
  * Lily-token colour utility classes for the decision badge/banner.
@@ -36,8 +31,8 @@ export function decisionColor(decision: Decision): string {
   }
 }
 
-/** Lily-token colour utility classes for a single criterion state (present/absent). */
-export function criterionColor(present: boolean): string {
+/** Lily-token colour utility classes for a single criterion state. */
+export function criterionColor(present: boolean | null): string {
   return present
     ? 'bg-warning text-warning-content border-warning'
     : 'bg-base-300 text-base-content border-base-300';

@@ -5,6 +5,7 @@ export type Answer = 'yes' | 'no' | 'not-applicable' | '';
 export type Maturity =
   'optimising' | 'mature' | 'developing' | 'initial' | 'ad-hoc' | 'insufficient-data';
 
+/** `'unanswered'` also stands for a band withheld because items are blank. */
 export type Band = 'high' | 'mid' | 'low' | 'unanswered';
 
 export type FlagPriority = 'low' | 'medium' | 'high';
@@ -64,8 +65,10 @@ export interface SectionScore {
   notApplicableCount: number;
   unansweredCount: number;
   applicableCount: number; // yes + no
-  percent: number | null; // null when applicableCount === 0
+  percent: number | null; // of the items answered; null when applicableCount === 0
   band: Band;
+  /** True when blank items make `band` an upper limit only. */
+  provisional: boolean;
 }
 
 export interface FiredRule {
@@ -90,8 +93,12 @@ export interface GradingResult {
   teams: SectionScore;
   stakeholders: SectionScore;
   practices: SectionScore;
-  overallPercent: number | null;
+  overallPercent: number | null; // null when `maturity` is withheld
+  /** `'insufficient-data'` = withheld, shown as "Incomplete". */
   maturity: Maturity;
+  /** True when blank items make `maturity` an upper limit only. */
+  provisional: boolean;
+  missingItems: string[]; // ids of the blank items
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
 }

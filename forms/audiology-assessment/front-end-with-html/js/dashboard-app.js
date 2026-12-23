@@ -89,7 +89,7 @@ function gradeClass(label) {
 }
 
 function gradeDisplay(label) {
-  if (!label) return '';
+  if (!label) return 'Incomplete';
   const s = String(label);
   return s.charAt(0).toUpperCase() + s.slice(1);
 }

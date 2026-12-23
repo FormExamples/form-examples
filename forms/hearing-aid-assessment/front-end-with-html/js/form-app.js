@@ -1,7 +1,7 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { calculateHHIES } from './hhies-grader.js';
 import { hhiesQuestions, hhiesResponseOptions } from './hhies-rules.js';
-import { calculateAge, emptyAssessment, hearingLossGrade, hhiesCategory, hhiesSeverityClass } from './types.js';
+import { calculateAge, emptyAssessment, hearingLossGrade, hhiesCategoryText, hhiesScoreText, hhiesSeverityClass } from './types.js';
 
 // Hearing Aid Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -941,7 +941,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { hhiesScore, hhiesCategory: severity, firedRules, additionalFlags, timestamp } = lastResult;
+  const { hhiesScore, hhiesCategory: severity, provisional, firedRules, additionalFlags, timestamp } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -997,8 +997,8 @@ function renderReport() {
 
       <h3>HHIE-S Total Score</h3>
       <p class="hhies-summary">
-        <span class="hhies-score-badge ${hhiesSeverityClass(hhiesScore)}">${hhiesScore} / 40</span>
-        <span class="severity-level">${esc(severity)}</span>
+        <span class="hhies-score-badge ${hhiesSeverityClass(hhiesScore)}">${esc(hhiesScoreText(hhiesScore, provisional))}</span>
+        ${severity ? `<span class="severity-level">${esc(hhiesCategoryText(severity, provisional))}</span>` : ''}
       </p>
       ${audiogramLine}
 
@@ -1021,11 +1021,12 @@ function renderReport() {
 function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
-  const { hhiesScore, hhiesCategoryLabel, firedRules } = calculateHHIES(state);
+  const { hhiesScore, hhiesCategoryLabel, provisional, firedRules } = calculateHHIES(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
     hhiesScore,
     hhiesCategory: hhiesCategoryLabel,
+    provisional,
     firedRules,
     additionalFlags,
     timestamp: new Date().toISOString()

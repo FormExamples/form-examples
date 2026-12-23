@@ -121,7 +121,7 @@ import { sampleData as all } from './sample-data.js';
         <td class="num">${esc(l.sph)}</td>
         <td class="num">${esc(l.cylAx)}</td>
         <td class="num">${add == null ? '—' : fmt(add)}</td>
-        <td><span class="complex-pill ${esc(rx.classification.complexity)}">${esc(rx.classification.complexity)}</span></td>
+        <td><span class="complex-pill ${esc(rx.classification.complexity)}">${esc(rx.classification.complexity || 'Incomplete')}</span></td>
         <td class="num"><span class="flag-pill ${flagCount > 0 ? 'has' : ''}">${flagCount}</span></td>
         <td class="${expired ? 'expired' : ''}">${esc(rx.examination.expiryDate)}</td>
         <td><span class="status-pill ${esc(rx.examination.statusUnused || 'active')}">active</span></td>
@@ -197,7 +197,7 @@ import { sampleData as all } from './sample-data.js';
 
         <h3>Classification</h3>
         <p>
-          Complexity: <span class="complex-pill ${esc(rx.classification.complexity)}">${esc(rx.classification.complexity)}</span>
+          Complexity: <span class="complex-pill ${esc(rx.classification.complexity)}">${esc(rx.classification.complexity || 'Incomplete')}</span>
         </p>
 
         <h3>Safety flags (${flags.length})</h3>

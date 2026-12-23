@@ -7,20 +7,6 @@ import type { AssessmentData, FlaggedIssue } from './types';
 const ACUTE_HOURS_LIMIT = 168;
 
 /**
- * The criterion inputs, in wizard order, with a human label for the
- * incomplete-assessment flag. `ageYears` is numeric (null when unanswered); the
- * tenderness / flexion / weight-bearing inputs are yes/no enums ('' when blank).
- */
-const CRITERION_INPUTS: [keyof AssessmentData, string, string, 'number' | 'enum'][] = [
-  ['age', 'ageYears', 'age in years', 'number'],
-  ['tenderness', 'patellarTenderness', 'patellar tenderness', 'enum'],
-  ['tenderness', 'otherBonyTenderness', 'other bony tenderness', 'enum'],
-  ['tenderness', 'fibularHeadTenderness', 'fibular head tenderness', 'enum'],
-  ['flexion', 'unableToFlex90', 'ability to flex the knee to 90 degrees', 'enum'],
-  ['weightBearing', 'unableToBearWeight', 'ability to bear weight', 'enum']
-];
-
-/**
  * Detect clinician-facing safety flags (red flags), independent of the imaging
  * decision (which the grader produces), per spec §5:
  *
@@ -28,12 +14,16 @@ const CRITERION_INPUTS: [keyof AssessmentData, string, string, 'number' | 'enum'
  *   - Unable to bear weight (high)    — unableToBearWeight == 'yes'
  *   - Other bony tenderness (medium)  — otherBonyTenderness == 'yes'
  *   - Applicability caution (medium)  — hoursSinceInjury missing, or > 168 (7 days)
- *   - Incomplete assessment (low)     — any criterion input missing
+ *   - Incomplete assessment (low)     — names any missing criterion input
  *
  * Rows mirror the `ottawa_knee_rule_grade_flag` SQL table
  * (flag_id, category, priority, description, suggested_action).
  */
-export function detectFlaggedIssues(data: AssessmentData, xrayIndicated: boolean): FlaggedIssue[] {
+export function detectFlaggedIssues(
+  data: AssessmentData,
+  xrayIndicated: boolean | null,
+  missingItems: string[]
+): FlaggedIssue[] {
   const flags: FlaggedIssue[] = [];
 
   // ─── X-ray indicated (HIGH) ─────────────────────────────────
@@ -99,19 +89,16 @@ export function detectFlaggedIssues(data: AssessmentData, xrayIndicated: boolean
   }
 
   // ─── Incomplete assessment (LOW) ────────────────────────────
-  const missing: string[] = [];
-  for (const [section, field, label, kind] of CRITERION_INPUTS) {
-    const sectionData = data[section] as unknown as Record<string, unknown>;
-    const v = sectionData[field];
-    const blank = kind === 'number' ? v == null : v === '';
-    if (blank) missing.push(label);
-  }
-  if (missing.length > 0) {
+  if (missingItems.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-ASSESSMENT-001',
       category: 'incomplete',
       priority: 'low',
-      description: `Missing criterion input(s): ${missing.join(', ')} — the decision may understate the need for imaging`,
+      description: `Not answered: ${missingItems.join(', ')} — ${
+        xrayIndicated === null
+          ? 'the imaging decision is withheld'
+          : 'the imaging decision does not depend on it'
+      }`,
       suggestedAction: 'Record the missing criterion answer(s) and re-evaluate.'
     });
   }

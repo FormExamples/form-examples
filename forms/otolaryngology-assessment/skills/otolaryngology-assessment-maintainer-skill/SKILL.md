@@ -29,9 +29,11 @@ Generated artefacts (`xml`, `fhir`, `protobuf`, `openapi`, the Axum setup script
 - **Instrument**: SNOT-22 + ENT Review of Systems
 - **Range**: SNOT-22 total 0-110
 - **Categories**:
-  - Mild (0-7)
-  - Moderate (8-19)
-  - Severe (20+)
+  - Normal range (0-7)
+  - Mild (8-20)
+  - Moderate (21-50)
+  - Severe (51-110)
+  - Withheld while any item is unanswered (see spec §3)
 - **Engine files**: `types.ts`, `snot22-grader.ts`, `rules.ts`, `flagged-issues.ts`, `utils.ts`
 - **Test file**: `snot22-grader.test.ts`
 

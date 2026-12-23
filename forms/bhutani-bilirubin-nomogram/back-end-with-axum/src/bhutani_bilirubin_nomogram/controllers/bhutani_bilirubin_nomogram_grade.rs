@@ -11,8 +11,8 @@ use crate::support::validation::{unprocessable};
 #[serde(rename_all = "camelCase")]
 pub struct Params {
     pub bhutani_bilirubin_nomogram_id: Uuid,
-    pub risk_zone: String,
-    pub percentile_band: String,
+    pub risk_zone: Option<String>,
+    pub percentile_band: Option<String>,
     #[validate(range(min = -99999.9, max = 99999.9))]
     pub phototherapy_threshold_umol_l: Option<f64>,
     #[validate(range(min = -99999.9, max = 99999.9))]

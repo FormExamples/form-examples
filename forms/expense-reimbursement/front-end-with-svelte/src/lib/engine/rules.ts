@@ -117,6 +117,32 @@ export function label(item: ExpenseItem): string {
 // ----------------------------------------------------------------------
 
 /**
+ * The answers still missing before a claim can be called compliant, in words. The
+ * policy rules cannot check a line without them.
+ */
+export function missingComplianceAnswers(d: ExpenseReimbursement): string[] {
+  const missing: string[] = [];
+  const claimCurrency = d.claim.currency || 'GBP';
+  const items = usedItems(d);
+  if (d.claim.claimDate === '') missing.push('claim date');
+  if (items.length === 0) missing.push('at least one expense line');
+  for (const item of items) {
+    const line = `line ${item.lineNumber}`;
+    if (item.expenseDate === '') missing.push(`${line} date`);
+    if (item.category === '') missing.push(`${line} category`);
+    if (item.description.trim() === '') missing.push(`${line} description`);
+    if (!isNum(item.amount)) missing.push(`${line} amount`);
+    if (
+      (item.currency || claimCurrency) !== claimCurrency &&
+      !(isNum(item.exchangeRate) && item.exchangeRate > 0)
+    ) {
+      missing.push(`${line} exchange rate`);
+    }
+  }
+  return missing;
+}
+
+/**
  * Per-line policy rules. Each fired rule carries a `severity`:
  * 'needs-review' or 'likely-ineligible'.
  */
@@ -209,7 +235,7 @@ export function scoreCompliance(d: ExpenseReimbursement): {
     });
   }
 
-  let band: ComplianceBand = 'compliant';
+  let band: ComplianceBand = missingComplianceAnswers(d).length > 0 ? '' : 'compliant';
   if (fired.some((r) => r.severity === 'likely-ineligible')) band = 'likely-ineligible';
   else if (fired.length > 0) band = 'needs-review';
   return { band, firedRules: fired };

@@ -46,13 +46,14 @@
       id: 'ipssScore',
       header: 'IPSS',
       sortable: true,
-      format: fmt((v: number) => `${v}/35`)
+      format: (v: unknown) => (typeof v === 'number' ? `${v}/35` : 'No total')
     },
 
     {
       id: 'ipssCategory',
       header: 'Severity',
-      sortable: true
+      sortable: true,
+      format: (v: unknown) => String(v || 'Incomplete')
     },
 
     {

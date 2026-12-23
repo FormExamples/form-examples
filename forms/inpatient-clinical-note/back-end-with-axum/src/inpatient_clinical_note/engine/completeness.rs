@@ -19,8 +19,8 @@ use super::acuity::evaluate_acuity;
 use super::flagged_issues::detect_flagged_issues;
 use super::news2::has_full_observation_set;
 use super::types::{
-    CompletenessStatus, ComponentKey, ComponentStatus, FiredRule, InpatientClinicalNote, NoteGrade,
-    NoteType,
+    AcuityBand, CompletenessStatus, ComponentKey, ComponentStatus, FiredRule,
+    InpatientClinicalNote, NoteGrade, NoteType,
 };
 
 /// The twelve components, in order, with their BASE required class.
@@ -91,18 +91,18 @@ const fn rule_description(component: ComponentKey) -> &'static str {
     match component {
         ComponentKey::Header => "Header: note type, date and time, author name and grade recorded",
         ComponentKey::IntervalHistory => {
-            "Interval history: events since the last entry recorded, or an explicit no-events"
+            "Interval history: events since the last entry recorded, or an explicit \"no events\""
         }
         ComponentKey::Observations => {
             "Observations: a NEWS2 total recorded, or a full set of the seven NEWS2 parameters"
         }
         ComponentKey::Examination => "Examination: at least one system examined",
         ComponentKey::Investigations => {
-            "Investigations: at least one result reviewed, or an explicit none-reviewed"
+            "Investigations: at least one result reviewed, or an explicit \"none reviewed\""
         }
         ComponentKey::Problems => "Problems: at least one problem on the list",
         ComponentKey::Medications => {
-            "Medications: at least one prescribing change, or an explicit no-changes"
+            "Medications: at least one prescribing change, or an explicit \"no changes\""
         }
         ComponentKey::RiskAssessments => "Risk assessments: VTE status recorded (NICE NG89)",
         ComponentKey::Impression => "Impression: a clinical impression recorded",
@@ -219,15 +219,19 @@ pub fn grade(note: &InpatientClinicalNote) -> NoteGrade {
 
     // An override applies only with a recorded reason; otherwise it is ignored
     // rather than silently applied.
-    let acuity_overridden =
-        note.author_override_acuity.is_some() && filled(&note.author_override_reason);
-    let acuity_band = if acuity_overridden {
-        note.author_override_acuity.unwrap_or(computed_acuity_band)
-    } else {
-        computed_acuity_band
-    };
+    let author_override = note
+        .author_override_acuity
+        .filter(|band| *band != AcuityBand::Incomplete && filled(&note.author_override_reason));
+    let acuity_overridden = author_override.is_some();
+    let acuity_band = author_override.unwrap_or(computed_acuity_band);
 
-    let flags = detect_flagged_issues(note, acuity_band, documented_required, total_required);
+    let flags = detect_flagged_issues(
+        note,
+        acuity_band,
+        &acuity,
+        documented_required,
+        total_required,
+    );
 
     fired_rules.extend(acuity.fired_rules);
     fired_rules.push(FiredRule {
@@ -255,7 +259,11 @@ pub fn grade(note: &InpatientClinicalNote) -> NoteGrade {
             category: "override".to_owned(),
             description: format!(
                 "Author overrode the computed acuity band ({}) to {}: {}",
-                computed_acuity_band.as_str(),
+                if computed_acuity_band == AcuityBand::Incomplete {
+                    "incomplete"
+                } else {
+                    computed_acuity_band.as_str()
+                },
                 acuity_band.as_str(),
                 note.author_override_reason.trim()
             ),
@@ -268,6 +276,7 @@ pub fn grade(note: &InpatientClinicalNote) -> NoteGrade {
         acuity_band,
         computed_acuity_band,
         acuity_overridden,
+        acuity_provisional: acuity.provisional && !acuity_overridden,
         news2_total: acuity.news2.effective,
         news2_derived_total: acuity.news2.derived,
         component_statuses,

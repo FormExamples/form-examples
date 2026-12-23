@@ -78,7 +78,7 @@ function classCss(cls) {
 
 function classLabel(cls) {
   if (cls === 'A' || cls === 'B' || cls === 'C') return `Class ${cls}`;
-  return 'N/A';
+  return 'Incomplete';
 }
 
 function settingLabel(setting) {

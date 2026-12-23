@@ -41,15 +41,16 @@ Very good = 0, Fairly good = 1, Fairly bad = 2, Very bad = 3.
 - Sum and re-map: 0 = 0, 1-2 = 1, 3-4 = 2, 5-6 = 3.
 
 ### C3 — Sleep duration (item 4)
->7h = 0, 6-7h = 1, 5-6h = 2, <5h = 3.
+≥7h = 0, 6 to <7h = 1, 5 to <6h = 2, <5h = 3. The printed form says ">7" and
+"6-7", which leaves exactly 7 hours open; the usual scoring syntax gives it 0.
 
 ### C4 — Habitual sleep efficiency
 Efficiency = (hours asleep / hours in bed) × 100.
->85% = 0, 75-84% = 1, 65-74% = 2, <65% = 3.
+≥85% = 0, 75 to <85% = 1, 65 to <75% = 2, <65% = 3.
 
 ### C5 — Sleep disturbances
 Sum items 5b through 5j (each 0-3), re-map: 0 = 0, 1-9 = 1, 10-18 = 2,
-19-27 = 3.
+19-27 = 3. Item 5j (other reasons) is optional and scores 0 when blank.
 
 ### C6 — Sleeping medication use (item 6)
 Not in past month = 0, <1×/wk = 1, 1-2×/wk = 2, ≥3×/wk = 3.
@@ -64,12 +65,11 @@ Global PSQI = C1 + C2 + C3 + C4 + C5 + C6 + C7. Range 0-21.
 | Score | Category | Notes |
 | --- | --- | --- |
 | 0-5 | Good sleep quality | The original Buysse 1989 study reported ≤5 = "good sleeper" with sensitivity 89.6% and specificity 86.5% |
-| 6-10 | Poor sleep quality | Common in clinical populations; consider sleep hygiene and CBT-I |
-| 11-21 | Very poor sleep quality | Likely chronic insomnia or untreated sleep disorder; specialist referral |
+| 6-21 | Poor sleep quality | A global score above 5 marks a poor sleeper |
 
 The widely accepted clinical cut-point is **PSQI > 5 = poor sleeper**.
-Categorical stratification within "poor" is operational, not from the
-original paper.
+The original paper gives no severity grades within "poor", so this form
+gives none.
 
 ## Bed-partner items (items 10a-10e)
 

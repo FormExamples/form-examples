@@ -317,10 +317,11 @@ components:
         validity_level:
           type: string
           enum:
+            - draft
+            - complete
             - valid
             - invalid
-            - incomplete
-          description: "Overall validity classification: valid, invalid, or incomplete per Mental Capacity Act 2005 requirements."
+          description: "Overall validity classification per Mental Capacity Act 2005 requirements: draft, complete, valid, or invalid."
         graded_at:
           type: string
           format: date-time

@@ -320,7 +320,7 @@ function devScreenLabel(result) {
     case 'normal': return 'Normal Development';
     case 'developmental-concern': return 'Developmental Concern';
     case 'developmental-delay': return 'Developmental Delay';
-    default: return result;
+    default: return 'Incomplete';
   }
 }
 

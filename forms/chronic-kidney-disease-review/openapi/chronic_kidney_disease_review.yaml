@@ -382,7 +382,7 @@ components:
             - type1
             - type2
             - ""
-          description: "Diabetes status: none, type1, or type2; drives the tighter 130/80 blood-pressure target."
+          description: "Diabetes status: none, type1, or type2. It does not change the blood-pressure target."
         primary_cause:
           type: string
           enum:

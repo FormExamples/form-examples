@@ -7,6 +7,7 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">Respirology Assessment</h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/respirology-assessment/{plural}/new"
@@ -25,7 +26,7 @@
     >
       <h2 class="text-lg font-semibold">Clinician dashboard</h2>
       <p class="mt-2 text-sm text-base-content/70">
-        Browse assessed patients with their computed MRC dyspnoea grade and severity, and filter by
+        Browse assessed patients with their recorded MRC dyspnoea grade and flags, and filter by
         grade and oxygen therapy.
       </p>
       <span class="mt-4 inline-block text-sm font-semibold text-primary">Open the dashboard →</span>
@@ -40,15 +41,15 @@
         <dd class="mt-1 text-base-content/70">
           Capture a structured respiratory profile — demographics, chief complaint, dyspnoea, cough,
           respiratory history, pulmonary function, medications, allergies, smoking and exposures,
-          and sleep and functional status — and produce a graded report — the MRC dyspnoea grade,
-          the rules that fired, and flagged issues — to support respirology review.
+          and sleep and functional status — and produce a graded report — the MRC dyspnoea grade, as
+          recorded, and flagged issues — to support respirology review.
         </dd>
       </div>
       <div>
         <dt class="font-semibold text-base-content">Specification</dt>
         <dd class="mt-1 text-base-content/70">
-          Spec-driven: the living domain spec defines the data model, the MRC grading engine, and
-          the flag rules. The same engine grades both the form and the dashboard.
+          Spec-driven: the living domain spec defines the data model, the MRC grade, and the flag
+          rules. The same engine grades both the form and the dashboard.
         </dd>
       </div>
       <div>

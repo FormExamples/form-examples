@@ -1,7 +1,7 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { calculateIPSS } from './ipss-grader.js';
-import { ipssQuestions, ipssResponseOptions, qolResponseOptions } from './ipss-rules.js';
-import { emptyAssessment, ipssCategory, ipssCategoryClass, ipssCategoryKey, qolLabel } from './types.js';
+import { ipssNocturiaOptions, ipssQuestions, ipssResponseOptions, qolResponseOptions } from './ipss-rules.js';
+import { emptyAssessment, ipssCategoryText, ipssScoreText, qolLabel } from './types.js';
 
 // Urology Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -558,7 +558,7 @@ function renderStep3() {
       legendHtml: `<span class="visually-hidden">Question ${i + 1}: ${esc(question.text)}</span>`,
       name: `ipss-${key}`,
       currentValue: state.ipssQuestionnaire[key],
-      options: ipssResponseOptions,
+      options: key === 'q7' ? ipssNocturiaOptions : ipssResponseOptions,
       onChange: (value) => setField('ipssQuestionnaire', key, value)
     }));
 
@@ -1136,7 +1136,8 @@ function renderReport() {
   const {
     ipssScore,
     ipssCategoryLabel,
-    ipssCategoryKey: catKey,
+    provisional,
+    answeredTotal,
     qolScore,
     firedRules,
     additionalFlags,
@@ -1195,8 +1196,8 @@ function renderReport() {
 
       <h3>IPSS Total Score</h3>
       <p class="ipss-summary">
-        <span class="ipss-score-badge ${esc('category-' + catKey)}">${ipssScore} / 35</span>
-        <span class="category-level">${esc(ipssCategoryLabel)} symptoms</span>
+        <span class="ipss-score-badge ${ipssCategoryLabel ? `category-${ipssCategoryLabel.toLowerCase()}` : ''}">${esc(ipssScoreText(ipssScore, answeredTotal))}</span>
+        <span class="category-level">${esc(ipssCategoryText(ipssCategoryLabel, provisional))}${ipssCategoryLabel ? ' symptoms' : ''}</span>
       </p>
 
       <h3>Quality of Life</h3>
@@ -1221,14 +1222,11 @@ function renderReport() {
 function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
-  const { ipssScore, ipssCategoryLabel, firedRules } = calculateIPSS(state);
+  const grade = calculateIPSS(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    ipssScore,
-    ipssCategoryLabel,
-    ipssCategoryKey: ipssCategoryKey(ipssScore),
+    ...grade,
     qolScore: state.qualityOfLife.qolScore,
-    firedRules,
     additionalFlags,
     timestamp: new Date().toISOString()
   };

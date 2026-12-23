@@ -157,7 +157,13 @@ async fn submit(Path(id): Path<Uuid>, State(ctx): State<AppContext>) -> Result<R
     let model = find_by_id(&db(&ctx), id)
         .await?
         .ok_or_else(|| Error::NotFound)?;
-    let payload = model.to_payload();
+    let worker = workers::Model::find_by_id(&db(&ctx), model.worker_id)
+        .await?
+        .ok_or_else(|| Error::NotFound)?;
+    let manager = managers::Model::find_by_id(&db(&ctx), model.manager_id)
+        .await?
+        .ok_or_else(|| Error::NotFound)?;
+    let payload = model.to_payload(&worker, &manager);
     let grade = calculate_grade(&payload);
 
     let grade_row = GradeModel::persist_grade(&db(&ctx), id, &grade).await?;

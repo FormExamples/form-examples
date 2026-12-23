@@ -1,9 +1,8 @@
 import { bradenRules } from './rules.js';
 
 // Braden Scale grader. Pure functions: take an `AssessmentData` object,
-// return the total Braden score (6-23), the `RiskLevel`, and the list of
-// fired subscales. Unanswered subscales are excluded from the total but
-// tracked separately.
+// return the total Braden score (6-23, null until all six subscales are
+// answered), the `RiskLevel`, and the list of fired subscales.
 //
 // Risk-level cutoffs (Braden total score, lower = higher risk):
 //   <=  9  -> Very High Risk
@@ -35,15 +34,31 @@ function classifyBradenScore(score) {
  * Friendly label for a RiskLevel.
  * @param {RiskLevel} level
  */
-function riskLevelLabel(level) {
+function riskLevelLabel(level, provisional = false) {
+  const prefix = provisional ? 'At least ' : '';
   switch (level) {
-    case 'very-high-risk': return 'Very High Risk';
-    case 'high-risk': return 'High Risk';
-    case 'moderate-risk': return 'Moderate Risk';
-    case 'mild-risk': return 'Mild Risk';
-    case 'no-risk': return 'No Risk';
-    default: return '';
+    case 'very-high-risk':
+      return 'Very High Risk';
+    case 'high-risk':
+      return `${prefix}High Risk`;
+    case 'moderate-risk':
+      return `${prefix}Moderate Risk`;
+    case 'mild-risk':
+      return `${prefix}Mild Risk`;
+    case 'no-risk':
+      return 'No Risk';
+    default:
+      return 'Incomplete';
   }
+}
+
+/** The Braden total as text; a maximum while subscales are missing. */
+function bradenScoreText(
+  bradenScore,
+  bradenHighestPossible
+) {
+  if (bradenScore !== null) return `${bradenScore} / 23`;
+  return bradenHighestPossible < 23 ? `At most ${bradenHighestPossible} / 23` : 'Incomplete';
 }
 
 /**
@@ -65,12 +80,11 @@ function riskLevelClass(level) {
  * Evaluate the 6-subscale Braden Scale against the supplied assessment data
  * and produce the total score plus per-subscale audit trail.
  *
- * If no subscales are answered, the total is reported as 23 (no risk) so
- * an empty submission classifies as "No Risk" rather than the highest-risk
- * extreme of 6. Mirrors the SvelteKit reference engine.
+ * A low score is a high risk, so an unanswered subscale can only lower the total. The band of
+ * the highest possible total is a minimum risk; "No Risk" is withheld until all six are answered.
  *
  * @param {AssessmentData} data
- * @returns {{ bradenScore: number, riskLevel: RiskLevel, answeredCount: number, firedRules: FiredRule[] }}
+ * @returns {{ bradenScore: number | null, bradenHighestPossible: number, riskLevel: RiskLevel, provisional: boolean, answeredCount: number, firedRules: FiredRule[] }}
  */
 function calculateBraden(data) {
   /** @type {FiredRule[]} */
@@ -97,10 +111,20 @@ function calculateBraden(data) {
     }
   }
 
-  const bradenScore = answeredCount === 0 ? 23 : totalScore;
-  const riskLevel = classifyBradenScore(bradenScore);
+  const complete = answeredCount === bradenRules.length;
+  const bradenHighestPossible =
+    totalScore +
+    bradenRules
+      .filter((rule) => !(rule.evaluate(data) > 0))
+      .reduce((sum, rule) => sum + rule.maxScore, 0);
+  const band = classifyBradenScore(bradenHighestPossible);
+  const riskLevel = !complete && band === 'no-risk' ? '' : band;
 
-  return { bradenScore, riskLevel, answeredCount, firedRules };
+  return {
+    bradenScore: complete ? totalScore : null,
+    bradenHighestPossible,
+    riskLevel,
+    provisional: !complete && riskLevel !== '' && riskLevel !== 'very-high-risk', answeredCount, firedRules };
 }
 
-export { classifyBradenScore, riskLevelLabel, riskLevelClass, calculateBraden };
+export { classifyBradenScore, bradenScoreText, riskLevelLabel, riskLevelClass, calculateBraden };

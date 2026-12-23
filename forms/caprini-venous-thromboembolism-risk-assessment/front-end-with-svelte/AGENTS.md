@@ -27,10 +27,10 @@ conventions: [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.
 ## Scoring engine
 
 Additive: sum the age-band weight plus the fixed weight (1/2/3/5) of every fired
-yes/no factor. The total maps to a risk band (0-1 very-low, 2 low, 3-4 moderate,
+yes/no factor. The total maps to a risk band (0 very-low, 1-2 low, 3-4 moderate,
 >= 5 high) and a prophylaxis recommendation. A high bleeding risk downgrades any
 pharmacological recommendation to mechanical and raises a contraindication flag.
-A missing input contributes 0 points and raises a data-completeness flag. Flags:
+The total and a very low or low band are withheld until every scored item is answered. Flags:
 high VTE risk (score >= 5), bleeding contraindication, prior VTE, known
 thrombophilia, incomplete assessment. See spec §4-§5.
 

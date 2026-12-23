@@ -420,6 +420,10 @@ pub struct Model {
     pub anaes_plan_proforma_consultant_anaesthesiologist_signature: String,
     pub patient_id: Uuid,
     pub clinician_id: Uuid,
+    pub previous_anaesthetic_issues: String,
+    pub previous_anaesthetic_issues_details: String,
+    pub family_history_anaesthetic_complications: String,
+    pub family_history_anaesthetic_complications_details: String,
 }
 
 impl Model {

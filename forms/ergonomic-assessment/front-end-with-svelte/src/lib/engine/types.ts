@@ -52,11 +52,16 @@ export interface RepetitiveTasks {
   forceRequired: 'none' | 'light' | 'moderate' | 'heavy' | '';
   vibrationExposure: YesNo;
   cycleTimeSeconds: number | null;
+  staticPosture: YesNo;
+  repeatedSmallMovements: YesNo;
+  rapidPostureChange: YesNo;
 }
 
 export interface ManualHandling {
   liftingFrequency: 'none' | 'occasional' | 'frequent' | 'constant' | '';
   loadWeightKg: number | null;
+  shockForce: YesNo;
+  couplingQuality: 'good' | 'fair' | 'poor' | 'unacceptable' | '';
   carryDistanceMetres: number | null;
   pushPullForces: 'none' | 'light' | 'moderate' | 'heavy' | '';
   teamLifting: YesNo;
@@ -133,13 +138,8 @@ export interface AssessmentData {
 
 export type RebaScore = number; // 1-15
 
-export interface RebaRule {
-  id: string;
-  system: string;
-  description: string;
-  score: number;
-  evaluate: (data: AssessmentData) => boolean;
-}
+export type RebaRiskLevel =
+  'Negligible risk' | 'Low risk' | 'Medium risk' | 'High risk' | 'Very high risk';
 
 export interface FiredRule {
   id: string;
@@ -155,10 +155,20 @@ export interface AdditionalFlag {
   priority: 'high' | 'medium' | 'low';
 }
 
-export interface GradingResult {
-  rebaScore: RebaScore;
-  riskLevel: string;
+export interface RebaResult {
+  /** The published score, or null while an input is unanswered. */
+  rebaScore: RebaScore | null;
+  /** The least score still possible. Equals rebaScore when complete. */
+  minimumScore: RebaScore;
+  /** '' while the answers so far would only support the lowest level. */
+  riskLevel: RebaRiskLevel | '';
+  /** True when riskLevel is the least level still possible, not the final one. */
+  provisional: boolean;
+  missingItems: string[];
   firedRules: FiredRule[];
+}
+
+export interface GradingResult extends RebaResult {
   additionalFlags: AdditionalFlag[];
   timestamp: string;
 }

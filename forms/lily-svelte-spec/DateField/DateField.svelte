@@ -49,17 +49,7 @@
     import { untrack } from "svelte";
     import { warnMissingName, warnMissingProp } from "../dev-warning";
 
-    import {
-        dateParts,
-        dateSequence,
-        join,
-        split,
-        type Part,
-        restoreDateFields,
-    } from "../date-parts";
-    import { descriptionIds } from "../Field/composite-aria";
-    import { resetEdits } from "../Form/isolated-reset";
-    import { formOwner } from "../after-form-reset";
+    type Part = "day" | "month" | "year";
 
     let {
         class: className = "",
@@ -71,7 +61,6 @@
         precision = "day",
         value = $bindable(""),
         name = undefined,
-        form = undefined,
         autocomplete = undefined,
         description = undefined,
         error = undefined,
@@ -96,7 +85,6 @@
         value?: string;
         /** Base name: the parts are {name}-day, {name}-month, {name}-year. */
         name?: string;
-        form?: string;
         /** "bday" for a date of birth: the parts autocomplete as bday-day, bday-month, bday-year. */
         autocomplete?: "bday";
         /** Helper text, linked from the fieldset. */
@@ -119,7 +107,6 @@
         | "precision"
         | "value"
         | "name"
-        | "form"
         | "autocomplete"
         | "description"
         | "error"
@@ -143,67 +130,71 @@
     let descriptionId = $derived(`${baseId}-desc`);
     let errorId = $derived(`${baseId}-error`);
     let describedBy = $derived(
-        descriptionIds(
-            description ? descriptionId : undefined,
-            error ? errorId : undefined,
-            restProps["aria-describedby"],
-        ),
+        [description ? descriptionId : "", error ? errorId : ""].filter(Boolean).join(" ") ||
+            undefined,
     );
 
-    const shown = $derived(dateParts(precision));
-    const initial = untrack(() => value);
-    let parts = $state(untrack(() => split(initial, shown)));
-    let previous = untrack(() => shown);
+    /** The parts shown at each precision, in ISO order. */
+    const PARTS: Record<string, Part[]> = {
+        day: ["year", "month", "day"],
+        month: ["year", "month"],
+        year: ["year"],
+    };
+    const shown = $derived(PARTS[precision] ?? PARTS.day);
+
+    /** The parts of a value of this precision (YYYY-MM-DD, YYYY-MM or YYYY), or empty parts for anything else. */
+    function split(v: string): Record<Part, string> {
+        const m = /^(\d{1,4})(?:-(\d{1,2})(?:-(\d{1,2}))?)?$/.exec(v ?? "");
+        const filled = m ? [m[1], m[2], m[3]].filter((x) => x !== undefined).length : 0;
+        if (!m || filled !== shown.length) return { year: "", month: "", day: "" };
+        return { year: m[1], month: m[2] ?? "", day: m[3] ?? "" };
+    }
+
+    /** The value when every shown part is a number, else "". The calendar check is the consumer's. */
+    function join(p: Record<Part, string>): string {
+        if (!shown.every((part) => /^\d+$/.test(p[part]))) return "";
+        const iso = [p.year.padStart(4, "0"), p.month.padStart(2, "0"), p.day.padStart(2, "0")];
+        return iso.slice(0, shown.length).join("-");
+    }
+
+    let parts = $state(split(value));
 
     $effect(() => {
-        // Keep a partial edit when the parent echoes the emitted value.
+        // A value set from outside fills the parts; one the parts produced leaves them as typed.
         const next = value;
-        const fields = shown;
-        if (fields !== previous || next !== untrack(() => join(parts, fields))) {
-            parts = split(next, fields);
-        }
-        previous = fields;
-    });
-
-    const edits = resetEdits<Part>();
-    let root: HTMLFieldSetElement | undefined = $state();
-    $effect(() => {
-        const owner = formOwner(root, form);
-        if (!owner) return;
-        return edits.listen(owner, (changed) => {
-            const restored = split(initial, shown);
-            for (const part of changed) restored[part] = parts[part];
-            value = changed.size ? join(restored, shown) : restored.year ? initial : "";
-            parts = restored;
-            restoreDateFields(root, restored, shown);
+        untrack(() => {
+            if (next !== join(parts)) parts = split(next);
         });
     });
 
     function update(part: Part, text: string) {
-        edits.record(part);
         parts = { ...parts, [part]: text };
-        value = join(parts, shown);
+        value = join(parts);
     }
 
     const labels = $derived({ day: dayLabel, month: monthLabel, year: yearLabel });
-    const sequence = $derived(dateSequence(order, shown));
+    const SEQUENCES: Record<string, Part[]> = {
+        ymd: ["year", "month", "day"],
+        dmy: ["day", "month", "year"],
+        mdy: ["month", "day", "year"],
+    };
+    const sequence = $derived(
+        (SEQUENCES[order] ?? SEQUENCES.ymd).filter((part) => shown.includes(part)),
+    );
 </script>
 
 <!-- DateField.svelte -->
 <fieldset
-    bind:this={root}
-    {form}
     class={["date-field", className]}
     data-precision={precision === "day" ? undefined : precision}
+    aria-describedby={describedBy}
     {disabled}
     {...restProps}
-    aria-describedby={describedBy}
 >
     <legend>{label}</legend>
     {#each sequence as part (part)}
         <label for={`${baseId}-${part}`}>{labels[part]}</label>
         <input
-            {form}
             class={`date-field-${part}`}
             id={`${baseId}-${part}`}
             name={name ? `${name}-${part}` : undefined}

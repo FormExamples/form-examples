@@ -27,7 +27,8 @@ conventions: [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.
 ## Calculation engine
 
 Formula-based (not additive): the CKD-EPI 2021 creatinine equation (race-free)
-computed only when serum creatinine, age, and sex are all present, then banded
+computed only when serum creatinine, age, and sex are all present and the age is
+18 or over, then banded
 into a KDIGO CKD G-stage (G1–G5). The unrounded eGFR drives banding and every
 flag threshold; the rounded value is display-only. Low eGFR (drug-dosing review,
 nephrology referral for G4/G5), a non-steady-state creatinine (possible AKI),

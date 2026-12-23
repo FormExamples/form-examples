@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Heart Health Check — clinician dashboard</title>
-  <meta name="description" content="NHS Heart Health Check clinician dashboard: review patient submissions with 10-year CVD risk, heart age, risk category, and flag count.">
+  <meta name="description" content="NHS Heart Health Check clinician dashboard: review patient submissions with QRISK3 input status and flag count.">
   <link rel="stylesheet" href="css/dashboard.css">
   <link rel="stylesheet" id="theme-stylesheet" href="css/themes/light.css">
   <script>
@@ -27,8 +27,8 @@
         <div class="page-header-title">
           <h1>Heart Health Check — Clinician Dashboard</h1>
           <p class="subtitle">
-        NHS Heart Health Check patient list with 10-year CVD risk,
-        heart age, and flagged-issue count.
+        NHS Heart Health Check patient list with QRISK3 input status and
+        flagged-issue count.
       </p>
         </div>
         <div class="page-header-controls no-print">
@@ -110,6 +110,12 @@
     </div>
   </header>
 
+  <aside class="clinical-use-notice" aria-label="Important notice">
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not
+    enter real patient or personal data.
+  </aside>
+
   <main>
     <!-- Status banner: shown when backend fetch fails and we fall back -->
     <div
@@ -141,12 +147,12 @@
         </div>
 
         <div class="filter-field field">
-          <label class="label" for="filter-risk">Risk Level</label>
-          <select id="filter-risk" class="select">
-            <option value="">All risk levels</option>
-            <option value="low">Low</option>
-            <option value="moderate">Moderate</option>
-            <option value="high">High</option>
+          <label class="label" for="filter-status">Input Status</label>
+          <select id="filter-status" class="select">
+            <option value="">All</option>
+            <option value="complete">Inputs complete</option>
+            <option value="incomplete">Incomplete</option>
+            <option value="not-eligible">QRISK3 not valid</option>
           </select>
         </div>
 
@@ -210,9 +216,9 @@
 
     <footer class="page-footer">
       <p>
-        The NHS Heart Health Check uses a simplified QRISK3-based instrument
-        to estimate 10-year cardiovascular disease risk and heart age. This
-        dashboard is a clinical-review tool and is not a diagnosis.
+        This dashboard shows no 10-year risk and no heart age: the form records
+        the QRISK3 inputs and does not calculate a result. The QRISK3 calculator
+        is at <a href="https://qrisk.org">https://qrisk.org</a>.
       </p>
     </footer>
 

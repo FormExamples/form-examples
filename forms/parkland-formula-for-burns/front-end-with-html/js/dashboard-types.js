@@ -24,7 +24,7 @@
  * @property {CareSetting} careSetting          - where the assessment was performed
  * @property {number | null} tbsaPercent       - %TBSA burned, or null
  * @property {number | null} total24hVolumeMl  - total 24 h crystalloid (mL) or null
- * @property {boolean} majorBurnFlag           - true when %TBSA meets the age-band referral threshold
+ * @property {boolean | null} majorBurnFlag    - true when the referral criteria are met; null when %TBSA is not recorded
  * @property {string} assessedAt               - ISO date of assessment (yyyy-mm-dd)
  */
 

@@ -7,18 +7,18 @@ package form_examples.padua_venous_thromboembolism_risk_assessment;
 
 enum PaduaVenousThromboembolismRiskAssessmentGradeRuleFactorEnum {
   FACTOR_UNSPECIFIED = 0;
-  FACTOR_ACTIVE_CANCER = 1;  // active-cancer
-  FACTOR_PREVIOUS_VTE = 2;  // previous-vte
-  FACTOR_REDUCED_MOBILITY = 3;  // reduced-mobility
-  FACTOR_KNOWN_THROMBOPHILIA = 4;  // known-thrombophilia
-  FACTOR_RECENT_TRAUMA_OR_SURGERY = 5;  // recent-trauma-or-surgery
-  FACTOR_ELDERLY_AGE = 6;  // elderly-age
-  FACTOR_HEART_OR_RESPIRATORY_FAILURE = 7;  // heart-or-respiratory-failure
-  FACTOR_ACUTE_MI_OR_ISCHAEMIC_STROKE = 8;  // acute-mi-or-ischaemic-stroke
-  FACTOR_ACUTE_INFECTION_OR_RHEUMATOLOGICAL = 9;  // acute-infection-or-rheumatological
-  FACTOR_OBESITY = 10;  // obesity
-  FACTOR_ONGOING_HORMONAL_TREATMENT = 11;  // ongoing-hormonal-treatment
-  FACTOR_BAND = 12;  // band
+  FACTOR_OBESITY = 1;  // obesity
+  FACTOR_BAND = 2;  // band
+  FACTOR_ACTIVECANCER = 3;  // activeCancer
+  FACTOR_PREVIOUSVTE = 4;  // previousVte
+  FACTOR_REDUCEDMOBILITY = 5;  // reducedMobility
+  FACTOR_KNOWNTHROMBOPHILIA = 6;  // knownThrombophilia
+  FACTOR_RECENTTRAUMAORSURGERY = 7;  // recentTraumaOrSurgery
+  FACTOR_ELDERLYAGE = 8;  // elderlyAge
+  FACTOR_HEARTORRESPIRATORYFAILURE = 9;  // heartOrRespiratoryFailure
+  FACTOR_ACUTEMIORISCHAEMICSTROKE = 10;  // acuteMiOrIschaemicStroke
+  FACTOR_ACUTEINFECTIONORRHEUMATOLOGICAL = 11;  // acuteInfectionOrRheumatological
+  FACTOR_ONGOINGHORMONALTREATMENT = 12;  // ongoingHormonalTreatment
 }
 
 message PaduaVenousThromboembolismRiskAssessmentGradeRule {

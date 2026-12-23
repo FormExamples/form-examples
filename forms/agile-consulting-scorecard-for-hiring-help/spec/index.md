@@ -27,7 +27,48 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-See [`index.md`](../index.md) for the scoring instrument, ranges, and categories applicable to this form.
+- **Instrument**: this form's own scorecard, from [`seed.md`](../seed.md). It is not a published or validated scale.
+- **Engine**: `gradeScorecard(data)`, the same in both front-ends, with the same state shape. The identifiers are those of the `sql/` grade tables.
+
+One point per "yes" among 16 items: manifesto items 1 to 4 (`m1` to `m4`) and items 5 to 16, which are principles 1 to 12 (`p1` to `p12`). The total is 0 to 16.
+
+| Total | `computedBand` | `recommendation` |
+| --- | --- | --- |
+| 0–4 | `low` | `do-not-hire-yet` |
+| 5 | `borderline` | `do-homework-first` |
+| 6–10 | `medium` | `do-homework-first` |
+| 11–16, no readiness flag | `high` | `trial-engagement` |
+| 11–16, any readiness flag | `high` | `hire-with-focus-areas` |
+
+### Unanswered items
+
+This follows [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md). `high` is the reassuring band here, and a blank item could still be a "yes". So the engine works out the best total still possible (the "yes" answers plus the blanks):
+
+- when that total is in the same band as the present one, the band is final;
+- when it reaches `high`, the band and the recommendation are withheld (`''`, shown as "Incomplete");
+- otherwise the best band is shown as an upper limit ("At best medium", `provisional: true`).
+
+The total is shown as "At least N" while items are blank. A blank item is never counted as "no", so it raises no readiness flag, only `F-INCOMPLETE-001`.
+
+### Rules
+
+`R-MANIFESTO-1` to `-4` and `R-PRINCIPLES-1` to `-12` record each answer (`yes`, `no`, `unanswered`) and its point. `R-COMPOSITE-<BAND>` records the band, with an empty `grade`; it is left out when the band is withheld.
+
+### Flags
+
+| Flag | When | Priority |
+| --- | --- | --- |
+| `F-NO-SENIOR-LEADERSHIP-BUYIN-001` | Manifesto 4 is "no" | high |
+| `F-NO-CUSTOMER-CONTACT-001` | Manifesto 1 or principle 1 (item 5) is "no" | high |
+| `F-NO-WORKING-SOFTWARE-001` | Manifesto 2 and principle 7 (item 11) are both "no" | high |
+| `F-NO-SUSTAINABLE-BUDGET-001` | Principle 8 (item 12) is "no" | medium |
+| `F-NO-SELF-ORGANIZATION-001` | Principle 11 (item 15) is "no" | medium |
+| `F-NO-REFLECTION-CULTURE-001` | Principle 12 (item 16) is "no" | medium |
+| `F-INCOMPLETE-001` (category `other`) | An item is blank | medium |
+
+### Override
+
+The sponsor may set a final band. It counts only with a reason and a name; the report then shows the computed band and the final band.
 
 ## 4. Inputs and outputs
 

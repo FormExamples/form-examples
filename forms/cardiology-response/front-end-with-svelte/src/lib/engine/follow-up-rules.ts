@@ -6,6 +6,7 @@ import type {
   FiredRule
 } from './types';
 import { hasCriticalFinding } from './utils';
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Axis D — follow-up urgency, plus the target timeframe and recommended action.
@@ -93,6 +94,18 @@ export function gradeFollowUp(
         'Recommend further assessment or investigation to resolve the inconclusive response.',
       firedRules
     };
+  }
+
+  // Nothing abnormal is recorded, but the evidence for that conclusion is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-FOLLOWUP-INCOMPLETE-01',
+      axis: 'follow-up',
+      category: 'incomplete-response',
+      description:
+        'No escalation rule fired, but the response is incomplete; follow-up advice withheld.'
+    });
+    return { followUpUrgency: '', targetTimeframe: '', recommendedAction: '', firedRules };
   }
 
   // ─── routine: least-urgent band, no rule fired ───

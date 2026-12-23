@@ -87,12 +87,14 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {0 | 1 | 2 | 3 | 4} frequencyOfDrinkingPoint
- * @property {0 | 1 | 2 | 3 | 4} typicalQuantityPoint
- * @property {0 | 1 | 2 | 3 | 4} heavyEpisodeFrequencyPoint
- * @property {number} auditcScore                    - 0..12
- * @property {RiskBand} riskBand
- * @property {boolean} positiveScreen                - auditcScore >= 5
+ * @property {ItemScore} frequencyOfDrinkingPoint      - null when unanswered
+ * @property {ItemScore} typicalQuantityPoint
+ * @property {ItemScore} heavyEpisodeFrequencyPoint
+ * @property {number | null} auditcScore               - 0..12; null while incomplete
+ * @property {number} minimumScore                     - lowest total still possible
+ * @property {RiskBand | ''} riskBand                  - '' when withheld (incomplete)
+ * @property {boolean} provisional                     - an unanswered item could raise riskBand
+ * @property {boolean | null} positiveScreen           - minimumScore >= 5; null while undecided
  * @property {FiredItem[]} firedItems
  * @property {FlaggedIssue[]} flaggedIssues
  * @property {string} timestamp
@@ -135,8 +137,24 @@ function riskBandLabel(band) {
     case 'increasing': return 'Increasing risk (5-7)';
     case 'higher': return 'Higher risk (8-10)';
     case 'possible-dependence': return 'Possible dependence (11-12)';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** Risk band of a grade, marked "At least" while an unanswered item could raise it. */
+function riskBandDisplay(grade) {
+  return `${grade.provisional ? 'At least: ' : ''}${riskBandLabel(grade.riskBand)}`;
+}
+
+/** Total of a grade, or the lowest total still possible when incomplete. */
+function scoreDisplay(grade) {
+  if (grade.auditcScore !== null) return `${grade.auditcScore} of 12`;
+  return grade.minimumScore > 0 ? `At least ${grade.minimumScore} of 12` : 'Incomplete';
+}
+
+/** Positive-screen answer; null means it is not yet decided. */
+function positiveScreenLabel(positive) {
+  return positive === null ? 'Incomplete' : positive ? 'Yes' : 'No';
 }
 
 /** CSS class hint for the risk-band badge (reuses the shared risk palette). */
@@ -225,4 +243,4 @@ function itemLabel(item) {
   }
 }
 
-export { emptyAssessment, riskBandLabel, riskBandClass, clinicianRoleLabel, careSettingLabel, administrationModeLabel, sexLabel, ageBandLabel, priorityLabel, itemLabel };
+export { emptyAssessment, riskBandLabel, riskBandDisplay, scoreDisplay, positiveScreenLabel, riskBandClass, clinicianRoleLabel, careSettingLabel, administrationModeLabel, sexLabel, ageBandLabel, priorityLabel, itemLabel };

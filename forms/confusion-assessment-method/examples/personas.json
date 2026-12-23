@@ -320,6 +320,230 @@
           }
         ]
       }
+    },
+    {
+      "name": "reference-features-1-2-4",
+      "description": "The published algorithm (features 1 and 2 and either 3 or 4) by its second route: acute onset, inattention, clear thinking, lethargic. Delirium present.",
+      "state": {
+        "context": {
+          "assessorName": "",
+          "assessorRole": "geriatrician",
+          "assessedAt": "",
+          "wardUnit": "acute-medical-unit",
+          "camVariant": "cam"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "80-plus",
+          "sex": "female",
+          "cognitiveBaseline": "independent",
+          "collateralSource": "family"
+        },
+        "feature1": {
+          "acuteOnsetFluctuating": "present",
+          "onsetTiming": "days"
+        },
+        "feature2": {
+          "inattention": "present",
+          "attentionTest": "months-backwards"
+        },
+        "feature3": {
+          "disorganisedThinking": "absent"
+        },
+        "feature4": {
+          "alteredConsciousness": "present",
+          "consciousnessLevel": "lethargic",
+          "rassScore": -1
+        },
+        "observations": {
+          "motoricSubtype": "hypoactive",
+          "hallucinations": true,
+          "delusions": false,
+          "sleepWakeDisturbance": true,
+          "deliriogenicMedication": false,
+          "deliriogenicMedicationDetail": ""
+        },
+        "result": {
+          "suspectedPrecipitants": "urinary tract infection; opioid analgesia",
+          "recommendedActions": "treat infection; review opioids; reorientation and hydration",
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "classification": "present",
+        "deliriumPresent": true,
+        "positiveFeatures": [
+          1,
+          2,
+          4
+        ],
+        "feature1Positive": true,
+        "feature2Positive": true,
+        "feature3Positive": false,
+        "feature4Positive": true,
+        "motoricSubtype": "hypoactive",
+        "firedRules": [
+          {
+            "id": "R-FEATURE-1-POSITIVE-01",
+            "feature": "acute-onset-fluctuating",
+            "positive": true,
+            "category": "feature-evaluation",
+            "description": "Feature 1 — acute change in mental status from baseline with a fluctuating course — POSITIVE"
+          },
+          {
+            "id": "R-FEATURE-2-POSITIVE-01",
+            "feature": "inattention",
+            "positive": true,
+            "category": "feature-evaluation",
+            "description": "Feature 2 — difficulty focusing attention, confirmed by a formal attention test — POSITIVE"
+          },
+          {
+            "id": "R-FEATURE-3-POSITIVE-01",
+            "feature": "disorganised-thinking",
+            "positive": false,
+            "category": "feature-evaluation",
+            "description": "Feature 3 — disorganised or incoherent thinking (rambling, illogical, unpredictable switching) — negative"
+          },
+          {
+            "id": "R-FEATURE-4-POSITIVE-01",
+            "feature": "altered-consciousness",
+            "positive": true,
+            "category": "feature-evaluation",
+            "description": "Feature 4 — level of consciousness anything other than alert — POSITIVE"
+          },
+          {
+            "id": "R-ALGORITHM-01",
+            "feature": "algorithm",
+            "positive": null,
+            "category": "algorithm-combiner",
+            "description": "1 AND 2 AND (3 OR 4) satisfied — delirium present"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-DELIRIUM-PRESENT-001",
+            "category": "delirium-present",
+            "priority": "high",
+            "description": "CAM positive — delirium present. Delirium is a medical emergency with a reversible cause in most cases.",
+            "suggestedAction": "Commence the PINCH ME reversible-precipitant screen (Pain, Infection, Nutrition, Constipation, Hydration, Medication, Environment) and appropriate investigations; treat the underlying cause."
+          },
+          {
+            "id": "F-HYPOACTIVE-DELIRIUM-001",
+            "category": "hypoactive-delirium",
+            "priority": "high",
+            "description": "Hypoactive (quiet, withdrawn, drowsy) presentation — the most frequently missed subtype and the one with the worst prognosis.",
+            "suggestedAction": "Do not mistake for depression or fatigue; escalate for medical review and screen actively for the underlying cause."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-feature-4-missing",
+      "description": "Partly answered: features 1 and 2 present, 3 absent, level of consciousness not recorded. Feature 4 would decide it, so no result is given.",
+      "state": {
+        "context": {
+          "assessorName": "",
+          "assessorRole": "geriatrician",
+          "assessedAt": "",
+          "wardUnit": "acute-medical-unit",
+          "camVariant": "cam"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "80-plus",
+          "sex": "female",
+          "cognitiveBaseline": "independent",
+          "collateralSource": "family"
+        },
+        "feature1": {
+          "acuteOnsetFluctuating": "present",
+          "onsetTiming": "days"
+        },
+        "feature2": {
+          "inattention": "present",
+          "attentionTest": "months-backwards"
+        },
+        "feature3": {
+          "disorganisedThinking": "absent"
+        },
+        "feature4": {
+          "alteredConsciousness": "",
+          "consciousnessLevel": "",
+          "rassScore": null
+        },
+        "observations": {
+          "motoricSubtype": "",
+          "hallucinations": true,
+          "delusions": false,
+          "sleepWakeDisturbance": true,
+          "deliriogenicMedication": false,
+          "deliriogenicMedicationDetail": ""
+        },
+        "result": {
+          "suspectedPrecipitants": "urinary tract infection; opioid analgesia",
+          "recommendedActions": "treat infection; review opioids; reorientation and hydration",
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "classification": "",
+        "deliriumPresent": null,
+        "positiveFeatures": [
+          1,
+          2
+        ],
+        "feature1Positive": true,
+        "feature2Positive": true,
+        "feature3Positive": false,
+        "feature4Positive": null,
+        "motoricSubtype": "",
+        "firedRules": [
+          {
+            "id": "R-FEATURE-1-POSITIVE-01",
+            "feature": "acute-onset-fluctuating",
+            "positive": true,
+            "category": "feature-evaluation",
+            "description": "Feature 1 — acute change in mental status from baseline with a fluctuating course — POSITIVE"
+          },
+          {
+            "id": "R-FEATURE-2-POSITIVE-01",
+            "feature": "inattention",
+            "positive": true,
+            "category": "feature-evaluation",
+            "description": "Feature 2 — difficulty focusing attention, confirmed by a formal attention test — POSITIVE"
+          },
+          {
+            "id": "R-FEATURE-3-POSITIVE-01",
+            "feature": "disorganised-thinking",
+            "positive": false,
+            "category": "feature-evaluation",
+            "description": "Feature 3 — disorganised or incoherent thinking (rambling, illogical, unpredictable switching) — negative"
+          },
+          {
+            "id": "R-FEATURE-4-POSITIVE-01",
+            "feature": "altered-consciousness",
+            "positive": null,
+            "category": "feature-evaluation",
+            "description": "Feature 4 — level of consciousness anything other than alert — not recorded"
+          },
+          {
+            "id": "R-ALGORITHM-01",
+            "feature": "algorithm",
+            "positive": null,
+            "category": "algorithm-combiner",
+            "description": "1 AND 2 AND (3 OR 4) cannot be decided — a feature is not recorded"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Not recorded: feature 4 — delirium cannot be ruled out until the assessment is complete.",
+            "suggestedAction": "Assess and record the missing feature(s) now."
+          }
+        ]
+      }
     }
   ]
 }

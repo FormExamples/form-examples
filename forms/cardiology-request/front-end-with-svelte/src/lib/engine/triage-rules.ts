@@ -1,91 +1,108 @@
-import type { CardiologyRequest, SafetyBand, TriageTier, FiredRule } from './types';
-import { hasRedFlag } from './utils';
+import type { CardiologyRequest, FiredRule, TriageTier } from './types.js';
+import { missingTriageItems } from './completeness.js';
+import { hasTypicalAngina, isAdvancedNyha } from './safety-rules.js';
+
+const TIERS: TriageTier[] = ['', 'routine', 'urgent', 'emergency'];
+
+export const TARGET_TIMEFRAMES: Record<TriageTier, string> = {
+  '': '',
+  routine: 'Within 6 weeks',
+  urgent: 'Within 2 weeks',
+  emergency: 'Same day / immediate'
+};
+
+interface TriageRule {
+  ruleId: string;
+  tier: 'urgent' | 'emergency';
+  category: string;
+  fires: (d: CardiologyRequest) => boolean;
+  description: string;
+}
+
+const TRIAGE_RULES: TriageRule[] = [
+  {
+    ruleId: 'R-TRIAGE-SUSPECTED-ACS',
+    tier: 'emergency',
+    category: 'suspected-acs',
+    fires: (d) => d.redFlags.suspectedAcs || d.redFlags.troponinStatus === 'elevated',
+    description:
+      'Suspected acute coronary syndrome — emergency pathway, do not wait for routine clinic.'
+  },
+  {
+    ruleId: 'R-TRIAGE-EXERTIONAL-SYNCOPE',
+    tier: 'urgent',
+    category: 'red-flag',
+    fires: (d) => d.redFlags.exertionalSyncope,
+    description: 'Exertional syncope — urgent cardiology review.'
+  },
+  {
+    ruleId: 'R-TRIAGE-NEW-ONSET-HEART-FAILURE',
+    tier: 'urgent',
+    category: 'red-flag',
+    fires: (d) => d.redFlags.newOnsetHeartFailure || d.redFlags.bnpStatus === 'elevated',
+    description:
+      'New-onset heart failure or elevated BNP — urgent heart-failure assessment per NICE NG106.'
+  },
+  {
+    ruleId: 'R-TRIAGE-TYPICAL-ANGINA',
+    tier: 'urgent',
+    category: 'red-flag',
+    fires: hasTypicalAngina,
+    description: 'Typical-angina chest pain — expedited rapid-access chest-pain assessment.'
+  },
+  {
+    ruleId: 'R-TRIAGE-NYHA-ADVANCED',
+    tier: 'urgent',
+    category: 'acuity-signal',
+    fires: isAdvancedNyha,
+    description: 'Advanced (NYHA III/IV) breathlessness — urgent review.'
+  },
+  {
+    ruleId: 'R-TRIAGE-SYNCOPE',
+    tier: 'urgent',
+    category: 'acuity-signal',
+    fires: (d) => d.symptoms.symptomSyncope && !d.redFlags.exertionalSyncope,
+    description: 'Syncope — urgent review until a cardiac cause is excluded.'
+  },
+  {
+    ruleId: 'R-TRIAGE-EMERGENCY-SETTING',
+    tier: 'urgent',
+    category: 'emergency-setting',
+    fires: (d) => d.request.setting === 'emergency',
+    description: 'Referred from an emergency setting — at least urgent.'
+  }
+];
 
 /**
- * Axis D — triage priority, plus the target timeframe.
- *
- * Escalation ladder (routine → urgent → emergency). A red flag (suspected acute
- * coronary syndrome, exertional syncope, new-onset heart failure) auto-escalates
- * the tier regardless of the requested urgency (the safety invariant). The
- * least-urgent band is chosen only when no rule fires.
- *
- * The referrer's requested urgency can raise but never lower the computed tier.
+ * Axis D: the requested urgency, raised by any rule that fires and never lowered.
+ * "Routine" needs the urgency and every screening question answered.
  */
-export function gradeTriage(
-  r: CardiologyRequest,
-  safetyBand: SafetyBand
-): {
-  triageTier: TriageTier;
+export function gradeTriage(d: CardiologyRequest): {
+  tier: TriageTier;
   targetTimeframe: string;
   firedRules: FiredRule[];
 } {
+  const requested = d.triage.urgency;
   const firedRules: FiredRule[] = [];
-
-  // ─── emergency: red-flag auto-escalation invariant ───
-  if (r.suspectedAcs || r.troponinStatus === 'elevated') {
+  let tier: TriageTier = requested;
+  for (const rule of TRIAGE_RULES) {
+    if (!rule.fires(d)) continue;
+    if (TIERS.indexOf(rule.tier) > TIERS.indexOf(tier)) tier = rule.tier;
     firedRules.push({
-      ruleId: 'R-TRIAGE-EMERGENCY-01',
+      ruleId: rule.ruleId,
       axis: 'triage',
-      category: 'suspected-acs',
-      description:
-        'Suspected acute coronary syndrome / elevated troponin auto-escalates triage to emergency regardless of the requested urgency.'
+      category: rule.category,
+      description: rule.description
     });
-    return {
-      triageTier: 'emergency',
-      targetTimeframe: 'immediate (emergency pathway)',
-      firedRules
-    };
   }
-
-  // ─── urgent: other red flags and acuity ───
-  if (hasRedFlag(r)) {
+  if (tier === 'routine' && missingTriageItems(d).length > 0) tier = '';
+  if (requested !== '' && tier === requested) {
     firedRules.push({
-      ruleId: 'R-TRIAGE-URGENT-01',
+      ruleId: 'R-TRIAGE-REQUESTED',
       axis: 'triage',
-      category: 'red-flag',
-      description:
-        'A red flag (exertional syncope or new-onset heart failure) auto-escalates triage to urgent.'
+      category: 'requested',
+      description: `The referrer requested ${requested} review; the tier is not set below it.`
     });
-    return { triageTier: 'urgent', targetTimeframe: 'within 2 weeks', firedRules };
   }
-
-  if (safetyBand === 'red-flag') {
-    firedRules.push({
-      ruleId: 'R-TRIAGE-URGENT-02',
-      axis: 'triage',
-      category: 'safety-red-flag',
-      description: 'Safety axis is red-flag (e.g. typical-angina chest pain); triage urgent.'
-    });
-    return { triageTier: 'urgent', targetTimeframe: 'within 2 weeks', firedRules };
-  }
-
-  if (r.urgency === 'emergency') {
-    firedRules.push({
-      ruleId: 'R-TRIAGE-URGENT-03',
-      axis: 'triage',
-      category: 'requested-emergency',
-      description:
-        'Referrer requested an emergency review without a coded ACS red flag; triage urgent pending vetting.'
-    });
-    return { triageTier: 'urgent', targetTimeframe: 'within 2 weeks', firedRules };
-  }
-
-  if (safetyBand === 'caution' || r.urgency === 'urgent') {
-    firedRules.push({
-      ruleId: 'R-TRIAGE-URGENT-04',
-      axis: 'triage',
-      category: 'acuity-or-requested-urgent',
-      description: 'Acuity signal present or urgent review requested; triage urgent.'
-    });
-    return { triageTier: 'urgent', targetTimeframe: 'within 2 weeks', firedRules };
-  }
-
-  // ─── routine: least-urgent band, no rule fired ───
-  firedRules.push({
-    ruleId: 'R-TRIAGE-ROUTINE-01',
-    axis: 'triage',
-    category: 'routine',
-    description: 'No escalation rule fired; routine triage.'
-  });
-  return { triageTier: 'routine', targetTimeframe: 'within 6 weeks', firedRules };
+  return { tier, targetTimeframe: TARGET_TIMEFRAMES[tier], firedRules };
 }

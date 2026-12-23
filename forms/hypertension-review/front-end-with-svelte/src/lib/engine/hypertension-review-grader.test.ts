@@ -48,6 +48,7 @@ function createDefaultAssessment(): AssessmentData {
 function createFullyDocumented(): AssessmentData {
   const d = createDefaultAssessment();
   d.identification.ageBand = '40-59';
+  d.diagnosis.chronicKidneyDisease = 'no';
   d.clinicBp.clinicSystolic = 132;
   d.clinicBp.clinicDiastolic = 82;
   d.homeBp.homeSystolic = 128;
@@ -82,18 +83,20 @@ describe('BP target selection', () => {
     expect(selectTarget(d).clinic).toEqual({ systolic: 150, diastolic: 90 });
   });
 
-  it('holds at 140/90 for type 2 diabetes despite age 80 and over', () => {
+  it('does not change the target for type 2 diabetes', () => {
     const d = createDefaultAssessment();
     d.identification.ageBand = '>=80';
     d.diagnosis.type2Diabetes = 'yes';
-    expect(selectTarget(d).clinic).toEqual({ systolic: 140, diastolic: 90 });
+    expect(selectTarget(d).clinic).toEqual({ systolic: 150, diastolic: 90 });
   });
 
-  it('tightens to 130/80 for CKD with type 2 diabetes', () => {
+  it('is 140/90 at any age for CKD with ACR under 70', () => {
     const d = createDefaultAssessment();
+    d.identification.ageBand = '>=80';
     d.diagnosis.chronicKidneyDisease = 'yes';
     d.diagnosis.type2Diabetes = 'yes';
-    expect(selectTarget(d).clinic).toEqual({ systolic: 130, diastolic: 80 });
+    d.urine.urineAcr = 20;
+    expect(selectTarget(d).clinic).toEqual({ systolic: 140, diastolic: 90 });
   });
 
   it('tightens to 130/80 for CKD with ACR 70 and over', () => {
@@ -107,43 +110,45 @@ describe('BP target selection', () => {
 });
 
 describe('control classification', () => {
-  it('classifies controlled when the primary (home) reading is at or below target', () => {
+  it('classifies controlled when the primary (home) reading is below target', () => {
     const d = createDefaultAssessment();
     d.identification.ageBand = '40-59';
-    d.homeBp.homeSystolic = 135; // == home target 135/85
-    d.homeBp.homeDiastolic = 85;
-    const t = selectTarget(d);
-    expect(classifyControl(d, t)).toEqual({ controlClass: 'controlled', primarySource: 'home' });
+    d.diagnosis.chronicKidneyDisease = 'no';
+    d.homeBp.homeSystolic = 134; // home target is below 135/85
+    d.homeBp.homeDiastolic = 84;
+    expect(classifyControl(d)).toEqual({ controlClass: 'controlled', primarySource: 'home' });
   });
 
-  it('classifies uncontrolled when the home reading is above target', () => {
+  it('classifies uncontrolled when the home reading is at the target', () => {
     const d = createDefaultAssessment();
     d.identification.ageBand = '40-59';
-    d.homeBp.homeSystolic = 136; // > home target 135
+    d.homeBp.homeSystolic = 135;
     d.homeBp.homeDiastolic = 84;
-    const t = selectTarget(d);
-    expect(classifyControl(d, t).controlClass).toBe('uncontrolled');
+    expect(classifyControl(d).controlClass).toBe('uncontrolled');
   });
 
   it('uses clinic when no home reading is present', () => {
     const d = createDefaultAssessment();
     d.identification.ageBand = '40-59';
-    d.clinicBp.clinicSystolic = 141; // > clinic target 140
+    d.clinicBp.clinicSystolic = 140;
     d.clinicBp.clinicDiastolic = 88;
-    const t = selectTarget(d);
-    const r = classifyControl(d, t);
+    const r = classifyControl(d);
     expect(r.primarySource).toBe('clinic');
     expect(r.controlClass).toBe('uncontrolled');
   });
 
-  it('boundary: clinic 140/90 is controlled, 141/90 is uncontrolled', () => {
+  it('boundary: 139/89 is controlled, 140/89 and 139/90 are not', () => {
     const d = createDefaultAssessment();
     d.identification.ageBand = '40-59';
+    d.diagnosis.chronicKidneyDisease = 'no';
+    d.clinicBp.clinicSystolic = 139;
+    d.clinicBp.clinicDiastolic = 89;
+    expect(classifyControl(d).controlClass).toBe('controlled');
     d.clinicBp.clinicSystolic = 140;
+    expect(classifyControl(d).controlClass).toBe('uncontrolled');
+    d.clinicBp.clinicSystolic = 139;
     d.clinicBp.clinicDiastolic = 90;
-    expect(classifyControl(d, selectTarget(d)).controlClass).toBe('controlled');
-    d.clinicBp.clinicSystolic = 141;
-    expect(classifyControl(d, selectTarget(d)).controlClass).toBe('uncontrolled');
+    expect(classifyControl(d).controlClass).toBe('uncontrolled');
   });
 
   it('severe-uncontrolled fires on the clinic reading 180/120 and over', () => {
@@ -153,18 +158,43 @@ describe('control classification', () => {
     d.clinicBp.clinicDiastolic = 96;
     d.homeBp.homeSystolic = 120; // even a normal home reading does not override severe
     d.homeBp.homeDiastolic = 78;
-    expect(classifyControl(d, selectTarget(d)).controlClass).toBe('severe-uncontrolled');
+    expect(classifyControl(d).controlClass).toBe('severe-uncontrolled');
   });
 
-  it('classifies none when no reading is present', () => {
+  it('gives no class when no reading is present', () => {
+    expect(classifyControl(createDefaultAssessment())).toEqual({
+      controlClass: '',
+      primarySource: 'none'
+    });
+  });
+
+  it('gives no class when a missing value or answer could change it', () => {
+    const d = createFullyDocumented();
+    d.homeBp = { homeSystolic: null, homeDiastolic: null, monitoringMethod: '' };
+    d.clinicBp.clinicDiastolic = null;
+    expect(classifyControl(d).controlClass).toBe('');
+    expect(computeStage(d)).toBe('');
+    d.clinicBp.clinicDiastolic = 85;
+    d.diagnosis.chronicKidneyDisease = '';
+    d.urine.urineAcr = null;
+    expect(classifyControl(d).controlClass).toBe('');
+    d.diagnosis.chronicKidneyDisease = 'no';
+    expect(classifyControl(d).controlClass).toBe('controlled');
+  });
+
+  it('one severe value is enough for the class, the stage and the flag', () => {
     const d = createDefaultAssessment();
-    expect(classifyControl(d, selectTarget(d)).primarySource).toBe('none');
+    d.clinicBp.clinicSystolic = 190;
+    const r = review(d);
+    expect(r.controlStatus.controlClass).toBe('severe-uncontrolled');
+    expect(r.controlStatus.hypertensionStage).toBe('stage-3-severe');
+    expect(r.flags.map((f) => f.id)).toContain('F-SEVERE-HYPERTENSION-001');
   });
 });
 
 describe('hypertension staging', () => {
-  it('is none with no reading', () => {
-    expect(computeStage(createDefaultAssessment())).toBe('none');
+  it('is withheld with no reading', () => {
+    expect(computeStage(createDefaultAssessment())).toBe('');
   });
 
   it('is stage-3-severe for clinic 180/120 and over', () => {
@@ -228,7 +258,8 @@ describe('full review engine', () => {
     const r = review(createDefaultAssessment());
     expect(r.reviewStatus).toBe('incomplete');
     expect(r.controlStatus.primarySource).toBe('none');
-    expect(r.controlStatus.hypertensionStage).toBe('none');
+    expect(r.controlStatus.hypertensionStage).toBe('');
+    expect(r.controlStatus.controlClass).toBe('');
     expect(r.flags.some((f) => f.id === 'F-INCOMPLETE-001')).toBe(true);
   });
 

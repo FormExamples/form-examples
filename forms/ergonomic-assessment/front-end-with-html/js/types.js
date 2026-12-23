@@ -60,12 +60,17 @@
  * @property {'none' | 'light' | 'moderate' | 'heavy' | ''} forceRequired
  * @property {YesNo} vibrationExposure
  * @property {number | null} cycleTimeSeconds
+ * @property {YesNo} staticPosture
+ * @property {YesNo} repeatedSmallMovements
+ * @property {YesNo} rapidPostureChange
  */
 
 /**
  * @typedef {Object} ManualHandling
  * @property {'none' | 'occasional' | 'frequent' | 'constant' | ''} liftingFrequency
  * @property {number | null} loadWeightKg
+ * @property {YesNo} shockForce
+ * @property {'good' | 'fair' | 'poor' | 'unacceptable' | ''} couplingQuality
  * @property {number | null} carryDistanceMetres
  * @property {'none' | 'light' | 'moderate' | 'heavy' | ''} pushPullForces
  * @property {YesNo} teamLifting
@@ -154,8 +159,11 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {number} rebaScore
- * @property {string} riskLevel
+ * @property {number | null} rebaScore null while an input is unanswered
+ * @property {number} minimumScore the least score still possible
+ * @property {string} riskLevel '' while only the lowest level is supported
+ * @property {boolean} provisional
+ * @property {string[]} missingItems
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp
@@ -210,11 +218,16 @@ function emptyAssessment() {
       durationPerSession: '',
       forceRequired: '',
       vibrationExposure: '',
-      cycleTimeSeconds: null
+      cycleTimeSeconds: null,
+      staticPosture: '',
+      repeatedSmallMovements: '',
+      rapidPostureChange: ''
     },
     manualHandling: {
       liftingFrequency: '',
       loadWeightKg: null,
+      shockForce: '',
+      couplingQuality: '',
       carryDistanceMetres: null,
       pushPullForces: '',
       teamLifting: '',
@@ -263,7 +276,7 @@ function emptyAssessment() {
   };
 }
 
-/** REBA risk level label (1-15 score). */
+/** REBA risk level label. */
 function rebaRiskLevel(score) {
   if (score <= 1) return 'Negligible risk';
   if (score <= 3) return 'Low risk';
@@ -272,22 +285,49 @@ function rebaRiskLevel(score) {
   return 'Very high risk';
 }
 
+/** Heading for a result: the score and level, "At least" while provisional, or "Incomplete". */
+function rebaResultLabel(result) {
+  if (result.riskLevel === '') return 'Incomplete';
+  if (result.provisional) return `At least REBA ${result.minimumScore} - ${result.riskLevel}`;
+  return `REBA ${result.rebaScore} - ${result.riskLevel}`;
+}
+
+/** What the result asks for, in the published action levels. */
+function rebaResultAction(result) {
+  const missing = `REBA inputs not recorded: ${result.missingItems.length} of 12`;
+  if (result.riskLevel === '') return `No risk level yet. ${missing}`;
+  const action = rebaActionLevel(result.riskLevel);
+  return result.provisional ? `${action}. Provisional. ${missing}` : action;
+}
+
+/** Action level description for a given REBA risk level. */
+function rebaActionLevel(riskLevel) {
+  switch (riskLevel) {
+    case 'Negligible risk':
+      return 'No action required';
+    case 'Low risk':
+      return 'Action may be necessary';
+    case 'Medium risk':
+      return 'Action necessary';
+    case 'High risk':
+      return 'Action necessary soon';
+    case 'Very high risk':
+      return 'Immediate action required';
+    default:
+      return 'Incomplete';
+  }
+}
+
 /** REBA risk-level CSS class. */
-function rebaRiskClass(score) {
-  if (score <= 1) return 'risk-negligible';
-  if (score <= 3) return 'risk-low';
-  if (score <= 7) return 'risk-medium';
-  if (score <= 10) return 'risk-high';
-  return 'risk-very-high';
+function rebaRiskClass(riskLevel) {
+  return riskLevel === '' ? '' : `risk-${riskLevel.replace(' risk', '').toLowerCase().replace(' ', '-')}`;
 }
 
-/** Action level description for a given REBA score. */
-function rebaActionLevel(score) {
-  if (score <= 1) return 'No action required';
-  if (score <= 3) return 'Action may be necessary';
-  if (score <= 7) return 'Action necessary';
-  if (score <= 10) return 'Action necessary soon';
-  return 'Immediate action required';
-}
-
-export { emptyAssessment, rebaRiskLevel, rebaRiskClass, rebaActionLevel };
+export {
+  emptyAssessment,
+  rebaRiskLevel,
+  rebaRiskClass,
+  rebaResultLabel,
+  rebaResultAction,
+  rebaActionLevel
+};

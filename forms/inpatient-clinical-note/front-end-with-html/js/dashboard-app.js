@@ -26,7 +26,7 @@ const filters = {
   search: '',
   noteType: '', // '' | one of the eight note types
   status: '',   // '' | 'complete' | 'partial' | 'incomplete'
-  acuity: '',   // '' | 'stable' | 'watch' | 'escalate' | 'critical'
+  acuity: '',   // '' | 'stable' | 'watch' | 'escalate' | 'critical' | 'incomplete'
   flag: ''      // '' | 'yes' | 'no'
 };
 
@@ -108,7 +108,7 @@ function acuityLabel(band) {
   if (band === 'watch') return 'Watch';
   if (band === 'escalate') return 'Escalate';
   if (band === 'critical') return 'Critical';
-  return 'N/A';
+  return 'Incomplete';
 }
 
 function noteTypeLabel(t) {
@@ -156,7 +156,7 @@ function matchesFilters(row) {
   }
   if (filters.noteType && row.noteType !== filters.noteType) return false;
   if (filters.status && row.status !== filters.status) return false;
-  if (filters.acuity && row.acuityBand !== filters.acuity) return false;
+  if (filters.acuity && (row.acuityBand || 'incomplete') !== filters.acuity) return false;
   if (filters.flag === 'yes' && !row.safetyFlag) return false;
   if (filters.flag === 'no' && row.safetyFlag) return false;
   return true;

@@ -712,6 +712,102 @@
         ],
         "flags": []
       }
+    },
+    {
+      "name": "train-fare-amount-missing-request-more-information",
+      "description": "Same claim with no amount on its only line: \"compliant\" is withheld and the claim is sent back, though it is 92% complete.",
+      "state": {
+        "worker": {
+          "name": "Funmi Adeyemi",
+          "jobTitle": "Staff nurse",
+          "department": "Cardiology",
+          "employeeReference": "EMP-20311",
+          "costCentre": "",
+          "email": "",
+          "phone": ""
+        },
+        "manager": {
+          "name": "Kofi Mensah",
+          "role": "line-manager",
+          "jobTitle": "",
+          "department": "",
+          "email": ""
+        },
+        "claim": {
+          "status": "submitted",
+          "claimDate": "2026-10-20",
+          "periodStart": "",
+          "periodEnd": "",
+          "title": "Resuscitation course travel",
+          "businessPurpose": "Mandatory refresher.",
+          "projectOrCostCode": "",
+          "currency": "GBP",
+          "advanceReceivedAmount": null
+        },
+        "items": [
+          {
+            "lineNumber": 1,
+            "expenseDate": "2026-10-15",
+            "category": "travel",
+            "description": "Return train fare",
+            "merchant": "National Rail",
+            "currency": "GBP",
+            "amount": null,
+            "vatAmount": null,
+            "exchangeRate": null,
+            "paymentMethod": "personal-debit-card",
+            "mileageDistanceMiles": null,
+            "receiptAttached": true,
+            "receiptReference": "",
+            "receiptMissingReason": "",
+            "priorApprovalObtained": false
+          }
+        ],
+        "repayment": {
+          "method": "payroll",
+          "bankAccountName": "",
+          "bankAccountLastFour": ""
+        },
+        "declarations": {
+          "whollyForWork": true,
+          "noDuplicateClaim": true,
+          "receiptsAttached": true,
+          "signedName": "Funmi Adeyemi",
+          "signedAt": ""
+        }
+      },
+      "expected": {
+        "complianceBand": "",
+        "completenessPercent": 92,
+        "approvalTier": "line-manager",
+        "total": 0,
+        "amountToRepay": 0,
+        "recommendation": "request-more-information",
+        "recommendationLabel": "Request more information from the worker",
+        "firedRules": [
+          {
+            "id": "R-COMPL-LINES-01",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Missing: Every expense line has a date, category, description and amount."
+          },
+          {
+            "ruleId": "R-APPR-LINE-01",
+            "axis": "approval",
+            "category": "approval-tier",
+            "description": "Total £0.00 is within £100: line manager."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-INCOMPLETE-001",
+            "category": "other",
+            "priority": "low",
+            "description": "Policy compliance is not checked in full - not answered: line 1 amount.",
+            "suggestedAction": "Ask the worker to complete the missing details."
+          }
+        ]
+      }
     }
   ]
 }

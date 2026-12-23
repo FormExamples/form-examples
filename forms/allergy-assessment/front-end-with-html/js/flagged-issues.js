@@ -1,40 +1,27 @@
-// Flagged-issue detection for the allergy assessment.
-//
-// Independent of the severity grading, this module raises clinician-facing
-// flags for safety-critical findings: anaphylaxis history, anaphylaxis-grade
-// drug or food allergies, latex allergy, insect-sting anaphylaxis or severe
-// reaction, mast cell disorders, asthma comorbidity, missing action plan or
-// auto-injector, multiple food allergies, mental-health impact, and very low
-// quality-of-life scores.
-//
-// Anaphylaxis-related findings escalate to `urgent` priority so the report
-// renders them with the most prominent styling.
+import { findMissingItems, listItems } from './completeness.js';
 
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').AdditionalFlag} AdditionalFlag
+ * Flags for the clinician, whatever the severity. Highest priority first.
  */
-
-/**
- * @param {AssessmentData} data
- * @returns {AdditionalFlag[]}
- */
-function detectAdditionalFlags(data) {
-  /** @type {AdditionalFlag[]} */
+export function detectAdditionalFlags(data) {
   const flags = [];
 
-  // ─── Anaphylaxis history (URGENT) ───────────────────────────
+  // ─── Anaphylaxis history (HIGH) ───────────────────────────
   if (data.anaphylaxisHistory.hasAnaphylaxisHistory === 'yes') {
-    const count = data.anaphylaxisHistory.numberOfEpisodes ?? 0;
+    const count = data.anaphylaxisHistory.numberOfEpisodes;
+    const episodes =
+      count === null
+        ? 'number of episodes not recorded'
+        : `${count} episode${count !== 1 ? 's' : ''}`;
     flags.push({
       id: 'FLAG-ANAPH-001',
       category: 'Anaphylaxis',
-      message: `History of anaphylaxis (${count} episode${count !== 1 ? 's' : ''}).`,
-      priority: 'urgent'
+      message: `History of anaphylaxis (${episodes}).`,
+      priority: 'high'
     });
   }
 
-  // ─── No adrenaline auto-injector when indicated (URGENT) ────
+  // ─── No adrenaline auto-injector when indicated (HIGH) ────
   if (
     data.anaphylaxisHistory.hasAnaphylaxisHistory === 'yes' &&
     data.anaphylaxisHistory.adrenalineAutoInjectorPrescribed === 'no'
@@ -43,22 +30,32 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-ANAPH-002',
       category: 'Anaphylaxis',
       message: 'CRITICAL: anaphylaxis history but NO adrenaline auto-injector prescribed.',
-      priority: 'urgent'
+      priority: 'high'
     });
   }
 
   // ─── Drug allergy to commonly-used drugs (HIGH) ─────────────
-  const commonAnaesthetics = [
-    'penicillin', 'amoxicillin', 'cephalosporin', 'nsaid', 'ibuprofen',
-    'aspirin', 'codeine', 'morphine', 'lidocaine', 'latex', 'suxamethonium',
-    'propofol', 'thiopental', 'atracurium', 'rocuronium'
+  const commonDrugs = [
+    'cillin', // every penicillin: amoxicillin, flucloxacillin, and so on
+    'amoxiclav',
+    'cephalosporin',
+    'cef', // cefalexin, cefuroxime, and so on
+    'nsaid',
+    'ibuprofen',
+    'aspirin',
+    'codeine',
+    'morphine',
+    'lidocaine',
+    'latex',
+    'suxamethonium',
+    'propofol',
+    'thiopental',
+    'atracurium',
+    'rocuronium'
   ];
   for (let i = 0; i < data.drugAllergies.drugAllergies.length; i++) {
     const allergy = data.drugAllergies.drugAllergies[i];
-    if (
-      allergy.allergen &&
-      commonAnaesthetics.some((a) => allergy.allergen.toLowerCase().includes(a))
-    ) {
+    if (allergy.allergen && commonDrugs.some((a) => allergy.allergen.toLowerCase().includes(a))) {
       flags.push({
         id: `FLAG-DRUG-${i}`,
         category: 'Drug Allergy',
@@ -68,7 +65,7 @@ function detectAdditionalFlags(data) {
     }
   }
 
-  // ─── Anaphylaxis-severity drug allergies (URGENT) ───────────
+  // ─── Anaphylaxis-severity drug allergies (HIGH) ───────────
   for (let i = 0; i < data.drugAllergies.drugAllergies.length; i++) {
     const allergy = data.drugAllergies.drugAllergies[i];
     if (allergy.severity === 'anaphylaxis') {
@@ -76,9 +73,34 @@ function detectAdditionalFlags(data) {
         id: `FLAG-DRUG-ANAPH-${i}`,
         category: 'Drug Allergy',
         message: `ANAPHYLAXIS history to drug: ${allergy.allergen || '(allergen not specified)'}.`,
-        priority: 'urgent'
+        priority: 'high'
       });
     }
+  }
+
+  // ─── Three or more drug allergies (MEDIUM) ──────────────────
+  const drugAllergyCount = data.drugAllergies.drugAllergies.filter((a) => a.allergen).length;
+  if (drugAllergyCount >= 3) {
+    flags.push({
+      id: 'FLAG-DRUG-MULTI-001',
+      category: 'Drug Allergy',
+      message: `Multiple drug allergies (${drugAllergyCount}) - consider referral to a drug allergy specialist.`,
+      priority: 'medium'
+    });
+  }
+
+  // ─── Beta-blocker or ACE inhibitor after anaphylaxis (HIGH) ─
+  // Both can make anaphylaxis worse, and a beta-blocker can blunt adrenaline.
+  const cardiacDrugs = (data.currentManagement.otherMedications || [])
+    .map((m) => m.name || '')
+    .filter((name) => /(lol|pril)\b/i.test(name));
+  if (data.anaphylaxisHistory.hasAnaphylaxisHistory === 'yes' && cardiacDrugs.length > 0) {
+    flags.push({
+      id: 'FLAG-MEDS-001',
+      category: 'Medication',
+      message: `Anaphylaxis history while taking a beta-blocker or ACE inhibitor (${cardiacDrugs.join(', ')}) - review the medicine.`,
+      priority: 'high'
+    });
   }
 
   // ─── Latex allergy (HIGH) ───────────────────────────────────
@@ -102,7 +124,7 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // ─── Anaphylaxis-severity food allergies (URGENT) ───────────
+  // ─── Anaphylaxis-severity food allergies (HIGH) ───────────
   for (let i = 0; i < data.foodAllergies.foodAllergies.length; i++) {
     const allergy = data.foodAllergies.foodAllergies[i];
     if (allergy.severity === 'anaphylaxis') {
@@ -110,7 +132,7 @@ function detectAdditionalFlags(data) {
         id: `FLAG-FOOD-ANAPH-${i}`,
         category: 'Food Allergy',
         message: `ANAPHYLAXIS history to food: ${allergy.allergen || '(allergen not specified)'}.`,
-        priority: 'urgent'
+        priority: 'high'
       });
     }
   }
@@ -156,6 +178,17 @@ function detectAdditionalFlags(data) {
     });
   }
 
+  // ─── Food allergy with asthma (HIGH) ────────────────────────
+  if (data.foodAllergies.hasFoodAllergies === 'yes' && data.comorbidities.asthma === 'yes') {
+    flags.push({
+      id: 'FLAG-FOOD-ASTHMA-001',
+      category: 'Comorbidity',
+      message:
+        'Food allergy with asthma - raised risk of severe anaphylaxis; review asthma control.',
+      priority: 'high'
+    });
+  }
+
   // ─── Mast cell disorder (HIGH) ──────────────────────────────
   if (data.comorbidities.mastCellDisorders === 'yes') {
     flags.push({
@@ -166,7 +199,7 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // ─── Insect sting allergy (URGENT for anaphylaxis, HIGH for severe) ──
+  // ─── Insect sting allergy (HIGH) ──
   if (
     data.environmentalAllergies.insectStingAllergy === 'yes' &&
     data.environmentalAllergies.insectStingSeverity === 'anaphylaxis'
@@ -175,7 +208,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-INSECT-001',
       category: 'Environmental',
       message: 'ANAPHYLAXIS history to insect sting - venom immunotherapy may be indicated.',
-      priority: 'urgent'
+      priority: 'high'
     });
   } else if (
     data.environmentalAllergies.insectStingAllergy === 'yes' &&
@@ -212,11 +245,20 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // ─── Questions still to answer (MEDIUM) ─────────────────────
+  const missing = findMissingItems(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Not answered: ${listItems(missing)}. The severity is not final until they are.`,
+      priority: 'medium'
+    });
+  }
+
+  // Sort: high > medium > low
+  const priorityOrder = { high: 0, medium: 1, low: 2 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;
 }
-
-export { detectAdditionalFlags };

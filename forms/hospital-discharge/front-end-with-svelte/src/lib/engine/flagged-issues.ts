@@ -18,7 +18,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Discharge Medications',
       message:
         'Medication reconciliation NOT completed - high risk of medication error on discharge.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -27,7 +27,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-MEDS-002',
       category: 'Discharge Medications',
       message: 'Allergies NOT reviewed - serious safety concern.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -146,7 +146,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
           id: 'FLAG-DATE-001',
           category: 'Admission Summary',
           message: 'Discharge date is before admission date.',
-          priority: 'urgent'
+          priority: 'critical'
         });
       } else {
         const days = Math.round((d - a) / (1000 * 60 * 60 * 24));
@@ -178,7 +178,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-ACK-001',
       category: 'Patient Acknowledgement',
       message: 'Patient does NOT confirm understanding of discharge plan.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -219,9 +219,9 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     });
   }
 
-  // Sort: urgent > high > medium > low
+  // Sort: critical > high > medium > low
   const priorityOrder: Record<AdditionalFlag['priority'], number> = {
-    urgent: 0,
+    critical: 0,
     high: 1,
     medium: 2,
     low: 3

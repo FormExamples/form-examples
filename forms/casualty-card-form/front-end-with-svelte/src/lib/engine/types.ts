@@ -143,7 +143,7 @@ export interface MedicalHistory {
 // Step 7: Vital Signs
 // ──────────────────────────────────────────────
 
-export type ConsciousnessLevel = 'alert' | 'verbal' | 'pain' | 'unresponsive' | '';
+export type ConsciousnessLevel = 'alert' | 'confusion' | 'verbal' | 'pain' | 'unresponsive' | '';
 
 export interface VitalSigns {
   heartRate: number | null;
@@ -371,19 +371,23 @@ export interface CasualtyCardData {
 // NEWS2 Scoring Types
 // ──────────────────────────────────────────────
 
-export type NEWS2ClinicalResponse = 'low' | 'low-medium' | 'medium' | 'high';
+/** '' while the response is withheld because observations are missing. */
+export type NEWS2ClinicalResponse = 'low' | 'low-medium' | 'medium' | 'high' | '';
 
 export interface NEWS2ParameterScore {
   parameter: string;
   value: string;
-  score: number;
+  /** null when not recorded. */
+  score: number | null;
 }
 
 export interface NEWS2Result {
-  totalScore: number;
+  /** null while the response is withheld; a lower bound when `complete` is false. */
+  totalScore: number | null;
   parameterScores: NEWS2ParameterScore[];
   clinicalResponse: NEWS2ClinicalResponse;
   hasAnySingleScore3: boolean;
+  complete: boolean;
 }
 
 // ──────────────────────────────────────────────

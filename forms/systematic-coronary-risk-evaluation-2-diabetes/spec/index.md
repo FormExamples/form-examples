@@ -6,7 +6,7 @@ Slug: `systematic-coronary-risk-evaluation-2-diabetes`
 
 ## 1. Purpose
 
-SCORE2-Diabetes predicts 10-year risk of fatal and non-fatal cardiovascular disease in individuals with type 2 diabetes without prior CVD, aged 40-69 years. It extends the SCORE2 model with diabetes-specific predictors (HbA1c, eGFR, and age at diagnosis). Reference: <https://www.mdcalc.com/calc/10510/score2-diabetes>.
+SCORE2-Diabetes estimates the 10-year risk of fatal and non-fatal cardiovascular disease in people with type 2 diabetes, aged 40-79, who have no cardiovascular disease. It extends SCORE2 with age at diagnosis, HbA1c, and eGFR, and is recalibrated to four European risk regions. Reference: <https://doi.org/10.1093/eurheartj/ehad260>.
 
 Full design description: [`index.md`](../index.md).
 
@@ -16,12 +16,45 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-- **Instrument**: SCORE2-Diabetes (ESC 2023)
-- **Range**: 10-year CVD risk as percentage (0.0-100.0%)
-- **Categories (age-modified thresholds)**:
-  - Low / moderate: < 5 %
-  - High: 5 - < 10 % (50-69 y) / < 7.5 % (40-49 y)
-  - Very high: ≥ 10 % (50-69 y) / ≥ 7.5 % (40-49 y)
+- **Instrument**: SCORE2-Diabetes (Eur Heart J 2023;44:2544-2556), with the published coefficients
+- **Range**: 10-year risk of fatal and non-fatal cardiovascular disease as a percentage (0.0-100.0%)
+- **Categories** (ESC 2023 guideline on cardiovascular disease in diabetes; the same at every age):
+  - Low: < 5 %
+  - Moderate: 5 - < 10 %
+  - High: 10 - < 20 %
+  - Very high: ≥ 20 %, or established cardiovascular disease, or severe target-organ damage
+
+The equation, its coefficients, the published examples, and the sources are in
+[`doc/score2-diabetes-equation.md`](../doc/score2-diabetes-equation.md).
+
+**Inputs of the score.** Date of birth (age), sex, age at diagnosis (or, when that
+is blank, age minus the duration of diabetes), HbA1c with its unit, systolic blood
+pressure, total cholesterol, HDL cholesterol, eGFR, smoking status (current smoker
+or not), and the European risk region. Type of diabetes and the cardiovascular
+history decide whether the score applies.
+
+**Very high without a score.** The category is `veryHigh`, with no percentage, for:
+
+- established cardiovascular disease: previous myocardial infarction, stroke, or
+  TIA, peripheral arterial disease, or heart failure; or
+- severe target-organ damage: eGFR below 45; eGFR 45-59 with albuminuria (urine ACR
+  3 mg/mmol or more); urine ACR above 30 mg/mmol; or microvascular disease at three
+  sites (albuminuria, retinopathy, and neuropathy).
+
+**Not applicable.** There is no percentage and no category, and `FLAG-RANGE-001`
+says why, for diabetes other than type 2, age outside 40-79, or an age at
+diagnosis that does not fit the date of birth.
+
+**Incomplete** (per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)).
+An unanswered input is never replaced by a normal value. The percentage is
+withheld, and `FLAG-INCOMPLETE-001` names what is missing. The engine works out the
+lowest risk the missing inputs still allow: if that is already moderate or more, the
+category is shown as provisional ("At least ..."); if it is low, the category is
+`''`, shown as "Incomplete". `FLAG-CVD-002` says when the cardiovascular history is
+not fully answered.
+
+**Fired rules** (`CVR-001` to `CVR-020`) are clinical findings to review. They do
+not set the category.
 
 ## 4. Inputs and outputs
 

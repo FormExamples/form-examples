@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { severityLabel, severityScoreText } from './utils';
 import { calculateGISeverity } from './gi-grader';
 import { detectAdditionalFlags } from './flagged-issues';
 import { giRules } from './gi-rules';
@@ -20,7 +21,7 @@ function createHealthyPatient(): AssessmentData {
       symptomLocation: '',
       symptomOnset: '',
       symptomDuration: '',
-      severityScore: null
+      severityScore: 0
     },
     upperGISymptoms: {
       dysphagia: 'no',
@@ -51,7 +52,7 @@ function createHealthyPatient(): AssessmentData {
       painRadiation: '',
       aggravatingFactors: '',
       relievingFactors: '',
-      painFrequency: ''
+      painFrequency: 'none'
     },
     liverPancreas: {
       jaundice: 'no',
@@ -114,6 +115,17 @@ function createHealthyPatient(): AssessmentData {
   };
 }
 
+/** The same shape with every answer removed. */
+function createDefaultAssessment(): AssessmentData {
+  const wipe = (value: unknown): unknown => {
+    if (Array.isArray(value)) return [];
+    if (value === null || typeof value === 'number') return null;
+    if (typeof value !== 'object') return '';
+    return Object.fromEntries(Object.entries(value).map(([key, v]) => [key, wipe(v)]));
+  };
+  return wipe(createHealthyPatient()) as AssessmentData;
+}
+
 describe('GI Severity Scoring Engine', () => {
   it('returns minimal score for a healthy patient', () => {
     const data = createHealthyPatient();
@@ -159,6 +171,31 @@ describe('GI Severity Scoring Engine', () => {
 
     const result = calculateGISeverity(data);
     expect(result.severityScore).toBeGreaterThanOrEqual(31);
+  });
+
+  it('withholds the level when nothing is answered', () => {
+    const result = calculateGISeverity(createDefaultAssessment());
+    expect(result).toMatchObject({ severityScore: null, severityLevel: '', provisional: false });
+  });
+
+  it('withholds minimal while one answer is missing', () => {
+    const data = createHealthyPatient();
+    data.upperGISymptoms.dysphagia = '';
+    expect(calculateGISeverity(data)).toMatchObject({ severityScore: null, severityLevel: '' });
+    expect(detectAdditionalFlags(data).map((f) => f.message)).toEqual([
+      'Severity score is incomplete — not answered: Dysphagia.'
+    ]);
+  });
+
+  it('shows a proven level as a minimum', () => {
+    const data = createDefaultAssessment();
+    data.chiefComplaint.severityScore = 8;
+    data.upperGISymptoms.dysphagia = 'yes';
+    data.lowerGISymptoms.rectalBleeding = 'yes';
+    const result = calculateGISeverity(data);
+    expect(result).toMatchObject({ severityScore: null, severityLevel: 'mild', provisional: true });
+    expect(severityLabel(result.severityLevel, result.provisional)).toBe('At least Mild (11-20)');
+    expect(severityScoreText(result.severityScore, result.partialScore)).toBe('At least 15');
   });
 
   it('detects all rule IDs are unique', () => {

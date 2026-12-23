@@ -23,6 +23,8 @@ export interface FlagContext {
   scoff: ScoffResult;
   refeedingRisk: RefeedingRisk;
   age: number | null;
+  /** Required answers still missing, in words. */
+  missing: string[];
 }
 
 /** Detect safety flags for a dietetic assessment, most severe first. */
@@ -36,15 +38,15 @@ export function detectFlags(data: DieticAssessment, context: FlagContext): Addit
     suggestedAction: string
   ) => flags.push({ flagId, category, priority, description, suggestedAction });
 
-  const { must, sarcf, scoff, refeedingRisk, age } = context;
+  const { must, sarcf, scoff, refeedingRisk, age, missing } = context;
 
   // --- Malnutrition risk ------------------------------------------------
-  if (must.total >= 2) {
+  if (must.minimumTotal >= 2) {
     push(
       'F-HIGH-MALNUTRITION-RISK-001',
       'high-malnutrition-risk',
       'high',
-      `MUST score ${must.total} places the patient in the high-risk category.`,
+      `MUST score ${must.total ?? `of at least ${must.minimumTotal}`} places the patient in the high-risk category.`,
       'Treat: agree a dietetic care plan, improve and increase overall nutritional intake, and monitor against it.'
     );
   }
@@ -215,7 +217,7 @@ export function detectFlags(data: DieticAssessment, context: FlagContext): Addit
       'disordered-eating-concern',
       'high',
       scoff.positive
-        ? `SCOFF score ${scoff.score} is at or above the threshold of 2.`
+        ? `SCOFF score ${scoff.score ?? `of at least ${scoff.minimum}`} is at or above the threshold of 2.`
         : 'A diagnosed eating disorder is recorded.',
       'Refer to the eating-disorder service; avoid weight-focused goals and consider not sharing the weight reading.'
     );
@@ -246,7 +248,7 @@ export function detectFlags(data: DieticAssessment, context: FlagContext): Addit
       'sarcopenia-risk',
       'medium',
       sarcf.atRisk
-        ? `SARC-F score ${sarcf.score} is at or above the at-risk threshold of 4.`
+        ? `SARC-F score ${sarcf.score ?? `of at least ${sarcf.minimum}`} is at or above the at-risk threshold of 4.`
         : `Hand-grip strength ${grip} kg is below the sex-adjusted cut-off.`,
       'Combine a higher-protein plan with resistance exercise and consider a physiotherapy referral.'
     );
@@ -369,6 +371,17 @@ export function detectFlags(data: DieticAssessment, context: FlagContext): Addit
       'high',
       'A safeguarding concern is recorded.',
       'Follow local safeguarding policy and raise a concern with the safeguarding lead the same day.'
+    );
+  }
+
+  // --- Completeness ----------------------------------------------------------------
+  if (missing.length > 0) {
+    push(
+      'F-INCOMPLETE-ASSESSMENT-001',
+      'other',
+      'low',
+      `Required answers missing: ${missing.join(', ')}.`,
+      'Complete the answers; a low nutrition risk is withheld until then.'
     );
   }
 

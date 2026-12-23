@@ -26,7 +26,7 @@ export function gradeEligibility(r: NeurodiversityAdjustmentRequest): {
     firedRules.push({
       ruleId: 'R-ELIG-SUBSTANTIAL-LONG-TERM',
       axis: 'eligibility',
-      category: 'substantial-long-term',
+      category: 'eligibility',
       description:
         'Substantial and long-term adverse effect reported — meets the Equality Act 2010 disability test; the duty to make reasonable adjustments is likely engaged.'
     });
@@ -38,7 +38,7 @@ export function gradeEligibility(r: NeurodiversityAdjustmentRequest): {
     firedRules.push({
       ruleId: 'R-ELIG-DIAGNOSED-IMPACT',
       axis: 'eligibility',
-      category: 'diagnosed-impact',
+      category: 'eligibility',
       description:
         'Diagnosed neurodivergence with material impact on work — likely a disability under the Equality Act 2010.'
     });
@@ -50,7 +50,7 @@ export function gradeEligibility(r: NeurodiversityAdjustmentRequest): {
     firedRules.push({
       ruleId: 'R-ELIG-POSSIBLE',
       axis: 'eligibility',
-      category: 'possible-disability',
+      category: 'eligibility',
       description:
         'Neurodivergence with disability self-assessment or high impact — may amount to a disability; assess the substantial + long-term test.'
     });
@@ -62,7 +62,7 @@ export function gradeEligibility(r: NeurodiversityAdjustmentRequest): {
     firedRules.push({
       ruleId: 'R-ELIG-NEURODIVERGENCE-PRESENT',
       axis: 'eligibility',
-      category: 'neurodivergence-present',
+      category: 'eligibility',
       description:
         'Neurodivergence recorded; being neurodivergent will often amount to a disability under the Equality Act 2010 (ACAS).'
     });
@@ -73,7 +73,7 @@ export function gradeEligibility(r: NeurodiversityAdjustmentRequest): {
   firedRules.push({
     ruleId: 'R-ELIG-UNCLEAR',
     axis: 'eligibility',
-    category: 'insufficient-information',
+    category: 'eligibility',
     description:
       'Insufficient information to judge Equality Act eligibility; clarify the neurodivergent profile and its impact.'
   });

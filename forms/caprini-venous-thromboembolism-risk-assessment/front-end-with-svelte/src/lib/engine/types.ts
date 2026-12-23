@@ -11,8 +11,10 @@ export type AdmissionType = 'surgical' | 'medical' | '';
 export type AgeBand = 'under-41' | '41-60' | '61-74' | '75-plus' | '';
 export type Sex = 'female' | 'male' | 'intersex' | 'unknown' | '';
 export type YesNo = 'yes' | 'no' | '';
-export type RiskBand = 'very-low' | 'low' | 'moderate' | 'high';
+/** '' = withheld: not enough answers to rule out a higher band. */
+export type RiskBand = '' | 'very-low' | 'low' | 'moderate' | 'high';
 export type Prophylaxis =
+  | ''
   | 'early-ambulation'
   | 'mechanical'
   | 'pharmacological-or-mechanical'
@@ -169,7 +171,14 @@ export interface GroupSubtotals {
 export interface GradingResult {
   ageBandPoints: number;
   groupSubtotals: GroupSubtotals;
-  capriniScore: number;
+  /** Null until every scored item is answered. */
+  capriniScore: number | null;
+  /** The total with every unanswered item counted as 0. */
+  minimumScore: number;
+  /** Every scored item is answered (the bleeding question does not score). */
+  complete: boolean;
+  /** Incomplete, but the answers so far already reach moderate or high. */
+  provisional: boolean;
   riskBand: RiskBand;
   baseProphylaxis: Prophylaxis;
   recommendedProphylaxis: Prophylaxis;

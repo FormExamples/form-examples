@@ -111,4 +111,49 @@ const giRules = [
   { id: 'RF-005', category: 'Red Flags', description: 'Heavy alcohol use',               points: 3, evaluate: (d) => d.redFlagsSocial.alcoholUse            === 'heavy' }
 ];
 
-export { giRules };
+/** The questions the rules score. The total is final only when all are answered. */
+const scoredQuestions = [
+  { label: 'Symptom severity', answer: (d) => d.chiefComplaint.severityScore },
+  { label: 'Dysphagia', answer: (d) => d.upperGISymptoms.dysphagia },
+  { label: 'Odynophagia', answer: (d) => d.upperGISymptoms.odynophagia },
+  { label: 'Heartburn', answer: (d) => d.upperGISymptoms.heartburn },
+  { label: 'Nausea', answer: (d) => d.upperGISymptoms.nausea },
+  { label: 'Vomiting', answer: (d) => d.upperGISymptoms.vomiting },
+  { label: 'Early satiety', answer: (d) => d.upperGISymptoms.earlySatiety },
+  { label: 'Change in bowel habit', answer: (d) => d.lowerGISymptoms.bowelHabitChange },
+  { label: 'Diarrhoea', answer: (d) => d.lowerGISymptoms.diarrhoea },
+  { label: 'Constipation', answer: (d) => d.lowerGISymptoms.constipation },
+  { label: 'Rectal bleeding', answer: (d) => d.lowerGISymptoms.rectalBleeding },
+  { label: 'Tenesmus', answer: (d) => d.lowerGISymptoms.tenesmus },
+  { label: 'Bristol stool type', answer: (d) => d.lowerGISymptoms.bristolStoolType },
+  { label: 'Pain frequency', answer: (d) => d.abdominalPainAssessment.painFrequency },
+  { label: 'Jaundice', answer: (d) => d.liverPancreas.jaundice },
+  { label: 'Dark urine', answer: (d) => d.liverPancreas.darkUrine },
+  { label: 'Pale stools', answer: (d) => d.liverPancreas.paleStools },
+  { label: 'Alcohol intake', answer: (d) => d.liverPancreas.alcoholIntake },
+  { label: 'Hepatitis exposure', answer: (d) => d.liverPancreas.hepatitisExposure },
+  { label: 'IBD', answer: (d) => d.previousGIHistory.ibd },
+  { label: 'GI cancer', answer: (d) => d.previousGIHistory.giCancer },
+  { label: 'Polyps', answer: (d) => d.previousGIHistory.polyps },
+  { label: 'GI surgery', answer: (d) => d.previousGIHistory.previousGISurgery },
+  { label: 'NSAIDs', answer: (d) => d.currentMedications.nsaids },
+  { label: 'Steroids', answer: (d) => d.currentMedications.steroids },
+  { label: 'Biologics', answer: (d) => d.currentMedications.biologics },
+  { label: 'Weight loss', answer: (d) => d.redFlagsSocial.unexplainedWeightLoss },
+  { label: 'Appetite change', answer: (d) => d.redFlagsSocial.appetiteChange },
+  { label: 'Family history of GI cancer', answer: (d) => d.redFlagsSocial.familyGICancer },
+  { label: 'Smoking', answer: (d) => d.redFlagsSocial.smoking },
+  { label: 'Alcohol use', answer: (d) => d.redFlagsSocial.alcoholUse }
+];
+
+/** Labels of the scored questions that have no answer. */
+function missingAnswers(data) {
+  return scoredQuestions
+    .filter((q) => {
+      const value = q.answer(data);
+      return value === '' || value === null || value === undefined;
+    })
+    .map((q) => q.label);
+}
+
+export { giRules, missingAnswers };

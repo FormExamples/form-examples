@@ -171,7 +171,7 @@
 
   <div class="readout" aria-live="polite">
     <span class="label">NEWS2 aggregate</span>
-    {#if !derivation.complete && entered === null}
+    {#if !derivation.complete && entered === null && !derivation.anyParameterScoresThree}
       <p class="hint">Enter a NEWS2 total, or all seven parameters, to see the aggregate.</p>
     {:else}
       {#if derivation.complete}

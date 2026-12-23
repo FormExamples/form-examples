@@ -195,16 +195,6 @@ function emptyOperationNote() {
   };
 }
 
-// ---------------------------------------------------------------- //
-// Ordered enums used by the grading engine
-// ---------------------------------------------------------------- //
-
-const COMPOSITE_RISK_ORDER = ['routine', 'complicated', 'high-risk', 'critical'];
-
-const CLAVIEN_DINDO_ORDER = ['0', 'I', 'II', 'IIIa', 'IIIb', 'IVa', 'IVb', 'V'];
-
-const EBL_BAND_ORDER = ['minimal', 'mild', 'moderate', 'severe', 'massive'];
-
 const ASA_LABELS = {
   1: 'ASA I',
   2: 'ASA II',
@@ -214,27 +204,4 @@ const ASA_LABELS = {
   6: 'ASA VI'
 };
 
-/** Pretty label for a composite-risk band. */
-function compositeRiskLabel(level) {
-  switch (level) {
-    case 'routine':     return 'Routine';
-    case 'complicated': return 'Complicated';
-    case 'high-risk':   return 'High-risk';
-    case 'critical':    return 'Critical';
-    default:            return '';
-  }
-}
-
-/** Pretty label for a blood-loss band. */
-function bloodLossBandLabel(band) {
-  switch (band) {
-    case 'minimal':  return 'Minimal (≤ 100 mL)';
-    case 'mild':     return 'Mild (101-500 mL)';
-    case 'moderate': return 'Moderate (501-1500 mL)';
-    case 'severe':   return 'Severe (1501-3000 mL)';
-    case 'massive':  return 'Massive (> 3000 mL)';
-    default:         return '';
-  }
-}
-
-export { emptyOperationNote, COMPOSITE_RISK_ORDER, CLAVIEN_DINDO_ORDER, EBL_BAND_ORDER, ASA_LABELS, compositeRiskLabel, bloodLossBandLabel };
+export { emptyOperationNote, ASA_LABELS };

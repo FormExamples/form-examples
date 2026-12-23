@@ -48,7 +48,7 @@ consistent pattern** across the literacy and phonological-processing
 domains. A single low score does not establish dyslexia; the diagnostic
 pattern requires concordant findings.
 
-- **No dyslexia**: all standard scores within average range
+- **No dyslexia**: all standard scores entered and within average range
   (85+) AND no consistent pattern of difficulty.
 - **Mild dyslexia**: one or more literacy scores in the 70–84 range AND
   evidence of compensatory effort OR mild phonological deficit.

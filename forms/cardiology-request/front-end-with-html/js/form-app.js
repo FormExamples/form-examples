@@ -1,5 +1,5 @@
 import { calculateGrade } from './grader.js';
-import { emptyRequest, reasonLabel, serviceLabel } from './types.js';
+import { RECOMMENDATION_LABELS, emptyRequest, reasonLabel, serviceLabel } from './types.js';
 
 // Cardiology Request — clinician referral wizard (vanilla JS).
 //
@@ -739,6 +739,13 @@ function titleCase(s) {
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+/** '' is a withheld band; "caution" and "urgent" can still rise while answers are missing. */
+function bandText(value, provisional) {
+  if (!value) return 'Incomplete';
+  const canRise = value === 'caution' || value === 'urgent';
+  return (provisional && canRise ? 'At least: ' : '') + titleCase(value);
+}
+
 function renderReport() {
   if (!lastResult) return;
   const out = document.getElementById('report');
@@ -751,7 +758,8 @@ function renderReport() {
     triageTier,
     targetTimeframe,
     recommendation,
-    recommendationLabel,
+    provisional,
+    missingItems,
     firedRules,
     flags,
     timestamp
@@ -802,8 +810,8 @@ function renderReport() {
     <p class="muted">Generated ${esc(new Date(timestamp).toLocaleString())} · Reason: ${esc(reasonLabel(state.request.referralReason) || '—')} · Service: ${esc(serviceLabel(state.request.requestedService) || '—')}</p>
 
     <div class="recommendation-banner">
-      <span class="band-badge rec-${esc(recommendation)}">${esc(recommendationLabel)}</span>
-      <span class="band-badge tier-${esc(triageTier)}">${esc(titleCase(triageTier))}${targetTimeframe ? ` · ${esc(targetTimeframe)}` : ''}</span>
+      <span class="band-badge rec-${esc(recommendation)}">${esc(RECOMMENDATION_LABELS[recommendation])}</span>
+      <span class="band-badge tier-${esc(triageTier || 'incomplete')}">${esc(bandText(triageTier, provisional))}${targetTimeframe ? ` · ${esc(targetTimeframe)}` : ''}</span>
     </div>
 
     <h3>Four-axis grade</h3>
@@ -811,12 +819,12 @@ function renderReport() {
       <div class="axis-card">
         <span class="axis-name">A · Appropriateness</span>
         <span class="axis-value">
-          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(titleCase(appropriatenessBand))}</span>
+          <span class="band-badge band-${esc(appropriatenessBand || 'incomplete')}">${esc(bandText(appropriatenessBand, provisional))}</span>
         </span>
       </div>
       <div class="axis-card">
         <span class="axis-name">B · Safety / red-flag</span>
-        <span class="axis-value"><span class="band-badge safety-${esc(safetyBand)}">${esc(titleCase(safetyBand))}</span></span>
+        <span class="axis-value"><span class="band-badge safety-${esc(safetyBand || 'incomplete')}">${esc(bandText(safetyBand, provisional))}</span></span>
       </div>
       <div class="axis-card">
         <span class="axis-name">C · Completeness</span>
@@ -825,9 +833,11 @@ function renderReport() {
       </div>
       <div class="axis-card">
         <span class="axis-name">D · Triage priority</span>
-        <span class="axis-value"><span class="band-badge tier-${esc(triageTier)}">${esc(titleCase(triageTier))}</span></span>
+        <span class="axis-value"><span class="band-badge tier-${esc(triageTier || 'incomplete')}">${esc(bandText(triageTier, provisional))}</span></span>
       </div>
     </div>
+
+    ${missingItems.length ? `<p class="muted">Safety screen not answered: ${esc(missingItems.join(', '))}.</p>` : ''}
 
     <h3>Fired rules</h3>
     ${firedTable}

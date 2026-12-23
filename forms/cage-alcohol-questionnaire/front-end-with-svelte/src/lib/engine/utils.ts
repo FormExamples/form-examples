@@ -1,7 +1,15 @@
-import type { AgeBand, CareSetting, ClinicianRole, Priority, ResultBand, Sex } from './types';
+import type {
+  AgeBand,
+  CareSetting,
+  ClinicianRole,
+  GradingResult,
+  Priority,
+  ResultBand,
+  Sex
+} from './types';
 
 /** Result-band label for display. */
-export function resultBandLabel(band: ResultBand): string {
+export function resultBandLabel(band: ResultBand | ''): string {
   switch (band) {
     case 'negative':
       return 'Negative (CAGE 0)';
@@ -10,15 +18,34 @@ export function resultBandLabel(band: ResultBand): string {
     case 'positive':
       return 'Positive (CAGE 2-4)';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Result band of a grade, marked "At least" while an unanswered item could raise it. */
+export function resultBandDisplay(
+  grade: Pick<GradingResult, 'resultBand' | 'provisional'>
+): string {
+  return `${grade.provisional ? 'At least: ' : ''}${resultBandLabel(grade.resultBand)}`;
+}
+
+/** Total of a grade, or the lowest total still possible when incomplete. */
+export function scoreDisplay(grade: Pick<GradingResult, 'cageScore' | 'minimumScore'>): string {
+  if (grade.cageScore !== null) return `${grade.cageScore} of 4`;
+  return grade.minimumScore > 0 ? `At least ${grade.minimumScore} of 4` : 'Incomplete';
+}
+
+/** Criterion point for display; null means the item is unanswered. */
+export function pointDisplay(point: 0 | 1 | null): string {
+  if (point === null) return 'Not answered';
+  return `${point} point ${point === 1 ? '(positive)' : '(negative)'}`;
 }
 
 /**
  * Lily-token colour utility classes for the result-band badge/banner.
  * Negative → success; sub-threshold → warning; positive → error.
  */
-export function resultBandColor(band: ResultBand): string {
+export function resultBandColor(band: ResultBand | ''): string {
   switch (band) {
     case 'negative':
       return 'bg-success text-success-content border-success';
@@ -32,7 +59,7 @@ export function resultBandColor(band: ResultBand): string {
 }
 
 /** Lily-token colour utility classes for a criterion point pill (1 = warning). */
-export function pointColor(point: 0 | 1): string {
+export function pointColor(point: 0 | 1 | null): string {
   return point === 1
     ? 'bg-warning text-warning-content border-warning'
     : 'bg-base-300 text-base-content border-base-300';

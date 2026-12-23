@@ -61,6 +61,30 @@ tier to `stat` regardless of the other axes.
 | caution | Borderline or serial sampling advisable (e.g. staggered ingestion) |
 | invalid | Cannot be interpreted — e.g. paracetamol level taken < 4 h post-ingestion (UK nomogram starts at 4 h / 100 mg/L) |
 
+### Unanswered questions
+
+A safety question that nobody answered is not a pass. The timing band depends on:
+
+- at least one assay
+- the time since ingestion
+
+While any of these is open:
+
+- The lowest band (`ok`) is withheld: the band is `''`, shown as "Incomplete", and `R-TIMING-INCOMPLETE`
+  names the open questions.
+- An answer that raises the band raises it at once. Below `invalid` it is shown as
+  "At least" and `provisional` is true, because another answer could still raise it.
+- The request is not accepted: "accept" becomes `query-referrer`.
+- The `F-UNANSWERED-001` flag (medium) lists the open questions.
+
+Appropriateness is not scored until the request says what is wanted and why: the score is
+`null` and its band `''`. A request with no test selected is different: it is
+"usually not appropriate", because there is nothing to process. The triage tier `routine` on a blank request is the default queue,
+not a finding.
+
+A `stat` request is the exception to "not accepted": testing must not wait for the
+answer, so the recommendation stands and the flag asks for the time of ingestion.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

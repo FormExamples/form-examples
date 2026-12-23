@@ -447,6 +447,18 @@ components:
           type: string
           maxLength: 1000
           description: Relevant cardiac and other medications.
+        suspected_endocarditis:
+          type: boolean
+          description: Whether infective endocarditis is suspected.
+        severe_symptomatic_valve:
+          type: boolean
+          description: Whether the patient has severe symptomatic valve disease.
+        acute_heart_failure:
+          type: boolean
+          description: Whether the patient has acute heart failure.
+        screen_complete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not apply.
         urgency:
           type: string
           enum:
@@ -490,6 +502,10 @@ components:
         - previous_echo
         - on_cardiotoxic_chemotherapy
         - relevant_medications
+        - suspected_endocarditis
+        - severe_symptomatic_valve
+        - acute_heart_failure
+        - screen_complete
         - urgency
         - supervising_consultant
         - requester_contact

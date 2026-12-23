@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:padua-venous-thromboembolism-risk-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:padua-venous-thromboembolism-risk-assessment",
                   "code": "name",
                   "display": "Name"
                 }
@@ -259,7 +247,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Padua Venous Thromboembolism Risk Assessment grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Active Cancer Points: 1; Previous Vte Points: 1; Reduced Mobility Points: 1; Known Thrombophilia Points: 1; Recent Trauma Or Surgery Points: 1; Elderly Age Points: 45; Heart Or Respiratory Failure Points: 1; Acute Mi Or Ischaemic Stroke Points: 1; Acute Infection Or Rheumatological Points: 1; Obesity Points: 1; Ongoing Hormonal Treatment Points: 1; Total Score: 5; Risk Band: low; Prophylaxis Recommendation: Example text."
+        "summary": "Active Cancer Points: 1; Previous Vte Points: 1; Reduced Mobility Points: 1; Known Thrombophilia Points: 1; Recent Trauma Or Surgery Points: 1; Elderly Age Points: 45; Heart Or Respiratory Failure Points: 1; Acute Mi Or Ischaemic Stroke Points: 1; Acute Infection Or Rheumatological Points: 1; Obesity Points: 1; Ongoing Hormonal Treatment Points: 1; Total Score: 5; Risk Band: low; Prophylaxis Recommendation: Example text."
       }
     },
     {

@@ -231,7 +231,7 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.donorName)}</td>
-      <td><span class="eligibility-badge ${eligibilityClass(row.eligibility)}">${esc(row.eligibility)}</span></td>
+      <td><span class="eligibility-badge ${eligibilityClass(row.eligibility)}">${esc(row.eligibility || 'Incomplete')}</span></td>
       <td><span class="hb-value ${hbLow ? 'hb-low' : ''}">${esc(formatHb(row.hemoglobinGdl))}</span></td>
       <td><span class="vitals-badge ${vitalsClass(row.vitalsStatus)}">${esc(row.vitalsStatus)}</span></td>
       <td>

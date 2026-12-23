@@ -51,36 +51,6 @@
         'undergoing treatment for cancer, the effects of cancer, or the effects of current or previous cancer treatment.'
     }
   ];
-
-  function updateSelections(values: string[]) {
-    for (const c of data.qualifyingConditions) {
-      c.selected = values.includes(c.code as string);
-    }
-  }
-
-  // Reactive bridge: when the CheckboxGroup writes a new array, mutate selections.
-
-  let proxyValues = $state<string[]>(
-    data.qualifyingConditions.filter((c) => c.selected).map((c) => c.code as string)
-  );
-  $effect(() => {
-    // Sync from store -> proxy when external changes occur.
-    const storeCodes = data.qualifyingConditions
-      .filter((c) => c.selected)
-      .map((c) => c.code as string)
-      .sort()
-      .join('|');
-    const proxyCodes = [...proxyValues].sort().join('|');
-    if (storeCodes !== proxyCodes) {
-      proxyValues = data.qualifyingConditions
-        .filter((c) => c.selected)
-        .map((c) => c.code as string);
-    }
-  });
-
-  $effect(() => {
-    updateSelections(proxyValues);
-  });
 </script>
 
 <Fieldset
@@ -91,7 +61,7 @@
     label="Qualifying conditions (select all that apply)"
     name="qualifyingConditions"
     options={conditionOptions}
-    bind:values={proxyValues}
+    bind:values={data.conditions}
     required
   />
 </Fieldset>

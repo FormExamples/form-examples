@@ -9,7 +9,7 @@
   "personas": [
     {
       "name": "normal-acuity",
-      "description": "Best-corrected 6/6 in both eyes with normal intraocular pressures and exam: visual-acuity grade normal.",
+      "description": "Best-corrected 6/6 in both eyes with normal intraocular pressures and exam: visual-acuity grade normal. Every finding the grade depends on is answered, so \"normal\" can be given.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -55,34 +55,34 @@
           "lidsDetails": "",
           "conjunctivaNormal": "",
           "conjunctivaDetails": "",
-          "corneaNormal": "",
+          "corneaNormal": "yes",
           "corneaDetails": "",
           "anteriorChamberNormal": "",
           "anteriorChamberDetails": "",
           "irisNormal": "",
           "irisDetails": "",
-          "lensNormal": "",
+          "lensNormal": "yes",
           "lensDetails": "",
           "iopRight": 15,
           "iopLeft": 16,
           "iopMethod": ""
         },
         "posteriorSegment": {
-          "fundusNormal": "",
+          "fundusNormal": "yes",
           "fundusDetails": "",
-          "opticDiscNormal": "",
+          "opticDiscNormal": "yes",
           "opticDiscDetails": "",
           "cupToDiscRatioRight": "",
           "cupToDiscRatioLeft": "",
-          "maculaNormal": "",
+          "maculaNormal": "yes",
           "maculaDetails": "",
-          "retinalVesselsNormal": "",
+          "retinalVesselsNormal": "yes",
           "retinalVesselsDetails": "",
-          "vitreousNormal": "",
+          "vitreousNormal": "yes",
           "vitreousDetails": ""
         },
         "visualFieldPupils": {
-          "visualFieldTestPerformed": "",
+          "visualFieldTestPerformed": "no",
           "visualFieldTestType": "",
           "visualFieldResultRight": "",
           "visualFieldResultLeft": "",
@@ -100,7 +100,7 @@
           "ophthalmicDrugAllergies": []
         },
         "systemicConditions": {
-          "diabetes": "",
+          "diabetes": "no",
           "diabetesType": "",
           "diabetesControl": "",
           "diabeticRetinopathy": "",
@@ -109,18 +109,18 @@
           "hypertensionControlled": "",
           "autoimmune": "",
           "autoimmuneDetails": "",
-          "thyroidEyeDisease": "",
+          "thyroidEyeDisease": "no",
           "thyroidEyeDiseaseDetails": "",
           "neurological": "",
           "neurologicalDetails": ""
         },
         "functionalImpact": {
-          "drivingStatus": "",
+          "drivingStatus": "current-driver",
           "drivingConcerns": "",
-          "readingAbility": "",
+          "readingAbility": "no-difficulty",
           "adlLimitations": "",
           "adlLimitationDetails": "",
-          "fallsRisk": "",
+          "fallsRisk": "no",
           "fallsDetails": "",
           "supportNeeds": "",
           "supportDetails": ""
@@ -128,6 +128,7 @@
       },
       "expected": {
         "vaGrade": "normal",
+        "provisional": false,
         "firedRules": [],
         "additionalFlags": []
       }
@@ -253,6 +254,7 @@
       },
       "expected": {
         "vaGrade": "moderate",
+        "provisional": false,
         "firedRules": [
           {
             "id": "VA-002",
@@ -261,7 +263,14 @@
             "grade": "moderate"
           }
         ],
-        "additionalFlags": []
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Not yet answered: cornea, lens, fundus, optic disc, macula, retinal vessels, vitreous, visual field test, diabetes, thyroid eye disease, driving, reading, falls risk. A normal grade is not given until these are answered.",
+            "priority": "medium"
+          }
+        ]
       }
     },
     {
@@ -385,6 +394,450 @@
       },
       "expected": {
         "vaGrade": "blindness",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "VA-004",
+            "system": "Visual Acuity",
+            "description": "Blindness (best corrected VA worse than 3/60)",
+            "grade": "blindness"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Not yet answered: cornea, lens, fundus, optic disc, macula, retinal vessels, vitreous, visual field test, diabetes, thyroid eye disease, driving, reading, falls risk. A normal grade is not given until these are answered.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sudden-curtain-raised-pressure",
+      "description": "Normal acuity with a sudden curtain in the vision, pressure of 34 mmHg and a relative afferent pupillary defect: the flags are urgent although the acuity grade is normal.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female"
+        },
+        "chiefComplaint": {
+          "primaryConcern": "Curtain across the left eye",
+          "affectedEye": "",
+          "onsetType": "sudden",
+          "durationValue": "",
+          "durationUnit": "",
+          "painPresent": "",
+          "painSeverity": ""
+        },
+        "visualAcuity": {
+          "distanceVaRightUncorrected": "",
+          "distanceVaRightCorrected": "6/6",
+          "distanceVaLeftUncorrected": "",
+          "distanceVaLeftCorrected": "6/6",
+          "nearVaRight": "",
+          "nearVaLeft": "",
+          "pinholeRight": "",
+          "pinholeLeft": "",
+          "refractionRight": "",
+          "refractionLeft": ""
+        },
+        "ocularHistory": {
+          "previousEyeConditions": "",
+          "previousEyeConditionDetails": "",
+          "previousEyeSurgery": "",
+          "previousEyeSurgeryDetails": "",
+          "laserTreatment": "",
+          "laserTreatmentDetails": "",
+          "ocularTrauma": "",
+          "ocularTraumaDetails": "",
+          "amblyopia": "",
+          "amblyopiaEye": ""
+        },
+        "anteriorSegment": {
+          "lidsNormal": "",
+          "lidsDetails": "",
+          "conjunctivaNormal": "",
+          "conjunctivaDetails": "",
+          "corneaNormal": "",
+          "corneaDetails": "",
+          "anteriorChamberNormal": "",
+          "anteriorChamberDetails": "",
+          "irisNormal": "",
+          "irisDetails": "",
+          "lensNormal": "",
+          "lensDetails": "",
+          "iopRight": 15,
+          "iopLeft": 34,
+          "iopMethod": ""
+        },
+        "posteriorSegment": {
+          "fundusNormal": "",
+          "fundusDetails": "",
+          "opticDiscNormal": "",
+          "opticDiscDetails": "",
+          "cupToDiscRatioRight": "",
+          "cupToDiscRatioLeft": "",
+          "maculaNormal": "",
+          "maculaDetails": "",
+          "retinalVesselsNormal": "",
+          "retinalVesselsDetails": "",
+          "vitreousNormal": "",
+          "vitreousDetails": ""
+        },
+        "visualFieldPupils": {
+          "visualFieldTestPerformed": "",
+          "visualFieldTestType": "",
+          "visualFieldResultRight": "",
+          "visualFieldResultLeft": "",
+          "visualFieldDetails": "",
+          "pupilReactionRight": "",
+          "pupilReactionLeft": "",
+          "rapdPresent": "yes",
+          "rapdEye": "left",
+          "colourVisionNormal": "",
+          "colourVisionDetails": ""
+        },
+        "currentMedications": {
+          "eyeDrops": [],
+          "oralMedications": [],
+          "ophthalmicDrugAllergies": []
+        },
+        "systemicConditions": {
+          "diabetes": "",
+          "diabetesType": "",
+          "diabetesControl": "",
+          "diabeticRetinopathy": "",
+          "diabeticRetinopathyStage": "",
+          "hypertension": "",
+          "hypertensionControlled": "",
+          "autoimmune": "",
+          "autoimmuneDetails": "",
+          "thyroidEyeDisease": "",
+          "thyroidEyeDiseaseDetails": "",
+          "neurological": "",
+          "neurologicalDetails": ""
+        },
+        "functionalImpact": {
+          "drivingStatus": "",
+          "drivingConcerns": "",
+          "readingAbility": "",
+          "adlLimitations": "",
+          "adlLimitationDetails": "",
+          "fallsRisk": "",
+          "fallsDetails": "",
+          "supportNeeds": "",
+          "supportDetails": ""
+        }
+      },
+      "expected": {
+        "vaGrade": "moderate",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "IOP-002",
+            "system": "Intraocular Pressure",
+            "description": "Significantly raised IOP (>30 mmHg)",
+            "grade": "moderate"
+          },
+          {
+            "id": "PP-001",
+            "system": "Pupils",
+            "description": "Relative afferent pupillary defect (RAPD)",
+            "grade": "moderate"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-VISION-001",
+            "category": "Vision Loss",
+            "message": "Sudden onset of visual symptoms - urgent assessment required",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-IOP-002",
+            "category": "Intraocular Pressure",
+            "message": "Significantly raised IOP (34 mmHg) - urgent treatment required",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-RAPD-001",
+            "category": "Pupils",
+            "message": "Relative afferent pupillary defect (RAPD) in left eye - investigate optic nerve pathology",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-RETINA-002",
+            "category": "Retina",
+            "message": "Symptoms suggestive of retinal detachment (flashes/floaters/curtain) - urgent assessment",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Not yet answered: cornea, lens, fundus, optic disc, macula, retinal vessels, vitreous, visual field test, diabetes, thyroid eye disease, driving, reading, falls risk. A normal grade is not given until these are answered.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "acuity-only-recorded",
+      "description": "Acuity 6/6 and normal pressure in both eyes, but no examination, field, systemic or functional answer — expect the grade withheld, not normal.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female"
+        },
+        "chiefComplaint": {
+          "primaryConcern": "",
+          "affectedEye": "",
+          "onsetType": "",
+          "durationValue": "",
+          "durationUnit": "",
+          "painPresent": "",
+          "painSeverity": ""
+        },
+        "visualAcuity": {
+          "distanceVaRightUncorrected": "",
+          "distanceVaRightCorrected": "6/6",
+          "distanceVaLeftUncorrected": "",
+          "distanceVaLeftCorrected": "6/6",
+          "nearVaRight": "",
+          "nearVaLeft": "",
+          "pinholeRight": "",
+          "pinholeLeft": "",
+          "refractionRight": "",
+          "refractionLeft": ""
+        },
+        "ocularHistory": {
+          "previousEyeConditions": "",
+          "previousEyeConditionDetails": "",
+          "previousEyeSurgery": "",
+          "previousEyeSurgeryDetails": "",
+          "laserTreatment": "",
+          "laserTreatmentDetails": "",
+          "ocularTrauma": "",
+          "ocularTraumaDetails": "",
+          "amblyopia": "",
+          "amblyopiaEye": ""
+        },
+        "anteriorSegment": {
+          "lidsNormal": "",
+          "lidsDetails": "",
+          "conjunctivaNormal": "",
+          "conjunctivaDetails": "",
+          "corneaNormal": "",
+          "corneaDetails": "",
+          "anteriorChamberNormal": "",
+          "anteriorChamberDetails": "",
+          "irisNormal": "",
+          "irisDetails": "",
+          "lensNormal": "",
+          "lensDetails": "",
+          "iopRight": 15,
+          "iopLeft": 16,
+          "iopMethod": ""
+        },
+        "posteriorSegment": {
+          "fundusNormal": "",
+          "fundusDetails": "",
+          "opticDiscNormal": "",
+          "opticDiscDetails": "",
+          "cupToDiscRatioRight": "",
+          "cupToDiscRatioLeft": "",
+          "maculaNormal": "",
+          "maculaDetails": "",
+          "retinalVesselsNormal": "",
+          "retinalVesselsDetails": "",
+          "vitreousNormal": "",
+          "vitreousDetails": ""
+        },
+        "visualFieldPupils": {
+          "visualFieldTestPerformed": "",
+          "visualFieldTestType": "",
+          "visualFieldResultRight": "",
+          "visualFieldResultLeft": "",
+          "visualFieldDetails": "",
+          "pupilReactionRight": "",
+          "pupilReactionLeft": "",
+          "rapdPresent": "no",
+          "rapdEye": "",
+          "colourVisionNormal": "",
+          "colourVisionDetails": ""
+        },
+        "currentMedications": {
+          "eyeDrops": [],
+          "oralMedications": [],
+          "ophthalmicDrugAllergies": []
+        },
+        "systemicConditions": {
+          "diabetes": "",
+          "diabetesType": "",
+          "diabetesControl": "",
+          "diabeticRetinopathy": "",
+          "diabeticRetinopathyStage": "",
+          "hypertension": "",
+          "hypertensionControlled": "",
+          "autoimmune": "",
+          "autoimmuneDetails": "",
+          "thyroidEyeDisease": "",
+          "thyroidEyeDiseaseDetails": "",
+          "neurological": "",
+          "neurologicalDetails": ""
+        },
+        "functionalImpact": {
+          "drivingStatus": "",
+          "drivingConcerns": "",
+          "readingAbility": "",
+          "adlLimitations": "",
+          "adlLimitationDetails": "",
+          "fallsRisk": "",
+          "fallsDetails": "",
+          "supportNeeds": "",
+          "supportDetails": ""
+        }
+      },
+      "expected": {
+        "vaGrade": "",
+        "provisional": false,
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Not yet answered: cornea, lens, fundus, optic disc, macula, retinal vessels, vitreous, visual field test, diabetes, thyroid eye disease, driving, reading, falls risk. A normal grade is not given until these are answered.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "counts-fingers-hand-movements",
+      "description": "Acuity recorded as CF right and HM left, below any Snellen fraction — expect blindness, never normal.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female"
+        },
+        "chiefComplaint": {
+          "primaryConcern": "",
+          "affectedEye": "",
+          "onsetType": "",
+          "durationValue": "",
+          "durationUnit": "",
+          "painPresent": "",
+          "painSeverity": ""
+        },
+        "visualAcuity": {
+          "distanceVaRightUncorrected": "",
+          "distanceVaRightCorrected": "CF",
+          "distanceVaLeftUncorrected": "",
+          "distanceVaLeftCorrected": "HM",
+          "nearVaRight": "",
+          "nearVaLeft": "",
+          "pinholeRight": "",
+          "pinholeLeft": "",
+          "refractionRight": "",
+          "refractionLeft": ""
+        },
+        "ocularHistory": {
+          "previousEyeConditions": "",
+          "previousEyeConditionDetails": "",
+          "previousEyeSurgery": "",
+          "previousEyeSurgeryDetails": "",
+          "laserTreatment": "",
+          "laserTreatmentDetails": "",
+          "ocularTrauma": "",
+          "ocularTraumaDetails": "",
+          "amblyopia": "",
+          "amblyopiaEye": ""
+        },
+        "anteriorSegment": {
+          "lidsNormal": "",
+          "lidsDetails": "",
+          "conjunctivaNormal": "",
+          "conjunctivaDetails": "",
+          "corneaNormal": "yes",
+          "corneaDetails": "",
+          "anteriorChamberNormal": "",
+          "anteriorChamberDetails": "",
+          "irisNormal": "",
+          "irisDetails": "",
+          "lensNormal": "yes",
+          "lensDetails": "",
+          "iopRight": 15,
+          "iopLeft": 16,
+          "iopMethod": ""
+        },
+        "posteriorSegment": {
+          "fundusNormal": "yes",
+          "fundusDetails": "",
+          "opticDiscNormal": "yes",
+          "opticDiscDetails": "",
+          "cupToDiscRatioRight": "",
+          "cupToDiscRatioLeft": "",
+          "maculaNormal": "yes",
+          "maculaDetails": "",
+          "retinalVesselsNormal": "yes",
+          "retinalVesselsDetails": "",
+          "vitreousNormal": "yes",
+          "vitreousDetails": ""
+        },
+        "visualFieldPupils": {
+          "visualFieldTestPerformed": "no",
+          "visualFieldTestType": "",
+          "visualFieldResultRight": "",
+          "visualFieldResultLeft": "",
+          "visualFieldDetails": "",
+          "pupilReactionRight": "",
+          "pupilReactionLeft": "",
+          "rapdPresent": "no",
+          "rapdEye": "",
+          "colourVisionNormal": "",
+          "colourVisionDetails": ""
+        },
+        "currentMedications": {
+          "eyeDrops": [],
+          "oralMedications": [],
+          "ophthalmicDrugAllergies": []
+        },
+        "systemicConditions": {
+          "diabetes": "no",
+          "diabetesType": "",
+          "diabetesControl": "",
+          "diabeticRetinopathy": "",
+          "diabeticRetinopathyStage": "",
+          "hypertension": "",
+          "hypertensionControlled": "",
+          "autoimmune": "",
+          "autoimmuneDetails": "",
+          "thyroidEyeDisease": "no",
+          "thyroidEyeDiseaseDetails": "",
+          "neurological": "",
+          "neurologicalDetails": ""
+        },
+        "functionalImpact": {
+          "drivingStatus": "current-driver",
+          "drivingConcerns": "",
+          "readingAbility": "no-difficulty",
+          "adlLimitations": "",
+          "adlLimitationDetails": "",
+          "fallsRisk": "no",
+          "fallsDetails": "",
+          "supportNeeds": "",
+          "supportDetails": ""
+        }
+      },
+      "expected": {
+        "vaGrade": "blindness",
+        "provisional": false,
         "firedRules": [
           {
             "id": "VA-004",

@@ -26,19 +26,20 @@ The 20 items map to the four DSM-5 symptom clusters:
 | D       | Negative alterations in cognitions and mood   | 8–14        |
 | E       | Alterations in arousal and reactivity         | 15–20       |
 
-## Total score and severity bands
+## Total score and cut-off
 
 - **Range**: 0–80.
 - **Provisional PTSD threshold**: total score ≥ **33** (Weathers et al.,
   2013; Bovin et al., 2016). This cut-off is the value most commonly
   cited in the National Center for PTSD scoring guidance.
 
-| Score   | Band      | Recommended response                                  |
-| ------- | --------- | ----------------------------------------------------- |
-| 0–20    | Minimal   | Below clinical concern                                |
-| 21–32   | Mild      | Sub-threshold; monitor and offer support              |
-| 33–37   | Moderate  | Probable PTSD; diagnostic interview recommended       |
-| 38–80   | Severe    | Clinically significant PTSD; trauma-focused therapy indicated |
+| Score | Result              | Recommended response            |
+| ----- | ------------------- | ------------------------------- |
+| 0–32  | Below cut-off       | Does not exclude PTSD           |
+| 33–80 | At or above cut-off | Diagnostic interview (CAPS-5)   |
+
+There are no published severity bands for the PCL-5, so this form gives none.
+A total is given only when all 20 items are answered.
 
 The 33-point cut-off is provisional. The National Center for PTSD
 recommends that local validation studies should drive site-specific
@@ -60,8 +61,9 @@ Provisional PTSD diagnosis requires:
 - ≥ 2 endorsed items in Cluster D (items 8–14).
 - ≥ 2 endorsed items in Cluster E (items 15–20).
 
-The form computes both the total-score band and the symptom-cluster
-provisional diagnosis indicator.
+The form gives the cut-off result and this pattern separately: the National
+Center for PTSD describes them as two methods, and the pattern does not need the
+total to reach 33.
 
 ## Trauma event identification
 
@@ -75,12 +77,10 @@ or repeated exposure to aversive details).
 
 The grading engine produces:
 
-- `pcl5Total` — integer 0–80.
-- `clusterBScore`, `clusterCScore`, `clusterDScore`, `clusterEScore` —
-  per-cluster totals.
-- `severityBand` — `minimal` / `mild` / `moderate` / `severe`.
-- `provisionalDsm5Diagnosis` — boolean from the cluster algorithm.
-- `traumaEventIdentified` — boolean from the Trauma Event step.
+- `totalScore` — integer 0–80, or `null` until all 20 items are answered.
+- `clusterScores` — per-cluster totals, `null` for an incomplete cluster.
+- `category` — below, or at or above, the cut-off; empty while undecided.
+- `probableDsm5Diagnosis` — the cluster algorithm; `null` while undecided.
 - Safety flags — see safety-case-notes.md.
 
 ## Important limitations

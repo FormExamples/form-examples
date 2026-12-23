@@ -3,7 +3,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { hearingGradeLabel, hearingGradeColor, calculateAge } from '#lib/engine/utils.js';
+  import { hearingGradeDisplay, hearingGradeColor, calculateAge } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   const id = $derived(page.params.id ?? 'new');
@@ -63,7 +63,7 @@
 
   <main class="mx-16 px-4 py-6">
     <div class="mb-6 rounded-xl border-2 p-6 text-center {hearingGradeColor(result.hearingGrade)}">
-      <div class="text-3xl font-bold">{hearingGradeLabel(result.hearingGrade)}</div>
+      <div class="text-3xl font-bold">{hearingGradeDisplay(result)}</div>
       <div class="mt-2 text-sm">
         PTA: R {data.audiometricResults.pureToneAverageRight ?? 'N/A'} dB · L {data
           .audiometricResults.pureToneAverageLeft ?? 'N/A'} dB

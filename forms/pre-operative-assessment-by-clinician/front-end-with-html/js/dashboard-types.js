@@ -10,14 +10,14 @@
  * engine. I = a normal healthy patient through VI = a declared brain-dead
  * patient whose organs are being removed for donor purposes.
  *
- * @typedef {'I' | 'II' | 'III' | 'IV' | 'V' | 'VI'} AsaGrade
+ * @typedef {'I' | 'II' | 'III' | 'IV' | 'V' | 'VI' | ''} AsaGrade - '' when incomplete
  */
 
 /**
  * Composite perioperative risk band emitted by the engine's max-grade
  * algorithm.
  *
- * @typedef {'low' | 'moderate' | 'high' | 'critical'} CompositeRisk
+ * @typedef {'low' | 'moderate' | 'high' | 'critical' | ''} CompositeRisk - '' when incomplete
  */
 
 /**
@@ -42,8 +42,8 @@
  * @property {Urgency} urgency     - Surgical urgency category
  * @property {AsaGrade} asa        - Computed ASA Physical Status grade
  * @property {CompositeRisk} composite - Composite perioperative risk band
- * @property {number} rcri         - Revised Cardiac Risk Index, 0..6
- * @property {number} stopbang     - STOP-BANG OSA risk, 0..8
+ * @property {number | null} rcri       - Revised Cardiac Risk Index, 0..6
+ * @property {number | null} stopbang    - STOP-BANG OSA risk, 0..8
  * @property {number | null} cfs   - Clinical Frailty Scale, 1..9 (null when not assessed)
  * @property {string[]} flags      - Safety flags (kebab-case identifiers)
  * @property {string} clinician    - Signing clinician display name

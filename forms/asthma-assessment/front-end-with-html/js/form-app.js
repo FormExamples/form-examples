@@ -1,4 +1,4 @@
-import { calculateACT, classifyACTScore, controlLevelClass, controlLevelLabel } from './act-grader.js';
+import { calculateACT, controlLevelClass, controlLevelLabel } from './act-grader.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { bmiCategory, calculateBMI, calculatePeakFlowPercent, emptyAssessment, fev1Severity } from './types.js';
 
@@ -1330,7 +1330,6 @@ function renderErrorSummary(errors) {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
     case 'high': return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low': return 'flag-low';
@@ -1343,7 +1342,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { actScore, controlLevel, answeredCount, firedRules, additionalFlags, timestamp } = lastResult;
+  const { actScore, controlLevel, provisional, answeredCount, firedRules, additionalFlags, timestamp } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1390,8 +1389,8 @@ function renderReport() {
 
     <h3>ACT Total Score</h3>
     <p class="act-summary">
-      <span class="act-score-badge ${controlLevelClass(controlLevel)}">${actScore} / 25</span>
-      <span class="control-level">${esc(controlLevelLabel(controlLevel))}</span>
+      <span class="act-score-badge ${controlLevelClass(controlLevel)}">${actScore === null ? 'No total' : `${actScore} / 25`}</span>
+      <span class="control-level">${esc(controlLevelLabel(controlLevel, provisional))}</span>
     </p>
     <p class="muted">Based on ${answeredCount} of 5 ACT questions answered.</p>
 
@@ -1416,11 +1415,12 @@ function submitForm() {
   const errors = validateForm();
   if (errors.length > 0) return;
   recomputeDerived();
-  const { actScore, controlLevel, answeredCount, firedRules } = calculateACT(state);
+  const { actScore, controlLevel, provisional, answeredCount, firedRules } = calculateACT(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
     actScore,
     controlLevel,
+    provisional,
     answeredCount,
     firedRules,
     additionalFlags,

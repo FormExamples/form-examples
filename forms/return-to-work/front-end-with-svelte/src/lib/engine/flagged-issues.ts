@@ -1,5 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
-import { countAdjustments } from './restriction-rules';
+import { countAdjustments, unansweredFitnessItems } from './restriction-rules';
 
 /** True if any high-risk adjustment requiring a formal risk assessment is set. */
 function hasHighRiskAdjustment(data: AssessmentData): boolean {
@@ -111,6 +111,16 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Clinician confidence',
       message: 'Clinician confidence marked low without a follow-up review date.',
       priority: 'low'
+    });
+  }
+
+  const unanswered = unansweredFitnessItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Not yet answered: ${unanswered.join(', ')}. The fitness statement and restriction priority are not final until these are answered.`,
+      priority: 'medium'
     });
   }
 

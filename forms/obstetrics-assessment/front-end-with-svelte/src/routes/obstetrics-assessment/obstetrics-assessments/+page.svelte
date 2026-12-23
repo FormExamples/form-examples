@@ -36,7 +36,7 @@
       id: 'riskLevel',
       header: 'Risk level',
       sortable: true,
-      format: fmt((v: string) => riskLevelShortLabel(v as never))
+      format: (v: unknown) => riskLevelShortLabel(String(v ?? '') as never)
     },
 
     {

@@ -17,7 +17,7 @@
  * @typedef {'unstable-angina' | 'nstemi' | ''} WorkingDiagnosis
  * @typedef {'female' | 'male' | 'intersex' | 'unknown' | ''} Sex
  * @typedef {'yes' | 'no' | ''} YesNo
- * @typedef {'low' | 'intermediate' | 'high'} RiskBand
+ * @typedef {'' | 'low' | 'intermediate' | 'high'} RiskBand  - '' = withheld, not enough answers
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -109,9 +109,12 @@
  * @property {0 | 1} anginaPoint
  * @property {0 | 1} stDeviationPoint
  * @property {0 | 1} cardiacMarkerPoint
- * @property {0 | 1 | 2 | 3 | 4 | 5 | 6 | 7} timiScore
+ * @property {0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | null} timiScore - null until all seven are answered
+ * @property {number} minimumScore  - unanswered criteria counted as 0
+ * @property {boolean} complete     - all seven criteria are answered
+ * @property {boolean} provisional  - incomplete, but already above low
  * @property {RiskBand} riskBand
- * @property {number} fourteenDayRiskPercent
+ * @property {number | null} fourteenDayRiskPercent
  * @property {FiredCriterion[]} firedCriteria
  * @property {FlaggedIssue[]} flaggedIssues
  * @property {string} timestamp
@@ -174,8 +177,29 @@ function riskBandLabel(band) {
     case 'low': return 'Low risk (TIMI 0-1)';
     case 'intermediate': return 'Intermediate risk (TIMI 2-4)';
     case 'high': return 'High risk (TIMI 5-7)';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** The total as shown: final, a lower limit, or not yet available. */
+function scoreText(grade) {
+  if (grade.complete) return `${grade.timiScore} of 7`;
+  return grade.provisional ? `At least ${grade.minimumScore} of 7` : 'No total yet';
+}
+
+/** The band as shown. One that unanswered items can still raise is "at least". */
+function bandText(grade) {
+  const label = riskBandLabel(grade.riskBand);
+  return grade.provisional && grade.riskBand !== 'high'
+    ? `At least ${label.charAt(0).toLowerCase()}${label.slice(1)}`
+    : label;
+}
+
+/** The 14-day event risk as shown. */
+function eventRiskText(grade) {
+  return grade.fourteenDayRiskPercent === null
+    ? 'not available until all seven criteria are answered'
+    : `~${grade.fourteenDayRiskPercent}%`;
 }
 
 /** CSS class hint for the risk-band badge (reuses the shared risk palette). */
@@ -241,4 +265,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, FOURTEEN_DAY_RISK_PERCENT, riskBandLabel, riskBandClass, clinicianRoleLabel, careSettingLabel, workingDiagnosisLabel, sexLabel, priorityLabel };
+export { emptyAssessment, FOURTEEN_DAY_RISK_PERCENT, riskBandLabel, scoreText, bandText, eventRiskText, riskBandClass, clinicianRoleLabel, careSettingLabel, workingDiagnosisLabel, sexLabel, priorityLabel };

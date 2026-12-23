@@ -30,6 +30,7 @@ function diagnoseRequest(): AbpmRequest {
   };
   d.bloodPressure = { ...d.bloodPressure, clinicBpSystolic: 152, clinicBpDiastolic: 96 };
   d.triage = { ...d.triage, urgency: 'routine', setting: 'community' };
+  d.symptoms.screenComplete = true;
   return d;
 }
 
@@ -126,5 +127,27 @@ describe('ABPM completeness + thresholds', () => {
   it('detectFlags returns no missing flags for a complete request', () => {
     const flags = detectFlags(diagnoseRequest());
     expect(flags.some((f) => f.category.startsWith('missing'))).toBe(false);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('withholds the suitability band from a blank request', () => {
+    const g = calculateGrade(createDefaultRequest());
+    expect(g.suitabilityBand).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(g.recommendation).not.toBe('accept');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-SUIT-INCOMPLETE')).toBe(true);
+    expect(g.firedRules.some((r) => r.ruleId === 'R-SUIT-OK')).toBe(false);
+    expect(g.appropriatenessScore).toBeNull();
+    expect(g.appropriatenessBand).toBe('');
+    expect(g.flags.some((f) => f.flagId === 'F-UNANSWERED-001')).toBe(true);
+  });
+
+  it('shows a raised band at once, marked provisional', () => {
+    const r = createDefaultRequest();
+    r.patient.bodyMassIndex = 41;
+    const g = calculateGrade(r);
+    expect(g.suitabilityBand).toBe('caution');
+    expect(g.provisional).toBe(true);
   });
 });

@@ -16,9 +16,28 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-- **Instrument**: CFS (Clinical Frailty Scale)
+- **Instrument**: CFS (Clinical Frailty Scale), version 2.0, judged and recorded by the clinician. The form does not work the score out from other answers
 - **Range**: 1-9
-- **Categories**: 1 = Very fit, 4 = Vulnerable, 7 = Severely frail, 9 = Terminally ill
+- **Categories**: 1 = Very fit, 2 = Fit, 3 = Managing well, 4 = Living with very mild frailty, 5 = Mild frailty, 6 = Moderate frailty, 7 = Severe frailty, 8 = Very severe frailty, 9 = Terminally ill
+
+Rules:
+
+- The score is `functionalAssessment.clinicalFrailtyScale` (`'1'` to `'9'`). Falls, cognition,
+  nutrition, medicines, comorbidities, mood, continence, skin and age never change it. They
+  raise flags.
+- When it is blank, the result is `null` and shows as "Incomplete", never CFS 1.
+  `FLAG-INCOMPLETE-001` says so. Other flags do not wait. See
+  [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md).
+- `FLAG-CFS-001` asks for a check when the score is lower than the published description that
+  fits the recorded activities: help with housework, money or medicines is CFS 5 or higher;
+  help with personal care is CFS 6 or higher; complete dependence for personal care is CFS 7
+  or higher. It never changes the score.
+- The published CFS classification tree is not implemented.
+
+Source: Rockwood K, et al. *A global clinical measure of fitness and frailty in elderly
+people.* CMAJ 2005;173(5):489-495; CFS version 2.0, Dalhousie University,
+<https://www.dal.ca/sites/gmr/our-tools/clinical-frailty-scale.html>. The scale is for people
+aged 65 and over.
 
 ## 4. Inputs and outputs
 

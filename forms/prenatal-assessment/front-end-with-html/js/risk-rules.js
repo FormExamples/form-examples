@@ -55,4 +55,56 @@ const riskRules = [
   { id: 'RISK-SX-004',    category: 'Current Symptoms',   description: 'Severe headache',                                            weight: 2 }
 ];
 
-export { riskRules };
+/**
+ * The answers a "low" risk level needs and does not have. Fetal movements are
+ * asked from 24 weeks, and the placental site from 21 weeks (after the anomaly
+ * scan). Fetal heart rate, glucose and GBS are not routine at every visit, so
+ * they are not listed.
+ */
+function unansweredRiskItems(d) {
+  const pc = d.obstetricHistory.previousComplications;
+  const pd = d.pregnancyDetails;
+  const mh = d.medicalHistory;
+  const cs = d.currentSymptoms;
+  const vs = d.vitalSigns;
+  const ln = d.lifestyleNutrition;
+  const ms = d.mentalHealthScreening;
+  const items = [
+    ['gestation', pd.gestationalWeeks],
+    ['conception method', pd.conceptionMethod],
+    ['multiple gestation', pd.multipleGestation],
+    ['previous preeclampsia', pc.preeclampsia],
+    ['previous gestational diabetes', pc.gestationalDiabetes],
+    ['previous preterm birth', pc.pretermBirth],
+    ['previous cesarean section', pc.cesareanSection],
+    ['autoimmune disease', mh.autoimmune],
+    ['thyroid disorder', mh.thyroid],
+    ['diabetes', mh.diabetes],
+    ['hypertension', mh.hypertension],
+    ['bleeding', cs.bleeding],
+    ['headache', cs.headache],
+    ['vision changes', cs.visionChanges],
+    ['systolic blood pressure', vs.bloodPressureSystolic],
+    ['diastolic blood pressure', vs.bloodPressureDiastolic],
+    ['BMI', vs.bmi],
+    ['Rh factor', d.laboratoryResults.rhFactor],
+    ['hemoglobin', d.laboratoryResults.hemoglobin],
+    ['smoking', ln.smoking],
+    ['alcohol', ln.alcohol],
+    ['drug use', ln.drugs],
+    ['folic acid', ln.folicAcid],
+    ['Edinburgh score', ms.edinburghScore],
+    ['anxiety level', ms.anxietyLevel],
+    ['domestic violence screen', ms.domesticViolenceScreen]
+  ];
+  const weeks = pd.gestationalWeeks;
+  if (weeks !== null && weeks >= 21) items.push(['placental site', pd.placentaLocation]);
+  if (weeks !== null && weeks >= 24) {
+    items.push(['reduced fetal movement', cs.reducedFetalMovement]);
+  }
+  return items
+    .filter(([, value]) => value === '' || value === null)
+    .map(([label]) => label);
+}
+
+export { riskRules, unansweredRiskItems };

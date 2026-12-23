@@ -134,7 +134,8 @@ export interface AssessmentData {
 // Donor grading types (JPAC Donor Selection Guidelines)
 // ──────────────────────────────────────────────
 
-export type EligibilityStatus = 'eligible' | 'temporarily-deferred' | 'permanently-deferred';
+/** '' means the status is withheld because a screening question is unanswered. */
+export type EligibilityStatus = 'eligible' | 'temporarily-deferred' | 'permanently-deferred' | '';
 
 export interface DSGRule {
   id: string;
@@ -155,11 +156,13 @@ export interface AdditionalFlag {
   id: string;
   category: string;
   message: string;
-  priority: 'urgent' | 'high' | 'medium' | 'low';
+  priority: 'critical' | 'high' | 'medium' | 'low';
 }
 
 export interface GradingResult {
   eligibilityStatus: EligibilityStatus;
+  /** True for a temporary deferral that an unanswered question could make permanent. */
+  provisional: boolean;
   deferralWindow: string;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];

@@ -1,8 +1,15 @@
 import { describe, it, expect } from 'vitest';
 import { createEmptyChecklist } from './factory.js';
 import { calculateMaturity, deriveMaturity, bandFor } from './composite-grader.js';
-import { ALL_ITEMS, TEAMS_ITEMS, STAKEHOLDERS_ITEMS, PRACTICES_ITEMS } from '#lib/config/items.js';
-import type { Answer } from './types.js';
+import {
+  ALL_ITEMS,
+  TEAMS_ITEMS,
+  STAKEHOLDERS_ITEMS,
+  PRACTICES_ITEMS,
+  type ItemDef
+} from '#lib/config/items.js';
+import { bandText, maturityText } from './utils.js';
+import type { AgileChecklist, Answer } from './types.js';
 
 function answerAll(value: Answer): ReturnType<typeof createEmptyChecklist> {
   const data = createEmptyChecklist();
@@ -172,5 +179,71 @@ describe('calculateMaturity', () => {
     // 16 yes / 16 applicable for practices
     expect(r.practices.applicableCount).toBe(16);
     expect(r.practices.percent).toBe(100);
+  });
+});
+
+describe('blank items', () => {
+  /** The first `yes` items of a section "yes", the next `no` items "no", the rest blank. */
+  function fill(data: AgileChecklist, items: ItemDef[], yes: number, no: number) {
+    items.forEach((item, i) => {
+      data.answers[item.id] = i < yes ? 'yes' : i < yes + no ? 'no' : '';
+    });
+  }
+
+  it('withholds everything on a blank form', () => {
+    const r = calculateMaturity(createEmptyChecklist());
+    expect(maturityText(r.maturity, r.provisional)).toBe('Incomplete');
+    expect(bandText(r.teams.band, r.teams.provisional)).toBe('Incomplete');
+    expect(r.missingItems).toHaveLength(57);
+  });
+
+  it('does not report 30 yes and 27 blank as optimising', () => {
+    const data = createEmptyChecklist();
+    fill(data, TEAMS_ITEMS, 15, 0);
+    fill(data, STAKEHOLDERS_ITEMS, 7, 0);
+    fill(data, PRACTICES_ITEMS, 8, 0);
+    const r = calculateMaturity(data);
+    expect([r.answeredCount, r.maturity, r.overallPercent]).toEqual([
+      30,
+      'insufficient-data',
+      null
+    ]);
+    expect(r.firedRules.map((f) => f.ruleId)).toEqual([
+      'R-TEAMS-UNANSWERED',
+      'R-STAKEHOLDERS-UNANSWERED',
+      'R-PRACTICES-UNANSWERED'
+    ]);
+    expect(r.additionalFlags.map((f) => f.flagId)).toEqual(['F-INCOMPLETE']);
+  });
+
+  it('gives an upper limit when mature is out of reach', () => {
+    const data = createEmptyChecklist();
+    fill(data, TEAMS_ITEMS, 5, 20);
+    fill(data, STAKEHOLDERS_ITEMS, 2, 10);
+    fill(data, PRACTICES_ITEMS, 4, 12);
+    const r = calculateMaturity(data);
+    expect(maturityText(r.maturity, r.provisional)).toBe('At best initial');
+  });
+
+  it('keeps a high band that the blanks cannot lower', () => {
+    const data = answerAll('yes');
+    data.answers.t25 = '';
+    const r = calculateMaturity(data);
+    expect([r.teams.band, r.teams.provisional, r.maturity]).toEqual(['high', false, 'optimising']);
+  });
+
+  it('raises a section flag before the section is complete', () => {
+    const data = createEmptyChecklist();
+    fill(data, TEAMS_ITEMS, 1, 3);
+    const flag = calculateMaturity(data).additionalFlags[0];
+    expect(flag.flagId).toBe('F-TEAMS-AUTONOMY');
+    expect(flag.description).toContain('25% so far');
+  });
+
+  it('lists the flags by priority', () => {
+    const data = answerAll('no');
+    const order = { high: 0, medium: 1, low: 2 };
+    const ranks = calculateMaturity(data).additionalFlags.map((f) => order[f.priority]);
+    expect(ranks).toEqual([...ranks].sort());
   });
 });

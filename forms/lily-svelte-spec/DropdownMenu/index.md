@@ -4,15 +4,17 @@ A menu-button component that toggles a list of actions below a trigger. Implemen
 
 ## What it is
 
-The button controls an always-mounted `role="menu"` popover. Browsers without popovers use the `hidden` attribute.
+`DropdownMenu` pairs a `<button aria-haspopup="true" aria-expanded>` trigger with a conditionally rendered `<div role="menu">` container. On open, focus moves automatically to the first `[role="menuitem"]` element. Arrow, Home, End, and Escape keys manage navigation and dismissal.
 
 ## What it does
 
-- A pointer click focuses the menu itself. Enter, Space, and ArrowDown open on the checked item or the first available item. ArrowUp opens on the last available item.
-- Arrow keys wrap through enabled items. Home and End jump to the ends. Type a letter to find the next matching item.
-- Escape or a choice returns focus to the trigger if focus is still in the menu. An action that focuses another control keeps focus there.
-- Tab and Shift+Tab close the menu and move on from the trigger.
-- Use `role="menuitem"`, `role="menuitemcheckbox"`, or `role="menuitemradio"` with `tabindex="-1"`. Give radio and checkbox items an `aria-checked` value.
+- Renders a trigger button labelled by `label` with `aria-haspopup`/`aria-expanded`.
+- Conditionally renders a `<div role="menu">` with consumer-provided menu items.
+- Auto-focuses the first `[role="menuitem"]` when the menu opens.
+- Arrow Down/Up cycle through items (wrapping); Home/End jump to ends; Escape closes.
+- Tab and Shift+Tab close the menu and move on from the button, to the control after it or before it (APG menu button).
+- `menuLabel` names the menu when it should differ from the button: a trigger that shows the current value keeps it in `label` ("Language: English", WCAG 2.5.3) while the menu is named "Language". `subjectLabel` wins over both.
+- Menu items are discovered dynamically via `querySelectorAll("[role='menuitem']")`.
 
 ## When to use it
 
@@ -40,45 +42,36 @@ Provide a `label` and children with `role="menuitem"` and `tabindex="-1"`.
   label="Options"
   bind:open
 >
-  <button
-    type="button"
+  <li
     role="menuitem"
     tabindex="-1"
   >
     Edit
-  </button>
-  <button
-    type="button"
+  </li>
+  <li
     role="menuitem"
     tabindex="-1"
   >
     Duplicate
-  </button>
-  <button
-    type="button"
+  </li>
+  <li
     role="menuitem"
     tabindex="-1"
   >
     Delete
-  </button>
+  </li>
 </DropdownMenu>
 ```
 
 ## Props
 
-| Prop                | Type                             | Default     | Description                                                                            |
-| ------------------- | -------------------------------- | ----------- | -------------------------------------------------------------------------------------- |
-| `class`             | `string`                         | `""`        | CSS class appended to the base class.                                                  |
-| `label`             | `string`                         | required    | Accessible name and visible text for the trigger.                                      |
-| `open`              | `boolean`                        | `false`     | Whether the menu is open. Bindable.                                                    |
-| `subjectLabel`      | `string`                         | —           | Visible subject that names the menu and takes priority over other menu names.          |
-| `menuLabel`         | `string`                         | `label`     | Menu name when it differs from the button name.                                        |
-| `initialFocus`      | `"checked" \| "first"`           | `"checked"` | Keyboard opening preference.                                                           |
-| `trigger`           | `Snippet`                        | —           | Button content in place of the label text.                                             |
-| `triggerAttributes` | `HTMLButtonAttributes`           | —           | Additional button attributes and event handlers.                                       |
-| `popupAttributes`   | `HTMLAttributes<HTMLDivElement>` | —           | Popup attributes. Cancel a key or click with `preventDefault()` to handle it yourself. |
-| `children`          | `Snippet`                        | required    | Menu items.                                                                            |
-| `...rest`           | `unknown`                        | —           | Additional HTML attributes on the wrapper `<div>`.                                     |
+| Prop       | Type      | Default  | Description                                        |
+| ---------- | --------- | -------- | -------------------------------------------------- |
+| `class`    | `string`  | `""`     | CSS class appended to the base class.              |
+| `label`    | `string`  | required | Accessible name and visible text for the trigger.  |
+| `open`     | `boolean` | `false`  | Whether the menu is open. Bindable.                |
+| `children` | `Snippet` | required | Menu items, each with `role="menuitem"`.           |
+| `...rest`  | `unknown` | —        | Additional HTML attributes on the wrapper `<div>`. |
 
 ## Usage
 
@@ -89,27 +82,24 @@ Provide a `label` and children with `role="menuitem"` and `tabindex="-1"`.
   label="Options"
   bind:open
 >
-  <button
-    type="button"
+  <li
     role="menuitem"
     tabindex="-1"
   >
     Edit
-  </button>
-  <button
-    type="button"
+  </li>
+  <li
     role="menuitem"
     tabindex="-1"
   >
     Duplicate
-  </button>
-  <button
-    type="button"
+  </li>
+  <li
     role="menuitem"
     tabindex="-1"
   >
     Delete
-  </button>
+  </li>
 </DropdownMenu>
 ```
 
@@ -120,22 +110,20 @@ Provide a `label` and children with `role="menuitem"` and `tabindex="-1"`.
   label="Actions"
   bind:open={menuOpen}
 >
-  <button
-    type="button"
+  <li
     role="menuitem"
     tabindex="-1"
     onclick={() => handle("edit")}
   >
     Edit
-  </button>
-  <button
-    type="button"
+  </li>
+  <li
     role="menuitem"
     tabindex="-1"
     onclick={() => handle("delete")}
   >
     Delete
-  </button>
+  </li>
 </DropdownMenu>
 ```
 
@@ -150,13 +138,12 @@ Provide a `label` and children with `role="menuitem"` and `tabindex="-1"`.
   label="More"
   bind:open
 >
-  <button
-    type="button"
+  <li
     role="menuitem"
     tabindex="-1"
   >
     Export
-  </button>
+  </li>
 </DropdownMenu>
 ```
 
@@ -165,22 +152,20 @@ Provide a `label` and children with `role="menuitem"` and `tabindex="-1"`.
 ```svelte
 {#each rows as row}
   <DropdownMenu label={`Actions for ${row.name}`}>
-    <button
-      type="button"
+    <li
       role="menuitem"
       tabindex="-1"
       onclick={() => edit(row)}
     >
       Edit
-    </button>
-    <button
-      type="button"
+    </li>
+    <li
       role="menuitem"
       tabindex="-1"
       onclick={() => remove(row)}
     >
       Remove
-    </button>
+    </li>
   </DropdownMenu>
 {/each}
 ```
@@ -189,27 +174,24 @@ Provide a `label` and children with `role="menuitem"` and `tabindex="-1"`.
 
 ```svelte
 <DropdownMenu label="View">
-  <button
-    type="button"
+  <li
     role="menuitem"
     tabindex="-1"
   >
     Compact
-  </button>
-  <button
-    type="button"
+  </li>
+  <li
     role="menuitem"
     tabindex="-1"
   >
     Comfortable
-  </button>
-  <button
-    type="button"
+  </li>
+  <li
     role="menuitem"
     tabindex="-1"
   >
     Spacious
-  </button>
+  </li>
 </DropdownMenu>
 <!-- ArrowDown/Up cycle | Home/End jump | Escape closes -->
 ```
@@ -218,7 +200,8 @@ Provide a `label` and children with `role="menuitem"` and `tabindex="-1"`.
 
 - Implements the WAI-ARIA Menu Button pattern.
 - `aria-haspopup`/`aria-expanded` on trigger; `role="menu"` on container.
-- Keep menu items out of the page tab order with `tabindex="-1"`. Disabled, hidden, and inert items are skipped.
+- Each child must set `role="menuitem"` and `tabindex="-1"` so arrow navigation works.
+- Escape returns focus flow to the trigger (consumer should ensure focus is restored).
 
 ## Related components
 

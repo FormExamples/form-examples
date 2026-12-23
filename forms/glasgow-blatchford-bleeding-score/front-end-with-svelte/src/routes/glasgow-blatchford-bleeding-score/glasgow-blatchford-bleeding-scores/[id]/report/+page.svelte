@@ -4,7 +4,7 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    riskBandLabel,
+    bandText,
     riskBandColor,
     priorityLabel,
     priorityColor,
@@ -15,7 +15,7 @@
     ageBandLabel,
     yesNoLabel,
     formatPoint,
-    formatScore
+    scoreText
   } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
@@ -77,9 +77,9 @@
     <!-- Result banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskBandColor(result.riskBand)}">
       <div class="text-3xl font-bold">
-        Glasgow-Blatchford {formatScore(result.gbsScore, result.complete)} / 23
+        Glasgow-Blatchford score: {scoreText(result)}
       </div>
-      <div class="mt-2 text-sm font-semibold">{riskBandLabel(result.riskBand)}</div>
+      <div class="mt-2 text-sm font-semibold">{bandText(result)}</div>
       <div class="mt-1 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
@@ -90,9 +90,11 @@
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommended action</h2>
       {#if !result.complete}
         <p class="text-sm text-base-content/80">
-          One or more parameters are missing, so the score is <strong>provisional</strong> and may understate
-          risk. Record the missing parameter(s) and the patient's sex, then re-score; a Glasgow-Blatchford
-          total is only valid once all eight parameters are answered.
+          {result.recommendedManagement}
+          One or more parameters are missing, so the score is
+          <strong>{result.provisional ? 'provisional' : 'withheld'}</strong>. Record the missing
+          parameter(s) and the patient's sex, then re-score; a Glasgow-Blatchford total is only
+          valid once all eight parameters are answered.
         </p>
       {:else if result.riskBand === 'high'}
         <p class="text-sm text-base-content/80">
@@ -101,7 +103,7 @@
         </p>
       {:else if result.riskBand === 'low-moderate'}
         <p class="text-sm text-base-content/80">
-          <strong>Low-moderate risk.</strong>
+          <strong>Low–moderate risk.</strong>
           {result.recommendedManagement}
         </p>
       {:else}
@@ -185,7 +187,7 @@
           <tr class="border-b border-base-200 font-semibold">
             <td class="py-2 pr-4">Glasgow-Blatchford total</td>
             <td class="py-2 pr-4"></td>
-            <td class="py-2">{formatScore(result.gbsScore, result.complete)} / 23</td>
+            <td class="py-2">{scoreText(result)}</td>
           </tr>
         </tbody>
       </table>

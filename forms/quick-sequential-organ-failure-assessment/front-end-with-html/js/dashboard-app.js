@@ -77,7 +77,7 @@ function bandClass(band) {
 function bandLabel(band) {
   if (band === 'higher') return 'Higher';
   if (band === 'lower') return 'Lower';
-  return 'N/A';
+  return 'Incomplete';
 }
 
 function settingLabel(setting) {

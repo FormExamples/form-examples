@@ -76,24 +76,25 @@ examination block plus patient-wide risk factors. Fields default to `''`
 ## 4. Grading / outcome algorithm
 
 Pure function, no I/O. Risk severity ranks
-`low < moderate < high < active-urgent`.
+`low < moderate < high < active-urgent`. The risk table is NICE NG19, *Diabetic foot problems: prevention and management*, recommendation 1.3.6; the review intervals follow 1.3.11.
 
 ```
-perFootRiskFactorCount(foot) = count of:
-  foot.neuropathyStatus == 'insensate'
-  foot.pulsesStatus in ('diminished', 'absent')
-  foot.deformity == 'yes'
-  foot.callus == 'yes' || foot.skinBreakdown == 'yes'   // combined as one factor
+neuropathy = foot.neuropathyStatus == 'insensate'
+pad        = foot.pulsesStatus in ('diminished', 'absent')
+deformity  = foot.deformity == 'yes' || foot.skinBreakdown == 'yes'
+             // NG19 does not list skin breakdown; this form treats it like deformity
 
 perFootBaseRisk(foot) =
-  count == 0 -> 'low'
-  count == 1 -> 'moderate'
-  count >= 2 -> 'high'
+  neuropathy && pad                                          -> 'high'
+  (neuropathy || pad) && (deformity || foot.callus == 'yes') -> 'high'
+  neuropathy || pad || deformity                             -> 'moderate'
+  otherwise (nothing, or callus alone)                       -> 'low'
 
 perFootRisk(foot) =
   foot.activeUlcer == 'yes' || foot.suspectedCharcot == 'yes'            -> 'active-urgent'
   foot.previousUlcer == 'yes' || foot.previousAmputation != 'none'        -> max('high', perFootBaseRisk(foot))
   otherwise                                                               -> perFootBaseRisk(foot)
+  // 'low' becomes '' while any finding of the foot is unanswered or not tested
 
 rightFootRisk = perFootRisk(rightFoot)
 leftFootRisk  = perFootRisk(leftFoot)
@@ -107,9 +108,10 @@ overallRisk =
 
 reviewPathway =
   overallRisk == 'active-urgent' -> 'urgent-mdt-referral'   (interval null)
-  overallRisk == 'high'          -> 'high-risk-review'      (interval 1 if either foot active-adjacent high-risk-with-history else 3)
+  overallRisk == 'high'          -> 'high-risk-review'      (interval 1 if either foot has an ulcer or amputation history, else 2)
   overallRisk == 'moderate'      -> 'moderate-risk-review'  (interval 6)
   overallRisk == 'low'           -> 'annual-review'         (interval 12)
+  overallRisk == ''              -> ''                      (interval null, referral '')
 
 referral = reviewPathway == 'urgent-mdt-referral'  -> 'urgent-mdt'
          | reviewPathway == 'high-risk-review'     -> 'multidisciplinary-foot-team'
@@ -119,19 +121,22 @@ referral = reviewPathway == 'urgent-mdt-referral'  -> 'urgent-mdt'
 
 - Priority is by clinical urgency: active ulceration / suspected Charcot >
   previous ulceration or amputation or renal replacement therapy (high) >
-  combined risk factors (high) > a single risk factor (moderate) > no risk
-  factors (low). The most urgent applicable category wins, per foot and then
+  combined risk factors (high) > neuropathy, arterial disease or deformity
+  (moderate) > no risk factor except callus alone (low). The most urgent applicable category wins, per foot and then
   overall.
-- `reviewIntervalMonths` for `high-risk-review` is the tighter of the two
-  NICE NG19-recommended high-risk intervals: 1 month when the triggering
-  foot also carries a previous-ulcer or previous-amputation history, 3
-  months otherwise (combined risk factors without a history).
+- NG19 1.3.11 reassesses high risk "for example, every 1 to 2 months" and
+  moderate risk every 3 to 6. This form uses 1 month when either foot has a
+  previous ulcer or amputation, 2 months for other high risk, and 6 for
+  moderate.
 - An ulcer's severity (`<foot>UlcerSeverity`) is recorded for clinical
   context and downstream triage; it does not itself change the
   `active-urgent` override, since any active ulcer already forces it.
-- Missing a foot's neuropathy or pulses status (not tested) contributes
-  nothing to that foot's risk-factor count and raises a data-completeness
-  flag; the classification may understate risk.
+- **Unanswered items** ([`/spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)).
+  A foot is `low` only when all nine findings are recorded and tested, and the
+  overall risk is `low` only when both feet are and renal replacement therapy is
+  answered. Otherwise the risk, pathway and referral are `''` (shown as
+  "Incomplete"). A raised risk shows at once, with `provisional: true` while
+  anything that could raise it is missing. `status` is `incomplete` in both cases.
 
 ## 5. Flagged issues (red flags)
 
@@ -147,17 +152,16 @@ Emitted independently of the pathway, each with a priority:
   `previousAmputation == 'major'`: high-risk regardless of current exam.
 - **Renal replacement therapy** (high) — `onRenalReplacementTherapy ==
   'yes'`: automatic high-risk factor per NICE NG19.
-- **Combined risk factors** (medium) — either foot's risk-factor count ≥ 2
+- **Combined risk factors** (medium) — either foot `high` on the NG19 table
   without an active ulcer: high risk from combination, review referral
   timing.
 - **Footwear** (medium) — `footwearAppropriate == 'no'` and overall risk is
   `moderate` or above: refer to orthotics / footwear assessment.
-- **Self-care** (medium) — `selfCareAbility != 'independent'` (and/or
+- **Self-care** (medium) — `selfCareAbility` is `partial` or `unable` (and/or
   `visualAcuityImpairment == 'yes'`) without a carer/support noted in
   `clinicalContext`: arrange support for foot self-inspection.
-- **Incomplete examination** (low) — either foot's `neuropathyStatus` or
-  `pulsesStatus` is `not-tested` or `''`: classification may understate
-  risk; complete the examination.
+- **Incomplete examination** (medium) — any foot finding or the renal question
+  is unanswered or `not-tested`: names what is missing.
 
 ## 6. Inputs and outputs
 
@@ -169,14 +173,15 @@ date, and time fields default to `null`.
 
 ```ts
 {
-  rightFootRisk: 'low' | 'moderate' | 'high' | 'active-urgent';
-  leftFootRisk: 'low' | 'moderate' | 'high' | 'active-urgent';
-  overallRisk: 'low' | 'moderate' | 'high' | 'active-urgent';
+  rightFootRisk: 'low' | 'moderate' | 'high' | 'active-urgent' | '';
+  leftFootRisk: 'low' | 'moderate' | 'high' | 'active-urgent' | '';
+  overallRisk: 'low' | 'moderate' | 'high' | 'active-urgent' | '';
+  provisional: boolean;
   reviewPathway:
     | 'urgent-mdt-referral' | 'high-risk-review'
-    | 'moderate-risk-review' | 'annual-review';
-  reviewIntervalMonths: 1 | 3 | 6 | 12 | null;
-  referral: 'none' | 'foot-protection-service' | 'multidisciplinary-foot-team' | 'urgent-mdt';
+    | 'moderate-risk-review' | 'annual-review' | '';
+  reviewIntervalMonths: 1 | 2 | 6 | 12 | null;
+  referral: 'none' | 'foot-protection-service' | 'multidisciplinary-foot-team' | 'urgent-mdt' | '';
   flaggedIssues: FlaggedIssue[];
 }
 ```

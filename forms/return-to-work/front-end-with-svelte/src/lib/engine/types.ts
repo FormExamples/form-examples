@@ -27,9 +27,9 @@ export type ClinicianConfidence = 'high' | 'medium' | 'low' | '';
 export type ReviewClinic = 'gp' | 'oh' | 'specialist' | 'none' | '';
 
 // Computed fitness statement (engine output; never blank).
-export type FitnessStatement = 'fit' | 'may-be-fit' | 'not-fit';
+export type FitnessStatement = 'fit' | 'may-be-fit' | 'not-fit' | '';
 // Computed restriction-priority grade (engine output; never blank).
-export type RestrictionPriority = 'routine' | 'standard' | 'restricted' | 'high-risk';
+export type RestrictionPriority = 'routine' | 'standard' | 'restricted' | 'high-risk' | '';
 
 export interface Clinician {
   name: string;
@@ -209,6 +209,8 @@ export interface GradingResult {
   /** Whether the clinician overrode the computed statement. */
   overridden: boolean;
   restrictionPriority: RestrictionPriority;
+  /** True while an unanswered question could still raise the priority. */
+  provisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

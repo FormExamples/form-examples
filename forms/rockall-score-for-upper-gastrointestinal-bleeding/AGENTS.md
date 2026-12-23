@@ -39,11 +39,15 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
     agePoints: 0 | 1 | 2;
     shockPoints: 0 | 1 | 2;
     comorbidityPoints: 0 | 2 | 3;
-    clinicalRockallScore: number;      // 0..7
+    clinicalRockallScore: number | null;  // null until its items are answered
+    minimumClinicalScore: number;
     diagnosisPoints: 0 | 1 | 2;
     stigmataPoints: 0 | 2;
-    fullRockallScore: number | null;   // 0..11 or null (no endoscopy)
-    riskBand: 'low' | 'intermediate' | 'high' | 'clinical-only';
+    fullRockallScore: number | null;   // 0..11 or null (no endoscopy, or incomplete)
+    minimumScore: number;              // unanswered items counted as 0
+    complete: boolean;
+    provisional: boolean;
+    riskBand: '' | 'low' | 'intermediate' | 'high' | 'clinical-only';
     flaggedIssues: FlaggedIssue[];
   }
   ```
@@ -69,7 +73,7 @@ risk (`fullRockallScore ≥ 5` or `clinicalRockallScore ≥ 3`, high), shock
 (`shockPoints ≥ 1`, high), high-risk endoscopic stigmata
 (`stigmata == 'high-risk'`, high), upper GI malignancy
 (`diagnosis == 'upper-gi-malignancy'`, medium), incomplete assessment (any
-clinical numeric input missing, low).
+scored item unanswered, low); a low band is withheld until then.
 
 ## Conventions
 

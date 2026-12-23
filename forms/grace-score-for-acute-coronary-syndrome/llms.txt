@@ -1,6 +1,6 @@
 # GRACE Score for Acute Coronary Syndrome
 
-> The **GRACE** (Global Registry of Acute Coronary Events) score is a validated risk-stratification tool for adults presenting with an **acute coronary syndrome** (ACS), used above all in **non-ST-elevation ACS** (NSTEMI and unstable angina). It combines eight admission variables — **age**, **heart rate**, **systolic blood pressure**, **serum creatinine**, **Killip class**, **cardiac arrest at admission**, **ST-segment deviation**, and **elevated cardiac enzymes / troponin** — into a **weighted point total** that maps to an estimated **in-hospital** and **6-month all-cause mortality** risk, and to a **Low / Intermediate / High** risk category.
+> The **GRACE** (Global Registry of Acute Coronary Events) score is a validated risk-stratification tool for adults presenting with an **acute coronary syndrome** (ACS), used above all in **non-ST-elevation ACS** (NSTEMI and unstable angina). It combines eight admission variables — **age**, **heart rate**, **systolic blood pressure**, **serum creatinine**, **Killip class**, **cardiac arrest at admission**, **ST-segment deviation**, and **elevated cardiac enzymes / troponin** — into a **weighted point total** that maps to an estimated **in-hospital mortality** risk and a **Low / Intermediate / High** risk category.
 
 ## Docs
 

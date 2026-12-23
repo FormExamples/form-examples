@@ -131,6 +131,8 @@ export interface ComorbiditiesSection {
   egfrMlMin: number | null;
   sleepApnoea: boolean;
   neutropenia: boolean;
+  /** Every question behind the pre-procedure risk band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
   asaGrade: AsaGrade;
 }
 
@@ -210,7 +212,7 @@ export interface Flag {
 /** The computed four-axis vetting grade. */
 export interface GradingResult {
   // Axis A — appropriateness
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   // Axis B — cancer-pathway urgency
   triageTier: TriageTier;
@@ -220,9 +222,11 @@ export interface GradingResult {
   // Axis C — completeness
   completenessPercent: number;
   // Axis D — pre-procedure risk
-  glasgowBlatchfordScore: number;
-  rockallScore: number;
+  bleedingPoints: number;
+  comorbidityPoints: number;
   riskBand: RiskBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   anticoagulantAction: string;
   // Overall
   recommendation: Recommendation;

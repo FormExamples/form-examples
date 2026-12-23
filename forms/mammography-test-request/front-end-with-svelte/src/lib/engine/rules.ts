@@ -40,7 +40,7 @@ const INDICATION_EXAM_MAP: Record<string, { ideal: string[]; plausible: string[]
 
 /** Result of scoring Axis A. */
 export interface AppropriatenessResult {
-  score: number;
+  score: number | null;
   band: AppropriatenessBand;
   firedRule: FiredRule | null;
 }
@@ -53,13 +53,13 @@ export interface AppropriatenessResult {
 export function scoreAppropriateness(indication: string, examType: string): AppropriatenessResult {
   if (!indication || !examType) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
-        description: 'Indication or exam type not yet specified — provisional appropriateness.'
+        description: 'Indication or exam type not yet specified — appropriateness not scored.'
       }
     };
   }

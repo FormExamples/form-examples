@@ -6,7 +6,7 @@
     "state",
     "result"
   ],
-  "note": "Three hand-authored personas for the Casualty Card NEWS2 engine. calculateNEWS2 returns totalScore, seven parameterScores in fixed order (Respiratory Rate, SpO2 (Scale 1), Systolic BP, Pulse, Consciousness, Temperature, Supplemental O2), hasAnySingleScore3 and clinicalResponse ('high' >= 7, 'medium' >= 5, 'low-medium' when any single parameter scores 3, else 'low'). Flags are SPLIT: form-app.js calls detectFlaggedIssues(state, news2), mirrored as flagsArgs ['state','result']; the oracle stores them under expected.flaggedIssues. HARNESS CAVEAT: form-app.js calls calculateNEWS2(state.vitalSigns) - a SUB-OBJECT - but bin/test-personas has no graderArgs and always passes the whole persona state, under which every vital would read as undefined and score 0. So each persona's state carries the full emptyCasualtyCard() shape (which the detector reads: safeguardingConsent, medicalHistory, primarySurvey, vitalSigns.pupil*, investigations) PLUS the seven scored vital keys (respiratoryRate, oxygenSaturation, systolicBP, heartRate, consciousnessLevel, temperature, supplementalOxygen) mirrored at the top level, kept identical to vitalSigns, so the grader scores the same numbers the UI would. Quirks verified in source: any unmeasured parameter (null) scores 0 with value 'N/A' rather than being flagged; SpO2 is always Scale 1 (no hypercapnic Scale 2); consciousnessLevel '' scores 0 like 'alert' while any other string scores 3; boundaries are inclusive on the upper edge of each band (temp 35.0 -> 3, HR 50 -> 1, SpO2 91 -> 3, SBP 90 -> 3); the 'haemorrhage' flag fires for ANY non-empty text other than exactly 'none' (case-insensitive), so an explicit negative like 'None visible' fires it; the 'mha-section' flag fires for ANY non-empty mentalHealthActStatus including 'Informal'; the anticoagulant check is a substring match over a fixed seven-drug list; gcsTotal is read from state (recomputeDerived() is a form-app.js step the oracle does not run) so personas set it consistently with the components; news2-critical and news2-medium are mutually exclusive and both priority 'high'; the priority sort is stable so flags keep detection order within a priority. Regenerate expected with: bin/test-personas casualty-card-form --update",
+  "note": "Three hand-authored personas for the Casualty Card NEWS2 engine. calculateNEWS2 returns totalScore, seven parameterScores in fixed order (Respiratory Rate, SpO2 (Scale 1), Systolic BP, Pulse, Consciousness, Temperature, Supplemental O2), hasAnySingleScore3 and clinicalResponse ('high' >= 7, 'medium' >= 5, 'low-medium' when any single parameter scores 3, else 'low'). Flags are SPLIT: form-app.js calls detectFlaggedIssues(state, news2), mirrored as flagsArgs ['state','result']; the oracle stores them under expected.flaggedIssues. HARNESS CAVEAT: form-app.js calls calculateNEWS2(state.vitalSigns) - a SUB-OBJECT - but bin/test-personas has no graderArgs and always passes the whole persona state, under which every vital would read as undefined and score 0. So each persona's state carries the full emptyCasualtyCard() shape (which the detector reads: safeguardingConsent, medicalHistory, primarySurvey, vitalSigns.pupil*, investigations) PLUS the seven scored vital keys (respiratoryRate, oxygenSaturation, systolicBP, heartRate, consciousnessLevel, temperature, supplementalOxygen) mirrored at the top level, kept identical to vitalSigns, so the grader scores the same numbers the UI would. Quirks verified in source: an unmeasured parameter (null or '') scores null with value 'N/A' and is named by the news2-incomplete flag; a 'low' response is withheld until all seven are recorded; SpO2 is always Scale 1 (no hypercapnic Scale 2); 'alert' scores 0 and any other level, including 'confusion', scores 3; boundaries are inclusive on the upper edge of each band (temp 35.0 -> 3, HR 50 -> 1, SpO2 91 -> 3, SBP 90 -> 3); the 'haemorrhage' flag fires for ANY non-empty text other than exactly 'none' (case-insensitive), so an explicit negative like 'None visible' fires it; the 'mha-section' flag fires for ANY non-empty mentalHealthActStatus including 'Informal'; the anticoagulant check is a substring match over a fixed seven-drug list; gcsTotal is read from state (recomputeDerived() is a form-app.js step the oracle does not run) so personas set it consistently with the components; news2-critical and news2-medium are mutually exclusive and both priority 'high'; the priority sort is stable so flags keep detection order within a priority. Regenerate expected with: bin/test-personas casualty-card-form --update",
   "personas": [
     {
       "name": "Minor injury walk-in - inversion ankle sprain, NEWS2 0",
@@ -274,12 +274,13 @@
         ],
         "clinicalResponse": "low",
         "hasAnySingleScore3": false,
+        "complete": true,
         "flaggedIssues": []
       }
     },
     {
       "name": "Elderly hypothermia - boundary values, low-medium via single 3",
-      "description": "An 84-year-old man found on his kitchen floor overnight; tympanic temperature exactly 35.0 C (upper edge of the score-3 band), HR exactly 50 (upper edge of the score-1 band), SpO2 unmeasurable through cold peripheries (null, scores 0 as N/A), RR 12, SBP 111 and 'alert' all at the bottom of their zero bands. Total 4 is below the medium threshold but the single 3 gives 'low-medium'. Also exercises two text-quirks: haemorrhage 'None visible, skin tear dressed' (an explicit negative that still fires the haemorrhage flag because it is not exactly 'none') and mentalHealthActStatus 'Informal' (any non-empty value fires mha-section). Penicillin allergy graded moderate (no anaphylaxis flag), aspirin only (no anticoagulant flag), GCS 14. Expect totalScore 4, clinicalResponse 'low-medium', hasAnySingleScore3 true, parameterScores [0, 0 (N/A), 0, 1, 0, 3, 0], and three flags: news2-single-3 ('Temperature'), haemorrhage (high), mha-section (medium).",
+      "description": "An 84-year-old man found on his kitchen floor overnight; tympanic temperature exactly 35.0 C (upper edge of the score-3 band), HR exactly 50 (upper edge of the score-1 band), SpO2 unmeasurable through cold peripheries (null, not scored), RR 12, SBP 111 and 'alert' all at the bottom of their zero bands. The recorded total, at least 4, is below the medium threshold but the single 3 gives 'low-medium', provisional until SpO2 is recorded. Also exercises two text-quirks: haemorrhage 'None visible, skin tear dressed' (an explicit negative that still fires the haemorrhage flag because it is not exactly 'none') and mentalHealthActStatus 'Informal' (any non-empty value fires mha-section). Penicillin allergy graded moderate (no anaphylaxis flag), aspirin only (no anticoagulant flag), GCS 14. Expect totalScore 4, clinicalResponse 'low-medium', hasAnySingleScore3 true, parameterScores [0, null (N/A), 0, 1, 0, 3, 0], complete false, and four flags: news2-single-3 ('Temperature'), haemorrhage (high), mha-section (medium), news2-incomplete (low).",
       "state": {
         "respiratoryRate": 12,
         "oxygenSaturation": null,
@@ -553,7 +554,7 @@
           {
             "parameter": "SpO2 (Scale 1)",
             "value": "N/A",
-            "score": 0
+            "score": null
           },
           {
             "parameter": "Systolic BP",
@@ -583,6 +584,7 @@
         ],
         "clinicalResponse": "low-medium",
         "hasAnySingleScore3": true,
+        "complete": false,
         "flaggedIssues": [
           {
             "id": "news2-single-3",
@@ -601,6 +603,12 @@
             "category": "Mental Health",
             "message": "Mental Health Act status: Informal",
             "priority": "medium"
+          },
+          {
+            "id": "news2-incomplete",
+            "category": "NEWS2",
+            "message": "NEWS2 incomplete. Not recorded: SpO2 (Scale 1)",
+            "priority": "low"
           }
         ]
       }
@@ -939,6 +947,7 @@
         ],
         "clinicalResponse": "high",
         "hasAnySingleScore3": true,
+        "complete": true,
         "flaggedIssues": [
           {
             "id": "news2-critical",
@@ -999,6 +1008,566 @@
             "category": "Pregnancy",
             "message": "Pregnancy test positive — consider implications for investigations and treatment",
             "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Published case - new confusion, NEWS2 13",
+      "description": "Published worked case: an 82-year-old woman, RR 26 (3), SpO2 95% (1), on supplemental oxygen (2), systolic BP 95 (2), pulse 109 (1), newly confused (3), temperature 39.0 C (1). NEWS2 = 13. Source: clinical trial protocol for NCT04320615, NEWS2 appendix.",
+      "state": {
+        "respiratoryRate": 26,
+        "oxygenSaturation": 95,
+        "systolicBP": 95,
+        "heartRate": 109,
+        "consciousnessLevel": "confusion",
+        "temperature": 39,
+        "supplementalOxygen": "yes",
+        "demographics": {
+          "firstName": "Amelia",
+          "lastName": "Rutherford",
+          "dateOfBirth": "2002-04-19",
+          "sex": "female",
+          "nhsNumber": "485 227 9013",
+          "address": "14 Larkspur Close, Leeds",
+          "postcode": "LS6 3QP",
+          "phone": "07700 900412",
+          "email": "amelia.rutherford@example.co.uk",
+          "ethnicity": "White British",
+          "preferredLanguage": "English",
+          "interpreterRequired": "no"
+        },
+        "nextOfKinGP": {
+          "nextOfKin": {
+            "name": "Jonathan Rutherford",
+            "relationship": "Father",
+            "phone": "07700 900318",
+            "notified": "no"
+          },
+          "gp": {
+            "name": "Dr Helen Marsh",
+            "practiceName": "Headingley Medical Practice",
+            "practiceAddress": "22 Otley Road, Leeds LS6 2AA",
+            "practicePhone": "0113 496 0123"
+          }
+        },
+        "arrivalTriage": {
+          "attendanceDate": "2026-08-30",
+          "arrivalTime": "19:42",
+          "attendanceCategory": "first",
+          "arrivalMode": "walk-in",
+          "referralSource": "self",
+          "ambulanceIncidentNumber": "",
+          "triageTime": "19:55",
+          "triageNurse": "SN Priya Chauhan",
+          "mtsFlowchart": "Limb problems",
+          "mtsCategory": "4-standard",
+          "mtsDiscriminator": "Recent mild pain"
+        },
+        "presentingComplaint": {
+          "chiefComplaint": "Right ankle pain after inversion injury",
+          "historyOfPresentingComplaint": "Landed awkwardly during netball 2 hours ago, immediate lateral ankle pain, able to weight-bear four steps",
+          "onset": "Sudden",
+          "duration": "2 hours",
+          "character": "Aching",
+          "severity": "Moderate",
+          "location": "Lateral right ankle",
+          "radiation": "None",
+          "aggravatingFactors": "Weight-bearing",
+          "relievingFactors": "Elevation, ice",
+          "associatedSymptoms": "Mild swelling",
+          "previousEpisodes": "None",
+          "treatmentPriorToArrival": "Ice pack"
+        },
+        "painAssessment": {
+          "painPresent": "yes",
+          "painScore": 4,
+          "painLocation": "Right lateral malleolus",
+          "painCharacter": "Aching",
+          "painOnset": "Sudden",
+          "painSeverityCategory": "moderate"
+        },
+        "medicalHistory": {
+          "pastMedicalHistory": "Nil significant",
+          "pastSurgicalHistory": "None",
+          "medications": [],
+          "allergies": [
+            {
+              "allergen": "Penicillin",
+              "reaction": "Rash as a child",
+              "severity": "mild"
+            }
+          ],
+          "tetanusStatus": "up-to-date",
+          "smokingStatus": "never",
+          "alcoholConsumption": "Occasional",
+          "recreationalDrugUse": "none",
+          "lastOralIntake": "18:00"
+        },
+        "vitalSigns": {
+          "heartRate": 109,
+          "systolicBP": 95,
+          "diastolicBP": null,
+          "respiratoryRate": 26,
+          "oxygenSaturation": 95,
+          "supplementalOxygen": "yes",
+          "oxygenFlowRate": null,
+          "temperature": 39,
+          "bloodGlucose": null,
+          "consciousnessLevel": "confusion",
+          "pupilLeftSize": 3,
+          "pupilLeftReactive": "yes",
+          "pupilRightSize": 3,
+          "pupilRightReactive": "yes",
+          "capillaryRefillTime": 2,
+          "weight": 61
+        },
+        "primarySurvey": {
+          "airway": {
+            "status": "patent",
+            "adjuncts": "",
+            "cSpineImmobilised": "no"
+          },
+          "breathing": {
+            "effort": "normal",
+            "chestMovement": "Equal",
+            "breathSounds": "Vesicular bilaterally",
+            "tracheaPosition": "Central"
+          },
+          "circulation": {
+            "pulseCharacter": "Regular, good volume",
+            "skinColour": "Pink",
+            "skinTemperature": "Warm",
+            "capillaryRefill": "< 2 s",
+            "haemorrhage": "none",
+            "ivAccess": ""
+          },
+          "disability": {
+            "gcsEye": 4,
+            "gcsVerbal": 5,
+            "gcsMotor": 6,
+            "gcsTotal": 15,
+            "pupils": "PEARL 3 mm",
+            "bloodGlucose": "",
+            "limbMovements": "Moving all four limbs"
+          },
+          "exposure": {
+            "skinExamination": "Mild lateral ankle swelling, no bruising",
+            "injuriesIdentified": "Right lateral ankle soft-tissue injury",
+            "logRollFindings": ""
+          }
+        },
+        "clinicalExamination": {
+          "generalAppearance": "Well, comfortable at rest",
+          "headAndFace": "",
+          "neck": "",
+          "chestCardiovascular": "",
+          "chestRespiratory": "",
+          "abdomen": "",
+          "pelvis": "",
+          "musculoskeletalLimbs": "Tender ATFL, no bony tenderness at malleoli or base of 5th metatarsal, Ottawa negative",
+          "neurological": "Intact distal sensation and pulses",
+          "skin": "",
+          "mentalState": "",
+          "bodyDiagramNotes": "Right lateral ankle marked"
+        },
+        "investigations": {
+          "bloodTests": [],
+          "urinalysis": "",
+          "pregnancyTest": "negative",
+          "imaging": [],
+          "ecgPerformed": "no",
+          "ecgFindings": "",
+          "otherInvestigations": ""
+        },
+        "treatment": {
+          "medicationsAdministered": [
+            {
+              "drug": "Ibuprofen",
+              "dose": "400 mg",
+              "route": "oral",
+              "time": "20:10",
+              "givenBy": "SN Priya Chauhan"
+            }
+          ],
+          "fluidTherapy": [],
+          "procedures": [
+            {
+              "description": "Tubigrip applied, crutches issued",
+              "time": "20:25"
+            }
+          ],
+          "oxygenTherapyDevice": "",
+          "oxygenTherapyFlowRate": "",
+          "tetanusProphylaxis": "not-indicated"
+        },
+        "assessmentPlan": {
+          "workingDiagnosis": "Grade 1 lateral ankle sprain",
+          "differentialDiagnoses": "Fracture excluded clinically (Ottawa negative)",
+          "clinicalImpression": "Minor soft-tissue injury",
+          "riskStratification": "Low"
+        },
+        "disposition": {
+          "disposition": "discharged",
+          "admittingSpecialty": "",
+          "admittingConsultant": "",
+          "ward": "",
+          "levelOfCare": "",
+          "dischargeDiagnosis": "Lateral ankle sprain",
+          "dischargeMedications": "Ibuprofen 400 mg TDS with food for 5 days",
+          "dischargeInstructions": "RICE, weight-bear as tolerated",
+          "followUp": "GP if not improving in 2 weeks",
+          "returnPrecautions": "Return if unable to weight-bear or numbness develops",
+          "receivingHospital": "",
+          "reasonForTransfer": "",
+          "modeOfTransfer": "",
+          "dischargeTime": "20:40",
+          "totalTimeInDepartment": "58 minutes"
+        },
+        "safeguardingConsent": {
+          "safeguardingConcern": "no",
+          "safeguardingType": "",
+          "referralMade": "",
+          "mentalCapacityAssessment": "Has capacity",
+          "mentalHealthActStatus": "",
+          "consentForTreatment": "verbal",
+          "completedByName": "Dr Samuel Okonkwo",
+          "completedByRole": "ENP",
+          "completedByGmcNumber": "",
+          "seniorReviewingClinician": ""
+        }
+      },
+      "expected": {
+        "totalScore": 13,
+        "parameterScores": [
+          {
+            "parameter": "Respiratory Rate",
+            "value": "26 /min",
+            "score": 3
+          },
+          {
+            "parameter": "SpO2 (Scale 1)",
+            "value": "95%",
+            "score": 1
+          },
+          {
+            "parameter": "Systolic BP",
+            "value": "95 mmHg",
+            "score": 2
+          },
+          {
+            "parameter": "Pulse",
+            "value": "109 bpm",
+            "score": 1
+          },
+          {
+            "parameter": "Consciousness",
+            "value": "confusion",
+            "score": 3
+          },
+          {
+            "parameter": "Temperature",
+            "value": "39 °C",
+            "score": 1
+          },
+          {
+            "parameter": "Supplemental O2",
+            "value": "Yes",
+            "score": 2
+          }
+        ],
+        "clinicalResponse": "high",
+        "hasAnySingleScore3": true,
+        "complete": true,
+        "flaggedIssues": [
+          {
+            "id": "news2-critical",
+            "category": "NEWS2",
+            "message": "NEWS2 score 13 — emergency assessment by critical care team required",
+            "priority": "high"
+          },
+          {
+            "id": "news2-single-3",
+            "category": "NEWS2",
+            "message": "Single parameter score of 3 in: Respiratory Rate, Consciousness — urgent ward review",
+            "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Partly recorded - low response withheld",
+      "description": "Only pulse (72) and respiratory rate (16) recorded, both scoring 0. No total or response is given, because five observations are missing.",
+      "state": {
+        "respiratoryRate": 16,
+        "oxygenSaturation": null,
+        "systolicBP": null,
+        "heartRate": 72,
+        "consciousnessLevel": "",
+        "temperature": null,
+        "supplementalOxygen": "",
+        "demographics": {
+          "firstName": "Amelia",
+          "lastName": "Rutherford",
+          "dateOfBirth": "2002-04-19",
+          "sex": "female",
+          "nhsNumber": "485 227 9013",
+          "address": "14 Larkspur Close, Leeds",
+          "postcode": "LS6 3QP",
+          "phone": "07700 900412",
+          "email": "amelia.rutherford@example.co.uk",
+          "ethnicity": "White British",
+          "preferredLanguage": "English",
+          "interpreterRequired": "no"
+        },
+        "nextOfKinGP": {
+          "nextOfKin": {
+            "name": "Jonathan Rutherford",
+            "relationship": "Father",
+            "phone": "07700 900318",
+            "notified": "no"
+          },
+          "gp": {
+            "name": "Dr Helen Marsh",
+            "practiceName": "Headingley Medical Practice",
+            "practiceAddress": "22 Otley Road, Leeds LS6 2AA",
+            "practicePhone": "0113 496 0123"
+          }
+        },
+        "arrivalTriage": {
+          "attendanceDate": "2026-08-30",
+          "arrivalTime": "19:42",
+          "attendanceCategory": "first",
+          "arrivalMode": "walk-in",
+          "referralSource": "self",
+          "ambulanceIncidentNumber": "",
+          "triageTime": "19:55",
+          "triageNurse": "SN Priya Chauhan",
+          "mtsFlowchart": "Limb problems",
+          "mtsCategory": "4-standard",
+          "mtsDiscriminator": "Recent mild pain"
+        },
+        "presentingComplaint": {
+          "chiefComplaint": "Right ankle pain after inversion injury",
+          "historyOfPresentingComplaint": "Landed awkwardly during netball 2 hours ago, immediate lateral ankle pain, able to weight-bear four steps",
+          "onset": "Sudden",
+          "duration": "2 hours",
+          "character": "Aching",
+          "severity": "Moderate",
+          "location": "Lateral right ankle",
+          "radiation": "None",
+          "aggravatingFactors": "Weight-bearing",
+          "relievingFactors": "Elevation, ice",
+          "associatedSymptoms": "Mild swelling",
+          "previousEpisodes": "None",
+          "treatmentPriorToArrival": "Ice pack"
+        },
+        "painAssessment": {
+          "painPresent": "yes",
+          "painScore": 4,
+          "painLocation": "Right lateral malleolus",
+          "painCharacter": "Aching",
+          "painOnset": "Sudden",
+          "painSeverityCategory": "moderate"
+        },
+        "medicalHistory": {
+          "pastMedicalHistory": "Nil significant",
+          "pastSurgicalHistory": "None",
+          "medications": [],
+          "allergies": [
+            {
+              "allergen": "Penicillin",
+              "reaction": "Rash as a child",
+              "severity": "mild"
+            }
+          ],
+          "tetanusStatus": "up-to-date",
+          "smokingStatus": "never",
+          "alcoholConsumption": "Occasional",
+          "recreationalDrugUse": "none",
+          "lastOralIntake": "18:00"
+        },
+        "vitalSigns": {
+          "heartRate": 72,
+          "systolicBP": null,
+          "diastolicBP": null,
+          "respiratoryRate": 16,
+          "oxygenSaturation": null,
+          "supplementalOxygen": "",
+          "oxygenFlowRate": null,
+          "temperature": null,
+          "bloodGlucose": null,
+          "consciousnessLevel": "",
+          "pupilLeftSize": 3,
+          "pupilLeftReactive": "yes",
+          "pupilRightSize": 3,
+          "pupilRightReactive": "yes",
+          "capillaryRefillTime": 2,
+          "weight": 61
+        },
+        "primarySurvey": {
+          "airway": {
+            "status": "patent",
+            "adjuncts": "",
+            "cSpineImmobilised": "no"
+          },
+          "breathing": {
+            "effort": "normal",
+            "chestMovement": "Equal",
+            "breathSounds": "Vesicular bilaterally",
+            "tracheaPosition": "Central"
+          },
+          "circulation": {
+            "pulseCharacter": "Regular, good volume",
+            "skinColour": "Pink",
+            "skinTemperature": "Warm",
+            "capillaryRefill": "< 2 s",
+            "haemorrhage": "none",
+            "ivAccess": ""
+          },
+          "disability": {
+            "gcsEye": 4,
+            "gcsVerbal": 5,
+            "gcsMotor": 6,
+            "gcsTotal": 15,
+            "pupils": "PEARL 3 mm",
+            "bloodGlucose": "",
+            "limbMovements": "Moving all four limbs"
+          },
+          "exposure": {
+            "skinExamination": "Mild lateral ankle swelling, no bruising",
+            "injuriesIdentified": "Right lateral ankle soft-tissue injury",
+            "logRollFindings": ""
+          }
+        },
+        "clinicalExamination": {
+          "generalAppearance": "Well, comfortable at rest",
+          "headAndFace": "",
+          "neck": "",
+          "chestCardiovascular": "",
+          "chestRespiratory": "",
+          "abdomen": "",
+          "pelvis": "",
+          "musculoskeletalLimbs": "Tender ATFL, no bony tenderness at malleoli or base of 5th metatarsal, Ottawa negative",
+          "neurological": "Intact distal sensation and pulses",
+          "skin": "",
+          "mentalState": "",
+          "bodyDiagramNotes": "Right lateral ankle marked"
+        },
+        "investigations": {
+          "bloodTests": [],
+          "urinalysis": "",
+          "pregnancyTest": "negative",
+          "imaging": [],
+          "ecgPerformed": "no",
+          "ecgFindings": "",
+          "otherInvestigations": ""
+        },
+        "treatment": {
+          "medicationsAdministered": [
+            {
+              "drug": "Ibuprofen",
+              "dose": "400 mg",
+              "route": "oral",
+              "time": "20:10",
+              "givenBy": "SN Priya Chauhan"
+            }
+          ],
+          "fluidTherapy": [],
+          "procedures": [
+            {
+              "description": "Tubigrip applied, crutches issued",
+              "time": "20:25"
+            }
+          ],
+          "oxygenTherapyDevice": "",
+          "oxygenTherapyFlowRate": "",
+          "tetanusProphylaxis": "not-indicated"
+        },
+        "assessmentPlan": {
+          "workingDiagnosis": "Grade 1 lateral ankle sprain",
+          "differentialDiagnoses": "Fracture excluded clinically (Ottawa negative)",
+          "clinicalImpression": "Minor soft-tissue injury",
+          "riskStratification": "Low"
+        },
+        "disposition": {
+          "disposition": "discharged",
+          "admittingSpecialty": "",
+          "admittingConsultant": "",
+          "ward": "",
+          "levelOfCare": "",
+          "dischargeDiagnosis": "Lateral ankle sprain",
+          "dischargeMedications": "Ibuprofen 400 mg TDS with food for 5 days",
+          "dischargeInstructions": "RICE, weight-bear as tolerated",
+          "followUp": "GP if not improving in 2 weeks",
+          "returnPrecautions": "Return if unable to weight-bear or numbness develops",
+          "receivingHospital": "",
+          "reasonForTransfer": "",
+          "modeOfTransfer": "",
+          "dischargeTime": "20:40",
+          "totalTimeInDepartment": "58 minutes"
+        },
+        "safeguardingConsent": {
+          "safeguardingConcern": "no",
+          "safeguardingType": "",
+          "referralMade": "",
+          "mentalCapacityAssessment": "Has capacity",
+          "mentalHealthActStatus": "",
+          "consentForTreatment": "verbal",
+          "completedByName": "Dr Samuel Okonkwo",
+          "completedByRole": "ENP",
+          "completedByGmcNumber": "",
+          "seniorReviewingClinician": ""
+        }
+      },
+      "expected": {
+        "totalScore": null,
+        "parameterScores": [
+          {
+            "parameter": "Respiratory Rate",
+            "value": "16 /min",
+            "score": 0
+          },
+          {
+            "parameter": "SpO2 (Scale 1)",
+            "value": "N/A",
+            "score": null
+          },
+          {
+            "parameter": "Systolic BP",
+            "value": "N/A",
+            "score": null
+          },
+          {
+            "parameter": "Pulse",
+            "value": "72 bpm",
+            "score": 0
+          },
+          {
+            "parameter": "Consciousness",
+            "value": "N/A",
+            "score": null
+          },
+          {
+            "parameter": "Temperature",
+            "value": "N/A",
+            "score": null
+          },
+          {
+            "parameter": "Supplemental O2",
+            "value": "N/A",
+            "score": null
+          }
+        ],
+        "clinicalResponse": "",
+        "hasAnySingleScore3": false,
+        "complete": false,
+        "flaggedIssues": [
+          {
+            "id": "news2-incomplete",
+            "category": "NEWS2",
+            "message": "NEWS2 incomplete. Not recorded: SpO2 (Scale 1), Systolic BP, Consciousness, Temperature, Supplemental O2",
+            "priority": "low"
           }
         ]
       }

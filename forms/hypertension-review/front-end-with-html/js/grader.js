@@ -13,7 +13,7 @@ import { controlStatusLabel, hypertensionStageLabel, reviewStatusLabel } from '.
 //   flags[]             = the flags (from flags.js)
 //
 // Classification (spec §4):
-//   controlClass  = severe-uncontrolled | uncontrolled | controlled (rules.js)
+//   controlClass  = severe-uncontrolled | uncontrolled | controlled | '' (rules.js)
 //   reviewStatus  = !hasBp ? 'incomplete' : coreComplete ? 'complete' : 'partial'
 
 /**
@@ -57,14 +57,14 @@ function gradeReviewStatus(data, componentStatuses) {
 }
 
 /**
- * Compute the full control status: tightest target, control class, primary
+ * Compute the full control status: target, control class, primary
  * source, and hypertension stage.
  * @param {AssessmentData} data
  * @returns {ControlStatus}
  */
 function computeControlStatus(data) {
   const bpTarget = selectTarget(data);
-  const { controlClass, primarySource } = classifyControl(data, bpTarget);
+  const { controlClass, primarySource } = classifyControl(data);
   const hypertensionStage = computeStage(data);
   return { controlClass, bpTarget, primarySource, hypertensionStage };
 }
@@ -105,8 +105,8 @@ function review(data) {
     id: 'R-CONTROL-01',
     category: 'control',
     description:
-      controlStatus.primarySource === 'none'
-        ? 'No blood pressure recorded — control not classified'
+      controlStatus.controlClass === ''
+        ? 'Control not classified — a blood pressure value, or an answer that sets the target, is missing'
         : `Control classified ${controlStatusLabel(controlStatus.controlClass)} ` +
           `against the ${controlStatus.primarySource} reading`
   });
@@ -124,7 +124,7 @@ function review(data) {
       reviewStatus === 'complete'
         ? `All ${total} review components documented — review complete`
         : reviewStatus === 'incomplete'
-        ? 'No blood-pressure reading recorded — review incomplete'
+        ? 'No complete blood-pressure reading recorded — review incomplete'
         : `${documented} of ${total} review components documented — review partial`
   });
 

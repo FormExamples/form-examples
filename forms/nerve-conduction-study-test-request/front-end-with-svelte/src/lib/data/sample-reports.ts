@@ -41,6 +41,7 @@ function carpalTunnelRequest(): NerveConductionStudyRequest {
   r.symptoms.symptomDuration = '3-to-12-months';
   r.triage.urgency = 'routine';
   r.triage.setting = 'outpatient';
+  r.safety.screenComplete = true;
   return r;
 }
 
@@ -73,6 +74,7 @@ function suspectedMndRequest(): NerveConductionStudyRequest {
   r.symptoms.symptomDuration = '6-weeks-to-3-months';
   r.triage.urgency = 'routine';
   r.triage.setting = 'outpatient';
+  r.safety.screenComplete = true;
   return r;
 }
 
@@ -107,6 +109,7 @@ function anticoagEmgRequest(): NerveConductionStudyRequest {
   r.safety.takingAnticoagulant = true;
   r.triage.urgency = 'routine';
   r.triage.setting = 'outpatient';
+  r.safety.screenComplete = true;
   return r;
 }
 

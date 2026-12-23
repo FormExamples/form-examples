@@ -148,7 +148,7 @@
  */
 
 /**
- * @typedef {'no-risk' | 'mild-risk' | 'moderate-risk' | 'high-risk' | 'very-high-risk'} RiskLevel
+ * @typedef {'no-risk' | 'mild-risk' | 'moderate-risk' | 'high-risk' | 'very-high-risk' | ''} RiskLevel
  */
 
 /**
@@ -165,13 +165,15 @@
  * @property {string} id
  * @property {string} category
  * @property {string} message
- * @property {'urgent' | 'high' | 'medium' | 'low'} priority
+ * @property {'critical' | 'high' | 'medium' | 'low'} priority
  */
 
 /**
  * @typedef {Object} GradingResult
- * @property {number} bradenScore
- * @property {RiskLevel} riskLevel
+ * @property {number | null} bradenScore - null until all six subscales are answered
+ * @property {number} bradenHighestPossible
+ * @property {RiskLevel} riskLevel - '' when withheld
+ * @property {boolean} provisional - the risk is a minimum
  * @property {number} answeredCount
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags

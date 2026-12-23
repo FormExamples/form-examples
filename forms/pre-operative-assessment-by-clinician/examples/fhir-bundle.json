@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:pre-operative-assessment-by-clinician",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:pre-operative-assessment-by-clinician",
                   "code": "scientific_name",
                   "display": "Scientific Name"
                 }
@@ -159,18 +147,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:pre-operative-assessment-by-clinician",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -355,18 +331,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:pre-operative-assessment-by-clinician",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:pre-operative-assessment-by-clinician",
                   "code": "international_nonproprietary_name",
                   "display": "International Nonproprietary Name"
                 }
@@ -466,21 +430,7 @@
         "encounter": {
           "reference": "urn:uuid:d6dca01f-2506-55c3-82d5-8354f369f2ff"
         },
-        "effectiveDateTime": "2026-04-09T10:00:00+00:00",
-        "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:pre-operative-assessment-by-clinician",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          }
-        ]
+        "effectiveDateTime": "2026-04-09T10:00:00+00:00"
       }
     },
     {
@@ -521,21 +471,7 @@
         "encounter": {
           "reference": "urn:uuid:d6dca01f-2506-55c3-82d5-8354f369f2ff"
         },
-        "effectiveDateTime": "2026-04-09T10:00:00+00:00",
-        "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:pre-operative-assessment-by-clinician",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          }
-        ]
+        "effectiveDateTime": "2026-04-09T10:00:00+00:00"
       }
     },
     {
@@ -602,7 +538,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Pre Operative Assessment By Clinician grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Computed Asa Grade: I; Final Asa Grade: I; Asa Emergency Suffix: E; Override Reason: Example text.; Mallampati Class: I; Rcri Score: 5; Stopbang Score: 5; Frailty Scale: 1; Fried Phenotype Score: 5; Fried Frailty Category: robust; Composite Risk: low; Recommendation: proceed; Clinician Notes: Example text.; Signed At: 2026-04-09T10:00:00+00:00"
+        "summary": "Computed Asa Grade: I; Final Asa Grade: I; Asa Emergency Suffix: E; Override Reason: Example text.; Mallampati Class: I; Rcri Score: 5; Stopbang Score: 5; Frailty Scale: 1; Fried Phenotype Score: 5; Fried Frailty Category: robust; Composite Risk: low; Recommendation: proceed; Clinician Notes: Example text.; Signed At: 2026-04-09T10:00:00+00:00"
       }
     },
     {

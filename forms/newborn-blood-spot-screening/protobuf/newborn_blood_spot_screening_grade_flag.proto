@@ -14,7 +14,14 @@ enum NewbornBloodSpotScreeningGradeFlagCategoryEnum {
   CATEGORY_CARRIER = 5;  // carrier
   CATEGORY_DECLINED = 6;  // declined
   CATEGORY_INCOMPLETE = 7;  // incomplete
-  CATEGORY_OTHER = 8;  // other
+  CATEGORY_REFERRAL = 8;  // Referral
+  CATEGORY_SAMPLE_QUALITY = 9;  // Sample quality
+  CATEGORY_TIMING = 10;  // Timing
+  CATEGORY_HAEMOGLOBINOPATHY = 11;  // Haemoglobinopathy
+  CATEGORY_CONSENT = 12;  // Consent
+  CATEGORY_FOLLOW_UP = 13;  // Follow-up
+  CATEGORY_DATA_VALIDITY = 14;  // Data validity
+  CATEGORY_OTHER = 15;  // other
 }
 
 enum NewbornBloodSpotScreeningGradeFlagPriorityEnum {

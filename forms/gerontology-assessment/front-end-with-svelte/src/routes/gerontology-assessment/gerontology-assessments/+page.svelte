@@ -46,7 +46,7 @@
       id: 'cfsScore',
       header: 'CFS',
       sortable: true,
-      format: fmt((v: number) => cfsScoreLabel(v))
+      format: (value) => (value === null ? 'Incomplete' : cfsScoreLabel(value as number))
     },
     {
       id: 'cognitiveStatus',
@@ -85,8 +85,8 @@
     <div>
       <h1 class="text-2xl font-bold text-base-content">Gerontology clinician dashboard</h1>
       <p class="mt-1 text-sm text-base-content/70">
-        Clinical Frailty Scale score, cognitive status and flagged issues for assessed patients,
-        computed by the shared engine. Select a row to open the assessment.
+        Clinical Frailty Scale score, cognitive status and flagged issues for assessed patients.
+        Select a row to open the assessment.
       </p>
     </div>
     <a
@@ -104,9 +104,10 @@
       <select class="select inline-block w-auto" bind:value={bandFilter}>
         <option value="">All</option>
         <option value="fit">Fit (CFS 1–3)</option>
-        <option value="vulnerable">Vulnerable (CFS 4)</option>
-        <option value="frail">Frail (CFS 5–6)</option>
-        <option value="severe">Severely frail (CFS 7–9)</option>
+        <option value="vulnerable">Very mild frailty (CFS 4)</option>
+        <option value="frail">Mild or moderate frailty (CFS 5–6)</option>
+        <option value="severe">Severe frailty or terminally ill (CFS 7–9)</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">

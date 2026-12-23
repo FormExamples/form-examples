@@ -4,6 +4,7 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
+    esasTotalText,
     severityBandLabel,
     severityBandColor,
     classifyIndividualSymptom,
@@ -70,10 +71,12 @@
   <main class="mx-16 px-4 py-6">
     <!-- ESAS-r severity banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {severityBandColor(result.severityBand)}">
-      <div class="text-3xl font-bold">{severityBandLabel(result.severityBand)} symptom burden</div>
+      <div class="text-3xl font-bold">
+        Symptom burden: {severityBandLabel(result.severityBand, result.provisional)}
+      </div>
       <div class="mt-2 flex flex-wrap justify-center gap-6 text-sm">
-        <span>ESAS-r total: {result.esasTotal} / 100</span>
-        <span>{result.answeredCount} / 10 symptoms scored</span>
+        <span>ESAS-r total: {esasTotalText(result.esasTotal, result.partialTotal)}</span>
+        <span>{result.answeredCount} / 9 symptoms scored</span>
         {#if result.individualFlags.length > 0}
           <span>{result.individualFlags.length} severe symptom(s)</span>
         {/if}

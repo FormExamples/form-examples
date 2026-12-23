@@ -24,13 +24,21 @@ export function copmPerformanceCategory(score: number): string {
   return 'Good performance';
 }
 
+/** A COPM score out of 10, or "Incomplete" while an activity is unrated. */
+export function copmScoreText(score: number | null): string {
+  return score === null ? 'Incomplete' : `${score}/10`;
+}
+
 /** COPM score label for display. */
-export function copmScoreLabel(score: number, type: 'Performance' | 'Satisfaction'): string {
-  return `COPM ${type} ${score}/10 - ${copmPerformanceCategory(score)}`;
+export function copmScoreLabel(score: number | null, type: 'Performance' | 'Satisfaction'): string {
+  return score === null
+    ? `COPM ${type} Incomplete`
+    : `COPM ${type} ${score}/10 - ${copmPerformanceCategory(score)}`;
 }
 
 /** COPM score colour class. */
-export function copmScoreColor(score: number): string {
+export function copmScoreColor(score: number | null): string {
+  if (score === null) return 'bg-base-300 text-base-content border-base-300';
   if (score > 7) return 'bg-success text-success-content border-success';
   if (score >= 5) return 'bg-warning text-warning-content border-warning';
   return 'bg-error text-error-content border-error';

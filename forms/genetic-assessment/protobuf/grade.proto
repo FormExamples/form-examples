@@ -7,9 +7,9 @@ package form_examples.genetic_assessment;
 
 enum GradeRiskLevelEnum {
   RISKLEVEL_UNSPECIFIED = 0;
-  RISKLEVEL_LOW = 1;  // low
-  RISKLEVEL_MODERATE = 2;  // moderate
-  RISKLEVEL_HIGH = 3;  // high
+  RISKLEVEL_LOW = 1;  // Low
+  RISKLEVEL_MODERATE = 2;  // Moderate
+  RISKLEVEL_HIGH = 3;  // High
 }
 
 message Grade {

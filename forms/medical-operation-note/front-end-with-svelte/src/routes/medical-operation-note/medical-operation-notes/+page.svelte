@@ -12,7 +12,7 @@
     (value: unknown, row: DataGridRow): string =>
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleOperationNoteRows } from '#lib/data/sample-reports.js';
-  import { compositeRiskLabel, clavienDindoLabel } from '#lib/engine/utils.js';
+  import { compositeRiskLabel, clavienDindoLabel, countsLabel } from '#lib/engine/utils.js';
 
   let riskFilter = $state('');
   let urgencyFilter = $state('');
@@ -20,7 +20,7 @@
   const rows = $derived(
     sampleOperationNoteRows.filter(
       (r) =>
-        (riskFilter === '' || r.compositeRisk === riskFilter) &&
+        (riskFilter === '' || (r.compositeRisk || 'incomplete') === riskFilter) &&
         (urgencyFilter === '' || r.urgency === urgencyFilter)
     )
   );
@@ -39,6 +39,7 @@
       id: 'compositeRisk',
       header: 'Composite risk',
       sortable: true,
+      emptyValue: 'Incomplete',
       format: fmt((v: string) => compositeRiskLabel(v as never))
     },
     {
@@ -57,7 +58,8 @@
     {
       id: 'countsAgreed',
       header: 'Counts',
-      format: fmt((v: boolean) => (v ? 'Agreed' : 'Discrepancy'))
+      emptyValue: 'Not confirmed',
+      format: fmt((v: 'yes' | 'no') => countsLabel(v))
     },
 
     {
@@ -117,6 +119,7 @@
         <option value="complicated">Complicated</option>
         <option value="high-risk">High-risk</option>
         <option value="critical">Critical</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">

@@ -2,6 +2,7 @@ import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
   acuityLabel,
+  acuityText,
   escalationStatusLabel,
   noteTypeLabel,
   priorityLabel,
@@ -42,7 +43,7 @@ export function buildPdfDocument(
         margin: [0, 0, 0, 6]
       },
       {
-        text: `Clinical acuity: ${acuityLabel(result.acuityBand)}${result.news2Total === null ? ' (NEWS2 not recorded)' : ` (NEWS2 ${result.news2Total})`}`,
+        text: `Clinical acuity: ${acuityText(result.acuityBand, result.acuityProvisional)}${result.news2Total === null ? ' (NEWS2 total not recorded)' : ` (NEWS2 ${result.news2Total})`}`,
         fontSize: 16,
         bold: true,
         alignment: 'center',

@@ -22,8 +22,8 @@
  * @typedef {'spouse-partner' | 'adult-child' | 'other-relative' | 'friend' | 'other' | ''} CarerRelationship
  * @typedef {'yes' | 'no' | ''} CarerCoResident
  * @typedef {'dementia' | 'chronic-illness' | 'disability' | 'other' | ''} RecipientCondition
- * @typedef {'little-or-none' | 'mild-to-moderate' | 'moderate-to-severe' | 'severe' | 'lower' | 'high'} Band
- * @typedef {'urgent' | 'high' | 'medium' | 'low'} Priority
+ * @typedef {'little-or-none' | 'mild-to-moderate' | 'moderate-to-severe' | 'severe' | 'lower' | 'high' | ''} Band
+ * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
 /**
@@ -116,9 +116,11 @@
 /**
  * @typedef {Object} GradingResult
  * @property {(number | null)[]} itemRatings - twenty-two entries, each 0..4 or null
- * @property {number} totalScore     - 0..88 (ZBI-22) or 0..48 (ZBI-12)
+ * @property {number} answeredTotal  - sum of the answered active items
+ * @property {number | null} totalScore - 0..88 (ZBI-22) or 0..48 (ZBI-12); null while an item is blank
  * @property {88 | 48} maxScore
- * @property {Band} burdenBand
+ * @property {Band} burdenBand       - '' while withheld
+ * @property {boolean} provisional   - the band is the lowest still possible
  * @property {FiredItem[]} firedItems
  * @property {FlaggedIssue[]} flaggedIssues
  * @property {string} timestamp
@@ -159,16 +161,23 @@ function emptyAssessment() {
   };
 }
 
+/** The total for display. A partly answered form has no total. */
+function totalLabel(grade) {
+  if (grade.totalScore !== null) return `${grade.totalScore} of ${grade.maxScore}`;
+  return grade.provisional ? `At least ${grade.answeredTotal} of ${grade.maxScore}` : 'No total';
+}
+
 /** Interpretation-band label for display. */
-function bandLabel(band) {
+function bandLabel(band, provisional = false) {
+  if (provisional) return `At least: ${bandLabel(band)}`;
   switch (band) {
     case 'little-or-none': return 'Little or no burden (0-21)';
     case 'mild-to-moderate': return 'Mild to moderate burden (22-40)';
     case 'moderate-to-severe': return 'Moderate to severe burden (41-60)';
     case 'severe': return 'Severe burden (61-88)';
     case 'lower': return 'Lower burden (0-16)';
-    case 'high': return 'High burden (≥ 17)';
-    default: return '';
+    case 'high': return 'High burden (17-48)';
+    default: return 'Incomplete';
   }
 }
 
@@ -244,7 +253,6 @@ function recipientConditionLabel(cond) {
 /** Flag-priority label. */
 function priorityLabel(priority) {
   switch (priority) {
-    case 'urgent': return 'URGENT';
     case 'high': return 'HIGH';
     case 'medium': return 'MEDIUM';
     case 'low': return 'LOW';
@@ -252,4 +260,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, bandLabel, bandClass, practitionerRoleLabel, careSettingLabel, instrumentFormLabel, carerRelationshipLabel, recipientConditionLabel, priorityLabel };
+export { emptyAssessment, totalLabel, bandLabel, bandClass, practitionerRoleLabel, careSettingLabel, instrumentFormLabel, carerRelationshipLabel, recipientConditionLabel, priorityLabel };

@@ -1,6 +1,6 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { calculateREBA } from './reba-grader.js';
-import { emptyAssessment, rebaActionLevel, rebaRiskClass, rebaRiskLevel } from './types.js';
+import { emptyAssessment, rebaResultAction, rebaResultLabel, rebaRiskClass } from './types.js';
 
 // Ergonomic Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -632,24 +632,35 @@ function renderStep3() {
     ]
   }));
 
-  // Optional clinician-input REBA regional scores.
+  // The REBA regional scores: the published method needs all six.
   const scoreBox = document.createElement('div');
   scoreBox.className = 'reba-scores-box';
-  scoreBox.innerHTML = '<h3>REBA Regional Scores (optional clinician input)</h3>';
+  scoreBox.innerHTML = `
+    <h3>REBA Regional Scores</h3>
+    <p class="muted">Score each region from the REBA worksheet for the posture being assessed. REBA needs all six.</p>
+    <ul>
+      <li><strong>Neck (1 to 3):</strong> up to 20° flexion 1; more than 20° flexion, or extension, 2. Add 1 if twisted or side-bending.</li>
+      <li><strong>Trunk (1 to 5):</strong> upright 1; up to 20° flexion or extension 2; 20 to 60° flexion, or more than 20° extension, 3; more than 60° flexion 4. Add 1 if twisted or side-bending.</li>
+      <li><strong>Legs (1 to 4):</strong> weight on both legs, walking or sitting 1; weight on one leg, or unstable, 2. If not sitting, add 1 for knees bent 30 to 60°, or 2 for more than 60°.</li>
+      <li><strong>Upper arm (1 to 6):</strong> from 20° extension to 20° flexion 1; more than 20° extension, or 20 to 45° flexion, 2; 45 to 90° flexion 3; more than 90° flexion 4. Add 1 if abducted or rotated, and 1 if the shoulder is raised. Take off 1 if the arm is supported.</li>
+      <li><strong>Lower arm (1 to 2):</strong> elbow bent 60 to 100° 1; less or more 2.</li>
+      <li><strong>Wrist (1 to 3):</strong> within 15° of straight 1; more than 15° 2. Add 1 if deviated or twisted.</li>
+    </ul>
+  `;
 
   const row1 = document.createElement('div');
   row1.className = 'three-col';
   row1.appendChild(textInput({
     label: 'Neck Score', section: 'postureAssessment', field: 'neckScore',
-    type: 'number', min: 1, max: 6
+    type: 'number', min: 1, max: 3, step: 1
   }));
   row1.appendChild(textInput({
     label: 'Trunk Score', section: 'postureAssessment', field: 'trunkScore',
-    type: 'number', min: 1, max: 6
+    type: 'number', min: 1, max: 5, step: 1
   }));
   row1.appendChild(textInput({
     label: 'Leg Score', section: 'postureAssessment', field: 'legScore',
-    type: 'number', min: 1, max: 4
+    type: 'number', min: 1, max: 4, step: 1
   }));
   scoreBox.appendChild(row1);
 
@@ -657,15 +668,15 @@ function renderStep3() {
   row2.className = 'three-col';
   row2.appendChild(textInput({
     label: 'Upper Arm Score', section: 'postureAssessment', field: 'upperArmScore',
-    type: 'number', min: 1, max: 6
+    type: 'number', min: 1, max: 6, step: 1
   }));
   row2.appendChild(textInput({
     label: 'Lower Arm Score', section: 'postureAssessment', field: 'lowerArmScore',
-    type: 'number', min: 1, max: 3
+    type: 'number', min: 1, max: 2, step: 1
   }));
   row2.appendChild(textInput({
     label: 'Wrist Score', section: 'postureAssessment', field: 'wristScore',
-    type: 'number', min: 1, max: 4
+    type: 'number', min: 1, max: 3, step: 1
   }));
   scoreBox.appendChild(row2);
 
@@ -731,6 +742,20 @@ function renderStep4() {
     type: 'number', min: 0, max: 3600, unit: 's'
   }));
 
+  // The three REBA activity questions.
+  card.appendChild(radioGroup({
+    label: 'Is any body part held still for longer than 1 minute?',
+    section: 'repetitiveTasks', field: 'staticPosture', options: yesNo
+  }));
+  card.appendChild(radioGroup({
+    label: 'Are small-range actions repeated more than 4 times a minute (not walking)?',
+    section: 'repetitiveTasks', field: 'repeatedSmallMovements', options: yesNo
+  }));
+  card.appendChild(radioGroup({
+    label: 'Does the action cause rapid large changes in posture, or an unstable base?',
+    section: 'repetitiveTasks', field: 'rapidPostureChange', options: yesNo
+  }));
+
   return card;
 }
 
@@ -763,6 +788,22 @@ function renderStep5() {
     type: 'number', min: 0, max: 500, unit: 'm'
   }));
   card.appendChild(grid);
+
+  card.appendChild(radioGroup({
+    label: 'Is there shock, or a rapid build-up of force?',
+    section: 'manualHandling', field: 'shockForce', options: yesNo
+  }));
+
+  card.appendChild(selectInput({
+    label: 'Coupling (grip on the load or tool)',
+    section: 'manualHandling', field: 'couplingQuality',
+    options: [
+      { value: 'good', label: 'Good: a well-fitting handle and a mid-range power grip' },
+      { value: 'fair', label: 'Fair: hand hold acceptable but not ideal, or held with another body part' },
+      { value: 'poor', label: 'Poor: hand hold not acceptable, although possible' },
+      { value: 'unacceptable', label: 'Unacceptable: awkward or unsafe grip, or no handles' }
+    ]
+  }));
 
   card.appendChild(selectInput({
     label: 'Push/pull forces required',
@@ -1194,7 +1235,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { rebaScore, riskLevel, firedRules, additionalFlags, timestamp } = lastResult;
+  const { riskLevel, firedRules, additionalFlags, timestamp } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1215,12 +1256,12 @@ function renderReport() {
       <th scope="row">${esc(r.id)}</th>
       <td>${esc(r.system)}</td>
       <td>${esc(r.description)}</td>
-      <td class="num">+${r.score}</td>
+      <td class="num">${r.score}</td>
     </tr>
   `).join('');
 
   const firedTable = firedRules.length === 0
-    ? `<p class="muted">No rules fired — minimal ergonomic risk detected.</p>`
+    ? `<p class="muted">No REBA inputs recorded.</p>`
     : `
       <table class="subscales">
         <thead>
@@ -1244,12 +1285,11 @@ function renderReport() {
 
       <h3>REBA Score</h3>
       <p class="reba-summary">
-        <span class="reba-score-badge ${rebaRiskClass(rebaScore)}">${rebaScore} / 15</span>
-        <span class="risk-level">${esc(riskLevel)}</span>
+        <span class="reba-score-badge ${rebaRiskClass(riskLevel)}">${esc(rebaResultLabel(lastResult))}</span>
       </p>
-      <p class="muted">${esc(rebaActionLevel(rebaScore))}.</p>
+      <p class="muted">${esc(rebaResultAction(lastResult))}.</p>
 
-      <h3>Fired rules</h3>
+      <h3>REBA working</h3>
       ${firedTable}
 
       <h3>Flagged Issues</h3>
@@ -1268,12 +1308,9 @@ function renderReport() {
 function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
-  const { rebaScore, riskLevel, firedRules } = calculateREBA(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    rebaScore,
-    riskLevel,
-    firedRules,
+    ...calculateREBA(state),
     additionalFlags,
     timestamp: new Date().toISOString()
   };

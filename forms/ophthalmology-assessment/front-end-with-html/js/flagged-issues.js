@@ -1,3 +1,5 @@
+import { unansweredVisionItems } from './va-rules.js';
+
 // Flagged-issue detection. Mirrors `src/lib/engine/flagged-issues.ts`.
 // Independent of the VA grade, this module raises additional safety-critical
 // alerts: sudden onset, raised IOP, RAPD, retinal detachment markers,
@@ -208,6 +210,16 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-AC-001',
       category: 'Anterior Segment',
       message: `Anterior chamber abnormality: ${data.anteriorSegment.anteriorChamberDetails || 'details not specified'}`,
+      priority: 'medium'
+    });
+  }
+
+  const unanswered = unansweredVisionItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Not yet answered: ${unanswered.join(', ')}. A normal grade is not given until these are answered.`,
       priority: 'medium'
     });
   }

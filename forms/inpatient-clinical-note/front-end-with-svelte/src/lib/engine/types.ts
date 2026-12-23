@@ -306,10 +306,12 @@ export interface GradingResult {
   status: CompletenessStatus;
   completenessPercent: number;
   /** Final band, after any author override. */
-  acuityBand: AcuityBand;
-  /** What the acuity engine computed, retained for audit. */
-  computedAcuityBand: AcuityBand;
+  acuityBand: AcuityBand | '';
+  /** What the acuity engine computed, retained for audit; '' while "stable" is withheld. */
+  computedAcuityBand: AcuityBand | '';
   acuityOverridden: boolean;
+  /** A scored item is missing, so the band could still rise. */
+  acuityProvisional: boolean;
   /** The total the band was computed from: entered wins over derived. */
   news2Total: number | null;
   news2DerivedTotal: number | null;

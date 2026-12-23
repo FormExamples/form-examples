@@ -247,7 +247,7 @@ function renderTableBody() {
       <td class="data-table-td">${esc(row.department)}</td>
       <td class="data-table-td">${esc(row.claimTitle)}</td>
       <td class="data-table-td"><span class="numeric-cell">${esc(Number(row.total).toFixed(2))}</span></td>
-      <td class="data-table-td"><span class="band-badge ${complianceClass(row.complianceBand)}">${esc(titleCase(row.complianceBand))}</span></td>
+      <td class="data-table-td"><span class="band-badge ${complianceClass(row.complianceBand)}">${esc(titleCase(row.complianceBand || 'incomplete'))}</span></td>
       <td class="data-table-td"><span class="tier-badge ${approvalClass(row.approvalTier)}">${esc(titleCase(row.approvalTier))}</span></td>
       <td class="data-table-td"><span class="numeric-cell">${esc(row.completenessPercent)}%</span></td>
       <td class="data-table-td"><span class="band-badge ${recommendationClass(row.recommendation)}">${esc(titleCase(row.recommendation))}</span></td>

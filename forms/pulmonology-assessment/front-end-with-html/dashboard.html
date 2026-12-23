@@ -111,6 +111,12 @@
     </div>
   </header>
 
+  <aside class="clinical-use-notice" aria-label="Important notice">
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not
+    enter real patient or personal data.
+  </aside>
+
   <main>
     <!-- Status banner: shown when backend fetch fails and we fall back -->
     <div
@@ -148,16 +154,18 @@
             <option value="2">GOLD II</option>
             <option value="3">GOLD III</option>
             <option value="4">GOLD IV</option>
+            <option value="none">Not graded</option>
           </select>
         </div>
 
         <div class="filter-field">
-          <label for="filter-abcd">ABCD Group</label>
+          <label for="filter-abcd">A/B/E Group</label>
           <select id="filter-abcd" class="select">
             <option value="">All groups</option>
             <option value="A">Group A</option>
             <option value="B">Group B</option>
             <option value="E">Group E</option>
+            <option value="none">Not graded</option>
           </select>
         </div>
 

@@ -19,8 +19,10 @@ import { detectAdditionalFlags } from './flagged-issues';
  * from the answered count.
  */
 export function gradeESAS(data: AssessmentData): {
-  esasTotal: number;
-  severityBand: SeverityBand;
+  esasTotal: number | null;
+  partialTotal: number;
+  severityBand: SeverityBand | '';
+  provisional: boolean;
   answeredCount: number;
   firedRules: FiredRule[];
   individualFlags: IndividualFlag[];
@@ -47,8 +49,11 @@ export function gradeESAS(data: AssessmentData): {
       const raw = data.esasrSymptoms[rule.symptomKey];
       const answered = raw !== null && raw !== undefined;
       if (answered) {
-        answeredCount += 1;
-        total += score;
+        // The total is the nine named symptoms. "Other" is optional and not part of it.
+        if (rule.symptomKey !== 'other') {
+          answeredCount += 1;
+          total += score;
+        }
         firedRules.push({
           id: rule.id,
           category: rule.category,
@@ -75,9 +80,21 @@ export function gradeESAS(data: AssessmentData): {
     }
   }
 
-  const severityBand = classifyESASTotal(total);
+  // A missing symptom can only add to the total: severe is final, mild and moderate are
+  // minimums, and none is withheld.
+  const complete = answeredCount === ESAS_ITEMS.length - 1;
+  const band = classifyESASTotal(total);
+  const severityBand: SeverityBand | '' = !complete && band === 'none' ? '' : band;
 
-  return { esasTotal: total, severityBand, answeredCount, firedRules, individualFlags };
+  return {
+    esasTotal: complete ? total : null,
+    partialTotal: total,
+    severityBand,
+    provisional: !complete && (severityBand === 'mild' || severityBand === 'moderate'),
+    answeredCount,
+    firedRules,
+    individualFlags
+  };
 }
 
 /**

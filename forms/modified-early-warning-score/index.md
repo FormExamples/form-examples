@@ -60,6 +60,11 @@ aggregate is 14 (systolic BP 3 + heart rate 3 + respiratory rate 3 + temperature
 | 2–4 | Medium | Increase observation frequency; inform the nurse in charge; consider medical review. |
 | ≥ 5 | High | Urgent medical review; consider critical-care outreach and continuous monitoring. |
 
+**Incomplete observations.** A parameter that has not been recorded is not a
+normal one. The low band is given only when all five are recorded; until then the
+result reads "Incomplete". A total that already reaches the medium or high band is
+shown as provisional ("At least"), and the red flags do not wait.
+
 **Single-parameter trigger.** Any single parameter scoring **3** is itself a
 trigger for urgent medical review, regardless of the aggregate — a patient can
 be critically unwell on one axis while the total remains modest.

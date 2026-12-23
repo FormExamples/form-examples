@@ -1,4 +1,5 @@
-export type RiskCategory = 'draft' | 'low' | 'moderate' | 'high' | 'veryHigh';
+/** `''` while the assessment is incomplete, or when the score does not apply. */
+export type RiskCategory = '' | 'low' | 'moderate' | 'high' | 'veryHigh';
 
 // Step 1: Patient Demographics
 export interface PatientDemographics {
@@ -144,8 +145,21 @@ export interface AdditionalFlag {
   priority: string; // "high" | "medium" | "low"
 }
 
-export interface GradingResult {
+/** What SCORE2-Diabetes and the ESC 2023 categories give. */
+export interface Score2DiabetesEstimate {
   riskCategory: RiskCategory;
+  /** The category is the lowest still possible: some inputs are unanswered. */
+  provisional: boolean;
+  /** Null when incomplete, not applicable, or very high without a score. */
+  tenYearRiskPercent: number | null;
+  /** Findings that make the category very high without a score. */
+  veryHighReasons: string[];
+  missingItems: string[];
+  /** Why the score does not apply to this patient, in words. */
+  notApplicable: string[];
+}
+
+export interface GradingResult extends Score2DiabetesEstimate {
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

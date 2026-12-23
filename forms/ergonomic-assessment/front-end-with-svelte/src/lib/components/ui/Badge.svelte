@@ -1,14 +1,15 @@
 <script lang="ts">
-  import { rebaScoreLabel, rebaScoreColor } from '#lib/engine/utils.js';
+  import { rebaResultLabel, rebaRiskColor } from '#lib/engine/utils.js';
+  import type { RebaResult } from '#lib/engine/types.js';
 
   let {
-    score
+    result
   }: {
-    score: number;
+    result: RebaResult;
   } = $props();
 
-  const colorClass = $derived(rebaScoreColor(score));
-  const label = $derived(rebaScoreLabel(score));
+  const colorClass = $derived(rebaRiskColor(result.riskLevel));
+  const label = $derived(rebaResultLabel(result));
 </script>
 
 <span class="inline-block rounded-full border px-4 py-1.5 text-sm font-bold {colorClass}">

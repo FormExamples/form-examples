@@ -1,5 +1,6 @@
 import { detectFlags } from './flags.js';
 import { scoreAppropriateness, scoreCompleteness, scoreRisk, scoreUrgency } from './rules.js';
+import { screenAction, screenBand, unansweredFlag, unansweredQuestions } from './unanswered.js';
 
 // Four-axis grader for the Cystoscopy Test Request.
 //
@@ -64,18 +65,26 @@ function calculateGrade(data) {
 
   // Axis D — pre-procedure risk.
   const risk = scoreRisk(data);
-  for (const r of risk.firedRules) firedRules.push(r);
+  const missing = unansweredQuestions(data);
+  const screen = screenBand(risk.band, risk.firedRules, missing);
+  for (const r of screen.firedRules) firedRules.push(r);
 
-  const recommendation = deriveRecommendation(
+  const derived = deriveRecommendation(
     appr.band,
-    risk.band,
+    screen.band,
     completeness.percent,
     urgency.twoWeekWaitEligible
   );
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = appr.band === '';
+  const recommendation =
+    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(data, {
     twoWeekWaitEligible: urgency.twoWeekWaitEligible
   });
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore: appr.score,
@@ -84,8 +93,9 @@ function calculateGrade(data) {
     targetTimeframe: urgency.targetTimeframe,
     twoWeekWaitEligible: urgency.twoWeekWaitEligible,
     completenessPercent: completeness.percent,
-    riskBand: risk.band,
-    anticoagulantAction: risk.anticoagulantAction,
+    riskBand: screen.band,
+    provisional: screen.provisional,
+    anticoagulantAction: screenAction(data, risk.anticoagulantAction, missing),
     recommendation,
     recommendationLabel: RECOMMENDATION_LABELS[recommendation] || recommendation,
     firedRules,

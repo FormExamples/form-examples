@@ -109,6 +109,8 @@ export interface NIHSSRuleDefinition {
   id: string;
   itemNumber: number;
   domain: string;
+  /** short name used when the item is missing */
+  name: string;
   text: string;
   maxScore: number;
 }
@@ -128,8 +130,12 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  nihssScore: number;
+  /** a minimum when incomplete; null = withheld (Incomplete) */
+  nihssScore: number | null;
+  /** a minimum when incomplete; '' = withheld (Incomplete) */
   nihssCategory: string;
+  complete: boolean;
+  missingItems: string[];
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

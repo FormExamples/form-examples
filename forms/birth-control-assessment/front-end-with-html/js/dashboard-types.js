@@ -9,7 +9,8 @@
  * UK MEC category labels — match the strings emitted by the scoring
  * engine. Used both as filter values and as the badge label.
  *
- * @typedef {'UK MEC 1' | 'UK MEC 2' | 'UK MEC 3' | 'UK MEC 4'} MecCategory
+ * @typedef {'UK MEC 1' | 'UK MEC 2' | 'UK MEC 3' | 'UK MEC 4' | ''} MecCategory
+ *   '' when unanswered questions withhold the category
  */
 
 /**

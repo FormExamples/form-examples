@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Modified Early Warning Score grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Aggregate Score: 5; Systolic Blood Pressure Score: 5; Heart Rate Score: 5; Respiratory Rate Score: 5; Temperature Score: 5; Avpu Score: 5; Single Parameter Trigger: yes; Risk Band: low; Monitoring Frequency: twice daily"
+  "summary": "Aggregate Score: 5; Systolic Blood Pressure Score: 5; Heart Rate Score: 5; Respiratory Rate Score: 5; Temperature Score: 5; Avpu Score: 5; Single Parameter Trigger: yes; Risk Band: low; Monitoring Frequency: twice daily"
 }

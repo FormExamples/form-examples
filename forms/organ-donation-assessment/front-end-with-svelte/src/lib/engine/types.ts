@@ -10,9 +10,9 @@ export type CompatibilityResult = 'compatible' | 'incompatible' | 'pending' | ''
 export type NormalAbnormal = 'normal' | 'abnormal' | 'pending' | '';
 
 /** Final donor eligibility classification. */
-export type Eligibility = 'suitable' | 'conditionally-suitable' | 'unsuitable';
+export type Eligibility = 'suitable' | 'conditionally-suitable' | 'unsuitable' | '';
 /** Donor risk classification. */
-export type RiskLevel = 'low' | 'moderate' | 'high' | 'critical';
+export type RiskLevel = 'low' | 'moderate' | 'high' | 'critical' | '';
 
 export interface Demographics {
   firstName: string;
@@ -225,6 +225,8 @@ export interface GradingResult {
   eligibility: Eligibility;
   suggestedEligibility: Eligibility;
   riskLevel: RiskLevel;
+  /** True while an unanswered question could still make the result worse. */
+  provisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

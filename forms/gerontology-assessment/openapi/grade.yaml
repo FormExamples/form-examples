@@ -315,23 +315,23 @@ components:
           format: uuid
           description: Foreign key to the assessment table.
         cfs_score:
-          type: integer
+          type: [integer, 'null']
           format: int32
-          description: Clinical Frailty Scale score (1-9).
+          description: Clinical Frailty Scale score (1-9). Null while an answer it needs is missing.
         cfs_category:
           type: string
           enum:
             - very-fit
-            - well
+            - fit
             - managing-well
-            - vulnerable
-            - mildly-frail
-            - moderately-frail
-            - severely-frail
-            - very-severely-frail
+            - living-with-very-mild-frailty
+            - living-with-mild-frailty
+            - living-with-moderate-frailty
+            - living-with-severe-frailty
+            - living-with-very-severe-frailty
             - terminally-ill
             - ""
-          description: "CFS category: very-fit, well, managing-well, vulnerable, mildly-frail, moderately-frail, severely-frail, very-severely-frail, terminally-ill, or empty string."
+          description: "CFS category, as named in version 2.0 of the scale: very-fit, fit, managing-well, living-with-very-mild-frailty, living-with-mild-frailty, living-with-moderate-frailty, living-with-severe-frailty, living-with-very-severe-frailty, terminally-ill, or empty string."
         functional_domain_score:
           type: [integer, 'null']
           format: int32
@@ -360,7 +360,6 @@ components:
         - created_at
         - updated_at
         - assessment_id
-        - cfs_score
         - cfs_category
         - graded_at
       description: Computed Clinical Frailty Scale result. CFS 1 = Very fit, 4 = Vulnerable, 7 = Severely frail, 9 = Terminally ill. One-to-one child of assessment.

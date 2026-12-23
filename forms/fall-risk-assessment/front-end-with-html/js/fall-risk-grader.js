@@ -51,8 +51,10 @@ function mfsOptionLabel(item, score) {
  *
  * @param {AssessmentData} data
  * @returns {{
- *   mfsScore: number,
+ *   mfsScore: number | null,
+ *   partialScore: number,
  *   severity: Severity,
+ *   provisional: boolean,
  *   criticalOverride: boolean,
  *   criticalReasons: string[],
  *   answeredCount: number,
@@ -62,14 +64,14 @@ function mfsOptionLabel(item, score) {
 function gradeFallRisk(data) {
   /** @type {FiredRule[]} */
   const firedRules = [];
-  let mfsScore = 0;
+  let partialScore = 0;
   let answeredCount = 0;
 
   for (const item of mfsItems) {
     const value = data.mfs ? data.mfs[item.field] : null;
     if (value !== null && value !== undefined) {
       answeredCount++;
-      mfsScore += value;
+      partialScore += value;
       firedRules.push({
         id: item.id,
         category: item.label,
@@ -79,7 +81,7 @@ function gradeFallRisk(data) {
     }
   }
 
-  const baseSeverity = classifyMfsScore(mfsScore);
+  const baseSeverity = classifyMfsScore(partialScore);
 
   /** @type {string[]} */
   const criticalReasons = [];
@@ -89,17 +91,25 @@ function gradeFallRisk(data) {
   if (ancillaryRules.isAnticoagulated(data)) {
     criticalReasons.push('Anticoagulated patient');
   }
-  if (mfsScore >= 75) {
-    criticalReasons.push(`MFS ${mfsScore} (>= 75)`);
+  if (partialScore >= 75) {
+    criticalReasons.push(`MFS ${partialScore} (>= 75)`);
   }
 
   const criticalOverride = criticalReasons.length > 0;
-  /** @type {Severity} */
-  const severity = criticalOverride ? 'critical' : baseSeverity;
+
+  // Missing answers can only raise the severity: critical is final, moderate and high are
+  // minimums, and low is withheld.
+  const missing = ancillaryRules.missingAnswers(data);
+  const complete = missing.length === 0;
+  let severity = criticalOverride ? 'critical' : baseSeverity;
+  if (severity === 'low' && !complete) severity = '';
+  const provisional = !complete && severity !== '' && severity !== 'critical';
 
   return {
-    mfsScore,
+    mfsScore: answeredCount === mfsItems.length ? partialScore : null,
+    partialScore,
     severity,
+    provisional,
     criticalOverride,
     criticalReasons,
     answeredCount,

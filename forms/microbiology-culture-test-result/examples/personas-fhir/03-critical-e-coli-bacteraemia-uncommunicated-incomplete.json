@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:microbiology-culture-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:microbiology-culture-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -932,10 +920,57 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:80ddebf5-bdd2-56fd-8a96-18503218d62e",
+      "fullUrl": "urn:uuid:cbb1ffc5-f28b-51cf-8c28-d5f2e6665355",
       "resource": {
         "resourceType": "DetectedIssue",
-        "id": "80ddebf5-bdd2-56fd-8a96-18503218d62e",
+        "id": "cbb1ffc5-f28b-51cf-8c28-d5f2e6665355",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:microbiology-culture-test-result",
+                "code": "grading-additional-flag",
+                "display": "other"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:microbiology-culture-test-result:flags",
+              "code": "F-INCOMPLETE-REPORT-001",
+              "display": "other"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:a002270f-f0cb-578a-9bd9-30ba729aa66f"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Report incomplete. Not recorded: impression.",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:50656ec5-9002-5276-bacd-790a2802b63f",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "50656ec5-9002-5276-bacd-790a2802b63f",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
@@ -979,10 +1014,10 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:73da0c82-bdab-5bff-bfe1-3f632e77ce6f",
+      "fullUrl": "urn:uuid:82312704-6f83-5811-bead-e1f4bd3332af",
       "resource": {
         "resourceType": "DetectedIssue",
-        "id": "73da0c82-bdab-5bff-bfe1-3f632e77ce6f",
+        "id": "82312704-6f83-5811-bead-e1f4bd3332af",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/StructureDefinition/DetectedIssue"

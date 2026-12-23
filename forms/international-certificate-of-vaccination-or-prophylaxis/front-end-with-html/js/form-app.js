@@ -1,4 +1,7 @@
+import { emptyCertificate } from './types.js';
 import { validateCertificate } from './validator.js';
+
+const STATUS_LABELS = { valid: 'Valid', invalid: 'Invalid', incomplete: 'Incomplete' };
 
 (() => {
   'use strict';
@@ -58,7 +61,11 @@ import { validateCertificate } from './validator.js';
   for (const [name, value] of Object.entries(state.data)) {
     const el = wizard.elements.namedItem(name);
     if (!el) continue;
-    if (el.type === 'checkbox') {
+    if (el.type === 'file') {
+      // A browser never refills a file input, so the picture must be chosen
+      // again: an old file name must not count as a signature or a stamp.
+      state.data[name] = '';
+    } else if (el.type === 'checkbox') {
       el.checked = value === 'yes' || value === true;
     } else {
       el.value = value ?? '';
@@ -68,10 +75,17 @@ import { validateCertificate } from './validator.js';
   wizard.addEventListener('input', (event) => {
     const el = event.target;
     if (!el.name) return;
-    state.data[el.name] = el.type === 'checkbox' ? (el.checked ? 'yes' : '') : el.value;
+    state.data[el.name] = fieldValue(el);
     saveState();
     if (state.step === TOTAL_STEPS) renderSummary();
   });
+
+  function fieldValue(el) {
+    if (el.type === 'checkbox') return el.checked ? 'yes' : '';
+    if (el.type === 'file') return el.files[0] ? el.files[0].name : '';
+    if (el.type === 'number') return el.value === '' ? null : Number(el.value);
+    return el.value;
+  }
 
   prev.addEventListener('click', () => setStep(state.step - 1));
   next.addEventListener('click', () => setStep(state.step + 1));
@@ -110,7 +124,9 @@ import { validateCertificate } from './validator.js';
   }
 
   function renderSummary() {
-    const { firedRules } = validateCertificate(state.data);
+    const data = { ...emptyCertificate(), ...state.data };
+    const report = validateCertificate(data);
+    const { firedRules } = report;
     firedRulesList.innerHTML = '';
     for (const r of firedRules) {
       const li = document.createElement('li');
@@ -120,13 +136,14 @@ import { validateCertificate } from './validator.js';
     }
     if (firedRules.length === 0) {
       const li = document.createElement('li');
-      li.textContent = 'All checks passed.';
+      li.textContent = 'All checks passed. Certificate is valid.';
       firedRulesList.appendChild(li);
     }
 
-    const d = state.data;
+    const d = data;
     preview.innerHTML = `
       <h2>International Certificate of Vaccination or Prophylaxis</h2>
+      <p><strong>Validation status:</strong> ${STATUS_LABELS[report.validityStatus]}</p>
       <p><strong>Vaccinee:</strong> ${escape(d.patientGivenNames)} ${escape(d.patientSurname)}
          (DOB ${escape(d.patientBirthDate)}, ${escape(d.patientSex)},
          nationality ${escape(d.patientNationalityAlpha3)})</p>
@@ -140,8 +157,9 @@ import { validateCertificate } from './validator.js';
       <p><strong>Vaccine:</strong> ${escape(d.entryVaccineName)} —
          manufacturer ${escape(d.entryManufacturer)}, batch ${escape(d.entryBatchNumber)}</p>
       <p><strong>Date of vaccination:</strong> ${escape(d.entryVaccinationDate)}</p>
-      <p><strong>Validity:</strong> ${escape(d.entryValidityStartsOn)} →
-         ${d.entryValidityIsLifetime === 'yes' ? 'lifetime' : escape(d.entryValidityEndsOn)}</p>
+      <p><strong>Validity:</strong> ${escape(report.validFrom || 'not recorded')} →
+         ${escape(report.validUntil || 'not recorded')}</p>
+      <p><strong>Clinician signature:</strong> ${d.entryClinicianSignature ? 'recorded' : 'MISSING'}</p>
       ${d.medicalWaiver === 'yes' ? `<p><strong>Medical waiver:</strong> ${escape(d.medicalWaiverReason)}</p>` : ''}
       <p><strong>Electronic signature:</strong> ${escape(d.electronicSignature)}</p>
     `;

@@ -1,9 +1,9 @@
 import { calculateHealthScreening } from './composite-grader.js';
 import {
-  RISK_BAND_LABELS,
   PARQ_CLEARANCE_LABELS,
-  AUDIT_C_BAND_LABELS,
-  RECOMMENDATION_LABELS,
+  auditCDisplay,
+  recommendationDisplay,
+  riskBandDisplay,
   emptyQuestionnaire,
   labelFor
 } from './types.js';
@@ -670,9 +670,9 @@ function updateDerived() {
     summaryEl.innerHTML = `
       <dl class="summary-dl">
         <div><dt>PAR-Q+ clearance</dt><dd>${preview.parqPlusClearance ? esc(labelFor(PARQ_CLEARANCE_LABELS, preview.parqPlusClearance)) : '—'}</dd></div>
-        <div><dt>AUDIT-C</dt><dd>${preview.auditCScore === null ? '—' : `${preview.auditCScore} / 12`}${preview.auditCBand ? ` — ${esc(labelFor(AUDIT_C_BAND_LABELS, preview.auditCBand))}` : ''}</dd></div>
-        <div><dt>Computed risk band</dt><dd>${preview.isPaediatric ? 'Not scored — paediatric' : esc(labelFor(RISK_BAND_LABELS, preview.computedRiskBand || 'low'))}</dd></div>
-        <div><dt>Computed recommendation</dt><dd>${esc(labelFor(RECOMMENDATION_LABELS, preview.computedRecommendation || 'clear-to-proceed'))}</dd></div>
+        <div><dt>AUDIT-C</dt><dd>${esc(auditCDisplay(preview))}</dd></div>
+        <div><dt>Computed risk band</dt><dd>${esc(riskBandDisplay(preview, preview.computedRiskBand))}</dd></div>
+        <div><dt>Computed recommendation</dt><dd>${esc(recommendationDisplay(preview.computedRecommendation))}</dd></div>
       </dl>
       ${preview.flags.length > 0 ? `<div class="alert" data-type="warning" role="alert">${preview.flags.length} safety flag${preview.flags.length === 1 ? '' : 's'} raised. Flags are never suppressed by an override.</div>` : ''}
     `;
@@ -964,8 +964,8 @@ function renderReport() {
     ? `
       <div class="alert" data-type="warning" role="alert">
         <strong>Assessor override.</strong>
-        Computed risk band was <strong>${esc(titleCase(r.computedRiskBand))}</strong>;
-        the assessor recorded <strong>${esc(titleCase(r.finalRiskBand))}</strong>.
+        Computed risk band was <strong>${esc(riskBandDisplay(r, r.computedRiskBand))}</strong>;
+        the assessor recorded <strong>${esc(riskBandDisplay(r, r.finalRiskBand))}</strong>.
         Reason: ${esc(r.overrideReason || 'not stated')}.
         Safety flags below are unaffected by the override.
       </div>
@@ -984,15 +984,15 @@ function renderReport() {
     ${overrideBlock}
 
     <div class="recommendation-banner">
-      <span class="band-badge band-${esc(r.finalRiskBand)}">${r.isPaediatric ? 'Not scored — paediatric' : esc(labelFor(RISK_BAND_LABELS, r.finalRiskBand || 'low'))}</span>
-      <span class="band-badge rec-${esc(r.finalRecommendation)}">${esc(labelFor(RECOMMENDATION_LABELS, r.finalRecommendation || 'clear-to-proceed'))}</span>
+      <span class="band-badge band-${esc(r.finalRiskBand)}">${esc(riskBandDisplay(r, r.finalRiskBand))}</span>
+      <span class="band-badge rec-${esc(r.finalRecommendation)}">${esc(recommendationDisplay(r.finalRecommendation))}</span>
     </div>
 
     <h3>PAR-Q+ — Physical Activity Readiness Questionnaire</h3>
     <p>${r.parqPlusClearance ? esc(labelFor(PARQ_CLEARANCE_LABELS, r.parqPlusClearance)) : 'Not completed'}</p>
 
     <h3>AUDIT-C — Alcohol Use Screen</h3>
-    <p>${r.auditCScore === null ? 'Not completed' : `${r.auditCScore} / 12`}${r.auditCBand ? ` — ${esc(labelFor(AUDIT_C_BAND_LABELS, r.auditCBand))}` : ''}</p>
+    <p>${esc(auditCDisplay(r))}</p>
 
     <h3>Fired rules</h3>
     ${firedTable}

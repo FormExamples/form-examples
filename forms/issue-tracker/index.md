@@ -67,10 +67,14 @@ safety-critical flags in `issue_tracker_grade_flag`.
 
 | Composite | Drivers |
 | --- | --- |
-| Low | priority 4+, severity 1, magnitude 1–2, harm 0, failure E, moscow 4, frequency < 5 % |
-| Moderate | any single mid-band finding |
-| High | priority 2, severity 4, magnitude 6–8, harm 2, failure B, moscow 1, frequency 50–75 % |
+| Low | all seven recorded: priority 4+, severity 1–2, magnitude 1–2, harm 0, failure D–E, moscow 3–4, frequency < 5 % |
+| Moderate | priority 3, severity 3, magnitude 3–5, harm 1, failure C, moscow 2, frequency 5 % to < 25 % |
+| High | priority 2, severity 4, magnitude 6–8, harm 2, failure B, moscow 1, frequency 25 % to < 75 % |
 | Critical | priority 1, severity 5, magnitude 9–10, harm 3–4, failure A, frequency ≥ 75 % |
+
+While a score is missing, a composite that would be "low" is withheld and shown as
+"Incomplete", and "moderate" or "high" is shown as "at least". Low-priority flag
+`F-INCOMPLETE-001` names the missing scores.
 
 ## Safety flags
 

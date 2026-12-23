@@ -1,10 +1,7 @@
 // Detects additional flags that should be highlighted for the psychiatrist,
 // independent of the GAF score. These are safety-critical alerts.
 //
-// Mirrors the SvelteKit reference engine (`src/lib/engine/flagged-issues.ts`)
-// with one elevation: any active suicidal ideation, plan, or intent is
-// raised to the `urgent` priority bucket so the front-end report styles it
-// in red as the most prominent banner.
+// Mirrors the SvelteKit reference engine (`src/lib/engine/flagged-issues.ts`).
 
 /**
  * @param {import('./types.js').AssessmentData} data
@@ -14,13 +11,13 @@ function detectAdditionalFlags(data) {
   /** @type {import('./types.js').AdditionalFlag[]} */
   const flags = [];
 
-  // ─── Suicidal ideation alerts (URGENT) ───────────────────
+  // ─── Suicidal ideation alerts ────────────────────────────
   if (data.riskAssessment.suicidalIdeation === 'yes') {
     flags.push({
       id: 'FLAG-SUICIDE-001',
       category: 'Suicide Risk',
       message: 'Active suicidal ideation reported',
-      priority: 'urgent'
+      priority: 'high'
     });
   }
   if (data.riskAssessment.suicidalPlan === 'yes') {
@@ -28,7 +25,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-SUICIDE-002',
       category: 'Suicide Risk',
       message: 'Suicidal plan identified - immediate safety planning required',
-      priority: 'urgent'
+      priority: 'high'
     });
   }
   if (data.riskAssessment.suicidalIntent === 'yes') {
@@ -36,7 +33,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-SUICIDE-003',
       category: 'Suicide Risk',
       message: 'Suicidal intent expressed - consider urgent admission',
-      priority: 'urgent'
+      priority: 'high'
     });
   }
   if (data.riskAssessment.suicidalMeans === 'yes') {
@@ -108,7 +105,7 @@ function detectAdditionalFlags(data) {
       message:
         (imminent ? 'Imminent' : 'High') +
         ' violence risk - safety precautions required',
-      priority: imminent ? 'urgent' : 'high'
+      priority: 'high'
     });
   }
 
@@ -195,8 +192,28 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // ─── GAF rating ─────────────────────────────────────────
+  const gaf = data.globalFunctioning?.gafScore ?? null;
+  if (gaf === null || !Number.isInteger(gaf) || gaf < 1 || gaf > 100) {
+    flags.push({
+      id: 'FLAG-GAF-001',
+      category: 'Incomplete',
+      message: 'GAF not recorded - the clinician must rate it from 1 to 100',
+      priority: 'medium'
+    });
+  } else if (gaf > 50 && data.riskAssessment.suicidalIdeation === 'yes') {
+    // DSM-IV-TR names suicidal ideation as an example of the 41-50 band, and the
+    // rating follows the worse of symptoms and functioning.
+    flags.push({
+      id: 'FLAG-GAF-002',
+      category: 'GAF rating',
+      message: `GAF ${gaf} does not fit suicidal ideation, which the scale places at 50 or below - review the rating`,
+      priority: 'high'
+    });
+  }
+
+  // Sort: high > medium > low
+  const priorityOrder = { high: 0, medium: 1, low: 2 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateCageGrade } from './cage-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { cageRules } from './cage-rules';
+import { resultBandDisplay, scoreDisplay } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -118,11 +119,39 @@ describe('CAGE grading engine', () => {
     expect(r4.resultBand).toBe('positive');
   });
 
-  it('an unanswered item contributes 0 points', () => {
+  it('withholds the total and result for a blank form', () => {
+    const r = calculateCageGrade(createDefaultAssessment());
+    expect(r.cageScore).toBeNull();
+    expect(r.cutDownPoint).toBeNull();
+    expect(r.resultBand).toBe('');
+    expect(r.thresholdMet).toBe('');
+    expect(resultBandDisplay(r)).toBe('Incomplete');
+    expect(scoreDisplay(r)).toBe('Incomplete');
+  });
+
+  it('reports a positive screen as soon as two items are positive', () => {
     const d = createDefaultAssessment();
+    d.criteria.annoyed = 'yes';
+    d.criteria.eyeOpener = 'yes';
     const r = calculateCageGrade(d);
-    expect(r.cageScore).toBe(0);
-    expect(r.resultBand).toBe('negative');
+    expect(r.cageScore).toBeNull();
+    expect(r.minimumScore).toBe(2);
+    expect(r.resultBand).toBe('positive');
+    expect(r.provisional).toBe(false);
+    expect(r.thresholdMet).toBe('yes');
+    const ids = r.flaggedIssues.map((f) => f.id);
+    expect(ids).toContain('F-POSITIVE-SCREEN-001');
+    expect(ids).toContain('F-INCOMPLETE-001');
+  });
+
+  it('marks one positive item among unanswered ones as provisional', () => {
+    const d = createDefaultAssessment();
+    d.criteria.guilty = 'yes';
+    const r = calculateCageGrade(d);
+    expect(r.resultBand).toBe('low');
+    expect(r.provisional).toBe(true);
+    expect(r.thresholdMet).toBe('');
+    expect(resultBandDisplay(r)).toBe('At least: Sub-threshold (CAGE 1)');
   });
 
   it('all rule IDs are unique', () => {

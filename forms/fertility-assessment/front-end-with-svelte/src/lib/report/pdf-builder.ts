@@ -1,7 +1,8 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  concernLevelLabel,
+  concernLevelDisplay,
+  concernScoreDisplay,
   recommendationLabel,
   bmiCategory,
   calculateAge
@@ -35,14 +36,14 @@ export function buildPdfDocument(
     content: [
       // Title & concern level
       {
-        text: `Concern level: ${concernLevelLabel(result.concernLevel)}`,
+        text: `Concern level: ${concernLevelDisplay(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `Concern score: ${result.concernScore}`,
+        text: `Concern score: ${concernScoreDisplay(result)}`,
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -103,7 +104,7 @@ export function buildPdfDocument(
               ul: result.additionalFlags.map((f) => ({
                 text: `[${f.priority.toUpperCase()}] ${f.category}: ${f.message}`,
                 color:
-                  f.priority === 'urgent' || f.priority === 'high'
+                  f.priority === 'critical' || f.priority === 'high'
                     ? '#dc2626'
                     : f.priority === 'medium'
                       ? '#d97706'

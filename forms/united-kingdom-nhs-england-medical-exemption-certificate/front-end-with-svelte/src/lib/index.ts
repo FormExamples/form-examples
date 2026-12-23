@@ -7,13 +7,15 @@ export {
   addYears,
   ageInYears,
   conditionLabel,
-  daysBetween,
   isFilled,
   looksLikeNhsNumber,
+  nextAction,
+  outcomeLabel,
   priorityColor,
   priorityLabel,
   priorityOrder,
   todayIso
 } from './engine/utils';
-export { application, createDefaultApplication } from './stores/application.svelte';
+export { emptyApplication } from './engine/factory';
+export { application } from './stores/application.svelte';
 export { steps, TOTAL_STEPS } from './config/steps';

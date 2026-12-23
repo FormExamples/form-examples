@@ -16,8 +16,7 @@
     // Keyboard: Tab / Shift+Tab through the level shown; Enter / Space on the buttons (native).
 
     import type { SvelteHTMLElements } from "svelte/elements";
-    import { setContext, type Snippet } from "svelte";
-    import { refreshNest } from "./level";
+    import type { Snippet } from "svelte";
     import { warnMissingName } from "../dev-warning";
     import { nestController, type NestController } from "../nest-nav";
 
@@ -39,7 +38,6 @@
 
     let nav: HTMLElement;
     let controller: NestController;
-    setContext(refreshNest, () => controller?.update([...path]));
 
     $effect(() =>
         warnMissingName("NestNav", label, restProps["aria-label"], restProps["aria-labelledby"]),

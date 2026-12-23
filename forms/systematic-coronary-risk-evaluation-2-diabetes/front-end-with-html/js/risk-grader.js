@@ -1,56 +1,25 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { evaluateRules } from './risk-rules.js';
-import { isLikelyDraft } from './utils.js';
+import { estimateScore2Diabetes } from './score2-diabetes.js';
 
-// SCORE2-Diabetes - Pure scoring engine: combines fired rules into a
-// summary risk category and gathers safety flags.
+// SCORE2-Diabetes - Pure scoring engine: the 10-year risk and its category,
+// the clinical findings, and the safety flags.
 
 /**
- * Returns risk category and the rules that fired. The category is the
- * maximum severity among fired rules (high -> veryHigh, medium -> high,
- * low -> moderate). When no rules fire, the category is "low".
+ * Returns the SCORE2-Diabetes risk and the rules that fired. The category comes
+ * from the score, or from established disease or severe target-organ damage. The
+ * fired rules are findings to review; they do not set the category.
  */
 function calculateRisk(data) {
-  if (isLikelyDraft(data)) {
-    return { riskCategory: 'draft', firedRules: [] };
-  }
-
-  const firedRules = evaluateRules(data);
-  const riskOrder = (level) => {
-    switch (level) {
-      case 'low': return 1;
-      case 'medium': return 2;
-      case 'high': return 3;
-      default: return 0;
-    }
-  };
-
-  let riskCategory;
-  if (firedRules.length === 0) {
-    riskCategory = 'low';
-  } else {
-    const maxLevel = firedRules.reduce(
-      (max, r) => (riskOrder(r.riskLevel) > riskOrder(max) ? r.riskLevel : max),
-      'low'
-    );
-    switch (maxLevel) {
-      case 'high': riskCategory = 'veryHigh'; break;
-      case 'medium': riskCategory = 'high'; break;
-      default: riskCategory = 'moderate'; break;
-    }
-  }
-
-  return { riskCategory, firedRules };
+  return { ...estimateScore2Diabetes(data), firedRules: evaluateRules(data) };
 }
 
 /** Full grading: risk + flags + timestamp. */
 function gradeAssessment(data) {
-  const { riskCategory, firedRules } = calculateRisk(data);
-  const additionalFlags = detectAdditionalFlags(data);
+  const risk = calculateRisk(data);
   return {
-    riskCategory,
-    firedRules,
-    additionalFlags,
+    ...risk,
+    additionalFlags: detectAdditionalFlags(data, risk),
     timestamp: new Date().toISOString()
   };
 }

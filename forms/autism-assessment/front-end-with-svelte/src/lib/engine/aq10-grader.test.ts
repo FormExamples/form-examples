@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { calculateAQ10 } from './aq10-grader';
 import { detectAdditionalFlags } from './flagged-issues';
-import { aq10Questions } from './aq10-rules';
+import { aq10Questions, aq10ScoringDirections } from './aq10-rules';
+import { aq10ScoreDisplay } from './utils';
 import type { AssessmentData } from './types';
 
 function createHealthyPatient(): AssessmentData {
@@ -138,14 +139,34 @@ describe('AQ-10 Grading Engine', () => {
     expect(uniqueIds.size).toBe(ids.length);
   });
 
-  it('handles null scores gracefully (unanswered questions)', () => {
+  it('withholds the score and category while an item is unanswered', () => {
     const data = createHealthyPatient();
     data.aq10Questionnaire.q1 = 1;
     data.aq10Questionnaire.q2 = null;
     data.aq10Questionnaire.q3 = 1;
 
     const result = calculateAQ10(data);
-    expect(result.aq10Score).toBe(2);
+    expect(result.aq10Score).toBeNull();
+    expect(result.minimumScore).toBe(2);
+    expect(result.aq10CategoryLabel).toBe('');
+    expect(aq10ScoreDisplay(result.aq10Score, result.minimumScore)).toBe('At least 2 / 10');
+    const flag = detectAdditionalFlags(data).find((f) => f.id === 'FLAG-AQ10-INCOMPLETE-001');
+    expect(flag?.message).toContain('item(s): 2 ');
+  });
+
+  it('gives the at-or-above category once 6 points are reached, with items blank', () => {
+    const data = createHealthyPatient();
+    Object.assign(data.aq10Questionnaire, { q1: null, q2: 1, q3: 1, q4: 1, q5: 1, q6: 1, q9: 1 });
+    const result = calculateAQ10(data);
+    expect(result.aq10Score).toBeNull();
+    expect(result.aq10CategoryLabel).toBe('At or above threshold');
+  });
+
+  it('follows the published key: agree scores on 1, 7, 8, 10; disagree on the rest', () => {
+    const agree = Object.entries(aq10ScoringDirections)
+      .filter(([, direction]) => direction === 'agree')
+      .map(([n]) => Number(n));
+    expect(agree).toEqual([1, 7, 8, 10]);
   });
 });
 

@@ -73,10 +73,14 @@ This form combines GSS and PHQ-9 into a 5-band overall severity:
 | Mild         | 8–10        | 5–9                      |
 | Moderate     | 11–24       | 10–14                    |
 | Severe       | 11–24       | 15–19                    |
-| Critical     | 11–24       | 20–27 OR suicidal ideation present |
+| Critical     | any         | 20–27 OR any suicide-risk answer   |
 
-Any positive endorsement of PHQ-9 item 9 (suicidality) escalates to
-Critical regardless of the combined-severity table.
+PHQ-9 20–27, any positive answer to PHQ-9 item 9, suicidal ideation, suicidal
+intent, self-harm, or a previous attempt gives Critical whatever the GSS.
+
+"No SAD" is given only when every item and risk question is answered. One or
+two blank PHQ-9 items are counted as the mean of the answered items; with three
+or more there is no total.
 
 ## DSM-5-TR and ICD-11 seasonal-pattern criteria
 
@@ -99,13 +103,16 @@ interview.
 
 The grading engine produces:
 
-- `gss` — integer 0–24.
-- `gssBand` — `no-sad` / `subsyndromal` / `sad-likely`.
-- `phq9` — integer 0–27.
-- `phq9Band` — `minimal` / `mild` / `moderate` / `moderately-severe` / `severe`.
-- `combinedSeverity` — as above.
-- `suicidalityFlag` — boolean from PHQ-9 item 9.
-- `seasonalPattern` — months of peak / trough difficulty.
+- `spaqScore` — integer 0–24, or `null` until all six items are answered;
+  `spaqMinimumScore` — the points so far.
+- `spaqBand` — `no-sad` / `subsyndromal` / `sad-likely`, or `''` when withheld.
+- `phq9Score` — integer 0–27, or `null` with three or more blanks;
+  `phq9MinimumScore`, and `phq9SubstitutedItems` (0–2).
+- `phq9Band` — `minimal` / `mild` / `moderate` / `moderately-severe` / `severe`,
+  or `''` when withheld.
+- `combinedSeverity` — as above, or `''` when withheld.
+- `spaqProvisional`, `phq9Provisional`, `combinedSeverityProvisional` — an
+  unanswered question could still raise the result.
 
 ## Important limitations
 

@@ -7,6 +7,7 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">Attention Deficit Assessment</h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/attention-deficit-assessment/{plural}/new"
@@ -25,8 +26,8 @@
     >
       <h2 class="text-lg font-semibold">Clinician dashboard</h2>
       <p class="mt-2 text-sm text-base-content/70">
-        Browse screened patients with their ASRS total, ADHD classification, and predominant
-        presentation, and filter by classification and subtype.
+        Browse screened patients with their ASRS total and Part A screening result, and filter by
+        screening result.
       </p>
       <span class="mt-4 inline-block text-sm font-semibold text-primary">Open the dashboard →</span>
     </a>
@@ -41,8 +42,8 @@
           Capture a structured ADHD symptom profile — demographics, the ASRS Part A screener and
           Part B symptom items, childhood history, functional impact, comorbid conditions,
           medications, allergies, medical history, and social / support context — and produce a
-          graded report (ASRS total, Part A screener result, ADHD classification, predominant
-          presentation, and flagged issues) to support clinical review.
+          graded report (ASRS totals, Part A screening result, and flagged issues) to support
+          clinical review.
         </dd>
       </div>
       <div>

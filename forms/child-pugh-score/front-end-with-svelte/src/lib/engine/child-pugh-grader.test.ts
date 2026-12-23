@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateChildPughGrade } from './child-pugh-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { childPughRules } from './child-pugh-rules';
+import { classText, scoreText } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -183,16 +184,50 @@ describe('Child-Pugh grader — completeness', () => {
   it('marks a blank assessment incomplete and raises a data-completeness flag', () => {
     const r = calculateChildPughGrade(createDefaultAssessment());
     expect(r.complete).toBe(false);
+    expect(r.childPughScore).toBeNull();
+    expect(r.childPughClass).toBe('');
+    expect(r.oneYearSurvival).toBe('');
+    expect(r.surgicalRisk).toBe('');
+    expect(classText(r)).toBe('Incomplete');
+    expect(scoreText(r)).toBe('No total yet');
     expect(r.flaggedIssues.some((f) => f.id === 'F-INCOMPLETE-ASSESSMENT-001')).toBe(true);
   });
 
-  it('computes a partial total over answered parameters only', () => {
+  it('withholds Class A while a parameter is unanswered', () => {
     const d = createDefaultAssessment();
     d.bilirubin.totalBilirubin = 20; // 1
     d.albumin.serumAlbumin = 42; // 1
     const r = calculateChildPughGrade(d);
     expect(r.complete).toBe(false);
-    expect(r.childPughScore).toBe(2);
+    expect(r.childPughScore).toBeNull();
+    expect(r.minimumScore).toBe(5); // the three unanswered parameters count 1 each
+    expect(r.childPughClass).toBe('');
+  });
+
+  it('is at least Class B on severe ascites and encephalopathy alone', () => {
+    const d = createDefaultAssessment();
+    d.ascitesStep.ascites = 'moderate-severe'; // 3
+    d.encephalopathyStep.encephalopathy = 'grade-3-4'; // 3
+    const r = calculateChildPughGrade(d);
+    expect(r.minimumScore).toBe(9); // 3 + 3 + 1 + 1 + 1
+    expect(r.childPughClass).toBe('B');
+    expect(r.provisional).toBe(true);
+    expect(classText(r)).toBe('At least Class B (significant compromise)');
+    expect(r.oneYearSurvival).toBe(''); // Class C is still possible
+    expect(r.surgicalRisk).toBe('moderate');
+    expect(r.flaggedIssues.some((f) => f.id === 'F-MODERATE-SURGICAL-RISK-001')).toBe(true);
+  });
+
+  it('is Class C as soon as the answers so far reach 10', () => {
+    const d = createDefaultAssessment();
+    d.bilirubin.totalBilirubin = 80; // 3
+    d.ascitesStep.ascites = 'moderate-severe'; // 3
+    d.encephalopathyStep.encephalopathy = 'grade-1-2'; // 2
+    const r = calculateChildPughGrade(d);
+    expect(r.minimumScore).toBe(10);
+    expect(r.childPughClass).toBe('C');
+    expect(r.oneYearSurvival).toBe('~45%');
+    expect(r.flaggedIssues.some((f) => f.id === 'F-CLASS-C-DECOMPENSATED-001')).toBe(true);
   });
 
   it('all rule IDs are unique', () => {

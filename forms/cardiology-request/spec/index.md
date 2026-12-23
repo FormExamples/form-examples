@@ -47,7 +47,7 @@ unsafe to manage as a routine referral, incomplete, or urgent.
 A red flag (suspected acute coronary syndrome, exertional syncope, new-onset
 heart failure) drives the safety axis and **auto-escalates** the triage tier
 regardless of the other axes. Choose the least-urgent band only when no rule
-fires.
+fires and the safety screen is answered.
 
 ### Reason and service map
 
@@ -60,6 +60,49 @@ fires.
 | Murmur / valve disease | Valve clinic | Echocardiography assessment |
 | Abnormal ECG | General cardiology | Context-dependent |
 | Pre-operative assessment | Pre-operative cardiac | Risk stratification before surgery |
+
+Requests for `inherited-cardiac-conditions` or `other` are not in this map: they
+are may-be-appropriate, for a person to vet. A service that the map does not
+give for the reason is usually-not-appropriate, and the engine recommends
+`redirect`, never `reject`: only the vetting desk rejects.
+
+### Safety and triage rules
+
+| Finding | Safety band | Triage tier |
+| --- | --- | --- |
+| Suspected acute coronary syndrome, or elevated troponin | red-flag | emergency |
+| Exertional syncope | red-flag | urgent |
+| New-onset heart failure | red-flag | urgent |
+| Typical-angina chest pain | red-flag | urgent |
+| NYHA class III or IV | caution | urgent |
+| Elevated BNP / NT-proBNP | caution | urgent |
+| Syncope (not exertional) | caution | urgent |
+| Referred from an emergency setting | – | urgent |
+
+The tier starts from the referrer's requested urgency. Rules raise it and
+nothing lowers it: a requested emergency review stays an emergency. Palpitations
+alone raise neither band. A red flag or an emergency is always `accept`, however
+incomplete the form is.
+
+Targets: routine within 6 weeks, urgent within 2 weeks, emergency same day. NICE
+NG106 gives 2 weeks for suspected heart failure with NT-proBNP above 2,000 ng/L
+and 6 weeks for 400 to 2,000 ng/L. The form records only "elevated", so it uses
+the shorter time. NICE CG109 asks for specialist cardiovascular assessment of
+transient loss of consciousness, within 24 hours when a red flag is present.
+
+### Incomplete referrals
+
+The bands follow [`spec/incomplete-assessment`](../../../spec/incomplete-assessment/index.md).
+
+- Appropriateness is `''` until the reason and the service are chosen.
+- "OK" needs an answer for troponin status and BNP status ("not done" is an
+  answer), chest pain character when chest pain is ticked, and NYHA class when
+  breathlessness is ticked. "Routine" also needs the requested urgency. Until
+  then the band is `''`, shown as "Incomplete".
+- A raised band is shown at once, as "At least …" while answers are missing.
+- F-INCOMPLETE-SCREEN-001 (medium) names the unanswered questions.
+- Symptoms and red flags are tick boxes, stored as true or false. An unticked box
+  counts as absent, because the form cannot tell "no" from "not asked".
 
 ## 4. Inputs and outputs
 

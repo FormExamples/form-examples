@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { abnormalityLevelLabel } from '#lib/engine/utils.js';
+import { abnormalityResultLabel } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,14 +29,16 @@ export function buildPdfDocument(
     content: [
       // Title & classification
       {
-        text: `Composite Abnormality Score: ${result.abnormalityScore}%`,
-        fontSize: 24,
+        text: `Laboratory results: ${abnormalityResultLabel(result.abnormalityLevel, result.provisional)}`,
+        fontSize: 20,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: abnormalityLevelLabel(result.abnormalityLevel),
+        text: result.worstResult
+          ? `Worst result: ${result.worstResult} (${result.abnormalityScore} / 100 from the reference range)`
+          : `Based on ${result.answeredCount} laboratory results only`,
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',

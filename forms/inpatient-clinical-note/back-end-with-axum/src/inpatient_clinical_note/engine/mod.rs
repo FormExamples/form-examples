@@ -6,8 +6,9 @@
 //! - **completeness** — grades the record `Complete` / `Partial` / `Incomplete`
 //!   against the components required *for its note type*. Never overridable.
 //! - **acuity** — assigns `Stable` / `Watch` / `Escalate` / `Critical` by
-//!   max-band over NEWS2 and the deterioration markers. Overridable by the
-//!   author with a recorded reason.
+//!   max-band over NEWS2 and the deterioration markers, and withholds `Stable`
+//!   while a scored item is not recorded. Overridable by the author with a
+//!   recorded reason.
 //!
 //! Safety flags fire independently of both. Neither grade is a diagnostic
 //! output: a `Complete` grade means the record is well documented, not that the

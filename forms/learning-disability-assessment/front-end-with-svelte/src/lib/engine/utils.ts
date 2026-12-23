@@ -1,4 +1,4 @@
-import type { SeverityCategory, SupportLevel } from './types';
+import type { GradingResult, SeverityCategory, SupportLevel } from './types';
 
 /** Calculate BMI from weight (kg) and height (cm). Returns null if inputs are invalid. */
 export function calculateBMI(weightKg: number | null, heightCm: number | null): number | null {
@@ -84,8 +84,25 @@ export function severityLabel(sev: SeverityCategory): string {
     case 'profound':
       return 'Profound Learning Disability';
     default:
-      return 'Not classified';
+      return 'Incomplete';
   }
+}
+
+/** Severity as shown, marked "at least" while a missing item could raise it. */
+export function severityDisplay(
+  result: Pick<GradingResult, 'severityCategory' | 'provisional'>
+): string {
+  const label = severityLabel(result.severityCategory);
+  return result.provisional ? `At least: ${label}` : label;
+}
+
+/** Mean adaptive support as shown; a partial mean is marked as a minimum. */
+export function adaptiveScoreDisplay(
+  result: Pick<GradingResult, 'adaptiveScore' | 'minimumScore'>
+): string {
+  return result.adaptiveScore === null
+    ? `at least ${result.minimumScore.toFixed(2)} / 3 (incomplete)`
+    : `${result.adaptiveScore.toFixed(2)} / 3`;
 }
 
 /** One-line description for the severity category. */
@@ -104,7 +121,7 @@ export function severityDescription(sev: SeverityCategory): string {
   }
 }
 
-/** DSM-5-TR aligned IQ band for the severity category. */
+/** IQ range usually quoted for the severity level. The form does not measure IQ. */
 export function severityIqBand(sev: SeverityCategory): string {
   switch (sev) {
     case 'mild':
@@ -137,9 +154,9 @@ export function severityColor(sev: SeverityCategory): string {
 }
 
 /** Flag-priority colour class (Lily tokens). */
-export function priorityColor(priority: 'urgent' | 'high' | 'medium' | 'low'): string {
+export function priorityColor(priority: 'critical' | 'high' | 'medium' | 'low'): string {
   switch (priority) {
-    case 'urgent':
+    case 'critical':
       return 'bg-error text-error-content border-error';
     case 'high':
       return 'bg-error text-error-content border-error';

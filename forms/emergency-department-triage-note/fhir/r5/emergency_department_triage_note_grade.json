@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Emergency Department Triage Note grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; News2 Total: 5; News2 Any Parameter Three: yes; Priority Level: 1; Priority Colour: red; Priority Name: Immediate; Target Minutes: 1"
+  "summary": "News2 Total: 5; News2 Any Parameter Three: yes; Priority Level: 1; Priority Colour: red; Priority Name: Immediate; Target Minutes: 1"
 }

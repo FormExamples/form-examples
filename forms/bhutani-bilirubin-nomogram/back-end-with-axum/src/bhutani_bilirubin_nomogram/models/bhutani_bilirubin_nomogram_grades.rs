@@ -14,8 +14,8 @@ pub struct Model {
     pub id: Uuid,
     #[serde(skip)]
     pub deleted_at: Option<DateTimeWithTimeZone>,
-    pub risk_zone: String,
-    pub percentile_band: String,
+    pub risk_zone: Option<String>,
+    pub percentile_band: Option<String>,
     pub phototherapy_threshold_umol_l: Option<f64>,
     pub exchange_threshold_umol_l: Option<f64>,
     pub above_phototherapy_threshold: String,

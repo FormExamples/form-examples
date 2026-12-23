@@ -866,6 +866,7 @@ function renderReport() {
     computedFitness,
     overridden,
     restrictionPriority,
+    provisional,
     firedRules,
     additionalFlags,
     timestamp
@@ -938,7 +939,7 @@ function renderReport() {
 
     <div class="fitness-banner ${fitnessClass(fitnessStatement)}">
       <span class="fitness-headline">${esc(fitnessStatementLabel(fitnessStatement))}</span>
-      <span class="band-badge ${priorityClass(restrictionPriority)}">Restriction priority: ${esc(restrictionPriorityLabel(restrictionPriority))}</span>
+      <span class="band-badge ${priorityClass(restrictionPriority)}">Restriction priority: ${provisional ? 'At least ' : ''}${esc(restrictionPriorityLabel(restrictionPriority))}</span>
       ${overridden ? `<span class="fitness-override">Clinician override applied (computed: ${esc(fitnessStatementLabel(computedFitness))})</span>` : ''}
       <span class="fitness-timestamp">Generated ${esc(new Date(timestamp).toLocaleString())}</span>
     </div>

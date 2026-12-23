@@ -104,18 +104,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:heart-health-check",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:heart-health-check",
                   "code": "systolic_bp",
                   "display": "Systolic Bp"
                 }
@@ -229,18 +217,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:heart-health-check",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:heart-health-check",
                   "code": "height_cm",
                   "display": "Height Cm"
                 }
@@ -335,18 +311,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:heart-health-check",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -452,18 +416,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:heart-health-check",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -648,18 +600,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:heart-health-check",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:heart-health-check",
                   "code": "age",
                   "display": "Age"
                 }
@@ -761,18 +701,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:heart-health-check",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:heart-health-check",
                   "code": "family_cvd_under_60",
                   "display": "Family Cvd Under 60"
                 }
@@ -852,7 +780,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Heart Health Check grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Risk Category: draft; Ten Year Risk Percent: 0.0; Heart Age: 45"
+        "summary": "Risk Category: low; Ten Year Risk Percent: 0.0; Heart Age: 45"
       }
     },
     {
@@ -975,18 +903,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:heart-health-check",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -1254,18 +1170,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:heart-health-check",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:heart-health-check",
                   "code": "physical_activity_minutes_per_week",
                   "display": "Physical Activity Minutes Per Week"
                 }
@@ -1393,18 +1297,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:heart-health-check",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:heart-health-check",
                   "code": "clinician_name",
                   "display": "Clinician Name"
                 }
@@ -1491,18 +1383,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:heart-health-check",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [

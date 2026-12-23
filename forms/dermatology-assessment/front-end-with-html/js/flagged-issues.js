@@ -28,7 +28,7 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-MELANOMA-001',
       category: 'Suspected Melanoma',
-      message: 'Irregular border with hyperpigmented lesion - assess for melanoma (ABCDE criteria).',
+      message: 'Irregular border with hyperpigmented lesion - assess for melanoma (ABCDE criteria)',
       priority: 'high'
     });
   }
@@ -40,7 +40,7 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-MELANOMA-002',
       category: 'Suspected Melanoma',
-      message: 'Hyperpigmented nodule detected - urgent dermatoscopy recommended.',
+      message: 'Hyperpigmented nodule detected - urgent dermatoscopy recommended',
       priority: 'high'
     });
   }
@@ -50,7 +50,7 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-CHANGE-001',
       category: 'Rapidly Changing Lesion',
-      message: 'Lesion reported as worsening - monitor closely for malignant transformation.',
+      message: 'Lesion reported as worsening - monitor closely for malignant transformation',
       priority: 'high'
     });
   }
@@ -60,7 +60,7 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-IMMUNO-001',
       category: 'Immunosuppression',
-      message: `Patient is immunosuppressed: ${data.medicalHistory.immunosuppressionDetails || 'details not specified'} - increased risk of skin infections and malignancy.`,
+      message: `Patient is immunosuppressed: ${data.medicalHistory.immunosuppressionDetails || 'details not specified'} - increased risk of skin infections and malignancy`,
       priority: 'medium'
     });
   }
@@ -70,7 +70,7 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-CANCER-001',
       category: 'Cancer History',
-      message: `Previous cancer history: ${data.medicalHistory.cancerHistoryDetails || 'details not specified'} - assess for recurrence or new primary.`,
+      message: `Previous cancer history: ${data.medicalHistory.cancerHistoryDetails || 'details not specified'} - assess for recurrence or new primary`,
       priority: 'medium'
     });
   }
@@ -80,7 +80,7 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-AUTOIMMUNE-001',
       category: 'Autoimmune Disease',
-      message: `Autoimmune disease present: ${data.medicalHistory.autoimmuneDiseaseDetails || 'details not specified'} - consider systemic involvement.`,
+      message: `Autoimmune disease present: ${data.medicalHistory.autoimmuneDiseaseDetails || 'details not specified'} - consider systemic involvement`,
       priority: 'medium'
     });
   }
@@ -90,7 +90,7 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-LATEX-001',
       category: 'Allergy',
-      message: 'Latex allergy - use latex-free gloves and equipment.',
+      message: 'Latex allergy - use latex-free gloves and equipment',
       priority: 'high'
     });
   }
@@ -102,8 +102,8 @@ function detectAdditionalFlags(data) {
       flags.push({
         id: `FLAG-ALLERGY-ANAPH-${i}`,
         category: 'Allergy',
-        message: `ANAPHYLAXIS history: ${allergy.allergen || '(allergen not specified)'}.`,
-        priority: 'urgent'
+        message: `ANAPHYLAXIS history: ${allergy.allergen || '(allergen not specified)'}`,
+        priority: 'high'
       });
     }
   }
@@ -112,7 +112,7 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-ALLERGY-001',
       category: 'Allergy',
-      message: `${data.allergies.drugAllergies.length} drug allergy/allergies documented.`,
+      message: `${data.allergies.drugAllergies.length} drug allergy/allergies documented`,
       priority: 'medium'
     });
   }
@@ -122,7 +122,7 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-FAMILY-MEL-001',
       category: 'Family History',
-      message: 'Family history of melanoma - increased personal risk, recommend regular skin checks.',
+      message: 'Family history of melanoma - increased personal risk, recommend regular skin checks',
       priority: 'high'
     });
   }
@@ -132,7 +132,7 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-FAMILY-SC-001',
       category: 'Family History',
-      message: 'Family history of skin cancer - monitor for basal cell and squamous cell carcinoma.',
+      message: 'Family history of skin cancer - monitor for basal cell and squamous cell carcinoma',
       priority: 'medium'
     });
   }
@@ -145,7 +145,7 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-SUN-001',
       category: 'UV Exposure Risk',
-      message: 'Excessive sun exposure with Fitzpatrick Type I/II skin - high risk for UV-related skin damage and malignancy.',
+      message: 'Excessive sun exposure with Fitzpatrick Type I/II skin - high risk for UV-related skin damage and malignancy',
       priority: 'high'
     });
   }
@@ -155,7 +155,7 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-TAN-001',
       category: 'UV Exposure Risk',
-      message: 'History of tanning bed use - increased risk of melanoma and non-melanoma skin cancer.',
+      message: 'History of tanning bed use - increased risk of melanoma and non-melanoma skin cancer',
       priority: 'medium'
     });
   }
@@ -165,7 +165,7 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-ULCER-001',
       category: 'Lesion Concern',
-      message: 'Ulcerated lesion - biopsy recommended to rule out malignancy.',
+      message: 'Ulcerated lesion - biopsy recommended to rule out malignancy',
       priority: 'high'
     });
   }
@@ -178,7 +178,7 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-SIZE-001',
       category: 'Lesion Concern',
-      message: `Lesion >6mm (${data.lesionCharacteristics.sizeMillimeters}mm) - exceeds safe threshold for pigmented lesions.`,
+      message: `Lesion >6mm (${data.lesionCharacteristics.sizeMillimeters}mm) - exceeds safe threshold for pigmented lesions`,
       priority: 'medium'
     });
   }
@@ -192,13 +192,30 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-BIOLOGIC-001',
       category: 'Treatment',
-      message: `On biologic therapy${names ? ` (${names})` : ''} - monitor for infections and malignancy.`,
+      message: `On biologic therapy${names ? ` (${names})` : ''} - monitor for infections and malignancy`,
       priority: 'medium'
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // ─── Unanswered DLQI questions ──────────────────────────
+  const answers = Object.values(data.dlqiQuestionnaire);
+  const unanswered = answers.flatMap((answer, i) =>
+    answer === null || answer === undefined ? [i + 1] : []
+  );
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete DLQI',
+      message:
+        unanswered.length === 1
+          ? `Question ${unanswered[0]} of the DLQI is unanswered and scored as 0`
+          : `${unanswered.length} of 10 DLQI questions unanswered (${unanswered.join(', ')}) - the DLQI cannot be scored`,
+      priority: 'medium'
+    });
+  }
+
+  // Sort: high > medium > low
+  const priorityOrder = { high: 0, medium: 1, low: 2 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

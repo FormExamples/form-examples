@@ -80,12 +80,15 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {0 | 1} cutDownPoint
- * @property {0 | 1} annoyedPoint
- * @property {0 | 1} guiltyPoint
- * @property {0 | 1} eyeOpenerPoint
- * @property {0 | 1 | 2 | 3 | 4} cageScore
- * @property {ResultBand} resultBand
+ * @property {0 | 1 | null} cutDownPoint
+ * @property {0 | 1 | null} annoyedPoint
+ * @property {0 | 1 | null} guiltyPoint
+ * @property {0 | 1 | null} eyeOpenerPoint
+ * @property {number | null} cageScore          - 0..4; null while incomplete
+ * @property {number} minimumScore               - lowest total still possible
+ * @property {ResultBand | ''} resultBand        - '' when withheld (incomplete)
+ * @property {boolean} provisional               - an unanswered item could raise resultBand
+ * @property {'yes' | 'no' | ''} thresholdMet    - minimumScore >= 2; '' while undecided
  * @property {FiredCriterion[]} firedCriteria
  * @property {FlaggedIssue[]} flaggedIssues
  * @property {string} timestamp
@@ -127,8 +130,19 @@ function resultBandLabel(band) {
     case 'negative': return 'Negative (CAGE 0)';
     case 'low': return 'Sub-threshold (CAGE 1)';
     case 'positive': return 'Positive (CAGE 2-4)';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** Result band of a grade, marked "At least" while an unanswered item could raise it. */
+function resultBandDisplay(grade) {
+  return `${grade.provisional ? 'At least: ' : ''}${resultBandLabel(grade.resultBand)}`;
+}
+
+/** Total of a grade, or the lowest total still possible when incomplete. */
+function scoreDisplay(grade) {
+  if (grade.cageScore !== null) return `${grade.cageScore} of 4`;
+  return grade.minimumScore > 0 ? `At least ${grade.minimumScore} of 4` : 'Incomplete';
 }
 
 /** CSS class hint for the result-band badge (reuses the shared risk palette). */
@@ -196,4 +210,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, resultBandLabel, resultBandClass, clinicianRoleLabel, careSettingLabel, sexLabel, ageBandLabel, priorityLabel };
+export { emptyAssessment, resultBandLabel, resultBandDisplay, scoreDisplay, resultBandClass, clinicianRoleLabel, careSettingLabel, sexLabel, ageBandLabel, priorityLabel };

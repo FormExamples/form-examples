@@ -15,10 +15,10 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  phq9Score: number;
-  phq9Severity: SeverityLevel;
-  gad7Score: number;
-  gad7Severity: SeverityLevel;
+  phq9Score: number | null;
+  phq9Severity: SeverityLevel | '';
+  gad7Score: number | null;
+  gad7Severity: SeverityLevel | '';
   safetyFlag: boolean;
   flagCount: number;
 }

@@ -184,13 +184,15 @@
  * @property {string} id
  * @property {string} category
  * @property {string} message
- * @property {'urgent' | 'high' | 'medium' | 'low'} priority
+ * @property {'critical' | 'high' | 'medium' | 'low'} priority
  */
 
 /**
  * @typedef {Object} GradingResult
- * @property {number} adaptiveScore
+ * @property {number | null} adaptiveScore
+ * @property {number} minimumScore
  * @property {SeverityCategory} severityCategory
+ * @property {boolean} provisional
  * @property {number} answeredCount
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags

@@ -6,7 +6,7 @@
     //
     // Props:
     //   className — string, optional. CSS class on the wrapper.
-    //   label — string, optional. Accessible name via aria-label on the <select>.
+    //   label — string, required. Accessible name via aria-label on the <select>.
     //   inputId — string, optional. Put on the inner control, so a <label for> (Field's inputId) names it; label is then
     //     optional, and an empty label renders no aria-label (tasks.md P85-T24).
     //   value — string[], default []. Bindable selected option values.
@@ -24,11 +24,9 @@
     //
     // Claude rules:
     //   - Headless: no CSS; uses $bindable() on value
-    import { untrack, type Snippet } from "svelte";
-    import { syncIsolatedReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
-    import { compositeAria } from "../Field/composite-aria";
     import { warnMissingName } from "../dev-warning";
+    import type { Snippet } from "svelte";
 
     let {
         class: className = "",
@@ -48,7 +46,7 @@
         label?: string;
         /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
         inputId?: string;
-        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby. Takes precedence over the forwarded name (tasks.md P85-T24). */
+        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby: aria-labelledby passed through the rest props lands on the root, which names nothing a screen reader stops on (tasks.md P85-T24). */
         labelledBy?: string;
         /** Selected option values. Bindable. */
         value?: string[];
@@ -69,9 +67,6 @@
         "label" | "value" | "size" | "required" | "disabled" | "children" | "before" | "after"
     > = $props();
 
-    const aria = $derived(compositeAria(restProps, { label, inputId, labelledBy }));
-    const initialValue = untrack(() => [...value]);
-
     $effect(() =>
         warnMissingName(
             "MultiSelectWithExtras",
@@ -88,7 +83,6 @@
 <div
     class={["multi-select-with-extras", className]}
     {...restProps}
-    {...aria.wrapper}
 >
     {#if before}
         {@render before()}
@@ -96,12 +90,10 @@
     <select
         multiple
         id={inputId}
-        {...aria.control}
+        aria-labelledby={labelledBy}
+        aria-label={label || undefined}
         {size}
         bind:value
-        defaultValue={initialValue}
-        use:syncIsolatedReset={(input) =>
-            (value = Array.from(input.selectedOptions, (option) => option.value))}
         {required}
         {disabled}
     >

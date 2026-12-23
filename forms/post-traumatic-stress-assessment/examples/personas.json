@@ -4,15 +4,15 @@
   "flagsHint": "detectAdditionalFlags",
   "flagsArgs": [
     "state",
-    "result.totalScore",
+    "result.category",
     "result.probableDsm5Diagnosis",
     "result.answeredCount"
   ],
-  "note": "Realistic filled-in states in the PCL-5 engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\",\"result.totalScore\",\"result.probableDsm5Diagnosis\",\"result.answeredCount\"], mirroring form-app.js's call detectAdditionalFlags(state, totalScore, probableDsm5Diagnosis, answeredCount); the wall clock is frozen at the oracle's default while grading.",
+  "note": "Realistic filled-in states in the PCL-5 engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\",\"result.category\",\"result.probableDsm5Diagnosis\",\"result.answeredCount\"], mirroring form-app.js's call detectAdditionalFlags(state, category, probableDsm5Diagnosis, answeredCount); the wall clock is frozen at the oracle's default while grading.",
   "personas": [
     {
       "name": "minimal-below-cutoff",
-      "description": "Mild residual symptoms after a road traffic collision: PCL-5 total 10 — Minimal band, below the provisional PTSD cut-off of 33; no DSM-5 pattern.",
+      "description": "Mild residual symptoms after a road traffic collision: PCL-5 total 10, below the provisional cut-off of 33; no DSM-5 pattern.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -56,7 +56,9 @@
       },
       "expected": {
         "totalScore": 10,
-        "category": "Minimal",
+        "answeredTotal": 10,
+        "category": "Below cut-off",
+        "provisional": false,
         "probableDsm5Diagnosis": false,
         "clusterScores": {
           "b": 3,
@@ -65,12 +67,13 @@
           "e": 3
         },
         "answeredCount": 20,
+        "firedRules": [],
         "additionalFlags": []
       }
     },
     {
-      "name": "moderate-probable-ptsd",
-      "description": "Combat veteran meeting the provisional threshold: PCL-5 total 33 — Moderate band, at the cut-off of 33, DSM-5 symptom pattern satisfied (probable PTSD).",
+      "name": "at-cut-off-probable-ptsd",
+      "description": "Combat veteran exactly at the provisional cut-off: PCL-5 total 33 (9 + 4 + 11 + 9), DSM-5 symptom pattern met.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -114,7 +117,9 @@
       },
       "expected": {
         "totalScore": 33,
-        "category": "Moderate",
+        "answeredTotal": 33,
+        "category": "At or above cut-off",
+        "provisional": false,
         "probableDsm5Diagnosis": true,
         "clusterScores": {
           "b": 9,
@@ -123,19 +128,33 @@
           "e": 9
         },
         "answeredCount": 20,
+        "firedRules": [
+          {
+            "id": "PCL-001",
+            "category": "Provisional PTSD cut-off",
+            "description": "Total score 33, at or above the provisional PTSD cut-off of 33.",
+            "severity": "high"
+          },
+          {
+            "id": "PCL-002",
+            "category": "DSM-5 symptom pattern",
+            "description": "Symptom pattern meets the DSM-5 rule for a provisional PTSD diagnosis (B ≥ 1, C ≥ 1, D ≥ 2, E ≥ 2 items rated ≥ 2).",
+            "severity": "high"
+          }
+        ],
         "additionalFlags": [
           {
             "id": "FLAG-STRUCTURED-INTERVIEW-001",
             "category": "Structured clinical interview recommended",
-            "message": "Provisional diagnosis met — arrange a CAPS-5 or equivalent structured interview to confirm the diagnosis and inform treatment planning.",
+            "message": "PCL-5 screen positive for probable PTSD — arrange a CAPS-5 or equivalent structured interview to confirm the diagnosis and inform treatment planning.",
             "priority": "medium"
           }
         ]
       }
     },
     {
-      "name": "severe-probable-ptsd",
-      "description": "Assault survivor with pervasive symptoms: PCL-5 total 47 — Severe band, well above cut-off, DSM-5 symptom pattern satisfied (probable PTSD).",
+      "name": "high-total-probable-ptsd",
+      "description": "Assault survivor with pervasive symptoms: PCL-5 total 47, well above the cut-off, DSM-5 symptom pattern met.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -179,7 +198,9 @@
       },
       "expected": {
         "totalScore": 47,
-        "category": "Severe",
+        "answeredTotal": 47,
+        "category": "At or above cut-off",
+        "provisional": false,
         "probableDsm5Diagnosis": true,
         "clusterScores": {
           "b": 13,
@@ -188,12 +209,26 @@
           "e": 13
         },
         "answeredCount": 20,
+        "firedRules": [
+          {
+            "id": "PCL-001",
+            "category": "Provisional PTSD cut-off",
+            "description": "Total score 47, at or above the provisional PTSD cut-off of 33.",
+            "severity": "high"
+          },
+          {
+            "id": "PCL-002",
+            "category": "DSM-5 symptom pattern",
+            "description": "Symptom pattern meets the DSM-5 rule for a provisional PTSD diagnosis (B ≥ 1, C ≥ 1, D ≥ 2, E ≥ 2 items rated ≥ 2).",
+            "severity": "high"
+          }
+        ],
         "additionalFlags": [
           {
             "id": "FLAG-SELFHARM-001",
             "category": "Self-harm / suicidality risk",
             "message": "Item 16 (taking too many risks or doing things that could cause harm) rated Quite a bit or Extremely — screen for suicidal ideation and complete a safety plan before the patient leaves the consultation.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-DISSOCIATION-001",
@@ -202,15 +237,177 @@
             "priority": "high"
           },
           {
-            "id": "FLAG-SEVERE-001",
-            "category": "Severe symptom burden",
-            "message": "Total score ≥ 38 — trauma-focused psychotherapy (e.g. CPT, PE, EMDR) is indicated; consider pharmacotherapy review.",
+            "id": "FLAG-STRUCTURED-INTERVIEW-001",
+            "category": "Structured clinical interview recommended",
+            "message": "PCL-5 screen positive for probable PTSD — arrange a CAPS-5 or equivalent structured interview to confirm the diagnosis and inform treatment planning.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pattern-met-below-cut-off",
+      "description": "Reference case for the National Center for PTSD symptom-pattern rule: exactly 1 B, 1 C, 2 D and 2 E items rated 2 and the rest 0. The pattern is met although the total is only 12, below the cut-off.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female"
+        },
+        "traumaEvent": {
+          "eventDescription": "Road traffic collision six months ago",
+          "eventDate": "",
+          "isOngoing": false
+        },
+        "clusterBIntrusion": {
+          "item1RepeatedDisturbingMemories": 2,
+          "item2RepeatedDisturbingDreams": 0,
+          "item3FeelingReliving": 0,
+          "item4FeelingUpsetByReminders": 0,
+          "item5StrongPhysicalReactions": 0
+        },
+        "clusterCAvoidance": {
+          "item6AvoidingMemoriesThoughtsFeelings": 2,
+          "item7AvoidingExternalReminders": 0
+        },
+        "clusterDNegativeAlterations": {
+          "item8TroubleRememberingImportantParts": 2,
+          "item9StrongNegativeBeliefs": 2,
+          "item10BlamingSelfOrOthers": 0,
+          "item11StrongNegativeFeelings": 0,
+          "item12LossOfInterest": 0,
+          "item13FeelingDistantFromOthers": 0,
+          "item14TroubleExperiencingPositiveFeelings": 0
+        },
+        "clusterEArousalReactivity": {
+          "item15IrritableOrAggressive": 2,
+          "item16RecklessOrSelfDestructive": 0,
+          "item17SuperAlertOrOnGuard": 2,
+          "item18JumpyOrEasilyStartled": 0,
+          "item19DifficultyConcentrating": 0,
+          "item20TroubleSleeping": 0
+        }
+      },
+      "expected": {
+        "totalScore": 12,
+        "answeredTotal": 12,
+        "category": "Below cut-off",
+        "provisional": false,
+        "probableDsm5Diagnosis": true,
+        "clusterScores": {
+          "b": 2,
+          "c": 2,
+          "d": 4,
+          "e": 4
+        },
+        "answeredCount": 20,
+        "firedRules": [
+          {
+            "id": "PCL-002",
+            "category": "DSM-5 symptom pattern",
+            "description": "Symptom pattern meets the DSM-5 rule for a provisional PTSD diagnosis (B ≥ 1, C ≥ 1, D ≥ 2, E ≥ 2 items rated ≥ 2).",
+            "severity": "high"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-STRUCTURED-INTERVIEW-001",
+            "category": "Structured clinical interview recommended",
+            "message": "PCL-5 screen positive for probable PTSD — arrange a CAPS-5 or equivalent structured interview to confirm the diagnosis and inform treatment planning.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered",
+      "description": "Eleven of 20 items answered while the trauma is still happening. The answers already total 38, so the cut-off result is provisional; there is no total and the DSM-5 pattern still depends on Cluster E.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female"
+        },
+        "traumaEvent": {
+          "eventDescription": "Violence at home",
+          "eventDate": "",
+          "isOngoing": true
+        },
+        "clusterBIntrusion": {
+          "item1RepeatedDisturbingMemories": 4,
+          "item2RepeatedDisturbingDreams": 4,
+          "item3FeelingReliving": 3,
+          "item4FeelingUpsetByReminders": 4,
+          "item5StrongPhysicalReactions": 4
+        },
+        "clusterCAvoidance": {
+          "item6AvoidingMemoriesThoughtsFeelings": 4,
+          "item7AvoidingExternalReminders": 4
+        },
+        "clusterDNegativeAlterations": {
+          "item8TroubleRememberingImportantParts": 2,
+          "item9StrongNegativeBeliefs": 3,
+          "item10BlamingSelfOrOthers": 3,
+          "item11StrongNegativeFeelings": null,
+          "item12LossOfInterest": null,
+          "item13FeelingDistantFromOthers": null,
+          "item14TroubleExperiencingPositiveFeelings": null
+        },
+        "clusterEArousalReactivity": {
+          "item15IrritableOrAggressive": null,
+          "item16RecklessOrSelfDestructive": 3,
+          "item17SuperAlertOrOnGuard": null,
+          "item18JumpyOrEasilyStartled": null,
+          "item19DifficultyConcentrating": null,
+          "item20TroubleSleeping": null
+        }
+      },
+      "expected": {
+        "totalScore": null,
+        "answeredTotal": 38,
+        "category": "At or above cut-off",
+        "provisional": true,
+        "probableDsm5Diagnosis": null,
+        "clusterScores": {
+          "b": 19,
+          "c": 8,
+          "d": null,
+          "e": null
+        },
+        "answeredCount": 11,
+        "firedRules": [
+          {
+            "id": "PCL-001",
+            "category": "Provisional PTSD cut-off",
+            "description": "The items answered so far total 38, at or above the provisional PTSD cut-off of 33.",
+            "severity": "high"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-SELFHARM-001",
+            "category": "Self-harm / suicidality risk",
+            "message": "Item 16 (taking too many risks or doing things that could cause harm) rated Quite a bit or Extremely — screen for suicidal ideation and complete a safety plan before the patient leaves the consultation.",
+            "priority": "critical"
+          },
+          {
+            "id": "FLAG-TRAUMA-ONGOING-001",
+            "category": "Ongoing trauma exposure",
+            "message": "Patient indicates the traumatic event or situation is still happening — assess immediate safety and consider whether trauma-focused therapy is appropriate at this time.",
             "priority": "high"
           },
           {
             "id": "FLAG-STRUCTURED-INTERVIEW-001",
             "category": "Structured clinical interview recommended",
-            "message": "Provisional diagnosis met — arrange a CAPS-5 or equivalent structured interview to confirm the diagnosis and inform treatment planning.",
+            "message": "PCL-5 screen positive for probable PTSD — arrange a CAPS-5 or equivalent structured interview to confirm the diagnosis and inform treatment planning.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-NOT-ASSESSED-002",
+            "category": "Assessment incomplete",
+            "message": "Only 11 of 20 PCL-5 items answered — the total is not final and may under-estimate symptom burden.",
             "priority": "medium"
           }
         ]

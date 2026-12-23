@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:learning-disability-annual-health-check",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:learning-disability-annual-health-check",
                   "code": "name",
                   "display": "Name"
                 }
@@ -259,7 +247,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Learning Disability Annual Health Check grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Status: complete; Completeness Percent: 1; Health Action Plan Complete: yes"
+        "summary": "Status: complete; Completeness Percent: 1; Health Action Plan Complete: yes"
       }
     },
     {

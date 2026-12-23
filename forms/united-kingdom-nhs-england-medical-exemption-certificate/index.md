@@ -67,24 +67,13 @@ determination**, not a clinical risk score:
 
 | Outcome | Driver |
 | --- | --- |
-| `eligible` | At least one declared and clinician-confirmed qualifying condition. |
-| `ineligible` | No qualifying condition declared, or only excluded conditions (e.g. diet-only diabetes). |
-| `requires-clarification` | Cancer diagnosis pending histology, or "continuing physical disability" without home-care attestation. |
+| Eligible | At least one confirmed qualifying condition, every required part present, and signed. |
+| Ineligible | Only excluded conditions (e.g. diet-only diabetes), none selected on a finished form, or free prescriptions through another route (pregnancy, age). |
+| Requires clarification | A condition is selected but the detail its published wording depends on is missing, or cancer histology is not confirmed. |
+| Incomplete | A required part, such as the practitioner's signature, is still missing. |
 
-Safety flags fire independently of the outcome:
-
-- **Diet-only diabetes** declared — *ineligible* (educational flag).
-- **Temporary disability** declared (e.g. broken leg) — *ineligible*.
-- **Pregnancy** declared — direct the applicant to **FW8** (maternity exemption)
-  instead.
-- **Aged 60 or over** — eligible for free prescriptions on age grounds; no
-  FP92A required.
-- **Aged under 16, or 16–18 in full-time education** — eligible on age grounds.
-- **Missing practitioner signature** — application incomplete.
-- **Missing NHS number** — application incomplete (NHSBSA needs it to match
-  the patient record).
-- **Conflicting renewal** — an active certificate already exists; renewal
-  should be timed within the renewal window.
+An excluded condition does not cancel a confirmed one. The full rules, IDs, and
+flags are in [`spec/index.md`](spec/index.md) §3.
 
 ## 10-step single-page wizard
 

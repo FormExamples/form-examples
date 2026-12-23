@@ -54,20 +54,22 @@ osteoarthritis (Dawson et al., *J Bone Joint Surg Br* 1996). Each item is
 scored 0 (worst) to 4 (best); the total is the sum of the 12 items, 0–48,
 where 48 is the best possible outcome.
 
-| # | Item | Concept |
+| # | Item | Field |
 | --- | --- | --- |
-| 1 | Pain severity | Usual hip pain severity |
-| 2 | Washing and drying | Difficulty washing and drying yourself |
-| 3 | Transport | Difficulty getting in/out of a car, or using public transport |
-| 4 | Dressing (socks) | Difficulty putting on socks or stockings |
-| 5 | Shopping | Ability to do the household shopping alone |
-| 6 | Walking pain | Pain experienced walking |
-| 7 | Limping | Limping when walking |
-| 8 | Kneeling | Difficulty kneeling and getting up again |
-| 9 | Night pain | How often hip pain troubles you in bed at night |
-| 10 | Work interference | How much hip pain interferes with usual work |
-| 11 | Giving way | How often the hip feels like it might give way |
-| 12 | Stairs | Ability to walk down a flight of stairs |
+| 1 | Usual hip pain | `ohs_pain_severity` |
+| 2 | Pain in bed at night | `ohs_night_pain` |
+| 3 | Sudden, severe pain: shooting, stabbing, or spasms | `ohs_sudden_pain` |
+| 4 | Limping when walking | `ohs_limping` |
+| 5 | Walking time before the pain becomes severe | `ohs_walking_pain` |
+| 6 | Climbing a flight of stairs | `ohs_stairs` |
+| 7 | Putting on socks, stockings, or tights | `ohs_dressing_socks` |
+| 8 | Pain standing up from a chair after a meal | `ohs_standing_from_chair` |
+| 9 | Getting in or out of a car, or using public transport | `ohs_transport` |
+| 10 | Washing and drying | `ohs_washing_and_drying` |
+| 11 | Household shopping alone | `ohs_shopping` |
+| 12 | Pain interfering with usual work | `ohs_work_interference` |
+
+Items and answers follow the published questionnaire, in its order. Kneeling and giving way belong to the Oxford *Knee* Score and are not asked here.
 
 OHS category — **this form's operational convention** (a published banding is
 attributed to the OHS by secondary sources with minor variation; this repo
@@ -99,6 +101,8 @@ grade, and whether conservative measures are exhausted:
 Rule evaluation order: `continue-conservative` is checked first (conservative
 measures not exhausted overrides everything else), then `not-indicated`, then
 `strong-candidate`, then `candidate`, then `mdt-review` as the fallback.
+
+**Unanswered questions** ([`/spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)). A low score is a bad one, so an unanswered item must not count as 0. While any of the 12 items is unanswered the total is `null`; the engine reports `ohsHighestPossible` (every unanswered item scored 4) and takes the band from it. `satisfactory` is withheld (`''`, shown as "Incomplete"); any other band is shown with `provisional: true` ("At least …"). The candidacy is given only when every total still possible leads to it; it is also withheld until it is recorded whether conservative measures are exhausted. A missing Kellgren and Lawrence grade routes to `mdt-review`. `F-INCOMPLETE-001` (medium) lists what is missing.
 
 ## 4. Inputs and outputs
 

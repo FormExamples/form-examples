@@ -51,6 +51,7 @@
       id: 'performanceScore',
       header: 'Performance',
       sortable: true,
+      emptyValue: 'Incomplete',
       format: fmt((v: number) => `${v}/10`)
     },
 
@@ -64,6 +65,7 @@
       id: 'satisfactionScore',
       header: 'Satisfaction',
       sortable: true,
+      emptyValue: 'Incomplete',
       format: fmt((v: number) => `${v}/10`)
     },
     { id: 'satisfactionCategory', header: 'Sat. category', sortable: true },

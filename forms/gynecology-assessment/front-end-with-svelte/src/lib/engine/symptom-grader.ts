@@ -3,78 +3,61 @@ import { symptomDefinitions } from './symptom-rules';
 import { severityCategory } from './utils';
 
 /**
- * Pure function: calculates the Menstrual Symptom Severity Score from patient data.
- * Returns the total score (0-30), its category label, and fired rules
- * for each symptom that contributed to the score.
- *
- * Symptom Severity Scoring:
- *   0-5  = Minimal
- *   6-10 = Mild
- *   11-20 = Moderate
- *   21-30 = Severe
+ * Pure function: the Symptom Severity Score, the sum of six patient ratings, 0-18, and its
+ * band. The score and its bands are this form's own, not a published instrument.
+ *   0-2 Minimal, 3-6 Mild, 7-12 Moderate, 13-18 Severe
+ * `symptomScore` is null until every rating that applies is recorded.
  */
 export function calculateSymptomScore(data: AssessmentData): {
-  symptomScore: number;
+  symptomScore: number | null;
+  partialScore: number;
   symptomCategoryLabel: string;
+  provisional: boolean;
+  missing: string[];
   firedRules: FiredRule[];
 } {
-  const firedRules: FiredRule[] = [];
   const gs = data.gynecologicalSymptoms;
   const mh = data.menstrualHistory;
-
   const scores: (number | null)[] = [
-    mh.painSeverity,
+    mh.painSeverity ?? null,
     flowHeavinessScore(mh.flowHeaviness),
-    gs.pelvicPain,
-    gs.abnormalBleeding,
-    gs.discharge,
-    gs.urinarySymptoms,
-    null, // q7 - daily activities (captured below via composite)
-    null, // q8 - work/school (captured below via composite)
-    null, // q9 - relationships (captured below via composite)
-    null // q10 - emotional wellbeing (captured below via composite)
+    gs.pelvicPain ?? null,
+    gs.abnormalBleeding ?? null,
+    gs.discharge ?? null,
+    gs.urinarySymptoms ?? null
   ];
+  // Period pain and flow do not apply after the menopause.
+  const needed =
+    data.demographics.menopausalStatus === 'post-menopausal' ? [2, 3, 4, 5] : [0, 1, 2, 3, 4, 5];
+  const missing = needed.filter((i) => scores[i] === null).map((i) => symptomDefinitions[i].domain);
 
-  // For questions 7-10, we derive scores from the combination of symptoms
-  // These are scored based on the overall burden of symptoms
-  const symptomBurden = [
-    mh.painSeverity ?? 0,
-    flowHeavinessScore(mh.flowHeaviness) ?? 0,
-    gs.pelvicPain ?? 0,
-    gs.abnormalBleeding ?? 0,
-    gs.discharge ?? 0,
-    gs.urinarySymptoms ?? 0
-  ];
-  const totalPhysical = symptomBurden.reduce((a, b) => a + b, 0);
-  const impactScore = Math.min(3, Math.round(totalPhysical / 6));
-
-  // Set impact scores for quality-of-life domains
-  scores[6] = impactScore; // daily activities
-  scores[7] = impactScore; // work/school
-  scores[8] = impactScore; // relationships
-  scores[9] = impactScore; // emotional wellbeing
-
-  let symptomScore = 0;
-
-  for (let i = 0; i < scores.length; i++) {
-    const score = scores[i];
-    if (score !== null && score > 0) {
-      const definition = symptomDefinitions[i];
+  const firedRules: FiredRule[] = [];
+  let partialScore = 0;
+  symptomDefinitions.forEach((definition, i) => {
+    const score = scores[i] ?? 0;
+    if (score > 0) {
+      partialScore += score;
       firedRules.push({
         id: definition.id,
         domain: definition.domain,
         description: definition.text,
         score
       });
-      symptomScore += score;
-    } else if (score !== null) {
-      symptomScore += score;
     }
-  }
+  });
 
-  const symptomCategoryLabel = severityCategory(symptomScore);
-
-  return { symptomScore, symptomCategoryLabel, firedRules };
+  // A missing rating can only add points: Severe is final, Mild and Moderate are minimums,
+  // and Minimal is withheld.
+  const complete = missing.length === 0;
+  const category = severityCategory(partialScore);
+  return {
+    symptomScore: complete ? partialScore : null,
+    partialScore,
+    symptomCategoryLabel: complete || category !== 'Minimal' ? category : '',
+    provisional: !complete && (category === 'Mild' || category === 'Moderate'),
+    missing,
+    firedRules
+  };
 }
 
 /** Convert flow heaviness to numeric score. */

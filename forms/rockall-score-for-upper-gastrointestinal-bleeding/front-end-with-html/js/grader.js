@@ -1,4 +1,4 @@
-import { agePoints, comorbidityPoints, diagnosisPoints, riskBand, rockallRules, shockPoints, stigmataPoints } from './rules.js';
+import { agePoints, comorbidityPoints, diagnosisPoints, missingInputs, riskBand, rockallRules, shockPoints, stigmataPoints } from './rules.js';
 
 // Rockall grader. Pure functions: take an `AssessmentData` object, score the
 // three clinical parameters (age, shock, comorbidity) into a pre-endoscopy
@@ -20,8 +20,9 @@ import { agePoints, comorbidityPoints, diagnosisPoints, riskBand, rockallRules, 
 //                          ? (<= 2 low, 3-4 intermediate, >= 5 high)
 //                          : (clinical == 0 ? 'low' : 'clinical-only')
 //
-// A missing numeric input contributes 0 points for its parameter; `flags.js`
-// raises a data-completeness flag separately.
+// An unanswered item scores 0 in `minimumScore`, the least severe result still
+// possible. The totals are null until every item is answered, and a low band is
+// withheld ('') until then.
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
@@ -64,42 +65,56 @@ function calculateRockallGrade(data) {
   const age = agePoints(data);
   const shock = shockPoints(data);
   const comorbidity = comorbidityPoints(data);
-  const clinicalRockallScore = age + shock + comorbidity;
+  const minimumClinicalScore = age + shock + comorbidity;
+  const missing = missingInputs(data);
+  const clinicalRockallScore = missing.clinical.length === 0 ? minimumClinicalScore : null;
 
   const endoscopyDone = data.endoscopy.endoscopyPerformed === 'yes';
   const diagnosis = diagnosisPoints(data);
   const stigmata = stigmataPoints(data);
-  const fullRockallScore = endoscopyDone
-    ? clinicalRockallScore + diagnosis + stigmata
-    : null;
-
-  const band = riskBand(clinicalRockallScore, fullRockallScore);
-  const score = fullRockallScore !== null ? fullRockallScore : clinicalRockallScore;
+  const complete = missing.clinical.length === 0 && missing.endoscopic.length === 0;
+  // The least severe result still possible: an unanswered item scores 0 here.
+  const minimumScore = endoscopyDone
+    ? minimumClinicalScore + diagnosis + stigmata
+    : minimumClinicalScore;
+  const minimumBand = riskBand(minimumClinicalScore, endoscopyDone ? minimumScore : null);
+  // A low band is withheld until every item is answered.
+  const band = !complete && minimumBand === 'low' ? '' : minimumBand;
+  const provisional = !complete && band !== '';
+  const fullRockallScore = endoscopyDone && complete ? minimumScore : null;
+  const score = endoscopyDone ? fullRockallScore : clinicalRockallScore;
 
   const firedRules = evaluateRules(data);
 
   // Record the derived risk-band decision as a `band` audit row, mirroring the
   // grade_rule table's `band` parameter.
-  firedRules.push({
-    id: `R-BAND-${band.toUpperCase()}-01`,
-    parameter: 'band',
-    points: null,
-    category: 'risk-band',
-    description: endoscopyDone
-      ? `Full Rockall score ${fullRockallScore} of 11 -> ${band} risk`
-      : `Clinical Rockall score ${clinicalRockallScore} of 7 (pre-endoscopy) -> ${band}`
-  });
+  if (band !== '') {
+    const atLeast = complete ? '' : 'at least ';
+    firedRules.push({
+      id: `R-BAND-${band.toUpperCase()}-01`,
+      parameter: 'band',
+      points: null,
+      category: 'risk-band',
+      description: endoscopyDone
+        ? `Full Rockall score ${atLeast}${minimumScore} of 11 → ${band} risk`
+        : `Clinical Rockall score ${atLeast}${minimumScore} of 7 (pre-endoscopy) → ${band}`
+    });
+  }
 
   return {
     agePoints: age,
     shockPoints: shock,
     comorbidityPoints: comorbidity,
     clinicalRockallScore,
+    minimumClinicalScore,
     diagnosisPoints: diagnosis,
     stigmataPoints: stigmata,
     fullRockallScore,
+    minimumScore,
     riskBand: band,
     score,
+    complete,
+    provisional,
     endoscopyDone,
     firedRules
   };

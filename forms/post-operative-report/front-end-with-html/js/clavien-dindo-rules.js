@@ -3,7 +3,7 @@
 // The Clavien-Dindo system grades each surgical complication on the
 // intervention required:
 //
-//   Grade 0:   No complication
+//   Grade 0:   No complication (this form's label; the published scale starts at I)
 //   Grade I:   Any deviation from normal course; no pharmacologic, surgical,
 //              endoscopic, or radiologic intervention required.
 //   Grade II:  Pharmacological treatment required (incl. blood transfusion, TPN).
@@ -99,4 +99,23 @@ const rulesByGrade = clavienDindoRules.reduce((acc, r) => {
   return acc;
 }, {});
 
-export { clavienDindoRules, rulesByGrade as clavienDindoRuleByGrade };
+/**
+ * What is still missing from the complications section, as a sentence, or ''
+ * when it is complete. "No" is a complete answer whatever rows are left over.
+ * @param {import('./types.js').AssessmentData} data
+ * @returns {string}
+ */
+function missingComplicationAnswer(data) {
+  const { complicationsOccurred, complications } = data.complicationsAssessment;
+  if (complicationsOccurred === 'no') return '';
+  if (complicationsOccurred === '') {
+    return 'The question "Did any complications occur?" is not answered';
+  }
+  const rows = complications || [];
+  if (rows.length === 0) return 'Complications are said to have occurred, but none is listed';
+  const ungraded = rows.filter((c) => !c || !rulesByGrade[c.grade]).length;
+  if (ungraded === 0) return '';
+  return `${ungraded} listed complication${ungraded === 1 ? ' has' : 's have'} no Clavien-Dindo grade`;
+}
+
+export { clavienDindoRules, rulesByGrade as clavienDindoRuleByGrade, missingComplicationAnswer };

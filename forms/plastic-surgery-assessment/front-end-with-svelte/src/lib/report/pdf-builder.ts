@@ -4,7 +4,7 @@ import {
   asaClassLabel,
   woundClassLabel,
   complexityLabel,
-  riskLevelLabel,
+  overallRiskDisplay,
   bmiCategory,
   calculateAge
 } from '#lib/engine/utils.js';
@@ -37,7 +37,7 @@ export function buildPdfDocument(
     content: [
       // Title & Risk Level
       {
-        text: `Overall Risk: ${riskLevelLabel(result.overallRisk)}`,
+        text: `Overall Risk: ${overallRiskDisplay(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',

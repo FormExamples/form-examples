@@ -1729,15 +1729,18 @@ components:
           - ''
           description: 'DAS28 calculation method used: das28_esr or das28_crp.'
         diseaseActivityLevel:
-          type: string
+          type:
+          - string
+          - 'null'
           enum:
           - remission
           - low
           - moderate
           - high
           - ''
-          description: 'Disease activity category: remission, low, moderate, high, or empty string if
-            not yet graded.'
+          - null
+          description: 'Disease activity category: remission, low, moderate, or high. Null while an answer
+            it needs is missing.'
         gradedAt:
           type: string
           format: date-time
@@ -1747,7 +1750,6 @@ components:
       - updatedAt
       - assessmentId
       - das28Method
-      - diseaseActivityLevel
       - gradedAt
       description: Computed DAS28 disease activity grading result. One-to-one child of assessment.
     GradingAdditionalFlag:

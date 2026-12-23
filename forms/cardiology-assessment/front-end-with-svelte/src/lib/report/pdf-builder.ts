@@ -3,7 +3,7 @@ import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
   ccsClassLabel,
   nyhaClassLabel,
-  riskLevelLabel,
+  riskText,
   bmiCategory,
   calculateAge
 } from '#lib/engine/utils.js';
@@ -36,7 +36,7 @@ export function buildPdfDocument(
     content: [
       // Title & Risk Level
       {
-        text: `Overall Risk: ${riskLevelLabel(result.overallRisk)}`,
+        text: `Overall Risk: ${riskText(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',

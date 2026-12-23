@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>QRISK3 Cardiovascular Disease Risk Score — risk calculator</title>
-  <meta name="description" content="Primary-prevention QRISK3 calculator for UK primary care: demographic, lifestyle, comorbidity, and measurement inputs give a 10-year CVD risk percentage, risk band, and heart age, flagging the NICE >= 10% statin threshold.">
+  <title>QRISK3 Cardiovascular Disease Risk Score — input record</title>
+  <meta name="description" content="Records the QRISK3 inputs for UK primary care, checks that QRISK3 is valid for the patient, and lists what is missing. The risk itself is calculated at qrisk.org.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" id="theme-stylesheet" href="css/themes/light.css">
   <script>
@@ -26,7 +26,7 @@
       <div class="page-header-bar">
         <div class="page-header-title">
           <h1>QRISK3 Cardiovascular Disease Risk Score</h1>
-          <p class="subtitle">Primary-prevention 10-year CVD risk calculator with heart age and the NICE &gt;= 10% statin threshold.</p>
+          <p class="subtitle">Records the QRISK3 inputs and checks that QRISK3 is valid for the patient.</p>
         </div>
         <div class="page-header-controls no-print">
           <p class="subtitle page-header-link"><a href="dashboard.html">View the clinician dashboard →</a></p>
@@ -123,22 +123,27 @@
     </div>
   </header>
 
+  <aside class="clinical-use-notice" aria-label="Important notice">
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not
+    enter real patient or personal data.
+  </aside>
+
   <main>
     <div class="intro">
       <p>
-        Complete the sections below to estimate an adult's 10-year risk of a
-        first cardiovascular disease (CVD) event. QRISK3 is intended for
+        Complete the sections below to record the inputs of QRISK3, which
+        estimates an adult's 10-year risk of a first cardiovascular disease
+        (CVD) event. QRISK3 is intended for
         <strong>primary prevention</strong> in adults aged 25 to 84 without
-        established cardiovascular disease. A result of 10% or more meets the
-        NICE threshold at which a statin (atorvastatin 20 mg) should be offered
-        alongside lifestyle advice. Answers are saved automatically in your
+        established cardiovascular disease. Answers are saved automatically in your
         browser as you go.
       </p>
       <p>
-        This tool uses a documented <strong>representative</strong> weighted
-        model in the shape of QRISK3 for demonstration — it is not the official
-        QRISK3-2017 algorithm and must not drive real prescribing decisions.
-        QRISK3 estimates risk; it is not a diagnosis and does not prescribe.
+        <strong>This form does not calculate the QRISK3 percentage.</strong> It
+        checks that QRISK3 is valid for the patient and that every input is
+        recorded. For the risk, enter the inputs in the QRISK3 calculator at
+        <a href="https://qrisk.org">https://qrisk.org</a>.
       </p>
     </div>
 
@@ -191,9 +196,8 @@
       <p>
         QRISK3 (Hippisley-Cox et al., BMJ 2017; 357:j2099) is the calculator
         recommended by NICE (NG238 / CG181) for CVD risk assessment in England
-        and Wales. This implementation is a representative approximation for
-        information only; it is not a diagnosis. Discuss results with a
-        clinician and use validated tooling for real clinical decisions.
+        and Wales. This form records its inputs and does not calculate a result.
+        The calculator is at <a href="https://qrisk.org">https://qrisk.org</a>.
       </p>
     </footer>
 

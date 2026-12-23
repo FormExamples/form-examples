@@ -55,12 +55,30 @@ pub struct NeurodiversityAdjustmentResponse {
     pub worker_department: String,
     /// Employer-assigned employee / payroll reference.
     pub worker_employee_reference: String,
+    /// Worker email address.
+    #[serde(default)]
+    pub worker_email: String,
+    /// Worker telephone number.
+    #[serde(default)]
+    pub worker_phone: String,
 
     // Manager / HR identity
     /// Manager / HR contact (decision-maker) name.
     pub manager_name: String,
     /// Manager role handling the request.
     pub manager_role: String,
+    /// Manager job title.
+    #[serde(default)]
+    pub manager_job_title: String,
+    /// Manager department.
+    #[serde(default)]
+    pub manager_department: String,
+    /// Manager email address.
+    #[serde(default)]
+    pub manager_email: String,
+    /// Manager telephone number.
+    #[serde(default)]
+    pub manager_phone: String,
 
     // Response lifecycle and provenance
     /// Response lifecycle status.
@@ -178,6 +196,9 @@ pub struct GradingResult {
     pub outcome_classification: OutcomeClassification,
     /// Axis B — legal / discrimination risk band.
     pub legal_risk_band: LegalRiskBand,
+    /// Whether the legal-risk band is provisional ("at least"): no decision is
+    /// recorded, and one could still raise it.
+    pub provisional: bool,
     /// Axis C — response completeness percent (0–100).
     pub completeness_percent: i32,
     /// Axis D — follow-up / review urgency.

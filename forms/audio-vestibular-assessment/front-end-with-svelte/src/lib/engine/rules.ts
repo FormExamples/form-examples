@@ -29,8 +29,8 @@ import type {
 } from './types';
 
 /**
- * Canonical DHI item ordering. 25 items: 7 functional (F), 9 emotional (E),
- * 9 physical (P). Numbering matches the Jacobson & Newman 1990 instrument.
+ * Canonical DHI item ordering. 25 items: 9 functional (F), 9 emotional (E),
+ * 7 physical (P). Numbering matches the Jacobson & Newman 1990 instrument.
  */
 export const DHI_ITEMS: DhiItem[] = [
   { num: 1, subscale: 'P', text: 'Does looking up increase your problem?' },
@@ -116,26 +116,49 @@ export const DHI_ITEMS: DhiItem[] = [
   { num: 25, subscale: 'P', text: 'Does bending over increase your problem?' }
 ];
 
-/** Calculate a four-frequency PTA from {hz500, hz1000, hz2000, hz4000}. */
-export function calculatePtaFromThresholds(thr: EarThresholds | null | undefined): number | null {
-  if (!thr) return null;
-  const vs = [thr.hz500, thr.hz1000, thr.hz2000, thr.hz4000].filter(
-    (v): v is number => typeof v === 'number' && !Number.isNaN(v)
-  );
-  if (vs.length === 0) return null;
-  const sum = vs.reduce((a, b) => a + b, 0);
-  return Math.round((sum / vs.length) * 10) / 10;
+/**
+ * Lowest and highest four-frequency PTA still possible for one ear. A threshold
+ * that has not been measured could lie anywhere in the range the form accepts
+ * (-10 to 120 dB HL).
+ */
+export function ptaRange(thr: EarThresholds | null | undefined): { min: number; max: number } {
+  const all = [thr?.hz500, thr?.hz1000, thr?.hz2000, thr?.hz4000];
+  const average = (missing: number) =>
+    Math.round((all.reduce<number>((sum, v) => sum + (v ?? missing), 0) / all.length) * 10) / 10;
+  return { min: average(-10), max: average(120) };
 }
 
-/** Classify a numeric better-ear PTA into a WHO hearing-loss grade. */
+/** Four-frequency PTA from {hz500, hz1000, hz2000, hz4000}; null until all four are measured. */
+export function calculatePtaFromThresholds(thr: EarThresholds | null | undefined): number | null {
+  const range = ptaRange(thr);
+  return range.min === range.max ? range.min : null;
+}
+
+/** Classify a numeric better-ear PTA into a WHO hearing-loss grade; '' when there is no PTA. */
 export function classifyHearingLossGrade(pta: number | null | undefined): HearingLossGrade {
-  if (pta === null || pta === undefined || Number.isNaN(pta)) return 'unknown';
+  if (pta === null || pta === undefined || Number.isNaN(pta)) return '';
   if (pta < 20) return 'normal';
   if (pta < 35) return 'mild';
   if (pta < 50) return 'moderate';
   if (pta < 65) return 'moderately-severe';
   if (pta < 80) return 'severe';
   return 'profound';
+}
+
+/**
+ * Band for a score known only to lie between `min` and `max`. The least severe
+ * band still possible is reported, and marked provisional while a missing answer
+ * could raise it; the reassuring band is withheld ('') until it is certain.
+ */
+export function bandForRange<T extends string>(
+  range: { min: number; max: number },
+  classify: (value: number) => T,
+  reassuring: T
+): { band: T | ''; provisional: boolean } {
+  const band = classify(range.min);
+  const certain = classify(range.max) === band;
+  if (!certain && band === reassuring) return { band: '', provisional: false };
+  return { band, provisional: !certain };
 }
 
 /** Score one DHI answer ('yes' = 4, 'sometimes' = 2, 'no'/'' = 0). */

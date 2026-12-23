@@ -19,6 +19,8 @@ function createAppropriateRequest(): NuclearMedicineRequest {
   d.safety.pregnancyStatus = 'not-applicable';
   d.justification.irMeRJustification = 'Suspected bone metastases in known malignancy.';
   d.triage.urgency = 'routine';
+  d.safety.egfr = 90;
+  d.safety.screenComplete = true;
   return d;
 }
 
@@ -64,10 +66,10 @@ describe('Nuclear medicine request four-axis vetting engine', () => {
     expect(g.recommendation).toBe('query-referrer');
   });
 
-  it('defaults to a provisional may-be-appropriate score when indication or scan type is unspecified', () => {
+  it('does not score appropriateness when indication or scan type is unspecified', () => {
     const g = calculateGrade(createDefault());
-    expect(g.appropriatenessScore).toBe(5);
-    expect(g.appropriatenessBand).toBe('may-be-appropriate');
+    expect(g.appropriatenessScore).toBeNull();
+    expect(g.appropriatenessBand).toBe('');
   });
 
   // --- Axis B — pregnancy / breastfeeding / interference escalation -----
@@ -215,5 +217,27 @@ describe('Nuclear medicine request four-axis vetting engine', () => {
     const g = calculateGrade(createAppropriateRequest());
     const ids = g.firedRules.map((r) => r.ruleId);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('withholds the preparation and radiation safety band from a blank request', () => {
+    const g = calculateGrade(createDefault());
+    expect(g.prepSafetyBand).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(g.recommendation).not.toBe('accept');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-SAFETY-INCOMPLETE')).toBe(true);
+    expect(g.firedRules.some((r) => r.ruleId === 'R-SAFETY-OK')).toBe(false);
+    expect(g.appropriatenessScore).toBeNull();
+    expect(g.appropriatenessBand).toBe('');
+    expect(g.flags.some((f) => f.flagId === 'F-UNANSWERED-001')).toBe(true);
+  });
+
+  it('shows a raised band at once, marked provisional', () => {
+    const r = createDefault();
+    r.safety.breastfeeding = true;
+    const g = calculateGrade(r);
+    expect(g.prepSafetyBand).toBe('caution');
+    expect(g.provisional).toBe(true);
   });
 });

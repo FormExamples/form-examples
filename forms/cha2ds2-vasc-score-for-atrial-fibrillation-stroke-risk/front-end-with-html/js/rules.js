@@ -107,4 +107,22 @@ const cha2ds2VascRules = [
   }
 ];
 
-export { cha2ds2VascRules };
+/** The criteria that are still unanswered, by name.
+ * @param {import('./types.js').AssessmentData} data
+ * @returns {string[]}
+ */
+function missingInputs(data) {
+  const missing = [];
+  if (data.cardiac.congestiveHeartFailure === '') missing.push('congestive heart failure');
+  if (data.cardiac.hypertension === '') missing.push('hypertension');
+  if (data.cardiac.vascularDisease === '') missing.push('vascular disease');
+  if (data.metabolic.diabetes === '') missing.push('diabetes');
+  if (data.metabolic.priorStrokeTiaThromboembolism === '') {
+    missing.push('prior stroke / TIA / thromboembolism');
+  }
+  if (data.identification.ageYears === null) missing.push('age (years)');
+  if (data.identification.sex === '') missing.push('sex');
+  return missing;
+}
+
+export { cha2ds2VascRules, missingInputs };

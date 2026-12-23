@@ -17,8 +17,10 @@ AHA PREVENT risk calculator predicting 10- and 30-year risk of total cardiovascu
 - **Range**: 10-year and 30-year risk as percentages (0.0-100.0%)
 - **Predicted outcomes**: total CVD, atherosclerotic CVD (ASCVD), heart failure (HF)
 - **Categories** (10-year total CVD): Low (< 5 %), Borderline (5 - < 7.5 %), Intermediate (7.5 - < 20 %), High (≥ 20 %)
-- **Engine files**: `types.ts`, `prevent-grader.ts`, `prevent-rules.ts`, `flagged-issues.ts`, `utils.ts`
-- **Test file**: `prevent-grader.test.ts`
+- **Equations**: the published base model only; bands are the 2019 ACC/AHA ASCVD cut-points applied to total CVD
+- **Withheld**: no percentage while an input is unanswered or outside the published limits
+- **Engine files**: `types.ts`, `prevent-equations.ts`, `risk-grader.ts`, `risk-rules.ts`, `flagged-issues.ts`, `utils.ts`
+- **Test file**: `risk-grader.test.ts`
 
 ## Assessment steps (9 total)
 

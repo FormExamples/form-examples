@@ -33,8 +33,8 @@ pre-endoscopy (clinical) Rockall score of 0-7. When `endoscopyPerformed == 'yes'
 the two endoscopic parameters — diagnosis (0/1/2) and stigmata (0/2) — extend it
 to a full (post-endoscopy) score of 0-11, banded low (≤ 2), intermediate (3-4),
 or high (≥ 5). Otherwise the clinical score stands and the band is `clinical-only`
-(a clinical 0 reports `low`). A missing numeric input scores 0 for its parameter
-and raises a data-completeness flag. Thresholds per spec §4.
+(a clinical 0 reports `low`). The totals and a low band are withheld until every
+scored item is answered. Thresholds per spec §4.
 
 ## Conventions
 

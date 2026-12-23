@@ -516,8 +516,8 @@ CREATE TABLE advance_decision_to_refuse_treatment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES advance_decision_to_refuse_treatment.assessment(id) ON DELETE CASCADE,
-    validity_level VARCHAR(12) NOT NULL DEFAULT 'incomplete'
-        CHECK (validity_level IN ('valid', 'invalid', 'incomplete')),
+    validity_level VARCHAR(12) NOT NULL DEFAULT 'draft'
+        CHECK (validity_level IN ('draft', 'complete', 'valid', 'invalid')),
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
@@ -531,7 +531,7 @@ COMMENT ON TABLE advance_decision_to_refuse_treatment.grade IS
 COMMENT ON COLUMN advance_decision_to_refuse_treatment.grade.assessment_id IS
     'Foreign key to the parent assessment (unique, enforcing 1:1).';
 COMMENT ON COLUMN advance_decision_to_refuse_treatment.grade.validity_level IS
-    'Overall validity classification: valid, invalid, or incomplete per Mental Capacity Act 2005 requirements.';
+    'Overall validity classification per Mental Capacity Act 2005 requirements: draft, complete, valid, or invalid.';
 COMMENT ON COLUMN advance_decision_to_refuse_treatment.grade.graded_at IS
     'Timestamp when the validity grading was computed.';
 

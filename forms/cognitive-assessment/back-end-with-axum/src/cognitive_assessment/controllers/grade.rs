@@ -10,7 +10,7 @@ use crate::models::grades::Model;
 #[serde(rename_all = "camelCase")]
 pub struct Params {
     pub assessment_id: Uuid,
-    pub mmse_total_score: i32,
+    pub mmse_total_score: Option<i32>,
     pub cognitive_category: String,
     pub graded_at: DateTimeWithTimeZone,
 }

@@ -7,6 +7,7 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">Post-Traumatic Stress Assessment</h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/post-traumatic-stress-assessment/{plural}/new"
@@ -25,7 +26,7 @@
     >
       <h2 class="text-lg font-semibold">Clinician dashboard</h2>
       <p class="mt-2 text-sm text-base-content/70">
-        Browse assessed patients with their computed PCL-5 total score and severity category, and
+        Browse assessed patients with their computed PCL-5 total score and cut-off result, and
         filter by category and probable-PTSD status.
       </p>
       <span class="mt-4 inline-block text-sm font-semibold text-primary">Open the dashboard →</span>
@@ -41,8 +42,8 @@
           Capture a structured trauma-symptom profile across the four DSM-5 symptom clusters —
           intrusion (B), avoidance (C), negative alterations in cognitions and mood (D), and
           alterations in arousal and reactivity (E) — and produce a graded report — PCL-5 total
-          score, severity category, DSM-5 provisional-diagnosis status, and flagged issues — to
-          support clinical review.
+          score, cut-off result, DSM-5 symptom pattern, and flagged issues — to support clinical
+          review.
         </dd>
       </div>
       <div>

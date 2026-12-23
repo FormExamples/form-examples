@@ -4,9 +4,12 @@ HRT eligibility and symptom assessment using the MRS (Menopause Rating Scale) co
 
 ## Scoring system
 
-- **Instrument**: MRS (Menopause Rating Scale)
-- **Range**: Composite score across somatic, psychological, and urogenital subscales
-- **Categories**: Based on subscale and total severity ratings
+- **Instrument**: MRS (Menopause Rating Scale), 11 items scored 0-4
+- **Range**: 0-44, from three subscales: somatic 0-16, psychological 0-16, urogenital 0-12
+- **Categories** (Heinemann et al. 2004, table 6): 0-4 no/minimal, 5-8 mild, 9-16 moderate,
+  17-44 severe
+- **HRT risk classification**: Favourable, Acceptable, Cautious or Contraindicated. This is
+  the form's own rule for contraindications and caution factors, not a published instrument
 
 ## Steps
 
@@ -27,7 +30,7 @@ HRT eligibility and symptom assessment using the MRS (Menopause Rating Scale) co
 
 ```
 hormone-replacement-therapy-assessment/
-  front-end-with-svelte/
+  front-end-with-html/
   front-end-with-svelte/
   back-end-with-axum/
 ```

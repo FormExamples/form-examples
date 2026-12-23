@@ -150,7 +150,12 @@ details, adaptation, care-leaver proof); a disregarded occupant with
 
 *Indicative outcome* (grader output `indicativeOutcome`): `25-percent-discount`,
 `50-percent-discount`, `full-exemption`, `smi-disregard`, `band-reduction`,
-`care-leaver-relief`, `means-tested-reduction`, or `none`.
+`care-leaver-relief`, `means-tested-reduction`, or `none`. `none` ("No discount
+indicated") is given only to a likely ineligible claim. With no claim type chosen the
+outcome is `''`, shown as "Incomplete" (see
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md));
+`eligibilityClass` is `incomplete`, and `F-INCOMPLETE-APPLICATION-001` names what is
+missing.
 
 Grader output: `{ eligibilityClass, countedAdults, indicativeOutcome }`.
 

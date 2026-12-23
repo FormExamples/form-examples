@@ -39,5 +39,10 @@
     "p10": { "done": false, "evidence": "" },
     "p11": { "done": false, "evidence": "Likert results 2.8/5." },
     "p12": { "done": true,  "evidence": "" }
+  },
+  "signoff": {
+    "override": "",
+    "overrideReason": "",
+    "signedBy": ""
   }
 }

@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { buttonActivation } from "../Button/disabled-activation";
     import type { SvelteHTMLElements } from "svelte/elements";
     // SubmitInput component
     //
@@ -64,5 +63,4 @@
     {value}
     {disabled}
     {...restProps}
-    {...buttonActivation(restProps, disabled)}
 />

@@ -80,7 +80,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Caprini Venous Thromboembolism Risk Assessment grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Total Score: 5; Risk Band: very-low; Prophylaxis Recommendation: Example text."
+        "summary": "Total Score: 5; Risk Band: very-low; Prophylaxis Recommendation: Example text."
       }
     },
     {
@@ -203,18 +203,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:caprini-venous-thromboembolism-risk-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [

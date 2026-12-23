@@ -64,17 +64,40 @@ describe('corrected-calcium engine', () => {
     expect(r.classification).toBe('normal');
   });
 
-  it('returns unknown when either input is missing', () => {
+  it('withholds the classification when either input is missing', () => {
     const missingAlbumin = createNormalPatient();
     missingAlbumin.albumin.albumin = null;
     const r = calculateCorrectedCalcium(missingAlbumin);
     expect(r.correctedCalcium).toBeNull();
     expect(r.correctedCalciumRaw).toBeNull();
-    expect(r.classification).toBe('unknown');
+    expect(r.classification).toBe('');
 
     const missingCalcium = createNormalPatient();
     missingCalcium.calcium.totalCalcium = null;
-    expect(calculateCorrectedCalcium(missingCalcium).classification).toBe('unknown');
+    expect(calculateCorrectedCalcium(missingCalcium).classification).toBe('');
+  });
+
+  it('classifies a value of exactly 2.20 as normal despite floating-point noise', () => {
+    const d = createNormalPatient();
+    d.calcium.totalCalcium = 1.9;
+    d.albumin.albumin = 25; // 1.90 + 0.02 × 15 = 2.20
+    const r = calculateCorrectedCalcium(d);
+    expect(r.correctedCalciumRaw).toBe(2.2);
+    expect(r.classification).toBe('normal');
+    expect(r.flaggedIssues).toHaveLength(0);
+  });
+
+  it('flags an extreme total calcium while the albumin is missing', () => {
+    const ids = (totalCalcium: number) => {
+      const d = createNormalPatient();
+      d.calcium.totalCalcium = totalCalcium;
+      d.albumin.albumin = null;
+      return calculateCorrectedCalcium(d).flaggedIssues.map((f) => f.id);
+    };
+    expect(ids(3.0)).toEqual(['F-UNCORRECTED-CALCIUM-001', 'F-INCOMPLETE-DATA-001']);
+    expect(ids(1.89)).toEqual(['F-UNCORRECTED-CALCIUM-001', 'F-INCOMPLETE-DATA-001']);
+    expect(ids(2.99)).toEqual(['F-INCOMPLETE-DATA-001']);
+    expect(ids(1.9)).toEqual(['F-INCOMPLETE-DATA-001']);
   });
 
   it('classifies the 2.20 lower boundary as normal, below it as hypocalcaemia', () => {

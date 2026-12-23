@@ -43,7 +43,19 @@ const sampleReports = [
     abnormalitySeverity: 'major',
     followUpUrgency: 'critical-alert',
     reportCompletenessPercent: 40,
-    flagCount: 8
+    flagCount: 9
+  },
+  {
+    id: 'HP-2026-0004',
+    patientName: 'David Müller',
+    specimenSite: 'left forearm',
+    reportStatus: 'preliminary',
+    reportedDate: '2026-08-20',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
+    reportCompletenessPercent: 60,
+    flagCount: 2
   }
 ];
 

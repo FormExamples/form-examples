@@ -1,57 +1,85 @@
-import type { AssessmentData, RebaScore, FiredRule, GradingResult } from './types';
-import { rebaRules } from './reba-rules';
+import type { AssessmentData, FiredRule, GradingResult, RebaResult } from './types';
+import { rebaInputs, tableA, tableB, tableC } from './reba-rules';
 import { detectAdditionalFlags } from './flagged-issues';
 import { rebaRiskLevel } from './utils';
 
 /**
- * Pure function: evaluates all REBA rules against assessment data.
- * The REBA score is determined by summing the scores of all fired rules,
- * clamped to the 1-15 range.
- * A score of 1 indicates negligible risk (no rules fired).
+ * The published REBA score.
+ *
+ * Score A is Table A (neck, trunk, legs) plus load and shock. Score B is Table B
+ * (upper arm, lower arm, wrist) plus coupling. The REBA score is Table C (score A,
+ * score B) plus the activity score, 1 to 15.
+ *
+ * While an input is unanswered it counts as the least it can be, which gives the
+ * least severe score still possible. That score is never shown as the total: the
+ * risk level is withheld if it would be negligible, and is provisional if not.
  */
-export function calculateREBA(data: AssessmentData): {
-  rebaScore: RebaScore;
-  riskLevel: string;
-  firedRules: FiredRule[];
-} {
-  const firedRules: FiredRule[] = [];
+export function calculateREBA(data: AssessmentData): RebaResult {
+  const inputs = rebaInputs(data);
+  const missingItems = inputs.filter((i) => i.score === null).map((i) => i.label);
+  const value: Record<string, number> = {};
+  for (const i of inputs) value[i.id] = i.score ?? i.least;
 
-  for (const rule of rebaRules) {
-    try {
-      if (rule.evaluate(data)) {
-        firedRules.push({
-          id: rule.id,
-          system: rule.system,
-          description: rule.description,
-          score: rule.score
-        });
+  const postureA = tableA[value['REBA-NECK'] - 1][value['REBA-TRUNK'] - 1][value['REBA-LEGS'] - 1];
+  const scoreA = postureA + value['REBA-LOAD'] + value['REBA-SHOCK'];
+  const postureB =
+    tableB[value['REBA-LOWER-ARM'] - 1][value['REBA-UPPER-ARM'] - 1][value['REBA-WRIST'] - 1];
+  const scoreB = postureB + value['REBA-COUPLING'];
+  const scoreC = tableC[scoreA - 1][scoreB - 1];
+  const activity = value['REBA-STATIC'] + value['REBA-REPEATED'] + value['REBA-RAPID'];
+  const minimumScore = scoreC + activity;
+
+  const complete = missingItems.length === 0;
+  const riskLevel = complete || minimumScore > 1 ? rebaRiskLevel(minimumScore) : '';
+
+  // The working: each recorded input, then the table results once they are final.
+  const firedRules: FiredRule[] = inputs
+    .filter((i) => i.score !== null)
+    .map((i) => ({ id: i.id, system: i.system, description: i.label, score: i.score as number }));
+  if (complete) {
+    firedRules.push(
+      {
+        id: 'REBA-SCORE-A',
+        system: 'Table A',
+        description: `Score A: table A gives ${postureA}, plus load and shock`,
+        score: scoreA
+      },
+      {
+        id: 'REBA-SCORE-B',
+        system: 'Table B',
+        description: `Score B: table B gives ${postureB}, plus coupling`,
+        score: scoreB
+      },
+      {
+        id: 'REBA-SCORE-C',
+        system: 'Table C',
+        description: 'Score C: table C, from score A and score B',
+        score: scoreC
+      },
+      {
+        id: 'REBA-TOTAL',
+        system: 'REBA',
+        description: 'REBA score: score C plus the activity score',
+        score: minimumScore
       }
-    } catch (e) {
-      // Rule evaluation failed - log for debugging but continue grading
-      console.warn(`REBA rule ${rule.id} evaluation failed:`, e);
-    }
+    );
   }
 
-  const rawScore = firedRules.reduce((sum, r) => sum + r.score, 0);
-  const rebaScore: RebaScore = firedRules.length === 0 ? 1 : Math.min(Math.max(rawScore, 1), 15);
-  const riskLevel = rebaRiskLevel(rebaScore);
-
-  return { rebaScore, riskLevel, firedRules };
+  return {
+    rebaScore: complete ? minimumScore : null,
+    minimumScore,
+    riskLevel,
+    provisional: !complete && riskLevel !== '',
+    missingItems,
+    firedRules
+  };
 }
 
-/**
- * Full grading entry point used by the form and the dashboard: runs the REBA
- * scoring engine and the additional-flag detector and stamps the result with a
- * timestamp, producing the complete {@link GradingResult}.
- */
+/** Full grading entry point for the form and the dashboard: the REBA result and the flags. */
 export function gradeAssessment(data: AssessmentData): GradingResult {
-  const { rebaScore, riskLevel, firedRules } = calculateREBA(data);
-  const additionalFlags = detectAdditionalFlags(data);
   return {
-    rebaScore,
-    riskLevel,
-    firedRules,
-    additionalFlags,
+    ...calculateREBA(data),
+    additionalFlags: detectAdditionalFlags(data),
     timestamp: new Date().toISOString()
   };
 }

@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { unansweredScreenItems } from './dev-rules';
 
 /**
  * Detects additional flags that should be highlighted for the paediatrician,
@@ -220,6 +221,16 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Social Environment',
       message: `Excessive screen time (${data.socialEnvironmental.screenTimeHoursPerDay} hours/day)`,
       priority: 'low'
+    });
+  }
+
+  const unanswered = unansweredScreenItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Not yet answered: ${unanswered.join(', ')}. A normal result is not given until these are answered.`,
+      priority: 'medium'
     });
   }
 

@@ -62,6 +62,12 @@
     </div>
   </header>
 
+  <aside class="clinical-use-notice" aria-label="Important notice">
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not
+    enter real patient or personal data.
+  </aside>
+
   <main>
     <form id="wizard" class="form" novalidate aria-label="ICVP">
       <div
@@ -141,17 +147,17 @@
         </label>
         <label class="label">Declared pregnancy?
           <select name="declaredPregnancy" class="select">
-            <option value="">No</option><option value="yes">Yes</option>
+            <option value="">Select…</option><option value="no">No</option><option value="yes">Yes</option>
           </select>
         </label>
         <label class="label">Declared breastfeeding?
           <select name="declaredBreastfeeding" class="select">
-            <option value="">No</option><option value="yes">Yes</option>
+            <option value="">Select…</option><option value="no">No</option><option value="yes">Yes</option>
           </select>
         </label>
         <label class="label">Declared immunosuppression?
           <select name="declaredImmunosuppression" class="select">
-            <option value="">No</option><option value="yes">Yes</option>
+            <option value="">Select…</option><option value="no">No</option><option value="yes">Yes</option>
           </select>
         </label>
       </fieldset>
@@ -233,7 +239,7 @@
         <legend class="fieldset-legend">Step 8 — Summary, medical waiver &amp; sign-off</legend>
         <label class="label">Medical waiver?
           <select name="medicalWaiver" class="select">
-            <option value="">No</option><option value="yes">Yes</option>
+            <option value="">Select…</option><option value="no">No</option><option value="yes">Yes</option>
           </select>
         </label>
         <label class="label">Medical waiver reason <textarea name="medicalWaiverReason" class="text-area-input" rows="3"></textarea></label>

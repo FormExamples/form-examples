@@ -1,3 +1,5 @@
+import { mustRules } from './must-rules.js';
+
 // Flagged-issue detection. Independent of MUST score (which the grader
 // computes), this module raises clinician-facing flags for severe
 // underweight, significant weight loss, swallowing difficulty / choking,
@@ -31,7 +33,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-BMI-001',
       category: 'Anthropometrics',
       message: `BMI ${anthro.bmi} - severe underweight (<16); urgent dietetic review recommended.`,
-      priority: 'urgent'
+      priority: 'high'
     });
   } else if (anthro.bmi !== null && anthro.bmi < 18.5) {
     flags.push({
@@ -55,7 +57,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-WL-001',
       category: 'Weight Loss',
       message: `${anthro.weightLossPercent}% unplanned weight loss - severe loss; urgent assessment recommended.`,
-      priority: 'urgent'
+      priority: 'high'
     });
   } else if (anthro.weightLossPercent !== null && anthro.weightLossPercent > 10) {
     flags.push({
@@ -79,7 +81,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-ACUTE-001',
       category: 'Acute Illness',
       message: 'Acutely ill with no nutritional intake for >5 days - immediate intervention indicated.',
-      priority: 'urgent'
+      priority: 'high'
     });
   }
 
@@ -128,7 +130,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-SWAL-001',
       category: 'Swallowing',
       message: 'Choking episodes reported - urgent SLT (speech and language therapy) referral.',
-      priority: 'urgent'
+      priority: 'high'
     });
   }
   if (swal.swallowingDifficulty === 'yes') {
@@ -214,7 +216,7 @@ function detectAdditionalFlags(data) {
         id: `FLAG-ALLERGY-ANAPH-${i}`,
         category: 'Food Allergy',
         message: `ANAPHYLAXIS history: ${a.allergen || '(allergen not specified)'}.`,
-        priority: 'urgent'
+        priority: 'high'
       });
     }
   }
@@ -267,8 +269,19 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // ─── Unanswered MUST steps ────────────────────────────────
+  const missing = mustRules.filter((rule) => rule.evaluate(data) < 0).map((rule) => rule.category);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: `MUST is incomplete - not recorded: ${missing.join(', ')}.`,
+      priority: 'medium'
+    });
+  }
+
+  // Sort: high > medium > low
+  const priorityOrder = { high: 0, medium: 1, low: 2 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

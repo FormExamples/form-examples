@@ -24,6 +24,18 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - 6-10: Moderate effect on patient's life
   - 11-20: Very large effect on patient's life
   - 21-30: Extremely large effect on patient's life
+- **Question 7**: "Yes, prevented work or study" scores 3; if "No", how much of a problem it was scores 0 to 2.
+- **Fired rules**: one per question that scored above 0.
+
+### Unanswered questions
+
+The published DLQI instructions are an exception to [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/) and are followed here:
+
+- One unanswered question scores 0 and the total and category are given as usual.
+- Two or more unanswered: the DLQI is not scored. `dlqiScore` is `null` and the category is `''`, shown as "Incomplete", even if the answers already add up to a higher category.
+- `FLAG-INCOMPLETE-001` (medium) names the unanswered questions in both cases. The other flags do not depend on the score.
+
+**Sources.** Finlay AY, Khan GK. Clin Exp Dermatol 1994;19:210-216. Hongbo Y et al. J Invest Dermatol 2005;125:659-664 (bands). Cardiff University, DLQI instructions for use and scoring (unanswered questions).
 
 ## 4. Inputs and outputs
 

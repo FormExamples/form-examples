@@ -8,7 +8,8 @@ import {
   radiationDoseLabel,
   triageTierLabel,
   recommendationLabel,
-  calculateAge
+  calculateAge,
+  atLeast
 } from '#lib/engine/utils.js';
 
 /** Builds the pdfmake document definition for the nuclear medicine request vetting report. */
@@ -79,9 +80,12 @@ export function buildPdfDocument(
             [
               field(
                 'A · Appropriateness',
-                `${result.appropriatenessScore}/9 — ${appropriatenessLabel(result.appropriatenessBand)}`
+                `${result.appropriatenessScore ?? '–'}/9 — ${appropriatenessLabel(result.appropriatenessBand)}`
               ),
-              field('B · Preparation & radiation safety', prepSafetyLabel(result.prepSafetyBand))
+              field(
+                'B · Preparation & radiation safety',
+                atLeast(prepSafetyLabel(result.prepSafetyBand), result.provisional)
+              )
             ],
             [
               field('B · Radiation dose', radiationDoseLabel(result.radiationDoseBand)),

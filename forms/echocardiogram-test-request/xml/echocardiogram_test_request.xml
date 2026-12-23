@@ -30,6 +30,10 @@
 <ejection_fraction_known>0.0</ejection_fraction_known>
 <on_cardiotoxic_chemotherapy>true</on_cardiotoxic_chemotherapy>
 <relevant_medications>Paracetamol</relevant_medications>
+<suspected_endocarditis>true</suspected_endocarditis>
+<severe_symptomatic_valve>true</severe_symptomatic_valve>
+<acute_heart_failure>true</acute_heart_failure>
+<screen_complete>true</screen_complete>
 <urgency>routine</urgency>
 <supervising_consultant></supervising_consultant>
 <requester_contact>07700900001</requester_contact>

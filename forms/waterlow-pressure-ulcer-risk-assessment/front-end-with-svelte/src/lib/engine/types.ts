@@ -39,7 +39,7 @@ export type MajorSurgeryTrauma =
   'none' | 'orthopaedic-spinal' | 'on-table-over-2h' | 'on-table-over-6h' | '';
 export type Medication = 'none' | 'high-dose-steroids-cytotoxics-anti-inflammatory' | '';
 export type ExistingPressureDamage = 'no' | 'yes' | '';
-export type RiskBand = 'low' | 'at-risk' | 'high' | 'very-high';
+export type RiskBand = 'low' | 'at-risk' | 'high' | 'very-high' | '';
 export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — assessment context. */
@@ -59,19 +59,26 @@ export interface Identification {
   sex: Sex;
 }
 
-/** Step 3 — weighted core category inputs. */
+/** Step 3 — weighted core category inputs. A list means several options can apply. */
 export interface Core {
   buildWeightForHeight: BuildWeightForHeight;
-  skinType: SkinType;
+  skinType: SkinType[];
   continence: Continence;
-  mobility: Mobility;
+  mobility: Mobility[];
+}
+
+/** Step 3 — malnutrition screening (sections A to C of the card). */
+export interface Nutrition {
+  recentWeightLoss: 'no' | 'yes' | 'unsure' | '';
+  weightLossAmount: '0-5-to-5-kg' | '5-to-10-kg' | '10-to-15-kg' | 'over-15-kg' | 'unsure' | '';
+  eatingPoorly: 'no' | 'yes' | '';
 }
 
 /** Step 4 — special-risk group inputs plus the existing-damage flag. */
 export interface Special {
-  tissueMalnutrition: TissueMalnutrition;
+  tissueMalnutrition: TissueMalnutrition[];
   neurologicalDeficit: NeurologicalDeficit;
-  majorSurgeryTrauma: MajorSurgeryTrauma;
+  majorSurgeryTrauma: MajorSurgeryTrauma[];
   medication: Medication;
   existingPressureDamage: ExistingPressureDamage;
 }
@@ -86,6 +93,7 @@ export interface AssessmentData {
   context: Context;
   identification: Identification;
   core: Core;
+  nutrition: Nutrition;
   special: Special;
   note: Note;
 }
@@ -100,7 +108,7 @@ export interface ContributingCategory {
   key: string;
   /** Human-readable category label. */
   label: string;
-  /** The selected option's display label. */
+  /** The display label of each chosen option. */
   optionLabel: string;
   /** Points contributed (> 0). */
   points: number;
@@ -138,7 +146,7 @@ export interface CategoryDef {
   special?: boolean;
 }
 
-/** The ten per-category derived point fields. */
+/** The per-category derived point fields. */
 export interface PointsFields {
   buildPoints: number;
   skinPoints: number;
@@ -146,6 +154,7 @@ export interface PointsFields {
   agePoints: number;
   continencePoints: number;
   mobilityPoints: number;
+  nutritionPoints: number;
   tissueMalnutritionPoints: number;
   neurologicalDeficitPoints: number;
   majorSurgeryTraumaPoints: number;
@@ -154,8 +163,14 @@ export interface PointsFields {
 
 /** The full grading result for one assessment. */
 export interface GradingResult extends PointsFields {
-  waterlowScore: number;
+  /** Points of the answered categories. */
+  answeredPoints: number;
+  /** Null while a category is blank. */
+  waterlowScore: number | null;
   riskBand: RiskBand;
+  /** The band is the lowest still possible, because a category is blank. */
+  provisional: boolean;
+  unansweredCategories: string[];
   preventionAction: string;
   contributingCategories: ContributingCategory[];
   flaggedIssues: FlaggedIssue[];

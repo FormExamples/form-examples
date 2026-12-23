@@ -138,6 +138,8 @@ function dukeRiskBand(score) {
  *   uninterpretable), or an inconclusive flag with no impression.
  * - abnormal: any abnormal structured finding is present.
  * - normal: no abnormal finding on an interpretable study.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * Returns the classification plus the audit-trail rules that fired.
  *
@@ -199,6 +201,18 @@ function classifyResult(r) {
         'Test was terminated early (submaximal) without a clearly negative endpoint; classified as abnormal.'
     });
     return { resultClassification: 'abnormal', firedRules };
+  }
+
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCOMPLETE-01',
+      axis: 'classification',
+      category: 'incomplete-report',
+      description:
+        'No abnormality is recorded, but the report is incomplete; result classification withheld.'
+    });
+    return { resultClassification: '', firedRules };
   }
 
   firedRules.push({
@@ -294,6 +308,22 @@ function gradeSeverity(r, classification) {
     return {
       abnormalitySeverity: 'none',
       reportingCategory: dukeBand || 'indeterminate',
+      firedRules
+    };
+  }
+
+  // No finding grades the severity, but the report is incomplete: "none" is not yet known.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-SEV-INCOMPLETE-01',
+      axis: 'severity',
+      category: 'incomplete-report',
+      description:
+        'No finding that grades severity is recorded, but the report is incomplete; severity withheld.'
+    });
+    return {
+      abnormalitySeverity: '',
+      reportingCategory: '',
       firedRules
     };
   }
@@ -500,6 +530,18 @@ function gradeFollowUp(r, classification, severity) {
     };
   }
 
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-FU-INCOMPLETE-01',
+      axis: 'follow-up',
+      category: 'incomplete-report',
+      description:
+        'No escalation rule fired, but the report is incomplete; follow-up advice withheld.'
+    });
+    return { followUpUrgency: '', targetTimeframe: '', recommendedAction: '', firedRules };
+  }
+
   // ─── routine: least-urgent band, no rule fired ───
   firedRules.push({
     ruleId: 'R-FU-ROUTINE-01',
@@ -515,4 +557,41 @@ function gradeFollowUp(r, classification, severity) {
   };
 }
 
-export { DUKE_HIGH_RISK_MAX, DUKE_LOW_RISK_MIN, LOW_WORKLOAD_METS, isStronglyPositive, hasExertionalHypotension, hasIschaemiaAtLowWorkload, hasHighRiskDukeScore, hasCriticalResult, hasAnyAbnormalFinding, isInconclusiveStudy, dukeRiskBand, classifyResult, gradeSeverity, gradeCompleteness, gradeFollowUp };
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems = [
+  {
+    label: 'haemodynamic response',
+    recorded: (r) => r.maximumHeartRateBpm !== null || r.percentPredictedHeartRate !== null || r.metsAchieved !== null || r.bloodPressureResponse !== ''
+  },
+  {
+    label: 'test outcome (positive, negative or inconclusive)',
+    recorded: (r) => r.testPositive || r.testNegative || r.testInconclusive
+  },
+  {
+    label: 'finding that made the test positive, or Duke treadmill score',
+    recorded: (r) =>
+      !r.testPositive ||
+      r.ischaemicStChanges ||
+      r.chestPainInduced ||
+      r.arrhythmiaInduced ||
+      r.bloodPressureResponse === 'hypotensive' ||
+      r.dukeTreadmillScore !== null
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/**
+ * Labels of the items still to be recorded before the report can support a normal result.
+ * @returns {string[]}
+ */
+function missingForConclusion(r) {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}
+
+export { DUKE_HIGH_RISK_MAX, DUKE_LOW_RISK_MIN, LOW_WORKLOAD_METS, isStronglyPositive, hasExertionalHypotension, hasIschaemiaAtLowWorkload, hasHighRiskDukeScore, hasCriticalResult, hasAnyAbnormalFinding, isInconclusiveStudy, dukeRiskBand, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

@@ -85,6 +85,7 @@
       "expected": {
         "eligibilityBand": "likely-covered",
         "impactBand": "ok",
+        "provisional": false,
         "completenessPercent": 100,
         "priorityTier": "routine",
         "targetTimeframe": "Within 20 working days",
@@ -203,6 +204,7 @@
       "expected": {
         "eligibilityBand": "possibly-covered",
         "impactBand": "caution",
+        "provisional": false,
         "completenessPercent": 100,
         "priorityTier": "soon",
         "targetTimeframe": "Within 10 working days",
@@ -327,6 +329,7 @@
       "expected": {
         "eligibilityBand": "likely-covered",
         "impactBand": "high-risk",
+        "provisional": false,
         "completenessPercent": 50,
         "priorityTier": "urgent",
         "targetTimeframe": "Within 5 working days (act without unreasonable delay)",
@@ -441,6 +444,132 @@
             "priority": "medium",
             "description": "High wellbeing risk without occupational-health input.",
             "suggestedAction": "Consider an occupational-health referral to identify and confirm adjustments."
+          }
+        ]
+      }
+    },
+    {
+      "name": "likely-covered-impact-not-answered",
+      "description": "A complete request from a worker likely covered by the Equality Act, but the current impact is blank — expect the impact band withheld, not ok.",
+      "state": {
+        "worker": {
+          "name": "Jordan Ellis",
+          "jobTitle": "Software Engineer",
+          "department": "Engineering",
+          "employmentType": "permanent",
+          "workPattern": "full-time",
+          "workLocation": "hybrid",
+          "employmentStartDate": "2022-03-01",
+          "employeeReference": "EMP-4821",
+          "email": "jordan.ellis@example.com",
+          "phone": "07700 900123"
+        },
+        "manager": {
+          "name": "Priya Shah",
+          "role": "line-manager",
+          "jobTitle": "Engineering Manager",
+          "department": "Engineering",
+          "email": "priya.shah@example.com",
+          "phone": "07700 900456"
+        },
+        "request": {
+          "status": "submitted",
+          "requestedBy": "worker",
+          "requestDate": "2026-08-20",
+          "requestedStartDate": "2026-09-01"
+        },
+        "profile": {
+          "conditionAdhd": true,
+          "conditionAutism": false,
+          "conditionDyslexia": false,
+          "conditionDyspraxia": false,
+          "conditionDyscalculia": false,
+          "conditionTourettes": false,
+          "conditionOther": false,
+          "conditionOtherDetail": "",
+          "diagnosisStatus": "diagnosed",
+          "considersDisability": "yes",
+          "substantialLongTermImpact": true,
+          "disclosureConsent": true
+        },
+        "difficulties": {
+          "difficultyConcentration": true,
+          "difficultyWrittenCommunication": false,
+          "difficultyOrganisationTime": true,
+          "difficultySensoryOverload": false,
+          "difficultyBalanceCoordination": false,
+          "difficultySocialCommunication": false,
+          "difficultyMemory": false,
+          "difficultyBurnoutWellbeing": false,
+          "tasksSituationsAffected": "Long unstructured meetings and open-plan office noise make it hard to concentrate and keep track of action items.",
+          "workerStrengths": "Strong at deep-focus coding work and pattern recognition when given quiet time."
+        },
+        "adjustments": {
+          "adjustmentWorkingEnvironment": true,
+          "adjustmentEquipmentTechnology": true,
+          "adjustmentWorkingArrangements": false,
+          "adjustmentCommunication": false,
+          "adjustmentSupportMentoring": false,
+          "adjustmentRecruitmentProcess": false,
+          "adjustmentPolicyDress": false,
+          "adjustmentOther": false,
+          "adjustmentsRequestedDetail": "Noise-cancelling headphones, a quiet-zone desk away from the main walkway, and written meeting summaries."
+        },
+        "evidence": {
+          "supportingEvidenceType": "diagnostic-report",
+          "occupationalHealthInvolved": true,
+          "accessToWorkInvolved": true
+        },
+        "impact": {
+          "currentImpact": "",
+          "atRiskOfAbsence": false,
+          "urgency": "routine",
+          "notes": ""
+        }
+      },
+      "expected": {
+        "eligibilityBand": "likely-covered",
+        "impactBand": "",
+        "provisional": false,
+        "completenessPercent": 100,
+        "priorityTier": "routine",
+        "targetTimeframe": "Within 20 working days",
+        "recommendation": "progress-to-meeting",
+        "recommendationLabel": "Progress to an adjustments meeting",
+        "firedRules": [
+          {
+            "ruleId": "R-ELIG-SUBSTANTIAL-LONG-TERM",
+            "axis": "eligibility",
+            "category": "eligibility",
+            "description": "Substantial and long-term adverse effect reported — meets the Equality Act 2010 disability test; the duty to make reasonable adjustments is likely engaged."
+          },
+          {
+            "ruleId": "R-IMPACT-UNANSWERED",
+            "axis": "impact",
+            "category": "impact",
+            "description": "Current impact not answered, so the wellbeing risk is not judged."
+          },
+          {
+            "ruleId": "R-PRIORITY-REQUESTED",
+            "axis": "priority",
+            "category": "requested",
+            "description": "Priority follows the requested urgency (routine)."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-DISABILITY-DUTY-001",
+            "category": "disability-duty-engaged",
+            "priority": "high",
+            "description": "The Equality Act 2010 duty to make reasonable adjustments is likely engaged.",
+            "suggestedAction": "Treat as a formal request; arrange a meeting and respond without unreasonable delay."
+          },
+          {
+            "flagId": "F-IMPACT-UNANSWERED-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The current impact on work and wellbeing is not answered.",
+            "suggestedAction": "Ask the worker about the current impact; the wellbeing risk is not judged until then."
           }
         ]
       }

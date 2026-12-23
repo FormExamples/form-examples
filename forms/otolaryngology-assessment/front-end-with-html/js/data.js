@@ -7,9 +7,10 @@
 // "NNN NNN NNNN" display form.
 //
 // SNOT-22 severity bands (from the form spec):
-//   Mild      0-7
-//   Moderate  8-19
-//   Severe    20+
+//   Normal    0-7
+//   Mild      8-20
+//   Moderate  21-50
+//   Severe    51-110
 
 /** @type {import('./types.js').PatientRow[]} */
 const samplePatients = [
@@ -18,7 +19,7 @@ const samplePatients = [
     nhsNumber: '943 476 5919',
     patientName: 'Smith, Jane',
     snot22Score: 4,
-    severity: 'Mild',
+    severity: 'Normal',
     priority: 'Routine',
     redFlag: false
   },
@@ -27,7 +28,7 @@ const samplePatients = [
     nhsNumber: '721 938 4102',
     patientName: 'Patel, Priya',
     snot22Score: 12,
-    severity: 'Moderate',
+    severity: 'Mild',
     priority: 'Soon',
     redFlag: false
   },
@@ -36,7 +37,7 @@ const samplePatients = [
     nhsNumber: '384 615 7230',
     patientName: 'Jones, Margaret',
     snot22Score: 47,
-    severity: 'Severe',
+    severity: 'Moderate',
     priority: 'Urgent',
     redFlag: true
   },
@@ -45,7 +46,7 @@ const samplePatients = [
     nhsNumber: '512 847 9063',
     patientName: 'Williams, David',
     snot22Score: 9,
-    severity: 'Moderate',
+    severity: 'Mild',
     priority: 'Routine',
     redFlag: false
   },
@@ -63,7 +64,7 @@ const samplePatients = [
     nhsNumber: '835 162 4097',
     patientName: 'Taylor, James',
     snot22Score: 2,
-    severity: 'Mild',
+    severity: 'Normal',
     priority: 'Routine',
     redFlag: false
   },
@@ -72,7 +73,7 @@ const samplePatients = [
     nhsNumber: '294 708 5316',
     patientName: 'Davies, Helen',
     snot22Score: 33,
-    severity: 'Severe',
+    severity: 'Moderate',
     priority: 'Urgent',
     redFlag: false
   },
@@ -81,7 +82,7 @@ const samplePatients = [
     nhsNumber: '608 341 2975',
     patientName: 'Wilson, Robert',
     snot22Score: 17,
-    severity: 'Moderate',
+    severity: 'Mild',
     priority: 'Soon',
     redFlag: false
   },
@@ -90,7 +91,7 @@ const samplePatients = [
     nhsNumber: '473 926 1084',
     patientName: 'Evans, Catherine',
     snot22Score: 25,
-    severity: 'Severe',
+    severity: 'Moderate',
     priority: 'Soon',
     redFlag: true
   },
@@ -99,7 +100,7 @@ const samplePatients = [
     nhsNumber: '159 684 7302',
     patientName: 'Thomas, Michael',
     snot22Score: 6,
-    severity: 'Mild',
+    severity: 'Normal',
     priority: 'Routine',
     redFlag: false
   },
@@ -108,7 +109,7 @@ const samplePatients = [
     nhsNumber: '742 051 3896',
     patientName: 'Robinson, Emma',
     snot22Score: 14,
-    severity: 'Moderate',
+    severity: 'Mild',
     priority: 'Soon',
     redFlag: false
   },

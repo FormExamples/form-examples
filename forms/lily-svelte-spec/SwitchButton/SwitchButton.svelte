@@ -53,10 +53,8 @@
     //   - WAI-ARIA Switch Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/switch/
     //   - WAI-ARIA Switch Role: https://www.w3.org/TR/wai-aria-1.2/#switch
 
-    import { toggleActivation } from "../ToggleButton/activation";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack } from "svelte";
-    import { afterFormReset, formOwner } from "../after-form-reset";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -100,19 +98,28 @@
     let field = $state<HTMLInputElement>();
     const initialChecked = untrack(() => checked);
     $effect(() => {
-        const owner = formOwner(field, form);
+        const owner = field?.form;
         if (!owner) return;
-        return afterFormReset(owner, () => {
-            checked = initialChecked;
-        });
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const onReset = (event: Event) => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                if (!event.defaultPrevented) checked = initialChecked;
+            }, 0);
+        };
+        owner.addEventListener("reset", onReset);
+        return () => {
+            clearTimeout(timer);
+            owner.removeEventListener("reset", onReset);
+        };
     });
 
-    const activation = toggleActivation(
-        () => restProps,
-        () => {
+    function handleKeydown(event: KeyboardEvent) {
+        if (event.key === " " && !disabled) {
+            event.preventDefault();
             checked = !checked;
-        },
-    );
+        }
+    }
 </script>
 
 <!-- SwitchButton.svelte -->
@@ -123,8 +130,11 @@
     aria-checked={checked}
     aria-label={label}
     {disabled}
+    onclick={() => {
+        if (!disabled) checked = !checked;
+    }}
+    onkeydown={handleKeydown}
     {...restProps}
-    {...activation}
     >{#if name}<input
             bind:this={field}
             type="hidden"

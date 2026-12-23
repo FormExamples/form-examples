@@ -9,8 +9,7 @@
 
 <Fieldset legend="Step 5 of 8 — Blood pressure">
   <p class="hint">
-    Best of repeated seated readings (mmHg). Target is 130/80 with diabetes or ACR &ge; 70, else
-    140/90.
+    Best of repeated seated readings (mmHg). Target is 130/80 with ACR &ge; 70, else 140/90.
   </p>
 
   <Field label="Systolic blood pressure (mmHg)" inputId="bloodPressure-systolicBloodPressure">

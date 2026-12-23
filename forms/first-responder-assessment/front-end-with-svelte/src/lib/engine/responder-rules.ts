@@ -1,4 +1,4 @@
-import type { ResponderRule } from './types';
+import type { AssessmentData, ResponderRule } from './types';
 import { competencyToNumber } from './utils';
 
 /**
@@ -278,3 +278,67 @@ export const responderRules: ResponderRule[] = [
       d.cpdTraining.cpdHoursLastYear < d.cpdTraining.cpdHoursRequired
   }
 ];
+
+/**
+ * The answers still missing before "fit for duty" and "low risk" can be reported,
+ * in words: every competency and check that could restrict duty on its own. A VO2
+ * max reading is optional, because cardiovascular fitness is rated separately.
+ */
+export function missingFitnessAnswers(d: AssessmentData): string[] {
+  const missing: string[] = [];
+  const need = (label: string, answer: string | number | null) => {
+    if (answer === '' || answer === null) missing.push(label);
+  };
+  const p = d.physicalFitness;
+  need('cardiovascular fitness', p.cardiovascularFitness);
+  need('muscular strength', p.muscularStrength);
+  need('manual handling', p.manualHandlingCompetency);
+  need('patient carry ability', p.patientCarryAbility);
+  need('flexibility and mobility', p.flexibilityMobility);
+  need('balance and coordination', p.balanceCoordination);
+  const c = d.clinicalSkills;
+  need('basic life support', c.basicLifeSupport);
+  need('advanced life support', c.advancedLifeSupport);
+  need('airway management', c.airwayManagement);
+  need('patient assessment', c.patientAssessment);
+  need('trauma assessment', c.traumaAssessment);
+  need('triage', c.triageCompetency);
+  need('drug administration', c.drugAdministration);
+  const e = d.equipmentVehicle;
+  need('defibrillator', e.defibrillatorCompetency);
+  need('monitor', e.monitorCompetency);
+  need('stretcher', e.stretcherCompetency);
+  need('ambulance driving', e.ambulanceDriving);
+  need('emergency driving', e.emergencyDriving);
+  need('equipment checks', e.equipmentCheckCompetency);
+  need('daily vehicle inspection', e.vehicleDailyInspection);
+  const m = d.communicationSkills;
+  need('patient communication', m.patientCommunication);
+  need('handover', m.handoverCompetency);
+  need('documentation', m.documentationCompetency);
+  need('safeguarding awareness', m.safeguardingAwareness);
+  const y = d.psychologicalReadiness;
+  need('stress management', y.stressManagement);
+  need('decision making under pressure', y.decisionMakingUnderPressure);
+  need('emotional regulation', y.emotionalRegulation);
+  need('PTSD screening', y.ptsdScreening);
+  if (y.ptsdScreening === 'yes') need('PTSD screening result', y.ptsdScreeningResult);
+  need('critical incident exposure', y.criticalIncidentExposure);
+  if (y.criticalIncidentExposure === 'yes') {
+    need('critical incident debriefing', y.criticalIncidentDebriefed);
+  }
+  need('sleep quality', y.sleepQuality);
+  need('burnout risk', y.burnoutRisk);
+  const o = d.occupationalHealth;
+  need('vision test', o.visionTest);
+  need('hearing test', o.hearingTest);
+  need('immunisation status', o.immunisationStatus);
+  need('substance misuse screen', o.substanceMisuseScreen);
+  need('musculoskeletal issues', o.musculoskeletalIssues);
+  need('sickness absence days', o.sicknessAbsenceDays);
+  const t = d.cpdTraining;
+  need('mandatory training', t.mandatoryTrainingComplete);
+  need('CPD hours last year', t.cpdHoursLastYear);
+  need('CPD hours required', t.cpdHoursRequired);
+  return missing;
+}

@@ -48,6 +48,10 @@ CREATE TABLE echocardiogram_test_request.echocardiogram_test_request (
     -- Oncology / cardiotoxicity
     on_cardiotoxic_chemotherapy BOOLEAN NOT NULL DEFAULT FALSE,
     relevant_medications VARCHAR(1000) NOT NULL DEFAULT '',
+    suspected_endocarditis BOOLEAN NOT NULL DEFAULT FALSE,
+    severe_symptomatic_valve BOOLEAN NOT NULL DEFAULT FALSE,
+    acute_heart_failure BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
 
     -- Requester / triage
     urgency VARCHAR(15) NOT NULL DEFAULT 'routine'
@@ -127,6 +131,14 @@ COMMENT ON COLUMN echocardiogram_test_request.echocardiogram_test_request.on_car
     'Whether the patient is on, or about to start, cardiotoxic chemotherapy (e.g. anthracyclines, trastuzumab).';
 COMMENT ON COLUMN echocardiogram_test_request.echocardiogram_test_request.relevant_medications IS
     'Relevant cardiac and other medications.';
+COMMENT ON COLUMN echocardiogram_test_request.echocardiogram_test_request.suspected_endocarditis IS
+    'Whether infective endocarditis is suspected.';
+COMMENT ON COLUMN echocardiogram_test_request.echocardiogram_test_request.severe_symptomatic_valve IS
+    'Whether the patient has severe symptomatic valve disease.';
+COMMENT ON COLUMN echocardiogram_test_request.echocardiogram_test_request.acute_heart_failure IS
+    'Whether the patient has acute heart failure.';
+COMMENT ON COLUMN echocardiogram_test_request.echocardiogram_test_request.screen_complete IS
+    'Every question behind the clinical-priority band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN echocardiogram_test_request.echocardiogram_test_request.urgency IS
     'Requested triage urgency: routine, urgent, emergency.';
 COMMENT ON COLUMN echocardiogram_test_request.echocardiogram_test_request.supervising_consultant IS

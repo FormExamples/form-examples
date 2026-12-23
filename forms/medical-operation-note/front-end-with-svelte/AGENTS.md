@@ -80,19 +80,18 @@ plan, and electronic signature line.
 
 Vitest in:
 - `src/lib/engine/composite-grader.test.ts`
-- `src/lib/engine/clavien-dindo-rules.test.ts`
 
 Coverage of:
-- Default Routine when no rules fire.
+- Routine only when no rule fires and every scored question is answered.
 - Each blood-loss band maps to its risk band.
 - Count discrepancy forces High-risk.
 - Retained foreign body forces Critical.
 - Never-event tokens force Critical.
 - Intra-op arrest forces Critical.
 - Massive transfusion (≥ 4 PRBC or MHP) forces High-risk.
-- Conversion to open forces ≥ Complicated.
+- Conversion to open, any transfusion and any unplanned step-up force ≥ High-risk.
 - Major anaesthetic events force ≥ High-risk; minor → ≥ Complicated.
-- ASA IV → High-risk; ASA V → Critical.
+- ASA III → Complicated; ASA IV → High-risk; ASA V–VI → Critical.
 - Max-grade algorithm (worst domain wins).
 - Surgeon override sets `finalRisk` but preserves computed.
 - Implant registry pending raises medium flag.

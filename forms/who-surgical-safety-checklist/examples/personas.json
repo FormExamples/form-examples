@@ -5,7 +5,7 @@
   "flagsArgs": [
     "state"
   ],
-  "note": "Realistic filled-in states in the scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. computeFlags is the safety oracle for this form; phase status is the separate pure deriveStatus() helper. Flags: this is a split engine, so the detector is pinned as expected.flags via flagsHint \"computeFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call computeFlags(state); the wall clock is frozen at the oracle's default while grading. graderHint re-pinned 2026-09-03 from \"computeFlags\" to \"deriveStatus\", the composite that form-app.js actually calls at submit (the earlier hint pinned a sub-axis result).",
+  "note": "Realistic filled-in states in the scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. computeFlags is the safety oracle for this form; phase status is the separate pure deriveStatus() helper. Flags: this is a split engine, so the detector is pinned as expected.flags via flagsHint \"computeFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call computeFlags(state); the wall clock is frozen at the oracle's default while grading.",
   "personas": [
     {
       "name": "completed-clean-elective",
@@ -41,7 +41,7 @@
           "difficultAirwayAspirationRisk": "no",
           "bloodLossRisk": "no",
           "coordinatorName": "Sr Kate Donnelly",
-          "coordinatorRole": "lead-nurse",
+          "coordinatorRole": "circulating-nurse",
           "completedAt": "08:35"
         },
         "timeOut": {
@@ -56,7 +56,7 @@
           "nursingEquipmentConcerns": "",
           "essentialImagingDisplayed": "yes",
           "coordinatorName": "Sr Kate Donnelly",
-          "coordinatorRole": "lead-nurse",
+          "coordinatorRole": "circulating-nurse",
           "completedAt": "08:58"
         },
         "signOut": {
@@ -66,7 +66,7 @@
           "equipmentProblems": "",
           "recoveryConcerns": "Routine spinal recovery; observe sensory level.",
           "coordinatorName": "Sr Kate Donnelly",
-          "coordinatorRole": "lead-nurse",
+          "coordinatorRole": "circulating-nurse",
           "completedAt": "10:40"
         },
         "teamMembers": [
@@ -115,7 +115,7 @@
           "plannedProcedure": "Open abdominal aortic aneurysm repair",
           "surgicalSpecialty": "vascular-surgery",
           "urgency": "urgent",
-          "laterality": "not-applicable",
+          "laterality": "na",
           "siteName": "City General Hospital",
           "operatingRoom": "Theatre 2",
           "caseDate": "2026-08-26",
@@ -132,7 +132,7 @@
           "difficultAirwayAspirationRisk": "yes-equipment-available",
           "bloodLossRisk": "yes-two-ivs-and-fluids-planned",
           "coordinatorName": "Sr Kate Donnelly",
-          "coordinatorRole": "lead-nurse",
+          "coordinatorRole": "circulating-nurse",
           "completedAt": "08:35"
         },
         "timeOut": {
@@ -147,7 +147,7 @@
           "nursingEquipmentConcerns": "",
           "essentialImagingDisplayed": "yes",
           "coordinatorName": "Sr Kate Donnelly",
-          "coordinatorRole": "lead-nurse",
+          "coordinatorRole": "circulating-nurse",
           "completedAt": "08:58"
         },
         "signOut": {
@@ -157,7 +157,7 @@
           "equipmentProblems": "",
           "recoveryConcerns": "To ICU ventilated; watch distal perfusion.",
           "coordinatorName": "Sr Kate Donnelly",
-          "coordinatorRole": "lead-nurse",
+          "coordinatorRole": "circulating-nurse",
           "completedAt": "10:40"
         },
         "teamMembers": [
@@ -188,6 +188,12 @@
         "value": "completed",
         "flags": [
           {
+            "id": "F-KNOWN-ALLERGY",
+            "priority": "high",
+            "category": "allergy",
+            "message": "Patient has a known allergy — Penicillin — rash; teicoplanin substituted for prophylaxis (Sign In #5)."
+          },
+          {
             "id": "F-DIFFICULT-AIRWAY",
             "priority": "high",
             "category": "airway",
@@ -198,12 +204,6 @@
             "priority": "high",
             "category": "blood-loss",
             "message": "Risk of > 500 ml (or 7 ml/kg in children) blood loss; two IVs / central access and fluids planned (Sign In #7)."
-          },
-          {
-            "id": "F-KNOWN-ALLERGY",
-            "priority": "medium",
-            "category": "allergy",
-            "message": "Patient has a known allergy — Penicillin — rash; teicoplanin substituted for prophylaxis (Sign In #5)."
           }
         ]
       }
@@ -224,7 +224,7 @@
           "leadNurseName": "Sr Kate Donnelly",
           "plannedProcedure": "Right inguinal hernia repair",
           "surgicalSpecialty": "general-surgery",
-          "urgency": "expedited",
+          "urgency": "urgent",
           "laterality": "right",
           "siteName": "City General Hospital",
           "operatingRoom": "Theatre 2",
@@ -242,7 +242,7 @@
           "difficultAirwayAspirationRisk": "no",
           "bloodLossRisk": "no",
           "coordinatorName": "Sr Kate Donnelly",
-          "coordinatorRole": "lead-nurse",
+          "coordinatorRole": "circulating-nurse",
           "completedAt": ""
         },
         "timeOut": {
@@ -257,7 +257,7 @@
           "nursingEquipmentConcerns": "",
           "essentialImagingDisplayed": "",
           "coordinatorName": "Sr Kate Donnelly",
-          "coordinatorRole": "lead-nurse",
+          "coordinatorRole": "circulating-nurse",
           "completedAt": ""
         },
         "signOut": {
@@ -267,7 +267,7 @@
           "equipmentProblems": "Diathermy pedal intermittently unresponsive",
           "recoveryConcerns": "",
           "coordinatorName": "Sr Kate Donnelly",
-          "coordinatorRole": "lead-nurse",
+          "coordinatorRole": "circulating-nurse",
           "completedAt": ""
         },
         "teamMembers": [
@@ -332,6 +332,238 @@
             "priority": "medium",
             "category": "equipment",
             "message": "Equipment problem recorded — Diathermy pedal intermittently unresponsive (Sign Out #4)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "time-out-skipped",
+      "description": "Sign In and Sign Out are signed off but Time Out is blank. The status stays at sign-in-complete, and the three missed Time Out confirmations are flagged.",
+      "state": {
+        "caseDetails": {
+          "patientName": "Eileen Marsh",
+          "patientBirthDate": "1957-02-11",
+          "patientNhsNumber": "943 476 5929",
+          "patientMedicalRecordNumber": "MRN0092041",
+          "patientWeightKg": 71,
+          "isPaediatric": "no",
+          "surgeonName": "Ms Grace Adeyemi",
+          "anaesthetistName": "Dr Piotr Zielinski",
+          "leadNurseName": "Sr Kate Donnelly",
+          "plannedProcedure": "Total knee replacement (right)",
+          "surgicalSpecialty": "orthopaedics",
+          "urgency": "elective",
+          "laterality": "right",
+          "siteName": "City General Hospital",
+          "operatingRoom": "Theatre 2",
+          "caseDate": "2026-08-26",
+          "caseStartAt": "08:30",
+          "caseEndAt": "10:45"
+        },
+        "signIn": {
+          "identitySiteProcedureConsent": "yes",
+          "siteMarked": "yes",
+          "anaesthesiaCheckComplete": "yes",
+          "pulseOximeterOnPatient": "yes",
+          "knownAllergy": "no",
+          "knownAllergyDetail": "",
+          "difficultAirwayAspirationRisk": "no",
+          "bloodLossRisk": "no",
+          "coordinatorName": "Sr Kate Donnelly",
+          "coordinatorRole": "circulating-nurse",
+          "completedAt": "08:35"
+        },
+        "timeOut": {
+          "teamIntroductionsConfirmed": "",
+          "patientProcedureIncisionConfirmed": "",
+          "antibioticProphylaxisWithin60Min": "",
+          "surgeonCriticalSteps": "",
+          "surgeonCaseDurationMinutes": null,
+          "surgeonAnticipatedBloodLossMl": null,
+          "anaesthetistPatientConcerns": "",
+          "nursingSterilityConfirmed": "",
+          "nursingEquipmentConcerns": "",
+          "essentialImagingDisplayed": "",
+          "coordinatorName": "",
+          "coordinatorRole": "",
+          "completedAt": ""
+        },
+        "signOut": {
+          "procedureNameConfirmed": "yes",
+          "countsConfirmed": "yes",
+          "specimensLabelled": "not-applicable",
+          "equipmentProblems": "",
+          "recoveryConcerns": "Routine spinal recovery; observe sensory level.",
+          "coordinatorName": "Sr Kate Donnelly",
+          "coordinatorRole": "circulating-nurse",
+          "completedAt": "10:40"
+        },
+        "teamMembers": [
+          {
+            "name": "Ms Grace Adeyemi",
+            "role": "surgeon",
+            "introducedDuringTimeOut": "yes",
+            "notes": ""
+          },
+          {
+            "name": "Dr Piotr Zielinski",
+            "role": "anaesthetist",
+            "introducedDuringTimeOut": "yes",
+            "notes": ""
+          },
+          {
+            "name": "Sr Kate Donnelly",
+            "role": "scrub-nurse",
+            "introducedDuringTimeOut": "yes",
+            "notes": ""
+          }
+        ],
+        "summary": {
+          "abandonedReason": ""
+        }
+      },
+      "expected": {
+        "value": "sign-in-complete",
+        "flags": [
+          {
+            "id": "F-ANTIBIOTIC-PROPHYLAXIS-MISSED",
+            "priority": "high",
+            "category": "infection",
+            "message": "Antibiotic prophylaxis within 60 minutes is not confirmed and not-applicable was not selected (Time Out #3)."
+          },
+          {
+            "id": "F-STERILITY-NOT-CONFIRMED",
+            "priority": "high",
+            "category": "sterility",
+            "message": "Nursing sterility (including indicator results) has not been confirmed (Time Out #8)."
+          },
+          {
+            "id": "F-IMAGING-MISSING",
+            "priority": "medium",
+            "category": "imaging",
+            "message": "Essential imaging is not confirmed displayed and not-applicable was not selected (Time Out #10)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "part-answered-sign-in",
+      "description": "A right-sided case part way through Sign In: a known allergy without detail is recorded, and the identity, site, machine, and pulse oximeter confirmations are still blank. Five high flags; none for the phases not yet started.",
+      "state": {
+        "caseDetails": {
+          "patientName": "Eileen Marsh",
+          "patientBirthDate": "1957-02-11",
+          "patientNhsNumber": "943 476 5929",
+          "patientMedicalRecordNumber": "MRN0092041",
+          "patientWeightKg": 71,
+          "isPaediatric": "no",
+          "surgeonName": "Ms Grace Adeyemi",
+          "anaesthetistName": "Dr Piotr Zielinski",
+          "leadNurseName": "Sr Kate Donnelly",
+          "plannedProcedure": "Total knee replacement (right)",
+          "surgicalSpecialty": "orthopaedics",
+          "urgency": "elective",
+          "laterality": "right",
+          "siteName": "City General Hospital",
+          "operatingRoom": "Theatre 2",
+          "caseDate": "2026-08-26",
+          "caseStartAt": "08:30",
+          "caseEndAt": "10:45"
+        },
+        "signIn": {
+          "identitySiteProcedureConsent": "",
+          "siteMarked": "",
+          "anaesthesiaCheckComplete": "",
+          "pulseOximeterOnPatient": "",
+          "knownAllergy": "yes",
+          "knownAllergyDetail": "",
+          "difficultAirwayAspirationRisk": "no",
+          "bloodLossRisk": "",
+          "coordinatorName": "",
+          "coordinatorRole": "",
+          "completedAt": ""
+        },
+        "timeOut": {
+          "teamIntroductionsConfirmed": "",
+          "patientProcedureIncisionConfirmed": "",
+          "antibioticProphylaxisWithin60Min": "",
+          "surgeonCriticalSteps": "",
+          "surgeonCaseDurationMinutes": null,
+          "surgeonAnticipatedBloodLossMl": null,
+          "anaesthetistPatientConcerns": "",
+          "nursingSterilityConfirmed": "",
+          "nursingEquipmentConcerns": "",
+          "essentialImagingDisplayed": "",
+          "coordinatorName": "",
+          "coordinatorRole": "",
+          "completedAt": ""
+        },
+        "signOut": {
+          "procedureNameConfirmed": "",
+          "countsConfirmed": "",
+          "specimensLabelled": "",
+          "equipmentProblems": "",
+          "recoveryConcerns": "",
+          "coordinatorName": "",
+          "coordinatorRole": "",
+          "completedAt": ""
+        },
+        "teamMembers": [
+          {
+            "name": "Ms Grace Adeyemi",
+            "role": "surgeon",
+            "introducedDuringTimeOut": "",
+            "notes": ""
+          },
+          {
+            "name": "Dr Piotr Zielinski",
+            "role": "anaesthetist",
+            "introducedDuringTimeOut": "",
+            "notes": ""
+          },
+          {
+            "name": "Sr Kate Donnelly",
+            "role": "scrub-nurse",
+            "introducedDuringTimeOut": "",
+            "notes": ""
+          }
+        ],
+        "summary": {
+          "abandonedReason": ""
+        }
+      },
+      "expected": {
+        "value": "not-started",
+        "flags": [
+          {
+            "id": "F-IDENTITY-NOT-CONFIRMED",
+            "priority": "high",
+            "category": "identification",
+            "message": "Patient identity, site, procedure, and consent have not been confirmed (Sign In #1)."
+          },
+          {
+            "id": "F-SITE-NOT-MARKED",
+            "priority": "high",
+            "category": "identification",
+            "message": "Surgical site has not been marked on a lateralised procedure (Sign In #2)."
+          },
+          {
+            "id": "F-ANAESTHESIA-CHECK-INCOMPLETE",
+            "priority": "high",
+            "category": "anaesthesia",
+            "message": "Anaesthesia machine and medication check has not been confirmed (Sign In #3)."
+          },
+          {
+            "id": "F-PULSE-OXIMETER-NOT-FUNCTIONING",
+            "priority": "high",
+            "category": "monitoring",
+            "message": "Pulse oximeter has not been confirmed on the patient and functioning (Sign In #4)."
+          },
+          {
+            "id": "F-KNOWN-ALLERGY",
+            "priority": "high",
+            "category": "allergy",
+            "message": "Patient has a known allergy (no detail recorded) (Sign In #5)."
           }
         ]
       }

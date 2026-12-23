@@ -29,7 +29,7 @@
  * @typedef {'i' | 'ii' | 'iii' | 'iv' | 'v' | 'vi' | ''} AsaClass
  * @typedef {'facemask' | 'lma' | 'ett' | 'awake-fibreoptic' | 'other' | ''} AirwayPlan
  * @typedef {'ward' | 'hdu' | 'icu' | ''} PostOpDestination
- * @typedef {'low' | 'medium' | 'high' | 'critical'} RiskLevel
+ * @typedef {'low' | 'medium' | 'high' | 'critical' | ''} RiskLevel
  */
 
 /**
@@ -198,7 +198,8 @@ function emptyAssessment() {
       echoNotes: '',
       otherInvestigation: '',
       otherInvestigationStatus: '',
-      // RCRI clinician confirmations (criteria 2,3,4,6)
+      // RCRI clinician confirmations (criteria 1,2,3,4,6)
+      rcriHighRiskSurgery: '',
       rcriIschaemicHeartDisease: '',
       rcriCongestiveHeartFailure: '',
       rcriCerebrovascularDisease: '',
@@ -239,21 +240,45 @@ function calculateAge(dob) {
   const d = new Date(dob);
   if (isNaN(d.getTime())) return null;
   const today = new Date();
-  let age = today.getFullYear() - d.getFullYear();
-  const m = today.getMonth() - d.getMonth();
-  if (m < 0 || (m === 0 && today.getDate() < d.getDate())) age--;
+  // A date-only string is read as UTC midnight, so read its parts in UTC too.
+  let age = today.getFullYear() - d.getUTCFullYear();
+  const m = today.getMonth() - d.getUTCMonth();
+  if (m < 0 || (m === 0 && today.getDate() < d.getUTCDate())) age--;
   return age;
 }
 
 /** Friendly label for an overall perioperative risk level. */
-function riskLevelLabel(level) {
+function riskLevelLabel(level, provisional = false) {
+  const prefix = provisional ? 'At least ' : '';
   switch (level) {
-    case 'low': return 'Low Risk';
-    case 'medium': return 'Moderate Risk';
-    case 'high': return 'High Risk';
-    case 'critical': return 'Critical Risk';
-    default: return '';
+    case 'low':
+      return `${prefix}Low Risk`;
+    case 'medium':
+      return `${prefix}Moderate Risk`;
+    case 'high':
+      return `${prefix}High Risk`;
+    case 'critical':
+      return `${prefix}Critical Risk`;
+    default:
+      return 'Incomplete';
   }
+}
+
+/**
+ * A score as text. While items are unanswered the total is withheld, and the points so far
+ * are shown as a minimum.
+ */
+function scoreText(
+  result,
+  max
+) {
+  if (result.score !== null) return `${result.score} / ${max}`;
+  return result.partialScore > 0 ? `At least ${result.partialScore} / ${max}` : 'Incomplete';
+}
+
+/** The RCRI major cardiac event rate as text. */
+function maceText(macePercent) {
+  return macePercent === null ? 'Event rate withheld' : `Major cardiac events about ${macePercent}%`;
 }
 
 /** CSS class hint for a risk level badge. */
@@ -269,8 +294,8 @@ function riskLevelClass(level) {
 
 /** Compare two risk levels; returns the worse one. */
 function worstRisk(a, b) {
-  const order = { low: 0, medium: 1, high: 2, critical: 3 };
+  const order = { '': -1, low: 0, medium: 1, high: 2, critical: 3 };
   return order[a] >= order[b] ? a : b;
 }
 
-export { emptyAssessment, calculateBMI, bmiCategory, calculateAge, riskLevelLabel, riskLevelClass, worstRisk };
+export { emptyAssessment, calculateBMI, bmiCategory, calculateAge, riskLevelLabel, scoreText, maceText, riskLevelClass, worstRisk };

@@ -857,7 +857,7 @@ CREATE TABLE casualty_card_form.casualty_card_vital_signs (
                             CHECK (blood_glucose IS NULL OR blood_glucose >= 0),
     -- Consciousness (AVPU scale, used in NEWS2)
     consciousness_level     TEXT NOT NULL DEFAULT ''
-                            CHECK (consciousness_level IN ('alert', 'verbal', 'pain', 'unresponsive', '')),
+                            CHECK (consciousness_level IN ('alert', 'confusion', 'verbal', 'pain', 'unresponsive', '')),
     -- Pupil assessment
     pupil_left_size         INTEGER
                             CHECK (pupil_left_size IS NULL OR (pupil_left_size >= 1 AND pupil_left_size <= 9)),
@@ -901,7 +901,7 @@ COMMENT ON COLUMN casualty_card_form.casualty_card_vital_signs.temperature IS
 COMMENT ON COLUMN casualty_card_form.casualty_card_vital_signs.blood_glucose IS
     'Blood glucose in mmol/L. NULL if not recorded.';
 COMMENT ON COLUMN casualty_card_form.casualty_card_vital_signs.consciousness_level IS
-    'AVPU consciousness level: alert, verbal, pain, unresponsive, or empty string if unanswered.';
+    'ACVPU consciousness level: alert, confusion (new), verbal, pain, unresponsive, or empty string if unanswered.';
 COMMENT ON COLUMN casualty_card_form.casualty_card_vital_signs.pupil_left_size IS
     'Left pupil size in mm (1-9). NULL if not recorded.';
 COMMENT ON COLUMN casualty_card_form.casualty_card_vital_signs.pupil_left_reactive IS
@@ -1440,7 +1440,7 @@ CREATE TABLE casualty_card_form.news2_result (
     -- 1:1 relationship with casualty_card
     casualty_card_id        UUID NOT NULL UNIQUE REFERENCES casualty_card_form.casualty_card(id) ON DELETE CASCADE,
     -- Computed NEWS2 total score (sum of 7 parameter scores, range 0-20)
-    total_score             INTEGER NOT NULL
+    total_score             INTEGER
                             CHECK (total_score >= 0 AND total_score <= 20),
     -- Clinical response threshold derived from total score
     clinical_response       TEXT NOT NULL DEFAULT ''
@@ -1465,7 +1465,7 @@ COMMENT ON TABLE casualty_card_form.news2_result IS
 COMMENT ON COLUMN casualty_card_form.news2_result.casualty_card_id IS
     'FK to casualty_card (UNIQUE = 1:1 relationship).';
 COMMENT ON COLUMN casualty_card_form.news2_result.total_score IS
-    'NEWS2 aggregate score (0-20). Sum of 7 parameter scores.';
+    'NEWS2 aggregate score (0-20). Sum of 7 parameter scores. Null while an answer it needs is missing.';
 COMMENT ON COLUMN casualty_card_form.news2_result.clinical_response IS
     'Clinical response threshold: low (0-4), low-medium (single param 3), medium (5-6), high (>=7), or empty string if unanswered.';
 COMMENT ON COLUMN casualty_card_form.news2_result.has_any_single_score_3 IS

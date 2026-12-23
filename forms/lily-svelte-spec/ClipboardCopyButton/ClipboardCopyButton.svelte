@@ -64,7 +64,6 @@
         fallback = undefined,
         duration = 2000,
         label,
-        onclick,
         onsuccess = undefined,
         onerror = undefined,
         children = undefined,
@@ -103,44 +102,25 @@
     let copied = $state(false);
     let timer: ReturnType<typeof setTimeout> | undefined;
 
-    let request = 0;
-    $effect(() => () => {
-        request++;
-        clearTimeout(timer);
-    });
+    // A pending reset is the only thing this button keeps; it goes when the button does.
+    $effect(() => () => clearTimeout(timer));
 
-    async function handleClick(event: MouseEvent & { currentTarget: HTMLButtonElement }) {
-        if (event.currentTarget.matches(":disabled")) return;
-        onclick?.(event);
-        if (event.defaultPrevented) return;
-
-        const current = ++request;
+    async function handleClick() {
         clearTimeout(timer);
         copied = false;
         try {
-            // Write synchronous text during user activation. A slow provider can
-            // be superseded by another click or by unmounting the button.
-            const source = copy ? copy() : text;
-            const content = typeof source === "string" ? source : await source;
-            if (current !== request) return;
-            if (typeof content !== "string") {
-                throw new TypeError(
-                    "ClipboardCopyButton requires text or a copy function returning text",
-                );
-            }
-            await navigator.clipboard.writeText(content);
-        } catch (error) {
-            if (current !== request) return;
+            // `text` is required unless `copy` is given; no default text is invented for neither.
+            const value = copy ? await copy() : text!;
+            await navigator.clipboard.writeText(value);
+            copied = true;
+            onsuccess?.();
+            timer = setTimeout(() => {
+                copied = false;
+            }, duration);
+        } catch (err) {
             if (fallback) selectText(fallback);
-            onerror?.(error);
-            return;
+            onerror?.(err);
         }
-
-        // A write already sent to the browser cannot be cancelled.
-        if (current !== request) return;
-        copied = true;
-        timer = setTimeout(() => (copied = false), duration);
-        onsuccess?.();
     }
 </script>
 

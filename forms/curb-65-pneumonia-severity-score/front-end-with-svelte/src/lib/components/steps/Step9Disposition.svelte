@@ -1,7 +1,12 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateCurb65Grade } from '#lib/engine/curb65-grader.js';
-  import { riskBandLabel, riskBandColor, scoreVariantLabel } from '#lib/engine/utils.js';
+  import {
+    totalLabel,
+    gradedBandLabel,
+    riskBandColor,
+    scoreVariantLabel
+  } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
@@ -21,14 +26,14 @@
     <span class="inline-flex items-center gap-3">
       <strong class="text-lg text-base-content">
         {scoreVariantLabel(grade.scoreVariant)}
-        {grade.totalScore} of {maxScore}
+        {totalLabel(grade.totalScore, grade.complete)} of {maxScore}
       </strong>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {riskBandColor(
           grade.riskBand
         )}"
       >
-        {riskBandLabel(grade.riskBand)}
+        {gradedBandLabel(grade.riskBand, grade.complete)}
       </span>
     </span>
   </Field>

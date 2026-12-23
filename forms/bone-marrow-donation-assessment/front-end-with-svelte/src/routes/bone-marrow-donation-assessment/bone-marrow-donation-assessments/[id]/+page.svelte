@@ -3,7 +3,7 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
-  import { calculateDonorGrade } from '#lib/engine/donor-grader.js';
+  import { gradeDonor } from '#lib/engine/donor-grader.js';
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
@@ -57,7 +57,7 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    assessment.result = calculateDonorGrade(assessment.data);
+    assessment.result = gradeDonor(assessment.data);
     goto(`/bone-marrow-donation-assessment/bone-marrow-donation-assessments/${id}/report`);
   }
 

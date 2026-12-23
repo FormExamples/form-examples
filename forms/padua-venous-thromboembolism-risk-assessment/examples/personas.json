@@ -4,9 +4,9 @@
   "flagsHint": "detectFlaggedIssues",
   "flagsArgs": [
     "state",
-    "result.paduaScore"
+    "result"
   ],
-  "note": "Realistic filled-in states in the Padua Prediction Score engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.flaggedIssues via flagsHint \"detectFlaggedIssues\" with flagsArgs [\"state\",\"result.paduaScore\"], mirroring form-app.js's call detectFlaggedIssues(state, grade.paduaScore); the wall clock is frozen at the oracle's default while grading.",
+  "note": "Realistic filled-in states in the Padua Prediction Score engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.flaggedIssues via flagsHint \"detectFlaggedIssues\" with flagsArgs [\"state\",\"result\"], mirroring form-app.js's call detectFlaggedIssues(state, grade); the wall clock is frozen at the oracle's default while grading.",
   "personas": [
     {
       "name": "low-risk-no-prophylaxis",
@@ -65,6 +65,9 @@
           "ongoingHormonalTreatment": 0
         },
         "paduaScore": 3,
+        "minimumScore": 3,
+        "complete": true,
+        "provisional": false,
         "riskBand": "low",
         "prophylaxisRecommendation": "none",
         "firedFactors": [
@@ -143,6 +146,9 @@
           "ongoingHormonalTreatment": 0
         },
         "paduaScore": 6,
+        "minimumScore": 6,
+        "complete": true,
+        "provisional": false,
         "riskBand": "high",
         "prophylaxisRecommendation": "pharmacological",
         "firedFactors": [
@@ -185,7 +191,7 @@
         "flaggedIssues": [
           {
             "id": "F-HIGH-VTE-RISK-001",
-            "category": "high-vte-risk",
+            "category": "high-risk-prophylaxis",
             "priority": "high",
             "description": "High-risk Padua score (6 of 20, at or above the threshold of 4) — heightened risk of venous thromboembolism",
             "suggestedAction": "Consider pharmacological thromboprophylaxis (e.g. low-molecular-weight heparin, unfractionated heparin, or fondaparinux) after assessing bleeding risk and contraindications."
@@ -250,6 +256,9 @@
           "ongoingHormonalTreatment": 0
         },
         "paduaScore": 8,
+        "minimumScore": 8,
+        "complete": true,
+        "provisional": false,
         "riskBand": "high",
         "prophylaxisRecommendation": "mechanical",
         "firedFactors": [
@@ -285,7 +294,7 @@
         "flaggedIssues": [
           {
             "id": "F-HIGH-VTE-RISK-001",
-            "category": "high-vte-risk",
+            "category": "high-risk-prophylaxis",
             "priority": "high",
             "description": "High-risk Padua score (8 of 20, at or above the threshold of 4) — heightened risk of venous thromboembolism",
             "suggestedAction": "Consider pharmacological thromboprophylaxis (e.g. low-molecular-weight heparin, unfractionated heparin, or fondaparinux) after assessing bleeding risk and contraindications."
@@ -303,6 +312,307 @@
             "priority": "medium",
             "description": "Active cancer — the highest single-factor contribution (3 points) to the Padua score",
             "suggestedAction": "Note the heightened baseline VTE risk associated with active malignancy when planning thromboprophylaxis."
+          }
+        ]
+      }
+    },
+    {
+      "name": "worked-case-score-6",
+      "description": "Worked by hand from the published table: age 76 (1), active cancer (3), acute infection (1), BMI 31 (1) = 6, high risk; both bleeding questions answered no.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "doctor",
+          "assessedAt": "",
+          "careSetting": "medical-ward",
+          "admissionReason": "Neutropenic sepsis"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 76,
+          "sex": "female"
+        },
+        "history": {
+          "activeCancer": "yes",
+          "previousVte": "no",
+          "knownThrombophilia": "no"
+        },
+        "mobility": {
+          "reducedMobility": "no",
+          "recentTraumaOrSurgery": "no"
+        },
+        "cardiorespiratory": {
+          "heartOrRespiratoryFailure": "no",
+          "acuteMiOrIschaemicStroke": "no",
+          "acuteInfectionOrRheumatological": "yes"
+        },
+        "metabolic": {
+          "bodyMassIndex": 31,
+          "ongoingHormonalTreatment": "no"
+        },
+        "bleeding": {
+          "activeBleeding": "no",
+          "highBleedingRisk": "no"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "factorPoints": {
+          "activeCancer": 3,
+          "previousVte": 0,
+          "reducedMobility": 0,
+          "knownThrombophilia": 0,
+          "recentTraumaOrSurgery": 0,
+          "elderlyAge": 1,
+          "heartOrRespiratoryFailure": 0,
+          "acuteMiOrIschaemicStroke": 0,
+          "acuteInfectionOrRheumatological": 1,
+          "obesity": 1,
+          "ongoingHormonalTreatment": 0
+        },
+        "paduaScore": 6,
+        "minimumScore": 6,
+        "complete": true,
+        "provisional": false,
+        "riskBand": "high",
+        "prophylaxisRecommendation": "pharmacological",
+        "firedFactors": [
+          {
+            "id": "R-ACTIVE-CANCER-01",
+            "factor": "activeCancer",
+            "points": 3,
+            "category": "padua-factor",
+            "description": "Active cancer — metastatic and/or chemo/radiotherapy in the previous 6 months"
+          },
+          {
+            "id": "R-ELDERLY-AGE-01",
+            "factor": "elderlyAge",
+            "points": 1,
+            "category": "padua-factor",
+            "description": "Elderly age — 70 years or over"
+          },
+          {
+            "id": "R-ACUTE-INFECTION-OR-RHEUMATOLOGICAL-01",
+            "factor": "acuteInfectionOrRheumatological",
+            "points": 1,
+            "category": "padua-factor",
+            "description": "Acute infection and/or rheumatological disorder"
+          },
+          {
+            "id": "R-OBESITY-01",
+            "factor": "obesity",
+            "points": 1,
+            "category": "padua-factor",
+            "description": "Obesity — body mass index 30 kg/m^2 or over"
+          },
+          {
+            "id": "R-BAND-01",
+            "factor": "band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "Padua >= 4 — high risk band; consider pharmacological thromboprophylaxis subject to bleeding-risk check"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HIGH-VTE-RISK-001",
+            "category": "high-risk-prophylaxis",
+            "priority": "high",
+            "description": "High-risk Padua score (6 of 20, at or above the threshold of 4) — heightened risk of venous thromboembolism",
+            "suggestedAction": "Consider pharmacological thromboprophylaxis (e.g. low-molecular-weight heparin, unfractionated heparin, or fondaparinux) after assessing bleeding risk and contraindications."
+          },
+          {
+            "id": "F-ACTIVE-CANCER-001",
+            "category": "active-cancer",
+            "priority": "medium",
+            "description": "Active cancer — the highest single-factor contribution (3 points) to the Padua score",
+            "suggestedAction": "Note the heightened baseline VTE risk associated with active malignancy when planning thromboprophylaxis."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-already-high",
+      "description": "Only previous VTE (3) and heart failure (1) are answered: at least 4, so high risk already, but no prophylaxis is recommended because the bleeding questions are blank.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "admissionReason": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": null,
+          "sex": ""
+        },
+        "history": {
+          "activeCancer": "",
+          "previousVte": "yes",
+          "knownThrombophilia": ""
+        },
+        "mobility": {
+          "reducedMobility": "",
+          "recentTraumaOrSurgery": ""
+        },
+        "cardiorespiratory": {
+          "heartOrRespiratoryFailure": "yes",
+          "acuteMiOrIschaemicStroke": "",
+          "acuteInfectionOrRheumatological": ""
+        },
+        "metabolic": {
+          "bodyMassIndex": null,
+          "ongoingHormonalTreatment": ""
+        },
+        "bleeding": {
+          "activeBleeding": "",
+          "highBleedingRisk": ""
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "factorPoints": {
+          "activeCancer": 0,
+          "previousVte": 3,
+          "reducedMobility": 0,
+          "knownThrombophilia": 0,
+          "recentTraumaOrSurgery": 0,
+          "elderlyAge": 0,
+          "heartOrRespiratoryFailure": 1,
+          "acuteMiOrIschaemicStroke": 0,
+          "acuteInfectionOrRheumatological": 0,
+          "obesity": 0,
+          "ongoingHormonalTreatment": 0
+        },
+        "paduaScore": null,
+        "minimumScore": 4,
+        "complete": false,
+        "provisional": true,
+        "riskBand": "high",
+        "prophylaxisRecommendation": "",
+        "firedFactors": [
+          {
+            "id": "R-PREVIOUS-VTE-01",
+            "factor": "previousVte",
+            "points": 3,
+            "category": "padua-factor",
+            "description": "Previous VTE — history of deep-vein thrombosis or pulmonary embolism (excluding superficial vein thrombosis)"
+          },
+          {
+            "id": "R-HEART-OR-RESPIRATORY-FAILURE-01",
+            "factor": "heartOrRespiratoryFailure",
+            "points": 1,
+            "category": "padua-factor",
+            "description": "Acute heart failure and/or respiratory failure"
+          },
+          {
+            "id": "R-BAND-01",
+            "factor": "band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "Padua >= 4 — high risk band; consider pharmacological thromboprophylaxis subject to bleeding-risk check"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HIGH-VTE-RISK-001",
+            "category": "high-risk-prophylaxis",
+            "priority": "high",
+            "description": "High-risk Padua score (at least 4 of 20, at or above the threshold of 4) — heightened risk of venous thromboembolism",
+            "suggestedAction": "Consider pharmacological thromboprophylaxis (e.g. low-molecular-weight heparin, unfractionated heparin, or fondaparinux) after assessing bleeding risk and contraindications."
+          },
+          {
+            "id": "F-PREVIOUS-VTE-001",
+            "category": "previous-vte",
+            "priority": "medium",
+            "description": "Previous venous thromboembolism — a strong independent predictor of recurrence",
+            "suggestedAction": "Consider prior VTE history when planning thromboprophylaxis and duration of cover."
+          },
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing input(s): active cancer, reduced mobility, known thrombophilia, recent trauma or surgery, age in years, acute myocardial infarction or stroke, acute infection or rheumatological disorder, body mass index, ongoing hormonal treatment, active bleeding, high bleeding-risk factors — the score may understate risk",
+            "suggestedAction": "Record the missing value(s) and re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-withheld",
+      "description": "Age 52 and BMI 26 are recorded but every yes/no factor is blank: at least 0, which would be low, so the band is withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "admissionReason": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 52,
+          "sex": ""
+        },
+        "history": {
+          "activeCancer": "",
+          "previousVte": "",
+          "knownThrombophilia": ""
+        },
+        "mobility": {
+          "reducedMobility": "",
+          "recentTraumaOrSurgery": ""
+        },
+        "cardiorespiratory": {
+          "heartOrRespiratoryFailure": "",
+          "acuteMiOrIschaemicStroke": "",
+          "acuteInfectionOrRheumatological": ""
+        },
+        "metabolic": {
+          "bodyMassIndex": 26,
+          "ongoingHormonalTreatment": ""
+        },
+        "bleeding": {
+          "activeBleeding": "",
+          "highBleedingRisk": ""
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "factorPoints": {
+          "activeCancer": 0,
+          "previousVte": 0,
+          "reducedMobility": 0,
+          "knownThrombophilia": 0,
+          "recentTraumaOrSurgery": 0,
+          "elderlyAge": 0,
+          "heartOrRespiratoryFailure": 0,
+          "acuteMiOrIschaemicStroke": 0,
+          "acuteInfectionOrRheumatological": 0,
+          "obesity": 0,
+          "ongoingHormonalTreatment": 0
+        },
+        "paduaScore": null,
+        "minimumScore": 0,
+        "complete": false,
+        "provisional": false,
+        "riskBand": "",
+        "prophylaxisRecommendation": "",
+        "firedFactors": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing input(s): active cancer, previous VTE, reduced mobility, known thrombophilia, recent trauma or surgery, heart or respiratory failure, acute myocardial infarction or stroke, acute infection or rheumatological disorder, ongoing hormonal treatment, active bleeding, high bleeding-risk factors — the risk band is withheld",
+            "suggestedAction": "Record the missing value(s) and re-score."
           }
         ]
       }

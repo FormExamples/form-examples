@@ -104,8 +104,9 @@ Completeness percentage is `documented required components / required components
 
 ## Acuity model
 
-The acuity engine is **max-band**: the worst finding sets the band, and `stable`
-is the default when no rule fires. It runs on the observation set and the
+The acuity engine is **max-band**: the worst finding sets the band. `stable`
+is given only when NEWS2 and every deterioration marker are recorded; until then the
+band is "Incomplete", and a worse band is shown as "At least". It runs on the observation set and the
 deterioration markers, independently of completeness.
 
 | Band | Drivers |
@@ -139,6 +140,7 @@ action.
 | `no-capacity-assessment` | A capacity-dependent decision recorded without a capacity assessment | medium |
 | `long-stay-no-discharge-plan` | Length of stay over 7 days with no estimated discharge date | low |
 | `incomplete-entry` | Any required component absent | low |
+| `other` (acuity incomplete) | An item the acuity band needs is not recorded | medium |
 
 ## 12-step ward-team wizard
 

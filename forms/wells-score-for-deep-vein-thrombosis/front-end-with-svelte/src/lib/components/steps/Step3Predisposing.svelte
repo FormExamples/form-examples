@@ -1,13 +1,20 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateWellsGrade } from '#lib/engine/wells-dvt-grader.js';
-  import { pointColor } from '#lib/engine/utils.js';
+  import { pointColor, sumPoints } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 
   const p = assessment.data.predisposing;
-  const grade = $derived(calculateWellsGrade(assessment.data));
+  const stepPoints = $derived(
+    sumPoints(calculateWellsGrade(assessment.data).criterionPoints, [
+      'active-cancer',
+      'paralysis-or-immobilisation',
+      'recently-bedridden-or-surgery',
+      'previously-documented-dvt'
+    ])
+  );
 </script>
 
 <Fieldset legend="Step 3 of 6 — Predisposing factors">
@@ -111,17 +118,9 @@
 
   <Field label="Points from this step">
     <span
-      class="inline-block rounded-full border px-3 py-1 text-sm font-bold {pointColor(
-        grade.criterionPoints['active-cancer'] +
-          grade.criterionPoints['paralysis-or-immobilisation'] +
-          grade.criterionPoints['recently-bedridden-or-surgery'] +
-          grade.criterionPoints['previously-documented-dvt']
-      )}"
+      class="inline-block rounded-full border px-3 py-1 text-sm font-bold {pointColor(stepPoints)}"
     >
-      +{grade.criterionPoints['active-cancer'] +
-        grade.criterionPoints['paralysis-or-immobilisation'] +
-        grade.criterionPoints['recently-bedridden-or-surgery'] +
-        grade.criterionPoints['previously-documented-dvt']}
+      +{stepPoints}
     </span>
   </Field>
 </Fieldset>

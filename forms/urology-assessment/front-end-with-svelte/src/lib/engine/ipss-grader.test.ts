@@ -144,14 +144,30 @@ describe('IPSS Grading Engine', () => {
     expect(uniqueIds.size).toBe(ids.length);
   });
 
-  it('handles null scores gracefully (unanswered questions)', () => {
+  it('withholds the total and category while a low score is incomplete', () => {
     const data = createHealthyPatient();
     data.ipssQuestionnaire.q1 = 2;
     data.ipssQuestionnaire.q2 = null;
     data.ipssQuestionnaire.q3 = 1;
 
     const result = calculateIPSS(data);
-    expect(result.ipssScore).toBe(3);
+    expect(result.ipssScore).toBeNull();
+    expect(result.ipssCategoryLabel).toBe('');
+    expect(result.answeredTotal).toBe(3);
+    const flag = detectAdditionalFlags(data).find((f) => f.id === 'FLAG-INCOMPLETE-001');
+    expect(flag?.message).toContain('1 of 7 IPSS questions unanswered (2)');
+  });
+
+  it('gives a provisional category once the answers reach Moderate', () => {
+    const data = createHealthyPatient();
+    data.ipssQuestionnaire.q1 = 5;
+    data.ipssQuestionnaire.q2 = 3;
+    data.ipssQuestionnaire.q3 = null;
+
+    const result = calculateIPSS(data);
+    expect(result.ipssScore).toBeNull();
+    expect(result.ipssCategoryLabel).toBe('Moderate');
+    expect(result.provisional).toBe(true);
   });
 });
 
@@ -169,11 +185,34 @@ describe('Additional Flags Detection', () => {
     expect(flags.some((f) => f.id === 'FLAG-HEMATURIA-001')).toBe(true);
   });
 
-  it('flags elevated PSA', () => {
+  it.each([
+    ['1980-01-01', 2.5, 2.6],
+    ['1970-01-01', 3.5, 3.6],
+    ['1960-01-01', 4.5, 4.6],
+    ['1950-01-01', 6.5, 6.6]
+  ])('uses the NICE NG12 PSA threshold for a man born %s', (dateOfBirth, at, above) => {
     const data = createHealthyPatient();
-    data.renalFunction.psa = 6.5;
-    const flags = detectAdditionalFlags(data);
-    expect(flags.some((f) => f.id === 'FLAG-PSA-001')).toBe(true);
+    data.demographics.dateOfBirth = dateOfBirth;
+    data.renalFunction.psaDate = '2026-06-01';
+    data.renalFunction.psa = at;
+    expect(detectAdditionalFlags(data)).toHaveLength(0);
+    data.renalFunction.psa = above;
+    expect(detectAdditionalFlags(data).map((f) => f.id)).toEqual(['FLAG-PSA-001']);
+  });
+
+  it('asks for judgement on a PSA where NICE gives no threshold', () => {
+    const data = createHealthyPatient();
+    data.renalFunction.psaDate = '2026-06-01';
+    data.demographics.dateOfBirth = '1940-01-01';
+    data.renalFunction.psa = 5;
+    expect(detectAdditionalFlags(data)[0]).toMatchObject({
+      id: 'FLAG-PSA-002',
+      priority: 'medium'
+    });
+    data.renalFunction.psa = 20;
+    expect(detectAdditionalFlags(data)[0]).toMatchObject({ id: 'FLAG-PSA-002', priority: 'high' });
+    data.demographics.dateOfBirth = '';
+    expect(detectAdditionalFlags(data)[0].message).toContain('without a date of birth');
   });
 
   it('flags renal impairment', () => {

@@ -12,6 +12,7 @@ import { gradeCompleteness } from './completeness-rules';
 import { gradeTriage } from './triage-rules';
 import { detectFlags } from './flagged-issues';
 import { countSelectedTests, recommendationLabel } from './utils';
+import { screenBand, unansweredFlag, unansweredQuestions } from './unanswered';
 
 /**
  * Pure four-axis vetting engine for a urinalysis test request.
@@ -40,7 +41,9 @@ export function calculateGrade(request: UrinalysisRequest): GradingResult {
 
   // Axis B — preanalytical specimen suitability.
   const b = gradePreanalytical(request);
-  firedRules.push(...b.firedRules);
+  const missing = unansweredQuestions(request);
+  const screen = screenBand(b.preanalyticalBand, b.firedRules, missing);
+  firedRules.push(...screen.firedRules);
 
   // Axis C — completeness.
   const c = gradeCompleteness(request);
@@ -52,20 +55,27 @@ export function calculateGrade(request: UrinalysisRequest): GradingResult {
 
   const noTestSelected = countSelectedTests(request.tests) === 0;
 
-  const recommendation = deriveRecommendation(
+  const derived = deriveRecommendation(
     a.appropriatenessBand,
-    b.preanalyticalBand,
+    screen.band,
     c.completenessPercent,
     noTestSelected
   );
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = a.appropriatenessBand === '';
+  const recommendation =
+    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(request);
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore: a.score,
     appropriatenessBand: a.appropriatenessBand,
-    preanalyticalBand: b.preanalyticalBand,
-    specimenNote: b.note,
+    preanalyticalBand: screen.band,
+    provisional: screen.provisional,
+    specimenNote: open ? 'Specimen handling not assessed: questions are unanswered.' : b.note,
     completenessPercent: c.completenessPercent,
     triageTier: d.triageTier,
     targetTimeframe: d.targetTimeframe,

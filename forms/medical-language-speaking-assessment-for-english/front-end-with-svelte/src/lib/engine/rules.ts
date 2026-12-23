@@ -1,164 +1,157 @@
-import type { OetRule } from './types';
+import type { Anchor, ClinicalCriterion, Criterion, LinguisticCriterion } from './types.js';
 
-/**
- * Declarative OET speaking criterion rules. Each rule fires when a rated
- * criterion falls at or below a threshold, recording a weakness for the
- * report's justification table. Severity grade: 1 = minor, 2 = borderline,
- * 3 = below the functional threshold, 4 = severe weakness.
- *
- * Linguistic criteria are rated 0-6 (functional threshold = 4); clinical
- * communication criteria are rated 0-3 (functional threshold = 2).
- */
-export const oetRules: OetRule[] = [
-  // ─── INTELLIGIBILITY (0-6) ──────────────────────────────────
+// The nine criteria of the OET speaking sub-test: four linguistic criteria rated
+// 0-6 in each role-play, and five clinical communication indicators rated 0-3
+// once over both. The form, the grader and the report all read this list.
+
+/** What each 0-6 rating means, for the four linguistic criteria. */
+export const LINGUISTIC_ANCHORS: Anchor[] = [
+  { value: 0, label: '0', description: 'Performance falls short of the lowest descriptor.' },
+  { value: 1, label: '1', description: 'Limited control; communication frequently breaks down.' },
+  { value: 2, label: '2', description: 'Modest control; communication is achieved with effort.' },
   {
-    id: 'LING-INT-1',
-    criterion: 'Intelligibility',
-    description: 'Intelligibility below the functional threshold (band < 4)',
-    grade: 3,
-    evaluate: (d) =>
-      d.linguisticCriteria.intelligibility !== null && d.linguisticCriteria.intelligibility < 4
+    value: 3,
+    label: '3',
+    description: 'Acceptable control; communication is generally maintained.'
+  },
+  { value: 4, label: '4', description: 'Good control; the candidate communicates effectively.' },
+  {
+    value: 5,
+    label: '5',
+    description: 'Very good control; minor lapses do not impede communication.'
   },
   {
-    id: 'LING-INT-2',
-    criterion: 'Intelligibility',
-    description: 'Intelligibility minimal — pronunciation impedes understanding (band ≤ 2)',
-    grade: 4,
-    evaluate: (d) =>
-      d.linguisticCriteria.intelligibility !== null && d.linguisticCriteria.intelligibility <= 2
-  },
-  // ─── FLUENCY (0-6) ──────────────────────────────────────────
-  {
-    id: 'LING-FLU-1',
-    criterion: 'Fluency',
-    description: 'Fluency below the functional threshold (band < 4)',
-    grade: 3,
-    evaluate: (d) => d.linguisticCriteria.fluency !== null && d.linguisticCriteria.fluency < 4
-  },
-  {
-    id: 'LING-FLU-2',
-    criterion: 'Fluency',
-    description: 'Fluency minimal — speech rate and continuity disrupted (band ≤ 2)',
-    grade: 4,
-    evaluate: (d) => d.linguisticCriteria.fluency !== null && d.linguisticCriteria.fluency <= 2
-  },
-  // ─── APPROPRIATENESS OF LANGUAGE (0-6) ──────────────────────
-  {
-    id: 'LING-APP-1',
-    criterion: 'Appropriateness of Language',
-    description: 'Appropriateness of language below the functional threshold (band < 4)',
-    grade: 3,
-    evaluate: (d) =>
-      d.linguisticCriteria.appropriatenessOfLanguage !== null &&
-      d.linguisticCriteria.appropriatenessOfLanguage < 4
-  },
-  {
-    id: 'LING-APP-2',
-    criterion: 'Appropriateness of Language',
-    description: 'Register and tone frequently inappropriate to the clinical context (band ≤ 2)',
-    grade: 4,
-    evaluate: (d) =>
-      d.linguisticCriteria.appropriatenessOfLanguage !== null &&
-      d.linguisticCriteria.appropriatenessOfLanguage <= 2
-  },
-  // ─── RESOURCES OF GRAMMAR & EXPRESSION (0-6) ────────────────
-  {
-    id: 'LING-GRA-1',
-    criterion: 'Resources of Grammar & Expression',
-    description: 'Resources of grammar & expression below the functional threshold (band < 4)',
-    grade: 3,
-    evaluate: (d) =>
-      d.linguisticCriteria.resourcesOfGrammarAndExpression !== null &&
-      d.linguisticCriteria.resourcesOfGrammarAndExpression < 4
-  },
-  {
-    id: 'LING-GRA-2',
-    criterion: 'Resources of Grammar & Expression',
-    description: 'Grammar errors are frequent and impede meaning (band ≤ 2)',
-    grade: 4,
-    evaluate: (d) =>
-      d.linguisticCriteria.resourcesOfGrammarAndExpression !== null &&
-      d.linguisticCriteria.resourcesOfGrammarAndExpression <= 2
-  },
-  // ─── CLINICAL COMMUNICATION (0-3) ───────────────────────────
-  {
-    id: 'COMM-REL-1',
-    criterion: 'Relationship-building',
-    description: 'Relationship-building below the competent threshold (band < 2)',
-    grade: 3,
-    evaluate: (d) =>
-      d.clinicalCommunication.relationshipBuilding !== null &&
-      d.clinicalCommunication.relationshipBuilding < 2
-  },
-  {
-    id: 'COMM-REL-2',
-    criterion: 'Relationship-building',
-    description: 'Relationship-building deficient — no rapport established (band 0)',
-    grade: 4,
-    evaluate: (d) => d.clinicalCommunication.relationshipBuilding === 0
-  },
-  {
-    id: 'COMM-PER-1',
-    criterion: "Understanding patient's perspective",
-    description: "Understanding the patient's perspective below the competent threshold (band < 2)",
-    grade: 3,
-    evaluate: (d) =>
-      d.clinicalCommunication.understandingPatientPerspective !== null &&
-      d.clinicalCommunication.understandingPatientPerspective < 2
-  },
-  {
-    id: 'COMM-PER-2',
-    criterion: "Understanding patient's perspective",
-    description: "Patient's concerns and expectations not explored (band 0)",
-    grade: 4,
-    evaluate: (d) => d.clinicalCommunication.understandingPatientPerspective === 0
-  },
-  {
-    id: 'COMM-STR-1',
-    criterion: 'Providing structure',
-    description: 'Providing structure below the competent threshold (band < 2)',
-    grade: 3,
-    evaluate: (d) =>
-      d.clinicalCommunication.providingStructure !== null &&
-      d.clinicalCommunication.providingStructure < 2
-  },
-  {
-    id: 'COMM-STR-2',
-    criterion: 'Providing structure',
-    description: 'Consultation lacks logical sequence and signposting (band 0)',
-    grade: 4,
-    evaluate: (d) => d.clinicalCommunication.providingStructure === 0
-  },
-  {
-    id: 'COMM-GAT-1',
-    criterion: 'Information-gathering',
-    description: 'Information-gathering below the competent threshold (band < 2)',
-    grade: 3,
-    evaluate: (d) =>
-      d.clinicalCommunication.informationGathering !== null &&
-      d.clinicalCommunication.informationGathering < 2
-  },
-  {
-    id: 'COMM-GAT-2',
-    criterion: 'Information-gathering',
-    description: 'Key clinical history not elicited (band 0)',
-    grade: 4,
-    evaluate: (d) => d.clinicalCommunication.informationGathering === 0
-  },
-  {
-    id: 'COMM-GIV-1',
-    criterion: 'Information-giving',
-    description: 'Information-giving below the competent threshold (band < 2)',
-    grade: 3,
-    evaluate: (d) =>
-      d.clinicalCommunication.informationGiving !== null &&
-      d.clinicalCommunication.informationGiving < 2
-  },
-  {
-    id: 'COMM-GIV-2',
-    criterion: 'Information-giving',
-    description: 'Explanations unclear or not checked for understanding (band 0)',
-    grade: 4,
-    evaluate: (d) => d.clinicalCommunication.informationGiving === 0
+    value: 6,
+    label: '6',
+    description: 'Excellent control; performance approaches that of an expert speaker.'
   }
 ];
+
+/** What each 0-3 rating means, for the five clinical communication indicators. */
+export const CLINICAL_ANCHORS: Anchor[] = [
+  {
+    value: 0,
+    label: '0',
+    description: 'Indicator not demonstrated; behaviour absent or counter-productive.'
+  },
+  {
+    value: 1,
+    label: '1',
+    description: 'Partially demonstrated; key elements are missing or under-developed.'
+  },
+  {
+    value: 2,
+    label: '2',
+    description: 'Demonstrated to a satisfactory standard; minor gaps remain.'
+  },
+  {
+    value: 3,
+    label: '3',
+    description: 'Demonstrated to a high standard; behaviour is consistent and effective.'
+  }
+];
+
+const LINGUISTIC: LinguisticCriterion[] = [
+  {
+    id: 'LING-INT',
+    domain: 'linguistic',
+    label: 'Intelligibility',
+    description:
+      'Pronunciation, intonation, accent, rhythm, and stress — how easily the candidate can be understood.',
+    maxScore: 6,
+    dataField: 'intelligibility',
+    anchors: LINGUISTIC_ANCHORS
+  },
+  {
+    id: 'LING-FLU',
+    domain: 'linguistic',
+    label: 'Fluency',
+    description: 'Speech rate, smoothness, hesitations, and the use of filler.',
+    maxScore: 6,
+    dataField: 'fluency',
+    anchors: LINGUISTIC_ANCHORS
+  },
+  {
+    id: 'LING-APP',
+    domain: 'linguistic',
+    label: 'Appropriateness of Language',
+    description:
+      'Register, tone, professional vocabulary, and the avoidance of unexplained jargon.',
+    maxScore: 6,
+    dataField: 'appropriatenessOfLanguage',
+    anchors: LINGUISTIC_ANCHORS
+  },
+  {
+    id: 'LING-GRM',
+    domain: 'linguistic',
+    label: 'Resources of Grammar & Expression',
+    description:
+      'Range and accuracy of grammar and the breadth of expression available to the candidate.',
+    maxScore: 6,
+    dataField: 'resourcesOfGrammarAndExpression',
+    anchors: LINGUISTIC_ANCHORS
+  }
+];
+
+const CLINICAL: ClinicalCriterion[] = [
+  {
+    id: 'CLIN-REL',
+    domain: 'clinical',
+    label: 'Relationship-building',
+    description:
+      'Initiating the encounter, demonstrating respect and empathy, and establishing rapport.',
+    maxScore: 3,
+    dataField: 'relationshipBuilding',
+    anchors: CLINICAL_ANCHORS
+  },
+  {
+    id: 'CLIN-UPP',
+    domain: 'clinical',
+    label: 'Understanding Patient’s Perspective',
+    description: 'Eliciting and responding to the patient’s ideas, concerns, and expectations.',
+    maxScore: 3,
+    dataField: 'understandingPatientPerspective',
+    anchors: CLINICAL_ANCHORS
+  },
+  {
+    id: 'CLIN-STR',
+    domain: 'clinical',
+    label: 'Providing Structure',
+    description: 'Sequencing, signposting, summarizing, and managing the time available.',
+    maxScore: 3,
+    dataField: 'providingStructure',
+    anchors: CLINICAL_ANCHORS
+  },
+  {
+    id: 'CLIN-IGT',
+    domain: 'clinical',
+    label: 'Information-gathering',
+    description:
+      'Open and closed questioning, active listening, and clarification of patient responses.',
+    maxScore: 3,
+    dataField: 'informationGathering',
+    anchors: CLINICAL_ANCHORS
+  },
+  {
+    id: 'CLIN-IGV',
+    domain: 'clinical',
+    label: 'Information-giving',
+    description:
+      'Clear, structured, and patient-appropriate explanation, including checking understanding.',
+    maxScore: 3,
+    dataField: 'informationGiving',
+    anchors: CLINICAL_ANCHORS
+  }
+];
+
+export const criterionRegistry: Criterion[] = [...LINGUISTIC, ...CLINICAL];
+
+/** The linguistic criteria only. */
+export function linguisticCriteria(): LinguisticCriterion[] {
+  return LINGUISTIC;
+}
+
+/** The clinical communication indicators only. */
+export function clinicalCriteria(): ClinicalCriterion[] {
+  return CLINICAL;
+}

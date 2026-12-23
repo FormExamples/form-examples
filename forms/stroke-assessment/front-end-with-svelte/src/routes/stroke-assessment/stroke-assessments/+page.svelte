@@ -44,13 +44,15 @@
       id: 'nihssScore',
       header: 'NIHSS',
       sortable: true,
-      format: fmt((v: number) => `${v}/42`)
+      // A withheld value would otherwise show as a dash.
+      format: (v: unknown) => (v === null ? 'Incomplete' : `${v}/42`)
     },
 
     {
       id: 'strokeSeverity',
       header: 'Stroke severity',
-      sortable: true
+      sortable: true,
+      format: (v: unknown) => String(v || 'Incomplete')
     },
 
     {

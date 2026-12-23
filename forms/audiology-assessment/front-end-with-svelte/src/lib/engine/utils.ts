@@ -14,9 +14,22 @@ export function calculateAge(dob: string): number | null {
   return age;
 }
 
-/** Classify dB HL value into WHO hearing loss grade. */
+/**
+ * Severity order. '' (not measured) ranks above normal and below every loss: an
+ * unmeasured ear keeps a result from being normal, and never hides a loss.
+ */
+export const GRADE_ORDER: Record<HearingGrade, number> = {
+  normal: 0,
+  '': 1,
+  mild: 2,
+  moderate: 3,
+  severe: 4,
+  profound: 5
+};
+
+/** Classify dB HL value into WHO hearing loss grade; '' when not measured. */
 export function classifyDbHL(dbHL: number | null): HearingGrade {
-  if (dbHL === null) return 'normal';
+  if (dbHL === null) return '';
   if (dbHL <= 25) return 'normal';
   if (dbHL <= 40) return 'mild';
   if (dbHL <= 60) return 'moderate';
@@ -26,26 +39,12 @@ export function classifyDbHL(dbHL: number | null): HearingGrade {
 
 /** Get the worse (higher severity) of two hearing grades. */
 export function worseGrade(a: HearingGrade, b: HearingGrade): HearingGrade {
-  const order: Record<HearingGrade, number> = {
-    normal: 0,
-    mild: 1,
-    moderate: 2,
-    severe: 3,
-    profound: 4
-  };
-  return order[a] >= order[b] ? a : b;
+  return GRADE_ORDER[a] >= GRADE_ORDER[b] ? a : b;
 }
 
 /** Compare two hearing grades numerically. Returns negative if a < b, 0 if equal, positive if a > b. */
 export function compareGrades(a: HearingGrade, b: HearingGrade): number {
-  const order: Record<HearingGrade, number> = {
-    normal: 0,
-    mild: 1,
-    moderate: 2,
-    severe: 3,
-    profound: 4
-  };
-  return order[a] - order[b];
+  return GRADE_ORDER[a] - GRADE_ORDER[b];
 }
 
 /** Hearing grade label for display. */
@@ -62,8 +61,16 @@ export function hearingGradeLabel(grade: string): string {
     case 'profound':
       return 'Profound Hearing Loss (>80 dB HL)';
     default:
-      return `${grade}`;
+      return 'Incomplete';
   }
+}
+
+/** Hearing grade as shown, marked "At least" while an unmeasured ear could make it worse. */
+export function hearingGradeDisplay(result: {
+  hearingGrade: string;
+  provisional: boolean;
+}): string {
+  return `${result.provisional ? 'At least: ' : ''}${hearingGradeLabel(result.hearingGrade)}`;
 }
 
 /** Hearing grade colour class. */

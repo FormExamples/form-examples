@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Medication Reconciliation grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Status: complete; Source Count: 2; Unintentional Count: 2; High Risk Unintentional Count: 2"
+  "summary": "Status: complete; Source Count: 2; Unintentional Count: 2; High Risk Unintentional Count: 2"
 }

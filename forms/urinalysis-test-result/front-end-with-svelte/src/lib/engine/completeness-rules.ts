@@ -1,4 +1,11 @@
 import type { UrinalysisResult, FiredRule } from './types';
+import {
+  hasOnlyIncidentalFinding,
+  hasSignificantGrowth,
+  hasUtiFeatures,
+  isDipstickPositive,
+  isDipstickStrong
+} from './utils';
 
 /** A mandatory report section, used to compute Axis C completeness. */
 interface SectionCheck {
@@ -88,4 +95,47 @@ export function gradeCompleteness(r: UrinalysisResult): {
 
   const reportCompletenessPercent = Math.round((presentCount / sections.length) * 100);
   return { reportCompletenessPercent, firedRules };
+}
+
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems: { label: string; recorded: (r: UrinalysisResult) => boolean }[] = [
+  {
+    label: 'specimen condition',
+    recorded: (r) => r.specimenCondition !== ''
+  },
+  {
+    label: 'dipstick results (leucocytes, nitrites, protein, blood and glucose)',
+    recorded: (r) =>
+      r.leucocytes !== '' &&
+      r.nitrites !== '' &&
+      r.protein !== '' &&
+      r.blood !== '' &&
+      r.glucose !== ''
+  },
+  {
+    label: 'overall result status',
+    recorded: (r) => r.overallResultStatus !== ''
+  },
+  {
+    label: 'finding behind the abnormal status',
+    recorded: (r) =>
+      r.overallResultStatus !== 'abnormal' ||
+      hasSignificantGrowth(r) ||
+      hasUtiFeatures(r) ||
+      hasOnlyIncidentalFinding(r) ||
+      isDipstickPositive(r.blood) ||
+      isDipstickStrong(r.protein)
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/** Labels of the items still to be recorded before the report can support a normal result. */
+export function missingForConclusion(r: UrinalysisResult): string[] {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
 }

@@ -74,3 +74,31 @@ export function gradeCompleteness(r: LumbarPunctureResult): {
   const reportCompletenessPercent = Math.round((presentCount / sections.length) * 100);
   return { reportCompletenessPercent, firedRules };
 }
+
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems: { label: string; recorded: (r: LumbarPunctureResult) => boolean }[] = [
+  {
+    label: 'CSF appearance',
+    recorded: (r) => r.csfAppearance !== ''
+  },
+  {
+    label: 'CSF white cell count',
+    recorded: (r) => r.csfWhiteCellCount !== null
+  },
+  {
+    label: 'CSF protein and glucose',
+    recorded: (r) => r.csfProteinGL !== null && r.csfGlucoseMmolL !== null
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/** Labels of the items still to be recorded before the report can support a normal result. */
+export function missingForConclusion(r: LumbarPunctureResult): string[] {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}

@@ -19,10 +19,13 @@ This skill is the end-user-facing guide to this specific form; for cross-form co
   ```ts
   gradeScorecard(data: AgileConsultingScorecardAssessment): {
     scoreTotal: number;                       // 0..16
-    scoreBand: 'low' | 'borderline' | 'medium' | 'high';
+    computedBand: 'low' | 'borderline' | 'medium' | 'high' | '';   // '' = incomplete
+    provisional: boolean;                     // the band is only an upper limit
+    missingItems: string[];
+    recommendation: Recommendation;           // slug, as in sql/
     manifestoSubtotal: number;                // 0..4
     principlesSubtotal: number;               // 0..12
-    firedRules: FiredRule[];                  // one per item, recording the answer
+    firedRules: FiredRule[];                  // one per item, plus the band
     additionalFlags: AdditionalFlag[];        // readiness flags
   }
   ```
@@ -34,7 +37,9 @@ This skill is the end-user-facing guide to this specific form; for cross-form co
   - 11–16 → `high`
 - **Engine files:**
   `types.ts`, `utils.ts`, `manifesto-rules.ts`, `principles-rules.ts`,
-  `score-grader.ts`, `flagged-issues.ts`.
+  `score-grader.ts`, `flagged-issues.ts`, `factory.ts`. The modules of the same
+  name in `front-end-with-html/js/` must give the same results; `engine.js` there
+  holds the items and the blank record.
 - **Tests:** `score-grader.test.ts`, `manifesto-rules.test.ts`,
   `principles-rules.test.ts`, `flagged-issues.test.ts`.
 

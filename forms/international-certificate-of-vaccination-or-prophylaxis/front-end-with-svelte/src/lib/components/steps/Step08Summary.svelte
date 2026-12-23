@@ -1,7 +1,7 @@
 <script lang="ts">
   import { certificateStore } from '#lib/stores/certificate.svelte.js';
   import { validateCertificate } from '#lib/engine/validation-rules.js';
-  import { severityColor } from '#lib/engine/utils.js';
+  import { severityColor, validityPeriodLabel, validityStatusLabel } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   const c = $derived(certificateStore.data);
   const report = $derived(validateCertificate(c));
@@ -12,7 +12,9 @@
   description="Live validation preview; the full report is generated on submit."
 >
   <div class="rounded-lg border border-base-300 bg-base-100 p-4">
-    <h3 class="font-semibold text-base-content">Validation preview</h3>
+    <h3 class="font-semibold text-base-content">
+      Validation preview: {validityStatusLabel(report.validityStatus)}
+    </h3>
     {#if report.firedRules.length === 0}
       <p class="mt-2 text-success">All checks passed. Certificate is valid.</p>
     {:else}
@@ -34,7 +36,9 @@
   <div class="field">
     <label class="label" for="medicalWaiver">Medical waiver?</label>
     <select id="medicalWaiver" class="select" bind:value={c.medicalWaiver}>
-      <option value="">No</option><option value="yes">Yes</option>
+      <option value="">Select…</option><option value="no">No</option><option value="yes">
+        Yes
+      </option>
     </select>
   </div>
   <div class="field">
@@ -44,15 +48,10 @@
   </div>
   <div class="field">
     <label class="label" for="electronicSignature">Electronic signature (typed)</label>
-    <input id="electronicSignature" class="text-input" bind:value={c.electronicSignatureDataUrl} />
+    <input id="electronicSignature" class="text-input" bind:value={c.electronicSignature} />
   </div>
 
-  <details class="rounded-lg border border-base-300 p-3">
-    <summary class="cursor-pointer text-base-content">Per-entry computed validity</summary>
-    <ul class="mt-2 list-disc pl-5 text-sm text-base-content/80">
-      {#each report.perEntryValidity as v (v.entryIndex)}
-        <li>Entry {v.entryIndex}: valid from {v.validFrom || '—'} to {v.validUntil}</li>
-      {/each}
-    </ul>
-  </details>
+  <p class="text-sm text-base-content/80">
+    Validity period: {validityPeriodLabel(report.validFrom, report.validUntil)}
+  </p>
 </Fieldset>

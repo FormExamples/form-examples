@@ -1,10 +1,10 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
-import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { completenessLabel } from '#lib/engine/utils.js';
+import type { AssessmentData, AssessmentReport } from '#lib/engine/types.js';
+import { completenessLabel, statusLabel } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
-  result: GradingResult
+  result: AssessmentReport
 ): TDocumentDefinitions {
   return {
     pageSize: 'A4',
@@ -27,7 +27,7 @@ export function buildPdfDocument(
     content: [
       // Title & Status
       {
-        text: `Status: ${result.status}`,
+        text: `Status: ${statusLabel(result.overallStatus)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
@@ -48,12 +48,12 @@ export function buildPdfDocument(
           widths: ['*', '*'],
           body: [
             [
-              field('Practice', data.practiceConfiguration.practiceName || 'N/A'),
-              field('DPO', data.practiceConfiguration.dpoName || 'N/A')
+              field('Practice', data.config.practiceName || 'N/A'),
+              field('DPO', data.config.dpoName || 'N/A')
             ],
             [
-              field('Address', data.practiceConfiguration.practiceAddress || 'N/A'),
-              field('DPO contact', data.practiceConfiguration.dpoContactDetails || 'N/A')
+              field('Address', data.config.practiceAddress || 'N/A'),
+              field('DPO contact', data.config.dpoContactDetails || 'N/A')
             ]
           ]
         },
@@ -68,10 +68,10 @@ export function buildPdfDocument(
           widths: ['*', '*'],
           body: [
             [
-              field('Patient', data.acknowledgmentSignature.patientTypedFullName || 'N/A'),
-              field('Date', data.acknowledgmentSignature.patientTypedDate || 'N/A')
+              field('Patient', data.acknowledgment.patientName || 'N/A'),
+              field('Date', data.acknowledgment.date || 'N/A')
             ],
-            [field('Agreed', data.acknowledgmentSignature.agreed ? 'Yes' : 'No'), field('', '')]
+            [field('Box ticked', data.acknowledgment.checked ? 'Yes' : 'No'), field('', '')]
           ]
         },
         layout: 'lightHorizontalLines',
@@ -114,7 +114,7 @@ export function buildPdfDocument(
                   ],
                   ...result.firedRules.map((r) => [
                     { text: r.id, fontSize: 8, color: '#6b7280' },
-                    { text: r.section, fontSize: 9 },
+                    { text: r.category, fontSize: 9 },
                     { text: r.description, fontSize: 9 }
                   ])
                 ]

@@ -39,6 +39,32 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 See [`index.md`](../index.md) for the scoring instrument, ranges, and categories applicable to this form.
 
+### Incomplete reports
+
+A blank or partly filled report must not say that the test was normal. This
+rule is the same in every `-test-result` form, and follows [incomplete
+assessments](../../../spec/incomplete-assessment/index.md). In this form, a
+normal result rests on:
+
+- specimen condition
+- culture result
+- impression
+
+While any of these is missing:
+
+- a normal classification, a severity of none, its reporting category, routine
+  follow-up (urgency, timeframe and action) and the recommendation are
+  withheld: each is empty, and shown as "Incomplete";
+- an abnormal or critical finding is still classified, graded and escalated at
+  once, and is provisional ("at least");
+- the flag `F-INCOMPLETE-REPORT-001` (medium) names the missing items.
+
+Clinical history, comparison with earlier results and similar context lower the
+completeness score, but do not hold back the result. Inconclusive is a recorded
+outcome, not a synonym for blank: a contaminated specimen or mixed growth with no
+impression is inconclusive even beside an abnormal value, which may be an
+artefact of the specimen. Severity, follow-up and flags still show that value.
+
 `R-COMP-SENSITIVITIES-01` required non-empty `antibioticSensitivities` text even when `cultureResult === 'no-growth'` (nothing to be sensitive to), silently capping an otherwise-complete no-growth report at 80% completeness. Fixed by treating the section as present whenever `cultureResult === 'no-growth'`, in both `js/rules.js` and `src/lib/engine/completeness-rules.ts`. Fixed 2026-09-06; previously verified and documented (not silently patched) in `examples/personas.json`.
 
 ## 4. Inputs and outputs

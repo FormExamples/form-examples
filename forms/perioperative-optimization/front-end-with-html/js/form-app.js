@@ -5,7 +5,9 @@ import {
   READINESS_LABELS,
   STATUS_LABELS,
   emptyAssessment,
-  labelFor
+  labelFor,
+  readinessText,
+  totalText
 } from './types.js';
 
 // Perioperative Optimization — assessment wizard (vanilla JS, ES modules).
@@ -1128,13 +1130,14 @@ function updateLiveReadiness() {
     : 'No surgery date — gating not applied';
 
   host.innerHTML = `
-    <span class="band-badge readiness-${esc(r.finalReadiness)}">${esc(labelFor(READINESS_LABELS, r.finalReadiness))}</span>
+    <span class="band-badge readiness-${esc(r.finalReadiness || 'incomplete')}">${esc(readinessText(r.finalReadiness, r.provisional))}</span>
     <span class="live-weeks">${esc(weeks)}</span>
     <span class="live-counts">
       ${r.counts.optimized} optimized ·
       ${r.counts.inProgress} in progress ·
       ${r.counts.actionRequired} action required ·
-      ${r.counts.insufficientTime} short on time
+      ${r.counts.insufficientTime} short on time ·
+      ${r.counts.notAssessed} not assessed
     </span>
   `;
 }
@@ -1312,9 +1315,9 @@ function renderReport() {
   const r = lastResult;
 
   const domainRows = r.domains.map((d) => `
-    <tr class="domain-${esc(d.status)}">
+    <tr class="domain-${esc(d.status || 'not-assessed')}">
       <th scope="row">${esc(DOMAIN_LABELS[d.domain])}</th>
-      <td><span class="band-badge status-${esc(d.status)}">${esc(labelFor(STATUS_LABELS, d.status))}</span></td>
+      <td><span class="band-badge status-${esc(d.status || 'not-assessed')}">${esc(labelFor(STATUS_LABELS, d.status))}</span></td>
       <td>${d.leadTimeWeeks} w</td>
       <td>${d.weeksShortfall === null ? '—' : `${d.weeksShortfall} w short`}</td>
       <td>${esc(d.finding || '—')}</td>
@@ -1369,7 +1372,7 @@ function renderReport() {
     ${overrideBlock}
 
     <div class="recommendation-banner">
-      <span class="band-badge readiness-${esc(r.finalReadiness)}">${esc(labelFor(READINESS_LABELS, r.finalReadiness))}</span>
+      <span class="band-badge readiness-${esc(r.finalReadiness || 'incomplete')}">${esc(readinessText(r.finalReadiness, r.provisional))}</span>
       ${r.gateDecision ? `<span class="band-badge gate-${esc(r.gateDecision)}">${esc(labelFor(GATE_DECISION_LABELS, r.gateDecision))}</span>` : ''}
     </div>
 
@@ -1390,12 +1393,12 @@ function renderReport() {
 
     <h3>Screening scores</h3>
     <div class="axis-grid">
-      <div class="axis-card"><span class="axis-name">MUST</span><span class="axis-value">${r.mustScore === null ? '—' : `${r.mustScore} / 6 · ${titleCase(r.mustRisk)}`}</span></div>
-      <div class="axis-card"><span class="axis-name">AUDIT-C</span><span class="axis-value">${r.auditCScore === null ? '—' : `${r.auditCScore} / 12`}</span></div>
+      <div class="axis-card"><span class="axis-name">MUST</span><span class="axis-value">${totalText(r.mustScore, 6, r.mustProvisional)}${r.mustRisk ? ` · ${titleCase(r.mustRisk)}` : ''}</span></div>
+      <div class="axis-card"><span class="axis-name">AUDIT-C</span><span class="axis-value">${totalText(r.auditCScore, 12, r.auditCProvisional)}</span></div>
       <div class="axis-card"><span class="axis-name">STOP-BANG</span><span class="axis-value">${r.stopBangScore === null ? '—' : `${r.stopBangScore} / 8`}</span></div>
       <div class="axis-card"><span class="axis-name">Duke Activity Status Index</span><span class="axis-value">${r.dukeActivityStatusIndex === null ? '—' : r.dukeActivityStatusIndex}</span></div>
       <div class="axis-card"><span class="axis-name">Clinical Frailty Scale</span><span class="axis-value">${r.clinicalFrailtyScale === null ? '—' : `${r.clinicalFrailtyScale} / 9`}</span></div>
-      <div class="axis-card"><span class="axis-name">Fried Frailty Phenotype</span><span class="axis-value">${r.friedPhenotypeScore === null ? '—' : `${r.friedPhenotypeScore} / 5${r.friedFrailtyCategory ? ` · ${titleCase(r.friedFrailtyCategory)}` : ''}`}</span></div>
+      <div class="axis-card"><span class="axis-name">Fried Frailty Phenotype</span><span class="axis-value">${totalText(r.friedPhenotypeScore, 5, r.friedProvisional)}${r.friedFrailtyCategory ? ` · ${titleCase(r.friedFrailtyCategory)}` : ''}</span></div>
       <div class="axis-card"><span class="axis-name">Body mass index</span><span class="axis-value">${r.bmi === null ? '—' : `${r.bmi} kg/m²`}</span></div>
     </div>
 

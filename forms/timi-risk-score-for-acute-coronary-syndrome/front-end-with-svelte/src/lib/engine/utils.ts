@@ -1,4 +1,5 @@
 import type {
+  GradingResult,
   CareSetting,
   ClinicianRole,
   Priority,
@@ -33,8 +34,31 @@ export function riskBandLabel(band: RiskBand): string {
     case 'high':
       return 'High risk (TIMI 5-7)';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** The total as shown: final, a lower limit, or not yet available. */
+export function scoreText(
+  grade: Pick<GradingResult, 'complete' | 'provisional' | 'timiScore' | 'minimumScore'>
+): string {
+  if (grade.complete) return `${grade.timiScore} of 7`;
+  return grade.provisional ? `At least ${grade.minimumScore} of 7` : 'No total yet';
+}
+
+/** The band as shown. One that unanswered items can still raise is "at least". */
+export function bandText(grade: Pick<GradingResult, 'provisional' | 'riskBand'>): string {
+  const label = riskBandLabel(grade.riskBand);
+  return grade.provisional && grade.riskBand !== 'high'
+    ? `At least ${label.charAt(0).toLowerCase()}${label.slice(1)}`
+    : label;
+}
+
+/** The 14-day event risk as shown. */
+export function eventRiskText(grade: Pick<GradingResult, 'fourteenDayRiskPercent'>): string {
+  return grade.fourteenDayRiskPercent === null
+    ? 'not available until all seven criteria are answered'
+    : `~${grade.fourteenDayRiskPercent}%`;
 }
 
 /**

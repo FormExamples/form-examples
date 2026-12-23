@@ -2,6 +2,7 @@ import type {
   AgeBand,
   DiabetesType,
   GraderRole,
+  GradingResult,
   ImagingMedia,
   MaculopathyGrade,
   Outcome,
@@ -59,7 +60,7 @@ export function outcomeLabel(outcome: Outcome | string): string {
     case 'routine-24-month':
       return 'Routine 24-monthly (extended, low-risk) screening';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
@@ -96,7 +97,7 @@ export function referralLabel(referral: Referral | string): string {
     case 'slit-lamp':
       return 'Slit-lamp biomicroscopy';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
@@ -106,6 +107,28 @@ export function recallIntervalLabel(months: 6 | 12 | 24 | null): string {
   if (months === 12) return '12 months';
   if (months === 24) return '24 months';
   return 'No routine recall (referral pathway)';
+}
+
+/** Outcome as shown, marked "at least" while a missing eye grade could raise it. */
+export function outcomeDisplay(
+  result: Pick<GradingResult, 'recallPathway' | 'provisional'>
+): string {
+  const label = outcomeLabel(result.recallPathway);
+  return result.provisional ? `At least: ${label}` : label;
+}
+
+/** Recall interval as shown for a result. */
+export function recallIntervalDisplay(
+  result: Pick<GradingResult, 'recallPathway' | 'recallIntervalMonths'>
+): string {
+  return result.recallPathway === ''
+    ? 'Incomplete'
+    : recallIntervalLabel(result.recallIntervalMonths);
+}
+
+/** Text for a worst-eye grade that is not available. */
+export function noWorstGrade(status: Status): string {
+  return status === 'incomplete' ? 'Incomplete' : 'Not graded (ungradable)';
 }
 
 /** Lily-token colour utility classes for a flag priority. */

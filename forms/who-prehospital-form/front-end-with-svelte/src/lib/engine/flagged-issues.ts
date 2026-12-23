@@ -29,7 +29,7 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
       id: 'FLAG-MASS-CASUALTY',
       category: 'Scene',
       message: 'Mass casualty incident — alert receiving facility and incident command.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -40,14 +40,14 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
       id: 'FLAG-AVPU-U',
       category: 'Neurological',
       message: 'Patient is unresponsive (AVPU = U) — secure airway, escalate care.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   } else if (avpu === 'P') {
     flags.push({
       id: 'FLAG-AVPU-P',
       category: 'Neurological',
       message: 'Patient responds only to pain (AVPU = P) — depressed level of consciousness.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -58,14 +58,14 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
       id: 'FLAG-GCS-AIRWAY',
       category: 'Airway',
       message: `GCS ${gcs} (< 8) with no airway intervention recorded — manage airway immediately.`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   } else if (gcs !== null && gcs < 8) {
     flags.push({
       id: 'FLAG-GCS-LOW',
       category: 'Neurological',
       message: `GCS ${gcs} indicates severely depressed consciousness (< 8).`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -75,7 +75,7 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
       id: 'FLAG-STRIDOR',
       category: 'Airway',
       message: 'Stridor or voice change — impending airway obstruction, prepare definitive airway.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -85,7 +85,7 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
       id: 'FLAG-CYANOSIS',
       category: 'Breathing',
       message: 'Cyanosis observed — confirm SpO2 and initiate oxygen / ventilation.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -95,7 +95,7 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
       id: 'FLAG-SPO2-CRIT',
       category: 'Breathing',
       message: `SpO2 ${v.spo2}% is critically low (< 90%).`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   } else if (hasNumber(v.spo2) && (v.spo2 as number) < 92 && !hasBreathingIntervention(data)) {
     flags.push({
@@ -162,7 +162,7 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
         id: 'FLAG-VIT-RR',
         category: 'Vital signs',
         message: `Respiratory rate ${rr}/min is outside the safe range (8–30).`,
-        priority: 'urgent'
+        priority: 'critical'
       });
     }
   }
@@ -186,14 +186,14 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
       id: 'FLAG-GLUC-LOW',
       category: 'Metabolic',
       message: `Blood glucose ${data.disability.bloodGlucose} mmol/L indicates hypoglycaemia (< 3.5).`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   } else if (r.hypoglycaemia) {
     flags.push({
       id: 'FLAG-HYPO-FLAG',
       category: 'Metabolic',
       message: 'Hypoglycaemia flagged on high-risk-signs review.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -209,7 +209,7 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
       category: 'Circulation',
       message:
         'Heavy / active bleeding with no haemorrhage control recorded — apply pressure / tourniquet immediately.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -281,7 +281,7 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
       category: 'Obstetric',
       message:
         'Pregnant with high-risk findings — alert obstetric and emergency teams immediately.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -318,8 +318,8 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // Sort: critical > high > medium > low
+  const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

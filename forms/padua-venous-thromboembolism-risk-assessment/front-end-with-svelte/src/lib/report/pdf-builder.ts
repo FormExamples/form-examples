@@ -3,7 +3,8 @@ import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
   riskBandLabel,
   priorityLabel,
-  prophylaxisLabel,
+  prophylaxisText,
+  scoreText,
   careSettingLabel,
   clinicianRoleLabel,
   sexLabel
@@ -87,7 +88,7 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `Padua score: ${result.paduaScore} of 20`,
+        text: `Padua score: ${scoreText(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
@@ -101,7 +102,7 @@ export function buildPdfDocument(
         margin: [0, 0, 0, 4] as [number, number, number, number]
       },
       {
-        text: prophylaxisLabel(result.prophylaxisRecommendation),
+        text: prophylaxisText(result),
         fontSize: 11,
         alignment: 'center' as const,
         color: '#4b5563',

@@ -58,9 +58,10 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    const { vaGrade, firedRules } = calculateVisualAcuityGrade(assessment.data);
+    const { vaGrade, provisional, firedRules } = calculateVisualAcuityGrade(assessment.data);
     assessment.result = {
       vaGrade,
+      provisional,
       firedRules,
       additionalFlags: detectAdditionalFlags(assessment.data),
       timestamp: new Date().toISOString()

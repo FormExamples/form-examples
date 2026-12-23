@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateGraceGrade } from '#lib/engine/grace-grader.js';
-  import { riskCategoryLabel, riskCategoryColor } from '#lib/engine/utils.js';
+  import { riskText, riskCategoryColor, scoreText } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -17,13 +17,13 @@
 
   <Field label="Live GRACE score">
     <span class="inline-flex items-center gap-3">
-      <strong class="text-lg text-base-content">{grade.gracePoints} points</strong>
+      <strong class="text-lg text-base-content">{scoreText(grade)}</strong>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {riskCategoryColor(
           grade.riskCategory
         )}"
       >
-        {riskCategoryLabel(grade.riskCategory)}
+        {riskText(grade)}
       </span>
     </span>
   </Field>

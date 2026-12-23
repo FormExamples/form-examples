@@ -15,14 +15,15 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  cfsScore: CFSScore;
+  /** null: not recorded. */
+  cfsScore: CFSScore | null;
   cognitiveStatus: string;
   fallsFlag: boolean;
   polypharmacyFlag: boolean;
   flagCount: number;
 }
 
-/** A very fit, fully independent older adult — defaults to CFS 1. */
+/** A very fit, fully independent older adult — recorded as CFS 1. */
 function veryFit(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
@@ -46,7 +47,8 @@ function veryFit(): AssessmentData {
     cleaningIADL: 'independent',
     shoppingIADL: 'independent',
     financesIADL: 'independent',
-    medicationManagementIADL: 'independent'
+    medicationManagementIADL: 'independent',
+    clinicalFrailtyScale: '1'
   };
   d.cognitiveScreen = {
     ...d.cognitiveScreen,
@@ -85,8 +87,8 @@ function veryFit(): AssessmentData {
   return d;
 }
 
-/** A vulnerable older adult: mild cognitive impairment, some help with ADLs — CFS 4. */
-function vulnerable(): AssessmentData {
+/** Needs help with housework, money, medicines and bathing — CFS 6. */
+function moderateFrailty(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
@@ -109,7 +111,8 @@ function vulnerable(): AssessmentData {
     cleaningIADL: 'needs-assistance',
     shoppingIADL: 'needs-assistance',
     financesIADL: 'needs-assistance',
-    medicationManagementIADL: 'needs-assistance'
+    medicationManagementIADL: 'needs-assistance',
+    clinicalFrailtyScale: '6'
   };
   d.cognitiveScreen = {
     ...d.cognitiveScreen,
@@ -153,8 +156,8 @@ function vulnerable(): AssessmentData {
   return d;
 }
 
-/** A moderately frail older adult: dependent ADLs, falls, depression — CFS 6. */
-function moderatelyFrail(): AssessmentData {
+/** Needs help with all personal care, falls, depression — CFS 7. */
+function severeFrailty(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
@@ -177,7 +180,8 @@ function moderatelyFrail(): AssessmentData {
     cleaningIADL: 'dependent',
     shoppingIADL: 'dependent',
     financesIADL: 'dependent',
-    medicationManagementIADL: 'dependent'
+    medicationManagementIADL: 'dependent',
+    clinicalFrailtyScale: '7'
   };
   d.cognitiveScreen = {
     ...d.cognitiveScreen,
@@ -246,7 +250,7 @@ function moderatelyFrail(): AssessmentData {
 }
 
 /** A very severely frail older adult: fully dependent, bedbound, severe dementia — CFS 8. */
-function verySeverelyFrail(): AssessmentData {
+function verySevereFrailty(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
@@ -269,7 +273,8 @@ function verySeverelyFrail(): AssessmentData {
     cleaningIADL: 'dependent',
     shoppingIADL: 'dependent',
     financesIADL: 'dependent',
-    medicationManagementIADL: 'dependent'
+    medicationManagementIADL: 'dependent',
+    clinicalFrailtyScale: '8'
   };
   d.cognitiveScreen = {
     ...d.cognitiveScreen,
@@ -344,6 +349,15 @@ function verySeverelyFrail(): AssessmentData {
   return d;
 }
 
+/** Clinical Frailty Scale score not recorded yet. */
+function notRecorded(): AssessmentData {
+  const d = veryFit();
+  d.demographics = { ...d.demographics, firstName: 'Tomasz', lastName: 'Nowak', sex: 'male' };
+  d.functionalAssessment = { ...d.functionalAssessment, clinicalFrailtyScale: '' };
+  d.mobilityFalls = { ...d.mobilityFalls, fallHistory: 'yes', fallsLastYear: 1 };
+  return d;
+}
+
 /** The sample assessments, keyed by stable id (used to seed the wizard). */
 export const sampleAssessments: SampleAssessment[] = [
   {
@@ -356,19 +370,25 @@ export const sampleAssessments: SampleAssessment[] = [
     id: 'GA-2026-0002',
     patientName: 'Williams, Harold',
     assessedDate: '2026-06-12',
-    data: vulnerable()
+    data: moderateFrailty()
   },
   {
     id: 'GA-2026-0003',
     patientName: 'Jones, Dorothy',
     assessedDate: '2026-06-15',
-    data: moderatelyFrail()
+    data: severeFrailty()
   },
   {
     id: 'GA-2026-0004',
     patientName: 'Robinson, Stanley',
     assessedDate: '2026-06-18',
-    data: verySeverelyFrail()
+    data: verySevereFrailty()
+  },
+  {
+    id: 'GA-2026-0005',
+    patientName: 'Nowak, Tomasz',
+    assessedDate: '2026-06-20',
+    data: notRecorded()
   }
 ];
 
@@ -380,7 +400,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     patientName: s.patientName,
     assessedDate: s.assessedDate,
     cfsScore: g.cfsScore,
-    cognitiveStatus: s.data.cognitiveScreen.cognitiveStatus || 'normal',
+    cognitiveStatus: s.data.cognitiveScreen.cognitiveStatus,
     fallsFlag: s.data.mobilityFalls.fallHistory === 'yes',
     polypharmacyFlag:
       s.data.polypharmacyReview.numberOfMedications !== null &&

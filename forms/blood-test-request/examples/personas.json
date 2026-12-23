@@ -60,7 +60,8 @@
         },
         "safety": {
           "knownBloodBorneVirus": false,
-          "difficultVenousAccess": false
+          "difficultVenousAccess": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -72,6 +73,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "preanalyticalBand": "ok",
+        "provisional": false,
         "fastingViolation": false,
         "completenessPercent": 100,
         "triageTier": "routine",
@@ -159,7 +161,8 @@
         },
         "safety": {
           "knownBloodBorneVirus": false,
-          "difficultVenousAccess": false
+          "difficultVenousAccess": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "urgent",
@@ -171,6 +174,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "preanalyticalBand": "reject-risk",
+        "provisional": false,
         "fastingViolation": true,
         "completenessPercent": 100,
         "triageTier": "urgent",
@@ -266,7 +270,8 @@
         },
         "safety": {
           "knownBloodBorneVirus": false,
-          "difficultVenousAccess": false
+          "difficultVenousAccess": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "",
@@ -278,6 +283,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "preanalyticalBand": "ok",
+        "provisional": false,
         "fastingViolation": false,
         "completenessPercent": 67,
         "triageTier": "stat",
@@ -337,6 +343,115 @@
             "priority": "medium",
             "description": "No clinical details recorded to support the request.",
             "suggestedAction": "Query the referrer for the clinical details the laboratory needs to interpret the result."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-diabetes-monitoring",
+      "description": "The same request as \"routine-diabetes-monitoring-complete\", but nobody has confirmed that the patient-safety questions were asked. An unanswered safety question is not a pass, so the pre-analytical band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1958-03-14",
+          "nhsNumber": "943 476 5922"
+        },
+        "panels": {
+          "fullBloodCount": false,
+          "ureaElectrolytes": false,
+          "liverFunction": false,
+          "thyroidFunction": false,
+          "hba1c": false,
+          "lipidProfile": false,
+          "cReactiveProtein": false,
+          "coagulationScreen": false,
+          "boneProfile": false,
+          "ferritinIron": false,
+          "vitaminB12Folate": false,
+          "vitaminD": false,
+          "hba1cMonitoring": true,
+          "glucose": false,
+          "inr": false,
+          "bloodCulture": false,
+          "groupAndSave": false,
+          "crossmatch": false,
+          "troponin": false,
+          "dDimer": false,
+          "amylaseLipase": false
+        },
+        "clinical": {
+          "primaryIndication": "diabetes-monitoring",
+          "clinicalDetails": "Type 2 diabetes, diagnosed 2021, on metformin. Annual HbA1c review.",
+          "relevantMedications": "Metformin 1g bd"
+        },
+        "preanalytical": {
+          "fastingRequired": false,
+          "fastingStatus": "",
+          "specimenCollected": "no",
+          "collectionDate": "",
+          "collectionTime": ""
+        },
+        "safety": {
+          "knownBloodBorneVirus": false,
+          "difficultVenousAccess": false,
+          "screenComplete": false
+        },
+        "triage": {
+          "urgency": "routine",
+          "setting": "outpatient",
+          "notes": "Annual review; any phlebotomy slot suitable."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "preanalyticalBand": "",
+        "provisional": false,
+        "fastingViolation": false,
+        "completenessPercent": 100,
+        "triageTier": "routine",
+        "targetTimeframe": "Within standard laboratory turnaround",
+        "testsSelectedCount": 1,
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-DIABETES-MONITORING-IDEAL",
+            "axis": "appropriateness",
+            "category": "diabetes-monitoring",
+            "description": "Selected panels include the recommended tests for \"diabetes-monitoring\"."
+          },
+          {
+            "ruleId": "R-PREANALYTICAL-INCOMPLETE",
+            "axis": "preanalytical",
+            "category": "unanswered",
+            "description": "Pre-analytical band withheld. Not answered: confirmation that the patient-safety questions were all asked."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "triage",
+            "category": "requested",
+            "description": "No escalation; triage follows the requested urgency (routine)."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The pre-analytical band depends on questions not yet answered: confirmation that the patient-safety questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

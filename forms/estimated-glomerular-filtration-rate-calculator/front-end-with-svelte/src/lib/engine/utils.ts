@@ -16,7 +16,7 @@ export function stageLabel(stage: GStage): string {
     case 'G5':
       return 'G5 — Kidney failure (< 15)';
     default:
-      return 'Awaiting required inputs';
+      return 'Incomplete';
   }
 }
 
@@ -67,6 +67,10 @@ export function priorityLabel(priority: Priority): string {
       return '';
   }
 }
+
+/** Shown with every result: which equation this is, and how it differs from UK practice. */
+export const EQUATION_NOTE =
+  'UK advice (NICE NG203, UK Kidney Association) is to use the CKD-EPI 2009 equation without an ethnicity adjustment. This form uses CKD-EPI 2021, which often gives a slightly higher eGFR, so the result can differ from a UK laboratory report. Do not mix the two in one trend.';
 
 /** Assessing-clinician role label. */
 export function clinicianRoleLabel(role: ClinicianRole): string {

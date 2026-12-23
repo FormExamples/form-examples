@@ -158,7 +158,7 @@ const RISK_BAND_LABELS = {
 
 /** Human-readable labels for the PAR-Q+ clearance status. */
 const PARQ_CLEARANCE_LABELS = {
-  'cleared': 'Cleared for general physical activity',
+  'cleared': 'No positive answer (adapted PAR-Q+)',
   'further-assessment-required': 'Further assessment required'
 };
 
@@ -183,11 +183,35 @@ function labelFor(table, value) {
   return table[value] || value || '';
 }
 
+/** Risk band as shown, marked "at least" while a missing answer could raise it. */
+function riskBandDisplay(result, band) {
+  if (result.isPaediatric) return 'Not scored — paediatric';
+  if (!band) return 'Incomplete';
+  const atLeast = result.provisional && band === result.computedRiskBand ? 'At least: ' : '';
+  return atLeast + RISK_BAND_LABELS[band];
+}
+
+/** Recommendation as shown; withheld while the risk band is. */
+function recommendationDisplay(recommendation) {
+  return recommendation ? RECOMMENDATION_LABELS[recommendation] : 'Incomplete';
+}
+
+/** AUDIT-C score and band as shown. */
+function auditCDisplay(result) {
+  if (result.minimumAuditCScore === null) return 'Not completed';
+  const atLeast = result.auditCScore === null ? 'at least ' : '';
+  const band = result.auditCBand ? AUDIT_C_BAND_LABELS[result.auditCBand] : 'Incomplete';
+  return `${atLeast}${result.minimumAuditCScore} / 12 — ${band}`;
+}
+
 export {
   emptyQuestionnaire,
   labelFor,
   RISK_BAND_LABELS,
   PARQ_CLEARANCE_LABELS,
   AUDIT_C_BAND_LABELS,
-  RECOMMENDATION_LABELS
+  RECOMMENDATION_LABELS,
+  riskBandDisplay,
+  recommendationDisplay,
+  auditCDisplay
 };

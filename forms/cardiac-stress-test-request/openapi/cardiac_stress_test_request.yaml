@@ -419,6 +419,9 @@ components:
         beta_blocker:
           type: boolean
           description: Whether the patient is taking a beta-blocker (may blunt heart-rate response on exercise testing).
+        screen_complete:
+          type: boolean
+          description: Every question behind the contraindication band was asked; unticked ones do not apply.
         urgency:
           type: string
           enum:
@@ -461,6 +464,7 @@ components:
         - aortic_stenosis
         - uncontrolled_hypertension
         - beta_blocker
+        - screen_complete
         - urgency
         - supervising_consultant
         - requester_contact

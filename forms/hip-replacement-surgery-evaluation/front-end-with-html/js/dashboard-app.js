@@ -133,8 +133,8 @@ function renderRow(row) {
       <td class="data-table-td">${esc(row.patient)}</td>
       <td class="data-table-td">${esc(row.nhs)}</td>
       <td class="data-table-td">${bmi}</td>
-      <td class="data-table-td">${esc(row.ohsTotal)}</td>
-      <td class="data-table-td"><span class="band-badge ohs-${esc(row.ohsCategory)}">${esc(titleCase(row.ohsCategory))}</span></td>
+      <td class="data-table-td">${row.ohsTotal === null ? 'Incomplete' : `${esc(row.ohsTotal)} / 48`}</td>
+      <td class="data-table-td"><span class="band-badge ohs-${esc(row.ohsCategory)}">${esc(titleCase(row.ohsCategory) || 'Incomplete')}</span></td>
       <td class="data-table-td">${kl}</td>
       <td class="data-table-td"><span class="band-badge candidacy-${esc(row.candidacy)}">${esc(CANDIDACY_LABELS[row.candidacy] || titleCase(row.candidacy))}</span></td>
       <td class="data-table-td">${flags}</td>

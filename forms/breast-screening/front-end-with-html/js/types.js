@@ -177,7 +177,7 @@ function eligibilityLabel(status) {
     case 'outside-age-range': return 'Outside eligible age range';
     case 'higher-risk-surveillance': return 'Higher-risk surveillance pathway';
     case 'symptomatic-referral': return 'Symptomatic — refer to breast pathway';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 

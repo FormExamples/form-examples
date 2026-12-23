@@ -14,7 +14,9 @@ enum LearningDisabilityAnnualHealthCheckGradeFlagCategoryEnum {
   CATEGORY_REASONABLE_ADJUSTMENTS_NOT_RECORDED = 5;  // reasonable-adjustments-not-recorded
   CATEGORY_DYSPHAGIA_CONSTIPATION_RISK = 6;  // dysphagia-constipation-risk
   CATEGORY_INCOMPLETE = 7;  // incomplete
-  CATEGORY_OTHER = 8;  // other
+  CATEGORY_DYSPHAGIA_RISK = 8;  // dysphagia-risk
+  CATEGORY_CONSTIPATION_RISK = 9;  // constipation-risk
+  CATEGORY_OTHER = 10;  // other
 }
 
 enum LearningDisabilityAnnualHealthCheckGradeFlagPriorityEnum {

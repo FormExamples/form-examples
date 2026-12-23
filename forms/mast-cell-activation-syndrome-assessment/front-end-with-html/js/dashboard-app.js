@@ -64,6 +64,7 @@ function esc(s) {
  * Bands match the dropdown filter choices: 0-10, 11-20, 21-30, 31-40.
  */
 function scoreBandClass(score) {
+  if (score === null) return '';
   const s = Number(score);
   if (!Number.isFinite(s)) return '';
   if (s <= 10) return 'score-minimal';
@@ -73,6 +74,8 @@ function scoreBandClass(score) {
 }
 
 function scoreInRange(score, range) {
+  if (range === 'incomplete') return score === null;
+  if (score === null) return !range;
   const s = Number(score);
   switch (range) {
     case '0-10':  return s >= 0  && s <= 10;
@@ -227,7 +230,7 @@ function renderTableBody() {
       <td>${esc(row.patientName)}</td>
       <td>
         <span class="score-badge ${scoreBandClass(row.symptomScore)}">
-          ${esc(row.symptomScore)}/40
+          ${row.symptomScore === null ? 'Incomplete' : `${esc(row.symptomScore)}/40`}
         </span>
       </td>
       <td><span class="systems-cell">${esc(row.organSystemsAffected)}/5</span></td>

@@ -1,0 +1,114 @@
+# Questions for clinical review
+
+The scoring corrections of 2026-12-23 ([audit](audits/2026-12-22.md), A16 to A19) follow
+published methods where one could be read. **No clinician has checked them.** This page
+lists what a clinician, or the maintainer, still needs to decide. Each form's
+`spec/index.md` gives its rules and sources. Take a line off when it is decided, and
+record the decision in that form's spec.
+
+## Look at these first
+
+| Form | Question |
+| --- | --- |
+| `parkland-formula-for-burns` | Just before 8 hours the formula gives an unsafe rate: 3,200 mL with 6 minutes left is 32,000 mL/h. No published cap was found, so none was added. Should the rate be withheld near the end of the window? |
+| `hernia-diagnostic-evaluation` | A reducible femoral hernia can still grade "routine, watchful waiting". |
+| `blood-test-result` | An extreme value, such as potassium 7.1, does not make the report critical unless the reporter ticks the box. |
+| `gastroenterology-assessment` | Dysphagia or rectal bleeding alone scores "Minimal", beside a high-priority flag. Melaena, haematemesis, anaemia, a mass and FIT are not asked about. |
+| `contraception-assessment`, `birth-control-assessment` | These use UKMEC 2016 (amended 2019). UKMEC 2025 replaces it and differs, for example on DMPA after VTE and on family history of VTE. |
+| `qrisk3-cardiovascular-disease-risk-score`, `heart-health-check` | Maintainer: the QRISK3 algorithm has its own licence. Until that is settled, both forms collect the inputs, give no percentage and link to qrisk.org. |
+
+## Heart and circulation
+
+- **PREVENT**: the form applies 5%, 7.5% and 20% to total cardiovascular risk. Newer guidance may use other cut-offs on ASCVD risk. The statin flag depends on this.
+- **Framingham**: the percentage still shows for a patient outside the score's age range, or with coronary disease or diabetes, beside a high-priority flag. Framingham and PREVENT do not flag an unanswered history of heart disease.
+- **SCORE2-Diabetes**: the target-organ-damage thresholds, the upper age limit, and counting heart failure and TIA as established disease.
+- **GRACE**: the strategy text does not cover STEMI.
+- **CHA2DS2-VASc**: a woman scoring 2 follows NICE (offer anticoagulation). ESC 2020 says consider.
+- **HAS-BLED**: the alcohol and TTR cut-offs were not checked at source.
+- **Heart failure and cardiology forms**: the overall risk is the form's own rule.
+- **`cardiac-stress-test-result`**: a positive test with a low-risk Duke score gives "abnormal", severity "none".
+- **Cardiology request**: palpitations alone raise nothing.
+
+## Before surgery and travel
+
+- **Pre-operative and pre-anaesthesia forms**: the second published STOP-BANG route to high risk (two STOP items plus male sex, BMI over 35 or a large neck) is missing, so some patients show as moderate. No ASA rule covers eGFR below 30 without dialysis, uncontrolled asthma or mild COPD. An ASA override does not change the overall risk.
+- **`pre-operative-assessment-by-patient`**: a pacemaker grades ASA II. ASA's own examples say III.
+- **`medical-information-form-for-air-travel`**: the haemoglobin limit is 7.5 g/dL (CAA). A copy of the IATA manual says 8.5.
+- **`medical-operation-note`**: blood loss over 30% of blood volume has no rule.
+- **`bone-marrow-donation-assessment`**: deferral for pregnancy is documented, but never asked about.
+- **`allergy-assessment`**: the levels and weights are the form's own.
+
+- **`perioperative-optimization`**: the fewest answers each domain needs before "ready" were chosen here (table in its spec §4).
+
+## Kidney, liver and blood
+
+- **eGFR**: CKD-EPI 2021, or 2009 without ethnicity as UK advice says? The stage still shows, with a warning, when kidney function is not steady.
+- **CKD review**: a diabetic patient at 135/85 with ACR 15 is "at target". The eGFR below 30 referral flag is KDIGO's, not NG203's.
+- **Child-Pugh**: the separate bilirubin limits for cholestatic disease are not included.
+- **Corrected calcium**: the 0.02 factor and the 2.20 to 2.60 range rest on secondary sources. Is high priority right for an uncorrected total below 1.9?
+- **Haematology**: ranges, critical limits and bands are the form's own. One haemoglobin range serves both sexes, so anaemia in men at 12 to 13 g/dL is missed.
+- **`blood-cross-match-test-result`**: a cross-match with special requirements still says "issue compatible units".
+
+## Emergency, children and maternity
+
+- **Bhutani**: the percentile lines were read second-hand. Check them against the 2004 paper. The NICE table says ">" and its text "at or above"; the form uses "at or above".
+- **Triage note**: no published rule maps GCS to a triage level. Levels 4 and 5 are always withheld under 16, because the form has no paediatric score.
+- **SOFA**: is the rising-score flag right against an assumed baseline of 0? Vasopressors other than those listed score nothing.
+- **Stroke**: there is no flag for late thrombectomy. An NIHSS item cannot be marked untestable.
+- **ROSIER**: blood glucose is required before "stroke unlikely".
+- **Apgar**: the bands describe the 5-minute score, but the form uses them at every time.
+- **Parkland**: adult formal fluid starts at 15% here; EMSB says 20%. Child maintenance fluid is mentioned, not calculated.
+- **PEWS and MEWS**: the thresholds are the form's own (PEWS), or differ from the paper's (MEWS medium band).
+- **Inpatient note**: an entered NEWS2 total beats a higher one worked out from the recorded values. New confusion with ACVPU "Alert" raises nothing. Critical at 9 is the form's own threshold.
+- **Fluid balance**: the limit of 1,000 mL either way in 24 hours is the form's own.
+- **Newborn blood spot**: England now screens for a tenth condition (HT1), which the form does not record.
+- **Paediatric assessment**: its documentation uses the 0.4th centile, its engine the 3rd.
+- **Prenatal**: the Edinburgh cut-off is 13. A 2020 review found 11 or more best balanced.
+- **Partogram**: the WHO 2020 Labour Care Guide replaces the partograph.
+
+## Mental health and questionnaires
+
+- **PHQ-9**: `seasonal-affective-disorder-assessment` fills one or two blank items with the mean. `mental-health-assessment` gives no score, because the blank item could be the one on self-harm. Choose one.
+- **AUDIT-C**: cut-offs differ between forms (3 for women, 4, 5). UK guidance uses 5 for everyone.
+- **C-SSRS**: high lethality as a High trigger is the form's own rule.
+- **AQ-10**: the adult version is used for the child and adolescent groups too.
+- **EPDS**: the anxiety subscale cut-off is unverified.
+- **SPAQ**: a diagnosis also needs a severity question the form does not ask.
+- **PCL-5**: the National Center suggests 31 to 33; the form uses 33.
+- **MMSE**: maintainer: the instrument is copyrighted. Check the licence.
+- **Learning disability**: the cut-offs are the form's own, and a fully independent person still grades "mild".
+- **Zarit, NPI, CMAI**: sources differ on some bands; the CMAI bands are the form's own.
+
+## Musculoskeletal, skin and function
+
+- **Fall risk**: the Critical band is the form's own. NICE NG249 does not rely on fall-risk scores.
+- **mJOA**: 17 of 17 reads "Mild myelopathy", because the bands come from an 18-point version.
+- **Waterlow**: medication scores 4, where the card says "up to 4".
+- **Diabetic foot**: high risk goes to the multidisciplinary team; NG19 says the foot protection service.
+- **HSE stress tool, COPM, FMS, ESAS totals**: some bands are the form's own, or the tool is meant for groups.
+- **Dental**: the DMFT groups are the form's own. Use 28 teeth or 32?
+
+## Tests, imaging and screening
+
+- **Test-request appropriateness scores** are a local lookup, not published ratings.
+- **Test-result forms**: check the list of items each needs before it can say "normal" (each `spec/index.md` §3).
+- **Endoscopy request**: the point cut-offs are not validated.
+- **Nuclear medicine**: eGFR is asked for on every scan. No source was found for that.
+- **Cervical screening**: England has moved to 5-yearly recall. One form still flags overdue at 3 years.
+- **Diabetic eye screening**: R2 goes to 6-month surveillance here. The NHS refers it.
+- **Mast cell activation**: the symptom total is the form's own. The multi-system flag fires at 3 systems; the consensus criterion is 2 or more.
+- **Hearing aid**: the action table said to follow NICE NG98 was not checked at source.
+- **WHO surgical checklist**: some Time Out and Sign Out items may be blank in a "completed" checklist.
+- **Audiology**: the engine grades the worse ear with WHO 1991 cut-offs; the documentation says the better ear.
+- **Fertility**: NICE NG257 (March 2026) replaces CG156, which the form follows.
+- **Genetics**: the Manchester bands and the PREMM5 threshold (5% or 2.5%).
+- **COPD**: GOLD 2026 lowers the group E threshold.
+- **Respiratory and frailty scales**: the recorded MRC and Clinical Frailty Scale grades are the clinician's, not calculated.
+
+## Work and eligibility
+
+- **First responder**: "not competent" gives "permanently unfit"; the documentation says temporarily.
+- **Semaglutide**: past pancreatitis rules treatment out here; the documentation calls it a caution. Kidney and liver function are not asked about.
+- **Blood donation**: the limits were not checked against JPAC.
+- **Wells score for PE**: a patient who is unstable but scores low still sees "D-dimer" as the pathway, beside a high-priority flag.
+- **Casualty card**: the Mental Health Act flag also fires for "Informal". NEWS2 Scale 2 is not offered.

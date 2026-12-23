@@ -46,16 +46,19 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
     elderlyPoint: 0 | 1;
     drugsPoint: 0 | 1;
     alcoholPoint: 0 | 1;
-    hasBledScore: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
-    riskBand: 'low' | 'moderate' | 'high';
+    hasBledScore: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | null;  // null until complete
+    minimumScore: number;              // unanswered criteria counted as 0
+    complete: boolean;
+    provisional: boolean;
+    riskBand: '' | 'low' | 'moderate' | 'high';
     firedCriteria: FiredCriterion[];
     flaggedIssues: FlaggedIssue[];
   }
   ```
 - **Algorithm:** additive — each criterion contributes 0 or 1; the total 0–9
   determines the risk band (`0` → `low`, `1–2` → `moderate`, `≥ 3` → `high`). See
-  spec §4. Elderly and alcohol points derive from numeric inputs; a missing
-  numeric input contributes 0 and raises a data-completeness flag.
+  spec §4. Elderly and alcohol points derive from numeric inputs; the total
+  and a low band are withheld until all nine criteria are answered.
   - hypertension uncontrolled (SBP > 160) → 1
   - abnormal renal function → 1
   - abnormal liver function → 1

@@ -17,10 +17,11 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   careSetting: CareSetting;
-  ankleXray: boolean;
-  footXray: boolean;
-  /** Stable key for the decision filter: 'ankle' | 'foot' | 'both' | 'neither'. */
-  decisionKey: 'ankle' | 'foot' | 'both' | 'neither';
+  /** null = the decision is withheld (Incomplete). */
+  ankleXray: boolean | null;
+  footXray: boolean | null;
+  /** Stable key for the decision filter. */
+  decisionKey: 'ankle' | 'foot' | 'both' | 'neither' | 'incomplete';
   flagCount: number;
 }
 
@@ -149,7 +150,9 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
         ? 'ankle'
         : g.footXrayIndicated
           ? 'foot'
-          : 'neither';
+          : g.missingItems.length > 0
+            ? 'incomplete'
+            : 'neither';
   return {
     id: s.id,
     patientIdentifier: s.data.identification.patientIdentifier,

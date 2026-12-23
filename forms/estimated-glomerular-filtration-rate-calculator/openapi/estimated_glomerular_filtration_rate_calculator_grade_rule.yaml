@@ -325,7 +325,8 @@ components:
             - equation
             - banding
             - composite
-          description: "Instrument the rule belongs to: conversion, equation, banding, or composite."
+            - staging
+          description: "Instrument the rule belongs to: conversion, equation, banding, composite, or staging."
         band:
           type: string
           enum:
@@ -335,8 +336,9 @@ components:
             - G3b
             - G4
             - G5
+            - unknown
             - ""
-          description: "CKD G-stage band contributed by this rule: G1, G2, G3a, G3b, G4, or G5."
+          description: "CKD G-stage band contributed by this rule: G1, G2, G3a, G3b, G4, G5, or unknown."
         category:
           type: string
           maxLength: 50

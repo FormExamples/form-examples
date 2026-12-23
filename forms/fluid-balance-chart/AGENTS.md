@@ -47,7 +47,8 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
     hoursObserved: number;
     weightKg: number | null;
     urineOutputRateMlPerKgPerHour: number | null;
-    fluidStatus: 'balanced' | 'positive' | 'negative' | 'oliguria';
+    fluidStatus: 'balanced' | 'positive' | 'negative' | 'oliguria' | ''; // '' = Incomplete
+    provisional: boolean;
     flaggedIssues: FlaggedIssue[];
   }
   ```
@@ -57,7 +58,8 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
   `urineOutputMl / weightKg / hoursObserved` when weight and hours are known.
   Classification is precedence-ordered — **oliguria** (urine rate < 0.5 mL/kg/h
   over ≥ 6 h) first, then **positive** (net ≥ +threshold), then **negative**
-  (net ≤ −threshold), else **balanced**. Thresholds default to ±1000 mL per 24 h
+  (net ≤ −threshold), else **balanced**, which is withheld (`''`) while the chart
+  is incomplete. Thresholds default to ±1000 mL per 24 h
   and scale to the charting period. See spec §4.
 - **Engine files:** `types.ts`, `utils.ts`, `balance-rules.ts`,
   `balance-grader.ts`, `flagged-issues.ts`.
@@ -72,8 +74,8 @@ Computed independently of the classification (see spec §5): fluid-overload risk
 (`netBalanceMl >= +threshold`, high), dehydration / hypovolaemia
 (`netBalanceMl <= −threshold`, high), oliguria (`urine rate < 0.5 mL/kg/h` over
 ≥ 6 h, high), anuria (`urine rate < 0.05 mL/kg/h`, or urine < 100 mL over ≥ 12 h,
-high), incomplete recording (missing weight, no entries, missing volume, or a
-charting gap; low/medium).
+high), incomplete recording (missing weight, no entries, no volume on one side, no
+charting period, or a missing volume; low/medium).
 
 ## Conventions
 

@@ -24,6 +24,18 @@ policy, and routes it to the right approver.
 
 Flag categories: see `sql/08_create_table_expense_reimbursement_grade_flag.sql`.
 
+## Incomplete claims
+
+Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer. The compliance band
+"compliant" is withheld (`''`, shown as "Incomplete") until the claim has a claim date and at
+least one expense line, and every line has a date, category, description and amount, plus an
+exchange rate when it is not in the claim currency. The rules cannot check a line without
+them. "Needs review" and "likely ineligible" are reported as soon as a rule fires. While
+compliance is withheld the recommendation is "request more information", whatever the
+completeness percentage, and the low-priority flag `F-INCOMPLETE-001` names what is missing.
+The total and the approval tier count only the amounts entered so far; the tier says who
+decides, not that the claim may be paid.
+
 ## Open questions
 
 - Mileage rate: default to HMRC 45p/mile for the first 10,000 miles; confirm.

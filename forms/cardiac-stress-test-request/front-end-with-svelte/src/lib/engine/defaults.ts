@@ -43,7 +43,8 @@ export function createDefaultRequest(): StressTestRequest {
       recentAcuteCoronarySyndrome: false,
       aorticStenosis: '',
       uncontrolledHypertension: false,
-      betaBlocker: false
+      betaBlocker: false,
+      screenComplete: false
     },
     triage: {
       urgency: '',

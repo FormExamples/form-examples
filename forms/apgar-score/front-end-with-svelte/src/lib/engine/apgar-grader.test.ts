@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { bandForTotal, calculateApgarGrade } from './apgar-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { apgarRules } from './apgar-rules';
+import { lowestText, timepointBandText, timepointTotalText } from './result-text';
 import type { AssessmentData, Timepoint } from './types';
 
 /**
@@ -72,18 +73,52 @@ describe('Apgar grading engine', () => {
     expect(r.timepoints[0].scored).toBe(true);
   });
 
-  it('a missing sign contributes 0 and lowers the answered count', () => {
+  it('withholds a total and a reassuring band while a sign is missing', () => {
     const d = createDefaultAssessment();
     d.timepoints = [tp(1, { appearance: '2', pulse: '2', grimace: '2', activity: '2' })];
     const r = calculateApgarGrade(d);
-    expect(r.timepoints[0].total).toBe(8);
-    expect(r.timepoints[0].answeredCount).toBe(4);
+    expect(r.timepoints[0]).toMatchObject({
+      total: null,
+      maxTotal: 10,
+      band: '',
+      answeredCount: 4,
+      missingSigns: ['respiration']
+    });
+    expect(timepointTotalText(r.timepoints[0])).toBe('Incomplete');
+    expect(r.summaryBand).toBe('');
   });
 
-  it('an unscored timepoint reports scored=false', () => {
+  it('does not count a missing sign as 0', () => {
+    const d = createDefaultAssessment();
+    d.timepoints = [tp(1, { appearance: '1', pulse: '2' })];
+    const r = calculateApgarGrade(d);
+    expect(r.timepoints[0].band).toBe('');
+    expect(r.flaggedIssues.map((f) => f.id)).toEqual(['F-INCOMPLETE-ASSESSMENT-001']);
+  });
+
+  it('gives a low band early when no answer could make it reassuring', () => {
+    const d = createDefaultAssessment();
+    d.timepoints = [tp(1, { appearance: '0', pulse: '1', grimace: '1', activity: '1' })];
+    const r = calculateApgarGrade(d);
+    expect(timepointTotalText(r.timepoints[0])).toBe('at most 5 of 10');
+    expect(timepointBandText(r.timepoints[0])).toBe('Moderately low (4-6) or lower');
+    expect(r.summaryBand).toBe('moderately-low');
+    expect(lowestText(r)).toBe('at most 5 of 10');
+  });
+
+  it('withholds a reassuring summary while the 5-minute score is blank', () => {
+    const d = createReassuring();
+    d.timepoints[1] = tp(5);
+    const r = calculateApgarGrade(d);
+    expect(r.timepoints[0].band).toBe('reassuring');
+    expect(r.summaryBand).toBe('');
+    expect(r.lowestTotal).toBeNull();
+  });
+
+  it('an unscored timepoint reports scored=false and no total', () => {
     const r = calculateApgarGrade(createDefaultAssessment());
-    expect(r.timepoints[0].scored).toBe(false);
-    expect(r.timepoints[0].total).toBe(0);
+    expect(r.timepoints[0]).toMatchObject({ scored: false, total: null, band: '' });
+    expect(r.summaryBand).toBe('');
   });
 
   it('reports insufficient trend with fewer than two scored timepoints', () => {
@@ -140,6 +175,35 @@ describe('Apgar grading engine', () => {
 });
 
 describe('Apgar flagged-issue detection', () => {
+  it('names the fall itself, not the first and last totals', () => {
+    const d = createDefaultAssessment();
+    const all = (n: '1' | '2') => ({
+      appearance: n,
+      pulse: n,
+      grimace: n,
+      activity: n,
+      respiration: n
+    });
+    d.timepoints = [
+      tp(1, { ...all('1'), pulse: '2' }), // 6
+      tp(5, { ...all('2'), appearance: '1' }), // 9
+      tp(10, { ...all('2'), appearance: '1', respiration: '1' }) // 8
+    ];
+    const flag = calculateApgarGrade(d).flaggedIssues.find((f) => f.id === 'F-FALLING-TREND-001');
+    expect(flag?.description).toContain('fell from 9 at 5 minutes to 8 at 10 minutes');
+  });
+
+  it('an absent pulse does not wait for the other signs', () => {
+    const d = createDefaultAssessment();
+    d.timepoints[0].pulse = '0';
+    const r = calculateApgarGrade(d);
+    expect(r.timepoints[0].band).toBe('');
+    expect(r.flaggedIssues[0]).toMatchObject({
+      id: 'F-RESUSCITATION-REQUIRED-001',
+      priority: 'high'
+    });
+  });
+
   it('raises no red flags for a reassuring infant', () => {
     const r = calculateApgarGrade(createReassuring());
     expect(r.flaggedIssues).toHaveLength(0);

@@ -5,6 +5,7 @@ import type {
   FiredRule
 } from './types';
 import { hasCriticalFinding, hasAnyAbnormalFinding } from './utils';
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Maps the recorded ventilatory severity band to a GOLD / ATS-ERS structured
@@ -120,6 +121,22 @@ export function gradeSeverity(
         'An abnormal ventilatory pattern is present without a graded severity; severity graded minor.'
     });
     return { abnormalitySeverity: 'minor', reportingCategory: category, firedRules };
+  }
+
+  // No finding grades the severity, but the report is incomplete: "none" is not yet known.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-SEV-INCOMPLETE-01',
+      axis: 'severity',
+      category: 'incomplete-report',
+      description:
+        'No finding that grades severity is recorded, but the report is incomplete; severity withheld.'
+    });
+    return {
+      abnormalitySeverity: '',
+      reportingCategory: '',
+      firedRules
+    };
   }
 
   firedRules.push({

@@ -17,8 +17,8 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   riskCategory: string;
-  tenYearRisk: number;
-  thirtyYearRisk: number;
+  tenYearRisk: number | null;
+  thirtyYearRisk: number | null;
   diabetes: boolean;
   smoker: boolean;
   flagCount: number;

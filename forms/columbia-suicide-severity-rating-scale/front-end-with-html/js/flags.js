@@ -1,3 +1,5 @@
+import { unansweredItems } from './rules.js';
+
 // Flagged-issue detection (red flags). Emitted independently of the risk tier
 // (which the grader derives), this module raises clinician-facing safety flags
 // per spec §5:
@@ -7,10 +9,10 @@
 //   - Recent suicide attempt (high)             — actualAttempt within 3 months
 //   - High-lethality attempt (high)             — actual >= 3 or potential == 2
 //   - Access to lethal means (high)             — accessToLethalMeans == 'yes'
-//   - Safety plan needed (medium)               — riskTier != 'low'
+//   - Safety plan needed (medium)               — riskTier moderate or high
 //   - Recent preparatory acts (medium)          — preparatoryActs == 'yes'
 //   - Non-suicidal self-injury (medium)         — nonSuicidalSelfInjury == 'yes'
-//   - Incomplete assessment (low)               — required ideation/behaviour fields missing
+//   - Incomplete assessment (medium)            — an input the tier needs is unanswered
 //
 // Rows here mirror the `columbia_suicide_severity_rating_scale_grade_flag`
 // SQL table (flag_id, category, priority, description, suggested_action).
@@ -22,9 +24,9 @@
 
 /**
  * @param {AssessmentData} data
- * @param {{ ideationLevel: number, suicidalBehaviourPresent: boolean,
- *           recentBehaviour: boolean, highLethality: boolean,
- *           riskTier: ('low'|'moderate'|'high') }} grade
+ * @param {{ ideationLevel: (number|null), suicidalBehaviourPresent: (boolean|null),
+ *           recentBehaviour: (boolean|null), highLethality: boolean,
+ *           riskTier: ('low'|'moderate'|'high'|'') }} grade
  * @returns {FlaggedIssue[]}
  */
 function detectFlaggedIssues(data, grade) {
@@ -41,7 +43,7 @@ function detectFlaggedIssues(data, grade) {
   if (grade.riskTier === 'high') {
     flags.push({
       id: 'F-CRISIS-RESPONSE-001',
-      category: 'immediate-safety-crisis-response',
+      category: 'high-risk-crisis-response',
       priority: 'high',
       description:
         'High-risk screen — urgent psychiatric or crisis-service response indicated.',
@@ -106,7 +108,7 @@ function detectFlaggedIssues(data, grade) {
   }
 
   // ─── Safety plan needed (MEDIUM) ────────────────────────────
-  if (grade.riskTier !== 'low') {
+  if (grade.riskTier === 'moderate' || grade.riskTier === 'high') {
     flags.push({
       id: 'F-SAFETY-PLAN-NEEDED-001',
       category: 'safety-plan-needed',
@@ -144,33 +146,16 @@ function detectFlaggedIssues(data, grade) {
     });
   }
 
-  // ─── Incomplete assessment (LOW) ────────────────────────────
-  const missing = [];
-  const ideationAnswered =
-    ide.wishToBeDead !== '' ||
-    ide.nonSpecificActiveThoughts !== '' ||
-    ide.activeIdeationMethods !== '' ||
-    ide.activeIdeationIntent !== '' ||
-    ide.activeIdeationPlan !== '';
-  if (!ideationAnswered) missing.push('suicidal-ideation items (Q1-Q5)');
-  const behaviourAnswered =
-    beh.actualAttempt !== '' ||
-    beh.interruptedAttempt !== '' ||
-    beh.abortedAttempt !== '' ||
-    beh.preparatoryActs !== '' ||
-    beh.nonSuicidalSelfInjury !== '';
-  if (!behaviourAnswered) missing.push('suicidal-behaviour items');
-  if (grade.suicidalBehaviourPresent && beh.behaviourRecency === '') {
-    missing.push('behaviour recency window');
-  }
+  // ─── Incomplete assessment (MEDIUM) ────────────────────────────
+  const missing = unansweredItems(data);
   if (missing.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-ASSESSMENT-001',
-      category: 'incomplete-assessment',
-      priority: 'low',
-      description: `Missing input(s): ${missing.join(', ')} — the risk tier may understate risk.`,
+      category: 'incomplete',
+      priority: 'medium',
+      description: `Unanswered input(s): ${missing.map((m) => m.label).join(', ')} — a missing answer is not a "no".`,
       suggestedAction:
-        'Record the missing item(s) and re-assess; a Low tier does not exclude risk.'
+        'Ask the missing question(s) now, before the person leaves, and re-score.'
     });
   }
 

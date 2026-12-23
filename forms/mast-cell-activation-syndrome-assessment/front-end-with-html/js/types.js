@@ -134,8 +134,9 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {number} symptomScore
- * @property {string} mcasCategory
+ * @property {number | null} symptomScore - null while the score is withheld
+ * @property {string} mcasCategory - '' while the category is withheld
+ * @property {boolean} provisional - the score and category are the lowest still possible
  * @property {number} organSystemsAffected
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
@@ -226,9 +227,10 @@ function emptyAssessment() {
  *   11-20 = Mild
  *   21-30 = Moderate
  *   31-40 = Severe
- * @param {number} score
+ * @param {number | null} score - null while the score is withheld
  */
 function mcasCategory(score) {
+  if (score === null) return '';
   if (score <= 10) return 'Minimal';
   if (score <= 20) return 'Mild';
   if (score <= 30) return 'Moderate';
@@ -237,13 +239,32 @@ function mcasCategory(score) {
 
 /**
  * CSS class hint for the MCAS score badge.
- * @param {number} score
+ * @param {number | null} score - null while the score is withheld
  */
 function mcasCategoryClass(score) {
+  if (score === null) return '';
   if (score <= 10) return 'mcas-minimal';
   if (score <= 20) return 'mcas-mild';
   if (score <= 30) return 'mcas-moderate';
   return 'mcas-severe';
 }
 
-export { emptyAssessment, emptySymptomDetail, mcasCategory, mcasCategoryClass };
+/** The score as shown: "At least" while severities are unanswered. */
+function mcasScoreText(score, provisional) {
+  if (score === null) return 'Incomplete';
+  return `${provisional ? 'At least ' : ''}${score}/40`;
+}
+
+/** The category as shown. The highest cannot rise, so it is never "at least". */
+function mcasCategoryText(category, provisional) {
+  if (!category) return 'Incomplete';
+  return provisional && category !== 'Severe'
+    ? `At least ${category.toLowerCase()} symptom burden`
+    : `${category} symptom burden`;
+}
+
+/** Said wherever the score is reported. */
+const SCORE_NOTE =
+  "This score is the form's own total. It is not a published or validated scale and does not diagnose MCAS.";
+
+export { emptyAssessment, emptySymptomDetail, mcasCategory, mcasCategoryClass, mcasCategoryText, mcasScoreText, SCORE_NOTE };

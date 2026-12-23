@@ -3,7 +3,13 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { scoreColor, calculateAge, menopausalStatusLabel } from '#lib/engine/utils.js';
+  import {
+    calculateAge,
+    categoryColor,
+    categoryText,
+    menopausalStatusLabel,
+    scoreText
+  } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   const id = $derived(page.params.id ?? 'new');
@@ -67,9 +73,11 @@
 
   <main class="mx-16 px-4 py-6">
     <!-- Symptom score banner -->
-    <div class="mb-6 rounded-xl border-2 p-6 text-center {scoreColor(result.symptomScore)}">
-      <div class="text-3xl font-bold">Symptom Score {result.symptomScore}/30</div>
-      <div class="mt-1 text-lg">{result.symptomCategory}</div>
+    <div class="mb-6 rounded-xl border-2 p-6 text-center {categoryColor(result.symptomCategory)}">
+      <div class="text-3xl font-bold">
+        Symptom Score {scoreText(result.symptomScore, result.partialScore)}
+      </div>
+      <div class="mt-1 text-lg">{categoryText(result.symptomCategory, result.provisional)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>

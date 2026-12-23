@@ -50,10 +50,9 @@ decision -- see lily-svelte-helpers-version.md) and every non-catalogue
 local component (StepNName.svelte, FormField.svelte, domain entities like
 MedicationEntry.svelte, etc.) are untouched.
 
-Diff-check reference: the real published packages, downloaded once via
-`npm pack` and cached under `<scratchpad>/lily-npm-ref/`. Pass
---ref-dir to point at a different extraction (each package under
-`<name>-<version>/package/`).
+Diff-check reference: the published svelte-headless package, which `npm pack`
+downloads to a temporary directory on each run. Pass --ref-dir to use an
+extraction you already have (each package under `<name>-<version>/package/`).
 
 Usage:
   bin/svelte-lily-pnpm-migrate <slug>...        # named forms
@@ -70,16 +69,15 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
+import tarfile
+import tempfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FORMS_DIR = REPO_ROOT / "forms"
 
-DEFAULT_REF_DIR = Path(
-    "/private/tmp/claude-501/-Users-jph-git-formexamples-form-examples/"
-    "1fa8646b-71da-4610-83ef-15e530ff0924/scratchpad/lily-npm-ref"
-)
 
 DEPENDENCIES = {
     "@lilydesignsystem/svelte-headless": "^0.1.0",
@@ -517,8 +515,8 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="report drift; exit non-zero if any")
     parser.add_argument("--dry-run", action="store_true", help="report what would change")
     parser.add_argument(
-        "--ref-dir", type=Path, default=DEFAULT_REF_DIR,
-        help="directory of extracted `npm pack` reference packages",
+        "--ref-dir", type=Path,
+        help="directory of extracted `npm pack` reference packages (default: download)",
     )
     args = parser.parse_args()
 
@@ -531,7 +529,26 @@ def main() -> int:
     else:
         parser.error("give one or more slugs, or --all")
 
-    ref_dir = args.ref_dir
+    if args.ref_dir:
+        return run(args, slugs, args.ref_dir)
+    with tempfile.TemporaryDirectory(prefix="lily-npm-ref-") as tmp:
+        download_reference(Path(tmp))
+        return run(args, slugs, Path(tmp))
+
+
+def download_reference(ref_dir: Path) -> None:
+    """Put the published headless package under ref_dir as `<name>-<version>/package/`."""
+    packed = subprocess.run(
+        ["npm", "pack", "--silent", HEADLESS_REF_PKG], cwd=ref_dir, capture_output=True, text=True
+    )
+    if packed.returncode != 0:
+        sys.exit(f"error: could not download {HEADLESS_REF_PKG}; pass --ref-dir\n{packed.stderr.strip()}")
+    tarball = ref_dir / packed.stdout.strip().splitlines()[-1]
+    with tarfile.open(tarball) as tar:
+        tar.extractall(ref_dir / tarball.name.removesuffix(".tgz"), filter="data")
+
+
+def run(args: argparse.Namespace, slugs: list[str], ref_dir: Path) -> int:
     candidates = headless_matched_names(ref_dir)
     if not candidates:
         print(f"error: no reference packages found under {ref_dir}", file=sys.stderr)

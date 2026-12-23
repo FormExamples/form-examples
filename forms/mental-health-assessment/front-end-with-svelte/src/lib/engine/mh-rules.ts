@@ -1,4 +1,17 @@
-import type { PhqResponses, GadResponses, SeverityLevel } from './types';
+import type { GadResponses, ItemTally, PhqResponses, SeverityLevel, SubstanceUse } from './types';
+
+/**
+ * Add up the items answered so far. An unanswered item can only raise a total,
+ * so `answeredTotal` is the lowest total still possible.
+ */
+export function tallyItems(values: (number | null | undefined)[]): ItemTally {
+  const answered = values.filter((v): v is number => v !== null && v !== undefined);
+  return {
+    answeredTotal: answered.reduce((sum, v) => sum + v, 0),
+    answeredCount: answered.length,
+    complete: answered.length === values.length
+  };
+}
 
 // ──────────────────────────────────────────────
 // PHQ-9 Scoring Rules
@@ -17,6 +30,19 @@ export const phq9Questions: string[] = [
   'Thoughts that you would be better off dead, or of hurting yourself in some way'
 ];
 
+/** Field-key order matching `phq9Questions`. */
+export const phqKeys: (keyof PhqResponses)[] = [
+  'interest',
+  'depression',
+  'sleep',
+  'energy',
+  'appetite',
+  'selfEsteem',
+  'concentration',
+  'psychomotor',
+  'suicidalThoughts'
+];
+
 /** PHQ-9 answer options */
 export const phqAnswerOptions = [
   { value: 0, label: 'Not at all' },
@@ -24,23 +50,6 @@ export const phqAnswerOptions = [
   { value: 2, label: 'More than half the days' },
   { value: 3, label: 'Nearly every day' }
 ];
-
-/** Calculate PHQ-9 total score (0-27) from responses. Returns null if any response is null. */
-export function calculatePhq9Score(responses: PhqResponses): number | null {
-  const values = [
-    responses.interest,
-    responses.depression,
-    responses.sleep,
-    responses.energy,
-    responses.appetite,
-    responses.selfEsteem,
-    responses.concentration,
-    responses.psychomotor,
-    responses.suicidalThoughts
-  ];
-  if (values.some((v) => v === null)) return null;
-  return values.reduce((sum: number, v) => sum + (v ?? 0), 0);
-}
 
 /** Map PHQ-9 total score to severity level */
 export function phq9Severity(score: number): SeverityLevel {
@@ -82,6 +91,17 @@ export const gad7Questions: string[] = [
   'Feeling afraid, as if something awful might happen'
 ];
 
+/** Field-key order matching `gad7Questions`. */
+export const gadKeys: (keyof GadResponses)[] = [
+  'nervousness',
+  'uncontrollableWorry',
+  'excessiveWorry',
+  'troubleRelaxing',
+  'restlessness',
+  'irritability',
+  'fearfulness'
+];
+
 /** GAD-7 answer options (same scale as PHQ-9) */
 export const gadAnswerOptions = [
   { value: 0, label: 'Not at all' },
@@ -89,21 +109,6 @@ export const gadAnswerOptions = [
   { value: 2, label: 'More than half the days' },
   { value: 3, label: 'Nearly every day' }
 ];
-
-/** Calculate GAD-7 total score (0-21) from responses. Returns null if any response is null. */
-export function calculateGad7Score(responses: GadResponses): number | null {
-  const values = [
-    responses.nervousness,
-    responses.uncontrollableWorry,
-    responses.excessiveWorry,
-    responses.troubleRelaxing,
-    responses.restlessness,
-    responses.irritability,
-    responses.fearfulness
-  ];
-  if (values.some((v) => v === null)) return null;
-  return values.reduce((sum: number, v) => sum + (v ?? 0), 0);
-}
 
 /** Map GAD-7 total score to severity level */
 export function gad7Severity(score: number): SeverityLevel {
@@ -122,10 +127,10 @@ export function gad7SeverityLabel(severity: SeverityLevel): string {
       return 'Mild Anxiety (5-9)';
     case 'moderate':
       return 'Moderate Anxiety (10-14)';
-    case 'moderately-severe':
-      return 'Moderately Severe Anxiety (15-17)';
     case 'severe':
       return 'Severe Anxiety (15-21)';
+    default:
+      return '';
   }
 }
 
@@ -133,44 +138,41 @@ export function gad7SeverityLabel(severity: SeverityLevel): string {
 // AUDIT-C Scoring Rules
 // ──────────────────────────────────────────────
 
-/** Calculate AUDIT-C score (0-12) from substance use data.
- * Frequency: never=0, monthly-or-less=1, 2-4-per-month=2, 2-3-per-week=3, 4-or-more-per-week=4
- * Quantity: 1-2=0, 3-4=1, 5-6=2, 7-9=3, 10-or-more=4
- * Binge: never=0, less-than-monthly=1, monthly=2, weekly=3, daily-or-almost=4
+/** Lowest AUDIT-C total this form treats as a positive screen. */
+export const auditCThreshold = 4;
+
+const auditCFrequency: Record<string, number> = {
+  never: 0,
+  'monthly-or-less': 1,
+  '2-4-per-month': 2,
+  '2-3-per-week': 3,
+  '4-or-more-per-week': 4
+};
+const auditCQuantity: Record<string, number> = {
+  '1-2': 0,
+  '3-4': 1,
+  '5-6': 2,
+  '7-9': 3,
+  '10-or-more': 4
+};
+const auditCBinge: Record<string, number> = {
+  never: 0,
+  'less-than-monthly': 1,
+  monthly: 2,
+  weekly: 3,
+  'daily-or-almost': 4
+};
+
+/**
+ * AUDIT-C (0-12). A person who never drinks is not asked about quantity or
+ * binge drinking, so scores 0 with nothing missing.
  */
-export function calculateAuditCScore(
-  frequency: string,
-  quantity: string,
-  binge: string
-): number | null {
-  const freqScore: Record<string, number> = {
-    never: 0,
-    'monthly-or-less': 1,
-    '2-4-per-month': 2,
-    '2-3-per-week': 3,
-    '4-or-more-per-week': 4
-  };
-  const qtyScore: Record<string, number> = {
-    '1-2': 0,
-    '3-4': 1,
-    '5-6': 2,
-    '7-9': 3,
-    '10-or-more': 4
-  };
-  const bingeScore: Record<string, number> = {
-    never: 0,
-    'less-than-monthly': 1,
-    monthly: 2,
-    weekly: 3,
-    'daily-or-almost': 4
-  };
-
-  if (!frequency || !quantity || !binge) return null;
-
-  const f = freqScore[frequency] ?? null;
-  const q = qtyScore[quantity] ?? null;
-  const b = bingeScore[binge] ?? null;
-
-  if (f === null || q === null || b === null) return null;
-  return f + q + b;
+export function tallyAuditC(use: SubstanceUse): ItemTally {
+  if (use.alcoholFrequency === 'never')
+    return { answeredTotal: 0, answeredCount: 3, complete: true };
+  return tallyItems([
+    auditCFrequency[use.alcoholFrequency],
+    auditCQuantity[use.alcoholQuantity],
+    auditCBinge[use.bingeDrinking]
+  ]);
 }

@@ -62,13 +62,34 @@ describe('partogram reference-line geometry', () => {
 });
 
 describe('partogram grader', () => {
-  it('defaults to normal with null lines and an incomplete flag when there are no observations', () => {
+  it('withholds progress, with null lines and an incomplete flag, when there are no observations', () => {
     const g = calculateGrade(createDefaultAssessment());
-    expect(g.progressClassification).toBe('normal');
+    expect(g.progressClassification).toBe('');
     expect(g.latestDilatationCm).toBeNull();
     expect(g.elapsedHours).toBeNull();
     expect(g.alertLineExpectedCm).toBeNull();
     expect(g.flaggedIssues.some((f) => f.id === 'F-INCOMPLETE-NONE-001')).toBe(true);
+  });
+
+  it('withholds progress without an active-phase start, but still raises other flags', () => {
+    const d = createDefaultAssessment();
+    d.observations = [
+      obs({ observedAt: '2026-01-01T06:00', cervicalDilatationCm: 8, fetalHeartRate: 100 })
+    ];
+    const g = calculateGrade(d);
+    expect(g.progressClassification).toBe('');
+    const ids = g.flaggedIssues.map((f) => f.id);
+    expect(ids).toEqual(expect.arrayContaining(['F-FHR-001', 'F-INCOMPLETE-START-001']));
+  });
+
+  it('never expects more than 10 cm', () => {
+    const d = createDefaultAssessment();
+    d.context.activePhaseStartAt = '2026-01-01T00:00';
+    d.observations = [obs({ observedAt: '2026-01-01T12:00', cervicalDilatationCm: 9 })];
+    const g = calculateGrade(d);
+    expect(g.alertLineExpectedCm).toBe(10);
+    expect(g.actionLineExpectedCm).toBe(10);
+    expect(g.progressClassification).toBe('actionLineCrossed');
   });
 
   it('classifies a normal labour on / ahead of the alert line', () => {

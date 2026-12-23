@@ -4,9 +4,9 @@ Elderly patient assessment using the Clinical Frailty Scale (CFS) with functiona
 
 ## Scoring system
 
-- **Instrument**: CFS (Clinical Frailty Scale)
+- **Instrument**: CFS (Clinical Frailty Scale), version 2.0, judged and recorded by the clinician. The form does not work the score out from other answers
 - **Range**: 1-9
-- **Categories**: 1 = Very fit, 4 = Vulnerable, 7 = Severely frail, 9 = Terminally ill
+- **Categories**: 1 = Very fit, 2 = Fit, 3 = Managing well, 4 = Living with very mild frailty, 5 = Mild frailty, 6 = Moderate frailty, 7 = Severe frailty, 8 = Very severe frailty, 9 = Terminally ill
 
 ## Steps
 
@@ -26,7 +26,7 @@ Elderly patient assessment using the Clinical Frailty Scale (CFS) with functiona
 
 ```
 gerontology-assessment/
-  front-end-with-svelte/
+  front-end-with-html/
   front-end-with-svelte/
   back-end-with-axum/
 ```

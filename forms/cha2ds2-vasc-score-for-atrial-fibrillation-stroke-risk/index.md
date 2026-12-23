@@ -59,16 +59,24 @@ woman with no other risk factors (score 1 from sex alone) is managed as low risk
 
 | Total score | Risk band | Estimated annual stroke rate | Recommended action |
 | --- | --- | --- | --- |
-| 0 (male) or 1 (female, sex point only) | Low | ~0.2–1.3 % | No antithrombotic therapy recommended. |
+| 0 (male) or 1 (female, sex point only) | Low | 0–1.3 % | No antithrombotic therapy recommended. |
 | 1 (male) | Intermediate | ~1.3 % | Consider oral anticoagulation; individualize on net clinical benefit and patient preference. |
-| ≥ 2 (male) or ≥ 3 (female) | High | ~2.2 % and rising | Oral anticoagulation recommended (DOAC preferred, or warfarin with good time-in-therapeutic-range), unless contraindicated. |
+| ≥ 2 | High | ~2.2 % and rising | Oral anticoagulation recommended (DOAC preferred, or warfarin with good time-in-therapeutic-range), unless contraindicated. |
 
-**Estimated annual adjusted stroke rate by total score** (Lip *et al.*, *Chest*
+The bands follow NICE NG196, which offers anticoagulation to anyone scoring 2 or
+more. The 2020 ESC guideline puts a woman with a score of 2 in the "consider"
+group instead.
+
+**Partly answered forms.** The total, the stroke rate and a low band are shown
+only when every criterion is answered; until then the result is "Incomplete". A
+higher band that is already certain is shown as "at least".
+
+**Estimated annual adjusted stroke rate by total score** (Lip *et al.*, *Stroke*
 2010, adjusted rates per year of follow-up; use as a guide, not a guarantee):
 
 | Score | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Stroke %/yr | 0.2 | 1.3 | 2.2 | 3.2 | 4.0 | 6.7 | 9.8 | 9.6 | 6.7 | 15.2 |
+| Stroke %/yr | 0 | 1.3 | 2.2 | 3.2 | 4.0 | 6.7 | 9.8 | 9.6 | 6.7 | 15.2 |
 
 The decision to anticoagulate always weighs stroke risk against bleeding risk:
 pair CHA2DS2-VASc with **HAS-BLED**. A high HAS-BLED score flags modifiable
@@ -113,7 +121,9 @@ an **objective clinical criterion** or context.
 - Lip G.Y.H. *et al.* Refining Clinical Risk Stratification for Predicting Stroke
   and Thromboembolism in Atrial Fibrillation Using a Novel Risk Factor-Based
   Approach: the Euro Heart Survey on Atrial Fibrillation. *Chest* 2010;
-  137(2):263–272.
+  137(2):263–272. (The score.)
+- Lip G.Y.H. *et al.* Identifying Patients at High Risk for Stroke Despite
+  Anticoagulation. *Stroke* 2010; 41(12):2731–2738. (The annual rates.)
 - Hindricks G. *et al.* 2020 ESC Guidelines for the diagnosis and management of
   atrial fibrillation. *Eur Heart J* 2021; 42(5):373–498.
 - NICE NG196. *Atrial fibrillation: diagnosis and management* (2021).

@@ -27,7 +27,7 @@
   import Step15SummaryAndSignOff from '#lib/components/steps/Step15SummaryAndSignOff.svelte';
 
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
-  import { CANDIDACY_LABELS, OHS_CATEGORY_LABELS } from '#lib/engine/grader.js';
+  import { CANDIDACY_LABELS, ohsCategoryText, ohsTotalText } from '#lib/engine/grader.js';
   import { evaluationStore } from '#lib/stores/evaluation.svelte.js';
 
   const id = $derived(page.params.id ?? 'new');
@@ -224,7 +224,7 @@
         <div class="flex justify-between gap-4">
           <dt class="text-base-content/70">Oxford Hip Score</dt>
           <dd class="font-semibold">
-            {result.ohsTotal} / 48 — {OHS_CATEGORY_LABELS[result.ohsCategory] ?? '—'}
+            {ohsTotalText(result)} — {ohsCategoryText(result)}
           </dd>
         </div>
         <div class="flex justify-between gap-4">

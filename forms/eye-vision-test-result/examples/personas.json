@@ -234,6 +234,112 @@
             "priority": "medium",
             "description": "No impression / conclusion has been recorded.",
             "suggestedAction": "Add an impression that answers the clinical question."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-result-withheld",
+      "description": "A preliminary report saved part-way: measurements (visual acuity, intraocular pressure or visual fields) and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing.",
+      "state": {
+        "reportingClinician": "Dr Priya Anand (Ophthalmologist)",
+        "originatingRequestReference": "REQ-2026-0820-EYE",
+        "reportStatus": "preliminary",
+        "testType": "fundus-examination",
+        "performedDate": "2026-08-20",
+        "reportedDate": "2026-08-20",
+        "clinicalHistory": "Routine eye health check, no visual symptoms.",
+        "visualAcuityRight": "",
+        "visualAcuityLeft": "",
+        "intraocularPressureRightMmhg": null,
+        "intraocularPressureLeftMmhg": null,
+        "visualFieldResult": "",
+        "reducedVisualAcuity": false,
+        "visualFieldDefect": false,
+        "raisedIntraocularPressure": false,
+        "diabeticRetinopathy": false,
+        "opticDiscAbnormality": false,
+        "macularAbnormality": false,
+        "normalExamination": true,
+        "retinopathyGrade": "not-applicable",
+        "findingsNarrative": "Optic discs healthy, normal cup-to-disc ratio bilaterally. Macula and retinal periphery normal. No diabetic retinopathy.",
+        "impression": "",
+        "reportingCategory": "",
+        "recommendedFollowUp": "No further ophthalmic follow-up required for this indication.",
+        "criticalResultCommunicated": false,
+        "reportedTo": "",
+        "clinicianNotes": "",
+        "signed": false
+      },
+      "expected": {
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
+        "reportCompletenessPercent": 60,
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-INCOMPLETE-01",
+            "axis": "classification",
+            "category": "incomplete-report",
+            "description": "No abnormality is recorded, but the report is incomplete; result classification withheld."
+          },
+          {
+            "ruleId": "R-SEV-INCOMPLETE-01",
+            "axis": "severity",
+            "category": "incomplete-report",
+            "description": "No finding that grades severity is recorded, but the report is incomplete; severity withheld."
+          },
+          {
+            "ruleId": "R-COMP-MEASUREMENTS-01",
+            "axis": "completeness",
+            "category": "measurements",
+            "description": "Mandatory report section missing: measurements (visual acuity, intraocular pressure, or visual fields)."
+          },
+          {
+            "ruleId": "R-COMP-IMPRESSION-01",
+            "axis": "completeness",
+            "category": "impression",
+            "description": "Mandatory report section missing: impression."
+          },
+          {
+            "ruleId": "R-FU-INCOMPLETE-01",
+            "axis": "follow-up",
+            "category": "incomplete-report",
+            "description": "No escalation rule fired, but the report is incomplete; follow-up advice withheld."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-INADEQUATE-TECHNIQUE-001",
+            "category": "inadequate-technique",
+            "priority": "medium",
+            "description": "No measurements were recorded; diagnostic confidence may be reduced.",
+            "suggestedAction": "Record at least one measurement (visual acuity, intraocular pressure, or visual fields)."
+          },
+          {
+            "flagId": "F-MISSING-IMPRESSION-001",
+            "category": "missing-impression",
+            "priority": "medium",
+            "description": "No impression / conclusion has been recorded.",
+            "suggestedAction": "Add an impression that answers the clinical question."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: measurements (visual acuity, intraocular pressure or visual fields); impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }

@@ -22,7 +22,7 @@ import { isRapidDecline } from './ckd-review-rules';
  *   - Nephrology referral — ACR ≥ 70 (high)       — acr >= 70
  *   - Rapid eGFR decline (high)                   — decline rule in rules.ts
  *   - Hyperkalaemia (high ≥ 6.0; medium 5.5–5.9)  — potassium raised
- *   - Anaemia of CKD (medium)                     — haemoglobin < 110 g/L
+ *   - Anaemia of CKD (medium)                     — haemoglobin ≤ 110 g/L
  *   - Uncontrolled blood pressure (medium)        — bloodPressureAtTarget == false
  *   - Nephrotoxic drug without dose adjustment (high)
  *   - Missing ACR (medium)                        — acrMeasured != 'yes' or acr == null
@@ -52,8 +52,7 @@ export function detectFlaggedIssues(
       category: 'very-high-risk-referral',
       priority: 'high',
       description: 'KDIGO risk zone is very high',
-      suggestedAction:
-        'Consider or arrange nephrology referral and increase monitoring frequency per NICE NG203.'
+      suggestedAction: 'Consider or arrange nephrology referral and increase monitoring frequency.'
     });
   }
 
@@ -112,12 +111,12 @@ export function detectFlaggedIssues(
   }
 
   // ─── Anaemia of CKD (MEDIUM) ───────────────────────────────
-  if (present(bloods.haemoglobin) && bloods.haemoglobin < 110) {
+  if (present(bloods.haemoglobin) && bloods.haemoglobin <= 110) {
     flags.push({
       id: 'F-ANAEMIA-001',
       category: 'anaemia',
       priority: 'medium',
-      description: `Haemoglobin ${bloods.haemoglobin} g/L is < 110`,
+      description: `Haemoglobin ${bloods.haemoglobin} g/L is 110 or below`,
       suggestedAction:
         'Assess iron status and exclude other causes; consider ESA therapy or renal referral for anaemia of CKD.'
     });

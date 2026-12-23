@@ -28,6 +28,42 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - ASA V: Moribund patient not expected to survive without the operation
   - ASA VI: Brain-dead patient for organ donation
 
+### Incomplete assessments
+
+Implements [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/). An
+unanswered question is not a normal answer.
+
+- **Scored questions**: every question an ASA rule reads. A detail question (blood
+  pressure control, NYHA class, asthma frequency, COPD severity, kidney disease stage,
+  cirrhosis, Child-Pugh class, diabetes control, epilepsy control) counts only when its
+  condition is present. The list is `SCORED_ITEMS` in `completeness.ts`.
+- **Withheld**: while a scored question is unanswered, ASA I is not shown. `asaGrade` is
+  `null` and the page says "Incomplete".
+- **Provisional**: a higher grade is shown as "At least ASA …" (`provisional`). A
+  condition with no detail sets the least grade it can have: ASA II, or ASA III for
+  cirrhosis.
+- `missingItems` lists the unanswered questions; `FLAG-INCOMPLETE-001` (medium) names them.
+
+### Heart attack timing
+
+ASA grades a myocardial infarction within 3 months as IV and an older one as III. A
+"recent heart attack" with no week count counts as within 3 months (CV-004); one 12 or
+more weeks ago fires CV-011 (ASA III).
+
+### Clot, infection and capacity flags
+
+Both engines raise `FLAG-VTE-001` (high: personal clot history), `FLAG-VTE-002` (medium:
+family clot history, when there is no personal one), `FLAG-COGNITIVE-001` (high: dementia,
+for capacity to consent) and `FLAG-INFECTION-001` (medium: MRSA or MSSA). See
+[`doc/risk-factors-and-flagged-issues.md`](../doc/risk-factors-and-flagged-issues.md).
+
+### Published source for the reference persona
+
+American Society of Anesthesiologists, _Statement on ASA Physical Status Classification
+System_ (amended 13 December 2020): current smoker, obesity (30 < BMI < 40) and
+well-controlled diabetes or hypertension are ASA II.
+<https://www.asahq.org/standards-and-practice-parameters/statement-on-asa-physical-status-classification-system>
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (11 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

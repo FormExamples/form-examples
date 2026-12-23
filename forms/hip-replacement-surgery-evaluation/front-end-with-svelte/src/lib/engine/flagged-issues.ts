@@ -15,6 +15,8 @@ import { num } from './utils';
 export interface FlagContext {
   bmi: number | null;
   age: number | null;
+  /** Published numbers of the score items with no answer. */
+  unansweredItems: number[];
 }
 
 /** Detect safety flags for a hip-replacement surgery evaluation, most severe first. */
@@ -116,6 +118,26 @@ export function detectFlags(
       'low',
       'Both hips are symptomatic.',
       'Discuss staged versus simultaneous bilateral surgery and plan rehabilitation accordingly.'
+    );
+  }
+
+  // --- Unanswered questions -------------------------------------------------
+  const missing: string[] = [];
+  if (context.unansweredItems.length > 0) {
+    missing.push(
+      `${context.unansweredItems.length} of 12 Oxford Hip Score items (${context.unansweredItems.join(', ')})`
+    );
+  }
+  if (data.conservative.conservativeMeasuresExhausted === '') {
+    missing.push('whether conservative measures are exhausted');
+  }
+  if (missing.length > 0) {
+    push(
+      'F-INCOMPLETE-001',
+      'other',
+      'medium',
+      `Not answered: ${missing.join('; ')}.`,
+      'Complete these before relying on the Oxford Hip Score or the candidacy recommendation.'
     );
   }
 

@@ -1,7 +1,7 @@
 // Flagged-issue detection (safety-escalation flags). Computed independently of
 // the assigned MTS priority level (which the grader produces), this module
 // raises clinician-facing red flags per spec §5. Rule/category IDs are shared
-// with the SvelteKit front-end and the Axum back-end, mirroring the
+// with the HTML front-end and the Axum back-end, mirroring the
 // `emergency_department_triage_note_grade_flag` SQL table (flag_id, category,
 // priority, description, suggested_action):
 //
@@ -11,25 +11,15 @@
 //   - stroke (high)               — features of acute stroke (time-critical)
 //   - paediatric-red-flag (high)  — paediatric red flag (time-critical)
 //   - severe-pain (medium)        — pain score >= 7
-//   - incomplete-vitals (low)     — any core vital sign not yet recorded
+//   - other (medium)              — ACVPU and Glasgow Coma Scale disagree
+//   - other (medium)              — under 16: vital signs not scored by NEWS2
+//   - incomplete-vitals (low)     — any finding the classification needs is missing
 
-/**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').Flag} Flag
- * @typedef {import('./types.js').FiredDiscriminator} FiredDiscriminator
- */
-
-/**
- * @param {AssessmentData} data
- * @param {{ firedDiscriminators: FiredDiscriminator[], news2Total: number,
- *           news2AnyParameterThree: boolean }} result
- * @returns {Flag[]}
- */
-function detectFlaggedIssues(data, result) {
-  /** @type {Flag[]} */
+export function detectFlaggedIssues(data, result) {
   const flags = [];
   const d = data.discriminators;
-  const { firedDiscriminators, news2Total, news2AnyParameterThree } = result;
+  const { firedDiscriminators, news2AnyParameterThree, missingItems } = result;
+  const news2Total = result.news2Total ?? 0;
 
   // ─── Life threat / category 1 (HIGH) ────────────────────────
   const level1 = firedDiscriminators.filter((f) => f.level === 1);
@@ -48,7 +38,7 @@ function detectFlaggedIssues(data, result) {
   if (d.sepsisFeatures === 'yes' || news2Total >= 7 || news2AnyParameterThree) {
     const why = [];
     if (d.sepsisFeatures === 'yes') why.push('sepsis features');
-    if (news2Total >= 7) why.push(`NEWS2 ${news2Total} (≥ 7)`);
+    if (news2Total >= 7) why.push(`NEWS2 ${news2Total} (>= 7)`);
     if (news2AnyParameterThree && news2Total < 7) why.push('a single parameter scored 3');
     flags.push({
       id: 'F-SEPSIS-ESCALATE-001',
@@ -101,7 +91,7 @@ function detectFlaggedIssues(data, result) {
   if (pain !== null && pain !== undefined && pain >= 7) {
     flags.push({
       id: 'F-SEVERE-PAIN-001',
-      category: 'severe-pain',
+      category: 'other',
       priority: 'medium',
       description: `Severe pain (score ${pain}/10).`,
       suggestedAction:
@@ -109,24 +99,46 @@ function detectFlaggedIssues(data, result) {
     });
   }
 
+  // ─── ACVPU and GCS disagree (MEDIUM) ────────────────────────
+  const gcs = data.vitals.glasgowComaScale;
+  if (data.vitals.consciousnessAcvpu === 'A' && gcs !== null && gcs < 15) {
+    flags.push({
+      id: 'F-CONSCIOUSNESS-MISMATCH-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Recorded as Alert on ACVPU but Glasgow Coma Scale ${gcs}/15. The category uses the Glasgow Coma Scale.${
+        result.news2Applies ? ' NEWS2 uses ACVPU, so the aggregate may be too low.' : ''
+      }`,
+      suggestedAction: 'Re-check the conscious level and correct whichever entry is wrong.'
+    });
+  }
+
+  // ─── Under 16: vital signs not scored (MEDIUM) ──────────────
+  if (!result.news2Applies) {
+    flags.push({
+      id: 'F-PAEDIATRIC-OBSERVATIONS-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Under 16: adult NEWS2 does not apply, so the vital signs have not been scored${
+        result.priorityLevel === null ? ' and the category is withheld' : ''
+      }.`,
+      suggestedAction:
+        'Score the observations on a paediatric early-warning chart (PEWS) for the child’s age before accepting any category.'
+    });
+  }
+
   // ─── Incomplete triage (LOW) ────────────────────────────────
-  const missing = [];
-  const v = data.vitals;
-  if (v.respiratoryRate === null) missing.push('respiratory rate');
-  if (v.spo2 === null) missing.push('oxygen saturation');
-  if (v.onOxygen === '') missing.push('air or oxygen');
-  if (v.systolicBp === null) missing.push('systolic blood pressure');
-  if (v.pulse === null) missing.push('pulse');
-  if (v.consciousnessAcvpu === '') missing.push('consciousness (ACVPU)');
-  if (v.temperature === null) missing.push('temperature');
-  if (missing.length > 0) {
+  if (missingItems.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-VITALS-001',
       category: 'incomplete-vitals',
       priority: 'low',
-      description: `Missing core observation(s): ${missing.join(', ')} — the NEWS2 aggregate and category may understate risk.`,
-      suggestedAction:
-        'Complete the missing bedside observation(s) and re-triage.'
+      description: `Not recorded: ${missingItems.join(', ')} — ${
+        result.priorityLevel === null
+          ? 'the category is withheld.'
+          : 'the category and NEWS2 may understate risk.'
+      }`,
+      suggestedAction: 'Complete the missing finding(s) and re-triage.'
     });
   }
 
@@ -136,5 +148,3 @@ function detectFlaggedIssues(data, result) {
 
   return flags;
 }
-
-export { detectFlaggedIssues };

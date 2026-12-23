@@ -19,7 +19,7 @@ export interface DashboardRow {
   careSetting: CareSetting;
   injuredSide: InjuredSide;
   decision: Decision;
-  xrayIndicated: boolean;
+  xrayIndicated: boolean | null;
   firedCount: number;
   flagCount: number;
 }

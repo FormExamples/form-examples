@@ -1,8 +1,7 @@
 -- Computed GRACE grading result. Stores the weighted point total, the
--- in-hospital and 6-month mortality risk bands, the overall risk
--- category (worse of the two, max-band rule), and the derived
--- invasive-strategy recommendation.
-
+-- in-hospital mortality risk band, the overall risk category (the same
+-- band), and the derived invasive-strategy recommendation. The six-month
+-- band is always empty.
 CREATE TABLE grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -46,9 +45,9 @@ COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_
 COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade.in_hospital_risk_band IS
     'In-hospital mortality band: low (<=108), intermediate (109-140), or high (>140).';
 COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade.six_month_risk_band IS
-    'Six-month mortality band: low (<=88), intermediate (89-118), or high (>118).';
+    'Always empty: the engine gives no six-month band, because its limits (88 and 118) belong to the separate GRACE discharge-to-six-months model.';
 COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade.overall_band IS
-    'Overall risk category: the worse of the in-hospital and six-month bands (max-band rule).';
+    'Overall risk category, the same as the in-hospital band: low, intermediate, or high. Empty while an answer it needs is missing.';
 COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade.invasive_strategy IS
     'Derived invasive-strategy recommendation keyed on the overall risk category (e.g. early angiography within 24 h for high risk).';
 COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade.graded_at IS

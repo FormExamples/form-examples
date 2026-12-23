@@ -21,7 +21,7 @@ const nonEmpty = (s) => typeof s === 'string' && s.trim() !== '';
 
 /**
  * Map the raw `recommendedSection` enum to the section class (spec §4 step 1).
- * An unanswered section ('') maps to 'none'.
+ * An unanswered section ('') has no class: 'none' is a recorded decision.
  * @param {RecommendedSection} section
  * @returns {RecommendedSectionClass}
  */
@@ -34,7 +34,7 @@ function sectionToClass(section) {
     case '5-4': return 'section-5-4';
     case '136': return 'section-136';
     case 'none': return 'none';
-    default:    return 'none';
+    default:    return '';
   }
 }
 
@@ -165,4 +165,17 @@ const CRITERIA = {
   'none': []
 };
 
-export { nonEmpty, sectionToClass, isDetaining, riskLimbStatus, DETAINING_CLASSES, SIGNATORIES, CRITERIA };
+/**
+ * Answers the section class and urgency need and do not have yet. Risk imminence
+ * does not matter for the emergency powers: they are an emergency already.
+ */
+function unansweredClassItems(d) {
+  const missing = [];
+  const section = d.recommendation.recommendedSection;
+  if (section === '') missing.push('recommended section');
+  const emergencyPower = isDetaining(sectionToClass(section)) && section !== '2' && section !== '3';
+  if (d.risk.riskImminence === '' && !emergencyPower) missing.push('risk imminence');
+  return missing;
+}
+
+export { unansweredClassItems, nonEmpty, sectionToClass, isDetaining, riskLimbStatus, DETAINING_CLASSES, SIGNATORIES, CRITERIA };

@@ -38,7 +38,9 @@ for the electronic health record.
   conversion to open, swab/needle/instrument count discrepancies,
   retained items, unplanned post-op disposition, and anaesthetic
   events. Algorithm is **max-grade** — the worst finding sets the
-  composite grade; Routine is the default when no rules fire.
+  composite grade; Routine needs no rule to fire and every scored
+  question answered. Otherwise the grade shows as "Incomplete"
+  (see [spec §3](spec/index.md)).
 - **Secondary instruments:**
   - **WHO Surgical Safety Checklist** sign-out items (count
     confirmed, specimen labelled, equipment problems addressed,
@@ -51,9 +53,9 @@ for the electronic health record.
 | Band | Drivers |
 | --- | --- |
 | Routine | EBL ≤ 500 mL, no complications, counts correct, no conversion, planned disposition, Clavien–Dindo 0, ASA I–II |
-| Complicated | EBL 500–1500 mL, Clavien–Dindo I–II, minor anaesthetic event, planned step-up to enhanced care |
-| High-risk | EBL 1500–3000 mL, Clavien–Dindo IIIa–IIIb, transfusion required, conversion to open, unplanned HDU/ICU admission, ASA IV |
-| Critical | EBL > 3000 mL, Clavien–Dindo IVa–V, count discrepancy unresolved, retained foreign body suspected, never-event suspicion, intra-operative arrest, ASA V–VI |
+| Complicated | EBL 501–1500 mL, Clavien–Dindo I–II or a complication with no grade, minor anaesthetic event, planned step-up to enhanced care, ASA III |
+| High-risk | EBL 1501–3000 mL, Clavien–Dindo IIIa–IIIb, transfusion required, conversion to open, unplanned step-up (HDU or ICU), major anaesthetic event, count discrepancy explained, ASA IV |
+| Critical | EBL > 3000 mL, Clavien–Dindo IVa–V, count discrepancy unresolved, retained foreign body suspected, never-event suspicion, intra-operative arrest, malignant hyperthermia, ASA V–VI |
 
 ## 12-step operating-team wizard
 

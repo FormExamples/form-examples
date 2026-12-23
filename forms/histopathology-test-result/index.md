@@ -76,7 +76,8 @@ on a curative resection, or any unexpected significant abnormality —
 malignancy classifies the result as **abnormal** (escalating to **critical** when
 unexpected), drives Axis D toward **urgent MDT** discussion, and raises the
 `abnormal-requiring-action`, `urgent-referral`, and `unexpected-finding` flags as
-applicable. Choose the least-urgent band only when no rule fires.
+applicable. Choose the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Structured findings
 

@@ -111,7 +111,7 @@
           "fiveWhysAnalysis": "",
           "fishboneFactors": "",
           "systemVulnerabilities": "",
-          "similarIncidents": "",
+          "similarIncidents": "no",
           "similarIncidentsDetails": "",
           "rcaFindingsSummary": ""
         },
@@ -152,6 +152,7 @@
         "whoSeverity": "near-miss",
         "nccMerpCategory": "B",
         "overallRisk": "low",
+        "provisional": false,
         "firedRules": [
           {
             "id": "SEV-001",
@@ -284,7 +285,7 @@
           "fiveWhysAnalysis": "",
           "fishboneFactors": "",
           "systemVulnerabilities": "",
-          "similarIncidents": "",
+          "similarIncidents": "no",
           "similarIncidentsDetails": "",
           "rcaFindingsSummary": ""
         },
@@ -325,6 +326,7 @@
         "whoSeverity": "moderate",
         "nccMerpCategory": "E",
         "overallRisk": "moderate",
+        "provisional": false,
         "firedRules": [
           {
             "id": "SEV-003",
@@ -499,7 +501,7 @@
           "fiveWhysAnalysis": "",
           "fishboneFactors": "",
           "systemVulnerabilities": "",
-          "similarIncidents": "",
+          "similarIncidents": "no",
           "similarIncidentsDetails": "",
           "rcaFindingsSummary": ""
         },
@@ -540,6 +542,7 @@
         "whoSeverity": "critical",
         "nccMerpCategory": "H",
         "overallRisk": "critical",
+        "provisional": false,
         "firedRules": [
           {
             "id": "SEV-005",
@@ -637,6 +640,192 @@
             "id": "FLAG-STAY-001",
             "category": "Patient Outcome",
             "message": "Extended hospital stay: 9 extra days",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "near-miss-outcome-not-recorded",
+      "description": "The same near miss filed before the outcome was known: recurrence, patient outcome and similar incidents are blank — expect the overall risk withheld, not low.",
+      "state": {
+        "demographics": {
+          "reporterFirstName": "Hannah",
+          "reporterLastName": "Croft",
+          "reporterRole": "staff-nurse",
+          "reporterDepartment": "Ward 7B",
+          "reporterContactPhone": "ext 4471",
+          "reporterContactEmail": "h.croft@example.nhs.uk",
+          "facilityName": "City General Hospital",
+          "facilityWard": "Ward 7B",
+          "reportDate": "2026-08-26",
+          "anonymousReport": "no"
+        },
+        "incidentDetails": {
+          "incidentDate": "2026-08-25",
+          "incidentTime": "21:40",
+          "discoveryDate": "2026-08-25",
+          "discoveryTime": "21:45",
+          "locationType": "inpatient-ward",
+          "locationDetails": "Bay 3",
+          "incidentSummary": "Amoxicillin due at 22:00 nearly administered to the wrong patient; second checker caught the wristband mismatch before administration.",
+          "incidentWitnessed": "yes",
+          "witnessDetails": "Second checker present",
+          "shiftType": "night",
+          "staffingLevel": "normal"
+        },
+        "patientInvolvement": {
+          "patientInvolved": "yes",
+          "patientFirstName": "Gordon",
+          "patientLastName": "Ashworth",
+          "patientNhsNumber": "943 476 5925",
+          "patientDateOfBirth": "1946-10-05",
+          "patientSex": "male",
+          "patientAgeAtIncident": 79,
+          "patientInformed": "yes",
+          "patientInformedDate": "2026-08-25",
+          "patientInformedBy": "Ward sister",
+          "dutyOfCandourApplies": "no",
+          "dutyOfCandourCompleted": ""
+        },
+        "errorClassification": {
+          "errorType": "medication",
+          "errorTypeDetails": "",
+          "medicationErrorStage": "administration",
+          "whoSeverity": "near-miss",
+          "nccMerpCategory": "B",
+          "preventability": "probably-preventable",
+          "recurrenceLikelihood": ""
+        },
+        "contributingFactors": {
+          "staffFatigue": "no",
+          "inadequateTraining": "no",
+          "communicationFailure": "no",
+          "communicationFailureDetails": "",
+          "handoverFailure": "no",
+          "equipmentFailure": "no",
+          "equipmentFailureDetails": "",
+          "environmentalFactors": "no",
+          "environmentalDetails": "",
+          "policyNotFollowed": "no",
+          "policyDetails": "",
+          "workloadPressure": "no",
+          "patientFactors": "no",
+          "patientFactorsDetails": "",
+          "otherFactors": ""
+        },
+        "immediateActions": {
+          "patientAssessed": "yes",
+          "treatmentProvided": "no",
+          "treatmentDetails": "",
+          "errorContained": "yes",
+          "containmentDetails": "",
+          "seniorStaffNotified": "yes",
+          "seniorStaffName": "Sr Kate Donnelly",
+          "seniorStaffRole": "ward-sister",
+          "riskTeamNotified": "yes",
+          "additionalMonitoring": "no",
+          "monitoringDetails": "",
+          "immediateActionsSummary": "Drug returned; both patients re-identified; near-miss logged."
+        },
+        "patientOutcome": {
+          "harmReachedPatient": "",
+          "harmLevel": "",
+          "harmDescription": "",
+          "additionalTreatmentRequired": "",
+          "additionalTreatmentDetails": "",
+          "extendedHospitalStay": "",
+          "extraDays": null,
+          "readmissionRequired": "",
+          "permanentDisability": "",
+          "disabilityDetails": "",
+          "patientDied": "",
+          "deathDate": "",
+          "outcomeNotes": ""
+        },
+        "rootCauseAnalysis": {
+          "rcaConducted": "",
+          "rcaDate": "",
+          "rcaLead": "",
+          "rcaTeamMembers": "",
+          "rootCauseCategory": "",
+          "rootCauseDescription": "",
+          "fiveWhysAnalysis": "",
+          "fishboneFactors": "",
+          "systemVulnerabilities": "",
+          "similarIncidents": "",
+          "similarIncidentsDetails": "",
+          "rcaFindingsSummary": ""
+        },
+        "correctiveActions": {
+          "immediateCorrectiveActions": "Reinforced two-person wristband check at handover huddle",
+          "longTermCorrectiveActions": "",
+          "policyChangeRequired": "",
+          "policyChangeDetails": "",
+          "trainingRequired": "no",
+          "trainingDetails": "",
+          "equipmentChangeRequired": "",
+          "equipmentChangeDetails": "",
+          "processRedesignRequired": "",
+          "processRedesignDetails": "",
+          "responsiblePerson": "Ward sister",
+          "targetCompletionDate": "",
+          "actionsStatus": "completed"
+        },
+        "reportingFollowup": {
+          "internalReference": "IR-2026-2211",
+          "reportedToDatix": "yes",
+          "datixReference": "DTX-88410",
+          "reportedToNrls": "",
+          "nrlsReference": "",
+          "reportedToCqc": "",
+          "reportedToHsib": "",
+          "reportedToCoroner": "",
+          "safeguardingReferral": "no",
+          "lessonsLearned": "Bedside check works when followed — near miss used as positive example.",
+          "sharedWithTeam": "yes",
+          "followUpReviewDate": "",
+          "followUpReviewer": "",
+          "finalStatus": "open",
+          "closureDate": ""
+        }
+      },
+      "expected": {
+        "whoSeverity": "near-miss",
+        "nccMerpCategory": "B",
+        "overallRisk": "",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "SEV-001",
+            "category": "Severity",
+            "description": "Near miss - error did not reach patient",
+            "grade": 1
+          },
+          {
+            "id": "ET-001",
+            "category": "Error Type",
+            "description": "Medication error",
+            "grade": 2
+          },
+          {
+            "id": "PRV-002",
+            "category": "Preventability",
+            "description": "Error was probably preventable",
+            "grade": 2
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-MED-001",
+            "category": "Error Type",
+            "message": "Medication error at administration stage",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Not yet answered: recurrence likelihood, whether harm reached the patient, harm level, extended hospital stay, readmission, permanent disability, whether the patient died, similar incidents. A low overall risk is not given until these are answered.",
             "priority": "medium"
           }
         ]

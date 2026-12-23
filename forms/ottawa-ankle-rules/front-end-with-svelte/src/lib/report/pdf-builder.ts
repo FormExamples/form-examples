@@ -3,6 +3,8 @@ import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
   decisionLabel,
   decisionSummaryLabel,
+  pathwayText,
+  weightBearingLabel,
   priorityLabel,
   careSettingLabel,
   clinicianRoleLabel,
@@ -85,12 +87,24 @@ export function buildPdfDocument(
         margin: [0, 0, 0, 4] as [number, number, number, number]
       },
       {
-        text: `Unable to bear weight: ${result.unableToBearWeight ? 'Yes' : 'No'}`,
+        text: `Unable to bear weight: ${weightBearingLabel(result.unableToBearWeight)}`,
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
         margin: [0, 0, 0, 20] as [number, number, number, number]
       },
+
+      sectionHeader('Recommended pathway'),
+      ...(['ankle', 'foot'] as const).map((region) => {
+        const p = pathwayText(
+          region,
+          region === 'ankle' ? result.ankleXrayIndicated : result.footXrayIndicated
+        );
+        return {
+          text: [{ text: `${p.lead} `, bold: true }, { text: p.text }],
+          margin: [0, 0, 0, 8] as [number, number, number, number]
+        };
+      }),
 
       sectionHeader('Assessment context'),
       {

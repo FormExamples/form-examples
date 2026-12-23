@@ -13,7 +13,7 @@
     cert('YF-2026-0005', 'Hiroshi', 'Tanaka', 'Narita Quarantine Station', 'JPN', 'yellow-fever', 'issued',
       [entry('yellow-fever', '2026-05-02', 'Sanofi', 'YF-K2418', '2026-05-12', null, 'yes')]),
     cert('PV-2026-0006', 'Idrissa', 'Diallo', 'Bamako Travel Clinic', 'MLI', 'polio', 'issued',
-      [entry('polio', '2026-02-19', 'GSK', 'PV-D4188', '2026-02-29', '2027-02-29', 'no')]),
+      [entry('polio', '2026-02-19', 'GSK', 'PV-D4188', '2026-02-19', '2027-02-19', 'no')]),
     cert('YF-2026-0007', 'Sara', 'Lindqvist', 'Stockholm Vaccination Centre', 'SWE', 'yellow-fever', 'draft',
       [entry('yellow-fever', '2026-05-09', '', '', '2026-05-19', null, 'yes')]),
     cert('YF-2026-0008', 'Tan', 'Wei Ming', 'Singapore Tan Tock Seng', 'SGP', 'yellow-fever', 'issued',
@@ -137,7 +137,7 @@
             <strong>${escape(e.disease)}</strong> — vaccinated ${escape(e.vaccinationDate)}<br />
             ${escape(e.manufacturer)} / batch ${escape(e.batchNumber)}<br />
             Valid from ${escape(e.validityStartsOn)} until
-            ${e.validityIsLifetime === 'yes' ? 'lifetime (2016 IHR amendment)' : escape(e.validityEndsOn ?? '—')}
+            ${e.disease === 'yellow-fever' ? 'lifetime (IHR Annex 7)' : escape(e.validityEndsOn || 'not recorded')}
           </li>`).join('')}
       </ol>
     `;

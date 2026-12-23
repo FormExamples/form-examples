@@ -1081,6 +1081,7 @@ function renderReport() {
 
   const {
     riskCategory,
+    provisional,
     tenYearRiskPercent,
     firedRules,
     additionalFlags,
@@ -1126,9 +1127,8 @@ function renderReport() {
       </table>
     `;
 
-  const isDraft = riskCategory === 'draft';
-  const riskDisplay = isDraft
-    ? '—'
+  const riskDisplay = tenYearRiskPercent == null
+    ? 'Not calculated'
     : `${tenYearRiskPercent.toFixed(1)}%`;
 
   out.innerHTML = `
@@ -1138,10 +1138,10 @@ function renderReport() {
     <h3>10-year Hard CHD Risk</h3>
     <p class="risk-summary">
       <span class="risk-score-badge ${riskLevelClass(riskCategory)}">${riskDisplay}</span>
-      <span class="risk-level-label">${esc(riskLevelLabel(riskCategory))}</span>
+      <span class="risk-level-label">${esc(riskLevelLabel(riskCategory, provisional))}</span>
     </p>
-    ${isDraft
-      ? '<p class="muted">Age and sex are required to calculate the Framingham score.</p>'
+    ${tenYearRiskPercent == null
+      ? '<p class="muted">The percentage needs every item in the equation. The flagged issues below name the items still needed.</p>'
       : '<p class="muted">Categories: low &lt; 10%, intermediate 10-19.9%, high &ge; 20%.</p>'}
 
     <h3>Fired Rules</h3>
@@ -1162,12 +1162,9 @@ function renderReport() {
 function submitForm() {
   const errors = validateForm();
   if (errors.length > 0) return;
-  const { riskCategory, tenYearRiskPercent, firedRules } = calculateRisk(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    riskCategory,
-    tenYearRiskPercent,
-    firedRules,
+    ...calculateRisk(state),
     additionalFlags,
     timestamp: new Date().toISOString()
   };

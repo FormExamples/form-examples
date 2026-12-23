@@ -26,9 +26,9 @@ Generated artefacts (`xml`, `fhir`, `protobuf`, `openapi`, the Axum setup script
 
 ## Scoring system
 
-- **Instrument**: Symptom Severity Score
-- **Range**: Composite severity score
-- **Categories**: Based on symptom frequency, intensity, and clinical significance
+- **Instrument**: Symptom Severity Score (this form's own)
+- **Range**: 0 to 18
+- **Categories**: Minimal, Mild, Moderate, Severe
 - **Engine files**: `types.ts`, `symptom-grader.ts`, `rules.ts`, `flagged-issues.ts`, `utils.ts`
 - **Test file**: `symptom-grader.test.ts`
 

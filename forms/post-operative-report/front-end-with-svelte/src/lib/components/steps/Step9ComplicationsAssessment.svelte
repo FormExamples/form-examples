@@ -15,7 +15,8 @@
 <Fieldset legend="Complications Assessment (Clavien-Dindo)">
   <p class="hint">
     Record each complication with its Clavien-Dindo grade. The overall grade reflects the worst
-    single complication.
+    single complication. It is not final until this question is answered and every complication has
+    a grade.
   </p>
 
   <Field label="Did any complications occur?">

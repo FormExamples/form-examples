@@ -61,7 +61,7 @@ message DiabetesPodiatryAssessmentGrade {
   DiabetesPodiatryAssessmentGradeLeftFootRiskEnum left_foot_risk = 7;  // VARCHAR(15)
   DiabetesPodiatryAssessmentGradeOverallRiskEnum overall_risk = 8;  // VARCHAR(15)
   DiabetesPodiatryAssessmentGradeReviewPathwayEnum review_pathway = 9;  // VARCHAR(30)
-  DiabetesPodiatryAssessmentGradeReferralEnum referral = 10;  // VARCHAR(25)
+  DiabetesPodiatryAssessmentGradeReferralEnum referral = 10;  // VARCHAR(30)
   int32 review_interval_months = 11;  // INTEGER
   DiabetesPodiatryAssessmentGradeStatusEnum status = 12;  // VARCHAR(15)
   string graded_at = 13;  // TIMESTAMPTZ — iso 8601

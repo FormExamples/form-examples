@@ -5,7 +5,7 @@
   "flagsArgs": [
     "state"
   ],
-  "note": "Realistic filled-in states in the MCAS-assessment scoring engine's shape. Graded on a symptom-burden score summing severity (0-3) across 20 symptoms in 5 organ systems, capped at 40, banded <=10 Minimal, 11-20 Mild, 21-30 Moderate, >30 Severe. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading.",
+  "note": "Realistic filled-in states in the MCAS-assessment scoring engine's shape. Graded on a symptom-burden score summing severity (0-3) across 20 symptoms in 5 organ systems, capped at 40 (the form's own total, not a published scale), banded <=10 Minimal, 11-20 Mild, 21-30 Moderate, >30 Severe. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading.",
   "personas": [
     {
       "name": "minimal",
@@ -29,12 +29,12 @@
             "frequency": "weekly"
           },
           "urticaria": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           },
           "angioedema": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           },
           "pruritus": {
             "severity": 1,
@@ -43,16 +43,16 @@
         },
         "gastrointestinalSymptoms": {
           "abdominalPain": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           },
           "nausea": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           },
           "diarrhea": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           },
           "bloating": {
             "severity": 1,
@@ -61,38 +61,38 @@
         },
         "cardiovascularSymptoms": {
           "tachycardia": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           },
           "hypotension": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           },
           "presyncope": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           },
           "syncope": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           }
         },
         "respiratorySymptoms": {
           "wheezing": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           },
           "dyspnea": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           },
           "nasalCongestion": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           },
           "throatTightening": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           }
         },
         "neurologicalSymptoms": {
@@ -101,12 +101,12 @@
             "frequency": "weekly"
           },
           "brainFog": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           },
           "dizziness": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           },
           "fatigue": {
             "severity": 2,
@@ -128,15 +128,16 @@
           "chromograninA": null
         },
         "currentTreatment": {
-          "antihistamines": "prn",
-          "mastCellStabilizers": "none",
-          "leukotrienInhibitors": "none",
-          "epinephrine": "none"
+          "antihistamines": "yes",
+          "mastCellStabilizers": "no",
+          "leukotrienInhibitors": "no",
+          "epinephrine": "no"
         }
       },
       "expected": {
         "symptomScore": 8,
         "mcasCategoryLabel": "Minimal",
+        "provisional": false,
         "organSystemsAffected": 3,
         "firedRules": [
           {
@@ -206,12 +207,12 @@
             "frequency": "weekly"
           },
           "angioedema": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           },
           "pruritus": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           }
         },
         "gastrointestinalSymptoms": {
@@ -228,8 +229,8 @@
             "frequency": "weekly"
           },
           "bloating": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           }
         },
         "cardiovascularSymptoms": {
@@ -238,40 +239,40 @@
             "frequency": "daily"
           },
           "hypotension": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           },
           "presyncope": {
             "severity": 1,
             "frequency": "weekly"
           },
           "syncope": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           }
         },
         "respiratorySymptoms": {
           "wheezing": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           },
           "dyspnea": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           },
           "nasalCongestion": {
             "severity": 2,
             "frequency": "daily"
           },
           "throatTightening": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           }
         },
         "neurologicalSymptoms": {
           "headache": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           },
           "brainFog": {
             "severity": 3,
@@ -301,15 +302,16 @@
           "chromograninA": null
         },
         "currentTreatment": {
-          "antihistamines": "daily-h1",
-          "mastCellStabilizers": "none",
-          "leukotrienInhibitors": "none",
-          "epinephrine": "prescribed"
+          "antihistamines": "yes",
+          "mastCellStabilizers": "no",
+          "leukotrienInhibitors": "no",
+          "epinephrine": "yes"
         }
       },
       "expected": {
         "symptomScore": 24,
         "mcasCategoryLabel": "Moderate",
+        "provisional": false,
         "organSystemsAffected": 5,
         "firedRules": [
           {
@@ -481,26 +483,26 @@
             "frequency": "daily"
           },
           "nasalCongestion": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           },
           "throatTightening": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           }
         },
         "neurologicalSymptoms": {
           "headache": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           },
           "brainFog": {
             "severity": 3,
             "frequency": "daily"
           },
           "dizziness": {
-            "severity": null,
-            "frequency": ""
+            "severity": 0,
+            "frequency": "never"
           },
           "fatigue": {
             "severity": 3,
@@ -522,15 +524,16 @@
           "chromograninA": null
         },
         "currentTreatment": {
-          "antihistamines": "daily-h1-h2",
-          "mastCellStabilizers": "cromolyn",
-          "leukotrienInhibitors": "montelukast",
-          "epinephrine": "prescribed"
+          "antihistamines": "yes",
+          "mastCellStabilizers": "yes",
+          "leukotrienInhibitors": "yes",
+          "epinephrine": "yes"
         }
       },
       "expected": {
         "symptomScore": 40,
         "mcasCategoryLabel": "Severe",
+        "provisional": false,
         "organSystemsAffected": 5,
         "firedRules": [
           {
@@ -671,6 +674,438 @@
             "id": "FLAG-MULTI-001",
             "category": "Multi-System Involvement",
             "message": "5 organ systems affected - meets criterion for multi-system mast cell activation",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "every-symptom-mild",
+      "description": "Hand-worked boundary: twenty severities of 1 total 20, the top of Mild; one more point is Moderate.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female"
+        },
+        "symptomOverview": {
+          "onsetDate": "",
+          "symptomDuration": "6-12-months",
+          "symptomFrequency": "occasional",
+          "qualityOfLife": "mildly-affected"
+        },
+        "dermatologicalSymptoms": {
+          "flushing": {
+            "severity": 1,
+            "frequency": "sometimes"
+          },
+          "urticaria": {
+            "severity": 1,
+            "frequency": "sometimes"
+          },
+          "angioedema": {
+            "severity": 1,
+            "frequency": "sometimes"
+          },
+          "pruritus": {
+            "severity": 1,
+            "frequency": "sometimes"
+          }
+        },
+        "gastrointestinalSymptoms": {
+          "abdominalPain": {
+            "severity": 1,
+            "frequency": "sometimes"
+          },
+          "nausea": {
+            "severity": 1,
+            "frequency": "sometimes"
+          },
+          "diarrhea": {
+            "severity": 1,
+            "frequency": "sometimes"
+          },
+          "bloating": {
+            "severity": 1,
+            "frequency": "sometimes"
+          }
+        },
+        "cardiovascularSymptoms": {
+          "tachycardia": {
+            "severity": 1,
+            "frequency": "sometimes"
+          },
+          "hypotension": {
+            "severity": 1,
+            "frequency": "sometimes"
+          },
+          "presyncope": {
+            "severity": 1,
+            "frequency": "sometimes"
+          },
+          "syncope": {
+            "severity": 1,
+            "frequency": "sometimes"
+          }
+        },
+        "respiratorySymptoms": {
+          "wheezing": {
+            "severity": 1,
+            "frequency": "sometimes"
+          },
+          "dyspnea": {
+            "severity": 1,
+            "frequency": "sometimes"
+          },
+          "nasalCongestion": {
+            "severity": 1,
+            "frequency": "sometimes"
+          },
+          "throatTightening": {
+            "severity": 1,
+            "frequency": "sometimes"
+          }
+        },
+        "neurologicalSymptoms": {
+          "headache": {
+            "severity": 1,
+            "frequency": "sometimes"
+          },
+          "brainFog": {
+            "severity": 1,
+            "frequency": "sometimes"
+          },
+          "dizziness": {
+            "severity": 1,
+            "frequency": "sometimes"
+          },
+          "fatigue": {
+            "severity": 1,
+            "frequency": "sometimes"
+          }
+        },
+        "triggersPatterns": {
+          "foodTriggers": "",
+          "environmentalTriggers": "",
+          "stressTriggers": "yes",
+          "exerciseTrigger": "",
+          "temperatureTrigger": "",
+          "medicationTriggers": ""
+        },
+        "laboratoryResults": {
+          "serumTryptase": 5.2,
+          "histamine": null,
+          "prostaglandinD2": null,
+          "chromograninA": null
+        },
+        "currentTreatment": {
+          "antihistamines": "yes",
+          "mastCellStabilizers": "no",
+          "leukotrienInhibitors": "no",
+          "epinephrine": "no"
+        }
+      },
+      "expected": {
+        "symptomScore": 20,
+        "mcasCategoryLabel": "Mild",
+        "provisional": false,
+        "organSystemsAffected": 5,
+        "firedRules": [
+          {
+            "id": "MCAS-DERM-FLUSHING",
+            "domain": "Dermatological",
+            "description": "Flushing: severity 1/3, frequency sometimes",
+            "score": 1
+          },
+          {
+            "id": "MCAS-DERM-URTICARIA",
+            "domain": "Dermatological",
+            "description": "Urticaria: severity 1/3, frequency sometimes",
+            "score": 1
+          },
+          {
+            "id": "MCAS-DERM-ANGIOEDEMA",
+            "domain": "Dermatological",
+            "description": "Angioedema: severity 1/3, frequency sometimes",
+            "score": 1
+          },
+          {
+            "id": "MCAS-DERM-PRURITUS",
+            "domain": "Dermatological",
+            "description": "Pruritus: severity 1/3, frequency sometimes",
+            "score": 1
+          },
+          {
+            "id": "MCAS-GI-ABDOMINAL-PAIN",
+            "domain": "Gastrointestinal",
+            "description": "Abdominal Pain: severity 1/3, frequency sometimes",
+            "score": 1
+          },
+          {
+            "id": "MCAS-GI-NAUSEA",
+            "domain": "Gastrointestinal",
+            "description": "Nausea: severity 1/3, frequency sometimes",
+            "score": 1
+          },
+          {
+            "id": "MCAS-GI-DIARRHEA",
+            "domain": "Gastrointestinal",
+            "description": "Diarrhea: severity 1/3, frequency sometimes",
+            "score": 1
+          },
+          {
+            "id": "MCAS-GI-BLOATING",
+            "domain": "Gastrointestinal",
+            "description": "Bloating: severity 1/3, frequency sometimes",
+            "score": 1
+          },
+          {
+            "id": "MCAS-CV-TACHYCARDIA",
+            "domain": "Cardiovascular",
+            "description": "Tachycardia: severity 1/3, frequency sometimes",
+            "score": 1
+          },
+          {
+            "id": "MCAS-CV-HYPOTENSION",
+            "domain": "Cardiovascular",
+            "description": "Hypotension: severity 1/3, frequency sometimes",
+            "score": 1
+          },
+          {
+            "id": "MCAS-CV-PRESYNCOPE",
+            "domain": "Cardiovascular",
+            "description": "Presyncope: severity 1/3, frequency sometimes",
+            "score": 1
+          },
+          {
+            "id": "MCAS-CV-SYNCOPE",
+            "domain": "Cardiovascular",
+            "description": "Syncope: severity 1/3, frequency sometimes",
+            "score": 1
+          },
+          {
+            "id": "MCAS-RESP-WHEEZING",
+            "domain": "Respiratory",
+            "description": "Wheezing: severity 1/3, frequency sometimes",
+            "score": 1
+          },
+          {
+            "id": "MCAS-RESP-DYSPNEA",
+            "domain": "Respiratory",
+            "description": "Dyspnea: severity 1/3, frequency sometimes",
+            "score": 1
+          },
+          {
+            "id": "MCAS-RESP-NASAL-CONGESTION",
+            "domain": "Respiratory",
+            "description": "Nasal Congestion: severity 1/3, frequency sometimes",
+            "score": 1
+          },
+          {
+            "id": "MCAS-RESP-THROAT-TIGHTENING",
+            "domain": "Respiratory",
+            "description": "Throat Tightening: severity 1/3, frequency sometimes",
+            "score": 1
+          },
+          {
+            "id": "MCAS-NEURO-HEADACHE",
+            "domain": "Neurological",
+            "description": "Headache: severity 1/3, frequency sometimes",
+            "score": 1
+          },
+          {
+            "id": "MCAS-NEURO-BRAIN-FOG",
+            "domain": "Neurological",
+            "description": "Brain Fog: severity 1/3, frequency sometimes",
+            "score": 1
+          },
+          {
+            "id": "MCAS-NEURO-DIZZINESS",
+            "domain": "Neurological",
+            "description": "Dizziness: severity 1/3, frequency sometimes",
+            "score": 1
+          },
+          {
+            "id": "MCAS-NEURO-FATIGUE",
+            "domain": "Neurological",
+            "description": "Fatigue: severity 1/3, frequency sometimes",
+            "score": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-EPI-001",
+            "category": "No Epinephrine",
+            "message": "Patient has cardiovascular or respiratory symptoms but no epinephrine auto-injector prescribed - consider prescribing",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-MULTI-001",
+            "category": "Multi-System Involvement",
+            "message": "5 organ systems affected - meets criterion for multi-system mast cell activation",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "part-answered",
+      "description": "Skin and gut sections answered, total 5; twelve severities are blank, so no category is given.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female"
+        },
+        "symptomOverview": {
+          "onsetDate": "",
+          "symptomDuration": "6-12-months",
+          "symptomFrequency": "occasional",
+          "qualityOfLife": "mildly-affected"
+        },
+        "dermatologicalSymptoms": {
+          "flushing": {
+            "severity": 2,
+            "frequency": "often"
+          },
+          "urticaria": {
+            "severity": 0,
+            "frequency": "never"
+          },
+          "angioedema": {
+            "severity": 0,
+            "frequency": "never"
+          },
+          "pruritus": {
+            "severity": 1,
+            "frequency": "often"
+          }
+        },
+        "gastrointestinalSymptoms": {
+          "abdominalPain": {
+            "severity": 2,
+            "frequency": "often"
+          },
+          "nausea": {
+            "severity": 0,
+            "frequency": "never"
+          },
+          "diarrhea": {
+            "severity": 0,
+            "frequency": "never"
+          },
+          "bloating": {
+            "severity": 0,
+            "frequency": "never"
+          }
+        },
+        "cardiovascularSymptoms": {
+          "tachycardia": {
+            "severity": null,
+            "frequency": ""
+          },
+          "hypotension": {
+            "severity": null,
+            "frequency": ""
+          },
+          "presyncope": {
+            "severity": null,
+            "frequency": ""
+          },
+          "syncope": {
+            "severity": null,
+            "frequency": ""
+          }
+        },
+        "respiratorySymptoms": {
+          "wheezing": {
+            "severity": null,
+            "frequency": ""
+          },
+          "dyspnea": {
+            "severity": null,
+            "frequency": ""
+          },
+          "nasalCongestion": {
+            "severity": null,
+            "frequency": ""
+          },
+          "throatTightening": {
+            "severity": null,
+            "frequency": ""
+          }
+        },
+        "neurologicalSymptoms": {
+          "headache": {
+            "severity": null,
+            "frequency": ""
+          },
+          "brainFog": {
+            "severity": null,
+            "frequency": ""
+          },
+          "dizziness": {
+            "severity": null,
+            "frequency": ""
+          },
+          "fatigue": {
+            "severity": null,
+            "frequency": ""
+          }
+        },
+        "triggersPatterns": {
+          "foodTriggers": "",
+          "environmentalTriggers": "",
+          "stressTriggers": "yes",
+          "exerciseTrigger": "",
+          "temperatureTrigger": "",
+          "medicationTriggers": ""
+        },
+        "laboratoryResults": {
+          "serumTryptase": 5.2,
+          "histamine": null,
+          "prostaglandinD2": null,
+          "chromograninA": null
+        },
+        "currentTreatment": {
+          "antihistamines": "yes",
+          "mastCellStabilizers": "no",
+          "leukotrienInhibitors": "no",
+          "epinephrine": "no"
+        }
+      },
+      "expected": {
+        "symptomScore": null,
+        "mcasCategoryLabel": "",
+        "provisional": false,
+        "organSystemsAffected": 2,
+        "firedRules": [
+          {
+            "id": "MCAS-DERM-FLUSHING",
+            "domain": "Dermatological",
+            "description": "Flushing: severity 2/3, frequency often",
+            "score": 2
+          },
+          {
+            "id": "MCAS-DERM-PRURITUS",
+            "domain": "Dermatological",
+            "description": "Pruritus: severity 1/3, frequency often",
+            "score": 1
+          },
+          {
+            "id": "MCAS-GI-ABDOMINAL-PAIN",
+            "domain": "Gastrointestinal",
+            "description": "Abdominal Pain: severity 2/3, frequency often",
+            "score": 2
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "12 of 20 symptom severities not yet answered - \"Minimal\" is not given until all are answered",
             "priority": "medium"
           }
         ]

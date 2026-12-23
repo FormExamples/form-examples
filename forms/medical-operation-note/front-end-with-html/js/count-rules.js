@@ -1,71 +1,69 @@
-// Swab / needle / instrument count rules. Mirrors the SvelteKit
-// `src/lib/engine/count-rules.ts`. Pure functions.
-//
-// Any unresolved discrepancy raises composite risk to at least
-// High-risk (the canonical scoring table); a declared retained item is
-// handled in `never-event-rules.js` and pushes the grade to Critical.
-
-const COUNT_CHECKS = [
+export const COUNT_CHECKS = [
   {
     id: 'swab',
     label: 'Swab count',
-    firstField: 'swabCountFirst',
-    finalField: 'swabCountFinal',
-    agreedField: 'swabCountAgreed'
+    first: (d) => d.safety.swabCountFirst,
+    final: (d) => d.safety.swabCountFinal,
+    agreed: (d) => d.safety.swabCountAgreed
   },
   {
     id: 'needle',
     label: 'Needle count',
-    firstField: 'needleCountFirst',
-    finalField: 'needleCountFinal',
-    agreedField: 'needleCountAgreed'
+    first: (d) => d.safety.needleCountFirst,
+    final: (d) => d.safety.needleCountFinal,
+    agreed: (d) => d.safety.needleCountAgreed
   },
   {
     id: 'instrument',
     label: 'Instrument count',
-    firstField: 'instrumentCountFirst',
-    finalField: 'instrumentCountFinal',
-    agreedField: 'instrumentCountAgreed'
+    first: (d) => d.safety.instrumentCountFirst,
+    final: (d) => d.safety.instrumentCountFinal,
+    agreed: (d) => d.safety.instrumentCountAgreed
   }
 ];
 
-/** True when every entered count is explicitly agreed (or no counts entered). */
-function countsAgreed(data) {
-  for (const c of COUNT_CHECKS) {
-    const agreed = data.safety[c.agreedField];
-    if (agreed === 'no') return false;
+/**
+ * The state of one count. Numbers that differ are a discrepancy whatever "agreed"
+ * says; "explained" needs both an agreed count and a written resolution.
+ */
+export function countState(check, d) {
+  const agreed = check.agreed(d);
+  if (agreed === 'no') return 'disagreed';
+  const first = check.first(d);
+  const final = check.final(d);
+  if (first !== null && final !== null && first !== final) {
+    const resolved = agreed === 'yes' && d.safety.countDiscrepancyResolution.trim() !== '';
+    return resolved ? 'explained' : 'mismatch';
   }
-  return true;
+  return agreed === 'yes' ? 'agreed' : 'unconfirmed';
 }
 
-/** Compose count-related FiredRules. */
-function applyCountRules(data) {
+/** 'yes' only when all three counts are agreed; 'no' when any one is not. */
+export function countsAgreed(d) {
+  const states = COUNT_CHECKS.map((c) => countState(c, d));
+  if (states.some((s) => s === 'disagreed' || s === 'mismatch')) return 'no';
+  return states.some((s) => s === 'unconfirmed') ? '' : 'yes';
+}
+
+export function applyCountRules(d) {
   const fired = [];
   for (const c of COUNT_CHECKS) {
-    const first = data.safety[c.firstField];
-    const final = data.safety[c.finalField];
-    const agreed = data.safety[c.agreedField];
-
-    if (agreed === 'no') {
-      fired.push({
-        ruleId: `R-COUNT-${c.id}-disagreed`,
-        instrument: 'count',
-        grade: 'discrepancy',
-        category: 'count',
-        description: `${c.label} not agreed at sign-out (first=${first ?? '—'}, final=${final ?? '—'})`
-      });
-    } else if (first !== null && final !== null && Number(first) !== Number(final)) {
-      // Numeric mismatch even though "agreed" wasn't set to 'no'.
-      fired.push({
-        ruleId: `R-COUNT-${c.id}-mismatch`,
-        instrument: 'count',
-        grade: 'mismatch',
-        category: 'count',
-        description: `${c.label} numeric mismatch (first=${first}, final=${final})`
-      });
-    }
+    const state = countState(c, d);
+    if (state === 'agreed' || state === 'unconfirmed') continue;
+    const numbers = `first ${c.first(d) ?? 'not recorded'}, final ${c.final(d) ?? 'not recorded'}`;
+    const text = {
+      disagreed: `${c.label} not agreed at sign-out (${numbers})`,
+      mismatch: `${c.label} differs between first and final (${numbers})`,
+      explained: `${c.label} differed and was resolved (${numbers})`
+    }[state];
+    fired.push({
+      ruleId: `R-COUNT-${c.id}-${state}`,
+      instrument: 'counts',
+      grade: state,
+      band: state === 'explained' ? 'high-risk' : 'critical',
+      category: 'count',
+      description: text
+    });
   }
   return fired;
 }
-
-export { COUNT_CHECKS, countsAgreed, applyCountRules };

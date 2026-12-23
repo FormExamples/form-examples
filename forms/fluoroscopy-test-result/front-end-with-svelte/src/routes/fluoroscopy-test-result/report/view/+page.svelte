@@ -19,6 +19,7 @@
 
   const data = $derived(resultStore.data);
   const result = $derived(resultStore.result);
+  const incomplete = $derived(result?.flags.find((f) => f.flagId === 'F-INCOMPLETE-REPORT-001'));
 
   $effect(() => {
     if (!resultStore.result) {
@@ -92,6 +93,12 @@
       </Alert>
     {/if}
 
+    {#if incomplete}
+      <Alert type="warning" role="status" heading="Report incomplete" class="mb-6">
+        <p>{incomplete.description} Any result shown is provisional ("at least").</p>
+      </Alert>
+    {/if}
+
     <!-- Four-axis interpretation grade -->
     <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <div class="rounded-xl border border-gray-200 bg-white p-4 text-center">
@@ -127,9 +134,14 @@
 
     <div class="mb-6 rounded-xl border border-gray-200 bg-white p-6">
       <h2 class="mb-2 text-lg font-bold text-gray-900">Recommendation</h2>
-      <p class="text-sm text-gray-700">{result.recommendedAction}</p>
+      <p class="text-sm text-gray-700">
+        {result.recommendedAction || 'Incomplete: record the missing items first.'}
+      </p>
       <p class="mt-2 text-xs text-gray-500">
-        Overall recommendation: <span class="font-semibold">{result.recommendation}</span> · Graded
+        Overall recommendation: <span class="font-semibold">
+          {result.recommendation || 'Incomplete'}
+        </span>
+        · Graded
         {new Date(result.gradedAt).toLocaleString()}
       </p>
     </div>

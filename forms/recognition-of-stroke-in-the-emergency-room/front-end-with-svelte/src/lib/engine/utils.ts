@@ -6,10 +6,24 @@ export function bandLabel(band: Band): string {
     case 'stroke-likely':
       return 'Stroke likely (ROSIER > 0)';
     case 'stroke-unlikely':
-      return 'Stroke unlikely (ROSIER <= 0)';
+      return 'Stroke unlikely (ROSIER ≤ 0)';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Band for display, marked provisional while inputs are unanswered. */
+export function gradedBandLabel(band: Band, complete: boolean): string {
+  return band === 'stroke-likely' && !complete
+    ? 'Stroke likely (ROSIER > 0, provisional)'
+    : bandLabel(band);
+}
+
+/** Signed total for display. While inputs are unanswered it is a lower bound. */
+export function scoreLabel(score: number | null, complete: boolean): string {
+  if (score === null) return '—';
+  const text = score > 0 ? `+${score}` : String(score);
+  return complete ? text : `At least ${text}`;
 }
 
 /**
@@ -31,7 +45,8 @@ export function bandColor(band: Band): string {
  * Lily-token colour utility classes for a signed criterion point pill.
  * +1 (sign present) → warning; -1 (mimic present) → info; 0 → neutral.
  */
-export function pointColor(point: number): string {
+export function pointColor(point: number | null): string {
+  if (point === null) return 'bg-base-300 text-base-content border-base-300';
   if (point > 0) return 'bg-warning text-warning-content border-warning';
   if (point < 0) return 'bg-info text-info-content border-info';
   return 'bg-base-300 text-base-content border-base-300';
@@ -40,6 +55,12 @@ export function pointColor(point: number): string {
 /** Format a signed integer with an explicit sign, e.g. +1, 0, -1. */
 export function signed(n: number): string {
   return n > 0 ? `+${n}` : String(n);
+}
+
+/** Point readout for one criterion. */
+export function pointLabel(point: number | null): string {
+  if (point === null) return 'Not recorded';
+  return `${signed(point)} point ${point === 0 ? '(not present)' : '(present)'}`;
 }
 
 /** Lily-token colour utility classes for a flag priority. */

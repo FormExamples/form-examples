@@ -2122,11 +2122,27 @@ components:
           - reviewed
           - urgent
           description: 'Lifecycle status: draft, submitted, reviewed, or urgent.'
+        clinicalFrailtyScale:
+          type: string
+          enum:
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - '5'
+          - '6'
+          - '7'
+          - '8'
+          - '9'
+          - ''
+          description: Clinical Frailty Scale score, 1 to 9, as judged by the clinician. Empty when not
+            recorded.
       required:
       - createdAt
       - updatedAt
       - patientId
       - status
+      - clinicalFrailtyScale
       description: Gerontology assessment using the Clinical Frailty Scale. Parent entity for all assessment
         sections.
     AssessmentPolypharmacyReview:
@@ -2416,24 +2432,27 @@ components:
           format: uuid
           description: Foreign key to the assessment table.
         cfsScore:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: Clinical Frailty Scale score (1-9).
+          description: Clinical Frailty Scale score (1-9). Null while an answer it needs is missing.
         cfsCategory:
           type: string
           enum:
           - very-fit
-          - well
+          - fit
           - managing-well
-          - vulnerable
-          - mildly-frail
-          - moderately-frail
-          - severely-frail
-          - very-severely-frail
+          - living-with-very-mild-frailty
+          - living-with-mild-frailty
+          - living-with-moderate-frailty
+          - living-with-severe-frailty
+          - living-with-very-severe-frailty
           - terminally-ill
           - ''
-          description: 'CFS category: very-fit, well, managing-well, vulnerable, mildly-frail, moderately-frail,
-            severely-frail, very-severely-frail, terminally-ill, or empty string.'
+          description: 'CFS category, as named in version 2.0 of the scale: very-fit, fit, managing-well,
+            living-with-very-mild-frailty, living-with-mild-frailty, living-with-moderate-frailty, living-with-severe-frailty,
+            living-with-very-severe-frailty, terminally-ill, or empty string.'
         functionalDomainScore:
           type:
           - integer
@@ -2472,7 +2491,6 @@ components:
       - createdAt
       - updatedAt
       - assessmentId
-      - cfsScore
       - cfsCategory
       - gradedAt
       description: Computed Clinical Frailty Scale result. CFS 1 = Very fit, 4 = Vulnerable, 7 = Severely

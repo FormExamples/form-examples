@@ -21,6 +21,7 @@ import {
   scoreTriage
 } from './rules';
 import { detectFlags } from './flags';
+import { screenBand, unansweredFlag, unansweredQuestions } from './unanswered';
 
 /**
  * Derive an overall recommendation for the imaging vetting desk from the four
@@ -61,7 +62,9 @@ export function calculateGrade(data: NuclearMedicineRequest): GradingResult {
   const dose = radiationDoseBand(data.request.scanType);
   if (dose.firedRule) firedRules.push(dose.firedRule);
   const prep = scorePrepSafety(data, dose.band);
-  for (const r of prep.firedRules) firedRules.push(r);
+  const missing = unansweredQuestions(data);
+  const screen = screenBand(prep.band, prep.firedRules, missing);
+  for (const r of screen.firedRules) firedRules.push(r);
 
   // Axis C — completeness.
   const completeness = scoreCompleteness(data);
@@ -71,14 +74,23 @@ export function calculateGrade(data: NuclearMedicineRequest): GradingResult {
   const triage = scoreTriage(data);
   for (const r of triage.firedRules) firedRules.push(r);
 
-  const recommendation = deriveRecommendation(appr.band, prep.band, completeness.percent);
+  const derived = deriveRecommendation(appr.band, screen.band, completeness.percent);
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = appr.band === '';
+  const recommendation =
+    (derived === 'accept' || derived === 'redirect') && (open || screen.provisional || unscored)
+      ? 'query-referrer'
+      : derived;
 
   const flags = detectFlags(data, { radiationDoseBand: dose.band });
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore: appr.score,
     appropriatenessBand: appr.band,
-    prepSafetyBand: prep.band,
+    prepSafetyBand: screen.band,
+    provisional: screen.provisional,
     radiationDoseBand: dose.band,
     completenessPercent: completeness.percent,
     triageTier: triage.tier,

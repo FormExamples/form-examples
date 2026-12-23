@@ -285,6 +285,7 @@ CREATE TABLE blood_test_request.blood_test_request (
     -- Patient safety / access
     known_blood_borne_virus BOOLEAN NOT NULL DEFAULT FALSE,
     difficult_venous_access BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
 
     -- Requester / triage
     urgency VARCHAR(15) NOT NULL DEFAULT 'routine'
@@ -386,6 +387,8 @@ COMMENT ON COLUMN blood_test_request.blood_test_request.known_blood_borne_virus 
     'Whether the patient has a known blood-borne virus (handling precaution).';
 COMMENT ON COLUMN blood_test_request.blood_test_request.difficult_venous_access IS
     'Whether the patient has difficult venous access.';
+COMMENT ON COLUMN blood_test_request.blood_test_request.screen_complete IS
+    'Every question behind the pre-analytical band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN blood_test_request.blood_test_request.urgency IS
     'Requested triage urgency: routine, urgent, stat.';
 COMMENT ON COLUMN blood_test_request.blood_test_request.supervising_consultant IS
@@ -501,7 +504,7 @@ CREATE TABLE blood_test_request.blood_test_request_grade_rule (
 
     blood_test_request_grade_id UUID NOT NULL
         REFERENCES blood_test_request.blood_test_request_grade(id) ON DELETE CASCADE,
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     axis VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (axis IN ('appropriateness', 'preanalytical', 'completeness', 'triage', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

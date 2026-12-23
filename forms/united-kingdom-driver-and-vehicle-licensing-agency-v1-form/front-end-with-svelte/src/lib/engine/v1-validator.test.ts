@@ -242,8 +242,8 @@ describe('DVLA V1 flagged-issue detection', () => {
     const flags = detectFlaggedIssues(d);
     const urgent = flags.find((f) => f.id === 'V1-FLAG-EYE-001');
     expect(urgent).toBeDefined();
-    expect(urgent?.priority).toBe('urgent');
-    expect(flags[0].priority).toBe('urgent');
+    expect(urgent?.priority).toBe('critical');
+    expect(flags[0].priority).toBe('critical');
   });
 
   it('flags monocular vision without adaptation as HIGH', () => {
@@ -280,7 +280,7 @@ describe('DVLA V1 flagged-issue detection', () => {
     const flags = detectFlaggedIssues(d);
     const f = flags.find((x) => x.id === 'V1-FLAG-DV-002');
     expect(f).toBeDefined();
-    expect(f?.priority).toBe('urgent');
+    expect(f?.priority).toBe('critical');
   });
 
   it('flags bilateral glaucoma higher priority than unilateral', () => {
@@ -297,7 +297,7 @@ describe('DVLA V1 flagged-issue detection', () => {
     expect(fLeft?.priority).toBe('medium');
   });
 
-  it('sorts flags by priority (urgent > high > medium > low)', () => {
+  it('sorts flags by priority (critical > high > medium > low)', () => {
     const d = fullyCompletedAllNo();
     d.eyesightStandards.meetsStandard = 'no'; // urgent
     d.glaucoma.hasCondition = 'yes';
@@ -306,7 +306,7 @@ describe('DVLA V1 flagged-issue detection', () => {
     d.nightBlindness.whichEyes = 'both'; // medium
     d.recentContact.hadContact = 'no'; // low
     const flags = detectFlaggedIssues(d);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 } as const;
+    const order = { critical: 0, high: 1, medium: 2, low: 3 } as const;
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);

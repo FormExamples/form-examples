@@ -1,7 +1,8 @@
 import type { VitalSigns, NEWS2Result, NEWS2ParameterScore, NEWS2ClinicalResponse } from './types';
 
 function scoreRespiratoryRate(rr: number | null): NEWS2ParameterScore {
-  if (rr === null) return { parameter: 'Respiratory Rate', value: 'N/A', score: 0 };
+  if (rr === null || rr === undefined)
+    return { parameter: 'Respiratory Rate', value: 'N/A', score: null };
   let score: number;
   if (rr <= 8) score = 3;
   else if (rr <= 11) score = 1;
@@ -12,7 +13,8 @@ function scoreRespiratoryRate(rr: number | null): NEWS2ParameterScore {
 }
 
 function scoreOxygenSaturation(spo2: number | null): NEWS2ParameterScore {
-  if (spo2 === null) return { parameter: 'SpO2 (Scale 1)', value: 'N/A', score: 0 };
+  if (spo2 === null || spo2 === undefined)
+    return { parameter: 'SpO2 (Scale 1)', value: 'N/A', score: null };
   let score: number;
   if (spo2 <= 91) score = 3;
   else if (spo2 <= 93) score = 2;
@@ -22,7 +24,8 @@ function scoreOxygenSaturation(spo2: number | null): NEWS2ParameterScore {
 }
 
 function scoreSystolicBP(sbp: number | null): NEWS2ParameterScore {
-  if (sbp === null) return { parameter: 'Systolic BP', value: 'N/A', score: 0 };
+  if (sbp === null || sbp === undefined)
+    return { parameter: 'Systolic BP', value: 'N/A', score: null };
   let score: number;
   if (sbp <= 90) score = 3;
   else if (sbp <= 100) score = 2;
@@ -33,7 +36,7 @@ function scoreSystolicBP(sbp: number | null): NEWS2ParameterScore {
 }
 
 function scorePulse(hr: number | null): NEWS2ParameterScore {
-  if (hr === null) return { parameter: 'Pulse', value: 'N/A', score: 0 };
+  if (hr === null || hr === undefined) return { parameter: 'Pulse', value: 'N/A', score: null };
   let score: number;
   if (hr <= 40) score = 3;
   else if (hr <= 50) score = 1;
@@ -45,12 +48,14 @@ function scorePulse(hr: number | null): NEWS2ParameterScore {
 }
 
 function scoreConsciousness(level: string): NEWS2ParameterScore {
-  const score = level === 'alert' || level === '' ? 0 : 3;
-  return { parameter: 'Consciousness', value: level || 'N/A', score };
+  if (level === '' || level === undefined)
+    return { parameter: 'Consciousness', value: 'N/A', score: null };
+  return { parameter: 'Consciousness', value: level, score: level === 'alert' ? 0 : 3 };
 }
 
 function scoreTemperature(temp: number | null): NEWS2ParameterScore {
-  if (temp === null) return { parameter: 'Temperature', value: 'N/A', score: 0 };
+  if (temp === null || temp === undefined)
+    return { parameter: 'Temperature', value: 'N/A', score: null };
   let score: number;
   if (temp <= 35.0) score = 3;
   else if (temp <= 36.0) score = 1;
@@ -61,8 +66,11 @@ function scoreTemperature(temp: number | null): NEWS2ParameterScore {
 }
 
 function scoreSupplementalOxygen(supplemental: string): NEWS2ParameterScore {
-  const score = supplemental === 'yes' ? 2 : 0;
-  return { parameter: 'Supplemental O2', value: supplemental === 'yes' ? 'Yes' : 'No', score };
+  if (supplemental === '' || supplemental === undefined)
+    return { parameter: 'Supplemental O2', value: 'N/A', score: null };
+  return supplemental === 'yes'
+    ? { parameter: 'Supplemental O2', value: 'Yes', score: 2 }
+    : { parameter: 'Supplemental O2', value: 'No', score: 0 };
 }
 
 function determineClinicalResponse(
@@ -86,9 +94,22 @@ export function calculateNEWS2(vitals: VitalSigns): NEWS2Result {
     scoreSupplementalOxygen(vitals.supplementalOxygen)
   ];
 
-  const totalScore = parameterScores.reduce((sum, p) => sum + p.score, 0);
+  const complete = parameterScores.every((p) => p.score !== null);
+  // Every score is 0 or more, so while an observation is missing this is the
+  // lowest total still possible.
+  const lowestTotal = parameterScores.reduce((sum, p) => sum + (p.score ?? 0), 0);
   const hasAnySingleScore3 = parameterScores.some((p) => p.score === 3);
-  const clinicalResponse = determineClinicalResponse(totalScore, hasAnySingleScore3);
+  const lowestResponse = determineClinicalResponse(lowestTotal, hasAnySingleScore3);
 
-  return { totalScore, parameterScores, clinicalResponse, hasAnySingleScore3 };
+  // An unrecorded observation is not a normal one: "low" is given only for a full
+  // set. A response the recorded observations already call for is kept.
+  const withheld = !complete && lowestResponse === 'low';
+
+  return {
+    totalScore: withheld ? null : lowestTotal,
+    parameterScores,
+    clinicalResponse: withheld ? '' : lowestResponse,
+    hasAnySingleScore3,
+    complete
+  };
 }

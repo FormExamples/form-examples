@@ -1,4 +1,4 @@
-<!ELEMENT eye_vision_test_request (id,created_at,updated_at,deleted_at,patient_id,clinician_id,status,site_name,setting,referral_date,requested_by_date,test_type,laterality,primary_indication,clinical_question,relevant_history,symptom_reduced_vision,symptom_sudden_loss,symptom_flashes_floaters,symptom_eye_pain,symptom_red_eye,diabetes,known_glaucoma,urgency,supervising_consultant,requester_contact,notes)>
+<!ELEMENT eye_vision_test_request (id,created_at,updated_at,deleted_at,patient_id,clinician_id,status,site_name,setting,referral_date,requested_by_date,test_type,laterality,primary_indication,clinical_question,relevant_history,symptom_reduced_vision,symptom_sudden_loss,symptom_flashes_floaters,symptom_eye_pain,symptom_red_eye,diabetes,known_glaucoma,screen_complete,urgency,supervising_consultant,requester_contact,notes)>
 <!ATTLIST eye_vision_test_request xmlns CDATA #FIXED "https://formexamples.github.io/eye-vision-test-request/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -23,6 +23,7 @@
 <!ELEMENT symptom_red_eye (#PCDATA)>
 <!ELEMENT diabetes (#PCDATA)>
 <!ELEMENT known_glaucoma (#PCDATA)>
+<!ELEMENT screen_complete (#PCDATA)>
 <!ELEMENT urgency (#PCDATA)>
 <!ELEMENT supervising_consultant (#PCDATA)>
 <!ELEMENT requester_contact (#PCDATA)>

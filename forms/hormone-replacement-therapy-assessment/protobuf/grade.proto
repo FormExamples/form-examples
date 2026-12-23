@@ -7,17 +7,20 @@ package form_examples.hormone_replacement_therapy_assessment;
 
 enum GradeOverallSeverityEnum {
   OVERALLSEVERITY_UNSPECIFIED = 0;
-  OVERALLSEVERITY_NONE = 1;  // none
-  OVERALLSEVERITY_MILD = 2;  // mild
-  OVERALLSEVERITY_MODERATE = 3;  // moderate
-  OVERALLSEVERITY_SEVERE = 4;  // severe
+  OVERALLSEVERITY_NO_MINIMAL = 1;  // No/Minimal
+  OVERALLSEVERITY_MILD = 2;  // Mild
+  OVERALLSEVERITY_MODERATE = 3;  // Moderate
+  OVERALLSEVERITY_SEVERE = 4;  // Severe
 }
 
 enum GradeHrtEligibilityEnum {
   HRTELIGIBILITY_UNSPECIFIED = 0;
-  HRTELIGIBILITY_ELIGIBLE = 1;  // eligible
-  HRTELIGIBILITY_ELIGIBLE_WITH_CAUTION = 2;  // eligible-with-caution
-  HRTELIGIBILITY_CONTRAINDICATED = 3;  // contraindicated
+  HRTELIGIBILITY_FAVOURABLE = 1;  // Favourable
+  HRTELIGIBILITY_ACCEPTABLE = 2;  // Acceptable
+  HRTELIGIBILITY_CAUTIOUS = 3;  // Cautious
+  HRTELIGIBILITY_CONTRAINDICATED = 4;  // Contraindicated
+  HRTELIGIBILITY_ELIGIBLE = 5;  // eligible
+  HRTELIGIBILITY_ELIGIBLE_WITH_CAUTION = 6;  // eligible-with-caution
 }
 
 message Grade {
@@ -31,6 +34,6 @@ message Grade {
   int32 psychological_subscale_score = 8;  // INTEGER
   int32 urogenital_subscale_score = 9;  // INTEGER
   GradeOverallSeverityEnum overall_severity = 10;  // VARCHAR(15)
-  GradeHrtEligibilityEnum hrt_eligibility = 11;  // VARCHAR(20)
+  GradeHrtEligibilityEnum hrt_eligibility = 11;  // VARCHAR(25)
   string graded_at = 12;  // TIMESTAMPTZ — iso 8601
 }

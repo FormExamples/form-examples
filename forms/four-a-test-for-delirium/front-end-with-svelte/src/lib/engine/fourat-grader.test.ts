@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateFourATGrade } from './fourat-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { fouratRules } from './fourat-rules';
+import { interpretationBandDisplay, scoreDisplay } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -123,10 +124,42 @@ describe('4AT grading engine', () => {
     expect(r.interpretationBand).toBe('possibleDelirium');
   });
 
-  it('an unanswered assessment contributes 0 points and is unlikely', () => {
+  it('withholds the total and band for a blank form', () => {
     const r = calculateFourATGrade(createDefaultAssessment());
-    expect(r.totalScore).toBe(0);
-    expect(r.interpretationBand).toBe('unlikely');
+    expect(r.item1Score).toBeNull();
+    expect(r.totalScore).toBeNull();
+    expect(r.interpretationBand).toBe('');
+    expect(scoreDisplay(r)).toBe('Incomplete');
+    expect(interpretationBandDisplay(r)).toBe('Incomplete');
+  });
+
+  it('shows possible delirium at once when one answer reaches 4', () => {
+    const d = createDefaultAssessment();
+    d.item1.alertness = 'abnormal';
+    const r = calculateFourATGrade(d);
+    expect(r.totalScore).toBeNull();
+    expect(r.interpretationBand).toBe('possibleDelirium');
+    expect(r.provisional).toBe(false);
+    expect(scoreDisplay(r)).toBe('At least 4 of 12');
+  });
+
+  it('marks 1-3 points provisional while item 4 is unanswered', () => {
+    const d = createNegativePatient();
+    d.item2.amt4 = 'twoOrMoreOrUntestable';
+    d.item4.acuteChange = '';
+    const r = calculateFourATGrade(d);
+    expect(r.interpretationBand).toBe('possibleCognitiveImpairment');
+    expect(r.provisional).toBe(true);
+    expect(r.flaggedIssues.some((f) => f.id === 'F-INCOMPLETE-ACUTE-CHANGE-001')).toBe(true);
+  });
+
+  it('gives a drowsy, untestable patient 4 points from items 2 and 3 alone', () => {
+    const d = createNegativePatient();
+    d.item2.amt4 = 'twoOrMoreOrUntestable';
+    d.item3.attentionMonths = 'untestable';
+    const r = calculateFourATGrade(d);
+    expect(r.totalScore).toBe(4);
+    expect(r.interpretationBand).toBe('possibleDelirium');
   });
 
   it('all rule IDs are unique', () => {

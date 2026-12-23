@@ -6,7 +6,7 @@ import type {
   FiredRule,
   GradingResult
 } from './types';
-import { responderRules } from './responder-rules';
+import { missingFitnessAnswers, responderRules } from './responder-rules';
 import { detectAdditionalFlags } from './flagged-issues';
 import { aggregateCompetency } from './utils';
 
@@ -40,10 +40,21 @@ export function calculateResponderGrade(data: AssessmentData): GradingResult {
   const overallCompetency = deriveOverallCompetency(domainLevels);
 
   // Determine overall fitness decision
-  const overallFitness = deriveOverallFitness(data, firedRules, overallCompetency);
+  const complete = missingFitnessAnswers(data).length === 0;
+  const overallFitness = deriveOverallFitness(data, firedRules, overallCompetency, complete);
 
   // Determine overall risk from worst fired rule grade
-  const overallRisk = deriveOverallRisk(firedRules, overallCompetency);
+  const overallRisk = deriveOverallRisk(firedRules, overallCompetency, complete);
+
+  // The assessor's own decision stands; a derived one can still get worse.
+  const provisional = {
+    competency: !complete && overallCompetency === 'developing',
+    fitness:
+      !complete &&
+      data.fitnessDecision.overallFitness === '' &&
+      (overallFitness === 'fit-with-restrictions' || overallFitness === 'temporarily-unfit'),
+    risk: !complete && (overallRisk === 'moderate' || overallRisk === 'high')
+  };
 
   const additionalFlags = detectAdditionalFlags(data);
 
@@ -51,6 +62,7 @@ export function calculateResponderGrade(data: AssessmentData): GradingResult {
     overallCompetency,
     overallFitness,
     overallRisk,
+    provisional,
     domainLevels,
     firedRules,
     additionalFlags,
@@ -100,16 +112,15 @@ function deriveDomainLevels(data: AssessmentData): GradingResult['domainLevels']
 
 /** Derive overall competency from the worst domain level. */
 function deriveOverallCompetency(domainLevels: GradingResult['domainLevels']): CompetencyLevel {
-  const levels = Object.values(domainLevels).filter((l): l is CompetencyLevel => l !== '');
-  if (levels.length === 0) return '';
-  return aggregateCompetency(levels);
+  return aggregateCompetency(Object.values(domainLevels));
 }
 
 /** Derive overall fitness decision. */
 function deriveOverallFitness(
   data: AssessmentData,
   firedRules: FiredRule[],
-  overallCompetency: CompetencyLevel
+  overallCompetency: CompetencyLevel,
+  complete: boolean
 ): FitnessDecision {
   // If assessor has already set a decision, use it
   if (data.fitnessDecision.overallFitness !== '') {
@@ -128,16 +139,20 @@ function deriveOverallFitness(
   // Any grade 2 rule or developing = fit with restrictions
   if (maxGrade >= 2 || overallCompetency === 'developing') return 'fit-with-restrictions';
 
-  // Otherwise = fit for duty
-  return 'fit-for-duty';
+  // Otherwise = fit for duty, once every check has been answered
+  return complete ? 'fit-for-duty' : '';
 }
 
 /** Derive overall risk from fired rules and competency. */
-function deriveOverallRisk(firedRules: FiredRule[], overallCompetency: CompetencyLevel): RiskLevel {
+function deriveOverallRisk(
+  firedRules: FiredRule[],
+  overallCompetency: CompetencyLevel,
+  complete: boolean
+): RiskLevel {
   const maxGrade = firedRules.length > 0 ? Math.max(...firedRules.map((r) => r.grade)) : 0;
 
   if (maxGrade >= 4 || overallCompetency === 'not-competent') return 'critical';
   if (maxGrade >= 3) return 'high';
   if (maxGrade >= 2 || overallCompetency === 'developing') return 'moderate';
-  return 'low';
+  return complete ? 'low' : '';
 }

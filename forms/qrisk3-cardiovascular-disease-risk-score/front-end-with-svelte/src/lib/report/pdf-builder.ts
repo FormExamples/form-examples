@@ -1,7 +1,9 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  riskBandLabel,
+  inputStatusLabel,
+  nextStepText,
+  RESULT_TEXT,
   priorityLabel,
   careSettingLabel,
   clinicianRoleLabel,
@@ -20,14 +22,12 @@ export function buildPdfDocument(
 ): TDocumentDefinitions {
   const id = data.identification;
   const cm = data.cardiometabolic;
-  const riskText =
-    result.tenYearRiskPercent === null ? 'Not computable' : `${result.tenYearRiskPercent}%`;
 
   return {
     pageSize: 'A4',
     pageMargins: [40, 60, 40, 60],
     header: {
-      text: 'QRISK3 CARDIOVASCULAR DISEASE RISK REPORT (REPRESENTATIVE MODEL)',
+      text: 'QRISK3 INPUT RECORD',
       alignment: 'center',
       margin: [0, 20, 0, 0],
       fontSize: 9,
@@ -35,7 +35,7 @@ export function buildPdfDocument(
       bold: true
     },
     footer: (currentPage: number, pageCount: number) => ({
-      text: `Page ${currentPage} of ${pageCount} | Generated ${new Date(result.timestamp).toLocaleString()} | Representative model — not for clinical use`,
+      text: `Page ${currentPage} of ${pageCount} | Generated ${new Date(result.timestamp).toLocaleString()} | QRISK3 result not calculated by this form`,
       alignment: 'center',
       margin: [0, 20, 0, 0],
       fontSize: 8,
@@ -43,21 +43,21 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `10-year CVD risk: ${riskText}`,
-        fontSize: 24,
+        text: `QRISK3 10-year risk: ${RESULT_TEXT}`,
+        fontSize: 18,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: riskBandLabel(result.riskBand),
+        text: inputStatusLabel(result.inputStatus),
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
         margin: [0, 0, 0, 4] as [number, number, number, number]
       },
       {
-        text: result.heartAge !== null ? `Estimated heart age: ${result.heartAge} years` : ' ',
+        text: nextStepText(result),
         fontSize: 11,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -99,7 +99,7 @@ export function buildPdfDocument(
             [
               field(
                 'Townsend score',
-                id.townsendScore !== null ? `${id.townsendScore}` : 'Not recorded (cohort mean)'
+                id.townsendScore !== null ? `${id.townsendScore}` : 'Not recorded'
               ),
               field('Postcode', id.postcode || 'N/A')
             ]
@@ -150,36 +150,25 @@ export function buildPdfDocument(
         margin: [0, 0, 0, 16] as [number, number, number, number]
       },
 
-      ...(result.contributions.length > 0
-        ? [
-            sectionHeader('Weighted contributions'),
-            {
-              table: {
-                headerRows: 1,
-                widths: ['*', 'auto', 'auto'],
-                body: [
-                  [
-                    { text: 'Factor', bold: true, fontSize: 9 },
-                    { text: 'Value', bold: true, fontSize: 9 },
-                    { text: 'Weight', bold: true, fontSize: 9 }
-                  ],
-                  ...result.contributions.map((c) => [
-                    { text: c.factor, fontSize: 9 },
-                    { text: c.value, fontSize: 9 },
-                    { text: c.weight.toFixed(3), fontSize: 9 }
-                  ]),
-                  [
-                    { text: 'Linear predictor', bold: true, fontSize: 9 },
-                    { text: '', fontSize: 9 },
-                    { text: result.linearPredictor.toFixed(3), bold: true, fontSize: 9 }
-                  ]
-                ]
-              },
-              layout: 'lightHorizontalLines',
-              margin: [0, 0, 0, 16] as [number, number, number, number]
-            }
+      sectionHeader('Recorded inputs'),
+      {
+        table: {
+          headerRows: 1,
+          widths: ['*', 'auto'],
+          body: [
+            [
+              { text: 'Input', bold: true, fontSize: 9 },
+              { text: 'Recorded value', bold: true, fontSize: 9 }
+            ],
+            ...result.inputs.map((i) => [
+              { text: i.factor, fontSize: 9 },
+              { text: i.value || 'Not recorded', fontSize: 9 }
+            ])
           ]
-        : []),
+        },
+        layout: 'lightHorizontalLines',
+        margin: [0, 0, 0, 16] as [number, number, number, number]
+      },
 
       ...(result.flaggedIssues.length > 0
         ? [

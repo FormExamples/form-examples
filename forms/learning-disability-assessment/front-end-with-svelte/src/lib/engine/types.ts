@@ -186,12 +186,17 @@ export interface AdditionalFlag {
   id: string;
   category: string;
   message: string;
-  priority: 'urgent' | 'high' | 'medium' | 'low';
+  priority: 'critical' | 'high' | 'medium' | 'low';
 }
 
 export interface GradingResult {
-  adaptiveScore: number;
+  /** Mean support score 0-3, or null until all 10 items are answered. */
+  adaptiveScore: number | null;
+  /** Lowest mean still possible: an unanswered item counts as 0. */
+  minimumScore: number;
   severityCategory: SeverityCategory;
+  /** True while a missing item could still raise the severity. */
+  provisional: boolean;
   answeredCount: number;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];

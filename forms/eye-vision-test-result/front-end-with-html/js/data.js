@@ -43,6 +43,18 @@ const sampleReports = [
     abnormalitySeverity: 'major',
     followUpUrgency: 'critical-alert',
     reportCompletenessPercent: 40,
+    flagCount: 4
+  },
+  {
+    id: 'EYE-2026-0004',
+    patientName: 'David Müller',
+    testType: 'fundus-examination',
+    reportStatus: 'preliminary',
+    reportedDate: '2026-08-20',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
+    reportCompletenessPercent: 60,
     flagCount: 3
   }
 ];

@@ -1,22 +1,24 @@
-import type { AssessmentData, FiredRule, SeverityCategory } from './types';
+// Clinical-summary rules for the PCL-5, fired from the graded result.
+//
+// PCL-001: the total is at or above the provisional PTSD cut-off (33)
+// PCL-002: the DSM-5 symptom pattern is met
 
-/**
- * Rules that fire based on the computed PCL-5 result.
- */
+import type { CutOffCategory, FiredRule } from './types';
+
 export function detectFiredRules(
-  _data: AssessmentData,
-  total: number,
-  category: SeverityCategory,
-  probableDsm5: boolean
+  answeredTotal: number,
+  category: CutOffCategory,
+  provisional: boolean,
+  probableDsm5: boolean | null
 ): FiredRule[] {
   const firedRules: FiredRule[] = [];
 
-  if (total >= 33) {
+  if (category === 'At or above cut-off') {
     firedRules.push({
       id: 'PCL-001',
       category: 'Provisional PTSD cut-off',
-      description: `Total score ${total} meets or exceeds the provisional PTSD cut-off of 33`,
-      severity: total >= 38 ? 'high' : 'medium'
+      description: `${provisional ? 'The items answered so far total' : 'Total score'} ${answeredTotal}, at or above the provisional PTSD cut-off of 33.`,
+      severity: 'high'
     });
   }
 
@@ -25,17 +27,8 @@ export function detectFiredRules(
       id: 'PCL-002',
       category: 'DSM-5 symptom pattern',
       description:
-        'Symptom pattern meets DSM-5 criteria for probable PTSD (B ≥ 1, C ≥ 1, D ≥ 2, E ≥ 2 items rated ≥ 2)',
+        'Symptom pattern meets the DSM-5 rule for a provisional PTSD diagnosis (B ≥ 1, C ≥ 1, D ≥ 2, E ≥ 2 items rated ≥ 2).',
       severity: 'high'
-    });
-  }
-
-  if (category === 'Severe') {
-    firedRules.push({
-      id: 'PCL-003',
-      category: 'Severe symptom burden',
-      description: 'Total score ≥ 38 indicates clinically significant PTSD',
-      severity: 'critical'
     });
   }
 

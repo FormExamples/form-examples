@@ -45,7 +45,7 @@
           {
             "id": "R-CORRECTION-01",
             "instrument": "correction",
-            "band": "unknown",
+            "band": "",
             "category": "correction",
             "description": "Corrected calcium = 2.3 + 0.02 × (40 − 40) = 2.3 mmol/L"
           },
@@ -97,7 +97,7 @@
           {
             "id": "R-CORRECTION-01",
             "instrument": "correction",
-            "band": "unknown",
+            "band": "",
             "category": "correction",
             "description": "Corrected calcium = 1.95 + 0.02 × (40 − 30) = 2.15 mmol/L"
           },
@@ -157,7 +157,7 @@
           {
             "id": "R-CORRECTION-01",
             "instrument": "correction",
-            "band": "unknown",
+            "band": "",
             "category": "correction",
             "description": "Corrected calcium = 1.6 + 0.02 × (40 − 40) = 1.6 mmol/L"
           },
@@ -224,7 +224,7 @@
           {
             "id": "R-CORRECTION-01",
             "instrument": "correction",
-            "band": "unknown",
+            "band": "",
             "category": "correction",
             "description": "Corrected calcium = 2.7 + 0.02 × (40 − 40) = 2.7 mmol/L"
           },
@@ -284,7 +284,7 @@
           {
             "id": "R-CORRECTION-01",
             "instrument": "correction",
-            "band": "unknown",
+            "band": "",
             "category": "correction",
             "description": "Corrected calcium = 3.2 + 0.02 × (40 − 40) = 3.2 mmol/L"
           },
@@ -323,7 +323,7 @@
     },
     {
       "name": "incomplete-missing-albumin",
-      "description": "Laboratory result pending: total calcium back but albumin not yet resulted — the correction cannot be applied and the classification is unknown, not assumed normal.",
+      "description": "Laboratory result pending: total calcium back but albumin not yet resulted — the correction cannot be applied and the classification is withheld, not assumed normal.",
       "state": {
         "context": {
           "clinicianName": "",
@@ -353,17 +353,181 @@
       "expected": {
         "correctedCalcium": null,
         "correctedCalciumRaw": null,
-        "classification": "unknown",
+        "classification": "",
         "firedRules": [
           {
             "id": "R-CORRECTION-INCOMPLETE-01",
             "instrument": "correction",
-            "band": "unknown",
+            "band": "",
             "category": "missing-input",
             "description": "Correction not computed — total calcium and/or albumin is missing"
           }
         ],
         "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-DATA-001",
+            "category": "incomplete-data",
+            "priority": "low",
+            "description": "Missing input(s): serum albumin — no corrected calcium can be computed",
+            "suggestedAction": "Record the measured total calcium and serum albumin, then re-calculate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "worked-example-low-albumin",
+      "description": "The specification's worked example, checked by hand: 2.30 + 0.02 × (40 − 28) = 2.54 mmol/L, normal.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr Elena Vasquez",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-06-24T09:00",
+          "careSetting": "general-practice",
+          "sampleReference": "GP-44201"
+        },
+        "identification": {
+          "patientIdentifier": "GP-100221",
+          "ageBand": "40-64",
+          "sex": "female"
+        },
+        "calcium": {
+          "totalCalcium": 2.3
+        },
+        "albumin": {
+          "albumin": 28
+        },
+        "symptoms": {
+          "symptomatic": "no"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "correctedCalcium": 2.54,
+        "correctedCalciumRaw": 2.54,
+        "classification": "normal",
+        "firedRules": [
+          {
+            "id": "R-CORRECTION-01",
+            "instrument": "correction",
+            "band": "",
+            "category": "correction",
+            "description": "Corrected calcium = 2.3 + 0.02 × (40 − 28) = 2.54 mmol/L"
+          },
+          {
+            "id": "R-CLASSIFY-NORMAL-01",
+            "instrument": "classification",
+            "band": "normal",
+            "category": "reference-range",
+            "description": "Corrected calcium within 2.20–2.60 mmol/L — normal adult reference range"
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "exactly-at-lower-limit",
+      "description": "Worked by hand: 1.90 + 0.02 × (40 − 25) = 2.20 mmol/L, the inclusive lower limit, so normal.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr Elena Vasquez",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-06-24T09:00",
+          "careSetting": "general-practice",
+          "sampleReference": "GP-44201"
+        },
+        "identification": {
+          "patientIdentifier": "GP-100221",
+          "ageBand": "40-64",
+          "sex": "female"
+        },
+        "calcium": {
+          "totalCalcium": 1.9
+        },
+        "albumin": {
+          "albumin": 25
+        },
+        "symptoms": {
+          "symptomatic": "no"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "correctedCalcium": 2.2,
+        "correctedCalciumRaw": 2.2,
+        "classification": "normal",
+        "firedRules": [
+          {
+            "id": "R-CORRECTION-01",
+            "instrument": "correction",
+            "band": "",
+            "category": "correction",
+            "description": "Corrected calcium = 1.9 + 0.02 × (40 − 25) = 2.2 mmol/L"
+          },
+          {
+            "id": "R-CLASSIFY-NORMAL-01",
+            "instrument": "classification",
+            "band": "normal",
+            "category": "reference-range",
+            "description": "Corrected calcium within 2.20–2.60 mmol/L — normal adult reference range"
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "partly-answered-extreme-total",
+      "description": "Total calcium 3.10 mmol/L with the albumin still pending: no classification, but the extreme total is flagged at once.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "laboratory-staff",
+          "assessedAt": "",
+          "careSetting": "laboratory",
+          "sampleReference": "LB-44701"
+        },
+        "identification": {
+          "patientIdentifier": "LB-100822",
+          "ageBand": "40-64",
+          "sex": "unknown"
+        },
+        "calcium": {
+          "totalCalcium": 3.1
+        },
+        "albumin": {
+          "albumin": null
+        },
+        "symptoms": {
+          "symptomatic": ""
+        },
+        "note": {
+          "clinicalNote": "Albumin pending, will re-run once available"
+        }
+      },
+      "expected": {
+        "correctedCalcium": null,
+        "correctedCalciumRaw": null,
+        "classification": "",
+        "firedRules": [
+          {
+            "id": "R-CORRECTION-INCOMPLETE-01",
+            "instrument": "correction",
+            "band": "",
+            "category": "missing-input",
+            "description": "Correction not computed — total calcium and/or albumin is missing"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-UNCORRECTED-CALCIUM-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Total calcium 3.10 mmol/L, not corrected for albumin, is at or above 3.0 mmol/L",
+            "suggestedAction": "Seek urgent review. Obtain the serum albumin or a measured ionised calcium without delay."
+          },
           {
             "id": "F-INCOMPLETE-DATA-001",
             "category": "incomplete-data",

@@ -418,6 +418,9 @@ components:
         known_glaucoma:
           type: boolean
           description: Whether the patient has known or treated glaucoma.
+        screen_complete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not apply.
         urgency:
           type: string
           enum:
@@ -458,6 +461,7 @@ components:
         - symptom_red_eye
         - diabetes
         - known_glaucoma
+        - screen_complete
         - urgency
         - supervising_consultant
         - requester_contact

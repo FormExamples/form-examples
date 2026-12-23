@@ -134,11 +134,12 @@
  * @property {YesNo} osaScreenSnoring
  * @property {YesNo} osaScreenTired
  * @property {YesNo} osaScreenObservedApnoea
+ * @property {YesNo} osaScreenHypertension
  * @property {YesNo} osaScreenBMIOver35
  * @property {YesNo} osaScreenAge50Plus
  * @property {YesNo} osaScreenNeckOver40cm
  * @property {YesNo} osaScreenMale
- * @property {number | null} stopBangScore
+ * @property {number | null} stopBangScore - out of 8; null while an item is unanswered
  * @property {YesNo} daytimeSomnolence
  * @property {number | null} epworthScore
  * @property {'independent' | 'limited' | 'dependent' | ''} functionalStatus
@@ -174,7 +175,8 @@
  * @property {'high' | 'medium' | 'low'} priority
  *
  * @typedef {Object} GradingResult
- * @property {MRCGrade} mrcGrade
+ * @property {MRCGrade | null} mrcGrade - null, shown as "Incomplete", when not recorded
+ * @property {string[]} missingItems
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp
@@ -272,6 +274,7 @@ function emptyAssessment() {
       osaScreenSnoring: '',
       osaScreenTired: '',
       osaScreenObservedApnoea: '',
+      osaScreenHypertension: '',
       osaScreenBMIOver35: '',
       osaScreenAge50Plus: '',
       osaScreenNeckOver40cm: '',
@@ -302,46 +305,79 @@ function bmiCategory(bmi) {
   return 'Obese Class III (Morbid)';
 }
 
-/** Calculate STOP-BANG score from individual yes/no items (returns 0-7). */
-function calculateStopBang(snoring, tired, observed, bmiOver35, age50Plus, neckOver40, male) {
-  let score = 0;
-  if (snoring === 'yes') score++;
-  if (tired === 'yes') score++;
-  if (observed === 'yes') score++;
-  if (bmiOver35 === 'yes') score++;
-  if (age50Plus === 'yes') score++;
-  if (neckOver40 === 'yes') score++;
-  if (male === 'yes') score++;
-  return score;
+/** The published MRC Dyspnoea Scale statements (Fletcher et al., 1959). */
+const MRC_STATEMENTS = {
+  1: 'Not troubled by breathlessness except on strenuous exercise',
+  2: 'Short of breath when hurrying on the level or walking up a slight hill',
+  3: 'Walks slower than people of the same age on the level because of breathlessness, or has to stop for breath when walking at own pace',
+  4: 'Stops for breath after walking about 100 m or after a few minutes on the level',
+  5: 'Too breathless to leave the house, or breathless when dressing or undressing'
+};
+
+/** The grade to show; "Incomplete" when it is not recorded. */
+function mrcGradeName(grade) {
+  return grade === null ? 'Incomplete' : `MRC ${grade}`;
 }
 
-/** MRC Dyspnoea Scale grade label. */
+/** The published statement for a grade. */
 function mrcGradeLabel(grade) {
-  switch (grade) {
-    case 1: return 'MRC 1 - Breathless only on strenuous exercise';
-    case 2: return 'MRC 2 - Breathless when hurrying or walking up a slight hill';
-    case 3: return 'MRC 3 - Walks slower than peers / stops after ~15 min';
-    case 4: return 'MRC 4 - Stops for breath after ~100 yards on level';
-    case 5: return 'MRC 5 - Too breathless to leave house / breathless dressing';
-    default: return `MRC ${grade}`;
-  }
-}
-
-/** Short severity label for MRC grade. */
-function mrcSeverityLabel(grade) {
-  switch (grade) {
-    case 1: return 'Normal';
-    case 2: return 'Mild';
-    case 3: return 'Moderate';
-    case 4: return 'Severe';
-    case 5: return 'Very Severe';
-    default: return 'Unknown';
-  }
+  return grade === null ? 'The MRC dyspnoea grade is not recorded' : MRC_STATEMENTS[grade];
 }
 
 /** CSS class suffix for an MRC grade badge. */
 function mrcGradeClass(grade) {
-  return `grade-${grade}`;
+  return grade === null ? 'grade-none' : `grade-${grade}`;
 }
 
-export { emptyAssessment, calculateBMI, bmiCategory, calculateStopBang, mrcGradeLabel, mrcSeverityLabel, mrcGradeClass };
+/** The eight STOP-Bang items, in the published order. Each "yes" scores 1. */
+const STOP_BANG_ITEMS = [
+  { key: 'osaScreenSnoring', name: 'snoring', question: 'Do you SNORE loudly?' },
+  {
+    key: 'osaScreenTired',
+    name: 'tiredness',
+    question: 'Do you feel TIRED or sleepy during the day?'
+  },
+  {
+    key: 'osaScreenObservedApnoea',
+    name: 'observed apnoea',
+    question: 'Has anyone OBSERVED you stop breathing during sleep?'
+  },
+  {
+    key: 'osaScreenHypertension',
+    name: 'high blood pressure',
+    question: 'Do you have, or are you being treated for, high blood PRESSURE?'
+  },
+  { key: 'osaScreenBMIOver35', name: 'BMI', question: 'Is your BMI over 35?' },
+  { key: 'osaScreenAge50Plus', name: 'age', question: 'Are you older than 50?' },
+  {
+    key: 'osaScreenNeckOver40cm',
+    name: 'neck size',
+    question: 'Is your neck circumference over 40 cm?'
+  },
+  { key: 'osaScreenMale', name: 'sex', question: 'Are you male?' }
+];
+
+/** STOP-Bang (Chung et al., 2008): 0-2 low, 3-4 intermediate, 5-8 high risk of OSA. */
+function stopBang(answers) {
+  const yesCount = STOP_BANG_ITEMS.filter((item) => answers[item.key] === 'yes').length;
+  const missing = STOP_BANG_ITEMS.filter(
+    (item) => answers[item.key] !== 'yes' && answers[item.key] !== 'no'
+  ).map((item) => item.name);
+  const complete = missing.length === 0;
+
+  let band;
+  if (yesCount >= 5) band = 'high';
+  else if (yesCount >= 3) band = 'intermediate';
+  else band = complete ? 'low' : '';
+  const provisional = !complete && band === 'intermediate';
+
+  const count = complete ? `${yesCount}/8` : `at least ${yesCount}/8`;
+  let label;
+  if (missing.length === STOP_BANG_ITEMS.length) label = 'Not answered';
+  else if (band === '') label = `Incomplete (${missing.length} of 8 items not answered)`;
+  else label = `${count} (${provisional ? 'at least ' : ''}${band} risk of OSA)`;
+
+  return { score: complete ? yesCount : null, yesCount, missing, band, provisional, label };
+}
+
+export { emptyAssessment, calculateBMI, bmiCategory, STOP_BANG_ITEMS, stopBang, MRC_STATEMENTS, mrcGradeName, mrcGradeLabel, mrcGradeClass };

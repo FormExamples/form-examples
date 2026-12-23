@@ -21,10 +21,15 @@ Usage (from a bin/ tool):
 
 from __future__ import annotations
 
+import io
 import re
 import subprocess
 import sys
+import tarfile
+import tempfile
+from contextlib import contextmanager
 from pathlib import Path
+from typing import Iterator
 
 PIN_RE = re.compile(r"\|\s*Pinned commit\s*\|\s*`([0-9a-f]{7,40})`")
 
@@ -73,3 +78,36 @@ def assert_lily_pin(
             f"or deliberately re-pin to the checkout's HEAD first:\n"
             f"    bin/lily-sync && bin/lily-svelte-sync"
         )
+
+
+def pinned_commit(repo_root: Path, pin_file: str) -> str | None:
+    """The commit a version file pins, or None if it records none."""
+    try:
+        match = PIN_RE.search((repo_root / pin_file).read_text(encoding="utf-8"))
+    except OSError:
+        return None
+    return match.group(1) if match else None
+
+
+@contextmanager
+def tree_at(lily_path: Path, commit: str) -> Iterator[Path]:
+    """`lily_path` as it is in `commit`, in a temporary directory.
+
+    A --check compares with the pinned commit, so it must not read the working
+    tree, which may be on another commit or hold uncommitted changes.
+    """
+    lily = Path(lily_path)
+    top = subprocess.run(["git", "-C", str(lily), "rev-parse", "--show-toplevel"],
+                         capture_output=True, text=True)
+    if top.returncode != 0:
+        sys.exit(f"{lily} is not in a git checkout, so `{commit}` cannot be read from it.")
+    root = Path(top.stdout.strip())
+    inside = lily.resolve().relative_to(root.resolve())
+    archive = subprocess.run(["git", "-C", str(root), "archive", commit, "--", str(inside)],
+                             capture_output=True)
+    if archive.returncode != 0:
+        sys.exit(f"Lily commit `{commit}` is not in {root}. Fetch it:\n    git -C {root} fetch")
+    with tempfile.TemporaryDirectory(prefix="lily-pin-") as tmp:
+        with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as tar:
+            tar.extractall(tmp, filter="data")
+        yield Path(tmp) / inside

@@ -5,6 +5,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
     copmScoreColor,
+    copmScoreText,
     calculateAge,
     difficultyLabel,
     difficultyColor
@@ -75,11 +76,11 @@
     <!-- COPM score banners -->
     <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
       <div class="rounded-xl border-2 p-6 text-center {copmScoreColor(result.performanceScore)}">
-        <div class="text-3xl font-bold">Performance {result.performanceScore}/10</div>
+        <div class="text-3xl font-bold">Performance {copmScoreText(result.performanceScore)}</div>
         <div class="mt-1 text-lg">{result.performanceCategory}</div>
       </div>
       <div class="rounded-xl border-2 p-6 text-center {copmScoreColor(result.satisfactionScore)}">
-        <div class="text-3xl font-bold">Satisfaction {result.satisfactionScore}/10</div>
+        <div class="text-3xl font-bold">Satisfaction {copmScoreText(result.satisfactionScore)}</div>
         <div class="mt-1 text-lg">{result.satisfactionCategory}</div>
       </div>
     </div>

@@ -1,6 +1,5 @@
 import { gradeDonor } from './donor-grader.js';
-import { detectAdditionalFlags } from './flagged-issues.js';
-import { bmiCategory, calculateAge, calculateBMI, collectionMethodLabel, eligibilityClass, eligibilityLabel, emptyAssessment, gradeClass, gradeLabel, hlaMatchLabel, riskLevelClass, riskLevelLabel } from './types.js';
+import { bmiCategory, calculateAge, calculateBMI, collectionMethodLabel, eligibilityClass, eligibilityLabel, emptyAssessment, gradeClass, gradeLabel, hlaMatchLabel, riskLevelClass, riskLevelText } from './types.js';
 
 // Bone Marrow Donation Assessment - donor wizard (vanilla JS, no build).
 //
@@ -1248,6 +1247,8 @@ function renderReport() {
     eligibility,
     overallRisk,
     suggestedEligibility,
+    provisional,
+    missingItems,
     hlaMatchLevel,
     collectionMethod,
     firedRules,
@@ -1309,15 +1310,16 @@ function renderReport() {
       <h3>Eligibility</h3>
       <p class="act-summary">
         <span class="act-score-badge ${eligibilityClass(eligibility)}">${esc(eligibilityLabel(eligibility))}</span>
-        <span class="act-score-badge ${riskLevelClass(overallRisk)}">${esc(riskLevelLabel(overallRisk))}</span>
+        <span class="act-score-badge ${riskLevelClass(overallRisk)}">${esc(riskLevelText(overallRisk, provisional))}</span>
       </p>
       ${suggestedNote}
+      ${missingItems.length ? `<p class="muted">Missing or pending: ${esc(missingItems.join(', '))}.</p>` : ''}
 
       <h3>HLA Match</h3>
-      <p>${esc(hlaMatchLevel)}</p>
+      <p>${esc(hlaMatchLabel(hlaMatchLevel))}</p>
 
       <h3>Collection Method</h3>
-      <p>${esc(collectionMethod)}</p>
+      <p>${esc(collectionMethodLabel(collectionMethod))}</p>
 
       <h3>Fired Donor Rules</h3>
       ${firedTable}
@@ -1340,15 +1342,8 @@ function submitForm() {
   if (_errors.length > 0) return;
   recomputeDerived();
   const grading = gradeDonor(state);
-  const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    eligibility: grading.eligibility,
-    overallRisk: grading.overallRisk,
-    suggestedEligibility: grading.suggestedEligibility,
-    hlaMatchLevel: grading.hlaMatchLevel,
-    collectionMethod: grading.collectionMethod,
-    firedRules: grading.firedRules,
-    additionalFlags,
+    ...grading,
     timestamp: new Date().toISOString()
   };
   renderReport();

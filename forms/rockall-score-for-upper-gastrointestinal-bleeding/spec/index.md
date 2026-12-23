@@ -114,15 +114,26 @@ riskBand   = fullRockallScore != null
 - The **full score** is only computed when `endoscopyPerformed == 'yes'`;
   otherwise the clinical score stands and the band is reported as
   `clinical-only` (except a clinical 0, reported `low`).
-- A missing numeric input contributes 0 points for its parameter and raises a
-  data-completeness flag — the score can understate risk.
+- **Unanswered items** ([`/spec/incomplete-assessment`](../../../spec/incomplete-assessment/index.md)).
+  An unanswered item scores 0 in `minimumClinicalScore` and `minimumScore`, the
+  least severe result still possible. `clinicalRockallScore` is `null` until age,
+  shock and comorbidity are answered; `fullRockallScore` is `null` until the
+  endoscopic items are answered too. A low band is withheld (`''`, shown
+  "Incomplete") while any item, including whether endoscopy was performed, is
+  unanswered. A higher band that is already certain is shown with `provisional`
+  true ("at least"). A systolic pressure below 100 mmHg settles the shock item,
+  so the heart rate is then not needed.
+- **Source.** Rockall TA *et al.* Risk assessment after acute upper
+  gastrointestinal haemorrhage. *Gut* 1996;38:316–321. Worked case: age 82 (2),
+  systolic pressure 96 mmHg (2), ischaemic heart disease (2), another diagnosis
+  (1) and a visible vessel (2) = clinical 6, full 9, high risk.
 
 ## 5. Flagged issues (red flags)
 
 Emitted independently of the total, each with a priority:
 
-- **High mortality / rebleeding risk** (high) — `fullRockallScore >= 5` (or
-  `clinicalRockallScore >= 3` when endoscopy not yet done): admit, monitor,
+- **High mortality / rebleeding risk** (high) — a full score `>= 5` (or a
+  clinical score `>= 3` when endoscopy not yet done): admit, monitor,
   arrange endoscopic / surgical intervention.
 - **Shock** (high) — `shockPoints >= 1`: tachycardia or hypotension; resuscitate
   and monitor. Hypotension (`shockPoints == 2`) is the more severe.
@@ -131,9 +142,9 @@ Emitted independently of the total, each with a priority:
   indicated.
 - **Upper GI malignancy** (medium) — `diagnosis == 'upper-gi-malignancy'`:
   arrange oncology / MDT referral.
-- **Incomplete assessment** (low) — `ageYears`, `heartRate`, or
-  `systolicBloodPressure` missing, or (when relevant) endoscopic parameters
-  unrecorded: score may understate risk; reassess.
+- **Incomplete assessment** (low) — any scored item unanswered, including
+  comorbidity and whether endoscopy was performed: the band is withheld or may
+  understate risk; complete and re-score.
 
 ## 6. Inputs and outputs
 
@@ -148,11 +159,15 @@ and time fields default to `null`.
   agePoints: 0 | 1 | 2;
   shockPoints: 0 | 1 | 2;
   comorbidityPoints: 0 | 2 | 3;
-  clinicalRockallScore: number;        // 0..7
+  clinicalRockallScore: number | null; // 0..7, or null until its items are answered
+  minimumClinicalScore: number;        // unanswered items counted as 0
   diagnosisPoints: 0 | 1 | 2;
   stigmataPoints: 0 | 2;
-  fullRockallScore: number | null;     // 0..11 or null (no endoscopy)
-  riskBand: 'low' | 'intermediate' | 'high' | 'clinical-only';
+  fullRockallScore: number | null;     // 0..11 or null (no endoscopy, or incomplete)
+  minimumScore: number;                // the deciding score, unanswered counted as 0
+  complete: boolean;
+  provisional: boolean;                // incomplete, but already above low
+  riskBand: '' | 'low' | 'intermediate' | 'high' | 'clinical-only';
   flaggedIssues: FlaggedIssue[];
 }
 ```

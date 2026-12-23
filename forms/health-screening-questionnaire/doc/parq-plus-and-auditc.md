@@ -26,6 +26,13 @@ SSD, Gledhill N. *The Physical Activity Readiness Questionnaire for Everyone
 `parqPlusClearance = 'further-assessment-required'`, which raises the
 `parq-positive-medical-clearance-needed` flag (medium priority).
 
+The form's seven items are adapted from the PAR-Q+, not a copy of it. The published
+instrument ([2024 edition](https://eparmedx.com/wp-content/uploads/2023/12/PARQPlus2024Fillable.pdf))
+asks about "a heart condition OR high blood pressure" in item 1, asks about chest pain in
+one item, not two, and ends with "Has your doctor ever said that you should only do
+medically supervised physical activity?", which the form does not ask. So the form shows
+seven "no" answers as "No positive answer (adapted PAR-Q+)", not as a PAR-Q+ clearance.
+
 ### Deliberate scope simplification
 
 The real PAR-Q+ instrument branches from a "yes" answer into condition-specific
@@ -56,7 +63,8 @@ and the alcohol domain in
 | 3 | `audit_c_binge_frequency` | How often do you have six or more drinks on one occasion? | 0–4 | `R-AUDITC-3` |
 
 **Score** (`R-AUDITC-SCORE`): `auditCScore` = sum of the three items, 0–12.
-`null` when all three are unanswered.
+`null` while a needed item is unanswered; item 1 alone is enough from a person who never
+drinks. `minimumAuditCScore` holds the points so far, and a band already reached stands.
 
 **Band** (`R-AUDITC-BAND`):
 
@@ -65,6 +73,12 @@ and the alcohol domain in
 | `low` | below the at-risk threshold |
 | `increasing-risk` | score ≥ 5 (assessor-recorded sex `male`) or ≥ 4 (`female`) |
 | `higher-risk` | score ≥ 8, either sex — raises the `alcohol-higher-risk` flag (high priority) |
+
+The [UK government AUDIT-C
+sheet](https://assets.publishing.service.gov.uk/media/6357a7d7e90e0777a45a9caa/Alcohol-use-disorders-identification-test-for-consumption-AUDIT-C_for-print.pdf)
+uses 5 for both sexes, 8 to 10 as higher risk, and 11 to 12 as possible dependence. The
+threshold of 4 for women, and for anybody whose sex is not recorded as male, is the form's
+more cautious choice, shared with `perioperative-optimization`.
 
 ## Composite risk band rules
 
@@ -76,8 +90,8 @@ and the alcohol domain in
 | `R-COMPOSITE-HIGH-FAMILY` | `family_history_premature_cardiac_event = yes` and any chronic condition `yes` | `high` |
 | `R-COMPOSITE-MODERATE-PARQ` | `parqPlusClearance = 'further-assessment-required'` | `moderate` |
 | `R-COMPOSITE-MODERATE-AUDITC` | `auditCBand = 'increasing-risk'` | `moderate` |
-| `R-COMPOSITE-MODERATE-CONDITION` | exactly one chronic condition `yes`, no red-flag symptom | `moderate` |
-| `R-COMPOSITE-LOW` | default | `low` |
+| `R-COMPOSITE-MODERATE-CONDITION` | one or more chronic conditions `yes`, no red-flag symptom | `moderate` |
+| `R-COMPOSITE-LOW` | no other rule fires and every needed answer is given | `low` |
 
 Max-grade: the highest-ranked rule that fires wins (`refer-urgently` >
 `high` > `moderate` > `low`).

@@ -52,9 +52,11 @@
         "hepaticDiseasePoint": 0,
         "cardiacFailurePoint": 0,
         "gbsScore": 0,
+        "minimumScore": 0,
         "riskBand": "very-low",
         "recommendedManagement": "Consider outpatient management / early discharge with planned outpatient review; inpatient endoscopy may be deferred. Verify no other admission indication.",
         "complete": true,
+        "provisional": false,
         "firedRules": [
           {
             "id": "R-BLOOD-UREA-0POINT-01",
@@ -140,9 +142,11 @@
         "hepaticDiseasePoint": 0,
         "cardiacFailurePoint": 0,
         "gbsScore": 5,
+        "minimumScore": 5,
         "riskBand": "low-moderate",
         "recommendedManagement": "Admit for observation and inpatient upper GI endoscopy; monitor for deterioration.",
         "complete": true,
+        "provisional": false,
         "firedRules": [
           {
             "id": "R-BLOOD-UREA-2POINT-01",
@@ -227,9 +231,11 @@
         "hepaticDiseasePoint": 2,
         "cardiacFailurePoint": 2,
         "gbsScore": 23,
+        "minimumScore": 23,
         "riskBand": "high",
         "recommendedManagement": "Admit; high likelihood of needing intervention or transfusion. Arrange urgent upper GI endoscopy (within 24 h, or immediately after resuscitation for unstable patients) and active resuscitation.",
         "complete": true,
+        "provisional": false,
         "firedRules": [
           {
             "id": "R-BLOOD-UREA-6POINT-01",
@@ -323,6 +329,283 @@
             "priority": "medium",
             "description": "Syncope reported — a marker of significant blood loss.",
             "suggestedAction": "Assess volume status and lying/standing observations; treat as higher-risk pending review."
+          }
+        ]
+      }
+    },
+    {
+      "name": "worked-case-score-8",
+      "description": "Worked by hand from the Blatchford 2000 table: man, urea 7.2 mmol/L (2), haemoglobin 115 g/L (3), systolic BP 104 (1), pulse 104 (1), melaena (1), no syncope, liver disease or heart failure = 8, high.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "presentingComplaint": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "",
+          "sex": "male"
+        },
+        "labs": {
+          "bloodUrea": 7.2,
+          "haemoglobin": 115
+        },
+        "haemodynamics": {
+          "systolicBloodPressure": 104,
+          "pulse": 104
+        },
+        "clinicalMarkers": {
+          "melaenaPresent": "yes",
+          "syncope": "no",
+          "hepaticDisease": "no",
+          "cardiacFailure": "no"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "bloodUreaPoints": 2,
+        "haemoglobinPoints": 3,
+        "systolicBloodPressurePoints": 1,
+        "pulsePoint": 1,
+        "melaenaPoint": 1,
+        "syncopePoint": 0,
+        "hepaticDiseasePoint": 0,
+        "cardiacFailurePoint": 0,
+        "gbsScore": 8,
+        "minimumScore": 8,
+        "riskBand": "high",
+        "recommendedManagement": "Admit; high likelihood of needing intervention or transfusion. Arrange urgent upper GI endoscopy (within 24 h, or immediately after resuscitation for unstable patients) and active resuscitation.",
+        "complete": true,
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "R-BLOOD-UREA-2POINT-01",
+            "parameter": "blood-urea",
+            "points": 2,
+            "category": "threshold-band",
+            "description": "Blood urea 6.5-7.9 mmol/L"
+          },
+          {
+            "id": "R-HAEMOGLOBIN-3POINT-01",
+            "parameter": "haemoglobin",
+            "points": 3,
+            "category": "threshold-band",
+            "description": "Haemoglobin 100-119 g/L (men only three-point band)"
+          },
+          {
+            "id": "R-SYSTOLIC-BLOOD-PRESSURE-1POINT-01",
+            "parameter": "systolic-blood-pressure",
+            "points": 1,
+            "category": "threshold-band",
+            "description": "Systolic blood pressure 100-109 mmHg"
+          },
+          {
+            "id": "R-PULSE-1POINT-01",
+            "parameter": "pulse",
+            "points": 1,
+            "category": "marker",
+            "description": "Pulse >= 100 beats/min (tachycardia)"
+          },
+          {
+            "id": "R-MELAENA-1POINT-01",
+            "parameter": "melaena",
+            "points": 1,
+            "category": "marker",
+            "description": "Melaena present"
+          },
+          {
+            "id": "R-BAND-HIGH-01",
+            "parameter": "band",
+            "points": null,
+            "category": "band-band",
+            "description": "GBS total 8 → high risk"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HIGH-SCORE-ADMIT-001",
+            "category": "high-score-admit",
+            "priority": "high",
+            "description": "Glasgow-Blatchford score 8 (>= 6) — high likelihood of needing intervention or transfusion.",
+            "suggestedAction": "Admit and arrange urgent upper GI endoscopy; resuscitate and involve the GI-bleed team."
+          },
+          {
+            "id": "F-SHOCK-001",
+            "category": "shock",
+            "priority": "high",
+            "description": "Haemodynamic instability: pulse 104 beats/min (>= 100).",
+            "suggestedAction": "Resuscitate: IV access, fluids / blood as indicated, and continuous monitoring; escalate to senior review."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-withheld",
+      "description": "A stable woman with normal pulse and blood pressure and no blood results: 0 points so far, which would be very low, so the band, total and discharge advice are withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "presentingComplaint": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "",
+          "sex": "female"
+        },
+        "labs": {
+          "bloodUrea": null,
+          "haemoglobin": null
+        },
+        "haemodynamics": {
+          "systolicBloodPressure": 128,
+          "pulse": 76
+        },
+        "clinicalMarkers": {
+          "melaenaPresent": "no",
+          "syncope": "no",
+          "hepaticDisease": "",
+          "cardiacFailure": ""
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "bloodUreaPoints": 0,
+        "haemoglobinPoints": 0,
+        "systolicBloodPressurePoints": 0,
+        "pulsePoint": 0,
+        "melaenaPoint": 0,
+        "syncopePoint": 0,
+        "hepaticDiseasePoint": 0,
+        "cardiacFailurePoint": 0,
+        "gbsScore": null,
+        "minimumScore": 0,
+        "riskBand": "",
+        "recommendedManagement": "",
+        "complete": false,
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "R-SYSTOLIC-BLOOD-PRESSURE-0POINT-01",
+            "parameter": "systolic-blood-pressure",
+            "points": 0,
+            "category": "threshold-band",
+            "description": "Systolic blood pressure >= 110 mmHg"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Missing parameter input(s): blood urea, haemoglobin, hepatic disease, cardiac failure — the score may understate risk.",
+            "suggestedAction": "Record the missing parameter(s) and re-score; a Glasgow-Blatchford total is only valid once all eight parameters and sex are recorded."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-already-high",
+      "description": "Haemoglobin 92 g/L (6, whatever the sex) and systolic BP 104 (1) only: at least 7, so already high with the rest unanswered.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "presentingComplaint": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "",
+          "sex": ""
+        },
+        "labs": {
+          "bloodUrea": null,
+          "haemoglobin": 92
+        },
+        "haemodynamics": {
+          "systolicBloodPressure": 104,
+          "pulse": null
+        },
+        "clinicalMarkers": {
+          "melaenaPresent": "",
+          "syncope": "",
+          "hepaticDisease": "",
+          "cardiacFailure": ""
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "bloodUreaPoints": 0,
+        "haemoglobinPoints": 6,
+        "systolicBloodPressurePoints": 1,
+        "pulsePoint": 0,
+        "melaenaPoint": 0,
+        "syncopePoint": 0,
+        "hepaticDiseasePoint": 0,
+        "cardiacFailurePoint": 0,
+        "gbsScore": null,
+        "minimumScore": 7,
+        "riskBand": "high",
+        "recommendedManagement": "Admit; high likelihood of needing intervention or transfusion. Arrange urgent upper GI endoscopy (within 24 h, or immediately after resuscitation for unstable patients) and active resuscitation.",
+        "complete": false,
+        "provisional": true,
+        "firedRules": [
+          {
+            "id": "R-HAEMOGLOBIN-6POINT-01",
+            "parameter": "haemoglobin",
+            "points": 6,
+            "category": "threshold-band",
+            "description": "Haemoglobin < 100 g/L (either sex)"
+          },
+          {
+            "id": "R-SYSTOLIC-BLOOD-PRESSURE-1POINT-01",
+            "parameter": "systolic-blood-pressure",
+            "points": 1,
+            "category": "threshold-band",
+            "description": "Systolic blood pressure 100-109 mmHg"
+          },
+          {
+            "id": "R-BAND-HIGH-01",
+            "parameter": "band",
+            "points": null,
+            "category": "band-band",
+            "description": "GBS total at least 7 → high risk"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HIGH-SCORE-ADMIT-001",
+            "category": "high-score-admit",
+            "priority": "high",
+            "description": "Glasgow-Blatchford score at least 7 (>= 6) — high likelihood of needing intervention or transfusion.",
+            "suggestedAction": "Admit and arrange urgent upper GI endoscopy; resuscitate and involve the GI-bleed team."
+          },
+          {
+            "id": "F-LOW-HB-TRANSFUSION-001",
+            "category": "low-hb-transfusion",
+            "priority": "high",
+            "description": "Haemoglobin 92 g/L (< 100) — significant anaemia.",
+            "suggestedAction": "Group and save / cross-match and consider transfusion per local threshold and haemodynamic status."
+          },
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Missing parameter input(s): blood urea, pulse, melaena, syncope, hepatic disease, cardiac failure, sex (drives haemoglobin bands) — the score may understate risk.",
+            "suggestedAction": "Record the missing parameter(s) and re-score; a Glasgow-Blatchford total is only valid once all eight parameters and sex are recorded."
           }
         ]
       }

@@ -1,4 +1,5 @@
 import { scoreCapillaryRefill, scoreConsciousness, scoreHeartRate, scoreOxygenSaturation, scoreRespiratoryEffort, scoreRespiratoryRate, scoreSupplementalOxygen } from './rules.js';
+import { detectFlaggedIssues } from './flags.js';
 
 // PEWS grader. Pure functions: take an `AssessmentData` object, score each
 // parameter via the band tables in `rules.js` (the two rate parameters against
@@ -10,15 +11,18 @@ import { scoreCapillaryRefill, scoreConsciousness, scoreHeartRate, scoreOxygenSa
 //   1. Resolve the age-band normal ranges and score respiratoryRate + heartRate
 //      0-3 against them; score the remaining five parameters 0-3 from their
 //      enum / numeric value.
-//   2. aggregateScore   = sum of the seven parameter sub-scores (nulls -> 0).
-//      maxParameterScore = max of the seven sub-scores.
+//   2. aggregateScore   = sum of the seven parameter sub-scores.
+//      maxParameterScore = max of the recorded sub-scores.
 //   3. escalationBand from the aggregate: >=6 high, 4-5 medium, 2-3 low, else
 //      routine.
 //   4. Override triggers do NOT change the aggregate but raise the effective
 //      escalation: maxParameterScore == 3 -> at least medium (urgent review);
-//      nurse/parent concern -> escalation triggers in their own right.
-//   5. Unanswered parameters contribute 0 to the sum but mark the grade
-//      incomplete; `flags.js` raises a data-completeness flag separately.
+//      nurse/parent concern -> at least medium, whatever the score.
+//   5. While a parameter (or the age band) is unrecorded, the sum is only the
+//      lowest total still possible. A routine band is then withheld
+//      (escalationBand '', aggregateScore null); a higher band already reached is
+//      given as provisional (complete false).
+//      `flags.js` raises a data-completeness flag separately.
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
@@ -79,6 +83,13 @@ function worstBand(a, b) {
  */
 function response(band) {
   switch (band) {
+    case '':
+      return {
+        monitoringFrequency: 'Incomplete',
+        recommendation:
+          'Record the missing observations and the age band, then re-score. Do ' +
+          'not use the partial score to continue routine observations.'
+      };
     case 'high':
       return {
         monitoringFrequency: 'Continuous monitoring',
@@ -116,12 +127,13 @@ function response(band) {
  * aggregate, single-parameter, and concern rows. Mirrors the grade_rule table.
  * @param {Subscores} s
  * @param {AssessmentData} data
- * @param {number} aggregate
+ * @param {number | null} aggregate
  * @param {number} maxParameter
  * @param {EscalationBand} band
+ * @param {boolean} complete
  * @returns {FiredRule[]}
  */
-function collectFiredRules(s, data, aggregate, maxParameter, band) {
+function collectFiredRules(s, data, aggregate, maxParameter, band, complete) {
   /** @type {FiredRule[]} */
   const fired = [];
   const rows = [
@@ -158,30 +170,32 @@ function collectFiredRules(s, data, aggregate, maxParameter, band) {
     fired.push({
       id: 'R-NURSE-CONCERN-01',
       instrument: 'concern',
-      band: '',
+      band: 'medium',
       points: null,
       category: 'nurse-concern',
-      description: 'Documented nurse / staff concern — an independent escalation trigger.'
+      description: 'Documented nurse / staff concern — escalate to at least medium regardless of the aggregate total.'
     });
   }
   if (data.concern.parentConcern === 'yes') {
     fired.push({
       id: 'R-PARENT-CONCERN-01',
       instrument: 'concern',
-      band: '',
+      band: 'medium',
       points: null,
       category: 'parent-concern',
-      description: 'Documented parent / carer concern — an independent escalation trigger.'
+      description: 'Documented parent / carer concern — escalate to at least medium regardless of the aggregate total.'
     });
   }
-  fired.push({
-    id: 'R-AGGREGATE-01',
-    instrument: 'aggregate',
-    band,
-    points: aggregate,
-    category: 'aggregate',
-    description: `Aggregate PEWS total ${aggregate} — ${band} escalation band.`
-  });
+  if (aggregate !== null) {
+    fired.push({
+      id: 'R-AGGREGATE-01',
+      instrument: 'aggregate',
+      band,
+      points: aggregate,
+      category: 'aggregate',
+      description: `Aggregate PEWS total ${complete ? '' : 'at least '}${aggregate} — ${band} escalation band.`
+    });
+  }
   return fired;
 }
 
@@ -205,14 +219,14 @@ function collectFiredTriggers(data, maxParameter) {
     triggers.push({
       id: 'T-NURSE-CONCERN',
       category: 'nurse-concern',
-      description: 'Documented nurse / staff concern.'
+      description: 'Documented nurse / staff concern — urgent review (at least medium escalation) regardless of the total.'
     });
   }
   if (data.concern.parentConcern === 'yes') {
     triggers.push({
       id: 'T-PARENT-CONCERN',
       category: 'parent-concern',
-      description: 'Documented parent / carer concern.'
+      description: 'Documented parent / carer concern — urgent review (at least medium escalation) regardless of the total.'
     });
   }
   return triggers;
@@ -226,9 +240,9 @@ function collectFiredTriggers(data, maxParameter) {
 function gradePews(data) {
   const subscores = computeSubscores(data);
 
-  // Aggregate = sum of the seven parameter subscores. Nulls (unrecorded, or a
-  // rate parameter with no age band) contribute 0 to the sum.
-  const aggregateScore = PARAMETER_KEYS.reduce(
+  // Sum of the recorded subscores. Every subscore is 0 or more, so while one is
+  // missing this is the lowest total still possible.
+  const lowestTotal = PARAMETER_KEYS.reduce(
     (sum, k) => sum + (subscores[k] || 0),
     0
   );
@@ -241,29 +255,31 @@ function gradePews(data) {
 
   const singleParameterTrigger = maxParameterScore === 3;
 
-  // Override trigger: a single parameter scoring 3 raises the effective
-  // escalation to at least medium.
-  const aggBand = aggregateBand(aggregateScore);
-  const triggerBand = singleParameterTrigger ? 'medium' : 'routine';
-  const escalationBand = worstBand(aggBand, triggerBand);
-
-  const { monitoringFrequency, recommendation } = response(escalationBand);
+  // A single parameter scoring 3, or a documented concern, raises the effective
+  // escalation to at least medium. The aggregate itself does not change.
+  const concernTrigger = data.concern.nurseConcern === 'yes' || data.concern.parentConcern === 'yes';
+  const triggerBand = singleParameterTrigger || concernTrigger ? 'medium' : 'routine';
+  const lowestBand = worstBand(aggregateBand(lowestTotal), triggerBand);
 
   // Complete when every parameter has a value and the age band is set.
   const complete =
-    data.identification.ageBand !== '' &&
-    subscores.respiratoryRate !== null &&
-    subscores.respiratoryEffort !== null &&
-    subscores.oxygenSaturation !== null &&
-    subscores.supplementalOxygen !== null &&
-    subscores.heartRate !== null &&
-    subscores.capillaryRefill !== null &&
-    subscores.consciousness !== null;
+    data.identification.ageBand !== '' && PARAMETER_KEYS.every((k) => subscores[k] !== null);
+
+  // An unrecorded observation is not a normal one: the routine band is given only
+  // for a full set. A band the recorded observations already reach is kept.
+  const withheld = !complete && lowestBand === 'routine';
+  const escalationBand = withheld ? '' : lowestBand;
+  const aggregateScore = withheld ? null : lowestTotal;
+
+  const { monitoringFrequency, recommendation } = response(escalationBand);
 
   const firedRules = collectFiredRules(
-    subscores, data, aggregateScore, maxParameterScore, escalationBand
+    subscores, data, aggregateScore, maxParameterScore, escalationBand, complete
   );
   const firedTriggers = collectFiredTriggers(data, maxParameterScore);
+  const flaggedIssues = detectFlaggedIssues(data, {
+    subscores, aggregateScore, maxParameterScore, complete
+  });
 
   return {
     subscores,
@@ -276,7 +292,7 @@ function gradePews(data) {
     complete,
     firedRules,
     firedTriggers,
-    flaggedIssues: [],
+    flaggedIssues,
     timestamp: ''
   };
 }

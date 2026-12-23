@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Corrected Calcium Calculator grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Corrected Calcium Mmol L: 0.0; Classification: hypocalcaemia"
+  "summary": "Corrected Calcium Mmol L: 0.0; Classification: hypocalcaemia"
 }

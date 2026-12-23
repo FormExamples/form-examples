@@ -91,7 +91,7 @@ const sampleReports = [
     abnormalitySeverity: 'none',
     followUpUrgency: 'recommended',
     reportCompletenessPercent: 60,
-    flagCount: 2
+    flagCount: 3
   },
   {
     id: 'DXA-2026-0007',
@@ -101,11 +101,25 @@ const sampleReports = [
     reportedDate: '',
     lowestTScore: null,
     whoClassification: '',
-    resultClassification: 'inconclusive',
-    abnormalitySeverity: 'none',
-    followUpUrgency: 'recommended',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
     reportCompletenessPercent: 20,
-    flagCount: 2
+    flagCount: 3
+  },
+  {
+    id: 'DXA-2026-0008',
+    patientName: 'Hiroshi Tanaka',
+    scanRegion: 'hip-and-spine',
+    reportStatus: 'preliminary',
+    reportedDate: '2026-06-25',
+    lowestTScore: null,
+    whoClassification: '',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
+    reportCompletenessPercent: 60,
+    flagCount: 3
   }
 ];
 

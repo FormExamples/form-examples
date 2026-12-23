@@ -69,7 +69,7 @@ export const INDICATION_SITE_MAP: Record<string, { ideal: string[]; plausible: s
 };
 
 export interface AppropriatenessResult {
-  score: number;
+  score: number | null;
   band: AppropriatenessBand;
   firedRule: FiredRule | null;
 }
@@ -85,13 +85,13 @@ export function scoreAppropriateness(
 ): AppropriatenessResult {
   if (!indication || !biopsySite) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
-        description: 'Indication or biopsy site not yet specified — provisional appropriateness.'
+        description: 'Indication or biopsy site not yet specified — appropriateness not scored.'
       }
     };
   }

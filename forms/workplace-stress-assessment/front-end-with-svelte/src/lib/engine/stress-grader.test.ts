@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { gradeStress, classifyDomainMean, gradeDomain } from './stress-grader';
+import { stressItems } from './rules';
 import type { AssessmentData } from './types';
 
 /** A fully-blank assessment (kept local so the test has no store/$app deps). */
@@ -32,11 +33,24 @@ function blank(): AssessmentData {
 
 describe('classifyDomainMean', () => {
   it('maps means to HSE concern categories (demands benchmarks)', () => {
-    // demands: goodAt 4.17, moderateAt 3.71, highAt 3.32
-    expect(classifyDomainMean('demands', 4.5)).toBe('low');
-    expect(classifyDomainMean('demands', 4.0)).toBe('moderate');
-    expect(classifyDomainMean('demands', 3.4)).toBe('high');
-    expect(classifyDomainMean('demands', 2.0)).toBe('very-high');
+    // HSE Analysis Tool user manual, appendix B, table 2.
+    expect(classifyDomainMean('demands', 4.25)).toBe('low');
+    expect(classifyDomainMean('demands', 3.5)).toBe('moderate');
+    expect(classifyDomainMean('demands', 2.875)).toBe('high');
+    expect(classifyDomainMean('demands', 2.75)).toBe('very-high');
+    expect(classifyDomainMean('control', 26 / 6)).toBe('low');
+    expect(classifyDomainMean('control', 16 / 6)).toBe('high');
+    expect(classifyDomainMean('change', 11 / 3)).toBe('moderate');
+    expect(classifyDomainMean('role', 4.8)).toBe('high');
+    expect(classifyDomainMean('role', 4.2)).toBe('very-high');
+  });
+
+  it('uses the published response scale for each item', () => {
+    const agreement = stressItems.filter((i) => i.scale === 'agreement').map((i) => i.id);
+    expect(agreement).toEqual([
+      ...['ctrl5', 'ctrl6', 'ms3', 'ms4', 'ms5', 'ps2', 'ps3', 'ps4', 'rel4'],
+      ...['chg1', 'chg2', 'chg3']
+    ]);
   });
 
   it('returns empty for a null mean', () => {
@@ -74,6 +88,31 @@ describe('gradeDomain', () => {
 });
 
 describe('gradeStress', () => {
+  it('withholds a low domain, and shows a proven minimum, while items are unanswered', () => {
+    const d = blank();
+    d.control = { ctrl1: 5, ctrl2: 5, ctrl3: 5, ctrl4: 5, ctrl5: 5, ctrl6: null };
+    let g = gradeStress(d);
+    expect(g.domains.control).toMatchObject({ mean: null, category: '', provisional: false });
+    expect(g.overallRisk).toBe('');
+    d.demands = { ...d.demands, dem1: 5, dem2: 5, dem3: 5, dem4: 5 };
+    g = gradeStress(d);
+    expect(g.domains.demands).toMatchObject({
+      mean: null,
+      meanHighestPossible: 3,
+      category: 'high',
+      provisional: true
+    });
+    expect(g.overallRisk).toBe('high');
+    expect(g.provisional).toBe(true);
+    expect(g.additionalFlags.map((f) => f.id)).toContain('FLAG-INCOMPLETE-001');
+  });
+
+  it('flags bullying reported as "sometimes", as HSE does', () => {
+    const d = blank();
+    d.relationships = { rel1: 1, rel2: 1, rel3: 3, rel4: 1 };
+    expect(gradeStress(d).additionalFlags.map((f) => f.id)).toContain('FLAG-REL-BULLY');
+  });
+
   it('grades a fully-blank assessment as not-assessed', () => {
     const g = gradeStress(blank());
     expect(g.answeredCount).toBe(0);

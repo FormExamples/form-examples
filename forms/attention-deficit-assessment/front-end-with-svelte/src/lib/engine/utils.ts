@@ -1,4 +1,4 @@
-import type { ASRSScore, ADHDClassification, ADHDSubtype } from './types';
+import type { ASRSScore, ADHDClassification, AssessmentData } from './types';
 
 /** Calculate age from date of birth string. */
 export function calculateAge(dob: string): number | null {
@@ -33,43 +33,37 @@ export function countPartAShadedItems(
   overlyActive: ASRSScore
 ): number {
   let count = 0;
-  // Inattentive items (shaded threshold: >= 2)
+  // Items 1-3 (shaded threshold: >= 2)
   if ((focusDifficulty ?? 0) >= 2) count++;
   if ((organizationDifficulty ?? 0) >= 2) count++;
   if ((rememberingDifficulty ?? 0) >= 2) count++;
-  // Hyperactive items (shaded threshold: >= 3)
+  // Items 4-6 (shaded threshold: >= 3)
   if ((avoidingTasks ?? 0) >= 3) count++;
   if ((fidgeting ?? 0) >= 3) count++;
   if ((overlyActive ?? 0) >= 3) count++;
   return count;
 }
 
-/** Determine ADHD classification based on ASRS total score (0-72). */
-export function classifyFromTotal(
-  total: number,
-  partAScreenerPositive: boolean
-): ADHDClassification {
-  if (partAScreenerPositive && total >= 46) return 'highly-likely';
-  if (partAScreenerPositive && total >= 28) return 'likely';
-  if (partAScreenerPositive || total >= 24) return 'possible';
-  return 'unlikely';
+/** Sum of the answers, or null while any is missing: a part total would read as final. */
+export function completeSum(scores: ASRSScore[]): number | null {
+  return scores.some((score) => score === null || score === undefined) ? null : sumScores(scores);
 }
 
-/** Determine ADHD subtype based on inattentive vs hyperactive-impulsive subscores. */
-export function determineSubtype(
-  inattentiveSubscore: number,
-  hyperactiveImpulsiveSubscore: number,
-  classification: ADHDClassification
-): ADHDSubtype {
-  if (classification === 'unlikely') return 'unspecified';
-  const inattentiveThreshold = 14; // 7 items * 2 avg
-  const hyperactiveThreshold = 14; // 7 items * 2 avg (approx for 11 items at lower per-item threshold)
-  const inattentiveElevated = inattentiveSubscore >= inattentiveThreshold;
-  const hyperactiveElevated = hyperactiveImpulsiveSubscore >= hyperactiveThreshold;
-  if (inattentiveElevated && hyperactiveElevated) return 'combined';
-  if (inattentiveElevated) return 'inattentive';
-  if (hyperactiveElevated) return 'hyperactive-impulsive';
-  return 'unspecified';
+/** How many ASRS questions have no answer. */
+export function countUnansweredAsrs(data: AssessmentData): number {
+  return [...Object.values(data.asrsPartA), ...Object.values(data.asrsPartB)].filter(
+    (score) => score === null || score === undefined
+  ).length;
+}
+
+/**
+ * Screening result from Part A alone, the only part with a published
+ * threshold. A negative result waits for all six answers; four shaded answers
+ * settle a positive one.
+ */
+export function classifyPartA(shadedCount: number, partAComplete: boolean): ADHDClassification {
+  if (shadedCount >= 4) return 'highly-consistent';
+  return partAComplete ? 'unlikely' : '';
 }
 
 /** ASRS frequency label. */
@@ -90,20 +84,23 @@ export function asrsFrequencyLabel(score: ASRSScore): string {
   }
 }
 
-/** ADHD classification label. */
-export function asrsClassificationLabel(classification: string): string {
+/** Friendly label for the screening result. */
+export function asrsClassificationLabel(classification: string, provisional = false): string {
   switch (classification) {
     case 'unlikely':
-      return 'Unlikely ADHD';
-    case 'possible':
-      return 'Possible ADHD';
-    case 'likely':
-      return 'Likely ADHD';
-    case 'highly-likely':
-      return 'Highly Likely ADHD';
+      return 'Screen negative';
+    case 'highly-consistent':
+      return provisional
+        ? 'Provisional: symptoms highly consistent with adult ADHD'
+        : 'Symptoms highly consistent with adult ADHD';
     default:
-      return classification;
+      return 'Incomplete';
   }
+}
+
+/** A score out of its maximum, or that there is none yet. */
+export function asrsScoreText(score: number | null, max: number): string {
+  return score === null ? 'Incomplete' : `${score} / ${max}`;
 }
 
 /** ADHD classification colour class. */
@@ -111,29 +108,9 @@ export function asrsClassificationColor(classification: string): string {
   switch (classification) {
     case 'unlikely':
       return 'bg-success text-success-content border-success';
-    case 'possible':
-      return 'bg-warning text-warning-content border-warning';
-    case 'likely':
-      return 'bg-warning text-warning-content border-warning';
-    case 'highly-likely':
+    case 'highly-consistent':
       return 'bg-error text-error-content border-error';
     default:
       return 'bg-base-300 text-base-content border-base-300';
-  }
-}
-
-/** ADHD subtype label. */
-export function adhdSubtypeLabel(subtype: ADHDSubtype): string {
-  switch (subtype) {
-    case 'inattentive':
-      return 'Predominantly Inattentive';
-    case 'hyperactive-impulsive':
-      return 'Predominantly Hyperactive-Impulsive';
-    case 'combined':
-      return 'Combined Presentation';
-    case 'unspecified':
-      return 'Unspecified';
-    default:
-      return subtype;
   }
 }

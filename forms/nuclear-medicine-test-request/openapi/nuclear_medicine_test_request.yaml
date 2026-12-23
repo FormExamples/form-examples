@@ -406,6 +406,9 @@ components:
         recent_other_nuclear_scan:
           type: boolean
           description: Whether the patient had another recent radionuclide study (residual activity may interfere with imaging).
+        screen_complete:
+          type: boolean
+          description: Every question behind the preparation and radiation safety band was asked; unticked ones do not apply.
         weight_kg:
           type: [number, 'null']
           format: double
@@ -449,6 +452,7 @@ components:
         - pregnancy_status
         - breastfeeding
         - recent_other_nuclear_scan
+        - screen_complete
         - urgency
         - ir_me_r_justification
         - supervising_consultant

@@ -264,6 +264,7 @@ CREATE TABLE cystoscopy_test_request.cystoscopy_test_request (
     anticoagulant_agent VARCHAR(255) NOT NULL DEFAULT '',
     taking_antiplatelet BOOLEAN NOT NULL DEFAULT FALSE,
     previous_bladder_cancer BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
 
     -- Requester / triage
     urgency VARCHAR(15) NOT NULL DEFAULT 'routine'
@@ -335,6 +336,8 @@ COMMENT ON COLUMN cystoscopy_test_request.cystoscopy_test_request.taking_antipla
     'Whether the patient is taking an antiplatelet agent (bleeding-risk factor).';
 COMMENT ON COLUMN cystoscopy_test_request.cystoscopy_test_request.previous_bladder_cancer IS
     'Whether the patient has a history of bladder cancer (surveillance context).';
+COMMENT ON COLUMN cystoscopy_test_request.cystoscopy_test_request.screen_complete IS
+    'Every question behind the pre-procedure risk band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN cystoscopy_test_request.cystoscopy_test_request.urgency IS
     'Requested triage urgency: routine, urgent, two-week-wait, emergency.';
 COMMENT ON COLUMN cystoscopy_test_request.cystoscopy_test_request.supervising_consultant IS
@@ -451,7 +454,7 @@ CREATE TABLE cystoscopy_test_request.cystoscopy_test_request_grade_rule (
 
     cystoscopy_test_request_grade_id UUID NOT NULL
         REFERENCES cystoscopy_test_request.cystoscopy_test_request_grade(id) ON DELETE CASCADE,
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     axis VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (axis IN ('appropriateness', 'urgency', 'completeness', 'risk', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

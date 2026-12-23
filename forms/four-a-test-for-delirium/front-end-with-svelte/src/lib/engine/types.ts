@@ -105,13 +105,19 @@ export interface FourATRule {
 
 /** The full grading result for one assessment. */
 export interface GradingResult {
-  item1Score: 0 | 4;
-  item2Score: 0 | 1 | 2;
-  item3Score: 0 | 1 | 2;
-  item4Score: 0 | 4;
-  /** Total 0..12. */
-  totalScore: number;
-  interpretationBand: InterpretationBand;
+  /** Item points; null when the item is unanswered. */
+  item1Score: 0 | 4 | null;
+  item2Score: 0 | 1 | 2 | null;
+  item3Score: 0 | 1 | 2 | null;
+  item4Score: 0 | 4 | null;
+  /** Total 0..12; null until every item is answered. */
+  totalScore: number | null;
+  /** Points from the answered items. */
+  minimumScore: number;
+  /** '' when withheld. */
+  interpretationBand: InterpretationBand | '';
+  /** An unanswered item could still raise the band. */
+  provisional: boolean;
   firedRules: FiredRule[];
   flaggedIssues: FlaggedIssue[];
   timestamp: string;

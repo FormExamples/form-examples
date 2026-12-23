@@ -7,7 +7,8 @@ import {
   biopsySiteLabel,
   biopsyMethodLabel,
   indicationLabel,
-  calculateAge
+  calculateAge,
+  atLeast
 } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
@@ -60,9 +61,12 @@ export function buildPdfDocument(
             [
               field(
                 'A · Appropriateness',
-                `${result.appropriatenessScore} / 9 — ${appropriatenessBandLabel(result.appropriatenessBand)}`
+                `${result.appropriatenessScore ?? '–'} / 9 — ${appropriatenessBandLabel(result.appropriatenessBand)}`
               ),
-              field('B · Bleeding risk', bleedingRiskLabel(result.bleedingRiskBand))
+              field(
+                'B · Bleeding risk',
+                atLeast(bleedingRiskLabel(result.bleedingRiskBand), result.provisional)
+              )
             ],
             [
               field('C · Completeness', `${result.completenessPercent}%`),

@@ -100,9 +100,17 @@ export function assess(data: AssessmentData): GradingResult {
   const overrideReason = String(data.signOff.authorOverrideReason ?? '').trim();
   const acuityOverridden =
     !!override && (ACUITY_ORDER as string[]).includes(override) && overrideReason !== '';
-  const acuityBand: AcuityBand = acuityOverridden ? (override as AcuityBand) : computedAcuityBand;
+  const acuityBand: AcuityBand | '' = acuityOverridden
+    ? (override as AcuityBand)
+    : computedAcuityBand;
 
-  const flags = detectFlaggedIssues(data, { acuityBand, documentedRequired, totalRequired });
+  const flags = detectFlaggedIssues(data, {
+    acuityBand,
+    computedAcuityBand,
+    missingAcuityItems: acuity.missing,
+    documentedRequired,
+    totalRequired
+  });
 
   const statuses = componentStatuses(data);
   const documentedComponents = statuses.filter((s) => s.present).map((s) => s.component);
@@ -127,7 +135,7 @@ export function assess(data: AssessmentData): GradingResult {
       component: 'acuity',
       band: acuityBand,
       category: 'override',
-      description: `Author overrode the computed acuity band (${computedAcuityBand}) to ${acuityBand}: ${overrideReason}`
+      description: `Author overrode the computed acuity band (${computedAcuityBand || 'incomplete'}) to ${acuityBand}: ${overrideReason}`
     });
   }
 
@@ -137,6 +145,7 @@ export function assess(data: AssessmentData): GradingResult {
     acuityBand,
     computedAcuityBand,
     acuityOverridden,
+    acuityProvisional: acuity.provisional && !acuityOverridden,
     news2Total: acuity.news2.effective,
     news2DerivedTotal: acuity.news2.derived,
     componentStatuses: statuses,

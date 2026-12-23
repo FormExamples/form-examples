@@ -1,61 +1,10 @@
 import { browser } from '$app/env';
 import type { CtScanRequest, GradingResult } from '#lib/engine/types.js';
+import { createDefaultRequest } from '#lib/engine/defaults.js';
 
 /** localStorage draft key for a given request id (defaults to `new`). */
 function storageKey(id: string): string {
   return `ct-scan-test-request.front-end-with-svelte.${id || 'new'}.v1`;
-}
-
-/** A blank CT scan request with all fields at their unanswered defaults. */
-export function createDefaultRequest(): CtScanRequest {
-  return {
-    clinician: {
-      clinicianName: '',
-      clinicianRole: '',
-      registrationBody: '',
-      registrationNumber: '',
-      requesterContact: '',
-      supervisingConsultant: '',
-      siteName: '',
-      referralDate: ''
-    },
-    patient: {
-      firstName: '',
-      lastName: '',
-      dateOfBirth: '',
-      nhsNumber: '',
-      weightKg: null,
-      interpreterRequired: false
-    },
-    request: {
-      bodyRegion: '',
-      primaryIndication: '',
-      clinicalQuestion: ''
-    },
-    context: {
-      relevantHistory: '',
-      relevantPreviousImaging: ''
-    },
-    contrast: {
-      contrastRequired: '',
-      egfr: null,
-      iodineContrastAllergy: false,
-      previousContrastReaction: '',
-      metformin: false,
-      diabetes: false,
-      renalImpairment: false
-    },
-    radiation: {
-      pregnancyStatus: '',
-      irMeRJustification: ''
-    },
-    triage: {
-      urgency: '',
-      setting: '',
-      requestedByDate: '',
-      notes: ''
-    }
-  };
 }
 
 /**

@@ -147,9 +147,18 @@ export interface AdditionalFlag {
   priority: 'high' | 'medium' | 'low';
 }
 
-export interface GradingResult {
-  dmftScore: number;
-  dmftCategory: DMFTCategory;
+export interface DMFTScore {
+  /** 0-28, or `null` until all three counts are entered. */
+  dmftScore: number | null;
+  /** Sum of the counts entered so far. */
+  enteredTotal: number;
+  /** Caries-experience group; '' while a blank count could change a low one. */
+  dmftCategory: DMFTCategory | '';
+  /** The group is already reached although a count is blank. */
+  provisional: boolean;
+}
+
+export interface GradingResult extends DMFTScore {
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

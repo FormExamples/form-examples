@@ -1,7 +1,5 @@
-import type { Certificate } from '#lib/engine/types.js';
-import { validateCertificate } from '#lib/engine/validation-rules.js';
-import { createDefaultCertificate } from '#lib/stores/certificate.svelte.js';
-import { overallValidityStatus, type ValidityStatus } from '#lib/engine/utils.js';
+import { emptyCertificate, type Certificate, type ValidityStatus } from '#lib/engine/types.js';
+import { addDays, validateCertificate } from '#lib/engine/validation-rules.js';
 
 /** A sample certificate: an identifier plus the full data the engine validates. */
 export interface SampleCertificate {
@@ -18,229 +16,179 @@ export interface DashboardRow {
   centre: string;
   issuingCountry: string;
   primaryDisease: string;
-  entriesCount: number;
   vaccinationDate: string;
   validityStatus: ValidityStatus;
   errorCount: number;
   warningCount: number;
 }
 
-/** Add `days` calendar days to an ISO date string. */
-function addDays(date: string, days: number): string {
-  const d = new Date(`${date}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
-}
-
 /** A clean, valid yellow-fever certificate (lifetime validity, fully signed and stamped). */
 function validYellowFever(): Certificate {
-  const c = createDefaultCertificate();
-  c.center = {
-    name: 'St Pancras Travel Clinic',
-    whoDesignationReference: 'GBR-YF-014',
-    countryAsIso31661Alpha3: 'GBR',
-    uniformStampImageDataUrl: 'data:image/png;base64,stamp'
-  };
-  c.clinician = {
-    name: 'Dr A. Lovelace',
-    professionalStatus: 'MD',
-    registrationBody: 'GMC',
-    registrationNumber: '7654321',
-    signatureImageDataUrl: 'data:image/png;base64,sig'
-  };
-  c.patient = {
-    ...c.patient,
-    surname: 'Lovelace',
-    givenNames: 'Ada',
-    birthDate: '1990-12-10',
-    sex: 'female',
-    nationalityAsIso31661Alpha3: 'GBR',
-    travelDocumentKind: 'passport',
-    travelDocumentNumber: 'GBR123456',
-    consentedToDataSharing: 'yes'
-  };
-  c.destinationCountriesAsIso31661Alpha3 = 'KEN TZA';
+  const c = emptyCertificate();
+  c.centreName = 'St Pancras Travel Clinic';
+  c.whoDesignationReference = 'GBR-YF-014';
+  c.centreCountryAlpha3 = 'GBR';
+  c.uniformStamp = 'data:image/png;base64,stamp';
+  c.clinicianName = 'Dr A. Lovelace';
+  c.clinicianProfessionalStatus = 'MD';
+  c.clinicianRegistrationBody = 'GMC';
+  c.clinicianRegistrationNumber = '7654321';
+  c.patientSurname = 'Lovelace';
+  c.patientGivenNames = 'Ada';
+  c.patientSignature = 'Ada Lovelace';
+  c.patientBirthDate = '1990-12-10';
+  c.patientSex = 'female';
+  c.patientNationalityAlpha3 = 'GBR';
+  c.patientTravelDocumentKind = 'passport';
+  c.patientTravelDocumentNumber = 'GBR123456';
+  c.consentedToDataSharing = 'yes';
+  c.destinationCountriesAlpha3 = 'KEN TZA';
   c.plannedArrivalDate = '2026-03-01';
   c.purposeOfTravel = 'tourism';
-  c.entries = [
-    {
-      ...c.entries[0],
-      disease: 'yellow-fever',
-      vaccineOrProphylaxisName: 'Stamaril',
-      manufacturer: 'Sanofi',
-      batchNumber: 'YF-K2391',
-      route: 'subcutaneous',
-      anatomicalSite: 'left-deltoid',
-      doseAmountValue: 0.5,
-      doseAmountUnit: 'mL',
-      vaccinationDate: '2026-02-12',
-      vaccinationTime: '11:24',
-      administeringClinicianSignatureDataUrl: 'data:image/png;base64,sig',
-      administeringClinicianProfessionalStatus: 'RN',
-      validityStartsOn: addDays('2026-02-12', 10),
-      validityEndsOn: '',
-      validityIsLifetime: 'yes',
-      centreStampImageDataUrl: 'data:image/png;base64,stamp',
-      centreStampApplied: 'yes'
-    }
-  ];
+  c.declaredPregnancy = 'no';
+  c.declaredBreastfeeding = 'no';
+  c.declaredImmunosuppression = 'no';
+  c.entryDisease = 'yellow-fever';
+  c.entryVaccineName = 'Stamaril';
+  c.entryManufacturer = 'Sanofi';
+  c.entryBatchNumber = 'YF-K2391';
+  c.entryRoute = 'subcutaneous';
+  c.entryAnatomicalSite = 'left-deltoid';
+  c.entryDoseAmountValue = 0.5;
+  c.entryDoseAmountUnit = 'mL';
+  c.entryVaccinationDate = '2026-02-12';
+  c.entryVaccinationTime = '11:24';
+  c.entryClinicianSignature = 'data:image/png;base64,sig';
+  c.entryClinicianProfessionalStatus = 'RN';
+  c.entryValidityStartsOn = addDays('2026-02-12', 10);
+  c.entryValidityEndsOn = '';
+  c.entryValidityIsLifetime = 'yes';
+  c.entryCentreStampImage = 'data:image/png;base64,stamp';
+  c.entryCentreStampApplied = 'yes';
   return c;
 }
 
 /** A valid polio certificate with an explicit one-year validity end date. */
 function validPolio(): Certificate {
-  const c = createDefaultCertificate();
-  c.center = {
-    name: 'Bamako Travel Clinic',
-    whoDesignationReference: 'MLI-PV-002',
-    countryAsIso31661Alpha3: 'MLI',
-    uniformStampImageDataUrl: 'data:image/png;base64,stamp'
-  };
-  c.clinician = {
-    name: 'Dr I. Diallo',
-    professionalStatus: 'MD',
-    registrationBody: 'CNOM',
-    registrationNumber: 'ML-4188',
-    signatureImageDataUrl: 'data:image/png;base64,sig'
-  };
-  c.patient = {
-    ...c.patient,
-    surname: 'Diallo',
-    givenNames: 'Idrissa',
-    birthDate: '1985-06-02',
-    sex: 'male',
-    nationalityAsIso31661Alpha3: 'MLI',
-    travelDocumentKind: 'passport',
-    travelDocumentNumber: 'MLI778812',
-    consentedToDataSharing: 'yes'
-  };
-  c.destinationCountriesAsIso31661Alpha3 = 'FRA';
+  const c = emptyCertificate();
+  c.centreName = 'Bamako Travel Clinic';
+  c.whoDesignationReference = 'MLI-PV-002';
+  c.centreCountryAlpha3 = 'MLI';
+  c.uniformStamp = 'data:image/png;base64,stamp';
+  c.clinicianName = 'Dr I. Diallo';
+  c.clinicianProfessionalStatus = 'MD';
+  c.clinicianRegistrationBody = 'CNOM';
+  c.clinicianRegistrationNumber = 'ML-4188';
+  c.patientSurname = 'Diallo';
+  c.patientGivenNames = 'Idrissa';
+  c.patientSignature = 'Idrissa Diallo';
+  c.patientBirthDate = '1985-06-02';
+  c.patientSex = 'male';
+  c.patientNationalityAlpha3 = 'MLI';
+  c.patientTravelDocumentKind = 'passport';
+  c.patientTravelDocumentNumber = 'MLI778812';
+  c.consentedToDataSharing = 'yes';
+  c.destinationCountriesAlpha3 = 'FRA';
   c.plannedArrivalDate = '2026-03-15';
   c.purposeOfTravel = 'business';
-  c.entries = [
-    {
-      ...c.entries[0],
-      disease: 'polio',
-      vaccineOrProphylaxisName: 'IPV',
-      manufacturer: 'GSK',
-      batchNumber: 'PV-D4188',
-      route: 'intramuscular',
-      anatomicalSite: 'right-deltoid',
-      doseAmountValue: 0.5,
-      doseAmountUnit: 'mL',
-      vaccinationDate: '2026-02-19',
-      vaccinationTime: '08:00',
-      administeringClinicianSignatureDataUrl: 'data:image/png;base64,sig',
-      administeringClinicianProfessionalStatus: 'RN',
-      validityStartsOn: '2026-02-19',
-      validityEndsOn: '2027-02-19',
-      validityIsLifetime: 'no',
-      centreStampImageDataUrl: 'data:image/png;base64,stamp',
-      centreStampApplied: 'yes'
-    }
-  ];
+  c.entryDisease = 'polio';
+  c.entryVaccineName = 'IPV';
+  c.entryManufacturer = 'GSK';
+  c.entryBatchNumber = 'PV-D4188';
+  c.entryRoute = 'intramuscular';
+  c.entryAnatomicalSite = 'right-deltoid';
+  c.entryDoseAmountValue = 0.5;
+  c.entryDoseAmountUnit = 'mL';
+  c.entryVaccinationDate = '2026-02-19';
+  c.entryVaccinationTime = '08:00';
+  c.entryClinicianSignature = 'data:image/png;base64,sig';
+  c.entryClinicianProfessionalStatus = 'RN';
+  c.entryValidityStartsOn = '2026-02-19';
+  c.entryValidityEndsOn = '2027-02-19';
+  c.entryValidityIsLifetime = 'no';
+  c.entryCentreStampImage = 'data:image/png;base64,stamp';
+  c.entryCentreStampApplied = 'yes';
   return c;
 }
 
-/** An invalid certificate: missing manufacturer/batch, missing clinician signature and stamp. */
-function invalidIncomplete(): Certificate {
-  const c = createDefaultCertificate();
-  c.center = {
-    name: 'Stockholm Vaccination Centre',
-    whoDesignationReference: '',
-    countryAsIso31661Alpha3: 'SWE',
-    uniformStampImageDataUrl: ''
-  };
-  c.clinician = {
-    name: 'Dr S. Lindqvist',
-    professionalStatus: 'MD',
-    registrationBody: '',
-    registrationNumber: '',
-    signatureImageDataUrl: ''
-  };
-  c.patient = {
-    ...c.patient,
-    surname: 'Lindqvist',
-    givenNames: 'Sara',
-    birthDate: '1995-09-09',
-    sex: 'female',
-    nationalityAsIso31661Alpha3: 'SWE',
-    travelDocumentKind: 'passport',
-    travelDocumentNumber: 'SWE551020'
-  };
-  c.destinationCountriesAsIso31661Alpha3 = 'BRA';
+/** An incomplete certificate: no manufacturer, batch, clinician signature or stamp. */
+function incompleteYellowFever(): Certificate {
+  const c = emptyCertificate();
+  c.centreName = 'Stockholm Vaccination Centre';
+  c.whoDesignationReference = '';
+  c.centreCountryAlpha3 = 'SWE';
+  c.uniformStamp = '';
+  c.clinicianName = 'Dr S. Lindqvist';
+  c.clinicianProfessionalStatus = 'MD';
+  c.clinicianRegistrationBody = '';
+  c.clinicianRegistrationNumber = '';
+  c.patientSurname = 'Lindqvist';
+  c.patientGivenNames = 'Sara';
+  c.patientSignature = 'Sara Lindqvist';
+  c.patientBirthDate = '1995-09-09';
+  c.patientSex = 'female';
+  c.patientNationalityAlpha3 = 'SWE';
+  c.patientTravelDocumentKind = 'passport';
+  c.patientTravelDocumentNumber = 'SWE551020';
+  c.destinationCountriesAlpha3 = 'BRA';
   c.purposeOfTravel = 'tourism';
-  c.entries = [
-    {
-      ...c.entries[0],
-      disease: 'yellow-fever',
-      vaccineOrProphylaxisName: 'Stamaril',
-      manufacturer: '',
-      batchNumber: '',
-      route: 'subcutaneous',
-      anatomicalSite: 'left-deltoid',
-      vaccinationDate: '2026-05-09',
-      validityStartsOn: addDays('2026-05-09', 10),
-      validityIsLifetime: 'yes',
-      centreStampImageDataUrl: '',
-      centreStampApplied: ''
-    }
-  ];
+  c.declaredPregnancy = 'no';
+  c.declaredBreastfeeding = 'no';
+  c.declaredImmunosuppression = 'no';
+  c.entryDisease = 'yellow-fever';
+  c.entryVaccineName = 'Stamaril';
+  c.entryManufacturer = '';
+  c.entryBatchNumber = '';
+  c.entryRoute = 'subcutaneous';
+  c.entryAnatomicalSite = 'left-deltoid';
+  c.entryVaccinationDate = '2026-05-09';
+  c.entryValidityStartsOn = addDays('2026-05-09', 10);
+  c.entryValidityIsLifetime = 'yes';
+  c.entryCentreStampImage = '';
+  c.entryCentreStampApplied = '';
   return c;
 }
 
-/** A valid two-entry certificate (COVID-19 + yellow fever) with a declared pregnancy warning. */
+/** A valid COVID-19 certificate with a declared pregnancy warning. */
 function validWithWarning(): Certificate {
-  const c = createDefaultCertificate();
-  c.center = {
-    name: 'Osaka International Clinic',
-    whoDesignationReference: 'JPN-YF-031',
-    countryAsIso31661Alpha3: 'JPN',
-    uniformStampImageDataUrl: 'data:image/png;base64,stamp'
-  };
-  c.clinician = {
-    name: 'Dr Y. Sato',
-    professionalStatus: 'MD',
-    registrationBody: 'JMA',
-    registrationNumber: 'JP-2202',
-    signatureImageDataUrl: 'data:image/png;base64,sig'
-  };
-  c.patient = {
-    ...c.patient,
-    surname: 'Sato',
-    givenNames: 'Yuki',
-    birthDate: '1992-04-18',
-    sex: 'female',
-    nationalityAsIso31661Alpha3: 'JPN',
-    travelDocumentKind: 'passport',
-    travelDocumentNumber: 'JPN220211',
-    consentedToDataSharing: 'yes'
-  };
-  c.destinationCountriesAsIso31661Alpha3 = 'KEN';
+  const c = emptyCertificate();
+  c.centreName = 'Osaka International Clinic';
+  c.whoDesignationReference = 'JPN-YF-031';
+  c.centreCountryAlpha3 = 'JPN';
+  c.uniformStamp = 'data:image/png;base64,stamp';
+  c.clinicianName = 'Dr Y. Sato';
+  c.clinicianProfessionalStatus = 'MD';
+  c.clinicianRegistrationBody = 'JMA';
+  c.clinicianRegistrationNumber = 'JP-2202';
+  c.patientSurname = 'Sato';
+  c.patientGivenNames = 'Yuki';
+  c.patientSignature = 'Yuki Sato';
+  c.patientBirthDate = '1992-04-18';
+  c.patientSex = 'female';
+  c.patientNationalityAlpha3 = 'JPN';
+  c.patientTravelDocumentKind = 'passport';
+  c.patientTravelDocumentNumber = 'JPN220211';
+  c.consentedToDataSharing = 'yes';
+  c.destinationCountriesAlpha3 = 'KEN';
   c.plannedArrivalDate = '2026-04-10';
   c.purposeOfTravel = 'humanitarian';
   c.declaredPregnancy = 'yes';
-  c.entries = [
-    {
-      ...c.entries[0],
-      disease: 'covid-19',
-      vaccineOrProphylaxisName: 'Comirnaty',
-      manufacturer: 'Pfizer-BioNTech',
-      batchNumber: 'CO-PFI-2202',
-      route: 'intramuscular',
-      anatomicalSite: 'left-deltoid',
-      doseAmountValue: 0.3,
-      doseAmountUnit: 'mL',
-      vaccinationDate: '2026-03-12',
-      administeringClinicianSignatureDataUrl: 'data:image/png;base64,sig',
-      administeringClinicianProfessionalStatus: 'RN',
-      validityStartsOn: '2026-03-12',
-      validityEndsOn: '2027-03-12',
-      validityIsLifetime: 'no',
-      centreStampImageDataUrl: 'data:image/png;base64,stamp',
-      centreStampApplied: 'yes'
-    }
-  ];
+  c.entryDisease = 'covid-19';
+  c.entryVaccineName = 'Comirnaty';
+  c.entryManufacturer = 'Pfizer-BioNTech';
+  c.entryBatchNumber = 'CO-PFI-2202';
+  c.entryRoute = 'intramuscular';
+  c.entryAnatomicalSite = 'left-deltoid';
+  c.entryDoseAmountValue = 0.3;
+  c.entryDoseAmountUnit = 'mL';
+  c.entryVaccinationDate = '2026-03-12';
+  c.entryClinicianSignature = 'data:image/png;base64,sig';
+  c.entryClinicianProfessionalStatus = 'RN';
+  c.entryValidityStartsOn = '2026-03-12';
+  c.entryValidityEndsOn = '2027-03-12';
+  c.entryValidityIsLifetime = 'no';
+  c.entryCentreStampImage = 'data:image/png;base64,stamp';
+  c.entryCentreStampApplied = 'yes';
   return c;
 }
 
@@ -262,7 +210,7 @@ export const sampleCertificates: SampleCertificate[] = [
     id: 'ICVP-2026-0003',
     vaccineeName: 'Lindqvist, Sara',
     issuedDate: '2026-05-09',
-    data: invalidIncomplete()
+    data: incompleteYellowFever()
   },
   {
     id: 'ICVP-2026-0004',
@@ -275,16 +223,14 @@ export const sampleCertificates: SampleCertificate[] = [
 /** Dashboard rows derived by running the shared engine over each sample. */
 export const sampleCertificateRows: DashboardRow[] = sampleCertificates.map((s) => {
   const report = validateCertificate(s.data);
-  const first = s.data.entries[0];
   return {
     id: s.id,
     vaccineeName: s.vaccineeName,
-    centre: s.data.center.name,
-    issuingCountry: s.data.center.countryAsIso31661Alpha3,
-    primaryDisease: first?.disease || '',
-    entriesCount: s.data.entries.length,
-    vaccinationDate: first?.vaccinationDate || '',
-    validityStatus: overallValidityStatus(report.overallValid),
+    centre: s.data.centreName,
+    issuingCountry: s.data.centreCountryAlpha3,
+    primaryDisease: s.data.entryDisease,
+    vaccinationDate: s.data.entryVaccinationDate,
+    validityStatus: report.validityStatus,
     errorCount: report.firedRules.filter((r) => r.severity === 'error').length,
     warningCount: report.firedRules.filter((r) => r.severity === 'warning').length
   };

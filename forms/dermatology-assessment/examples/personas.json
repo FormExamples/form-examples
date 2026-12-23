@@ -99,12 +99,6 @@
             "score": 1
           },
           {
-            "id": "DLQI-03",
-            "domain": "Daily activities",
-            "description": "Over the last week, how much has your skin interfered with you going shopping or looking after your home or garden?",
-            "score": 0
-          },
-          {
             "id": "DLQI-04",
             "domain": "Daily activities",
             "description": "Over the last week, how much has your skin influenced the clothes you wear?",
@@ -115,43 +109,13 @@
             "domain": "Leisure",
             "description": "Over the last week, how much has your skin affected any social or leisure activities?",
             "score": 1
-          },
-          {
-            "id": "DLQI-06",
-            "domain": "Leisure",
-            "description": "Over the last week, how much has your skin made it difficult for you to do any sport?",
-            "score": 0
-          },
-          {
-            "id": "DLQI-07",
-            "domain": "Work and school",
-            "description": "Over the last week, has your skin prevented you from working or studying? If \"No\", over the last week how much has your skin been a problem at work or studying?",
-            "score": 0
-          },
-          {
-            "id": "DLQI-08",
-            "domain": "Relationships",
-            "description": "Over the last week, how much has your skin created problems with your partner or any of your close friends or relatives?",
-            "score": 0
-          },
-          {
-            "id": "DLQI-09",
-            "domain": "Relationships",
-            "description": "Over the last week, how much has your skin caused any sexual difficulties?",
-            "score": 0
-          },
-          {
-            "id": "DLQI-10",
-            "domain": "Treatment",
-            "description": "Over the last week, how much of a problem has the treatment for your skin been, for example by making your home messy, or by taking up time?",
-            "score": 0
           }
         ],
         "additionalFlags": [
           {
             "id": "FLAG-SIZE-001",
             "category": "Lesion Concern",
-            "message": "Lesion >6mm (20mm) - exceeds safe threshold for pigmented lesions.",
+            "message": "Lesion >6mm (20mm) - exceeds safe threshold for pigmented lesions",
             "priority": "medium"
           }
         ]
@@ -285,12 +249,6 @@
             "score": 1
           },
           {
-            "id": "DLQI-09",
-            "domain": "Relationships",
-            "description": "Over the last week, how much has your skin caused any sexual difficulties?",
-            "score": 0
-          },
-          {
             "id": "DLQI-10",
             "domain": "Treatment",
             "description": "Over the last week, how much of a problem has the treatment for your skin been, for example by making your home messy, or by taking up time?",
@@ -301,13 +259,13 @@
           {
             "id": "FLAG-CHANGE-001",
             "category": "Rapidly Changing Lesion",
-            "message": "Lesion reported as worsening - monitor closely for malignant transformation.",
+            "message": "Lesion reported as worsening - monitor closely for malignant transformation",
             "priority": "high"
           },
           {
             "id": "FLAG-SIZE-001",
             "category": "Lesion Concern",
-            "message": "Lesion >6mm (50mm) - exceeds safe threshold for pigmented lesions.",
+            "message": "Lesion >6mm (50mm) - exceeds safe threshold for pigmented lesions",
             "priority": "medium"
           }
         ]
@@ -457,19 +415,283 @@
           {
             "id": "FLAG-CHANGE-001",
             "category": "Rapidly Changing Lesion",
-            "message": "Lesion reported as worsening - monitor closely for malignant transformation.",
+            "message": "Lesion reported as worsening - monitor closely for malignant transformation",
             "priority": "high"
           },
           {
             "id": "FLAG-AUTOIMMUNE-001",
             "category": "Autoimmune Disease",
-            "message": "Autoimmune disease present: Psoriatic arthritis - consider systemic involvement.",
+            "message": "Autoimmune disease present: Psoriatic arthritis - consider systemic involvement",
             "priority": "medium"
           },
           {
             "id": "FLAG-SIZE-001",
             "category": "Lesion Concern",
-            "message": "Lesion >6mm (120mm) - exceeds safe threshold for pigmented lesions.",
+            "message": "Lesion >6mm (120mm) - exceeds safe threshold for pigmented lesions",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "one-question-unanswered",
+      "description": "Cardiff scoring rule: question 9 unanswered scores 0. The rest are 2+2+1+1+1+1+3+0+0 = 11, the lowest very large effect; question 7 is \"prevented work\" (3).",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "1996-06-19",
+          "sex": "female",
+          "skinType": "III"
+        },
+        "chiefComplaint": {
+          "primaryConcern": "Dry, itchy patches on the hands",
+          "duration": "3 months",
+          "location": "Dorsum of both hands",
+          "progression": "fluctuating",
+          "previousTreatments": "Emollients"
+        },
+        "dlqiQuestionnaire": {
+          "q1": 2,
+          "q2": 2,
+          "q3": 1,
+          "q4": 1,
+          "q5": 1,
+          "q6": 1,
+          "q7": 3,
+          "q8": 0,
+          "q9": null,
+          "q10": 0
+        },
+        "lesionCharacteristics": {
+          "type": "patch",
+          "color": "erythematous",
+          "border": "poorly-defined",
+          "sizeMillimeters": 5,
+          "distribution": "localized",
+          "number": "few",
+          "surface": "scaly"
+        },
+        "medicalHistory": {
+          "previousSkinConditions": "Childhood atopic eczema",
+          "autoimmuneDiseases": "no",
+          "autoimmuneDiseaseDetails": "",
+          "immunosuppression": "no",
+          "immunosuppressionDetails": "",
+          "cancerHistory": "no",
+          "cancerHistoryDetails": ""
+        },
+        "currentMedications": {
+          "topicals": [],
+          "systemics": [],
+          "biologics": [],
+          "otcProducts": "Emollient cream"
+        },
+        "allergies": {
+          "drugAllergies": [],
+          "contactAllergies": "",
+          "latexAllergy": "no"
+        },
+        "familyHistory": {
+          "psoriasis": "no",
+          "eczema": "yes",
+          "melanoma": "no",
+          "skinCancer": "no",
+          "autoimmune": "no",
+          "otherDetails": ""
+        },
+        "socialHistory": {
+          "sunExposure": "minimal",
+          "tanningHistory": "never",
+          "occupation": "Office worker",
+          "cosmeticsUse": "Fragrance-free products"
+        }
+      },
+      "expected": {
+        "dlqiScore": 11,
+        "dlqiCategoryLabel": "Very large effect",
+        "answeredCount": 9,
+        "firedRules": [
+          {
+            "id": "DLQI-01",
+            "domain": "Symptoms and feelings",
+            "description": "Over the last week, how itchy, sore, painful or stinging has your skin been?",
+            "score": 2
+          },
+          {
+            "id": "DLQI-02",
+            "domain": "Symptoms and feelings",
+            "description": "Over the last week, how embarrassed or self-conscious have you been because of your skin?",
+            "score": 2
+          },
+          {
+            "id": "DLQI-03",
+            "domain": "Daily activities",
+            "description": "Over the last week, how much has your skin interfered with you going shopping or looking after your home or garden?",
+            "score": 1
+          },
+          {
+            "id": "DLQI-04",
+            "domain": "Daily activities",
+            "description": "Over the last week, how much has your skin influenced the clothes you wear?",
+            "score": 1
+          },
+          {
+            "id": "DLQI-05",
+            "domain": "Leisure",
+            "description": "Over the last week, how much has your skin affected any social or leisure activities?",
+            "score": 1
+          },
+          {
+            "id": "DLQI-06",
+            "domain": "Leisure",
+            "description": "Over the last week, how much has your skin made it difficult for you to do any sport?",
+            "score": 1
+          },
+          {
+            "id": "DLQI-07",
+            "domain": "Work and school",
+            "description": "Over the last week, has your skin prevented you from working or studying? If \"No\", over the last week how much has your skin been a problem at work or studying?",
+            "score": 3
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete DLQI",
+            "message": "Question 9 of the DLQI is unanswered and scored as 0",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-questions-unanswered",
+      "description": "Cardiff scoring rule: with questions 9 and 10 unanswered the DLQI is not scored, although the answers add up to 12. No total and no category.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "1996-06-19",
+          "sex": "female",
+          "skinType": "III"
+        },
+        "chiefComplaint": {
+          "primaryConcern": "Dry, itchy patches on the hands",
+          "duration": "3 months",
+          "location": "Dorsum of both hands",
+          "progression": "fluctuating",
+          "previousTreatments": "Emollients"
+        },
+        "dlqiQuestionnaire": {
+          "q1": 3,
+          "q2": 2,
+          "q3": 1,
+          "q4": 1,
+          "q5": 1,
+          "q6": 1,
+          "q7": 3,
+          "q8": 0,
+          "q9": null,
+          "q10": null
+        },
+        "lesionCharacteristics": {
+          "type": "patch",
+          "color": "erythematous",
+          "border": "poorly-defined",
+          "sizeMillimeters": 5,
+          "distribution": "localized",
+          "number": "few",
+          "surface": "scaly"
+        },
+        "medicalHistory": {
+          "previousSkinConditions": "Childhood atopic eczema",
+          "autoimmuneDiseases": "no",
+          "autoimmuneDiseaseDetails": "",
+          "immunosuppression": "no",
+          "immunosuppressionDetails": "",
+          "cancerHistory": "no",
+          "cancerHistoryDetails": ""
+        },
+        "currentMedications": {
+          "topicals": [],
+          "systemics": [],
+          "biologics": [],
+          "otcProducts": "Emollient cream"
+        },
+        "allergies": {
+          "drugAllergies": [],
+          "contactAllergies": "",
+          "latexAllergy": "no"
+        },
+        "familyHistory": {
+          "psoriasis": "no",
+          "eczema": "yes",
+          "melanoma": "no",
+          "skinCancer": "no",
+          "autoimmune": "no",
+          "otherDetails": ""
+        },
+        "socialHistory": {
+          "sunExposure": "minimal",
+          "tanningHistory": "never",
+          "occupation": "Office worker",
+          "cosmeticsUse": "Fragrance-free products"
+        }
+      },
+      "expected": {
+        "dlqiScore": null,
+        "dlqiCategoryLabel": "",
+        "answeredCount": 8,
+        "firedRules": [
+          {
+            "id": "DLQI-01",
+            "domain": "Symptoms and feelings",
+            "description": "Over the last week, how itchy, sore, painful or stinging has your skin been?",
+            "score": 3
+          },
+          {
+            "id": "DLQI-02",
+            "domain": "Symptoms and feelings",
+            "description": "Over the last week, how embarrassed or self-conscious have you been because of your skin?",
+            "score": 2
+          },
+          {
+            "id": "DLQI-03",
+            "domain": "Daily activities",
+            "description": "Over the last week, how much has your skin interfered with you going shopping or looking after your home or garden?",
+            "score": 1
+          },
+          {
+            "id": "DLQI-04",
+            "domain": "Daily activities",
+            "description": "Over the last week, how much has your skin influenced the clothes you wear?",
+            "score": 1
+          },
+          {
+            "id": "DLQI-05",
+            "domain": "Leisure",
+            "description": "Over the last week, how much has your skin affected any social or leisure activities?",
+            "score": 1
+          },
+          {
+            "id": "DLQI-06",
+            "domain": "Leisure",
+            "description": "Over the last week, how much has your skin made it difficult for you to do any sport?",
+            "score": 1
+          },
+          {
+            "id": "DLQI-07",
+            "domain": "Work and school",
+            "description": "Over the last week, has your skin prevented you from working or studying? If \"No\", over the last week how much has your skin been a problem at work or studying?",
+            "score": 3
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete DLQI",
+            "message": "2 of 10 DLQI questions unanswered (9, 10) - the DLQI cannot be scored",
             "priority": "medium"
           }
         ]

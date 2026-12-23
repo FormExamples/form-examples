@@ -1,4 +1,5 @@
 import type { AdditionalFlag, IssueTrackerAssessment } from './types';
+import { missingScores } from './utils';
 
 // Safety-critical flags that fire independently of the composite priority.
 // Each flag has a stable id, a category, a priority, a description, and a
@@ -87,6 +88,17 @@ export function computeFlags(data: IssueTrackerAssessment): AdditionalFlag[] {
       description: `Issue category "${reporter.issueCategory}" with harm ≥ 2 — regulatory reporting may apply.`,
       suggestedAction:
         'Notify compliance / legal; prepare LFPSE / ICO / RIDDOR / MHRA report as appropriate.'
+    });
+  }
+
+  const missing = missingScores(scores);
+  if (missing.length > 0) {
+    out.push({
+      flagId: 'F-INCOMPLETE-001',
+      category: 'other',
+      priority: 'low',
+      description: `Assessment incomplete - not answered: ${missing.join(', ')}`,
+      suggestedAction: 'Record the missing scores before relying on the composite priority.'
     });
   }
 

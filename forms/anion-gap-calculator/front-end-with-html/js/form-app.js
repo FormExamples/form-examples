@@ -468,8 +468,8 @@ function renderStep5() {
 /** Render the live anion-gap value, correction, and classification badge. */
 function renderLiveResult() {
   const grade = calculateAnionGap(state);
-  const badge = grade.classification === 'unknown'
-    ? `<span class="muted">${esc(classificationLabel('unknown'))}</span>`
+  const badge = grade.classification === ''
+    ? `<span class="muted">${esc(classificationLabel(''))}</span>`
     : `<span class="risk-badge ${classificationClass(grade.classification)}">${esc(classificationLabel(grade.classification))}</span>`;
   const corrected = grade.correctedAnionGap !== null
     ? ` <span class="muted">(corrected ${fmtGap(grade.correctedAnionGap)})</span>`

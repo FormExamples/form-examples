@@ -2,7 +2,7 @@ import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
   fitnessStatementLabel,
-  restrictionPriorityLabel,
+  restrictionPriorityDisplay,
   clinicianRoleLabel,
   mechanismLabel,
   calculateAge
@@ -42,7 +42,7 @@ export function buildPdfDocument(
         margin: [0, 0, 0, 4]
       },
       {
-        text: `Restriction priority: ${restrictionPriorityLabel(result.restrictionPriority)}`,
+        text: `Restriction priority: ${restrictionPriorityDisplay(result)}`,
         fontSize: 12,
         alignment: 'center',
         color: '#4b5563',

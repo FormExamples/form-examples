@@ -28,6 +28,7 @@
 <platelet_count>0.0</platelet_count>
 <bleeding_disorder>true</bleeding_disorder>
 <immunosuppressed>true</immunosuppressed>
+<screen_complete>true</screen_complete>
 <urgency>routine</urgency>
 <supervising_consultant></supervising_consultant>
 <requester_contact>07700900001</requester_contact>

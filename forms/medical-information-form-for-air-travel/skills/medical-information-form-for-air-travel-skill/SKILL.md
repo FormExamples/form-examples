@@ -11,27 +11,27 @@ This skill is the end-user-facing guide to this specific form; for cross-form co
 
 ## Scoring engine
 
-- **Input shape:** `MedifAssessment` TypeScript type containing trip details,
+- **Input shape:** flat `MedifAssessment` TypeScript type containing trip details,
   passenger identity, attending-physician identity, 7 clinical sections
   (cardiovascular, respiratory, recent-event, pregnancy, communicable,
   in-flight-needs, medications) and the requested accommodations.
 - **Output shape:**
   ```ts
-  evaluateFitnessToFly(data: MedifAssessment): {
-    fitnessBand: 'fit' | 'fit-with-conditions' | 'requires-review' | 'unfit-to-fly';
+  evaluateFitness(data: MedifAssessment): {
+    band: 'fit' | 'fit-with-conditions' | 'requires-review' | 'unfit-to-fly' | ''; // '' = incomplete
+    provisional: boolean;
+    missingItems: string[];
     firedRules: FiredRule[];
     safetyFlags: SafetyFlag[];
     deskRecommendation: string;
-    validUntil: string; // ISO 8601 date
+    validUntil: string; // ISO 8601 date, '' until signed
   }
   ```
 - **Algorithm:** max-grade — the worst-band finding sets the overall
-  fitness band; `fit` is the default when no rules fire.
-- **Engine files:** `types.ts`, `utils.ts`, `equipment-rules.ts`,
-  `recent-event-rules.ts`, `cardiorespiratory-rules.ts`, `pregnancy-rules.ts`,
-  `communicable-rules.ts`, `composite-grader.ts`, `flagged-issues.ts`.
-- **Tests:** `composite-grader.test.ts`, `recent-event-rules.test.ts`,
-  `cardiorespiratory-rules.test.ts`, `pregnancy-rules.test.ts`.
+  fitness band; `fit` when no rules fire and every scored question is answered.
+- **Engine files:** `types.ts`, `utils.ts`, `completeness.ts`, `fitness-rules.ts`,
+  `composite-grader.ts`, `flagged-issues.ts`, and the same names in `front-end-with-html/js/`.
+- **Tests:** `composite-grader.test.ts`.
 
 ## Worked examples
 

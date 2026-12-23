@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { untrack } from "svelte";
     import type { SvelteHTMLElements } from "svelte/elements";
     // ColorRadioInput component
     //
@@ -15,7 +14,7 @@
     //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
     //   name — string, optional. Radio group name for mutual exclusion.
     //   value — string, optional. The value representing this radio option.
-    //   checked — boolean, default false. Whether the option is selected. Reset restores the initial choice.
+    //   checked — boolean, default false. Whether this radio button is selected.
     //   disabled — boolean, default false. Whether the radio button is disabled.
     //   ...restProps — additional HTML attributes spread onto the <input>.
     //
@@ -79,8 +78,6 @@
         SvelteHTMLElements["input"],
         "color" | "label" | "name" | "value" | "checked" | "disabled"
     > = $props();
-
-    const initialChecked = untrack(() => checked);
 </script>
 
 <!-- ColorRadioInput.svelte -->
@@ -93,7 +90,6 @@
     data-color={color}
     style:--color-radio-input-color={color}
     {checked}
-    defaultChecked={initialChecked}
     {disabled}
     {...restProps}
 />

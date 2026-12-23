@@ -246,6 +246,13 @@
             "priority": "medium",
             "description": "A lithium, carboxyhaemoglobin, or salicylate level is in a range that may warrant urgent referral.",
             "suggestedAction": "Consider urgent referral to the appropriate specialist / toxicology team."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: overall result status.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }
@@ -333,6 +340,13 @@
             "priority": "medium",
             "description": "A lithium, carboxyhaemoglobin, or salicylate level is in a range that may warrant urgent referral.",
             "suggestedAction": "Consider urgent referral to the appropriate specialist / toxicology team."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: overall result status.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }
@@ -420,6 +434,13 @@
             "priority": "medium",
             "description": "A lithium, carboxyhaemoglobin, or salicylate level is in a range that may warrant urgent referral.",
             "suggestedAction": "Consider urgent referral to the appropriate specialist / toxicology team."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: overall result status.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }
@@ -501,6 +522,13 @@
             "suggestedAction": "Consider repeating the assay on a satisfactory, correctly-timed specimen."
           },
           {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: result values; overall result status.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+          },
+          {
             "flagId": "F-MISSING-MEASUREMENT-001",
             "category": "missing-measurement",
             "priority": "low",
@@ -511,8 +539,8 @@
       }
     },
     {
-      "name": "no-result-value-no-status-inconclusive",
-      "description": "A satisfactory specimen but nothing has been recorded yet — no assay result value and no overall status — classified inconclusive on the 'nothing to interpret' rule (distinct from the insufficient-specimen path above, which is about specimen adequacy rather than missing data); raises the low-priority missing-measurement flag.",
+      "name": "no-result-value-no-status-result-withheld",
+      "description": "A satisfactory specimen, but no assay result, status or narrative yet. Nothing has been measured, so the result is withheld, not called inconclusive (the insufficient-specimen persona covers a recorded inconclusive outcome). The incomplete-report flag names what is missing.",
       "state": {
         "reportingClinician": "Dr Helena Kowalski",
         "originatingRequestReference": "TOX-REQ-100913",
@@ -544,26 +572,26 @@
         "signed": false
       },
       "expected": {
-        "resultClassification": "inconclusive",
-        "abnormalitySeverity": "none",
-        "reportingCategory": "indeterminate",
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
         "reportCompletenessPercent": 60,
-        "followUpUrgency": "recommended",
-        "targetTimeframe": "within 2 weeks",
-        "recommendedAction": "Recommend a repeat or alternative assay to resolve the inconclusive study.",
-        "recommendation": "further-imaging",
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
         "firedRules": [
           {
-            "ruleId": "R-CLASS-INCONCLUSIVE-02",
+            "ruleId": "R-CLASS-INCOMPLETE-01",
             "axis": "classification",
-            "category": "no-result-value",
-            "description": "No assay result value and no overall status recorded; nothing to interpret. Classified as inconclusive."
+            "category": "incomplete-report",
+            "description": "No abnormality is recorded, but the report is incomplete; result classification withheld."
           },
           {
-            "ruleId": "R-SEV-NONE-02",
+            "ruleId": "R-SEV-INCOMPLETE-01",
             "axis": "severity",
-            "category": "inconclusive",
-            "description": "Inconclusive study; abnormality severity not established."
+            "category": "incomplete-report",
+            "description": "No finding that grades severity is recorded, but the report is incomplete; severity withheld."
           },
           {
             "ruleId": "R-COMP-RESULTS-01",
@@ -578,13 +606,20 @@
             "description": "Mandatory report section missing: interpretation / findings narrative."
           },
           {
-            "ruleId": "R-FU-RECOMMENDED-02",
+            "ruleId": "R-FU-INCOMPLETE-01",
             "axis": "follow-up",
-            "category": "inconclusive",
-            "description": "Inconclusive study; repeat or alternative assay recommended."
+            "category": "incomplete-report",
+            "description": "No escalation rule fired, but the report is incomplete; follow-up advice withheld."
           }
         ],
         "flags": [
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: result values; overall result status; findings narrative.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+          },
           {
             "flagId": "F-MISSING-MEASUREMENT-001",
             "category": "missing-measurement",
@@ -669,8 +704,8 @@
       }
     },
     {
-      "name": "paracetamol-below-treatment-line-minor-severity-falls-to-routine",
-      "description": "Paracetamol level plotted below the MHRA nomogram treatment line, a reassuring result — classification 'normal' (the same as a completely blank study) but abnormalitySeverity resolves to 'minor' rather than 'none' (R-SEV-MINOR-01), a distinct 'normal but minor' pairing from the lithium/carboxyhaemoglobin/salicylate gap personas above (which were 'normal but major'). A second real, verified engine characteristic: gradeFollowUp() has no explicit branch for severity 'minor' at all (unlike every sibling test-result engine authored earlier this session, which all had an explicit minor -> 'recommended, per local pathway' branch) — it simply falls through to the routine default (R-FU-ROUTINE-01), so this reassuring-but-not-blank result gets exactly the same follow-up urgency as a fully normal study.",
+      "name": "paracetamol-below-treatment-line-minor-severity-status-missing",
+      "description": "A paracetamol level below the treatment line grades severity minor, but the overall result status has not been recorded. The classification, follow-up and recommendation are withheld until it is; severity is shown at once.",
       "state": {
         "reportingClinician": "Dr Ingrid Solberg",
         "originatingRequestReference": "TOX-REQ-101115",
@@ -702,20 +737,20 @@
         "signed": true
       },
       "expected": {
-        "resultClassification": "normal",
+        "resultClassification": "",
         "abnormalitySeverity": "minor",
         "reportingCategory": "paracetamol-below-treatment-line",
         "reportCompletenessPercent": 100,
-        "followUpUrgency": "routine",
-        "targetTimeframe": "no specific follow-up",
-        "recommendedAction": "No specific toxicology follow-up required; manage per usual care.",
-        "recommendation": "routine-follow-up",
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
         "firedRules": [
           {
-            "ruleId": "R-CLASS-NORMAL-01",
+            "ruleId": "R-CLASS-INCOMPLETE-01",
             "axis": "classification",
-            "category": "no-abnormal-result",
-            "description": "No toxic or abnormal result on an interpretable assay; classified as normal."
+            "category": "incomplete-report",
+            "description": "No abnormality is recorded, but the report is incomplete; result classification withheld."
           },
           {
             "ruleId": "R-SEV-MINOR-01",
@@ -724,13 +759,107 @@
             "description": "Paracetamol level is below the treatment line; a reassuring interpreted result. Severity graded minor."
           },
           {
-            "ruleId": "R-FU-ROUTINE-01",
+            "ruleId": "R-FU-INCOMPLETE-01",
             "axis": "follow-up",
-            "category": "normal",
-            "description": "No escalation rule fired; routine follow-up only."
+            "category": "incomplete-report",
+            "description": "No escalation rule fired, but the report is incomplete; follow-up advice withheld."
           }
         ],
-        "flags": []
+        "flags": [
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: overall result status.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-result-withheld",
+      "description": "A preliminary report saved part-way: overall result status and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing.",
+      "state": {
+        "reportingClinician": "Dr Marcus Webb",
+        "originatingRequestReference": "TOX-REQ-101004",
+        "reportStatus": "preliminary",
+        "performedDate": "2026-06-30",
+        "reportedDate": "2026-06-30",
+        "specimenCondition": "satisfactory",
+        "clinicalHistory": "Altered mental state, query recreational drug use",
+        "suspectedAgent": "Unknown, screening panel requested",
+        "timeSinceIngestionHours": null,
+        "paracetamolLevelMgL": null,
+        "salicylateLevelMgL": null,
+        "ethanolLevel": null,
+        "lithiumLevelMmolL": null,
+        "digoxinLevel": null,
+        "carboxyhaemoglobinPercent": null,
+        "drugsOfAbuseScreen": "Negative for all classes tested",
+        "specificDrugLevel": "",
+        "paracetamolNomogram": "not-applicable",
+        "overallResultStatus": "",
+        "toxicLevelPresent": false,
+        "findingsNarrative": "No drugs of abuse detected on the screening panel.",
+        "impression": "",
+        "reportingCategory": "",
+        "recommendedFollowUp": "Correlate clinically; consider substance-misuse liaison referral",
+        "criticalResultCommunicated": false,
+        "reportedTo": "",
+        "clinicianNotes": "",
+        "signed": false
+      },
+      "expected": {
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
+        "reportCompletenessPercent": 80,
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-INCOMPLETE-01",
+            "axis": "classification",
+            "category": "incomplete-report",
+            "description": "No abnormality is recorded, but the report is incomplete; result classification withheld."
+          },
+          {
+            "ruleId": "R-SEV-INCOMPLETE-01",
+            "axis": "severity",
+            "category": "incomplete-report",
+            "description": "No finding that grades severity is recorded, but the report is incomplete; severity withheld."
+          },
+          {
+            "ruleId": "R-COMP-IMPRESSION-01",
+            "axis": "completeness",
+            "category": "impression",
+            "description": "Mandatory report section missing: impression."
+          },
+          {
+            "ruleId": "R-FU-INCOMPLETE-01",
+            "axis": "follow-up",
+            "category": "incomplete-report",
+            "description": "No escalation rule fired, but the report is incomplete; follow-up advice withheld."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-MISSING-IMPRESSION-001",
+            "category": "missing-impression",
+            "priority": "medium",
+            "description": "No impression / conclusion has been recorded.",
+            "suggestedAction": "Add an impression that answers the clinical question."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: overall result status; impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+          }
+        ]
       }
     }
   ]

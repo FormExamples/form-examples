@@ -16,7 +16,7 @@
  * @typedef {'16-39' | '40-59' | '60-74' | '75-plus' | ''} AgeBand
  * @typedef {'female' | 'male' | 'intersex' | 'unknown' | ''} Sex
  * @typedef {'yes' | 'no' | ''} YesNo
- * @typedef {'lower' | 'higher'} RiskBand
+ * @typedef {'lower' | 'higher' | ''} RiskBand
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -93,12 +93,13 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {0 | 1} respiratoryRatePoint
- * @property {0 | 1} mentationPoint
- * @property {0 | 1} systolicBloodPressurePoint
- * @property {0 | 1 | 2 | 3} qsofaScore
+ * @property {0 | 1 | null} respiratoryRatePoint         - null when not recorded, as for the other points
+ * @property {0 | 1 | null} mentationPoint
+ * @property {0 | 1 | null} systolicBloodPressurePoint
+ * @property {0 | 1 | 2 | 3 | null} qsofaScore   - null while withheld; a lower bound when `complete` is false
  * @property {RiskBand} riskBand
  * @property {YesNo} thresholdMet
+ * @property {boolean} complete
  * @property {FiredCriterion[]} firedCriteria
  * @property {FlaggedIssue[]} flaggedIssues
  * @property {string} timestamp
@@ -144,8 +145,25 @@ function riskBandLabel(band) {
   switch (band) {
     case 'lower': return 'Lower risk (qSOFA 0-1)';
     case 'higher': return 'Higher risk (qSOFA 2-3)';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** Total for display. While items are unanswered it is a lower bound, not a result. */
+function totalLabel(total, complete) {
+  if (total === null || total === undefined) return '—';
+  return complete ? String(total) : `At least ${total}`;
+}
+
+/** Band for display, marked provisional while items are unanswered. */
+function gradedBandLabel(band, complete) {
+  const label = riskBandLabel(band);
+  if (band === '' || complete) return label;
+  // The label's score range would read as the total, which is not known yet.
+  const name = label.replace(/ \(.*\)$/, '');
+  return band === 'higher'
+    ? `${name} (provisional)`
+    : `At least ${name.toLowerCase()} (provisional)`;
 }
 
 /** CSS class hint for the risk-band badge (reuses the shared risk palette). */
@@ -211,4 +229,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, riskBandLabel, riskBandClass, clinicianRoleLabel, careSettingLabel, sexLabel, ageBandLabel, priorityLabel };
+export { emptyAssessment, riskBandLabel, totalLabel, gradedBandLabel, riskBandClass, clinicianRoleLabel, careSettingLabel, sexLabel, ageBandLabel, priorityLabel };

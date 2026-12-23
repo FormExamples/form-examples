@@ -65,7 +65,8 @@ describe('Cytology request four-axis vetting engine', () => {
   it('grades a complete, appropriate, routine screening as usually-appropriate / routine / accept', () => {
     const g = calculateGrade(createRoutineScreening());
     expect(g.appropriatenessBand).toBe('usually-appropriate');
-    expect(g.preanalyticalBand).toBe('ok');
+    // Not collected yet, so there is no specimen to assess, and nothing left to ask.
+    expect(g.preanalyticalBand).toBe('');
     expect(g.completenessPercent).toBe(100);
     expect(g.triageTier).toBe('routine');
     expect(g.recommendation).toBe('accept');
@@ -151,5 +152,28 @@ describe('Cytology request flag detection', () => {
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((x, y) => order[x] - order[y]);
     expect(priorities).toEqual(sorted);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('keeps a stale specimen at reject-risk, and gives no band before collection', () => {
+    const r = createRoutineScreening();
+    r.collection = { specimenCollected: 'yes', collectionDatetime: '2026-01-02T08:00' };
+    expect(calculateGrade(r).preanalyticalBand).toBe('reject-risk');
+    r.collection = { specimenCollected: 'no', collectionDatetime: '' };
+    expect(calculateGrade(r).preanalyticalBand).toBe('');
+    expect(calculateGrade(r).flags.some((f) => f.flagId === 'F-UNANSWERED-001')).toBe(false);
+  });
+
+  it('withholds the specimen-adequacy band from a blank request', () => {
+    const g = calculateGrade(createDefaultRequest());
+    expect(g.preanalyticalBand).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(g.recommendation).not.toBe('accept');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-PREANALYTICAL-INCOMPLETE')).toBe(true);
+    expect(g.firedRules.some((r) => r.ruleId === 'R-PREANALYTICAL-NOT-COLLECTED')).toBe(false);
+    expect(g.appropriatenessScore).toBeNull();
+    expect(g.appropriatenessBand).toBe('');
+    expect(g.flags.some((f) => f.flagId === 'F-UNANSWERED-001')).toBe(true);
   });
 });

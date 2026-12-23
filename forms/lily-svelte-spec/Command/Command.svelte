@@ -30,7 +30,7 @@
     //
     // Keyboard:
     //   - Tab: Move focus into and out of the search input
-    //   - Arrow keys move the highlight. Enter activates it and Escape clears it.
+    //   - Additional keyboard navigation within the listbox should be implemented by the consumer
     //
     // Accessibility:
     //   - role="search" identifies the outer container as a search landmark
@@ -53,9 +53,7 @@
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
-    import { untrack, type Snippet } from "svelte";
-    import { afterFormReset } from "../after-form-reset";
-    import { setActiveOption } from "./option-highlight";
+    import type { Snippet } from "svelte";
     import { attachCommand } from "./command-keys";
 
     const uid = $props.id();
@@ -82,28 +80,7 @@
     let input = $state<HTMLInputElement>();
     let list = $state<HTMLElement>();
 
-    const initialValue = untrack(() => value);
     $effect(() => attachCommand(input!, list!));
-
-    function clearHighlight() {
-        if (input?.hasAttribute("aria-activedescendant") && list)
-            setActiveOption(input, list, null);
-    }
-
-    // Filtering can also start with a new query supplied by the parent.
-    $effect(() => {
-        void value;
-        clearHighlight();
-    });
-
-    $effect(() => {
-        if (!input?.form) return;
-        return afterFormReset(input.form, () => {
-            if (!input || input.value !== input.defaultValue) return;
-            value = input.value;
-            clearHighlight();
-        });
-    });
 </script>
 
 <!-- Command.svelte -->
@@ -118,7 +95,6 @@
         type="search"
         aria-controls={listId}
         bind:value
-        defaultValue={initialValue}
         aria-label={label}
         {placeholder}
         autocomplete="off"

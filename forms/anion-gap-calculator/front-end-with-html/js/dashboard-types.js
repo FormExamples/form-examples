@@ -16,7 +16,7 @@
  * matching the SvelteKit dashboard so the same backend payload can drive either
  * UI without translation.
  *
- * @typedef {'low' | 'normal' | 'high' | 'very-high' | 'unknown'} Classification
+ * @typedef {'low' | 'normal' | 'high' | 'very-high' | ''} Classification
  */
 
 /**

@@ -4,7 +4,10 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    tinettiScoreColor,
+    tinettiCategoryColor,
+    tinettiScoreText,
+    tinettiCategoryText,
+    subscoreText,
     tugCategory,
     tugScoreColor,
     calculateAge
@@ -72,12 +75,19 @@
 
   <main class="mx-16 px-4 py-6">
     <!-- Tinetti score banner -->
-    <div class="mb-6 rounded-xl border-2 p-6 text-center {tinettiScoreColor(result.tinettiTotal)}">
-      <div class="text-3xl font-bold">Tinetti {result.tinettiTotal}/28</div>
+    <div
+      class="mb-6 rounded-xl border-2 p-6 text-center {tinettiCategoryColor(
+        result.tinettiCategory
+      )}"
+    >
+      <div class="text-3xl font-bold">Tinetti {tinettiScoreText(result)}</div>
       <div class="mt-1 text-lg">
-        Balance: {result.balanceScore}/16 | Gait: {result.gaitScore}/12
+        Balance: {subscoreText(result.balanceScore, 16)} | Gait: {subscoreText(
+          result.gaitScore,
+          12
+        )}
       </div>
-      <div class="mt-1 text-lg font-semibold">{result.tinettiCategory}</div>
+      <div class="mt-1 text-lg font-semibold">{tinettiCategoryText(result)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>

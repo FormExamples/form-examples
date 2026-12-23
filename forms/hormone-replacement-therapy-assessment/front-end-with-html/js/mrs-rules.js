@@ -1,30 +1,11 @@
-// Menopause Rating Scale (MRS) scoring rules.
-//
-// Each rule maps a single 5-option response (0-4) to a subscale. The MRS
-// total is the sum of all 11 items (range 0-44). Unanswered items return
-// `null` and are excluded from the total by the grader.
-//
-// Subscale assignments:
-//   Somatic       - items 1-3 + 4 (hot flushes, heart discomfort,
-//                                    sleep problems, joint/muscular pain)
-//   Psychological - items 5-8 (depressive mood, irritability,
-//                              anxiety, fatigue)
-//   Urogenital    - items 9-11 (sexual problems, bladder problems,
-//                                vaginal dryness)
-
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').MRSItemScore} MRSItemScore
- *
- * @typedef {Object} MRSRule
- * @property {string} id
- * @property {string} system
- * @property {string} description
- * @property {'somatic' | 'psychological' | 'urogenital'} subscale
- * @property {(d: AssessmentData) => MRSItemScore} getScore
+ * MRS scoring rule definition.
+ * Each item in the MRS maps to one of three subscales:
+ *   Somatic (items 1-3, 11): hot flushes, heart discomfort, sleep problems, joint pain
+ *   Psychological (items 4-7): depressive mood, irritability, anxiety, fatigue
+ *   Urogenital (items 8-10): sexual problems, bladder problems, vaginal dryness
  */
 
-/** @type {MRSRule[]} */
 const mrsRules = [
   // ─── SOMATIC SUBSCALE ────────────────────────────────────
   {

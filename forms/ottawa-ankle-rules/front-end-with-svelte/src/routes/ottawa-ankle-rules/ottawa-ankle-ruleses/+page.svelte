@@ -25,7 +25,10 @@
     )
   );
 
-  // SVAR DataGrid columns. The two imaging decisions render through the shared
+  // A withheld decision is null, which the grid would otherwise show as a dash.
+  const decisionText = (v: unknown): string => (v === null ? 'Incomplete' : v ? 'Yes' : 'No');
+
+  // DataGrid columns. The two imaging decisions render through the shared
   // engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },
@@ -56,12 +59,12 @@
     {
       id: 'ankleXray',
       header: 'Ankle X-ray',
-      format: fmt((v: boolean) => (v ? 'Yes' : 'No'))
+      format: decisionText
     },
     {
       id: 'footXray',
       header: 'Foot X-ray',
-      format: fmt((v: boolean) => (v ? 'Yes' : 'No'))
+      format: decisionText
     },
     { id: 'flagCount', header: 'Flags', sortable: true }
   ];
@@ -110,6 +113,7 @@
         <option value="foot">Foot X-ray only</option>
         <option value="both">Ankle + foot X-ray</option>
         <option value="neither">No X-ray indicated</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
   </div>

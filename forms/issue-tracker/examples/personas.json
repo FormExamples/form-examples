@@ -1,7 +1,7 @@
 {
   "engine": "front-end-with-html",
   "graderHint": "gradeIssue",
-  "note": "Three hand-authored personas for the Issue Tracker's seven-scale composite grader. gradeIssue(data) grades each of priority/severity/magnitude/harm/failure-condition/MoSCoW/frequency independently and takes compositePriority as the worst (max) band across all seven; a NULL score bands as 'low' for that instrument but pushes NO rule at all (not even a low one) - only a non-null score produces a R-<INSTRUMENT>-<value> rule - so firedRules.length varies with how many of the 7 scores are answered, plus one trailing R-COMPOSITE-<BAND> rule that is always present. additionalFlags are independent threshold checks on the raw scores (not the bands) and fire regardless of the composite: harm===4 (not merely >=4, since 4 is the harm scale's maximum), failure==='A', severity===5, magnitude===10, frequency>=95, moscow===1, and (issueCategory in the regulatory set) AND harm>=2 together. Regenerate 'expected' with: bin/test-personas issue-tracker --update",
+  "note": "Three hand-authored personas for the Issue Tracker's seven-scale composite grader. gradeIssue(data) grades each of priority/severity/magnitude/harm/failure-condition/MoSCoW/frequency independently and takes compositePriority as the worst (max) band across all seven; a NULL score bands as 'low' for that instrument but pushes NO rule at all (not even a low one) - only a non-null score produces a R-<INSTRUMENT>-<value> rule - so firedRules.length varies with how many of the 7 scores are answered, plus one trailing R-COMPOSITE-<BAND> rule, except while the composite is withheld ('' when it would be 'low' and a score is missing). additionalFlags are independent threshold checks on the raw scores (not the bands) and fire regardless of the composite: harm===4 (not merely >=4, since 4 is the harm scale's maximum), failure==='A', severity===5, magnitude===10, frequency>=95, moscow===1, and (issueCategory in the regulatory set) AND harm>=2 together. Regenerate 'expected' with: bin/test-personas issue-tracker --update",
   "personas": [
     {
       "name": "Cosmetic UI bug - every scale at its mildest",
@@ -100,6 +100,7 @@
         "scoreByMoscowRequirement": 4,
         "scoreByFrequencyPercent": 2,
         "compositePriority": "low",
+        "provisional": false,
         "firedRules": [
           {
             "ruleId": "R-PRIORITY-4",
@@ -171,7 +172,7 @@
     },
     {
       "name": "Data-protection near-miss with one unanswered scale",
-      "description": "Non-critical edge case: a bulk-export filter bug sent records to the wrong clinic. Priority rank 2 (high), severity 3 (moderate), magnitude left UNANSWERED (null - bands low but pushes no rule), harm 1 (moderate - below the >=2 regulatory threshold despite issueCategory 'data-protection' being in the regulatory set), failure condition C (moderate), MoSCoW 1 (must have - high band AND the only flag trigger), frequency 30% (high). compositePriority 'high' (from priority/MoSCoW/frequency). Expect seven fired rules (magnitude contributes none) plus the composite rule, and exactly one flag: F-MOSCOW-MUST-001. The regulatory flag does NOT fire (harm 1 is below the >=2 floor even though the category qualifies).",
+      "description": "Non-critical edge case: a bulk-export filter bug sent records to the wrong clinic. Priority rank 2 (high), severity 3 (moderate), magnitude left UNANSWERED (null - bands low but pushes no rule), harm 1 (moderate - below the >=2 regulatory threshold despite issueCategory 'data-protection' being in the regulatory set), failure condition C (moderate), MoSCoW 1 (must have - high band AND the only flag trigger), frequency 30% (high). compositePriority 'high' (from priority/MoSCoW/frequency). Expect seven fired rules (magnitude contributes none) plus the composite rule, marked provisional, and two flags: F-MOSCOW-MUST-001 and F-INCOMPLETE-001 (magnitude of damage). The regulatory flag does NOT fire (harm 1 is below the >=2 floor even though the category qualifies).",
       "state": {
         "reporter": {
           "reporterName": "Adaeze Nwankwo",
@@ -266,6 +267,7 @@
         "scoreByMoscowRequirement": 1,
         "scoreByFrequencyPercent": 30,
         "compositePriority": "high",
+        "provisional": true,
         "firedRules": [
           {
             "ruleId": "R-PRIORITY-2",
@@ -331,6 +333,13 @@
             "priority": "medium",
             "description": "MoSCoW classification \"must have\".",
             "suggestedAction": "Hold release until resolved; do not defer."
+          },
+          {
+            "flagId": "F-INCOMPLETE-001",
+            "category": "other",
+            "priority": "low",
+            "description": "Assessment incomplete - not answered: magnitude of damage",
+            "suggestedAction": "Record the missing scores before relying on the composite priority."
           }
         ]
       }
@@ -432,6 +441,7 @@
         "scoreByMoscowRequirement": 1,
         "scoreByFrequencyPercent": 100,
         "compositePriority": "critical",
+        "provisional": false,
         "firedRules": [
           {
             "ruleId": "R-PRIORITY-1",
@@ -547,6 +557,157 @@
             "priority": "high",
             "description": "Issue category \"clinical-safety\" with harm ≥ 2 — regulatory reporting may apply.",
             "suggestedAction": "Notify compliance / legal; prepare LFPSE / ICO / RIDDOR / MHRA report as appropriate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cosmetic UI bug - harm grade and failure condition not recorded",
+      "description": "Same bug, but the harm grade and failure condition are not recorded: compositePriority is withheld, five fired rules and no composite rule, and only F-INCOMPLETE-001.",
+      "state": {
+        "reporter": {
+          "reporterName": "Jamie Ostrowski",
+          "reporterEmail": "j.ostrowski@example.com",
+          "reporterRole": "support-engineer",
+          "reportedAt": "2026-09-04T09:15",
+          "discoveredAt": "2026-09-04T09:10",
+          "issueCategory": "usability",
+          "environment": "production",
+          "systemName": "Patient Portal",
+          "component": "appointment-booking",
+          "customerOrProjectTag": "",
+          "externalReference": ""
+        },
+        "cc": {
+          "ccSummary": "Date picker occasionally shows the wrong month on first load.",
+          "ccLongDescription": "",
+          "ccReportedByName": "Jamie Ostrowski",
+          "ccReportedVia": "internal-qa"
+        },
+        "pt": {
+          "ptDiscovererName": "",
+          "ptAffectedUsersCount": null,
+          "ptAffectedUserGroups": "",
+          "ptAssignees": "",
+          "ptStakeholdersToInform": "",
+          "ptObservers": ""
+        },
+        "sx": {
+          "sxExternalSignals": "",
+          "sxAlertIds": "",
+          "sxErrorMessages": "",
+          "sxScreenshotsUrl": "",
+          "sxLogsUrl": "",
+          "sxFirstObservedAt": ""
+        },
+        "fx": {
+          "fxBrokenComponents": "",
+          "fxFailedServices": "",
+          "fxStuckProcesses": "",
+          "fxHardwareFaults": "",
+          "fxDataCorruption": ""
+        },
+        "hx": {
+          "hxRelatedIssues": "",
+          "hxPriorOccurrences": null,
+          "hxRecentChangeUrl": "",
+          "hxReferences": "",
+          "hxTimeline": ""
+        },
+        "ix": {
+          "ixHypotheses": "",
+          "ixReproSteps": "",
+          "ixDiagnosticQueries": "",
+          "ixTestsRun": "",
+          "ixBlockingUnknowns": ""
+        },
+        "dx": {
+          "dxRootCause": "",
+          "dxContributingCauses": "",
+          "dxScope": "",
+          "dxConfirmed": ""
+        },
+        "txpx": {
+          "txMitigationSteps": "",
+          "txFixPlan": "",
+          "txWorkaround": "",
+          "txRollbackPlan": "",
+          "txCommunicationPlan": "",
+          "pxExpectedResolutionAt": "",
+          "pxResidualRisk": "",
+          "pxMonitoringPlan": "",
+          "pxRecurrenceLikelihood": "",
+          "pxLessonsLearned": ""
+        },
+        "scores": {
+          "scoreByPriorityRank": 4,
+          "scoreBySeverityOfImpact": 1,
+          "scoreByMagnitudeOfDamage": 1,
+          "scoreByHarmGrade": null,
+          "scoreByFailureCondition": "",
+          "scoreByMoscowRequirement": 4,
+          "scoreByFrequencyPercent": 2
+        }
+      },
+      "expected": {
+        "scoreByPriorityRank": 4,
+        "scoreBySeverityOfImpact": 1,
+        "scoreByMagnitudeOfDamage": 1,
+        "scoreByHarmGrade": null,
+        "scoreByFailureCondition": "",
+        "scoreByMoscowRequirement": 4,
+        "scoreByFrequencyPercent": 2,
+        "compositePriority": "",
+        "provisional": false,
+        "firedRules": [
+          {
+            "ruleId": "R-PRIORITY-4",
+            "instrument": "priority",
+            "grade": "4",
+            "category": "workflow",
+            "description": "Priority rank 4.",
+            "band": "low"
+          },
+          {
+            "ruleId": "R-SEVERITY-1",
+            "instrument": "severity",
+            "grade": "1",
+            "category": "impact",
+            "description": "Severity of impact 1 — minimal impact.",
+            "band": "low"
+          },
+          {
+            "ruleId": "R-MAGNITUDE-1",
+            "instrument": "magnitude",
+            "grade": "1",
+            "category": "damage",
+            "description": "Magnitude of damage 1 on a 1-10 Richter-style scale.",
+            "band": "low"
+          },
+          {
+            "ruleId": "R-MOSCOW-4",
+            "instrument": "moscow",
+            "grade": "4",
+            "category": "requirement",
+            "description": "MoSCoW classification 4 — won't have.",
+            "band": "low"
+          },
+          {
+            "ruleId": "R-FREQUENCY-2",
+            "instrument": "frequency",
+            "grade": "2%",
+            "category": "reach",
+            "description": "Frequency of occurrence 2% of usage affected.",
+            "band": "low"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "flagId": "F-INCOMPLETE-001",
+            "category": "other",
+            "priority": "low",
+            "description": "Assessment incomplete - not answered: harm grade, failure condition",
+            "suggestedAction": "Record the missing scores before relying on the composite priority."
           }
         ]
       }

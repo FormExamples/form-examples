@@ -12,13 +12,15 @@ import type {
   PerioperativeOptimization
 } from './types';
 import { ageInYears, num } from './utils';
-import { computeFriedPhenotypeScore } from './domain-rules';
+import { computeFriedPhenotypeScore, scorePhrase } from './domain-rules';
 
 /** Context the flag rules need beyond the raw assessment. */
 export interface FlagContext {
   domains: DomainResult[];
   mustScore: number | null;
+  mustProvisional: boolean;
   auditCScore: number | null;
+  auditCProvisional: boolean;
   weeksToSurgery: number | null;
 }
 
@@ -26,7 +28,8 @@ export interface FlagContext {
  * Detect safety flags, most severe first.
  *
  * @param {object} data - the assessment data model
- * @param {object} context - { domains, mustScore, auditCScore, weeksToSurgery }
+ * @param {object} context - { domains, mustScore, mustProvisional, auditCScore,
+ *   auditCProvisional, weeksToSurgery }
  * @returns {object[]}
  */
 export function detectFlags(
@@ -51,7 +54,7 @@ export function detectFlags(
       suggestedAction
     });
 
-  const { domains, mustScore, auditCScore } = context;
+  const { domains, mustScore, mustProvisional, auditCScore, auditCProvisional } = context;
   const age = ageInYears(data.patient.birthDate, data.assessment.assessmentDate);
 
   // --- The gating flag: the whole point of the form ----------------------
@@ -65,6 +68,19 @@ export function detectFlags(
       '',
       `${short.length} domain${short.length === 1 ? '' : 's'} cannot be optimized before the listed date: ${short.map((d) => d.domain).join(', ')}. The largest shortfall is ${worst} week${worst === 1 ? '' : 's'}.`,
       'Either move the surgery date to create the window, or record an explicit accept-unoptimized-risk decision at sign-off. Do not proceed believing the patient is optimized.'
+    );
+  }
+
+  // --- Domains with too little answered to grade ----------------------------
+  const missing = domains.filter((d) => d.status === '');
+  if (missing.length > 0) {
+    push(
+      'F-DOMAIN-NOT-ASSESSED-001',
+      'other',
+      'medium',
+      '',
+      `${missing.length} domain${missing.length === 1 ? ' is' : 's are'} not assessed: ${missing.map((d) => d.domain).join(', ')}.`,
+      'Complete the missing answers. The patient is not shown as ready for surgery until every domain is assessed.'
     );
   }
 
@@ -191,7 +207,7 @@ export function detectFlags(
       'high',
       'alcohol',
       auditCScore !== null && auditCScore >= 8
-        ? `AUDIT-C score ${auditCScore} indicates a high level of drinking.`
+        ? `AUDIT-C score ${scorePhrase(auditCScore, auditCProvisional)} indicates a high level of drinking.`
         : 'Features of alcohol dependence are recorded.',
       'Refer to alcohol services and put a withdrawal-prevention plan in place for the admission.'
     );
@@ -204,7 +220,7 @@ export function detectFlags(
       'high-malnutrition-risk',
       'high',
       'nutrition',
-      `MUST score ${mustScore} indicates high malnutrition risk.`,
+      `MUST score ${scorePhrase(mustScore, mustProvisional)} indicates high malnutrition risk.`,
       'Dietitian referral, food fortification, and oral nutritional supplements; consider immunonutrition before major gastrointestinal surgery.'
     );
   }

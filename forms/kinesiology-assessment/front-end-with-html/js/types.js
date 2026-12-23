@@ -165,43 +165,40 @@ function emptyPattern() {
 
 /**
  * FMS score category label.
- *   18-21 = Excellent
- *   14-17 = Good
- *   10-13 = Fair
- *    0-9  = Poor
+ *    0-14 = Increased injury risk
+ *   15-17 = Moderate injury risk
+ *   18-21 = Low injury risk
  * @param {number} score
  */
 function fmsCategory(score) {
-  if (score >= 18) return 'Excellent';
-  if (score >= 14) return 'Good';
-  if (score >= 10) return 'Fair';
-  return 'Poor';
-}
-
-/**
- * CSS class hint for the FMS score badge band.
- * @param {number} score
- */
-function fmsBandClass(score) {
-  if (score >= 18) return 'band-excellent';
-  if (score >= 14) return 'band-good';
-  if (score >= 10) return 'band-fair';
-  return 'band-poor';
+  if (score >= 18) return 'Low injury risk';
+  if (score >= 15) return 'Moderate injury risk';
+  return 'Increased injury risk';
 }
 
 /**
  * Risk band classification for the FMS total.
- * Threshold at 14: <=14 = at-risk, >14 = low-risk (no risk pattern below threshold).
+ * The published threshold is 14: a total of 14 or less is an increased risk.
  * @param {number} score
- * @returns {'low-risk' | 'at-risk'}
+ * @returns {'low-risk' | 'moderate-risk' | 'at-risk'}
  */
 function riskBand(score) {
-  return score >= 15 ? 'low-risk' : 'at-risk';
+  if (score >= 18) return 'low-risk';
+  return score >= 15 ? 'moderate-risk' : 'at-risk';
 }
 
-/** Friendly label for the risk band. */
-function riskBandLabel(band) {
-  return band === 'low-risk' ? 'Low Risk' : 'At Risk';
+/** The total as shown to the reader: final, "at most", or incomplete. */
+function fmsScoreText(result) {
+  if (result.totalScore !== null) return `${result.totalScore} / 21`;
+  return result.provisional ? `At most ${result.highestPossibleScore} / 21` : 'Incomplete';
+}
+
+/** The category as shown to the reader. A withheld category is never blank. */
+function fmsCategoryText(result) {
+  if (result.riskBand === '') return 'Injury risk withheld until every pattern is scored';
+  return result.provisional
+    ? `${result.fmsCategoryLabel} (provisional: at least this risk)`
+    : result.fmsCategoryLabel;
 }
 
 /** Calculate age (years) from an ISO `YYYY-MM-DD` string. */
@@ -216,4 +213,4 @@ function calculateAge(dob) {
   return age;
 }
 
-export { emptyAssessment, emptyPattern, fmsCategory, fmsBandClass, riskBand, riskBandLabel, calculateAge };
+export { emptyAssessment, emptyPattern, fmsCategory, riskBand, fmsScoreText, fmsCategoryText, calculateAge };

@@ -35,6 +35,8 @@ pub struct Params {
     pub supervising_consultant: String,
     pub requester_contact: String,
     pub notes: String,
+    #[serde(default)]
+    pub screen_complete: Option<bool>,
 }
 
 impl Params {
@@ -45,9 +47,10 @@ impl Params {
             status, site_name, setting, referral_date, requested_by_date, scan_type, \
             primary_indication, clinical_question, relevant_history, pregnancy_status, \
             breastfeeding, egfr, recent_other_nuclear_scan, weight_kg, urgency, \
-            ir_me_r_justification, supervising_consultant, requester_contact, notes) \
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, \
-            $16, $17, $18, $19, $20, $21) RETURNING *",
+            ir_me_r_justification, supervising_consultant, requester_contact, notes, \
+            screen_complete) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, \
+            $13, $14, $15, $16, $17, $18, $19, $20, $21, COALESCE($22, FALSE)) RETURNING \
+            *",
         )
         .bind(self.patient_id)
         .bind(self.clinician_id)
@@ -70,6 +73,7 @@ impl Params {
         .bind(&self.supervising_consultant)
         .bind(&self.requester_contact)
         .bind(&self.notes)
+        .bind(self.screen_complete)
         .fetch_one(db)
         .await
     }
@@ -83,8 +87,9 @@ impl Params {
             clinical_question = $11, relevant_history = $12, pregnancy_status = $13, \
             breastfeeding = $14, egfr = $15, recent_other_nuclear_scan = $16, weight_kg \
             = $17, urgency = $18, ir_me_r_justification = $19, supervising_consultant = \
-            $20, requester_contact = $21, notes = $22, updated_at = now() WHERE id = $1 \
-            AND deleted_at IS NULL RETURNING *",
+            $20, requester_contact = $21, notes = $22, screen_complete = COALESCE($23, \
+            screen_complete), updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
+            RETURNING *",
         )
         .bind(id)
         .bind(self.patient_id)
@@ -108,6 +113,7 @@ impl Params {
         .bind(&self.supervising_consultant)
         .bind(&self.requester_contact)
         .bind(&self.notes)
+        .bind(self.screen_complete)
         .fetch_optional(db)
         .await
     }

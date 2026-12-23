@@ -22,7 +22,8 @@
       label="Known arrhythmia"
       bind:value={k.knownArrhythmia}
     >
-      <option value="">None recorded</option>
+      <option value="">Select…</option>
+      <option value="none">None</option>
       <option value="atrial-fibrillation">Atrial fibrillation</option>
       <option value="svt">Supraventricular tachycardia</option>
       <option value="vt">Ventricular tachycardia</option>
@@ -48,5 +49,17 @@
       placeholder="e.g. beta-blockers, anticoagulants, antiarrhythmics…"
       bind:value={k.relevantMedications}
     />
+  </Field>
+
+  <Field label="Questions asked">
+    <CheckboxGroup label="Questions asked">
+      <label>
+        <CheckboxInput
+          label="All symptom and cardiac-history questions asked: anything not ticked does not apply"
+          bind:checked={k.screenComplete}
+        />
+        All symptom and cardiac-history questions asked: anything not ticked does not apply
+      </label>
+    </CheckboxGroup>
   </Field>
 </Fieldset>

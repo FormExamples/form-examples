@@ -1,6 +1,6 @@
 # Heart Health Check
 
-NHS Heart Health Check for cardiovascular risk assessment using simplified QRISK3-based scoring with 10-year CVD risk estimation and heart age calculation.
+NHS Heart Health Check: a structured record of cardiovascular risk factors and the QRISK3 inputs, with clinical findings and safety flags. It does not calculate a 10-year risk or a heart age; the QRISK3 calculator is at <https://qrisk.org>.
 
 ## Directory structure
 
@@ -16,11 +16,12 @@ NHS Heart Health Check for cardiovascular risk assessment using simplified QRISK
 
 ## Scoring system
 
-- **Instrument**: Simplified QRISK3-based cardiovascular risk
-- **Range**: 0.1–95.0% (10-year CVD risk percentage)
-- **Categories**: Draft (age/sex missing), Low (<10%), Moderate (10–19.9%), High (>=20%)
-- **Heart age**: Age at which an average person (non-smoker, BP 120, TC/HDL 4.0) matches the patient's risk
-- **Engine files**: `types.ts`, `risk-calculator.ts`, `risk-grader.ts`, `risk-rules.ts`, `flagged-issues.ts`, `utils.ts`
+- **Instrument**: none calculated. The NHS Health Check uses QRISK3, which is licensed software of ClinRisk Ltd. The form holds no QRISK3 coefficients and no substitute formula.
+- **Withheld**: the 10-year risk percentage, the risk category, and the heart age. The form gives no statin advice.
+- **Input status**: inputs complete, incomplete, or QRISK3 not valid (age outside 25–84)
+- **Findings and flags**: based on the recorded answers alone
+- Do not add QRISK3 coefficients or a substitute formula
+- **Engine files**: `types.ts`, `qrisk3-inputs.ts`, `risk-grader.ts`, `risk-rules.ts`, `flagged-issues.ts`, `utils.ts`
 
 ## Assessment steps (10 total)
 
@@ -35,30 +36,19 @@ NHS Heart Health Check for cardiovascular risk assessment using simplified QRISK
 9. Body Measurements - `Step9BodyMeasurements.svelte`
 10. Review & Calculate - `Step10ReviewCalculate.svelte`
 
-## Risk factor point contributions
+## 17 HHC findings
 
-- **Age**: (age - 25) * 0.8 (male) or * 0.6 (female)
-- **Smoking**: heavy 15, moderate 10, light 5, ex-smoker 2
-- **Systolic BP**: (SBP - 100) * 0.15; +5 if SD > 10
-- **TC/HDL ratio**: (ratio - 3) * 3
-- **Diabetes**: type 1 = 20, type 2 = 15
-- **AF**: 10, **CKD**: 10, **RA**: 5, **Family CVD <60**: 10
-- **BMI >25**: (BMI - 25) * 0.5
-- **Townsend >0**: townsend * 1.5
-- **Medications**: BP treatment +3, antipsychotic +3, corticosteroids +5
-- **Other**: migraine +3, severe mental illness +3, erectile dysfunction (male) +5
+HHC-001, HHC-006, and HHC-015 are retired: they needed a risk percentage or heart age.
 
-## 20 HHC risk rules
+**High risk (HHC-002–005):** Type 1 diabetes age 40+, systolic BP >=180, CKD with diabetes, three or more major risk factors
 
-**High risk (HHC-001–005):** 10-year risk >=20%, type 1 diabetes age 40+, systolic BP >=180, CKD with diabetes, three or more major risk factors
-
-**Medium risk (HHC-006–015):** 10-year risk 10–19.9%, current smoker, type 2 diabetes, atrial fibrillation, systolic BP 140–179, TC/HDL ratio >=6, CKD stage 3+, BMI >=30, family CVD under 60, heart age 10+ years above chronological
+**Medium risk (HHC-007–014):** Current smoker, type 2 diabetes, atrial fibrillation, systolic BP 140–179, TC/HDL ratio >=6, CKD stage 3+, BMI >=30, family CVD under 60
 
 **Low risk / positive (HHC-016–020):** Non-smoker, normal BP (<120/80) without treatment, optimal TC/HDL ratio (<4), physically active (150+ min/week), normal BMI (18.5–24.9)
 
-## 13 additional flags
+## 12 additional flags
 
-FLAG-AGE-001 (eligibility), FLAG-BP-001/002 (hypertension), FLAG-CHOL-001 (dyslipidaemia), FLAG-DM-001 (diabetes management), FLAG-CKD-001 (renal), FLAG-SMOKE-001 (heavy smoker), FLAG-AF-001 (anticoagulation), FLAG-BMI-001 (morbid obesity), FLAG-AUDIT-001 (alcohol), FLAG-HEART-001 (heart age gap), FLAG-MED-001 (statin indication), FLAG-INACT-001 (sedentary)
+FLAG-AGE-001 (eligibility), FLAG-INCOMPLETE-001 (missing QRISK3 inputs), FLAG-BP-001/002 (hypertension), FLAG-CHOL-001 (dyslipidaemia), FLAG-DM-001 (diabetes management), FLAG-CKD-001 (renal), FLAG-SMOKE-001 (heavy smoker), FLAG-AF-001 (anticoagulation), FLAG-BMI-001 (morbid obesity), FLAG-AUDIT-001 (alcohol), FLAG-INACT-001 (sedentary)
 
 Sorted by priority: high > medium > low.
 

@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateZaritGrade, burdenBandFor } from './zarit-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { SHORT_FORM_ITEMS, zaritItems } from './zarit-rules';
+import { bandLabel, totalLabel } from './utils';
 import type { AssessmentData, Items } from './types';
 
 /**
@@ -42,7 +43,7 @@ function fillItems(value: number | null): Items {
 describe('ZBI item set', () => {
   it('has 22 items and the correct 12-item short-form subset', () => {
     expect(zaritItems).toHaveLength(22);
-    expect(SHORT_FORM_ITEMS).toEqual([1, 2, 3, 6, 9, 10, 11, 12, 17, 20, 21, 22]);
+    expect(SHORT_FORM_ITEMS).toEqual([2, 3, 5, 6, 9, 10, 11, 12, 17, 19, 20, 21]);
     const shortFormNumbers = zaritItems.filter((it) => it.shortForm).map((it) => it.number);
     expect(shortFormNumbers).toEqual(SHORT_FORM_ITEMS);
   });
@@ -70,10 +71,32 @@ describe('ZBI-22 grading engine', () => {
     expect(r.burdenBand).toBe('severe');
   });
 
-  it('a missing item rating contributes 0 to the total', () => {
+  it('gives a blank form no total and no band', () => {
     const r = calculateZaritGrade(createDefaultAssessment());
-    expect(r.totalScore).toBe(0);
-    expect(r.burdenBand).toBe('little-or-none');
+    expect(r.totalScore).toBeNull();
+    expect(r.burdenBand).toBe('');
+    expect(r.provisional).toBe(false);
+    expect(bandLabel(r.burdenBand, r.provisional)).toBe('Incomplete');
+    expect(totalLabel(r)).toBe('No total');
+  });
+
+  it('withholds the reassuring band while one item is blank', () => {
+    const d = createDefaultAssessment();
+    d.items = { ...fillItems(0), item7: null };
+    const r = calculateZaritGrade(d);
+    expect(r.totalScore).toBeNull();
+    expect(r.burdenBand).toBe('');
+  });
+
+  it('shows the lowest band still possible once burden is certain', () => {
+    const d = createDefaultAssessment();
+    d.items = { ...fillItems(3), item1: null }; // 21 x 3 = 63
+    const r = calculateZaritGrade(d);
+    expect(r.totalScore).toBeNull();
+    expect(r.burdenBand).toBe('severe');
+    expect(r.provisional).toBe(true);
+    expect(totalLabel(r)).toBe('At least 63 of 88');
+    expect(r.flaggedIssues.map((f) => f.id)).toContain('F-SEVERE-BURDEN-001');
   });
 
   it('applies the ZBI-22 band boundaries at 21/22, 40/41 and 60/61', () => {
@@ -116,7 +139,7 @@ describe('ZBI-12 short-form grading engine', () => {
     const d = createDefaultAssessment();
     d.context.instrumentForm = 'zbi12';
     // Non-subset items set high; subset items all 0 → total 0.
-    d.items = { ...fillItems(0), item4: 4, item5: 4, item7: 4, item8: 4 };
+    d.items = { ...fillItems(0), item1: 4, item4: 4, item7: 4, item22: 4 };
     expect(calculateZaritGrade(d).totalScore).toBe(0);
   });
 
@@ -131,9 +154,9 @@ describe('ZBI-12 short-form grading engine', () => {
     lower.context.instrumentForm = 'zbi12';
     lower.items = {
       ...fillItems(0),
-      item1: 2,
       item2: 2,
       item3: 2,
+      item5: 2,
       item6: 2,
       item9: 2,
       item10: 2,
@@ -148,9 +171,9 @@ describe('ZBI-12 short-form grading engine', () => {
     high.context.instrumentForm = 'zbi12';
     high.items = {
       ...fillItems(0),
-      item1: 2,
       item2: 2,
       item3: 2,
+      item5: 2,
       item6: 2,
       item9: 2,
       item10: 2,
@@ -197,9 +220,9 @@ describe('ZBI flagged-issue detection', () => {
     d.context.instrumentForm = 'zbi12';
     d.items = {
       ...fillItems(0),
-      item1: 2,
       item2: 2,
       item3: 2,
+      item5: 2,
       item6: 2,
       item9: 2,
       item10: 2,
@@ -214,8 +237,8 @@ describe('ZBI flagged-issue detection', () => {
 
   it('raises the incomplete-assessment flag when an active item is missing', () => {
     const flags = detectFlaggedIssues(createDefaultAssessment(), {
-      totalScore: 0,
-      instrumentForm: 'zbi22'
+      answeredTotal: 0,
+      totalScore: null
     });
     expect(flags.some((f) => f.id === 'F-INCOMPLETE-ASSESSMENT-001')).toBe(true);
   });
@@ -224,7 +247,7 @@ describe('ZBI flagged-issue detection', () => {
     const d = createDefaultAssessment();
     d.items = { ...fillItems(3), item22: 4 }; // severe + global maximal, all answered
     const r = calculateZaritGrade(d);
-    const order: Record<string, number> = { urgent: 0, high: 1, medium: 2, low: 3 };
+    const order: Record<string, number> = { high: 0, medium: 1, low: 2 };
     const priorities = r.flaggedIssues.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);

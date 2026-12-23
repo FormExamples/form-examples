@@ -1,44 +1,34 @@
-import { systemLabel } from './types.js';
-
-// Flagged-issue detection (red flags). Independent of the total SOFA score
-// (which the grader produces), this module raises clinician-facing safety flags
-// per spec §7:
-//
-//   - Severe single-organ failure (high)  — any system sub-score = 4
-//   - Multi-organ failure (high)          — two or more systems sub-scored >= 3
-//   - Rising SOFA (high)                  — deltaSofa >= 2 (drives Sepsis-3)
-//   - Marked deterioration (high)         — deltaSofa >= 4
-//   - High mortality risk (high)          — totalSofa >= 12
-//   - Improving trajectory (low)          — deltaSofa <= -2 (informational)
-//   - Incomplete assessment (medium)      — one or more sub-scores null
-//
-// Rows here mirror the `sequential_organ_failure_assessment_grade_flag` SQL
-// table (flag_id, category, priority, description, suggested_action).
+import { deltaText, systemLabel, totalText } from './result-text.js';
 
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').SubScores} SubScores
- * @typedef {import('./types.js').FlaggedIssue} FlaggedIssue
+ * Detect clinician-facing safety flags (red flags), independent of the total
+ * SOFA score (spec §7):
+ *
+ *   - Severe single-organ failure (high)  — any system sub-score = 4
+ *   - Multi-organ failure (high)          — two or more systems sub-scored >= 3
+ *   - Rising SOFA (high)                  — deltaSofa >= 2 (drives Sepsis-3);
+ *     against an assumed baseline, only when infection is not ruled out
+ *   - Marked deterioration (high)         — deltaSofa >= 4 from a recorded baseline
+ *   - High mortality risk (high)          — totalSofa >= 12
+ *   - Improving trajectory (low)          — deltaSofa <= -2 (informational)
+ *   - Incomplete assessment (medium)      — any scored input missing
+ *
+ * Rows mirror the `sequential_organ_failure_assessment_grade_flag` SQL table
+ * (flag_id, category, priority, description, suggested_action).
  */
-
-/**
- * @param {AssessmentData} data
- * @param {{ subScores: SubScores, totalSofa: number, deltaSofa: number | null }} grade
- * @returns {FlaggedIssue[]}
- */
-function detectFlaggedIssues(data, grade) {
-  /** @type {FlaggedIssue[]} */
+export function detectFlaggedIssues(data, grade) {
   const flags = [];
-  const { subScores, totalSofa, deltaSofa } = grade;
+  const { subScores, totalSofa, deltaSofa, baselineAssumed, missingItems } = grade;
+  const infection = data.baseline.suspectedInfection;
+  const delta = deltaText(grade, data.baseline.baselineSofaTotal);
 
   const systems = ['respiration', 'coagulation', 'liver', 'cardiovascular', 'cns', 'renal'];
   const failing4 = systems.filter((s) => subScores[s] === 4);
   const failing3plus = systems.filter((s) => subScores[s] !== null && subScores[s] >= 3);
-  const missing = systems.filter((s) => subScores[s] === null);
 
   // ─── Severe single-organ failure (HIGH) ─────────────────────
   if (failing4.length > 0) {
-    const names = failing4.map(systemLabel).join(', ');
+    const names = failing4.map((s) => systemLabel(s)).join(', ');
     flags.push({
       id: 'F-SEVERE-SINGLE-ORGAN-FAILURE-001',
       category: 'severe-single-organ-failure',
@@ -51,7 +41,7 @@ function detectFlaggedIssues(data, grade) {
 
   // ─── Multi-organ failure (HIGH) ─────────────────────────────
   if (failing3plus.length >= 2) {
-    const names = failing3plus.map(systemLabel).join(', ');
+    const names = failing3plus.map((s) => systemLabel(s)).join(', ');
     flags.push({
       id: 'F-MULTI-ORGAN-FAILURE-001',
       category: 'multi-organ-failure',
@@ -63,38 +53,44 @@ function detectFlaggedIssues(data, grade) {
   }
 
   // ─── Rising SOFA (HIGH) ─────────────────────────────────────
-  if (deltaSofa !== null && deltaSofa >= 2) {
+  // Without a recorded baseline this is a rise only under the Sepsis-3 assumption,
+  // which does not apply once infection is ruled out.
+  if (deltaSofa !== null && deltaSofa >= 2 && !(baselineAssumed && infection === 'no')) {
     flags.push({
       id: 'F-RISING-SOFA-001',
       category: 'rising-sofa',
       priority: 'high',
-      description: `Delta-SOFA +${deltaSofa} versus baseline — deteriorating organ function.`,
+      description: `Delta-SOFA ${delta} — deteriorating organ function.`,
       suggestedAction:
-        data.baseline.suspectedInfection === 'yes'
+        infection === 'yes'
           ? 'Meets the Sepsis-3 criterion: commence the sepsis six and escalate to critical care.'
-          : 'Reassess for a precipitant, review the management plan, and consider critical-care escalation.'
+          : infection === 'no'
+            ? 'Reassess for a precipitant, review the management plan, and consider critical-care escalation.'
+            : 'Decide whether infection is suspected: if it is, the Sepsis-3 criterion is met.'
     });
   }
 
   // ─── Marked deterioration (HIGH) ────────────────────────────
-  if (deltaSofa !== null && deltaSofa >= 4) {
+  // "Over the interval" needs two measurements, so an assumed baseline is not enough.
+  if (deltaSofa !== null && deltaSofa >= 4 && !baselineAssumed) {
     flags.push({
       id: 'F-MARKED-DETERIORATION-001',
       category: 'marked-deterioration',
       priority: 'high',
-      description: `Delta-SOFA +${deltaSofa} over the interval — marked deterioration.`,
+      description: `Delta-SOFA ${delta} — marked deterioration over the interval.`,
       suggestedAction:
         'Urgent review: a rapidly rising SOFA over the first 48 hours predicts a mortality of at least 50%.'
     });
   }
 
   // ─── High mortality risk (HIGH) ─────────────────────────────
-  if (totalSofa >= 12) {
+  // Ferreira 2001: an initial or highest score above 11 had a mortality above 80%.
+  if (totalSofa !== null && totalSofa >= 12) {
     flags.push({
       id: 'F-HIGH-MORTALITY-RISK-001',
       category: 'high-mortality-risk',
       priority: 'high',
-      description: `Total SOFA ${totalSofa} of 24 — high predicted ICU mortality.`,
+      description: `Total SOFA ${totalText(grade)} — high predicted ICU mortality.`,
       suggestedAction:
         'Ensure ceilings of care and treatment-escalation plans are documented and discussed with the patient / family.'
     });
@@ -106,22 +102,22 @@ function detectFlaggedIssues(data, grade) {
       id: 'F-IMPROVING-TRAJECTORY-001',
       category: 'improving-trajectory',
       priority: 'low',
-      description: `Delta-SOFA ${deltaSofa} versus baseline — improving organ function.`,
+      description: `Delta-SOFA ${delta} — improving organ function.`,
       suggestedAction:
         'Continue current management; consider de-escalation of organ support as tolerated.'
     });
   }
 
   // ─── Incomplete assessment (MEDIUM) ─────────────────────────
-  if (missing.length > 0) {
-    const names = missing.map(systemLabel).join(', ');
+  if (missingItems.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-ASSESSMENT-001',
       category: 'incomplete-assessment',
       priority: 'medium',
-      description: `Systems not scored (missing input): ${names} — the total may understate risk.`,
-      suggestedAction:
-        'Record the missing physiology / laboratory value(s) and re-score.'
+      description: `Not recorded: ${missingItems.join(', ')} — ${
+        totalSofa === null ? 'the total is withheld.' : 'the total may understate risk.'
+      }`,
+      suggestedAction: 'Record the missing physiology / laboratory value(s) and re-score.'
     });
   }
 
@@ -131,5 +127,3 @@ function detectFlaggedIssues(data, grade) {
 
   return flags;
 }
-
-export { detectFlaggedIssues };

@@ -43,7 +43,7 @@ function recommendedSettingFor(band: RiskBand): string {
     case 'high':
       return 'Hospitalise and manage as severe community-acquired pneumonia; for scores 4-5 assess for intensive-care / HDU admission.';
     default:
-      return '';
+      return 'Record the missing criteria and re-score before deciding the site of care.';
   }
 }
 
@@ -56,7 +56,7 @@ function dispositionFor(band: RiskBand): Disposition {
     case 'high':
       return 'hospital-admission';
     default:
-      return 'home-outpatient';
+      return '';
   }
 }
 
@@ -86,50 +86,67 @@ function bandCrb65(score: number): RiskBand {
  *   ageScore              = ageYears                   >= 65           ? 1 : 0
  *   curb65Score = C + U + R + B + A65 (0-5); band 0-1 low, 2 intermediate, 3-5 high
  *
- * CRB-65 fallback: when serum urea was NOT measured, the urea criterion is
- * dropped and the four-criterion CRB-65 total (0-4) is computed and banded on
- * its own scale (0 low, 1-2 intermediate, 3-4 high). In that case `curb65Score`
- * is left partial and `crb65Score` is the primary result; `totalScore` /
- * `scoreVariant` reflect whichever variant applies.
+ * CRB-65: when serum urea was not measured (ureaMeasured 'no'), the urea criterion
+ * is dropped and the four-criterion total (0-4) is banded on its own scale (0 low,
+ * 1-2 intermediate, 3-4 high). Then `crb65Score` holds the total and
+ * `curb65Score` is null; `totalScore` / `scoreVariant` reflect whichever applies.
  *
- * A missing numeric/enum input contributes 0 points (absent, not positive);
- * `flagged-issues.ts` raises a data-completeness flag separately.
+ * A criterion that is not recorded has no point (null). While one is missing, a
+ * low band is withheld (riskBand '', totalScore null) and a higher band already
+ * reached is given as provisional (complete false). That includes urea said to be
+ * measured with no value entered.
  */
 export function calculateCurb65Grade(data: AssessmentData): GradingResult {
   const firedCriteria = evaluateCriteria(data);
   const has = (criterion: string) => firedCriteria.some((f) => f.criterion === criterion);
 
-  const confusionScore: 0 | 1 = has('confusion') ? 1 : 0;
-  const ureaScore: 0 | 1 = has('urea') ? 1 : 0;
-  const respiratoryRateScore: 0 | 1 = has('respiratory-rate') ? 1 : 0;
-  const bloodPressureScore: 0 | 1 = has('blood-pressure') ? 1 : 0;
-  const ageScore: 0 | 1 = has('age') ? 1 : 0;
+  // A criterion that is not recorded has no point (null): it is not negative.
+  const point = (criterion: string, recorded: boolean): 0 | 1 | null =>
+    has(criterion) ? 1 : recorded ? 0 : null;
 
-  const ureaMeasured = data.urea.ureaMeasured === 'yes';
+  // CURB-65 needs a urea value. CRB-65 is the published score for when urea was
+  // not measured, so only that answer ("no") drops the criterion.
+  const scoreVariant: ScoreVariant = data.urea.ureaMeasured === 'no' ? 'crb-65' : 'curb-65';
+  const usesUrea = scoreVariant === 'curb-65';
 
-  // CURB-65 (five criteria) and CRB-65 (four criteria, no urea).
-  const crb65Sum = (confusionScore + respiratoryRateScore + bloodPressureScore + ageScore) as
-    0 | 1 | 2 | 3 | 4;
-  const curb65Score = (crb65Sum + ureaScore) as 0 | 1 | 2 | 3 | 4 | 5;
+  const confusionScore = point('confusion', data.confusion.confusionPresent !== '');
+  const ureaScore = point('urea', data.urea.ureaMeasured === 'yes' && data.urea.ureaMmolL !== null);
+  const respiratoryRateScore = point('respiratory-rate', data.respiratory.respiratoryRate !== null);
+  // One low reading scores the point; "not low" needs both readings.
+  const bloodPressureScore = point(
+    'blood-pressure',
+    data.bloodPressure.systolicBp !== null && data.bloodPressure.diastolicBp !== null
+  );
+  const ageScore = point('age', data.age.ageYears !== null);
 
-  const scoreVariant: ScoreVariant = ureaMeasured ? 'curb-65' : 'crb-65';
-  const crb65Score = ureaMeasured ? null : crb65Sum;
-  const totalScore = ureaMeasured ? curb65Score : crb65Sum;
+  const scored = [confusionScore, respiratoryRateScore, bloodPressureScore, ageScore];
+  if (usesUrea) scored.push(ureaScore);
+  const complete = scored.every((p) => p !== null);
 
-  const riskBand: RiskBand = ureaMeasured ? bandCurb65(curb65Score) : bandCrb65(crb65Sum);
+  // Positive criteria so far: while one is missing, the lowest total still
+  // possible. A "low" band is then withheld; a higher band already reached stands.
+  const lowestTotal = scored.filter((p) => p === 1).length;
+  const lowestBand = usesUrea ? bandCurb65(lowestTotal) : bandCrb65(lowestTotal);
+  const withheld = !complete && lowestBand === 'low';
+  const totalScore = withheld ? null : lowestTotal;
+  const curb65Score = (usesUrea ? totalScore : null) as GradingResult['curb65Score'];
+  const crb65Score = (usesUrea ? null : totalScore) as GradingResult['crb65Score'];
+  const riskBand: RiskBand = withheld ? '' : lowestBand;
   const recommendedSetting = recommendedSettingFor(riskBand);
   const recommendedDisposition = dispositionFor(riskBand);
 
   // Record the derived risk-band decision as a `band` audit row, mirroring the
   // grade_rule table's `band` criterion.
-  const variantLabel = ureaMeasured ? 'CURB-65' : 'CRB-65';
-  firedCriteria.push({
-    id: 'R-BAND-01',
-    criterion: 'band',
-    points: 0,
-    category: 'risk-band',
-    description: `${variantLabel} score ${totalScore} — ${riskBand} risk band`
-  });
+  if (!withheld) {
+    const variantLabel = usesUrea ? 'CURB-65' : 'CRB-65';
+    firedCriteria.push({
+      id: 'R-BAND-01',
+      criterion: 'band',
+      points: 0,
+      category: 'risk-band',
+      description: `${variantLabel} score ${complete ? '' : 'at least '}${totalScore} — ${riskBand} risk band`
+    });
+  }
 
   const flaggedIssues = detectFlaggedIssues(data, { totalScore, scoreVariant });
 
@@ -146,6 +163,7 @@ export function calculateCurb65Grade(data: AssessmentData): GradingResult {
     riskBand,
     recommendedDisposition,
     recommendedSetting,
+    complete,
     criteria: {
       confusion: confusionScore === 1,
       urea: ureaScore === 1,

@@ -285,11 +285,112 @@
             "suggestedAction": "Add an impression that answers the clinical question."
           },
           {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: diagnosis; impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+          },
+          {
             "flagId": "F-DISCREPANCY-001",
             "category": "discrepancy-with-request",
             "priority": "low",
             "description": "Malignancy is present but no SNOMED CT code was recorded.",
             "suggestedAction": "Add the SNOMED CT topography / morphology code mandated by the dataset."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-result-withheld",
+      "description": "A preliminary report saved part-way: diagnosis and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing.",
+      "state": {
+        "reportingClinician": "Dr Priya Anand (Histopathologist)",
+        "originatingRequestReference": "REQ-2026-0820-HISTO",
+        "reportStatus": "preliminary",
+        "performedDate": "2026-08-20",
+        "reportedDate": "2026-08-20",
+        "specimenType": "skin-excision",
+        "specimenSite": "left forearm",
+        "specimenAdequacy": "adequate",
+        "clinicalHistory": "Excision of a suspicious pigmented lesion on the left forearm for histological assessment.",
+        "comparisonWithPrevious": "No previous biopsy of this lesion.",
+        "macroscopicDescription": "Ellipse of skin measuring 20 x 10mm with a central 4mm pigmented macule. Margins inked.",
+        "microscopicDescription": "Sections show a benign compound melanocytic naevus with no cytological atypia, no mitotic activity, and no evidence of malignancy. Excision margins clear.",
+        "diagnosis": "",
+        "malignancyPresent": false,
+        "tumourType": "",
+        "histologicalGrade": "not-applicable",
+        "tnmPt": "",
+        "tnmPn": "",
+        "tnmPm": "",
+        "resectionMargins": "clear",
+        "lymphovascularInvasion": false,
+        "immunohistochemistry": "",
+        "snomedCode": "",
+        "impression": "",
+        "reportingCategory": "",
+        "recommendedFollowUp": "No further follow-up required for this benign lesion.",
+        "criticalResultCommunicated": false,
+        "reportedTo": "",
+        "clinicianNotes": "",
+        "signed": false
+      },
+      "expected": {
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
+        "reportCompletenessPercent": 60,
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-INCOMPLETE-01",
+            "axis": "classification",
+            "category": "incomplete-report",
+            "description": "No abnormality is recorded, but the report is incomplete; result classification withheld."
+          },
+          {
+            "ruleId": "R-SEV-INCOMPLETE-01",
+            "axis": "severity",
+            "category": "incomplete-report",
+            "description": "No finding that grades severity is recorded, but the report is incomplete; severity withheld."
+          },
+          {
+            "ruleId": "R-COMP-DIAGNOSIS-01",
+            "axis": "completeness",
+            "category": "diagnosis",
+            "description": "Mandatory report section missing: diagnosis."
+          },
+          {
+            "ruleId": "R-COMP-IMPRESSION-01",
+            "axis": "completeness",
+            "category": "impression",
+            "description": "Mandatory report section missing: impression."
+          },
+          {
+            "ruleId": "R-FU-INCOMPLETE-01",
+            "axis": "follow-up",
+            "category": "incomplete-report",
+            "description": "No escalation rule fired, but the report is incomplete; follow-up advice withheld."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-MISSING-IMPRESSION-001",
+            "category": "missing-impression",
+            "priority": "medium",
+            "description": "No impression / conclusion has been recorded.",
+            "suggestedAction": "Add an impression that answers the clinical question."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: diagnosis; impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }

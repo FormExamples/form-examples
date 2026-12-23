@@ -5,9 +5,8 @@ NSTE-ACS). Collects eight admission variables via a single continuous
 single-page wizard — age, heart rate, systolic blood pressure, serum creatinine,
 Killip class, cardiac arrest at admission, ST-segment deviation, and elevated
 cardiac enzymes / troponin — applies the **GRACE weighted regression point
-model**, and produces a point total mapped to an in-hospital and 6-month
-mortality band, an overall **Low / Intermediate / High** risk category, and a
-recommendation on the timing of an invasive strategy.
+model**, and produces a point total mapped to an in-hospital mortality band
+(**Low / Intermediate / High**) and a recommendation on the timing of an invasive strategy.
 
 See [`index.md`](./index.md) for the full design and the assessment-step table,
 and [`spec/index.md`](./spec/index.md) for the living domain spec.
@@ -37,10 +36,12 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
 - **Output shape:**
   ```ts
   gradeGrace(data: GraceAssessment): {
-    gracePoints: number;                       // weighted total, ~0..350+
-    inHospitalMortalityBand: 'low' | 'intermediate' | 'high';
-    sixMonthMortalityBand: 'low' | 'intermediate' | 'high';
-    riskCategory: 'low' | 'intermediate' | 'high';
+    gracePoints: number | null;                // null until all eight are answered
+    minimumScore: number;                      // unanswered variables at their fewest points
+    complete: boolean;
+    provisional: boolean;                      // incomplete, category already above low
+    inHospitalMortalityBand: '' | 'low' | 'intermediate' | 'high';  // '' = withheld
+    riskCategory: '' | 'low' | 'intermediate' | 'high';
     invasiveStrategy: string;                  // recommendation keyed on riskCategory
     firedContributors: FiredContributor[];     // per-variable point contribution
     flaggedIssues: FlaggedIssue[];
@@ -49,10 +50,11 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
 - **Algorithm:** weighted regression point model (see spec §4) — each variable
   maps through a **weighted, banded lookup** (not a simple sum of yes/no items);
   the points are summed into a total, which is read against the in-hospital
-  (≤108 / 109–140 / >140) and 6-month (≤88 / 89–118 / >118) mortality bands. The
-  overall `riskCategory` is the worse of the two (max-band rule). Serum
-  creatinine is normalized to mg/dL (µmol/L ÷ 88.4) before banding. A missing
-  numeric input contributes 0 points and raises a data-completeness flag.
+  mortality limits (≤108 / 109–140 / >140), which give the `riskCategory`. The
+  88 / 118 limits belong to the separate GRACE discharge model and are not used.
+  Serum creatinine is normalized to mg/dL (µmol/L ÷ 88.4, two decimal places)
+  before banding. Unanswered variables count at their fewest points; a Low
+  category is withheld until all eight are answered (spec §4).
 - **Engine files:** `types.ts`, `utils.ts`, `grace-rules.ts`, `grace-grader.ts`,
   `flagged-issues.ts`.
   - `grace-rules.ts` holds the named per-band point lookup tables (age, heart
@@ -61,8 +63,8 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
   - `utils.ts` holds creatinine unit normalization and band-lookup helpers.
 - **Tests:** `grace-grader.test.ts`, `grace-rules.test.ts` — cover each band
   boundary (age, heart rate, systolic BP, creatinine; Killip I–IV; each yes/no
-  contributor), the mortality-band boundaries (108/109, 140/141, 88/89,
-  118/119), creatinine unit normalization, and the max-band rule.
+  contributor), the mortality-band boundaries (108/109, 140/141),
+  creatinine unit normalization, and partly answered forms.
 
 ## Flagged issues
 

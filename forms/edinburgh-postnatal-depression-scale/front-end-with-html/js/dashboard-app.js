@@ -89,7 +89,7 @@ function bandLabel(band) {
     case 'lower': return 'Lower';
     case 'possible': return 'Possible';
     case 'likely': return 'Likely';
-    default: return 'N/A';
+    default: return 'Incomplete';
   }
 }
 
@@ -102,7 +102,7 @@ function stageLabel(stage) {
 }
 
 function scoreLabel(score) {
-  return (score === null || score === undefined) ? 'N/A' : String(score);
+  return (score === null || score === undefined) ? 'Incomplete' : String(score);
 }
 
 function hasActiveFilters() {
@@ -133,7 +133,7 @@ function matchesFilters(row) {
   if (filters.setting && row.careSetting !== filters.setting) return false;
   if (filters.band && row.band !== filters.band) return false;
   if (filters.selfHarm === 'yes' && !row.selfHarmFlag) return false;
-  if (filters.selfHarm === 'no' && row.selfHarmFlag) return false;
+  if (filters.selfHarm === 'no' && row.selfHarmFlag !== false) return false;
   return true;
 }
 
@@ -252,7 +252,7 @@ function renderTableBody() {
       <td><span class="risk-badge ${bandClass(row.band)}">${esc(bandLabel(row.band))}</span></td>
       <td>
         <span class="flag-badge ${row.selfHarmFlag ? 'flag-yes' : 'flag-no'}">
-          ${row.selfHarmFlag ? 'Yes' : 'No'}
+          ${row.selfHarmFlag === null ? 'Not answered' : row.selfHarmFlag ? 'Yes' : 'No'}
         </span>
       </td>
     `;

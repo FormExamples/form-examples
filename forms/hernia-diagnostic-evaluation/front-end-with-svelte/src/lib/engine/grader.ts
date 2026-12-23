@@ -14,6 +14,7 @@ import {
   assessReducibility,
   classifyHernia,
   computeUrgency,
+  missingUrgencyAnswers,
   screenRedFlags
 } from './classification-rules';
 import { detectFlags } from './flagged-issues';
@@ -73,6 +74,10 @@ export function calculateHerniaEvaluation(data: HerniaDiagnosticEvaluation): Gra
   const urgencyResult = computeUrgency(data, reducibility, redFlag);
   firedRules.push(...urgencyResult.firedRules);
   const computedUrgency = urgencyResult.urgency;
+  // A missing answer can only raise the urgency, so a raised band already stands.
+  const missing = missingUrgencyAnswers(data, redFlag);
+  const provisional =
+    missing.length > 0 && (computedUrgency === 'soon' || computedUrgency === 'urgent');
 
   // --- Clinician override ------------------------------------------------------
   // The override changes the urgency band only. Safety flags are computed
@@ -82,7 +87,7 @@ export function calculateHerniaEvaluation(data: HerniaDiagnosticEvaluation): Gra
     override && URGENCY_ORDER.includes(override) ? override : computedUrgency;
   const overrideReason = finalUrgency !== computedUrgency ? data.summary.overrideReason : '';
 
-  const flags = detectFlags(data, { reducibility, redFlag, age });
+  const flags = detectFlags(data, { reducibility, redFlag, age, missing });
 
   return {
     herniaType: classification.herniaType,
@@ -91,6 +96,8 @@ export function calculateHerniaEvaluation(data: HerniaDiagnosticEvaluation): Gra
     ehsSizeGrade: classification.ehsSizeGrade,
     reducibilityStatus: reducibility.status,
     anyRedFlag: redFlag.anyRedFlag,
+    redFlagScreenComplete: redFlag.missingFlags.length === 0,
+    provisional,
     computedUrgency,
     finalUrgency,
     overrideReason,
@@ -106,7 +113,7 @@ export const URGENCY_LABELS: Record<UrgencyBand, string> = {
   soon: 'Soon (elective referral)',
   urgent: 'Urgent',
   emergency: 'Emergency',
-  '': 'Not yet computed'
+  '': 'Incomplete'
 };
 
 /** Display labels for the overall recommendation. */
@@ -117,3 +124,20 @@ export const RECOMMENDATION_LABELS: Record<string, string> = {
   'emergency-referral': 'Emergency referral',
   conservative: 'Conservative management'
 };
+
+/** Urgency band as shown, marked "at least" while a missing answer could raise it. */
+export function urgencyDisplay(result: GradingResult, band: UrgencyBand): string {
+  const atLeast = result.provisional && band === result.computedUrgency ? 'At least: ' : '';
+  return atLeast + URGENCY_LABELS[band];
+}
+
+/** Whether a red flag is positive, as shown. "No" needs the whole screen answered. */
+export function redFlagDisplay(result: GradingResult): string {
+  if (result.anyRedFlag) return 'Yes';
+  return result.redFlagScreenComplete ? 'No' : 'Incomplete';
+}
+
+/** Recommendation as shown; withheld while the urgency band is. */
+export function recommendationDisplay(recommendation: ManagementPlan): string {
+  return RECOMMENDATION_LABELS[recommendation] ?? 'Incomplete';
+}

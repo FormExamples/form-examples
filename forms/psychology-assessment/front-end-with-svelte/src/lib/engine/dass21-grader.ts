@@ -1,14 +1,39 @@
-import type { AssessmentData, FiredRule, SubscaleScore } from './types';
+import type { AssessmentData, DassSeverity, FiredRule, SubscaleScore } from './types';
 import { dass21Rules } from './dass21-rules';
 import { classifyDassAnxiety, classifyDassDepression, classifyDassStress } from './utils';
+
+const ITEMS_PER_SUBSCALE = 7;
+
+/**
+ * One subscale result. Items only add points, so while one is unanswered the
+ * total can only rise: a "normal" result is withheld and a higher band is a
+ * minimum. "Extremely severe" is the top band, so it is final.
+ */
+function subscaleScore(
+  raw: number,
+  answered: number,
+  classify: (scaled: number) => DassSeverity
+): SubscaleScore {
+  const severity = classify(raw * 2);
+  const incomplete = answered < ITEMS_PER_SUBSCALE;
+  if (incomplete && severity === 'normal') {
+    return { raw: null, scaled: null, severity: '', provisional: false, answered };
+  }
+  return {
+    raw,
+    scaled: raw * 2,
+    severity,
+    provisional: incomplete && severity !== 'extremely-severe',
+    answered
+  };
+}
 
 /**
  * Pure function: evaluates DASS-21 across all 21 items.
  *
  * For each subscale (Depression, Anxiety, Stress) we sum the seven 0–3 item
  * responses, then double the raw total to align with the published DASS-42
- * normative cutoffs. Unanswered items are treated as 0 for the sum but counted
- * separately so the consumer can know completeness.
+ * normative cutoffs. Unanswered items are never read as 0: see `subscaleScore`.
  */
 export function calculateDass21(data: AssessmentData): {
   depression: SubscaleScore;
@@ -39,24 +64,10 @@ export function calculateDass21(data: AssessmentData): {
     }
   }
 
-  const depression: SubscaleScore = {
-    raw: totals.depression,
-    scaled: totals.depression * 2,
-    severity: classifyDassDepression(totals.depression * 2),
-    answered: answered.depression
+  return {
+    depression: subscaleScore(totals.depression, answered.depression, classifyDassDepression),
+    anxiety: subscaleScore(totals.anxiety, answered.anxiety, classifyDassAnxiety),
+    stress: subscaleScore(totals.stress, answered.stress, classifyDassStress),
+    firedRules
   };
-  const anxiety: SubscaleScore = {
-    raw: totals.anxiety,
-    scaled: totals.anxiety * 2,
-    severity: classifyDassAnxiety(totals.anxiety * 2),
-    answered: answered.anxiety
-  };
-  const stress: SubscaleScore = {
-    raw: totals.stress,
-    scaled: totals.stress * 2,
-    severity: classifyDassStress(totals.stress * 2),
-    answered: answered.stress
-  };
-
-  return { depression, anxiety, stress, firedRules };
 }

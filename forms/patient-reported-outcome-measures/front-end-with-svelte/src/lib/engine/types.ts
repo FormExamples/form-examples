@@ -132,6 +132,8 @@ export interface NdiResult {
   answeredSections: number;
   percentageScore: number | null;
   band: NdiBand;
+  /** True when the band is only the least it can be, because sections are blank. */
+  provisional: boolean;
 }
 
 export type MjoaBand = 'mild' | 'moderate' | 'severe' | '';
@@ -140,6 +142,8 @@ export type MjoaBand = 'mild' | 'moderate' | 'severe' | '';
 export interface MjoaResult {
   totalScore: number | null;
   band: MjoaBand;
+  /** True when the band is only the least it can be, because subscales are blank. */
+  provisional: boolean;
 }
 
 /** Output of computeEq5d(). */
@@ -149,10 +153,20 @@ export interface Eq5dResult {
   vasScore: number | null;
 }
 
+/** An instrument with blank items. */
+export interface FlaggedIssue {
+  id: string;
+  category: string;
+  priority: 'high' | 'medium' | 'low';
+  description: string;
+  suggestedAction: string;
+}
+
 /** Output of computeAllScores() — the 4 independent instrument results. */
 export interface AllScoresResult {
   sf36: Sf36Result;
   ndi: NdiResult;
   mjoa: MjoaResult;
   eq5d: Eq5dResult;
+  flaggedIssues: FlaggedIssue[];
 }

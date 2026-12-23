@@ -49,7 +49,7 @@
       id: 'indicativeOutcome',
       header: 'Indicative outcome',
       sortable: true,
-      format: fmt((v: string) => indicativeOutcomeLabel(v as never))
+      format: (v) => indicativeOutcomeLabel(v as never)
     },
     { id: 'flagCount', header: 'Flags', sortable: true }
   ];

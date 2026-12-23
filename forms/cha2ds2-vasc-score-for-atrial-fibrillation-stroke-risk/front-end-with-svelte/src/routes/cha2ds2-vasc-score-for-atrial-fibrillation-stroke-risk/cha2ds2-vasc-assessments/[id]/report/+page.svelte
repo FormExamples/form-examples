@@ -4,7 +4,9 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    riskBandLabel,
+    bandText,
+    scoreText,
+    strokeRateText,
     riskBandColor,
     priorityLabel,
     priorityColor,
@@ -84,10 +86,10 @@
   <main class="mx-16 px-4 py-6">
     <!-- Score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskBandColor(result.riskBand)}">
-      <div class="text-3xl font-bold">CHA2DS2-VASc {result.cha2ds2VascScore} of 9</div>
-      <div class="mt-2 text-sm font-semibold">{riskBandLabel(result.riskBand)}</div>
+      <div class="text-3xl font-bold">CHA2DS2-VASc score: {scoreText(result)}</div>
+      <div class="mt-2 text-sm font-semibold">{bandText(result)}</div>
       <div class="mt-1 text-sm opacity-90">
-        Estimated annual stroke rate ~{result.annualStrokeRatePercent}%
+        Estimated annual stroke rate: {strokeRateText(result)}
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
@@ -111,7 +113,12 @@
           Intermediate risk: consider oral anticoagulation after shared decision-making, weighing
           stroke risk against bleeding risk (HAS-BLED) and patient preference.
         </p>
-      {:else}
+        {#if result.provisional}
+          <p class="mt-2 text-sm text-base-content/80">
+            Some criteria are unanswered, so the score and risk band may be higher.
+          </p>
+        {/if}
+      {:else if result.riskBand === 'low'}
         <p class="mt-2 text-sm text-base-content/80">
           Low risk: no antithrombotic therapy is recommended for stroke prevention. Reassess if risk
           factors change. A score driven by the female sex category alone is managed as low risk.

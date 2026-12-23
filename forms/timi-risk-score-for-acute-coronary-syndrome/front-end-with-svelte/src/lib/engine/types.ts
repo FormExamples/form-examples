@@ -12,7 +12,8 @@ export type CareSetting =
 export type WorkingDiagnosis = 'unstable-angina' | 'nstemi' | '';
 export type Sex = 'female' | 'male' | 'intersex' | 'unknown' | '';
 export type YesNo = 'yes' | 'no' | '';
-export type RiskBand = 'low' | 'intermediate' | 'high';
+/** '' = withheld: not enough answers to rule out a higher band. */
+export type RiskBand = '' | 'low' | 'intermediate' | 'high';
 export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — assessment context. */
@@ -123,9 +124,17 @@ export interface GradingResult {
   anginaPoint: 0 | 1;
   stDeviationPoint: 0 | 1;
   cardiacMarkerPoint: 0 | 1;
-  timiScore: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  /** Null until all seven criteria are answered. */
+  timiScore: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | null;
+  /** The total with every unanswered criterion counted as 0. */
+  minimumScore: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  /** All seven criteria are answered. */
+  complete: boolean;
+  /** Incomplete, but the answers so far already rule out a low band. */
+  provisional: boolean;
   riskBand: RiskBand;
-  fourteenDayRiskPercent: number;
+  /** Null until the total is final. */
+  fourteenDayRiskPercent: number | null;
   firedCriteria: FiredCriterion[];
   flaggedIssues: FlaggedIssue[];
   timestamp: string;

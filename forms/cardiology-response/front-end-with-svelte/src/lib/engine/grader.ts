@@ -71,6 +71,8 @@ function deriveRecommendation(
   severity: string,
   urgency: string
 ): Recommendation {
+  // No urgency was given because the response is incomplete, so no recommendation is either.
+  if (urgency === '') return '';
   if (urgency === 'critical-alert') return 'urgent-review';
   if (severity === 'major') return 'specialist-management';
   if (classification === 'inconclusive') return 'further-investigation';

@@ -1,4 +1,6 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { calculateECOG } from './ecog-grader';
+import { karnofskyToECOG } from './utils';
 
 /**
  * Detects additional flags that should be highlighted for the oncologist,
@@ -30,17 +32,44 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     });
   }
 
-  // ─── ECOG 3-4 ───────────────────────────────────────────
-  if (
-    data.demographics.ecogPerformanceStatus === '3' ||
-    data.demographics.ecogPerformanceStatus === '4'
-  ) {
+  // ─── ECOG Performance Status ────────────────────────────
+  const { ecogGrade, firedRules } = calculateECOG(data);
+  if (ecogGrade === null) {
     flags.push({
-      id: 'FLAG-ECOG-001',
-      category: 'Performance Status',
-      message: `ECOG ${data.demographics.ecogPerformanceStatus} - poor performance status, review treatment goals`,
-      priority: 'high'
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete assessment',
+      message:
+        'ECOG Performance Status not recorded - a clinician must grade it. Other findings cannot replace it',
+      priority: 'medium'
     });
+  } else {
+    if (ecogGrade >= 3) {
+      flags.push({
+        id: 'FLAG-ECOG-001',
+        category: 'Performance Status',
+        message: `ECOG ${ecogGrade} - poor performance status, review treatment goals`,
+        priority: 'high'
+      });
+    }
+    if (firedRules.some((r) => r.grade !== ecogGrade)) {
+      flags.push({
+        id: 'FLAG-ECOG-002',
+        category: 'Performance Status',
+        message: `Two different ECOG grades recorded (${firedRules.map((r) => r.grade).join(' and ')}) - the higher is shown, check both`,
+        priority: 'medium'
+      });
+    }
+    // The two scales match only roughly, so a difference of one grade is expected.
+    const karnofsky = data.functionalNutritional.karnofskyScore;
+    const mapped = karnofskyToECOG(karnofsky);
+    if (mapped !== null && Math.abs(mapped - ecogGrade) >= 2) {
+      flags.push({
+        id: 'FLAG-ECOG-003',
+        category: 'Performance Status',
+        message: `Karnofsky ${karnofsky} does not fit ECOG ${ecogGrade} - check both`,
+        priority: 'medium'
+      });
+    }
   }
 
   // ─── Active bleeding (severe thrombocytopenia) ──────────
@@ -158,6 +187,162 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       priority: 'low'
     });
   }
+
+  // ─── Other findings that need review ────────────────────
+  const symptoms = data.symptomAssessment;
+  const effects = data.sideEffects;
+  const labs = data.laboratoryResults;
+  const severe = (grade: string) => grade === '3' || grade === '4';
+  const findings: [boolean, AdditionalFlag][] = [
+    [
+      data.cancerDiagnosis.overallStage === 'IV' || data.cancerDiagnosis.stageM === '1',
+      {
+        id: 'FLAG-STAGE-001',
+        category: 'Cancer Stage',
+        message: 'Stage IV disease or distant metastases recorded',
+        priority: 'low'
+      }
+    ],
+    [
+      severe(effects.neuropathy),
+      {
+        id: 'FLAG-NEUROPATHY-001',
+        category: 'Side Effects',
+        message: `CTCAE Grade ${effects.neuropathy} neuropathy - review dose and treatment`,
+        priority: 'high'
+      }
+    ],
+    [
+      severe(effects.mucositis),
+      {
+        id: 'FLAG-MUCOSITIS-001',
+        category: 'Side Effects',
+        message: `CTCAE Grade ${effects.mucositis} mucositis - review intake, pain and treatment`,
+        priority: 'high'
+      }
+    ],
+    [
+      severe(effects.skinReactions),
+      {
+        id: 'FLAG-SKIN-001',
+        category: 'Side Effects',
+        message: `CTCAE Grade ${effects.skinReactions} skin reaction - review treatment`,
+        priority: 'high'
+      }
+    ],
+    [
+      symptoms.fatigue === 'severe',
+      {
+        id: 'FLAG-FATIGUE-001',
+        category: 'Symptoms',
+        message: 'Severe fatigue - look for a treatable cause',
+        priority: 'medium'
+      }
+    ],
+    [
+      symptoms.nausea === 'severe',
+      {
+        id: 'FLAG-NAUSEA-001',
+        category: 'Symptoms',
+        message: 'Severe nausea - review antiemetics and hydration',
+        priority: 'medium'
+      }
+    ],
+    [
+      symptoms.appetite === 'severely-decreased',
+      {
+        id: 'FLAG-APPETITE-001',
+        category: 'Nutritional',
+        message: 'Severely decreased appetite - nutritional assessment',
+        priority: 'medium'
+      }
+    ],
+    [
+      symptoms.weightChange === 'losing-5-10' ||
+        (data.functionalNutritional.weightTrajectory === 'decreasing-rapidly' &&
+          symptoms.weightChange !== 'losing-more-10'),
+      {
+        id: 'FLAG-WEIGHT-002',
+        category: 'Nutritional',
+        message: 'Weight loss of 5-10%, or weight falling rapidly - nutritional assessment',
+        priority: 'medium'
+      }
+    ],
+    [
+      symptoms.esasScore !== null && symptoms.esasScore > 60,
+      {
+        id: 'FLAG-ESAS-001',
+        category: 'Symptoms',
+        message: `High total ESAS score (${symptoms.esasScore}) - symptom control review`,
+        priority: 'medium'
+      }
+    ],
+    [
+      (labs.platelets === null && effects.thrombocytopenia === 'yes') ||
+        (labs.platelets !== null && labs.platelets >= 20 && labs.platelets < 50),
+      {
+        id: 'FLAG-PLATELETS-001',
+        category: 'Haematological',
+        message: `Low platelets (${labs.platelets ?? 'count not entered'}) - bleeding risk`,
+        priority: 'medium'
+      }
+    ],
+    [
+      labs.haemoglobin !== null && labs.haemoglobin >= 80 && labs.haemoglobin < 100,
+      {
+        id: 'FLAG-ANAEMIA-002',
+        category: 'Haematological',
+        message: `Anaemia (Hb ${labs.haemoglobin} g/L)`,
+        priority: 'low'
+      }
+    ],
+    [
+      labs.albumin !== null && labs.albumin < 25,
+      {
+        id: 'FLAG-ALBUMIN-001',
+        category: 'Laboratory',
+        message: `Low albumin (${labs.albumin} g/L)`,
+        priority: 'medium'
+      }
+    ],
+    [
+      labs.creatinine !== null && labs.creatinine > 200,
+      {
+        id: 'FLAG-RENAL-001',
+        category: 'Laboratory',
+        message: `Raised creatinine (${labs.creatinine} umol/L) - check drug doses`,
+        priority: 'medium'
+      }
+    ],
+    [
+      labs.bilirubin !== null && labs.bilirubin > 50,
+      {
+        id: 'FLAG-HEPATIC-001',
+        category: 'Laboratory',
+        message: `Raised bilirubin (${labs.bilirubin} umol/L) - check drug doses`,
+        priority: 'medium'
+      }
+    ],
+    [
+      labs.ldh !== null && labs.ldh > 480,
+      {
+        id: 'FLAG-LDH-001',
+        category: 'Laboratory',
+        message: `Raised LDH (${labs.ldh} U/L)`,
+        priority: 'low'
+      }
+    ],
+    [
+      data.psychosocial.anxiety === 'severe' || data.psychosocial.depression === 'severe',
+      {
+        id: 'FLAG-MOOD-001',
+        category: 'Psychosocial',
+        message: 'Severe anxiety or depression - assess mood and safety',
+        priority: 'medium'
+      }
+    ]
+  ];
+  for (const [present, flag] of findings) if (present) flags.push(flag);
 
   // Sort: high > medium > low
   const priorityOrder = { high: 0, medium: 1, low: 2 };

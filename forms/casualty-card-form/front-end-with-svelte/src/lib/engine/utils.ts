@@ -16,16 +16,31 @@ export function calculateAge(dob: string): number | null {
 export function news2ResponseLabel(response: NEWS2ClinicalResponse): string {
   switch (response) {
     case 'low':
-      return 'Low (routine monitoring)';
+      return 'Low — routine monitoring';
     case 'low-medium':
-      return 'Low-Medium (urgent ward review)';
+      return 'Low-Medium — urgent ward review';
     case 'medium':
-      return 'Medium (urgent review)';
+      return 'Medium — urgent review';
     case 'high':
-      return 'High (emergency assessment)';
+      return 'High — emergency assessment';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Total for display. While items are unanswered it is a lower bound, not a result. */
+export function totalLabel(total: number | null, complete: boolean): string {
+  if (total === null) return '—';
+  return complete ? String(total) : `At least ${total}`;
+}
+
+/** Band for display, marked provisional while items are unanswered. */
+export function gradedBandLabel(band: NEWS2ClinicalResponse, complete: boolean): string {
+  const label = news2ResponseLabel(band);
+  if (band === '' || complete) return label;
+  return band === 'high'
+    ? `${label} (provisional)`
+    : `At least ${label.charAt(0).toLowerCase()}${label.slice(1)} (provisional)`;
 }
 
 export function news2ResponseColor(response: NEWS2ClinicalResponse): string {
@@ -43,7 +58,8 @@ export function news2ResponseColor(response: NEWS2ClinicalResponse): string {
   }
 }
 
-export function news2ScoreColor(score: number): string {
+export function news2ScoreColor(score: number | null): string {
+  if (score === null) return 'bg-base-300 text-base-content border-base-300';
   if (score >= 7) return 'bg-error text-error-content border-error';
   if (score >= 5) return 'bg-warning text-warning-content border-warning';
   if (score >= 3) return 'bg-warning text-warning-content border-warning';

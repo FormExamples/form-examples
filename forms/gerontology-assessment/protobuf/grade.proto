@@ -8,13 +8,13 @@ package form_examples.gerontology_assessment;
 enum GradeCfsCategoryEnum {
   CFSCATEGORY_UNSPECIFIED = 0;
   CFSCATEGORY_VERY_FIT = 1;  // very-fit
-  CFSCATEGORY_WELL = 2;  // well
+  CFSCATEGORY_FIT = 2;  // fit
   CFSCATEGORY_MANAGING_WELL = 3;  // managing-well
-  CFSCATEGORY_VULNERABLE = 4;  // vulnerable
-  CFSCATEGORY_MILDLY_FRAIL = 5;  // mildly-frail
-  CFSCATEGORY_MODERATELY_FRAIL = 6;  // moderately-frail
-  CFSCATEGORY_SEVERELY_FRAIL = 7;  // severely-frail
-  CFSCATEGORY_VERY_SEVERELY_FRAIL = 8;  // very-severely-frail
+  CFSCATEGORY_LIVING_WITH_VERY_MILD_FRAILTY = 4;  // living-with-very-mild-frailty
+  CFSCATEGORY_LIVING_WITH_MILD_FRAILTY = 5;  // living-with-mild-frailty
+  CFSCATEGORY_LIVING_WITH_MODERATE_FRAILTY = 6;  // living-with-moderate-frailty
+  CFSCATEGORY_LIVING_WITH_SEVERE_FRAILTY = 7;  // living-with-severe-frailty
+  CFSCATEGORY_LIVING_WITH_VERY_SEVERE_FRAILTY = 8;  // living-with-very-severe-frailty
   CFSCATEGORY_TERMINALLY_ILL = 9;  // terminally-ill
 }
 
@@ -25,7 +25,7 @@ message Grade {
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
   string assessment_id = 5;  // UUID — uuid
   int32 cfs_score = 6;  // INTEGER
-  GradeCfsCategoryEnum cfs_category = 7;  // VARCHAR(30)
+  GradeCfsCategoryEnum cfs_category = 7;  // VARCHAR(40)
   int32 functional_domain_score = 8;  // INTEGER
   int32 cognitive_domain_score = 9;  // INTEGER
   int32 mobility_domain_score = 10;  // INTEGER

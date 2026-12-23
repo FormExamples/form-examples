@@ -6,7 +6,7 @@
     "state",
     "result"
   ],
-  "note": "Split engine. calculateSmrGrade(state) returns { medicineCount, regularMedicineCount, anticholinergicBurdenScore, polypharmacyBand, anticholinergicBand, burdenBand, reviewStatus, stopFlags, startFlags, firedRules } - no timestamp. Bands: regular >= 10 hyperpolypharmacy / >= 5 polypharmacy / else none; ACB >= 3 significant; burdenBand is the worse of the two (high if either hyperpolypharmacy or ACB >= 3, moderate if polypharmacy, else low). firedRules ALWAYS carries the four summary rows R-POLYPHARMACY-01, R-ANTICHOLINERGIC-BURDEN-01, R-BURDEN-BAND-01, R-REVIEW-STATUS-01 (even for an empty review), followed by one R-STOPP-01 per medicine with a stoppCriterion and then one R-START-01 per startCriterion - the STOPP/START ids repeat, so rule count = 4 + stopFlags + startFlags. Flags are a SEPARATE export mirrored from form-app.js submitForm(): detectFlaggedIssues(state, grade), so flagsArgs is [\"state\", \"result\"]. Quirks verified: a null anticholinergicBurdenPoints contributes 0; only isRegular === 'yes' counts toward polypharmacy (medicineCount still counts PRN rows); reviewStatus is 'complete' only when problems, whatMatters, monitoringDue, sharedDecisions are filled, reviewCompleted === 'yes', AND every medicine has an indication and an adherence that is neither '' nor 'unknown' - so a single 'unknown' adherence forces 'incomplete' even when the clinician marked the review done, while 'unknown' does NOT raise F-ADHERENCE-CONCERN-001 (that needs partial/poor); a monitoringUpToDate of 'na' or '' is not a gap (only 'no'); F-HIGH-RISK-NO-INDICATION-001 fires for isHighRisk 'yes' when indicationRecorded === 'no' OR the indication text is blank (either is enough, so a documented indication with indicationRecorded 'no' still flags); F-MISSING-MONITORING-001 joins the per-medicine gap count and overdueMonitoringCount with '; '; the adherence / high-risk name lists fall back to 'Medicine N' where N is the index in the FILTERED list, not the medicine list. Flags are stable-sorted high > medium > low in push order (ACB, STOPP, MONITORING, HIGH-RISK, then START, ADHERENCE, then INCOMPLETE). ORACLE LIMITATION: bin/test-personas only calls the split detector when the grader result has no key matching /flag|issue/i that is an array - and this grader's own stopFlags / startFlags match that heuristic - so expected carries NO flaggedIssues key for this form even though flagsHint/flagsArgs are set (they still document the real form-app.js contract). The flaggedIssues listed in each persona description were verified by calling detectFlaggedIssues(state, grade) directly in node against the pinned state. Regenerate expected with: bin/test-personas structured-medication-review --update",
+  "note": "Split engine. calculateSmrGrade(state) returns { medicineCount, regularMedicineCount, anticholinergicBurdenScore, polypharmacyBand, anticholinergicBand, burdenBand, reviewStatus, stopFlags, startFlags, firedRules } - no timestamp. Bands: regular >= 10 hyperpolypharmacy / >= 5 polypharmacy / else none; ACB >= 3 significant; burdenBand is the worse of the two (high if either hyperpolypharmacy or ACB >= 3, moderate if polypharmacy, else low). firedRules ALWAYS carries the four summary rows R-POLYPHARMACY-01, R-ANTICHOLINERGIC-BURDEN-01, R-BURDEN-BAND-01, R-REVIEW-STATUS-01 (even for an empty review), followed by one R-STOPP-01 per medicine with a stoppCriterion and then one R-START-01 per startCriterion - the STOPP/START ids repeat, so rule count = 4 + stopFlags + startFlags. Flags are a SEPARATE export mirrored from form-app.js submitForm(): detectFlaggedIssues(state, grade), so flagsArgs is [\"state\", \"result\"]. Quirks verified: a null anticholinergicBurdenPoints adds nothing and withholds the low bands (''); only isRegular === 'yes' counts toward polypharmacy (medicineCount still counts PRN rows); reviewStatus is 'complete' only when problems, whatMatters, monitoringDue, sharedDecisions are filled, reviewCompleted === 'yes', AND every medicine has an indication and an adherence that is neither '' nor 'unknown' - so a single 'unknown' adherence forces 'incomplete' even when the clinician marked the review done, while 'unknown' does NOT raise F-ADHERENCE-CONCERN-001 (that needs partial/poor); a monitoringUpToDate of 'na' or '' is not a gap (only 'no'); F-HIGH-RISK-NO-INDICATION-001 fires for isHighRisk 'yes' when indicationRecorded === 'no' OR the indication text is blank (either is enough, so a documented indication with indicationRecorded 'no' still flags); F-MISSING-MONITORING-001 joins the per-medicine gap count and overdueMonitoringCount with '; '; the adherence / high-risk name lists fall back to 'Medicine N' where N is the index in the FILTERED list, not the medicine list. Flags are stable-sorted high > medium > low in push order (ACB, STOPP, MONITORING, HIGH-RISK, then START, ADHERENCE, then INCOMPLETE). ORACLE LIMITATION: bin/test-personas only calls the split detector when the grader result has no key matching /flag|issue/i that is an array - and this grader's own stopFlags / startFlags match that heuristic - so expected carries NO flaggedIssues key for this form even though flagsHint/flagsArgs are set (they still document the real form-app.js contract). The flaggedIssues listed in each persona description were verified by calling detectFlaggedIssues(state, grade) directly in node against the pinned state. Regenerate expected with: bin/test-personas structured-medication-review --update",
   "personas": [
     {
       "name": "Complete review - three regular medicines, no burden",
@@ -108,6 +108,7 @@
         "polypharmacyBand": "none",
         "anticholinergicBand": "low",
         "burdenBand": "low",
+        "provisional": false,
         "reviewStatus": "complete",
         "stopFlags": [],
         "startFlags": [],
@@ -115,7 +116,7 @@
           {
             "id": "R-POLYPHARMACY-01",
             "category": "polypharmacy",
-            "description": "3 regular medicine(s) — No polypharmacy (< 5 regular)"
+            "description": "3 regular medicine(s) — No polypharmacy (under 5 regular)"
           },
           {
             "id": "R-ANTICHOLINERGIC-BURDEN-01",
@@ -132,7 +133,8 @@
             "category": "review-status",
             "description": "Review status: Complete"
           }
-        ]
+        ],
+        "flaggedIssues": []
       }
     },
     {
@@ -284,8 +286,9 @@
         "regularMedicineCount": 5,
         "anticholinergicBurdenScore": 2,
         "polypharmacyBand": "polypharmacy",
-        "anticholinergicBand": "low",
+        "anticholinergicBand": "",
         "burdenBand": "moderate",
+        "provisional": true,
         "reviewStatus": "incomplete",
         "stopFlags": [],
         "startFlags": [
@@ -303,7 +306,7 @@
           {
             "id": "R-ANTICHOLINERGIC-BURDEN-01",
             "category": "anticholinergic-burden",
-            "description": "Anticholinergic burden score 2 — Low (ACB 0-2)"
+            "description": "Anticholinergic burden score 2 — Incomplete"
           },
           {
             "id": "R-BURDEN-BAND-01",
@@ -559,6 +562,7 @@
         "polypharmacyBand": "hyperpolypharmacy",
         "anticholinergicBand": "significant",
         "burdenBand": "high",
+        "provisional": false,
         "reviewStatus": "incomplete",
         "stopFlags": [
           {
@@ -580,12 +584,12 @@
           {
             "id": "R-POLYPHARMACY-01",
             "category": "polypharmacy",
-            "description": "10 regular medicine(s) — Hyperpolypharmacy (>= 10 regular)"
+            "description": "10 regular medicine(s) — Hyperpolypharmacy (10 or more regular)"
           },
           {
             "id": "R-ANTICHOLINERGIC-BURDEN-01",
             "category": "anticholinergic-burden",
-            "description": "Anticholinergic burden score 7 — Significant (ACB >= 3)"
+            "description": "Anticholinergic burden score 7 — Significant (ACB 3 or more)"
           },
           {
             "id": "R-BURDEN-BAND-01",
@@ -611,6 +615,144 @@
             "id": "R-START-01",
             "category": "start",
             "description": "START — Methotrexate: START: folic acid 5 mg weekly with methotrexate - not currently prescribed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "medicine-answers-missing",
+      "description": "Three medicines, but one has no anticholinergic points and one is not marked regular or when required — expect all three bands withheld, not low. One STOPP criterion is recorded.",
+      "state": {
+        "context": {
+          "clinicianName": "Priya Raman",
+          "clinicianRole": "clinical-pharmacist",
+          "reviewedAt": "2026-08-27T10:30",
+          "careSetting": "gp-practice",
+          "consultationMode": "face-to-face"
+        },
+        "identification": {
+          "patientIdentifier": "NHS 943 476 5919",
+          "ageBand": "40-64",
+          "sex": "female",
+          "frailtyStatus": "fit",
+          "livesInCareHome": "no",
+          "longTermConditions": "Hypothyroidism; recurrent depression (in remission)"
+        },
+        "problems": {
+          "presentingProblems": "Routine annual SMR. No new symptoms. TSH 2.1 mU/L in July 2026.",
+          "patientReportedIssues": "None. Occasional forgotten evening dose of sertraline when travelling.",
+          "whatMattersToPatient": "Staying well enough to keep running the family bakery and to avoid more tablets."
+        },
+        "medicines": [
+          {
+            "drugName": "Levothyroxine",
+            "formStrength": "100 microgram tablets",
+            "doseRegimen": "One tablet every morning before food",
+            "indication": "Primary hypothyroidism",
+            "indicationRecorded": "yes",
+            "isRegular": "yes",
+            "isHighRisk": "no",
+            "highRiskClass": "",
+            "adherence": "good",
+            "anticholinergicBurdenPoints": 0,
+            "monitoringRequired": "yes",
+            "monitoringUpToDate": "yes",
+            "deprescribingCandidate": "no",
+            "stoppCriterion": "",
+            "startCriterion": ""
+          },
+          {
+            "drugName": "Sertraline",
+            "formStrength": "50 mg tablets",
+            "doseRegimen": "One tablet once daily",
+            "indication": "Recurrent depressive disorder - maintenance",
+            "indicationRecorded": "yes",
+            "isRegular": "yes",
+            "isHighRisk": "no",
+            "highRiskClass": "",
+            "adherence": "good",
+            "anticholinergicBurdenPoints": null,
+            "monitoringRequired": "no",
+            "monitoringUpToDate": "na",
+            "deprescribingCandidate": "no",
+            "stoppCriterion": "",
+            "startCriterion": ""
+          },
+          {
+            "drugName": "Colecalciferol",
+            "formStrength": "800 unit capsules",
+            "doseRegimen": "One capsule once daily",
+            "indication": "Vitamin D insufficiency (25-OH vitamin D 38 nmol/L, 2025)",
+            "indicationRecorded": "yes",
+            "isRegular": "",
+            "isHighRisk": "no",
+            "highRiskClass": "",
+            "adherence": "good",
+            "anticholinergicBurdenPoints": 0,
+            "monitoringRequired": "no",
+            "monitoringUpToDate": "na",
+            "deprescribingCandidate": "no",
+            "stoppCriterion": "STOPP A1: medicine prescribed without an evidence-based indication",
+            "startCriterion": ""
+          }
+        ],
+        "monitoring": {
+          "monitoringDue": "TSH annually - next due July 2027. No other monitoring required.",
+          "overdueMonitoringCount": 0
+        },
+        "goals": {
+          "sharedDecisions": "Continue all three medicines unchanged. Patient to use a phone reminder for sertraline when away."
+        },
+        "plan": {
+          "followUpPlan": "Routine SMR in 12 months. Earlier review if mood changes.",
+          "followUpDate": "2027-08-27",
+          "reviewCompleted": "yes"
+        },
+        "note": {
+          "clinicalNote": "Straightforward review. No changes made."
+        }
+      },
+      "expected": {
+        "medicineCount": 3,
+        "regularMedicineCount": 2,
+        "anticholinergicBurdenScore": 0,
+        "polypharmacyBand": "",
+        "anticholinergicBand": "",
+        "burdenBand": "",
+        "provisional": false,
+        "reviewStatus": "complete",
+        "stopFlags": [
+          {
+            "drugName": "Colecalciferol",
+            "criterion": "STOPP A1: medicine prescribed without an evidence-based indication"
+          }
+        ],
+        "startFlags": [],
+        "firedRules": [
+          {
+            "id": "R-POLYPHARMACY-01",
+            "category": "polypharmacy",
+            "description": "2 regular medicine(s) — Incomplete"
+          },
+          {
+            "id": "R-ANTICHOLINERGIC-BURDEN-01",
+            "category": "anticholinergic-burden",
+            "description": "Anticholinergic burden score 0 — Incomplete"
+          },
+          {
+            "id": "R-BURDEN-BAND-01",
+            "category": "burden-band",
+            "description": "Composite burden not given yet: medicine answers are missing"
+          },
+          {
+            "id": "R-REVIEW-STATUS-01",
+            "category": "review-status",
+            "description": "Review status: Complete"
+          },
+          {
+            "id": "R-STOPP-01",
+            "category": "stopp",
+            "description": "STOPP — Colecalciferol: STOPP A1: medicine prescribed without an evidence-based indication"
           }
         ]
       }

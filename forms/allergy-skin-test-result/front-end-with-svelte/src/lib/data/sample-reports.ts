@@ -42,7 +42,7 @@ export const sampleReports: ReportRow[] = [
     abnormalitySeverity: 'moderate',
     followUpUrgency: 'recommended',
     reportCompletenessPercent: 100,
-    flagCount: 1
+    flagCount: 2
   },
   {
     id: 'AST-2026-0004',
@@ -66,7 +66,7 @@ export const sampleReports: ReportRow[] = [
     abnormalitySeverity: 'minor',
     followUpUrgency: 'recommended',
     reportCompletenessPercent: 80,
-    flagCount: 3
+    flagCount: 4
   },
   {
     id: 'AST-2026-0006',
@@ -90,7 +90,7 @@ export const sampleReports: ReportRow[] = [
     abnormalitySeverity: 'minor',
     followUpUrgency: 'recommended',
     reportCompletenessPercent: 80,
-    flagCount: 2
+    flagCount: 3
   },
   {
     id: 'AST-2026-0008',
@@ -102,7 +102,7 @@ export const sampleReports: ReportRow[] = [
     abnormalitySeverity: 'none',
     followUpUrgency: 'recommended',
     reportCompletenessPercent: 80,
-    flagCount: 1
+    flagCount: 2
   },
   {
     id: 'AST-2026-0009',
@@ -114,7 +114,7 @@ export const sampleReports: ReportRow[] = [
     abnormalitySeverity: 'major',
     followUpUrgency: 'critical-alert',
     reportCompletenessPercent: 80,
-    flagCount: 4
+    flagCount: 5
   },
   {
     id: 'AST-2026-0010',
@@ -122,10 +122,22 @@ export const sampleReports: ReportRow[] = [
     testType: 'specific-ige-blood',
     reportStatus: 'preliminary',
     reportedDate: '2026-06-10',
-    resultClassification: 'normal',
-    abnormalitySeverity: 'none',
-    followUpUrgency: 'routine',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
     reportCompletenessPercent: 40,
-    flagCount: 1
+    flagCount: 2
+  },
+  {
+    id: 'AST-2026-0011',
+    patientName: 'Aisha Khan',
+    testType: 'skin-prick-test',
+    reportStatus: 'preliminary',
+    reportedDate: '2026-06-06',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
+    reportCompletenessPercent: 60,
+    flagCount: 2
   }
 ];

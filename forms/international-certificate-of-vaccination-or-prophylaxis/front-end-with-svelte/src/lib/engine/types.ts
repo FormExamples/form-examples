@@ -1,6 +1,6 @@
-// TypeScript types mirroring the SQL schema.
-// camelCase property names; empty string '' for unanswered text/enum;
-// null for unanswered numeric or date fields.
+// The certificate as both front-ends hold it: one key per form question, the
+// same names in the HTML wizard and here. '' is an unanswered text, date or
+// option; null is an unanswered number.
 
 export type Disease =
   'yellow-fever' | 'polio' | 'smallpox' | 'cholera' | 'meningococcal' | 'covid-19' | 'other' | '';
@@ -9,72 +9,63 @@ export type Sex = 'male' | 'female' | 'other' | 'unspecified' | '';
 
 export type YesNoBlank = 'yes' | 'no' | '';
 
-export type Severity = 'error' | 'warning' | 'info';
+export type Severity = 'error' | 'warning';
 
-export interface VaccinationEntry {
-  entryIndex: number;
-  disease: Disease;
-  vaccineOrProphylaxisName: string;
-  manufacturer: string;
-  batchNumber: string;
-  route: string;
-  anatomicalSite: string;
-  doseAmountValue: number | null;
-  doseAmountUnit: string;
-  vaccinationDate: string; // ISO date YYYY-MM-DD or ''
-  vaccinationTime: string; // HH:MM or ''
-  administeringClinicianSignatureDataUrl: string;
-  administeringClinicianProfessionalStatus: string;
-  validityStartsOn: string;
-  validityEndsOn: string;
-  validityIsLifetime: YesNoBlank;
-  centreStampImageDataUrl: string;
-  centreStampApplied: YesNoBlank;
-}
-
-export interface Patient {
-  surname: string;
-  givenNames: string;
-  birthDate: string;
-  sex: Sex;
-  nationalityAsIso31661Alpha3: string;
-  travelDocumentKind: string;
-  travelDocumentNumber: string;
-  consentedToDataSharing: YesNoBlank;
-  signatureImageDataUrl: string;
-}
-
-export interface Clinician {
-  name: string;
-  professionalStatus: string;
-  registrationBody: string;
-  registrationNumber: string;
-  signatureImageDataUrl: string;
-}
-
-export interface Center {
-  name: string;
-  whoDesignationReference: string;
-  countryAsIso31661Alpha3: string;
-  uniformStampImageDataUrl: string;
-}
+/** 'incomplete' is a certificate with parts still missing and nothing found wrong. */
+export type ValidityStatus = 'valid' | 'invalid' | 'incomplete';
 
 export interface Certificate {
-  patient: Patient;
-  clinician: Clinician;
-  center: Center;
-  primaryLanguageAsBcp47: string;
-  secondaryLanguageAsBcp47: string;
-  destinationCountriesAsIso31661Alpha3: string;
+  // Step 1: centre and clinician
+  centreName: string;
+  centreCountryAlpha3: string;
+  whoDesignationReference: string;
+  uniformStamp: string;
+  clinicianName: string;
+  clinicianProfessionalStatus: string;
+  clinicianRegistrationBody: string;
+  clinicianRegistrationNumber: string;
+  // Step 2: vaccinee identity
+  patientGivenNames: string;
+  patientSurname: string;
+  patientBirthDate: string;
+  patientSex: Sex;
+  patientNationalityAlpha3: string;
+  patientTravelDocumentKind: string;
+  patientTravelDocumentNumber: string;
+  // Step 3: signature and consent
+  patientSignature: string;
+  consentedToDataSharing: YesNoBlank;
+  // Step 4: travel context
+  destinationCountriesAlpha3: string;
   plannedArrivalDate: string;
   purposeOfTravel: string;
   declaredPregnancy: YesNoBlank;
   declaredBreastfeeding: YesNoBlank;
   declaredImmunosuppression: YesNoBlank;
+  // Step 5: disease and vaccine
+  entryDisease: Disease;
+  entryVaccineName: string;
+  entryManufacturer: string;
+  entryBatchNumber: string;
+  entryRoute: string;
+  entryAnatomicalSite: string;
+  entryDoseAmountValue: number | null;
+  entryDoseAmountUnit: string;
+  // Step 6: administration
+  entryVaccinationDate: string;
+  entryVaccinationTime: string;
+  entryClinicianSignature: string;
+  entryClinicianProfessionalStatus: string;
+  // Step 7: validity and stamp
+  entryValidityStartsOn: string;
+  entryValidityEndsOn: string;
+  entryValidityIsLifetime: YesNoBlank;
+  entryCentreStampImage: string;
+  entryCentreStampApplied: YesNoBlank;
+  // Step 8: summary and sign-off
   medicalWaiver: YesNoBlank;
   medicalWaiverReason: string;
-  electronicSignatureDataUrl: string;
-  entries: VaccinationEntry[];
+  electronicSignature: string;
 }
 
 export interface FiredRule {
@@ -83,79 +74,63 @@ export interface FiredRule {
   message: string;
 }
 
-export interface PerEntryValidity {
-  entryIndex: number;
-  validFrom: string;
-  validUntil: string | 'lifetime';
-}
-
 export interface ValidationReport {
-  validityComputedAt: string;
   overallValid: boolean;
+  validityStatus: ValidityStatus;
+  /** Start of validity as entered, or '' when not entered. */
+  validFrom: string;
+  /** 'lifetime' (yellow fever only), an ISO date, or '' when not known. */
+  validUntil: string;
+  /** Required parts of the certificate that are still blank. */
+  missingItems: string[];
   firedRules: FiredRule[];
-  perEntryValidity: PerEntryValidity[];
 }
 
-export function emptyEntry(index = 1): VaccinationEntry {
-  return {
-    entryIndex: index,
-    disease: '',
-    vaccineOrProphylaxisName: '',
-    manufacturer: '',
-    batchNumber: '',
-    route: '',
-    anatomicalSite: '',
-    doseAmountValue: null,
-    doseAmountUnit: '',
-    vaccinationDate: '',
-    vaccinationTime: '',
-    administeringClinicianSignatureDataUrl: '',
-    administeringClinicianProfessionalStatus: '',
-    validityStartsOn: '',
-    validityEndsOn: '',
-    validityIsLifetime: '',
-    centreStampImageDataUrl: '',
-    centreStampApplied: ''
-  };
-}
-
+/** A blank certificate: every question unanswered. */
 export function emptyCertificate(): Certificate {
   return {
-    patient: {
-      surname: '',
-      givenNames: '',
-      birthDate: '',
-      sex: '',
-      nationalityAsIso31661Alpha3: '',
-      travelDocumentKind: '',
-      travelDocumentNumber: '',
-      consentedToDataSharing: '',
-      signatureImageDataUrl: ''
-    },
-    clinician: {
-      name: '',
-      professionalStatus: '',
-      registrationBody: '',
-      registrationNumber: '',
-      signatureImageDataUrl: ''
-    },
-    center: {
-      name: '',
-      whoDesignationReference: '',
-      countryAsIso31661Alpha3: '',
-      uniformStampImageDataUrl: ''
-    },
-    primaryLanguageAsBcp47: 'en',
-    secondaryLanguageAsBcp47: 'fr',
-    destinationCountriesAsIso31661Alpha3: '',
+    centreName: '',
+    centreCountryAlpha3: '',
+    whoDesignationReference: '',
+    uniformStamp: '',
+    clinicianName: '',
+    clinicianProfessionalStatus: '',
+    clinicianRegistrationBody: '',
+    clinicianRegistrationNumber: '',
+    patientGivenNames: '',
+    patientSurname: '',
+    patientBirthDate: '',
+    patientSex: '',
+    patientNationalityAlpha3: '',
+    patientTravelDocumentKind: '',
+    patientTravelDocumentNumber: '',
+    patientSignature: '',
+    consentedToDataSharing: '',
+    destinationCountriesAlpha3: '',
     plannedArrivalDate: '',
     purposeOfTravel: '',
     declaredPregnancy: '',
     declaredBreastfeeding: '',
     declaredImmunosuppression: '',
+    entryDisease: '',
+    entryVaccineName: '',
+    entryManufacturer: '',
+    entryBatchNumber: '',
+    entryRoute: '',
+    entryAnatomicalSite: '',
+    entryDoseAmountValue: null,
+    entryDoseAmountUnit: '',
+    entryVaccinationDate: '',
+    entryVaccinationTime: '',
+    entryClinicianSignature: '',
+    entryClinicianProfessionalStatus: '',
+    entryValidityStartsOn: '',
+    entryValidityEndsOn: '',
+    entryValidityIsLifetime: '',
+    entryCentreStampImage: '',
+    entryCentreStampApplied: '',
     medicalWaiver: '',
     medicalWaiverReason: '',
-    electronicSignatureDataUrl: '',
-    entries: [emptyEntry(1)]
+    electronicSignature: ''
   };
 }

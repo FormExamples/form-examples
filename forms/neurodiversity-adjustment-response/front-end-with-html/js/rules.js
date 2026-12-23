@@ -150,6 +150,16 @@ function gradeLegalRisk(r) {
     });
   }
 
+  if (firedRules.length === 0 && r.overallDecision === '') {
+    firedRules.push({
+      ruleId: 'R-LEGAL-UNDECIDED',
+      axis: 'legal-risk',
+      category: 'unspecified',
+      description: 'No overall decision recorded, so the discrimination risk is not judged.'
+    });
+    return { legalRiskBand: '', provisional: false, firedRules };
+  }
+
   if (firedRules.length === 0) {
     firedRules.push({
       ruleId: 'R-LEGAL-OK',
@@ -157,7 +167,7 @@ function gradeLegalRisk(r) {
       category: 'ok',
       description: 'No elevated discrimination risk detected.'
     });
-    return { legalRiskBand: 'ok', firedRules };
+    return { legalRiskBand: 'ok', provisional: false, firedRules };
   }
 
   // Max band across all fired rules.
@@ -167,7 +177,9 @@ function gradeLegalRisk(r) {
       legalRiskBand = rule.category;
     }
   }
-  return { legalRiskBand, firedRules };
+  // Without a decision, a caution could still become a high risk.
+  const provisional = r.overallDecision === '' && legalRiskBand === 'caution';
+  return { legalRiskBand, provisional, firedRules };
 }
 
 // ----------------------------------------------------------------------
@@ -330,6 +342,16 @@ function gradeFollowUp(r, legalRiskBand) {
       description: 'Adjustments agreed but no review scheduled — schedule one.'
     });
     return done('urgent-review');
+  }
+
+  if (r.overallDecision === '') {
+    firedRules.push({
+      ruleId: 'R-FOLLOWUP-UNDECIDED',
+      axis: 'follow-up',
+      category: 'unspecified',
+      description: 'No overall decision recorded, so the follow-up is not known.'
+    });
+    return done('');
   }
 
   firedRules.push({

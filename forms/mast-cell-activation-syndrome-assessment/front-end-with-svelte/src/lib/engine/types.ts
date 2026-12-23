@@ -128,8 +128,12 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  symptomScore: number;
+  /** null while the score is withheld. */
+  symptomScore: number | null;
+  /** '' while the category is withheld. */
   mcasCategory: string;
+  /** The score and category are the lowest still possible. */
+  provisional: boolean;
   organSystemsAffected: number;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];

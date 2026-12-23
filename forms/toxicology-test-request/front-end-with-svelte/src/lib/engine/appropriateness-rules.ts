@@ -57,7 +57,7 @@ export function appropriatenessBand(score: number): AppropriatenessBand {
  * return the fired rule. A request with no assay selected scores the floor.
  */
 export function scoreAppropriateness(r: ToxicologyRequest): {
-  score: number;
+  score: number | null;
   band: AppropriatenessBand;
   firedRules: FiredRule[];
 } {
@@ -82,14 +82,14 @@ export function scoreAppropriateness(r: ToxicologyRequest): {
 
   if (!indication) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRules: [
         {
           ruleId: 'R-APPROP-UNSPECIFIED',
           axis: 'appropriateness',
           category: 'unspecified',
-          description: 'Primary indication not yet specified — provisional appropriateness.'
+          description: 'Primary indication not yet specified — appropriateness not scored.'
         }
       ]
     };

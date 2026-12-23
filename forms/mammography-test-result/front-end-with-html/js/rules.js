@@ -92,6 +92,8 @@ function isBiRadsCritical(category) {
  * - inconclusive: BI-RADS 0 (incomplete — needs additional imaging), or a
  *   non-diagnostic / limited-without-impression examination.
  * - normal: BI-RADS 1 (negative) or 2 (benign).
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  * - critical: BI-RADS 4c or 5 (≥ 50 % likelihood of malignancy).
  * - abnormal: BI-RADS 3, 4a, 4b, or 6 (known malignancy), or — when no
  *   BI-RADS category has been assigned — any abnormal structured finding.
@@ -153,7 +155,7 @@ function classifyResult(r) {
   }
 
   // ─── BI-RADS 1 / 2 — normal band ───
-  if (cat === '1' || cat === '2') {
+  if ((cat === '1' || cat === '2') && missingForConclusion(r).length === 0) {
     firedRules.push({
       ruleId: 'R-CLASS-NORMAL-01',
       axis: 'classification',
@@ -170,17 +172,6 @@ function classifyResult(r) {
       axis: 'classification',
       category: 'non-diagnostic',
       description: 'Examination was non-diagnostic; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
-  }
-
-  if (r.examinationAdequacy === 'limited' && r.impression.trim() === '') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-03',
-      axis: 'classification',
-      category: 'limited-no-impression',
-      description:
-        'Examination was limited and no impression was recorded; classified as inconclusive.'
     });
     return { resultClassification: 'inconclusive', firedRules };
   }
@@ -205,14 +196,26 @@ function classifyResult(r) {
     return { resultClassification: 'abnormal', firedRules };
   }
 
+  if (r.examinationAdequacy === 'limited' && r.impression.trim() === '') {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCONCLUSIVE-03',
+      axis: 'classification',
+      category: 'limited-no-impression',
+      description:
+        'Examination was limited and no impression was recorded; classified as inconclusive.'
+    });
+    return { resultClassification: 'inconclusive', firedRules };
+  }
+
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
   firedRules.push({
-    ruleId: 'R-CLASS-NORMAL-02',
+    ruleId: 'R-CLASS-INCOMPLETE-01',
     axis: 'classification',
-    category: 'no-abnormal-finding',
+    category: 'incomplete-report',
     description:
-      'No BI-RADS category assigned and no abnormal structured findings on an interpretable examination; classified as normal.'
+      'No abnormality is recorded, but the report is incomplete; result classification withheld.'
   });
-  return { resultClassification: 'normal', firedRules };
+  return { resultClassification: '', firedRules };
 }
 
 // ----------------------------------------------------------------------
@@ -273,7 +276,7 @@ function gradeSeverity(r, classification) {
     return { abnormalitySeverity: 'minor', reportingCategory, firedRules };
   }
 
-  if (cat === '1' || cat === '2') {
+  if ((cat === '1' || cat === '2') && missingForConclusion(r).length === 0) {
     firedRules.push({
       ruleId: 'R-SEV-NONE-01',
       axis: 'severity',
@@ -323,14 +326,19 @@ function gradeSeverity(r, classification) {
     return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
   }
 
+  // No finding grades the severity, but the report is incomplete: "none" is not yet known.
   firedRules.push({
-    ruleId: 'R-SEV-NONE-02',
+    ruleId: 'R-SEV-INCOMPLETE-01',
     axis: 'severity',
-    category: 'no-abnormal-finding',
+    category: 'incomplete-report',
     description:
-      'No BI-RADS category assigned and no abnormal finding; abnormality severity graded none.'
+      'No finding that grades severity is recorded, but the report is incomplete; severity withheld.'
   });
-  return { abnormalitySeverity: 'none', reportingCategory: 'normal', firedRules };
+  return {
+    abnormalitySeverity: '',
+    reportingCategory: '',
+    firedRules
+  };
 }
 
 // ----------------------------------------------------------------------
@@ -568,6 +576,18 @@ function gradeFollowUp(r, classification, severity) {
     };
   }
 
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-FU-INCOMPLETE-01',
+      axis: 'follow-up',
+      category: 'incomplete-report',
+      description:
+        'No escalation rule fired, but the report is incomplete; follow-up advice withheld.'
+    });
+    return { followUpUrgency: '', targetTimeframe: '', recommendedAction: '', firedRules };
+  }
+
   // ─── routine: BI-RADS 1 / 2 or no escalation rule fired ───
   firedRules.push({
     ruleId: 'R-FU-ROUTINE-01',
@@ -583,4 +603,35 @@ function gradeFollowUp(r, classification, severity) {
   };
 }
 
-export { hasAnyAbnormalFinding, hasOnlyIncidentalFinding, isBiRadsUrgent, isBiRadsCritical, classifyResult, gradeSeverity, gradeCompleteness, gradeFollowUp };
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems = [
+  {
+    label: 'examination adequacy',
+    recorded: (r) => r.examinationAdequacy !== ''
+  },
+  {
+    label: 'BI-RADS category',
+    recorded: (r) => r.biRadsCategory !== ''
+  },
+  {
+    label: 'findings narrative',
+    recorded: (r) => r.findingsNarrative.trim() !== ''
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/**
+ * Labels of the items still to be recorded before the report can support a normal result.
+ * @returns {string[]}
+ */
+function missingForConclusion(r) {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}
+
+export { hasAnyAbnormalFinding, hasOnlyIncidentalFinding, isBiRadsUrgent, isBiRadsCritical, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

@@ -42,6 +42,7 @@ function createRoutineRequest(): EegRequest {
     setting: 'outpatient',
     notes: ''
   };
+  r.redFlags.screenComplete = true;
   return r;
 }
 
@@ -54,6 +55,7 @@ function createFirstSeizureRequest(): EegRequest {
   r.request.clinicalQuestion = 'First unprovoked seizure — assess interictal discharges.';
   r.context.firstSeizure = true;
   r.redFlags.recentSeizure = true;
+  r.redFlags.screenComplete = true;
   return r;
 }
 
@@ -66,6 +68,7 @@ function createStatusEpilepticusRequest(): EegRequest {
   r.request.clinicalQuestion = 'Reduced consciousness after convulsions — assess for NCSE.';
   r.redFlags.suspectedStatusEpilepticus = true;
   r.triage.urgency = 'emergency';
+  r.redFlags.screenComplete = true;
   return r;
 }
 
@@ -190,5 +193,27 @@ describe('EEG request flag detection', () => {
   it('returns no flags for a complete routine appropriate request', () => {
     const flags = detectFlags(createRoutineRequest());
     expect(flags).toHaveLength(0);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('withholds the clinical-priority band from a blank request', () => {
+    const g = calculateGrade(createDefaultRequest());
+    expect(g.priorityBand).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(g.recommendation).not.toBe('accept');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-PRIORITY-INCOMPLETE')).toBe(true);
+    expect(g.firedRules.some((r) => r.ruleId === 'R-PRIORITY-BASELINE')).toBe(false);
+    expect(g.appropriatenessScore).toBeNull();
+    expect(g.appropriatenessBand).toBe('');
+    expect(g.flags.some((f) => f.flagId === 'F-UNANSWERED-001')).toBe(true);
+  });
+
+  it('shows a raised band at once, marked provisional', () => {
+    const r = createDefaultRequest();
+    r.context.firstSeizure = true;
+    const g = calculateGrade(r);
+    expect(g.priorityBand).toBe('moderate');
+    expect(g.provisional).toBe(true);
   });
 });

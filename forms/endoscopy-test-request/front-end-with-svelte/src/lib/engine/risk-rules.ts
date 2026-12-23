@@ -1,11 +1,13 @@
 import type { EndoscopyRequest, RiskBand, FiredRule } from './types';
 
 // ----------------------------------------------------------------------
-// Axis D — Pre-procedure risk (Glasgow-Blatchford + Rockall + anticoag)
+// Axis D — Pre-procedure risk (local bleeding and comorbidity points + anticoag)
 // ----------------------------------------------------------------------
 //
-// A simplified Glasgow-Blatchford bleeding score (0-23) and pre-endoscopy
-// Rockall score (0-11) are computed from the available fields, then combined
+// These points are a local count, not the Glasgow-Blatchford or Rockall score. The
+// form does not ask for urea, sex-specific haemoglobin, pulse, blood pressure,
+// syncope, melaena or liver disease, so neither published score can be worked out.
+// The points and their cut-offs are not validated. They are combined
 // with the BSG/ESGE anticoagulant / antiplatelet stratification into a low /
 // moderate / high risk band plus a recommended anticoagulant action. Rule IDs
 // are stable (R-RISK-*).
@@ -14,10 +16,10 @@ import type { EndoscopyRequest, RiskBand, FiredRule } from './types';
 const HIGH_RISK_PROCEDURES = ['ercp', 'eus'];
 
 /**
- * Simplified Glasgow-Blatchford score from haemoglobin, GI bleeding flag, and
- * cardiac/renal comorbidity. Bounded 0-23.
+ * Local bleeding points from haemoglobin, the anaemia and GI bleeding flags, and
+ * cardiac / renal disease (0-13).
  */
-export function glasgowBlatchford(d: EndoscopyRequest): number {
+export function countBleedingPoints(d: EndoscopyRequest): number {
   let score = 0;
   const hb = d.redFlags.haemoglobinGL;
   if (typeof hb === 'number') {
@@ -30,14 +32,14 @@ export function glasgowBlatchford(d: EndoscopyRequest): number {
   if (d.comorbidities.chronicKidneyDisease === true) score += 2;
   if (d.comorbidities.cardiacNyhaClass === 'III' || d.comorbidities.cardiacNyhaClass === 'IV')
     score += 2;
-  return Math.min(score, 23);
+  return score;
 }
 
 /**
- * Simplified pre-endoscopy Rockall score from age flag, GI bleeding, and
- * comorbidity. Bounded 0-11.
+ * Local comorbidity points from the age flag, GI bleeding, cardiac / renal disease,
+ * and ASA grade (0-9).
  */
-export function rockall(d: EndoscopyRequest): number {
+export function countComorbidityPoints(d: EndoscopyRequest): number {
   let score = 0;
   if (d.redFlags.redFlagAgeOver55 === true) score += 1;
   if (d.redFlags.redFlagGiBleeding === true) score += 1;
@@ -46,25 +48,25 @@ export function rockall(d: EndoscopyRequest): number {
   if (d.comorbidities.chronicKidneyDisease === true) score += 2;
   if (d.comorbidities.asaGrade === 'IV' || d.comorbidities.asaGrade === 'V') score += 3;
   else if (d.comorbidities.asaGrade === 'III') score += 1;
-  return Math.min(score, 11);
+  return score;
 }
 
 /**
  * Axis D — pre-procedure risk.
  *
- * Compute the risk band, the Glasgow-Blatchford and Rockall scores, the
+ * Compute the risk band, the local bleeding and comorbidity points, the
  * anticoagulant action text, and the fired risk rules.
  */
 export function gradeRisk(r: EndoscopyRequest): {
   riskBand: RiskBand;
-  glasgowBlatchfordScore: number;
-  rockallScore: number;
+  bleedingPoints: number;
+  comorbidityPoints: number;
   anticoagulantAction: string;
   firedRules: FiredRule[];
 } {
   const firedRules: FiredRule[] = [];
-  const gbs = glasgowBlatchford(r);
-  const rs = rockall(r);
+  const bleeding = countBleedingPoints(r);
+  const comorbidity = countComorbidityPoints(r);
 
   let band: RiskBand = 'low';
   const highProcedure = HIGH_RISK_PROCEDURES.includes(r.request.requestedProcedure);
@@ -77,28 +79,28 @@ export function gradeRisk(r: EndoscopyRequest): {
       r.medication.antiplateletAgent === 'prasugrel');
 
   // Band from scores.
-  if (gbs >= 7 || rs >= 5) {
+  if (bleeding >= 7 || comorbidity >= 5) {
     band = 'high';
     firedRules.push({
-      ruleId: 'R-RISK-SCORE-HIGH',
+      ruleId: 'R-RISK-POINTS-HIGH',
       axis: 'risk',
       category: 'bleeding-score',
-      description: `Glasgow-Blatchford ${gbs} / Rockall ${rs} — high bleeding / mortality risk.`
+      description: `Bleeding points ${bleeding}, comorbidity points ${comorbidity} (local count) — high bleeding / mortality risk.`
     });
-  } else if (gbs >= 3 || rs >= 2) {
+  } else if (bleeding >= 3 || comorbidity >= 2) {
     band = 'moderate';
     firedRules.push({
-      ruleId: 'R-RISK-SCORE-MODERATE',
+      ruleId: 'R-RISK-POINTS-MODERATE',
       axis: 'risk',
       category: 'bleeding-score',
-      description: `Glasgow-Blatchford ${gbs} / Rockall ${rs} — moderate bleeding risk.`
+      description: `Bleeding points ${bleeding}, comorbidity points ${comorbidity} (local count) — moderate bleeding risk.`
     });
   } else {
     firedRules.push({
-      ruleId: 'R-RISK-SCORE-LOW',
+      ruleId: 'R-RISK-POINTS-LOW',
       axis: 'risk',
       category: 'bleeding-score',
-      description: `Glasgow-Blatchford ${gbs} / Rockall ${rs} — low bleeding risk.`
+      description: `Bleeding points ${bleeding}, comorbidity points ${comorbidity} (local count) — low bleeding risk.`
     });
   }
 
@@ -106,7 +108,7 @@ export function gradeRisk(r: EndoscopyRequest): {
   let anticoagulantAction = 'No anticoagulant / antiplatelet management required.';
   if (onAnticoag) {
     const agent = r.medication.anticoagulantAgent || 'anticoagulant';
-    if (highProcedure || gbs >= 7) {
+    if (highProcedure || bleeding >= 7) {
       band = 'high';
       firedRules.push({
         ruleId: 'R-RISK-ANTICOAG-HIGH-PROCEDURE',
@@ -151,8 +153,8 @@ export function gradeRisk(r: EndoscopyRequest): {
 
   return {
     riskBand: band,
-    glasgowBlatchfordScore: gbs,
-    rockallScore: rs,
+    bleedingPoints: bleeding,
+    comorbidityPoints: comorbidity,
     anticoagulantAction,
     firedRules
   };

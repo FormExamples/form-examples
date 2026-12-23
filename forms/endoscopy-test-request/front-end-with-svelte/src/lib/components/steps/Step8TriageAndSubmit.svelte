@@ -95,7 +95,8 @@
       <div class="mb-1 text-xs font-semibold text-base-content/60">Axis D — Pre-procedure risk</div>
       <Badge label={riskBandLabel(preview.riskBand)} color={riskBandColor(preview.riskBand)} />
       <div class="mt-1 text-xs text-base-content/60">
-        GBS {preview.glasgowBlatchfordScore} / Rockall {preview.rockallScore}
+        Bleeding points {preview.bleedingPoints}, comorbidity points {preview.comorbidityPoints} (local
+        count)
       </div>
     </div>
   </div>

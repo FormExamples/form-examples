@@ -121,7 +121,7 @@ function referralLabel(referral) {
 
 function intervalLabel(months) {
   if (months === 1) return '1 month';
-  if (months === 3) return '3 months';
+  if (months === 2) return '2 months';
   if (months === 6) return '6 months';
   if (months === 12) return '12 months';
   return 'Urgent (no interval)';

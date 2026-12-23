@@ -58,18 +58,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
                   "code": "address_line_1",
                   "display": "Address Line 1"
                 }
@@ -165,18 +153,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -354,18 +330,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
                   "code": "ordinal",
                   "display": "Ordinal"
                 }
@@ -413,18 +377,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -538,18 +490,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
                   "code": "kind",
                   "display": "Kind"
                 }
@@ -646,18 +586,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
                   "code": "ordinal",
                   "display": "Ordinal"
                 }
@@ -705,18 +633,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -805,18 +721,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -995,18 +899,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -1228,18 +1120,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
                   "code": "ordinal",
                   "display": "Ordinal"
                 }
@@ -1299,18 +1179,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -1436,18 +1304,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
                   "code": "flag_name",
                   "display": "Flag Name"
                 }
@@ -1556,18 +1412,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
                   "code": "validity_band",
                   "display": "Validity Band"
                 }
@@ -1655,18 +1499,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -1775,18 +1607,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [

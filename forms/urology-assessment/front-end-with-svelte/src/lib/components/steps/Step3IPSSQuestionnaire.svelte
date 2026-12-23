@@ -1,6 +1,10 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { ipssQuestions, ipssResponseOptions } from '#lib/engine/ipss-rules.js';
+  import {
+    ipssNocturiaOptions,
+    ipssQuestions,
+    ipssResponseOptions
+  } from '#lib/engine/ipss-rules.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import type { IPSSScore } from '#lib/engine/types.js';
 
@@ -25,7 +29,7 @@
       </p>
       <p class="mb-2 text-xs text-base-content/60">Domain: {question.domain}</p>
       <div class="flex flex-wrap gap-2">
-        {#each ipssResponseOptions as opt (opt.value)}
+        {#each questionKeys[i] === 'q7' ? ipssNocturiaOptions : ipssResponseOptions as opt (opt.value)}
           <label
             class="flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-sm transition-colors
 							{q[questionKeys[i]] === opt.value

@@ -88,7 +88,7 @@ function zoneClass(zone) {
 }
 
 function zoneLabel(zone) {
-  return zoneLabels[zone] || 'N/A';
+  return zoneLabels[zone] || 'Incomplete';
 }
 
 function settingLabel(setting) {

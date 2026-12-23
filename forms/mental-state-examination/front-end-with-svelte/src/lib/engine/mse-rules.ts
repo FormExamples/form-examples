@@ -45,3 +45,26 @@ export const domainRules: DomainRule[] = DOMAINS.map((d, idx) => ({
   description: `${d.label} domain documented (at least one finding recorded)`,
   satisfied: (data: AssessmentData) => sectionDocumented(data, d.section)
 }));
+
+/** Blank answers and domains that could still change a reassuring risk level. */
+export function unansweredSafetyItems(data: AssessmentData): string[] {
+  const missing: string[] = [];
+  const need = (value: string, label: string) => {
+    if (value === '') missing.push(label);
+  };
+  const p = data.perception;
+  const t = data.thought;
+  need(t.suicidalIdeation, 'suicidal ideation');
+  need(t.homicidalIdeation, 'homicidal ideation');
+  need(t.selfHarmThoughts, 'self-harm thoughts');
+  // With no hallucinations there are no commands to ask about.
+  if (p.hallucinationsPresent !== 'none') {
+    need(p.commandHallucinations, 'command hallucinations');
+  }
+  need(t.delusions, 'delusions');
+  need(data.cognition.orientation, 'orientation');
+  need(data.cognition.cognitiveImpression, 'cognitive impression');
+  need(data.appearance.appearancePsychomotor, 'psychomotor activity');
+  need(data.emotion.moodDescriptor, 'mood descriptor');
+  return missing;
+}

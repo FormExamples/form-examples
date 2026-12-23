@@ -1,4 +1,4 @@
-import type { NG201Rule } from './types';
+import type { AssessmentData, NG201Rule } from './types';
 
 /**
  * NICE NG201 Antenatal Risk Assessment rules.
@@ -388,3 +388,92 @@ export const ng201Rules: NG201Rule[] = [
     evaluate: (d) => (d.fetalAssessment.growthConcern === 'yes' ? 'high' : null)
   }
 ];
+
+/**
+ * The questions that a rule reads: section heading, section key and field names.
+ */
+const RISK_QUESTIONS: [string, keyof AssessmentData, string[]][] = [
+  ['Demographics', 'maternalDemographics', ['ageAtBooking', 'bmi']],
+  ['Obstetric history', 'obstetricHistory', ['gravidity']],
+  [
+    'Medical history',
+    'medicalHistory',
+    [
+      ...['cardiacDisease', 'preExistingDiabetes', 'chronicHypertension', 'renalDisease'],
+      ...['previousVte', 'thrombophilia', 'hivPositive', 'autoimmuneDisease', 'epilepsy'],
+      ...['thyroidDisease', 'hepatitis', 'bariatricSurgery']
+    ]
+  ],
+  [
+    'Current pregnancy',
+    'currentPregnancy',
+    ['gestationWeeks', 'multiplePregnancy', 'ivfConception']
+  ],
+  [
+    'Lifestyle',
+    'lifestyleSocialFactors',
+    [
+      ...['smokingStatus', 'alcoholUse', 'substanceUse', 'domesticAbuse'],
+      ...['safeguardingConcerns', 'femaleGenitalMutilation', 'asylumOrRefugee'],
+      'housingInsecurity'
+    ]
+  ],
+  ['Screening', 'screeningResults', ['antibodyScreenPositive', 'infectionScreenAbnormal']],
+  [
+    'Mental health',
+    'mentalHealthAssessment',
+    [
+      ...['whooley1', 'whooley2', 'gad2Q1', 'gad2Q2', 'previousPostnatalDepression'],
+      ...['previousSevereMentalIllness', 'selfHarmIdeation']
+    ]
+  ]
+];
+
+const PREVIOUS_PREGNANCY_QUESTIONS = [
+  ...['parity', 'previousMiscarriages', 'previousStillbirths', 'previousNeonatalDeaths'],
+  ...['previousPretermBirth', 'previousPreEclampsia', 'previousGestationalDiabetes'],
+  ...['previousCaesarean', 'previousPostpartumHaemorrhage', 'previousShoulderDystocia'],
+  'previousCongenitalAnomaly'
+];
+
+/**
+ * Count the unanswered risk questions by section heading. A question that does not apply yet
+ * (a first pregnancy, or a test that is not due at this gestation) is not counted.
+ */
+export function unansweredRiskQuestions(
+  data: AssessmentData
+): { section: string; count: number }[] {
+  const weeks = data.currentPregnancy.gestationWeeks ?? 0;
+  const days = weeks * 7 + (data.currentPregnancy.gestationDays ?? 0);
+  const extra: Partial<Record<keyof AssessmentData, string[]>> = {
+    obstetricHistory: data.obstetricHistory.gravidity === 1 ? [] : PREVIOUS_PREGNANCY_QUESTIONS,
+    screeningResults: [
+      ...(days > 14 * 7 + 1 ? ['combinedTestResult'] : []),
+      ...(days > 20 * 7 + 6 ? ['anomalyScanFindings'] : []),
+      ...(days > 28 * 7 ? ['gttResult'] : [])
+    ]
+  };
+
+  const result = RISK_QUESTIONS.map(([section, key, fields]) => ({
+    section,
+    count: countUnanswered(data, key, [...fields, ...(extra[key] ?? [])])
+  }));
+  result.push({
+    section: 'Fetal assessment',
+    count:
+      days >= 24 * 7
+        ? countUnanswered(data, 'fetalAssessment', ['reducedFetalMovements', 'growthConcern'])
+        : 0
+  });
+  return result.filter((r) => r.count > 0);
+}
+
+function countUnanswered(
+  data: AssessmentData,
+  key: keyof AssessmentData,
+  fields: string[]
+): number {
+  const values = data[key] as unknown as Record<string, unknown>;
+  return fields.filter((f) => values[f] === null || values[f] === undefined || values[f] === '')
+    .length;
+}

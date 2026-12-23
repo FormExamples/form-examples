@@ -13,14 +13,18 @@ pub struct Params {
     #[validate(length(max = TEXT_MAX))]
     pub name: String,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub email: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub phone: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub postal_address_as_full_text: Option<String>,
     #[serde(default)]
     pub country_as_iso_3166_1_alpha_2: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub postcode: Option<String>,
     #[serde(default)]
     pub relationship: Option<String>,

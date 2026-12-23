@@ -320,7 +320,8 @@ components:
             - low
             - medium
             - high
-          description: "Overall risk level: low (minimal risk factors), medium (some risk factors), high (significant risk factors requiring attention)."
+            - ""
+          description: "Overall risk level: low (minimal risk factors), medium (some risk factors), high (significant risk factors requiring attention). Empty while an answer it needs is missing."
         risk_factor_count:
           type: integer
           format: int32

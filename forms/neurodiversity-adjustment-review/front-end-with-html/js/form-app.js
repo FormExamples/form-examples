@@ -1,5 +1,5 @@
 import { calculateGrade } from './grader.js';
-import { effectivenessBandLabel, emptyReview, nextStepUrgencyLabel, reviewStatusLabel, wellbeingRiskBandLabel } from './types.js';
+import { effectivenessBandLabel, emptyReview, nextStepUrgencyLabel, reviewStatusLabel, wellbeingRiskDisplay } from './types.js';
 
 // Neurodiversity Adjustment Review — effectiveness-review wizard (vanilla JS).
 //
@@ -888,7 +888,7 @@ function renderReport() {
       <div class="axis-card">
         <span class="axis-name">B · Wellbeing risk</span>
         <span class="axis-value">
-          <span class="band-badge well-${esc(wellbeingRiskBand)}">${esc(wellbeingRiskBandLabel(wellbeingRiskBand))}</span>
+          <span class="band-badge well-${esc(wellbeingRiskBand)}">${esc(wellbeingRiskDisplay(lastResult))}</span>
         </span>
       </div>
       <div class="axis-card">

@@ -7,6 +7,7 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">Pulmonology Assessment</h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/pulmonology-assessment/{plural}/new"
@@ -25,7 +26,7 @@
     >
       <h2 class="text-lg font-semibold">Clinician dashboard</h2>
       <p class="mt-2 text-sm text-base-content/70">
-        Browse assessed patients with their computed GOLD stage and ABCD group, and filter by stage
+        Browse assessed patients with their computed GOLD stage and A/B/E group, and filter by stage
         and group.
       </p>
       <span class="mt-4 inline-block text-sm font-semibold text-primary">Open the dashboard →</span>
@@ -40,7 +41,7 @@
         <dd class="mt-1 text-base-content/70">
           Capture a structured respiratory profile — demographics, chief complaint, spirometry,
           symptom assessment, exacerbation history, medications, allergies, comorbidities, smoking
-          and exposures, and functional status — and produce a graded report — GOLD stage, ABCD
+          and exposures, and functional status — and produce a graded report — GOLD stage, A/B/E
           group, and flagged issues — to support pulmonology review.
         </dd>
       </div>
@@ -55,7 +56,7 @@
         <dt class="font-semibold text-base-content">Documentation</dt>
         <dd class="mt-1 text-base-content/70">
           Uses GOLD spirometric staging (I-IV) on FEV1 % predicted with a confirmed FEV1/FVC ratio
-          &lt; 0.7, plus the ABCD assessment groups derived from CAT / mMRC symptom burden and
+          &lt; 0.7, plus the A/B/E assessment groups derived from CAT / mMRC symptom burden and
           exacerbation history.
         </dd>
       </div>

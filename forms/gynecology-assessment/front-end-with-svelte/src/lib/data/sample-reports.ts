@@ -16,7 +16,7 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  symptomScore: number;
+  symptomScore: number | null;
   symptomCategory: string;
   menopausalStatus: string;
   screeningOverdueFlag: boolean;

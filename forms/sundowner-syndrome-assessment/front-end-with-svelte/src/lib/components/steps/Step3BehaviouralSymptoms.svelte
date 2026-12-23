@@ -40,8 +40,9 @@
   </div>
 
   <p class="hint mt-6">
-    Neuropsychiatric Inventory (NPI): for each domain, record frequency (1-4) and severity (1-3).
-    The domain score is frequency × severity.
+    Neuropsychiatric Inventory (NPI): for each domain, record whether the symptom was present over
+    the past month. If it was, rate its frequency (1-4) and severity (1-3); the domain score is
+    frequency × severity.
   </p>
 
   <div class="npi-list">
@@ -54,7 +55,24 @@
         <div class="npi-controls">
           <select
             class="select"
+            aria-label={`${domain.label} present`}
+            bind:value={b.npi[domain.key].present}
+            onchange={() => {
+              // Frequency and severity are rated only for a symptom that is present.
+              if (b.npi[domain.key].present === 'no') {
+                b.npi[domain.key].frequency = 0;
+                b.npi[domain.key].severity = 0;
+              }
+            }}
+          >
+            <option value="">Present? --</option>
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+          </select>
+          <select
+            class="select"
             aria-label={`${domain.label} frequency`}
+            disabled={b.npi[domain.key].present === 'no'}
             bind:value={b.npi[domain.key].frequency}
           >
             <option value={0}>Frequency --</option>
@@ -65,6 +83,7 @@
           <select
             class="select"
             aria-label={`${domain.label} severity`}
+            disabled={b.npi[domain.key].present === 'no'}
             bind:value={b.npi[domain.key].severity}
           >
             <option value={0}>Severity --</option>
@@ -107,7 +126,7 @@
   }
   .npi-row {
     display: grid;
-    grid-template-columns: 1fr 24rem;
+    grid-template-columns: 1fr 30rem;
     gap: 0.75rem;
     align-items: start;
   }
@@ -125,7 +144,7 @@
   }
   .npi-controls {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
     gap: 0.5rem;
   }
   .mt-6 {

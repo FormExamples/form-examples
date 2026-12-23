@@ -1,0 +1,2 @@
+ALTER TABLE "national_early_warning_score_2_grade_flags" DROP CONSTRAINT IF EXISTS "national_early_warning_score_2_grade_flags_category_check";
+ALTER TABLE "national_early_warning_score_2_grade_flags" ADD CONSTRAINT "national_early_warning_score_2_grade_flags_category_check" CHECK (category IN ( 'high-score-escalate', 'single-parameter-3', 'deteriorating-trend', 'out-of-scope-population', 'incomplete-observation', 'other', '' )) NOT VALID;

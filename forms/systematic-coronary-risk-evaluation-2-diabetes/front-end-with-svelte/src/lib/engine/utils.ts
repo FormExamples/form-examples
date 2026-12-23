@@ -1,7 +1,8 @@
-import type { AssessmentData, RiskCategory } from './types.js';
+import type { AssessmentData, RiskCategory, Score2DiabetesEstimate } from './types.js';
 
 /** Returns a human-readable label for a risk category. */
-export function riskCategoryLabel(category: RiskCategory | string): string {
+export function riskCategoryLabel(category: RiskCategory | string, provisional = false): string {
+  if (provisional) return `At least ${riskCategoryLabel(category)} (provisional)`;
   switch (category) {
     case 'veryHigh':
       return 'Very High Risk';
@@ -11,11 +12,26 @@ export function riskCategoryLabel(category: RiskCategory | string): string {
       return 'Moderate Risk';
     case 'low':
       return 'Low Risk';
-    case 'draft':
-      return 'Draft';
     default:
-      return 'Unknown';
+      return 'Incomplete';
   }
+}
+
+/** The category of a result as the reports show it. */
+export function riskCategoryText(risk: Score2DiabetesEstimate): string {
+  if (risk.notApplicable.length > 0) return 'Not calculated';
+  return riskCategoryLabel(risk.riskCategory, risk.provisional);
+}
+
+/** What the category rests on: the percentage, or why there is none. */
+export function riskBasisText(risk: Score2DiabetesEstimate): string {
+  if (risk.tenYearRiskPercent !== null) {
+    return `10-year cardiovascular disease risk: ${risk.tenYearRiskPercent.toFixed(1)}%`;
+  }
+  if (risk.veryHighReasons.length > 0) {
+    return `Very high without a score: ${risk.veryHighReasons.join(', ')}`;
+  }
+  return '10-year cardiovascular disease risk: not calculated';
 }
 
 /** Calculate BMI from height (cm) and weight (kg). */
@@ -44,16 +60,6 @@ export function calculateAge(dob: string): number | null {
   return age;
 }
 
-/** Calculate diabetes duration from explicit value or age minus diagnosis age. */
-export function diabetesDuration(data: AssessmentData): number | null {
-  if (data.diabetesHistory.diabetesDurationYears != null) {
-    return data.diabetesHistory.diabetesDurationYears;
-  }
-  const age = calculateAge(data.patientDemographics.dateOfBirth);
-  if (age == null || data.diabetesHistory.ageAtDiagnosis == null) return null;
-  return age - data.diabetesHistory.ageAtDiagnosis;
-}
-
 /** Check if patient has established cardiovascular disease. */
 export function hasEstablishedCvd(data: AssessmentData): boolean {
   const cv = data.cardiovascularHistory;
@@ -64,6 +70,18 @@ export function hasEstablishedCvd(data: AssessmentData): boolean {
     cv.peripheralArterialDisease === 'yes' ||
     cv.heartFailure === 'yes'
   );
+}
+
+/** True while any of the questions behind `hasEstablishedCvd` is unanswered. */
+export function cardiovascularHistoryUnanswered(data: AssessmentData): boolean {
+  const cv = data.cardiovascularHistory;
+  return [
+    cv.previousMi,
+    cv.previousStroke,
+    cv.previousTia,
+    cv.peripheralArterialDisease,
+    cv.heartFailure
+  ].includes('');
 }
 
 /** Convert HbA1c percent to mmol/mol if needed. */
@@ -88,16 +106,6 @@ export function ckdStageFromEgfr(egfr: number | null): string {
   return 'G5';
 }
 
-/** Check if the assessment is likely still a draft. */
-export function isLikelyDraft(data: AssessmentData): boolean {
-  return (
-    data.patientDemographics.fullName.trim() === '' &&
-    data.patientDemographics.dateOfBirth === '' &&
-    data.diabetesHistory.hba1cValue == null &&
-    data.bloodPressure.systolicBp == null
-  );
-}
-
 /** Lily token text colour class for a risk category. */
 export function riskCategoryColor(category: RiskCategory | string): string {
   switch (category) {
@@ -109,8 +117,6 @@ export function riskCategoryColor(category: RiskCategory | string): string {
       return 'text-info';
     case 'low':
       return 'text-success';
-    case 'draft':
-      return 'text-base-content/60';
     default:
       return 'text-base-content/60';
   }
@@ -127,8 +133,6 @@ export function riskCategoryBgColor(category: RiskCategory | string): string {
       return 'bg-info text-info-content border-info';
     case 'low':
       return 'bg-success text-success-content border-success';
-    case 'draft':
-      return 'bg-base-300 text-base-content border-base-300';
     default:
       return 'bg-base-300 text-base-content border-base-300';
   }

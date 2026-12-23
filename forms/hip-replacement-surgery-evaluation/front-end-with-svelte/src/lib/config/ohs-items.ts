@@ -46,65 +46,8 @@ export const OHS_ITEMS: OhsItemConfig[] = [
     options: difficultyScale('None', 'Very mild', 'Mild', 'Moderate', 'Severe')
   },
   {
-    key: 'washingAndDrying',
-    number: 2,
-    question: 'How much difficulty have you had washing and drying yourself because of your hip?',
-    options: difficultyScale('None', 'A little', 'Moderate', 'Extreme', 'Impossible to do')
-  },
-  {
-    key: 'transport',
-    number: 3,
-    question:
-      'How much difficulty have you had getting in or out of a car, or using public transport, because of your hip?',
-    options: difficultyScale('None', 'A little', 'Moderate', 'Extreme', 'Impossible to do')
-  },
-  {
-    key: 'dressingSocks',
-    number: 4,
-    question:
-      'How much difficulty have you had putting on a pair of socks or stockings because of your hip?',
-    options: difficultyScale('None', 'A little', 'Moderate', 'Extreme', 'Impossible to do')
-  },
-  {
-    key: 'shopping',
-    number: 5,
-    question: 'How well have you been able to do the household shopping on your own?',
-    options: difficultyScale(
-      'Very easily',
-      'Fairly easily',
-      'With some difficulty',
-      'With extreme difficulty',
-      'Impossible to do'
-    )
-  },
-  {
-    key: 'walkingPain',
-    number: 6,
-    question: 'How much pain have you experienced walking, because of your hip?',
-    options: difficultyScale('None', 'Mild, or occasional', 'Moderate', 'Severe', 'Unbearable')
-  },
-  {
-    key: 'limping',
-    number: 7,
-    question: 'Have you been limping when walking, because of your hip?',
-    options: difficultyScale(
-      'Rarely or never',
-      'Sometimes, or just at first',
-      'Often, not just at first',
-      'Most of the time',
-      'All of the time'
-    )
-  },
-  {
-    key: 'kneeling',
-    number: 8,
-    question:
-      'How much difficulty have you had kneeling down and getting up again afterwards because of your hip?',
-    options: difficultyScale('None', 'A little', 'Moderate', 'Extreme', 'Impossible to do')
-  },
-  {
     key: 'nightPain',
-    number: 9,
+    number: 2,
     question: 'How often has your hip pain troubled you in bed at night?',
     options: difficultyScale(
       'No nights',
@@ -115,27 +58,113 @@ export const OHS_ITEMS: OhsItemConfig[] = [
     )
   },
   {
-    key: 'workInterference',
-    number: 10,
-    question: 'How much has your hip pain interfered with your usual work, including housework?',
-    options: difficultyScale('Not at all', 'A little bit', 'Moderately', 'Greatly', 'Totally')
+    key: 'suddenPain',
+    number: 3,
+    question:
+      'How often have you had sudden, severe pain (shooting, stabbing, or spasms) from your hip?',
+    options: difficultyScale('No days', 'Only 1 or 2 days', 'Some days', 'Most days', 'Every day')
   },
   {
-    key: 'givingWay',
-    number: 11,
-    question: 'How often has your hip felt like it might suddenly "give way" or let you down?',
-    options: difficultyScale('Never', 'Rarely', 'Sometimes', 'Often', 'Very often')
+    key: 'limping',
+    number: 4,
+    question: 'Have you been limping when walking, because of your hip?',
+    options: difficultyScale(
+      'Rarely or never',
+      'Sometimes, or just at first',
+      'Often, not just at first',
+      'Most of the time',
+      'All of the time'
+    )
+  },
+  {
+    key: 'walkingPain',
+    number: 5,
+    question: 'How long have you been able to walk before the pain from your hip becomes severe?',
+    options: difficultyScale(
+      'No pain, or more than 30 minutes',
+      '16 to 30 minutes',
+      '5 to 15 minutes',
+      'Around the house only',
+      'Not at all'
+    )
   },
   {
     key: 'stairs',
-    number: 12,
-    question: 'Have you been able to walk down a flight of stairs?',
+    number: 6,
+    question: 'Have you been able to climb a flight of stairs?',
     options: difficultyScale(
-      'Easily',
-      'With a little difficulty',
+      'Yes, easily',
+      'With little difficulty',
       'With moderate difficulty',
       'With extreme difficulty',
+      'No, impossible'
+    )
+  },
+  {
+    key: 'dressingSocks',
+    number: 7,
+    question: 'Have you been able to put on a pair of socks, stockings, or tights?',
+    options: difficultyScale(
+      'Yes, easily',
+      'With little difficulty',
+      'With moderate difficulty',
+      'With extreme difficulty',
+      'No, impossible'
+    )
+  },
+  {
+    key: 'standingFromChair',
+    number: 8,
+    question: 'How painful has it been to stand up from a chair after a meal, because of your hip?',
+    options: difficultyScale(
+      'Not at all painful',
+      'Slightly painful',
+      'Moderately painful',
+      'Very painful',
+      'Unbearable'
+    )
+  },
+  {
+    key: 'transport',
+    number: 9,
+    question:
+      'How much trouble have you had getting in or out of a car, or using public transport, because of your hip?',
+    options: difficultyScale(
+      'No trouble at all',
+      'Very little trouble',
+      'Moderate trouble',
+      'Extreme difficulty',
       'Impossible to do'
     )
+  },
+  {
+    key: 'washingAndDrying',
+    number: 10,
+    question: 'How much trouble have you had washing and drying yourself because of your hip?',
+    options: difficultyScale(
+      'No trouble at all',
+      'Very little trouble',
+      'Moderate trouble',
+      'Extreme difficulty',
+      'Impossible to do'
+    )
+  },
+  {
+    key: 'shopping',
+    number: 11,
+    question: 'Could you do the household shopping on your own?',
+    options: difficultyScale(
+      'Yes, easily',
+      'With little difficulty',
+      'With moderate difficulty',
+      'With extreme difficulty',
+      'No, impossible'
+    )
+  },
+  {
+    key: 'workInterference',
+    number: 12,
+    question: 'How much has your hip pain interfered with your usual work, including housework?',
+    options: difficultyScale('Not at all', 'A little bit', 'Moderately', 'Greatly', 'Totally')
   }
 ];

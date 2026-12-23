@@ -34,7 +34,8 @@
           "pregnancyStatus": "not-applicable",
           "breastfeeding": false,
           "egfr": 95,
-          "recentOtherNuclearScan": false
+          "recentOtherNuclearScan": false,
+          "screenComplete": true
         },
         "justification": {
           "irMeRJustification": "Clinically indicated to characterise hyperthyroidism; benefit outweighs the low radiation dose.",
@@ -51,6 +52,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "prepSafetyBand": "ok",
+        "provisional": false,
         "radiationDoseBand": "low",
         "completenessPercent": 100,
         "triageTier": "routine",
@@ -117,7 +119,8 @@
           "pregnancyStatus": "not-pregnant",
           "breastfeeding": false,
           "egfr": 70,
-          "recentOtherNuclearScan": false
+          "recentOtherNuclearScan": false,
+          "screenComplete": true
         },
         "justification": {
           "irMeRJustification": "Clinically indicated to investigate possible reversible ischaemia; benefit outweighs the high radiation dose given the non-diagnostic exercise ECG.",
@@ -134,6 +137,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "prepSafetyBand": "caution",
+        "provisional": false,
         "radiationDoseBand": "high",
         "completenessPercent": 100,
         "triageTier": "urgent",
@@ -208,7 +212,8 @@
           "pregnancyStatus": "pregnant",
           "breastfeeding": false,
           "egfr": null,
-          "recentOtherNuclearScan": false
+          "recentOtherNuclearScan": false,
+          "screenComplete": true
         },
         "justification": {
           "irMeRJustification": "",
@@ -225,6 +230,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "prepSafetyBand": "contraindicated",
+        "provisional": false,
         "radiationDoseBand": "moderate",
         "completenessPercent": 58,
         "triageTier": "routine",
@@ -308,6 +314,106 @@
             "priority": "low",
             "description": "No IR(ME)R justification statement recorded.",
             "suggestedAction": "Obtain the referrer justification before the practitioner authorises the exposure."
+          },
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "The preparation and radiation safety band depends on questions not yet answered: eGFR.",
+            "suggestedAction": "Answer these questions before the request is accepted."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-thyroid-function-thyroid-uptake",
+      "description": "The same request as \"routine-thyroid-function-thyroid-uptake-complete\", but nobody has confirmed that the breastfeeding and recent-scan questions were asked. An unanswered safety question is not a pass, so the preparation and radiation safety band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1970-03-14",
+          "nhsNumber": "943 476 5922",
+          "weightKg": 82
+        },
+        "request": {
+          "scanType": "thyroid-uptake",
+          "primaryIndication": "thyroid-function",
+          "clinicalQuestion": "Biochemical hyperthyroidism with a palpable goitre — assess thyroid uptake to differentiate Graves disease from a toxic nodule.",
+          "relevantHistory": "No previous thyroid imaging. Not on amiodarone."
+        },
+        "safety": {
+          "pregnancyStatus": "not-applicable",
+          "breastfeeding": false,
+          "egfr": 95,
+          "recentOtherNuclearScan": false,
+          "screenComplete": false
+        },
+        "justification": {
+          "irMeRJustification": "Clinically indicated to characterise hyperthyroidism; benefit outweighs the low radiation dose.",
+          "supervisingConsultant": ""
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-09-20",
+          "setting": "outpatient",
+          "notes": "TFTs and TSH receptor antibodies already sent."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "prepSafetyBand": "",
+        "provisional": false,
+        "radiationDoseBand": "low",
+        "completenessPercent": 100,
+        "triageTier": "routine",
+        "targetTimeframe": "Within 4-6 weeks",
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-THYROID-FUNCTION-IDEAL",
+            "axis": "appropriateness",
+            "category": "thyroid-function",
+            "description": "Requested thyroid-uptake scan is the recommended examination for \"thyroid-function\"."
+          },
+          {
+            "ruleId": "R-DOSE-THYROID-UPTAKE-LOW",
+            "axis": "safety",
+            "category": "radiation-dose",
+            "description": "A thyroid-uptake scan carries a low effective-dose band."
+          },
+          {
+            "ruleId": "R-SAFETY-INCOMPLETE",
+            "axis": "safety",
+            "category": "unanswered",
+            "description": "Preparation and radiation safety band withheld. Not answered: confirmation that the breastfeeding and recent-scan questions were all asked."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "triage",
+            "category": "requested",
+            "description": "No acuity escalation; triage follows the requested urgency (routine)."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "The preparation and radiation safety band depends on questions not yet answered: confirmation that the breastfeeding and recent-scan questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

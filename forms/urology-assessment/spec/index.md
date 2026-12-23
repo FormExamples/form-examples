@@ -22,6 +22,32 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - Mild: 0-7
   - Moderate: 8-19
   - Severe: 20-35
+- **Question 7** (nocturia) is answered with the number of times a night, "None" to "5 times or more"; questions 1 to 6 with "Not at all" to "Almost always" (Barry 1992).
+
+### PSA flag
+
+NICE NG12 consider-referral thresholds for men with possible symptoms, by age on the test date (age today if no test date is given):
+
+| Age | PSA above (ng/mL) |
+| --- | --- |
+| 40-49 | 2.5 |
+| 50-59 | 3.5 |
+| 60-69 | 4.5 |
+| 70-79 | 6.5 |
+
+- Above the threshold: `FLAG-PSA-001` (high). At the threshold: no flag.
+- Below 40 or above 79, NG12 asks for clinical judgement and gives no number: `FLAG-PSA-002`, high if the PSA is above 6.5, otherwise medium.
+- No date of birth: `FLAG-PSA-002` if the PSA is above 2.5, the lowest threshold.
+
+### Incomplete questionnaires
+
+Follows [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/).
+
+- While one of the seven questions is unanswered, `ipssScore` is `null`; `answeredTotal` holds the sum so far.
+- With `answeredTotal` 0-7 the category is `''`, shown as "Incomplete". From 8 it is shown as "At least: Moderate" or "At least: Severe" and `provisional` is true.
+- `FLAG-INCOMPLETE-001` (medium) names the unanswered questions. The other flags use `answeredTotal` and do not wait.
+
+**Sources.** Barry MJ et al. J Urol 1992;148:1549-1557. NICE NG12, suspected cancer: recognition and referral, prostate cancer.
 
 ## 4. Inputs and outputs
 

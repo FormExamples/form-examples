@@ -10,7 +10,7 @@
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import { OPTIONS } from '#lib/config/options.js';
-  import { CANDIDACY_LABELS, OHS_CATEGORY_LABELS } from '#lib/engine/grader.js';
+  import { CANDIDACY_LABELS, ohsCategoryText, ohsTotalText } from '#lib/engine/grader.js';
   import { titleCase } from '#lib/engine/utils.js';
   import { evaluationStore } from '#lib/stores/evaluation.svelte.js';
 
@@ -31,7 +31,7 @@
   <div class="mb-4 rounded-lg border border-base-300 bg-base-100 p-4 text-sm">
     <p>
       <strong>Oxford Hip Score:</strong>
-      {result.ohsTotal} / 48 — {OHS_CATEGORY_LABELS[result.ohsCategory] ?? 'not yet scored'}
+      {ohsTotalText(result)} — {ohsCategoryText(result)}
     </p>
     <p class="mt-1">
       <strong>Body mass index:</strong>

@@ -29,10 +29,10 @@ Generated artefacts (`xml`, `fhir`, `protobuf`, `openapi`, the Axum setup script
 - **Instrument**: Completeness Validation
 - **Range**: Complete / Incomplete
 - **Categories**:
-  - Complete: All acknowledgment fields filled
+  - Complete: All seven required answers given (four practice details, and the tick, name and date)
   - Incomplete: One or more missing
-- **Engine files**: `types.ts`, `form-validator.ts`, `validation-rules.ts`, `flagged-issues.ts`, `utils.ts`
-- **Test file**: `form-validator.test.ts`
+- **Engine files**: `types.ts`, `factory.ts`, `validation-rules.ts`, `flagged-issues.ts`, `grader.ts` (`grade`), `utils.ts`; the HTML engine in `front-end-with-html/js/` must give the same results
+- **Test file**: `grader.test.ts`
 
 ## Verify
 

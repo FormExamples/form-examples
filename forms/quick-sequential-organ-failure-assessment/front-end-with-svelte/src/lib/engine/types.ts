@@ -10,7 +10,8 @@ export type CareSetting = 'emergency-department' | 'ward' | 'pre-hospital' | 'ot
 export type AgeBand = '16-39' | '40-59' | '60-74' | '75-plus' | '';
 export type Sex = 'female' | 'male' | 'intersex' | 'unknown' | '';
 export type YesNo = 'yes' | 'no' | '';
-export type RiskBand = 'lower' | 'higher';
+/** '' while the band is withheld because observations are missing. */
+export type RiskBand = 'lower' | 'higher' | '';
 export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — assessment context. */
@@ -104,12 +105,16 @@ export interface QsofaRule {
 
 /** The full grading result for one assessment. */
 export interface GradingResult {
-  respiratoryRatePoint: 0 | 1;
-  mentationPoint: 0 | 1;
-  systolicBloodPressurePoint: 0 | 1;
-  qsofaScore: 0 | 1 | 2 | 3;
+  /** Each point is null when its observation is not recorded. */
+  respiratoryRatePoint: 0 | 1 | null;
+  mentationPoint: 0 | 1 | null;
+  systolicBloodPressurePoint: 0 | 1 | null;
+  /** null while the band is withheld; a lower bound when `complete` is false. */
+  qsofaScore: 0 | 1 | 2 | 3 | null;
   riskBand: RiskBand;
-  thresholdMet: 'yes' | 'no';
+  thresholdMet: 'yes' | 'no' | '';
+  /** False while a criterion's observation is missing. */
+  complete: boolean;
   firedCriteria: FiredCriterion[];
   flaggedIssues: FlaggedIssue[];
   timestamp: string;

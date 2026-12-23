@@ -14,6 +14,7 @@
 export type CareSetting =
   'emergency-department' | 'urgent-treatment-centre' | 'minor-injuries-unit' | '';
 export type ArrivalMode = 'walk-in' | 'ambulance' | 'other' | '';
+/** 'paediatric' is under 16, the age below which NEWS2 does not apply. */
 export type AgeBand = 'paediatric' | 'adult' | 'older-adult' | '';
 export type Sex = 'female' | 'male' | 'other' | '';
 export type AirOrOxygen = 'air' | 'oxygen' | '';
@@ -73,7 +74,7 @@ export interface Vitals {
   consciousnessAcvpu: Acvpu;
   /** degrees Celsius. */
   temperature: number | null;
-  /** optional GCS total (3-15). */
+  /** optional GCS total (3-15); below 15 it forces a minimum level. */
   glasgowComaScale: number | null;
 }
 
@@ -139,11 +140,14 @@ export interface FlaggedIssue {
   suggestedAction: string;
 }
 
-/** The seven NEWS2 subscores (supporting aggregate, not the classification). */
+/**
+ * The seven NEWS2 subscores (supporting aggregate, not the classification).
+ * null = not recorded, or not scored because the patient is under 16.
+ */
 export interface Subscores {
   respiratoryRate: 0 | 1 | 2 | 3 | null;
   spo2: 0 | 1 | 2 | 3 | null;
-  oxygen: 0 | 2;
+  oxygen: 0 | 2 | null;
   systolicBp: 0 | 1 | 2 | 3 | null;
   pulse: 0 | 1 | 2 | 3 | null;
   consciousness: 0 | 3 | null;
@@ -153,13 +157,26 @@ export interface Subscores {
 /** The full triage classification result for one assessment. */
 export interface TriageResult {
   subscores: Subscores;
-  news2Total: number;
+  /** False for a patient under 16: adult NEWS2 does not apply. */
+  news2Applies: boolean;
+  /**
+   * null when NEWS2 does not apply, or while observations are missing and the
+   * recorded ones do not already reach 5. With `news2Complete` false, a number
+   * is a minimum.
+   */
+  news2Total: number | null;
+  news2Complete: boolean;
   news2AnyParameterThree: boolean;
   firedDiscriminators: FiredDiscriminator[];
-  priorityLevel: PriorityLevel;
-  priorityColour: PriorityColour;
+  /** null = withheld (Incomplete): Level 4 or 5 is not given on missing findings. */
+  priorityLevel: PriorityLevel | null;
+  priorityColour: PriorityColour | '';
   priorityName: string;
-  targetMinutes: TargetMinutes;
+  targetMinutes: TargetMinutes | null;
+  /** The level shown is a minimum: a missing finding could make it more urgent. */
+  provisional: boolean;
+  /** The findings not yet recorded, in wizard order. */
+  missingItems: string[];
   complete: boolean;
   flaggedIssues: FlaggedIssue[];
   timestamp: string;

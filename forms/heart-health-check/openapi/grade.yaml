@@ -317,15 +317,15 @@ components:
         risk_category:
           type: string
           enum:
-            - draft
             - low
             - moderate
             - high
-          description: "Risk classification: draft, low, moderate, or high."
+            - ""
+          description: "Risk classification: low, moderate, or high. Empty when the form gives none."
         ten_year_risk_percent:
-          type: number
+          type: [number, 'null']
           format: double
-          description: Estimated 10-year cardiovascular disease risk percentage.
+          description: Estimated 10-year cardiovascular disease risk percentage. Null when the form gives none.
         heart_age:
           type: [integer, 'null']
           format: int32
@@ -339,5 +339,4 @@ components:
         - updated_at
         - assessment_id
         - risk_category
-        - ten_year_risk_percent
       description: Grading result summarizing 10-year CVD risk and heart age. One-to-one child of assessment.

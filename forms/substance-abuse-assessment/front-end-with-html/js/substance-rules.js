@@ -1,4 +1,4 @@
-import { calculateAuditScore, calculateDastScore } from './utils.js';
+import { gradeAudit, gradeDast } from './utils.js';
 
 // Declarative substance abuse grading rules. Each rule evaluates patient
 // data and returns true if the condition is present. Grade scale:
@@ -14,8 +14,8 @@ const substanceRules = [
     description: 'AUDIT score low risk (0-7)',
     grade: 1,
     evaluate: function (d) {
-      const s = calculateAuditScore(d.alcoholUseAudit);
-      return s >= 1 && s <= 7;
+      const audit = gradeAudit(d.alcoholUseAudit);
+      return audit.category === 'low-risk' && audit.minimumScore >= 1;
     }
   },
   {
@@ -23,44 +23,35 @@ const substanceRules = [
     category: 'Alcohol',
     description: 'AUDIT score hazardous (8-15)',
     grade: 2,
-    evaluate: function (d) {
-      const s = calculateAuditScore(d.alcoholUseAudit);
-      return s >= 8 && s <= 15;
-    }
+    evaluate: function (d) { return gradeAudit(d.alcoholUseAudit).category === 'hazardous'; }
   },
   {
     id: 'AUDIT-003',
     category: 'Alcohol',
     description: 'AUDIT score harmful (16-19)',
     grade: 3,
-    evaluate: function (d) {
-      const s = calculateAuditScore(d.alcoholUseAudit);
-      return s >= 16 && s <= 19;
-    }
+    evaluate: function (d) { return gradeAudit(d.alcoholUseAudit).category === 'harmful'; }
   },
   {
     id: 'AUDIT-004',
     category: 'Alcohol',
     description: 'AUDIT score dependence likely (20-40)',
     grade: 4,
-    evaluate: function (d) {
-      const s = calculateAuditScore(d.alcoholUseAudit);
-      return s >= 20;
-    }
+    evaluate: function (d) { return gradeAudit(d.alcoholUseAudit).category === 'dependence-likely'; }
   },
   {
     id: 'AUDIT-005',
     category: 'Alcohol',
     description: 'Morning drinking (AUDIT Q6 elevated)',
     grade: 3,
-    evaluate: function (d) { return d.alcoholUseAudit.auditQ6MorningDrinking >= 2; }
+    evaluate: function (d) { return (d.alcoholUseAudit.auditQ6MorningDrinking ?? 0) >= 2; }
   },
   {
     id: 'AUDIT-006',
     category: 'Alcohol',
     description: 'Alcohol-related injury (AUDIT Q9 positive)',
     grade: 3,
-    evaluate: function (d) { return d.alcoholUseAudit.auditQ9Injury >= 2; }
+    evaluate: function (d) { return (d.alcoholUseAudit.auditQ9Injury ?? 0) >= 2; }
   },
 
   // ─── DAST-10 DRUG SCREENING ──────────────────────────────────
@@ -69,40 +60,28 @@ const substanceRules = [
     category: 'Drug',
     description: 'DAST score low level (1-2)',
     grade: 1,
-    evaluate: function (d) {
-      const s = calculateDastScore(d.drugUseDast);
-      return s >= 1 && s <= 2;
-    }
+    evaluate: function (d) { return gradeDast(d.drugUseDast).category === 'low'; }
   },
   {
     id: 'DAST-002',
     category: 'Drug',
     description: 'DAST score moderate level (3-5)',
     grade: 2,
-    evaluate: function (d) {
-      const s = calculateDastScore(d.drugUseDast);
-      return s >= 3 && s <= 5;
-    }
+    evaluate: function (d) { return gradeDast(d.drugUseDast).category === 'moderate'; }
   },
   {
     id: 'DAST-003',
     category: 'Drug',
     description: 'DAST score substantial level (6-8)',
     grade: 3,
-    evaluate: function (d) {
-      const s = calculateDastScore(d.drugUseDast);
-      return s >= 6 && s <= 8;
-    }
+    evaluate: function (d) { return gradeDast(d.drugUseDast).category === 'substantial'; }
   },
   {
     id: 'DAST-004',
     category: 'Drug',
     description: 'DAST score severe level (9-10)',
     grade: 4,
-    evaluate: function (d) {
-      const s = calculateDastScore(d.drugUseDast);
-      return s >= 9;
-    }
+    evaluate: function (d) { return gradeDast(d.drugUseDast).category === 'severe'; }
   },
   {
     id: 'DAST-005',

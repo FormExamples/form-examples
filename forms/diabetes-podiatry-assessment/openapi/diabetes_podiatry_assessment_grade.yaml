@@ -362,14 +362,14 @@ components:
         review_interval_months:
           type: [integer, 'null']
           format: int32
-          description: Recommended review interval in months (1, 3, 6, or 12); null for the urgent-mdt-referral pathway, which has no routine interval.
+          description: Recommended review interval in months (1, 2, 6, or 12); null for the urgent-mdt-referral pathway, which has no routine interval.
         status:
           type: string
           enum:
             - complete
             - incomplete
             - ""
-          description: "Completeness status: complete when both feet have a neuropathy and pulses status recorded; otherwise incomplete."
+          description: "Completeness status: complete when both feet are fully examined and the renal replacement therapy question is answered; otherwise incomplete."
         graded_at:
           type: string
           format: date-time

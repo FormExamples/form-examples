@@ -4,6 +4,7 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
+    EQUATION_NOTE,
     stageLabel,
     stageColor,
     priorityLabel,
@@ -84,7 +85,7 @@
   <main class="mx-16 px-4 py-6">
     <!-- Result banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {stageColor(result.egfrStage)}">
-      <div class="text-3xl font-bold">{formatEgfr(result.egfr)}</div>
+      <div class="text-3xl font-bold">{formatEgfr(result.egfrRaw)}</div>
       <div class="mt-2 text-sm font-semibold">{stageLabel(result.egfrStage)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
@@ -94,15 +95,25 @@
     <!-- Recommended action -->
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommended action</h2>
-      {#if result.egfrStage === null}
+      {#if data.identification.ageYears !== null && data.identification.ageYears < 18}
+        <p class="text-sm text-base-content/80">
+          The CKD-EPI equation is for adults aged 18 or over, so no eGFR is given. Use a paediatric
+          equation.
+        </p>
+      {:else if result.egfrStage === null}
         <p class="text-sm text-base-content/80">
           A serum creatinine, age, and sex are all required to compute an eGFR. Record the missing
           input and re-calculate.
         </p>
+      {:else if data.creatinine.steadyState === 'no'}
+        <p class="text-sm text-base-content/80">
+          <strong>Renal function is not at steady state, so do not use this G-stage.</strong>
+          Repeat the creatinine and consider acute kidney injury.
+        </p>
       {:else if isReferral}
         <p class="text-sm text-base-content/80">
-          This is a <strong>severely reduced eGFR</strong>. Refer to nephrology per NICE NG203,
-          review renally-cleared medicines, and assess the complications of CKD.
+          This is a <strong>severely reduced eGFR</strong>. Refer to nephrology, review
+          renally-cleared medicines, and assess the complications of CKD.
         </p>
       {:else if result.egfrStage === 'G1' || result.egfrStage === 'G2'}
         <p class="text-sm text-base-content/80">
@@ -148,17 +159,18 @@
           </tr>
           <tr class="border-b border-base-200 font-semibold">
             <td class="py-2 pr-4">eGFR (CKD-EPI 2021 creatinine)</td>
-            <td class="py-2">{formatEgfr(result.egfr)}</td>
+            <td class="py-2">{formatEgfr(result.egfrRaw)}</td>
           </tr>
           <tr class="border-b border-base-200 font-semibold">
             <td class="py-2 pr-4">CKD G-stage</td>
-            <td class="py-2">{result.egfrStage ?? 'N/A'}</td>
+            <td class="py-2">{result.egfrStage ?? 'Incomplete'}</td>
           </tr>
         </tbody>
       </table>
       <p class="mt-3 text-xs text-base-content/60">
         eGFR = 142 × min(Scr/κ, 1)^α × max(Scr/κ, 1)^−1.200 × 0.9938^age × (1.012 if female)
       </p>
+      <p class="mt-2 text-xs text-base-content/70">{EQUATION_NOTE}</p>
     </div>
 
     <!-- Flagged issues -->
@@ -217,7 +229,7 @@
           {/if}
         </div>
         <div>
-          <span class="font-medium text-base-content/70">Equation:</span>
+          <span class="font-medium text-base-content/70">Equation selected (recorded only):</span>
           {equationLabel(data.context.equation) || 'N/A'}
         </div>
         <div>

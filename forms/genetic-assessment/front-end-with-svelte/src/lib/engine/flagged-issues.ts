@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { missingRiskAnswers } from './risk-rules';
 
 /**
  * Detects additional flags that should be highlighted for the genetic counselor,
@@ -163,6 +164,17 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Referral Urgency',
       message: 'Emergency referral - expedited genetic assessment required',
       priority: 'high'
+    });
+  }
+
+  // ─── Completeness ───────────────────────────────────────
+  const missing = missingRiskAnswers(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Assessment incomplete - not answered: ${missing.join(', ')}`,
+      priority: 'low'
     });
   }
 

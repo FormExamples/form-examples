@@ -1,8 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { calculateMRS, classifyHRTRisk, getMRSSeverity } from './mrs-grader';
+import { calculateMRS, classifyHRTRisk, evaluateHRT, getMRSSeverity } from './mrs-grader';
 import { detectAdditionalFlags } from './flagged-issues';
 import { mrsRules } from './mrs-rules';
 import type { AssessmentData } from './types';
+import { mrsResultLabel, mrsTotalLabel, riskResultLabel } from './utils';
 
 function createAsymptomaticPatient(): AssessmentData {
   return {
@@ -66,7 +67,7 @@ function createAsymptomaticPatient(): AssessmentData {
       diabetes: 'no',
       diabetesType: '',
       smoking: 'never',
-      qriskScore: null
+      qriskScore: 5
     },
     breastHealth: {
       lastMammogram: '2025-01-01',
@@ -129,7 +130,7 @@ describe('MRS Grading Engine', () => {
     expect(mrsResult.severity).toBe('Mild');
   });
 
-  it('returns Moderate severity for total score 9-15', () => {
+  it('returns Moderate severity for total score 9-16', () => {
     const data = createAsymptomaticPatient();
     data.mrsSymptomScale.hotFlushes = 3;
     data.mrsSymptomScale.sleepProblems = 3;
@@ -141,7 +142,7 @@ describe('MRS Grading Engine', () => {
     expect(mrsResult.severity).toBe('Moderate');
   });
 
-  it('returns Severe severity for total score >= 16', () => {
+  it('returns Severe severity for total score >= 17', () => {
     const data = createAsymptomaticPatient();
     data.mrsSymptomScale.hotFlushes = 4;
     data.mrsSymptomScale.heartDiscomfort = 3;
@@ -152,7 +153,7 @@ describe('MRS Grading Engine', () => {
     data.mrsSymptomScale.anxiety = 2;
 
     const { mrsResult } = calculateMRS(data);
-    expect(mrsResult.totalScore).toBeGreaterThanOrEqual(16);
+    expect(mrsResult.totalScore).toBe(19);
     expect(mrsResult.severity).toBe('Severe');
   });
 
@@ -184,9 +185,50 @@ describe('MRS Severity Function', () => {
     expect(getMRSSeverity(5)).toBe('Mild');
     expect(getMRSSeverity(8)).toBe('Mild');
     expect(getMRSSeverity(9)).toBe('Moderate');
-    expect(getMRSSeverity(15)).toBe('Moderate');
-    expect(getMRSSeverity(16)).toBe('Severe');
+    // Heinemann et al. 2004, table 6: moderate is 9 to 16.
+    expect(getMRSSeverity(16)).toBe('Moderate');
+    expect(getMRSSeverity(17)).toBe('Severe');
     expect(getMRSSeverity(44)).toBe('Severe');
+  });
+});
+
+describe('Incomplete answers', () => {
+  it('withholds the total and the lowest band while an item is unanswered', () => {
+    const data = createAsymptomaticPatient();
+    data.mrsSymptomScale.vaginalDryness = null;
+    const { mrsResult } = calculateMRS(data);
+    expect(mrsResult.totalScore).toBeNull();
+    expect(mrsResult.severity).toBe('');
+    expect(mrsResultLabel(mrsResult)).toBe('Incomplete');
+    expect(mrsResult.subscales).toEqual({ somatic: 0, psychological: 0, urogenital: null });
+  });
+
+  it('shows a higher band as the least it can be', () => {
+    const data = createAsymptomaticPatient();
+    data.mrsSymptomScale.hotFlushes = 4;
+    data.mrsSymptomScale.fatigue = 3;
+    data.mrsSymptomScale.anxiety = null;
+    const { mrsResult } = calculateMRS(data);
+    expect(mrsTotalLabel(mrsResult)).toBe('At least 7/44');
+    expect(mrsResultLabel(mrsResult)).toBe('At least Mild Symptoms (5-8)');
+  });
+
+  it('withholds Favourable while a contraindication question is unanswered', () => {
+    const data = createAsymptomaticPatient();
+    data.contraindicationsScreen.liverDisease = '';
+    const result = evaluateHRT(data);
+    expect(result.riskClassification).toBe('');
+    expect(riskResultLabel(result)).toBe('Incomplete');
+    const flag = detectAdditionalFlags(data).find((f) => f.id === 'FLAG-INCOMPLETE-001');
+    expect(flag?.message).toContain('Liver disease');
+  });
+
+  it('shows Acceptable as provisional until every risk question is answered', () => {
+    const data = createAsymptomaticPatient();
+    data.contraindicationsScreen.vteHistory = 'yes';
+    expect(riskResultLabel(evaluateHRT(data))).toBe('Acceptable');
+    data.contraindicationsScreen.pregnancy = '';
+    expect(riskResultLabel(evaluateHRT(data))).toBe('At least Acceptable');
   });
 });
 

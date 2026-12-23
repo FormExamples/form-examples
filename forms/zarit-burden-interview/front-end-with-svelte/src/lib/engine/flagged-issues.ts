@@ -1,4 +1,4 @@
-import type { AssessmentData, FlaggedIssue, InstrumentForm } from './types';
+import type { FlaggedIssue, AssessmentData } from './types';
 import { activeItemNumbers, ratingValue } from './zarit-rules';
 
 /**
@@ -11,23 +11,27 @@ import { activeItemNumbers, ratingValue } from './zarit-rules';
  *   - High global burden (medium)      — item22 >= 3
  *   - Incomplete assessment (low)      — any active item rating missing
  *
- * Flags are computed from the grade (total, instrument form) and the raw
+ * Flags are computed from the grade (total) and the raw
  * item-22 rating; the incomplete-assessment flag inspects only the active item
  * set for the selected instrument form. Rows mirror the
  * `zarit_burden_interview_grade_flag` SQL table.
  */
 export function detectFlaggedIssues(
   data: AssessmentData,
-  grade: { totalScore: number; instrumentForm: InstrumentForm }
+  grade: { answeredTotal: number; totalScore: number | null }
 ): FlaggedIssue[] {
   const flags: FlaggedIssue[] = [];
 
-  const { totalScore, instrumentForm } = grade;
+  // Blank items can only raise the total, so a cut-off that the answered items
+  // already reach is reached whatever the blank ones say.
+  const { answeredTotal, totalScore } = grade;
+  const totalText = totalScore === null ? `at least ${answeredTotal}` : `${totalScore}`;
+  const instrumentForm = data.context.instrumentForm === 'zbi12' ? 'zbi12' : 'zbi22';
   const item22 = ratingValue(data.items.item22);
 
   // Severity thresholds by instrument form.
-  const severeBurden = instrumentForm === 'zbi12' ? totalScore >= 17 : totalScore >= 61;
-  const moderateToSevere = instrumentForm === 'zbi22' && totalScore >= 41 && totalScore <= 60;
+  const severeBurden = instrumentForm === 'zbi12' ? answeredTotal >= 17 : answeredTotal >= 61;
+  const moderateToSevere = instrumentForm === 'zbi22' && answeredTotal >= 41 && answeredTotal <= 60;
 
   // ─── Severe burden (HIGH) ───────────────────────────────────
   if (severeBurden) {
@@ -37,8 +41,8 @@ export function detectFlaggedIssues(
       priority: 'high',
       description:
         instrumentForm === 'zbi12'
-          ? `ZBI-12 total ${totalScore} of 48 is at or above the high-burden cut-off (>= 17) — severe carer burden`
-          : `ZBI-22 total ${totalScore} of 88 is in the severe-burden band (>= 61)`,
+          ? `ZBI-12 total ${totalText} of 48 is at or above the high-burden cut-off (>= 17) — severe carer burden`
+          : `ZBI-22 total ${totalText} of 88 is in the severe-burden band (>= 61)`,
       suggestedAction:
         'Arrange urgent carer support and respite; screen and refer for carer mental-health support; consider the risk to the caring arrangement.'
     });
@@ -51,7 +55,7 @@ export function detectFlaggedIssues(
       id: 'F-MODERATE-TO-SEVERE-BURDEN-001',
       category: 'moderate-to-severe-burden',
       priority: 'high',
-      description: `ZBI-22 total ${totalScore} of 88 is in the moderate-to-severe-burden band (41-60)`,
+      description: `ZBI-22 total ${totalText} of 88 is in the moderate-to-severe-burden band (41-60)`,
       suggestedAction:
         'Arrange a carer-support assessment and respite; screen for depression and anxiety; review the care package.'
     });
@@ -96,13 +100,13 @@ export function detectFlaggedIssues(
       id: 'F-INCOMPLETE-ASSESSMENT-001',
       category: 'incomplete',
       priority: 'low',
-      description: `Missing rating(s) for active item(s): ${missing.join(', ')} — the total may understate burden`,
+      description: `Missing rating(s) for active item(s): ${missing.join(', ')} — there is no total until they are answered`,
       suggestedAction: 'Re-administer the outstanding item(s) and re-score.'
     });
   }
 
-  // Sort: urgent > high > medium > low.
-  const priorityOrder: Record<string, number> = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // Sort: high > medium > low.
+  const priorityOrder: Record<string, number> = { high: 0, medium: 1, low: 2 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

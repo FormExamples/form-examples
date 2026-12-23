@@ -45,19 +45,19 @@
       id: 'mustScore',
       header: 'MUST score',
       sortable: true,
-      format: fmt((v: number) => `${v} / 6`)
+      format: (v: unknown) => (typeof v === 'number' ? `${v} / 6` : 'Incomplete')
     },
     {
       id: 'mustRisk',
       header: 'MUST risk',
       sortable: true,
-      format: fmt((v: string) => mustRiskLabel(v as never))
+      format: (v: unknown) => mustRiskLabel(String(v ?? '') as never)
     },
     {
       id: 'severity',
       header: 'Severity',
       sortable: true,
-      format: fmt((v: string) => severityLabel(v as never))
+      format: (v: unknown) => severityLabel(String(v ?? '') as never)
     },
 
     {

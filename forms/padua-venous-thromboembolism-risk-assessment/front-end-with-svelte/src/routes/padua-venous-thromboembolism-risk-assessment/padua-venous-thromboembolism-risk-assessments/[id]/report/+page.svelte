@@ -9,7 +9,8 @@
     priorityLabel,
     priorityColor,
     pointColor,
-    prophylaxisLabel,
+    prophylaxisText,
+    scoreText,
     careSettingLabel,
     clinicianRoleLabel,
     sexLabel
@@ -124,9 +125,9 @@
   <main class="mx-16 px-4 py-6">
     <!-- Score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskBandColor(result.riskBand)}">
-      <div class="text-3xl font-bold">Padua {result.paduaScore} of 20</div>
+      <div class="text-3xl font-bold">Padua score: {scoreText(result)}</div>
       <div class="mt-2 text-sm font-semibold">{riskBandLabel(result.riskBand)}</div>
-      <div class="mt-1 text-sm">{prophylaxisLabel(result.prophylaxisRecommendation)}</div>
+      <div class="mt-1 text-sm">{prophylaxisText(result)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
@@ -135,7 +136,9 @@
     <!-- Recommended action -->
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommended action</h2>
-      {#if result.riskBand === 'high' && result.prophylaxisRecommendation === 'pharmacological'}
+      {#if result.prophylaxisRecommendation === ''}
+        <p class="text-sm text-base-content/80">{prophylaxisText(result)}.</p>
+      {:else if result.riskBand === 'high' && result.prophylaxisRecommendation === 'pharmacological'}
         <p class="text-sm text-base-content/80">
           This is a <strong>high-risk Padua score</strong>. Consider
           <strong>pharmacological thromboprophylaxis</strong> (e.g. low-molecular-weight heparin, unfractionated

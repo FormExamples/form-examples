@@ -34,8 +34,6 @@ description and is not part of the checkbox's name.
 - Renders `description`, when given, after the label and links it with `aria-describedby`.
 - Spreads `restProps` onto the `<li>`.
 
-Resetting the form restores the initial `checked` value and updates `bind:checked`. Cancelling the reset keeps the current choice.
-
 ## When to use it
 
 - Inside a `CheckList` to show a checkable task, step, or option.

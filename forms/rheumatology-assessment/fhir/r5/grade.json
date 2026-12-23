@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Rheumatology Assessment grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Das28 Score: 5.0; Das28 Method: das28_esr; Disease Activity Level: remission"
+  "summary": "Das28 Score: 5.0; Das28 Method: das28_esr; Disease Activity Level: remission"
 }

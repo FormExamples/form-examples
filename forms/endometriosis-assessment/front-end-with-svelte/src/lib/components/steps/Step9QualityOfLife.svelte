@@ -52,11 +52,11 @@
     </Field>
   {/each}
 
-  <Field label="EHP-30 overall" description="Auto-calculated (mean of completed domains)">
+  <Field label="EHP-30 mean" description="Auto-calculated (mean of the five domains)">
     {#if ehp30 !== null}
       <p class="ehp-value">{ehp30} <span class="ehp-cat">({ehp30Label(ehp30)})</span></p>
     {:else}
-      <p class="ehp-value ehp-empty">— (needs at least 3 domains)</p>
+      <p class="ehp-value ehp-empty">— (needs all five domains)</p>
     {/if}
   </Field>
 

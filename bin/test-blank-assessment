@@ -1,0 +1,106 @@
+#!/usr/bin/env -S node --no-warnings
+/*
+ * bin/test-blank-assessment — check that a blank form gives no reassuring result.
+ *
+ * Per spec/incomplete-assessment/. Grades each form's blank state with its HTML
+ * engine and fails if any band, status or recommendation in the result says that
+ * all is well: "normal", "low risk", "eligible", "no action" and so on. The Svelte
+ * engine is covered through bin/test-engine-parity, which compares the two on the
+ * blank form as well.
+ *
+ * A word can be right on a blank form ("routine" is the referral's default
+ * priority, say). Those are in etc/blank-assessment-allowed.tsv: form, field,
+ * value and the reason it is not a finding about the patient.
+ *
+ * Usage:
+ *   bin/test-blank-assessment [--verbose] [<slug>...]
+ *
+ *   --verbose   also print the forms that pass, with their blank result
+ *
+ * Exits 1 if a blank form gives a reassuring result that is not on the list.
+ */
+
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const { loadEngine } = require('./lib/engine-loader.js');
+
+const ROOT = path.resolve(__dirname, '..');
+const ALLOWED = path.join(ROOT, 'etc', 'blank-assessment-allowed.tsv');
+
+// Whole values, after splitting on spaces and hyphens into words.
+const REASSURING = /^(normal|normotensive|none|negative|absent|benign|healthy|fit|cleared|eligible|suitable|compatible|compliant|controlled|low|lower|lowest|minimal|mild|negligible|excellent|good|satisfactory|green|safe|ok|routine|stable|ready|balanced|grade 0|acceptable|adequate|uncomplicated|no action|no abnormality|no risk|not indicated|not at risk|not met|unlikely|well .*|low risk|lower risk|low probability|very low.*|no (?!responses|data|answers|result).*|(all|within|fit|discharge|early|routine) .*|.* (normal|negative|not required|not indicated|unlikely))$/i;
+// Fields that carry a finding or advice. Others (rule texts, counts) are not read.
+const FINDING = /(band|level|class|classification|category|status|severity|risk|grade|stage|zone|outcome|result|recommendation|eligibility|clearance|fitness|control|urgency|pathway|competency|priority|decision|interpretation|impression|readiness|trend|value|label)$/i;
+const SKIP_LIST = /rule|flag|issue|missing|question|item|criteri/i;
+
+function readAllowed() {
+  const set = new Set();
+  if (!fs.existsSync(ALLOWED)) return set;
+  for (const line of fs.readFileSync(ALLOWED, 'utf8').split('\n')) {
+    if (!line || line.startsWith('#')) continue;
+    const [slug, field, value] = line.split('\t');
+    set.add(`${slug}\t${field}\t${value}`);
+  }
+  return set;
+}
+
+function reassuring(result) {
+  const found = [];
+  const walk = (v, key, at) => {
+    if (Array.isArray(v)) { if (!SKIP_LIST.test(key)) v.forEach((e) => walk(e, key, `${at}[]`)); return; }
+    if (v && typeof v === 'object') { for (const k of Object.keys(v)) walk(v[k], k, at ? `${at}.${k}` : k); return; }
+    if (typeof v !== 'string' || !FINDING.test(key || 'result')) return;
+    const words = v.replace(/[-_]+/g, ' ').trim();
+    if (words.length <= 40 && REASSURING.test(words)) found.push([at || 'result', v]);
+  };
+  walk(result, '', '');
+  return [...new Map(found.map((f) => [f.join('\t'), f])).values()];
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  if (args.includes('--help') || args.includes('-h')) {
+    console.log(fs.readFileSync(__filename, 'utf8').split('*/')[0].split('\n').slice(2).map((l) => l.replace(/^ \* ?/, '')).join('\n'));
+    return 0;
+  }
+  const verbose = args.includes('--verbose');
+  const named = args.filter((a) => !a.startsWith('--'));
+  const slugs = named.length ? named : fs.readdirSync(path.join(ROOT, 'forms')).filter((s) => fs.existsSync(path.join(ROOT, 'forms', s, 'front-end-with-html'))).sort();
+  const allowed = readAllowed();
+  const used = new Set();
+  const write = console.log;
+  let bad = 0;
+  let skipped = 0;
+  for (const slug of slugs) {
+    console.log = console.warn = console.error = () => {};
+    let result;
+    let why = '';
+    try {
+      const engine = await loadEngine(ROOT, slug);
+      const file = path.join(ROOT, 'forms', slug, 'examples', 'personas.json');
+      const doc = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+      const grader = doc.graderHint || engine.grader;
+      if (engine.error || !engine.factory || !grader) why = engine.error || 'no blank state or no grader';
+      else result = engine.ns[grader](engine.ns[engine.factory](), doc.personas?.[0]?.options);
+    } catch (e) { why = `throws on a blank form: ${String(e.message).split('\n')[0]}`; }
+    console.log = console.warn = console.error = write;
+    if (why.startsWith('throws')) { bad++; write(`FAIL ${slug}: ${why}`); continue; }
+    if (why) { skipped++; if (verbose) write(`SKIP ${slug}: ${why}`); continue; }
+    const found = reassuring(result).filter(([field, value]) => {
+      const key = `${slug}\t${field}\t${value}`;
+      if (!allowed.has(key)) return true;
+      used.add(key);
+      return false;
+    });
+    if (found.length) { bad++; write(`FAIL ${slug}: ${found.map(([f, v]) => `${f} = "${v}"`).join(', ')}`); } else if (verbose) write(`ok   ${slug}: ${JSON.stringify(result).slice(0, 160)}`);
+  }
+  if (!named.length) {
+    for (const key of allowed) if (!used.has(key)) { bad++; write(`FAIL ${key.split('\t').join(' ')}: no longer needed; take it off ${path.relative(ROOT, ALLOWED)}`); }
+  }
+  write(`test-blank-assessment: ${slugs.length - skipped} form(s) graded blank, ${bad} problem(s), ${skipped} skipped (no engine or blank state)`);
+  return bad ? 1 : 0;
+}
+
+main().then((code) => process.exit(code));

@@ -146,12 +146,13 @@ export interface CamRule {
   category: string;
   description: string;
   /** true when the feature is positive. */
-  evaluate: (data: AssessmentData) => boolean;
+  evaluate: (data: AssessmentData) => boolean | null;
 }
 
 /** The full classification result for one assessment. */
 export interface GradingResult {
-  classification: Classification;
+  /** '' when withheld because a feature the algorithm needs is not recorded. */
+  classification: Classification | '';
   deliriumPresent: boolean | null;
   /** Subset of [1,2,3,4]. */
   positiveFeatures: number[];

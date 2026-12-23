@@ -68,10 +68,12 @@ function esc(s) {
 }
 
 function decisionClass(indicated) {
+  if (indicated === null) return '';
   return indicated ? 'risk-high' : 'risk-low';
 }
 
 function decisionLabel(indicated) {
+  if (indicated === null) return 'Incomplete';
   return indicated ? 'Indicated' : 'Not indicated';
 }
 
@@ -130,8 +132,9 @@ function compareRows(a, b) {
   let bv = b[key];
 
   if (key === 'ankleXrayIndicated' || key === 'footXrayIndicated') {
-    av = av ? 1 : 0;
-    bv = bv ? 1 : 0;
+    // A withheld decision (null) sorts before "not indicated".
+    av = av === null ? -1 : av ? 1 : 0;
+    bv = bv === null ? -1 : bv ? 1 : 0;
     return (av - bv) * dir;
   }
 

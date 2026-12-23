@@ -55,17 +55,19 @@
       sortable: true,
       format: fmt((v: string) => careSettingLabel(v as never) || '—')
     },
-    { id: 'timiScore', header: 'TIMI', sortable: true },
+    { id: 'timiScore', header: 'TIMI', sortable: true, emptyValue: '—' },
     {
       id: 'riskBand',
       header: 'Risk band',
       sortable: true,
+      emptyValue: 'Incomplete',
       format: fmt((v: string) => riskBandLabel(v as never))
     },
     {
       id: 'fourteenDayRiskPercent',
       header: '14-day risk',
       sortable: true,
+      emptyValue: '—',
       format: fmt((v: number) => `${v}%`)
     },
     {

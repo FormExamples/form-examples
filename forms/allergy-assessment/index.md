@@ -5,8 +5,8 @@ Comprehensive allergy evaluation covering drug, food, and environmental allergie
 ## Scoring system
 
 - **Instrument**: Allergy Severity
-- **Range**: Four-level categorical
-- **Categories**: Low, Moderate, High, Critical
+- **Range**: Three-level categorical, this form's own
+- **Categories**: Mild, Moderate, Severe; "Incomplete" while a question that could raise a mild result is blank
 
 ## Steps
 

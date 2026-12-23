@@ -1,6 +1,6 @@
 import type { CtScanRequest, RequestRow } from '#lib/engine/types.js';
 import { calculateGrade } from '#lib/engine/grader.js';
-import { createDefaultRequest } from '#lib/stores/request.svelte.js';
+import { createDefaultRequest } from '#lib/engine/defaults.js';
 
 /** A sample request: an identifier and the full request the engine grades. */
 export interface SampleRequest {
@@ -50,7 +50,8 @@ function routineSurveillanceRequest(): CtScanRequest {
     previousContrastReaction: 'none',
     metformin: false,
     diabetes: false,
-    renalImpairment: false
+    renalImpairment: false,
+    screenComplete: true
   };
   r.radiation = {
     pregnancyStatus: 'not-applicable',
@@ -107,7 +108,8 @@ function emergencyStrokeRequest(): CtScanRequest {
     previousContrastReaction: 'none',
     metformin: false,
     diabetes: false,
-    renalImpairment: false
+    renalImpairment: false,
+    screenComplete: true
   };
   r.radiation = {
     pregnancyStatus: 'not-applicable',
@@ -166,7 +168,8 @@ function contraindicatedContrastRequest(): CtScanRequest {
     previousContrastReaction: 'none',
     metformin: true,
     diabetes: true,
-    renalImpairment: true
+    renalImpairment: true,
+    screenComplete: true
   };
   r.radiation = {
     pregnancyStatus: 'not-applicable',
@@ -223,7 +226,8 @@ function urgentPregnancyRequest(): CtScanRequest {
     previousContrastReaction: 'none',
     metformin: false,
     diabetes: false,
-    renalImpairment: false
+    renalImpairment: false,
+    screenComplete: true
   };
   r.radiation = {
     pregnancyStatus: 'possible',

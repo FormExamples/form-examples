@@ -15,7 +15,7 @@
  * @property {string} id                    - UUID of the assessment record
  * @property {string} nhsNumber             - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName           - "Surname, Given" display name
- * @property {number} symptomScore          - Cumulative symptom severity score, 0-40
+ * @property {number | null} symptomScore   - Symptom burden score, 0-40; null while incomplete
  * @property {number} organSystemsAffected  - Count of organ systems with symptoms, 0-5
  * @property {string} tryptaseLevel         - Serum tryptase concentration, ng/mL (string for display fidelity)
  * @property {boolean} anaphylaxisRisk      - True when anaphylaxis-risk pattern is flagged

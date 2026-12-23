@@ -1,5 +1,5 @@
 import { detectAdditionalFlags } from './flags.js';
-import { restrictionRules } from './rules.js';
+import { restrictionRules, unansweredFitnessItems } from './rules.js';
 import { gradeToPriority } from './types.js';
 
 // Grader for the Return to Work statement of fitness for work.
@@ -19,8 +19,8 @@ function deriveFitness(data) {
   if (outcome === 'fit' || outcome === 'may-be-fit' || outcome === 'not-fit') {
     return outcome;
   }
-  // No positive statement of fitness → conservative default.
-  return 'not-fit';
+  // Nothing chosen: no statement, not "not fit".
+  return '';
 }
 
 /** Derive the overall restriction priority via the max-grade rule. */
@@ -62,7 +62,11 @@ function calculateReturnToWork(data) {
     }
   }
 
-  const restrictionPriority = deriveRestrictionPriority(firedRules);
+  const highest = deriveRestrictionPriority(firedRules);
+  const incomplete = unansweredFitnessItems(data).length > 0;
+  const restrictionPriority =
+    incomplete && highest === 'routine' ? '' : highest;
+  const provisional = incomplete && (highest === 'standard' || highest === 'restricted');
   const computedFitness = deriveFitness(data);
   const overridden =
     data.signOff.clinicianOverride === 'yes' && data.signOff.overrideOutcome !== '';
@@ -77,6 +81,7 @@ function calculateReturnToWork(data) {
     computedFitness,
     overridden,
     restrictionPriority,
+    provisional,
     firedRules,
     additionalFlags,
     timestamp: new Date().toISOString()

@@ -96,6 +96,7 @@
       },
       "expected": {
         "aq10Score": 2,
+        "minimumScore": 2,
         "aq10CategoryLabel": "Below threshold",
         "firedRules": [
           {
@@ -115,8 +116,8 @@
       }
     },
     {
-      "name": "Adolescent at cut-off boundary - AQ-10 5, one item unanswered",
-      "description": "A 15-year-old boy referred by school; nine of ten AQ-10 items answered (item 3 skipped) scoring exactly 5, the top of 'Below threshold', so FLAG-AQ10-HIGH-001 does not fire. Exercises the engine's text quirks: languageMilestones is an explicit negative 'No delay...' which still fires FLAG-DEV-001 on the substring 'delay', and motorMilestones contains 'related' which fires FLAG-DEV-002 on the substring 'late'. Exactly one severe sensory modality (auditory) fires FLAG-SENSORY-002 (medium) rather than -001. Maternal depression gives the low-priority FLAG-FAMILY-MH-001. Expect aq10Score 5, 'Below threshold', firedRules [AQ10-01, AQ10-04, AQ10-07, AQ10-08, AQ10-10], and four flags in order: FLAG-SENSORY-002, FLAG-DEV-001, FLAG-DEV-002 (medium), FLAG-FAMILY-MH-001 (low).",
+      "name": "Adolescent at cut-off boundary - 5 points, one item unanswered",
+      "description": "A 15-year-old boy referred by school; nine of ten AQ-10 items answered (item 3 skipped) scoring 5 so far. Item 3 could make it 6, so no total or category is given and FLAG-AQ10-HIGH-001 does not fire. Exercises the engine's text quirks: languageMilestones is an explicit negative 'No delay...' which still fires FLAG-DEV-001 on the substring 'delay', and motorMilestones contains 'related' which fires FLAG-DEV-002 on the substring 'late'. Exactly one severe sensory modality (auditory) fires FLAG-SENSORY-002 (medium) rather than -001. Maternal depression gives the low-priority FLAG-FAMILY-MH-001. Expect aq10Score null, minimumScore 5, category '', firedRules [AQ10-01, AQ10-04, AQ10-07, AQ10-08, AQ10-10], and five flags in order: FLAG-SENSORY-002, FLAG-DEV-001, FLAG-DEV-002 (medium), FLAG-AQ10-INCOMPLETE-001, FLAG-FAMILY-MH-001 (low).",
       "state": {
         "demographics": {
           "firstName": "Kieran",
@@ -202,8 +203,9 @@
         }
       },
       "expected": {
-        "aq10Score": 5,
-        "aq10CategoryLabel": "Below threshold",
+        "aq10Score": null,
+        "minimumScore": 5,
+        "aq10CategoryLabel": "",
         "firedRules": [
           {
             "id": "AQ10-01",
@@ -254,6 +256,12 @@
             "category": "Developmental History",
             "message": "Motor developmental delays noted - consider occupational therapy assessment",
             "priority": "medium"
+          },
+          {
+            "id": "FLAG-AQ10-INCOMPLETE-001",
+            "category": "AQ-10 Score",
+            "message": "Unanswered AQ-10 item(s): 3 - no \"Below threshold\" result is given until every item is answered",
+            "priority": "low"
           },
           {
             "id": "FLAG-FAMILY-MH-001",
@@ -362,6 +370,7 @@
       },
       "expected": {
         "aq10Score": 10,
+        "minimumScore": 10,
         "aq10CategoryLabel": "At or above threshold",
         "firedRules": [
           {
@@ -514,6 +523,290 @@
             "id": "FLAG-FAMILY-MH-001",
             "category": "Family History",
             "message": "Family history of mental health conditions: Mother has generalised anxiety disorder",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Reference - published key, disagree with everything - AQ-10 6",
+      "description": "Worked by hand from the Autism Research Centre key: \"definitely disagree\" to all ten items scores 1 on items 2, 3, 4, 5, 6 and 9 and 0 on items 1, 7, 8 and 10, so 6, the lowest score at which referral is considered.",
+      "state": {
+        "demographics": {
+          "firstName": "Eleanor",
+          "lastName": "Whitcombe",
+          "dateOfBirth": "1992-05-14",
+          "sex": "female",
+          "ageGroup": "adult"
+        },
+        "screeningPurpose": {
+          "referralSource": "self",
+          "referralSourceOther": "",
+          "reasonForScreening": "Wondering whether long-standing social tiredness might be autism after reading an article",
+          "previousAssessments": "no",
+          "previousAssessmentDetails": ""
+        },
+        "aq10Questionnaire": {
+          "q1": 0,
+          "q2": 1,
+          "q3": 1,
+          "q4": 1,
+          "q5": 1,
+          "q6": 1,
+          "q7": 0,
+          "q8": 0,
+          "q9": 1,
+          "q10": 0,
+          "rawResponses": {
+            "q1": "definitely-disagree",
+            "q2": "definitely-disagree",
+            "q3": "definitely-disagree",
+            "q4": "definitely-disagree",
+            "q5": "definitely-disagree",
+            "q6": "definitely-disagree",
+            "q7": "definitely-disagree",
+            "q8": "definitely-disagree",
+            "q9": "definitely-disagree",
+            "q10": "definitely-disagree"
+          }
+        },
+        "socialCommunication": {
+          "eyeContact": "often",
+          "socialReciprocity": "often",
+          "conversationSkills": "always",
+          "friendshipPatterns": "Small stable group of close friends from university",
+          "socialDifficultiesDetails": "Finds large parties draining but manages them"
+        },
+        "repetitiveBehaviors": {
+          "routineAdherence": "sometimes",
+          "specialInterests": "Birdwatching at weekends",
+          "repetitiveMovements": "no",
+          "repetitiveMovementsDetails": "",
+          "resistanceToChange": "sometimes"
+        },
+        "sensoryProfile": {
+          "visualSensitivity": "none",
+          "auditorySensitivity": "mild",
+          "tactileSensitivity": "none",
+          "olfactorySensitivity": "none",
+          "gustatorySensitivity": "none",
+          "sensorySeekingBehaviors": ""
+        },
+        "developmentalHistory": {
+          "languageMilestones": "First words at 12 months, sentences by 2 years",
+          "motorMilestones": "Walked at 13 months",
+          "earlySocialBehavior": "Sociable toddler, enjoyed nursery",
+          "developmentalConcerns": "None recorded"
+        },
+        "currentSupport": {
+          "currentAccommodations": "",
+          "currentTherapies": [],
+          "educationalSupport": "",
+          "medications": []
+        },
+        "familyHistory": {
+          "autismFamily": "no",
+          "autismFamilyDetails": "",
+          "adhdFamily": "no",
+          "adhdFamilyDetails": "",
+          "learningDisabilities": "no",
+          "learningDisabilitiesDetails": "",
+          "mentalHealthFamily": "no",
+          "mentalHealthFamilyDetails": ""
+        }
+      },
+      "expected": {
+        "aq10Score": 6,
+        "minimumScore": 6,
+        "aq10CategoryLabel": "At or above threshold",
+        "firedRules": [
+          {
+            "id": "AQ10-02",
+            "domain": "Attention switching",
+            "description": "I usually concentrate more on the whole picture, rather than the small details.",
+            "score": 1
+          },
+          {
+            "id": "AQ10-03",
+            "domain": "Attention switching",
+            "description": "I find it easy to do more than one thing at once.",
+            "score": 1
+          },
+          {
+            "id": "AQ10-04",
+            "domain": "Attention switching",
+            "description": "If there is an interruption, I can switch back to what I was doing very quickly.",
+            "score": 1
+          },
+          {
+            "id": "AQ10-05",
+            "domain": "Communication",
+            "description": "I find it easy to \"read between the lines\" when someone is talking to me.",
+            "score": 1
+          },
+          {
+            "id": "AQ10-06",
+            "domain": "Imagination",
+            "description": "I know how to tell if someone listening to me is getting bored.",
+            "score": 1
+          },
+          {
+            "id": "AQ10-09",
+            "domain": "Communication",
+            "description": "I find it easy to work out what someone is thinking or feeling just by looking at their face.",
+            "score": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-AQ10-HIGH-001",
+            "category": "AQ-10 Score",
+            "message": "AQ-10 score 6/10 meets threshold (>=6) - refer for comprehensive autism assessment",
+            "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Incomplete - six points already reached",
+      "description": "Partly answered: items 1, 7, 8 and 10 blank, slightly disagree to the other six (1 point each). No total, but 6 points already reach the threshold.",
+      "state": {
+        "demographics": {
+          "firstName": "Eleanor",
+          "lastName": "Whitcombe",
+          "dateOfBirth": "1992-05-14",
+          "sex": "female",
+          "ageGroup": "adult"
+        },
+        "screeningPurpose": {
+          "referralSource": "self",
+          "referralSourceOther": "",
+          "reasonForScreening": "Wondering whether long-standing social tiredness might be autism after reading an article",
+          "previousAssessments": "no",
+          "previousAssessmentDetails": ""
+        },
+        "aq10Questionnaire": {
+          "q1": null,
+          "q2": 1,
+          "q3": 1,
+          "q4": 1,
+          "q5": 1,
+          "q6": 1,
+          "q7": null,
+          "q8": null,
+          "q9": 1,
+          "q10": null,
+          "rawResponses": {
+            "q1": "",
+            "q2": "slightly-disagree",
+            "q3": "slightly-disagree",
+            "q4": "slightly-disagree",
+            "q5": "slightly-disagree",
+            "q6": "slightly-disagree",
+            "q7": "",
+            "q8": "",
+            "q9": "slightly-disagree",
+            "q10": ""
+          }
+        },
+        "socialCommunication": {
+          "eyeContact": "often",
+          "socialReciprocity": "often",
+          "conversationSkills": "always",
+          "friendshipPatterns": "Small stable group of close friends from university",
+          "socialDifficultiesDetails": "Finds large parties draining but manages them"
+        },
+        "repetitiveBehaviors": {
+          "routineAdherence": "sometimes",
+          "specialInterests": "Birdwatching at weekends",
+          "repetitiveMovements": "no",
+          "repetitiveMovementsDetails": "",
+          "resistanceToChange": "sometimes"
+        },
+        "sensoryProfile": {
+          "visualSensitivity": "none",
+          "auditorySensitivity": "mild",
+          "tactileSensitivity": "none",
+          "olfactorySensitivity": "none",
+          "gustatorySensitivity": "none",
+          "sensorySeekingBehaviors": ""
+        },
+        "developmentalHistory": {
+          "languageMilestones": "First words at 12 months, sentences by 2 years",
+          "motorMilestones": "Walked at 13 months",
+          "earlySocialBehavior": "Sociable toddler, enjoyed nursery",
+          "developmentalConcerns": "None recorded"
+        },
+        "currentSupport": {
+          "currentAccommodations": "",
+          "currentTherapies": [],
+          "educationalSupport": "",
+          "medications": []
+        },
+        "familyHistory": {
+          "autismFamily": "no",
+          "autismFamilyDetails": "",
+          "adhdFamily": "no",
+          "adhdFamilyDetails": "",
+          "learningDisabilities": "no",
+          "learningDisabilitiesDetails": "",
+          "mentalHealthFamily": "no",
+          "mentalHealthFamilyDetails": ""
+        }
+      },
+      "expected": {
+        "aq10Score": null,
+        "minimumScore": 6,
+        "aq10CategoryLabel": "At or above threshold",
+        "firedRules": [
+          {
+            "id": "AQ10-02",
+            "domain": "Attention switching",
+            "description": "I usually concentrate more on the whole picture, rather than the small details.",
+            "score": 1
+          },
+          {
+            "id": "AQ10-03",
+            "domain": "Attention switching",
+            "description": "I find it easy to do more than one thing at once.",
+            "score": 1
+          },
+          {
+            "id": "AQ10-04",
+            "domain": "Attention switching",
+            "description": "If there is an interruption, I can switch back to what I was doing very quickly.",
+            "score": 1
+          },
+          {
+            "id": "AQ10-05",
+            "domain": "Communication",
+            "description": "I find it easy to \"read between the lines\" when someone is talking to me.",
+            "score": 1
+          },
+          {
+            "id": "AQ10-06",
+            "domain": "Imagination",
+            "description": "I know how to tell if someone listening to me is getting bored.",
+            "score": 1
+          },
+          {
+            "id": "AQ10-09",
+            "domain": "Communication",
+            "description": "I find it easy to work out what someone is thinking or feeling just by looking at their face.",
+            "score": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-AQ10-HIGH-001",
+            "category": "AQ-10 Score",
+            "message": "AQ-10 score at least 6/10 meets threshold (>=6) - refer for comprehensive autism assessment",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-AQ10-INCOMPLETE-001",
+            "category": "AQ-10 Score",
+            "message": "Unanswered AQ-10 item(s): 1, 7, 8, 10 - no \"Below threshold\" result is given until every item is answered",
             "priority": "low"
           }
         ]

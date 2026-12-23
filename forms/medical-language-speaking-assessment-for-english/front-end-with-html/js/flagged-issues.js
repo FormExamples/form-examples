@@ -1,75 +1,75 @@
-// Flagged-issue detection. Independent of the OET scaled score (which the
-// grader computes), this module raises examiner-facing flags that
-// summarise improvement areas, clinical-safety concerns, and borderline
-// outcomes.
-//
-// Priority bands:
-//   high   - grade D or E, very low intelligibility (<=2),
-//            critical clinical-communication failures in safety-critical
-//            scenarios.
-//   medium - single low criterion, low fluency (<=3),
-//            grade C borderline.
-//   low    - improvement areas (mid-range scores), examiner notes present.
+import { gradeText, listItems } from './utils.js';
 
-/**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').AdditionalFlag} AdditionalFlag
- * @typedef {import('./types.js').GradingResult} GradingResult
- */
+// Flags for the examiner and the assessment lead. Priorities:
+//   high   - a grade below B; intelligibility 0-2; information-gathering or
+//            information-giving not demonstrated; any indicator not demonstrated
+//            in a safety-critical scenario
+//   medium - a grade near the B boundary; another weak criterion; a missing rating
+//   low    - room to improve; role-plays that differ; examiner notes
 
-/** Coerce numeric-or-null. */
+/** A rating as a finite number, or null when it is not given. */
 function n(v) {
   if (v === null || v === undefined || v === '') return null;
   const x = Number(v);
   return Number.isFinite(x) ? x : null;
 }
 
-/**
- * Lowest non-null value across the two role-plays for a given linguistic
- * criterion. Returns null if neither role-play has been rated.
- */
+/** The lower of the two role-play ratings; null when neither is given. */
 function lowestLinguistic(data, field) {
   const a = n(data.linguisticRolePlay1?.[field]);
   const b = n(data.linguisticRolePlay2?.[field]);
-  if (a === null && b === null) return null;
   if (a === null) return b;
   if (b === null) return a;
   return Math.min(a, b);
 }
 
-/**
- * @param {AssessmentData} data
- * @param {GradingResult} grading
- * @returns {AdditionalFlag[]}
- */
-function detectAdditionalFlags(data, grading) {
-  /** @type {AdditionalFlag[]} */
+export function detectAdditionalFlags(data, grading) {
   const flags = [];
 
   const safetyCritical =
-    data.rolePlay1?.safetyCriticality === 'high' ||
-    data.rolePlay2?.safetyCriticality === 'high';
+    data.rolePlay1?.safetyCriticality === 'high' || data.rolePlay2?.safetyCriticality === 'high';
 
-  // ─── Grade-band flags ──────────────────────────────────────
+  // ─── Grade ─────────────────────────────────────────────────
+  const shown =
+    gradeText(grading) + (grading.scaledScore === null ? '' : ` (${grading.scaledScore}/500)`);
   if (grading.grade === 'E' || grading.grade === 'D') {
     flags.push({
       id: 'FLAG-GRADE-001',
       category: 'Overall Grade',
-      message: `Grade ${grading.grade} (${grading.scaledScore}/500) — well below typical clinical registration threshold; remediation required before clinical practice.`,
+      message: `${shown} — well below Grade B, which most UK regulators ask for; remediation required before clinical practice.`,
       priority: 'high'
     });
   } else if (grading.grade === 'C') {
     flags.push({
       id: 'FLAG-GRADE-002',
       category: 'Overall Grade',
-      message: `Grade C (${grading.scaledScore}/500) — below typical clinical registration threshold (Grade B); targeted preparation recommended.`,
-      priority: 'medium'
+      message: `${shown} — below Grade B, which most UK regulators ask for; targeted preparation recommended.`,
+      priority: 'high'
     });
   } else if (grading.grade === 'C+') {
     flags.push({
       id: 'FLAG-GRADE-003',
       category: 'Overall Grade',
-      message: `Grade C+ (${grading.scaledScore}/500) — borderline; just below the typical Grade B clinical threshold.`,
+      message: `${shown} — just below Grade B, which most UK regulators ask for.`,
+      priority: 'high'
+    });
+  }
+
+  if (grading.scaledScore !== null && grading.scaledScore >= 330 && grading.scaledScore < 360) {
+    flags.push({
+      id: 'FLAG-GRADE-004',
+      category: 'Overall Grade',
+      message: `Score ${grading.scaledScore}/500 is close to the Grade B boundary (350) — a second examiner should mark it.`,
+      priority: 'medium'
+    });
+  }
+
+  // ─── Ratings still to give ─────────────────────────────────
+  if (grading.missingItems.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Not rated: ${listItems(grading.missingItems)}. The grade is not final until every criterion is rated.`,
       priority: 'medium'
     });
   }
@@ -87,7 +87,8 @@ function detectAdditionalFlags(data, grading) {
     flags.push({
       id: 'FLAG-LING-INT-002',
       category: 'Intelligibility',
-      message: 'Intelligibility rated 3/6 — acceptable but with regular lapses; pronunciation work recommended.',
+      message:
+        'Intelligibility rated 3/6 — acceptable but with regular lapses; pronunciation work recommended.',
       priority: 'medium'
     });
   }
@@ -129,7 +130,7 @@ function detectAdditionalFlags(data, grading) {
   const ci = data.clinicalIndicators || {};
   const criticalIndicators = [
     { field: 'relationshipBuilding', label: 'Relationship-building' },
-    { field: 'understandingPatientPerspective', label: 'Understanding patient\u2019s perspective' },
+    { field: 'understandingPatientPerspective', label: 'Understanding patient’s perspective' },
     { field: 'providingStructure', label: 'Providing structure' },
     { field: 'informationGathering', label: 'Information-gathering' },
     { field: 'informationGiving', label: 'Information-giving' }
@@ -138,12 +139,15 @@ function detectAdditionalFlags(data, grading) {
   for (const ind of criticalIndicators) {
     const v = n(ci[ind.field]);
     if (v === null) continue;
+    // Without these two the history is missed, or the patient leaves uninformed.
+    const patientSafety =
+      safetyCritical || ind.field === 'informationGathering' || ind.field === 'informationGiving';
     if (v === 0) {
       flags.push({
         id: `FLAG-CLIN-${ind.field}-0`,
         category: 'Clinical Communication',
-        message: `${ind.label} rated 0/3 — indicator not demonstrated${safetyCritical ? '; in a high-stakes scenario this is a clinical-safety failure' : ''}.`,
-        priority: safetyCritical ? 'high' : 'medium'
+        message: `${ind.label} rated 0/3 — indicator not demonstrated${patientSafety ? '; this is a patient-safety concern' : ''}.`,
+        priority: patientSafety ? 'high' : 'medium'
       });
     } else if (v === 1) {
       flags.push({
@@ -171,7 +175,7 @@ function detectAdditionalFlags(data, grading) {
       flags.push({
         id: `FLAG-LING-LOW-${low.id}`,
         category: 'Improvement Area',
-        message: `${low.label} mean ${low.meanScore}/6 — below the candidate\u2019s overall standard; isolate and rehearse this area.`,
+        message: `${low.label} mean ${low.meanScore}/6 — below the candidate’s overall standard; isolate and rehearse this area.`,
         priority: 'medium'
       });
     }
@@ -226,5 +230,3 @@ function detectAdditionalFlags(data, grading) {
 
   return flags;
 }
-
-export { detectAdditionalFlags };

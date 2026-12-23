@@ -29,9 +29,10 @@ export function evaluatePreanalytical(data: CytologyRequest): {
   const collected = data.collection.specimenCollected;
 
   if (collected !== 'yes') {
-    // Specimen not yet collected: no degradation risk, but flagged elsewhere.
+    // Nothing collected means nothing to assess yet, so there is no band. When the
+    // question itself is unanswered, unanswered.ts withholds the 'ok' and says so.
     return {
-      band: 'ok',
+      band: collected === 'no' ? '' : 'ok',
       firedRule: {
         ruleId: 'R-PREANALYTICAL-NOT-COLLECTED',
         axis: 'preanalytical',

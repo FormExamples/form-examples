@@ -1,8 +1,9 @@
 # Acuity rules
 
 The acuity engine is **max-band**: every rule that fires proposes a band, and
-the worst proposed band wins. `stable` is the default when no rule fires. The
-band never falls below a fired rule's band, so adding a rule can only ever raise
+the worst proposed band wins. `stable` is given only when every scored item is
+recorded; until then the band is "Incomplete" (see [`../spec/index.md`](../spec/index.md)
+§5.3). The band never falls below a fired rule's band, so adding a rule can only ever raise
 acuity, never lower it.
 
 Bands are ordered `stable < watch < escalate < critical`.
@@ -28,7 +29,8 @@ Bands are ordered `stable < watch < escalate < critical`.
 ## Worked examples
 
 **Stable.** RR 16, SpO2 97% on air, BP 128/76, pulse 78, Alert, 36.8 °C. NEWS2
-derives to 0. No deterioration markers. Only `A-NEWS2-LOW` fires. Band
+derives to 0. The trend is stable and every deterioration marker is answered "no" or
+"none". Only `A-NEWS2-LOW` fires. Band
 `stable`.
 
 **Watch by single parameter.** RR 26 (scores 3), everything else normal. NEWS2

@@ -13,7 +13,11 @@ enum NursingCarePlanGradeFlagCategoryEnum {
   CATEGORY_UNMET_GOAL_OVERDUE = 4;  // unmet-goal-overdue
   CATEGORY_NO_REVIEW_DATE = 5;  // no-review-date
   CATEGORY_INCOMPLETE_PROBLEM = 6;  // incomplete-problem
-  CATEGORY_OTHER = 7;  // other
+  CATEGORY_RISK_ASSESSMENT = 7;  // Risk assessment
+  CATEGORY_EVALUATION = 8;  // Evaluation
+  CATEGORY_REVIEW = 9;  // Review
+  CATEGORY_COMPLETENESS = 10;  // Completeness
+  CATEGORY_OTHER = 11;  // other
 }
 
 enum NursingCarePlanGradeFlagPriorityEnum {

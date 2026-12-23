@@ -47,7 +47,8 @@ A **critical result** — a strongly positive test, exertional hypotension,
 ischaemia induced at low workload, or a high-risk Duke treadmill score —
 **auto-escalates** Axis D to *critical-alert* and raises the
 `critical-result-alert` flag regardless of the other axes. Choose the
-least-urgent band only when no rule fires.
+least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ## Conventions
 

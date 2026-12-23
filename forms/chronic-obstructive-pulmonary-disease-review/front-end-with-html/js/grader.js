@@ -1,4 +1,4 @@
-import { abeGroupOf, copdRules, coreComponents, exacerbationRiskOf, goldGradeOf, supportingComponents, symptomBurdenOf } from './rules.js';
+import { abeGroupOf, abeGroupProvisional, copdRules, coreComponents, exacerbationRiskOf, goldGradeOf, supportingComponents, symptomBurdenOf } from './rules.js';
 
 // COPD-review grader. Pure functions: take a `ReviewData` object and derive the
 // four independent outputs plus the audit trail of fired rules.
@@ -116,6 +116,7 @@ function calculateGrade(data) {
   const symptomBurden = symptomBurdenOf(data);
   const exacerbationRisk = exacerbationRiskOf(data);
   const abeGroup = abeGroupOf(data);
+  const abeProvisional = abeGroupProvisional(data);
   const reviewStatus = computeReviewStatus(data, firedRules);
 
   return {
@@ -123,6 +124,7 @@ function calculateGrade(data) {
     symptomBurden,
     exacerbationRisk,
     abeGroup,
+    abeProvisional,
     reviewStatus,
     firedRules
   };

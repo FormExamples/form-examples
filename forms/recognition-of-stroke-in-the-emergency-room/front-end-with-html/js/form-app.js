@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateRosierGrade } from './grader.js';
-import { bandClass, bandLabel, emptyAssessment, hypoglycaemiaCorrectedLabel, priorityLabel } from './types.js';
+import { bandClass, emptyAssessment, gradedBandLabel, hypoglycaemiaCorrectedLabel, priorityLabel, scoreLabel } from './types.js';
 
 // Recognition Of Stroke In the Emergency Room (ROSIER) — bedside wizard
 // (vanilla JavaScript, no build).
@@ -570,7 +570,8 @@ function renderStep6() {
 /** Render the signed point pill for a single criterion. */
 function renderPointReadout(criterion) {
   const grade = calculateRosierGrade(state);
-  const point = grade[CRITERION_POINT_KEY[criterion]] || 0;
+  const point = grade[CRITERION_POINT_KEY[criterion]];
+  if (point === null) return `<span class="muted">Not recorded</span>`;
   const cls = point === 0 ? 'ok' : 'warn';
   const note = point === 0 ? '(not present)' : '(present)';
   return `<strong class="${cls}">${signed(point)} point</strong> <span class="muted">${note}</span>`;
@@ -592,8 +593,8 @@ function renderGlucoseReadout() {
 function renderLiveScore() {
   const grade = calculateRosierGrade(state);
   const badge =
-    `<span class="risk-badge ${bandClass(grade.band)}">${esc(bandLabel(grade.band))}</span>`;
-  return `<strong>${signed(grade.rosierScore)} (range -2 to +5)</strong> ${badge}`;
+    `<span class="risk-badge ${bandClass(grade.band)}">${esc(gradedBandLabel(grade.band, grade.complete))}</span>`;
+  return `<strong>${esc(scoreLabel(grade.rosierScore, grade.complete))} (range -2 to +5)</strong> ${badge}`;
 }
 
 function refreshLiveScore() {
@@ -694,7 +695,7 @@ function renderReport() {
   if (!out) return;
 
   const {
-    rosierScore, band, flaggedIssues, timestamp
+    rosierScore, band, complete, flaggedIssues, timestamp
   } = lastResult;
 
   const glucose = state.precondition.bloodGlucose;
@@ -702,12 +703,12 @@ function renderReport() {
 
   const criteriaRows = MIMIC_CRITERIA.concat(SIGN_CRITERIA).map((c) => {
     const value = state[c.section][c.field];
-    const point = lastResult[CRITERION_POINT_KEY[c.criterion]] || 0;
+    const point = lastResult[CRITERION_POINT_KEY[c.criterion]];
     return `
       <tr>
         <th scope="row">${esc(c.short)}</th>
         <td>${esc(yesNoLabel(value))}</td>
-        <td class="num"><span class="grade-pill">${signed(point)} point</span></td>
+        <td class="num"><span class="grade-pill">${point === null ? '—' : `${signed(point)} point`}</span></td>
       </tr>
     `;
   }).join('');
@@ -726,8 +727,10 @@ function renderReport() {
       </ul>
     `;
 
-  const escalation = band === 'stroke-likely'
-    ? `<p>This is a <strong>positive ROSIER screen</strong> (score ${signed(rosierScore)}). Activate the acute stroke pathway: urgent stroke-team referral, immediate CT / imaging, and start the thrombolysis / reperfusion clock. Time is brain.</p>`
+  const escalation = band === ''
+    ? `<p>One or more inputs have not been recorded, so there is no ROSIER result yet. Record the blood glucose and every criterion, then re-score. Do not read this as a negative screen: if stroke is suspected, escalate now.</p>`
+    : band === 'stroke-likely'
+    ? `<p>This is a <strong>positive ROSIER screen</strong> (score ${esc(scoreLabel(rosierScore, complete).toLowerCase())}). Activate the acute stroke pathway: urgent stroke-team referral, immediate CT / imaging, and start the thrombolysis / reperfusion clock. Time is brain.</p>`
     : `<p>This is a <strong>negative ROSIER screen</strong> (score ${signed(rosierScore)}). Stroke is unlikely but <strong>not excluded</strong>. Consider stroke mimics and alternative diagnoses; if clinical suspicion of stroke remains, escalate regardless of the score.</p>`;
 
   out.innerHTML = `
@@ -740,9 +743,9 @@ function renderReport() {
       <div class="risk-banner ${bandClass(band)}">
         <div>
           <span class="risk-banner-label">ROSIER score</span>
-          <span class="risk-banner-value">${signed(rosierScore)} <span class="muted">(range -2 to +5)</span></span>
+          <span class="risk-banner-value">${esc(scoreLabel(rosierScore, complete))} <span class="muted">(range -2 to +5)</span></span>
         </div>
-        <span class="risk-badge ${bandClass(band)}">${esc(bandLabel(band))}</span>
+        <span class="risk-badge ${bandClass(band)}">${esc(gradedBandLabel(band, complete))}</span>
       </div>
 
       <h3>Precondition</h3>
@@ -793,6 +796,7 @@ function submitForm() {
     visualFieldDefectPoint: grade.visualFieldDefectPoint,
     rosierScore: grade.rosierScore,
     band: grade.band,
+    complete: grade.complete,
     firedCriteria: grade.firedCriteria,
     flaggedIssues,
     timestamp: new Date().toISOString()

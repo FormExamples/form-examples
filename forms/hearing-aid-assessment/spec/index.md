@@ -18,7 +18,28 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 - **Instrument**: HHIE-S Score
 - **Range**: 0-40
-- **Categories**: 0-8 = No handicap, 10-24 = Mild-moderate handicap, 26-40 = Significant handicap
+- **Categories**: 0-8 = No handicap, 10-24 = Mild to moderate handicap, 26-40 = Significant handicap
+- **Items**: 10, each 0 (no), 2 (sometimes), or 4 (yes), so the total is always even.
+  Emotional: 1, 2, 4, 7, 9. Social/situational: 3, 5, 6, 8, 10.
+- **Sources**: the bands are from Lichtenstein, Bess and Logan, *JAMA*
+  1988;259:2875-2878. The item wording and the E/S labels (E-1, E-2, S-3, E-4, S-5,
+  S-6, E-7, S-8, E-9, S-10) are from the screening version published by the
+  [USPSTF](https://uspstf.ahrq.gov/Home/GetFileByID/231), which gives the same bands.
+- **Worked example**: "yes" to items 1 to 6 and "no" to the rest is 6 × 4 = 24, the top
+  of the mild to moderate band.
+
+### Unanswered questions
+
+The published form tells people not to skip a question, so the total is for all ten
+answers (see [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)).
+While one is missing, the answers so far give the lowest total still possible:
+
+- up to 8: no band and no total are given. `hhiesCategoryLabel` is `''` and
+  `hhiesScore` is `null`, both shown as "Incomplete";
+- 10 or more: the band and total are given with `provisional: true` and shown as
+  "At least", for example "At least 14/40". "Significant handicap" is the highest band,
+  so only its total is marked;
+- `FLAG-INCOMPLETE-001` (medium) names the unanswered questions by number.
 
 ## 4. Inputs and outputs
 

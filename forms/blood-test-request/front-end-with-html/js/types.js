@@ -76,7 +76,8 @@ function emptyRequest() {
     },
     safety: {
       knownBloodBorneVirus: false,
-      difficultVenousAccess: false
+      difficultVenousAccess: false,
+      screenComplete: false
     },
     triage: {
       urgency: '',

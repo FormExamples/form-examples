@@ -84,13 +84,24 @@ function makeFiredRules(p: EyePrescription, r: ClassificationResult): FiredRule[
   return out;
 }
 
+/** The eyes still without a sphere, in words. */
+export function missingRefraction(p: EyePrescription): string[] {
+  const missing: string[] = [];
+  if (p.rightEye.sphereDiopters === null) missing.push('right sphere');
+  if (p.leftEye.sphereDiopters === null) missing.push('left sphere');
+  return missing;
+}
+
 export function classify(p: EyePrescription): ClassificationResult {
+  const missing = missingRefraction(p);
+  const presbyopia = classifyPresbyopia(p.rightEye.additionDiopters, p.leftEye.additionDiopters);
   const partial = {
     rightEyeSphereClass: classifySphere(p.rightEye.sphereDiopters),
     leftEyeSphereClass: classifySphere(p.leftEye.sphereDiopters),
     rightEyeCylinderClass: classifyCylinder(p.rightEye.cylinderDiopters),
     leftEyeCylinderClass: classifyCylinder(p.leftEye.cylinderDiopters),
-    presbyopiaClass: classifyPresbyopia(p.rightEye.additionDiopters, p.leftEye.additionDiopters),
+    // A blank addition means none only once the refraction has been recorded.
+    presbyopiaClass: presbyopia === 'none' && missing.length > 0 ? ('' as const) : presbyopia,
     anisometropia: anisometropiaDiopters(p),
     prismPresent: prismPresent(p)
   };
@@ -98,10 +109,11 @@ export function classify(p: EyePrescription): ClassificationResult {
   const result: ClassificationResult = {
     ...partial,
     complexity,
+    provisional: missing.length > 0 && complexity === 'moderate',
     firedRules: [],
     additionalFlags: []
   };
   result.firedRules = makeFiredRules(p, result);
-  result.additionalFlags = flaggedIssues(p, partial);
+  result.additionalFlags = flaggedIssues(p, partial, missing);
   return result;
 }

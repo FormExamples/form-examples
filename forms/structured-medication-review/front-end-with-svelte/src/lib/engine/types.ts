@@ -24,9 +24,9 @@ export type HighRiskClass =
 export type Adherence = 'good' | 'partial' | 'poor' | 'unknown' | '';
 export type YesNoNa = 'yes' | 'no' | 'na' | '';
 export type YesNo = 'yes' | 'no' | '';
-export type PolypharmacyBand = 'none' | 'polypharmacy' | 'hyperpolypharmacy';
-export type AnticholinergicBand = 'low' | 'significant';
-export type BurdenBand = 'low' | 'moderate' | 'high';
+export type PolypharmacyBand = 'none' | 'polypharmacy' | 'hyperpolypharmacy' | '';
+export type AnticholinergicBand = 'low' | 'significant' | '';
+export type BurdenBand = 'low' | 'moderate' | 'high' | '';
 export type ReviewStatus = 'complete' | 'incomplete';
 export type Priority = 'high' | 'medium' | 'low';
 
@@ -153,6 +153,8 @@ export interface GradingResult {
   polypharmacyBand: PolypharmacyBand;
   anticholinergicBand: AnticholinergicBand;
   burdenBand: BurdenBand;
+  /** True while a missing medicine answer could still raise the burden band. */
+  provisional: boolean;
   reviewStatus: ReviewStatus;
   stopFlags: MedicineFlag[];
   startFlags: MedicineFlag[];

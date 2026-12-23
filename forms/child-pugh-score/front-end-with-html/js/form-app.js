@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateChildPughGrade } from './grader.js';
-import { ascitesLabel, childPughClassCss, childPughClassLabel, emptyAssessment, encephalopathyLabel, priorityLabel, surgicalRiskLabel } from './types.js';
+import { ascitesLabel, childPughClassCss, classText, emptyAssessment, encephalopathyLabel, priorityLabel, scoreText, surgicalRiskLabel } from './types.js';
 
 // Child-Pugh Score (Child-Turcotte-Pugh) — bedside wizard (vanilla
 // JavaScript, no build).
@@ -608,11 +608,11 @@ function renderPointReadout(parameter) {
 function renderLiveScore() {
   const grade = calculateChildPughGrade(state);
   const badge =
-    `<span class="risk-badge ${childPughClassCss(grade.childPughClass)}">${esc(childPughClassLabel(grade.childPughClass))}</span>`;
-  const provisional = grade.complete
+    `<span class="risk-badge ${childPughClassCss(grade.childPughClass)}">${esc(classText(grade))}</span>`;
+  const note = grade.complete
     ? ''
-    : ' <span class="muted">(provisional — not all parameters answered)</span>';
-  return `<strong>${grade.childPughScore} of 15</strong> ${badge}${provisional}`;
+    : ' <span class="muted">(not all parameters answered)</span>';
+  return `<strong>${esc(scoreText(grade))}</strong> ${badge}${note}`;
 }
 
 function refreshLiveScore() {
@@ -737,8 +737,8 @@ function renderReport() {
   if (!out) return;
 
   const {
-    childPughScore, childPughClass, oneYearSurvival, twoYearSurvival,
-    surgicalRisk, complete, flaggedIssues, timestamp
+    childPughClass, oneYearSurvival, twoYearSurvival,
+    surgicalRisk, complete, provisional, flaggedIssues, timestamp
   } = lastResult;
 
   const flagsList = flaggedIssues.length === 0
@@ -755,15 +755,17 @@ function renderReport() {
       </ul>
     `;
 
-  const guidance = {
+  const guidance = provisional && childPughClass === 'B'
+    ? `<p>The answers so far already reach <strong>Child-Pugh Class B</strong>, and the missing ones may reach Class C. Elective surgery carries at least a moderate peri-operative risk. Record the missing parameters before giving a prognosis.</p>`
+    : {
     A: `<p>This is <strong>Child-Pugh Class A</strong> — well-compensated disease. Prognosis is good (~100% one-year survival) and elective surgery carries a low peri-operative risk. Continue standard hepatology follow-up and variceal / hepatocellular-carcinoma surveillance.</p>`,
     B: `<p>This is <strong>Child-Pugh Class B</strong> — significant functional compromise. One-year survival is reduced (~80%) and elective surgery carries a moderate peri-operative risk. Optimise management, involve anaesthetics early for any planned procedure, and consider transplant discussion.</p>`,
     C: `<p>This is <strong>Child-Pugh Class C</strong> — decompensated disease with poor prognosis (~45% one-year survival) and prohibitive elective surgical risk. Review goals of care, manage decompensation actively, and refer for liver-transplant assessment where appropriate (MELD / UKELD guide allocation).</p>`
-  }[childPughClass];
+  }[childPughClass] || '<p>Not available until all five parameters are answered.</p>';
 
   const provisionalNote = complete
     ? ''
-    : `<p class="muted">The score and class are <strong>provisional</strong>: not all five parameters were answered. A Child-Pugh total is only valid once all five are recorded.</p>`;
+    : `<p class="muted">The score and class are <strong>${provisional ? 'provisional' : 'withheld'}</strong>: not all five parameters were answered. A Child-Pugh total is only valid once all five are recorded.</p>`;
 
   out.innerHTML = `
     <div class="report-card">
@@ -775,9 +777,9 @@ function renderReport() {
       <div class="risk-banner ${childPughClassCss(childPughClass)}">
         <div>
           <span class="risk-banner-label">Child-Pugh score</span>
-          <span class="risk-banner-value">${childPughScore} of 15</span>
+          <span class="risk-banner-value">${esc(scoreText(lastResult))}</span>
         </div>
-        <span class="risk-badge ${childPughClassCss(childPughClass)}">${esc(childPughClassLabel(childPughClass))}</span>
+        <span class="risk-badge ${childPughClassCss(childPughClass)}">${esc(classText(lastResult))}</span>
       </div>
 
       ${provisionalNote}
@@ -797,9 +799,9 @@ function renderReport() {
       <h3>Prognosis</h3>
       <table class="subscales">
         <tbody>
-          <tr><th scope="row">~1-year survival</th><td>${esc(oneYearSurvival)}</td></tr>
-          <tr><th scope="row">~2-year survival</th><td>${esc(twoYearSurvival)}</td></tr>
-          <tr><th scope="row">Peri-operative mortality</th><td>${esc(surgicalRiskLabel(surgicalRisk))}</td></tr>
+          <tr><th scope="row">~1-year survival</th><td>${esc(oneYearSurvival || 'Not available until all five parameters are answered')}</td></tr>
+          <tr><th scope="row">~2-year survival</th><td>${esc(twoYearSurvival || 'Not available until all five parameters are answered')}</td></tr>
+          <tr><th scope="row">Peri-operative mortality</th><td>${provisional && childPughClass === 'B' ? 'At least ' : ''}${esc(surgicalRiskLabel(surgicalRisk))}</td></tr>
         </tbody>
       </table>
 
@@ -831,6 +833,8 @@ function submitForm() {
     ascitesPoint: grade.ascitesPoint,
     encephalopathyPoint: grade.encephalopathyPoint,
     childPughScore: grade.childPughScore,
+    minimumScore: grade.minimumScore,
+    provisional: grade.provisional,
     childPughClass: grade.childPughClass,
     oneYearSurvival: grade.oneYearSurvival,
     twoYearSurvival: grade.twoYearSurvival,

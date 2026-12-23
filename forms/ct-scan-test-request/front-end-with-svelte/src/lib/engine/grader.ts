@@ -21,6 +21,7 @@ import { evaluateContrastSafety, evaluateDose } from './safety-rules';
 import { gradeCompleteness } from './completeness-rules';
 import { gradeTriage } from './triage-rules';
 import { detectFlags } from './flagged-issues';
+import { screenBand, unansweredFlag, unansweredQuestions } from './unanswered';
 
 /**
  * Derive an overall recommendation for the imaging vetting desk from the four
@@ -60,7 +61,9 @@ export function calculateGrade(data: CtScanRequest): GradingResult {
   const dose = evaluateDose(data.request.bodyRegion);
   firedRules.push(...dose.firedRules);
   const contrast = evaluateContrastSafety(data.contrast);
-  firedRules.push(...contrast.firedRules);
+  const missing = unansweredQuestions(data);
+  const screen = screenBand(contrast.contrastSafetyBand, contrast.firedRules, missing);
+  firedRules.push(...screen.firedRules);
 
   // Axis C — completeness.
   const completeness = gradeCompleteness(data);
@@ -70,22 +73,29 @@ export function calculateGrade(data: CtScanRequest): GradingResult {
   const triage = gradeTriage(data);
   firedRules.push(...triage.firedRules);
 
-  const recommendation = deriveRecommendation(
+  const derived = deriveRecommendation(
     appr.appropriatenessBand,
-    contrast.contrastSafetyBand,
+    screen.band,
     completeness.completenessPercent
   );
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = appr.appropriatenessBand === '';
+  const recommendation =
+    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(data, {
     estimatedDoseBand: dose.estimatedDoseBand,
-    contrastSafetyBand: contrast.contrastSafetyBand,
+    contrastSafetyBand: screen.band,
     renalRisk: contrast.renalRisk
   });
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore: appr.appropriatenessScore,
     appropriatenessBand: appr.appropriatenessBand,
-    contrastSafetyBand: contrast.contrastSafetyBand,
+    contrastSafetyBand: screen.band,
+    provisional: screen.provisional,
     estimatedDoseBand: dose.estimatedDoseBand,
     renalRisk: contrast.renalRisk,
     completenessPercent: completeness.completenessPercent,

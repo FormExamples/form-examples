@@ -10,8 +10,10 @@ monitoring, medication-dose review, or referral.
 
 The primary equation is the **CKD-EPI 2021 creatinine equation** — the
 **race-free** refit of the Chronic Kidney Disease Epidemiology Collaboration
-(CKD-EPI) formula recommended across the United Kingdom by NICE (NG203) and
-adopted by the Royal College of Pathologists and UK laboratories. Two
+(CKD-EPI) formula. **It is not the equation UK advice recommends:** NICE (NG203)
+and the UK Kidney Association advise the CKD-EPI 2009 equation without an
+ethnicity adjustment. The 2021 equation often gives a slightly higher eGFR, so
+a result here can differ from a UK laboratory report. Two
 alternative equations are noted for context: **CKD-EPI 2021 cystatin C** (used
 when a more precise estimate is needed, e.g. to confirm CKD at the G2/G3a
 boundary or where creatinine is unreliable), and the older **MDRD Study
@@ -125,8 +127,8 @@ a pure formula — the wizard collects the three required inputs plus context.
   Chronic Kidney Disease. *Kidney Int Suppl* 2013; 3(1).
 - NICE NG203. *Chronic kidney disease: assessment and management* (2021,
   updated 2023).
-- Royal College of Pathologists / NHS England. *Recommendation to adopt the
-  CKD-EPI 2021 (race-free) creatinine equation.*
+- UK Kidney Association. *UK eCKD guide*: use CKD-EPI 2009 without ethnicity
+  adjustment; the 2021 equation has not been validated in UK populations.
 
 ## Verify
 

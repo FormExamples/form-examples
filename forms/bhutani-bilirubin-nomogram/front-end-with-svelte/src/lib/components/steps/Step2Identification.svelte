@@ -52,7 +52,7 @@
 
   <Field
     label="Gestational age at birth (weeks)"
-    description="Completed weeks. Thresholds are set lower for lower gestation; the nomogram is validated for ≥ 35 weeks."
+    description="Selects the NICE threshold line, which is lower for lower gestation. The nomogram covers 35 weeks or more."
     required
     inputId="identification-gestationalAgeWeeks"
   >

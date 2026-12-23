@@ -70,6 +70,28 @@ When **suspected perforation** is the indication, barium is contraindicated
 contrast** study is the safe choice. The engine flags a barium request in this
 context and recommends redirecting to a water-soluble study.
 
+### Unanswered questions
+
+A safety question that nobody answered is not a pass. The safety band depends on:
+
+- the study type
+- the primary indication
+- pregnancy status, when the study uses ionizing radiation
+- "All questions asked" (`safety.screenComplete`): the clinician confirms that the contrast-allergy, aspiration and diabetes questions were asked, so that an unticked box means "no"
+
+While any of these is open:
+
+- The lowest band (`ok`) is withheld: the band is `''`, shown as "Incomplete", and `R-SAFETY-INCOMPLETE`
+  names the open questions.
+- An answer that raises the band raises it at once. Below `contraindicated` it is shown as
+  "At least" and `provisional` is true, because another answer could still raise it.
+- The request is not accepted: "accept" becomes `query-referrer`.
+- The `F-UNANSWERED-001` flag (high) lists the open questions.
+
+Appropriateness is not scored until the request says what is wanted and why: the score is
+`null` and its band `''`. The triage tier `routine` on a blank request is the default queue,
+not a finding.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

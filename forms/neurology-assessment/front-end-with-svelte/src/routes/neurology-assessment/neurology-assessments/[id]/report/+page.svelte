@@ -4,7 +4,8 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    nihssSeverityLabel,
+    nihssScoreDisplay,
+    nihssSeverityDisplay,
     nihssSeverityColor,
     mrsLabel,
     calculateAge
@@ -72,9 +73,18 @@
 
   <main class="mx-16 px-4 py-6">
     <!-- NIHSS score banner -->
-    <div class="mb-6 rounded-xl border-2 p-6 text-center {nihssSeverityColor(result.nihssScore)}">
-      <div class="text-3xl font-bold">NIHSS {result.nihssScore}</div>
-      <div class="mt-1 text-lg">{nihssSeverityLabel(result.nihssScore)}</div>
+    <div
+      class="mb-6 rounded-xl border-2 p-6 text-center {nihssSeverityColor(
+        result.nihssScore,
+        result.minimumScore
+      )}"
+    >
+      <div class="text-3xl font-bold">
+        NIHSS {nihssScoreDisplay(result.nihssScore, result.minimumScore)}
+      </div>
+      <div class="mt-1 text-lg">
+        {nihssSeverityDisplay(result.nihssSeverity, result.provisional)}
+      </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>

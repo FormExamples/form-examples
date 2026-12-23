@@ -8,6 +8,7 @@ import {
   scoreTemperature,
   scoreAvpu
 } from './mews-rules';
+import { gradedBandLabel, riskBandLabel, totalLabel } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -146,10 +147,55 @@ describe('MEWS aggregate grading engine', () => {
     expect(r.mewsScore).toBe(3);
   });
 
-  it('unanswered parameters contribute 0 and mark the grade incomplete', () => {
+  it('withholds the band and the total when nothing is recorded', () => {
     const r = gradeMews(createDefaultAssessment());
-    expect(r.mewsScore).toBe(0);
+    expect(r.mewsScore).toBeNull();
+    expect(r.riskBand).toBe('');
+    expect(r.monitoringFrequency).toBe('Incomplete');
     expect(r.complete).toBe(false);
+    expect(r.firedRules).toEqual([]);
+    expect(riskBandLabel(r.riskBand)).toBe('Incomplete');
+  });
+
+  it('withholds a low band while one parameter is missing', () => {
+    const d = createNormalPatient();
+    d.temperature.temperature = null;
+    const r = gradeMews(d);
+    expect(r.riskBand).toBe('');
+    expect(r.mewsScore).toBeNull();
+    expect(r.subscores.temperature).toBeNull();
+  });
+
+  it('keeps a band the recorded observations already reach, as provisional', () => {
+    const d = createDefaultAssessment();
+    d.respiratory.respiratoryRate = 32; // 3
+    d.bloodPressure.systolicBloodPressure = 78; // 2
+    const r = gradeMews(d);
+    expect(r.mewsScore).toBe(5);
+    expect(r.riskBand).toBe('high');
+    expect(r.complete).toBe(false);
+    expect(totalLabel(r.mewsScore, r.complete)).toBe('At least 5');
+    expect(gradedBandLabel(r.riskBand, r.complete)).toBe('High (provisional)');
+    const flags = detectFlaggedIssues(d, r);
+    expect(flags.find((f) => f.id === 'F-AGGREGATE-ESCALATION-001')?.description).toContain(
+      'at least 5'
+    );
+    expect(flags.find((f) => f.id === 'F-INCOMPLETE-OBSERVATION-001')?.description).toContain(
+      'temperature'
+    );
+  });
+
+  it('matches a case worked by hand from the published table', () => {
+    const d = createDefaultAssessment();
+    d.bloodPressure.systolicBloodPressure = 95; // 1
+    d.heartRate.heartRate = 115; // 2
+    d.respiratory.respiratoryRate = 24; // 2
+    d.temperature.temperature = 38.6; // 2
+    d.consciousness.avpu = 'voice'; // 1
+    const r = gradeMews(d);
+    expect(r.mewsScore).toBe(8);
+    expect(r.riskBand).toBe('high');
+    expect(r.complete).toBe(true);
   });
 
   it('all fired-rule IDs are unique', () => {
@@ -165,11 +211,7 @@ describe('MEWS flagged-issue detection', () => {
   it('raises no safety flags for a complete normal patient', () => {
     const d = createNormalPatient();
     const g = gradeMews(d);
-    const flags = detectFlaggedIssues(d, {
-      subscores: g.subscores,
-      mewsScore: g.mewsScore,
-      singleParameterTrigger: g.singleParameterTrigger
-    });
+    const flags = detectFlaggedIssues(d, g);
     expect(flags).toHaveLength(0);
   });
 
@@ -178,11 +220,7 @@ describe('MEWS flagged-issue detection', () => {
     d.consciousness.avpu = 'unresponsive'; // 3 — trigger + reduced consciousness
     d.respiratory.respiratoryRate = 32; // 3 — tachypnoea
     const g = gradeMews(d);
-    const flags = detectFlaggedIssues(d, {
-      subscores: g.subscores,
-      mewsScore: g.mewsScore,
-      singleParameterTrigger: g.singleParameterTrigger
-    });
+    const flags = detectFlaggedIssues(d, g);
     expect(flags.some((f) => f.id === 'F-AGGREGATE-ESCALATION-001')).toBe(true);
     expect(flags.some((f) => f.id === 'F-SINGLE-PARAMETER-3-001')).toBe(true);
     expect(flags.some((f) => f.id === 'F-REDUCED-CONSCIOUSNESS-001')).toBe(true);
@@ -193,11 +231,7 @@ describe('MEWS flagged-issue detection', () => {
     d.respiratory.respiratoryRate = 16; // 1 → aggregate 1
     d.summary.previousMewsScore = 0;
     const g = gradeMews(d);
-    const flags = detectFlaggedIssues(d, {
-      subscores: g.subscores,
-      mewsScore: g.mewsScore,
-      singleParameterTrigger: g.singleParameterTrigger
-    });
+    const flags = detectFlaggedIssues(d, g);
     expect(flags.some((f) => f.id === 'F-DETERIORATING-TREND-001')).toBe(true);
   });
 
@@ -205,22 +239,14 @@ describe('MEWS flagged-issue detection', () => {
     const d = createNormalPatient();
     d.bloodPressure.systolicBloodPressure = 96;
     const g = gradeMews(d);
-    const flags = detectFlaggedIssues(d, {
-      subscores: g.subscores,
-      mewsScore: g.mewsScore,
-      singleParameterTrigger: g.singleParameterTrigger
-    });
+    const flags = detectFlaggedIssues(d, g);
     expect(flags.some((f) => f.id === 'F-HYPOTENSION-001')).toBe(true);
   });
 
   it('raises the incomplete-observation flag when observations are missing', () => {
     const d = createDefaultAssessment();
     const g = gradeMews(d);
-    const flags = detectFlaggedIssues(d, {
-      subscores: g.subscores,
-      mewsScore: g.mewsScore,
-      singleParameterTrigger: g.singleParameterTrigger
-    });
+    const flags = detectFlaggedIssues(d, g);
     expect(flags.some((f) => f.id === 'F-INCOMPLETE-OBSERVATION-001')).toBe(true);
   });
 
@@ -229,11 +255,7 @@ describe('MEWS flagged-issue detection', () => {
     d.temperature.temperature = 38.6; // medium (pyrexia)
     d.bloodPressure.systolicBloodPressure = 96; // high (hypotension)
     const g = gradeMews(d);
-    const flags = detectFlaggedIssues(d, {
-      subscores: g.subscores,
-      mewsScore: g.mewsScore,
-      singleParameterTrigger: g.singleParameterTrigger
-    });
+    const flags = detectFlaggedIssues(d, g);
     const order: Record<string, number> = { high: 0, medium: 1, low: 2 };
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);

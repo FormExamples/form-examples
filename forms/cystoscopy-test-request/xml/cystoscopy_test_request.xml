@@ -26,6 +26,7 @@
 <anticoagulant_agent></anticoagulant_agent>
 <taking_antiplatelet>true</taking_antiplatelet>
 <previous_bladder_cancer>true</previous_bladder_cancer>
+<screen_complete>true</screen_complete>
 <urgency>routine</urgency>
 <supervising_consultant></supervising_consultant>
 <requester_contact>07700900001</requester_contact>

@@ -113,6 +113,8 @@ export interface ProceduralSection {
   asaGrade: AsaGrade;
   sedation: Sedation;
   haemodynamicallyUnstable: boolean;
+  /** Every question behind the pre-procedure risk band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
 }
 
 /** Triage-and-submit section. */
@@ -184,7 +186,7 @@ export interface Flag {
  */
 export interface GradingResult {
   // Axis A
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   // Axis B
   triageTier: TriageTier;
@@ -194,6 +196,8 @@ export interface GradingResult {
   completenessPercent: number;
   // Axis D
   riskBand: RiskBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   anticoagulantAction: string;
   // Overall
   recommendation: Recommendation;

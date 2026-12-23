@@ -46,7 +46,7 @@
           "riskToOwnSafety": "",
           "riskToOthers": "",
           "riskEvidence": "",
-          "riskImminence": ""
+          "riskImminence": "low"
         },
         "leastRestrictive": {
           "leastRestrictiveMet": "",
@@ -74,6 +74,7 @@
         "completenessStatus": "valid",
         "recommendedSectionClass": "none",
         "urgencyClass": "routine",
+        "provisional": false,
         "requiredSignatories": [],
         "criteriaSummary": [],
         "flaggedIssues": []
@@ -145,6 +146,7 @@
         "completenessStatus": "valid",
         "recommendedSectionClass": "section-2",
         "urgencyClass": "urgent",
+        "provisional": false,
         "requiredSignatories": [
           {
             "role": "amhp",
@@ -256,6 +258,7 @@
         "completenessStatus": "valid",
         "recommendedSectionClass": "section-136",
         "urgencyClass": "emergency",
+        "provisional": false,
         "requiredSignatories": [
           {
             "role": "amhp",
@@ -289,6 +292,234 @@
           }
         ],
         "flaggedIssues": []
+      }
+    },
+    {
+      "name": "section-2-one-doctor",
+      "description": "Section 2 recommended with one doctor, not Section 12 approved, and a less restrictive option available: three high flags.",
+      "state": {
+        "context": {
+          "assessedAt": null,
+          "location": "hospital-ward",
+          "referralSource": "",
+          "reasonForAssessment": ""
+        },
+        "identification": {
+          "personIdentifier": "",
+          "ageBand": "18-39",
+          "sex": "",
+          "firstLanguage": ""
+        },
+        "professionals": {
+          "amhpName": "A. Okafor",
+          "amhpApproved": "yes",
+          "doctor1Name": "Dr R. Mensah",
+          "doctor1GmcNumber": "",
+          "doctor1Section12Approved": "no",
+          "doctor1ExaminedAt": null,
+          "doctor2Name": "",
+          "doctor2GmcNumber": "",
+          "doctor2Section12Approved": "no",
+          "doctor2ExaminedAt": null,
+          "priorAcquaintance": ""
+        },
+        "mentalDisorder": {
+          "mentalDisorderPresent": "met",
+          "mentalDisorderEvidence": "Acute psychotic episode with paranoid delusions and thought disorder."
+        },
+        "risk": {
+          "riskToOwnHealth": "",
+          "riskToOwnSafety": "met",
+          "riskToOthers": "",
+          "riskEvidence": "Self-neglect and impulsive behaviour placing own safety at risk.",
+          "riskImminence": "moderate"
+        },
+        "leastRestrictive": {
+          "leastRestrictiveMet": "not-met",
+          "alternativesConsidered": "Home treatment considered and declined; informal admission refused."
+        },
+        "treatment": {
+          "appropriateTreatmentAvailable": "",
+          "treatmentPlanSummary": ""
+        },
+        "nearestRelative": {
+          "nearestRelativeIdentified": "",
+          "nearestRelativeConsulted": "",
+          "nearestRelativeObjection": "",
+          "consultationRecord": ""
+        },
+        "recommendation": {
+          "recommendedSection": "2",
+          "outcome": "detain-under-section",
+          "bedIdentified": "yes",
+          "conveyance": "",
+          "clinicalLegalNote": ""
+        }
+      },
+      "expected": {
+        "completenessStatus": "incomplete",
+        "recommendedSectionClass": "section-2",
+        "urgencyClass": "urgent",
+        "provisional": false,
+        "requiredSignatories": [
+          {
+            "role": "amhp",
+            "label": "AMHP approval confirmed (or nearest-relative applicant)",
+            "present": true
+          },
+          {
+            "role": "doctor1",
+            "label": "First medical recommendation",
+            "present": true
+          },
+          {
+            "role": "doctor2",
+            "label": "Second medical recommendation",
+            "present": false
+          },
+          {
+            "role": "s12",
+            "label": "At least one doctor Section 12 approved",
+            "present": false
+          }
+        ],
+        "criteriaSummary": [
+          {
+            "criterion": "mental-disorder",
+            "label": "Mental disorder of a nature or degree (criterion 1)",
+            "status": "met",
+            "evidencePresent": true
+          },
+          {
+            "criterion": "risk",
+            "label": "Risk to own health, own safety, or others (criterion 2)",
+            "status": "met",
+            "evidencePresent": true
+          },
+          {
+            "criterion": "least-restrictive",
+            "label": "No less restrictive alternative (criterion 3)",
+            "status": "not-met",
+            "evidencePresent": true
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MISSING-SECOND-RECOMMENDATION-001",
+            "category": "missing-second-recommendation",
+            "priority": "high",
+            "description": "This section requires two medical recommendations but only one doctor is recorded.",
+            "suggestedAction": "Obtain a second medical recommendation from a registered medical practitioner before the application is made."
+          },
+          {
+            "id": "F-S12-DOCTOR-ABSENT-001",
+            "category": "s12-doctor-absent",
+            "priority": "high",
+            "description": "Neither medical recommendation is from a Section 12(2) approved doctor; at least one is required for this section.",
+            "suggestedAction": "Ensure at least one recommending doctor is Section 12 approved."
+          },
+          {
+            "id": "F-LEAST-RESTRICTIVE-CONCERN-001",
+            "category": "least-restrictive-concern",
+            "priority": "high",
+            "description": "A less restrictive alternative is available but a detaining section is recommended — an Article 5 (right to liberty) concern.",
+            "suggestedAction": "Consider informal admission, community treatment, or care under the Mental Capacity Act before proceeding with detention."
+          },
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "One or more required signatories or evidence fields are missing, so the assessment cannot yet be classified as valid.",
+            "suggestedAction": "Complete the outstanding signatories and evidence fields, then re-validate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "section-not-yet-recorded",
+      "description": "Criteria and two doctors recorded, but no recommended section, outcome or risk imminence yet — expect no section class and no urgency, not \"none\" and \"routine\".",
+      "state": {
+        "context": {
+          "assessedAt": null,
+          "location": "hospital-ward",
+          "referralSource": "",
+          "reasonForAssessment": ""
+        },
+        "identification": {
+          "personIdentifier": "",
+          "ageBand": "18-39",
+          "sex": "",
+          "firstLanguage": ""
+        },
+        "professionals": {
+          "amhpName": "A. Okafor",
+          "amhpApproved": "yes",
+          "doctor1Name": "Dr R. Mensah",
+          "doctor1GmcNumber": "",
+          "doctor1Section12Approved": "yes",
+          "doctor1ExaminedAt": null,
+          "doctor2Name": "Dr L. Byrne",
+          "doctor2GmcNumber": "",
+          "doctor2Section12Approved": "no",
+          "doctor2ExaminedAt": null,
+          "priorAcquaintance": ""
+        },
+        "mentalDisorder": {
+          "mentalDisorderPresent": "met",
+          "mentalDisorderEvidence": "Acute psychotic episode with paranoid delusions and thought disorder."
+        },
+        "risk": {
+          "riskToOwnHealth": "",
+          "riskToOwnSafety": "met",
+          "riskToOthers": "",
+          "riskEvidence": "Self-neglect and impulsive behaviour placing own safety at risk.",
+          "riskImminence": ""
+        },
+        "leastRestrictive": {
+          "leastRestrictiveMet": "met",
+          "alternativesConsidered": "Home treatment considered and declined; informal admission refused."
+        },
+        "treatment": {
+          "appropriateTreatmentAvailable": "",
+          "treatmentPlanSummary": ""
+        },
+        "nearestRelative": {
+          "nearestRelativeIdentified": "",
+          "nearestRelativeConsulted": "",
+          "nearestRelativeObjection": "",
+          "consultationRecord": ""
+        },
+        "recommendation": {
+          "recommendedSection": "",
+          "outcome": "",
+          "bedIdentified": "",
+          "conveyance": "",
+          "clinicalLegalNote": ""
+        }
+      },
+      "expected": {
+        "completenessStatus": "incomplete",
+        "recommendedSectionClass": "",
+        "urgencyClass": "",
+        "provisional": false,
+        "requiredSignatories": [],
+        "criteriaSummary": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-002",
+            "category": "incomplete",
+            "priority": "medium",
+            "description": "Not yet recorded: recommended section, risk imminence. No section class or routine urgency is given until these are recorded.",
+            "suggestedAction": "Record the recommended section and how imminent the risk is."
+          },
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "One or more required signatories or evidence fields are missing, so the assessment cannot yet be classified as valid.",
+            "suggestedAction": "Complete the outstanding signatories and evidence fields, then re-validate."
+          }
+        ]
       }
     }
   ]

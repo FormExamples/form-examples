@@ -52,14 +52,14 @@
       sortable: true,
       format: fmt((v: number | null) => (typeof v === 'number' ? v.toFixed(1) : '—'))
     },
-    { id: 'ndiBand', header: 'NDI band', sortable: true },
+    { id: 'ndiBandLabel', header: 'NDI band', sortable: true },
     {
       id: 'mjoaTotal',
       header: 'mJOA',
       sortable: true,
       format: fmt((v: number | null) => (typeof v === 'number' ? String(v) : '—'))
     },
-    { id: 'mjoaBand', header: 'mJOA band', sortable: true },
+    { id: 'mjoaBandLabel', header: 'mJOA band', sortable: true },
     {
       id: 'eq5dIndex',
       header: 'EQ-5D index',

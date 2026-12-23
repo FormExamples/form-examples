@@ -23,11 +23,10 @@ const filters = {
   fertility: '' // '', 'yes', 'no'
 };
 
-// Default sort: ASRM points descending. Worst disease burden = highest
-// points = top of the list, surfacing the patients who most need clinical
-// attention.
+// Default sort: severity descending, so the patients who most need clinical
+// attention are at the top of the list.
 const sortState = {
-  key: 'asrmPoints',
+  key: 'severity',
   direction: 'desc' // 'asc' | 'desc'
 };
 
@@ -36,7 +35,6 @@ const sortState = {
 const columns = [
   { key: 'nhsNumber',        label: 'NHS Number' },
   { key: 'patientName',      label: 'Patient Name' },
-  { key: 'asrmPoints',       label: 'ASRM Points' },
   { key: 'asrmStage',        label: 'ASRM Stage' },
   { key: 'ehp30Score',       label: 'EHP-30 Score' },
   { key: 'severity',         label: 'Severity' },
@@ -147,7 +145,7 @@ function compareRows(a, b) {
     return ((av === bv) ? 0 : (av ? 1 : -1)) * dir;
   }
 
-  if (key === 'asrmPoints' || key === 'ehp30Score') {
+  if (key === 'ehp30Score') {
     return ((av ?? 0) - (bv ?? 0)) * dir;
   }
 
@@ -222,10 +220,9 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="asrm-points">${esc(row.asrmPoints)}</span></td>
       <td><span class="stage-badge ${stageClass(row.asrmStage)}">${esc(row.asrmStage)}</span></td>
-      <td><span class="ehp30-score">${esc(row.ehp30Score)}/100</span></td>
-      <td><span class="severity-badge ${severityClass(row.severity)}">${esc(row.severity)}</span></td>
+      <td><span class="ehp30-score">${row.ehp30Score === null ? 'Incomplete' : `${esc(row.ehp30Score)}/100`}</span></td>
+      <td><span class="severity-badge ${severityClass(row.severity)}">${esc(row.severity || 'Incomplete')}</span></td>
       <td>
         <span class="fertility-badge ${row.fertilityConcern ? 'fertility-yes' : 'fertility-no'}">
           ${row.fertilityConcern ? 'Yes' : 'No'}

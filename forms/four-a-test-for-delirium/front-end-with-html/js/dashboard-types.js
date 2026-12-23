@@ -37,8 +37,8 @@
  * @property {string} patientName               - "Surname, Given" display name
  * @property {Setting} setting                  - where the assessment was performed
  * @property {FourATScore} totalScore           - total 4AT score (0-12) or null
- * @property {InterpretationBand} interpretationBand - derived band
- * @property {boolean} deliriumFlag             - true when totalScore >= 4 (possible delirium)
+ * @property {InterpretationBand | ''} interpretationBand - derived band; '' while incomplete
+ * @property {boolean | null} deliriumFlag      - true for possible delirium; null when not known
  * @property {string} assessmentDate            - ISO date of assessment (yyyy-mm-dd)
  */
 

@@ -1716,9 +1716,11 @@ components:
           format: uuid
           description: Foreign key to the parent assessment (unique, enforcing 1:1).
         aq10Score:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: Total AQ-10 score, range 0 to 10.
+          description: Total AQ-10 score, range 0 to 10. Null while an answer it needs is missing.
         thresholdCategory:
           type: string
           enum:
@@ -1734,7 +1736,6 @@ components:
       - createdAt
       - updatedAt
       - assessmentId
-      - aq10Score
       - thresholdCategory
       - gradedAt
       description: Computed AQ-10 grading result. Score 0-5 is below threshold; score 6-10 indicates referral

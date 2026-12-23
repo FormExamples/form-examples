@@ -94,10 +94,10 @@ const sampleAssessments = [
     ageBand: 'young-child',
     careSetting: 'ward',
     aggregateScore: 1,
-    escalationBand: 'routine',
+    escalationBand: 'medium',
     singleParameterTrigger: false,
     concernTrigger: true,
-    monitoringFrequency: 'Routine (e.g. 4-hourly)',
+    monitoringFrequency: 'Continuous monitoring',
     observedAt: '2026-06-28'
   }
 ];

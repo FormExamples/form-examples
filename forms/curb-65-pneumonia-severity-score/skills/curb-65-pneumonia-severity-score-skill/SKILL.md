@@ -17,8 +17,10 @@ This skill is the end-user-facing guide to this specific form; for cross-form co
 - **Output shape:**
   ```ts
   calculateCurb65(data: Curb65Assessment): {
-    curb65Score: 0 | 1 | 2 | 3 | 4 | 5;
+    curb65Score: 0 | 1 | 2 | 3 | 4 | 5 | null; // null when urea not measured
     crb65Score: 0 | 1 | 2 | 3 | 4 | null; // populated when urea not measured
+    totalScore: number | null; // whichever applies; null while the band is withheld
+    complete: boolean;
     criteria: {
       confusion: boolean;
       urea: boolean;
@@ -26,18 +28,20 @@ This skill is the end-user-facing guide to this specific form; for cross-form co
       bloodPressure: boolean;
       ageOver65: boolean;
     };
-    riskBand: 'low' | 'intermediate' | 'high';
+    riskBand: 'low' | 'intermediate' | 'high' | '';
     recommendedDisposition:
       | 'home-outpatient'
       | 'short-stay-supervised'
-      | 'hospital-admission';
+      | 'hospital-admission'
+      | '';
     firedFlags: FiredFlag[];
   }
   ```
 - **Algorithm:** one point each for Confusion (new), Urea > 7 mmol/L,
   Respiratory rate ≥ 30, Blood pressure (systolic < 90 or diastolic ≤ 60), and
-  age ≥ 65; sum is 0–5. Band: 0–1 low, 2 intermediate, 3–5 high. Missing inputs
-  score 0 and raise `incomplete-criterion`. When `ureaMeasured === false`,
+  age ≥ 65; sum is 0–5. Band: 0–1 low, 2 intermediate, 3–5 high. While a
+  criterion is unrecorded a low band is withheld, a higher band already reached is
+  provisional, and `incomplete-criterion` fires. When `ureaMeasured === 'no'`,
   compute CRB-65 (0–4) and band it 0 low / 1–2 intermediate / 3–4 high. Pure
   function — no side effects, no I/O.
 - **Engine files:**

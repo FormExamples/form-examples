@@ -315,7 +315,7 @@ components:
           format: uuid
           description: Foreign key to the parent CKD review (unique, 1:1).
         gfr_category:
-          type: string
+          type: [string, 'null']
           enum:
             - G1
             - G2
@@ -324,24 +324,27 @@ components:
             - G4
             - G5
             - ""
-          description: "KDIGO G-stage from the current eGFR: G1, G2, G3a, G3b, G4, or G5 (empty when eGFR missing)."
+            - null
+          description: "KDIGO G-stage from the current eGFR: G1, G2, G3a, G3b, G4, or G5 (null when eGFR missing)."
         albuminuria_category:
-          type: string
+          type: [string, 'null']
           enum:
             - A1
             - A2
             - A3
             - ""
-          description: "KDIGO albuminuria stage from the urine ACR: A1, A2, or A3 (empty when ACR missing)."
+            - null
+          description: "KDIGO albuminuria stage from the urine ACR: A1, A2, or A3 (null when ACR missing)."
         kdigo_risk_zone:
-          type: string
+          type: [string, 'null']
           enum:
             - low
             - moderate
             - high
             - very-high
             - ""
-          description: "KDIGO risk zone from the G-stage x albuminuria-stage heat-map: low, moderate, high, or very-high (empty when either stage missing)."
+            - null
+          description: "KDIGO risk zone from the G-stage x albuminuria-stage heat-map: low, moderate, high, or very-high (null when either stage missing)."
         review_status:
           type: string
           enum:
@@ -353,11 +356,11 @@ components:
         blood_pressure_target_systolic:
           type: [integer, 'null']
           format: int32
-          description: Selected systolic blood-pressure target in mmHg (130 when ACR >= 70 or diabetic, else 140).
+          description: Selected systolic blood-pressure target in mmHg (130 when ACR >= 70, else 140; null until the ACR is recorded).
         blood_pressure_target_diastolic:
           type: [integer, 'null']
           format: int32
-          description: Selected diastolic blood-pressure target in mmHg (80 when ACR >= 70 or diabetic, else 90).
+          description: Selected diastolic blood-pressure target in mmHg (80 when ACR >= 70, else 90; null until the ACR is recorded).
         blood_pressure_at_target:
           type: [boolean, 'null']
           description: Whether the recorded blood pressure is below the selected target (null when blood pressure missing).
@@ -373,9 +376,6 @@ components:
         - created_at
         - updated_at
         - chronic_kidney_disease_review_id
-        - gfr_category
-        - albuminuria_category
-        - kdigo_risk_zone
         - review_status
         - graded_at
       description: "Computed KDIGO classification and completeness grading result for a CKD annual review: G-stage, albuminuria stage, KDIGO risk zone, review status, the selected blood-pressure target and whether it is met, and the completeness score. 1:1 with the parent review."

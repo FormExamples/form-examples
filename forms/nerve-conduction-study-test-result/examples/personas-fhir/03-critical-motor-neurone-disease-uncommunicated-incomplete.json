@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:nerve-conduction-study-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:nerve-conduction-study-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -963,10 +951,57 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:98772e3c-c35b-5966-a359-6995e571b17c",
+      "fullUrl": "urn:uuid:2d59aa44-49ef-54e1-8241-3eb20bc2c018",
       "resource": {
         "resourceType": "DetectedIssue",
-        "id": "98772e3c-c35b-5966-a359-6995e571b17c",
+        "id": "2d59aa44-49ef-54e1-8241-3eb20bc2c018",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:nerve-conduction-study-test-result",
+                "code": "grading-additional-flag",
+                "display": "other"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:nerve-conduction-study-test-result:flags",
+              "code": "F-INCOMPLETE-REPORT-001",
+              "display": "other"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:c80746b9-d79a-591c-a4fc-60d70fb6d6ef"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Report incomplete. Not recorded: impression.",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:90c07d91-1018-5847-9beb-494ddce79aef",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "90c07d91-1018-5847-9beb-494ddce79aef",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/StructureDefinition/DetectedIssue"

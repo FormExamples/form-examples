@@ -5,8 +5,8 @@
 // `sql/04_create_table_ottawa_knee_rule.sql`. This file builds and exports the
 // canonical empty AssessmentData shape used by the wizard, so that newly-added
 // fields automatically default correctly when older saved state is rehydrated
-// from localStorage. It also exports display helpers (decisionLabel,
-// decisionClass, criterionLabel, clinicianRoleLabel, careSettingLabel,
+// from localStorage. It also exports display helpers (decisionClass,
+// criterionLabel, clinicianRoleLabel, careSettingLabel,
 // injuryMechanismLabel, sexLabel, injuredSideLabel, yesNoLabel, priorityLabel).
 //
 // The Ottawa Knee Rule is a DECISION RULE, not a score: a knee radiograph is
@@ -19,7 +19,7 @@
  * @typedef {'female' | 'male' | 'intersex' | 'unknown' | ''} Sex
  * @typedef {'left' | 'right' | ''} InjuredSide
  * @typedef {'yes' | 'no' | ''} YesNo
- * @typedef {'xray-indicated' | 'xray-not-indicated'} Decision
+ * @typedef {'xray-indicated' | 'xray-not-indicated' | ''} Decision   - '' = Incomplete
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -105,13 +105,14 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {boolean} ageCriterion
- * @property {boolean} isolatedPatellarCriterion
- * @property {boolean} fibularHeadCriterion
- * @property {boolean} flexionCriterion
- * @property {boolean} weightBearingCriterion
- * @property {boolean} xrayIndicated
+ * @property {boolean | null} ageCriterion               - null = not answered
+ * @property {boolean | null} isolatedPatellarCriterion
+ * @property {boolean | null} fibularHeadCriterion
+ * @property {boolean | null} flexionCriterion
+ * @property {boolean | null} weightBearingCriterion
+ * @property {boolean | null} xrayIndicated              - null = Incomplete
  * @property {Decision} decision
+ * @property {string[]} missingItems                     - unanswered criterion findings
  * @property {FiredCriterion[]} firedCriteria
  * @property {FlaggedIssue[]} flaggedIssues
  * @property {string} timestamp
@@ -155,15 +156,6 @@ function emptyAssessment() {
       clinicalNotes: ''
     }
   };
-}
-
-/** Imaging-decision label for display. */
-function decisionLabel(decision) {
-  switch (decision) {
-    case 'xray-indicated': return 'X-ray indicated';
-    case 'xray-not-indicated': return 'X-ray not indicated';
-    default: return '';
-  }
 }
 
 /** CSS class hint for the decision badge (reuses the shared risk palette). */
@@ -260,4 +252,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, decisionLabel, decisionClass, criterionLabel, clinicianRoleLabel, careSettingLabel, injuryMechanismLabel, sexLabel, injuredSideLabel, yesNoLabel, priorityLabel };
+export { emptyAssessment, decisionClass, criterionLabel, clinicianRoleLabel, careSettingLabel, injuryMechanismLabel, sexLabel, injuredSideLabel, yesNoLabel, priorityLabel };

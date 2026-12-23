@@ -29,7 +29,7 @@ export function daysBetween(earlier: string, later: string): number | null {
 /** Lily token colour classes for a priority badge. */
 export function priorityColor(priority: RulePriority | ''): string {
   switch (priority) {
-    case 'urgent':
+    case 'critical':
       return 'bg-error text-error-content border-error';
     case 'high':
       return 'bg-error text-error-content border-error';
@@ -45,8 +45,8 @@ export function priorityColor(priority: RulePriority | ''): string {
 /** Human-readable label for a priority. */
 export function priorityLabel(priority: RulePriority | ''): string {
   switch (priority) {
-    case 'urgent':
-      return 'Urgent';
+    case 'critical':
+      return 'Critical';
     case 'high':
       return 'High';
     case 'medium':
@@ -61,7 +61,7 @@ export function priorityLabel(priority: RulePriority | ''): string {
 /** Numeric ordering for priority sort: urgent < high < medium < low. */
 export function priorityOrder(priority: RulePriority): number {
   switch (priority) {
-    case 'urgent':
+    case 'critical':
       return 0;
     case 'high':
       return 1;

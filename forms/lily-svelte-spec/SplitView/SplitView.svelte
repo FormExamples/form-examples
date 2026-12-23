@@ -32,7 +32,7 @@
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
-    import { attachSplitView, splitterValue } from "../widget-keys";
+    import { attachSplitView } from "../widget-keys";
 
     let {
         class: className = "",
@@ -72,27 +72,16 @@
         | "onSplitChange"
     > = $props();
 
-    const primaryId = $props.id();
-    const percent = $derived(splitterValue(splitPercent));
     let rootEl = $state<HTMLElement>();
-    let binding: ReturnType<typeof attachSplitView> | undefined;
 
-    $effect(() => {
-        binding = attachSplitView(rootEl!, {
+    $effect(() =>
+        attachSplitView(rootEl!, {
             onChange(next) {
                 splitPercent = next;
                 onSplitChange?.(next);
             },
-        });
-        return binding;
-    });
-
-    $effect(() => {
-        // Reconcile after a bound percentage or a divider snippet changes.
-        void percent;
-        void divider;
-        binding?.refresh();
-    });
+        }),
+    );
 </script>
 
 <!-- SplitView.svelte -->
@@ -102,13 +91,10 @@
     role={label ? "group" : undefined}
     aria-label={label}
     data-orientation={orientation}
-    data-split-percent={percent}
+    data-split-percent={splitPercent}
     {...restProps}
 >
-    <section
-        class="split-view-primary"
-        id={primaryId}
-    >
+    <section class="split-view-primary">
         {@render primary()}
     </section>
     {#if divider}
@@ -118,10 +104,8 @@
         <div
             class="split-view-divider"
             role="separator"
-            aria-label={label}
-            aria-controls={primaryId}
             aria-orientation={orientation}
-            aria-valuenow={percent}
+            aria-valuenow={splitPercent}
             aria-valuemin={0}
             aria-valuemax={100}
             tabindex="0"

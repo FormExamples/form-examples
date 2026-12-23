@@ -99,6 +99,18 @@ export function detectFlaggedIssues(data: AssessmentData, grade: GradeSnapshot):
     });
   }
 
+  // ─── Normal, but not corrected for albumin (LOW) ────────────
+  if (!usingCorrected && classificationValue >= normalLow && classificationValue <= normalHigh) {
+    flags.push({
+      id: 'F-ALBUMIN-NOT-RECORDED-001',
+      category: 'incomplete',
+      priority: 'low',
+      description:
+        'Serum albumin not recorded — a low albumin can hide a raised anion gap behind a normal value',
+      suggestedAction: 'Record the serum albumin, then re-calculate.'
+    });
+  }
+
   // Sort: urgent > high > medium > low.
   const priorityOrder: Record<string, number> = { urgent: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);

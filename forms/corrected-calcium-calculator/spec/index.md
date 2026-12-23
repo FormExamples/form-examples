@@ -68,15 +68,18 @@ correctedCalcium = (totalCalcium != null && albumin != null)
                    : null
 
 classification =
-    correctedCalcium == null      -> 'unknown'
+    correctedCalcium == null      -> ''
     correctedCalcium <  2.20      -> 'hypocalcaemia'
     correctedCalcium <= 2.60      -> 'normal'
     else                          -> 'hypercalcaemia'
 ```
 
 - Both inputs are required; if either is missing, `correctedCalcium` is `null`,
-  `classification` is `'unknown'`, and an incomplete-data flag is raised.
-- The corrected value is rounded to two decimal places for display; the unrounded
+  `classification` is `''`, shown as "Incomplete", and an incomplete-data flag is
+  raised ([`/spec/incomplete-assessment`](../../../spec/incomplete-assessment/index.md)).
+- Floating-point noise is removed (six decimal places) before anything is
+  compared, so 1.90 with albumin 25 is exactly 2.20 and `normal`.
+- The corrected value is rounded to two decimal places for display only; the unrounded
   value is used for classification and flag thresholds.
 - The reference range default is 2.20–2.60 mmol/L. Boundary handling: exactly
   2.20 and exactly 2.60 are `normal`.
@@ -97,6 +100,9 @@ Emitted independently of the classification, each with a priority:
   (vitamin D, magnesium, renal, parathyroid).
 - **Incomplete data** (low) — `totalCalcium` or `albumin` missing: no corrected
   value can be computed.
+- **Uncorrected calcium** (high, category `other`) — `albumin` missing and
+  `totalCalcium >= 3.0` or `< 1.9`: the severe thresholds applied to the total,
+  so an extreme result does not wait for the albumin.
 
 ## 6. Inputs and outputs
 
@@ -109,7 +115,7 @@ and time fields default to `null`.
 ```ts
 {
   correctedCalcium: number | null;   // mmol/L, rounded to 2 dp for display
-  classification: 'hypocalcaemia' | 'normal' | 'hypercalcaemia' | 'unknown';
+  classification: 'hypocalcaemia' | 'normal' | 'hypercalcaemia' | '';
   flaggedIssues: FlaggedIssue[];
 }
 ```

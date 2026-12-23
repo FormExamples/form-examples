@@ -15,21 +15,20 @@
       id="nhsNumber"
       label="NHS number"
       placeholder="e.g. 485 777 3456"
-      bind:value={d.nhsNumber}
+      bind:value={d.patient.nhsNumber}
       required
     />
   </Field>
 
-  <Field label="Patient name" inputId="patientName">
-    <TextInput
-      id="patientName"
-      label="Patient name"
-      placeholder="Full name"
-      bind:value={d.patientName}
-    />
+  <Field label="First name" inputId="firstName">
+    <TextInput id="firstName" label="First name" bind:value={d.patient.firstName} />
+  </Field>
+
+  <Field label="Last name" inputId="lastName">
+    <TextInput id="lastName" label="Last name" bind:value={d.patient.lastName} />
   </Field>
 
   <Field label="Date of birth" inputId="dateOfBirth">
-    <DateInput id="dateOfBirth" label="Date of birth" bind:value={d.dateOfBirth} />
+    <DateInput id="dateOfBirth" label="Date of birth" bind:value={d.patient.dateOfBirth} />
   </Field>
 </Fieldset>

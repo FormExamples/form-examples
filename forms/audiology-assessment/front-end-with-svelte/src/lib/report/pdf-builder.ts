@@ -1,7 +1,7 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  hearingGradeLabel,
+  hearingGradeDisplay,
   calculateAge,
   affectedEarLabel,
   hearingLossTypeLabel
@@ -34,14 +34,17 @@ export function buildPdfDocument(
     content: [
       // Title & Hearing Grade
       {
-        text: `Hearing Grade: ${result.hearingGrade.charAt(0).toUpperCase() + result.hearingGrade.slice(1)}`,
+        text:
+          result.hearingGrade === ''
+            ? 'Hearing Grade: Incomplete'
+            : `Hearing Grade: ${result.hearingGrade.charAt(0).toUpperCase() + result.hearingGrade.slice(1)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: hearingGradeLabel(result.hearingGrade),
+        text: hearingGradeDisplay(result),
         fontSize: 14,
         alignment: 'center',
         color: '#4b5563',

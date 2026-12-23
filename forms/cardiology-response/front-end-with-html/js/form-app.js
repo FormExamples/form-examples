@@ -1,5 +1,6 @@
 import { calculateGrade } from './grader.js';
-import { consultationTypeLabel, emptyResponse, followUpUrgencyLabel, primaryDiagnosisCategoryLabel, responseClassificationLabel, severityLabel } from './types.js';
+import { missingForConclusion } from './rules.js';
+import { consultationTypeLabel, emptyResponse, flatten, followUpUrgencyLabel, primaryDiagnosisCategoryLabel, responseClassificationLabel, severityLabel } from './types.js';
 
 // Cardiology Response — consult-reply wizard (vanilla JS).
 //
@@ -734,6 +735,13 @@ function titleCase(s) {
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+/** Shown above the grade while the evidence for a conclusion is incomplete. */
+function incompleteNotice(flags) {
+  if (missingForConclusion(flatten(state)).length === 0) return '';
+  const flag = flags.find((f) => f.flagId === 'F-INCOMPLETE-RESPONSE-001');
+  return `<div class="alert" data-type="warning"><p>${esc(flag.description)} Any result shown is provisional ("at least").</p></div>`;
+}
+
 function renderReport() {
   if (!lastResult) return;
   const out = document.getElementById('report');
@@ -803,6 +811,7 @@ function renderReport() {
       <span class="band-badge urgency-${esc(followUpUrgency)}">${esc(followUpUrgencyLabel(followUpUrgency))}${targetTimeframe ? ` · ${esc(targetTimeframe)}` : ''}</span>
     </div>
 
+    ${incompleteNotice(flags)}
     <h3>Four-axis interpretation grade</h3>
     <div class="axis-grid">
       <div class="axis-card">
@@ -830,7 +839,7 @@ function renderReport() {
       </div>
     </div>
 
-    ${recommendedAction ? `<p class="recommended-action"><strong>Recommended action:</strong> ${esc(recommendedAction)}</p>` : ''}
+    <p class="recommended-action"><strong>Recommended action:</strong> ${esc(recommendedAction || 'Incomplete: record the missing items first.')}</p>
 
     <h3>Fired rules</h3>
     ${firedTable}

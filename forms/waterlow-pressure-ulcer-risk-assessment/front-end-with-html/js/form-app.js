@@ -1,6 +1,7 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateWaterlowGrade } from './grader.js';
-import { emptyAssessment, optionLabel, options, preventionActionLabel, priorityLabel, riskBandClass, riskBandLabel } from './types.js';
+import { MULTIPLE_CHOICE_FIELDS, chosenOptions, toggleOption } from './rules.js';
+import { emptyAssessment, options, preventionActionLabel, priorityLabel, riskBandClass, riskBandLabel, scoreLabel } from './types.js';
 
 // Waterlow Pressure Ulcer Risk Assessment — clinician wizard
 // (vanilla JavaScript, no build).
@@ -113,7 +114,7 @@ window.__FORM_STATE__ = {
   }
 };
 
-const TOTAL_STEPS = 11;
+const TOTAL_STEPS = 12;
 
 // ----------------------------------------------------------------------
 // Helpers
@@ -297,6 +298,42 @@ function radioGroup(opts) {
   return wrapper;
 }
 
+/** Checkboxes for a category where several options can apply. */
+function checkboxGroup(opts) {
+  const groupId = `${opts.section}-${opts.field}`;
+  const wrapper = document.createElement('div');
+  wrapper.className = 'field';
+  wrapper.innerHTML = `
+    <span class="label">${esc(opts.label)}</span>
+    <span class="hint">Tick every option that applies.</span>
+  `;
+  const group = document.createElement('div');
+  group.className = 'checkbox-group';
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-label', opts.label);
+  for (const option of opts.options) {
+    const label = document.createElement('label');
+    label.innerHTML = `
+      <input class="checkbox-input" type="checkbox" name="${groupId}" value="${esc(option.value)}">
+      <span>${esc(option.label)}</span>
+    `;
+    const box = label.querySelector('input');
+    box.addEventListener('change', () => {
+      const current = state[opts.section][opts.field];
+      setField(opts.section, opts.field, toggleOption(opts.field, current, option.value, box.checked));
+      syncBoxes();
+    });
+    group.appendChild(label);
+  }
+  const syncBoxes = () => {
+    const chosen = chosenOptions(state[opts.section][opts.field]);
+    group.querySelectorAll('input').forEach((box) => { box.checked = chosen.includes(box.value); });
+  };
+  syncBoxes();
+  wrapper.appendChild(group);
+  return wrapper;
+}
+
 function readOnlyReadout(opts) {
   const wrapper = document.createElement('div');
   wrapper.className = 'field readout';
@@ -396,7 +433,7 @@ function renderStep2() {
   return card;
 }
 
-// A single scored core / special category step (steps 3-10).
+// A single scored core / special category step (steps 3-6 and 8-11).
 function renderCategoryStep(opts) {
   const card = sectionCard({
     stepNumber: opts.stepNumber,
@@ -404,7 +441,8 @@ function renderCategoryStep(opts) {
     description: opts.description
   });
 
-  card.appendChild(selectInput({
+  const input = MULTIPLE_CHOICE_FIELDS.includes(opts.field) ? checkboxGroup : selectInput;
+  card.appendChild(input({
     label: opts.label,
     section: opts.section, field: opts.field, required: true,
     options: options[opts.field],
@@ -432,9 +470,39 @@ function renderExistingDamage() {
   });
 }
 
-function renderStep11() {
+function renderNutritionStep() {
   const card = sectionCard({
-    stepNumber: 11,
+    stepNumber: 7,
+    title: 'Malnutrition screening',
+    description: 'Recent weight loss and appetite. A score of more than 2 calls for a nutrition referral.'
+  });
+  card.appendChild(selectInput({
+    label: 'Has the patient lost weight recently?',
+    section: 'nutrition', field: 'recentWeightLoss', required: true,
+    options: options.recentWeightLoss
+  }));
+  card.appendChild(selectInput({
+    label: 'Weight lost',
+    section: 'nutrition', field: 'weightLossAmount',
+    options: options.weightLossAmount,
+    hint: 'Answer only when the patient has lost weight recently.'
+  }));
+  card.appendChild(selectInput({
+    label: 'Is the patient eating poorly, or lacking appetite?',
+    section: 'nutrition', field: 'eatingPoorly', required: true,
+    options: options.eatingPoorly
+  }));
+  card.appendChild(readOnlyReadout({
+    label: 'Malnutrition screening points',
+    id: 'category-readout-nutrition',
+    render: () => renderCategoryReadout('nutritionPoints')
+  }));
+  return card;
+}
+
+function renderStep12() {
+  const card = sectionCard({
+    stepNumber: 12,
     title: 'Summary and score',
     description: 'Live Waterlow total, risk band, and prevention recommendation, plus a free-text clinical note. Submit to generate the full report.'
   });
@@ -482,8 +550,8 @@ function renderCategoryReadout(pointsField) {
 function renderLiveScore() {
   const grade = calculateWaterlowGrade(state);
   const badge =
-    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(riskBandLabel(grade.riskBand))}</span>`;
-  return `<strong>${grade.waterlowScore}</strong> <span class="muted">total</span> ${badge}`;
+    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(riskBandLabel(grade.riskBand, grade.provisional))}</span>`;
+  return `<strong>${esc(scoreLabel(grade))}</strong> <span class="muted">total</span> ${badge}`;
 }
 
 function renderLivePrevention() {
@@ -511,6 +579,7 @@ const CATEGORY_READOUTS = [
   { field: 'skinType', pointsField: 'skinPoints' },
   { field: 'continence', pointsField: 'continencePoints' },
   { field: 'mobility', pointsField: 'mobilityPoints' },
+  { field: 'nutrition', pointsField: 'nutritionPoints' },
   { field: 'tissueMalnutrition', pointsField: 'tissueMalnutritionPoints' },
   { field: 'neurologicalDeficit', pointsField: 'neurologicalDeficitPoints' },
   { field: 'majorSurgeryTrauma', pointsField: 'majorSurgeryTraumaPoints' },
@@ -530,16 +599,17 @@ const STEP_DEFINITIONS = [
   { step: 4, section: 'core', title: 'Skin', fields: [['core', 'skinType'], ['special', 'existingPressureDamage']] },
   { step: 5, section: 'core', title: 'Continence', fields: [['core', 'continence']] },
   { step: 6, section: 'core', title: 'Mobility', fields: [['core', 'mobility']] },
-  { step: 7, section: 'special', title: 'Tissue malnutrition', fields: [['special', 'tissueMalnutrition']] },
-  { step: 8, section: 'special', title: 'Neurological', fields: [['special', 'neurologicalDeficit']] },
-  { step: 9, section: 'special', title: 'Surgery / trauma', fields: [['special', 'majorSurgeryTrauma']] },
-  { step: 10, section: 'special', title: 'Medication', fields: [['special', 'medication']] },
-  { step: 11, section: 'note', title: 'Summary', fields: [['note', 'clinicalNote']] }
+  { step: 7, section: 'nutrition', title: 'Nutrition', fields: [['nutrition', 'recentWeightLoss'], ['nutrition', 'eatingPoorly']] },
+  { step: 8, section: 'special', title: 'Tissue malnutrition', fields: [['special', 'tissueMalnutrition']] },
+  { step: 9, section: 'special', title: 'Neurological', fields: [['special', 'neurologicalDeficit']] },
+  { step: 10, section: 'special', title: 'Surgery / trauma', fields: [['special', 'majorSurgeryTrauma']] },
+  { step: 11, section: 'special', title: 'Medication', fields: [['special', 'medication']] },
+  { step: 12, section: 'note', title: 'Summary', fields: [['note', 'clinicalNote']] }
 ];
 
 function isAnswered(section, field) {
   const v = state[section][field];
-  return v !== null && v !== undefined && v !== '';
+  return Array.isArray(v) ? v.length > 0 : v !== null && v !== undefined && v !== '';
 }
 
 function updateProgress() {
@@ -587,7 +657,7 @@ function renderReport() {
   if (!out) return;
 
   const {
-    waterlowScore, riskBand, preventionAction,
+    riskBand, provisional, preventionAction,
     contributingCategories, flaggedIssues, timestamp
   } = lastResult;
 
@@ -625,9 +695,9 @@ function renderReport() {
       <div class="risk-banner ${riskBandClass(riskBand)}">
         <div>
           <span class="risk-banner-label">Waterlow score</span>
-          <span class="risk-banner-value">${waterlowScore}</span>
+          <span class="risk-banner-value">${esc(scoreLabel(lastResult))}</span>
         </div>
-        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(riskBandLabel(riskBand))}</span>
+        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(riskBandLabel(riskBand, provisional))}</span>
       </div>
 
       <h3>Recommended prevention action</h3>
@@ -849,31 +919,32 @@ function renderForm() {
     label: 'Mobility', section: 'core', field: 'mobility',
     pointsField: 'mobilityPoints'
   }));
+  host.appendChild(renderNutritionStep());
   host.appendChild(renderCategoryStep({
-    stepNumber: 7, title: 'Tissue malnutrition',
-    description: 'Select the highest applicable tissue-malnutrition factor.',
+    stepNumber: 8, title: 'Tissue malnutrition',
+    description: 'Factors that reduce blood and oxygen supply to the skin.',
     label: 'Tissue malnutrition', section: 'special', field: 'tissueMalnutrition',
     pointsField: 'tissueMalnutritionPoints'
   }));
   host.appendChild(renderCategoryStep({
-    stepNumber: 8, title: 'Neurological deficit',
+    stepNumber: 9, title: 'Neurological deficit',
     description: 'Neurological deficit (e.g. diabetes, MS, stroke, motor / sensory deficit, paraplegia).',
     label: 'Neurological deficit', section: 'special', field: 'neurologicalDeficit',
     pointsField: 'neurologicalDeficitPoints'
   }));
   host.appendChild(renderCategoryStep({
-    stepNumber: 9, title: 'Major surgery or trauma',
+    stepNumber: 10, title: 'Major surgery or trauma',
     description: 'Recent major surgery or trauma and time on the operating table.',
     label: 'Major surgery or trauma', section: 'special', field: 'majorSurgeryTrauma',
     pointsField: 'majorSurgeryTraumaPoints'
   }));
   host.appendChild(renderCategoryStep({
-    stepNumber: 10, title: 'Medication',
+    stepNumber: 11, title: 'Medication',
     description: 'High-dose steroids, cytotoxics, or long-term anti-inflammatory medication.',
     label: 'Medication', section: 'special', field: 'medication',
     pointsField: 'medicationPoints'
   }));
-  host.appendChild(renderStep11());
+  host.appendChild(renderStep12());
 }
 
 function init() {

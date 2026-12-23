@@ -9,8 +9,7 @@ LightboxDialog is a modal dialog that shows one picture at full size, with a clo
 - Renders, while open, a `<dialog>` holding `lightbox-dialog-close`, a `lightbox-dialog-figure` with the picture and an optional `lightbox-dialog-caption`, then optional `lightbox-dialog-previous` and `lightbox-dialog-next` buttons
 - Opens with `showModal()`: the page behind is inert, Tab stays inside, Escape closes, and focus returns to the opener
 - Previous and next only report; the consumer swaps the picture and the label, and decides whether to wrap round at the ends
-- Arrow keys inside a text field or editable caption move the caret. Outside those controls, horizontal arrows navigate the gallery.
-- Supply the full-size picture as the dialog content.
+- Loads, zooms and pans nothing: the consumer supplies the full-size picture
 
 ## Props
 

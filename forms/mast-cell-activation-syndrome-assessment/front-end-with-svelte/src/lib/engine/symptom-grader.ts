@@ -1,4 +1,5 @@
 import type { AssessmentData, FiredRule, GradingResult, SymptomDetail } from './types';
+import { unansweredSeverityCount } from './symptom-rules';
 import { mcasCategory } from './utils';
 import { detectAdditionalFlags } from './flagged-issues';
 
@@ -10,10 +11,8 @@ import { detectAdditionalFlags } from './flagged-issues';
  *
  * Scoring: Sum of all individual symptom severities across all organ systems.
  *   Each symptom is scored 0-3 (None/Mild/Moderate/Severe).
- *   10 symptoms x 4 max = 40 theoretical maximum (but 20 symptoms at various severities).
- *   Actually: 5 organ systems x 4 symptoms each = 20 symptoms x 0-3 = 0-60 theoretical,
- *   but we cap at 0-40 for clinical relevance by taking max 2 per symptom domain (8 per system).
- *   Simplified: each of the 20 symptoms contributes 0-3, sum capped at 40.
+ *   The 20 severities are summed and the sum is capped at 40. This is the form's
+ *   own total, not a published scale (spec §3).
  *
  * MCAS Symptom Score Categories:
  *   0-10  = Minimal symptom burden
@@ -22,8 +21,9 @@ import { detectAdditionalFlags } from './flagged-issues';
  *   31-40 = Severe symptom burden
  */
 export function calculateMCASScore(data: AssessmentData): {
-  symptomScore: number;
+  symptomScore: number | null;
   mcasCategoryLabel: string;
+  provisional: boolean;
   organSystemsAffected: number;
   firedRules: FiredRule[];
 } {
@@ -86,11 +86,21 @@ export function calculateMCASScore(data: AssessmentData): {
   totalScore += neuroScore;
   if (neuroScore > 0) systemsAffected++;
 
-  // Cap score at 40
-  const symptomScore = Math.min(totalScore, 40);
+  // The sum so far is the lowest score still possible. "Minimal" needs every
+  // severity answered; a score at the cap cannot rise.
+  const total = Math.min(totalScore, 40);
+  const incomplete = unansweredSeverityCount(data) > 0;
+  const symptomScore = incomplete && total <= 10 ? null : total;
+  const provisional = incomplete && symptomScore !== null && symptomScore < 40;
   const mcasCategoryLabel = mcasCategory(symptomScore);
 
-  return { symptomScore, mcasCategoryLabel, organSystemsAffected: systemsAffected, firedRules };
+  return {
+    symptomScore,
+    mcasCategoryLabel,
+    provisional,
+    organSystemsAffected: systemsAffected,
+    firedRules
+  };
 }
 
 function scoreOrganSystem(
@@ -123,11 +133,12 @@ function scoreOrganSystem(
  * dashboard consume.
  */
 export function calculateMCASGrade(data: AssessmentData): GradingResult {
-  const { symptomScore, mcasCategoryLabel, organSystemsAffected, firedRules } =
+  const { symptomScore, mcasCategoryLabel, provisional, organSystemsAffected, firedRules } =
     calculateMCASScore(data);
   return {
     symptomScore,
     mcasCategory: mcasCategoryLabel,
+    provisional,
     organSystemsAffected,
     firedRules,
     additionalFlags: detectAdditionalFlags(data),

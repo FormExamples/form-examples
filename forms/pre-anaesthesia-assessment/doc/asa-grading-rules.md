@@ -6,7 +6,8 @@ donor). This document lists the **rules fired by the composite grader** on
 objective clinician findings.
 
 Algorithm: **max-grade** — the highest-grade rule that fires sets the
-output. ASA I is the default when no rules fire. An **E** suffix (e.g.
+output. ASA I is the default when no rules fire and every scored item is answered;
+until then the grade is "Incomplete" (see [`../spec/index.md`](../spec/index.md) §3). An **E** suffix (e.g.
 ASA IIE) is appended when the procedure is emergency.
 
 ## ASA classes

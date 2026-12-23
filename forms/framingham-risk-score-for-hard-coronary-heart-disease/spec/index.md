@@ -6,7 +6,7 @@ Slug: `framingham-risk-score-for-hard-coronary-heart-disease`
 
 ## 1. Purpose
 
-Estimates 10-year risk of heart attack (myocardial infarction or coronary death) in patients aged 30-79 years with no history of CHD or diabetes, using the Wilson/D'Agostino 1998 Cox regression model.
+Estimates 10-year risk of heart attack (myocardial infarction or coronary death) in patients aged 30-79 years with no history of CHD or diabetes, using the ATP III (NCEP 2002) Framingham equation for hard coronary heart disease.
 
 Full design description: [`index.md`](../index.md).
 
@@ -19,12 +19,40 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 - **Instrument**: Framingham Hard CHD Risk Score
 - **Range**: 0-100% (10-year probability)
 - **Categories**: <10% = Low, 10-19.9% = Intermediate, >=20% = High
+- **Method**: the ATP III equation, with the coefficients in
+  [`doc/scoring-equations.md`](../doc/scoring-equations.md). Blood pressure treatment
+  adds one constant to the sum, and only when systolic pressure is above 120 mmHg. It
+  does not change the coefficient of systolic pressure.
+- **Rounding**: the percentage is rounded to one decimal place, and the category is read
+  from the rounded value.
+- **Reference case**: man, 55, non-smoker, total cholesterol 213 mg/dL, HDL 50 mg/dL,
+  systolic 140 mmHg on treatment: 9.9%, low.
+
+### Incomplete assessments
+
+Per [`/spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md). The
+scored items are age, sex, total cholesterol, HDL cholesterol, systolic blood pressure,
+blood pressure treatment and smoking status. None of them has a default value.
+
+- While one is unanswered, `tenYearRiskPercent` is `null` and `missingItems` names it.
+- The engine finds the lowest risk the unanswered items still allow, within the limits of
+  the ATP III calculator (age 30-79, total cholesterol 130-320 mg/dL, HDL 20-100 mg/dL,
+  systolic 90-200 mmHg). If that is below 10%, `riskCategory` is `''`, shown as
+  "Incomplete". Otherwise the category is shown with `provisional: true`, as "At least …".
+- `FLAG-INCOMPLETE-001` (medium) names the unanswered items.
+- FRS-006 (10-19.9%) does not fire while the category is provisional. FRS-018 (normal
+  blood pressure without treatment) needs treatment answered "no".
+
+### Eligibility
+
+Age outside 30-79, prior CHD and diabetes each raise a high-priority flag that the
+calculator does not apply. The percentage is still shown beside the flag.
 
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.
 
-**Outputs.** A grading object emitted by the engine: scoring result (per the instrument named in §3), `firedRules[]`, `additionalFlags[]`, and a clinical / administrative report. Rendered as HTML in the browser, exported as PDF via the SvelteKit endpoint, and convertible to FHIR R5 Bundle, XML, JSON, CSV, or TSV.
+**Outputs.** A grading object emitted by the engine: `riskCategory`, `provisional`, `tenYearRiskPercent`, `missingItems[]`, `firedRules[]`, `additionalFlags[]`, and a clinical / administrative report. Rendered as HTML in the browser, exported as PDF via the SvelteKit endpoint, and convertible to FHIR R5 Bundle, XML, JSON, CSV, or TSV.
 
 ## 5. Artefacts
 

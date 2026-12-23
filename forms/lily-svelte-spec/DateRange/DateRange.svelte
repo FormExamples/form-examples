@@ -49,8 +49,6 @@
     //   - MDN input type="date": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date
     //   - MDN fieldset element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/fieldset
 
-    import { untrack } from "svelte";
-    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
@@ -63,6 +61,7 @@
         end = $bindable(""),
         ...restProps
     }: {
+        /** Accessible group label. */
         /** The group's name; optional when aria-labelledby names it, and an empty label renders no aria-label (tasks.md P85-T24). */
         label?: string;
         /** Start date label. */
@@ -77,9 +76,6 @@
         SvelteHTMLElements["fieldset"],
         "label" | "startLabel" | "endLabel" | "start" | "end"
     > = $props();
-
-    const initialStart = untrack(() => start);
-    const initialEnd = untrack(() => end);
 
     $effect(() =>
         warnMissingName("DateRange", label, restProps["aria-label"], restProps["aria-labelledby"]),
@@ -97,17 +93,11 @@
         type="date"
         aria-label={startLabel}
         bind:value={start}
-        defaultValue={initialStart}
-        form={restProps.form}
-        {@attach inputReset(restProps.form, (field) => (start = field.value))}
     />
     <input
         class="date-input"
         type="date"
         aria-label={endLabel}
         bind:value={end}
-        defaultValue={initialEnd}
-        form={restProps.form}
-        {@attach inputReset(restProps.form, (field) => (end = field.value))}
     />
 </fieldset>

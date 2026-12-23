@@ -31,7 +31,7 @@ Ported faithfully from the tested HTML front-end
 consciousness) are each allocated 0-3 by the Subbe (2001) allocation table and
 summed to an aggregate MEWS of 0-14. The risk band is `high` (>= 5), `medium`
 (2-4), or `low` (0-1); `singleParameterTrigger` fires when any single sub-score
-equals 3. A missing numeric input contributes 0 but marks the grade incomplete.
+equals 3. A missing numeric input has no subscore and marks the grade incomplete: a low band is withheld, a higher one is provisional.
 
 ## Conventions
 

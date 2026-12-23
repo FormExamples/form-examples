@@ -35,7 +35,8 @@
           "contrastAllergy": false,
           "aspirationRisk": false,
           "diabetes": false,
-          "irMeRJustification": "Clinically indicated to investigate progressive dysphagia; no non-ionising alternative provides equivalent functional assessment."
+          "irMeRJustification": "Clinically indicated to investigate progressive dysphagia; no non-ionising alternative provides equivalent functional assessment.",
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -48,6 +49,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "safetyBand": "ok",
+        "provisional": false,
         "radiationDoseBand": "low",
         "completenessPercent": 100,
         "triageTier": "routine",
@@ -115,7 +117,8 @@
           "contrastAllergy": false,
           "aspirationRisk": true,
           "diabetes": false,
-          "irMeRJustification": "Urgent contrast study to confirm level and cause of suspected obstruction; water-soluble contrast chosen given aspiration risk."
+          "irMeRJustification": "Urgent contrast study to confirm level and cause of suspected obstruction; water-soluble contrast chosen given aspiration risk.",
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -128,6 +131,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "safetyBand": "caution",
+        "provisional": false,
         "radiationDoseBand": "low",
         "completenessPercent": 100,
         "triageTier": "urgent",
@@ -203,7 +207,8 @@
           "contrastAllergy": false,
           "aspirationRisk": false,
           "diabetes": false,
-          "irMeRJustification": ""
+          "irMeRJustification": "",
+          "screenComplete": true
         },
         "triage": {
           "urgency": "",
@@ -216,6 +221,7 @@
         "appropriatenessScore": 2,
         "appropriatenessBand": "usually-not-appropriate",
         "safetyBand": "contraindicated",
+        "provisional": false,
         "radiationDoseBand": "low",
         "completenessPercent": 65,
         "triageTier": "emergency",
@@ -286,6 +292,96 @@
             "priority": "medium",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the study should answer."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-dysphagia-barium-swallow",
+      "description": "The same request as \"routine-dysphagia-barium-swallow-complete\", but nobody has confirmed that the contrast-allergy, aspiration and diabetes questions were asked. An unanswered safety question is not a pass, so the safety band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1970-03-14",
+          "nhsNumber": "943 476 5922",
+          "bodyMassIndex": 25.4
+        },
+        "request": {
+          "studyType": "barium-swallow",
+          "primaryIndication": "dysphagia",
+          "clinicalQuestion": "Progressive difficulty swallowing solids over 3 months — assess for stricture or motility disorder.",
+          "relevantHistory": "No previous GI surgery. No known allergies."
+        },
+        "safety": {
+          "pregnancyStatus": "not-applicable",
+          "contrastAllergy": false,
+          "aspirationRisk": false,
+          "diabetes": false,
+          "irMeRJustification": "Clinically indicated to investigate progressive dysphagia; no non-ionising alternative provides equivalent functional assessment.",
+          "screenComplete": false
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-09-20",
+          "setting": "outpatient",
+          "notes": "Speech and language therapy also involved."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "safetyBand": "",
+        "provisional": false,
+        "radiationDoseBand": "low",
+        "completenessPercent": 100,
+        "triageTier": "routine",
+        "targetTimeframe": "Within 4-6 weeks",
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-DYSPHAGIA-IDEAL",
+            "axis": "appropriateness",
+            "category": "dysphagia",
+            "description": "Requested barium-swallow study is the recommended examination for \"dysphagia\"."
+          },
+          {
+            "ruleId": "R-DOSE-BARIUM-SWALLOW",
+            "axis": "safety",
+            "category": "radiation-dose",
+            "description": "Estimated radiation-dose band for a barium-swallow study is low."
+          },
+          {
+            "ruleId": "R-SAFETY-INCOMPLETE",
+            "axis": "safety",
+            "category": "unanswered",
+            "description": "Safety band withheld. Not answered: confirmation that the contrast-allergy, aspiration and diabetes questions were all asked."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "triage",
+            "category": "requested",
+            "description": "No acuity escalation; triage follows the requested urgency (routine)."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "The safety band depends on questions not yet answered: confirmation that the contrast-allergy, aspiration and diabetes questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

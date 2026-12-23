@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:allergy-skin-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:allergy-skin-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -483,14 +471,14 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Allergy Skin Test Result grading result \u2014 incomplete-report-missing-history-interpretation-impression",
-        "summary": "Result Classification: normal; Abnormality Severity: none; Reporting Category: all-negative; Report Completeness Percent: 40; Follow Up Urgency: routine; Target Timeframe: no specific follow-up; Recommended Action: No specific allergy follow-up required; manage per usual care.; Recommendation: no-action"
+        "summary": "Report Completeness Percent: 40"
       }
     },
     {
-      "fullUrl": "urn:uuid:1ab63f65-caeb-5629-8210-70574244fe99",
+      "fullUrl": "urn:uuid:f451b66b-f42a-5c32-b7bf-a3ecde2236a2",
       "resource": {
         "resourceType": "DetectedIssue",
-        "id": "1ab63f65-caeb-5629-8210-70574244fe99",
+        "id": "f451b66b-f42a-5c32-b7bf-a3ecde2236a2",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
@@ -504,7 +492,7 @@
               {
                 "system": "urn:form-examples:allergy-skin-test-result",
                 "code": "grading-fired-rule",
-                "display": "all-negative"
+                "display": "incomplete-report"
               }
             ]
           }
@@ -513,7 +501,7 @@
           "coding": [
             {
               "system": "urn:form-examples:allergy-skin-test-result:rules",
-              "code": "R-CLASS-NORMAL-01",
+              "code": "R-CLASS-INCOMPLETE-01",
               "display": "classification"
             }
           ]
@@ -523,14 +511,14 @@
           "reference": "urn:uuid:13fc58dd-7cc2-5d82-bcb0-7e588d99d6bc"
         },
         "identifiedDateTime": "2026-04-09T10:00:00+00:00",
-        "detail": "No positive reactions on a valid, interpretable test; classified as normal."
+        "detail": "No abnormality is recorded, but the report is incomplete; result classification withheld."
       }
     },
     {
-      "fullUrl": "urn:uuid:b958d76e-a99e-5bfb-b2a0-9d26ff5ed6c4",
+      "fullUrl": "urn:uuid:08010cbd-bb93-5f57-8074-eff5a5d2eb18",
       "resource": {
         "resourceType": "DetectedIssue",
-        "id": "b958d76e-a99e-5bfb-b2a0-9d26ff5ed6c4",
+        "id": "08010cbd-bb93-5f57-8074-eff5a5d2eb18",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
@@ -544,7 +532,7 @@
               {
                 "system": "urn:form-examples:allergy-skin-test-result",
                 "code": "grading-fired-rule",
-                "display": "all-negative"
+                "display": "incomplete-report"
               }
             ]
           }
@@ -553,7 +541,7 @@
           "coding": [
             {
               "system": "urn:form-examples:allergy-skin-test-result:rules",
-              "code": "R-SEV-NONE-01",
+              "code": "R-SEV-INCOMPLETE-01",
               "display": "severity"
             }
           ]
@@ -563,7 +551,7 @@
           "reference": "urn:uuid:13fc58dd-7cc2-5d82-bcb0-7e588d99d6bc"
         },
         "identifiedDateTime": "2026-04-09T10:00:00+00:00",
-        "detail": "No positive reaction; abnormality severity graded none."
+        "detail": "No finding that grades severity is recorded, but the report is incomplete; severity withheld."
       }
     },
     {
@@ -687,10 +675,10 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:1d810dba-2701-56b8-a4de-036ce1b2fc24",
+      "fullUrl": "urn:uuid:fde52ec8-8e59-562e-a370-d8f721d50bd4",
       "resource": {
         "resourceType": "DetectedIssue",
-        "id": "1d810dba-2701-56b8-a4de-036ce1b2fc24",
+        "id": "fde52ec8-8e59-562e-a370-d8f721d50bd4",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
@@ -704,7 +692,7 @@
               {
                 "system": "urn:form-examples:allergy-skin-test-result",
                 "code": "grading-fired-rule",
-                "display": "normal"
+                "display": "incomplete-report"
               }
             ]
           }
@@ -713,7 +701,7 @@
           "coding": [
             {
               "system": "urn:form-examples:allergy-skin-test-result:rules",
-              "code": "R-FU-ROUTINE-01",
+              "code": "R-FU-INCOMPLETE-01",
               "display": "follow-up"
             }
           ]
@@ -723,7 +711,7 @@
           "reference": "urn:uuid:13fc58dd-7cc2-5d82-bcb0-7e588d99d6bc"
         },
         "identifiedDateTime": "2026-04-09T10:00:00+00:00",
-        "detail": "No escalation rule fired; routine follow-up only."
+        "detail": "No escalation rule fired, but the report is incomplete; follow-up advice withheld."
       }
     },
     {
@@ -768,6 +756,53 @@
           {
             "action": {
               "text": "Add an impression that answers the clinical question."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cab4e215-841f-57d2-a24b-cf83c7cb157a",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "cab4e215-841f-57d2-a24b-cf83c7cb157a",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:allergy-skin-test-result",
+                "code": "grading-additional-flag",
+                "display": "other"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:allergy-skin-test-result:flags",
+              "code": "F-INCOMPLETE-REPORT-001",
+              "display": "other"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:13fc58dd-7cc2-5d82-bcb0-7e588d99d6bc"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Report incomplete. Not recorded: interpretation; impression.",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
             }
           }
         ]

@@ -178,7 +178,7 @@ The `AssessmentData` structure mirrors the frontend TypeScript interfaces. It co
 
 The backend contains a complete port of the frontend grading engine:
 
-- **42 ASA rules** across 11 body systems
+- **43 ASA rules** across 11 body systems
 - **Safety flag detection** for 20+ alert categories
 - **Utility functions** for BMI, METs, age calculations
 

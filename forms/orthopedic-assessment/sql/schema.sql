@@ -756,7 +756,7 @@ CREATE TABLE orthopedic_assessment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES orthopedic_assessment.assessment(id) ON DELETE CASCADE,
-    dash_score NUMERIC(5,1) NOT NULL DEFAULT 0
+    dash_score NUMERIC(5,1)
         CHECK (dash_score >= 0 AND dash_score <= 100),
     disability_category VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (disability_category IN ('none', 'mild', 'moderate', 'severe', '')),
@@ -771,7 +771,7 @@ CREATE TRIGGER trigger_grade_updated_at
 COMMENT ON TABLE orthopedic_assessment.grade IS
     'Computed DASH grading result for the orthopedic assessment. One-to-one child of assessment.';
 COMMENT ON COLUMN orthopedic_assessment.grade.dash_score IS
-    'DASH score: 0 = no disability, 100 = most severe disability.';
+    'DASH score: 0 = no disability, 100 = most severe disability. Null while an answer it needs is missing.';
 COMMENT ON COLUMN orthopedic_assessment.grade.disability_category IS
     'Disability category: none (0), mild (1-33), moderate (34-66), severe (67-100), or empty.';
 COMMENT ON COLUMN orthopedic_assessment.grade.graded_at IS

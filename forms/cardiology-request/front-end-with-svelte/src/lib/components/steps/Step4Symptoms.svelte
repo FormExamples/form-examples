@@ -14,24 +14,26 @@
   <Field label="Symptoms present">
     <CheckboxGroup label="Symptoms present">
       <label>
-        <CheckboxInput label="Chest pain" bind:checked={d.symptomChestPain} /> Chest pain
+        <CheckboxInput label="Chest pain" bind:checked={d.symptoms.symptomChestPain} /> Chest pain
       </label>
       <label>
-        <CheckboxInput label="Breathlessness" bind:checked={d.symptomBreathlessness} /> Breathlessness
+        <CheckboxInput label="Breathlessness" bind:checked={d.symptoms.symptomBreathlessness} /> Breathlessness
       </label>
       <label>
-        <CheckboxInput label="Palpitations" bind:checked={d.symptomPalpitations} /> Palpitations
+        <CheckboxInput label="Palpitations" bind:checked={d.symptoms.symptomPalpitations} /> Palpitations
       </label>
       <label>
-        <CheckboxInput label="Syncope / blackout" bind:checked={d.symptomSyncope} /> Syncope / blackout
+        <CheckboxInput label="Syncope / blackout" bind:checked={d.symptoms.symptomSyncope} /> Syncope
+        / blackout
       </label>
       <label>
-        <CheckboxInput label="Peripheral oedema" bind:checked={d.symptomOedema} /> Peripheral oedema
+        <CheckboxInput label="Peripheral oedema" bind:checked={d.symptoms.symptomOedema} /> Peripheral
+        oedema
       </label>
     </CheckboxGroup>
   </Field>
 
-  {#if d.symptomChestPain}
+  {#if d.symptoms.symptomChestPain}
     <Field
       label="Chest pain character"
       inputId="chestPainCharacter"
@@ -41,7 +43,7 @@
         id="chestPainCharacter"
         aria-describedby="chestPainCharacter-desc"
         label="Chest pain character"
-        bind:value={d.chestPainCharacter}
+        bind:value={d.symptoms.chestPainCharacter}
       >
         <option value="">Select…</option>
         <option value="typical-angina">Typical angina</option>
@@ -52,7 +54,7 @@
     </Field>
   {/if}
 
-  {#if d.symptomBreathlessness}
+  {#if d.symptoms.symptomBreathlessness}
     <Field
       label="NYHA functional class"
       inputId="nyhaClass"
@@ -62,7 +64,7 @@
         id="nyhaClass"
         aria-describedby="nyhaClass-desc"
         label="NYHA functional class"
-        bind:value={d.nyhaClass}
+        bind:value={d.symptoms.nyhaClass}
       >
         <option value="">Select…</option>
         <option value="i">Class I — no limitation</option>

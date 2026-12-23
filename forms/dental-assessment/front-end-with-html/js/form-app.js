@@ -1,6 +1,14 @@
 import { calculateDMFT } from './dmft-grader.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { dmftCategoryClass, dmftCategoryLabel, dmftScoreShortLabel, emptyAssessment, getDMFTCategory, getDMFTScore } from './types.js';
+import {
+  countText,
+  dmftCategoryClass,
+  dmftCategoryText,
+  dmftScoreShortLabel,
+  dmftScoreText,
+  emptyAssessment,
+  scoreDMFT
+} from './types.js';
 
 // Dental Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -495,7 +503,7 @@ function renderStep4() {
   const card = sectionCard({
     stepNumber: 4,
     title: 'DMFT Assessment',
-    description: 'Decayed, Missing, and Filled Teeth index (maximum 32).'
+    description: 'Decayed, Missing, and Filled Teeth index. Count permanent teeth without the third molars (maximum 28).'
   });
 
   const grid = document.createElement('div');
@@ -503,17 +511,17 @@ function renderStep4() {
   grid.appendChild(textInput({
     label: 'Decayed Teeth (D)',
     section: 'dmftAssessment', field: 'decayedTeeth',
-    type: 'number', min: 0, max: 32
+    type: 'number', min: 0, max: 28
   }));
   grid.appendChild(textInput({
     label: 'Missing Teeth (M)',
     section: 'dmftAssessment', field: 'missingTeeth',
-    type: 'number', min: 0, max: 32
+    type: 'number', min: 0, max: 28
   }));
   grid.appendChild(textInput({
     label: 'Filled Teeth (F)',
     section: 'dmftAssessment', field: 'filledTeeth',
-    type: 'number', min: 0, max: 32
+    type: 'number', min: 0, max: 28
   }));
   card.appendChild(grid);
 
@@ -886,17 +894,14 @@ function updateConditionalSections() {
 
 /** Build the inner HTML (no wrapper) of the live DMFT banner. */
 function renderDmftBannerInner() {
-  const d = state.dmftAssessment.decayedTeeth ?? 0;
-  const m = state.dmftAssessment.missingTeeth ?? 0;
-  const f = state.dmftAssessment.filledTeeth ?? 0;
-  const score = getDMFTScore(state.dmftAssessment.decayedTeeth, state.dmftAssessment.missingTeeth, state.dmftAssessment.filledTeeth);
-  const cat = getDMFTCategory(score);
+  const { decayedTeeth, missingTeeth, filledTeeth } = state.dmftAssessment;
+  const result = scoreDMFT(state.dmftAssessment);
   return `
     <div class="dmft-score-line">
-      <strong>DMFT Score: ${score}</strong>
-      <span>(${esc(dmftScoreShortLabel(cat))})</span>
+      <strong>DMFT Score: ${esc(dmftScoreText(result))}</strong>
+      <span>(${esc(dmftCategoryText(result.dmftCategory, result.provisional))})</span>
     </div>
-    <div class="dmft-breakdown">D = ${d} + M = ${m} + F = ${f}</div>
+    <div class="dmft-breakdown">D = ${countText(decayedTeeth)} + M = ${countText(missingTeeth)} + F = ${countText(filledTeeth)}</div>
   `;
 }
 
@@ -904,9 +909,8 @@ function renderDmftBannerInner() {
 function refreshDmftBanner() {
   const banner = document.getElementById('dmft-banner');
   if (!banner) return;
-  const score = getDMFTScore(state.dmftAssessment.decayedTeeth, state.dmftAssessment.missingTeeth, state.dmftAssessment.filledTeeth);
-  const cat = getDMFTCategory(score);
-  banner.className = `dmft-banner ${dmftCategoryClass(cat)}`;
+  const { dmftCategory } = scoreDMFT(state.dmftAssessment);
+  banner.className = `dmft-banner ${dmftCategoryClass(dmftCategory)}`;
   banner.innerHTML = renderDmftBannerInner();
 }
 
@@ -1144,7 +1148,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { dmftScore, dmftCategory, firedRules, additionalFlags, timestamp } = lastResult;
+  const { dmftCategory, provisional, firedRules, additionalFlags, timestamp } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1185,9 +1189,7 @@ function renderReport() {
       </table>
     `;
 
-  const d = state.dmftAssessment.decayedTeeth ?? 0;
-  const m = state.dmftAssessment.missingTeeth ?? 0;
-  const f = state.dmftAssessment.filledTeeth ?? 0;
+  const { decayedTeeth, missingTeeth, filledTeeth } = state.dmftAssessment;
 
   out.innerHTML = `
     <div class="report-card">
@@ -1198,10 +1200,10 @@ function renderReport() {
 
       <h3>DMFT Total Score</h3>
       <p class="dmft-summary">
-        <span class="dmft-score-badge ${dmftCategoryClass(dmftCategory)}">${dmftScore}</span>
-        <span class="dmft-category-label">${esc(dmftCategoryLabel(dmftCategory))}</span>
+        <span class="dmft-score-badge ${dmftCategoryClass(dmftCategory)}">${esc(dmftScoreText(lastResult))}</span>
+        <span class="dmft-category-label">${esc(dmftCategoryText(dmftCategory, provisional))}</span>
       </p>
-      <p class="muted">D = ${d} + M = ${m} + F = ${f}</p>
+      <p class="muted">D = ${countText(decayedTeeth)} + M = ${countText(missingTeeth)} + F = ${countText(filledTeeth)}. The groups are this form's own: DMFT has no published cut-offs for one patient.</p>
 
       <h3>Fired Rules</h3>
       ${firedTable}
@@ -1223,13 +1225,9 @@ function renderReport() {
 function submitForm() {
   const errors = validateForm();
   if (errors.length > 0) return;
-  const { dmftScore, dmftCategory, firedRules } = calculateDMFT(state);
-  const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    dmftScore,
-    dmftCategory,
-    firedRules,
-    additionalFlags,
+    ...calculateDMFT(state),
+    additionalFlags: detectAdditionalFlags(state),
     timestamp: new Date().toISOString()
   };
   renderReport();

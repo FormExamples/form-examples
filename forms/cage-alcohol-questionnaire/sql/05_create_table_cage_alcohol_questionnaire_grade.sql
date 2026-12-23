@@ -1,6 +1,6 @@
 -- Computed CAGE grading result. Stores each criterion's 0-1 point, the
--- summed total (0-4), and the derived binary interpretation
--- (negative/positive) against the >= 2 cut-off.
+-- summed total (0-4), and the derived interpretation
+-- (negative / low / positive; positive from 2).
 
 CREATE TABLE cage_alcohol_questionnaire.cage_alcohol_questionnaire_grade (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -17,7 +17,7 @@ CREATE TABLE cage_alcohol_questionnaire.cage_alcohol_questionnaire_grade (
     eye_opener_point INT,
     total_score INT CHECK (total_score BETWEEN 0 AND 4),
     interpretation VARCHAR(10) NOT NULL DEFAULT ''
-        CHECK (interpretation IN ('negative', 'positive', '')),
+        CHECK (interpretation IN ('negative', 'low', 'positive', '')),
 
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
@@ -50,6 +50,6 @@ COMMENT ON COLUMN cage_alcohol_questionnaire.cage_alcohol_questionnaire_grade.ey
 COMMENT ON COLUMN cage_alcohol_questionnaire.cage_alcohol_questionnaire_grade.total_score IS
     'Summed CAGE score across the four criteria (0-4).';
 COMMENT ON COLUMN cage_alcohol_questionnaire.cage_alcohol_questionnaire_grade.interpretation IS
-    'Derived binary interpretation: positive (total >= 2) or negative (total < 2).';
+    'Derived interpretation: negative (total 0), low (total 1), or positive (total >= 2). Empty while an answer it needs is missing.';
 COMMENT ON COLUMN cage_alcohol_questionnaire.cage_alcohol_questionnaire_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';

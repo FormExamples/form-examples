@@ -9,7 +9,7 @@ export function buildPdfDocument(data: AssessmentData, result: GradingResult) {
   const content: unknown[] = [
     { text: 'Autism Assessment Report', style: 'title' },
     {
-      text: `AQ-10 score: ${result.aq10Score} / 10 — ${aq10ScoreLabel(result.aq10Score)}  ·  ${result.aq10Category}`,
+      text: aq10ScoreLabel(result.aq10Score, result.minimumScore),
       style: 'subtitle'
     },
     { text: 'Patient', style: 'h2' },

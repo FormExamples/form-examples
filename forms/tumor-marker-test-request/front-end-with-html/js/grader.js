@@ -1,5 +1,6 @@
 import { detectFlags } from './flags.js';
 import { scoreAppropriateness, scoreCompleteness, scoreInterpretation, scoreTriage } from './rules.js';
+import { screenBand, unansweredFlag, unansweredQuestions } from './unanswered.js';
 
 // Four-axis grader for the Tumor Marker Test Request.
 //
@@ -73,7 +74,9 @@ function calculateGrade(data) {
   const interp = scoreInterpretation(data, {
     screeningMisuse: appr.screeningMisuse
   });
-  for (const r of interp.firedRules) firedRules.push(r);
+  const missing = unansweredQuestions(data);
+  const screen = screenBand(interp.band, interp.firedRules, missing);
+  for (const r of screen.firedRules) firedRules.push(r);
 
   // Axis C — completeness.
   const completeness = scoreCompleteness(data);
@@ -83,23 +86,30 @@ function calculateGrade(data) {
   const triage = scoreTriage(data);
   for (const r of triage.firedRules) firedRules.push(r);
 
-  const recommendation = deriveRecommendation(
+  const derived = deriveRecommendation(
     appr.band,
-    interp.band,
+    screen.band,
     completeness.percent,
     appr.score
   );
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = appr.band === '';
+  const recommendation =
+    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(data, {
     triageTier: triage.tier,
     mismatchedMarkers: appr.mismatchedMarkers,
     screeningMisuse: appr.screeningMisuse
   });
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore: appr.score,
     appropriatenessBand: appr.band,
-    interpretationBand: interp.band,
+    interpretationBand: screen.band,
+    provisional: screen.provisional,
     completenessPercent: completeness.percent,
     triageTier: triage.tier,
     targetTimeframe: triage.targetTimeframe,

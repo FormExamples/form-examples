@@ -57,7 +57,8 @@ to *critical* and Axis D to *critical-alert* and raises the
 `critical-result-alert` flag regardless of the other axes. An
 **abnormal-but-not-critical** result (`abnormal_results_present`) maps to Axis A
 *abnormal* and Axis D *recommended*. Choose the least-urgent band only when no
-rule fires.
+rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ## Conventions
 

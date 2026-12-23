@@ -83,7 +83,8 @@ This is the engine's distinctive computation. For each domain that needs action:
 ```
 weeksAvailable = (plannedSurgeryDate - assessmentDate) / 7
 
-if      domain not triggered            -> 'optimized' or 'not-applicable'
+if      domain not triggered            -> 'optimized' or 'not-applicable',
+                                           or 'not assessed' while answers it needs are missing
 else if intervention already started
         and weeksAvailable >= leadTime  -> 'in-progress'
 else if weeksAvailable >= leadTime      -> 'action-required'
@@ -106,6 +107,7 @@ ones.
 
 | Band | Drivers | Meaning |
 | --- | --- | --- |
+| **Incomplete** | a domain is not assessed, and nothing found so far needs action | answer the missing questions |
 | **Ready** | every domain optimized or not applicable | proceed as listed |
 | **Optimization in progress** | one or more domains in progress, none requiring action | proceed, and continue the plan up to the date |
 | **Optimization required** | one or more domains action-required, all within their lead time | proceed with prehabilitation, or re-date if the plan slips |
@@ -170,8 +172,11 @@ override. Priority: high / medium / low.
 | `pregnancy` | pregnant — elective surgery normally deferred |
 | `paediatric` | age < 16 — use a paediatric perioperative pathway |
 
-Two further categories, `safeguarding` and `other`, are permitted by the schema
-but are **not emitted by the shipped rule set**. There is deliberately no
+The category `other` is used by one flag, `F-DOMAIN-NOT-ASSESSED-001`, which names the
+domains with too little answered to grade. See [`spec/`](spec/index.md) §4 and §5.
+
+One further category, `safeguarding`, is permitted by the schema but is **not emitted by
+the shipped rule set**. There is deliberately no
 safeguarding field on this form: a safeguarding concern in a pre-operative
 clinic is routed through the organization's own safeguarding pathway, not
 through an optimization score. The categories exist so a deployment that adds a

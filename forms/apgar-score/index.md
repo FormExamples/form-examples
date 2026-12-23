@@ -42,6 +42,10 @@ Total score 0–10 at each timepoint.
 | **A**ctivity (muscle tone) | Limp / floppy | Some flexion of limbs | Active movement |
 | **R**espiration | Absent | Slow, irregular, or weak cry | Strong, regular cry |
 
+**Missing signs.** A total needs all five signs. Until then it is shown as
+"Incomplete", or as "at most N of 10" when the missing signs could no longer make
+it reassuring.
+
 **Interpretation.** The same bands apply at every timepoint.
 
 | Total score | Band | Recommended action |
@@ -52,8 +56,7 @@ Total score 0–10 at each timepoint.
 
 **Timepoints.** The score is recorded at **1 minute** and **5 minutes** after
 birth. If the **5-minute** score is **below 7**, scoring is repeated every 5
-minutes (at **10 minutes**, and further as needed) until the newborn stabilizes
-or is transferred. The trend across timepoints — improving, static, or falling —
+minutes, up to 20 minutes, while it stays below 7. The trend across timepoints — improving, static, or falling —
 is as important as any single value.
 
 ## Assessment steps
@@ -95,7 +98,7 @@ records all five signs.
 - Apgar V. A proposal for a new method of evaluation of the newborn infant.
   *Curr Res Anesth Analg* 1953; 32(4):260–267.
 - American Academy of Pediatrics & American College of Obstetricians and
-  Gynecologists. *The Apgar Score* (Committee Opinion, reaffirmed).
+  Gynecologists. *The Apgar Score* (Committee Opinion 644, 2015).
 - Resuscitation Council UK. *Newborn Life Support* guidelines.
 - NICE NG235. *Intrapartum care* (2023).
 
@@ -104,4 +107,3 @@ records all five signs.
 ```sh
 bin/test-form apgar-score
 ```
-</content>

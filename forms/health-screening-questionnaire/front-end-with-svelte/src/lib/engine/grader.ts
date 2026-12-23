@@ -6,9 +6,15 @@
 // suppressed by an assessor override. See spec/index.md §3 for the full
 // rule table and doc/parq-plus-and-auditc.md for the rule IDs.
 
-import { computeAuditCBand, computeAuditCScore, evaluateAuditC } from './audit-c-rules';
+import {
+  computeAuditCBand,
+  computeAuditCScore,
+  computeMinimumAuditCScore,
+  evaluateAuditC,
+  missingAuditCItems
+} from './audit-c-rules';
 import { detectFlags } from './flagged-issues';
-import { computeParqPlusClearance, evaluateParqPlus } from './parq-rules';
+import { computeParqPlusClearance, evaluateParqPlus, parqItems } from './parq-rules';
 import type {
   AdditionalFlag,
   FiredRule,
@@ -41,6 +47,58 @@ function worst(a: RiskBand, b: RiskBand): RiskBand {
   return RISK_BAND_RANK[a as Exclude<RiskBand, ''>] >= RISK_BAND_RANK[b as Exclude<RiskBand, ''>]
     ? a
     : b;
+}
+
+/** The number of chronic conditions answered yes. */
+function chronicConditionCount(data: HealthScreeningQuestionnaire): number {
+  const h = data.medicalHistory;
+  return [
+    h.conditionDiabetes,
+    h.conditionHypertension,
+    h.conditionAsthma,
+    h.conditionCopd,
+    h.conditionHeartDisease,
+    h.conditionKidneyDisease,
+    h.conditionThyroid
+  ].filter((v) => v === 'yes').length;
+}
+
+/**
+ * The answers still missing before the band can be low, in words. PAR-Q+ needs no more
+ * answers once one is yes. Family history can raise the band only together with a
+ * chronic condition.
+ */
+export function missingRiskAnswers(data: HealthScreeningQuestionnaire): string[] {
+  const missing: string[] = [];
+  const need = (value: string, label: string) => {
+    if (value === '') missing.push(label);
+  };
+  need(data.context.assessmentDate, 'assessment date');
+  need(data.patient.birthDate, 'date of birth');
+  if (computeParqPlusClearance(data) !== 'further-assessment-required') {
+    parqItems(data).forEach((v, i) => need(v, `PAR-Q+ question ${i + 1}`));
+  }
+  missing.push(...missingAuditCItems(data));
+  const h = data.medicalHistory;
+  need(h.conditionDiabetes, 'diabetes');
+  need(h.conditionHypertension, 'hypertension');
+  need(h.conditionAsthma, 'asthma');
+  need(h.conditionCopd, 'COPD');
+  need(h.conditionHeartDisease, 'heart disease');
+  need(h.conditionKidneyDisease, 'kidney disease');
+  need(h.conditionThyroid, 'thyroid disease');
+  if (chronicConditionCount(data) > 0) {
+    need(data.familyHistory.familyHistoryPrematureCardiacEvent, 'family history of cardiac events');
+  }
+  const s = data.symptoms;
+  need(s.symptomUnexplainedChestPain, 'chest pain');
+  need(s.symptomDizzySpellsOrFainting, 'dizziness or fainting');
+  need(s.symptomPersistentCoughOver3Weeks, 'persistent cough');
+  need(s.symptomUnexplainedWeightLoss, 'weight loss');
+  need(s.symptomJointPainRestrictingMovement, 'joint pain');
+  need(s.symptomShortnessOfBreathOnExertion, 'breathlessness');
+  need(s.symptomPalpitations, 'palpitations');
+  return missing;
 }
 
 /** Composite risk band by max-grade across every domain. See spec/index.md §3.3. */
@@ -105,16 +163,7 @@ export function computeRiskBand(
     );
   }
 
-  const conditions = [
-    data.medicalHistory.conditionDiabetes,
-    data.medicalHistory.conditionHypertension,
-    data.medicalHistory.conditionAsthma,
-    data.medicalHistory.conditionCopd,
-    data.medicalHistory.conditionHeartDisease,
-    data.medicalHistory.conditionKidneyDisease,
-    data.medicalHistory.conditionThyroid
-  ];
-  const conditionCount = conditions.filter((v) => v === 'yes').length;
+  const conditionCount = chronicConditionCount(data);
 
   if (data.familyHistory.familyHistoryPrematureCardiacEvent === 'yes' && conditionCount > 0) {
     band = worst(band, 'high');
@@ -161,7 +210,7 @@ export function computeRiskBand(
     );
   }
 
-  if (conditionCount === 1 && !otherRedFlags.some((v) => v === 'yes')) {
+  if (conditionCount > 0 && !otherRedFlags.some((v) => v === 'yes')) {
     band = worst(band, 'moderate');
     fired.push(
       rule(
@@ -171,9 +220,15 @@ export function computeRiskBand(
         conditionCount,
         'moderate',
         'moderate',
-        'A single chronic condition is present without a red-flag symptom.'
+        conditionCount === 1
+          ? 'A single chronic condition is present without a red-flag symptom.'
+          : `${conditionCount} chronic conditions are present without a red-flag symptom.`
       )
     );
+  }
+
+  if (fired.length === 0 && missingRiskAnswers(data).length > 0) {
+    return { band: '', rules: [] };
   }
 
   if (fired.length === 0) {
@@ -207,6 +262,7 @@ export function calculateHealthScreening(data: HealthScreeningQuestionnaire): Gr
 
   const parqPlusClearance = computeParqPlusClearance(data);
   const auditCScore = computeAuditCScore(data);
+  const minimumAuditCScore = computeMinimumAuditCScore(data);
   const auditCBand = computeAuditCBand(data);
   const bodyMassIndex = computeBodyMassIndex(data);
 
@@ -216,9 +272,15 @@ export function calculateHealthScreening(data: HealthScreeningQuestionnaire): Gr
     auditCBand
   );
   const computedRiskBand: RiskBand = isPaediatric ? '' : computedBand;
+  const missing = isPaediatric ? [] : missingRiskAnswers(data);
+  // A missing answer can only raise the band, so a raised band already stands.
+  const provisional =
+    missing.length > 0 && (computedRiskBand === 'moderate' || computedRiskBand === 'high');
   const computedRecommendation: Recommendation = isPaediatric
     ? 'paediatric-pathway'
-    : RECOMMENDATION_BY_BAND[computedBand as Exclude<RiskBand, ''>];
+    : computedBand
+      ? RECOMMENDATION_BY_BAND[computedBand]
+      : '';
 
   const overrideRiskBand = data.summary.overrideRiskBand;
   const finalRiskBand: RiskBand = overrideRiskBand || computedRiskBand;
@@ -236,15 +298,19 @@ export function calculateHealthScreening(data: HealthScreeningQuestionnaire): Gr
   const flags: AdditionalFlag[] = detectFlags(data, {
     parqPlusClearance,
     auditCScore,
+    minimumAuditCScore,
     auditCBand,
-    age
+    age,
+    missing
   });
 
   return {
     parqPlusClearance,
     bodyMassIndex,
     auditCScore,
+    minimumAuditCScore,
     auditCBand,
+    provisional,
     computedRiskBand,
     finalRiskBand,
     computedRecommendation,
@@ -278,7 +344,7 @@ export const PARQ_CLEARANCE_LABELS: Record<
   Exclude<ReturnType<typeof computeParqPlusClearance>, ''>,
   string
 > = {
-  cleared: 'Cleared for general physical activity',
+  cleared: 'No positive answer (adapted PAR-Q+)',
   'further-assessment-required': 'Further assessment required'
 };
 
@@ -291,3 +357,24 @@ export const AUDIT_C_BAND_LABELS: Record<
   'increasing-risk': 'Increasing risk',
   'higher-risk': 'Higher risk'
 };
+
+/** Risk band as shown, marked "at least" while a missing answer could raise it. */
+export function riskBandDisplay(result: GradingResult, band: RiskBand): string {
+  if (result.isPaediatric) return 'Not scored — paediatric';
+  if (!band) return 'Incomplete';
+  const atLeast = result.provisional && band === result.computedRiskBand ? 'At least: ' : '';
+  return atLeast + RISK_BAND_LABELS[band];
+}
+
+/** Recommendation as shown; withheld while the risk band is. */
+export function recommendationDisplay(recommendation: Recommendation): string {
+  return recommendation ? RECOMMENDATION_LABELS[recommendation] : 'Incomplete';
+}
+
+/** AUDIT-C score and band as shown. */
+export function auditCDisplay(result: GradingResult): string {
+  if (result.minimumAuditCScore === null) return 'Not completed';
+  const atLeast = result.auditCScore === null ? 'at least ' : '';
+  const band = result.auditCBand ? AUDIT_C_BAND_LABELS[result.auditCBand] : 'Incomplete';
+  return `${atLeast}${result.minimumAuditCScore} / 12 — ${band}`;
+}

@@ -182,12 +182,14 @@
  * @property {string} id
  * @property {string} category
  * @property {string} message
- * @property {'urgent' | 'high' | 'medium' | 'low'} priority
+ * @property {'high' | 'medium' | 'low'} priority
  */
 
 /**
  * @typedef {Object} GradingResult
- * @property {SeverityLevel} severityLevel
+ * @property {SeverityLevel} severityLevel  `''` = withheld, a question that matters is blank
+ * @property {boolean} provisional  true when a blank answer could still raise the severity
+ * @property {string[]} missingItems
  * @property {number} allergyBurdenScore
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
@@ -367,14 +369,31 @@ function countAllergens(data) {
   return count;
 }
 
-/** Severity level human label. */
+/** Severity level label. */
 function severityLabel(level) {
   switch (level) {
-    case 'mild': return 'Mild — Localised reactions only';
-    case 'moderate': return 'Moderate — Systemic, non-life-threatening';
-    case 'severe': return 'Severe — Anaphylaxis risk';
-    default: return '';
+    case 'mild':
+      return 'Mild - no systemic or severe reaction recorded';
+    case 'moderate':
+      return 'Moderate - systemic, non-life-threatening, or raised risk';
+    case 'severe':
+      return 'Severe - anaphylaxis risk';
+    default:
+      return 'Incomplete - a question that could raise the severity is not answered';
   }
+}
+
+/** The overall severity as shown: "Incomplete", "At least moderate", or the level. */
+function severityText(level, provisional) {
+  if (level === '') return 'Incomplete';
+  if (provisional) return `At least ${level}`;
+  return level.charAt(0).toUpperCase() + level.slice(1);
+}
+
+/** The burden score as shown. It counts what is recorded, so it can only grow. */
+function burdenText(score, missingItems) {
+  if (missingItems.length === 0) return String(score);
+  return score === 0 ? 'Incomplete' : `At least ${score}`;
 }
 
 /** Severity level CSS class hint. */
@@ -387,4 +406,4 @@ function severityClass(level) {
   }
 }
 
-export { emptyAssessment, calculateBMI, bmiCategory, severityWeight, calculateAllergyBurdenScore, countAllergens, severityLabel, severityClass };
+export { emptyAssessment, calculateBMI, bmiCategory, severityWeight, calculateAllergyBurdenScore, countAllergens, severityLabel, severityText, burdenText, severityClass };

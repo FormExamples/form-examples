@@ -62,19 +62,20 @@ function titleCase(s) {
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+/** The 12 published items, in published order. */
 const OHS_ITEM_KEYS = [
   'painSeverity',
-  'washingAndDrying',
-  'transport',
-  'dressingSocks',
-  'shopping',
-  'walkingPain',
-  'limping',
-  'kneeling',
   'nightPain',
-  'workInterference',
-  'givingWay',
-  'stairs'
+  'suddenPain',
+  'limping',
+  'walkingPain',
+  'stairs',
+  'dressingSocks',
+  'standingFromChair',
+  'transport',
+  'washingAndDrying',
+  'shopping',
+  'workInterference'
 ];
 
 /** Derive the OHS category from the total, per this form's four-band convention. */
@@ -86,41 +87,67 @@ function ohsCategoryFromTotal(total) {
 }
 
 /**
- * Score the 12-item Oxford Hip Score. Unanswered items are treated as 0 in
- * the sum (the wizard requires all 12 before completion; the engine stays
- * defensive so partial data still produces a deterministic result).
- *
- * @param {object} data - the evaluation data model from emptyEvaluation()
- * @returns {{ total:number, itemsAnswered:number, category:string, firedRules:object[] }}
+ * Score the 12-item Oxford Hip Score. A low score is a bad one, so an unanswered item
+ * must not count as 0: the band comes from the highest total still possible, and is
+ * withheld while that is 'satisfactory'.
  */
 function scoreOhs(data) {
-  const firedRules = [];
-  let total = 0;
-  let itemsAnswered = 0;
+  let lowestPossible = 0;
+  const unansweredItems = [];
 
-  for (const key of OHS_ITEM_KEYS) {
+  for (const [index, key] of OHS_ITEM_KEYS.entries()) {
     const value = num(data.ohs[key]);
-    if (value !== null) {
-      total += value;
-      itemsAnswered += 1;
-    }
+    if (value === null) unansweredItems.push(index + 1);
+    else lowestPossible += value;
   }
 
-  const category = ohsCategoryFromTotal(total);
+  const unanswered = unansweredItems.length;
+  const itemsAnswered = OHS_ITEM_KEYS.length - unanswered;
+  const highestPossible = lowestPossible + unanswered * 4;
+  const total = unanswered === 0 ? lowestPossible : null;
+  const leastSevere = ohsCategoryFromTotal(highestPossible);
+  const category = unanswered > 0 && leastSevere === 'satisfactory' ? '' : leastSevere;
+  const provisional = unanswered > 0 && category !== '';
 
-  firedRules.push(
-    rule(
-      'R-OHS-TOTAL',
-      'ohs',
-      'total',
-      total,
-      category,
-      'oxford-hip-score',
-      `Oxford Hip Score total ${total} of 48 falls in the ${category} band.`
-    )
-  );
+  const firedRules = [];
+  if (total !== null) {
+    firedRules.push(
+      rule(
+        'R-OHS-TOTAL',
+        'ohs',
+        'total',
+        total,
+        category,
+        'oxford-hip-score',
+        `Oxford Hip Score total ${total} of 48 falls in the ${category} band.`
+      )
+    );
+  } else {
+    firedRules.push(
+      rule(
+        'R-OHS-INCOMPLETE',
+        'ohs',
+        'total',
+        null,
+        category,
+        'oxford-hip-score',
+        `${itemsAnswered} of the 12 Oxford Hip Score items are answered, so the total is at most ${highestPossible} of 48. ${
+          category === '' ? 'No band can be given yet.' : `The band is at least ${category.replace(/-/g, ' ')}.`
+        }`
+      )
+    );
+  }
 
-  return { total, itemsAnswered, category, firedRules };
+  return {
+    total,
+    lowestPossible,
+    highestPossible,
+    itemsAnswered,
+    unansweredItems,
+    category,
+    provisional,
+    firedRules
+  };
 }
 
 export {

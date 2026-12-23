@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateGbsGrade } from './gbs-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { gbsRules } from './gbs-rules';
+import { bandText, scoreText } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -188,8 +189,33 @@ describe('GBS grader — completeness', () => {
   it('marks a blank assessment incomplete and raises a data-completeness flag', () => {
     const r = calculateGbsGrade(createDefaultAssessment());
     expect(r.complete).toBe(false);
-    expect(r.gbsScore).toBe(0);
+    expect(r.gbsScore).toBeNull();
+    expect(r.riskBand).toBe('');
+    expect(r.recommendedManagement).toBe('');
+    expect(bandText(r)).toBe('Incomplete');
+    expect(r.flaggedIssues.some((f) => f.id === 'F-LOW-RISK-DISCHARGE-001')).toBe(false);
     expect(r.flaggedIssues.some((f) => f.id === 'F-INCOMPLETE-ASSESSMENT-001')).toBe(true);
+  });
+
+  it('gives no discharge advice while one parameter of a normal patient is missing', () => {
+    const d = allNormalPatient();
+    d.labs.haemoglobin = null;
+    const r = calculateGbsGrade(d);
+    expect(r.riskBand).toBe('');
+    expect(r.flaggedIssues.map((f) => f.id)).toEqual(['F-INCOMPLETE-ASSESSMENT-001']);
+  });
+
+  it('shows a high band as provisional when the answers so far already reach it', () => {
+    const d = createDefaultAssessment();
+    d.labs.haemoglobin = 92; // 6 whatever the sex
+    d.haemodynamics.systolicBloodPressure = 104; // 1
+    const r = calculateGbsGrade(d);
+    expect(r.gbsScore).toBeNull();
+    expect(r.minimumScore).toBe(7);
+    expect(r.riskBand).toBe('high');
+    expect(r.provisional).toBe(true);
+    expect(scoreText(r)).toBe('At least 7 of 23');
+    expect(r.flaggedIssues.some((f) => f.id === 'F-HIGH-SCORE-ADMIT-001')).toBe(true);
   });
 
   it('treats a fully-answered patient with unknown sex as incomplete', () => {

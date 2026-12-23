@@ -11,8 +11,9 @@ export type CareSetting =
 export type AtrialFibrillationType = 'paroxysmal' | 'persistent' | 'permanent' | 'flutter' | '';
 export type Sex = 'female' | 'male' | 'other' | '';
 export type YesNo = 'yes' | 'no' | '';
-export type RiskBand = 'low' | 'intermediate' | 'high';
-export type AnticoagulationRecommendation = 'none' | 'consider' | 'recommended';
+/** '' = withheld: not enough answers to rule out a higher band. */
+export type RiskBand = '' | 'low' | 'intermediate' | 'high';
+export type AnticoagulationRecommendation = '' | 'none' | 'consider' | 'recommended';
 export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — assessment context. */
@@ -117,9 +118,17 @@ export interface GradingResult {
   strokePoint: 0 | 2;
   vascularDiseasePoint: 0 | 1;
   sexPoint: 0 | 1;
-  cha2ds2VascScore: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+  /** Null until every criterion is answered. */
+  cha2ds2VascScore: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | null;
+  /** The total with every unanswered criterion counted as 0. */
+  minimumScore: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+  /** Every criterion is answered. */
+  complete: boolean;
+  /** Incomplete, but the answers so far already rule out a low band. */
+  provisional: boolean;
   riskBand: RiskBand;
-  annualStrokeRatePercent: number;
+  /** Null until the total is final. */
+  annualStrokeRatePercent: number | null;
   anticoagulationRecommendation: AnticoagulationRecommendation;
   firedCriteria: FiredCriterion[];
   flaggedIssues: FlaggedIssue[];

@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { ukmecCategory, calculateAge } from '#lib/engine/utils.js';
+import { ukmecCategory, ukmecShortLabel, overallStatus, calculateAge } from '#lib/engine/utils.js';
 import { methodLabels } from '#lib/engine/ukmec-rules.js';
 
 export function buildPdfDocument(
@@ -30,14 +30,17 @@ export function buildPdfDocument(
     content: [
       // Title & UKMEC Category
       {
-        text: `UKMEC Category ${result.overallHighestCategory}`,
+        text: ukmecShortLabel(result.overallHighestCategory, overallStatus(result)),
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: ukmecCategory(result.overallHighestCategory),
+        text:
+          result.overallHighestCategory === null
+            ? 'UKMEC questions are not all answered'
+            : ukmecCategory(result.overallHighestCategory),
         fontSize: 14,
         alignment: 'center',
         color: '#4b5563',
@@ -75,7 +78,7 @@ export function buildPdfDocument(
       {
         table: {
           headerRows: 1,
-          widths: ['*', 60, '*'],
+          widths: ['*', 110, '*'],
           body: [
             [
               { text: 'Method', bold: true, fontSize: 9 },
@@ -84,12 +87,19 @@ export function buildPdfDocument(
             ],
             ...result.ukmecResults.map((r) => [
               { text: r.methodLabel, fontSize: 9 },
-              { text: `UKMEC ${r.category}`, fontSize: 9, bold: true },
-              { text: ukmecCategory(r.category), fontSize: 9 }
+              { text: ukmecShortLabel(r.category, r.status), fontSize: 9, bold: true },
+              { text: r.category === null ? '' : ukmecCategory(r.category), fontSize: 9 }
             ])
           ]
         },
         layout: 'lightHorizontalLines',
+        margin: [0, 0, 0, 16] as [number, number, number, number]
+      },
+
+      {
+        text: 'Categories: FSRH UKMEC 2016, amended September 2019. UKMEC 2025 has since replaced it: check the current edition.',
+        fontSize: 8,
+        color: '#6b7280',
         margin: [0, 0, 0, 16] as [number, number, number, number]
       },
 

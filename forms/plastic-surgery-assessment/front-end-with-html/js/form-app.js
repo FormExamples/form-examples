@@ -1704,7 +1704,7 @@ function renderReport() {
   if (!out) return;
 
   const {
-    asaClass, woundClass, complexityScore, overallRisk,
+    asaClass, woundClass, complexityScore, overallRisk, provisional,
     firedRules, additionalFlags, timestamp
   } = lastResult;
 
@@ -1756,7 +1756,7 @@ function renderReport() {
 
       <h3>Overall Risk</h3>
       <p class="risk-summary">
-        <span class="risk-badge ${esc(riskLevelClass(overallRisk))}">${esc(riskLevelLabel(overallRisk))}</span>
+        <span class="risk-badge ${esc(riskLevelClass(overallRisk))}">${provisional ? 'At least ' : ''}${esc(riskLevelLabel(overallRisk))}</span>
       </p>
 
       <h3>Classifications</h3>

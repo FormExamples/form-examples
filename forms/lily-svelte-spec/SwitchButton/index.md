@@ -2,24 +2,20 @@
 
 A headless two-state toggle button rendered as `<button role="switch">` with `aria-checked`.
 
-Give the switch a `name` to include it in a form. The form sends its value only while the switch is on and enabled. Reset restores the initial checked state. Cancelling the reset leaves the switch unchanged.
-
 ## What it is
 
 A Svelte 5 headless component that renders `<button class="switch-button ..." type="button" role="switch">`. It binds `checked` two-way and toggles on click, plus handles Space explicitly (with `preventDefault`) so the page does not scroll.
 
 ## What it does
 
-- Renders a button with a hidden form input when given a name.
+- Renders a self-closing `<button>` (no children are rendered by the component).
 - Applies `role="switch"`, `aria-checked={checked}`, `aria-label={label}`, and `type="button"`.
 - Toggles `checked` on click (when not disabled).
 - Handles Space in a custom `onkeydown` to toggle `checked` (with `preventDefault`), preventing default scroll.
 - Forwards `disabled`.
 - Spreads `...restProps` onto the `<button>`.
 
-The switch has no visible text. Supply a visible label and style the switch in your theme.
-
-Click, Enter and Space call the supplied `onclick` handler before changing the bound state. Call `event.preventDefault()` to veto the change. Holding Space or Enter activates the control once.
+Because the component itself renders no children, it is a visually empty button - consumers must style it entirely via CSS (for example, `::before`/`::after` pseudo-elements).
 
 ## When to use it
 

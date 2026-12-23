@@ -1,8 +1,8 @@
-import { calculateHeartAge, estimateTenYearRisk } from './risk-grader.js';
+import { ageOutsideQrisk3, missingQrisk3Items } from './qrisk3-inputs.js';
 import { calculateBMI, calculateTcHdlRatio } from './types.js';
 
-// 13 additional clinical safety flags that are independent of the 20 HHC
-// rules. Mirrors `src/lib/engine/flagged-issues.ts` from the SvelteKit
+// 12 additional clinical safety flags that are independent of the HHC
+// findings. None gives statin advice. Mirrors `src/lib/engine/flagged-issues.ts` from the SvelteKit
 // reference. Each flag has a stable ID, a category, a human-readable
 // message, and a priority (high | medium | low). Flags are sorted by
 // priority before return so the most critical appear first.
@@ -23,16 +23,25 @@ function detectAdditionalFlags(data) {
   /** @type {AdditionalFlag[]} */
   const flags = [];
 
-  // FLAG-AGE-001: Age outside 25-84 validated range
-  if (data.demographicsEthnicity.age != null) {
-    if (data.demographicsEthnicity.age < 25 || data.demographicsEthnicity.age > 84) {
-      flags.push({
-        id: 'FLAG-AGE-001',
-        category: 'Eligibility',
-        message: 'Age outside validated range (25-84) - QRISK3 may not be applicable',
-        priority: 'high'
-      });
-    }
+  // FLAG-AGE-001: Age outside the range QRISK3 covers
+  if (ageOutsideQrisk3(data)) {
+    flags.push({
+      id: 'FLAG-AGE-001',
+      category: 'Eligibility',
+      message: 'Age outside 25-84 - QRISK3 is not valid for this patient',
+      priority: 'high'
+    });
+  }
+
+  // FLAG-INCOMPLETE-001: Unanswered inputs, for a patient QRISK3 may cover
+  const missing = missingQrisk3Items(data);
+  if (!ageOutsideQrisk3(data) && missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: `Still needed for QRISK3: ${missing.join(', ')}`,
+      priority: 'medium'
+    });
   }
 
   // FLAG-BP-001: Systolic >= 180
@@ -67,15 +76,15 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // FLAG-DM-001: Diabetes without statin
+  // FLAG-DM-001: Diabetes with no lipid-lowering medicine
   if (
     (data.medicalConditions.hasDiabetes === 'type1' || data.medicalConditions.hasDiabetes === 'type2') &&
-    data.cholesterol.onStatin !== 'yes'
+    data.cholesterol.onStatin === 'no'
   ) {
     flags.push({
       id: 'FLAG-DM-001',
       category: 'Diabetes',
-      message: 'Diabetes present without statin therapy - review lipid management',
+      message: 'Diabetes with no lipid-lowering medicine recorded - review lipid management',
       priority: 'medium'
     });
   }
@@ -132,30 +141,6 @@ function detectAdditionalFlags(data) {
       category: 'Alcohol',
       message: 'AUDIT score 16+ - harmful/dependent drinking, specialist referral',
       priority: 'high'
-    });
-  }
-
-  // FLAG-HEART-001: Heart age >= 15 years above chronological age
-  const tenYearRisk = estimateTenYearRisk(data);
-  const heartAge = calculateHeartAge(data, tenYearRisk);
-  if (heartAge != null && data.demographicsEthnicity.age != null) {
-    if (heartAge >= data.demographicsEthnicity.age + 15) {
-      flags.push({
-        id: 'FLAG-HEART-001',
-        category: 'Heart Age',
-        message: 'Heart age 15+ years above chronological age - significant excess risk',
-        priority: 'high'
-      });
-    }
-  }
-
-  // FLAG-MED-001: 10-year risk 10%+ without statin therapy
-  if (tenYearRisk >= 10 && data.cholesterol.onStatin !== 'yes') {
-    flags.push({
-      id: 'FLAG-MED-001',
-      category: 'Medication',
-      message: '10-year risk 10%+ without statin therapy - consider statin initiation per NICE',
-      priority: 'medium'
     });
   }
 

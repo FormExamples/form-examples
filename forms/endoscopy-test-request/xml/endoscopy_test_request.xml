@@ -38,6 +38,7 @@
 <egfr_ml_min>0.0</egfr_ml_min>
 <sleep_apnoea>true</sleep_apnoea>
 <neutropenia>true</neutropenia>
+<screen_complete>true</screen_complete>
 <asa_grade>I</asa_grade>
 <vcjd_risk>true</vcjd_risk>
 <cpe_carriage>true</cpe_carriage>

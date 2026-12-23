@@ -78,3 +78,36 @@ export function gradeCompleteness(r: AllergySkinResult): {
   const reportCompletenessPercent = Math.round((presentCount / sections.length) * 100);
   return { reportCompletenessPercent, firedRules };
 }
+
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems: { label: string; recorded: (r: AllergySkinResult) => boolean }[] = [
+  {
+    label: 'valid positive control',
+    recorded: (r) =>
+      ['patch-test', 'specific-ige-blood', 'drug-provocation-challenge'].includes(r.testType) ||
+      r.positiveControlValid
+  },
+  {
+    label: 'allergens tested or measurements',
+    recorded: (r) =>
+      r.allergensTested.trim() !== '' ||
+      r.whealSizes.trim() !== '' ||
+      r.specificIgeResults.trim() !== ''
+  },
+  {
+    label: 'interpretation',
+    recorded: (r) => r.interpretation.trim() !== ''
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/** Labels of the items still to be recorded before the report can support a normal result. */
+export function missingForConclusion(r: AllergySkinResult): string[] {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}

@@ -5,6 +5,7 @@ import {
   hasModerateValveDisease,
   hasSevereLvImpairment
 } from './utils';
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Detects safety-critical flags independently of the four axes. Flag
@@ -173,6 +174,19 @@ export function detectFlags(r: EchocardiogramResult): Flag[] {
       description:
         'A significant finding is present but no originating request reference is recorded.',
       suggestedAction: 'Link the report to the originating request to support discrepancy review.'
+    });
+  }
+
+  // ─── incomplete report: names what a normal result still needs ───
+  const missing = missingForConclusion(r);
+  if (missing.length > 0) {
+    flags.push({
+      flagId: 'F-INCOMPLETE-REPORT-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Report incomplete. Not recorded: ${missing.join('; ')}.`,
+      suggestedAction:
+        'Record the missing items. Until then a normal result is withheld, and any other result is provisional ("at least").'
     });
   }
 

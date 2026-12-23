@@ -3,7 +3,7 @@ import type { StepConfig, AssessmentData } from '#lib/engine/types.js';
 export const TOTAL_STEPS = 5;
 
 export const steps: StepConfig[] = [
-  { number: 1, title: 'Candidate Details', shortTitle: 'Candidate', section: 'candidateDetails' },
+  { number: 1, title: 'Candidate Details', shortTitle: 'Candidate', section: 'candidate' },
   {
     number: 2,
     title: 'Role-play 1 — Patient Interview',
@@ -20,13 +20,13 @@ export const steps: StepConfig[] = [
     number: 4,
     title: 'Linguistic Criteria Rating',
     shortTitle: 'Linguistic',
-    section: 'linguisticCriteria'
+    section: 'linguisticRolePlay1'
   },
   {
     number: 5,
     title: 'Clinical Communication & Overall Grade',
     shortTitle: 'Clinical',
-    section: 'clinicalCommunication'
+    section: 'clinicalIndicators'
   }
 ];
 

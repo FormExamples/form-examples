@@ -1,260 +1,98 @@
-// GOLD COPD staging rules.
-//
-// Each rule evaluates the assessment data and returns true if its condition
-// is present. The final GOLD stage is the maximum stage among all firing
-// rules; if no rules fire we default to GOLD I (mild).
-//
-// Mirrors `src/lib/engine/gold-rules.ts` from the SvelteKit reference.
-
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').GoldStage} GoldStage
- *
- * @typedef {Object} GoldRule
- * @property {string} id
- * @property {string} system
- * @property {string} description
- * @property {GoldStage} stage
- * @property {(d: AssessmentData) => boolean} evaluate
+ * GOLD grades and groups, from the GOLD report (Global Initiative for Chronic Obstructive
+ * Lung Disease). The grade comes only from post-bronchodilator spirometry: FEV1/FVC below
+ * 0.70, then FEV1 as a percentage of the predicted value. Symptoms, exacerbations, treatment
+ * and comorbidities never change the grade. Symptoms and exacerbations set the group; the
+ * rest raise flags (flagged-issues).
  */
-
-/** @type {GoldRule[]} */
-const goldRules = [
-  // ─── SPIROMETRY-BASED GOLD STAGING ──────────────────────────
+const FEV1_GRADES = [
   {
     id: 'GOLD-001',
-    system: 'Spirometry',
-    description: 'GOLD I - FEV1 >= 80% predicted (Mild)',
     stage: 1,
-    evaluate: (d) =>
-      d.spirometry.fev1PercentPredicted !== null &&
-      d.spirometry.fev1PercentPredicted >= 80 &&
-      d.spirometry.fev1FvcRatio !== null &&
-      d.spirometry.fev1FvcRatio < 0.7
+    from: 80,
+    description: 'FEV1/FVC < 0.70 and FEV1 >= 80% predicted (Mild)'
   },
   {
     id: 'GOLD-002',
-    system: 'Spirometry',
-    description: 'GOLD II - 50% <= FEV1 < 80% predicted (Moderate)',
     stage: 2,
-    evaluate: (d) =>
-      d.spirometry.fev1PercentPredicted !== null &&
-      d.spirometry.fev1PercentPredicted >= 50 &&
-      d.spirometry.fev1PercentPredicted < 80 &&
-      d.spirometry.fev1FvcRatio !== null &&
-      d.spirometry.fev1FvcRatio < 0.7
+    from: 50,
+    description: 'FEV1/FVC < 0.70 and FEV1 50-79% predicted (Moderate)'
   },
   {
     id: 'GOLD-003',
-    system: 'Spirometry',
-    description: 'GOLD III - 30% <= FEV1 < 50% predicted (Severe)',
     stage: 3,
-    evaluate: (d) =>
-      d.spirometry.fev1PercentPredicted !== null &&
-      d.spirometry.fev1PercentPredicted >= 30 &&
-      d.spirometry.fev1PercentPredicted < 50 &&
-      d.spirometry.fev1FvcRatio !== null &&
-      d.spirometry.fev1FvcRatio < 0.7
+    from: 30,
+    description: 'FEV1/FVC < 0.70 and FEV1 30-49% predicted (Severe)'
   },
   {
     id: 'GOLD-004',
-    system: 'Spirometry',
-    description: 'GOLD IV - FEV1 < 30% predicted (Very Severe)',
     stage: 4,
-    evaluate: (d) =>
-      d.spirometry.fev1PercentPredicted !== null &&
-      d.spirometry.fev1PercentPredicted < 30 &&
-      d.spirometry.fev1FvcRatio !== null &&
-      d.spirometry.fev1FvcRatio < 0.7
-  },
-
-  // ─── SYMPTOM SEVERITY ──────────────────────────────────────
-  {
-    id: 'SYM-001',
-    system: 'Symptoms',
-    description: 'High symptom burden (CAT >= 10)',
-    stage: 2,
-    evaluate: (d) =>
-      d.symptomAssessment.catScore !== null && d.symptomAssessment.catScore >= 10
-  },
-  {
-    id: 'SYM-002',
-    system: 'Symptoms',
-    description: 'Very high symptom burden (CAT >= 20)',
-    stage: 3,
-    evaluate: (d) =>
-      d.symptomAssessment.catScore !== null && d.symptomAssessment.catScore >= 20
-  },
-  {
-    id: 'SYM-003',
-    system: 'Symptoms',
-    description: 'Severe dyspnoea (mMRC >= 3)',
-    stage: 3,
-    evaluate: (d) =>
-      d.symptomAssessment.mmrcDyspnoea === '3' ||
-      d.symptomAssessment.mmrcDyspnoea === '4' ||
-      d.symptomAssessment.mmrcDyspnoea === '5'
-  },
-  {
-    id: 'SYM-004',
-    system: 'Symptoms',
-    description: 'Copious sputum production',
-    stage: 2,
-    evaluate: (d) => d.symptomAssessment.sputumProduction === 'copious'
-  },
-
-  // ─── EXACERBATION HISTORY ──────────────────────────────────
-  {
-    id: 'EX-001',
-    system: 'Exacerbations',
-    description: 'Frequent exacerbations (>= 2 per year)',
-    stage: 3,
-    evaluate: (d) =>
-      d.exacerbationHistory.exacerbationsPerYear !== null &&
-      d.exacerbationHistory.exacerbationsPerYear >= 2
-  },
-  {
-    id: 'EX-002',
-    system: 'Exacerbations',
-    description: 'Hospitalisation for exacerbation',
-    stage: 3,
-    evaluate: (d) =>
-      d.exacerbationHistory.hospitalizationsPerYear !== null &&
-      d.exacerbationHistory.hospitalizationsPerYear >= 1
-  },
-  {
-    id: 'EX-003',
-    system: 'Exacerbations',
-    description: 'ICU admission for exacerbation',
-    stage: 4,
-    evaluate: (d) =>
-      d.exacerbationHistory.icuAdmissions !== null &&
-      d.exacerbationHistory.icuAdmissions >= 1
-  },
-  {
-    id: 'EX-004',
-    system: 'Exacerbations',
-    description: 'History of intubation',
-    stage: 4,
-    evaluate: (d) => d.exacerbationHistory.intubationHistory === 'yes'
-  },
-
-  // ─── OXYGEN THERAPY / OCS ──────────────────────────────────
-  {
-    id: 'OX-001',
-    system: 'Medications',
-    description: 'On long-term oxygen therapy',
-    stage: 4,
-    evaluate: (d) => d.currentMedications.oxygenTherapy === 'yes'
-  },
-  {
-    id: 'OX-002',
-    system: 'Medications',
-    description: 'On oral corticosteroids',
-    stage: 3,
-    evaluate: (d) => d.currentMedications.oralCorticosteroids === 'yes'
-  },
-
-  // ─── SMOKING & EXPOSURES ───────────────────────────────────
-  {
-    id: 'SM-001',
-    system: 'Smoking',
-    description: 'Current smoker',
-    stage: 2,
-    evaluate: (d) => d.smokingExposures.smokingStatus === 'current'
-  },
-  {
-    id: 'SM-002',
-    system: 'Smoking',
-    description: 'Heavy smoking history (>= 40 pack-years)',
-    stage: 3,
-    evaluate: (d) =>
-      d.smokingExposures.packYears !== null && d.smokingExposures.packYears >= 40
-  },
-
-  // ─── FUNCTIONAL STATUS ─────────────────────────────────────
-  {
-    id: 'FS-001',
-    system: 'Functional Status',
-    description: 'Poor exercise tolerance (unable or light housework only)',
-    stage: 3,
-    evaluate: (d) =>
-      d.functionalStatus.exerciseTolerance === 'unable' ||
-      d.functionalStatus.exerciseTolerance === 'light-housework'
-  },
-  {
-    id: 'FS-002',
-    system: 'Functional Status',
-    description: 'Low 6MWT distance (< 250m)',
-    stage: 3,
-    evaluate: (d) =>
-      d.functionalStatus.sixMinuteWalkDistance !== null &&
-      d.functionalStatus.sixMinuteWalkDistance < 250
-  },
-  {
-    id: 'FS-003',
-    system: 'Functional Status',
-    description: 'Resting oxygen desaturation (SpO2 < 92%)',
-    stage: 4,
-    evaluate: (d) =>
-      d.functionalStatus.oxygenSaturationRest !== null &&
-      d.functionalStatus.oxygenSaturationRest < 92
-  },
-  {
-    id: 'FS-004',
-    system: 'Functional Status',
-    description: 'Exercise-induced desaturation (SpO2 < 88%)',
-    stage: 3,
-    evaluate: (d) =>
-      d.functionalStatus.oxygenSaturationExertion !== null &&
-      d.functionalStatus.oxygenSaturationExertion < 88
-  },
-
-  // ─── COMORBIDITIES ─────────────────────────────────────────
-  {
-    id: 'CM-001',
-    system: 'Comorbidities',
-    description: 'Cardiovascular comorbidity',
-    stage: 2,
-    evaluate: (d) => d.comorbidities.cardiovascularDisease === 'yes'
-  },
-  {
-    id: 'CM-002',
-    system: 'Comorbidities',
-    description: 'Lung cancer',
-    stage: 4,
-    evaluate: (d) => d.comorbidities.lungCancer === 'yes'
-  },
-  {
-    id: 'CM-003',
-    system: 'Comorbidities',
-    description: 'Diabetes',
-    stage: 2,
-    evaluate: (d) => d.comorbidities.diabetes === 'yes'
-  },
-  {
-    id: 'CM-004',
-    system: 'Comorbidities',
-    description: 'Depression',
-    stage: 2,
-    evaluate: (d) => d.comorbidities.depression === 'yes'
-  },
-
-  // ─── BMI ───────────────────────────────────────────────────
-  {
-    id: 'BMI-001',
-    system: 'Demographics',
-    description: 'BMI < 21 (underweight/cachexia)',
-    stage: 3,
-    evaluate: (d) => d.demographics.bmi !== null && d.demographics.bmi < 21
-  },
-  {
-    id: 'BMI-002',
-    system: 'Demographics',
-    description: 'BMI >= 35 (obese)',
-    stage: 2,
-    evaluate: (d) => d.demographics.bmi !== null && d.demographics.bmi >= 35
+    from: 0,
+    description: 'FEV1/FVC < 0.70 and FEV1 < 30% predicted (Very severe)'
   }
 ];
 
-export { goldRules };
+/**
+ * FEV1/FVC. Worked out from the two volumes when both are entered, because the stored ratio
+ * is rounded: 0.697 must not become 0.70.
+ */
+function airflowRatio(data) {
+  const { fev1, fvc, fev1FvcRatio } = data.spirometry;
+  if (fev1 !== null && fvc !== null && fvc > 0) return fev1 / fvc;
+  return fev1FvcRatio;
+}
+
+/** The GOLD grade, or the reason there is none. */
+function gradeSpirometry(data) {
+  const ratio = airflowRatio(data);
+  const fev1 = data.spirometry.fev1PercentPredicted;
+  if (ratio !== null && ratio >= 0.7) {
+    return { goldStatus: 'not-copd', goldStage: null, firedRules: [] };
+  }
+  if (ratio === null || fev1 === null) {
+    return { goldStatus: 'incomplete', goldStage: null, firedRules: [] };
+  }
+  const { id, stage, description } =
+    FEV1_GRADES.find((grade) => fev1 >= grade.from) ?? FEV1_GRADES[3];
+  return {
+    goldStatus: 'graded',
+    goldStage: stage,
+    firedRules: [{ id, system: 'Spirometry', description, stage }]
+  };
+}
+
+/**
+ * The GOLD group: E for two or more exacerbations or any admission; otherwise B for
+ * mMRC >= 2 or CAT >= 10, and A below both. Blank while the answers leave it open. The group
+ * describes confirmed COPD, so it is also blank without a GOLD grade.
+ */
+function abeGroup(data) {
+  if (gradeSpirometry(data).goldStatus !== 'graded') return '';
+  const { exacerbationsPerYear, hospitalizationsPerYear } = data.exacerbationHistory;
+  if ((exacerbationsPerYear ?? 0) >= 2 || (hospitalizationsPerYear ?? 0) >= 1) return 'E';
+  if (exacerbationsPerYear === null || hospitalizationsPerYear === null) return '';
+
+  const { catScore, mmrcDyspnoea } = data.symptomAssessment;
+  if ((catScore ?? 0) >= 10 || Number(mmrcDyspnoea) >= 2) return 'B';
+  return catScore === null && mmrcDyspnoea === '' ? '' : 'A';
+}
+
+/** The unanswered questions that hold back the grade or the group. */
+function missingItems(data) {
+  const { goldStatus } = gradeSpirometry(data);
+  if (goldStatus === 'not-copd') return [];
+  const missing = [];
+  if (airflowRatio(data) === null) missing.push('FEV1 and FVC (post-bronchodilator)');
+  if (data.spirometry.fev1PercentPredicted === null) missing.push('FEV1 % predicted');
+  if (goldStatus === 'graded' && abeGroup(data) !== '') return missing;
+
+  const { exacerbationsPerYear, hospitalizationsPerYear } = data.exacerbationHistory;
+  if ((exacerbationsPerYear ?? 0) >= 2 || (hospitalizationsPerYear ?? 0) >= 1) return missing;
+  if (exacerbationsPerYear === null) missing.push('exacerbations per year');
+  if (hospitalizationsPerYear === null) missing.push('hospital admissions per year');
+  const { catScore, mmrcDyspnoea } = data.symptomAssessment;
+  if (catScore === null && mmrcDyspnoea === '') missing.push('CAT score or mMRC grade');
+  return missing;
+}
+
+export { airflowRatio, gradeSpirometry, abeGroup, missingItems };

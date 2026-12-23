@@ -78,7 +78,7 @@
   <main class="mx-16 px-4 py-6">
     <!-- Overall concern banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskLevelColor(result.overallRisk)}">
-      <div class="text-3xl font-bold">{riskLevelLabel(result.overallRisk)}</div>
+      <div class="text-3xl font-bold">{riskLevelLabel(result.overallRisk, result.provisional)}</div>
       <div class="mt-2 text-sm">
         {result.answeredCount} of 35 items answered across seven HSE domains
       </div>
@@ -106,14 +106,15 @@
               <td class="py-2 pr-4 font-medium">{domainTitle(key)}</td>
               <td class="py-2 pr-4">{formatMean(r.mean)}</td>
               <td class="py-2 pr-4 text-base-content/60">{r.answeredCount}/{r.totalCount}</td>
-              <td class="py-2"><Badge risk={r.category} /></td>
+              <td class="py-2"><Badge risk={r.category} provisional={r.provisional} /></td>
             </tr>
           {/each}
         </tbody>
       </table>
       <p class="mt-3 text-xs text-base-content/60">
         A higher mean is more favourable (negatively-worded items are reverse-coded). Concern levels
-        are benchmarked against HSE percentile norms.
+        compare the mean with the 20th, 50th and 80th centiles of the HSE 2004 national survey. HSE
+        designed the tool for groups of staff, not to assess one person.
       </p>
     </div>
 

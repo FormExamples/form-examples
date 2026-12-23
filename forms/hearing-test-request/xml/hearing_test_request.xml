@@ -24,6 +24,7 @@
 <sudden_onset>true</sudden_onset>
 <ear_discharge>true</ear_discharge>
 <ototoxic_medication>true</ototoxic_medication>
+<screen_complete>true</screen_complete>
 <urgency>routine</urgency>
 <supervising_consultant></supervising_consultant>
 <requester_contact>07700900001</requester_contact>

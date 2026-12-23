@@ -3,7 +3,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { severityColor, severityLabel, calculateAge } from '#lib/engine/utils.js';
+  import { auditCText, severityColor, scoreText, calculateAge } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   const id = $derived(page.params.id ?? 'new');
@@ -70,15 +70,24 @@
     <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
       <div class="rounded-xl border-2 p-6 text-center {severityColor(result.phq9.severity)}">
         <div class="text-sm font-medium opacity-75">PHQ-9 Depression</div>
-        <div class="text-3xl font-bold">{result.phq9.score}/{result.phq9.maxScore}</div>
-        <div class="mt-1 text-sm">{severityLabel(result.phq9.severity)}</div>
+        <div class="text-3xl font-bold">{scoreText(result.phq9)}</div>
+        <div class="mt-1 text-sm">{result.phq9.label}</div>
+        <div class="text-xs">
+          Based on {result.phq9.answeredCount} of {result.phq9.itemCount} items answered.
+        </div>
       </div>
       <div class="rounded-xl border-2 p-6 text-center {severityColor(result.gad7.severity)}">
         <div class="text-sm font-medium opacity-75">GAD-7 Anxiety</div>
-        <div class="text-3xl font-bold">{result.gad7.score}/{result.gad7.maxScore}</div>
-        <div class="mt-1 text-sm">{severityLabel(result.gad7.severity)}</div>
+        <div class="text-3xl font-bold">{scoreText(result.gad7)}</div>
+        <div class="mt-1 text-sm">{result.gad7.label}</div>
+        <div class="text-xs">
+          Based on {result.gad7.answeredCount} of {result.gad7.itemCount} items answered.
+        </div>
       </div>
     </div>
+    <p class="mb-6 text-center text-sm">
+      AUDIT-C alcohol screen: {auditCText(result).score} ({auditCText(result).label})
+    </p>
 
     <!-- Timestamp -->
     <div class="mb-6 text-center text-sm text-base-content/60">

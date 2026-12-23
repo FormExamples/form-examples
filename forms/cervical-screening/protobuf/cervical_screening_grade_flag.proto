@@ -14,7 +14,8 @@ enum CervicalScreeningGradeFlagCategoryEnum {
   CATEGORY_PATIENT_OVERDUE = 5;  // patient-overdue
   CATEGORY_AGE_OUTSIDE_RANGE = 6;  // age-outside-range
   CATEGORY_INCOMPLETE = 7;  // incomplete
-  CATEGORY_OTHER = 8;  // other
+  CATEGORY_CYTOLOGY_OUTSTANDING = 8;  // cytology-outstanding
+  CATEGORY_OTHER = 9;  // other
 }
 
 enum CervicalScreeningGradeFlagPriorityEnum {

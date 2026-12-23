@@ -1,12 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateChildPughGrade } from '#lib/engine/child-pugh-grader.js';
-  import {
-    childPughClassColor,
-    childPughClassLabel,
-    surgicalRiskLabel,
-    formatScore
-  } from '#lib/engine/utils.js';
+  import { childPughClassColor, classText, prognosisText, scoreText } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -24,27 +19,25 @@
   <Field label="Live Child-Pugh score">
     <span class="inline-flex flex-wrap items-center gap-3">
       <strong class="text-lg text-base-content">
-        {formatScore(grade.childPughScore, grade.complete)}
+        {scoreText(grade)}
       </strong>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {childPughClassColor(
           grade.childPughClass
         )}"
       >
-        {childPughClassLabel(grade.childPughClass)}
+        {classText(grade)}
       </span>
       <span class="text-sm text-base-content/70">
-        ~1-year survival {grade.oneYearSurvival} · peri-operative risk {surgicalRiskLabel(
-          grade.surgicalRisk
-        )}
+        {prognosisText(grade)}
       </span>
     </span>
   </Field>
 
   {#if !grade.complete}
     <p class="hint">
-      The score is provisional — a Child-Pugh total is only valid once all five parameters have been
-      answered.
+      A Child-Pugh total is only valid once all five parameters have been answered. Until then a
+      Class A result is withheld.
     </p>
   {/if}
 

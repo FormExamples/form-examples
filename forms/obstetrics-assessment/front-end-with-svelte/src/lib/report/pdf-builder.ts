@@ -33,7 +33,7 @@ export function buildPdfDocument(
     content: [
       // Title & Risk Level
       {
-        text: `Overall Risk: ${riskLevelLabel(result.riskLevel)}`,
+        text: `Overall Risk: ${riskLevelLabel(result.riskLevel, result.provisional)}`,
         fontSize: 22,
         bold: true,
         alignment: 'center',
@@ -82,7 +82,7 @@ export function buildPdfDocument(
               ul: result.additionalFlags.map((f) => ({
                 text: `[${f.priority.toUpperCase()}] ${f.category}: ${f.message}`,
                 color:
-                  f.priority === 'urgent' || f.priority === 'high'
+                  f.priority === 'critical' || f.priority === 'high'
                     ? '#dc2626'
                     : f.priority === 'medium'
                       ? '#d97706'

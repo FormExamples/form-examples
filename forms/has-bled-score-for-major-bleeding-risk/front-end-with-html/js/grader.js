@@ -1,4 +1,4 @@
-import { hasBledRules } from './rules.js';
+import { hasBledRules, missingInputs } from './rules.js';
 
 // HAS-BLED grader. Pure functions: take an `AssessmentData` object, evaluate
 // the nine criterion rules in `hasBledRules`, award 0 or 1 point each, sum the
@@ -18,8 +18,9 @@ import { hasBledRules } from './rules.js';
 //   totalScore = sum (0..9)
 //   riskBand   = totalScore == 0 ? 'low' : totalScore <= 2 ? 'moderate' : 'high'
 //
-// A missing input contributes 0 points for that criterion (absent, not
-// positive); `flags.js` raises a data-completeness flag separately. The grader
+// An unanswered criterion scores 0 in `minimumScore`, the least severe result
+// still possible. The total is null and a low band is withheld ('') until all
+// nine are answered. The grader
 // also summarises the *modifiable* bleeding-risk factors present — the point of
 // HAS-BLED is to surface correctable factors rather than gate anticoagulation.
 
@@ -97,7 +98,8 @@ function summariseModifiableFactors(data) {
  * @returns {{ hypertensionPoints: 0|1, renalPoints: 0|1, liverPoints: 0|1,
  *             strokePoints: 0|1, bleedingPoints: 0|1, labileInrPoints: 0|1,
  *             elderlyPoints: 0|1, drugsPoints: 0|1, alcoholPoints: 0|1,
- *             totalScore: number, riskBand: RiskBand, modifiableFactors: string,
+ *             totalScore: number | null, minimumScore: number,
+ *             complete: boolean, provisional: boolean, riskBand: RiskBand, modifiableFactors: string,
  *             firedCriteria: FiredCriterion[] }}
  */
 function calculateHasBledGrade(data) {
@@ -115,28 +117,37 @@ function calculateHasBledGrade(data) {
   const drugsPoints = has('drugs') ? 1 : 0;
   const alcoholPoints = has('alcohol') ? 1 : 0;
 
-  const totalScore =
+  const minimumScore =
     hypertensionPoints + renalPoints + liverPoints + strokePoints +
     bleedingPoints + labileInrPoints + elderlyPoints + drugsPoints +
     alcoholPoints;
 
-  const riskBand = deriveRiskBand(totalScore);
+  const complete = missingInputs(data).length === 0;
+  const totalScore = complete ? minimumScore : null;
+  const minimumBand = deriveRiskBand(minimumScore);
+  // An unanswered criterion scores 0 above, so a low band is not yet certain.
+  const riskBand = !complete && minimumBand === 'low' ? '' : minimumBand;
+  const provisional = !complete && riskBand !== '';
   const modifiableFactors = summariseModifiableFactors(data);
 
   // Record the derived risk-band decision as a `band` audit row, mirroring the
   // grade_rule table's `band` criterion.
-  firedCriteria.push({
-    id: 'R-BAND-01',
-    criterion: 'band',
-    points: 0,
-    category: 'risk-band',
-    description:
-      totalScore >= 3
-        ? 'HAS-BLED >= 3 — higher estimated risk of major bleeding; high risk band'
-        : totalScore >= 1
-        ? 'HAS-BLED 1-2 — moderate estimated bleeding risk; moderate risk band'
-        : 'HAS-BLED 0 — low estimated bleeding risk; low risk band'
-  });
+  if (riskBand !== '') {
+    firedCriteria.push({
+      id: 'R-BAND-01',
+      criterion: 'band',
+      points: 0,
+      category: 'risk-band',
+      description:
+        riskBand === 'high'
+          ? 'HAS-BLED >= 3 — higher estimated risk of major bleeding; high risk band'
+          : riskBand === 'moderate'
+            ? (provisional
+                ? 'HAS-BLED 1 or more — at least moderate estimated bleeding risk; moderate risk band'
+                : 'HAS-BLED 1-2 — moderate estimated bleeding risk; moderate risk band')
+            : 'HAS-BLED 0 — low estimated bleeding risk; low risk band'
+    });
+  }
 
   return {
     hypertensionPoints,
@@ -149,6 +160,9 @@ function calculateHasBledGrade(data) {
     drugsPoints,
     alcoholPoints,
     totalScore,
+    minimumScore,
+    complete,
+    provisional,
     riskBand,
     modifiableFactors,
     firedCriteria

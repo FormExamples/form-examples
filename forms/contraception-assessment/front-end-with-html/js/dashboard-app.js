@@ -65,7 +65,7 @@ function esc(s) {
 }
 
 function ukmecClass(category) {
-  return 'ukmec-' + String(category);
+  return category == null ? '' : 'ukmec-' + String(category);
 }
 
 function reviewClass(label) {
@@ -205,7 +205,7 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="ukmec-badge ${ukmecClass(row.ukmecCategory)}">Cat. ${esc(row.ukmecCategory)}</span></td>
+      <td><span class="ukmec-badge ${ukmecClass(row.ukmecCategory)}">${row.ukmecCategory == null ? 'Incomplete' : `Cat. ${esc(row.ukmecCategory)}`}</span></td>
       <td class="method-cell">${esc(row.preferredMethod)}</td>
       <td class="method-cell">${esc(row.currentMethod)}</td>
       <td><span class="review-badge ${reviewClass(row.reviewStatus)}">${esc(row.reviewStatus)}</span></td>

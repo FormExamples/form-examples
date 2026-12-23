@@ -133,10 +133,12 @@
 
 /**
  * @typedef {Object} DomainResult
- * @property {number | null} mean         Mean of all answered, reverse-coded items in the domain (1.00-5.00).
+ * @property {number | null} mean         Mean of the reverse-coded items (1.00-5.00); null until all are answered.
+ * @property {number} meanHighestPossible The mean if every unanswered item had the best answer.
  * @property {number} answeredCount       Items answered in this domain.
  * @property {number} totalCount          Total items in this domain.
  * @property {RiskLevel} category         Concern category derived from mean against HSE benchmarks.
+ * @property {boolean} provisional        The category is a minimum, because items are unanswered.
  */
 
 /**
@@ -172,6 +174,7 @@
  * @typedef {Object} GradingResult
  * @property {DomainResults} domains
  * @property {RiskLevel} overallRisk     Worst (highest concern) of the seven domain categories.
+ * @property {boolean} provisional       The overall risk is a minimum, because items are unanswered.
  * @property {number} answeredCount      Total items answered across all domains (max 35).
  * @property {FiredItem[]} firedRules    Per-item audit trail.
  * @property {AdditionalFlag[]} additionalFlags
@@ -222,16 +225,28 @@ function emptyAssessment() {
 }
 
 /**
- * Friendly label for a RiskLevel.
- * @param {RiskLevel} level
+ * Label for a concern level. A provisional level is a minimum, because items are
+ * unanswered; an empty one is withheld for the same reason.
  */
-function riskLevelLabel(level) {
+function riskLevelLabel(level, provisional = false) {
+  const name = riskLevelShortLabel(level);
+  if (level === '') return name;
+  return `${provisional ? `At least ${name.toLowerCase()}` : name.charAt(0) + name.slice(1).toLowerCase()} concern`;
+}
+
+/** Short label for compact contexts (dashboard cells, badges). */
+function riskLevelShortLabel(level) {
   switch (level) {
-    case 'low': return 'Low concern';
-    case 'moderate': return 'Moderate concern';
-    case 'high': return 'High concern';
-    case 'very-high': return 'Very high concern';
-    default: return 'Unknown';
+    case 'low':
+      return 'Low';
+    case 'moderate':
+      return 'Moderate';
+    case 'high':
+      return 'High';
+    case 'very-high':
+      return 'Very High';
+    default:
+      return 'Incomplete';
   }
 }
 

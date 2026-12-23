@@ -26,7 +26,7 @@ Generated artefacts (`xml`, `fhir`, `protobuf`, `openapi`, the Axum setup script
 
 ## Scoring system
 
-- **Instrument**: NHS England Annual Health Check + Adaptive Behaviour Scale
+- **Instrument**: NHS England Annual Health Check, with the form's own ten-item adaptive-functioning rating
 - **Range**: Mild / Moderate / Severe / Profound
 - **Engine files**: `types.ts`, `ld-grader.ts`, `rules.ts`, `flagged-issues.ts`, `utils.ts`
 - **Test file**: `ld-grader.test.ts`

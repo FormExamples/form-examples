@@ -107,6 +107,7 @@
       },
       "expected": {
         "hearingGrade": "normal",
+        "provisional": false,
         "firedRules": [],
         "ptaGrade": "normal",
         "rightGrade": "normal",
@@ -214,6 +215,7 @@
       },
       "expected": {
         "hearingGrade": "moderate",
+        "provisional": false,
         "firedRules": [
           {
             "id": "PTA-R-002",
@@ -341,6 +343,7 @@
       },
       "expected": {
         "hearingGrade": "severe",
+        "provisional": false,
         "firedRules": [
           {
             "id": "PTA-R-003",
@@ -359,6 +362,249 @@
         "rightGrade": "severe",
         "leftGrade": "severe",
         "additionalFlags": []
+      }
+    },
+    {
+      "name": "one-ear-unmeasured",
+      "description": "Right-ear average missing, left ear moderate: the grade is at least moderate and the missing ear is flagged.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "male"
+        },
+        "chiefComplaint": {
+          "primaryConcern": "difficulty hearing conversation",
+          "affectedEar": "both",
+          "onset": "",
+          "duration": "",
+          "progression": ""
+        },
+        "hearingHistory": {
+          "noiseExposure": "yes",
+          "occupationalNoise": "yes",
+          "occupationalNoiseDetails": "",
+          "recreationalNoise": "",
+          "recreationalNoiseDetails": "",
+          "previousHearingTests": "",
+          "previousTestDetails": "",
+          "hearingAidUse": "",
+          "hearingAidDetails": ""
+        },
+        "audiometricResults": {
+          "pureToneAverageRight": null,
+          "pureToneAverageLeft": 45,
+          "airConductionRight": "",
+          "airConductionLeft": "",
+          "boneConductionRight": "",
+          "boneConductionLeft": "",
+          "airBoneGapRight": null,
+          "airBoneGapLeft": null,
+          "speechRecognitionThresholdRight": null,
+          "speechRecognitionThresholdLeft": null,
+          "wordRecognitionScoreRight": null,
+          "wordRecognitionScoreLeft": null,
+          "hearingLossType": "sensorineural"
+        },
+        "tinnitusAssessment": {
+          "presence": "",
+          "affectedEar": "",
+          "character": "",
+          "severity": "",
+          "duration": "",
+          "impactOnDailyLife": "",
+          "tinnitusHandicapInventoryScore": null
+        },
+        "vestibularSymptoms": {
+          "vertigo": "",
+          "vertigoDetails": "",
+          "dizziness": "",
+          "balanceProblems": "",
+          "dixHallpike": "",
+          "nystagmus": "",
+          "fallsHistory": "",
+          "fallsFrequency": ""
+        },
+        "otoscopicFindings": {
+          "earCanalRight": "",
+          "earCanalLeft": "",
+          "tympanicMembraneRight": "",
+          "tympanicMembraneLeft": "",
+          "middleEarRight": "",
+          "middleEarLeft": "",
+          "earWaxRight": "",
+          "earWaxLeft": "",
+          "dischargeRight": "",
+          "dischargeLeft": "",
+          "previousSurgery": "",
+          "previousSurgeryDetails": ""
+        },
+        "medicalHistory": {
+          "ototoxicMedications": "",
+          "ototoxicMedicationDetails": "",
+          "autoimmune": "",
+          "autoimmuneDetails": "",
+          "menieres": "",
+          "otosclerosis": "",
+          "acousticNeuroma": "",
+          "infections": "",
+          "infectionDetails": ""
+        },
+        "functionalCommunication": {
+          "communicationDifficulties": "",
+          "communicationDetails": "",
+          "hearingAidCandidacy": "",
+          "assistiveDeviceNeeds": "",
+          "assistiveDeviceDetails": "",
+          "workImpact": "",
+          "socialImpact": "",
+          "hhieScore": null
+        }
+      },
+      "expected": {
+        "hearingGrade": "moderate",
+        "provisional": true,
+        "firedRules": [
+          {
+            "id": "PTA-L-002",
+            "system": "Audiometric",
+            "description": "Left ear moderate hearing loss (PTA 41-60 dB HL)",
+            "grade": "moderate"
+          }
+        ],
+        "ptaGrade": "moderate",
+        "rightGrade": "",
+        "leftGrade": "moderate",
+        "additionalFlags": [
+          {
+            "id": "FLAG-NOISE-001",
+            "category": "Prevention",
+            "message": "Occupational noise exposure - recommend hearing protection and monitoring",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Assessment incomplete - not answered: pure tone average, right ear",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "one-ear-unmeasured-other-normal",
+      "description": "Right-ear average missing, left ear normal: the grade is withheld.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female"
+        },
+        "chiefComplaint": {
+          "primaryConcern": "routine hearing check",
+          "affectedEar": "both",
+          "onset": "",
+          "duration": "",
+          "progression": ""
+        },
+        "hearingHistory": {
+          "noiseExposure": "",
+          "occupationalNoise": "",
+          "occupationalNoiseDetails": "",
+          "recreationalNoise": "",
+          "recreationalNoiseDetails": "",
+          "previousHearingTests": "",
+          "previousTestDetails": "",
+          "hearingAidUse": "",
+          "hearingAidDetails": ""
+        },
+        "audiometricResults": {
+          "pureToneAverageRight": null,
+          "pureToneAverageLeft": 20,
+          "airConductionRight": "",
+          "airConductionLeft": "",
+          "boneConductionRight": "",
+          "boneConductionLeft": "",
+          "airBoneGapRight": null,
+          "airBoneGapLeft": null,
+          "speechRecognitionThresholdRight": null,
+          "speechRecognitionThresholdLeft": null,
+          "wordRecognitionScoreRight": null,
+          "wordRecognitionScoreLeft": null,
+          "hearingLossType": "none"
+        },
+        "tinnitusAssessment": {
+          "presence": "",
+          "affectedEar": "",
+          "character": "",
+          "severity": "",
+          "duration": "",
+          "impactOnDailyLife": "",
+          "tinnitusHandicapInventoryScore": null
+        },
+        "vestibularSymptoms": {
+          "vertigo": "",
+          "vertigoDetails": "",
+          "dizziness": "",
+          "balanceProblems": "",
+          "dixHallpike": "",
+          "nystagmus": "",
+          "fallsHistory": "",
+          "fallsFrequency": ""
+        },
+        "otoscopicFindings": {
+          "earCanalRight": "",
+          "earCanalLeft": "",
+          "tympanicMembraneRight": "",
+          "tympanicMembraneLeft": "",
+          "middleEarRight": "",
+          "middleEarLeft": "",
+          "earWaxRight": "",
+          "earWaxLeft": "",
+          "dischargeRight": "",
+          "dischargeLeft": "",
+          "previousSurgery": "",
+          "previousSurgeryDetails": ""
+        },
+        "medicalHistory": {
+          "ototoxicMedications": "",
+          "ototoxicMedicationDetails": "",
+          "autoimmune": "",
+          "autoimmuneDetails": "",
+          "menieres": "",
+          "otosclerosis": "",
+          "acousticNeuroma": "",
+          "infections": "",
+          "infectionDetails": ""
+        },
+        "functionalCommunication": {
+          "communicationDifficulties": "",
+          "communicationDetails": "",
+          "hearingAidCandidacy": "",
+          "assistiveDeviceNeeds": "",
+          "assistiveDeviceDetails": "",
+          "workImpact": "",
+          "socialImpact": "",
+          "hhieScore": null
+        }
+      },
+      "expected": {
+        "hearingGrade": "",
+        "provisional": false,
+        "firedRules": [],
+        "ptaGrade": "",
+        "rightGrade": "",
+        "leftGrade": "normal",
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Assessment incomplete - not answered: pure tone average, right ear",
+            "priority": "low"
+          }
+        ]
       }
     }
   ]

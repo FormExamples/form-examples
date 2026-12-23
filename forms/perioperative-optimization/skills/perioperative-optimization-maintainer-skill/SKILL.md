@@ -34,9 +34,10 @@ Generated artefacts (`xml`, `fhir`, `protobuf`, `openapi`, the Axum setup script
     weeksToSurgery: number | null;
     domains: DomainResult[];          // one per domain, in DOMAIN_ORDER
     computedReadiness: 'ready' | 'optimization-in-progress'
-                     | 'optimization-required' | 'defer-surgery';
+                     | 'optimization-required' | 'defer-surgery' | '';
     finalReadiness: 'ready' | 'optimization-in-progress'
-                  | 'optimization-required' | 'defer-surgery';
+                  | 'optimization-required' | 'defer-surgery' | '';
+    provisional: boolean;             // a domain is not assessed
     overrideReason: string;
     gateDecision: GateDecision;
     mustScore: number | null;         // 0..6
@@ -52,7 +53,8 @@ Generated artefacts (`xml`, `fhir`, `protobuf`, `openapi`, the Axum setup script
   interface DomainResult {
     domain: DomainKey;
     status: 'optimized' | 'in-progress' | 'action-required'
-          | 'insufficient-time' | 'not-applicable';
+          | 'insufficient-time' | 'not-applicable'
+          | '';                       // not assessed: spec/index.md §4
     triggered: boolean;
     leadTimeWeeks: number;
     weeksShortfall: number | null;    // positive when time is short

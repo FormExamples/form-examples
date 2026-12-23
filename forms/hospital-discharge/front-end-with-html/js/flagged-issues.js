@@ -24,7 +24,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-MEDS-001',
       category: 'Discharge Medications',
       message: 'Medication reconciliation NOT completed - high risk of medication error on discharge.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -33,7 +33,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-MEDS-002',
       category: 'Discharge Medications',
       message: 'Allergies NOT reviewed - serious safety concern.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -156,7 +156,7 @@ function detectAdditionalFlags(data) {
           id: 'FLAG-DATE-001',
           category: 'Admission Summary',
           message: 'Discharge date is before admission date.',
-          priority: 'urgent'
+          priority: 'critical'
         });
       } else {
         const days = Math.round((d - a) / (1000 * 60 * 60 * 24));
@@ -188,7 +188,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-ACK-001',
       category: 'Patient Acknowledgement',
       message: 'Patient does NOT confirm understanding of discharge plan.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -229,8 +229,8 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // Sort: critical > high > medium > low
+  const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

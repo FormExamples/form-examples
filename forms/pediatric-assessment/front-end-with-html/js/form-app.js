@@ -1277,7 +1277,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { overallResult, domainResults, firedRules, additionalFlags, timestamp } = lastResult;
+  const { overallResult, provisional, domainResults, firedRules, additionalFlags, timestamp } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1304,7 +1304,7 @@ function renderReport() {
   `).join('');
 
   const firedRows = firedRules.length === 0
-    ? `<p class="muted">No screening rules fired — no concerns identified.</p>`
+    ? `<p class="muted">No screening rules fired.</p>`
     : `
       <table class="subscales">
         <thead>
@@ -1347,7 +1347,7 @@ function renderReport() {
 
     <h3>Developmental Screen</h3>
     <p class="screen-summary">
-      <span class="screen-badge ${devScreenClass(overallResult)}">${esc(devScreenLabel(overallResult))}</span>
+      <span class="screen-badge ${devScreenClass(overallResult)}">${provisional ? 'At least ' : ''}${esc(devScreenLabel(overallResult))}</span>
     </p>
 
     <h3>Domain Results</h3>
@@ -1383,6 +1383,7 @@ function submitForm() {
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
     overallResult: screen.overallResult,
+    provisional: screen.provisional,
     domainResults: screen.domainResults,
     firedRules: screen.firedRules,
     additionalFlags,

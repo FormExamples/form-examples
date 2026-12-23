@@ -87,6 +87,8 @@ function isNegativeResult(r) {
  * - abnormal: a positive carrier status, or a secondary / incidental finding.
  * - inconclusive: a variant of uncertain significance (VUS).
  * - normal: a negative / benign result, or no clinically significant variant.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * Returns the classification plus the audit-trail rules that fired.
  *
@@ -141,22 +143,25 @@ function classifyResult(r) {
     return { resultClassification: 'inconclusive', firedRules };
   }
 
-  if (isNegativeResult(r)) {
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
     firedRules.push({
-      ruleId: 'R-CLASS-NORMAL-01',
+      ruleId: 'R-CLASS-INCOMPLETE-01',
       axis: 'classification',
-      category: 'no-significant-variant',
+      category: 'incomplete-report',
       description:
-        'A negative / benign result with no clinically significant variant; classified as normal.'
+        'No abnormality is recorded, but the report is incomplete; result classification withheld.'
     });
-    return { resultClassification: 'normal', firedRules };
+    return { resultClassification: '', firedRules };
   }
 
+  // A variant classification is recorded, and it is not one of those above: a negative result.
   firedRules.push({
-    ruleId: 'R-CLASS-NORMAL-02',
+    ruleId: 'R-CLASS-NORMAL-01',
     axis: 'classification',
-    category: 'no-abnormal-finding',
-    description: 'No actionable variant or finding recorded; classified as normal.'
+    category: 'no-significant-variant',
+    description:
+      'A negative / benign result with no clinically significant variant; classified as normal.'
   });
   return { resultClassification: 'normal', firedRules };
 }
@@ -258,6 +263,22 @@ function gradeSeverity(r, classification) {
     return {
       abnormalitySeverity: 'none',
       reportingCategory: explicit || 'indeterminate',
+      firedRules
+    };
+  }
+
+  // No finding grades the severity, but the report is incomplete: "none" is not yet known.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-SEV-INCOMPLETE-01',
+      axis: 'severity',
+      category: 'incomplete-report',
+      description:
+        'No finding that grades severity is recorded, but the report is incomplete; severity withheld.'
+    });
+    return {
+      abnormalitySeverity: '',
+      reportingCategory: r.reportingCategory.trim(),
       firedRules
     };
   }
@@ -457,6 +478,18 @@ function gradeFollowUp(r, classification, severity) {
     };
   }
 
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-FU-INCOMPLETE-01',
+      axis: 'follow-up',
+      category: 'incomplete-report',
+      description:
+        'No escalation rule fired, but the report is incomplete; follow-up advice withheld.'
+    });
+    return { followUpUrgency: '', targetTimeframe: '', recommendedAction: '', firedRules };
+  }
+
   // ─── routine: least-urgent band, no rule fired ───
   firedRules.push({
     ruleId: 'R-FU-ROUTINE-01',
@@ -472,4 +505,35 @@ function gradeFollowUp(r, classification, severity) {
   };
 }
 
-export { hasActionableFinding, hasPathogenicVariant, hasVus, isNegativeResult, classifyResult, gradeSeverity, gradeCompleteness, gradeFollowUp };
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems = [
+  {
+    label: 'genes tested',
+    recorded: (r) => r.genesTested.trim() !== ''
+  },
+  {
+    label: 'variant classification',
+    recorded: (r) => r.variantClassification !== '' || r.noClinicallySignificantVariant
+  },
+  {
+    label: 'interpretation',
+    recorded: (r) => r.interpretation.trim() !== ''
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/**
+ * Labels of the items still to be recorded before the report can support a normal result.
+ * @returns {string[]}
+ */
+function missingForConclusion(r) {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}
+
+export { hasActionableFinding, hasPathogenicVariant, hasVus, isNegativeResult, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

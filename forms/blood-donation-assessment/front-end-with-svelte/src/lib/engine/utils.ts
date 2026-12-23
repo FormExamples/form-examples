@@ -24,7 +24,7 @@ export function eligibilityLabel(status: EligibilityStatus): string {
     case 'permanently-deferred':
       return 'Permanently Deferred';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
@@ -38,7 +38,7 @@ export function eligibilityShortLabel(status: EligibilityStatus): string {
     case 'permanently-deferred':
       return 'Perm. Deferred';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
@@ -57,9 +57,9 @@ export function eligibilityColor(status: EligibilityStatus): string {
 }
 
 /** Lily token colour triple for a flag priority. */
-export function priorityColor(priority: 'urgent' | 'high' | 'medium' | 'low'): string {
+export function priorityColor(priority: 'critical' | 'high' | 'medium' | 'low'): string {
   switch (priority) {
-    case 'urgent':
+    case 'critical':
       return 'bg-error text-error-content border-error';
     case 'high':
       return 'bg-warning text-warning-content border-warning';

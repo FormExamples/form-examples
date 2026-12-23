@@ -16,6 +16,13 @@ Cardiovascular evaluation using CCS Angina Classification and NYHA Heart Failure
   - NYHA III: Marked limitation; comfortable only at rest
   - NYHA IV: Unable to carry on any physical activity without discomfort
 
+## Overall risk
+
+The form also gives an overall risk (low, moderate, high or critical), set by
+the most serious finding. This is the form's own rule, not a published score;
+see [`spec/index.md`](spec/index.md) §3. While an unanswered item could still
+raise it, a low risk is shown as "Incomplete" and a higher one as "at least".
+
 ## Steps
 
 | #   | Step                    |

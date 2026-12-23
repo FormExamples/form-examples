@@ -47,26 +47,27 @@ Rosenthal, 1989):
 - **Verbally agitated behaviour** — complaining, repetitive questions,
   constant requests, screaming, negativism.
 
-### Severity bands
+### Bands
 
-The form uses the following CMAI bands, consistent with frequency
-groupings used in the dementia care literature:
+The form groups the CMAI total as follows:
 
 | Total       | Band                                                          |
 | ----------- | ------------------------------------------------------------- |
-| 29–45       | Mild — occasional restlessness, redirectable                  |
-| 46–75       | Moderate — daily episodes, requires intervention              |
-| 76–120      | Severe — aggressive behaviour, safety risk                    |
-| > 120       | Critical — self-harm or harm-to-others risk, constant supervision |
+| 29–45       | Mild                                                          |
+| 46–75       | Moderate                                                      |
+| 76–120      | Severe                                                        |
+| > 120       | Critical                                                      |
 
-These bands are descriptive cut-points used in this form; the original
-CMAI does not specify normative severity bands. Clinical judgement
+These bands are this form's own grouping; the original CMAI does not specify
+severity bands, and a total does not show which behaviours occur. A total is
+given only when all 29 items are rated. Clinical judgement
 remains paramount.
 
 ## NPI scoring
 
 NPI rates 12 neuropsychiatric domains. Each domain has a screening
-question; if the symptom is present, the caregiver rates:
+question. If the answer is no, the domain scores 0. If the symptom is
+present, the caregiver rates:
 
 - **Frequency** 1–4 (occasionally / often / frequently / very frequently).
 - **Severity** 1–3 (mild / moderate / marked).
@@ -111,11 +112,8 @@ the following morning.
 
 The grading engine produces:
 
-- `cmaiTotal`, `cmaiBand`.
-- `cmaiAggressive`, `cmaiNonAggressive`, `cmaiVerbal` — category sub-scores.
-- `npiTotal`, `npiDomainScores` (12 domains).
-- `caregiverDistress` — sum of NPI distress sub-scores.
-- `sundowningPattern` — temporal characterization.
+- `cmaiScore`, `severity` (the CMAI band), `provisional`.
+- `npiScore`, `npiPerDomain` (12 domains).
 - Flagged issues — see safety-case-notes.md.
 
 ## Important limitations

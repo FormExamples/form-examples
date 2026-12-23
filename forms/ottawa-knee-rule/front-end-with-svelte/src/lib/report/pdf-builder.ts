@@ -1,7 +1,10 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
+  criterionStateLabel,
   decisionLabel,
+  decisionReason,
+  recommendedAction,
   priorityLabel,
   careSettingLabel,
   clinicianRoleLabel,
@@ -15,32 +18,32 @@ export function buildPdfDocument(
   data: AssessmentData,
   result: GradingResult
 ): TDocumentDefinitions {
-  const ageAtLeast55 = data.age.ageYears != null && data.age.ageYears >= 55;
+  const action = recommendedAction(result.decision);
   const criteriaRows: [string, string, string][] = [
     [
       '1. Age 55 years or older',
       data.age.ageYears != null ? String(data.age.ageYears) : 'Not recorded',
-      ageAtLeast55 ? 'Present' : 'Absent'
+      criterionStateLabel(result.ageCriterion)
     ],
     [
       '2. Isolated patellar tenderness',
       `Patellar ${yesNoLabel(data.tenderness.patellarTenderness)} / other bony ${yesNoLabel(data.tenderness.otherBonyTenderness)}`,
-      result.isolatedPatellarCriterion ? 'Present' : 'Absent'
+      criterionStateLabel(result.isolatedPatellarCriterion)
     ],
     [
       '3. Fibular head tenderness',
       yesNoLabel(data.tenderness.fibularHeadTenderness),
-      result.fibularHeadCriterion ? 'Present' : 'Absent'
+      criterionStateLabel(result.fibularHeadCriterion)
     ],
     [
       '4. Unable to flex the knee to 90 degrees',
       yesNoLabel(data.flexion.unableToFlex90),
-      result.flexionCriterion ? 'Present' : 'Absent'
+      criterionStateLabel(result.flexionCriterion)
     ],
     [
       '5. Unable to bear weight (four steps)',
       yesNoLabel(data.weightBearing.unableToBearWeight),
-      result.weightBearingCriterion ? 'Present' : 'Absent'
+      criterionStateLabel(result.weightBearingCriterion)
     ]
   ];
 
@@ -71,13 +74,17 @@ export function buildPdfDocument(
         margin: [0, 0, 0, 4]
       },
       {
-        text: result.xrayIndicated
-          ? 'One or more Ottawa Knee Rule criteria are present (ANY-of).'
-          : 'All five Ottawa Knee Rule criteria are absent.',
+        text: decisionReason(result.decision),
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
         margin: [0, 0, 0, 20] as [number, number, number, number]
+      },
+
+      sectionHeader('Recommended action'),
+      {
+        text: [{ text: `${action.lead} `, bold: true }, { text: action.text }],
+        margin: [0, 0, 0, 16] as [number, number, number, number]
       },
 
       sectionHeader('Assessment context'),

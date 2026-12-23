@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:national-early-warning-score-2",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:national-early-warning-score-2",
                   "code": "name",
                   "display": "Name"
                 }
@@ -259,7 +247,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "National Early Warning Score 2 grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Aggregate Score: 5; Respiratory Rate Score: 5; Spo2 Score: 5; Oxygen Score: 5; Blood Pressure Score: 5; Pulse Score: 5; Consciousness Score: 5; Temperature Score: 5; Any Single Parameter Three: yes; Risk Band: low; Monitoring Frequency: twice daily; Recommendation: Example text."
+        "summary": "Aggregate Score: 5; Respiratory Rate Score: 5; Spo2 Score: 5; Oxygen Score: 5; Blood Pressure Score: 5; Pulse Score: 5; Consciousness Score: 5; Temperature Score: 5; Any Single Parameter Three: yes; Risk Band: low; Monitoring Frequency: twice daily; Recommendation: Example text."
       }
     },
     {

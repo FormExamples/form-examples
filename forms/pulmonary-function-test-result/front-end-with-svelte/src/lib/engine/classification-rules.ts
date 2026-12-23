@@ -1,5 +1,6 @@
 import type { PulmonaryFunctionResult, ResultClassification, FiredRule } from './types';
 import { hasCriticalFinding, hasAnyAbnormalFinding, isNormalStudy } from './utils';
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Axis A — result classification.
@@ -11,6 +12,8 @@ import { hasCriticalFinding, hasAnyAbnormalFinding, isNormalStudy } from './util
  *   confident impression.
  * - abnormal: any abnormal structured finding is present.
  * - normal: no abnormal finding on an interpretable test.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * Returns the classification plus the audit-trail rules that fired.
  * Rule IDs are stable and identical across every front-end and the back-end.
@@ -42,17 +45,6 @@ export function classifyResult(r: PulmonaryFunctionResult): {
     return { resultClassification: 'inconclusive', firedRules };
   }
 
-  if (r.testQuality === 'sub-optimal' && r.impression.trim() === '') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-02',
-      axis: 'classification',
-      category: 'sub-optimal-no-impression',
-      description:
-        'Test quality was sub-optimal and no impression was recorded; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
-  }
-
   if (hasAnyAbnormalFinding(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-01',
@@ -71,6 +63,29 @@ export function classifyResult(r: PulmonaryFunctionResult): {
       description: 'Reduced gas transfer is present; classified as abnormal (not a normal study).'
     });
     return { resultClassification: 'abnormal', firedRules };
+  }
+
+  if (r.testQuality === 'sub-optimal' && r.impression.trim() === '') {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCONCLUSIVE-02',
+      axis: 'classification',
+      category: 'sub-optimal-no-impression',
+      description:
+        'Test quality was sub-optimal and no impression was recorded; classified as inconclusive.'
+    });
+    return { resultClassification: 'inconclusive', firedRules };
+  }
+
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCOMPLETE-01',
+      axis: 'classification',
+      category: 'incomplete-report',
+      description:
+        'No abnormality is recorded, but the report is incomplete; result classification withheld.'
+    });
+    return { resultClassification: '', firedRules };
   }
 
   if (!isNormalStudy(r) && r.normalSpirometry === false) {

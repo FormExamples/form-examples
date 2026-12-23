@@ -11,6 +11,7 @@ import { scoreTriage } from './triage-rules';
 import { scoreCompleteness } from './completeness-rules';
 import { scorePriority } from './priority-rules';
 import { detectFlags } from './flagged-issues';
+import { screenBand, unansweredFlag, unansweredQuestions } from './unanswered';
 
 /** Human-readable label for each overall recommendation. */
 export const RECOMMENDATION_LABELS: Record<string, string> = {
@@ -57,15 +58,23 @@ export function calculateGrade(data: EcgRequest): GradingResult {
 
   // Axis D — clinical priority.
   const priority = scorePriority(triage.triageTier, appr.band);
-  firedRules.push(...priority.firedRules);
+  const missing = unansweredQuestions(data);
+  const screen = screenBand(priority.priorityBand, priority.firedRules, missing);
+  firedRules.push(...screen.firedRules);
 
-  const recommendation = deriveRecommendation(
+  const derived = deriveRecommendation(
     appr.band,
     completeness.completenessPercent,
     triage.triageTier
   );
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = appr.band === '';
+  const recommendation =
+    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(data);
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore: appr.score,
@@ -73,7 +82,8 @@ export function calculateGrade(data: EcgRequest): GradingResult {
     triageTier: triage.triageTier,
     targetTimeframe: triage.targetTimeframe,
     completenessPercent: completeness.completenessPercent,
-    priorityBand: priority.priorityBand,
+    priorityBand: screen.band,
+    provisional: screen.provisional,
     recommendation,
     recommendationLabel: RECOMMENDATION_LABELS[recommendation] ?? recommendation,
     firedRules,

@@ -2,6 +2,13 @@ import { describe, it, expect } from 'vitest';
 import { calculateWellsGrade } from './wells-pe-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { wellsRules } from './wells-pe-rules';
+import {
+  gradedThreeLevelBandLabel,
+  gradedTwoLevelBandLabel,
+  recommendedPathwayLabel,
+  totalLabel,
+  twoLevelBandLabel
+} from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -160,17 +167,44 @@ describe('Wells PE grading engine', () => {
     expect(r.threeLevelBand).toBe('high');
   });
 
-  it('a blank criterion contributes 0 points', () => {
-    const d = createDefaultAssessment();
-    const r = calculateWellsGrade(d);
-    expect(r.wellsScore).toBe(0);
-    expect(r.twoLevelBand).toBe('unlikely');
+  it('withholds the score, bands and pathway when nothing is answered', () => {
+    const r = calculateWellsGrade(createDefaultAssessment());
+    expect(r.wellsScore).toBeNull();
+    expect(r.twoLevelBand).toBe('');
+    expect(r.threeLevelBand).toBe('');
+    expect(r.recommendedPathway).toBe('');
+    expect(r.complete).toBe(false);
+    expect(r.dvtSignsPoints).toBeNull();
+    expect(r.firedCriteria).toEqual([]);
+    expect(twoLevelBandLabel(r.twoLevelBand)).toBe('Incomplete');
+    expect(recommendedPathwayLabel(r.recommendedPathway)).toBe('Incomplete');
   });
 
-  it('a missing (null) heart rate contributes 0 points', () => {
+  it('withholds "PE unlikely" and the D-dimer flag while the heart rate is missing', () => {
     const d = createNegativePatient();
-    d.observations.heartRate = null;
-    expect(calculateWellsGrade(d).criterionPoints['heart-rate-over-100']).toBe(0);
+    d.criteria.dvtSigns = 'yes';
+    d.observations.heartRate = null; // 3 so far; 4.5 if the rate is over 100
+    const r = calculateWellsGrade(d);
+    expect(r.criterionPoints['heart-rate-over-100']).toBeNull();
+    expect(r.wellsScore).toBeNull();
+    expect(r.twoLevelBand).toBe('');
+    expect(gradedThreeLevelBandLabel(r.threeLevelBand, r.complete)).toBe(
+      'At least moderate probability (provisional)'
+    );
+    expect(r.flaggedIssues.map((f) => f.id)).toEqual(['F-INCOMPLETE-ASSESSMENT-001']);
+  });
+
+  it('keeps "PE likely" once the score is above 4, as provisional', () => {
+    const d = createDefaultAssessment();
+    d.criteria.dvtSigns = 'yes';
+    d.criteria.previousDvtPe = 'yes';
+    const r = calculateWellsGrade(d);
+    expect(r.wellsScore).toBe(4.5);
+    expect(r.recommendedPathway).toBe('ctpa');
+    expect(totalLabel(r.wellsScore, r.complete)).toBe('At least 4.5');
+    expect(gradedTwoLevelBandLabel(r.twoLevelBand, r.complete)).toBe(
+      'PE likely (Wells > 4, provisional)'
+    );
   });
 
   it('all rule IDs are unique', () => {
@@ -196,6 +230,12 @@ describe('Wells PE flagged-issue detection', () => {
     d.haemodynamic.haemodynamicStatus = 'unstable';
     const flags = detectFlaggedIssues(d, 6);
     expect(flags.some((f) => f.id === 'F-HAEMODYNAMIC-INSTABILITY-001')).toBe(true);
+  });
+
+  it('does not advise a D-dimer for an unstable patient', () => {
+    const d = createNegativePatient();
+    d.haemodynamic.haemodynamicStatus = 'unstable';
+    expect(detectFlaggedIssues(d, 0).map((f) => f.id)).toEqual(['F-HAEMODYNAMIC-INSTABILITY-001']);
   });
 
   it('raises the incomplete-assessment flag when a criterion input is missing', () => {

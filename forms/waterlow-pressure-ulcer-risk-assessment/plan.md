@@ -38,11 +38,10 @@ both consolidated front-ends (`front-end-with-html` and
 - Sex-and-age is one clinical category but two point contributions
   (`sexPoints + agePoints`); keep them separate in the engine, combined in the
   summary.
-- Each special-risk group contributes only its **highest** applicable option, so
-  each group is modelled as a single enum rather than a checklist.
+- The published card allows more than one score per category, so skin, mobility,
+  tissue malnutrition, and surgery are checklists.
 - Existing pressure damage is captured separately and raises a high-priority flag
   regardless of total — prevention alone is insufficient once skin is broken.
-- Missing enum inputs score 0 for that category and raise a data-completeness
-  flag; the total can then understate risk.
-- The wizard is longer than a simple screen (11 steps) but must remain one
+- With a category blank there is no total, and the low band is withheld.
+- The wizard is longer than a simple screen (12 steps) but must remain one
   continuous single-page wizard.

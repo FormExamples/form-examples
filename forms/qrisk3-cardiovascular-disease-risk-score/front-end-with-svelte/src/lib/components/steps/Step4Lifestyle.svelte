@@ -24,7 +24,7 @@
 
   <Field
     label="Body mass index (kg/m²)"
-    description="Required input for the risk calculation."
+    description="Required input for QRISK3."
     inputId="lifestyle-bodyMassIndex"
   >
     <NumberInput

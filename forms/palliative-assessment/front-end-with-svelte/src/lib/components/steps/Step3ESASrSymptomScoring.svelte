@@ -4,24 +4,20 @@
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import { ESAS_ITEMS, classifyESASTotal, severityBandLabel } from '#lib/engine/utils.js';
+  import { gradeESAS } from '#lib/engine/esas-grader.js';
+  import { ESAS_ITEMS, esasTotalText, severityBandLabel } from '#lib/engine/utils.js';
   import type { ESASSymptomKey } from '#lib/engine/types.js';
 
   const s = assessment.data.esasrSymptoms;
 
-  const liveTotal = $derived(
-    ESAS_ITEMS.reduce((sum, item) => {
-      const v = s[item.key as ESASSymptomKey];
-      return sum + (typeof v === 'number' ? v : 0);
-    }, 0)
-  );
-  const band = $derived(classifyESASTotal(liveTotal));
+  const live = $derived(gradeESAS(assessment.data));
 </script>
 
 <Fieldset legend="ESAS-r Symptom Scoring">
   <p class="hint">
     Rate each symptom over the last 24 hours from 0 (none) to 10 (worst possible). Leave a symptom
-    blank if it was not assessed; blank items are excluded from the total.
+    blank if it was not assessed; the total then stays incomplete. "Other symptom" is not part of
+    the total.
   </p>
 
   {#each ESAS_ITEMS as item (item.key)}
@@ -59,8 +55,8 @@
   </Field>
 
   <div class="esas-total">
-    ESAS-r running total: <strong>{liveTotal}</strong> / 100
-    <span class="esas-band">({severityBandLabel(band)})</span>
+    ESAS-r running total: <strong>{esasTotalText(live.esasTotal, live.partialTotal)}</strong>
+    <span class="esas-band">({severityBandLabel(live.severityBand, live.provisional)})</span>
   </div>
 </Fieldset>
 

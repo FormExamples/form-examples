@@ -1,7 +1,6 @@
-import { detectFlaggedIssues } from './flags.js';
 import { gradePews } from './grader.js';
 import { AGE_BAND_TABLE } from './rules.js';
-import { ageBandLabel, capillaryRefillLabel, consciousnessLabel, emptyAssessment, escalationBandClass, escalationBandLabel, priorityLabel, respiratoryEffortLabel, supplementalOxygenLabel, yesNoLabel } from './types.js';
+import { ageBandLabel, capillaryRefillLabel, consciousnessLabel, emptyAssessment, escalationBandClass, gradedBandLabel, priorityLabel, respiratoryEffortLabel, supplementalOxygenLabel, totalLabel, yesNoLabel } from './types.js';
 
 // Paediatric Early Warning Score (PEWS) — bedside wizard
 // (vanilla JavaScript, no build).
@@ -655,14 +654,14 @@ function renderRateReadout(key) {
 function renderLiveScore() {
   const grade = gradePews(state);
   const badge =
-    `<span class="risk-badge ${escalationBandClass(grade.escalationBand)}">${esc(escalationBandLabel(grade.escalationBand))}</span>`;
+    `<span class="risk-badge ${escalationBandClass(grade.escalationBand)}">${esc(gradedBandLabel(grade.escalationBand, grade.complete))}</span>`;
   const single = grade.singleParameterTrigger
     ? ` <span class="flag-priority flag-high">SINGLE-PARAMETER 3</span>`
     : '';
   const concern = (state.concern.nurseConcern === 'yes' || state.concern.parentConcern === 'yes')
     ? ` <span class="flag-priority flag-high">CONCERN TRIGGER</span>`
     : '';
-  return `<strong>${grade.aggregateScore}</strong> aggregate ${badge}${single}${concern}` +
+  return `<strong>${esc(totalLabel(grade.aggregateScore, grade.complete))}</strong> aggregate ${badge}${single}${concern}` +
     `<br><span class="muted">${esc(grade.monitoringFrequency)}</span>`;
 }
 
@@ -831,11 +830,11 @@ function renderReport() {
 
   const ageBandNote = s.identification.ageBand
     ? `<p class="muted">Age band: ${esc(ageBandLabel(s.identification.ageBand))} — sets the respiratory-rate and heart-rate normal ranges.</p>`
-    : `<p class="muted">No age band selected; the rate parameters could not be scored and contribute 0.</p>`;
+    : `<p class="muted">No age band selected; the rate parameters could not be scored.</p>`;
 
   const incompleteNote = complete
     ? ''
-    : `<p class="muted">One or more parameters (or the age band) have not been recorded; the aggregate may understate risk until the observation set is complete.</p>`;
+    : `<p class="muted">One or more parameters (or the age band) have not been recorded, so this is not a full score. A routine band is given only for a full observation set.</p>`;
 
   out.innerHTML = `
     <div class="report-card">
@@ -847,9 +846,9 @@ function renderReport() {
       <div class="risk-banner ${escalationBandClass(escalationBand)}">
         <div>
           <span class="risk-banner-label">Aggregate PEWS</span>
-          <span class="risk-banner-value">${aggregateScore}${singleParameterTrigger ? ' · single-parameter 3' : ''}</span>
+          <span class="risk-banner-value">${esc(totalLabel(aggregateScore, complete))}${singleParameterTrigger ? ' · single-parameter 3' : ''}</span>
         </div>
-        <span class="risk-badge ${escalationBandClass(escalationBand)}">${esc(escalationBandLabel(escalationBand))}</span>
+        <span class="risk-badge ${escalationBandClass(escalationBand)}">${esc(gradedBandLabel(escalationBand, complete))}</span>
       </div>
 
       ${ageBandNote}
@@ -868,7 +867,7 @@ function renderReport() {
           <tr>
             <th scope="row">Aggregate (max single-parameter ${maxParameterScore})</th>
             <td></td>
-            <td class="num"><span class="grade-pill">${aggregateScore}</span></td>
+            <td class="num"><span class="grade-pill">${esc(totalLabel(aggregateScore, complete))}</span></td>
           </tr>
         </tfoot>
       </table>
@@ -880,6 +879,7 @@ function renderReport() {
       <p><strong>Minimum monitoring:</strong> ${esc(monitoringFrequency)}</p>
       <p>${esc(recommendation)}</p>
       ${incompleteNote}
+      <p class="muted">The scores and bands are this form's own, not those of the national PEWS charts. Follow local policy.</p>
 
       <h3>Safety flags (${flaggedIssues.length})</h3>
       ${flagsList}
@@ -898,7 +898,6 @@ function submitForm() {
   const _errors = validateForm();
   if (_errors.length > 0) return;
   const grade = gradePews(state);
-  const flaggedIssues = detectFlaggedIssues(state, grade);
   lastResult = {
     subscores: grade.subscores,
     aggregateScore: grade.aggregateScore,
@@ -910,7 +909,7 @@ function submitForm() {
     complete: grade.complete,
     firedRules: grade.firedRules,
     firedTriggers: grade.firedTriggers,
-    flaggedIssues,
+    flaggedIssues: grade.flaggedIssues,
     timestamp: new Date().toISOString()
   };
   renderReport();

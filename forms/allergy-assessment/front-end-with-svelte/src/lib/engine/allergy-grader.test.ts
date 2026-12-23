@@ -2,6 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { calculateAllergySeverity, calculateAllergyBurden } from './allergy-grader';
 import { detectAdditionalFlags } from './flagged-issues';
 import { allergyRules } from './allergy-rules';
+import { findMissingItems } from './completeness';
+import { createDefaultAssessment } from './factory';
+import { severityText } from './utils';
 import type { AssessmentData } from './types';
 
 function createHealthyPatient(): AssessmentData {
@@ -296,5 +299,87 @@ describe('Additional Flags Detection', () => {
       return order[a] - order[b];
     });
     expect(priorities).toEqual(sortedPriorities);
+  });
+});
+
+describe('Unanswered questions', () => {
+  it('withholds the severity on a blank form', () => {
+    const r = calculateAllergySeverity(createDefaultAssessment());
+    expect([r.severityLevel, r.provisional]).toEqual(['', false]);
+    expect(r.missingItems).toHaveLength(12);
+    expect(severityText(r.severityLevel, r.provisional)).toBe('Incomplete');
+  });
+
+  it('does not say mild while the anaphylaxis question is blank', () => {
+    const data = createHealthyPatient();
+    data.environmentalAllergies.pollenAllergy = 'yes';
+    data.anaphylaxisHistory.hasAnaphylaxisHistory = '';
+    expect(calculateAllergySeverity(data).severityLevel).toBe('');
+    const flag = detectAdditionalFlags(data).find((f) => f.id === 'FLAG-INCOMPLETE-001');
+    expect(flag?.message).toContain('history of anaphylaxis');
+  });
+
+  it('shows at least moderate, then severe as soon as it is certain', () => {
+    const data = createDefaultAssessment();
+    data.environmentalAllergies.latexAllergy = 'yes';
+    let r = calculateAllergySeverity(data);
+    expect(severityText(r.severityLevel, r.provisional)).toBe('At least moderate');
+    data.comorbidities.mastCellDisorders = 'yes';
+    r = calculateAllergySeverity(data);
+    expect(severityText(r.severityLevel, r.provisional)).toBe('Severe');
+  });
+
+  it('asks which drug, and how severe the reaction was', () => {
+    const data = createHealthyPatient();
+    data.drugAllergies.hasDrugAllergies = 'yes';
+    expect(findMissingItems(data)).toEqual(['which drug allergies']);
+    data.drugAllergies.drugAllergies = [
+      {
+        allergen: 'Codeine',
+        reactionType: '',
+        severity: '',
+        timing: '',
+        alternativesTolerated: ''
+      }
+    ];
+    expect(findMissingItems(data)).toEqual(['how severe the reaction to Codeine was']);
+  });
+});
+
+describe('Corrected rules and flags', () => {
+  it('grades a moderate sting reaction as moderate', () => {
+    const data = createHealthyPatient();
+    data.environmentalAllergies.insectStingAllergy = 'yes';
+    data.environmentalAllergies.insectStingSeverity = 'moderate';
+    expect(calculateAllergySeverity(data).severityLevel).toBe('moderate');
+  });
+
+  it('gives sting anaphylaxis and a severe sting their own flags', () => {
+    const data = createHealthyPatient();
+    data.environmentalAllergies.insectStingAllergy = 'yes';
+    data.environmentalAllergies.insectStingSeverity = 'anaphylaxis';
+    expect(detectAdditionalFlags(data).map((f) => f.id)).toEqual(['FLAG-INSECT-001']);
+    data.environmentalAllergies.insectStingSeverity = 'severe';
+    expect(detectAdditionalFlags(data).map((f) => f.id)).toEqual(['FLAG-INSECT-002']);
+  });
+
+  it('flags a beta-blocker or ACE inhibitor after anaphylaxis', () => {
+    const data = createHealthyPatient();
+    data.currentManagement.otherMedications = [
+      { name: 'Bisoprolol 5 mg', dose: '', frequency: '' },
+      { name: 'Ramipril', dose: '', frequency: '' }
+    ];
+    expect(detectAdditionalFlags(data)).toEqual([]);
+    data.anaphylaxisHistory.hasAnaphylaxisHistory = 'yes';
+    const flag = detectAdditionalFlags(data).find((f) => f.id === 'FLAG-MEDS-001');
+    expect(flag?.priority).toBe('high');
+    expect(flag?.message).toContain('Bisoprolol 5 mg, Ramipril');
+  });
+
+  it('flags food allergy with asthma', () => {
+    const data = createHealthyPatient();
+    data.foodAllergies.hasFoodAllergies = 'yes';
+    data.comorbidities.asthma = 'yes';
+    expect(detectAdditionalFlags(data).some((f) => f.id === 'FLAG-FOOD-ASTHMA-001')).toBe(true);
   });
 });

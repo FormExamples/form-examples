@@ -20,7 +20,7 @@
   const rows = $derived(
     sampleAssessmentRows.filter(
       (r) =>
-        (categoryFilter === '' || r.mmseCategory === categoryFilter) &&
+        (categoryFilter === '' || (r.mmseCategory || 'incomplete') === categoryFilter) &&
         (referralFilter === '' || r.referralSource === referralFilter)
     )
   );
@@ -31,11 +31,17 @@
     { id: 'id', header: 'Assessment' },
     { id: 'patientName', header: 'Patient', sortable: true },
     { id: 'assessedDate', header: 'Assessed', sortable: true },
-    { id: 'mmseScore', header: 'MMSE / 30', sortable: true },
+    {
+      id: 'mmseScore',
+      header: 'MMSE / 30',
+      sortable: true,
+      format: (v: unknown) => (typeof v === 'number' ? String(v) : 'No total')
+    },
     {
       id: 'mmseCategory',
       header: 'Category',
-      sortable: true
+      sortable: true,
+      format: (v: unknown) => (v ? String(v) : 'Incomplete')
     },
 
     {
@@ -85,8 +91,8 @@
         <option value="">All</option>
         <option value="Normal cognition">Normal cognition</option>
         <option value="Mild cognitive impairment">Mild cognitive impairment</option>
-        <option value="Moderate cognitive impairment">Moderate cognitive impairment</option>
         <option value="Severe cognitive impairment">Severe cognitive impairment</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">

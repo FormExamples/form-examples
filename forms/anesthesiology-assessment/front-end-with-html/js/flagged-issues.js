@@ -1,3 +1,8 @@
+import { evaluateAsa } from './asa-rules.js';
+import { evaluateAirway } from './mallampati-rules.js';
+import { evaluateRcri } from './rcri-rules.js';
+import { evaluateStopbang } from './stopbang-rules.js';
+
 // Flagged-issue detection. Runs independently of the composite scoring
 // engine and raises clinician-facing flags for safety-critical findings:
 // allergies, MH risk, anticoagulants, difficult airway, GORD, pregnancy,
@@ -27,7 +32,7 @@ function detectAdditionalFlags(d) {
         id: `FLAG-ANAPH-${i}`,
         category: 'Allergy',
         message: `Anaphylaxis history: ${a.allergen || '(allergen not specified)'} — ensure emergency drugs available.`,
-        priority: 'urgent'
+        priority: 'critical'
       });
     }
   }
@@ -195,8 +200,24 @@ function detectAdditionalFlags(d) {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const order = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // ─── Incomplete instruments ─────────────────────────────────
+  const incomplete = [
+    ['ASA', evaluateAsa(d).riskLevel ? [] : ['class']],
+    ['Airway', evaluateAirway(d).missing],
+    ['RCRI', evaluateRcri(d).missing],
+    ['STOP-BANG', evaluateStopbang(d).missing]
+  ].filter(([, missing]) => missing.length > 0);
+  if (incomplete.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE',
+      category: 'Incomplete',
+      message: `Not recorded — ${incomplete.map(([name, missing]) => `${name}: ${missing.join(', ')}`).join('; ')}.`,
+      priority: 'medium'
+    });
+  }
+
+  // Sort: critical > high > medium > low
+  const order = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => order[a.priority] - order[b.priority]);
   return flags;
 }

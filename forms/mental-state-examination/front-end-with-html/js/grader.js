@@ -1,5 +1,5 @@
 import { detectFlaggedIssues } from './flags.js';
-import { domainRules } from './rules.js';
+import { domainRules, unansweredSafetyItems } from './rules.js';
 
 // Mental State Examination completeness-and-risk grader. Pure functions: take
 // an `AssessmentData` object and derive the documentation outputs (spec §4).
@@ -50,9 +50,10 @@ function computeDomainStatuses(data) {
  * @returns {RiskLevel}
  */
 function deriveRiskLevel(flags) {
-  if (flags.some((f) => f.priority === 'high')) return 'high';
-  if (flags.some((f) => f.priority === 'moderate')) return 'moderate';
-  if (flags.some((f) => f.priority === 'low')) return 'low';
+  const findings = flags.filter((f) => f.category !== 'incomplete');
+  if (findings.some((f) => f.priority === 'high')) return 'high';
+  if (findings.some((f) => f.priority === 'moderate')) return 'moderate';
+  if (findings.some((f) => f.priority === 'low')) return 'low';
   return 'none';
 }
 
@@ -117,7 +118,13 @@ function calculateGrade(data) {
 function assess(data) {
   const grade = calculateGrade(data);
   const flags = detectFlaggedIssues(data, { status: grade.status });
-  const riskLevel = deriveRiskLevel(flags);
+  // An outstanding answer is not a finding, so it neither sets the level nor
+  // allows a reassuring one.
+  const outstanding = grade.status === 'partial' || unansweredSafetyItems(data).length > 0;
+  const foundLevel = deriveRiskLevel(flags);
+  const reassuring = foundLevel === 'none' || foundLevel === 'low';
+  const riskLevel = outstanding && reassuring ? '' : foundLevel;
+  const provisional = outstanding && riskLevel === 'moderate';
 
   const firedRules = grade.firedRules.slice();
   firedRules.push({
@@ -125,14 +132,17 @@ function assess(data) {
     domain: 'risk',
     category: 'risk',
     description:
-      riskLevel === 'none'
-        ? 'No safety flags raised — risk level none'
-        : `Risk level ${riskLevel} — driven by the highest-priority safety flag raised`
+      riskLevel === ''
+        ? 'Risk level withheld — the examination has unanswered safety questions or domains'
+        : riskLevel === 'none'
+          ? 'No safety flags raised — risk level none'
+          : `Risk level ${provisional ? 'at least ' : ''}${riskLevel} — driven by the highest-priority safety flag raised`
   });
 
   return {
     status: grade.status,
     riskLevel,
+    provisional,
     completenessPercent: grade.completenessPercent,
     domainStatuses: grade.domainStatuses,
     firedRules,

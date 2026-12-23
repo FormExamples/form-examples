@@ -1,4 +1,5 @@
 import { calculateASA } from './asa-grader.js';
+import { asaGradeText } from './completeness.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { asaGradeClass, asaGradeLabel, bmiCategory, calculateAge, calculateBMI, emptyAssessment, estimateMETs } from './types.js';
 
@@ -1559,7 +1560,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { asaGrade, firedRules, additionalFlags, timestamp } = lastResult;
+  const { asaGrade, provisional, missingItems, firedRules, additionalFlags, timestamp } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1585,7 +1586,7 @@ function renderReport() {
   `).join('');
 
   const ruleTable = firedRules.length === 0
-    ? `<p class="muted">No ASA rules fired — patient defaults to ASA I (healthy).</p>`
+    ? `<p class="muted">No ASA rules fired.</p>`
     : `
       <table class="subscales">
         <thead>
@@ -1606,9 +1607,10 @@ function renderReport() {
 
     <h3>ASA Physical Status Grade</h3>
     <p class="asa-summary">
-      <span class="asa-grade-badge ${asaGradeClass(asaGrade)}">ASA ${asaGrade}</span>
-      <span class="grade-label">${esc(asaGradeLabel(asaGrade))}</span>
+      <span class="asa-grade-badge ${asaGradeClass(asaGrade)}">${esc(asaGradeText(asaGrade, provisional))}</span>
+      <span class="grade-label">${esc(asaGrade === null ? 'Answer the remaining questions for a grade' : asaGradeLabel(asaGrade))}</span>
     </p>
+    ${missingItems.length > 0 ? `<p class="muted">Incomplete assessment. Not answered: ${esc(missingItems.join(', '))}.</p>` : ''}
     <p class="muted">Maximum-grade rule wins. ${firedRules.length} rule${firedRules.length === 1 ? '' : 's'} fired.</p>
 
     <h3>Fired ASA rules</h3>
@@ -1630,11 +1632,9 @@ function submitForm() {
   const errors = validateForm();
   if (errors.length > 0) return;
   recomputeDerived();
-  const { asaGrade, firedRules } = calculateASA(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    asaGrade,
-    firedRules,
+    ...calculateASA(state),
     additionalFlags,
     timestamp: new Date().toISOString()
   };

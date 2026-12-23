@@ -59,8 +59,12 @@ ischaemia prompting urgent revascularization) in the derivation cohorts.
 | 6–7 | High | ~40.9% | Urgent early invasive strategy; intensive antithrombotic and anti-ischaemic therapy. |
 
 Grouped bands: **0–1 low**, **2–4 intermediate**, **5–7 high**. Event risk rises
-monotonically and roughly tenfold across the range, from ~4.7% at 0–1 to ~40.9%
+monotonically across the range, from ~4.7% at 0–1 to ~40.9%
 at 6–7.
+
+**Partly answered forms.** The total, the event risk and a low band are shown
+only when all seven criteria are answered; until then the result is
+"Incomplete". A higher band that is already certain is shown as "at least".
 
 ## Assessment steps
 
@@ -70,8 +74,8 @@ one or more of the seven scored criteria plus context.
 | # | Step | Key fields |
 | --- | --- | --- |
 | 1 | Assessment context | assessing clinician name and role, date and time of assessment, care setting, working diagnosis (UA / NSTEMI) |
-| 2 | Patient identification | patient identifier, age (years), sex |
-| 3 | Age and risk factors | age ≥ 65 → criterion 1; hypertension, hypercholesterolaemia, diabetes, current smoking, family history → criterion 2 (≥ 3) |
+| 2 | Patient identification | patient identifier, sex |
+| 3 | Age and risk factors | age ≥ 65 → criterion 1; at least three of hypertension, hypercholesterolaemia, diabetes, current smoking, family history → criterion 2 |
 | 4 | Cardiac history and medication | known CAD (stenosis ≥ 50%) → criterion 3; aspirin in prior 7 days → criterion 4 |
 | 5 | Presentation | ≥ 2 anginal episodes in 24 h → criterion 5 |
 | 6 | Investigations | ST deviation ≥ 0.5 mm → criterion 6; positive troponin / CK-MB → criterion 7 |

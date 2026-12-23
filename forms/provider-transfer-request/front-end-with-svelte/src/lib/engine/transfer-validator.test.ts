@@ -153,7 +153,7 @@ describe('Provider Transfer flagged issues', () => {
     const d = completeTransfer();
     d.situation.urgency = 'emergent';
     const flags = detectFlaggedIssues(d);
-    expect(flags.some((f) => f.id === 'FLAG-URG-EMERG' && f.priority === 'urgent')).toBe(true);
+    expect(flags.some((f) => f.id === 'FLAG-URG-EMERG' && f.priority === 'critical')).toBe(true);
   });
 
   it('flags a clinically unstable patient', () => {
@@ -176,7 +176,7 @@ describe('Provider Transfer flagged issues', () => {
     d.situation.urgency = 'emergent';
     d.transferLogistics.fallsRisk = true;
     const flags = detectFlaggedIssues(d);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 };
+    const order = { critical: 0, high: 1, medium: 2, low: 3 };
     const priorities = flags.map((f) => order[f.priority]);
     expect(priorities).toEqual([...priorities].sort((a, b) => a - b));
   });

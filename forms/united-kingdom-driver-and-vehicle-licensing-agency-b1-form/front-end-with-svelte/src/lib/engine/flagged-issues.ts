@@ -22,7 +22,7 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
         category: 'Epilepsy Declaration',
         message:
           'Epilepsy declaration is required (epilepsy or more than one seizure declared) but is not fully signed.',
-        priority: 'urgent'
+        priority: 'critical'
       });
     }
   }
@@ -34,7 +34,7 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
       category: 'Authorisation',
       message:
         'Applicant has not accepted the medical disclosure authorisation — DVLA cannot process the form without it.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -152,8 +152,8 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // Sort: critical > high > medium > low
+  const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

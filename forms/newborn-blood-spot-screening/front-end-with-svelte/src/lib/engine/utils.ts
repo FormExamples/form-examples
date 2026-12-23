@@ -94,7 +94,7 @@ export function referralStatusLabel(status: ReferralStatus): string {
     case 'routine':
       return 'Routine — no referral';
     default:
-      return '';
+      return 'Incomplete — results outstanding';
   }
 }
 
@@ -113,7 +113,6 @@ export function referralStatusColor(status: ReferralStatus): string {
 /** Lily-token colour utility classes for a flag priority. */
 export function priorityColor(priority: Priority): string {
   switch (priority) {
-    case 'urgent':
     case 'high':
       return 'bg-error text-error-content border-error';
     case 'medium':
@@ -128,8 +127,6 @@ export function priorityColor(priority: Priority): string {
 /** Flag-priority label. */
 export function priorityLabel(priority: Priority): string {
   switch (priority) {
-    case 'urgent':
-      return 'URGENT';
     case 'high':
       return 'HIGH';
     case 'medium':

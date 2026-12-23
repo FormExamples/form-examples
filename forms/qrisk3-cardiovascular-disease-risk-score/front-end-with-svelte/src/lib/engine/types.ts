@@ -4,13 +4,7 @@
 // camelCase property names mirror the snake_case SQL columns in
 // `sql/04_create_table_qrisk3_cardiovascular_disease_risk_score.sql`.
 //
-// ============================================================================
-// REPRESENTATIVE MODEL — see `qrisk3-coefficients.ts`. The scoring engine is a
-// documented, representative weighted-risk model in the *shape* of QRISK3, not
-// the official QRISK3-2017 Cox algorithm. It ranks patients the way QRISK3
-// would but its coefficients are illustrative and MUST NOT be used for real
-// clinical decision-making. Ported faithfully from the HTML front-end engine.
-// ============================================================================
+// The form records the QRISK3 inputs. It does not calculate a QRISK3 result.
 // ──────────────────────────────────────────────
 
 export type ClinicianRole = 'gp' | 'nurse' | 'pharmacist' | 'other' | '';
@@ -31,7 +25,8 @@ export type SmokingStatus = 'non' | 'ex' | 'light' | 'moderate' | 'heavy' | '';
 export type DiabetesStatus = 'none' | 'type1' | 'type2' | '';
 export type CkdStage = 'none' | 'stage3' | 'stage4' | 'stage5' | '';
 export type YesNo = 'yes' | 'no' | '';
-export type RiskBand = 'low' | 'raised' | 'high';
+/** Whether the record is ready for the QRISK3 calculator. */
+export type InputStatus = 'incomplete' | 'complete' | 'not-eligible';
 export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — assessment context. */
@@ -122,19 +117,13 @@ export interface AssessmentData {
 // Grading types
 // ──────────────────────────────────────────────
 
-/** One weighted contribution to the linear predictor (mirrors grade_rule). */
-export interface Contribution {
-  /** Stable id, e.g. C-AGE. */
+/** One QRISK3 input as recorded; `value` is '' when unanswered. */
+export interface RecordedInput {
   id: string;
-  /** Human label. */
   factor: string;
-  /** The input value shown to the user. */
   value: string;
-  /** LP contribution (beta * centred value). */
-  weight: number;
 }
 
-/** A clinician-facing safety flag (mirrors the grade_flag SQL table). */
 export interface FlaggedIssue {
   id: string;
   category: string;
@@ -145,15 +134,16 @@ export interface FlaggedIssue {
 
 /** The full grading result for one assessment. */
 export interface GradingResult {
-  linearPredictor: number;
-  /** 0.0..99.9 (one decimal) or null when not computable. */
-  tenYearRiskPercent: number | null;
-  riskBand: RiskBand;
-  /** years, or null when not computable. */
-  heartAge: number | null;
-  /** true when required inputs are present. */
-  computable: boolean;
-  contributions: Contribution[];
+  /** Always withheld: this form does not calculate QRISK3. */
+  tenYearRiskPercent: null;
+  riskBand: '';
+  heartAge: null;
+  linearPredictor: null;
+  inputStatus: InputStatus;
+  /** Why QRISK3 is not valid for the patient, in words. */
+  eligibilityReasons: string[];
+  missingItems: string[];
+  inputs: RecordedInput[];
   flaggedIssues: FlaggedIssue[];
   timestamp: string;
 }

@@ -4,7 +4,8 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    severityLabel,
+    adaptiveScoreDisplay,
+    severityDisplay,
     severityDescription,
     severityIqBand,
     severityColor,
@@ -72,10 +73,10 @@
   <main class="mx-16 px-4 py-6">
     <!-- Severity banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {severityColor(result.severityCategory)}">
-      <div class="text-3xl font-bold">{severityLabel(result.severityCategory)}</div>
+      <div class="text-3xl font-bold">{severityDisplay(result)}</div>
       <div class="mt-2 flex justify-center gap-6 text-sm">
-        <span>Mean adaptive support: {result.adaptiveScore.toFixed(2)} / 3</span>
-        <span>IQ band: {severityIqBand(result.severityCategory)}</span>
+        <span>Mean adaptive support: {adaptiveScoreDisplay(result)}</span>
+        <span>Usual IQ range (not measured): {severityIqBand(result.severityCategory)}</span>
       </div>
       <div class="mt-2 text-sm opacity-75">{severityDescription(result.severityCategory)}</div>
       <div class="mt-1 text-sm opacity-75">

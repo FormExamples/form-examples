@@ -1,6 +1,7 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { calculateAbnormality } from './hematology-grader.js';
-import { abnormalityLevelClass, abnormalityLevelLabel, bloodCountScore, coagulationScore, collectNumericItems, emptyAssessment, ironStudiesScore } from './types.js';
+import { worstDeviation } from './lab-ranges.js';
+import { abnormalityLevelClass, abnormalityResultLabel, emptyAssessment } from './types.js';
 
 // Hematology Assessment - clinician wizard (vanilla JavaScript, no build).
 //
@@ -427,9 +428,9 @@ function renderStep2() {
   ));
 
   card.appendChild(readOnlyReadout({
-    label: 'Blood-count dimension score',
+    label: 'Worst blood count result',
     id: 'blood-count-readout',
-    render: () => renderDimensionScore(bloodCountScore(state))
+    render: () => renderDimensionScore(worstDeviation(state, 'bloodCount'))
   }));
 
   return card;
@@ -484,9 +485,9 @@ function renderStep3() {
   ));
 
   card.appendChild(readOnlyReadout({
-    label: 'Coagulation dimension score',
+    label: 'Worst coagulation result',
     id: 'coagulation-readout',
-    render: () => renderDimensionScore(coagulationScore(state))
+    render: () => renderDimensionScore(worstDeviation(state, 'coagulation'))
   }));
 
   return card;
@@ -582,9 +583,9 @@ function renderStep5() {
   }));
 
   card.appendChild(readOnlyReadout({
-    label: 'Iron-studies dimension score',
+    label: 'Worst iron result',
     id: 'iron-readout',
-    render: () => renderDimensionScore(ironStudiesScore(state))
+    render: () => renderDimensionScore(worstDeviation(state, 'iron'))
   }));
 
   return card;
@@ -870,28 +871,26 @@ function renderStep10() {
 // Auto-calculated readouts
 // ----------------------------------------------------------------------
 
-function renderDimensionScore(score) {
-  if (score == null) {
+function renderDimensionScore(worst) {
+  if (worst == null) {
     return '<span class="muted">No values entered</span>';
   }
-  return `<strong>${score} / 100</strong> <span class="muted">${esc(dimensionScoreLabel(score))}</span>`;
+  const { label, score } = worst;
+  return `<strong>${score === 0 ? 'None outside its range' : esc(label)}</strong> <span class="muted">${esc(dimensionScoreLabel(score))}</span>`;
 }
 
 function dimensionScoreLabel(score) {
-  if (score === 0) return '(all values normal)';
-  if (score <= 20) return '(mild deviation)';
-  if (score <= 50) return '(moderate deviation)';
-  if (score <= 75) return '(severe deviation)';
-  return '(critical deviation)';
+  if (score === 0) return '(of the results entered)';
+  return `(${score} / 100 from the reference range)`;
 }
 
 function refreshAutoCalculatedReadouts() {
   const bcc = document.getElementById('blood-count-readout');
-  if (bcc) bcc.innerHTML = renderDimensionScore(bloodCountScore(state));
+  if (bcc) bcc.innerHTML = renderDimensionScore(worstDeviation(state, 'bloodCount'));
   const cog = document.getElementById('coagulation-readout');
-  if (cog) cog.innerHTML = renderDimensionScore(coagulationScore(state));
+  if (cog) cog.innerHTML = renderDimensionScore(worstDeviation(state, 'coagulation'));
   const iron = document.getElementById('iron-readout');
-  if (iron) iron.innerHTML = renderDimensionScore(ironStudiesScore(state));
+  if (iron) iron.innerHTML = renderDimensionScore(worstDeviation(state, 'iron'));
 }
 
 // ----------------------------------------------------------------------
@@ -996,8 +995,11 @@ function renderReport() {
 
   const {
     abnormalityLevel,
+    provisional,
     abnormalityScore,
+    worstResult,
     answeredCount,
+    missingItems,
     firedRules,
     additionalFlags,
     timestamp
@@ -1042,13 +1044,13 @@ function renderReport() {
       </table>
     `;
 
-  const draftNote = abnormalityLevel === 'draft'
-    ? `<p class="muted">Fewer than 3 numeric lab values were entered, so the assessment is shown as a draft. Enter at least three numeric results to generate a graded report.</p>`
-    : '';
+  const missingNote = missingItems.length === 0
+    ? ''
+    : `<p class="muted">Not entered: ${esc(missingItems.join(', '))}. The level cannot be called normal without them.</p>`;
 
-  const bcc = bloodCountScore(state);
-  const cog = coagulationScore(state);
-  const iron = ironStudiesScore(state);
+  const bcc = worstDeviation(state, 'bloodCount');
+  const cog = worstDeviation(state, 'coagulation');
+  const iron = worstDeviation(state, 'iron');
 
   out.innerHTML = `
     <div class="report-card">
@@ -1057,26 +1059,26 @@ function renderReport() {
         <p class="muted">Generated ${esc(new Date(timestamp).toLocaleString())}</p>
       </header>
 
-      <h3>Composite Abnormality</h3>
+      <h3>Laboratory Results</h3>
       <p class="act-summary">
-        <span class="act-score-badge ${abnormalityLevelClass(abnormalityLevel)}">${abnormalityScore} / 100</span>
-        <span class="control-level">${esc(abnormalityLevelLabel(abnormalityLevel))}</span>
+        <span class="act-score-badge ${abnormalityLevelClass(abnormalityLevel)}">${esc(abnormalityResultLabel(abnormalityLevel, provisional))}</span>
+        ${worstResult === '' ? '' : `<span class="control-level">Worst result: ${esc(worstResult)} (${abnormalityScore} / 100 from the reference range)</span>`}
       </p>
-      <p class="muted">Based on ${answeredCount} numeric lab value${answeredCount === 1 ? '' : 's'}.</p>
-      ${draftNote}
+      <p class="muted">Based on ${answeredCount} laboratory result${answeredCount === 1 ? '' : 's'} only. Read it with the flags.</p>
+      ${missingNote}
 
-      <h3>Dimension scores</h3>
+      <h3>Worst result by panel</h3>
       <table class="subscales">
         <thead>
           <tr>
-            <th scope="col">Dimension</th>
-            <th scope="col">Score</th>
+            <th scope="col">Panel</th>
+            <th scope="col">Worst result</th>
           </tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Blood Count</th><td>${bcc == null ? '<span class="muted">No values</span>' : esc(`${bcc} / 100`)}</td></tr>
-          <tr><th scope="row">Coagulation</th><td>${cog == null ? '<span class="muted">No values</span>' : esc(`${cog} / 100`)}</td></tr>
-          <tr><th scope="row">Iron Studies</th><td>${iron == null ? '<span class="muted">No values</span>' : esc(`${iron} / 100`)}</td></tr>
+          <tr><th scope="row">Blood Count</th><td>${renderDimensionScore(bcc)}</td></tr>
+          <tr><th scope="row">Coagulation</th><td>${renderDimensionScore(cog)}</td></tr>
+          <tr><th scope="row">Iron Studies</th><td>${renderDimensionScore(iron)}</td></tr>
         </tbody>
       </table>
 
@@ -1099,15 +1101,9 @@ function renderReport() {
 function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
-  const { abnormalityLevel, abnormalityScore, answeredCount, firedRules } =
-    calculateAbnormality(state);
-  const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    abnormalityLevel,
-    abnormalityScore,
-    answeredCount,
-    firedRules,
-    additionalFlags,
+    ...calculateAbnormality(state),
+    additionalFlags: detectAdditionalFlags(state),
     timestamp: new Date().toISOString()
   };
   renderReport();

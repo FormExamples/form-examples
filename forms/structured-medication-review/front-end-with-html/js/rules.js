@@ -103,4 +103,21 @@ function requiredSectionsComplete(data) {
   );
 }
 
-export { POLYPHARMACY_THRESHOLD, HYPERPOLYPHARMACY_THRESHOLD, ACB_SIGNIFICANT_THRESHOLD, polypharmacyBandFor, anticholinergicBandFor, burdenBandFor, requiredSectionsComplete };
+/**
+ * The medicine answers a low burden needs and does not have: whether each
+ * medicine is regular, and its anticholinergic points. An empty list is not
+ * proof that the patient takes nothing.
+ */
+function unansweredBurdenItems(data) {
+  const medicines = data.medicines || [];
+  if (medicines.length === 0) return ['the medicines list'];
+  const items = [];
+  medicines.forEach((m, idx) => {
+    const name = m.drugName || `Medicine ${idx + 1}`;
+    if (m.isRegular === '') items.push(`regular or when required (${name})`);
+    if (m.anticholinergicBurdenPoints === null) items.push(`anticholinergic points (${name})`);
+  });
+  return items;
+}
+
+export { unansweredBurdenItems, POLYPHARMACY_THRESHOLD, HYPERPOLYPHARMACY_THRESHOLD, ACB_SIGNIFICANT_THRESHOLD, polypharmacyBandFor, anticholinergicBandFor, burdenBandFor, requiredSectionsComplete };

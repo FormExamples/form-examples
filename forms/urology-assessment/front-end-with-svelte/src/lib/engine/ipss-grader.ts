@@ -13,8 +13,10 @@ import { ipssCategory } from './utils';
  *   20-35 = Severe symptoms
  */
 export function calculateIPSS(data: AssessmentData): {
-  ipssScore: number;
+  ipssScore: number | null;
   ipssCategoryLabel: string;
+  provisional: boolean;
+  answeredTotal: number;
   firedRules: FiredRule[];
 } {
   const firedRules: FiredRule[] = [];
@@ -22,7 +24,7 @@ export function calculateIPSS(data: AssessmentData): {
 
   const scores: (number | null)[] = [q.q1, q.q2, q.q3, q.q4, q.q5, q.q6, q.q7];
 
-  let ipssScore = 0;
+  let answeredTotal = 0;
 
   for (let i = 0; i < scores.length; i++) {
     const score = scores[i];
@@ -34,13 +36,22 @@ export function calculateIPSS(data: AssessmentData): {
         description: question.text,
         score
       });
-      ipssScore += score;
+      answeredTotal += score;
     } else if (score !== null) {
-      ipssScore += score;
+      answeredTotal += score;
     }
   }
 
-  const ipssCategoryLabel = ipssCategory(ipssScore);
+  // Unanswered questions add nothing, so this is the lowest total the answers
+  // allow. It is the IPSS total only when all seven are answered.
+  const complete = scores.every((score) => score !== null && score !== undefined);
+  const ipssCategoryLabel = complete || answeredTotal > 7 ? ipssCategory(answeredTotal) : '';
 
-  return { ipssScore, ipssCategoryLabel, firedRules };
+  return {
+    ipssScore: complete ? answeredTotal : null,
+    ipssCategoryLabel,
+    provisional: !complete && ipssCategoryLabel !== '',
+    answeredTotal,
+    firedRules
+  };
 }

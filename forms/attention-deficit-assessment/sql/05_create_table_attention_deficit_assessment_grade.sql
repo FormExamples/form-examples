@@ -7,8 +7,8 @@ CREATE TABLE attention_deficit_assessment.grade (
         REFERENCES attention_deficit_assessment.assessment(id) ON DELETE CASCADE,
     part_a_darkly_shaded_count INTEGER
         CHECK (part_a_darkly_shaded_count IS NULL OR (part_a_darkly_shaded_count >= 0 AND part_a_darkly_shaded_count <= 6)),
-    screening_result VARCHAR(30) NOT NULL DEFAULT 'unlikely'
-        CHECK (screening_result IN ('highly_consistent', 'unlikely', 'incomplete')),
+    screening_result VARCHAR(30) NOT NULL DEFAULT ''
+        CHECK (screening_result IN ('unlikely', 'highly-consistent', '')),
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
@@ -24,7 +24,7 @@ COMMENT ON COLUMN attention_deficit_assessment.grade.assessment_id IS
 COMMENT ON COLUMN attention_deficit_assessment.grade.part_a_darkly_shaded_count IS
     'Number of Part A responses falling in the darkly shaded (clinically significant) range (0-6). NULL if incomplete.';
 COMMENT ON COLUMN attention_deficit_assessment.grade.screening_result IS
-    'ASRS screening outcome: highly_consistent (4+ shaded), unlikely (fewer than 4), or incomplete.';
+    'ASRS screening outcome: highly-consistent (4 or more shaded) or unlikely (fewer than 4). Empty while an answer it needs is missing.';
 COMMENT ON COLUMN attention_deficit_assessment.grade.graded_at IS
     'Timestamp when the ASRS grading was computed.';
 

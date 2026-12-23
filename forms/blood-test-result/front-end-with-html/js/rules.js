@@ -111,10 +111,11 @@ function hasAnyResultValue(r) {
  * Determines the overall reporting conclusion against reference ranges and
  * critical (panic) values:
  * - critical: a critical (panic) value is present.
- * - inconclusive: no analyte result values were measured / the specimen was
- *   inadequate with no confident impression.
+ * - inconclusive: the specimen was insufficient, with no impression.
  * - abnormal: one or more abnormal results are present.
  * - normal: no abnormal result on an adequate specimen.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * Returns the classification plus the audit-trail rules that fired.
  *
@@ -136,17 +137,7 @@ function classifyResult(r) {
     return { resultClassification: 'critical', firedRules };
   }
 
-  if (!hasAnyResultValue(r) && r.impression.trim() === '') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-01',
-      axis: 'classification',
-      category: 'no-result-values',
-      description:
-        'No analyte result values were measured and no impression was recorded; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
-  }
-
+  // Before the abnormal rule: a value from an unfit specimen may be an artefact of it.
   if (r.specimenCondition === 'insufficient' && r.impression.trim() === '') {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-02',
@@ -167,6 +158,18 @@ function classifyResult(r) {
         'One or more abnormal results are present, or a structured band (eGFR CKD stage or HbA1c band) deviates from normal; classified as abnormal.'
     });
     return { resultClassification: 'abnormal', firedRules };
+  }
+
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCOMPLETE-01',
+      axis: 'classification',
+      category: 'incomplete-report',
+      description:
+        'No abnormality is recorded, but the report is incomplete; result classification withheld.'
+    });
+    return { resultClassification: '', firedRules };
   }
 
   firedRules.push({
@@ -280,6 +283,22 @@ function gradeSeverity(r, classification) {
       description: 'Inconclusive study; abnormality severity not established.'
     });
     return { abnormalitySeverity: 'none', reportingCategory: category || 'indeterminate', firedRules };
+  }
+
+  // No finding grades the severity, but the report is incomplete: "none" is not yet known.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-SEV-INCOMPLETE-01',
+      axis: 'severity',
+      category: 'incomplete-report',
+      description:
+        'No finding that grades severity is recorded, but the report is incomplete; severity withheld.'
+    });
+    return {
+      abnormalitySeverity: '',
+      reportingCategory: r.reportingCategory.trim(),
+      firedRules
+    };
   }
 
   firedRules.push({
@@ -470,6 +489,18 @@ function gradeFollowUp(r, classification, severity) {
     };
   }
 
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-FU-INCOMPLETE-01',
+      axis: 'follow-up',
+      category: 'incomplete-report',
+      description:
+        'No escalation rule fired, but the report is incomplete; follow-up advice withheld.'
+    });
+    return { followUpUrgency: '', targetTimeframe: '', recommendedAction: '', firedRules };
+  }
+
   // ─── routine: least-urgent band, no rule fired ───
   firedRules.push({
     ruleId: 'R-FU-ROUTINE-01',
@@ -485,4 +516,39 @@ function gradeFollowUp(r, classification, severity) {
   };
 }
 
-export { hasCriticalValue, hasAbnormalResult, analyteValues, hasAnyResultValue, structuredReportingCategory, classifyResult, gradeSeverity, gradeCompleteness, gradeFollowUp };
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems = [
+  {
+    label: 'specimen condition',
+    recorded: (r) => r.specimenCondition !== ''
+  },
+  {
+    label: 'result values',
+    recorded: (r) => hasAnyResultValue(r)
+  },
+  {
+    label: 'overall result status',
+    recorded: (r) => r.overallResultStatus !== ''
+  },
+  {
+    label: 'findings narrative',
+    recorded: (r) => r.findingsNarrative.trim() !== ''
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/**
+ * Labels of the items still to be recorded before the report can support a normal result.
+ * @returns {string[]}
+ */
+function missingForConclusion(r) {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}
+
+export { hasCriticalValue, hasAbnormalResult, analyteValues, hasAnyResultValue, structuredReportingCategory, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

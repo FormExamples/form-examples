@@ -16,22 +16,23 @@ export function bandForTotal(total: number): Band {
 }
 
 /**
- * Grade a single timepoint: sum the five signs, derive the band, and record how
- * many signs were answered.
+ * Grade a single timepoint. Each missing sign is worth 0, 1 or 2, so the total
+ * is null until all five are answered. A band still stands if the highest
+ * possible total is below 7, because no answer could then make it reassuring.
  */
 export function gradeTimepoint(t: Timepoint): GradedTimepoint {
-  let total = 0;
-  let answeredCount = 0;
-  for (const rule of apgarRules) {
-    total += rule.score(t);
-    if (t[rule.sign] !== '') answeredCount++;
-  }
+  const missingSigns = apgarRules.filter((r) => t[r.sign] === '').map((r) => r.sign);
+  const sum = apgarRules.reduce((acc, rule) => acc + rule.score(t), 0);
+  const maxTotal = sum + 2 * missingSigns.length;
+  const complete = missingSigns.length === 0;
   return {
     timepointMinutes: t.timepointMinutes,
-    total,
-    band: bandForTotal(total),
-    answeredCount,
-    scored: answeredCount > 0
+    total: complete ? sum : null,
+    maxTotal,
+    band: complete || maxTotal < 7 ? bandForTotal(maxTotal) : '',
+    answeredCount: apgarRules.length - missingSigns.length,
+    missingSigns,
+    scored: missingSigns.length < apgarRules.length
   };
 }
 
@@ -70,11 +71,12 @@ export function evaluateFiredSigns(data: AssessmentData): FiredSign[] {
   return fired;
 }
 
-/** Trend across consecutive scored timepoints, ordered by minutes. */
+/** Trend across the last two scored timepoints; both totals must be complete. */
 export function trendFor(scored: GradedTimepoint[]): Trend {
   if (scored.length < 2) return 'insufficient';
   const latest = scored[scored.length - 1].total;
   const previous = scored[scored.length - 2].total;
+  if (latest === null || previous === null) return 'insufficient';
   return latest > previous ? 'improving' : latest < previous ? 'falling' : 'static';
 }
 
@@ -89,9 +91,8 @@ export function trendFor(scored: GradedTimepoint[]): Trend {
  *            | latest < previous     -> 'falling'
  *            | otherwise             -> 'static'
  *
- * A missing sign contributes 0 to that timepoint's total (absent, not scored);
- * `flagged-issues.ts` raises a data-completeness flag separately. Trend operates
- * on scored timepoints only, sorted by minutes after birth.
+ * A total needs all five signs. The summary takes the lowest total or highest
+ * possible total; a reassuring summary is withheld while any sign is missing.
  */
 export function calculateApgarGrade(data: AssessmentData): GradingResult {
   const timepoints = (data.timepoints || []).map(gradeTimepoint);
@@ -104,8 +105,16 @@ export function calculateApgarGrade(data: AssessmentData): GradingResult {
   const firedSigns = evaluateFiredSigns(data);
   const flaggedIssues = detectFlaggedIssues(data, timepoints);
 
+  const complete = timepoints.length > 0 && timepoints.every((g) => g.total !== null);
+  const known = timepoints.filter((g) => g.band !== '').map((g) => g.maxTotal);
+  const lowest = known.length > 0 ? Math.min(...known) : null;
+  const lowestTotal = lowest !== null && (complete || lowest < 7) ? lowest : null;
+
   return {
     timepoints,
+    lowestTotal,
+    summaryBand: lowestTotal === null ? '' : bandForTotal(lowestTotal),
+    complete,
     trend,
     firedSigns,
     flaggedIssues,

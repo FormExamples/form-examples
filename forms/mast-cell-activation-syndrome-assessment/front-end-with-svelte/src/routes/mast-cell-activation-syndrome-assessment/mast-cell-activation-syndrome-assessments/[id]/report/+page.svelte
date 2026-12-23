@@ -3,7 +3,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { mcasScoreColor, calculateAge } from '#lib/engine/utils.js';
+  import { calculateAge, mcasScoreColor, mcasScoreText, SCORE_NOTE } from '#lib/engine/utils.js';
   import Badge from '#lib/components/ui/Badge.svelte';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
@@ -74,12 +74,14 @@
   <main class="mx-16 px-4 py-6">
     <!-- MCAS score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {mcasScoreColor(result.symptomScore)}">
-      <div class="text-3xl font-bold">MCAS Symptom Score {result.symptomScore}/40</div>
-      <div class="mt-1 text-lg">{result.mcasCategory} symptom burden</div>
+      <div class="text-3xl font-bold">
+        MCAS Symptom Score: {mcasScoreText(result.symptomScore, result.provisional)}
+      </div>
       <div class="mt-1 text-sm">{result.organSystemsAffected} organ system(s) affected</div>
       <div class="mt-3 flex justify-center">
-        <Badge score={result.symptomScore} />
+        <Badge score={result.symptomScore} provisional={result.provisional} />
       </div>
+      <div class="mt-2 text-sm">{SCORE_NOTE}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>

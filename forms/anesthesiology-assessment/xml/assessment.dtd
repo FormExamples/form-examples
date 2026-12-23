@@ -1,4 +1,4 @@
-<!ELEMENT assessment (id,created_at,updated_at,deleted_at,patient_id,status)>
+<!ELEMENT assessment (id,created_at,updated_at,deleted_at,patient_id,status,rcri_high_risk_surgery)>
 <!ATTLIST assessment xmlns CDATA #FIXED "https://formexamples.github.io/anesthesiology-assessment/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -6,3 +6,4 @@
 <!ELEMENT deleted_at (#PCDATA)>
 <!ELEMENT patient_id (#PCDATA)>
 <!ELEMENT status (#PCDATA)>
+<!ELEMENT rcri_high_risk_surgery (#PCDATA)>

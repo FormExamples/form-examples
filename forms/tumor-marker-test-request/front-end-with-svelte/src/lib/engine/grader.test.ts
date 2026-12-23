@@ -23,6 +23,7 @@ function createMonitoringRequest(): TumorMarkerRequest {
   r.context.previousMarkerDate = '2026-03-12';
   r.triage.urgency = 'routine';
   r.triage.setting = 'outpatient';
+  r.context.screenComplete = true;
   return r;
 }
 
@@ -36,6 +37,7 @@ function createSuspectedOvarianRequest(): TumorMarkerRequest {
   r.context.previousMarkerValue = null;
   r.context.previousMarkerDate = '';
   r.triage.urgency = 'two-week-wait';
+  r.context.screenComplete = true;
   return r;
 }
 
@@ -156,9 +158,9 @@ describe('Tumor marker request four-axis vetting engine', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('returns a provisional band when no indication is recorded', () => {
+  it('does not score appropriateness when no indication is recorded', () => {
     const appr = scoreAppropriateness({ ...createDefaultRequest().markers, ca125: true }, '');
-    expect(appr.band).toBe('may-be-appropriate');
+    expect(appr.band).toBe('');
     expect(appr.firedRules.some((r) => r.ruleId === 'R-APPROP-INDICATION-UNSPECIFIED')).toBe(true);
   });
 });
@@ -187,5 +189,25 @@ describe('Tumor marker request flag detection', () => {
       screeningMisuse: appr.screeningMisuse
     });
     expect(flags).toHaveLength(0);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('withholds the interpretation band from a blank request', () => {
+    const g = calculateGrade(createDefaultRequest());
+    expect(g.interpretationBand).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(g.recommendation).not.toBe('accept');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-INTERP-INCOMPLETE')).toBe(true);
+    expect(g.firedRules.some((r) => r.ruleId === 'R-INTERP-OK')).toBe(false);
+    expect(g.flags.some((f) => f.flagId === 'F-UNANSWERED-001')).toBe(true);
+  });
+
+  it('shows a raised band at once, marked provisional', () => {
+    const r = createDefaultRequest();
+    r.context.onTreatment = true;
+    const g = calculateGrade(r);
+    expect(g.interpretationBand).toBe('caution');
+    expect(g.provisional).toBe(true);
   });
 });

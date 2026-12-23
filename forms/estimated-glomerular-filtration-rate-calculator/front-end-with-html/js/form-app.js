@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateEgfr } from './grader.js';
-import { emptyAssessment, equationLabel, priorityLabel, sexLabel, stageClass, stageLabel } from './types.js';
+import { EQUATION_NOTE, emptyAssessment, equationLabel, priorityLabel, sexLabel, stageClass, stageLabel } from './types.js';
 
 // eGFR Calculator — single-page wizard (vanilla JavaScript, no build).
 //
@@ -595,10 +595,11 @@ function renderReport() {
     ['Serum creatinine (mg/dL)', serumCreatinineMgDl === null ? 'Not recorded' : `${serumCreatinineMgDl} mg/dL`],
     ['Age', ageYears === null ? 'Not recorded' : `${ageYears} years`],
     ['Sex', sex === '' ? 'Not recorded' : esc(sexLabel(sex))],
-    ['Equation', equation === '' ? 'Not recorded' : esc(equationLabel(equation))],
+    ['Equation used', 'CKD-EPI 2021 creatinine'],
+    ['Equation selected (recorded only)', equation === '' ? 'Not recorded' : esc(equationLabel(equation))],
     ['Steady state', steadyState === '' ? 'Not recorded' : (steadyState === 'yes' ? 'Yes' : 'No')],
     ['eGFR', fmtEgfr(egfrRaw)],
-    ['CKD G-stage', egfrStage === null ? 'Not staged' : `${egfrStage} — ${egfrStageLabel}`]
+    ['CKD G-stage', egfrStage === null ? 'Incomplete' : `${egfrStage} — ${egfrStageLabel}`]
   ].map(([name, value]) => `
     <tr>
       <th scope="row">${esc(name)}</th>
@@ -623,10 +624,10 @@ function renderReport() {
   let interpretation;
   switch (egfrStage) {
     case 'G5':
-      interpretation = `<p>The eGFR is <strong>below 15 mL/min/1.73 m² (G5, kidney failure)</strong>. Refer to nephrology urgently for renal-replacement or conservative-care planning per NICE NG203, and review all renally-cleared medicines.</p>`;
+      interpretation = `<p>The eGFR is <strong>below 15 mL/min/1.73 m² (G5, kidney failure)</strong>. Refer to nephrology urgently for renal-replacement or conservative-care planning, and review all renally-cleared medicines.</p>`;
       break;
     case 'G4':
-      interpretation = `<p>The eGFR is <strong>15–29 mL/min/1.73 m² (G4, severely decreased)</strong>. Refer to nephrology per NICE NG203, assess CKD complications, and review renally-cleared drugs and contrast exposure.</p>`;
+      interpretation = `<p>The eGFR is <strong>15–29 mL/min/1.73 m² (G4, severely decreased)</strong>. Refer to nephrology, assess CKD complications, and review renally-cleared drugs and contrast exposure.</p>`;
       break;
     case 'G3b':
       interpretation = `<p>The eGFR is <strong>30–44 mL/min/1.73 m² (G3b)</strong>. Monitor renal function, check albuminuria (ACR) and blood pressure, and review renally-cleared medicines.</p>`;
@@ -641,7 +642,13 @@ function renderReport() {
       interpretation = `<p>The eGFR is <strong>≥ 90 mL/min/1.73 m² (G1, normal or high)</strong>. Interpret in the clinical context; a G-stage alone is not CKD without other evidence of kidney damage.</p>`;
       break;
     default:
-      interpretation = `<p>The eGFR could not be computed because a required input (serum creatinine, age, or sex) is missing. Record the missing input(s), then re-calculate.</p>`;
+      interpretation = ageYears !== null && ageYears < 18
+        ? `<p>The CKD-EPI equation is for adults aged 18 or over, so no eGFR is given. Use a paediatric equation.</p>`
+        : `<p>The eGFR could not be computed because a required input (serum creatinine, age, or sex) is missing. Record the missing input(s), then re-calculate.</p>`;
+  }
+
+  if (egfrStage !== null && steadyState === 'no') {
+    interpretation = `<p><strong>Renal function is not at steady state, so do not use this G-stage.</strong> Repeat the creatinine and consider acute kidney injury.</p>`;
   }
 
   out.innerHTML = `
@@ -672,6 +679,7 @@ function renderReport() {
 
       <h3>Interpretation</h3>
       ${interpretation}
+      <p class="muted">${esc(EQUATION_NOTE)}</p>
 
       <h3>Flagged issues (${flaggedIssues.length})</h3>
       ${flagsList}

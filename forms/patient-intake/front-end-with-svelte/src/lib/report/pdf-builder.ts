@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { riskLevelLabel, calculateAge } from '#lib/engine/utils.js';
+import { riskLevelDisplay, riskLevelLabel, calculateAge } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,7 +29,7 @@ export function buildPdfDocument(
     content: [
       // Title & Risk Level
       {
-        text: `Risk Level: ${result.riskLevel.toUpperCase()}`,
+        text: `Risk Level: ${riskLevelDisplay(result).toUpperCase()}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',

@@ -7,6 +7,7 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">Palliative Assessment</h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/palliative-assessment/{plural}/new"
@@ -53,9 +54,9 @@
       <div>
         <dt class="font-semibold text-base-content">Documentation</dt>
         <dd class="mt-1 text-base-content/70">
-          Uses the Edmonton Symptom Assessment System-revised (ESAS-r): ten symptoms scored 0-10,
-          total 0-100, banded None / Mild / Moderate / Severe, with any single symptom ≥ 7 flagged
-          for urgent review.
+          Uses the Edmonton Symptom Assessment System-revised (ESAS-r): nine named symptoms and one
+          optional symptom scored 0-10, total of the nine 0-90, banded None / Mild / Moderate /
+          Severe, with any single symptom ≥ 7 flagged for urgent review.
         </dd>
       </div>
     </dl>

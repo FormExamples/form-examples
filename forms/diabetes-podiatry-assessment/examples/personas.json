@@ -55,6 +55,7 @@
         "rightFootRisk": "low",
         "leftFootRisk": "low",
         "overallRisk": "low",
+        "provisional": false,
         "reviewPathway": "annual-review",
         "reviewIntervalMonths": 12,
         "referral": "none",
@@ -64,7 +65,7 @@
             "id": "R-OVERALL-LOW-01",
             "stage": "review",
             "category": "low-risk",
-            "description": "Low risk (no risk factors on either foot) — annual review."
+            "description": "Low risk (no risk factors on either foot except callus alone) — annual review."
           }
         ],
         "flaggedIssues": []
@@ -118,6 +119,7 @@
         "rightFootRisk": "moderate",
         "leftFootRisk": "low",
         "overallRisk": "moderate",
+        "provisional": false,
         "reviewPathway": "moderate-risk-review",
         "reviewIntervalMonths": 6,
         "referral": "foot-protection-service",
@@ -127,7 +129,7 @@
             "id": "R-OVERALL-MODERATE-01",
             "stage": "review",
             "category": "moderate-risk",
-            "description": "Moderate risk (one risk factor on the worse foot) — 6-monthly review by the foot protection service."
+            "description": "Moderate risk (neuropathy, peripheral arterial disease, or deformity on the worse foot) — 6-monthly review by the foot protection service."
           }
         ],
         "flaggedIssues": []
@@ -135,7 +137,7 @@
     },
     {
       "name": "high-risk-combined-factors",
-      "description": "Type 2 diabetes 15 years, left foot has both insensate neuropathy and diminished pulses plus callus — two combined risk factors with no ulcer/amputation history routes to high risk on the looser 3-monthly interval.",
+      "description": "Type 2 diabetes 15 years, left foot has both insensate neuropathy and diminished pulses plus callus — two combined risk factors with no ulcer/amputation history routes to high risk on the looser 2-monthly interval.",
       "state": {
         "context": {
           "assessedAt": "2026-09-01",
@@ -181,8 +183,9 @@
         "rightFootRisk": "low",
         "leftFootRisk": "high",
         "overallRisk": "high",
+        "provisional": false,
         "reviewPathway": "high-risk-review",
-        "reviewIntervalMonths": 3,
+        "reviewIntervalMonths": 2,
         "referral": "multidisciplinary-foot-team",
         "status": "complete",
         "firedRules": [
@@ -190,7 +193,7 @@
             "id": "R-OVERALL-HIGH-02",
             "stage": "patient-wide",
             "category": "high-risk",
-            "description": "High risk from combined risk factors or renal replacement therapy, without an ulcer/amputation history — 3-monthly review by the multidisciplinary foot team."
+            "description": "High risk from combined risk factors or renal replacement therapy, without an ulcer/amputation history — review every 2 months by the multidisciplinary foot team."
           }
         ],
         "flaggedIssues": [
@@ -259,6 +262,7 @@
         "rightFootRisk": "high",
         "leftFootRisk": "low",
         "overallRisk": "high",
+        "provisional": false,
         "reviewPathway": "high-risk-review",
         "reviewIntervalMonths": 1,
         "referral": "multidisciplinary-foot-team",
@@ -322,6 +326,7 @@
         "rightFootRisk": "low",
         "leftFootRisk": "active-urgent",
         "overallRisk": "active-urgent",
+        "provisional": false,
         "reviewPathway": "urgent-mdt-referral",
         "reviewIntervalMonths": null,
         "referral": "urgent-mdt",
@@ -414,6 +419,7 @@
         "rightFootRisk": "active-urgent",
         "leftFootRisk": "low",
         "overallRisk": "active-urgent",
+        "provisional": false,
         "reviewPathway": "urgent-mdt-referral",
         "reviewIntervalMonths": null,
         "referral": "urgent-mdt",
@@ -440,6 +446,199 @@
             "priority": "medium",
             "description": "Two or more risk factors combined on at least one foot (e.g. neuropathy and peripheral arterial disease, or either combined with callus/deformity).",
             "suggestedAction": "Review referral timing to the multidisciplinary foot team."
+          }
+        ]
+      }
+    },
+    {
+      "name": "published-callus-alone-low",
+      "description": "NICE NG19 1.3.6 reference case: callus alone on the right foot, nothing else on either foot, is low risk with annual review.",
+      "state": {
+        "context": {
+          "assessedAt": "2026-09-01",
+          "assessmentSetting": "annual-review"
+        },
+        "riskFactors": {
+          "diabetesType": "type-2",
+          "yearsSinceDiagnosis": 5,
+          "onRenalReplacementTherapy": "no",
+          "visualAcuityImpairment": "no",
+          "selfCareAbility": "independent",
+          "footwearAppropriate": "yes"
+        },
+        "rightFoot": {
+          "neuropathyStatus": "sensate",
+          "pulsesStatus": "normal",
+          "deformity": "no",
+          "callus": "yes",
+          "skinBreakdown": "no",
+          "activeUlcer": "no",
+          "ulcerSeverity": "",
+          "previousUlcer": "no",
+          "previousAmputation": "none",
+          "suspectedCharcot": "no"
+        },
+        "leftFoot": {
+          "neuropathyStatus": "sensate",
+          "pulsesStatus": "normal",
+          "deformity": "no",
+          "callus": "no",
+          "skinBreakdown": "no",
+          "activeUlcer": "no",
+          "ulcerSeverity": "",
+          "previousUlcer": "no",
+          "previousAmputation": "none",
+          "suspectedCharcot": "no"
+        },
+        "note": {
+          "clinicalContext": "No concerns raised at review; patient self-inspects feet weekly."
+        }
+      },
+      "expected": {
+        "rightFootRisk": "low",
+        "leftFootRisk": "low",
+        "overallRisk": "low",
+        "provisional": false,
+        "reviewPathway": "annual-review",
+        "reviewIntervalMonths": 12,
+        "referral": "none",
+        "status": "complete",
+        "firedRules": [
+          {
+            "id": "R-OVERALL-LOW-01",
+            "stage": "review",
+            "category": "low-risk",
+            "description": "Low risk (no risk factors on either foot except callus alone) — annual review."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "published-deformity-and-callus-moderate",
+      "description": "NICE NG19 1.3.6 reference case: deformity with callus, but no neuropathy or arterial disease, is moderate risk (high needs neuropathy or arterial disease).",
+      "state": {
+        "context": {
+          "assessedAt": "2026-09-01",
+          "assessmentSetting": "annual-review"
+        },
+        "riskFactors": {
+          "diabetesType": "type-2",
+          "yearsSinceDiagnosis": 5,
+          "onRenalReplacementTherapy": "no",
+          "visualAcuityImpairment": "no",
+          "selfCareAbility": "independent",
+          "footwearAppropriate": "yes"
+        },
+        "rightFoot": {
+          "neuropathyStatus": "sensate",
+          "pulsesStatus": "normal",
+          "deformity": "no",
+          "callus": "no",
+          "skinBreakdown": "no",
+          "activeUlcer": "no",
+          "ulcerSeverity": "",
+          "previousUlcer": "no",
+          "previousAmputation": "none",
+          "suspectedCharcot": "no"
+        },
+        "leftFoot": {
+          "neuropathyStatus": "sensate",
+          "pulsesStatus": "normal",
+          "deformity": "yes",
+          "callus": "yes",
+          "skinBreakdown": "no",
+          "activeUlcer": "no",
+          "ulcerSeverity": "",
+          "previousUlcer": "no",
+          "previousAmputation": "none",
+          "suspectedCharcot": "no"
+        },
+        "note": {
+          "clinicalContext": "No concerns raised at review; patient self-inspects feet weekly."
+        }
+      },
+      "expected": {
+        "rightFootRisk": "low",
+        "leftFootRisk": "moderate",
+        "overallRisk": "moderate",
+        "provisional": false,
+        "reviewPathway": "moderate-risk-review",
+        "reviewIntervalMonths": 6,
+        "referral": "foot-protection-service",
+        "status": "complete",
+        "firedRules": [
+          {
+            "id": "R-OVERALL-MODERATE-01",
+            "stage": "review",
+            "category": "moderate-risk",
+            "description": "Moderate risk (neuropathy, peripheral arterial disease, or deformity on the worse foot) — 6-monthly review by the foot protection service."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "left-pulses-not-tested-withheld",
+      "description": "Partly examined: everything clear but the left foot pulses were not tested, so the left foot, the overall risk, the pathway and the referral are withheld.",
+      "state": {
+        "context": {
+          "assessedAt": "2026-09-01",
+          "assessmentSetting": "annual-review"
+        },
+        "riskFactors": {
+          "diabetesType": "type-2",
+          "yearsSinceDiagnosis": 5,
+          "onRenalReplacementTherapy": "no",
+          "visualAcuityImpairment": "no",
+          "selfCareAbility": "independent",
+          "footwearAppropriate": "yes"
+        },
+        "rightFoot": {
+          "neuropathyStatus": "sensate",
+          "pulsesStatus": "normal",
+          "deformity": "no",
+          "callus": "no",
+          "skinBreakdown": "no",
+          "activeUlcer": "no",
+          "ulcerSeverity": "",
+          "previousUlcer": "no",
+          "previousAmputation": "none",
+          "suspectedCharcot": "no"
+        },
+        "leftFoot": {
+          "neuropathyStatus": "sensate",
+          "pulsesStatus": "not-tested",
+          "deformity": "no",
+          "callus": "no",
+          "skinBreakdown": "no",
+          "activeUlcer": "no",
+          "ulcerSeverity": "",
+          "previousUlcer": "no",
+          "previousAmputation": "none",
+          "suspectedCharcot": "no"
+        },
+        "note": {
+          "clinicalContext": "No concerns raised at review; patient self-inspects feet weekly."
+        }
+      },
+      "expected": {
+        "rightFootRisk": "low",
+        "leftFootRisk": "",
+        "overallRisk": "",
+        "provisional": false,
+        "reviewPathway": "",
+        "reviewIntervalMonths": null,
+        "referral": "",
+        "status": "incomplete",
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete",
+            "priority": "medium",
+            "description": "Not recorded or not tested (1): left foot pulses.",
+            "suggestedAction": "Complete the examination of both feet; the risk may be higher than shown."
           }
         ]
       }

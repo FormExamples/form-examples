@@ -65,6 +65,35 @@ periprocedural anticoagulant action.
 | Thyroid | fine-needle-aspiration / image-guided | characterize-lesion, suspected-malignancy |
 | Soft tissue | core-needle / image-guided / incision | suspected-malignancy, characterize-lesion |
 
+### Unanswered questions
+
+A safety question that nobody answered is not a pass. The bleeding-risk band depends on:
+
+- INR and platelet count, unless the site is skin, breast, thyroid, or bone marrow
+- "All questions asked" (`bleeding.screenComplete`): the clinician confirms that the bleeding-risk questions were asked, so that an unticked box means "no"
+
+While any of these is open:
+
+- The lowest band (`low`) is withheld: the band is `''`, shown as "Incomplete", and `R-BLEED-INCOMPLETE`
+  names the open questions.
+- An answer that raises the band raises it at once. Below `high` it is shown as
+  "At least" and `provisional` is true, because another answer could still raise it.
+- The request is not accepted: "accept" becomes `query-referrer`.
+- The `F-UNANSWERED-001` flag (high) lists the open questions.
+- The anticoagulant action says "Not assessed" unless an answer already calls for one.
+
+Appropriateness is not scored until the request says what is wanted and why: the score is
+`null` and its band `''`. The triage tier `routine` on a blank request is the default queue,
+not a finding.
+
+Source for the four exempt sites: the Society of Interventional Radiology does not
+routinely recommend an INR or a platelet count before low-risk procedures, which
+include superficial biopsies (breast, thyroid, bone marrow), and does before
+high-risk ones, which include solid-organ and deep biopsies (Patel I.J. et al.,
+[*J Vasc Interv Radiol* 2019;30:1168–1184](https://doi.org/10.1016/j.jvir.2019.04.017),
+Table 3). It also lists palpable lymph-node and soft-tissue biopsies as low risk, but
+this form does not ask whether the lesion is superficial, so it asks for both tests there.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

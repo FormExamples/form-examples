@@ -14,7 +14,7 @@ pub struct Model {
     pub id: Uuid,
     #[serde(skip)]
     pub deleted_at: Option<DateTimeWithTimeZone>,
-    pub severity_score: i32,
+    pub severity_score: Option<i32>,
     pub severity_level: String,
     pub red_flag_count: i32,
     pub urgent_referral_recommended: bool,

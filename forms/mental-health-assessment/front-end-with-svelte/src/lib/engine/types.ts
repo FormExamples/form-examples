@@ -162,12 +162,32 @@ export interface AssessmentData {
 
 export type SeverityLevel = 'minimal' | 'mild' | 'moderate' | 'moderately-severe' | 'severe';
 
+export interface ItemTally {
+  answeredTotal: number;
+  answeredCount: number;
+  complete: boolean;
+}
+
+export interface ItemScore {
+  id: string;
+  question: string;
+  score: number;
+}
+
 export interface ScoreResult {
   instrument: string;
-  score: number;
+  /** `null` until every item is answered. */
+  score: number | null;
+  answeredTotal: number;
+  answeredCount: number;
+  itemCount: number;
   maxScore: number;
-  severity: SeverityLevel;
+  /** '' while unanswered items leave the lowest band possible. */
+  severity: SeverityLevel | '';
+  /** The severity is already certain to be at least this. */
+  provisional: boolean;
   label: string;
+  itemScores: ItemScore[];
 }
 
 export interface AdditionalFlag {
@@ -180,6 +200,9 @@ export interface AdditionalFlag {
 export interface GradingResult {
   phq9: ScoreResult;
   gad7: ScoreResult;
+  /** `null` until the three AUDIT-C items are answered. */
+  auditC: number | null;
+  auditCAnsweredTotal: number;
   additionalFlags: AdditionalFlag[];
   timestamp: string;
 }

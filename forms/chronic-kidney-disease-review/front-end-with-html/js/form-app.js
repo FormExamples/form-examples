@@ -1,5 +1,5 @@
 import { review } from './grader.js';
-import { albuminuriaCategoryClass, albuminuriaCategoryLabel, emptyAssessment, gfrCategoryClass, gfrCategoryLabel, kdigoRiskZoneClass, kdigoRiskZoneLabel, priorityClass, priorityLabel, referralDecisionLabel, reviewStatusClass, reviewStatusLabel } from './types.js';
+import { albuminuriaCategoryClass, albuminuriaCategoryLabel, bpStatusText, bpTargetText, emptyAssessment, gfrCategoryClass, gfrCategoryLabel, kdigoRiskZoneClass, priorityClass, priorityLabel, referralDecisionLabel, reviewStatusClass, reviewStatusLabel, zoneText } from './types.js';
 
 // Chronic Kidney Disease Annual Review — single-page wizard (vanilla
 // JavaScript, no build).
@@ -427,7 +427,7 @@ function renderStep2() {
   card.appendChild(selectInput({
     label: 'Diabetes status', section: 'patient', field: 'diabetesStatus',
     options: OPTIONS.diabetesStatus,
-    hint: 'Diabetes tightens the blood-pressure target to 130/80.'
+    hint: 'Recorded for context; the blood-pressure target depends on the ACR alone.'
   }));
   card.appendChild(selectInput({
     label: 'Primary cause of CKD', section: 'patient', field: 'primaryCause',
@@ -457,7 +457,7 @@ function renderStep3() {
   card.appendChild(numberInput({
     label: 'Previous eGFR (mL/min/1.73 m²)', section: 'renal', field: 'previousEgfr',
     min: 1, max: 200, step: 0.1, placeholder: 'e.g. 68',
-    hint: 'Used for the rapid-decline check (≥ 25% fall with G-stage change, or ≥ 15/year).'
+    hint: 'Used for the rapid-decline check (≥ 25% fall with G-stage change within 12 months, or ≥ 15/year).'
   }));
   card.appendChild(textInput({
     label: 'Previous eGFR sample date', section: 'renal', field: 'previousEgfrDate', type: 'date'
@@ -490,7 +490,7 @@ function renderStep5() {
   const card = sectionCard({
     stepNumber: 5,
     title: 'Blood pressure',
-    description: 'Best of repeated seated readings (mmHg). Target is 130/80 with diabetes or ACR ≥ 70, else 140/90.'
+    description: 'Best of repeated seated readings (mmHg). Target is 130/80 with ACR ≥ 70, else 140/90.'
   });
   card.appendChild(numberInput({
     label: 'Systolic blood pressure (mmHg)', section: 'bloodPressure',
@@ -571,7 +571,7 @@ function renderStep7() {
   card.appendChild(numberInput({
     label: 'Haemoglobin (g/L)', section: 'bloods', field: 'haemoglobin',
     min: 20, max: 250, step: 1, placeholder: 'e.g. 132',
-    hint: '< 110 raises an anaemia-of-CKD flag.'
+    hint: '110 or below raises an anaemia-of-CKD flag.'
   }));
   return card;
 }
@@ -616,22 +616,15 @@ function renderLiveSummary() {
     ? `<span class="risk-badge ${albuminuriaCategoryClass(g.albuminuriaCategory)}">${esc(albuminuriaCategoryLabel(g.albuminuriaCategory))}</span>`
     : `<span class="risk-badge">Not staged</span>`;
   const zoneBadge = g.kdigoRiskZone
-    ? `<span class="risk-badge ${kdigoRiskZoneClass(g.kdigoRiskZone)}">${esc(kdigoRiskZoneLabel(g.kdigoRiskZone))}</span>`
-    : `<span class="risk-badge">Not classified</span>`;
+    ? `<span class="risk-badge ${kdigoRiskZoneClass(g.kdigoRiskZone)}">${esc(zoneText(g))}</span>`
+    : `<span class="risk-badge">Incomplete</span>`;
   const reviewBadge =
     `<span class="risk-badge ${reviewStatusClass(g.reviewStatus)}">${esc(reviewStatusLabel(g.reviewStatus))}</span>`;
-
-  const bpt = g.bloodPressureTarget;
-  const bpNote = g.bloodPressureAtTarget === null
-    ? 'no blood pressure recorded'
-    : g.bloodPressureAtTarget
-    ? 'at target'
-    : 'above target';
 
   return (
     `<div class="readout-line">G-stage ${gBadge} &nbsp; A-stage ${aBadge}</div>` +
     `<div class="readout-line">KDIGO zone ${zoneBadge} ` +
-    `<span class="muted">(target ${bpt.systolic}/${bpt.diastolic}; ${esc(bpNote)})</span></div>` +
+    `<span class="muted">(target ${esc(bpTargetText(g.bloodPressureTarget))}; ${esc(bpStatusText(g.bloodPressureAtTarget))})</span></div>` +
     `<div class="readout-line">Review ${reviewBadge} ` +
     `<span class="muted">(${documented} of ${total} bundle items; ` +
     `${g.flaggedIssues.length} flag${g.flaggedIssues.length === 1 ? '' : 's'})</span></div>`
@@ -703,7 +696,7 @@ function renderReport() {
   if (!out) return;
 
   const {
-    gfrCategory, albuminuriaCategory, kdigoRiskZone, bloodPressureTarget,
+    gfrCategory, albuminuriaCategory, kdigoRiskZone, kdigoRiskZoneProvisional, bloodPressureTarget,
     bloodPressureAtTarget, reviewStatus, completenessScore, componentStatuses,
     flaggedIssues, firedCriteria, timestamp
   } = lastResult;
@@ -764,12 +757,6 @@ function renderReport() {
     ? `<p>The review is <strong>incomplete</strong> — eGFR is missing or two or more bundle items are outstanding, so the review cannot be reliably classified.</p>`
     : `<p><strong>${total - documented}</strong> bundle item(s) remain outstanding — complete them for a whole annual review.</p>`;
 
-  const bpNote = bloodPressureAtTarget === null
-    ? 'no blood pressure recorded'
-    : bloodPressureAtTarget
-    ? 'recorded blood pressure is at target'
-    : 'recorded blood pressure is above target';
-
   out.innerHTML = `
     <div class="report-card">
       <header class="report-header">
@@ -780,7 +767,7 @@ function renderReport() {
       <div class="risk-banner ${notClassified ? '' : kdigoRiskZoneClass(kdigoRiskZone)}">
         <div>
           <span class="risk-banner-label">KDIGO risk zone</span>
-          <span class="risk-banner-value">${notClassified ? 'Not classified' : esc(kdigoRiskZoneLabel(kdigoRiskZone))}</span>
+          <span class="risk-banner-value">${esc(zoneText(lastResult))}</span>
         </div>
         <span class="risk-badge ${gfrCategoryClass(gfrCategory)}">${esc(gfrCategoryLabel(gfrCategory))}</span>
         <span class="risk-badge ${albuminuriaCategoryClass(albuminuriaCategory)}">${esc(albuminuriaCategoryLabel(albuminuriaCategory))}</span>
@@ -798,14 +785,17 @@ function renderReport() {
       <p>
         GFR category <strong>${esc(gfrCategoryLabel(gfrCategory))}</strong>;
         albuminuria category <strong>${esc(albuminuriaCategoryLabel(albuminuriaCategory))}</strong>;
-        combined KDIGO risk zone <strong>${notClassified ? 'not classified' : esc(kdigoRiskZoneLabel(kdigoRiskZone))}</strong>.
+        combined KDIGO risk zone <strong>${esc(zoneText(lastResult))}</strong>.
       </p>
       ${zoneAdvice}
+      ${kdigoRiskZoneProvisional && kdigoRiskZone !== 'very-high'
+        ? '<p>The eGFR or the urine ACR is missing, so the risk zone may be higher.</p>'
+        : ''}
 
       <h3>Blood-pressure target</h3>
       <p>
-        Applicable target <strong>${bloodPressureTarget.systolic}/${bloodPressureTarget.diastolic}</strong> mmHg —
-        ${esc(bpNote)}.
+        Applicable target <strong>${esc(bpTargetText(bloodPressureTarget))}</strong> —
+        ${esc(bpStatusText(bloodPressureAtTarget))}.
       </p>
 
       <h3>Review completeness</h3>

@@ -5,7 +5,7 @@ CREATE TABLE respirology_assessment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES respirology_assessment.assessment(id) ON DELETE CASCADE,
-    mrc_grade INTEGER NOT NULL DEFAULT 1
+    mrc_grade INTEGER
         CHECK (mrc_grade >= 1 AND mrc_grade <= 5),
     mrc_description VARCHAR(100) NOT NULL DEFAULT '',
     overall_severity VARCHAR(10) NOT NULL DEFAULT ''
@@ -27,7 +27,7 @@ COMMENT ON TABLE respirology_assessment.grade IS
 COMMENT ON COLUMN respirology_assessment.grade.assessment_id IS
     'Foreign key to the parent assessment (unique, enforcing 1:1).';
 COMMENT ON COLUMN respirology_assessment.grade.mrc_grade IS
-    'MRC dyspnoea grade: 1=strenuous exercise only, 2=hurrying on flat, 3=slower than peers, 4=stops after 100m, 5=too breathless to leave house.';
+    'MRC dyspnoea grade: 1=strenuous exercise only, 2=hurrying on flat, 3=slower than peers, 4=stops after 100m, 5=too breathless to leave house. Null while an answer it needs is missing.';
 COMMENT ON COLUMN respirology_assessment.grade.mrc_description IS
     'Human-readable description of the MRC dyspnoea grade.';
 COMMENT ON COLUMN respirology_assessment.grade.overall_severity IS

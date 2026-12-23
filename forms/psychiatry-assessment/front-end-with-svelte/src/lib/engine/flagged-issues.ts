@@ -166,6 +166,26 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     });
   }
 
+  // ─── GAF rating ─────────────────────────────────────────
+  const gaf = data.globalFunctioning?.gafScore ?? null;
+  if (gaf === null || !Number.isInteger(gaf) || gaf < 1 || gaf > 100) {
+    flags.push({
+      id: 'FLAG-GAF-001',
+      category: 'Incomplete',
+      message: 'GAF not recorded - the clinician must rate it from 1 to 100',
+      priority: 'medium'
+    });
+  } else if (gaf > 50 && data.riskAssessment.suicidalIdeation === 'yes') {
+    // DSM-IV-TR names suicidal ideation as an example of the 41-50 band, and the
+    // rating follows the worse of symptoms and functioning.
+    flags.push({
+      id: 'FLAG-GAF-002',
+      category: 'GAF rating',
+      message: `GAF ${gaf} does not fit suicidal ideation, which the scale places at 50 or below - review the rating`,
+      priority: 'high'
+    });
+  }
+
   // Sort: high > medium > low
   const priorityOrder = { high: 0, medium: 1, low: 2 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);

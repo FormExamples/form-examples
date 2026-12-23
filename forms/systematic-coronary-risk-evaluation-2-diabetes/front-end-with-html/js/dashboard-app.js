@@ -268,7 +268,7 @@ function renderTableBody() {
     tr.innerHTML = `
       <td class="data-table-td">${esc(row.nhsNumber)}</td>
       <td class="data-table-td">${esc(row.patientName)}</td>
-      <td class="data-table-td"><span class="risk-badge ${riskClass(row.riskCategory)}">${esc(riskLabel[row.riskCategory] || row.riskCategory)}</span></td>
+      <td class="data-table-td"><span class="risk-badge ${riskClass(row.riskCategory)}">${esc(riskLabel[row.riskCategory] || 'Incomplete')}</span></td>
       <td class="data-table-td"><span class="numeric-cell ${hba1cClass(row.hba1cMmolMol)}">${esc(row.hba1cMmolMol)}</span></td>
       <td class="data-table-td"><span class="numeric-cell ${bpClass(row.systolicBp)}">${esc(row.systolicBp)}</span></td>
       <td class="data-table-td">

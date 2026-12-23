@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { riskLevelLabel, calculateAge, gestationalWeeksLabel } from '#lib/engine/utils.js';
+import { riskLevelDisplay, calculateAge, gestationalWeeksLabel } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,14 +29,14 @@ export function buildPdfDocument(
     content: [
       // Title & Risk Level
       {
-        text: riskLevelLabel(result.riskLevel),
+        text: riskLevelDisplay(result),
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `Risk Score: ${result.riskScore}`,
+        text: `Risk Score: ${result.riskScore ?? 'not given yet'}`,
         fontSize: 14,
         alignment: 'center',
         color: '#4b5563',

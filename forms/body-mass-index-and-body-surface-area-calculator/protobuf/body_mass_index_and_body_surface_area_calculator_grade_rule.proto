@@ -12,6 +12,8 @@ enum BodyMassIndexAndBodySurfaceAreaCalculatorGradeRuleInstrumentEnum {
   INSTRUMENT_CLASSIFICATION = 3;  // classification
   INSTRUMENT_THRESHOLD = 4;  // threshold
   INSTRUMENT_COMPOSITE = 5;  // composite
+  INSTRUMENT_BMI_CATEGORY = 6;  // bmi-category
+  INSTRUMENT_ASIAN_THRESHOLD = 7;  // asian-threshold
 }
 
 enum BodyMassIndexAndBodySurfaceAreaCalculatorGradeRuleBandEnum {
@@ -22,6 +24,8 @@ enum BodyMassIndexAndBodySurfaceAreaCalculatorGradeRuleBandEnum {
   BAND_OBESE_CLASS_1 = 4;  // obese-class-1
   BAND_OBESE_CLASS_2 = 5;  // obese-class-2
   BAND_OBESE_CLASS_3 = 6;  // obese-class-3
+  BAND_ASIAN_INCREASED_RISK = 7;  // asian-increased-risk
+  BAND_ASIAN_HIGH_RISK = 8;  // asian-high-risk
 }
 
 message BodyMassIndexAndBodySurfaceAreaCalculatorGradeRule {

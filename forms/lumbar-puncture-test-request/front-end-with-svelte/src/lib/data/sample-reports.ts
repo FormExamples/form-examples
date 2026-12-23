@@ -37,6 +37,7 @@ function routineMsRequest(): LumbarPunctureRequest {
   r.triage.openingPressureRequired = false;
   r.triage.urgency = 'routine';
   r.triage.setting = 'outpatient';
+  r.bleeding.screenComplete = true;
   return r;
 }
 
@@ -67,6 +68,7 @@ function emergencyMeningitisRequest(): LumbarPunctureRequest {
   r.triage.openingPressureRequired = true;
   r.triage.urgency = 'emergency';
   r.triage.setting = 'emergency';
+  r.bleeding.screenComplete = true;
   return r;
 }
 
@@ -99,6 +101,7 @@ function contraindicatedRaisedIcpRequest(): LumbarPunctureRequest {
   r.triage.openingPressureRequired = true;
   r.triage.urgency = 'urgent';
   r.triage.setting = 'inpatient';
+  r.bleeding.screenComplete = true;
   return r;
 }
 
@@ -132,6 +135,7 @@ function cautionAnticoagRequest(): LumbarPunctureRequest {
   r.triage.openingPressureRequired = false;
   r.triage.urgency = 'urgent';
   r.triage.setting = 'inpatient';
+  r.bleeding.screenComplete = true;
   return r;
 }
 

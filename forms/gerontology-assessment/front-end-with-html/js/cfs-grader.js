@@ -1,41 +1,26 @@
-import { cfsRules } from './cfs-rules.js';
-
-// CFS (Clinical Frailty Scale) grader. Pure functions: takes an
-// `AssessmentData` object, returns the CFS score (1-9) and the audit trail
-// of fired rules. Mirrors `src/lib/engine/cfs-grader.ts` from the SvelteKit
-// reference.
-//
-// Algorithm: evaluate every rule; the CFS score is the maximum score among
-// fired rules (worst frailty level), defaulting to CFS 1 (very fit) when no
-// rules fire.
+import { recordedCFS } from './cfs-rules.js';
+import { detectAdditionalFlags } from './flagged-issues.js';
 
 /**
- * Pure function: evaluates all CFS rules against patient data.
+ * Pure function: the Clinical Frailty Scale score the clinician recorded, or null when it
+ * is not recorded.
  */
 function calculateCFS(data) {
-  const firedRules = [];
-
-  for (const rule of cfsRules) {
-    try {
-      if (rule.evaluate(data)) {
-        firedRules.push({
-          id: rule.id,
-          domain: rule.domain,
-          description: rule.description,
-          score: rule.score
-        });
-      }
-    } catch (e) {
-      // Rule evaluation failed - log for debugging but continue grading.
-      console.warn(`CFS rule ${rule.id} evaluation failed:`, e);
-    }
-  }
-
-  const cfsScore = firedRules.length === 0
-    ? 1
-    : Math.max.apply(null, firedRules.map((r) => r.score));
-
-  return { cfsScore, firedRules };
+  const firedRules = recordedCFS(data);
+  return { cfsScore: firedRules[0]?.score ?? null, firedRules };
 }
 
-export { calculateCFS };
+/**
+ * Full grading entry point: the recorded CFS score and the safety flags, assembled into the
+ * complete `GradingResult` that both the wizard report and the dashboard rows are derived
+ * from.
+ */
+function gradeAssessment(data) {
+  return {
+    ...calculateCFS(data),
+    additionalFlags: detectAdditionalFlags(data),
+    timestamp: new Date().toISOString()
+  };
+}
+
+export { calculateCFS, gradeAssessment };

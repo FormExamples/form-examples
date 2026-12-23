@@ -43,6 +43,10 @@ pub struct Model {
     pub notes: String,
     pub patient_id: Uuid,
     pub clinician_id: Uuid,
+    pub suspected_endocarditis: bool,
+    pub severe_symptomatic_valve: bool,
+    pub acute_heart_failure: bool,
+    pub screen_complete: bool,
 }
 
 impl Model {

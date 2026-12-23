@@ -38,14 +38,15 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
 - **Output shape:**
   ```ts
   gradeCentor(data: CentorAssessment): {
-    tonsillarExudatePoint: 0 | 1;
-    tenderNodesPoint: 0 | 1;
-    feverPoint: 0 | 1;
-    coughAbsentPoint: 0 | 1;
-    centorScore: 0 | 1 | 2 | 3 | 4;
-    ageModifier: -1 | 0 | 1;
-    mcIsaacScore: number; // -1..5
-    riskBand: 'low' | 'moderate' | 'high';
+    tonsillarExudatePoint: 0 | 1 | null;
+    tenderNodesPoint: 0 | 1 | null;
+    feverPoint: 0 | 1 | null;
+    coughAbsentPoint: 0 | 1 | null;
+    centorScore: 0 | 1 | 2 | 3 | 4 | null;
+    ageModifier: -1 | 0 | 1 | null;
+    mcIsaacScore: number | null; // -1..5; null while withheld
+    riskBand: 'low' | 'moderate' | 'high' | '';
+    complete: boolean;
     firedCriteria: FiredCriterion[];
     flaggedIssues: FlaggedIssue[];
   }
@@ -58,7 +59,9 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
   - tender anterior cervical nodes = yes → 1
   - fever = yes, or measured temperature > 38 °C → 1
   - cough absent = yes → 1
-  - age 3–14 → +1; 15–44 → 0; ≥ 45 → −1 (missing age → 0)
+  - age 3–14 → +1; 15–44 → 0; ≥ 45 → −1; missing or under 3 → `null`
+  - While a criterion or the age is missing, `low` is withheld and a higher band
+    is provisional; under 3 years no score is given
 - **Engine files:** `types.ts`, `utils.ts`, `centor-rules.ts`,
   `centor-grader.ts`, `flagged-issues.ts`.
 - **Tests:** `centor-grader.test.ts`, `centor-rules.test.ts` — cover the fever
@@ -70,7 +73,8 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
 Computed independently of the total (see spec §5): airway/quinsy red flag (any
 red-flag input = yes, high), antibiotic consideration (`mcIsaacScore >= 4`,
 high), testing consideration (`mcIsaacScore` 2–3, medium), antimicrobial
-stewardship (`mcIsaacScore <= 1`, low), incomplete assessment (any criterion
+stewardship (a complete `mcIsaacScore <= 1`, low), age out of scope (under 3
+years, medium), incomplete assessment (any criterion
 input or age missing, low).
 
 ## Conventions

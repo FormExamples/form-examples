@@ -45,8 +45,13 @@ export function devScreenLabel(result: string): string {
     case 'developmental-delay':
       return 'Developmental Delay';
     default:
-      return result;
+      return 'Incomplete';
   }
+}
+
+/** Screen result for display; "At least" while an unanswered question could raise it. */
+export function devScreenDisplay(result: { overallResult: string; provisional: boolean }): string {
+  return `${result.provisional ? 'At least ' : ''}${devScreenLabel(result.overallResult)}`;
 }
 
 /** Developmental screen overall result colour class. */

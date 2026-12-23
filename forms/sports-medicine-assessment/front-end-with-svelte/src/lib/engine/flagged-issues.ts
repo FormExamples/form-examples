@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { unansweredScreeningItems } from './ppe-rules';
 
 // Flagged-issue detection for the Sports Medicine PPE.
 //
@@ -260,6 +261,16 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Allergies',
       message: 'Allergies reported but no details captured — document allergens and reactions.',
       priority: 'low'
+    });
+  }
+
+  const unanswered = unansweredScreeningItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Not yet answered: ${unanswered.join(', ')}. "Cleared" is not given until these are answered.`,
+      priority: 'medium'
     });
   }
 

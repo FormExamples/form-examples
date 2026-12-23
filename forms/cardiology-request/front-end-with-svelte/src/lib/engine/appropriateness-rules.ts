@@ -1,81 +1,95 @@
-import type { CardiologyRequest, AppropriatenessBand, FiredRule } from './types';
-import { serviceMatchesReason } from './utils';
+import type { AppropriatenessBand, FiredRule, ReferralReason, RequestedService } from './types.js';
 
-/**
- * Axis A — referral appropriateness.
- *
- * A right-service / right-reason check against NICE referral criteria:
- * - usually-appropriate: a recognised cardiac reason with a requested service
- *   that matches it (and a clinical question supplied).
- * - usually-not-appropriate: no reason supplied, or a clearly non-cardiac /
- *   self-resolving presentation routed to cardiology.
- * - may-be-appropriate: a cardiac reason but the requested service does not
- *   match, or the request lacks the clinical question needed to vet it.
- *
- * Returns the band plus the audit-trail rules that fired. Rule IDs are stable
- * and identical across every front-end and the back-end.
- */
-export function gradeAppropriateness(r: CardiologyRequest): {
-  appropriatenessBand: AppropriatenessBand;
-  firedRules: FiredRule[];
-} {
-  const firedRules: FiredRule[] = [];
-
-  // No reason supplied → cannot justify a cardiology referral.
-  if (r.referralReason === '') {
-    firedRules.push({
-      ruleId: 'R-APPROP-NO-REASON-01',
-      axis: 'appropriateness',
-      category: 'missing-reason',
-      description:
-        'No primary reason for referral supplied; the referral cannot be judged appropriate.'
-    });
-    return { appropriatenessBand: 'usually-not-appropriate', firedRules };
+/** The service each reason belongs to, and services that can also see it. */
+const REASON_SERVICE_MAP: Record<
+  Exclude<ReferralReason, '' | 'other'>,
+  { ideal: RequestedService[]; plausible: RequestedService[] }
+> = {
+  'chest-pain': {
+    ideal: ['rapid-access-chest-pain'],
+    plausible: ['general-cardiology', 'pre-operative-cardiac']
+  },
+  breathlessness: { ideal: ['heart-failure'], plausible: ['general-cardiology', 'valve-clinic'] },
+  palpitations: { ideal: ['arrhythmia-ep'], plausible: ['general-cardiology'] },
+  syncope: { ideal: ['general-cardiology', 'arrhythmia-ep'], plausible: ['heart-failure'] },
+  'heart-failure-symptoms': { ideal: ['heart-failure'], plausible: ['general-cardiology'] },
+  'murmur-or-valve': { ideal: ['valve-clinic'], plausible: ['general-cardiology'] },
+  'abnormal-ecg': { ideal: ['general-cardiology'], plausible: ['arrhythmia-ep'] },
+  hypertension: { ideal: ['general-cardiology'], plausible: [] },
+  arrhythmia: { ideal: ['arrhythmia-ep'], plausible: ['general-cardiology'] },
+  'pre-operative-assessment': {
+    ideal: ['pre-operative-cardiac'],
+    plausible: ['general-cardiology']
   }
+};
 
-  // Non-cardiac / context-light reasons routed to cardiology.
-  if (r.referralReason === 'hypertension' && !r.symptomChestPain && !r.symptomBreathlessness) {
-    firedRules.push({
-      ruleId: 'R-APPROP-LOW-YIELD-01',
-      axis: 'appropriateness',
-      category: 'low-yield',
-      description:
-        'Uncomplicated hypertension without cardiac symptoms is usually managed in primary care, not cardiology.'
-    });
-    return { appropriatenessBand: 'usually-not-appropriate', firedRules };
+/** Axis A: does the requested service suit the reason? '' until both are chosen. */
+export function gradeAppropriateness(
+  reason: ReferralReason,
+  service: RequestedService
+): { band: AppropriatenessBand; firedRules: FiredRule[] } {
+  const fire = (ruleId: string, category: string, description: string): FiredRule[] => [
+    { ruleId, axis: 'appropriateness', category, description }
+  ];
+  if (reason === '' || service === '') {
+    return {
+      band: '',
+      firedRules: fire(
+        'R-APPROP-UNSPECIFIED',
+        reason || 'unspecified',
+        'Referral reason or requested service not yet chosen; appropriateness not graded.'
+      )
+    };
   }
-
-  // Recognised cardiac reason with a matching service and a clinical question.
-  if (serviceMatchesReason(r) && r.clinicalQuestion.trim() !== '') {
-    firedRules.push({
-      ruleId: 'R-APPROP-MATCH-01',
-      axis: 'appropriateness',
-      category: 'right-service-right-reason',
-      description:
-        'A recognised cardiac reason with a matching requested service and a clinical question; usually appropriate.'
-    });
-    return { appropriatenessBand: 'usually-appropriate', firedRules };
+  if (reason === 'other') {
+    return {
+      band: 'may-be-appropriate',
+      firedRules: fire(
+        'R-APPROP-OTHER',
+        'other',
+        'Referral reason recorded as "other"; appropriateness requires clinician vetting.'
+      )
+    };
   }
-
-  // Cardiac reason but the requested service does not match the typical pathway.
-  if (!serviceMatchesReason(r)) {
-    firedRules.push({
-      ruleId: 'R-APPROP-SERVICE-MISMATCH-01',
-      axis: 'appropriateness',
-      category: 'service-mismatch',
-      description:
-        'The requested service does not match the typical pathway for the referral reason; may be appropriate but consider redirection.'
-    });
-    return { appropriatenessBand: 'may-be-appropriate', firedRules };
+  const key = reason.toUpperCase();
+  const map = REASON_SERVICE_MAP[reason];
+  if (map.ideal.includes(service)) {
+    return {
+      band: 'usually-appropriate',
+      firedRules: fire(
+        `R-APPROP-${key}-IDEAL`,
+        reason,
+        `Requested ${service} is the recommended service for "${reason}".`
+      )
+    };
   }
-
-  // Matching service but no clinical question to vet against.
-  firedRules.push({
-    ruleId: 'R-APPROP-NO-QUESTION-01',
-    axis: 'appropriateness',
-    category: 'missing-clinical-question',
-    description:
-      'A cardiac reason with a matching service but no specific clinical question; may be appropriate pending clarification.'
-  });
-  return { appropriatenessBand: 'may-be-appropriate', firedRules };
+  if (map.plausible.includes(service)) {
+    return {
+      band: 'may-be-appropriate',
+      firedRules: fire(
+        `R-APPROP-${key}-PLAUSIBLE`,
+        reason,
+        `Requested ${service} may be appropriate for "${reason}" but is not the first-line service.`
+      )
+    };
+  }
+  // The reason and service map says nothing about these two, so a person decides.
+  if (service === 'other' || service === 'inherited-cardiac-conditions') {
+    return {
+      band: 'may-be-appropriate',
+      firedRules: fire(
+        'R-APPROP-SERVICE-UNMAPPED',
+        reason,
+        `Requested ${service} is not in the reason and service map; requires clinician vetting.`
+      )
+    };
+  }
+  return {
+    band: 'usually-not-appropriate',
+    firedRules: fire(
+      `R-APPROP-${key}-MISMATCH`,
+      reason,
+      `Requested ${service} is not usually appropriate for "${reason}"; query or redirect the referrer.`
+    )
+  };
 }

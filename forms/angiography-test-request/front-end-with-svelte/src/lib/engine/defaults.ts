@@ -44,7 +44,8 @@ export function createDefaultRequest(): RequestData {
       takingAnticoagulant: false,
       anticoagulantAgent: '',
       takingAntiplatelet: false,
-      bleedingDisorder: false
+      bleedingDisorder: false,
+      screenComplete: false
     },
     pregnancy: {
       pregnancyStatus: '',

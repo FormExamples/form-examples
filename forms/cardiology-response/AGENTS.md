@@ -23,7 +23,8 @@ firedRules[], flags[] }`. Rule IDs are identical across every front-end and the
 back-end. A critical result (critical arrhythmia, severe symptomatic aortic
 stenosis, acute coronary syndrome) auto-escalates the follow-up urgency to
 critical-alert and raises the `critical-finding` flag. Choose the least-urgent
-band only when no rule fires.
+band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ## Conventions
 

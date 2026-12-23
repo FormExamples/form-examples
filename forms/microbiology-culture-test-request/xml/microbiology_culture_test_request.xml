@@ -28,6 +28,7 @@
 <antibiotic_name>Example</antibiotic_name>
 <recent_travel>true</recent_travel>
 <immunocompromised>true</immunocompromised>
+<screen_complete>true</screen_complete>
 <specimen_collected>yes</specimen_collected>
 <collection_datetime>2026-04-09T10:00:00Z</collection_datetime>
 <urgency>routine</urgency>
