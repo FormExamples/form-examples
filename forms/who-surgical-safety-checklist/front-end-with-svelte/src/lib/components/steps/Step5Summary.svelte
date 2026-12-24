@@ -1,7 +1,7 @@
 <script lang="ts">
   import { store } from '#lib/stores/checklist.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { statusLabel } from '#lib/checklist/labels.js';
 
   const c = $derived(store.data);

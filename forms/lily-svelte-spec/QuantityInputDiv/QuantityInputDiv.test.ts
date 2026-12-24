@@ -131,3 +131,52 @@ test("P65-T7: a disabled quantity submits neither the number nor the unit", () =
         form.remove();
     }
 });
+
+test.each(["magnitude", "unit"])(
+    "an immediate %s edit leaves the other part to reset",
+    async (part) => {
+        const form = document.createElement("form");
+        form.id = "weight-form";
+        document.body.append(form);
+        try {
+            const props = {
+                label: "Weight",
+                magnitudeLabel: "Amount",
+                unitLabel: "Unit",
+                units,
+                name: "weight",
+                magnitude: "75",
+                unit: "[lb_av]",
+                form: form.id,
+            };
+            const { container } = render(Subject, { props });
+            const amount = container.querySelector<HTMLInputElement>('input[type="number"]')!;
+            const unit = container.querySelector("select")!;
+            const type = (value: string) => fireEvent.input(amount, { target: { value } });
+            const choose = (value: string) => fireEvent.change(unit, { target: { value } });
+            const values = () => [
+                new FormData(form).get("weight-magnitude"),
+                new FormData(form).get("weight-unit"),
+                amount.max,
+            ];
+            await type("30");
+            await choose("kg");
+
+            expect(values()).toEqual(["30", "kg", "300"]);
+            form.reset();
+            if (part === "magnitude") await type("41");
+            else await choose("kg");
+            form.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            expect(values()).toEqual(
+                part === "magnitude" ? ["41", "[lb_av]", "660"] : ["75", "kg", "300"],
+            );
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            expect(values()).toEqual(["75", "[lb_av]", "660"]);
+        } finally {
+            form.remove();
+        }
+    },
+);

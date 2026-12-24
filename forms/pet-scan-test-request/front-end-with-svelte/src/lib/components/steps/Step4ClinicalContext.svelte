@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import { request } from '#lib/stores/request.svelte.js';
 
@@ -21,6 +21,7 @@
 
   <Field label="Relevant history" inputId="relevantHistory">
     <TextAreaInput
+      autoResize
       id="relevantHistory"
       label="Relevant history"
       rows={3}
@@ -35,6 +36,7 @@
     description="Agent and dates — affects timing and uptake."
   >
     <TextAreaInput
+      autoResize
       id="recentChemoRadiotherapy"
       aria-describedby="recentChemoRadiotherapy-desc"
       label="Recent chemotherapy / radiotherapy"

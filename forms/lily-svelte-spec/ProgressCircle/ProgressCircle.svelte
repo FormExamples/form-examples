@@ -51,6 +51,9 @@
     //   - WAI-ARIA Meter Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/meter/
     //   - MDN role="progressbar": https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/progressbar_role
 
+    import { resolveLabel } from "../Label/resolve-label";
+    import { rangeValue } from "../ProgressBar/range-value";
+    import { warnMissingName } from "../dev-warning";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -74,17 +77,26 @@
         /** Optional content rendered inside. */
         children?: Snippet;
     } & Omit<SvelteHTMLElements["div"], "label" | "value" | "min" | "max" | "children"> = $props();
+
+    $effect(() =>
+        warnMissingName(
+            "ProgressCircle",
+            label?.trim(),
+            restProps["aria-label"]?.trim(),
+            restProps["aria-labelledby"]?.trim(),
+        ),
+    );
 </script>
 
 <!-- ProgressCircle.svelte -->
 <div
     class={["progress-circle", className]}
     role="progressbar"
-    aria-label={label}
-    aria-valuenow={value}
-    aria-valuemin={min}
-    aria-valuemax={max}
+    aria-valuenow={rangeValue(value)}
+    aria-valuemin={rangeValue(min)}
+    aria-valuemax={rangeValue(max)}
     {...restProps}
+    aria-label={resolveLabel(label, restProps["aria-label"])}
 >
     {#if children}
         {@render children?.()}

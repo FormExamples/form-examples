@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const o = assessment.data.overnight;
 </script>
@@ -16,6 +16,7 @@
 
   <Field label="Overnight events" inputId="overnight-overnightEvents">
     <TextAreaInput
+      autoResize
       id="overnight-overnightEvents"
       label="Overnight events"
       rows={3}

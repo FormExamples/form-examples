@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     // FiveFaceRatingView component
     //
@@ -66,9 +67,9 @@
 <span
     class={["five-face-rating-view", className]}
     role="img"
-    aria-label={label}
     data-value={value}
     {...restProps}
+    aria-label={resolveLabel(label, restProps["aria-label"], faceLabel)}
 >
     {faceLabel}
 </span>

@@ -8,8 +8,8 @@
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import { Button, ErrorSummary, Form, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1Demographics from '#lib/components/steps/Step1Demographics.svelte';
   import Step2ChiefComplaint from '#lib/components/steps/Step2ChiefComplaint.svelte';

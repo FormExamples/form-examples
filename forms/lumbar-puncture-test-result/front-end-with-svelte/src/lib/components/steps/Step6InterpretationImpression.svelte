@@ -1,13 +1,13 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import {
     CheckboxGroup,
     CheckboxInput,
     TextAreaInput,
     TextInput
   } from '@lilydesignsystem/svelte-headless';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { resultStore } from '#lib/stores/result.svelte.js';
 
   const d = resultStore.data;
@@ -55,6 +55,7 @@
 
   <Field label="Findings narrative" inputId="findingsNarrative">
     <TextAreaInput
+      autoResize
       id="findingsNarrative"
       label="Findings narrative"
       rows={5}
@@ -79,6 +80,7 @@
 
   <Field label="Impression" inputId="impression" required>
     <TextAreaInput
+      autoResize
       id="impression"
       label="Impression"
       rows={4}
@@ -89,6 +91,7 @@
 
   <Field label="Recommended follow-up" inputId="recommendedFollowUp">
     <TextAreaInput
+      autoResize
       id="recommendedFollowUp"
       label="Recommended follow-up"
       rows={3}

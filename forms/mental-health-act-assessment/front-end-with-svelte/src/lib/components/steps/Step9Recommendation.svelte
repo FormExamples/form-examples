@@ -8,9 +8,9 @@
     urgencyColor,
     sectionClassLabel
   } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const r = assessment.data.recommendation;
@@ -78,6 +78,7 @@
 
   <Field label="Clinical and legal note" inputId="recommendation-clinicalLegalNote">
     <TextAreaInput
+      autoResize
       id="recommendation-clinicalLegalNote"
       label="Clinical and legal note"
       rows={4}

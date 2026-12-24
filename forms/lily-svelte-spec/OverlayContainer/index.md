@@ -12,7 +12,7 @@ A headless Svelte 5 component that renders a single `<div>` element. Category: o
 - Applies `role="presentation"` so the overlay does not appear in the accessibility tree.
 - Sets `data-open` and `aria-hidden` based on the `open` prop.
 - Adds the native `hidden` attribute when `open` is false.
-- Forwards `onclick` (typical use: backdrop-close).
+- Forwards `onclick`, including clicks that bubble from the content.
 - Spreads `...restProps`.
 
 ## When to use it
@@ -32,34 +32,46 @@ A headless Svelte 5 component that renders a single `<div>` element. Category: o
 - `class` — string, default `""`. CSS class appended to `overlay-container`.
 - `open` — boolean, default `false`. Whether the overlay is visible.
 - `label` — string, optional. Accessible label.
-- `onclick` — `(event: MouseEvent) => void`, optional. Click handler.
+- `onclick` — `(event: MouseEvent) => void`, optional. Native click handler.
 - `children` — `Snippet`, required. Overlay content (typically a modal element).
 - `...restProps` — additional HTML attributes spread onto the `<div>`.
 
 ## Usage
 
-### Basic example
+Compare the click target with the backdrop before dismissing it. This lets people use buttons inside the surface without closing it. Closing the overlay hides its children and preserves their state. For a modal, use a dialog component that manages focus and Escape.
 
 ```svelte
 <script lang="ts">
   import OverlayContainer from "./OverlayContainer.svelte";
-
-  let open = $state(false);
+  let open = $state(true);
+  let saved = $state(false);
 </script>
 
 <OverlayContainer
   {open}
-  onclick={() => (open = false)}
-  label="Modal backdrop"
+  onclick={(event) => {
+    if (!event.defaultPrevented && event.target === event.currentTarget) open = false;
+  }}
 >
   <div
     role="dialog"
-    aria-modal="true"
-    aria-label="Example dialog"
+    aria-label="Draft"
   >
-    Dialog content here
+    <button
+      type="button"
+      onclick={() => (saved = true)}>Save draft</button
+    >
+    {#if saved}<p>Draft saved</p>{/if}
+    <button
+      type="button"
+      onclick={() => (open = false)}>Close</button
+    >
   </div>
 </OverlayContainer>
+{#if !open}<button
+    type="button"
+    onclick={() => (open = true)}>Reopen draft</button
+  >{/if}
 ```
 
 ## Accessibility

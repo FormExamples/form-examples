@@ -83,6 +83,7 @@ Vertical-only preview with extra attributes:
 ```svelte
 <script lang="ts">
   import Resizable from "./Resizable.svelte";
+  const output = "All files saved.";
 </script>
 
 <Resizable
@@ -107,7 +108,9 @@ Resizable code editor area with consumer styling:
   direction="both"
   class="editor-shell"
 >
-  <textarea bind:value={code}></textarea>
+  <textarea
+    aria-label="Code"
+    bind:value={code}></textarea>
 </Resizable>
 ```
 

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import TriStateField from '#lib/components/ui/TriStateField.svelte';
 
@@ -28,11 +28,12 @@
   </Field>
 
   <Field label="Strengths" inputId="strengths">
-    <TextAreaInput id="strengths" label="Strengths" rows={3} bind:value={o.strengths} />
+    <TextAreaInput autoResize id="strengths" label="Strengths" rows={3} bind:value={o.strengths} />
   </Field>
 
   <Field label="Development areas" inputId="developmentAreas">
     <TextAreaInput
+      autoResize
       id="developmentAreas"
       label="Development areas"
       rows={3}
@@ -42,6 +43,7 @@
 
   <Field label="Examiner notes" inputId="examinerNotes">
     <TextAreaInput
+      autoResize
       id="examinerNotes"
       label="Examiner notes"
       rows={3}
@@ -51,6 +53,7 @@
 
   <Field label="Candidate feedback" inputId="candidateFeedback">
     <TextAreaInput
+      autoResize
       id="candidateFeedback"
       label="Candidate feedback"
       rows={3}

@@ -1,9 +1,9 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { OPTIONS, SEVERITY_4 } from '#lib/config/options.js';
   import { assessmentStore } from '#lib/stores/assessment.svelte.js';
 
@@ -45,6 +45,7 @@
   </Field>
   <Field label="Previous attempts" inputId="behavioural-previousAttempts">
     <TextAreaInput
+      autoResize
       id="behavioural-previousAttempts"
       label="Previous attempts"
       rows={2}
@@ -53,6 +54,7 @@
   </Field>
   <Field label="Barriers" inputId="behavioural-barriers">
     <TextAreaInput
+      autoResize
       id="behavioural-barriers"
       label="Barriers"
       rows={2}
@@ -216,6 +218,7 @@
     description="Recorded verbatim so the care plan can be written against what the patient actually wants."
   >
     <TextAreaInput
+      autoResize
       id="behavioural-patientGoalInOwnWords"
       aria-describedby="behavioural-patientGoalInOwnWords-desc"
       label="The patient's goal, in their own words"

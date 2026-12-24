@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { CheckboxGroup, RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const d = assessment.data.hairScalpExamination;
@@ -126,6 +126,7 @@
 
   <Field label="Scalp / hair notes" inputId="scalpNotes">
     <TextAreaInput
+      autoResize
       id="scalpNotes"
       label="Scalp / hair notes"
       rows={3}

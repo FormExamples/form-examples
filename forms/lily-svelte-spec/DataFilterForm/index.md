@@ -42,14 +42,42 @@ Provide `label`. Hook `onsubmit` to your filtering function. Include submit and 
 
 ## Usage
 
+Read the filter values from `event.currentTarget`. An earlier listener can cancel submission to stop the filter callback. A reset button restores native field values, and `onreset` can clear the applied filters.
+
+```svelte
+<script lang="ts">
+  import DataFilterForm from "./DataFilterForm.svelte";
+  let applied = $state("");
+</script>
+
+<DataFilterForm
+  label="Filter projects"
+  onsubmit={(event) => {
+    applied = String(new FormData(event.currentTarget).get("query") ?? "");
+  }}
+  onreset={() => (applied = "")}
+>
+  <label
+    >Project name <input
+      type="search"
+      name="query"
+    /></label
+  >
+  <button type="submit">Apply</button>
+  <button type="reset">Clear</button>
+</DataFilterForm>
+<p role="status">{applied}</p>
+```
+
 ```svelte
 <script lang="ts">
   import DataFilterForm from "./DataFilterForm.svelte";
 
   let category = $state("all");
 
+  let applied = $state("");
   function applyFilters() {
-    console.log("Filter by:", category);
+    applied = category;
   }
 </script>
 
@@ -67,6 +95,7 @@ Provide `label`. Hook `onsubmit` to your filtering function. Include submit and 
   </label>
   <button type="submit">Apply</button>
 </DataFilterForm>
+<p role="status">{applied}</p>
 ```
 
 ```svelte
@@ -76,12 +105,14 @@ Provide `label`. Hook `onsubmit` to your filtering function. Include submit and 
   let q = $state("");
   let tag = $state("");
 
+  let applied = $state("");
   function applyFilters() {
-    /* update state or fetch */
+    applied = [q, tag].filter(Boolean).join(" ");
   }
   function clearFilters() {
     q = "";
     tag = "";
+    applied = "";
   }
 </script>
 
@@ -105,38 +136,38 @@ Provide `label`. Hook `onsubmit` to your filtering function. Include submit and 
   <button type="submit">Apply</button>
   <button type="reset">Clear</button>
 </DataFilterForm>
+<p role="status">{applied}</p>
 ```
 
 ```svelte
 <script lang="ts">
   import DataFilterForm from "./DataFilterForm.svelte";
-
-  let priceMin = $state("");
-  let priceMax = $state("");
-
-  function apply() {
-    /* ... */
-  }
+  let min = $state<number>();
+  let max = $state<number>();
+  let applied = $state("");
 </script>
 
 <DataFilterForm
   label="Price range"
-  onsubmit={apply}
+  onsubmit={() => {
+    applied = [min, max].filter((value) => value !== undefined).join(" – ");
+  }}
 >
   <label
-    >Min <input
+    >Minimum <input
       type="number"
-      bind:value={priceMin}
+      bind:value={min}
     /></label
   >
   <label
-    >Max <input
+    >Maximum <input
       type="number"
-      bind:value={priceMax}
+      bind:value={max}
     /></label
   >
-  <button type="submit">Filter</button>
+  <button type="submit">Apply</button>
 </DataFilterForm>
+<p role="status">{applied}</p>
 ```
 
 ## Accessibility

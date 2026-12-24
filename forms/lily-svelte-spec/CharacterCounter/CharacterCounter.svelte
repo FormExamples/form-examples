@@ -118,6 +118,12 @@
     $effect(() => {
         const next = statusText;
         if (next === untrack(() => announced)) return;
+        // Clear a stale warning immediately. Returning to the same count
+        // should start a fresh announcement after the next pause.
+        if (!next || announceDelay <= 0) {
+            announced = next;
+            return;
+        }
         const timer = setTimeout(() => (announced = next), announceDelay);
         return () => clearTimeout(timer);
     });

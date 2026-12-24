@@ -1,8 +1,8 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { OPTIONS } from '#lib/config/options.js';
   import { assessmentStore } from '#lib/stores/assessment.svelte.js';
 
@@ -91,6 +91,7 @@
     inputId="medication-oralNutritionalSupplementDetail"
   >
     <TextAreaInput
+      autoResize
       id="medication-oralNutritionalSupplementDetail"
       label="Oral nutritional supplement detail"
       rows={2}
@@ -179,6 +180,7 @@
   </Field>
   <Field label="Medication notes" inputId="medication-medicationNotes">
     <TextAreaInput
+      autoResize
       id="medication-medicationNotes"
       label="Medication notes"
       rows={2}

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { store } from '#lib/stores/metrics.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import { summariseMetrics } from '#lib/engine/summary.js';
@@ -34,6 +34,7 @@
 
   <Field label="Overall notes" inputId="summary-overallNotes">
     <TextAreaInput
+      autoResize
       id="summary-overallNotes"
       label="Overall notes"
       rows={3}

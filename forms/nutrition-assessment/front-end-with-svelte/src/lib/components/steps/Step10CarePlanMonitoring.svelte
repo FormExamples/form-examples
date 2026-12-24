@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const c = assessment.data.carePlanMonitoring;
   const yesNo = [
@@ -17,6 +17,7 @@
 
   <Field label="Nutrition goals" inputId="nutritionGoals">
     <TextAreaInput
+      autoResize
       id="nutritionGoals"
       label="Nutrition goals"
       rows={3}
@@ -26,6 +27,7 @@
   </Field>
   <Field label="Planned interventions" inputId="interventionsPlanned">
     <TextAreaInput
+      autoResize
       id="interventionsPlanned"
       label="Planned interventions"
       rows={3}
@@ -103,6 +105,7 @@
   {#if c.referralRequired === 'yes'}
     <Field label="Referral details" inputId="referralDetails">
       <TextAreaInput
+        autoResize
         id="referralDetails"
         label="Referral details"
         rows={2}
@@ -117,6 +120,7 @@
   </Field>
   <Field label="Additional notes" inputId="additionalNotes">
     <TextAreaInput
+      autoResize
       id="additionalNotes"
       label="Additional notes"
       rows={3}

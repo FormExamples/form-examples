@@ -52,6 +52,30 @@ A headless Svelte 5 component rendering an `<a>` element with the `download` att
 />
 ```
 
+Pass a filename to suggest a name for the saved file. Omit `download` or set it to `false` to leave the attribute off.
+
+```svelte
+<script lang="ts">
+  import DownloadButton from "./DownloadButton.svelte";
+</script>
+
+<DownloadButton
+  href="/files/brochure.pdf"
+  label="Download brochure"
+  download
+/>
+<DownloadButton
+  href="/files/brochure.pdf"
+  label="Save a copy"
+  download="guide.pdf"
+/>
+<DownloadButton
+  href="/files/brochure.pdf"
+  label="Read online"
+  download={false}
+/>
+```
+
 ## Accessibility
 
 - Implicit link semantics.

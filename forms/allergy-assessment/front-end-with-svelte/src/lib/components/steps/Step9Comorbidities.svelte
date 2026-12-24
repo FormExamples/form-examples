@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const c = $state(assessment.data.comorbidities);
@@ -139,6 +139,7 @@
   {#if c.mastCellDisorders === 'yes'}
     <Field label="Mast cell disorder details" inputId="mastCellDetails">
       <TextAreaInput
+        autoResize
         id="mastCellDetails"
         label="Mast cell disorder details"
         rows={3}
@@ -166,6 +167,7 @@
   {#if c.mentalHealthImpact === 'yes'}
     <Field label="Mental health impact details" inputId="mentalHealthDetails">
       <TextAreaInput
+        autoResize
         id="mentalHealthDetails"
         label="Mental health impact details"
         rows={3}

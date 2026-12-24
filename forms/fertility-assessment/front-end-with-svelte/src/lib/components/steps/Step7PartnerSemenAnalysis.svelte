@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { DateInput, RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -72,6 +72,7 @@
 
   <Field label="Partner occupational hazards" inputId="partnerSemen-partnerOccupationalHazards">
     <TextAreaInput
+      autoResize
       id="partnerSemen-partnerOccupationalHazards"
       label="Partner occupational hazards"
       rows={2}
@@ -85,6 +86,7 @@
     inputId="partnerSemen-partnerMedicalHistory"
   >
     <TextAreaInput
+      autoResize
       id="partnerSemen-partnerMedicalHistory"
       label="Partner medical history"
       rows={3}
@@ -180,6 +182,7 @@
 
     <Field label="Semen analysis notes" inputId="partnerSemen-semenNotes">
       <TextAreaInput
+        autoResize
         id="partnerSemen-semenNotes"
         label="Semen analysis notes"
         rows={3}

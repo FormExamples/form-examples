@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""bin/svelte-lily-record-editor — edit lists of records with Lily's record editor.
+
+bin/svelte-lily-record-editor [--check] --all|<slug>...
+
+A list of small records, such as allergies or medicines, was a row of narrow inputs named
+only by their placeholders. In each front-end-with-svelte/ that has such a list in
+src/lib/components/ui/, this:
+
+  - copies etc/svelte-record-list/RecordList.svelte, which lists the records and adds or
+    changes one in a dialog, with @lilydesignsystem/svelte-record-editor
+  - rewrites the list component to a table of fields given to RecordList, keeping its
+    name and its bound prop, so the step that uses it does not change
+  - adds the package to package.json; run pnpm install after it for pnpm-lock.yaml
+
+A list of plain text, or of lists, is left as it is. --check fails for a RecordList that
+differs from the template, a missing package, or a list component still to convert.
+"""
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FORMS = ROOT / "forms"
+TEMPLATE = (ROOT / "etc/svelte-record-list/RecordList.svelte").read_text()
+PACKAGE = "@lilydesignsystem/svelte-record-editor"
+VERSION = "^0.3.0"
+REMOVES = re.compile(r"filter\(\(_\w*, ?\w+\) => \w+ !== \w+\)|\.splice\(\w+, 1\)")
+PROP = re.compile(r"(\w+) = \$bindable<(\w+)\[\]>\(\[\]\)")
+ATTR = re.compile(r"""([\w:-]+)=("[^"]*"|\{(?:[^{}]|\{[^{}]*\})*\})""")
+CONTROL = re.compile(
+    r"<(input|select|TextInput|DateInput|NumberInput|Select)\b((?:=>|[^>])*?)/?>", re.S
+)
+EXAMPLE = re.compile(r"\s*\(?e\.g\.?,? ([^)]*)\)?$")
+LABELS = {"— Select grade —": "Clavien-Dindo grade", "Anaesthesia": "Anaesthesia type", "Type": "Type"}
+
+
+def quoted(text):
+    return "'" + text.replace("\\", "\\\\").replace("'", "\\'") + "'"
+
+
+def lower_first(text):
+    return text if text[1:2].isupper() else text[:1].lower() + text[1:]
+
+
+def options_of(body, name):
+    first = re.search(r'<option value="">\s*(.*?)\s*</option>', body, re.S)
+    each = re.search(r"\{#each (\w+) as (\w+)", body)
+    blank = "{ value: '', label: 'Not recorded' }"
+    if each:
+        return first and first.group(1), f"[{blank}, ...{each.group(1)}]"
+    pairs = re.findall(r'<option value="([^"]+)">\s*(.*?)\s*</option>', body, re.S)
+    if not pairs:
+        raise ValueError(f"no options for {name}")
+    listed = ", ".join(f"{{ value: {quoted(v)}, label: {quoted(l)} }}" for v, l in pairs)
+    return first and first.group(1), f"[{blank}, {listed}]"
+
+
+def fields_of(markup, item, blank):
+    fields = []
+    for match in CONTROL.finditer(markup):
+        tag, attributes = match.group(1), dict(ATTR.findall(match.group(2)))
+        bound = re.fullmatch(r"\{" + item + r"\.(\w+)\}", attributes.get("bind:value", ""))
+        if not bound:
+            raise ValueError(f"control not bound to {item}: {match.group(0)[:80]}")
+        key = bound.group(1)
+        text = {n: attributes[n][1:-1] for n in ("aria-label", "label", "placeholder", "type") if n in attributes}
+        options, label, kind = None, None, "text"
+        if tag in ("select", "Select"):
+            kind = "choice"
+            body = markup[match.end() : markup.index("</" + tag, match.end())]
+            label, options = options_of(body, key)
+        elif tag == "DateInput" or text.get("type") == "date":
+            kind = "date"
+        placeholder = text.get("placeholder", "")
+        example = EXAMPLE.search(placeholder)
+        label = text.get("aria-label") or text.get("label") or EXAMPLE.sub("", placeholder) or label
+        if not label and kind == "date":
+            label = "Date"
+        if not label:
+            raise ValueError(f"no label for {key}")
+        field = [f"key: '{key}'", f"kind: '{kind}'", f"label: {quoted(LABELS.get(label, label).rstrip('?'))}"]
+        if example:
+            field.append(f"hint: {quoted('For example, ' + example.group(1))}")
+        if options:
+            field.append(f"options: {options}")
+        if kind == "date":
+            field.append("badInputMessage: 'Enter a real date'")
+        if tag == "NumberInput" or text.get("type") == "number":
+            low, high = (attributes.get(n, '""')[1:-1] for n in ("min", "max"))
+            field.append(f"validate: wholeNumber({low or 0}, {high or 999})")
+            field.append("attributes: { inputmode: 'numeric' }")
+        fields.append((kind, field, label))
+    if not {f[1][0].split("'")[1] for f in fields} <= set(re.findall(r"(\w+):", blank)):
+        raise ValueError("a field is not in the blank record")
+    named = next(i for i, f in enumerate(fields) if f[0] == "text")
+    fields.insert(0, fields.pop(named))
+    fields[0][1].append(f"validate: required({quoted('Enter the ' + lower_first(fields[0][2]))})")
+    return fields
+
+
+def convert(text):
+    script = re.search(r'<script lang="ts">\n(.*?)</script>', text, re.S).group(1)
+    markup = re.sub(r"<style.*", "", text[text.index("</script>") :], flags=re.S)
+    prop, record = PROP.search(script).groups()
+    if "addLabel" in script:
+        raise ValueError("has an addLabel prop: give it a noun prop by hand")
+    blank = re.search(r"\[\s*\.\.\." + prop + r",\s*(\{.*?\})\s*\]", script, re.S).group(1)
+    item = re.search(r"\{#each " + prop + r" as (\w+), ?\w+", markup).group(1)
+    noun = re.search(r"\+ Add\s+(.*?)\s*<", markup, re.S)
+    noun = noun.group(1).lower() if noun else re.search(r'"Remove ([^"]*)"', markup).group(1)
+    fields = fields_of(markup, item, blank)
+
+    comments = re.match(r"(?:  //[^\n]*\n)*", script).group(0)
+    kept = script[script.index("$props();") + len("$props();") :]
+    kept = re.split(r"\n  (?:function|const) \w+\s*(?:\(|= \()[^\n]*\n", kept)[0].strip("\n")
+    used = lambda name: re.search(rf"\b{name}\b", kept)
+    imports = []
+    for names, source in re.findall(r"import type \{([^}]*)\} from '([^']*)';", script):
+        keep = [n.strip() for n in names.split(",") if n.strip() == record or used(n.strip())]
+        if keep:
+            imports.append(f"  import type {{ {', '.join(keep)} }} from '{source}';")
+    for names, source in re.findall(r"import \{([^}]*)\} from '([^']*)';", script):
+        keep = [n.strip() for n in names.split(",") if used(n.strip())]
+        if keep:
+            imports.append(f"  import {{ {', '.join(keep)} }} from '{source}';")
+    number = ", { wholeNumber }" if any("wholeNumber" in "".join(f[1]) for f in fields) else ""
+    lines = ",\n".join("    { " + ", ".join(f[1]) + " }" for f in fields)
+    optional = "?" if re.search(rf"\b{prop}\?:", script) else ""
+    return f"""<script lang="ts">
+{comments}  import {{ required, type RecordField }} from '{PACKAGE}';
+{chr(10).join(imports)}
+  import RecordList{number} from '#lib/components/ui/RecordList.svelte';
+
+  let {{ {prop} = $bindable<{record}[]>([]) }}: {{ {prop}{optional}: {record}[] }} = $props();
+{chr(10) + kept + chr(10) if kept else ''}
+  const fields: RecordField<keyof {record}>[] = [
+{lines}
+  ];
+
+  const blank: {record} = {blank};
+</script>
+
+<RecordList bind:records={{{prop}}} {{fields}} {{blank}} noun={quoted(noun).replace("'", '"')} />
+"""
+
+
+def is_record_list(text):
+    """A component that adds and removes records of two or more fields, not text or lists of lists."""
+    prop = PROP.search(text)
+    if not prop or prop.group(2) == "string" or not REMOVES.search(text):
+        return False
+    item = re.search(r"\{#each " + prop.group(1) + r" as (\w+), ?\w+", text)
+    bound = re.findall(r"bind:value=\{" + item.group(1) + r"\.\w+\}", text) if item else []
+    return len(bound) > 1
+
+
+def run(slug, check):
+    app = FORMS / slug / "front-end-with-svelte"
+    ui = app / "src/lib/components/ui"
+    found = []
+    for path in sorted(ui.glob("*.svelte")):
+        text = path.read_text()
+        if path.name == "RecordList.svelte" or not is_record_list(text):
+            continue
+        name = path.relative_to(FORMS)
+        found.append(f"{name}: hand-made record list")
+        if not check:
+            try:
+                path.write_text(convert(text))
+            except (AttributeError, ValueError, StopIteration) as error:
+                found[-1] = f"{name}: NOT CONVERTED: {error}"
+    users = any("/RecordList.svelte'" in p.read_text() for p in app.glob("src/**/*.svelte"))
+    if not users:
+        return found
+    copy = ui / "RecordList.svelte"
+    if not copy.exists() or copy.read_text() != TEMPLATE:
+        found.append(f"{copy.relative_to(FORMS)}: not the template")
+        if not check:
+            copy.write_text(TEMPLATE)
+    manifest = app / "package.json"
+    data = json.loads(manifest.read_text())
+    if PACKAGE not in data["dependencies"]:
+        found.append(f"{manifest.relative_to(FORMS)}: no {PACKAGE}")
+        if not check:
+            data["dependencies"] = dict(sorted({**data["dependencies"], PACKAGE: VERSION}.items()))
+            manifest.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    return found
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("slugs", nargs="*")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    if not args.all and not args.slugs:
+        parser.error("name forms, or pass --all")
+    slugs = args.slugs or sorted(p.parent.name for p in FORMS.glob("*/front-end-with-svelte"))
+    found = [line for slug in slugs for line in run(slug, args.check)]
+    failed = [line for line in found if "NOT CONVERTED" in line]
+    print("\n".join(found[:40] if args.check else failed))
+    print(f"svelte-lily-record-editor: {len(found)} {'left' if args.check else 'changed'} in {len(slugs)} form(s)")
+    return 1 if (args.check and found) or failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

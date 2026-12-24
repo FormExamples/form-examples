@@ -51,7 +51,7 @@
     // Claude rules:
     //   - Headless: no CSS, no styles — consumer provides all styling
     //   - Generates a unique heading ID via $props.id() for aria-labelledby
-    //   - Consumer should call element.focus() after form submission to direct attention
+    //   - Bind the component instance and call focus() after a failed submission.
     //
     // References:
     //   - GOV.UK Error Summary: https://design-system.service.gov.uk/components/error-summary/
@@ -74,10 +74,19 @@
 
     const uid = $props.id();
     const titleId = `error-summary-${uid}`;
+
+    let element: HTMLDivElement | undefined;
+
+    /** Move focus after validation. The form controls when to announce the errors. */
+    export function focus(options?: Parameters<HTMLDivElement["focus"]>[0]) {
+        element?.focus(options);
+    }
 </script>
 
+<!-- ErrorSummary.svelte -->
 <div
     class={["error-summary", className]}
+    bind:this={element}
     role="alert"
     aria-labelledby={titleId}
     tabindex="-1"

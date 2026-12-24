@@ -6,14 +6,26 @@ A navigation container for chat information.
 
 See [components/chat-nav/index.md](../../../components/chat-nav/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
 
-## Svelte usage
+## Usage
+
+Name the navigation landmark and use links for the available conversations. Mark the current conversation with `aria-current="page"`.
 
 ```svelte
 <script lang="ts">
   import ChatNav from "./ChatNav.svelte";
 </script>
 
-<ChatNav />
+<ChatNav label="Conversations">
+  <ul>
+    <li>
+      <a
+        href="/chats/library"
+        aria-current="page">Library hours</a
+      >
+    </li>
+    <li><a href="/chats/reservations">Reservations</a></li>
+  </ul>
+</ChatNav>
 ```
 
 ## Files

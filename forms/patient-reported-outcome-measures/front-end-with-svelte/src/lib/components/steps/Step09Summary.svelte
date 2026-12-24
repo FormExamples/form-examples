@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { ndiBandLabel } from '#lib/engine/ndi-rules.js';
   import { mjoaBandLabel } from '#lib/engine/mjoa-rules.js';
 

@@ -1,5 +1,5 @@
 import { render } from "@testing-library/svelte";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import Subject from "./NewsletterSignup.svelte";
 
@@ -138,5 +138,59 @@ describe("NewsletterSignup", () => {
         expect(second.container.querySelector("p.newsletter-signup-description")?.textContent).toBe(
             "Only description",
         );
+    });
+
+    test("an address is included in native POST data but kept out of a GET query", async () => {
+        const { container, rerender } = render(Subject, { props: baseProps });
+        const form = container.querySelector("form")!;
+        const email = form.querySelector("input")!;
+        email.value = "reader@example.org";
+        expect(new FormData(form).has("email")).toBe(false);
+        await rerender({ method: "POST" });
+        expect(new FormData(form).getAll("email")).toEqual(["reader@example.org"]);
+        await rerender({ method: "get" });
+        expect(new FormData(form).has("email")).toBe(false);
+    });
+    test("busy state prevents repeated submissions until the form is ready again", async () => {
+        const onsubmit = vi.fn((event: SubmitEvent) => event.preventDefault());
+        const { container, rerender } = render(Subject, {
+            props: { ...baseProps, onsubmit, state: "submitting" },
+        });
+        const form = container.querySelector("form")!;
+        const submit = () =>
+            form.dispatchEvent(new SubmitEvent("submit", { bubbles: true, cancelable: true }));
+        expect(submit()).toBe(false);
+        expect(onsubmit).not.toHaveBeenCalled();
+        expect(form.getAttribute("aria-busy")).toBe("true");
+        await rerender({ state: "idle" });
+        expect(form.hasAttribute("aria-busy")).toBe(false);
+        expect(submit()).toBe(false);
+        expect(onsubmit).toHaveBeenCalledOnce();
+    });
+
+    test("an earlier listener can cancel a submit before the signup callback", () => {
+        const onsubmit = vi.fn();
+        const { container } = render(Subject, { props: { ...baseProps, onsubmit } });
+        const form = container.querySelector("form")!;
+        form.addEventListener("submit", (event) => event.preventDefault(), {
+            capture: true,
+            once: true,
+        });
+        expect(
+            form.dispatchEvent(new SubmitEvent("submit", { bubbles: true, cancelable: true })),
+        ).toBe(false);
+        expect(onsubmit).not.toHaveBeenCalled();
+        expect(
+            form.dispatchEvent(new SubmitEvent("submit", { bubbles: true, cancelable: true })),
+        ).toBe(true);
+        expect(onsubmit).toHaveBeenCalledOnce();
+    });
+    test("forwarded attributes cannot hide a pending request", () => {
+        const { container } = render(Subject, {
+            props: { ...baseProps, state: "submitting", "aria-busy": false, "data-state": "idle" },
+        });
+        const form = container.querySelector("form")!;
+        expect(form.getAttribute("aria-busy")).toBe("true");
+        expect(form.dataset.state).toBe("submitting");
     });
 });

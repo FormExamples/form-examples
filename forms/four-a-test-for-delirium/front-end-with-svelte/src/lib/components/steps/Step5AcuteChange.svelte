@@ -2,10 +2,10 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateFourATGrade } from '#lib/engine/fourat-grader.js';
   import { pointColor } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const i = assessment.data.item4;
   const point = $derived(calculateFourATGrade(assessment.data).item4Score);

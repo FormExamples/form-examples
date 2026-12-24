@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const s = assessment.data.symptoms;
@@ -24,6 +24,7 @@
 
   <Field label="Symptom detail" inputId="symptoms-symptomDetail">
     <TextAreaInput
+      autoResize
       id="symptoms-symptomDetail"
       label="Symptom detail"
       rows={3}

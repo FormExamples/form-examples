@@ -12,7 +12,7 @@ A headless Svelte 5 component that renders a `<div>` with `role="toolbar"`. Insp
 - Exposes `data-selected-count` for consumer styling.
 - Renders the consumer-formatted count via `<span class="action-bar-count">`.
 - Renders any children (action buttons) in document order.
-- Renders a clear-selection `<button>` only when both `clearSelectionLabel` and `onClearSelection` are provided.
+- Renders a clear-selection `<button>` only when `clearSelectionLabel` contains text and `onClearSelection` is provided.
 
 ## When to use it
 
@@ -58,9 +58,11 @@ A headless Svelte 5 component that renders a `<div>` with `role="toolbar"`. Insp
 
 ## Accessibility
 
+- Tab enters the group at one available control. When that control is hidden, disabled or removed, the first available control becomes the next entry point. Adding a new control leaves the current entry point in place.
+
 - `role="toolbar"` and `aria-label` describe the bar to assistive tech.
 - The clear button's accessible name is the `clearSelectionLabel`.
-- Use Tab/Shift+Tab to navigate buttons.
+- Use the arrow keys to move between actions and Home or End to jump to the first or last one. Escape activates the clear button when available.
 
 ## Related components
 

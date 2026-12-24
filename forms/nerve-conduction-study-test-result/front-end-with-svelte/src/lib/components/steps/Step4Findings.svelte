@@ -1,8 +1,8 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { resultStore } from '#lib/stores/result.svelte.js';
 
   const d = resultStore.data;
@@ -13,6 +13,7 @@
 
   <Field label="Nerve-conduction findings" inputId="nerveConductionFindings">
     <TextAreaInput
+      autoResize
       id="nerveConductionFindings"
       label="Nerve-conduction findings"
       rows={4}
@@ -23,6 +24,7 @@
 
   <Field label="EMG findings" inputId="emgFindings">
     <TextAreaInput
+      autoResize
       id="emgFindings"
       label="EMG findings"
       rows={4}

@@ -73,7 +73,7 @@
     aria-label={label}
     data-file-size={fileSize}
     data-file-format={fileFormat}
-    download={download === true ? "" : download}
+    download={typeof download === "boolean" ? (download ? "" : undefined) : download}
     {...restProps}
 >
     {#if children}{@render children()}{:else}{label}{/if}

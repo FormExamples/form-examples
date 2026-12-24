@@ -6,13 +6,13 @@ A headless password field using the native HTML `<input type="password">` elemen
 
 - Component: `PasswordInput`
 - HTML element: `<input type="password">`
-- Role: implicit textbox (obscured)
+- Accessible name supplied by a visible label, `aria-labelledby` or `label`.
 - Category: form input
 
 ## What it does
 
-- Renders a native password input that masks typed characters.
-- Exposes `bind:value` for two-way data binding.
+- Renders a native password input that masks typed characters. A forwarded `type` cannot switch it to plain text.
+- Exposes `bind:value` for two-way data binding. A native form reset clears both the input and the binding by default. Cancelling the reset keeps the current value.
 - Applies `autocomplete` (default `"current-password"`) so password managers can fill credentials.
 - Forwards `required`, `disabled`, and any other attributes onto the `<input>`.
 
@@ -32,14 +32,14 @@ A headless password field using the native HTML `<input type="password">` elemen
 
 Import and bind a value. Override `autocomplete` for registration forms.
 
-```svelte
-import PasswordInput from './PasswordInput.svelte';
+```ts
+import PasswordInput from "./PasswordInput.svelte";
 ```
 
 ## Props
 
 - `class` (`className`): string, default `""`. CSS class appended to `password-input`.
-- `label`: string, required. Accessible name via `aria-label`.
+- `label`: string, optional when a visible label or `aria-labelledby` names the field.
 - `value`: string, default `""`. Bindable via `bind:value`.
 - `autocomplete`: string, default `"current-password"`. Autocomplete hint.
 - `required`: boolean, default `false`.
@@ -108,12 +108,17 @@ import PasswordInput from './PasswordInput.svelte';
   }
 </script>
 
-<form onsubmit={signIn}>
-  <PasswordInput
-    label="Password"
-    bind:value={password}
-    required
-  />
+<form
+  method="post"
+  onsubmit={signIn}
+>
+  <label
+    >Password <PasswordInput
+      name="password"
+      bind:value={password}
+      required
+    /></label
+  >
   <button type="submit">Sign in</button>
 </form>
 ```
@@ -121,6 +126,10 @@ import PasswordInput from './PasswordInput.svelte';
 ### Localized label
 
 ```svelte
+<script lang="ts">
+  import PasswordInput from "./PasswordInput.svelte";
+</script>
+
 <PasswordInput
   label="Mot de passe"
   required

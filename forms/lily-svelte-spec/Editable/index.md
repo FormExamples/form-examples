@@ -2,6 +2,8 @@
 
 An inline-editable text control: a `<div class="editable">` holding a native `<button>` in display mode and an `<input type="text">` in edit mode. Press Enter to confirm, Escape to cancel.
 
+Press Enter to save the draft or Escape to discard it. Both actions return focus to the display button. While composing text with an input method, these keys remain available to the input method. An enclosing disabled fieldset disables the display button and the open editor. A cancelled click leaves the value in display mode. A form reset discards the draft and restores the most recently committed text. The editor stays open. Cancelling a reset keeps the draft.
+
 ## What it is
 
 `Editable` is a headless inline-edit primitive. In display mode it shows the current value inside a native `<button type="button" class="editable-button">`. Activating it (a click, or the button's own Enter and Space) swaps the button for an `<input>` that edits an internal draft value. Enter commits the draft back to `value`; Escape reverts the draft and returns to display mode.
@@ -9,10 +11,10 @@ An inline-editable text control: a `<div class="editable">` holding a native `<b
 ## What it does
 
 - Renders a `<div class="editable">` holding either a `<button class="editable-button">` (display) or an `<input class="editable-input">` (edit); focus follows the swap.
-- Uses an internal draft `$state` so cancelling reverts without losing the original.
+- Starts a fresh draft when editing begins or the parent supplies a new value.
 - Binds both `value` (committed value) and `editing` (mode flag) via `$bindable()`.
 - Handles Enter (commit), Space (start editing), and Escape (cancel).
-- Respects `disabled` by disabling the button.
+- Disables the active button or input when `disabled` is true.
 
 ## When to use it
 
@@ -28,7 +30,7 @@ An inline-editable text control: a `<div class="editable">` holding a native `<b
 
 ## How to use it
 
-Bind `value` and provide an accessible `label`.
+Bind `value` and provide `label`, use `inputId` with a visible `<label for>`, or reference existing text with `labelledBy`. When those props are absent, the control uses `aria-label` or `aria-labelledby`. The display button includes the current value in its name. Both modes keep `aria-describedby` linked to the same instructions.
 
 ```svelte
 <script lang="ts">
@@ -48,7 +50,7 @@ Bind `value` and provide an accessible `label`.
 | ---------- | --------- | -------- | ------------------------------------------- |
 | `class`    | `string`  | `""`     | CSS class appended to the base class.       |
 | `value`    | `string`  | `""`     | Current committed value. Bindable.          |
-| `label`    | `string`  | required | Accessible name via `aria-label`.           |
+| `label`    | `string`  | optional | Accessible name via `aria-label`.           |
 | `editing`  | `boolean` | `false`  | Whether in edit mode. Bindable.             |
 | `disabled` | `boolean` | `false`  | Whether editing is disabled.                |
 | `...rest`  | `unknown` | —        | Additional HTML attributes on the root div. |
@@ -92,6 +94,10 @@ Bind `value` and provide an accessible `label`.
 ### 3. Disabled
 
 ```svelte
+<script lang="ts">
+  import Editable from "./Editable.svelte";
+</script>
+
 <Editable
   label="Read-only name"
   value="System"
@@ -102,7 +108,15 @@ Bind `value` and provide an accessible `label`.
 ### 4. Multiple editables in a list
 
 ```svelte
-{#each items as item}
+<script lang="ts">
+  import Editable from "./Editable.svelte";
+  let items = $state([
+    { id: 1, name: "First draft" },
+    { id: 2, name: "Review copy" },
+  ]);
+</script>
+
+{#each items as item (item.id)}
   <Editable
     label={`Name for ${item.id}`}
     bind:value={item.name}
@@ -116,22 +130,21 @@ Bind `value` and provide an accessible `label`.
 <script lang="ts">
   import Editable from "./Editable.svelte";
   let value = $state("Alice");
-  $effect(() => {
-    saveToServer(value);
-  });
+  const changed = $derived(value !== "Alice");
 </script>
 
 <Editable
   label="Name"
   bind:value
 />
+{#if changed}<p>Unsaved changes</p>{/if}
 ```
 
 ## Accessibility
 
 - Display mode: a native `<button>` with `aria-label`; disabled when `disabled` is true.
 - Edit mode: native `<input>` with `aria-label`.
-- Keyboard: Enter commits (both modes), Space starts edit, Escape cancels.
+- Keyboard: Enter or Space starts editing. Enter saves a draft and Escape cancels it.
 
 ## Related components
 

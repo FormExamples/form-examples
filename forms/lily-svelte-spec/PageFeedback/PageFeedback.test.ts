@@ -65,4 +65,31 @@ describe("PageFeedback", () => {
         expect(shown(screen.getByText("What was wrong?"))).toBe(true);
         expect(shown(screen.getByText("Is this page useful?"))).toBe(false);
     });
+
+    test("leaves focus at the destination chosen by onAnswer", async () => {
+        const next = document.createElement("button");
+        document.body.append(next);
+        try {
+            render(PageFeedback, { props: { ...base, onAnswer: () => next.focus() } });
+            const button = screen.getByRole("button", { name: base.yesLabel });
+            button.focus();
+            await fireEvent.click(button);
+            expect(document.activeElement).toBe(next);
+        } finally {
+            next.remove();
+        }
+    });
+    test("ignores choices while hidden and after the first response", async () => {
+        const onAnswer = vi.fn();
+        const { rerender } = render(PageFeedback, { props: { ...base, onAnswer } });
+        const first = screen.getByRole("button", { name: base.yesLabel });
+        const second = screen.getByRole("button", { name: base.noLabel });
+        await rerender({ hidden: true });
+        await fireEvent.click(second);
+        expect(onAnswer).not.toHaveBeenCalled();
+        await rerender({ hidden: false });
+        await fireEvent.click(first);
+        await fireEvent.click(second);
+        expect(onAnswer.mock.calls).toEqual([["yes"]]);
+    });
 });

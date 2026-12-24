@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import YesNoField from '#lib/components/ui/YesNoField.svelte';
@@ -98,6 +98,7 @@
 
   <Field label="Other relevant medical history" inputId="otherDetails">
     <TextAreaInput
+      autoResize
       id="otherDetails"
       label="Other relevant medical history"
       rows={3}

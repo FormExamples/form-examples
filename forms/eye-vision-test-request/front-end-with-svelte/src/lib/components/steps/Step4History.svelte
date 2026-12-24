@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import { request } from '#lib/stores/request.svelte.js';
 
@@ -12,6 +12,7 @@
 
   <Field label="Relevant history" inputId="relevantHistory">
     <TextAreaInput
+      autoResize
       id="relevantHistory"
       label="Relevant history"
       rows={4}

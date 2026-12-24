@@ -1,7 +1,7 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   import { assessment } from '#lib/stores/assessment.svelte.js';
@@ -13,6 +13,7 @@
   <p class="hint">Describe findings from the peripheral blood smear examination</p>
   <Field label="Red Cell Morphology" inputId="redCellMorphology">
     <TextAreaInput
+      autoResize
       id="redCellMorphology"
       label="Red Cell Morphology"
       placeholder="e.g. Normochromic normocytic, microcytic hypochromic, target cells present"
@@ -21,6 +22,7 @@
   </Field>
   <Field label="White Blood Cell Differential" inputId="whiteBloodCellDifferential">
     <TextAreaInput
+      autoResize
       id="whiteBloodCellDifferential"
       label="White Blood Cell Differential"
       placeholder="e.g. Neutrophils 60%, Lymphocytes 30%, Monocytes 5%, Eosinophils 3%, Basophils 2%"
@@ -29,6 +31,7 @@
   </Field>
   <Field label="Platelet Morphology" inputId="plateletMorphology">
     <TextAreaInput
+      autoResize
       id="plateletMorphology"
       label="Platelet Morphology"
       rows={2}
@@ -38,6 +41,7 @@
   </Field>
   <Field label="Abnormal Cell Morphology" inputId="abnormalCellMorphology">
     <TextAreaInput
+      autoResize
       id="abnormalCellMorphology"
       label="Abnormal Cell Morphology"
       placeholder="e.g. Blast cells, atypical lymphocytes, schistocytes"
@@ -63,6 +67,7 @@
 
   <Field label="Additional Film Comments" inputId="filmComments">
     <TextAreaInput
+      autoResize
       id="filmComments"
       label="Additional Film Comments"
       rows={2}

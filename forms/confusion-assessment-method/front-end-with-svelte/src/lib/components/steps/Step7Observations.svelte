@@ -2,9 +2,9 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateCamGrade } from '#lib/engine/cam-grader.js';
   import { classificationLabel, classificationColor } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const o = assessment.data.observations;
@@ -84,6 +84,7 @@
 
   <Field label="Deliriogenic medication detail" inputId="observations-deliriogenicMedicationDetail">
     <TextAreaInput
+      autoResize
       id="observations-deliriogenicMedicationDetail"
       label="Deliriogenic medication detail"
       rows={2}

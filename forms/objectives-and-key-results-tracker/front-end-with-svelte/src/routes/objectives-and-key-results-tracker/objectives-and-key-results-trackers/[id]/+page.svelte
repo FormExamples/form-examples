@@ -6,10 +6,10 @@
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleObjectives } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step01 from '#lib/components/steps/Step01ReporterAndCycle.svelte';
   import Step02 from '#lib/components/steps/Step02Objective.svelte';
@@ -92,7 +92,7 @@
     </ErrorSummary>
   {/if}
 
-  <Form label="Objectives and key results tracker" onsubmit={submit}>
+  <Form novalidate label="Objectives and key results tracker" onsubmit={submit}>
     <div class="space-y-6">
       <Step01 />
       <Step02 />

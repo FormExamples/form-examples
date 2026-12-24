@@ -6,7 +6,7 @@ A headless circular progress indicator. Renders a `<div>` with progress ARIA att
 
 - Component: `ProgressCircle`
 - HTML element: `<div>` with progress ARIA attributes
-- Role: `Progress` (as set in the source; treated by assistive tech as a custom region carrying `aria-valuenow` / `valuemin` / `valuemax`)
+- The root uses `role="progressbar"` and exposes the current value and bounds.
 - Category: status / progress indicator
 
 ## What it does
@@ -31,8 +31,8 @@ A headless circular progress indicator. Renders a `<div>` with progress ARIA att
 
 Import and pass `value`, `min`, `max`, and a `label`. Supply inner content for a center label.
 
-```svelte
-import ProgressCircle from './ProgressCircle.svelte';
+```ts
+import ProgressCircle from "./ProgressCircle.svelte";
 ```
 
 ## Props
@@ -157,6 +157,29 @@ import ProgressCircle from './ProgressCircle.svelte';
   </svg>
   <span>{value}%</span>
 </ProgressCircle>
+```
+
+### Updating the value
+
+Keep the visible count and the accessible value text in sync when the total changes. Supply finite bounds and keep the current value within them.
+
+```svelte
+<script lang="ts">
+  import ProgressCircle from "./ProgressCircle.svelte";
+  let step = $state(2);
+  let total = $state(4);
+</script>
+
+<ProgressCircle
+  label="Steps complete"
+  value={step}
+  max={total}
+  aria-valuetext={`${step} of ${total} steps`}>{step} / {total}</ProgressCircle
+>
+<button
+  type="button"
+  onclick={() => (total += 1)}>Add step</button
+>
 ```
 
 ## Accessibility

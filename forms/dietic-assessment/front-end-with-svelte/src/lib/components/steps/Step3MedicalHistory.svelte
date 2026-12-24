@@ -1,8 +1,8 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { OPTIONS } from '#lib/config/options.js';
   import { assessmentStore } from '#lib/stores/assessment.svelte.js';
 
@@ -184,6 +184,7 @@
   </Field>
   <Field label="Current symptoms" inputId="history-currentSymptoms">
     <TextAreaInput
+      autoResize
       id="history-currentSymptoms"
       label="Current symptoms"
       rows={2}
@@ -192,6 +193,7 @@
   </Field>
   <Field label="Relevant family history" inputId="history-familyHistory">
     <TextAreaInput
+      autoResize
       id="history-familyHistory"
       label="Relevant family history"
       rows={2}

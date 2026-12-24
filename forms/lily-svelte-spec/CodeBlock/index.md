@@ -13,7 +13,7 @@ See [components/code-block/index.md](../../../components/code-block/index.md) fo
   import CodeBlock from "./CodeBlock.svelte";
 </script>
 
-<CodeBlock />
+<CodeBlock label="Print a greeting"><code>console.log("Hello");</code></CodeBlock>
 ```
 
 ## Files

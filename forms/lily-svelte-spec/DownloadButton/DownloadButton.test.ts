@@ -127,4 +127,16 @@ describe("DownloadButton", () => {
         expect(root.className).toContain("download-button");
         expect(root.className).toContain("extra");
     });
+
+    test("false removes the download attribute when the same link stops offering a download", async () => {
+        const { rerender } = render(Subject, {
+            props: { href: "/report", label: "Report", download: "report.csv" },
+        });
+        const link = screen.getByRole("link", { name: "Report" });
+        expect(link.getAttribute("download")).toBe("report.csv");
+        await rerender({ download: false });
+        expect(link.hasAttribute("download")).toBe(false);
+        await rerender({ download: true });
+        expect(link.getAttribute("download")).toBe("");
+    });
 });

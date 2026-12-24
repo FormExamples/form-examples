@@ -6,14 +6,19 @@ An organization component that contains other organization-related information.
 
 See [components/organization/index.md](../../../components/organization/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
 
-## Svelte usage
+## Usage
+
+Use the organisation’s name for the article and its visible heading. Choose the heading level to fit the surrounding page.
 
 ```svelte
 <script lang="ts">
   import Organization from "./Organization.svelte";
 </script>
 
-<Organization />
+<Organization label="River Valley Archives"
+  ><h2>River Valley Archives</h2>
+  <p>Open to researchers on weekdays.</p></Organization
+>
 ```
 
 ## Files

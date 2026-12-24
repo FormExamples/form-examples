@@ -1,8 +1,8 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import { OPTIONS, YES_NO } from '#lib/config/options.js';
   import { evaluationStore } from '#lib/stores/evaluation.svelte.js';
@@ -76,6 +76,7 @@
   {#if d.imaging.mriPerformed === 'yes'}
     <Field label="MRI findings" inputId="imaging-mriFindings">
       <TextAreaInput
+        autoResize
         id="imaging-mriFindings"
         label="MRI findings"
         rows={2}

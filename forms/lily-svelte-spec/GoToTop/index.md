@@ -6,14 +6,23 @@ A link that returns users to the top of a long page.
 
 See [components/go-to-top/index.md](../../../components/go-to-top/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
 
-## Svelte usage
+## Usage
+
+Give the destination the ID `top` or pass an `href` that matches its ID. Include the visible link text in the accessible name.
 
 ```svelte
 <script lang="ts">
   import GoToTop from "./GoToTop.svelte";
 </script>
 
-<GoToTop />
+<h2
+  id="top"
+  tabindex="-1"
+>
+  Library guide
+</h2>
+<p>End of the guide</p>
+<GoToTop label="Back to top">Back to top</GoToTop>
 ```
 
 ## Files

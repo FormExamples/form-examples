@@ -1,10 +1,9 @@
 <script lang="ts">
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { store } from '#lib/stores/card.svelte.js';
 </script>
 
-<fieldset class="fieldset">
-  <legend class="fieldset-legend">4. Waiting list entry</legend>
-
+<Fieldset legend="4. Waiting list entry">
   <div class="field">
     <label class="label" for="waiting-list-name">List name</label>
     <input
@@ -121,4 +120,4 @@
       <option value="other">Other</option>
     </select>
   </div>
-</fieldset>
+</Fieldset>

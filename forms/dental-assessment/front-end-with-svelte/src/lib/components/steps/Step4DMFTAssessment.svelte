@@ -1,10 +1,10 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import {
     DMFT_MAX,
     countText,
@@ -82,6 +82,7 @@
 
   <Field label="Tooth chart notes" inputId="toothChartNotes">
     <TextAreaInput
+      autoResize
       id="toothChartNotes"
       label="Tooth chart notes"
       rows={4}

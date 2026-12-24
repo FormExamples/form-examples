@@ -46,6 +46,9 @@
     // References:
     //   - MDN text-area-input element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/text-area-input
 
+    import { resolveLabel } from "../Label/resolve-label";
+    import { untrack } from "svelte";
+    import { syncIsolatedReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { attachAutoResize, type AutoResize } from "../auto-resize";
     import { warnMissingName } from "../dev-warning";
@@ -81,6 +84,14 @@
         "label" | "value" | "rows" | "required" | "disabled" | "autoResize"
     > = $props();
 
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
+
+    const initialValue = untrack(() => value);
+    $effect(() => {
+        return syncIsolatedReset(element!, (field) => (value = field.value), restProps.form)
+            ?.destroy;
+    });
+
     // Auto-resize: fitted while it is on, and nothing at all while it is off.
     let resizer: AutoResize | undefined;
     $effect(() => {
@@ -94,6 +105,7 @@
     });
     $effect(() => {
         void value;
+        void rows;
         resizer?.refit();
     });
 
@@ -103,9 +115,8 @@
     $effect(() =>
         warnMissingName(
             "TextAreaInput",
-            label,
-            restProps["aria-label"],
-            restProps["aria-labelledby"],
+            accessibleLabel,
+            restProps["aria-labelledby"]?.trim(),
             element?.labels?.length,
         ),
     );
@@ -115,10 +126,11 @@
 <textarea
     class={["text-area-input", className]}
     bind:this={element}
-    aria-label={label || undefined}
     bind:value
+    defaultValue={initialValue}
     {rows}
     {required}
     {disabled}
     data-auto-resize={autoResize ? "" : undefined}
-    {...restProps}></textarea>
+    {...restProps}
+    aria-label={accessibleLabel}></textarea>

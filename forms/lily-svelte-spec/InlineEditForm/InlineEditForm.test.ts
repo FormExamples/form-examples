@@ -171,4 +171,60 @@ describe("InlineEditForm", () => {
         expect(handleCancel).toHaveBeenCalledOnce();
         expect(screen.queryByRole("form")).toBeNull();
     });
+
+    test("a canceled submit keeps the draft open and skips saving", async () => {
+        const save = vi.fn();
+        render(Subject, {
+            props: {
+                editing: true,
+                label: "Edit",
+                children: buttonSnippet("Save"),
+                onsubmit: save,
+            },
+        });
+        const form = screen.getByRole("form");
+        form.addEventListener("submit", (event) => event.preventDefault(), {
+            once: true,
+            capture: true,
+        });
+        const user = userEvent.setup();
+        await user.click(screen.getByRole("button"));
+        expect(save).not.toHaveBeenCalled();
+        expect(form.isConnected).toBe(true);
+        await user.click(screen.getByRole("button"));
+        expect(save).toHaveBeenCalledOnce();
+        expect(form.isConnected).toBe(false);
+    });
+    test("Escape respects composition and a consumer veto before closing the editor", () => {
+        const oncancel = vi.fn();
+        const onkeydown = vi.fn((event: KeyboardEvent) => {
+            if (event.shiftKey) event.preventDefault();
+        });
+        render(Subject, {
+            props: {
+                editing: true,
+                label: "Edit",
+                children: buttonSnippet("Save"),
+                onkeydown,
+                oncancel,
+            },
+        });
+        const button = screen.getByRole("button");
+        const escape = (init: KeyboardEventInit = {}) =>
+            button.dispatchEvent(
+                new KeyboardEvent("keydown", {
+                    bubbles: true,
+                    cancelable: true,
+                    key: "Escape",
+                    ...init,
+                }),
+            );
+        escape({ isComposing: true });
+        escape({ keyCode: 229 });
+        escape({ shiftKey: true });
+        expect(oncancel).not.toHaveBeenCalled();
+        expect(escape()).toBe(false);
+        expect(onkeydown).toHaveBeenCalledTimes(4);
+        expect(oncancel).toHaveBeenCalledOnce();
+    });
 });

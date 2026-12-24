@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { Button, DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import YesNoNA from '#lib/components/ui/YesNoNA.svelte';
   import type { ActionPlanItem } from '#lib/engine/types.js';
 
@@ -28,6 +28,7 @@
         <div class="action-grid">
           <Field label="Description" inputId={`action-${index}-description`} class="action-desc">
             <TextAreaInput
+              autoResize
               id={`action-${index}-description`}
               label="Action description"
               rows={2}
@@ -72,6 +73,7 @@
 
   <Field label="Overall summary" inputId="overallSummary">
     <TextAreaInput
+      autoResize
       id="overallSummary"
       label="Overall summary"
       rows={3}

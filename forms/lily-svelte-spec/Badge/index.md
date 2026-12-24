@@ -1,6 +1,6 @@
 # Badge
 
-A small inline label for counts, statuses, or categories. Renders a `<span role="status">` with severity variant exposed via `data-type` and an optional `aria-label` for screen-reader context.
+An inline label for counts, statuses or categories. It renders plain text by default.
 
 ## What it is
 
@@ -8,8 +8,8 @@ A headless Svelte 5 component outputting a single `<span>`. Category: small-labe
 
 ## What it does
 
-- Renders `<span class="badge {className}" role="status" aria-label={label} data-type={type}>`.
-- Applies `aria-label` only when `label` is provided (for cases where the visible text lacks context, e.g. `"3"` → `"3 unread messages"`).
+- A static badge with an accessible name has `role="img"`. An unnamed static badge keeps its native text semantics.
+- Uses a nonblank `aria-label` or `label` for a count that needs context. A reference in `aria-labelledby` can also name the badge.
 - Exposes `data-type` for CSS styling hooks.
 - Spreads additional HTML attributes onto the `<span>`.
 
@@ -18,7 +18,7 @@ A headless Svelte 5 component outputting a single `<span>`. Category: small-labe
 - Notification counts on a bell icon.
 - "New", "Beta", "Draft" micro-labels.
 - Status pills (Success, Error, Warning) inline with text.
-- Category tags where `role="status"` semantics are acceptable.
+- Static category tags and counts.
 
 ## When not to use it
 
@@ -37,10 +37,26 @@ Import `Badge` from `./Badge.svelte`. Provide children for the visible content. 
 - `class` — string, default `""`. CSS class appended to `badge`.
 - `type` — `"default" | "info" | "success" | "warning" | "error"`, default `"default"`.
 - `label` — string, optional. Accessible name override.
+- `live` — boolean, default `false`. Set to true for a polite live region.
 - `children` — `Snippet`, required. Badge content.
 - `...restProps` — additional HTML attributes spread onto the `<span>`.
 
 ## Usage
+
+Opt into `live` when a count changes after an action. Include the unit in the text so the update makes sense on its own.
+
+```svelte
+<script lang="ts">
+  import Badge from "./Badge.svelte";
+  let unread = $state(3);
+</script>
+
+<Badge live>{unread} unread messages</Badge>
+<button
+  type="button"
+  onclick={() => (unread = 0)}>Mark all as read</button
+>
+```
 
 ### Simple text badge
 
@@ -107,7 +123,7 @@ Import `Badge` from `./Badge.svelte`. Provide children for the visible content. 
 
 ## Accessibility
 
-- `role="status"` creates a polite live region so changes are announced at a natural pause.
+- With `live`, `role="status"` creates a polite live region so changes are announced at a natural pause.
 - `aria-label` gives screen readers full context when the visible text is minimal.
 - `data-type` is for styling only.
 - Not interactive — not keyboard reachable by default.

@@ -40,9 +40,10 @@
     // References:
     //   - WAI-ARIA Toolbar Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/
 
+    import { watchTabStops } from "../ToolBar/watch-tab-stops";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
-    import { attachToolbar } from "../widget-keys";
+    import { attachToolbar, syncTabStops } from "../widget-keys";
 
     let {
         class: className = "",
@@ -79,12 +80,19 @@
     > = $props();
 
     const showClear = $derived(
-        Boolean(clearSelectionLabel) && typeof onClearSelection === "function",
+        Boolean(clearSelectionLabel?.trim()) && typeof onClearSelection === "function",
     );
 
     let rootEl = $state<HTMLElement>();
 
-    $effect(() => attachToolbar(rootEl!, { dismiss: ".action-bar-clear" }));
+    $effect(() => {
+        const root = rootEl!;
+        return watchTabStops(
+            root,
+            () => syncTabStops(root, "toolbar"),
+            attachToolbar(root, { dismiss: ".action-bar-clear" }),
+        );
+    });
 </script>
 
 <!-- ActionBar.svelte -->

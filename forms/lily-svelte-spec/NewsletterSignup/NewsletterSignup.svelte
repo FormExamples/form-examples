@@ -18,6 +18,7 @@
     //   state — "idle" | "submitting" | "success" | "error", default "idle".
     //   successMessage — string, optional. Message shown when state is "success".
     //   errorMessage — string, optional. Message shown when state is "error".
+    //   method — use "post" to include the email field in the form data.
     //   onsubmit — (event: SubmitEvent) => void, optional. Submit handler.
     //   ...restProps — additional HTML attributes spread onto the <form>.
     //
@@ -104,6 +105,8 @@
         | "onsubmit"
     > = $props();
 
+    // Only name the field for POST. A default GET must keep the address out of the URL.
+    const emailName = $derived(restProps.method?.toLowerCase() === "post" ? "email" : undefined);
     let isSubmitting = $derived(state === "submitting");
     let isSuccess = $derived(state === "success");
     let isError = $derived(state === "error");
@@ -113,9 +116,16 @@
 <form
     class={["newsletter-signup", className]}
     aria-label={label}
-    data-state={state}
-    {onsubmit}
     {...restProps}
+    data-state={state}
+    aria-busy={isSubmitting || undefined}
+    onsubmit={(event) => {
+        if (isSubmitting) {
+            event.preventDefault();
+            return;
+        }
+        if (!event.defaultPrevented) onsubmit?.(event);
+    }}
 >
     {#if heading || description}
         <header class="newsletter-signup-header">
@@ -132,6 +142,7 @@
         <input
             class="newsletter-signup-input"
             type="email"
+            name={emailName}
             disabled={isSubmitting}
             placeholder={emailPlaceholder}
         />

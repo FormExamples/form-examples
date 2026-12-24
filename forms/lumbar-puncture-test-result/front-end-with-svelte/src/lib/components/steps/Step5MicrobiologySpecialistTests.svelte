@@ -1,9 +1,9 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { resultStore } from '#lib/stores/result.svelte.js';
   import { culturePositive } from '#lib/engine/utils.js';
 
@@ -15,6 +15,7 @@
 
   <Field label="Gram stain result" inputId="gramStainResult">
     <TextAreaInput
+      autoResize
       id="gramStainResult"
       label="Gram stain result"
       rows={2}
@@ -29,6 +30,7 @@
     description="A positive culture is a critical result. Use phrases such as “No growth” when negative."
   >
     <TextAreaInput
+      autoResize
       id="cultureResult"
       aria-describedby="cultureResult-desc"
       label="Culture result"
@@ -50,6 +52,7 @@
 
   <Field label="PCR / molecular result" inputId="pcrResult">
     <TextAreaInput
+      autoResize
       id="pcrResult"
       label="PCR / molecular result"
       rows={2}

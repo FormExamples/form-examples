@@ -1,54 +1,27 @@
 <script lang="ts">
+  import { required, type RecordField } from '@lilydesignsystem/svelte-record-editor';
   import type { Device } from '#lib/engine/types.js';
+  import RecordList from '#lib/components/ui/RecordList.svelte';
 
-  let {
-    devices = $bindable<Device[]>([])
-  }: {
-    devices: Device[];
-  } = $props();
+  let { devices = $bindable<Device[]>([]) }: { devices: Device[] } = $props();
 
-  function add() {
-    devices = [...devices, { description: '', udi: '', implantDate: '' }];
-  }
-  function remove(index: number) {
-    devices = devices.filter((_, i) => i !== index);
-  }
+  const fields: RecordField<keyof Device>[] = [
+    {
+      key: 'description',
+      kind: 'text',
+      label: 'Description',
+      validate: required('Enter the description')
+    },
+    { key: 'udi', kind: 'text', label: 'UDI' },
+    {
+      key: 'implantDate',
+      kind: 'date',
+      label: 'Implant date',
+      badInputMessage: 'Enter a real date'
+    }
+  ];
+
+  const blank: Device = { description: '', udi: '', implantDate: '' };
 </script>
 
-<div class="space-y-3">
-  {#each devices as device, i (i)}
-    <div class="flex items-start gap-2 rounded-lg border border-base-300 bg-base-200 p-3">
-      <div class="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-3">
-        <input
-          type="text"
-          placeholder="Description"
-          bind:value={device.description}
-          class="text-input"
-        />
-        <input type="text" placeholder="UDI" bind:value={device.udi} class="text-input" />
-        <input
-          type="date"
-          aria-label="Implant date"
-          bind:value={device.implantDate}
-          class="date-input"
-        />
-      </div>
-      <button
-        type="button"
-        onclick={() => remove(i)}
-        class="mt-1 text-error"
-        aria-label="Remove device"
-      >
-        &times;
-      </button>
-    </div>
-  {/each}
-
-  <button
-    type="button"
-    onclick={add}
-    class="rounded-lg border-2 border-dashed border-base-300 px-4 py-2 text-sm text-base-content/70 transition-colors hover:border-primary hover:text-primary"
-  >
-    + Add device / implant
-  </button>
-</div>
+<RecordList bind:records={devices} {fields} {blank} noun="device / implant" />

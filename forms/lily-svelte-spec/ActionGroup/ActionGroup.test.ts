@@ -1,3 +1,4 @@
+import { createRawSnippet } from "svelte";
 import { render, screen } from "@testing-library/svelte";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
@@ -121,5 +122,15 @@ describe("ActionGroup", () => {
         const root = container.querySelector(".action-group") as HTMLElement;
         expect(root.className).toContain("action-group");
         expect(root.className).toContain("extra");
+    });
+
+    test("an overflow trigger with a blank translation falls back to the group name", async () => {
+        const overflow = createRawSnippet(() => ({ render: () => "<span>Archive</span>" }));
+        const { getByRole, rerender } = render(Subject, {
+            props: { label: "Edit actions", overflow, overflowLabel: "  " },
+        });
+        const trigger = getByRole("button", { name: "Edit actions" });
+        await rerender({ overflowLabel: "More actions" });
+        expect(getByRole("button", { name: "More actions" })).toBe(trigger);
     });
 });

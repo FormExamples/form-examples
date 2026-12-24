@@ -1,8 +1,8 @@
 <script lang="ts">
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   import { assessment } from '#lib/stores/assessment.svelte.js';
 
@@ -13,6 +13,7 @@
   <p class="hint">Provide the clinical summary, diagnosis, and follow-up plan</p>
   <Field label="Clinical Summary" inputId="clinicalSummary">
     <TextAreaInput
+      autoResize
       id="clinicalSummary"
       label="Clinical Summary"
       rows={4}
@@ -22,6 +23,7 @@
   </Field>
   <Field label="Diagnosis" inputId="diagnosis">
     <TextAreaInput
+      autoResize
       id="diagnosis"
       label="Diagnosis"
       rows={2}
@@ -31,6 +33,7 @@
   </Field>
   <Field label="Follow-up Plan" inputId="followUpPlan">
     <TextAreaInput
+      autoResize
       id="followUpPlan"
       label="Follow-up Plan"
       placeholder="e.g. Repeat CBC in 4 weeks, iron studies in 3 months"
@@ -69,6 +72,7 @@
   </Field>
   <Field label="Additional Notes" inputId="additionalNotes">
     <TextAreaInput
+      autoResize
       id="additionalNotes"
       label="Additional Notes"
       placeholder="Any additional clinical notes or observations"

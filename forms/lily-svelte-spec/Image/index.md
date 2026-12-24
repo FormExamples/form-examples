@@ -1,23 +1,6 @@
 # Image
 
-An image component that displays visual content with required alt text and optional caption. When `caption` is provided, it renders a `<figure>` containing the `<img>` and a `<figcaption>`; without a caption it renders a plain `<img>`. Supports native lazy loading.
-
-## What it is
-
-A Svelte 5 component that conditionally wraps an `<img>` in a `<figure>` + `<figcaption>` when `caption` is provided. The root element's class is `image` in both cases.
-
-## What it does
-
-- When `caption` is provided, renders:
-  ```
-  <figure class="image ...">
-    <img src={src} alt={alt} loading={loading} />
-    <figcaption>{caption}</figcaption>
-  </figure>
-  ```
-  and spreads `restProps` onto the `<figure>`.
-- When `caption` is not provided, renders `<img class="image ..." src={src} alt={alt} loading={loading}>` and spreads `restProps` onto the `<img>`.
-- `alt` is always required to enforce accessibility.
+`Image` renders a single `<img>` with required alternative text. It forwards native image attributes, including `loading`, `width` and `height`.
 
 ## When to use it
 
@@ -30,21 +13,20 @@ A Svelte 5 component that conditionally wraps an `<img>` in a `<figure>` + `<fig
 - For a graphical form submit button. Use `ImageInput`.
 - For user-uploaded image files. Use `ImageFileInput` or `FileUpload`.
 - For decorative background graphics. Use CSS background images instead.
-- For responsive media with multiple sources. Use a raw `<picture>` element.
+- For responsive media with multiple sources. Use `Picture` with one or more `<source>` elements.
 - For QR codes. Use `QrCodeImage`.
 
 ## How to use it
 
-Pass `src` and `alt`. Optionally pass `caption` to get the figure/figcaption wrapping, and `loading="lazy"` to defer loading.
+Pass `src` and `alt`. Use `loading="lazy"` to defer loading below the fold. To add a caption, place the image and a `<figcaption>` together inside a native `<figure>`.
 
 ## Props
 
 - `class` (string, optional) - CSS class appended after the base `image` class.
 - `src` (string, required) - Image source URL.
 - `alt` (string, required) - Alternative text for screen readers.
-- `caption` (string, optional) - If provided, wraps the image in a `<figure>` with a `<figcaption>`.
 - `loading` (`"lazy" | "eager"`, optional) - Native browser loading mode.
-- `...restProps` - Additional HTML attributes spread onto the root element (`<img>` without caption, `<figure>` with caption).
+- `...restProps` - Additional attributes for the `<img>`.
 
 ## Usage
 
@@ -64,11 +46,13 @@ Pass `src` and `alt`. Optionally pass `caption` to get the figure/figcaption wra
   import Image from "./Image.svelte";
 </script>
 
-<Image
-  src="/photo.jpg"
-  alt="A sunset over the ocean"
-  caption="Photo by Jane Doe"
-/>
+<figure>
+  <Image
+    src="/photo.jpg"
+    alt="A sunset over the ocean"
+  />
+  <figcaption>Photo by Jane Doe</figcaption>
+</figure>
 ```
 
 ```svelte
@@ -93,12 +77,14 @@ Pass `src` and `alt`. Optionally pass `caption` to get the figure/figcaption wra
 </script>
 
 {#each photos as p}
-  <Image
-    src={p.src}
-    alt={p.alt}
-    caption={p.caption}
-    loading="lazy"
-  />
+  <figure>
+    <Image
+      src={p.src}
+      alt={p.alt}
+      loading="lazy"
+    />
+    <figcaption>{p.caption}</figcaption>
+  </figure>
 {/each}
 ```
 
@@ -119,7 +105,7 @@ Pass `src` and `alt`. Optionally pass `caption` to get the figure/figcaption wra
 
 ## Accessibility
 
-- `alt` is required; never use an empty string unless the image is purely decorative (in which case prefer CSS backgrounds or a decorative `Icon`).
+- Supply descriptive `alt` text for meaningful images. Use `alt=""` for a purely decorative image.
 - `<figure>` + `<figcaption>` semantically associate the caption with the image.
 - Lazy loading does not affect accessibility - the alt text is still available.
 
@@ -127,8 +113,8 @@ Pass `src` and `alt`. Optionally pass `caption` to get the figure/figcaption wra
 
 - `ImageInput` - graphical `<input type="image">` submit button.
 - `ImageFileInput` - file input restricted to image files.
-- `QrCodeImage` - QR code image generator.
-- `Figure` - standalone figure/figcaption wrapper.
+- `QrCodeImage` - accessible wrapper for QR code content.
+- `Figure` - group a visual and its caption under a single accessible name.
 - `FeaturePhoto` - responsive photo component with alt-text validation.
 
 ---

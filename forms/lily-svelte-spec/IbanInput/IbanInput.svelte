@@ -26,6 +26,8 @@
     // References:
     //   - https://en.wikipedia.org/wiki/International_Bank_Account_Number
 
+    import { inputReset } from "../Form/isolated-reset";
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
@@ -50,9 +52,8 @@
     $effect(() =>
         warnMissingName(
             "IbanInput",
-            label,
-            restProps["aria-label"],
-            restProps["aria-labelledby"],
+            resolveLabel(label, restProps["aria-label"]),
+            restProps["aria-labelledby"]?.trim(),
             element?.labels?.length,
         ),
     );
@@ -62,11 +63,12 @@
 <input
     class={["iban-input", className]}
     bind:this={element}
-    type="text"
-    aria-label={label || undefined}
     autocomplete="off"
     bind:value
     {required}
     {disabled}
     {...restProps}
+    type="text"
+    aria-label={resolveLabel(label, restProps["aria-label"])}
+    {@attach inputReset(restProps.form, (input) => (value = input.value))}
 />

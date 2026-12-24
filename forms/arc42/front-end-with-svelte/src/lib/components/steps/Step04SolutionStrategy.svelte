@@ -41,12 +41,14 @@
         <input
           type="text"
           placeholder="Category (e.g. language, database)"
+          aria-label="Category"
           class="border rounded px-2 py-1"
           bind:value={td.category}
         />
         <input
           type="text"
           placeholder="Choice"
+          aria-label="Choice"
           class="border rounded px-2 py-1"
           bind:value={td.choice}
         />
@@ -54,6 +56,7 @@
       <textarea
         rows="2"
         placeholder="Rationale"
+        aria-label="Rationale"
         class="w-full border rounded px-2 py-1"
         bind:value={td.rationale}></textarea>
     {/snippet}

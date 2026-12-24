@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { DateInput, RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -68,6 +68,7 @@
 
   <Field label="Cognitive notes" inputId="cognitiveNotes">
     <TextAreaInput
+      autoResize
       id="cognitiveNotes"
       label="Cognitive notes"
       rows={3}

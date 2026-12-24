@@ -1,7 +1,7 @@
 <script lang="ts">
   import { store } from '#lib/stores/assessment.svelte.js';
   import { approvalBadgeClass, approvalLabel } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
 </script>
 
 <Fieldset legend="Step 8 of 8 — Report" id="step-8-legend">

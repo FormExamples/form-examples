@@ -6,14 +6,26 @@ One pagination link in the trail.
 
 See [components/pagination-link/index.md](../../../components/pagination-link/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
 
-## Svelte usage
+## Usage
+
+Name each numbered link with its page number and set `aria-current="page"` on the current page.
 
 ```svelte
 <script lang="ts">
   import PaginationLink from "./PaginationLink.svelte";
 </script>
 
-<PaginationLink />
+<nav aria-label="Search results pages">
+  <PaginationLink
+    href="?page=1"
+    label="Page 1">1</PaginationLink
+  >
+  <PaginationLink
+    href="?page=2"
+    label="Page 2"
+    aria-current="page">2</PaginationLink
+  >
+</nav>
 ```
 
 ## Files

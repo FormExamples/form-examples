@@ -7,10 +7,10 @@
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleRequests } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1RequestingClinician from '#lib/components/steps/Step1RequestingClinician.svelte';
   import Step2PatientIdentification from '#lib/components/steps/Step2PatientIdentification.svelte';
@@ -107,7 +107,7 @@
 
   <RestoreBanner show={request.hadDraftAtLoad} onDiscard={startOver} />
 
-  <Form label="Histopathology test request" onsubmit={submit}>
+  <Form novalidate label="Histopathology test request" onsubmit={submit}>
     <Step1RequestingClinician />
     <Step2PatientIdentification />
     <Step3Specimen />

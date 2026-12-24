@@ -1,10 +1,10 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { OPTIONS } from '#lib/engine/utils.js';
   import DateInput from '#lib/components/ui/DateInput.svelte';
 
@@ -139,6 +139,7 @@
   <p class="hint">Two-letter USPS code. The SS-5 rules are federal and do not vary by state.</p>
   <Field label="Mailing address (item 17)" inputId="applicant-mailingAddress">
     <TextAreaInput
+      autoResize
       id="applicant-mailingAddress"
       label="Mailing address (item 17)"
       rows={3}

@@ -1,3 +1,4 @@
+import BoundTree from "./TreeSelectBinding.test.svelte";
 import { render, screen } from "@testing-library/svelte";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
@@ -162,5 +163,43 @@ describe("TreeSelect", () => {
         const root = container.querySelector("div.tree-select") as HTMLElement;
         expect(root.className).toContain("tree-select");
         expect(root.className).toContain("extra");
+    });
+
+    test("forwards the description and closes a user-opened tree when disabled", async () => {
+        const { rerender } = render(Subject, {
+            props: { label: "Department", "aria-describedby": "help" },
+        });
+        const trigger = screen.getByRole("combobox", { name: "Department" });
+        expect(trigger.getAttribute("aria-describedby")).toBe("help");
+        expect(trigger.parentElement?.hasAttribute("aria-describedby")).toBe(false);
+        await userEvent.setup().click(trigger);
+        expect(trigger.getAttribute("aria-expanded")).toBe("true");
+        await rerender({ disabled: true });
+        expect(trigger.getAttribute("aria-expanded")).toBe("false");
+        await rerender({ disabled: false });
+        expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    });
+    test("preventing the trigger click cancels opening and the next handler can allow it", async () => {
+        const user = userEvent.setup();
+        const { rerender } = render(Subject, {
+            props: { label: "Department", onclick: (event) => event.preventDefault() },
+        });
+        const trigger = screen.getByRole("combobox");
+        await user.click(trigger);
+        expect(trigger.getAttribute("aria-expanded")).toBe("false");
+        await rerender({ onclick: undefined });
+        await user.click(trigger);
+        expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    });
+
+    test("disabling an initially expanded tree updates the parent's binding", async () => {
+        const { rerender } = render(BoundTree);
+        expect(screen.getByRole("status").textContent).toBe("open");
+        expect(screen.getByRole("tree").getAttribute("aria-multiselectable")).toBe("true");
+        await rerender({ disabled: true });
+        expect(screen.getByRole("status").textContent).toBe("closed");
+        await rerender({ disabled: false });
+        expect(screen.queryByRole("tree")).toBeNull();
+        expect(screen.getByRole("combobox").getAttribute("aria-expanded")).toBe("false");
     });
 });

@@ -27,9 +27,11 @@
     //
     // Claude rules:
     //   - Headless: no CSS; native keyboard only; uses $bindable() on value
+    import { resolveLabel } from "../Label/resolve-label";
+    import { untrack, type Snippet } from "svelte";
+    import { syncIsolatedReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
-    import type { Snippet } from "svelte";
 
     let {
         class: className = "",
@@ -58,15 +60,26 @@
         "label" | "value" | "size" | "required" | "disabled" | "children"
     > = $props();
 
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
+
     // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
     let element: HTMLSelectElement | undefined = $state();
+
+    const initialValue = untrack(() => [...value]);
+
+    $effect(() => {
+        return syncIsolatedReset(
+            element!,
+            (field) => (value = Array.from(field.selectedOptions, (option) => option.value)),
+            restProps.form,
+        )?.destroy;
+    });
 
     $effect(() =>
         warnMissingName(
             "MultiSelect",
-            label,
-            restProps["aria-label"],
-            restProps["aria-labelledby"],
+            accessibleLabel,
+            restProps["aria-labelledby"]?.trim(),
             element?.labels?.length,
         ),
     );
@@ -76,13 +89,14 @@
 <select
     class={["multi-select", className]}
     bind:this={element}
-    multiple
-    aria-label={label || undefined}
     {size}
     bind:value
+    defaultValue={initialValue}
     {required}
     {disabled}
     {...restProps}
+    multiple
+    aria-label={accessibleLabel}
 >
     {@render children?.()}
 </select>

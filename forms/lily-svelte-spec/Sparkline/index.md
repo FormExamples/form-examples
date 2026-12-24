@@ -34,12 +34,50 @@ Note: the root is a `<span>` (inline), which is appropriate for inline-within-te
 
 ## Props
 
+- `pointCount` (number, optional) - the number of readings in the graphic.
+- `minimumPoints` (number, optional) - the fewest readings needed to show a trend.
+- `insufficientLabel` (string, required with `minimumPoints`) - text to show below the threshold.
+
 - `class` (string, optional, default `""`) - merged with the base `sparkline` class.
 - `label` (string, required) - accessible name via `aria-label`.
 - `children` (Snippet, required) - visualization content.
 - `...restProps` - spread onto the `<span>`.
 
 ## Usage
+
+Pass `pointCount`, `minimumPoints` and a translated `insufficientLabel` together. Below the threshold, the text replaces the graphic and its accessible name. The graphic and its name return once there are enough points.
+
+```svelte
+<script lang="ts">
+  import Sparkline from "./Sparkline.svelte";
+  let includeFriday = $state(true);
+</script>
+
+<label
+  ><input
+    type="checkbox"
+    bind:checked={includeFriday}
+  /> Include Friday</label
+>
+<Sparkline
+  label="Visits rose from 12 to 20"
+  pointCount={includeFriday ? 2 : 1}
+  minimumPoints={2}
+  insufficientLabel="Two readings are needed to show a trend."
+>
+  <svg
+    width="80"
+    height="20"
+    viewBox="0 0 80 20"
+    aria-hidden="true"
+    ><path
+      d="M2 16L78 4"
+      stroke="currentColor"
+      stroke-width="2"
+    /></svg
+  >
+</Sparkline>
+```
 
 SVG sparkline:
 

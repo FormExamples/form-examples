@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { recordTypeOptions } from '#lib/engine/validation-rules.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import {
     CheckboxGroup,
@@ -67,6 +67,7 @@
 
   <Field label="Specific record details (optional)" inputId="specificRecordDetails">
     <TextAreaInput
+      autoResize
       id="specificRecordDetails"
       label="Specific record details"
       placeholder="If you need specific records, provide details here (e.g., specific test results, dates of visits, etc.)"

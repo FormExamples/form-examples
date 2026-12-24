@@ -1,6 +1,6 @@
 # ValidationList
 
-A live-feedback list of input validation rules with pending, passed, and failed states. This headless Svelte component renders a `<ul>` with `aria-live="polite"` so status changes on items are announced.
+A live-feedback list of input validation rules with pending, passed, and failed states. This headless Svelte component renders a `<ul>` with `aria-live="polite"` to make changes to the text available to assistive technology.
 
 ## What it is
 
@@ -10,7 +10,7 @@ A headless Svelte 5 component inspired by the U.S. Web Design System (USWDS) Val
 
 - Renders a `<ul>` with the base class `validation-list` plus consumer `class`.
 - Applies the **required** `aria-label`.
-- Applies `aria-live="polite"` so descendant status changes are announced unobtrusively.
+- Defaults to `aria-live="polite"` for updates to the text of the rules.
 - Spreads `...restProps` onto the `<ul>`.
 
 ## When to use it
@@ -27,27 +27,41 @@ A headless Svelte 5 component inspired by the U.S. Web Design System (USWDS) Val
 
 - `class` — string, default `""`. CSS class appended to `validation-list`.
 - `label` — string, **required**. `aria-label` naming the list.
+- `live` — `"polite"` by default. Also accepts `"assertive"` and `"off"`.
+- `atomic` — optional boolean. Set to true to request that the whole region be read on each update.
 - `children` — `Snippet`, required. Validation list item children.
 - `...restProps` — additional HTML attributes spread onto the `<ul>`.
 
 ## Usage
 
+Render the rule and its status together. A change to `data-status` alone does not change the text of the live region.
+
 ```svelte
 <script lang="ts">
   import ValidationList from "./ValidationList.svelte";
   import ValidationListItem from "../ValidationListItem/ValidationListItem.svelte";
+  import TextInput from "../TextInput/TextInput.svelte";
+  let title = $state("");
+  const longEnough = $derived(title.trim().length >= 3);
+  const status = $derived(!title ? "pending" : longEnough ? "passed" : "failed");
 </script>
 
-<ValidationList label="Password requirements">
-  <ValidationListItem status="passed">At least 8 characters</ValidationListItem>
-  <ValidationListItem status="pending">One uppercase letter</ValidationListItem>
-  <ValidationListItem status="failed">One number</ValidationListItem>
-</ValidationList>
+<label>Title <TextInput bind:value={title} /></label><ValidationList
+  label="Title requirements"
+  atomic
+  ><ValidationListItem {status}
+    >At least three characters — {status === "pending"
+      ? "Pending"
+      : longEnough
+        ? "Passed"
+        : "Too short"}</ValidationListItem
+  ></ValidationList
+>
 ```
 
 ## Accessibility
 
-- `aria-live="polite"` causes screen readers to announce changes when items toggle status.
+- Use the default polite setting for routine changes. Keep the list mounted as the text updates.
 - `aria-label` names the list (typically the related field).
 
 ## Related components

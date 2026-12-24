@@ -7,11 +7,11 @@
   import { sampleAdrs } from '#lib/data/sample-reports.js';
   import { parseMarkdown } from '#lib/report/parse-markdown.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button } from '@lilydesignsystem/svelte-headless';
   import Progress from '#lib/components/ui/Progress.svelte';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
   import ErrorSummary from '#lib/components/ui/ErrorSummary.svelte';
 
   import Step01 from '#lib/components/steps/Step01Author.svelte';
@@ -125,7 +125,7 @@
 
   <RestoreBanner show={store.hadDraftAtLoad} onDiscard={startOver} />
 
-  <Form label="Architecture decision record" onsubmit={submit}>
+  <Form novalidate label="Architecture decision record" onsubmit={submit}>
     <Step01 />
     <Step02 />
     <Step03 />

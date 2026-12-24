@@ -139,6 +139,42 @@ describe("Combobox", () => {
             }) as any;
         }
 
+        test("typing immediately after reset wins over pending restoration", async () => {
+            const form = document.createElement("form");
+            document.body.append(form);
+            render(Subject, {
+                target: form,
+                props: { label: "Medicine", name: "medicine", children: valueOptions() },
+            });
+            const input = screen.getByRole("combobox") as HTMLInputElement;
+
+            form.reset();
+            await fireEvent.input(input, { target: { value: "fresh" } });
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            await tick();
+            expect(input.value).toBe("fresh");
+            expect(new FormData(form).get("medicine")).toBe("");
+            form.remove();
+        });
+
+        test("choosing an option immediately after reset wins over pending restoration", async () => {
+            const form = document.createElement("form");
+            document.body.append(form);
+            render(Subject, {
+                target: form,
+                props: { label: "Medicine", name: "medicine", children: valueOptions() },
+            });
+            const input = screen.getByRole("combobox") as HTMLInputElement;
+
+            form.reset();
+            await fireEvent.keyDown(input, { key: "ArrowDown" });
+            await fireEvent.keyDown(input, { key: "Enter" });
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            await tick();
+            expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+            form.remove();
+        });
+
         test("sends the chosen option's data-value, clears it when the person types, and a reset restores it", async () => {
             const form = document.createElement("form");
             document.body.append(form);
@@ -229,3 +265,35 @@ test("labelledBy names the suggestion list as it names the field (tasks.md P85-T
     expect(list.getAttribute("aria-labelledby")).toBe("heading");
     expect(list.hasAttribute("aria-label")).toBe(false);
 });
+
+test.each(["app", "a"])(
+    "a fresh query %s entered during reset keeps the new suggestions open",
+    async (query) => {
+        const form = document.createElement("form");
+        document.body.append(form);
+        try {
+            const { container } = render(Subject, {
+                target: form,
+                props: {
+                    label: "Fruit",
+                    value: "a",
+                    children: optionsSnippet(),
+                    name: "fruit",
+                    selected: "old",
+                },
+            });
+            const input = container.querySelector("input")!;
+            await fireEvent.input(input, { target: { value: "previous" } });
+            form.reset();
+            await fireEvent.input(input, { target: { value: query } });
+            await fireEvent.keyDown(input, { key: "ArrowDown" });
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            expect(input.value).toBe(query);
+            expect(input.getAttribute("aria-expanded")).toBe("true");
+            expect(input.hasAttribute("aria-activedescendant")).toBe(true);
+            expect(new FormData(form).get("fruit")).toBe("");
+        } finally {
+            form.remove();
+        }
+    },
+);

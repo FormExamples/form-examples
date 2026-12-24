@@ -6,14 +6,23 @@ A container for the nothing-here-yet state of a list, table or search.
 
 See [components/empty-state/index.md](../../../components/empty-state/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
 
-## Svelte usage
+## Usage
+
+Give the group a name if it helps identify which results are empty. Add an action that lets the reader change the search.
 
 ```svelte
 <script lang="ts">
   import EmptyState from "./EmptyState.svelte";
+  let filtered = $state(true);
 </script>
 
-<EmptyState />
+{#if filtered}<EmptyState label="Search results"
+    ><p>No items match these filters.</p>
+    <button
+      type="button"
+      onclick={() => (filtered = false)}>Clear filters</button
+    ></EmptyState
+  >{:else}<p>All items</p>{/if}
 ```
 
 ## Files

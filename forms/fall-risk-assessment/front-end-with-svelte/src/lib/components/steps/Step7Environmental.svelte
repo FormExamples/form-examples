@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import type { EnvironmentalAssessment } from '#lib/engine/types.js';
@@ -48,6 +48,7 @@
 
   <Field label="Environmental notes" inputId="environmentalNotes">
     <TextAreaInput
+      autoResize
       id="environmentalNotes"
       label="Environmental notes"
       rows={3}

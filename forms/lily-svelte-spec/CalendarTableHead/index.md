@@ -95,16 +95,19 @@ Import `CalendarTableHead` from `./CalendarTableHead.svelte`. Place at the top o
 
 ```svelte
 <script lang="ts">
+  import CalendarTable from "../CalendarTable/CalendarTable.svelte";
   import CalendarTableHead from "./CalendarTableHead.svelte";
   import CalendarTableRow from "../CalendarTableRow/CalendarTableRow.svelte";
 </script>
 
-<CalendarTableHead data-section="weekdays">
-  <CalendarTableRow>
-    <th scope="col">Mon</th>
-    <th scope="col">Tue</th>
-  </CalendarTableRow>
-</CalendarTableHead>
+<CalendarTable label="January 2025">
+  <CalendarTableHead data-section="weekdays">
+    <CalendarTableRow>
+      <th scope="col">Mon</th>
+      <th scope="col">Tue</th>
+    </CalendarTableRow>
+  </CalendarTableHead>
+</CalendarTable>
 ```
 
 ### Full composition with body

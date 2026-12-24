@@ -9,12 +9,14 @@ A Svelte 5 component that renders `<select class="select ...">` with `aria-label
 ## What it does
 
 - Renders a native `<select>` element.
-- Exposes `value` via `$bindable("")` for two-way binding.
+- Use `bind:value` for two-way binding. Omit `value` to keep the native selection, including an option marked `selected`. To start on a placeholder, pass `value=""` and include an option with that value.
 - Passes `required` and `disabled` through.
 - Accepts arbitrary `<option>` descendants through `children`.
 - Spreads `...restProps` onto the `<select>`.
 
 Inherits all native keyboard, type-ahead, and form-submission behavior.
+
+A form reset restores the initial selection and updates `bind:value`. Supply `defaultValue` for a different reset value. Cancelling the reset preserves the current selection.
 
 ## When to use it
 
@@ -25,22 +27,22 @@ Inherits all native keyboard, type-ahead, and form-submission behavior.
 ## When not to use it
 
 - Searchable lists - use `Combobox` or `SelectWithExtras` with custom logic.
-- Multi-select - native `<select multiple>` is possible but not the primary use of this component.
+- For more than one selection, use `MultiSelect` with a string array. `Select` keeps its single-value binding even when a spread includes `multiple`.
 - Rich option UI (icons, badges, groups) alongside the select control - use `SelectWithExtras`.
 - Very long lists (hundreds of entries) - consider `Listbox` or `Combobox` with virtualization.
 
 ## How to use it
 
 1. Import `Select` and optionally the `Option` component.
-2. Pass a translated `label`.
+2. Give the select a visible label or pass a translated `label`.
 3. Use `bind:value` for two-way data flow.
 4. Provide `<option>` children (plain or via `Option`).
 
 ## Props
 
 - `class` (string, optional, default `""`) - merged with the base `select` class.
-- `label` (string, required) - accessible name via `aria-label`.
-- `value` (string, optional, default `""`, bindable).
+- `label` (string, optional) - supplies the accessible name when no visible label or `aria-labelledby` names the select.
+- `value` (string, optional, bindable). Defaults to the native selection.
 - `required` (boolean, optional, default `false`).
 - `disabled` (boolean, optional, default `false`).
 - `children` (Snippet, required) - `<option>` elements.

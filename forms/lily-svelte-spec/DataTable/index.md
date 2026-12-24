@@ -1,10 +1,10 @@
 # DataTable
 
-An interactive data table that displays structured information in rows and columns as a grid widget. It renders a `<table role="grid" aria-label>` with an optional visible `<caption>`. Compose with `DataTableHead`, `DataTableBody`, `DataTableFoot`, `DataTableRow`, `DataTableTD`, and `DataTableTD`.
+An interactive data table that displays structured information in rows and columns as a grid widget. It renders a `<table role="grid" aria-label>` with an optional visible `<caption>`. Compose with `DataTableHead`, `DataTableBody`, `DataTableFoot`, `DataTableRow`, `DataTableTD`, and `DataTableTH`.
 
 ## What it is
 
-DataTable is the outermost wrapper of the compound table system. It sets up grid semantics so `DataTableTD` cells can use `role="gridcell"` with roving tabindex for keyboard grid navigation (which consumers implement at the table level).
+DataTable is the outermost wrapper of the compound table system. It sets up grid semantics so `DataTableTD` cells can use `role="gridcell"` with roving tabindex for keyboard grid navigation.
 
 ## What it does
 
@@ -116,13 +116,12 @@ Compose head/body/foot/row/cell components. Provide a descriptive `label` for th
   import DataTableBody from "../DataTableBody/DataTableBody.svelte";
   import DataTableRow from "../DataTableRow/DataTableRow.svelte";
   import DataTableTD from "../DataTableTD/DataTableTD.svelte";
-  import DataTableTD from "../DataTableTD/DataTableTD.svelte";
 </script>
 
 <DataTable label="Users">
   <colgroup>
-    <DataTableTD />
-    <DataTableTD span={2} />
+    <col />
+    <col span={2} />
   </colgroup>
   <DataTableHead>
     <DataTableRow>
@@ -178,16 +177,21 @@ Compose head/body/foot/row/cell components. Provide a descriptive `label` for th
 </DataTable>
 ```
 
+## Keyboard navigation
+
+Arrow keys move focus between visible cells. Navigation skips cells inside hidden, inert or `aria-hidden="true"` content. Keep interactive elements out of decorative cells. Home and End move within the row. Control + Home and Control + End move to the first and last cells in the grid. Enter or F2 focuses the first available control in a cell. Escape returns focus to the cell.
+
+Call `event.preventDefault()` in a cell or table `onkeydown` handler to reserve one key. Set `data-consumer-keys` on the table when your application manages both navigation and tab stops.
+
 ## Accessibility
 
 - `role="grid"` communicates the interactive grid pattern.
 - `aria-label` names the grid.
 - Pair with `DataTableTD` which provides `role="gridcell"` and roving tabindex via the `active` prop.
-- Implement keyboard grid navigation (Arrow keys) at the table level as needed.
 
 ## Related components
 
-- `DataTableHead`, `DataTableBody`, `DataTableFoot`, `DataTableRow`, `DataTableTD`, `DataTableTD` — compound parts.
+- `DataTableHead`, `DataTableBody`, `DataTableFoot`, `DataTableRow`, `DataTableTD`, `DataTableTH` — compound parts.
 - `Table` — static table.
 - `CalendarTable`, `GanttTable`, `KanbanTable` — specialized tables.
 

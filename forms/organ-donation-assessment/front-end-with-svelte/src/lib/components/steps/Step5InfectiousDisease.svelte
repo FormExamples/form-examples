@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const d = assessment.data.infectiousDiseaseScreening;
@@ -70,6 +70,7 @@
   {#if d.recentTravel === 'yes'}
     <Field label="Travel details" inputId="travelDetails">
       <TextAreaInput
+        autoResize
         id="travelDetails"
         label="Travel details"
         rows={2}
@@ -98,6 +99,7 @@
   {#if d.recentInfection === 'yes'}
     <Field label="Infection details" inputId="infectionDetails">
       <TextAreaInput
+        autoResize
         id="infectionDetails"
         label="Infection details"
         rows={2}

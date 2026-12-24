@@ -1,4 +1,4 @@
-# CalendarTableTD
+# CalendarTableTH
 
 A column header cell within a `CalendarTable`. Renders a `<th scope="col">` element, intended to live inside a `CalendarTableRow` within `CalendarTableHead`.
 
@@ -9,7 +9,7 @@ A headless Svelte 5 element rendering `<th class="calendar-table-th ..." scope="
 ## What it does
 
 - Renders `<th>` with `scope="col"` by default.
-- Applies `colspan` / `rowspan` only when truthy.
+- Set `rowspan={0}` to span the remaining rows in the group. Use a positive `colspan` for a header over multiple columns.
 - Accepts an alternative `scope` (e.g. `"colgroup"`).
 - Renders header text via `children`.
 - Spreads additional HTML attributes onto the `<th>`.
@@ -27,7 +27,7 @@ A headless Svelte 5 element rendering `<th class="calendar-table-th ..." scope="
 
 ## How to use it
 
-Import `CalendarTableTD` and place inside a `CalendarTableRow` within `CalendarTableHead`.
+Import `CalendarTableTH` and place inside a `CalendarTableRow` within `CalendarTableHead`.
 
 ## Props
 
@@ -48,20 +48,20 @@ Import `CalendarTableTD` and place inside a `CalendarTableRow` within `CalendarT
   import CalendarTableHead from "../CalendarTableHead/CalendarTableHead.svelte";
   import CalendarTableBody from "../CalendarTableBody/CalendarTableBody.svelte";
   import CalendarTableRow from "../CalendarTableRow/CalendarTableRow.svelte";
-  import CalendarTableTD from "./CalendarTableTD.svelte";
+  import CalendarTableTH from "./CalendarTableTH.svelte";
   import CalendarTableTD from "../CalendarTableTD/CalendarTableTD.svelte";
 </script>
 
 <CalendarTable label="January 2025">
   <CalendarTableHead>
     <CalendarTableRow>
-      <CalendarTableTD>Sun</CalendarTableTD>
-      <CalendarTableTD>Mon</CalendarTableTD>
-      <CalendarTableTD>Tue</CalendarTableTD>
-      <CalendarTableTD>Wed</CalendarTableTD>
-      <CalendarTableTD>Thu</CalendarTableTD>
-      <CalendarTableTD>Fri</CalendarTableTD>
-      <CalendarTableTD>Sat</CalendarTableTD>
+      <CalendarTableTH>Sun</CalendarTableTH>
+      <CalendarTableTH>Mon</CalendarTableTH>
+      <CalendarTableTH>Tue</CalendarTableTH>
+      <CalendarTableTH>Wed</CalendarTableTH>
+      <CalendarTableTH>Thu</CalendarTableTH>
+      <CalendarTableTH>Fri</CalendarTableTH>
+      <CalendarTableTH>Sat</CalendarTableTH>
     </CalendarTableRow>
   </CalendarTableHead>
   <CalendarTableBody>
@@ -77,18 +77,27 @@ Import `CalendarTableTD` and place inside a `CalendarTableRow` within `CalendarT
 ### Spanned header
 
 ```svelte
-<CalendarTableHead>
-  <CalendarTableRow>
-    <CalendarTableTD
-      colspan={5}
-      scope="colgroup">Weekdays</CalendarTableTD
-    >
-    <CalendarTableTD
-      colspan={2}
-      scope="colgroup">Weekend</CalendarTableTD
-    >
-  </CalendarTableRow>
-</CalendarTableHead>
+<script lang="ts">
+  import CalendarTable from "../CalendarTable/CalendarTable.svelte";
+  import CalendarTableHead from "../CalendarTableHead/CalendarTableHead.svelte";
+  import CalendarTableRow from "../CalendarTableRow/CalendarTableRow.svelte";
+  import CalendarTableTH from "./CalendarTableTH.svelte";
+</script>
+
+<CalendarTable label="Week">
+  <CalendarTableHead>
+    <CalendarTableRow>
+      <CalendarTableTH
+        colspan={5}
+        scope="colgroup">Weekdays</CalendarTableTH
+      >
+      <CalendarTableTH
+        colspan={2}
+        scope="colgroup">Weekend</CalendarTableTH
+      >
+    </CalendarTableRow>
+  </CalendarTableHead>
+</CalendarTable>
 ```
 
 ## Accessibility
@@ -99,7 +108,7 @@ Import `CalendarTableTD` and place inside a `CalendarTableRow` within `CalendarT
 ## Related components
 
 - `CalendarTable`, `CalendarTableHead`, `CalendarTableBody`, `CalendarTableFoot`, `CalendarTableRow`, `CalendarTableTD`.
-- `DataTableTD`, `GanttTableTH`, `KanbanTableTD`, `TableTD` — sibling header-cell components in other tables.
+- `DataTableTH`, `GanttTableTH`, `KanbanTableTH`, `TableTH` — sibling header-cell components in other tables.
 
 ---
 

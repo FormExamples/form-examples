@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const l = assessment.data.leastRestrictive;
@@ -32,6 +32,7 @@
 
   <Field label="Alternatives considered" inputId="leastRestrictive-alternativesConsidered">
     <TextAreaInput
+      autoResize
       id="leastRestrictive-alternativesConsidered"
       label="Alternatives considered"
       rows={3}

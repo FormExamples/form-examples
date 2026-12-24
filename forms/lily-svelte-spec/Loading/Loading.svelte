@@ -32,6 +32,7 @@
     // References:
     //   - WAI-ARIA status role: https://www.w3.org/TR/wai-aria-1.2/#status
 
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
@@ -49,6 +50,7 @@
         label?: string;
         children: Snippet;
     } & Omit<SvelteHTMLElements["div"], "live" | "atomic" | "label" | "children"> = $props();
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
 </script>
 
 <!-- Loading.svelte -->
@@ -57,8 +59,8 @@
     role="status"
     aria-live={live}
     aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
-    aria-label={label}
     {...restProps}
+    aria-label={accessibleLabel}
 >
     {@render children?.()}
 </div>

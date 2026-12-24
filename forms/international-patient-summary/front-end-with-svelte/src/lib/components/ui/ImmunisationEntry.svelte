@@ -1,59 +1,18 @@
 <script lang="ts">
+  import { required, type RecordField } from '@lilydesignsystem/svelte-record-editor';
   import type { Immunisation } from '#lib/engine/types.js';
+  import RecordList from '#lib/components/ui/RecordList.svelte';
 
-  let {
-    immunisations = $bindable<Immunisation[]>([])
-  }: {
-    immunisations: Immunisation[];
-  } = $props();
+  let { immunisations = $bindable<Immunisation[]>([]) }: { immunisations: Immunisation[] } =
+    $props();
 
-  function add() {
-    immunisations = [...immunisations, { vaccine: '', date: '', lotNumber: '' }];
-  }
-  function remove(index: number) {
-    immunisations = immunisations.filter((_, i) => i !== index);
-  }
+  const fields: RecordField<keyof Immunisation>[] = [
+    { key: 'vaccine', kind: 'text', label: 'Vaccine', validate: required('Enter the vaccine') },
+    { key: 'date', kind: 'date', label: 'Date administered', badInputMessage: 'Enter a real date' },
+    { key: 'lotNumber', kind: 'text', label: 'Lot number' }
+  ];
+
+  const blank: Immunisation = { vaccine: '', date: '', lotNumber: '' };
 </script>
 
-<div class="space-y-3">
-  {#each immunisations as immunisation, i (i)}
-    <div class="flex items-start gap-2 rounded-lg border border-base-300 bg-base-200 p-3">
-      <div class="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-3">
-        <input
-          type="text"
-          placeholder="Vaccine"
-          bind:value={immunisation.vaccine}
-          class="text-input"
-        />
-        <input
-          type="date"
-          aria-label="Date administered"
-          bind:value={immunisation.date}
-          class="date-input"
-        />
-        <input
-          type="text"
-          placeholder="Lot number"
-          bind:value={immunisation.lotNumber}
-          class="text-input"
-        />
-      </div>
-      <button
-        type="button"
-        onclick={() => remove(i)}
-        class="mt-1 text-error"
-        aria-label="Remove immunisation"
-      >
-        &times;
-      </button>
-    </div>
-  {/each}
-
-  <button
-    type="button"
-    onclick={add}
-    class="rounded-lg border-2 border-dashed border-base-300 px-4 py-2 text-sm text-base-content/70 transition-colors hover:border-primary hover:text-primary"
-  >
-    + Add immunisation
-  </button>
-</div>
+<RecordList bind:records={immunisations} {fields} {blank} noun="immunisation" />

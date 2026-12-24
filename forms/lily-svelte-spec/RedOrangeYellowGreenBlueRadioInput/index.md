@@ -14,7 +14,7 @@ A headless bare `<input type="radio">` without a wrapping label, for custom red-
 - Renders a native radio input.
 - Applies `aria-label` as the accessible name.
 - Supports `name`, `value`, `checked`, and `disabled` via native attributes.
-- Forwards any other attributes (e.g. `bind:group`, event handlers) onto the `<input>`.
+- Forwards native input attributes and events such as `onchange`.
 
 ## When to use it
 
@@ -23,22 +23,13 @@ A headless bare `<input type="radio">` without a wrapping label, for custom red-
 
 ## When not to use it
 
-- For a labeled radio with a visible text label — wrap a native `<input type="radio">` inside a `<label>` element, or use a different component.
 - For multi-select — use a checkbox, `CheckboxInput`, or `CheckboxGroup`.
 - For a toggle — use `SwitchButton`.
-
-## How to use it
-
-Import and place inside a `RedOrangeYellowGreenBlueRadioGroup`. Use the same `name` across radios to make them mutually exclusive.
-
-```svelte
-import RedOrangeYellowGreenBlueRadioInput from './RedOrangeYellowGreenBlueRadioInput.svelte';
-```
 
 ## Props
 
 - `class` (`className`): string, default `""`. CSS class appended to `red-orange-yellow-green-blue-radio-input`.
-- `label`: string, required. Accessible name via `aria-label`.
+- `label`: string, optional with a visible label. Accessible name via `aria-label`.
 - `name`: string, optional. Radio group name for mutual exclusion.
 - `value`: string, optional. The value representing this option.
 - `checked`: boolean, default `false`. Whether this radio is selected.
@@ -47,124 +38,44 @@ import RedOrangeYellowGreenBlueRadioInput from './RedOrangeYellowGreenBlueRadioI
 
 ## Usage
 
-### Single radio input
-
-```svelte
-<script lang="ts">
-  import RedOrangeYellowGreenBlueRadioInput from "./RedOrangeYellowGreenBlueRadioInput.svelte";
-</script>
-
-<RedOrangeYellowGreenBlueRadioInput
-  label="Option A"
-  name="choice"
-  value="a"
-/>
-```
-
-### Group of radios inside a RedOrangeYellowGreenBlueRadioGroup
+Give the options a shared `name` and distinct values. A native form reset restores the initial `checked` option. Set `defaultChecked` to override the reset choice. The browser submits the selected value with the form.
 
 ```svelte
 <script lang="ts">
   import RedOrangeYellowGreenBlueRadioGroup from "../RedOrangeYellowGreenBlueRadioGroup/RedOrangeYellowGreenBlueRadioGroup.svelte";
   import RedOrangeYellowGreenBlueRadioInput from "./RedOrangeYellowGreenBlueRadioInput.svelte";
+  const options = [
+    { value: "red", label: "Critical" },
+    { value: "orange", label: "High" },
+    { value: "yellow", label: "Medium" },
+    { value: "green", label: "Low" },
+    { value: "blue", label: "Informational" },
+  ];
 </script>
 
-<RedOrangeYellowGreenBlueRadioGroup label="Size">
-  <RedOrangeYellowGreenBlueRadioInput
-    label="Small"
-    name="size"
-    value="small"
-    checked
-  />
-  <RedOrangeYellowGreenBlueRadioInput
-    label="Medium"
-    name="size"
-    value="medium"
-  />
-  <RedOrangeYellowGreenBlueRadioInput
-    label="Large"
-    name="size"
-    value="large"
-  />
-</RedOrangeYellowGreenBlueRadioGroup>
+<form>
+  <RedOrangeYellowGreenBlueRadioGroup>
+    <legend>Issue priority</legend>
+    {#each options as option (option.value)}
+      <label>
+        <RedOrangeYellowGreenBlueRadioInput
+          name="priority"
+          value={option.value}
+          checked={option.value === "yellow"}
+        />
+        {option.label}
+      </label>
+    {/each}
+  </RedOrangeYellowGreenBlueRadioGroup>
+  <button type="reset">Reset</button>
+</form>
 ```
 
-### Bind a group to state
-
-```svelte
-<script lang="ts">
-  import RedOrangeYellowGreenBlueRadioGroup from "../RedOrangeYellowGreenBlueRadioGroup/RedOrangeYellowGreenBlueRadioGroup.svelte";
-  import RedOrangeYellowGreenBlueRadioInput from "./RedOrangeYellowGreenBlueRadioInput.svelte";
-
-  let shipping = $state<"standard" | "express" | "overnight">("standard");
-</script>
-
-<RedOrangeYellowGreenBlueRadioGroup label="Shipping">
-  <RedOrangeYellowGreenBlueRadioInput
-    label="Standard"
-    name="shipping"
-    value="standard"
-    bind:group={shipping}
-  />
-  <RedOrangeYellowGreenBlueRadioInput
-    label="Express"
-    name="shipping"
-    value="express"
-    bind:group={shipping}
-  />
-  <RedOrangeYellowGreenBlueRadioInput
-    label="Overnight"
-    name="shipping"
-    value="overnight"
-    bind:group={shipping}
-  />
-</RedOrangeYellowGreenBlueRadioGroup>
-```
-
-### Card-style custom layout
-
-```svelte
-<script lang="ts">
-  import RedOrangeYellowGreenBlueRadioGroup from "../RedOrangeYellowGreenBlueRadioGroup/RedOrangeYellowGreenBlueRadioGroup.svelte";
-  import RedOrangeYellowGreenBlueRadioInput from "./RedOrangeYellowGreenBlueRadioInput.svelte";
-</script>
-
-<RedOrangeYellowGreenBlueRadioGroup label="Plan">
-  <div class="card">
-    <RedOrangeYellowGreenBlueRadioInput
-      label="Free"
-      name="plan"
-      value="free"
-    />
-    <h3>Free</h3>
-    <p>Basic features</p>
-  </div>
-  <div class="card">
-    <RedOrangeYellowGreenBlueRadioInput
-      label="Pro"
-      name="plan"
-      value="pro"
-    />
-    <h3>Pro</h3>
-    <p>All features</p>
-  </div>
-</RedOrangeYellowGreenBlueRadioGroup>
-```
-
-### Disabled option
-
-```svelte
-<RedOrangeYellowGreenBlueRadioInput
-  label="Region EU"
-  name="region"
-  value="eu"
-  disabled
-/>
-```
+To drive the selection from parent state, pass `checked={choice === option.value}` and `onchange={() => (choice = option.value)}`. If you keep a separate `choice`, synchronise it when the form resets. Native reset does not fire a change event.
 
 ## Accessibility
 
-- `aria-label` provides the accessible name since no visible `<label>` is rendered.
+- Give every option a visible label when possible. Use `label` to supply an accessible name when a visible label is unavailable.
 - Native `<input type="radio">` provides `role="radio"`, focus management, and Arrow-key selection when grouped by `name`.
 - WCAG 2.2 AAA: consumer CSS must provide a visible focus indicator.
 

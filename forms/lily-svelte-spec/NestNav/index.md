@@ -17,25 +17,39 @@ NestNav is a navigation area that shows one level of a hierarchy at a time, with
 
 - `label`: string (required) -- accessible name of the navigation
 - `path`: string[] (default: `[]`) -- the open rows, top level first; bindable
-- `children`: slot (required) -- the top-level `nest-list`
+- `children`: Snippet (required) -- the top-level `nest-list`
 - `...restProps`: unknown -- additional attributes spread onto the `<nav>`
 
 ## Usage
 
-```html
-<NestNav label="Departments">
+Use `bind:path` to read or restore the open departments. Stable row values let the same path reopen after the list changes. Following a link remains the browser’s responsibility.
+
+```svelte
+<script lang="ts">
+  import NestNav from "./NestNav.svelte";
+  import NestButton from "../NestButton/NestButton.svelte";
+  import NestBackButton from "../NestBackButton/NestBackButton.svelte";
+  import NestList from "../NestList/NestList.svelte";
+  import NestListItem from "../NestListItem/NestListItem.svelte";
+  let path = $state<string[]>([]);
+</script>
+
+<NestNav
+  label="Departments"
+  bind:path
+>
   <NestList>
-    <NestListItem><a href="/gift-cards">Gift cards</a></NestListItem>
-    <NestListItem value="electronics">
-      <NestButton>Electronics</NestButton>
-      <NestList label="Electronics">
+    <NestListItem><a href="/gifts">Gifts</a></NestListItem>
+    <NestListItem value="books">
+      <NestButton>Books</NestButton>
+      <NestList label="Books">
         <NestListItem><NestBackButton>All departments</NestBackButton></NestListItem>
-        <NestListItem><a href="/electronics">All electronics</a></NestListItem>
-        <NestListItem><a href="/electronics/cameras">Cameras</a></NestListItem>
+        <NestListItem><a href="/books/fiction">Fiction</a></NestListItem>
       </NestList>
     </NestListItem>
   </NestList>
 </NestNav>
+<output>{path.join(" / ") || "Home"}</output>
 ```
 
 ## Keyboard Interactions

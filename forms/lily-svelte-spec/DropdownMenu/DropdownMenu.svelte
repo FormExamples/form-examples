@@ -2,8 +2,8 @@
     // DropdownMenu component
     //
     // A dropdown menu triggered by a button that reveals a list of actions or
-    // options. Combines a toggle button with a conditionally rendered menu panel.
-    // When the menu opens, focus moves automatically to the first menu item.
+    // options. Combines a toggle button with a popover menu.
+    // Opening focus depends on the input method and initialFocus.
     // Common use cases include action menus, settings menus, and context-sensitive
     // option lists.
     //
@@ -68,7 +68,8 @@
 
     import type { HTMLAttributes, HTMLButtonAttributes, SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
-    import type { Snippet } from "svelte";
+    import { untrack, type Snippet } from "svelte";
+    import { choseItem, dismissOutside, returnFocus } from "../Menu/popup";
     import { popoverState, popoverSupported, toggleOpened } from "../Popover/popover.js";
     import { ownItems, popupMenuKeydown } from "../Menu/menu-keys";
 
@@ -149,51 +150,63 @@
     const uid = $props.id();
     const menuId = `dropdown-menu-${uid}`;
     const subjectId = `dropdown-menu-subject-${uid}`;
-    let menuRef: HTMLElement | undefined = $state(undefined);
+    let menuRef: HTMLDivElement;
 
-    const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
     // Where focus goes when the menu opens (tasks.md P85-T8): "first" is the checked item, or else the first.
     let openFocus: "first" | "last" | "menu" = "first";
 
-    // The usable items: the menu's own, not a nested submenu's, and not disabled, hidden or inert (the Roadmaps audit,
-    // 2026-12-16). With none, focus stays on the menu itself, and Escape still closes it.
-    const usableItems = (): HTMLElement[] => ownItems(menuRef!);
+    function focusMenu() {
+        const items = ownItems(menuRef);
+        const checked =
+            initialFocus === "checked" &&
+            items.find((item) => item.getAttribute("aria-checked") === "true");
+        const target =
+            openFocus === "menu"
+                ? menuRef
+                : openFocus === "last"
+                  ? items.at(-1)
+                  : checked || items[0];
+        openFocus = "first";
+        (target ?? menuRef).focus();
+    }
 
+    // initialFocus only applies when opening. Changing it while navigating
+    // should leave the current item focused.
     $effect(() => {
-        if (open && menuRef) {
-            const items = usableItems();
-            const target =
-                openFocus === "menu" || items.length === 0
-                    ? menuRef
-                    : openFocus === "last"
-                      ? items[items.length - 1]
-                      : initialFocus === "first"
-                        ? items[0]
-                        : (items.find((item) => item.getAttribute("aria-checked") === "true") ??
-                          items[0]);
-            target?.focus();
-            openFocus = "first";
-        }
+        if (open) untrack(focusMenu);
     });
 
-    let triggerRef: HTMLButtonElement | undefined = $state(undefined);
+    let triggerRef: HTMLButtonElement;
+
+    $effect(() => {
+        if (open) return dismissOutside(menuRef, () => (open = false), triggerRef);
+    });
 
     // `source` makes the trigger the popup's implicit anchor, as a click through commandfor or popovertarget does, so CSS
     // anchor positioning puts an ArrowDown opening under the button too, not at the top left (tasks.md P85-T8, the
     // Roadmaps language menu). A browser without the option ignores it.
     function openMenu() {
-        if (menuRef && popoverSupported(menuRef))
-            menuRef.showPopover({ source: triggerRef } as never);
+        if (popoverSupported(menuRef)) menuRef.showPopover({ source: triggerRef });
         else open = true;
     }
 
     function onTriggerKeydown(event: KeyboardEvent) {
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.keyCode === 229 ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey ||
+            triggerRef.matches(':disabled, [aria-disabled="true"]')
+        )
+            return;
         if (event.key === "Enter" || event.key === " ") openFocus = "first";
         else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
             event.preventDefault();
             openFocus = event.key === "ArrowDown" ? "first" : "last";
             if (!open) openMenu();
+            else focusMenu();
         }
     }
 
@@ -201,35 +214,44 @@
     // writes `open` back; without it, the click toggles `open` and popoverState sets `hidden`.
     function toggleMenu(event: MouseEvent) {
         // A click from a pointer has a detail of 1 or more; Enter and Space give 0 (tasks.md P85-T8).
-        if (event.detail > 0) openFocus = "menu";
-        if (!popoverSupported(menuRef!)) open = !open;
+        if (event.defaultPrevented) return;
+        if (triggerRef.matches(':disabled, [aria-disabled="true"]')) {
+            // The native command also needs to be cancelled.
+            event.preventDefault();
+            return;
+        }
+        openFocus = event.detail > 0 ? "menu" : "first";
+        if (!popoverSupported(menuRef)) open = !open;
     }
 
     // Closing puts focus back on the trigger while it is still in the menu (APG menu button). The browser's own return
     // goes to whatever had focus before the menu opened, and in WebKit, which never focuses a clicked button, that is
     // nothing: focus stayed on the closed menu (tasks.md P96-T26). Focus an item's action moved elsewhere stays there.
     function close() {
-        if (menuRef?.contains(document.activeElement)) triggerRef?.focus();
+        returnFocus(menuRef, triggerRef);
+        if (!open && popoverSupported(menuRef)) menuRef.hidePopover();
         open = false;
     }
 
     // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a).
-    function onMenuClick(event: MouseEvent) {
-        const item = (event.target as Element).closest(ITEMS);
-        if (item && item.getAttribute("aria-disabled") !== "true") close();
+    function onMenuClick(event: MouseEvent & { currentTarget: HTMLDivElement }) {
+        popupAttributes?.onclick?.(event);
+        if (choseItem(event, menuRef)) close();
     }
 
     // Tab closes the menu and goes on from the button (APG menu button): focus returns to the trigger first, then the
     // browser's own Tab moves it, so it lands after the button, or before it with Shift, and never on the page's first
     // control (the Roadmaps tracker, tasks.md P87-T16).
     function leave() {
-        triggerRef?.focus();
-        if (popoverSupported(menuRef!)) menuRef!.hidePopover();
+        triggerRef.focus();
+        if (popoverSupported(menuRef)) menuRef.hidePopover();
         else open = false;
     }
 
-    function onMenuKeydown(event: KeyboardEvent) {
-        popupMenuKeydown(event, menuRef!, close, leave);
+    function onMenuKeydown(event: KeyboardEvent & { currentTarget: HTMLDivElement }) {
+        popupAttributes?.onkeydown?.(event);
+        // Key events can precede the native popover's asynchronous toggle event.
+        if (!menuRef.hidden) popupMenuKeydown(event, menuRef, close, leave);
     }
 </script>
 
@@ -251,12 +273,12 @@
         commandfor={menuId}
         popovertarget={menuId}
         onclick={(event) => {
+            triggerAttributes?.onclick?.(event);
             toggleMenu(event);
-            triggerAttributes?.onclick?.(event as never);
         }}
         onkeydown={(event) => {
+            triggerAttributes?.onkeydown?.(event);
             onTriggerKeydown(event);
-            triggerAttributes?.onkeydown?.(event as never);
         }}
     >
         {#if trigger}{@render trigger()}{:else}{label}{/if}
@@ -275,7 +297,10 @@
         popover="auto"
         bind:this={menuRef}
         use:popoverState={open}
-        ontoggle={(event) => (open = toggleOpened(event))}
+        ontoggle={(event) => {
+            open = toggleOpened(event);
+            popupAttributes?.ontoggle?.(event);
+        }}
         onkeydown={onMenuKeydown}
         onclick={onMenuClick}
     >

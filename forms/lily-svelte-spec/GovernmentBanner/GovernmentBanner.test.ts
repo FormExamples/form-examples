@@ -126,4 +126,42 @@ describe("GovernmentBanner opens itself (P54-T1)", () => {
         expect(details.hidden).toBe(true);
         expect(heard).toEqual([true, false]);
     });
+
+    test("blank panel IDs are unique and each toggle controls its own panel", async () => {
+        const first = render(Subject, { props: { ...baseProps, panelId: "   " } });
+        const second = render(Subject, { props: { ...baseProps, panelId: "   " } });
+        const ids = [first, second].map(({ container }) => {
+            const id = container.querySelector("button")!.getAttribute("aria-controls")!;
+            expect(id.trim()).toBeTruthy();
+            expect(document.getElementById(id)).toBe(
+                container.querySelector(".government-banner-details"),
+            );
+            return id;
+        });
+        expect(ids[0]).not.toBe(ids[1]);
+        await first.rerender({ panelId: "  official  " });
+        expect(first.container.querySelector("button")!.getAttribute("aria-controls")).toBe(
+            "official",
+        );
+        expect(second.container.querySelector("button")!.getAttribute("aria-controls")).toBe(
+            ids[1],
+        );
+    });
+    test("an unavailable disclosure remains focusable but does not change state", async () => {
+        const ontoggle = vi.fn();
+        const { rerender } = render(Subject, {
+            props: { ...baseProps, ontoggle, "aria-disabled": true },
+        });
+        const button = screen.getByRole("button");
+        const user = userEvent.setup();
+        button.focus();
+        await user.keyboard("{Enter} ");
+        await user.click(button);
+        expect(document.activeElement).toBe(button);
+        expect(ontoggle).not.toHaveBeenCalled();
+        expect(button.getAttribute("aria-expanded")).toBe("false");
+        await rerender({ "aria-disabled": "false" });
+        await user.keyboard("{Enter}");
+        expect(ontoggle).toHaveBeenCalledWith(true);
+    });
 });

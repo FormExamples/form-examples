@@ -1,10 +1,10 @@
 <script lang="ts">
   import { store } from '#lib/stores/fitnote.svelte.js';
   import { ISSUED_VIA_OPTIONS, PRACTICE_SETTINGS } from '#lib/engine/types.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import YesNo from '#lib/components/ui/YesNo.svelte';
 
   const d = store.data;
@@ -44,6 +44,7 @@
 
   <Field label="Safeguarding notes (not printed on fit note)" inputId="safeguarding-notes">
     <TextAreaInput
+      autoResize
       id="safeguarding-notes"
       label="Safeguarding notes"
       rows={3}

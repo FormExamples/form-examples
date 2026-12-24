@@ -51,6 +51,7 @@
     // References:
     //   - WAI-ARIA img role: https://www.w3.org/TR/wai-aria-1.2/#img
 
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -71,8 +72,8 @@
 <span
     class={["avatar", className]}
     role="img"
-    aria-label={alt}
     {...restProps}
+    aria-label={resolveLabel(alt, restProps["aria-label"])}
 >
     {@render children?.()}
 </span>

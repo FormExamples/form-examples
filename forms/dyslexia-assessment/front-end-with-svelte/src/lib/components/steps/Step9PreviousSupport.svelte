@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { CheckboxGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import RadioField from './RadioField.svelte';
@@ -35,6 +35,7 @@
   {#if d.previousIntervention === 'yes'}
     <Field label="Types of previous intervention" inputId="interventionTypes">
       <TextAreaInput
+        autoResize
         id="interventionTypes"
         label="Types of previous intervention"
         rows={2}
@@ -52,6 +53,7 @@
   {#if d.currentEhcpOrIep === 'yes'}
     <Field label="EHCP / IEP details" inputId="ehcpDetails">
       <TextAreaInput
+        autoResize
         id="ehcpDetails"
         label="EHCP / IEP details"
         rows={2}
@@ -100,6 +102,7 @@
   {#if d.assistiveTechnologyUsed === 'yes'}
     <Field label="Assistive technology details" inputId="assistiveTechnologyDetails">
       <TextAreaInput
+        autoResize
         id="assistiveTechnologyDetails"
         label="Assistive technology details"
         rows={2}
@@ -110,6 +113,7 @@
 
   <Field label="Other previous support notes" inputId="previousSupportNotes">
     <TextAreaInput
+      autoResize
       id="previousSupportNotes"
       label="Other previous support notes"
       rows={2}

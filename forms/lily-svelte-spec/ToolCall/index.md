@@ -8,8 +8,29 @@ See [components/tool-call/index.md](../../../components/tool-call/index.md) for 
 
 ## Usage
 
+Give the `summary` a visible name and status in the language of the page. Without a summary snippet the component can use `aria-label` as its text. With neither a snippet nor a label, the browser supplies its default summary.
+
 ```svelte
-<ToolCall>…</ToolCall>
+<script lang="ts">
+  import ToolCall from "./ToolCall.svelte";
+  import ToolCallName from "../ToolCallName/ToolCallName.svelte";
+  import ToolCallStatus from "../ToolCallStatus/ToolCallStatus.svelte";
+  import ToolCallOutput from "../ToolCallOutput/ToolCallOutput.svelte";
+  let running = $state(true);
+  const status = $derived(running ? "running" : "done");
+</script>
+
+<ToolCall {status}>
+  {#snippet summary()}<ToolCallName>Catalogue search</ToolCallName>
+    <ToolCallStatus {status}>{running ? "Searching" : "Complete"}</ToolCallStatus>{/snippet}
+  <ToolCallOutput label="Results"
+    >{running ? "Waiting for results" : "Three titles found"}</ToolCallOutput
+  >
+</ToolCall>
+<button
+  type="button"
+  onclick={() => (running = false)}>Complete search</button
+>
 ```
 
 ## Contract

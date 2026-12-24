@@ -28,97 +28,123 @@ A Svelte 5 component that renders a `<form>` element with `aria-label`, attaches
 
 ## How to use it
 
-Import the component, pass a required `label` describing the form's purpose, and supply an `onsubmit` handler that receives the `SubmitEvent` (already prevented). Compose inputs and buttons as children.
+Import the component, name the form with `label` or `aria-labelledby`, and supply an `onsubmit` handler that receives the `SubmitEvent` (already prevented). Compose inputs and buttons as children.
 
 ## Props
 
 - `class` (string, optional) - CSS class appended after the base `form` class.
-- `label` (string, required) - Accessible name for the form via `aria-label`.
-- `onsubmit` ((event: SubmitEvent) => void, optional) - Submit callback. Default already prevented.
+- `label` (string, optional) - Accessible name for the form via `aria-label`.
+- `onsubmit` ((event: SubmitEvent) => void, optional) - Submit callback. The form prevents navigation before calling the handler.
 - `onreset` ((event: Event) => void, optional) - Reset callback.
 - `children` (Snippet, required) - Form content.
 - `...restProps` - Additional HTML attributes spread onto the `<form>` element.
 
 ## Usage
 
+Use `event.currentTarget` to read the submitted form. If an earlier listener cancels submission, the form skips `onsubmit`. Otherwise the callback receives the original event after the form prevents page navigation.
+
 ```svelte
 <script lang="ts">
   import Form from "./Form.svelte";
-  import Field from "../Field/Field.svelte";
-  import TextInput from "../TextInput/TextInput.svelte";
-  import Button from "../Button/Button.svelte";
-
-  let name = $state("");
-  let email = $state("");
-  function handleSubmit() {
-    console.log({ name, email });
-  }
+  let approved = $state(false);
+  let saved = $state("");
 </script>
 
 <Form
-  label="Contact"
-  onsubmit={handleSubmit}
+  label="Profile"
+  onsubmitcapture={(event) => {
+    if (!approved) event.preventDefault();
+  }}
+  onsubmit={(event) => {
+    saved = String(new FormData(event.currentTarget).get("name") ?? "");
+  }}
 >
-  <Field label="Name">
-    <TextInput
-      label="Name"
-      bind:value={name}
-    />
-  </Field>
-  <Field label="Email">
-    <TextInput
-      label="Email"
-      bind:value={email}
-    />
-  </Field>
-  <Button
-    type="submit"
-    label="Submit">Submit</Button
+  <label
+    >Display name <input
+      name="name"
+      required
+    /></label
   >
+  <label
+    ><input
+      type="checkbox"
+      bind:checked={approved}
+    /> Confirm changes</label
+  >
+  <button type="submit">Save</button>
 </Form>
+<p role="status">{saved}</p>
 ```
 
 ```svelte
 <script lang="ts">
   import Form from "./Form.svelte";
-  function handleLogin(event: SubmitEvent) {
-    const data = new FormData(event.target as HTMLFormElement);
-    console.log(Object.fromEntries(data));
-  }
+  import Field from "../Field/Field.svelte";
+  import TextInput from "../TextInput/TextInput.svelte";
+  let saved = $state(false);
 </script>
 
 <Form
-  label="Login"
-  onsubmit={handleLogin}
+  label="Contact"
+  onsubmit={() => (saved = true)}
+>
+  <Field label="Name">
+    {#snippet children({ id })}<TextInput
+        {id}
+        name="name"
+        required
+      />{/snippet}
+  </Field>
+  <Field label="Email">
+    {#snippet children({ id })}<input
+        {id}
+        type="email"
+        name="email"
+        required
+      />{/snippet}
+  </Field>
+  <button type="submit">Save</button>
+</Form>
+<p role="status">{saved ? "Contact saved" : ""}</p>
+```
+
+```svelte
+<script lang="ts">
+  import Form from "./Form.svelte";
+  let email = $state("");
+</script>
+
+<Form
+  label="Account"
+  onsubmit={(event) => {
+    email = String(new FormData(event.currentTarget).get("email") ?? "");
+  }}
 >
   <label
     >Email <input
-      name="email"
       type="email"
+      name="email"
       required
+      autocomplete="email"
     /></label
   >
-  <label
-    >Password <input
-      name="password"
-      type="password"
-      required
-    /></label
-  >
-  <button type="submit">Sign in</button>
+  <button type="submit">Review</button>
 </Form>
+{#if email}<p>Confirm address: {email}</p>{/if}
 ```
 
 ```svelte
 <script lang="ts">
   import Form from "./Form.svelte";
   let query = $state("");
+  let applied = $state("");
 
   function applyFilters() {
-    console.log("apply", query);
+    applied = query;
   }
   function clearFilters() {
     query = "";
+    applied = "";
   }
 </script>
 
@@ -129,34 +155,51 @@ Import the component, pass a required `label` describing the form's purpose, and
 >
   <input
     name="query"
+    aria-label="Search terms"
     bind:value={query}
   />
   <button type="submit">Apply</button>
   <button type="reset">Clear</button>
 </Form>
+<p role="status">{applied}</p>
 ```
 
 ```svelte
 <script lang="ts">
   import Form from "./Form.svelte";
   import ErrorSummary from "../ErrorSummary/ErrorSummary.svelte";
-  let errors = $state<{ name?: string }>({});
-
-  function handleSubmit() {
-    errors = { name: "Required" };
-  }
+  import { tick } from "svelte";
+  let invalid = $state(false);
+  let name = $state("");
+  let summary: { focus(): void } | undefined = $state();
 </script>
 
 <Form
   label="Signup"
-  onsubmit={handleSubmit}
+  onsubmit={async () => {
+    invalid = !name.trim();
+    if (invalid) {
+      await tick();
+      summary?.focus();
+    }
+  }}
 >
-  {#if errors.name}
-    <ErrorSummary title="There is a problem">
-      <ul><li>{errors.name}</li></ul>
+  {#if invalid}
+    <ErrorSummary
+      title="There is a problem"
+      bind:this={summary}
+    >
+      <ul><li><a href="#signup-name">Enter your name</a></li></ul>
     </ErrorSummary>
   {/if}
-  <label>Name <input name="name" /></label>
+  <label
+    >Name <input
+      id="signup-name"
+      name="name"
+      bind:value={name}
+      aria-invalid={invalid || undefined}
+    /></label
+  >
   <button type="submit">Submit</button>
 </Form>
 ```
@@ -164,22 +207,28 @@ Import the component, pass a required `label` describing the form's purpose, and
 ```svelte
 <script lang="ts">
   import Form from "./Form.svelte";
+  let filename = $state("");
 </script>
 
 <Form
   label="Upload"
-  onsubmit={() => {}}
-  class="upload-form"
-  data-testid="upload-form"
   method="post"
   enctype="multipart/form-data"
+  onsubmit={(event) => {
+    const file = new FormData(event.currentTarget).get("file");
+    filename = file instanceof File ? file.name : "";
+  }}
 >
-  <input
-    type="file"
-    name="file"
-  />
-  <button type="submit">Upload</button>
+  <label
+    >Choose a file <input
+      type="file"
+      name="file"
+      required
+    /></label
+  >
+  <button type="submit">Review file</button>
 </Form>
+<p role="status">{filename}</p>
 ```
 
 ## Accessibility

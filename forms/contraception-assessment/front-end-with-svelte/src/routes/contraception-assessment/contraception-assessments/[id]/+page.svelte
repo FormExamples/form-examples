@@ -7,10 +7,10 @@
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1Demographics from '#lib/components/steps/Step1Demographics.svelte';
   import Step2ReproductiveHistory from '#lib/components/steps/Step2ReproductiveHistory.svelte';
@@ -96,7 +96,7 @@
 
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
-  <Form label="Contraception assessment" onsubmit={submit}>
+  <Form novalidate label="Contraception assessment" onsubmit={submit}>
     <Step1Demographics />
     <Step2ReproductiveHistory />
     <Step3MenstrualHistory />

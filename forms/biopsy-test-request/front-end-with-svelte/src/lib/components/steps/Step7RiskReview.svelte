@@ -2,7 +2,7 @@
   import { request } from '#lib/stores/request.svelte.js';
   import { calculateGrade } from '#lib/engine/grader.js';
   import { bleedingRiskLabel, bleedingRiskColor, priorityColor } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
 
   // Live preview, recomputed reactively as the request data changes.
   const result = $derived(calculateGrade(request.data));

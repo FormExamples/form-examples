@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -48,6 +48,7 @@
 
   <Field label="How were these requirements estimated?" inputId="requirementsBasis">
     <TextAreaInput
+      autoResize
       id="requirementsBasis"
       label="Requirements basis"
       rows={2}
@@ -75,6 +76,7 @@
   {#if r.increasedRequirements === 'yes'}
     <Field label="Reason for increased requirements" inputId="increasedRequirementsReason">
       <TextAreaInput
+        autoResize
         id="increasedRequirementsReason"
         label="Increased requirements reason"
         rows={2}

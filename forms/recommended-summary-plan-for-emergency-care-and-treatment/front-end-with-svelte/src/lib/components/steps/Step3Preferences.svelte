@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -16,6 +16,7 @@
     inputId="preferences-whatMatters"
   >
     <TextAreaInput
+      autoResize
       id="preferences-whatMatters"
       aria-describedby="preferences-whatMatters-desc"
       label="What matters to the person"
@@ -27,6 +28,7 @@
 
   <Field label="Preferences for care" inputId="preferences-carePreferences">
     <TextAreaInput
+      autoResize
       id="preferences-carePreferences"
       label="Preferences for care"
       rows={3}

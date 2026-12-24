@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateSafeguardingGrade } from '#lib/engine/child-safeguarding-grader.js';
   import { statusLabel, statusColor, urgencyLabel, urgencyColor } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import Badge from '#lib/components/ui/Badge.svelte';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -23,6 +23,7 @@
 
   <Field label="Action requested of children’s social care" inputId="action-requestedAction">
     <TextAreaInput
+      autoResize
       id="action-requestedAction"
       label="Action requested of children’s social care"
       rows={3}
@@ -63,6 +64,7 @@
 
   <Field label="Free-text notes" inputId="action-notes">
     <TextAreaInput
+      autoResize
       id="action-notes"
       label="Free-text notes"
       rows={3}

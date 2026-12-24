@@ -9,7 +9,7 @@ A headless Svelte 5 layout wrapper for `Banner` content. Category: banner layout
 ## What it does
 
 - Renders `<div class="banner-box {className}" aria-label={label}>`.
-- `aria-label` attribute is always written; when `label` is undefined the attribute evaluates to no accessible name (consumer can simply omit the prop).
+- Adds `role="group"` for a nonblank name from `label`, `aria-label` or `aria-labelledby`.
 - Spreads additional HTML attributes onto the `<div>`.
 - Provides no behavior; consumers apply `display: flex; flex-direction: row;` via CSS.
 
@@ -36,6 +36,21 @@ Import `BannerBox` from `./BannerBox.svelte`. Place as a direct child of `Banner
 - `...restProps` — additional HTML attributes spread onto the `<div>`.
 
 ## Usage
+
+Link the box to a visible heading with `aria-labelledby` when its contents form a named group. Omit the name for an ordinary layout wrapper.
+
+```svelte
+<script lang="ts">
+  import BannerBox from "./BannerBox.svelte";
+  const titleId = $props.id();
+</script>
+
+<BannerBox aria-labelledby={titleId}
+  ><strong id={titleId}>Planned maintenance</strong>
+  <p>Editing will be unavailable on Saturday morning.</p>
+  <a href="/maintenance">View the schedule</a></BannerBox
+>
+```
 
 ### Simple message with action
 
@@ -107,6 +122,10 @@ Import `BannerBox` from `./BannerBox.svelte`. Place as a direct child of `Banner
 ### With data attribute for tests
 
 ```svelte
+<script lang="ts">
+  import BannerBox from "./BannerBox.svelte";
+</script>
+
 <BannerBox data-testid="promo-row">
   <span>Sale today only</span>
   <a href="/shop">Shop now</a>
@@ -115,7 +134,7 @@ Import `BannerBox` from `./BannerBox.svelte`. Place as a direct child of `Banner
 
 ## Accessibility
 
-- No role by default; the parent `Banner` provides the `region` landmark and live region.
+- With no accessible name the layout wrapper has no role.
 - Optional `aria-label` when the content alone is not self-explanatory.
 - Not interactive; contained elements handle their own a11y.
 

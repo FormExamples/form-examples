@@ -2,8 +2,8 @@
     // AspectRatioContainer component
     //
     // A headless layout container that maintains a specific width-to-height
-    // aspect ratio for its content. Sets CSS aspect-ratio-container via a style attribute
-    // and exposes a data-aspect-ratio-container attribute for consumer styling hooks.
+    // aspect ratio for its content. Sets CSS aspect-ratio via a style attribute
+    // and exposes data-aspect-ratio alongside the existing data-aspect-ratio-container hook.
     // Useful for responsive images, videos, cards, and any content that must
     // maintain consistent proportions across screen sizes.
     //
@@ -44,12 +44,12 @@
     //   - No user-facing strings
     //
     // Claude rules:
-    //   - Headless: no CSS, no styles beyond the inline aspect-ratio-container
-    //   - Uses CSS aspect-ratio-container property (not padding-bottom hack)
+    //   - Headless: no CSS, no styles beyond the inline aspect-ratio
+    //   - Uses the native CSS aspect-ratio property
     //   - Do not add overflow: hidden — consumer handles clipping
     //
     // References:
-    //   - CSS aspect-ratio-container: https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio-container
+    //   - CSS aspect-ratio: https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
@@ -65,13 +65,17 @@
         /** The content to display within the aspect ratio container */
         children: Snippet;
     } & Omit<SvelteHTMLElements["div"], "ratio" | "children"> = $props();
+
+    // An invalid CSS value can leave the previous ratio in place after an update.
+    const aspectRatio = $derived(Number.isFinite(ratio) && ratio > 0 ? ratio : 1);
 </script>
 
 <!-- AspectRatioContainer.svelte -->
 <div
     class={["aspect-ratio-container", className]}
-    style:aspect-ratio={ratio}
-    data-aspect-ratio-container={ratio}
+    style:aspect-ratio={aspectRatio}
+    data-aspect-ratio={aspectRatio}
+    data-aspect-ratio-container={aspectRatio}
     {...restProps}
 >
     {@render children?.()}

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import ItemRow from '#lib/components/ui/ItemRow.svelte';
   import { itemsForSection } from '#lib/config/items.js';
 

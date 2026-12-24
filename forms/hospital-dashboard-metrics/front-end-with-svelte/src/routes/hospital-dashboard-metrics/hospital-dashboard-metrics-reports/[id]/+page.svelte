@@ -7,10 +7,10 @@
   import { TOTAL_METRICS } from '#lib/config/metrics.js';
   import { sampleReports } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step01 from '#lib/components/steps/Step01ReportingPeriod.svelte';
   import Step02 from '#lib/components/steps/Step02AntibioticsNarcoticsCulture.svelte';
@@ -130,6 +130,7 @@
       <StepListItem
         status={stepStatus(s.number)}
         current={s.number === store.currentStep}
+        aria-current={s.number === store.currentStep ? 'step' : undefined}
         onclick={() => gotoStep(s.number)}
       >
         {s.short}
@@ -149,7 +150,7 @@
 
   <RestoreBanner show={store.hadDraftAtLoad} onDiscard={startOver} />
 
-  <Form label="Hospital dashboard metrics" onsubmit={submit}>
+  <Form novalidate label="Hospital dashboard metrics" onsubmit={submit}>
     <div id="form-sections">
       {#each stepComponents as StepComponent, i (i)}
         <section

@@ -53,6 +53,7 @@
     // References:
     //   - HTML details element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details
 
+    import { disclosureActivation } from "../Details/disclosure";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -74,7 +75,10 @@
     class={["accordion-list-item", className]}
     {...restProps}
 >
-    <details bind:open>
+    <details
+        bind:open
+        {...disclosureActivation(restProps["aria-disabled"])}
+    >
         {@render children?.()}
     </details>
 </li>

@@ -6,14 +6,25 @@ One breadcrumb link in the trail.
 
 See [components/breadcrumb-link/index.md](../../../components/breadcrumb-link/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
 
-## Svelte usage
+## Usage
+
+Link to the parent page. Use `current` to style the final list item and put `aria-current="page"` on its title.
 
 ```svelte
 <script lang="ts">
   import BreadcrumbLink from "./BreadcrumbLink.svelte";
+  import BreadcrumbNav from "../BreadcrumbNav/BreadcrumbNav.svelte";
+  import BreadcrumbList from "../BreadcrumbList/BreadcrumbList.svelte";
+  import BreadcrumbListItem from "../BreadcrumbListItem/BreadcrumbListItem.svelte";
 </script>
 
-<BreadcrumbLink />
+<BreadcrumbNav label="Breadcrumb">
+  <BreadcrumbList>
+    <BreadcrumbListItem><BreadcrumbLink href="/library">Library</BreadcrumbLink></BreadcrumbListItem
+    >
+    <BreadcrumbListItem current><span aria-current="page">Loans</span></BreadcrumbListItem>
+  </BreadcrumbList>
+</BreadcrumbNav>
 ```
 
 ## Files

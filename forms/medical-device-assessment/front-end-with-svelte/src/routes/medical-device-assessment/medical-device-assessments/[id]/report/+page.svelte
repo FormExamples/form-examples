@@ -3,7 +3,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import Badge from '#lib/components/ui/Badge.svelte';
   import { Button, Panel } from '@lilydesignsystem/svelte-headless';
   import {

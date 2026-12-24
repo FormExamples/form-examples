@@ -34,4 +34,14 @@ describe("FileInput", () => {
         render(Subject, { props: { label: "Upload", "data-testid": "fi" } });
         expect(screen.getByTestId("fi")).toBeTruthy();
     });
+
+    test("a forwarded type cannot replace the file chooser and a blank label leaves the visible name available", () => {
+        const { container } = render(Subject, {
+            props: { type: "text", label: "  ", "aria-labelledby": "caption" },
+        });
+        const input = container.querySelector("input")!;
+        expect(input.type).toBe("file");
+        expect(input.hasAttribute("aria-label")).toBe(false);
+        expect(input.getAttribute("aria-labelledby")).toBe("caption");
+    });
 });

@@ -165,4 +165,51 @@ describe("LightboxDialog", () => {
         await Promise.resolve();
         expect(container.querySelector("dialog")).toBe(current);
     });
+
+    test("a blank navigation label enables neither an unnamed button nor its arrow shortcut", async () => {
+        const onNext = vi.fn();
+        const onPrevious = vi.fn();
+        const { rerender } = render(LightboxDialog, {
+            props: { ...base, previousLabel: "  ", nextLabel: " ", onPrevious, onNext },
+        });
+        const dialog = screen.getByRole("dialog");
+        expect(screen.getAllByRole("button")).toHaveLength(1);
+        await fireEvent.keyDown(dialog, { key: "ArrowRight" });
+        await fireEvent.keyDown(dialog, { key: "ArrowLeft" });
+        expect(onNext).not.toHaveBeenCalled();
+        expect(onPrevious).not.toHaveBeenCalled();
+        await rerender({ nextLabel: "Next" });
+        expect(screen.getByRole("button", { name: "Next" })).toBeTruthy();
+        await fireEvent.keyDown(dialog, { key: "ArrowRight" });
+        expect(onNext).toHaveBeenCalledTimes(1);
+    });
+    test("caption editors and modified arrows keep their keys, including in RTL", async () => {
+        const onNext = vi.fn();
+        const onPrevious = vi.fn();
+        render(LightboxDialog, {
+            props: {
+                ...base,
+                previousLabel: "Previous",
+                nextLabel: "Next",
+                onPrevious,
+                onNext,
+                caption: textSnippet("textarea", "Image description"),
+            },
+        });
+        const dialog = screen.getByRole("dialog");
+        dialog.style.direction = "rtl";
+        const editor = screen.getByRole("textbox");
+        expect(await fireEvent.keyDown(editor, { key: "ArrowLeft" })).toBe(true);
+        for (const modifier of ["ctrlKey", "shiftKey", "altKey", "metaKey", "isComposing"]) {
+            expect(await fireEvent.keyDown(dialog, { key: "ArrowRight", [modifier]: true })).toBe(
+                true,
+            );
+        }
+        expect(onNext).not.toHaveBeenCalled();
+        expect(onPrevious).not.toHaveBeenCalled();
+        await fireEvent.keyDown(dialog, { key: "ArrowLeft" });
+        expect(onNext).toHaveBeenCalledTimes(1);
+        await fireEvent.keyDown(dialog, { key: "ArrowRight" });
+        expect(onPrevious).toHaveBeenCalledTimes(1);
+    });
 });

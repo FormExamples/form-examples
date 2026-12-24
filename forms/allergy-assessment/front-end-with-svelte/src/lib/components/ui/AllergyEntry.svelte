@@ -1,11 +1,9 @@
 <script lang="ts">
+  import { required, type RecordField } from '@lilydesignsystem/svelte-record-editor';
   import type { AllergyItem, AllergyReactionSeverity } from '#lib/engine/types.js';
+  import RecordList from '#lib/components/ui/RecordList.svelte';
 
-  let {
-    allergies = $bindable<AllergyItem[]>([])
-  }: {
-    allergies: AllergyItem[];
-  } = $props();
+  let { allergies = $bindable<AllergyItem[]>([]) }: { allergies: AllergyItem[] } = $props();
 
   const severityOptions: { value: AllergyReactionSeverity; label: string }[] = [
     { value: 'mild', label: 'Mild' },
@@ -14,60 +12,31 @@
     { value: 'anaphylaxis', label: 'Anaphylaxis' }
   ];
 
-  function addAllergy() {
-    allergies = [
-      ...allergies,
-      { allergen: '', reactionType: '', severity: '', timing: '', alternativesTolerated: '' }
-    ];
-  }
+  const fields: RecordField<keyof AllergyItem>[] = [
+    { key: 'allergen', kind: 'text', label: 'Allergen', validate: required('Enter the allergen') },
+    { key: 'reactionType', kind: 'text', label: 'Reaction type' },
+    {
+      key: 'severity',
+      kind: 'choice',
+      label: 'Severity',
+      options: [{ value: '', label: 'Not recorded' }, ...severityOptions]
+    },
+    { key: 'timing', kind: 'text', label: 'Timing', hint: 'For example, within 1 hour' },
+    {
+      key: 'alternativesTolerated',
+      kind: 'text',
+      label: 'Alternatives tolerated',
+      hint: 'For example, cephalosporins'
+    }
+  ];
 
-  function removeAllergy(index: number) {
-    allergies = allergies.filter((_, i) => i !== index);
-  }
+  const blank: AllergyItem = {
+    allergen: '',
+    reactionType: '',
+    severity: '',
+    timing: '',
+    alternativesTolerated: ''
+  };
 </script>
 
-<div class="space-y-3">
-  {#each allergies as allergy, i (i)}
-    <div class="flex items-start gap-2 rounded-lg border border-base-300 bg-base-200 p-3">
-      <div class="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-3">
-        <input
-          type="text"
-          placeholder="Allergen"
-          bind:value={allergy.allergen}
-          class="rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
-        />
-        <input
-          type="text"
-          placeholder="Reaction type"
-          bind:value={allergy.reactionType}
-          class="rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
-        />
-        <select
-          bind:value={allergy.severity}
-          class="rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
-        >
-          <option value="">Severity</option>
-          {#each severityOptions as opt (opt.value)}
-            <option value={opt.value}>{opt.label}</option>
-          {/each}
-        </select>
-      </div>
-      <button
-        type="button"
-        onclick={() => removeAllergy(i)}
-        class="mt-1 text-error hover:text-error"
-        aria-label="Remove allergy"
-      >
-        &times;
-      </button>
-    </div>
-  {/each}
-
-  <button
-    type="button"
-    onclick={addAllergy}
-    class="rounded-lg border-2 border-dashed border-base-300 px-4 py-2 text-sm text-base-content/70 transition-colors hover:border-primary hover:text-primary"
-  >
-    + Add Allergy
-  </button>
-</div>
+<RecordList bind:records={allergies} {fields} {blank} noun="allergy" />

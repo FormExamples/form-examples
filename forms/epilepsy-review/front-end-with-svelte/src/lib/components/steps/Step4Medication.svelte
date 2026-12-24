@@ -1,10 +1,10 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const m = assessment.data.medication;
 </script>
@@ -14,6 +14,7 @@
 
   <Field label="Current ASM(s) and doses" inputId="medication-currentAsms">
     <TextAreaInput
+      autoResize
       id="medication-currentAsms"
       label="Current ASM(s) and doses"
       rows={3}

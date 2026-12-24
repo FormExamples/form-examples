@@ -1,4 +1,7 @@
 <script lang="ts">
+    import { resolveLabel } from "../Label/resolve-label";
+    import { untrack } from "svelte";
+    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     // UrlInput component
     //
@@ -58,15 +61,21 @@
         /** Whether disabled. */
         disabled?: boolean;
     } & Omit<SvelteHTMLElements["input"], "label" | "value" | "required" | "disabled"> = $props();
+
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
+
+    const initialValue = untrack(() => value);
 </script>
 
 <!-- UrlInput.svelte -->
 <input
     class={["url-input", className]}
-    type="url"
-    aria-label={label || undefined}
     bind:value
     {required}
     {disabled}
+    defaultValue={initialValue}
     {...restProps}
+    type="url"
+    aria-label={accessibleLabel}
+    {@attach inputReset(restProps.form, (field) => (value = field.value))}
 />

@@ -1,5 +1,5 @@
 <script lang="ts">
-    // KanbanTableTD component
+    // KanbanTableTH component
     //
     // A column header cell within a KanbanTable, rendered as a <th> element.
     // Used inside a <KanbanTableRow> within <KanbanTableHead> to label each
@@ -8,7 +8,7 @@
     // Props:
     //   className — string, optional. CSS class name.
     //   colspan — number, optional. Number of columns this header cell spans.
-    //   rowspan — number, optional. Number of rows this header cell spans.
+    //   rowspan — number, optional. Number of rows to span, or zero for the rest of the row group.
     //   scope — "col" | "row" | "colgroup" | "rowgroup", default "col". Header scope.
     //   children — Snippet, optional. Header cell content.
     //   ...restProps — additional HTML attributes spread onto the <th>.
@@ -16,9 +16,9 @@
     // Syntax:
     //   <KanbanTableHead>
     //     <KanbanTableRow>
-    //       <KanbanTableTD>To do</KanbanTableTD>
-    //       <KanbanTableTD>In progress</KanbanTableTD>
-    //       <KanbanTableTD>Done</KanbanTableTD>
+    //       <KanbanTableTH>To do</KanbanTableTH>
+    //       <KanbanTableTH>In progress</KanbanTableTH>
+    //       <KanbanTableTH>Done</KanbanTableTH>
     //     </KanbanTableRow>
     //   </KanbanTableHead>
     //
@@ -49,7 +49,7 @@
     }: {
         /** Number of columns this header cell spans. */
         colspan?: number;
-        /** Number of rows this header cell spans. */
+        /** Number of rows to span, or zero for the rest of the row group. */
         rowspan?: number;
         /** Header scope. */
         scope?: "col" | "row" | "colgroup" | "rowgroup";
@@ -58,12 +58,12 @@
     } & Omit<SvelteHTMLElements["th"], "colspan" | "rowspan" | "scope" | "children"> = $props();
 </script>
 
-<!-- KanbanTableTD.svelte -->
+<!-- KanbanTableTH.svelte -->
 <th
     class={["kanban-table-th", className]}
     {scope}
     colspan={colspan || undefined}
-    rowspan={rowspan || undefined}
+    {rowspan}
     {...restProps}
 >
     {#if children}{@render children?.()}{/if}

@@ -1,17 +1,17 @@
 # HoverCard
 
-A hover card that displays supplementary content when triggered - typically by hover or focus on an external trigger element. Renders a container with `role="tooltip"` when `open` is true.
+A descriptive preview associated with a focusable trigger.
 
 ## What it is
 
-A Svelte 5 component that conditionally renders `<div class="hover-card ..." role="tooltip" aria-label={label}>` when `open` is true. The `open` prop is bindable via `$bindable(false)`.
+A Svelte 5 component that renders a `<div>` with `role="tooltip"` and `popover="manual"`. The consumer supplies positioning styles.
 
 ## What it does
 
-- When `open` is true, renders a `<div role="tooltip">` with `aria-label` and the `children` snippet.
-- When `open` is false, renders nothing at all.
-- Spreads additional HTML attributes onto the `<div>`.
-- Does not manage hover/focus/Escape - consumers wire those events on the trigger element and toggle `open`.
+- Keeps the card mounted while closed, preserving child state and a stable ID.
+- Shows it in the top layer while open. Where the Popover API is unavailable, it toggles `hidden`.
+- Synchronizes `bind:open` on native `toggle` events and forwards the event to `ontoggle`.
+- Leaves trigger interactions, Escape and outside clicks to the consumer.
 
 ## When to use it
 
@@ -34,119 +34,65 @@ Bind `open` to consumer state, and toggle it from the trigger's `onmouseenter`/`
 
 - `class` (string, optional) - CSS class appended after the base `hover-card` class.
 - `label` (string, required) - Accessible name via `aria-label`.
-- `open` (boolean, default `false`) - Whether the card is rendered. Bindable via `bind:open`.
+- `open` (boolean, default `false`) - Whether the card is visible. Bindable via `bind:open`.
 - `children` (Snippet, required) - Card content.
 - `...restProps` - Additional HTML attributes spread onto the `<div>`.
 
 ## Usage
 
+Keep the content descriptive. Use a shared pointer target for the link and its card so that moving onto the card keeps it open. Escape dismisses the preview without moving focus.
+
 ```svelte
 <script lang="ts">
   import HoverCard from "./HoverCard.svelte";
+  const id = $props.id();
   let open = $state(false);
+  let focused = false;
+  let hovered = false;
+  $effect(() => {
+    if (!open) return;
+    function dismiss(event: KeyboardEvent) {
+      if (event.key === "Escape" && !event.defaultPrevented) {
+        event.preventDefault();
+        open = false;
+      }
+    }
+    document.addEventListener("keydown", dismiss);
+    return () => document.removeEventListener("keydown", dismiss);
+  });
 </script>
 
-<button
-  onmouseenter={() => (open = true)}
-  onmouseleave={() => (open = false)}
-  onfocus={() => (open = true)}
-  onblur={() => (open = false)}
-  aria-describedby="user-card">Hover me</button
+<div
+  role="presentation"
+  onpointerenter={(event) => {
+    if (event.pointerType !== "touch") {
+      hovered = true;
+      open = true;
+    }
+  }}
+  onpointerleave={() => {
+    hovered = false;
+    if (!focused) open = false;
+  }}
 >
-
-<HoverCard
-  id="user-card"
-  label="User info"
-  bind:open
->
-  <p>Profile details here</p>
-</HoverCard>
-```
-
-```svelte
-<script lang="ts">
-  import HoverCard from "./HoverCard.svelte";
-  let open = $state(false);
-  const user = { name: "Alex", role: "Admin" };
-</script>
-
-<a
-  href="/users/alex"
-  onmouseenter={() => (open = true)}
-  onmouseleave={() => (open = false)}>{user.name}</a
->
-
-<HoverCard
-  label={`Profile: ${user.name}`}
-  bind:open
->
-  <p>{user.name}</p>
-  <p>{user.role}</p>
-</HoverCard>
-```
-
-```svelte
-<script lang="ts">
-  import HoverCard from "./HoverCard.svelte";
-  let open = $state(false);
-  function onKey(e: KeyboardEvent) {
-    if (e.key === "Escape") open = false;
-  }
-</script>
-
-<svelte:window on:keydown={onKey} />
-<button
-  onfocus={() => (open = true)}
-  onblur={() => (open = false)}>Help</button
->
-<HoverCard
-  label="Help"
-  bind:open
->
-  <p>Press Escape to dismiss.</p>
-</HoverCard>
-```
-
-```svelte
-<script lang="ts">
-  import HoverCard from "./HoverCard.svelte";
-  let open = $state(false);
-</script>
-
-<HoverCard
-  label="Terms glossary"
-  bind:open
-  class="glossary-card"
-  data-testid="glossary"
->
-  <dl>
-    <dt>API</dt>
-    <dd>Application Programming Interface</dd>
-  </dl>
-</HoverCard>
-```
-
-```svelte
-<script lang="ts">
-  import HoverCard from "./HoverCard.svelte";
-  let openFor = $state<string | null>(null);
-  const items = ["A", "B", "C"];
-</script>
-
-{#each items as item}
-  <button
-    onmouseenter={() => (openFor = item)}
-    onmouseleave={() => (openFor = null)}>{item}</button
+  <a
+    href="/people/lee"
+    aria-describedby={id}
+    onfocus={() => {
+      focused = true;
+      open = true;
+    }}
+    onblur={() => {
+      focused = false;
+      if (!hovered) open = false;
+    }}>Lee</a
   >
-  {#if openFor === item}
-    <HoverCard
-      label={`Info about ${item}`}
-      open={true}
-    >
-      <p>Details about {item}</p>
-    </HoverCard>
-  {/if}
-{/each}
+  <HoverCard
+    {id}
+    bind:open
+    label="Project editor">Project editor</HoverCard
+  >
+</div>
 ```
 
 ## Accessibility
@@ -154,7 +100,7 @@ Bind `open` to consumer state, and toggle it from the trigger's `onmouseenter`/`
 - `role="tooltip"` marks the element as supplementary descriptive content.
 - `aria-label` names the content.
 - Consumers should link the trigger to the card via `aria-describedby`.
-- When closed, the card is not in the DOM and cannot be reached by Tab.
+- Keep links, buttons and other interactive controls outside the tooltip.
 - Consumer manages Escape-to-close and focus/hover event wiring.
 
 ## Related components

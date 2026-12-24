@@ -159,8 +159,9 @@ describe("Autosuggest", () => {
         const { input } = setup({ onSelect });
         await type(input, "a");
         expect(input.getAttribute("aria-expanded")).toBe("true");
-        for (const key of ["ArrowDown", "Enter", "Escape"])
-            expect(press(input, key, { isComposing: true }).defaultPrevented).toBe(false);
+        for (const init of [{ isComposing: true }, { keyCode: 229 }])
+            for (const key of ["ArrowDown", "Enter", "Escape"])
+                expect(press(input, key, init).defaultPrevented).toBe(false);
         expect(input.getAttribute("aria-expanded")).toBe("true");
         expect(input.hasAttribute("aria-activedescendant")).toBe(false);
         expect(onSelect).not.toHaveBeenCalled();
@@ -244,3 +245,28 @@ test("labelledBy names the suggestion list as it names the field (tasks.md P85-T
     expect(list.getAttribute("aria-labelledby")).toBe("heading");
     expect(list.hasAttribute("aria-label")).toBe(false);
 });
+
+test.each(["app", "a"])(
+    "a fresh query %s entered during reset keeps the new suggestions open",
+    async (query) => {
+        const form = document.createElement("form");
+        document.body.append(form);
+        try {
+            const { container } = render(Autosuggest, {
+                target: form,
+                props: { label: "Fruit", value: "a", suggestions: fruit },
+            });
+            const input = container.querySelector("input")!;
+            await fireEvent.input(input, { target: { value: "previous" } });
+            form.reset();
+            await fireEvent.input(input, { target: { value: query } });
+            await fireEvent.keyDown(input, { key: "ArrowDown" });
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            expect(input.value).toBe(query);
+            expect(input.getAttribute("aria-expanded")).toBe("true");
+            expect(input.hasAttribute("aria-activedescendant")).toBe(true);
+        } finally {
+            form.remove();
+        }
+    },
+);

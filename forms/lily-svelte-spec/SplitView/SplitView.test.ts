@@ -1,5 +1,5 @@
 import { render } from "@testing-library/svelte";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import Subject from "./SplitView.svelte";
 
@@ -149,5 +149,56 @@ describe("SplitView", () => {
             } as any,
         });
         expect(container.querySelector(".split-view")?.hasAttribute("role")).toBe(false);
+    });
+
+    test("a custom slot tracks a replacement handle and its externally updated value without taking over either pane", async () => {
+        const slot = document.createElement("div");
+        const divider = (($anchor: Comment) => {
+            $anchor.before(slot);
+        }) as any;
+        const onSplitChange = vi.fn();
+        const { container } = render(Subject, {
+            props: {
+                label: "Editor",
+                primary: textSnippet("P"),
+                secondary: textSnippet("S"),
+                divider,
+                onSplitChange,
+            },
+        });
+        const root = container.querySelector<HTMLElement>(".split-view")!;
+        function handle(value: number) {
+            const node = document.createElement("div");
+            node.setAttribute("role", "separator");
+            node.setAttribute("aria-valuenow", String(value));
+            return node;
+        }
+        for (const pane of root.querySelectorAll("section")) pane.append(handle(15));
+        await Promise.resolve();
+        expect(root.dataset.splitPercent).toBe("50");
+        const first = handle(30);
+        slot.append(first);
+        await Promise.resolve();
+        expect(root.dataset.splitPercent).toBe("30");
+        const next = handle(60);
+        first.replaceWith(next);
+        await Promise.resolve();
+        const move = (el: HTMLElement) =>
+            el.dispatchEvent(
+                new KeyboardEvent("keydown", {
+                    bubbles: true,
+                    cancelable: true,
+                    key: "ArrowRight",
+                }),
+            );
+        expect(move(first)).toBe(true);
+        expect(move(next)).toBe(false);
+        expect(onSplitChange.mock.calls).toEqual([[61]]);
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        next.setAttribute("aria-valuenow", "40");
+        await Promise.resolve();
+        expect(root.dataset.splitPercent).toBe("40");
+        expect(next.style.getPropertyValue("--splitter-position")).toBe("40%");
+        expect(onSplitChange).toHaveBeenCalledOnce();
     });
 });

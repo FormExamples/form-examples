@@ -6,7 +6,7 @@
   import { resultText } from '#lib/engine/completeness.js';
   import FlagBanner from '#lib/components/ui/FlagBanner.svelte';
   import { Button, Panel } from '@lilydesignsystem/svelte-headless';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
 
   const id = $derived(page.params.id ?? 'new');
   const r = $derived(store.result);

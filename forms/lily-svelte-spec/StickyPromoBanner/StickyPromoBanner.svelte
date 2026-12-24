@@ -36,8 +36,10 @@
     //   - label and dismissLabel are REQUIRED — TypeScript reflects this
     //   - Dismiss button rendered only when ondismiss is provided
 
+    import { disclosureActivation } from "../Details/disclosure";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
+    import { warnMissingName, warnMissingProp } from "../dev-warning";
 
     let {
         class: className = "",
@@ -68,6 +70,22 @@
         "class" | "label" | "open" | "position" | "dismissLabel" | "ondismiss" | "children"
     > = $props();
 
+    $effect(() => {
+        warnMissingName(
+            "StickyPromoBanner",
+            label,
+            restProps["aria-label"],
+            restProps["aria-labelledby"],
+        );
+        if (ondismiss)
+            warnMissingProp(
+                "StickyPromoBanner",
+                "dismissLabel",
+                dismissLabel?.trim(),
+                "Provide a translated name to show the dismiss button.",
+            );
+    });
+
     let edgeStyle = $derived(position === "top" ? "top: 0;" : "bottom: 0;");
     let stickyStyle = $derived(`position: fixed; left: 0; right: 0; ${edgeStyle}`);
 </script>
@@ -79,19 +97,22 @@
     role="complementary"
     aria-label={label}
     data-position={position}
-    hidden={!open}
     style={stickyStyle}
     {...restProps}
+    hidden={!open || restProps.hidden}
 >
     <div class="sticky-promo-banner-content">
         {#if children}{@render children()}{/if}
     </div>
-    {#if ondismiss}
+    {#if ondismiss && dismissLabel?.trim()}
         <button
             type="button"
             class="sticky-promo-banner-dismiss"
             aria-label={dismissLabel}
-            onclick={ondismiss}
+            {...disclosureActivation(restProps["aria-disabled"])}
+            onclick={(event) => {
+                if (open && !restProps.hidden) ondismiss?.(event);
+            }}
         >
             ×
         </button>

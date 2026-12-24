@@ -70,4 +70,36 @@ describe("DateTimeNowInput", () => {
         await fireEvent.input(screen.getByLabelText("Hora"), { target: { value: "09:30" } });
         expect(bound).toEqual({ dateValue: "2026-11-21", timeValue: "09:30" });
     });
+
+    test("Now changes both fields and reset restores the initial pair, including midnight", async () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(new Date(2025, 10, 5, 9, 7));
+        const target = document.createElement("form");
+        document.body.append(target);
+        try {
+            render(DateTimeNowInput, {
+                target,
+                props: { ...labels, label: "Cita", dateValue: "2024-02-29", timeValue: "00:00" },
+            });
+            const [date, time] = target.querySelectorAll("input");
+            await fireEvent.click(target.querySelector("button")!);
+            expect([date.value, time.value]).toEqual(["2025-11-05", "09:07"]);
+            target.reset();
+            await vi.runOnlyPendingTimersAsync();
+            expect([date.value, time.value]).toEqual(["2024-02-29", "00:00"]);
+        } finally {
+            target.remove();
+        }
+    });
+
+    test("a cancelled Now click preserves both edits", async () => {
+        render(DateTimeNowInput, {
+            props: { label: "Cita", ...labels, dateValue: "2026-01-01", timeValue: "08:30" },
+        });
+        const now = screen.getByRole("button");
+        now.addEventListener("click", (event) => event.preventDefault(), { capture: true });
+        await fireEvent.click(now);
+        expect((screen.getByLabelText("Fecha") as HTMLInputElement).value).toBe("2026-01-01");
+        expect((screen.getByLabelText("Hora") as HTMLInputElement).value).toBe("08:30");
+    });
 });

@@ -29,7 +29,6 @@
     // Accessibility:
     //   - A visible caption names the value, or label renders as hidden text; a plain span cannot take aria-label.
     //   - Screen readers announce the label and displayed status value
-    //   - WCAG 2.2 AAA: properly labeled for assistive technology
     //
     // Internationalization:
     //   - The label prop externalizes the accessible label string
@@ -62,5 +61,5 @@
     class={["red-amber-green-view", className]}
     data-value={value || undefined}
     {...restProps}
-    >{#if label}<span class="screen-reader-span">{`${label}\u00a0`}</span>{/if}{value}</span
+    >{#if label?.trim()}<span class="screen-reader-span">{`${label}\u00a0`}</span>{/if}{value}</span
 >

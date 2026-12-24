@@ -44,6 +44,7 @@
     //   - WAI-ARIA group role: https://www.w3.org/TR/wai-aria-1.2/#group
     //   - WAI-ARIA Button Pattern (toggle): https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -58,14 +59,16 @@
         /** Toggle button elements. */
         children: Snippet;
     } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
+
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
 </script>
 
 <!-- ToggleGroup.svelte -->
 <div
     class={["toggle-group", className]}
     role="group"
-    aria-label={label}
     {...restProps}
+    aria-label={accessibleLabel}
 >
     {@render children?.()}
 </div>

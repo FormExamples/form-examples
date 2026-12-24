@@ -6,14 +6,18 @@ A box area that looks like a desktop window.
 
 See [components/mockup-window/index.md](../../../components/mockup-window/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
 
-## Svelte usage
+## Usage
+
+The frame and its contents form one image. Describe the preview in `label` and keep interactive controls outside the frame.
 
 ```svelte
 <script lang="ts">
   import MockupWindow from "./MockupWindow.svelte";
 </script>
 
-<MockupWindow />
+<MockupWindow label="Document saved successfully"
+  ><span>Document saved successfully</span></MockupWindow
+>
 ```
 
 ## Files

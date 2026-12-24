@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { hhiesQuestions, hhiesResponseOptions } from '#lib/engine/hhies-rules.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import type { HHIESScore } from '#lib/engine/types.js';
 
   const q = assessment.data.hhiesQuestionnaire;

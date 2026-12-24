@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { purposeOptions } from '#lib/engine/validation-rules.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -32,6 +32,7 @@
   {#if p.purpose === 'other'}
     <Field label="Please provide details" inputId="otherDetails">
       <TextAreaInput
+        autoResize
         id="otherDetails"
         label="Please provide details"
         placeholder="Describe the purpose of the records release..."

@@ -87,8 +87,7 @@
 <input
     class={["one-time-password-input", className]}
     bind:this={element}
-    type="text"
-    inputmode={inputMode as any}
+    inputmode={inputMode as SvelteHTMLElements["input"]["inputmode"]}
     autocomplete="one-time-code"
     maxlength={length}
     {pattern}
@@ -101,4 +100,5 @@
     {required}
     {disabled}
     {...restProps}
+    type="text"
 />

@@ -1,7 +1,7 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import { resultStore } from '#lib/stores/result.svelte.js';
 
@@ -25,6 +25,7 @@
 
   <Field label="Protocol" inputId="protocol">
     <TextAreaInput
+      autoResize
       id="protocol"
       label="Protocol"
       rows={2}
@@ -35,6 +36,7 @@
 
   <Field label="Clinical history" inputId="clinicalHistory">
     <TextAreaInput
+      autoResize
       id="clinicalHistory"
       label="Clinical history"
       rows={3}

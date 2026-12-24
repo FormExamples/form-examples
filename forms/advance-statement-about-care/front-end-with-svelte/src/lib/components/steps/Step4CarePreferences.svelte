@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   import { assessment } from '#lib/stores/assessment.svelte.js';
@@ -51,6 +51,7 @@
 
   <Field label="Personal comfort preferences" inputId="personalComfortPreferences">
     <TextAreaInput
+      autoResize
       id="personalComfortPreferences"
       label="Personal comfort preferences"
       rows={4}
@@ -61,6 +62,7 @@
 
   <Field label="Daily routine preferences" inputId="dailyRoutinePreferences">
     <TextAreaInput
+      autoResize
       id="dailyRoutinePreferences"
       label="Daily routine preferences"
       rows={4}
@@ -71,6 +73,7 @@
 
   <Field label="Dietary requirements and preferences" inputId="dietaryRequirements">
     <TextAreaInput
+      autoResize
       id="dietaryRequirements"
       label="Dietary requirements and preferences"
       rows={3}
@@ -81,6 +84,7 @@
 
   <Field label="Clothing preferences" inputId="clothingPreferences">
     <TextAreaInput
+      autoResize
       id="clothingPreferences"
       label="Clothing preferences"
       rows={3}
@@ -91,6 +95,7 @@
 
   <Field label="Hygiene and personal care preferences" inputId="hygienePreferences">
     <TextAreaInput
+      autoResize
       id="hygienePreferences"
       label="Hygiene and personal care preferences"
       rows={3}
@@ -101,6 +106,7 @@
 
   <Field label="Environment preferences" inputId="environmentPreferences">
     <TextAreaInput
+      autoResize
       id="environmentPreferences"
       label="Environment preferences"
       rows={3}

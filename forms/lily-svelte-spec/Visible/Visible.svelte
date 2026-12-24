@@ -65,21 +65,29 @@
     $effect(() => {
         const el = visibleEl;
         if (!el || typeof IntersectionObserver === "undefined") return;
+        const stopAfterFirst = once;
+        if (stopAfterFirst && visible) return;
+        let active = true;
         const observer = new IntersectionObserver(
             (entries) => {
                 for (const entry of entries) {
-                    if (entry.target === el) {
-                        visible = entry.isIntersecting;
-                        if (once && entry.isIntersecting) {
-                            observer.disconnect();
-                        }
+                    if (!active || entry.target !== el) continue;
+                    // An initial notification may be below the requested threshold.
+                    visible = entry.isIntersecting && (entry.intersectionRatio ?? 1) >= threshold;
+                    if (stopAfterFirst && visible) {
+                        active = false;
+                        observer.disconnect();
+                        break;
                     }
                 }
             },
             { threshold, rootMargin },
         );
         observer.observe(el);
-        return () => observer.disconnect();
+        return () => {
+            active = false;
+            observer.disconnect();
+        };
     });
 </script>
 

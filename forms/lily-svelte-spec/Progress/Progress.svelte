@@ -1,4 +1,6 @@
 <script lang="ts">
+    import { resolveLabel } from "../Label/resolve-label";
+    import { warnMissingName } from "../dev-warning";
     import type { SvelteHTMLElements } from "svelte/elements";
     // Progress component
     //
@@ -64,13 +66,29 @@
         /** Maximum value. */
         max?: number;
     } & Omit<SvelteHTMLElements["progress"], "label" | "value" | "max"> = $props();
+
+    $effect(() =>
+        warnMissingName(
+            "Progress",
+            label?.trim(),
+            restProps["aria-label"]?.trim(),
+            restProps["aria-labelledby"]?.trim(),
+        ),
+    );
+
+    // Svelte clears a spread value by assigning null to the DOM property.
+    // On progress that writes value="0". Indeterminate progress needs no attribute.
+    function syncIndeterminate(node: HTMLProgressElement) {
+        if (value === undefined) node.removeAttribute("value");
+    }
 </script>
 
 <!-- Progress.svelte -->
 <progress
     class={["progress", className]}
-    aria-label={label}
     {value}
     {max}
     {...restProps}
+    aria-label={resolveLabel(label, restProps["aria-label"])}
+    {@attach syncIndeterminate}
 ></progress>

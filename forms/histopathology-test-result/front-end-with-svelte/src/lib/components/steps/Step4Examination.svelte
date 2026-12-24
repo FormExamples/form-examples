@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import { resultStore } from '#lib/stores/result.svelte.js';
 
@@ -14,6 +14,7 @@
 
   <Field label="Macroscopic description" inputId="macroscopicDescription">
     <TextAreaInput
+      autoResize
       id="macroscopicDescription"
       label="Macroscopic description"
       rows={4}
@@ -24,6 +25,7 @@
 
   <Field label="Microscopic description" inputId="microscopicDescription">
     <TextAreaInput
+      autoResize
       id="microscopicDescription"
       label="Microscopic description"
       rows={5}
@@ -34,6 +36,7 @@
 
   <Field label="Diagnosis" inputId="diagnosis" required>
     <TextAreaInput
+      autoResize
       id="diagnosis"
       label="Diagnosis"
       rows={3}

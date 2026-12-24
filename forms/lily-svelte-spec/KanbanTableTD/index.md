@@ -4,13 +4,13 @@ KanbanTableTD is a headless Svelte 5 component representing a single cell within
 
 ## What it is
 
-A grid cell that represents a task card or empty slot within a Kanban workflow column. It is semantically a `<td>` but carries `role="gridcell"` so screen readers treat it as a cell within the WAI-ARIA grid pattern. The `active` prop controls `aria-selected` and `tabindex` for roving focus.
+A grid cell that represents a task card or empty slot within a Kanban workflow column. It is semantically a `<td>` but carries `role="gridcell"` so screen readers treat it as a cell within the WAI-ARIA grid pattern. The `active` prop sets the initial tab stop for keyboard navigation.
 
 ## What it does
 
 - Renders a `<td>` with `class="kanban-table-td"` plus any consumer-provided CSS class.
 - Applies `role="gridcell"` for grid semantics.
-- Sets `aria-selected` when `active` is `true` (otherwise omitted).
+- Pass `aria-selected` explicitly when your grid supports selection.
 - Uses `tabindex={active ? 0 : -1}` so only the active cell participates in the tab sequence.
 - Optionally applies `aria-label` from the `label` prop for extra context.
 - Renders `children` when provided; otherwise leaves the cell empty (valid for empty workflow slots).
@@ -30,12 +30,12 @@ A grid cell that represents a task card or empty slot within a Kanban workflow c
 
 ## How to use it
 
-Place `KanbanTableTD` elements inside `KanbanTableRow`. Use `active` together with your own keyboard-navigation logic on the parent `KanbanTable` to implement roving tabindex.
+Place `KanbanTableTD` elements inside `KanbanTableRow`. Use `active` to choose where Tab enters the grid. The parent `KanbanTable` moves focus between cells.
 
 ## Props
 
 - `class` (string, optional) — consumer CSS class appended to the base `kanban-table-td` class.
-- `active` (boolean, optional, default `false`) — marks the cell as currently selected; sets `aria-selected` and `tabindex=0`.
+- `active` (boolean, optional, default `false`) — sets the initial tab stop with `tabindex="0"`.
 - `label` (string, optional) — accessible name for the cell via `aria-label`.
 - `children` (Snippet, optional) — cell content such as task cards or text; omit for empty cells.
 - `...restProps` (unknown) — additional HTML attributes spread onto the `<td>`.
@@ -46,96 +46,126 @@ Place `KanbanTableTD` elements inside `KanbanTableRow`. Use `active` together wi
 
 ```svelte
 <script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
+  import KanbanTableBody from "../KanbanTableBody/KanbanTableBody.svelte";
   import KanbanTableTD from "./KanbanTableTD.svelte";
   import KanbanTableRow from "../KanbanTableRow/KanbanTableRow.svelte";
 </script>
 
-<KanbanTableRow>
-  <KanbanTableTD>Fix login bug</KanbanTableTD>
-  <KanbanTableTD>Write docs</KanbanTableTD>
-  <KanbanTableTD>Release 1.0</KanbanTableTD>
-</KanbanTableRow>
+<KanbanTable label="Project board">
+  <KanbanTableBody>
+    <KanbanTableRow>
+      <KanbanTableTD>Fix login bug</KanbanTableTD>
+      <KanbanTableTD>Write docs</KanbanTableTD>
+      <KanbanTableTD>Release 1.0</KanbanTableTD>
+    </KanbanTableRow>
+  </KanbanTableBody>
+</KanbanTable>
 ```
 
 ### Cell with accessible label
 
 ```svelte
 <script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
+  import KanbanTableBody from "../KanbanTableBody/KanbanTableBody.svelte";
   import KanbanTableTD from "./KanbanTableTD.svelte";
   import KanbanTableRow from "../KanbanTableRow/KanbanTableRow.svelte";
 </script>
 
-<KanbanTableRow>
-  <KanbanTableTD label="High priority: Fix login bug">Fix login bug</KanbanTableTD>
-</KanbanTableRow>
+<KanbanTable label="Project board">
+  <KanbanTableBody>
+    <KanbanTableRow>
+      <KanbanTableTD label="High priority: Fix login bug">Fix login bug</KanbanTableTD>
+    </KanbanTableRow>
+  </KanbanTableBody>
+</KanbanTable>
 ```
 
 ### Empty cell (no children)
 
 ```svelte
 <script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
+  import KanbanTableBody from "../KanbanTableBody/KanbanTableBody.svelte";
   import KanbanTableTD from "./KanbanTableTD.svelte";
   import KanbanTableRow from "../KanbanTableRow/KanbanTableRow.svelte";
 </script>
 
-<KanbanTableRow>
-  <KanbanTableTD>Design</KanbanTableTD>
-  <KanbanTableTD />
-  <KanbanTableTD />
-</KanbanTableRow>
+<KanbanTable label="Project board">
+  <KanbanTableBody>
+    <KanbanTableRow>
+      <KanbanTableTD>Design</KanbanTableTD>
+      <KanbanTableTD />
+      <KanbanTableTD />
+    </KanbanTableRow>
+  </KanbanTableBody>
+</KanbanTable>
 ```
 
 ### Active cell with roving tabindex
 
 ```svelte
 <script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
+  import KanbanTableBody from "../KanbanTableBody/KanbanTableBody.svelte";
   import KanbanTableTD from "./KanbanTableTD.svelte";
   import KanbanTableRow from "../KanbanTableRow/KanbanTableRow.svelte";
-  let selectedId = $state("b");
+  let activeId = $state("b");
 </script>
 
-<KanbanTableRow>
-  <KanbanTableTD
-    active={selectedId === "a"}
-    label="Task A">Task A</KanbanTableTD
-  >
-  <KanbanTableTD
-    active={selectedId === "b"}
-    label="Task B">Task B</KanbanTableTD
-  >
-  <KanbanTableTD
-    active={selectedId === "c"}
-    label="Task C">Task C</KanbanTableTD
-  >
-</KanbanTableRow>
+<KanbanTable label="Project board">
+  <KanbanTableBody>
+    <KanbanTableRow>
+      <KanbanTableTD
+        active={activeId === "a"}
+        label="Task A">Task A</KanbanTableTD
+      >
+      <KanbanTableTD
+        active={activeId === "b"}
+        label="Task B">Task B</KanbanTableTD
+      >
+      <KanbanTableTD
+        active={activeId === "c"}
+        label="Task C">Task C</KanbanTableTD
+      >
+    </KanbanTableRow>
+  </KanbanTableBody>
+</KanbanTable>
 ```
 
 ### Cell with a task-card child component
 
 ```svelte
 <script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
+  import KanbanTableBody from "../KanbanTableBody/KanbanTableBody.svelte";
   import KanbanTableTD from "./KanbanTableTD.svelte";
   import KanbanTableRow from "../KanbanTableRow/KanbanTableRow.svelte";
   import Card from "../Card/Card.svelte";
 </script>
 
-<KanbanTableRow>
-  <KanbanTableTD label="Story: Add dark mode">
-    <Card label="Add dark mode">
-      <h3>Add dark mode</h3>
-      <p>Support system preference.</p>
-    </Card>
-  </KanbanTableTD>
-</KanbanTableRow>
+<KanbanTable label="Project board">
+  <KanbanTableBody>
+    <KanbanTableRow>
+      <KanbanTableTD label="Story: Add dark mode">
+        <Card label="Add dark mode">
+          <h3>Add dark mode</h3>
+          <p>Support system preference.</p>
+        </Card>
+      </KanbanTableTD>
+    </KanbanTableRow>
+  </KanbanTableBody>
+</KanbanTable>
 ```
 
 ## Accessibility
 
 - `role="gridcell"` identifies the cell as part of a grid widget.
-- `aria-selected` indicates active/selected state when `active` is `true`.
+- Keyboard focus and selection are independent. Set `aria-selected` only for selectable cells.
 - `tabindex` follows the roving-tabindex pattern (`0` when active, `-1` otherwise).
 - `aria-label` may provide an accessible name when the cell content is visual.
-- Keyboard navigation must be implemented by the consumer at the `KanbanTable` level (arrow keys to move between active cells, Home/End, Enter/Space).
+- Use the arrow keys to move between cells. Add `data-consumer-keys` to `KanbanTable` if your application handles navigation.
 
 ## Related components
 

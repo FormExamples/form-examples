@@ -6,7 +6,7 @@
   import { indicationLabel, selectedTestLabels } from '#lib/engine/defaults.js';
   import Badge from '#lib/components/ui/Badge.svelte';
   import { Button } from '@lilydesignsystem/svelte-headless';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import {
     appropriatenessLabel,
     appropriatenessScoreColor,

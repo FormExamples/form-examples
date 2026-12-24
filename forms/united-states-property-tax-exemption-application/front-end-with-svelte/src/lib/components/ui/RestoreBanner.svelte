@@ -11,7 +11,7 @@
   // store (requestStore, assessmentStore, ...). "Dismiss" just hides the
   // banner (the draft stays); "Discard and start over" calls the caller's
   // own reset handler rather than reimplementing clearing logic here.
-  import Alert from './Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   let {

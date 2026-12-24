@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { request } from '#lib/stores/request.svelte.js';
 

@@ -8,10 +8,10 @@
   import { sampleAssessments } from '#lib/data/sample-reports.js';
   import { selectedTests } from '#lib/engine/tests.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1Donor from '#lib/components/steps/Step1Donor.svelte';
   import Step2Recipient from '#lib/components/steps/Step2Recipient.svelte';
@@ -103,7 +103,7 @@
 
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
-  <Form label="Renal transplant recipient request" onsubmit={submit}>
+  <Form novalidate label="Renal transplant recipient request" onsubmit={submit}>
     <Step1Donor />
     <Step2Recipient />
     <Step3PathwayAbo />

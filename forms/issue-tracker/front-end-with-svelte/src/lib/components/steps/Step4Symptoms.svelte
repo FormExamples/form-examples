@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
@@ -16,6 +16,7 @@
     description="Visible symptoms users or monitoring can observe."
   >
     <TextAreaInput
+      autoResize
       id="sxExternalSignals"
       aria-describedby="sxExternalSignals-desc"
       label="External signals"
@@ -35,6 +36,7 @@
 
   <Field label="Error messages" inputId="sxErrorMessages">
     <TextAreaInput
+      autoResize
       id="sxErrorMessages"
       label="Error messages"
       rows={3}

@@ -43,12 +43,48 @@ A headless Svelte 5 component that renders a wrapper `<div class="split-view">` 
   splitPercent={40}
 >
   {#snippet primary()}
-    <textarea>Editor</textarea>
+    <label>Editor <textarea></textarea></label>
   {/snippet}
   {#snippet secondary()}
     <article>Preview</article>
   {/snippet}
 </SplitView>
+```
+
+The default separator uses the group label and points to the primary panel with `aria-controls`. Keyboard and pointer changes update `data-split-percent` on the group and `--splitter-position` on the separator. The application styles the panels. Supply an accessible name on a custom divider. Use `bind:splitPercent` for live updates.
+
+A `divider` snippet can show or replace a custom `Splitter` while the panes stay mounted. When a custom handle updates its `aria-valuenow`, the group reflects that value without emitting another change event. Pass the current percentage back to the splitter so a newly inserted handle starts at the saved position.
+
+```svelte
+<script lang="ts">
+  import SplitView from "./SplitView.svelte";
+  import Splitter from "../Splitter/Splitter.svelte";
+  let show = $state(false);
+  let percent = $state(40);
+</script>
+
+<label
+  ><input
+    type="checkbox"
+    bind:checked={show}
+  /> Allow resizing</label
+>
+<SplitView
+  label="File browser"
+  orientation="vertical"
+  bind:splitPercent={percent}
+>
+  {#snippet primary()}Folders{/snippet}
+  {#snippet divider()}
+    {#if show}<Splitter
+        label="Folder width"
+        step={5}
+        value={percent}
+      />{/if}
+  {/snippet}
+  {#snippet secondary()}Files{/snippet}
+</SplitView>
+<output>{percent}%</output>
 ```
 
 ## Accessibility

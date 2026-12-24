@@ -52,40 +52,113 @@ Wrap related controls with a `legend` describing the group.
 
 ## Usage
 
+Use `legend` for the visible group name. Disabling the fieldset disables the enclosed inputs and excludes their values from form submission.
+
+```svelte
+<script lang="ts">
+  import Fieldset from "./Fieldset.svelte";
+  import TextInput from "../TextInput/TextInput.svelte";
+  let sameAddress = $state(true);
+</script>
+
+<label
+  ><input
+    type="checkbox"
+    bind:checked={sameAddress}
+  />Use billing address</label
+>
+<Fieldset
+  legend="Shipping address"
+  disabled={sameAddress}
+>
+  <label
+    >Street <TextInput
+      name="street"
+      autocomplete="shipping address-line1"
+    /></label
+  >
+  <label
+    >Town or city <TextInput
+      name="city"
+      autocomplete="shipping address-level2"
+    /></label
+  >
+</Fieldset>
+```
+
 ### 1. Contact info group
 
 ```svelte
-<Fieldset legend="Contact info">
-  <Field label="Email"><EmailInput label="Email" /></Field>
-  <Field label="Phone"><TelInput label="Phone" /></Field>
-</Fieldset>
+<script lang="ts">
+  import Fieldset from "./Fieldset.svelte";
+  import Field from "../Field/Field.svelte";
+  import EmailInput from "../EmailInput/EmailInput.svelte";
+  import TelInput from "../TelInput/TelInput.svelte";
+</script>
+
+<Fieldset legend="Contact details"
+  ><Field label="Email"
+    >{#snippet children({ id })}<EmailInput
+        {id}
+        name="email"
+        autocomplete="email"
+      />{/snippet}</Field
+  ><Field label="Phone"
+    >{#snippet children({ id })}<TelInput
+        {id}
+        name="phone"
+        autocomplete="tel"
+      />{/snippet}</Field
+  ></Fieldset
+>
 ```
 
 ### 2. Conditionally disabled group
 
 ```svelte
-<Fieldset
+<script lang="ts">
+  import Fieldset from "./Fieldset.svelte";
+  import Field from "../Field/Field.svelte";
+  import TextInput from "../TextInput/TextInput.svelte";
+  let usesBillingAddress = $state(false);
+</script>
+
+<label
+  ><input
+    type="checkbox"
+    bind:checked={usesBillingAddress}
+  />Use billing address</label
+><Fieldset
   legend="Shipping address"
   disabled={usesBillingAddress}
 >
-  <Field label="Street"><TextInput label="Street" /></Field>
-  <Field label="City"><TextInput label="City" /></Field>
+  <Field label="Street">{#snippet children({ id })}<TextInput {id} />{/snippet}</Field>
+  <Field label="City">{#snippet children({ id })}<TextInput {id} />{/snippet}</Field>
 </Fieldset>
 ```
 
-### 3. Payment fields
+### 3. Billing period
 
 ```svelte
-<Fieldset legend="Payment">
-  <Field label="Card number"><TextInput label="Card number" /></Field>
-  <Field label="Expiry"><MonthInput label="Expiry" /></Field>
-  <Field label="CVV"><TextInput label="CVV" /></Field>
-</Fieldset>
+<script lang="ts">
+  import Fieldset from "./Fieldset.svelte";
+  import MonthInput from "../MonthInput/MonthInput.svelte";
+</script>
+
+<Fieldset legend="Billing period"
+  ><label>First month <MonthInput name="start" /></label><label
+    >Last month <MonthInput name="end" /></label
+  ></Fieldset
+>
 ```
 
 ### 4. Radio-like group (when not using RadioGroup)
 
 ```svelte
+<script lang="ts">
+  import Fieldset from "./Fieldset.svelte";
+</script>
+
 <Fieldset legend="Preferred contact">
   <label
     ><input
@@ -107,6 +180,10 @@ Wrap related controls with a `legend` describing the group.
 ### 5. Localised legend
 
 ```svelte
+<script lang="ts">
+  import Fieldset from "./Fieldset.svelte";
+</script>
+
 <Fieldset legend="Información de contacto">
   <label>Correo <input type="email" /></label>
 </Fieldset>

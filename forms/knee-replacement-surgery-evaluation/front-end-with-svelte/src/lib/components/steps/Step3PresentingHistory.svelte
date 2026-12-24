@@ -1,9 +1,9 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { DateInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { OPTIONS, YES_NO } from '#lib/config/options.js';
   import { evaluationStore } from '#lib/stores/evaluation.svelte.js';
 
@@ -110,6 +110,7 @@
   </Field>
   <Field label="Prior injury detail" inputId="history-priorInjuryDetail">
     <TextAreaInput
+      autoResize
       id="history-priorInjuryDetail"
       label="Prior injury detail"
       rows={2}

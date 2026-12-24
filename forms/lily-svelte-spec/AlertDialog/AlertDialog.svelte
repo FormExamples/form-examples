@@ -63,9 +63,10 @@
     //   - WAI-ARIA alertdialog role: https://www.w3.org/TR/wai-aria-1.2/#alertdialog
     //   - WAI-ARIA Alert and Message Dialogs Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/
 
+    import { descriptionIds } from "../Field/composite-aria";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
-    import { modalDialog, popupTakesEscape, type FocusTarget } from "../Dialog/modal.js";
+    import { modalDialog, dialogDismissHandlers, type FocusTarget } from "../Dialog/modal.js";
 
     let {
         class: className = "",
@@ -117,6 +118,11 @@
     let uid = $props.id();
     let titleId = `alert-dialog-title-${uid}`;
     let descriptionId = `alert-dialog-description-${uid}`;
+    const dismissHandlers = dialogDismissHandlers(
+        () => restProps,
+        () => (open = false),
+        () => dismissible,
+    );
 </script>
 
 <!-- AlertDialog.svelte -->
@@ -124,30 +130,15 @@
     <dialog
         class={["alert-dialog", className]}
         use:modalDialog={{ modal: true, initialFocus, returnFocus }}
-        onkeydown={(event) => {
-            // An open popup inside takes the first Escape (tasks.md P76-T4).
-            if (
-                event.key === "Escape" &&
-                !event.defaultPrevented &&
-                !popupTakesEscape(event.currentTarget)
-            ) {
-                event.preventDefault();
-                if (dismissible) open = false;
-            }
-        }}
-        oncancel={(event) => {
-            event.preventDefault();
-            if (dismissible) open = false;
-        }}
-        onclose={(event) => {
-            // A dialog already taken out of the page closes late; ignore it (P85-T19).
-            if (event.currentTarget.isConnected) open = false;
-        }}
         role="alertdialog"
         aria-labelledby={titleId}
-        aria-describedby={description ? descriptionId : undefined}
         aria-modal="true"
         {...restProps}
+        aria-describedby={descriptionIds(
+            description ? descriptionId : undefined,
+            restProps["aria-describedby"],
+        )}
+        {...dismissHandlers}
     >
         <div class="alert-dialog-content">
             {#if headingLevel}

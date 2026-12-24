@@ -19,6 +19,7 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { tick } from "svelte";
+    import { responseFocus } from "../PageFeedback/response-focus";
     import { warnMissingName } from "../dev-warning";
 
     export type CookieDecision = "accepted" | "rejected";
@@ -84,10 +85,15 @@
     let rejectedEl = $state<HTMLDivElement>();
 
     async function choose(next: CookieDecision): Promise<void> {
+        if (hidden || decision !== undefined) return;
+        const response = next === "accepted" ? acceptedEl : rejectedEl;
+        const focus = responseFocus(response);
+
         decision = next;
         onDecision?.(next);
         await tick();
-        (next === "accepted" ? acceptedEl : rejectedEl)?.focus();
+
+        if (decision === next) focus?.();
     }
 </script>
 
@@ -133,12 +139,14 @@
     >
         {@render rejected?.()}
     </div>
-    {#if hideLabel}
+    {#if hideLabel?.trim()}
         <button
             type="button"
             class="cookie-banner-hide"
             hidden={decision === undefined}
-            onclick={() => (hidden = true)}>{hideLabel}</button
+            onclick={() => {
+                if (decision !== undefined) hidden = true;
+            }}>{hideLabel}</button
         >
     {/if}
 </section>

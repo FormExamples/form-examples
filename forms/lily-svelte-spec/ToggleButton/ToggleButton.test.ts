@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/svelte";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import Subject from "./ToggleButton.svelte";
 
@@ -63,5 +63,24 @@ describe("ToggleButton", () => {
         await fireEvent.click(btn);
         await fireEvent.keyDown(btn, { key: " " });
         expect(btn.getAttribute("aria-pressed")).toBe("false");
+    });
+
+    test("a forwarded type and pressed attribute cannot change form behavior or state", async () => {
+        const form = document.body.appendChild(document.createElement("form"));
+        const submit = vi.fn((event: Event) => event.preventDefault());
+        form.addEventListener("submit", submit);
+        try {
+            render(Subject, {
+                target: form,
+                props: { label: "Bold", type: "submit", "aria-pressed": "true" },
+            });
+            const button = screen.getByRole("button");
+            expect(button.getAttribute("aria-pressed")).toBe("false");
+            await fireEvent.click(button);
+            expect(button.getAttribute("aria-pressed")).toBe("true");
+            expect(submit).not.toHaveBeenCalled();
+        } finally {
+            form.remove();
+        }
     });
 });

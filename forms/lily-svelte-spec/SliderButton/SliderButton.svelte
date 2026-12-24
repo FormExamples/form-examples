@@ -2,16 +2,16 @@
     // SliderButton component
     //
     // A slide-to-confirm control: a <button role="slider"> whose aria-valuenow is the position, 0 to 100.
-    // Reaching 100 calls `onconfirm` and resets to 0. The consumer draws the track and thumb from aria-
-    // valuenow and wires pointer drag through the same position if it wants one; the keyboard is the
-    // built-in alternative to dragging.
+    // Drag from the first tenth of the button and release in the last tenth to confirm.
+    // The consumer draws the track and thumb from aria-valuenow. An incomplete or
+    // cancelled drag returns to zero without calling onconfirm.
     //
     // Props:
     //   className — string, optional. CSS class name.
     //   label — string, required. Accessible name describing the confirmation action, rendered as aria-label.
     //   step — number, default 10. How far one arrow press moves the slider, in percent.
-    //   disabled — boolean, default false. A disabled slider ignores keys.
-    //   onconfirm — () => void, optional. Called when the slider reaches 100.
+    //   disabled — boolean, default false. Disabling the slider cancels any gesture.
+    //   onconfirm — () => void, optional. Called on a completed drag or keyboard confirmation.
     //   children — Snippet, optional. The visible content (thumb, text).
     //   ...restProps — additional HTML attributes spread onto the root <button>.
     //
@@ -22,15 +22,15 @@
     //   <SliderButton label="Slide to confirm payment" onconfirm={pay}>Slide to pay</SliderButton>
     //
     // Keyboard:
-    //   - ArrowRight: moves forward by `step`
-    //   - ArrowLeft: moves back by `step`, not below 0
-    //   - Home: returns to 0
+    //   - ArrowUp or ArrowRight: moves forward by `step`
+    //   - ArrowDown or ArrowLeft: moves back by `step`, not below 0
+    //   - Home or Escape: returns to 0
     //   - End, Enter or Space: complete it at once (the keyboard fallback for the drag)
     //
     // Accessibility:
     //   - role="slider" with aria-valuenow, aria-valuemin 0 and aria-valuemax 100
-    //   - A pointer-only gesture would fail WCAG 2.5.1 (Pointer Gestures); the keys above are the single-pointer and keyboard alternative
-    //   - Because the value resets to 0 on confirm, aria-valuenow never reports 100
+    //   - Offer a separate non-drag action for people who cannot drag or use keys.
+    //   - A pointer can reach 100 and move back before release to cancel.
     //
     // Internationalization:
     //   - No hardcoded user-facing strings
@@ -45,7 +45,8 @@
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
-    import type { Snippet } from "svelte";
+    import { onDestroy, type Snippet } from "svelte";
+    import { createSlideConfirmation } from "./slide-confirmation";
     let {
         class: className = "",
         label,
@@ -60,7 +61,7 @@
         /** How far one arrow press moves the slider, in percent. */
         step?: number;
         disabled?: boolean;
-        /** Called when the slider reaches 100%. */
+        /** Called on a completed drag or keyboard confirmation. */
         onconfirm?: () => void;
         children?: Snippet;
     } & Omit<
@@ -77,62 +78,57 @@
         ),
     );
 
+    const unavailable = $derived(
+        disabled || restProps["aria-disabled"] === true || restProps["aria-disabled"] === "true",
+    );
     let position = $state(0);
-
-    function moveTo(next: number) {
-        if (next >= 100) {
-            position = 0;
-            onconfirm?.();
-        } else {
-            position = Math.max(0, next);
-        }
-    }
-
-    function onkeydown(event: KeyboardEvent) {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        if (disabled) return;
-        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
-        let key = event.key;
-        if (
-            (key === "ArrowLeft" || key === "ArrowRight") &&
-            getComputedStyle(event.currentTarget as Element).direction === "rtl"
-        )
-            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
-        switch (key) {
-            case "ArrowRight":
-                moveTo(position + step);
-                break;
-            case "ArrowLeft":
-                moveTo(position - step);
-                break;
-            case "Home":
-                moveTo(0);
-                break;
-            case "End":
-            case "Enter":
-            case " ":
-                moveTo(100);
-                break;
-            default:
-                return;
-        }
-        event.preventDefault();
-    }
+    const slide = createSlideConfirmation((percent) => (position = percent));
+    onDestroy(slide.releaseCapture);
+    $effect(() => {
+        if (unavailable) slide.reset();
+    });
 </script>
 
 <!-- SliderButton.svelte -->
 <button
-    type="button"
-    role="slider"
     class={["slider-button", className]}
     aria-label={label}
+    {disabled}
+    {...restProps}
+    type="button"
+    role="slider"
     aria-valuenow={position}
     aria-valuemin={0}
     aria-valuemax={100}
-    {disabled}
-    {onkeydown}
-    {...restProps}
+    onkeydown={(event) => {
+        restProps.onkeydown?.(event);
+        if (event.isComposing || event.keyCode === 229) return;
+        if (slide.keyDown(event, step)) onconfirm?.();
+    }}
+    onpointerdown={(event) => {
+        restProps.onpointerdown?.(event);
+        slide.begin(event);
+    }}
+    onpointermove={(event) => {
+        restProps.onpointermove?.(event);
+        slide.move(event);
+    }}
+    onpointerup={(event) => {
+        restProps.onpointerup?.(event);
+        if (slide.release(event)) onconfirm?.();
+    }}
+    onpointercancel={(event) => {
+        slide.cancel(event.pointerId);
+        restProps.onpointercancel?.(event);
+    }}
+    onlostpointercapture={(event) => {
+        slide.cancel(event.pointerId);
+        restProps.onlostpointercapture?.(event);
+    }}
+    onblur={(event) => {
+        slide.reset();
+        restProps.onblur?.(event);
+    }}
 >
     {@render children?.()}
 </button>

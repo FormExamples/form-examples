@@ -57,6 +57,10 @@ A headless Svelte 5 component that renders a single `<div>` element. Category: l
 ### Horizontal toolbar with space-between
 
 ```svelte
+<script lang="ts">
+  import FlexStack from "./FlexStack.svelte";
+</script>
+
 <FlexStack
   direction="row"
   gap="0.5rem"
@@ -71,6 +75,10 @@ A headless Svelte 5 component that renders a single `<div>` element. Category: l
 ### Without a style attribute (strict Content Security Policy)
 
 ```svelte
+<script lang="ts">
+  import FlexStack from "./FlexStack.svelte";
+</script>
+
 <FlexStack
   inlineStyle={false}
   direction="row"

@@ -1,9 +1,9 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { resultStore } from '#lib/stores/result.svelte.js';
 
   const d = resultStore.data;
@@ -23,6 +23,7 @@
     description="The worker's own feedback on how the adjustments are working."
   >
     <TextAreaInput
+      autoResize
       id="workerFeedback"
       aria-describedby="workerFeedback-desc"
       label="Worker feedback"
@@ -59,6 +60,7 @@
     description="Any barriers or difficulties the worker still experiences."
   >
     <TextAreaInput
+      autoResize
       id="barriersDetail"
       aria-describedby="barriersDetail-desc"
       label="Remaining barriers"

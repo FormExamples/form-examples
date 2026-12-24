@@ -5,7 +5,7 @@
   import { STEPS, STEP_COUNT } from '#lib/config/steps.js';
   import { sampleLpas } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Panel } from '@lilydesignsystem/svelte-headless';
   import Progress from '#lib/components/ui/Progress.svelte';
 
@@ -121,7 +121,7 @@
     </ErrorSummary>
   {/if}
 
-  <Form label="LP1H application" onsubmit={submit}>
+  <Form novalidate label="LP1H application" onsubmit={submit}>
     {#each STEPS.slice(0, STEP_COUNT) as step, i (step.number)}
       {@const StepComponent = stepComponents[i]}
       <Panel label={step.title} class="mb-6">

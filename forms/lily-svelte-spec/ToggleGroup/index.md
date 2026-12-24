@@ -39,6 +39,20 @@ Import and wrap `ToggleButton` children (or any buttons using `aria-pressed`/`ar
 
 ## Usage
 
+Each button tracks its own pressed state. Give it a stable name so the pressed state can change independently.
+
+```svelte
+<script lang="ts">
+  import ToggleGroup from "./ToggleGroup.svelte";
+  import ToggleButton from "../ToggleButton/ToggleButton.svelte";
+</script>
+
+<ToggleGroup label="Text formatting"
+  ><ToggleButton label="Bold">Bold</ToggleButton><ToggleButton label="Italic">Italic</ToggleButton
+  ></ToggleGroup
+>
+```
+
 ```svelte
 <script lang="ts">
   import ToggleGroup from "./ToggleGroup.svelte";
@@ -87,7 +101,7 @@ Import and wrap `ToggleButton` children (or any buttons using `aria-pressed`/`ar
   import ToggleGroup from "./ToggleGroup.svelte";
   import ToggleButton from "../ToggleButton/ToggleButton.svelte";
 
-  const flags = $state({ beta: false, debug: false, analytics: true });
+  const flags = $state<Record<string, boolean>>({ beta: false, debug: false, analytics: true });
 </script>
 
 <ToggleGroup label="Feature flags">

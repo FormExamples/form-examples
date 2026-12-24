@@ -6,14 +6,18 @@ A box area that looks like a mobile phone.
 
 See [components/mockup-phone-portrait/index.md](../../../components/mockup-phone-portrait/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
 
-## Svelte usage
+## Usage
+
+The frame and its contents form one image. Describe the preview in `label` and keep interactive controls outside the frame.
 
 ```svelte
 <script lang="ts">
   import MockupPhonePortrait from "./MockupPhonePortrait.svelte";
 </script>
 
-<MockupPhonePortrait />
+<MockupPhonePortrait label="Booking confirmed for Friday"
+  ><span>Booking confirmed for Friday</span></MockupPhonePortrait
+>
 ```
 
 ## Files

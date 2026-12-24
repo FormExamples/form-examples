@@ -99,4 +99,29 @@ describe("Tooltip with a trigger element (P85-T10)", () => {
         expect(tip.hidden).toBe(true);
         button.remove();
     });
+
+    test("resolves a trigger id in the tooltip's shadow root", async () => {
+        const outer = document.createElement("button");
+        outer.id = "open-report";
+        const host = document.createElement("div");
+        document.body.append(outer, host);
+        try {
+            const root = host.attachShadow({ mode: "open" });
+            const target = document.createElement("div");
+            const local = document.createElement("button");
+            local.id = outer.id;
+            root.append(local, target);
+            render(Subject, { target, props: { label: "Report", triggerId: local.id } });
+            const panel = target.querySelector<HTMLElement>("[role=tooltip]")!;
+            outer.dispatchEvent(new Event("pointerenter"));
+            await tick();
+            expect(panel.hidden).toBe(true);
+            local.dispatchEvent(new Event("pointerenter"));
+            await tick();
+            expect(panel.hidden).toBe(false);
+        } finally {
+            host.remove();
+            outer.remove();
+        }
+    });
 });

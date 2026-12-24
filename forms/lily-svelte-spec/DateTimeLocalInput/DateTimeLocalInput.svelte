@@ -45,6 +45,9 @@
     // References:
     //   - MDN datetime-local input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/datetime-local
 
+    import { resolveLabel } from "../Label/resolve-label";
+    import { untrack } from "svelte";
+    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
@@ -75,15 +78,18 @@
         "label" | "value" | "min" | "max" | "required" | "disabled"
     > = $props();
 
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
+
+    const initialValue = untrack(() => value);
+
     // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
     let element: HTMLInputElement | undefined = $state();
 
     $effect(() =>
         warnMissingName(
             "DateTimeLocalInput",
-            label,
-            restProps["aria-label"],
-            restProps["aria-labelledby"],
+            accessibleLabel,
+            restProps["aria-labelledby"]?.trim(),
             element?.labels?.length,
         ),
     );
@@ -93,12 +99,14 @@
 <input
     class={["date-time-local-input", className]}
     bind:this={element}
-    type="datetime-local"
-    aria-label={label || undefined}
     bind:value
     {min}
     {max}
     {required}
     {disabled}
+    defaultValue={initialValue}
     {...restProps}
+    type="datetime-local"
+    aria-label={accessibleLabel}
+    {@attach inputReset(restProps.form, (field) => (value = field.value))}
 />

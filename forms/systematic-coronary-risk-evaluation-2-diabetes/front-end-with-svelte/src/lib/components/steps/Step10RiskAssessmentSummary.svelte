@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const d = assessment.data.riskAssessmentSummary;
 </script>
@@ -34,6 +34,7 @@
     inputId="step-10-additionalRiskFactors"
   >
     <TextAreaInput
+      autoResize
       id="step-10-additionalRiskFactors"
       aria-describedby="step-10-additionalRiskFactors-desc"
       label="Additional risk factors"
@@ -44,6 +45,7 @@
 
   <Field label="Clinical notes" inputId="step-10-clinicalNotes">
     <TextAreaInput
+      autoResize
       id="step-10-clinicalNotes"
       label="Clinical notes"
       rows={4}
@@ -57,6 +59,7 @@
     inputId="step-10-agreedTreatmentTargets"
   >
     <TextAreaInput
+      autoResize
       id="step-10-agreedTreatmentTargets"
       aria-describedby="step-10-agreedTreatmentTargets-desc"
       label="Agreed treatment targets"

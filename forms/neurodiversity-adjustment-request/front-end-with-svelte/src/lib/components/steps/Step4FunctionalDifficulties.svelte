@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import { requestStore } from '#lib/stores/result.svelte.js';
 
@@ -66,6 +66,7 @@
     description="Where at work the difficulties cause a substantial disadvantage."
   >
     <TextAreaInput
+      autoResize
       id="tasksSituationsAffected"
       aria-describedby="tasksSituationsAffected-desc"
       label="Tasks and situations affected"
@@ -81,6 +82,7 @@
     description="Strengths that adjustments can help the worker make the most of (ACAS: strength utilisation)."
   >
     <TextAreaInput
+      autoResize
       id="workerStrengths"
       aria-describedby="workerStrengths-desc"
       label="Worker strengths"

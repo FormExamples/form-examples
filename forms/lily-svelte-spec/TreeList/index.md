@@ -9,7 +9,7 @@ A headless hierarchical list rendered as `<ol role="tree">` with built-in arrow-
 ## What it does
 
 - Renders `<ol class="tree-list {className}" role="tree" aria-label={label}>`.
-- Stores a DOM ref and, on arrow / Home / End keypresses, finds all descendants matching `[role='treeitem']` and moves focus accordingly.
+- Keeps one visible tree item in the tab order. The tab stop follows focus and moves to the nearest visible parent if a branch collapses.
 - Wraps focus at boundaries (down from last → first, up from first → last).
 - Renders the `children` snippet.
 - Spreads additional HTML attributes onto the `<ol>`.
@@ -44,27 +44,13 @@ Import and provide `<li role="treeitem" tabindex="-1">` children (the first visi
 ```svelte
 <script lang="ts">
   import TreeList from "./TreeList.svelte";
+  import TreeListItem from "../TreeListItem/TreeListItem.svelte";
 </script>
 
 <TreeList label="File browser">
-  <li
-    role="treeitem"
-    tabindex="0"
-  >
-    Documents
-  </li>
-  <li
-    role="treeitem"
-    tabindex="-1"
-  >
-    Photos
-  </li>
-  <li
-    role="treeitem"
-    tabindex="-1"
-  >
-    Videos
-  </li>
+  <TreeListItem>Documents</TreeListItem>
+  <TreeListItem>Photos</TreeListItem>
+  <TreeListItem>Videos</TreeListItem>
 </TreeList>
 ```
 
@@ -73,16 +59,14 @@ Import and provide `<li role="treeitem" tabindex="-1">` children (the first visi
   import TreeList from "./TreeList.svelte";
 
   const rows = ["Home", "About", "Contact"];
+  import TreeListItem from "../TreeListItem/TreeListItem.svelte";
 </script>
 
 <TreeList label="Site map">
   {#each rows as r, i}
-    <li
-      role="treeitem"
-      tabindex={i === 0 ? 0 : -1}
-    >
+    <TreeListItem>
       {r}
-    </li>
+    </TreeListItem>
   {/each}
 </TreeList>
 ```
@@ -90,37 +74,21 @@ Import and provide `<li role="treeitem" tabindex="-1">` children (the first visi
 ```svelte
 <script lang="ts">
   import TreeList from "./TreeList.svelte";
+  import TreeListItem from "../TreeListItem/TreeListItem.svelte";
 </script>
 
 <TreeList label="Org chart">
-  <li
-    role="treeitem"
-    tabindex="0"
-    aria-expanded="true"
+  <TreeListItem
+    expanded
+    label="Engineering"
   >
     Engineering
     <ol role="group">
-      <li
-        role="treeitem"
-        tabindex="-1"
-      >
-        Frontend
-      </li>
-      <li
-        role="treeitem"
-        tabindex="-1"
-      >
-        Backend
-      </li>
+      <TreeListItem>Frontend</TreeListItem>
+      <TreeListItem>Backend</TreeListItem>
     </ol>
-  </li>
-  <li
-    role="treeitem"
-    tabindex="-1"
-    aria-expanded="false"
-  >
-    Design
-  </li>
+  </TreeListItem>
+  <TreeListItem>Design</TreeListItem>
 </TreeList>
 ```
 
@@ -129,25 +97,22 @@ Import and provide `<li role="treeitem" tabindex="-1">` children (the first visi
   import TreeList from "./TreeList.svelte";
 
   let selected = $state("Home");
+  import TreeListItem from "../TreeListItem/TreeListItem.svelte";
 </script>
 
 <TreeList label="Sections">
-  <li
-    role="treeitem"
-    tabindex="0"
+  <TreeListItem
     aria-selected={selected === "Home"}
     onclick={() => (selected = "Home")}
   >
     Home
-  </li>
-  <li
-    role="treeitem"
-    tabindex="-1"
+  </TreeListItem>
+  <TreeListItem
     aria-selected={selected === "About"}
     onclick={() => (selected = "About")}
   >
     About
-  </li>
+  </TreeListItem>
 </TreeList>
 <p>Selected: {selected}</p>
 ```
@@ -159,8 +124,8 @@ Import and provide `<li role="treeitem" tabindex="-1">` children (the first visi
 - Keyboard:
   - `ArrowDown` / `ArrowUp` move focus between tree items, wrapping around.
   - `Home` / `End` jump to first/last items.
-- Consumers should use `role="treeitem"` and `tabindex="-1"` on items (with one item getting `tabindex="0"` for initial tab stop).
-- For nested levels, children should use `role="group"` wrappers and `aria-expanded` on the parent item.
+- Set `tabindex="0"` to choose the initial tab stop. Otherwise the tree starts at a selected item or the first available item.
+- A nested `TreeList` renders a group within the same tree. Bind `expanded` on its parent `TreeListItem` and show the child list while expanded. A separate `role="tree"` keeps its own keyboard navigation.
 
 ## Related components
 

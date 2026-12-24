@@ -4,10 +4,10 @@
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   // Lily Svelte headless contract — local shape-equivalent components.
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Panel, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   // 3 step components.
   import Step1 from '#lib/components/steps/Step1Location.svelte';
@@ -83,6 +83,7 @@
         <StepListItem
           status={s.status}
           current={s.number === store.currentStep}
+          aria-current={s.number === store.currentStep ? 'step' : undefined}
           onclick={() => gotoStep(s.number)}
         >
           {s.short}
@@ -102,7 +103,7 @@
     </p>
   </div>
 
-  <Form label={title} onsubmit={onSubmit} onreset={onReset}>
+  <Form novalidate label={title} onsubmit={onSubmit} onreset={onReset}>
     {#if !store.errorSummaryHidden && errorEntries.length > 0}
       <div bind:this={errorSummaryEl} class="error-summary-wrapper" tabindex="-1">
         <ErrorSummary title="There is a problem">

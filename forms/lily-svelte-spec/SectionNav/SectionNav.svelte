@@ -33,6 +33,7 @@
     //   - MDN <nav>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav
 
     import type { SvelteHTMLElements } from "svelte/elements";
+    import { resolveLabel } from "../Label/resolve-label";
     import type { Snippet } from "svelte";
 
     let {
@@ -49,8 +50,8 @@
 <!-- SectionNav.svelte -->
 <nav
     class={["section-nav", className]}
-    aria-label={label}
     {...restProps}
+    aria-label={resolveLabel(label, restProps["aria-label"])}
 >
     {@render children?.()}
 </nav>

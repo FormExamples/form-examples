@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
   const d = assessment.data.eligibilityAllocation;
@@ -27,6 +27,7 @@
   {#if d.eligibilityDecision === 'conditionally-suitable'}
     <Field label="Eligibility conditions" inputId="eligibilityConditions">
       <TextAreaInput
+        autoResize
         id="eligibilityConditions"
         label="Eligibility conditions"
         rows={2}
@@ -39,6 +40,7 @@
   {#if d.eligibilityDecision === 'unsuitable'}
     <Field label="Deferral reason" inputId="deferralReason">
       <TextAreaInput
+        autoResize
         id="deferralReason"
         label="Deferral reason"
         rows={2}
@@ -57,6 +59,7 @@
 
   <Field label="Allocated organs" inputId="allocatedOrgans">
     <TextAreaInput
+      autoResize
       id="allocatedOrgans"
       label="Allocated organs"
       rows={2}
@@ -89,6 +92,7 @@
 
   <Field label="Additional notes" inputId="additionalNotes">
     <TextAreaInput
+      autoResize
       id="additionalNotes"
       label="Additional notes"
       rows={3}

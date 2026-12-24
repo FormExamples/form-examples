@@ -5,7 +5,7 @@
   // Safety flags are printed whether or not the clinician overrode the
   // candidacy recommendation.
   import { page } from '$app/state';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { Button, Panel } from '@lilydesignsystem/svelte-headless';
   import { CANDIDACY_LABELS, oksCategoryText, oksTotalText } from '#lib/engine/grader.js';
   import { titleCase } from '#lib/engine/utils.js';

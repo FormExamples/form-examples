@@ -1,7 +1,7 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { createDefaultItem, EXPENSE_CATEGORIES } from '#lib/engine/defaults.js';
   import { claimTotals } from '#lib/engine/rules.js';
   import { formatMoney } from '#lib/engine/utils.js';

@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   import { assessment } from '#lib/stores/assessment.svelte.js';
@@ -21,6 +21,7 @@
 
   <Field label="Preferred Care Setting" inputId="preferredCareSetting">
     <TextAreaInput
+      autoResize
       id="preferredCareSetting"
       label="Preferred Care Setting"
       rows={3}
@@ -31,6 +32,7 @@
 
   <Field label="Comfort Measures" inputId="comfortMeasures">
     <TextAreaInput
+      autoResize
       id="comfortMeasures"
       label="Comfort Measures"
       rows={3}
@@ -41,6 +43,7 @@
 
   <Field label="Spiritual or Religious Wishes" inputId="spiritualReligiousWishes">
     <TextAreaInput
+      autoResize
       id="spiritualReligiousWishes"
       label="Spiritual or Religious Wishes"
       rows={3}
@@ -51,6 +54,7 @@
 
   <Field label="Other Preferences" inputId="otherPreferences">
     <TextAreaInput
+      autoResize
       id="otherPreferences"
       label="Other Preferences"
       rows={3}

@@ -16,6 +16,9 @@ See `components/numeric-rating-scale-picker/index.md` for the canonical document
 - `value`: string (optional) — the chosen value (bindable or controlled)
 - `name`: string (optional) — the radios' form name, default `rating`
 - `required`: boolean (optional) — the form needs an answer
+- `form` (optional) identifies a form outside the picker. Each radio submits to that form.
+
+Give each scale in the same form a distinct `name`. Use `bind:value` to read the selected number as a string. Resetting the form restores the initial selection and bound value. If the scale starts unanswered, reset clears the selection.
 
 ---
 

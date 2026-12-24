@@ -8,13 +8,15 @@ A single option within a `SegmentGroup`, rendered as `<button role="radio">` wit
 
 ## What it does
 
+The button defaults to `type="button"` so activating it inside a form leaves the form unsubmitted.
+
 - Declares itself as a radio option inside a radio group.
 - Reflects selection state via `aria-checked={checked}`.
 - Exposes the option's value via the `data-value` attribute for CSS/JS targeting.
 - Uses roving `tabindex` so only the checked segment receives Tab focus.
 - Forwards `disabled` and spreads `...restProps` onto the `<button>`.
 
-The component does not change its own state; the consumer handles clicks.
+The parent group handles arrow keys and updates the checked segment. Use `onclick` to keep application state in sync with keyboard and pointer selection.
 
 ## When to use it
 
@@ -137,41 +139,14 @@ With icons or complex children:
 </SegmentGroup>
 ```
 
-Keyboard-arrow handling (consumer-provided on the parent):
-
-```svelte
-<script lang="ts">
-  import SegmentGroup from "../SegmentGroup/SegmentGroup.svelte";
-  import SegmentGroupItem from "./SegmentGroupItem.svelte";
-  const opts = ["a", "b", "c"];
-  let sel = $state("a");
-  function onkeydown(e: KeyboardEvent) {
-    const i = opts.indexOf(sel);
-    if (e.key === "ArrowRight") sel = opts[(i + 1) % opts.length];
-    if (e.key === "ArrowLeft") sel = opts[(i - 1 + opts.length) % opts.length];
-  }
-</script>
-
-<SegmentGroup
-  label="Options"
-  {onkeydown}
->
-  {#each opts as o}
-    <SegmentGroupItem
-      checked={sel === o}
-      value={o}
-      onclick={() => (sel = o)}>{o}</SegmentGroupItem
-    >
-  {/each}
-</SegmentGroup>
-```
-
 ## Accessibility
+
+- Native `disabled` and `aria-disabled="true"` both prevent activation. The group skips unavailable options when moving with arrow keys.
 
 - `role="radio"` with `aria-checked` correctly models single-select inside a `role="radiogroup"`.
 - Roving `tabindex` keeps only one item in the tab order.
 - `disabled` is forwarded natively.
-- Consumers should add arrow-key navigation on the parent for full radiogroup conformance.
+- Arrow keys wrap between available segments. Left and Right follow the writing direction.
 
 ## Related components
 

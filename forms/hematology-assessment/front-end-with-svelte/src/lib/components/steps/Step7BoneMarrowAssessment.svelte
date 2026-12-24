@@ -1,7 +1,7 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   import { assessment } from '#lib/stores/assessment.svelte.js';
@@ -13,6 +13,7 @@
   <p class="hint">Enter bone marrow aspirate and biopsy findings if applicable</p>
   <Field label="Aspirate Findings" inputId="aspirateFindings">
     <TextAreaInput
+      autoResize
       id="aspirateFindings"
       label="Aspirate Findings"
       placeholder="e.g. Adequate cellularity, trilineage hematopoiesis present"
@@ -21,6 +22,7 @@
   </Field>
   <Field label="Biopsy Findings" inputId="biopsyFindings">
     <TextAreaInput
+      autoResize
       id="biopsyFindings"
       label="Biopsy Findings"
       placeholder="e.g. Normocellular marrow for age, no fibrosis"
@@ -46,6 +48,7 @@
 
   <Field label="Cytogenetics Results" inputId="cytogeneticsResults">
     <TextAreaInput
+      autoResize
       id="cytogeneticsResults"
       label="Cytogenetics Results"
       rows={2}
@@ -55,6 +58,7 @@
   </Field>
   <Field label="Flow Cytometry Results" inputId="flowCytometryResults">
     <TextAreaInput
+      autoResize
       id="flowCytometryResults"
       label="Flow Cytometry Results"
       rows={2}
@@ -64,6 +68,7 @@
   </Field>
   <Field label="Additional Comments" inputId="boneMarrowComments">
     <TextAreaInput
+      autoResize
       id="boneMarrowComments"
       label="Additional Comments"
       rows={2}

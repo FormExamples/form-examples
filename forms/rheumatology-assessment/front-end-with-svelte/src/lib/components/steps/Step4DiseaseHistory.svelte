@@ -1,10 +1,10 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const d = assessment.data.diseaseHistory;
 
@@ -51,6 +51,7 @@
 
   <Field label="Previous DMARDs" inputId="previousDMARDs">
     <TextAreaInput
+      autoResize
       id="previousDMARDs"
       label="Previous DMARDs"
       placeholder="e.g., Methotrexate, Sulfasalazine, Hydroxychloroquine..."
@@ -60,6 +61,7 @@
 
   <Field label="Previous Biologics" inputId="previousBiologics">
     <TextAreaInput
+      autoResize
       id="previousBiologics"
       label="Previous biologics"
       placeholder="e.g., Adalimumab, Etanercept, Rituximab..."
@@ -87,6 +89,7 @@
   {#if d.remissionPeriods === 'yes'}
     <Field label="Remission Details" inputId="remissionDetails">
       <TextAreaInput
+        autoResize
         id="remissionDetails"
         label="Remission details"
         placeholder="Duration, how achieved, any relapses..."

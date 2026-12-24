@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const o = assessment.data.objective;
 </script>
@@ -16,6 +16,7 @@
 
   <Field label="Examination findings" inputId="objective-examinationFindings">
     <TextAreaInput
+      autoResize
       id="objective-examinationFindings"
       label="Examination findings"
       rows={3}
@@ -26,6 +27,7 @@
 
   <Field label="Vital signs" inputId="objective-vitalSigns">
     <TextAreaInput
+      autoResize
       id="objective-vitalSigns"
       label="Vital signs"
       rows={2}
@@ -53,6 +55,7 @@
 
   <Field label="Investigation results" inputId="objective-investigationResults">
     <TextAreaInput
+      autoResize
       id="objective-investigationResults"
       label="Investigation results"
       rows={2}

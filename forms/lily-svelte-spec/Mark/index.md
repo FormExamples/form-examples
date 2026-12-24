@@ -9,6 +9,10 @@ See [components/mark/index.md](../../../components/mark/index.md) for the full c
 ## Usage
 
 ```svelte
+<script lang="ts">
+  import Mark from "./Mark.svelte";
+</script>
+
 <p>Found 3 results for <Mark>accessible</Mark> components.</p>
 ```
 

@@ -7,10 +7,10 @@
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleCertificates } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1Notice from '#lib/components/steps/Step1Notice.svelte';
   import Step2Ceremony from '#lib/components/steps/Step2Ceremony.svelte';
@@ -95,7 +95,7 @@
 
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
-  <Form label="United Kingdom Marriage Certificate Application" onsubmit={submit}>
+  <Form novalidate label="United Kingdom Marriage Certificate Application" onsubmit={submit}>
     <Step1Notice />
     <Step2Ceremony />
     <Step3PartyOne />

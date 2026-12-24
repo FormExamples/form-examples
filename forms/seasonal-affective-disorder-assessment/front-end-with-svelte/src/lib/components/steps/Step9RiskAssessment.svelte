@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
 
   const r = assessment.data.riskAssessment;
   const yesNo = [
@@ -53,7 +53,13 @@
   </Field>
 
   <Field label="Suicidal plan (describe if any)" inputId="suicidalPlan">
-    <TextAreaInput id="suicidalPlan" label="Suicidal plan" rows={2} bind:value={r.suicidalPlan} />
+    <TextAreaInput
+      autoResize
+      id="suicidalPlan"
+      label="Suicidal plan"
+      rows={2}
+      bind:value={r.suicidalPlan}
+    />
   </Field>
 
   <Field label="Self-harm?">
@@ -75,6 +81,7 @@
   {#if r.selfHarm === 'yes'}
     <Field label="Self-harm details" inputId="selfHarmDetails">
       <TextAreaInput
+        autoResize
         id="selfHarmDetails"
         label="Self-harm details"
         rows={2}
@@ -102,6 +109,7 @@
 
   <Field label="Protective factors" inputId="protectiveFactors">
     <TextAreaInput
+      autoResize
       id="protectiveFactors"
       label="Protective factors"
       rows={2}

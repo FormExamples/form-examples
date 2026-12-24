@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const s = assessment.data.screeningPurpose;
   const yesNo = [
@@ -39,6 +39,7 @@
 
   <Field label="Reason for screening" inputId="reasonForScreening">
     <TextAreaInput
+      autoResize
       id="reasonForScreening"
       label="Reason for screening"
       rows={3}
@@ -67,6 +68,7 @@
   {#if s.previousAssessments === 'yes'}
     <Field label="Previous assessment details" inputId="previousAssessmentDetails">
       <TextAreaInput
+        autoResize
         id="previousAssessmentDetails"
         label="Previous assessment details"
         rows={3}

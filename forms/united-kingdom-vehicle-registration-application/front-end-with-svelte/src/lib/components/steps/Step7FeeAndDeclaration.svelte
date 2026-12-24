@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import DateInput from '#lib/components/ui/DateInput.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
@@ -64,6 +64,7 @@
 
   <Field label="Note" inputId="feeAndDeclaration-applicantNote">
     <TextAreaInput
+      autoResize
       id="feeAndDeclaration-applicantNote"
       label="Note"
       rows={3}

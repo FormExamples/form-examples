@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -33,6 +33,7 @@
   {#if ss.familyHistoryADHD === 'yes'}
     <Field label="Family history details" inputId="familyHistoryDetails">
       <TextAreaInput
+        autoResize
         id="familyHistoryDetails"
         label="Family history details"
         rows={2}
@@ -43,6 +44,7 @@
 
   <Field label="What support systems do you currently have?" inputId="supportSystems">
     <TextAreaInput
+      autoResize
       id="supportSystems"
       label="Support systems"
       rows={3}
@@ -55,6 +57,7 @@
     inputId="copingStrategies"
   >
     <TextAreaInput
+      autoResize
       id="copingStrategies"
       label="Coping strategies"
       rows={3}
@@ -81,6 +84,7 @@
   {#if ss.previousAssessments === 'yes'}
     <Field label="Previous assessment details" inputId="previousAssessmentDetails">
       <TextAreaInput
+        autoResize
         id="previousAssessmentDetails"
         label="Previous assessment details"
         rows={2}
@@ -108,6 +112,7 @@
   {#if ss.previousDiagnosis === 'yes'}
     <Field label="Previous diagnosis details" inputId="previousDiagnosisDetails">
       <TextAreaInput
+        autoResize
         id="previousDiagnosisDetails"
         label="Previous diagnosis details"
         rows={2}

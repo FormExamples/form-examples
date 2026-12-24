@@ -50,4 +50,19 @@ describe("GanttTable", () => {
         render(Subject, { props: { label: "G", "data-testid": "gt", children: textSnippet("x") } });
         expect(screen.getByTestId("gt")).toBeTruthy();
     });
+
+    test("a blank forwarded name preserves the label and allows a caption to take over", async () => {
+        const { rerender } = render(Subject, {
+            props: {
+                label: "Project",
+                "aria-label": " ",
+                caption: "December",
+                children: textSnippet("Tasks"),
+            },
+        });
+        const table = screen.getByRole("grid", { name: "Project" });
+        await rerender({ label: "  " });
+        expect(table.hasAttribute("aria-label")).toBe(false);
+        expect(screen.getByRole("grid", { name: "December" })).toBe(table);
+    });
 });

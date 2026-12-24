@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const f = assessment.data.functionalImpact;
   const yesNo = [
@@ -26,6 +26,7 @@
   {#if f.drivingStatus === 'ceased-driving'}
     <Field label="Driving concerns" inputId="drivingConcerns">
       <TextAreaInput
+        autoResize
         id="drivingConcerns"
         label="Driving concerns"
         rows={2}
@@ -63,6 +64,7 @@
   {#if f.adlLimitations === 'yes'}
     <Field label="Please describe limitations" inputId="adlDetails">
       <TextAreaInput
+        autoResize
         id="adlDetails"
         label="ADL details"
         rows={2}
@@ -88,7 +90,13 @@
   </Field>
   {#if f.fallsRisk === 'yes'}
     <Field label="Falls details" inputId="fallsDetails">
-      <TextAreaInput id="fallsDetails" label="Falls details" rows={2} bind:value={f.fallsDetails} />
+      <TextAreaInput
+        autoResize
+        id="fallsDetails"
+        label="Falls details"
+        rows={2}
+        bind:value={f.fallsDetails}
+      />
     </Field>
   {/if}
 
@@ -110,6 +118,7 @@
   {#if f.supportNeeds === 'yes'}
     <Field label="Support needs details" inputId="supportDetails">
       <TextAreaInput
+        autoResize
         id="supportDetails"
         label="Support details"
         rows={2}

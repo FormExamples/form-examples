@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { gradePews } from '#lib/engine/pews-grader.js';
   import { totalLabel, gradedBandLabel, escalationBandColor } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -51,6 +51,7 @@
 
   <Field label="Clinical note" inputId="note-clinicalNotes">
     <TextAreaInput
+      autoResize
       id="note-clinicalNotes"
       label="Clinical note"
       rows={4}

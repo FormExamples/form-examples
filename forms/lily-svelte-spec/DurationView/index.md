@@ -13,6 +13,10 @@ contract is `components/duration-view/index.md`.
 ## Usage
 
 ```svelte
+<script lang="ts">
+  import DurationView from "./DurationView.svelte";
+</script>
+
 <DurationView
   label="Length of stay"
   value="3 days 4 hours"

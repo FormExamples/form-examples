@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
   const l = assessment.data.lifestyleFactors;
@@ -52,6 +52,7 @@
 
   <Field label="Travel plans (relevant for malaria prophylaxis interactions)" inputId="travelPlans">
     <TextAreaInput
+      autoResize
       id="travelPlans"
       label="Travel plans"
       rows={3}

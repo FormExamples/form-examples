@@ -40,6 +40,7 @@
     // References:
     //   - CSS Flexbox: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout
 
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -52,14 +53,16 @@
         label?: string;
         children: Snippet;
     } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
+    const named = $derived(accessibleLabel || restProps["aria-labelledby"]?.trim());
 </script>
 
 <!-- BannerBox.svelte -->
 <div
     class={["banner-box", className]}
-    role={label ? "group" : undefined}
-    aria-label={label}
+    role={named ? "group" : undefined}
     {...restProps}
+    aria-label={accessibleLabel}
 >
     {@render children?.()}
 </div>

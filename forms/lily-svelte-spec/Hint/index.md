@@ -36,16 +36,31 @@ Place near the form control. Set a unique `id` and reference it from the input's
 
 ## Usage
 
+The label names the field. Link extra instructions with `aria-describedby`. Use `$props.id()` for an ID that stays unique across instances and stable through hydration.
+
+```svelte
+<script lang="ts">
+  import Hint from "./Hint.svelte";
+  import TextInput from "../TextInput/TextInput.svelte";
+  const hintId = $props.id();
+</script>
+
+<label>Reference <TextInput aria-describedby={hintId} /></label>
+<Hint id={hintId}>Use the number on your receipt</Hint>
+```
+
 ```svelte
 <script lang="ts">
   import Hint from "./Hint.svelte";
 </script>
 
 <Hint id="email-hint">Enter your work email</Hint>
-<input
-  type="email"
-  aria-describedby="email-hint"
-/>
+<label
+  >Work email <input
+    type="email"
+    aria-describedby="email-hint"
+  /></label
+>
 ```
 
 ```svelte
@@ -54,10 +69,12 @@ Place near the form control. Set a unique `id` and reference it from the input's
 </script>
 
 <Hint id="password-hint">Must be at least 8 characters</Hint>
-<input
-  type="password"
-  aria-describedby="password-hint"
-/>
+<label
+  >Password <input
+    type="password"
+    aria-describedby="password-hint"
+  /></label
+>
 ```
 
 ```svelte
@@ -99,10 +116,12 @@ Place near the form control. Set a unique `id` and reference it from the input's
 <Hint id="url-hint">
   Must start with <code>https://</code>
 </Hint>
-<input
-  type="url"
-  aria-describedby="url-hint"
-/>
+<label
+  >Website <input
+    type="url"
+    aria-describedby="url-hint"
+  /></label
+>
 ```
 
 ## Accessibility

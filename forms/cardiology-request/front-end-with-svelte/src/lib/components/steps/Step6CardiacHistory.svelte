@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import { requestStore } from '#lib/stores/result.svelte.js';
 
@@ -41,6 +41,7 @@
 
   <Field label="Current medications" inputId="currentMedications">
     <TextAreaInput
+      autoResize
       id="currentMedications"
       label="Current medications"
       rows={3}

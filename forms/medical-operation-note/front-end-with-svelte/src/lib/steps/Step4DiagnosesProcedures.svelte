@@ -1,9 +1,9 @@
 <script lang="ts">
   import { store } from '#lib/state.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 </script>
 
 <Fieldset legend="Step 4 — Diagnoses and procedures">
@@ -22,6 +22,7 @@
     </Field>
     <Field label="Planned procedure(s)" class="field-span-2">
       <TextAreaInput
+        autoResize
         label="Planned procedure(s)"
         rows={2}
         bind:value={store.data.diagnoses.plannedProcedure}
@@ -34,6 +35,7 @@
       error={store.errors['step-4-procedure-performed']}
     >
       <TextAreaInput
+        autoResize
         id="step-4-procedure-performed"
         label="Procedure(s) actually performed"
         rows={3}
@@ -68,7 +70,12 @@
       </Select>
     </Field>
     <Field label="Indication" class="field-span-2">
-      <TextAreaInput label="Indication" rows={2} bind:value={store.data.diagnoses.indication} />
+      <TextAreaInput
+        autoResize
+        label="Indication"
+        rows={2}
+        bind:value={store.data.diagnoses.indication}
+      />
     </Field>
   </div>
 </Fieldset>

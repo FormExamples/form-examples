@@ -6,14 +6,19 @@ A grouping container that presents related content in a structured format, often
 
 See [components/tile/index.md](../../../components/tile/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
 
-## Svelte usage
+## Usage
+
+Use the tile to group related content. Put the action on a link or button inside the tile.
 
 ```svelte
 <script lang="ts">
   import Tile from "./Tile.svelte";
 </script>
 
-<Tile />
+<Tile label="Orders"
+  ><p>Two orders are ready for collection.</p>
+  <a href="/orders">View orders</a></Tile
+>
 ```
 
 ## Files

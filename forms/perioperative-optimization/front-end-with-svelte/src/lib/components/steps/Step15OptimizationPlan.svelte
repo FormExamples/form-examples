@@ -1,8 +1,8 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { YES_NO_OPTS } from '#lib/config/options.js';
   import { assessmentStore } from '#lib/stores/assessment.svelte.js';
 
@@ -16,6 +16,7 @@
 
   <Field label="Anaemia plan" inputId="plan-planAnaemia">
     <TextAreaInput
+      autoResize
       id="plan-planAnaemia"
       label="Anaemia plan"
       rows={2}
@@ -36,6 +37,7 @@
   </Field>
   <Field label="Glycaemic control plan" inputId="plan-planGlycaemicControl">
     <TextAreaInput
+      autoResize
       id="plan-planGlycaemicControl"
       label="Glycaemic control plan"
       rows={2}
@@ -56,6 +58,7 @@
   </Field>
   <Field label="Smoking plan" inputId="plan-planSmoking">
     <TextAreaInput
+      autoResize
       id="plan-planSmoking"
       label="Smoking plan"
       rows={2}
@@ -76,6 +79,7 @@
   </Field>
   <Field label="Alcohol plan" inputId="plan-planAlcohol">
     <TextAreaInput
+      autoResize
       id="plan-planAlcohol"
       label="Alcohol plan"
       rows={2}
@@ -96,6 +100,7 @@
   </Field>
   <Field label="Nutrition plan" inputId="plan-planNutrition">
     <TextAreaInput
+      autoResize
       id="plan-planNutrition"
       label="Nutrition plan"
       rows={2}
@@ -116,6 +121,7 @@
   </Field>
   <Field label="Physical fitness plan" inputId="plan-planPhysicalFitness">
     <TextAreaInput
+      autoResize
       id="plan-planPhysicalFitness"
       label="Physical fitness plan"
       rows={2}
@@ -136,6 +142,7 @@
   </Field>
   <Field label="Medication plan" inputId="plan-planMedication">
     <TextAreaInput
+      autoResize
       id="plan-planMedication"
       label="Medication plan"
       rows={2}
@@ -156,6 +163,7 @@
   </Field>
   <Field label="Cardiorespiratory plan" inputId="plan-planCardiorespiratory">
     <TextAreaInput
+      autoResize
       id="plan-planCardiorespiratory"
       label="Cardiorespiratory plan"
       rows={2}
@@ -213,6 +221,12 @@
     />
   </Field>
   <Field label="Plan notes" inputId="plan-planNotes">
-    <TextAreaInput id="plan-planNotes" label="Plan notes" rows={3} bind:value={d.plan.planNotes} />
+    <TextAreaInput
+      autoResize
+      id="plan-planNotes"
+      label="Plan notes"
+      rows={3}
+      bind:value={d.plan.planNotes}
+    />
   </Field>
 </Fieldset>

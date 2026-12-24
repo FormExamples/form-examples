@@ -13,25 +13,52 @@ NestBackButton is a button that moves a nest navigation one level back. Returns 
 ## Props
 
 - `label`: string (optional) -- accessible name when the visible words do not say where it goes, such as "Back to all departments"
-- `children`: slot (required) -- the visible words, usually the name of the level above
+- `children`: Snippet (required) -- the visible words, usually the name of the level above
 - `...restProps`: unknown -- additional attributes spread onto the `<button>`
 
 ## Usage
 
-```html
-<NestNav label="Departments">
+Place the back button first so keyboard users can return immediately. You can cancel a return in `onclick` with `event.preventDefault()`. Keep an accessible way back available whenever you disable the button.
+
+```svelte
+<script lang="ts">
+  import NestNav from "../NestNav/NestNav.svelte";
+  import NestButton from "../NestButton/NestButton.svelte";
+  import NestBackButton from "./NestBackButton.svelte";
+  import NestList from "../NestList/NestList.svelte";
+  import NestListItem from "../NestListItem/NestListItem.svelte";
+  let path = $state<string[]>(["books"]);
+  let locked = $state(true);
+</script>
+
+<label
+  ><input
+    type="checkbox"
+    bind:checked={locked}
+  /> Keep this level open</label
+>
+<NestNav
+  label="Departments"
+  bind:path
+>
   <NestList>
-    <NestListItem><a href="/gift-cards">Gift cards</a></NestListItem>
-    <NestListItem value="electronics">
-      <NestButton>Electronics</NestButton>
-      <NestList label="Electronics">
-        <NestListItem><NestBackButton>All departments</NestBackButton></NestListItem>
-        <NestListItem><a href="/electronics">All electronics</a></NestListItem>
-        <NestListItem><a href="/electronics/cameras">Cameras</a></NestListItem>
+    <NestListItem><a href="/gifts">Gifts</a></NestListItem>
+    <NestListItem value="books">
+      <NestButton>Books</NestButton>
+      <NestList label="Books">
+        <NestListItem
+          ><NestBackButton
+            onclick={(event) => {
+              if (locked) event.preventDefault();
+            }}>All departments</NestBackButton
+          ></NestListItem
+        >
+        <NestListItem><a href="/books/fiction">Fiction</a></NestListItem>
       </NestList>
     </NestListItem>
   </NestList>
 </NestNav>
+<output>{path.join(" / ") || "Home"}</output>
 ```
 
 ## Keyboard Interactions

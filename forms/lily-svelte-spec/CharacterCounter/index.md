@@ -33,15 +33,36 @@ Pass `count={text.length}` from the parent and optionally `max`. The component a
 
 ## Props
 
-| Prop           | Type      | Default     | Description                                                    |
-| -------------- | --------- | ----------- | -------------------------------------------------------------- |
-| `class`        | `string`  | `""`        | CSS class name appended to the base class.                     |
-| `count`        | `number`  | `0`         | Current character count.                                       |
-| `max`          | `number`  | `undefined` | Optional maximum used to compute `remaining` and `over-limit`. |
-| `label`        | `string`  | `undefined` | `aria-label` context (e.g. "Characters").                      |
-| `...restProps` | `unknown` | —           | Additional attributes spread onto the `<span>`.                |
+| Prop            | Type       | Default     | Description                                                       |
+| --------------- | ---------- | ----------- | ----------------------------------------------------------------- |
+| `class`         | `string`   | `""`        | CSS class name appended to the base class.                        |
+| `count`         | `number`   | `0`         | Current character count.                                          |
+| `max`           | `number`   | `undefined` | Optional maximum used to compute `remaining` and `over-limit`.    |
+| `label`         | `string`   | `undefined` | `aria-label` context (e.g. "Characters").                         |
+| `threshold`     | `number`   | `undefined` | Minimum count for an announcement.                                |
+| `announceDelay` | `number`   | `1000`      | Pause in milliseconds before announcing a changed count.          |
+| `format`        | `function` | `undefined` | Build localized text from `count`, `max`, `remaining` and `over`. |
+| `...restProps`  | `unknown`  | —           | Additional attributes spread onto the `<span>`.                   |
 
 ## Usage
+
+The visible count changes with each edit. Set `announceDelay` to zero for immediate status updates. Set `threshold` to keep the status empty until the user approaches the limit. Deleting text below the threshold clears the old announcement immediately.
+
+```svelte
+<script lang="ts">
+  import CharacterCounter from "./CharacterCounter.svelte";
+  let title = $state("");
+</script>
+
+<label>Title <input bind:value={title} /></label>
+<CharacterCounter
+  count={title.length}
+  max={10}
+  threshold={8}
+  label="Title characters"
+  announceDelay={200}
+/>
+```
 
 ```svelte
 <script lang="ts">
@@ -50,9 +71,11 @@ Pass `count={text.length}` from the parent and optionally `max`. The component a
   let text = $state("");
 </script>
 
-<textarea
-  bind:value={text}
-  maxlength={280}></textarea>
+<label
+  >Message <textarea
+    bind:value={text}
+    maxlength={280}></textarea></label
+>
 <CharacterCounter
   count={text.length}
   max={280}
@@ -67,10 +90,12 @@ Pass `count={text.length}` from the parent and optionally `max`. The component a
   let text = $state("");
 </script>
 
-<input
-  type="text"
-  bind:value={text}
-/>
+<label
+  >Notes <input
+    type="text"
+    bind:value={text}
+  /></label
+>
 <CharacterCounter
   count={text.length}
   label="Characters typed"

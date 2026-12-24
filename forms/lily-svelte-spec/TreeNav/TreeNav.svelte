@@ -64,14 +64,19 @@
     } & Omit<SvelteHTMLElements["nav"], "label" | "children"> = $props();
 
     $effect(() =>
-        warnMissingName("TreeNav", label, restProps["aria-label"], restProps["aria-labelledby"]),
+        warnMissingName(
+            "TreeNav",
+            label?.trim(),
+            restProps["aria-label"]?.trim(),
+            restProps["aria-labelledby"]?.trim(),
+        ),
     );
 </script>
 
 <!-- TreeNav.svelte -->
 <nav
     class={["tree-nav", className]}
-    aria-label={label}
+    aria-label={label?.trim() ? label : undefined}
     {...restProps}
 >
     {@render children?.()}

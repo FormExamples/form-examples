@@ -9,7 +9,11 @@ See [components/tool-call-name/index.md](../../../components/tool-call-name/inde
 ## Usage
 
 ```svelte
-<ToolCallName>…</ToolCallName>
+<script lang="ts">
+  import ToolCallName from "./ToolCallName.svelte";
+</script>
+
+<ToolCallName>Find a library</ToolCallName>
 ```
 
 ## Contract

@@ -1,10 +1,10 @@
 <script lang="ts">
   import { store } from '#lib/state.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 </script>
 
 <Fieldset legend="Step 10 — Safety, counts, EBL and complications">
@@ -81,6 +81,7 @@
     </Field>
     <Field label="Count discrepancy resolution" class="field-span-2">
       <TextAreaInput
+        autoResize
         label="Count discrepancy resolution"
         rows={2}
         bind:value={store.data.safety.countDiscrepancyResolution}
@@ -153,6 +154,7 @@
     <div class="field-grid">
       <Field label="Description" class="field-span-2">
         <TextAreaInput
+          autoResize
           label="Description"
           rows={2}
           bind:value={store.data.safety.complicationDescription}

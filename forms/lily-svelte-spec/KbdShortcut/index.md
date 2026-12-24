@@ -13,7 +13,10 @@ See [components/kbd-shortcut/index.md](../../../components/kbd-shortcut/index.md
   import KbdShortcut from "./KbdShortcut.svelte";
 </script>
 
-<KbdShortcut />
+<KbdShortcut
+  keys={["Ctrl", "Z"]}
+  label="Control Z"
+/>
 ```
 
 ## Several shortcuts for one action
@@ -23,6 +26,10 @@ alternative and join them with your own text, such as "or", translated with the 
 element: its keys or its `label` would read as one long chord. Each alternative keeps its own `label`.
 
 ```svelte
+<script lang="ts">
+  import KbdShortcut from "./KbdShortcut.svelte";
+</script>
+
 <KbdShortcut
   keys={["Ctrl", "Y"]}
   label="Control Y"

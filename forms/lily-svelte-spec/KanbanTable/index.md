@@ -41,7 +41,7 @@ Import the compound components, compose them with a `KanbanTableHead` for the wo
 
 ## Usage
 
-### Basic Kanban board with Head, Body, Row, Col, Data
+### Basic Kanban board with headers, rows and cells
 
 ```svelte
 <script lang="ts">
@@ -50,7 +50,6 @@ Import the compound components, compose them with a `KanbanTableHead` for the wo
   import KanbanTableBody from "../KanbanTableBody/KanbanTableBody.svelte";
   import KanbanTableRow from "../KanbanTableRow/KanbanTableRow.svelte";
   import KanbanTableTD from "../KanbanTableTD/KanbanTableTD.svelte";
-  import KanbanTableTD from "../KanbanTableTD/KanbanTableTD.svelte";
 </script>
 
 <KanbanTable
@@ -58,9 +57,9 @@ Import the compound components, compose them with a `KanbanTableHead` for the wo
   caption="Sprint 5"
 >
   <colgroup>
-    <KanbanTableTD span={1} />
-    <KanbanTableTD span={1} />
-    <KanbanTableTD span={1} />
+    <col span={1} />
+    <col span={1} />
+    <col span={1} />
   </colgroup>
   <KanbanTableHead>
     <KanbanTableRow>
@@ -218,13 +217,17 @@ Import the compound components, compose them with a `KanbanTableHead` for the wo
 </KanbanTable>
 ```
 
+## Keyboard navigation
+
+Arrow keys move focus between visible cells. Home and End move within the row. Control + Home and Control + End move to the first and last cells in the grid. Enter or F2 focuses the first available control in a cell. Escape returns focus to the cell.
+
+Call `event.preventDefault()` in a cell or table `onkeydown` handler to reserve one key. Set `data-consumer-keys` on the table when your application manages both navigation and tab stops.
+
 ## Accessibility
 
 - `role="grid"` identifies the `<table>` as an interactive grid widget.
 - `aria-label` provides the accessible name of the board.
-- Consumers are responsible for wiring grid keyboard navigation (arrow keys, Home, End) between active cells via the `active` prop on `KanbanTableTD` (roving tabindex).
 - Screen readers announce column headers (`<th scope="col">`) for each workflow stage.
-- Compliant with WCAG 2.2 AAA when focus indicators and colour contrast are provided by the consumer.
 
 ## Related components
 
@@ -232,7 +235,7 @@ Import the compound components, compose them with a `KanbanTableHead` for the wo
 - `KanbanTableBody` — the `<tbody>` section for task rows.
 - `KanbanTableFoot` — the `<tfoot>` section for totals or actions.
 - `KanbanTableRow` — a `<tr>` row within Head/Body/Foot.
-- `KanbanTableTD` — a `<th scope="col">` column header cell inside `<thead><tr>`.
+- `KanbanTableTH` — a `<th scope="col">` column header cell inside `<thead><tr>`.
 - `KanbanTableTD` — a `<td>` cell with `role="gridcell"` and roving tabindex.
 - `DataTable` — for displaying tabular data.
 - `GanttTable` — for schedule visualization.

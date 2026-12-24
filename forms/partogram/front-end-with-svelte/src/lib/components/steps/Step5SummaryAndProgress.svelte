@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateGrade } from '#lib/engine/partogram-grader.js';
   import { progressLabel, progressColor, priorityColor, priorityLabel } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
 
   const grade = $derived(calculateGrade(assessment.data));
   const fmtCm = (v: number | null) => (v === null ? '—' : `${v.toFixed(1)} cm`);

@@ -3,7 +3,7 @@
     //
     // A headless `<ul>` that hosts a live-feedback list of validation rules.
     // Each child is typically a `ValidationListItem`. The list applies a
-    // REQUIRED `aria-label` and `aria-live={live}` so that status changes
+    // REQUIRED `aria-label` and `aria-live={live}` so that text changes
     // on its descendants are announced unobtrusively by screen readers.
     //
     // Props:
@@ -18,7 +18,7 @@
     // Accessibility:
     //   - <ul> conveys list semantics
     //   - aria-label names the list
-    //   - aria-live={live} announces dynamic changes
+    //   - aria-live={live} covers changes to the text of the rules
     //
     // Internationalization:
     //   - label is consumer-supplied
@@ -28,6 +28,7 @@
     //   - label is REQUIRED
     //   - aria-live={live} is the headless contract
 
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -58,10 +59,10 @@
 <!-- ValidationList.svelte -->
 <ul
     class={["validation-list", className]}
-    aria-label={label}
     aria-live={live}
     aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
     {...restProps}
+    aria-label={resolveLabel(label, restProps["aria-label"])}
 >
     {@render children?.()}
 </ul>

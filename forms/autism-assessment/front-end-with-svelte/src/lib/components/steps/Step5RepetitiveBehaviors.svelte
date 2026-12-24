@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -42,6 +42,7 @@
 
   <Field label="Describe any special or intense interests" inputId="specialInterests">
     <TextAreaInput
+      autoResize
       id="specialInterests"
       label="Special interests"
       rows={3}
@@ -70,6 +71,7 @@
   {#if rb.repetitiveMovements === 'yes'}
     <Field label="Describe the repetitive movements" inputId="repetitiveMovementsDetails">
       <TextAreaInput
+        autoResize
         id="repetitiveMovementsDetails"
         label="Repetitive movement details"
         rows={3}

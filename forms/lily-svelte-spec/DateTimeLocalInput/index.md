@@ -15,6 +15,8 @@ The value follows the canonical `YYYY-MM-DDThh:mm` format used by the platform. 
 - Forwards `min`, `max`, `required`, and `disabled` to the native input.
 - Spreads `restProps` onto the `<input>` for escape-hatch attributes (`name`, `id`, `data-*`, event handlers, etc.).
 
+A form reset restores the initial `value` and updates `bind:value`. Supply `defaultValue` to choose a different reset value. Cancelling the reset preserves edits. The local date and time stay together, with no time zone conversion.
+
 ## When to use it
 
 - Scheduling interfaces, appointment booking, event creation forms.
@@ -45,16 +47,16 @@ Import the component and bind a string value in `YYYY-MM-DDThh:mm` format.
 
 ## Props
 
-| Prop       | Type      | Default     | Description                                       |
-| ---------- | --------- | ----------- | ------------------------------------------------- |
-| `class`    | `string`  | `""`        | CSS class name appended to the base class.        |
-| `label`    | `string`  | required    | Accessible name applied via `aria-label`.         |
-| `value`    | `string`  | `""`        | Bindable datetime string (`YYYY-MM-DDThh:mm`).    |
-| `min`      | `string`  | `undefined` | Minimum allowed datetime.                         |
-| `max`      | `string`  | `undefined` | Maximum allowed datetime.                         |
-| `required` | `boolean` | `false`     | Whether the input is required.                    |
-| `disabled` | `boolean` | `false`     | Whether the input is disabled.                    |
-| `...rest`  | `unknown` | —           | Additional HTML attributes spread onto the input. |
+| Prop       | Type      | Default                                            | Description                                       |
+| ---------- | --------- | -------------------------------------------------- | ------------------------------------------------- |
+| `class`    | `string`  | `""`                                               | CSS class name appended to the base class.        |
+| `label`    | `string`  | optional with a visible label or `aria-labelledby` | Accessible name applied via `aria-label`.         |
+| `value`    | `string`  | `""`                                               | Bindable datetime string (`YYYY-MM-DDThh:mm`).    |
+| `min`      | `string`  | `undefined`                                        | Minimum allowed datetime.                         |
+| `max`      | `string`  | `undefined`                                        | Maximum allowed datetime.                         |
+| `required` | `boolean` | `false`                                            | Whether the input is required.                    |
+| `disabled` | `boolean` | `false`                                            | Whether the input is disabled.                    |
+| `...rest`  | `unknown` | —                                                  | Additional HTML attributes spread onto the input. |
 
 ## Usage
 
@@ -126,6 +128,11 @@ Import the component and bind a string value in `YYYY-MM-DDThh:mm` format.
 ### 5. With name and custom class
 
 ```svelte
+<script lang="ts">
+  import DateTimeLocalInput from "./DateTimeLocalInput.svelte";
+  let deadline = $state("");
+</script>
+
 <DateTimeLocalInput
   label="Deadline"
   bind:value={deadline}

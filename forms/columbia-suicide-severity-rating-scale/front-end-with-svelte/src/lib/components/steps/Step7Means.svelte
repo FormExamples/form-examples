@@ -2,9 +2,9 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateCssrsGrade } from '#lib/engine/cssrs-grader.js';
   import { riskTierDisplay, riskTierColor } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const m = assessment.data.means;
@@ -32,6 +32,7 @@
 
   <Field label="Protective factors" inputId="means-protectiveFactors">
     <TextAreaInput
+      autoResize
       id="means-protectiveFactors"
       label="Protective factors"
       rows={3}

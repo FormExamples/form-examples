@@ -1,10 +1,9 @@
 <script lang="ts">
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { store } from '#lib/stores/card.svelte.js';
 </script>
 
-<fieldset class="fieldset">
-  <legend class="fieldset-legend">3. Referral details</legend>
-
+<Fieldset legend="3. Referral details">
   <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
     <div class="field">
       <label class="label" for="referral-source">Referral source</label>
@@ -101,4 +100,4 @@
       /> No
     </label>
   </fieldset>
-</fieldset>
+</Fieldset>

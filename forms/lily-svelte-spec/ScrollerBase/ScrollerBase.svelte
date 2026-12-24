@@ -41,7 +41,7 @@
     //   - Reuters Graphics Scroller (the inspiration): https://github.com/reuters-graphics/graphics-components
 
     import type { SvelteHTMLElements } from "svelte/elements";
-    import type { Snippet } from "svelte";
+    import { untrack, type Snippet } from "svelte";
 
     let {
         class: className = "",
@@ -68,14 +68,17 @@
         const root = scrollerEl;
         if (!root || typeof IntersectionObserver === "undefined") return;
 
-        const steps = Array.from(root.children) as HTMLElement[];
+        if (!onIndexChange) return;
+        let active = true;
         const triggerFromTop = `${(offset * 100).toFixed(2)}%`;
 
         const observer = new IntersectionObserver(
             (entries) => {
+                if (!active) return;
+                const steps = Array.from(root.children);
                 for (const entry of entries) {
                     if (entry.isIntersecting) {
-                        const idx = steps.indexOf(entry.target as HTMLElement);
+                        const idx = steps.indexOf(entry.target);
                         if (idx !== -1) onIndexChange?.(idx);
                     }
                 }
@@ -85,21 +88,60 @@
                 threshold: 0,
             },
         );
-        for (const step of steps) observer.observe(step);
+        // The same step may be moved by a keyed each block. Resolve its
+        // index at delivery time and observe only direct child elements.
+        for (const step of root.children) observer.observe(step);
+        const changes = new MutationObserver((records) => {
+            for (const record of records) {
+                for (const node of record.removedNodes) {
+                    if (node.nodeType === Node.ELEMENT_NODE) observer.unobserve(node as Element);
+                }
+                for (const node of record.addedNodes) {
+                    if (node.nodeType === Node.ELEMENT_NODE && node.parentElement === root)
+                        observer.observe(node as Element);
+                }
+            }
+        });
+        changes.observe(root, { childList: true });
+        return () => {
+            active = false;
+            changes.disconnect();
+            observer.disconnect();
+        };
+    });
 
+    // Progress only needs geometry, even without IntersectionObserver.
+    $effect(() => {
+        const root = scrollerEl;
+        const report = onProgressChange;
+        if (!root || !report) return;
+        let active = true;
         const onScroll = () => {
+            if (!active) return;
             const rect = root.getBoundingClientRect();
             const winH = window.innerHeight || 1;
             const total = rect.height + winH;
             const passed = winH - rect.top;
             const progress = Math.max(0, Math.min(1, passed / total));
-            onProgressChange?.(progress);
+            report(progress);
         };
+        // Step content can change the block height without a window resize.
+        // With only intersection support, refresh on viewport entry and exit.
+        const size =
+            typeof ResizeObserver !== "undefined"
+                ? new ResizeObserver(onScroll)
+                : !onIndexChange && typeof IntersectionObserver !== "undefined"
+                  ? new IntersectionObserver(onScroll)
+                  : undefined;
+        size?.observe(root);
         window.addEventListener("scroll", onScroll, { passive: true });
-        onScroll();
+        window.addEventListener("resize", onScroll);
+        untrack(onScroll);
 
         return () => {
-            observer.disconnect();
+            active = false;
+            size?.disconnect();
+            window.removeEventListener("resize", onScroll);
             window.removeEventListener("scroll", onScroll);
         };
     });

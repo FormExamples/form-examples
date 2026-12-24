@@ -6,14 +6,18 @@ A box area that looks like a laptop computer.
 
 See [components/mockup-laptop/index.md](../../../components/mockup-laptop/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
 
-## Svelte usage
+## Usage
+
+The frame and its contents form one image. Describe the preview in `label` and keep interactive controls outside the frame.
 
 ```svelte
 <script lang="ts">
   import MockupLaptop from "./MockupLaptop.svelte";
 </script>
 
-<MockupLaptop />
+<MockupLaptop label="Course overview with three lessons"
+  ><span>Course overview with three lessons</span></MockupLaptop
+>
 ```
 
 ## Files

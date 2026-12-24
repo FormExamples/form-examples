@@ -11,7 +11,7 @@
     // Props:
     //   className — string, optional. CSS class name.
     //   value — string, default "". Current text value; bindable.
-    //   label — string, required. Accessible name for the editable control.
+    //   label — string, optional with a visible label. Accessible name for the editable control.
     //   inputId — string, optional. Put on the inner control, so a <label for> (Field's inputId) names it; label is then
     //     optional, and an empty label renders no aria-label (tasks.md P85-T24).
     //   editing — boolean, default false. Whether the component is in edit mode; bindable.
@@ -49,7 +49,9 @@
     // References:
     //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
+    import { compositeAria } from "../Field/composite-aria";
     import type { SvelteHTMLElements } from "svelte/elements";
+    import { syncIsolatedReset } from "../Form/isolated-reset";
     import { tick } from "svelte";
     import { warnMissingName } from "../dev-warning";
 
@@ -69,13 +71,15 @@
         label?: string;
         /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
         inputId?: string;
-        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby: aria-labelledby passed through the rest props lands on the root, which names nothing a screen reader stops on (tasks.md P85-T24). */
+        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby. Takes precedence over the forwarded name (tasks.md P85-T24). */
         labelledBy?: string;
         /** Whether the component is in edit mode. Bindable. */
         editing?: boolean;
         /** Whether editing is disabled. */
         disabled?: boolean;
     } & Omit<SvelteHTMLElements["div"], "value" | "label" | "editing" | "disabled"> = $props();
+
+    const aria = $derived(compositeAria(restProps, { label, inputId, labelledBy }));
 
     $effect(() =>
         warnMissingName(
@@ -91,14 +95,16 @@
     const uid = $props.id();
     // The button's name starts with its own value, so a visible label named by labelledBy is added to it, not put in its place.
     const buttonId = `editable-${uid}`;
+    const fieldLabel = $derived(aria.name["aria-label"]);
+    const fieldLabelledBy = $derived(aria.name["aria-labelledby"]);
 
-    let draft = $state(value);
+    let draft = $derived(editing ? value : "");
     let input: HTMLInputElement | undefined = $state();
     let button: HTMLButtonElement | undefined = $state();
 
     // The element that had focus is removed by the switch, so focus follows the user to the element that replaces it.
-    async function startEditing() {
-        if (disabled) return;
+    async function startEditing(event: MouseEvent) {
+        if (event.defaultPrevented || disabled || button?.matches(":disabled")) return;
         draft = value;
         editing = true;
         await tick();
@@ -122,6 +128,14 @@
     }
 
     function onkeydown(event: KeyboardEvent) {
+        if (
+            disabled ||
+            input?.matches(":disabled") ||
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.keyCode === 229
+        )
+            return;
         if (event.key === "Enter") {
             event.preventDefault();
             confirm();
@@ -136,6 +150,7 @@
 <div
     class={["editable", className]}
     {...restProps}
+    {...aria.wrapper}
 >
     {#if editing}
         <input
@@ -143,9 +158,11 @@
             class="editable-input"
             type="text"
             id={inputId}
-            aria-labelledby={labelledBy}
-            aria-label={label || undefined}
+            {...aria.control}
             bind:value={draft}
+            defaultValue={value}
+            use:syncIsolatedReset={(field) => (draft = field.value)}
+            {disabled}
             {onkeydown}
         />
     {:else}
@@ -153,9 +170,10 @@
             bind:this={button}
             class="editable-button"
             type="button"
-            id={value || labelledBy ? buttonId : (inputId ?? buttonId)}
-            aria-labelledby={labelledBy ? `${buttonId} ${labelledBy}` : undefined}
-            aria-label={label ? (value ? `${value}, ${label}` : label) : undefined}
+            id={value || fieldLabelledBy ? buttonId : (inputId ?? buttonId)}
+            aria-labelledby={fieldLabelledBy ? `${buttonId} ${fieldLabelledBy}` : undefined}
+            aria-describedby={aria.control["aria-describedby"]}
+            aria-label={fieldLabel ? (value ? `${value}, ${fieldLabel}` : fieldLabel) : undefined}
             {disabled}
             onclick={startEditing}
         >

@@ -36,13 +36,15 @@
       if (!field) return;
       field.addEventListener('keydown', function(event) {
         // Enter during an IME composition confirms the composition.
-        if (event.key !== 'Enter' || event.isComposing) return;
-        var text = field.value.trim();
+        if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229 || event.defaultPrevented) return;
+        if (field.readOnly || field.matches(':disabled')) return;
+        var draft = field.value;
+        var text = draft.trim();
         if (!text) return;
         event.preventDefault();
         // Cancelable: a listener that calls preventDefault() rejects the tag and the field keeps the text (tasks.md P96-T16).
         var accepted = root.dispatchEvent(new CustomEvent('tag-input-div-add', { bubbles: true, cancelable: true, detail: { value: text } }));
-        if (accepted) field.value = '';
+        if (accepted && field.value === draft) field.value = '';
       });
     });
   })();

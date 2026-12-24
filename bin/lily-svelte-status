@@ -88,7 +88,8 @@ def classify(slug: str) -> tuple[str, str]:
             p.read_text(errors="ignore")
             for p in (form_dir / "src").rglob("*.svelte")
         )
-    if ui_dir.is_dir():
+    # A form with no ui/ directory has no component of its own: all are Lily's.
+    if ui_dir.is_dir() or uses_lily_pkg:
         names = {p.name for p in ui_dir.glob("*.svelte")}
         for n in CANONICAL_UI:
             stem = n[:-len(".svelte")]

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -96,6 +96,7 @@
   {#if l.usesLightTherapyBox === 'yes'}
     <Field label="Light therapy details" inputId="lightTherapyDetails">
       <TextAreaInput
+        autoResize
         id="lightTherapyDetails"
         label="Light therapy details"
         rows={2}

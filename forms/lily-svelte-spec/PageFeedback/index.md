@@ -16,33 +16,37 @@ PageFeedback is a short question asking whether the page was useful, with yes an
 - `yesLabel`: string (required) -- the yes button's text, such as "Yes"
 - `noLabel`: string (required) -- the no button's text, such as "No"
 - `answer`: `"yes"` | `"no"` | undefined (bindable) -- the answer given; set it and the matching response is shown
-- `onAnswer`: callback (optional) -- called with `"yes"` or `"no"`. Web Components, HTML, Nunjucks and Alpine: an `answer` event. Angular: the `answerChange` output. Blazor: `AnswerChanged`
-- `children`: slot (required) -- the question, such as "Is this page useful?"
-- `yesResponse`: slot (optional) -- shown, and focused, after "yes": a thank-you. Web Components: a child with the `yes-response` attribute. Angular: `[yesResponse]`. Nunjucks: `yesResponseHtml`
-- `noResponse`: slot (optional) -- shown, and focused, after "no": a thank-you and, if wanted, a short form asking what was wrong. Web Components: a child with `no-response`. Angular: `[noResponse]`. Nunjucks: `noResponseHtml`
+- `onAnswer`: callback (optional) -- called with `"yes"` or `"no"`
+- `children`: Snippet (required) -- the question, such as "Is this page useful?"
+- `yesResponse`: Snippet (optional) -- shown, and focused, after "yes": a thank-you
+- `noResponse`: Snippet (optional) -- shown, and focused, after "no": a thank-you and, if wanted, a short form asking what was wrong
 - `...restProps`: unknown -- additional attributes spread onto the `<section>`
 
 ## Usage
 
+Each question accepts one answer. Set `answer` to `undefined` to ask again. Use `onAnswer` to record the response. The selected response receives focus after rendering unless your callback has moved it elsewhere.
+
 ```svelte
+<script lang="ts">
+  import PageFeedback from "./PageFeedback.svelte";
+  let answer = $state<"yes" | "no">();
+</script>
+
 <PageFeedback
   label="Page feedback"
   yesLabel="Yes"
   noLabel="No"
-  onAnswer={(answer) => record(page, answer)}
+  bind:answer
 >
-  <h2>Is this page useful?</h2>
+  <h2>Was this guide useful?</h2>
   {#snippet yesResponse()}<p>Thank you for your feedback.</p>{/snippet}
-  {#snippet noResponse()}
-    <p>Thank you. What was wrong with this page?</p>
-    <form
-      method="post"
-      action="/feedback"
-    >
-      …
-    </form>
-  {/snippet}
+  {#snippet noResponse()}<p>Thank you for letting us know.</p>
+    <a href="/contact">Contact the team</a>{/snippet}
 </PageFeedback>
+{#if answer}<button
+    type="button"
+    onclick={() => (answer = undefined)}>Change answer</button
+  >{/if}
 ```
 
 ## Keyboard Interactions

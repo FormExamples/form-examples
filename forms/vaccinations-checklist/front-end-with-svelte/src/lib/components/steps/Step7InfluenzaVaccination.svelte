@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const f = assessment.data.influenzaVaccination;
   const yesNo = [
@@ -139,6 +139,7 @@
   {#if f.fluAdverseReaction === 'yes'}
     <Field label="Adverse reaction details" inputId="fluAdverseDetails">
       <TextAreaInput
+        autoResize
         id="fluAdverseDetails"
         label="Adverse reaction details"
         rows={2}
@@ -148,7 +149,7 @@
   {/if}
 
   <Field label="Notes" inputId="fluNotes">
-    <TextAreaInput id="fluNotes" label="Notes" rows={2} bind:value={f.notes} />
+    <TextAreaInput autoResize id="fluNotes" label="Notes" rows={2} bind:value={f.notes} />
   </Field>
 </Fieldset>
 

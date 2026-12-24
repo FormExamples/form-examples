@@ -229,14 +229,23 @@ contract.** `@lilydesignsystem/svelte-headless` is in every form's
 `package.json` `dependencies`, and most of the catalogue components a form
 uses are imported directly from it:
 
-- **`src/lib/components/ui/<Name>.svelte` only still exists locally when it
-  genuinely diverges from the published package** — a deliberate behavioural
-  or styling difference this repo needs (`Form.svelte`'s `novalidate`,
-  `NumberInput.svelte`'s `null` default, `Fieldset.svelte`'s
-  extra class hook — see [`lily-svelte-version.md`](lily-svelte-version.md)
-  for the full list and why). Everywhere else, code imports the component
-  by name: `import { Button, TextInput } from
-  "@lilydesignsystem/svelte-headless";` — no local file, no per-form copy.
+- **`src/lib/components/ui/<Name>.svelte` exists only for a component of the
+  form's own**, or for `NumberInput.svelte`, whose value may be `null` (an
+  unanswered number) where Lily's may not. Everything else comes from the
+  package: `import { Button, TextInput } from
+  "@lilydesignsystem/svelte-headless"`, or one component by its own path,
+  `import Fieldset from "@lilydesignsystem/svelte-headless/Fieldset"`. Do not
+  copy a Lily component into a form: `bin/svelte-lily-components --check --all`
+  fails in CI if you do.
+- **What the page adds to Lily's components:** `novalidate` on `Form`,
+  `aria-current` beside `current` on `StepListItem`, and `autoResize` on
+  `TextAreaInput`.
+- **A list of small records (allergies, medicines) uses `RecordList.svelte`**,
+  which adds and changes one record at a time in Lily's record editor
+  (`@lilydesignsystem/svelte-record-editor`). Give it a table of fields; see any
+  `MedicationEntry.svelte`. The file is copied from `etc/svelte-record-list/` by
+  `bin/svelte-lily-record-editor`: change it there. A list of plain text stays a
+  list of inputs.
 - **The four picker helpers and `PickerBar` are pnpm dependencies too.**
   See the Theming section below and
   [`lily-svelte-helpers-version.md`](lily-svelte-helpers-version.md).
@@ -258,16 +267,15 @@ real dependency.
 
 ## 3. Component vocabulary (Lily contract)
 
-The local `src/lib/components/ui/` directory contains one Svelte component
-per Lily class. Required components per form (subset of the full Lily
-catalogue — every form picks the components it needs):
+The Lily components the forms use, from `@lilydesignsystem/svelte-headless`
+unless §2 says otherwise (every form picks the ones it needs):
 
 ### Form structure
 
 | Concept           | Component name        | Emits                                                                                         |
 | ----------------- | --------------------- | --------------------------------------------------------------------------------------------- |
 | Form root         | `Form.svelte`         | `<form class="form">`                                                                         |
-| Grouped fields    | `Fieldset.svelte`     | `<fieldset class="fieldset"><legend class="fieldset-legend">…</legend>…</fieldset>`           |
+| Grouped fields    | `Fieldset.svelte`     | `<fieldset class="fieldset"><legend>…</legend>…</fieldset>`           |
 | Single field      | Lily `Field` (`@lilydesignsystem/svelte-headless/Field`) | `<div class="field"><label class="field-label">…</label><p class="field-description">…</p><slot/><p class="field-error"/></div>` |
 | Hint              | `Hint.svelte`         | `<span class="hint">`                                                                         |
 | Page-level errors | `ErrorSummary.svelte` | `<div class="error-summary" role="alert">`                                                    |
@@ -361,13 +369,10 @@ header and footer included, scrolls with the content:
 ```svelte
 <script lang="ts">
   import { assessment } from '$lib/stores/assessment.svelte';
-  import Form from '$lib/components/ui/Form.svelte';
-  import Progress from '$lib/components/ui/Progress.svelte';
-  import StepList from '$lib/components/ui/StepList.svelte';
-  import StepListItem from '$lib/components/ui/StepListItem.svelte';
-  import ErrorSummary from '$lib/components/ui/ErrorSummary.svelte';
-  import Button from '$lib/components/ui/Button.svelte';
-  import Panel from '$lib/components/ui/Panel.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary, Panel, Progress } from '@lilydesignsystem/svelte-headless';
   // …step imports…
 </script>
 

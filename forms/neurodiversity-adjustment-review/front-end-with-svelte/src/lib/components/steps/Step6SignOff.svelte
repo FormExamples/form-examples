@@ -1,8 +1,8 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { resultStore } from '#lib/stores/result.svelte.js';
 
   const d = resultStore.data;
@@ -28,6 +28,7 @@
   {#if d.escalated}
     <Field label="Escalation detail" inputId="escalationDetail">
       <TextAreaInput
+        autoResize
         id="escalationDetail"
         label="Escalation detail"
         rows={3}
@@ -46,6 +47,7 @@
 
   <Field label="Notes" inputId="notes" description="Free-text notes accompanying the review.">
     <TextAreaInput
+      autoResize
       id="notes"
       aria-describedby="notes-desc"
       label="Notes"

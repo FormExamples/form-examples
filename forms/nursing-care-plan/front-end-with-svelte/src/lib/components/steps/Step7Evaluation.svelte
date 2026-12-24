@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import LiveStatus from '#lib/components/LiveStatus.svelte';
 
@@ -31,6 +31,7 @@
                 Evaluation note
               </span>
               <TextAreaInput
+                autoResize
                 label="Evaluation note"
                 rows={2}
                 placeholder="Did the interventions meet the goal? What changed?"

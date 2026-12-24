@@ -2,17 +2,21 @@
 
 MeasurementSystemInput is a headless Svelte 5 text input for entering a measurement system name, such as "metric", "imperial", or "SI". A measurement system is a collection of units and rules for measuring physical quantities.
 
+The input stays a text field when attributes are forwarded, preserving letters and leading zeroes. A blank `aria-label` leaves the supplied label or visible name available.
+
 ## What it is
 
-A thin `<input type="text">` wrapper for capturing a measurement-system label. It does no enumerated validation — consumers can constrain the allowed values via `list` attribute or custom logic. Part of the Input/View pattern; pairs with `MeasurementSystemView`.
+A thin `<input type="text">` wrapper for capturing a measurement-system label. It does no enumerated validation — use `list` to suggest systems or custom validation to restrict the allowed values. Part of the Input/View pattern; pairs with `MeasurementSystemView`.
 
 ## What it does
 
 - Renders an `<input type="text">` with `class="measurement-system-input"` plus any consumer-provided CSS class.
-- Applies `aria-label` from the required `label` prop.
+- Supports a visible label, `aria-labelledby`, or a translated `label` prop.
 - Provides a bindable `value` via `$bindable("")`.
 - Supports `required` and `disabled` HTML states.
 - Spreads `...restProps` onto the `<input>`.
+
+A form reset restores the initial `value` and updates `bind:value`. Supply `defaultValue` to choose a different reset value. Cancelling the reset preserves edits.
 
 ## When to use it
 
@@ -33,7 +37,7 @@ Import the component, pass a `label`, and bind the `value`. Optionally provide a
 ## Props
 
 - `class` (string, optional) — consumer CSS class appended to the base class.
-- `label` (string, required) — accessible name applied via `aria-label`.
+- `label` (string, optional) — supplies the accessible name when no visible label or `aria-labelledby` names the input.
 - `value` (string, optional, default `""`) — bindable measurement system name via `bind:value`.
 - `required` (boolean, optional, default `false`) — whether the input is required.
 - `disabled` (boolean, optional, default `false`) — whether the input is disabled.
@@ -84,9 +88,9 @@ Import the component, pass a `label`, and bind the `value`. Optionally provide a
   list="systems"
 />
 <datalist id="systems">
-  <option value="metric" />
-  <option value="imperial" />
-  <option value="SI" />
+  <option value="metric"></option>
+  <option value="imperial"></option>
+  <option value="SI"></option>
 </datalist>
 ```
 

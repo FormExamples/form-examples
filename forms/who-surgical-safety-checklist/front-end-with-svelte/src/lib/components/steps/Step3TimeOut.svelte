@@ -1,11 +1,11 @@
 <script lang="ts">
   import { store } from '#lib/stores/checklist.svelte.js';
   import { createEmptyTeamMember } from '#lib/checklist/factory.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { Button, RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const c = store.data;
 
@@ -79,6 +79,7 @@
 
   <Field label="4. Surgeon — critical or non-routine steps" inputId="toCriticalSteps">
     <TextAreaInput
+      autoResize
       id="toCriticalSteps"
       label="Surgeon critical or non-routine steps"
       rows={2}
@@ -106,6 +107,7 @@
 
   <Field label="7. Anaesthetist — patient-specific concerns" inputId="toConcerns">
     <TextAreaInput
+      autoResize
       id="toConcerns"
       label="Anaesthetist patient-specific concerns"
       rows={2}
@@ -129,6 +131,7 @@
 
   <Field label="9. Nursing — equipment issues or concerns" inputId="toEquipment">
     <TextAreaInput
+      autoResize
       id="toEquipment"
       label="Nursing equipment issues or concerns"
       rows={2}

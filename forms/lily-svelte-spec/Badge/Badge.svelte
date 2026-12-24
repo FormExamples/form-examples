@@ -55,6 +55,7 @@
     // References:
     //   - WAI-ARIA status role: https://www.w3.org/TR/wai-aria-1.2/#status
 
+    import { badgeName } from "./badge-name";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -75,15 +76,19 @@
         /** The badge content (text, number, etc.) */
         children: Snippet;
     } & Omit<SvelteHTMLElements["span"], "type" | "label" | "live" | "children"> = $props();
+    const accessible = $derived(
+        badgeName(label, restProps["aria-label"], restProps["aria-labelledby"]),
+    );
 </script>
 
 <!-- Badge.svelte -->
 <span
     class={["badge", className]}
-    role={live ? "status" : label ? "img" : undefined}
-    aria-label={label || undefined}
+    role={live ? "status" : accessible.named ? "img" : undefined}
     data-type={type}
     {...restProps}
+    aria-label={accessible.name}
+    aria-labelledby={accessible.reference}
 >
     {@render children?.()}
 </span>

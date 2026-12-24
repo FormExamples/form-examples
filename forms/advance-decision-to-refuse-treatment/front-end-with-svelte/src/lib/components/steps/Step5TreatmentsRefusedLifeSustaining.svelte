@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   import { assessment } from '#lib/stores/assessment.svelte.js';
@@ -88,6 +88,7 @@
         </div>
         <Field label="Specification" inputId="cprSpec">
           <TextAreaInput
+            autoResize
             id="cprSpec"
             label="Specification"
             placeholder="Any specific conditions or details about your CPR refusal"
@@ -137,6 +138,7 @@
         </div>
         <Field label="Specification" inputId="mechVentSpec">
           <TextAreaInput
+            autoResize
             id="mechVentSpec"
             label="Specification"
             placeholder="Any specific conditions or details"
@@ -188,6 +190,7 @@
         </div>
         <Field label="Specification" inputId="anhSpec">
           <TextAreaInput
+            autoResize
             id="anhSpec"
             label="Specification"
             placeholder="Any specific conditions or details"
@@ -210,6 +213,7 @@
             <input
               type="text"
               placeholder="Life-sustaining treatment name"
+              aria-label={`Other life-sustaining treatment ${i + 1}: name`}
               bind:value={other.treatment}
               class="mb-2 w-full rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
             />
@@ -229,6 +233,7 @@
             </Field>
             <textarea
               placeholder="Specification"
+              aria-label={`Other life-sustaining treatment ${i + 1}: specification`}
               bind:value={other.specification}
               rows={2}
               class="w-full rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"

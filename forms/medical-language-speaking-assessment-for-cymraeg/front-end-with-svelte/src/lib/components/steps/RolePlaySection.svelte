@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { RolePlayContext } from '#lib/engine/types.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
@@ -41,6 +41,7 @@
 
   <Field label="Scenario summary" inputId={`${idPrefix}ScenarioSummary`}>
     <TextAreaInput
+      autoResize
       id={`${idPrefix}ScenarioSummary`}
       label="Scenario summary"
       rows={3}
@@ -87,6 +88,7 @@
 
   <Field label="Examiner notes for this role-play" inputId={`${idPrefix}ExaminerNotes`}>
     <TextAreaInput
+      autoResize
       id={`${idPrefix}ExaminerNotes`}
       label="Examiner notes"
       rows={4}

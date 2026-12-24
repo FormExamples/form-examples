@@ -1,16 +1,16 @@
 # DataTableTD
 
-A single data cell in a `DataTableRow`. Renders a `<td role="gridcell">` with optional `active` state (roving tabindex and `aria-selected`).
+A single data cell in a `DataTableRow`. Renders a `<td role="gridcell">` with an optional `active` prop for keyboard focus.
 
 ## What it is
 
-DataTableTD is the interactive grid cell for `DataTable`. It exposes an `active` prop that flips `tabindex` between `0` and `-1` and sets `aria-selected="true"` when active. This supports the standard WAI-ARIA grid roving-focus pattern.
+DataTableTD is the interactive grid cell for `DataTable`. It exposes an `active` prop that flips `tabindex` between `0` and `-1`. This supports the standard WAI-ARIA grid roving-focus pattern.
 
 ## What it does
 
 - Renders `<td role="gridcell">`.
 - `tabindex=0` when `active`, else `-1`.
-- `aria-selected="true"` when `active`; omitted otherwise.
+- Pass `aria-selected` separately if the grid supports selection.
 - Spreads `restProps` onto the `<td>`.
 
 ## When to use it
@@ -29,12 +29,12 @@ Control `active` from parent state tracking which cell is currently focusable. O
 
 ## Props
 
-| Prop           | Type      | Default  | Description                                        |
-| -------------- | --------- | -------- | -------------------------------------------------- |
-| `class`        | `string`  | `""`     | CSS class name appended to the base class.         |
-| `active`       | `boolean` | `false`  | Makes the cell focusable and sets `aria-selected`. |
-| `children`     | `Snippet` | required | Cell content.                                      |
-| `...restProps` | `unknown` | —        | Additional attributes spread onto the `<td>`.      |
+| Prop           | Type      | Default  | Description                                   |
+| -------------- | --------- | -------- | --------------------------------------------- |
+| `class`        | `string`  | `""`     | CSS class name appended to the base class.    |
+| `active`       | `boolean` | `false`  | Sets the initial tab stop.                    |
+| `children`     | `Snippet` | required | Cell content.                                 |
+| `...restProps` | `unknown` | —        | Additional attributes spread onto the `<td>`. |
 
 ## Usage
 
@@ -120,7 +120,7 @@ Control `active` from parent state tracking which cell is currently focusable. O
 ## Accessibility
 
 - `role="gridcell"` places the cell within the grid widget.
-- `aria-selected` and roving `tabindex` communicate the active cell to assistive tech.
+- `DataTable` moves the tab stop with focus. A selected cell keeps its `aria-selected` state as focus moves.
 - Keyboard navigation (Arrow keys) must be wired at the grid or row level.
 
 ## Related components

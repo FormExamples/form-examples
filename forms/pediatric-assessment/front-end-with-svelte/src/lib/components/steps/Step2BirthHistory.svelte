@@ -1,10 +1,10 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const b = assessment.data.birthHistory;
   const yesNo = [
@@ -121,6 +121,7 @@
   {#if b.birthComplications === 'yes'}
     <Field label="Please describe the complications" inputId="birthCompDetails">
       <TextAreaInput
+        autoResize
         id="birthCompDetails"
         label="Complications"
         rows={3}

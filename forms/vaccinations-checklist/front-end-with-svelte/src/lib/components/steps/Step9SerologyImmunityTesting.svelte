@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { DateInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
@@ -123,7 +123,7 @@
   </div>
 
   <Field label="Notes" inputId="serologyNotes">
-    <TextAreaInput id="serologyNotes" label="Notes" rows={2} bind:value={s.notes} />
+    <TextAreaInput autoResize id="serologyNotes" label="Notes" rows={2} bind:value={s.notes} />
   </Field>
 </Fieldset>
 

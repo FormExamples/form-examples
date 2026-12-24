@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import EpdsItemField from './EpdsItemField.svelte';
   import { itemByNumber } from '#lib/engine/epds-rules.js';
 

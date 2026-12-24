@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import {
     DateInput,
@@ -8,7 +8,7 @@
     TextAreaInput,
     TextInput
   } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import SupplementEntry from '#lib/components/ui/SupplementEntry.svelte';
 
   const c = assessment.data.currentNutritionalSupport;
@@ -42,7 +42,7 @@
   </Field>
   {#if c.oralSupplements === 'yes'}
     <Field label="Oral nutritional supplements">
-      <SupplementEntry bind:supplements={c.oralSupplementList} addLabel="Add oral supplement" />
+      <SupplementEntry bind:supplements={c.oralSupplementList} noun="oral supplement" />
     </Field>
   {/if}
 
@@ -103,6 +103,7 @@
   {#if c.parenteralNutrition === 'yes'}
     <Field label="Parenteral nutrition details" inputId="parenteralDetails">
       <TextAreaInput
+        autoResize
         id="parenteralDetails"
         label="Parenteral nutrition details"
         rows={2}
@@ -130,7 +131,7 @@
   </Field>
   {#if c.vitaminMineralSupplements === 'yes'}
     <Field label="Vitamin / mineral supplements">
-      <SupplementEntry bind:supplements={c.vitaminMineralList} addLabel="Add vitamin / mineral" />
+      <SupplementEntry bind:supplements={c.vitaminMineralList} noun="vitamin or mineral" />
     </Field>
   {/if}
 

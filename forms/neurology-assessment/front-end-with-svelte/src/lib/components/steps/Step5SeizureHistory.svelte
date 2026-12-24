@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import {
     DateInput,
@@ -8,7 +8,7 @@
     TextAreaInput,
     TextInput
   } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const s = assessment.data.seizureHistory;
   const yesNo = [
@@ -63,6 +63,7 @@
 
     <Field label="Known triggers" inputId="seizureTriggers">
       <TextAreaInput
+        autoResize
         id="seizureTriggers"
         label="Triggers"
         rows={3}
@@ -89,6 +90,7 @@
     {#if s.aura === 'yes'}
       <Field label="Describe the aura" inputId="seizureAuraDesc">
         <TextAreaInput
+          autoResize
           id="seizureAuraDesc"
           label="Aura description"
           rows={2}
@@ -99,6 +101,7 @@
 
     <Field label="Post-ictal state" inputId="postIctal">
       <TextAreaInput
+        autoResize
         id="postIctal"
         label="Post-ictal state"
         rows={2}

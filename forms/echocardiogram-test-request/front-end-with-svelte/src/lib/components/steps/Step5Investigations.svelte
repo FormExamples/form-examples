@@ -1,9 +1,9 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { request } from '#lib/stores/request.svelte.js';
 
   const d = request.data.investigations;
@@ -17,6 +17,7 @@
 
   <Field label="ECG findings" inputId="ecgFindings">
     <TextAreaInput
+      autoResize
       id="ecgFindings"
       label="ECG findings"
       rows={2}

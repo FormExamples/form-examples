@@ -33,8 +33,8 @@ A headless container for a QR code (two-dimensional barcode-image). Renders a `<
 
 Import and provide the QR payload visualization as children. The `label` should describe _what happens on scan_, not "QR code".
 
-```svelte
-import QrCodeImage from './QrCodeImage.svelte';
+```ts
+import QrCodeImage from "./QrCodeImage.svelte";
 ```
 
 ## Props
@@ -116,6 +116,10 @@ import QrCodeImage from './QrCodeImage.svelte';
 ### Localized label
 
 ```svelte
+<script lang="ts">
+  import QrCodeImage from "./QrCodeImage.svelte";
+</script>
+
 <QrCodeImage label="Escanear para visitar example.com">
   <svg
     viewBox="0 0 29 29"

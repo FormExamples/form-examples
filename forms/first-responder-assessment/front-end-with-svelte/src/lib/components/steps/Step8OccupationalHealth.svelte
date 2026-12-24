@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -123,6 +123,7 @@
 
   <Field label="Current medications" inputId="currentMedications">
     <TextAreaInput
+      autoResize
       id="currentMedications"
       label="Current medications"
       rows={3}
@@ -168,6 +169,7 @@
   {#if o.musculoskeletalIssues === 'yes'}
     <Field label="Musculoskeletal details" inputId="musculoskeletalDetails">
       <TextAreaInput
+        autoResize
         id="musculoskeletalDetails"
         label="Musculoskeletal details"
         rows={3}
@@ -179,6 +181,7 @@
   {#if o.respiratoryIssues === 'yes'}
     <Field label="Respiratory details" inputId="respiratoryDetails">
       <TextAreaInput
+        autoResize
         id="respiratoryDetails"
         label="Respiratory details"
         rows={3}
@@ -207,6 +210,7 @@
   {#if o.skinConditions === 'yes'}
     <Field label="Skin condition details" inputId="skinConditionDetails">
       <TextAreaInput
+        autoResize
         id="skinConditionDetails"
         label="Skin condition details"
         rows={3}
@@ -217,6 +221,7 @@
 
   <Field label="Occupational health notes" inputId="occupationalHealthNotes">
     <TextAreaInput
+      autoResize
       id="occupationalHealthNotes"
       label="Occupational health notes"
       rows={3}

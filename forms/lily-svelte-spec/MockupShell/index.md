@@ -6,14 +6,18 @@ A box area that looks like a terminal shell.
 
 See [components/mockup-shell/index.md](../../../components/mockup-shell/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
 
-## Svelte usage
+## Usage
+
+The frame and its contents form one image. Describe the preview in `label` and keep interactive controls outside the frame.
 
 ```svelte
 <script lang="ts">
   import MockupShell from "./MockupShell.svelte";
 </script>
 
-<MockupShell />
+<MockupShell label="Build completed successfully"
+  ><span>Build completed successfully</span></MockupShell
+>
 ```
 
 ## Files

@@ -21,7 +21,7 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingName } from "../dev-warning";
-    import { modalDialog } from "../Dialog/modal.js";
+    import { modalDialog, dialogDismissHandlers } from "../Dialog/modal.js";
 
     let {
         class: className = "",
@@ -76,39 +76,40 @@
         ),
     );
 
-    function onkeydown(event: KeyboardEvent) {
-        if (event.defaultPrevented) return;
-        if (event.key === "Escape") {
-            event.preventDefault();
-            open = false;
-            return;
-        }
-        // Alt, Ctrl and Meta arrows are the browser's (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const dismissHandlers = dialogDismissHandlers(
+        () => restProps,
+        () => (open = false),
+        undefined,
+        navigate,
+    );
+
+    const hasPrevious = $derived(Boolean(previousLabel?.trim()));
+    const hasNext = $derived(Boolean(nextLabel?.trim()));
+
+    function navigate(event: KeyboardEvent) {
+        if (event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) return;
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-        // Right-to-left swaps the horizontal arrows, as the other components do (tasks.md P68-T2).
-        const rtl = getComputedStyle(event.currentTarget as Element).direction === "rtl";
+        // Preserve cursor movement in captions and keyboard navigation in embedded controls.
+        if (
+            event
+                .composedPath()
+                .some((node) =>
+                    (node as Element).matches?.(
+                        'input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"],[role="slider"],[role="spinbutton"],[role="combobox"]',
+                    ),
+                )
+        )
+            return;
+        const dialog = event.currentTarget as HTMLDialogElement;
+        const rtl = dialog.ownerDocument.defaultView?.getComputedStyle(dialog).direction === "rtl";
         const forward = (event.key === "ArrowRight") !== rtl;
-        if (forward && nextLabel) {
+        if (forward && hasNext) {
             event.preventDefault();
             onNext?.();
-        } else if (!forward && previousLabel) {
+        } else if (!forward && hasPrevious) {
             event.preventDefault();
             onPrevious?.();
         }
-    }
-    function oncancel(event: Event) {
-        event.preventDefault();
-        open = false;
-    }
-    // A dialog already taken out of the page closes late: its close event must not reach the binding (P85-T19).
-    function onclose(event: Event) {
-        if (!(event.currentTarget as Element).isConnected) return;
-        open = false;
-    }
-    // Open as a real modal; modalDialog moves focus in, by script where showModal is missing.
-    function modal(node: HTMLDialogElement) {
-        return modalDialog(node, true);
     }
 </script>
 
@@ -119,11 +120,9 @@
         aria-label={label}
         aria-modal="true"
         tabindex="-1"
-        use:modal
-        {onkeydown}
-        {oncancel}
-        {onclose}
+        use:modalDialog={true}
         {...restProps}
+        {...dismissHandlers}
     >
         <button
             type="button"
@@ -136,14 +135,14 @@
                 <figcaption class="lightbox-dialog-caption">{@render caption()}</figcaption>
             {/if}
         </figure>
-        {#if previousLabel}
+        {#if hasPrevious}
             <button
                 type="button"
                 class="lightbox-dialog-previous"
                 onclick={() => onPrevious?.()}>{previousLabel}</button
             >
         {/if}
-        {#if nextLabel}
+        {#if hasNext}
             <button
                 type="button"
                 class="lightbox-dialog-next"

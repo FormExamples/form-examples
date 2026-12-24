@@ -101,3 +101,164 @@ describe("SliderButton and modifier keys", () => {
         expect(el.getAttribute("aria-valuenow")).toBe(before);
     });
 });
+
+describe("SliderButton confirmation", () => {
+    test("holding a key cannot confirm and Escape discards a partial move", async () => {
+        const onconfirm = vi.fn();
+        render(SliderButton, { props: { label: "Confirm order", step: 50, onconfirm } });
+        const control = slider();
+        await fireEvent.keyDown(control, { key: "ArrowRight" });
+        await fireEvent.keyDown(control, { key: "ArrowRight", repeat: true });
+        await fireEvent.keyDown(control, { key: "Enter", isComposing: true });
+        expect(onconfirm).not.toHaveBeenCalled();
+        expect(control.getAttribute("aria-valuenow")).toBe("50");
+        await fireEvent.keyDown(control, { key: "Escape" });
+        expect(control.getAttribute("aria-valuenow")).toBe("0");
+    });
+    test("a new press supersedes an interrupted drag even when it starts mid-track", async () => {
+        const onconfirm = vi.fn();
+        render(SliderButton, { props: { label: "Confirm order", onconfirm } });
+        const control = slider();
+        vi.spyOn(control, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 100, 20));
+        const contact = { pointerId: 1, clientX: 5, clientY: 10, button: 0, isPrimary: true };
+        await fireEvent.pointerDown(control, contact);
+        await fireEvent.pointerMove(control, { ...contact, clientX: 65 });
+        await fireEvent.pointerDown(control, { ...contact, clientX: 70 });
+        await fireEvent.pointerUp(control, { ...contact, clientX: 99 });
+        await fireEvent.keyDown(control, { key: "Enter", keyCode: 229 });
+        expect(onconfirm).not.toHaveBeenCalled();
+        expect(control.getAttribute("aria-valuenow")).toBe("0");
+        await fireEvent.pointerDown(control, contact);
+        await fireEvent.pointerUp(control, { ...contact, clientX: 99 });
+        expect(onconfirm).toHaveBeenCalledOnce();
+    });
+    test("only the dragging pointer can confirm, and releasing outside or canceling aborts", async () => {
+        const onconfirm = vi.fn();
+        render(SliderButton, { props: { label: "Confirm order", onconfirm } });
+        const control = slider();
+        vi.spyOn(control, "getBoundingClientRect").mockReturnValue(new DOMRect(10, 10, 100, 20));
+        const point = (x: number, pointerId = 1) => ({
+            pointerId,
+            clientX: x,
+            clientY: 20,
+            button: 0,
+            isPrimary: true,
+        });
+        await fireEvent.pointerDown(control, point(10));
+        await fireEvent.pointerMove(control, point(60));
+        expect(control.getAttribute("aria-valuenow")).toBe("50");
+        await fireEvent.pointerUp(control, point(110, 2));
+        expect(control.getAttribute("aria-valuenow")).toBe("50");
+        await fireEvent.pointerCancel(control, point(100));
+        await fireEvent.pointerUp(control, point(110));
+        await fireEvent.pointerDown(control, point(10));
+        await fireEvent.pointerUp(control, point(111));
+        expect(onconfirm).not.toHaveBeenCalled();
+        await fireEvent.pointerDown(control, point(10));
+        await fireEvent.pointerUp(control, point(109));
+        expect(onconfirm).toHaveBeenCalledOnce();
+        expect(control.getAttribute("aria-valuenow")).toBe("0");
+    });
+    test("aria-disabled blocks both activation paths and cancels an in-progress confirmation", async () => {
+        const onconfirm = vi.fn();
+        const { rerender } = render(SliderButton, { props: { label: "Confirm order", onconfirm } });
+        const control = slider();
+        await fireEvent.keyDown(control, { key: "ArrowUp" });
+        await rerender({ "aria-disabled": true });
+        expect(control.getAttribute("aria-valuenow")).toBe("0");
+        await fireEvent.keyDown(control, { key: "Enter" });
+        vi.spyOn(control, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 100, 20));
+        const pointer = { pointerId: 1, clientY: 10, button: 0, isPrimary: true };
+        await fireEvent.pointerDown(control, { ...pointer, clientX: 5 });
+        await fireEvent.pointerUp(control, { ...pointer, clientX: 95 });
+        expect(onconfirm).not.toHaveBeenCalled();
+        await rerender({ "aria-disabled": "false" });
+        await fireEvent.keyDown(control, { key: "Enter" });
+        expect(onconfirm).toHaveBeenCalledOnce();
+    });
+
+    test("a right-to-left drag can reach the end, back out, then confirm on release", async () => {
+        const onconfirm = vi.fn();
+        render(SliderButton, { props: { dir: "rtl", label: "Confirm order", onconfirm } });
+        const control = slider();
+        vi.spyOn(control, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 100, 20));
+        const point = (clientX: number) => ({
+            clientX,
+            clientY: 10,
+            pointerId: 8,
+            isPrimary: true,
+            button: 0,
+        });
+        await fireEvent.pointerDown(control, point(90));
+        await fireEvent.pointerMove(control, point(10));
+        expect(control.getAttribute("aria-valuenow")).toBe("100");
+        expect(onconfirm).not.toHaveBeenCalled();
+        await fireEvent.pointerUp(control, point(30));
+        expect(onconfirm).not.toHaveBeenCalled();
+        await fireEvent.pointerDown(control, point(90));
+        await fireEvent.pointerUp(control, point(10));
+        expect(onconfirm).toHaveBeenCalledOnce();
+    });
+    test("unmount releases any outstanding capture without confirming", async () => {
+        const onconfirm = vi.fn();
+        const { unmount } = render(SliderButton, { props: { label: "Confirm order", onconfirm } });
+        const control = slider();
+        vi.spyOn(control, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 100, 20));
+        const releasePointerCapture = vi.fn();
+        Object.assign(control, {
+            setPointerCapture: vi.fn(),
+            hasPointerCapture: () => true,
+            releasePointerCapture,
+        });
+        await fireEvent.pointerDown(control, {
+            pointerId: 7,
+            clientX: 2,
+            clientY: 10,
+            button: 0,
+            isPrimary: true,
+        });
+        unmount();
+        expect(releasePointerCapture).toHaveBeenCalledWith(7);
+        expect(onconfirm).not.toHaveBeenCalled();
+    });
+    test("spread attributes cannot change the confirmation button into a submit action or fake its progress", async () => {
+        render(SliderButton, {
+            props: { label: "Confirm order", type: "submit", "aria-valuenow": 100 },
+        });
+        const control = slider();
+        expect(control.getAttribute("type")).toBe("button");
+        expect(control.getAttribute("aria-valuenow")).toBe("0");
+    });
+
+    test("blur abandons a partial confirmation and forwards the focus event", async () => {
+        const onconfirm = vi.fn(),
+            onblur = vi.fn();
+        render(SliderButton, { props: { label: "Confirm order", onconfirm, onblur, step: 50 } });
+        const control = slider();
+        await fireEvent.keyDown(control, { key: "ArrowRight" });
+        expect(control.getAttribute("aria-valuenow")).toBe("50");
+        await fireEvent.blur(control);
+        expect(onblur).toHaveBeenCalledOnce();
+        expect(control.getAttribute("aria-valuenow")).toBe("0");
+        await fireEvent.keyDown(control, { key: "ArrowRight" });
+        expect(onconfirm).not.toHaveBeenCalled();
+    });
+    test("losing pointer capture cancels a drag and ignores a late release", async () => {
+        const onconfirm = vi.fn(),
+            onlostpointercapture = vi.fn();
+        render(SliderButton, {
+            props: { label: "Confirm order", onconfirm, onlostpointercapture },
+        });
+        const control = slider();
+        vi.spyOn(control, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 100, 20));
+        const contact = { pointerId: 9, clientX: 0, clientY: 10, button: 0, isPrimary: true };
+        await fireEvent.pointerDown(control, contact);
+        await fireEvent.pointerMove(control, { ...contact, clientX: 50 });
+        expect(control.getAttribute("aria-valuenow")).toBe("50");
+        await fireEvent.lostPointerCapture(control, contact);
+        expect(onlostpointercapture).toHaveBeenCalledOnce();
+        expect(control.getAttribute("aria-valuenow")).toBe("0");
+        await fireEvent.pointerUp(control, { ...contact, clientX: 99 });
+        expect(onconfirm).not.toHaveBeenCalled();
+    });
+});

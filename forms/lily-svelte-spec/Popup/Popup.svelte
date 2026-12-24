@@ -59,6 +59,7 @@
     //   - MDN Popover API: https://developer.mozilla.org/en-US/docs/Web/API/Popover_API
 
     import type { SvelteHTMLElements } from "svelte/elements";
+    import { resolveLabel } from "../Label/resolve-label";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     import { popoverState, toggleOpened } from "../Popover/popover.js";
@@ -68,6 +69,7 @@
         label,
         open = $bindable(false),
         children,
+        ontoggle,
         ...restProps
     }: {
         /** Accessible label for the popup dialog. */
@@ -90,11 +92,15 @@
 <div
     class={["popup", className]}
     role="dialog"
-    aria-label={label}
+    {...restProps}
+    aria-label={resolveLabel(label, restProps["aria-label"])}
     popover="auto"
     use:popoverState={open}
-    ontoggle={(event) => (open = toggleOpened(event))}
-    {...restProps}
+    ontoggle={(event) => {
+        if (event.target !== event.currentTarget) return;
+        open = toggleOpened(event);
+        ontoggle?.(event);
+    }}
 >
     {@render children?.()}
 </div>

@@ -5,7 +5,7 @@
     aq10ResponseOptions,
     aq10ScoringDirections
   } from '#lib/engine/aq10-rules.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
   import type { AQ10Score } from '#lib/engine/types.js';

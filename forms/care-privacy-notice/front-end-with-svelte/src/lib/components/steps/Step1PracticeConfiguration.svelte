@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
@@ -22,6 +22,7 @@
 
   <Field label="Practice Address" required inputId="practiceAddress">
     <TextAreaInput
+      autoResize
       id="practiceAddress"
       label="Practice Address"
       placeholder="e.g. 123 High Street, London, SW1A 1AA"
@@ -42,6 +43,7 @@
 
   <Field label="DPO Contact Details" required inputId="dpoContactDetails">
     <TextAreaInput
+      autoResize
       id="dpoContactDetails"
       label="DPO Contact Details"
       placeholder="e.g. jane.smith@riverside.nhs.uk, 020 7123 4567"

@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const se = assessment.data.socialEnvironmental;
@@ -23,7 +23,13 @@
   <p class="hint">Home, school, and social environment.</p>
 
   <Field label="Home Environment" inputId="homeEnv">
-    <TextAreaInput id="homeEnv" label="Home Environment" rows={3} bind:value={se.homeEnvironment} />
+    <TextAreaInput
+      autoResize
+      id="homeEnv"
+      label="Home Environment"
+      rows={3}
+      bind:value={se.homeEnvironment}
+    />
   </Field>
 
   <Field label="School Performance" inputId="schoolPerf">
@@ -54,6 +60,7 @@
   {#if se.behaviouralConcerns === 'yes'}
     <Field label="Please describe behavioural concerns" inputId="behaviouralDetails">
       <TextAreaInput
+        autoResize
         id="behaviouralDetails"
         label="Behavioural details"
         rows={3}
@@ -81,6 +88,7 @@
   {#if se.safeguardingConcerns === 'yes'}
     <Field label="Please describe safeguarding concerns" inputId="safeguardingDetails">
       <TextAreaInput
+        autoResize
         id="safeguardingDetails"
         label="Safeguarding details"
         rows={3}

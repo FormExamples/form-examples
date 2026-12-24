@@ -4,7 +4,7 @@ A single error message that announces itself to screen readers. Renders `<p role
 
 ## What it is
 
-`ErrorMessage` is a minimal paragraph with `role="alert"`. Because `alert` is an assertive live region, the error text is announced by screen readers as soon as the element enters the DOM. Render it only when an error exists so that each appearance triggers a fresh announcement.
+`ErrorMessage` is a minimal paragraph with `role="alert"`. The alert role requests an assertive announcement when the message changes.
 
 ## What it does
 
@@ -25,7 +25,7 @@ A single error message that announces itself to screen readers. Renders `<p role
 
 ## How to use it
 
-Render conditionally when there is an error to display.
+Keep the alert available and update its text when validation finds an error.
 
 ```svelte
 <script lang="ts">
@@ -33,9 +33,7 @@ Render conditionally when there is an error to display.
   let error = $state("");
 </script>
 
-{#if error}
-  <ErrorMessage>{error}</ErrorMessage>
-{/if}
+<ErrorMessage>{error}</ErrorMessage>
 ```
 
 ## Props
@@ -48,36 +46,82 @@ Render conditionally when there is an error to display.
 
 ## Usage
 
+Keep the alert mounted so its text can change when validation runs. Only point `aria-errormessage` at it while the field is invalid.
+
+```svelte
+<script lang="ts">
+  import ErrorMessage from "./ErrorMessage.svelte";
+  import TextInput from "../TextInput/TextInput.svelte";
+  const errorId = $props.id();
+  let title = $state("");
+  let checked = $state(false);
+  const invalid = $derived(checked && !title.trim());
+</script>
+
+<label
+  >Title <TextInput
+    bind:value={title}
+    required
+    aria-invalid={invalid}
+    aria-errormessage={invalid ? errorId : undefined}
+  /></label
+>
+<button
+  type="button"
+  onclick={() => (checked = true)}>Check title</button
+>
+<ErrorMessage id={errorId}>{invalid ? "Enter a title" : ""}</ErrorMessage>
+```
+
 ### 1. Inline error message
 
 ```svelte
+<script lang="ts">
+  import ErrorMessage from "./ErrorMessage.svelte";
+</script>
+
 <ErrorMessage>Password is required</ErrorMessage>
 ```
 
-### 2. Conditional display
+### 2. Dynamic message
 
 ```svelte
-{#if error}
-  <ErrorMessage>{error}</ErrorMessage>
-{/if}
+<script lang="ts">
+  import ErrorMessage from "./ErrorMessage.svelte";
+  let error = $state("Enter your email address");
+</script>
+
+<ErrorMessage>{error}</ErrorMessage>
 ```
 
 ### 3. Associated with an input via `aria-errormessage`
 
 ```svelte
-<input
-  id="email"
-  aria-invalid={!!error}
-  aria-errormessage="email-error"
-/>
-{#if error}
-  <ErrorMessage id="email-error">{error}</ErrorMessage>
-{/if}
+<script lang="ts">
+  import ErrorMessage from "./ErrorMessage.svelte";
+  const errorId = $props.id();
+  let email = $state("");
+  const error = $derived(email.trim() ? "" : "Enter your email address");
+</script>
+
+<label
+  >Email <input
+    type="email"
+    bind:value={email}
+    aria-invalid={!!error}
+    aria-errormessage={error ? errorId : undefined}
+  /></label
+><ErrorMessage id={errorId}>{error}</ErrorMessage>
 ```
 
 ### 4. Multiple field errors
 
 ```svelte
+<script lang="ts">
+  import ErrorMessage from "./ErrorMessage.svelte";
+  const errors = { title: "Enter a title", reference: "Enter a reference" };
+</script>
+
 {#each Object.entries(errors) as [field, msg]}
   {#if msg}
     <ErrorMessage id={`${field}-error`}>{msg}</ErrorMessage>
@@ -88,6 +132,10 @@ Render conditionally when there is an error to display.
 ### 5. Formatted content
 
 ```svelte
+<script lang="ts">
+  import ErrorMessage from "./ErrorMessage.svelte";
+</script>
+
 <ErrorMessage>
   Passwords must be at least <strong>8 characters</strong>.
 </ErrorMessage>
@@ -96,7 +144,7 @@ Render conditionally when there is an error to display.
 ## Accessibility
 
 - `role="alert"` creates an implicit `aria-live="assertive"` region.
-- Ensure the element appears (or re-appears) at the moment of error — screen readers only announce when the live region changes.
+- Clear the error text when the field is valid again.
 - Pair with `aria-invalid` and `aria-errormessage` on the associated input for robust form error semantics.
 
 ## Related components

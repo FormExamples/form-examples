@@ -7,10 +7,10 @@
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleRequests } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1WorkerAndRole from '#lib/components/steps/Step1WorkerAndRole.svelte';
   import Step2Handler from '#lib/components/steps/Step2Handler.svelte';
@@ -96,7 +96,7 @@
 
   <RestoreBanner show={requestStore.hadDraftAtLoad} onDiscard={startOver} />
 
-  <Form label="Neurodiversity adjustment request" onsubmit={submit}>
+  <Form novalidate label="Neurodiversity adjustment request" onsubmit={submit}>
     <Step1WorkerAndRole />
     <Step2Handler />
     <Step3NeurodivergentProfile />

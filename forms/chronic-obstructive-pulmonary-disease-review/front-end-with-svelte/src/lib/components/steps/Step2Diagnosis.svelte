@@ -1,10 +1,10 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const d = assessment.data.diagnosis;
 </script>
@@ -41,6 +41,7 @@
 
   <Field label="Occupational / environmental exposures" inputId="diagnosis-exposureNotes">
     <TextAreaInput
+      autoResize
       id="diagnosis-exposureNotes"
       label="Occupational / environmental exposures"
       rows={2}

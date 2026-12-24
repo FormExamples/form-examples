@@ -1,6 +1,6 @@
 <script lang="ts">
   import { request } from '#lib/stores/request.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
@@ -14,6 +14,7 @@
 
   <Field label="IR(ME)R justification statement" required inputId="irMeRJustification">
     <TextAreaInput
+      autoResize
       id="irMeRJustification"
       label="IR(ME)R justification statement"
       rows={3}

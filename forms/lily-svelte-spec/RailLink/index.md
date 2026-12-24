@@ -16,21 +16,43 @@ RailLink is a link in a navigation rail: an icon or initials with its label, one
 - `label`: string (required) -- the destination's full name
 - `initials`: string (optional) -- shown as the icon without one, decorative
 - `current`: boolean (default: false) -- this is the current page
-- `icon`: slot (optional) -- decorative. Web Components: the element's children. Nunjucks: `iconHtml`
-- `...restProps`: unknown -- additional attributes spread onto the `<a>`. Angular: `target` and `rel`
+- `icon`: Snippet (optional) -- decorative.
+- `...restProps`: unknown -- additional attributes spread onto the `<a>`.
 - Delay: a revealed label shows at once and hides 100 ms after the pointer leaves; both are fixed
 
 ## Usage
 
+Give each link a full name and place it in its own list item. The initials are decorative. Mark the current destination with `current`.
+
 ```svelte
-<li>
-  <RailLink
-    href="/roadmaps"
-    label="Roadmaps"
-    initials="Ro"
-    current
-  />
-</li>
+<script lang="ts">
+  import RailLink from "./RailLink.svelte";
+  import RailNav from "../RailNav/RailNav.svelte";
+</script>
+
+<RailNav
+  label="Workspace"
+  expanded={false}
+  collapsible={false}
+>
+  <ul>
+    <li>
+      <RailLink
+        href="#reports"
+        label="Reports"
+        initials="Re"
+        current
+      />
+    </li>
+    <li>
+      <RailLink
+        href="#projects"
+        label="Projects"
+        initials="Pr"
+      />
+    </li>
+  </ul>
+</RailNav>
 ```
 
 ## Keyboard Interactions

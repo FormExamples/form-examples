@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const c = assessment.data.carePlanFollowup;
   const yesNo = [
@@ -124,6 +124,7 @@
 
   <Field label="Care plan notes" inputId="carePlanNotes">
     <TextAreaInput
+      autoResize
       id="carePlanNotes"
       label="Care plan notes"
       rows={4}

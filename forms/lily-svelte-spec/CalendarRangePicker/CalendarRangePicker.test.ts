@@ -23,4 +23,18 @@ describe("CalendarRangePicker", () => {
         });
         expect(screen.getByTestId("crp")).toBeTruthy();
     });
+
+    test("a blank label lets the visible heading name the date range group", async () => {
+        const { container, rerender } = render(Subject, {
+            props: { label: "  ", "aria-labelledby": "period", children: textSnippet("Dates") },
+        });
+        const heading = document.createElement("h2");
+        heading.id = "period";
+        heading.textContent = "Travel dates";
+        container.prepend(heading);
+        const group = screen.getByRole("group", { name: "Travel dates" });
+        expect(group.hasAttribute("aria-label")).toBe(false);
+        await rerender({ "aria-labelledby": undefined, label: "Booking dates" });
+        expect(screen.getByRole("group", { name: "Booking dates" })).toBe(group);
+    });
 });

@@ -1,4 +1,7 @@
 <script lang="ts">
+    import { resolveLabel } from "../Label/resolve-label";
+    import { rangeValue } from "./range-value";
+    import { warnMissingName } from "../dev-warning";
     import type { SvelteHTMLElements } from "svelte/elements";
     // ProgressBar component
     //
@@ -23,7 +26,7 @@
     //   - None -- not interactive; any interactive children handle their own keys (a progress bar is not focusable)
     //
     // Accessibility:
-    //   - role="progressbar" with aria-valuenow/min/max exposes the value; the component does not clamp or validate it
+    //   - role="progressbar" with aria-valuenow/min/max exposes the value; finite values pass through without clamping
     //   - For an unknown duration use the `loading` component; this one always reports a value
     //   - Consider the native <progress> (the `progress` component) when no styling hook on a div is needed
     //
@@ -50,15 +53,24 @@
         min?: number;
         max?: number;
     } & Omit<SvelteHTMLElements["div"], "label" | "value" | "min" | "max"> = $props();
+
+    $effect(() =>
+        warnMissingName(
+            "ProgressBar",
+            label?.trim(),
+            restProps["aria-label"]?.trim(),
+            restProps["aria-labelledby"]?.trim(),
+        ),
+    );
 </script>
 
 <!-- ProgressBar.svelte -->
 <div
     class={["progress-bar", className]}
     role="progressbar"
-    aria-valuenow={value}
-    aria-valuemin={min}
-    aria-valuemax={max}
-    aria-label={label}
+    aria-valuenow={rangeValue(value)}
+    aria-valuemin={rangeValue(min)}
+    aria-valuemax={rangeValue(max)}
     {...restProps}
+    aria-label={resolveLabel(label, restProps["aria-label"])}
 ></div>

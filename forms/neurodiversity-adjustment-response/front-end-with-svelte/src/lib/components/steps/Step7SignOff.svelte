@@ -1,9 +1,9 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Badge from '#lib/components/ui/Badge.svelte';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { resultStore } from '#lib/stores/result.svelte.js';
   import { calculateGrade } from '#lib/engine/grader.js';
   import {
@@ -38,6 +38,7 @@
   {#if d.escalated}
     <Field label="Escalation detail" inputId="escalationDetail">
       <TextAreaInput
+        autoResize
         id="escalationDetail"
         label="Escalation detail"
         rows={2}
@@ -90,7 +91,7 @@
   </p>
 
   <Field label="Notes" inputId="notes">
-    <TextAreaInput id="notes" label="Notes" rows={3} bind:value={d.notes} />
+    <TextAreaInput autoResize id="notes" label="Notes" rows={3} bind:value={d.notes} />
   </Field>
 
   <Field label="Sign-off">

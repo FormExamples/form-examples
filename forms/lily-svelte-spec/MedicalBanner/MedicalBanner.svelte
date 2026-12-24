@@ -32,8 +32,9 @@
     // Claude rules:
     //   - Headless: no CSS, no styles — consumer provides all styling
 
+    import { disclosureActivation } from "../Details/disclosure";
     import type { SvelteHTMLElements } from "svelte/elements";
-    import { warnMissingName } from "../dev-warning";
+    import { warnMissingName, warnMissingProp } from "../dev-warning";
     import type { Snippet } from "svelte";
 
     let {
@@ -74,7 +75,18 @@
 
     let visible = $state(true);
 
+    $effect(() => {
+        if (visible && dismissible)
+            warnMissingProp(
+                "MedicalBanner",
+                "closeLabel",
+                closeLabel?.trim(),
+                "Provide a translated name to show the dismiss button.",
+            );
+    });
+
     function dismiss() {
+        if (!visible || !dismissible || restProps.hidden) return;
         visible = false;
         onclose?.();
     }
@@ -93,10 +105,11 @@
         {...restProps}
     >
         {@render children?.()}
-        {#if dismissible}
+        {#if dismissible && closeLabel?.trim()}
             <button
                 type="button"
                 aria-label={closeLabel}
+                {...disclosureActivation(restProps["aria-disabled"])}
                 onclick={dismiss}
             ></button>
         {/if}

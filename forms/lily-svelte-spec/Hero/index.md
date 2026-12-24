@@ -13,7 +13,10 @@ See [components/hero/index.md](../../../components/hero/index.md) for the full c
   import Hero from "./Hero.svelte";
 </script>
 
-<Hero />
+<Hero label="Library membership"
+  ><h1>Join the library</h1>
+  <a href="/membership">Apply for a library card</a></Hero
+>
 ```
 
 ## Files

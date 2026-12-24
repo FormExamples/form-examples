@@ -61,18 +61,18 @@
         children,
         ...restProps
     }: {
-        /** Accessible name. */
         /** Accessible name (optional when aria-labelledby names it from a visible heading; tasks.md P85-T6). */
         label?: string;
         /** Submit callback. */
-        onsubmit?: (event: SubmitEvent) => void;
+        onsubmit?: (event: SubmitEvent & { currentTarget: HTMLFormElement }) => void;
         /** Reset callback. */
-        onreset?: (event: Event) => void;
+        onreset?: SvelteHTMLElements["form"]["onreset"];
         /** Form content. */
         children: Snippet;
     } & Omit<SvelteHTMLElements["form"], "label" | "onsubmit" | "onreset" | "children"> = $props();
 
-    function handleSubmit(event: SubmitEvent) {
+    function handleSubmit(event: SubmitEvent & { currentTarget: HTMLFormElement }) {
+        if (event.defaultPrevented) return;
         event.preventDefault();
         onsubmit?.(event);
     }
@@ -81,7 +81,7 @@
 <!-- Form.svelte -->
 <form
     class={["form", className]}
-    aria-label={label || undefined}
+    aria-label={label?.trim() ? label : undefined}
     onsubmit={handleSubmit}
     {onreset}
     {...restProps}

@@ -1,10 +1,10 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateEHP30Total, ehp30Label } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const q = assessment.data.qualityOfLife;
@@ -100,7 +100,13 @@
   </Field>
 
   <Field label="Quality of life notes" inputId="qolNotes">
-    <TextAreaInput id="qolNotes" label="Quality of life notes" rows={2} bind:value={q.qolNotes} />
+    <TextAreaInput
+      autoResize
+      id="qolNotes"
+      label="Quality of life notes"
+      rows={2}
+      bind:value={q.qolNotes}
+    />
   </Field>
 </Fieldset>
 

@@ -14,7 +14,7 @@ A headless bare `<input type="radio">` without a wrapping label, for custom radi
 - Renders a native radio input.
 - Applies `aria-label` as the accessible name.
 - Supports `name`, `value`, `checked`, and `disabled` via native attributes.
-- Forwards any other attributes (e.g. `bind:group`, event handlers) onto the `<input>`.
+- Forwards native input attributes and events such as `onchange`.
 
 ## When to use it
 
@@ -23,22 +23,13 @@ A headless bare `<input type="radio">` without a wrapping label, for custom radi
 
 ## When not to use it
 
-- For a labeled radio with a visible text label — wrap a native `<input type="radio">` inside a `<label>` element, or use a different component.
 - For multi-select — use a checkbox, `CheckboxInput`, or `CheckboxGroup`.
 - For a toggle — use `SwitchButton`.
-
-## How to use it
-
-Import and place inside a `RadioGroup`. Use the same `name` across radios to make them mutually exclusive.
-
-```svelte
-import RadioInput from './RadioInput.svelte';
-```
 
 ## Props
 
 - `class` (`className`): string, default `""`. CSS class appended to `radio-input`.
-- `label`: string, required. Accessible name via `aria-label`.
+- `label`: string, optional with a visible label. Accessible name via `aria-label`.
 - `name`: string, optional. Radio group name for mutual exclusion.
 - `value`: string, optional. The value representing this option.
 - `checked`: boolean, default `false`. Whether this radio is selected.
@@ -47,79 +38,38 @@ import RadioInput from './RadioInput.svelte';
 
 ## Usage
 
-### Single radio input
-
-```svelte
-<script lang="ts">
-  import RadioInput from "./RadioInput.svelte";
-</script>
-
-<RadioInput
-  label="Option A"
-  name="choice"
-  value="a"
-/>
-```
-
-### Group of radios inside a RadioGroup
+Give the options a shared `name` and distinct values. A native form reset restores the initial `checked` option. Set `defaultChecked` to override the reset choice. The browser submits the selected value with the form.
 
 ```svelte
 <script lang="ts">
   import RadioGroup from "../RadioGroup/RadioGroup.svelte";
   import RadioInput from "./RadioInput.svelte";
+  const options = [
+    { value: "standard", label: "Standard" },
+    { value: "express", label: "Express" },
+    { value: "overnight", label: "Overnight" },
+  ];
 </script>
 
-<RadioGroup label="Size">
-  <RadioInput
-    label="Small"
-    name="size"
-    value="small"
-    checked
-  />
-  <RadioInput
-    label="Medium"
-    name="size"
-    value="medium"
-  />
-  <RadioInput
-    label="Large"
-    name="size"
-    value="large"
-  />
-</RadioGroup>
+<form>
+  <RadioGroup>
+    <legend>Shipping speed</legend>
+    {#each options as option (option.value)}
+      <label>
+        <RadioInput
+          name="shipping"
+          value={option.value}
+          checked={option.value === "express"}
+        />
+        {option.label}
+      </label>
+    {/each}
+  </RadioGroup>
+  <button type="reset">Reset</button>
+</form>
 ```
 
-### Bind a group to state
-
-```svelte
-<script lang="ts">
-  import RadioGroup from "../RadioGroup/RadioGroup.svelte";
-  import RadioInput from "./RadioInput.svelte";
-
-  let shipping = $state<"standard" | "express" | "overnight">("standard");
-</script>
-
-<RadioGroup label="Shipping">
-  <RadioInput
-    label="Standard"
-    name="shipping"
-    value="standard"
-    bind:group={shipping}
-  />
-  <RadioInput
-    label="Express"
-    name="shipping"
-    value="express"
-    bind:group={shipping}
-  />
-  <RadioInput
-    label="Overnight"
-    name="shipping"
-    value="overnight"
-    bind:group={shipping}
-  />
-</RadioGroup>
-```
+To drive the selection from parent state, pass `checked={choice === option.value}` and `onchange={() => (choice = option.value)}`. If you keep a separate `choice`, synchronise it when the form resets. Native reset does not fire a change event.
 
 ### Card-style custom layout
 
@@ -154,17 +104,22 @@ import RadioInput from './RadioInput.svelte';
 ### Disabled option
 
 ```svelte
-<RadioInput
-  label="Region EU"
-  name="region"
-  value="eu"
-  disabled
-/>
+<script lang="ts">
+  import RadioInput from "./RadioInput.svelte";
+</script>
+
+<label
+  ><RadioInput
+    name="region"
+    value="eu"
+    disabled
+  /> European Union</label
+>
 ```
 
 ## Accessibility
 
-- `aria-label` provides the accessible name since no visible `<label>` is rendered.
+- Give every option a visible label when possible. Use `label` to supply an accessible name when a visible label is unavailable.
 - Native `<input type="radio">` provides `role="radio"`, focus management, and Arrow-key selection when grouped by `name`.
 - WCAG 2.2 AAA: consumer CSS must provide a visible focus indicator.
 

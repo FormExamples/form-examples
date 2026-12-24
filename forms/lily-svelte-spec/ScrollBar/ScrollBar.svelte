@@ -114,41 +114,56 @@
         warnMissingName("ScrollBar", label, restProps["aria-label"], restProps["aria-labelledby"]),
     );
 
+    const upper = $derived(Math.max(min, max));
+
     function clamp(v: number): number {
-        return Math.min(max, Math.max(min, v));
+        return Number.isNaN(v) ? min : Math.min(upper, Math.max(min, v));
     }
 
-    function onkeydown(event: KeyboardEvent) {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const position = $derived(clamp(value));
+
+    function onkeydown(event: KeyboardEvent & { currentTarget: HTMLDivElement }) {
+        restProps.onkeydown?.(event);
+        if (
+            event.target !== event.currentTarget ||
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.keyCode === 229 ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey
+        )
+            return;
+        if (event.currentTarget.getAttribute("aria-disabled") === "true") return;
         // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
         let key = event.key;
         if (
             orientation === "horizontal" &&
             (key === "ArrowLeft" || key === "ArrowRight") &&
-            getComputedStyle(event.currentTarget as Element).direction === "rtl"
+            event.currentTarget.ownerDocument.defaultView?.getComputedStyle(event.currentTarget)
+                .direction === "rtl"
         )
             key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
         switch (key) {
             case "ArrowUp":
             case "ArrowLeft":
-                value = clamp(value - step);
+                value = clamp(position - step);
                 break;
             case "ArrowDown":
             case "ArrowRight":
-                value = clamp(value + step);
+                value = clamp(position + step);
                 break;
             case "PageUp":
-                value = clamp(value - pageStep);
+                value = clamp(position - pageStep);
                 break;
             case "PageDown":
-                value = clamp(value + pageStep);
+                value = clamp(position + pageStep);
                 break;
             case "Home":
                 value = min;
                 break;
             case "End":
-                value = max;
+                value = upper;
                 break;
             default:
                 return;
@@ -164,12 +179,12 @@
     aria-label={label}
     aria-orientation={orientation}
     aria-controls={controls}
-    aria-valuenow={value}
+    aria-valuenow={position}
     aria-valuemin={min}
-    aria-valuemax={max}
+    aria-valuemax={upper}
     tabindex="0"
-    {onkeydown}
     {...restProps}
+    {onkeydown}
 >
     {@render children?.()}
 </div>

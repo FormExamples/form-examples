@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
 
   const p = assessment.data.fmsPatterns.shoulderMobility;
   const ct = assessment.data.fmsPatterns.clearingTests;
@@ -87,6 +87,7 @@
 
   <Field label="Asymmetry Notes / Observations" inputId="shoulderMobilityNotes">
     <TextAreaInput
+      autoResize
       id="shoulderMobilityNotes"
       label="Asymmetry Notes"
       rows={3}

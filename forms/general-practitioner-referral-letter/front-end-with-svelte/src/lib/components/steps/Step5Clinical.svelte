@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
@@ -12,6 +12,7 @@
 
   <Field label="Reason for referral" required inputId="clinical-reasonForReferral">
     <TextAreaInput
+      autoResize
       id="clinical-reasonForReferral"
       label="Reason for referral"
       rows={3}
@@ -23,6 +24,7 @@
 
   <Field label="Relevant clinical history" required inputId="clinical-relevantHistory">
     <TextAreaInput
+      autoResize
       id="clinical-relevantHistory"
       label="Relevant clinical history"
       rows={3}
@@ -34,6 +36,7 @@
 
   <Field label="Presenting problem" inputId="clinical-presentingProblem">
     <TextAreaInput
+      autoResize
       id="clinical-presentingProblem"
       label="Presenting problem"
       rows={2}
@@ -57,6 +60,7 @@
     inputId="clinical-redFlagSymptoms"
   >
     <TextAreaInput
+      autoResize
       id="clinical-redFlagSymptoms"
       aria-describedby="clinical-redFlagSymptoms-desc"
       label="Red-flag symptoms"

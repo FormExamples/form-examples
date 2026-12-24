@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -32,6 +32,7 @@
   {#if t.previousSurgery === 'yes'}
     <Field label="Surgery details" inputId="surgeryDetails">
       <TextAreaInput
+        autoResize
         id="surgeryDetails"
         label="Surgery details"
         rows={2}
@@ -59,6 +60,7 @@
   {#if t.previousChemotherapy === 'yes'}
     <Field label="Chemotherapy regimens" inputId="chemoRegimens">
       <TextAreaInput
+        autoResize
         id="chemoRegimens"
         label="Chemotherapy regimens"
         rows={2}
@@ -86,6 +88,7 @@
   {#if t.previousRadiation === 'yes'}
     <Field label="Radiation details" inputId="radiationDetails">
       <TextAreaInput
+        autoResize
         id="radiationDetails"
         label="Radiation details"
         rows={2}
@@ -113,6 +116,7 @@
   {#if t.previousImmunotherapy === 'yes'}
     <Field label="Immunotherapy details" inputId="immunoDetails">
       <TextAreaInput
+        autoResize
         id="immunoDetails"
         label="Immunotherapy details"
         rows={2}
@@ -140,6 +144,7 @@
   {#if t.previousTargetedTherapy === 'yes'}
     <Field label="Targeted therapy details" inputId="targetedDetails">
       <TextAreaInput
+        autoResize
         id="targetedDetails"
         label="Targeted therapy details"
         rows={2}
@@ -167,6 +172,7 @@
   {#if t.clinicalTrialParticipation === 'yes'}
     <Field label="Clinical trial details" inputId="trialDetails">
       <TextAreaInput
+        autoResize
         id="trialDetails"
         label="Clinical trial details"
         rows={2}

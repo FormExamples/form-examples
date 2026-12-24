@@ -9,7 +9,7 @@ A Svelte 5 headless primitive that renders a single `<a class="skip-link ...">` 
 ## What it does
 
 - Renders a native anchor with the provided `href` (default `"#content"`).
-- Displays the `label` as the link text (default `"Skip to content"`).
+- Displays the required `label` as the link text.
 - Spreads `...restProps` onto the `<a>` (including `class`, `style`, event handlers).
 
 No visual styling is included; consumers typically hide the link until it receives focus.
@@ -31,26 +31,26 @@ No visual styling is included; consumers typically hide the link until it receiv
 1. Import the component.
 2. Place it as the very first focusable element inside `<body>` (typically inside a header or layout wrapper).
 3. Ensure the target element (by default `#content`) exists on the page.
-4. Provide a localized `label` if not English.
+4. Pass the translated link text in `label`.
 5. Use CSS to visually hide the link until focused.
 
 ## Props
 
 - `class` (string, optional, default `""`) - merged with the base `skip-link` class.
 - `href` (string, optional, default `"#content"`) - anchor target.
-- `label` (string, optional, default `"Skip to content"`) - visible link text.
+- `label` (string, required) - visible link text.
 - `...restProps` - spread onto the `<a>`.
 
 ## Usage
 
-Default usage:
+The default target is `#content`.
 
 ```svelte
 <script lang="ts">
   import SkipLink from "./SkipLink.svelte";
 </script>
 
-<SkipLink /><main id="content">...</main>
+<SkipLink label="Skip to content" /><main id="content">...</main>
 ```
 
 Custom target and localized label:
@@ -79,6 +79,13 @@ Custom class for focus styling:
   label="Skip navigation"
   class="sr-only-focusable"
 />
+
+<main
+  id="content"
+  tabindex="-1"
+>
+  Main content
+</main>
 ```
 
 Multiple targets:
@@ -102,6 +109,23 @@ Multiple targets:
     label="Skip to footer"
   />
 </nav>
+
+<search
+  id="search"
+  tabindex="-1">Library search</search
+>
+<main
+  id="main"
+  tabindex="-1"
+>
+  Main content
+</main>
+<footer
+  id="footer"
+  tabindex="-1"
+>
+  Contact details
+</footer>
 ```
 
 Inside app shell:
@@ -112,7 +136,7 @@ Inside app shell:
   import Header from "../Header/Header.svelte";
 </script>
 
-<SkipLink />
+<SkipLink label="Skip to content" />
 <Header label="Site header">...</Header>
 <main
   id="content"

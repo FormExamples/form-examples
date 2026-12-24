@@ -13,7 +13,9 @@ See [components/diff/index.md](../../../components/diff/index.md) for the full c
   import Diff from "./Diff.svelte";
 </script>
 
-<Diff />
+<Diff label="Delivery date change"
+  ><p>Delivery moved from <del>Monday</del> to <ins>Tuesday</ins>.</p></Diff
+>
 ```
 
 ## Files

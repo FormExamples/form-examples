@@ -1,7 +1,7 @@
 <script lang="ts">
   import { DateInput, EmailInput, RadioGroup, TextInput } from '@lilydesignsystem/svelte-headless';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
 
   import { assessment } from '#lib/stores/assessment.svelte.js';
 

@@ -11,14 +11,14 @@ A headless fieldset that groups related radio buttons under the ARIA `radiogroup
 
 ## What it does
 
-- Renders a `<fieldset>` with `role="radiogroup"` and an accessible `aria-label`.
+- Renders a `<fieldset>` with `role="radiogroup"` and an optional `aria-label`.
 - Renders its children — typically `RedOrangeYellowGreenBlueRadioInput` elements or native `<input type="radio">` wrapped in `<label>`.
 - Does no state management; selection is handled by native radio behavior (same `name` attribute makes the radios mutually exclusive).
 
 ## When to use it
 
 - Any mutually exclusive choice from a small, visible set of options (size, shipping method, preference).
-- When you want a semantic group landmark that assistive tech announces as a whole.
+- When you want a named group that assistive tech announces as a whole.
 
 ## When not to use it
 
@@ -31,139 +31,85 @@ A headless fieldset that groups related radio buttons under the ARIA `radiogroup
 
 Import and wrap radios — each with the same `name` — inside.
 
-```svelte
-import RedOrangeYellowGreenBlueRadioGroup from './RedOrangeYellowGreenBlueRadioGroup.svelte';
+```ts
+import RedOrangeYellowGreenBlueRadioGroup from "./RedOrangeYellowGreenBlueRadioGroup.svelte";
 ```
 
 ## Props
 
 - `class` (`className`): string, default `""`. CSS class appended to `red-orange-yellow-green-blue-radio-group`.
-- `label`: string, required. Accessible name for the group via `aria-label`.
+- `label`: string, optional when a legend or `aria-labelledby` names the group.
 - `children`: Snippet, required. Radio inputs and their labels.
 - `...restProps`: spread onto the `<fieldset>`.
 
 ## Usage
 
-### Basic radio group with `<label>`-wrapped inputs
-
-```svelte
-<script lang="ts">
-  import RedOrangeYellowGreenBlueRadioGroup from "./RedOrangeYellowGreenBlueRadioGroup.svelte";
-</script>
-
-<RedOrangeYellowGreenBlueRadioGroup label="Size">
-  <label
-    ><input
-      type="radio"
-      name="size"
-      value="s"
-    /> Small</label
-  >
-  <label
-    ><input
-      type="radio"
-      name="size"
-      value="m"
-    /> Medium</label
-  >
-  <label
-    ><input
-      type="radio"
-      name="size"
-      value="l"
-    /> Large</label
-  >
-</RedOrangeYellowGreenBlueRadioGroup>
-```
-
-### Composed with RedOrangeYellowGreenBlueRadioInput
+Place a visible `<legend>` first to name the group. Give each `RedOrangeYellowGreenBlueRadioInput` a visible label and the same `name`. Use a different name for each independent set in the form.
 
 ```svelte
 <script lang="ts">
   import RedOrangeYellowGreenBlueRadioGroup from "./RedOrangeYellowGreenBlueRadioGroup.svelte";
   import RedOrangeYellowGreenBlueRadioInput from "../RedOrangeYellowGreenBlueRadioInput/RedOrangeYellowGreenBlueRadioInput.svelte";
-</script>
-
-<RedOrangeYellowGreenBlueRadioGroup label="Shipping method">
-  <RedOrangeYellowGreenBlueRadioInput
-    label="Standard"
-    name="shipping"
-    value="standard"
-    checked
-  />
-  <RedOrangeYellowGreenBlueRadioInput
-    label="Express"
-    name="shipping"
-    value="express"
-  />
-  <RedOrangeYellowGreenBlueRadioInput
-    label="Overnight"
-    name="shipping"
-    value="overnight"
-  />
-</RedOrangeYellowGreenBlueRadioGroup>
-```
-
-### Binding selected value
-
-```svelte
-<script lang="ts">
-  import RedOrangeYellowGreenBlueRadioGroup from "./RedOrangeYellowGreenBlueRadioGroup.svelte";
-
-  let choice = $state("yes");
-</script>
-
-<RedOrangeYellowGreenBlueRadioGroup label="Subscribe to newsletter?">
-  <label
-    ><input
-      type="radio"
-      name="sub"
-      value="yes"
-      bind:group={choice}
-    /> Yes</label
-  >
-  <label
-    ><input
-      type="radio"
-      name="sub"
-      value="no"
-      bind:group={choice}
-    /> No</label
-  >
-</RedOrangeYellowGreenBlueRadioGroup>
-<p>You chose: {choice}</p>
-```
-
-### From data
-
-```svelte
-<script lang="ts">
-  import RedOrangeYellowGreenBlueRadioGroup from "./RedOrangeYellowGreenBlueRadioGroup.svelte";
-
   const options = [
-    { value: "s", label: "Small" },
-    { value: "m", label: "Medium" },
-    { value: "l", label: "Large" },
+    { value: "red", label: "Critical" },
+    { value: "orange", label: "High" },
+    { value: "yellow", label: "Medium" },
+    { value: "green", label: "Low" },
+    { value: "blue", label: "Informational" },
   ];
-  let size = $state("m");
 </script>
 
-<RedOrangeYellowGreenBlueRadioGroup label="Size">
-  {#each options as o}
+<RedOrangeYellowGreenBlueRadioGroup>
+  <legend>Issue priority</legend>
+  {#each options as option (option.value)}
+    <label>
+      <RedOrangeYellowGreenBlueRadioInput
+        name="priority"
+        value={option.value}
+        checked={option.value === options[0].value}
+      />
+      {option.label}
+    </label>
+  {/each}
+</RedOrangeYellowGreenBlueRadioGroup>
+```
+
+### Binding a selected value
+
+For two-way binding, use Svelte's `bind:group` on native inputs. The fieldset groups the choices and has no bindable value.
+
+```svelte
+<script lang="ts">
+  import RedOrangeYellowGreenBlueRadioGroup from "./RedOrangeYellowGreenBlueRadioGroup.svelte";
+  const options = [
+    { value: "red", label: "Critical" },
+    { value: "orange", label: "High" },
+    { value: "yellow", label: "Medium" },
+    { value: "green", label: "Low" },
+    { value: "blue", label: "Informational" },
+  ];
+  let choice = $state("red");
+</script>
+
+<RedOrangeYellowGreenBlueRadioGroup>
+  <legend>Issue priority</legend>
+  {#each options as option (option.value)}
     <label>
       <input
         type="radio"
-        name="size"
-        value={o.value}
-        bind:group={size}
+        name="priority"
+        value={option.value}
+        bind:group={choice}
       />
-      {o.label}
+      {option.label}
     </label>
   {/each}
 </RedOrangeYellowGreenBlueRadioGroup>
 ```
 
 ### Disabled group
+
+Pass `disabled` to the group to disable its options together. Disabled options are omitted from the submitted form data.
 
 ```svelte
 <script lang="ts">
@@ -179,7 +125,6 @@ import RedOrangeYellowGreenBlueRadioGroup from './RedOrangeYellowGreenBlueRadioG
       type="radio"
       name="region"
       value="eu"
-      disabled
     /> EU</label
   >
   <label
@@ -187,7 +132,6 @@ import RedOrangeYellowGreenBlueRadioGroup from './RedOrangeYellowGreenBlueRadioG
       type="radio"
       name="region"
       value="us"
-      disabled
     /> US</label
   >
 </RedOrangeYellowGreenBlueRadioGroup>
@@ -197,7 +141,7 @@ import RedOrangeYellowGreenBlueRadioGroup from './RedOrangeYellowGreenBlueRadioG
 
 - `role="radiogroup"` + `aria-label` announces the group's purpose.
 - Native `<fieldset>` with same-named `<input type="radio">` children provides built-in mutual exclusion and roving tab-stop behavior (Arrow keys move selection; Tab enters / exits the group).
-- If you prefer a visible legend, use a native `<fieldset>` / `<legend>` instead of `RedOrangeYellowGreenBlueRadioGroup`.
+- A `<legend>` inside the group gives it a visible name. Use `aria-labelledby` for an existing heading or `label` for a name without visible text.
 
 ## Related components
 

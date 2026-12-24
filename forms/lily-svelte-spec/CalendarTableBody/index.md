@@ -106,11 +106,20 @@ Import `CalendarTableBody` from `./CalendarTableBody.svelte`. Place inside `Cale
 ### With data attribute
 
 ```svelte
-<CalendarTableBody data-month="january">
-  <CalendarTableRow>
-    <CalendarTableTD>1</CalendarTableTD>
-  </CalendarTableRow>
-</CalendarTableBody>
+<script lang="ts">
+  import CalendarTableBody from "./CalendarTableBody.svelte";
+  import CalendarTable from "../CalendarTable/CalendarTable.svelte";
+  import CalendarTableRow from "../CalendarTableRow/CalendarTableRow.svelte";
+  import CalendarTableTD from "../CalendarTableTD/CalendarTableTD.svelte";
+</script>
+
+<CalendarTable label="January 2025">
+  <CalendarTableBody data-month="january">
+    <CalendarTableRow>
+      <CalendarTableTD>1</CalendarTableTD>
+    </CalendarTableRow>
+  </CalendarTableBody>
+</CalendarTable>
 ```
 
 ### Reactive rows from a date array

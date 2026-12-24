@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   import { assessment } from '#lib/stores/assessment.svelte.js';
@@ -22,6 +22,7 @@
 
   <Field label="Pain management preferences" inputId="painManagementPreferences">
     <TextAreaInput
+      autoResize
       id="painManagementPreferences"
       label="Pain management preferences"
       rows={4}
@@ -32,6 +33,7 @@
 
   <Field label="Nutrition and hydration wishes" inputId="nutritionHydrationWishes">
     <TextAreaInput
+      autoResize
       id="nutritionHydrationWishes"
       label="Nutrition and hydration wishes"
       rows={4}
@@ -42,6 +44,7 @@
 
   <Field label="Ventilation wishes" inputId="ventilationWishes">
     <TextAreaInput
+      autoResize
       id="ventilationWishes"
       label="Ventilation wishes"
       rows={4}
@@ -52,6 +55,7 @@
 
   <Field label="Resuscitation wishes" inputId="resuscitationWishes">
     <TextAreaInput
+      autoResize
       id="resuscitationWishes"
       label="Resuscitation wishes"
       rows={4}
@@ -62,6 +66,7 @@
 
   <Field label="Antibiotics wishes" inputId="antibioticsWishes">
     <TextAreaInput
+      autoResize
       id="antibioticsWishes"
       label="Antibiotics wishes"
       rows={3}
@@ -72,6 +77,7 @@
 
   <Field label="Hospitalisation wishes" inputId="hospitalisationWishes">
     <TextAreaInput
+      autoResize
       id="hospitalisationWishes"
       label="Hospitalisation wishes"
       rows={3}
@@ -82,6 +88,7 @@
 
   <Field label="Blood transfusion wishes" inputId="bloodTransfusionWishes">
     <TextAreaInput
+      autoResize
       id="bloodTransfusionWishes"
       label="Blood transfusion wishes"
       rows={3}
@@ -92,6 +99,7 @@
 
   <Field label="Organ donation wishes" inputId="organDonationWishes">
     <TextAreaInput
+      autoResize
       id="organDonationWishes"
       label="Organ donation wishes"
       rows={3}

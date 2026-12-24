@@ -34,7 +34,7 @@ Place one or more `DoListItem`s inside a `DoList`.
   import DoListItem from "./DoListItem.svelte";
 </script>
 
-<DoList>
+<DoList label="Recommended">
   <DoListItem>Use descriptive alt text for images</DoListItem>
 </DoList>
 ```
@@ -52,7 +52,12 @@ Place one or more `DoListItem`s inside a `DoList`.
 ### 1. Inside DoList
 
 ```svelte
-<DoList>
+<script lang="ts">
+  import DoListItem from "./DoListItem.svelte";
+  import DoList from "../DoList/DoList.svelte";
+</script>
+
+<DoList label="Recommended">
   <DoListItem>Write clear labels</DoListItem>
   <DoListItem>Use semantic HTML</DoListItem>
 </DoList>
@@ -61,10 +66,17 @@ Place one or more `DoListItem`s inside a `DoList`.
 ### 2. Side-by-side with DontListItem
 
 ```svelte
-<DoList>
+<script lang="ts">
+  import DoListItem from "./DoListItem.svelte";
+  import DoList from "../DoList/DoList.svelte";
+  import DontList from "../DontList/DontList.svelte";
+  import DontListItem from "../DontListItem/DontListItem.svelte";
+</script>
+
+<DoList label="Recommended">
   <DoListItem>Write clear error messages</DoListItem>
 </DoList>
-<DontList>
+<DontList label="Avoid">
   <DontListItem>Use technical jargon in errors</DontListItem>
 </DontList>
 ```
@@ -72,7 +84,12 @@ Place one or more `DoListItem`s inside a `DoList`.
 ### 3. Rich content
 
 ```svelte
-<DoList>
+<script lang="ts">
+  import DoListItem from "./DoListItem.svelte";
+  import DoList from "../DoList/DoList.svelte";
+</script>
+
+<DoList label="Recommended">
   <DoListItem>
     Use <code>aria-label</code> to describe unlabelled controls
   </DoListItem>
@@ -82,6 +99,10 @@ Place one or more `DoListItem`s inside a `DoList`.
 ### 4. Inside a plain list
 
 ```svelte
+<script lang="ts">
+  import DoListItem from "./DoListItem.svelte";
+</script>
+
 <ul aria-label="Recommended practices">
   <DoListItem>Provide visible focus indicators</DoListItem>
   <DoListItem>Use sufficient color contrast</DoListItem>
@@ -91,8 +112,15 @@ Place one or more `DoListItem`s inside a `DoList`.
 ### 5. Styled via data-recommendation
 
 ```svelte
-<DoListItem class="with-icon">Keep copy short</DoListItem>
-<!-- CSS may target [data-recommendation="do"]::before for a checkmark -->
+<script lang="ts">
+  import DoListItem from "./DoListItem.svelte";
+  import DoList from "../DoList/DoList.svelte";
+</script>
+
+<DoList label="Recommended">
+  <DoListItem class="with-icon">Keep copy short</DoListItem>
+  <!-- CSS may target [data-recommendation="do"]::before for a checkmark -->
+</DoList>
 ```
 
 ## Accessibility
@@ -103,7 +131,7 @@ Place one or more `DoListItem`s inside a `DoList`.
 
 ## Related components
 
-- `DoList` — the ordered-list container.
+- `DoList` — the unordered list container.
 - `DontList`, `DontListItem` — the paired anti-pattern list.
 - `CheckListItem`, `TaskListItem`, `SummaryListItem` — other list-item variants.
 

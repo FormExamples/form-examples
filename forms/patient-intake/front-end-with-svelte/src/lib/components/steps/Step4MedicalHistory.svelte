@@ -1,7 +1,7 @@
 <script lang="ts">
   import { CheckboxGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
 
   import { assessment } from '#lib/stores/assessment.svelte.js';
 
@@ -46,6 +46,7 @@
 
   <Field label="Previous Surgeries" inputId="surgeries">
     <TextAreaInput
+      autoResize
       id="surgeries"
       label="Previous Surgeries"
       placeholder="List any previous surgeries with approximate dates"
@@ -55,6 +56,7 @@
 
   <Field label="Previous Hospitalizations" inputId="hospitalizations">
     <TextAreaInput
+      autoResize
       id="hospitalizations"
       label="Previous Hospitalizations"
       placeholder="List any previous hospital stays with approximate dates and reasons"
@@ -64,6 +66,7 @@
 
   <Field label="Ongoing Treatments" inputId="treatments">
     <TextAreaInput
+      autoResize
       id="treatments"
       label="Ongoing Treatments"
       placeholder="Describe any ongoing treatments or therapies"

@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const f = assessment.data.fx;
 </script>
@@ -13,6 +13,7 @@
 
   <Field label="Broken components" inputId="fxBrokenComponents">
     <TextAreaInput
+      autoResize
       id="fxBrokenComponents"
       label="Broken components"
       rows={3}
@@ -22,6 +23,7 @@
 
   <Field label="Failed services" inputId="fxFailedServices">
     <TextAreaInput
+      autoResize
       id="fxFailedServices"
       label="Failed services"
       rows={3}

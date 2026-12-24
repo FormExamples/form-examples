@@ -9,11 +9,11 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, required. Accessible name via aria-label on both input and listbox.
+    //   label — string, optional with a visible label. Accessible name via aria-label on both input and listbox.
     //   inputId — string, optional. Put on the inner control, so a <label for> (Field's inputId) names it; label is then
     //     optional, and an empty label renders no aria-label (tasks.md P85-T24).
     //   describedBy — string, optional. Ids put in aria-describedby on the inner control, such as Field's description and
-    //     error (its describedBy), which restProps cannot reach because they go to the wrapper (tasks.md P96-T17).
+    //     error. Additional aria-describedby IDs follow them (tasks.md P96-T17).
     //   invalid — boolean, default false. Sets aria-invalid="true" on the inner control while an error is shown.
     //   value — string, default "". Bindable current text input value.
     //   open — boolean, default false. Bindable dropdown visibility state.
@@ -72,6 +72,8 @@
     //   - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
     import type { SvelteHTMLElements } from "svelte/elements";
+    import { afterFormReset, formOwner } from "../after-form-reset";
+    import { compositeAria } from "../Field/composite-aria";
     import { warnMissingName } from "../dev-warning";
     import { untrack, type Snippet } from "svelte";
 
@@ -105,7 +107,7 @@
         label?: string;
         /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
         inputId?: string;
-        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby: aria-labelledby passed through the rest props lands on the root, which names nothing a screen reader stops on (tasks.md P85-T24). */
+        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby. Takes precedence over the forwarded name (tasks.md P85-T24). */
         labelledBy?: string;
         /** Ids for aria-describedby on the inner control, such as Field's describedBy (tasks.md P96-T17). */
         describedBy?: string;
@@ -151,6 +153,10 @@
         | "children"
     > = $props();
 
+    const aria = $derived(
+        compositeAria(restProps, { label, inputId, labelledBy, describedBy, invalid }),
+    );
+
     $effect(() =>
         warnMissingName(
             "Combobox",
@@ -191,7 +197,7 @@
         const isOpen = open;
         void value;
         // Closed is free: the status is cleared at once and no timer waits (spec/headless, unused means free).
-        if (!isOpen) {
+        if (!isOpen || !words) {
             status = "";
             return;
         }
@@ -199,30 +205,29 @@
         return () => clearTimeout(timer);
     });
 
-    // Form reset: the hidden input's value is its default, so a reset leaves it as the user left it, and the text box goes
-    // back to its default attribute, which the framework may not have written. Put the text and the selection back to
-    // what they were given first, one tick after `reset`, and not when the reset was cancelled (as WheelPicker does).
-    let field = $state<HTMLInputElement>();
+    // The browser resets the text. Restore the submitted choice after the
+    // reset succeeds, unless a new edit already replaced the reset text.
     const initialValue = untrack(() => value);
+    // Svelte delivers the default in a microtask after reset. The user
+    // may already have entered another query by the time it runs.
+    function readText(next: string) {
+        value = input?.value ?? next;
+    }
+
     const initialSelected = untrack(() => selected);
     $effect(() => {
-        const owner = field?.form;
+        const owner = formOwner(input, form);
         if (!owner) return;
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const onReset = (event: Event) => {
-            clearTimeout(timer);
-            timer = setTimeout(() => {
-                if (event.defaultPrevented) return;
-                value = initialValue;
+        return afterFormReset(
+            owner,
+            () => {
+                if (!input || input.value !== input.defaultValue) return;
+                value = input.value;
                 selected = initialSelected;
-                if (input && input.value !== initialValue) input.value = initialValue;
-            }, 0);
-        };
-        owner.addEventListener("reset", onReset);
-        return () => {
-            clearTimeout(timer);
-            owner.removeEventListener("reset", onReset);
-        };
+                open = false;
+            },
+            input,
+        );
     });
 
     // Closed from outside: no highlight survives into the next opening.
@@ -235,25 +240,24 @@
 <div
     class={["combobox", className]}
     {...restProps}
+    {...aria.wrapper}
 >
     <input
         type="text"
         role="combobox"
+        {form}
         id={inputId}
-        aria-labelledby={labelledBy}
-        aria-label={label || undefined}
-        aria-describedby={describedBy || undefined}
-        aria-invalid={invalid || undefined}
+        {...aria.control}
         aria-expanded={open}
         aria-controls={listboxId}
         aria-autocomplete="list"
         bind:this={input}
-        bind:value
+        bind:value={() => value, readText}
+        defaultValue={initialValue}
         oninput={() => (selected = "")}
     />
     {#if name}
         <input
-            bind:this={field}
             type="hidden"
             {name}
             value={selected}
@@ -266,8 +270,7 @@
         popover="manual"
         use:popoverState={open}
         id={listboxId}
-        aria-labelledby={labelledBy}
-        aria-label={label || undefined}
+        {...aria.name}
     >
         {@render children?.()}
     </div>

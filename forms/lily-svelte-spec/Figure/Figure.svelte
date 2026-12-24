@@ -48,6 +48,8 @@
     //   - WAI-ARIA img role: https://www.w3.org/TR/wai-aria-1.2/#img
     //   - MDN figure element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figure
 
+    import { resolveLabel } from "../Label/resolve-label";
+    import { warnMissingName } from "../dev-warning";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
@@ -59,14 +61,23 @@
         SvelteHTMLElements["figure"],
         "label" | "children"
     > = $props();
+
+    $effect(() =>
+        warnMissingName(
+            "Figure",
+            label?.trim(),
+            restProps["aria-label"]?.trim(),
+            restProps["aria-labelledby"]?.trim(),
+        ),
+    );
 </script>
 
 <!-- Figure.svelte -->
 <figure
     class={["figure", className]}
     role="img"
-    aria-label={label}
     {...restProps}
+    aria-label={resolveLabel(label, restProps["aria-label"])}
 >
     {@render children?.()}
 </figure>

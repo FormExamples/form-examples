@@ -1,10 +1,10 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const d = assessment.data.dietaryHistory;
   const yesNo = [
@@ -18,6 +18,7 @@
 
   <Field label="Describe your typical diet" inputId="typicalDiet">
     <TextAreaInput
+      autoResize
       id="typicalDiet"
       label="Typical diet"
       rows={3}
@@ -86,6 +87,7 @@
   {#if d.appetiteDecreased === 'yes'}
     <Field label="Appetite change notes" inputId="appetiteChangeNotes">
       <TextAreaInput
+        autoResize
         id="appetiteChangeNotes"
         label="Appetite change notes"
         rows={2}
@@ -196,6 +198,7 @@
   {#if d.culturalReligiousRestrictions === 'yes'}
     <Field label="Details of restrictions" inputId="culturalReligiousDetails">
       <TextAreaInput
+        autoResize
         id="culturalReligiousDetails"
         label="Cultural or religious details"
         rows={2}

@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const h = assessment.data.historyOfPresentIllness;
   const yesNo = [
@@ -65,6 +65,7 @@
 
   <Field label="Aggravating factors" inputId="aggravatingFactors">
     <TextAreaInput
+      autoResize
       id="aggravatingFactors"
       label="Aggravating factors"
       rows={2}
@@ -74,6 +75,7 @@
 
   <Field label="Relieving factors" inputId="relievingFactors">
     <TextAreaInput
+      autoResize
       id="relievingFactors"
       label="Relieving factors"
       rows={2}
@@ -83,6 +85,7 @@
 
   <Field label="Associated symptoms" inputId="associatedSymptoms">
     <TextAreaInput
+      autoResize
       id="associatedSymptoms"
       label="Associated symptoms"
       rows={2}

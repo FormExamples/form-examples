@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateMseGrade } from '#lib/engine/mse-grader.js';
   import { statusLabel, statusColor, riskLevelDisplay, riskLevelColor } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -43,6 +43,7 @@
 
   <Field label="Clinical formulation" inputId="summary-clinicalFormulation">
     <TextAreaInput
+      autoResize
       id="summary-clinicalFormulation"
       label="Clinical formulation"
       rows={5}

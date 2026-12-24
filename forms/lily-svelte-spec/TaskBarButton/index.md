@@ -93,6 +93,8 @@ Import the component and place one or more `TaskBarButton` elements inside a `Ta
 
 ## Accessibility
 
+- Use `disabled` for native disabling. With `aria-disabled="true"`, the button blocks clicks, Enter and Space, including clicks on its children. Set the attribute to `false` or remove it to restore activation.
+
 - Uses the implicit `button` role from the native `<button>` element; no explicit role needed.
 - `type="button"` prevents accidental form submission when placed inside a form.
 - The `disabled` attribute is announced by assistive technology and removes the button from the tab sequence.

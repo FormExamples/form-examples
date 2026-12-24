@@ -195,4 +195,33 @@ describe("ContextMenu and modifier keys", () => {
             expect(press("ArrowDown", { [modifier]: true })).toBe(false);
         expect(press("ArrowDown")).toBe(true);
     });
+
+    test("Escape from an empty fallback menu restores the opener", async () => {
+        const opener = document.body.appendChild(document.createElement("button"));
+        try {
+            opener.focus();
+            render(Subject, {
+                props: { label: "Actions", open: true, children: textSnippet("No actions") },
+            });
+            expect(document.activeElement).toBe(screen.getByRole("menu"));
+            await userEvent.setup().keyboard("{Escape}");
+            expect(screen.queryByRole("menu")).toBeNull();
+            expect(document.activeElement).toBe(opener);
+        } finally {
+            opener.remove();
+        }
+    });
+
+    test("submenu triggers and cancelled choices leave the menu open until an outside press", async () => {
+        const user = userEvent.setup();
+        render(Subject, { props: { label: "Actions", open: true, children: menuItemsSnippet() } });
+        const [cut, copy] = screen.getAllByRole("menuitem");
+        cut.setAttribute("aria-controls", "more");
+        copy.addEventListener("click", (event) => event.preventDefault());
+        await user.click(cut);
+        await user.click(copy);
+        expect(screen.getByRole("menu")).toBeTruthy();
+        await user.click(document.body);
+        expect(screen.queryByRole("menu")).toBeNull();
+    });
 });

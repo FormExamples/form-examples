@@ -8,10 +8,10 @@ A headless Svelte 5 component wrapping `<details>`. It is the leaf of the Accord
 
 ## What it does
 
-- Renders `<details class="accordion-list-item {className}">`.
+- Renders `<li class="accordion-list-item">` with a native `<details>` inside.
 - Exposes `open` via `$bindable(false)` so consumers can read or write the expanded state through `bind:open`.
 - Delegates to the browser for toggle semantics, focus, keyboard handling, and expansion animation hooks.
-- Spreads `...restProps` onto the `<details>` element.
+- Spreads `...restProps` onto the `<li>` element.
 
 ## When to use it
 
@@ -34,78 +34,33 @@ Import `AccordionListItem` from `./AccordionListItem.svelte`. Provide a `<summar
 - `class` — string, default `""`. CSS class appended to `accordion-list-item`.
 - `open` — boolean, default `false`, bindable via `$bindable()`. Whether the disclosure is expanded.
 - `children` — `Snippet`, required. A `<summary>` followed by body content.
-- `...restProps` — additional HTML attributes spread onto the `<details>` element.
+- `...restProps` — additional HTML attributes spread onto the `<li>` element.
 
 ## Usage
 
-### Basic expandable item
+Put the summary first. `bind:open` keeps an external button and the native disclosure in sync. Use `aria-disabled="true"` on an unavailable item to block activation while leaving its summary in the tab order.
 
 ```svelte
 <script lang="ts">
   import AccordionListItem from "./AccordionListItem.svelte";
-</script>
-
-<AccordionListItem>
-  <summary>What is Svelte?</summary>
-  <p>A compiler-based UI framework.</p>
-</AccordionListItem>
-```
-
-### Pre-expanded with binding
-
-```svelte
-<script lang="ts">
-  import AccordionListItem from "./AccordionListItem.svelte";
-
-  let isOpen = $state(true);
-</script>
-
-<AccordionListItem bind:open={isOpen}>
-  <summary>Details</summary>
-  <p>Expanded content.</p>
-</AccordionListItem>
-
-<p>Is open: {isOpen}</p>
-```
-
-### Programmatically open from a button
-
-```svelte
-<script lang="ts">
-  import AccordionListItem from "./AccordionListItem.svelte";
-  import Button from "../Button/Button.svelte";
-
+  import AccordionList from "../AccordionList/AccordionList.svelte";
   let open = $state(false);
 </script>
 
-<Button onclick={() => (open = !open)}>Toggle</Button>
-<AccordionListItem bind:open>
-  <summary>Advanced options</summary>
-  <p>Advanced settings here.</p>
-</AccordionListItem>
-```
-
-### Full composition inside Nav/List
-
-```svelte
-<script lang="ts">
-  import AccordionNav from "../AccordionNav/AccordionNav.svelte";
-  import AccordionList from "../AccordionList/AccordionList.svelte";
-  import AccordionListItem from "./AccordionListItem.svelte";
-</script>
-
-<AccordionNav label="FAQ">
-  <AccordionList label="Questions">
-    <AccordionListItem>
-      <summary>Q1</summary>
-      <p>A1</p>
-    </AccordionListItem>
-    <AccordionListItem>
-      <summary>Q2</summary>
-      <p>A2</p>
-    </AccordionListItem>
-  </AccordionList>
-</AccordionNav>
+<AccordionList label="Delivery">
+  <AccordionListItem bind:open>
+    <summary>Tracking</summary>
+    <p>Check the dispatch email.</p>
+  </AccordionListItem>
+  <AccordionListItem aria-disabled="true">
+    <summary>Change address</summary>
+    <p>Address options</p>
+  </AccordionListItem>
+</AccordionList>
+<button
+  type="button"
+  onclick={() => (open = !open)}>{open ? "Hide tracking" : "Show tracking"}</button
+>
 ```
 
 ## Accessibility

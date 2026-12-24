@@ -4,11 +4,11 @@
   // per-domain statuses visible throughout, because the time available is the
   // number the whole assessment turns on.
   import { page } from '$app/state';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { Button, ErrorSummary, Panel, Progress } from '@lilydesignsystem/svelte-headless';
-  import Form from '#lib/components/ui/Form.svelte';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1AssessmentContext from '#lib/components/steps/Step1AssessmentContext.svelte';
   import Step2PatientAndProcedure from '#lib/components/steps/Step2PatientAndProcedure.svelte';
@@ -169,6 +169,7 @@
             ? 'in-progress'
             : 'waiting'}
         current={step.number === firstUnfinished}
+        aria-current={step.number === firstUnfinished ? 'step' : undefined}
       >
         <button type="button" onclick={() => scrollToStep(step.number)}>{step.shortTitle}</button>
       </StepListItem>
@@ -176,7 +177,11 @@
   </StepList>
 
   <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-start">
-    <Form label="Perioperative optimization assessment" onsubmit={(e: Event) => e.preventDefault()}>
+    <Form
+      novalidate
+      label="Perioperative optimization assessment"
+      onsubmit={(e: Event) => e.preventDefault()}
+    >
       {#if showErrors && errors.length > 0}
         <ErrorSummary title="Please correct the following">
           <ul>

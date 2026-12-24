@@ -77,6 +77,7 @@
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
+    import { descriptionIds } from "./composite-aria";
     import { attachFieldLink, newFieldLinkMemory } from "./field-control";
 
     let {
@@ -149,9 +150,12 @@
     let descId = $derived(`${fieldId}-desc`);
     let errorId = $derived(`${fieldId}-error`);
     let describedBy = $derived(
-        [description ? descId : undefined, error ? errorId : undefined, extraDescribedBy]
-            .filter(Boolean)
-            .join(" ") || undefined,
+        descriptionIds(
+            description ? descId : undefined,
+            error ? errorId : undefined,
+            extraDescribedBy,
+            as === "fieldset" || !restProps.role ? restProps["aria-describedby"] : undefined,
+        ),
     );
 
     // Link the description and the error to the control the label points at, merged with the consumer's own ids, and mark
@@ -184,8 +188,12 @@
     class={["field", className]}
     data-required={required || undefined}
     data-invalid={error ? "" : undefined}
-    aria-describedby={as === "fieldset" ? describedBy : undefined}
     {...restProps}
+    aria-describedby={as === "fieldset"
+        ? describedBy
+        : restProps.role
+          ? restProps["aria-describedby"]
+          : undefined}
 >
     {#if as === "fieldset"}
         <legend class="field-label">{@render labelText()}</legend>

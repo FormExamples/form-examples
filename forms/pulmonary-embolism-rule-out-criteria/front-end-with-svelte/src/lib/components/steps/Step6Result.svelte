@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculatePercGrade } from '#lib/engine/perc-grader.js';
   import { classificationLabel, classificationColor } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -37,6 +37,7 @@
 
   <Field label="Clinical note" inputId="result-clinicalNote">
     <TextAreaInput
+      autoResize
       id="result-clinicalNote"
       label="Clinical note"
       rows={4}

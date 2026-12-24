@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const vf = assessment.data.visualFieldPupils;
   const yesNo = [
@@ -67,6 +67,7 @@
     {#if vf.visualFieldResultRight === 'abnormal' || vf.visualFieldResultLeft === 'abnormal'}
       <Field label="Visual field defect details" inputId="vfDetails">
         <TextAreaInput
+          autoResize
           id="vfDetails"
           label="VF details"
           rows={2}
@@ -146,6 +147,7 @@
   {#if vf.colourVisionNormal === 'no'}
     <Field label="Colour vision test details" inputId="colourDetails">
       <TextAreaInput
+        autoResize
         id="colourDetails"
         label="Colour vision details"
         rows={2}

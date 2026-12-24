@@ -2,9 +2,9 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateNipeGrade } from '#lib/engine/nipe-grader.js';
   import { componentResultColor, componentResultLabel } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const e = assessment.data.eyes;
   const grade = $derived(calculateNipeGrade(assessment.data));

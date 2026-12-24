@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const t = assessment.data.txpx;
 </script>
@@ -13,6 +13,7 @@
 
   <Field label="Mitigation steps" inputId="txMitigationSteps">
     <TextAreaInput
+      autoResize
       id="txMitigationSteps"
       label="Mitigation steps"
       rows={3}
@@ -21,15 +22,22 @@
   </Field>
 
   <Field label="Fix plan" inputId="txFixPlan">
-    <TextAreaInput id="txFixPlan" label="Fix plan" rows={3} bind:value={t.txFixPlan} />
+    <TextAreaInput autoResize id="txFixPlan" label="Fix plan" rows={3} bind:value={t.txFixPlan} />
   </Field>
 
   <Field label="Workaround" inputId="txWorkaround">
-    <TextAreaInput id="txWorkaround" label="Workaround" rows={2} bind:value={t.txWorkaround} />
+    <TextAreaInput
+      autoResize
+      id="txWorkaround"
+      label="Workaround"
+      rows={2}
+      bind:value={t.txWorkaround}
+    />
   </Field>
 
   <Field label="Rollback plan" inputId="txRollbackPlan">
     <TextAreaInput
+      autoResize
       id="txRollbackPlan"
       label="Rollback plan"
       rows={2}
@@ -39,6 +47,7 @@
 
   <Field label="Communication plan" inputId="txCommunicationPlan">
     <TextAreaInput
+      autoResize
       id="txCommunicationPlan"
       label="Communication plan"
       rows={2}
@@ -72,6 +81,7 @@
 
   <Field label="Residual risk" inputId="pxResidualRisk">
     <TextAreaInput
+      autoResize
       id="pxResidualRisk"
       label="Residual risk"
       rows={2}
@@ -81,6 +91,7 @@
 
   <Field label="Monitoring plan" inputId="pxMonitoringPlan">
     <TextAreaInput
+      autoResize
       id="pxMonitoringPlan"
       label="Monitoring plan"
       rows={2}
@@ -90,6 +101,7 @@
 
   <Field label="Lessons learned" inputId="pxLessonsLearned">
     <TextAreaInput
+      autoResize
       id="pxLessonsLearned"
       label="Lessons learned"
       rows={3}

@@ -1,3 +1,4 @@
+import { createRawSnippet } from "svelte";
 import { render, screen } from "@testing-library/svelte";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
@@ -500,5 +501,54 @@ describe("ContentsNav — scrollspy edges", () => {
         } finally {
             vi.unstubAllGlobals();
         }
+    });
+
+    test("tracking a reused link follows its new destination and restores the original mark when disabled", async () => {
+        const tops = sections(IDS);
+        tops.intro = 0;
+        tops.usage = 300;
+        tops.api = 600;
+        const children = createRawSnippet(() => ({
+            render: () =>
+                '<ol><li><a href="#intro" aria-current="page">Overview</a></li><li><a href="#usage">Usage</a></li></ol>',
+        }));
+        const { rerender } = render(Subject, {
+            props: { label: "Contents", spy: true, current: "location", children },
+        });
+        const overview = screen.getByRole("link", { name: "Overview" });
+        const usage = screen.getByRole("link", { name: "Usage" });
+        await settle();
+        expect(overview.getAttribute("aria-current")).toBe("location");
+        overview.setAttribute("href", "#missing");
+        await settle();
+        expect(usage.getAttribute("aria-current")).toBe("location");
+        expect(overview.hasAttribute("data-active")).toBe(false);
+        await rerender({ spy: false });
+        expect(overview.getAttribute("aria-current")).toBe("page");
+        expect(usage.hasAttribute("aria-current")).toBe(false);
+        expect(usage.hasAttribute("data-active")).toBe(false);
+    });
+
+    test("a reused link keeps its click mark through text changes and releases it on a new destination", async () => {
+        const tops = sections(IDS);
+        tops.usage = 200;
+        tops.api = 400;
+        render(Subject, { props: { label: "Contents", spy: true, children: linksSnippet(IDS) } });
+        const api = screen.getByRole("link", { name: "api" });
+        const click = () => {
+            document.addEventListener("click", (event) => event.preventDefault(), { once: true });
+            api.click();
+        };
+        api.setAttribute("target", "_blank");
+        click();
+        expect(activeLink()!.textContent).toBe("intro");
+        api.setAttribute("target", "_self");
+        click();
+        api.textContent = "Reference";
+        await settle();
+        expect(activeLink()).toBe(api);
+        api.setAttribute("href", "#usage");
+        await settle();
+        expect(activeLink()!.textContent).toBe("intro");
     });
 });

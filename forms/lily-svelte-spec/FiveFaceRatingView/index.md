@@ -43,76 +43,73 @@ Provide the numeric value and a label describing the rating.
 
 ## Props
 
-| Prop      | Type       | Default                                            | Description                                 |
-| --------- | ---------- | -------------------------------------------------- | ------------------------------------------- |
-| `class`   | `string`   | `""`                                               | CSS class appended to the base class.       |
-| `value`   | `number`   | required                                           | Rating value (1–5).                         |
-| `label`   | `string`   | required                                           | Accessible name via `aria-label`.           |
-| `labels`  | `string[]` | `["Very bad", "Bad", "Okay", "Good", "Very good"]` | Text labels for each face.                  |
-| `...rest` | `unknown`  | —                                                  | Additional HTML attributes on the `<span>`. |
+| Prop      | Type       | Default                     | Description                                 |
+| --------- | ---------- | --------------------------- | ------------------------------------------- |
+| `class`   | `string`   | `""`                        | CSS class appended to the base class.       |
+| `value`   | `number`   | required                    | Rating value (1–5).                         |
+| `label`   | `string`   | required                    | Accessible name via `aria-label`.           |
+| `labels`  | `string[]` | `["1", "2", "3", "4", "5"]` | Text labels for each face.                  |
+| `...rest` | `unknown`  | —                           | Additional HTML attributes on the `<span>`. |
 
 ## Usage
 
-### 1. Basic display
+### Show a selected rating
+
+The radio group holds native inputs. Update the selected value in the change handler and use the same translated words for the radio labels and the read-only result.
 
 ```svelte
+<script lang="ts">
+  import FiveFaceRatingView from "./FiveFaceRatingView.svelte";
+  import FiveFaceRatingRadioGroup from "../FiveFaceRatingRadioGroup/FiveFaceRatingRadioGroup.svelte";
+  import FiveFaceRatingRadioInput from "../FiveFaceRatingRadioInput/FiveFaceRatingRadioInput.svelte";
+  const labels = ["Very poor", "Poor", "Fair", "Good", "Excellent"];
+  let rating = $state(3);
+</script>
+
+<FiveFaceRatingRadioGroup>
+  <legend>Rate the service</legend>
+  {#each labels as text, index}
+    <label>
+      <FiveFaceRatingRadioInput
+        name="service"
+        value={String(index + 1)}
+        checked={rating === index + 1}
+        onchange={() => (rating = index + 1)}
+      />
+      {text}
+    </label>
+  {/each}
+</FiveFaceRatingRadioGroup>
 <FiveFaceRatingView
-  value={3}
-  label="Okay rating"
+  value={rating}
+  {labels}
+  label={`Service rating: ${labels[rating - 1]}`}
 />
 ```
 
-### 2. Custom labels
+### Localized summary
 
 ```svelte
-<FiveFaceRatingView
-  value={5}
-  label="Excellent"
-  labels={["Terrible", "Poor", "Fair", "Great", "Excellent"]}
-/>
-```
+<script lang="ts">
+  import FiveFaceRatingView from "./FiveFaceRatingView.svelte";
+  const labels = ["Très mauvais", "Mauvais", "Moyen", "Bon", "Excellent"];
+</script>
 
-### 3. Localised (French)
-
-```svelte
-<FiveFaceRatingView
-  value={4}
-  label="Bonne note"
-  labels={["Très mauvais", "Mauvais", "Correct", "Bon", "Très bon"]}
-/>
-```
-
-### 4. Paired with the picker
-
-```svelte
-<FiveFaceRatingRadioGroup
-  label="Rate"
-  bind:value={rating}
-/>
-{#if rating > 0}
-  <FiveFaceRatingView
-    value={rating}
-    label="Your rating"
-  />
-{/if}
-```
-
-### 5. In a summary list
-
-```svelte
-<SummaryList>
-  <SummaryListItem term="Satisfaction">
+<dl lang="fr">
+  <dt>Satisfaction</dt>
+  <dd>
     <FiveFaceRatingView
-      value={survey.rating}
-      label="Satisfaction rating"
+      value={4}
+      {labels}
+      label="Satisfaction : Bon"
     />
-  </SummaryListItem>
-</SummaryList>
+  </dd>
+</dl>
 ```
 
 ## Accessibility
 
-- `role="img"` with `aria-label` treats the span as a labelled image, so screen readers announce the descriptive label rather than the plain text.
+- `role="img"` with `aria-label` treats the span as a labelled image, so include the rating in the accessible name. A blank label falls back to the displayed face text.
 - `data-value` is a styling hook only; it is not exposed to assistive technology.
 
 ## Related components

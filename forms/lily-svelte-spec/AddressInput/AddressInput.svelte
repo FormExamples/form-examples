@@ -7,7 +7,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, required. Accessible name, rendered as aria-label on the root.
+    //   label — string, optional when aria-labelledby names the group.
     //   children — Snippet, required. The content.
     //   ...restProps — additional HTML attributes spread onto the root <div>.
     //
@@ -33,6 +33,7 @@
     //
     // References:
     //   - WAI-ARIA group role: https://www.w3.org/TR/wai-aria-1.2/#group
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
@@ -49,13 +50,10 @@
         children: Snippet;
     } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
 
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
+
     $effect(() =>
-        warnMissingName(
-            "AddressInput",
-            label,
-            restProps["aria-label"],
-            restProps["aria-labelledby"],
-        ),
+        warnMissingName("AddressInput", accessibleLabel, restProps["aria-labelledby"]?.trim()),
     );
 </script>
 
@@ -63,8 +61,8 @@
 <div
     class={["address-input", className]}
     role="group"
-    aria-label={label || undefined}
     {...restProps}
+    aria-label={accessibleLabel}
 >
     {@render children?.()}
 </div>

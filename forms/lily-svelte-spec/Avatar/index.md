@@ -37,6 +37,8 @@ Import `Avatar` from `./Avatar.svelte`. Always pass `alt` (the person's name). P
 
 ## Usage
 
+A nonblank `aria-label` overrides `alt`. A blank override keeps the supplied name.
+
 ### Image avatar
 
 ```svelte

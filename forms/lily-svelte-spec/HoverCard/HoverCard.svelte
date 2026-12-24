@@ -52,19 +52,26 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
-    import { popoverState } from "../Popover/popover.js";
+    import { warnMissingName } from "../dev-warning";
+    import { popoverState, toggleOpened } from "../Popover/popover.js";
 
     let {
         class: className = "",
         label,
         open = $bindable(false),
+        ontoggle,
         children,
         ...restProps
     }: {
+        /** Accessible name of the hover card. */
         label: string;
+        /** Whether the card is visible. Bindable. */
         open?: boolean;
         children: Snippet;
     } & Omit<SvelteHTMLElements["div"], "label" | "open" | "children"> = $props();
+    $effect(() =>
+        warnMissingName("HoverCard", label, restProps["aria-label"], restProps["aria-labelledby"]),
+    );
 </script>
 
 <!-- HoverCard.svelte -->
@@ -73,6 +80,10 @@
     role="tooltip"
     popover="manual"
     use:popoverState={open}
+    ontoggle={(event) => {
+        open = toggleOpened(event);
+        ontoggle?.(event);
+    }}
     aria-label={label}
     {...restProps}
 >

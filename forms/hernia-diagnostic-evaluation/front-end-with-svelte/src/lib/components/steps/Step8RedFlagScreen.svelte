@@ -5,11 +5,11 @@
   // this screen without cross-referencing earlier steps. Styled as a warning
   // panel because a single positive answer here overrides every other
   // finding in the evaluation.
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { YES_NO } from '#lib/config/options.js';
   import { evaluationStore } from '#lib/stores/assessment.svelte.js';
 
@@ -133,6 +133,7 @@
   </Field>
   <Field label="Red-flag notes" inputId="redFlags-redFlagNotes">
     <TextAreaInput
+      autoResize
       id="redFlags-redFlagNotes"
       label="Red-flag notes"
       rows={3}

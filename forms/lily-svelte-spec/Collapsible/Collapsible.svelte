@@ -43,6 +43,7 @@
     // References:
     //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
+    import { disclosureActivation } from "../Details/disclosure";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -69,7 +70,7 @@
     bind:open
     {...restProps}
 >
-    <summary
+    <summary {...disclosureActivation(restProps["aria-disabled"])}
         >{#if typeof summary === "function"}{@render summary()}{:else}{summary}{/if}</summary
     >
     {@render children?.()}

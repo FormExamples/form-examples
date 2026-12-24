@@ -1,60 +1,22 @@
 <script lang="ts">
+  import { required, type RecordField } from '@lilydesignsystem/svelte-record-editor';
   import type { TravelEntry } from '#lib/engine/types.js';
+  import RecordList from '#lib/components/ui/RecordList.svelte';
 
-  let {
-    entries = $bindable<TravelEntry[]>([])
-  }: {
-    entries: TravelEntry[];
-  } = $props();
+  let { entries = $bindable<TravelEntry[]>([]) }: { entries: TravelEntry[] } = $props();
 
-  function addEntry() {
-    entries = [...entries, { country: '', returnDate: '', duration: '' }];
-  }
+  const fields: RecordField<keyof TravelEntry>[] = [
+    {
+      key: 'country',
+      kind: 'text',
+      label: 'Country / region',
+      validate: required('Enter the country / region')
+    },
+    { key: 'returnDate', kind: 'date', label: 'Return date', badInputMessage: 'Enter a real date' },
+    { key: 'duration', kind: 'text', label: 'Duration', hint: 'For example, 2 weeks' }
+  ];
 
-  function removeEntry(index: number) {
-    entries = entries.filter((_, i) => i !== index);
-  }
+  const blank: TravelEntry = { country: '', returnDate: '', duration: '' };
 </script>
 
-<div class="space-y-3">
-  {#each entries as entry, i (i)}
-    <div class="flex items-start gap-2 rounded-lg border border-base-300 bg-base-200 p-3">
-      <div class="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-3">
-        <input
-          type="text"
-          placeholder="Country / region"
-          bind:value={entry.country}
-          class="rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
-        />
-        <input
-          type="date"
-          aria-label="Return date"
-          bind:value={entry.returnDate}
-          class="rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
-        />
-        <input
-          type="text"
-          placeholder="Duration (e.g. 2 weeks)"
-          bind:value={entry.duration}
-          class="rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
-        />
-      </div>
-      <button
-        type="button"
-        onclick={() => removeEntry(i)}
-        class="mt-1 text-error hover:text-error"
-        aria-label="Remove travel entry"
-      >
-        &times;
-      </button>
-    </div>
-  {/each}
-
-  <button
-    type="button"
-    onclick={addEntry}
-    class="rounded-lg border-2 border-dashed border-base-300 px-4 py-2 text-sm text-base-content/70 transition-colors hover:border-primary hover:text-primary"
-  >
-    + Add travel entry
-  </button>
-</div>
+<RecordList bind:records={entries} {fields} {blank} noun="travel entry" />

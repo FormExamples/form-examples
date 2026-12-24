@@ -36,6 +36,19 @@ checked them: see [Questions for clinical review](docs/clinical-review.md).
 
 ### Changed
 
+- **Allergies, medicines and other small records are edited one at a time**, in Lily's
+  record editor, in 44 Svelte forms (84 lists). Each value now has a label, and a record
+  needs at least a name. They were rows of boxes named only by their placeholders.
+- **The Svelte forms import Lily's own components** in place of 2,173 local copies, and
+  long notes no longer hide in a small box: each text area grows with its text.
+- **Error, success and hint text in the Svelte forms can be read.** Errors were in a pale
+  fill colour at 2.9:1 contrast, where WCAG AA asks for 4.5:1; they now use the text colours
+  Lily's themes give.
+- **Every rating in the sundowner syndrome form can be changed without an error.** 65 of
+  its 70 drop-down lists raised one in the browser.
+- The other treatments in the advance decision, and four more lists, have names a screen
+  reader can read.
+- The Lily specs and themes are pinned to `228e155d6a`.
 - **Dependencies are current**, among them svelte 5.63, SvelteKit 3.7, vite 8.4.5, axa
   0.27.1, tokio 1.55 and the Lily pickers. PickerBar 0.13 takes `messages`, not `labels`
   (`bin/svelte-lily-picker-bar-0-13`). TypeScript stays at 6, and axa 0.28 waits for the

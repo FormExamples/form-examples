@@ -6,7 +6,7 @@
     interpretationBandDisplay,
     interpretationBandColor
   } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -34,6 +34,7 @@
 
   <Field label="Clinical notes" inputId="note-clinicalNotes">
     <TextAreaInput
+      autoResize
       id="note-clinicalNotes"
       label="Clinical notes"
       rows={4}

@@ -13,7 +13,7 @@ See [components/screen-reader-span/index.md](../../../components/screen-reader-s
   import ScreenReaderSpan from "./ScreenReaderSpan.svelte";
 </script>
 
-<ScreenReaderSpan />
+<a href="/agenda">Download<ScreenReaderSpan>meeting agenda (PDF)</ScreenReaderSpan></a>
 ```
 
 ## Files

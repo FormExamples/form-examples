@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import MedicationEntry from '#lib/components/ui/MedicationEntry.svelte';
 
   const m = assessment.data.medicationsLifestyle;
@@ -115,6 +115,7 @@
 
   <Field label="Family history of endocrine disease" inputId="familyHistoryEndocrine">
     <TextAreaInput
+      autoResize
       id="familyHistoryEndocrine"
       label="Family history of endocrine disease"
       rows={3}

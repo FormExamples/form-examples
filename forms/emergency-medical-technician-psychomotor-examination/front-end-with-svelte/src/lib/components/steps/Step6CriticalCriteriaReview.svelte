@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import TriStateField from '#lib/components/ui/TriStateField.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -29,6 +29,7 @@
 
   <Field label="Examiner notes" inputId="examinerNotes">
     <TextAreaInput
+      autoResize
       id="examinerNotes"
       label="Examiner notes"
       rows={3}
@@ -36,6 +37,12 @@
     />
   </Field>
   <Field label="Debrief notes" inputId="debriefNotes">
-    <TextAreaInput id="debriefNotes" label="Debrief notes" rows={3} bind:value={d.debriefNotes} />
+    <TextAreaInput
+      autoResize
+      id="debriefNotes"
+      label="Debrief notes"
+      rows={3}
+      bind:value={d.debriefNotes}
+    />
   </Field>
 </Fieldset>

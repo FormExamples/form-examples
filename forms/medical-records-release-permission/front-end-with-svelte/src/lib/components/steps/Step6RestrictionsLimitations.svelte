@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
 
   const r = assessment.data.restrictionsLimitations;
 
@@ -66,6 +66,7 @@
 
   <Field label="Additional restrictions or limitations" inputId="additionalRestrictions">
     <TextAreaInput
+      autoResize
       id="additionalRestrictions"
       label="Additional restrictions or limitations"
       placeholder="Describe any other restrictions on the records release..."

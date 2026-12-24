@@ -1,7 +1,7 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   import { assessment } from '#lib/stores/assessment.svelte.js';
@@ -19,6 +19,7 @@
   <p class="hint">Enter hemoglobinopathy screening and genetic testing results</p>
   <Field label="Hemoglobin Electrophoresis" inputId="hemoglobinElectrophoresis">
     <TextAreaInput
+      autoResize
       id="hemoglobinElectrophoresis"
       label="Hemoglobin Electrophoresis"
       placeholder="e.g. HbA 97%, HbA2 2.5%, HbF 0.5%"
@@ -49,6 +50,7 @@
 
   <Field label="HPLC Results" inputId="hplcResults">
     <TextAreaInput
+      autoResize
       id="hplcResults"
       label="HPLC Results"
       rows={2}
@@ -58,6 +60,7 @@
   </Field>
   <Field label="Genetic Testing Notes" inputId="geneticTestingNotes">
     <TextAreaInput
+      autoResize
       id="geneticTestingNotes"
       label="Genetic Testing Notes"
       rows={2}

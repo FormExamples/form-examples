@@ -1,6 +1,6 @@
 <script lang="ts">
   import { authorization } from '#lib/stores/authorization.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -47,6 +47,7 @@
       inputId="disclosingSource-specificPersonsOrOrganizations"
     >
       <TextAreaInput
+        autoResize
         id="disclosingSource-specificPersonsOrOrganizations"
         label="Specific persons / organizations"
         rows={2}
@@ -59,6 +60,7 @@
   {#if d.identificationMode === 'class'}
     <Field label="Class description" inputId="disclosingSource-classDescription">
       <TextAreaInput
+        autoResize
         id="disclosingSource-classDescription"
         label="Class description"
         rows={2}

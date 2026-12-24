@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const t = assessment.data.treatmentPlanning;
@@ -25,6 +25,7 @@
 
   <Field label="Treatment goals" inputId="treatmentGoals">
     <TextAreaInput
+      autoResize
       id="treatmentGoals"
       label="Treatment goals"
       rows={2}
@@ -136,6 +137,7 @@
 
   <Field label="Planning notes" inputId="planningNotes">
     <TextAreaInput
+      autoResize
       id="planningNotes"
       label="Planning notes"
       rows={2}

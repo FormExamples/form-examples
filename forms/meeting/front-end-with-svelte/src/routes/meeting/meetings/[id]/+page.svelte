@@ -7,10 +7,10 @@
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleMeetings } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1Organizer from '#lib/components/steps/Step1Organizer.svelte';
   import Step2TitlePurpose from '#lib/components/steps/Step2TitlePurpose.svelte';
@@ -95,7 +95,7 @@
 
   <RestoreBanner show={meeting.hadDraftAtLoad} onDiscard={startOver} />
 
-  <Form label="Meeting record" onsubmit={submit}>
+  <Form novalidate label="Meeting record" onsubmit={submit}>
     <Step1Organizer />
     <Step2TitlePurpose />
     <Step3Invitation />

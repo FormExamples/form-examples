@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { dlqiQuestions, dlqiResponseOptions, dlqiWorkOptions } from '#lib/engine/dlqi-rules.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import type { DLQIScore } from '#lib/engine/types.js';
 
   const q = assessment.data.dlqiQuestionnaire;

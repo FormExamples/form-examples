@@ -17,37 +17,45 @@ CookieBanner is a labelled region that asks for consent to non-essential cookies
 - `acceptLabel`: string (required) -- the accept button's text, such as "Accept additional cookies"
 - `rejectLabel`: string (required) -- the reject button's text, such as "Reject additional cookies"
 - `decision`: `"accepted"` | `"rejected"` | undefined (bindable) -- the choice made in this banner; set it and the banner shows that confirmation
-- `onDecision`: callback (optional) -- called with `"accepted"` or `"rejected"` when the person chooses. Web Components and HTML: also a `decision` event. Angular: the `decisionChange` output. Blazor: `DecisionChanged`
-- `hideLabel`: string (optional) -- after a choice, a button with this text hides the banner
+- `onDecision`: callback (optional) -- called with `"accepted"` or `"rejected"` when the person chooses
+- `hideLabel`: string (optional) -- after a choice, a button with this text hides the banner. Omit it or supply a blank value to leave out the button
 - `hidden`: boolean (default: false, bindable) -- the banner is hidden
-- `children`: slot (required) -- the question: a heading and what the cookies are for
-- `accepted`: slot (optional) -- shown, and focused, after accepting. Web Components: a child with the `accepted` attribute. Angular: `[accepted]`. Nunjucks: `acceptedHtml`
-- `rejected`: slot (optional) -- shown, and focused, after rejecting. Web Components: a child with the `rejected` attribute. Angular: `[rejected]`. Nunjucks: `rejectedHtml`
+- `children`: Snippet (required) -- the question: a heading and what the cookies are for
+- `accepted`: Snippet (optional) -- shown, and focused, after accepting
+- `rejected`: Snippet (optional) -- shown, and focused, after rejecting
 - `...restProps`: unknown -- additional attributes spread onto the `<section>`
 
 ## Usage
 
+The first choice hides the question. Use `onDecision` to handle the choice in your application. To ask again, reset `decision` to `undefined` and set `hidden` to `false`. A callback that moves focus or hides the banner keeps control of focus.
+
 ```svelte
+<script lang="ts">
+  import CookieBanner from "./CookieBanner.svelte";
+  let decision = $state<"accepted" | "rejected">();
+  let hidden = $state(false);
+  function review() {
+    decision = undefined;
+    hidden = false;
+  }
+</script>
+
 <CookieBanner
-  label="Cookies on Example Service"
-  acceptLabel="Accept additional cookies"
-  rejectLabel="Reject additional cookies"
-  hideLabel="Hide cookie message"
+  label="Cookies"
+  acceptLabel="Accept analytics"
+  rejectLabel="Reject analytics"
+  hideLabel="Dismiss"
   bind:decision
-  onDecision={saveChoice}
+  bind:hidden
 >
-  <h2>Cookies on Example Service</h2>
-  <p>
-    We use some essential cookies to make this service work. We'd also like to use analytics cookies
-    to improve it.
-  </p>
-  {#snippet accepted()}<p>
-      You've accepted additional cookies. <a href="/cookies">Change your cookie settings</a>.
-    </p>{/snippet}
-  {#snippet rejected()}<p>
-      You've rejected additional cookies. <a href="/cookies">Change your cookie settings</a>.
-    </p>{/snippet}
+  <p>May we use analytics cookies?</p>
+  {#snippet accepted()}<p>Analytics accepted.</p>{/snippet}
+  {#snippet rejected()}<p>Analytics rejected.</p>{/snippet}
 </CookieBanner>
+<button
+  type="button"
+  onclick={review}>Review cookie settings</button
+>
 ```
 
 ## Keyboard Interactions

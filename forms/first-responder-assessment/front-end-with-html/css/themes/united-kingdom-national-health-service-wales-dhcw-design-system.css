@@ -3837,10 +3837,9 @@
 
     /* Search field with the consumer's own clear button (tasks.md P93-T6): an input marked data-lily-own-clear hides the
        browser's clear icon (Chromium and WebKit draw one, Firefox none), so there is one clear button, in the page's
-       language, in every browser. */
+       language, in every browser. WebKit on Linux draws its icon whatever `appearance` says (tasks.md P99-T3). */
     :where([data-lily-own-clear])::-webkit-search-cancel-button {
-        -webkit-appearance: none;
-        appearance: none;
+        display: none;
     }
 
     /* Record editor (tasks.md P87-T15; the Roadmaps DHCW tracker, "Record Editor fields"). The form is a stack of fields;

@@ -20,14 +20,14 @@
     //   <BreadcrumbListItem><a href="/products">Products</a></BreadcrumbListItem>
     //
     //   <!-- Current page (no link) -->
-    //   <BreadcrumbListItem current>About</BreadcrumbListItem>
+    //   <BreadcrumbListItem current aria-current="page">About</BreadcrumbListItem>
     //
     // Keyboard:
     //   None directly — keyboard interaction is handled by the contained links.
     //
     // Accessibility:
     //   - Implicit listitem role from the semantic <li> element
-    //   - data-current set when current is true, indicating the user's location
+    //   - data-current is a styling hook. Set aria-current="page" on the current item or its link.
     //
     // Internationalization:
     //   - All text comes through children snippet; no hardcoded strings

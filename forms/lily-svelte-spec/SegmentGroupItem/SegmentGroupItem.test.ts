@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/svelte";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import Subject from "./SegmentGroupItem.svelte";
 
@@ -59,5 +59,16 @@ describe("SegmentGroupItem", () => {
     test("passes through attributes", () => {
         render(Subject, { props: { "data-testid": "sgi", children: textSnippet("x") } });
         expect(screen.getByTestId("sgi")).toBeTruthy();
+    });
+
+    test("a segment in a form never submits by default and blocks aria-disabled clicks", () => {
+        const onclick = vi.fn();
+        const { getByRole } = render(Subject, {
+            props: { children: textSnippet("List"), "aria-disabled": true, onclick },
+        });
+        const button = getByRole("radio") as HTMLButtonElement;
+        expect(button.type).toBe("button");
+        button.click();
+        expect(onclick).not.toHaveBeenCalled();
     });
 });

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -15,6 +15,7 @@
 
   <Field label="Cardiovascular" inputId="examination-examCardiovascular">
     <TextAreaInput
+      autoResize
       id="examination-examCardiovascular"
       label="Cardiovascular"
       rows={2}
@@ -25,6 +26,7 @@
 
   <Field label="Respiratory" inputId="examination-examRespiratory">
     <TextAreaInput
+      autoResize
       id="examination-examRespiratory"
       label="Respiratory"
       rows={2}
@@ -35,6 +37,7 @@
 
   <Field label="Abdominal" inputId="examination-examAbdominal">
     <TextAreaInput
+      autoResize
       id="examination-examAbdominal"
       label="Abdominal"
       rows={2}
@@ -45,6 +48,7 @@
 
   <Field label="Neurological" inputId="examination-examNeurological">
     <TextAreaInput
+      autoResize
       id="examination-examNeurological"
       label="Neurological"
       rows={2}
@@ -55,6 +59,7 @@
 
   <Field label="Other systems / general inspection" inputId="examination-examOther">
     <TextAreaInput
+      autoResize
       id="examination-examOther"
       label="Other systems / general inspection"
       rows={2}
@@ -65,6 +70,7 @@
 
   <Field label="Investigations" inputId="examination-investigations">
     <TextAreaInput
+      autoResize
       id="examination-investigations"
       label="Investigations"
       rows={4}

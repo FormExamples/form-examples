@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { CheckboxGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import RadioField from './RadioField.svelte';
@@ -76,13 +76,14 @@
   />
 
   <Field label="Key goals" inputId="keyGoals">
-    <TextAreaInput id="keyGoals" label="Key goals" rows={3} bind:value={d.keyGoals} />
+    <TextAreaInput autoResize id="keyGoals" label="Key goals" rows={3} bind:value={d.keyGoals} />
   </Field>
   <Field label="Review timeframe" inputId="reviewTimeframe">
     <TextInput id="reviewTimeframe" label="Review timeframe" bind:value={d.reviewTimeframe} />
   </Field>
   <Field label="Additional recommendations" inputId="additionalRecommendations">
     <TextAreaInput
+      autoResize
       id="additionalRecommendations"
       label="Additional recommendations"
       rows={3}

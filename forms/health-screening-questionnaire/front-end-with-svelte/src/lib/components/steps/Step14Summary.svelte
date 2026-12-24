@@ -1,9 +1,9 @@
 <script lang="ts">
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { OPTIONS } from '#lib/config/options.js';
   import {
     PARQ_CLEARANCE_LABELS,
@@ -74,6 +74,7 @@
   {#if d.summary.overrideRiskBand && d.summary.overrideRiskBand !== result.computedRiskBand}
     <Field label="Override reason" inputId="summary-overrideReason" required>
       <TextAreaInput
+        autoResize
         id="summary-overrideReason"
         label="Override reason"
         rows={2}
@@ -83,7 +84,13 @@
     </Field>
   {/if}
   <Field label="Notes" inputId="summary-notes">
-    <TextAreaInput id="summary-notes" label="Notes" rows={3} bind:value={d.summary.notes} />
+    <TextAreaInput
+      autoResize
+      id="summary-notes"
+      label="Notes"
+      rows={3}
+      bind:value={d.summary.notes}
+    />
   </Field>
   <Field
     label="Signed by"

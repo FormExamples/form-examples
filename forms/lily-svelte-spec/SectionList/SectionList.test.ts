@@ -17,4 +17,19 @@ describe("SectionList", () => {
         const el = container.querySelector(".section-list");
         expect(el).toBeTruthy();
     });
+
+    it("uses a nonblank label and respects a direct accessible name", async () => {
+        const { getByRole, rerender } = render(SectionList, {
+            props: {
+                label: "  ",
+                children: createRawSnippet(() => ({ render: () => "<li>Overview</li>" })),
+            },
+        });
+        const element = getByRole("list");
+        expect(element.hasAttribute("aria-label")).toBe(false);
+        await rerender({ label: "Overview of services" });
+        expect(getByRole("list", { name: "Overview of services" })).toBe(element);
+        await rerender({ "aria-label": "Overview of local services" });
+        expect(getByRole("list", { name: "Overview of local services" })).toBe(element);
+    });
 });

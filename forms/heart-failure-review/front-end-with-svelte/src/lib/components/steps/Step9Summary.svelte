@@ -9,7 +9,7 @@
     reviewStatusLabel,
     reviewStatusColor
   } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Badge from '#lib/components/ui/Badge.svelte';
@@ -50,6 +50,7 @@
 
   <Field label="Clinical note" inputId="summary-reviewContext">
     <TextAreaInput
+      autoResize
       id="summary-reviewContext"
       label="Clinical note"
       rows={4}

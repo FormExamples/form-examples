@@ -1,18 +1,17 @@
 # PaginationList
 
-A headless pagination list. Renders a semantic `<nav>` wrapping an `<ol>` of pagination items. The component owns the ordered list so consumers only need to provide `PaginationListItem` children.
+An ordered list of page links. Wrap it in `PaginationNav` to provide a navigation landmark.
 
 ## What it is
 
 - Component: `PaginationList`
-- HTML element: `<nav>` containing `<ol>`
-- Role: navigation landmark + ordered list
+- HTML element: `<ol>`
+- Role: ordered list
 - Category: navigation list (middle of the PaginationNav → PaginationList → PaginationListItem composition)
 
 ## What it does
 
-- Renders `<nav aria-label="…">` as an accessible navigation region.
-- Renders an inner `<ol>` so the numeric ordering of pages is semantically preserved.
+- Renders an `<ol>` named by `label`.
 - Renders its children inside the `<ol>` — typically `PaginationListItem` elements.
 
 ## When to use it
@@ -30,38 +29,44 @@ A headless pagination list. Renders a semantic `<nav>` wrapping an `<ol>` of pag
 
 Wrap items in `PaginationList`; place inside `PaginationNav` for a named landmark.
 
-```svelte
-import PaginationList from './PaginationList.svelte';
+```ts
+import PaginationList from "./PaginationList.svelte";
 ```
 
 ## Props
 
 - `class` (`className`): string, default `""`. CSS class appended to `pagination-list`.
-- `label`: string, required. Accessible name for the navigation via `aria-label`.
+- `label`: string, required. Accessible name for the list via `aria-label`.
 - `children`: Snippet, required. Pagination list items.
-- `...restProps`: spread onto the wrapping `<nav>`.
+- `...restProps`: spread onto the `<ol>`.
 
 ## Usage
 
-### Inside a PaginationNav
+Use `PaginationNav` to provide a navigation landmark. The list and the landmark each have a name.
 
 ```svelte
 <script lang="ts">
-  import PaginationNav from "../PaginationNav/PaginationNav.svelte";
   import PaginationList from "./PaginationList.svelte";
   import PaginationListItem from "../PaginationListItem/PaginationListItem.svelte";
+  import PaginationNav from "../PaginationNav/PaginationNav.svelte";
+  import PaginationLink from "../PaginationLink/PaginationLink.svelte";
 </script>
 
-<PaginationNav label="Pagination">
-  <PaginationList label="Search results">
-    <PaginationListItem><a href="/page/1">1</a></PaginationListItem>
+<PaginationNav label="Search results">
+  <PaginationList label="Pages">
     <PaginationListItem
-      ><a
-        href="/page/2"
-        aria-current="page">2</a
+      ><PaginationLink
+        href="?page=1"
+        label="Page 1">1</PaginationLink
       ></PaginationListItem
     >
-    <PaginationListItem><a href="/page/3">3</a></PaginationListItem>
+    <PaginationListItem
+      ><PaginationLink
+        href="?page=2"
+        label="Page 2"
+        aria-current="page">2</PaginationLink
+      ></PaginationListItem
+    >
   </PaginationList>
 </PaginationNav>
 ```
@@ -138,6 +143,11 @@ import PaginationList from './PaginationList.svelte';
 ### With ellipsis indicators
 
 ```svelte
+<script lang="ts">
+  import PaginationList from "./PaginationList.svelte";
+  import PaginationListItem from "../PaginationListItem/PaginationListItem.svelte";
+</script>
+
 <PaginationList label="Pages">
   <PaginationListItem><a href="/p/1">1</a></PaginationListItem>
   <PaginationListItem aria-hidden="true">…</PaginationListItem>
@@ -152,8 +162,8 @@ import PaginationList from './PaginationList.svelte';
 
 ## Accessibility
 
-- The wrapping `<nav aria-label>` creates a navigation landmark. If this list is already inside `PaginationNav`, both are landmarks — prefer distinct labels, or omit nesting if you don't need the inner landmark.
-- The inner `<ol>` preserves page ordering for assistive technology.
+- A single `PaginationNav` provides the landmark for the whole set of pages.
+- The `<ol>` preserves page ordering for assistive technology.
 - Apply `aria-current="page"` on the link for the current page.
 
 ## Related components

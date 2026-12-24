@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const a = assessment.data.contraindicationsAllergies;
   const generic = a as unknown as Record<string, string>;
@@ -98,7 +98,13 @@
   </Field>
   {#if a.historyOfGBS === 'yes'}
     <Field label="GBS details" inputId="gbsDetails">
-      <TextAreaInput id="gbsDetails" label="GBS details" rows={2} bind:value={a.gbsDetails} />
+      <TextAreaInput
+        autoResize
+        id="gbsDetails"
+        label="GBS details"
+        rows={2}
+        bind:value={a.gbsDetails}
+      />
     </Field>
   {/if}
 
@@ -121,6 +127,7 @@
   {#if a.onImmunosuppressants === 'yes'}
     <Field label="Immunosuppressant details" inputId="immunosuppDetails">
       <TextAreaInput
+        autoResize
         id="immunosuppDetails"
         label="Immunosuppressant details"
         rows={2}
@@ -148,6 +155,7 @@
   {#if a.onBloodProductsRecent === 'yes'}
     <Field label="Blood products details" inputId="bloodDetails">
       <TextAreaInput
+        autoResize
         id="bloodDetails"
         label="Blood products details"
         rows={2}
@@ -175,6 +183,7 @@
   {#if a.liveVaccineContraindicated === 'yes'}
     <Field label="Contraindication reason" inputId="liveReason">
       <TextAreaInput
+        autoResize
         id="liveReason"
         label="Contraindication reason"
         rows={2}
@@ -184,6 +193,6 @@
   {/if}
 
   <Field label="Notes" inputId="contraNotes">
-    <TextAreaInput id="contraNotes" label="Notes" rows={2} bind:value={a.notes} />
+    <TextAreaInput autoResize id="contraNotes" label="Notes" rows={2} bind:value={a.notes} />
   </Field>
 </Fieldset>

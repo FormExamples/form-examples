@@ -8,8 +8,8 @@ A headless Svelte 5 component that picks between `<a>` and `<button>`. Category:
 
 ## What it does
 
-- If `href` is provided: renders `<a class="call-to-action-link {className}" href aria-label={label}>`.
-- If `href` is absent: renders `<button type="button" class="call-to-action-button {className}" disabled={disabled} aria-label={label} onclick={onclick}>`.
+- If `href` is provided: renders `<a class="call-to-action {className}" href aria-label={label}>`.
+- If `href` is absent: renders `<button type="button" class="call-to-action {className}" disabled={disabled} aria-label={label} onclick={onclick}>`.
 - `disabled` applies only in button mode (links cannot be natively disabled).
 - Spreads additional HTML attributes onto the rendered element.
 
@@ -31,7 +31,7 @@ Import `CallToAction` from `./CallToAction.svelte`. Set `href` for navigation or
 
 ## Props
 
-- `class` — string, default `""`. CSS class appended to either `call-to-action-link` or `call-to-action-button`.
+- `class` — string, default `""`. CSS class appended to either `call-to-action` or `call-to-action`.
 - `href` — string, optional. If set, renders `<a>`.
 - `label` — string, optional. Accessible name via `aria-label`.
 - `disabled` — boolean, default `false`. Button mode only.
@@ -86,15 +86,23 @@ Import `CallToAction` from `./CallToAction.svelte`. Set `href` for navigation or
 <script lang="ts">
   import CallToAction from "./CallToAction.svelte";
 
-  let loading = $state(true);
+  let ready = $state(false);
+  let started = $state(false);
 </script>
 
-<CallToAction
-  disabled={loading}
-  onclick={() => (loading = false)}
+<label
+  ><input
+    type="checkbox"
+    bind:checked={ready}
+  /> Include report</label
 >
-  {loading ? "Loading..." : "Continue"}
+<CallToAction
+  disabled={!ready || started}
+  onclick={() => (started = true)}
+>
+  Start export
 </CallToAction>
+<output>{started ? "Export started" : ""}</output>
 ```
 
 ### In a hero section
@@ -115,6 +123,8 @@ Import `CallToAction` from `./CallToAction.svelte`. Set `href` for navigation or
 ```
 
 ## Accessibility
+
+- In button mode, use `disabled` to remove the button from the tab order or `aria-disabled="true"` to keep it focusable. Both prevent activation, including clicks on nested content.
 
 - Correct semantics for each usage: links for navigation, buttons for in-page actions.
 - `aria-label` overrides the accessible name when provided.

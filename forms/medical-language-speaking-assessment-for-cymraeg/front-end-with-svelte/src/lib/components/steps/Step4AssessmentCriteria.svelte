@@ -6,7 +6,7 @@
     LINGUISTIC_ANCHORS,
     CLINICAL_ANCHORS
   } from '#lib/engine/rules.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import type { LinguisticRating, ClinicalIndicators } from '#lib/engine/types.js';
 
   const rp1 = assessment.data.linguisticRolePlay1;

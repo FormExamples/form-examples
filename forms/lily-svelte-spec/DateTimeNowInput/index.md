@@ -14,7 +14,8 @@ The component is fully headless: no styles, no icons, and no classes beyond the 
 - Renders a `<input type="date">` bound to `dateValue`.
 - Renders a `<input type="time">` bound to `timeValue`.
 - Renders a `<button type="button">` that sets both inputs to the current local date and time when clicked.
-- Propagates `required` and `disabled` to all child controls.
+- Applies `required` to the date and time inputs. Setting `disabled` also disables the Now button.
+- Cancelling the Now click leaves both fields unchanged. A form reset restores both initial values and updates both bindings. Cancelling the reset keeps the edits.
 
 ## When to use it
 
@@ -38,15 +39,17 @@ names have no default; take them from a locale pack with `dateTimeNowInputLabels
 <script lang="ts">
   import DateTimeNowInput from "./DateTimeNowInput.svelte";
   import { dateTimeNowInputLabels } from "@lilydesignsystem/svelte-locale-translations";
-  import en from "@lilydesignsystem/svelte-locale-translations/en-001";
-  const labels = dateTimeNowInputLabels(en);
+  import en from "@lilydesignsystem/svelte-locale-translations/en-001" with { type: "json" };
+  const { dateLabel, timeLabel, nowLabel } = dateTimeNowInputLabels(en);
   let dateValue = $state("");
   let timeValue = $state("");
 </script>
 
 <DateTimeNowInput
   label="Event time"
-  {...labels}
+  dateLabel={dateLabel ?? "Date"}
+  timeLabel={timeLabel ?? "Time"}
+  nowLabel={nowLabel ?? "Now"}
   bind:dateValue
   bind:timeValue
 />
@@ -74,6 +77,7 @@ names have no default; take them from a locale pack with `dateTimeNowInputLabels
 ```svelte
 <script lang="ts">
   import DateTimeNowInput from "./DateTimeNowInput.svelte";
+  const labels = { dateLabel: "Date", timeLabel: "Time", nowLabel: "Now" };
   let dateValue = $state("");
   let timeValue = $state("");
 </script>
@@ -89,6 +93,12 @@ names have no default; take them from a locale pack with `dateTimeNowInputLabels
 ### 2. Localised labels (French)
 
 ```svelte
+<script lang="ts">
+  import DateTimeNowInput from "./DateTimeNowInput.svelte";
+  let dateValue = $state("");
+  let timeValue = $state("");
+</script>
+
 <DateTimeNowInput
   label="Heure de l'événement"
   dateLabel="Date"
@@ -102,6 +112,20 @@ names have no default; take them from a locale pack with `dateTimeNowInputLabels
 ### 3. Required and locked
 
 ```svelte
+<script lang="ts">
+  import DateTimeNowInput from "./DateTimeNowInput.svelte";
+  let dateValue = $state("");
+  let timeValue = $state("");
+  const labels = { dateLabel: "Date", timeLabel: "Time", nowLabel: "Now" };
+  let isLocked = $state(true);
+</script>
+
+<label
+  ><input
+    type="checkbox"
+    bind:checked={isLocked}
+  />Lock appointment</label
+>
 <DateTimeNowInput
   label="Appointment"
   {...labels}
@@ -117,6 +141,7 @@ names have no default; take them from a locale pack with `dateTimeNowInputLabels
 ```svelte
 <script lang="ts">
   import DateTimeNowInput from "./DateTimeNowInput.svelte";
+  const labels = { dateLabel: "Date", timeLabel: "Time", nowLabel: "Now" };
   let dateValue = $state("");
   let timeValue = $state("");
   function clear() {
@@ -140,15 +165,29 @@ names have no default; take them from a locale pack with `dateTimeNowInputLabels
 ### 5. Inside a form with submission
 
 ```svelte
+<script lang="ts">
+  import DateTimeNowInput from "./DateTimeNowInput.svelte";
+  let dateValue = $state("");
+  let timeValue = $state("");
+  const labels = { dateLabel: "Date", timeLabel: "Time", nowLabel: "Now" };
+  let logged = $state("");
+  function handleSubmit(event: SubmitEvent) {
+    event.preventDefault();
+    logged = dateValue + " " + timeValue;
+  }
+</script>
+
 <form onsubmit={handleSubmit}>
   <DateTimeNowInput
     label="Incident time"
+    {...labels}
     bind:dateValue
     bind:timeValue
     required
   />
   <button type="submit">Log incident</button>
 </form>
+<p role="status">{logged}</p>
 ```
 
 ## Accessibility

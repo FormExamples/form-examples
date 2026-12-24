@@ -61,6 +61,7 @@ Code block with inline style:
 ```svelte
 <script lang="ts">
   import ScrollArea from "./ScrollArea.svelte";
+  const source = "export const size = 12;";
 </script>
 
 <ScrollArea
@@ -76,6 +77,7 @@ Log viewer with consumer CSS class:
 ```svelte
 <script lang="ts">
   import ScrollArea from "./ScrollArea.svelte";
+  const logLines = ["Checking sources", "Build complete"];
 </script>
 
 <ScrollArea
@@ -91,6 +93,10 @@ Horizontally scrolling gallery:
 ```svelte
 <script lang="ts">
   import ScrollArea from "./ScrollArea.svelte";
+  const images = [
+    { src: "/lake.jpg", alt: "Jetty on the lake" },
+    { src: "/hill.jpg", alt: "Trail to the summit" },
+  ];
 </script>
 
 <ScrollArea

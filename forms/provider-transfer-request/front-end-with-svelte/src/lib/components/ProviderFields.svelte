@@ -5,7 +5,7 @@
   import type { ProviderDetails } from '#lib/engine/types.js';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   let {
     provider,

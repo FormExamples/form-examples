@@ -6,7 +6,7 @@
     TextInput
   } from '@lilydesignsystem/svelte-headless';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
 
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { hasLifeSustainingRefusal } from '#lib/engine/utils.js';
@@ -146,6 +146,7 @@
       {#if s.lifeSustainingWrittenStatement === 'yes'}
         <Field label="Written Statement" inputId="lifeSustainingStatementText">
           <TextAreaInput
+            autoResize
             id="lifeSustainingStatementText"
             label="Written Statement"
             rows={4}

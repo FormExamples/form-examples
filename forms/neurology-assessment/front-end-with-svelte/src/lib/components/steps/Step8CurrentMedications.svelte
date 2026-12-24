@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import MedicationEntry from '#lib/components/ui/MedicationEntry.svelte';
@@ -37,6 +37,7 @@
   {#if med.anticonvulsants === 'yes'}
     <Field label="Anticonvulsant details" inputId="anticonvulsantDetails">
       <TextAreaInput
+        autoResize
         id="anticonvulsantDetails"
         label="Anticonvulsant details"
         rows={2}
@@ -64,6 +65,7 @@
   {#if med.migraineProphylaxis === 'yes'}
     <Field label="Migraine prophylaxis details" inputId="migraineDetails">
       <TextAreaInput
+        autoResize
         id="migraineDetails"
         label="Migraine details"
         rows={2}
@@ -91,6 +93,7 @@
   {#if med.neuropathicPainMeds === 'yes'}
     <Field label="Neuropathic pain medication details" inputId="neuropathicDetails">
       <TextAreaInput
+        autoResize
         id="neuropathicDetails"
         label="Neuropathic details"
         rows={2}
@@ -118,6 +121,7 @@
   {#if med.anticoagulants === 'yes'}
     <Field label="Anticoagulant details" inputId="anticoagulantDetails">
       <TextAreaInput
+        autoResize
         id="anticoagulantDetails"
         label="Anticoagulant details"
         rows={2}

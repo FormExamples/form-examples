@@ -1,54 +1,21 @@
 <script lang="ts">
+  import { required, type RecordField } from '@lilydesignsystem/svelte-record-editor';
   import type { Medication } from '#lib/engine/types.js';
+  import RecordList from '#lib/components/ui/RecordList.svelte';
 
-  let {
-    medications = $bindable<Medication[]>([])
-  }: {
-    medications: Medication[];
-  } = $props();
+  let { medications = $bindable<Medication[]>([]) }: { medications: Medication[] } = $props();
 
-  function addMedication() {
-    medications = [...medications, { name: '', reason: '' }];
-  }
+  const fields: RecordField<keyof Medication>[] = [
+    {
+      key: 'name',
+      kind: 'text',
+      label: 'Medication name',
+      validate: required('Enter the medication name')
+    },
+    { key: 'reason', kind: 'text', label: 'Reason' }
+  ];
 
-  function removeMedication(index: number) {
-    medications = medications.filter((_, i) => i !== index);
-  }
+  const blank: Medication = { name: '', reason: '' };
 </script>
 
-<div class="space-y-3">
-  {#each medications as med, i (i)}
-    <div class="flex items-start gap-2 rounded-lg border border-base-300 bg-base-200 p-3">
-      <div class="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-2">
-        <input
-          type="text"
-          placeholder="Medication name"
-          bind:value={med.name}
-          class="rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
-        />
-        <input
-          type="text"
-          placeholder="Reason"
-          bind:value={med.reason}
-          class="rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
-        />
-      </div>
-      <button
-        type="button"
-        onclick={() => removeMedication(i)}
-        class="mt-1 text-error hover:text-error"
-        aria-label="Remove medication"
-      >
-        &times;
-      </button>
-    </div>
-  {/each}
-
-  <button
-    type="button"
-    onclick={addMedication}
-    class="rounded-lg border-2 border-dashed border-base-300 px-4 py-2 text-sm text-base-content/70 transition-colors hover:border-primary hover:text-primary"
-  >
-    + Add medication
-  </button>
-</div>
+<RecordList bind:records={medications} {fields} {blank} noun="medication" />

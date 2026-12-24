@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateSoapGrade } from '#lib/engine/soap-note-grader.js';
   import { statusLabel, statusColor } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -36,6 +36,7 @@
 
   <Field label="Clinical note" inputId="summary-clinicalNote">
     <TextAreaInput
+      autoResize
       id="summary-clinicalNote"
       label="Clinical note"
       rows={5}

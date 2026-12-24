@@ -5,10 +5,10 @@
   import { STEPS, TOTAL_STEPS } from '#lib/config/steps.js';
   import { findSampleLpa } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1Donor from '#lib/components/steps/Step1Donor.svelte';
   import Step2Attorneys from '#lib/components/steps/Step2Attorneys.svelte';
@@ -103,7 +103,7 @@
     </ErrorSummary>
   {/if}
 
-  <Form label="Lasting power of attorney (LP1F)" onsubmit={submit}>
+  <Form novalidate label="Lasting power of attorney (LP1F)" onsubmit={submit}>
     <div class="space-y-8">
       <Step1Donor />
       <Step2Attorneys />

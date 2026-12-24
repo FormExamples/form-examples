@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -16,6 +16,7 @@
 
   <Field label="Findings" inputId="findings">
     <TextAreaInput
+      autoResize
       id="findings"
       label="Findings"
       rows={4}
@@ -26,6 +27,7 @@
 
   <Field label="Procedure performed" inputId="procedurePerformed">
     <TextAreaInput
+      autoResize
       id="procedurePerformed"
       label="Procedure performed"
       rows={4}
@@ -36,6 +38,7 @@
 
   <Field label="Unexpected findings" inputId="unexpectedFindings">
     <TextAreaInput
+      autoResize
       id="unexpectedFindings"
       label="Unexpected findings"
       rows={3}
@@ -64,6 +67,7 @@
   {#if d.conversionToOpen === 'yes'}
     <Field label="Reason for conversion" inputId="conversionReason">
       <TextAreaInput
+        autoResize
         id="conversionReason"
         label="Reason for conversion"
         rows={2}

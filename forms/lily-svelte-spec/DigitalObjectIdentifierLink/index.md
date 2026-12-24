@@ -6,14 +6,20 @@ A permanent hyperlink for a Digital Object Identifier (DOI) to an electronic sou
 
 See [components/digital-object-identifier-link/index.md](../../../components/digital-object-identifier-link/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
 
-## Svelte usage
+## Usage
+
+Pass the bare identifier in `doi`. Supply a title for the link text or omit the children to show the identifier itself.
 
 ```svelte
 <script lang="ts">
   import DigitalObjectIdentifierLink from "./DigitalObjectIdentifierLink.svelte";
 </script>
 
-<DigitalObjectIdentifierLink />
+<p>
+  Read the <DigitalObjectIdentifierLink doi="10.1000/182">DOI Handbook</DigitalObjectIdentifierLink
+  >.
+</p>
+<p>Identifier <DigitalObjectIdentifierLink doi="10.1000/182" /></p>
 ```
 
 ## Files

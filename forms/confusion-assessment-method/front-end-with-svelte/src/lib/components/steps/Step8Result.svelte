@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateCamGrade } from '#lib/engine/cam-grader.js';
   import { classificationLabel, classificationColor } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -35,6 +35,7 @@
 
   <Field label="Suspected precipitants (PINCH ME screen)" inputId="result-suspectedPrecipitants">
     <TextAreaInput
+      autoResize
       id="result-suspectedPrecipitants"
       label="Suspected precipitants (PINCH ME screen)"
       rows={3}
@@ -45,6 +46,7 @@
 
   <Field label="Recommended actions and disposition" required inputId="result-recommendedActions">
     <TextAreaInput
+      autoResize
       id="result-recommendedActions"
       label="Recommended actions and disposition"
       rows={3}
@@ -56,6 +58,7 @@
 
   <Field label="Clinical note" inputId="result-clinicalNote">
     <TextAreaInput
+      autoResize
       id="result-clinicalNote"
       label="Clinical note"
       rows={4}

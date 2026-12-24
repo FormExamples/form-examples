@@ -36,8 +36,8 @@ A headless notification message container that delivers timely updates to users 
 
 Import and wrap your message. The component does not manage its own lifecycle — the consumer controls when it mounts and unmounts.
 
-```svelte
-import Notification from './Notification.svelte';
+```ts
+import Notification from "./Notification.svelte";
 ```
 
 ## Props

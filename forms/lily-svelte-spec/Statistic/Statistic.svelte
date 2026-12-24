@@ -43,6 +43,7 @@
     // References:
     //   - Ant Design Statistic: https://ant.design/components/statistic
 
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -93,15 +94,17 @@
         | "asOfLabel"
     > = $props();
 
-    const ariaLabel = $derived(label ?? `${title}: ${value}`);
+    const accessibleLabel = $derived(
+        resolveLabel(label, restProps["aria-label"], `${title}: ${value}`),
+    );
 </script>
 
 <!-- Statistic.svelte -->
 <div
     class={["statistic", className]}
     role="group"
-    aria-label={ariaLabel}
     {...restProps}
+    aria-label={accessibleLabel}
 >
     <div class="statistic-title">{title}</div>
     <div class="statistic-value">

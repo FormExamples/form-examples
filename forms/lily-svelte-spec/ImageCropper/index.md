@@ -8,10 +8,11 @@ A Svelte 5 headless component that renders `<div class="image-cropper ...">` wit
 
 ## What it does
 
-- Declares an `application` landmark so assistive tech knows complex pointer interactions occur inside.
+- Gives the editing surface the `application` role and a keyboard focus target.
 - Applies the accessible name via `aria-label`.
 - Forwards `...restProps` onto the `<div>`.
-- Contains no cropping logic, no pointer handlers, and no styles.
+- Uses percentages to move or resize the selection within the image. Mirrors the rectangle in the four `data-crop-*` attributes and `--crop-*` CSS properties.
+- Leaves drawing, pointer input and image processing to the consumer.
 
 ## When to use it
 
@@ -37,99 +38,66 @@ A Svelte 5 headless component that renders `<div class="image-cropper ...">` wit
 
 - `class` (string, optional, default `""`) - merged with the base `image-cropper` class.
 - `label` (string, required) - accessible description via `aria-label`.
+- `crop` (optional) — a rectangle with `x`, `y`, `width` and `height` in percent. Defaults to the full image.
+- `onCropChange` (optional) — receives the new rectangle after a keyboard change.
 - `children` (Snippet, required) - the image and crop overlay surface.
 - `...restProps` - spread onto the `<div>`.
 
 ## Usage
 
-Image with a crop overlay:
+Use the same rectangle for the selection overlay and the `crop` prop. Update it from `onCropChange` for keyboard input and from your pointer handlers for dragging. Supplying a new rectangle updates the starting point for the next keypress without firing a change callback.
 
 ```svelte
 <script lang="ts">
   import ImageCropper from "./ImageCropper.svelte";
+  const start = { x: 10, y: 15, width: 70, height: 60 };
+  let crop = $state({ ...start });
+  const instructions = $props.id();
 </script>
 
-<ImageCropper label="Crop your profile photo">
-  <img
-    src="/uploads/photo.jpg"
-    alt="Photo to crop"
-  />
-</ImageCropper>
-```
-
-Canvas surface:
-
-```svelte
-<script lang="ts">
-  import ImageCropper from "./ImageCropper.svelte";
-</script>
-
-<ImageCropper label="Adjust the crop region around the document">
-  <canvas
-    width="600"
-    height="800"
-  ></canvas>
-</ImageCropper>
-```
-
-In an avatar upload flow:
-
-```svelte
-<script lang="ts">
-  import ImageCropper from "./ImageCropper.svelte";
-  let previewUrl = $state("");
-</script>
-
-<ImageCropper label="Crop your profile photo to a square">
-  <img
-    src={previewUrl}
-    alt="Selected photo to crop"
-  />
-</ImageCropper>
-```
-
-With custom class:
-
-```svelte
-<script lang="ts">
-  import ImageCropper from "./ImageCropper.svelte";
-</script>
-
+<p id={instructions}>Use the arrow keys to move. Hold Alt to resize or Shift for larger steps.</p>
 <ImageCropper
-  label="Image cropper"
-  class="boxed"
+  label="Crop diagram"
+  {crop}
+  onCropChange={(next) => (crop = next)}
+  aria-describedby={instructions}
 >
-  <img
-    src="/uploads/photo.jpg"
-    alt="Photo to crop"
-  />
+  <svg
+    width="240"
+    height="240"
+    viewBox="0 0 100 100"
+    role="img"
+    aria-label="Circular mark on the preview"
+  >
+    <circle
+      cx="45"
+      cy="45"
+      r="20"
+      fill="currentColor"
+    />
+    <rect
+      x={crop.x}
+      y={crop.y}
+      width={crop.width}
+      height={crop.height}
+      stroke="currentColor"
+      fill="none"
+    />
+  </svg>
 </ImageCropper>
-```
-
-Paired with a reset button:
-
-```svelte
-<script lang="ts">
-  import ImageCropper from "./ImageCropper.svelte";
-  function reset() {
-    /* consumer resets the crop region */
-  }
-</script>
-
-<ImageCropper label="Crop your profile photo">
-  <img
-    src="/uploads/photo.jpg"
-    alt="Photo to crop"
-  />
-</ImageCropper>
-<button onclick={reset}>Reset</button>
+<output>Left {crop.x}%, top {crop.y}%, width {crop.width}%, height {crop.height}%</output>
+<button
+  type="button"
+  onclick={() => (crop = { ...start })}>Reset crop</button
+>
 ```
 
 ## Accessibility
 
 - `role="application"` intentionally shifts screen readers out of browse mode for custom widgets. Use it only when genuinely needed.
 - `aria-label` must be descriptive and localized.
-- Consumers should offer keyboard-accessible controls for moving and resizing the crop region.
+- Arrow keys move the rectangle. Alt with an arrow resizes it. Shift multiplies the step by ten. Home and End align the selection with the left and right edges.
+- The cropper ignores cancelled keys, input composition, and keys from child controls. Use `aria-disabled="true"` to suspend keyboard edits and disable any pointer controls in your application.
 
 References:
 

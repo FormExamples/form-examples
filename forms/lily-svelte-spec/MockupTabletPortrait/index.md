@@ -6,14 +6,18 @@ A box area that looks like a tablet computer in portrait mode.
 
 See [components/mockup-tablet-portrait/index.md](../../../components/mockup-tablet-portrait/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
 
-## Svelte usage
+## Usage
+
+The frame and its contents form one image. Describe the preview in `label` and keep interactive controls outside the frame.
 
 ```svelte
 <script lang="ts">
   import MockupTabletPortrait from "./MockupTabletPortrait.svelte";
 </script>
 
-<MockupTabletPortrait />
+<MockupTabletPortrait label="Contents of the travel guide"
+  ><span>Contents of the travel guide</span></MockupTabletPortrait
+>
 ```
 
 ## Files

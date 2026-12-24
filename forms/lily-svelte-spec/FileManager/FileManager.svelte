@@ -45,6 +45,7 @@
     // References:
     //   - WAI-ARIA region role: https://www.w3.org/TR/wai-aria-1.2/#region
     //   - WAI-ARIA Landmark Regions: https://www.w3.org/WAI/ARIA/apd/practices/landmark-regions/
+    import { warnMissingName } from "../dev-warning";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
@@ -56,13 +57,22 @@
         SvelteHTMLElements["div"],
         "label" | "children"
     > = $props();
+
+    $effect(() =>
+        warnMissingName(
+            "FileManager",
+            label?.trim(),
+            restProps["aria-label"]?.trim(),
+            restProps["aria-labelledby"]?.trim(),
+        ),
+    );
 </script>
 
 <!-- FileManager.svelte -->
 <div
     class={["file-manager", className]}
     role="region"
-    aria-label={label}
+    aria-label={label?.trim() ? label : undefined}
     {...restProps}
 >
     {@render children?.()}

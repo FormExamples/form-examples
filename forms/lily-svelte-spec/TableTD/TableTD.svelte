@@ -7,7 +7,7 @@
     // Props:
     //   className — string, optional. CSS class name.
     //   colSpan — number, optional. Number of columns this cell spans.
-    //   rowSpan — number, optional. Number of rows this cell spans.
+    //   rowSpan — number, optional. Number of rows to span, or zero for the rest of the row group.
     //   children — Snippet, optional. Cell content.
     //   ...restProps — additional HTML attributes spread onto the <td>.
     //
@@ -30,7 +30,7 @@
     }: {
         /** Number of columns this cell spans. */
         colSpan?: number;
-        /** Number of rows this cell spans. */
+        /** Number of rows to span, or zero for the rest of the row group. */
         rowSpan?: number;
         /** Cell content. */
         children?: Snippet;
@@ -41,7 +41,7 @@
 <td
     class={["table-td", className]}
     colspan={colSpan || undefined}
-    rowspan={rowSpan || undefined}
+    rowspan={rowSpan}
     {...restProps}
 >
     {@render children?.()}

@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculatePacuGrade } from '#lib/engine/pacu-grader.js';
   import { readinessBandLabel, readinessBandColor } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -31,6 +31,7 @@
 
   <Field label="Recovery note" inputId="note-recoveryNote">
     <TextAreaInput
+      autoResize
       id="note-recoveryNote"
       label="Recovery note"
       rows={4}

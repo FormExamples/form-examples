@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateRespectGrade } from '#lib/engine/respect-grader.js';
   import { statusLabel, statusColor } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import Badge from '#lib/components/ui/Badge.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -27,6 +27,7 @@
 
   <Field label="Clinician note" inputId="note-field">
     <TextAreaInput
+      autoResize
       id="note-field"
       label="Clinician note"
       rows={3}

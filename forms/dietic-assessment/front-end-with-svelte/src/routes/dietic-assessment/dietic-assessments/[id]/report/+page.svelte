@@ -4,7 +4,7 @@
   // safety flags, and the care plan. Safety flags are printed whether or not
   // the dietitian overrode the composite risk category.
   import { page } from '$app/state';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { Button, Panel } from '@lilydesignsystem/svelte-headless';
   import {
     compositeRiskDisplay,

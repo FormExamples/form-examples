@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -37,6 +37,7 @@
 
   <Field label="Other conditions" inputId="step-6-otherConditions">
     <TextAreaInput
+      autoResize
       id="step-6-otherConditions"
       label="Other conditions"
       rows={3}

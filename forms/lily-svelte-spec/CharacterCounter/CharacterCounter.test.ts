@@ -117,4 +117,32 @@ describe("CharacterCounter", () => {
         await Promise.resolve();
         expect(screen.getByRole("status").textContent).toBe("80 / 100");
     });
+
+    test("leaving the threshold clears status immediately and re-entering waits for the pause", async () => {
+        vi.useFakeTimers();
+        const { rerender, getByRole } = render(Subject, {
+            props: { count: 8, max: 10, threshold: 8, announceDelay: 200 },
+        });
+        const status = getByRole("status");
+        expect(status.textContent).toBe("8 / 10");
+        await rerender({ count: 9 });
+        await rerender({ count: 7 });
+        expect(status.textContent).toBe("");
+        await rerender({ count: 8 });
+        await vi.advanceTimersByTimeAsync(199);
+        expect(status.textContent).toBe("");
+        await vi.advanceTimersByTimeAsync(1);
+        expect(status.textContent).toBe("8 / 10");
+    });
+
+    test("a zero delay replaces a pending count immediately without scheduling another timer", async () => {
+        vi.useFakeTimers();
+        const { rerender, getByRole } = render(Subject, {
+            props: { count: 1, announceDelay: 200 },
+        });
+        await rerender({ count: 2 });
+        await rerender({ count: 3, announceDelay: 0 });
+        expect(getByRole("status").textContent).toBe("3");
+        expect(vi.getTimerCount()).toBe(0);
+    });
 });

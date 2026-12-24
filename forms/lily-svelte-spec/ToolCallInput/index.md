@@ -9,7 +9,11 @@ See [components/tool-call-input/index.md](../../../components/tool-call-input/in
 ## Usage
 
 ```svelte
-<ToolCallInput>…</ToolCallInput>
+<script lang="ts">
+  import ToolCallInput from "./ToolCallInput.svelte";
+</script>
+
+<ToolCallInput>Search for library opening hours</ToolCallInput>
 ```
 
 ## Contract

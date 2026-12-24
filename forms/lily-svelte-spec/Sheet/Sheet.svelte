@@ -61,7 +61,7 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
-    import { modalDialog, popupTakesEscape } from "../Dialog/modal.js";
+    import { modalDialog, dialogDismissHandlers } from "../Dialog/modal.js";
 
     let {
         class: className = "",
@@ -85,32 +85,10 @@
         warnMissingName("Sheet", label, restProps["aria-label"], restProps["aria-labelledby"]),
     );
 
-    function onkeydown(event: KeyboardEvent) {
-        if (
-            event.key === "Escape" &&
-            !event.defaultPrevented &&
-            !popupTakesEscape(event.currentTarget as Element)
-        ) {
-            event.preventDefault();
-            open = false;
-        }
-    }
-    function oncancel(event: Event) {
-        event.preventDefault();
-        open = false;
-    }
-    // A dialog already taken out of the page closes late: its close event must not reach the binding (P85-T19).
-    function onclose(event: Event) {
-        if (!(event.currentTarget as Element).isConnected) return;
-        open = false;
-    }
-    // Open as a real modal, then make sure focus is inside: showModal() already moves it in a browser, the
-    // open-attribute fallback does not.
-    function modal(node: HTMLDialogElement) {
-        const action = modalDialog(node, true);
-        if (!node.contains(document.activeElement)) node.focus();
-        return action;
-    }
+    const dismissHandlers = dialogDismissHandlers(
+        () => restProps,
+        () => (open = false),
+    );
 </script>
 
 <!-- Sheet.svelte -->
@@ -121,11 +99,9 @@
         aria-modal="true"
         tabindex="-1"
         data-side={side}
-        use:modal
-        {onkeydown}
-        {oncancel}
-        {onclose}
+        use:modalDialog={true}
         {...restProps}
+        {...dismissHandlers}
     >
         {@render children?.()}
     </dialog>

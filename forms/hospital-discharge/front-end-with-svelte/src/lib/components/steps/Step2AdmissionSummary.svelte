@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateLengthOfStay } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
@@ -51,6 +51,7 @@
 
   <Field label="Reason for admission" required inputId="reasonForAdmission">
     <TextAreaInput
+      autoResize
       id="reasonForAdmission"
       label="Reason for admission"
       rows={2}
@@ -61,6 +62,7 @@
 
   <Field label="Presenting complaint" inputId="presentingComplaint">
     <TextAreaInput
+      autoResize
       id="presentingComplaint"
       label="Presenting complaint"
       rows={2}
@@ -70,6 +72,7 @@
 
   <Field label="Clinical narrative / discharge summary" inputId="clinicalNarrative">
     <TextAreaInput
+      autoResize
       id="clinicalNarrative"
       label="Clinical narrative"
       rows={5}

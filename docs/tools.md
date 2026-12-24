@@ -2,7 +2,7 @@
 
 Auto-generated from each tool's source header by `bin/generate-tools-doc.py` — do not hand-edit. Run the generator after adding or re-documenting a tool.
 
-143 tools.
+146 tools.
 
 - [`bin/axum-api-namespace`](#axum-api-namespace)
 - [`bin/axum-axa-0-10`](#axum-axa-0-10)
@@ -91,6 +91,7 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/svelte-helpers-chooser-rename`](#svelte-helpers-chooser-rename)
 - [`bin/svelte-helpers-picker-rename`](#svelte-helpers-picker-rename)
 - [`bin/svelte-kit-3-theme-url-fix.py`](#svelte-kit-3-theme-url-fixpy)
+- [`bin/svelte-lily-components`](#svelte-lily-components)
 - [`bin/svelte-lily-data-grid`](#svelte-lily-data-grid)
 - [`bin/svelte-lily-headless-0-11`](#svelte-lily-headless-0-11)
 - [`bin/svelte-lily-headless-0-19`](#svelte-lily-headless-0-19)
@@ -100,11 +101,13 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/svelte-lily-picker-bar-0-7`](#svelte-lily-picker-bar-0-7)
 - [`bin/svelte-lily-picker-defaults`](#svelte-lily-picker-defaults)
 - [`bin/svelte-lily-pnpm-migrate`](#svelte-lily-pnpm-migrate)
+- [`bin/svelte-lily-record-editor`](#svelte-lily-record-editor)
 - [`bin/svelte-lily-scope-rename`](#svelte-lily-scope-rename)
 - [`bin/svelte-lily-theme-picker-0-4`](#svelte-lily-theme-picker-0-4)
 - [`bin/svelte-lint-format-refactor`](#svelte-lint-format-refactor)
 - [`bin/svelte-locale-select-refactor`](#svelte-locale-select-refactor)
 - [`bin/svelte-pnpm-workspace-fix`](#svelte-pnpm-workspace-fix)
+- [`bin/svelte-semantic-text-contrast`](#svelte-semantic-text-contrast)
 - [`bin/svelte-share-button-refactor`](#svelte-share-button-refactor)
 - [`bin/svelte-site-static`](#svelte-site-static)
 - [`bin/svelte-test-result-theming-backport`](#svelte-test-result-theming-backport)
@@ -2809,6 +2812,33 @@ Usage:
   bin/svelte-kit-3-theme-url-fix.py --apply          # rewrite in place
 ```
 
+<h2 id="svelte-lily-components"><code>bin/svelte-lily-components</code></h2>
+
+```text
+bin/svelte-lily-components — import Lily's own components in place of local copies.
+
+bin/svelte-lily-components [--check] --all|<slug>...
+
+Each front-end-with-svelte/ kept copies of Lily components in src/lib/components/ui/.
+@lilydesignsystem/svelte-headless exports the same ones, so for Alert, Fieldset, Form,
+Select, StepList and StepListItem this imports Lily's
+('@lilydesignsystem/svelte-headless/Fieldset') and deletes the copy. A copy with props of
+its own, such as a Select given options, stays. NumberInput stays too: Lily's type does not
+take null, which is an unanswered number here.
+
+Three things the copies did are kept where the component is used:
+
+  Form          novalidate, so the form's own messages show, not the browser's
+  StepListItem  aria-current="step" on the current step; Lily's sets data-current only
+  Fieldset      src/app.css styles .fieldset > legend, as Lily's legend has no class
+
+A <fieldset class="fieldset"> written by hand with a plain legend becomes Lily's Fieldset.
+Every Lily TextAreaInput also gets autoResize, so a long note is not hidden in a small box.
+
+--check lists each copy that Lily's component could replace , each hand-written
+fieldset and each TextAreaInput without autoResize, and exits 1 if there are any.
+```
+
 <h2 id="svelte-lily-data-grid"><code>bin/svelte-lily-data-grid</code></h2>
 
 ```text
@@ -3117,6 +3147,27 @@ Idempotent: once a form is migrated, the local ui/ files it deleted no
 longer exist, so re-running finds nothing left to migrate for it.
 ```
 
+<h2 id="svelte-lily-record-editor"><code>bin/svelte-lily-record-editor</code></h2>
+
+```text
+bin/svelte-lily-record-editor — edit lists of records with Lily's record editor.
+
+bin/svelte-lily-record-editor [--check] --all|<slug>...
+
+A list of small records, such as allergies or medicines, was a row of narrow inputs named
+only by their placeholders. In each front-end-with-svelte/ that has such a list in
+src/lib/components/ui/, this:
+
+  - copies etc/svelte-record-list/RecordList.svelte, which lists the records and adds or
+    changes one in a dialog, with @lilydesignsystem/svelte-record-editor
+  - rewrites the list component to a table of fields given to RecordList, keeping its
+    name and its bound prop, so the step that uses it does not change
+  - adds the package to package.json; run pnpm install after it for pnpm-lock.yaml
+
+A list of plain text, or of lists, is left as it is. --check fails for a RecordList that
+differs from the template, a missing package, or a list component still to convert.
+```
+
 <h2 id="svelte-lily-scope-rename"><code>bin/svelte-lily-scope-rename</code></h2>
 
 ```text
@@ -3297,6 +3348,22 @@ Usage:
   bin/svelte-pnpm-workspace-fix --all            # every form's Svelte front-end
   bin/svelte-pnpm-workspace-fix --dry-run --all  # show what would change
   bin/svelte-pnpm-workspace-fix --check --all    # CI drift check (non-zero on drift)
+```
+
+<h2 id="svelte-semantic-text-contrast"><code>bin/svelte-semantic-text-contrast</code></h2>
+
+```text
+bin/svelte-semantic-text-contrast — write errors and successes in colours that can be read.
+
+bin/svelte-semantic-text-contrast [--check] --all|<slug>...
+
+Lily's --color-error, --color-success and --color-warning are fill colours: as text on the
+page they have as little as 1.8:1 contrast, where WCAG AA asks for 4.5:1. In each
+front-end-with-svelte/src/app.css, this uses the colours Lily's themes give for text,
+--lily-error-text and --lily-success-text, for text, borders and the step list's badges, and
+gives the badges a mark that shows in a dark theme. Hints are 75% of the reading colour, not
+62%, which was too pale in 22 of the 74 themes. The Svelte counterpart of
+bin/html-error-message-contrast-fix. --check is the CI drift detector.
 ```
 
 <h2 id="svelte-share-button-refactor"><code>bin/svelte-share-button-refactor</code></h2>

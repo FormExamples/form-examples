@@ -45,6 +45,8 @@
     // References:
     //   - MDN input type="file": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/file
 
+    import { resolveLabel } from "../Label/resolve-label";
+
     let {
         class: className = "",
         label,
@@ -73,11 +75,11 @@
 <!-- FileInput.svelte -->
 <input
     class={["file-input", className]}
-    type="file"
-    aria-label={label || undefined}
     {accept}
     {multiple}
     {required}
     {disabled}
     {...restProps}
+    type="file"
+    aria-label={resolveLabel(label, restProps["aria-label"])}
 />

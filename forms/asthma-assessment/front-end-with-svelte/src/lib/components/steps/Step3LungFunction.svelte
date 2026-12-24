@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculatePeakFlowPercent, fev1Severity } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { DateInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -78,6 +78,7 @@
 
   <Field label="Spirometry Notes" inputId="spirometryNotes">
     <TextAreaInput
+      autoResize
       id="spirometryNotes"
       label="Spirometry Notes"
       rows={3}

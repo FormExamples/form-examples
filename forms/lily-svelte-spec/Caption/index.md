@@ -35,6 +35,19 @@ Import `Caption` from `./Caption.svelte`. Place inside a `<figure>` or `Figure`.
 
 ## Usage
 
+Place `Caption` first or last inside a figure.
+
+```svelte
+<script lang="ts">
+  import Caption from "./Caption.svelte";
+</script>
+
+<figure>
+  <pre>Start → Review → Publish</pre>
+  <Caption>Publication workflow</Caption>
+</figure>
+```
+
 ### Caption in a figure
 
 ```svelte
@@ -93,16 +106,21 @@ Import `Caption` from `./Caption.svelte`. Place inside a `<figure>` or `Figure`.
   import Caption from "./Caption.svelte";
 </script>
 
-<Figure>
+<Figure
+  label="System overview"
+  aria-describedby="system-flow"
+>
   <img
     src="/diagram.png"
     alt="System overview diagram"
   />
-  <Caption>System overview: client → API → database.</Caption>
+  <Caption id="system-flow">The client connects to the database through the API.</Caption>
 </Figure>
 ```
 
 ### Video caption
+
+Use a timed captions track for the audio and a visible caption for the figure.
 
 ```svelte
 <script lang="ts">
@@ -113,7 +131,14 @@ Import `Caption` from `./Caption.svelte`. Place inside a `<figure>` or `Figure`.
   <video
     src="/intro.mp4"
     controls
-  ></video>
+  >
+    <track
+      kind="captions"
+      srclang="en"
+      label="English"
+      src="/intro.en.vtt"
+    />
+  </video>
   <Caption>Product introduction video, 2 minutes.</Caption>
 </figure>
 ```

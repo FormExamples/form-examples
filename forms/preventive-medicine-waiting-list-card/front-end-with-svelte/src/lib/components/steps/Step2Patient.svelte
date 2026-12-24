@@ -1,10 +1,9 @@
 <script lang="ts">
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { store } from '#lib/stores/card.svelte.js';
 </script>
 
-<fieldset class="fieldset">
-  <legend class="fieldset-legend">2. Patient identification</legend>
-
+<Fieldset legend="2. Patient identification">
   <div class="field">
     <label class="label" for="patient-name">Name</label>
     <input
@@ -151,4 +150,4 @@
       <option value="nhs-app">NHS App</option>
     </select>
   </div>
-</fieldset>
+</Fieldset>

@@ -7,9 +7,9 @@
     riskBandColor,
     scoreVariantLabel
   } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const d = assessment.data.disposition;
@@ -58,6 +58,7 @@
 
   <Field label="Override reason" inputId="disposition-overrideReason">
     <TextAreaInput
+      autoResize
       id="disposition-overrideReason"
       label="Override reason"
       rows={2}
@@ -68,6 +69,7 @@
 
   <Field label="Clinical note" inputId="disposition-clinicalNote">
     <TextAreaInput
+      autoResize
       id="disposition-clinicalNote"
       label="Clinical note"
       rows={4}

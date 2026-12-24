@@ -133,4 +133,18 @@ describe("Expander", () => {
         expect(screen.getByRole("group", { name: "Opening date" })).toBeTruthy();
         expect(screen.getByRole("button").getAttribute("aria-controls")).toBe(content.id);
     });
+
+    test("a cancelled click leaves the panel closed", async () => {
+        render(Subject, { props: { label: "Details", children: textSnippet("Content") } });
+        const button = screen.getByRole("button");
+        button.addEventListener("click", (event) => event.preventDefault(), {
+            capture: true,
+            once: true,
+        });
+        const user = userEvent.setup();
+        await user.click(button);
+        expect(button.getAttribute("aria-expanded")).toBe("false");
+        await user.click(button);
+        expect(button.getAttribute("aria-expanded")).toBe("true");
+    });
 });

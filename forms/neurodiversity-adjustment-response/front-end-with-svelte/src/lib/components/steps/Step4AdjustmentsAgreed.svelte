@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import { resultStore } from '#lib/stores/result.svelte.js';
 
@@ -58,6 +58,7 @@
     description="Describe the specific adjustments agreed."
   >
     <TextAreaInput
+      autoResize
       id="agreedAdjustmentsDetail"
       aria-describedby="agreedAdjustmentsDetail-desc"
       label="Agreed-adjustments detail"
@@ -73,6 +74,7 @@
     description="Any alternatives offered where the original request was not agreed as-is."
   >
     <TextAreaInput
+      autoResize
       id="alternativeAdjustmentsDetail"
       aria-describedby="alternativeAdjustmentsDetail-desc"
       label="Alternative adjustments offered"

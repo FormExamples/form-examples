@@ -1,4 +1,7 @@
 <script lang="ts">
+    import { untrack } from "svelte";
+    import { inputReset } from "../Form/isolated-reset";
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     // PostalCodeInput component
     //
@@ -69,16 +72,20 @@
         /** Whether disabled. */
         disabled?: boolean;
     } & Omit<SvelteHTMLElements["input"], "label" | "value" | "required" | "disabled"> = $props();
+
+    const initialValue = untrack(() => value);
 </script>
 
 <!-- PostalCodeInput.svelte -->
 <input
     class={["postal-code-input", className]}
-    type="text"
-    aria-label={label || undefined}
     autocomplete="postal-code"
     bind:value
     {required}
     {disabled}
+    defaultValue={initialValue}
     {...restProps}
+    type="text"
+    aria-label={resolveLabel(label, restProps["aria-label"])}
+    {@attach inputReset(restProps.form, (field) => (value = field.value))}
 />

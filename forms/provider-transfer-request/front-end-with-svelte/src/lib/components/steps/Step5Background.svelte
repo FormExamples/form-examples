@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -12,6 +12,7 @@
 
   <Field label="Presenting complaint" required inputId="presentingComplaint">
     <TextAreaInput
+      autoResize
       id="presentingComplaint"
       label="Presenting complaint"
       rows={2}
@@ -22,6 +23,7 @@
 
   <Field label="Relevant history of current admission" required inputId="relevantHistory">
     <TextAreaInput
+      autoResize
       id="relevantHistory"
       label="Relevant history of current admission"
       rows={3}
@@ -32,6 +34,7 @@
 
   <Field label="Past medical / surgical history" inputId="pastMedicalHistory">
     <TextAreaInput
+      autoResize
       id="pastMedicalHistory"
       label="Past medical / surgical history"
       rows={3}
@@ -41,6 +44,7 @@
 
   <Field label="Current medications" required inputId="currentMedications">
     <TextAreaInput
+      autoResize
       id="currentMedications"
       label="Current medications"
       rows={3}
@@ -52,6 +56,7 @@
 
   <Field label="Allergies / adverse reactions" required inputId="allergies">
     <TextAreaInput
+      autoResize
       id="allergies"
       label="Allergies / adverse reactions"
       rows={2}
@@ -63,6 +68,7 @@
 
   <Field label="Recent investigations / results" inputId="recentInvestigations">
     <TextAreaInput
+      autoResize
       id="recentInvestigations"
       label="Recent investigations / results"
       rows={3}
@@ -73,6 +79,7 @@
 
   <Field label="Infection / colonisation status" required inputId="infectionStatus">
     <TextAreaInput
+      autoResize
       id="infectionStatus"
       label="Infection / colonisation status"
       rows={2}

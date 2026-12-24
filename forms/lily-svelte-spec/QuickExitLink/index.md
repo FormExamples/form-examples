@@ -23,6 +23,14 @@ QuickExitLink is a link that leaves the page at once for a safe site, by activat
 ## Usage
 
 ```svelte
+<script lang="ts">
+  import QuickExitLink from "./QuickExitLink.svelte";
+  let draft = $state("");
+  function clearDraft() {
+    draft = "";
+  }
+</script>
+
 <QuickExitLink
   href="https://www.example.org/weather"
   onExit={clearDraft}
@@ -30,6 +38,8 @@ QuickExitLink is a link that leaves the page at once for a safe site, by activat
   Exit this page
 </QuickExitLink>
 <p>To leave quickly, press Shift three times.</p>
+
+<label>Draft<textarea bind:value={draft}></textarea></label>
 ```
 
 ## Keyboard Interactions

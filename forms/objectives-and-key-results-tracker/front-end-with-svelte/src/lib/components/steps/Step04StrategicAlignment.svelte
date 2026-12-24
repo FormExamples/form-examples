@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import { formState } from '$stores/formState.svelte';
@@ -10,6 +10,7 @@
 <Fieldset legend="4. Strategic alignment" data-step="4">
   <Field label="Parent summary" inputId="saParentSummary">
     <TextAreaInput
+      autoResize
       id="saParentSummary"
       label="Parent summary"
       rows={3}
@@ -19,6 +20,7 @@
 
   <Field label="Business value statement" inputId="saBusinessValueStatement">
     <TextAreaInput
+      autoResize
       id="saBusinessValueStatement"
       label="Business value statement"
       rows={3}

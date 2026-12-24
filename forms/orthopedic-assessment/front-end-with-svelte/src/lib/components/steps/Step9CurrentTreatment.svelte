@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import MedicationEntry from '#lib/components/ui/MedicationEntry.svelte';
@@ -40,6 +40,7 @@
   {#if tx.physicalTherapy === 'yes'}
     <Field label="Physical Therapy Details" inputId="physicalTherapyDetails">
       <TextAreaInput
+        autoResize
         id="physicalTherapyDetails"
         label="Physical Therapy Details"
         rows={3}
@@ -67,6 +68,7 @@
   {#if tx.injections === 'yes'}
     <Field label="Injection Details" inputId="injectionDetails">
       <TextAreaInput
+        autoResize
         id="injectionDetails"
         label="Injection Details"
         rows={3}
@@ -94,6 +96,7 @@
   {#if tx.braceOrSplint === 'yes'}
     <Field label="Brace/Splint Details" inputId="braceDetails">
       <TextAreaInput
+        autoResize
         id="braceDetails"
         label="Brace details"
         rows={3}
@@ -108,6 +111,7 @@
     description="e.g., acupuncture, TENS, ice/heat therapy"
   >
     <TextAreaInput
+      autoResize
       id="otherTreatments"
       aria-describedby="otherTreatments-desc"
       label="Other Treatments"

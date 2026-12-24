@@ -1,11 +1,11 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
 
   const h = assessment.data.headacheAssessment;
   const yesNo = [
@@ -83,6 +83,7 @@
     {#if h.aura === 'yes'}
       <Field label="Describe the aura" inputId="auraDescription">
         <TextAreaInput
+          autoResize
           id="auraDescription"
           label="Aura description"
           rows={2}
@@ -93,6 +94,7 @@
 
     <Field label="Known triggers" inputId="triggers">
       <TextAreaInput
+        autoResize
         id="triggers"
         label="Known triggers"
         rows={2}

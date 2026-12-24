@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const d = assessment.data.diagnosis;
   const yesNo = [
@@ -25,6 +25,7 @@
 
   <Field label="Comorbid conditions" inputId="comorbidConditions">
     <TextAreaInput
+      autoResize
       id="comorbidConditions"
       label="Comorbid conditions"
       rows={2}

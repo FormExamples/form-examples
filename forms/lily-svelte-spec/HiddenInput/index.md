@@ -37,18 +37,47 @@ Place inside a `<form>` (or `Form`) and set the `name` and `value` for the data 
 
 ## Usage
 
+The component always renders a hidden input, including when a shared attributes object contains `type`. Submitting the form reads the latest value. To reset that value, update the parent state in `onreset`.
+
 ```svelte
 <script lang="ts">
   import HiddenInput from "./HiddenInput.svelte";
-  const csrfToken = "abc123";
+  import Form from "../Form/Form.svelte";
+  let revision = $state("1");
+  let submitted = $state("");
+</script>
+
+<Form
+  label="Update draft"
+  onsubmit={(event) => {
+    submitted = String(new FormData(event.currentTarget).get("revision"));
+  }}
+>
+  <HiddenInput
+    name="revision"
+    value={revision}
+  />
+  <button
+    type="button"
+    onclick={() => (revision = "2")}>Use latest revision</button
+  >
+  <button type="reset">Reset</button>
+  <button type="submit">Save</button>
+</Form>
+<p role="status">{submitted}</p>
+```
+
+```svelte
+<script lang="ts">
+  import HiddenInput from "./HiddenInput.svelte";
 </script>
 
 <form method="post">
   <HiddenInput
-    name="csrf"
-    value={csrfToken}
+    name="locale"
+    value="en-GB"
   />
-  <button type="submit">Submit</button>
+  <button type="submit">Continue</button>
 </form>
 ```
 
@@ -85,17 +114,16 @@ Place inside a `<form>` (or `Form`) and set the `name` and `value` for the data 
 
 ```svelte
 <script lang="ts">
-  import Form from "../Form/Form.svelte";
   import HiddenInput from "./HiddenInput.svelte";
-  function handleSubmit(e: SubmitEvent) {
-    const data = new FormData(e.target as HTMLFormElement);
-    console.log(Object.fromEntries(data));
-  }
+  import Form from "../Form/Form.svelte";
+  let record = $state("");
 </script>
 
 <Form
   label="Edit record"
-  onsubmit={handleSubmit}
+  onsubmit={(event) => {
+    record = String(new FormData(event.currentTarget).get("id"));
+  }}
 >
   <HiddenInput
     name="id"
@@ -104,6 +132,7 @@ Place inside a `<form>` (or `Form`) and set the `name` and `value` for the data 
   <label>Title <input name="title" /></label>
   <button type="submit">Save</button>
 </Form>
+<p role="status">{record}</p>
 ```
 
 ```svelte

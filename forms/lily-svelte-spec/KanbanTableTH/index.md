@@ -1,4 +1,4 @@
-# KanbanTableTD
+# KanbanTableTH
 
 A column header cell within a `KanbanTable`. Renders a `<th scope="col">` element, intended to live inside a `KanbanTableRow` within `KanbanTableHead`, where it labels a workflow stage column.
 
@@ -9,7 +9,7 @@ A headless Svelte 5 wrapper around `<th>` with `scope="col"` and optional `colsp
 ## What it does
 
 - Renders `<th class="kanban-table-th ..." scope="col">`.
-- Applies `colspan` / `rowspan` only when truthy.
+- Set `rowspan={0}` to span the remaining rows in the group. Use a positive `colspan` for a header over multiple columns.
 - Accepts an alternative `scope` (e.g. `"colgroup"`).
 - Renders header text via `children`.
 - Spreads `...restProps` onto the `<th>`.
@@ -27,7 +27,7 @@ A headless Svelte 5 wrapper around `<th>` with `scope="col"` and optional `colsp
 
 ## How to use it
 
-Place `KanbanTableTD` elements inside a `KanbanTableRow` within `KanbanTableHead`, one per workflow stage.
+Place `KanbanTableTH` elements inside a `KanbanTableRow` within `KanbanTableHead`, one per workflow stage.
 
 ## Props
 
@@ -48,16 +48,16 @@ Place `KanbanTableTD` elements inside a `KanbanTableRow` within `KanbanTableHead
   import KanbanTableHead from "../KanbanTableHead/KanbanTableHead.svelte";
   import KanbanTableBody from "../KanbanTableBody/KanbanTableBody.svelte";
   import KanbanTableRow from "../KanbanTableRow/KanbanTableRow.svelte";
-  import KanbanTableTD from "./KanbanTableTD.svelte";
+  import KanbanTableTH from "./KanbanTableTH.svelte";
   import KanbanTableTD from "../KanbanTableTD/KanbanTableTD.svelte";
 </script>
 
 <KanbanTable label="Board">
   <KanbanTableHead>
     <KanbanTableRow>
-      <KanbanTableTD>To do</KanbanTableTD>
-      <KanbanTableTD>In progress</KanbanTableTD>
-      <KanbanTableTD>Done</KanbanTableTD>
+      <KanbanTableTH>To do</KanbanTableTH>
+      <KanbanTableTH>In progress</KanbanTableTH>
+      <KanbanTableTH>Done</KanbanTableTH>
     </KanbanTableRow>
   </KanbanTableHead>
   <KanbanTableBody>
@@ -73,27 +73,45 @@ Place `KanbanTableTD` elements inside a `KanbanTableRow` within `KanbanTableHead
 ### Spanning columns
 
 ```svelte
-<KanbanTableHead>
-  <KanbanTableRow>
-    <KanbanTableTD
-      colspan={2}
-      scope="colgroup">Active</KanbanTableTD
-    >
-    <KanbanTableTD>Done</KanbanTableTD>
-  </KanbanTableRow>
-</KanbanTableHead>
+<script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
+  import KanbanTableHead from "../KanbanTableHead/KanbanTableHead.svelte";
+  import KanbanTableRow from "../KanbanTableRow/KanbanTableRow.svelte";
+  import KanbanTableTH from "./KanbanTableTH.svelte";
+</script>
+
+<KanbanTable label="Project board">
+  <KanbanTableHead>
+    <KanbanTableRow>
+      <KanbanTableTH
+        colspan={2}
+        scope="colgroup">Active</KanbanTableTH
+      >
+      <KanbanTableTH>Done</KanbanTableTH>
+    </KanbanTableRow>
+  </KanbanTableHead>
+</KanbanTable>
 ```
 
 ### With per-column data hooks
 
 ```svelte
-<KanbanTableHead>
-  <KanbanTableRow>
-    <KanbanTableTD data-stage="todo">To do</KanbanTableTD>
-    <KanbanTableTD data-stage="doing">In progress</KanbanTableTD>
-    <KanbanTableTD data-stage="done">Done</KanbanTableTD>
-  </KanbanTableRow>
-</KanbanTableHead>
+<script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
+  import KanbanTableHead from "../KanbanTableHead/KanbanTableHead.svelte";
+  import KanbanTableRow from "../KanbanTableRow/KanbanTableRow.svelte";
+  import KanbanTableTH from "./KanbanTableTH.svelte";
+</script>
+
+<KanbanTable label="Project board">
+  <KanbanTableHead>
+    <KanbanTableRow>
+      <KanbanTableTH data-stage="todo">To do</KanbanTableTH>
+      <KanbanTableTH data-stage="doing">In progress</KanbanTableTH>
+      <KanbanTableTH data-stage="done">Done</KanbanTableTH>
+    </KanbanTableRow>
+  </KanbanTableHead>
+</KanbanTable>
 ```
 
 ## Accessibility

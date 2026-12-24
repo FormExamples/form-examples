@@ -131,19 +131,15 @@ Top notification-style sheet:
 </Sheet>
 ```
 
-Styling by side via CSS:
+Target the side in your application stylesheet.
 
-```svelte
-<style>
-  .sheet[data-side="right"] {
-    right: 0;
-    animation: slideIn-right 0.2s;
-  }
-  .sheet[data-side="left"] {
-    left: 0;
-    animation: slideIn-left 0.2s;
-  }
-</style>
+```css
+.sheet[data-side="right"] {
+  right: 0;
+}
+.sheet[data-side="left"] {
+  left: 0;
+}
 ```
 
 ## Accessibility

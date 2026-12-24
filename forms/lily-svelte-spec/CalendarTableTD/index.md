@@ -42,45 +42,69 @@ Import `CalendarTableTD` from `./CalendarTableTD.svelte`. Pass children for the 
 
 ```svelte
 <script lang="ts">
+  import CalendarTable from "../CalendarTable/CalendarTable.svelte";
+  import CalendarTableBody from "../CalendarTableBody/CalendarTableBody.svelte";
+  import CalendarTableRow from "../CalendarTableRow/CalendarTableRow.svelte";
   import CalendarTableTD from "./CalendarTableTD.svelte";
 </script>
 
-<CalendarTableTD>22</CalendarTableTD>
+<CalendarTable label="January 2025">
+  <CalendarTableBody>
+    <CalendarTableRow>
+      <CalendarTableTD>22</CalendarTableTD>
+    </CalendarTableRow>
+  </CalendarTableBody>
+</CalendarTable>
 ```
 
 ### Selected and today
 
 ```svelte
 <script lang="ts">
+  import CalendarTable from "../CalendarTable/CalendarTable.svelte";
+  import CalendarTableBody from "../CalendarTableBody/CalendarTableBody.svelte";
+  import CalendarTableRow from "../CalendarTableRow/CalendarTableRow.svelte";
   import CalendarTableTD from "./CalendarTableTD.svelte";
 </script>
 
-<CalendarTableTD
-  selected
-  today>15</CalendarTableTD
->
+<CalendarTable label="January 2025">
+  <CalendarTableBody>
+    <CalendarTableRow>
+      <CalendarTableTD
+        selected
+        today>15</CalendarTableTD
+      >
+    </CalendarTableRow>
+  </CalendarTableBody>
+</CalendarTable>
 ```
 
 ### In a row
 
 ```svelte
 <script lang="ts">
+  import CalendarTable from "../CalendarTable/CalendarTable.svelte";
+  import CalendarTableBody from "../CalendarTableBody/CalendarTableBody.svelte";
   import CalendarTableRow from "../CalendarTableRow/CalendarTableRow.svelte";
   import CalendarTableTD from "./CalendarTableTD.svelte";
 
   let selected = $state(15);
 </script>
 
-<CalendarTableRow>
-  {#each [14, 15, 16] as d}
-    <CalendarTableTD
-      selected={d === selected}
-      onclick={() => (selected = d)}
-    >
-      {d}
-    </CalendarTableTD>
-  {/each}
-</CalendarTableRow>
+<CalendarTable label="January 2025">
+  <CalendarTableBody>
+    <CalendarTableRow>
+      {#each [14, 15, 16] as d}
+        <CalendarTableTD
+          selected={d === selected}
+          onclick={() => (selected = d)}
+        >
+          {d}
+        </CalendarTableTD>
+      {/each}
+    </CalendarTableRow>
+  </CalendarTableBody>
+</CalendarTable>
 ```
 
 ### Full calendar composition
@@ -108,6 +132,9 @@ Import `CalendarTableTD` from `./CalendarTableTD.svelte`. Pass children for the 
 
 ```svelte
 <script lang="ts">
+  import CalendarTable from "../CalendarTable/CalendarTable.svelte";
+  import CalendarTableBody from "../CalendarTableBody/CalendarTableBody.svelte";
+  import CalendarTableRow from "../CalendarTableRow/CalendarTableRow.svelte";
   import CalendarTableTD from "./CalendarTableTD.svelte";
 
   function pick(d: number) {
@@ -115,10 +142,16 @@ Import `CalendarTableTD` from `./CalendarTableTD.svelte`. Pass children for the 
   }
 </script>
 
-<CalendarTableTD
-  data-date="2025-01-15"
-  onclick={() => pick(15)}>15</CalendarTableTD
->
+<CalendarTable label="January 2025">
+  <CalendarTableBody>
+    <CalendarTableRow>
+      <CalendarTableTD
+        data-date="2025-01-15"
+        onclick={() => pick(15)}>15</CalendarTableTD
+      >
+    </CalendarTableRow>
+  </CalendarTableBody>
+</CalendarTable>
 ```
 
 ## Accessibility

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
   const d = assessment.data.surgicalAssessment;
@@ -62,6 +62,7 @@
   {#if d.anaestheticComplications === 'yes'}
     <Field label="Complication details" inputId="complicationDetails">
       <TextAreaInput
+        autoResize
         id="complicationDetails"
         label="Complication details"
         rows={2}
@@ -100,6 +101,7 @@
   {#if d.airwayConcerns === 'yes'}
     <Field label="Airway details" inputId="airwayDetails">
       <TextAreaInput
+        autoResize
         id="airwayDetails"
         label="Airway details"
         rows={2}
@@ -120,6 +122,7 @@
   {#if d.surgicalFitness === 'abnormal'}
     <Field label="Surgical fitness notes" inputId="surgicalFitnessNotes">
       <TextAreaInput
+        autoResize
         id="surgicalFitnessNotes"
         label="Surgical fitness notes"
         rows={2}

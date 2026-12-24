@@ -49,6 +49,7 @@
     // References:
     //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
+    import { buttonActivation } from "../Button/disabled-activation";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -87,7 +88,9 @@
         "baseClass" | "label" | "type" | "disabled" | "pressed" | "onclick" | "ref" | "children"
     > = $props();
 
-    $effect(() => warnMissingName("IconButton", label, restProps["aria-labelledby"]));
+    $effect(() =>
+        warnMissingName("IconButton", label, restProps["aria-label"], restProps["aria-labelledby"]),
+    );
 </script>
 
 <!-- IconButton.svelte -->
@@ -100,6 +103,7 @@
     {onclick}
     bind:this={ref}
     {...restProps}
+    {...buttonActivation(restProps, disabled)}
 >
     {@render children?.()}
 </button>

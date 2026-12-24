@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -17,6 +17,7 @@
     inputId="health-healthSummary"
   >
     <TextAreaInput
+      autoResize
       id="health-healthSummary"
       aria-describedby="health-healthSummary-desc"
       label="Clinical summary"
@@ -29,6 +30,7 @@
 
   <Field label="Relevant diagnoses" inputId="health-diagnoses">
     <TextAreaInput
+      autoResize
       id="health-diagnoses"
       label="Relevant diagnoses"
       rows={3}
@@ -43,6 +45,7 @@
     inputId="health-existingDocuments"
   >
     <TextAreaInput
+      autoResize
       id="health-existingDocuments"
       aria-describedby="health-existingDocuments-desc"
       label="Existing documents"

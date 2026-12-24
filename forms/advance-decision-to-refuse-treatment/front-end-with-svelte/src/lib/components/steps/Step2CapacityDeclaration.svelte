@@ -6,7 +6,7 @@
     TextInput
   } from '@lilydesignsystem/svelte-headless';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
 
   import { assessment } from '#lib/stores/assessment.svelte.js';
 
@@ -116,6 +116,7 @@
       </Field>
       <Field label="Assessment Details" inputId="assessmentDetails">
         <TextAreaInput
+          autoResize
           id="assessmentDetails"
           label="Assessment Details"
           placeholder="Summary of the capacity assessment findings"

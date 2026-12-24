@@ -153,3 +153,104 @@ describe("ChatComposer", () => {
         expect(onStop).not.toHaveBeenCalled();
     });
 });
+
+it("Enter uses the validated send button and respects cancellation and key repeat", () => {
+    const { ta: field, onSend: called } = setup({ value: "draft", busy: false });
+    const form = field.form!;
+    const button = form.querySelector("button")!;
+    expect(field.getAttribute("aria-label")).toBe("Message");
+    const enter = (init: KeyboardEventInit = {}) =>
+        field.dispatchEvent(
+            new KeyboardEvent("keydown", {
+                key: "Enter",
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            }),
+        );
+    const submitters: (HTMLElement | null)[] = [];
+    form.addEventListener("submit", (event) => submitters.push(event.submitter), true);
+    field.addEventListener("keydown", (event) => event.preventDefault(), {
+        capture: true,
+        once: true,
+    });
+    enter();
+    expect(enter({ shiftKey: true })).toBe(true);
+    expect(enter({ keyCode: 229 })).toBe(true);
+    enter({ repeat: true });
+    const attachment = document.createElement("input");
+    attachment.required = true;
+    form.prepend(attachment);
+    expect(enter()).toBe(false);
+    expect(submitters).toEqual([]);
+    expect(called.mock.calls.length).toBe(0);
+    attachment.value = "ready";
+    button.disabled = true;
+    enter();
+    expect(submitters).toEqual([]);
+    button.disabled = false;
+    form.addEventListener("submit", (event) => event.preventDefault(), {
+        capture: true,
+        once: true,
+    });
+    enter();
+    expect(called.mock.calls.length).toBe(0);
+    expect(enter()).toBe(false);
+    expect(submitters).toEqual([button, button]);
+    expect(called.mock.calls.length).toBe(1);
+    expect(field.value).toBe("draft");
+});
+
+it("the Stop button respects cancellation and never reacts to Enter in the draft", () => {
+    const { ta: field, onStop: called } = setup({ value: "draft", busy: true });
+    const button = field.form!.querySelector("button")!;
+    field.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
+    );
+    button.addEventListener("click", (event) => event.preventDefault(), {
+        capture: true,
+        once: true,
+    });
+    button.click();
+    expect(called.mock.calls.length).toBe(0);
+    button.click();
+    expect(called.mock.calls.length).toBe(1);
+});
+
+it("leaves Enter in an accessory textarea to the caller", async () => {
+    const onkeydown = vi.fn();
+    const { ta, onSend } = setup({ value: "draft", onkeydown });
+    const notes = document.createElement("textarea");
+    ta.form!.prepend(notes);
+    expect(await fireEvent.keyDown(notes, { key: "Enter" })).toBe(true);
+    expect(onkeydown).toHaveBeenCalledOnce();
+    expect(onSend).not.toHaveBeenCalled();
+    expect(ta.value).toBe("draft");
+});
+
+it("a new draft typed in the same task as reset survives and is the text sent", async () => {
+    const { ta, onSend } = setup({ value: "Original" });
+    await type(ta, "Old draft");
+    ta.form!.reset();
+    ta.value = "New draft";
+    ta.dispatchEvent(new Event("input", { bubbles: true }));
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    expect(ta.value).toBe("New draft");
+    await fireEvent.keyDown(ta, { key: "Enter" });
+    expect(onSend).toHaveBeenCalledExactlyOnceWith("New draft");
+    ta.form!.reset();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    expect(ta.value).toBe("Original");
+});
+
+it.each(["Original", ""])(
+    "an immediate submit after reset reads the restored draft %j",
+    async (initial) => {
+        const { ta, onSend } = setup({ value: initial });
+        await type(ta, "Discarded");
+        ta.form!.reset();
+        ta.form!.requestSubmit();
+        expect(onSend.mock.calls).toEqual(initial ? [[initial]] : []);
+        expect(ta.value).toBe(initial);
+    },
+);

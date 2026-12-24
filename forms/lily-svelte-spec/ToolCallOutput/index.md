@@ -9,7 +9,11 @@ See [components/tool-call-output/index.md](../../../components/tool-call-output/
 ## Usage
 
 ```svelte
-<ToolCallOutput>…</ToolCallOutput>
+<script lang="ts">
+  import ToolCallOutput from "./ToolCallOutput.svelte";
+</script>
+
+<ToolCallOutput>Open from 9 am to 5 pm</ToolCallOutput>
 ```
 
 ## Contract

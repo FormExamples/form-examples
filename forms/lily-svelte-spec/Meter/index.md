@@ -143,13 +143,39 @@ Import the component, pass a `label`, a `value`, and the `min`/`max` bounds. Opt
 </button>
 ```
 
+### Updating the value
+
+Choose thresholds in the same units as `value` and keep measurements within the stated bounds. The native gauge limits the position to its range, while fallback text displays the supplied measurement.
+
+```svelte
+<script lang="ts">
+  import Meter from "./Meter.svelte";
+  let used = $state(6);
+</script>
+
+<Meter
+  label="Storage used"
+  value={used}
+  min={0}
+  max={10}
+  low={3}
+  high={8}
+  optimum={1}
+  aria-valuetext={`${used} GB of 10 GB`}
+/>
+<button
+  type="button"
+  onclick={() => (used = 0)}>Clear storage</button
+>
+```
+
 ## Accessibility
 
 - `aria-label` provides the accessible name for the meter.
 - Native `<meter>` exposes built-in `role="meter"` semantics and the current/min/max values to assistive technology.
 - Text content inside the element serves as a fallback for unsupported browsers.
 - Not interactive — no keyboard behaviour.
-- Compliant with WAI-ARIA `meter` role and WCAG 2.2 AAA when consumer-supplied colour contrast is sufficient for any custom styling.
+- Include a text equivalent when thresholds are communicated through colour.
 
 ## Related components
 

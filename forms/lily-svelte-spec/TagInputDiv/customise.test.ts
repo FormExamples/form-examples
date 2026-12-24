@@ -120,3 +120,18 @@ test("Enter on text that parses to nothing adds nothing and keeps the default", 
     expect(notCancelled).toBe(true);
     expect(onadd).not.toHaveBeenCalled();
 });
+
+test("a draft changed by the add callback survives a refused paste", async () => {
+    const onadd = (tag: string) => {
+        input.value = "next";
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        return tag !== "b";
+    };
+    render(Subject, { props: { label: "Tags", value: "xyz", onadd, parse: commasAndLines } });
+    const input = screen.getByRole("textbox") as HTMLInputElement;
+    input.setSelectionRange(1, 2);
+    paste(input, "a,b");
+    await tick();
+    expect(input.value).toBe("next");
+    expect(input.selectionStart).toBe(4);
+});

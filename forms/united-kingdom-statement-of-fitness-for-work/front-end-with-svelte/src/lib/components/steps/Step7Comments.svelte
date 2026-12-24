@@ -1,6 +1,6 @@
 <script lang="ts">
   import { store } from '#lib/stores/fitnote.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -15,6 +15,7 @@
 
   <Field label="Comments / functional advice" inputId="comments">
     <TextAreaInput
+      autoResize
       id="comments"
       label="Comments / functional advice"
       rows={6}

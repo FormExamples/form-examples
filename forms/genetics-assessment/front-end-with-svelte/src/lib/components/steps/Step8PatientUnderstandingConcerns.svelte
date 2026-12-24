@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -19,6 +19,7 @@
     inputId="understandingOfReferral"
   >
     <TextAreaInput
+      autoResize
       id="understandingOfReferral"
       label="Understanding of referral"
       rows={3}
@@ -27,6 +28,7 @@
   </Field>
   <Field label="Patient's primary concerns" inputId="primaryConcerns">
     <TextAreaInput
+      autoResize
       id="primaryConcerns"
       label="Primary concerns"
       rows={2}
@@ -34,7 +36,13 @@
     />
   </Field>
   <Field label="Patient's expectations of this appointment" inputId="expectations">
-    <TextAreaInput id="expectations" label="Expectations" rows={2} bind:value={d.expectations} />
+    <TextAreaInput
+      autoResize
+      id="expectations"
+      label="Expectations"
+      rows={2}
+      bind:value={d.expectations}
+    />
   </Field>
 
   <Field label="Insurance / employment implications a concern?">
@@ -88,6 +96,7 @@
 
   <Field label="Support system (who can the patient talk to?)" inputId="supportSystem">
     <TextAreaInput
+      autoResize
       id="supportSystem"
       label="Support system"
       rows={2}

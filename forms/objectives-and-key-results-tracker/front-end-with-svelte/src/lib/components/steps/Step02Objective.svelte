@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import { formState } from '$stores/formState.svelte';
@@ -14,6 +14,7 @@
 
   <Field label="Long description" inputId="objLongDescription">
     <TextAreaInput
+      autoResize
       id="objLongDescription"
       label="Long description"
       rows={3}

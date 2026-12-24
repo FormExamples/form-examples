@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
@@ -48,6 +48,7 @@
   {#if v.vertigo === 'yes'}
     <Field label="Describe the vertigo episodes" inputId="vertigoDetails">
       <TextAreaInput
+        autoResize
         id="vertigoDetails"
         label="Vertigo details"
         rows={3}

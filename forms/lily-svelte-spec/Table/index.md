@@ -4,12 +4,12 @@ A headless semantic table with an accessible label. Renders `<table>` and defers
 
 ## What it is
 
-A Svelte 5 headless component that renders `<table class="table ...">` with `aria-label`. The consumer provides `<caption>`, `<colgroup>`, `<thead>`, `<tbody>`, and `<tfoot>` (or equivalent components like `TableHead`, `TableBody`, `TableRow`, `TableTD`, `TableTD`) through `children`.
+A Svelte 5 headless component that renders `<table class="table ...">` with `aria-label`. The consumer provides `<caption>`, `<colgroup>`, `<thead>`, `<tbody>`, and `<tfoot>` (or equivalent components like `TableHead`, `TableBody`, `TableRow`, `TableTH`, `TableTD`) through `children`.
 
 ## What it does
 
 - Renders a semantic `<table>`.
-- Attaches the required `aria-label`.
+- Sets `aria-label` when the label contains text.
 - Spreads `...restProps` onto the `<table>`.
 - Delegates all table structure and content to the consumer.
 
@@ -32,13 +32,13 @@ No sorting, filtering, or pagination is built in.
 ## How to use it
 
 1. Import `Table` and (optionally) the companion subcomponents.
-2. Provide a translated `label`.
+2. Give the table a visible `<caption>`, a translated `label` or `aria-labelledby`.
 3. Place `thead`/`tbody`/`tfoot` (or the component equivalents) inside `children`.
 
 ## Props
 
 - `class` (string, optional, default `""`) - merged with the base `table` class.
-- `label` (string, required) - accessible name via `aria-label`.
+- `label` (string, optional) - accessible name via `aria-label`.
 - `children` (Snippet, required) - table content.
 - `...restProps` - spread onto the `<table>`.
 
@@ -70,15 +70,15 @@ Using the companion components:
   import TableHead from "../TableHead/TableHead.svelte";
   import TableBody from "../TableBody/TableBody.svelte";
   import TableRow from "../TableRow/TableRow.svelte";
-  import TableTD from "../TableTD/TableTD.svelte";
+  import TableTH from "../TableTH/TableTH.svelte";
   import TableTD from "../TableTD/TableTD.svelte";
 </script>
 
 <Table label="Tasks">
   <TableHead>
     <TableRow>
-      <TableTD>Task</TableTD>
-      <TableTD>Status</TableTD>
+      <TableTH>Task</TableTH>
+      <TableTH>Status</TableTH>
     </TableRow>
   </TableHead>
   <TableBody>
@@ -97,7 +97,7 @@ With a visible caption:
   import Table from "./Table.svelte";
 </script>
 
-<Table label="Q1 sales">
+<Table>
   <caption>Sales by region (Q1 2026)</caption>
   <thead>
     <tr><th scope="col">Region</th><th scope="col">Sales</th></tr>
@@ -163,7 +163,7 @@ References:
 
 ## Related components
 
-- `TableHead`, `TableBody`, `TableFoot`, `TableRow`, `TableTD`, `TableTD` - structural building blocks.
+- `TableHead`, `TableBody`, `TableFoot`, `TableRow`, `TableTH`, `TableTD` - structural building blocks.
 - `DataTable` - sortable data grid.
 - `CalendarTable`, `GanttTable`, `KanbanTable` - specialized tables.
 - `SummaryList` - key-value pair alternative.

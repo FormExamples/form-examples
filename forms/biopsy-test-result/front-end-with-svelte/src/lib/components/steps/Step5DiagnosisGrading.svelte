@@ -1,14 +1,14 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import {
     CheckboxGroup,
     CheckboxInput,
     TextAreaInput,
     TextInput
   } from '@lilydesignsystem/svelte-headless';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { resultStore } from '#lib/stores/result.svelte.js';
 
   const d = resultStore.data;
@@ -21,6 +21,7 @@
 
   <Field label="Diagnosis" inputId="diagnosis">
     <TextAreaInput
+      autoResize
       id="diagnosis"
       label="Diagnosis"
       rows={4}
@@ -73,6 +74,7 @@
 
   <Field label="Immunohistochemistry" inputId="immunohistochemistry">
     <TextAreaInput
+      autoResize
       id="immunohistochemistry"
       label="Immunohistochemistry"
       rows={3}
@@ -83,6 +85,7 @@
 
   <Field label="Molecular results" inputId="molecularResults">
     <TextAreaInput
+      autoResize
       id="molecularResults"
       label="Molecular results"
       rows={3}

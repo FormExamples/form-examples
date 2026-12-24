@@ -52,8 +52,9 @@
     // References:
     //   - MDN checkbox: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox
 
+    import { syncIsolatedReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
-    import type { Snippet } from "svelte";
+    import { untrack, type Snippet } from "svelte";
 
     let {
         class: className = "",
@@ -82,6 +83,8 @@
         "checked" | "disabled" | "name" | "value" | "children"
     > = $props();
 
+    const initialChecked = untrack(() => checked);
+
     const uid = $props.id();
     const descriptionId = `check-list-item-description-${uid}`;
 </script>
@@ -95,6 +98,8 @@
         <input
             type="checkbox"
             bind:checked
+            defaultChecked={initialChecked}
+            use:syncIsolatedReset={(input) => (checked = input.checked)}
             {disabled}
             {name}
             {value}

@@ -4,9 +4,9 @@
   // AGENTS.md "conditionally rendered" and perioperative-optimization's
   // CPET-conditional pattern.
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { OPTIONS, YES_NO } from '#lib/config/options.js';
   import { questionnaireStore } from '#lib/stores/questionnaire.svelte.js';
 
@@ -82,6 +82,7 @@
   {#if d.occupational.exposureOther === 'yes'}
     <Field label="Other exposure detail" inputId="occupational-exposureOtherDetail">
       <TextAreaInput
+        autoResize
         id="occupational-exposureOtherDetail"
         label="Other exposure detail"
         rows={2}

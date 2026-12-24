@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
@@ -16,6 +16,7 @@
 
   <Field label="Working diagnosis" inputId="workingDiagnosis">
     <TextAreaInput
+      autoResize
       id="workingDiagnosis"
       label="Working diagnosis"
       rows={2}
@@ -25,6 +26,7 @@
 
   <Field label="Differential diagnoses" inputId="differentialDiagnoses">
     <TextAreaInput
+      autoResize
       id="differentialDiagnoses"
       label="Differential diagnoses"
       rows={2}
@@ -34,6 +36,7 @@
 
   <Field label="Investigations requested" inputId="investigationsRequested">
     <TextAreaInput
+      autoResize
       id="investigationsRequested"
       label="Investigations requested"
       rows={2}
@@ -43,6 +46,7 @@
 
   <Field label="Management plan" inputId="managementPlan">
     <TextAreaInput
+      autoResize
       id="managementPlan"
       label="Management plan"
       rows={3}
@@ -51,7 +55,13 @@
   </Field>
 
   <Field label="Follow-up plan" inputId="followUpPlan">
-    <TextAreaInput id="followUpPlan" label="Follow-up plan" rows={2} bind:value={c.followUpPlan} />
+    <TextAreaInput
+      autoResize
+      id="followUpPlan"
+      label="Follow-up plan"
+      rows={2}
+      bind:value={c.followUpPlan}
+    />
   </Field>
 
   <Field label="Referral required">
@@ -84,6 +94,7 @@
 
   <Field label="Clinician notes" inputId="clinicianNotes">
     <TextAreaInput
+      autoResize
       id="clinicianNotes"
       label="Clinician notes"
       rows={3}

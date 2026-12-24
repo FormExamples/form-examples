@@ -146,4 +146,29 @@ describe("ScrollerVideo", () => {
             vi.unstubAllGlobals();
         }
     });
+
+    test("applies scroll progress when metadata arrives and when the duration changes", () => {
+        const { container, unmount } = render(Subject, {
+            src: "/clip.mp4",
+            alt: "Steps",
+            label: "Walkthrough",
+            children: snippet("<section>Start</section>"),
+        });
+        const video = container.querySelector("video")!;
+        const foreground = container.querySelector(".scroller-base")!;
+        foreground.getBoundingClientRect = () => new DOMRect(0, 0, 100, window.innerHeight);
+        window.dispatchEvent(new Event("scroll"));
+        expect(video.currentTime).toBe(0);
+        Object.defineProperty(video, "duration", { configurable: true, value: 60 });
+        video.dispatchEvent(new Event("loadedmetadata"));
+        expect(video.currentTime).toBe(30);
+        Object.defineProperty(video, "duration", { configurable: true, value: 90 });
+        video.dispatchEvent(new Event("durationchange"));
+        expect(video.currentTime).toBe(45);
+        unmount();
+        foreground.getBoundingClientRect = () =>
+            new DOMRect(0, window.innerHeight, 100, window.innerHeight);
+        window.dispatchEvent(new Event("scroll"));
+        expect(video.currentTime).toBe(45);
+    });
 });

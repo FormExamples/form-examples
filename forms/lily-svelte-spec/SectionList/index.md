@@ -6,14 +6,21 @@ A list of section navigation items.
 
 See [components/section-list/index.md](../../../components/section-list/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
 
-## Svelte usage
+## Usage
+
+Use one list item per section. Set `label` when the list needs its own accessible name. Omit it when the surrounding navigation already supplies the same name.
 
 ```svelte
 <script lang="ts">
   import SectionList from "./SectionList.svelte";
+  import SectionListItem from "../SectionListItem/SectionListItem.svelte";
+  import SectionLink from "../SectionLink/SectionLink.svelte";
 </script>
 
-<SectionList />
+<SectionList label="Library services">
+  <SectionListItem><SectionLink href="/accounts">Accounts</SectionLink></SectionListItem>
+  <SectionListItem><SectionLink href="/loans">Loans</SectionLink></SectionListItem>
+</SectionList>
 ```
 
 ## Files

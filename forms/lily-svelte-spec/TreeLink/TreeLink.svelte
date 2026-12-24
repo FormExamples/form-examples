@@ -57,7 +57,7 @@
 <a
     class={["tree-link", className]}
     {href}
-    aria-label={label}
+    aria-label={label?.trim() ? label : undefined}
     {...restProps}
 >
     {@render children?.()}

@@ -48,9 +48,15 @@ Pass the emoji and a descriptive label.
 
 ## Usage
 
+A nonblank `aria-label` overrides `label`. A blank override keeps the supplied name.
+
 ### 1. Thumbs up
 
 ```svelte
+<script lang="ts">
+  import Emoji from "./Emoji.svelte";
+</script>
+
 <Emoji
   emoji="👍"
   label="Thumbs up"
@@ -60,6 +66,10 @@ Pass the emoji and a descriptive label.
 ### 2. Warning symbol
 
 ```svelte
+<script lang="ts">
+  import Emoji from "./Emoji.svelte";
+</script>
+
 <Emoji
   emoji="⚠️"
   label="Warning"
@@ -69,6 +79,10 @@ Pass the emoji and a descriptive label.
 ### 3. Inside a button
 
 ```svelte
+<script lang="ts">
+  import Emoji from "./Emoji.svelte";
+</script>
+
 <button type="button">
   <Emoji
     emoji="🗑️"
@@ -80,6 +94,10 @@ Pass the emoji and a descriptive label.
 ### 4. Inline in prose
 
 ```svelte
+<script lang="ts">
+  import Emoji from "./Emoji.svelte";
+</script>
+
 <p>
   Give feedback by tapping
   <Emoji
@@ -98,6 +116,10 @@ Pass the emoji and a descriptive label.
 ### 5. Flags with locale-appropriate labels
 
 ```svelte
+<script lang="ts">
+  import Emoji from "./Emoji.svelte";
+</script>
+
 <Emoji
   emoji="🇫🇷"
   label="France"

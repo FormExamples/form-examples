@@ -64,4 +64,45 @@ describe("SignaturePad", () => {
             "Declined to sign",
         );
     });
+
+    test("the attestation and caller's hint both describe the signature", () => {
+        const { container } = render(Subject, {
+            props: {
+                label: "Consent",
+                typedNameLabel: "Name",
+                attestation: "I agree",
+                "aria-describedby": "hint",
+            },
+        });
+        const id = container.querySelector(".signature-pad-attestation")!.id;
+        expect(screen.getByRole("group").getAttribute("aria-describedby")?.split(/\s+/)).toEqual([
+            id,
+            "hint",
+        ]);
+    });
+    test("reset restores the initial signed name in a shadow form", async () => {
+        const host = document.body.appendChild(document.createElement("div"));
+        try {
+            const form = host
+                .attachShadow({ mode: "open" })
+                .appendChild(document.createElement("form"));
+            render(Subject, {
+                target: form,
+                props: {
+                    label: "Consent",
+                    typedNameLabel: "Name",
+                    typedName: "Ada",
+                    name: "signature",
+                },
+            });
+            const input = form.querySelector("input")!;
+            await userEvent.type(input, " Lovelace");
+            expect(new FormData(form).get("signature")).toBe("Ada Lovelace");
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            expect(input.value).toBe("Ada");
+        } finally {
+            host.remove();
+        }
+    });
 });

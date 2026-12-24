@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -50,6 +50,7 @@
   {#if d.skinRash === 'yes'}
     <Field label="Skin Rash Details" inputId="skinRashDetails">
       <TextAreaInput
+        autoResize
         id="skinRashDetails"
         label="Skin rash details"
         placeholder="Describe rash type, distribution..."
@@ -93,6 +94,7 @@
   {#if d.uveitis === 'yes'}
     <Field label="Uveitis Details" inputId="uveitisDetails">
       <TextAreaInput
+        autoResize
         id="uveitisDetails"
         label="Uveitis details"
         placeholder="Type, frequency, treatment..."
@@ -120,6 +122,7 @@
   {#if d.interstitialLungDisease === 'yes'}
     <Field label="ILD Details" inputId="ildDetails">
       <TextAreaInput
+        autoResize
         id="ildDetails"
         label="ILD details"
         placeholder="Type, severity, treatment..."
@@ -147,6 +150,7 @@
   {#if d.cardiovascularInvolvement === 'yes'}
     <Field label="Cardiovascular Details" inputId="cardiovascularDetails">
       <TextAreaInput
+        autoResize
         id="cardiovascularDetails"
         label="Cardiovascular details"
         placeholder="Pericarditis, vasculitis, etc..."

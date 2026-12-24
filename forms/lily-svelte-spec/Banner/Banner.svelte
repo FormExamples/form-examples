@@ -61,8 +61,10 @@
     // References:
     //   - WAI-ARIA region role: https://www.w3.org/TR/wai-aria-1.2/#region
 
+    import { disclosureActivation } from "../Details/disclosure";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
+    import { warnMissingProp } from "../dev-warning";
 
     let {
         class: className = "",
@@ -99,7 +101,18 @@
 
     let visible = $state(true);
 
+    $effect(() => {
+        if (visible && dismissible)
+            warnMissingProp(
+                "Banner",
+                "closeLabel",
+                closeLabel?.trim(),
+                "Provide a translated name to show the dismiss button.",
+            );
+    });
+
     function dismiss() {
+        if (!visible || !dismissible || restProps.hidden) return;
         visible = false;
         onclose?.();
     }
@@ -117,10 +130,11 @@
         {...restProps}
     >
         {@render children?.()}
-        {#if dismissible}
+        {#if dismissible && closeLabel?.trim()}
             <button
                 type="button"
                 aria-label={closeLabel}
+                {...disclosureActivation(restProps["aria-disabled"])}
                 onclick={dismiss}
             ></button>
         {/if}

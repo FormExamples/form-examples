@@ -54,8 +54,8 @@
 <!-- HiddenInput.svelte -->
 <input
     class={["hidden-input", className]}
-    type="hidden"
     {name}
     {value}
     {...restProps}
+    type="hidden"
 />

@@ -287,4 +287,28 @@ describe("links its words to the control it wraps (P96-T46)", () => {
         expect(input.getAttribute("aria-invalid")).toBe("true");
         expect(container.querySelector(".combobox")!.hasAttribute("aria-describedby")).toBe(false);
     });
+
+    test("a fieldset combines hint, error and forwarded descriptions in order", async () => {
+        const { container, rerender } = render(Subject, {
+            props: {
+                as: "fieldset",
+                label: "Details",
+                description: "Hint",
+                error: "Missing",
+                describedBy: "help extra",
+                "aria-describedby": "extra more",
+                children: textSnippet("Inputs"),
+            },
+        });
+        const group = container.querySelector("fieldset")!;
+        const hint = group.querySelector(".field-description")!.id;
+        const error = group.querySelector(".field-error")!.id;
+        expect(group.getAttribute("aria-describedby")).toBe(
+            [hint, error, "help", "extra", "more"].join(" "),
+        );
+        await rerender({ error: undefined });
+        expect(group.getAttribute("aria-describedby")).toBe(
+            [hint, "help", "extra", "more"].join(" "),
+        );
+    });
 });

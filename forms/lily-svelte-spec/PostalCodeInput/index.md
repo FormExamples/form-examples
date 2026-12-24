@@ -2,6 +2,8 @@
 
 A headless text input for postal or ZIP codes. Renders a native `<input type="text">` (so alphanumeric codes like UK postcodes work) with `autocomplete="postal-code"` for browser autofill.
 
+The input stays a text field when attributes are forwarded, preserving letters and leading zeroes. A blank `aria-label` leaves the supplied label or visible name available.
+
 ## What it is
 
 - Component: `PostalCodeInput`
@@ -15,6 +17,8 @@ A headless text input for postal or ZIP codes. Renders a native `<input type="te
 - Applies `autocomplete="postal-code"` for browser address autofill.
 - Exposes `bind:value` for two-way data binding.
 - Forwards `required`, `disabled`, and all other attributes onto the `<input>`.
+
+A form reset restores the initial text and updates `bind:value`. Supply `defaultValue` for a different reset value. Cancelling a reset preserves the edit.
 
 ## When to use it
 
@@ -32,14 +36,14 @@ A headless text input for postal or ZIP codes. Renders a native `<input type="te
 
 Import and bind a string value. Add `pattern`, `placeholder`, and `maxlength` via `restProps` for locale-specific formats.
 
-```svelte
-import PostalCodeInput from './PostalCodeInput.svelte';
+```ts
+import PostalCodeInput from "./PostalCodeInput.svelte";
 ```
 
 ## Props
 
 - `class` (`className`): string, default `""`. CSS class appended to `postal-code-input`.
-- `label`: string, required. Accessible name via `aria-label`.
+- `label`: string, optional with a visible label or `aria-labelledby`. Accessible name via `aria-label`.
 - `value`: string, default `""`. Bindable with `bind:value`.
 - `required`: boolean, default `false`.
 - `disabled`: boolean, default `false`.

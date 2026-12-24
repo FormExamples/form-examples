@@ -35,6 +35,23 @@ A headless Svelte 5 component inspired by [Ant Design Statistic](https://ant.des
 
 ## Usage
 
+The title and value form the default group name. Supply a localized `label` when a unit or currency in a snippet is important to the value.
+
+```svelte
+<script lang="ts">
+  import Statistic from "./Statistic.svelte";
+</script>
+
+<Statistic
+  title="Active users"
+  value="1,234"
+  change="Up 4% since Monday"
+  trend="up"
+  asOf="2026-04-08"
+  asOfLabel="As of 8 April 2026"
+/>
+```
+
 ```svelte
 <script lang="ts">
   import Statistic from "./Statistic.svelte";

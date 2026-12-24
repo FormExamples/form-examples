@@ -40,17 +40,29 @@ A headless Svelte 5 component inspired by [Ant Design FloatButton](https://ant.d
 ```svelte
 <script lang="ts">
   import FloatButton from "./FloatButton.svelte";
+  const hintId = $props.id();
+  let open = $state(false);
 </script>
 
 <FloatButton
-  label="Open help"
-  onclick={openHelp}
+  label="Help"
+  aria-controls={hintId}
+  aria-expanded={open}
+  onclick={() => (open = !open)}
 >
   <span aria-hidden="true">?</span>
 </FloatButton>
+<p
+  id={hintId}
+  hidden={!open}
+>
+  Use Tab to reach the next field.
+</p>
 ```
 
 ## Accessibility
+
+- Use `disabled` to remove the button from the tab order or `aria-disabled="true"` to keep it focusable. Both prevent activation, including clicks on nested content.
 
 - `aria-label` is required and provides the entire accessible name.
 - Mark inner icon content with `aria-hidden="true"` so screen readers do not announce it.

@@ -53,7 +53,8 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingName } from "../dev-warning";
-    import { attachGrid } from "../widget-keys";
+    import { resolveLabel } from "../Label/resolve-label";
+    import { gridNavigation } from "../DataTable/grid-navigation";
 
     let {
         class: className = "",
@@ -70,19 +71,27 @@
         children: Snippet;
     } & Omit<SvelteHTMLElements["table"], "label" | "caption" | "children"> = $props();
 
-    $effect(() => warnMissingName("GanttTable", label, restProps["aria-labelledby"]));
+    $effect(() =>
+        warnMissingName(
+            "GanttTable",
+            label?.trim(),
+            restProps["aria-label"]?.trim(),
+            restProps["aria-labelledby"]?.trim(),
+            caption?.trim(),
+        ),
+    );
 
-    let rootEl = $state<HTMLElement>();
-    $effect(() => attachGrid(rootEl!));
+    const { track, navigate } = gridNavigation(() => restProps);
 </script>
 
 <!-- GanttTable.svelte -->
 <table
-    bind:this={rootEl}
     class={["gantt-table", className]}
     role="grid"
-    aria-label={label}
     {...restProps}
+    aria-label={resolveLabel(label, restProps["aria-label"])}
+    {@attach track}
+    onkeydown={navigate}
 >
     {#if caption}
         <caption>{caption}</caption>

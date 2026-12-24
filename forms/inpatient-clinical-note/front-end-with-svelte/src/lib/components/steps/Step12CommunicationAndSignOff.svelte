@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import Badge from '#lib/components/ui/Badge.svelte';
   import * as options from '#lib/config/options.js';
   import { TOTAL_STEPS } from '#lib/config/steps.js';
@@ -31,6 +31,7 @@
 
   <Field label="Family / next-of-kin communication" inputId="signOff-familyCommunication">
     <TextAreaInput
+      autoResize
       id="signOff-familyCommunication"
       label="Family / next-of-kin communication"
       rows={3}
@@ -41,6 +42,7 @@
 
   <Field label="Patient communication" inputId="signOff-patientCommunication">
     <TextAreaInput
+      autoResize
       id="signOff-patientCommunication"
       label="Patient communication"
       rows={3}
@@ -50,6 +52,7 @@
 
   <Field label="Team handover" inputId="signOff-teamHandover">
     <TextAreaInput
+      autoResize
       id="signOff-teamHandover"
       label="Team handover"
       rows={3}
@@ -86,6 +89,7 @@
 
   <Field label="Capacity notes" inputId="signOff-capacityNotes">
     <TextAreaInput
+      autoResize
       id="signOff-capacityNotes"
       label="Capacity notes"
       rows={2}
@@ -146,6 +150,7 @@
     inputId="signOff-authorOverrideReason"
   >
     <TextAreaInput
+      autoResize
       id="signOff-authorOverrideReason"
       aria-describedby="signOff-authorOverrideReason-desc"
       label="Reason for the override"
@@ -156,6 +161,7 @@
 
   <Field label="Attestation" inputId="signOff-attestationText">
     <TextAreaInput
+      autoResize
       id="signOff-attestationText"
       label="Attestation"
       rows={2}

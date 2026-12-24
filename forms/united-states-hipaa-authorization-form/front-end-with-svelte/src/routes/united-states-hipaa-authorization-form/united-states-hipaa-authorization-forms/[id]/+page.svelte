@@ -7,10 +7,10 @@
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleAuthorizations } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1Patient from '#lib/components/steps/Step1Patient.svelte';
   import Step2Signer from '#lib/components/steps/Step2Signer.svelte';
@@ -129,7 +129,7 @@
 
   <RestoreBanner show={authorization.hadDraftAtLoad} onDiscard={startOver} />
 
-  <Form label="HIPAA authorization" onsubmit={submit}>
+  <Form novalidate label="HIPAA authorization" onsubmit={submit}>
     <Step1Patient />
     <Step2Signer />
     <Step3DisclosingSource />

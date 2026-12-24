@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
@@ -15,7 +15,13 @@
   </Field>
 
   <Field label="Buyer — address" inputId="buyer-address">
-    <TextAreaInput id="buyer-address" label="Buyer — address" rows={3} bind:value={p.address} />
+    <TextAreaInput
+      autoResize
+      id="buyer-address"
+      label="Buyer — address"
+      rows={3}
+      bind:value={p.address}
+    />
   </Field>
 
   <Field label="Buyer — postcode" inputId="buyer-postcode">

@@ -39,79 +39,109 @@ Nest `KanbanTableRow` inside `KanbanTableHead`, `KanbanTableBody`, or `KanbanTab
 
 ```svelte
 <script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
+  import KanbanTableBody from "../KanbanTableBody/KanbanTableBody.svelte";
   import KanbanTableRow from "./KanbanTableRow.svelte";
   import KanbanTableTD from "../KanbanTableTD/KanbanTableTD.svelte";
 </script>
 
-<KanbanTableRow>
-  <KanbanTableTD>Task A</KanbanTableTD>
-  <KanbanTableTD>Task B</KanbanTableTD>
-  <KanbanTableTD>Task C</KanbanTableTD>
-</KanbanTableRow>
+<KanbanTable label="Project board">
+  <KanbanTableBody>
+    <KanbanTableRow>
+      <KanbanTableTD>Task A</KanbanTableTD>
+      <KanbanTableTD>Task B</KanbanTableTD>
+      <KanbanTableTD>Task C</KanbanTableTD>
+    </KanbanTableRow>
+  </KanbanTableBody>
+</KanbanTable>
 ```
 
 ### Header row with `<th>` cells
 
 ```svelte
 <script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
+  import KanbanTableHead from "../KanbanTableHead/KanbanTableHead.svelte";
   import KanbanTableRow from "./KanbanTableRow.svelte";
 </script>
 
-<KanbanTableRow>
-  <th scope="col">To Do</th>
-  <th scope="col">In Progress</th>
-  <th scope="col">Done</th>
-</KanbanTableRow>
+<KanbanTable label="Project board">
+  <KanbanTableHead>
+    <KanbanTableRow>
+      <th scope="col">To Do</th>
+      <th scope="col">In Progress</th>
+      <th scope="col">Done</th>
+    </KanbanTableRow>
+  </KanbanTableHead>
+</KanbanTable>
 ```
 
 ### Row populated from state
 
 ```svelte
 <script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
+  import KanbanTableFoot from "../KanbanTableFoot/KanbanTableFoot.svelte";
   import KanbanTableRow from "./KanbanTableRow.svelte";
   import KanbanTableTD from "../KanbanTableTD/KanbanTableTD.svelte";
   let cells = $state(["Fix login", "Write docs", "Ship 1.0"]);
 </script>
 
-<KanbanTableRow>
-  {#each cells as cell}
-    <KanbanTableTD>{cell}</KanbanTableTD>
-  {/each}
-</KanbanTableRow>
+<KanbanTable label="Project board">
+  <KanbanTableFoot>
+    <KanbanTableRow>
+      {#each cells as cell}
+        <KanbanTableTD>{cell}</KanbanTableTD>
+      {/each}
+    </KanbanTableRow>
+  </KanbanTableFoot>
+</KanbanTable>
 ```
 
 ### Row with active (selected) cell for roving tabindex
 
 ```svelte
 <script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
+  import KanbanTableBody from "../KanbanTableBody/KanbanTableBody.svelte";
   import KanbanTableRow from "./KanbanTableRow.svelte";
   import KanbanTableTD from "../KanbanTableTD/KanbanTableTD.svelte";
   let selected = $state(1);
 </script>
 
-<KanbanTableRow>
-  {#each ["A", "B", "C"] as item, i}
-    <KanbanTableTD active={selected === i}>{item}</KanbanTableTD>
-  {/each}
-</KanbanTableRow>
+<KanbanTable label="Project board">
+  <KanbanTableBody>
+    <KanbanTableRow>
+      {#each ["A", "B", "C"] as item, i}
+        <KanbanTableTD active={selected === i}>{item}</KanbanTableTD>
+      {/each}
+    </KanbanTableRow>
+  </KanbanTableBody>
+</KanbanTable>
 ```
 
 ### Row with a consumer CSS class and data attribute
 
 ```svelte
 <script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
+  import KanbanTableBody from "../KanbanTableBody/KanbanTableBody.svelte";
   import KanbanTableRow from "./KanbanTableRow.svelte";
   import KanbanTableTD from "../KanbanTableTD/KanbanTableTD.svelte";
 </script>
 
-<KanbanTableRow
-  class="row-highlight"
-  data-priority="high"
->
-  <KanbanTableTD>Bug: Login failure</KanbanTableTD>
-  <KanbanTableTD />
-  <KanbanTableTD />
-</KanbanTableRow>
+<KanbanTable label="Project board">
+  <KanbanTableBody>
+    <KanbanTableRow
+      class="row-highlight"
+      data-priority="high"
+    >
+      <KanbanTableTD>Bug: Login failure</KanbanTableTD>
+      <KanbanTableTD />
+      <KanbanTableTD />
+    </KanbanTableRow>
+  </KanbanTableBody>
+</KanbanTable>
 ```
 
 ## Accessibility

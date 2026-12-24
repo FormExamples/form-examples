@@ -1,10 +1,10 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import * as options from '#lib/config/options.js';
   import { TOTAL_STEPS } from '#lib/config/steps.js';
 
@@ -46,6 +46,7 @@
 
   <Field label="VTE notes" inputId="risks-vteNotes">
     <TextAreaInput
+      autoResize
       id="risks-vteNotes"
       label="VTE notes"
       rows={2}
@@ -65,6 +66,7 @@
 
   <Field label="Falls interventions" inputId="risks-fallsInterventions">
     <TextAreaInput
+      autoResize
       id="risks-fallsInterventions"
       label="Falls interventions"
       rows={2}
@@ -143,6 +145,7 @@
 
   <Field label="Delirium notes" inputId="risks-deliriumNotes">
     <TextAreaInput
+      autoResize
       id="risks-deliriumNotes"
       label="Delirium notes"
       rows={2}
@@ -172,6 +175,7 @@
 
   <Field label="Nutrition plan" inputId="risks-nutritionPlan">
     <TextAreaInput
+      autoResize
       id="risks-nutritionPlan"
       label="Nutrition plan"
       rows={2}
@@ -230,6 +234,7 @@
 
   <Field label="Safeguarding notes" inputId="risks-safeguardingNotes">
     <TextAreaInput
+      autoResize
       id="risks-safeguardingNotes"
       label="Safeguarding notes"
       rows={2}

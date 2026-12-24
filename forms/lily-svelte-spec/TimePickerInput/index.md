@@ -14,6 +14,8 @@ A headless time picker wrapping a native `<input type="time">` for selecting a t
 - Forwards `required` and `disabled`.
 - Spreads additional HTML attributes onto the `<input>` (e.g. `min`, `max`, `step`).
 
+A form reset restores the initial `value` and updates `bind:value`. Supply `defaultValue` to choose a different reset value. Cancelling the reset preserves edits.
+
 ## When to use it
 
 - Appointment and booking forms.
@@ -34,7 +36,7 @@ Import, bind `value`, and pass a translated `label`. Use `min`/`max`/`step` via 
 ## Props
 
 - `class` — string, optional. Extra CSS class appended to `time-picker-input`.
-- `label` — string, required. Accessible name via `aria-label`.
+- `label` — string, optional with a visible label or `aria-labelledby`. Accessible name via `aria-label`.
 - `value` — string, default `""`, bindable via `bind:value`. Time value in `HH:MM` format.
 - `required` — boolean, default `false`. Whether the input is required.
 - `disabled` — boolean, default `false`. Whether the input is disabled.

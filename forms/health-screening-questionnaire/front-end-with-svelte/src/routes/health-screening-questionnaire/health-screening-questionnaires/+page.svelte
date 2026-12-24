@@ -2,10 +2,10 @@
   // Review dashboard: every recorded health screening questionnaire with its
   // PAR-Q+ clearance, AUDIT-C band, composite risk band, referral
   // recommendation, and safety flags. Filterable on each of those.
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { Button, TextInput } from '@lilydesignsystem/svelte-headless';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { sampleQuestionnaires } from '#lib/data/sample-reports.js';
   import { PARQ_CLEARANCE_LABELS, RECOMMENDATION_LABELS } from '#lib/engine/grader.js';
   import type { QuestionnaireRow } from '#lib/engine/types.js';

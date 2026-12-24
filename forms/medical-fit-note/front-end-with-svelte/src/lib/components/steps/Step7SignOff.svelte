@@ -1,9 +1,9 @@
 <script lang="ts">
   import { store } from '#lib/stores/assessment.svelte.js';
   import { REGISTRATION_BODY_OPTIONS, ROLE_OPTIONS, YES_NO_OPTIONS } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import YesCheckbox from './YesCheckbox.svelte';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
 </script>

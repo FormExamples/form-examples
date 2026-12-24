@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const r = assessment.data.referrer;
 </script>
@@ -54,6 +54,7 @@
 
   <Field label="Practice address" inputId="referrer-practiceAddress">
     <TextAreaInput
+      autoResize
       id="referrer-practiceAddress"
       label="Practice address"
       rows={2}

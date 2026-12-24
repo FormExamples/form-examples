@@ -109,4 +109,53 @@ describe("Visible with an IntersectionObserver", () => {
         unmount();
         expect(observer.disconnected).toBe(true);
     });
+
+    test("once stops at the first entry meeting the threshold, including batched notifications", async () => {
+        vi.stubGlobal("IntersectionObserver", StubObserver);
+        const { container } = render(Subject, {
+            once: true,
+            threshold: 0.5,
+            children: visibleSnippet("x"),
+        });
+        const target = container.querySelector(".visible")!;
+        const observer = StubObserver.last!;
+        const fire = (...ratios: number[]) =>
+            observer.callback(
+                ratios.map(
+                    (intersectionRatio) =>
+                        ({
+                            target,
+                            isIntersecting: intersectionRatio > 0,
+                            intersectionRatio,
+                        }) as IntersectionObserverEntry,
+                ),
+                observer as unknown as IntersectionObserver,
+            );
+        fire(0.4);
+        await tick();
+        expect(target.getAttribute("data-visible")).toBe("false");
+        expect(observer.disconnected).toBe(false);
+        fire(0.5, 0);
+        await tick();
+        expect(target.getAttribute("data-visible")).toBe("true");
+        expect(observer.disconnected).toBe(true);
+        fire(0);
+        await tick();
+        expect(target.getAttribute("data-visible")).toBe("true");
+    });
+    test("queued observations from a replaced observer cannot override current visibility", async () => {
+        vi.stubGlobal("IntersectionObserver", StubObserver);
+        const { container, rerender } = render(Subject, {
+            threshold: 0.2,
+            children: visibleSnippet("x"),
+        });
+        const target = container.querySelector(".visible")!;
+        const old = StubObserver.last!;
+        await rerender({ threshold: 0.8 });
+        expect(old.disconnected).toBe(true);
+        StubObserver.last!.fire(target, true);
+        old.fire(target, false);
+        await tick();
+        expect(target.getAttribute("data-visible")).toBe("true");
+    });
 });

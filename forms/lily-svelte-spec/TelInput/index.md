@@ -2,6 +2,8 @@
 
 A headless telephone-number input that renders a native `<input type="tel">` with `autocomplete="tel"`, `aria-label`, and bindable `value` for use in contact forms, registration flows, and profile editors.
 
+The native input keeps `type="tel"` when other attributes are forwarded.
+
 ## What it is
 
 `TelInput` is a Svelte 5 component that wraps `<input type="tel">` and exposes a bindable string value. It provides accessible labeling via `aria-label` and enables browser/password-manager autofill through `autocomplete="tel"`. It is the editable half of the `TelInput` ↔ `TelLink` pair.
@@ -14,6 +16,8 @@ A headless telephone-number input that renders a native `<input type="tel">` wit
 - Binds the `value` prop via `bind:value` for two-way data flow.
 - Forwards `required` and `disabled` attributes.
 - Spreads additional HTML attributes onto the `<input>` (e.g. `placeholder`, `pattern`, `maxlength`).
+
+A form reset restores the initial text and updates `bind:value`. Supply `defaultValue` for a different reset value. Cancelling a reset preserves the edit.
 
 ## When to use it
 
@@ -36,7 +40,7 @@ Import the component, bind `value`, and pass a translated `label`. Extend with p
 ## Props
 
 - `class` — string, optional. Extra CSS class appended to `tel-input`.
-- `label` — string, required. Accessible name via `aria-label`.
+- `label` — string, optional with a visible label or `aria-labelledby`. Accessible name via `aria-label`.
 - `value` — string, default `""`, bindable via `bind:value`. The telephone number value.
 - `required` — boolean, default `false`. Whether the field is required.
 - `disabled` — boolean, default `false`. Whether the field is disabled.

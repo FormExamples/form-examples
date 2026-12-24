@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const s = assessment.data.signOff;
 </script>
@@ -63,6 +63,7 @@
 
   <Field label="Senior clinician endorsement" inputId="signOff-seniorEndorsement">
     <TextAreaInput
+      autoResize
       id="signOff-seniorEndorsement"
       label="Senior clinician endorsement"
       rows={2}
@@ -73,6 +74,7 @@
 
   <Field label="Emergency contacts" inputId="signOff-emergencyContacts">
     <TextAreaInput
+      autoResize
       id="signOff-emergencyContacts"
       label="Emergency contacts"
       rows={2}

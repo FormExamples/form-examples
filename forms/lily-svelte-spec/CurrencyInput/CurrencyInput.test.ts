@@ -111,4 +111,30 @@ describe("CurrencyInput locale changes (the Roadmaps audit, 2026-12-16)", () => 
         await rerender({ label: "Amount", currencyCode: "EUR", locale: "fr-FR" });
         expect(input.value).toBe("12abc");
     });
+
+    test("an external reset uses the current locale and clears an invalid draft", async () => {
+        const form = document.body.appendChild(document.createElement("form"));
+        form.id = "payment-form";
+        try {
+            const { getByRole, rerender } = render(CurrencyInput, {
+                props: {
+                    label: "Amount",
+                    value: 12.5,
+                    form: form.id,
+                    currencyCode: "EUR",
+                    locale: "en-GB",
+                },
+            });
+            const amount = getByRole("textbox") as HTMLInputElement;
+            await rerender({ locale: "fr-FR" });
+            await fireEvent.input(amount, { target: { value: "?" } });
+            expect(amount.dataset.amountInvalid).toBe("not-a-number");
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            expect(amount.value).toBe("12,5");
+            expect(amount.hasAttribute("data-amount-invalid")).toBe(false);
+        } finally {
+            form.remove();
+        }
+    });
 });

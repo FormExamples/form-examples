@@ -8,16 +8,25 @@ See [components/middle-truncation/index.md](../../../components/middle-truncatio
 
 ## Svelte usage
 
+Give the root a bounded width and visually hide `.middle-truncation-full` while keeping it available to assistive technology. The component measures the space inside the padding and checks the fit again when fonts load.
+
 ```svelte
 <script lang="ts">
   import MiddleTruncation from "./MiddleTruncation.svelte";
+  let archive = $state(false);
 </script>
 
+<label
+  ><input
+    type="checkbox"
+    bind:checked={archive}
+  /> Show archived file</label
+>
 <MiddleTruncation
-  text="quarterly-report-final-version-3.pdf"
+  text={archive ? "quarterly-report-final-version-3.zip" : "quarterly-report-final-version-3.pdf"}
   ellipsis="…"
   strategy="min-end"
-  end={6}
+  end={4}
 />
 ```
 

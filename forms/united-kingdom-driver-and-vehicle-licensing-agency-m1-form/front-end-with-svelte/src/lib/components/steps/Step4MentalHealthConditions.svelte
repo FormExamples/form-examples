@@ -1,10 +1,10 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import YesNoQuestion from '#lib/components/ui/YesNoQuestion.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
 
   const c = assessment.data.mentalHealthConditions;
   const stoppedAtQ1 = $derived(
@@ -66,6 +66,7 @@
     {#if c.other === 'yes'}
       <Field label="Please specify the other mental health condition" inputId="otherDetails">
         <TextAreaInput
+          autoResize
           id="otherDetails"
           label="Other details"
           rows={3}

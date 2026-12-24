@@ -33,6 +33,7 @@
     // References:
     //   - WAI-ARIA group role: https://www.w3.org/TR/wai-aria-1.2/#group
 
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
@@ -53,9 +54,9 @@
 <div
     class={["avatar-group", className]}
     role="group"
-    aria-label={label}
     {...restProps}
+    aria-label={resolveLabel(label, restProps["aria-label"])}
 >
     {@render children?.()}
-    {#if overflowLabel}<span class="avatar-group-overflow">{overflowLabel}</span>{/if}
+    {#if overflowLabel?.trim()}<span class="avatar-group-overflow">{overflowLabel}</span>{/if}
 </div>

@@ -39,7 +39,7 @@ ls forms/cardiology-request/front-end-with-svelte/src/lib/components/ui
 
 ## 2. What the contract is
 
-The component vocabulary — the classes each `src/lib/components/ui/` component
+The component vocabulary — the classes each component
 must emit (`text-input`, `radio-group`, `button`, …) and the prop signatures it
 must accept — is defined in the front-end agent docs and captured as source
 snapshots:

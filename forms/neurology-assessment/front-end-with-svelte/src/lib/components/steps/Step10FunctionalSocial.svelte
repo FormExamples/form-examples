@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { mrsLabel } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const f = assessment.data.functionalSocial;
@@ -57,6 +57,7 @@
   {#if f.drivingStatus === 'not-driving-medical'}
     <Field label="Driving restriction details" inputId="drivingDetails">
       <TextAreaInput
+        autoResize
         id="drivingDetails"
         label="Driving details"
         rows={2}
@@ -79,6 +80,7 @@
 
   <Field label="Impact on employment/daily activities" inputId="employmentImpact">
     <TextAreaInput
+      autoResize
       id="employmentImpact"
       label="Employment impact"
       rows={3}
@@ -89,6 +91,7 @@
 
   <Field label="Support needs" inputId="supportNeeds">
     <TextAreaInput
+      autoResize
       id="supportNeeds"
       label="Support needs"
       rows={3}

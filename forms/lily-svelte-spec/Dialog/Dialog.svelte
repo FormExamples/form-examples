@@ -60,7 +60,12 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
-    import { backdropDismiss, modalDialog, popupTakesEscape, type FocusTarget } from "./modal.js";
+    import {
+        backdropDismiss,
+        modalDialog,
+        dialogDismissHandlers,
+        type FocusTarget,
+    } from "./modal.js";
 
     let {
         class: className = "",
@@ -109,26 +114,11 @@
         warnMissingName("Dialog", label, restProps["aria-label"], restProps["aria-labelledby"]),
     );
 
-    function onkeydown(event: KeyboardEvent) {
-        if (
-            event.key === "Escape" &&
-            !event.defaultPrevented &&
-            !popupTakesEscape(event.currentTarget as Element)
-        ) {
-            event.preventDefault();
-            if (dismissible) open = false;
-        }
-    }
-    function oncancel(event: Event) {
-        event.preventDefault();
-        if (dismissible) open = false;
-    }
-    // A dialog taken out of the page (replaced by another, or its {#if} ended) closes asynchronously: its late close
-    // event must not reach the binding, which by then may belong to a dialog the caller has just opened.
-    function onclose(event: Event) {
-        if (!(event.currentTarget as Element).isConnected) return;
-        open = false;
-    }
+    const dismissHandlers = dialogDismissHandlers(
+        () => restProps,
+        () => (open = false),
+        () => dismissible,
+    );
 </script>
 
 <!-- Dialog.svelte -->
@@ -147,10 +137,8 @@
             enabled: closeOnBackdrop && dismissible,
             close: () => (open = false),
         }}
-        {onkeydown}
-        {oncancel}
-        {onclose}
         {...restProps}
+        {...dismissHandlers}
     >
         {@render children?.()}
     </dialog>

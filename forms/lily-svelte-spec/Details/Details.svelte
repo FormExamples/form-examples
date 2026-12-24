@@ -53,6 +53,7 @@
     //   - MDN summary element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/summary
     //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
+    import { disclosureActivation } from "./disclosure";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -85,7 +86,7 @@
     $effect(() => {
         if (!printOpen || !element) return;
         const target = element;
-        return keepOpenForPrint(() => [target]);
+        return keepOpenForPrint(() => [target], target.ownerDocument.defaultView ?? window);
     });
 </script>
 
@@ -96,6 +97,6 @@
     bind:open
     {...restProps}
 >
-    <summary>{summary}</summary>
+    <summary {...disclosureActivation(restProps["aria-disabled"])}>{summary}</summary>
     {@render children?.()}
 </details>

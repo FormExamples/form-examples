@@ -243,3 +243,61 @@ describe("unavailable items and type-ahead (the Roadmaps audit, 2026-12-16)", ()
         expect(button.getAttribute("aria-expanded")).toBe("false");
     });
 });
+
+test("trigger handlers can veto both pointer and keyboard opening", async () => {
+    const cancel = vi.fn((event: Event) => event.preventDefault());
+    render(DropdownMenu, {
+        props: {
+            label: "Language",
+            children: items,
+            triggerAttributes: { onclick: cancel, onkeydown: cancel },
+        },
+    });
+    const button = screen.getByRole("button");
+    await fireEvent.click(button);
+    expect(screen.queryByRole("menu")).toBeNull();
+    await fireEvent.keyDown(button, { key: "ArrowDown" });
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(cancel).toHaveBeenCalledTimes(2);
+});
+
+test("an aria-disabled trigger prevents the native command and fallback opening", async () => {
+    render(DropdownMenu, {
+        props: {
+            label: "Language",
+            children: items,
+            triggerAttributes: { "aria-disabled": "true" },
+        },
+    });
+    const button = screen.getByRole("button");
+    expect(await fireEvent.click(button)).toBe(false);
+    await fireEvent.keyDown(button, { key: "ArrowDown" });
+    expect(screen.queryByRole("menu")).toBeNull();
+});
+
+test.each([{ isComposing: true }, { keyCode: 229 }])(
+    "does not take arrow keys from an input method (%o)",
+    async (init) => {
+        const button = setup();
+        expect(await fireEvent.keyDown(button, { key: "ArrowDown", ...init })).toBe(true);
+        expect(screen.queryByRole("menu")).toBeNull();
+    },
+);
+
+test("ArrowUp from the trigger returns to the last action in an open menu", async () => {
+    const button = setup();
+    await fireEvent.keyDown(button, { key: "ArrowDown" });
+    button.focus();
+    await fireEvent.keyDown(button, { key: "ArrowUp" });
+    expect(document.activeElement?.textContent).toBe("Français");
+});
+
+test("changing initialFocus while navigating leaves the current item focused", async () => {
+    const { rerender } = render(DropdownMenu, {
+        props: { label: "Language", children: items, open: true },
+    });
+    const last = screen.getByText("Français");
+    last.focus();
+    await rerender({ initialFocus: "first" });
+    expect(document.activeElement).toBe(last);
+});

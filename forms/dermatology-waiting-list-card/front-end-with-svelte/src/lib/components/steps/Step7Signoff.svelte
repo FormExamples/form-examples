@@ -1,10 +1,9 @@
 <script lang="ts">
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { store } from '#lib/stores/card.svelte.js';
 </script>
 
-<fieldset class="fieldset">
-  <legend class="fieldset-legend">7. Sign-off</legend>
-
+<Fieldset legend="7. Sign-off">
   <div class="field">
     <label class="label" for="signoff-status">Card status</label>
     <select id="signoff-status" class="select" bind:value={store.data.status}>
@@ -28,4 +27,4 @@
     The Waiting Time Status, days-to-target, days-to-breach, and any flagged issues are computed
     against today's date when you submit the card.
   </p>
-</fieldset>
+</Fieldset>

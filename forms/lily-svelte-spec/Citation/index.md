@@ -13,7 +13,7 @@ See [components/citation/index.md](../../../components/citation/index.md) for th
   import Citation from "./Citation.svelte";
 </script>
 
-<Citation />
+<p>Read <Citation>The Wind in the Willows</Citation> before the meeting.</p>
 ```
 
 ## Files

@@ -7,10 +7,10 @@
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleReports } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1ReviewIdentification from '#lib/components/steps/Step1ReviewIdentification.svelte';
   import Step2WorkerIdentification from '#lib/components/steps/Step2WorkerIdentification.svelte';
@@ -99,7 +99,7 @@
 
   <RestoreBanner show={resultStore.hadDraftAtLoad} onDiscard={startOver} />
 
-  <Form label="Neurodiversity adjustment review" onsubmit={submit}>
+  <Form novalidate label="Neurodiversity adjustment review" onsubmit={submit}>
     <Step1ReviewIdentification />
     <Step2WorkerIdentification />
     <Step3Effectiveness />

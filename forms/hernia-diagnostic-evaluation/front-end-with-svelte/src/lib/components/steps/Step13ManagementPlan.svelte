@@ -1,8 +1,8 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { OPTIONS, YES_NO } from '#lib/config/options.js';
   import { evaluationStore } from '#lib/stores/assessment.svelte.js';
 
@@ -27,6 +27,7 @@
   {#if d.management.managementPlan === 'conservative'}
     <Field label="Conservative management detail" inputId="management-conservativeDetail">
       <TextAreaInput
+        autoResize
         id="management-conservativeDetail"
         label="Conservative management detail"
         rows={2}
@@ -62,6 +63,7 @@
   {/if}
   <Field label="Management notes" inputId="management-managementNotes">
     <TextAreaInput
+      autoResize
       id="management-managementNotes"
       label="Management notes"
       rows={3}

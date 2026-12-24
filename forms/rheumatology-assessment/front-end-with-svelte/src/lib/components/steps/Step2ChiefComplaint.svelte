@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -18,6 +18,7 @@
 
   <Field label="Primary Joint Complaint" inputId="primaryJointComplaint">
     <TextAreaInput
+      autoResize
       id="primaryJointComplaint"
       label="Primary joint complaint"
       placeholder="Describe your main joint complaint..."

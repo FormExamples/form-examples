@@ -32,15 +32,39 @@ Wrap checkbox inputs inside `<CheckboxGroup label="...">`. The component is inte
 
 ## Props
 
-| Prop           | Type      | Default  | Description                                         |
-| -------------- | --------- | -------- | --------------------------------------------------- |
-| `class`        | `string`  | `""`     | CSS class name appended to the base class.          |
-| `label`        | `string`  | required | Accessible name for the group.                      |
-| `disabled`     | `boolean` | `false`  | Disables the group via `<fieldset disabled>`.       |
-| `children`     | `Snippet` | required | Checkbox elements.                                  |
-| `...restProps` | `unknown` | —        | Additional attributes spread onto the `<fieldset>`. |
+| Prop           | Type      | Default  | Description                                                   |
+| -------------- | --------- | -------- | ------------------------------------------------------------- |
+| `class`        | `string`  | `""`     | CSS class name appended to the base class.                    |
+| `label`        | `string`  | optional | Accessible name when there is no legend or `aria-labelledby`. |
+| `disabled`     | `boolean` | `false`  | Disables the group via `<fieldset disabled>`.                 |
+| `children`     | `Snippet` | required | Checkbox elements.                                            |
+| `...restProps` | `unknown` | —        | Additional attributes spread onto the `<fieldset>`.           |
 
 ## Usage
+
+Put a visible legend first to name the set. With a shared field name, `FormData.getAll("channel")` returns all the selected values.
+
+```svelte
+<script lang="ts">
+  import CheckboxGroup from "./CheckboxGroup.svelte";
+  import CheckboxInput from "../CheckboxInput/CheckboxInput.svelte";
+</script>
+
+<CheckboxGroup
+  ><legend>Send updates by</legend><label
+    ><CheckboxInput
+      name="channel"
+      value="email"
+      checked
+    />Email</label
+  ><label
+    ><CheckboxInput
+      name="channel"
+      value="sms"
+    />Text message</label
+  ></CheckboxGroup
+>
+```
 
 ```svelte
 <script lang="ts">
@@ -134,20 +158,14 @@ Wrap checkbox inputs inside `<CheckboxGroup label="...">`. The component is inte
 </script>
 
 <CheckboxGroup label="Connectivity">
-  <CheckboxInput
-    label="Wi-Fi"
-    bind:checked={wifi}
-  />
-  <CheckboxInput
-    label="Bluetooth"
-    bind:checked={bluetooth}
-  />
+  <label><CheckboxInput bind:checked={wifi} /> Wi-Fi</label>
+  <label><CheckboxInput bind:checked={bluetooth} /> Bluetooth</label>
 </CheckboxGroup>
 ```
 
 ## Accessibility
 
-- `role="group"` with `aria-label` creates an explicit group landmark.
+- `role="group"` identifies the related choices. Use a visible `<legend>`, `aria-labelledby` or the `label` prop to name them.
 - Using `<fieldset disabled>` cascades the disabled state to every nested form control.
 - Include a visible label on each option for visual users (e.g. wrap the input in a `<label>`).
 
