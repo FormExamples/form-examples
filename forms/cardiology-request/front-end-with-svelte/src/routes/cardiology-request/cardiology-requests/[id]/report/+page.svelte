@@ -27,7 +27,7 @@
 
   $effect(() => {
     if (!requestStore.result) {
-      goto(`/cardiology-requests/${id}`);
+      goto(`/cardiology-request/cardiology-requests/${id}`);
     }
   });
 
@@ -86,7 +86,10 @@
         {/if}
         <Button data-variant="primary" onclick={downloadPDF}>Download PDF</Button>
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
-        <Button data-variant="secondary" onclick={() => goto(`/cardiology-requests/${id}`)}>
+        <Button
+          data-variant="secondary"
+          onclick={() => goto(`/cardiology-request/cardiology-requests/${id}`)}
+        >
           Edit
         </Button>
       </div>
@@ -174,7 +177,7 @@
               <div>
                 <span class="font-medium">{flag.category}:</span>
                 {flag.description}
-                <div class="mt-0.5 text-xs opacity-80">{flag.suggestedAction}</div>
+                <div class="mt-0.5 text-xs">{flag.suggestedAction}</div>
               </div>
             </div>
           {/each}

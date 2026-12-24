@@ -87,7 +87,7 @@
         </span>
         {#if result.twoWeekWaitEligible}<span>Two-week-wait eligible</span>{/if}
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
         {#if data.procedure.biopsySite}
           · {biopsySiteLabel(data.procedure.biopsySite)}{/if}
@@ -175,7 +175,7 @@
               <div class="flex-1">
                 <span class="font-medium">{flag.category}:</span>
                 {flag.description}
-                <div class="mt-1 text-sm opacity-80">{flag.suggestedAction}</div>
+                <div class="mt-1 text-sm">{flag.suggestedAction}</div>
               </div>
             </div>
           {/each}

@@ -31,26 +31,26 @@
     <div class="mt-4 space-y-3">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <Field label="Recipient first names">
-          <TextInput bind:value={recipient.otherGivenName} />
+          <TextInput label="Recipient first names" bind:value={recipient.otherGivenName} />
         </Field>
         <Field label="Recipient last name">
-          <TextInput bind:value={recipient.otherFamilyName} />
+          <TextInput label="Recipient last name" bind:value={recipient.otherFamilyName} />
         </Field>
       </div>
       <Field label="Company / firm (optional)">
-        <TextInput bind:value={recipient.companyName} />
+        <TextInput label="Company / firm (optional)" bind:value={recipient.companyName} />
       </Field>
       <Field label="Address line 1">
-        <TextInput bind:value={recipient.otherAddressLine1} />
+        <TextInput label="Address line 1" bind:value={recipient.otherAddressLine1} />
       </Field>
       <Field label="Address line 2">
-        <TextInput bind:value={recipient.otherAddressLine2} />
+        <TextInput label="Address line 2" bind:value={recipient.otherAddressLine2} />
       </Field>
       <Field label="Address line 3">
-        <TextInput bind:value={recipient.otherAddressLine3} />
+        <TextInput label="Address line 3" bind:value={recipient.otherAddressLine3} />
       </Field>
       <Field label="Postcode">
-        <TextInput bind:value={recipient.otherPostcode} />
+        <TextInput label="Postcode" bind:value={recipient.otherPostcode} />
       </Field>
     </div>
   {/if}
@@ -64,12 +64,12 @@
 
     {#if recipient.prefersPhone}
       <Field label="Contact phone">
-        <TextInput type="tel" bind:value={recipient.contactPhone} />
+        <TextInput label="Contact phone" type="tel" bind:value={recipient.contactPhone} />
       </Field>
     {/if}
     {#if recipient.prefersEmail}
       <Field label="Contact email">
-        <TextInput type="email" bind:value={recipient.contactEmail} />
+        <TextInput label="Contact email" type="email" bind:value={recipient.contactEmail} />
       </Field>
     {/if}
   </div>

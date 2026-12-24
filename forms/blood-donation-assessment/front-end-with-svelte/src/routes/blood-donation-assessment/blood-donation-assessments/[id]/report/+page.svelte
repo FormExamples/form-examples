@@ -78,7 +78,7 @@
       {#if result.eligibilityStatus === 'temporarily-deferred' && result.deferralWindow}
         <div class="mt-2 text-sm">Deferral window: {result.deferralWindow}</div>
       {/if}
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Based on {result.answeredCount} of {TRACKED_FIELD_COUNT} fields · Generated {new Date(
           result.timestamp
         ).toLocaleString()}

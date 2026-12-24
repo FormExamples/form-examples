@@ -9,7 +9,7 @@
   } = $props();
 </script>
 
-<label class="checkbox-input">
-  <input type="checkbox" bind:checked />
+<label>
+  <input class="checkbox-input" type="checkbox" bind:checked />
   <span>{label}</span>
 </label>

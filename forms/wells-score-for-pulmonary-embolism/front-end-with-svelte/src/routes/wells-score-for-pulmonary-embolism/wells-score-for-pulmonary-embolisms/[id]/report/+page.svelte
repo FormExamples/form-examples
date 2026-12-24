@@ -129,10 +129,10 @@
       <div class="mt-2 text-sm font-semibold">
         {gradedTwoLevelBandLabel(result.twoLevelBand, result.complete)}
       </div>
-      <div class="mt-1 text-sm opacity-90">
+      <div class="mt-1 text-sm">
         Three-level: {gradedThreeLevelBandLabel(result.threeLevelBand, result.complete)}
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

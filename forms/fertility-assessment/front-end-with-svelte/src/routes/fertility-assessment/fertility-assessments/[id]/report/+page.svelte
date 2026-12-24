@@ -84,7 +84,7 @@
           Recommendation: {recommendationLabel(data.clinicalRecommendation.recommendation)}
         </div>
       {/if}
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
@@ -180,7 +180,7 @@
       <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
         <h2 class="mb-4 text-lg font-bold text-base-content">Current medications</h2>
         <ul class="list-disc space-y-1 pl-5 text-sm text-base-content/80">
-          {#each data.medicationsSupplements.currentMedications as med (med.name)}
+          {#each data.medicationsSupplements.currentMedications as med, index (index)}
             <li><strong>{med.name}</strong> {med.dose} {med.frequency}</li>
           {/each}
         </ul>

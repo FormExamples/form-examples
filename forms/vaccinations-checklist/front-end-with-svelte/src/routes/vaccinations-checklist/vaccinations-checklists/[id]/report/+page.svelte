@@ -80,7 +80,7 @@
     >
       <div class="text-3xl font-bold">{complianceStatusLabel(result.complianceStatus)}</div>
       <div class="mt-2 text-sm">{riskLevelLabel(result.overallRisk)}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

@@ -38,6 +38,7 @@
               class="radio-input"
               name={`snot-${item.key}`}
               value={o.value}
+              aria-label={`${o.value}: ${o.label}`}
               bind:group={s[item.key]}
             />
             <span class="snot-opt-num">{o.value}</span>

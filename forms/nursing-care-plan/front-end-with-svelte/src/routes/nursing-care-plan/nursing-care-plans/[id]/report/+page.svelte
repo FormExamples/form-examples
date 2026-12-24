@@ -81,7 +81,7 @@
       <div class="mt-2 text-sm font-semibold">
         Care-plan status · {result.completenessPercent}% complete
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
@@ -204,7 +204,7 @@
       <div class="mb-6 rounded-xl border border-error/40 bg-base-100 p-6">
         <h2 class="mb-4 text-lg font-bold text-error">Flagged issues ({result.flags.length})</h2>
         <div class="space-y-2">
-          {#each result.flags as flag (flag.id)}
+          {#each result.flags as flag, index (index)}
             <div
               class="flex items-start gap-3 rounded-lg border p-3 {priorityColor(flag.priority)}"
             >

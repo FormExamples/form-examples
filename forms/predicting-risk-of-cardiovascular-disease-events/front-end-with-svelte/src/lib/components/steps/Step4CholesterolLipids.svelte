@@ -62,11 +62,23 @@
 
   <Field label="On statin therapy?">
     <RadioGroup label="On statin therapy?">
-      <label class="radio-input">
-        <input type="radio" name="onStatin" value="yes" bind:group={cl.onStatin} /> Yes
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="onStatin"
+          value="yes"
+          bind:group={cl.onStatin}
+        /> Yes
       </label>
-      <label class="radio-input">
-        <input type="radio" name="onStatin" value="no" bind:group={cl.onStatin} /> No
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="onStatin"
+          value="no"
+          bind:group={cl.onStatin}
+        /> No
       </label>
     </RadioGroup>
   </Field>

@@ -13,12 +13,26 @@
 
 <fieldset class="field radio-group" role="radiogroup" aria-label={label}>
   <legend class="label">{label}</legend>
-  <label class="radio-input">
-    <input type="radio" {name} value="yes" bind:group={value} onchange={() => onchange?.()} />
+  <label>
+    <input
+      class="radio-input"
+      type="radio"
+      {name}
+      value="yes"
+      bind:group={value}
+      onchange={() => onchange?.()}
+    />
     <span>Yes</span>
   </label>
-  <label class="radio-input">
-    <input type="radio" {name} value="no" bind:group={value} onchange={() => onchange?.()} />
+  <label>
+    <input
+      class="radio-input"
+      type="radio"
+      {name}
+      value="no"
+      bind:group={value}
+      onchange={() => onchange?.()}
+    />
     <span>No</span>
   </label>
   {#if hint}<span class="hint">{hint}</span>{/if}

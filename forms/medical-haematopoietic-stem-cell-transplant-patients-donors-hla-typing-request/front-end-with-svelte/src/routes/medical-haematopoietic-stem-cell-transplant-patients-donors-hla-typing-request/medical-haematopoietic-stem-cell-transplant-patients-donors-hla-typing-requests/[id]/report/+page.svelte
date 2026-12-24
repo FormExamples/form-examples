@@ -91,7 +91,7 @@
             : ''}
         </span>
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
@@ -167,7 +167,7 @@
               <div>
                 <span class="font-medium">{flag.category}:</span>
                 {flag.description}
-                <div class="mt-1 text-sm opacity-90">{flag.suggestedAction}</div>
+                <div class="mt-1 text-sm">{flag.suggestedAction}</div>
               </div>
             </div>
           {/each}

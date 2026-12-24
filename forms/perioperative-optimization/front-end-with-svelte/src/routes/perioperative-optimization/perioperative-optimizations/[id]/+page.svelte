@@ -260,7 +260,7 @@
         <p class="mt-1 text-sm text-base-content/60">None raised.</p>
       {:else}
         <ul class="mt-2 space-y-2 text-sm">
-          {#each result.flags as flag (flag.flagId)}
+          {#each result.flags as flag, index (index)}
             <li class="rounded border border-base-300 p-2">
               <span class="font-semibold uppercase">{flag.priority}</span>
               <span class="ml-1">{flag.description}</span>

@@ -88,10 +88,10 @@
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskBandColor(result.riskBand)}">
       <div class="text-3xl font-bold">CHA2DS2-VASc score: {scoreText(result)}</div>
       <div class="mt-2 text-sm font-semibold">{bandText(result)}</div>
-      <div class="mt-1 text-sm opacity-90">
+      <div class="mt-1 text-sm">
         Estimated annual stroke rate: {strokeRateText(result)}
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

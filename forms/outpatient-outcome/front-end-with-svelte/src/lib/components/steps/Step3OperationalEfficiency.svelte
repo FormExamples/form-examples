@@ -8,12 +8,10 @@
 
   const d = assessment.data.operationalEfficiency;
 
-  // Auto-derive wait time days from dates when both are set
+  // Worked out from the two dates when both are given; otherwise it can be typed.
+  const calculated = $derived(calcWaitDays(d.referralDate, d.appointmentDate));
   $effect(() => {
-    const derived = calcWaitDays(d.referralDate, d.appointmentDate);
-    if (derived !== null) {
-      assessment.data.operationalEfficiency.waitTimeDays = derived;
-    }
+    if (calculated !== null) d.waitTimeDays = calculated;
   });
 </script>
 
@@ -30,7 +28,7 @@
 
   <div class="mb-4">
     <span class="mb-1 block text-sm font-medium text-base-content/80">Wait Time (days)</span>
-    {#if d.waitTimeDays !== null}
+    {#if calculated !== null && d.waitTimeDays !== null}
       <div
         class="flex h-[38px] items-center rounded-lg border border-base-300 bg-base-200 px-3 text-sm"
       >
@@ -43,7 +41,14 @@
       </div>
       <p class="mt-1 text-xs text-base-content/50">Auto-calculated from dates above</p>
     {:else}
-      <NumberInput label="" name="waitTimeDays" bind:value={d.waitTimeDays} unit="days" min={0} />
+      <NumberInput
+        label=""
+        aria-label="Wait time in days"
+        name="waitTimeDays"
+        bind:value={d.waitTimeDays}
+        unit="days"
+        min={0}
+      />
     {/if}
   </div>
 

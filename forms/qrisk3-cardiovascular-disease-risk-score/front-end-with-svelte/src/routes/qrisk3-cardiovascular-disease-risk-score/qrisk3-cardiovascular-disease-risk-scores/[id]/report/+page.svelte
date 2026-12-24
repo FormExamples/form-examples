@@ -81,7 +81,7 @@
     <div class="mb-6 rounded-xl border-2 p-6 text-center {inputStatusColor(result.inputStatus)}">
       <div class="text-3xl font-bold">QRISK3 10-year risk: {RESULT_TEXT}</div>
       <div class="mt-2 text-sm font-semibold">{inputStatusLabel(result.inputStatus)}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

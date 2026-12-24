@@ -25,33 +25,35 @@
 <div class="border border-base-300 rounded p-3 bg-base-200 space-y-3">
   <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
     <Field label="Title">
-      <TextInput bind:value={person.title} placeholder="Mr / Mrs / Mx / Dr" />
+      <TextInput label="Title" bind:value={person.title} placeholder="Mr / Mrs / Mx / Dr" />
     </Field>
     <Field label="First names">
-      <TextInput bind:value={person.givenName} />
+      <TextInput label="First names" bind:value={person.givenName} />
     </Field>
     <Field label="Last name">
       <TextInput
+        label="Last name"
         id={idPrefix ? `${idPrefix}-familyName` : undefined}
         bind:value={person.familyName}
       />
     </Field>
     <Field label="Other names known by">
-      <TextInput bind:value={person.otherNames} />
+      <TextInput label="Other names known by" bind:value={person.otherNames} />
     </Field>
     <Field label="Date of birth">
       <DateInput
+        label="Date of birth"
         id={idPrefix ? `${idPrefix}-dateOfBirth` : undefined}
         bind:value={person.dateOfBirth}
       />
     </Field>
     {#if showEmail}
       <Field label="Email">
-        <TextInput type="email" bind:value={person.email} />
+        <TextInput label="Email" type="email" bind:value={person.email} />
       </Field>
     {/if}
     <Field label="Phone">
-      <TextInput type="tel" bind:value={person.phone} />
+      <TextInput label="Phone" type="tel" bind:value={person.phone} />
     </Field>
   </div>
   <AddressInput bind:address={person.address} />
@@ -62,7 +64,7 @@
     />
     {#if person.isTrustCorporation}
       <Field label="Trust corporation number">
-        <TextInput bind:value={person.trustCorporationNumber} />
+        <TextInput label="Trust corporation number" bind:value={person.trustCorporationNumber} />
       </Field>
     {/if}
   {/if}

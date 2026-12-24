@@ -79,7 +79,7 @@
       <div class="mt-2 text-sm">
         {dmftCategoryText(result.dmftCategory, result.provisional)}
       </div>
-      <div class="mt-1 text-sm opacity-75">
+      <div class="mt-1 text-sm">
         The groups are this form's own: DMFT has no published cut-offs for one patient.
       </div>
       <div class="mt-2 flex justify-center gap-6 text-sm">
@@ -87,7 +87,7 @@
         <span>M = {countText(data.dmftAssessment.missingTeeth)}</span>
         <span>F = {countText(data.dmftAssessment.filledTeeth)}</span>
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

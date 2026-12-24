@@ -9,18 +9,22 @@
   const d = questionnaireStore.data;
 
   // The native <select> value is a string; the model stores a number.
-  let stressLevelProxy = $state(
-    d.wellbeing.stressLevel === null ? '' : String(d.wellbeing.stressLevel)
-  );
-  $effect(() => {
-    d.wellbeing.stressLevel = stressLevelProxy === '' ? null : Number(stressLevelProxy);
-  });
-  let sleepQualityProxy = $state(
-    d.wellbeing.sleepQuality === null ? '' : String(d.wellbeing.sleepQuality)
-  );
-  $effect(() => {
-    d.wellbeing.sleepQuality = sleepQualityProxy === '' ? null : Number(sleepQualityProxy);
-  });
+  // A <select> holds a string and the model a number. These read and write the
+  // store itself: a local copy would show a restored draft as blank, then overwrite it.
+  const selected = {
+    get stressLevel() {
+      return d.wellbeing.stressLevel === null ? '' : String(d.wellbeing.stressLevel);
+    },
+    set stressLevel(value) {
+      d.wellbeing.stressLevel = value === '' ? null : Number(value);
+    },
+    get sleepQuality() {
+      return d.wellbeing.sleepQuality === null ? '' : String(d.wellbeing.sleepQuality);
+    },
+    set sleepQuality(value) {
+      d.wellbeing.sleepQuality = value === '' ? null : Number(value);
+    }
+  };
 </script>
 
 <Fieldset legend="11. Mental Health and Wellbeing Check">
@@ -33,7 +37,7 @@
     <Select
       id="wellbeing-stressLevel"
       label="Stress level (0 none — 4 severe)"
-      bind:value={stressLevelProxy}
+      bind:value={selected.stressLevel}
     >
       <option value="">— Select —</option>
       {#each SCALE_0_TO_4 as option (option.value)}
@@ -45,7 +49,7 @@
     <Select
       id="wellbeing-sleepQuality"
       label="Sleep quality (0 very poor — 4 very good)"
-      bind:value={sleepQualityProxy}
+      bind:value={selected.sleepQuality}
     >
       <option value="">— Select —</option>
       {#each SCALE_0_TO_4 as option (option.value)}

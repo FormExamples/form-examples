@@ -48,7 +48,7 @@
 </Fieldset>
 
 <div class="grade-preview rounded-xl border-2 p-4 text-center {gradeColor(grading.grade)}">
-  <div class="text-sm font-medium opacity-80">Result so far (updates as you rate)</div>
+  <div class="text-sm font-medium">Result so far (updates as you rate)</div>
   <div class="mt-1 text-2xl font-bold">{gradeText(grading)}</div>
   <div class="mt-1 text-sm">{gradeLabel(grading.grade)}</div>
 </div>

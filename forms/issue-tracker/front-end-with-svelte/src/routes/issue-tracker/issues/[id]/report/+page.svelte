@@ -68,9 +68,7 @@
     <!-- Composite priority banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {bandColor(result.compositePriority)}">
       <div class="text-3xl font-bold">{priorityDisplay(result)}</div>
-      <div class="mt-2 text-sm opacity-75">
-        Worst single band across all seven scoring scales (max-grade).
-      </div>
+      <div class="mt-2 text-sm">Worst single band across all seven scoring scales (max-grade).</div>
     </div>
 
     <!-- Flagged issues -->
@@ -94,7 +92,7 @@
               <div>
                 <span class="font-medium">{flag.category}:</span>
                 {flag.description}
-                <div class="mt-1 text-sm opacity-80">{flag.suggestedAction}</div>
+                <div class="mt-1 text-sm">{flag.suggestedAction}</div>
               </div>
             </div>
           {/each}

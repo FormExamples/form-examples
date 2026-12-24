@@ -37,6 +37,7 @@ page lists each gate, what it proves, and how it runs in CI
 | Rust MSRV | `cargo +1.98 check --all-targets --workspace` (CI, 8 shards) | Every crate compiles on the pinned MSRV (current stable minus two minor versions), not just on the toolchain default. |
 | Svelte | `pnpm run check` + `pnpm run build` + `vitest run` (CI, 8 shards) | Every SvelteKit front-end type-checks, builds (catches a client-only dependency rendered on the server), and its engine tests pass. Each front-end is its own pnpm project (`pnpm-lock.yaml`); `pnpm install --frozen-lockfile` has no lockfile to install from and fails immediately. |
 | E2E + a11y | `bin/test-e2e --html` (nightly + changed-forms) | Every HTML front-end loads with no uncaught JS error and no serious/critical axe-core accessibility violation. |
+| Svelte answers | `bin/test-e2e --svelte` (nightly + changed-forms, 4 shards) | In a browser, every question of every Svelte form takes an answer, shows it, and still has it after a reload; submitting opens the report; "Start over" works; and no page raises an error, prints "NaN", or has a serious axe-core fault. |
 | Supply-chain advisories | `cargo deny advisories` (weekly, CI) | Every crate's lockfile is re-checked against newly published security advisories between pushes. |
 
 ## CI job map
@@ -55,8 +56,10 @@ page lists each gate, what it proves, and how it runs in CI
   weekly (independent of the push-triggered jobs above).
 - **browser** — nightly: `bin/verify-personas`, `bin/verify-blank-submit` and
   `bin/generate-export-samples --check`.
-- **e2e** — the Playwright + axe-core sweep; full on the nightly schedule,
+- **e2e** — the HTML Playwright + axe-core sweep; full on the nightly schedule,
   changed-forms subset per PR.
+- **e2e-svelte** — a 4-way sharded matrix that answers every question of each
+  Svelte front-end (`e2e/tests/svelte-answers.spec.ts`); same scope.
 
 ## Sharding
 

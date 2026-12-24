@@ -73,7 +73,7 @@
       <div class="mt-1 text-lg">
         {result.completedCount} of {result.totalCount} sections completed
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
@@ -222,7 +222,7 @@
       <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
         <h2 class="mb-4 text-lg font-bold text-base-content">People important to me</h2>
         <div class="space-y-2 text-sm">
-          {#each data.peopleImportantToMe.people as person (person.name)}
+          {#each data.peopleImportantToMe.people as person, index (index)}
             {#if person.name}
               <div class="rounded-lg border border-base-300 bg-base-200 p-3">
                 <div class="font-medium text-base-content">

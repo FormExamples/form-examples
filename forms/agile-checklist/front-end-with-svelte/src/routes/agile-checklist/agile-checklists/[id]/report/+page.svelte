@@ -126,7 +126,7 @@
           <div class="mt-1 text-xs uppercase tracking-wide">
             {bandText(s.score.band, s.score.provisional)}
           </div>
-          <div class="mt-1 text-xs opacity-80">
+          <div class="mt-1 text-xs">
             {s.score.yesCount} yes · {s.score.noCount} no · {s.score.notApplicableCount} n/a · {s
               .score.unansweredCount} blank
           </div>
@@ -152,7 +152,7 @@
             <div>
               <span class="font-medium">{flag.category}:</span>
               {flag.description}
-              <span class="opacity-80">— {flag.suggestedAction}</span>
+              <span>— {flag.suggestedAction}</span>
             </div>
           </div>
         {/each}

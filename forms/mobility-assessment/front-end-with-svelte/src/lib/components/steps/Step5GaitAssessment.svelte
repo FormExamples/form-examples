@@ -23,48 +23,6 @@
     return val === null ? '' : String(val);
   }
 
-  let initiationOfGait = $state(fromTinettiScore(g.initiationOfGait));
-  let stepLength = $state(fromTinettiScore(g.stepLength));
-  let leftStepLength = $state(fromTinettiScore(g.leftStepLength));
-  let stepHeight = $state(fromTinettiScore(g.stepHeight));
-  let leftStepHeight = $state(fromTinettiScore(g.leftStepHeight));
-  let stepSymmetry = $state(fromTinettiScore(g.stepSymmetry));
-  let stepContinuity = $state(fromTinettiScore(g.stepContinuity));
-  let path = $state(fromTinettiScore(g.path));
-  let trunk = $state(fromTinettiScore(g.trunk));
-  let walkingStance = $state(fromTinettiScore(g.walkingStance));
-
-  $effect(() => {
-    g.initiationOfGait = toTinettiScore(initiationOfGait);
-  });
-  $effect(() => {
-    g.stepLength = toTinettiScore(stepLength);
-  });
-  $effect(() => {
-    g.leftStepLength = toTinettiScore(leftStepLength);
-  });
-  $effect(() => {
-    g.stepHeight = toTinettiScore(stepHeight);
-  });
-  $effect(() => {
-    g.leftStepHeight = toTinettiScore(leftStepHeight);
-  });
-  $effect(() => {
-    g.stepSymmetry = toTinettiScore(stepSymmetry);
-  });
-  $effect(() => {
-    g.stepContinuity = toTinettiScore(stepContinuity);
-  });
-  $effect(() => {
-    g.path = toTinettiScore(path);
-  });
-  $effect(() => {
-    g.trunk = toTinettiScore(trunk);
-  });
-  $effect(() => {
-    g.walkingStance = toTinettiScore(walkingStance);
-  });
-
   const items: {
     name: string;
     label: string;
@@ -143,29 +101,13 @@
     }
   ];
 
+  // Read and write the store itself: a local copy would show a restored draft as
+  // blank, then overwrite it.
   function setValue(binding: (typeof items)[number]['binding'], v: string) {
-    if (binding === 'initiationOfGait') initiationOfGait = v;
-    else if (binding === 'stepLength') stepLength = v;
-    else if (binding === 'leftStepLength') leftStepLength = v;
-    else if (binding === 'stepHeight') stepHeight = v;
-    else if (binding === 'leftStepHeight') leftStepHeight = v;
-    else if (binding === 'stepSymmetry') stepSymmetry = v;
-    else if (binding === 'stepContinuity') stepContinuity = v;
-    else if (binding === 'path') path = v;
-    else if (binding === 'trunk') trunk = v;
-    else if (binding === 'walkingStance') walkingStance = v;
+    g[binding] = toTinettiScore(v);
   }
   function getValue(binding: (typeof items)[number]['binding']): string {
-    if (binding === 'initiationOfGait') return initiationOfGait;
-    if (binding === 'stepLength') return stepLength;
-    if (binding === 'leftStepLength') return leftStepLength;
-    if (binding === 'stepHeight') return stepHeight;
-    if (binding === 'leftStepHeight') return leftStepHeight;
-    if (binding === 'stepSymmetry') return stepSymmetry;
-    if (binding === 'stepContinuity') return stepContinuity;
-    if (binding === 'path') return path;
-    if (binding === 'trunk') return trunk;
-    return walkingStance;
+    return fromTinettiScore(g[binding]);
   }
 </script>
 

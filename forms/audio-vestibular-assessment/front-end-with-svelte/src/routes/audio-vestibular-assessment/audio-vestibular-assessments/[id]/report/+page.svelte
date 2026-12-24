@@ -74,11 +74,11 @@
       <div
         class="rounded-xl border-2 p-6 text-center {hearingLossGradeColor(result.hearingLossGrade)}"
       >
-        <div class="text-sm font-semibold uppercase tracking-wide opacity-80">Better-ear PTA</div>
+        <div class="text-sm font-semibold uppercase tracking-wide">Better-ear PTA</div>
         <div class="mt-1 text-3xl font-bold">
           {result.betterEarPta == null ? '—' : `${result.betterEarPta} dB`}
         </div>
-        <div class="mt-1 text-sm opacity-80">
+        <div class="mt-1 text-sm">
           {result.asymmetry == null ? 'Asymmetry: —' : `Asymmetry: ${result.asymmetry} dB`}
         </div>
         <div class="mt-3">
@@ -92,11 +92,11 @@
         </div>
       </div>
       <div class="rounded-xl border-2 p-6 text-center {dhiHandicapColor(result.dhiHandicapLevel)}">
-        <div class="text-sm font-semibold uppercase tracking-wide opacity-80">DHI total</div>
+        <div class="text-sm font-semibold uppercase tracking-wide">DHI total</div>
         <div class="mt-1 text-3xl font-bold">
           {result.dhiTotal ?? `At least ${result.dhiMinimumTotal}`} / 100
         </div>
-        <div class="mt-1 text-sm opacity-80">
+        <div class="mt-1 text-sm">
           Based on {result.dhiAnsweredCount} of 25 items answered
         </div>
         <div class="mt-3">

@@ -82,7 +82,7 @@
           {carePathwayLabel(result.riskLevel)}
         </span>
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         {result.answeredCount} fields answered · Generated {new Date(
           result.timestamp
         ).toLocaleString()}

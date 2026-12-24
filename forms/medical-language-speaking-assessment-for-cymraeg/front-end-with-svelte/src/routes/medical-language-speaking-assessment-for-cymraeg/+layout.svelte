@@ -67,8 +67,18 @@
         <a href="/medical-language-speaking-assessment-for-cymraeg/" class={navClass('/')}>
           {t('navWelcome')}
         </a>
-        <a href={`/${plural}/new`} class={navClass(`/${plural}/new`)}>{t('navNewAssessment')}</a>
-        <a href={`/${plural}`} class={navClass(`/${plural}`)}>{t('navDashboard')}</a>
+        <a
+          href={`/medical-language-speaking-assessment-for-cymraeg/${plural}/new`}
+          class={navClass(`/medical-language-speaking-assessment-for-cymraeg/${plural}/new`)}
+        >
+          {t('navNewAssessment')}
+        </a>
+        <a
+          href={`/medical-language-speaking-assessment-for-cymraeg/${plural}`}
+          class={navClass(`/medical-language-speaking-assessment-for-cymraeg/${plural}`)}
+        >
+          {t('navDashboard')}
+        </a>
         <LocalePicker
           label={t('localeLabel')}
           class="ml-2"

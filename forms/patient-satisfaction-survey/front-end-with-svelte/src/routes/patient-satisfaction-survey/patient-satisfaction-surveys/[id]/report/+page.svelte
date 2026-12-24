@@ -93,7 +93,7 @@
       <div class="mt-2 text-lg font-semibold">
         {satisfactionCategoryLabel(result.satisfactionCategory)}
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

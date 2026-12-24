@@ -27,7 +27,7 @@
           class="border rounded px-2 py-1"
           bind:value={adr.title}
         />
-        <select class="border rounded px-2 py-1" bind:value={adr.status}>
+        <select class="border rounded px-2 py-1" aria-label="Status" bind:value={adr.status}>
           <option value="">Status —</option>
           <option value="draft">Draft</option>
           <option value="proposed">Proposed</option>

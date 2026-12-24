@@ -83,6 +83,7 @@
             max="2.0"
             step="0.1"
             class="w-20 border border-base-300 rounded px-2 py-1 text-right"
+            aria-label={`Weight of principle ${p.number}, ${p.shortTitle}`}
             bind:value={store.data.responses[p.number - 1].weight}
           />
         </li>

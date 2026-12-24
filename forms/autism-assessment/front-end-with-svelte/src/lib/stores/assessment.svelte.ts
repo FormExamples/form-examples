@@ -33,7 +33,8 @@ export function createDefaultAssessment(): AssessmentData {
       q7: null,
       q8: null,
       q9: null,
-      q10: null
+      q10: null,
+      rawResponses: Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`q${i + 1}`, '']))
     },
     socialCommunication: {
       eyeContact: '',

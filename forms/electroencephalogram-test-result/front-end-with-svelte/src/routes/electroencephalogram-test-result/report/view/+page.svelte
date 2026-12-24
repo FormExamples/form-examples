@@ -167,7 +167,7 @@
               <div>
                 <span class="font-medium">{flag.category}:</span>
                 {flag.description}
-                <div class="mt-0.5 text-xs opacity-80">{flag.suggestedAction}</div>
+                <div class="mt-0.5 text-xs">{flag.suggestedAction}</div>
               </div>
             </div>
           {/each}

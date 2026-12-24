@@ -26,11 +26,23 @@
   {#each yn as item (item.key)}
     <Field label={item.label}>
       <RadioGroup label={item.label}>
-        <label class="radio-input">
-          <input type="radio" name={item.key} value="yes" bind:group={d[item.key]} /> Yes
+        <label>
+          <input
+            class="radio-input"
+            type="radio"
+            name={item.key}
+            value="yes"
+            bind:group={d[item.key]}
+          /> Yes
         </label>
-        <label class="radio-input">
-          <input type="radio" name={item.key} value="no" bind:group={d[item.key]} /> No
+        <label>
+          <input
+            class="radio-input"
+            type="radio"
+            name={item.key}
+            value="no"
+            bind:group={d[item.key]}
+          /> No
         </label>
       </RadioGroup>
     </Field>
@@ -41,11 +53,23 @@
     description="First-degree relative with CVD before age 55 (male) or 65 (female)"
   >
     <RadioGroup label="Family history of premature CVD">
-      <label class="radio-input">
-        <input type="radio" name="familyCvdHistory" value="yes" bind:group={d.familyCvdHistory} /> Yes
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="familyCvdHistory"
+          value="yes"
+          bind:group={d.familyCvdHistory}
+        /> Yes
       </label>
-      <label class="radio-input">
-        <input type="radio" name="familyCvdHistory" value="no" bind:group={d.familyCvdHistory} /> No
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="familyCvdHistory"
+          value="no"
+          bind:group={d.familyCvdHistory}
+        /> No
       </label>
     </RadioGroup>
   </Field>

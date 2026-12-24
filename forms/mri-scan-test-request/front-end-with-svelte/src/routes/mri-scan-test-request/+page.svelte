@@ -19,13 +19,19 @@
     </p>
 
     <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-      <a href={`/${plural}/new`} class="rounded-xl border border-base-300 p-5 hover:bg-base-200">
+      <a
+        href={`/mri-scan-test-request/${plural}/new`}
+        class="rounded-xl border border-base-300 p-5 hover:bg-base-200"
+      >
         <h2 class="text-lg font-semibold text-base-content">New request</h2>
         <p class="mt-1 text-sm text-base-content/70">
           Complete the eight-section wizard and compute the four-axis vetting grade.
         </p>
       </a>
-      <a href={`/${plural}`} class="rounded-xl border border-base-300 p-5 hover:bg-base-200">
+      <a
+        href={`/mri-scan-test-request/${plural}`}
+        class="rounded-xl border border-base-300 p-5 hover:bg-base-200"
+      >
         <h2 class="text-lg font-semibold text-base-content">Vetting dashboard</h2>
         <p class="mt-1 text-sm text-base-content/70">
           Browse sample MRI requests with their computed safety band, triage tier, and

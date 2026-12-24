@@ -25,11 +25,23 @@
   {#each yn as item (item.key)}
     <Field label={item.label}>
       <RadioGroup label={item.label}>
-        <label class="radio-input">
-          <input type="radio" name={item.key} value="yes" bind:group={m[item.key]} /> Yes
+        <label>
+          <input
+            class="radio-input"
+            type="radio"
+            name={item.key}
+            value="yes"
+            bind:group={m[item.key]}
+          /> Yes
         </label>
-        <label class="radio-input">
-          <input type="radio" name={item.key} value="no" bind:group={m[item.key]} /> No
+        <label>
+          <input
+            class="radio-input"
+            type="radio"
+            name={item.key}
+            value="no"
+            bind:group={m[item.key]}
+          /> No
         </label>
       </RadioGroup>
     </Field>

@@ -56,7 +56,7 @@
     </label>
     <select
       id="item1"
-      value={d.item1GeneralHealth ?? ''}
+      value={String(d.item1GeneralHealth ?? '')}
       onchange={(e) => {
         d.item1GeneralHealth = parseNum((e.target as HTMLSelectElement).value);
       }}
@@ -72,7 +72,7 @@
     </label>
     <select
       id="item2"
-      value={d.item2QualityOfLife ?? ''}
+      value={String(d.item2QualityOfLife ?? '')}
       onchange={(e) => {
         d.item2QualityOfLife = parseNum((e.target as HTMLSelectElement).value);
       }}
@@ -88,7 +88,7 @@
     </label>
     <select
       id="item3"
-      value={d.item3PhysicalHealth ?? ''}
+      value={String(d.item3PhysicalHealth ?? '')}
       onchange={(e) => {
         d.item3PhysicalHealth = parseNum((e.target as HTMLSelectElement).value);
       }}
@@ -104,7 +104,7 @@
     </label>
     <select
       id="item4"
-      value={d.item4MentalHealth ?? ''}
+      value={String(d.item4MentalHealth ?? '')}
       onchange={(e) => {
         d.item4MentalHealth = parseNum((e.target as HTMLSelectElement).value);
       }}
@@ -121,7 +121,7 @@
     </label>
     <select
       id="item5"
-      value={d.item5Satisfaction ?? ''}
+      value={String(d.item5Satisfaction ?? '')}
       onchange={(e) => {
         d.item5Satisfaction = parseNum((e.target as HTMLSelectElement).value);
       }}
@@ -139,7 +139,7 @@
     </label>
     <select
       id="item6"
-      value={d.item6FatigueFrequency ?? ''}
+      value={String(d.item6FatigueFrequency ?? '')}
       onchange={(e) => {
         d.item6FatigueFrequency = parseNum((e.target as HTMLSelectElement).value);
       }}
@@ -155,7 +155,7 @@
     </label>
     <select
       id="item7"
-      value={d.item7EmotionalProblems ?? ''}
+      value={String(d.item7EmotionalProblems ?? '')}
       onchange={(e) => {
         d.item7EmotionalProblems = parseNum((e.target as HTMLSelectElement).value);
       }}
@@ -171,7 +171,7 @@
     </label>
     <select
       id="item8"
-      value={d.item8SocialActivities ?? ''}
+      value={String(d.item8SocialActivities ?? '')}
       onchange={(e) => {
         d.item8SocialActivities = parseNum((e.target as HTMLSelectElement).value);
       }}
@@ -193,7 +193,7 @@
       type="number"
       min="0"
       max="10"
-      value={d.item9Pain ?? ''}
+      value={String(d.item9Pain ?? '')}
       oninput={(e) => {
         const v = (e.target as HTMLInputElement).value;
         assessment.data.promPromis.item9Pain =
@@ -210,7 +210,7 @@
     </label>
     <select
       id="item10"
-      value={d.item10EverydayActivities ?? ''}
+      value={String(d.item10EverydayActivities ?? '')}
       onchange={(e) => {
         d.item10EverydayActivities = parseNum((e.target as HTMLSelectElement).value);
       }}

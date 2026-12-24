@@ -31,6 +31,9 @@ checked them: see [Questions for clinical review](docs/clinical-review.md).
   form may fall. `bin/given-family-names` checks the name rule below.
 - **Three example crates on crates.io**: the neurodiversity-adjustment request, response
   and review back ends. They are workplace forms, not clinical ones.
+- **A browser test that answers every question of every Svelte form**
+  (`bin/test-e2e --svelte`). Each answer must show, come back after a reload, and reach
+  the report. `bin/test-form-namespacing` now also follows each form's own links.
 - CI also runs 32 drift checks it did not run before, ShellCheck, and a nightly job in
   a real browser.
 
@@ -41,6 +44,14 @@ checked them: see [Questions for clinical review](docs/clinical-review.md).
   needs at least a name. They were rows of boxes named only by their placeholders.
 - **The Svelte forms import Lily's own components** in place of 2,173 local copies, and
   long notes no longer hide in a small box: each text area grows with its text.
+- **Every Svelte form keeps what is typed.** The three neurodiversity-adjustment forms and
+  the cardiology response ignored every answer and could not be submitted. In 41 forms an
+  answer given after "Start over" was lost. The medical operation note, the OKR tracker and the health-and-care
+  power of attorney lost the draft on reload. The financial power of attorney froze.
+- **Lists no longer crash when two entries are the same**, in 57 places.
+- **Radio buttons and tick boxes in 16 Svelte forms no longer lie over each other.**
+- **An age typed over the calculated one is kept** in the obstetrics and sundowner forms.
+- **Links that led nowhere** in the cardiology, MRI and Cymraeg speaking forms.
 - **Error, success and hint text in the Svelte forms can be read.** Errors were in a pale
   fill colour at 2.9:1 contrast, where WCAG AA asks for 4.5:1; they now use the text colours
   Lily's themes give.

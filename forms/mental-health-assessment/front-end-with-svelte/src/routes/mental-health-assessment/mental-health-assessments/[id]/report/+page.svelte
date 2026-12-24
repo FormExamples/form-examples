@@ -69,7 +69,7 @@
     <!-- Score banners -->
     <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
       <div class="rounded-xl border-2 p-6 text-center {severityColor(result.phq9.severity)}">
-        <div class="text-sm font-medium opacity-75">PHQ-9 Depression</div>
+        <div class="text-sm font-medium">PHQ-9 Depression</div>
         <div class="text-3xl font-bold">{scoreText(result.phq9)}</div>
         <div class="mt-1 text-sm">{result.phq9.label}</div>
         <div class="text-xs">
@@ -77,7 +77,7 @@
         </div>
       </div>
       <div class="rounded-xl border-2 p-6 text-center {severityColor(result.gad7.severity)}">
-        <div class="text-sm font-medium opacity-75">GAD-7 Anxiety</div>
+        <div class="text-sm font-medium">GAD-7 Anxiety</div>
         <div class="text-3xl font-bold">{scoreText(result.gad7)}</div>
         <div class="mt-1 text-sm">{result.gad7.label}</div>
         <div class="text-xs">
@@ -178,7 +178,7 @@
         {#if data.currentMedications.psychiatricMedications.length > 0}
           <h3 class="mb-2 text-sm font-semibold text-base-content/70">Psychiatric</h3>
           <ul class="mb-4 list-disc space-y-1 pl-5 text-sm text-base-content/80">
-            {#each data.currentMedications.psychiatricMedications as med (med.name)}
+            {#each data.currentMedications.psychiatricMedications as med, index (index)}
               <li>{med.name} {med.dose} {med.frequency}</li>
             {/each}
           </ul>
@@ -186,7 +186,7 @@
         {#if data.currentMedications.otherMedications.length > 0}
           <h3 class="mb-2 text-sm font-semibold text-base-content/70">Other</h3>
           <ul class="list-disc space-y-1 pl-5 text-sm text-base-content/80">
-            {#each data.currentMedications.otherMedications as med (med.name)}
+            {#each data.currentMedications.otherMedications as med, index (index)}
               <li>{med.name} {med.dose} {med.frequency}</li>
             {/each}
           </ul>

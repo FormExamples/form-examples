@@ -85,7 +85,7 @@
       class="mb-6 rounded-xl border-2 p-6 text-center {validityStatusColor(result.validityStatus)}"
     >
       <div class="text-3xl font-bold">{validityStatusLabel(result.validityStatus)}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
@@ -217,7 +217,7 @@
               'No specification'}
           </li>
         {/if}
-        {#each data.treatmentsRefusedGeneral.otherTreatments as t (t.treatment)}
+        {#each data.treatmentsRefusedGeneral.otherTreatments as t, index (index)}
           {#if t.refused === 'yes'}
             <li>{t.treatment}: {t.specification || 'No specification'}</li>
           {/if}
@@ -255,7 +255,7 @@
                 'No specification'}
             </li>
           {/if}
-          {#each data.treatmentsRefusedLifeSustaining.otherLifeSustaining as t (t.treatment)}
+          {#each data.treatmentsRefusedLifeSustaining.otherLifeSustaining as t, index (index)}
             {#if t.refused === 'yes'}
               <li class="text-error">
                 {t.treatment}

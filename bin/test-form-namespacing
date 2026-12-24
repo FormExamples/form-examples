@@ -8,7 +8,8 @@ Per form it checks:
     openapi/combined/         every path starts with /api/<slug>/, every operation is
                               tagged <slug>, and x-namespace names the form
     openapi/*.yaml            the same tag and x-namespace on each per-entity file
-    front-end-with-svelte/    src/routes/ holds only <slug>/ and SvelteKit root files
+    front-end-with-svelte/    src/routes/ holds only <slug>/ and SvelteKit root files, and every
+                              link and goto() to a path of this site stays under /<slug>/
     xml/*.xml                 the root element carries xmlns="https://formexamples.github.io/<slug>/xml"
     fhir/r5/, examples/,      no UUID is shared with another form (each form's example
     xml/                      ids are UUIDv5 names within it; see bin/lib/example_ids.py)
@@ -35,6 +36,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FORMS = ROOT / "forms"
 UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 METHODS = ("get", "post", "put", "patch", "delete")
+# goto("/x"), href="/x", href={`/x`}, navClass(...), redirect(302, "/x"): the first path segment.
+SVELTE_LINK = re.compile(r"(?:\bgoto\(|\bhref=\{?|\bredirect\(\d+,)\s*[\"'`]/([^\"'`/?#]*)")
 SVELTE_ROOT_FILES = re.compile(r"^\+(layout|page|server|error)(\.server)?\.(svelte|ts|js)$")
 
 
@@ -67,6 +70,12 @@ def check_form(form: pathlib.Path, problems: list[str]) -> None:
         for entry in sorted(routes.iterdir()):
             if entry.name != slug and not SVELTE_ROOT_FILES.match(entry.name):
                 problems.append(f"{entry.relative_to(ROOT)}: Svelte route outside /{slug}/")
+
+    source = form / "front-end-with-svelte" / "src"
+    for path in sorted([*source.rglob("*.svelte"), *source.rglob("*.ts")]):
+        for segment in SVELTE_LINK.findall(path.read_text()):
+            if segment != slug:
+                problems.append(f"{path.relative_to(ROOT)}: link to /{segment} is outside /{slug}/")
 
     namespace = f'xmlns="https://formexamples.github.io/{slug}/xml"'
     for path in sorted((form / "xml").glob("*.xml")):

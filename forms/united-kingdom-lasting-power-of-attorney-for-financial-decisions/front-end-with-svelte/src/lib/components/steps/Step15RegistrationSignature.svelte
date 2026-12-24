@@ -99,7 +99,7 @@
           <h3 class="text-sm font-semibold text-base-content/80">{a.label}</h3>
           <SignaturePad bind:value={sig.signatureBlobPath} label="Applicant signature" />
           <Field label="Date signed">
-            <DateInput bind:value={sig.signedOn} />
+            <DateInput label="Date signed" bind:value={sig.signedOn} />
           </Field>
         </div>
       {/if}

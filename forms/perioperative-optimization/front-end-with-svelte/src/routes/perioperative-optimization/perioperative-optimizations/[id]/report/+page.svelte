@@ -183,7 +183,7 @@
     <p class="mt-2 text-sm text-base-content/60">No safety flags raised.</p>
   {:else}
     <ul class="mt-2 space-y-2">
-      {#each result.flags as flag (flag.flagId)}
+      {#each result.flags as flag, index (index)}
         <li class="rounded border border-base-300 p-3">
           <p class="text-sm font-semibold uppercase">
             {flag.priority} · {titleCase(flag.category)}

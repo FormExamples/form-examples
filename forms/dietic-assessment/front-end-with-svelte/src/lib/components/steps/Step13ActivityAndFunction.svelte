@@ -9,38 +9,42 @@
 
   const d = assessmentStore.data;
 
-  // The native <select> value is a string; the model stores a number.
-  // These proxies keep the two in step without leaking strings into the engine.
-  let sarcfStrengthProxy = $state(
-    d.activity.sarcfStrength === null ? '' : String(d.activity.sarcfStrength)
-  );
-  $effect(() => {
-    d.activity.sarcfStrength = sarcfStrengthProxy === '' ? null : Number(sarcfStrengthProxy);
-  });
-  let sarcfWalkingProxy = $state(
-    d.activity.sarcfWalking === null ? '' : String(d.activity.sarcfWalking)
-  );
-  $effect(() => {
-    d.activity.sarcfWalking = sarcfWalkingProxy === '' ? null : Number(sarcfWalkingProxy);
-  });
-  let sarcfRisingFromChairProxy = $state(
-    d.activity.sarcfRisingFromChair === null ? '' : String(d.activity.sarcfRisingFromChair)
-  );
-  $effect(() => {
-    d.activity.sarcfRisingFromChair =
-      sarcfRisingFromChairProxy === '' ? null : Number(sarcfRisingFromChairProxy);
-  });
-  let sarcfClimbingStairsProxy = $state(
-    d.activity.sarcfClimbingStairs === null ? '' : String(d.activity.sarcfClimbingStairs)
-  );
-  $effect(() => {
-    d.activity.sarcfClimbingStairs =
-      sarcfClimbingStairsProxy === '' ? null : Number(sarcfClimbingStairsProxy);
-  });
-  let sarcfFallsProxy = $state(d.activity.sarcfFalls === null ? '' : String(d.activity.sarcfFalls));
-  $effect(() => {
-    d.activity.sarcfFalls = sarcfFallsProxy === '' ? null : Number(sarcfFallsProxy);
-  });
+  // A <select> holds a string and the model a number. These read and write the
+  // store itself: a local copy would show a restored draft as blank, then overwrite it.
+  const selected = {
+    get sarcfStrength() {
+      return d.activity.sarcfStrength === null ? '' : String(d.activity.sarcfStrength);
+    },
+    set sarcfStrength(value) {
+      d.activity.sarcfStrength = value === '' ? null : Number(value);
+    },
+    get sarcfWalking() {
+      return d.activity.sarcfWalking === null ? '' : String(d.activity.sarcfWalking);
+    },
+    set sarcfWalking(value) {
+      d.activity.sarcfWalking = value === '' ? null : Number(value);
+    },
+    get sarcfRisingFromChair() {
+      return d.activity.sarcfRisingFromChair === null
+        ? ''
+        : String(d.activity.sarcfRisingFromChair);
+    },
+    set sarcfRisingFromChair(value) {
+      d.activity.sarcfRisingFromChair = value === '' ? null : Number(value);
+    },
+    get sarcfClimbingStairs() {
+      return d.activity.sarcfClimbingStairs === null ? '' : String(d.activity.sarcfClimbingStairs);
+    },
+    set sarcfClimbingStairs(value) {
+      d.activity.sarcfClimbingStairs = value === '' ? null : Number(value);
+    },
+    get sarcfFalls() {
+      return d.activity.sarcfFalls === null ? '' : String(d.activity.sarcfFalls);
+    },
+    set sarcfFalls(value) {
+      d.activity.sarcfFalls = value === '' ? null : Number(value);
+    }
+  };
 </script>
 
 <Fieldset legend="13. Physical Activity and Function">
@@ -107,7 +111,7 @@
     <Select
       id="activity-sarcfStrength"
       label="SARC-F: lifting and carrying 4.5 kg"
-      bind:value={sarcfStrengthProxy}
+      bind:value={selected.sarcfStrength}
     >
       <option value="">— Select —</option>
       {#each OPTIONS.sarcf as option (option.value)}
@@ -119,7 +123,7 @@
     <Select
       id="activity-sarcfWalking"
       label="SARC-F: walking across a room"
-      bind:value={sarcfWalkingProxy}
+      bind:value={selected.sarcfWalking}
     >
       <option value="">— Select —</option>
       {#each OPTIONS.sarcf as option (option.value)}
@@ -131,7 +135,7 @@
     <Select
       id="activity-sarcfRisingFromChair"
       label="SARC-F: rising from a chair or bed"
-      bind:value={sarcfRisingFromChairProxy}
+      bind:value={selected.sarcfRisingFromChair}
     >
       <option value="">— Select —</option>
       {#each OPTIONS.sarcf as option (option.value)}
@@ -143,7 +147,7 @@
     <Select
       id="activity-sarcfClimbingStairs"
       label="SARC-F: climbing ten stairs"
-      bind:value={sarcfClimbingStairsProxy}
+      bind:value={selected.sarcfClimbingStairs}
     >
       <option value="">— Select —</option>
       {#each OPTIONS.sarcf as option (option.value)}
@@ -155,7 +159,7 @@
     <Select
       id="activity-sarcfFalls"
       label="SARC-F: falls in the past year"
-      bind:value={sarcfFallsProxy}
+      bind:value={selected.sarcfFalls}
     >
       <option value="">— Select —</option>
       {#each OPTIONS.sarcf as option (option.value)}

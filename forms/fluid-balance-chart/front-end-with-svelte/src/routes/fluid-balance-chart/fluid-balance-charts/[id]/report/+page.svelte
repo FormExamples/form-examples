@@ -84,7 +84,7 @@
       <div class="mt-2 text-sm font-semibold">
         Net balance {formatSignedMl(result.netBalanceMl)} over {result.hoursObserved} h
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
@@ -239,7 +239,7 @@
           Safety flags ({result.flaggedIssues.length})
         </h2>
         <div class="space-y-2">
-          {#each result.flaggedIssues as flag (flag.id)}
+          {#each result.flaggedIssues as flag, index (index)}
             <div
               class="flex items-start gap-3 rounded-lg border p-3 {priorityColor(flag.priority)}"
             >

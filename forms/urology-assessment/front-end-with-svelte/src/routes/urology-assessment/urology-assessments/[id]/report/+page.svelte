@@ -83,7 +83,7 @@
           Quality of life: {qolLabel(result.qolScore)} ({result.qolScore}/6)
         </div>
       {/if}
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
@@ -205,7 +205,7 @@
         {#if data.currentMedications.alphaBlockers.length > 0}
           <h3 class="text-sm font-semibold text-base-content/70">Alpha blockers</h3>
           <ul class="mb-3 list-disc space-y-1 pl-5 text-sm text-base-content/80">
-            {#each data.currentMedications.alphaBlockers as med (med.name)}
+            {#each data.currentMedications.alphaBlockers as med, index (index)}
               <li>{med.name} {med.dose} {med.frequency}</li>
             {/each}
           </ul>
@@ -213,7 +213,7 @@
         {#if data.currentMedications.fiveAlphaReductaseInhibitors.length > 0}
           <h3 class="text-sm font-semibold text-base-content/70">5-alpha reductase inhibitors</h3>
           <ul class="mb-3 list-disc space-y-1 pl-5 text-sm text-base-content/80">
-            {#each data.currentMedications.fiveAlphaReductaseInhibitors as med (med.name)}
+            {#each data.currentMedications.fiveAlphaReductaseInhibitors as med, index (index)}
               <li>{med.name} {med.dose} {med.frequency}</li>
             {/each}
           </ul>
@@ -221,7 +221,7 @@
         {#if data.currentMedications.anticholinergics.length > 0}
           <h3 class="text-sm font-semibold text-base-content/70">Anticholinergics</h3>
           <ul class="mb-3 list-disc space-y-1 pl-5 text-sm text-base-content/80">
-            {#each data.currentMedications.anticholinergics as med (med.name)}
+            {#each data.currentMedications.anticholinergics as med, index (index)}
               <li>{med.name} {med.dose} {med.frequency}</li>
             {/each}
           </ul>
@@ -229,7 +229,7 @@
         {#if data.currentMedications.otherMedications.length > 0}
           <h3 class="text-sm font-semibold text-base-content/70">Other medications</h3>
           <ul class="list-disc space-y-1 pl-5 text-sm text-base-content/80">
-            {#each data.currentMedications.otherMedications as med (med.name)}
+            {#each data.currentMedications.otherMedications as med, index (index)}
               <li>{med.name} {med.dose} {med.frequency}</li>
             {/each}
           </ul>

@@ -2,6 +2,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { formState } from '$stores/formState.svelte';
+  import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { gradeObjective } from '$engine/composite-grader';
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleObjectives } from '#lib/data/sample-reports.js';
@@ -91,6 +92,8 @@
       </ul>
     </ErrorSummary>
   {/if}
+
+  <RestoreBanner show={formState.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Objectives and key results tracker" onsubmit={submit}>
     <div class="space-y-6">

@@ -76,7 +76,7 @@
       <div class="mt-2 text-lg font-semibold">
         {riskLevelLabel(result.riskLevel, result.provisional)}
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Based on {result.answeredCount} of 6 Braden subscales answered · Generated {new Date(
           result.timestamp
         ).toLocaleString()}

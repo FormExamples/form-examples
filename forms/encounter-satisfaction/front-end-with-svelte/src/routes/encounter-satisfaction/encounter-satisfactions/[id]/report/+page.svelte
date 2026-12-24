@@ -74,7 +74,7 @@
     >
       <div class="text-3xl font-bold">{result.compositeScore.toFixed(1)}/5.0</div>
       <div class="mt-2 text-lg font-semibold">{result.category}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         {result.answeredCount} of 19 questions answered · Generated
         {new Date(result.timestamp).toLocaleString()}
       </div>

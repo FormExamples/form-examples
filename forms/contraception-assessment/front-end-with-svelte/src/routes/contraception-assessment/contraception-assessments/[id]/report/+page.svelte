@@ -90,11 +90,11 @@
           : ukmecCategory(result.overallHighestCategory)}
       </div>
       {#if preferred}
-        <div class="mt-2 text-sm opacity-75">
+        <div class="mt-2 text-sm">
           Preferred method: {ukmecLabel(preferred.category, preferred.status)}
         </div>
       {/if}
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

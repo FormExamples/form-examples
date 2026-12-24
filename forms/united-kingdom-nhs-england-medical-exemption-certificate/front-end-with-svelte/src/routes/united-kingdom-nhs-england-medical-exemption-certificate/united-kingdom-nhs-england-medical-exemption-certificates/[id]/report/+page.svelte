@@ -75,7 +75,7 @@
     <div class="mb-6 rounded-xl border-2 p-6 text-center {outcomeBanner[result.outcome]}">
       <div class="text-3xl font-bold">{outcomeLabel(result.outcome)}</div>
       <div class="mt-2 text-sm">{nextAction(result.outcome, result.redirectTo)}</div>
-      <div class="mt-2 flex justify-center gap-6 text-sm opacity-90">
+      <div class="mt-2 flex justify-center gap-6 text-sm">
         {#if result.validFrom}<span>Valid from {result.validFrom}</span>{/if}
         {#if result.validUntil}<span>Valid until {result.validUntil}</span>{/if}
       </div>

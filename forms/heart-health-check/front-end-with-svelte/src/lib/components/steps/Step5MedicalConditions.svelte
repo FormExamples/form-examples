@@ -33,11 +33,23 @@
   {#each yn as item (item.key)}
     <Field label={item.label}>
       <RadioGroup label={item.label}>
-        <label class="radio-input">
-          <input type="radio" name={item.key} value="yes" bind:group={d[item.key]} /> Yes
+        <label>
+          <input
+            class="radio-input"
+            type="radio"
+            name={item.key}
+            value="yes"
+            bind:group={d[item.key]}
+          /> Yes
         </label>
-        <label class="radio-input">
-          <input type="radio" name={item.key} value="no" bind:group={d[item.key]} /> No
+        <label>
+          <input
+            class="radio-input"
+            type="radio"
+            name={item.key}
+            value="no"
+            bind:group={d[item.key]}
+          /> No
         </label>
       </RadioGroup>
     </Field>
@@ -46,16 +58,18 @@
   {#if assessment.data.demographicsEthnicity.sex === 'male'}
     <Field label="Erectile dysfunction?">
       <RadioGroup label="Erectile dysfunction?">
-        <label class="radio-input">
+        <label>
           <input
+            class="radio-input"
             type="radio"
             name="hasErectileDysfunction"
             value="yes"
             bind:group={d.hasErectileDysfunction}
           /> Yes
         </label>
-        <label class="radio-input">
+        <label>
           <input
+            class="radio-input"
             type="radio"
             name="hasErectileDysfunction"
             value="no"

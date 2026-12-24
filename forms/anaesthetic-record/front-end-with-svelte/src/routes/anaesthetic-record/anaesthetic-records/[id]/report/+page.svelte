@@ -90,7 +90,7 @@
       <div class="mt-2 text-sm font-semibold">
         {result.completenessPercent}% complete — {satisfied} of {result.firedRules.length} mandatory items
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

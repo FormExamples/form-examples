@@ -8,8 +8,10 @@ page they have as little as 1.8:1 contrast, where WCAG AA asks for 4.5:1. In eac
 front-end-with-svelte/src/app.css, this uses the colours Lily's themes give for text,
 --lily-error-text and --lily-success-text, for text, borders and the step list's badges, and
 gives the badges a mark that shows in a dark theme. Hints are 75% of the reading colour, not
-62%, which was too pale in 22 of the 74 themes. The Svelte counterpart of
-bin/html-error-message-contrast-fix. --check is the CI drift detector.
+62%, which was too pale in 22 of the 74 themes, and so is text that Tailwind would make 60%
+of the reading colour or less. Text in the .svelte files is never faded with an opacity
+class, which made the small print on a report's coloured panels too pale. The Svelte
+counterpart of bin/html-error-message-contrast-fix. --check is the CI drift detector.
 """
 
 import argparse
@@ -28,6 +30,17 @@ TOKENS = f"""  --color-danger: var(--lily-error-text, {readable('error')});
   --color-success-text: var(--lily-success-text, {readable('success')});
   --color-warning-text: {readable('warning')};
 """
+INFO = f"""
+.text-info {{
+  color: {readable('info')};
+}}
+.text-base-content\\/40,
+.text-base-content\\/50,
+.text-base-content\\/60 {{
+  color: var(--color-muted);
+}}
+"""
+FADED = re.compile(r'(?<=[\s"\'`])opacity-(?:70|75|80|90)(?: |(?=["\'`]))')
 UTILITIES = """
 /* Tailwind's text-error and its like use a fill colour, too pale for text. */
 .text-error,
@@ -52,7 +65,15 @@ def fix(css):
         lambda m: m[1] + ("danger" if "error" in m[0] else "success-text") + m[2] + "var(--color-surface);",
         css,
     )
-    return css if ".hover\\:text-error:hover" in css else css.rstrip("\n") + "\n" + UTILITIES
+    if ".hover\\:text-error:hover" not in css:
+        css = css.rstrip("\n") + "\n" + UTILITIES
+    return css if "\n.text-info {" in css else css.rstrip("\n") + "\n" + INFO
+
+
+def unfade(markup):
+    """Drop opacity classes from text, and white text from primary panels, whose own text colour is readable."""
+    markup = FADED.sub("", markup).replace("border-primary bg-primary p-6 text-white", "border-primary bg-primary p-6 text-primary-content")
+    return re.sub(r'(class="[^"\n]*?) +"', r'\1"', markup).replace(' class=""', "")
 
 
 def main():
@@ -66,12 +87,17 @@ def main():
     slugs = args.slugs or sorted(p.parent.name for p in FORMS.glob("*/front-end-with-svelte"))
     found = []
     for slug in slugs:
-        path = FORMS / slug / "front-end-with-svelte/src/app.css"
-        css = path.read_text()
-        if fix(css) != css:
+        src = FORMS / slug / "front-end-with-svelte/src"
+        changed = False
+        for path in [src / "app.css", *src.rglob("*.svelte")]:
+            before = path.read_text()
+            after = fix(before) if path.name == "app.css" else unfade(before)
+            if after != before:
+                changed = True
+                if not args.check:
+                    path.write_text(after)
+        if changed:
             found.append(slug)
-            if not args.check:
-                path.write_text(fix(css))
     print("\n".join(found[:40] if args.check else []))
     print(f"svelte-semantic-text-contrast: {len(found)} {'left' if args.check else 'changed'} in {len(slugs)} form(s)")
     return 1 if args.check and found else 0

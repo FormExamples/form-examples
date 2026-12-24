@@ -113,6 +113,7 @@
             class="rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
           />
           <select
+            aria-label="Severity"
             bind:value={allergy.severity}
             class="rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
           >

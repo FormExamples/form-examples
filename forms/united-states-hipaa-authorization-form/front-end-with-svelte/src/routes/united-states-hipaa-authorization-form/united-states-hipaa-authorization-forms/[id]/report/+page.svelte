@@ -85,7 +85,7 @@
           result.completenessStatus
         )})
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.validatedAt).toLocaleString()} · engine v{result.validatorVersion}
       </div>
     </div>
@@ -109,7 +109,7 @@
               <div>
                 <span class="font-medium">{rule.ruleId}:</span>
                 {rule.description}
-                <em class="opacity-75">({rule.citation})</em>
+                <em>({rule.citation})</em>
               </div>
             </div>
           {/each}

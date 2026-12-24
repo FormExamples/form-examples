@@ -13,11 +13,11 @@
     assessment.data.maternalDemographics.bmi = calculateBMI(d.weight, d.height);
   });
 
-  // Auto-derive age at booking from the date of birth (mirrors the HTML form).
-  $effect(() => {
+  // Work out the age only when the date of birth changes, so an age typed over it stays.
+  function setAge() {
     const age = calculateAge(d.dateOfBirth);
-    if (age != null) assessment.data.maternalDemographics.ageAtBooking = age;
-  });
+    if (age != null) d.ageAtBooking = age;
+  }
 
   const ethnicityOptions = [
     { value: 'white-british', label: 'White - British' },
@@ -56,7 +56,13 @@
 
   <div class="field-grid">
     <Field label="Date of Birth" required inputId="dob">
-      <DateInput id="dob" label="Date of Birth" required bind:value={d.dateOfBirth} />
+      <DateInput
+        id="dob"
+        label="Date of Birth"
+        required
+        bind:value={d.dateOfBirth}
+        onchange={setAge}
+      />
     </Field>
     <Field
       label="Age at booking (years)"

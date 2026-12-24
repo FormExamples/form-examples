@@ -78,7 +78,7 @@
       </span>
     </div>
     {#if data.grade.overrideComplexity}
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Clinician override (computed: {complexityLabel(result.complexity)})
       </div>
     {/if}
@@ -140,7 +140,7 @@
     <div class="mb-6 rounded-xl border border-error/40 bg-base-100 p-6">
       <h2 class="mb-4 text-lg font-bold text-error">Safety flags for the prescriber</h2>
       <div class="space-y-2">
-        {#each result.additionalFlags as flag (flag.flagId)}
+        {#each result.additionalFlags as flag, index (index)}
           <div class="flex items-start gap-3 rounded-lg border p-3 {priorityColor(flag.priority)}">
             <span
               class="mt-0.5 rounded px-2 py-0.5 text-xs font-bold uppercase {priorityColor(
@@ -152,7 +152,7 @@
             <div>
               <span class="font-medium">{flag.category} ({flag.eye}):</span>
               {flag.description}
-              <div class="text-xs italic opacity-80">{flag.suggestedAction}</div>
+              <div class="text-xs italic">{flag.suggestedAction}</div>
             </div>
           </div>
         {/each}
@@ -173,7 +173,7 @@
           </tr>
         </thead>
         <tbody>
-          {#each result.firedRules as rule (rule.ruleId)}
+          {#each result.firedRules as rule, index (index)}
             <tr class="border-b border-base-300">
               <td class="py-2 pr-4 font-mono text-xs text-base-content/60">{rule.ruleId}</td>
               <td class="py-2 pr-4">{rule.instrument}</td>

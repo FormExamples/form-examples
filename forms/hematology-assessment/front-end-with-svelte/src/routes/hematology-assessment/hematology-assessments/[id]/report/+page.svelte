@@ -91,7 +91,7 @@
         Based on {result.answeredCount} laboratory results only. Read it with the flags.
         {#if result.missingItems.length > 0}Not entered: {result.missingItems.join(', ')}.{/if}
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

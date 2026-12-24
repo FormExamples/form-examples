@@ -78,7 +78,7 @@
     <div class="mb-6 rounded-xl border-2 p-6 text-center {gradeColor(result.overallGrade)}">
       <div class="text-5xl font-bold">{result.overallGrade || '—'}</div>
       <div class="mt-1 text-xl font-semibold">{gradeLabel(result.overallGrade)}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         OOCG Overall Grade — Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

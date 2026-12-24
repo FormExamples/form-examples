@@ -23,44 +23,6 @@
     return val === null ? '' : String(val);
   }
 
-  let sittingBalance = $state(fromTinettiScore(b.sittingBalance));
-  let risesFromChair = $state(fromTinettiScore(b.risesFromChair));
-  let attemptingToRise = $state(fromTinettiScore(b.attemptingToRise));
-  let immediateStandingBalance = $state(fromTinettiScore(b.immediateStandingBalance));
-  let standingBalance = $state(fromTinettiScore(b.standingBalance));
-  let nudgedBalance = $state(fromTinettiScore(b.nudgedBalance));
-  let eyesClosed = $state(fromTinettiScore(b.eyesClosed));
-  let turning360 = $state(fromTinettiScore(b.turning360));
-  let sittingDown = $state(fromTinettiScore(b.sittingDown));
-
-  $effect(() => {
-    b.sittingBalance = toTinettiScore(sittingBalance);
-  });
-  $effect(() => {
-    b.risesFromChair = toTinettiScore(risesFromChair);
-  });
-  $effect(() => {
-    b.attemptingToRise = toTinettiScore(attemptingToRise);
-  });
-  $effect(() => {
-    b.immediateStandingBalance = toTinettiScore(immediateStandingBalance);
-  });
-  $effect(() => {
-    b.standingBalance = toTinettiScore(standingBalance);
-  });
-  $effect(() => {
-    b.nudgedBalance = toTinettiScore(nudgedBalance);
-  });
-  $effect(() => {
-    b.eyesClosed = toTinettiScore(eyesClosed);
-  });
-  $effect(() => {
-    b.turning360 = toTinettiScore(turning360);
-  });
-  $effect(() => {
-    b.sittingDown = toTinettiScore(sittingDown);
-  });
-
   const items: {
     name: string;
     label: string;
@@ -133,27 +95,13 @@
     }
   ];
 
+  // Read and write the store itself: a local copy would show a restored draft as
+  // blank, then overwrite it.
   function setValue(binding: (typeof items)[number]['binding'], v: string) {
-    if (binding === 'sittingBalance') sittingBalance = v;
-    else if (binding === 'risesFromChair') risesFromChair = v;
-    else if (binding === 'attemptingToRise') attemptingToRise = v;
-    else if (binding === 'immediateStandingBalance') immediateStandingBalance = v;
-    else if (binding === 'standingBalance') standingBalance = v;
-    else if (binding === 'nudgedBalance') nudgedBalance = v;
-    else if (binding === 'eyesClosed') eyesClosed = v;
-    else if (binding === 'turning360') turning360 = v;
-    else if (binding === 'sittingDown') sittingDown = v;
+    b[binding] = toTinettiScore(v);
   }
   function getValue(binding: (typeof items)[number]['binding']): string {
-    if (binding === 'sittingBalance') return sittingBalance;
-    if (binding === 'risesFromChair') return risesFromChair;
-    if (binding === 'attemptingToRise') return attemptingToRise;
-    if (binding === 'immediateStandingBalance') return immediateStandingBalance;
-    if (binding === 'standingBalance') return standingBalance;
-    if (binding === 'nudgedBalance') return nudgedBalance;
-    if (binding === 'eyesClosed') return eyesClosed;
-    if (binding === 'turning360') return turning360;
-    return sittingDown;
+    return fromTinettiScore(b[binding]);
   }
 </script>
 

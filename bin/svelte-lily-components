@@ -18,9 +18,12 @@ Three things the copies did are kept where the component is used:
 
 A <fieldset class="fieldset"> written by hand with a plain legend becomes Lily's Fieldset.
 Every Lily TextAreaInput also gets autoResize, so a long note is not hidden in a small box.
+The classes radio-input and checkbox-input go on the <input>, never on the <label> around it:
+the theme makes whatever has them the size of a tick box, so the label's words spill out.
 
---check lists each copy that Lily's component could replace , each hand-written
-fieldset and each TextAreaInput without autoResize, and exits 1 if there are any.
+--check lists each copy that Lily's component could replace, each hand-written fieldset,
+each TextAreaInput without autoResize and each label with an input's class, and exits 1 if
+there are any.
 """
 
 import argparse
@@ -45,6 +48,10 @@ STEP = re.compile(r"(<StepListItem\b(?:=>|[^>])*?\s)current=(\{[^}]*\})")
 AREA = re.compile(r"<TextAreaInput\b(?!(?:=>|[^>])*\bautoResize\b)")
 LILY_AREA = re.compile(r"import (?:\{[^}]*\bTextAreaInput\b[^}]*\}|TextAreaInput) from '@lilydesignsystem/")
 
+
+LABEL = re.compile(
+    r'<label((?:\s(?!class=)[^>]*?)?)\s*class="((?:radio|checkbox)-input)"((?:[^>{]|\{[^}]*\})*>)(.*?</label>)', re.S
+)
 
 RAW = re.compile(
     r'^( *)<fieldset class="fieldset">\n *<legend class="fieldset-legend">([^<{"]*)</legend>\n(.*?)^\1</fieldset>',
@@ -81,6 +88,26 @@ def grow(app, check):
     return found
 
 
+def place(app, check):
+    """Moves radio-input and checkbox-input from a label to the input in it; returns what it found."""
+    found = []
+    for path in app.glob("src/**/*.svelte"):
+        text = path.read_text()
+        if not LABEL.search(text):
+            continue
+        found.append(f"{path.relative_to(FORMS)}: a label has an input's class")
+        if not check:
+
+            def move(match):
+                before, name, after, body = match.groups()
+                return f"<label{before}{after}" + re.sub(
+                    r"<input(?=\s)(?![^>]*\sclass=)", f'<input class="{name}"', body, count=1
+                )
+
+            path.write_text(LABEL.sub(move, text))
+    return found
+
+
 def is_copy(name, text):
     text = COMMENTS.sub("", text)
     names = re.search(r"let \{(.*?)\n?\s*\.\.\.\w+\s*\}", text, re.S)
@@ -94,7 +121,7 @@ def run(slug, check):
     app = FORMS / slug / "front-end-with-svelte"
     ui = app / "src/lib/components/ui"
     names = [n for n in PROPS if (ui / f"{n}.svelte").exists() and is_copy(n, (ui / f"{n}.svelte").read_text())]
-    grown = group(app, check) + grow(app, check)
+    grown = group(app, check) + grow(app, check) + place(app, check)
     if check or not names:
         return grown + [f"{slug}: {name}.svelte is a copy of Lily's" for name in names]
     for path in app.glob("src/**/*.svelte"):

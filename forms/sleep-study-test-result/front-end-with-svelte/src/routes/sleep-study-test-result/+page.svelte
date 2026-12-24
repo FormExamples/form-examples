@@ -9,7 +9,7 @@
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/sleep-study-test-result/report"
-      class="group rounded-lg border border-primary bg-primary p-6 text-white shadow-sm transition hover:opacity-90"
+      class="group rounded-lg border border-primary bg-primary p-6 text-primary-content shadow-sm transition hover:opacity-90"
     >
       <h2 class="text-lg font-semibold">New report</h2>
       <p class="mt-2 text-sm text-white/80">

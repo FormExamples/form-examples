@@ -201,4 +201,5 @@ separate, later work.
   domain path under `/api/<slug>/`.
 - `bin/test-axum-routes`, and the crate's `cargo test`.
 - A check that `front-end-with-svelte/src/routes/` contains only `<slug>/`
-  and SvelteKit root files.
+  and SvelteKit root files, and that every link and `goto()` to a path of the
+  site stays under `/<slug>/`.

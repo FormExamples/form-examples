@@ -82,7 +82,7 @@
         Mandatory {result.mandatorySatisfied} of {result.mandatoryTotal} · Optional {result.optionalSatisfied}
         of {result.optionalTotal}
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
@@ -194,7 +194,7 @@
       <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
         <h2 class="mb-4 text-lg font-bold text-base-content">Diagnoses</h2>
         <ul class="list-disc space-y-1 pl-5 text-sm text-base-content/80">
-          {#each data.diagnoses.diagnoses as dx (dx.description + dx.icd10)}
+          {#each data.diagnoses.diagnoses as dx, index (index)}
             <li>
               <strong>{dx.type === 'primary' ? 'Primary' : 'Secondary'}:</strong>
               {dx.description}{#if dx.icd10}
@@ -210,7 +210,7 @@
       <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
         <h2 class="mb-4 text-lg font-bold text-base-content">Discharge medications</h2>
         <ul class="list-disc space-y-1 pl-5 text-sm text-base-content/80">
-          {#each data.dischargeMedications.medications as med (med.name + med.dose)}
+          {#each data.dischargeMedications.medications as med, index (index)}
             <li>
               <strong>{med.name}</strong>
               {med.dose}

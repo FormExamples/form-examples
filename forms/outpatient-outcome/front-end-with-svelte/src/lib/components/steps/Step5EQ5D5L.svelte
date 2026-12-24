@@ -49,7 +49,7 @@
         <select
           id="beforeMobility"
           class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-          value={d.beforeMobility ?? ''}
+          value={String(d.beforeMobility ?? '')}
           onchange={(e) => {
             d.beforeMobility = parseLevel((e.target as HTMLSelectElement).value);
           }}
@@ -64,7 +64,7 @@
         <select
           id="afterMobility"
           class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-          value={d.afterMobility ?? ''}
+          value={String(d.afterMobility ?? '')}
           onchange={(e) => {
             d.afterMobility = parseLevel((e.target as HTMLSelectElement).value);
           }}
@@ -89,7 +89,7 @@
         <select
           id="beforeSelfCare"
           class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-          value={d.beforeSelfCare ?? ''}
+          value={String(d.beforeSelfCare ?? '')}
           onchange={(e) => {
             d.beforeSelfCare = parseLevel((e.target as HTMLSelectElement).value);
           }}
@@ -104,7 +104,7 @@
         <select
           id="afterSelfCare"
           class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-          value={d.afterSelfCare ?? ''}
+          value={String(d.afterSelfCare ?? '')}
           onchange={(e) => {
             d.afterSelfCare = parseLevel((e.target as HTMLSelectElement).value);
           }}
@@ -133,7 +133,7 @@
         <select
           id="beforeUsualActivities"
           class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-          value={d.beforeUsualActivities ?? ''}
+          value={String(d.beforeUsualActivities ?? '')}
           onchange={(e) => {
             d.beforeUsualActivities = parseLevel((e.target as HTMLSelectElement).value);
           }}
@@ -151,7 +151,7 @@
         <select
           id="afterUsualActivities"
           class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-          value={d.afterUsualActivities ?? ''}
+          value={String(d.afterUsualActivities ?? '')}
           onchange={(e) => {
             d.afterUsualActivities = parseLevel((e.target as HTMLSelectElement).value);
           }}
@@ -179,7 +179,7 @@
         <select
           id="beforePainDiscomfort"
           class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-          value={d.beforePainDiscomfort ?? ''}
+          value={String(d.beforePainDiscomfort ?? '')}
           onchange={(e) => {
             d.beforePainDiscomfort = parseLevel((e.target as HTMLSelectElement).value);
           }}
@@ -197,7 +197,7 @@
         <select
           id="afterPainDiscomfort"
           class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-          value={d.afterPainDiscomfort ?? ''}
+          value={String(d.afterPainDiscomfort ?? '')}
           onchange={(e) => {
             d.afterPainDiscomfort = parseLevel((e.target as HTMLSelectElement).value);
           }}
@@ -225,7 +225,7 @@
         <select
           id="beforeAnxietyDepression"
           class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-          value={d.beforeAnxietyDepression ?? ''}
+          value={String(d.beforeAnxietyDepression ?? '')}
           onchange={(e) => {
             d.beforeAnxietyDepression = parseLevel((e.target as HTMLSelectElement).value);
           }}
@@ -243,7 +243,7 @@
         <select
           id="afterAnxietyDepression"
           class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-          value={d.afterAnxietyDepression ?? ''}
+          value={String(d.afterAnxietyDepression ?? '')}
           onchange={(e) => {
             d.afterAnxietyDepression = parseLevel((e.target as HTMLSelectElement).value);
           }}

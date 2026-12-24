@@ -83,11 +83,11 @@
             {albuminuriaCategoryLabel(result.albuminuriaCategory)}
           </span>{/if}
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         {result.egfr != null ? `eGFR ${result.egfr} mL/min/1.73 m²` : 'eGFR unavailable'} —
         {result.acr != null ? `ACR ${result.acr} mg/mmol` : 'ACR unavailable'}
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

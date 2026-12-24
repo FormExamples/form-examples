@@ -4,12 +4,14 @@
     value = $bindable(''),
     placeholder = '',
     type = 'text',
-    id = undefined
+    id = undefined,
+    label
   }: {
     value: string;
     placeholder?: string;
     type?: 'text' | 'email' | 'tel';
     id?: string;
+    label: string;
   } = $props();
 
   const inputClass = $derived.by(() => {
@@ -24,4 +26,4 @@
   });
 </script>
 
-<input {type} {id} {placeholder} bind:value class={inputClass} />
+<input {type} {id} {placeholder} aria-label={label} bind:value class={inputClass} />

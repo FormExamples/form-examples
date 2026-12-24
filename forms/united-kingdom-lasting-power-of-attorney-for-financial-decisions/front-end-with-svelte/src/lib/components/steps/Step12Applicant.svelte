@@ -2,69 +2,48 @@
   import { store } from '#lib/stores/lpa.svelte.js';
   import RadioGroup from '#lib/components/ui/RadioGroup.svelte';
 
-  // Track per-attorney "applicant" selection in local state, then keep
-  // the canonical list of applicant signatures in sync with the LPA's
-  // `signatures` array (section 15 is the registration signature).
-  let selectedAttorneyIds = $state<string[]>([]);
+  // Each applicant has a signature record in the LPA's `signatures` array (section
+  // 15 is the registration signature), so the attorneys applying are the ones with
+  // a record there. The donor's own record, made in step 15, is not one of them.
+  type Signature = (typeof store.data.signatures)[number];
+  const isApplicant = (s: Signature) => s.role === 'applicant' && s.lp1fSection === 15;
+  const isDonor = (s: Signature) => s.signatoryPersonId === store.data.donor.id;
 
-  // Pre-populate the local selection from any existing applicant signatures.
+  const selectedAttorneyIds = $derived(
+    store.data.signatures
+      .filter((s) => isApplicant(s) && !isDonor(s))
+      .map((s) => s.signatoryPersonId)
+  );
+
+  // When the kind of applicant changes, drop the records of the other kind. The
+  // donor's record must stay while the donor applies: step 15 would only make it again.
   $effect(() => {
     const kind = store.data.registrationApplication.applicantKind;
-    if (kind === 'attorneys') {
-      const existing = store.data.signatures
-        .filter((s) => s.role === 'applicant' && s.lp1fSection === 15)
-        .map((s) => s.signatoryPersonId);
-      // Only seed once if our local state is empty.
-      if (selectedAttorneyIds.length === 0 && existing.length > 0) {
-        selectedAttorneyIds = existing;
-      }
-    } else {
-      // Clear out any stray applicant signatures if the donor is applying.
-      const hasStrayApplicant = store.data.signatures.some(
-        (s) => s.role === 'applicant' && s.lp1fSection === 15
-      );
-      if (hasStrayApplicant) {
-        store.data.signatures = store.data.signatures.filter(
-          (s) => !(s.role === 'applicant' && s.lp1fSection === 15)
-        );
-      }
-      if (selectedAttorneyIds.length > 0) selectedAttorneyIds = [];
+    const fits = (s: Signature) =>
+      !isApplicant(s) || (isDonor(s) ? kind === 'donor' : kind === 'attorneys');
+    if (!store.data.signatures.every(fits)) {
+      store.data.signatures = store.data.signatures.filter(fits);
     }
   });
 
+  // The record exists from now on; it is signed and dated in step 15.
   function toggleAttorney(personId: string, checked: boolean) {
-    if (checked) {
-      if (!selectedAttorneyIds.includes(personId)) {
-        selectedAttorneyIds = [...selectedAttorneyIds, personId];
-      }
-    } else {
-      selectedAttorneyIds = selectedAttorneyIds.filter((id) => id !== personId);
-    }
-    // Keep applicant signature placeholders in sync; signatures get filled
-    // in step 15 (signature blob + date) but the records exist now.
-    const wantedIds = new Set(selectedAttorneyIds);
-    // Drop any applicant signatures whose attorney is no longer selected.
-    store.data.signatures = store.data.signatures.filter(
-      (s) => !(s.role === 'applicant' && s.lp1fSection === 15) || wantedIds.has(s.signatoryPersonId)
-    );
-    // Add placeholders for newly selected attorneys.
-    for (const id of selectedAttorneyIds) {
-      const exists = store.data.signatures.some(
-        (s) => s.role === 'applicant' && s.lp1fSection === 15 && s.signatoryPersonId === id
+    if (!checked) {
+      store.data.signatures = store.data.signatures.filter(
+        (s) => !(isApplicant(s) && s.signatoryPersonId === personId)
       );
-      if (!exists) {
-        store.data.signatures.push({
-          id: `sig-applicant-${id}`,
-          signatoryPersonId: id,
-          role: 'applicant',
-          lp1fSection: 15,
-          signatureBlobPath: '',
-          signedOn: '',
-          signedOnBehalfFullName: '',
-          isWitnessed: false,
-          witness: null
-        });
-      }
+    } else if (!selectedAttorneyIds.includes(personId)) {
+      store.data.signatures.push({
+        id: `sig-applicant-${personId}`,
+        signatoryPersonId: personId,
+        role: 'applicant',
+        lp1fSection: 15,
+        signatureBlobPath: '',
+        signedOn: '',
+        signedOnBehalfFullName: '',
+        isWitnessed: false,
+        witness: null
+      });
     }
   }
 

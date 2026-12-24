@@ -49,7 +49,7 @@
           </span>
           <span class="font-medium">{flag.category}:</span>
           <span>{flag.description}</span>
-          <span class="w-full text-sm opacity-80">{flag.suggestedAction}</span>
+          <span class="w-full text-sm">{flag.suggestedAction}</span>
         </li>
       {/each}
     </ul>

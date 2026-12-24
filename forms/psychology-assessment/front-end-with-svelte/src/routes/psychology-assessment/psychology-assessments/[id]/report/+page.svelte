@@ -100,7 +100,7 @@
           <div class="text-sm font-semibold uppercase tracking-wide">{subscaleLabel(name)}</div>
           <div class="mt-2 text-3xl font-bold">{score.scaled ?? '-'}</div>
           <div class="mt-1 text-sm font-medium">{severityDisplay(score)}</div>
-          <div class="mt-1 text-xs opacity-75">{score.answered}/7 items answered</div>
+          <div class="mt-1 text-xs">{score.answered}/7 items answered</div>
         </div>
       {/each}
     </div>

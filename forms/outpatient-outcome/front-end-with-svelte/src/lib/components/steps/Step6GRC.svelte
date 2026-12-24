@@ -15,16 +15,17 @@
     { value: '3', label: '+3 — Very much better' }
   ];
 
-  let grcString = $state(d.globalRatingOfChange !== null ? String(d.globalRatingOfChange) : '');
-
-  $effect(() => {
-    if (grcString === '') {
-      assessment.data.promGrc.globalRatingOfChange = null;
-    } else {
-      assessment.data.promGrc.globalRatingOfChange = parseInt(grcString) as
-        -3 | -2 | -1 | 0 | 1 | 2 | 3;
+  // A <select> holds a string and the model a number. These read and write the
+  // store itself: a local copy would show a restored draft as blank, then overwrite it.
+  const selected = {
+    get change() {
+      return d.globalRatingOfChange === null ? '' : String(d.globalRatingOfChange);
+    },
+    set change(value) {
+      d.globalRatingOfChange =
+        value === '' ? null : (Number(value) as -3 | -2 | -1 | 0 | 1 | 2 | 3);
     }
-  });
+  };
 </script>
 
 <Fieldset
@@ -38,7 +39,7 @@
     <select
       id="grc"
       name="grc"
-      bind:value={grcString}
+      bind:value={selected.change}
       class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm shadow-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
     >
       <option value="">-- Select --</option>

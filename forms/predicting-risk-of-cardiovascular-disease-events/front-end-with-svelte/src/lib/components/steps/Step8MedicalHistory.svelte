@@ -12,11 +12,23 @@
 
   <Field label="Has known cardiovascular disease?" required>
     <RadioGroup label="Has known cardiovascular disease?">
-      <label class="radio-input">
-        <input type="radio" name="hasKnownCvd" value="yes" bind:group={mh.hasKnownCvd} /> Yes
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="hasKnownCvd"
+          value="yes"
+          bind:group={mh.hasKnownCvd}
+        /> Yes
       </label>
-      <label class="radio-input">
-        <input type="radio" name="hasKnownCvd" value="no" bind:group={mh.hasKnownCvd} /> No
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="hasKnownCvd"
+          value="no"
+          bind:group={mh.hasKnownCvd}
+        /> No
       </label>
     </RadioGroup>
   </Field>
@@ -24,46 +36,84 @@
   {#if mh.hasKnownCvd === 'yes'}
     <Field label="Previous myocardial infarction (MI)?">
       <RadioGroup label="Previous myocardial infarction (MI)?">
-        <label class="radio-input">
-          <input type="radio" name="previousMi" value="yes" bind:group={mh.previousMi} /> Yes
+        <label>
+          <input
+            class="radio-input"
+            type="radio"
+            name="previousMi"
+            value="yes"
+            bind:group={mh.previousMi}
+          /> Yes
         </label>
-        <label class="radio-input">
-          <input type="radio" name="previousMi" value="no" bind:group={mh.previousMi} /> No
+        <label>
+          <input
+            class="radio-input"
+            type="radio"
+            name="previousMi"
+            value="no"
+            bind:group={mh.previousMi}
+          /> No
         </label>
       </RadioGroup>
     </Field>
     <Field label="Previous stroke?">
       <RadioGroup label="Previous stroke?">
-        <label class="radio-input">
-          <input type="radio" name="previousStroke" value="yes" bind:group={mh.previousStroke} /> Yes
+        <label>
+          <input
+            class="radio-input"
+            type="radio"
+            name="previousStroke"
+            value="yes"
+            bind:group={mh.previousStroke}
+          /> Yes
         </label>
-        <label class="radio-input">
-          <input type="radio" name="previousStroke" value="no" bind:group={mh.previousStroke} /> No
+        <label>
+          <input
+            class="radio-input"
+            type="radio"
+            name="previousStroke"
+            value="no"
+            bind:group={mh.previousStroke}
+          /> No
         </label>
       </RadioGroup>
     </Field>
     <Field label="Heart failure?">
       <RadioGroup label="Heart failure?">
-        <label class="radio-input">
-          <input type="radio" name="heartFailure" value="yes" bind:group={mh.heartFailure} /> Yes
+        <label>
+          <input
+            class="radio-input"
+            type="radio"
+            name="heartFailure"
+            value="yes"
+            bind:group={mh.heartFailure}
+          /> Yes
         </label>
-        <label class="radio-input">
-          <input type="radio" name="heartFailure" value="no" bind:group={mh.heartFailure} /> No
+        <label>
+          <input
+            class="radio-input"
+            type="radio"
+            name="heartFailure"
+            value="no"
+            bind:group={mh.heartFailure}
+          /> No
         </label>
       </RadioGroup>
     </Field>
     <Field label="Peripheral arterial disease?">
       <RadioGroup label="Peripheral arterial disease?">
-        <label class="radio-input">
+        <label>
           <input
+            class="radio-input"
             type="radio"
             name="peripheralArterialDisease"
             value="yes"
             bind:group={mh.peripheralArterialDisease}
           /> Yes
         </label>
-        <label class="radio-input">
+        <label>
           <input
+            class="radio-input"
             type="radio"
             name="peripheralArterialDisease"
             value="no"
@@ -76,16 +126,18 @@
 
   <Field label="Atrial fibrillation?">
     <RadioGroup label="Atrial fibrillation?">
-      <label class="radio-input">
+      <label>
         <input
+          class="radio-input"
           type="radio"
           name="atrialFibrillation"
           value="yes"
           bind:group={mh.atrialFibrillation}
         /> Yes
       </label>
-      <label class="radio-input">
+      <label>
         <input
+          class="radio-input"
           type="radio"
           name="atrialFibrillation"
           value="no"
@@ -97,11 +149,23 @@
 
   <Field label="Family history of premature CVD?">
     <RadioGroup label="Family history of premature CVD?">
-      <label class="radio-input">
-        <input type="radio" name="familyCvdHistory" value="yes" bind:group={mh.familyCvdHistory} /> Yes
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="familyCvdHistory"
+          value="yes"
+          bind:group={mh.familyCvdHistory}
+        /> Yes
       </label>
-      <label class="radio-input">
-        <input type="radio" name="familyCvdHistory" value="no" bind:group={mh.familyCvdHistory} /> No
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="familyCvdHistory"
+          value="no"
+          bind:group={mh.familyCvdHistory}
+        /> No
       </label>
     </RadioGroup>
   </Field>

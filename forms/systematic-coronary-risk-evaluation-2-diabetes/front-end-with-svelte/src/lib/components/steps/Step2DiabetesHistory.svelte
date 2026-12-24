@@ -59,11 +59,23 @@
     </Field>
     <Field label="HbA1c unit">
       <RadioGroup label="HbA1c unit">
-        <label class="radio-input">
-          <input type="radio" name="hba1cUnit" value="mmolMol" bind:group={d.hba1cUnit} /> mmol/mol
+        <label>
+          <input
+            class="radio-input"
+            type="radio"
+            name="hba1cUnit"
+            value="mmolMol"
+            bind:group={d.hba1cUnit}
+          /> mmol/mol
         </label>
-        <label class="radio-input">
-          <input type="radio" name="hba1cUnit" value="percent" bind:group={d.hba1cUnit} /> %
+        <label>
+          <input
+            class="radio-input"
+            type="radio"
+            name="hba1cUnit"
+            value="percent"
+            bind:group={d.hba1cUnit}
+          /> %
         </label>
       </RadioGroup>
     </Field>

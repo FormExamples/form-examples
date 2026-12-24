@@ -90,12 +90,12 @@
     <div class="mb-6 rounded-xl border-2 p-6 text-center {bmiCategoryColor(result.bmiCategory)}">
       <div class="text-3xl font-bold">{formatBmi(result.bmi)}</div>
       <div class="mt-2 text-sm font-semibold">{bmiCategoryLabel(result.bmiCategory)}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         BSA (Mosteller) {formatBsa(result.bsaMosteller)} · BSA (Du Bois) {formatBsa(
           result.bsaDuBois
         )}
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

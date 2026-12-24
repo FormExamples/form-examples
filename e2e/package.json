@@ -10,7 +10,7 @@
   "scripts": {
     "test": "playwright test",
     "test:html": "playwright test html-smoke",
-    "test:svelte": "playwright test svelte-smoke",
+    "test:svelte": "node svelte-sweep.mjs",
     "report": "playwright show-report"
   },
   "devDependencies": {

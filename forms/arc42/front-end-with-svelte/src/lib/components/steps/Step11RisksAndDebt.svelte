@@ -21,7 +21,7 @@
   >
     {#snippet children(r, _i)}
       <div class="grid grid-cols-2 gap-2 mb-1">
-        <select class="border rounded px-2 py-1" bind:value={r.kind}>
+        <select class="border rounded px-2 py-1" aria-label="Kind" bind:value={r.kind}>
           <option value="">Kind —</option>
           <option value="risk">Risk</option>
           <option value="technical-debt">Technical debt</option>
@@ -32,13 +32,17 @@
           class="border rounded px-2 py-1"
           bind:value={r.name}
         />
-        <select class="border rounded px-2 py-1" bind:value={r.probability}>
+        <select
+          class="border rounded px-2 py-1"
+          aria-label="Probability"
+          bind:value={r.probability}
+        >
           <option value="">Probability —</option>
           <option value="high">High</option>
           <option value="medium">Medium</option>
           <option value="low">Low</option>
         </select>
-        <select class="border rounded px-2 py-1" bind:value={r.impact}>
+        <select class="border rounded px-2 py-1" aria-label="Impact" bind:value={r.impact}>
           <option value="">Impact —</option>
           <option value="high">High</option>
           <option value="medium">Medium</option>

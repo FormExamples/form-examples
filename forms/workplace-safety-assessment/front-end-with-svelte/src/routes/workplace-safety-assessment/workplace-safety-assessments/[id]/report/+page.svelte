@@ -76,7 +76,7 @@
     <div class="mb-6 rounded-xl border-2 p-6 text-center {outcomeColor(result.outcome)}">
       <div class="text-3xl font-bold">{outcomeDisplay(result)}</div>
       <div class="mt-2 text-sm">{actionTimeframe(result.outcome)}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         {result.answeredCount} checklist items assessed · Generated {new Date(
           result.timestamp
         ).toLocaleString()}

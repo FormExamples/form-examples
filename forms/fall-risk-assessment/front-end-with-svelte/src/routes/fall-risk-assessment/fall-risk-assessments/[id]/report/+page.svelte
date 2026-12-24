@@ -73,7 +73,7 @@
       <div class="mt-2 text-lg font-semibold">
         {severityLabel(result.severity, result.provisional)}
       </div>
-      <div class="mt-1 text-sm opacity-75">
+      <div class="mt-1 text-sm">
         Based on {result.answeredCount} of 6 MFS items answered.
       </div>
       {#if result.criticalOverride}
@@ -81,7 +81,7 @@
           Severity escalated to Critical because of: {result.criticalReasons.join('; ')}.
         </div>
       {/if}
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
