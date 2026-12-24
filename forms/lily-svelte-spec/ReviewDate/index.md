@@ -65,7 +65,7 @@ With a locale-formatted string:
 <script lang="ts">
   import ReviewDate from "./ReviewDate.svelte";
   const iso = "2026-04-18";
-  const formatted = new Date(iso).toLocaleDateString("en-GB");
+  const formatted = new Date(iso).toLocaleDateString("en-GB", { timeZone: "UTC" });
 </script>
 
 <ReviewDate
@@ -111,14 +111,14 @@ Conditional localized output:
 ```svelte
 <script lang="ts">
   import ReviewDate from "./ReviewDate.svelte";
-  let { iso, locale }: { iso: string; locale: string } = $props();
+  let { iso = "2026-06-15", locale = "en-GB" }: { iso?: string; locale?: string } = $props();
 </script>
 
 <ReviewDate
   label="Review date"
   datetime={iso}
 >
-  {new Intl.DateTimeFormat(locale).format(new Date(iso))}
+  {new Intl.DateTimeFormat(locale, { timeZone: "UTC" }).format(new Date(iso))}
 </ReviewDate>
 ```
 

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const f = assessment.data.functionalHistory;
@@ -80,6 +80,7 @@
 
   <Field label="Recent changes in function or behaviour" inputId="recentChanges">
     <TextAreaInput
+      autoResize
       id="recentChanges"
       label="Recent changes in function or behaviour"
       rows={3}
@@ -90,6 +91,7 @@
 
   <Field label="Safety concerns" inputId="safetyConcerns">
     <TextAreaInput
+      autoResize
       id="safetyConcerns"
       label="Safety concerns"
       rows={3}
@@ -117,6 +119,7 @@
   {#if f.carersAvailable === 'yes'}
     <Field label="Carer details" inputId="carerDetails">
       <TextAreaInput
+        autoResize
         id="carerDetails"
         label="Carer details"
         rows={3}

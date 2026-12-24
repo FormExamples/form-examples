@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
@@ -41,6 +41,7 @@
 
   <Field label="Usual address" inputId="personal-address">
     <TextAreaInput
+      autoResize
       id="personal-address"
       label="Usual address"
       rows={2}
@@ -51,6 +52,7 @@
 
   <Field label="Key contact / next of kin" inputId="personal-keyContact">
     <TextAreaInput
+      autoResize
       id="personal-keyContact"
       label="Key contact / next of kin"
       rows={2}

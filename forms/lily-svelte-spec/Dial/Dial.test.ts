@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/svelte";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import Subject from "./Dial.svelte";
 
@@ -132,5 +132,45 @@ describe("Dial in right-to-left", () => {
         expect(slider.getAttribute("aria-valuenow")).toBe("50");
         await user.keyboard("{ArrowUp}");
         expect(slider.getAttribute("aria-valuenow")).toBe("51");
+    });
+});
+
+describe("Dial values and availability", () => {
+    test("decimal increments keep the original precision and consumers can veto one key", async () => {
+        const user = userEvent.setup();
+        const onkeydown = vi.fn((event: KeyboardEvent) => {
+            if (event.key === "Home") event.preventDefault();
+        });
+        render(Subject, { props: { label: "Gain", value: 0.2, step: 0.1, onkeydown } });
+        const dial = screen.getByRole("slider");
+        dial.focus();
+        await user.keyboard("{ArrowUp}{Home}");
+        expect(onkeydown).toHaveBeenCalledTimes(2);
+        expect(dial.getAttribute("aria-valuenow")).toBe("0.3");
+    });
+    test("a disabled dial cannot be re-enabled by a forwarded tab stop", async () => {
+        const { rerender } = render(Subject, {
+            props: { label: "Level", tabindex: 0, disabled: true, value: 150 },
+        });
+        const dial = screen.getByRole("slider");
+        expect(dial.tabIndex).toBe(-1);
+        expect(dial.getAttribute("aria-valuenow")).toBe("100");
+        await rerender({ disabled: false, "aria-disabled": "true" });
+        dial.dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true }));
+        expect(dial.tabIndex).toBe(-1);
+        expect(dial.getAttribute("aria-valuenow")).toBe("100");
+    });
+    test("reversed or missing numeric bounds cannot expose an impossible slider value", async () => {
+        const { rerender } = render(Subject, {
+            props: { label: "Level", min: 12, max: 5, value: 7 },
+        });
+        const dial = screen.getByRole("slider");
+        expect(dial.getAttribute("aria-valuemin")).toBe("12");
+        expect(dial.getAttribute("aria-valuemax")).toBe("12");
+        expect(dial.getAttribute("aria-valuenow")).toBe("12");
+        await rerender({ min: NaN, max: Infinity, value: NaN });
+        expect(dial.getAttribute("aria-valuemin")).toBe("0");
+        expect(dial.getAttribute("aria-valuemax")).toBe("100");
+        expect(dial.getAttribute("aria-valuenow")).toBe("0");
     });
 });

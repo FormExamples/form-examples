@@ -118,4 +118,51 @@ describe("Splitter", () => {
         expect(separator.getAttribute("aria-valuenow")).toBe("300");
         expect(separator.style.getPropertyValue("--splitter-position")).toBe("300px");
     });
+
+    test.each(["vertical", "horizontal"] as const)(
+        "a locked %s splitter reserves movement keys and leaves shortcuts and composition alone",
+        (orientation) => {
+            const onkeydown = vi.fn(),
+                onpointerdown = vi.fn(),
+                onChange = vi.fn();
+            render(Subject, {
+                props: {
+                    orientation,
+                    label: "Panels",
+                    "aria-disabled": true,
+                    onkeydown,
+                    onpointerdown,
+                    onChange,
+                },
+            });
+            const handle = screen.getByRole("separator");
+            const move = orientation === "vertical" ? "ArrowRight" : "ArrowDown";
+            const key = (key: string, init: KeyboardEventInit = {}) =>
+                !handle.dispatchEvent(
+                    new KeyboardEvent("keydown", { bubbles: true, cancelable: true, key, ...init }),
+                );
+            for (const command of [move, "Home", "End", "Enter"]) expect(key(command)).toBe(true);
+            const press = (button: number) =>
+                !handle.dispatchEvent(
+                    new MouseEvent("pointerdown", { button, bubbles: true, cancelable: true }),
+                );
+            expect(press(0)).toBe(true);
+            expect(onpointerdown).not.toHaveBeenCalled();
+            expect(press(2)).toBe(false);
+            expect(onpointerdown).toHaveBeenCalledOnce();
+            expect(onkeydown).not.toHaveBeenCalled();
+            for (const flags of [
+                { altKey: true },
+                { ctrlKey: true },
+                { metaKey: true },
+                { isComposing: true },
+                { keyCode: 229 },
+            ])
+                expect(key(move, flags)).toBe(false);
+            expect(key("Tab")).toBe(false);
+            expect(onkeydown).toHaveBeenCalledTimes(6);
+            expect(onChange).not.toHaveBeenCalled();
+            expect(handle.getAttribute("aria-valuenow")).toBe("50");
+        },
+    );
 });

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import OperationEntry from '#lib/components/ui/OperationEntry.svelte';
@@ -46,6 +46,7 @@
   {#if d.otherComplication}
     <Field label="Other complication details" inputId="otherComplicationDetails">
       <TextAreaInput
+        autoResize
         id="otherComplicationDetails"
         label="Other complication details"
         rows={2}
@@ -70,6 +71,7 @@
   {#if d.familyAnaestheticComplications === 'yes'}
     <Field label="Family anaesthetic complication details" inputId="familyAnaestheticDetails">
       <TextAreaInput
+        autoResize
         id="familyAnaestheticDetails"
         label="Family anaesthetic complication details"
         rows={2}

@@ -2,8 +2,8 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { createDefaultIntervention } from '#lib/engine/utils.js';
   import type { Intervention } from '#lib/engine/types.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import ListEditor from '#lib/components/ui/ListEditor.svelte';
 
@@ -40,6 +40,7 @@
                   Planned intervention
                 </span>
                 <TextAreaInput
+                  autoResize
                   label="Planned intervention"
                   rows={2}
                   placeholder="e.g. Assist with mobilisation twice daily using a frame"

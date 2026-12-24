@@ -39,33 +39,42 @@ A headless Svelte 5 component that renders a single `<div role="group">` element
 
 ## Usage
 
-### Currency input
+Name the input separately from the group. Include the currency in its visible label so decorative symbols can stay hidden from assistive technology.
 
 ```svelte
 <script lang="ts">
   import InputGroup from "./InputGroup.svelte";
 </script>
 
-<InputGroup label="Amount in US dollars">
+<InputGroup label="Payment">
   {#snippet prefix()}<span aria-hidden="true">$</span>{/snippet}
-  <input
-    type="number"
-    min="0"
-    step="0.01"
-  />
+  <label
+    >Amount in US dollars <input
+      type="number"
+      name="amount"
+      min="0"
+      step="0.01"
+    /></label
+  >
   {#snippet suffix()}<span aria-hidden="true">USD</span>{/snippet}
 </InputGroup>
 ```
 
-### Search input with leading icon
+### Search input with a leading icon
 
 ```svelte
-<InputGroup label="Search">
+<script lang="ts">
+  import InputGroup from "./InputGroup.svelte";
+</script>
+
+<InputGroup label="Site search">
   {#snippet prefix()}<span aria-hidden="true">🔍</span>{/snippet}
-  <input
-    type="search"
-    placeholder="Search…"
-  />
+  <label
+    >Search articles <input
+      type="search"
+      name="q"
+    /></label
+  >
 </InputGroup>
 ```
 

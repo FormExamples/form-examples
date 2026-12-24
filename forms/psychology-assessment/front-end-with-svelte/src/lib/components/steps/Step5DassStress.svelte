@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import DassItemQuestion from '#lib/components/ui/DassItemQuestion.svelte';
 
   const s = assessment.data.dassStress;

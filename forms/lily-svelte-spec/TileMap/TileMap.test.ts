@@ -200,4 +200,70 @@ describe("TileMap and modifier keys", () => {
             expect(press("ArrowRight", { [modifier]: true })).toBe(false);
         expect(press("ArrowRight")).toBe(true);
     });
+
+    test("vertical navigation picks the closest centre in the adjacent row", () => {
+        const { container } = render(Subject, {
+            label: "Map",
+            children: snippet(
+                "<button data-tile>A</button><button data-tile>B</button><button data-tile>C</button><button data-tile>D</button>",
+            ),
+        });
+        const buttons = container.querySelectorAll("button");
+        const positions = [
+            [50, 0, 20],
+            [49, 20, 90],
+            [20, 20, 80],
+            [50, 40, 20],
+        ];
+        buttons.forEach((button, index) => {
+            const [x, y, width] = positions[index];
+            button.getBoundingClientRect = () => new DOMRect(x, y, width, 20);
+        });
+        buttons[0].focus();
+        buttons[0].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+        expect(document.activeElement).toBe(buttons[2]);
+    });
+    test("navigation skips inaccessible tiles and leaves filters and composition alone", () => {
+        const { container } = render(Subject, {
+            label: "Map",
+            children: snippet(
+                '<input><button data-tile>A</button><div aria-hidden="true"><button data-tile>B</button></div><button data-tile disabled>C</button><button data-tile>D</button>',
+            ),
+        });
+        const buttons = container.querySelectorAll("button");
+        const filter = container.querySelector("input")!;
+        const move = (target: HTMLElement, isComposing = false) =>
+            target.dispatchEvent(
+                new KeyboardEvent("keydown", {
+                    key: "ArrowRight",
+                    bubbles: true,
+                    cancelable: true,
+                    isComposing,
+                }),
+            );
+        filter.focus();
+        expect(move(filter)).toBe(true);
+        buttons[0].focus();
+        expect(move(buttons[0], true)).toBe(true);
+        expect(move(buttons[0])).toBe(false);
+        expect(document.activeElement).toBe(buttons[3]);
+    });
+
+    test("an aria-disabled tile suppresses native Enter and Space without activating", () => {
+        const { container } = render(Subject, {
+            label: "Map",
+            children: snippet('<button data-tile aria-disabled="true">A</button>'),
+        });
+        const tile = container.querySelector("button")!;
+        const activate = vi.fn();
+        tile.addEventListener("tile-activate", activate);
+        tile.focus();
+        for (const key of ["Enter", " "])
+            expect(
+                tile.dispatchEvent(
+                    new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+                ),
+            ).toBe(false);
+        expect(activate).not.toHaveBeenCalled();
+    });
 });

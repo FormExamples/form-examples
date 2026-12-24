@@ -16,28 +16,48 @@ RailNav is a named navigation rail that folds to icons and expands again.
 ## Props
 
 - `label`: string (required) -- accessible name of the navigation
-- `expanded`: boolean (default: true) -- bindable. React and Solid: `expanded` with `onExpandedChange`, or `defaultExpanded`. Web Components: the `compact` attribute and a `lily-change` event. Blazor: `Expanded` with `ExpandedChanged`. Nunjucks and Alpine: see their docs
+- `expanded` — bindable boolean, default `true`.
 - `collapsible`: boolean (default: true) -- false renders no fold button, for a rail inside a `drawer`
 - `expandLabel`: string (required while collapsible) -- the fold button's text while compact
 - `collapseLabel`: string (required while collapsible) -- the fold button's text while expanded
-- `icon`: slot (optional) -- the fold button's icon, decorative
-- `children`: slot -- the list of rail links
+- `icon`: Snippet (optional) -- the fold button's icon, decorative
+- `children`: Snippet -- the list of rail links
 - `...restProps`: unknown -- additional attributes spread onto the `<nav>`
 - Delay: a revealed label shows at once and hides 100 ms after the pointer leaves; both are fixed
 
 ## Usage
 
+Provide both localized button labels when folding is available. The button appears once both have text. Bind `expanded` to respond to changes or set it from another control. Set `collapsible={false}` for a fixed rail.
+
 ```svelte
+<script lang="ts">
+  import RailNav from "./RailNav.svelte";
+  import RailLink from "../RailLink/RailLink.svelte";
+  let expanded = $state(true);
+</script>
+
 <RailNav
-  label="Main"
+  label="Workspace"
+  bind:expanded
   expandLabel="Expand navigation"
   collapseLabel="Collapse navigation"
-  bind:expanded
 >
   <ul>
-    {#each destinations as destination}
-      <li><RailLink {...destination} /></li>
-    {/each}
+    <li>
+      <RailLink
+        href="#reports"
+        label="Reports"
+        initials="Re"
+        current
+      />
+    </li>
+    <li>
+      <RailLink
+        href="#projects"
+        label="Projects"
+        initials="Pr"
+      />
+    </li>
   </ul>
 </RailNav>
 ```

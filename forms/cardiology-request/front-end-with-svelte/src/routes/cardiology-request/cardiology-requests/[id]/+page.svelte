@@ -6,10 +6,10 @@
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleReferrals } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
   import FormDataTransfer from '#lib/components/ui/FormDataTransfer.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
 
@@ -108,7 +108,7 @@
     </ErrorSummary>
   {/if}
 
-  <Form label="Cardiology request" onsubmit={submit}>
+  <Form novalidate label="Cardiology request" onsubmit={submit}>
     <Step1ReferringClinician />
     <Step2PatientIdentification />
     <Step3ReferralReason />

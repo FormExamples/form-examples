@@ -113,3 +113,58 @@ describe("Editable named by a visible label (tasks.md P85-T24)", () => {
         expect(button({ value: "", inputId: "ward" }).id).toBe("ward");
     });
 });
+
+describe("Editable in a form", () => {
+    test("a form reset discards only the draft and a cancelled reset preserves it", async () => {
+        const form = document.body.appendChild(document.createElement("form"));
+        try {
+            render(Subject, { target: form, props: { label: "Title", value: "Budget" } });
+            await fireEvent.click(screen.getByRole("button"));
+            await fireEvent.input(screen.getByRole("textbox"), { target: { value: "Forecast" } });
+            await fireEvent.keyDown(screen.getByRole("textbox"), { key: "Enter" });
+            await fireEvent.click(screen.getByRole("button"));
+            const field = screen.getByRole("textbox") as HTMLInputElement;
+            await fireEvent.input(field, { target: { value: "Draft" } });
+            form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            expect(field.value).toBe("Draft");
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            expect(field.value).toBe("Forecast");
+            await fireEvent.keyDown(field, { key: "Enter" });
+            expect(screen.getByRole("button").textContent?.trim()).toBe("Forecast");
+        } finally {
+            form.remove();
+        }
+    });
+
+    test("an enclosing disabled fieldset prevents confirmation or cancellation", async () => {
+        const group = document.body.appendChild(document.createElement("fieldset"));
+        try {
+            render(Subject, {
+                target: group,
+                props: { label: "Title", value: "Budget", editing: true },
+            });
+            const field = screen.getByRole("textbox");
+            group.disabled = true;
+            for (const key of ["Enter", "Escape"]) {
+                await fireEvent.keyDown(field, { key });
+                expect(screen.queryByRole("textbox")).toBe(field);
+            }
+            group.disabled = false;
+            await fireEvent.keyDown(field, { key: "Escape" });
+            expect(screen.queryByRole("textbox")).toBeNull();
+        } finally {
+            group.remove();
+        }
+    });
+
+    test("a cancelled button click does not enter edit mode", async () => {
+        render(Subject, { props: { label: "Title", value: "Budget" } });
+        const button = screen.getByRole("button");
+        button.addEventListener("click", (event) => event.preventDefault(), { capture: true });
+        await fireEvent.click(button);
+        expect(screen.queryByRole("textbox")).toBeNull();
+    });
+});

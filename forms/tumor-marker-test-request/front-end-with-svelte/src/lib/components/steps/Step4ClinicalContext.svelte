@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import {
     CheckboxInput,
     DateInput,
@@ -8,7 +8,7 @@
     TextInput
   } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { request } from '#lib/stores/request.svelte.js';
 
   const d = request.data.context;
@@ -40,6 +40,7 @@
 
   <Field label="Clinical details" inputId="clinicalDetails" required>
     <TextAreaInput
+      autoResize
       id="clinicalDetails"
       label="Clinical details"
       rows={3}

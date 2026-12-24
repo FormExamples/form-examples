@@ -1,56 +1,28 @@
 <script lang="ts">
+  import { required, type RecordField } from '@lilydesignsystem/svelte-record-editor';
   import type { RelativeCancer } from '#lib/engine/types.js';
+  import RecordList, { wholeNumber } from '#lib/components/ui/RecordList.svelte';
 
-  let {
-    cancers = $bindable<RelativeCancer[]>([])
-  }: {
-    cancers: RelativeCancer[];
-  } = $props();
+  let { cancers = $bindable<RelativeCancer[]>([]) }: { cancers: RelativeCancer[] } = $props();
 
-  function add() {
-    cancers = [...cancers, { type: '', ageAtDiagnosis: null }];
-  }
+  const fields: RecordField<keyof RelativeCancer>[] = [
+    {
+      key: 'type',
+      kind: 'text',
+      label: 'Cancer type',
+      hint: 'For example, Breast',
+      validate: required('Enter the cancer type')
+    },
+    {
+      key: 'ageAtDiagnosis',
+      kind: 'text',
+      label: 'Age at diagnosis',
+      validate: wholeNumber(0, 120),
+      attributes: { inputmode: 'numeric' }
+    }
+  ];
 
-  function remove(index: number) {
-    cancers = cancers.filter((_, i) => i !== index);
-  }
+  const blank: RelativeCancer = { type: '', ageAtDiagnosis: null };
 </script>
 
-<div class="mt-2 space-y-2">
-  {#each cancers as cancer, i (i)}
-    <div class="flex items-start gap-2 rounded-lg border border-base-300 bg-base-200 p-2">
-      <div class="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-2">
-        <input
-          type="text"
-          placeholder="Cancer type (e.g. Breast)"
-          bind:value={cancer.type}
-          class="text-input"
-        />
-        <input
-          type="number"
-          min="0"
-          max="120"
-          placeholder="Age at diagnosis"
-          bind:value={cancer.ageAtDiagnosis}
-          class="number-input"
-        />
-      </div>
-      <button
-        type="button"
-        onclick={() => remove(i)}
-        class="mt-1 text-error"
-        aria-label="Remove cancer"
-      >
-        &times;
-      </button>
-    </div>
-  {/each}
-
-  <button
-    type="button"
-    onclick={add}
-    class="rounded-lg border-2 border-dashed border-base-300 px-3 py-1.5 text-sm text-base-content/70 transition-colors hover:border-primary hover:text-primary"
-  >
-    + Add cancer to this relative
-  </button>
-</div>
+<RecordList bind:records={cancers} {fields} {blank} noun="cancer to this relative" />

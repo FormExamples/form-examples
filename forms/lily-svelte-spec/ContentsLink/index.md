@@ -6,14 +6,34 @@ One table of contents link.
 
 See [components/contents-link/index.md](../../../components/contents-link/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
 
-## Svelte usage
+## Usage
+
+Pass the number remaining as `count` and the translated progress text as `countLabel`. The visible text also names the link. Setting `count` to zero adds `data-complete`.
 
 ```svelte
 <script lang="ts">
   import ContentsLink from "./ContentsLink.svelte";
+  import ContentsList from "../ContentsList/ContentsList.svelte";
+  import ContentsListItem from "../ContentsListItem/ContentsListItem.svelte";
+  let remaining = $state(1);
 </script>
 
-<ContentsLink />
+<ContentsList>
+  <ContentsListItem>
+    <ContentsLink
+      href="/application/details"
+      count={remaining}
+      countLabel={remaining ? "1 to do" : "Complete"}>Personal details</ContentsLink
+    >
+  </ContentsListItem>
+</ContentsList>
+<label
+  ><input
+    type="checkbox"
+    checked={remaining === 0}
+    onchange={(event) => (remaining = event.currentTarget.checked ? 0 : 1)}
+  /> Details confirmed</label
+>
 ```
 
 ## Files

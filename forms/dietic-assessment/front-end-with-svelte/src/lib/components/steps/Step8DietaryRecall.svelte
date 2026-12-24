@@ -1,9 +1,9 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { OPTIONS } from '#lib/config/options.js';
   import { assessmentStore } from '#lib/stores/assessment.svelte.js';
 
@@ -36,6 +36,7 @@
   </Field>
   <Field label="Breakfast" inputId="dietaryRecall-recallBreakfast">
     <TextAreaInput
+      autoResize
       id="dietaryRecall-recallBreakfast"
       label="Breakfast"
       rows={2}
@@ -44,6 +45,7 @@
   </Field>
   <Field label="Mid-morning" inputId="dietaryRecall-recallMidMorning">
     <TextAreaInput
+      autoResize
       id="dietaryRecall-recallMidMorning"
       label="Mid-morning"
       rows={2}
@@ -52,6 +54,7 @@
   </Field>
   <Field label="Lunch" inputId="dietaryRecall-recallLunch">
     <TextAreaInput
+      autoResize
       id="dietaryRecall-recallLunch"
       label="Lunch"
       rows={2}
@@ -60,6 +63,7 @@
   </Field>
   <Field label="Afternoon" inputId="dietaryRecall-recallAfternoon">
     <TextAreaInput
+      autoResize
       id="dietaryRecall-recallAfternoon"
       label="Afternoon"
       rows={2}
@@ -68,6 +72,7 @@
   </Field>
   <Field label="Dinner" inputId="dietaryRecall-recallDinner">
     <TextAreaInput
+      autoResize
       id="dietaryRecall-recallDinner"
       label="Dinner"
       rows={2}
@@ -76,6 +81,7 @@
   </Field>
   <Field label="Evening" inputId="dietaryRecall-recallEvening">
     <TextAreaInput
+      autoResize
       id="dietaryRecall-recallEvening"
       label="Evening"
       rows={2}
@@ -190,6 +196,7 @@
   </Field>
   <Field label="Dietary recall notes" inputId="dietaryRecall-dietaryRecallNotes">
     <TextAreaInput
+      autoResize
       id="dietaryRecall-dietaryRecallNotes"
       label="Dietary recall notes"
       rows={2}

@@ -101,6 +101,8 @@ Import both `ToolBar` and `ToolBarButton`. Pass a translated `label` and render 
 
 ## Accessibility
 
+- Tab enters the group at one available control. When that control is hidden, disabled or removed, the first available control becomes the next entry point. Adding a new control leaves the current entry point in place.
+
 - `role="toolbar"` identifies the container as a toolbar widget.
 - `aria-label` supplies the accessible name.
 - Keyboard:
@@ -112,7 +114,7 @@ Import both `ToolBar` and `ToolBarButton`. Pass a translated `label` and render 
 ## Related components
 
 - `ToolBarButton` — the standard child button.
-- `TaskBar` / `TaskBarButton` — simpler action bar without roving focus.
+- `TaskBar` / `TaskBarButton` — toolbar for switching between tasks.
 - `MenuBar` / `MenuBarButton` — menubar pattern for menu triggers.
 - `ToggleGroup` / `ToggleButton` — grouped toggle buttons without roving focus.
 

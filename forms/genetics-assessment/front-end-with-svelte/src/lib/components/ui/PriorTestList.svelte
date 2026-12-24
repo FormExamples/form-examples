@@ -1,62 +1,29 @@
 <script lang="ts">
+  import { required, type RecordField } from '@lilydesignsystem/svelte-record-editor';
   import type { PriorTestRecord } from '#lib/engine/types.js';
+  import RecordList from '#lib/components/ui/RecordList.svelte';
 
-  let {
-    tests = $bindable<PriorTestRecord[]>([])
-  }: {
-    tests: PriorTestRecord[];
-  } = $props();
+  let { tests = $bindable<PriorTestRecord[]>([]) }: { tests: PriorTestRecord[] } = $props();
 
-  function add() {
-    tests = [...tests, { testName: '', laboratory: '', testDate: '', resultSummary: '' }];
-  }
+  const fields: RecordField<keyof PriorTestRecord>[] = [
+    {
+      key: 'testName',
+      kind: 'text',
+      label: 'Test name',
+      hint: 'For example, BRCA1/2 panel',
+      validate: required('Enter the test name')
+    },
+    { key: 'laboratory', kind: 'text', label: 'Laboratory' },
+    { key: 'testDate', kind: 'date', label: 'Test date', badInputMessage: 'Enter a real date' },
+    {
+      key: 'resultSummary',
+      kind: 'text',
+      label: 'Result summary',
+      hint: 'For example, No pathogenic variant identified'
+    }
+  ];
 
-  function remove(index: number) {
-    tests = tests.filter((_, i) => i !== index);
-  }
+  const blank: PriorTestRecord = { testName: '', laboratory: '', testDate: '', resultSummary: '' };
 </script>
 
-<div class="space-y-3">
-  {#if tests.length === 0}
-    <p class="text-sm text-base-content/60">No prior genetic tests recorded.</p>
-  {/if}
-  {#each tests as test, i (i)}
-    <div class="rounded-lg border border-base-300 bg-base-200 p-3">
-      <div class="mb-2 flex items-center justify-between">
-        <span class="text-sm font-semibold text-base-content">Prior test #{i + 1}</span>
-        <button type="button" onclick={() => remove(i)} class="text-error" aria-label="Remove test">
-          Remove
-        </button>
-      </div>
-      <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
-        <input
-          type="text"
-          placeholder="Test name (e.g. BRCA1/2 panel)"
-          bind:value={test.testName}
-          class="text-input"
-        />
-        <input
-          type="text"
-          placeholder="Laboratory"
-          bind:value={test.laboratory}
-          class="text-input"
-        />
-        <input type="date" bind:value={test.testDate} class="date-input" aria-label="Test date" />
-      </div>
-      <input
-        type="text"
-        placeholder="Result summary (e.g. No pathogenic variant identified)"
-        bind:value={test.resultSummary}
-        class="text-input mt-2"
-      />
-    </div>
-  {/each}
-
-  <button
-    type="button"
-    onclick={add}
-    class="rounded-lg border-2 border-dashed border-base-300 px-4 py-2 text-sm text-base-content/70 transition-colors hover:border-primary hover:text-primary"
-  >
-    + Add prior test
-  </button>
-</div>
+<RecordList bind:records={tests} {fields} {blank} noun="prior test" />

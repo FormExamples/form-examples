@@ -4,9 +4,9 @@ A headless `<li>` for use inside `ContentsList`. It wraps consumer-provided cont
 
 ## What it is
 
-ContentsListItem renders a bare `<li>` with spread attributes. It is a minimal structural element intended for use inside `<ol>`/`<ul>` (typically `ContentsList`).
+ContentsListItem renders a `<li>` with spread attributes. It is a minimal structural element intended for use inside `<ol>`/`<ul>` (typically `ContentsList`).
 
-Note: the current source does not apply any base `class` to the `<li>`; the `className` prop is accepted but not applied.
+The `contents-list-item` class remains on the list item when you pass a custom class.
 
 ## What it does
 
@@ -31,11 +31,11 @@ Place inside `ContentsList`. Wrap a link inside. Use `aria-current="page"` or `a
 
 ## Props
 
-| Prop           | Type      | Default  | Description                                                  |
-| -------------- | --------- | -------- | ------------------------------------------------------------ |
-| `class`        | `string`  | `""`     | CSS class name (accepted but not applied in current source). |
-| `children`     | `Snippet` | required | List item content.                                           |
-| `...restProps` | `unknown` | —        | Additional attributes spread onto the `<li>`.                |
+| Prop           | Type      | Default  | Description                                   |
+| -------------- | --------- | -------- | --------------------------------------------- |
+| `class`        | `string`  | `""`     | Extra CSS class for the list item.            |
+| `children`     | `Snippet` | required | List item content.                            |
+| `...restProps` | `unknown` | —        | Additional attributes spread onto the `<li>`. |
 
 ## Usage
 
@@ -80,17 +80,23 @@ Place inside `ContentsList`. Wrap a link inside. Use `aria-current="page"` or `a
   import ContentsList from "../ContentsList/ContentsList.svelte";
   import ContentsListItem from "./ContentsListItem.svelte";
 
+  const sections = [
+    { id: "install", title: "Install" },
+    { id: "usage", title: "Usage" },
+  ];
   const currentId = "usage";
 </script>
 
 <ContentsNav label="Docs">
   <ContentsList>
-    <ContentsListItem aria-current={currentId === "install" ? "true" : undefined}>
-      <a href="#install">Install</a>
-    </ContentsListItem>
-    <ContentsListItem aria-current={currentId === "usage" ? "true" : undefined}>
-      <a href="#usage">Usage</a>
-    </ContentsListItem>
+    {#each sections as section (section.id)}
+      <ContentsListItem>
+        <a
+          href={"#" + section.id}
+          aria-current={section.id === currentId ? "location" : undefined}>{section.title}</a
+        >
+      </ContentsListItem>
+    {/each}
   </ContentsList>
 </ContentsNav>
 ```

@@ -8,7 +8,7 @@
     // Props:
     //   className — string, optional. CSS class name.
     //   colspan — number, optional. Number of columns this header cell spans.
-    //   rowspan — number, optional. Number of rows this header cell spans.
+    //   rowspan — number, optional. Number of rows to span, or zero for the rest of the row group.
     //   scope — "col" | "row" | "colgroup" | "rowgroup", default "col". Header scope.
     //   children — Snippet, optional. Header cell content.
     //   ...restProps — additional HTML attributes spread onto the <th>.
@@ -48,7 +48,7 @@
     }: {
         /** Number of columns this header cell spans. */
         colspan?: number;
-        /** Number of rows this header cell spans. */
+        /** Number of rows to span, or zero for the rest of the row group. */
         rowspan?: number;
         /** Header scope. */
         scope?: "col" | "row" | "colgroup" | "rowgroup";
@@ -62,7 +62,7 @@
     class={["gantt-table-th", className]}
     {scope}
     colspan={colspan || undefined}
-    rowspan={rowspan || undefined}
+    {rowspan}
     {...restProps}
 >
     {#if children}{@render children?.()}{/if}

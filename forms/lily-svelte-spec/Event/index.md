@@ -13,7 +13,10 @@ See [components/event/index.md](../../../components/event/index.md) for the full
   import Event from "./Event.svelte";
 </script>
 
-<Event />
+<Event label="Open day"
+  ><h2>Open day</h2>
+  <time datetime="2027-06-08">8 June 2027</time></Event
+>
 ```
 
 ## Files

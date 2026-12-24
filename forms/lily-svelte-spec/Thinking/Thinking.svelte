@@ -21,6 +21,7 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no animation, no hardcoded strings
+    import { disclosureActivation } from "../Details/disclosure";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
@@ -56,7 +57,10 @@
     aria-busy={streaming ? "true" : undefined}
     {...restProps}
 >
-    <summary class="thinking-summary">{label}</summary>
+    <summary
+        class="thinking-summary"
+        {...disclosureActivation(restProps["aria-disabled"])}>{label}</summary
+    >
     <div class="thinking-content">
         {@render children?.()}
     </div>

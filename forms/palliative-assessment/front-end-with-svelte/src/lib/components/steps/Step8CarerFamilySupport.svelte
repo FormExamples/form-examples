@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const d = assessment.data.carerFamilySupport;
   const yesNo = [
@@ -74,6 +74,7 @@
     </Field>
     <Field label="Carer strain notes" inputId="carerStrainNotes">
       <TextAreaInput
+        autoResize
         id="carerStrainNotes"
         label="Carer strain notes"
         rows={2}
@@ -100,7 +101,13 @@
   </Field>
   {#if d.respiteRequired === 'yes'}
     <Field label="Respite notes" inputId="respiteNotes">
-      <TextAreaInput id="respiteNotes" label="Respite notes" rows={2} bind:value={d.respiteNotes} />
+      <TextAreaInput
+        autoResize
+        id="respiteNotes"
+        label="Respite notes"
+        rows={2}
+        bind:value={d.respiteNotes}
+      />
     </Field>
   {/if}
 
@@ -123,6 +130,7 @@
   {#if d.childrenInHousehold === 'yes'}
     <Field label="Children support notes" inputId="childrenSupportNotes">
       <TextAreaInput
+        autoResize
         id="childrenSupportNotes"
         label="Children support notes"
         rows={2}
@@ -150,6 +158,7 @@
   {#if d.bereavementRiskIdentified === 'yes'}
     <Field label="Bereavement notes" inputId="bereavementNotes">
       <TextAreaInput
+        autoResize
         id="bereavementNotes"
         label="Bereavement notes"
         rows={2}

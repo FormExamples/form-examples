@@ -36,42 +36,60 @@ Import `CalendarTableRow` from `./CalendarTableRow.svelte`. Fill with `<th>` cel
 
 ```svelte
 <script lang="ts">
+  import CalendarTable from "../CalendarTable/CalendarTable.svelte";
+  import CalendarTableBody from "../CalendarTableBody/CalendarTableBody.svelte";
   import CalendarTableRow from "./CalendarTableRow.svelte";
   import CalendarTableTD from "../CalendarTableTD/CalendarTableTD.svelte";
 </script>
 
-<CalendarTableRow>
-  {#each [1, 2, 3, 4, 5, 6, 7] as d}
-    <CalendarTableTD>{d}</CalendarTableTD>
-  {/each}
-</CalendarTableRow>
+<CalendarTable label="January 2025">
+  <CalendarTableBody>
+    <CalendarTableRow>
+      {#each [1, 2, 3, 4, 5, 6, 7] as d}
+        <CalendarTableTD>{d}</CalendarTableTD>
+      {/each}
+    </CalendarTableRow>
+  </CalendarTableBody>
+</CalendarTable>
 ```
 
 ### Header row with `<th>` cells
 
 ```svelte
 <script lang="ts">
+  import CalendarTable from "../CalendarTable/CalendarTable.svelte";
+  import CalendarTableHead from "../CalendarTableHead/CalendarTableHead.svelte";
   import CalendarTableRow from "./CalendarTableRow.svelte";
 </script>
 
-<CalendarTableRow>
-  <th scope="col">Mon</th>
-  <th scope="col">Tue</th>
-  <th scope="col">Wed</th>
-</CalendarTableRow>
+<CalendarTable label="January 2025">
+  <CalendarTableHead>
+    <CalendarTableRow>
+      <th scope="col">Mon</th>
+      <th scope="col">Tue</th>
+      <th scope="col">Wed</th>
+    </CalendarTableRow>
+  </CalendarTableHead>
+</CalendarTable>
 ```
 
 ### Row in a foot for summary
 
 ```svelte
 <script lang="ts">
+  import CalendarTable from "../CalendarTable/CalendarTable.svelte";
+  import CalendarTableFoot from "../CalendarTableFoot/CalendarTableFoot.svelte";
   import CalendarTableRow from "./CalendarTableRow.svelte";
   import CalendarTableTD from "../CalendarTableTD/CalendarTableTD.svelte";
 </script>
 
-<CalendarTableRow>
-  <CalendarTableTD>Total days: 7</CalendarTableTD>
-</CalendarTableRow>
+<CalendarTable label="January 2025">
+  <CalendarTableFoot>
+    <CalendarTableRow>
+      <CalendarTableTD>Total days: 7</CalendarTableTD>
+    </CalendarTableRow>
+  </CalendarTableFoot>
+</CalendarTable>
 ```
 
 ### Full composition inside a body
@@ -104,13 +122,19 @@ Import `CalendarTableRow` from `./CalendarTableRow.svelte`. Fill with `<th>` cel
 
 ```svelte
 <script lang="ts">
+  import CalendarTable from "../CalendarTable/CalendarTable.svelte";
+  import CalendarTableBody from "../CalendarTableBody/CalendarTableBody.svelte";
   import CalendarTableRow from "./CalendarTableRow.svelte";
   import CalendarTableTD from "../CalendarTableTD/CalendarTableTD.svelte";
 </script>
 
-<CalendarTableRow data-week={1}>
-  <CalendarTableTD>1</CalendarTableTD>
-</CalendarTableRow>
+<CalendarTable label="January 2025">
+  <CalendarTableBody>
+    <CalendarTableRow data-week={1}>
+      <CalendarTableTD>1</CalendarTableTD>
+    </CalendarTableRow>
+  </CalendarTableBody>
+</CalendarTable>
 ```
 
 ## Accessibility

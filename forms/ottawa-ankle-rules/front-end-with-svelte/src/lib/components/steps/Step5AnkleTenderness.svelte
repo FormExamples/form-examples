@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateOttawaDecision } from '#lib/engine/ottawa-ankle-grader.js';
   import { decisionLabel, decisionColor, painGateLabel } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
   import Badge from '#lib/components/ui/Badge.svelte';

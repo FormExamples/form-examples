@@ -38,6 +38,7 @@
     // Keyboard:
     //   - Enter: Toggles the menu open/closed when the button has focus
     //   - Space: Toggles the menu open/closed when the button has focus
+    //   - Escape: Close and return focus from the navigation to its button
     //   - Tab: Moves focus to/from the toggle button and into the navigation content when open
     //
     // Accessibility:
@@ -61,6 +62,7 @@
     //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
     //   - WAI-ARIA Navigation Landmark: https://www.w3.org/WAI/ARIA/apd/practices/landmark-regions/
 
+    import { disclosureActivation } from "../Details/disclosure";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingName } from "../dev-warning";
@@ -81,24 +83,61 @@
 
     const uid = $props.id();
     const menuId = `hamburger-${uid}`;
+
+    let button: HTMLButtonElement;
+    let panel = $state<HTMLElement>();
+    let restore = false;
+    $effect.pre(() => {
+        if (!open && panel) {
+            const root = panel.getRootNode() as Document | ShadowRoot;
+            restore = panel.contains(root.activeElement);
+        }
+    });
+    $effect(() => {
+        if (!open && restore) {
+            restore = false;
+            button.focus();
+        }
+    });
+
+    function onkeydown(event: KeyboardEvent & { currentTarget: HTMLDivElement }) {
+        restProps.onkeydown?.(event);
+        if (
+            !open ||
+            event.key !== "Escape" ||
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.keyCode === 229 ||
+            event.repeat
+        )
+            return;
+        event.preventDefault();
+        open = false;
+    }
 </script>
 
 <!-- HamburgerMenu.svelte -->
 <div
     class={["hamburger-menu", className]}
     {...restProps}
+    {onkeydown}
 >
     <button
+        bind:this={button}
         type="button"
         aria-label={label}
         aria-expanded={open}
-        aria-controls={menuId}
-        onclick={() => (open = !open)}
+        aria-controls={open ? menuId : undefined}
+        {...disclosureActivation(restProps["aria-disabled"])}
+        onclick={(event) => {
+            if (!event.defaultPrevented) open = !open;
+        }}
     >
         {label}
     </button>
     {#if open}
         <nav
+            bind:this={panel}
             id={menuId}
             aria-label={label}
         >

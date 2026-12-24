@@ -13,7 +13,7 @@ See [components/super-banner/index.md](../../../components/super-banner/index.md
   import SuperBanner from "./SuperBanner.svelte";
 </script>
 
-<SuperBanner />
+<SuperBanner label="Connection lost">Reconnect to save your changes.</SuperBanner>
 ```
 
 ## Files

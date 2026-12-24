@@ -35,4 +35,25 @@ describe("FiveFaceRatingView", () => {
         render(Subject, { props: { value: 0, label: "Unrated" } });
         expect(screen.getByRole("img", { name: "Unrated" }).textContent?.trim()).toBe("");
     });
+
+    test("a blank overall label falls back to the translated face as the value changes", async () => {
+        const { rerender, getByRole } = render(Subject, {
+            props: {
+                label: " ",
+                value: 1,
+                labels: ["Pas du tout", "Un peu", "Moyen", "Bien", "Très bien"],
+            },
+        });
+        const face = getByRole("img", { name: "Pas du tout" });
+        await rerender({ value: 5 });
+        expect(getByRole("img", { name: "Très bien" })).toBe(face);
+    });
+    test("an empty forwarded name preserves the supplied label", async () => {
+        const { getByRole, rerender } = render(Subject, {
+            props: { label: "Activity", value: 1, "aria-label": "Account activity" },
+        });
+        const element = getByRole("img", { name: "Account activity" });
+        await rerender({ "aria-label": "  " });
+        expect(getByRole("img", { name: "Activity" })).toBe(element);
+    });
 });

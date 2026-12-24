@@ -14,7 +14,7 @@
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
   import { fetchDashboardRows } from '#lib/api/medical-device-assessments.js';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { readinessLabel, routeLabel, shortClass } from '#lib/engine/utils.js';
   import type { ConformityRoute, DashboardRow, DeviceClass, Readiness } from '#lib/engine/types.js';
 

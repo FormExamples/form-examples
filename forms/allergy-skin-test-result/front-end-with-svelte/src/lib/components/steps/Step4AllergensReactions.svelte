@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import { resultStore } from '#lib/stores/result.svelte.js';
 
@@ -14,6 +14,7 @@
 
   <Field label="Allergens tested" inputId="allergensTested">
     <TextAreaInput
+      autoResize
       id="allergensTested"
       label="Allergens tested"
       rows={3}
@@ -28,6 +29,7 @@
     description="Measured weal sizes per allergen in millimetres, with positive (histamine) and negative (saline) controls."
   >
     <TextAreaInput
+      autoResize
       id="whealSizes"
       aria-describedby="whealSizes-desc"
       label="Weal sizes"
@@ -43,6 +45,7 @@
     description="Specific-IgE blood (sIgE) results per allergen in kUA/L, where performed."
   >
     <TextAreaInput
+      autoResize
       id="specificIgeResults"
       aria-describedby="specificIgeResults-desc"
       label="Specific-IgE results"
@@ -54,6 +57,7 @@
 
   <Field label="Sensitised allergens" inputId="sensitisedAllergens">
     <TextAreaInput
+      autoResize
       id="sensitisedAllergens"
       label="Sensitised allergens"
       rows={2}

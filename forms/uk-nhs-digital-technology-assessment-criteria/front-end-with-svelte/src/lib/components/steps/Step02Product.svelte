@@ -1,9 +1,9 @@
 <script lang="ts">
   import { store } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 </script>
 
 <Fieldset legend="Step 2 — Product">
@@ -24,10 +24,16 @@
       <TextInput label="Version" bind:value={store.data.product.version} />
     </Field>
     <Field label="Description" class="field-span-2">
-      <TextAreaInput label="Description" rows={2} bind:value={store.data.product.description} />
+      <TextAreaInput
+        autoResize
+        label="Description"
+        rows={2}
+        bind:value={store.data.product.description}
+      />
     </Field>
     <Field label="Intended purpose" class="field-span-2">
       <TextAreaInput
+        autoResize
         label="Intended purpose"
         rows={2}
         bind:value={store.data.product.intendedPurpose}

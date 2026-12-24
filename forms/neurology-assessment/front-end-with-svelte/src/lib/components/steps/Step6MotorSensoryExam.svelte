@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const m = assessment.data.motorSensoryExam;
@@ -109,6 +109,7 @@
   {#if m.sensation !== 'normal' && m.sensation !== ''}
     <Field label="Sensory details (distribution)" inputId="sensationDetails">
       <TextAreaInput
+        autoResize
         id="sensationDetails"
         label="Sensation details"
         rows={2}
@@ -135,6 +136,7 @@
   {#if m.coordination === 'no'}
     <Field label="Coordination details" inputId="coordDetails">
       <TextAreaInput
+        autoResize
         id="coordDetails"
         label="Coordination details"
         rows={2}

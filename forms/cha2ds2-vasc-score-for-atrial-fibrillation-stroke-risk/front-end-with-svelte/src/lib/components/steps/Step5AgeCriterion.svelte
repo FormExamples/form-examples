@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateCha2ds2VascGrade } from '#lib/engine/cha2ds2vasc-grader.js';
   import { ageBandLabel, pointColor } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
 
   const grade = $derived(calculateCha2ds2VascGrade(assessment.data));

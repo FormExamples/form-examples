@@ -52,9 +52,10 @@
     // References:
     //   - WAI-ARIA Tabs Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
 
+    import { watchTabStops } from "../ToolBar/watch-tab-stops";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
-    import { attachTabs } from "../widget-keys";
+    import { attachTabs, syncTabStops } from "../widget-keys";
     import type { Snippet } from "svelte";
 
     let {
@@ -77,7 +78,10 @@
 
     // The keys are shared (tasks.md P50-T25): arrows swapped in right-to-left, Up and Down when aria-orientation is
     // vertical, a disabled tab passed over. TabBarButton keeps tabindex on the selected tab.
-    $effect(() => attachTabs(barRef!));
+    $effect(() => {
+        const root = barRef!;
+        return watchTabStops(root, () => syncTabStops(root, "tabs"), attachTabs(root));
+    });
 </script>
 
 <!-- TabBar.svelte -->

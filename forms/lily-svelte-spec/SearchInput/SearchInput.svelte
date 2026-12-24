@@ -47,6 +47,9 @@
     //   - MDN input type="search": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/search
     //   - WAI-ARIA Search Role: https://www.w3.org/WAI/ARIA/apg/patterns/search/
 
+    import { resolveLabel } from "../Label/resolve-label";
+    import { untrack } from "svelte";
+    import { syncIsolatedReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
@@ -69,28 +72,42 @@
         disabled?: boolean;
     } & Omit<SvelteHTMLElements["input"], "label" | "value" | "required" | "disabled"> = $props();
 
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
+
     function handleKeydown(
         event: KeyboardEvent & { currentTarget: EventTarget & HTMLInputElement },
     ) {
         onkeydown?.(event);
         const input = event.currentTarget;
-        if (event.key !== "Escape" || event.defaultPrevented || event.isComposing) return;
-        if (input.value === "" || input.disabled || input.readOnly) return;
+        if (
+            event.key !== "Escape" ||
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.keyCode === 229 ||
+            event.repeat
+        )
+            return;
+        if (input.value === "" || input.matches(":disabled") || input.readOnly) return;
         event.preventDefault();
         event.stopPropagation();
         input.value = "";
-        input.dispatchEvent(new Event("input", { bubbles: true }));
+        input.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
     }
 
     // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
+    const initialValue = untrack(() => value);
     let element: HTMLInputElement | undefined = $state();
+
+    $effect(() => {
+        return syncIsolatedReset(element!, (field) => (value = field.value), restProps.form)
+            ?.destroy;
+    });
 
     $effect(() =>
         warnMissingName(
             "SearchInput",
-            label,
-            restProps["aria-label"],
-            restProps["aria-labelledby"],
+            accessibleLabel,
+            restProps["aria-labelledby"]?.trim(),
             element?.labels?.length,
         ),
     );
@@ -100,11 +117,12 @@
 <input
     class={["search-input", className]}
     bind:this={element}
-    type="search"
-    aria-label={label || undefined}
     bind:value
+    defaultValue={initialValue}
     {required}
     {disabled}
     onkeydown={handleKeydown}
     {...restProps}
+    type="search"
+    aria-label={accessibleLabel}
 />

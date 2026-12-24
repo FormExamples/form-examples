@@ -1,6 +1,6 @@
 <script lang="ts">
   import { store } from '#lib/stores/checklist.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import { bandText, maturityText, percentText } from '#lib/engine/utils.js';
@@ -86,6 +86,7 @@
   </Field>
   <Field label="Coach notes" inputId="coach-notes">
     <TextAreaInput
+      autoResize
       id="coach-notes"
       label="Coach notes"
       rows={3}
@@ -94,6 +95,7 @@
   </Field>
   <Field label="Overall notes" inputId="overall-notes">
     <TextAreaInput
+      autoResize
       id="overall-notes"
       label="Overall notes"
       rows={3}

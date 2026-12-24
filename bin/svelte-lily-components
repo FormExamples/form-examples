@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""bin/svelte-lily-components — import Lily's own components in place of local copies.
+
+bin/svelte-lily-components [--check] --all|<slug>...
+
+Each front-end-with-svelte/ kept copies of Lily components in src/lib/components/ui/.
+@lilydesignsystem/svelte-headless exports the same ones, so for Alert, Fieldset, Form,
+Select, StepList and StepListItem this imports Lily's
+('@lilydesignsystem/svelte-headless/Fieldset') and deletes the copy. A copy with props of
+its own, such as a Select given options, stays. NumberInput stays too: Lily's type does not
+take null, which is an unanswered number here.
+
+Three things the copies did are kept where the component is used:
+
+  Form          novalidate, so the form's own messages show, not the browser's
+  StepListItem  aria-current="step" on the current step; Lily's sets data-current only
+  Fieldset      src/app.css styles .fieldset > legend, as Lily's legend has no class
+
+A <fieldset class="fieldset"> written by hand with a plain legend becomes Lily's Fieldset.
+Every Lily TextAreaInput also gets autoResize, so a long note is not hidden in a small box.
+
+--check lists each copy that Lily's component could replace , each hand-written
+fieldset and each TextAreaInput without autoResize, and exits 1 if there are any.
+"""
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+FORMS = Path(__file__).resolve().parent.parent / "forms"
+# The props of the plain copy. One with any other prop is the form's own component.
+PROPS = {
+    "Alert": "class type heading role live children",
+    "Fieldset": "class legend disabled children",
+    "Form": "class label onsubmit onreset children",
+    "Select": "class label value required disabled children",
+    "StepList": "class label current children",
+    "StepListItem": "class status current label children",
+}
+COMMENTS = re.compile(r"<!--.*?-->|/\*.*?\*/|^\s*//[^\n]*\n", re.S | re.M)
+STEP = re.compile(r"(<StepListItem\b(?:=>|[^>])*?\s)current=(\{[^}]*\})")
+
+
+AREA = re.compile(r"<TextAreaInput\b(?!(?:=>|[^>])*\bautoResize\b)")
+LILY_AREA = re.compile(r"import (?:\{[^}]*\bTextAreaInput\b[^}]*\}|TextAreaInput) from '@lilydesignsystem/")
+
+
+RAW = re.compile(
+    r'^( *)<fieldset class="fieldset">\n *<legend class="fieldset-legend">([^<{"]*)</legend>\n(.*?)^\1</fieldset>',
+    re.S | re.M,
+)
+IMPORT = "import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';"
+
+
+def group(app, check):
+    """Uses Fieldset for each group of fields written by hand; returns what it found."""
+    found = []
+    for path in app.glob("src/**/*.svelte"):
+        text = path.read_text()
+        if not RAW.search(text):
+            continue
+        found.append(f"{path.relative_to(FORMS)}: hand-written fieldset")
+        if not check:
+            new = RAW.sub(r'\1<Fieldset legend="\2">\n\3\1</Fieldset>', text)
+            if IMPORT not in new:
+                new = re.sub(r"(<script[^>]*>\n)", lambda m: f"{m[1]}  {IMPORT}\n", new, count=1)
+            path.write_text(new)
+    return found
+
+
+def grow(app, check):
+    """Lets each Lily TextAreaInput grow with its text; returns how many files needed it."""
+    found = []
+    for path in app.glob("src/**/*.svelte"):
+        text = path.read_text()
+        if LILY_AREA.search(text) and AREA.search(text):
+            found.append(f"{path.relative_to(FORMS)}: TextAreaInput without autoResize")
+            if not check:
+                path.write_text(AREA.sub("<TextAreaInput autoResize", text))
+    return found
+
+
+def is_copy(name, text):
+    text = COMMENTS.sub("", text)
+    names = re.search(r"let \{(.*?)\n?\s*\.\.\.\w+\s*\}", text, re.S)
+    if not names:
+        return False
+    props = {re.match(r"\s*(\w+)", part).group(1) for part in names.group(1).split(",") if part.strip()}
+    return props <= set(PROPS[name].split()) and "import" not in text.replace("import type { Snippet }", "")
+
+
+def run(slug, check):
+    app = FORMS / slug / "front-end-with-svelte"
+    ui = app / "src/lib/components/ui"
+    names = [n for n in PROPS if (ui / f"{n}.svelte").exists() and is_copy(n, (ui / f"{n}.svelte").read_text())]
+    grown = group(app, check) + grow(app, check)
+    if check or not names:
+        return grown + [f"{slug}: {name}.svelte is a copy of Lily's" for name in names]
+    for path in app.glob("src/**/*.svelte"):
+        text = new = path.read_text()
+        for name in names:
+            new = re.sub(
+                rf"import {name} from '(?:#lib/components/ui/|\./|\.\./ui/){name}\.svelte';",
+                f"import {name} from '@lilydesignsystem/svelte-headless/{name}';",
+                new,
+            )
+        if new == text:
+            continue
+        if "Form" in names:
+            new = re.sub(r"<Form\b(?![^>]*\bnovalidate\b)", "<Form novalidate", new)
+        if "StepListItem" in names:
+            new = STEP.sub(lambda m: f"{m[1]}current={m[2]} aria-current={{{m[2][1:-1]} ? 'step' : undefined}}", new)
+        path.write_text(new)
+    for name in names:
+        (ui / f"{name}.svelte").unlink()
+    if "Fieldset" in names:
+        css = app / "src/app.css"
+        css.write_text(re.sub(r"^\.fieldset-legend \{", ".fieldset > legend {", css.read_text(), flags=re.M))
+    return grown + [f"{slug}: {name}" for name in names]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("slugs", nargs="*")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    if not args.all and not args.slugs:
+        parser.error("name forms, or pass --all")
+    slugs = args.slugs or sorted(p.parent.name for p in FORMS.glob("*/front-end-with-svelte"))
+    found = [line for slug in slugs for line in run(slug, args.check)]
+    if args.check:
+        print("\n".join(found[:40]))
+    print(f"svelte-lily-components: {len(found)} {'left' if args.check else 'changed'} in {len(slugs)} form(s)")
+    return 1 if args.check and found else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

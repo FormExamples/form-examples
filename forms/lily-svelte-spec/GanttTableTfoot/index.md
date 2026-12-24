@@ -74,7 +74,7 @@ Place inside a `GanttTable` after `GanttTableTbody` and populate with `GanttTabl
   </GanttTableTbody>
   <GanttTableTfoot>
     <GanttTableTr>
-      <GanttTableTD colspan="3">1 task in sprint</GanttTableTD>
+      <GanttTableTD colspan={3}>1 task in sprint</GanttTableTD>
     </GanttTableTr>
   </GanttTableTfoot>
 </GanttTable>

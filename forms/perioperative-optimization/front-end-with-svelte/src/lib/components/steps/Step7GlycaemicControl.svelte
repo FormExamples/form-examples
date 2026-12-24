@@ -1,9 +1,9 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { OPTIONS, YES_NO_OPTS } from '#lib/config/options.js';
   import { assessmentStore } from '#lib/stores/assessment.svelte.js';
 
@@ -125,6 +125,7 @@
   </Field>
   <Field label="Glycaemic notes" inputId="glycaemic-glycaemicNotes">
     <TextAreaInput
+      autoResize
       id="glycaemic-glycaemicNotes"
       label="Glycaemic notes"
       rows={2}

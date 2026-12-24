@@ -2,8 +2,8 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { createDefaultProblem, ADL_CATEGORIES } from '#lib/engine/utils.js';
   import type { Problem } from '#lib/engine/types.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import ListEditor from '#lib/components/ui/ListEditor.svelte';
   import LiveStatus from '#lib/components/LiveStatus.svelte';
@@ -70,6 +70,7 @@
       <label class="list-cell block sm:col-span-2">
         <span class="mb-1 block text-sm font-medium text-base-content/80">Assessment data</span>
         <TextAreaInput
+          autoResize
           label="Assessment data"
           rows={2}
           placeholder="What the nurse observed or the patient reported"

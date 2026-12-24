@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -13,6 +13,7 @@
 
   <Field label="What is your primary dental concern?" inputId="primaryConcern">
     <TextAreaInput
+      autoResize
       id="primaryConcern"
       label="Primary concern"
       rows={3}

@@ -23,7 +23,14 @@
     //   - Native checkboxes in a fieldset named by its legend, each named by the region's words. The drawing is
     //     aria-hidden, since its shapes are not focusable; the list is the equivalent.
     import type { SvelteHTMLElements } from "svelte/elements";
-    import type { Snippet } from "svelte";
+    import { untrack, type Snippet } from "svelte";
+    import { afterFormReset, formOwner } from "../after-form-reset";
+    import {
+        clickedRegion,
+        markRegions,
+        toggleRegion,
+        restoreRegions,
+    } from "../body-map-selection";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -47,32 +54,42 @@
 
     $effect(() => warnMissingName("BodyMap", label, restProps["aria-labelledby"]));
 
+    let group: HTMLFieldSetElement;
     let figure: HTMLDivElement | undefined = $state();
+    const initialSelection = untrack(() => [...selected]);
+
+    let stopReset: ReturnType<typeof afterFormReset> | undefined;
+    $effect(() => {
+        const owner = formOwner(group, restProps.form ?? undefined);
+        stopReset = owner
+            ? afterFormReset(owner, () => {
+                  selected = [...initialSelection];
+                  restoreRegions(group, initialSelection);
+              })
+            : undefined;
+        return stopReset;
+    });
 
     function toggle(id: string) {
-        selected = selected.includes(id) ? selected.filter((s) => s !== id) : [...selected, id];
+        if (group.matches(":disabled")) return;
+        const reset = stopReset?.takeReset();
+        selected = toggleRegion(reset ? initialSelection : selected, id);
+        if (reset) restoreRegions(group, selected);
     }
 
     function onFigureClick(event: MouseEvent) {
-        const id = (event.target as Element | null)
-            ?.closest("[data-region]")
-            ?.getAttribute("data-region");
-        if (id && regions.some((r) => r.id === id)) toggle(id);
+        const id = clickedRegion(event, regions);
+        if (id) toggle(id);
     }
 
-    // Mirror the choice onto the drawing, so the theme can fill the chosen shapes.
     $effect(() => {
-        if (!figure) return;
-        for (const shape of figure.querySelectorAll("[data-region]")) {
-            if (selected.includes(shape.getAttribute("data-region")!))
-                shape.setAttribute("data-selected", "true");
-            else shape.removeAttribute("data-selected");
-        }
+        if (figure) return markRegions(figure, selected);
     });
 </script>
 
 <!-- BodyMap.svelte -->
 <fieldset
+    bind:this={group}
     class={["body-map", className]}
     {...restProps}
 >
@@ -95,7 +112,9 @@
                     ><input
                         type="checkbox"
                         {name}
+                        form={restProps.form}
                         value={region.id}
+                        defaultChecked={initialSelection.includes(region.id)}
                         checked={selected.includes(region.id)}
                         onchange={() => toggle(region.id)}
                     />{` ${region.label}`}</label

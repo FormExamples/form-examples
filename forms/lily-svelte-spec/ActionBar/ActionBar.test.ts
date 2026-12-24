@@ -130,4 +130,24 @@ describe("ActionBar", () => {
         expect(root.className).toContain("action-bar");
         expect(root.className).toContain("extra");
     });
+
+    test("only offers clearing once a nonblank label is available", async () => {
+        const user = userEvent.setup();
+        const onClearSelection = vi.fn();
+        const { rerender } = render(Subject, {
+            props: {
+                label: "Actions",
+                selectedCount: 2,
+                selectedCountLabel: "2 selected",
+                clearSelectionLabel: "  ",
+                onClearSelection,
+            },
+        });
+        expect(screen.queryByRole("button")).toBeNull();
+        await rerender({ clearSelectionLabel: "Clear selection" });
+        const clear = screen.getByRole("button", { name: "Clear selection" });
+        expect(clear.tabIndex).toBe(0);
+        await user.click(clear);
+        expect(onClearSelection).toHaveBeenCalledTimes(1);
+    });
 });

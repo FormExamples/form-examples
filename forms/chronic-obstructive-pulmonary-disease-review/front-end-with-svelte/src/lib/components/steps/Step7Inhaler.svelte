@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const i = assessment.data.inhaler;
 </script>
@@ -13,6 +13,7 @@
 
   <Field label="Current inhaled therapy" inputId="inhaler-inhaledTherapy">
     <TextAreaInput
+      autoResize
       id="inhaler-inhaledTherapy"
       label="Current inhaled therapy"
       rows={2}

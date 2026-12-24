@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import {
     CheckboxInput,
@@ -8,7 +8,7 @@
     TextAreaInput,
     TextInput
   } from '@lilydesignsystem/svelte-headless';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
 
   const d = assessment.data.signoffAcknowledgement;
 </script>
@@ -82,6 +82,7 @@
   </Field>
   <Field label="Acknowledgement notes" inputId="acknowledgementNotes">
     <TextAreaInput
+      autoResize
       id="acknowledgementNotes"
       label="Acknowledgement notes"
       rows={2}

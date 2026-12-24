@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const r = assessment.data.risk;
@@ -43,6 +43,7 @@
 
   <Field label="Supporting evidence" inputId="risk-riskEvidence">
     <TextAreaInput
+      autoResize
       id="risk-riskEvidence"
       label="Supporting evidence"
       rows={3}

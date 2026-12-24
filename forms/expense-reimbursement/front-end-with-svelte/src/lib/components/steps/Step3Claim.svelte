@@ -1,7 +1,7 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import {
     DateInput,
     NumberInput,
@@ -51,6 +51,7 @@
 
   <Field label="Business purpose" inputId="claimBusinessPurpose" required>
     <TextAreaInput
+      autoResize
       id="claimBusinessPurpose"
       label="Business purpose"
       placeholder="Why were these expenses needed for your work?"

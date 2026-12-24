@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const x = assessment.data.expectations;
@@ -18,6 +18,7 @@
     inputId="expectations-patientExpectations"
   >
     <TextAreaInput
+      autoResize
       id="expectations-patientExpectations"
       label="Patient’s expectations / question to the specialist"
       rows={2}
@@ -45,6 +46,7 @@
 
   <Field label="Safety-netting advice" inputId="expectations-safetyNetting">
     <TextAreaInput
+      autoResize
       id="expectations-safetyNetting"
       label="Safety-netting advice"
       rows={2}

@@ -58,7 +58,8 @@ Import `BeachBall` from `./BeachBall.svelte`. Always pass `label`. Toggle `activ
   let loading = $state(true);
 
   $effect(() => {
-    setTimeout(() => (loading = false), 2000);
+    const timer = setTimeout(() => (loading = false), 2000);
+    return () => clearTimeout(timer);
   });
 </script>
 
@@ -77,18 +78,22 @@ Import `BeachBall` from `./BeachBall.svelte`. Always pass `label`. Toggle `activ
   let saving = $state(false);
 </script>
 
-<p>
+<div>
   Status: {saving ? "Saving..." : "Saved"}
   <BeachBall
     label="Saving"
     active={saving}
   />
-</p>
+</div>
 ```
 
 ### With custom class and data hooks
 
 ```svelte
+<script lang="ts">
+  import BeachBall from "./BeachBall.svelte";
+</script>
+
 <BeachBall
   label="Loading results"
   class="large"

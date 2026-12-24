@@ -1,10 +1,9 @@
 <script lang="ts">
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { store } from '#lib/stores/card.svelte.js';
 </script>
 
-<fieldset class="fieldset">
-  <legend class="fieldset-legend">5. Upcoming appointment</legend>
-
+<Fieldset legend="5. Upcoming appointment">
   <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
     <div class="field">
       <label class="label" for="appointment-date">Appointment date</label>
@@ -154,4 +153,4 @@
       placeholder="Step-free access, BSL interpreter booked, etc."
       bind:value={store.data.appointment.accessNotes}></textarea>
   </div>
-</fieldset>
+</Fieldset>

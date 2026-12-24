@@ -14,7 +14,7 @@
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
   import { fetchDashboardRows } from '#lib/api/index.js';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import type { DashboardRow } from '#lib/engine/types.js';
   import { adviceLabel, approvalLabel } from '#lib/engine/utils.js';
 

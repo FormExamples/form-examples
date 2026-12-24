@@ -1,8 +1,8 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { OPTIONS } from '#lib/config/options.js';
   import { LOCS_III_SEVERITY_LABELS, SURGICAL_CANDIDACY_LABELS } from '#lib/engine/grader.js';
   import { evaluationStore } from '#lib/stores/evaluation.svelte.js';
@@ -69,6 +69,7 @@
     description="Required when the final recommendation differs from the computed one."
   >
     <TextAreaInput
+      autoResize
       id="summary-overrideReason"
       aria-describedby="summary-overrideReason-desc"
       label="Override reason"
@@ -78,6 +79,7 @@
   </Field>
   <Field label="Clinician notes" inputId="summary-clinicianNotes">
     <TextAreaInput
+      autoResize
       id="summary-clinicianNotes"
       label="Clinician notes"
       rows={3}

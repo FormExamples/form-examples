@@ -40,10 +40,12 @@
     // References:
     //   - CDS Hooks 2.0, Card: https://cds-hooks.hl7.org/2.0/
     //   - AHRQ PSNet primer, alert fatigue: https://psnet.ahrq.gov/primer/alert-fatigue
+    import { cardName, cardIdentity, reasonChoices } from "../decision-card";
+    import { afterFormReset } from "../after-form-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack, type Snippet } from "svelte";
 
-    let {
+    const {
         class: className = "",
         cardId,
         summary,
@@ -105,8 +107,11 @@
     let select: HTMLSelectElement | undefined = $state();
 
     // A chosen reason belongs to one card, and to the reasons it offers.
-    const identity = $derived(cardId ?? JSON.stringify([summary, indicator, sourceLabel]));
-    const offered = $derived(overrideReasons.some((option) => option.code === reason));
+    const identity = $derived(cardIdentity(cardId, summary, indicator, sourceLabel));
+    // The empty value is reserved for the placeholder. Keep the field
+    // required even if the caller supplies only blank codes.
+    const choices = $derived(reasonChoices(overrideReasons));
+    const offered = $derived(choices.some((option) => option.code === reason));
     $effect.pre(() => {
         void identity;
         untrack(() => {
@@ -115,12 +120,25 @@
         });
     });
     $effect.pre(() => {
-        if (reason && !offered) reason = "";
+        if (!dismissLabel || !overrideReasons.length) {
+            reason = "";
+            invalid = false;
+        } else if (reason && !offered) reason = "";
     });
+
+    let stop: ReturnType<typeof afterFormReset> | undefined;
+    function resetReason(form: HTMLFormElement) {
+        stop = afterFormReset(form, () => {
+            reason = "";
+            invalid = false;
+        });
+        return { destroy: stop };
+    }
 
     function dismiss(event: SubmitEvent) {
         event.preventDefault();
-        if (overrideReasons.length > 0 && !offered) {
+        if (stop?.takeReset()) reason = "";
+        if (overrideReasons.length > 0 && (!offered || select?.value !== reason)) {
             invalid = true;
             select?.focus();
             return;
@@ -134,7 +152,7 @@
 <div
     class={["decision-support-card", className]}
     role="group"
-    aria-label={label ?? summary}
+    aria-label={cardName(label, summary)}
     data-indicator={indicator}
     {...restProps}
 >
@@ -167,6 +185,7 @@
         <form
             class="decision-support-card-override"
             novalidate
+            use:resetReason
             onsubmit={dismiss}
         >
             {#if overrideReasons.length > 0}
@@ -177,12 +196,16 @@
                         required
                         aria-invalid={invalid ? "true" : undefined}
                         bind:this={select}
-                        bind:value={reason}
-                        onchange={() => (invalid = false)}
+                        value={`${reason}`}
+                        onchange={(event) => {
+                            stop?.takeReset();
+                            reason = event.currentTarget.value;
+                            invalid = false;
+                        }}
                     >
                         <option value="">{overrideReasonPlaceholder}</option>
-                        {#each overrideReasons as option (option.code)}<option
-                                value={`${option.code}`}>{option.display}</option
+                        {#each choices as option (option.code)}<option value={`${option.code}`}
+                                >{option.display}</option
                             >{/each}
                     </select></label
                 >

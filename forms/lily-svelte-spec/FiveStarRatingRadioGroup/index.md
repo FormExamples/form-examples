@@ -11,14 +11,14 @@ A headless fieldset that groups related radio buttons under the ARIA `radiogroup
 
 ## What it does
 
-- Renders a `<fieldset>` with `role="radiogroup"` and an accessible `aria-label`.
+- Renders a `<fieldset>` with `role="radiogroup"` and an optional `aria-label`.
 - Renders its children — typically `FiveStarRatingRadioInput` elements or native `<input type="radio">` wrapped in `<label>`.
 - Does no state management; selection is handled by native radio behavior (same `name` attribute makes the radios mutually exclusive).
 
 ## When to use it
 
 - Any mutually exclusive choice from a small, visible set of options (size, shipping method, preference).
-- When you want a semantic group landmark that assistive tech announces as a whole.
+- When you want a named group that assistive tech announces as a whole.
 
 ## When not to use it
 
@@ -31,139 +31,85 @@ A headless fieldset that groups related radio buttons under the ARIA `radiogroup
 
 Import and wrap radios — each with the same `name` — inside.
 
-```svelte
-import FiveStarRatingRadioGroup from './FiveStarRatingRadioGroup.svelte';
+```ts
+import FiveStarRatingRadioGroup from "./FiveStarRatingRadioGroup.svelte";
 ```
 
 ## Props
 
 - `class` (`className`): string, default `""`. CSS class appended to `five-star-rating-radio-group`.
-- `label`: string, required. Accessible name for the group via `aria-label`.
+- `label`: string, optional when a legend or `aria-labelledby` names the group.
 - `children`: Snippet, required. Radio inputs and their labels.
 - `...restProps`: spread onto the `<fieldset>`.
 
 ## Usage
 
-### Basic radio group with `<label>`-wrapped inputs
-
-```svelte
-<script lang="ts">
-  import FiveStarRatingRadioGroup from "./FiveStarRatingRadioGroup.svelte";
-</script>
-
-<FiveStarRatingRadioGroup label="Size">
-  <label
-    ><input
-      type="radio"
-      name="size"
-      value="s"
-    /> Small</label
-  >
-  <label
-    ><input
-      type="radio"
-      name="size"
-      value="m"
-    /> Medium</label
-  >
-  <label
-    ><input
-      type="radio"
-      name="size"
-      value="l"
-    /> Large</label
-  >
-</FiveStarRatingRadioGroup>
-```
-
-### Composed with FiveStarRatingRadioInput
+Place a visible `<legend>` first to name the group. Give each `FiveStarRatingRadioInput` a visible label and the same `name`. Use a different name for each independent set in the form.
 
 ```svelte
 <script lang="ts">
   import FiveStarRatingRadioGroup from "./FiveStarRatingRadioGroup.svelte";
   import FiveStarRatingRadioInput from "../FiveStarRatingRadioInput/FiveStarRatingRadioInput.svelte";
-</script>
-
-<FiveStarRatingRadioGroup label="Shipping method">
-  <FiveStarRatingRadioInput
-    label="Standard"
-    name="shipping"
-    value="standard"
-    checked
-  />
-  <FiveStarRatingRadioInput
-    label="Express"
-    name="shipping"
-    value="express"
-  />
-  <FiveStarRatingRadioInput
-    label="Overnight"
-    name="shipping"
-    value="overnight"
-  />
-</FiveStarRatingRadioGroup>
-```
-
-### Binding selected value
-
-```svelte
-<script lang="ts">
-  import FiveStarRatingRadioGroup from "./FiveStarRatingRadioGroup.svelte";
-
-  let choice = $state("yes");
-</script>
-
-<FiveStarRatingRadioGroup label="Subscribe to newsletter?">
-  <label
-    ><input
-      type="radio"
-      name="sub"
-      value="yes"
-      bind:group={choice}
-    /> Yes</label
-  >
-  <label
-    ><input
-      type="radio"
-      name="sub"
-      value="no"
-      bind:group={choice}
-    /> No</label
-  >
-</FiveStarRatingRadioGroup>
-<p>You chose: {choice}</p>
-```
-
-### From data
-
-```svelte
-<script lang="ts">
-  import FiveStarRatingRadioGroup from "./FiveStarRatingRadioGroup.svelte";
-
   const options = [
-    { value: "s", label: "Small" },
-    { value: "m", label: "Medium" },
-    { value: "l", label: "Large" },
+    { value: "1", label: "1 star" },
+    { value: "2", label: "2 stars" },
+    { value: "3", label: "3 stars" },
+    { value: "4", label: "4 stars" },
+    { value: "5", label: "5 stars" },
   ];
-  let size = $state("m");
 </script>
 
-<FiveStarRatingRadioGroup label="Size">
-  {#each options as o}
+<FiveStarRatingRadioGroup>
+  <legend>Rate the workshop</legend>
+  {#each options as option (option.value)}
+    <label>
+      <FiveStarRatingRadioInput
+        name="rating"
+        value={option.value}
+        checked={option.value === options[0].value}
+      />
+      {option.label}
+    </label>
+  {/each}
+</FiveStarRatingRadioGroup>
+```
+
+### Binding a selected value
+
+For two-way binding, use Svelte's `bind:group` on native inputs. The fieldset groups the choices and has no bindable value.
+
+```svelte
+<script lang="ts">
+  import FiveStarRatingRadioGroup from "./FiveStarRatingRadioGroup.svelte";
+  const options = [
+    { value: "1", label: "1 star" },
+    { value: "2", label: "2 stars" },
+    { value: "3", label: "3 stars" },
+    { value: "4", label: "4 stars" },
+    { value: "5", label: "5 stars" },
+  ];
+  let choice = $state("1");
+</script>
+
+<FiveStarRatingRadioGroup>
+  <legend>Rate the workshop</legend>
+  {#each options as option (option.value)}
     <label>
       <input
         type="radio"
-        name="size"
-        value={o.value}
-        bind:group={size}
+        name="rating"
+        value={option.value}
+        bind:group={choice}
       />
-      {o.label}
+      {option.label}
     </label>
   {/each}
 </FiveStarRatingRadioGroup>
 ```
 
 ### Disabled group
+
+Pass `disabled` to the group to disable its options together. Disabled options are omitted from the submitted form data.
 
 ```svelte
 <script lang="ts">
@@ -179,7 +125,6 @@ import FiveStarRatingRadioGroup from './FiveStarRatingRadioGroup.svelte';
       type="radio"
       name="region"
       value="eu"
-      disabled
     /> EU</label
   >
   <label
@@ -187,7 +132,6 @@ import FiveStarRatingRadioGroup from './FiveStarRatingRadioGroup.svelte';
       type="radio"
       name="region"
       value="us"
-      disabled
     /> US</label
   >
 </FiveStarRatingRadioGroup>
@@ -197,7 +141,7 @@ import FiveStarRatingRadioGroup from './FiveStarRatingRadioGroup.svelte';
 
 - `role="radiogroup"` + `aria-label` announces the group's purpose.
 - Native `<fieldset>` with same-named `<input type="radio">` children provides built-in mutual exclusion and roving tab-stop behavior (Arrow keys move selection; Tab enters / exits the group).
-- If you prefer a visible legend, use a native `<fieldset>` / `<legend>` instead of `FiveStarRatingRadioGroup`.
+- A `<legend>` inside the group gives it a visible name. Use `aria-labelledby` for an existing heading or `label` for a name without visible text.
 
 ## Related components
 

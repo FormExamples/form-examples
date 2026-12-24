@@ -65,48 +65,100 @@ Bind `open` to a state variable and choose a `side`.
 ### 1. Left-side navigation drawer
 
 ```svelte
+<script lang="ts">
+  import Drawer from "./Drawer.svelte";
+  let open = $state(false);
+</script>
+
+<button
+  type="button"
+  onclick={() => (open = true)}>Open navigation</button
+>
 <Drawer
   label="Navigation"
   bind:open
   side="left"
 >
-  <nav aria-label="Main">…</nav>
+  <nav aria-label="Main"><a href="/">Home</a></nav>
+  <button
+    type="button"
+    onclick={() => (open = false)}>Close</button
+  >
 </Drawer>
 ```
 
 ### 2. Right-side filter drawer
 
 ```svelte
+<script lang="ts">
+  import Drawer from "./Drawer.svelte";
+  let showFilters = $state(false);
+</script>
+
+<button
+  type="button"
+  onclick={() => (showFilters = true)}>Open filters</button
+>
 <Drawer
   label="Filters"
   bind:open={showFilters}
   side="right"
 >
-  <form>…</form>
+  <label><input type="checkbox" /> In stock</label>
+  <button
+    type="button"
+    onclick={() => (showFilters = false)}>Close</button
+  >
 </Drawer>
 ```
 
 ### 3. Top banner-style drawer
 
 ```svelte
+<script lang="ts">
+  import Drawer from "./Drawer.svelte";
+  let open = $state(false);
+</script>
+
+<button
+  type="button"
+  onclick={() => (open = true)}>Open announcements</button
+>
 <Drawer
   label="Announcements"
   bind:open
   side="top"
 >
   <p>Release 2.0 is now available.</p>
+  <button
+    type="button"
+    onclick={() => (open = false)}>Close</button
+  >
 </Drawer>
 ```
 
 ### 4. Bottom-sheet drawer
 
 ```svelte
+<script lang="ts">
+  import Drawer from "./Drawer.svelte";
+  let open = $state(false);
+</script>
+
+<button
+  type="button"
+  onclick={() => (open = true)}>Open details</button
+>
 <Drawer
   label="Details"
   bind:open
   side="bottom"
 >
-  <article>…</article>
+  <article>Delivery takes two days.</article>
+  <button
+    type="button"
+    onclick={() => (open = false)}>Close</button
+  >
 </Drawer>
 ```
 

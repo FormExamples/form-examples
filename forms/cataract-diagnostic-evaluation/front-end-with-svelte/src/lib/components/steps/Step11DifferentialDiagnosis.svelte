@@ -1,8 +1,8 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { YES_NO } from '#lib/config/options.js';
   import { evaluationStore } from '#lib/stores/evaluation.svelte.js';
 
@@ -29,6 +29,7 @@
   </Field>
   <Field label="Glaucoma notes" inputId="differential-glaucomaNotes">
     <TextAreaInput
+      autoResize
       id="differential-glaucomaNotes"
       label="Glaucoma notes"
       rows={2}
@@ -49,6 +50,7 @@
   </Field>
   <Field label="AMD notes" inputId="differential-amdNotes">
     <TextAreaInput
+      autoResize
       id="differential-amdNotes"
       label="AMD notes"
       rows={2}
@@ -69,6 +71,7 @@
   </Field>
   <Field label="Diabetic retinopathy notes" inputId="differential-diabeticRetinopathyNotes">
     <TextAreaInput
+      autoResize
       id="differential-diabeticRetinopathyNotes"
       label="Diabetic retinopathy notes"
       rows={2}

@@ -47,6 +47,7 @@
     // References:
     //   - WAI-ARIA img role: https://www.w3.org/TR/wai-aria-1.2/#img
 
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingProp } from "../dev-warning";
@@ -84,7 +85,7 @@
             warnMissingProp(
                 "Sparkline",
                 "insufficientLabel",
-                insufficientLabel,
+                insufficientLabel?.trim(),
                 "a sparkline that draws no line must say why in words.",
             );
     });
@@ -93,10 +94,11 @@
 <!-- Sparkline.svelte: below minimumPoints the root is plain text (no role="img", which would hide it behind the label). -->
 <span
     class={["sparkline", className]}
-    role={insufficient ? undefined : "img"}
-    aria-label={insufficient ? undefined : label}
-    data-insufficient={insufficient ? "" : undefined}
     {...restProps}
+    role={insufficient ? undefined : (restProps.role ?? "img")}
+    aria-label={insufficient ? undefined : resolveLabel(label, restProps["aria-label"])}
+    aria-labelledby={insufficient ? undefined : restProps["aria-labelledby"]}
+    data-insufficient={insufficient ? "" : undefined}
 >
     {#if insufficient}<span class="sparkline-insufficient">{insufficientLabel}</span
         >{:else}{@render children?.()}{/if}

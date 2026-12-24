@@ -1,6 +1,7 @@
 # ToggleButton
 
 A toggle button rendered as a native `<button type="button">` with `aria-pressed` reflecting the bindable `pressed` state, the WAI-ARIA toggle button pattern.
+The button keeps `type="button"` and reports its own pressed state even when it receives conflicting attributes.
 
 ## What it is
 
@@ -14,6 +15,8 @@ A toggle button rendered as a native `<button type="button">` with `aria-pressed
 - Forwards `disabled`.
 - Renders optional `children` content inside the button.
 - Spreads additional HTML attributes onto the `<button>`.
+
+Click, Enter and Space call the supplied `onclick` handler before changing the bound state. Call `event.preventDefault()` to veto the change. Holding Space or Enter activates the control once.
 
 ## When to use it
 
@@ -39,6 +42,7 @@ Import, bind `pressed`, and pass a translated `label`. Optionally render visible
 - `label` — string, required. Accessible name via `aria-label`.
 - `pressed` — boolean, default `false`, bindable via `bind:pressed`. Whether the toggle is on.
 - `disabled` — boolean, default `false`. Whether the toggle is disabled.
+- `aria-disabled="true"` keeps the control in the tab order and blocks clicks, Enter and Space. Set it to `false` when the action becomes available.
 - `children` — Snippet, optional. Button content.
 - `...restProps` — any additional HTML attributes spread onto the `<button>`.
 

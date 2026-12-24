@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import {
     DateInput,
@@ -8,7 +8,7 @@
     TextAreaInput,
     TextInput
   } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const s = assessment.data.scheduleCompliance;
   const yesNo = [
@@ -60,6 +60,7 @@
   {#if s.catchUpPlanRequired === 'yes'}
     <Field label="Catch-up plan details" inputId="catchUpDetails">
       <TextAreaInput
+        autoResize
         id="catchUpDetails"
         label="Catch-up plan details"
         rows={2}
@@ -128,6 +129,7 @@
   {#if s.activeExposureIncident === 'yes'}
     <Field label="Exposure details" inputId="exposureDetails">
       <TextAreaInput
+        autoResize
         id="exposureDetails"
         label="Exposure details"
         rows={2}
@@ -159,7 +161,7 @@
   {/if}
 
   <Field label="Notes" inputId="scheduleNotes">
-    <TextAreaInput id="scheduleNotes" label="Notes" rows={2} bind:value={s.notes} />
+    <TextAreaInput autoResize id="scheduleNotes" label="Notes" rows={2} bind:value={s.notes} />
   </Field>
 </Fieldset>
 

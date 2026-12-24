@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import {
     DateInput,
     RadioGroup,
@@ -32,6 +32,7 @@
 
   <Field label="Restrictions details" inputId="restrictionsDetails">
     <TextAreaInput
+      autoResize
       id="restrictionsDetails"
       label="Restrictions details"
       rows={3}
@@ -63,6 +64,7 @@
 
   <Field label="Remedial actions" inputId="remedialActions">
     <TextAreaInput
+      autoResize
       id="remedialActions"
       label="Remedial actions"
       rows={3}
@@ -72,6 +74,7 @@
 
   <Field label="Referrals required" inputId="referralsRequired">
     <TextAreaInput
+      autoResize
       id="referralsRequired"
       label="Referrals required"
       rows={3}
@@ -120,6 +123,7 @@
 
   <Field label="Fitness decision notes" inputId="fitnessDecisionNotes">
     <TextAreaInput
+      autoResize
       id="fitnessDecisionNotes"
       label="Fitness decision notes"
       rows={3}

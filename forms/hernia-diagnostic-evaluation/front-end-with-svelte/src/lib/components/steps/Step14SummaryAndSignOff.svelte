@@ -4,11 +4,11 @@
   // differs from the computed urgency), and the electronic signature. Safety
   // flags are computed independently of the override and are always shown —
   // see doc/safety-case-notes.md hazard H-01.
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { Panel, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { OPTIONS } from '#lib/config/options.js';
   import { recommendationDisplay, urgencyDisplay } from '#lib/engine/grader.js';
   import { titleCase } from '#lib/engine/utils.js';
@@ -146,6 +146,7 @@
   </Field>
   <Field label="Additional notes" inputId="summary-additionalNotes">
     <TextAreaInput
+      autoResize
       id="summary-additionalNotes"
       label="Additional notes"
       rows={3}

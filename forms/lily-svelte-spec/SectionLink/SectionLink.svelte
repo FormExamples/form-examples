@@ -6,7 +6,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, optional. Accepted but not rendered; the link's name is its children.
+    //   label — string, optional. Optional accessible name for the link.
     //   href — string, default "#top". The link target.
     //   children — Snippet, required. The content.
     //   ...restProps — additional HTML attributes spread onto the root <a>.
@@ -22,8 +22,8 @@
     //   - Enter: follows the link (native browser behaviour)
     //
     // Accessibility:
-    //   - A native <a href>; the children are the accessible name
-    //   - `label` is not rendered, so put the text in the children
+    //   - A native <a href> uses the link text as its default name
+    //   - When adding context with `label`, include the visible text
     //
     // Internationalization:
     //   - No hardcoded user-facing strings
@@ -35,6 +35,7 @@
     //   - MDN <a>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a
 
     import type { SvelteHTMLElements } from "svelte/elements";
+    import { resolveLabel } from "../Label/resolve-label";
     import type { Snippet } from "svelte";
 
     let {
@@ -55,6 +56,7 @@
     class={["section-link", className]}
     {href}
     {...restProps}
+    aria-label={resolveLabel(label, restProps["aria-label"])}
 >
     {@render children?.()}
 </a>

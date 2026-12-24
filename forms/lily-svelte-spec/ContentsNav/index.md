@@ -48,7 +48,15 @@ Set `spy` to highlight the table-of-contents entry for the section the reader is
 `<a href="#id">` elements inside the nav and the targets are the elements with those ids, so the list works as a
 plain jump list without script.
 
+Only links with a matching target in the same document or shadow root participate. A matching URL fragment takes priority until the first scroll. Modified clicks and links that download a file or open another window leave the current section alone. Turning off `spy` restores the original link attributes.
+
 ```svelte
+<script lang="ts">
+  import ContentsNav from "./ContentsNav.svelte";
+  import ContentsList from "../ContentsList/ContentsList.svelte";
+  import ContentsListItem from "../ContentsListItem/ContentsListItem.svelte";
+</script>
+
 <ContentsNav
   label="On this page"
   spy
@@ -148,3 +156,7 @@ plain jump list without script.
 ---
 
 Lily™ and Lily Design System™ are trademarks.
+
+## Tracking changes
+
+A click on a section link marks it while scrolling settles. Modified clicks, downloads and links that open a new window leave the current section unchanged. Changing the link destination releases the mark. Stopping tracking restores the original link attributes.

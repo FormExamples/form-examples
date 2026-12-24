@@ -26,6 +26,8 @@
     //     described by the anchor words.
     import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack } from "svelte";
+    import { afterFormReset, formOwner } from "../after-form-reset";
+    import { ratingDescription } from "../rating-scale";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -60,24 +62,28 @@
 
     // Form reset restores the first value, as the other pickers do.
     let root: HTMLFieldSetElement | undefined = $state();
+    let stopReset: ReturnType<typeof afterFormReset> | undefined;
     const initialValue = untrack(() => value);
     $effect(() => {
-        const form = root?.form ?? root?.closest("form");
+        const form = formOwner(root, restProps.form ?? undefined);
         if (!form) return;
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const onReset = (event: Event) => {
-            clearTimeout(timer);
-            timer = setTimeout(() => {
-                if (event.defaultPrevented) return;
-                value = initialValue;
-            }, 0);
-        };
-        form.addEventListener("reset", onReset);
-        return () => {
-            clearTimeout(timer);
-            form.removeEventListener("reset", onReset);
-        };
+        stopReset = afterFormReset(form, () => (value = initialValue));
+        return stopReset;
     });
+
+    // Write the native default once. Reassigning defaultChecked after a
+    // reset can clear a newly selected radio earlier in document order.
+    function setInitialSelection(radio: HTMLInputElement) {
+        if (radio.value === initialValue) {
+            radio.checked = radio.value === value;
+            radio.defaultChecked = true;
+        }
+    }
+
+    function choose(step: number) {
+        stopReset?.takeReset();
+        value = String(step);
+    }
 </script>
 
 <!-- NumericRatingScalePicker.svelte -->
@@ -98,14 +104,18 @@
                     type="radio"
                     {name}
                     value={String(step)}
+                    form={restProps.form}
+                    use:setInitialSelection
                     checked={value === String(step)}
                     required={required && i === 0}
-                    aria-describedby={i === 0 && minLabel
-                        ? `${id}-min`
-                        : i === steps.length - 1 && maxLabel
-                          ? `${id}-max`
-                          : undefined}
-                    onchange={() => (value = String(step))}
+                    aria-describedby={ratingDescription(
+                        id,
+                        i === 0,
+                        i === steps.length - 1,
+                        minLabel,
+                        maxLabel,
+                    )}
+                    onchange={() => choose(step)}
                 />{` ${step}`}</label
             >
         {/each}

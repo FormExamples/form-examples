@@ -38,6 +38,7 @@
     //   - label, headerText, expandLabel are REQUIRED
     //   - Stable panel id is generated when not supplied
 
+    import { disclosureActivation } from "../Details/disclosure";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -49,7 +50,7 @@
         expandLabel,
         expanded = $bindable(false),
         ontoggle = undefined,
-        panelId = `government-banner-panel-${uid}`,
+        panelId,
         children = undefined,
         ...restProps
     }: {
@@ -81,6 +82,8 @@
         | "children"
     > = $props();
 
+    const detailsId = $derived(panelId?.trim() || `government-banner-panel-${uid}`);
+
     // The banner opens itself, like a native disclosure (tasks.md P54-T1); bind:expanded or ontoggle to follow it.
     function handleToggle() {
         expanded = !expanded;
@@ -100,7 +103,8 @@
             type="button"
             class="government-banner-toggle"
             aria-expanded={expanded}
-            aria-controls={panelId}
+            aria-controls={detailsId}
+            {...disclosureActivation(restProps["aria-disabled"])}
             onclick={handleToggle}
         >
             {expandLabel}
@@ -108,7 +112,7 @@
     </header>
     <div
         class="government-banner-details"
-        id={panelId}
+        id={detailsId}
         hidden={!expanded}
     >
         {#if children}

@@ -1,6 +1,6 @@
 # CalendarRangePicker
 
-A headless container for calendar-based date-range selection. Renders a `<div role="group">` with a required `aria-label`. Provides the semantic shell; the consumer supplies the calendar grid, range highlighting, and keyboard interactions.
+A headless container for calendar-based date-range selection. Renders a `<div role="group">` named by `label` or `aria-labelledby`. Provides the semantic shell; the consumer supplies the calendar grid, range highlighting, and keyboard interactions.
 
 ## What it is
 
@@ -9,7 +9,7 @@ A headless Svelte 5 wrapper intended to host a `CalendarTable` (or similar) with
 ## What it does
 
 - Renders `<div class="calendar-range-picker {className}" role="group" aria-label={label}>`.
-- Applies `role="group"` to signal that the widget manages its own keyboard interactions instead of standard document navigation.
+- Groups the controls under a single name. A blank `aria-label` leaves the component label intact.
 - Spreads additional HTML attributes onto the `<div>`.
 
 ## When to use it
@@ -26,12 +26,12 @@ A headless Svelte 5 wrapper intended to host a `CalendarTable` (or similar) with
 
 ## How to use it
 
-Import `CalendarRangePicker` from `./CalendarRangePicker.svelte`. Pass `label`. Compose the inner grid and custom keyboard/selection logic yourself.
+Import `CalendarRangePicker` from `./CalendarRangePicker.svelte`. Name the group with `label` or reference a visible heading with `aria-labelledby`. The inner `CalendarTable` handles grid navigation. Your application chooses the range.
 
 ## Props
 
 - `class` — string, default `""`. CSS class appended after the base `calendar-range-picker` class.
-- `label` — string, required. Accessible name via `aria-label`.
+- `label` — string, optional when `aria-labelledby` names the group. A blank value leaves out `aria-label`.
 - `children` — `Snippet`, required. Calendar grid content.
 - `...restProps` — additional HTML attributes spread onto the `<div>`.
 
@@ -123,7 +123,7 @@ Import `CalendarRangePicker` from `./CalendarRangePicker.svelte`. Pass `label`. 
 
 ## Accessibility
 
-- `role="group"` tells screen readers the widget handles its own key handling; the consumer must implement arrow-key navigation, Enter/Space selection, and range extension (e.g. Shift+click).
+- `role="group"` preserves screen reader navigation. The calendar inside the group handles keyboard navigation and selection.
 - `aria-label` names the picker.
 - Focus management and range highlighting are the consumer's responsibility.
 - Follows the WAI-ARIA group role; a keyed calendar inside it follows the Grid pattern.

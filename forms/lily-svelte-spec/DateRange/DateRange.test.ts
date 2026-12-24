@@ -53,4 +53,38 @@ describe("DateRange", () => {
         await fireEvent.input(screen.getByLabelText("To"), { target: { value: "2026-11-28" } });
         expect(bound).toEqual({ start: "2026-11-21", end: "2026-11-28" });
     });
+
+    test("both dates follow a reassigned external form and reset only with their current owner", async () => {
+        const first = document.createElement("form");
+        const second = document.createElement("form");
+        first.id = "first";
+        second.id = "second";
+        document.body.append(first, second);
+        try {
+            const { container, rerender } = render(Subject, {
+                props: {
+                    label: "Trip",
+                    startLabel: "From",
+                    endLabel: "To",
+                    form: "first",
+                    start: "2025-01-12",
+                    end: "2025-01-17",
+                },
+            });
+            const [start, end] = container.querySelectorAll("input");
+            expect(start.form).toBe(first);
+            await rerender({ form: "second" });
+            expect(start.form).toBe(second);
+            expect(end.form).toBe(second);
+            await fireEvent.input(start, { target: { value: "2025-02-10" } });
+            await fireEvent.input(end, { target: { value: "2025-02-11" } });
+            first.reset();
+            expect([start.value, end.value]).toEqual(["2025-02-10", "2025-02-11"]);
+            second.reset();
+            expect([start.value, end.value]).toEqual(["2025-01-12", "2025-01-17"]);
+        } finally {
+            first.remove();
+            second.remove();
+        }
+    });
 });

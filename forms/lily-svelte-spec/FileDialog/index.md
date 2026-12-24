@@ -69,6 +69,16 @@ Bind `open` and provide dialog content as children.
 ### 1. Open file
 
 ```svelte
+<script lang="ts">
+  import FileDialog from "./FileDialog.svelte";
+  let open = $state(false);
+  const files = [{ name: "Budget.csv" }, { name: "Plan.pdf" }];
+</script>
+
+<button
+  type="button"
+  onclick={() => (open = true)}>Open open file</button
+>
 <FileDialog
   label="Open file"
   bind:open
@@ -86,19 +96,39 @@ Bind `open` and provide dialog content as children.
 ### 2. Save as
 
 ```svelte
+<script lang="ts">
+  import FileDialog from "./FileDialog.svelte";
+  import Field from "../Field/Field.svelte";
+  import TextInput from "../TextInput/TextInput.svelte";
+  let open = $state(false);
+  let filename = $state("");
+  function save() {
+    if (filename.trim()) open = false;
+  }
+</script>
+
+<button
+  type="button"
+  onclick={() => (open = true)}>Open save as</button
+>
 <FileDialog
   label="Save as"
   bind:open
 >
   <Field label="Filename">
-    <TextInput
-      label="Filename"
-      bind:value={filename}
-    />
-  </Field>
+    {#snippet children({ id })}<TextInput
+        {id}
+        bind:value={filename}
+      />
+    {/snippet}</Field
+  >
   <button
     type="button"
     onclick={save}>Save</button
+  >
+  <button
+    type="button"
+    onclick={() => (open = false)}>Close</button
   >
 </FileDialog>
 ```
@@ -106,17 +136,44 @@ Bind `open` and provide dialog content as children.
 ### 3. Escape closes
 
 ```svelte
+<script lang="ts">
+  import FileDialog from "./FileDialog.svelte";
+  let open = $state(false);
+</script>
+
+<button
+  type="button"
+  onclick={() => (open = true)}>Open choose folder</button
+>
 <FileDialog
   label="Choose folder"
   bind:open
 >
   <p>Press Escape to cancel.</p>
+  <button
+    type="button"
+    onclick={() => (open = false)}>Close</button
+  >
 </FileDialog>
 ```
 
 ### 4. With selection callback
 
 ```svelte
+<script lang="ts">
+  import FileDialog from "./FileDialog.svelte";
+  let open = $state(false);
+  const images = [{ name: "Lake.jpg" }, { name: "Hill.jpg" }];
+  let chosen = $state("");
+  function pick(image: { name: string }) {
+    chosen = image.name;
+  }
+</script>
+
+<button
+  type="button"
+  onclick={() => (open = true)}>Open select image</button
+>
 <FileDialog
   label="Select image"
   bind:open
@@ -130,32 +187,47 @@ Bind `open` and provide dialog content as children.
       }}>{img.name}</button
     >
   {/each}
+  <button
+    type="button"
+    onclick={() => (open = false)}>Close</button
+  >
 </FileDialog>
+<p role="status">{chosen}</p>
 ```
 
 ### 5. Controlled from a menu
 
 ```svelte
+<script lang="ts">
+  import FileDialog from "./FileDialog.svelte";
+  import DropdownMenu from "../DropdownMenu/DropdownMenu.svelte";
+  let open = $state(false);
+</script>
+
 <DropdownMenu label="File">
-  <li
+  <button
+    type="button"
     role="menuitem"
     tabindex="-1"
-    onclick={() => (open = true)}
+    onclick={() => (open = true)}>Open file</button
   >
-    Open…
-  </li>
 </DropdownMenu>
 <FileDialog
   label="Open"
-  bind:open>…</FileDialog
->
+  bind:open
+  ><p>Recent files</p>
+  <button
+    type="button"
+    onclick={() => (open = false)}>Close</button
+  >
+</FileDialog>
 ```
 
 ## Accessibility
 
 - Implicit `role="dialog"` from the `<dialog>` element.
 - `aria-label` names the dialog.
-- Escape closes the dialog; consumers should additionally manage focus trapping and focus return.
+- The browser keeps focus inside the native modal. Escape closes the file dialog after any open popup has closed. Focus returns to the opener.
 
 ## Related components
 

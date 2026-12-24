@@ -142,4 +142,46 @@ describe("VideoPlayer autoplay", () => {
         await tick();
         expect(container.querySelector("video")).toBeTruthy();
     });
+
+    test("autoplay uses the latest sample for this video and requires half visibility", () => {
+        vi.stubGlobal("IntersectionObserver", StubObserver);
+        const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
+        const pause = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+        const { container } = render(Subject, { src: "/v.mp4", label: "Demo", autoplay: true });
+        const video = container.querySelector("video")!;
+        const observer = StubObserver.last!;
+        const sample = (intersectionRatio: number, target: Element = video) =>
+            ({ target, isIntersecting: true, intersectionRatio }) as IntersectionObserverEntry;
+        observer.callback(
+            [sample(0.8), sample(0.49), sample(1, document.createElement("video"))],
+            observer as unknown as IntersectionObserver,
+        );
+        expect(play).not.toHaveBeenCalled();
+        expect(pause).toHaveBeenCalledOnce();
+        observer.callback([sample(0.5)], observer as unknown as IntersectionObserver);
+        expect(play).toHaveBeenCalledOnce();
+    });
+    test("replacing the source requests fresh visibility and discards queued callbacks", async () => {
+        vi.stubGlobal("IntersectionObserver", StubObserver);
+        const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
+        const { container, rerender, unmount } = render(Subject, {
+            src: "/first.mp4",
+            label: "Demo",
+            autoplay: true,
+        });
+        const video = container.querySelector("video")!;
+        const first = StubObserver.last!;
+        await rerender({ src: "/next.mp4" });
+        expect(first.disconnected).toBe(true);
+        const second = StubObserver.last!;
+        expect(second).not.toBe(first);
+        expect(second.targets).toEqual([video]);
+        first.fire(video, true);
+        expect(play).not.toHaveBeenCalled();
+        second.fire(video, true);
+        unmount();
+        expect(second.disconnected).toBe(true);
+        second.fire(video, true);
+        expect(play).toHaveBeenCalledOnce();
+    });
 });

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { SPAQ_OPTIONS } from '#lib/engine/sad-rules.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -108,7 +108,13 @@
   </Field>
 
   <Field label="Energy notes" inputId="energyNotes">
-    <TextAreaInput id="energyNotes" label="Energy notes" rows={3} bind:value={e.energyNotes} />
+    <TextAreaInput
+      autoResize
+      id="energyNotes"
+      label="Energy notes"
+      rows={3}
+      bind:value={e.energyNotes}
+    />
   </Field>
 </Fieldset>
 

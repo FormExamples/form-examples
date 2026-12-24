@@ -42,19 +42,23 @@ A headless Svelte 5 component that renders a single `<div class="affix">` whose 
 </script>
 
 <Affix offsetTop={64}>
-  <nav aria-label="Section">…</nav>
+  <nav aria-label="Section"><a href="#overview">Overview</a></nav>
 </Affix>
 ```
 
 ### Pin to bottom
 
 ```svelte
+<script lang="ts">
+  import Affix from "./Affix.svelte";
+</script>
+
 <Affix offsetBottom={16}>
   <div
-    role="toolbar"
+    role="group"
     aria-label="Quick actions"
   >
-    …
+    <a href="#top">Back to top</a>
   </div>
 </Affix>
 ```

@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const d = assessment.data.diagnosticResults;
@@ -35,6 +35,7 @@
   {#if d.ecgNormal === 'no'}
     <Field label="ECG findings" inputId="ecgFindings">
       <TextAreaInput
+        autoResize
         id="ecgFindings"
         label="ECG findings"
         rows={3}
@@ -72,6 +73,7 @@
     </Field>
     <Field label="Echocardiogram findings" inputId="echoFindings">
       <TextAreaInput
+        autoResize
         id="echoFindings"
         label="Echocardiogram findings"
         rows={3}
@@ -113,6 +115,7 @@
     </Field>
     <Field label="Stress test details" inputId="stressTestDetails">
       <TextAreaInput
+        autoResize
         id="stressTestDetails"
         label="Stress test details"
         rows={3}
@@ -141,6 +144,7 @@
   {#if d.cathPerformed === 'yes'}
     <Field label="Catheterization findings" inputId="cathFindings">
       <TextAreaInput
+        autoResize
         id="cathFindings"
         label="Catheterization findings"
         rows={3}

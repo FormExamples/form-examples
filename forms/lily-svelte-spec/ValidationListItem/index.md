@@ -33,22 +33,24 @@ A headless Svelte 5 component inspired by the U.S. Web Design System (USWDS) Val
 
 ## Usage
 
+Use words to describe each state. The default status is `pending`. The `data-status` attribute is available for styling.
+
 ```svelte
 <script lang="ts">
-  import ValidationList from "../ValidationList/ValidationList.svelte";
   import ValidationListItem from "./ValidationListItem.svelte";
+  import ValidationList from "../ValidationList/ValidationList.svelte";
 </script>
 
-<ValidationList label="Password requirements">
-  <ValidationListItem status="passed">At least 8 characters</ValidationListItem>
-  <ValidationListItem status="pending">One uppercase letter</ValidationListItem>
-  <ValidationListItem status="failed">One number</ValidationListItem>
-</ValidationList>
+<ValidationList label="Upload requirements"
+  ><ValidationListItem status="passed">File type accepted</ValidationListItem><ValidationListItem
+    status="failed">File too large</ValidationListItem
+  ><ValidationListItem>Waiting to check file name</ValidationListItem></ValidationList
+>
 ```
 
 ## Accessibility
 
-- The parent `ValidationList` provides `aria-live="polite"`; status changes on this item are announced when its text or status changes.
+- The parent `ValidationList` defaults to `aria-live="polite"`. Change the text to communicate each new status.
 - Convey status meaningfully through the rule text itself, since `data-status` is for styling only.
 
 ## Related components

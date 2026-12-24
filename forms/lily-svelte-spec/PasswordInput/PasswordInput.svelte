@@ -1,4 +1,6 @@
 <script lang="ts">
+    import { resolveLabel } from "../Label/resolve-label";
+    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     // PasswordInput component
     //
@@ -72,16 +74,19 @@
         SvelteHTMLElements["input"],
         "label" | "value" | "autocomplete" | "required" | "disabled"
     > = $props();
+
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
 </script>
 
 <!-- PasswordInput.svelte -->
 <input
     class={["password-input", className]}
-    type="password"
-    aria-label={label || undefined}
     bind:value
     {autocomplete}
     {required}
     {disabled}
     {...restProps}
+    type="password"
+    aria-label={accessibleLabel}
+    {@attach inputReset(restProps.form, (input) => (value = input.value))}
 />

@@ -3,7 +3,7 @@
   import { linguisticCriteria } from '#lib/engine/rules.js';
   import { gradeOET } from '#lib/engine/oet-grader.js';
   import { scoreText } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 

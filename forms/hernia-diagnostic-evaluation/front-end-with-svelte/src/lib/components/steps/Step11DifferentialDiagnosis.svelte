@@ -1,8 +1,8 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { YES_NO } from '#lib/config/options.js';
   import { evaluationStore } from '#lib/stores/assessment.svelte.js';
 
@@ -93,6 +93,7 @@
   </Field>
   <Field label="Differential notes" inputId="differential-differentialNotes">
     <TextAreaInput
+      autoResize
       id="differential-differentialNotes"
       label="Differential notes"
       rows={3}

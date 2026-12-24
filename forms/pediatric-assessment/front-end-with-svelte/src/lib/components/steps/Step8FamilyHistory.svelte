@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -33,6 +33,7 @@
   {#if fh.geneticConditions === 'yes'}
     <Field label="Please describe genetic conditions" inputId="geneticDetails">
       <TextAreaInput
+        autoResize
         id="geneticDetails"
         label="Genetic condition details"
         rows={3}
@@ -60,6 +61,7 @@
   {#if fh.chronicDiseases === 'yes'}
     <Field label="Please describe chronic diseases" inputId="chronicFamilyDetails">
       <TextAreaInput
+        autoResize
         id="chronicFamilyDetails"
         label="Chronic disease details"
         rows={3}
@@ -87,6 +89,7 @@
   {#if fh.developmentalDisorders === 'yes'}
     <Field label="Please describe developmental disorders" inputId="devDisorderDetails">
       <TextAreaInput
+        autoResize
         id="devDisorderDetails"
         label="Developmental disorder details"
         rows={3}

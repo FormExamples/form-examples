@@ -54,6 +54,8 @@
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
+    import { buttonActivation } from "../Button/disabled-activation";
+    import { createClipboardCopy } from "../clipboard-copy";
     import { selectText } from "../select-text";
     import type { Snippet } from "svelte";
 
@@ -64,6 +66,7 @@
         fallback = undefined,
         duration = 2000,
         label,
+        onclick,
         onsuccess = undefined,
         onerror = undefined,
         children = undefined,
@@ -100,27 +103,25 @@
     );
 
     let copied = $state(false);
-    let timer: ReturnType<typeof setTimeout> | undefined;
+    const clipboard = createClipboardCopy((value) => {
+        copied = value;
+    });
+    $effect(() => clipboard.cancel);
 
-    // A pending reset is the only thing this button keeps; it goes when the button does.
-    $effect(() => () => clearTimeout(timer));
+    async function handleClick(event: MouseEvent & { currentTarget: HTMLButtonElement }) {
+        if (event.currentTarget.matches(":disabled")) return;
+        onclick?.(event);
+        if (event.defaultPrevented) return;
 
-    async function handleClick() {
-        clearTimeout(timer);
-        copied = false;
-        try {
-            // `text` is required unless `copy` is given; no default text is invented for neither.
-            const value = copy ? await copy() : text!;
-            await navigator.clipboard.writeText(value);
-            copied = true;
-            onsuccess?.();
-            timer = setTimeout(() => {
-                copied = false;
-            }, duration);
-        } catch (err) {
-            if (fallback) selectText(fallback);
-            onerror?.(err);
-        }
+        return clipboard.copy({
+            source: () => (copy ? copy() : text),
+            duration,
+            success: onsuccess,
+            failure: onerror,
+            fallback: () => {
+                if (fallback) selectText(fallback);
+            },
+        });
     }
 </script>
 
@@ -132,6 +133,7 @@
     data-copied={copied}
     onclick={handleClick}
     {...restProps}
+    {...buttonActivation(restProps, restProps.disabled)}
 >
     {#if children}
         {@render children()}

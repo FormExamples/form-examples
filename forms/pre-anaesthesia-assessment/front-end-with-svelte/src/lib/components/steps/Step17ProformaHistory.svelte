@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
   import { store } from '#lib/stores/assessment.svelte.js';
@@ -37,7 +37,7 @@
       <DateInput label="Date of registration" bind:value={h.registrationDate} />
     </Field>
     <Field label="Pre-op diagnosis" class="field-span-2">
-      <TextAreaInput label="Pre-op diagnosis" rows={2} bind:value={h.preOpDiagnosis} />
+      <TextAreaInput autoResize label="Pre-op diagnosis" rows={2} bind:value={h.preOpDiagnosis} />
     </Field>
   </div>
 

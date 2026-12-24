@@ -13,7 +13,7 @@ See [components/success-panel/index.md](../../../components/success-panel/index.
   import SuccessPanel from "./SuccessPanel.svelte";
 </script>
 
-<SuccessPanel />
+<SuccessPanel label="Booking confirmed">Your booking reference is AB12.</SuccessPanel>
 ```
 
 ## Files

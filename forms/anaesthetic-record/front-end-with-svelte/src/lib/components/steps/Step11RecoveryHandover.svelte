@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const h = $state(assessment.data.handover);
 </script>
@@ -41,6 +41,7 @@
 
   <Field label="Analgesia plan" inputId="handover-analgesiaPlan">
     <TextAreaInput
+      autoResize
       id="handover-analgesiaPlan"
       label="Analgesia plan"
       rows={2}
@@ -51,6 +52,7 @@
 
   <Field label="Antiemetic plan" inputId="handover-antiemeticPlan">
     <TextAreaInput
+      autoResize
       id="handover-antiemeticPlan"
       label="Antiemetic plan"
       rows={2}
@@ -70,6 +72,7 @@
 
   <Field label="Outstanding tasks" inputId="handover-outstandingTasks">
     <TextAreaInput
+      autoResize
       id="handover-outstandingTasks"
       label="Outstanding tasks"
       rows={2}

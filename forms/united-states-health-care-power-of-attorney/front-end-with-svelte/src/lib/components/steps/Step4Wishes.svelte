@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const w = assessment.data.wishes;
 </script>
@@ -94,6 +94,7 @@
   </Field>
   <Field label="Other wishes or values" inputId="wishes-wishesNote">
     <TextAreaInput
+      autoResize
       id="wishes-wishesNote"
       label="Other wishes or values"
       rows={3}

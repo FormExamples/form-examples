@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const s = assessment.data.systemicConditions;
   const yesNo = [
@@ -124,6 +124,7 @@
   {#if s.autoimmune === 'yes'}
     <Field label="Please provide details" inputId="autoimmuneDetails">
       <TextAreaInput
+        autoResize
         id="autoimmuneDetails"
         label="Autoimmune details"
         rows={2}
@@ -151,6 +152,7 @@
   {#if s.thyroidEyeDisease === 'yes'}
     <Field label="Thyroid eye disease details" inputId="tedDetails">
       <TextAreaInput
+        autoResize
         id="tedDetails"
         label="TED details"
         rows={2}
@@ -177,6 +179,7 @@
   {#if s.neurological === 'yes'}
     <Field label="Neurological condition details" inputId="neuroDetails">
       <TextAreaInput
+        autoResize
         id="neuroDetails"
         label="Neurological details"
         rows={2}

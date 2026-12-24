@@ -4,7 +4,7 @@
   import { store } from '#lib/stores/assessment.svelte.js';
   import { CRITERIA, SECTIONS } from '#lib/engine/criteria.js';
   import FlagBanner from '#lib/components/ui/FlagBanner.svelte';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { Button, Panel } from '@lilydesignsystem/svelte-headless';
 
   const id = $derived(page.params.id ?? 'new');

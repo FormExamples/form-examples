@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -12,6 +12,7 @@
 
   <Field label="Medications prescribed" inputId="medicationsPrescribed">
     <TextAreaInput
+      autoResize
       id="medicationsPrescribed"
       label="Medications prescribed"
       rows={3}
@@ -21,6 +22,7 @@
   </Field>
   <Field label="Antibiotic plan" inputId="antibioticPlan">
     <TextAreaInput
+      autoResize
       id="antibioticPlan"
       label="Antibiotic plan"
       rows={2}
@@ -30,6 +32,7 @@
   </Field>
   <Field label="Thromboprophylaxis" inputId="thromboprophylaxis">
     <TextAreaInput
+      autoResize
       id="thromboprophylaxis"
       label="Thromboprophylaxis"
       rows={2}
@@ -39,6 +42,7 @@
   </Field>
   <Field label="Analgesia plan" inputId="analgesiaPlan">
     <TextAreaInput
+      autoResize
       id="analgesiaPlan"
       label="Analgesia plan"
       rows={2}
@@ -48,6 +52,7 @@
   </Field>
   <Field label="Diet plan" inputId="dietPlan">
     <TextAreaInput
+      autoResize
       id="dietPlan"
       label="Diet plan"
       rows={2}
@@ -57,6 +62,7 @@
   </Field>
   <Field label="Mobilisation plan" inputId="mobilisationPlan">
     <TextAreaInput
+      autoResize
       id="mobilisationPlan"
       label="Mobilisation plan"
       rows={2}
@@ -66,6 +72,7 @@
   </Field>
   <Field label="Wound care instructions" inputId="woundCareInstructions">
     <TextAreaInput
+      autoResize
       id="woundCareInstructions"
       label="Wound care instructions"
       rows={2}
@@ -75,6 +82,7 @@
   </Field>
   <Field label="Follow-up plan" inputId="followUpPlan">
     <TextAreaInput
+      autoResize
       id="followUpPlan"
       label="Follow-up plan"
       rows={2}
@@ -84,6 +92,7 @@
   </Field>
   <Field label="Discharge criteria" inputId="dischargeCriteria">
     <TextAreaInput
+      autoResize
       id="dischargeCriteria"
       label="Discharge criteria"
       rows={2}
@@ -93,6 +102,7 @@
   </Field>
   <Field label="Alerts & escalation" inputId="alertsAndEscalation">
     <TextAreaInput
+      autoResize
       id="alertsAndEscalation"
       label="Alerts & escalation"
       rows={2}

@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import {
     CheckboxGroup,
     CheckboxInput,
@@ -41,6 +41,7 @@
     description="Budget, equipment orders, training, and other resources allocated."
   >
     <TextAreaInput
+      autoResize
       id="supportResourcesDetail"
       aria-describedby="supportResourcesDetail-desc"
       label="Support resources"
@@ -56,6 +57,7 @@
     description="Who is responsible for implementing each agreed adjustment."
   >
     <TextAreaInput
+      autoResize
       id="responsibilitiesDetail"
       aria-describedby="responsibilitiesDetail-desc"
       label="Responsibilities"

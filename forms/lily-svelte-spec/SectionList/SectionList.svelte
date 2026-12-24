@@ -5,7 +5,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, optional. Accepted for API symmetry but not rendered by this component.
+    //   label — string, optional. Accessible name for the list.
     //   children — Snippet, required. The SectionListItem children.
     //   ...restProps — additional HTML attributes spread onto the root <ul>.
     //
@@ -19,7 +19,7 @@
     //   - None -- not interactive; any interactive children handle their own keys
     //
     // Accessibility:
-    //   - `label` is not rendered; name the element through restProps (aria-label or aria-labelledby) if it needs one
+    //   - Use label to distinguish lists or aria-labelledby to reference a heading
     //
     // Internationalization:
     //   - No hardcoded user-facing strings
@@ -31,6 +31,7 @@
     //   - MDN <ul>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ul
 
     import type { SvelteHTMLElements } from "svelte/elements";
+    import { resolveLabel } from "../Label/resolve-label";
     import type { Snippet } from "svelte";
 
     let {
@@ -48,6 +49,7 @@
 <ul
     class={["section-list", className]}
     {...restProps}
+    aria-label={resolveLabel(label, restProps["aria-label"])}
 >
     {@render children?.()}
 </ul>

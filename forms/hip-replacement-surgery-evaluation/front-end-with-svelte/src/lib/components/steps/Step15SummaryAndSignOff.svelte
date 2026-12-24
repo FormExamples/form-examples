@@ -4,10 +4,10 @@
   // with a mandatory reason when it differs, and always shows every fired
   // safety flag — flags are never filtered by the override. See
   // doc/safety-case-notes.md.
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import { OPTIONS } from '#lib/config/options.js';
   import { CANDIDACY_LABELS, ohsCategoryText, ohsTotalText } from '#lib/engine/grader.js';
@@ -96,6 +96,7 @@
   </Field>
   <Field label="Clinician notes" inputId="summary-clinicianNotes">
     <TextAreaInput
+      autoResize
       id="summary-clinicianNotes"
       label="Clinician notes"
       rows={3}
@@ -104,6 +105,7 @@
   </Field>
   <Field label="Additional notes" inputId="summary-additionalNotes">
     <TextAreaInput
+      autoResize
       id="summary-additionalNotes"
       label="Additional notes"
       rows={2}

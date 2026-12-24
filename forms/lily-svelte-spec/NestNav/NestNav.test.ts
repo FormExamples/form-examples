@@ -46,4 +46,53 @@ describe("NestNav", () => {
         });
         expect(() => unmount()).not.toThrow();
     });
+
+    test("keeps the opener linked when a level is reused for a different ID and path", async () => {
+        const { rerender } = render(Fixture, { props: { levelId: "old" } });
+        const opener = button("Electronics");
+        expect(opener.getAttribute("aria-controls")).toBe("old");
+        await rerender({ levelId: "revised", value: "devices" });
+        await tick();
+        expect(opener.getAttribute("aria-controls")).toBe("revised");
+        opener.click();
+        await tick();
+        expect(screen.getByRole("list", { name: "Electronics" }).id).toBe("revised");
+        expect(screen.getByRole("status").textContent).toBe("devices");
+    });
+    test("allows the consumer to veto either direction and restores focus on back", async () => {
+        const { rerender } = render(Fixture, { props: { preventOpen: true } });
+        const opener = button("Electronics");
+        opener.click();
+        await tick();
+        expect(link("All electronics")).toBeNull();
+        await rerender({ preventOpen: false, disabled: true });
+        opener.click();
+        await tick();
+        expect(link("All electronics")).toBeNull();
+        await rerender({ disabled: false, preventBack: true });
+        opener.click();
+        await tick();
+        const back = button("All departments");
+        back.click();
+        await tick();
+        expect(link("All electronics")).toBeTruthy();
+        await rerender({ preventBack: false });
+        back.click();
+        await tick();
+        expect(link("All electronics")).toBeNull();
+        expect(document.activeElement).toBe(opener);
+    });
+
+    test("a removed level releases the opener without stealing focus", async () => {
+        const { container } = render(Fixture);
+        const opener = button("Electronics");
+        opener.focus();
+        const id = opener.getAttribute("aria-controls")!;
+        const list = container.ownerDocument.getElementById(id)!;
+        list.remove();
+        await tick();
+        expect(opener.hasAttribute("aria-controls")).toBe(false);
+        expect(opener.getAttribute("aria-expanded")).toBe("false");
+        expect(document.activeElement).toBe(opener);
+    });
 });

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const ps = assessment.data.psychologicalReadiness;
@@ -135,6 +135,7 @@
   {#if ps.criticalIncidentExposure === 'yes'}
     <Field label="Critical incident details" inputId="criticalIncidentDetails">
       <TextAreaInput
+        autoResize
         id="criticalIncidentDetails"
         label="Critical incident details"
         rows={3}
@@ -164,6 +165,7 @@
 
   <Field label="Psychological notes" inputId="psychologicalNotes">
     <TextAreaInput
+      autoResize
       id="psychologicalNotes"
       label="Psychological notes"
       rows={3}

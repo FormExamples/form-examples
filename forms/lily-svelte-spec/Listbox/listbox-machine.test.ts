@@ -124,11 +124,14 @@ describe("active-descendant: movement", () => {
         expect(ad("Home", 0, {}, []).setActiveIndex).toBe(-1);
         expect(ad("End", 0, {}, []).setActiveIndex).toBe(-1);
     });
-    test("arrows and paging with no options are prevented and change nothing", () => {
+    test("arrows and paging with no options are prevented and clear any stale cursor", () => {
         for (const k of ["ArrowDown", "ArrowUp", "PageDown", "PageUp"]) {
-            const t = ad(k, 0, {}, []);
-            expect(t.preventDefault).toBe(true);
-            expect(t.setActiveIndex).toBeUndefined();
+            const stale = ad(k, 0, {}, []);
+            expect(stale.preventDefault).toBe(true);
+            expect(stale.setActiveIndex).toBe(-1);
+            const clean = ad(k, -1, {}, []);
+            expect(clean.preventDefault).toBe(true);
+            expect(clean.setActiveIndex).toBeUndefined();
         }
     });
     test("PageDown and PageUp move by pageSize (default 10), clamped when clamp is set", () => {
@@ -245,9 +248,28 @@ describe("active-descendant: typeahead", () => {
         expect(t.state.activeIndex).toBe(0);
         expect(t.state.typeahead.prefix).toBe("z");
     });
-    test("with no options nothing changes, not even the prefix", () => {
+    test("with no options nothing changes, not even the prefix, and stale activeIndex clears", () => {
         const t = type(at(0), "b", [1000], TA, []);
-        expect(t).toEqual({ state: at(0), preventDefault: false });
+        expect(t).toEqual({ state: at(-1), preventDefault: false });
+    });
+    test("shrinking list normalizes stale activeIndex on Enter, Space, and typeahead (tasks.md Phase 98)", () => {
+        const enter = listboxKeydown(at(2), key("Enter"), { labels: ["A"], now: 1000 }, TA);
+        expect(enter.activate).toBeUndefined();
+        expect(enter.setActiveIndex).toBe(-1);
+        expect(enter.state.activeIndex).toBe(-1);
+        expect(enter.preventDefault).toBe(true);
+
+        const space = listboxKeydown(at(2), key(" "), { labels: ["A"], now: 1000 }, TA);
+        expect(space.activate).toBeUndefined();
+        expect(space.setActiveIndex).toBe(-1);
+
+        const typed = listboxKeydown(at(2), key("a"), { labels: ["A"], now: 1000 }, TA);
+        expect(typed.setActiveIndex).toBe(0);
+        expect(typed.state.activeIndex).toBe(0);
+
+        const emptied = listboxKeydown(at(2), key("ArrowDown"), { labels: [], now: 1000 }, TA);
+        expect(emptied.setActiveIndex).toBe(-1);
+        expect(emptied.state.activeIndex).toBe(-1);
     });
     test("ignores modified keys, named keys and Space", () => {
         for (const mods of [{ ctrlKey: true }, { altKey: true }, { metaKey: true }]) {

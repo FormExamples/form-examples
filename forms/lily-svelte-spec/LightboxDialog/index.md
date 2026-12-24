@@ -9,7 +9,8 @@ LightboxDialog is a modal dialog that shows one picture at full size, with a clo
 - Renders, while open, a `<dialog>` holding `lightbox-dialog-close`, a `lightbox-dialog-figure` with the picture and an optional `lightbox-dialog-caption`, then optional `lightbox-dialog-previous` and `lightbox-dialog-next` buttons
 - Opens with `showModal()`: the page behind is inert, Tab stays inside, Escape closes, and focus returns to the opener
 - Previous and next only report; the consumer swaps the picture and the label, and decides whether to wrap round at the ends
-- Loads, zooms and pans nothing: the consumer supplies the full-size picture
+- Arrow keys inside a text field or editable caption move the caret. Outside those controls, horizontal arrows navigate the gallery.
+- Supply the full-size picture as the dialog content.
 
 ## Props
 
@@ -27,6 +28,16 @@ LightboxDialog is a modal dialog that shows one picture at full size, with a clo
 ## Usage
 
 ```svelte
+<script lang="ts">
+  import LightboxDialog from "./LightboxDialog.svelte";
+  let open = $state(false);
+  let index = $state(0);
+  const photos = [
+    { thumb: "/lake-small.jpg", src: "/lake.jpg", alt: "A lake at sunrise", caption: "Morning" },
+    { thumb: "/hill-small.jpg", src: "/hill.jpg", alt: "A hillside at sunset", caption: "Evening" },
+  ];
+</script>
+
 <button
   type="button"
   onclick={() => (open = true)}
@@ -97,7 +108,7 @@ The consumer provides all CSS styling. Hooks: `.lightbox-dialog`, `.lightbox-dia
 
 - Not yet checked with a screen reader.
 - No zoom, pan or swipe: a large picture can scroll inside the dialog in the consumer's CSS, and the browser's own zoom still works.
-- At the first or last picture, wrap round or leave out `previousLabel` or `nextLabel`. Never disable the button that has focus, which would lose it.
+- At the first or last picture, wrap round or leave out `previousLabel` or `nextLabel`. A missing or blank label omits that button and its arrow shortcut. Never disable the button that has focus, which would lose it.
 
 ### Disabled controls
 

@@ -32,8 +32,8 @@ A headless labeled container for grouping related content. Renders a `<section>`
 
 Import and wrap content. Provide a concise, descriptive `label`.
 
-```svelte
-import Panel from './Panel.svelte';
+```ts
+import Panel from "./Panel.svelte";
 ```
 
 ## Props

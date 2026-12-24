@@ -36,7 +36,7 @@ Import the component and place it inside a `TaskList` (or any `<ol>`/`<ul>`). Su
 
 - `class` — string, optional. Extra CSS class appended to `task-list-item`.
 - `label` — string, required. The visible task description text.
-- `checked` — boolean, default `false`, bindable via `bind:checked`. Whether the task is completed.
+- `checked` — boolean, default `false`, bindable via `bind:checked`. Whether the task is completed. A form reset restores the initial checked state and updates the binding.
 - `disabled` — boolean, default `false`. Whether the checkbox is disabled.
 - `...restProps` — any additional HTML attributes spread onto the `<li>`.
 
@@ -118,7 +118,7 @@ Import the component and place it inside a `TaskList` (or any `<ol>`/`<ul>`). Su
 
 - Native `<input type="checkbox">` provides the `checkbox` role, focus handling, `Space` to toggle, and ARIA state.
 - The `<label>` wrap associates the visible text with the checkbox without requiring an `id`.
-- `data-checked` and `data-disabled` attributes on the `<li>` are available for styling hooks; they do not replace ARIA — the native checkbox's `aria-checked` state is what assistive technology announces.
+- `data-checked` and `data-disabled` attributes on the `<li>` are available for styling hooks; they do not replace ARIA — the native checkbox's checked state is what assistive technology announces.
 - `disabled` removes the checkbox from the tab sequence and is conveyed to screen readers.
 
 ## Related components

@@ -1,16 +1,16 @@
 # DoList
 
-An ordered list of recommended practices, rendered as `<ol role="list">` with an accessible label. Paired with `DoListItem` or any `<li>` child content.
+An unordered list of recommended practices, rendered as `<ul role="list">` with an accessible label. Paired with `DoListItem` or any `<li>` child content.
 
 ## What it is
 
-`DoList` is the container for a "Do" guideline list in design system documentation, style guides, and instructional content. The `role="list"` preserves list semantics even when consumer CSS removes default list styling. The default `aria-label` is `"Do"`, but can be overridden for any locale.
+`DoList` is the container for a "Do" guideline list in design system documentation, style guides, and instructional content. The `role="list"` preserves list semantics even when consumer CSS removes default list styling. Supply the list label in the language of the page.
 
 ## What it does
 
-- Renders `<ol class="do-list" role="list" aria-label={label}>`.
+- Renders `<ul class="do-list" role="list" aria-label={label}>`.
 - Accepts `<li>` or `<DoListItem>` children.
-- Defaults `label` to `"Do"`.
+- Requires a localised `label`.
 
 ## When to use it
 
@@ -34,7 +34,7 @@ Wrap one or more `DoListItem` children inside `DoList`.
   import DoListItem from "../DoListItem/DoListItem.svelte";
 </script>
 
-<DoList>
+<DoList label="Recommended">
   <DoListItem>Use descriptive alt text for images</DoListItem>
   <DoListItem>Provide visible focus indicators</DoListItem>
   <DoListItem>Use sufficient color contrast</DoListItem>
@@ -46,16 +46,21 @@ Wrap one or more `DoListItem` children inside `DoList`.
 | Prop       | Type      | Default  | Description                               |
 | ---------- | --------- | -------- | ----------------------------------------- |
 | `class`    | `string`  | `""`     | CSS class appended to the base class.     |
-| `label`    | `string`  | `"Do"`   | Accessible name via `aria-label`.         |
+| `label`    | `string`  | required | Accessible name via `aria-label`.         |
 | `children` | `Snippet` | required | List items (typically `DoListItem`).      |
-| `...rest`  | `unknown` | —        | Additional HTML attributes on the `<ol>`. |
+| `...rest`  | `unknown` | —        | Additional HTML attributes on the `<ul>`. |
 
 ## Usage
 
 ### 1. Basic Do list
 
 ```svelte
-<DoList>
+<script lang="ts">
+  import DoList from "./DoList.svelte";
+  import DoListItem from "../DoListItem/DoListItem.svelte";
+</script>
+
+<DoList label="Recommended">
   <DoListItem>Write clear labels</DoListItem>
   <DoListItem>Use semantic HTML</DoListItem>
 </DoList>
@@ -64,6 +69,11 @@ Wrap one or more `DoListItem` children inside `DoList`.
 ### 2. Localised label
 
 ```svelte
+<script lang="ts">
+  import DoList from "./DoList.svelte";
+  import DoListItem from "../DoListItem/DoListItem.svelte";
+</script>
+
 <DoList label="Recommended">
   <DoListItem>Provide alt text for images</DoListItem>
   <DoListItem>Use sufficient color contrast</DoListItem>
@@ -80,10 +90,10 @@ Wrap one or more `DoListItem` children inside `DoList`.
   import DontListItem from "../DontListItem/DontListItem.svelte";
 </script>
 
-<DoList>
+<DoList label="Recommended">
   <DoListItem>Write clear error messages</DoListItem>
 </DoList>
-<DontList>
+<DontList label="Avoid">
   <DontListItem>Use technical jargon in errors</DontListItem>
 </DontList>
 ```
@@ -91,6 +101,11 @@ Wrap one or more `DoListItem` children inside `DoList`.
 ### 4. Many recommendations
 
 ```svelte
+<script lang="ts">
+  import DoList from "./DoList.svelte";
+  import DoListItem from "../DoListItem/DoListItem.svelte";
+</script>
+
 <DoList label="Accessibility checklist">
   <DoListItem>Use semantic elements</DoListItem>
   <DoListItem>Provide keyboard operability</DoListItem>
@@ -102,7 +117,15 @@ Wrap one or more `DoListItem` children inside `DoList`.
 ### 5. With custom class hook
 
 ```svelte
-<DoList class="guideline-list">
+<script lang="ts">
+  import DoList from "./DoList.svelte";
+  import DoListItem from "../DoListItem/DoListItem.svelte";
+</script>
+
+<DoList
+  label="Recommended"
+  class="guideline-list"
+>
   <DoListItem>Keep paragraphs short</DoListItem>
   <DoListItem>Prefer active voice</DoListItem>
 </DoList>

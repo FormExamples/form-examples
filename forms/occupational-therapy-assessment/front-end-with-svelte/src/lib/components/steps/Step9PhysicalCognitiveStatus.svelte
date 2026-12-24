@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -12,6 +12,7 @@
 
   <Field label="Upper Extremity Function" inputId="upperExtremity">
     <TextAreaInput
+      autoResize
       id="upperExtremity"
       label="Upper Extremity"
       rows={2}
@@ -22,6 +23,7 @@
 
   <Field label="Lower Extremity Function" inputId="lowerExtremity">
     <TextAreaInput
+      autoResize
       id="lowerExtremity"
       label="Lower Extremity"
       rows={2}
@@ -32,6 +34,7 @@
 
   <Field label="Coordination" inputId="coordination">
     <TextAreaInput
+      autoResize
       id="coordination"
       label="Coordination"
       rows={2}
@@ -42,6 +45,7 @@
 
   <Field label="Cognition" inputId="cognition">
     <TextAreaInput
+      autoResize
       id="cognition"
       label="Cognition"
       rows={2}
@@ -52,6 +56,7 @@
 
   <Field label="Vision" inputId="vision">
     <TextAreaInput
+      autoResize
       id="vision"
       label="Vision"
       rows={2}
@@ -62,6 +67,7 @@
 
   <Field label="Fatigue" inputId="fatigue">
     <TextAreaInput
+      autoResize
       id="fatigue"
       label="Fatigue"
       rows={2}
@@ -72,6 +78,7 @@
 
   <Field label="Pain" inputId="pain">
     <TextAreaInput
+      autoResize
       id="pain"
       label="Pain"
       rows={2}

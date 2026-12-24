@@ -37,17 +37,22 @@ A headless Svelte 5 component that renders a native `<button class="action-bar-b
 ```svelte
 <script lang="ts">
   import ActionBarButton from "./ActionBarButton.svelte";
+  let archived = $state(false);
 </script>
 
 <ActionBarButton
-  label="Delete"
-  onclick={handleDelete}
+  label="Archive"
+  disabled={archived}
+  onclick={() => (archived = true)}
 >
-  Delete
+  Archive
 </ActionBarButton>
+{#if archived}<p>Archived</p>{/if}
 ```
 
 ## Accessibility
+
+- Use `disabled` for native disabling. With `aria-disabled="true"`, the button blocks clicks, Enter and Space, including clicks on its children. Set the attribute to `false` or remove it to restore activation.
 
 - `aria-label` is required so icon-only variants remain announced by screen readers.
 - Keyboard: **Tab** focuses, **Enter** and **Space** activate.

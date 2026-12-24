@@ -32,8 +32,8 @@ A headless progress indicator using the native HTML `<progress>` element. Suppor
 
 Import and supply an `aria-label`-worthy description via `label`. Set `value` for determinate progress, omit for indeterminate.
 
-```svelte
-import Progress from './Progress.svelte';
+```ts
+import Progress from "./Progress.svelte";
 ```
 
 ## Props
@@ -110,10 +110,37 @@ import Progress from './Progress.svelte';
 ### With a test hook
 
 ```svelte
+<script lang="ts">
+  import Progress from "./Progress.svelte";
+</script>
+
 <Progress
   label="Sync"
   value={40}
   data-testid="sync-progress"
+/>
+```
+
+### Updating the value
+
+Pass `undefined` when the total becomes unknown. The element loses its `value` attribute and becomes indeterminate. Use `0` to show a known task that has just started.
+
+```svelte
+<script lang="ts">
+  import Progress from "./Progress.svelte";
+  let known = $state(true);
+</script>
+
+<label
+  ><input
+    type="checkbox"
+    bind:checked={known}
+  /> Total known</label
+>
+<Progress
+  label="Files copied"
+  value={known ? 2 : undefined}
+  max={5}
 />
 ```
 

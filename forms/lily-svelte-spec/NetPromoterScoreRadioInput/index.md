@@ -14,7 +14,7 @@ A headless bare `<input type="radio">` without a wrapping label, for custom net-
 - Renders a native radio input.
 - Applies `aria-label` as the accessible name.
 - Supports `name`, `value`, `checked`, and `disabled` via native attributes.
-- Forwards any other attributes (e.g. `bind:group`, event handlers) onto the `<input>`.
+- Forwards native input attributes and events such as `onchange`.
 
 ## When to use it
 
@@ -23,22 +23,13 @@ A headless bare `<input type="radio">` without a wrapping label, for custom net-
 
 ## When not to use it
 
-- For a labeled radio with a visible text label — wrap a native `<input type="radio">` inside a `<label>` element, or use a different component.
 - For multi-select — use a checkbox, `CheckboxInput`, or `CheckboxGroup`.
 - For a toggle — use `SwitchButton`.
-
-## How to use it
-
-Import and place inside a `NetPromoterScoreRadioGroup`. Use the same `name` across radios to make them mutually exclusive.
-
-```svelte
-import NetPromoterScoreRadioInput from './NetPromoterScoreRadioInput.svelte';
-```
 
 ## Props
 
 - `class` (`className`): string, default `""`. CSS class appended to `net-promoter-score-radio-input`.
-- `label`: string, required. Accessible name via `aria-label`.
+- `label`: string, optional with a visible label. Accessible name via `aria-label`.
 - `name`: string, optional. Radio group name for mutual exclusion.
 - `value`: string, optional. The value representing this option.
 - `checked`: boolean, default `false`. Whether this radio is selected.
@@ -47,124 +38,50 @@ import NetPromoterScoreRadioInput from './NetPromoterScoreRadioInput.svelte';
 
 ## Usage
 
-### Single radio input
-
-```svelte
-<script lang="ts">
-  import NetPromoterScoreRadioInput from "./NetPromoterScoreRadioInput.svelte";
-</script>
-
-<NetPromoterScoreRadioInput
-  label="Option A"
-  name="choice"
-  value="a"
-/>
-```
-
-### Group of radios inside a NetPromoterScoreRadioGroup
+Give the options a shared `name` and distinct values. A native form reset restores the initial `checked` option. Set `defaultChecked` to override the reset choice. The browser submits the selected value with the form.
 
 ```svelte
 <script lang="ts">
   import NetPromoterScoreRadioGroup from "../NetPromoterScoreRadioGroup/NetPromoterScoreRadioGroup.svelte";
   import NetPromoterScoreRadioInput from "./NetPromoterScoreRadioInput.svelte";
+  const options = [
+    { value: "0", label: "0 — Not at all likely" },
+    { value: "1", label: "1" },
+    { value: "2", label: "2" },
+    { value: "3", label: "3" },
+    { value: "4", label: "4" },
+    { value: "5", label: "5" },
+    { value: "6", label: "6" },
+    { value: "7", label: "7" },
+    { value: "8", label: "8" },
+    { value: "9", label: "9" },
+    { value: "10", label: "10 — Extremely likely" },
+  ];
 </script>
 
-<NetPromoterScoreRadioGroup label="Size">
-  <NetPromoterScoreRadioInput
-    label="Small"
-    name="size"
-    value="small"
-    checked
-  />
-  <NetPromoterScoreRadioInput
-    label="Medium"
-    name="size"
-    value="medium"
-  />
-  <NetPromoterScoreRadioInput
-    label="Large"
-    name="size"
-    value="large"
-  />
-</NetPromoterScoreRadioGroup>
+<form>
+  <NetPromoterScoreRadioGroup>
+    <legend>How likely are you to recommend us?</legend>
+    {#each options as option (option.value)}
+      <label>
+        <NetPromoterScoreRadioInput
+          name="score"
+          value={option.value}
+          checked={option.value === "5"}
+        />
+        {option.label}
+      </label>
+    {/each}
+  </NetPromoterScoreRadioGroup>
+  <button type="reset">Reset</button>
+</form>
 ```
 
-### Bind a group to state
-
-```svelte
-<script lang="ts">
-  import NetPromoterScoreRadioGroup from "../NetPromoterScoreRadioGroup/NetPromoterScoreRadioGroup.svelte";
-  import NetPromoterScoreRadioInput from "./NetPromoterScoreRadioInput.svelte";
-
-  let shipping = $state<"standard" | "express" | "overnight">("standard");
-</script>
-
-<NetPromoterScoreRadioGroup label="Shipping">
-  <NetPromoterScoreRadioInput
-    label="Standard"
-    name="shipping"
-    value="standard"
-    bind:group={shipping}
-  />
-  <NetPromoterScoreRadioInput
-    label="Express"
-    name="shipping"
-    value="express"
-    bind:group={shipping}
-  />
-  <NetPromoterScoreRadioInput
-    label="Overnight"
-    name="shipping"
-    value="overnight"
-    bind:group={shipping}
-  />
-</NetPromoterScoreRadioGroup>
-```
-
-### Card-style custom layout
-
-```svelte
-<script lang="ts">
-  import NetPromoterScoreRadioGroup from "../NetPromoterScoreRadioGroup/NetPromoterScoreRadioGroup.svelte";
-  import NetPromoterScoreRadioInput from "./NetPromoterScoreRadioInput.svelte";
-</script>
-
-<NetPromoterScoreRadioGroup label="Plan">
-  <div class="card">
-    <NetPromoterScoreRadioInput
-      label="Free"
-      name="plan"
-      value="free"
-    />
-    <h3>Free</h3>
-    <p>Basic features</p>
-  </div>
-  <div class="card">
-    <NetPromoterScoreRadioInput
-      label="Pro"
-      name="plan"
-      value="pro"
-    />
-    <h3>Pro</h3>
-    <p>All features</p>
-  </div>
-</NetPromoterScoreRadioGroup>
-```
-
-### Disabled option
-
-```svelte
-<NetPromoterScoreRadioInput
-  label="Region EU"
-  name="region"
-  value="eu"
-  disabled
-/>
-```
+To drive the selection from parent state, pass `checked={choice === option.value}` and `onchange={() => (choice = option.value)}`. If you keep a separate `choice`, synchronise it when the form resets. Native reset does not fire a change event.
 
 ## Accessibility
 
-- `aria-label` provides the accessible name since no visible `<label>` is rendered.
+- Give every option a visible label when possible. Use `label` to supply an accessible name when a visible label is unavailable.
 - Native `<input type="radio">` provides `role="radio"`, focus management, and Arrow-key selection when grouped by `name`.
 - WCAG 2.2 AAA: consumer CSS must provide a visible focus indicator.
 

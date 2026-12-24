@@ -5,10 +5,10 @@
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step01Prescriber from '#lib/components/steps/Step01Prescriber.svelte';
   import Step02Patient from '#lib/components/steps/Step02Patient.svelte';
@@ -104,7 +104,7 @@
     </ErrorSummary>
   {/if}
 
-  <Form label="Eye prescription" onsubmit={submit}>
+  <Form novalidate label="Eye prescription" onsubmit={submit}>
     <Step01Prescriber />
     <Step02Patient />
     <Step03Examination />

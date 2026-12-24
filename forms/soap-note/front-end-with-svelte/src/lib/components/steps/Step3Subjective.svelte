@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const s = assessment.data.subjective;
 </script>
@@ -16,6 +16,7 @@
 
   <Field label="Presenting complaint" inputId="subjective-presentingComplaint">
     <TextAreaInput
+      autoResize
       id="subjective-presentingComplaint"
       label="Presenting complaint"
       rows={2}
@@ -26,6 +27,7 @@
 
   <Field label="History of presenting complaint" inputId="subjective-historyOfPresentingComplaint">
     <TextAreaInput
+      autoResize
       id="subjective-historyOfPresentingComplaint"
       label="History of presenting complaint"
       rows={3}
@@ -36,6 +38,7 @@
 
   <Field label="Patient-reported symptoms" inputId="subjective-patientReportedSymptoms">
     <TextAreaInput
+      autoResize
       id="subjective-patientReportedSymptoms"
       label="Patient-reported symptoms"
       rows={2}
@@ -49,6 +52,7 @@
     inputId="subjective-relevantHistory"
   >
     <TextAreaInput
+      autoResize
       id="subjective-relevantHistory"
       label="Relevant past history, medication, and allergies"
       rows={2}

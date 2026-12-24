@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import {
     DateInput,
@@ -8,7 +8,7 @@
     TextAreaInput,
     TextInput
   } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const d = assessment.data.donorTypeRegistration;
   const yesNo = [
@@ -126,6 +126,7 @@
   {#if d.previousDonation === 'yes'}
     <Field label="Previous donation details" inputId="previousDonationDetails">
       <TextAreaInput
+        autoResize
         id="previousDonationDetails"
         label="Previous donation details"
         rows={2}
@@ -137,6 +138,7 @@
 
   <Field label="Intended organ(s) for donation" inputId="intendedOrgans">
     <TextAreaInput
+      autoResize
       id="intendedOrgans"
       label="Intended organ(s) for donation"
       rows={2}

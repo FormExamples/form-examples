@@ -49,12 +49,20 @@ Pass the email address as a prop.
 ### 1. Basic email link
 
 ```svelte
+<script lang="ts">
+  import EmailLink from "./EmailLink.svelte";
+</script>
+
 <EmailLink email="alice@example.com" />
 ```
 
 ### 2. With an accessible label override
 
 ```svelte
+<script lang="ts">
+  import EmailLink from "./EmailLink.svelte";
+</script>
+
 <EmailLink
   email="support@example.com"
   label="Contact support team"
@@ -64,6 +72,14 @@ Pass the email address as a prop.
 ### 3. In a contact list
 
 ```svelte
+<script lang="ts">
+  import EmailLink from "./EmailLink.svelte";
+  const team = [
+    { name: "Alex", email: "alex@example.com" },
+    { name: "Sam", email: "sam@example.com" },
+  ];
+</script>
+
 <ul>
   {#each team as member}
     <li>{member.name}: <EmailLink email={member.email} /></li>
@@ -74,6 +90,10 @@ Pass the email address as a prop.
 ### 4. Styled via class
 
 ```svelte
+<script lang="ts">
+  import EmailLink from "./EmailLink.svelte";
+</script>
+
 <EmailLink
   email="press@example.com"
   class="email-link--press"
@@ -83,6 +103,10 @@ Pass the email address as a prop.
 ### 5. With subject via rest props
 
 ```svelte
+<script lang="ts">
+  import EmailLink from "./EmailLink.svelte";
+</script>
+
 <EmailLink
   email="sales@example.com"
   href="mailto:sales@example.com?subject=Enquiry"

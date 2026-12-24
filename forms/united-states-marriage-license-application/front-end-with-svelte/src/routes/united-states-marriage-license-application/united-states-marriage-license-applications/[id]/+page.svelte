@@ -7,10 +7,10 @@
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleApplications } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1Jurisdiction from '#lib/components/steps/Step1Jurisdiction.svelte';
   import Step2FirstApplicant from '#lib/components/steps/Step2FirstApplicant.svelte';
@@ -98,7 +98,7 @@
 
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
-  <Form label="United States Marriage License Application" onsubmit={submit}>
+  <Form novalidate label="United States Marriage License Application" onsubmit={submit}>
     <Step1Jurisdiction />
     <Step2FirstApplicant />
     <Step3SecondApplicant />

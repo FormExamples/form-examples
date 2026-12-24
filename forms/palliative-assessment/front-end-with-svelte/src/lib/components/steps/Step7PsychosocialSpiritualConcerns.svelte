@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
@@ -34,7 +34,13 @@
   </Field>
   {#if d.moodConcerns === 'yes'}
     <Field label="Mood notes" inputId="moodNotes">
-      <TextAreaInput id="moodNotes" label="Mood notes" rows={2} bind:value={d.moodNotes} />
+      <TextAreaInput
+        autoResize
+        id="moodNotes"
+        label="Mood notes"
+        rows={2}
+        bind:value={d.moodNotes}
+      />
     </Field>
   {/if}
 
@@ -56,7 +62,13 @@
   </Field>
   {#if d.anxietyConcerns === 'yes'}
     <Field label="Anxiety notes" inputId="anxietyNotes">
-      <TextAreaInput id="anxietyNotes" label="Anxiety notes" rows={2} bind:value={d.anxietyNotes} />
+      <TextAreaInput
+        autoResize
+        id="anxietyNotes"
+        label="Anxiety notes"
+        rows={2}
+        bind:value={d.anxietyNotes}
+      />
     </Field>
   {/if}
 
@@ -79,6 +91,7 @@
   {#if d.existentialDistress === 'yes'}
     <Field label="Existential distress notes" inputId="existentialNotes">
       <TextAreaInput
+        autoResize
         id="existentialNotes"
         label="Existential distress notes"
         rows={2}
@@ -110,6 +123,7 @@
 
   <Field label="Chaplaincy notes" inputId="chaplaincyNotes">
     <TextAreaInput
+      autoResize
       id="chaplaincyNotes"
       label="Chaplaincy notes"
       rows={2}
@@ -136,6 +150,7 @@
   {#if d.unresolvedConcerns === 'yes'}
     <Field label="Unresolved concerns notes" inputId="unresolvedNotes">
       <TextAreaInput
+        autoResize
         id="unresolvedNotes"
         label="Unresolved concerns notes"
         rows={2}

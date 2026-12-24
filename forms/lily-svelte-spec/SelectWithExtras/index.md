@@ -25,9 +25,9 @@ A Svelte 5 headless component that renders:
 - Renders a native `<select>` inside a wrapping `<div>`.
 - Optionally renders the `before` snippet before the `<select>`.
 - Optionally renders the `after` snippet after the `<select>`.
-- Binds `value` two-way via `$bindable("")`.
+- Binds `value` two-way. Omit it to keep the native selection, including an option marked `selected`.
 - Passes `required` and `disabled` to the `<select>`.
-- Spreads `...restProps` onto the wrapper `<div>`, not the `<select>`.
+- Sends the accessible name, description and validation attributes to the select. Other attributes go on the wrapper.
 
 ## When to use it
 
@@ -42,8 +42,14 @@ A Svelte 5 headless component that renders:
 
 ## How to use it
 
+Give the select a visible label with `inputId` and a matching `<label for>`, or use `labelledBy` to reference existing text. You can also supply `label`. When all three are absent, the select uses the wrapper's `aria-label` or `aria-labelledby`.
+
+Use `name` to include the selected value in form data. Set `form` to the ID of an external form when the select sits outside it.
+
+A form reset restores the initial selection and updates `bind:value`. Cancelling the reset keeps the user's choices.
+
 1. Import the component.
-2. Pass a translated `label`.
+2. Choose a label for the control.
 3. Bind `value`.
 4. Optionally pass `before` and `after` snippets.
 5. Provide `<option>` children.
@@ -51,14 +57,16 @@ A Svelte 5 headless component that renders:
 ## Props
 
 - `class` (string, optional, default `""`) - merged with the base `select-with-extras` class on the wrapper `<div>`.
-- `label` (string, required) - applied to the `<select>` via `aria-label`.
-- `value` (string, optional, default `""`, bindable).
+- `inputId` (string, optional) sets the select ID.
+- `labelledBy` (string, optional) sets the select’s `aria-labelledby`.
+- `label` (string, optional) - applied to the `<select>` via `aria-label`.
+- `value` (string, optional, bindable). Defaults to the native selection.
 - `required` (boolean, optional, default `false`).
 - `disabled` (boolean, optional, default `false`).
 - `children` (Snippet, required) - `<option>` elements inside the `<select>`.
 - `before` (Snippet, optional) - rendered before the `<select>`.
 - `after` (Snippet, optional) - rendered after the `<select>`.
-- `...restProps` - spread onto the wrapper `<div>` (NOT the `<select>`).
+- `aria-describedby`, `aria-invalid` and `aria-errormessage` apply to the control. Other HTML attributes go to the wrapper.
 
 ## Usage
 
@@ -158,7 +166,7 @@ Wrapper attributes (spread onto `<div>`):
 
 ## Accessibility
 
-- The `<select>` carries `aria-label={label}`; no visible `<label>` is rendered.
+- Use a visible label when possible. The component does not render one automatically.
 - `before` and `after` content is not semantically connected to the `<select>` - if meaningful, make sure it is announced (e.g., decorative icons should be `aria-hidden="true"`).
 - Native keyboard support is preserved.
 

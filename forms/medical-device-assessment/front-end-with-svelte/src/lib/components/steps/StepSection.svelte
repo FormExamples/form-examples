@@ -2,7 +2,7 @@
   // StepSection -- one wizard step: a Lily Fieldset with the step's
   // description followed by its declarative fields (and optional extras).
   import type { Snippet } from 'svelte';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TOTAL_STEPS } from '#lib/config/steps.js';
   import type { StepDef } from '#lib/engine/types.js';
   import FieldRenderer from './FieldRenderer.svelte';

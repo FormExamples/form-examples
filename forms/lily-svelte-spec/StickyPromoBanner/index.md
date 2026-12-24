@@ -49,22 +49,32 @@ All other visual styling (colors, padding, typography, shadow) must come from co
 
 ## Usage
 
+Supply `ondismiss` and a nonblank `dismissLabel` to show the button. The parent controls visibility through `open`. A disabled or closed announcement ignores dismissal.
+
 ```svelte
 <script lang="ts">
   import StickyPromoBanner from "./StickyPromoBanner.svelte";
-
   let open = $state(true);
+  let locked = $state(true);
 </script>
 
-<StickyPromoBanner
-  label="Promotional banner"
-  dismissLabel="Dismiss banner"
-  position="bottom"
-  {open}
-  ondismiss={() => (open = false)}
+<label
+  ><input
+    type="checkbox"
+    bind:checked={locked}
+  /> Lock announcement</label
 >
-  <p>Special offer: free shipping this week.</p>
-</StickyPromoBanner>
+<StickyPromoBanner
+  label="Events"
+  dismissLabel="Dismiss event"
+  {open}
+  aria-disabled={locked}
+  ondismiss={() => (open = false)}><p>Book club registration is open.</p></StickyPromoBanner
+>
+{#if !open}<button
+    type="button"
+    onclick={() => (open = true)}>Show event</button
+  >{/if}
 ```
 
 ## Accessibility

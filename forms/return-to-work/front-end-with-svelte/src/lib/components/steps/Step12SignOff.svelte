@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const so = assessment.data.signOff;
   const yesNo = [
@@ -47,6 +47,7 @@
 
     <Field label="Override reason" inputId="overrideReason">
       <TextAreaInput
+        autoResize
         id="overrideReason"
         label="Override reason"
         rows={2}
@@ -56,7 +57,13 @@
   {/if}
 
   <Field label="Final notes" inputId="finalNotes">
-    <TextAreaInput id="finalNotes" label="Final notes" rows={3} bind:value={so.finalNotes} />
+    <TextAreaInput
+      autoResize
+      id="finalNotes"
+      label="Final notes"
+      rows={3}
+      bind:value={so.finalNotes}
+    />
   </Field>
 
   <Field label="Electronic signature" inputId="signOffSignature">

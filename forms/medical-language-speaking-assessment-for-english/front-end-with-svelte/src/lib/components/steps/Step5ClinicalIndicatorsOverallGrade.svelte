@@ -4,7 +4,7 @@
   import { gradeOET } from '#lib/engine/oet-grader.js';
   import { gradeLabel, gradeText, scoreText } from '#lib/engine/utils.js';
   import { gradeColor } from '#lib/config/grade-color.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -37,6 +37,7 @@
   {/each}
   <Field label="Overall examiner notes" inputId="clinicalIndicators-examinerNotes">
     <TextAreaInput
+      autoResize
       id="clinicalIndicators-examinerNotes"
       label="Overall examiner notes"
       rows={4}

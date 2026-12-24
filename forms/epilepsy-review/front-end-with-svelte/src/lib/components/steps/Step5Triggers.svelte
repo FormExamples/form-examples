@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -12,6 +12,7 @@
 
   <Field label="Triggers" inputId="triggers-triggers">
     <TextAreaInput
+      autoResize
       id="triggers-triggers"
       label="Triggers"
       rows={4}

@@ -31,4 +31,17 @@ describe("Figure", () => {
         });
         expect(screen.getByTestId("ch")).toBeTruthy();
     });
+
+    test("an empty forwarded name preserves the supplied label", async () => {
+        const { getByRole, rerender } = render(Subject, {
+            props: {
+                label: "Activity",
+                children: textSnippet("Chart"),
+                "aria-label": "Account activity",
+            },
+        });
+        const element = getByRole("img", { name: "Account activity" });
+        await rerender({ "aria-label": "  " });
+        expect(getByRole("img", { name: "Activity" })).toBe(element);
+    });
 });

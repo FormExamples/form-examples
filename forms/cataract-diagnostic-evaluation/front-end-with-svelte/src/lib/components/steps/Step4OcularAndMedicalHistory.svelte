@@ -1,7 +1,7 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import { OPTIONS, YES_NO } from '#lib/config/options.js';
   import { evaluationStore } from '#lib/stores/evaluation.svelte.js';
@@ -119,6 +119,7 @@
   </Field>
   <Field label="Medical history notes" inputId="history-medicalHistoryNotes">
     <TextAreaInput
+      autoResize
       id="history-medicalHistoryNotes"
       label="Medical history notes"
       rows={2}

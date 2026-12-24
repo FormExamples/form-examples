@@ -33,6 +33,10 @@ A headless indeterminate loading indicator. Renders a `<div>` with `role="status
 Import and provide a descriptive `label`. The spinner does not rotate by itself — consumer CSS supplies the animation.
 
 ```svelte
+<script lang="ts">
+  import ProgressSpinner from "./ProgressSpinner.svelte";
+</script>
+
 import ProgressSpinner from './ProgressSpinner.svelte';
 ```
 
@@ -107,6 +111,10 @@ import ProgressSpinner from './ProgressSpinner.svelte';
 ### Localized label
 
 ```svelte
+<script lang="ts">
+  import ProgressSpinner from "./ProgressSpinner.svelte";
+</script>
+
 <ProgressSpinner label="Cargando datos">
   <span>Cargando…</span>
 </ProgressSpinner>

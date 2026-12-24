@@ -44,13 +44,16 @@
         "href" | "label" | "initials" | "current" | "icon"
     > = $props();
 
-    $effect(() => warnMissingName("RailLink", label));
+    const linkLabel = $derived(label?.trim() ? label : restProps["aria-label"]);
+    $effect(() =>
+        warnMissingName("RailLink", linkLabel?.trim(), restProps["aria-labelledby"]?.trim()),
+    );
 
     let link = $state<HTMLAnchorElement>();
     let tip = $state<HTMLDivElement>();
     $effect(() => {
-        // Both are bound before the effect runs: the element and its sibling are unconditional.
-        const wired = revealWhenCompact(link!, tip!);
+        if (!link || !tip) return;
+        const wired = revealWhenCompact(link, tip);
         return () => wired.destroy();
     });
 </script>
@@ -69,13 +72,15 @@
     >
         {#if icon}{@render icon()}{:else}{initials}{/if}
     </span>
-    <span class="rail-link-label">{label}</span>
+    <span class="rail-link-label">{linkLabel}</span>
 </a>
-<div
-    bind:this={tip}
-    class="tooltip rail-link-tooltip"
-    popover="manual"
-    aria-hidden="true"
->
-    {label}
-</div>
+{#if linkLabel?.trim()}
+    <div
+        bind:this={tip}
+        class="tooltip rail-link-tooltip"
+        popover="manual"
+        aria-hidden="true"
+    >
+        {linkLabel}
+    </div>
+{/if}

@@ -8,13 +8,36 @@ See [components/calendar-year-table/index.md](../../../components/calendar-year-
 
 ## Svelte usage
 
+Group months into rows in the order you present them. Control + End moves to the last month. Add `data-consumer-keys` when your application manages keyboard navigation and tab stops.
+
 ```svelte
 <script lang="ts">
   import CalendarYearTable from "./CalendarYearTable.svelte";
 </script>
 
 <CalendarYearTable label="2025">
-  <!-- CalendarTableHead / CalendarTableBody -->
+  <tbody>
+    <tr>
+      <td>January</td>
+      <td>February</td>
+      <td>March</td>
+    </tr>
+    <tr>
+      <td>April</td>
+      <td>May</td>
+      <td>June</td>
+    </tr>
+    <tr>
+      <td>July</td>
+      <td>August</td>
+      <td>September</td>
+    </tr>
+    <tr>
+      <td>October</td>
+      <td>November</td>
+      <td>December</td>
+    </tr>
+  </tbody>
 </CalendarYearTable>
 ```
 

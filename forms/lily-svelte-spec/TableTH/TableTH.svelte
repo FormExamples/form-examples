@@ -8,7 +8,7 @@
     // Props:
     //   className — string, optional. CSS class name.
     //   colSpan — number, optional. Number of columns this header cell spans.
-    //   rowSpan — number, optional. Number of rows this header cell spans.
+    //   rowSpan — number, optional. Number of rows to span, or zero for the rest of the row group.
     //   scope — "col" | "row" | "colgroup" | "rowgroup", default "col". Header scope.
     //   children — Snippet, optional. Header cell content.
     //   ...restProps — additional HTML attributes spread onto the <th>.
@@ -37,7 +37,7 @@
     }: {
         /** Number of columns this header cell spans. */
         colSpan?: number;
-        /** Number of rows this header cell spans. */
+        /** Number of rows to span, or zero for the rest of the row group. */
         rowSpan?: number;
         /** Header scope. */
         scope?: "col" | "row" | "colgroup" | "rowgroup";
@@ -51,7 +51,7 @@
     class={["table-th", className]}
     {scope}
     colspan={colSpan || undefined}
-    rowspan={rowSpan || undefined}
+    rowspan={rowSpan}
     {...restProps}
 >
     {@render children?.()}

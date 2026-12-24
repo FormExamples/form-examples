@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import AppointmentEntry from '#lib/components/ui/AppointmentEntry.svelte';
@@ -87,6 +87,7 @@
   {#if d.investigationsPending === 'yes'}
     <Field label="Pending investigation details" inputId="pendingInvestigationDetails">
       <TextAreaInput
+        autoResize
         id="pendingInvestigationDetails"
         label="Pending investigation details"
         rows={3}

@@ -35,19 +35,44 @@ No custom ARIA is required — native `<details>`/`<summary>` handle expanded/co
 
 ## How to use it
 
-Provide a required `summary` string and children content. Optionally bind `open` to observe or control state.
+Provide `summary` as a string or snippet and children content. Optionally bind `open` to observe or control state.
 
 ## Props
 
-| Prop           | Type      | Default            | Description                                        |
-| -------------- | --------- | ------------------ | -------------------------------------------------- |
-| `class`        | `string`  | `""`               | CSS class name appended to the base class.         |
-| `summary`      | `string`  | required           | Text of the toggle trigger.                        |
-| `open`         | `boolean` | `false` (bindable) | Whether the content is expanded.                   |
-| `children`     | `Snippet` | required           | Revealed content.                                  |
-| `...restProps` | `unknown` | —                  | Additional attributes spread onto the `<details>`. |
+| Prop           | Type                  | Default            | Description                                        |
+| -------------- | --------------------- | ------------------ | -------------------------------------------------- |
+| `class`        | `string`              | `""`               | CSS class name appended to the base class.         |
+| `summary`      | `string` or `Snippet` | required           | Text of the toggle trigger.                        |
+| `open`         | `boolean`             | `false` (bindable) | Whether the content is expanded.                   |
+| `children`     | `Snippet`             | required           | Revealed content.                                  |
+| `...restProps` | `unknown`             | —                  | Additional attributes spread onto the `<details>`. |
 
 ## Usage
+
+Use a `summary` snippet for a heading with additional context. Put buttons or links outside the summary. `aria-disabled` locks the user toggle while `bind:open` lets the application control visibility.
+
+```svelte
+<script lang="ts">
+  import Collapsible from "./Collapsible.svelte";
+  let locked = $state(true);
+  let open = $state(false);
+</script>
+
+<label
+  ><input
+    type="checkbox"
+    bind:checked={locked}
+  /> Lock disclosure</label
+>
+<Collapsible
+  bind:open
+  aria-disabled={locked}
+>
+  {#snippet summary()}<strong>Route stops</strong> (2){/snippet}
+  <p>Walk from the station to the library.</p>
+</Collapsible>
+<output>{open ? "Open" : "Closed"}</output>
+```
 
 ```svelte
 <script lang="ts">

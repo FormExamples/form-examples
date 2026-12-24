@@ -1,11 +1,11 @@
 <script lang="ts">
   import { store } from '#lib/stores/assessment.svelte.js';
   import { SECTIONS } from '#lib/engine/criteria.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import FlagBanner from '#lib/components/ui/FlagBanner.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const r = $derived(store.result);
 </script>
@@ -38,6 +38,7 @@
       error={store.errors['step-11-override-reason']}
     >
       <TextAreaInput
+        autoResize
         id="step-11-override-reason"
         label="Override reason"
         rows={3}

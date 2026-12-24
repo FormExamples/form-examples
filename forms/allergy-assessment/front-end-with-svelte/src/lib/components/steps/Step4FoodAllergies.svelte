@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import AllergyEntry from '#lib/components/ui/AllergyEntry.svelte';
 
@@ -67,6 +67,7 @@
 
     <Field label="Dietary restrictions" inputId="dietaryRestrictions">
       <TextAreaInput
+        autoResize
         id="dietaryRestrictions"
         label="Dietary restrictions"
         rows={3}

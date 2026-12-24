@@ -169,4 +169,29 @@ describe("TimeoutDialog on the shared modal engine", () => {
         expect(document.activeElement).toBe(before);
         before.remove();
     });
+
+    it("a native cancel listener cannot accidentally make a locked warning dismissible", () => {
+        let calls = 0;
+        const { container } = render(TimeoutDialog, {
+            props: {
+                open: true,
+                label: "Session",
+                dismissible: false,
+                oncancel: () => {
+                    calls++;
+                },
+                children: textSnippet("Soon"),
+            },
+        });
+        const dialog = container.querySelector("dialog")!;
+        expect(dialog.dispatchEvent(new Event("cancel", { cancelable: true }))).toBe(false);
+        expect(calls).toBe(1);
+        expect(dialog.open).toBe(true);
+    });
+    it("a warning without any actions can receive focus", () => {
+        const { container } = render(TimeoutDialog, {
+            props: { open: true, label: "Session", children: textSnippet("Soon") },
+        });
+        expect(document.activeElement).toBe(container.querySelector("dialog"));
+    });
 });

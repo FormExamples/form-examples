@@ -47,9 +47,17 @@
   --color-border: var(--color-base-300);
   --color-border-strong: color-mix(in oklab, var(--color-base-300), var(--color-base-content) 28%);
   --color-focus: var(--color-primary);
-  --color-muted: color-mix(in oklab, var(--color-base-content) 62%, var(--color-base-100));
+  --color-muted: color-mix(in oklab, var(--color-base-content) 75%, var(--color-base-100));
   --color-primary-light: color-mix(in oklab, var(--color-primary) 15%, var(--color-base-100));
-  --color-danger: var(--color-error);
+  --color-danger: var(
+    --lily-error-text,
+    color-mix(in oklch, var(--color-error) 22%, var(--color-base-content))
+  );
+  --color-success-text: var(
+    --lily-success-text,
+    color-mix(in oklch, var(--color-success) 22%, var(--color-base-content))
+  );
+  --color-warning-text: color-mix(in oklch, var(--color-warning) 22%, var(--color-base-content));
   --color-danger-bg: color-mix(in oklab, var(--color-error) 16%, var(--color-base-100));
   --color-warning-bg: color-mix(in oklab, var(--color-warning) 20%, var(--color-base-100));
   --color-success-bg: color-mix(in oklab, var(--color-success) 18%, var(--color-base-100));
@@ -123,13 +131,13 @@
   font-weight: 600;
 }
 .step-list-item[data-status='finished'] {
-  color: var(--color-success);
-  border-color: var(--color-success);
+  color: var(--color-success-text);
+  border-color: var(--color-success-text);
   background: var(--color-success-bg);
 }
 .step-list-item[data-status='finished']::before {
-  background: var(--color-success);
-  color: white;
+  background: var(--color-success-text);
+  color: var(--color-surface);
   content: '✓';
 }
 .step-list-item[data-status='in-progress'],
@@ -151,7 +159,7 @@
 }
 .step-list-item[data-status='error']::before {
   background: var(--color-danger);
-  color: white;
+  color: var(--color-surface);
   content: '!';
 }
 
@@ -400,11 +408,11 @@
 }
 .alert[data-type='success'] {
   background: var(--color-success-bg);
-  border-color: var(--color-success);
+  border-color: var(--color-success-text);
 }
 .alert[data-type='warning'] {
   background: var(--color-warning-bg);
-  border-color: var(--color-warning);
+  border-color: var(--color-warning-text);
 }
 .alert[data-type='error'] {
   background: var(--color-danger-bg);
@@ -665,4 +673,16 @@ body {
 }
 .data-grid :is(th, td) {
   overflow-wrap: break-word;
+}
+
+/* Tailwind's text-error and its like use a fill colour, too pale for text. */
+.text-error,
+.hover\:text-error:hover {
+  color: var(--color-danger);
+}
+.text-success {
+  color: var(--color-success-text);
+}
+.text-warning {
+  color: var(--color-warning-text);
 }

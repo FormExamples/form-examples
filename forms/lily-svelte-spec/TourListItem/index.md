@@ -4,12 +4,12 @@ A single step within a `TourList` guided tour, rendered as an `<li>` of its list
 
 ## What it is
 
-`TourListItem` is a headless Svelte 5 component representing one step of a guided walkthrough. It renders a `<li>` with group-step ARIA semantics, hides itself unless it is the currently active step, and, given the consumer's `stepTemplate` with `stepNumber` and `totalSteps`, names the step with its progress.
+`TourListItem` is a headless Svelte 5 component representing one step of a guided walkthrough. It renders a native `<li>`, hides itself unless it is the currently active step, and, given the consumer's `stepTemplate` with `stepNumber` and `totalSteps`, names the step with its progress.
 
 ## What it does
 
 - Renders `<li class="tour-list-item {className}">`.
-- Derives a `fullLabel` — the consumer's `stepTemplate` with `{label}`, `{step}` and `{total}` filled in, when it and both numbers are given, otherwise just `label` — and assigns it to `aria-label`. No English default.
+- Derives a `fullLabel` — the consumer's `stepTemplate` with `{label}`, `{step}` and `{total}` filled in, when it and both numbers are given, otherwise just `label` — and assigns it to `aria-label`. Placeholders can repeat. Dollar signs and braces in the label stay literal.
 - Sets `data-current` when `current` is true.
 - Sets `aria-hidden="true"` and the HTML `hidden` attribute when `current` is false, so inactive steps are hidden for both sighted and assistive users.
 - Renders the `children` snippet as the step content.

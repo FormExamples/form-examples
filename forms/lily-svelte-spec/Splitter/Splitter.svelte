@@ -27,9 +27,9 @@
     //
     // Keyboard:
     //   - Tab: moves focus to the splitter
-    //   - Arrow keys: consumer should implement to adjust split position
-    //   - Home: consumer should implement to set minimum position
-    //   - End: consumer should implement to set maximum position
+    //   - Arrow keys along the resize axis move one step, or ten with Shift
+    //   - Home and End move to the bounds
+    //   - Enter collapses and restores the panel
     //
     // Accessibility:
     //   - role="separator" identifies the element as a separator between regions
@@ -43,8 +43,8 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no styles — consumer provides all styling
-    //   - Default value attributes (50/0/100); consumer updates dynamically
-    //   - Consumer implements drag handlers and keyboard event handlers
+    //   - The controller updates aria-valuenow and --splitter-position together
+    //   - Use onCommit to save the position after a drag or key press
     //   - No children — renders as an empty focusable div
     //
     // References:
@@ -52,8 +52,9 @@
     //   - WAI-ARIA Separator Role: https://www.w3.org/TR/wai-aria-1.2/#separator
 
     import type { SvelteHTMLElements } from "svelte/elements";
+    import { on } from "svelte/events";
     import { warnMissingName } from "../dev-warning";
-    import { attachSplitter, splitterPosition } from "../widget-keys";
+    import { attachSplitter, splitterPosition, splitterValue } from "../widget-keys";
 
     let {
         class: className = "",
@@ -63,6 +64,8 @@
         min = 0,
         max = 100,
         step = 1,
+        onkeydown,
+        onpointerdown,
         onChange = undefined,
         onCommit = undefined,
         unitSize = undefined,
@@ -107,24 +110,67 @@
         warnMissingName("Splitter", label, restProps["aria-label"], restProps["aria-labelledby"]),
     );
 
-    let separator = $state<HTMLElement>();
+    const position = $derived(splitterValue(value, min, max));
+    // Reading step and unitSize through a parent's reactive object can
+    // invalidate the effect on a label change. Keep an active drag attached
+    // unless the actual movement settings change.
+    const arrowStep = $derived(step);
+    const pixelsPerUnit = $derived(unitSize);
+    let separator = $state<HTMLDivElement>();
+    const disabled = $derived(
+        restProps["aria-disabled"] === true || restProps["aria-disabled"] === "true",
+    );
+
+    // Native listeners must see cancellation before the splitter controller.
+    // A custom divider can also be wired by its enclosing SplitView.
+    $effect(() => {
+        const key = on(separator!, "keydown", (event) => {
+            if (
+                disabled &&
+                !event.altKey &&
+                !event.ctrlKey &&
+                !event.metaKey &&
+                !event.isComposing &&
+                event.keyCode !== 229
+            ) {
+                const arrows =
+                    orientation === "vertical"
+                        ? ["ArrowLeft", "ArrowRight"]
+                        : ["ArrowUp", "ArrowDown"];
+                if (arrows.includes(event.key) || ["Home", "End", "Enter"].includes(event.key)) {
+                    event.preventDefault();
+                    return;
+                }
+            }
+            onkeydown?.(event);
+        });
+        const press = on(separator!, "pointerdown", (event) => {
+            if (disabled && event.button === 0) event.preventDefault();
+            else onpointerdown?.(event);
+        });
+        return () => {
+            key();
+            press();
+        };
+    });
 
     // A value set from outside (bind:value, a saved width) moves the separator too (the Roadmaps audit, 2026-12-16).
     $effect(() => {
-        separator?.style.setProperty("--splitter-position", splitterPosition(value, unitSize));
+        separator?.style.setProperty("--splitter-position", splitterPosition(position, unitSize));
     });
 
-    $effect(() =>
-        attachSplitter(separator!, {
-            step,
-            unitSize,
+    $effect(() => {
+        if (!separator || disabled) return;
+        return attachSplitter(separator, {
+            step: arrowStep,
+            unitSize: pixelsPerUnit,
             onChange(next) {
                 value = next;
                 onChange?.(next);
             },
             onCommit: (next) => onCommit?.(next),
-        }),
-    );
+        });
+    });
 </script>
 
 <!-- Splitter.svelte -->
@@ -136,7 +182,7 @@
     aria-label={label}
     aria-orientation={orientation}
     tabindex="0"
-    aria-valuenow={value}
+    aria-valuenow={position}
     aria-valuemin={min}
     aria-valuemax={max}
     {...restProps}

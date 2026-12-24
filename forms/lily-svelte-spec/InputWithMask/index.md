@@ -10,7 +10,7 @@ A headless Svelte 5 component inspired by the U.S. Web Design System (USWDS) Inp
 
 - Renders a `<div>` with the base class `input-with-mask` plus consumer `class`, and a `data-mask` attribute carrying the mask string.
 - Renders `<span class="input-with-mask-display" aria-hidden="true">{mask}</span>` so the mask is visually present but not announced.
-- Renders `<input class="input-with-mask-control" type="text">` with the **required** `aria-label`.
+- Renders `<input class="input-with-mask-control" type="text">` with an accessible name.
 - Forwards `value`, `placeholder`, `disabled`, and `oninput` to the input.
 - Spreads `...restProps` onto the wrapper `<div>`.
 
@@ -25,14 +25,18 @@ A headless Svelte 5 component inspired by the U.S. Web Design System (USWDS) Inp
 
 ## Props
 
+When `label`, `inputId` and `labelledBy` are absent, `aria-label` or `aria-labelledby` names the control.
+
 - `class` — string, default `""`. CSS class appended to `input-with-mask`.
-- `label` — string, **required**. `aria-label` on the input.
+- `label` — accessible name when a visible label is absent.
 - `mask` — string, **required**. Format mask placeholder string.
-- `value` — string, default `""`. Input value.
+- `inputId` — ID of the inner input for a visible `<label for>`.
+- `labelledBy` — ID of an element that names the inner input via `aria-labelledby`.
+- `value` — bindable string, default `""`. A form reset restores the initial text.
 - `placeholder` — string, optional. HTML placeholder.
 - `disabled` — boolean, default `false`.
 - `oninput` — `(event: Event) => void`, optional.
-- `...restProps` — additional HTML attributes spread onto the wrapper `<div>`.
+- `aria-describedby`, `aria-invalid` and `aria-errormessage` apply to the control. Other HTML attributes go to the wrapper.
 
 ## Usage
 
@@ -44,16 +48,15 @@ A headless Svelte 5 component inspired by the U.S. Web Design System (USWDS) Inp
 </script>
 
 <InputWithMask
-  label="Phone number"
+  label="Phone number, ten digits"
   mask="(___) ___-____"
-  value={phone}
-  oninput={(e) => (phone = (e.target as HTMLInputElement).value)}
+  bind:value={phone}
 />
 ```
 
 ## Accessibility
 
-- The mask span is decorative (`aria-hidden="true"`); the accessible name comes from the input's `aria-label`.
+- The decorative mask is hidden from assistive technology. Include the expected format in the label or visible instructions. The mask leaves the entered string intact, including leading zeros.
 - Consumers may layer the mask visually behind the input via CSS using `data-mask` or `.input-with-mask-display`.
 
 ## Related components

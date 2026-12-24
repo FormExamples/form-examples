@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import {
     DateInput,
@@ -123,6 +123,7 @@
 
   <Field label="Current medications (name, dose, frequency)" inputId="currentMedications">
     <TextAreaInput
+      autoResize
       id="currentMedications"
       label="Current medications"
       rows={4}
@@ -201,6 +202,7 @@
 
   <Field label="Other medical issues" inputId="otherMedicalIssues">
     <TextAreaInput
+      autoResize
       id="otherMedicalIssues"
       label="Other medical issues"
       rows={3}

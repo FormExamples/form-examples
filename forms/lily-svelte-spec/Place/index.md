@@ -6,14 +6,19 @@ A place component that contains other place-related information.
 
 See [components/place/index.md](../../../components/place/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
 
-## Svelte usage
+## Usage
+
+Use the place’s name for the article and its visible heading. Choose the heading level to fit the surrounding page.
 
 ```svelte
 <script lang="ts">
   import Place from "./Place.svelte";
 </script>
 
-<Place />
+<Place label="Riverside Library"
+  ><h2>Riverside Library</h2>
+  <p>Step-free entrance on Station Road.</p></Place
+>
 ```
 
 ## Files

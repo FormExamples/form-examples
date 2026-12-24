@@ -12,7 +12,7 @@ A headless container for a set of mutually exclusive segment options, rendered a
 - Attaches the accessible name via `aria-label`.
 - Renders `children` as-is and spreads `...restProps` onto the root `<div>`.
 
-It does NOT implement arrow-key navigation or selection state. Consumers manage which child is selected and can add keyboard handlers if desired.
+The group handles arrow keys and updates the checked segment. Use `onclick` on each segment to update application state for both pointer and keyboard activation.
 
 ## When to use it
 
@@ -155,10 +155,12 @@ Plain-button children (no `SegmentGroupItem`):
 
 <SegmentGroup label="View">
   <button
+    type="button"
     role="radio"
     aria-checked="true">Grid</button
   >
   <button
+    type="button"
     role="radio"
     aria-checked="false">List</button
   >
@@ -167,10 +169,12 @@ Plain-button children (no `SegmentGroupItem`):
 
 ## Accessibility
 
+- When the checked segment becomes unavailable, the first enabled segment becomes the Tab entry point. The choice stays unchanged until a user or your application changes it.
+
 - `role="radiogroup"` makes the container a named group of mutually exclusive radios.
 - `aria-label` is required.
 - Children should have `role="radio"` and `aria-checked`.
-- Arrow-key navigation is not built in; `SegmentGroupItem` uses roving `tabindex` based on `checked`.
+- Tab enters at the checked segment or the first available one. Arrow keys skip unavailable options and wrap in the writing direction.
 
 References:
 

@@ -39,6 +39,8 @@ Pass a `label` when the icon conveys meaning that should be announced; pass `dec
 
 ## Usage
 
+A nonblank `aria-label` overrides `label`. A blank override keeps the supplied name. Set `decorative` when adjacent text already conveys the meaning. This removes the image role and name and sets `aria-hidden`.
+
 ```svelte
 <script lang="ts">
   import Icon from "./Icon.svelte";

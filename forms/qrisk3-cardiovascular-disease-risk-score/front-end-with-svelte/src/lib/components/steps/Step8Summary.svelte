@@ -7,7 +7,7 @@
     nextStepText,
     QRISK3_URL
   } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import Badge from '#lib/components/ui/Badge.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -33,6 +33,7 @@
 
   <Field label="Clinical note" inputId="note-clinicalNote">
     <TextAreaInput
+      autoResize
       id="note-clinicalNote"
       label="Clinical note"
       rows={4}

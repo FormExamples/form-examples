@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
@@ -16,10 +16,17 @@
   <p class="hint">Tell us in your own words. All free-text fields are optional.</p>
 
   <Field label="What went well?" inputId="whatWentWell">
-    <TextAreaInput id="whatWentWell" label="What went well?" rows={3} bind:value={d.whatWentWell} />
+    <TextAreaInput
+      autoResize
+      id="whatWentWell"
+      label="What went well?"
+      rows={3}
+      bind:value={d.whatWentWell}
+    />
   </Field>
   <Field label="What could be improved?" inputId="whatCouldImprove">
     <TextAreaInput
+      autoResize
       id="whatCouldImprove"
       label="What could be improved?"
       rows={3}
@@ -28,6 +35,7 @@
   </Field>
   <Field label="Specific staff praise" inputId="specificStaffPraise">
     <TextAreaInput
+      autoResize
       id="specificStaffPraise"
       label="Specific staff praise"
       rows={2}
@@ -55,6 +63,7 @@
   {#if d.complaintRaised === 'yes'}
     <Field label="Complaint details" inputId="complaintDetails">
       <TextAreaInput
+        autoResize
         id="complaintDetails"
         label="Complaint details"
         rows={3}
@@ -65,6 +74,7 @@
 
   <Field label="Any other comments?" inputId="additionalComments">
     <TextAreaInput
+      autoResize
       id="additionalComments"
       label="Any other comments?"
       rows={3}

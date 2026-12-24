@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import * as options from '#lib/config/options.js';
   import { TOTAL_STEPS } from '#lib/config/steps.js';
 
@@ -135,6 +135,7 @@
 
     <Field label="Consult question" inputId="header-consultQuestion">
       <TextAreaInput
+        autoResize
         id="header-consultQuestion"
         label="Consult question"
         rows={2}
@@ -161,6 +162,7 @@
 
     <Field label="Procedure detail" inputId="header-procedureDetail">
       <TextAreaInput
+        autoResize
         id="header-procedureDetail"
         label="Procedure detail"
         rows={3}
@@ -180,6 +182,7 @@
 
     <Field label="Procedure complications" inputId="header-procedureComplications">
       <TextAreaInput
+        autoResize
         id="header-procedureComplications"
         label="Procedure complications"
         rows={2}
@@ -204,6 +207,7 @@
 
     <Field label="Transfer reason" inputId="header-transferReason">
       <TextAreaInput
+        autoResize
         id="header-transferReason"
         label="Transfer reason"
         rows={2}

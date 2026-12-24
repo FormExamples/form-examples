@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import {
     CheckboxGroup,
@@ -100,6 +100,7 @@
   {#if d.escortRequired}
     <Field label="Escort details" required inputId="escortDetails">
       <TextAreaInput
+        autoResize
         id="escortDetails"
         label="Escort details"
         rows={2}
@@ -113,6 +114,7 @@
   {#if d.infectiousPrecautions}
     <Field label="Infectious-precaution details" required inputId="infectiousPrecautionsDetails">
       <TextAreaInput
+        autoResize
         id="infectiousPrecautionsDetails"
         label="Infectious-precaution details"
         rows={2}
@@ -125,6 +127,7 @@
 
   <Field label="Equipment / lines / drains accompanying patient" inputId="equipmentRequired">
     <TextAreaInput
+      autoResize
       id="equipmentRequired"
       label="Equipment / lines / drains accompanying patient"
       rows={3}

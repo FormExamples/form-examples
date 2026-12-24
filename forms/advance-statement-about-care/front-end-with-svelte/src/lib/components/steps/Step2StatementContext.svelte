@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   import { assessment } from '#lib/stores/assessment.svelte.js';
@@ -18,6 +18,7 @@
   </p>
   <Field label="Why are you making this advance statement?" inputId="reasonForStatement">
     <TextAreaInput
+      autoResize
       id="reasonForStatement"
       label="Why are you making this advance statement?"
       rows={4}
@@ -28,6 +29,7 @@
 
   <Field label="Current diagnosis or medical conditions" inputId="currentDiagnosis">
     <TextAreaInput
+      autoResize
       id="currentDiagnosis"
       label="Current diagnosis or medical conditions"
       rows={3}
@@ -38,6 +40,7 @@
 
   <Field label="Your understanding of your condition" inputId="understandingOfCondition">
     <TextAreaInput
+      autoResize
       id="understandingOfCondition"
       label="Your understanding of your condition"
       rows={4}
@@ -48,6 +51,7 @@
 
   <Field label="When should this statement apply?" inputId="whenStatementShouldApply">
     <TextAreaInput
+      autoResize
       id="whenStatementShouldApply"
       label="When should this statement apply?"
       rows={4}
@@ -73,6 +77,7 @@
   {#if s.previousAdvanceStatements === 'yes'}
     <Field label="Details of previous advance statements" inputId="previousStatementDetails">
       <TextAreaInput
+        autoResize
         id="previousStatementDetails"
         label="Details of previous advance statements"
         rows={3}

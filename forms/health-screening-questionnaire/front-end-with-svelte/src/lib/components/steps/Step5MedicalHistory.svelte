@@ -1,8 +1,8 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { YES_NO } from '#lib/config/options.js';
   import { questionnaireStore } from '#lib/stores/questionnaire.svelte.js';
 
@@ -100,6 +100,7 @@
   </Field>
   <Field label="Other diagnosed condition" inputId="medicalHistory-conditionOther">
     <TextAreaInput
+      autoResize
       id="medicalHistory-conditionOther"
       label="Other diagnosed condition"
       rows={2}
@@ -108,6 +109,7 @@
   </Field>
   <Field label="Past surgeries" inputId="medicalHistory-pastSurgeries">
     <TextAreaInput
+      autoResize
       id="medicalHistory-pastSurgeries"
       label="Past surgeries"
       rows={2}
@@ -116,6 +118,7 @@
   </Field>
   <Field label="Current medications" inputId="medicalHistory-currentMedications">
     <TextAreaInput
+      autoResize
       id="medicalHistory-currentMedications"
       label="Current medications"
       rows={2}
@@ -124,6 +127,7 @@
   </Field>
   <Field label="Known drug allergies" inputId="medicalHistory-knownDrugAllergies">
     <TextAreaInput
+      autoResize
       id="medicalHistory-knownDrugAllergies"
       label="Known drug allergies"
       rows={2}

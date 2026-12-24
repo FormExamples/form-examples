@@ -4,7 +4,7 @@
     satisfactionQuestions,
     likertResponseOptions
   } from '#lib/engine/satisfaction-questions.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
   import type { LikertScore } from '#lib/engine/types.js';

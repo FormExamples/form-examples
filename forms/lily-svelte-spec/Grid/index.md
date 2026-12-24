@@ -60,6 +60,10 @@ A headless Svelte 5 component that renders a single `<div>` element. Category: l
 ### Custom track sizes
 
 ```svelte
+<script lang="ts">
+  import Grid from "./Grid.svelte";
+</script>
+
 <Grid
   columns="200px 1fr 200px"
   gap="1.5rem"
@@ -73,6 +77,10 @@ A headless Svelte 5 component that renders a single `<div>` element. Category: l
 ### Without a style attribute (strict Content Security Policy)
 
 ```svelte
+<script lang="ts">
+  import Grid from "./Grid.svelte";
+</script>
+
 <Grid
   inlineStyle={false}
   columns="cards"

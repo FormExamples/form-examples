@@ -2,11 +2,11 @@
   import { assessment, createDefaultObservation } from '#lib/stores/assessment.svelte.js';
   import { calculateGrade } from '#lib/engine/partogram-grader.js';
   import { progressLabel, progressColor } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { Button, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const d = assessment.data;
   const grade = $derived(calculateGrade(assessment.data));

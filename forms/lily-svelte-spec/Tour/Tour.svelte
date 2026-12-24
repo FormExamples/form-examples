@@ -82,10 +82,18 @@
         children: Snippet;
     } & Omit<SvelteHTMLElements["div"], "label" | "active" | "children"> = $props();
 
-    function onkeydown(event: KeyboardEvent) {
-        if (event.key === "Escape") {
-            active = false;
-        }
+    function onkeydown(event: KeyboardEvent & { currentTarget: HTMLDivElement }) {
+        restProps.onkeydown?.(event);
+        if (
+            event.key !== "Escape" ||
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.keyCode === 229 ||
+            event.repeat
+        )
+            return;
+        event.preventDefault();
+        active = false;
     }
 </script>
 
@@ -96,8 +104,8 @@
         role="dialog"
         aria-label={label}
         tabindex="-1"
-        {onkeydown}
         {...restProps}
+        {onkeydown}
     >
         {@render children?.()}
     </div>

@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   import { assessment } from '#lib/stores/assessment.svelte.js';
@@ -54,6 +54,7 @@
       {#if g.antibiotics.refused === 'yes'}
         <Field label="Specification" inputId="antibioticsSpec">
           <TextAreaInput
+            autoResize
             id="antibioticsSpec"
             label="Specification"
             placeholder="Please specify which antibiotics or circumstances (e.g. 'only for life-threatening infections')"
@@ -81,6 +82,7 @@
       {#if g.bloodTransfusion.refused === 'yes'}
         <Field label="Specification" inputId="bloodSpec">
           <TextAreaInput
+            autoResize
             id="bloodSpec"
             label="Specification"
             placeholder="Please specify any conditions or limitations"
@@ -108,6 +110,7 @@
       {#if g.ivFluids.refused === 'yes'}
         <Field label="Specification" inputId="ivSpec">
           <TextAreaInput
+            autoResize
             id="ivSpec"
             label="Specification"
             placeholder="Please specify any conditions or limitations"
@@ -135,6 +138,7 @@
       {#if g.tubeFeeding.refused === 'yes'}
         <Field label="Specification" inputId="tubeSpec">
           <TextAreaInput
+            autoResize
             id="tubeSpec"
             label="Specification"
             placeholder="Please specify any conditions or limitations"
@@ -162,6 +166,7 @@
       {#if g.dialysis.refused === 'yes'}
         <Field label="Specification" inputId="dialysisSpec">
           <TextAreaInput
+            autoResize
             id="dialysisSpec"
             label="Specification"
             placeholder="Please specify any conditions or limitations"
@@ -189,6 +194,7 @@
       {#if g.ventilation.refused === 'yes'}
         <Field label="Specification" inputId="ventSpec">
           <TextAreaInput
+            autoResize
             id="ventSpec"
             label="Specification"
             placeholder="Please specify any conditions or limitations"
@@ -209,11 +215,13 @@
             <input
               type="text"
               placeholder="Treatment name"
+              aria-label={`Other treatment ${i + 1}: name`}
               bind:value={other.treatment}
               class="mb-2 w-full rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
             />
             <textarea
               placeholder="Specification"
+              aria-label={`Other treatment ${i + 1}: specification`}
               bind:value={other.specification}
               rows={2}
               class="w-full rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"

@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { gradeOET } from '#lib/engine/oet-grader.js';
   import { gradeLabel } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -43,6 +43,7 @@
     description="Overall narrative feedback on the candidate's Welsh-language clinical communication."
   >
     <TextAreaInput
+      autoResize
       id="clinExaminerNotes"
       aria-describedby="clinExaminerNotes-desc"
       label="Examiner feedback"

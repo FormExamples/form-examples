@@ -1,14 +1,14 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import {
     CheckboxGroup,
     CheckboxInput,
     TextAreaInput,
     TextInput
   } from '@lilydesignsystem/svelte-headless';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { request } from '#lib/stores/request.svelte.js';
 
   const c = request.data.clinical;
@@ -43,6 +43,7 @@
 
   <Field label="Clinical details" inputId="clinicalDetails" required>
     <TextAreaInput
+      autoResize
       id="clinicalDetails"
       label="Clinical details"
       rows={3}

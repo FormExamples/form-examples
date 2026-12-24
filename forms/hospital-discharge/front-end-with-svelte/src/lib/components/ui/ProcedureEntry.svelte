@@ -1,69 +1,24 @@
 <script lang="ts">
+  import { required, type RecordField } from '@lilydesignsystem/svelte-record-editor';
   import type { Procedure } from '#lib/engine/types.js';
+  import RecordList from '#lib/components/ui/RecordList.svelte';
 
-  let {
-    procedures = $bindable<Procedure[]>([])
-  }: {
-    procedures: Procedure[];
-  } = $props();
+  let { procedures = $bindable<Procedure[]>([]) }: { procedures: Procedure[] } = $props();
 
-  function addProcedure() {
-    procedures = [...procedures, { description: '', opcs4: '', date: '', performedBy: '' }];
-  }
+  const fields: RecordField<keyof Procedure>[] = [
+    {
+      key: 'description',
+      kind: 'text',
+      label: 'Procedure description',
+      hint: 'For example, Chest drain insertion',
+      validate: required('Enter the procedure description')
+    },
+    { key: 'opcs4', kind: 'text', label: 'OPCS-4 code', hint: 'For example, T12.4' },
+    { key: 'date', kind: 'date', label: 'Procedure date', badInputMessage: 'Enter a real date' },
+    { key: 'performedBy', kind: 'text', label: 'Performed by' }
+  ];
 
-  function removeProcedure(index: number) {
-    procedures = procedures.filter((_, i) => i !== index);
-  }
+  const blank: Procedure = { description: '', opcs4: '', date: '', performedBy: '' };
 </script>
 
-<div class="space-y-3">
-  {#each procedures as procedure, i (i)}
-    <div class="flex items-start gap-2 rounded-lg border border-base-300 bg-base-200 p-3">
-      <div class="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-2">
-        <input
-          type="text"
-          placeholder="Description (e.g. Chest drain insertion)"
-          aria-label="Procedure description"
-          bind:value={procedure.description}
-          class="rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
-        />
-        <input
-          type="text"
-          placeholder="OPCS-4 (e.g. T12.4)"
-          aria-label="OPCS-4 code"
-          bind:value={procedure.opcs4}
-          class="rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
-        />
-        <input
-          type="date"
-          aria-label="Procedure date"
-          bind:value={procedure.date}
-          class="rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
-        />
-        <input
-          type="text"
-          placeholder="Performed by"
-          aria-label="Performed by"
-          bind:value={procedure.performedBy}
-          class="rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
-        />
-      </div>
-      <button
-        type="button"
-        onclick={() => removeProcedure(i)}
-        class="mt-1 text-error hover:text-error"
-        aria-label="Remove procedure"
-      >
-        &times;
-      </button>
-    </div>
-  {/each}
-
-  <button
-    type="button"
-    onclick={addProcedure}
-    class="rounded-lg border-2 border-dashed border-base-300 px-4 py-2 text-sm text-base-content/70 transition-colors hover:border-primary hover:text-primary"
-  >
-    + Add procedure
-  </button>
-</div>
+<RecordList bind:records={procedures} {fields} {blank} noun="procedure" />

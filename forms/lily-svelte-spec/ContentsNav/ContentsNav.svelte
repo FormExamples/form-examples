@@ -2,46 +2,12 @@
     lang="ts"
     module
 >
-    /**
-     * Which section is current: the last whose top has passed the activation line
-     * (`tops` are each section's top relative to the scroller; `offset` is the line).
-     * At the bottom of the scroll range the last section wins (a short last section
-     * never reaches the line); before the first section, the first.
-     */
-    export function activeSectionIndex(tops: number[], offset: number, atBottom: boolean): number {
-        if (tops.length === 0) return -1;
-        if (atBottom) return tops.length - 1;
-        let index = 0;
-        for (let i = 0; i < tops.length; i++) {
-            if (tops[i] <= offset + 1) index = i;
-        }
-        return index;
-    }
-
-    /** The in-page `<a href="#id">` links inside `nav`. */
-    export function contentsLinks(nav: Element): HTMLAnchorElement[] {
-        return Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')).filter(
-            (a) => a.getAttribute("href")!.length > 1,
-        );
-    }
-
-    // A fragment as an id. A malformed escape ("#100%", "#%E0%A4%A") makes decodeURIComponent throw a URIError, which
-    // would stop the component; such a fragment is used as written instead (the Roadmaps audit, 2026-12-16).
-    function decodeFragment(fragment: string): string {
-        try {
-            return decodeURIComponent(fragment);
-        } catch {
-            return fragment;
-        }
-    }
-
-    export function contentsLinkId(link: Element): string {
-        return decodeFragment((link.getAttribute("href") ?? "").slice(1));
-    }
-
-    export function contentsTarget(link: Element, doc: Document): HTMLElement | null {
-        return doc.getElementById(contentsLinkId(link));
-    }
+    export {
+        activeSectionIndex,
+        contentsLinkId,
+        contentsLinks,
+        contentsTarget,
+    } from "../contents-nav-spy";
 </script>
 
 <script lang="ts">
@@ -106,8 +72,9 @@
     //   - WAI-ARIA Navigation Landmark: https://www.w3.org/WAI/ARIA/apd/practices/landmark-regions/
     //   - MDN nav element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav
 
+    import { startScrollspy } from "../contents-nav-spy";
     import type { SvelteHTMLElements } from "svelte/elements";
-    import type { Snippet } from "svelte";
+    import { untrack, type Snippet } from "svelte";
 
     let {
         class: className = "",
@@ -134,150 +101,32 @@
         "label" | "children" | "spy" | "offset" | "root" | "current" | "active" | "onActiveChange"
     > = $props();
 
-    let navEl: HTMLElement | undefined = $state();
+    let navEl: HTMLElement;
+    let last = "";
 
     $effect(() => {
-        const nav = navEl;
-        if (!spy || !nav || typeof window === "undefined") return;
-        const spyOffset = offset;
-        const spyRoot = root;
-        const token = current;
-        let locked = false;
-        let lockTimer: ReturnType<typeof setTimeout> | undefined;
-        let frame = 0;
-        let last = "";
-        // Until the reader first scrolls, the URL hash decides (links may render after mount).
-        let hashPending = false;
-
-        const scroller: Window | HTMLElement = spyRoot ?? window;
-
-        function mark(link: HTMLAnchorElement | undefined): void {
-            for (const a of contentsLinks(nav!)) {
-                if (a === link) {
-                    a.setAttribute("aria-current", token);
-                    a.setAttribute("data-active", "");
-                } else {
-                    a.removeAttribute("aria-current");
-                    a.removeAttribute("data-active");
-                }
+        if (!spy) {
+            if (last) {
+                last = "";
+                active = "";
             }
-            for (const li of nav!.querySelectorAll("li")) {
-                if (link && li.contains(link) && li.querySelector(":scope > a") !== link) {
-                    li.setAttribute("data-descendant-active", "");
-                } else {
-                    li.removeAttribute("data-descendant-active");
-                }
-            }
-            const id = link ? contentsLinkId(link) : "";
-            if (id !== last) {
+            return;
+        }
+        return startScrollspy(navEl, {
+            root,
+            offset,
+            current,
+            onChange(id) {
+                if (id === last) return;
                 last = id;
                 active = id;
-                if (id) onActiveChange?.(id);
-            }
-        }
-
-        function update(): void {
-            if (locked) return;
-            if (hashPending) {
-                const id = decodeFragment(window.location.hash.slice(1));
-                const hashed = id
-                    ? contentsLinks(nav!).find((a) => contentsLinkId(a) === id)
-                    : undefined;
-                if (hashed) {
-                    mark(hashed);
-                    return;
-                }
-            }
-            const links = contentsLinks(nav!);
-            const pairs = links
-                .map((a) => ({ a, el: contentsTarget(a, nav!.ownerDocument) }))
-                .filter((p): p is { a: HTMLAnchorElement; el: HTMLElement } => p.el !== null);
-            if (pairs.length === 0) {
-                mark(undefined);
-                return;
-            }
-            const base = spyRoot ? spyRoot.getBoundingClientRect().top : 0;
-            const tops = pairs.map((p) => p.el.getBoundingClientRect().top - base);
-            const atBottom = spyRoot
-                ? spyRoot.scrollTop + spyRoot.clientHeight >= spyRoot.scrollHeight - 1
-                : window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 1;
-            mark(pairs[activeSectionIndex(tops, spyOffset, atBottom)].a);
-        }
-
-        function schedule(): void {
-            if (frame) return;
-            frame = requestAnimationFrame(() => {
-                frame = 0;
-                update();
-            });
-        }
-
-        function onScroll(): void {
-            hashPending = false;
-            schedule();
-        }
-
-        function release(): void {
-            locked = false;
-            if (lockTimer) clearTimeout(lockTimer);
-            update();
-        }
-
-        function onClick(event: Event): void {
-            const link = (event.target as Element | null)?.closest?.("a");
-            if (
-                !link ||
-                !nav!.contains(link) ||
-                !contentsTarget(link as HTMLAnchorElement, nav!.ownerDocument)
-            )
-                return;
-            // The link is current at once; observer-style updates wait until the scroll settles.
-            mark(link as HTMLAnchorElement);
-            locked = true;
-            if (lockTimer) clearTimeout(lockTimer);
-            lockTimer = setTimeout(release, 1000);
-        }
-
-        function onHashChange(): void {
-            const id = decodeFragment(window.location.hash.slice(1));
-            const link = contentsLinks(nav!).find((a) => contentsLinkId(a) === id);
-            if (link) mark(link);
-        }
-
-        scroller.addEventListener("scroll", onScroll, { passive: true });
-        scroller.addEventListener("scrollend", release);
-        window.addEventListener("resize", schedule);
-        window.addEventListener("hashchange", onHashChange);
-        nav.addEventListener("click", onClick);
-        // Links rendered or re-pointed after mount (a list built from data) are picked up too.
-        const mutations =
-            typeof MutationObserver === "undefined" ? null : new MutationObserver(schedule);
-        mutations?.observe(nav, {
-            childList: true,
-            subtree: true,
-            attributes: true,
-            attributeFilter: ["href"],
+                untrack(() => onActiveChange?.(id));
+            },
+            onClear() {
+                last = "";
+                active = "";
+            },
         });
-
-        // The URL hash wins on load; otherwise the position decides.
-        const initial = decodeFragment(window.location.hash.slice(1));
-        hashPending = initial !== "";
-        const hashLink = initial
-            ? contentsLinks(nav).find((a) => contentsLinkId(a) === initial)
-            : undefined;
-        if (hashLink) mark(hashLink);
-        else update();
-
-        return () => {
-            scroller.removeEventListener("scroll", onScroll);
-            scroller.removeEventListener("scrollend", release);
-            window.removeEventListener("resize", schedule);
-            window.removeEventListener("hashchange", onHashChange);
-            nav.removeEventListener("click", onClick);
-            mutations?.disconnect();
-            if (frame) cancelAnimationFrame(frame);
-            if (lockTimer) clearTimeout(lockTimer);
-        };
     });
 </script>
 

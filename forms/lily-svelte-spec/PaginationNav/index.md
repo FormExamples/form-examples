@@ -31,8 +31,8 @@ A headless navigation landmark for paginated content. Renders a `<nav>` with an 
 
 Compose with `PaginationList` and `PaginationListItem`. Apply `aria-current="page"` to the active page link.
 
-```svelte
-import PaginationNav from './PaginationNav.svelte';
+```ts
+import PaginationNav from "./PaginationNav.svelte";
 ```
 
 ## Props
@@ -130,6 +130,12 @@ import PaginationNav from './PaginationNav.svelte';
 ### Localized labels
 
 ```svelte
+<script lang="ts">
+  import PaginationNav from "./PaginationNav.svelte";
+  import PaginationList from "../PaginationList/PaginationList.svelte";
+  import PaginationListItem from "../PaginationListItem/PaginationListItem.svelte";
+</script>
+
 <PaginationNav label="Paginación">
   <PaginationList label="Páginas de resultados">
     <PaginationListItem><a href="?p=1">Anterior</a></PaginationListItem>
@@ -147,6 +153,12 @@ import PaginationNav from './PaginationNav.svelte';
 ### With ellipsis indicators
 
 ```svelte
+<script lang="ts">
+  import PaginationNav from "./PaginationNav.svelte";
+  import PaginationList from "../PaginationList/PaginationList.svelte";
+  import PaginationListItem from "../PaginationListItem/PaginationListItem.svelte";
+</script>
+
 <PaginationNav label="Pagination">
   <PaginationList label="Pages">
     <PaginationListItem><a href="/page/1">1</a></PaginationListItem>

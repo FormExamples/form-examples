@@ -1,6 +1,6 @@
 <script lang="ts">
   import { request } from '#lib/stores/request.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -12,6 +12,7 @@
 
   <Field label="Relevant previous imaging" inputId="relevantPreviousImaging">
     <TextAreaInput
+      autoResize
       id="relevantPreviousImaging"
       label="Relevant previous imaging"
       rows={3}

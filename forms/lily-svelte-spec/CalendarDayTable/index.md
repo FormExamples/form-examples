@@ -8,13 +8,34 @@ See [components/calendar-day-table/index.md](../../../components/calendar-day-ta
 
 ## Svelte usage
 
+Use one row per time slot. Arrow Down moves to the next activity in the same column. Home returns to that row’s time.
+
 ```svelte
 <script lang="ts">
   import CalendarDayTable from "./CalendarDayTable.svelte";
 </script>
 
 <CalendarDayTable label="Monday 6 January 2025">
-  <!-- CalendarTableHead / CalendarTableBody -->
+  <thead>
+    <tr>
+      <th scope="col">Time</th>
+      <th scope="col">Activity</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>09:00</td>
+      <td>Planning</td>
+    </tr>
+    <tr>
+      <td>10:00</td>
+      <td>Design review</td>
+    </tr>
+    <tr>
+      <td>11:00</td>
+      <td>Break</td>
+    </tr>
+  </tbody>
 </CalendarDayTable>
 ```
 

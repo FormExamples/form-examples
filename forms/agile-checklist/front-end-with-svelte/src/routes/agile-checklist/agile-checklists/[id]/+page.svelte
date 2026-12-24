@@ -7,10 +7,10 @@
   import { TOTAL_ITEMS } from '#lib/config/items.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step01Respondent from '#lib/components/steps/Step01Respondent.svelte';
   import Step02Teams from '#lib/components/steps/Step02Teams.svelte';
@@ -100,6 +100,7 @@
       <StepListItem
         status={stepStatus(s.number)}
         current={s.number === assessment.currentStep}
+        aria-current={s.number === assessment.currentStep ? 'step' : undefined}
         onclick={() => gotoStep(s.number)}
       >
         {s.short}
@@ -119,7 +120,7 @@
 
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
-  <Form label="Agile checklist" onsubmit={submit}>
+  <Form novalidate label="Agile checklist" onsubmit={submit}>
     <div id="form-sections">
       {#each stepComponents as StepComponent, i (i)}
         <section

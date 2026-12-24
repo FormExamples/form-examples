@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { SPAQ_OPTIONS } from '#lib/engine/sad-rules.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -85,6 +85,7 @@
 
   <Field label="Eating pattern changes" inputId="eatingPatternChanges">
     <TextAreaInput
+      autoResize
       id="eatingPatternChanges"
       label="Eating pattern changes"
       rows={3}

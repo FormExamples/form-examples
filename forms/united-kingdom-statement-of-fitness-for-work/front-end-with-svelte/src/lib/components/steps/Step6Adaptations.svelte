@@ -1,6 +1,6 @@
 <script lang="ts">
   import { store } from '#lib/stores/fitnote.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import YesNo from '#lib/components/ui/YesNo.svelte';
 

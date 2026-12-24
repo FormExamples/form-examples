@@ -41,3 +41,25 @@ describe("Slider", () => {
         expect(screen.getByRole("slider").getAttribute("aria-valuetext")).toBe("20 percent");
     });
 });
+
+test("an external form resets its slider without overwriting the next edit", async () => {
+    const form = document.createElement("form");
+    form.id = "sound";
+    document.body.append(form);
+    const { unmount } = render(Subject, { props: { label: "Volume", value: 30, form: "sound" } });
+    const field = screen.getByRole("slider") as HTMLInputElement;
+    try {
+        expect(field.form).toBe(form);
+        form.reset();
+        field.value = "85";
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(field.value).toBe("85");
+        form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(field.value).toBe("30");
+    } finally {
+        unmount();
+        form.remove();
+    }
+});

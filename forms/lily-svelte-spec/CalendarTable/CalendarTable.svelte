@@ -38,7 +38,7 @@
     // Claude rules:
     //   - Headless: no CSS, no styles — consumer provides all styling
     //   - Compound component: use with CalendarTableHead, CalendarTableBody, CalendarTableFoot,
-    //     CalendarTableRow, CalendarTableTD, and CalendarTableTD
+    //     CalendarTableRow, CalendarTableTD, and CalendarTableTH
     //
     // References:
     //   - WAI-ARIA Grid Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/grid/
@@ -46,7 +46,7 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingName } from "../dev-warning";
-    import { attachGrid } from "../widget-keys";
+    import { gridNavigation } from "../DataTable/grid-navigation";
 
     let {
         class: className = "",
@@ -63,19 +63,27 @@
         children: Snippet;
     } & Omit<SvelteHTMLElements["table"], "label" | "caption" | "children"> = $props();
 
-    $effect(() => warnMissingName("CalendarTable", label, restProps["aria-labelledby"]));
+    $effect(() =>
+        warnMissingName(
+            "CalendarTable",
+            label?.trim(),
+            restProps["aria-label"]?.trim(),
+            restProps["aria-labelledby"]?.trim(),
+            caption?.trim(),
+        ),
+    );
 
-    let rootEl = $state<HTMLElement>();
-    $effect(() => attachGrid(rootEl!));
+    const { track, navigate } = gridNavigation(() => restProps);
 </script>
 
 <!-- CalendarTable.svelte -->
 <table
-    bind:this={rootEl}
     class={["calendar-table", className]}
     role="grid"
-    aria-label={label}
+    aria-label={label?.trim() ? label : undefined}
     {...restProps}
+    {@attach track}
+    onkeydown={navigate}
 >
     {#if caption}
         <caption>{caption}</caption>

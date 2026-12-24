@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const o = assessment.data.certificate;
@@ -35,6 +35,7 @@
 
   <Field label="Delivery address" inputId="certificate-deliveryAddress">
     <TextAreaInput
+      autoResize
       id="certificate-deliveryAddress"
       label="Delivery address"
       rows={3}
@@ -56,6 +57,7 @@
 
   <Field label="Note to the registrar" inputId="certificate-applicantNote">
     <TextAreaInput
+      autoResize
       id="certificate-applicantNote"
       label="Note to the registrar"
       rows={3}

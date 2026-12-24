@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -33,6 +33,7 @@
   {#if p.nonPharmacologicalPlan === 'yes'}
     <Field label="Non-pharmacological details" inputId="nonPharmacologicalDetails">
       <TextAreaInput
+        autoResize
         id="nonPharmacologicalDetails"
         label="Non-pharmacological details"
         rows={2}
@@ -60,6 +61,7 @@
   {#if p.environmentalModifications === 'yes'}
     <Field label="Environmental modification details" inputId="environmentalModificationDetails">
       <TextAreaInput
+        autoResize
         id="environmentalModificationDetails"
         label="Environmental modification details"
         rows={2}
@@ -104,6 +106,7 @@
   {#if p.referralRequired === 'yes'}
     <Field label="Referral details" inputId="referralDetails">
       <TextAreaInput
+        autoResize
         id="referralDetails"
         label="Referral details"
         rows={2}
@@ -117,6 +120,12 @@
   </Field>
 
   <Field label="Plan summary" inputId="planSummary">
-    <TextAreaInput id="planSummary" label="Plan summary" rows={3} bind:value={p.planSummary} />
+    <TextAreaInput
+      autoResize
+      id="planSummary"
+      label="Plan summary"
+      rows={3}
+      bind:value={p.planSummary}
+    />
   </Field>
 </Fieldset>

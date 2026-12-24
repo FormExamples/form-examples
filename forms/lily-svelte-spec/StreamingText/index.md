@@ -11,6 +11,8 @@ See [components/streaming-text/index.md](../../../components/streaming-text/inde
 ```svelte
 <script lang="ts">
   import StreamingText from "./StreamingText.svelte";
+  const isStreaming = true;
+  const answerSoFar = "The library opens";
 </script>
 
 <StreamingText

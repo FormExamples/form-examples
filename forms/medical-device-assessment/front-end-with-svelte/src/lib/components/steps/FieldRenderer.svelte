@@ -12,7 +12,7 @@
     TextInput
   } from '@lilydesignsystem/svelte-headless';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { YN } from '#lib/config/steps.js';
   import { fieldId, getPath, setPath } from '#lib/engine/paths.js';
   import type { FieldDef } from '#lib/engine/types.js';
@@ -79,6 +79,7 @@
         </Select>
       {:else if field.type === 'textarea'}
         <TextAreaInput
+          autoResize
           {id}
           label={field.label}
           rows={3}

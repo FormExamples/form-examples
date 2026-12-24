@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
 
   const d = assessment.data.rolePlay1;
@@ -27,6 +27,7 @@
   </Field>
   <Field label="Scenario summary" inputId="rolePlay1-scenarioSummary">
     <TextAreaInput
+      autoResize
       id="rolePlay1-scenarioSummary"
       label="Scenario summary"
       rows={3}
@@ -61,6 +62,7 @@
   </Field>
   <Field label="Examiner notes for this role-play" inputId="rolePlay1-examinerNotes">
     <TextAreaInput
+      autoResize
       id="rolePlay1-examinerNotes"
       label="Examiner notes for this role-play"
       rows={4}

@@ -4,10 +4,10 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1Manufacturer from '#lib/components/steps/Step1Manufacturer.svelte';
   import Step2Device from '#lib/components/steps/Step2Device.svelte';
@@ -96,6 +96,7 @@
         <StepListItem
           status={s.status}
           current={s.number === assessment.currentStep}
+          aria-current={s.number === assessment.currentStep ? 'step' : undefined}
           onclick={() => gotoStep(s.number)}
         >
           {s.short}
@@ -108,7 +109,7 @@
 <main class="mx-16">
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
-  <Form label={title} onsubmit={onSubmit} onreset={onReset}>
+  <Form novalidate label={title} onsubmit={onSubmit} onreset={onReset}>
     {#if !assessment.errorSummaryHidden && assessment.errors.length > 0}
       <div bind:this={errorSummaryEl} class="error-summary-wrapper" tabindex="-1">
         <ErrorSummary title="Please correct the following">

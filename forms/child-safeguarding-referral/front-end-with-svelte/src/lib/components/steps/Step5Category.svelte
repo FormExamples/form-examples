@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
   const c = assessment.data.category;
@@ -48,6 +48,7 @@
 
   <Field label="Indicators and presenting evidence" inputId="category-presentingEvidence">
     <TextAreaInput
+      autoResize
       id="category-presentingEvidence"
       label="Indicators and presenting evidence"
       rows={3}

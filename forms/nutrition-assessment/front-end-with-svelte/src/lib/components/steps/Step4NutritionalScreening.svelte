@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -121,6 +121,7 @@
 
   <Field label="Additional screening notes" inputId="additionalScreeningNotes">
     <TextAreaInput
+      autoResize
       id="additionalScreeningNotes"
       label="Additional screening notes"
       rows={3}

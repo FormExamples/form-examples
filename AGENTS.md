@@ -259,6 +259,9 @@ bin/svelte-lily-theme-picker-0-4 --check --all # Svelte Lily theme-picker ^0.4.0
 bin/svelte-lily-headless-0-19 --check --all # Svelte forms use Lily's Field (headless 0.19): no local ui/Field.svelte, aria-describedby on described controls, field-* classes styled
 bin/svelte-lily-picker-bar-0-12 --check --all # Svelte theme labels: only THEME_LABELS overrides, so picker-bar 0.12 names its themes
 bin/svelte-lily-picker-bar-0-13 --check --all # Svelte PickerBar takes messages=, not labels=; picker-bar 0.13 and theme-picker 0.7 or later
+bin/svelte-lily-components --check --all # no local copy of a component svelte-headless exports; every Lily TextAreaInput grows with its text
+bin/svelte-lily-record-editor --check --all # lists of records use RecordList and Lily's record editor
+bin/svelte-semantic-text-contrast --check --all # Svelte errors, successes and hints in colours that can be read
 bin/browser-color-scheme-refactor --check --all # HTML + Svelte theme follows the browser's light/dark setting when none is saved (spec.md §5)
 bin/html-helpers-picker-rename --check        # HTML text-size-chooser/share-chooser -> *-picker rename drift detector (supersedes html-helpers-chooser-rename / html-text-size-select-refactor / html-share-button-refactor, below)
 # bin/svelte-helpers-picker-rename --check     # one-shot, superseded by svelte-lily-pnpm-migrate — the vendored copies it renamed are gone fleet-wide; always reports "nothing to do"; do not run as a CI gate

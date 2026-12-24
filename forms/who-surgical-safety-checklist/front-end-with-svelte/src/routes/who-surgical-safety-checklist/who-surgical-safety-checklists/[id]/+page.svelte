@@ -6,10 +6,10 @@
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleChecklists } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1CaseDetails from '#lib/components/steps/Step1CaseDetails.svelte';
   import Step2SignIn from '#lib/components/steps/Step2SignIn.svelte';
@@ -93,7 +93,7 @@
 
   <RestoreBanner show={store.hadDraftAtLoad} onDiscard={startOver} />
 
-  <Form label="WHO Surgical Safety Checklist" onsubmit={submit}>
+  <Form novalidate label="WHO Surgical Safety Checklist" onsubmit={submit}>
     <Step1CaseDetails />
     <Step2SignIn />
     <Step3TimeOut />

@@ -4,10 +4,10 @@
   import { store } from '#lib/stores/assessment.svelte.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
 
   import Step01 from '#lib/components/steps/Step01Supplier.svelte';
@@ -96,6 +96,7 @@
         <StepListItem
           status={s.status}
           current={s.number === store.currentStep}
+          aria-current={s.number === store.currentStep ? 'step' : undefined}
           onclick={() => gotoStep(s.number)}
         >
           {s.short}
@@ -116,7 +117,7 @@
 
   <RestoreBanner show={store.hadDraftAtLoad} onDiscard={startOver} />
 
-  <Form label={title} onsubmit={onSubmit} onreset={startOver}>
+  <Form novalidate label={title} onsubmit={onSubmit} onreset={startOver}>
     {#if !store.errorSummaryHidden && errorEntries.length > 0}
       <div bind:this={errorSummaryEl} class="error-summary-wrapper" tabindex="-1">
         <ErrorSummary title="There is a problem">

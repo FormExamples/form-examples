@@ -73,6 +73,7 @@
     class={["fieldset", className]}
     {disabled}
     {...restProps}
+    aria-label={restProps["aria-label"]?.trim() ? restProps["aria-label"] : undefined}
 >
     <legend>{legend}</legend>
     {@render children?.()}

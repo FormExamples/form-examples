@@ -2,10 +2,10 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateParkland } from '#lib/engine/parkland-grader.js';
   import { formatHours } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const i = assessment.data.injury;
   const grade = $derived(calculateParkland(assessment.data));

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -38,6 +38,7 @@
     </Field>
     <Field label="Findings" inputId="xRayFindings">
       <TextAreaInput
+        autoResize
         id="xRayFindings"
         label="X-ray findings"
         rows={3}
@@ -68,7 +69,13 @@
       <DateInput id="mriDate" label="MRI date" bind:value={img.mri.date} />
     </Field>
     <Field label="Findings" inputId="mriFindings">
-      <TextAreaInput id="mriFindings" label="MRI findings" rows={3} bind:value={img.mri.findings} />
+      <TextAreaInput
+        autoResize
+        id="mriFindings"
+        label="MRI findings"
+        rows={3}
+        bind:value={img.mri.findings}
+      />
     </Field>
   {/if}
 
@@ -95,6 +102,7 @@
     </Field>
     <Field label="Findings" inputId="ctScanFindings">
       <TextAreaInput
+        autoResize
         id="ctScanFindings"
         label="CT scan findings"
         rows={3}
@@ -126,6 +134,7 @@
     </Field>
     <Field label="Findings" inputId="ultrasoundFindings">
       <TextAreaInput
+        autoResize
         id="ultrasoundFindings"
         label="Ultrasound findings"
         rows={3}

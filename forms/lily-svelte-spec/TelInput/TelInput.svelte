@@ -1,4 +1,7 @@
 <script lang="ts">
+    import { resolveLabel } from "../Label/resolve-label";
+    import { untrack } from "svelte";
+    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     // TelInput component
     //
@@ -59,16 +62,22 @@
         /** Whether the input is disabled */
         disabled?: boolean;
     } & Omit<SvelteHTMLElements["input"], "label" | "value" | "required" | "disabled"> = $props();
+
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
+
+    const initialValue = untrack(() => value);
 </script>
 
 <!-- TelInput.svelte -->
 <input
     class={["tel-input", className]}
-    type="tel"
-    aria-label={label || undefined}
     bind:value
     autocomplete="tel"
     {required}
     {disabled}
+    defaultValue={initialValue}
     {...restProps}
+    type="tel"
+    aria-label={accessibleLabel}
+    {@attach inputReset(restProps.form, (field) => (value = field.value))}
 />

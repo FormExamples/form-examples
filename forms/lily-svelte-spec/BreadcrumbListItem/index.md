@@ -35,66 +35,48 @@ Import `BreadcrumbListItem` from `./BreadcrumbListItem.svelte`. Put inside `Brea
 
 ## Usage
 
-### Navigable ancestor
+Use `current` for the styling hook and `aria-current="page"` to identify the current destination to assistive technology. Put `aria-current` on just one element in the trail.
 
 ```svelte
 <script lang="ts">
   import BreadcrumbListItem from "./BreadcrumbListItem.svelte";
-</script>
-
-<BreadcrumbListItem><a href="/products">Products</a></BreadcrumbListItem>
-```
-
-### Current page (no link)
-
-```svelte
-<script lang="ts">
-  import BreadcrumbListItem from "./BreadcrumbListItem.svelte";
-</script>
-
-<BreadcrumbListItem current>About</BreadcrumbListItem>
-```
-
-### Full trail composition
-
-```svelte
-<script lang="ts">
-  import BreadcrumbNav from "../BreadcrumbNav/BreadcrumbNav.svelte";
   import BreadcrumbList from "../BreadcrumbList/BreadcrumbList.svelte";
-  import BreadcrumbListItem from "./BreadcrumbListItem.svelte";
+  import BreadcrumbNav from "../BreadcrumbNav/BreadcrumbNav.svelte";
 </script>
 
 <BreadcrumbNav label="Breadcrumb">
   <BreadcrumbList>
     <BreadcrumbListItem><a href="/">Home</a></BreadcrumbListItem>
     <BreadcrumbListItem><a href="/support">Support</a></BreadcrumbListItem>
-    <BreadcrumbListItem current>Contact us</BreadcrumbListItem>
+    <BreadcrumbListItem
+      current
+      aria-current="page">Contact us</BreadcrumbListItem
+    >
   </BreadcrumbList>
 </BreadcrumbNav>
 ```
 
-### Reactive current flag
-
-```svelte
-<script lang="ts">
-  import BreadcrumbListItem from './BreadcrumbListItem.svelte';
-
-  let path = $state('/about');
-</script>
-
-<BreadcrumbListItem current={path === '/about'}>
-  {path === '/about' ? 'About' : <a href="/about">About</a>}
-</BreadcrumbListItem>
-```
-
-### With data attribute
+### Change the current item
 
 ```svelte
 <script lang="ts">
   import BreadcrumbListItem from "./BreadcrumbListItem.svelte";
+  import BreadcrumbList from "../BreadcrumbList/BreadcrumbList.svelte";
+  let path = $state("/about");
 </script>
 
-<BreadcrumbListItem data-depth="2"><a href="/guides">Guides</a></BreadcrumbListItem>
+<BreadcrumbList>
+  <BreadcrumbListItem
+    current={path === "/about"}
+    data-depth="2"
+  >
+    {#if path === "/about"}
+      <span aria-current="page">About</span>
+    {:else}
+      <a href="/about">About</a>
+    {/if}
+  </BreadcrumbListItem>
+</BreadcrumbList>
 ```
 
 ## Accessibility

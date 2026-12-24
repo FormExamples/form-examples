@@ -30,8 +30,8 @@ A headless `<li>` for a single entry within a `PaginationList`. Holds a page lin
 
 Place inside a `PaginationList`. Put the clickable link or button (or ellipsis text) inside.
 
-```svelte
-import PaginationListItem from './PaginationListItem.svelte';
+```ts
+import PaginationListItem from "./PaginationListItem.svelte";
 ```
 
 ## Props

@@ -97,4 +97,24 @@ describe("ShowMore", () => {
         render(Subject, { props: { ...base, "data-testid": "sm", children: textSnippet("Body") } });
         expect(screen.getByTestId("sm")).toBeTruthy();
     });
+
+    test("a capture handler can veto a single click without locking later actions", async () => {
+        const user = userEvent.setup();
+        let cancel = true;
+        render(Subject, {
+            props: {
+                ...base,
+                children: textSnippet("Details"),
+                onclickcapture: (event: MouseEvent) => {
+                    if (cancel) event.preventDefault();
+                },
+            },
+        });
+        const button = screen.getByRole("button");
+        await user.click(button);
+        expect(button.getAttribute("aria-expanded")).toBe("false");
+        cancel = false;
+        await user.click(button);
+        expect(button.getAttribute("aria-expanded")).toBe("true");
+    });
 });

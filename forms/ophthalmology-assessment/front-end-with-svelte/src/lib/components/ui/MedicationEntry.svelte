@@ -1,73 +1,22 @@
 <script lang="ts">
+  import { required, type RecordField } from '@lilydesignsystem/svelte-record-editor';
   import type { Medication } from '#lib/engine/types.js';
+  import RecordList from '#lib/components/ui/RecordList.svelte';
 
-  let {
-    medications = $bindable<Medication[]>([])
-  }: {
-    medications: Medication[];
-  } = $props();
+  let { medications = $bindable<Medication[]>([]) }: { medications: Medication[] } = $props();
 
-  function addMedication() {
-    medications = [...medications, { name: '', dose: '', frequency: '' }];
-  }
-  function removeMedication(index: number) {
-    medications = medications.filter((_, i) => i !== index);
-  }
+  const fields: RecordField<keyof Medication>[] = [
+    {
+      key: 'name',
+      kind: 'text',
+      label: 'Medication name',
+      validate: required('Enter the medication name')
+    },
+    { key: 'dose', kind: 'text', label: 'Dose' },
+    { key: 'frequency', kind: 'text', label: 'Frequency' }
+  ];
+
+  const blank: Medication = { name: '', dose: '', frequency: '' };
 </script>
 
-<div class="medication-list">
-  {#each medications as med, i (i)}
-    <div class="medication-row">
-      <input
-        type="text"
-        placeholder="Medication name"
-        bind:value={med.name}
-        class="text-input"
-        aria-label="Medication name"
-      />
-      <input
-        type="text"
-        placeholder="Dose"
-        bind:value={med.dose}
-        class="text-input"
-        aria-label="Dose"
-      />
-      <input
-        type="text"
-        placeholder="Frequency"
-        bind:value={med.frequency}
-        class="text-input"
-        aria-label="Frequency"
-      />
-      <button
-        type="button"
-        class="button"
-        data-variant="danger"
-        onclick={() => removeMedication(i)}
-        aria-label="Remove medication"
-      >
-        &times;
-      </button>
-    </div>
-  {/each}
-  <button type="button" class="button" onclick={addMedication}>+ Add Medication</button>
-</div>
-
-<style>
-  .medication-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  .medication-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr) auto;
-    gap: 0.5rem;
-    align-items: center;
-  }
-  @media (max-width: 640px) {
-    .medication-row {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
+<RecordList bind:records={medications} {fields} {blank} noun="medication" />

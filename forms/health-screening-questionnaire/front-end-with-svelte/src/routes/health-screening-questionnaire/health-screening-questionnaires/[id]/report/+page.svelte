@@ -4,7 +4,7 @@
   // trail, the safety flags, and the recommendation. Safety flags are printed
   // whether or not the assessor overrode the risk band.
   import { page } from '$app/state';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { Button, Panel } from '@lilydesignsystem/svelte-headless';
   import {
     PARQ_CLEARANCE_LABELS,

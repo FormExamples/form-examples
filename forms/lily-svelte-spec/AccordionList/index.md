@@ -1,6 +1,6 @@
 # AccordionList
 
-A container for `AccordionListItem` children, placed inside an `AccordionNav`. Renders a `<div>` with `role="group"` so assistive technologies perceive the enclosed disclosure widgets as a related set. (A `<div>` is used rather than `<ol>` because each `AccordionListItem` renders `<details>`, which is not a valid child of `<ol>` / `<ul>`.)
+An ordered list of independently expandable sections. Each `AccordionListItem` contributes an `<li>` containing native `<details>` and `<summary>` elements.
 
 ## What it is
 
@@ -8,10 +8,9 @@ A headless Svelte 5 compound component that groups a set of collapsible items. I
 
 ## What it does
 
-- Renders a `<div class="accordion-list {className}">`.
-- Applies `role="group"` so grouped disclosure widgets are announced together.
-- Maps the optional `label` prop to `aria-label` (emits the attribute only when truthy).
-- Spreads any additional HTML attributes onto the `<div>` element.
+- Renders a `<ol class="accordion-list {className}">`.
+- Maps the optional `label` prop to `aria-label` when it contains text.
+- Spreads any additional HTML attributes onto the `<ol>` element.
 - Renders children, which are expected to be `AccordionListItem` elements.
 
 ## When to use it
@@ -22,7 +21,7 @@ A headless Svelte 5 compound component that groups a set of collapsible items. I
 
 ## When not to use it
 
-- For a single standalone disclosure — use `AccordionListItem` directly or `Collapsible`/`Details`.
+- For a single standalone disclosure — use `Collapsible` or `Details`.
 - For navigation trails — use `BreadcrumbList` instead.
 - For generic bulleted lists — use a plain `<ul>`; this component implies grouped disclosure semantics.
 - For hierarchical tree navigation — use `TreeList`.
@@ -36,9 +35,29 @@ Import `AccordionList` from `./AccordionList.svelte`. Place it inside an `Accord
 - `class` — string, default `""`. CSS class appended to the base `accordion-list` class.
 - `label` — string, default `""`. Optional accessible name applied via `aria-label` when non-empty.
 - `children` — `Snippet`, required. `AccordionListItem` elements.
-- `...restProps` — any additional HTML attributes spread onto the `<div>`.
+- `...restProps` — any additional HTML attributes spread onto the `<ol>`.
 
 ## Usage
+
+Each item has its own disclosure. Opening one leaves the others unchanged.
+
+```svelte
+<script lang="ts">
+  import AccordionList from "./AccordionList.svelte";
+  import AccordionListItem from "../AccordionListItem/AccordionListItem.svelte";
+</script>
+
+<AccordionList label="Delivery">
+  <AccordionListItem open>
+    <summary>Collection</summary>
+    <p>Bring your receipt.</p>
+  </AccordionListItem>
+  <AccordionListItem>
+    <summary>Post</summary>
+    <p>Choose an address at checkout.</p>
+  </AccordionListItem>
+</AccordionList>
+```
 
 ### Basic FAQ list
 
@@ -106,6 +125,11 @@ Import `AccordionList` from `./AccordionList.svelte`. Place it inside an `Accord
 ### With custom data attributes
 
 ```svelte
+<script lang="ts">
+  import AccordionList from "./AccordionList.svelte";
+  import AccordionListItem from "../AccordionListItem/AccordionListItem.svelte";
+</script>
+
 <AccordionList
   label="Filters"
   data-testid="filter-group"
@@ -122,7 +146,7 @@ Import `AccordionList` from `./AccordionList.svelte`. Place it inside an `Accord
 
 ## Accessibility
 
-- The `<div>` has an explicit `role="group"` so the children are announced as a grouped set.
+- The native ordered list conveys the number and position of its items.
 - `aria-label` names the group when `label` is provided; omitted otherwise.
 - Keyboard interaction is handled by `AccordionListItem` children (Tab to reach `<summary>`, Enter/Space to toggle).
 - Focus management is native via `<details>/<summary>`.

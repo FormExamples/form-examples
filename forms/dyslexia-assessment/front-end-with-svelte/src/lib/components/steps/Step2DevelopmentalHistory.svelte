@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import RadioField from './RadioField.svelte';
@@ -26,6 +26,7 @@
   {#if d.pregnancyComplications === 'yes'}
     <Field label="Pregnancy details" inputId="pregnancyDetails">
       <TextAreaInput
+        autoResize
         id="pregnancyDetails"
         label="Pregnancy details"
         rows={2}
@@ -42,12 +43,19 @@
   />
   {#if d.birthComplications === 'yes'}
     <Field label="Birth details" inputId="birthDetails">
-      <TextAreaInput id="birthDetails" label="Birth details" rows={2} bind:value={d.birthDetails} />
+      <TextAreaInput
+        autoResize
+        id="birthDetails"
+        label="Birth details"
+        rows={2}
+        bind:value={d.birthDetails}
+      />
     </Field>
   {/if}
 
   <Field label="Early developmental milestones" inputId="earlyMilestones">
     <TextAreaInput
+      autoResize
       id="earlyMilestones"
       label="Early developmental milestones"
       rows={2}
@@ -89,6 +97,7 @@
   {#if d.familyHistoryDyslexia === 'yes'}
     <Field label="Family history details" inputId="familyHistoryDetails">
       <TextAreaInput
+        autoResize
         id="familyHistoryDetails"
         label="Family history details"
         rows={2}
@@ -99,6 +108,7 @@
 
   <Field label="Other developmental notes" inputId="otherDevelopmentalNotes">
     <TextAreaInput
+      autoResize
       id="otherDevelopmentalNotes"
       label="Other developmental notes"
       rows={2}

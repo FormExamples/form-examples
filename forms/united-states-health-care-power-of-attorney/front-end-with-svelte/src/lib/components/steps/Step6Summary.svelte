@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { evaluateDirective } from '#lib/engine/grader.js';
   import { readinessClassColor, readinessClassLabel } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
 
   const result = $derived(evaluateDirective(assessment.data));

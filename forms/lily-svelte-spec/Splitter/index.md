@@ -17,10 +17,7 @@ A Svelte 5 headless primitive that renders a single empty `<div class="splitter 
 - Declares the element as a resizable separator (window splitter).
 - Exposes orientation.
 - Is keyboard-focusable.
-- Does NOT render any children (the source renders `<div></div>`).
-- Spreads `...restProps`, which can be used to override the default `aria-valuenow` with a bound value.
-
-The consumer implements all drag handling and keyboard interaction (arrow keys to move, Home/End to snap, etc.).
+  Use the arrow keys along the resize axis. Hold Shift to move ten steps. Home and End move to the bounds. Enter collapses to the minimum and restores the previous position. A vertical separator reverses its left and right keys in a right-to-left layout.
 
 ## When to use it
 
@@ -39,15 +36,20 @@ The consumer implements all drag handling and keyboard interaction (arrow keys t
 1. Place the `Splitter` between two panels in your layout.
 2. Provide a translated `label`.
 3. Choose `orientation` (`"vertical"` for side-by-side panels, `"horizontal"` for stacked).
-4. Bind the current position to `aria-valuenow` through restProps.
-5. Implement pointer and key handlers to adjust the actual panel sizes.
+4. Bind the current position with `bind:value`.
+5. Use the value to size the panels and `onCommit` to persist a layout.
 
 ## Props
 
 - `class` (string, optional, default `""`) - merged with the base `splitter` class.
 - `label` (string, required) - accessible name via `aria-label`.
 - `orientation` (`"horizontal" | "vertical"`, optional, default `"vertical"`).
-- `...restProps` - spread onto `<div>`; use this to override `aria-valuenow`, attach `onkeydown`, etc.
+- `value`, `min`, `max` — position and bounds, defaulting to 50, 0 and 100.
+- `step` — amount to move per arrow key press, default 1.
+- `unitSize` — pixels per unit, optional.
+- `onChange` — receives each new position.
+- `onCommit` — receives the settled position after a moving key press or drag.
+- `...restProps` — additional attributes on the separator.
 
 ## Usage
 
@@ -96,57 +98,36 @@ Bound position:
 <Splitter
   label="Resize sidebar"
   orientation="vertical"
-  aria-valuenow={pos}
+  bind:value={pos}
 />
 ```
 
-Keyboard handler (consumer-implemented):
+The position is a percentage of the parent by default. For a pixel-sized panel, use one CSS pixel per unit. A drag then measures movement from the press point, so pressing near the edge of the handle keeps the current position.
+
+Keep a locked handle focusable with `aria-disabled`. A locked handle leaves modifier shortcuts and input method composition available. To cancel an individual movement, call `event.preventDefault()` from `onkeydown` or `onpointerdown` before the resize starts.
 
 ```svelte
 <script lang="ts">
   import Splitter from "./Splitter.svelte";
-  let pos = $state(50);
-  function onkeydown(e: KeyboardEvent) {
-    if (e.key === "ArrowLeft") pos = Math.max(0, pos - 1);
-    if (e.key === "ArrowRight") pos = Math.min(100, pos + 1);
-    if (e.key === "Home") pos = 0;
-    if (e.key === "End") pos = 100;
-  }
+  let locked = $state(true);
+  let width = $state(40);
 </script>
 
+<label
+  ><input
+    type="checkbox"
+    bind:checked={locked}
+  /> Lock width</label
+>
 <Splitter
-  label="Resize"
-  aria-valuenow={pos}
-  {onkeydown}
+  label="Sidebar width"
+  bind:value={width}
+  aria-disabled={locked}
+  onkeydown={(event) => {
+    if (event.key === "End") event.preventDefault();
+  }}
 />
-```
-
-Drag handler (consumer-implemented):
-
-```svelte
-<script lang="ts">
-  import Splitter from "./Splitter.svelte";
-  let pos = $state(50);
-  function onpointerdown(e: PointerEvent) {
-    const start = e.clientX;
-    const startPos = pos;
-    function onmove(ev: PointerEvent) {
-      pos = Math.min(100, Math.max(0, startPos + ev.clientX - start));
-    }
-    function onup() {
-      window.removeEventListener("pointermove", onmove);
-      window.removeEventListener("pointerup", onup);
-    }
-    window.addEventListener("pointermove", onmove);
-    window.addEventListener("pointerup", onup);
-  }
-</script>
-
-<Splitter
-  label="Resize"
-  aria-valuenow={pos}
-  {onpointerdown}
-/>
+<output>{width}%</output>
 ```
 
 ## Accessibility
@@ -154,7 +135,7 @@ Drag handler (consumer-implemented):
 - `role="separator"` with `aria-orientation` is the correct pattern for a window splitter.
 - `aria-valuenow`/`aria-valuemin`/`aria-valuemax` communicate split position to assistive tech.
 - `tabindex="0"` makes the splitter keyboard-focusable.
-- Consumers must provide a visible focus indicator and implement arrow-key resize.
+- Provide a visible focus indicator in the application theme.
 
 References:
 

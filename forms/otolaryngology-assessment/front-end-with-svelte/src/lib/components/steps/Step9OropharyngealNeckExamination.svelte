@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const n = assessment.data.oropharyngealNeckExamination;
@@ -74,6 +74,7 @@
   {#if n.cervicalLymphadenopathy === 'yes'}
     <Field label="Lymphadenopathy details" inputId="cervicalLymphadenopathyDetails">
       <TextAreaInput
+        autoResize
         id="cervicalLymphadenopathyDetails"
         label="Lymphadenopathy details"
         rows={2}
@@ -120,6 +121,7 @@
   {#if n.neckMass === 'yes'}
     <Field label="Neck mass details" inputId="neckMassDetails">
       <TextAreaInput
+        autoResize
         id="neckMassDetails"
         label="Neck mass details"
         rows={2}
@@ -131,6 +133,7 @@
 
   <Field label="Examination notes" inputId="oroNeckExaminationNotes">
     <TextAreaInput
+      autoResize
       id="oroNeckExaminationNotes"
       label="Examination notes"
       rows={2}

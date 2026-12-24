@@ -1,6 +1,6 @@
 <script lang="ts">
   import { store } from '#lib/state.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 </script>
@@ -43,6 +43,7 @@
     </Field>
     <Field label="Students present (names / roles)" class="field-span-2">
       <TextAreaInput
+        autoResize
         label="Students present (names / roles)"
         rows={2}
         bind:value={store.data.team.studentsPresent}

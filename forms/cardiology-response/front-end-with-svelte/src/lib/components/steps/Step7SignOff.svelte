@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import {
     CheckboxGroup,
     CheckboxInput,
@@ -8,7 +8,7 @@
     TextInput
   } from '@lilydesignsystem/svelte-headless';
   import Badge from '#lib/components/ui/Badge.svelte';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { resultStore } from '#lib/stores/result.svelte.js';
   import { missingForConclusion } from '#lib/engine/completeness-rules.js';
   import { calculateGrade } from '#lib/engine/grader.js';
@@ -115,6 +115,7 @@
 
   <Field label="Interpretation / sign-off notes" inputId="clinicianNotes">
     <TextAreaInput
+      autoResize
       id="clinicianNotes"
       label="Interpretation / sign-off notes"
       rows={3}

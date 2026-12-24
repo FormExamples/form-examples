@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const m = assessment.data.mental;
 </script>
@@ -39,6 +39,7 @@
 
   <Field label="Behaviour triggers and recent life events" inputId="mental-behaviourTriggers">
     <TextAreaInput
+      autoResize
       id="mental-behaviourTriggers"
       label="Behaviour triggers and recent life events"
       rows={3}

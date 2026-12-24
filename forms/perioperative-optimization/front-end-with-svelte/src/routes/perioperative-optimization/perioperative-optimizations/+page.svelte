@@ -3,10 +3,10 @@
   // the domains short on time: together they answer the question a coordinator
   // actually has — which of next month's lists are about to go ahead without
   // the optimization they were promised?
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { Button, TextInput } from '@lilydesignsystem/svelte-headless';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
   import { DOMAIN_LABELS } from '#lib/engine/domain-rules.js';
   import { GATE_DECISION_LABELS, READINESS_LABELS } from '#lib/engine/labels.js';

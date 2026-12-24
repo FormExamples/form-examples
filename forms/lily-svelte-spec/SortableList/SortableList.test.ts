@@ -94,12 +94,20 @@ describe("SortableListItem", () => {
     });
 
     test("focus is put back on the pressed button if a re-render moved it away", async () => {
-        const onMoveDown = vi.fn(() =>
-            document.body.appendChild(document.createElement("input")).focus(),
-        );
+        // Reinsert the same keyed row so the browser drops focus to the body.
+        let dropped = false;
+        const onMoveDown = vi.fn(() => {
+            const row = button("Move Milk down").closest("li")!;
+            const list = row.parentElement!;
+            row.remove();
+            list.append(row);
+            dropped = document.activeElement === document.body;
+        });
         render(Harness, { props: { mode: "item", onMoveDown } });
-        await fireEvent.click(button("Move Milk down"));
-        await vi.waitFor(() => expect(document.activeElement).toBe(button("Move Milk down")));
-        document.querySelector("input")!.remove();
+        const down = button("Move Milk down");
+        down.focus();
+        await fireEvent.click(down);
+        expect(dropped).toBe(true);
+        await vi.waitFor(() => expect(document.activeElement).toBe(down));
     });
 });

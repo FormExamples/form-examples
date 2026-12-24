@@ -1,5 +1,7 @@
 <script lang="ts">
     import type { SvelteHTMLElements } from "svelte/elements";
+    import { afterFormReset } from "../after-form-reset";
+    import { warnMissingName } from "../dev-warning";
     // FileUpload component
     //
     // A button-triggered file picker for uploading files. Combines a hidden
@@ -40,7 +42,7 @@
     //
     // Internationalization:
     //   - The label prop accepts any string; consumers provide localized text
-    //   - Status text "file"/"files" is hardcoded; override via consumer if needed
+    //   - selectedLabel supplies the localized file count and plural forms.
     //
     // Claude rules:
     //   - Headless: no CSS, no styles — consumer provides all styling
@@ -97,44 +99,75 @@
         | "dropZone"
     > = $props();
 
-    let inputRef: HTMLInputElement | undefined = $state(undefined);
+    let inputRef: HTMLInputElement;
     let fileCount = $state(0);
-
-    function handleClick() {
-        inputRef?.click();
-    }
-
     let dragOver = $state(false);
 
-    /** The files a drop carries: all of them with `multiple`, else the first. */
+    $effect(() => warnMissingName("FileUpload", label));
+    $effect(() => {
+        if (disabled || !dropZone) dragOver = false;
+    });
+    $effect(() => {
+        if (inputRef.form)
+            return afterFormReset(inputRef.form, () => {
+                fileCount = 0;
+                dragOver = false;
+            });
+    });
+
+    function handleClick(event: MouseEvent) {
+        if (!event.defaultPrevented && !inputRef.matches(":disabled")) inputRef.click();
+    }
+
+    function select(files: FileList | null) {
+        fileCount = files?.length ?? 0;
+        onchange?.(files);
+    }
+
+    /** Keep the first file in single-file mode, including on older engines
+     * where a new DataTransfer cannot be constructed. */
     function dropped(files: FileList): FileList {
-        if (multiple || files.length <= 1 || typeof DataTransfer === "undefined") return files;
+        if (multiple || files.length <= 1) return files;
+        const first = files[0];
+        if (typeof DataTransfer === "undefined") {
+            return Object.assign([first], {
+                item: (index: number) => (index === 0 ? first : null),
+            });
+        }
         const one = new DataTransfer();
-        one.items.add(files[0]);
+        one.items.add(first);
         return one.files;
     }
 
-    function handleDragOver(event: DragEvent) {
-        if (!dropZone || disabled || !event.dataTransfer?.types.includes("Files")) return;
-        event.preventDefault();
-        dragOver = true;
+    type FileDrag = DragEvent & { currentTarget: HTMLDivElement };
+
+    function handleDragOver(event: FileDrag) {
+        restProps.ondragover?.(event);
+        dragOver =
+            dropZone &&
+            !inputRef.matches(":disabled") &&
+            !!event.dataTransfer?.types.includes("Files");
+        if (dragOver) event.preventDefault();
     }
 
-    function handleDrop(event: DragEvent) {
-        if (!dropZone || disabled) return;
-        event.preventDefault();
+    function handleDragLeave(event: FileDrag) {
+        restProps.ondragleave?.(event);
+        const next = event.relatedTarget as Node | null;
+        if (!next?.nodeType || !event.currentTarget.contains(next)) dragOver = false;
+    }
+
+    function handleDrop(event: FileDrag) {
         dragOver = false;
+        restProps.ondrop?.(event);
+        if (event.defaultPrevented || !dropZone || inputRef.matches(":disabled")) return;
         const files = event.dataTransfer?.files;
-        if (!files || files.length === 0) return;
-        const chosen = dropped(files);
-        fileCount = chosen.length;
-        onchange?.(chosen);
+        if (!files?.length) return;
+        event.preventDefault();
+        select(dropped(files));
     }
 
-    function handleChange(event: Event) {
-        const input = event.target as HTMLInputElement;
-        fileCount = input.files?.length ?? 0;
-        onchange?.(input.files);
+    function handleChange() {
+        if (!inputRef.matches(":disabled")) select(inputRef.files);
     }
 </script>
 
@@ -143,10 +176,10 @@
     class={["file-upload", className]}
     data-drop-zone={dropZone ? "" : undefined}
     data-drag-over={dragOver ? "" : undefined}
-    ondragover={handleDragOver}
-    ondragleave={() => (dragOver = false)}
-    ondrop={handleDrop}
     {...restProps}
+    ondragover={handleDragOver}
+    ondragleave={handleDragLeave}
+    ondrop={handleDrop}
 >
     <button
         type="button"
@@ -161,6 +194,7 @@
         type="file"
         {accept}
         {multiple}
+        {disabled}
         hidden
         onchange={handleChange}
     />

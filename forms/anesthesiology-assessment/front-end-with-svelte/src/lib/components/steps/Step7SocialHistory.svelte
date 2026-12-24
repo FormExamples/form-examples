@@ -1,10 +1,10 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import YesNoField from '#lib/components/ui/YesNoField.svelte';
 
   const d = $state(assessment.data.socialHistory);
@@ -47,6 +47,7 @@
   {#if d.recreationalDrugUse === 'yes'}
     <Field label="Recreational drug details" inputId="recreationalDrugDetails">
       <TextAreaInput
+        autoResize
         id="recreationalDrugDetails"
         label="Recreational drug details"
         rows={2}

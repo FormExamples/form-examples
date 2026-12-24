@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const c = assessment.data.cc;
 </script>
@@ -29,6 +29,7 @@
 
   <Field label="Full description" inputId="ccLongDescription">
     <TextAreaInput
+      autoResize
       id="ccLongDescription"
       label="Full description"
       rows={5}

@@ -33,4 +33,25 @@ describe("Progress", () => {
         render(Subject, { props: { label: "P", "data-testid": "pb" } });
         expect(screen.getByTestId("pb")).toBeTruthy();
     });
+
+    test("can return from zero to indeterminate and back", async () => {
+        const { rerender, getByRole } = render(Subject, {
+            props: { label: "Files", value: 0, max: 8 },
+        });
+        const progress = getByRole("progressbar") as HTMLProgressElement;
+        expect(progress.position).toBe(0);
+        await rerender({ value: undefined });
+        expect(progress.hasAttribute("value")).toBe(false);
+        expect(progress.position).toBe(-1);
+        await rerender({ value: 2 });
+        expect(progress.position).toBe(0.25);
+    });
+    test("an empty forwarded name preserves the supplied label", async () => {
+        const { getByRole, rerender } = render(Subject, {
+            props: { label: "Activity", value: 1, "aria-label": "Account activity" },
+        });
+        const element = getByRole("progressbar", { name: "Account activity" });
+        await rerender({ "aria-label": "  " });
+        expect(getByRole("progressbar", { name: "Activity" })).toBe(element);
+    });
 });

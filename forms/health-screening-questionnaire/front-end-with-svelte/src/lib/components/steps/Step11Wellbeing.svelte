@@ -1,8 +1,8 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { SCALE_0_TO_4, YES_NO } from '#lib/config/options.js';
   import { questionnaireStore } from '#lib/stores/questionnaire.svelte.js';
 
@@ -68,6 +68,7 @@
   {#if d.wellbeing.mentalHealthConcern === 'yes'}
     <Field label="Note" inputId="wellbeing-mentalHealthConcernNote">
       <TextAreaInput
+        autoResize
         id="wellbeing-mentalHealthConcernNote"
         label="Note"
         rows={2}

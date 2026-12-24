@@ -5,8 +5,7 @@
   HTML tag: <span>
   CSS class: badge
   Keyboard: None (passive element)
-  Accessibility: no role for a static badge. A badge whose content changes is a live region: add
-    role="status". A static badge named by aria-label (a bare count) takes role="img" (tasks.md P85-T5).
+  Accessibility: Plain text by default. Add role="status" for live updates or role="img" with a nonblank aria-label for a static count.
   Usage:
     <span class="badge" data-type="default">
       ...

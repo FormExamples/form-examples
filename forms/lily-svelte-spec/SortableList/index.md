@@ -14,12 +14,31 @@ SortableList is an ordered list the person can reorder with move up and move dow
 ## Props
 
 - `label`: string (required) -- the list's name, such as "Your priorities, most important first"
-- `children`: slot (required) -- the `sortable-list-item`s, in order
+- `children`: Snippet (required) -- the `sortable-list-item`s, in order
 - `...restProps`: unknown -- additional attributes spread onto the `<ol>`
 
 ## Usage
 
+Use a stable key for each item so its move buttons keep their identity. Announce each new position in the user's language.
+
 ```svelte
+<script lang="ts">
+  import SortableList from "./SortableList.svelte";
+  import SortableListItem from "../SortableListItem/SortableListItem.svelte";
+  let items = $state([
+    { id: 1, name: "Location" },
+    { id: 2, name: "Price" },
+    { id: 3, name: "Size" },
+  ]);
+  let announcement = $state("");
+  function move(from: number, to: number) {
+    if (to < 0 || to >= items.length) return;
+    const [item] = items.splice(from, 1);
+    items.splice(to, 0, item);
+    announcement = `${item.name} moved to position ${to + 1} of ${items.length}.`;
+  }
+</script>
+
 <SortableList label="Your priorities, most important first">
   {#each items as item, index (item.id)}
     <SortableListItem
@@ -34,7 +53,7 @@ SortableList is an ordered list the person can reorder with move up and move dow
     </SortableListItem>
   {/each}
 </SortableList>
-<Status>{announcement}</Status>
+<p role="status">{announcement}</p>
 ```
 
 ## Keyboard Interactions

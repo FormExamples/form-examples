@@ -49,9 +49,10 @@
     // References:
     //   - WAI-ARIA Toolbar Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/
 
+    import { watchTabStops } from "./watch-tab-stops";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
-    import { attachToolbar } from "../widget-keys";
+    import { attachToolbar, syncTabStops } from "../widget-keys";
     import type { Snippet } from "svelte";
 
     let {
@@ -73,7 +74,10 @@
     let toolbarRef: HTMLElement | undefined = $state(undefined);
 
     // The shared toolbar keys: one tab stop, arrows that skip a disabled control and swap in right-to-left, Home, End.
-    $effect(() => attachToolbar(toolbarRef!));
+    $effect(() => {
+        const root = toolbarRef!;
+        return watchTabStops(root, () => syncTabStops(root, "toolbar"), attachToolbar(root));
+    });
 </script>
 
 <!-- ToolBar.svelte -->

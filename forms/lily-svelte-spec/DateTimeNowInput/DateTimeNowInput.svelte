@@ -58,6 +58,9 @@
     //   - MDN date input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date
     //   - MDN time input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/time
 
+    import { resolveLabel } from "../Label/resolve-label";
+    import { untrack } from "svelte";
+    import { syncIsolatedReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
@@ -94,16 +97,23 @@
         | "disabled"
     > = $props();
 
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
+
+    const initialDateValue = untrack(() => dateValue);
+
+    const initialTimeValue = untrack(() => timeValue);
+
     $effect(() =>
-        warnMissingName(
-            "DateTimeNowInput",
-            label,
-            restProps["aria-label"],
-            restProps["aria-labelledby"],
-        ),
+        warnMissingName("DateTimeNowInput", accessibleLabel, restProps["aria-labelledby"]?.trim()),
     );
 
-    function handleNow() {
+    function handleNow(event: MouseEvent) {
+        if (
+            event.defaultPrevented ||
+            disabled ||
+            (event.currentTarget as HTMLButtonElement).matches(":disabled")
+        )
+            return;
         const now = new Date();
         const year = now.getFullYear();
         const month = String(now.getMonth() + 1).padStart(2, "0");
@@ -119,13 +129,15 @@
 <div
     class={["date-time-now-input", className]}
     role="group"
-    aria-label={label || undefined}
     {...restProps}
+    aria-label={accessibleLabel}
 >
     <input
         type="date"
         aria-label={dateLabel}
         bind:value={dateValue}
+        defaultValue={initialDateValue}
+        use:syncIsolatedReset={(input) => (dateValue = input.value)}
         {required}
         {disabled}
     />
@@ -133,6 +145,8 @@
         type="time"
         aria-label={timeLabel}
         bind:value={timeValue}
+        defaultValue={initialTimeValue}
+        use:syncIsolatedReset={(input) => (timeValue = input.value)}
         {required}
         {disabled}
     />

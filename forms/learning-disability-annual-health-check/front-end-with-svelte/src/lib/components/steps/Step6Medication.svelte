@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const m = assessment.data.medication;
   // STOMP fields are only relevant when a psychotropic is prescribed.
@@ -51,6 +51,7 @@
       inputId="medication-psychotropicIndication"
     >
       <TextAreaInput
+        autoResize
         id="medication-psychotropicIndication"
         label="Documented indication for the psychotropic"
         rows={2}
@@ -88,6 +89,7 @@
 
   <Field label="Side effects reviewed" inputId="medication-medicationSideEffects">
     <TextAreaInput
+      autoResize
       id="medication-medicationSideEffects"
       label="Side effects reviewed"
       rows={2}

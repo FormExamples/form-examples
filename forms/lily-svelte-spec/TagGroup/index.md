@@ -89,7 +89,9 @@ Paired with `TagInputDiv` for adding tags:
 <TagInputDiv
   label="Add tag"
   bind:value={newTag}
-  onadd={(v) => (tags = [...tags, v])}
+  onadd={(v) => {
+    tags = [...tags, v];
+  }}
 />
 ```
 

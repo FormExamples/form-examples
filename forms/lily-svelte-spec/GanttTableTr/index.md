@@ -36,76 +36,111 @@ Place inside `GanttTableThead`, `GanttTableTbody`, or `GanttTableTfoot`. Add cel
 
 ```svelte
 <script lang="ts">
+  import GanttTable from "../GanttTable/GanttTable.svelte";
+  import GanttTableTbody from "../GanttTableTbody/GanttTableTbody.svelte";
   import GanttTableTr from "./GanttTableTr.svelte";
   import GanttTableTD from "../GanttTableTD/GanttTableTD.svelte";
 </script>
 
-<GanttTableTr>
-  <th>Design</th>
-  <GanttTableTD active>---</GanttTableTD>
-  <GanttTableTD />
-</GanttTableTr>
+<GanttTable label="Project schedule">
+  <GanttTableTbody>
+    <GanttTableTr>
+      <th scope="row">Design</th>
+      <GanttTableTD active>---</GanttTableTD>
+      <GanttTableTD />
+    </GanttTableTr>
+  </GanttTableTbody>
+</GanttTable>
 ```
 
 ```svelte
 <script lang="ts">
+  import GanttTable from "../GanttTable/GanttTable.svelte";
+  import GanttTableThead from "../GanttTableThead/GanttTableThead.svelte";
   import GanttTableTr from "./GanttTableTr.svelte";
 </script>
 
-<GanttTableTr>
-  <th>Task</th><th>Week 1</th><th>Week 2</th><th>Week 3</th>
-</GanttTableTr>
+<GanttTable label="Project schedule">
+  <GanttTableThead>
+    <GanttTableTr>
+      <th scope="col">Task</th><th scope="col">Week 1</th><th scope="col">Week 2</th><th scope="col"
+        >Week 3</th
+      >
+    </GanttTableTr>
+  </GanttTableThead>
+</GanttTable>
 ```
 
 ```svelte
 <script lang="ts">
+  import GanttTable from "../GanttTable/GanttTable.svelte";
+  import GanttTableTbody from "../GanttTableTbody/GanttTableTbody.svelte";
   import GanttTableTr from "./GanttTableTr.svelte";
   import GanttTableTD from "../GanttTableTD/GanttTableTD.svelte";
   const task = { name: "Build", periods: [false, true, true, false] };
 </script>
 
-<GanttTableTr>
-  <th>{task.name}</th>
-  {#each task.periods as p}
-    <GanttTableTD active={p}>{p ? "---" : ""}</GanttTableTD>
-  {/each}
-</GanttTableTr>
+<GanttTable label="Project schedule">
+  <GanttTableTbody>
+    <GanttTableTr>
+      <th scope="row">{task.name}</th>
+      {#each task.periods as p, index}
+        <GanttTableTD
+          active={index === 0}
+          data-scheduled={p}>{p ? "Build" : ""}</GanttTableTD
+        >
+      {/each}
+    </GanttTableTr>
+  </GanttTableTbody>
+</GanttTable>
 ```
 
 ```svelte
 <script lang="ts">
+  import GanttTable from "../GanttTable/GanttTable.svelte";
+  import GanttTableTbody from "../GanttTableTbody/GanttTableTbody.svelte";
   import GanttTableTr from "./GanttTableTr.svelte";
   import GanttTableTD from "../GanttTableTD/GanttTableTD.svelte";
 </script>
 
-<GanttTableTr
-  class="critical-path"
-  data-testid="row-critical"
->
-  <th>Launch</th>
-  <GanttTableTD />
-  <GanttTableTD active>◆</GanttTableTD>
-</GanttTableTr>
+<GanttTable label="Project schedule">
+  <GanttTableTbody>
+    <GanttTableTr
+      class="critical-path"
+      data-testid="row-critical"
+    >
+      <th scope="row">Launch</th>
+      <GanttTableTD />
+      <GanttTableTD active>◆</GanttTableTD>
+    </GanttTableTr>
+  </GanttTableTbody>
+</GanttTable>
 ```
 
 ```svelte
 <script lang="ts">
+  import GanttTable from "../GanttTable/GanttTable.svelte";
+  import GanttTableTbody from "../GanttTableTbody/GanttTableTbody.svelte";
   import GanttTableTr from "./GanttTableTr.svelte";
   import GanttTableTD from "../GanttTableTD/GanttTableTD.svelte";
   const rows = [
-    { name: "Scope", active: [true] },
-    { name: "Build", active: [false] },
+    { name: "Scope", scheduled: [true] },
+    { name: "Build", scheduled: [false] },
   ];
 </script>
 
-{#each rows as r}
-  <GanttTableTr>
-    <th>{r.name}</th>
-    {#each r.active as a}
-      <GanttTableTD active={a} />
+<GanttTable label="Project schedule">
+  <GanttTableTbody>
+    {#each rows as r}
+      <GanttTableTr>
+        <th scope="row">{r.name}</th>
+        {#each r.scheduled as planned}
+          <GanttTableTD data-scheduled={planned}>{planned ? r.name : ""}</GanttTableTD>
+        {/each}
+      </GanttTableTr>
     {/each}
-  </GanttTableTr>
-{/each}
+  </GanttTableTbody>
+</GanttTable>
 ```
 
 ## Accessibility

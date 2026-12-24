@@ -1,10 +1,10 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const d = assessment.data.comorbiditiesSocial;
 
@@ -42,6 +42,7 @@
   {#if d.cardiovascularRisk === 'yes'}
     <Field label="Cardiovascular Risk Details" inputId="cardiovascularRiskDetails">
       <TextAreaInput
+        autoResize
         id="cardiovascularRiskDetails"
         label="Cardiovascular risk details"
         placeholder="Hypertension, hyperlipidaemia, etc..."
@@ -101,6 +102,7 @@
   {#if d.recentInfections === 'yes'}
     <Field label="Infection Details" inputId="recentInfectionDetails">
       <TextAreaInput
+        autoResize
         id="recentInfectionDetails"
         label="Infection details"
         placeholder="Type, treatment, resolution..."
@@ -144,6 +146,7 @@
   {#if d.vaccinationStatusUpToDate === 'no'}
     <Field label="Vaccination Details" inputId="vaccinationDetails">
       <TextAreaInput
+        autoResize
         id="vaccinationDetails"
         label="Vaccination details"
         placeholder="Missing vaccinations..."

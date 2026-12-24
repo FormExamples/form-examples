@@ -1,6 +1,6 @@
 <script lang="ts">
   import { authorization } from '#lib/stores/authorization.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -40,6 +40,7 @@
   {#if d.primaryPurpose === 'other'}
     <Field label="Other details" inputId="purposeOfDisclosure-otherDetails">
       <TextAreaInput
+        autoResize
         id="purposeOfDisclosure-otherDetails"
         label="Other purpose details"
         rows={2}

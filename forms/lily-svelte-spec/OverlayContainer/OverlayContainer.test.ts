@@ -106,4 +106,24 @@ describe("OverlayContainer", () => {
         expect(root.className).toContain("overlay-container");
         expect(root.className).toContain("extra");
     });
+
+    test("a closed or explicitly hidden overlay stays hidden from sight and assistive technology", async () => {
+        const { container, rerender } = render(Subject, {
+            props: {
+                children: textSnippet("Panel"),
+                open: false,
+                hidden: false,
+                "aria-hidden": false,
+            },
+        });
+        const overlay = container.querySelector("div")!;
+        expect(overlay.hidden).toBe(true);
+        expect(overlay.getAttribute("aria-hidden")).toBe("true");
+        await rerender({ open: true, hidden: true });
+        expect(overlay.hidden).toBe(true);
+        expect(overlay.getAttribute("aria-hidden")).toBe("true");
+        await rerender({ hidden: false });
+        expect(overlay.hidden).toBe(false);
+        expect(overlay.getAttribute("aria-hidden")).toBe("false");
+    });
 });

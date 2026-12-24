@@ -17,11 +17,11 @@
     //   <MockupWatch label="…"><img src="screen.png" alt="…" /></MockupWatch>
     //
     // Keyboard:
-    //   - None -- not interactive; any interactive children handle their own keys
+    //   - None. This is a static preview.
     //
     // Accessibility:
     //   - aria-label comes from `label` when given
-    //   - A <div> has no role; pass role="img" or "group" through restProps, and a text alternative, if the mockup must be announced
+    //   - The frame is a single image. Keep interactive controls outside it.
     //
     // Internationalization:
     //   - No hardcoded user-facing strings
@@ -33,6 +33,7 @@
     //   - MDN <div>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div
 
     import type { SvelteHTMLElements } from "svelte/elements";
+    import { resolveLabel } from "../Label/resolve-label";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -49,8 +50,8 @@
 <div
     class={["mockup-watch", className]}
     role="img"
-    aria-label={label}
     {...restProps}
+    aria-label={resolveLabel(label, restProps["aria-label"])}
 >
     {@render children?.()}
 </div>

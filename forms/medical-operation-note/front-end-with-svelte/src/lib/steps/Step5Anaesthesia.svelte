@@ -1,10 +1,10 @@
 <script lang="ts">
   import { store } from '#lib/state.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 </script>
 
 <Fieldset legend="Step 5 — Anaesthesia">
@@ -51,6 +51,7 @@
     </Field>
     <Field label="Regional block details" class="field-span-2">
       <TextAreaInput
+        autoResize
         label="Regional block details"
         rows={2}
         bind:value={store.data.anaesthesia.regionalBlockDetails}
@@ -58,6 +59,7 @@
     </Field>
     <Field label="Lines and monitoring" class="field-span-2">
       <TextAreaInput
+        autoResize
         label="Lines and monitoring"
         rows={2}
         bind:value={store.data.anaesthesia.linesAndMonitoring}

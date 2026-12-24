@@ -1,15 +1,16 @@
 <script lang="ts">
   import { store } from '#lib/state.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 </script>
 
 <Fieldset legend="Step 8 — Materials, implants and prostheses">
   <div class="field-grid">
     <Field label="Sutures used (type, gauge, count)" class="field-span-2">
       <TextAreaInput
+        autoResize
         label="Sutures used (type, gauge, count)"
         rows={2}
         bind:value={store.data.materials.suturesUsed}

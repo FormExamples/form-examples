@@ -68,42 +68,49 @@ Place `KanbanTableHead` inside a `KanbanTable` and nest a `KanbanTableRow` conta
 
 ```svelte
 <script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
   import KanbanTableHead from "./KanbanTableHead.svelte";
   import KanbanTableRow from "../KanbanTableRow/KanbanTableRow.svelte";
   let counts = $state({ todo: 3, doing: 2, done: 5 });
 </script>
 
-<KanbanTableHead>
-  <KanbanTableRow>
-    <th scope="col">To Do ({counts.todo})</th>
-    <th scope="col">Doing ({counts.doing})</th>
-    <th scope="col">Done ({counts.done})</th>
-  </KanbanTableRow>
-</KanbanTableHead>
+<KanbanTable label="Project board">
+  <KanbanTableHead>
+    <KanbanTableRow>
+      <th scope="col">To Do ({counts.todo})</th>
+      <th scope="col">Doing ({counts.doing})</th>
+      <th scope="col">Done ({counts.done})</th>
+    </KanbanTableRow>
+  </KanbanTableHead>
+</KanbanTable>
 ```
 
 ### Header populated from state
 
 ```svelte
 <script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
   import KanbanTableHead from "./KanbanTableHead.svelte";
   import KanbanTableRow from "../KanbanTableRow/KanbanTableRow.svelte";
   let stages = $state(["Backlog", "Design", "Build", "Test", "Ship"]);
 </script>
 
-<KanbanTableHead>
-  <KanbanTableRow>
-    {#each stages as stage}
-      <th scope="col">{stage}</th>
-    {/each}
-  </KanbanTableRow>
-</KanbanTableHead>
+<KanbanTable label="Project board">
+  <KanbanTableHead>
+    <KanbanTableRow>
+      {#each stages as stage}
+        <th scope="col">{stage}</th>
+      {/each}
+    </KanbanTableRow>
+  </KanbanTableHead>
+</KanbanTable>
 ```
 
 ### Header with interactive filter buttons
 
 ```svelte
 <script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
   import KanbanTableHead from "./KanbanTableHead.svelte";
   import KanbanTableRow from "../KanbanTableRow/KanbanTableRow.svelte";
 
@@ -112,52 +119,57 @@ Place `KanbanTableHead` inside a `KanbanTable` and nest a `KanbanTableRow` conta
   }
 </script>
 
-<KanbanTableHead>
-  <KanbanTableRow>
-    <th scope="col">
-      <button
-        type="button"
-        onclick={() => filterStage("todo")}>To Do</button
-      >
-    </th>
-    <th scope="col">
-      <button
-        type="button"
-        onclick={() => filterStage("doing")}>Doing</button
-      >
-    </th>
-    <th scope="col">
-      <button
-        type="button"
-        onclick={() => filterStage("done")}>Done</button
-      >
-    </th>
-  </KanbanTableRow>
-</KanbanTableHead>
+<KanbanTable label="Project board">
+  <KanbanTableHead>
+    <KanbanTableRow>
+      <th scope="col">
+        <button
+          type="button"
+          onclick={() => filterStage("todo")}>To Do</button
+        >
+      </th>
+      <th scope="col">
+        <button
+          type="button"
+          onclick={() => filterStage("doing")}>Doing</button
+        >
+      </th>
+      <th scope="col">
+        <button
+          type="button"
+          onclick={() => filterStage("done")}>Done</button
+        >
+      </th>
+    </KanbanTableRow>
+  </KanbanTableHead>
+</KanbanTable>
 ```
 
 ### Header with a consumer CSS class
 
 ```svelte
 <script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
   import KanbanTableHead from "./KanbanTableHead.svelte";
   import KanbanTableRow from "../KanbanTableRow/KanbanTableRow.svelte";
 </script>
 
-<KanbanTableHead class="sticky-top">
-  <KanbanTableRow>
-    <th scope="col">To Do</th>
-    <th scope="col">Doing</th>
-    <th scope="col">Done</th>
-  </KanbanTableRow>
-</KanbanTableHead>
+<KanbanTable label="Project board">
+  <KanbanTableHead class="sticky-top">
+    <KanbanTableRow>
+      <th scope="col">To Do</th>
+      <th scope="col">Doing</th>
+      <th scope="col">Done</th>
+    </KanbanTableRow>
+  </KanbanTableHead>
 
-<style>
-  :global(.sticky-top) {
-    position: sticky;
-    top: 0;
-  }
-</style>
+  <style>
+    :global(.sticky-top) {
+      position: sticky;
+      top: 0;
+    }
+  </style>
+</KanbanTable>
 ```
 
 ## Accessibility

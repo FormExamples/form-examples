@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { mfsItems } from '#lib/engine/mfs-rules.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 
   const m = assessment.data.mfs;

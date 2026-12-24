@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const d = assessment.data.diagnosticResults;
   const yesNo = [
@@ -45,6 +45,7 @@
     </Field>
     <Field label="Imaging details" inputId="mriCtDetails">
       <TextAreaInput
+        autoResize
         id="mriCtDetails"
         label="MRI/CT details"
         rows={2}
@@ -81,7 +82,13 @@
       </Select>
     </Field>
     <Field label="EEG details" inputId="eegDetails">
-      <TextAreaInput id="eegDetails" label="EEG details" rows={2} bind:value={d.eegDetails} />
+      <TextAreaInput
+        autoResize
+        id="eegDetails"
+        label="EEG details"
+        rows={2}
+        bind:value={d.eegDetails}
+      />
     </Field>
   {/if}
 
@@ -103,6 +110,7 @@
   {#if d.emgNcsPerformed === 'yes'}
     <Field label="EMG/NCS findings" inputId="emgNcsDetails">
       <TextAreaInput
+        autoResize
         id="emgNcsDetails"
         label="EMG/NCS details"
         rows={2}
@@ -130,6 +138,7 @@
   {#if d.lumbarPuncturePerformed === 'yes'}
     <Field label="Lumbar puncture findings" inputId="lpDetails">
       <TextAreaInput
+        autoResize
         id="lpDetails"
         label="LP details"
         rows={2}

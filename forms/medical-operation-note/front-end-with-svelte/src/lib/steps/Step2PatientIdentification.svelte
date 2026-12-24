@@ -1,10 +1,10 @@
 <script lang="ts">
   import { store } from '#lib/state.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 </script>
 
 <Fieldset legend="Step 2 — Patient identification">
@@ -68,6 +68,7 @@
     </Field>
     <Field label="Allergies summary" class="field-span-2">
       <TextAreaInput
+        autoResize
         label="Allergies summary"
         rows={2}
         bind:value={store.data.patient.allergiesSummary}

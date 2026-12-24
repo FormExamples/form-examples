@@ -4,7 +4,7 @@ A wrapper that groups related buttons together as a single accessible group. Thi
 
 ## What it is
 
-A headless Svelte 5 component that exposes a grouping landmark for assistive technology. Inspired by the U.S. Web Design System (USWDS) button group pattern. Category: layout / interaction primitives.
+A headless Svelte 5 component that groups related buttons for assistive technology. Inspired by the U.S. Web Design System (USWDS) button group pattern. Category: layout / interaction primitives.
 
 ## What it does
 
@@ -34,17 +34,23 @@ A headless Svelte 5 component that exposes a grouping landmark for assistive tec
 
 ## Usage
 
-### Basic example
+Place the group inside the form it controls. Use the native button types to submit or restore the initial field values.
 
 ```svelte
 <script lang="ts">
   import ButtonGroup from "./ButtonGroup.svelte";
 </script>
 
-<ButtonGroup label="Edit actions">
-  <button type="button">Save</button>
-  <button type="button">Cancel</button>
-</ButtonGroup>
+<form>
+  <label
+    >Title <input
+      name="title"
+      value="Draft"
+    /></label
+  ><ButtonGroup label="Edit actions"
+    ><button type="submit">Save</button><button type="reset">Reset</button></ButtonGroup
+  >
+</form>
 ```
 
 ## Accessibility

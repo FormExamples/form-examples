@@ -66,7 +66,8 @@
     //   - WAI-ARIA Landmarks: https://www.w3.org/WAI/ARIA/apd/practices/landmark-regions/
 
     import type { SvelteHTMLElements } from "svelte/elements";
-    import type { Snippet } from "svelte";
+    import { untrack, type Snippet } from "svelte";
+    import { warnMissingName, warnMissingProp } from "../dev-warning";
     import { setupOverflowNavigation } from "./overflow-navigation";
 
     let {
@@ -89,9 +90,35 @@
 
     let root: HTMLElement | undefined = $state();
 
+    const moreId = $props.id();
+    const canCollapse = $derived(overflow && Boolean(moreLabel?.trim()));
     $effect(() => {
-        if (!overflow || !root) return;
+        warnMissingName(
+            "NavigationMenu",
+            label,
+            restProps["aria-label"],
+            restProps["aria-labelledby"],
+        );
+        if (overflow)
+            warnMissingProp(
+                "NavigationMenu",
+                "moreLabel",
+                moreLabel?.trim(),
+                "Links stay in the main list until the overflow button has an accessible name.",
+            );
+    });
+
+    $effect(() => {
+        if (!canCollapse || !root) return;
         const handle = setupOverflowNavigation(root);
+        // Link widths are observed by the controller. Refit a translated
+        // disclosure without closing it or measuring twice on mount.
+        let measuredLabel = untrack(() => moreLabel);
+        $effect(() => {
+            if (measuredLabel === moreLabel) return;
+            measuredLabel = moreLabel;
+            handle?.update();
+        });
         return () => handle?.dispose();
     });
 </script>
@@ -101,7 +128,7 @@
     bind:this={root}
     class={["navigation-menu", className]}
     aria-label={label}
-    data-overflow={overflow ? "true" : undefined}
+    data-overflow={canCollapse ? "true" : undefined}
     {...restProps}
 >
     {#if overflow}
@@ -114,10 +141,12 @@
                 <button
                     class="navigation-menu-more-button"
                     type="button"
+                    aria-controls={moreId}
                     aria-expanded="false">{moreLabel}</button
                 >
                 <ul
                     class="navigation-menu-more-list"
+                    id={moreId}
                     hidden
                 ></ul>
             </li>

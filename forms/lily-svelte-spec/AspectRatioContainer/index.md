@@ -8,9 +8,9 @@ A headless Svelte 5 layout utility rendering a single `<div>` with an inline `as
 
 ## What it does
 
-- Renders `<div class="aspect-ratio-container {className}" style:aspect-ratio={ratio} data-aspect-ratio-container={ratio}>`.
+- Renders `<div class="aspect-ratio-container {className}" style:aspect-ratio={aspectRatio} data-aspect-ratio={aspectRatio}>`.
 - Sets the CSS `aspect-ratio` property inline from the `ratio` prop.
-- Exposes `data-aspect-ratio-container` with the numeric value as a styling hook.
+- Exposes the applied value through `data-aspect-ratio` and the existing `data-aspect-ratio-container` attribute.
 - Spreads additional HTML attributes onto the `<div>`.
 - Does not apply `overflow: hidden` — clipping is the consumer's responsibility.
 
@@ -39,6 +39,23 @@ Import `AspectRatioContainer` from `./AspectRatioContainer.svelte`. Provide the 
 
 ## Usage
 
+Use a positive finite width divided by height. A zero, negative or non-finite ratio falls back to a square.
+
+```svelte
+<script lang="ts">
+  import AspectRatioContainer from "./AspectRatioContainer.svelte";
+  let ratio = $state(2);
+</script>
+
+<button
+  type="button"
+  onclick={() => (ratio = 1)}>Square</button
+>
+<AspectRatioContainer {ratio}>
+  <p>Preview</p>
+</AspectRatioContainer>
+```
+
 ### 16:9 video
 
 ```svelte
@@ -50,7 +67,14 @@ Import `AspectRatioContainer` from `./AspectRatioContainer.svelte`. Provide the 
   <video
     src="promo.mp4"
     controls
-  ></video>
+  >
+    <track
+      kind="captions"
+      srclang="en"
+      label="English"
+      src="promo.en.vtt"
+    />
+  </video>
 </AspectRatioContainer>
 ```
 
@@ -112,11 +136,14 @@ Import `AspectRatioContainer` from `./AspectRatioContainer.svelte`. Provide the 
   let ratio = $derived(isPortrait ? 3 / 4 : 4 / 3);
 </script>
 
-<button onclick={() => (isPortrait = !isPortrait)}>Toggle orientation</button>
+<button
+  type="button"
+  onclick={() => (isPortrait = !isPortrait)}>Toggle orientation</button
+>
 <AspectRatioContainer {ratio}>
   <img
     src="/photo.jpg"
-    alt="Photo"
+    alt="Pine trees along a ridge"
   />
 </AspectRatioContainer>
 ```

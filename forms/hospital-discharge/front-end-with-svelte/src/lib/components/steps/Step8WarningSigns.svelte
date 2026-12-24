@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import RedFlagEntry from '#lib/components/ui/RedFlagEntry.svelte';
@@ -21,6 +21,7 @@
 
   <Field label="When to seek help" required inputId="whenToSeekHelp">
     <TextAreaInput
+      autoResize
       id="whenToSeekHelp"
       label="When to seek help"
       rows={4}

@@ -59,14 +59,13 @@
         label?: string;
         /** Table content (thead, tbody, tfoot, caption, colgroup, etc.) */
         children: Snippet;
-        /** Additional HTML attributes */
     } & Omit<SvelteHTMLElements["table"], "label" | "children"> = $props();
 </script>
 
 <!-- Table: a semantic table element with accessible labeling -->
 <table
     class={["table", className]}
-    aria-label={label || undefined}
+    aria-label={label?.trim() ? label : undefined}
     {...restProps}
 >
     {@render children?.()}

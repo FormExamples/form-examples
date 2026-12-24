@@ -1,7 +1,7 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   import { assessment } from '#lib/stores/assessment.svelte.js';
@@ -13,6 +13,7 @@
   <p class="hint">Document current treatments, medications, and response to therapy</p>
   <Field label="Current Medications" inputId="currentMedications">
     <TextAreaInput
+      autoResize
       id="currentMedications"
       label="Current Medications"
       placeholder="List all current medications and dosages"
@@ -21,6 +22,7 @@
   </Field>
   <Field label="Chemotherapy Regimen (if applicable)" inputId="chemotherapyRegimen">
     <TextAreaInput
+      autoResize
       id="chemotherapyRegimen"
       label="Chemotherapy Regimen (if applicable)"
       rows={2}
@@ -60,6 +62,7 @@
 
   <Field label="Treatment Response" inputId="treatmentResponse">
     <TextAreaInput
+      autoResize
       id="treatmentResponse"
       label="Treatment Response"
       rows={2}
@@ -69,6 +72,7 @@
   </Field>
   <Field label="Adverse Effects" inputId="adverseEffects">
     <TextAreaInput
+      autoResize
       id="adverseEffects"
       label="Adverse Effects"
       rows={2}

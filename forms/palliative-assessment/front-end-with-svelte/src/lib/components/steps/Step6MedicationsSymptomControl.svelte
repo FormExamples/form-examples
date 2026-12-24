@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import MedicationEntry from '#lib/components/ui/MedicationEntry.svelte';
 
   const d = assessment.data.medicationsSymptomControl;
@@ -20,11 +20,11 @@
   </p>
 
   <Field label="Regular medications" description="Name, dose, route, frequency, indication">
-    <MedicationEntry bind:medications={d.regularMedications} addLabel="Add regular medication" />
+    <MedicationEntry bind:medications={d.regularMedications} noun="regular medication" />
   </Field>
 
   <Field label="As-needed (PRN) medications" description="Name, dose, route, frequency, indication">
-    <MedicationEntry bind:medications={d.asNeededMedications} addLabel="Add as-needed medication" />
+    <MedicationEntry bind:medications={d.asNeededMedications} noun="as-needed medication" />
   </Field>
 
   <Field label="Syringe driver in use?">
@@ -46,6 +46,7 @@
   {#if d.syringeDriverInUse === 'yes'}
     <Field label="Syringe driver details" inputId="syringeDriverDetails">
       <TextAreaInput
+        autoResize
         id="syringeDriverDetails"
         label="Syringe driver details"
         rows={2}
@@ -74,6 +75,7 @@
   {#if d.anticipatoryMedsPrescribed === 'yes'}
     <Field label="Anticipatory medications notes" inputId="anticipatoryMedsNotes">
       <TextAreaInput
+        autoResize
         id="anticipatoryMedsNotes"
         label="Anticipatory medications notes"
         rows={2}
@@ -97,6 +99,7 @@
 
   <Field label="Barriers to symptom control" inputId="barriersToControl">
     <TextAreaInput
+      autoResize
       id="barriersToControl"
       label="Barriers to symptom control"
       rows={2}
@@ -105,6 +108,6 @@
   </Field>
 
   <Field label="Plan notes" inputId="planNotes">
-    <TextAreaInput id="planNotes" label="Plan notes" rows={2} bind:value={d.planNotes} />
+    <TextAreaInput autoResize id="planNotes" label="Plan notes" rows={2} bind:value={d.planNotes} />
   </Field>
 </Fieldset>

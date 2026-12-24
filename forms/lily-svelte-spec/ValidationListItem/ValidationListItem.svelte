@@ -18,7 +18,7 @@
     //   <ValidationListItem status="passed">At least 8 characters</ValidationListItem>
     //
     // Accessibility:
-    //   - data-status conveys state for consumer styling
+    //   - data-status is for styling. Include the status in the visible text as well.
     //   - Rule text is the accessible content; aria-label may override
     //
     // Internationalization:
@@ -28,6 +28,7 @@
     //   - Headless: no styles
     //   - children is REQUIRED
 
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -53,8 +54,8 @@
 <li
     class={["validation-list-item", className]}
     data-status={status}
-    aria-label={label}
     {...restProps}
+    aria-label={resolveLabel(label, restProps["aria-label"])}
 >
     {@render children?.()}
 </li>

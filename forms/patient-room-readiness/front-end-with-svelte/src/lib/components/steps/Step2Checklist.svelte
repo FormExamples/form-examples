@@ -1,7 +1,7 @@
 <script lang="ts">
   import { store } from '#lib/stores/checklist.svelte.js';
   import { CHECKLIST_ITEMS } from '#lib/engine/types.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { CheckboxInput } from '@lilydesignsystem/svelte-headless';
 
   const r = $derived(store.result);

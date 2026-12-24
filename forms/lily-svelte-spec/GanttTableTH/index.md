@@ -9,7 +9,7 @@ A Svelte 5 component that renders `<th class="gantt-table-th ..." scope="col">` 
 ## What it does
 
 - Renders `<th>` with `scope="col"` by default.
-- Applies `colspan` / `rowspan` only when truthy.
+- Set `rowspan={0}` to span the remaining rows in the group. Use a positive `colspan` for a header over multiple columns.
 - Accepts an alternative `scope` (e.g. `"colgroup"`).
 - Renders header text via `children`.
 - Spreads additional HTML attributes onto the `<th>`.
@@ -77,42 +77,57 @@ Place `GanttTableTH` elements inside a `GanttTableTr` within `GanttTableThead`, 
 ### Grouped quarter and month headers
 
 ```svelte
-<GanttTableThead>
-  <GanttTableTr>
-    <GanttTableTH rowspan={2}>Task</GanttTableTH>
-    <GanttTableTH
-      colspan={3}
-      scope="colgroup">Q1</GanttTableTH
-    >
-    <GanttTableTH
-      colspan={3}
-      scope="colgroup">Q2</GanttTableTH
-    >
-  </GanttTableTr>
-  <GanttTableTr>
-    <GanttTableTH>Jan</GanttTableTH>
-    <GanttTableTH>Feb</GanttTableTH>
-    <GanttTableTH>Mar</GanttTableTH>
-    <GanttTableTH>Apr</GanttTableTH>
-    <GanttTableTH>May</GanttTableTH>
-    <GanttTableTH>Jun</GanttTableTH>
-  </GanttTableTr>
-</GanttTableThead>
+<script lang="ts">
+  import GanttTable from "../GanttTable/GanttTable.svelte";
+  import GanttTableThead from "../GanttTableThead/GanttTableThead.svelte";
+  import GanttTableTr from "../GanttTableTr/GanttTableTr.svelte";
+  import GanttTableTH from "./GanttTableTH.svelte";
+</script>
+
+<GanttTable label="Project schedule">
+  <GanttTableThead>
+    <GanttTableTr>
+      <GanttTableTH rowspan={2}>Task</GanttTableTH>
+      <GanttTableTH
+        colspan={3}
+        scope="colgroup">Q1</GanttTableTH
+      >
+      <GanttTableTH
+        colspan={3}
+        scope="colgroup">Q2</GanttTableTH
+      >
+    </GanttTableTr>
+    <GanttTableTr>
+      <GanttTableTH>Jan</GanttTableTH>
+      <GanttTableTH>Feb</GanttTableTH>
+      <GanttTableTH>Mar</GanttTableTH>
+      <GanttTableTH>Apr</GanttTableTH>
+      <GanttTableTH>May</GanttTableTH>
+      <GanttTableTH>Jun</GanttTableTH>
+    </GanttTableTr>
+  </GanttTableThead>
+</GanttTable>
 ```
 
 ### Dynamic column headers
 
 ```svelte
 <script lang="ts">
+  import GanttTable from "../GanttTable/GanttTable.svelte";
+  import GanttTableThead from "../GanttTableThead/GanttTableThead.svelte";
+  import GanttTableTr from "../GanttTableTr/GanttTableTr.svelte";
+  import GanttTableTH from "./GanttTableTH.svelte";
   const weeks = [1, 2, 3, 4];
 </script>
 
-<GanttTableThead>
-  <GanttTableTr>
-    <GanttTableTH>Task</GanttTableTH>
-    {#each weeks as w}<GanttTableTH>W{w}</GanttTableTH>{/each}
-  </GanttTableTr>
-</GanttTableThead>
+<GanttTable label="Project schedule">
+  <GanttTableThead>
+    <GanttTableTr>
+      <GanttTableTH>Task</GanttTableTH>
+      {#each weeks as w}<GanttTableTH>W{w}</GanttTableTH>{/each}
+    </GanttTableTr>
+  </GanttTableThead>
+</GanttTable>
 ```
 
 ## Accessibility
@@ -126,7 +141,7 @@ Place `GanttTableTH` elements inside a `GanttTableTr` within `GanttTableThead`, 
 - `GanttTableThead` / `GanttTableTbody` / `GanttTableTfoot` - sections.
 - `GanttTableTr` - row wrapper.
 - `GanttTableTD` - data cell primitive.
-- `DataTableTD`, `CalendarTableTD`, `KanbanTableTD`, `TableTD` - sibling header-cell components in other tables.
+- `DataTableTH`, `CalendarTableTH`, `KanbanTableTH`, `TableTH` - sibling header-cell components in other tables.
 
 ---
 

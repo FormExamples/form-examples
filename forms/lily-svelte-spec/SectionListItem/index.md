@@ -6,14 +6,26 @@ One section navigation item.
 
 See [components/section-list-item/index.md](../../../components/section-list-item/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
 
-## Svelte usage
+## Usage
+
+Set `current` on the item for styling. Mark its link with `aria-current="page"` so readers can identify the current page.
 
 ```svelte
 <script lang="ts">
   import SectionListItem from "./SectionListItem.svelte";
+  import SectionList from "../SectionList/SectionList.svelte";
+  import SectionLink from "../SectionLink/SectionLink.svelte";
 </script>
 
-<SectionListItem />
+<SectionList>
+  <SectionListItem current
+    ><SectionLink
+      href="/loans"
+      aria-current="page">Loans</SectionLink
+    ></SectionListItem
+  >
+  <SectionListItem><SectionLink href="/returns">Returns</SectionLink></SectionListItem>
+</SectionList>
 ```
 
 ## Files

@@ -44,4 +44,14 @@ describe("Fieldset", () => {
         });
         expect(screen.getByTestId("fs")).toBeTruthy();
     });
+
+    test("a blank override leaves the legend available as the group name", async () => {
+        const { rerender } = render(Subject, {
+            props: { legend: "Contact", children: textSnippet("Fields"), "aria-label": "   " },
+        });
+        const group = screen.getByRole("group", { name: "Contact" });
+        expect(group.hasAttribute("aria-label")).toBe(false);
+        await rerender({ "aria-label": "Details" });
+        expect(screen.getByRole("group", { name: "Details" })).toBe(group);
+    });
 });

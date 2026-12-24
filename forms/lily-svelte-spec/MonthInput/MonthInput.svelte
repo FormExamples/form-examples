@@ -1,4 +1,7 @@
 <script lang="ts">
+    import { resolveLabel } from "../Label/resolve-label";
+    import { untrack } from "svelte";
+    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     // MonthInput component
     //
@@ -58,15 +61,21 @@
         required?: boolean;
         disabled?: boolean;
     } & Omit<SvelteHTMLElements["input"], "label" | "value" | "required" | "disabled"> = $props();
+
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
+
+    const initialValue = untrack(() => value);
 </script>
 
 <!-- MonthInput.svelte -->
 <input
     class={["month-input", className]}
-    type="month"
-    aria-label={label || undefined}
     bind:value
     {required}
     {disabled}
+    defaultValue={initialValue}
     {...restProps}
+    type="month"
+    aria-label={accessibleLabel}
+    {@attach inputReset(restProps.form, (field) => (value = field.value))}
 />

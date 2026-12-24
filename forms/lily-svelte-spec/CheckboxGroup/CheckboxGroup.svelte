@@ -51,6 +51,7 @@
     //   - WAI-ARIA Checkbox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/
     //   - WAI-ARIA Group Role: https://www.w3.org/TR/wai-aria-1.2/#group
 
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
@@ -70,15 +71,16 @@
         children: Snippet;
     } & Omit<SvelteHTMLElements["fieldset"], "label" | "disabled" | "children"> = $props();
 
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
+
     // A <legend> written inside names the fieldset too (tasks.md P85-T24).
     let element: HTMLFieldSetElement | undefined = $state();
 
     $effect(() =>
         warnMissingName(
             "CheckboxGroup",
-            label,
-            restProps["aria-label"],
-            restProps["aria-labelledby"],
+            accessibleLabel,
+            restProps["aria-labelledby"]?.trim(),
             element?.querySelector(":scope > legend")?.textContent?.trim(),
         ),
     );
@@ -90,9 +92,9 @@
     bind:this={element}
     class={["checkbox-group", className]}
     role="group"
-    aria-label={label || undefined}
     {disabled}
     {...restProps}
+    aria-label={accessibleLabel}
 >
     {@render children?.()}
 </fieldset>

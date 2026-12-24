@@ -37,6 +37,7 @@
     //   - WAI-ARIA group role: https://www.w3.org/TR/wai-aria-1.2/#group
     //   - USWDS Button group: https://designsystem.digital.gov/components/button-group/
 
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -53,14 +54,16 @@
         /** Grouped button content */
         children: Snippet;
     } & Omit<SvelteHTMLElements["div"], "class" | "label" | "children"> = $props();
+
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
 </script>
 
 <!-- ButtonGroup.svelte -->
 <div
     class={["button-group", className]}
     role="group"
-    aria-label={label}
     {...restProps}
+    aria-label={accessibleLabel}
 >
     {@render children?.()}
 </div>

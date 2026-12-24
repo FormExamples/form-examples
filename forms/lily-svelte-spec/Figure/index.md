@@ -19,7 +19,7 @@ A container for graphical content such as charts, diagrams, illustrations, and d
 
 ## When not to use it
 
-- When you need a caption below the figure. Render a `<figcaption>` yourself inside the children, or combine with `Caption`.
+- When a chart contains controls or links that people need to navigate individually. Use a native `<figure>` with a `Caption` for that content.
 - When the content is purely decorative. Add `aria-hidden="true"` to a plain `<figure>`.
 - For responsive photographs with alt text. Use `FeaturePhoto` or `Image`.
 
@@ -33,7 +33,10 @@ Pass the visualization content as children and a descriptive `label`.
 </script>
 
 <Figure label="Monthly revenue for 2026">
-  <svg><!-- bar chart SVG --></svg>
+  <canvas
+    width="480"
+    height="240"
+  ></canvas>
 </Figure>
 ```
 
@@ -48,48 +51,54 @@ Pass the visualization content as children and a descriptive `label`.
 
 ## Usage
 
-### 1. Bar chart
+Describe the main finding in `label`. For additional visible context, place `Caption` last and connect its ID with `aria-describedby`.
 
 ```svelte
-<Figure label="Monthly revenue for 2026">
-  <svg><!-- bar chart SVG here --></svg>
+<script lang="ts">
+  import Figure from "./Figure.svelte";
+  import Caption from "../Caption/Caption.svelte";
+</script>
+
+<Figure
+  label="Orders rose from 12 to 18"
+  aria-describedby="orders-caption"
+>
+  <svg
+    viewBox="0 0 100 50"
+    aria-hidden="true"
+  >
+    <rect
+      x="10"
+      y="20"
+      width="30"
+      height="30"
+    />
+    <rect
+      x="60"
+      y="5"
+      width="30"
+      height="45"
+    />
+  </svg>
+  <Caption id="orders-caption">January and February totals</Caption>
 </Figure>
 ```
 
-### 2. Canvas visualisation
+### Localized label
 
 ```svelte
-<Figure label="User growth trend">
+<script lang="ts">
+  import Figure from "./Figure.svelte";
+</script>
+
+<Figure
+  lang="fr"
+  label="Les ventes ont doublé en mars"
+>
   <canvas
-    bind:this={canvas}
-    width="600"
-    height="300"
+    width="480"
+    height="240"
   ></canvas>
-</Figure>
-```
-
-### 3. With a figcaption inside
-
-```svelte
-<Figure label="Users by region">
-  <svg><!-- map --></svg>
-  <figcaption>Active users as of March 2026</figcaption>
-</Figure>
-```
-
-### 4. Wrapping a chart component
-
-```svelte
-<Figure label="Weekly active users">
-  <Sparkline data={users} />
-</Figure>
-```
-
-### 5. Localised label
-
-```svelte
-<Figure label="Ingresos mensuales">
-  <svg><!-- gráfico --></svg>
 </Figure>
 ```
 

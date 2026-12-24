@@ -81,8 +81,8 @@ Place inside a `GanttTable` and fill with `GanttTableTr` elements.
   import GanttTableTr from "../GanttTableTr/GanttTableTr.svelte";
   import GanttTableTD from "../GanttTableTD/GanttTableTD.svelte";
   const tasks = [
-    { name: "Scope", active: [true, false] },
-    { name: "Build", active: [false, true] },
+    { name: "Scope", scheduled: [true, false] },
+    { name: "Build", scheduled: [false, true] },
   ];
 </script>
 
@@ -91,8 +91,8 @@ Place inside a `GanttTable` and fill with `GanttTableTr` elements.
     {#each tasks as t}
       <GanttTableTr>
         <th>{t.name}</th>
-        {#each t.active as a}
-          <GanttTableTD active={a} />
+        {#each t.scheduled as planned}
+          <GanttTableTD data-scheduled={planned}>{planned ? t.name : ""}</GanttTableTD>
         {/each}
       </GanttTableTr>
     {/each}

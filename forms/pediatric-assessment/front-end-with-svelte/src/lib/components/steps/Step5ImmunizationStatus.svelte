@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -34,6 +34,7 @@
   {#if im.upToDate === 'no'}
     <Field label="Which vaccinations are missing?" inputId="missingVacc">
       <TextAreaInput
+        autoResize
         id="missingVacc"
         label="Missing vaccinations"
         rows={3}
@@ -61,6 +62,7 @@
   {#if im.adverseReactions === 'yes'}
     <Field label="Please describe the adverse reaction(s)" inputId="adverseDetails">
       <TextAreaInput
+        autoResize
         id="adverseDetails"
         label="Adverse reaction details"
         rows={3}
@@ -88,6 +90,7 @@
   {#if im.exemptions === 'yes'}
     <Field label="Please describe the exemption(s)" inputId="exemptionDetails">
       <TextAreaInput
+        autoResize
         id="exemptionDetails"
         label="Exemption details"
         rows={3}

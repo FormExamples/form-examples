@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -27,6 +27,7 @@
 
   <Field label="Known allergens (list all)" inputId="knownAllergens">
     <TextAreaInput
+      autoResize
       id="knownAllergens"
       label="Known allergens"
       rows={3}
@@ -53,6 +54,7 @@
   {#if h.familyHistoryOfAtopy === 'yes'}
     <Field label="Atopy details" inputId="familyAtopyDetails">
       <TextAreaInput
+        autoResize
         id="familyAtopyDetails"
         label="Atopy details"
         rows={2}
@@ -80,6 +82,7 @@
   {#if h.familyHistoryOfAllergy === 'yes'}
     <Field label="Allergy details" inputId="familyAllergyDetails">
       <TextAreaInput
+        autoResize
         id="familyAllergyDetails"
         label="Allergy details"
         rows={2}

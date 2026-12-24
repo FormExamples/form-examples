@@ -200,6 +200,21 @@ describe("FileTree", () => {
         expect(document.activeElement).toBe(item("app"));
     });
 
+    test("typeahead cycles through matching labels and clears on leaving the tree", () => {
+        const { item } = setup();
+        item("app").setAttribute("aria-label", "📎 Attachments");
+        item("readme").setAttribute("aria-label", "📎 References");
+        item("src").focus();
+        press(item("src"), "📎");
+        expect(document.activeElement).toBe(item("app"));
+        press(item("app"), "📎");
+        expect(document.activeElement).toBe(item("readme"));
+        item("readme").blur();
+        item("src").focus();
+        press(item("src"), "d");
+        expect(document.activeElement).toBe(item("docs"));
+    });
+
     test("typeahead matches a folder's own text, not its nested children", async () => {
         const { user, item } = setup();
         item("readme").focus();
@@ -301,6 +316,28 @@ describe("FileTree", () => {
         } finally {
             vi.useRealTimers();
         }
+    });
+    test("focus returns to a folder when its focused descendant is collapsed externally", async () => {
+        const { item } = setup();
+        item("index").focus();
+        item("src").setAttribute("aria-expanded", "false");
+        await Promise.resolve();
+        expect(document.activeElement).toBe(item("src"));
+        expect(item("index").tabIndex).toBe(-1);
+        expect(item("src").tabIndex).toBe(0);
+    });
+    test("composition, cancelled keys and unavailable folders are respected", async () => {
+        const { item } = setup();
+        const first = item("src");
+        first.focus();
+        item("lib").setAttribute("aria-disabled", "true");
+        await fireEvent.keyDown(first, { key: "ArrowDown", keyCode: 229 });
+        await fireEvent.keyDown(first, { key: "ArrowDown", isComposing: true });
+        first.addEventListener("keydown", (event) => event.preventDefault(), { once: true });
+        await fireEvent.keyDown(first, { key: "ArrowDown" });
+        expect(document.activeElement).toBe(first);
+        await fireEvent.keyDown(first, { key: "ArrowDown" });
+        expect(document.activeElement).toBe(item("app"));
     });
 });
 

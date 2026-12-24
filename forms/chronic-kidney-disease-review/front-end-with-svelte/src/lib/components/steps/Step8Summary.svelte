@@ -13,9 +13,9 @@
     reviewStatusLabel,
     reviewStatusColor
   } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Badge from '#lib/components/ui/Badge.svelte';
 
@@ -79,6 +79,7 @@
 
   <Field label="Clinician note (plan and recall interval)" inputId="summary-clinicalNote">
     <TextAreaInput
+      autoResize
       id="summary-clinicalNote"
       label="Clinician note (plan and recall interval)"
       rows={5}

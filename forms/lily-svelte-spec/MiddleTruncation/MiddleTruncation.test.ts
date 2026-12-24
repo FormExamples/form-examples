@@ -131,4 +131,37 @@ describe("MiddleTruncation", () => {
         expect(root.getAttribute("data-testid")).toBe("mt");
         expect(root.id).toBe("x");
     });
+
+    it("reserves space for padding while keeping the complete accessible string", async () => {
+        width = 12;
+        const { container } = render(MiddleTruncation, {
+            props: { text, ellipsis: "…", style: "padding-left: 1.5px; padding-right: 2.5px" },
+        });
+        await tick();
+        expect(container.querySelector(".middle-truncation-visual")!.textContent).toBe("abc…wxyz");
+        expect(container.querySelector(".middle-truncation-full")!.textContent).toBe(text);
+    });
+
+    it("recalculates after a font loads without a resize and detaches on unmount", async () => {
+        const descriptor = Object.getOwnPropertyDescriptor(document, "fonts");
+        const fonts = new EventTarget();
+        Object.defineProperty(document, "fonts", { value: fonts, configurable: true });
+        try {
+            const { container, unmount } = render(MiddleTruncation, {
+                props: { text, ellipsis: "…" },
+            });
+            width = 30;
+            fonts.dispatchEvent(new Event("loadingdone"));
+            await tick();
+            expect(container.querySelector(".middle-truncation-visual")!.textContent).toBe(text);
+            unmount();
+
+            const frame = vi.spyOn(window, "requestAnimationFrame");
+            fonts.dispatchEvent(new Event("loadingdone"));
+            expect(frame).not.toHaveBeenCalled();
+        } finally {
+            if (descriptor) Object.defineProperty(document, "fonts", descriptor);
+            else Reflect.deleteProperty(document, "fonts");
+        }
+    });
 });

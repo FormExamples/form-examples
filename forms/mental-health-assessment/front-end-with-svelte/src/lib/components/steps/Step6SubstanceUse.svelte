@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const s = assessment.data.substanceUse;
   const drugOptions = [
@@ -78,7 +78,13 @@
   </Field>
   {#if s.drugUse !== '' && s.drugUse !== 'never'}
     <Field label="Please provide details (types, frequency)" inputId="drugDetails">
-      <TextAreaInput id="drugDetails" label="Drug details" rows={3} bind:value={s.drugDetails} />
+      <TextAreaInput
+        autoResize
+        id="drugDetails"
+        label="Drug details"
+        rows={3}
+        bind:value={s.drugDetails}
+      />
     </Field>
   {/if}
 </Fieldset>
@@ -103,6 +109,7 @@
   {#if s.tobaccoUse === 'current' || s.tobaccoUse === 'former'}
     <Field label="Please provide details (amount, duration)" inputId="tobaccoDetails">
       <TextAreaInput
+        autoResize
         id="tobaccoDetails"
         label="Tobacco details"
         rows={3}

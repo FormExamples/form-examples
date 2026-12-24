@@ -56,6 +56,7 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
+    import { choseItem, currentFocus, dismissOutside, returnFocus } from "../Menu/popup";
     import { ownItems, popupMenuKeydown } from "../Menu/menu-keys";
     import { popoverState, popoverSupported, toggleOpened } from "../Popover/popover.js";
     import { keepOpenThroughOpeningRelease } from "./context-menu-release";
@@ -65,6 +66,9 @@
         label,
         subjectLabel = undefined,
         open = $bindable(false),
+        onclick,
+        onkeydown,
+        ontoggle,
         children,
         ...restProps
     }: {
@@ -93,36 +97,31 @@
     const uid = $props.id();
     const subjectId = `context-menu-subject-${uid}`;
 
-    // Reference to the menu element for focus management.
-    let menuRef: HTMLElement | undefined = $state(undefined);
+    let menuRef: HTMLDivElement;
+    let opener: HTMLElement | null;
 
-    // A right-click's own release does not close the menu it opened (macOS fires contextmenu on the press; tasks.md
-    // P75-T1). Watched only while the menu is open.
     $effect(() => {
-        if (open && menuRef) return keepOpenThroughOpeningRelease(menuRef);
+        if (!open) return;
+        const stopRelease = keepOpenThroughOpeningRelease(menuRef);
+        const stopOutside = dismissOutside(menuRef, () => (open = false));
+        opener = currentFocus(menuRef);
+        (ownItems(menuRef)[0] ?? menuRef).focus();
+        return () => {
+            stopRelease();
+            stopOutside?.();
+            opener = null;
+        };
     });
 
-    const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
-
-    // When the menu opens, focus its first usable item.
-    $effect(() => {
-        if (open && menuRef) ownItems(menuRef)[0]?.focus();
-    });
-
-    // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back to the opener.
-    function onclick(event: MouseEvent) {
-        const item = (event.target as Element).closest(ITEMS);
-        if (item && item.getAttribute("aria-disabled") !== "true") open = false;
+    function close() {
+        if (!popoverSupported(menuRef)) returnFocus(menuRef, opener);
+        open = false;
     }
 
-    // Tab closes the menu first: the browser hands focus back to what had it, and its own Tab goes on from there.
+    // Native popovers restore focus before Tab moves to the next control.
     function leave() {
-        if (popoverSupported(menuRef!)) menuRef!.hidePopover();
-        else open = false;
-    }
-
-    function onkeydown(event: KeyboardEvent) {
-        popupMenuKeydown(event, menuRef!, () => (open = false), leave);
+        if (popoverSupported(menuRef)) menuRef.hidePopover();
+        else close();
     }
 </script>
 
@@ -137,10 +136,20 @@
     popover="auto"
     bind:this={menuRef}
     use:popoverState={open}
-    ontoggle={(event) => (open = toggleOpened(event))}
-    {onkeydown}
-    {onclick}
+    tabindex="-1"
     {...restProps}
+    ontoggle={(event) => {
+        open = toggleOpened(event);
+        ontoggle?.(event);
+    }}
+    onkeydown={(event) => {
+        onkeydown?.(event);
+        if (open) popupMenuKeydown(event, menuRef, close, leave);
+    }}
+    onclick={(event) => {
+        onclick?.(event);
+        if (open && choseItem(event, menuRef)) close();
+    }}
 >
     {#if subjectLabel}<div
             class="context-menu-subject"

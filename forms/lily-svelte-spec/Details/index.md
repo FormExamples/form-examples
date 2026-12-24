@@ -16,17 +16,16 @@ A disclosure widget built on the native `<details>` and `<summary>` elements. Sh
 
 - FAQ items, progressive disclosure, optional explanatory text.
 - Any case where the standards-based `<details>` semantics are sufficient.
-- Content that should remain in the accessible tree and work without JavaScript.
+- Content that should expand and collapse even without JavaScript.
 
 ## When not to use it
 
-- When you need a custom trigger element (button, link, icon) or an animated content region. Use `Expander` or `Collapsible` instead.
+- Use `Collapsible` for a summary snippet or `Expander` for a button trigger.
 - When the content must be announced as a dialog or a live region.
-- When you need to control the expanded state via a separate trigger element.
 
 ## How to use it
 
-Pass a required `summary` string and wrap the revealed content in the default slot.
+Pass a required `summary` string and wrap the revealed content in the `children` snippet.
 
 ```svelte
 <script lang="ts">
@@ -40,79 +39,72 @@ Pass a required `summary` string and wrap the revealed content in the default sl
 
 ## Props
 
-| Prop       | Type      | Default  | Description                                        |
-| ---------- | --------- | -------- | -------------------------------------------------- |
-| `class`    | `string`  | `""`     | CSS class appended to the base class.              |
-| `summary`  | `string`  | required | Text shown in the clickable `<summary>`.           |
-| `open`     | `boolean` | `false`  | Whether the details section is expanded. Bindable. |
-| `children` | `Snippet` | required | Content revealed when expanded.                    |
-| `...rest`  | `unknown` | —        | Additional HTML attributes on the `<details>`.     |
+| Prop        | Type      | Default  | Description                                        |
+| ----------- | --------- | -------- | -------------------------------------------------- |
+| `class`     | `string`  | `""`     | CSS class appended to the base class.              |
+| `summary`   | `string`  | required | Text shown in the clickable `<summary>`.           |
+| `open`      | `boolean` | `false`  | Whether the details section is expanded. Bindable. |
+| `printOpen` | `boolean` | `true`   | Open for print and restore afterwards.             |
+| `children`  | `Snippet` | required | Content revealed when expanded.                    |
+| `...rest`   | `unknown` | —        | Additional HTML attributes on the `<details>`.     |
 
 ## Usage
 
-### 1. Basic disclosure
-
-```svelte
-<Details summary="Read more">
-  <p>Lorem ipsum dolor sit amet.</p>
-</Details>
-```
-
-### 2. Bound open state
+The summary stays focusable when `aria-disabled` prevents the user from toggling it. With `printOpen` enabled, printing opens closed disclosures in their own window, including an iframe. After printing, the component restores the previous state and group name.
 
 ```svelte
 <script lang="ts">
   import Details from "./Details.svelte";
+  let locked = $state(true);
   let open = $state(false);
 </script>
 
+<label
+  ><input
+    type="checkbox"
+    bind:checked={locked}
+  /> Lock disclosure</label
+>
 <Details
-  summary="Advanced options"
+  summary="Travel directions"
+  printOpen
   bind:open
+  aria-disabled={locked}
 >
-  <p>Configure advanced settings here.</p>
+  <p>Walk from the station to the library.</p>
 </Details>
-<p>Open: {open}</p>
+<output>{open ? "Open" : "Closed"}</output>
 ```
 
-### 3. Open by default
+### Opening a section from another control
 
-```svelte
-<Details
-  summary="Terms and conditions"
-  open
->
-  <p>Full terms text…</p>
-</Details>
-```
-
-### 4. Multiple details
-
-```svelte
-<Details summary="Question 1"><p>Answer 1</p></Details>
-<Details summary="Question 2"><p>Answer 2</p></Details>
-<Details summary="Question 3"><p>Answer 3</p></Details>
-```
-
-### 5. With a programmatic toggle
+Bind `open` to a local variable to reveal a section from a button or another action. Give related disclosures a unique shared name if only one should be open at a time.
 
 ```svelte
 <script lang="ts">
   import Details from "./Details.svelte";
-  let open = $state(false);
+
+  const group = $props.id();
+  let returns = $state(false);
 </script>
 
 <button
   type="button"
-  onclick={() => (open = !open)}
+  onclick={() => (returns = true)}>Read the returns policy</button
 >
-  Toggle details
-</button>
 <Details
-  summary="Details"
-  bind:open
+  name={group}
+  summary="Delivery"
+  open
 >
-  <p>Controlled from outside.</p>
+  <p>Standard delivery takes three working days.</p>
+</Details>
+<Details
+  name={group}
+  summary="Returns"
+  bind:open={returns}
+>
+  <p>Keep the receipt with your order.</p>
 </Details>
 ```
 

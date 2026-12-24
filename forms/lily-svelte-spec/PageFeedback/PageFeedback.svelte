@@ -7,6 +7,7 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { tick } from "svelte";
+    import { responseFocus } from "./response-focus";
     import { warnMissingName } from "../dev-warning";
 
     export type PageFeedbackAnswer = "yes" | "no";
@@ -64,10 +65,15 @@
     let noEl = $state<HTMLDivElement>();
 
     async function choose(next: PageFeedbackAnswer): Promise<void> {
+        if (restProps.hidden || answer !== undefined) return;
+        const response = next === "yes" ? yesEl : noEl;
+        const focus = responseFocus(response);
+
         answer = next;
         onAnswer?.(next);
         await tick();
-        (next === "yes" ? yesEl : noEl)?.focus();
+
+        if (answer === next) focus?.();
     }
 </script>
 

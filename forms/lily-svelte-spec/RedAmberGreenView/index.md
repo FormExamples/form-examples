@@ -6,13 +6,13 @@ A headless read-only display of a Red/Amber/Green (RAG) status. Renders the valu
 
 - Component: `RedAmberGreenView`
 - HTML element: `<span>`
-- Role: inline text; accessible name via `aria-label`
+- Role: inline text
 - Category: view (read-only display sibling of `RedAmberGreenRadioGroup`)
 
 ## What it does
 
 - Displays a RAG status string as inline text.
-- Announces context to assistive technology via `aria-label`.
+- Renders an optional text prefix inside a `.screen-reader-span`.
 - Spreads additional HTML attributes onto the `<span>` (e.g. `data-testid` or color-coding hooks).
 - Performs no validation or formatting — the consumer supplies the status value.
 
@@ -30,20 +30,60 @@ A headless read-only display of a Red/Amber/Green (RAG) status. Renders the valu
 
 ## How to use it
 
-Import and render with a required `label`. The `value` is displayed as-is.
+Provide a visible caption or use `label` for additional context.
 
-```svelte
-import RedAmberGreenView from './RedAmberGreenView.svelte';
+```ts
+import RedAmberGreenView from "./RedAmberGreenView.svelte";
 ```
 
 ## Props
 
 - `class` (`className`): string, default `""`. CSS class appended to `red-amber-green-view`.
-- `label`: string, required. Accessible name via `aria-label`.
+- `label`: optional string. Omit it when a visible caption already describes the value.
 - `value`: string, default `""`. The RAG status to display (e.g. `"red"`, `"amber"`, `"green"`).
 - `...restProps`: spread onto the `<span>`.
 
 ## Usage
+
+Store the selected option in the application's change handler. The read-only preview updates while focus stays on the selected radio. Display the option's text and keep the colour key in `data-value` for styling.
+
+```svelte
+<script lang="ts">
+  import RedAmberGreenView from "./RedAmberGreenView.svelte";
+  import RedAmberGreenRadioGroup from "../RedAmberGreenRadioGroup/RedAmberGreenRadioGroup.svelte";
+  import RedAmberGreenRadioInput from "../RedAmberGreenRadioInput/RedAmberGreenRadioInput.svelte";
+  const options = [
+    { value: "red", label: "Blocked" },
+    { value: "amber", label: "At risk" },
+    { value: "green", label: "On track" },
+  ];
+  let selection = $state<(typeof options)[number]>();
+</script>
+
+<RedAmberGreenRadioGroup>
+  <legend>Project status</legend>
+  {#each options as option (option.value)}
+    <label>
+      <RedAmberGreenRadioInput
+        name="status"
+        value={option.value}
+        checked={selection?.value === option.value}
+        onchange={() => (selection = option)}
+      />
+      {option.label}
+    </label>
+  {/each}
+</RedAmberGreenRadioGroup>
+<div role="status">
+  {#if selection}<p>
+      Project status <RedAmberGreenView
+        value={selection.label}
+        data-value={selection.value}
+      />
+    </p>
+  {/if}
+</div>
+```
 
 ### Basic example
 
@@ -73,37 +113,13 @@ import RedAmberGreenView from './RedAmberGreenView.svelte';
 />
 ```
 
-### Paired with the picker counterpart
-
-```svelte
-<script lang="ts">
-  import RedAmberGreenRadioGroup from "../RedAmberGreenRadioGroup/RedAmberGreenRadioGroup.svelte";
-  import RedAmberGreenView from "./RedAmberGreenView.svelte";
-
-  let status = $state("");
-  let submitted = $state(false);
-</script>
-
-{#if submitted}
-  <RedAmberGreenView
-    label="Status"
-    value={status}
-  />
-{:else}
-  <RedAmberGreenRadioGroup
-    label="Status"
-    bind:value={status}
-  />
-  <button
-    type="button"
-    onclick={() => (submitted = true)}>Confirm</button
-  >
-{/if}
-```
-
 ### Color-coded via data attribute
 
 ```svelte
+<script lang="ts">
+  import RedAmberGreenView from "./RedAmberGreenView.svelte";
+</script>
+
 <RedAmberGreenView
   label="Risk level"
   value="amber"
@@ -114,6 +130,10 @@ import RedAmberGreenView from './RedAmberGreenView.svelte';
 ### Localized value
 
 ```svelte
+<script lang="ts">
+  import RedAmberGreenView from "./RedAmberGreenView.svelte";
+</script>
+
 <RedAmberGreenView
   label="Estado"
   value="rojo"
@@ -122,14 +142,14 @@ import RedAmberGreenView from './RedAmberGreenView.svelte';
 
 ## Accessibility
 
-- `aria-label` provides the accessible name for the inline `<span>`.
+- The plain `<span>` has no accessible name. Its text includes the optional label before the value.
 - No interactive behavior; the component is not focusable.
 - WCAG 2.2 AAA: color alone is insufficient — always render a text value so status is communicated independently of hue.
 
 ## Related components
 
-- `RedAmberGreenRadioGroup` — dropdown-style picker sibling.
-- `RedAmberGreenRadioInput` — button-style picker sibling.
+- `RedAmberGreenRadioGroup` — group of radio options.
+- `RedAmberGreenRadioInput` — one radio option.
 - `RedOrangeYellowGreenBlueView` — five-level status view.
 - Other read-only status views: `FiveStarRatingView`, `FiveFaceRatingView`, `NetPromoterScoreView`.
 

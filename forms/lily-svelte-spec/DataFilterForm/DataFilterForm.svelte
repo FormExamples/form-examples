@@ -61,14 +61,15 @@
         /** Accessible name for the filter region. */
         label: string;
         /** Called when the filter form is submitted. */
-        onsubmit?: (event: SubmitEvent) => void;
+        onsubmit?: (event: SubmitEvent & { currentTarget: HTMLFormElement }) => void;
         /** Called when the filter form is reset. */
-        onreset?: (event: Event) => void;
+        onreset?: SvelteHTMLElements["form"]["onreset"];
         /** Filter controls rendered inside the form. */
         children: Snippet;
     } & Omit<SvelteHTMLElements["form"], "label" | "onsubmit" | "onreset" | "children"> = $props();
 
-    function handleSubmit(event: SubmitEvent) {
+    function handleSubmit(event: SubmitEvent & { currentTarget: HTMLFormElement }) {
+        if (event.defaultPrevented) return;
         event.preventDefault();
         onsubmit?.(event);
     }
@@ -78,7 +79,7 @@
 <form
     class={["data-filter-form", className]}
     role="search"
-    aria-label={label}
+    aria-label={label?.trim() ? label : undefined}
     onsubmit={handleSubmit}
     {onreset}
     {...restProps}

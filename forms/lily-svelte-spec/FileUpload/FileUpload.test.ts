@@ -159,4 +159,67 @@ describe("FileUpload", () => {
         expect(onchange).toHaveBeenCalledWith(null);
         expect(container.querySelector("[aria-live]")!.getAttribute("data-file-count")).toBe("0");
     });
+
+    test("consumer cancellation rejects a drop and clears its highlight", async () => {
+        const onchange = vi.fn();
+        const { container } = render(Subject, {
+            props: {
+                label: "Upload",
+                dropZone: true,
+                onchange,
+                ondrop: (event: DragEvent) => event.preventDefault(),
+            },
+        });
+        const zone = container.querySelector(".file-upload")!;
+        const dataTransfer = { types: ["Files"], files: [new File(["x"], "a.pdf")] };
+        await fireEvent.dragOver(zone, { dataTransfer });
+        expect(zone.hasAttribute("data-drag-over")).toBe(true);
+        await fireEvent.drop(zone, { dataTransfer });
+        expect(zone.hasAttribute("data-drag-over")).toBe(false);
+        expect(onchange).not.toHaveBeenCalled();
+    });
+    test("dragging between children keeps the highlight until the zone is disabled", async () => {
+        const { container, rerender } = render(Subject, {
+            props: { label: "Upload", dropZone: true },
+        });
+        const zone = container.querySelector(".file-upload")!;
+        await fireEvent.dragOver(zone, { dataTransfer: { types: ["Files"] } });
+        await fireEvent(
+            zone,
+            new MouseEvent("dragleave", {
+                bubbles: true,
+                relatedTarget: zone.querySelector("button"),
+            }),
+        );
+        expect(zone.hasAttribute("data-drag-over")).toBe(true);
+        await rerender({ disabled: true });
+        expect(zone.hasAttribute("data-drag-over")).toBe(false);
+        expect(container.querySelector("input")!.disabled).toBe(true);
+    });
+    test("reset clears file status without reporting a new file choice", async () => {
+        const form = document.body.appendChild(document.createElement("form"));
+        const onchange = vi.fn();
+        try {
+            render(Subject, {
+                target: form,
+                props: {
+                    label: "Upload",
+                    multiple: true,
+                    onchange,
+                    selectedLabel: (count: number) => String(count),
+                },
+            });
+            choose(form.querySelector("input")!, 2);
+            await Promise.resolve();
+            const status = form.querySelector("[aria-live]")!;
+            expect(status.textContent?.trim()).toBe("2");
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            expect(status.getAttribute("data-file-count")).toBe("0");
+            expect(status.textContent?.trim()).toBe("");
+            expect(onchange).toHaveBeenCalledOnce();
+        } finally {
+            form.remove();
+        }
+    });
 });

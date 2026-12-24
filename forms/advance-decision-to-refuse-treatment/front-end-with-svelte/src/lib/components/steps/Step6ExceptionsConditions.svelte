@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   import { assessment } from '#lib/stores/assessment.svelte.js';
@@ -40,6 +40,7 @@
   {#if e.hasExceptions === 'yes'}
     <Field label="Describe the exceptions" inputId="exceptionsDescription">
       <TextAreaInput
+        autoResize
         id="exceptionsDescription"
         label="Describe the exceptions"
         rows={4}
@@ -66,6 +67,7 @@
   {#if e.hasTimeLimitations === 'yes'}
     <Field label="Time limitations" inputId="timeLimitationsDescription">
       <TextAreaInput
+        autoResize
         id="timeLimitationsDescription"
         label="Time limitations"
         rows={3}
@@ -80,6 +82,7 @@
     inputId="invalidatingConditions"
   >
     <TextAreaInput
+      autoResize
       id="invalidatingConditions"
       label="Conditions that would invalidate this ADRT (optional)"
       rows={3}

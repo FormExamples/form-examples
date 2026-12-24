@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/svelte";
+import { render } from "@testing-library/svelte";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test } from "vitest";
 
@@ -12,6 +12,36 @@ function textSnippet(text: string) {
 }
 
 describe("AccordionCheckbox", () => {
+    test("reset returns focus from a closing panel and leaves outside focus alone", async () => {
+        const form = document.body.appendChild(document.createElement("form"));
+        render(Subject, { target: form, props: { label: "Show", children: textSnippet("Body") } });
+        const box = form.querySelector("input")!;
+        const child = form
+            .querySelector('[role="region"]')!
+            .appendChild(document.createElement("button"));
+
+        const user = userEvent.setup();
+        await user.click(box);
+        child.focus();
+        expect(document.activeElement).toBe(child);
+
+        form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+
+        expect(box.checked).toBe(false);
+        expect(box.getAttribute("aria-expanded")).toBe("false");
+        expect(document.activeElement).toBe(box);
+        const outside = form.appendChild(document.createElement("button"));
+        await user.click(box);
+        outside.focus();
+
+        form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+
+        expect(document.activeElement).toBe(outside);
+        form.remove();
+    });
+
     test("renders the root div with class accordion-checkbox", () => {
         const { container } = render(Subject, {
             props: { label: "Show", children: textSnippet("Content") },
@@ -129,4 +159,27 @@ describe("AccordionCheckbox", () => {
         expect(input.id).toBe("custom-checkbox");
         expect(panel.id).toBe("custom-panel");
     });
+});
+
+test("the first toggle after reset starts at the checked default", async () => {
+    const form = document.body.appendChild(document.createElement("form"));
+    render(Subject, {
+        target: form,
+        props: { label: "Show", checked: true, children: textSnippet("Body") },
+    });
+    const box = form.querySelector("input")!;
+    const panel = form.querySelector<HTMLElement>('[role="region"]')!;
+    await userEvent.setup().click(box);
+    expect(box.checked).toBe(false);
+    form.reset();
+    box.click();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    expect(box.checked).toBe(false);
+    expect(box.getAttribute("aria-expanded")).toBe("false");
+    expect(panel.hidden).toBe(true);
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    expect(box.checked).toBe(true);
+    expect(panel.hidden).toBe(false);
+    form.remove();
 });

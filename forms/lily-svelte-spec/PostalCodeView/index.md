@@ -30,8 +30,8 @@ A headless read-only display of a postal or ZIP code rendered inside a `<span>`.
 
 Import and pass the postal code through the `text` prop.
 
-```svelte
-import PostalCodeView from './PostalCodeView.svelte';
+```ts
+import PostalCodeView from "./PostalCodeView.svelte";
 ```
 
 ## Props
@@ -101,6 +101,10 @@ Note: unlike most `*View` components in this library, this one uses `text` (not 
 ### With a test hook
 
 ```svelte
+<script lang="ts">
+  import PostalCodeView from "./PostalCodeView.svelte";
+</script>
+
 <PostalCodeView
   text="90210"
   data-testid="shipping-zip"

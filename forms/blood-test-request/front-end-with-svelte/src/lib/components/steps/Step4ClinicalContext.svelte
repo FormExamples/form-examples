@@ -1,7 +1,7 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import { requestStore } from '#lib/stores/request.svelte.js';
 
@@ -42,6 +42,7 @@
     description="The clinical details the laboratory needs to interpret the result."
   >
     <TextAreaInput
+      autoResize
       id="clinicalDetails"
       aria-describedby="clinicalDetails-desc"
       label="Clinical details"
@@ -53,6 +54,7 @@
 
   <Field label="Relevant medications" inputId="relevantMedications">
     <TextAreaInput
+      autoResize
       id="relevantMedications"
       label="Relevant medications"
       rows={2}

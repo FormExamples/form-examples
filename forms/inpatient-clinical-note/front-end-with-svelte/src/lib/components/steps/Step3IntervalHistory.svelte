@@ -1,10 +1,10 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import * as options from '#lib/config/options.js';
   import { TOTAL_STEPS } from '#lib/config/steps.js';
 
@@ -19,6 +19,7 @@
 
   <Field label="Interval history" inputId="interval-intervalHistory">
     <TextAreaInput
+      autoResize
       id="interval-intervalHistory"
       label="Interval history"
       rows={4}
@@ -47,6 +48,7 @@
 
   <Field label="Overnight events" inputId="interval-overnightEvents">
     <TextAreaInput
+      autoResize
       id="interval-overnightEvents"
       label="Overnight events"
       rows={2}
@@ -57,6 +59,7 @@
 
   <Field label="Patient-reported symptoms" inputId="interval-patientReportedSymptoms">
     <TextAreaInput
+      autoResize
       id="interval-patientReportedSymptoms"
       label="Patient-reported symptoms"
       rows={2}
@@ -67,6 +70,7 @@
 
   <Field label="Nursing concerns" inputId="interval-nursingConcerns">
     <TextAreaInput
+      autoResize
       id="interval-nursingConcerns"
       label="Nursing concerns"
       rows={2}

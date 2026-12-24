@@ -13,7 +13,7 @@ See [components/phase-banner/index.md](../../../components/phase-banner/index.md
   import PhaseBanner from "./PhaseBanner.svelte";
 </script>
 
-<PhaseBanner />
+<PhaseBanner label="Service phase">Beta. Tell us how we can improve this service.</PhaseBanner>
 ```
 
 ## Files

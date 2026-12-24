@@ -81,4 +81,14 @@ describe("Thinking", () => {
         render(Subject, { props: { label: "T", "data-testid": "th", children: textSnippet("x") } });
         expect(screen.getByTestId("th")).toBeTruthy();
     });
+
+    test("an unavailable disclosure announces and prevents activation on the summary", () => {
+        const { container } = render(Subject, {
+            props: { label: "Notes", children: textSnippet("Text"), "aria-disabled": true },
+        });
+        const summary = container.querySelector("summary")!;
+        expect(summary.getAttribute("aria-disabled")).toBe("true");
+        summary.click();
+        expect(root(container).open).toBe(false);
+    });
 });

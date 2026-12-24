@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const ch = assessment.data.childhoodHistory;
   const yesNo = [
@@ -39,6 +39,7 @@
   {#if ch.childhoodSymptoms === 'yes'}
     <Field label="Describe your childhood symptoms" inputId="childhoodSymptomsDetails">
       <TextAreaInput
+        autoResize
         id="childhoodSymptomsDetails"
         label="Childhood symptoms details"
         rows={3}
@@ -80,6 +81,7 @@
   {#if ch.behaviouralReports === 'yes'}
     <Field label="Describe the behavioural reports" inputId="behaviouralReportsDetails">
       <TextAreaInput
+        autoResize
         id="behaviouralReportsDetails"
         label="Behavioural reports details"
         rows={3}

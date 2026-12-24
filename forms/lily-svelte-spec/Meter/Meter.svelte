@@ -1,4 +1,6 @@
 <script lang="ts">
+    import { resolveLabel } from "../Label/resolve-label";
+    import { warnMissingName } from "../dev-warning";
     import type { SvelteHTMLElements } from "svelte/elements";
     // Meter component
     //
@@ -71,6 +73,15 @@
         SvelteHTMLElements["meter"],
         "value" | "min" | "max" | "low" | "high" | "optimum" | "label"
     > = $props();
+
+    $effect(() =>
+        warnMissingName(
+            "Meter",
+            label?.trim(),
+            restProps["aria-label"]?.trim(),
+            restProps["aria-labelledby"]?.trim(),
+        ),
+    );
 </script>
 
 <!-- Meter.svelte -->
@@ -82,6 +93,6 @@
     {low}
     {high}
     {optimum}
-    aria-label={label}
-    {...restProps}>{value}</meter
+    {...restProps}
+    aria-label={resolveLabel(label, restProps["aria-label"])}>{value}</meter
 >

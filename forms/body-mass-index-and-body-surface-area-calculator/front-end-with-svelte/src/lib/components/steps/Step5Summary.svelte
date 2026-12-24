@@ -2,9 +2,9 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateBmiBsa } from '#lib/engine/bmi-bsa-grader.js';
   import { bmiCategoryColor, bmiCategoryLabel, formatBmi, formatBsa } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const r = assessment.data.results;
@@ -45,6 +45,7 @@
 
   <Field label="Clinical note" inputId="results-clinicalNote">
     <TextAreaInput
+      autoResize
       id="results-clinicalNote"
       label="Clinical note"
       rows={4}

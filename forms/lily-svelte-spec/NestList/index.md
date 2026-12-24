@@ -13,25 +13,50 @@ NestList is one level of a nest navigation, as an ordered list. Holds the rows o
 ## Props
 
 - `label`: string (optional) -- accessible name of this level
-- `children`: slot (required) -- the rows
+- `children`: Snippet (required) -- the rows
 - `...restProps`: unknown -- additional attributes spread onto the `<ol>`
 
 ## Usage
 
-```html
-<NestNav label="Departments">
+The opener’s `aria-controls` follows the list ID, including changes after mount. Removing the list clears that reference. Omit `id` to let the navigation generate one.
+
+```svelte
+<script lang="ts">
+  import NestNav from "../NestNav/NestNav.svelte";
+  import NestButton from "../NestButton/NestButton.svelte";
+  import NestBackButton from "../NestBackButton/NestBackButton.svelte";
+  import NestList from "./NestList.svelte";
+  import NestListItem from "../NestListItem/NestListItem.svelte";
+  let path = $state<string[]>([]);
+  const id = $props.id();
+  let revised = $state(false);
+</script>
+
+<label
+  ><input
+    type="checkbox"
+    bind:checked={revised}
+  /> Use the updated list ID</label
+>
+<NestNav
+  label="Departments"
+  bind:path
+>
   <NestList>
-    <NestListItem><a href="/gift-cards">Gift cards</a></NestListItem>
-    <NestListItem value="electronics">
-      <NestButton>Electronics</NestButton>
-      <NestList label="Electronics">
+    <NestListItem><a href="/gifts">Gifts</a></NestListItem>
+    <NestListItem value="books">
+      <NestButton>Books</NestButton>
+      <NestList
+        label="Books"
+        id={revised ? `${id}-updated` : `${id}-books`}
+      >
         <NestListItem><NestBackButton>All departments</NestBackButton></NestListItem>
-        <NestListItem><a href="/electronics">All electronics</a></NestListItem>
-        <NestListItem><a href="/electronics/cameras">Cameras</a></NestListItem>
+        <NestListItem><a href="/books/fiction">Fiction</a></NestListItem>
       </NestList>
     </NestListItem>
   </NestList>
 </NestNav>
+<output>{path.join(" / ") || "Home"}</output>
 ```
 
 ## Keyboard Interactions

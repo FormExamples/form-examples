@@ -1,7 +1,7 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
   import { store } from '#lib/stores/assessment.svelte.js';
@@ -50,6 +50,7 @@
   <h3 class="step-subhead">Anaesthetic concerns / problems</h3>
   <Field label="Anaesthetic concerns / problems" class="field-span-2">
     <TextAreaInput
+      autoResize
       label="Anaesthetic concerns / problems"
       rows={3}
       bind:value={p.anaestheticConcerns}

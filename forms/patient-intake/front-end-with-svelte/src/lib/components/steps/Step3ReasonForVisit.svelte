@@ -1,7 +1,7 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
   import { assessment } from '#lib/stores/assessment.svelte.js';
@@ -13,6 +13,7 @@
   <p class="hint">Please describe why you are visiting today</p>
   <Field label="Primary Reason for Visit" inputId="primaryReason">
     <TextAreaInput
+      autoResize
       id="primaryReason"
       label="Primary Reason for Visit"
       placeholder="Please describe your main reason for visiting"
@@ -52,6 +53,7 @@
 
   <Field label="Additional Details" inputId="additionalDetails">
     <TextAreaInput
+      autoResize
       id="additionalDetails"
       label="Additional Details"
       placeholder="Any other information you'd like to share"

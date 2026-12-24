@@ -1,4 +1,6 @@
 <script lang="ts">
+    import { resolveLabel } from "../Label/resolve-label";
+    import { untrack } from "svelte";
     import type { SvelteHTMLElements } from "svelte/elements";
     // EmojiCharacterRadioInput component
     //
@@ -13,7 +15,7 @@
     //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
     //   name — string, optional. Radio group name for mutual exclusion.
     //   value — string, optional. The value representing this radio option.
-    //   checked — boolean, default false. Whether this radio button is selected.
+    //   checked — boolean, default false. Whether the option is selected. Reset restores the initial choice.
     //   disabled — boolean, default false. Whether the radio button is disabled.
     //   ...restProps — additional HTML attributes spread onto the <input>.
     //
@@ -74,17 +76,22 @@
         SvelteHTMLElements["input"],
         "label" | "name" | "value" | "checked" | "disabled"
     > = $props();
+
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
+
+    const initialChecked = untrack(() => checked);
 </script>
 
 <!-- EmojiCharacterRadioInput.svelte -->
 <input
     class={["emoji-character-radio-input", className]}
-    type="radio"
-    aria-label={label || undefined}
     {name}
     {value}
     data-value={value}
     {checked}
+    defaultChecked={initialChecked}
     {disabled}
     {...restProps}
+    type="radio"
+    aria-label={accessibleLabel}
 />

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const d = assessment.data.psychologicalAssessment;
@@ -109,6 +109,7 @@
     {#if d.coercionConcerns === 'yes'}
       <Field label="Coercion details" inputId="coercionDetails">
         <TextAreaInput
+          autoResize
           id="coercionDetails"
           label="Coercion details"
           rows={2}
@@ -137,6 +138,7 @@
     {#if d.ambivalence === 'yes'}
       <Field label="Ambivalence details" inputId="ambivalenceDetails">
         <TextAreaInput
+          autoResize
           id="ambivalenceDetails"
           label="Ambivalence details"
           rows={2}
@@ -179,6 +181,7 @@
     {#if d.previousPsychologicalIssues === 'yes'}
       <Field label="Psychological issue details" inputId="psychologicalIssueDetails">
         <TextAreaInput
+          autoResize
           id="psychologicalIssueDetails"
           label="Psychological issue details"
           rows={2}

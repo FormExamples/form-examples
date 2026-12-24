@@ -1,7 +1,7 @@
 <script lang="ts">
   import AllergyEntry from '#lib/components/ui/AllergyEntry.svelte';
 
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
 
   import { assessment } from '#lib/stores/assessment.svelte.js';
 </script>

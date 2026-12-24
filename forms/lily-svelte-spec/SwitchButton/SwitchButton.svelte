@@ -53,8 +53,11 @@
     //   - WAI-ARIA Switch Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/switch/
     //   - WAI-ARIA Switch Role: https://www.w3.org/TR/wai-aria-1.2/#switch
 
+    import { buttonActivation, buttonUnavailable } from "../Button/disabled-activation";
+    import { toggleActivation } from "../ToggleButton/activation";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack } from "svelte";
+    import { afterFormReset, formOwner } from "../after-form-reset";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -96,51 +99,42 @@
     // Form reset: put the switch back to the state it was given first, one tick after `reset` (once the browser has reset
     // the form), and not when the reset was cancelled. Only a switch with a name is a form field.
     let field = $state<HTMLInputElement>();
+    let stopReset: ReturnType<typeof afterFormReset> | undefined;
     const initialChecked = untrack(() => checked);
     $effect(() => {
-        const owner = field?.form;
+        const owner = formOwner(field, form);
         if (!owner) return;
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const onReset = (event: Event) => {
-            clearTimeout(timer);
-            timer = setTimeout(() => {
-                if (!event.defaultPrevented) checked = initialChecked;
-            }, 0);
-        };
-        owner.addEventListener("reset", onReset);
-        return () => {
-            clearTimeout(timer);
-            owner.removeEventListener("reset", onReset);
-        };
+        stopReset = afterFormReset(owner, () => {
+            checked = initialChecked;
+        });
+        return stopReset;
     });
 
-    function handleKeydown(event: KeyboardEvent) {
-        if (event.key === " " && !disabled) {
-            event.preventDefault();
-            checked = !checked;
-        }
-    }
+    const activation = toggleActivation(
+        () => restProps,
+        () => {
+            checked = !(stopReset?.takeReset() ? initialChecked : checked);
+        },
+    );
 </script>
 
 <!-- SwitchButton.svelte -->
 <button
     class={["switch-button", className]}
+    aria-label={label}
+    {disabled}
+    {...restProps}
     type="button"
     role="switch"
     aria-checked={checked}
-    aria-label={label}
-    {disabled}
-    onclick={() => {
-        if (!disabled) checked = !checked;
-    }}
-    onkeydown={handleKeydown}
-    {...restProps}
+    {...activation}
+    {...buttonActivation(restProps, disabled)}
     >{#if name}<input
             bind:this={field}
             type="hidden"
             {name}
             {value}
             {form}
-            disabled={!checked || disabled}
+            disabled={!checked || buttonUnavailable(restProps, disabled)}
         />{/if}</button
 >

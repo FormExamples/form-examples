@@ -4,14 +4,14 @@ A `<form>` wrapper for inline editing. Renders only when `editing` is `true`, su
 
 ## What it is
 
-`InlineEditForm` is a headless form wrapper that appears only while `editing` is `true` and exits edit mode automatically on submit or cancel. It calls `event.preventDefault()` on submit so the consumer can handle saves without a page navigation. Escape toggles `editing` back to `false` and invokes `oncancel`.
+`InlineEditForm` is a headless form wrapper that appears only while `editing` is `true` and exits edit mode on cancel or, by default, on submit. It calls `event.preventDefault()` on submit so the consumer can handle saves without a page navigation. Escape toggles `editing` back to `false` and invokes `oncancel`.
 
 ## What it does
 
 - Conditionally renders a `<form>` only when `editing` is `true`.
 - Applies `aria-label` for the accessible name and `tabindex="-1"` for programmatic focus.
-- Intercepts submit: prevents default, sets `editing = false`, then calls `onsubmit`.
-- Intercepts Escape: sets `editing = false`, then calls `oncancel`.
+- Prevents navigation and calls `onsubmit`. Set `closeOnSubmit={false}` to keep the form open.
+- Escape sets `editing = false` and calls `oncancel`. Composition and keys cancelled by a nested widget or your `onkeydown` handler leave the form open.
 
 ## When to use it
 
@@ -47,7 +47,10 @@ Bind `editing` and handle `onsubmit`. Place any inputs and action buttons inside
   bind:editing
   onsubmit={save}
 >
-  <input name="name" />
+  <input
+    aria-label="Name"
+    name="name"
+  />
   <button type="submit">Save</button>
 </InlineEditForm>
 ```
@@ -70,6 +73,17 @@ Bind `editing` and handle `onsubmit`. Place any inputs and action buttons inside
 ### 1. Basic inline edit form
 
 ```svelte
+<script lang="ts">
+  import InlineEditForm from "./InlineEditForm.svelte";
+  let editing = $state(true);
+  let result = $state("");
+  let name = $state("Alice");
+  function save(event: SubmitEvent & { currentTarget: HTMLFormElement }) {
+    name = String(new FormData(event.currentTarget).get("name"));
+    result = name;
+  }
+</script>
+
 <InlineEditForm
   label="Edit profile"
   bind:editing
@@ -81,11 +95,32 @@ Bind `editing` and handle `onsubmit`. Place any inputs and action buttons inside
   />
   <button type="submit">Save</button>
 </InlineEditForm>
+
+<p role="status">{result}</p>
+{#if !editing}<button
+    type="button"
+    onclick={() => (editing = true)}>Edit</button
+  >{/if}
 ```
 
 ### 2. With explicit Cancel button and `oncancel`
 
 ```svelte
+<script lang="ts">
+  import InlineEditForm from "./InlineEditForm.svelte";
+  let editing = $state(true);
+  let result = $state("");
+  let title = $state("Proposal");
+  function rename(event: SubmitEvent & { currentTarget: HTMLFormElement }) {
+    title = String(new FormData(event.currentTarget).get("title"));
+    result = title;
+  }
+  function revert() {
+    editing = false;
+    result = title;
+  }
+</script>
+
 <InlineEditForm
   label="Rename item"
   bind:editing
@@ -99,9 +134,15 @@ Bind `editing` and handle `onsubmit`. Place any inputs and action buttons inside
   <button type="submit">OK</button>
   <button
     type="button"
-    onclick={() => (editing = false)}>Cancel</button
+    onclick={revert}>Cancel</button
   >
 </InlineEditForm>
+
+<p role="status">{result}</p>
+{#if !editing}<button
+    type="button"
+    onclick={() => (editing = true)}>Edit</button
+  >{/if}
 ```
 
 ### 3. Inline toggle pattern
@@ -124,7 +165,7 @@ Bind `editing` and handle `onsubmit`. Place any inputs and action buttons inside
   label="Edit name"
   bind:editing
   onsubmit={(e) => {
-    name = new FormData(e.target).get("name") as string;
+    name = new FormData(e.currentTarget).get("name") as string;
   }}
 >
   <input
@@ -138,30 +179,69 @@ Bind `editing` and handle `onsubmit`. Place any inputs and action buttons inside
 ### 4. Multiple fields
 
 ```svelte
+<script lang="ts">
+  import InlineEditForm from "./InlineEditForm.svelte";
+  let editing = $state(true);
+  let result = $state("");
+  function save(event: SubmitEvent & { currentTarget: HTMLFormElement }) {
+    result = Array.from(new FormData(event.currentTarget).values()).join(", ");
+  }
+</script>
+
 <InlineEditForm
   label="Address"
   bind:editing
   onsubmit={save}
 >
-  <input name="street" />
-  <input name="city" />
-  <input name="postcode" />
+  <input
+    aria-label="Street"
+    name="street"
+  />
+  <input
+    aria-label="City"
+    name="city"
+  />
+  <input
+    aria-label="Postcode"
+    name="postcode"
+  />
   <button type="submit">Save</button>
 </InlineEditForm>
+
+<p role="status">{result}</p>
+{#if !editing}<button
+    type="button"
+    onclick={() => (editing = true)}>Edit</button
+  >{/if}
 ```
 
 ### 5. Escape cancels
 
 ```svelte
+<script lang="ts">
+  import InlineEditForm from "./InlineEditForm.svelte";
+  let editing = $state(true);
+  let result = $state("");
+</script>
+
 <InlineEditForm
   label="Edit"
   bind:editing
-  oncancel={() => console.log("cancelled")}
+  oncancel={() => (result = "Cancelled")}
 >
-  <input name="title" />
+  <input
+    aria-label="Title"
+    name="title"
+  />
   <button type="submit">Save</button>
 </InlineEditForm>
 <!-- Pressing Escape sets editing=false and calls oncancel. -->
+
+<p role="status">{result}</p>
+{#if !editing}<button
+    type="button"
+    onclick={() => (editing = true)}>Edit</button
+  >{/if}
 ```
 
 ## Accessibility

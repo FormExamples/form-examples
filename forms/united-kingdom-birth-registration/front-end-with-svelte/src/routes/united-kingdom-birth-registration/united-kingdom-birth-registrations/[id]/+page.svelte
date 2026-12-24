@@ -7,10 +7,10 @@
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleRegistrations } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1Child from '#lib/components/steps/Step1Child.svelte';
   import Step2Mother from '#lib/components/steps/Step2Mother.svelte';
@@ -92,7 +92,7 @@
 
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
-  <Form label="United Kingdom Birth Registration" onsubmit={submit}>
+  <Form novalidate label="United Kingdom Birth Registration" onsubmit={submit}>
     <Step1Child />
     <Step2Mother />
     <Step3Parentage />

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { authorization } from '#lib/stores/authorization.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
@@ -48,6 +48,7 @@
       inputId="signer-representativeAuthorityDescription"
     >
       <TextAreaInput
+        autoResize
         id="signer-representativeAuthorityDescription"
         label="Representative authority description"
         rows={2}

@@ -4,7 +4,7 @@
     satisfactionQuestions,
     likertResponseOptions
   } from '#lib/engine/satisfaction-questions.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import type { LikertScore } from '#lib/engine/types.js';
@@ -43,6 +43,7 @@
 
   <Field label="Additional Comments" inputId="comments">
     <TextAreaInput
+      autoResize
       id="comments"
       label="Additional Comments"
       placeholder="Please share any additional feedback about your experience..."

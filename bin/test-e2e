@@ -92,7 +92,7 @@ if [ "$do_svelte" -eq 1 ]; then
             i=$((i + 1)); sleep 1
         done
         if ! BASE_URL="http://127.0.0.1:4173" SLUG="$slug" \
-            sh -c 'cd e2e && pnpm exec playwright test svelte-smoke'; then
+            sh -c 'cd e2e && pnpm exec playwright test svelte-smoke svelte-record-list'; then
             echo "::error::$slug: svelte-smoke test failed" >&2
             svelte_fail=1
             svelte_failed_forms="$svelte_failed_forms $slug"

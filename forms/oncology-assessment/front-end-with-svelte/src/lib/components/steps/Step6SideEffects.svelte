@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const se = assessment.data.sideEffects;
@@ -28,6 +28,7 @@
   {#if se.neuropathy === '2' || se.neuropathy === '3' || se.neuropathy === '4'}
     <Field label="Neuropathy details" inputId="neuropathyDetails">
       <TextAreaInput
+        autoResize
         id="neuropathyDetails"
         label="Neuropathy details"
         rows={2}
@@ -61,6 +62,7 @@
   {#if se.skinReactions === '2' || se.skinReactions === '3' || se.skinReactions === '4'}
     <Field label="Skin reaction details" inputId="skinReactionDetails">
       <TextAreaInput
+        autoResize
         id="skinReactionDetails"
         label="Skin reaction details"
         rows={2}
@@ -146,6 +148,7 @@
   {#if se.organToxicityGrade === '2' || se.organToxicityGrade === '3' || se.organToxicityGrade === '4'}
     <Field label="Organ toxicity details" inputId="organToxicityDetails">
       <TextAreaInput
+        autoResize
         id="organToxicityDetails"
         label="Organ toxicity details"
         rows={2}

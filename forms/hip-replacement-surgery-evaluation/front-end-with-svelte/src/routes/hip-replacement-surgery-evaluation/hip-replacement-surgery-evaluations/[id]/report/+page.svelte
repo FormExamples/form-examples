@@ -4,7 +4,7 @@
   // fired-rule audit trail, the safety flags, and the management plan. Safety
   // flags are printed whether or not the clinician overrode the candidacy.
   import { page } from '$app/state';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { Button, Panel } from '@lilydesignsystem/svelte-headless';
   import { OHS_ITEMS } from '#lib/config/ohs-items.js';
   import { CANDIDACY_LABELS, ohsCategoryText, ohsTotalText } from '#lib/engine/grader.js';

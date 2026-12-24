@@ -24,6 +24,7 @@
       <input
         type="text"
         {placeholder}
+        aria-label={`${addLabel.replace(/^Add /, '')} ${i + 1}`}
         bind:value={items[i]}
         class="flex-1 rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
       />

@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import {
     CheckboxGroup,
     CheckboxInput,
@@ -24,6 +24,7 @@
     description="e.g. HPO terms, presentation, examination findings."
   >
     <TextAreaInput
+      autoResize
       id="clinicalDetails"
       aria-describedby="clinicalDetails-desc"
       label="Clinical details / phenotype"
@@ -48,6 +49,7 @@
     description="Pedigree summary; inheritance pattern informs eligibility."
   >
     <TextAreaInput
+      autoResize
       id="familyHistory"
       aria-describedby="familyHistory-desc"
       label="Family history"

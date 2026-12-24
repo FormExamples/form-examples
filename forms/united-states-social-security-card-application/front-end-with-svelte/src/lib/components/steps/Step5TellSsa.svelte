@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { OPTIONS } from '#lib/engine/utils.js';
 
   const v = assessment.data.tellSsa;
@@ -42,6 +42,7 @@
   <p class="hint">The funeral home usually reports it, or call 1-800-772-1213.</p>
   <Field label="Preparer note" inputId="tellSsa-preparerNote">
     <TextAreaInput
+      autoResize
       id="tellSsa-preparerNote"
       label="Preparer note"
       rows={3}

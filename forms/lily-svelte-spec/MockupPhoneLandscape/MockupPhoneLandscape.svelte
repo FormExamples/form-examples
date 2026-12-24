@@ -17,7 +17,7 @@
     //   <MockupPhoneLandscape label="The dashboard on a phone"><img src="screen.png" alt="" /></MockupPhoneLandscape>
     //
     // Keyboard:
-    //   - None -- not interactive; any interactive children handle their own keys
+    //   - None. This is a static preview.
     //
     // Accessibility:
     //   - role="img" makes the whole frame one image whose name is `label`; its descendants are presentational, so interactive content inside is not reachable by assistive technology
@@ -33,6 +33,7 @@
     //   - WAI-ARIA img role: https://www.w3.org/TR/wai-aria-1.2/#img
 
     import type { SvelteHTMLElements } from "svelte/elements";
+    import { resolveLabel } from "../Label/resolve-label";
     import type { Snippet } from "svelte";
 
     let {
@@ -50,8 +51,8 @@
 <div
     class={["mockup-phone-landscape", className]}
     role="img"
-    aria-label={label}
     {...restProps}
+    aria-label={resolveLabel(label, restProps["aria-label"])}
 >
     {@render children?.()}
 </div>

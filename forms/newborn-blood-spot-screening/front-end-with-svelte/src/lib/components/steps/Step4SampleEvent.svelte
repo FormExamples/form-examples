@@ -1,10 +1,10 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { computeAgeAtSampleDays } from '#lib/engine/bloodspot-rules.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const s = assessment.data.sampleEvent;
   const age = $derived(computeAgeAtSampleDays(assessment.data.babyId.dateOfBirth, s.sampleDate));
@@ -57,6 +57,7 @@
 
   <Field label="Sample notes" inputId="sampleEvent-sampleNotes">
     <TextAreaInput
+      autoResize
       id="sampleEvent-sampleNotes"
       label="Sample notes"
       rows={3}

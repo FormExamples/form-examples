@@ -150,6 +150,34 @@ Wrap navigation content in `NavigationMenu`, pass a descriptive `label`, and inc
 </style>
 ```
 
+### Changing the overflow label
+
+Set `moreLabel` in the language of the page. When it changes, the menu measures the available space again. If the label is blank, all links stay in the main list until the button has a name.
+
+```svelte
+<script lang="ts">
+  import NavigationMenu from "./NavigationMenu.svelte";
+  let detailed = $state(false);
+</script>
+
+<label
+  ><input
+    type="checkbox"
+    bind:checked={detailed}
+  /> Use a longer label</label
+>
+<NavigationMenu
+  label="Library"
+  overflow
+  moreLabel={detailed ? "More collections" : "More"}
+>
+  <li><a href="/books">Books</a></li>
+  <li><a href="/music">Music</a></li>
+  <li><a href="/films">Films</a></li>
+  <li><a href="/periodicals">Periodicals</a></li>
+</NavigationMenu>
+```
+
 ## Accessibility
 
 - `<nav>` implicitly has `role="navigation"`, making it a navigation landmark.

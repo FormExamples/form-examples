@@ -3,7 +3,7 @@
   import { calculateCapriniGrade } from '#lib/engine/caprini-grader.js';
   import { pointsColor } from '#lib/engine/utils.js';
   import type { YesNo } from '#lib/engine/types.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 

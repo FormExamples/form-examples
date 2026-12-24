@@ -1,6 +1,6 @@
 <script lang="ts">
   import { store } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import YesCheckbox from './YesCheckbox.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -32,6 +32,7 @@
   />
   <Field label="Comments" inputId="step-5-comments">
     <TextAreaInput
+      autoResize
       id="step-5-comments"
       label="Comments"
       rows={3}

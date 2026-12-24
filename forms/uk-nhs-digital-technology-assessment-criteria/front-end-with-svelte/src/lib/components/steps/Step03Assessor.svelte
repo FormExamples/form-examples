@@ -1,9 +1,9 @@
 <script lang="ts">
   import { store } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 </script>
 
 <Fieldset legend="Step 3 — Assessor and assessment">
@@ -76,6 +76,7 @@
     </Field>
     <Field label="Assessor notes" class="field-span-2">
       <TextAreaInput
+        autoResize
         label="Assessor notes"
         rows={3}
         bind:value={store.data.assessment.assessorNotes}

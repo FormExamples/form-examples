@@ -71,6 +71,41 @@ for (const [name, Subject, cls] of [
     ["Popup", Popup, "popup"],
 ] as const) {
     describe(`${name} with the Popover API`, () => {
+        test("a nested toggle does not change this panel or notify its consumer", () => {
+            const ontoggle = vi.fn();
+            const { container } = render(Subject, {
+                props: { label: "Info", open: true, ontoggle, children: body() },
+            });
+            const panel = container.querySelector("div." + cls)!;
+            panel
+                .querySelector("p")!
+                .dispatchEvent(
+                    Object.assign(new Event("toggle", { bubbles: true }), { newState: "closed" }),
+                );
+            flushSync();
+            expect(hidePopover).not.toHaveBeenCalled();
+            expect(ontoggle).not.toHaveBeenCalled();
+            fireToggle(panel, "closed");
+            flushSync();
+            expect(ontoggle).toHaveBeenCalledOnce();
+            expect(hidePopover).toHaveBeenCalledOnce();
+        });
+
+        test("forwarded attributes preserve automatic dismissal and a nonblank name", () => {
+            const { container } = render(Subject, {
+                props: {
+                    label: "Info",
+                    open: true,
+                    "aria-label": " ",
+                    popover: "manual",
+                    children: body(),
+                },
+            });
+            const panel = container.querySelector("div." + cls)!;
+            expect(panel.getAttribute("popover")).toBe("auto");
+            expect(panel.getAttribute("aria-label")).toBe("Info");
+        });
+
         test("renders popover=auto and opens with showPopover, never with hidden", () => {
             const { container } = render(Subject, {
                 props: { label: "Info", open: true, children: body() },

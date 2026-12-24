@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""bin/svelte-semantic-text-contrast — write errors and successes in colours that can be read.
+
+bin/svelte-semantic-text-contrast [--check] --all|<slug>...
+
+Lily's --color-error, --color-success and --color-warning are fill colours: as text on the
+page they have as little as 1.8:1 contrast, where WCAG AA asks for 4.5:1. In each
+front-end-with-svelte/src/app.css, this uses the colours Lily's themes give for text,
+--lily-error-text and --lily-success-text, for text, borders and the step list's badges, and
+gives the badges a mark that shows in a dark theme. Hints are 75% of the reading colour, not
+62%, which was too pale in 22 of the 74 themes. The Svelte counterpart of
+bin/html-error-message-contrast-fix. --check is the CI drift detector.
+"""
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+FORMS = Path(__file__).resolve().parent.parent / "forms"
+
+
+def readable(name):
+    return f"color-mix(in oklch, var(--color-{name}) 22%, var(--color-base-content))"
+
+
+TOKENS = f"""  --color-danger: var(--lily-error-text, {readable('error')});
+  --color-success-text: var(--lily-success-text, {readable('success')});
+  --color-warning-text: {readable('warning')};
+"""
+UTILITIES = """
+/* Tailwind's text-error and its like use a fill colour, too pale for text. */
+.text-error,
+.hover\\:text-error:hover {
+  color: var(--color-danger);
+}
+.text-success {
+  color: var(--color-success-text);
+}
+.text-warning {
+  color: var(--color-warning-text);
+}
+"""
+
+
+def fix(css):
+    css = css.replace("  --color-danger: var(--color-error);\n", TOKENS)
+    css = css.replace("--color-muted: color-mix(in oklab, var(--color-base-content) 62%", "--color-muted: color-mix(in oklab, var(--color-base-content) 75%")
+    css = re.sub(r"((?<![\w-])(?:border-)?color: )var\(--color-(success|warning)\)", r"\1var(--color-\2-text)", css)
+    css = re.sub(
+        r"(\.step-list-item\[data-status='(?:finished|error)'\]::before \{\n  background: var\(--color-)(?:success|danger)(\);\n  color: )white;",
+        lambda m: m[1] + ("danger" if "error" in m[0] else "success-text") + m[2] + "var(--color-surface);",
+        css,
+    )
+    return css if ".hover\\:text-error:hover" in css else css.rstrip("\n") + "\n" + UTILITIES
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("slugs", nargs="*")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    if not args.all and not args.slugs:
+        parser.error("name forms, or pass --all")
+    slugs = args.slugs or sorted(p.parent.name for p in FORMS.glob("*/front-end-with-svelte"))
+    found = []
+    for slug in slugs:
+        path = FORMS / slug / "front-end-with-svelte/src/app.css"
+        css = path.read_text()
+        if fix(css) != css:
+            found.append(slug)
+            if not args.check:
+                path.write_text(fix(css))
+    print("\n".join(found[:40] if args.check else []))
+    print(f"svelte-semantic-text-contrast: {len(found)} {'left' if args.check else 'changed'} in {len(slugs)} form(s)")
+    return 1 if args.check and found else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -47,6 +47,7 @@
     //   - WAI-ARIA Radio Group Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/radiobutton/
     //   - WAI-ARIA Authoring Practices - Radio Group: https://www.w3.org/WAI/ARIA/apg/patterns/radio/
 
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
@@ -63,15 +64,16 @@
         children: Snippet;
     } & Omit<SvelteHTMLElements["fieldset"], "label" | "children"> = $props();
 
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
+
     // A <legend> written inside names the fieldset too (tasks.md P85-T24).
     let element: HTMLFieldSetElement | undefined = $state();
 
     $effect(() =>
         warnMissingName(
             "RadioGroup",
-            label,
-            restProps["aria-label"],
-            restProps["aria-labelledby"],
+            accessibleLabel,
+            restProps["aria-labelledby"]?.trim(),
             element?.querySelector(":scope > legend")?.textContent?.trim(),
         ),
     );
@@ -82,8 +84,8 @@
     bind:this={element}
     class={["radio-group", className]}
     role="radiogroup"
-    aria-label={label || undefined}
     {...restProps}
+    aria-label={accessibleLabel}
 >
     {@render children?.()}
 </fieldset>

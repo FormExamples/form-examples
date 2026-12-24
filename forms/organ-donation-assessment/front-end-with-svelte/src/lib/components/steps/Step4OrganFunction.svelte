@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const d = assessment.data.organFunction;
@@ -43,6 +43,7 @@
   </Field>
   <Field label="Kidney notes" inputId="kidneyNotes">
     <TextAreaInput
+      autoResize
       id="kidneyNotes"
       label="Kidney notes"
       rows={2}
@@ -73,6 +74,7 @@
   </Field>
   <Field label="Liver notes" inputId="liverNotes">
     <TextAreaInput
+      autoResize
       id="liverNotes"
       label="Liver notes"
       rows={2}
@@ -103,6 +105,7 @@
   </div>
   <Field label="Cardiac notes" inputId="cardiacNotes">
     <TextAreaInput
+      autoResize
       id="cardiacNotes"
       label="Cardiac notes"
       rows={2}
@@ -133,6 +136,7 @@
   </div>
   <Field label="Pulmonary notes" inputId="pulmonaryNotes">
     <TextAreaInput
+      autoResize
       id="pulmonaryNotes"
       label="Pulmonary notes"
       rows={2}
@@ -159,6 +163,7 @@
   </div>
   <Field label="Pancreatic notes" inputId="pancreaticNotes">
     <TextAreaInput
+      autoResize
       id="pancreaticNotes"
       label="Pancreatic notes"
       rows={2}
@@ -186,6 +191,7 @@
   {#if d.severeOrganFailure === 'yes'}
     <Field label="Severe organ failure details" inputId="severeOrganFailureDetails">
       <TextAreaInput
+        autoResize
         id="severeOrganFailureDetails"
         label="Severe organ failure details"
         rows={2}

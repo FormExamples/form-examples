@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const v = assessment.data.vaccinationHistory;
   const yesNo = [
@@ -93,6 +93,7 @@
     </Field>
     <Field label="Reaction details" inputId="reactionDetails">
       <TextAreaInput
+        autoResize
         id="reactionDetails"
         label="Reaction details"
         rows={2}
@@ -120,6 +121,7 @@
   {#if v.immunocompromised === 'yes'}
     <Field label="Immunocompromise details" inputId="immunoDetails">
       <TextAreaInput
+        autoResize
         id="immunoDetails"
         label="Immunocompromise details"
         rows={2}

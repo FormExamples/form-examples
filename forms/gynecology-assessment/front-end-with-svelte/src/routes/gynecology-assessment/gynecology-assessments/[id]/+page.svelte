@@ -10,8 +10,8 @@
 
   import { Button, Form } from '@lilydesignsystem/svelte-headless';
   import Progress from '#lib/components/ui/Progress.svelte';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
   import ErrorSummary from '#lib/components/ui/ErrorSummary.svelte';
 
   import Step1Demographics from '#lib/components/steps/Step1Demographics.svelte';

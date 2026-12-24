@@ -7,7 +7,7 @@
     timepointTotalText,
     trendLabel
   } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -28,6 +28,7 @@
     inputId="summary-resuscitationMeasures"
   >
     <TextAreaInput
+      autoResize
       id="summary-resuscitationMeasures"
       aria-describedby="summary-resuscitationMeasures-desc"
       label="Resuscitation measures given"
@@ -58,6 +59,7 @@
 
   <Field label="Clinical note" inputId="summary-clinicianNote">
     <TextAreaInput
+      autoResize
       id="summary-clinicianNote"
       label="Clinical note"
       rows={4}

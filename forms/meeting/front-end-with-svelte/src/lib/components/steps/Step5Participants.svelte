@@ -1,6 +1,6 @@
 <script lang="ts">
   import { meeting } from '#lib/stores/meeting.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import type { Participant } from '#lib/engine/types.js';
 
   const d = meeting.data;

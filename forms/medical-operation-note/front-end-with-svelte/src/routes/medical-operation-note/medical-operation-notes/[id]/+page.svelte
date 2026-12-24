@@ -5,10 +5,10 @@
   import { STEPS } from '#lib/config/steps.js';
   import { sampleOperationNotes } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1 from '#lib/steps/Step1Identification.svelte';
   import Step2 from '#lib/steps/Step2PatientIdentification.svelte';
@@ -101,6 +101,7 @@
       <StepListItem
         status={s.status}
         current={s.number === store.currentStep}
+        aria-current={s.number === store.currentStep ? 'step' : undefined}
         onclick={() => gotoStep(s.number)}
       >
         {s.short}
@@ -120,7 +121,7 @@
     </div>
   {/if}
 
-  <Form label="Medical operation note" onsubmit={submit}>
+  <Form novalidate label="Medical operation note" onsubmit={submit}>
     <div id="form-sections">
       {#each stepComponents as StepComponent, i (i)}
         <section

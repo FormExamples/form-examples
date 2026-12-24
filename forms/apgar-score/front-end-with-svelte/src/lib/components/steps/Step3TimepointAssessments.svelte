@@ -3,10 +3,10 @@
   import { calculateApgarGrade } from '#lib/engine/apgar-grader.js';
   import { SIGNS } from '#lib/engine/apgar-rules.js';
   import { bandColor, timepointBandText, timepointTotalText } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   // Grade the whole assessment reactively so each timepoint shows a live total.

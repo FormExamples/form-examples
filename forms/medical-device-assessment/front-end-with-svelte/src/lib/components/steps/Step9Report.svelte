@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { STEPS } from '#lib/config/steps.js';
   import { classLabel } from '#lib/engine/utils.js';
   import { assessment } from '#lib/stores/assessment.svelte.js';

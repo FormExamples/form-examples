@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const x = assessment.data.dx;
 </script>
@@ -12,11 +12,18 @@
   <p class="hint">The root cause, its scope, and whether it is confirmed.</p>
 
   <Field label="Root cause" inputId="dxRootCause">
-    <TextAreaInput id="dxRootCause" label="Root cause" rows={3} bind:value={x.dxRootCause} />
+    <TextAreaInput
+      autoResize
+      id="dxRootCause"
+      label="Root cause"
+      rows={3}
+      bind:value={x.dxRootCause}
+    />
   </Field>
 
   <Field label="Contributing causes" inputId="dxContributingCauses">
     <TextAreaInput
+      autoResize
       id="dxContributingCauses"
       label="Contributing causes"
       rows={3}

@@ -44,6 +44,7 @@
     // References:
     //   - WAI-ARIA group: https://www.w3.org/TR/wai-aria-1.2/#group
 
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -64,14 +65,16 @@
         /** The input element */
         children: Snippet;
     } & Omit<SvelteHTMLElements["div"], "label" | "prefix" | "suffix" | "children"> = $props();
+
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
 </script>
 
 <!-- InputGroup.svelte -->
 <div
     class={["input-group", className]}
     role="group"
-    aria-label={label}
     {...restProps}
+    aria-label={accessibleLabel}
 >
     {#if prefix}
         <span class="input-group-prefix">{@render prefix()}</span>

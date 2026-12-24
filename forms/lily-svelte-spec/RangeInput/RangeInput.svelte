@@ -52,6 +52,10 @@
     //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
     //   - MDN input type="range": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range
 
+    import { resolveLabel } from "../Label/resolve-label";
+    import { rangeLimits, nativeRangeValue } from "./range-value";
+    import { untrack } from "svelte";
+    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
@@ -82,15 +86,28 @@
         "label" | "value" | "min" | "max" | "step" | "disabled"
     > = $props();
 
+    const limits = $derived(rangeLimits(min, max));
+
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
+
+    // Svelte delivers defaultValue on a deferred reset. Read the live range
+    // in the binding setter so an intervening edit or native clamp wins.
+    const initialValue = untrack(() => value);
+
     // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
     let element: HTMLInputElement | undefined = $state();
+
+    $effect(() => {
+        void step;
+        const current = nativeRangeValue(element!, value, limits.min, limits.max);
+        if (current !== value) value = current;
+    });
 
     $effect(() =>
         warnMissingName(
             "RangeInput",
-            label,
-            restProps["aria-label"],
-            restProps["aria-labelledby"],
+            accessibleLabel,
+            restProps["aria-labelledby"]?.trim(),
             element?.labels?.length,
         ),
     );
@@ -100,12 +117,14 @@
 <input
     class={["range-input", className]}
     bind:this={element}
-    type="range"
-    aria-label={label || undefined}
-    bind:value
-    {min}
-    {max}
+    bind:value={() => value, (next) => (value = element?.valueAsNumber ?? next)}
+    min={limits.min}
+    max={limits.max}
     {step}
     {disabled}
+    defaultValue={initialValue}
     {...restProps}
+    type="range"
+    aria-label={accessibleLabel}
+    {@attach inputReset(restProps.form, (field) => (value = field.valueAsNumber))}
 />

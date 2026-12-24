@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/svelte";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
 import { tick } from "svelte";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import Subject from "./SwitchButton.svelte";
 
@@ -126,4 +126,79 @@ describe("SwitchButton", () => {
         render(Subject, { props: { label: "Reminders" } });
         expect(screen.getByRole("switch").querySelector("input")).toBeNull();
     });
+
+    test("an aria-disabled switch keeps its checked state without submitting until enabled", async () => {
+        const form = document.createElement("form");
+        document.body.append(form);
+        try {
+            const { rerender } = render(Subject, {
+                target: form,
+                props: { label: "Updates", name: "updates", checked: true, "aria-disabled": true },
+            });
+            const control = screen.getByRole("switch");
+            await fireEvent.click(control);
+            expect(control.getAttribute("aria-checked")).toBe("true");
+            expect(new FormData(form).has("updates")).toBe(false);
+            await rerender({ "aria-disabled": false });
+            expect(new FormData(form).get("updates")).toBe("on");
+        } finally {
+            form.remove();
+        }
+    });
+
+    test("a forwarded type, role or checked state cannot override the switch or submit the form", async () => {
+        const form = document.createElement("form");
+        document.body.appendChild(form);
+        const submit = vi.fn((event: Event) => event.preventDefault());
+        form.addEventListener("submit", submit);
+        try {
+            render(Subject, {
+                target: form,
+                props: {
+                    label: "Notify",
+                    name: "notify",
+                    type: "submit",
+                    role: "button",
+                    "aria-checked": true,
+                },
+            });
+            const control = screen.getByRole("switch");
+            expect(control.getAttribute("aria-checked")).toBe("false");
+            expect(new FormData(form).has("notify")).toBe(false);
+            await fireEvent.click(control);
+            expect(submit).not.toHaveBeenCalled();
+            expect(control.getAttribute("aria-checked")).toBe("true");
+            expect(new FormData(form).get("notify")).toBe("on");
+        } finally {
+            form.remove();
+        }
+    });
+});
+
+test("a toggle in the reset task starts from the restored state and survives the timer", async () => {
+    const form = document.createElement("form");
+    document.body.append(form);
+    render(Subject, { target: form, props: { label: "Reminders", name: "r" } });
+    const sw = form.querySelector("button")!;
+    const settle = async () => {
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        await tick();
+    };
+    try {
+        sw.click();
+        await settle();
+        expect(sw.getAttribute("aria-checked")).toBe("true");
+        form.reset();
+        form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+        form.reset();
+        sw.click();
+        await settle();
+        expect(sw.getAttribute("aria-checked")).toBe("true");
+        expect(new FormData(form).get("r")).toBe("on");
+        form.reset();
+        await settle();
+        expect(new FormData(form).get("r")).toBeNull();
+    } finally {
+        form.remove();
+    }
 });

@@ -176,6 +176,21 @@ describe("WheelPicker", () => {
         );
     });
 
+    it("an arrow after reset moves from the initial value and survives deferred restoration", async () => {
+        const form = document.body.appendChild(document.createElement("form"));
+        const onChange = vi.fn();
+        render(WheelPicker, {
+            target: form,
+            props: { label: "Month", options: months, value: "2", name: "month", onChange },
+        });
+        await fireEvent.keyDown(list(), { key: "Home" });
+        form.reset();
+        await fireEvent.keyDown(list(), { key: "ArrowDown" });
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(selected()).toBe("March");
+        form.remove();
+    });
+
     it("form reset puts the picker back to its first value and reports it", async () => {
         const form = document.body.appendChild(document.createElement("form"));
         const onChange = vi.fn();
@@ -398,5 +413,21 @@ describe("WheelPicker names (tasks.md P85-T24)", () => {
         render(WheelPicker, { props: { "aria-labelledby": "x", options: months } });
         expect(warn.mock.calls.flat().join(" ")).toContain("has no accessible name");
         warn.mockRestore();
+    });
+
+    it("a selection made after external form reset wins over the deferred restore", async () => {
+        const form = document.body.appendChild(document.createElement("form"));
+        form.id = "month-form";
+        try {
+            make({ form: form.id, name: "month" });
+            await fireEvent.click(screen.getByRole("option", { name: "March" }));
+            form.reset();
+            await fireEvent.click(screen.getByRole("option", { name: "May" }));
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            expect(new FormData(form).get("month")).toBe("5");
+            expect(selected()).toBe("May");
+        } finally {
+            form.remove();
+        }
     });
 });

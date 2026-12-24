@@ -48,17 +48,18 @@ A headless Svelte 5 component that renders a single native `<button>` element. B
 <script lang="ts">
   import IconButton from "./IconButton.svelte";
 
-  function close() {
-    /* … */
-  }
+  let visible = $state(true);
 </script>
 
-<IconButton
-  label="Close dialog"
-  onclick={close}
->
-  <span aria-hidden="true">×</span>
-</IconButton>
+{#if visible}
+  <p>Draft saved.</p>
+  <IconButton
+    label="Dismiss message"
+    onclick={() => (visible = false)}
+  >
+    <span aria-hidden="true">×</span>
+  </IconButton>
+{/if}
 ```
 
 ### Toggle button
@@ -81,10 +82,11 @@ A headless Svelte 5 component that renders a single native `<button>` element. B
 
 ## Accessibility
 
+- Use `disabled` to remove the button from the tab order or `aria-disabled="true"` to keep it focusable. Both prevent activation, including clicks on nested content.
+
 - `aria-label` is required and is the entire accessible name; the visual icon is decorative.
 - Mark inner icon content with `aria-hidden="true"` so screen readers do not announce it.
 - `aria-pressed` is rendered only when the `pressed` prop is provided.
-- Native disabled prevents activation; ensure focus behavior matches your design system.
 - Keyboard: **Tab** focuses, **Enter** and **Space** activate.
 
 ## Related components

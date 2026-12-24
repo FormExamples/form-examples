@@ -1,8 +1,8 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { Panel, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { OPTIONS } from '#lib/config/options.js';
   import { CANDIDACY_LABELS, oksCategoryText, oksTotalText } from '#lib/engine/grader.js';
   import { evaluationStore } from '#lib/stores/evaluation.svelte.js';
@@ -85,6 +85,7 @@
   </Field>
   <Field label="Clinician notes" inputId="summary-clinicianNotes">
     <TextAreaInput
+      autoResize
       id="summary-clinicianNotes"
       label="Clinician notes"
       rows={3}

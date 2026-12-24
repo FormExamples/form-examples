@@ -1,10 +1,10 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { CheckboxGroup, CheckboxInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { request } from '#lib/stores/request.svelte.js';
 
   const d = request.data;

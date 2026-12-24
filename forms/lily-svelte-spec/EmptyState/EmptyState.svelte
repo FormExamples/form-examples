@@ -20,6 +20,7 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no icon, no hardcoded strings
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -34,14 +35,16 @@
         /** Heading, text and action supplied by the consumer. */
         children?: Snippet;
     } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
+    const named = $derived(accessibleLabel || restProps["aria-labelledby"]?.trim());
 </script>
 
 <!-- EmptyState.svelte -->
 <div
     class={["empty-state", className]}
-    role={label ? "group" : undefined}
-    aria-label={label}
+    role={named ? "group" : undefined}
     {...restProps}
+    aria-label={accessibleLabel}
 >
     {@render children?.()}
 </div>

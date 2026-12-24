@@ -2,9 +2,9 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateCssrsGrade } from '#lib/engine/cssrs-grader.js';
   import { ideationLevelLabel } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 
   const ide = assessment.data.ideation;

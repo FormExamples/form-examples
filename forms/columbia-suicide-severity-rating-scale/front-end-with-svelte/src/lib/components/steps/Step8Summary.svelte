@@ -7,7 +7,7 @@
     riskTierColor,
     ideationLevelLabel
   } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -43,6 +43,7 @@
 
   <Field label="Clinical note" inputId="summary-clinicalNote">
     <TextAreaInput
+      autoResize
       id="summary-clinicalNote"
       label="Clinical note"
       rows={4}

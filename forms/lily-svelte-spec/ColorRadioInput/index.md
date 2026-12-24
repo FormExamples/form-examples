@@ -15,7 +15,7 @@ A headless bare `<input type="radio">` for one choice of a colour swatch, withou
 - Applies `aria-label` as the accessible name: the colour's name in words, so the choice never rests on colour alone (WCAG 1.4.1).
 - Sets `data-color` and `--color-radio-input-color` from `color`, which is also the default `value`.
 - Supports `name`, `value`, `checked`, and `disabled` via native attributes.
-- Forwards any other attributes (e.g. `bind:group`, event handlers) onto the `<input>`.
+- Forwards native input attributes and events such as `onchange`.
 
 ## When to use it
 
@@ -24,23 +24,14 @@ A headless bare `<input type="radio">` for one choice of a colour swatch, withou
 
 ## When not to use it
 
-- For a labeled radio with a visible text label — wrap a native `<input type="radio">` inside a `<label>` element, or use a different component.
 - For multi-select — use a checkbox, `CheckboxInput`, or `CheckboxGroup`.
 - For a toggle — use `SwitchButton`.
-
-## How to use it
-
-Import and place inside a `ColorRadioGroup`. Use the same `name` across radios to make them mutually exclusive.
-
-```svelte
-import ColorRadioInput from './ColorRadioInput.svelte';
-```
 
 ## Props
 
 - `class` (`className`): string, default `""`. CSS class appended to `color-radio-input`.
 - `color`: string, required. The CSS colour, exposed as `data-color` and `--color-radio-input-color`.
-- `label`: string, required. Accessible name via `aria-label`.
+- `label`: string, optional with a visible label. Accessible name via `aria-label`.
 - `name`: string, optional. Radio group name for mutual exclusion.
 - `value`: string, optional, default the colour. The value representing this option.
 - `checked`: boolean, default `false`. Whether this radio is selected.
@@ -49,90 +40,42 @@ import ColorRadioInput from './ColorRadioInput.svelte';
 
 ## Usage
 
-### Single radio input
-
-```svelte
-<script lang="ts">
-  import ColorRadioInput from "./ColorRadioInput.svelte";
-</script>
-
-<ColorRadioInput
-  label="Blue"
-  color="#005eb8"
-  name="colour"
-  value="blue"
-/>
-```
-
-### Group of radios inside a ColorRadioGroup
+Give the options a shared `name` and distinct values. A native form reset restores the initial `checked` option. Set `defaultChecked` to override the reset choice. The browser submits the selected value with the form.
 
 ```svelte
 <script lang="ts">
   import ColorRadioGroup from "../ColorRadioGroup/ColorRadioGroup.svelte";
   import ColorRadioInput from "./ColorRadioInput.svelte";
+  const options = [
+    { value: "#005eb8", label: "Blue" },
+    { value: "#007f3b", label: "Green" },
+    { value: "#702082", label: "Purple" },
+  ];
 </script>
 
-<ColorRadioGroup label="Colour">
-  <ColorRadioInput
-    label="Blue"
-    color="#005eb8"
-    name="colour"
-    value="blue"
-    checked
-  />
-  <ColorRadioInput
-    label="Green"
-    color="#007f3b"
-    name="colour"
-    value="green"
-  />
-  <ColorRadioInput
-    label="Red"
-    color="#d5281b"
-    name="colour"
-    value="red"
-  />
-</ColorRadioGroup>
+<form>
+  <ColorRadioGroup>
+    <legend>Cover colour</legend>
+    {#each options as option (option.value)}
+      <label>
+        <ColorRadioInput
+          name="cover"
+          color={option.value}
+          checked={option.value === "#007f3b"}
+        />
+        {option.label}
+      </label>
+    {/each}
+  </ColorRadioGroup>
+  <button type="reset">Reset</button>
+</form>
 ```
 
-### Bind a group to state
-
-```svelte
-<script lang="ts">
-  import ColorRadioGroup from "../ColorRadioGroup/ColorRadioGroup.svelte";
-  import ColorRadioInput from "./ColorRadioInput.svelte";
-
-  let colour = $state("blue");
-</script>
-
-<ColorRadioGroup label="Colour">
-  <ColorRadioInput
-    label="Blue"
-    color="#005eb8"
-    name="colour"
-    value="blue"
-    bind:group={colour}
-  />
-  <ColorRadioInput
-    label="Green"
-    color="#007f3b"
-    name="colour"
-    value="green"
-    bind:group={colour}
-  />
-  <ColorRadioInput
-    label="Red"
-    color="#d5281b"
-    name="colour"
-    value="red"
-    bind:group={colour}
-  />
-</ColorRadioGroup>
-```
+To drive the selection from parent state, pass `checked={choice === option.value}` and `onchange={() => (choice = option.value)}`. If you keep a separate `choice`, synchronise it when the form resets. Native reset does not fire a change event.
 
 ## Accessibility
 
-- `aria-label` provides the accessible name since no visible `<label>` is rendered.
+- Give every option a visible label when possible. Use `label` to supply an accessible name when a visible label is unavailable.
 - Native `<input type="radio">` provides `role="radio"`, focus management, and Arrow-key selection when grouped by `name`.
 - WCAG 2.2 AAA: consumer CSS must provide a visible focus indicator.
 

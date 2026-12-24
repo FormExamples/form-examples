@@ -10,7 +10,7 @@
     // Props:
     //   className — string, optional. CSS class name.
     //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
-    //   value — string, default "". Bindable selected theme; supports bind:value.
+    //   value — string, bindable. Omit to use the native option selection.
     //   children — Snippet, required. ThemeSelectOption elements representing available themes.
     //   ...restProps — additional HTML attributes spread onto the <select>.
     //
@@ -49,12 +49,14 @@
     //   - WCAG 1.4.12 Text Spacing: https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html
 
     import type { SvelteHTMLElements } from "svelte/elements";
-    import type { Snippet } from "svelte";
+    import { untrack, type Snippet } from "svelte";
+    import { resolveLabel } from "../Label/resolve-label";
+    import { syncIsolatedReset } from "../Form/isolated-reset";
 
     let {
         class: className = "",
         label,
-        value = $bindable(""),
+        value = $bindable(),
         children,
         ...restProps
     }: {
@@ -65,14 +67,27 @@
         /** ThemeSelectOption elements. */
         children: Snippet;
     } & Omit<SvelteHTMLElements["select"], "label" | "value" | "children"> = $props();
+
+    let element = $state<HTMLSelectElement>();
+    // Leave the options' selected attributes alone when the consumer omits value.
+    const singleSelection = { multiple: false };
+    const defaults = untrack(() => (value === undefined ? {} : { defaultValue: value }));
+
+    $effect(() => {
+        return syncIsolatedReset(element!, (field) => (value = field.value), restProps.form)
+            ?.destroy;
+    });
 </script>
 
 <!-- ThemeSelect.svelte -->
 <select
     class={["theme-select", className]}
-    aria-label={label || undefined}
+    bind:this={element}
     bind:value
+    {...defaults}
     {...restProps}
+    {...singleSelection}
+    aria-label={resolveLabel(label, restProps["aria-label"])}
 >
     {@render children?.()}
 </select>

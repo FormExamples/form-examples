@@ -2,6 +2,8 @@
 
 A headless password input with an optional show/hide toggle button. The wrapper `<div>` contains an `<input>` whose `type` dynamically switches between `"password"` and `"text"`, plus a toggle button with `aria-pressed` state.
 
+The password is hidden again when you remove the toggle, set `disabled`, or reset the native form. A form reset also clears the input and its binding. Cancelling the reset preserves the value and visibility. Keep the toggle label stable so that `aria-pressed` communicates whether the password is visible.
+
 ## What it is
 
 - Component: `PasswordInputOrTextInputDiv`
@@ -32,22 +34,19 @@ A headless password input with an optional show/hide toggle button. The wrapper 
 
 ## How to use it
 
-Import and bind a string `value`. Customize the toggle label for localization.
-
-```svelte
-import PasswordInputOrTextInputDiv from './PasswordInputOrTextInputDiv.svelte';
-```
+Bind a string `value` and provide localized text for both `label` and `toggleLabel`.
 
 ## Props
 
 - `class` (`className`): string, default `""`. CSS class appended to `password-input-or-text-input-div`.
-- `label`: string, required. Accessible name for the password input (on the `<input>`, via `aria-label`).
+- `label` supplies the accessible name via `aria-label` when there is no visible label.
+- `inputId` links the input to a visible `<label for>`. Use `labelledBy` to reference other visible text. When these props and `label` are absent, the input uses the wrapper’s `aria-label` or `aria-labelledby`.
 - `value`: string, default `""`. Bindable.
 - `showToggle`: boolean, default `true`. Whether to render the show/hide button.
-- `toggleLabel`: string, default `"Show password"`. Accessible label for the toggle button (also its visible text).
+- `toggleLabel`: string, required. Accessible label for the toggle button (also its visible text).
 - `required`: boolean, default `false`.
 - `disabled`: boolean, default `false`.
-- `...restProps`: spread onto the wrapper `<div>`, not the `<input>`.
+- `aria-describedby`, `aria-invalid` and `aria-errormessage` apply to the control. Other HTML attributes go to the wrapper.
 
 ## Usage
 
@@ -62,6 +61,7 @@ import PasswordInputOrTextInputDiv from './PasswordInputOrTextInputDiv.svelte';
 
 <PasswordInputOrTextInputDiv
   label="Password"
+  toggleLabel="Show password"
   bind:value={password}
 />
 ```
@@ -77,6 +77,7 @@ import PasswordInputOrTextInputDiv from './PasswordInputOrTextInputDiv.svelte';
 
 <PasswordInputOrTextInputDiv
   label="Password"
+  toggleLabel="Show password"
   bind:value={password}
   showToggle={false}
 />
@@ -109,11 +110,13 @@ import PasswordInputOrTextInputDiv from './PasswordInputOrTextInputDiv.svelte';
 
 <PasswordInputOrTextInputDiv
   label="Password"
+  toggleLabel="Show password"
   bind:value={password}
   required
 />
 <PasswordInputOrTextInputDiv
   label="Password"
+  toggleLabel="Show password"
   value="••••••••"
   disabled
 />
@@ -134,6 +137,7 @@ import PasswordInputOrTextInputDiv from './PasswordInputOrTextInputDiv.svelte';
 <form onsubmit={signIn}>
   <PasswordInputOrTextInputDiv
     label="Password"
+    toggleLabel="Show password"
     bind:value={password}
     required
   />

@@ -46,6 +46,10 @@
     //   - MDN input type="range": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range
 
     import type { SvelteHTMLElements } from "svelte/elements";
+    import { resetEdits } from "../Form/isolated-reset";
+    import { formOwner } from "../after-form-reset";
+    import { rangeLimits, nativeRangeValue } from "../RangeInput/range-value";
+    import { untrack } from "svelte";
     import { warnMissingName, warnMissingProp } from "../dev-warning";
 
     let {
@@ -104,11 +108,11 @@
         | "onchange"
     > = $props();
 
+    const limits = $derived(rangeLimits(min, max));
+
     // The values a form reset returns to.
-    // svelte-ignore state_referenced_locally
-    const initialMinimum = minimum;
-    // svelte-ignore state_referenced_locally
-    const initialMaximum = maximum;
+    const initialMinimum = untrack(() => Math.min(minimum, maximum));
+    const initialMaximum = untrack(() => maximum);
 
     let lower: HTMLInputElement | undefined = $state();
     let upper: HTMLInputElement | undefined = $state();
@@ -124,38 +128,53 @@
         warnMissingName("RangeFieldset maximum", maximumLabel);
     });
 
+    // Programmatic changes and new limits can move the thumbs without input events.
+    $effect(() => {
+        void step;
+        const high = nativeRangeValue(upper!, maximum, limits.min, limits.max);
+        const low = nativeRangeValue(lower!, minimum, limits.min, high);
+        if (minimum !== low) minimum = low;
+        if (maximum !== high) maximum = high;
+    });
+
+    const edits = resetEdits<"lower" | "upper">();
+
+    // Native reset updates both inputs before our deferred callback. Read
+    // both values together so a move in that interval uses the restored pair.
+    function readThumbs() {
+        const low = lower!.valueAsNumber;
+        const high = upper!.valueAsNumber;
+        if (minimum === low && maximum === high) return;
+        minimum = low;
+        maximum = high;
+        onchange?.(low, high);
+    }
+
     function moveLower(event: Event) {
         const input = event.currentTarget as HTMLInputElement;
-        const value = Math.min(Number(input.value), maximum);
+        const value = Math.min(input.valueAsNumber, upper!.valueAsNumber);
         input.value = String(value);
-        if (value !== minimum) {
-            minimum = value;
-            onchange?.(minimum, maximum);
-        }
+        edits.record("lower");
+        readThumbs();
     }
 
     function moveUpper(event: Event) {
         const input = event.currentTarget as HTMLInputElement;
-        const value = Math.max(Number(input.value), minimum);
+        const value = Math.max(input.valueAsNumber, lower!.valueAsNumber);
         input.value = String(value);
-        if (value !== maximum) {
-            maximum = value;
-            onchange?.(minimum, maximum);
-        }
+        edits.record("upper");
+        readThumbs();
     }
 
-    // A form reset puts both thumbs back to their first values. The state is set, not read back from the inputs: by the next
-    // task the inputs show the state again, so reading them would keep the moved values.
+    // A fieldset's form attribute doesn't associate its descendants. Follow the
+    // lower input's native owner after both thumbs have received the new id.
     $effect(() => {
-        const form = lower?.form;
-        if (!form) return;
-        const restore = () =>
-            setTimeout(() => {
-                minimum = initialMinimum;
-                maximum = initialMaximum;
-            });
-        form.addEventListener("reset", restore);
-        return () => form.removeEventListener("reset", restore);
+        const owner = formOwner(lower, restProps.form ?? undefined);
+        if (!owner) return;
+        return edits.listen(owner, (changed) => {
+            if (!changed.has("lower")) minimum = initialMinimum;
+            if (!changed.has("upper")) maximum = initialMaximum;
+        });
     });
 </script>
 
@@ -170,12 +189,13 @@
         bind:this={lower}
         class="range-fieldset-minimum"
         type="range"
+        form={restProps.form}
         aria-label={minimumLabel}
         name={minimumName}
-        {min}
-        {max}
+        min={limits.min}
+        max={limits.max}
         {step}
-        value={minimum}
+        value={Math.min(minimum, maximum)}
         defaultValue={initialMinimum}
         oninput={moveLower}
     />
@@ -183,10 +203,11 @@
         bind:this={upper}
         class="range-fieldset-maximum"
         type="range"
+        form={restProps.form}
         aria-label={maximumLabel}
         name={maximumName}
-        {min}
-        {max}
+        min={limits.min}
+        max={limits.max}
         {step}
         value={maximum}
         defaultValue={initialMaximum}

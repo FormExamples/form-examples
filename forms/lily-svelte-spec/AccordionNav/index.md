@@ -113,6 +113,12 @@ Import `AccordionNav` from `./AccordionNav.svelte`. Always pass a `label`. Provi
 ### Multiple accordions on a page (distinct labels)
 
 ```svelte
+<script lang="ts">
+  import AccordionNav from "./AccordionNav.svelte";
+  import AccordionList from "../AccordionList/AccordionList.svelte";
+  import AccordionListItem from "../AccordionListItem/AccordionListItem.svelte";
+</script>
+
 <AccordionNav label="Shipping FAQ">
   <AccordionList>
     <AccordionListItem

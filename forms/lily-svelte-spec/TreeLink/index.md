@@ -6,14 +6,20 @@ One link in the tree.
 
 See [components/tree-link/index.md](../../../components/tree-link/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
 
-## Svelte usage
+## Usage
+
+Visible link text supplies the accessible name. Use `label` only if additional context helps, and include the visible text in that name.
 
 ```svelte
 <script lang="ts">
   import TreeLink from "./TreeLink.svelte";
 </script>
 
-<TreeLink />
+<TreeLink
+  href="#installation"
+  label="Installation guide">Installation</TreeLink
+>
+<TreeLink href="#configuration">Configuration</TreeLink>
 ```
 
 ## Files

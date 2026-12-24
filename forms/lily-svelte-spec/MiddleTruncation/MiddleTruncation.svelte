@@ -62,14 +62,28 @@
     let context: CanvasRenderingContext2D | null | undefined;
 
     function recalculate(): void {
-        const el = root!;
-        const width = el.clientWidth;
-        if (context === undefined) context = document.createElement("canvas").getContext("2d");
-        if (!context || width <= 0) {
+        const el = root;
+        if (!el || el.clientWidth <= 0) {
             shown = null;
             return;
         }
+
         const style = getComputedStyle(el);
+        // clientWidth includes padding, which is unavailable to the text.
+        const width =
+            el.clientWidth -
+            (parseFloat(style.paddingLeft) || 0) -
+            (parseFloat(style.paddingRight) || 0);
+        if (width <= 0) {
+            shown = null;
+            return;
+        }
+        if (context === undefined)
+            context = el.ownerDocument.createElement("canvas").getContext("2d");
+        if (!context) {
+            shown = null;
+            return;
+        }
         context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
         const ctx = context;
         const result = truncateMiddle(text, {
@@ -88,18 +102,22 @@
         recalculate();
     });
 
-    // Re-measure when the container resizes, at most once per animation frame.
+    // A web font can change text metrics without resizing the container.
     onMount(() => {
-        if (!root || typeof ResizeObserver === "undefined") return;
-        let frame = 0;
-        const observer = new ResizeObserver(() => {
-            cancelAnimationFrame(frame);
+        const fonts = root!.ownerDocument.fonts;
+        let frame: number | undefined;
+        function schedule() {
+            if (frame !== undefined) cancelAnimationFrame(frame);
             frame = requestAnimationFrame(recalculate);
-        });
-        observer.observe(root);
+        }
+        const observer =
+            typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : undefined;
+        observer?.observe(root!);
+        fonts?.addEventListener("loadingdone", schedule);
         return () => {
-            cancelAnimationFrame(frame);
-            observer.disconnect();
+            fonts?.removeEventListener("loadingdone", schedule);
+            if (frame !== undefined) cancelAnimationFrame(frame);
+            observer?.disconnect();
         };
     });
 </script>

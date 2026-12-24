@@ -1,4 +1,7 @@
 <script lang="ts">
+    import { resolveLabel } from "../Label/resolve-label";
+    import { untrack } from "svelte";
+    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     // ColorInput component
     //
@@ -58,15 +61,21 @@
         SvelteHTMLElements["input"],
         "value" | "label" | "disabled" | "name" | "id"
     > = $props();
+
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
+
+    const initialValue = untrack(() => value);
 </script>
 
 <input
     class={["color-input", className]}
-    type="color"
     bind:value
-    aria-label={label || undefined}
     {disabled}
     {name}
     {id}
+    defaultValue={initialValue}
     {...restProps}
+    type="color"
+    aria-label={accessibleLabel}
+    {@attach inputReset(restProps.form, (field) => (value = field.value))}
 />

@@ -1,15 +1,15 @@
-# DataTableTD
+# DataTableTH
 
 A column header cell within a `DataTable`. Renders a `<th scope="col">` element, intended to live inside a `DataTableRow` within `DataTableHead`.
 
 ## What it is
 
-DataTableTD outputs `<th class="data-table-th ..." scope="col">`, with optional `colspan` and `rowspan` attributes for header grouping.
+DataTableTH outputs `<th class="data-table-th ..." scope="col">`, with optional `colspan` and `rowspan` attributes for header grouping.
 
 ## What it does
 
 - Renders `<th>` with `scope="col"` by default.
-- Applies `colspan` / `rowspan` when set; omits when falsy.
+- Set `rowspan={0}` to span the remaining rows in the group. Use a positive `colspan` for a header over multiple columns.
 - Accepts an alternative `scope` (e.g. `"colgroup"`).
 - Renders header text via `children`.
 - Spreads `restProps` onto the `<th>`.
@@ -47,16 +47,16 @@ Place inside a `DataTableRow` within `DataTableHead`.
   import DataTableHead from "../DataTableHead/DataTableHead.svelte";
   import DataTableBody from "../DataTableBody/DataTableBody.svelte";
   import DataTableRow from "../DataTableRow/DataTableRow.svelte";
-  import DataTableTD from "./DataTableTD.svelte";
+  import DataTableTH from "./DataTableTH.svelte";
   import DataTableTD from "../DataTableTD/DataTableTD.svelte";
 </script>
 
 <DataTable label="Users">
   <DataTableHead>
     <DataTableRow>
-      <DataTableTD>Name</DataTableTD>
-      <DataTableTD>Email</DataTableTD>
-      <DataTableTD>Role</DataTableTD>
+      <DataTableTH>Name</DataTableTH>
+      <DataTableTH>Email</DataTableTH>
+      <DataTableTH>Role</DataTableTH>
     </DataTableRow>
   </DataTableHead>
   <DataTableBody>
@@ -74,22 +74,22 @@ Place inside a `DataTableRow` within `DataTableHead`.
   import DataTable from "../DataTable/DataTable.svelte";
   import DataTableHead from "../DataTableHead/DataTableHead.svelte";
   import DataTableRow from "../DataTableRow/DataTableRow.svelte";
-  import DataTableTD from "./DataTableTD.svelte";
+  import DataTableTH from "./DataTableTH.svelte";
 </script>
 
 <!-- Grouped header spanning multiple columns -->
 <DataTable label="Sales">
   <DataTableHead>
     <DataTableRow>
-      <DataTableTD rowspan={2}>Region</DataTableTD>
-      <DataTableTD
+      <DataTableTH rowspan={2}>Region</DataTableTH>
+      <DataTableTH
         colspan={2}
-        scope="colgroup">2025</DataTableTD
+        scope="colgroup">2025</DataTableTH
       >
     </DataTableRow>
     <DataTableRow>
-      <DataTableTD>Q1</DataTableTD>
-      <DataTableTD>Q2</DataTableTD>
+      <DataTableTH>Q1</DataTableTH>
+      <DataTableTH>Q2</DataTableTH>
     </DataTableRow>
   </DataTableHead>
 </DataTable>

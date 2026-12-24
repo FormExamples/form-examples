@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -52,6 +52,7 @@
   {#if d.hasMalignancy === 'yes'}
     <Field label="Malignancy details" inputId="malignancyDetails">
       <TextAreaInput
+        autoResize
         id="malignancyDetails"
         label="Malignancy details"
         rows={2}
@@ -97,6 +98,7 @@
     {#if d[cond.yn] === 'yes'}
       <Field label="Details" inputId={cond.det}>
         <TextAreaInput
+          autoResize
           id={cond.det}
           label="Details"
           rows={2}
@@ -126,6 +128,7 @@
   {#if d.hasActiveInfection === 'yes'}
     <Field label="Active infection details" inputId="activeInfectionDetails">
       <TextAreaInput
+        autoResize
         id="activeInfectionDetails"
         label="Active infection details"
         rows={2}
@@ -171,6 +174,7 @@
   {#if d.hasCjdRisk === 'yes'}
     <Field label="CJD risk details" inputId="cjdDetails">
       <TextAreaInput
+        autoResize
         id="cjdDetails"
         label="CJD risk details"
         rows={2}
@@ -199,6 +203,7 @@
 
   <Field label="Current medications" inputId="currentMedications">
     <TextAreaInput
+      autoResize
       id="currentMedications"
       label="Current medications"
       rows={3}
@@ -226,6 +231,7 @@
   {#if d.previousSurgery === 'yes'}
     <Field label="Surgery details" inputId="surgeryDetails">
       <TextAreaInput
+        autoResize
         id="surgeryDetails"
         label="Surgery details"
         rows={2}

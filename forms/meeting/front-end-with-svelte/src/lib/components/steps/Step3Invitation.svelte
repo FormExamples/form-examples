@@ -1,6 +1,6 @@
 <script lang="ts">
   import { meeting } from '#lib/stores/meeting.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
@@ -70,6 +70,7 @@
   </Field>
   <Field label="Joining instructions" inputId="joiningInstructions">
     <TextAreaInput
+      autoResize
       id="joiningInstructions"
       label="Joining instructions"
       rows={3}

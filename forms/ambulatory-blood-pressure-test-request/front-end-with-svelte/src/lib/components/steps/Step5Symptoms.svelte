@@ -1,6 +1,6 @@
 <script lang="ts">
   import { request } from '#lib/stores/request.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { CheckboxInput } from '@lilydesignsystem/svelte-headless';
 
   const d = $state(request.data.symptoms);

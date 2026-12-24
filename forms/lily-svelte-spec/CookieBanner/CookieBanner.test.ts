@@ -81,4 +81,40 @@ describe("CookieBanner", () => {
         const { container } = render(CookieBanner, { props: base });
         expect(container.querySelector(".cookie-banner-hide")).toBeNull();
     });
+
+    test("leaves focus at the destination chosen by onDecision", async () => {
+        const next = document.createElement("button");
+        document.body.append(next);
+        try {
+            render(CookieBanner, { props: { ...base, onDecision: () => next.focus() } });
+            const button = screen.getByRole("button", { name: base.acceptLabel });
+            button.focus();
+            await fireEvent.click(button);
+            expect(document.activeElement).toBe(next);
+        } finally {
+            next.remove();
+        }
+    });
+    test("ignores choices while hidden and after the first response", async () => {
+        const onDecision = vi.fn();
+        const { rerender } = render(CookieBanner, { props: { ...base, onDecision } });
+        const first = screen.getByRole("button", { name: base.acceptLabel });
+        const second = screen.getByRole("button", { name: base.rejectLabel });
+        await rerender({ hidden: true });
+        await fireEvent.click(second);
+        expect(onDecision).not.toHaveBeenCalled();
+        await rerender({ hidden: false });
+        await fireEvent.click(first);
+        await fireEvent.click(second);
+        expect(onDecision.mock.calls).toEqual([["accepted"]]);
+    });
+    test("a blank hide label never creates an unnamed button after consent", async () => {
+        const { rerender } = render(CookieBanner, {
+            props: { ...base, decision: "accepted", hideLabel: " " },
+        });
+        expect(screen.queryByRole("button")).toBeNull();
+        await rerender({ hideLabel: "Fermer" });
+        await fireEvent.click(screen.getByRole("button", { name: "Fermer" }));
+        expect(screen.queryByRole("region")).toBeNull();
+    });
 });

@@ -99,4 +99,19 @@ describe("CurrencyInput follows its parent (tasks.md P65-T5)", () => {
         flushSync();
         expect(input.value).toBe("10");
     });
+
+    test("a currency change revalidates a draft without rewriting typed digits", () => {
+        const { props, input, type } = setup("en-GB", "EUR");
+        type("2.50");
+        expect(props.value).toBe(2.5);
+        props.currencyCode = "JPY";
+        flushSync();
+        expect(input.getAttribute("data-amount-invalid")).toBe("decimals");
+        expect(input.value).toBe("2.50");
+        expect(props.value).toBeUndefined();
+        props.currencyCode = "EUR";
+        flushSync();
+        expect(input.hasAttribute("data-amount-invalid")).toBe(false);
+        expect(props.value).toBe(2.5);
+    });
 });

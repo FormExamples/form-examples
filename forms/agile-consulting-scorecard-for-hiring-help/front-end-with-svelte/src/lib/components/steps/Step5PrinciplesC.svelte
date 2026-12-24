@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import ChecklistField from '#lib/components/ChecklistField.svelte';
   import { assessment } from '#lib/stores/assessment.svelte.js';
 

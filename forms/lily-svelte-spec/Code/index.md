@@ -13,7 +13,7 @@ See [components/code/index.md](../../../components/code/index.md) for the full c
   import Code from "./Code.svelte";
 </script>
 
-<Code />
+<p>Use <Code>Array.isArray()</Code> to check the value.</p>
 ```
 
 ## Files

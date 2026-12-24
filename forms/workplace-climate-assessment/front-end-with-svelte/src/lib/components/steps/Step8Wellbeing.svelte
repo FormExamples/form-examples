@@ -3,7 +3,7 @@
   // 'wellbeing' domain, bound to the live store section.
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { DOMAINS, surveyItems } from '#lib/engine/rules.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import LikertItem from '#lib/components/ui/LikertItem.svelte';
   import type { LikertValue } from '#lib/engine/types.js';
 

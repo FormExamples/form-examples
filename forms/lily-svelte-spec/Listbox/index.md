@@ -4,13 +4,14 @@ Listbox is a headless Svelte 5 component that presents a list of selectable opti
 
 ## What it is
 
-An accessible list container that implements the WAI-ARIA listbox pattern. It observes keydown events on the container and uses the DOM `querySelectorAll("[role='option']")` to discover focusable options. Consumers are responsible for rendering option elements with `role="option"` and `tabindex="-1"`, and for managing selection state.
+An accessible list container that implements the WAI-ARIA listbox pattern. The list tracks its own options as groups and results change. Consumers are responsible for rendering option elements with `role="option"` and `tabindex="-1"`, and for managing selection state.
 
 ## What it does
 
 - Renders a `<div>` with `class="listbox"` plus any consumer-provided CSS class.
 - Applies `role="listbox"` and `aria-label` from the required `label` prop.
-- Binds an internal `listRef` to the DOM element so keyboard handling can enumerate options.
+- Hidden and inert options are skipped. Options inside a nested listbox belong to that list.
+- In active-descendant mode, supply an id for each option. If results are replaced, the list updates `aria-activedescendant` to the id at the active position and clears it when that position disappears.
 - Handles these keys (wrapping at boundaries):
   - `ArrowDown` — focus the next option, wrapping to the first.
   - `ArrowUp` — focus the previous option, wrapping to the last.
@@ -40,9 +41,16 @@ Render `Listbox` as a container, pass an accessible `label`, and include child e
 - `class` (string, optional) — consumer CSS class appended to the base `listbox` class.
 - `label` (string, required) — accessible name applied via `aria-label`.
 - `children` (Snippet, required) — option elements (should have `role="option"` and `tabindex="-1"`).
+- `navigation` defaults to `roving-focus`. Use `active-descendant` to keep focus on the list and move a virtual cursor.
+- `bind:activeIndex` tracks the option in document order, including hidden entries. The initial value `-1` means no active option.
+- `onActivate(index)` receives the original option index when Enter or Space activates the current item. Disabled options cannot be activated.
+- `typeahead` enables prefix matching, `clamp` stops at the ends, and `pageSize` sets the size of a page in active-descendant mode.
+- `onEscape` and `onTabOut` report Escape and Tab in active-descendant mode. Tab continues normally.
 - `...restProps` (unknown) — additional HTML attributes spread onto the `<div>`.
 
 ## Usage
+
+An `onkeydown` handler runs before built-in navigation. Call `event.preventDefault()` for the keys you handle. Other keys continue to the listbox.
 
 ### Basic listbox with multiple options and keyboard navigation
 
@@ -54,24 +62,28 @@ Render `Listbox` as a container, pass an accessible `label`, and include child e
 <Listbox label="Fruits">
   <div
     role="option"
-    tabindex="-1"
+    aria-selected="false"
+    tabindex="0"
   >
     Apple
   </div>
   <div
     role="option"
+    aria-selected="false"
     tabindex="-1"
   >
     Banana
   </div>
   <div
     role="option"
+    aria-selected="false"
     tabindex="-1"
   >
     Cherry
   </div>
   <div
     role="option"
+    aria-selected="false"
     tabindex="-1"
   >
     Durian
@@ -92,20 +104,15 @@ Users can move focus with ArrowDown/ArrowUp (wrapping) and jump to the first/las
 
 <Listbox label="Select a color">
   {#each colors as color}
-    <div
+    <button
+      type="button"
       role="option"
-      tabindex="-1"
+      tabindex={selected === color ? 0 : -1}
       aria-selected={selected === color}
       onclick={() => (selected = color)}
-      onkeydown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          selected = color;
-        }
-      }}
     >
       {color}
-    </div>
+    </button>
   {/each}
 </Listbox>
 <p>Selected: {selected}</p>
@@ -130,15 +137,16 @@ Users can move focus with ArrowDown/ArrowUp (wrapping) and jump to the first/las
   label="Choose fruits"
   aria-multiselectable="true"
 >
-  {#each fruits as fruit}
-    <div
+  {#each fruits as fruit, index}
+    <button
+      type="button"
       role="option"
-      tabindex="-1"
+      tabindex={index === 0 ? 0 : -1}
       aria-selected={chosen.has(fruit)}
       onclick={() => toggle(fruit)}
     >
       {fruit}
-    </div>
+    </button>
   {/each}
 </Listbox>
 ```
@@ -157,15 +165,16 @@ Users can move focus with ArrowDown/ArrowUp (wrapping) and jump to the first/las
 
 <Listbox label="Assign to person">
   {#each people as person}
-    <div
+    <button
+      type="button"
       role="option"
-      tabindex="-1"
+      tabindex={selectedId === person.id ? 0 : -1}
       aria-selected={selectedId === person.id}
       onclick={() => (selectedId = person.id)}
     >
       <strong>{person.name}</strong>
       <em>{person.role}</em>
-    </div>
+    </button>
   {/each}
 </Listbox>
 ```
@@ -185,18 +194,21 @@ Users can move focus with ArrowDown/ArrowUp (wrapping) and jump to the first/las
   <div
     bind:this={firstOption}
     role="option"
-    tabindex="-1"
+    aria-selected="false"
+    tabindex="0"
   >
     Option 1
   </div>
   <div
     role="option"
+    aria-selected="false"
     tabindex="-1"
   >
     Option 2
   </div>
   <div
     role="option"
+    aria-selected="false"
     tabindex="-1"
   >
     Option 3
@@ -208,7 +220,7 @@ Users can move focus with ArrowDown/ArrowUp (wrapping) and jump to the first/las
 
 - `role="listbox"` identifies the container as a listbox widget.
 - `aria-label` provides the accessible name.
-- Options must use `role="option"` and `tabindex="-1"` to participate in roving focus.
+- Use `role="option"` on each option. In roving focus mode, an explicit tab stop, the first selected option or the first available option becomes the entry point. Moving focus updates that tab stop without changing selection. Native disabled buttons are skipped.
 - Keyboard: ArrowDown/ArrowUp/Home/End (wrapping supported).
 - Consumers should set `aria-selected` on the currently-selected option(s).
 - Compliant with WAI-ARIA 1.2 Listbox Pattern and WCAG 2.2 AAA when focus indicators are provided.

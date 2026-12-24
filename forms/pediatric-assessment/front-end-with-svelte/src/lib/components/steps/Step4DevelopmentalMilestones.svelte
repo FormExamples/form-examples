@@ -1,10 +1,10 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { formatAge } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
 
   const m = assessment.data.developmentalMilestones;
   const dob = assessment.data.demographics.dateOfBirth;
@@ -83,6 +83,7 @@
     {#if m[d.key] === 'concern' || m[d.key] === 'fail'}
       <Field label="Notes" inputId={`${d.key}Notes`}>
         <TextAreaInput
+          autoResize
           id={`${d.key}Notes`}
           label={`${d.label} notes`}
           rows={2}

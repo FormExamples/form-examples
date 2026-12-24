@@ -84,16 +84,19 @@ Import `CalendarTableFoot` from `./CalendarTableFoot.svelte`. Place inside `Cale
 
 ```svelte
 <script lang="ts">
+  import CalendarTable from "../CalendarTable/CalendarTable.svelte";
   import CalendarTableFoot from "./CalendarTableFoot.svelte";
   import CalendarTableRow from "../CalendarTableRow/CalendarTableRow.svelte";
   import CalendarTableTD from "../CalendarTableTD/CalendarTableTD.svelte";
 </script>
 
-<CalendarTableFoot data-section="summary">
-  <CalendarTableRow>
-    <CalendarTableTD>Total: 31</CalendarTableTD>
-  </CalendarTableRow>
-</CalendarTableFoot>
+<CalendarTable label="January 2025">
+  <CalendarTableFoot data-section="summary">
+    <CalendarTableRow>
+      <CalendarTableTD>Total: 31</CalendarTableTD>
+    </CalendarTableRow>
+  </CalendarTableFoot>
+</CalendarTable>
 ```
 
 ### Conditional foot
@@ -125,15 +128,18 @@ Import `CalendarTableFoot` from `./CalendarTableFoot.svelte`. Place inside `Cale
 
 ```svelte
 <script lang="ts">
+  import CalendarTable from "../CalendarTable/CalendarTable.svelte";
   import CalendarTableFoot from "./CalendarTableFoot.svelte";
   import CalendarTableRow from "../CalendarTableRow/CalendarTableRow.svelte";
   import CalendarTableTD from "../CalendarTableTD/CalendarTableTD.svelte";
 </script>
 
-<CalendarTableFoot>
-  <CalendarTableRow><CalendarTableTD>Weekdays: 21</CalendarTableTD></CalendarTableRow>
-  <CalendarTableRow><CalendarTableTD>Weekends: 10</CalendarTableTD></CalendarTableRow>
-</CalendarTableFoot>
+<CalendarTable label="January 2025">
+  <CalendarTableFoot>
+    <CalendarTableRow><CalendarTableTD>Weekdays: 21</CalendarTableTD></CalendarTableRow>
+    <CalendarTableRow><CalendarTableTD>Weekends: 10</CalendarTableTD></CalendarTableRow>
+  </CalendarTableFoot>
+</CalendarTable>
 ```
 
 ## Accessibility

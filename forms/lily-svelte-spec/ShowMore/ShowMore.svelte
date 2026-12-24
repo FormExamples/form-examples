@@ -22,6 +22,7 @@
     //
     // Claude rules:
     //   - Headless: no inline style; the clamp is consumer CSS on [data-expanded="false"]
+    import { disclosureActivation } from "../Details/disclosure";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -67,7 +68,10 @@
         class="show-more-button"
         aria-expanded={expanded}
         aria-controls={contentId}
-        onclick={() => (expanded = !expanded)}
+        {...disclosureActivation(restProps["aria-disabled"])}
+        onclick={(event) => {
+            if (!event.defaultPrevented) expanded = !expanded;
+        }}
     >
         {expanded ? lessLabel : moreLabel}
     </button>

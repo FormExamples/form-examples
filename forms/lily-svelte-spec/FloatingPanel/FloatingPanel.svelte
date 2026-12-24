@@ -8,7 +8,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   open — boolean, default false. Whether the panel is visible.
+    //   open — boolean, default false. Whether the panel is visible. Bindable.
     //   label — string, required. Accessible name for the panel region via aria-label.
     //   children — Snippet, required. Panel content to render inside.
     //   ...restProps — additional HTML attributes spread onto the div.
@@ -48,22 +48,32 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
-    import { popoverState } from "../Popover/popover.js";
+    import { warnMissingName } from "../dev-warning";
+    import { popoverState, toggleOpened } from "../Popover/popover.js";
 
     let {
         class: className = "",
-        open = false,
+        open = $bindable(false),
         label,
+        ontoggle,
         children,
         ...restProps
     }: {
-        /** Whether the panel is visible. */
+        /** Whether the panel is visible. Bindable. */
         open?: boolean;
         /** Accessible name. */
         label: string;
         /** Panel content. */
         children: Snippet;
     } & Omit<SvelteHTMLElements["div"], "open" | "label" | "children"> = $props();
+    $effect(() =>
+        warnMissingName(
+            "FloatingPanel",
+            label,
+            restProps["aria-label"],
+            restProps["aria-labelledby"],
+        ),
+    );
 </script>
 
 <!-- FloatingPanel.svelte -->
@@ -72,6 +82,10 @@
     role="region"
     popover="manual"
     use:popoverState={open}
+    ontoggle={(event) => {
+        open = toggleOpened(event);
+        ontoggle?.(event);
+    }}
     aria-label={label}
     {...restProps}
 >

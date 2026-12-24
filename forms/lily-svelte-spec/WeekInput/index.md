@@ -13,6 +13,8 @@ A thin, unstyled wrapper around `<input type="week">`. The component owns no CSS
 - Passes through `required` and `disabled`.
 - Spreads any additional HTML attributes (such as `name`, `id`, `min`, `max`) onto the native element.
 
+A form reset restores the initial `value` and updates `bind:value`. Supply `defaultValue` to choose a different reset value. Cancelling the reset preserves edits.
+
 ## When to use it
 
 - Scheduling tools where data is organized by week (weekly planners, timesheets).
@@ -35,7 +37,7 @@ Import the component, bind `value`, and supply an accessible `label`. Wrap in `F
 | Prop       | Type      | Default | Description                                                             |
 | ---------- | --------- | ------- | ----------------------------------------------------------------------- |
 | `class`    | `string`  | `""`    | Additional CSS class appended to the base class name.                   |
-| `label`    | `string`  | —       | Required. Accessible name set on `aria-label`.                          |
+| `label`    | `string`  | —       | Optional with a visible label or `aria-labelledby`.                     |
 | `value`    | `string`  | `""`    | Bindable week value in `YYYY-Www` format. Supports `bind:value`.        |
 | `required` | `boolean` | `false` | Sets the native `required` attribute.                                   |
 | `disabled` | `boolean` | `false` | Sets the native `disabled` attribute.                                   |
@@ -86,11 +88,13 @@ Import the component, bind `value`, and supply an accessible `label`. Wrap in `F
   required
   {error}
 >
-  <WeekInput
-    label="Report week"
-    bind:value={reportWeek}
-    required
-  />
+  {#snippet children({ id, describedBy, invalid })}<WeekInput
+      {id}
+      aria-describedby={describedBy}
+      aria-invalid={invalid}
+      bind:value={reportWeek}
+      required
+    />{/snippet}
 </Field>
 ```
 

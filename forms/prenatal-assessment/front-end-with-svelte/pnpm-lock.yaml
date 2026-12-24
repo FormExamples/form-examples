@@ -24,6 +24,9 @@ importers:
       '@lilydesignsystem/svelte-picker-bar':
         specifier: ^0.13.0
         version: 0.13.0(@lilydesignsystem/svelte-headless@0.23.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)))(svelte@5.63.0(@typescript-eslint/types@8.77.0))
+      '@lilydesignsystem/svelte-record-editor':
+        specifier: ^0.3.0
+        version: 0.3.0(svelte@5.63.0(@typescript-eslint/types@8.77.0))
       '@lilydesignsystem/svelte-share-picker':
         specifier: ^0.4.0
         version: 0.4.0(@lilydesignsystem/svelte-headless@0.23.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)))(svelte@5.63.0(@typescript-eslint/types@8.77.0))
@@ -240,6 +243,12 @@ packages:
     engines: {node: '>=26'}
     peerDependencies:
       '@lilydesignsystem/svelte-headless': '>=0.4.0 <1.0.0'
+      svelte: ^5.29.0
+
+  '@lilydesignsystem/svelte-record-editor@0.3.0':
+    resolution: {integrity: sha512-gu4lqqLgEjBF4cffSDj2R3edW5PBZi8WW8+Sq5uYrA6RhNuofaOTezYYOPFoNTLE6qt/JlZ5hcUtooLGFOlwmA==}
+    engines: {node: '>=26'}
+    peerDependencies:
       svelte: ^5.29.0
 
   '@lilydesignsystem/svelte-search-picker@0.3.0':
@@ -1587,6 +1596,10 @@ snapshots:
       '@lilydesignsystem/svelte-text-size-picker': 0.5.0(@lilydesignsystem/svelte-headless@0.23.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)))(svelte@5.63.0(@typescript-eslint/types@8.77.0))
       '@lilydesignsystem/svelte-theme-picker': 0.7.0(@lilydesignsystem/svelte-headless@0.23.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)))(svelte@5.63.0(@typescript-eslint/types@8.77.0))
       '@lilydesignsystem/svelte-time-zone-picker': 0.4.0(@lilydesignsystem/svelte-headless@0.23.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)))(svelte@5.63.0(@typescript-eslint/types@8.77.0))
+      svelte: 5.63.0(@typescript-eslint/types@8.77.0)
+
+  '@lilydesignsystem/svelte-record-editor@0.3.0(svelte@5.63.0(@typescript-eslint/types@8.77.0))':
+    dependencies:
       svelte: 5.63.0(@typescript-eslint/types@8.77.0)
 
   '@lilydesignsystem/svelte-search-picker@0.3.0(@lilydesignsystem/svelte-headless@0.23.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)))(svelte@5.63.0(@typescript-eslint/types@8.77.0))':

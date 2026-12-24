@@ -34,7 +34,7 @@ Place one or more `DontListItem`s inside a `DontList`.
   import DontListItem from "./DontListItem.svelte";
 </script>
 
-<DontList>
+<DontList label="Avoid">
   <DontListItem>Use color alone to convey meaning</DontListItem>
 </DontList>
 ```
@@ -52,7 +52,12 @@ Place one or more `DontListItem`s inside a `DontList`.
 ### 1. Inside DontList
 
 ```svelte
-<DontList>
+<script lang="ts">
+  import DontListItem from "./DontListItem.svelte";
+  import DontList from "../DontList/DontList.svelte";
+</script>
+
+<DontList label="Avoid">
   <DontListItem>Skip alt text</DontListItem>
   <DontListItem>Use only color for meaning</DontListItem>
 </DontList>
@@ -61,10 +66,17 @@ Place one or more `DontListItem`s inside a `DontList`.
 ### 2. Side-by-side with DoListItem
 
 ```svelte
-<DoList>
+<script lang="ts">
+  import DontListItem from "./DontListItem.svelte";
+  import DoList from "../DoList/DoList.svelte";
+  import DoListItem from "../DoListItem/DoListItem.svelte";
+  import DontList from "../DontList/DontList.svelte";
+</script>
+
+<DoList label="Recommended">
   <DoListItem>Write clear error messages</DoListItem>
 </DoList>
-<DontList>
+<DontList label="Avoid">
   <DontListItem>Use technical jargon in errors</DontListItem>
 </DontList>
 ```
@@ -72,7 +84,12 @@ Place one or more `DontListItem`s inside a `DontList`.
 ### 3. Rich content
 
 ```svelte
-<DontList>
+<script lang="ts">
+  import DontListItem from "./DontListItem.svelte";
+  import DontList from "../DontList/DontList.svelte";
+</script>
+
+<DontList label="Avoid">
   <DontListItem>
     Do not override <code>outline</code> without a visible replacement
   </DontListItem>
@@ -82,6 +99,10 @@ Place one or more `DontListItem`s inside a `DontList`.
 ### 4. Inside a plain list
 
 ```svelte
+<script lang="ts">
+  import DontListItem from "./DontListItem.svelte";
+</script>
+
 <ul aria-label="Practices to avoid">
   <DontListItem>Use placeholders as labels</DontListItem>
   <DontListItem>Trap keyboard focus</DontListItem>
@@ -91,8 +112,15 @@ Place one or more `DontListItem`s inside a `DontList`.
 ### 5. Styled via data-recommendation
 
 ```svelte
-<DontListItem class="with-icon">Skip validation</DontListItem>
-<!-- CSS may target [data-recommendation="dont"]::before for a cross mark -->
+<script lang="ts">
+  import DontListItem from "./DontListItem.svelte";
+  import DontList from "../DontList/DontList.svelte";
+</script>
+
+<DontList label="Avoid">
+  <DontListItem class="with-icon">Skip validation</DontListItem>
+  <!-- CSS may target [data-recommendation="dont"]::before for a cross mark -->
+</DontList>
 ```
 
 ## Accessibility
@@ -103,7 +131,7 @@ Place one or more `DontListItem`s inside a `DontList`.
 
 ## Related components
 
-- `DontList` — the ordered-list container.
+- `DontList` — the unordered list container.
 - `DoList`, `DoListItem` — the paired recommendation list.
 - `CheckListItem`, `TaskListItem`, `SummaryListItem` — other list-item variants.
 

@@ -1,9 +1,9 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { resultStore } from '#lib/stores/result.svelte.js';
 
   const d = resultStore.data;
@@ -20,6 +20,7 @@
     description="The recognised grading category for the specimen type (e.g. negative / borderline / low-grade / high-grade dyskaryosis; Thy1–Thy5; C1–C5)."
   >
     <TextAreaInput
+      autoResize
       id="cytologyResultCategory"
       aria-describedby="cytologyResultCategory-desc"
       label="Cytology result category"
@@ -53,6 +54,7 @@
 
   <Field label="Microscopic description" inputId="microscopicDescription">
     <TextAreaInput
+      autoResize
       id="microscopicDescription"
       label="Microscopic description"
       rows={5}

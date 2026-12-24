@@ -77,7 +77,7 @@
         /** Whether the form is in edit mode. Bindable. */
         editing?: boolean;
         /** Called when form is submitted. */
-        onsubmit?: (event: SubmitEvent) => void;
+        onsubmit?: (event: SubmitEvent & { currentTarget: HTMLFormElement }) => void;
         /** Called when editing is cancelled. */
         oncancel?: () => void;
         /**
@@ -102,13 +102,16 @@
         ),
     );
 
-    function handleSubmit(event: SubmitEvent) {
+    function handleSubmit(event: SubmitEvent & { currentTarget: HTMLFormElement }) {
+        if (event.defaultPrevented) return;
         event.preventDefault();
         if (closeOnSubmit) editing = false;
         onsubmit?.(event);
     }
 
-    function handleKeydown(event: KeyboardEvent) {
+    function handleKeydown(event: KeyboardEvent & { currentTarget: HTMLFormElement }) {
+        restProps.onkeydown?.(event);
+        if (event.isComposing || event.keyCode === 229) return;
         if (event.key === "Escape" && !event.defaultPrevented) {
             event.preventDefault();
             editing = false;
@@ -124,8 +127,8 @@
         aria-label={label}
         tabindex="-1"
         onsubmit={handleSubmit}
-        onkeydown={handleKeydown}
         {...restProps}
+        onkeydown={handleKeydown}
     >
         {@render children?.()}
     </form>

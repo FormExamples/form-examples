@@ -1,11 +1,11 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { percentileCategory } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const g = assessment.data.growthNutrition;
   const yesNo = [
@@ -98,6 +98,7 @@
   {#if g.dietaryConcerns === 'yes'}
     <Field label="Please describe dietary concerns" inputId="dietConcernDetails">
       <TextAreaInput
+        autoResize
         id="dietConcernDetails"
         label="Dietary concerns"
         rows={3}

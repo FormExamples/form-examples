@@ -1,16 +1,16 @@
 # DontList
 
-An ordered list of discouraged practices to avoid, rendered as `<ol role="list">` with an accessible label. Paired with `DontListItem` or any `<li>` child content.
+An unordered list of discouraged practices to avoid, rendered as `<ul role="list">` with an accessible label. Paired with `DontListItem` or any `<li>` child content.
 
 ## What it is
 
-`DontList` is the container for a "Don't" guideline list used in design system documentation, style guides, and instructional content. The `role="list"` preserves list semantics even when consumer CSS removes default styling. The default `aria-label` is `"Don't"`, but can be overridden for any locale.
+`DontList` is the container for a "Don't" guideline list used in design system documentation, style guides, and instructional content. The `role="list"` preserves list semantics even when consumer CSS removes default styling. Supply the list label in the language of the page.
 
 ## What it does
 
-- Renders `<ol class="dont-list" role="list" aria-label={label}>`.
+- Renders `<ul class="dont-list" role="list" aria-label={label}>`.
 - Accepts `<li>` or `<DontListItem>` children.
-- Defaults `label` to `"Don't"`.
+- Requires a localised `label`.
 
 ## When to use it
 
@@ -34,7 +34,7 @@ Wrap one or more `DontListItem` children inside `DontList`.
   import DontListItem from "../DontListItem/DontListItem.svelte";
 </script>
 
-<DontList>
+<DontList label="Avoid">
   <DontListItem>Use color alone to convey meaning</DontListItem>
   <DontListItem>Remove focus outlines without replacement</DontListItem>
 </DontList>
@@ -42,19 +42,24 @@ Wrap one or more `DontListItem` children inside `DontList`.
 
 ## Props
 
-| Prop       | Type      | Default   | Description                               |
-| ---------- | --------- | --------- | ----------------------------------------- |
-| `class`    | `string`  | `""`      | CSS class appended to the base class.     |
-| `label`    | `string`  | `"Don't"` | Accessible name via `aria-label`.         |
-| `children` | `Snippet` | required  | List items (typically `DontListItem`).    |
-| `...rest`  | `unknown` | —         | Additional HTML attributes on the `<ol>`. |
+| Prop       | Type      | Default  | Description                               |
+| ---------- | --------- | -------- | ----------------------------------------- |
+| `class`    | `string`  | `""`     | CSS class appended to the base class.     |
+| `label`    | `string`  | required | Accessible name via `aria-label`.         |
+| `children` | `Snippet` | required | List items (typically `DontListItem`).    |
+| `...rest`  | `unknown` | —        | Additional HTML attributes on the `<ul>`. |
 
 ## Usage
 
 ### 1. Basic Don't list
 
 ```svelte
-<DontList>
+<script lang="ts">
+  import DontList from "./DontList.svelte";
+  import DontListItem from "../DontListItem/DontListItem.svelte";
+</script>
+
+<DontList label="Avoid">
   <DontListItem>Skip alt text</DontListItem>
   <DontListItem>Use only color for meaning</DontListItem>
 </DontList>
@@ -63,6 +68,11 @@ Wrap one or more `DontListItem` children inside `DontList`.
 ### 2. Localised label
 
 ```svelte
+<script lang="ts">
+  import DontList from "./DontList.svelte";
+  import DontListItem from "../DontListItem/DontListItem.svelte";
+</script>
+
 <DontList label="Avoid">
   <DontListItem>Hard-code user-facing strings</DontListItem>
   <DontListItem>Rely on placeholder text as labels</DontListItem>
@@ -79,10 +89,10 @@ Wrap one or more `DontListItem` children inside `DontList`.
   import DontListItem from "../DontListItem/DontListItem.svelte";
 </script>
 
-<DoList>
+<DoList label="Recommended">
   <DoListItem>Write clear error messages</DoListItem>
 </DoList>
-<DontList>
+<DontList label="Avoid">
   <DontListItem>Use technical jargon in errors</DontListItem>
 </DontList>
 ```
@@ -90,6 +100,11 @@ Wrap one or more `DontListItem` children inside `DontList`.
 ### 4. Many anti-patterns
 
 ```svelte
+<script lang="ts">
+  import DontList from "./DontList.svelte";
+  import DontListItem from "../DontListItem/DontListItem.svelte";
+</script>
+
 <DontList label="Accessibility anti-patterns">
   <DontListItem>Remove outlines without a replacement</DontListItem>
   <DontListItem>Trap keyboard focus</DontListItem>
@@ -100,7 +115,15 @@ Wrap one or more `DontListItem` children inside `DontList`.
 ### 5. With custom class hook
 
 ```svelte
-<DontList class="red-border">
+<script lang="ts">
+  import DontList from "./DontList.svelte";
+  import DontListItem from "../DontListItem/DontListItem.svelte";
+</script>
+
+<DontList
+  label="Avoid"
+  class="red-border"
+>
   <DontListItem>Skip screen reader text</DontListItem>
 </DontList>
 ```

@@ -101,4 +101,24 @@ describe("Badge", () => {
         const badge: HTMLElement = screen.getByRole("status");
         expect(badge.getAttribute("aria-label")).toBe("4 unread messages");
     });
+
+    test("a blank label leaves static text available until a reference is supplied", async () => {
+        const { container, rerender } = render(Subject, {
+            props: { label: " \u00a0", children: textSnippet("3") },
+        });
+        const badge = container.querySelector(".badge")!;
+        expect(badge.hasAttribute("role")).toBe(false);
+        expect(badge.hasAttribute("aria-label")).toBe(false);
+        await rerender({ "aria-labelledby": "messages" });
+        expect(badge.getAttribute("role")).toBe("img");
+        expect(badge.getAttribute("aria-labelledby")).toBe("messages");
+        await rerender({ "aria-labelledby": "\u3000", "aria-label": "  未読  " });
+        expect(badge.hasAttribute("aria-labelledby")).toBe(false);
+        expect(badge.getAttribute("aria-label")).toBe("  未読  ");
+        expect(badge.getAttribute("role")).toBe("img");
+        await rerender({ "aria-label": "\t", live: true });
+        expect(badge.hasAttribute("aria-label")).toBe(false);
+        expect(badge.getAttribute("role")).toBe("status");
+        expect(badge.textContent).toBe("3");
+    });
 });

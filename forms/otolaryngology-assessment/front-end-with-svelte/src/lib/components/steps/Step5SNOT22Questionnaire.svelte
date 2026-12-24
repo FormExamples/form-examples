@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { SNOT22_ITEMS, SNOT22_OPTIONS } from '#lib/engine/types.js';
   import { calculateSnot22 } from '#lib/engine/snot22-grader.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
 
   const s = assessment.data.snot22;
 

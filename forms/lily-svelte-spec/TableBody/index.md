@@ -6,14 +6,22 @@ A table interactive grid tbody <tbody>.
 
 See [components/table-body/index.md](../../../components/table-body/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
 
-## Svelte usage
+## Usage
+
+Place the rows of data inside the table body.
 
 ```svelte
 <script lang="ts">
+  import Table from "../Table/Table.svelte";
   import TableBody from "./TableBody.svelte";
+  import TableRow from "../TableRow/TableRow.svelte";
+  import TableTD from "../TableTD/TableTD.svelte";
 </script>
 
-<TableBody />
+<Table label="Reservation fees"
+  ><TableBody><TableRow><TableTD>Printing</TableTD><TableTD>£3</TableTD></TableRow></TableBody
+  ></Table
+>
 ```
 
 ## Files

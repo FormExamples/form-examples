@@ -1,69 +1,18 @@
 <script lang="ts">
+  import { required, type RecordField } from '@lilydesignsystem/svelte-record-editor';
   import type { Lesion } from '#lib/engine/types.js';
+  import RecordList from '#lib/components/ui/RecordList.svelte';
 
-  let {
-    lesions = $bindable<Lesion[]>([])
-  }: {
-    lesions: Lesion[];
-  } = $props();
+  let { lesions = $bindable<Lesion[]>([]) }: { lesions: Lesion[] } = $props();
 
-  function addLesion() {
-    lesions = [...lesions, { site: '', type: '', size: '', description: '' }];
-  }
+  const fields: RecordField<keyof Lesion>[] = [
+    { key: 'site', kind: 'text', label: 'Site', validate: required('Enter the site') },
+    { key: 'type', kind: 'text', label: 'Type' },
+    { key: 'size', kind: 'text', label: 'Size' },
+    { key: 'description', kind: 'text', label: 'Description' }
+  ];
 
-  function removeLesion(index: number) {
-    lesions = lesions.filter((_, i) => i !== index);
-  }
+  const blank: Lesion = { site: '', type: '', size: '', description: '' };
 </script>
 
-<div class="space-y-3">
-  {#if lesions.length === 0}
-    <p class="text-sm text-base-content/60">No specific lesions documented.</p>
-  {/if}
-  {#each lesions as lesion, i (i)}
-    <div class="flex items-start gap-2 rounded-lg border border-base-300 bg-base-200 p-3">
-      <div class="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-4">
-        <input
-          type="text"
-          placeholder="Site"
-          bind:value={lesion.site}
-          class="rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
-        />
-        <input
-          type="text"
-          placeholder="Type"
-          bind:value={lesion.type}
-          class="rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
-        />
-        <input
-          type="text"
-          placeholder="Size"
-          bind:value={lesion.size}
-          class="rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
-        />
-        <input
-          type="text"
-          placeholder="Description"
-          bind:value={lesion.description}
-          class="rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
-        />
-      </div>
-      <button
-        type="button"
-        onclick={() => removeLesion(i)}
-        class="mt-1 text-error hover:text-error"
-        aria-label="Remove lesion"
-      >
-        &times;
-      </button>
-    </div>
-  {/each}
-
-  <button
-    type="button"
-    onclick={addLesion}
-    class="rounded-lg border-2 border-dashed border-base-300 px-4 py-2 text-sm text-base-content/70 transition-colors hover:border-primary hover:text-primary"
-  >
-    + Add lesion
-  </button>
-</div>
+<RecordList bind:records={lesions} {fields} {blank} noun="lesion" />

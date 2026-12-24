@@ -1,3 +1,6 @@
+<!-- Runes mode: in legacy mode Svelte compiles these selects to code that reads a loop variable out of scope. -->
+<svelte:options runes />
+
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
@@ -7,7 +10,7 @@
     npiFrequencyOptions,
     npiSeverityOptions
   } from '#lib/engine/cmai-rules.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -98,6 +101,7 @@
 
   <Field class="mt-6" label="Behavioural notes" inputId="behaviouralNotes">
     <TextAreaInput
+      autoResize
       id="behaviouralNotes"
       label="Behavioural notes"
       rows={3}

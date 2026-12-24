@@ -1,8 +1,8 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { resultStore } from '#lib/stores/result.svelte.js';
 
   const d = resultStore.data;
@@ -35,6 +35,7 @@
       description="Describe the changes needed."
     >
       <TextAreaInput
+        autoResize
         id="changesDetail"
         aria-describedby="changesDetail-desc"
         label="Changes detail"
@@ -51,6 +52,7 @@
     description="Detail of any updated or newly agreed adjustments arising from the review."
   >
     <TextAreaInput
+      autoResize
       id="updatedAdjustmentsDetail"
       aria-describedby="updatedAdjustmentsDetail-desc"
       label="Updated / newly agreed adjustments"

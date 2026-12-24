@@ -7,10 +7,10 @@
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1PatientDemographics from '#lib/components/steps/Step1PatientDemographics.svelte';
   import Step2ProblemList from '#lib/components/steps/Step2ProblemList.svelte';
@@ -101,7 +101,7 @@
 
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
-  <Form label="International Patient Summary" onsubmit={submit}>
+  <Form novalidate label="International Patient Summary" onsubmit={submit}>
     <Step1PatientDemographics />
     <Step2ProblemList />
     <Step3MedicationSummary />

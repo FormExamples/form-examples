@@ -9,7 +9,7 @@
     // Props:
     //   className — string, optional. CSS class name.
     //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
-    //   value — string, default "". Currently selected value; bindable with bind:value.
+    //   value — string, bindable. Omit to use the native option selection.
     //   required — boolean, default false. Whether the select is required for form submission.
     //   disabled — boolean, default false. Whether the select is disabled.
     //   children — Snippet, required. <option> elements to render inside the select.
@@ -58,14 +58,16 @@
     // References:
     //   - MDN select element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select
 
+    import { resolveLabel } from "../Label/resolve-label";
+    import { untrack, type Snippet } from "svelte";
+    import { syncIsolatedReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
-    import type { Snippet } from "svelte";
 
     let {
         class: className = "",
         label,
-        value = $bindable(""),
+        value = $bindable(),
         required = false,
         disabled = false,
         children,
@@ -86,15 +88,27 @@
         "label" | "value" | "required" | "disabled" | "children"
     > = $props();
 
+    // Svelte requires a static selection mode with bind:value. A forwarded
+    // multiple attribute must not switch this scalar binding to an array.
+    const singleSelection = { multiple: false };
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
+
     // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
     let element: HTMLSelectElement | undefined = $state();
+
+    // Leave the options' selected attributes alone when the consumer omits value.
+    const defaults = untrack(() => (value === undefined ? {} : { defaultValue: value }));
+
+    $effect(() => {
+        return syncIsolatedReset(element!, (field) => (value = field.value), restProps.form)
+            ?.destroy;
+    });
 
     $effect(() =>
         warnMissingName(
             "Select",
-            label,
-            restProps["aria-label"],
-            restProps["aria-labelledby"],
+            accessibleLabel,
+            restProps["aria-labelledby"]?.trim(),
             element?.labels?.length,
         ),
     );
@@ -104,11 +118,13 @@
 <select
     class={["select", className]}
     bind:this={element}
-    aria-label={label || undefined}
     bind:value
+    {...defaults}
     {required}
     {disabled}
     {...restProps}
+    {...singleSelection}
+    aria-label={accessibleLabel}
 >
     {@render children?.()}
 </select>

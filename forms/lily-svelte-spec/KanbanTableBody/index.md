@@ -136,33 +136,39 @@ Place `KanbanTableBody` inside a `KanbanTable` and nest `KanbanTableRow` childre
 
 ```svelte
 <script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
   import KanbanTableBody from "./KanbanTableBody.svelte";
   import KanbanTableRow from "../KanbanTableRow/KanbanTableRow.svelte";
   import KanbanTableTD from "../KanbanTableTD/KanbanTableTD.svelte";
 </script>
 
-<KanbanTableBody class="striped">
-  <KanbanTableRow>
-    <KanbanTableTD>A</KanbanTableTD>
-    <KanbanTableTD>B</KanbanTableTD>
-  </KanbanTableRow>
-</KanbanTableBody>
+<KanbanTable label="Project board">
+  <KanbanTableBody class="striped">
+    <KanbanTableRow>
+      <KanbanTableTD>A</KanbanTableTD>
+      <KanbanTableTD>B</KanbanTableTD>
+    </KanbanTableRow>
+  </KanbanTableBody>
+</KanbanTable>
 ```
 
 ### Body with data-attribute variant
 
 ```svelte
 <script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
   import KanbanTableBody from "./KanbanTableBody.svelte";
   import KanbanTableRow from "../KanbanTableRow/KanbanTableRow.svelte";
   import KanbanTableTD from "../KanbanTableTD/KanbanTableTD.svelte";
 </script>
 
-<KanbanTableBody data-density="high">
-  <KanbanTableRow>
-    <KanbanTableTD>Dense row</KanbanTableTD>
-  </KanbanTableRow>
-</KanbanTableBody>
+<KanbanTable label="Project board">
+  <KanbanTableBody data-density="high">
+    <KanbanTableRow>
+      <KanbanTableTD>Dense row</KanbanTableTD>
+    </KanbanTableRow>
+  </KanbanTableBody>
+</KanbanTable>
 ```
 
 ## Accessibility

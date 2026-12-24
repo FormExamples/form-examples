@@ -8,7 +8,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   active — boolean, default false. Whether this cell represents an active time period for the task.
+    //   active — boolean, default false. Whether this cell is the initial tab stop.
     //   children — Snippet, optional. Cell content such as bar indicators or duration text.
     //   ...restProps — additional HTML attributes spread onto the <td>.
     //
@@ -54,7 +54,7 @@
         children,
         ...restProps
     }: {
-        /** Whether this cell represents an active time period for the task. */
+        /** Whether this cell is the initial tab stop. */
         active?: boolean;
         /** Cell content such as bar indicators or duration text. */
         children?: Snippet;

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import LiveStatus from '#lib/components/LiveStatus.svelte';
@@ -20,6 +20,7 @@
 
   <Field label="Handover note and sign-off" inputId="summary-handoverNote">
     <TextAreaInput
+      autoResize
       id="summary-handoverNote"
       label="Handover note and sign-off"
       rows={4}

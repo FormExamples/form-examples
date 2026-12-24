@@ -20,7 +20,7 @@
     //   ...restProps — additional HTML attributes spread onto the wrapper <div>.
     //
     // Syntax:
-    //   <TextInputWithSearch label="Site search" onsearch={handleSearch} bind:value />
+    //   <TextInputWithSearch label="Site search" inputLabel="Query" searchLabel="Search" onsearch={handleSearch} bind:value />
     //
     // Keyboard:
     //   - Tab: Moves focus between input and search button
@@ -41,7 +41,10 @@
     // References:
     //   - WAI-ARIA search role: https://www.w3.org/TR/wai-aria-1.2/#search
 
+    import { untrack } from "svelte";
+    import { syncIsolatedReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
+    import { searchValue } from "../search-action";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -86,15 +89,13 @@
         ),
     );
 
-    function handleSearch() {
-        onsearch?.(value);
-    }
+    const initialValue = untrack(() => value);
+    let field: HTMLInputElement;
 
-    function handleKeydown(e: KeyboardEvent) {
-        if (e.key === "Enter") {
-            e.preventDefault();
-            handleSearch();
-        }
+    function handleSearch(event: KeyboardEvent | MouseEvent) {
+        const query = searchValue(field, event);
+        if (query === undefined) return;
+        onsearch?.(query);
     }
 </script>
 
@@ -106,13 +107,16 @@
     {...restProps}
 >
     <input
+        bind:this={field}
         type="text"
         aria-label={inputLabel}
         bind:value
+        defaultValue={initialValue}
+        use:syncIsolatedReset={(input) => (value = input.value)}
         {placeholder}
         {required}
         {disabled}
-        onkeydown={handleKeydown}
+        onkeydown={handleSearch}
     />
     <button
         type="button"

@@ -51,78 +51,72 @@ Wrap your file listing and actions inside `FileManager`.
 
 ## Usage
 
-### 1. Basic file listing
+### Choose a recent file
+
+Use a named region for the file browser and a separate `FileDialog` for a modal choice. Keep the selected file in the parent so the result is available after the dialog closes.
 
 ```svelte
+<script lang="ts">
+  import FileManager from "./FileManager.svelte";
+  import FileDialog from "../FileDialog/FileDialog.svelte";
+  let open = $state(false);
+  let selected = $state("");
+</script>
+
 <FileManager label="Project files">
-  <ul>
-    <li>document.pdf</li>
-    <li>image.png</li>
-    <li>data.csv</li>
-  </ul>
+  <button
+    type="button"
+    onclick={() => (open = true)}>Choose a file</button
+  >
+  <p role="status">{selected}</p>
+  <FileDialog
+    label="Recent files"
+    bind:open
+  >
+    {#each ["Proposal.pdf", "Budget.csv"] as file}
+      <button
+        type="button"
+        onclick={() => {
+          selected = file;
+          open = false;
+        }}>{file}</button
+      >
+    {/each}
+    <button
+      type="button"
+      onclick={() => (open = false)}>Cancel</button
+    >
+  </FileDialog>
 </FileManager>
 ```
 
-### 2. With breadcrumbs
+### Browse a directory
 
 ```svelte
+<script lang="ts">
+  import FileManager from "./FileManager.svelte";
+  import BreadcrumbNav from "../BreadcrumbNav/BreadcrumbNav.svelte";
+  import BreadcrumbList from "../BreadcrumbList/BreadcrumbList.svelte";
+  import BreadcrumbListItem from "../BreadcrumbListItem/BreadcrumbListItem.svelte";
+  const files = ["Notes.txt", "Report.pdf"];
+</script>
+
 <FileManager label="Documents">
   <BreadcrumbNav label="Path">
     <BreadcrumbList>
       <BreadcrumbListItem><a href="/">Home</a></BreadcrumbListItem>
-      <BreadcrumbListItem current>Documents</BreadcrumbListItem>
+      <BreadcrumbListItem
+        current
+        aria-current="page">Documents</BreadcrumbListItem
+      >
     </BreadcrumbList>
   </BreadcrumbNav>
-  <ul>…</ul>
-</FileManager>
-```
-
-### 3. With actions
-
-```svelte
-<FileManager label="Assets">
-  <button
-    type="button"
-    onclick={upload}>Upload</button
-  >
-  <button
-    type="button"
-    onclick={refresh}>Refresh</button
-  >
-  <ul>…</ul>
-</FileManager>
-```
-
-### 4. Driven by data
-
-```svelte
-<FileManager label="My files">
   <ul>
-    {#each files as f}
-      <li>
-        <button
-          type="button"
-          onclick={() => open(f)}>{f.name}</button
-        >
-      </li>
+    {#each files as file}
+      <li><a href={`/documents/${encodeURIComponent(file)}`}>{file}</a></li>
     {/each}
   </ul>
 </FileManager>
-```
-
-### 5. Alongside a FileDialog
-
-```svelte
-<FileManager label="Project files">
-  <button
-    type="button"
-    onclick={() => (open = true)}>New file…</button
-  >
-</FileManager>
-<FileDialog
-  label="New file"
-  bind:open>…</FileDialog
->
 ```
 
 ## Accessibility

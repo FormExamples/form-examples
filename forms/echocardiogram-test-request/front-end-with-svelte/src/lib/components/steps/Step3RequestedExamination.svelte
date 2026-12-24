@@ -1,7 +1,7 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { DateInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { request } from '#lib/stores/request.svelte.js';
@@ -60,6 +60,7 @@
     description="The specific question the echo should answer."
   >
     <TextAreaInput
+      autoResize
       id="clinicalQuestion"
       aria-describedby="clinicalQuestion-desc"
       label="Specific clinical question"
@@ -72,6 +73,7 @@
 
   <Field label="Relevant history" inputId="relevantHistory">
     <TextAreaInput
+      autoResize
       id="relevantHistory"
       label="Relevant history"
       rows={3}
@@ -82,6 +84,7 @@
 
   <Field label="Relevant medications" inputId="relevantMedications">
     <TextAreaInput
+      autoResize
       id="relevantMedications"
       label="Relevant medications"
       rows={2}

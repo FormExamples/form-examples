@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import {
     DateInput,
@@ -8,7 +8,7 @@
     TextAreaInput,
     TextInput
   } from '@lilydesignsystem/svelte-headless';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { epilepsyDeclarationRequired } from '#lib/engine/utils.js';
 
   const s = assessment.data.seizures;
@@ -85,6 +85,7 @@
     </Field>
     <Field label="Please give details" inputId="firstEverDetails">
       <TextAreaInput
+        autoResize
         id="firstEverDetails"
         label="Details"
         rows={3}
@@ -237,6 +238,7 @@
 
     <Field label="Description of attack(s)" inputId="attackDescription">
       <TextAreaInput
+        autoResize
         id="attackDescription"
         label="Description of attacks"
         rows={3}
@@ -331,6 +333,7 @@
       inputId="provokedDetails"
     >
       <TextAreaInput
+        autoResize
         id="provokedDetails"
         label="Provoked details"
         rows={3}

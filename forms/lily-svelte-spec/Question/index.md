@@ -13,7 +13,7 @@ See [components/question/index.md](../../../components/question/index.md) for th
   import Question from "./Question.svelte";
 </script>
 
-<Question />
+<Question label="Delivery question">When can I collect my order?</Question>
 ```
 
 ## Files

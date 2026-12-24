@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { Button, DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import RowCard from '#lib/components/ui/RowCard.svelte';
   import * as options from '#lib/config/options.js';
   import { TOTAL_STEPS } from '#lib/config/steps.js';
@@ -32,6 +32,7 @@
     inputId="planning-plan"
   >
     <TextAreaInput
+      autoResize
       id="planning-plan"
       aria-describedby="planning-plan-desc"
       label="Management plan"
@@ -126,6 +127,7 @@
     inputId="planning-escalationAction"
   >
     <TextAreaInput
+      autoResize
       id="planning-escalationAction"
       aria-describedby="planning-escalationAction-desc"
       label="Escalation action taken"
@@ -203,6 +205,7 @@
 
   <Field label="Discharge-planning notes" inputId="planning-dischargePlanningNotes">
     <TextAreaInput
+      autoResize
       id="planning-dischargePlanningNotes"
       label="Discharge-planning notes"
       rows={3}

@@ -44,6 +44,7 @@
     //   - Ant Design Popconfirm: https://ant.design/components/popconfirm
     //   - WAI-ARIA Alert and Message Dialogs Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/
 
+    import { descriptionIds } from "../Field/composite-aria";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { popoverState } from "../Popover/popover.js";
 
@@ -100,10 +101,13 @@
     role="alertdialog"
     aria-modal="false"
     aria-labelledby={titleId}
-    aria-describedby={description ? descId : undefined}
     popover="manual"
     use:popoverState={open}
     {...restProps}
+    aria-describedby={descriptionIds(
+        description ? descId : undefined,
+        restProps["aria-describedby"],
+    )}
 >
     <h2
         class="popconfirm-dialog-title"

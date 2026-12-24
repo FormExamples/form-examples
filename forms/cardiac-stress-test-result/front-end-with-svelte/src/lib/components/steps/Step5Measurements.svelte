@@ -1,9 +1,9 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { resultStore } from '#lib/stores/result.svelte.js';
   import { DUKE_HIGH_RISK_MAX } from '#lib/engine/utils.js';
 
@@ -31,6 +31,7 @@
 
   <Field label="Comparison with previous" inputId="comparisonWithPrevious">
     <TextAreaInput
+      autoResize
       id="comparisonWithPrevious"
       label="Comparison with previous"
       rows={3}

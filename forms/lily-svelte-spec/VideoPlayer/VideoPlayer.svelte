@@ -98,20 +98,28 @@
         if (!autoplay) return;
         const video = videoEl;
         if (!video || typeof IntersectionObserver === "undefined") return;
+        // A new source needs a fresh visibility sample even at the same position.
+        void src;
+        let active = true;
+        const threshold = 0.5;
         const observer = new IntersectionObserver(
             (entries) => {
-                for (const entry of entries) {
-                    if (entry.isIntersecting) {
-                        void video.play().catch(() => {});
-                    } else {
-                        video.pause();
-                    }
+                if (!active) return;
+                const entry = entries.findLast((item) => item.target === video);
+                if (!entry) return;
+                if (entry.isIntersecting && (entry.intersectionRatio ?? 1) >= threshold) {
+                    void video.play().catch(() => {});
+                } else {
+                    video.pause();
                 }
             },
-            { threshold: 0.5 },
+            { threshold },
         );
         observer.observe(video);
-        return () => observer.disconnect();
+        return () => {
+            active = false;
+            observer.disconnect();
+        };
     });
 </script>
 

@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const h = assessment.data.history;
 </script>
@@ -16,6 +16,7 @@
 
   <Field label="Past medical and surgical history" inputId="history-pastMedicalSurgicalHistory">
     <TextAreaInput
+      autoResize
       id="history-pastMedicalSurgicalHistory"
       label="Past medical and surgical history"
       rows={3}
@@ -26,6 +27,7 @@
 
   <Field label="Drug history" inputId="history-drugHistory">
     <TextAreaInput
+      autoResize
       id="history-drugHistory"
       label="Drug history"
       rows={3}
@@ -55,6 +57,7 @@
   {#if h.allergyStatus === 'has-allergies'}
     <Field label="Allergy detail (substance and reaction)" inputId="history-allergyDetail">
       <TextAreaInput
+        autoResize
         id="history-allergyDetail"
         label="Allergy detail (substance and reaction)"
         rows={2}

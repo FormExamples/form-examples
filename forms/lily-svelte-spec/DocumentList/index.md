@@ -6,14 +6,21 @@ A list displaying documents with titles and metadata.
 
 See [components/document-list/index.md](../../../components/document-list/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
 
-## Svelte usage
+## Usage
+
+Give the list a name and include the file format in each link. Each document gets its own list item.
 
 ```svelte
 <script lang="ts">
   import DocumentList from "./DocumentList.svelte";
+  import DocumentListItem from "../DocumentListItem/DocumentListItem.svelte";
 </script>
 
-<DocumentList />
+<DocumentList label="Meeting documents"
+  ><DocumentListItem><a href="/agenda.pdf">Agenda (PDF)</a></DocumentListItem><DocumentListItem
+    ><a href="/minutes.pdf">Minutes (PDF)</a></DocumentListItem
+  ></DocumentList
+>
 ```
 
 ## Files

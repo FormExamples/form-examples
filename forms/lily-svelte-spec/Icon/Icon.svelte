@@ -47,6 +47,7 @@
     //   - WAI-ARIA img role: https://www.w3.org/TR/wai-aria-1.2/#img
     //   - WAI-ARIA Images Tutorial: https://www.w3.org/WAI/tutorials/images/decorative/
 
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -66,10 +67,11 @@
 <!-- Icon.svelte -->
 <span
     class={["icon", className]}
-    role={decorative ? undefined : "img"}
-    aria-label={label}
-    aria-hidden={decorative || undefined}
     {...restProps}
+    role={decorative ? undefined : (restProps.role ?? "img")}
+    aria-label={decorative ? undefined : resolveLabel(label, restProps["aria-label"])}
+    aria-labelledby={decorative ? undefined : restProps["aria-labelledby"]}
+    aria-hidden={decorative || restProps["aria-hidden"]}
 >
     {@render children?.()}
 </span>

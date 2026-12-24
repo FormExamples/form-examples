@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const cap = assessment.data.capacity;
   const yesNo = [
@@ -48,6 +48,7 @@
 
     <Field label="Capacity assessment" inputId="capacity-capacityAssessment">
       <TextAreaInput
+        autoResize
         id="capacity-capacityAssessment"
         label="Capacity assessment"
         rows={3}
@@ -67,6 +68,7 @@
 
     <Field label="Legal proxy / consultee details" inputId="capacity-proxyDetails">
       <TextAreaInput
+        autoResize
         id="capacity-proxyDetails"
         label="Legal proxy / consultee details"
         rows={3}

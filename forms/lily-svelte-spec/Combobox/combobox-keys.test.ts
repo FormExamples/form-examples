@@ -42,6 +42,14 @@ test("a key during IME composition belongs to the IME", () => {
     expect(input.hasAttribute("aria-activedescendant")).toBe(false);
     press("Escape", { isComposing: true });
     expect(state.open).toBe(true);
+    press("ArrowDown");
+    const active = input.getAttribute("aria-activedescendant");
+    expect(active).toBeTruthy();
+    for (const key of ["ArrowDown", "Enter", "Escape"])
+        expect(press(key, { keyCode: 229 }).defaultPrevented).toBe(false);
+    expect(input.getAttribute("aria-activedescendant")).toBe(active);
+    expect(state.chosen).toEqual([]);
+    expect(state.open).toBe(true);
 });
 
 test("the arrows skip a disabled option and a hidden one", () => {

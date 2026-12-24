@@ -1,10 +1,10 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import RadioField from './RadioField.svelte';
 
   const d = assessment.data.educationalBackground;
@@ -68,6 +68,7 @@
   {#if d.attendanceIssues === 'yes'}
     <Field label="Attendance details" inputId="attendanceDetails">
       <TextAreaInput
+        autoResize
         id="attendanceDetails"
         label="Attendance details"
         rows={2}
@@ -85,6 +86,7 @@
 
   <Field label="Academic strengths" inputId="academicStrengths">
     <TextAreaInput
+      autoResize
       id="academicStrengths"
       label="Academic strengths"
       rows={2}
@@ -93,6 +95,7 @@
   </Field>
   <Field label="Academic weaknesses" inputId="academicWeaknesses">
     <TextAreaInput
+      autoResize
       id="academicWeaknesses"
       label="Academic weaknesses"
       rows={2}
@@ -109,6 +112,7 @@
   {#if d.previousAssessments === 'yes'}
     <Field label="Previous assessment details" inputId="previousAssessmentDetails">
       <TextAreaInput
+        autoResize
         id="previousAssessmentDetails"
         label="Previous assessment details"
         rows={3}

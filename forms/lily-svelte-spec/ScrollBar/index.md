@@ -16,6 +16,8 @@ A headless scrollbar element with the ARIA `scrollbar` role, orientation, a bind
 
 Drag logic and scroll synchronization (scrolling the content to `value`, and writing `value` back as the content scrolls) are the consumer's responsibility.
 
+The exposed position stays inside the range when a bound changes. The next key moves from that visible position. When `aria-disabled="true"`, keyboard input leaves the position unchanged. A supplied `onkeydown` can cancel a key with `preventDefault()`.
+
 ## When to use it
 
 - Custom scrollbar UI paired with a `ScrollArea` or any scrollable content region.

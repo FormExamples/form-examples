@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import DateInput from '#lib/components/ui/DateInput.svelte';
 
   const a = assessment.data.applicant;
@@ -46,6 +46,7 @@
   </Field>
   <Field label="Property address" inputId="property-addressAsFullText">
     <TextAreaInput
+      autoResize
       id="property-addressAsFullText"
       label="Property address"
       placeholder="Address the Council Tax bill is for"

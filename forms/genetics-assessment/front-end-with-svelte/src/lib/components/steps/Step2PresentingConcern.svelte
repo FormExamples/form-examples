@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const d = assessment.data.presentingConcern;
 </script>
@@ -13,6 +13,7 @@
 
   <Field label="Chief concern (in patient's own words)" inputId="chiefConcern">
     <TextAreaInput
+      autoResize
       id="chiefConcern"
       label="Chief concern"
       rows={2}
@@ -23,6 +24,7 @@
 
   <Field label="Reason for referral (clinician)" inputId="referralReason">
     <TextAreaInput
+      autoResize
       id="referralReason"
       label="Reason for referral"
       rows={2}

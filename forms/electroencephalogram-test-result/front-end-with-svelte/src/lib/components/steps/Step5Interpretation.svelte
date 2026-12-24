@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import { resultStore } from '#lib/stores/result.svelte.js';
 
@@ -14,6 +14,7 @@
 
   <Field label="Clinical correlation" inputId="clinicalCorrelation">
     <TextAreaInput
+      autoResize
       id="clinicalCorrelation"
       label="Clinical correlation"
       rows={4}

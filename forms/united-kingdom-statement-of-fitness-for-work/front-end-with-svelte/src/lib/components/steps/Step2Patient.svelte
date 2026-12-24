@@ -1,6 +1,6 @@
 <script lang="ts">
   import { store } from '#lib/stores/fitnote.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
@@ -36,6 +36,7 @@
 
   <Field label="Postal address" inputId="patient-address">
     <TextAreaInput
+      autoResize
       id="patient-address"
       label="Postal address"
       rows={3}

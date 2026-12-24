@@ -52,5 +52,11 @@
   inputId={evidenceId}
   description="Note the evidence that supports this answer."
 >
-  <TextAreaInput id={evidenceId} label="Evidence (optional)" rows={2} bind:value={item.evidence} />
+  <TextAreaInput
+    autoResize
+    id={evidenceId}
+    label="Evidence (optional)"
+    rows={2}
+    bind:value={item.evidence}
+  />
 </Field>

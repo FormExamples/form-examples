@@ -1,10 +1,10 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const g = assessment.data.glucoseMetabolism;
   const yesNo = [
@@ -89,7 +89,13 @@
   </Field>
 
   <Field label="Glucose notes" inputId="glucoseNotes">
-    <TextAreaInput id="glucoseNotes" label="Glucose notes" rows={3} bind:value={g.glucoseNotes} />
+    <TextAreaInput
+      autoResize
+      id="glucoseNotes"
+      label="Glucose notes"
+      rows={3}
+      bind:value={g.glucoseNotes}
+    />
   </Field>
 </Fieldset>
 

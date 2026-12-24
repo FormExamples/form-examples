@@ -6,8 +6,8 @@
     TextInput
   } from '@lilydesignsystem/svelte-headless';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   import { assessment } from '#lib/stores/assessment.svelte.js';
 
@@ -95,6 +95,7 @@
       inputId="relationshipBetweenADRTAndLPA"
     >
       <TextAreaInput
+        autoResize
         id="relationshipBetweenADRTAndLPA"
         label="Relationship between this ADRT and the LPA"
         rows={4}

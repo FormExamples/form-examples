@@ -1,6 +1,6 @@
 <script lang="ts">
   import { store } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 </script>
@@ -23,6 +23,7 @@
   </Field>
   <Field label="Functional effects" inputId="step-3-functional-effects">
     <TextAreaInput
+      autoResize
       id="step-3-functional-effects"
       label="Functional effects"
       rows={3}

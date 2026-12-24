@@ -9,7 +9,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   for — string, optional. The id of the associated form control (HTML for attribute).
+    //   for — string, optional. The id of the associated control. A blank value allows implicit association with a wrapped control.
     //   children — Snippet, required. The label text content.
     //   ...restProps — additional HTML attributes spread onto the <label>.
     //
@@ -66,7 +66,7 @@
 <!-- Label.svelte -->
 <label
     class={["label", className]}
-    for={forProp}
+    for={forProp?.trim() ? forProp : undefined}
     {...restProps}
 >
     {@render children?.()}

@@ -8,10 +8,10 @@
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleApplications } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1Application from '#lib/components/steps/Step1Application.svelte';
   import Step2Owner from '#lib/components/steps/Step2Owner.svelte';
@@ -105,7 +105,7 @@
 
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
-  <Form label="Vehicle title and registration application" onsubmit={submit}>
+  <Form novalidate label="Vehicle title and registration application" onsubmit={submit}>
     <Step1Application />
     <Step2Owner />
     <Step3Vehicle />

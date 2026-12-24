@@ -42,6 +42,20 @@ A headless Svelte 5 component that renders a single `<section>` element. Categor
 
 ## Usage
 
+The visible title names the status. Use `label` if the title alone needs more context.
+
+```svelte
+<script lang="ts">
+  import InfoState from "./InfoState.svelte";
+</script>
+
+<InfoState
+  level="empty"
+  title="No matching projects"
+  description="Try searching by project number."
+/>
+```
+
 ### Empty state
 
 ```svelte

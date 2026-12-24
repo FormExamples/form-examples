@@ -5,7 +5,7 @@
   import { store } from '#lib/stores/assessment.svelte.js';
   import { adviceLabel, approvalBadgeClass, approvalLabel } from '#lib/engine/utils.js';
   import { Button, Panel } from '@lilydesignsystem/svelte-headless';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
 
   const id = $derived(page.params.id ?? 'new');
   const r = $derived(store.result);

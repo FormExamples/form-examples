@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -109,6 +109,7 @@
   {#if mh.familyCvdHistory === 'yes'}
     <Field label="Family CVD details" inputId="step-8-familyCvdDetails">
       <TextAreaInput
+        autoResize
         id="step-8-familyCvdDetails"
         label="Family CVD details"
         rows={3}

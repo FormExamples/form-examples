@@ -38,6 +38,7 @@
     //   - GOV.UK Design System, add another (MOJ pattern): https://design-patterns.service.justice.gov.uk/components/add-another/
     import type { SvelteHTMLElements } from "svelte/elements";
     import { tick, type Snippet } from "svelte";
+    import { rowChange, finishRowChange } from "../repeatable-focus";
     import { warnMissingProp } from "../dev-warning";
 
     let {
@@ -92,50 +93,55 @@
         warnMissingProp("RepeatableFieldset", "addLabel", addLabel, "the add button needs words.");
     });
 
-    let root: HTMLFieldSetElement | undefined = $state();
-    let addButton: HTMLButtonElement | undefined = $state();
     let status = $state("");
 
     const canAdd = $derived(max === undefined || items.length < max);
     const canRemove = $derived(items.length > min);
 
-    async function add() {
-        if (!canAdd) return;
-        items = [...items, newItem()];
-        const index = items.length - 1;
-        status = addedLabel?.(index + 1) ?? "";
-        onAdd?.(index);
-        await tick();
-        const fieldsets = root?.querySelectorAll<HTMLFieldSetElement>(
-            ":scope > .repeatable-fieldset-item",
-        );
-        const first = fieldsets?.[index]?.querySelector<HTMLElement>(
-            "input, select, textarea, button, [tabindex]:not([tabindex='-1'])",
-        );
-        first?.focus();
+    // Preserve object rows across reordering. Primitive values such as two
+    // empty strings may repeat and cannot serve as unique Svelte keys.
+    function rowKey(entry: T, index: number) {
+        return entry !== null && typeof entry === "object" ? entry : index;
     }
 
-    async function remove(index: number) {
+    let revision = 0;
+    async function add(event: MouseEvent) {
+        if (!canAdd) return;
+        const change = rowChange(event, items.length);
+        if (!change) return;
+        const action = ++revision;
+        items = [...items, newItem()];
+        status = addedLabel?.(change.index + 1) ?? "";
+        onAdd?.(change.index);
+        await tick();
+        if (action === revision) finishRowChange(change);
+    }
+
+    async function remove(event: MouseEvent, entry: T, index: number) {
+        if (!canRemove || !Object.is(items[index], entry)) return;
+        const change = rowChange(event, items.length, index);
+        if (!change) return;
+        const action = ++revision;
         items = items.filter((_, i) => i !== index);
         status = removedLabel?.(index + 1) ?? "";
         onRemove?.(index);
         await tick();
-        addButton?.focus();
+        if (action === revision) finishRowChange(change);
     }
 </script>
 
 <!-- RepeatableFieldset.svelte -->
 <fieldset
-    bind:this={root}
     class={["repeatable-fieldset", className]}
     data-count={items.length}
     {...restProps}
 >
     <legend>{legend}</legend>
-    {#each items as entry, index (entry)}
+    {#each items as entry, index (rowKey(entry, index))}
         <fieldset
             class="repeatable-fieldset-item"
             data-index={index}
+            tabindex="-1"
         >
             <legend class="repeatable-fieldset-item-legend">{itemLegend(index + 1)}</legend>
             {@render item(entry, index)}
@@ -143,13 +149,13 @@
                 <button
                     type="button"
                     class="repeatable-fieldset-remove"
-                    onclick={() => remove(index)}>{removeLabel(index + 1)}</button
+                    onclick={(event) => remove(event, entry, index)}
+                    >{removeLabel(index + 1)}</button
                 >
             {/if}
         </fieldset>
     {/each}
     <button
-        bind:this={addButton}
         type="button"
         class="repeatable-fieldset-add"
         disabled={!canAdd}

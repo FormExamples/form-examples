@@ -1,8 +1,8 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { OPTIONS } from '#lib/config/options.js';
   import { questionnaireStore } from '#lib/stores/questionnaire.svelte.js';
 
@@ -25,6 +25,7 @@
   {#if d.vaccination.vaccinationUpToDate !== 'yes'}
     <Field label="Notable gaps" inputId="vaccination-vaccinationGapsNote">
       <TextAreaInput
+        autoResize
         id="vaccination-vaccinationGapsNote"
         label="Notable gaps"
         rows={2}

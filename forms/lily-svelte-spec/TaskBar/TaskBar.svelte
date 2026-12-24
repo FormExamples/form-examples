@@ -49,10 +49,11 @@
     // References:
     //   - WAI-ARIA Toolbar Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/
 
+    import { watchTabStops } from "../ToolBar/watch-tab-stops";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
-    import { attachToolbar } from "../widget-keys";
+    import { attachToolbar, syncTabStops } from "../widget-keys";
 
     let {
         class: className = "",
@@ -72,7 +73,10 @@
 
     let barRef: HTMLElement | undefined = $state(undefined);
 
-    $effect(() => attachToolbar(barRef!));
+    $effect(() => {
+        const root = barRef!;
+        return watchTabStops(root, () => syncTabStops(root, "toolbar"), attachToolbar(root));
+    });
 </script>
 
 <!-- TaskBar.svelte -->

@@ -27,31 +27,7 @@ A consolidated list of form validation errors shown at the top of a form. Uses `
 
 ## How to use it
 
-Render when errors exist; move focus to the summary after submit.
-
-```svelte
-<script lang="ts">
-  import ErrorSummary from "./ErrorSummary.svelte";
-  let ref: HTMLElement | undefined = $state();
-  let errors = $state<{ id: string; message: string }[]>([]);
-  $effect(() => {
-    if (errors.length) ref?.focus();
-  });
-</script>
-
-{#if errors.length}
-  <ErrorSummary
-    title="There is a problem"
-    bind:this={ref}
-  >
-    <ul>
-      {#each errors as e}
-        <li><a href={`#${e.id}`}>{e.message}</a></li>
-      {/each}
-    </ul>
-  </ErrorSummary>
-{/if}
-```
+Render the summary only when there are errors. Give each invalid field a unique ID and use that ID in the matching link. The instance method `focus(options?: FocusOptions)` moves focus to the alert without adding a tab stop.
 
 ## Props
 
@@ -64,80 +40,70 @@ Render when errors exist; move focus to the summary after submit.
 
 ## Usage
 
-### 1. List of linked errors
-
-```svelte
-<ErrorSummary title="There is a problem">
-  <ul>
-    <li><a href="#name">Enter your name</a></li>
-    <li><a href="#email">Enter a valid email address</a></li>
-  </ul>
-</ErrorSummary>
-```
-
-### 2. Single error
-
-```svelte
-<ErrorSummary title="Please fix the following">
-  <ul>
-    <li><a href="#password">Password must be at least 8 characters</a></li>
-  </ul>
-</ErrorSummary>
-```
-
-### 3. Focus on submit
+Bind the component with `bind:this`. After a failed submit, wait for Svelte to render the errors with `tick()` and call `focus()` on the bound instance. For subsequent failed submissions, call it again even if the same errors remain.
 
 ```svelte
 <script lang="ts">
   import ErrorSummary from "./ErrorSummary.svelte";
-  let summaryEl: HTMLElement | undefined = $state();
-  function submit() {
-    validate();
-    if (errors.length) summaryEl?.focus();
+  import { tick } from "svelte";
+  let name = $state("");
+  let invalid = $state(false);
+  let summary: { focus(): void } | undefined = $state();
+  async function submit(event: SubmitEvent) {
+    event.preventDefault();
+    invalid = !name.trim();
+    if (invalid) {
+      await tick();
+      summary?.focus();
+    }
   }
 </script>
 
-<ErrorSummary
-  title="Errors"
-  bind:this={summaryEl}
->
-  <ul>
-    {#each errors as e}<li><a href={`#${e.id}`}>{e.message}</a></li>{/each}
-  </ul>
-</ErrorSummary>
-```
-
-### 4. Paired with `Form` and `Field`
-
-```svelte
 <form onsubmit={submit}>
-  {#if errors.length}
-    <ErrorSummary title="There is a problem">
+  {#if invalid}
+    <ErrorSummary
+      title="There is a problem"
+      bind:this={summary}
+    >
       <ul>
-        {#each errors as e}
-          <li><a href={`#${e.id}`}>{e.message}</a></li>
-        {/each}
+        <li><a href="#full-name">Enter your name</a></li>
       </ul>
     </ErrorSummary>
   {/if}
-  <Field
-    label="Name"
-    error={errors.name}
-  >
-    <TextInput
-      label="Name"
-      bind:value={name}
-    />
-  </Field>
+  <label for="full-name">Full name</label>
+  <input
+    id="full-name"
+    aria-invalid={invalid || undefined}
+    bind:value={name}
+  />
+  <button type="submit">Continue</button>
 </form>
 ```
 
-### 5. Localised title
+### Multiple linked errors
 
 ```svelte
+<script lang="ts">
+  import ErrorSummary from "./ErrorSummary.svelte";
+</script>
+
 <ErrorSummary title="Il y a un problème">
-  <ul><li><a href="#email">Entrez un e-mail valide</a></li></ul>
+  <ul>
+    <li><a href="#contact-name">Entrez votre nom</a></li>
+    <li><a href="#contact-email">Entrez un e-mail valide</a></li>
+  </ul>
 </ErrorSummary>
+<label for="contact-name">Nom</label>
+<input
+  id="contact-name"
+  aria-invalid="true"
+/>
+<label for="contact-email">E-mail</label>
+<input
+  id="contact-email"
+  type="email"
+  aria-invalid="true"
+/>
 ```
 
 ## Accessibility

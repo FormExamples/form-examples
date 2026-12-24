@@ -49,6 +49,7 @@ Import `DateTimeView` and pass an ISO 8601 `value`. Format the display string yo
 
   const iso = "2026-01-31T10:00:00Z";
   const formatted = new Intl.DateTimeFormat("en-US", {
+    timeZone: "UTC",
     dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date(iso));
@@ -64,6 +65,10 @@ Import `DateTimeView` and pass an ISO 8601 `value`. Format the display string yo
 ### With custom children
 
 ```svelte
+<script lang="ts">
+  import DateTimeView from "./DateTimeView.svelte";
+</script>
+
 <DateTimeView value="2026-01-31T10:00:00Z">
   <strong>Today</strong>
 </DateTimeView>

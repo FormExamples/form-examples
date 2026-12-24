@@ -15,10 +15,13 @@
     //   ...restProps — additional HTML attributes spread onto the <div>.
     //
     // Syntax:
-    //   <OverlayContainer open={isOpen} onclick={close}>…</OverlayContainer>
+    //   <OverlayContainer open={isOpen} onclick={closeOnBackdrop}>…</OverlayContainer>
     //
     // Examples:
-    //   <OverlayContainer open={modalOpen} label="Modal backdrop" onclick={close}>
+    //   function closeOnBackdrop(event: MouseEvent) {
+    //     if (event.target === event.currentTarget) modalOpen = false;
+    //   }
+    //   <OverlayContainer open={modalOpen} label="Modal backdrop" onclick={closeOnBackdrop}>
     //     <div role="dialog" aria-modal="true">…</div>
     //   </OverlayContainer>
     //
@@ -55,7 +58,7 @@
         open?: boolean;
         /** aria-label */
         label?: string;
-        /** Click handler (typically backdrop-close) */
+        /** Native click handler. Compare target and currentTarget for backdrop dismissal. */
         onclick?: (event: MouseEvent) => void;
         /** Overlay content */
         children: Snippet;
@@ -67,11 +70,11 @@
     class={["overlay-container", className]}
     role="presentation"
     data-open={open}
-    aria-hidden={!open}
-    hidden={!open}
     aria-label={label}
     {onclick}
     {...restProps}
+    hidden={!open || restProps.hidden}
+    aria-hidden={!open || restProps.hidden ? true : (restProps["aria-hidden"] ?? false)}
 >
     {@render children?.()}
 </div>

@@ -55,5 +55,6 @@
     data-type={type}
     {...restProps}
 >
-    {#if label}<span class="screen-reader-span">{`${label}\u00a0`}</span>{/if}{@render children?.()}
+    {#if label?.trim()}<span class="screen-reader-span">{`${label}\u00a0`}</span
+        >{/if}{@render children?.()}
 </span>

@@ -7,10 +7,10 @@
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleCertificates } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1StateAndDecedent from '#lib/components/steps/Step1StateAndDecedent.svelte';
   import Step2Death from '#lib/components/steps/Step2Death.svelte';
@@ -107,7 +107,7 @@
 
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
-  <Form label="US Standard Certificate of Death" onsubmit={submit}>
+  <Form novalidate label="US Standard Certificate of Death" onsubmit={submit}>
     <Step1StateAndDecedent />
     <Step2Death />
     <Step3Certifier />

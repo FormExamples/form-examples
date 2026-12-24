@@ -1,9 +1,9 @@
 <script lang="ts">
   import { store } from '#lib/state.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import FlagBanner from '#lib/components/ui/FlagBanner.svelte';
   import {
     bloodLossBandLabel,
@@ -83,6 +83,7 @@
       error={store.errors['step-12-surgeon-override-reason']}
     >
       <TextAreaInput
+        autoResize
         id="step-12-surgeon-override-reason"
         label="Override reason (required when overriding)"
         rows={2}
@@ -95,6 +96,7 @@
   <div class="field-grid">
     <Field label="Final attestation" class="field-span-2">
       <TextAreaInput
+        autoResize
         label="Final attestation"
         rows={3}
         bind:value={store.data.summary.finalAttestation}

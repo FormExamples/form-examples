@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     // Emoji component
     //
@@ -58,6 +59,6 @@
 <span
     class={["emoji", className]}
     role="img"
-    aria-label={label}
-    {...restProps}>{emoji}</span
+    {...restProps}
+    aria-label={resolveLabel(label, restProps["aria-label"])}>{emoji}</span
 >

@@ -6,14 +6,20 @@ One section link in the navigation.
 
 See [components/section-link/index.md](../../../components/section-link/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
 
-## Svelte usage
+## Usage
+
+The link text names the destination. To add context, pass a `label` that includes the visible text. A nonblank `aria-label` takes precedence. Blank values preserve the supplied label.
 
 ```svelte
 <script lang="ts">
   import SectionLink from "./SectionLink.svelte";
 </script>
 
-<SectionLink />
+<SectionLink
+  href="#fees"
+  label="Fees for library services">Fees</SectionLink
+>
+<h2 id="fees">Fees for library services</h2>
 ```
 
 ## Files

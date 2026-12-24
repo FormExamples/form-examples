@@ -8,12 +8,28 @@ See [components/multi-select/index.md](../../../components/multi-select/index.md
 
 ## Svelte usage
 
+Bind an array of strings. The native select keeps `multiple` even when a shared set of attributes includes `multiple={false}`. Use `Select` for a single choice.
+
+A form reset restores the initial selection and updates `bind:value`. Supply `defaultValue` for a different reset value. Cancelling the reset preserves the current selection.
+
 ```svelte
 <script lang="ts">
   import MultiSelect from "./MultiSelect.svelte";
+  let colours = $state(["blue", "gold"]);
 </script>
 
-<MultiSelect />
+<form>
+  <MultiSelect
+    label="Palette"
+    name="colour"
+    bind:value={colours}
+  >
+    <option value="blue">Blue</option>
+    <option value="green">Green</option>
+    <option value="gold">Gold</option>
+  </MultiSelect>
+  <button type="reset">Reset</button>
+</form>
 ```
 
 ## Files

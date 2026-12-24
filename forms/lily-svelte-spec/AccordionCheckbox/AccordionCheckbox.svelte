@@ -57,9 +57,10 @@
     //   - MDN input type=checkbox: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox
     //   - MDN aria-controls: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-controls
 
+    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
-    import type { Snippet } from "svelte";
+    import { untrack, type Snippet } from "svelte";
 
     let {
         class: className = "",
@@ -79,6 +80,8 @@
         children: Snippet;
     } & Omit<SvelteHTMLElements["div"], "label" | "checked" | "id" | "children"> = $props();
 
+    const initialChecked = untrack(() => checked);
+
     $effect(() =>
         warnMissingName(
             "AccordionCheckbox",
@@ -87,6 +90,21 @@
             restProps["aria-labelledby"],
         ),
     );
+
+    // A reset callback can follow another click. Read the live checkbox
+    // so that a newer edit wins over the original default. During hydration,
+    // Svelte supplies the live value before bind:this sets the reference.
+    let checkbox: HTMLInputElement;
+    let panel: HTMLDivElement;
+
+    // Binding changes and resets can collapse a panel while someone is
+    // editing a child control. Move focus before the browser hides it.
+    $effect.pre(() => {
+        if (!checked && panel) {
+            const root = panel.getRootNode() as Document | ShadowRoot;
+            if (panel.contains(root.activeElement)) checkbox.focus();
+        }
+    });
 
     const uid = $props.id();
     const generatedId = `accordion-checkbox-${uid}`;
@@ -102,11 +120,14 @@
 >
     <input
         type="checkbox"
+        bind:this={checkbox}
         class="accordion-checkbox-input"
         id={checkboxId}
         aria-controls={panelId}
         aria-expanded={checked}
-        bind:checked
+        bind:checked={() => checked, (next) => (checked = checkbox?.checked ?? next)}
+        defaultChecked={initialChecked}
+        {@attach inputReset(null, (input) => (checked = input.checked))}
     />
     <label
         class="accordion-checkbox-label"
@@ -115,6 +136,7 @@
         {label}
     </label>
     <div
+        bind:this={panel}
         class="accordion-checkbox-panel"
         id={panelId}
         role="region"

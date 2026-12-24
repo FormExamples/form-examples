@@ -23,4 +23,13 @@ describe("Meter", () => {
         render(Subject, { props: { label: "M", value: 10, "data-testid": "m" } });
         expect(screen.getByTestId("m")).toBeTruthy();
     });
+
+    test("an empty forwarded name preserves the supplied label", async () => {
+        const { getByRole, rerender } = render(Subject, {
+            props: { label: "Activity", value: 1, "aria-label": "Account activity" },
+        });
+        const element = getByRole("meter", { name: "Account activity" });
+        await rerender({ "aria-label": "  " });
+        expect(getByRole("meter", { name: "Activity" })).toBe(element);
+    });
 });

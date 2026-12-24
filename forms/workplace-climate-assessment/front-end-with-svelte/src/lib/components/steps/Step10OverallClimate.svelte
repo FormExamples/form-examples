@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { DOMAINS, RECOMMEND_OPTIONS, surveyItems } from '#lib/engine/rules.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import LikertItem from '#lib/components/ui/LikertItem.svelte';
   import type { LikertValue } from '#lib/engine/types.js';
@@ -42,6 +42,7 @@
     inputId="biggestStrength"
   >
     <TextAreaInput
+      autoResize
       id="biggestStrength"
       label="Biggest strength"
       rows={3}
@@ -55,6 +56,7 @@
     inputId="biggestImprovement"
   >
     <TextAreaInput
+      autoResize
       id="biggestImprovement"
       label="Biggest improvement"
       rows={3}
@@ -65,6 +67,7 @@
 
   <Field label="Any other comments? (Optional)" inputId="otherComments">
     <TextAreaInput
+      autoResize
       id="otherComments"
       label="Other comments"
       rows={3}

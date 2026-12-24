@@ -1,6 +1,6 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   import { assessment } from '#lib/stores/assessment.svelte.js';
@@ -12,6 +12,7 @@
   <p class="hint">Practical arrangements and wishes for your affairs</p>
   <Field label="Financial arrangements" inputId="financialArrangements">
     <TextAreaInput
+      autoResize
       id="financialArrangements"
       label="Financial arrangements"
       rows={3}
@@ -22,6 +23,7 @@
 
   <Field label="Property matters" inputId="propertyMatters">
     <TextAreaInput
+      autoResize
       id="propertyMatters"
       label="Property matters"
       rows={3}
@@ -32,6 +34,7 @@
 
   <Field label="Pet care instructions" inputId="petCareInstructions">
     <TextAreaInput
+      autoResize
       id="petCareInstructions"
       label="Pet care instructions"
       rows={3}
@@ -42,6 +45,7 @@
 
   <Field label="Social media wishes" inputId="socialMediaWishes">
     <TextAreaInput
+      autoResize
       id="socialMediaWishes"
       label="Social media wishes"
       rows={2}
@@ -52,6 +56,7 @@
 
   <Field label="Personal belongings" inputId="personalBelongings">
     <TextAreaInput
+      autoResize
       id="personalBelongings"
       label="Personal belongings"
       rows={3}
@@ -62,6 +67,7 @@
 
   <Field label="Funeral wishes" inputId="funeralWishes">
     <TextAreaInput
+      autoResize
       id="funeralWishes"
       label="Funeral wishes"
       rows={4}
@@ -72,6 +78,7 @@
 
   <Field label="Will details" inputId="willDetails">
     <TextAreaInput
+      autoResize
       id="willDetails"
       label="Will details"
       rows={3}
@@ -82,6 +89,7 @@
 
   <Field label="Power of Attorney details" inputId="powerOfAttorneyDetails">
     <TextAreaInput
+      autoResize
       id="powerOfAttorneyDetails"
       label="Power of Attorney details"
       rows={4}

@@ -1,21 +1,22 @@
 # FloatingPanel
 
-A floating panel container that overlays page content, typically used for tooltips, popovers, dropdown menus, or contextual UI. The panel renders conditionally based on an `open` prop and is fully removed from the DOM when closed.
+A named floating region for contextual controls or information.
 
 ## What it is
 
-A Svelte 5 component that conditionally renders a `<div>` with `role="region"` and an `aria-label`. It does not apply positioning styles; consumers supply all CSS for placement relative to a trigger element.
+A Svelte 5 component that renders a `<div>` with `role="region"` and `popover="manual"`. The consumer supplies positioning styles.
 
 ## What it does
 
-- When `open` is truthy, renders `<div class="floating-panel ..." role="region" aria-label={label}>` containing the `children` snippet.
-- When `open` is falsy, renders nothing at all (element removed from the DOM via `{#if open}`).
-- Spreads any additional HTML attributes onto the panel `<div>`.
+- Keeps the panel mounted while closed, preserving child state and a stable ID.
+- Shows it in the top layer while open. Where the Popover API is unavailable, it toggles `hidden`.
+- Synchronizes `bind:open` on native `toggle` events and forwards the event to `ontoggle`.
+- Leaves trigger interactions, Escape and outside clicks to the consumer.
 
 ## When to use it
 
 - Building custom popovers, dropdown menus, or tooltip-style surfaces with consumer-controlled positioning.
-- Floating UI overlays where presence in the DOM should follow visibility state (to avoid tab-order leaks).
+- Filters that should keep their values when the panel closes.
 - Contextual help panels, filter panels, or option sheets anchored to a trigger.
 
 ## When not to use it
@@ -32,103 +33,44 @@ Manage an `open` boolean in consumer state. Render `FloatingPanel` next to its t
 ## Props
 
 - `class` (string, optional) - CSS class appended after the base `floating-panel` class.
-- `open` (boolean, default `false`) - Whether the panel is rendered. When `false`, the element is not in the DOM.
+- `open` (boolean, default `false`) - Whether the panel is visible. Bindable via `bind:open`.
 - `label` (string, required) - Accessible name applied via `aria-label`.
 - `children` (Snippet, required) - Panel content.
 - `...restProps` - Additional HTML attributes spread onto the `<div>`.
 
 ## Usage
 
+The panel keeps its children mounted. Close it and reopen it to see that the checkbox retains its value. The Done button returns focus to the trigger.
+
 ```svelte
 <script lang="ts">
   import FloatingPanel from "./FloatingPanel.svelte";
+  const id = $props.id();
   let open = $state(false);
-</script>
-
-<button onclick={() => (open = !open)}>Toggle</button>
-<FloatingPanel
-  {open}
-  label="Options"
->
-  <p>Some contextual options.</p>
-</FloatingPanel>
-```
-
-```svelte
-<script lang="ts">
-  import FloatingPanel from "./FloatingPanel.svelte";
-  let filtersVisible = $state(false);
-</script>
-
-<button onclick={() => (filtersVisible = !filtersVisible)}>Filters</button>
-<FloatingPanel
-  open={filtersVisible}
-  label="Filters"
->
-  <form>
-    <label>Category <input name="category" /></label>
-  </form>
-</FloatingPanel>
-```
-
-```svelte
-<script lang="ts">
-  import FloatingPanel from "./FloatingPanel.svelte";
-  let open = $state(false);
-  function onKey(e: KeyboardEvent) {
-    if (e.key === "Escape") open = false;
+  let trigger: HTMLButtonElement;
+  function close() {
+    open = false;
+    trigger.focus();
   }
 </script>
 
-<svelte:window on:keydown={onKey} />
-<button onclick={() => (open = true)}>Open panel</button>
-<FloatingPanel
-  {open}
-  label="Details"
->
-  <p>Press Escape to close.</p>
-  <button onclick={() => (open = false)}>Close</button>
-</FloatingPanel>
-```
-
-```svelte
-<script lang="ts">
-  import FloatingPanel from "./FloatingPanel.svelte";
-  let open = $state(true);
-</script>
-
-<FloatingPanel
-  {open}
-  label="Contextual help"
-  class="help-panel"
-  data-testid="help-panel"
->
-  <h3>Help</h3>
-  <p>More information about this field.</p>
-</FloatingPanel>
-```
-
-```svelte
-<script lang="ts">
-  import FloatingPanel from "./FloatingPanel.svelte";
-  let open = $state(false);
-  let anchor: HTMLButtonElement;
-</script>
-
 <button
-  bind:this={anchor}
-  onclick={() => (open = !open)}>Menu</button
+  type="button"
+  bind:this={trigger}
+  aria-controls={id}
+  aria-expanded={open}
+  onclick={() => (open = !open)}>Filters</button
 >
 <FloatingPanel
-  {open}
-  label="Actions"
-  aria-labelledby="menu-heading"
+  {id}
+  bind:open
+  label="Filters"
 >
-  <h2 id="menu-heading">Actions</h2>
-  <ul>
-    <li><button onclick={() => (open = false)}>Edit</button></li>
-    <li><button onclick={() => (open = false)}>Delete</button></li>
-  </ul>
+  <label><input type="checkbox" /> Available now</label>
+  <button
+    type="button"
+    onclick={close}>Done</button
+  >
 </FloatingPanel>
 ```
 
@@ -137,7 +79,7 @@ Manage an `open` boolean in consumer state. Render `FloatingPanel` next to its t
 - `role="region"` marks the panel as a landmark region.
 - `aria-label` names that region.
 - Consumers are responsible for focus management (moving focus in/out, Escape-to-close, outside-click).
-- When `open` is `false` the panel is removed from the DOM, so it is not reachable by Tab or screen reader navigation.
+- While closed, the panel stays mounted and its controls leave the tab order.
 
 ## Related components
 

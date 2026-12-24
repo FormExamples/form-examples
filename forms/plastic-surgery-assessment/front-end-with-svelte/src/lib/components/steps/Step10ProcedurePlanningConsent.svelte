@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
@@ -18,6 +18,7 @@
 
   <Field label="Proposed procedure" inputId="proposedProcedure">
     <TextAreaInput
+      autoResize
       id="proposedProcedure"
       label="Proposed procedure"
       rows={2}
@@ -138,6 +139,7 @@
 
   <Field label="Anticipated risks" inputId="anticipatedRisks">
     <TextAreaInput
+      autoResize
       id="anticipatedRisks"
       label="Anticipated risks"
       rows={2}
@@ -147,6 +149,7 @@
 
   <Field label="Alternative treatments discussed" inputId="alternativeTreatments">
     <TextAreaInput
+      autoResize
       id="alternativeTreatments"
       label="Alternative treatments discussed"
       rows={2}
@@ -202,6 +205,12 @@
   </Field>
 
   <Field label="Follow-up plan" inputId="followUpPlan">
-    <TextAreaInput id="followUpPlan" label="Follow-up plan" rows={2} bind:value={d.followUpPlan} />
+    <TextAreaInput
+      autoResize
+      id="followUpPlan"
+      label="Follow-up plan"
+      rows={2}
+      bind:value={d.followUpPlan}
+    />
   </Field>
 </Fieldset>

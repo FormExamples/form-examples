@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import type { FallPreventionPlan } from '#lib/engine/types.js';
@@ -49,6 +49,7 @@
 
   <Field label="Plan notes" inputId="planNotes">
     <TextAreaInput
+      autoResize
       id="planNotes"
       label="Plan notes"
       rows={4}

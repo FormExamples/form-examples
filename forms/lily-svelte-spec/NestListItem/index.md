@@ -13,25 +13,46 @@ NestListItem is one row of a nest list, holding a link, or a nest button and the
 ## Props
 
 - `value`: string (optional) -- the row's name in `path`
-- `children`: slot (required) -- a link, a `nest-back-button`, or a `nest-button` followed by a `nest-list`
+- `children`: Snippet (required) -- a link, a `nest-back-button`, or a `nest-button` followed by a `nest-list`
 - `...restProps`: unknown -- additional attributes spread onto the `<li>`
 
 ## Usage
 
-```html
-<NestNav label="Departments">
+Choose a stable `value` that is unique among siblings. If a reused row changes value, the navigation shows the deepest level that still matches `path`. Restoring the value reopens the branch.
+
+```svelte
+<script lang="ts">
+  import NestNav from "../NestNav/NestNav.svelte";
+  import NestButton from "../NestButton/NestButton.svelte";
+  import NestBackButton from "../NestBackButton/NestBackButton.svelte";
+  import NestList from "../NestList/NestList.svelte";
+  import NestListItem from "./NestListItem.svelte";
+  let path = $state<string[]>(["books"]);
+  let renamed = $state(false);
+</script>
+
+<label
+  ><input
+    type="checkbox"
+    bind:checked={renamed}
+  /> Change the row key</label
+>
+<NestNav
+  label="Departments"
+  bind:path
+>
   <NestList>
-    <NestListItem><a href="/gift-cards">Gift cards</a></NestListItem>
-    <NestListItem value="electronics">
-      <NestButton>Electronics</NestButton>
-      <NestList label="Electronics">
+    <NestListItem><a href="/gifts">Gifts</a></NestListItem>
+    <NestListItem value={renamed ? "reading" : "books"}>
+      <NestButton>Books</NestButton>
+      <NestList label="Books">
         <NestListItem><NestBackButton>All departments</NestBackButton></NestListItem>
-        <NestListItem><a href="/electronics">All electronics</a></NestListItem>
-        <NestListItem><a href="/electronics/cameras">Cameras</a></NestListItem>
+        <NestListItem><a href="/books/fiction">Fiction</a></NestListItem>
       </NestList>
     </NestListItem>
   </NestList>
 </NestNav>
+<output>{path.join(" / ") || "Home"}</output>
 ```
 
 ## Keyboard Interactions

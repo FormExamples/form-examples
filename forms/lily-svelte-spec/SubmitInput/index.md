@@ -123,6 +123,8 @@ Inside the `Form` component:
 
 ## Accessibility
 
+- With `disabled`, the control leaves the tab order. Use `aria-disabled="true"` to keep it focusable while blocking activation. Remove the attribute or set it to `false` to enable the control again.
+
 - Native `<input type="submit">` has implicit button semantics.
 - The `value` attribute is the accessible name.
 - Keyboard: Enter and Space activate the button.

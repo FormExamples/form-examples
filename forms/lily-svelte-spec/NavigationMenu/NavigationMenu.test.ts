@@ -161,4 +161,59 @@ describe("NavigationMenu overflow", () => {
         expect(container.querySelector(".navigation-menu-more-list")!.children.length).toBe(0);
         expect(container.querySelector(".navigation-menu-list")!.children.length).toBe(6);
     });
+
+    test("overflow buttons point to their own lists when two menus share a page", () => {
+        width = 260;
+        const first = mount().container;
+        const second = mount().container;
+        for (const container of [first, second]) {
+            const trigger = container.querySelector("button")!;
+            const list = container.querySelector(".navigation-menu-more-list")!;
+            expect(document.getElementById(trigger.getAttribute("aria-controls")!)).toBe(list);
+        }
+    });
+
+    test("blank overflow labels leave every link in the main list until a translation arrives", async () => {
+        width = 260;
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+        try {
+            const { container, rerender } = mount({ moreLabel: "  " });
+            const more = container.querySelector<HTMLElement>(".navigation-menu-more")!;
+            const list = container.querySelector(".navigation-menu-more-list")!;
+            expect(more.hidden).toBe(true);
+            expect(list.children).toHaveLength(0);
+            expect(container.querySelector("nav")!.hasAttribute("data-overflow")).toBe(false);
+            await rerender({ moreLabel: "More" });
+            expect(more.hidden).toBe(false);
+            expect(list.children.length).toBeGreaterThan(0);
+            await rerender({ moreLabel: "" });
+            expect(more.hidden).toBe(true);
+            expect(list.children).toHaveLength(0);
+        } finally {
+            warn.mockRestore();
+        }
+    });
+
+    test("changing the overflow translation refits links without closing the disclosure", async () => {
+        width = 300;
+        Object.defineProperty(HTMLElement.prototype, "offsetWidth", {
+            configurable: true,
+            get(this: HTMLElement) {
+                if (this.hidden) return 0;
+                if (this.classList.contains("navigation-menu-more"))
+                    return this.textContent?.includes("Weitere") ? 130 : 40;
+                return 100;
+            },
+        });
+        const { container, rerender } = mount();
+        const menu = container.querySelector<HTMLElement>(".navigation-menu-more-list")!;
+        const more = screen.getByRole("button", { name: "More" });
+        await fireEvent.click(more);
+        expect(menu.children).toHaveLength(3);
+        await rerender({ moreLabel: "Weitere Seiten" });
+        expect(screen.getByRole("button", { name: "Weitere Seiten" })).toBe(more);
+        expect(more.getAttribute("aria-expanded")).toBe("true");
+        expect(menu.hidden).toBe(false);
+        expect(menu.children).toHaveLength(4);
+    });
 });

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import MetricRow from '#lib/components/ui/MetricRow.svelte';
   import { metricsForCategory } from '#lib/config/metrics.js';
 

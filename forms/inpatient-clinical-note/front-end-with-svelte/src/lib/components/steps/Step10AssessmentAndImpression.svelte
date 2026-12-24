@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import * as options from '#lib/config/options.js';
   import { TOTAL_STEPS } from '#lib/config/steps.js';
 
@@ -22,6 +22,7 @@
     inputId="assessment-clinicalImpression"
   >
     <TextAreaInput
+      autoResize
       id="assessment-clinicalImpression"
       aria-describedby="assessment-clinicalImpression-desc"
       label="Clinical impression"
@@ -33,6 +34,7 @@
 
   <Field label="Differential diagnosis" inputId="assessment-differentialDiagnosis">
     <TextAreaInput
+      autoResize
       id="assessment-differentialDiagnosis"
       label="Differential diagnosis"
       rows={3}

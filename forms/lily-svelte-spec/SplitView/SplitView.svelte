@@ -32,7 +32,7 @@
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
-    import { attachSplitView } from "../widget-keys";
+    import { attachSplitView, splitterValue } from "../widget-keys";
 
     let {
         class: className = "",
@@ -72,16 +72,49 @@
         | "onSplitChange"
     > = $props();
 
+    const primaryId = $props.id();
+    const percent = $derived(splitterValue(splitPercent));
     let rootEl = $state<HTMLElement>();
+    let binding: ReturnType<typeof attachSplitView> | undefined;
 
-    $effect(() =>
-        attachSplitView(rootEl!, {
+    $effect(() => {
+        binding = attachSplitView(rootEl!, {
             onChange(next) {
                 splitPercent = next;
                 onSplitChange?.(next);
             },
-        }),
-    );
+        });
+        return binding;
+    });
+
+    // A stable snippet can replace its separator inside an if block.
+    // Ignore changes within the panes, which may contain their own splitters.
+    $effect(() => {
+        if (!divider || !rootEl) return;
+        const root = rootEl;
+        const first = root.querySelector(":scope > .split-view-primary");
+        const second = root.querySelector(":scope > .split-view-secondary");
+        const changes = new MutationObserver((records) => {
+            if (
+                records.some(({ target }) => !first?.contains(target) && !second?.contains(target))
+            ) {
+                binding?.refresh();
+            }
+        });
+        changes.observe(root, {
+            childList: true,
+            subtree: true,
+            attributeFilter: ["role", "aria-valuenow"],
+        });
+        return () => changes.disconnect();
+    });
+
+    $effect(() => {
+        // Reconcile after a bound percentage or a divider snippet changes.
+        void percent;
+        void divider;
+        binding?.refresh();
+    });
 </script>
 
 <!-- SplitView.svelte -->
@@ -91,10 +124,13 @@
     role={label ? "group" : undefined}
     aria-label={label}
     data-orientation={orientation}
-    data-split-percent={splitPercent}
+    data-split-percent={percent}
     {...restProps}
 >
-    <section class="split-view-primary">
+    <section
+        class="split-view-primary"
+        id={primaryId}
+    >
         {@render primary()}
     </section>
     {#if divider}
@@ -104,8 +140,10 @@
         <div
             class="split-view-divider"
             role="separator"
+            aria-label={label}
+            aria-controls={primaryId}
             aria-orientation={orientation}
-            aria-valuenow={splitPercent}
+            aria-valuenow={percent}
             aria-valuemin={0}
             aria-valuemax={100}
             tabindex="0"

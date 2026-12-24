@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const s = assessment.data.presentingSymptoms;
   const yesNo = [
@@ -76,6 +76,7 @@
 
   <Field label="Other symptoms" inputId="otherSymptoms">
     <TextAreaInput
+      autoResize
       id="otherSymptoms"
       label="Other symptoms"
       rows={3}

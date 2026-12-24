@@ -38,23 +38,30 @@ A headless Svelte 5 component inspired by the U.S. Web Design System (USWDS) Ban
 
 ## Usage
 
+Use `bind:expanded` to read or update the disclosure state. A missing or blank `panelId` uses an ID generated for this instance. The button stays focusable when `aria-disabled` prevents toggling.
+
 ```svelte
 <script lang="ts">
   import GovernmentBanner from "./GovernmentBanner.svelte";
-
   let expanded = $state(false);
+  let locked = $state(true);
 </script>
 
-<GovernmentBanner
-  label="Official government website"
-  headerText="An official website of the United States government"
-  expandLabel="Here's how you know"
-  {expanded}
-  ontoggle={(next) => (expanded = next)}
+<label
+  ><input
+    type="checkbox"
+    bind:checked={locked}
+  /> Lock details</label
 >
-  <p>Official websites use .gov</p>
-  <p>Secure .gov websites use HTTPS</p>
-</GovernmentBanner>
+<GovernmentBanner
+  label="Service information"
+  headerText="City library service"
+  expandLabel="About this service"
+  aria-disabled={locked}
+  bind:expanded
+>
+  <p>Managed by the city library team.</p></GovernmentBanner
+>
 ```
 
 ## Accessibility

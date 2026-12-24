@@ -8,10 +8,10 @@
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1PersonalInformation from '#lib/components/steps/Step1PersonalInformation.svelte';
   import Step2CapacityDeclaration from '#lib/components/steps/Step2CapacityDeclaration.svelte';
@@ -106,7 +106,7 @@
 
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
-  <Form label="Advance decision to refuse treatment" onsubmit={submit}>
+  <Form novalidate label="Advance decision to refuse treatment" onsubmit={submit}>
     <Step1PersonalInformation />
     <Step2CapacityDeclaration />
     <Step3Circumstances />

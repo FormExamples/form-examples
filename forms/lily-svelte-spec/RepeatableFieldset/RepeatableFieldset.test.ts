@@ -1,3 +1,4 @@
+import userEvent from "@testing-library/user-event";
 import { fireEvent, render, screen } from "@testing-library/svelte";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
@@ -14,6 +15,55 @@ afterEach(() => {
 });
 
 describe("RepeatableFieldset", () => {
+    test("Enter adds the first row, then Tab and Space remove it and return to Add", async () => {
+        render(Host, { props: { initial: [] } });
+        const user = userEvent.setup();
+        const root = document.querySelector(".repeatable-fieldset")!;
+        const addButton = root.querySelector<HTMLButtonElement>(".repeatable-fieldset-add")!;
+        addButton.focus();
+        await user.keyboard("{Enter}");
+
+        expect(root.getAttribute("data-count")).toBe("1");
+        expect(document.activeElement).toBe(root.querySelector("input"));
+        expect(root.querySelector('[role="status"]')?.textContent?.trim()).toBe("Medicine 1 added");
+        await user.tab();
+        expect(document.activeElement).toBe(root.querySelector(".repeatable-fieldset-remove"));
+        await user.keyboard(" ");
+
+        expect(root.getAttribute("data-count")).toBe("0");
+        expect(document.activeElement).toBe(addButton);
+        expect(root.querySelector('[role="status"]')?.textContent?.trim()).toBe(
+            "Medicine 1 removed",
+        );
+    });
+
+    test("prevented add and remove actions leave the count and status untouched", async () => {
+        render(Host, { props: { initial: [{ name: "Aspirin" }] } });
+        const root = document.querySelector(".repeatable-fieldset")!;
+        for (const kind of ["add", "remove"]) {
+            const control = root.querySelector<HTMLButtonElement>(".repeatable-fieldset-" + kind)!;
+            control.addEventListener("click", (event) => event.preventDefault(), {
+                once: true,
+                capture: true,
+            });
+            await fireEvent.click(control);
+            expect(root.getAttribute("data-count")).toBe("1");
+            expect(root.querySelector('[role="status"]')?.textContent?.trim()).toBe("");
+        }
+    });
+
+    test("an explicit focus move before the update settles wins", async () => {
+        render(Host, { props: { initial: [{ name: "First" }] } });
+        const first = items()[0].querySelector("input")!;
+        const add = screen.getByRole("button", { name: "Add another medicine" });
+        add.focus();
+        add.click();
+        first.focus();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(items()).toHaveLength(2);
+        expect(document.activeElement).toBe(first);
+    });
+
     test("renders a fieldset named by its legend, one named fieldset per item", () => {
         render(Host, { props: { initial: [{ name: "Aspirin" }, { name: "Metformin" }] } });
         expect(screen.getByRole("group", { name: "Medicines" }).className).toContain(
@@ -82,5 +132,25 @@ describe("RepeatableFieldset", () => {
         expect(screen.getByTestId("names").textContent).toBe("Ibuprofen");
         await fireEvent.click(screen.getByRole("button", { name: "Add another medicine" }));
         expect(container.querySelectorAll(".repeatable-fieldset-item")).toHaveLength(1);
+    });
+
+    test("removing the first item preserves the remaining row and its uncontrolled state", async () => {
+        render(Host, { props: { initial: [{ name: "First" }, { name: "Second" }] } });
+        const second = items()[1].querySelector("input")!;
+        second.setCustomValidity("Review this item");
+        await fireEvent.click(screen.getByRole("button", { name: "Remove medicine 1" }));
+        const remaining = items()[0].querySelector("input")!;
+        expect(remaining).toBe(second);
+        expect(remaining.validationMessage).toBe("Review this item");
+    });
+    test("a double activation in one turn cannot remove the next item too", async () => {
+        render(Host, {
+            props: { initial: [{ name: "First" }, { name: "Second" }, { name: "Third" }] },
+        });
+        const remove = screen.getByRole("button", { name: "Remove medicine 1" });
+        remove.click();
+        remove.click();
+        await Promise.resolve();
+        expect(screen.getByTestId("names").textContent).toBe("Second|Third");
     });
 });

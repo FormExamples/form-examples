@@ -9,7 +9,7 @@ A headless Svelte 5 component outputting a bare `<span>` with the base class `ai
 ## What it does
 
 - Renders `<span class="ai-label {className}" aria-label={label}>{text}</span>`.
-- Defaults both `text` and `label` to `"AI"` so it works out of the box.
+- Uses the visible text for its name when no label is supplied.
 - Spreads additional HTML attributes onto the `<span>`.
 
 ## When to use it
@@ -26,25 +26,25 @@ A headless Svelte 5 component outputting a bare `<span>` with the base class `ai
 
 ## How to use it
 
-Import `AiLabel` from `./AiLabel.svelte`. Optionally override `text` (what users see) and `label` (what screen readers announce).
+Provide translated text and an optional longer name.
 
 ## Props
 
 - `class` — string, default `""`. CSS class appended to `ai-label`.
-- `label` — string, default `"AI"`. Accessible name via `aria-label`.
-- `text` — string, default `"AI"`. Visible text inside the span.
+- `label` — optional string. A longer description for assistive technology.
+- `text` — required string. Visible text inside the span.
 - `...restProps` — additional HTML attributes spread onto the `<span>`.
 
 ## Usage
 
-### Default indicator inline
+Supply the visible text in the reader's language. By default it also names the indicator. Pass `label` when an abbreviation needs more context.
 
 ```svelte
 <script lang="ts">
   import AiLabel from "./AiLabel.svelte";
 </script>
 
-<p>This summary was created by <AiLabel /> based on your documents.</p>
+<p>Summary <AiLabel text="AI-generated" /></p>
 ```
 
 ### Custom visible text and label
@@ -100,6 +100,10 @@ Import `AiLabel` from `./AiLabel.svelte`. Optionally override `text` (what users
 ### With data attributes for tracking
 
 ```svelte
+<script lang="ts">
+  import AiLabel from "./AiLabel.svelte";
+</script>
+
 <AiLabel
   text="AI"
   label="AI-generated summary"
@@ -110,7 +114,7 @@ Import `AiLabel` from `./AiLabel.svelte`. Optionally override `text` (what users
 
 ## Accessibility
 
-- The `<span>` has no implicit role; `aria-label` provides the accessible name.
+- The indicator uses `role="img"` with an accessible name derived from the label or visible text.
 - Display-only, no keyboard behavior. Wrap in `<button>` if interactive.
 - Consumer-supplied CSS should provide sufficient contrast.
 - Follows AI transparency guidance.

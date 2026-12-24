@@ -5,7 +5,7 @@
   import { store } from '#lib/stores/assessment.svelte.js';
   import { CRITERIA, SECTIONS } from '#lib/engine/criteria.js';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from './Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
 
   let { section, step }: { section: string; step: number } = $props();
 
@@ -43,6 +43,7 @@
   {/each}
   <Field label={`Section ${section.toUpperCase()} notes`} class="field-span-2">
     <TextAreaInput
+      autoResize
       label={`Section ${section.toUpperCase()} notes`}
       rows={3}
       bind:value={store.data.notes[section]}

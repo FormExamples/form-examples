@@ -3,7 +3,7 @@
   import { page } from '$app/state';
   import { claimStore } from '#lib/stores/result.svelte.js';
   import Badge from '#lib/components/ui/Badge.svelte';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { Button } from '@lilydesignsystem/svelte-headless';
   import { calculateGrade } from '#lib/engine/grader.js';
   import { usedItems } from '#lib/engine/rules.js';

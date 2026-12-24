@@ -2,6 +2,8 @@
 
 An interactive Gantt table that displays project tasks and their timelines as a structured grid widget. Renders a `<table>` element with `role="grid"` and an accessible label, optionally accompanied by a visible `<caption>`.
 
+Use `caption` to name the schedule visibly. A nonblank `aria-label` takes precedence over `label`. When both are blank, the caption can supply the accessible name.
+
 ## What it is
 
 A Svelte 5 component that renders `<table role="grid">`, writing an optional `<caption>` when provided. The actual rows/cells are supplied by the composed sub-components `GanttTableThead`, `GanttTableTbody`, `GanttTableTfoot`, `GanttTableTr`, and `GanttTableTD`.
@@ -122,8 +124,8 @@ Import `GanttTable` along with the sub-components and compose head/body/foot row
 
 <GanttTable label="Schedule with columns">
   <colgroup>
-    <GanttTableTH />
-    <GanttTableTH span={3} />
+    <col />
+    <col span={3} />
   </colgroup>
   <GanttTableThead>
     <GanttTableTr>
@@ -197,17 +199,22 @@ Import `GanttTable` along with the sub-components and compose head/body/foot row
 </GanttTable>
 ```
 
+## Keyboard navigation
+
+Arrow keys move focus between visible cells. Home and End move within the row. Control + Home and Control + End move to the first and last cells in the grid. Enter or F2 focuses the first available control in a cell. Escape returns focus to the cell.
+
+Call `event.preventDefault()` in a cell or table `onkeydown` handler to reserve one key. Set `data-consumer-keys` on the table when your application manages both navigation and tab stops.
+
 ## Accessibility
 
 - `role="grid"` turns the table into an interactive grid widget for assistive tech.
 - `aria-label` gives the grid a name; `<caption>` provides a visible accessible name.
 - Row cells representing active time periods use `aria-selected="true"` and a roving `tabindex`, wired in `GanttTableTD`.
-- Consumers are expected to implement Arrow-key grid navigation (the component does not ship keyboard handlers).
 
 ## Related components
 
 - `GanttTableThead`, `GanttTableTbody`, `GanttTableTfoot` - structural sections.
-- `GanttTableTr`, `GanttTableTD`, `GanttTableTH` - row, cell, and column primitives.
+- `GanttTableTr`, `GanttTableTD`, `GanttTableTH` - row, data cell and header cell.
 - `DataTable` - non-time-based tabular data.
 - `CalendarTable` - calendar-by-date grid.
 - `KanbanTable` - status-based board grid.

@@ -1,9 +1,9 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { OPTIONS } from '#lib/config/options.js';
   import { assessmentStore } from '#lib/stores/assessment.svelte.js';
 
@@ -50,6 +50,7 @@
   </Field>
   <Field label="Goal 1" inputId="plan-goal1">
     <TextAreaInput
+      autoResize
       id="plan-goal1"
       label="Goal 1"
       rows={2}
@@ -58,13 +59,14 @@
     />
   </Field>
   <Field label="Goal 2" inputId="plan-goal2">
-    <TextAreaInput id="plan-goal2" label="Goal 2" rows={2} bind:value={d.plan.goal2} />
+    <TextAreaInput autoResize id="plan-goal2" label="Goal 2" rows={2} bind:value={d.plan.goal2} />
   </Field>
   <Field label="Goal 3" inputId="plan-goal3">
-    <TextAreaInput id="plan-goal3" label="Goal 3" rows={2} bind:value={d.plan.goal3} />
+    <TextAreaInput autoResize id="plan-goal3" label="Goal 3" rows={2} bind:value={d.plan.goal3} />
   </Field>
   <Field label="Education provided" inputId="plan-educationProvided">
     <TextAreaInput
+      autoResize
       id="plan-educationProvided"
       label="Education provided"
       rows={2}
@@ -73,6 +75,7 @@
   </Field>
   <Field label="Resources given" inputId="plan-resourcesGiven">
     <TextAreaInput
+      autoResize
       id="plan-resourcesGiven"
       label="Resources given"
       rows={2}
@@ -81,6 +84,7 @@
   </Field>
   <Field label="Monitoring indicators" inputId="plan-monitoringIndicators">
     <TextAreaInput
+      autoResize
       id="plan-monitoringIndicators"
       label="Monitoring indicators"
       rows={2}
@@ -137,6 +141,7 @@
   </Field>
   <Field label="Additional notes" inputId="plan-additionalNotes">
     <TextAreaInput
+      autoResize
       id="plan-additionalNotes"
       label="Additional notes"
       rows={3}

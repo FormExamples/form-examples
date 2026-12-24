@@ -1,8 +1,8 @@
 <script lang="ts">
   import { meeting } from '#lib/stores/meeting.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
   const s = meeting.data.signoff;
@@ -22,6 +22,7 @@
   </Field>
   <Field label="Additional notes" inputId="additionalNotes">
     <TextAreaInput
+      autoResize
       id="additionalNotes"
       label="Additional notes"
       rows={3}

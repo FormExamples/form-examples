@@ -37,6 +37,46 @@ Pass the numeric `value` (0-5) and a descriptive `label` (e.g. "4 out of 5 stars
 
 ## Usage
 
+Store the selected option in the application's change handler. The read-only preview updates while focus stays on the selected radio. Convert the radio value to a number and name the graphic with the full rating.
+
+```svelte
+<script lang="ts">
+  import FiveStarRatingView from "./FiveStarRatingView.svelte";
+  import FiveStarRatingRadioGroup from "../FiveStarRatingRadioGroup/FiveStarRatingRadioGroup.svelte";
+  import FiveStarRatingRadioInput from "../FiveStarRatingRadioInput/FiveStarRatingRadioInput.svelte";
+  const options = [
+    { value: "1", label: "1 star" },
+    { value: "2", label: "2 stars" },
+    { value: "3", label: "3 stars" },
+    { value: "4", label: "4 stars" },
+    { value: "5", label: "5 stars" },
+  ];
+  let selection = $state<(typeof options)[number]>();
+</script>
+
+<FiveStarRatingRadioGroup>
+  <legend>Rate the workshop</legend>
+  {#each options as option (option.value)}
+    <label>
+      <FiveStarRatingRadioInput
+        name="rating"
+        value={option.value}
+        checked={selection?.value === option.value}
+        onchange={() => (selection = option)}
+      />
+      {option.label}
+    </label>
+  {/each}
+</FiveStarRatingRadioGroup>
+<div role="status">
+  {#if selection}<FiveStarRatingView
+      value={Number(selection.value)}
+      label={`${selection.value} out of 5 stars`}
+    />
+  {/if}
+</div>
+```
+
 ```svelte
 <script lang="ts">
   import FiveStarRatingView from "./FiveStarRatingView.svelte";
@@ -86,28 +126,6 @@ Pass the numeric `value` (0-5) and a descriptive `label` (e.g. "4 out of 5 stars
   class="product-rating"
   data-testid="avg-stars"
 />
-```
-
-```svelte
-<script lang="ts">
-  import FiveStarRatingRadioGroup from "../FiveStarRatingRadioGroup/FiveStarRatingRadioGroup.svelte";
-  import FiveStarRatingView from "./FiveStarRatingView.svelte";
-  let rating = $state(0);
-  let saved = $state(0);
-</script>
-
-{#if saved > 0}
-  <FiveStarRatingView
-    value={saved}
-    label={`${saved} out of 5 stars`}
-  />
-{:else}
-  <FiveStarRatingRadioGroup
-    label="Rate this"
-    bind:value={rating}
-  />
-  <button onclick={() => (saved = rating)}>Save</button>
-{/if}
 ```
 
 ## Accessibility

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
   const c = assessment.data.clearanceDecision;
@@ -26,6 +26,7 @@
 
   <Field label="Clearance conditions" inputId="clearanceConditions">
     <TextAreaInput
+      autoResize
       id="clearanceConditions"
       label="Clearance conditions"
       rows={2}
@@ -35,6 +36,7 @@
 
   <Field label="Follow-up required" inputId="followUpRequired">
     <TextAreaInput
+      autoResize
       id="followUpRequired"
       label="Follow-up required"
       rows={2}
@@ -57,6 +59,7 @@
 
   <Field label="Additional notes" inputId="additionalNotes">
     <TextAreaInput
+      autoResize
       id="additionalNotes"
       label="Additional notes"
       rows={3}

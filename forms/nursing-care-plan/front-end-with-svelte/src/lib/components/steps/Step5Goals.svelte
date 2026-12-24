@@ -2,8 +2,8 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { createDefaultGoal } from '#lib/engine/utils.js';
   import type { Goal } from '#lib/engine/types.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import ListEditor from '#lib/components/ui/ListEditor.svelte';
 
@@ -38,6 +38,7 @@
               <label class="list-cell block sm:col-span-2">
                 <span class="mb-1 block text-sm font-medium text-base-content/80">SMART goal</span>
                 <TextAreaInput
+                  autoResize
                   label="SMART goal"
                   rows={2}
                   placeholder="e.g. Patient mobilises 10 m with a frame twice daily by 10 Jul"

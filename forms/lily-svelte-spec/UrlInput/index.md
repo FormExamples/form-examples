@@ -2,6 +2,8 @@
 
 A headless URL input built on the native HTML `<input type="url">` element. It provides built-in URL validation, may trigger URL-optimized keyboard layouts on mobile devices, and exposes a bindable `value` for Svelte 5 two-way binding.
 
+The native input keeps `type="url"` when other attributes are forwarded.
+
 ## What it is
 
 A thin, unstyled wrapper around `<input type="url">`. The component owns no CSS, no visual styling, no placeholder text, and no error messaging — it is purely a semantic input carrying an accessible label.
@@ -12,6 +14,8 @@ A thin, unstyled wrapper around `<input type="url">`. The component owns no CSS,
 - Supports `bind:value` via Svelte 5 `$bindable()`.
 - Passes through `required` and `disabled` attributes.
 - Spreads any additional HTML attributes (such as `placeholder`, `name`, `id`, `pattern`, `autocomplete`) onto the native element.
+
+A form reset restores the initial text and updates `bind:value`. Supply `defaultValue` for a different reset value. Cancelling a reset preserves the edit.
 
 ## When to use it
 
@@ -35,7 +39,7 @@ Import the component, bind `value`, and supply an accessible `label`. Wrap in a 
 | Prop       | Type      | Default | Description                                               |
 | ---------- | --------- | ------- | --------------------------------------------------------- |
 | `class`    | `string`  | `""`    | Additional CSS class appended to the base class name.     |
-| `label`    | `string`  | —       | Required. Accessible name set on `aria-label`.            |
+| `label`    | `string`  | —       | Optional with a visible label or `aria-labelledby`.       |
 | `value`    | `string`  | `""`    | Bindable URL value. Supports `bind:value`.                |
 | `required` | `boolean` | `false` | Sets the native `required` attribute for form validation. |
 | `disabled` | `boolean` | `false` | Sets the native `disabled` attribute.                     |
@@ -85,11 +89,13 @@ Import the component, bind `value`, and supply an accessible `label`. Wrap in a 
   required
   {error}
 >
-  <UrlInput
-    label="Homepage"
-    bind:value={homepage}
-    required
-  />
+  {#snippet children({ id, describedBy, invalid })}<UrlInput
+      {id}
+      aria-describedby={describedBy}
+      aria-invalid={invalid}
+      bind:value={homepage}
+      required
+    />{/snippet}
 </Field>
 ```
 

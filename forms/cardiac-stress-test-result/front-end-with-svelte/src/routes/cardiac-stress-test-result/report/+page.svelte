@@ -5,8 +5,8 @@
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
 
   import { Button, ErrorSummary, Form, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1ReportIdentification from '#lib/components/steps/Step1ReportIdentification.svelte';
   import Step2ExaminationDetails from '#lib/components/steps/Step2ExaminationDetails.svelte';

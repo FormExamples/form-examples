@@ -13,6 +13,23 @@ afterEach(() => {
 });
 
 describe("InternationalPatientSummarySection", () => {
+    test("two summaries can name the same section independently", () => {
+        render(Subject, { props: { section: "results", heading: "結果", idPrefix: "first" } });
+        render(Subject, {
+            props: { section: "results", heading: "Results", idPrefix: "second", id: "custom" },
+        });
+        for (const [name, id] of [
+            ["結果", "first-results"],
+            ["Results", "custom"],
+        ] as const) {
+            const section = screen.getByRole("region", { name });
+            const heading = screen.getByRole("heading", { name });
+            expect(section.id).toBe(id);
+            expect(section.getAttribute("aria-labelledby")).toBe(heading.id);
+            expect(section.contains(heading)).toBe(true);
+        }
+    });
+
     test("is a section named by its heading, carrying its key, LOINC code, status and required flag", () => {
         render(Subject, {
             props: {

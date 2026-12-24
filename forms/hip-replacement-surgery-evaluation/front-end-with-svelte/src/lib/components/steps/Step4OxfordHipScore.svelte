@@ -3,7 +3,7 @@
   // response scale, summing to a 0-48 total. See doc/ohs-scoring.md for the
   // item concepts and the licensing note on the instrument's wording.
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
   import { OHS_ITEMS } from '#lib/config/ohs-items.js';
   import { ohsCategoryText, ohsTotalText } from '#lib/engine/grader.js';

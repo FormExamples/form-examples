@@ -12,25 +12,55 @@ NestButton is a button that moves a nest navigation one level deeper. Opens the 
 
 ## Props
 
-- `children`: slot (required) -- the visible name, the consumer's words
+- `children`: Snippet (required) -- the visible name, the consumer's words
 - `...restProps`: unknown -- additional attributes spread onto the `<button>`
 
 ## Usage
 
-```html
-<NestNav label="Departments">
+Use `disabled` to remove the button from the tab order or `aria-disabled` to keep it focusable. Both prevent activation. A consumer can also call `event.preventDefault()` in `onclick` to keep the current level open.
+
+```svelte
+<script lang="ts">
+  import NestNav from "../NestNav/NestNav.svelte";
+  import NestButton from "./NestButton.svelte";
+  import NestBackButton from "../NestBackButton/NestBackButton.svelte";
+  import NestList from "../NestList/NestList.svelte";
+  import NestListItem from "../NestListItem/NestListItem.svelte";
+  let path = $state<string[]>([]);
+  let locked = $state(true);
+</script>
+
+<label
+  ><input
+    type="checkbox"
+    bind:checked={locked}
+  /> Keep this level open</label
+>
+<NestNav
+  label="Departments"
+  bind:path
+>
   <NestList>
-    <NestListItem><a href="/gift-cards">Gift cards</a></NestListItem>
-    <NestListItem value="electronics">
-      <NestButton>Electronics</NestButton>
-      <NestList label="Electronics">
+    <NestListItem><a href="/gifts">Gifts</a></NestListItem>
+    <NestListItem value="books">
+      <NestButton
+        onclick={(event) => {
+          if (locked) event.preventDefault();
+        }}>Books</NestButton
+      >
+      <NestList label="Books">
         <NestListItem><NestBackButton>All departments</NestBackButton></NestListItem>
-        <NestListItem><a href="/electronics">All electronics</a></NestListItem>
-        <NestListItem><a href="/electronics/cameras">Cameras</a></NestListItem>
+        <NestListItem><a href="/books/fiction">Fiction</a></NestListItem>
       </NestList>
     </NestListItem>
+    <NestListItem
+      ><NestButton aria-disabled="true">Music</NestButton><NestList label="Music"
+        ><NestListItem><NestBackButton>All departments</NestBackButton></NestListItem></NestList
+      ></NestListItem
+    >
   </NestList>
 </NestNav>
+<output>{path.join(" / ") || "Home"}</output>
 ```
 
 ## Keyboard Interactions

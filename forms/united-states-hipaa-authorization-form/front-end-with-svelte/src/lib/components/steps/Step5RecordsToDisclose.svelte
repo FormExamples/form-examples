@@ -1,6 +1,6 @@
 <script lang="ts">
   import { authorization } from '#lib/stores/authorization.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
@@ -203,6 +203,7 @@
 
   <Field label="Specific description of any other PHI" inputId="records-otherDescription">
     <TextAreaInput
+      autoResize
       id="records-otherDescription"
       label="Other PHI description"
       rows={3}

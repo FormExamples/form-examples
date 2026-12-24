@@ -2,25 +2,25 @@
     // Cascader component
     //
     // A multi-level dropdown for selecting a value from a hierarchy. The headless
-    // implementation renders a combobox container with a trigger button and a
+    // implementation renders a trigger button with role="combobox" and a
     // panel that consumers fill with nested option lists. Consumers control
     // expansion and selection state.
     //
     // Props:
     //   class — string, optional. CSS class appended to the base class.
-    //   label — string, REQUIRED. aria-label for the combobox.
+    //   label — string, optional when a visible label names the combobox.
     //   inputId — string, optional. Put on the inner control, so a <label for> (Field's inputId) names it; label is then
     //     optional, and an empty label renders no aria-label (tasks.md P85-T24).
     //   expanded — boolean, default false. Whether the panel is open.
     //   disabled — boolean, default false.
     //   placeholder — string, optional. Placeholder text on the trigger button.
     //   value — string, optional. Display value (consumer formats path).
-    //   onclick — (event: MouseEvent) => void, optional. Trigger click handler.
+    //   onclick — (event: MouseEvent) => void, optional. Called before toggling. Calling preventDefault cancels the toggle.
     //   children — Snippet, optional. Panel content (typically nested option lists).
     //   ...restProps — additional HTML attributes spread onto the root <div>.
     //
     // Syntax:
-    //   <Cascader label="Region" expanded={open} value={path} onclick={toggle}>
+    //   <Cascader label="Region" bind:expanded={open} value={path}>
     //     {#snippet children()}…{/snippet}
     //   </Cascader>
     //
@@ -32,13 +32,14 @@
     //   - label, placeholder, and value all come through props.
     //
     // Claude rules:
-    //   - Headless: no styles, no internal state.
-    //   - label is REQUIRED.
+    //   - Headless: no styles.
+    //   - Give the trigger an accessible name.
     //
     // References:
     //   - Ant Design Cascader: https://ant.design/components/cascader
     //   - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
+    import { compositeAria } from "../Field/composite-aria";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { attachTreePopup, type TreeSelection } from "../widget-keys";
@@ -61,11 +62,11 @@
     }: {
         /** CSS class appended to the base class */
         class?: string;
-        /** Accessible label (REQUIRED) */
+        /** Accessible label for the trigger */
         label?: string;
         /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
         inputId?: string;
-        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby: aria-labelledby passed through the rest props lands on the root, which names nothing a screen reader stops on (tasks.md P85-T24). */
+        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby. Takes precedence over the forwarded name (tasks.md P85-T24). */
         labelledBy?: string;
         /** Whether the panel is open */
         expanded?: boolean;
@@ -94,15 +95,26 @@
         | "children"
     > = $props();
 
+    const uid = $props.id();
+    const panelId = `cascader-panel-${uid}`;
+    const aria = $derived(compositeAria(restProps, { label, inputId, labelledBy }));
     let rootEl = $state<HTMLElement>();
 
-    $effect(() =>
-        attachTreePopup(rootEl!, {
+    const open = $derived(expanded && !disabled);
+    $effect(() => {
+        if (disabled && expanded) expanded = false;
+    });
+
+    $effect(() => {
+        if (!rootEl || disabled) return;
+        // Prepare branches for openings requested through bind:expanded too.
+        void expanded;
+        return attachTreePopup(rootEl, {
             exclusive: true,
             onOpen: (open) => (expanded = open),
             onSelect: (selection) => onSelect?.(selection),
-        }),
-    );
+        });
+    });
 </script>
 
 <!-- Cascader.svelte -->
@@ -110,26 +122,28 @@
     bind:this={rootEl}
     class={["cascader", className]}
     {...restProps}
+    {...aria.wrapper}
 >
-    <!-- svelte-ignore a11y_role_has_required_aria_props (attachTreePopup sets aria-controls on mount: it gives the panel its id) -->
+    <!-- Run the caller before the tree helper’s native click listener so preventDefault can veto opening. -->
     <button
         class="cascader-trigger"
         type="button"
         role="combobox"
         aria-haspopup="tree"
-        aria-expanded={expanded}
+        aria-controls={panelId}
+        aria-expanded={open}
         id={inputId}
-        aria-labelledby={labelledBy}
-        aria-label={label || undefined}
+        {...aria.control}
         {disabled}
-        {onclick}
+        onclickcapture={onclick}
     >
         {value ?? placeholder ?? ""}
     </button>
     <div
         class="cascader-panel"
+        id={panelId}
         popover="manual"
-        use:popoverState={expanded}
+        use:popoverState={open}
     >
         {#if children}{@render children()}{/if}
     </div>

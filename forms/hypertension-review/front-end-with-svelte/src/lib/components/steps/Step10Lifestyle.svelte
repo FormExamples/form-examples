@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -25,6 +25,7 @@
 
   <Field label="Lifestyle advice given" inputId="lifestyle-lifestyleAdvice">
     <TextAreaInput
+      autoResize
       id="lifestyle-lifestyleAdvice"
       label="Lifestyle advice given"
       rows={3}

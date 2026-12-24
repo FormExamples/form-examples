@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const c = assessment.data.clinicalRecommendation;
 </script>
@@ -61,6 +61,7 @@
     inputId="clinicalRecommendation-additionalNotes"
   >
     <TextAreaInput
+      autoResize
       id="clinicalRecommendation-additionalNotes"
       label="Additional notes"
       rows={4}

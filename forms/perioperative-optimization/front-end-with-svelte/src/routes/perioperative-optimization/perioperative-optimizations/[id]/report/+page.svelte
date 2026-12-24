@@ -4,7 +4,7 @@
   // safety flags, and the prehabilitation plan. Safety flags are printed
   // whether or not the clinician overrode the readiness band.
   import { page } from '$app/state';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { Button, Panel } from '@lilydesignsystem/svelte-headless';
   import { DOMAIN_LABELS } from '#lib/engine/domain-rules.js';
   import {

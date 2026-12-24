@@ -216,4 +216,46 @@ describe("TransferList — focus after a move (P75-T6)", () => {
         await later();
         expect(document.activeElement).toBe(target);
     });
+
+    test("the action may send focus outside the transfer list", async () => {
+        const { button } = setup();
+        const other = document.body.appendChild(document.createElement("input"));
+        try {
+            button.focus();
+            button.addEventListener("click", () => {
+                button.disabled = true;
+                other.focus();
+            });
+            button.click();
+            await later();
+            expect(document.activeElement).toBe(other);
+        } finally {
+            other.remove();
+        }
+    });
+    test("follow focus skips a hidden listbox and finds an available destination control", async () => {
+        const { button, target } = setup();
+        target.hidden = true;
+        const fallback = target.parentElement!.appendChild(document.createElement("button"));
+        button.addEventListener("click", () => (button.disabled = true));
+        button.focus();
+        button.click();
+        await later();
+        expect(document.activeElement).toBe(fallback);
+    });
+
+    test("a listbox can forward focus to its active option without the fallback taking over", async () => {
+        const { button, target } = setup();
+        const option = target.appendChild(document.createElement("li"));
+        option.setAttribute("role", "option");
+        option.tabIndex = -1;
+        const filter = document.createElement("input");
+        target.before(filter);
+        target.addEventListener("focus", () => option.focus());
+        button.addEventListener("click", () => (button.disabled = true));
+        button.focus();
+        button.click();
+        await later();
+        expect(document.activeElement).toBe(option);
+    });
 });

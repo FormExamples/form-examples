@@ -1,9 +1,9 @@
 <script lang="ts">
   import { meeting } from '#lib/stores/meeting.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const m = meeting.data.meta;
 </script>
@@ -29,6 +29,7 @@
   </Field>
   <Field label="Long description" inputId="longDescription">
     <TextAreaInput
+      autoResize
       id="longDescription"
       label="Long description"
       rows={4}

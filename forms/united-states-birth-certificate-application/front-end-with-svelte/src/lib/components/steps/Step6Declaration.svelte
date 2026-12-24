@@ -1,9 +1,9 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { validateApplication } from '#lib/engine/birth-grader.js';
   import { applicationClassLabel, applicationClassColor } from '#lib/engine/utils.js';
 
@@ -31,6 +31,7 @@
 
   <Field label="Note to the vital records office" inputId="declaration-applicationNote">
     <TextAreaInput
+      autoResize
       id="declaration-applicationNote"
       label="Note to the vital records office"
       rows={3}

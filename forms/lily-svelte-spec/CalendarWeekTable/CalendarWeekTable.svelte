@@ -39,7 +39,7 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingName } from "../dev-warning";
-    import { attachGrid } from "../widget-keys";
+    import { gridNavigation } from "../DataTable/grid-navigation";
 
     let {
         class: className = "",
@@ -56,20 +56,28 @@
         children: Snippet;
     } & Omit<SvelteHTMLElements["table"], "label" | "caption" | "children"> = $props();
 
-    $effect(() => warnMissingName("CalendarWeekTable", label, restProps["aria-labelledby"]));
+    $effect(() =>
+        warnMissingName(
+            "CalendarWeekTable",
+            label?.trim(),
+            restProps["aria-label"]?.trim(),
+            restProps["aria-labelledby"]?.trim(),
+            caption?.trim(),
+        ),
+    );
 
-    let rootEl = $state<HTMLElement>();
-    $effect(() => attachGrid(rootEl!));
+    const { track, navigate } = gridNavigation(() => restProps);
 </script>
 
 <!-- CalendarWeekTable.svelte -->
 <table
-    bind:this={rootEl}
     class={["calendar-week-table", className]}
     role="grid"
-    aria-label={label}
+    aria-label={label?.trim() ? label : undefined}
     data-view="week"
     {...restProps}
+    {@attach track}
+    onkeydown={navigate}
 >
     {#if caption}
         <caption>{caption}</caption>

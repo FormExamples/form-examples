@@ -63,4 +63,18 @@ describe("ToolCall", () => {
         const { container } = render(ToolCall, base({ id: "t1" }));
         expect(container.querySelector("details")!.id).toBe("t1");
     });
+
+    it("uses a supplied label as the summary when there is no snippet", () => {
+        const { container } = render(ToolCall, {
+            props: {
+                children: snip("<p>Done</p>"),
+                "aria-label": "Lookup",
+                "aria-disabled": "true",
+            },
+        });
+        const summary = container.querySelector("summary")!;
+        expect(summary.textContent?.trim()).toBe("Lookup");
+        summary.click();
+        expect(container.querySelector("details")!.open).toBe(false);
+    });
 });

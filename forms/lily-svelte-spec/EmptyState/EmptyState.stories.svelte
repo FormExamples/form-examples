@@ -2,20 +2,31 @@
     module
     lang="ts"
 >
+    import { expect } from "storybook/test";
     import { defineMeta } from "@storybook/addon-svelte-csf";
     import EmptyState from "./EmptyState.svelte";
+    const { Story } = defineMeta({ title: "Headless/EmptyState", component: EmptyState });
+</script>
 
-    const { Story } = defineMeta({
-        title: "Headless/EmptyState",
-        component: EmptyState,
-    });
+<script lang="ts">
+    let filtered = $state(true);
 </script>
 
 <Story
     name="Default"
     tags={["autodocs", "!dev"]}
-    args={{ label: "No results" }}
+    asChild
+    play={async ({ canvas, userEvent }) => {
+        await expect(canvas.getByRole("group", { name: "Search results" })).toBeInTheDocument();
+        await userEvent.click(canvas.getByRole("button", { name: "Clear filters" }));
+        await expect(canvas.getByText("All items")).toBeInTheDocument();
+    }}
 >
-    <h2>No results</h2>
-    <p>Try a different search.</p>
+    {#if filtered}<EmptyState label="Search results"
+            ><p>No items match these filters.</p>
+            <button
+                type="button"
+                onclick={() => (filtered = false)}>Clear filters</button
+            ></EmptyState
+        >{:else}<p>All items</p>{/if}
 </Story>

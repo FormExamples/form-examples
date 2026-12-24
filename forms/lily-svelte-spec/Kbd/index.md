@@ -13,7 +13,7 @@ See [components/kbd/index.md](../../../components/kbd/index.md) for the full com
   import Kbd from "./Kbd.svelte";
 </script>
 
-<Kbd />
+<p>Press <Kbd label="Escape">Esc</Kbd> to close the dialog.</p>
 ```
 
 ## Files

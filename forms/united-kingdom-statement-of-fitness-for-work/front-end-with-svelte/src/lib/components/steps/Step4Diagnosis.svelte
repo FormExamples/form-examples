@@ -1,10 +1,10 @@
 <script lang="ts">
   import { store } from '#lib/stores/fitnote.svelte.js';
   import { DIAGNOSIS_CATEGORIES } from '#lib/engine/types.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import YesNo from '#lib/components/ui/YesNo.svelte';
 
   const d = store.data;
@@ -15,6 +15,7 @@
 
   <Field label="Condition (free text)" inputId="diagnosis-text">
     <TextAreaInput
+      autoResize
       id="diagnosis-text"
       label="Condition"
       rows={3}

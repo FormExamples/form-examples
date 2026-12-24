@@ -44,6 +44,7 @@
     // References:
     //   - WAI-ARIA Menu Bar Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/menubar/
 
+    import { buttonActivation } from "../Button/disabled-activation";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -64,6 +65,7 @@
     role="menuitem"
     tabindex="-1"
     {...restProps}
+    {...buttonActivation(restProps, restProps.disabled)}
 >
     {@render children?.()}
 </button>

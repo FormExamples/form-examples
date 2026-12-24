@@ -89,4 +89,115 @@ describe("BodyMap", () => {
         for (const box of screen.getAllByRole("checkbox"))
             expect((box as HTMLInputElement).checked).toBe(false);
     });
+
+    test("new and renamed regions reflect an unchanged selection", async () => {
+        const { container } = render(Subject, {
+            props: { label: "Pain", regions, selected: ["head"], children: drawing },
+        });
+        const shape = container.querySelector("circle")!.cloneNode() as Element;
+        shape.removeAttribute("data-selected");
+        container.querySelector("svg")!.append(shape);
+        await Promise.resolve();
+        expect(shape.hasAttribute("data-selected")).toBe(true);
+        shape.setAttribute("data-region", "left-arm");
+        await Promise.resolve();
+        expect(shape.hasAttribute("data-selected")).toBe(false);
+    });
+    test("a disabled fieldset blocks clicks on the drawing", async () => {
+        const { container } = render(Subject, {
+            props: { label: "Pain", regions, disabled: true, children: drawing },
+        });
+        await userEvent.click(container.querySelector("circle")!);
+        expect(container.querySelector("input")!.checked).toBe(false);
+    });
+    test("external form reset restores both region marks and submitted values", async () => {
+        const form = document.body.appendChild(document.createElement("form"));
+        form.id = "regions-owner";
+        try {
+            const { container } = render(Subject, {
+                props: {
+                    label: "Pain",
+                    regions,
+                    name: "pain",
+                    form: form.id,
+                    selected: ["head"],
+                    children: drawing,
+                },
+            });
+            await userEvent.click(container.querySelector("rect")!);
+            expect(new FormData(form).getAll("pain")).toEqual(["head", "left-arm"]);
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            expect(new FormData(form).getAll("pain")).toEqual(["head"]);
+            expect(container.querySelector("rect")!.hasAttribute("data-selected")).toBe(false);
+            expect(container.querySelector("circle")!.hasAttribute("data-selected")).toBe(true);
+        } finally {
+            form.remove();
+        }
+    });
+});
+
+test("the external form, checkboxes and drawing agree after cancellation, reset and immediate edits", async () => {
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "map-owner";
+    try {
+        render(Subject, {
+            props: {
+                label: "Pain",
+                name: "sites",
+                form: form.id,
+                regions,
+                selected: ["head"],
+                children: drawing,
+            },
+        });
+        const group = document.querySelector<HTMLFieldSetElement>("fieldset.body-map")!;
+        const [head, arm] = group.querySelectorAll<HTMLInputElement>("input");
+        const shape = group.querySelector("rect")!;
+        const clickShape = () =>
+            shape.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+        const check = (values: string[]) => {
+            expect(new FormData(form).getAll("sites")).toEqual(values);
+            expect([head.checked, arm.checked]).toEqual(
+                ["head", "left-arm"].map((id) => values.includes(id)),
+            );
+            expect(
+                [...group.querySelectorAll("[data-selected]")].map((node) =>
+                    node.getAttribute("data-region"),
+                ),
+            ).toEqual(values);
+        };
+        const settle = async (action: () => void) => {
+            action();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            flushSync();
+        };
+        check(["head"]);
+        await settle(() => head.click());
+        check([]);
+        form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+        await settle(() => form.reset());
+        check([]);
+        await settle(() => {
+            form.reset();
+            clickShape();
+        });
+        check(["head", "left-arm"]);
+        await settle(() => {
+            form.reset();
+            head.click();
+        });
+        check([]);
+        await settle(() => form.reset());
+        check(["head"]);
+        shape.addEventListener("click", (event) => event.preventDefault(), { once: true });
+        await settle(clickShape);
+        check(["head"]);
+        group.disabled = true;
+        await settle(clickShape);
+        group.disabled = false;
+        check(["head"]);
+    } finally {
+        form.remove();
+    }
 });

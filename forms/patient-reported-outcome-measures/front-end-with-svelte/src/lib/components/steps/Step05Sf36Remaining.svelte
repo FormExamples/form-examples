@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import type { Sf36Response } from '#lib/engine/types.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import ScaleItemField from './ScaleItemField.svelte';
   import {
     NOT_AT_ALL_TO_EXTREMELY_SCALE,

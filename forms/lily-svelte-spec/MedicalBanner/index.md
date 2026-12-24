@@ -12,7 +12,7 @@ A landmark region for medical alerts, clinical notifications, and patient-record
 - Applies `role="region"`, `aria-live="polite"`, and `aria-label` from the required `label` prop.
 - Applies `data-type` (`"info" | "success" | "warning" | "error"`, default `"info"`) and `data-context="medical"` for consumer CSS targeting.
 - Renders the required `children` snippet as banner content.
-- When `dismissible` is `true`, renders a `<button type="button">` with `aria-label={closeLabel}` that sets `visible = false` and calls the optional `onclose` callback.
+- When `dismissible` is `true` and `closeLabel` has text, renders a `<button type="button">` with `aria-label={closeLabel}` that sets `visible = false` and calls the optional `onclose` callback.
 - Spreads `...restProps` onto the `<div>`.
 - Hides itself (conditional `{#if visible}`) once dismissed.
 
@@ -45,6 +45,33 @@ Wrap medical banner content in `MedicalBanner`, nest `MedicalBannerBox` (for lay
 - `...restProps` (unknown) — additional HTML attributes spread onto the `<div>`.
 
 ## Usage
+
+Supply `closeLabel` in the language of the page. Until that label has text, the banner omits its dismiss button. Set `aria-disabled` to keep the button focusable while preventing dismissal. Dismissing removes the banner and calls `onclose` once.
+
+```svelte
+<script lang="ts">
+  import MedicalBanner from "./MedicalBanner.svelte";
+  let locked = $state(true);
+  let dismissed = $state(false);
+</script>
+
+<label
+  ><input
+    type="checkbox"
+    bind:checked={locked}
+  /> Hold notice open</label
+>
+<MedicalBanner
+  label="Appointment updates"
+  dismissible
+  aria-disabled={locked}
+  closeLabel="Dismiss notice"
+  onclose={() => (dismissed = true)}
+>
+  <p>Your appointment time has changed.</p>
+</MedicalBanner>
+{#if dismissed}<p>Notice dismissed</p>{/if}
+```
 
 ### Nested composition with advice and danger sections
 

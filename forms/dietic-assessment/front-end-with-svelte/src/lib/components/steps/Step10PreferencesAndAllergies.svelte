@@ -1,8 +1,8 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { OPTIONS } from '#lib/config/options.js';
   import { assessmentStore } from '#lib/stores/assessment.svelte.js';
 
@@ -61,6 +61,7 @@
   </Field>
   <Field label="Foods avoided" inputId="preferences-foodsAvoided">
     <TextAreaInput
+      autoResize
       id="preferences-foodsAvoided"
       label="Foods avoided"
       rows={2}
@@ -81,6 +82,7 @@
   </Field>
   <Field label="Dislikes" inputId="preferences-dislikes">
     <TextAreaInput
+      autoResize
       id="preferences-dislikes"
       label="Dislikes"
       rows={2}
@@ -155,6 +157,7 @@
   </Field>
   <Field label="Preferences notes" inputId="preferences-preferencesNotes">
     <TextAreaInput
+      autoResize
       id="preferences-preferencesNotes"
       label="Preferences notes"
       rows={2}

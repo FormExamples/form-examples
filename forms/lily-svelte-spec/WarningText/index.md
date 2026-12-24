@@ -9,6 +9,10 @@ See [components/warning-text/index.md](../../../components/warning-text/index.md
 ## Usage
 
 ```svelte
+<script lang="ts">
+  import WarningText from "./WarningText.svelte";
+</script>
+
 <WarningText>
   {#snippet icon()}!{/snippet}
   <span class="screen-reader-span">Warning{"\u00a0"}</span>

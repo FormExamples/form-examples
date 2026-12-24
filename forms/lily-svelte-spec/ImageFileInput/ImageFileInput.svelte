@@ -62,10 +62,10 @@
 <!-- ImageFileInput.svelte -->
 <input
     class={["image-file-input", className]}
-    type="file"
-    aria-label={label || undefined}
+    aria-label={label?.trim() ? label : undefined}
     {accept}
     {required}
     {disabled}
     {...restProps}
+    type="file"
 />

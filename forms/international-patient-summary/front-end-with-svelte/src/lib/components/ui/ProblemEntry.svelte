@@ -1,11 +1,9 @@
 <script lang="ts">
+  import { required, type RecordField } from '@lilydesignsystem/svelte-record-editor';
   import type { Problem, ProblemStatus } from '#lib/engine/types.js';
+  import RecordList from '#lib/components/ui/RecordList.svelte';
 
-  let {
-    problems = $bindable<Problem[]>([])
-  }: {
-    problems: Problem[];
-  } = $props();
+  let { problems = $bindable<Problem[]>([]) }: { problems: Problem[] } = $props();
 
   const statusOptions: { value: ProblemStatus; label: string }[] = [
     { value: 'active', label: 'Active' },
@@ -13,59 +11,24 @@
     { value: 'resolved', label: 'Resolved' }
   ];
 
-  function add() {
-    problems = [...problems, { description: '', icd10Code: '', onsetDate: '', status: '' }];
-  }
-  function remove(index: number) {
-    problems = problems.filter((_, i) => i !== index);
-  }
+  const fields: RecordField<keyof Problem>[] = [
+    {
+      key: 'description',
+      kind: 'text',
+      label: 'Description',
+      validate: required('Enter the description')
+    },
+    { key: 'icd10Code', kind: 'text', label: 'ICD-10 code' },
+    { key: 'onsetDate', kind: 'date', label: 'Onset date', badInputMessage: 'Enter a real date' },
+    {
+      key: 'status',
+      kind: 'choice',
+      label: 'Status',
+      options: [{ value: '', label: 'Not recorded' }, ...statusOptions]
+    }
+  ];
+
+  const blank: Problem = { description: '', icd10Code: '', onsetDate: '', status: '' };
 </script>
 
-<div class="space-y-3">
-  {#each problems as problem, i (i)}
-    <div class="flex items-start gap-2 rounded-lg border border-base-300 bg-base-200 p-3">
-      <div class="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-4">
-        <input
-          type="text"
-          placeholder="Description"
-          bind:value={problem.description}
-          class="text-input"
-        />
-        <input
-          type="text"
-          placeholder="ICD-10 code"
-          bind:value={problem.icd10Code}
-          class="text-input"
-        />
-        <input
-          type="date"
-          aria-label="Onset date"
-          bind:value={problem.onsetDate}
-          class="date-input"
-        />
-        <select bind:value={problem.status} class="select" aria-label="Status">
-          <option value="">Status</option>
-          {#each statusOptions as opt (opt.value)}
-            <option value={opt.value}>{opt.label}</option>
-          {/each}
-        </select>
-      </div>
-      <button
-        type="button"
-        onclick={() => remove(i)}
-        class="mt-1 text-error"
-        aria-label="Remove problem"
-      >
-        &times;
-      </button>
-    </div>
-  {/each}
-
-  <button
-    type="button"
-    onclick={add}
-    class="rounded-lg border-2 border-dashed border-base-300 px-4 py-2 text-sm text-base-content/70 transition-colors hover:border-primary hover:text-primary"
-  >
-    + Add problem
-  </button>
-</div>
+<RecordList bind:records={problems} {fields} {blank} noun="problem" />

@@ -66,7 +66,7 @@ Import `ButtonInput` from `./ButtonInput.svelte`. Always pass `value`. Optionall
 </script>
 
 <ButtonInput
-  value="Submit"
+  value="Add row"
   disabled
 />
 ```
@@ -95,8 +95,12 @@ Import `ButtonInput` from `./ButtonInput.svelte`. Always pass `value`. Optionall
   import Field from "../Field/Field.svelte";
 </script>
 
-<Field label="Actions">
+<Field
+  as="fieldset"
+  label="Actions"
+>
   <ButtonInput value="Apply" />
+  <ButtonInput value="Clear filters" />
 </Field>
 ```
 
@@ -110,10 +114,12 @@ Import `ButtonInput` from `./ButtonInput.svelte`. Always pass `value`. Optionall
   let disabled = $derived(name.trim().length === 0);
 </script>
 
-<input
-  type="text"
-  bind:value={name}
-/>
+<label
+  >Name <input
+    type="text"
+    bind:value={name}
+  /></label
+>
 <ButtonInput
   value="Continue"
   {disabled}
@@ -121,6 +127,8 @@ Import `ButtonInput` from `./ButtonInput.svelte`. Always pass `value`. Optionall
 ```
 
 ## Accessibility
+
+- With `disabled`, the control leaves the tab order. Use `aria-disabled="true"` to keep it focusable while blocking activation. Remove the attribute or set it to `false` to enable the control again.
 
 - Implicit `button` role from `<input type="button">`.
 - `aria-label` overrides the name when passed.

@@ -1,4 +1,7 @@
 <script lang="ts">
+    import { resolveLabel } from "../Label/resolve-label";
+    import { untrack } from "svelte";
+    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     // NumberInput component
     //
@@ -73,18 +76,27 @@
         SvelteHTMLElements["input"],
         "label" | "value" | "min" | "max" | "step" | "required" | "disabled"
     > = $props();
+
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
+
+    const initialValue = untrack(() => value);
 </script>
 
 <!-- NumberInput.svelte -->
 <input
     class={["number-input", className]}
-    type="number"
-    aria-label={label || undefined}
-    bind:value
+    bind:value={() => value ?? null, (next) => (value = next ?? undefined)}
     {min}
     {max}
     {step}
     {required}
     {disabled}
+    defaultValue={initialValue}
     {...restProps}
+    type="number"
+    aria-label={accessibleLabel}
+    {@attach inputReset(
+        restProps.form,
+        (field) => (value = field.value === "" ? undefined : field.valueAsNumber),
+    )}
 />

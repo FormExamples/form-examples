@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import PriorTestList from '#lib/components/ui/PriorTestList.svelte';
@@ -56,6 +56,7 @@
   {#if d.variantsOfUncertainSignificance === 'yes'}
     <Field label="VUS details" inputId="vusDetails">
       <TextAreaInput
+        autoResize
         id="vusDetails"
         label="VUS details"
         rows={2}
@@ -86,6 +87,7 @@
       inputId="familialVariantDetails"
     >
       <TextAreaInput
+        autoResize
         id="familialVariantDetails"
         label="Familial variant details"
         rows={2}
@@ -113,6 +115,7 @@
   </Field>
   <Field label="Notes from prior counselling" inputId="priorCounsellingNotes">
     <TextAreaInput
+      autoResize
       id="priorCounsellingNotes"
       label="Notes from prior counselling"
       rows={2}

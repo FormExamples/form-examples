@@ -9,7 +9,11 @@ See [components/tool-call-error/index.md](../../../components/tool-call-error/in
 ## Usage
 
 ```svelte
-<ToolCallError>…</ToolCallError>
+<script lang="ts">
+  import ToolCallError from "./ToolCallError.svelte";
+</script>
+
+<ToolCallError>Search unavailable. Try again later.</ToolCallError>
 ```
 
 ## Contract

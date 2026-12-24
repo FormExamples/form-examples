@@ -1,8 +1,8 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import LikertItem from '#lib/components/ui/LikertItem.svelte';
   import { surveyItems, RETENTION_INTENT_OPTIONS } from '#lib/engine/rules.js';
@@ -62,6 +62,7 @@
     inputId="suggestionsForImprovement"
   >
     <TextAreaInput
+      autoResize
       id="suggestionsForImprovement"
       aria-describedby="suggestionsForImprovement-desc"
       label="Suggestions for improvement"
@@ -76,6 +77,7 @@
     inputId="otherComments"
   >
     <TextAreaInput
+      autoResize
       id="otherComments"
       aria-describedby="otherComments-desc"
       label="Other comments"

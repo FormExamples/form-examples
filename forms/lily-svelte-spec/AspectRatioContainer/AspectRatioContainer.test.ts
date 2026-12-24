@@ -73,4 +73,20 @@ describe("AspectRatioContainer", () => {
         const container: HTMLElement = screen.getByTestId("ar");
         expect(container.getAttribute("id")).toBe("my-aspect");
     });
+
+    test.each([0, -1, Number.NaN, Infinity])(
+        "invalid ratio %s restores square geometry across hooks",
+        async (ratio) => {
+            const { container, rerender } = render(Subject, {
+                props: { ratio: 2, children: textSnippet("Image") },
+            });
+            const root = container.querySelector<HTMLElement>(".aspect-ratio-container")!;
+            await rerender({ ratio });
+            expect(root.style.aspectRatio).toMatch(/^1( \/ 1)?$/);
+            expect(root.dataset.aspectRatio).toBe("1");
+            expect(root.dataset.aspectRatioContainer).toBe("1");
+            await rerender({ ratio: 1.5 });
+            expect(root.style.aspectRatio).toMatch(/^1\.5( \/ 1)?$/);
+        },
+    );
 });

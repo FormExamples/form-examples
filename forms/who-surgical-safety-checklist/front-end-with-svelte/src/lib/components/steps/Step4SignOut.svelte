@@ -1,9 +1,9 @@
 <script lang="ts">
   import { store } from '#lib/stores/checklist.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { Button, RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const c = store.data;
 
@@ -94,6 +94,7 @@
 
   <Field label="4. Equipment problems to be addressed" inputId="soEquipment">
     <TextAreaInput
+      autoResize
       id="soEquipment"
       label="Equipment problems to be addressed"
       rows={2}
@@ -103,6 +104,7 @@
 
   <Field label="5. Key concerns for recovery and management of this patient" inputId="soRecovery">
     <TextAreaInput
+      autoResize
       id="soRecovery"
       label="Key concerns for recovery"
       rows={2}

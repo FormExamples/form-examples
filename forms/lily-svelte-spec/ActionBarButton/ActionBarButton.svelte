@@ -29,6 +29,7 @@
     // References:
     //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
+    import { buttonActivation } from "../Button/disabled-activation";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -66,6 +67,7 @@
     aria-label={label}
     {onclick}
     {...restProps}
+    {...buttonActivation(restProps, disabled)}
 >
     {#if children}
         {@render children()}

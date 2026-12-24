@@ -32,7 +32,8 @@
     //   </ImageCropper>
     //
     // Keyboard:
-    //   - None — pointer- and keyboard-based crop interactions are handled by the consumer-provided overlay surface.
+    //   - Arrows move the crop, Alt+arrows resize it, and Shift moves ten steps.
+    //   - Home and End move to the left and right edges. Child controls keep their keys.
     //
     // Accessibility:
     //   - role="application" indicates a complex widget with custom pointer interactions
@@ -44,38 +45,57 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no styles — consumer provides all styling
-    //   - No internal cropping logic — consumer provides image/canvas/SVG implementation
+    //   - The consumer draws the overlay and provides pointer interactions.
     //   - role="application" is intentional for complex pointer interaction widgets
     //
     // References:
     //   - WAI-ARIA application role: https://www.w3.org/TR/wai-aria-1.2/#application
     import type { SvelteHTMLElements } from "svelte/elements";
-    import { untrack, type Snippet } from "svelte";
+    import type { Snippet } from "svelte";
+    import { on } from "svelte/events";
+    import { warnMissingName } from "../dev-warning";
     import { attachCropper, type CropRect } from "../widget-keys";
     let {
         class: className = "",
         label,
         crop = undefined,
         onCropChange = undefined,
+        onkeydown,
         children,
         ...restProps
     }: {
         label: string;
-        /** Where the rectangle starts, in percent. Default: the whole image. */
+        /** Crop rectangle in percent. Supply a new rectangle to reset or reposition it. Default: the whole image. */
         crop?: CropRect;
         /** Called with each new rectangle. */
         onCropChange?: (crop: CropRect) => void;
         children: Snippet;
     } & Omit<SvelteHTMLElements["div"], "label" | "crop" | "onCropChange" | "children"> = $props();
 
-    let rootEl = $state<HTMLElement>();
+    let rootEl = $state<HTMLDivElement>();
 
     $effect(() =>
-        attachCropper(rootEl!, {
-            crop: untrack(() => crop),
-            onChange: (next) => onCropChange?.(next),
-        }),
+        warnMissingName(
+            "ImageCropper",
+            label,
+            restProps["aria-label"],
+            restProps["aria-labelledby"],
+        ),
     );
+
+    // A consumer can cancel a crop key before the native controller sees it.
+    $effect(() => {
+        return on(rootEl!, "keydown", (event) => onkeydown?.(event));
+    });
+
+    // Start from the latest pointer edit or reset, including a replacement
+    // object passed by a parent. External changes do not call onCropChange.
+    $effect(() => {
+        return attachCropper(rootEl!, {
+            crop,
+            onChange: (next) => onCropChange?.(next),
+        });
+    });
 </script>
 
 <!-- ImageCropper.svelte -->

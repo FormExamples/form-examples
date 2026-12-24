@@ -2,20 +2,26 @@
 
 A headless two-state toggle button rendered as `<button role="switch">` with `aria-checked`.
 
+Give the switch a `name` to include it in a form. The form sends its value only while the switch is on and enabled. Reset restores the initial checked state. Cancelling the reset leaves the switch unchanged.
+
+The switch always uses `type="button"` and `role="switch"`. Its `aria-checked` state follows `checked`. Forwarded attributes cannot turn a toggle into a form submission or override its announced state.
+
 ## What it is
 
-A Svelte 5 headless component that renders `<button class="switch-button ..." type="button" role="switch">`. It binds `checked` two-way and toggles on click, plus handles Space explicitly (with `preventDefault`) so the page does not scroll.
+A Svelte 5 headless component that renders `<button class="switch-button ..." type="button" role="switch">`. It binds `checked` two-way. Click, Space and Enter use the same cancellable click event.
 
 ## What it does
 
-- Renders a self-closing `<button>` (no children are rendered by the component).
+- Renders a button with a hidden form input when given a name.
 - Applies `role="switch"`, `aria-checked={checked}`, `aria-label={label}`, and `type="button"`.
 - Toggles `checked` on click (when not disabled).
 - Handles Space in a custom `onkeydown` to toggle `checked` (with `preventDefault`), preventing default scroll.
 - Forwards `disabled`.
 - Spreads `...restProps` onto the `<button>`.
 
-Because the component itself renders no children, it is a visually empty button - consumers must style it entirely via CSS (for example, `::before`/`::after` pseudo-elements).
+The switch has no visible text. Supply a visible label and style the switch in your theme.
+
+Click, Enter and Space call the supplied `onclick` handler before changing the bound state. Call `event.preventDefault()` to veto the change. Holding Space or Enter activates the control once.
 
 ## When to use it
 
@@ -43,6 +49,7 @@ Because the component itself renders no children, it is a visually empty button 
 - `label` (string, required) - accessible name via `aria-label`.
 - `checked` (boolean, optional, default `false`, bindable).
 - `disabled` (boolean, optional, default `false`).
+- `aria-disabled="true"` keeps the control in the tab order and blocks clicks, Enter and Space. The switch keeps its checked state but contributes no value to the form until it is enabled again.
 - `...restProps` - spread onto the `<button>`.
 
 ## Usage

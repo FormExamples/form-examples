@@ -12,8 +12,8 @@ and [`forms/AGENTS-front-end-svelte.md`](../forms/AGENTS-front-end-svelte.md).
 
 ## The canonical UI component set
 
-The wizard is built from a small, fixed vocabulary of components. In Svelte these
-are files under `src/lib/components/ui/`; in HTML they are the equivalent class
+The wizard is built from a small, fixed vocabulary of components. In Svelte they
+come from `@lilydesignsystem/svelte-headless`; in HTML they are the equivalent class
 names on semantic elements.
 
 Core: **Form**, **Fieldset**, **Field**, **Button**, **ErrorSummary**, **Panel**,

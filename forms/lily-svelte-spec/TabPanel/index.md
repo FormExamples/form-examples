@@ -35,17 +35,38 @@ A headless Svelte 5 component that renders `<div role="tabpanel" tabindex="0">`.
 ```svelte
 <script lang="ts">
   import TabPanel from "./TabPanel.svelte";
-
-  let current = $state("details");
+  import TabBar from "../TabBar/TabBar.svelte";
+  import TabBarButton from "../TabBarButton/TabBarButton.svelte";
+  const id = $props.id();
+  let details = $state(true);
 </script>
 
-<TabPanel
-  label="Details"
-  labelledBy="tab-details"
-  selected={current === "details"}
+<TabBar label="Product">
+  <TabBarButton
+    id={id + "-tab"}
+    controls={id + "-panel"}
+    selected={details}
+    onclick={() => (details = true)}>Details</TabBarButton
+  >
+  <TabBarButton
+    id={id + "-reviews"}
+    controls={id + "-ratings"}
+    selected={!details}
+    onclick={() => (details = false)}>Reviews</TabBarButton
+  ></TabBar
 >
-  <p>Details content…</p>
-</TabPanel>
+<TabPanel
+  id={id + "-panel"}
+  label="Details"
+  labelledBy={id + "-tab"}
+  selected={details}>Product information</TabPanel
+>
+<TabPanel
+  id={id + "-ratings"}
+  label="Reviews"
+  labelledBy={id + "-reviews"}
+  selected={!details}>Customer reviews</TabPanel
+>
 ```
 
 ## Accessibility

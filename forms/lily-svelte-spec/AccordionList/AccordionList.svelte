@@ -63,7 +63,7 @@
 <!-- AccordionList.svelte -->
 <ol
     class={["accordion-list", className]}
-    aria-label={label || undefined}
+    aria-label={label?.trim() ? label : undefined}
     {...restProps}
 >
     {@render children?.()}

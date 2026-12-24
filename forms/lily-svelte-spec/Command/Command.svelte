@@ -30,7 +30,7 @@
     //
     // Keyboard:
     //   - Tab: Move focus into and out of the search input
-    //   - Additional keyboard navigation within the listbox should be implemented by the consumer
+    //   - Arrow keys move the highlight. Enter activates it and Escape clears it.
     //
     // Accessibility:
     //   - role="search" identifies the outer container as a search landmark
@@ -53,7 +53,9 @@
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
-    import type { Snippet } from "svelte";
+    import { untrack, type Snippet } from "svelte";
+    import { afterFormReset } from "../after-form-reset";
+    import { setActiveOption } from "./option-highlight";
     import { attachCommand } from "./command-keys";
 
     const uid = $props.id();
@@ -80,7 +82,39 @@
     let input = $state<HTMLInputElement>();
     let list = $state<HTMLElement>();
 
+    const initialValue = untrack(() => value);
+    // Svelte delivers the default in a microtask after reset. The user
+    // may already have entered another query by the time it runs.
+    function readText(next: string) {
+        value = input?.value ?? next;
+    }
+
     $effect(() => attachCommand(input!, list!));
+
+    function clearHighlight() {
+        if (input?.hasAttribute("aria-activedescendant") && list)
+            setActiveOption(input, list, null);
+    }
+
+    // Filtering can also start with a new query supplied by the parent.
+    $effect(() => {
+        void value;
+        clearHighlight();
+    });
+
+    $effect(() => {
+        const field = input;
+        if (!field?.form) return;
+        return afterFormReset(
+            field.form,
+            () => {
+                if (field.value !== field.defaultValue) return;
+                value = field.value;
+                clearHighlight();
+            },
+            field,
+        );
+    });
 </script>
 
 <!-- Command.svelte -->
@@ -94,7 +128,8 @@
         bind:this={input}
         type="search"
         aria-controls={listId}
-        bind:value
+        bind:value={() => value, readText}
+        defaultValue={initialValue}
         aria-label={label}
         {placeholder}
         autocomplete="off"

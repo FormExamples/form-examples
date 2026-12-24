@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/svelte";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import Subject from "./ImageCropper.svelte";
 function textSnippet(text: string) {
     return (($anchor: Comment) => {
@@ -33,5 +33,34 @@ describe("ImageCropper", () => {
         const root = screen.getByRole("application");
         await fireEvent.keyDown(root, { key: "ArrowLeft", altKey: true });
         expect(root.getAttribute("data-crop-width")).toBe("99");
+    });
+
+    test("a new crop replaces the keyboard starting point without echoing the prop", async () => {
+        const onCropChange = vi.fn();
+        const { rerender } = render(Subject, {
+            props: { label: "Crop", children: textSnippet("image"), onCropChange },
+        });
+        const root = screen.getByRole("application");
+        const crop = { x: 20, y: 10, width: 60, height: 60 };
+        await rerender({ crop });
+        expect(root.getAttribute("data-crop-x")).toBe("20");
+        expect(onCropChange).not.toHaveBeenCalled();
+        await fireEvent.keyDown(root, { key: "ArrowRight" });
+        expect(onCropChange).toHaveBeenCalledExactlyOnceWith({ ...crop, x: 21 });
+    });
+    test("a cancelled resize never reaches the crop controller", async () => {
+        const onCropChange = vi.fn();
+        render(Subject, {
+            props: {
+                label: "Crop",
+                children: textSnippet("image"),
+                onCropChange,
+                onkeydown: (event: KeyboardEvent) => event.preventDefault(),
+            },
+        });
+        const root = screen.getByRole("application");
+        await fireEvent.keyDown(root, { key: "ArrowLeft", altKey: true });
+        expect(root.getAttribute("data-crop-width")).toBe("100");
+        expect(onCropChange).not.toHaveBeenCalled();
     });
 });

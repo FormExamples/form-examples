@@ -2,9 +2,9 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateWaterlowGrade } from '#lib/engine/waterlow-grader.js';
   import { options, pointsColor } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import MultipleChoiceField from './MultipleChoiceField.svelte';
   import { MULTIPLE_CHOICE_FIELDS } from '#lib/engine/waterlow-rules.js';
 

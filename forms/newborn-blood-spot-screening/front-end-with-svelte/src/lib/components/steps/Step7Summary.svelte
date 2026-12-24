@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { gradeBloodspot } from '#lib/engine/bloodspot-grader.js';
   import { outcomeColor, outcomeLabel, referralStatusLabel } from '#lib/engine/utils.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -36,6 +36,7 @@
 
   <Field label="Clinical context" inputId="summary-clinicalContext">
     <TextAreaInput
+      autoResize
       id="summary-clinicalContext"
       label="Clinical context"
       rows={4}

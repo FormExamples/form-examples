@@ -4,14 +4,14 @@ An interactive calendar grid built on a `<table>` with `role="grid"`. Provides t
 
 ## What it is
 
-A headless Svelte 5 compound component. Category: calendar grid primitive, top of the `CalendarTable` → `CalendarTableHead` / `CalendarTableBody` / `CalendarTableFoot` → `CalendarTableRow` → `CalendarTableTD` / `CalendarTableTD` composition.
+A headless Svelte 5 compound component. Category: calendar grid primitive, top of the `CalendarTable` → `CalendarTableHead` / `CalendarTableBody` / `CalendarTableFoot` → `CalendarTableRow` → `CalendarTableTD` / `CalendarTableTH` composition.
 
 ## What it does
 
 - Renders `<table class="calendar-table {className}" role="grid" aria-label={label}>`.
 - Renders a `<caption>` when `caption` is provided.
 - Spreads additional HTML attributes onto the `<table>`.
-- Does not implement grid keyboard navigation; the consumer supplies arrow-key and Enter/Space handling.
+- Moves focus with the arrow keys. The consumer chooses how to select dates.
 
 ## When to use it
 
@@ -125,7 +125,6 @@ Import `CalendarTable` from `./CalendarTable.svelte`. Always pass `label` (e.g. 
 ```svelte
 <script lang="ts">
   import CalendarTable from "./CalendarTable.svelte";
-  import CalendarTableTD from "../CalendarTableTD/CalendarTableTD.svelte";
   import CalendarTableBody from "../CalendarTableBody/CalendarTableBody.svelte";
   import CalendarTableRow from "../CalendarTableRow/CalendarTableRow.svelte";
   import CalendarTableTD from "../CalendarTableTD/CalendarTableTD.svelte";
@@ -133,14 +132,19 @@ Import `CalendarTable` from `./CalendarTable.svelte`. Always pass `label` (e.g. 
 
 <CalendarTable label="Week view">
   <colgroup>
-    <CalendarTableTD />
-    <CalendarTableTD span={5} />
-    <CalendarTableTD />
+    <col />
+    <col span={5} />
+    <col />
   </colgroup>
   <CalendarTableBody>
     <CalendarTableRow>
       <CalendarTableTD>Sun</CalendarTableTD>
       <CalendarTableTD>Mon</CalendarTableTD>
+      <CalendarTableTD>Tue</CalendarTableTD>
+      <CalendarTableTD>Wed</CalendarTableTD>
+      <CalendarTableTD>Thu</CalendarTableTD>
+      <CalendarTableTD>Fri</CalendarTableTD>
+      <CalendarTableTD>Sat</CalendarTableTD>
     </CalendarTableRow>
   </CalendarTableBody>
 </CalendarTable>
@@ -170,17 +174,22 @@ Import `CalendarTable` from `./CalendarTable.svelte`. Always pass `label` (e.g. 
 </CalendarRangePicker>
 ```
 
+## Keyboard navigation
+
+Arrow keys move focus between visible cells. Home and End move within the row. Control + Home and Control + End move to the first and last cells in the grid. Enter or F2 focuses the first available control in a cell. Escape returns focus to the cell.
+
+Call `event.preventDefault()` in a cell or table `onkeydown` handler to reserve one key. Set `data-consumer-keys` on the table when your application manages both navigation and tab stops.
+
 ## Accessibility
 
 - `role="grid"` declares the widget as an interactive 2D grid.
 - `aria-label` names the displayed period (month/year).
 - `<caption>`, when provided, is the visible accessible name.
-- Keyboard: the consumer must implement arrow-key navigation and Enter/Space selection across cells.
 
 ## Related components
 
 - `CalendarTableHead`, `CalendarTableBody`, `CalendarTableFoot` — structural sections.
-- `CalendarTableRow`, `CalendarTableTD`, `CalendarTableTD` — row / cell / column.
+- `CalendarTableRow`, `CalendarTableTD`, `CalendarTableTH` — row, data cell and header cell.
 - `CalendarRangePicker` — outer range-selection container.
 - `DataTable`, `GanttTable`, `KanbanTable`, `Table` — sibling table variants.
 

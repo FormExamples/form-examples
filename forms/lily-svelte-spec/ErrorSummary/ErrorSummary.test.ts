@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/svelte";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import Subject from "./ErrorSummary.svelte";
 
@@ -36,5 +36,17 @@ describe("ErrorSummary", () => {
     test("passes through attributes", () => {
         render(Subject, { props: { title: "E", "data-testid": "es", children: textSnippet("C") } });
         expect(screen.getByTestId("es")).toBeTruthy();
+    });
+
+    test("the form can focus the summary after validation without moving focus on mount", () => {
+        const { component } = render(Subject, {
+            props: { title: "Problems", children: textSnippet("Check the title") },
+        });
+        const summary = screen.getByRole("alert");
+        expect(document.activeElement).not.toBe(summary);
+        const focus = vi.spyOn(summary, "focus");
+        component.focus({ preventScroll: true });
+        expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+        expect(document.activeElement).toBe(summary);
     });
 });

@@ -55,4 +55,33 @@ describe("Sparkline", () => {
         expect(root.hasAttribute("data-insufficient")).toBe(false);
         expect(root.textContent).toContain("chart");
     });
+
+    test("switching to the text fallback clears forwarded image semantics and restores them with the graphic", async () => {
+        const { rerender } = render(Subject, {
+            props: {
+                label: "Orders rose",
+                minimumPoints: 2,
+                pointCount: 3,
+                insufficientLabel: "Waiting for more data",
+                role: "img",
+                "aria-label": "Orders rose in May",
+                children: textSnippet("Graphic"),
+            },
+        });
+        const chart = screen.getByRole("img", { name: "Orders rose in May" });
+        await rerender({ pointCount: 1, "aria-labelledby": "orders-heading" });
+        expect(screen.queryByRole("img")).toBeNull();
+        expect(chart.hasAttribute("aria-label")).toBe(false);
+        expect(chart.hasAttribute("aria-labelledby")).toBe(false);
+        expect(chart.textContent).toBe("Waiting for more data");
+        await rerender({ pointCount: 2, "aria-labelledby": undefined });
+        expect(screen.getByRole("img", { name: "Orders rose in May" })).toBe(chart);
+        expect(chart.textContent).toBe("Graphic");
+    });
+    test("a blank forwarded label leaves the consumer's trend description intact", () => {
+        render(Subject, {
+            props: { label: "Orders rose", "aria-label": " ", children: textSnippet("Graphic") },
+        });
+        expect(screen.getByRole("img", { name: "Orders rose" })).toBeTruthy();
+    });
 });

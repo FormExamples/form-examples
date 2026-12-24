@@ -1,9 +1,9 @@
 <script lang="ts">
   import { store } from '#lib/state.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 </script>
 
 <Fieldset legend="Step 11 — Post-operative plan">
@@ -40,13 +40,24 @@
       <TextInput label="Monitoring frequency" bind:value={store.data.postOp.monitoringFrequency} />
     </Field>
     <Field label="IV fluids plan" class="field-span-2">
-      <TextAreaInput label="IV fluids plan" rows={2} bind:value={store.data.postOp.ivFluidsPlan} />
+      <TextAreaInput
+        autoResize
+        label="IV fluids plan"
+        rows={2}
+        bind:value={store.data.postOp.ivFluidsPlan}
+      />
     </Field>
     <Field label="Analgesia plan" class="field-span-2">
-      <TextAreaInput label="Analgesia plan" rows={2} bind:value={store.data.postOp.analgesiaPlan} />
+      <TextAreaInput
+        autoResize
+        label="Analgesia plan"
+        rows={2}
+        bind:value={store.data.postOp.analgesiaPlan}
+      />
     </Field>
     <Field label="Antibiotics plan" class="field-span-2">
       <TextAreaInput
+        autoResize
         label="Antibiotics plan"
         rows={2}
         bind:value={store.data.postOp.antibioticsPlan}
@@ -54,6 +65,7 @@
     </Field>
     <Field label="VTE prophylaxis plan" class="field-span-2">
       <TextAreaInput
+        autoResize
         label="VTE prophylaxis plan"
         rows={2}
         bind:value={store.data.postOp.vteProphylaxisPlan}
@@ -67,6 +79,7 @@
     </Field>
     <Field label="Wound care plan" class="field-span-2">
       <TextAreaInput
+        autoResize
         label="Wound care plan"
         rows={2}
         bind:value={store.data.postOp.woundCarePlan}
@@ -76,10 +89,16 @@
       <TextInput label="Drain removal plan" bind:value={store.data.postOp.drainRemovalPlan} />
     </Field>
     <Field label="Follow-up plan" class="field-span-2">
-      <TextAreaInput label="Follow-up plan" rows={2} bind:value={store.data.postOp.followUpPlan} />
+      <TextAreaInput
+        autoResize
+        label="Follow-up plan"
+        rows={2}
+        bind:value={store.data.postOp.followUpPlan}
+      />
     </Field>
     <Field label="Special instructions" class="field-span-2">
       <TextAreaInput
+        autoResize
         label="Special instructions"
         rows={2}
         bind:value={store.data.postOp.specialInstructions}

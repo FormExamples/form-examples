@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -14,6 +14,7 @@
 
   <Field label="Parents / carers with parental responsibility" inputId="family-carers">
     <TextAreaInput
+      autoResize
       id="family-carers"
       label="Parents / carers with parental responsibility"
       rows={3}
@@ -24,6 +25,7 @@
 
   <Field label="Other household members" inputId="family-householdMembers">
     <TextAreaInput
+      autoResize
       id="family-householdMembers"
       label="Other household members"
       rows={3}
@@ -38,6 +40,7 @@
     inputId="family-otherChildren"
   >
     <TextAreaInput
+      autoResize
       id="family-otherChildren"
       aria-describedby="family-otherChildren-desc"
       label="Siblings / other children in the household"
@@ -49,6 +52,7 @@
 
   <Field label="Professionals already involved" inputId="family-professionalsInvolved">
     <TextAreaInput
+      autoResize
       id="family-professionalsInvolved"
       label="Professionals already involved"
       rows={3}

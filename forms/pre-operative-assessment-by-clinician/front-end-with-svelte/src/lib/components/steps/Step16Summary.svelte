@@ -2,9 +2,9 @@
   import { store } from '#lib/stores/assessment.svelte.js';
   import { resultText } from '#lib/engine/completeness.js';
   import FlagBanner from '#lib/components/ui/FlagBanner.svelte';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
   const r = $derived(store.result);
@@ -92,6 +92,7 @@
     </Field>
     <Field label="Clinician notes" class="field-span-2">
       <TextAreaInput
+        autoResize
         label="Clinician notes"
         rows={4}
         bind:value={store.data.summary.clinicianNotes}

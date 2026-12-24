@@ -4,14 +4,14 @@ A prominent message bar, typically across the top or bottom of a page, that anno
 
 ## What it is
 
-A headless Svelte 5 component outputting a `<div>` wrapping the message and an optional unlabeled `<button type="button">` for dismissal. Category: page-level messaging primitive alongside `SuperBanner`, `MedicalBanner`, and `Alert`.
+A headless Svelte 5 component outputting a `<div>` wrapping the message and an optional labelled `<button type="button">` for dismissal. Category: page-level messaging primitive alongside `SuperBanner`, `MedicalBanner`, and `Alert`.
 
 ## What it does
 
 - Maintains internal `visible` state initialized to `true`.
 - Conditionally renders `<div class="banner {className}" role="region" aria-live={live} aria-label={label} data-type={type}>` while visible.
 - Renders children as the main message.
-- If `dismissible` is true, renders a bare `<button type="button" aria-label={closeLabel}>` that flips `visible` to `false` and invokes `onclose()`.
+- If `dismissible` is true and `closeLabel` has text, renders a bare `<button type="button" aria-label={closeLabel}>` that flips `visible` to `false` and invokes `onclose()`.
 - Spreads additional HTML attributes onto the `<div>`.
 
 ## When to use it
@@ -45,6 +45,33 @@ Import `Banner` from `./Banner.svelte`. Provide children as the message. For dis
 - `...restProps` — additional HTML attributes spread onto the `<div>`.
 
 ## Usage
+
+Supply `closeLabel` in the language of the page. Until that label has text, the banner omits its dismiss button. Set `aria-disabled` to keep the button focusable while preventing dismissal. Dismissing removes the banner and calls `onclose` once.
+
+```svelte
+<script lang="ts">
+  import Banner from "./Banner.svelte";
+  let locked = $state(true);
+  let dismissed = $state(false);
+</script>
+
+<label
+  ><input
+    type="checkbox"
+    bind:checked={locked}
+  /> Hold notice open</label
+>
+<Banner
+  label="Library updates"
+  dismissible
+  aria-disabled={locked}
+  closeLabel="Dismiss notice"
+  onclose={() => (dismissed = true)}
+>
+  <p>The library closes at four today.</p>
+</Banner>
+{#if dismissed}<p>Notice dismissed</p>{/if}
+```
 
 ### Simple info banner
 
@@ -118,17 +145,18 @@ Import `Banner` from `./Banner.svelte`. Provide children as the message. For dis
 <script lang="ts">
   import Banner from "./Banner.svelte";
 
-  let accepted = $state(false);
+  let dismissed = $state(false);
 </script>
 
-{#if !accepted}
+{#if !dismissed}
   <Banner
     type="info"
     dismissible
-    closeLabel="Accept"
-    onclose={() => (accepted = true)}
+    label="Opening hours"
+    closeLabel="Dismiss opening hours"
+    onclose={() => (dismissed = true)}
   >
-    By using this site you accept our terms.
+    The library will open at noon tomorrow.
   </Banner>
 {/if}
 ```

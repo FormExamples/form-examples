@@ -12,32 +12,19 @@ fleet-wide.) `bin/svelte-lily-pnpm-migrate` compared each form's
 hand-authored `src/lib/components/ui/<Name>.svelte` against the published
 package (comment/quote-style-insensitive) and, for every one that was a
 faithful mirror, deleted the local file and rewrote its importers to
-`import { Name } from "@lilydesignsystem/svelte-headless"`. A component
-whose local copy had genuinely diverged — for a real reason, not just
-formatting — is left vendored and untouched:
+`import { Name } from "@lilydesignsystem/svelte-headless"`.
 
-- `Form.svelte` — adds `novalidate` (native constraint validation must not
-  block the wizard's own `validate()` + `ErrorSummary` submit path).
-- `NumberInput.svelte` — defaults `value` to `null`, not `undefined`, per
-  this repo's "`null` for unanswered numeric fields" convention.
-- `Fieldset.svelte` — adds the `fieldset-legend` class hook to its
-  `<legend>`, which the plain headless markup doesn't have, for the Tailwind
-  token styling layer. (`Field.svelte` used to diverge the same way; since
-  svelte-headless 0.19 Lily's own `Field` has `field-label` /
-  `field-description` / `field-error` hooks, so `bin/svelte-lily-headless-0-19`
-  deleted the local copy and every form imports
-  `@lilydesignsystem/svelte-headless/Field`.)
-- `Alert.svelte`, `Select.svelte`, `StepList.svelte`, `StepListItem.svelte`,
-  `Badge.svelte` (where present) — smaller, mostly cosmetic divergences
-  from the current published version (e.g. a `const`/`let` difference on
-  a `$derived`, a TS-only generic annotation) that the tool's diff still
-  correctly treats as "don't touch" rather than force a swap.
+On 2026-12-23 `bin/svelte-lily-components` replaced the rest: Alert, Fieldset, Form,
+Select, StepList and StepListItem. What a copy added is now written where the component
+is used (`novalidate` on `Form`, `aria-current` on `StepListItem`) or styled by its
+element (`.fieldset > legend`). Still local:
 
-Typically ~15-21 of the ~26 headless components a given form's `ui/`
-directory names actually get migrated per form; the rest stay vendored for
-the reasons above. This is a fleet-wide fact discovered by the migration,
-not a per-form decision — re-run `bin/svelte-lily-pnpm-migrate --dry-run
---all` to see the current split. See
+- `NumberInput.svelte` — its value may be `null`, this repo's unanswered number; Lily's
+  type allows only `undefined`.
+- A component with props of its own, such as a `Fieldset` with a description (28 forms)
+  or a `Select` given `options` (19 forms).
+
+See
 [`AGENTS-front-end-svelte.md`](AGENTS-front-end-svelte.md) §2 for the
 updated consumption model, and
 [`lily-svelte-helpers-version.md`](lily-svelte-helpers-version.md) for the
@@ -48,9 +35,9 @@ picker family's own (larger) pnpm migration.
 | Field            | Value                                                                  |
 |------------------|------------------------------------------------------------------------|
 | Repository       | `lilydesignsystem/lily-design-system` (subdir `lily-design-system-svelte-headless` — the git subdirectory name is unchanged by the npm scope move) |
-| Pinned commit    | `91880e7f9f`                                                            |
+| Pinned commit    | `228e155d6a`                                                            |
 | npm package depended on | `@lilydesignsystem/svelte-headless` `^0.1.0` |
-| Date pinned      | 2026-12-22                                                              |
+| Date pinned      | 2026-12-23                                                              |
 | Snapshot         | [`lily-svelte-spec/`](lily-svelte-spec/) — one subdirectory per component |
 
 This pin is the contract our forms build against, and remains the

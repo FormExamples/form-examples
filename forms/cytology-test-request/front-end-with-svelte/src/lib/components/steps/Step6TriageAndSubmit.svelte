@@ -1,10 +1,10 @@
 <script lang="ts">
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { DateInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
   import Badge from '#lib/components/ui/Badge.svelte';
-  import Alert from '#lib/components/ui/Alert.svelte';
+  import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { request } from '#lib/stores/request.svelte.js';
   import { calculateGrade } from '#lib/engine/grader.js';
   import {
@@ -57,7 +57,7 @@
   </Field>
 
   <Field label="Notes" inputId="notes">
-    <TextAreaInput id="notes" label="Notes" rows={3} bind:value={d.triage.notes} />
+    <TextAreaInput autoResize id="notes" label="Notes" rows={3} bind:value={d.triage.notes} />
   </Field>
 
   {#if preview.triageTier === 'two-week-wait'}

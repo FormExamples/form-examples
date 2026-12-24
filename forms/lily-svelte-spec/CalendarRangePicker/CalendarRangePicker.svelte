@@ -47,6 +47,7 @@
     //   - WAI-ARIA Grid Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/grid/
 
     import type { SvelteHTMLElements } from "svelte/elements";
+    import { resolveLabel } from "../Label/resolve-label";
     import type { Snippet } from "svelte";
 
     let {
@@ -65,8 +66,8 @@
 <div
     class={["calendar-range-picker", className]}
     role="group"
-    aria-label={label || undefined}
     {...restProps}
+    aria-label={resolveLabel(label, restProps["aria-label"])}
 >
     {@render children?.()}
 </div>

@@ -15,6 +15,7 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no animation, no hardcoded strings
+    import { disclosureActivation } from "../Details/disclosure";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -45,9 +46,15 @@
     aria-busy={status === "running" ? "true" : undefined}
     {...restProps}
 >
-    <summary class="tool-call-summary">
-        {@render summary?.()}
-    </summary>
+    {#if summary || restProps["aria-label"] || restProps["aria-labelledby"]}
+        <summary
+            class="tool-call-summary"
+            aria-labelledby={summary ? undefined : restProps["aria-labelledby"]}
+            {...disclosureActivation(restProps["aria-disabled"])}
+        >
+            {#if summary}{@render summary()}{:else}{restProps["aria-label"]}{/if}
+        </summary>
+    {/if}
     <div class="tool-call-content">
         {@render children?.()}
     </div>

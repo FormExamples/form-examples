@@ -7,10 +7,10 @@
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
-  import Form from '#lib/components/ui/Form.svelte';
+  import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '#lib/components/ui/StepList.svelte';
-  import StepListItem from '#lib/components/ui/StepListItem.svelte';
+  import StepList from '@lilydesignsystem/svelte-headless/StepList';
+  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
 
   import Step1PatientIdentification from '#lib/components/steps/Step1PatientIdentification.svelte';
   import Step2PreConfinement from '#lib/components/steps/Step2PreConfinement.svelte';
@@ -94,7 +94,7 @@
 
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
-  <Form label="MAT B1 certificate" onsubmit={submit}>
+  <Form novalidate label="MAT B1 certificate" onsubmit={submit}>
     <Step1PatientIdentification />
     <Step2PreConfinement />
     <Step3PostConfinement />

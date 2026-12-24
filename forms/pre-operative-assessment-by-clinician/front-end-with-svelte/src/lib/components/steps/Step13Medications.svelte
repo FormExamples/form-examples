@@ -1,10 +1,10 @@
 <script lang="ts">
   import { store } from '#lib/stores/assessment.svelte.js';
   import type { Medication, Allergy } from '#lib/engine/types.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { Button, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   function newMed(): Medication {
     return {
@@ -202,6 +202,7 @@
     </Field>
     <Field label="GLP-1 notes" class="field-span-3">
       <TextAreaInput
+        autoResize
         label="GLP-1 notes"
         rows={3}
         bind:value={store.data.glp1Management.glp1Notes}

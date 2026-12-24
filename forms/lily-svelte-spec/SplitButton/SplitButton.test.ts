@@ -185,4 +185,48 @@ describe("SplitButton", () => {
         expect(root.className).toContain("split-button");
         expect(root.className).toContain("extra");
     });
+
+    test("outside presses dismiss the menu without making its own trigger reopen it", async () => {
+        const user = userEvent.setup();
+        render(Subject, {
+            props: {
+                label: "Save",
+                primaryLabel: "Save",
+                menuLabel: "More",
+                children: textSnippet("Choices"),
+            },
+        });
+        const trigger = screen.getByRole("button", { name: "More" });
+        await user.click(trigger);
+        expect(trigger.getAttribute("aria-expanded")).toBe("true");
+        await user.click(document.body);
+        expect(trigger.getAttribute("aria-expanded")).toBe("false");
+        await user.click(trigger);
+        await user.click(trigger);
+        expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    });
+
+    test("Escape in the fallback menu restores the trigger and respects composition", async () => {
+        render(Subject, {
+            props: {
+                label: "Save",
+                primaryLabel: "Save",
+                menuLabel: "More",
+                menuOpen: true,
+                children: textSnippet("Choices"),
+            },
+        });
+        const trigger = screen.getByRole("button", { name: "More" });
+        const popup = document.getElementById(trigger.getAttribute("aria-controls")!)!;
+        const action = popup.appendChild(document.createElement("button"));
+        action.focus();
+        action.dispatchEvent(
+            new KeyboardEvent("keydown", { key: "Escape", bubbles: true, isComposing: true }),
+        );
+        await Promise.resolve();
+        expect(trigger.getAttribute("aria-expanded")).toBe("true");
+        await userEvent.setup().keyboard("{Escape}");
+        expect(trigger.getAttribute("aria-expanded")).toBe("false");
+        expect(document.activeElement).toBe(trigger);
+    });
 });

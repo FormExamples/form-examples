@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     // AiLabel component
     //
@@ -49,12 +50,13 @@
         /** Visible text displayed. */
         text: string;
     } & Omit<SvelteHTMLElements["span"], "label" | "text"> = $props();
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"], text));
 </script>
 
 <!-- AiLabel.svelte -->
 <span
     class={["ai-label", className]}
-    role="img"
-    aria-label={label}
-    {...restProps}>{text}</span
+    role={accessibleLabel || restProps["aria-labelledby"]?.trim() ? "img" : undefined}
+    {...restProps}
+    aria-label={accessibleLabel}>{text}</span
 >

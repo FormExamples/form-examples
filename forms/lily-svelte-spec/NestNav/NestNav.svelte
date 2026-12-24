@@ -44,7 +44,7 @@
     );
     $effect(() => {
         controller = nestController(nav, { onChange: (next) => (path = next) });
-        return () => controller.destroy();
+        return controller.destroy;
     });
     // After the effect above, which makes the controller.
     $effect(() => controller.update([...path]));

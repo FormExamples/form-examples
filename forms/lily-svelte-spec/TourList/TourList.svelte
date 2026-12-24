@@ -70,10 +70,21 @@
         children: Snippet;
     } & Omit<SvelteHTMLElements["ol"], "label" | "active" | "children"> = $props();
 
-    function onkeydown(event: KeyboardEvent) {
-        if (event.key === "Escape") {
-            active = false;
-        }
+    function onkeydown(event: KeyboardEvent & { currentTarget: HTMLOListElement }) {
+        restProps.onkeydown?.(event);
+        if (
+            event.key !== "Escape" ||
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.keyCode === 229 ||
+            event.repeat
+        )
+            return;
+        // The enclosing tour owns dismissal. Its handler can veto the key
+        // without losing the step list inside the still-open dialog.
+        if (event.currentTarget.closest('.tour[role="dialog"]')) return;
+        event.preventDefault();
+        active = false;
     }
 </script>
 
@@ -83,8 +94,8 @@
         class={["tour-list", className]}
         aria-label={label}
         tabindex="-1"
-        {onkeydown}
         {...restProps}
+        {onkeydown}
     >
         {@render children?.()}
     </ol>

@@ -43,6 +43,7 @@
     //   - MDN <section>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/section
     //   - WAI-ARIA role="status": https://www.w3.org/WAI/ARIA/apg/patterns/alert/
 
+    import { resolveLabel } from "../Label/resolve-label";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -75,6 +76,7 @@
         SvelteHTMLElements["section"],
         "level" | "title" | "description" | "label" | "illustration" | "action" | "children"
     > = $props();
+    const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"], title));
 </script>
 
 <!-- InfoState.svelte -->
@@ -82,8 +84,8 @@
     class={["info-state", className]}
     role="status"
     data-level={level}
-    aria-label={label || title}
     {...restProps}
+    aria-label={accessibleLabel}
 >
     {#if children}
         {@render children()}

@@ -74,30 +74,34 @@ Place `KanbanTableFoot` after `KanbanTableBody` inside a `KanbanTable`, and nest
 
 ```svelte
 <script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
   import KanbanTableFoot from "./KanbanTableFoot.svelte";
   import KanbanTableRow from "../KanbanTableRow/KanbanTableRow.svelte";
   import KanbanTableTD from "../KanbanTableTD/KanbanTableTD.svelte";
 </script>
 
-<KanbanTableFoot>
-  <KanbanTableRow>
-    <KanbanTableTD>
-      <button type="button">+ Add to To Do</button>
-    </KanbanTableTD>
-    <KanbanTableTD>
-      <button type="button">+ Add to Doing</button>
-    </KanbanTableTD>
-    <KanbanTableTD>
-      <button type="button">+ Add to Done</button>
-    </KanbanTableTD>
-  </KanbanTableRow>
-</KanbanTableFoot>
+<KanbanTable label="Project board">
+  <KanbanTableFoot>
+    <KanbanTableRow>
+      <KanbanTableTD>
+        <button type="button">+ Add to To Do</button>
+      </KanbanTableTD>
+      <KanbanTableTD>
+        <button type="button">+ Add to Doing</button>
+      </KanbanTableTD>
+      <KanbanTableTD>
+        <button type="button">+ Add to Done</button>
+      </KanbanTableTD>
+    </KanbanTableRow>
+  </KanbanTableFoot>
+</KanbanTable>
 ```
 
 ### Footer summary bound to state
 
 ```svelte
 <script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
   import KanbanTableFoot from "./KanbanTableFoot.svelte";
   import KanbanTableRow from "../KanbanTableRow/KanbanTableRow.svelte";
   import KanbanTableTD from "../KanbanTableTD/KanbanTableTD.svelte";
@@ -106,54 +110,62 @@ Place `KanbanTableFoot` after `KanbanTableBody` inside a `KanbanTable`, and nest
   let labels = $state(["To Do", "Doing", "Done"]);
 </script>
 
-<KanbanTableFoot>
-  <KanbanTableRow>
-    {#each totals as t, i}
-      <KanbanTableTD label={`${labels[i]} total`}>
-        {labels[i]}: {t}
-      </KanbanTableTD>
-    {/each}
-  </KanbanTableRow>
-</KanbanTableFoot>
+<KanbanTable label="Project board">
+  <KanbanTableFoot>
+    <KanbanTableRow>
+      {#each totals as t, i}
+        <KanbanTableTD label={`${labels[i]} total`}>
+          {labels[i]}: {t}
+        </KanbanTableTD>
+      {/each}
+    </KanbanTableRow>
+  </KanbanTableFoot>
+</KanbanTable>
 ```
 
 ### Footer with consumer CSS class
 
 ```svelte
 <script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
   import KanbanTableFoot from "./KanbanTableFoot.svelte";
   import KanbanTableRow from "../KanbanTableRow/KanbanTableRow.svelte";
   import KanbanTableTD from "../KanbanTableTD/KanbanTableTD.svelte";
 </script>
 
-<KanbanTableFoot class="foot-totals">
-  <KanbanTableRow>
-    <KanbanTableTD>12 pts</KanbanTableTD>
-    <KanbanTableTD>8 pts</KanbanTableTD>
-    <KanbanTableTD>20 pts</KanbanTableTD>
-  </KanbanTableRow>
-</KanbanTableFoot>
+<KanbanTable label="Project board">
+  <KanbanTableFoot class="foot-totals">
+    <KanbanTableRow>
+      <KanbanTableTD>12 pts</KanbanTableTD>
+      <KanbanTableTD>8 pts</KanbanTableTD>
+      <KanbanTableTD>20 pts</KanbanTableTD>
+    </KanbanTableRow>
+  </KanbanTableFoot>
+</KanbanTable>
 ```
 
 ### Footer with multiple summary rows
 
 ```svelte
 <script lang="ts">
+  import KanbanTable from "../KanbanTable/KanbanTable.svelte";
   import KanbanTableFoot from "./KanbanTableFoot.svelte";
   import KanbanTableRow from "../KanbanTableRow/KanbanTableRow.svelte";
   import KanbanTableTD from "../KanbanTableTD/KanbanTableTD.svelte";
 </script>
 
-<KanbanTableFoot>
-  <KanbanTableRow>
-    <KanbanTableTD>Count: 3</KanbanTableTD>
-    <KanbanTableTD>Count: 2</KanbanTableTD>
-  </KanbanTableRow>
-  <KanbanTableRow>
-    <KanbanTableTD>Points: 8</KanbanTableTD>
-    <KanbanTableTD>Points: 5</KanbanTableTD>
-  </KanbanTableRow>
-</KanbanTableFoot>
+<KanbanTable label="Project board">
+  <KanbanTableFoot>
+    <KanbanTableRow>
+      <KanbanTableTD>Count: 3</KanbanTableTD>
+      <KanbanTableTD>Count: 2</KanbanTableTD>
+    </KanbanTableRow>
+    <KanbanTableRow>
+      <KanbanTableTD>Points: 8</KanbanTableTD>
+      <KanbanTableTD>Points: 5</KanbanTableTD>
+    </KanbanTableRow>
+  </KanbanTableFoot>
+</KanbanTable>
 ```
 
 ## Accessibility

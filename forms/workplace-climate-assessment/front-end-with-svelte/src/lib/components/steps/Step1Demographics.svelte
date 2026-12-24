@@ -7,9 +7,9 @@
     ROLE_LEVEL_OPTIONS,
     WORK_LOCATION_OPTIONS
   } from '#lib/engine/rules.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const d = assessment.data.demographics;
 </script>

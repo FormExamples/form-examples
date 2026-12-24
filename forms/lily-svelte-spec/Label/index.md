@@ -38,6 +38,17 @@ Either link the label to a control by `for` matching the control's `id`, or wrap
 
 ## Usage
 
+A wrapping label can omit `for`. Blank values are omitted too, so they leave the wrapped control associated with the label.
+
+```svelte
+<script lang="ts">
+  import Label from "./Label.svelte";
+  import CheckboxInput from "../CheckboxInput/CheckboxInput.svelte";
+</script>
+
+<Label><CheckboxInput name="receipt" />Send a receipt</Label>
+```
+
 ### Label linked by `for` attribute
 
 ```svelte
@@ -95,7 +106,6 @@ Either link the label to a control by `for` matching the control's `id`, or wrap
 <Label for="agree">I agree to the terms</Label>
 <CheckboxInput
   id="agree"
-  label="I agree to the terms"
   bind:checked={agreed}
 />
 ```

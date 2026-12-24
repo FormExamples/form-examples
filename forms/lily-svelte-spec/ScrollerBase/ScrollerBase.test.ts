@@ -155,4 +155,48 @@ describe("ScrollerBase with an IntersectionObserver", () => {
             Object.defineProperty(window, "innerHeight", { value: origHeight, configurable: true });
         }
     });
+
+    test("observes inserted steps and uses current order when intersections arrive", async () => {
+        vi.stubGlobal("IntersectionObserver", StubObserver);
+        const onIndexChange = vi.fn();
+        const { container, unmount } = render(Subject, {
+            onIndexChange,
+            children: snippet("<div>One</div><div>Two</div>"),
+        });
+        await tick();
+        const root = container.querySelector(".scroller-base")!;
+        const first = root.children[0];
+        const second = root.children[1];
+        const observer = StubObserver.last!;
+        const inserted = document.createElement("div");
+        root.prepend(inserted);
+        root.append(first);
+        await tick();
+        expect(observer.targets).toContain(inserted);
+        observer.fire(first, true);
+        expect(onIndexChange).toHaveBeenLastCalledWith(2);
+        second.remove();
+        observer.fire(second, true);
+        unmount();
+        observer.fire(first, true);
+        expect(onIndexChange).toHaveBeenCalledTimes(1);
+    });
+
+    test("a queued resize cannot report after unmount", () => {
+        vi.stubGlobal("IntersectionObserver", undefined);
+        vi.stubGlobal("ResizeObserver", StubObserver);
+        const report = vi.fn();
+        const { container, unmount } = render(Subject, {
+            onProgressChange: report,
+            children: snippet("<p>Step</p>"),
+        });
+        const root = container.firstElementChild!;
+        const observer = StubObserver.last!;
+        report.mockClear();
+        observer.fire(root, true);
+        expect(report).toHaveBeenCalledOnce();
+        unmount();
+        observer.fire(root, true);
+        expect(report).toHaveBeenCalledOnce();
+    });
 });

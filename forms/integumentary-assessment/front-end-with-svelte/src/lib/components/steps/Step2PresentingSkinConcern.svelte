@@ -1,10 +1,10 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import Fieldset from '#lib/components/ui/Fieldset.svelte';
+  import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
-  import Select from '#lib/components/ui/Select.svelte';
+  import Select from '@lilydesignsystem/svelte-headless/Select';
 
   const d = assessment.data.presentingSkinConcern;
 
@@ -25,6 +25,7 @@
 
   <Field label="Chief complaint" inputId="chiefComplaint">
     <TextAreaInput
+      autoResize
       id="chiefComplaint"
       label="Chief complaint"
       rows={2}
@@ -144,6 +145,7 @@
   </Field>
   <Field label="Prior treatment" inputId="priorTreatment">
     <TextAreaInput
+      autoResize
       id="priorTreatment"
       label="Prior treatment"
       rows={3}

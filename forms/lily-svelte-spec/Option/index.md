@@ -32,8 +32,8 @@ A headless `<option>` element wrapper designed to be used inside `<select>` drop
 
 Import and place inside a `<select>` or `Select`. The `value` is submitted; the `children` is the text a user sees.
 
-```svelte
-import Option from './Option.svelte';
+```ts
+import Option from "./Option.svelte";
 ```
 
 ## Props
@@ -47,6 +47,29 @@ import Option from './Option.svelte';
 
 ## Usage
 
+For an unbound select, use `selected` to set the initial choice. Reset restores that choice. For a bound select, initialize the selected value on the parent.
+
+```svelte
+<script lang="ts">
+  import Option from "./Option.svelte";
+  import Select from "../Select/Select.svelte";
+</script>
+
+<form>
+  <label
+    >Delivery <Select name="delivery"
+      ><Option value="standard">Standard</Option><Option
+        value="express"
+        selected>Express</Option
+      ><Option
+        value="collection"
+        disabled>Collection</Option
+      ></Select
+    ></label
+  ><button type="reset">Reset</button>
+</form>
+```
+
 ### Inside a native select
 
 ```svelte
@@ -54,14 +77,16 @@ import Option from './Option.svelte';
   import Option from "./Option.svelte";
 </script>
 
-<select name="country">
-  <Option value="us">United States</Option>
-  <Option value="uk">United Kingdom</Option>
-  <Option
-    value="ca"
-    disabled>Canada</Option
-  >
-</select>
+<label
+  >Country <select name="country">
+    <Option value="us">United States</Option>
+    <Option value="uk">United Kingdom</Option>
+    <Option
+      value="ca"
+      disabled>Canada</Option
+    >
+  </select></label
+>
 ```
 
 ### Inside the Select component
@@ -91,14 +116,16 @@ import Option from './Option.svelte';
   import Option from "./Option.svelte";
 </script>
 
-<select>
-  <Option value="s">Small</Option>
-  <Option
-    value="m"
-    selected>Medium</Option
-  >
-  <Option value="l">Large</Option>
-</select>
+<label
+  >Size <select>
+    <Option value="s">Small</Option>
+    <Option
+      value="m"
+      selected>Medium</Option
+    >
+    <Option value="l">Large</Option>
+  </select></label
+>
 ```
 
 ### Rendered from an array
@@ -115,19 +142,29 @@ import Option from './Option.svelte';
   let size = $state("m");
 </script>
 
-<select bind:value={size}>
-  {#each sizes as s}
-    <Option value={s.value}>{s.label}</Option>
-  {/each}
-</select>
+<label
+  >Size <select bind:value={size}>
+    {#each sizes as s}
+      <Option value={s.value}>{s.label}</Option>
+    {/each}
+  </select></label
+>
 ```
 
 ### With a data attribute hook
 
 ```svelte
-<Option
-  value="urgent"
-  data-priority="high">Urgent</Option
+<script lang="ts">
+  import Option from "./Option.svelte";
+</script>
+
+<label
+  >Priority <select name="priority"
+    ><Option value="normal">Normal</Option><Option
+      value="urgent"
+      data-priority="high">Urgent</Option
+    ></select
+  ></label
 >
 ```
 
