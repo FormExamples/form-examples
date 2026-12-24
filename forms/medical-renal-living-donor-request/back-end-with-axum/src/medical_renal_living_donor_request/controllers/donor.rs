@@ -16,7 +16,7 @@ pub struct Params {
     /// Family name.
     pub family_name: String,
     /// Given names.
-    pub given_names: String,
+    pub given_name: String,
     /// Previous name.
     pub previous_name: String,
     /// Birth date.
@@ -48,13 +48,13 @@ impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO donors (family_name, given_names, previous_name, birth_date, \
+            "INSERT INTO donors (family_name, given_name, previous_name, birth_date, \
             sex, national_health_identifier, medical_record_number, email, phone, \
             postal_address_as_full_text, country_as_iso_3166_1_alpha_2, postcode) VALUES \
             ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING *",
         )
         .bind(&self.family_name)
-        .bind(&self.given_names)
+        .bind(&self.given_name)
         .bind(&self.previous_name)
         .bind(self.birth_date)
         .bind(&self.sex)
@@ -72,7 +72,7 @@ impl Params {
     /// Update the row with this id, if there is one.
     async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
-            "UPDATE donors SET family_name = $2, given_names = $3, previous_name = $4, \
+            "UPDATE donors SET family_name = $2, given_name = $3, previous_name = $4, \
             birth_date = $5, sex = $6, national_health_identifier = $7, \
             medical_record_number = $8, email = $9, phone = $10, \
             postal_address_as_full_text = $11, country_as_iso_3166_1_alpha_2 = $12, \
@@ -81,7 +81,7 @@ impl Params {
         )
         .bind(id)
         .bind(&self.family_name)
-        .bind(&self.given_names)
+        .bind(&self.given_name)
         .bind(&self.previous_name)
         .bind(self.birth_date)
         .bind(&self.sex)

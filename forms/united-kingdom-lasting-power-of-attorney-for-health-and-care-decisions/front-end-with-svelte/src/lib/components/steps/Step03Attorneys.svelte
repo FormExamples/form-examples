@@ -50,7 +50,7 @@
         </button>
       </header>
       <div class="grid gap-3 sm:grid-cols-2">
-        <FormField label="Given names" required bind:value={att.givenNames} onchange={changed} />
+        <FormField label="Given names" required bind:value={att.givenName} onchange={changed} />
         <FormField label="Family name" required bind:value={att.familyName} onchange={changed} />
         <FormField
           label="Date of birth"

@@ -14,8 +14,8 @@ export type CCSClass = 1 | 2 | 3 | 4;
 export type NYHAClass = 1 | 2 | 3 | 4;
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   weight: number | null;

@@ -331,7 +331,7 @@ const ROLE_OPTIONS = [
 function personFields(card, section, required) {
   card.appendChild(grid('two-col', [
     textInput({ label: 'Family name', section, field: 'familyName', required }),
-    textInput({ label: 'Given names', section, field: 'givenNames' })
+    textInput({ label: 'Given names', section, field: 'givenName' })
   ]));
   card.appendChild(grid('two-col', [
     textInput({ label: 'Date of birth', section, field: 'birthDate', type: 'date', required }),

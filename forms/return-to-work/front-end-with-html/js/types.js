@@ -25,8 +25,8 @@ function emptyAssessment() {
     },
     patient: {
       nhsNumber: '',
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       sex: '',
       phone: '',

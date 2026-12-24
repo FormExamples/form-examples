@@ -12,8 +12,8 @@
       "description": "Healthy BMI, minimal weight loss and no acute disease effect: MUST score 0 — low risk, well nourished.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "ethnicity": "",
@@ -155,8 +155,8 @@
       "description": "BMI in the 18.5-20 range with no significant weight loss or acute illness: MUST score 1 — medium risk, observe and repeat screening.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "ethnicity": "",
@@ -298,8 +298,8 @@
       "description": "Low BMI, marked unplanned weight loss and acutely ill with no intake for over five days: MUST score 6 — high risk, severity escalated to severe malnutrition with complications.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "ethnicity": "",
@@ -460,8 +460,8 @@
       "description": "Hand-worked from the BAPEN tables: 52 kg at 170 cm is BMI 18.0 (score 2); 4 kg lost from 56 kg is 7.1% (score 1); no acute disease effect (0). Total 3, high risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "ethnicity": "",
@@ -616,8 +616,8 @@
       "description": "Partly answered: BMI over 20 and no acute disease, weight loss blank. 0 points so far would be low, so the risk is withheld.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "ethnicity": "",
@@ -760,8 +760,8 @@
       "description": "Partly answered: BMI 18.5 to 20 (score 1), other steps blank. At least medium risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "ethnicity": "",

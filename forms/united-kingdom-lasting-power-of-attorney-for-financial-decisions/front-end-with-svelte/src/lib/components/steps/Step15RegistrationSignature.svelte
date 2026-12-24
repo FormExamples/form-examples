@@ -13,7 +13,7 @@
       return [
         {
           personId: store.data.donor.id,
-          label: `Donor — ${store.data.donor.firstNames} ${store.data.donor.lastName}`.trim()
+          label: `Donor — ${store.data.donor.givenName} ${store.data.donor.familyName}`.trim()
         }
       ];
     }
@@ -28,7 +28,7 @@
         .filter((a) => ids.has(a.person.id))
         .map((a) => ({
           personId: a.person.id,
-          label: `Attorney #${a.ordinal} — ${a.person.firstNames} ${a.person.lastName}`.trim()
+          label: `Attorney #${a.ordinal} — ${a.person.givenName} ${a.person.familyName}`.trim()
         }));
     }
     return [];

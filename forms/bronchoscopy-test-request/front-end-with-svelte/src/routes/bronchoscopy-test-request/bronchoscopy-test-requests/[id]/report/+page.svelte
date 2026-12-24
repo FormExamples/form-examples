@@ -54,7 +54,7 @@
   }
 
   function patientName() {
-    return [data.patient.firstName, data.patient.lastName].filter(Boolean).join(' ');
+    return [data.patient.givenName, data.patient.familyName].filter(Boolean).join(' ');
   }
 
   function symptomList() {

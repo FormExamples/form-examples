@@ -23,8 +23,8 @@ export type ExamAttempt = 'first-attempt' | 'retest' | '';
 export type Outcome = 'pass' | 'fail' | '';
 
 export interface CandidateExaminerScenario {
-  candidateFirstName: string;
-  candidateLastName: string;
+  candidateGivenName: string;
+  candidateFamilyName: string;
   candidateId: string;
   attempt: ExamAttempt;
   examinerName: string;

@@ -23,8 +23,8 @@ export function createDefaultAssessment(): PerioperativeOptimization {
     },
     // Step 2 — patient and procedural demographics
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       birthDate: '',
       sex: '',
       nhsNumber: '',

@@ -14,8 +14,8 @@ export function createDefaultAssessment(): AssessmentData {
   return {
     patientRegistration: {
       hospitalRegistrationNumber: '',
-      surname: '',
-      firstName: '',
+      familyName: '',
+      givenName: '',
       dateOfBirth: '',
       age: null,
       ageCategory: '',

@@ -34,8 +34,8 @@ function emptyAssessment() {
     },
     // Step 2 — patient identification and referral
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       birthDate: '',
       sex: '',
       nhsNumber: '',

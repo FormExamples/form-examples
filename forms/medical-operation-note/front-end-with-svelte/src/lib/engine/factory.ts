@@ -17,8 +17,8 @@ export function createEmptyOperationNote(): OperationNote {
     patient: {
       nhsNumber: '',
       mrn: '',
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: null,
       sex: '',
       weightKg: null,

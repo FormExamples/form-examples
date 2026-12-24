@@ -27,7 +27,7 @@ export function buildPdfDocument(
 ): TDocumentDefinitions {
   const riskColour = RISK_COLOURS[result.finalCompositeRisk] ?? '#4b5563';
   const patientName =
-    `${data.patient.firstName} ${data.patient.lastName}`.trim() || 'Patient not named';
+    `${data.patient.givenName} ${data.patient.familyName}`.trim() || 'Patient not named';
 
   const content: TDocumentDefinitions['content'] = [
     {

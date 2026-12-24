@@ -11,8 +11,8 @@ import type { AssessmentData } from './types';
 function blank(): AssessmentData {
   return {
     demographics: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       sex: '',
       weight: null,
@@ -190,7 +190,7 @@ function blank(): AssessmentData {
 /** A fully immunised, low-risk patient. */
 function fullyImmunised(): AssessmentData {
   const d = blank();
-  d.demographics.lastName = 'Test';
+  d.demographics.familyName = 'Test';
   d.demographics.dateOfBirth = '1985-01-01';
   d.childhoodImmunisations.mmrDose1 = 'yes';
   d.childhoodImmunisations.mmrDose2 = 'yes';

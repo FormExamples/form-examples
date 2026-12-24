@@ -22,7 +22,7 @@ legal-requirements-privacy-notice/
 
 ## Form data model
 
-- **patient**: patient demographics (first_name, last_name, nhs_number)
+- **patient**: patient demographics (given_name, family_name, nhs_number)
 - **acknowledgment**: the acknowledgment record (patient_id, confirmed, full_name, acknowledged_date)
 
 ## Patient form

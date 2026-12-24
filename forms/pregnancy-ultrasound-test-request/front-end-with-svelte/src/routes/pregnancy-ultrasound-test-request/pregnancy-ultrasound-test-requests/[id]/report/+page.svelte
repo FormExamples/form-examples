@@ -77,7 +77,7 @@
   }
 
   const patientName = $derived(
-    [data.patient.firstName, data.patient.lastName].filter(Boolean).join(' ').trim()
+    [data.patient.givenName, data.patient.familyName].filter(Boolean).join(' ').trim()
   );
   const gestationalAge = $derived(
     formatGestationalAge(data.dating.gestationalAgeWeeks, data.dating.gestationalAgeDays)

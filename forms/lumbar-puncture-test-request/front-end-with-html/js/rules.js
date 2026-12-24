@@ -248,7 +248,7 @@ const COMPLETENESS_FIELDS = [
   { weight: 3, present: (d) => !!d.procedure.clinicalQuestion && d.procedure.clinicalQuestion.trim() !== '', ruleId: 'R-COMPLETE-CLINICAL-QUESTION', label: 'clinical question' },
   { weight: 2, present: (d) => !!d.procedure.procedureIntent, ruleId: 'R-COMPLETE-PROCEDURE-INTENT', label: 'procedure intent' },
   { weight: 2, present: (d) => !!d.neuroSafety.ctHeadStatus, ruleId: 'R-COMPLETE-CT-HEAD-STATUS', label: 'CT head status' },
-  { weight: 1, present: (d) => !!d.patient.firstName && !!d.patient.lastName, ruleId: 'R-COMPLETE-PATIENT-NAME', label: 'patient name' },
+  { weight: 1, present: (d) => !!d.patient.givenName && !!d.patient.familyName, ruleId: 'R-COMPLETE-PATIENT-NAME', label: 'patient name' },
   { weight: 1, present: (d) => !!d.patient.nhsNumber, ruleId: 'R-COMPLETE-NHS-NUMBER', label: 'NHS number' },
   { weight: 1, present: (d) => !!d.patient.dateOfBirth, ruleId: 'R-COMPLETE-DOB', label: 'date of birth' },
   { weight: 1, present: (d) => !!d.clinician.clinicianName, ruleId: 'R-COMPLETE-CLINICIAN', label: 'requesting clinician' },

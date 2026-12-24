@@ -27,8 +27,8 @@ function negativeScreen(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Susan',
-    lastName: 'Walker',
+    givenName: 'Susan',
+    familyName: 'Walker',
     dateOfBirth: '1990-03-14',
     sex: 'female',
     occupation: 'Accountant',
@@ -65,8 +65,8 @@ function moderateScores(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Helen',
-    lastName: 'Davies',
+    givenName: 'Helen',
+    familyName: 'Davies',
     dateOfBirth: '1985-07-22',
     sex: 'female',
     occupation: 'Teacher',
@@ -115,8 +115,8 @@ function inattentivePositive(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1993-11-05',
     sex: 'female',
     occupation: 'Software developer',
@@ -173,8 +173,8 @@ function frequentThroughout(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'George',
-    lastName: 'Clark',
+    givenName: 'George',
+    familyName: 'Clark',
     dateOfBirth: '1996-02-18',
     sex: 'male',
     occupation: 'Chef',

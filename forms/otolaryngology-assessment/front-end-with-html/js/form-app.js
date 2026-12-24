@@ -73,7 +73,7 @@ let lastResult = null;
 
 /**
  * Set a value at `state[section][...path]`. `pathOrField` may be a single
- * field name (e.g. 'firstName') or a dotted path for nested groups
+ * field name (e.g. 'givenName') or a dotted path for nested groups
  * (e.g. 'right.tympanicMembrane' under the otoscopy section).
  */
 function setField(section, pathOrField, value) {
@@ -291,8 +291,8 @@ function renderStep1() {
 
   const grid = document.createElement('div');
   grid.className = 'two-col';
-  grid.appendChild(textInput({ label: 'First Name', section: 'demographics', field: 'firstName', required: true }));
-  grid.appendChild(textInput({ label: 'Last Name', section: 'demographics', field: 'lastName', required: true }));
+  grid.appendChild(textInput({ label: 'Given Name', section: 'demographics', field: 'givenName', required: true }));
+  grid.appendChild(textInput({ label: 'Family Name', section: 'demographics', field: 'familyName', required: true }));
   card.appendChild(grid);
 
   card.appendChild(textInput({
@@ -854,8 +854,8 @@ function updateSnot22Readout() {
 
 const TRACKED_FIELDS = [
   // Demographics (5)
-  ['demographics', 'firstName'],
-  ['demographics', 'lastName'],
+  ['demographics', 'givenName'],
+  ['demographics', 'familyName'],
   ['demographics', 'dateOfBirth'],
   ['demographics', 'sex'],
   ['demographics', 'occupation'],

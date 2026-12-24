@@ -18,8 +18,8 @@
           "referralDate": "2026-08-20"
         },
         "patient": {
-          "firstName": "Harold",
-          "lastName": "Fenwick",
+          "givenName": "Harold",
+          "familyName": "Fenwick",
           "dateOfBirth": "1975-03-14",
           "nhsNumber": "943 476 5922",
           "interpreterRequired": false
@@ -102,8 +102,8 @@
           "referralDate": "2026-08-25"
         },
         "patient": {
-          "firstName": "Brenda",
-          "lastName": "Holt",
+          "givenName": "Brenda",
+          "familyName": "Holt",
           "dateOfBirth": "1962-11-02",
           "nhsNumber": "887 342 1190",
           "interpreterRequired": false
@@ -213,8 +213,8 @@
           "referralDate": "2026-08-30"
         },
         "patient": {
-          "firstName": "Margaret",
-          "lastName": "Okonkwo",
+          "givenName": "Margaret",
+          "familyName": "Okonkwo",
           "dateOfBirth": "1948-06-18",
           "nhsNumber": "",
           "interpreterRequired": false
@@ -330,8 +330,8 @@
           "referralDate": "2026-08-20"
         },
         "patient": {
-          "firstName": "Harold",
-          "lastName": "Fenwick",
+          "givenName": "Harold",
+          "familyName": "Fenwick",
           "dateOfBirth": "1975-03-14",
           "nhsNumber": "943 476 5922",
           "interpreterRequired": false

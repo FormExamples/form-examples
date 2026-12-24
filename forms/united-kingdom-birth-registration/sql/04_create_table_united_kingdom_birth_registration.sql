@@ -18,8 +18,8 @@ CREATE TABLE united_kingdom_birth_registration.united_kingdom_birth_registration
 
 
     -- Child
-    child_forenames TEXT NOT NULL DEFAULT '',
-    child_surname TEXT NOT NULL DEFAULT '',
+    child_given_name TEXT NOT NULL DEFAULT '',
+    child_family_name TEXT NOT NULL DEFAULT '',
     sex VARCHAR(20) NOT NULL DEFAULT '' CHECK (sex IN ('female', 'male', 'indeterminate', '')),
     date_of_birth DATE,
     time_of_birth TIME,
@@ -93,9 +93,9 @@ COMMENT ON COLUMN united_kingdom_birth_registration.united_kingdom_birth_registr
     'Foreign key to the child whose birth is being registered (restrict delete).';
 COMMENT ON COLUMN united_kingdom_birth_registration.united_kingdom_birth_registration.clinician_id IS
     'Foreign key to the registrar or staff member handling the application (restrict delete); optional.';
-COMMENT ON COLUMN united_kingdom_birth_registration.united_kingdom_birth_registration.child_forenames IS
+COMMENT ON COLUMN united_kingdom_birth_registration.united_kingdom_birth_registration.child_given_name IS
     'Forename(s) the parents wish to register for the child.';
-COMMENT ON COLUMN united_kingdom_birth_registration.united_kingdom_birth_registration.child_surname IS
+COMMENT ON COLUMN united_kingdom_birth_registration.united_kingdom_birth_registration.child_family_name IS
     'Surname to be registered for the child.';
 COMMENT ON COLUMN united_kingdom_birth_registration.united_kingdom_birth_registration.sex IS
     'Sex of the child as it will be registered: female, male or indeterminate (rare; registrar guidance applies).';

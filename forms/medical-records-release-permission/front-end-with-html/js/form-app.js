@@ -418,12 +418,12 @@ function renderStep1() {
   const nameRow = document.createElement('div');
   nameRow.className = 'two-col';
   nameRow.appendChild(textInput({
-    label: 'First Name', section: 'patientInformation', field: 'firstName',
-    required: true, placeholder: 'First name'
+    label: 'Given Name', section: 'patientInformation', field: 'givenName',
+    required: true, placeholder: 'Given name'
   }));
   nameRow.appendChild(textInput({
-    label: 'Last Name', section: 'patientInformation', field: 'lastName',
-    required: true, placeholder: 'Last name'
+    label: 'Family Name', section: 'patientInformation', field: 'familyName',
+    required: true, placeholder: 'Family name'
   }));
   card.appendChild(nameRow);
 
@@ -784,8 +784,8 @@ function updateConditionalSections() {
  * option is selected, matching the engine validator.
  */
 const TRACKED_FIELDS = [
-  ['patientInformation', 'firstName'],
-  ['patientInformation', 'lastName'],
+  ['patientInformation', 'givenName'],
+  ['patientInformation', 'familyName'],
   ['patientInformation', 'dateOfBirth'],
   ['patientInformation', 'address'],
   ['patientInformation', 'nhsNumber'],

@@ -43,7 +43,7 @@ function directedFullCrossmatchComplete(): RenalLivingDonorRequest {
   return {
     donor: {
       familyName: 'Aldridge',
-      givenNames: 'Maria',
+      givenName: 'Maria',
       previousName: '',
       birthDate: '1975-06-02',
       sex: 'female',
@@ -54,7 +54,7 @@ function directedFullCrossmatchComplete(): RenalLivingDonorRequest {
     },
     recipient: {
       familyName: 'Aldridge',
-      givenNames: 'Peter',
+      givenName: 'Peter',
       previousName: '',
       birthDate: '1972-11-20',
       sex: 'male',
@@ -115,7 +115,7 @@ function dayOfTransplantStat(): RenalLivingDonorRequest {
   return {
     donor: {
       familyName: 'Aldridge',
-      givenNames: 'Maria',
+      givenName: 'Maria',
       previousName: '',
       birthDate: '1975-06-02',
       sex: 'female',
@@ -126,7 +126,7 @@ function dayOfTransplantStat(): RenalLivingDonorRequest {
     },
     recipient: {
       familyName: 'Aldridge',
-      givenNames: 'Peter',
+      givenName: 'Peter',
       previousName: '',
       birthDate: '1972-11-20',
       sex: 'male',
@@ -187,7 +187,7 @@ function altruisticDonorWithCrossmatch(): RenalLivingDonorRequest {
   return {
     donor: {
       familyName: 'Aldridge',
-      givenNames: 'Maria',
+      givenName: 'Maria',
       previousName: '',
       birthDate: '1975-06-02',
       sex: 'female',
@@ -198,7 +198,7 @@ function altruisticDonorWithCrossmatch(): RenalLivingDonorRequest {
     },
     recipient: {
       familyName: '',
-      givenNames: '',
+      givenName: '',
       previousName: '',
       birthDate: '',
       sex: '',
@@ -259,7 +259,7 @@ function virtualCrossmatchRecipientAboUnknown(): RenalLivingDonorRequest {
   return {
     donor: {
       familyName: 'Aldridge',
-      givenNames: 'Maria',
+      givenName: 'Maria',
       previousName: '',
       birthDate: '1975-06-02',
       sex: 'female',
@@ -270,7 +270,7 @@ function virtualCrossmatchRecipientAboUnknown(): RenalLivingDonorRequest {
     },
     recipient: {
       familyName: 'Aldridge',
-      givenNames: 'Peter',
+      givenName: 'Peter',
       previousName: '',
       birthDate: '1972-11-20',
       sex: 'male',
@@ -331,7 +331,7 @@ function aboIncompatibleWithoutTitres(): RenalLivingDonorRequest {
   return {
     donor: {
       familyName: 'Aldridge',
-      givenNames: 'Maria',
+      givenName: 'Maria',
       previousName: '',
       birthDate: '1975-06-02',
       sex: 'female',
@@ -342,7 +342,7 @@ function aboIncompatibleWithoutTitres(): RenalLivingDonorRequest {
     },
     recipient: {
       familyName: 'Aldridge',
-      givenNames: 'Peter',
+      givenName: 'Peter',
       previousName: '',
       birthDate: '1972-11-20',
       sex: 'male',
@@ -403,7 +403,7 @@ function tooFewIdentifiersReject(): RenalLivingDonorRequest {
   return {
     donor: {
       familyName: 'Aldridge',
-      givenNames: 'Maria',
+      givenName: 'Maria',
       previousName: '',
       birthDate: '1975-06-02',
       sex: 'female',
@@ -414,7 +414,7 @@ function tooFewIdentifiersReject(): RenalLivingDonorRequest {
     },
     recipient: {
       familyName: 'Aldridge',
-      givenNames: 'Peter',
+      givenName: 'Peter',
       previousName: '',
       birthDate: '1972-11-20',
       sex: 'male',

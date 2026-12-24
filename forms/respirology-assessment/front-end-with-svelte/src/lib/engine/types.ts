@@ -12,8 +12,8 @@ export type CoughCharacter = 'productive' | 'dry' | '';
 export type OxygenDelivery = 'nasal-cannula' | 'venturi' | 'non-rebreather' | 'cpap' | 'bipap' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   weight: number | null;

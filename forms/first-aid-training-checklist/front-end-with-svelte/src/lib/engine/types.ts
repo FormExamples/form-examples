@@ -27,8 +27,8 @@ export type TraineeRole =
 export type Outcome = 'pass' | 'needs-development' | 'fail' | '';
 
 export interface TraineeDetails {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   traineeId: string;
   role: TraineeRole;
   priorCertificationExpiry: string;

@@ -30,14 +30,15 @@ message Clinician {
   string created_at = 2;  // TIMESTAMPTZ — iso 8601
   string updated_at = 3;  // TIMESTAMPTZ — iso 8601
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
-  string name = 5;  // TEXT
-  string email = 6;  // TEXT
-  string phone = 7;  // TEXT
-  string postal_address_as_full_text = 8;  // TEXT
-  string country_as_iso_3166_1_alpha_2 = 9;  // CHAR(2) — max 2 chars
-  string postcode = 10;  // TEXT
-  ClinicianRoleEnum role = 11;  // TEXT
-  ClinicianRegistrationBodyEnum registration_body = 12;  // TEXT
-  string registration_number = 13;  // TEXT
-  string united_kingdom_nhs_number = 14;  // CHAR(12) — max 12 chars
+  string given_name = 5;  // TEXT
+  string family_name = 6;  // TEXT
+  string email = 7;  // TEXT
+  string phone = 8;  // TEXT
+  string postal_address_as_full_text = 9;  // TEXT
+  string country_as_iso_3166_1_alpha_2 = 10;  // CHAR(2) — max 2 chars
+  string postcode = 11;  // TEXT
+  ClinicianRoleEnum role = 12;  // TEXT
+  ClinicianRegistrationBodyEnum registration_body = 13;  // TEXT
+  string registration_number = 14;  // TEXT
+  string united_kingdom_nhs_number = 15;  // CHAR(12) — max 12 chars
 }

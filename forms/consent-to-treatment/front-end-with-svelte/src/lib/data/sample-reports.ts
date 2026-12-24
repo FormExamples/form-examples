@@ -26,8 +26,8 @@ export interface DashboardRow {
 function completeConsented(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientInformation = {
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dob: '1968-04-12',
     sex: 'male',
     nhsNumber: '485 777 3456',
@@ -98,8 +98,8 @@ function highRiskWithFlags(): AssessmentData {
   const d = completeConsented();
   d.patientInformation = {
     ...d.patientInformation,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dob: '1959-09-30',
     sex: 'female',
     nhsNumber: '943 476 5919'
@@ -133,8 +133,8 @@ function incompletePending(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientInformation = {
     ...d.patientInformation,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dob: '1948-01-22',
     sex: 'female',
     nhsNumber: '611 234 0987',
@@ -161,8 +161,8 @@ function refusedConsent(): AssessmentData {
   const d = completeConsented();
   d.patientInformation = {
     ...d.patientInformation,
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dob: '1955-11-03',
     sex: 'male',
     nhsNumber: '707 112 8841'

@@ -45,11 +45,11 @@
         message: 'Requesting clinician name is required.'
       });
     }
-    if (d.patient.firstName.trim() === '') {
-      found.push({ id: 'patient-firstName', message: 'Patient first name is required.' });
+    if (d.patient.givenName.trim() === '') {
+      found.push({ id: 'patient-givenName', message: 'Patient given name is required.' });
     }
-    if (d.patient.lastName.trim() === '') {
-      found.push({ id: 'patient-lastName', message: 'Patient last name is required.' });
+    if (d.patient.familyName.trim() === '') {
+      found.push({ id: 'patient-familyName', message: 'Patient family name is required.' });
     }
     if (d.request.requestType === '') {
       found.push({ id: 'request-requestType', message: 'Request type is required.' });

@@ -28,8 +28,8 @@ function veryFit(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Margaret',
-    lastName: 'Thompson',
+    givenName: 'Margaret',
+    familyName: 'Thompson',
     dateOfBirth: '1948-03-15',
     sex: 'female',
     weight: 65,
@@ -92,8 +92,8 @@ function moderateFrailty(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Harold',
-    lastName: 'Williams',
+    givenName: 'Harold',
+    familyName: 'Williams',
     dateOfBirth: '1944-07-02',
     sex: 'male',
     weight: 80,
@@ -161,8 +161,8 @@ function severeFrailty(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Dorothy',
-    lastName: 'Jones',
+    givenName: 'Dorothy',
+    familyName: 'Jones',
     dateOfBirth: '1939-11-20',
     sex: 'female',
     weight: 58,
@@ -254,8 +254,8 @@ function verySevereFrailty(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Stanley',
-    lastName: 'Robinson',
+    givenName: 'Stanley',
+    familyName: 'Robinson',
     dateOfBirth: '1934-01-08',
     sex: 'male',
     weight: 52,
@@ -352,7 +352,7 @@ function verySevereFrailty(): AssessmentData {
 /** Clinical Frailty Scale score not recorded yet. */
 function notRecorded(): AssessmentData {
   const d = veryFit();
-  d.demographics = { ...d.demographics, firstName: 'Tomasz', lastName: 'Nowak', sex: 'male' };
+  d.demographics = { ...d.demographics, givenName: 'Tomasz', familyName: 'Nowak', sex: 'male' };
   d.functionalAssessment = { ...d.functionalAssessment, clinicalFrailtyScale: '' };
   d.mobilityFalls = { ...d.mobilityFalls, fallHistory: 'yes', fallsLastYear: 1 };
   return d;

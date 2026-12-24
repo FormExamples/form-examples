@@ -47,8 +47,8 @@
     if (d.clinician.name.trim() === '') {
       found.push({ id: 'clinicianName', message: 'Clinician name is required.' });
     }
-    if (d.patient.lastName.trim() === '') {
-      found.push({ id: 'lastName', message: 'Patient last name is required.' });
+    if (d.patient.familyName.trim() === '') {
+      found.push({ id: 'familyName', message: 'Patient family name is required.' });
     }
     if (d.patient.dateOfBirth === '') {
       found.push({ id: 'dob', message: 'Patient date of birth is required.' });

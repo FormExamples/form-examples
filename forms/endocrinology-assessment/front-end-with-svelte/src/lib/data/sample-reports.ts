@@ -26,8 +26,8 @@ function normalCase(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dateOfBirth: '1972-04-12',
     sex: 'male',
     weight: 78,
@@ -59,8 +59,8 @@ function subclinicalCase(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1981-09-30',
     sex: 'female',
     weight: 68,
@@ -88,8 +88,8 @@ function moderateCase(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1958-01-22',
     sex: 'female',
     weight: 84,
@@ -139,8 +139,8 @@ function severeCase(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1965-11-03',
     sex: 'male',
     weight: 70,

@@ -24,8 +24,8 @@ export function createDefaultAssessment(): AssessmentData {
     requestingProvider: emptyProviderDetails(),
     receivingProvider: emptyProviderDetails(),
     patientDemographics: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       sex: '',
       nhsNumber: '',

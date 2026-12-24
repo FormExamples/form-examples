@@ -310,11 +310,11 @@ components:
           type: string
           format: date-time
           description: Timestamp when this row was updated.
-        first_name:
+        given_name:
           type: string
           maxLength: 255
           description: Employee given name.
-        last_name:
+        family_name:
           type: string
           maxLength: 255
           description: Employee family name.
@@ -349,8 +349,8 @@ components:
       required:
         - created_at
         - updated_at
-        - first_name
-        - last_name
+        - given_name
+        - family_name
         - date_of_birth
         - email
         - phone

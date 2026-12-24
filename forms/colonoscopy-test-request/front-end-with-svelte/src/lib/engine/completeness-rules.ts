@@ -45,7 +45,7 @@ const COMPLETENESS_FIELDS: CompletenessField[] = [
   { weight: 1, present: (d) => !!d.fitness.asaGrade, ruleId: 'R-COMPLETE-ASA', label: 'ASA grade' },
   {
     weight: 1,
-    present: (d) => !!d.patient.firstName && !!d.patient.lastName,
+    present: (d) => !!d.patient.givenName && !!d.patient.familyName,
     ruleId: 'R-COMPLETE-PATIENT-NAME',
     label: 'patient name'
   },

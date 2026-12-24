@@ -12,8 +12,8 @@
       "description": "Healthy athlete, no red flags on any screen, full range of motion and normal strength: cleared for sport.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "weight": null,
@@ -131,8 +131,8 @@
       "description": "Well-controlled chronic illness reported (grade 2 finding), no higher-grade red flags: conditional clearance pending confirmation of optimised management.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "weight": null,
@@ -257,8 +257,8 @@
       "description": "Exertional chest pain reported (grade 4 red flag): not cleared — cardiology evaluation required before participation.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "weight": null,
@@ -390,8 +390,8 @@
       "description": "A healthy athlete with every answered question reassuring, but exertional chest pain, syncope and family sudden death were skipped — expect clearance withheld, not cleared.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "weight": null,

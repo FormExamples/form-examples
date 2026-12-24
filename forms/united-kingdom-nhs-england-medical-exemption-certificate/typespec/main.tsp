@@ -24,10 +24,10 @@ model Patient {
   title: "Mr" | "Mrs" | "Miss" | "Ms" | "Mx" | "Dr" | "Prof" | "Rev" | "Other" | "";
 
   @doc("Family name (surname) as printed on the FP92A.")
-  surname: string;
+  familyName: string;
 
   @doc("Given names (forenames) as printed on the FP92A.")
-  forenames: string;
+  givenName: string;
 
   @doc("Full display name composed from forenames + surname.")
   name: string;

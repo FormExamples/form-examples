@@ -9,14 +9,14 @@ export const validationRules: ValidationRuleDefinition[] = [
   {
     id: 'RULE-PI-001',
     section: 'patientInformation',
-    field: 'firstName',
-    description: 'Patient first name is required'
+    field: 'givenName',
+    description: 'Patient given name is required'
   },
   {
     id: 'RULE-PI-002',
     section: 'patientInformation',
-    field: 'lastName',
-    description: 'Patient last name is required'
+    field: 'familyName',
+    description: 'Patient family name is required'
   },
   {
     id: 'RULE-PI-003',

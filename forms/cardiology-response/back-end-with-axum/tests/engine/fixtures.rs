@@ -12,7 +12,8 @@ pub fn create_no_abnormality_response() -> CardiologyResponse {
         consultation_type: "clinic-review".to_string(),
         assessed_date: "2026-06-01".to_string(),
         responded_date: "2026-06-01".to_string(),
-        patient_name: String::new(),
+        patient_given_name: String::new(),
+        patient_family_name: String::new(),
         patient_nhs_number: String::new(),
         patient_birth_date: String::new(),
         clinical_summary:

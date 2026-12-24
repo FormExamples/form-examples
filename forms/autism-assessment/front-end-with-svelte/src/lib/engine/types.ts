@@ -14,8 +14,8 @@ export type ReferralSource = 'self' | 'gp' | 'school' | 'employer' | 'family' | 
 export type FrequencyLevel = 'never' | 'rarely' | 'sometimes' | 'often' | 'always' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   ageGroup: AgeGroup;

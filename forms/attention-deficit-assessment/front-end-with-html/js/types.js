@@ -20,8 +20,8 @@
 function emptyAssessment() {
   return {
     demographics: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       sex: '',
       occupation: '',

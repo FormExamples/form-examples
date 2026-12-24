@@ -8,8 +8,8 @@
       "description": "Early palliative review with low symptom burden: ESAS-r total 18 — Mild band; no individual symptom reaches the severe (>= 7) threshold.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "nhsOrMrnNumber": "",
@@ -262,8 +262,8 @@
       "description": "Progressing disease with multiple moderate symptoms: ESAS-r total 39 (constipation, 2, is not added) — Moderate band; no single symptom reaches the severe (>= 7) threshold.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "nhsOrMrnNumber": "",
@@ -522,8 +522,8 @@
       "description": "Deteriorating patient with uncontrolled symptoms: ESAS-r total 62 (constipation, 4, is not added) — Severe band; pain, tiredness, lack of appetite, shortness of breath, anxiety and wellbeing each flagged as severe (>= 7).",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "nhsOrMrnNumber": "",
@@ -751,8 +751,8 @@
       "description": "Hand-worked from the published method: nine named symptoms at 10 make the maximum total of 90. An optional other symptom at 10 is flagged as severe but not added.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "nhsOrMrnNumber": "",
@@ -1000,8 +1000,8 @@
       "description": "Partly answered: pain 2 and nausea 1, the rest unrated. 3 so far would be None, so no band is given.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "nhsOrMrnNumber": "",
@@ -1170,8 +1170,8 @@
       "description": "Partly answered: pain 9 and tiredness 4, the rest unrated. 13 so far is at least Mild, and the severe pain is flagged at once.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "nhsOrMrnNumber": "",

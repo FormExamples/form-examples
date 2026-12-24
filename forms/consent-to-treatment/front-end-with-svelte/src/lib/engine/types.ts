@@ -7,8 +7,8 @@ export type Sex = 'male' | 'female' | 'other' | '';
 export type AnesthesiaType = 'general' | 'regional' | 'local' | 'sedation' | 'none' | '';
 
 export interface PatientInformation {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dob: string;
   sex: Sex;
   nhsNumber: string;

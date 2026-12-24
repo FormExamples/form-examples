@@ -54,8 +54,8 @@ notify, witness.
 | --- | --- | --- | --- |
 | `title` | enum(`Mr` \| `Mrs` \| `Miss` \| `Ms` \| `Dr` \| `Other`) | no | |
 | `titleOther` | text | conditional (if `title == Other`) | |
-| `firstNames` | text | yes | |
-| `lastName` | text | yes | |
+| `givenName` | text | yes | |
+| `familyName` | text | yes | |
 | `otherNames` | text | no | Aliases, maiden names |
 | `dateOfBirth` | date | yes | Used by age-check rules |
 | `address` | address | yes | |
@@ -70,8 +70,8 @@ LP1F section 1; Guide part A1.
 | --- | --- | --- | --- | --- |
 | `donor.title` | enum | no | one of `Mr` \| `Mrs` \| `Miss` \| `Ms` \| `Dr` \| `Other` | A1 |
 | `donor.titleOther` | text | conditional | required if `title == Other` | A1 |
-| `donor.firstNames` | text | yes | ≤ 50 chars | A1 |
-| `donor.lastName` | text | yes | ≤ 50 chars | A1 |
+| `donor.givenName` | text | yes | ≤ 50 chars | A1 |
+| `donor.familyName` | text | yes | ≤ 50 chars | A1 |
 | `donor.otherNames` | text | no | ≤ 100 chars; alias / former names | A1 |
 | `donor.dateOfBirth` | date | yes | gives age ≥ 18 at signing date (`DonorUnderEighteen`) | A1 |
 | `donor.address` | address | yes | UK postcode mandatory | A1 |
@@ -88,8 +88,8 @@ sheet 1.
 | `attorneys` | array(`attorney`) | yes | ≥ 1 attorney (`NoAttorneyAppointed`); > 4 fires `OverFourAttorneysNoContinuation` unless LPC sheet 1 attached | A2 |
 | `attorney.isTrustCorporation` | bool | no | true => `attorney.trustCorporation` mandatory; pair with LPC sheet 4 | A2 |
 | `attorney.title` | enum | conditional | required if not trust corporation | A2 |
-| `attorney.firstNames` | text | conditional | required if not trust corporation | A2 |
-| `attorney.lastName` | text | conditional | required if not trust corporation | A2 |
+| `attorney.givenName` | text | conditional | required if not trust corporation | A2 |
+| `attorney.familyName` | text | conditional | required if not trust corporation | A2 |
 | `attorney.dateOfBirth` | date | conditional | required if not trust corporation; gives age ≥ 18 (`AttorneyUnderEighteen`) | A2 |
 | `attorney.address` | address | yes | | A2 |
 | `attorney.email` | text | no | flag `AttorneyEmailMissing` if absent | A2 |
@@ -135,7 +135,7 @@ LP1F section 6; Guide part A8. 0–5 people.
 | --- | --- | --- | --- | --- |
 | `peopleToNotify` | array(`personRef`) | no | length ≤ 5 (`PeopleToNotifyExceedsFive`); none may overlap with attorneys (`PersonToNotifyIsAttorney`); empty fires low flag `NoPeopleToNotify` | A8 |
 
-Each person-to-notify carries `title`, `firstNames`, `lastName`, and
+Each person-to-notify carries `title`, `givenName`, `familyName`, and
 `address`. Date of birth is not collected for this role.
 
 ## Section 7 — Preferences and instructions
@@ -168,7 +168,7 @@ chronologically (LPA Regs 2007 reg. 9(6)).
 
 | Name | Type | Required | Validation | Guide |
 | --- | --- | --- | --- | --- |
-| `donorSignature.signatoryName` | text | yes | normally equals `donor.firstNames + donor.lastName` | A11 |
+| `donorSignature.signatoryName` | text | yes | normally equals `donor.givenName + donor.familyName` | A11 |
 | `donorSignature.signatureImage` | text(long) | yes | non-empty => fired-rule `DonorMustHaveCapacity` cleared | A11 |
 | `donorSignature.dateSigned` | date | yes | not future; ≤ certificate-provider date | A11 |
 | `donorSignature.onBehalfOfDonor` | bool | no | true requires LPC sheet 3 (`DonorCannotSignWithoutContinuationSheet3`) | A11 |
@@ -184,8 +184,8 @@ LP1F section 10; Guide part B1. Must be signed **after** section 9.
 | Name | Type | Required | Validation | Guide |
 | --- | --- | --- | --- | --- |
 | `certificateProvider.title` | enum | no | | B1 |
-| `certificateProvider.firstNames` | text | yes | | B1 |
-| `certificateProvider.lastName` | text | yes | | B1 |
+| `certificateProvider.givenName` | text | yes | | B1 |
+| `certificateProvider.familyName` | text | yes | | B1 |
 | `certificateProvider.address` | address | yes | | B1 |
 | `certificateProvider.dateOfBirth` | date | yes | gives age ≥ 18 (`CertificateProviderUnderEighteen`) | B1 |
 | `certificateProvider.basis` | enum(`knownAsFriend` \| `knownAsProfessional`) | yes | `knownAsFriend` => known donor personally ≥ 2 years | B1 |

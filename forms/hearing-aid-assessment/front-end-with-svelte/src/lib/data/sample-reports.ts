@@ -52,7 +52,12 @@ function worstEarGrade(data: AssessmentData): string {
 /** No handicap: minimal symptoms, normal-to-mild loss. */
 function noHandicap(): AssessmentData {
   const d = createDefaultAssessment();
-  d.demographics = { firstName: 'John', lastName: 'Smith', dateOfBirth: '1955-04-12', sex: 'male' };
+  d.demographics = {
+    givenName: 'John',
+    familyName: 'Smith',
+    dateOfBirth: '1955-04-12',
+    sex: 'male'
+  };
   d.hearingHistory = {
     ...d.hearingHistory,
     onsetType: 'gradual',
@@ -115,8 +120,8 @@ function noHandicap(): AssessmentData {
 function mildModerate(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1948-09-30',
     sex: 'female'
   };
@@ -191,8 +196,8 @@ function mildModerate(): AssessmentData {
 function significant(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1944-01-22',
     sex: 'female'
   };
@@ -268,8 +273,8 @@ function significant(): AssessmentData {
 function profound(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1978-11-03',
     sex: 'male'
   };

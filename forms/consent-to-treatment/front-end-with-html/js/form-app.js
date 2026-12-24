@@ -321,8 +321,8 @@ import { validationRules as rules } from './validation-rules.js';
 
     const nameGrid = document.createElement('div');
     nameGrid.className = 'two-col';
-    nameGrid.appendChild(textInput({ label: 'First Name', section: 'patientInformation', field: 'firstName', required: true }));
-    nameGrid.appendChild(textInput({ label: 'Last Name', section: 'patientInformation', field: 'lastName', required: true }));
+    nameGrid.appendChild(textInput({ label: 'Given Name', section: 'patientInformation', field: 'givenName', required: true }));
+    nameGrid.appendChild(textInput({ label: 'Family Name', section: 'patientInformation', field: 'familyName', required: true }));
     card.appendChild(nameGrid);
 
     card.appendChild(textInput({

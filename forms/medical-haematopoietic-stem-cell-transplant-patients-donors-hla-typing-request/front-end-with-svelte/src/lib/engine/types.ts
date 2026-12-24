@@ -20,7 +20,7 @@ export type Resolution = 'not-specified' | 'low' | 'high' | '';
 
 export interface Subject {
   familyName: string;
-  givenNames: string;
+  givenName: string;
   previousName: string;
   birthDate: string;
   sex: string;
@@ -50,7 +50,7 @@ export interface RequestDetails {
 
 export interface LinkedRecipient {
   recipientFamilyName: string;
-  recipientGivenNames: string;
+  recipientGivenName: string;
   recipientMedicalRecordNumber: string;
   recipientBirthDate: string;
   relationshipToRecipient: string;

@@ -22,14 +22,14 @@ export const euGeneralRules: ValidationRule[] = [
     section: 'patientRegistration',
     description: 'Patient surname (family name) is required.',
     applies: () => true,
-    isSatisfied: (d) => hasText(d.patientRegistration.surname)
+    isSatisfied: (d) => hasText(d.patientRegistration.familyName)
   },
   {
     id: 'PR-02',
     section: 'patientRegistration',
-    description: 'Patient first name (given name) is required.',
+    description: 'Patient given name is required.',
     applies: () => true,
-    isSatisfied: (d) => hasText(d.patientRegistration.firstName)
+    isSatisfied: (d) => hasText(d.patientRegistration.givenName)
   },
   {
     id: 'PR-03',

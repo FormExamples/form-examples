@@ -12,8 +12,8 @@
       "description": "34-year-old woman referred after her maternal grandmother's breast cancer at 72. No Manchester points (no cancers under the age bands), Bethesda 0/5, no PREMM5 supplied (null), external Tyrer-Cuzick lifetime 11% (< 17), zero affected first-degree relatives, no early-onset or paediatric cancers, no ancestry modifiers, no syndrome suspected, prior counselling 'yes', consent 'yes', no reproductive concerns. Two unaffected paternal uncles are listed so the paternal line is not 'under-represented'. Expect riskLevel 'low' with NO fired rules, manchesterScore 0, bethesdaMet 0, premm5Score null, tyrerCuzickLifetime 11, and zero flags.",
       "state": {
         "probandDemographics": {
-          "firstName": "Charlotte",
-          "lastName": "Nairn",
+          "givenName": "Charlotte",
+          "familyName": "Nairn",
           "dateOfBirth": "1992-06-18",
           "sex": "female",
           "mrn": "RGT-0451229",
@@ -295,8 +295,8 @@
       "description": "45-year-old woman: mother breast cancer at 52 (typed 'Female breast cancer'), maternal aunt ovarian at 58, no paternal relatives listed beyond the father and grandparents, dense breasts, external Tyrer-Cuzick lifetime exactly 17%, no PREMM5, no prior counselling recorded (''). Manchester at least 13 (aunt ovarian < 60: BRCA1 8 + BRCA2 5; mother at 52 is outside every band; the other counts are blank, so the score is null) -> no MAN rule; Bethesda 0; affectedFirstDegree 1 -> no FAM rule; earlyOnset 0. Expect riskLevel 'moderate', provisional, with firedRules GEN-TC-001 (17 is inclusive) and GEN-TUM-002 (ovarian), in that order; not GEN-TUM-001, as 'Female breast cancer' is not male breast cancer. Flags: FLAG-TC-002 (medium), FLAG-LINE-001 (medium: maternal affected 2, paternal 0, 0 paternal aunts/uncles/cousins listed), FLAG-TC-MOD-002 (medium, dense), FLAG-COUN-001 (low, counselling ''). No FLAG-PAT-001 (paternal affected 0).",
       "state": {
         "probandDemographics": {
-          "firstName": "Rebecca",
-          "lastName": "Osei-Mensah",
+          "givenName": "Rebecca",
+          "familyName": "Osei-Mensah",
           "dateOfBirth": "1981-01-27",
           "sex": "female",
           "mrn": "RGT-0388014",
@@ -613,8 +613,8 @@
       "description": "41-year-old Ashkenazi Jewish woman with bilateral breast cancer at 38 and endometrial cancer at 41 (multiple primaries), dense breasts, previous VUS on a 2023 panel, insurance and reproductive concerns, no prior counselling, syndrome suspected by referrer. Pedigree: mother breast 44, sister ovarian 47, brother colorectal 45 (3 affected FDRs), maternal grandmother breast 49, maternal aunt ovarian 51, paternal uncle pancreatic 57, paternal grandfather prostate 59, paternal cousin Wilms tumour at 3. Manchester: proband 30-39 x2 (bilateral) = 16, relatives 40-49 x2 = 12, ovarian < 60 x2 = 26, pancreatic 1, prostate 2 -> 57 -> GEN-MAN-003. Bethesda 2 (FDR Lynch tumour, multiple relatives) -> GEN-BET-001 + GEN-BET-002. PREMM5 12.4 -> GEN-PREMM5-001. Tyrer-Cuzick 38 -> GEN-TC-002. affectedFirstDegree 3 -> GEN-FAM-001 (not FAM-002). earlyOnset <= 50: mother, sister, brother, grandmother, cousin + proband x2 = 7 -> GEN-FAM-003; paediatric 1 -> GEN-FAM-004. Ovarian -> GEN-TUM-002, pancreatic -> GEN-TUM-003, bilateral -> GEN-TUM-004, multiple primaries -> GEN-TUM-005, Ashkenazi + proband breast -> GEN-ANC-001, suspected syndrome -> GEN-SYN-001, reproductive -> GEN-COUN-001. 15 rules, riskLevel 'high'. Flags (15): high FLAG-BRCA-001, FLAG-LYNCH-001 ('2 Revised Bethesda criteria'), FLAG-LYNCH-002, FLAG-TC-001, FLAG-EARLY-001 ('7 cancers'), FLAG-PAEDS-001, FLAG-MPRIM-001; medium FLAG-PAT-001, FLAG-ANC-001, FLAG-TC-MOD-002, FLAG-SYN-001, FLAG-VUS-001, FLAG-PSYCH-001; low FLAG-REPRO-001, FLAG-COUN-001. No LINE flag (both sides affected), no consent flag.",
       "state": {
         "probandDemographics": {
-          "firstName": "Miriam",
-          "lastName": "Goldberg",
+          "givenName": "Miriam",
+          "familyName": "Goldberg",
           "dateOfBirth": "1985-03-09",
           "sex": "female",
           "mrn": "RGT-0219876",
@@ -1178,8 +1178,8 @@
       "description": "Same patient, but whether the father has had cancer and the count of relatives with ovarian cancer are unanswered: \"low\" and the Manchester score are withheld.",
       "state": {
         "probandDemographics": {
-          "firstName": "Charlotte",
-          "lastName": "Nairn",
+          "givenName": "Charlotte",
+          "familyName": "Nairn",
           "dateOfBirth": "1992-06-18",
           "sex": "female",
           "mrn": "RGT-0451229",

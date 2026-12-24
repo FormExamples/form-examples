@@ -16,8 +16,8 @@ function routineRequest(): BloodTestRequest {
     referralDate: '2026-05-04'
   };
   d.patient = {
-    firstName: 'Amara',
-    lastName: 'Okafor',
+    givenName: 'Amara',
+    familyName: 'Okafor',
     dateOfBirth: '1968-04-12',
     nhsNumber: '401 234 5678'
   };

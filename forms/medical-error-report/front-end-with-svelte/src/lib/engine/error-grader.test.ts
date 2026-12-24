@@ -7,8 +7,8 @@ import type { AssessmentData } from './types';
 function createMinimalReport(): AssessmentData {
   return {
     demographics: {
-      reporterFirstName: 'Jane',
-      reporterLastName: 'Smith',
+      reporterGivenName: 'Jane',
+      reporterFamilyName: 'Smith',
       reporterRole: 'nurse',
       reporterDepartment: 'General Medicine',
       reporterContactPhone: '',
@@ -34,8 +34,8 @@ function createMinimalReport(): AssessmentData {
     },
     patientInvolvement: {
       patientInvolved: 'no',
-      patientFirstName: '',
-      patientLastName: '',
+      patientGivenName: '',
+      patientFamilyName: '',
       patientNhsNumber: '',
       patientDateOfBirth: '',
       patientSex: '',

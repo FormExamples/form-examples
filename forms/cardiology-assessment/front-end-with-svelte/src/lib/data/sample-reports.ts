@@ -62,8 +62,8 @@ function lowRisk(): AssessmentData {
   const d = noFindings();
   d.demographics = {
     ...d.demographics,
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dateOfBirth: '1968-04-12',
     sex: 'male',
     weight: 78,
@@ -94,8 +94,8 @@ function moderateRisk(): AssessmentData {
   const d = noFindings();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1959-09-30',
     sex: 'female',
     weight: 82,
@@ -150,8 +150,8 @@ function highRisk(): AssessmentData {
   const d = noFindings();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1948-01-22',
     sex: 'female',
     weight: 70,
@@ -214,8 +214,8 @@ function critical(): AssessmentData {
   const d = noFindings();
   d.demographics = {
     ...d.demographics,
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1955-11-03',
     sex: 'male',
     weight: 95,

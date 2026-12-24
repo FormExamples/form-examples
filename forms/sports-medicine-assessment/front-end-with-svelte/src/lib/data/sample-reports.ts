@@ -28,8 +28,8 @@ function cleared(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Jane',
-    lastName: 'Smith',
+    givenName: 'Jane',
+    familyName: 'Smith',
     dateOfBirth: '2002-04-12',
     sex: 'female',
     weight: 60,
@@ -120,8 +120,8 @@ function conditional(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '2010-06-30',
     sex: 'female',
     weight: 48,
@@ -154,8 +154,8 @@ function pending(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '2007-01-22',
     sex: 'female',
     weight: 64,
@@ -186,8 +186,8 @@ function notCleared(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '2004-11-03',
     sex: 'male',
     weight: 92,

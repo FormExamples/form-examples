@@ -7,8 +7,8 @@
 function emptyCasualtyCard() {
   return {
     demographics: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       sex: '',
       nhsNumber: '',

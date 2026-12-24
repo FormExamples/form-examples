@@ -28,8 +28,8 @@ function lowRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dateOfBirth: '1968-04-12',
     sex: 'male',
     ethnicity: 'White British',
@@ -79,8 +79,8 @@ function moderateRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1959-09-30',
     sex: 'female',
     ethnicity: 'Asian British',
@@ -137,8 +137,8 @@ function highRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1948-01-22',
     sex: 'female',
     ethnicity: 'White British',
@@ -204,8 +204,8 @@ function critical(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1955-11-03',
     sex: 'male',
     ethnicity: 'White British',

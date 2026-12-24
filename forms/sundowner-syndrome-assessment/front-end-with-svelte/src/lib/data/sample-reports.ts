@@ -38,8 +38,8 @@ function mild(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Edith',
-    lastName: 'Brown',
+    givenName: 'Edith',
+    familyName: 'Brown',
     dateOfBirth: '1942-03-18',
     sex: 'female',
     ageYears: 84,
@@ -80,8 +80,8 @@ function moderate(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Frank',
-    lastName: 'Davies',
+    givenName: 'Frank',
+    familyName: 'Davies',
     dateOfBirth: '1939-11-02',
     sex: 'male',
     ageYears: 86,
@@ -126,8 +126,8 @@ function severe(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Gladys',
-    lastName: 'Evans',
+    givenName: 'Gladys',
+    familyName: 'Evans',
     dateOfBirth: '1936-07-25',
     sex: 'female',
     ageYears: 89,
@@ -165,8 +165,8 @@ function critical(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Harold',
-    lastName: 'Foster',
+    givenName: 'Harold',
+    familyName: 'Foster',
     dateOfBirth: '1933-01-09',
     sex: 'male',
     ageYears: 92,

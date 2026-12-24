@@ -11,11 +11,11 @@
   <p class="hint">Details of the prescribing clinician.</p>
 
   <div class="field-grid">
-    <Field label="First Name" required inputId="clinicianFirstName">
-      <TextInput id="clinicianFirstName" label="First Name" required bind:value={c.firstName} />
+    <Field label="Given Name" required inputId="clinicianGivenName">
+      <TextInput id="clinicianGivenName" label="Given Name" required bind:value={c.givenName} />
     </Field>
-    <Field label="Last Name" required inputId="clinicianLastName">
-      <TextInput id="clinicianLastName" label="Last Name" required bind:value={c.lastName} />
+    <Field label="Family Name" required inputId="clinicianFamilyName">
+      <TextInput id="clinicianFamilyName" label="Family Name" required bind:value={c.familyName} />
     </Field>
   </div>
 

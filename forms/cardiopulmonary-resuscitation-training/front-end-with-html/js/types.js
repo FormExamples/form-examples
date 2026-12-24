@@ -22,8 +22,8 @@
 
 /**
  * @typedef {Object} TraineeDetails
- * @property {string} firstName
- * @property {string} lastName
+ * @property {string} givenName
+ * @property {string} familyName
  * @property {string} traineeId
  * @property {TraineeRole} role
  * @property {string} priorCertificationExpiry  // ISO date string or ''
@@ -148,8 +148,8 @@
 function emptyAssessment() {
   return {
     traineeDetails: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       traineeId: '',
       role: '',
       priorCertificationExpiry: '',

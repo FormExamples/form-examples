@@ -13,8 +13,8 @@ export type MedicationStatus = 'new' | 'changed' | 'unchanged' | 'stopped' | '';
 export type DiagnosisType = 'primary' | 'secondary' | '';
 
 export interface PatientDetails {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   nhsNumber: string;

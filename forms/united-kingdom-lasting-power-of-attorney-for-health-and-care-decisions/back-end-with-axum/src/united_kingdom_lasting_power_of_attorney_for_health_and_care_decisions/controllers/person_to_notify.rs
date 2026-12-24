@@ -11,7 +11,7 @@ use crate::support::validation::{TEXT_MAX, unprocessable};
 #[serde(rename_all = "camelCase")]
 pub struct Params {
     pub title: String,
-    pub given_names: String,
+    pub given_name: String,
     pub family_name: String,
     #[validate(length(max = TEXT_MAX))]
     pub email: String,
@@ -29,13 +29,13 @@ impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO person_to_notifies (title, given_names, family_name, email, \
+            "INSERT INTO person_to_notifies (title, given_name, family_name, email, \
             phone, postal_address_as_full_text, country_as_iso_3166_1_alpha_2, postcode, \
             relationship_to_donor) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING \
             *",
         )
         .bind(&self.title)
-        .bind(&self.given_names)
+        .bind(&self.given_name)
         .bind(&self.family_name)
         .bind(&self.email)
         .bind(&self.phone)
@@ -50,14 +50,14 @@ impl Params {
     /// Update the row with this id, if there is one.
     async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
-            "UPDATE person_to_notifies SET title = $2, given_names = $3, family_name = \
+            "UPDATE person_to_notifies SET title = $2, given_name = $3, family_name = \
             $4, email = $5, phone = $6, postal_address_as_full_text = $7, \
             country_as_iso_3166_1_alpha_2 = $8, postcode = $9, relationship_to_donor = \
             $10, updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(&self.title)
-        .bind(&self.given_names)
+        .bind(&self.given_name)
         .bind(&self.family_name)
         .bind(&self.email)
         .bind(&self.phone)

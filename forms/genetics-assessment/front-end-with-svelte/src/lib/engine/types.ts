@@ -16,8 +16,8 @@ export type RiskLevel = 'low' | 'moderate' | 'high' | '';
 export type ReferralUrgency = 'routine' | 'soon' | 'urgent' | '';
 
 export interface ProbandDemographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   mrn: string;

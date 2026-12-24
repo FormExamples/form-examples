@@ -8,7 +8,7 @@ use uuid::Uuid;
 async fn delete_hides_the_row_and_keeps_it() {
     request::<App, _, _>(|request, ctx| async move {
         let row0: Uuid = sqlx::query_scalar(
-            "INSERT INTO employees (first_name, last_name, date_of_birth) VALUES ('', '', \
+            "INSERT INTO employees (given_name, family_name, date_of_birth) VALUES ('', '', \
             '2026-01-01') RETURNING id",
         )
         .fetch_one(&ctx.db)

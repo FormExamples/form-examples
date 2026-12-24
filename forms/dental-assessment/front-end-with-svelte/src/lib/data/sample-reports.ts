@@ -28,8 +28,8 @@ function cariesFree(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dateOfBirth: '1990-04-12',
     sex: 'male',
     emergencyContactName: 'Jane Smith',
@@ -61,8 +61,8 @@ function lowRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1985-11-03',
     sex: 'male',
     emergencyContactName: 'Sarah Williams',
@@ -100,8 +100,8 @@ function moderateRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1958-01-22',
     sex: 'female',
     emergencyContactName: 'Robert Jones',
@@ -154,8 +154,8 @@ function veryHighRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Sarah',
-    lastName: 'Brown',
+    givenName: 'Sarah',
+    familyName: 'Brown',
     dateOfBirth: '1949-07-18',
     sex: 'female',
     emergencyContactName: 'Michael Brown',

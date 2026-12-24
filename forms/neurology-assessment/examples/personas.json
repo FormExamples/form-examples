@@ -12,8 +12,8 @@
       "description": "34-year-old woman reviewed for migraine with aura, symptoms gradual in onset and improving on propranolol prophylaxis: all 15 NIHSS items scored 0, every headache red flag 'no', no seizure history, normal motor/sensory exam and gait, fully oriented with MMSE 30, no anticoagulants, MRI normal, mRS 0, currently driving. Expect nihssScore 0, nihssSeverity 'No stroke symptoms', firedRules empty, additionalFlags empty.",
       "state": {
         "demographics": {
-          "firstName": "Chloe",
-          "lastName": "Sandford",
+          "givenName": "Chloe",
+          "familyName": "Sandford",
           "dateOfBirth": "1992-04-22",
           "sex": "female",
           "weight": 61,
@@ -155,8 +155,8 @@
       "description": "58-year-old man with focal epilepsy after a 2024 left MCA infarct, reviewed for breakthrough seizures: NIHSS facial palsy 1, limb ataxia 1, sensory 1, dysarthria 1 (total 4, the top of 'Minor stroke'), all other items 0; onset gradual; headache present but fever 'yes' with neck stiffness 'no' (HEADACHE-002 needs both); no status epilepticus; MMSE exactly 24 (threshold is < 24, no flag); mRS 3 (threshold >= 4, no flag); gait 'hemiparetic' (not ataxic/unable); on levetiracetam; EEG shows epileptiform discharges; not driving for medical reasons. Expect nihssScore 4, nihssSeverity 'Minor stroke' (stroke-worded label on an epilepsy review), firedRules NIHSS-4, NIHSS-7, NIHSS-8, NIHSS-10, and two flags: FLAG-EEG-001 (medium) then FLAG-DRIVING-001 (low).",
       "state": {
         "demographics": {
-          "firstName": "Kwame",
-          "lastName": "Boateng",
+          "givenName": "Kwame",
+          "familyName": "Boateng",
           "dateOfBirth": "1968-09-15",
           "sex": "male",
           "weight": 88,
@@ -341,8 +341,8 @@
       "description": "77-year-old woman on apixaban for AF with sudden thunderclap 'worst ever' headache and collapse: NIHSS consciousness 2, questions 2, commands 1, gaze 2, visual 2, facial palsy 3, left arm 4, left leg 4, right limbs 0, ataxia 0 (untestable, scored 0), sensory 2, language 2, dysarthria 2, extinction 2 (total 28, 'Severe stroke', 12 fired rules); onset sudden; CT shows haemorrhage; disoriented, MMSE untestable (null); gait unable; mRS 5; not driving for medical reasons; no seizures. Expect twelve flags: high tier in order FLAG-STROKE-001 (deficit), FLAG-STROKE-002 (sudden onset), FLAG-ICP-001 (consciousness 2 + worst-ever headache), FLAG-ICP-002 ('Imaging finding: haemorrhage'), FLAG-HEADACHE-001 (thunderclap), FLAG-HEADACHE-003 (focal deficit; HEADACHE-002 absent because fever/neck stiffness are 'no'), FLAG-IMAGING-001 (the haemorrhage double-flag); medium tier FLAG-ANTICOAG-001 ('Apixaban 5 mg BD'), FLAG-COGNITIVE-001, FLAG-MOBILITY-001 ('unable'), FLAG-DISABILITY-001 (mRS 5); low tier FLAG-DRIVING-001. No FLAG-COGNITIVE-002 (MMSE null), no FLAG-SEIZURE-001, no FLAG-EEG-001.",
       "state": {
         "demographics": {
-          "firstName": "Brenda",
-          "lastName": "Ashworth",
+          "givenName": "Brenda",
+          "familyName": "Ashworth",
           "dateOfBirth": "1949-01-27",
           "sex": "female",
           "weight": 70,
@@ -635,8 +635,8 @@
       "description": "Worked by hand: coma (item 1a = 3) automatically scores 2 for sensory and 3 for language; ataxia is absent (0) in a paralysed patient. With 1b 2, 1c 2, gaze 0, visual 3, facial 0, no movement in four limbs (4 x 4), dysarthria 2 and extinction 2 the total is 3+2+2+0+3+0+16+0+2+3+2+2 = 35, severe.",
       "state": {
         "demographics": {
-          "firstName": "Chloe",
-          "lastName": "Sandford",
+          "givenName": "Chloe",
+          "familyName": "Sandford",
           "dateOfBirth": "1992-04-22",
           "sex": "female",
           "weight": 61,
@@ -858,8 +858,8 @@
       "description": "Partly scored: left arm 4, left leg 3 and facial palsy 1 give 8 points; the right arm is blank. No total, but the moderate category is already reached.",
       "state": {
         "demographics": {
-          "firstName": "Chloe",
-          "lastName": "Sandford",
+          "givenName": "Chloe",
+          "familyName": "Sandford",
           "dateOfBirth": "1992-04-22",
           "sex": "female",
           "weight": 61,
@@ -1033,8 +1033,8 @@
       "description": "Partly scored: 14 items are 0 and language is blank, so \"No stroke symptoms\" is withheld.",
       "state": {
         "demographics": {
-          "firstName": "Chloe",
-          "lastName": "Sandford",
+          "givenName": "Chloe",
+          "familyName": "Sandford",
           "dateOfBirth": "1992-04-22",
           "sex": "female",
           "weight": 61,

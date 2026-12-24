@@ -13,8 +13,8 @@
       "description": "Every scenario across all 9 categories performed correctly — expect pass, zero critical failures, zero deficiencies.",
       "state": {
         "traineeDetails": {
-          "firstName": "Ruby",
-          "lastName": "Chen",
+          "givenName": "Ruby",
+          "familyName": "Chen",
           "traineeId": "FAW-2026-0210",
           "role": "first-aider-at-work",
           "priorCertificationExpiry": "2025-01-15",
@@ -467,8 +467,8 @@
       "description": "Two non-critical deficiencies (a burn treated with cream instead of cooling/cling film; a sprain not managed with RICE) with no critical steps missed — expect needs-development, exercising the tier between pass and fail, and right at the 2-deficiency boundary before it would flip to fail.",
       "state": {
         "traineeDetails": {
-          "firstName": "Aiden",
-          "lastName": "Blake",
+          "givenName": "Aiden",
+          "familyName": "Blake",
           "traineeId": "FAW-2026-0211",
           "role": "first-aider-at-work",
           "priorCertificationExpiry": "2025-01-15",
@@ -950,8 +950,8 @@
       "description": "Failed to apply a tourniquet for catastrophic limb haemorrhage and did not recognise anaphylaxis — two of the engine's eight critical rules fail — expect fail via critical failures, regardless of everything else being correct.",
       "state": {
         "traineeDetails": {
-          "firstName": "Sara",
-          "lastName": "Nkosi",
+          "givenName": "Sara",
+          "familyName": "Nkosi",
           "traineeId": "FAW-2026-0212",
           "role": "first-aider-at-work",
           "priorCertificationExpiry": "2025-01-15",

@@ -221,7 +221,7 @@
       <div class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
         <div>
           <span class="font-medium text-base-content/70">Recipient:</span>
-          {data.recipient.givenNames}
+          {data.recipient.givenName}
           {data.recipient.familyName}
         </div>
         <div>

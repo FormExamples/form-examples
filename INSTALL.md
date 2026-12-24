@@ -1,10 +1,11 @@
 # Install
 
-There is nothing to install *as a package*. This repository is not published to
-crates.io, npm, or any container registry, and it never will be: it is a
-collection of several hundred worked example stacks, and the way you use it is
-to clone it and run the one you care about, or to copy that one into your own
-project.
+You do not need to install a package. This repository is a collection of several
+hundred worked example stacks, and the way you use it is to clone it and run the
+one you care about, or to copy that one into your own project. Three back ends
+that are not clinical, the neurodiversity-adjustment request, response and review,
+are also on crates.io as examples. Nothing is published to npm or a container
+registry.
 
 This page gets a single form running three ways in a few minutes. For a guided
 walkthrough of the same ground, see
@@ -31,7 +32,7 @@ cd form-examples
 ```
 
 Every command below runs from the repository root unless it says otherwise. The
-history is mirrored on [Codeberg](https://codeberg.org/formexamples/form-examples)
+history is mirrored on [Codefloe](https://codefloe.com/formexamples/form-examples)
 and [GitLab](https://gitlab.com/formexamples/form-examples) if you prefer either
 host.
 

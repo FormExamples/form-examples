@@ -2,7 +2,7 @@ import type { Attorney, FiredRule, LpaApplication, ReplacementAttorney } from '.
 import { ageYearsAt } from './utils.js';
 
 function attorneyKey(a: Attorney): string {
-  return `${a.givenNames.trim().toLowerCase()}|${a.familyName.trim().toLowerCase()}|${a.birthDate}`;
+  return `${a.givenName.trim().toLowerCase()}|${a.familyName.trim().toLowerCase()}|${a.birthDate}`;
 }
 
 export function applyAttorneyRules(app: LpaApplication): FiredRule[] {
@@ -51,7 +51,7 @@ export function applyAttorneyRules(app: LpaApplication): FiredRule[] {
         severity: 'fatal',
         ruleFamily: 'attorney',
         sourceCitation: 'MCA 2005 s.10(1)(a)',
-        description: `Attorney #${idx + 1} (${a.givenNames} ${a.familyName}) is ${age} years old; must be 18 or older.`,
+        description: `Attorney #${idx + 1} (${a.givenName} ${a.familyName}) is ${age} years old; must be 18 or older.`,
         suggestedCorrection: 'All attorneys must be at least 18 years old.'
       });
     }
@@ -66,7 +66,7 @@ export function applyAttorneyRules(app: LpaApplication): FiredRule[] {
       });
     }
     if (
-      a.givenNames.trim().toLowerCase() === donor.givenNames.trim().toLowerCase() &&
+      a.givenName.trim().toLowerCase() === donor.givenName.trim().toLowerCase() &&
       a.familyName.trim().toLowerCase() === donor.familyName.trim().toLowerCase() &&
       a.birthDate === donor.birthDate &&
       a.birthDate !== ''

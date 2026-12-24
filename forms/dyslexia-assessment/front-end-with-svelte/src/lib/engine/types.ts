@@ -7,8 +7,8 @@ export type YesNoUnsure = 'yes' | 'no' | 'unsure' | '';
 export type Sex = 'male' | 'female' | 'other' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   ageYears: number | null;

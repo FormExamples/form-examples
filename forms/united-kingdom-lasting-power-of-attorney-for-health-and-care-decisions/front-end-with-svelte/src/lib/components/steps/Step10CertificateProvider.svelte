@@ -42,7 +42,7 @@
   </p>
 
   <div class="grid gap-3 sm:grid-cols-2">
-    <FormField label="Given names" required bind:value={cp.givenNames} onchange={changed} />
+    <FormField label="Given names" required bind:value={cp.givenName} onchange={changed} />
     <FormField label="Family name" required bind:value={cp.familyName} onchange={changed} />
     <div class="sm:col-span-2">
       <FormField

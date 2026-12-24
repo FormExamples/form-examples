@@ -142,8 +142,8 @@
         "coding": [
           {
             "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
-            "code": "other_first_names",
-            "display": "Other First Names"
+            "code": "other_given_name",
+            "display": "Other Given Name"
           }
         ]
       },
@@ -154,8 +154,8 @@
         "coding": [
           {
             "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-financial-decisions",
-            "code": "other_last_name",
-            "display": "Other Last Name"
+            "code": "other_family_name",
+            "display": "Other Family Name"
           }
         ]
       },

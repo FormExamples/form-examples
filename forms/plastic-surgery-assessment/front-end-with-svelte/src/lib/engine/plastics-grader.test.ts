@@ -8,8 +8,8 @@ import type { AssessmentData } from './types';
 function blank(): AssessmentData {
   return {
     demographics: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       sex: '',
       weight: null,
@@ -174,8 +174,8 @@ function lowRiskPatient(): AssessmentData {
   const d = blank();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Low',
-    lastName: 'Risk',
+    givenName: 'Low',
+    familyName: 'Risk',
     dateOfBirth: '1990-01-01',
     sex: 'female',
     bmi: 23
@@ -234,8 +234,8 @@ function criticalPatient(): AssessmentData {
   const d = blank();
   d.demographics = {
     ...d.demographics,
-    firstName: 'High',
-    lastName: 'Risk',
+    givenName: 'High',
+    familyName: 'Risk',
     dateOfBirth: '1955-01-01',
     sex: 'male'
   };

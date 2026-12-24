@@ -12,8 +12,8 @@
       "description": "Largely independent adult needing occasional support with literacy and money: mean adaptive score 0.2 — Mild learning disability.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "nhsNumber": "",
@@ -204,8 +204,8 @@
       "description": "Needs significant support across literacy, communication and household tasks: mean adaptive score 1.5 — Moderate learning disability.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "nhsNumber": "",
@@ -421,8 +421,8 @@
       "description": "Full support required across almost all adaptive domains with complex needs: mean adaptive score 2.8 — Profound learning disability.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "nhsNumber": "",
@@ -668,8 +668,8 @@
       "description": "Same adult, but friendships and social communication are unanswered: minimum mean 0.2 over ten items, eight answered; severity withheld and adaptiveScore null.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "nhsNumber": "",

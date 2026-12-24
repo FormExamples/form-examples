@@ -18,8 +18,8 @@
           "referralDate": "2026-08-20"
         },
         "patient": {
-          "firstName": "Alan",
-          "lastName": "Whitfield",
+          "givenName": "Alan",
+          "familyName": "Whitfield",
           "dateOfBirth": "1962-04-09",
           "nhsNumber": "943 476 5922"
         },
@@ -111,8 +111,8 @@
           "referralDate": "2026-08-24"
         },
         "patient": {
-          "firstName": "June",
-          "lastName": "Carmichael",
+          "givenName": "June",
+          "familyName": "Carmichael",
           "dateOfBirth": "1955-12-01",
           "nhsNumber": "943 476 5923"
         },
@@ -227,8 +227,8 @@
           "referralDate": "2026-08-26"
         },
         "patient": {
-          "firstName": "Peter",
-          "lastName": "Lindqvist",
+          "givenName": "Peter",
+          "familyName": "Lindqvist",
           "dateOfBirth": "1948-02-17",
           "nhsNumber": ""
         },
@@ -369,8 +369,8 @@
           "referralDate": "2026-08-20"
         },
         "patient": {
-          "firstName": "Alan",
-          "lastName": "Whitfield",
+          "givenName": "Alan",
+          "familyName": "Whitfield",
           "dateOfBirth": "1962-04-09",
           "nhsNumber": "943 476 5922"
         },
@@ -462,8 +462,8 @@
           "referralDate": "2026-08-20"
         },
         "patient": {
-          "firstName": "Alan",
-          "lastName": "Whitfield",
+          "givenName": "Alan",
+          "familyName": "Whitfield",
           "dateOfBirth": "1962-04-09",
           "nhsNumber": "943 476 5922"
         },
@@ -544,6 +544,728 @@
             "suggestedAction": "Answer these before treating the referral as safe or routine."
           }
         ]
+      }
+    },
+    {
+      "name": "abnormal-ecg-wrong-service-no-ecg",
+      "description": "An abnormal ECG belongs with general cardiology, so the valve clinic is usually not appropriate: redirect, never reject. No ECG is recorded for an ECG referral, which raises a low flag.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Sarah Ellison",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "6543210",
+          "requesterContact": "s.ellison@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "givenName": "Alan",
+          "familyName": "Whitfield",
+          "dateOfBirth": "1962-04-09",
+          "nhsNumber": "943 476 5922"
+        },
+        "request": {
+          "requestedService": "valve-clinic",
+          "referralReason": "abnormal-ecg",
+          "clinicalQuestion": "Intermittent palpitations with documented ectopy — does this need EP assessment or reassurance?",
+          "relevantHistory": "Six months of brief self-terminating palpitations. No syncope. Normal thyroid function.",
+          "setting": "community"
+        },
+        "symptoms": {
+          "symptomChestPain": false,
+          "chestPainCharacter": "",
+          "symptomBreathlessness": false,
+          "nyhaClass": "",
+          "symptomPalpitations": true,
+          "symptomSyncope": false,
+          "symptomOedema": false
+        },
+        "redFlags": {
+          "suspectedAcs": false,
+          "exertionalSyncope": false,
+          "newOnsetHeartFailure": false,
+          "ecgDone": false,
+          "ecgFindings": "",
+          "troponinStatus": "not-done",
+          "bnpStatus": "not-done"
+        },
+        "history": {
+          "knownCoronaryArteryDisease": false,
+          "previousMi": false,
+          "heartFailure": false,
+          "valveDisease": false,
+          "arrhythmia": false,
+          "hypertension": true,
+          "diabetes": false,
+          "currentMedications": "Amlodipine 5 mg od"
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "",
+          "notes": ""
+        }
+      },
+      "expected": {
+        "appropriatenessBand": "usually-not-appropriate",
+        "safetyBand": "ok",
+        "completenessPercent": 100,
+        "triageTier": "routine",
+        "targetTimeframe": "Within 6 weeks",
+        "recommendation": "redirect",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-ABNORMAL-ECG-MISMATCH",
+            "axis": "appropriateness",
+            "category": "abnormal-ecg",
+            "description": "Requested valve-clinic is not usually appropriate for \"abnormal-ecg\"; query or redirect the referrer."
+          },
+          {
+            "ruleId": "R-SAFETY-OK",
+            "axis": "safety",
+            "category": "no-red-flag",
+            "description": "No acute red flag detected from the safety screen."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "triage",
+            "category": "requested",
+            "description": "The referrer requested routine review; the tier is not set below it."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-ECG-NOT-RECORDED-001",
+            "category": "other",
+            "priority": "low",
+            "description": "Referral reason is an abnormal ECG but no resting ECG is recorded as performed.",
+            "suggestedAction": "Attach the ECG or its findings to support vetting."
+          }
+        ]
+      }
+    },
+    {
+      "name": "inherited-conditions-service",
+      "description": "The inherited cardiac conditions service is not in the reason map, so it may be appropriate and a person decides.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Sarah Ellison",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "6543210",
+          "requesterContact": "s.ellison@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "givenName": "Alan",
+          "familyName": "Whitfield",
+          "dateOfBirth": "1962-04-09",
+          "nhsNumber": "943 476 5922"
+        },
+        "request": {
+          "requestedService": "inherited-cardiac-conditions",
+          "referralReason": "palpitations",
+          "clinicalQuestion": "Intermittent palpitations with documented ectopy — does this need EP assessment or reassurance?",
+          "relevantHistory": "Six months of brief self-terminating palpitations. No syncope. Normal thyroid function.",
+          "setting": "community"
+        },
+        "symptoms": {
+          "symptomChestPain": false,
+          "chestPainCharacter": "",
+          "symptomBreathlessness": false,
+          "nyhaClass": "",
+          "symptomPalpitations": true,
+          "symptomSyncope": false,
+          "symptomOedema": false
+        },
+        "redFlags": {
+          "suspectedAcs": false,
+          "exertionalSyncope": false,
+          "newOnsetHeartFailure": false,
+          "ecgDone": true,
+          "ecgFindings": "Sinus rhythm, occasional ventricular ectopics",
+          "troponinStatus": "not-done",
+          "bnpStatus": "not-done"
+        },
+        "history": {
+          "knownCoronaryArteryDisease": false,
+          "previousMi": false,
+          "heartFailure": false,
+          "valveDisease": false,
+          "arrhythmia": false,
+          "hypertension": true,
+          "diabetes": false,
+          "currentMedications": "Amlodipine 5 mg od"
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "",
+          "notes": ""
+        }
+      },
+      "expected": {
+        "appropriatenessBand": "may-be-appropriate",
+        "safetyBand": "ok",
+        "completenessPercent": 100,
+        "triageTier": "routine",
+        "targetTimeframe": "Within 6 weeks",
+        "recommendation": "query-referrer",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-SERVICE-UNMAPPED",
+            "axis": "appropriateness",
+            "category": "palpitations",
+            "description": "Requested inherited-cardiac-conditions is not in the reason and service map; requires clinician vetting."
+          },
+          {
+            "ruleId": "R-SAFETY-OK",
+            "axis": "safety",
+            "category": "no-red-flag",
+            "description": "No acute red flag detected from the safety screen."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "triage",
+            "category": "requested",
+            "description": "The referrer requested routine review; the tier is not set below it."
+          }
+        ],
+        "flags": []
+      }
+    },
+    {
+      "name": "nyha-class-three",
+      "description": "NYHA class III is a caution and an urgent review, although the referrer asked for routine.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Sarah Ellison",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "6543210",
+          "requesterContact": "s.ellison@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "givenName": "Alan",
+          "familyName": "Whitfield",
+          "dateOfBirth": "1962-04-09",
+          "nhsNumber": "943 476 5922"
+        },
+        "request": {
+          "requestedService": "arrhythmia-ep",
+          "referralReason": "palpitations",
+          "clinicalQuestion": "Intermittent palpitations with documented ectopy — does this need EP assessment or reassurance?",
+          "relevantHistory": "Six months of brief self-terminating palpitations. No syncope. Normal thyroid function.",
+          "setting": "community"
+        },
+        "symptoms": {
+          "symptomChestPain": false,
+          "chestPainCharacter": "",
+          "symptomBreathlessness": true,
+          "nyhaClass": "iii",
+          "symptomPalpitations": true,
+          "symptomSyncope": false,
+          "symptomOedema": false
+        },
+        "redFlags": {
+          "suspectedAcs": false,
+          "exertionalSyncope": false,
+          "newOnsetHeartFailure": false,
+          "ecgDone": true,
+          "ecgFindings": "Sinus rhythm, occasional ventricular ectopics",
+          "troponinStatus": "not-done",
+          "bnpStatus": "not-done"
+        },
+        "history": {
+          "knownCoronaryArteryDisease": false,
+          "previousMi": false,
+          "heartFailure": false,
+          "valveDisease": false,
+          "arrhythmia": false,
+          "hypertension": true,
+          "diabetes": false,
+          "currentMedications": "Amlodipine 5 mg od"
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "",
+          "notes": ""
+        }
+      },
+      "expected": {
+        "appropriatenessBand": "usually-appropriate",
+        "safetyBand": "caution",
+        "completenessPercent": 100,
+        "triageTier": "urgent",
+        "targetTimeframe": "Within 2 weeks",
+        "recommendation": "accept",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-PALPITATIONS-IDEAL",
+            "axis": "appropriateness",
+            "category": "palpitations",
+            "description": "Requested arrhythmia-ep is the recommended service for \"palpitations\"."
+          },
+          {
+            "ruleId": "R-SAFETY-NYHA-ADVANCED",
+            "axis": "safety",
+            "category": "acuity-signal",
+            "description": "Advanced (NYHA III/IV) breathlessness — proceed with urgency and caution."
+          },
+          {
+            "ruleId": "R-TRIAGE-NYHA-ADVANCED",
+            "axis": "triage",
+            "category": "acuity-signal",
+            "description": "Advanced (NYHA III/IV) breathlessness — urgent review."
+          }
+        ],
+        "flags": []
+      }
+    },
+    {
+      "name": "chest-pain-character-blank",
+      "description": "Chest pain is ticked but its character is blank, and typical angina would be a red flag. No safety band or tier is given, and the referrer is asked.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Sarah Ellison",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "6543210",
+          "requesterContact": "s.ellison@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "givenName": "Alan",
+          "familyName": "Whitfield",
+          "dateOfBirth": "1962-04-09",
+          "nhsNumber": "943 476 5922"
+        },
+        "request": {
+          "requestedService": "arrhythmia-ep",
+          "referralReason": "palpitations",
+          "clinicalQuestion": "Intermittent palpitations with documented ectopy — does this need EP assessment or reassurance?",
+          "relevantHistory": "Six months of brief self-terminating palpitations. No syncope. Normal thyroid function.",
+          "setting": "community"
+        },
+        "symptoms": {
+          "symptomChestPain": true,
+          "chestPainCharacter": "",
+          "symptomBreathlessness": false,
+          "nyhaClass": "",
+          "symptomPalpitations": true,
+          "symptomSyncope": false,
+          "symptomOedema": false
+        },
+        "redFlags": {
+          "suspectedAcs": false,
+          "exertionalSyncope": false,
+          "newOnsetHeartFailure": false,
+          "ecgDone": true,
+          "ecgFindings": "Sinus rhythm, occasional ventricular ectopics",
+          "troponinStatus": "not-done",
+          "bnpStatus": "not-done"
+        },
+        "history": {
+          "knownCoronaryArteryDisease": false,
+          "previousMi": false,
+          "heartFailure": false,
+          "valveDisease": false,
+          "arrhythmia": false,
+          "hypertension": true,
+          "diabetes": false,
+          "currentMedications": "Amlodipine 5 mg od"
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "",
+          "notes": ""
+        }
+      },
+      "expected": {
+        "appropriatenessBand": "usually-appropriate",
+        "safetyBand": "",
+        "completenessPercent": 100,
+        "triageTier": "",
+        "targetTimeframe": "",
+        "recommendation": "query-referrer",
+        "provisional": true,
+        "missingItems": [
+          "chest pain character"
+        ],
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-PALPITATIONS-IDEAL",
+            "axis": "appropriateness",
+            "category": "palpitations",
+            "description": "Requested arrhythmia-ep is the recommended service for \"palpitations\"."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-INCOMPLETE-SCREEN-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Safety screen incomplete: chest pain character not answered.",
+            "suggestedAction": "Answer these before treating the referral as safe or routine."
+          }
+        ]
+      }
+    },
+    {
+      "name": "elevated-troponin-only",
+      "description": "An elevated troponin is a red flag and an emergency without the suspected ACS box, and is accepted although the reason is blank.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Sarah Ellison",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "6543210",
+          "requesterContact": "s.ellison@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "givenName": "Alan",
+          "familyName": "Whitfield",
+          "dateOfBirth": "1962-04-09",
+          "nhsNumber": "943 476 5922"
+        },
+        "request": {
+          "requestedService": "arrhythmia-ep",
+          "referralReason": "",
+          "clinicalQuestion": "Intermittent palpitations with documented ectopy — does this need EP assessment or reassurance?",
+          "relevantHistory": "Six months of brief self-terminating palpitations. No syncope. Normal thyroid function.",
+          "setting": "community"
+        },
+        "symptoms": {
+          "symptomChestPain": false,
+          "chestPainCharacter": "",
+          "symptomBreathlessness": false,
+          "nyhaClass": "",
+          "symptomPalpitations": true,
+          "symptomSyncope": false,
+          "symptomOedema": false
+        },
+        "redFlags": {
+          "suspectedAcs": false,
+          "exertionalSyncope": false,
+          "newOnsetHeartFailure": false,
+          "ecgDone": true,
+          "ecgFindings": "Sinus rhythm, occasional ventricular ectopics",
+          "troponinStatus": "elevated",
+          "bnpStatus": "not-done"
+        },
+        "history": {
+          "knownCoronaryArteryDisease": false,
+          "previousMi": false,
+          "heartFailure": false,
+          "valveDisease": false,
+          "arrhythmia": false,
+          "hypertension": true,
+          "diabetes": false,
+          "currentMedications": "Amlodipine 5 mg od"
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "",
+          "notes": ""
+        }
+      },
+      "expected": {
+        "appropriatenessBand": "",
+        "safetyBand": "red-flag",
+        "completenessPercent": 79,
+        "triageTier": "emergency",
+        "targetTimeframe": "Same day / immediate",
+        "recommendation": "accept",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-UNSPECIFIED",
+            "axis": "appropriateness",
+            "category": "unspecified",
+            "description": "Referral reason or requested service not yet chosen; appropriateness not graded."
+          },
+          {
+            "ruleId": "R-SAFETY-ELEVATED-TROPONIN",
+            "axis": "safety",
+            "category": "elevated-troponin",
+            "description": "Elevated troponin — treat as possible acute coronary syndrome until excluded."
+          },
+          {
+            "ruleId": "R-COMPLETE-REASON",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Missing referral reason."
+          },
+          {
+            "ruleId": "R-TRIAGE-SUSPECTED-ACS",
+            "axis": "triage",
+            "category": "suspected-acs",
+            "description": "Suspected acute coronary syndrome — emergency pathway, do not wait for routine clinic."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-SUSPECTED-ACS-001",
+            "category": "suspected-acs",
+            "priority": "high",
+            "description": "Suspected acute coronary syndrome (red flag or elevated troponin).",
+            "suggestedAction": "Divert to the emergency ACS pathway now; do not wait for a routine cardiology clinic."
+          },
+          {
+            "flagId": "F-MISSING-REASON-001",
+            "category": "missing-reason",
+            "priority": "medium",
+            "description": "No referral reason recorded.",
+            "suggestedAction": "Query the referrer for the primary reason for referral before vetting."
+          }
+        ]
+      }
+    },
+    {
+      "name": "half-complete-routine",
+      "description": "The blank fields weigh 7 of 14, so the referral is exactly 50% complete. That is enough to accept a routine referral with a clear safety screen.",
+      "state": {
+        "clinician": {
+          "clinicianName": "",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "6543210",
+          "requesterContact": "s.ellison@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": ""
+        },
+        "patient": {
+          "givenName": "Alan",
+          "familyName": "Whitfield",
+          "dateOfBirth": "",
+          "nhsNumber": ""
+        },
+        "request": {
+          "requestedService": "arrhythmia-ep",
+          "referralReason": "palpitations",
+          "clinicalQuestion": "",
+          "relevantHistory": "Six months of brief self-terminating palpitations. No syncope. Normal thyroid function.",
+          "setting": "community"
+        },
+        "symptoms": {
+          "symptomChestPain": false,
+          "chestPainCharacter": "",
+          "symptomBreathlessness": false,
+          "nyhaClass": "",
+          "symptomPalpitations": true,
+          "symptomSyncope": false,
+          "symptomOedema": false
+        },
+        "redFlags": {
+          "suspectedAcs": false,
+          "exertionalSyncope": false,
+          "newOnsetHeartFailure": false,
+          "ecgDone": true,
+          "ecgFindings": "Sinus rhythm, occasional ventricular ectopics",
+          "troponinStatus": "not-done",
+          "bnpStatus": "not-done"
+        },
+        "history": {
+          "knownCoronaryArteryDisease": false,
+          "previousMi": false,
+          "heartFailure": false,
+          "valveDisease": false,
+          "arrhythmia": false,
+          "hypertension": true,
+          "diabetes": false,
+          "currentMedications": "Amlodipine 5 mg od"
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "",
+          "notes": ""
+        }
+      },
+      "expected": {
+        "appropriatenessBand": "usually-appropriate",
+        "safetyBand": "ok",
+        "completenessPercent": 50,
+        "triageTier": "routine",
+        "targetTimeframe": "Within 6 weeks",
+        "recommendation": "accept",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-PALPITATIONS-IDEAL",
+            "axis": "appropriateness",
+            "category": "palpitations",
+            "description": "Requested arrhythmia-ep is the recommended service for \"palpitations\"."
+          },
+          {
+            "ruleId": "R-SAFETY-OK",
+            "axis": "safety",
+            "category": "no-red-flag",
+            "description": "No acute red flag detected from the safety screen."
+          },
+          {
+            "ruleId": "R-COMPLETE-CLINICAL-QUESTION",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Missing clinical question."
+          },
+          {
+            "ruleId": "R-COMPLETE-NHS-NUMBER",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Missing NHS number."
+          },
+          {
+            "ruleId": "R-COMPLETE-DOB",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Missing date of birth."
+          },
+          {
+            "ruleId": "R-COMPLETE-CLINICIAN",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Missing referring clinician."
+          },
+          {
+            "ruleId": "R-COMPLETE-REFERRAL-DATE",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Missing referral date."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "triage",
+            "category": "requested",
+            "description": "The referrer requested routine review; the tier is not set below it."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-MISSING-CLINICAL-QUESTION-001",
+            "category": "missing-clinical-question",
+            "priority": "medium",
+            "description": "No specific clinical question recorded.",
+            "suggestedAction": "Query the referrer for the specific question the cardiology team should answer."
+          }
+        ]
+      }
+    },
+    {
+      "name": "given-name-missing",
+      "description": "A patient name needs both parts, so a missing given name loses 1 of 14: 93%.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Sarah Ellison",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "6543210",
+          "requesterContact": "s.ellison@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "givenName": "",
+          "familyName": "Whitfield",
+          "dateOfBirth": "1962-04-09",
+          "nhsNumber": "943 476 5922"
+        },
+        "request": {
+          "requestedService": "arrhythmia-ep",
+          "referralReason": "palpitations",
+          "clinicalQuestion": "Intermittent palpitations with documented ectopy — does this need EP assessment or reassurance?",
+          "relevantHistory": "Six months of brief self-terminating palpitations. No syncope. Normal thyroid function.",
+          "setting": "community"
+        },
+        "symptoms": {
+          "symptomChestPain": false,
+          "chestPainCharacter": "",
+          "symptomBreathlessness": false,
+          "nyhaClass": "",
+          "symptomPalpitations": true,
+          "symptomSyncope": false,
+          "symptomOedema": false
+        },
+        "redFlags": {
+          "suspectedAcs": false,
+          "exertionalSyncope": false,
+          "newOnsetHeartFailure": false,
+          "ecgDone": true,
+          "ecgFindings": "Sinus rhythm, occasional ventricular ectopics",
+          "troponinStatus": "not-done",
+          "bnpStatus": "not-done"
+        },
+        "history": {
+          "knownCoronaryArteryDisease": false,
+          "previousMi": false,
+          "heartFailure": false,
+          "valveDisease": false,
+          "arrhythmia": false,
+          "hypertension": true,
+          "diabetes": false,
+          "currentMedications": "Amlodipine 5 mg od"
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "",
+          "notes": ""
+        }
+      },
+      "expected": {
+        "appropriatenessBand": "usually-appropriate",
+        "safetyBand": "ok",
+        "completenessPercent": 93,
+        "triageTier": "routine",
+        "targetTimeframe": "Within 6 weeks",
+        "recommendation": "accept",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-PALPITATIONS-IDEAL",
+            "axis": "appropriateness",
+            "category": "palpitations",
+            "description": "Requested arrhythmia-ep is the recommended service for \"palpitations\"."
+          },
+          {
+            "ruleId": "R-SAFETY-OK",
+            "axis": "safety",
+            "category": "no-red-flag",
+            "description": "No acute red flag detected from the safety screen."
+          },
+          {
+            "ruleId": "R-COMPLETE-PATIENT-NAME",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Missing patient name."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "triage",
+            "category": "requested",
+            "description": "The referrer requested routine review; the tier is not set below it."
+          }
+        ],
+        "flags": []
       }
     }
   ]

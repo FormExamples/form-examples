@@ -23,8 +23,8 @@ export function createDefaultAssessment(): HerniaDiagnosticEvaluation {
       siteName: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       birthDate: '',
       sex: '',
       nhsNumber: '',

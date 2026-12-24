@@ -27,7 +27,7 @@ export function buildPdfDocument(data: DexaRequest, result: GradingResult): TDoc
         : '#4b5563';
 
   const patientName =
-    [data.patient.firstName, data.patient.lastName].filter(Boolean).join(' ') || 'N/A';
+    [data.patient.givenName, data.patient.familyName].filter(Boolean).join(' ') || 'N/A';
 
   return {
     pageSize: 'A4',

@@ -6,7 +6,7 @@ CREATE TABLE medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typ
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     family_name VARCHAR(255) NOT NULL,
-    given_names VARCHAR(255) NOT NULL DEFAULT '',
+    given_name VARCHAR(255) NOT NULL DEFAULT '',
     previous_name VARCHAR(255) NOT NULL DEFAULT '',
     birth_date DATE NOT NULL,
     sex VARCHAR(10) NOT NULL DEFAULT '' CHECK (sex IN ('female', 'male', 'other', 'unknown', '')),
@@ -36,7 +36,7 @@ COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hl
     'Timestamp when the record was deleted a.k.a. soft-removed.';
 COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typing_request.subject.family_name IS
     'Family name (surname).';
-COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typing_request.subject.given_names IS
+COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typing_request.subject.given_name IS
     'Given names (forenames).';
 COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typing_request.subject.previous_name IS
     'Previous name, if any; aids identity matching.';
@@ -62,5 +62,5 @@ COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hl
 CREATE INDEX subject_index_gto
     ON medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typing_request.subject
     USING GIN ((
-        family_name || ' ' || given_names
+        family_name || ' ' || given_name
     ) gin_trgm_ops);

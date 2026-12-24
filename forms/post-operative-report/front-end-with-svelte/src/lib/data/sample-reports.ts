@@ -31,8 +31,8 @@ function uncomplicated(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientDetails = {
     ...d.patientDetails,
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dateOfBirth: '1990-04-12',
     mrn: 'MRN-1001',
     sex: 'male',
@@ -113,8 +113,8 @@ function gradeII(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientDetails = {
     ...d.patientDetails,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1959-09-30',
     mrn: 'MRN-1002',
     sex: 'female',
@@ -217,8 +217,8 @@ function gradeIIIb(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientDetails = {
     ...d.patientDetails,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1948-01-22',
     mrn: 'MRN-1003',
     sex: 'female',
@@ -328,8 +328,8 @@ function gradeV(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientDetails = {
     ...d.patientDetails,
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1945-11-03',
     mrn: 'MRN-1004',
     sex: 'male',

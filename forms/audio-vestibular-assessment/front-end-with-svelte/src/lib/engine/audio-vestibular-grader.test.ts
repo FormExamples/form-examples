@@ -12,7 +12,7 @@ function emptyDhi(): DizzinessHandicapInventory {
 
 function createBlankAssessment(): AssessmentData {
   return {
-    demographics: { firstName: '', lastName: '', dateOfBirth: '', sex: '', assessmentDate: '' },
+    demographics: { givenName: '', familyName: '', dateOfBirth: '', sex: '', assessmentDate: '' },
     presentingSymptoms: {
       hearingLoss: '',
       hearingLossSide: '',

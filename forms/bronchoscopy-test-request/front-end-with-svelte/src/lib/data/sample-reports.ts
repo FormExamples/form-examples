@@ -24,8 +24,8 @@ function routineRequest(): BronchoscopyRequest {
   r.clinician.requesterContact = 'sarah.owen@nhs.net · 01865 000000';
   r.clinician.siteName = 'Oxford Respiratory Clinic';
   r.clinician.referralDate = '2026-06-10';
-  r.patient.firstName = 'Margaret';
-  r.patient.lastName = 'Hughes';
+  r.patient.givenName = 'Margaret';
+  r.patient.familyName = 'Hughes';
   r.patient.dateOfBirth = '1958-03-14';
   r.patient.nhsNumber = '485 777 3456';
   r.patient.bodyMassIndex = 27;
@@ -57,8 +57,8 @@ function cancerPathwayRequest(): BronchoscopyRequest {
   r.clinician.requesterContact = 'james.carter@nhs.net · 0121 000000';
   r.clinician.siteName = 'Queen Elizabeth Hospital — Rapid-access lung clinic';
   r.clinician.referralDate = '2026-06-12';
-  r.patient.firstName = 'Derek';
-  r.patient.lastName = 'Mensah';
+  r.patient.givenName = 'Derek';
+  r.patient.familyName = 'Mensah';
   r.patient.dateOfBirth = '1949-11-02';
   r.patient.nhsNumber = '402 118 9921';
   r.patient.bodyMassIndex = 23;
@@ -97,8 +97,8 @@ function emergencyHaemoptysisRequest(): BronchoscopyRequest {
   r.clinician.requesterContact = 'Respiratory bleep 1234';
   r.clinician.siteName = 'City General — Acute medical unit';
   r.clinician.referralDate = '2026-06-13';
-  r.patient.firstName = 'Anthony';
-  r.patient.lastName = 'Brooks';
+  r.patient.givenName = 'Anthony';
+  r.patient.familyName = 'Brooks';
   r.patient.dateOfBirth = '1955-07-21';
   r.patient.nhsNumber = '309 552 0148';
   r.patient.bodyMassIndex = 31;
@@ -138,8 +138,8 @@ function incompleteRequest(): BronchoscopyRequest {
   r.clinician.requesterContact = 'tom.hughes@nhs.net';
   r.clinician.siteName = 'Cowley Road Surgery';
   r.clinician.referralDate = '2026-06-14';
-  r.patient.firstName = 'Eleanor';
-  r.patient.lastName = 'Price';
+  r.patient.givenName = 'Eleanor';
+  r.patient.familyName = 'Price';
   r.patient.dateOfBirth = '1971-02-09';
   r.patient.nhsNumber = '512 004 7781';
   r.request.procedure = 'bronchoalveolar-lavage';

@@ -18,8 +18,8 @@ export function createDefaultRequest(): CytologyRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: '',
       interpreterRequired: false

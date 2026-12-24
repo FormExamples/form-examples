@@ -14,7 +14,7 @@
     TEST_FIELDS.filter((t) => d.tests[t.field] === true).map((t) => t.label)
   );
   const patientName = $derived(
-    [d.patient.firstName, d.patient.lastName].filter(Boolean).join(' ') || 'Not specified'
+    [d.patient.givenName, d.patient.familyName].filter(Boolean).join(' ') || 'Not specified'
   );
 </script>
 

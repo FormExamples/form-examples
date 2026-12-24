@@ -27,7 +27,12 @@ export interface DashboardRow {
 /** A minor stroke: a couple of low-grade deficits. */
 function minor(): AssessmentData {
   const d = createDefaultAssessment();
-  d.demographics = { firstName: 'John', lastName: 'Smith', dateOfBirth: '1968-04-12', sex: 'male' };
+  d.demographics = {
+    givenName: 'John',
+    familyName: 'Smith',
+    dateOfBirth: '1968-04-12',
+    sex: 'male'
+  };
   d.symptomOnset = {
     onsetTime: '2026-06-10T08:15',
     lastKnownWell: '2026-06-10T07:30',
@@ -62,8 +67,8 @@ function minor(): AssessmentData {
 function moderate(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1959-09-30',
     sex: 'female'
   };
@@ -101,8 +106,8 @@ function moderate(): AssessmentData {
 function moderateSevere(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1948-01-22',
     sex: 'female'
   };
@@ -140,8 +145,8 @@ function moderateSevere(): AssessmentData {
 function severe(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1955-11-03',
     sex: 'male'
   };

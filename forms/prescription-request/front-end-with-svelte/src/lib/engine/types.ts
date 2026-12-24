@@ -18,16 +18,16 @@ export type RouteOfAdministration =
   | '';
 
 export interface PatientInformation {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   phone: string;
   email: string;
   nhsNumber: string;
 }
 
 export interface ClinicianInformation {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   phone: string;
   email: string;
   nhsEmployeeNumber: string;

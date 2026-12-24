@@ -68,9 +68,9 @@ export function formatPercent(percent: number): string {
 }
 
 /** Full candidate display name, "Surname, Given". */
-export function candidateName(firstName: string, lastName: string): string {
-  const last = lastName.trim();
-  const first = firstName.trim();
+export function candidateName(givenName: string, familyName: string): string {
+  const last = familyName.trim();
+  const first = givenName.trim();
   if (last && first) return `${last}, ${first}`;
   return last || first || '';
 }

@@ -20,8 +20,8 @@ export function createDefaultRequest(): EcgRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: '',
       interpreterRequired: false

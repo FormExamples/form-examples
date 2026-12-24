@@ -11,8 +11,8 @@ function createRoutineRequest(): EcgRequest {
   d.clinician.registrationBody = 'GMC';
   d.clinician.registrationNumber = '7012345';
   d.clinician.referralDate = '2026-06-10';
-  d.patient.firstName = 'Margaret';
-  d.patient.lastName = 'Hughes';
+  d.patient.givenName = 'Margaret';
+  d.patient.familyName = 'Hughes';
   d.patient.dateOfBirth = '1958-03-14';
   d.patient.nhsNumber = '485 777 3456';
   d.request.ecgType = 'resting-12-lead';

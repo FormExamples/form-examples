@@ -29,11 +29,11 @@ test(`${REFERENCE_FORM} wizard export -> reset -> import round-trips the same va
   try {
     await page.goto(`${server.url}/index.html`, { waitUntil: 'networkidle' });
 
-    const firstName = page.locator('#patient-firstName');
-    const lastName = page.locator('#patient-lastName');
-    await expect(firstName).toBeVisible();
-    await firstName.fill('Priya');
-    await lastName.fill('Anand');
+    const givenName = page.locator('#patient-givenName');
+    const familyName = page.locator('#patient-familyName');
+    await expect(givenName).toBeVisible();
+    await givenName.fill('Priya');
+    await familyName.fill('Anand');
 
     const jsonBtn = page.getByRole('button', { name: 'Download JSON' });
     const xmlBtn = page.getByRole('button', { name: 'Download XML' });
@@ -53,8 +53,8 @@ test(`${REFERENCE_FORM} wizard export -> reset -> import round-trips the same va
     for await (const c of jsonStream) jsonChunks.push(c as Buffer);
     const exported = Buffer.concat(jsonChunks).toString('utf8');
     const parsed = JSON.parse(exported);
-    expect(parsed.patient.firstName).toBe('Priya');
-    expect(parsed.patient.lastName).toBe('Anand');
+    expect(parsed.patient.givenName).toBe('Priya');
+    expect(parsed.patient.familyName).toBe('Anand');
 
     // Sanity-check the other three formats download without asserting full
     // content shape (JSON is the round-trip contract; XML/CSV/TSV just need
@@ -74,8 +74,8 @@ test(`${REFERENCE_FORM} wizard export -> reset -> import round-trips the same va
 
     // Start over: clears both fields.
     await page.getByRole('button', { name: /reset|start over/i }).click();
-    await expect(firstName).toHaveValue('');
-    await expect(lastName).toHaveValue('');
+    await expect(givenName).toHaveValue('');
+    await expect(familyName).toHaveValue('');
 
     // Import the previously-exported JSON back in.
     await page.setInputFiles('#form-import-input', {
@@ -84,8 +84,8 @@ test(`${REFERENCE_FORM} wizard export -> reset -> import round-trips the same va
       buffer: Buffer.from(exported, 'utf8'),
     });
 
-    await expect(firstName).toHaveValue('Priya');
-    await expect(lastName).toHaveValue('Anand');
+    await expect(givenName).toHaveValue('Priya');
+    await expect(familyName).toHaveValue('Anand');
   } finally {
     await server.stop();
   }

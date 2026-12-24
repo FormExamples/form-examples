@@ -23,8 +23,8 @@ function carpalTunnelRequest(): NerveConductionStudyRequest {
   r.clinician.requesterContact = 'h.iqbal@nhs.net';
   r.clinician.siteName = 'Headington Neurology Clinic';
   r.clinician.referralDate = '2026-05-04';
-  r.patient.firstName = 'Amara';
-  r.patient.lastName = 'Okafor';
+  r.patient.givenName = 'Amara';
+  r.patient.familyName = 'Okafor';
   r.patient.dateOfBirth = '1972-02-11';
   r.patient.nhsNumber = '401 234 5678';
   r.study.studyType = 'nerve-conduction';
@@ -58,8 +58,8 @@ function suspectedMndRequest(): NerveConductionStudyRequest {
   r.clinician.requesterContact = 'k.mensah@nhs.net';
   r.clinician.siteName = 'Regional Neurosciences Centre';
   r.clinician.referralDate = '2026-05-05';
-  r.patient.firstName = 'Sofia';
-  r.patient.lastName = 'Bianchi';
+  r.patient.givenName = 'Sofia';
+  r.patient.familyName = 'Bianchi';
   r.patient.dateOfBirth = '1959-09-30';
   r.patient.nhsNumber = '402 345 6789';
   r.study.studyType = 'nerve-conduction-and-emg';
@@ -92,8 +92,8 @@ function anticoagEmgRequest(): NerveConductionStudyRequest {
   r.clinician.requesterContact = 'l.romano@nhs.net';
   r.clinician.siteName = 'City General Rheumatology';
   r.clinician.referralDate = '2026-05-05';
-  r.patient.firstName = 'Petra';
-  r.patient.lastName = 'Novak';
+  r.patient.givenName = 'Petra';
+  r.patient.familyName = 'Novak';
   r.patient.dateOfBirth = '1955-12-02';
   r.patient.nhsNumber = '403 456 7890';
   r.study.studyType = 'emg';
@@ -124,8 +124,8 @@ function incompleteOtherRequest(): NerveConductionStudyRequest {
   r.clinician.clinicianRole = 'gp';
   r.clinician.registrationBody = 'GMC';
   r.clinician.referralDate = '2026-05-07';
-  r.patient.firstName = 'Elin';
-  r.patient.lastName = 'Andersson';
+  r.patient.givenName = 'Elin';
+  r.patient.familyName = 'Andersson';
   r.patient.dateOfBirth = '1980-04-18';
   r.patient.nhsNumber = '407 890 1234';
   r.study.studyType = 'nerve-conduction';

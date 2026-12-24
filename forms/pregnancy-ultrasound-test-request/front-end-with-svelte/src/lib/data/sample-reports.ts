@@ -23,8 +23,8 @@ function routineDatingRequest(): UltrasoundRequest {
   d.clinician.registrationNumber = '7012345';
   d.clinician.siteName = 'Headington Medical Practice';
   d.clinician.referralDate = '2026-05-04';
-  d.patient.firstName = 'Amara';
-  d.patient.lastName = 'Okafor';
+  d.patient.givenName = 'Amara';
+  d.patient.familyName = 'Okafor';
   d.patient.dateOfBirth = '1994-02-11';
   d.patient.nhsNumber = '401 234 5678';
   d.dating.lastMenstrualPeriodDate = '2026-02-08';
@@ -56,8 +56,8 @@ function urgentReducedMovementsRequest(): UltrasoundRequest {
   d.clinician.registrationBody = 'NMC';
   d.clinician.siteName = 'City Maternity Unit';
   d.clinician.referralDate = '2026-05-05';
-  d.patient.firstName = 'Sofia';
-  d.patient.lastName = 'Bianchi';
+  d.patient.givenName = 'Sofia';
+  d.patient.familyName = 'Bianchi';
   d.patient.dateOfBirth = '1990-09-22';
   d.patient.nhsNumber = '402 345 6789';
   d.dating.gestationalAgeWeeks = 31;
@@ -88,8 +88,8 @@ function outsideWindowNuchalRequest(): UltrasoundRequest {
   d.clinician.registrationBody = 'GMC';
   d.clinician.siteName = 'Riverside Antenatal Clinic';
   d.clinician.referralDate = '2026-05-05';
-  d.patient.firstName = 'Petra';
-  d.patient.lastName = 'Novak';
+  d.patient.givenName = 'Petra';
+  d.patient.familyName = 'Novak';
   d.patient.dateOfBirth = '1988-12-03';
   d.patient.nhsNumber = '403 456 7890';
   d.dating.gestationalAgeWeeks = 16;
@@ -118,8 +118,8 @@ function emergencyEctopicRequest(): UltrasoundRequest {
   d.clinician.registrationBody = 'GMC';
   d.clinician.siteName = 'City General EPAU';
   d.clinician.referralDate = '2026-05-06';
-  d.patient.firstName = 'Layla';
-  d.patient.lastName = 'Hassan';
+  d.patient.givenName = 'Layla';
+  d.patient.familyName = 'Hassan';
   d.patient.dateOfBirth = '1996-06-18';
   d.patient.nhsNumber = '404 567 8901';
   d.dating.lastMenstrualPeriodDate = '2026-03-18';

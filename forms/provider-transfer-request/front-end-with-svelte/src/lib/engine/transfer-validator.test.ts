@@ -27,8 +27,8 @@ function completeTransfer(): AssessmentData {
   };
   d.patientDemographics = {
     ...d.patientDemographics,
-    firstName: 'Pat',
-    lastName: 'Patient',
+    givenName: 'Pat',
+    familyName: 'Patient',
     dateOfBirth: '1960-01-01',
     sex: 'female',
     nhsNumber: '123 456 7890',

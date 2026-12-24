@@ -3,7 +3,7 @@ import { ageYearsAt } from './utils.js';
 // Attorney rule family, ported from the SvelteKit engine.
 
 function attorneyKey(a) {
-  return `${(a.givenNames || '').trim().toLowerCase()}|${(a.familyName || '').trim().toLowerCase()}|${a.birthDate}`;
+  return `${(a.givenName || '').trim().toLowerCase()}|${(a.familyName || '').trim().toLowerCase()}|${a.birthDate}`;
 }
 
 function applyAttorneyRules(app) {
@@ -67,7 +67,7 @@ function applyAttorneyRules(app) {
       });
     }
     if (
-      (a.givenNames || '').trim().toLowerCase() === (donor.givenNames || '').trim().toLowerCase() &&
+      (a.givenName || '').trim().toLowerCase() === (donor.givenName || '').trim().toLowerCase() &&
       (a.familyName || '').trim().toLowerCase() === (donor.familyName || '').trim().toLowerCase() &&
       a.birthDate === donor.birthDate &&
       a.birthDate !== ''

@@ -18,8 +18,8 @@
           "referralDate": "2026-08-20"
         },
         "patient": {
-          "firstName": "Harold",
-          "lastName": "Fenwick",
+          "givenName": "Harold",
+          "familyName": "Fenwick",
           "dateOfBirth": "1958-03-14",
           "nhsNumber": "943 476 5922",
           "bodyMassIndex": 26.1
@@ -96,8 +96,8 @@
           "referralDate": "2026-08-28"
         },
         "patient": {
-          "firstName": "Sofia",
-          "lastName": "Marchetti",
+          "givenName": "Sofia",
+          "familyName": "Marchetti",
           "dateOfBirth": "1996-07-22",
           "nhsNumber": "712 998 3344",
           "bodyMassIndex": 23
@@ -182,8 +182,8 @@
           "referralDate": "2026-08-30"
         },
         "patient": {
-          "firstName": "Margaret",
-          "lastName": "Okonkwo",
+          "givenName": "Margaret",
+          "familyName": "Okonkwo",
           "dateOfBirth": "1998-06-18",
           "nhsNumber": "",
           "bodyMassIndex": null

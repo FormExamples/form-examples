@@ -9,8 +9,8 @@ function createRoutineRequest(): PetScanRequest {
   const r = createDefault();
   r.clinician.clinicianName = 'Dr Sarah Owen';
   r.clinician.referralDate = '2026-06-10';
-  r.patient.firstName = 'Margaret';
-  r.patient.lastName = 'Hughes';
+  r.patient.givenName = 'Margaret';
+  r.patient.familyName = 'Hughes';
   r.patient.dateOfBirth = '1958-03-14';
   r.patient.nhsNumber = '485 777 3456';
   r.request.scanType = 'fdg-pet-ct';

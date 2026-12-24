@@ -41,8 +41,8 @@
         "coding": [
           {
             "system": "urn:form-examples:employee-onboarding-checklist",
-            "code": "first_name",
-            "display": "First Name"
+            "code": "given_name",
+            "display": "Given Name"
           }
         ]
       },
@@ -53,8 +53,8 @@
         "coding": [
           {
             "system": "urn:form-examples:employee-onboarding-checklist",
-            "code": "last_name",
-            "display": "Last Name"
+            "code": "family_name",
+            "display": "Family Name"
           }
         ]
       },

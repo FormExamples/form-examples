@@ -27,8 +27,8 @@ function routineSurveillanceRequest(): CtScanRequest {
     referralDate: '2026-06-10'
   };
   r.patient = {
-    firstName: 'Margaret',
-    lastName: 'Hughes',
+    givenName: 'Margaret',
+    familyName: 'Hughes',
     dateOfBirth: '1958-03-14',
     nhsNumber: '485 777 3456',
     weightKg: 68,
@@ -84,8 +84,8 @@ function emergencyStrokeRequest(): CtScanRequest {
     referralDate: '2026-06-13'
   };
   r.patient = {
-    firstName: 'Anthony',
-    lastName: 'Brooks',
+    givenName: 'Anthony',
+    familyName: 'Brooks',
     dateOfBirth: '1965-07-21',
     nhsNumber: '309 552 0148',
     weightKg: 90,
@@ -144,8 +144,8 @@ function contraindicatedContrastRequest(): CtScanRequest {
     referralDate: '2026-06-12'
   };
   r.patient = {
-    firstName: 'Derek',
-    lastName: 'Mensah',
+    givenName: 'Derek',
+    familyName: 'Mensah',
     dateOfBirth: '1949-11-02',
     nhsNumber: '402 118 9921',
     weightKg: 78,
@@ -203,8 +203,8 @@ function urgentPregnancyRequest(): CtScanRequest {
     referralDate: '2026-06-14'
   };
   r.patient = {
-    firstName: 'Aisha',
-    lastName: 'Khan',
+    givenName: 'Aisha',
+    familyName: 'Khan',
     dateOfBirth: '1994-02-09',
     nhsNumber: '512 004 7781',
     weightKg: 64,

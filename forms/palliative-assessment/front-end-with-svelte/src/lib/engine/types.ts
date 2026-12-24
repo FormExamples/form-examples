@@ -25,8 +25,8 @@ export type CarerStrainLevel = 'low' | 'moderate' | 'high' | 'overwhelmed' | '';
 export type SeverityBand = 'none' | 'mild' | 'moderate' | 'severe';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   nhsOrMrnNumber: string;

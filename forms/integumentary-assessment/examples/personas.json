@@ -12,8 +12,8 @@
       "description": "Ambulant outpatient with a benign skin lesion, fully mobile and continent: Braden 23 — no risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "weight": 68,
@@ -163,8 +163,8 @@
       "description": "Older inpatient with reduced mobility and occasional incontinence: Braden 14 — moderate risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "weight": 64,
@@ -333,8 +333,8 @@
       "description": "Bedbound critically ill patient with a sacral pressure ulcer, incontinence and poor nutrition: Braden 6 — very high risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "weight": 52,
@@ -539,8 +539,8 @@
       "description": "Hand-worked at the published cut-off: 3 + 3 + 3 + 3 + 3 + 3 = 18, the highest total that is still at risk (19 is no risk).",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "weight": 68,
@@ -690,8 +690,8 @@
       "description": "Partly answered: three subscales at 4, three blank. The highest possible total is 23, so no risk level is given.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "weight": 68,
@@ -827,8 +827,8 @@
       "description": "Partly answered: sensory 1, moisture 1, activity 1, mobility and nutrition blank, friction 3. The highest possible total is 1 + 1 + 1 + 4 + 4 + 3 = 14, so at least moderate risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "weight": 68,

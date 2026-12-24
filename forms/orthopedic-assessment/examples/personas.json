@@ -12,8 +12,8 @@
       "description": "All 30 DASH items answered '1 - No difficulty'. DASH = ((1-1)*25) = 0, 'No disability'. No item scores above 1, so firedRules is empty. No pain, no red-flag history, no allergies or prior surgery, so no flags fire.",
       "state": {
         "demographics": {
-          "firstName": "Rosalind",
-          "lastName": "Kaczmarek",
+          "givenName": "Rosalind",
+          "familyName": "Kaczmarek",
           "dateOfBirth": "1985-02-14",
           "sex": "female",
           "occupation": "Administrator",
@@ -140,8 +140,8 @@
       "description": "28 of 30 DASH items answered '3 - Moderate difficulty', with tingling ('2 - Mild') held below the neurological-flag threshold and sleep disturbance ('4 - Severe') above it. DASH = ((3.0-1)*25) = 50, 'Moderate disability'. All 30 items fire (every answered score is above 1). Two medium flags: severe sleep disturbance (DASH item 29) and bilateral joint involvement.",
       "state": {
         "demographics": {
-          "firstName": "Otis",
-          "lastName": "Vandermeer",
+          "givenName": "Otis",
+          "familyName": "Vandermeer",
           "dateOfBirth": "1971-07-09",
           "sex": "male",
           "occupation": "Warehouse operative",
@@ -473,8 +473,8 @@
       "description": "27 of 30 DASH items answered '5 - Unable' (the three social/recreational items 17-19 are left unanswered, meeting the minimum 27-of-30 requirement exactly). DASH = ((5.0-1)*25) = 100, 'Very severe disability'. Traumatic bilateral onset with severe pain, night pain, swelling and redness, no X-ray taken, a documented penicillin anaphylaxis, two prior orthopedic surgeries with an anaesthesia complication, five ADLs affected, and all three conservative treatments (PT, injections, medication) already tried. Twenty-seven rules fire. Sixteen flags fire: ten high (severe current/worst pain, night pain red flag, tingling, weakness, joint instability, possible infection, fracture suspicion without imaging, anaesthesia risk, anaphylaxis history) and six medium (prior surgery, drug allergy count, sleep disturbance, bilateral involvement, functional limitation, failed conservative treatment).",
       "state": {
         "demographics": {
-          "firstName": "Callum",
-          "lastName": "Ferreira",
+          "givenName": "Callum",
+          "familyName": "Ferreira",
           "dateOfBirth": "1968-12-01",
           "sex": "male",
           "occupation": "Roofer",

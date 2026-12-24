@@ -461,8 +461,8 @@ function renderStep1() {
 
   const grid = document.createElement('div');
   grid.className = 'two-col';
-  grid.appendChild(textInput({ label: 'First name', section: 'traineeDetails', field: 'firstName' }));
-  grid.appendChild(textInput({ label: 'Last name', section: 'traineeDetails', field: 'lastName' }));
+  grid.appendChild(textInput({ label: 'Given name', section: 'traineeDetails', field: 'givenName' }));
+  grid.appendChild(textInput({ label: 'Family name', section: 'traineeDetails', field: 'familyName' }));
   card.appendChild(grid);
 
   card.appendChild(textInput({
@@ -811,7 +811,7 @@ function renderErrorSummary(errors) {
  * progress bar reflects the skills assessment, not the paperwork.
  */
 const TRACKED_SECTIONS = [
-  ['traineeDetails', ['firstName', 'lastName', 'traineeId', 'role',
+  ['traineeDetails', ['givenName', 'familyName', 'traineeId', 'role',
                       'sessionDate', 'examinerName']],
   ['sceneSafety', ['sceneSafe', 'ppeApplied', 'hazardsIdentified',
                    'bystandersControlled']],
@@ -968,7 +968,7 @@ function renderReport() {
   }
 
   const trainee = state.traineeDetails;
-  const traineeName = `${trainee.firstName} ${trainee.lastName}`.trim();
+  const traineeName = `${trainee.givenName} ${trainee.familyName}`.trim();
 
   out.innerHTML = `
     <h2>BLS Skills Verification Report</h2>

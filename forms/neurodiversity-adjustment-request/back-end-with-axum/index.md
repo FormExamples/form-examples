@@ -1,5 +1,8 @@
 # Neurodiversity Adjustment Request — Rust axum + axa + sqlx JSON API
 
+This is a worked example from [Form Examples](https://github.com/FormExamples/form-examples).
+It is not legal or employment advice, and it is not ready for production use.
+
 Pure JSON API back-end for the Neurodiversity Adjustment Request form (a UK
 workplace reasonable-adjustments request for neurodiversity — **not clinical**),
 built with axum + axa + sqlx + PostgreSQL. No HTML, no Tera, no HTMX, no
@@ -34,7 +37,7 @@ the impact axis and auto-escalates the priority tier.
 | DELETE | `/api/neurodiversity-adjustment-request/neurodiversity-adjustment-requests/{id}`        | Delete a request (cascades its grade, rules, flags)               |
 | POST   | `/api/neurodiversity-adjustment-request/neurodiversity-adjustment-requests/{id}/submit` | Run the engine, transactionally persist the grade + rules + flags |
 | GET    | `/api/neurodiversity-adjustment-request/neurodiversity-adjustment-requests/{id}/result` | Return the stored grade with its fired rules and flags            |
-| GET    | `/api/neurodiversity-adjustment-request/dashboard`                                      | List requests joined with their grade (`?status=`, paged)        |
+| GET    | `/api/neurodiversity-adjustment-request/dashboard`                                      | List requests joined with their grade (`?status=`, `?limit=`)     |
 
 All bodies are `application/json` with camelCase keys via
 `serde(rename_all = "camelCase")`.

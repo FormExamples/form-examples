@@ -2,7 +2,7 @@
 
 Auto-generated from each tool's source header by `bin/generate-tools-doc.py` — do not hand-edit. Run the generator after adding or re-documenting a tool.
 
-140 tools.
+143 tools.
 
 - [`bin/axum-api-namespace`](#axum-api-namespace)
 - [`bin/axum-axa-0-10`](#axum-axa-0-10)
@@ -61,6 +61,7 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/generate-persona-fhir-bundles.py`](#generate-persona-fhir-bundlespy)
 - [`bin/generate-spec.py`](#generate-specpy)
 - [`bin/generate-tools-doc.py`](#generate-tools-docpy)
+- [`bin/given-family-names`](#given-family-names)
 - [`bin/html-date-time-picker-vendor`](#html-date-time-picker-vendor)
 - [`bin/html-error-message-contrast-fix`](#html-error-message-contrast-fix)
 - [`bin/html-helpers-chooser-rename`](#html-helpers-chooser-rename)
@@ -94,6 +95,7 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/svelte-lily-headless-0-11`](#svelte-lily-headless-0-11)
 - [`bin/svelte-lily-headless-0-19`](#svelte-lily-headless-0-19)
 - [`bin/svelte-lily-picker-bar-0-12`](#svelte-lily-picker-bar-0-12)
+- [`bin/svelte-lily-picker-bar-0-13`](#svelte-lily-picker-bar-0-13)
 - [`bin/svelte-lily-picker-bar-0-6`](#svelte-lily-picker-bar-0-6)
 - [`bin/svelte-lily-picker-bar-0-7`](#svelte-lily-picker-bar-0-7)
 - [`bin/svelte-lily-picker-defaults`](#svelte-lily-picker-defaults)
@@ -119,6 +121,7 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/test-coverage`](#test-coverage)
 - [`bin/test-crypto-inventory`](#test-crypto-inventory)
 - [`bin/test-e2e`](#test-e2e)
+- [`bin/test-engine-coverage`](#test-engine-coverage)
 - [`bin/test-engine-parity`](#test-engine-parity)
 - [`bin/test-engine-sql-values`](#test-engine-sql-values)
 - [`bin/test-engines`](#test-engines)
@@ -1706,6 +1709,37 @@ Usage:
   bin/generate-tools-doc.py --check  # exit non-zero if docs/tools.md is stale
 ```
 
+<h2 id="given-family-names"><code>bin/given-family-names</code></h2>
+
+```text
+bin/given-family-names — call the two parts of a person's name given_name and
+family_name in every layer, never first_name and last_name.
+
+bin/given-family-names [--check] [--root DIR] --all|<slug>...
+
+Which part comes first depends on the culture, so "first" and "last" are wrong for
+many people. A form that asks for the two parts must store the two parts: the API
+cannot see that one is missing when the database has a single name column.
+
+  names        firstName, first_name, givenNames, given_names, forenames become
+               givenName, given_name; lastName, last_name, surname become familyName,
+               family_name; with any prefix (childFirstName), in the front ends,
+               examples, docs, sql/ and crates
+  labels       "First name" becomes "Given name", "Last name" becomes "Family name"
+  sql/         in a form whose front end asks for the two parts, the patient's single
+               name column (and SPLIT below) becomes given_name and family_name
+  crate        the same, in the models, controllers, fixtures and tests, with one new
+               migration, <stamp>_given_family_names; earlier migrations never change,
+               because a database may have run them. A stored single name moves to
+               family_name, because no rule can divide it; given_name starts blank, so
+               a person can put it right
+
+Not changed: a form that asks for one full name; a clinician's name, unless SPLIT lists
+it; and SKIP and KEEP_LABELS below. Afterwards regenerate what is derived from sql/.
+
+--check lists what is left, and exits 1 if there is any.
+```
+
 <h2 id="html-date-time-picker-vendor"><code>bin/html-date-time-picker-vendor</code></h2>
 
 ```text
@@ -2901,6 +2935,23 @@ Usage:
   bin/svelte-lily-picker-bar-0-12 --check --all|<slug>...   # CI drift check
 ```
 
+<h2 id="svelte-lily-picker-bar-0-13"><code>bin/svelte-lily-picker-bar-0-13</code></h2>
+
+```text
+bin/svelte-lily-picker-bar-0-13 — pass PickerBar its names as messages.
+
+bin/svelte-lily-picker-bar-0-13 [--check] --all|<slug>...
+
+@lilydesignsystem/svelte-picker-bar 0.13 renames the labels prop to messages, with no
+alias, and works with svelte-theme-picker 0.7. In each front-end-with-svelte/ this
+renames the prop and asks for theme-picker ^0.7.0 in package.json and in the override in
+pnpm-workspace.yaml, which pnpm update leaves alone. Update the other packages and
+pnpm-lock.yaml with pnpm.
+
+--check lists the forms that still pass labels, or ask for an older picker-bar or
+theme-picker, and exits 1 if there are any. A later version passes.
+```
+
 <h2 id="svelte-lily-picker-bar-0-6"><code>bin/svelte-lily-picker-bar-0-6</code></h2>
 
 ```text
@@ -3633,6 +3684,10 @@ bin/test-e2e — run the Playwright smoke + accessibility sweep over form
  Requires e2e/ deps installed (cd e2e && pnpm install --frozen-lockfile) and browsers
  (cd e2e && pnpm exec playwright install chromium).
 ```
+
+<h2 id="test-engine-coverage"><code>bin/test-engine-coverage</code></h2>
+
+_No header documentation._
 
 <h2 id="test-engine-parity"><code>bin/test-engine-parity</code></h2>
 

@@ -463,8 +463,8 @@ function renderStep2() {
     description: 'Who the patient is and how to contact them.'
   });
   card.appendChild(grid('two-col', [
-    textInput({ label: 'First name', section: 'patient', field: 'firstName', required: true }),
-    textInput({ label: 'Last name', section: 'patient', field: 'lastName', required: true })
+    textInput({ label: 'Given name', section: 'patient', field: 'givenName', required: true }),
+    textInput({ label: 'Family name', section: 'patient', field: 'familyName', required: true })
   ]));
   card.appendChild(grid('two-col', [
     textInput({
@@ -888,7 +888,7 @@ function updateDerived() {
 
 const TRACKED_FIELDS = [
   ['clinician', 'clinicianName'], ['clinician', 'role'], ['clinician', 'assessmentDate'],
-  ['patient', 'firstName'], ['patient', 'lastName'], ['patient', 'birthDate'],
+  ['patient', 'givenName'], ['patient', 'familyName'], ['patient', 'birthDate'],
   ['symptoms', 'blurredVision'], ['symptoms', 'symptomDurationMonths'],
   ['history', 'historyDiabetes'], ['history', 'historyFamilyCataract'],
   ['acuity', 'bestCorrectedVaLogmarRight'], ['acuity', 'bestCorrectedVaLogmarLeft'],
@@ -1159,7 +1159,7 @@ function renderReport() {
     <h2>Cataract Diagnostic Evaluation Report</h2>
     <p class="muted">
       Generated ${esc(new Date(r.timestamp).toLocaleString())} ·
-      ${esc(`${state.patient.firstName} ${state.patient.lastName}`.trim() || 'Patient not named')} ·
+      ${esc(`${state.patient.givenName} ${state.patient.familyName}`.trim() || 'Patient not named')} ·
       Assessed by ${esc(state.clinician.clinicianName || '—')}
     </p>
 

@@ -87,7 +87,8 @@ CREATE TABLE medical_operation_note.patient (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     deleted_at TIMESTAMPTZ DEFAULT NULL,
 
-    name VARCHAR(255) NOT NULL,
+    given_name VARCHAR(255) NOT NULL DEFAULT '',
+    family_name VARCHAR(255) NOT NULL,
     birth_date DATE NOT NULL,
     sex VARCHAR(20) NOT NULL DEFAULT '' CHECK (sex IN ('female', 'male', 'intersex', 'unknown', '')),
     email TEXT,
@@ -118,8 +119,10 @@ COMMENT ON COLUMN medical_operation_note.patient.updated_at IS
     'Timestamp when the record was updated most-recently.';
 COMMENT ON COLUMN medical_operation_note.patient.deleted_at IS
     'Timestamp when the record was deleted a.k.a. soft-removed.';
-COMMENT ON COLUMN medical_operation_note.patient.name IS
-    'Full patient name as recorded on the wristband.';
+COMMENT ON COLUMN medical_operation_note.patient.given_name IS
+    'Given name or names. Blank if not recorded, or if the person has only one name.';
+COMMENT ON COLUMN medical_operation_note.patient.family_name IS
+    'Family name, or the whole name if the person has only one name.';
 COMMENT ON COLUMN medical_operation_note.patient.birth_date IS
     'Date of birth.';
 COMMENT ON COLUMN medical_operation_note.patient.sex IS
@@ -149,7 +152,7 @@ COMMENT ON COLUMN medical_operation_note.patient.allergies_summary IS
 
 CREATE INDEX patient_name_trgm_idx
     ON medical_operation_note.patient
-    USING GIN (name gin_trgm_ops);
+    USING GIN ((given_name || ' ' || family_name) gin_trgm_ops);
 
 -- ========================================================================
 -- END 02_create_table_patient.sql

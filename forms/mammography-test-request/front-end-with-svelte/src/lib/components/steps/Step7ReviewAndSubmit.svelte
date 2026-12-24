@@ -15,7 +15,7 @@
   <dl class="mt-2 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
     <div>
       <dt class="font-medium text-base-content/70">Patient</dt>
-      <dd>{d.patient.firstName} {d.patient.lastName}</dd>
+      <dd>{d.patient.givenName} {d.patient.familyName}</dd>
     </div>
     <div>
       <dt class="font-medium text-base-content/70">Exam type</dt>

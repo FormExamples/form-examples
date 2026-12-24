@@ -799,7 +799,7 @@ function submitForm() {
 function startOver() {
   if (!confirm('Clear all answers and start a fresh application?')) return;
   clearState();
-  state = emptyCertificate();
+  state = emptyApplication();
   lastResult = null;
   const _rep = document.getElementById('report');
   if (_rep) _rep.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';

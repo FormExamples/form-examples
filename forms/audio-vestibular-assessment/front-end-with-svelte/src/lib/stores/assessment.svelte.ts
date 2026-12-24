@@ -24,8 +24,8 @@ function emptyDhiAnswers(): DizzinessHandicapInventory {
 export function createDefaultAssessment(): AssessmentData {
   return {
     demographics: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       sex: '',
       assessmentDate: ''

@@ -6,8 +6,8 @@
 <updated_at>2026-04-09T10:00:00Z</updated_at>
 <deleted_at>2026-04-09T10:00:00Z</deleted_at>
 <title>Mr</title>
-<surname>Example</surname>
-<forenames>Example</forenames>
+<family_name>Doe</family_name>
+<given_name>Jane</given_name>
 <name>Example</name>
 <birth_date>2026-01-15</birth_date>
 <sex>female</sex>

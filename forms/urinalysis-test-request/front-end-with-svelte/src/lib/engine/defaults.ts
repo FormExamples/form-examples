@@ -18,8 +18,8 @@ export function createDefaultRequest(): UrinalysisRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: ''
     },

@@ -378,8 +378,8 @@ function renderStep2() {
     description: 'Patient demographics and anthropometry (height and weight drive predicted values).'
   });
   card.appendChild(grid('two-col', [
-    textInput({ label: 'First name', section: 'patient', field: 'firstName', required: true }),
-    textInput({ label: 'Last name', section: 'patient', field: 'lastName', required: true })
+    textInput({ label: 'Given name', section: 'patient', field: 'givenName', required: true }),
+    textInput({ label: 'Family name', section: 'patient', field: 'familyName', required: true })
   ]));
   card.appendChild(grid('two-col', [
     textInput({ label: 'Date of birth', section: 'patient', field: 'dateOfBirth', type: 'date' }),
@@ -512,7 +512,7 @@ const TRACKED_FIELDS = [
   ['clinician', 'clinicianName'], ['clinician', 'clinicianRole'],
   ['clinician', 'referralDate'],
   // 2 Patient
-  ['patient', 'firstName'], ['patient', 'lastName'],
+  ['patient', 'givenName'], ['patient', 'familyName'],
   ['patient', 'dateOfBirth'], ['patient', 'nhsNumber'],
   ['patient', 'heightCm'], ['patient', 'weightKg'],
   // 3 Request

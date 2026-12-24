@@ -12,8 +12,8 @@
       "description": "Healthy pregnancy with a single prior caesarean as the only factor: cumulative risk score 1 — Low risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -111,8 +111,8 @@
       "description": "History of gestational diabetes plus a thyroid disorder: cumulative risk score 4 — Moderate risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -223,8 +223,8 @@
       "description": "Prior pre-eclampsia, chronic hypertension, raised blood pressure this visit, plus new visual disturbance and severe headache: cumulative risk score 13 — Very high risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -365,8 +365,8 @@
       "description": "A booking visit with one minor factor (previous cesarean section, 1 point), but blood pressure and the Edinburgh score are not recorded — expect the score and level withheld, not low.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },

@@ -3,7 +3,7 @@
   id: "00000000-0000-4000-8000-00000002d9b9"
   deletedAt: null
   title: "Test title"
-  givenNames: "Test givenNames"
+  givenName: "Test givenName"
   familyName: "Test familyName"
   birthDate: "1990-01-01"
   email: "test.patient@example.com"

@@ -50,8 +50,8 @@ function suitable(): AssessmentData {
   answerScreening(d);
   d.demographics = {
     ...d.demographics,
-    firstName: 'Olivia',
-    lastName: 'Bennett',
+    givenName: 'Olivia',
+    familyName: 'Bennett',
     dateOfBirth: '1990-03-14',
     sex: 'female',
     weight: 68,
@@ -122,8 +122,8 @@ function conditional(): AssessmentData {
   answerScreening(d);
   d.demographics = {
     ...d.demographics,
-    firstName: 'Marcus',
-    lastName: 'Chen',
+    givenName: 'Marcus',
+    familyName: 'Chen',
     dateOfBirth: '1962-07-22',
     sex: 'male',
     weight: 88,
@@ -201,8 +201,8 @@ function highRisk(): AssessmentData {
   answerScreening(d);
   d.demographics = {
     ...d.demographics,
-    firstName: 'Sofia',
-    lastName: 'Rossi',
+    givenName: 'Sofia',
+    familyName: 'Rossi',
     dateOfBirth: '1958-11-05',
     sex: 'female',
     weight: 74,
@@ -284,8 +284,8 @@ function unsuitable(): AssessmentData {
   answerScreening(d);
   d.demographics = {
     ...d.demographics,
-    firstName: 'James',
-    lastName: 'Okafor',
+    givenName: 'James',
+    familyName: 'Okafor',
     dateOfBirth: '1949-02-18',
     sex: 'male',
     weight: 80,

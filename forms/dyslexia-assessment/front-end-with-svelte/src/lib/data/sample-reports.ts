@@ -26,8 +26,8 @@ function noDyslexia(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Jane',
-    lastName: 'Smith',
+    givenName: 'Jane',
+    familyName: 'Smith',
     dateOfBirth: '2013-04-12',
     sex: 'female',
     ageYears: 13,
@@ -65,8 +65,8 @@ function mildDyslexia(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '2014-09-30',
     sex: 'female',
     ageYears: 11,
@@ -110,8 +110,8 @@ function moderateDyslexia(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '2015-01-22',
     sex: 'female',
     ageYears: 10,
@@ -166,8 +166,8 @@ function severeDyslexia(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '2016-11-03',
     sex: 'male',
     ageYears: 9,

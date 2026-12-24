@@ -23,8 +23,8 @@ function routineRequest(): UltrasoundRequest {
   d.clinician.requesterContact = 'sarah.owen@nhs.net · 01865 000000';
   d.clinician.siteName = 'Headington Medical Practice';
   d.clinician.referralDate = '2026-06-10';
-  d.patient.firstName = 'Margaret';
-  d.patient.lastName = 'Hughes';
+  d.patient.givenName = 'Margaret';
+  d.patient.familyName = 'Hughes';
   d.patient.dateOfBirth = '1958-03-14';
   d.patient.nhsNumber = '485 777 3456';
   d.patient.bodyMassIndex = 27;
@@ -54,8 +54,8 @@ function urgentDvtRequest(): UltrasoundRequest {
   d.clinician.requesterContact = 'ward bleep 2210';
   d.clinician.siteName = 'Selly Oak General';
   d.clinician.referralDate = '2026-06-12';
-  d.patient.firstName = 'Derek';
-  d.patient.lastName = 'Mensah';
+  d.patient.givenName = 'Derek';
+  d.patient.familyName = 'Mensah';
   d.patient.dateOfBirth = '1949-11-02';
   d.patient.nhsNumber = '402 118 9921';
   d.patient.bodyMassIndex = 29;
@@ -84,8 +84,8 @@ function emergencyTorsionRequest(): UltrasoundRequest {
   d.clinician.requesterContact = 'ED bleep 1234';
   d.clinician.siteName = 'City General ED';
   d.clinician.referralDate = '2026-06-13';
-  d.patient.firstName = 'Anthony';
-  d.patient.lastName = 'Brooks';
+  d.patient.givenName = 'Anthony';
+  d.patient.familyName = 'Brooks';
   d.patient.dateOfBirth = '2006-07-21';
   d.patient.nhsNumber = '309 552 0148';
   d.patient.bodyMassIndex = 23;
@@ -114,8 +114,8 @@ function redirectAbdomenRequest(): UltrasoundRequest {
   d.clinician.requesterContact = 'helen.shaw@nhs.net';
   d.clinician.siteName = 'Northgate Surgery';
   d.clinician.referralDate = '2026-06-14';
-  d.patient.firstName = 'Janet';
-  d.patient.lastName = 'Okafor';
+  d.patient.givenName = 'Janet';
+  d.patient.familyName = 'Okafor';
   d.patient.dateOfBirth = '1971-02-09';
   d.patient.nhsNumber = '512 660 7788';
   d.patient.bodyMassIndex = 38;

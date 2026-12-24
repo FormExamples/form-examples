@@ -13,8 +13,8 @@
       "state": {
         "patientRegistration": {
           "hospitalRegistrationNumber": "",
-          "surname": "Adeyemi",
-          "firstName": "Femi",
+          "familyName": "Adeyemi",
+          "givenName": "Femi",
           "dateOfBirth": "1980-04-01",
           "age": null,
           "ageCategory": "",
@@ -189,8 +189,8 @@
       "state": {
         "patientRegistration": {
           "hospitalRegistrationNumber": "",
-          "surname": "Marsh",
-          "firstName": "Ian",
+          "familyName": "Marsh",
+          "givenName": "Ian",
           "dateOfBirth": "1965-07-20",
           "age": null,
           "ageCategory": "",
@@ -402,8 +402,8 @@
       "state": {
         "patientRegistration": {
           "hospitalRegistrationNumber": "",
-          "surname": "Okafor",
-          "firstName": "",
+          "familyName": "Okafor",
+          "givenName": "",
           "dateOfBirth": "1990-02-10",
           "age": null,
           "ageCategory": "",
@@ -578,7 +578,7 @@
               {
                 "id": "PR-02",
                 "section": "patientRegistration",
-                "description": "Patient first name (given name) is required."
+                "description": "Patient given name is required."
               },
               {
                 "id": "PR-03",
@@ -764,7 +764,7 @@
           {
             "id": "PR-02",
             "section": "patientRegistration",
-            "description": "Patient first name (given name) is required."
+            "description": "Patient given name is required."
           },
           {
             "id": "PR-03",

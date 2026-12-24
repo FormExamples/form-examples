@@ -36,8 +36,10 @@ pub struct CardiologyRequest {
     // Patient identification
     /// United Kingdom NHS number.
     pub nhs_number: String,
-    /// Patient name.
-    pub patient_name: String,
+    /// Patient given name.
+    pub given_name: String,
+    /// Patient family name.
+    pub family_name: String,
     /// Patient date of birth (ISO-8601 date, or empty).
     pub date_of_birth: String,
 

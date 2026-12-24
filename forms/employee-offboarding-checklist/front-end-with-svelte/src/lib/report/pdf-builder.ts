@@ -57,7 +57,7 @@ export function buildPdfDocument(
           widths: ['*', '*'],
           body: [
             [
-              field('Name', `${emp.firstName} ${emp.lastName}`),
+              field('Name', `${emp.givenName} ${emp.familyName}`),
               field('Employee ID', emp.employeeId || 'N/A')
             ],
             [

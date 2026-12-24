@@ -8,8 +8,8 @@ function emptyAssessment() {
   return {
     patientRegistration: {
       hospitalRegistrationNumber: '',
-      surname: '',
-      firstName: '',
+      familyName: '',
+      givenName: '',
       sex: '',
       dateOfBirth: '',
       age: null,

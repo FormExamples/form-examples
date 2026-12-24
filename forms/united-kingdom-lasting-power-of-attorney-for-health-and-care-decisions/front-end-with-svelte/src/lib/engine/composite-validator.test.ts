@@ -14,7 +14,7 @@ function makeReadyToRegister(): LpaApplication {
 
   app.donor = {
     title: 'Mr',
-    givenNames: 'Aled',
+    givenName: 'Aled',
     familyName: 'Pritchard',
     otherNamesUsed: '',
     birthDate: '1955-04-12',
@@ -33,7 +33,7 @@ function makeReadyToRegister(): LpaApplication {
   app.attorneys = [
     {
       ...emptyAttorney(),
-      givenNames: 'Bronwen',
+      givenName: 'Bronwen',
       familyName: 'Pritchard',
       birthDate: '1990-08-21',
       postalAddressAsFullText: '2 Cathedral Road, Cardiff',
@@ -46,7 +46,7 @@ function makeReadyToRegister(): LpaApplication {
 
   app.certificateProvider = {
     ...emptyCertificateProvider(),
-    givenNames: 'Catrin',
+    givenName: 'Catrin',
     familyName: 'Davies',
     postalAddressAsFullText: '10 Park Place, Cardiff',
     countryAsIso31661Alpha2: 'GB',

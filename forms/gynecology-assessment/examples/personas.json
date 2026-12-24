@@ -12,8 +12,8 @@
       "description": "Regular cycle, light flow, and mild period pain only: 1 + 0 + 0 + 0 + 0 + 0 = 1 of 18, Minimal.",
       "state": {
         "demographics": {
-          "firstName": "Aisha",
-          "lastName": "Bello",
+          "givenName": "Aisha",
+          "familyName": "Bello",
           "dateOfBirth": "1998-04-12",
           "sex": "female",
           "menopausalStatus": "pre-menopausal"
@@ -103,8 +103,8 @@
       "description": "Heavy, painful periods with some spotting, worsening: pain 3 + flow 3 + pelvic pain 2 + abnormal bleeding 1 = 9 of 18, Moderate.",
       "state": {
         "demographics": {
-          "firstName": "Grace",
-          "lastName": "Muthoni",
+          "givenName": "Grace",
+          "familyName": "Muthoni",
           "dateOfBirth": "1990-09-22",
           "sex": "female",
           "menopausalStatus": "pre-menopausal"
@@ -225,8 +225,8 @@
       "description": "Severe multi-domain symptoms with known fibroids: 3 + 3 + 3 + 3 + 2 + 1 = 15 of 18, Severe.",
       "state": {
         "demographics": {
-          "firstName": "Fatima",
-          "lastName": "Yusuf",
+          "givenName": "Fatima",
+          "familyName": "Yusuf",
           "dateOfBirth": "1978-01-30",
           "sex": "female",
           "menopausalStatus": "peri-menopausal"
@@ -389,8 +389,8 @@
       "description": "Partly answered: only period pain (1) and flow (light) recorded. 1 point so far would be Minimal, so the band is withheld.",
       "state": {
         "demographics": {
-          "firstName": "Aisha",
-          "lastName": "Bello",
+          "givenName": "Aisha",
+          "familyName": "Bello",
           "dateOfBirth": "1998-04-12",
           "sex": "female",
           "menopausalStatus": "pre-menopausal"
@@ -492,8 +492,8 @@
       "description": "Post-menopausal, so period pain and flow are not needed. Abnormal bleeding 3 and pelvic pain 1 with discharge and urinary blank: at least 4, at least Mild; the bleeding flags are raised at once.",
       "state": {
         "demographics": {
-          "firstName": "Aisha",
-          "lastName": "Bello",
+          "givenName": "Aisha",
+          "familyName": "Bello",
           "dateOfBirth": "1998-04-12",
           "sex": "female",
           "menopausalStatus": "post-menopausal"

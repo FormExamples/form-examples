@@ -53,8 +53,8 @@
         message: 'Receiving clinician name is required.'
       });
     }
-    if (d.patientDemographics.lastName.trim() === '') {
-      found.push({ id: 'lastName', message: 'Patient last name is required.' });
+    if (d.patientDemographics.familyName.trim() === '') {
+      found.push({ id: 'familyName', message: 'Patient family name is required.' });
     }
     if (d.situation.reasonForTransfer.trim() === '') {
       found.push({ id: 'reasonForTransfer', message: 'Reason for transfer is required.' });

@@ -24,11 +24,15 @@
   {#if d.patientInvolved === 'yes'}
     <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
       <TextInput
-        label="Patient First Name"
-        name="patientFirstName"
-        bind:value={d.patientFirstName}
+        label="Patient Given Name"
+        name="patientGivenName"
+        bind:value={d.patientGivenName}
       />
-      <TextInput label="Patient Last Name" name="patientLastName" bind:value={d.patientLastName} />
+      <TextInput
+        label="Patient Family Name"
+        name="patientFamilyName"
+        bind:value={d.patientFamilyName}
+      />
     </div>
     <TextInput label="NHS Number" name="patientNhsNumber" bind:value={d.patientNhsNumber} />
     <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">

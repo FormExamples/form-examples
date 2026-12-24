@@ -17,7 +17,8 @@ fn create_routine_referral() -> CardiologyRequest {
         requester_contact: "sarah.owen@nhs.net".to_string(),
         referral_date: "2026-06-10".to_string(),
         nhs_number: "485 777 3456".to_string(),
-        patient_name: "Margaret Hughes".to_string(),
+        given_name: "Margaret".to_string(),
+        family_name: "Hughes".to_string(),
         date_of_birth: "1958-03-14".to_string(),
         status: "submitted".to_string(),
         site_name: "Headington Medical Practice".to_string(),
@@ -57,7 +58,8 @@ fn create_routine_referral() -> CardiologyRequest {
 /// An urgent referral: new-onset heart failure with elevated BNP, NYHA III.
 fn create_heart_failure_referral() -> CardiologyRequest {
     CardiologyRequest {
-        patient_name: "Derek Mensah".to_string(),
+        given_name: "Derek".to_string(),
+        family_name: "Mensah".to_string(),
         requested_service: "heart-failure".to_string(),
         referral_reason: "heart-failure-symptoms".to_string(),
         clinical_question: "New breathlessness with raised BNP — assess for heart failure."
@@ -78,7 +80,8 @@ fn create_heart_failure_referral() -> CardiologyRequest {
 /// An emergency referral: suspected ACS with elevated troponin.
 fn create_acs_referral() -> CardiologyRequest {
     CardiologyRequest {
-        patient_name: "Anthony Brooks".to_string(),
+        given_name: "Anthony".to_string(),
+        family_name: "Brooks".to_string(),
         requested_service: "general-cardiology".to_string(),
         referral_reason: "chest-pain".to_string(),
         clinical_question: "Central crushing chest pain with rising troponin — review urgently."

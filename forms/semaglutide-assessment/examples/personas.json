@@ -12,8 +12,8 @@
       "description": "BMI 32.9 for weight management, no contraindications on screening: Eligible for semaglutide therapy.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dob": "",
           "sex": "female"
         },
@@ -116,8 +116,8 @@
       "description": "BMI 34.7 with a history of gallstones (relative contraindication): Conditional — proceed with clinician review and monitoring.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dob": "",
           "sex": "female"
         },
@@ -234,8 +234,8 @@
       "description": "Personal history of medullary thyroid carcinoma (absolute contraindication): Ineligible for semaglutide.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dob": "",
           "sex": "male"
         },
@@ -345,8 +345,8 @@
       "description": "Weight management with BMI 28.4 and no comorbidity recorded, and the medullary thyroid carcinoma and MEN2 questions left blank — expect at best conditional, not eligible.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dob": "",
           "sex": "female"
         },

@@ -20,8 +20,8 @@ export type IndependenceLevel =
   | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   height: string;

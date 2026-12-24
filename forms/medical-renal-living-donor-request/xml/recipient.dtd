@@ -1,11 +1,11 @@
-<!ELEMENT recipient (id,created_at,updated_at,deleted_at,family_name,given_names,previous_name,birth_date,sex,national_health_identifier,medical_record_number,email,phone,postal_address_as_full_text,country_as_iso_3166_1_alpha_2,postcode)>
+<!ELEMENT recipient (id,created_at,updated_at,deleted_at,family_name,given_name,previous_name,birth_date,sex,national_health_identifier,medical_record_number,email,phone,postal_address_as_full_text,country_as_iso_3166_1_alpha_2,postcode)>
 <!ATTLIST recipient xmlns CDATA #FIXED "https://formexamples.github.io/medical-renal-living-donor-request/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
 <!ELEMENT updated_at (#PCDATA)>
 <!ELEMENT deleted_at (#PCDATA)>
 <!ELEMENT family_name (#PCDATA)>
-<!ELEMENT given_names (#PCDATA)>
+<!ELEMENT given_name (#PCDATA)>
 <!ELEMENT previous_name (#PCDATA)>
 <!ELEMENT birth_date (#PCDATA)>
 <!ELEMENT sex (#PCDATA)>

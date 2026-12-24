@@ -12,8 +12,8 @@
       "description": "Preserved eGFR 95 with normal albuminuria (ACR 1.5): KDIGO G1 A1 — low composite risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "ethnicity": "",
@@ -175,8 +175,8 @@
       "description": "Moderately reduced eGFR 50 with moderate albuminuria (ACR 12): KDIGO G3a A2 — high composite risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "ethnicity": "",
@@ -345,8 +345,8 @@
       "description": "Severely reduced eGFR 22 with severe albuminuria (ACR 45): KDIGO G4 A3 — very high composite risk, nephrology referral.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "ethnicity": "",

@@ -25,8 +25,8 @@
     <Field label="Family name" inputId="recipient-familyName">
       <TextInput id="recipient-familyName" label="Family name" bind:value={d.familyName} />
     </Field>
-    <Field label="Given names" inputId="recipient-givenNames">
-      <TextInput id="recipient-givenNames" label="Given names" bind:value={d.givenNames} />
+    <Field label="Given names" inputId="recipient-givenName">
+      <TextInput id="recipient-givenName" label="Given names" bind:value={d.givenName} />
     </Field>
   </div>
 

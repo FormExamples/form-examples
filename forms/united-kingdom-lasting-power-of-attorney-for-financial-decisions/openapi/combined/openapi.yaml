@@ -4656,11 +4656,11 @@ components:
         contactEmail:
           type: string
           description: Contact email address used by the OPG to reach the recipient.
-        otherFirstNames:
+        otherGivenName:
           type: string
           description: First names of the "other" recipient when recipient_kind is "other" and the recipient
             is not represented by a person row (e.g. a one-off named contact at a solicitors' firm).
-        otherLastName:
+        otherFamilyName:
           type: string
           description: Last name of the "other" recipient when recipient_kind is "other".
         otherAddressLine1:
@@ -4687,8 +4687,8 @@ components:
       - prefersWelsh
       - contactPhone
       - contactEmail
-      - otherFirstNames
-      - otherLastName
+      - otherGivenName
+      - otherFamilyName
       - otherAddressLine1
       - otherAddressLine2
       - otherAddressLine3
@@ -5024,10 +5024,10 @@ components:
         title:
           type: string
           description: Honorific title such as Mr, Mrs, Ms, Mx, Dr.
-        firstNames:
+        givenName:
           type: string
           description: First name(s) including any middle names, as written on the LP1F deed.
-        lastName:
+        familyName:
           type: string
           description: Last name (surname / family name) as written on the LP1F deed.
         otherNames:
@@ -5073,8 +5073,8 @@ components:
       - createdAt
       - updatedAt
       - title
-      - firstNames
-      - lastName
+      - givenName
+      - familyName
       - otherNames
       - email
       - phone

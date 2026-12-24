@@ -42,11 +42,11 @@
     if (d.clinician.clinicianName.trim() === '') {
       found.push({ id: 'clinicianName', message: 'Clinician name is required.' });
     }
-    if (d.patient.firstName.trim() === '') {
-      found.push({ id: 'firstName', message: 'Patient first name is required.' });
+    if (d.patient.givenName.trim() === '') {
+      found.push({ id: 'givenName', message: 'Patient given name is required.' });
     }
-    if (d.patient.lastName.trim() === '') {
-      found.push({ id: 'lastName', message: 'Patient last name is required.' });
+    if (d.patient.familyName.trim() === '') {
+      found.push({ id: 'familyName', message: 'Patient family name is required.' });
     }
     if (d.study.studyType === '') {
       found.push({ id: 'studyType', message: 'Requested study type is required.' });

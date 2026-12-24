@@ -24,7 +24,7 @@ function section(title: string, lines: string[]): PdfNode[] {
 function donorBlock(app: LpaApplication): string[] {
   const d = app.donor;
   return [
-    `${d.title} ${d.givenNames} ${d.familyName}`.trim(),
+    `${d.title} ${d.givenName} ${d.familyName}`.trim(),
     d.otherNamesUsed ? `Also known as: ${d.otherNamesUsed}` : '',
     `DOB: ${d.birthDate || '—'}`,
     `Address: ${d.postalAddressAsFullText}`,
@@ -38,7 +38,7 @@ function attorneyBlock(app: LpaApplication): string[] {
   if (app.attorneys.length === 0) return ['None named.'];
   return app.attorneys.map(
     (a, i) =>
-      `${i + 1}. ${a.givenNames} ${a.familyName} (DOB ${a.birthDate || '—'}) — ${a.relationshipToDonor || 'relationship not stated'}`
+      `${i + 1}. ${a.givenName} ${a.familyName} (DOB ${a.birthDate || '—'}) — ${a.relationshipToDonor || 'relationship not stated'}`
   );
 }
 
@@ -46,7 +46,7 @@ function replacementBlock(app: LpaApplication): string[] {
   if (app.replacementAttorneys.length === 0) return ['None named.'];
   return app.replacementAttorneys.map(
     (a, i) =>
-      `${i + 1}. ${a.givenNames} ${a.familyName} — trigger: ${a.replacementTrigger || 'unspecified'}`
+      `${i + 1}. ${a.givenName} ${a.familyName} — trigger: ${a.replacementTrigger || 'unspecified'}`
   );
 }
 
@@ -54,7 +54,7 @@ function certificateProviderBlock(app: LpaApplication): string[] {
   const cp = app.certificateProvider;
   if (!cp) return ['Not yet nominated.'];
   return [
-    `${cp.givenNames} ${cp.familyName}`,
+    `${cp.givenName} ${cp.familyName}`,
     `Route: ${cp.route || '—'}`,
     cp.route === 'skill-based'
       ? `Profession: ${cp.profession} (reg ${cp.professionRegistrationNumber || '—'})`
@@ -125,7 +125,7 @@ export function buildPdfDoc(app: LpaApplication, validity: LpaValidityResult) {
   return {
     info: {
       title: 'LP1H — Lasting Power of Attorney for Health and Welfare',
-      subject: `LPA for ${app.donor.givenNames} ${app.donor.familyName}`.trim(),
+      subject: `LPA for ${app.donor.givenName} ${app.donor.familyName}`.trim(),
       author: 'LP1H digital form'
     },
     content: [
@@ -156,7 +156,7 @@ export function buildPdfDoc(app: LpaApplication, validity: LpaValidityResult) {
         `People to notify (s.6) — ${app.peopleToNotify.length} named`,
         app.peopleToNotify.map(
           (p, i) =>
-            `${i + 1}. ${p.givenNames} ${p.familyName} (${p.relationshipToDonor || 'relationship not stated'})`
+            `${i + 1}. ${p.givenName} ${p.familyName} (${p.relationshipToDonor || 'relationship not stated'})`
         )
       ),
       ...section('Certificate provider (s.10)', certificateProviderBlock(app)),

@@ -29,11 +29,14 @@
     const current = id;
     if (resultStore.id !== current) {
       const sample = sampleReports.find((r) => r.id === current);
+      // A sample row shows the name as one text: the given name, then the family name.
+      const [givenName = '', ...rest] = (sample?.patientName ?? '').split(' ');
       resultStore.loadForId(
         current,
         sample
           ? {
-              patientName: sample.patientName,
+              patientGivenName: givenName,
+              patientFamilyName: rest.join(' '),
               consultationType: sample.consultationType,
               responseStatus: sample.responseStatus,
               respondedDate: sample.respondedDate
@@ -54,8 +57,8 @@
     if (d.responseStatus === '') {
       found.push({ id: 'responseStatus', message: 'Response status is required.' });
     }
-    if (d.patientName.trim() === '') {
-      found.push({ id: 'patientName', message: 'Patient name is required.' });
+    if (d.patientFamilyName.trim() === '') {
+      found.push({ id: 'patientFamilyName', message: 'Patient family name is required.' });
     }
     if (d.clinicalSummary.trim() === '') {
       found.push({ id: 'clinicalSummary', message: 'Clinical summary is required.' });

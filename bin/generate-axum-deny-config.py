@@ -22,6 +22,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -100,6 +101,21 @@ def target_forms(slugs: list[str]) -> list[str]:
     )
 
 
+def policy(manifest: Path) -> str:
+    """The shared policy; a published crate also gets leave for its own licence."""
+    text = manifest.read_text()
+    if "\npublish = false\n" in text:
+        return DENY_TOML
+    name = re.search(r'^name = "(.+?)"', text, re.M).group(1)
+    threshold = "confidence-threshold = 0.8\n"
+    return DENY_TOML.replace(
+        threshold,
+        threshold
+        + "# This crate is published, so its own licence is checked too.\n"
+        + f'exceptions = [{{ allow = ["CC-BY-SA-4.0"], crate = "{name}" }}]\n',
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("slugs", nargs="*")
@@ -115,17 +131,18 @@ def main() -> int:
         if not (axum_dir / "Cargo.toml").is_file():
             continue
         deny_path = axum_dir / "deny.toml"
+        wanted = policy(axum_dir / "Cargo.toml")
         if args.check:
             if not deny_path.is_file():
                 print(f"missing: {deny_path}")
                 missing += 1
-            elif deny_path.read_text() != DENY_TOML:
+            elif deny_path.read_text() != wanted:
                 print(f"drift: {deny_path}")
                 drift += 1
             else:
                 present += 1
         else:
-            deny_path.write_text(DENY_TOML)
+            deny_path.write_text(wanted)
 
     if args.check:
         total = present + missing + drift

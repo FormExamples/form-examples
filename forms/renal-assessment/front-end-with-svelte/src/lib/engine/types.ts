@@ -14,8 +14,8 @@ export type GfrCategory = 'G1' | 'G2' | 'G3a' | 'G3b' | 'G4' | 'G5' | '';
 export type AlbuminuriaCategory = 'A1' | 'A2' | 'A3' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   ethnicity: string;

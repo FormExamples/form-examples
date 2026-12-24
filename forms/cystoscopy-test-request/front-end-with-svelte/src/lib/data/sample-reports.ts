@@ -27,8 +27,8 @@ function routineRequest(): CystoscopyRequest {
     referralDate: '2026-06-10'
   };
   r.patient = {
-    firstName: 'Margaret',
-    lastName: 'Hughes',
+    givenName: 'Margaret',
+    familyName: 'Hughes',
     dateOfBirth: '1972-03-14',
     age: 54,
     nhsNumber: '485 777 3456'
@@ -67,8 +67,8 @@ function twoWeekWaitRequest(): CystoscopyRequest {
     referralDate: '2026-06-12'
   };
   r.patient = {
-    firstName: 'Derek',
-    lastName: 'Mensah',
+    givenName: 'Derek',
+    familyName: 'Mensah',
     dateOfBirth: '1958-11-02',
     age: 68,
     nhsNumber: '402 118 9921'
@@ -109,8 +109,8 @@ function highRiskRequest(): CystoscopyRequest {
     referralDate: '2026-06-13'
   };
   r.patient = {
-    firstName: 'Anthony',
-    lastName: 'Brooks',
+    givenName: 'Anthony',
+    familyName: 'Brooks',
     dateOfBirth: '1949-07-21',
     age: 76,
     nhsNumber: '309 552 0148'
@@ -154,8 +154,8 @@ function queryReferrerRequest(): CystoscopyRequest {
     referralDate: '2026-06-14'
   };
   r.patient = {
-    firstName: 'Frank',
-    lastName: 'Doyle',
+    givenName: 'Frank',
+    familyName: 'Doyle',
     dateOfBirth: '1955-01-30',
     age: 71,
     nhsNumber: '610 220 7788'

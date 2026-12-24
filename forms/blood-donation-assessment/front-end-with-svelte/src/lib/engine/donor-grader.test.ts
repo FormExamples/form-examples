@@ -12,8 +12,8 @@ import type { AssessmentData } from './types';
 function eligibleDonor(): AssessmentData {
   return {
     donorDemographics: {
-      firstName: 'John',
-      lastName: 'Smith',
+      givenName: 'John',
+      familyName: 'Smith',
       dateOfBirth: '1985-04-12',
       sex: 'male',
       weight: 80,

@@ -10,12 +10,21 @@
 <Fieldset legend="2. Patient Identification">
   <p class="hint">Identify the patient this response relates to.</p>
 
-  <Field label="Patient name" inputId="patientName" required>
+  <Field label="Given name" inputId="patientGivenName">
     <TextInput
-      id="patientName"
-      label="Patient name"
-      placeholder="e.g. Jane Smith"
-      bind:value={d.patientName}
+      id="patientGivenName"
+      label="Given name"
+      placeholder="e.g. Jane"
+      bind:value={d.patientGivenName}
+    />
+  </Field>
+
+  <Field label="Family name" inputId="patientFamilyName" required>
+    <TextInput
+      id="patientFamilyName"
+      label="Family name"
+      placeholder="e.g. Smith"
+      bind:value={d.patientFamilyName}
       required
     />
   </Field>

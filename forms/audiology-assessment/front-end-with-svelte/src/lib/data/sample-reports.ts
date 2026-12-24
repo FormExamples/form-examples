@@ -21,15 +21,15 @@ export interface DashboardRow {
 }
 
 function base(
-  firstName: string,
-  lastName: string,
+  givenName: string,
+  familyName: string,
   dob: string,
   sex: 'male' | 'female' | 'other',
   ptaRight: number,
   ptaLeft: number
 ): AssessmentData {
   const a = createDefaultAssessment();
-  a.demographics = { ...a.demographics, firstName, lastName, dateOfBirth: dob, sex };
+  a.demographics = { ...a.demographics, givenName, familyName, dateOfBirth: dob, sex };
   a.audiometricResults = {
     ...a.audiometricResults,
     pureToneAverageRight: ptaRight,

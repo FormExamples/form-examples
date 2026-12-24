@@ -20,8 +20,8 @@
 
 /**
  * @typedef {Object} Demographics
- * @property {string} childFirstName
- * @property {string} childLastName
+ * @property {string} childGivenName
+ * @property {string} childFamilyName
  * @property {string} dateOfBirth
  * @property {Sex} sex
  * @property {number | null} weight
@@ -183,8 +183,8 @@
 function emptyAssessment() {
   return {
     demographics: {
-      childFirstName: '',
-      childLastName: '',
+      childGivenName: '',
+      childFamilyName: '',
       dateOfBirth: '',
       sex: '',
       weight: null,

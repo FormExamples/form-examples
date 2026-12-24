@@ -8,8 +8,8 @@
       "description": "Education worker (non-healthcare) with a complete childhood schedule, COVID-19 primary course plus booster, current-season flu vaccine, no travel, no contraindications, OH clearance granted. No rule fires; occupationalComplete is true by virtue of the non-healthcare occupation. Expect complianceStatus 'fully-immunised', overallRisk 'low', all four completeness signals true, no fired rules, no flags, no missing vaccinations.",
       "state": {
         "demographics": {
-          "firstName": "Priya",
-          "lastName": "Chandrasekaran",
+          "givenName": "Priya",
+          "familyName": "Chandrasekaran",
           "dateOfBirth": "1989-04-12",
           "sex": "female",
           "weight": 61,
@@ -199,8 +199,8 @@
       "description": "Healthcare worker with a complete childhood schedule, Hep B course with adequate antibodies, chickenpox history, COVID primary course but no booster, current flu vaccine, BCG status unknown, rubella IgG negative on pre-employment serology, OH clearance pending, and a documented non-anaphylactic reaction to COVID dose 2. Four grade-2 rules fire in catalogue order (OCC-004, COV-003, SER-002, CMP-002); no grade-3/4 rule. All completeness signals are true (Hep B yes + antibody adequate + varicella history yes satisfies the healthcare occupational check). Expect complianceStatus 'partially-immunised' (via the grade-2 branch), overallRisk 'moderate', exactly one medium flag (FLAG-COVIDADV-001 - the rubella-negative serology has a rule but no flag), and an empty missingVaccinations list (rubella and BCG are not in the missing-vaccination derivation).",
       "state": {
         "demographics": {
-          "firstName": "Tomasz",
-          "lastName": "Wieczorek",
+          "givenName": "Tomasz",
+          "familyName": "Wieczorek",
           "dateOfBirth": "1996-11-03",
           "sex": "male",
           "weight": 78,
@@ -422,8 +422,8 @@
       "description": "Critical-highest healthcare worker: active needlestick exposure from a Hep B-positive source, Hep B course unknown with surface antibody negative, varicella non-immune (no vaccine, unknown history, IgG negative), BCG not received, no current flu vaccine (in a high-risk group as a healthcare worker), MMR dose 2 and polio booster unknown, prior anaphylaxis to an influenza vaccine, egg anaphylaxis, and OH clearance refused. Thirteen rules fire in catalogue order: CH-002, CH-006, OCC-001, OCC-003, OCC-004, FLU-001, FLU-002, FLU-003, CTX-002, SER-003, SER-004, CMP-001, CMP-003 (three at grade 4: OCC-001, CTX-002, CMP-001). liveVaccineContraindicated is 'no' and immunocompromised is 'no', so the contraindicated branch does NOT apply despite anaphylaxis; the grade-4 rules give complianceStatus 'non-compliant' and overallRisk 'critical'. childhoodComplete false, occupationalComplete false, covidComplete true, fluCurrent false. Six flags after the stable priority sort: high FLAG-EXPOSURE-001, FLAG-ANAPH-001, FLAG-EGG-001; medium FLAG-HEPB-001, FLAG-VZV-001, FLAG-OH-001. Five missing vaccinations: MMR dose 2, Polio booster, Hepatitis B course, Varicella vaccination / history, Current-season influenza vaccine.",
       "state": {
         "demographics": {
-          "firstName": "Deborah",
-          "lastName": "Okonkwo-Hale",
+          "givenName": "Deborah",
+          "familyName": "Okonkwo-Hale",
           "dateOfBirth": "1978-07-22",
           "sex": "female",
           "weight": 84,

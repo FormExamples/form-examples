@@ -224,5 +224,5 @@ export function priorityColor(value: string): string {
 
 /** Patient full name from the nested patient section. */
 export function patientName(r: GeneticTestRequest): string {
-  return `${r.patient.firstName} ${r.patient.lastName}`.trim();
+  return `${r.patient.givenName} ${r.patient.familyName}`.trim();
 }

@@ -43,8 +43,8 @@
     if (d.clinician.clinicianName.trim() === '') {
       found.push({ id: 'clinicianName', message: 'Requesting clinician is required.' });
     }
-    if (d.patient.lastName.trim() === '') {
-      found.push({ id: 'patientLastName', message: 'Patient last name is required.' });
+    if (d.patient.familyName.trim() === '') {
+      found.push({ id: 'patientFamilyName', message: 'Patient family name is required.' });
     }
     if (d.patient.nhsNumber.trim() === '') {
       found.push({ id: 'nhsNumber', message: 'NHS number is required.' });

@@ -48,8 +48,8 @@ function favourable(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Jane',
-    lastName: 'Smith',
+    givenName: 'Jane',
+    familyName: 'Smith',
     dateOfBirth: '1972-04-12',
     sex: 'female',
     weight: 65,
@@ -102,8 +102,8 @@ function acceptable(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1965-09-30',
     sex: 'female',
     weight: 72,
@@ -161,8 +161,8 @@ function cautious(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1958-01-22',
     sex: 'female',
     weight: 80,
@@ -225,8 +225,8 @@ function contraindicated(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Elizabeth',
-    lastName: 'Brown',
+    givenName: 'Elizabeth',
+    familyName: 'Brown',
     dateOfBirth: '1960-11-03',
     sex: 'female',
     weight: 68,

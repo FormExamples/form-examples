@@ -39,8 +39,8 @@
 
 /**
  * @typedef {Object} PatientDemographics
- * @property {string} firstName
- * @property {string} lastName
+ * @property {string} givenName
+ * @property {string} familyName
  * @property {string} dateOfBirth
  * @property {Sex} sex
  * @property {string} nhsNumber
@@ -196,8 +196,8 @@ function emptyAssessment() {
     requestingProvider: emptyProviderDetails(),
     receivingProvider: emptyProviderDetails(),
     patientDemographics: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       sex: '',
       nhsNumber: '',

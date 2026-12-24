@@ -17,7 +17,7 @@ Enable GitHub Dependabot .github/dependabot.yml for scheduled update PRs.
   change with a follow-up `GET` on each. Dependabot alerts are a
   prerequisite for automated security-fix PRs to actually fire, so both
   were enabled together even though the spec names only the second.
-  GitHub-specific: the Codeberg and GitLab mirrors have no equivalent
+  GitHub-specific: the Codefloe and GitLab mirrors have no equivalent
   concept and are out of scope.
 - **[`.github/dependabot.yml`](../../.github/dependabot.yml)**: already
   present (GitHub Actions, and the two npm projects — the documentation

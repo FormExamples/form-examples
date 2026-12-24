@@ -82,7 +82,8 @@ CREATE TABLE oncology_assessment.patient (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     deleted_at TIMESTAMPTZ DEFAULT NULL,
 
-    name VARCHAR(255) NOT NULL,
+    given_name VARCHAR(255) NOT NULL DEFAULT '',
+    family_name VARCHAR(255) NOT NULL,
     birth_date DATE NOT NULL,
     email TEXT,
     phone TEXT,
@@ -113,8 +114,10 @@ COMMENT ON COLUMN oncology_assessment.patient.updated_at IS
     'Timestamp when the record was updated most-recently.';
 COMMENT ON COLUMN oncology_assessment.patient.updated_at IS
     'Timestamp when the record was deleted a.k.a. soft-deleted.';
-COMMENT ON COLUMN oncology_assessment.patient.name IS
-    'Name.';
+COMMENT ON COLUMN oncology_assessment.patient.given_name IS
+    'Given name or names. Blank if not recorded, or if the person has only one name.';
+COMMENT ON COLUMN oncology_assessment.patient.family_name IS
+    'Family name, or the whole name if the person has only one name.';
 COMMENT ON COLUMN oncology_assessment.patient.birth_date IS
     'Birth date.';
 COMMENT ON COLUMN oncology_assessment.patient.email IS
@@ -143,7 +146,7 @@ COMMENT ON COLUMN oncology_assessment.patient.vo2_max IS
 CREATE INDEX patient_index_gto
     ON oncology_assessment.patient
     USING GIN ((
-        name
+        given_name || ' ' || family_name
     ) gin_trgm_ops);
 
 COMMENT ON COLUMN oncology_assessment.patient.deleted_at IS

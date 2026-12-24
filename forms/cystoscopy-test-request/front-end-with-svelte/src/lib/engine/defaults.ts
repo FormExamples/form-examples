@@ -20,8 +20,8 @@ export function createDefaultRequest(): CystoscopyRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       age: null,
       nhsNumber: ''

@@ -8,8 +8,8 @@ import type { AssessmentData } from './types';
 function createBlank(): AssessmentData {
   return {
     traineeDetails: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       traineeId: '',
       role: '',
       priorCertificationExpiry: '',
@@ -69,8 +69,8 @@ function createBlank(): AssessmentData {
 function createCompetentTrainee(): AssessmentData {
   const d = createBlank();
   d.traineeDetails = {
-    firstName: 'Alex',
-    lastName: 'Rivera',
+    givenName: 'Alex',
+    familyName: 'Rivera',
     traineeId: 'T-001',
     role: 'nurse',
     priorCertificationExpiry: '',

@@ -7,8 +7,8 @@ import { ecogShortLabel } from './utils';
 function createHealthyPatient(): AssessmentData {
   return {
     demographics: {
-      firstName: 'Jane',
-      lastName: 'Doe',
+      givenName: 'Jane',
+      familyName: 'Doe',
       dateOfBirth: '1965-06-15',
       sex: 'female',
       weight: 65,

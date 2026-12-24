@@ -81,7 +81,8 @@ export interface CardiologyResponse {
   respondedDate: string;
 
   // Patient identification (captured on the wizard; persisted to the patient table)
-  patientName: string;
+  patientGivenName: string;
+  patientFamilyName: string;
   patientNhsNumber: string;
   patientBirthDate: string;
 

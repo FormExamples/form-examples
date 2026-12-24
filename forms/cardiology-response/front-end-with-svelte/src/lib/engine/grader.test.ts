@@ -8,7 +8,8 @@ function createNoAbnormalityResponse(): CardiologyResponse {
   return {
     respondingClinician: 'Dr A Cardiologist',
     originatingRequestReference: 'REQ-2001',
-    patientName: 'Jane Patient',
+    patientGivenName: 'Jane',
+    patientFamilyName: 'Patient',
     patientNhsNumber: '943 476 5919',
     patientBirthDate: '1962-03-14',
     responseStatus: 'final',

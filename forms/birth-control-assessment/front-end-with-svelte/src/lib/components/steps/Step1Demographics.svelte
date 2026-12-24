@@ -23,8 +23,8 @@
 
 <Fieldset legend="Demographics" description="Basic patient information.">
   <div class="field-grid">
-    <TextInput label="First name" name="firstName" bind:value={d.firstName} />
-    <TextInput label="Last name" name="lastName" required bind:value={d.lastName} />
+    <TextInput label="Given name" name="givenName" bind:value={d.givenName} />
+    <TextInput label="Family name" name="familyName" required bind:value={d.familyName} />
   </div>
 
   <Field label="Date of birth" required inputId="dob">

@@ -9,7 +9,7 @@
       "state": {
         "donor": {
           "familyName": "Aldridge",
-          "givenNames": "Maria",
+          "givenName": "Maria",
           "previousName": "",
           "birthDate": "1975-06-02",
           "sex": "female",
@@ -20,7 +20,7 @@
         },
         "recipient": {
           "familyName": "Aldridge",
-          "givenNames": "Peter",
+          "givenName": "Peter",
           "previousName": "",
           "birthDate": "1972-11-20",
           "sex": "male",
@@ -112,7 +112,7 @@
       "state": {
         "donor": {
           "familyName": "Aldridge",
-          "givenNames": "Maria",
+          "givenName": "Maria",
           "previousName": "",
           "birthDate": "1975-06-02",
           "sex": "female",
@@ -123,7 +123,7 @@
         },
         "recipient": {
           "familyName": "Aldridge",
-          "givenNames": "Peter",
+          "givenName": "Peter",
           "previousName": "",
           "birthDate": "1972-11-20",
           "sex": "male",
@@ -215,7 +215,7 @@
       "state": {
         "donor": {
           "familyName": "Aldridge",
-          "givenNames": "Maria",
+          "givenName": "Maria",
           "previousName": "",
           "birthDate": "1975-06-02",
           "sex": "female",
@@ -226,7 +226,7 @@
         },
         "recipient": {
           "familyName": "",
-          "givenNames": "",
+          "givenName": "",
           "previousName": "",
           "birthDate": "",
           "sex": "",
@@ -316,7 +316,7 @@
       "state": {
         "donor": {
           "familyName": "Aldridge",
-          "givenNames": "Maria",
+          "givenName": "Maria",
           "previousName": "",
           "birthDate": "1975-06-02",
           "sex": "female",
@@ -327,7 +327,7 @@
         },
         "recipient": {
           "familyName": "Aldridge",
-          "givenNames": "Peter",
+          "givenName": "Peter",
           "previousName": "",
           "birthDate": "1972-11-20",
           "sex": "male",
@@ -432,7 +432,7 @@
       "state": {
         "donor": {
           "familyName": "Aldridge",
-          "givenNames": "Maria",
+          "givenName": "Maria",
           "previousName": "",
           "birthDate": "1975-06-02",
           "sex": "female",
@@ -443,7 +443,7 @@
         },
         "recipient": {
           "familyName": "Aldridge",
-          "givenNames": "Peter",
+          "givenName": "Peter",
           "previousName": "",
           "birthDate": "1972-11-20",
           "sex": "male",
@@ -548,7 +548,7 @@
       "state": {
         "donor": {
           "familyName": "Aldridge",
-          "givenNames": "Maria",
+          "givenName": "Maria",
           "previousName": "",
           "birthDate": "1975-06-02",
           "sex": "female",
@@ -559,7 +559,7 @@
         },
         "recipient": {
           "familyName": "Aldridge",
-          "givenNames": "Peter",
+          "givenName": "Peter",
           "previousName": "",
           "birthDate": "1972-11-20",
           "sex": "male",

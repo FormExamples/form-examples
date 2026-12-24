@@ -79,7 +79,7 @@ CREATE TABLE medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typ
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     family_name VARCHAR(255) NOT NULL,
-    given_names VARCHAR(255) NOT NULL DEFAULT '',
+    given_name VARCHAR(255) NOT NULL DEFAULT '',
     previous_name VARCHAR(255) NOT NULL DEFAULT '',
     birth_date DATE NOT NULL,
     sex VARCHAR(10) NOT NULL DEFAULT '' CHECK (sex IN ('female', 'male', 'other', 'unknown', '')),
@@ -109,7 +109,7 @@ COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hl
     'Timestamp when the record was deleted a.k.a. soft-removed.';
 COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typing_request.subject.family_name IS
     'Family name (surname).';
-COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typing_request.subject.given_names IS
+COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typing_request.subject.given_name IS
     'Given names (forenames).';
 COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typing_request.subject.previous_name IS
     'Previous name, if any; aids identity matching.';
@@ -135,7 +135,7 @@ COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hl
 CREATE INDEX subject_index_gto
     ON medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typing_request.subject
     USING GIN ((
-        family_name || ' ' || given_names
+        family_name || ' ' || given_name
     ) gin_trgm_ops);
 
 -- ========================================================================
@@ -233,7 +233,7 @@ CREATE TABLE medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typ
     copy_of_report_to VARCHAR(255) NOT NULL DEFAULT '',
     report_email TEXT,
     recipient_family_name VARCHAR(255) NOT NULL DEFAULT '',
-    recipient_given_names VARCHAR(255) NOT NULL DEFAULT '',
+    recipient_given_name VARCHAR(255) NOT NULL DEFAULT '',
     recipient_medical_record_number VARCHAR(40) NOT NULL DEFAULT '',
     recipient_birth_date DATE,
     relationship_to_recipient VARCHAR(100) NOT NULL DEFAULT '',
@@ -300,7 +300,7 @@ COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hl
     'Preferred email address for the report. Health data: use an authorized secure address only.';
 COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typing_request.hsct_hla_typing_request.recipient_family_name IS
     'When the sample is from a relative: the recipient''s family name.';
-COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typing_request.hsct_hla_typing_request.recipient_given_names IS
+COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typing_request.hsct_hla_typing_request.recipient_given_name IS
     'When the sample is from a relative: the recipient''s given names.';
 COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typing_request.hsct_hla_typing_request.recipient_medical_record_number IS
     'When the sample is from a relative: the recipient''s medical record number.';

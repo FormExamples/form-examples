@@ -219,7 +219,7 @@
       <div class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
         <div>
           <span class="font-medium text-base-content/70">Patient:</span>
-          {data.patient.givenNames}
+          {data.patient.givenName}
           {data.patient.familyName}
         </div>
         <div>

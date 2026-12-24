@@ -67,7 +67,10 @@ async function loadSvelteEngine(repoRoot, slug) {
       return { error: `${f}: ${String(e.message || e).split('\n')[0]}` };
     }
   }
-  return { ns, src, ...discover(ns) };
+  process.emit('engine-imported', 'svelte');
+  const found = discover(ns);
+  process.emit('engine-loaded', 'svelte');
+  return { ns, src, ...found };
 }
 
 module.exports = { loadSvelteEngine };

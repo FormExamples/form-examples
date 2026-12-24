@@ -31,10 +31,10 @@
     <div class="mt-4 space-y-3">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <Field label="Recipient first names">
-          <TextInput bind:value={recipient.otherFirstNames} />
+          <TextInput bind:value={recipient.otherGivenName} />
         </Field>
         <Field label="Recipient last name">
-          <TextInput bind:value={recipient.otherLastName} />
+          <TextInput bind:value={recipient.otherFamilyName} />
         </Field>
       </div>
       <Field label="Company / firm (optional)">

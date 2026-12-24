@@ -21,8 +21,8 @@ The Casualty Card Form consists of 14 sequential steps. This document specifies 
 
 | Field             | Type     | Validation                         | Default |
 |-------------------|----------|------------------------------------|---------|
-| firstName         | string   | Required, max 100 chars            | `''`    |
-| lastName          | string   | Required, max 100 chars            | `''`    |
+| givenName         | string   | Required, max 100 chars            | `''`    |
+| familyName          | string   | Required, max 100 chars            | `''`    |
 | dateOfBirth       | string   | Required, ISO date format (YYYY-MM-DD) | `''`    |
 | sex               | string   | Required, one of: male, female, other, unknown | `''`    |
 | nhsNumber         | string   | Optional, 10 digits (with spaces: 3-3-4 format) | `''`    |

@@ -87,8 +87,8 @@ CREATE TABLE united_kingdom_nhs_england_medical_exemption_certificate.patient (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
 
     title TEXT NOT NULL DEFAULT '' CHECK (title IN ('Mr', 'Mrs', 'Miss', 'Ms', 'Mx', 'Dr', 'Prof', 'Rev', 'Other', '')),
-    surname VARCHAR(255) NOT NULL DEFAULT '',
-    forenames VARCHAR(255) NOT NULL DEFAULT '',
+    family_name VARCHAR(255) NOT NULL DEFAULT '',
+    given_name VARCHAR(255) NOT NULL DEFAULT '',
     name VARCHAR(255) NOT NULL DEFAULT '',
     birth_date DATE,
     sex TEXT NOT NULL DEFAULT '' CHECK (sex IN ('female', 'male', 'intersex', 'unknown', '')),
@@ -119,9 +119,9 @@ COMMENT ON COLUMN united_kingdom_nhs_england_medical_exemption_certificate.patie
     'Timestamp when the record was deleted a.k.a. soft-removed.';
 COMMENT ON COLUMN united_kingdom_nhs_england_medical_exemption_certificate.patient.title IS
     'Personal title prefix as printed on the FP92A.';
-COMMENT ON COLUMN united_kingdom_nhs_england_medical_exemption_certificate.patient.surname IS
+COMMENT ON COLUMN united_kingdom_nhs_england_medical_exemption_certificate.patient.family_name IS
     'Family name (surname) as printed on the FP92A.';
-COMMENT ON COLUMN united_kingdom_nhs_england_medical_exemption_certificate.patient.forenames IS
+COMMENT ON COLUMN united_kingdom_nhs_england_medical_exemption_certificate.patient.given_name IS
     'Given names (forenames) as printed on the FP92A.';
 COMMENT ON COLUMN united_kingdom_nhs_england_medical_exemption_certificate.patient.name IS
     'Full display name composed from forenames + surname.';

@@ -9,8 +9,8 @@ import type { AssessmentData } from './types';
 function emptySurvey(): AssessmentData {
   return {
     demographics: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       sex: '',
       ageRange: '',

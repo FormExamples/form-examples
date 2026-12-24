@@ -16,8 +16,8 @@
 
 /**
  * @typedef {Object} MaternalDemographics
- * @property {string} firstName
- * @property {string} lastName
+ * @property {string} givenName
+ * @property {string} familyName
  * @property {string} dateOfBirth
  * @property {number | null} ageAtBooking
  * @property {string} ethnicity
@@ -218,8 +218,8 @@
 function emptyAssessment() {
   return {
     maternalDemographics: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       ageAtBooking: null,
       ethnicity: '',

@@ -27,8 +27,8 @@ message LpaRegistrationRecipient {
   bool prefers_welsh = 12;  // BOOLEAN
   string contact_phone = 13;  // TEXT
   string contact_email = 14;  // TEXT
-  string other_first_names = 15;  // TEXT
-  string other_last_name = 16;  // TEXT
+  string other_given_name = 15;  // TEXT
+  string other_family_name = 16;  // TEXT
   string other_address_line_1 = 17;  // TEXT
   string other_address_line_2 = 18;  // TEXT
   string other_address_line_3 = 19;  // TEXT

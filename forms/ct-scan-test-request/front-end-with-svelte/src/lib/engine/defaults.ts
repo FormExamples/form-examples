@@ -14,8 +14,8 @@ export function createDefaultRequest(): CtScanRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: '',
       weightKg: null,

@@ -17,11 +17,11 @@
   <p class="hint">Personal details and emergency contact information.</p>
 
   <div class="field-grid">
-    <Field label="First Name" required inputId="firstName">
-      <TextInput id="firstName" label="First Name" required bind:value={p.firstName} />
+    <Field label="Given Name" required inputId="givenName">
+      <TextInput id="givenName" label="Given Name" required bind:value={p.givenName} />
     </Field>
-    <Field label="Last Name" required inputId="lastName">
-      <TextInput id="lastName" label="Last Name" required bind:value={p.lastName} />
+    <Field label="Family Name" required inputId="familyName">
+      <TextInput id="familyName" label="Family Name" required bind:value={p.familyName} />
     </Field>
   </div>
 

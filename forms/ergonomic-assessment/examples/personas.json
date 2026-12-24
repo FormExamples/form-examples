@@ -12,8 +12,8 @@
       "description": "Slight trunk flexion at a desk, repeated small movements. Table A (neck 1, trunk 2, legs 1) 2 + load 0 = A 2; table B (1, 1, 1) 1 + coupling 0 = B 1; table C 1 + activity 1 = REBA 2, low risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "",
           "occupation": "",
@@ -221,8 +221,8 @@
       "description": "Marked neck flexion, moderate trunk flexion and raised shoulders. Table A (2, 3, 1) 4 + load 0 = A 4; table B (upper arm 2, lower arm 1, wrist 1) 1 = B 1; table C 3 + activity 2 = REBA 5, medium risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "",
           "occupation": "",
@@ -430,8 +430,8 @@
       "description": "Twisted neck, deep twisted trunk flexion, 25 kg load with a poor grip and severe pain. Table A (3, 5, 2) 8 + load 2 = A 10; table B (upper arm 3, lower arm 2, wrist 3) 5 + coupling 2 = B 7; table C 11 + activity 2 = REBA 13, very high risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "",
           "occupation": "",
@@ -658,8 +658,8 @@
       "description": "Published worked example, 12 kg cases placed on the bottom layer of a pallet (The Lean Suite REBA worksheet): table A (neck 2, trunk 5, legs 2) 7 + load 2 = A 9; table B (upper arm 3, lower arm 2, wrist 2) 5 + fair coupling 1 = B 6; table C 10 + rapid change of posture 1 = REBA 11, very high risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "",
           "occupation": "",
@@ -874,8 +874,8 @@
       "description": "The case-packing example with the upper arm, coupling and activity not recorded. Least possible: A 9; table B (1, 2, 2) 2 = B 2; table C 9 + 0 = 9, so at least high risk, provisional, and no final score.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "",
           "occupation": "",
@@ -1048,8 +1048,8 @@
       "description": "Only the neck and trunk angles are recorded, both near neutral. The least possible score is 1, so the risk level is withheld.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "",
           "occupation": "",
@@ -1171,6 +1171,4146 @@
             "category": "Incomplete assessment",
             "message": "REBA score not final. Not recorded (12 of 12): Neck score; Trunk score; Leg score; Load weight; Shock or rapid build-up of force; Upper arm score; Lower arm score; Wrist score; Coupling (grip); Posture held for longer than 1 minute; Small-range actions repeated more than 4 times a minute; Rapid large changes in posture, or an unstable base",
             "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "negligible-one",
+      "description": "Table A (1, 2, 1) 2 = A 2; table B (1, 1, 1) 1 = B 1; table C 1, with no activity points: 1, the lowest REBA score.",
+      "state": {
+        "demographics": {
+          "givenName": "",
+          "familyName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "occupation": "",
+          "employer": "",
+          "jobTitle": "",
+          "yearsInRole": null
+        },
+        "workstationSetup": {
+          "deskHeight": "",
+          "chairType": "",
+          "chairAdjustability": "",
+          "monitorPosition": "",
+          "monitorDistance": "",
+          "monitorHeight": "",
+          "keyboardPlacement": "",
+          "mousePlacement": "",
+          "lighting": "",
+          "temperature": ""
+        },
+        "postureAssessment": {
+          "sittingPosture": "",
+          "standingPosture": "",
+          "neckAngle": "flexed-0-20",
+          "trunkAngle": "flexed-0-20",
+          "shoulderPosition": "",
+          "wristDeviation": "",
+          "neckScore": 1,
+          "trunkScore": 2,
+          "legScore": 1,
+          "upperArmScore": 1,
+          "lowerArmScore": 1,
+          "wristScore": 1
+        },
+        "repetitiveTasks": {
+          "taskDescription": "",
+          "frequency": "",
+          "durationPerSession": "",
+          "forceRequired": "",
+          "vibrationExposure": "",
+          "cycleTimeSeconds": null,
+          "staticPosture": "no",
+          "repeatedSmallMovements": "no",
+          "rapidPostureChange": "no"
+        },
+        "manualHandling": {
+          "liftingFrequency": "none",
+          "loadWeightKg": null,
+          "shockForce": "no",
+          "couplingQuality": "good",
+          "carryDistanceMetres": null,
+          "pushPullForces": "none",
+          "teamLifting": "",
+          "mechanicalAidsAvailable": ""
+        },
+        "currentSymptoms": {
+          "painLocations": [],
+          "painSeverity": null,
+          "onsetDate": "",
+          "duration": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "impactOnWork": ""
+        },
+        "medicalHistory": {
+          "musculoskeletalConditions": [],
+          "previousInjuries": "",
+          "surgeries": "",
+          "chronicPain": "",
+          "rsiCarpalTunnel": "",
+          "backProblems": ""
+        },
+        "currentInterventions": {
+          "ergonomicEquipment": [],
+          "physiotherapy": "",
+          "occupationalTherapy": "",
+          "workplaceAdjustments": "",
+          "medications": ""
+        },
+        "psychosocialFactors": {
+          "jobSatisfaction": "",
+          "workload": "",
+          "stressLevel": "",
+          "breaksTaken": "",
+          "autonomy": "",
+          "employerSupport": ""
+        },
+        "recommendations": {
+          "equipmentChanges": "",
+          "workstationModifications": "",
+          "trainingRequired": "",
+          "breakSchedule": "",
+          "followUpDate": "",
+          "referrals": ""
+        }
+      },
+      "expected": {
+        "rebaScore": 1,
+        "minimumScore": 1,
+        "riskLevel": "Negligible risk",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "REBA-NECK",
+            "system": "Neck",
+            "description": "Neck score",
+            "score": 1
+          },
+          {
+            "id": "REBA-TRUNK",
+            "system": "Trunk",
+            "description": "Trunk score",
+            "score": 2
+          },
+          {
+            "id": "REBA-LEGS",
+            "system": "Legs",
+            "description": "Leg score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOAD",
+            "system": "Load",
+            "description": "Load weight",
+            "score": 0
+          },
+          {
+            "id": "REBA-SHOCK",
+            "system": "Load",
+            "description": "Shock or rapid build-up of force",
+            "score": 0
+          },
+          {
+            "id": "REBA-UPPER-ARM",
+            "system": "Upper arm",
+            "description": "Upper arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOWER-ARM",
+            "system": "Lower arm",
+            "description": "Lower arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-WRIST",
+            "system": "Wrist",
+            "description": "Wrist score",
+            "score": 1
+          },
+          {
+            "id": "REBA-COUPLING",
+            "system": "Coupling",
+            "description": "Coupling (grip)",
+            "score": 0
+          },
+          {
+            "id": "REBA-STATIC",
+            "system": "Activity",
+            "description": "Posture held for longer than 1 minute",
+            "score": 0
+          },
+          {
+            "id": "REBA-REPEATED",
+            "system": "Activity",
+            "description": "Small-range actions repeated more than 4 times a minute",
+            "score": 0
+          },
+          {
+            "id": "REBA-RAPID",
+            "system": "Activity",
+            "description": "Rapid large changes in posture, or an unstable base",
+            "score": 0
+          },
+          {
+            "id": "REBA-SCORE-A",
+            "system": "Table A",
+            "description": "Score A: table A gives 2, plus load and shock",
+            "score": 2
+          },
+          {
+            "id": "REBA-SCORE-B",
+            "system": "Table B",
+            "description": "Score B: table B gives 1, plus coupling",
+            "score": 1
+          },
+          {
+            "id": "REBA-SCORE-C",
+            "system": "Table C",
+            "description": "Score C: table C, from score A and score B",
+            "score": 1
+          },
+          {
+            "id": "REBA-TOTAL",
+            "system": "REBA",
+            "description": "REBA score: score C plus the activity score",
+            "score": 1
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "load-4-kg",
+      "description": "A load below 5 kg adds nothing: A 2, B 1, table C 1 + 1 for repetition = 2, low risk.",
+      "state": {
+        "demographics": {
+          "givenName": "",
+          "familyName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "occupation": "",
+          "employer": "",
+          "jobTitle": "",
+          "yearsInRole": null
+        },
+        "workstationSetup": {
+          "deskHeight": "",
+          "chairType": "",
+          "chairAdjustability": "",
+          "monitorPosition": "",
+          "monitorDistance": "",
+          "monitorHeight": "",
+          "keyboardPlacement": "",
+          "mousePlacement": "",
+          "lighting": "",
+          "temperature": ""
+        },
+        "postureAssessment": {
+          "sittingPosture": "",
+          "standingPosture": "",
+          "neckAngle": "flexed-0-20",
+          "trunkAngle": "flexed-0-20",
+          "shoulderPosition": "",
+          "wristDeviation": "",
+          "neckScore": 1,
+          "trunkScore": 2,
+          "legScore": 1,
+          "upperArmScore": 1,
+          "lowerArmScore": 1,
+          "wristScore": 1
+        },
+        "repetitiveTasks": {
+          "taskDescription": "",
+          "frequency": "",
+          "durationPerSession": "",
+          "forceRequired": "",
+          "vibrationExposure": "",
+          "cycleTimeSeconds": null,
+          "staticPosture": "no",
+          "repeatedSmallMovements": "yes",
+          "rapidPostureChange": "no"
+        },
+        "manualHandling": {
+          "liftingFrequency": "occasional",
+          "loadWeightKg": 4,
+          "shockForce": "no",
+          "couplingQuality": "good",
+          "carryDistanceMetres": null,
+          "pushPullForces": "none",
+          "teamLifting": "",
+          "mechanicalAidsAvailable": ""
+        },
+        "currentSymptoms": {
+          "painLocations": [],
+          "painSeverity": null,
+          "onsetDate": "",
+          "duration": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "impactOnWork": ""
+        },
+        "medicalHistory": {
+          "musculoskeletalConditions": [],
+          "previousInjuries": "",
+          "surgeries": "",
+          "chronicPain": "",
+          "rsiCarpalTunnel": "",
+          "backProblems": ""
+        },
+        "currentInterventions": {
+          "ergonomicEquipment": [],
+          "physiotherapy": "",
+          "occupationalTherapy": "",
+          "workplaceAdjustments": "",
+          "medications": ""
+        },
+        "psychosocialFactors": {
+          "jobSatisfaction": "",
+          "workload": "",
+          "stressLevel": "",
+          "breaksTaken": "",
+          "autonomy": "",
+          "employerSupport": ""
+        },
+        "recommendations": {
+          "equipmentChanges": "",
+          "workstationModifications": "",
+          "trainingRequired": "",
+          "breakSchedule": "",
+          "followUpDate": "",
+          "referrals": ""
+        }
+      },
+      "expected": {
+        "rebaScore": 2,
+        "minimumScore": 2,
+        "riskLevel": "Low risk",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "REBA-NECK",
+            "system": "Neck",
+            "description": "Neck score",
+            "score": 1
+          },
+          {
+            "id": "REBA-TRUNK",
+            "system": "Trunk",
+            "description": "Trunk score",
+            "score": 2
+          },
+          {
+            "id": "REBA-LEGS",
+            "system": "Legs",
+            "description": "Leg score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOAD",
+            "system": "Load",
+            "description": "Load weight",
+            "score": 0
+          },
+          {
+            "id": "REBA-SHOCK",
+            "system": "Load",
+            "description": "Shock or rapid build-up of force",
+            "score": 0
+          },
+          {
+            "id": "REBA-UPPER-ARM",
+            "system": "Upper arm",
+            "description": "Upper arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOWER-ARM",
+            "system": "Lower arm",
+            "description": "Lower arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-WRIST",
+            "system": "Wrist",
+            "description": "Wrist score",
+            "score": 1
+          },
+          {
+            "id": "REBA-COUPLING",
+            "system": "Coupling",
+            "description": "Coupling (grip)",
+            "score": 0
+          },
+          {
+            "id": "REBA-STATIC",
+            "system": "Activity",
+            "description": "Posture held for longer than 1 minute",
+            "score": 0
+          },
+          {
+            "id": "REBA-REPEATED",
+            "system": "Activity",
+            "description": "Small-range actions repeated more than 4 times a minute",
+            "score": 1
+          },
+          {
+            "id": "REBA-RAPID",
+            "system": "Activity",
+            "description": "Rapid large changes in posture, or an unstable base",
+            "score": 0
+          },
+          {
+            "id": "REBA-SCORE-A",
+            "system": "Table A",
+            "description": "Score A: table A gives 2, plus load and shock",
+            "score": 2
+          },
+          {
+            "id": "REBA-SCORE-B",
+            "system": "Table B",
+            "description": "Score B: table B gives 1, plus coupling",
+            "score": 1
+          },
+          {
+            "id": "REBA-SCORE-C",
+            "system": "Table C",
+            "description": "Score C: table C, from score A and score B",
+            "score": 1
+          },
+          {
+            "id": "REBA-TOTAL",
+            "system": "REBA",
+            "description": "REBA score: score C plus the activity score",
+            "score": 2
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "load-5-kg",
+      "description": "5 to 10 kg adds 1: A 3, B 1, table C 2 + 1 = 3, the top of low risk.",
+      "state": {
+        "demographics": {
+          "givenName": "",
+          "familyName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "occupation": "",
+          "employer": "",
+          "jobTitle": "",
+          "yearsInRole": null
+        },
+        "workstationSetup": {
+          "deskHeight": "",
+          "chairType": "",
+          "chairAdjustability": "",
+          "monitorPosition": "",
+          "monitorDistance": "",
+          "monitorHeight": "",
+          "keyboardPlacement": "",
+          "mousePlacement": "",
+          "lighting": "",
+          "temperature": ""
+        },
+        "postureAssessment": {
+          "sittingPosture": "",
+          "standingPosture": "",
+          "neckAngle": "flexed-0-20",
+          "trunkAngle": "flexed-0-20",
+          "shoulderPosition": "",
+          "wristDeviation": "",
+          "neckScore": 1,
+          "trunkScore": 2,
+          "legScore": 1,
+          "upperArmScore": 1,
+          "lowerArmScore": 1,
+          "wristScore": 1
+        },
+        "repetitiveTasks": {
+          "taskDescription": "",
+          "frequency": "",
+          "durationPerSession": "",
+          "forceRequired": "",
+          "vibrationExposure": "",
+          "cycleTimeSeconds": null,
+          "staticPosture": "no",
+          "repeatedSmallMovements": "yes",
+          "rapidPostureChange": "no"
+        },
+        "manualHandling": {
+          "liftingFrequency": "occasional",
+          "loadWeightKg": 5,
+          "shockForce": "no",
+          "couplingQuality": "good",
+          "carryDistanceMetres": null,
+          "pushPullForces": "none",
+          "teamLifting": "",
+          "mechanicalAidsAvailable": ""
+        },
+        "currentSymptoms": {
+          "painLocations": [],
+          "painSeverity": null,
+          "onsetDate": "",
+          "duration": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "impactOnWork": ""
+        },
+        "medicalHistory": {
+          "musculoskeletalConditions": [],
+          "previousInjuries": "",
+          "surgeries": "",
+          "chronicPain": "",
+          "rsiCarpalTunnel": "",
+          "backProblems": ""
+        },
+        "currentInterventions": {
+          "ergonomicEquipment": [],
+          "physiotherapy": "",
+          "occupationalTherapy": "",
+          "workplaceAdjustments": "",
+          "medications": ""
+        },
+        "psychosocialFactors": {
+          "jobSatisfaction": "",
+          "workload": "",
+          "stressLevel": "",
+          "breaksTaken": "",
+          "autonomy": "",
+          "employerSupport": ""
+        },
+        "recommendations": {
+          "equipmentChanges": "",
+          "workstationModifications": "",
+          "trainingRequired": "",
+          "breakSchedule": "",
+          "followUpDate": "",
+          "referrals": ""
+        }
+      },
+      "expected": {
+        "rebaScore": 3,
+        "minimumScore": 3,
+        "riskLevel": "Low risk",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "REBA-NECK",
+            "system": "Neck",
+            "description": "Neck score",
+            "score": 1
+          },
+          {
+            "id": "REBA-TRUNK",
+            "system": "Trunk",
+            "description": "Trunk score",
+            "score": 2
+          },
+          {
+            "id": "REBA-LEGS",
+            "system": "Legs",
+            "description": "Leg score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOAD",
+            "system": "Load",
+            "description": "Load weight",
+            "score": 1
+          },
+          {
+            "id": "REBA-SHOCK",
+            "system": "Load",
+            "description": "Shock or rapid build-up of force",
+            "score": 0
+          },
+          {
+            "id": "REBA-UPPER-ARM",
+            "system": "Upper arm",
+            "description": "Upper arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOWER-ARM",
+            "system": "Lower arm",
+            "description": "Lower arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-WRIST",
+            "system": "Wrist",
+            "description": "Wrist score",
+            "score": 1
+          },
+          {
+            "id": "REBA-COUPLING",
+            "system": "Coupling",
+            "description": "Coupling (grip)",
+            "score": 0
+          },
+          {
+            "id": "REBA-STATIC",
+            "system": "Activity",
+            "description": "Posture held for longer than 1 minute",
+            "score": 0
+          },
+          {
+            "id": "REBA-REPEATED",
+            "system": "Activity",
+            "description": "Small-range actions repeated more than 4 times a minute",
+            "score": 1
+          },
+          {
+            "id": "REBA-RAPID",
+            "system": "Activity",
+            "description": "Rapid large changes in posture, or an unstable base",
+            "score": 0
+          },
+          {
+            "id": "REBA-SCORE-A",
+            "system": "Table A",
+            "description": "Score A: table A gives 2, plus load and shock",
+            "score": 3
+          },
+          {
+            "id": "REBA-SCORE-B",
+            "system": "Table B",
+            "description": "Score B: table B gives 1, plus coupling",
+            "score": 1
+          },
+          {
+            "id": "REBA-SCORE-C",
+            "system": "Table C",
+            "description": "Score C: table C, from score A and score B",
+            "score": 2
+          },
+          {
+            "id": "REBA-TOTAL",
+            "system": "REBA",
+            "description": "REBA score: score C plus the activity score",
+            "score": 3
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "load-10-kg",
+      "description": "10 kg still adds 1, not 2: A 3, B 1, table C 2 + 1 = 3.",
+      "state": {
+        "demographics": {
+          "givenName": "",
+          "familyName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "occupation": "",
+          "employer": "",
+          "jobTitle": "",
+          "yearsInRole": null
+        },
+        "workstationSetup": {
+          "deskHeight": "",
+          "chairType": "",
+          "chairAdjustability": "",
+          "monitorPosition": "",
+          "monitorDistance": "",
+          "monitorHeight": "",
+          "keyboardPlacement": "",
+          "mousePlacement": "",
+          "lighting": "",
+          "temperature": ""
+        },
+        "postureAssessment": {
+          "sittingPosture": "",
+          "standingPosture": "",
+          "neckAngle": "flexed-0-20",
+          "trunkAngle": "flexed-0-20",
+          "shoulderPosition": "",
+          "wristDeviation": "",
+          "neckScore": 1,
+          "trunkScore": 2,
+          "legScore": 1,
+          "upperArmScore": 1,
+          "lowerArmScore": 1,
+          "wristScore": 1
+        },
+        "repetitiveTasks": {
+          "taskDescription": "",
+          "frequency": "",
+          "durationPerSession": "",
+          "forceRequired": "",
+          "vibrationExposure": "",
+          "cycleTimeSeconds": null,
+          "staticPosture": "no",
+          "repeatedSmallMovements": "yes",
+          "rapidPostureChange": "no"
+        },
+        "manualHandling": {
+          "liftingFrequency": "occasional",
+          "loadWeightKg": 10,
+          "shockForce": "no",
+          "couplingQuality": "good",
+          "carryDistanceMetres": null,
+          "pushPullForces": "none",
+          "teamLifting": "",
+          "mechanicalAidsAvailable": ""
+        },
+        "currentSymptoms": {
+          "painLocations": [],
+          "painSeverity": null,
+          "onsetDate": "",
+          "duration": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "impactOnWork": ""
+        },
+        "medicalHistory": {
+          "musculoskeletalConditions": [],
+          "previousInjuries": "",
+          "surgeries": "",
+          "chronicPain": "",
+          "rsiCarpalTunnel": "",
+          "backProblems": ""
+        },
+        "currentInterventions": {
+          "ergonomicEquipment": [],
+          "physiotherapy": "",
+          "occupationalTherapy": "",
+          "workplaceAdjustments": "",
+          "medications": ""
+        },
+        "psychosocialFactors": {
+          "jobSatisfaction": "",
+          "workload": "",
+          "stressLevel": "",
+          "breaksTaken": "",
+          "autonomy": "",
+          "employerSupport": ""
+        },
+        "recommendations": {
+          "equipmentChanges": "",
+          "workstationModifications": "",
+          "trainingRequired": "",
+          "breakSchedule": "",
+          "followUpDate": "",
+          "referrals": ""
+        }
+      },
+      "expected": {
+        "rebaScore": 3,
+        "minimumScore": 3,
+        "riskLevel": "Low risk",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "REBA-NECK",
+            "system": "Neck",
+            "description": "Neck score",
+            "score": 1
+          },
+          {
+            "id": "REBA-TRUNK",
+            "system": "Trunk",
+            "description": "Trunk score",
+            "score": 2
+          },
+          {
+            "id": "REBA-LEGS",
+            "system": "Legs",
+            "description": "Leg score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOAD",
+            "system": "Load",
+            "description": "Load weight",
+            "score": 1
+          },
+          {
+            "id": "REBA-SHOCK",
+            "system": "Load",
+            "description": "Shock or rapid build-up of force",
+            "score": 0
+          },
+          {
+            "id": "REBA-UPPER-ARM",
+            "system": "Upper arm",
+            "description": "Upper arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOWER-ARM",
+            "system": "Lower arm",
+            "description": "Lower arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-WRIST",
+            "system": "Wrist",
+            "description": "Wrist score",
+            "score": 1
+          },
+          {
+            "id": "REBA-COUPLING",
+            "system": "Coupling",
+            "description": "Coupling (grip)",
+            "score": 0
+          },
+          {
+            "id": "REBA-STATIC",
+            "system": "Activity",
+            "description": "Posture held for longer than 1 minute",
+            "score": 0
+          },
+          {
+            "id": "REBA-REPEATED",
+            "system": "Activity",
+            "description": "Small-range actions repeated more than 4 times a minute",
+            "score": 1
+          },
+          {
+            "id": "REBA-RAPID",
+            "system": "Activity",
+            "description": "Rapid large changes in posture, or an unstable base",
+            "score": 0
+          },
+          {
+            "id": "REBA-SCORE-A",
+            "system": "Table A",
+            "description": "Score A: table A gives 2, plus load and shock",
+            "score": 3
+          },
+          {
+            "id": "REBA-SCORE-B",
+            "system": "Table B",
+            "description": "Score B: table B gives 1, plus coupling",
+            "score": 1
+          },
+          {
+            "id": "REBA-SCORE-C",
+            "system": "Table C",
+            "description": "Score C: table C, from score A and score B",
+            "score": 2
+          },
+          {
+            "id": "REBA-TOTAL",
+            "system": "REBA",
+            "description": "REBA score: score C plus the activity score",
+            "score": 3
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "load-11-kg",
+      "description": "Over 10 kg adds 2: A 4, B 1, table C 3 + 1 = 4, the bottom of medium risk.",
+      "state": {
+        "demographics": {
+          "givenName": "",
+          "familyName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "occupation": "",
+          "employer": "",
+          "jobTitle": "",
+          "yearsInRole": null
+        },
+        "workstationSetup": {
+          "deskHeight": "",
+          "chairType": "",
+          "chairAdjustability": "",
+          "monitorPosition": "",
+          "monitorDistance": "",
+          "monitorHeight": "",
+          "keyboardPlacement": "",
+          "mousePlacement": "",
+          "lighting": "",
+          "temperature": ""
+        },
+        "postureAssessment": {
+          "sittingPosture": "",
+          "standingPosture": "",
+          "neckAngle": "flexed-0-20",
+          "trunkAngle": "flexed-0-20",
+          "shoulderPosition": "",
+          "wristDeviation": "",
+          "neckScore": 1,
+          "trunkScore": 2,
+          "legScore": 1,
+          "upperArmScore": 1,
+          "lowerArmScore": 1,
+          "wristScore": 1
+        },
+        "repetitiveTasks": {
+          "taskDescription": "",
+          "frequency": "",
+          "durationPerSession": "",
+          "forceRequired": "",
+          "vibrationExposure": "",
+          "cycleTimeSeconds": null,
+          "staticPosture": "no",
+          "repeatedSmallMovements": "yes",
+          "rapidPostureChange": "no"
+        },
+        "manualHandling": {
+          "liftingFrequency": "occasional",
+          "loadWeightKg": 11,
+          "shockForce": "no",
+          "couplingQuality": "good",
+          "carryDistanceMetres": null,
+          "pushPullForces": "none",
+          "teamLifting": "",
+          "mechanicalAidsAvailable": ""
+        },
+        "currentSymptoms": {
+          "painLocations": [],
+          "painSeverity": null,
+          "onsetDate": "",
+          "duration": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "impactOnWork": ""
+        },
+        "medicalHistory": {
+          "musculoskeletalConditions": [],
+          "previousInjuries": "",
+          "surgeries": "",
+          "chronicPain": "",
+          "rsiCarpalTunnel": "",
+          "backProblems": ""
+        },
+        "currentInterventions": {
+          "ergonomicEquipment": [],
+          "physiotherapy": "",
+          "occupationalTherapy": "",
+          "workplaceAdjustments": "",
+          "medications": ""
+        },
+        "psychosocialFactors": {
+          "jobSatisfaction": "",
+          "workload": "",
+          "stressLevel": "",
+          "breaksTaken": "",
+          "autonomy": "",
+          "employerSupport": ""
+        },
+        "recommendations": {
+          "equipmentChanges": "",
+          "workstationModifications": "",
+          "trainingRequired": "",
+          "breakSchedule": "",
+          "followUpDate": "",
+          "referrals": ""
+        }
+      },
+      "expected": {
+        "rebaScore": 4,
+        "minimumScore": 4,
+        "riskLevel": "Medium risk",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "REBA-NECK",
+            "system": "Neck",
+            "description": "Neck score",
+            "score": 1
+          },
+          {
+            "id": "REBA-TRUNK",
+            "system": "Trunk",
+            "description": "Trunk score",
+            "score": 2
+          },
+          {
+            "id": "REBA-LEGS",
+            "system": "Legs",
+            "description": "Leg score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOAD",
+            "system": "Load",
+            "description": "Load weight",
+            "score": 2
+          },
+          {
+            "id": "REBA-SHOCK",
+            "system": "Load",
+            "description": "Shock or rapid build-up of force",
+            "score": 0
+          },
+          {
+            "id": "REBA-UPPER-ARM",
+            "system": "Upper arm",
+            "description": "Upper arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOWER-ARM",
+            "system": "Lower arm",
+            "description": "Lower arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-WRIST",
+            "system": "Wrist",
+            "description": "Wrist score",
+            "score": 1
+          },
+          {
+            "id": "REBA-COUPLING",
+            "system": "Coupling",
+            "description": "Coupling (grip)",
+            "score": 0
+          },
+          {
+            "id": "REBA-STATIC",
+            "system": "Activity",
+            "description": "Posture held for longer than 1 minute",
+            "score": 0
+          },
+          {
+            "id": "REBA-REPEATED",
+            "system": "Activity",
+            "description": "Small-range actions repeated more than 4 times a minute",
+            "score": 1
+          },
+          {
+            "id": "REBA-RAPID",
+            "system": "Activity",
+            "description": "Rapid large changes in posture, or an unstable base",
+            "score": 0
+          },
+          {
+            "id": "REBA-SCORE-A",
+            "system": "Table A",
+            "description": "Score A: table A gives 2, plus load and shock",
+            "score": 4
+          },
+          {
+            "id": "REBA-SCORE-B",
+            "system": "Table B",
+            "description": "Score B: table B gives 1, plus coupling",
+            "score": 1
+          },
+          {
+            "id": "REBA-SCORE-C",
+            "system": "Table C",
+            "description": "Score C: table C, from score A and score B",
+            "score": 3
+          },
+          {
+            "id": "REBA-TOTAL",
+            "system": "REBA",
+            "description": "REBA score: score C plus the activity score",
+            "score": 4
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "medium-seven",
+      "description": "Table A (2, 4, 1) 5 + load 1 = A 6; B 1; table C 6 + 1 = 7, the top of medium risk.",
+      "state": {
+        "demographics": {
+          "givenName": "",
+          "familyName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "occupation": "",
+          "employer": "",
+          "jobTitle": "",
+          "yearsInRole": null
+        },
+        "workstationSetup": {
+          "deskHeight": "",
+          "chairType": "",
+          "chairAdjustability": "",
+          "monitorPosition": "",
+          "monitorDistance": "",
+          "monitorHeight": "",
+          "keyboardPlacement": "",
+          "mousePlacement": "",
+          "lighting": "",
+          "temperature": ""
+        },
+        "postureAssessment": {
+          "sittingPosture": "",
+          "standingPosture": "",
+          "neckAngle": "flexed-0-20",
+          "trunkAngle": "flexed-0-20",
+          "shoulderPosition": "",
+          "wristDeviation": "",
+          "neckScore": 2,
+          "trunkScore": 4,
+          "legScore": 1,
+          "upperArmScore": 1,
+          "lowerArmScore": 1,
+          "wristScore": 1
+        },
+        "repetitiveTasks": {
+          "taskDescription": "",
+          "frequency": "",
+          "durationPerSession": "",
+          "forceRequired": "",
+          "vibrationExposure": "",
+          "cycleTimeSeconds": null,
+          "staticPosture": "no",
+          "repeatedSmallMovements": "yes",
+          "rapidPostureChange": "no"
+        },
+        "manualHandling": {
+          "liftingFrequency": "occasional",
+          "loadWeightKg": 6,
+          "shockForce": "no",
+          "couplingQuality": "good",
+          "carryDistanceMetres": null,
+          "pushPullForces": "none",
+          "teamLifting": "",
+          "mechanicalAidsAvailable": ""
+        },
+        "currentSymptoms": {
+          "painLocations": [],
+          "painSeverity": null,
+          "onsetDate": "",
+          "duration": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "impactOnWork": ""
+        },
+        "medicalHistory": {
+          "musculoskeletalConditions": [],
+          "previousInjuries": "",
+          "surgeries": "",
+          "chronicPain": "",
+          "rsiCarpalTunnel": "",
+          "backProblems": ""
+        },
+        "currentInterventions": {
+          "ergonomicEquipment": [],
+          "physiotherapy": "",
+          "occupationalTherapy": "",
+          "workplaceAdjustments": "",
+          "medications": ""
+        },
+        "psychosocialFactors": {
+          "jobSatisfaction": "",
+          "workload": "",
+          "stressLevel": "",
+          "breaksTaken": "",
+          "autonomy": "",
+          "employerSupport": ""
+        },
+        "recommendations": {
+          "equipmentChanges": "",
+          "workstationModifications": "",
+          "trainingRequired": "",
+          "breakSchedule": "",
+          "followUpDate": "",
+          "referrals": ""
+        }
+      },
+      "expected": {
+        "rebaScore": 7,
+        "minimumScore": 7,
+        "riskLevel": "Medium risk",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "REBA-NECK",
+            "system": "Neck",
+            "description": "Neck score",
+            "score": 2
+          },
+          {
+            "id": "REBA-TRUNK",
+            "system": "Trunk",
+            "description": "Trunk score",
+            "score": 4
+          },
+          {
+            "id": "REBA-LEGS",
+            "system": "Legs",
+            "description": "Leg score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOAD",
+            "system": "Load",
+            "description": "Load weight",
+            "score": 1
+          },
+          {
+            "id": "REBA-SHOCK",
+            "system": "Load",
+            "description": "Shock or rapid build-up of force",
+            "score": 0
+          },
+          {
+            "id": "REBA-UPPER-ARM",
+            "system": "Upper arm",
+            "description": "Upper arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOWER-ARM",
+            "system": "Lower arm",
+            "description": "Lower arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-WRIST",
+            "system": "Wrist",
+            "description": "Wrist score",
+            "score": 1
+          },
+          {
+            "id": "REBA-COUPLING",
+            "system": "Coupling",
+            "description": "Coupling (grip)",
+            "score": 0
+          },
+          {
+            "id": "REBA-STATIC",
+            "system": "Activity",
+            "description": "Posture held for longer than 1 minute",
+            "score": 0
+          },
+          {
+            "id": "REBA-REPEATED",
+            "system": "Activity",
+            "description": "Small-range actions repeated more than 4 times a minute",
+            "score": 1
+          },
+          {
+            "id": "REBA-RAPID",
+            "system": "Activity",
+            "description": "Rapid large changes in posture, or an unstable base",
+            "score": 0
+          },
+          {
+            "id": "REBA-SCORE-A",
+            "system": "Table A",
+            "description": "Score A: table A gives 5, plus load and shock",
+            "score": 6
+          },
+          {
+            "id": "REBA-SCORE-B",
+            "system": "Table B",
+            "description": "Score B: table B gives 1, plus coupling",
+            "score": 1
+          },
+          {
+            "id": "REBA-SCORE-C",
+            "system": "Table C",
+            "description": "Score C: table C, from score A and score B",
+            "score": 6
+          },
+          {
+            "id": "REBA-TOTAL",
+            "system": "REBA",
+            "description": "REBA score: score C plus the activity score",
+            "score": 7
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "high-eight",
+      "description": "Table A (2, 4, 1) 5 + load 2 = A 7; B 1; table C 7 + 1 = 8, the bottom of high risk.",
+      "state": {
+        "demographics": {
+          "givenName": "",
+          "familyName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "occupation": "",
+          "employer": "",
+          "jobTitle": "",
+          "yearsInRole": null
+        },
+        "workstationSetup": {
+          "deskHeight": "",
+          "chairType": "",
+          "chairAdjustability": "",
+          "monitorPosition": "",
+          "monitorDistance": "",
+          "monitorHeight": "",
+          "keyboardPlacement": "",
+          "mousePlacement": "",
+          "lighting": "",
+          "temperature": ""
+        },
+        "postureAssessment": {
+          "sittingPosture": "",
+          "standingPosture": "",
+          "neckAngle": "flexed-0-20",
+          "trunkAngle": "flexed-0-20",
+          "shoulderPosition": "",
+          "wristDeviation": "",
+          "neckScore": 2,
+          "trunkScore": 4,
+          "legScore": 1,
+          "upperArmScore": 1,
+          "lowerArmScore": 1,
+          "wristScore": 1
+        },
+        "repetitiveTasks": {
+          "taskDescription": "",
+          "frequency": "",
+          "durationPerSession": "",
+          "forceRequired": "",
+          "vibrationExposure": "",
+          "cycleTimeSeconds": null,
+          "staticPosture": "no",
+          "repeatedSmallMovements": "yes",
+          "rapidPostureChange": "no"
+        },
+        "manualHandling": {
+          "liftingFrequency": "occasional",
+          "loadWeightKg": 12,
+          "shockForce": "no",
+          "couplingQuality": "good",
+          "carryDistanceMetres": null,
+          "pushPullForces": "none",
+          "teamLifting": "",
+          "mechanicalAidsAvailable": ""
+        },
+        "currentSymptoms": {
+          "painLocations": [],
+          "painSeverity": null,
+          "onsetDate": "",
+          "duration": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "impactOnWork": ""
+        },
+        "medicalHistory": {
+          "musculoskeletalConditions": [],
+          "previousInjuries": "",
+          "surgeries": "",
+          "chronicPain": "",
+          "rsiCarpalTunnel": "",
+          "backProblems": ""
+        },
+        "currentInterventions": {
+          "ergonomicEquipment": [],
+          "physiotherapy": "",
+          "occupationalTherapy": "",
+          "workplaceAdjustments": "",
+          "medications": ""
+        },
+        "psychosocialFactors": {
+          "jobSatisfaction": "",
+          "workload": "",
+          "stressLevel": "",
+          "breaksTaken": "",
+          "autonomy": "",
+          "employerSupport": ""
+        },
+        "recommendations": {
+          "equipmentChanges": "",
+          "workstationModifications": "",
+          "trainingRequired": "",
+          "breakSchedule": "",
+          "followUpDate": "",
+          "referrals": ""
+        }
+      },
+      "expected": {
+        "rebaScore": 8,
+        "minimumScore": 8,
+        "riskLevel": "High risk",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "REBA-NECK",
+            "system": "Neck",
+            "description": "Neck score",
+            "score": 2
+          },
+          {
+            "id": "REBA-TRUNK",
+            "system": "Trunk",
+            "description": "Trunk score",
+            "score": 4
+          },
+          {
+            "id": "REBA-LEGS",
+            "system": "Legs",
+            "description": "Leg score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOAD",
+            "system": "Load",
+            "description": "Load weight",
+            "score": 2
+          },
+          {
+            "id": "REBA-SHOCK",
+            "system": "Load",
+            "description": "Shock or rapid build-up of force",
+            "score": 0
+          },
+          {
+            "id": "REBA-UPPER-ARM",
+            "system": "Upper arm",
+            "description": "Upper arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOWER-ARM",
+            "system": "Lower arm",
+            "description": "Lower arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-WRIST",
+            "system": "Wrist",
+            "description": "Wrist score",
+            "score": 1
+          },
+          {
+            "id": "REBA-COUPLING",
+            "system": "Coupling",
+            "description": "Coupling (grip)",
+            "score": 0
+          },
+          {
+            "id": "REBA-STATIC",
+            "system": "Activity",
+            "description": "Posture held for longer than 1 minute",
+            "score": 0
+          },
+          {
+            "id": "REBA-REPEATED",
+            "system": "Activity",
+            "description": "Small-range actions repeated more than 4 times a minute",
+            "score": 1
+          },
+          {
+            "id": "REBA-RAPID",
+            "system": "Activity",
+            "description": "Rapid large changes in posture, or an unstable base",
+            "score": 0
+          },
+          {
+            "id": "REBA-SCORE-A",
+            "system": "Table A",
+            "description": "Score A: table A gives 5, plus load and shock",
+            "score": 7
+          },
+          {
+            "id": "REBA-SCORE-B",
+            "system": "Table B",
+            "description": "Score B: table B gives 1, plus coupling",
+            "score": 1
+          },
+          {
+            "id": "REBA-SCORE-C",
+            "system": "Table C",
+            "description": "Score C: table C, from score A and score B",
+            "score": 7
+          },
+          {
+            "id": "REBA-TOTAL",
+            "system": "REBA",
+            "description": "REBA score: score C plus the activity score",
+            "score": 8
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "high-ten",
+      "description": "Table A (2, 5, 2) 7 + load 2 = A 9; B 1; table C 9 + 1 = 10, the top of high risk.",
+      "state": {
+        "demographics": {
+          "givenName": "",
+          "familyName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "occupation": "",
+          "employer": "",
+          "jobTitle": "",
+          "yearsInRole": null
+        },
+        "workstationSetup": {
+          "deskHeight": "",
+          "chairType": "",
+          "chairAdjustability": "",
+          "monitorPosition": "",
+          "monitorDistance": "",
+          "monitorHeight": "",
+          "keyboardPlacement": "",
+          "mousePlacement": "",
+          "lighting": "",
+          "temperature": ""
+        },
+        "postureAssessment": {
+          "sittingPosture": "",
+          "standingPosture": "",
+          "neckAngle": "flexed-0-20",
+          "trunkAngle": "flexed-0-20",
+          "shoulderPosition": "",
+          "wristDeviation": "",
+          "neckScore": 2,
+          "trunkScore": 5,
+          "legScore": 2,
+          "upperArmScore": 1,
+          "lowerArmScore": 1,
+          "wristScore": 1
+        },
+        "repetitiveTasks": {
+          "taskDescription": "",
+          "frequency": "",
+          "durationPerSession": "",
+          "forceRequired": "",
+          "vibrationExposure": "",
+          "cycleTimeSeconds": null,
+          "staticPosture": "no",
+          "repeatedSmallMovements": "yes",
+          "rapidPostureChange": "no"
+        },
+        "manualHandling": {
+          "liftingFrequency": "occasional",
+          "loadWeightKg": 12,
+          "shockForce": "no",
+          "couplingQuality": "good",
+          "carryDistanceMetres": null,
+          "pushPullForces": "none",
+          "teamLifting": "",
+          "mechanicalAidsAvailable": ""
+        },
+        "currentSymptoms": {
+          "painLocations": [],
+          "painSeverity": null,
+          "onsetDate": "",
+          "duration": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "impactOnWork": ""
+        },
+        "medicalHistory": {
+          "musculoskeletalConditions": [],
+          "previousInjuries": "",
+          "surgeries": "",
+          "chronicPain": "",
+          "rsiCarpalTunnel": "",
+          "backProblems": ""
+        },
+        "currentInterventions": {
+          "ergonomicEquipment": [],
+          "physiotherapy": "",
+          "occupationalTherapy": "",
+          "workplaceAdjustments": "",
+          "medications": ""
+        },
+        "psychosocialFactors": {
+          "jobSatisfaction": "",
+          "workload": "",
+          "stressLevel": "",
+          "breaksTaken": "",
+          "autonomy": "",
+          "employerSupport": ""
+        },
+        "recommendations": {
+          "equipmentChanges": "",
+          "workstationModifications": "",
+          "trainingRequired": "",
+          "breakSchedule": "",
+          "followUpDate": "",
+          "referrals": ""
+        }
+      },
+      "expected": {
+        "rebaScore": 10,
+        "minimumScore": 10,
+        "riskLevel": "High risk",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "REBA-NECK",
+            "system": "Neck",
+            "description": "Neck score",
+            "score": 2
+          },
+          {
+            "id": "REBA-TRUNK",
+            "system": "Trunk",
+            "description": "Trunk score",
+            "score": 5
+          },
+          {
+            "id": "REBA-LEGS",
+            "system": "Legs",
+            "description": "Leg score",
+            "score": 2
+          },
+          {
+            "id": "REBA-LOAD",
+            "system": "Load",
+            "description": "Load weight",
+            "score": 2
+          },
+          {
+            "id": "REBA-SHOCK",
+            "system": "Load",
+            "description": "Shock or rapid build-up of force",
+            "score": 0
+          },
+          {
+            "id": "REBA-UPPER-ARM",
+            "system": "Upper arm",
+            "description": "Upper arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOWER-ARM",
+            "system": "Lower arm",
+            "description": "Lower arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-WRIST",
+            "system": "Wrist",
+            "description": "Wrist score",
+            "score": 1
+          },
+          {
+            "id": "REBA-COUPLING",
+            "system": "Coupling",
+            "description": "Coupling (grip)",
+            "score": 0
+          },
+          {
+            "id": "REBA-STATIC",
+            "system": "Activity",
+            "description": "Posture held for longer than 1 minute",
+            "score": 0
+          },
+          {
+            "id": "REBA-REPEATED",
+            "system": "Activity",
+            "description": "Small-range actions repeated more than 4 times a minute",
+            "score": 1
+          },
+          {
+            "id": "REBA-RAPID",
+            "system": "Activity",
+            "description": "Rapid large changes in posture, or an unstable base",
+            "score": 0
+          },
+          {
+            "id": "REBA-SCORE-A",
+            "system": "Table A",
+            "description": "Score A: table A gives 7, plus load and shock",
+            "score": 9
+          },
+          {
+            "id": "REBA-SCORE-B",
+            "system": "Table B",
+            "description": "Score B: table B gives 1, plus coupling",
+            "score": 1
+          },
+          {
+            "id": "REBA-SCORE-C",
+            "system": "Table C",
+            "description": "Score C: table C, from score A and score B",
+            "score": 9
+          },
+          {
+            "id": "REBA-TOTAL",
+            "system": "REBA",
+            "description": "REBA score: score C plus the activity score",
+            "score": 10
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "very-high-eleven",
+      "description": "As above with a shock load: A 10; table C 10 + 1 = 11, the bottom of very high risk.",
+      "state": {
+        "demographics": {
+          "givenName": "",
+          "familyName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "occupation": "",
+          "employer": "",
+          "jobTitle": "",
+          "yearsInRole": null
+        },
+        "workstationSetup": {
+          "deskHeight": "",
+          "chairType": "",
+          "chairAdjustability": "",
+          "monitorPosition": "",
+          "monitorDistance": "",
+          "monitorHeight": "",
+          "keyboardPlacement": "",
+          "mousePlacement": "",
+          "lighting": "",
+          "temperature": ""
+        },
+        "postureAssessment": {
+          "sittingPosture": "",
+          "standingPosture": "",
+          "neckAngle": "flexed-0-20",
+          "trunkAngle": "flexed-0-20",
+          "shoulderPosition": "",
+          "wristDeviation": "",
+          "neckScore": 2,
+          "trunkScore": 5,
+          "legScore": 2,
+          "upperArmScore": 1,
+          "lowerArmScore": 1,
+          "wristScore": 1
+        },
+        "repetitiveTasks": {
+          "taskDescription": "",
+          "frequency": "",
+          "durationPerSession": "",
+          "forceRequired": "",
+          "vibrationExposure": "",
+          "cycleTimeSeconds": null,
+          "staticPosture": "no",
+          "repeatedSmallMovements": "yes",
+          "rapidPostureChange": "no"
+        },
+        "manualHandling": {
+          "liftingFrequency": "occasional",
+          "loadWeightKg": 12,
+          "shockForce": "yes",
+          "couplingQuality": "good",
+          "carryDistanceMetres": null,
+          "pushPullForces": "none",
+          "teamLifting": "",
+          "mechanicalAidsAvailable": ""
+        },
+        "currentSymptoms": {
+          "painLocations": [],
+          "painSeverity": null,
+          "onsetDate": "",
+          "duration": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "impactOnWork": ""
+        },
+        "medicalHistory": {
+          "musculoskeletalConditions": [],
+          "previousInjuries": "",
+          "surgeries": "",
+          "chronicPain": "",
+          "rsiCarpalTunnel": "",
+          "backProblems": ""
+        },
+        "currentInterventions": {
+          "ergonomicEquipment": [],
+          "physiotherapy": "",
+          "occupationalTherapy": "",
+          "workplaceAdjustments": "",
+          "medications": ""
+        },
+        "psychosocialFactors": {
+          "jobSatisfaction": "",
+          "workload": "",
+          "stressLevel": "",
+          "breaksTaken": "",
+          "autonomy": "",
+          "employerSupport": ""
+        },
+        "recommendations": {
+          "equipmentChanges": "",
+          "workstationModifications": "",
+          "trainingRequired": "",
+          "breakSchedule": "",
+          "followUpDate": "",
+          "referrals": ""
+        }
+      },
+      "expected": {
+        "rebaScore": 11,
+        "minimumScore": 11,
+        "riskLevel": "Very high risk",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "REBA-NECK",
+            "system": "Neck",
+            "description": "Neck score",
+            "score": 2
+          },
+          {
+            "id": "REBA-TRUNK",
+            "system": "Trunk",
+            "description": "Trunk score",
+            "score": 5
+          },
+          {
+            "id": "REBA-LEGS",
+            "system": "Legs",
+            "description": "Leg score",
+            "score": 2
+          },
+          {
+            "id": "REBA-LOAD",
+            "system": "Load",
+            "description": "Load weight",
+            "score": 2
+          },
+          {
+            "id": "REBA-SHOCK",
+            "system": "Load",
+            "description": "Shock or rapid build-up of force",
+            "score": 1
+          },
+          {
+            "id": "REBA-UPPER-ARM",
+            "system": "Upper arm",
+            "description": "Upper arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOWER-ARM",
+            "system": "Lower arm",
+            "description": "Lower arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-WRIST",
+            "system": "Wrist",
+            "description": "Wrist score",
+            "score": 1
+          },
+          {
+            "id": "REBA-COUPLING",
+            "system": "Coupling",
+            "description": "Coupling (grip)",
+            "score": 0
+          },
+          {
+            "id": "REBA-STATIC",
+            "system": "Activity",
+            "description": "Posture held for longer than 1 minute",
+            "score": 0
+          },
+          {
+            "id": "REBA-REPEATED",
+            "system": "Activity",
+            "description": "Small-range actions repeated more than 4 times a minute",
+            "score": 1
+          },
+          {
+            "id": "REBA-RAPID",
+            "system": "Activity",
+            "description": "Rapid large changes in posture, or an unstable base",
+            "score": 0
+          },
+          {
+            "id": "REBA-SCORE-A",
+            "system": "Table A",
+            "description": "Score A: table A gives 7, plus load and shock",
+            "score": 10
+          },
+          {
+            "id": "REBA-SCORE-B",
+            "system": "Table B",
+            "description": "Score B: table B gives 1, plus coupling",
+            "score": 1
+          },
+          {
+            "id": "REBA-SCORE-C",
+            "system": "Table C",
+            "description": "Score C: table C, from score A and score B",
+            "score": 10
+          },
+          {
+            "id": "REBA-TOTAL",
+            "system": "REBA",
+            "description": "REBA score: score C plus the activity score",
+            "score": 11
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "arm-posture-unacceptable-grip",
+      "description": "A 2; table B (upper arm 2, lower arm 2, wrist 2) 3 + grip 3 = B 6; table C 4 + 3 activity points = 7. A wrist score of 2 is the least that a deviated wrist allows, so nothing needs checking.",
+      "state": {
+        "demographics": {
+          "givenName": "",
+          "familyName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "occupation": "",
+          "employer": "",
+          "jobTitle": "",
+          "yearsInRole": null
+        },
+        "workstationSetup": {
+          "deskHeight": "",
+          "chairType": "",
+          "chairAdjustability": "",
+          "monitorPosition": "",
+          "monitorDistance": "",
+          "monitorHeight": "",
+          "keyboardPlacement": "",
+          "mousePlacement": "",
+          "lighting": "",
+          "temperature": ""
+        },
+        "postureAssessment": {
+          "sittingPosture": "",
+          "standingPosture": "",
+          "neckAngle": "flexed-0-20",
+          "trunkAngle": "flexed-0-20",
+          "shoulderPosition": "",
+          "wristDeviation": "ulnar-deviated",
+          "neckScore": 1,
+          "trunkScore": 2,
+          "legScore": 1,
+          "upperArmScore": 2,
+          "lowerArmScore": 2,
+          "wristScore": 2
+        },
+        "repetitiveTasks": {
+          "taskDescription": "",
+          "frequency": "",
+          "durationPerSession": "",
+          "forceRequired": "",
+          "vibrationExposure": "",
+          "cycleTimeSeconds": null,
+          "staticPosture": "yes",
+          "repeatedSmallMovements": "yes",
+          "rapidPostureChange": "yes"
+        },
+        "manualHandling": {
+          "liftingFrequency": "none",
+          "loadWeightKg": null,
+          "shockForce": "no",
+          "couplingQuality": "unacceptable",
+          "carryDistanceMetres": null,
+          "pushPullForces": "none",
+          "teamLifting": "",
+          "mechanicalAidsAvailable": ""
+        },
+        "currentSymptoms": {
+          "painLocations": [],
+          "painSeverity": null,
+          "onsetDate": "",
+          "duration": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "impactOnWork": ""
+        },
+        "medicalHistory": {
+          "musculoskeletalConditions": [],
+          "previousInjuries": "",
+          "surgeries": "",
+          "chronicPain": "",
+          "rsiCarpalTunnel": "",
+          "backProblems": ""
+        },
+        "currentInterventions": {
+          "ergonomicEquipment": [],
+          "physiotherapy": "",
+          "occupationalTherapy": "",
+          "workplaceAdjustments": "",
+          "medications": ""
+        },
+        "psychosocialFactors": {
+          "jobSatisfaction": "",
+          "workload": "",
+          "stressLevel": "",
+          "breaksTaken": "",
+          "autonomy": "",
+          "employerSupport": ""
+        },
+        "recommendations": {
+          "equipmentChanges": "",
+          "workstationModifications": "",
+          "trainingRequired": "",
+          "breakSchedule": "",
+          "followUpDate": "",
+          "referrals": ""
+        }
+      },
+      "expected": {
+        "rebaScore": 7,
+        "minimumScore": 7,
+        "riskLevel": "Medium risk",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "REBA-NECK",
+            "system": "Neck",
+            "description": "Neck score",
+            "score": 1
+          },
+          {
+            "id": "REBA-TRUNK",
+            "system": "Trunk",
+            "description": "Trunk score",
+            "score": 2
+          },
+          {
+            "id": "REBA-LEGS",
+            "system": "Legs",
+            "description": "Leg score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOAD",
+            "system": "Load",
+            "description": "Load weight",
+            "score": 0
+          },
+          {
+            "id": "REBA-SHOCK",
+            "system": "Load",
+            "description": "Shock or rapid build-up of force",
+            "score": 0
+          },
+          {
+            "id": "REBA-UPPER-ARM",
+            "system": "Upper arm",
+            "description": "Upper arm score",
+            "score": 2
+          },
+          {
+            "id": "REBA-LOWER-ARM",
+            "system": "Lower arm",
+            "description": "Lower arm score",
+            "score": 2
+          },
+          {
+            "id": "REBA-WRIST",
+            "system": "Wrist",
+            "description": "Wrist score",
+            "score": 2
+          },
+          {
+            "id": "REBA-COUPLING",
+            "system": "Coupling",
+            "description": "Coupling (grip)",
+            "score": 3
+          },
+          {
+            "id": "REBA-STATIC",
+            "system": "Activity",
+            "description": "Posture held for longer than 1 minute",
+            "score": 1
+          },
+          {
+            "id": "REBA-REPEATED",
+            "system": "Activity",
+            "description": "Small-range actions repeated more than 4 times a minute",
+            "score": 1
+          },
+          {
+            "id": "REBA-RAPID",
+            "system": "Activity",
+            "description": "Rapid large changes in posture, or an unstable base",
+            "score": 1
+          },
+          {
+            "id": "REBA-SCORE-A",
+            "system": "Table A",
+            "description": "Score A: table A gives 2, plus load and shock",
+            "score": 2
+          },
+          {
+            "id": "REBA-SCORE-B",
+            "system": "Table B",
+            "description": "Score B: table B gives 3, plus coupling",
+            "score": 6
+          },
+          {
+            "id": "REBA-SCORE-C",
+            "system": "Table C",
+            "description": "Score C: table C, from score A and score B",
+            "score": 4
+          },
+          {
+            "id": "REBA-TOTAL",
+            "system": "REBA",
+            "description": "REBA score: score C plus the activity score",
+            "score": 7
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "fair-grip",
+      "description": "A 2; table B (3, 1, 2) 4 + fair grip 1 = B 5; table C 4 + 1 = 5.",
+      "state": {
+        "demographics": {
+          "givenName": "",
+          "familyName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "occupation": "",
+          "employer": "",
+          "jobTitle": "",
+          "yearsInRole": null
+        },
+        "workstationSetup": {
+          "deskHeight": "",
+          "chairType": "",
+          "chairAdjustability": "",
+          "monitorPosition": "",
+          "monitorDistance": "",
+          "monitorHeight": "",
+          "keyboardPlacement": "",
+          "mousePlacement": "",
+          "lighting": "",
+          "temperature": ""
+        },
+        "postureAssessment": {
+          "sittingPosture": "",
+          "standingPosture": "",
+          "neckAngle": "flexed-0-20",
+          "trunkAngle": "flexed-0-20",
+          "shoulderPosition": "",
+          "wristDeviation": "",
+          "neckScore": 1,
+          "trunkScore": 2,
+          "legScore": 1,
+          "upperArmScore": 3,
+          "lowerArmScore": 1,
+          "wristScore": 2
+        },
+        "repetitiveTasks": {
+          "taskDescription": "",
+          "frequency": "",
+          "durationPerSession": "",
+          "forceRequired": "",
+          "vibrationExposure": "",
+          "cycleTimeSeconds": null,
+          "staticPosture": "no",
+          "repeatedSmallMovements": "yes",
+          "rapidPostureChange": "no"
+        },
+        "manualHandling": {
+          "liftingFrequency": "none",
+          "loadWeightKg": null,
+          "shockForce": "no",
+          "couplingQuality": "fair",
+          "carryDistanceMetres": null,
+          "pushPullForces": "none",
+          "teamLifting": "",
+          "mechanicalAidsAvailable": ""
+        },
+        "currentSymptoms": {
+          "painLocations": [],
+          "painSeverity": null,
+          "onsetDate": "",
+          "duration": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "impactOnWork": ""
+        },
+        "medicalHistory": {
+          "musculoskeletalConditions": [],
+          "previousInjuries": "",
+          "surgeries": "",
+          "chronicPain": "",
+          "rsiCarpalTunnel": "",
+          "backProblems": ""
+        },
+        "currentInterventions": {
+          "ergonomicEquipment": [],
+          "physiotherapy": "",
+          "occupationalTherapy": "",
+          "workplaceAdjustments": "",
+          "medications": ""
+        },
+        "psychosocialFactors": {
+          "jobSatisfaction": "",
+          "workload": "",
+          "stressLevel": "",
+          "breaksTaken": "",
+          "autonomy": "",
+          "employerSupport": ""
+        },
+        "recommendations": {
+          "equipmentChanges": "",
+          "workstationModifications": "",
+          "trainingRequired": "",
+          "breakSchedule": "",
+          "followUpDate": "",
+          "referrals": ""
+        }
+      },
+      "expected": {
+        "rebaScore": 5,
+        "minimumScore": 5,
+        "riskLevel": "Medium risk",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "REBA-NECK",
+            "system": "Neck",
+            "description": "Neck score",
+            "score": 1
+          },
+          {
+            "id": "REBA-TRUNK",
+            "system": "Trunk",
+            "description": "Trunk score",
+            "score": 2
+          },
+          {
+            "id": "REBA-LEGS",
+            "system": "Legs",
+            "description": "Leg score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOAD",
+            "system": "Load",
+            "description": "Load weight",
+            "score": 0
+          },
+          {
+            "id": "REBA-SHOCK",
+            "system": "Load",
+            "description": "Shock or rapid build-up of force",
+            "score": 0
+          },
+          {
+            "id": "REBA-UPPER-ARM",
+            "system": "Upper arm",
+            "description": "Upper arm score",
+            "score": 3
+          },
+          {
+            "id": "REBA-LOWER-ARM",
+            "system": "Lower arm",
+            "description": "Lower arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-WRIST",
+            "system": "Wrist",
+            "description": "Wrist score",
+            "score": 2
+          },
+          {
+            "id": "REBA-COUPLING",
+            "system": "Coupling",
+            "description": "Coupling (grip)",
+            "score": 1
+          },
+          {
+            "id": "REBA-STATIC",
+            "system": "Activity",
+            "description": "Posture held for longer than 1 minute",
+            "score": 0
+          },
+          {
+            "id": "REBA-REPEATED",
+            "system": "Activity",
+            "description": "Small-range actions repeated more than 4 times a minute",
+            "score": 1
+          },
+          {
+            "id": "REBA-RAPID",
+            "system": "Activity",
+            "description": "Rapid large changes in posture, or an unstable base",
+            "score": 0
+          },
+          {
+            "id": "REBA-SCORE-A",
+            "system": "Table A",
+            "description": "Score A: table A gives 2, plus load and shock",
+            "score": 2
+          },
+          {
+            "id": "REBA-SCORE-B",
+            "system": "Table B",
+            "description": "Score B: table B gives 4, plus coupling",
+            "score": 5
+          },
+          {
+            "id": "REBA-SCORE-C",
+            "system": "Table C",
+            "description": "Score C: table C, from score A and score B",
+            "score": 4
+          },
+          {
+            "id": "REBA-TOTAL",
+            "system": "REBA",
+            "description": "REBA score: score C plus the activity score",
+            "score": 5
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "poor-grip",
+      "description": "A 2; table B (3, 1, 2) 4 + poor grip 2 = B 6; table C 4 + 1 = 5.",
+      "state": {
+        "demographics": {
+          "givenName": "",
+          "familyName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "occupation": "",
+          "employer": "",
+          "jobTitle": "",
+          "yearsInRole": null
+        },
+        "workstationSetup": {
+          "deskHeight": "",
+          "chairType": "",
+          "chairAdjustability": "",
+          "monitorPosition": "",
+          "monitorDistance": "",
+          "monitorHeight": "",
+          "keyboardPlacement": "",
+          "mousePlacement": "",
+          "lighting": "",
+          "temperature": ""
+        },
+        "postureAssessment": {
+          "sittingPosture": "",
+          "standingPosture": "",
+          "neckAngle": "flexed-0-20",
+          "trunkAngle": "flexed-0-20",
+          "shoulderPosition": "",
+          "wristDeviation": "",
+          "neckScore": 1,
+          "trunkScore": 2,
+          "legScore": 1,
+          "upperArmScore": 3,
+          "lowerArmScore": 1,
+          "wristScore": 2
+        },
+        "repetitiveTasks": {
+          "taskDescription": "",
+          "frequency": "",
+          "durationPerSession": "",
+          "forceRequired": "",
+          "vibrationExposure": "",
+          "cycleTimeSeconds": null,
+          "staticPosture": "no",
+          "repeatedSmallMovements": "yes",
+          "rapidPostureChange": "no"
+        },
+        "manualHandling": {
+          "liftingFrequency": "none",
+          "loadWeightKg": null,
+          "shockForce": "no",
+          "couplingQuality": "poor",
+          "carryDistanceMetres": null,
+          "pushPullForces": "none",
+          "teamLifting": "",
+          "mechanicalAidsAvailable": ""
+        },
+        "currentSymptoms": {
+          "painLocations": [],
+          "painSeverity": null,
+          "onsetDate": "",
+          "duration": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "impactOnWork": ""
+        },
+        "medicalHistory": {
+          "musculoskeletalConditions": [],
+          "previousInjuries": "",
+          "surgeries": "",
+          "chronicPain": "",
+          "rsiCarpalTunnel": "",
+          "backProblems": ""
+        },
+        "currentInterventions": {
+          "ergonomicEquipment": [],
+          "physiotherapy": "",
+          "occupationalTherapy": "",
+          "workplaceAdjustments": "",
+          "medications": ""
+        },
+        "psychosocialFactors": {
+          "jobSatisfaction": "",
+          "workload": "",
+          "stressLevel": "",
+          "breaksTaken": "",
+          "autonomy": "",
+          "employerSupport": ""
+        },
+        "recommendations": {
+          "equipmentChanges": "",
+          "workstationModifications": "",
+          "trainingRequired": "",
+          "breakSchedule": "",
+          "followUpDate": "",
+          "referrals": ""
+        }
+      },
+      "expected": {
+        "rebaScore": 5,
+        "minimumScore": 5,
+        "riskLevel": "Medium risk",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "REBA-NECK",
+            "system": "Neck",
+            "description": "Neck score",
+            "score": 1
+          },
+          {
+            "id": "REBA-TRUNK",
+            "system": "Trunk",
+            "description": "Trunk score",
+            "score": 2
+          },
+          {
+            "id": "REBA-LEGS",
+            "system": "Legs",
+            "description": "Leg score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOAD",
+            "system": "Load",
+            "description": "Load weight",
+            "score": 0
+          },
+          {
+            "id": "REBA-SHOCK",
+            "system": "Load",
+            "description": "Shock or rapid build-up of force",
+            "score": 0
+          },
+          {
+            "id": "REBA-UPPER-ARM",
+            "system": "Upper arm",
+            "description": "Upper arm score",
+            "score": 3
+          },
+          {
+            "id": "REBA-LOWER-ARM",
+            "system": "Lower arm",
+            "description": "Lower arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-WRIST",
+            "system": "Wrist",
+            "description": "Wrist score",
+            "score": 2
+          },
+          {
+            "id": "REBA-COUPLING",
+            "system": "Coupling",
+            "description": "Coupling (grip)",
+            "score": 2
+          },
+          {
+            "id": "REBA-STATIC",
+            "system": "Activity",
+            "description": "Posture held for longer than 1 minute",
+            "score": 0
+          },
+          {
+            "id": "REBA-REPEATED",
+            "system": "Activity",
+            "description": "Small-range actions repeated more than 4 times a minute",
+            "score": 1
+          },
+          {
+            "id": "REBA-RAPID",
+            "system": "Activity",
+            "description": "Rapid large changes in posture, or an unstable base",
+            "score": 0
+          },
+          {
+            "id": "REBA-SCORE-A",
+            "system": "Table A",
+            "description": "Score A: table A gives 2, plus load and shock",
+            "score": 2
+          },
+          {
+            "id": "REBA-SCORE-B",
+            "system": "Table B",
+            "description": "Score B: table B gives 4, plus coupling",
+            "score": 6
+          },
+          {
+            "id": "REBA-SCORE-C",
+            "system": "Table C",
+            "description": "Score C: table C, from score A and score B",
+            "score": 4
+          },
+          {
+            "id": "REBA-TOTAL",
+            "system": "REBA",
+            "description": "REBA score: score C plus the activity score",
+            "score": 5
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "scores-at-the-least-the-angle-allows",
+      "description": "Neck flexion over 20 degrees scores at least 2, and trunk flexion of 20-60 degrees at least 3. Both do, so nothing needs checking. A 4, B 1, table C 3 + 1 = 4.",
+      "state": {
+        "demographics": {
+          "givenName": "",
+          "familyName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "occupation": "",
+          "employer": "",
+          "jobTitle": "",
+          "yearsInRole": null
+        },
+        "workstationSetup": {
+          "deskHeight": "",
+          "chairType": "",
+          "chairAdjustability": "",
+          "monitorPosition": "",
+          "monitorDistance": "",
+          "monitorHeight": "",
+          "keyboardPlacement": "",
+          "mousePlacement": "",
+          "lighting": "",
+          "temperature": ""
+        },
+        "postureAssessment": {
+          "sittingPosture": "",
+          "standingPosture": "",
+          "neckAngle": "flexed-20-plus",
+          "trunkAngle": "flexed-20-60",
+          "shoulderPosition": "",
+          "wristDeviation": "",
+          "neckScore": 2,
+          "trunkScore": 3,
+          "legScore": 1,
+          "upperArmScore": 1,
+          "lowerArmScore": 1,
+          "wristScore": 1
+        },
+        "repetitiveTasks": {
+          "taskDescription": "",
+          "frequency": "",
+          "durationPerSession": "",
+          "forceRequired": "",
+          "vibrationExposure": "",
+          "cycleTimeSeconds": null,
+          "staticPosture": "no",
+          "repeatedSmallMovements": "yes",
+          "rapidPostureChange": "no"
+        },
+        "manualHandling": {
+          "liftingFrequency": "none",
+          "loadWeightKg": null,
+          "shockForce": "no",
+          "couplingQuality": "good",
+          "carryDistanceMetres": null,
+          "pushPullForces": "none",
+          "teamLifting": "",
+          "mechanicalAidsAvailable": ""
+        },
+        "currentSymptoms": {
+          "painLocations": [],
+          "painSeverity": null,
+          "onsetDate": "",
+          "duration": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "impactOnWork": ""
+        },
+        "medicalHistory": {
+          "musculoskeletalConditions": [],
+          "previousInjuries": "",
+          "surgeries": "",
+          "chronicPain": "",
+          "rsiCarpalTunnel": "",
+          "backProblems": ""
+        },
+        "currentInterventions": {
+          "ergonomicEquipment": [],
+          "physiotherapy": "",
+          "occupationalTherapy": "",
+          "workplaceAdjustments": "",
+          "medications": ""
+        },
+        "psychosocialFactors": {
+          "jobSatisfaction": "",
+          "workload": "",
+          "stressLevel": "",
+          "breaksTaken": "",
+          "autonomy": "",
+          "employerSupport": ""
+        },
+        "recommendations": {
+          "equipmentChanges": "",
+          "workstationModifications": "",
+          "trainingRequired": "",
+          "breakSchedule": "",
+          "followUpDate": "",
+          "referrals": ""
+        }
+      },
+      "expected": {
+        "rebaScore": 4,
+        "minimumScore": 4,
+        "riskLevel": "Medium risk",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "REBA-NECK",
+            "system": "Neck",
+            "description": "Neck score",
+            "score": 2
+          },
+          {
+            "id": "REBA-TRUNK",
+            "system": "Trunk",
+            "description": "Trunk score",
+            "score": 3
+          },
+          {
+            "id": "REBA-LEGS",
+            "system": "Legs",
+            "description": "Leg score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOAD",
+            "system": "Load",
+            "description": "Load weight",
+            "score": 0
+          },
+          {
+            "id": "REBA-SHOCK",
+            "system": "Load",
+            "description": "Shock or rapid build-up of force",
+            "score": 0
+          },
+          {
+            "id": "REBA-UPPER-ARM",
+            "system": "Upper arm",
+            "description": "Upper arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOWER-ARM",
+            "system": "Lower arm",
+            "description": "Lower arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-WRIST",
+            "system": "Wrist",
+            "description": "Wrist score",
+            "score": 1
+          },
+          {
+            "id": "REBA-COUPLING",
+            "system": "Coupling",
+            "description": "Coupling (grip)",
+            "score": 0
+          },
+          {
+            "id": "REBA-STATIC",
+            "system": "Activity",
+            "description": "Posture held for longer than 1 minute",
+            "score": 0
+          },
+          {
+            "id": "REBA-REPEATED",
+            "system": "Activity",
+            "description": "Small-range actions repeated more than 4 times a minute",
+            "score": 1
+          },
+          {
+            "id": "REBA-RAPID",
+            "system": "Activity",
+            "description": "Rapid large changes in posture, or an unstable base",
+            "score": 0
+          },
+          {
+            "id": "REBA-SCORE-A",
+            "system": "Table A",
+            "description": "Score A: table A gives 4, plus load and shock",
+            "score": 4
+          },
+          {
+            "id": "REBA-SCORE-B",
+            "system": "Table B",
+            "description": "Score B: table B gives 1, plus coupling",
+            "score": 1
+          },
+          {
+            "id": "REBA-SCORE-C",
+            "system": "Table C",
+            "description": "Score C: table C, from score A and score B",
+            "score": 3
+          },
+          {
+            "id": "REBA-TOTAL",
+            "system": "REBA",
+            "description": "REBA score: score C plus the activity score",
+            "score": 4
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "wrist-score-below-its-angle",
+      "description": "A deviated wrist scores at least 2 but 1 is recorded, so one score needs checking. The total still uses the recorded scores.",
+      "state": {
+        "demographics": {
+          "givenName": "",
+          "familyName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "occupation": "",
+          "employer": "",
+          "jobTitle": "",
+          "yearsInRole": null
+        },
+        "workstationSetup": {
+          "deskHeight": "",
+          "chairType": "",
+          "chairAdjustability": "",
+          "monitorPosition": "",
+          "monitorDistance": "",
+          "monitorHeight": "",
+          "keyboardPlacement": "",
+          "mousePlacement": "",
+          "lighting": "",
+          "temperature": ""
+        },
+        "postureAssessment": {
+          "sittingPosture": "",
+          "standingPosture": "",
+          "neckAngle": "flexed-0-20",
+          "trunkAngle": "flexed-0-20",
+          "shoulderPosition": "",
+          "wristDeviation": "radial-deviated",
+          "neckScore": 1,
+          "trunkScore": 2,
+          "legScore": 1,
+          "upperArmScore": 1,
+          "lowerArmScore": 1,
+          "wristScore": 1
+        },
+        "repetitiveTasks": {
+          "taskDescription": "",
+          "frequency": "",
+          "durationPerSession": "",
+          "forceRequired": "",
+          "vibrationExposure": "",
+          "cycleTimeSeconds": null,
+          "staticPosture": "no",
+          "repeatedSmallMovements": "yes",
+          "rapidPostureChange": "no"
+        },
+        "manualHandling": {
+          "liftingFrequency": "none",
+          "loadWeightKg": null,
+          "shockForce": "no",
+          "couplingQuality": "good",
+          "carryDistanceMetres": null,
+          "pushPullForces": "none",
+          "teamLifting": "",
+          "mechanicalAidsAvailable": ""
+        },
+        "currentSymptoms": {
+          "painLocations": [],
+          "painSeverity": null,
+          "onsetDate": "",
+          "duration": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "impactOnWork": ""
+        },
+        "medicalHistory": {
+          "musculoskeletalConditions": [],
+          "previousInjuries": "",
+          "surgeries": "",
+          "chronicPain": "",
+          "rsiCarpalTunnel": "",
+          "backProblems": ""
+        },
+        "currentInterventions": {
+          "ergonomicEquipment": [],
+          "physiotherapy": "",
+          "occupationalTherapy": "",
+          "workplaceAdjustments": "",
+          "medications": ""
+        },
+        "psychosocialFactors": {
+          "jobSatisfaction": "",
+          "workload": "",
+          "stressLevel": "",
+          "breaksTaken": "",
+          "autonomy": "",
+          "employerSupport": ""
+        },
+        "recommendations": {
+          "equipmentChanges": "",
+          "workstationModifications": "",
+          "trainingRequired": "",
+          "breakSchedule": "",
+          "followUpDate": "",
+          "referrals": ""
+        }
+      },
+      "expected": {
+        "rebaScore": 2,
+        "minimumScore": 2,
+        "riskLevel": "Low risk",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "REBA-NECK",
+            "system": "Neck",
+            "description": "Neck score",
+            "score": 1
+          },
+          {
+            "id": "REBA-TRUNK",
+            "system": "Trunk",
+            "description": "Trunk score",
+            "score": 2
+          },
+          {
+            "id": "REBA-LEGS",
+            "system": "Legs",
+            "description": "Leg score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOAD",
+            "system": "Load",
+            "description": "Load weight",
+            "score": 0
+          },
+          {
+            "id": "REBA-SHOCK",
+            "system": "Load",
+            "description": "Shock or rapid build-up of force",
+            "score": 0
+          },
+          {
+            "id": "REBA-UPPER-ARM",
+            "system": "Upper arm",
+            "description": "Upper arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOWER-ARM",
+            "system": "Lower arm",
+            "description": "Lower arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-WRIST",
+            "system": "Wrist",
+            "description": "Wrist score",
+            "score": 1
+          },
+          {
+            "id": "REBA-COUPLING",
+            "system": "Coupling",
+            "description": "Coupling (grip)",
+            "score": 0
+          },
+          {
+            "id": "REBA-STATIC",
+            "system": "Activity",
+            "description": "Posture held for longer than 1 minute",
+            "score": 0
+          },
+          {
+            "id": "REBA-REPEATED",
+            "system": "Activity",
+            "description": "Small-range actions repeated more than 4 times a minute",
+            "score": 1
+          },
+          {
+            "id": "REBA-RAPID",
+            "system": "Activity",
+            "description": "Rapid large changes in posture, or an unstable base",
+            "score": 0
+          },
+          {
+            "id": "REBA-SCORE-A",
+            "system": "Table A",
+            "description": "Score A: table A gives 2, plus load and shock",
+            "score": 2
+          },
+          {
+            "id": "REBA-SCORE-B",
+            "system": "Table B",
+            "description": "Score B: table B gives 1, plus coupling",
+            "score": 1
+          },
+          {
+            "id": "REBA-SCORE-C",
+            "system": "Table C",
+            "description": "Score C: table C, from score A and score B",
+            "score": 1
+          },
+          {
+            "id": "REBA-TOTAL",
+            "system": "REBA",
+            "description": "REBA score: score C plus the activity score",
+            "score": 2
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-REBA-CHECK-001",
+            "category": "Posture",
+            "message": "Check against the recorded posture, which scores higher: Wrist score",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-angles-only",
+      "description": "No regional scores, but the angles set a least score: table A (2, 4, 1) 5 = A 5; table B (1, 1, 2) 2 = B 2; table C 4 + 1 = 5, so at least medium risk.",
+      "state": {
+        "demographics": {
+          "givenName": "",
+          "familyName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "occupation": "",
+          "employer": "",
+          "jobTitle": "",
+          "yearsInRole": null
+        },
+        "workstationSetup": {
+          "deskHeight": "",
+          "chairType": "",
+          "chairAdjustability": "",
+          "monitorPosition": "",
+          "monitorDistance": "",
+          "monitorHeight": "",
+          "keyboardPlacement": "",
+          "mousePlacement": "",
+          "lighting": "",
+          "temperature": ""
+        },
+        "postureAssessment": {
+          "sittingPosture": "",
+          "standingPosture": "",
+          "neckAngle": "twisted",
+          "trunkAngle": "flexed-60-plus",
+          "shoulderPosition": "",
+          "wristDeviation": "ulnar-deviated",
+          "neckScore": null,
+          "trunkScore": null,
+          "legScore": null,
+          "upperArmScore": null,
+          "lowerArmScore": null,
+          "wristScore": null
+        },
+        "repetitiveTasks": {
+          "taskDescription": "",
+          "frequency": "",
+          "durationPerSession": "",
+          "forceRequired": "",
+          "vibrationExposure": "",
+          "cycleTimeSeconds": null,
+          "staticPosture": "no",
+          "repeatedSmallMovements": "yes",
+          "rapidPostureChange": "no"
+        },
+        "manualHandling": {
+          "liftingFrequency": "none",
+          "loadWeightKg": null,
+          "shockForce": "no",
+          "couplingQuality": "good",
+          "carryDistanceMetres": null,
+          "pushPullForces": "none",
+          "teamLifting": "",
+          "mechanicalAidsAvailable": ""
+        },
+        "currentSymptoms": {
+          "painLocations": [],
+          "painSeverity": null,
+          "onsetDate": "",
+          "duration": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "impactOnWork": ""
+        },
+        "medicalHistory": {
+          "musculoskeletalConditions": [],
+          "previousInjuries": "",
+          "surgeries": "",
+          "chronicPain": "",
+          "rsiCarpalTunnel": "",
+          "backProblems": ""
+        },
+        "currentInterventions": {
+          "ergonomicEquipment": [],
+          "physiotherapy": "",
+          "occupationalTherapy": "",
+          "workplaceAdjustments": "",
+          "medications": ""
+        },
+        "psychosocialFactors": {
+          "jobSatisfaction": "",
+          "workload": "",
+          "stressLevel": "",
+          "breaksTaken": "",
+          "autonomy": "",
+          "employerSupport": ""
+        },
+        "recommendations": {
+          "equipmentChanges": "",
+          "workstationModifications": "",
+          "trainingRequired": "",
+          "breakSchedule": "",
+          "followUpDate": "",
+          "referrals": ""
+        }
+      },
+      "expected": {
+        "rebaScore": null,
+        "minimumScore": 5,
+        "riskLevel": "Medium risk",
+        "provisional": true,
+        "missingItems": [
+          "Neck score",
+          "Trunk score",
+          "Leg score",
+          "Upper arm score",
+          "Lower arm score",
+          "Wrist score"
+        ],
+        "firedRules": [
+          {
+            "id": "REBA-LOAD",
+            "system": "Load",
+            "description": "Load weight",
+            "score": 0
+          },
+          {
+            "id": "REBA-SHOCK",
+            "system": "Load",
+            "description": "Shock or rapid build-up of force",
+            "score": 0
+          },
+          {
+            "id": "REBA-COUPLING",
+            "system": "Coupling",
+            "description": "Coupling (grip)",
+            "score": 0
+          },
+          {
+            "id": "REBA-STATIC",
+            "system": "Activity",
+            "description": "Posture held for longer than 1 minute",
+            "score": 0
+          },
+          {
+            "id": "REBA-REPEATED",
+            "system": "Activity",
+            "description": "Small-range actions repeated more than 4 times a minute",
+            "score": 1
+          },
+          {
+            "id": "REBA-RAPID",
+            "system": "Activity",
+            "description": "Rapid large changes in posture, or an unstable base",
+            "score": 0
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-POSTURE-001",
+            "category": "Posture",
+            "message": "Extreme posture detected - immediate intervention required",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete assessment",
+            "message": "REBA score not final. Not recorded (6 of 12): Neck score; Trunk score; Leg score; Upper arm score; Lower arm score; Wrist score",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "findings-at-their-limits",
+      "description": "20 kg, pain 4, two pain sites, one condition, and long but not constant work are each just inside their limits. One workstation problem raises the low flag. A 4, B 1, table C 3 + 1 = 4.",
+      "state": {
+        "demographics": {
+          "givenName": "",
+          "familyName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "occupation": "",
+          "employer": "",
+          "jobTitle": "",
+          "yearsInRole": null
+        },
+        "workstationSetup": {
+          "deskHeight": "too-low",
+          "chairType": "",
+          "chairAdjustability": "",
+          "monitorPosition": "",
+          "monitorDistance": "",
+          "monitorHeight": "",
+          "keyboardPlacement": "",
+          "mousePlacement": "",
+          "lighting": "",
+          "temperature": ""
+        },
+        "postureAssessment": {
+          "sittingPosture": "",
+          "standingPosture": "",
+          "neckAngle": "flexed-0-20",
+          "trunkAngle": "flexed-0-20",
+          "shoulderPosition": "",
+          "wristDeviation": "",
+          "neckScore": 1,
+          "trunkScore": 2,
+          "legScore": 1,
+          "upperArmScore": 1,
+          "lowerArmScore": 1,
+          "wristScore": 1
+        },
+        "repetitiveTasks": {
+          "taskDescription": "",
+          "frequency": "frequently",
+          "durationPerSession": "more-than-4hrs",
+          "forceRequired": "",
+          "vibrationExposure": "",
+          "cycleTimeSeconds": null,
+          "staticPosture": "no",
+          "repeatedSmallMovements": "yes",
+          "rapidPostureChange": "no"
+        },
+        "manualHandling": {
+          "liftingFrequency": "occasional",
+          "loadWeightKg": 20,
+          "shockForce": "no",
+          "couplingQuality": "good",
+          "carryDistanceMetres": null,
+          "pushPullForces": "none",
+          "teamLifting": "",
+          "mechanicalAidsAvailable": "no"
+        },
+        "currentSymptoms": {
+          "painLocations": [
+            "neck",
+            "lower back"
+          ],
+          "painSeverity": 4,
+          "onsetDate": "",
+          "duration": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "impactOnWork": ""
+        },
+        "medicalHistory": {
+          "musculoskeletalConditions": [
+            "Tennis elbow"
+          ],
+          "previousInjuries": "",
+          "surgeries": "",
+          "chronicPain": "",
+          "rsiCarpalTunnel": "",
+          "backProblems": ""
+        },
+        "currentInterventions": {
+          "ergonomicEquipment": [],
+          "physiotherapy": "",
+          "occupationalTherapy": "",
+          "workplaceAdjustments": "",
+          "medications": ""
+        },
+        "psychosocialFactors": {
+          "jobSatisfaction": "",
+          "workload": "",
+          "stressLevel": "",
+          "breaksTaken": "",
+          "autonomy": "",
+          "employerSupport": ""
+        },
+        "recommendations": {
+          "equipmentChanges": "",
+          "workstationModifications": "",
+          "trainingRequired": "",
+          "breakSchedule": "",
+          "followUpDate": "",
+          "referrals": ""
+        }
+      },
+      "expected": {
+        "rebaScore": 4,
+        "minimumScore": 4,
+        "riskLevel": "Medium risk",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "REBA-NECK",
+            "system": "Neck",
+            "description": "Neck score",
+            "score": 1
+          },
+          {
+            "id": "REBA-TRUNK",
+            "system": "Trunk",
+            "description": "Trunk score",
+            "score": 2
+          },
+          {
+            "id": "REBA-LEGS",
+            "system": "Legs",
+            "description": "Leg score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOAD",
+            "system": "Load",
+            "description": "Load weight",
+            "score": 2
+          },
+          {
+            "id": "REBA-SHOCK",
+            "system": "Load",
+            "description": "Shock or rapid build-up of force",
+            "score": 0
+          },
+          {
+            "id": "REBA-UPPER-ARM",
+            "system": "Upper arm",
+            "description": "Upper arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOWER-ARM",
+            "system": "Lower arm",
+            "description": "Lower arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-WRIST",
+            "system": "Wrist",
+            "description": "Wrist score",
+            "score": 1
+          },
+          {
+            "id": "REBA-COUPLING",
+            "system": "Coupling",
+            "description": "Coupling (grip)",
+            "score": 0
+          },
+          {
+            "id": "REBA-STATIC",
+            "system": "Activity",
+            "description": "Posture held for longer than 1 minute",
+            "score": 0
+          },
+          {
+            "id": "REBA-REPEATED",
+            "system": "Activity",
+            "description": "Small-range actions repeated more than 4 times a minute",
+            "score": 1
+          },
+          {
+            "id": "REBA-RAPID",
+            "system": "Activity",
+            "description": "Rapid large changes in posture, or an unstable base",
+            "score": 0
+          },
+          {
+            "id": "REBA-SCORE-A",
+            "system": "Table A",
+            "description": "Score A: table A gives 2, plus load and shock",
+            "score": 4
+          },
+          {
+            "id": "REBA-SCORE-B",
+            "system": "Table B",
+            "description": "Score B: table B gives 1, plus coupling",
+            "score": 1
+          },
+          {
+            "id": "REBA-SCORE-C",
+            "system": "Table C",
+            "description": "Score C: table C, from score A and score B",
+            "score": 3
+          },
+          {
+            "id": "REBA-TOTAL",
+            "system": "REBA",
+            "description": "REBA score: score C plus the activity score",
+            "score": 4
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-WS-003",
+            "category": "Workstation",
+            "message": "Workstation setup to correct: desk height",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "findings-past-their-limits",
+      "description": "Each finding is just past its limit and raises its flag. The REBA score does not change with them: 4.",
+      "state": {
+        "demographics": {
+          "givenName": "",
+          "familyName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "occupation": "",
+          "employer": "",
+          "jobTitle": "",
+          "yearsInRole": null
+        },
+        "workstationSetup": {
+          "deskHeight": "too-high",
+          "chairType": "",
+          "chairAdjustability": "no",
+          "monitorPosition": "",
+          "monitorDistance": "",
+          "monitorHeight": "below-eye-level",
+          "keyboardPlacement": "too-far",
+          "mousePlacement": "",
+          "lighting": "",
+          "temperature": ""
+        },
+        "postureAssessment": {
+          "sittingPosture": "slouched",
+          "standingPosture": "",
+          "neckAngle": "flexed-0-20",
+          "trunkAngle": "flexed-0-20",
+          "shoulderPosition": "",
+          "wristDeviation": "",
+          "neckScore": 1,
+          "trunkScore": 2,
+          "legScore": 1,
+          "upperArmScore": 1,
+          "lowerArmScore": 1,
+          "wristScore": 1
+        },
+        "repetitiveTasks": {
+          "taskDescription": "",
+          "frequency": "constantly",
+          "durationPerSession": "more-than-4hrs",
+          "forceRequired": "heavy",
+          "vibrationExposure": "yes",
+          "cycleTimeSeconds": null,
+          "staticPosture": "no",
+          "repeatedSmallMovements": "yes",
+          "rapidPostureChange": "no"
+        },
+        "manualHandling": {
+          "liftingFrequency": "constant",
+          "loadWeightKg": 21,
+          "shockForce": "no",
+          "couplingQuality": "good",
+          "carryDistanceMetres": null,
+          "pushPullForces": "heavy",
+          "teamLifting": "no",
+          "mechanicalAidsAvailable": "no"
+        },
+        "currentSymptoms": {
+          "painLocations": [
+            "neck",
+            "lower back",
+            "right wrist"
+          ],
+          "painSeverity": 8,
+          "onsetDate": "",
+          "duration": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "impactOnWork": "severe"
+        },
+        "medicalHistory": {
+          "musculoskeletalConditions": [
+            "Tennis elbow",
+            "Rotator cuff tendinopathy"
+          ],
+          "previousInjuries": "",
+          "surgeries": "",
+          "chronicPain": "",
+          "rsiCarpalTunnel": "",
+          "backProblems": ""
+        },
+        "currentInterventions": {
+          "ergonomicEquipment": [],
+          "physiotherapy": "",
+          "occupationalTherapy": "",
+          "workplaceAdjustments": "",
+          "medications": ""
+        },
+        "psychosocialFactors": {
+          "jobSatisfaction": "",
+          "workload": "",
+          "stressLevel": "very-high",
+          "breaksTaken": "none",
+          "autonomy": "",
+          "employerSupport": "poor"
+        },
+        "recommendations": {
+          "equipmentChanges": "",
+          "workstationModifications": "",
+          "trainingRequired": "",
+          "breakSchedule": "",
+          "followUpDate": "",
+          "referrals": ""
+        }
+      },
+      "expected": {
+        "rebaScore": 4,
+        "minimumScore": 4,
+        "riskLevel": "Medium risk",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "REBA-NECK",
+            "system": "Neck",
+            "description": "Neck score",
+            "score": 1
+          },
+          {
+            "id": "REBA-TRUNK",
+            "system": "Trunk",
+            "description": "Trunk score",
+            "score": 2
+          },
+          {
+            "id": "REBA-LEGS",
+            "system": "Legs",
+            "description": "Leg score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOAD",
+            "system": "Load",
+            "description": "Load weight",
+            "score": 2
+          },
+          {
+            "id": "REBA-SHOCK",
+            "system": "Load",
+            "description": "Shock or rapid build-up of force",
+            "score": 0
+          },
+          {
+            "id": "REBA-UPPER-ARM",
+            "system": "Upper arm",
+            "description": "Upper arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOWER-ARM",
+            "system": "Lower arm",
+            "description": "Lower arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-WRIST",
+            "system": "Wrist",
+            "description": "Wrist score",
+            "score": 1
+          },
+          {
+            "id": "REBA-COUPLING",
+            "system": "Coupling",
+            "description": "Coupling (grip)",
+            "score": 0
+          },
+          {
+            "id": "REBA-STATIC",
+            "system": "Activity",
+            "description": "Posture held for longer than 1 minute",
+            "score": 0
+          },
+          {
+            "id": "REBA-REPEATED",
+            "system": "Activity",
+            "description": "Small-range actions repeated more than 4 times a minute",
+            "score": 1
+          },
+          {
+            "id": "REBA-RAPID",
+            "system": "Activity",
+            "description": "Rapid large changes in posture, or an unstable base",
+            "score": 0
+          },
+          {
+            "id": "REBA-SCORE-A",
+            "system": "Table A",
+            "description": "Score A: table A gives 2, plus load and shock",
+            "score": 4
+          },
+          {
+            "id": "REBA-SCORE-B",
+            "system": "Table B",
+            "description": "Score B: table B gives 1, plus coupling",
+            "score": 1
+          },
+          {
+            "id": "REBA-SCORE-C",
+            "system": "Table C",
+            "description": "Score C: table C, from score A and score B",
+            "score": 3
+          },
+          {
+            "id": "REBA-TOTAL",
+            "system": "REBA",
+            "description": "REBA score: score C plus the activity score",
+            "score": 4
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-MANUAL-001",
+            "category": "Manual Handling",
+            "message": "Heavy lifting (>20kg) without mechanical aids - immediate risk",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-PAIN-001",
+            "category": "Symptoms",
+            "message": "Severe pain reported (8/10) - urgent clinical review",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-DURATION-001",
+            "category": "Work Pattern",
+            "message": "Constant repetitive tasks >4 hours per session - high repetitive strain risk",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-MANUAL-002",
+            "category": "Manual Handling",
+            "message": "Constant lifting without team support",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-MANUAL-003",
+            "category": "Manual Handling",
+            "message": "Heavy push or pull forces - assess the handling task",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-FORCE-001",
+            "category": "Repetitive Tasks",
+            "message": "Heavy force in a repetitive task - review the task design",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-BREAKS-001",
+            "category": "Work Pattern",
+            "message": "No breaks taken - increased risk of musculoskeletal injury",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-VIBRATION-001",
+            "category": "Vibration",
+            "message": "Vibration exposure present - monitor for HAVS symptoms",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-WS-001",
+            "category": "Workstation",
+            "message": "Multiple workstation issues: desk height, monitor height, keyboard placement",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-WS-002",
+            "category": "Workstation",
+            "message": "Non-adjustable chair - recommend ergonomic chair assessment",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-WORK-002",
+            "category": "Symptoms",
+            "message": "Severe impact on work - occupational health review",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-PAIN-002",
+            "category": "Symptoms",
+            "message": "Pain in 3 body areas - comprehensive assessment needed",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-MSK-001",
+            "category": "Medical History",
+            "message": "2 pre-existing musculoskeletal conditions",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-STRESS-001",
+            "category": "Psychosocial",
+            "message": "Very high stress level - psychosocial risk factors present",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-POSTURE-002",
+            "category": "Posture",
+            "message": "Poor sitting or standing posture - give posture advice",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-MANUAL-004",
+            "category": "Manual Handling",
+            "message": "Frequent lifting - assess the handling task",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-SUPPORT-001",
+            "category": "Psychosocial",
+            "message": "Poor employer support - may hinder ergonomic improvements",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "heavy-load-with-aids-and-team",
+      "description": "Lifting aids and a team remove the two lifting alerts, leaving only the frequency flag. Pain 7 is the top of moderate. Two workstation problems raise the low flag.",
+      "state": {
+        "demographics": {
+          "givenName": "",
+          "familyName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "occupation": "",
+          "employer": "",
+          "jobTitle": "",
+          "yearsInRole": null
+        },
+        "workstationSetup": {
+          "deskHeight": "",
+          "chairType": "",
+          "chairAdjustability": "",
+          "monitorPosition": "",
+          "monitorDistance": "",
+          "monitorHeight": "",
+          "keyboardPlacement": "",
+          "mousePlacement": "awkward-reach",
+          "lighting": "glare-present",
+          "temperature": ""
+        },
+        "postureAssessment": {
+          "sittingPosture": "leaning-forward",
+          "standingPosture": "",
+          "neckAngle": "flexed-0-20",
+          "trunkAngle": "flexed-0-20",
+          "shoulderPosition": "",
+          "wristDeviation": "",
+          "neckScore": 1,
+          "trunkScore": 2,
+          "legScore": 1,
+          "upperArmScore": 1,
+          "lowerArmScore": 1,
+          "wristScore": 1
+        },
+        "repetitiveTasks": {
+          "taskDescription": "",
+          "frequency": "",
+          "durationPerSession": "",
+          "forceRequired": "",
+          "vibrationExposure": "",
+          "cycleTimeSeconds": null,
+          "staticPosture": "no",
+          "repeatedSmallMovements": "yes",
+          "rapidPostureChange": "no"
+        },
+        "manualHandling": {
+          "liftingFrequency": "constant",
+          "loadWeightKg": 25,
+          "shockForce": "no",
+          "couplingQuality": "good",
+          "carryDistanceMetres": null,
+          "pushPullForces": "none",
+          "teamLifting": "yes",
+          "mechanicalAidsAvailable": "yes"
+        },
+        "currentSymptoms": {
+          "painLocations": [],
+          "painSeverity": 7,
+          "onsetDate": "",
+          "duration": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "impactOnWork": "unable-to-work"
+        },
+        "medicalHistory": {
+          "musculoskeletalConditions": [],
+          "previousInjuries": "",
+          "surgeries": "",
+          "chronicPain": "yes",
+          "rsiCarpalTunnel": "yes",
+          "backProblems": "yes"
+        },
+        "currentInterventions": {
+          "ergonomicEquipment": [],
+          "physiotherapy": "",
+          "occupationalTherapy": "",
+          "workplaceAdjustments": "",
+          "medications": ""
+        },
+        "psychosocialFactors": {
+          "jobSatisfaction": "",
+          "workload": "",
+          "stressLevel": "",
+          "breaksTaken": "rarely",
+          "autonomy": "",
+          "employerSupport": ""
+        },
+        "recommendations": {
+          "equipmentChanges": "",
+          "workstationModifications": "",
+          "trainingRequired": "",
+          "breakSchedule": "",
+          "followUpDate": "",
+          "referrals": ""
+        }
+      },
+      "expected": {
+        "rebaScore": 4,
+        "minimumScore": 4,
+        "riskLevel": "Medium risk",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "REBA-NECK",
+            "system": "Neck",
+            "description": "Neck score",
+            "score": 1
+          },
+          {
+            "id": "REBA-TRUNK",
+            "system": "Trunk",
+            "description": "Trunk score",
+            "score": 2
+          },
+          {
+            "id": "REBA-LEGS",
+            "system": "Legs",
+            "description": "Leg score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOAD",
+            "system": "Load",
+            "description": "Load weight",
+            "score": 2
+          },
+          {
+            "id": "REBA-SHOCK",
+            "system": "Load",
+            "description": "Shock or rapid build-up of force",
+            "score": 0
+          },
+          {
+            "id": "REBA-UPPER-ARM",
+            "system": "Upper arm",
+            "description": "Upper arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOWER-ARM",
+            "system": "Lower arm",
+            "description": "Lower arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-WRIST",
+            "system": "Wrist",
+            "description": "Wrist score",
+            "score": 1
+          },
+          {
+            "id": "REBA-COUPLING",
+            "system": "Coupling",
+            "description": "Coupling (grip)",
+            "score": 0
+          },
+          {
+            "id": "REBA-STATIC",
+            "system": "Activity",
+            "description": "Posture held for longer than 1 minute",
+            "score": 0
+          },
+          {
+            "id": "REBA-REPEATED",
+            "system": "Activity",
+            "description": "Small-range actions repeated more than 4 times a minute",
+            "score": 1
+          },
+          {
+            "id": "REBA-RAPID",
+            "system": "Activity",
+            "description": "Rapid large changes in posture, or an unstable base",
+            "score": 0
+          },
+          {
+            "id": "REBA-SCORE-A",
+            "system": "Table A",
+            "description": "Score A: table A gives 2, plus load and shock",
+            "score": 4
+          },
+          {
+            "id": "REBA-SCORE-B",
+            "system": "Table B",
+            "description": "Score B: table B gives 1, plus coupling",
+            "score": 1
+          },
+          {
+            "id": "REBA-SCORE-C",
+            "system": "Table C",
+            "description": "Score C: table C, from score A and score B",
+            "score": 3
+          },
+          {
+            "id": "REBA-TOTAL",
+            "system": "REBA",
+            "description": "REBA score: score C plus the activity score",
+            "score": 4
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-RSI-001",
+            "category": "Medical History",
+            "message": "Existing RSI/carpal tunnel syndrome - high risk for aggravation",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-BACK-001",
+            "category": "Medical History",
+            "message": "Existing back problems - requires modified ergonomic plan",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-CHRONIC-001",
+            "category": "Medical History",
+            "message": "Chronic pain condition - consider referral to pain management",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-WORK-001",
+            "category": "Symptoms",
+            "message": "Unable to work due to symptoms - occupational health referral required",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-BREAKS-002",
+            "category": "Work Pattern",
+            "message": "Breaks taken rarely - recommend regular microbreaks",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-PAIN-003",
+            "category": "Symptoms",
+            "message": "Moderate pain reported (7/10) - review symptoms",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-POSTURE-002",
+            "category": "Posture",
+            "message": "Poor sitting or standing posture - give posture advice",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-MANUAL-004",
+            "category": "Manual Handling",
+            "message": "Frequent lifting - assess the handling task",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-WS-003",
+            "category": "Workstation",
+            "message": "Workstation setup to correct: screen glare, mouse reach",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pain-five-asymmetric-standing",
+      "description": "Pain 5 is the bottom of moderate. Asymmetric standing, frequent lifting and two workstation problems each raise a low flag.",
+      "state": {
+        "demographics": {
+          "givenName": "",
+          "familyName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "occupation": "",
+          "employer": "",
+          "jobTitle": "",
+          "yearsInRole": null
+        },
+        "workstationSetup": {
+          "deskHeight": "",
+          "chairType": "",
+          "chairAdjustability": "",
+          "monitorPosition": "",
+          "monitorDistance": "",
+          "monitorHeight": "above-eye-level",
+          "keyboardPlacement": "angled-incorrectly",
+          "mousePlacement": "",
+          "lighting": "",
+          "temperature": ""
+        },
+        "postureAssessment": {
+          "sittingPosture": "",
+          "standingPosture": "asymmetric",
+          "neckAngle": "flexed-0-20",
+          "trunkAngle": "flexed-0-20",
+          "shoulderPosition": "",
+          "wristDeviation": "",
+          "neckScore": 1,
+          "trunkScore": 2,
+          "legScore": 1,
+          "upperArmScore": 1,
+          "lowerArmScore": 1,
+          "wristScore": 1
+        },
+        "repetitiveTasks": {
+          "taskDescription": "",
+          "frequency": "",
+          "durationPerSession": "",
+          "forceRequired": "",
+          "vibrationExposure": "",
+          "cycleTimeSeconds": null,
+          "staticPosture": "no",
+          "repeatedSmallMovements": "yes",
+          "rapidPostureChange": "no"
+        },
+        "manualHandling": {
+          "liftingFrequency": "frequent",
+          "loadWeightKg": 3,
+          "shockForce": "no",
+          "couplingQuality": "good",
+          "carryDistanceMetres": null,
+          "pushPullForces": "none",
+          "teamLifting": "",
+          "mechanicalAidsAvailable": ""
+        },
+        "currentSymptoms": {
+          "painLocations": [],
+          "painSeverity": 5,
+          "onsetDate": "",
+          "duration": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "impactOnWork": ""
+        },
+        "medicalHistory": {
+          "musculoskeletalConditions": [],
+          "previousInjuries": "",
+          "surgeries": "",
+          "chronicPain": "",
+          "rsiCarpalTunnel": "",
+          "backProblems": ""
+        },
+        "currentInterventions": {
+          "ergonomicEquipment": [],
+          "physiotherapy": "",
+          "occupationalTherapy": "",
+          "workplaceAdjustments": "",
+          "medications": ""
+        },
+        "psychosocialFactors": {
+          "jobSatisfaction": "",
+          "workload": "",
+          "stressLevel": "",
+          "breaksTaken": "",
+          "autonomy": "",
+          "employerSupport": ""
+        },
+        "recommendations": {
+          "equipmentChanges": "",
+          "workstationModifications": "",
+          "trainingRequired": "",
+          "breakSchedule": "",
+          "followUpDate": "",
+          "referrals": ""
+        }
+      },
+      "expected": {
+        "rebaScore": 2,
+        "minimumScore": 2,
+        "riskLevel": "Low risk",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "REBA-NECK",
+            "system": "Neck",
+            "description": "Neck score",
+            "score": 1
+          },
+          {
+            "id": "REBA-TRUNK",
+            "system": "Trunk",
+            "description": "Trunk score",
+            "score": 2
+          },
+          {
+            "id": "REBA-LEGS",
+            "system": "Legs",
+            "description": "Leg score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOAD",
+            "system": "Load",
+            "description": "Load weight",
+            "score": 0
+          },
+          {
+            "id": "REBA-SHOCK",
+            "system": "Load",
+            "description": "Shock or rapid build-up of force",
+            "score": 0
+          },
+          {
+            "id": "REBA-UPPER-ARM",
+            "system": "Upper arm",
+            "description": "Upper arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-LOWER-ARM",
+            "system": "Lower arm",
+            "description": "Lower arm score",
+            "score": 1
+          },
+          {
+            "id": "REBA-WRIST",
+            "system": "Wrist",
+            "description": "Wrist score",
+            "score": 1
+          },
+          {
+            "id": "REBA-COUPLING",
+            "system": "Coupling",
+            "description": "Coupling (grip)",
+            "score": 0
+          },
+          {
+            "id": "REBA-STATIC",
+            "system": "Activity",
+            "description": "Posture held for longer than 1 minute",
+            "score": 0
+          },
+          {
+            "id": "REBA-REPEATED",
+            "system": "Activity",
+            "description": "Small-range actions repeated more than 4 times a minute",
+            "score": 1
+          },
+          {
+            "id": "REBA-RAPID",
+            "system": "Activity",
+            "description": "Rapid large changes in posture, or an unstable base",
+            "score": 0
+          },
+          {
+            "id": "REBA-SCORE-A",
+            "system": "Table A",
+            "description": "Score A: table A gives 2, plus load and shock",
+            "score": 2
+          },
+          {
+            "id": "REBA-SCORE-B",
+            "system": "Table B",
+            "description": "Score B: table B gives 1, plus coupling",
+            "score": 1
+          },
+          {
+            "id": "REBA-SCORE-C",
+            "system": "Table C",
+            "description": "Score C: table C, from score A and score B",
+            "score": 1
+          },
+          {
+            "id": "REBA-TOTAL",
+            "system": "REBA",
+            "description": "REBA score: score C plus the activity score",
+            "score": 2
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-PAIN-003",
+            "category": "Symptoms",
+            "message": "Moderate pain reported (5/10) - review symptoms",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-POSTURE-002",
+            "category": "Posture",
+            "message": "Poor sitting or standing posture - give posture advice",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-MANUAL-004",
+            "category": "Manual Handling",
+            "message": "Frequent lifting - assess the handling task",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-WS-003",
+            "category": "Workstation",
+            "message": "Workstation setup to correct: monitor height, keyboard placement",
+            "priority": "low"
           }
         ]
       }

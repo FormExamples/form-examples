@@ -20,7 +20,7 @@ export function buildPdfDocument(
 ): TDocumentDefinitions {
   const urgencyColour = URGENCY_COLOURS[result.finalUrgency] ?? '#4b5563';
   const patientName =
-    `${data.patient.firstName} ${data.patient.lastName}`.trim() || 'Patient not named';
+    `${data.patient.givenName} ${data.patient.familyName}`.trim() || 'Patient not named';
 
   const content: TDocumentDefinitions['content'] = [
     {

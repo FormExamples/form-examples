@@ -8,7 +8,7 @@ import type { HlaAssociationRequest } from './types';
 function safeRoutine(): HlaAssociationRequest {
   const d = createDefaultRequest();
   d.patient.familyName = 'Doe';
-  d.patient.givenNames = 'Jane';
+  d.patient.givenName = 'Jane';
   d.patient.birthDate = '1981-02-02';
   d.patient.ethnicity = 'White British';
   d.patient.nationalHealthIdentifier = '900 000 0002';

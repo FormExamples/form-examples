@@ -6,7 +6,8 @@ CREATE TABLE united_kingdom_birth_registration.patient (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     deleted_at TIMESTAMPTZ DEFAULT NULL,
 
-    name VARCHAR(255) NOT NULL,
+    given_name VARCHAR(255) NOT NULL DEFAULT '',
+    family_name VARCHAR(255) NOT NULL,
     birth_date DATE NOT NULL,
     sex VARCHAR(20) NOT NULL DEFAULT '' CHECK (sex IN ('female', 'male', 'indeterminate', '')),
     email TEXT,
@@ -37,8 +38,10 @@ COMMENT ON COLUMN united_kingdom_birth_registration.patient.updated_at IS
     'Timestamp when the record was updated most-recently.';
 COMMENT ON COLUMN united_kingdom_birth_registration.patient.deleted_at IS
     'Timestamp when the record was deleted a.k.a. soft-removed.';
-COMMENT ON COLUMN united_kingdom_birth_registration.patient.name IS
-    'Full name of the child.';
+COMMENT ON COLUMN united_kingdom_birth_registration.patient.given_name IS
+    'Given name or names. Blank if not recorded, or if the person has only one name.';
+COMMENT ON COLUMN united_kingdom_birth_registration.patient.family_name IS
+    'Family name, or the whole name if the person has only one name.';
 COMMENT ON COLUMN united_kingdom_birth_registration.patient.birth_date IS
     'Date of birth of the child.';
 COMMENT ON COLUMN united_kingdom_birth_registration.patient.sex IS
@@ -68,4 +71,4 @@ COMMENT ON COLUMN united_kingdom_birth_registration.patient.allergies_summary IS
 
 CREATE INDEX patient_name_trgm_idx
     ON united_kingdom_birth_registration.patient
-    USING GIN (name gin_trgm_ops);
+    USING GIN ((given_name || ' ' || family_name) gin_trgm_ops);

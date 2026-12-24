@@ -22,7 +22,7 @@
  *
  * @typedef {Object} Donor
  * @property {string} title
- * @property {string} givenNames
+ * @property {string} givenName
  * @property {string} familyName
  * @property {string} otherNamesUsed
  * @property {string} birthDate
@@ -39,7 +39,7 @@
  *
  * @typedef {Object} Attorney
  * @property {string} title
- * @property {string} givenNames
+ * @property {string} givenName
  * @property {string} familyName
  * @property {string} birthDate
  * @property {string} email
@@ -55,7 +55,7 @@
  *
  * @typedef {Object} CertificateProvider
  * @property {string} title
- * @property {string} givenNames
+ * @property {string} givenName
  * @property {string} familyName
  * @property {string} email
  * @property {string} phone
@@ -73,7 +73,7 @@
  *
  * @typedef {Object} PersonToNotify
  * @property {string} title
- * @property {string} givenNames
+ * @property {string} givenName
  * @property {string} familyName
  * @property {string} email
  * @property {string} phone

@@ -1747,7 +1747,7 @@ components:
           type: string
           maxLength: 255
           description: 'When the sample is from a relative: the recipient''s family name.'
-        recipientGivenNames:
+        recipientGivenName:
           type: string
           maxLength: 255
           description: 'When the sample is from a relative: the recipient''s given names.'
@@ -1869,7 +1869,7 @@ components:
       - referrerOrganization
       - copyOfReportTo
       - recipientFamilyName
-      - recipientGivenNames
+      - recipientGivenName
       - recipientMedicalRecordNumber
       - relationshipToRecipient
       - urgentTesting
@@ -2147,7 +2147,7 @@ components:
           type: string
           maxLength: 255
           description: Family name (surname).
-        givenNames:
+        givenName:
           type: string
           maxLength: 255
           description: Given names (forenames).
@@ -2206,7 +2206,7 @@ components:
       - createdAt
       - updatedAt
       - familyName
-      - givenNames
+      - givenName
       - previousName
       - birthDate
       - sex

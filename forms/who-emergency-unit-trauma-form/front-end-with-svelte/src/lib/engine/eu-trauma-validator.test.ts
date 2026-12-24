@@ -18,8 +18,8 @@ function minimalCompleteAssessment(): AssessmentData {
   const d = emptyAssessment();
 
   // Step 1 — Patient Registration
-  d.patientRegistration.surname = 'Doe';
-  d.patientRegistration.firstName = 'Jane';
+  d.patientRegistration.familyName = 'Doe';
+  d.patientRegistration.givenName = 'Jane';
   d.patientRegistration.sex = 'female';
   d.patientRegistration.dateOfBirth = '1985-06-15';
   d.patientRegistration.dateOfArrival = '2025-04-20';

@@ -18,20 +18,24 @@
     <Field label="Date of birth">
       <DateInput label="Date of birth" bind:value={store.data.patient.dateOfBirth} />
     </Field>
-    <Field label="First name" inputId="step-2-first-name" error={store.errors['step-2-first-name']}>
+    <Field label="Given name" inputId="step-2-given-name" error={store.errors['step-2-given-name']}>
       <TextInput
-        id="step-2-first-name"
-        label="First name"
-        bind:value={store.data.patient.firstName}
-        aria-invalid={store.errors['step-2-first-name'] ? 'true' : undefined}
+        id="step-2-given-name"
+        label="Given name"
+        bind:value={store.data.patient.givenName}
+        aria-invalid={store.errors['step-2-given-name'] ? 'true' : undefined}
       />
     </Field>
-    <Field label="Last name" inputId="step-2-last-name" error={store.errors['step-2-last-name']}>
+    <Field
+      label="Family name"
+      inputId="step-2-family-name"
+      error={store.errors['step-2-family-name']}
+    >
       <TextInput
-        id="step-2-last-name"
-        label="Last name"
-        bind:value={store.data.patient.lastName}
-        aria-invalid={store.errors['step-2-last-name'] ? 'true' : undefined}
+        id="step-2-family-name"
+        label="Family name"
+        bind:value={store.data.patient.familyName}
+        aria-invalid={store.errors['step-2-family-name'] ? 'true' : undefined}
       />
     </Field>
     <Field label="Sex">

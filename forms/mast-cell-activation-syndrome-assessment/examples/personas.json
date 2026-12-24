@@ -12,8 +12,8 @@
       "description": "Occasional flushing, mild pruritus, bloating and fatigue across three systems: symptom score 8 — Minimal.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -186,8 +186,8 @@
       "description": "Multi-system involvement with GI, dermatological, cardiovascular and neurological symptoms: symptom score 24 — Moderate.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -408,8 +408,8 @@
       "description": "Severe symptoms across all five organ systems with anaphylactoid features: symptom score capped at 40 — Severe.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -684,8 +684,8 @@
       "description": "Hand-worked boundary: twenty severities of 1 total 20, the top of Mild; one more point is Moderate.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -954,8 +954,8 @@
       "description": "Skin and gut sections answered, total 5; twelve severities are blank, so no category is given.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },

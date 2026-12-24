@@ -16,8 +16,8 @@ function diagnoseRequest(): AbpmRequest {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Amara',
-    lastName: 'Okafor',
+    givenName: 'Amara',
+    familyName: 'Okafor',
     dateOfBirth: '1979-02-11',
     nhsNumber: '401 234 5678',
     bodyMassIndex: 27

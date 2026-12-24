@@ -2,8 +2,8 @@
 const REQUIRED_ITEMS = [
   { key: 'centreName', label: 'centre name' },
   { key: 'clinicianName', label: 'supervising clinician name' },
-  { key: 'patientSurname', label: 'surname' },
-  { key: 'patientGivenNames', label: 'given names' },
+  { key: 'patientFamilyName', label: 'surname' },
+  { key: 'patientGivenName', label: 'given names' },
   { key: 'patientBirthDate', label: 'date of birth' },
   { key: 'patientSex', label: 'sex' },
   { key: 'patientNationalityAlpha3', label: 'nationality' },

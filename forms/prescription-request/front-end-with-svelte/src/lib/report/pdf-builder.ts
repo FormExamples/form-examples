@@ -48,7 +48,7 @@ export function buildPdfDocument(
             [
               field(
                 'Name',
-                `${data.patientInformation.firstName} ${data.patientInformation.lastName}`
+                `${data.patientInformation.givenName} ${data.patientInformation.familyName}`
               ),
               field('NHS Number', data.patientInformation.nhsNumber || 'N/A')
             ],
@@ -70,7 +70,7 @@ export function buildPdfDocument(
             [
               field(
                 'Name',
-                `${data.clinicianInformation.firstName} ${data.clinicianInformation.lastName}`
+                `${data.clinicianInformation.givenName} ${data.clinicianInformation.familyName}`
               ),
               field('NHS Employee No.', data.clinicianInformation.nhsEmployeeNumber || 'N/A')
             ],

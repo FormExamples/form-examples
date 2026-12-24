@@ -1955,11 +1955,11 @@ components:
           type: string
           format: date-time
           description: Timestamp when the record was updated most-recently.
-        surname:
+        familyName:
           type: string
           maxLength: 255
           description: Surname (family name) exactly as it appears on the travel document.
-        givenNames:
+        givenName:
           type: string
           maxLength: 255
           description: Given names (one or more) exactly as they appear on the travel document.
@@ -2040,8 +2040,8 @@ components:
       required:
       - createdAt
       - updatedAt
-      - surname
-      - givenNames
+      - familyName
+      - givenName
       - sex
       - nationalityAsIso31661Alpha3
       - travelDocumentKind

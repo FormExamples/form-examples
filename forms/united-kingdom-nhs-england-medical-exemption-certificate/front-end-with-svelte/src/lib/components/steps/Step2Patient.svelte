@@ -40,13 +40,18 @@
     />
     <TextInput
       label="Forenames"
-      name="patientForenames"
-      bind:value={data.patientForenames}
+      name="patientGivenName"
+      bind:value={data.patientGivenName}
       required
     />
   </div>
 
-  <TextInput label="Surname" name="patientSurname" bind:value={data.patientSurname} required />
+  <TextInput
+    label="Surname"
+    name="patientFamilyName"
+    bind:value={data.patientFamilyName}
+    required
+  />
 
   <div class="grid grid-cols-1 gap-x-4 md:grid-cols-2">
     <TextInput

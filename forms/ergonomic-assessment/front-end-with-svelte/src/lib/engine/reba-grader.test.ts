@@ -8,8 +8,8 @@ import type { AssessmentData } from './types';
 function createLowRiskSubject(): AssessmentData {
   return {
     demographics: {
-      firstName: 'Jane',
-      lastName: 'Smith',
+      givenName: 'Jane',
+      familyName: 'Smith',
       dateOfBirth: '1990-05-15',
       sex: 'female',
       occupation: 'Office worker',

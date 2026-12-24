@@ -12,8 +12,8 @@
       "description": "CCS Class I exertional angina only, no other findings: overall cardiovascular risk low.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1972-05-14",
           "sex": "male",
           "weight": null,
@@ -139,8 +139,8 @@
       "description": "CCS Class II angina with diabetes mellitus and peripheral oedema: overall cardiovascular risk moderate.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1960-09-02",
           "sex": "female",
           "weight": null,
@@ -296,8 +296,8 @@
       "description": "CCS Class IV rest angina with unstable angina and a recent MI within 12 weeks: overall cardiovascular risk critical.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1951-03-20",
           "sex": "male",
           "weight": null,
@@ -574,8 +574,8 @@
       "description": "Worked by hand from the spec: breathless at less than ordinary effort (NYHA III, grade 3) with orthopnoea (grade 3) and a pacemaker (grade 2): high risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1972-05-14",
           "sex": "male",
           "weight": null,
@@ -720,8 +720,8 @@
       "description": "Heart attack 20 weeks ago and nothing else: past the 12-week limit for grade 4, so a previous heart attack (grade 2) and moderate risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1972-05-14",
           "sex": "male",
           "weight": null,
@@ -854,8 +854,8 @@
       "description": "Only syncope (grade 3) is recorded: high risk already, and it may be higher.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "",
           "weight": null,
@@ -994,8 +994,8 @@
       "description": "No chest pain and no heart-failure symptoms, with the history, ECG and the rest blank: a low risk cannot be given, so it is withheld.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "",
           "weight": null,

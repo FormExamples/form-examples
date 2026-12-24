@@ -28,8 +28,8 @@ function nearMiss(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    reporterFirstName: 'Anita',
-    reporterLastName: 'Shah',
+    reporterGivenName: 'Anita',
+    reporterFamilyName: 'Shah',
     reporterRole: 'pharmacist',
     facilityName: 'St Mary General',
     facilityWard: 'Pharmacy',
@@ -75,8 +75,8 @@ function moderate(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    reporterFirstName: 'Tom',
-    reporterLastName: 'Reed',
+    reporterGivenName: 'Tom',
+    reporterFamilyName: 'Reed',
     reporterRole: 'doctor',
     facilityName: 'St Mary General',
     facilityWard: 'ED',
@@ -94,7 +94,7 @@ function moderate(): AssessmentData {
   d.patientInvolvement = {
     ...d.patientInvolvement,
     patientInvolved: 'yes',
-    patientLastName: 'Doyle',
+    patientFamilyName: 'Doyle',
     patientSex: 'female',
     dutyOfCandourApplies: 'yes',
     dutyOfCandourCompleted: 'yes'
@@ -128,8 +128,8 @@ function high(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    reporterFirstName: 'Grace',
-    reporterLastName: 'Owusu',
+    reporterGivenName: 'Grace',
+    reporterFamilyName: 'Owusu',
     reporterRole: 'nurse',
     facilityName: 'St Mary General',
     facilityWard: 'Theatre 3',
@@ -146,7 +146,7 @@ function high(): AssessmentData {
   d.patientInvolvement = {
     ...d.patientInvolvement,
     patientInvolved: 'yes',
-    patientLastName: 'Khan',
+    patientFamilyName: 'Khan',
     patientSex: 'male',
     dutyOfCandourApplies: 'yes',
     dutyOfCandourCompleted: 'no'
@@ -188,8 +188,8 @@ function critical(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    reporterFirstName: 'Mark',
-    reporterLastName: 'Ellis',
+    reporterGivenName: 'Mark',
+    reporterFamilyName: 'Ellis',
     reporterRole: 'doctor',
     facilityName: 'St Mary General',
     facilityWard: 'ICU',
@@ -207,7 +207,7 @@ function critical(): AssessmentData {
   d.patientInvolvement = {
     ...d.patientInvolvement,
     patientInvolved: 'yes',
-    patientLastName: 'Barnes',
+    patientFamilyName: 'Barnes',
     patientSex: 'male',
     dutyOfCandourApplies: 'yes',
     dutyOfCandourCompleted: 'no'

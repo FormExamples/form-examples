@@ -48,8 +48,8 @@ export function computeValidityBand(lpa: Lpa): ValidityBand {
   // Field-presence threshold for "ready_for_signing": donor populated,
   // at least one attorney, decision mode picked, when-can-act picked.
   const ready =
-    !!lpa.donor.firstNames.trim() &&
-    !!lpa.donor.lastName.trim() &&
+    !!lpa.donor.givenName.trim() &&
+    !!lpa.donor.familyName.trim() &&
     !!lpa.donor.dateOfBirth &&
     lpa.attorneys.length > 0 &&
     !!lpa.decisionMode &&

@@ -15,8 +15,8 @@ pub struct Model {
     #[serde(skip)]
     pub deleted_at: Option<DateTimeWithTimeZone>,
     pub title: String,
-    pub surname: String,
-    pub forenames: String,
+    pub family_name: String,
+    pub given_name: String,
     pub name: String,
     pub birth_date: Option<Date>,
     pub sex: String,

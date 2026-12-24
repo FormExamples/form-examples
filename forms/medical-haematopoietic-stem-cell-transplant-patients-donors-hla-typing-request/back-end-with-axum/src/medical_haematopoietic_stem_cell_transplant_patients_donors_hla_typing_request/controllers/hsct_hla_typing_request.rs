@@ -44,7 +44,7 @@ pub struct Params {
     /// Recipient family name.
     pub recipient_family_name: String,
     /// Recipient given names.
-    pub recipient_given_names: String,
+    pub recipient_given_name: String,
     /// Recipient medical record number.
     pub recipient_medical_record_number: String,
     /// Recipient birth date.
@@ -98,7 +98,7 @@ impl Params {
             request_date, subject_role, donor_type, hla_typing_resolution, ethnicity, \
             clinical_details, referrer_department, referrer_organization, \
             copy_of_report_to, report_email, recipient_family_name, \
-            recipient_given_names, recipient_medical_record_number, \
+            recipient_given_name, recipient_medical_record_number, \
             recipient_birth_date, relationship_to_recipient, urgent_testing, \
             urgent_testing_reason, requested_by_signed_at, \
             consent_and_identity_confirmed, sample_collector_name, sample_collected_at, \
@@ -125,7 +125,7 @@ impl Params {
         .bind(&self.copy_of_report_to)
         .bind(&self.report_email)
         .bind(&self.recipient_family_name)
-        .bind(&self.recipient_given_names)
+        .bind(&self.recipient_given_name)
         .bind(&self.recipient_medical_record_number)
         .bind(self.recipient_birth_date)
         .bind(&self.relationship_to_recipient)
@@ -158,7 +158,7 @@ impl Params {
             status = $4, request_date = $5, subject_role = $6, donor_type = $7, \
             hla_typing_resolution = $8, ethnicity = $9, clinical_details = $10, \
             referrer_department = $11, referrer_organization = $12, copy_of_report_to = \
-            $13, report_email = $14, recipient_family_name = $15, recipient_given_names \
+            $13, report_email = $14, recipient_family_name = $15, recipient_given_name \
             = $16, recipient_medical_record_number = $17, recipient_birth_date = $18, \
             relationship_to_recipient = $19, urgent_testing = $20, urgent_testing_reason \
             = $21, requested_by_signed_at = $22, consent_and_identity_confirmed = $23, \
@@ -186,7 +186,7 @@ impl Params {
         .bind(&self.copy_of_report_to)
         .bind(&self.report_email)
         .bind(&self.recipient_family_name)
-        .bind(&self.recipient_given_names)
+        .bind(&self.recipient_given_name)
         .bind(&self.recipient_medical_record_number)
         .bind(self.recipient_birth_date)
         .bind(&self.relationship_to_recipient)

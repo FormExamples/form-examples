@@ -1,0 +1,155 @@
+#!/usr/bin/env -S node --no-warnings
+/*
+ * bin/test-engine-coverage — measure how much of each form's scoring engines its
+ * example cases run, by line, and fail if a form falls below its recorded figure.
+ *
+ * Per spec/test-coverage/. The cases are examples/personas.json: bin/test-personas
+ * checks the HTML engine's results on them, and bin/test-engine-parity checks that
+ * the Svelte engine gives the same, so every line counted has its result checked.
+ * Vitest is not counted. Lines that ran only while the loader looked for the grader
+ * are not counted either; see bin/lib/engine-coverage.js.
+ *
+ * The figure is for scoring logic: the grader, rule and flag modules. Modules of
+ * types, labels, blank forms, helpers, export and import (NO_TARGET) are left out of
+ * it; --files lists them too.
+ *
+ * Usage:
+ *   bin/test-engine-coverage [--files] [--missed] [--jobs N] [<slug>...]
+ *   bin/test-engine-coverage --check-baseline [<slug>...]   # what CI runs
+ *   bin/test-engine-coverage --update-baseline              # every form
+ *
+ *   --files     print each module's figure
+ *   --missed    print the lines no example case runs
+ *   --jobs N    forms measured at once (default: the number of processors)
+ *
+ * etc/engine-coverage-baseline.tsv holds each form's HTML and Svelte figure, in
+ * percent. A figure may not fall. A form that is not listed must reach the target,
+ * 99%, so a new form starts there. A "-" means nothing to measure: no engine, or
+ * no example cases.
+ *
+ * Exits 1 if a form cannot be measured or, with --check-baseline, falls short.
+ */
+
+'use strict';
+
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { spawn } = require('child_process');
+
+const ROOT = path.resolve(__dirname, '..');
+const BASELINE = path.join(ROOT, 'etc', 'engine-coverage-baseline.tsv');
+const TARGET = 99;
+const NO_TARGET = new RegExp('/(types|utils|labels|options|constants|index|factory|defaults|result-text|report|exports|'
+  + 'linkage|sample-data|schemas?|paths|bulk-import|form-export|form-import|restore-banner|wizard|comparison-app)[.][jt]s$');
+const SIDES = {
+  html: ['bin/test-personas'],
+  svelte: ['bin/test-engine-parity', '--generated', '0'],
+};
+
+function measure(slug, side, dir) {
+  const out = path.join(dir, `${slug}.${side}.json`);
+  const env = { ...process.env, ENGINE_COVERAGE_SIDE: side, ENGINE_COVERAGE_SLUG: slug, ENGINE_COVERAGE_OUT: out };
+  return new Promise((done) => {
+    const child = spawn(process.execPath,
+      ['--no-warnings', '--require', path.join(__dirname, 'lib', 'engine-coverage.js'), ...SIDES[side], slug],
+      { cwd: ROOT, env, stdio: 'ignore' });
+    child.on('close', () => done(fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : null));
+  });
+}
+
+function percent(files) {
+  const scored = Object.entries(files).filter(([name]) => !NO_TARGET.test(name)).map(([, f]) => f);
+  const lines = scored.reduce((n, f) => n + f.lines, 0);
+  // Rounded down, so that 100 means every line.
+  return lines ? Math.floor((1000 * scored.reduce((n, f) => n + f.covered, 0)) / lines) / 10 : null;
+}
+
+function readBaseline() {
+  const map = new Map();
+  if (!fs.existsSync(BASELINE)) return map;
+  for (const line of fs.readFileSync(BASELINE, 'utf8').split('\n')) {
+    if (!line || line.startsWith('#')) continue;
+    const [slug, html, svelte] = line.split('\t');
+    map.set(slug, { html: html === '-' ? null : Number(html), svelte: svelte === '-' ? null : Number(svelte) });
+  }
+  return map;
+}
+
+const show = (n) => (n === null ? '-' : n.toFixed(1));
+
+async function main() {
+  const args = process.argv.slice(2);
+  if (args.includes('--help') || args.includes('-h')) {
+    console.log(fs.readFileSync(__filename, 'utf8').split('*/')[0].split('\n').slice(2).map((l) => l.replace(/^ \* ?/, '')).join('\n'));
+    return 0;
+  }
+  const check = args.includes('--check-baseline');
+  const update = args.includes('--update-baseline');
+  const at = args.indexOf('--jobs');
+  const jobs = at >= 0 ? Number(args[at + 1]) : os.availableParallelism();
+  if (!Number.isInteger(jobs) || jobs < 1) { console.error('error: --jobs needs a whole number, 1 or more'); return 2; }
+  const named = args.filter((a, i) => !a.startsWith('--') && !(at >= 0 && i === at + 1));
+  if (update && named.length) { console.error('error: --update-baseline covers every form'); return 2; }
+  const slugs = named.length ? named : fs.readdirSync(path.join(ROOT, 'forms')).filter((s) => fs.existsSync(path.join(ROOT, 'forms', s, 'front-end-with-html'))).sort();
+
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'engine-coverage-'));
+  const results = new Map();
+  try {
+    const queue = [...slugs];
+    await Promise.all(Array.from({ length: jobs }, async () => {
+      for (let slug = queue.shift(); slug; slug = queue.shift()) {
+        const cases = fs.existsSync(path.join(ROOT, 'forms', slug, 'examples', 'personas.json'));
+        results.set(slug, cases
+          ? { html: await measure(slug, 'html', dir), svelte: await measure(slug, 'svelte', dir) }
+          : { html: {}, svelte: {} });
+      }
+    }));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+
+  const baseline = readBaseline();
+  const rows = [];
+  let failed = 0;
+  const fail = (text) => { failed++; console.log(`FAIL ${text}`); };
+  for (const slug of slugs) {
+    const figures = {};
+    for (const side of Object.keys(SIDES)) {
+      const files = results.get(slug)[side];
+      if (!files) { fail(`${slug}: the ${side} engine could not be measured`); figures[side] = null; continue; }
+      figures[side] = percent(files);
+      const known = baseline.get(slug);
+      const least = known ? known[side] : TARGET;
+      if (check && least !== null && (figures[side] === null ? known : figures[side] < least)) {
+        fail(`${slug}: ${side} engine ${show(figures[side])}%, below ${known ? 'its baseline' : 'the target for a new form'}, ${show(least)}%`);
+      }
+      if (args.includes('--files') || args.includes('--missed')) {
+        for (const [name, f] of Object.entries(files)) {
+          console.log(`  ${slug}/${name}: ${f.covered} of ${f.lines} lines${NO_TARGET.test(name) ? ' (no target)' : ''}`);
+          if (args.includes('--missed') && f.missed.length) console.log(`    not run: ${f.missed.join(', ')}`);
+        }
+      }
+    }
+    rows.push([slug, figures.html, figures.svelte]);
+    if (!check && !update) console.log(`${slug}\t${show(figures.html)}\t${show(figures.svelte)}`);
+  }
+  if (update && !failed) {
+    fs.writeFileSync(BASELINE, [
+      '# Line coverage of the scoring engines by the example cases, in percent.',
+      '# Written by bin/test-engine-coverage --update-baseline. A figure may only rise.',
+      '# Columns: slug, HTML engine, Svelte engine.',
+      ...rows.map(([slug, html, svelte]) => `${slug}\t${show(html)}\t${show(svelte)}`),
+    ].join('\n') + '\n');
+    console.log(`wrote ${path.relative(ROOT, BASELINE)}`);
+  }
+  const summary = [1, 2].map((i) => {
+    const measured = rows.filter((r) => r[i] !== null);
+    const mean = measured.reduce((n, r) => n + r[i], 0) / (measured.length || 1);
+    return `${i === 1 ? 'HTML' : 'Svelte'} ${mean.toFixed(1)}% on average, ${measured.filter((r) => r[i] >= TARGET).length} of ${measured.length} form(s) at ${TARGET}%`;
+  });
+  console.log(`test-engine-coverage: ${summary.join('; ')}; ${failed} failed`);
+  return failed ? 1 : 0;
+}
+
+main().then((code) => process.exit(code));

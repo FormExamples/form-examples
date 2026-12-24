@@ -21,8 +21,8 @@ export function createDefault(): NuclearMedicineRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: '',
       weightKg: null

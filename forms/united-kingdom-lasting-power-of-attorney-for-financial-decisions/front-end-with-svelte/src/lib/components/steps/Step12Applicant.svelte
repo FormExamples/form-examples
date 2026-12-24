@@ -106,15 +106,15 @@
                 toggleAttorney(a.person.id, (e.currentTarget as HTMLInputElement).checked)}
             />
             <span class="text-sm text-base-content/80">
-              Attorney #{a.ordinal} &mdash; {a.person.firstNames}
-              {a.person.lastName}
+              Attorney #{a.ordinal} &mdash; {a.person.givenName}
+              {a.person.familyName}
             </span>
           </label>
           {#if selectedAttorneyIds.includes(a.person.id)}
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 ml-6 text-sm text-base-content/80">
               <p>
                 <span class="font-medium">Full name:</span>
-                {`${a.person.firstNames} ${a.person.lastName}`.trim() || '(not set)'}
+                {`${a.person.givenName} ${a.person.familyName}`.trim() || '(not set)'}
               </p>
               <p>
                 <span class="font-medium">Date of birth:</span>

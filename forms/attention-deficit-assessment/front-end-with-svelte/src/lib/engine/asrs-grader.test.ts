@@ -7,8 +7,8 @@ import type { AssessmentData } from './types';
 function createHealthyPatient(): AssessmentData {
   return {
     demographics: {
-      firstName: 'John',
-      lastName: 'Doe',
+      givenName: 'John',
+      familyName: 'Doe',
       dateOfBirth: '1990-06-15',
       sex: 'male',
       occupation: 'Software Engineer',

@@ -18,8 +18,8 @@ export function createDefaultRequest(): PulmonaryFunctionTestRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: '',
       heightCm: null,

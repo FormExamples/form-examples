@@ -23,8 +23,8 @@ export interface DashboardRow {
 
 /** Build a sample with the given per-question DLQI answers (each 0–3). */
 function sample(
-  firstName: string,
-  lastName: string,
+  givenName: string,
+  familyName: string,
   dob: string,
   sex: 'male' | 'female' | 'other',
   q: number[]
@@ -32,8 +32,8 @@ function sample(
   const a = createDefaultAssessment();
   a.demographics = {
     ...a.demographics,
-    firstName,
-    lastName,
+    givenName,
+    familyName,
     dateOfBirth: dob,
     sex,
     skinType: 'III'

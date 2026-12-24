@@ -12,8 +12,8 @@
       "description": "Hand-worked from the published scoring: CMAI 6 items at 2 and 23 at 1 = 35; NPI agitation 2 x 2, anxiety 1 x 2 and sleep 3 x 2 = 12, the other nine domains not present. Lowest CMAI band.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "ageYears": 79,
@@ -329,8 +329,8 @@
       "description": "Daily late-afternoon agitation needing intervention: CMAI 67 (moderate band); NPI 33.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "ageYears": 83,
@@ -664,8 +664,8 @@
       "description": "Aggressive evening behaviour posing a safety risk: CMAI 97 (severe band); NPI 68 across seven domains.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "ageYears": 86,
@@ -1005,8 +1005,8 @@
       "description": "Ten CMAI items rated 5 and one NPI domain answered. The CMAI total cannot be lower than 50 + 19 = 69, so the moderate band is provisional; neither total is given, and the safety flags do not wait.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "ageYears": 79,

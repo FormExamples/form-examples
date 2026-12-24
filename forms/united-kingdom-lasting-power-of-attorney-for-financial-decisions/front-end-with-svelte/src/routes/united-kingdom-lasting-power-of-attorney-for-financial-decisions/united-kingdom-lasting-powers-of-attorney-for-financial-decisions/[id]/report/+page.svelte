@@ -20,7 +20,7 @@
   const result = $derived(store.result);
 
   const donorFullName = $derived(
-    [data.donor.title, data.donor.firstNames, data.donor.lastName]
+    [data.donor.title, data.donor.givenName, data.donor.familyName]
       .filter((s) => s && s.length > 0)
       .join(' ')
       .trim() || '(unnamed donor)'
@@ -37,7 +37,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `lpa-${data.donor.lastName || id}.pdf`;
+        a.download = `lpa-${data.donor.familyName || id}.pdf`;
         a.click();
         URL.revokeObjectURL(url);
       } else {
@@ -181,7 +181,7 @@
         {#each data.attorneys as a (a.person.id)}
           <li>
             <strong>
-              {[a.person.title, a.person.firstNames, a.person.lastName].filter(Boolean).join(' ')}
+              {[a.person.title, a.person.givenName, a.person.familyName].filter(Boolean).join(' ')}
             </strong>
             {#if a.person.isTrustCorporation}<span
                 class="ml-1 rounded bg-base-300 px-1.5 py-0.5 text-xs"

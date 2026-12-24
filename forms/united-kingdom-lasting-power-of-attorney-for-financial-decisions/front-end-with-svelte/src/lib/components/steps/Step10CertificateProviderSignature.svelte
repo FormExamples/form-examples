@@ -66,10 +66,10 @@
         <TextInput bind:value={cp.person.title} placeholder="Mr / Mrs / Mx / Dr" />
       </Field>
       <Field label="First names">
-        <TextInput bind:value={cp.person.firstNames} />
+        <TextInput bind:value={cp.person.givenName} />
       </Field>
       <Field label="Last name">
-        <TextInput bind:value={cp.person.lastName} />
+        <TextInput bind:value={cp.person.familyName} />
       </Field>
       <Field label="Date of birth">
         <DateInput bind:value={cp.person.dateOfBirth} />

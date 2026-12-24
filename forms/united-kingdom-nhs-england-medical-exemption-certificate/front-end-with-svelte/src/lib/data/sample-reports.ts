@@ -32,8 +32,8 @@ function eligibleMyxoedema(): Fp92aApplication {
   d.practiceName = 'Riverside Surgery';
   d.completedDate = '2026-05-10';
   d.patientTitle = 'Mrs';
-  d.patientSurname = 'Hughes';
-  d.patientForenames = 'Margaret';
+  d.patientFamilyName = 'Hughes';
+  d.patientGivenName = 'Margaret';
   d.patientBirthDate = '1968-03-11';
   d.patientSex = 'female';
   d.pregnancyStatus = 'not-pregnant';
@@ -60,8 +60,8 @@ function eligibleMultiCondition(): Fp92aApplication {
   d.practiceName = 'St Mary Hospital';
   d.completedDate = '2026-05-22';
   d.patientTitle = 'Mr';
-  d.patientSurname = "O'Connor";
-  d.patientForenames = 'Sean';
+  d.patientFamilyName = "O'Connor";
+  d.patientGivenName = 'Sean';
   d.patientBirthDate = '1980-05-18';
   d.patientSex = 'male';
   d.patientAddress = '5 Oak Lane, Manchester';
@@ -90,8 +90,8 @@ function ineligibleDietOnly(): Fp92aApplication {
   d.practiceName = 'Parkview Practice';
   d.completedDate = '2026-06-01';
   d.patientTitle = 'Ms';
-  d.patientSurname = 'Khan';
-  d.patientForenames = 'Aisha';
+  d.patientFamilyName = 'Khan';
+  d.patientGivenName = 'Aisha';
   d.patientBirthDate = '1990-12-01';
   d.patientSex = 'female';
   d.pregnancyStatus = 'not-pregnant';
@@ -117,8 +117,8 @@ function requiresClarificationCancer(): Fp92aApplication {
   d.practiceName = 'City Oncology Centre';
   d.completedDate = '2026-06-12';
   d.patientTitle = 'Mrs';
-  d.patientSurname = 'Davies';
-  d.patientForenames = 'Eleanor';
+  d.patientFamilyName = 'Davies';
+  d.patientGivenName = 'Eleanor';
   d.patientBirthDate = '1972-08-30';
   d.patientSex = 'female';
   d.pregnancyStatus = 'not-pregnant';

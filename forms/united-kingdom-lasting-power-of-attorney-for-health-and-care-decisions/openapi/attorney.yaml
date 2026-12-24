@@ -314,7 +314,7 @@ components:
           type: string
           maxLength: 20
           description: Honorific title.
-        given_names:
+        given_name:
           type: string
           maxLength: 255
           description: Given names of the attorney.
@@ -373,7 +373,7 @@ components:
         - created_at
         - updated_at
         - title
-        - given_names
+        - given_name
         - family_name
         - email
         - phone

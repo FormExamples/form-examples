@@ -29,8 +29,8 @@ function goldI(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dateOfBirth: '1962-04-12',
     sex: 'male',
     weight: 82,
@@ -98,8 +98,8 @@ function goldII(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1957-09-30',
     sex: 'female',
     weight: 68,
@@ -173,8 +173,8 @@ function goldIII(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1949-01-22',
     sex: 'female',
     weight: 58,
@@ -245,8 +245,8 @@ function goldIV(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1952-11-03',
     sex: 'male',
     weight: 54,
@@ -322,7 +322,7 @@ function goldIV(): AssessmentData {
 /** Normal airflow ratio: not COPD, however severe the symptoms. */
 function notCopd(): AssessmentData {
   const d = goldI();
-  d.demographics = { ...d.demographics, firstName: 'Aisha', lastName: 'Rahman', sex: 'female' };
+  d.demographics = { ...d.demographics, givenName: 'Aisha', familyName: 'Rahman', sex: 'female' };
   d.spirometry = {
     ...d.spirometry,
     fev1: 2.6,
@@ -337,7 +337,7 @@ function notCopd(): AssessmentData {
 /** Spirometry not done yet: no GOLD grade. */
 function noSpirometry(): AssessmentData {
   const d = goldII();
-  d.demographics = { ...d.demographics, firstName: 'Tomasz', lastName: 'Nowak', sex: 'male' };
+  d.demographics = { ...d.demographics, givenName: 'Tomasz', familyName: 'Nowak', sex: 'male' };
   d.spirometry = {
     ...d.spirometry,
     fev1: null,

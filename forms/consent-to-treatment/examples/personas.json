@@ -12,8 +12,8 @@
       "description": "Every one of the engine's 26 required fields present across all eight sections — expect Complete at 100%.",
       "state": {
         "patientInformation": {
-          "firstName": "Nadia",
-          "lastName": "Farouk",
+          "givenName": "Nadia",
+          "familyName": "Farouk",
           "dob": "1978-03-11",
           "sex": "female",
           "nhsNumber": "943 476 5937",
@@ -89,8 +89,8 @@
       "description": "Patient name, NHS number, emergency contact, and the scheduled date all left blank — 6 of 26 required fields missing — expect Incomplete, well under 100%.",
       "state": {
         "patientInformation": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dob": "1978-03-11",
           "sex": "female",
           "nhsNumber": "",
@@ -161,14 +161,14 @@
           {
             "id": "REQ-PI-001",
             "section": "patientInformation",
-            "description": "Patient first name is required",
-            "field": "firstName"
+            "description": "Patient given name is required",
+            "field": "givenName"
           },
           {
             "id": "REQ-PI-002",
             "section": "patientInformation",
-            "description": "Patient last name is required",
-            "field": "lastName"
+            "description": "Patient family name is required",
+            "field": "familyName"
           },
           {
             "id": "REQ-PI-005",
@@ -203,8 +203,8 @@
       "description": "Everything else complete; only the witness name and role were never recorded — expect Incomplete despite being 24/26, since the engine's status is binary (100% or nothing).",
       "state": {
         "patientInformation": {
-          "firstName": "Nadia",
-          "lastName": "Farouk",
+          "givenName": "Nadia",
+          "familyName": "Farouk",
           "dob": "1978-03-11",
           "sex": "female",
           "nhsNumber": "943 476 5937",
@@ -293,8 +293,8 @@
       "description": "All fields present, but the patient does not understand the risks, declines consent, and the interpreter is not named: three high flags.",
       "state": {
         "patientInformation": {
-          "firstName": "Nadia",
-          "lastName": "Farouk",
+          "givenName": "Nadia",
+          "familyName": "Farouk",
           "dob": "1978-03-11",
           "sex": "female",
           "nhsNumber": "943 476 5937",

@@ -456,13 +456,13 @@ function renderStep1() {
   });
   card.appendChild(twoCol(
     textInput({
-      label: 'Last name (family name)',
-      path: 'patientIdentification.patientLastName',
+      label: 'Family name',
+      path: 'patientIdentification.patientFamilyName',
       required: true
     }),
     textInput({
-      label: 'First name (given name)',
-      path: 'patientIdentification.patientFirstName',
+      label: 'Given name',
+      path: 'patientIdentification.patientGivenName',
       required: true
     })
   ));

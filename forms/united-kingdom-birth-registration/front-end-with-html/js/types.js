@@ -37,8 +37,8 @@
 /**
  * Step 1 -- the child.
  * @typedef {Object} Child
- * @property {string} childForenames
- * @property {string} childSurname
+ * @property {string} childGivenName
+ * @property {string} childFamilyName
  * @property {Sex} sex
  * @property {string | null} dateOfBirth      - ISO date; null when unset
  * @property {string | null} timeOfBirth      - HH:MM; null when unset
@@ -135,8 +135,8 @@
 function emptyRegistration() {
   return {
     child: {
-      childForenames: '',
-      childSurname: '',
+      childGivenName: '',
+      childFamilyName: '',
       sex: '',
       dateOfBirth: null,
       timeOfBirth: null,

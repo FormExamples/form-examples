@@ -8,8 +8,8 @@
       "description": "Healthy 36-year-old sibling, full 10/10 HLA match, ASA I, all screening negative: suitable donor, low overall risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1990-05-15",
           "sex": "female",
           "weight": 68,
@@ -195,8 +195,8 @@
       "description": "9/10 single-antigen mismatch donor with ASA II mild systemic disease (two grade-2 findings, no grade 3/4): conditionally suitable, moderate overall risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1975-09-02",
           "sex": "male",
           "weight": 82,
@@ -382,8 +382,8 @@
       "description": "Otherwise ideal 10/10 match but hepatitis B surface antigen positive on screening (grade-4 transmissible-infection contraindication): unsuitable donor, critical overall risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1982-11-20",
           "sex": "male",
           "weight": 75,
@@ -594,8 +594,8 @@
       "description": "Directive 2006/17/EC, Annex II: a donor with anti-HBc positive and HBsAg negative needs further tests and a risk assessment. Expect conditionally suitable, high risk, from ID-008 alone, with a high flag.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1990-05-15",
           "sex": "female",
           "weight": 68,
@@ -794,8 +794,8 @@
       "description": "The ideal donor with HIV and HTLV results pending and the crossmatch not recorded. Expect no eligibility or risk band, and FLAG-INCOMPLETE naming the three.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1990-05-15",
           "sex": "female",
           "weight": 68,

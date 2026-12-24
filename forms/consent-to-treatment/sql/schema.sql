@@ -80,7 +80,8 @@ CREATE TABLE consent_to_treatment.patient (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     deleted_at TIMESTAMPTZ DEFAULT NULL,
 
-    name VARCHAR(255) NOT NULL,
+    given_name VARCHAR(255) NOT NULL DEFAULT '',
+    family_name VARCHAR(255) NOT NULL,
     birth_date DATE NOT NULL,
     email TEXT,
     phone TEXT,
@@ -111,8 +112,10 @@ COMMENT ON COLUMN consent_to_treatment.patient.updated_at IS
     'Timestamp when the record was updated most-recently.';
 COMMENT ON COLUMN consent_to_treatment.patient.updated_at IS
     'Timestamp when the record was deleted a.k.a. soft-deleted.';
-COMMENT ON COLUMN consent_to_treatment.patient.name IS
-    'Name.';
+COMMENT ON COLUMN consent_to_treatment.patient.given_name IS
+    'Given name or names. Blank if not recorded, or if the person has only one name.';
+COMMENT ON COLUMN consent_to_treatment.patient.family_name IS
+    'Family name, or the whole name if the person has only one name.';
 COMMENT ON COLUMN consent_to_treatment.patient.birth_date IS
     'Birth date.';
 COMMENT ON COLUMN consent_to_treatment.patient.email IS
@@ -141,7 +144,7 @@ COMMENT ON COLUMN consent_to_treatment.patient.vo2_max IS
 CREATE INDEX patient_index_gto
     ON consent_to_treatment.patient
     USING GIN ((
-        name
+        given_name || ' ' || family_name
     ) gin_trgm_ops);
 
 COMMENT ON COLUMN consent_to_treatment.patient.deleted_at IS

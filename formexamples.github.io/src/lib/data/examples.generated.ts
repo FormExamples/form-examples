@@ -143,6 +143,22 @@ export const examples: ExampleEntry[] = [
       {
         "name": "partly-answered-at-best-medium",
         "description": "2 yes, 8 no, 6 blank: 8 at most, so medium at best. Leadership and customer-contact flags do not wait."
+      },
+      {
+        "name": "hand-worked-low-four",
+        "description": "4 yes, 12 no: the top of the low band (0-4), so do not hire yet."
+      },
+      {
+        "name": "partly-answered-ten-or-eleven",
+        "description": "10 yes, 5 no, 1 blank: 10 is medium and 11 is high, so one blank item is enough to withhold the band."
+      },
+      {
+        "name": "partly-answered-eight-blank",
+        "description": "6 yes, 2 no, 8 blank: between 6 (medium) and 14 (high), so the band is withheld. Eight blank items are all named."
+      },
+      {
+        "name": "partly-answered-nine-blank",
+        "description": "2 yes, 5 no, 9 blank: between 2 (low) and 11 (high), so the band is withheld. Eight blank items are named and the ninth is counted."
       }
     ]
   },
@@ -1190,6 +1206,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "incomplete-undecided",
         "description": "Partly answered: three items no, eye-opener blank. The dependence question is unanswered, so no negative result is given."
+      },
+      {
+        "name": "reference-one-positive",
+        "description": "One yes, three no: CAGE 1 of 4, below the cut-off of 2. Not a positive screen, but one positive item asks for further assessment."
+      },
+      {
+        "name": "incomplete-one-positive",
+        "description": "One yes, two no, one blank: the total is 1 or 2, so the band is provisional and the cut-off is undecided."
+      },
+      {
+        "name": "incomplete-one-blank-positive",
+        "description": "Two yes, one no, one blank: already a positive screen, shown as \"at least 2\" because one item is blank."
       }
     ]
   },
@@ -1295,6 +1323,78 @@ export const examples: ExampleEntry[] = [
       {
         "name": "partly-answered-result-withheld",
         "description": "A preliminary report saved part-way: test outcome (positive, negative or inconclusive) and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
+      },
+      {
+        "name": "negative-duke-plus-5",
+        "description": "A Duke score of +5 is the lowest score in the published low-risk band (+5 or more)."
+      },
+      {
+        "name": "negative-duke-plus-4",
+        "description": "A Duke score of +4 is in the published intermediate-risk band (-10 to +4), although the test is negative."
+      },
+      {
+        "name": "positive-with-chest-pain",
+        "description": "Chest pain is the finding behind the positive test, so severity is moderate without a Duke score."
+      },
+      {
+        "name": "positive-with-arrhythmia",
+        "description": "An induced arrhythmia is the finding behind the positive test, so severity is moderate."
+      },
+      {
+        "name": "positive-with-hypotension",
+        "description": "A hypotensive response is critical, and is also the finding behind the positive test, so nothing is missing for that."
+      },
+      {
+        "name": "negative-but-stopped-early",
+        "description": "A negative test that was stopped early is not a normal result: abnormal, minor, with a flag on the technique."
+      },
+      {
+        "name": "outcome-not-recorded",
+        "description": "Only the test outcome is missing, and that is enough to withhold a normal result."
+      },
+      {
+        "name": "negative-without-duke-score",
+        "description": "A negative test needs no Duke score, so the reporting category is plain \"normal\"."
+      },
+      {
+        "name": "negative-at-85-percent-heart-rate",
+        "description": "85% of predicted heart rate is the usual target, so the test is adequate and raises no technique flag."
+      },
+      {
+        "name": "ischaemia-at-5-mets",
+        "description": "ST change at 5 METs or less is ischaemia at a low workload, which is critical."
+      },
+      {
+        "name": "ischaemia-at-6-mets",
+        "description": "The same ST change at 6 METs is above the low-workload limit: abnormal and moderate."
+      },
+      {
+        "name": "only-heart-rate-percent-recorded",
+        "description": "One haemodynamic measurement is enough. Here it is the percentage of predicted heart rate."
+      },
+      {
+        "name": "only-mets-recorded",
+        "description": "One haemodynamic measurement is enough. Here it is the workload in METs."
+      },
+      {
+        "name": "no-haemodynamics-recorded",
+        "description": "A negative outcome with no haemodynamic measurement cannot support a normal result."
+      },
+      {
+        "name": "positive-duke-plus-5",
+        "description": "Positive with the lowest low-risk Duke score (+5) and no recorded finding: minor, with follow-up within 6 weeks."
+      },
+      {
+        "name": "positive-duke-plus-4",
+        "description": "Positive with the highest intermediate-risk Duke score (+4) and no recorded finding: moderate, with further imaging within 2 weeks."
+      },
+      {
+        "name": "positive-duke-minus-10",
+        "description": "The lowest intermediate-risk Duke score (-10) is still moderate, not critical."
+      },
+      {
+        "name": "positive-duke-plus-4-stopped-early",
+        "description": "Stopping early does not lower the grade: a positive test with an intermediate-risk Duke score stays moderate."
       }
     ]
   },
@@ -1357,6 +1457,34 @@ export const examples: ExampleEntry[] = [
       {
         "name": "partly-answered-screen",
         "description": "The routine palpitations referral with breathlessness ticked, and NYHA class, troponin status and requested urgency left blank. Expect no safety band or triage tier, 93% complete, query-referrer, and F-INCOMPLETE-SCREEN-001."
+      },
+      {
+        "name": "abnormal-ecg-wrong-service-no-ecg",
+        "description": "An abnormal ECG belongs with general cardiology, so the valve clinic is usually not appropriate: redirect, never reject. No ECG is recorded for an ECG referral, which raises a low flag."
+      },
+      {
+        "name": "inherited-conditions-service",
+        "description": "The inherited cardiac conditions service is not in the reason map, so it may be appropriate and a person decides."
+      },
+      {
+        "name": "nyha-class-three",
+        "description": "NYHA class III is a caution and an urgent review, although the referrer asked for routine."
+      },
+      {
+        "name": "chest-pain-character-blank",
+        "description": "Chest pain is ticked but its character is blank, and typical angina would be a red flag. No safety band or tier is given, and the referrer is asked."
+      },
+      {
+        "name": "elevated-troponin-only",
+        "description": "An elevated troponin is a red flag and an emergency without the suspected ACS box, and is accepted although the reason is blank."
+      },
+      {
+        "name": "half-complete-routine",
+        "description": "The blank fields weigh 7 of 14, so the referral is exactly 50% complete. That is enough to accept a routine referral with a clear safety screen."
+      },
+      {
+        "name": "given-name-missing",
+        "description": "A patient name needs both parts, so a missing given name loses 1 of 14: 93%."
       }
     ]
   },
@@ -1380,6 +1508,42 @@ export const examples: ExampleEntry[] = [
       {
         "name": "partly-answered-result-withheld",
         "description": "A preliminary reply saved part-way: a non-cardiac diagnosis is chosen, but the clinical summary and examination findings are not recorded. No abnormality is withheld on every axis, completeness is 60 %, and the incomplete-response flag names both items."
+      },
+      {
+        "name": "management-plan-missing",
+        "description": "The diagnosis is recorded by its category alone. Only the management plan is missing, which does not hold back the conclusion, so the flag is low."
+      },
+      {
+        "name": "clinical-summary-missing",
+        "description": "One item that the conclusion rests on is missing, so no abnormality, severity and follow-up are all withheld."
+      },
+      {
+        "name": "heart-failure-with-arrhythmia",
+        "description": "Reduced ejection fraction and an arrhythmia: major severity, with the high flag listed before the medium one."
+      },
+      {
+        "name": "structural-abnormality-only",
+        "description": "A structural abnormality alone is a cardiac condition of moderate severity, with follow-up recommended."
+      },
+      {
+        "name": "ejection-fraction-40",
+        "description": "LVEF 40% is mildly reduced (40-49%), not reduced (below 40%): a cardiac condition of minor severity."
+      },
+      {
+        "name": "ejection-fraction-50",
+        "description": "LVEF 50% is not below 50%, so it is not a cardiac finding."
+      },
+      {
+        "name": "non-cardiac-category-only",
+        "description": "The non-cardiac diagnosis category is enough for no abnormality, without the tick box."
+      },
+      {
+        "name": "no-abnormality-category",
+        "description": "The no-abnormality diagnosis category is enough on its own."
+      },
+      {
+        "name": "other-diagnosis-inconclusive",
+        "description": "A complete response with diagnosis \"other\" and no finding is inconclusive, which is not the same as normal."
       }
     ]
   },
@@ -1883,6 +2047,38 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Partly answered - orientation only",
         "description": "Only the ten orientation items are answered: time 0/5, place 5/5. The other 20 items could still bring the total to 25, so there is no total and no category; the time-orientation flag does not wait."
+      },
+      {
+        "name": "Total 23 is mild impairment, aged 64",
+        "description": "Seven items wrong: 23, the top of the mild band. Aged 64 (65 the next day), no carer and three dependent daily activities each raise a flag. Living alone is flagged only at 17 or below."
+      },
+      {
+        "name": "Total 24 is normal cognition",
+        "description": "The same person with one more item right: 24 is normal, so none of the impairment flags fires."
+      },
+      {
+        "name": "Total 18 is mild impairment, aged 65",
+        "description": "Twelve items wrong: 18, the bottom of the mild band. Aged exactly 65, so not young onset. Two points in each orientation domain and in registration are just above their limits, and two dependent activities are one too few."
+      },
+      {
+        "name": "Total 17 is severe, living alone",
+        "description": "One more item wrong: 17 is severe, and living alone is now flagged."
+      },
+      {
+        "name": "Total 10, one point in most domains",
+        "description": "10 is severe but not below 10, so there is no urgent-review flag. One point for time, place and registration is at each limit. Language 4 of 8 is above its limit, and one object was named."
+      },
+      {
+        "name": "Total 9, urgent review",
+        "description": "One more item wrong: 9 is below 10, so urgent review is flagged, and language 3 of 8 is at its limit."
+      },
+      {
+        "name": "Partly answered - at most 24",
+        "description": "Six items wrong and 19 blank: at most 24, which would be normal, so the category is withheld."
+      },
+      {
+        "name": "Partly answered - at most 23",
+        "description": "Seven items wrong: at most 23, so impairment is certain and is shown as provisional."
       }
     ]
   },
@@ -2779,6 +2975,22 @@ export const examples: ExampleEntry[] = [
       {
         "name": "partly-answered-result-withheld",
         "description": "A preliminary report saved part-way: background rhythm and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
+      },
+      {
+        "name": "recording-quality-missing",
+        "description": "Only the recording quality is missing, and that is enough to withhold a normal result."
+      },
+      {
+        "name": "excess-slow-quality-missing",
+        "description": "The slow background is graded at once as minor. The incomplete-report flag (medium) comes before the incidental finding (low)."
+      },
+      {
+        "name": "generalised-slowing-only",
+        "description": "Generalised slowing alone is an abnormal result of moderate severity."
+      },
+      {
+        "name": "seizure-without-request",
+        "description": "A recorded seizure with no originating request is critical, and also raises the unexpected-finding flag."
       }
     ]
   },
@@ -3055,6 +3267,82 @@ export const examples: ExampleEntry[] = [
       {
         "name": "partly-answered-withheld",
         "description": "Only the neck and trunk angles are recorded, both near neutral. The least possible score is 1, so the risk level is withheld."
+      },
+      {
+        "name": "negligible-one",
+        "description": "Table A (1, 2, 1) 2 = A 2; table B (1, 1, 1) 1 = B 1; table C 1, with no activity points: 1, the lowest REBA score."
+      },
+      {
+        "name": "load-4-kg",
+        "description": "A load below 5 kg adds nothing: A 2, B 1, table C 1 + 1 for repetition = 2, low risk."
+      },
+      {
+        "name": "load-5-kg",
+        "description": "5 to 10 kg adds 1: A 3, B 1, table C 2 + 1 = 3, the top of low risk."
+      },
+      {
+        "name": "load-10-kg",
+        "description": "10 kg still adds 1, not 2: A 3, B 1, table C 2 + 1 = 3."
+      },
+      {
+        "name": "load-11-kg",
+        "description": "Over 10 kg adds 2: A 4, B 1, table C 3 + 1 = 4, the bottom of medium risk."
+      },
+      {
+        "name": "medium-seven",
+        "description": "Table A (2, 4, 1) 5 + load 1 = A 6; B 1; table C 6 + 1 = 7, the top of medium risk."
+      },
+      {
+        "name": "high-eight",
+        "description": "Table A (2, 4, 1) 5 + load 2 = A 7; B 1; table C 7 + 1 = 8, the bottom of high risk."
+      },
+      {
+        "name": "high-ten",
+        "description": "Table A (2, 5, 2) 7 + load 2 = A 9; B 1; table C 9 + 1 = 10, the top of high risk."
+      },
+      {
+        "name": "very-high-eleven",
+        "description": "As above with a shock load: A 10; table C 10 + 1 = 11, the bottom of very high risk."
+      },
+      {
+        "name": "arm-posture-unacceptable-grip",
+        "description": "A 2; table B (upper arm 2, lower arm 2, wrist 2) 3 + grip 3 = B 6; table C 4 + 3 activity points = 7. A wrist score of 2 is the least that a deviated wrist allows, so nothing needs checking."
+      },
+      {
+        "name": "fair-grip",
+        "description": "A 2; table B (3, 1, 2) 4 + fair grip 1 = B 5; table C 4 + 1 = 5."
+      },
+      {
+        "name": "poor-grip",
+        "description": "A 2; table B (3, 1, 2) 4 + poor grip 2 = B 6; table C 4 + 1 = 5."
+      },
+      {
+        "name": "scores-at-the-least-the-angle-allows",
+        "description": "Neck flexion over 20 degrees scores at least 2, and trunk flexion of 20-60 degrees at least 3. Both do, so nothing needs checking. A 4, B 1, table C 3 + 1 = 4."
+      },
+      {
+        "name": "wrist-score-below-its-angle",
+        "description": "A deviated wrist scores at least 2 but 1 is recorded, so one score needs checking. The total still uses the recorded scores."
+      },
+      {
+        "name": "partly-answered-angles-only",
+        "description": "No regional scores, but the angles set a least score: table A (2, 4, 1) 5 = A 5; table B (1, 1, 2) 2 = B 2; table C 4 + 1 = 5, so at least medium risk."
+      },
+      {
+        "name": "findings-at-their-limits",
+        "description": "20 kg, pain 4, two pain sites, one condition, and long but not constant work are each just inside their limits. One workstation problem raises the low flag. A 4, B 1, table C 3 + 1 = 4."
+      },
+      {
+        "name": "findings-past-their-limits",
+        "description": "Each finding is just past its limit and raises its flag. The REBA score does not change with them: 4."
+      },
+      {
+        "name": "heavy-load-with-aids-and-team",
+        "description": "Lifting aids and a team remove the two lifting alerts, leaving only the frequency flag. Pain 7 is the top of moderate. Two workstation problems raise the low flag."
+      },
+      {
+        "name": "pain-five-asymmetric-standing",
+        "description": "Pain 5 is the bottom of moderate. Asymmetric standing, frequent lifting and two workstation problems each raise a low flag."
       }
     ]
   },
@@ -3679,6 +3967,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "partly-answered-result-withheld",
         "description": "A preliminary report saved part-way: variant classification and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
+      },
+      {
+        "name": "genes-tested-missing",
+        "description": "Only the genes tested are missing. A negative result means nothing without them, so normal is withheld."
+      },
+      {
+        "name": "pathogenic-inherited-cascade-not-ticked",
+        "description": "A pathogenic variant with a known inheritance pattern raises the cascade-testing flag although the box is not ticked. The incomplete-report flag comes before the low discrepancy flag."
+      },
+      {
+        "name": "vus-by-classification-only",
+        "description": "The uncertain-significance classification is enough without the tick box: inconclusive, minor, flagged."
       }
     ]
   },
@@ -4528,6 +4828,62 @@ export const examples: ExampleEntry[] = [
       {
         "name": "partly-answered-no-clinician-signature",
         "description": "The first persona without the supervising clinician's signature; the professional status is filled in. By hand: VAL006 (error) alone, so the certificate is incomplete and not valid."
+      },
+      {
+        "name": "aged-exactly-nine-months",
+        "description": "Born 2025-09-01, vaccinated 2026-06-01: nine completed months, so there is no age warning."
+      },
+      {
+        "name": "one-day-under-nine-months",
+        "description": "One day short of nine completed months: VAL008 warns, and the certificate stays valid."
+      },
+      {
+        "name": "aged-exactly-sixty",
+        "description": "Sixtieth birthday on the day of vaccination: VAL009 warns, and the certificate stays valid."
+      },
+      {
+        "name": "one-day-under-sixty",
+        "description": "One day before the sixtieth birthday: no age warning."
+      },
+      {
+        "name": "vaccinated-today",
+        "description": "Vaccinated today, 2026-09-03, which is not in the future. Validity starts ten days later."
+      },
+      {
+        "name": "cholera-dates-on-their-limits",
+        "description": "Validity may start on the day of vaccination and may end on the day it starts. Only earlier dates are errors."
+      },
+      {
+        "name": "cholera-marked-lifetime",
+        "description": "Only yellow fever is valid for life, so a cholera certificate marked lifetime raises VAL013 although it has an end date."
+      },
+      {
+        "name": "breastfeeding-not-asked",
+        "description": "A woman is asked about pregnancy but not breastfeeding: VAL017 names breastfeeding only."
+      },
+      {
+        "name": "pregnancy-not-asked",
+        "description": "A woman is asked about breastfeeding but not pregnancy: VAL017 names pregnancy only."
+      },
+      {
+        "name": "male-not-asked-about-pregnancy",
+        "description": "A man need not be asked about pregnancy or breastfeeding, so nothing is raised."
+      },
+      {
+        "name": "batch-number-missing",
+        "description": "The manufacturer is given but the batch number is not: VAL005 needs both, so the certificate is incomplete."
+      },
+      {
+        "name": "birth-date-missing",
+        "description": "One required part is blank. VAL014 names it, and no age rule fires without a date of birth."
+      },
+      {
+        "name": "eight-parts-missing",
+        "description": "Eight required parts are blank, and VAL014 names all eight."
+      },
+      {
+        "name": "nine-parts-missing",
+        "description": "Nine required parts are blank. VAL014 names eight and counts the ninth."
       }
     ]
   },
@@ -5100,6 +5456,162 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Partly answered: stretcher booked, not signed",
         "description": "Resting SpO2, isolation, the physician declaration and signature date are blank. By hand: R-EQUIP-STRETCHER gives 'requires-review' as the least it can be (provisional), four missing items, validUntil '', flags F-EQUIP-STRETCHER and F-INCOMPLETE (medium)."
+      },
+      {
+        "name": "Heart attack 7 days before the flight",
+        "description": "Seven days is no longer \"within 7 days\", so the passenger is reviewed rather than unfit."
+      },
+      {
+        "name": "Heart attack 14 days before the flight",
+        "description": "Day 14 is the last day of the uncomplicated rule (7-14 days)."
+      },
+      {
+        "name": "Heart attack 15 days before, NYHA I",
+        "description": "Day 15 with no heart failure is past every heart attack rule."
+      },
+      {
+        "name": "Heart attack 7 days before, NYHA IV",
+        "description": "NYHA IV makes it a complicated heart attack (7 days to 6 weeks), and is a finding on its own."
+      },
+      {
+        "name": "Heart attack 41 days before, NYHA III, walks 50 m",
+        "description": "Day 41 is inside 6 weeks. The heart failure rule needs less than 50 m, so 50 m does not fire it."
+      },
+      {
+        "name": "Heart attack 42 days before, NYHA III, walks 49 m",
+        "description": "Six weeks have passed since the heart attack. Walking 49 m fires the heart failure rule."
+      },
+      {
+        "name": "Every interval just over",
+        "description": "Stent 5 days, pneumothorax, stroke and abdominal surgery 14 days, clots 42 days, SpO2 93% and haemoglobin 91 g/L are all just outside their rules."
+      },
+      {
+        "name": "Every interval one day short",
+        "description": "One day sooner, each event is inside its interval. SpO2 92% and haemoglobin 90 g/L are the top of their review ranges."
+      },
+      {
+        "name": "Pneumothorax 13 days before the flight",
+        "description": "Within 14 days is unfit to fly. SpO2 85% and haemoglobin 75 g/L are the bottom of their review ranges, not severe."
+      },
+      {
+        "name": "Chest surgery 20 days before the flight",
+        "description": "Chest surgery is reviewed within 21 days."
+      },
+      {
+        "name": "Chest surgery 21 days before the flight",
+        "description": "Day 21 is past the chest surgery rule."
+      },
+      {
+        "name": "Knee surgery 9 days before the flight",
+        "description": "Surgery at another site is reviewed within 10 days."
+      },
+      {
+        "name": "Knee surgery 10 days before the flight",
+        "description": "Day 10 is past the rule for other sites."
+      },
+      {
+        "name": "Surgery 20 days before, site not given",
+        "description": "With no site, the longest interval applies: 21 days. The missing site makes the result provisional."
+      },
+      {
+        "name": "Surgery 21 days before, site not given",
+        "description": "Day 21 is past every surgery rule, but \"fit\" needs every scored question answered, and the site is missing, so the result is withheld."
+      },
+      {
+        "name": "Cast fitted 2 days before the flight",
+        "description": "A cast within 48 hours can swell in flight. The surgery itself is also reviewed."
+      },
+      {
+        "name": "Cast fitted 3 days before the flight",
+        "description": "Past 48 hours, only the surgery is reviewed."
+      },
+      {
+        "name": "Cast with no date",
+        "description": "A missing date never softens the rule, so the cast is reviewed, and the result is provisional."
+      },
+      {
+        "name": "Gas in the skull, surgery 6 days before",
+        "description": "Gas in the skull within 7 days of surgery is unfit to fly."
+      },
+      {
+        "name": "Gas in the skull, surgery 7 days before",
+        "description": "From day 7 the gas needs a scan and a review."
+      },
+      {
+        "name": "Gas in the skull, surgery date missing",
+        "description": "A missing date never softens the rule, so the passenger is unfit."
+      },
+      {
+        "name": "Gas in the abdomen, surgery 6 days before",
+        "description": "Gas in the abdomen within 7 days of surgery is unfit to fly."
+      },
+      {
+        "name": "Gas in the abdomen, surgery 7 days before",
+        "description": "From day 7 the gas needs a scan and a review."
+      },
+      {
+        "name": "Gas in the abdomen, surgery date missing",
+        "description": "A missing date never softens the rule, so the passenger is unfit."
+      },
+      {
+        "name": "Symptoms ended 1 day before the flight",
+        "description": "Convalescent within 7 days of the last symptom is reviewed."
+      },
+      {
+        "name": "Symptoms ended 6 days before the flight",
+        "description": "Day 6 is still within 7 days."
+      },
+      {
+        "name": "Symptoms ended 7 days before the flight",
+        "description": "Day 7 is past the rule."
+      },
+      {
+        "name": "Convalescent, last symptom date missing",
+        "description": "A missing date never softens the rule."
+      },
+      {
+        "name": "Singleton pregnancy at 36 weeks",
+        "description": "36 weeks is the last week that a carrier certificate covers. \"None\" is not a complication."
+      },
+      {
+        "name": "Singleton pregnancy at 37 weeks",
+        "description": "Over 36 weeks is unfit to fly."
+      },
+      {
+        "name": "Singleton pregnancy at 28 weeks",
+        "description": "A carrier certificate is needed from 28 weeks."
+      },
+      {
+        "name": "Singleton pregnancy at 27 weeks",
+        "description": "Before 28 weeks no certificate is needed."
+      },
+      {
+        "name": "Twin pregnancy at 32 weeks",
+        "description": "32 weeks is the last week that a certificate covers for twins."
+      },
+      {
+        "name": "Twin pregnancy at 24 weeks with complications",
+        "description": "Twins need a certificate from 24 weeks. The complication is reviewed as well."
+      },
+      {
+        "name": "Twin pregnancy at 23 weeks",
+        "description": "Before 24 weeks no certificate is needed for twins."
+      },
+      {
+        "name": "Oxygen at 4 L/min, batteries exactly long enough",
+        "description": "4 L/min is low flow. A 480-minute sector needs 12 hours of battery at 150%, and 12 hours are carried."
+      },
+      {
+        "name": "Oxygen at 5 L/min, batteries just too short",
+        "description": "Over 4 L/min is high flow, and 11.9 hours of battery is short of the 12 needed."
+      },
+      {
+        "name": "Signed 10 days before the flight",
+        "description": "The form is valid for 10 days, so it is still valid on the day of the flight."
+      },
+      {
+        "name": "Signed 11 days before the flight",
+        "description": "The form expires the day before the flight and must be signed again."
       }
     ]
   },
@@ -5469,6 +5981,30 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Part answered - low risk not proven",
         "description": "Every item at its maximum except eyes closed (unanswered): 28 is still possible but not proven, so the total and category are withheld and only the incomplete flag is raised."
+      },
+      {
+        "name": "High fall risk at 18 points",
+        "description": "Balance 10 and gait 8 make 18, the top of the high-risk band (below 19). Two falls and a 15 s Timed Up and Go are each just past their limit. A device is in use, so none is suggested."
+      },
+      {
+        "name": "Moderate fall risk at 19 points without a device",
+        "description": "19 points is moderate risk, so the missing-device flag, which is for high risk, stays silent."
+      },
+      {
+        "name": "Moderate fall risk with five medicines",
+        "description": "Balance 11 and gait 9 make 20, and neither subscore is low enough to flag. Five medicines is polypharmacy, one listed fall-risk medicine is flagged, and so is one severely limited joint."
+      },
+      {
+        "name": "Part answered - one balance item blank",
+        "description": "Sitting balance is worth 1 point at most, so the score is at most 19: moderate risk is certain, and the balance subscore is at most 10."
+      },
+      {
+        "name": "Tinetti test not done, two falls",
+        "description": "No item is answered, so the score could still be the full 28 and no band is given. Two falls in the year are flagged without waiting."
+      },
+      {
+        "name": "High fall risk at 18 points without a device",
+        "description": "18 is the highest score in the high band, so the missing device is flagged. At 19 it is not."
       }
     ]
   },
@@ -6149,6 +6685,26 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Partly answered: ECOG not recorded",
         "description": "Stage III disease, NRS 8 pain and Hb 95, but no ECOG grade. The grade stays blank; the severe pain flag does not wait for it."
+      },
+      {
+        "name": "Results exactly at the review limits",
+        "description": "Platelets 20 and Hb 80 give the lower-priority flags, not the bleeding or severe anaemia ones. Pain 7 is severe. The other results are at their limit, which does not raise a flag."
+      },
+      {
+        "name": "Results one step past the review limits",
+        "description": "Platelets 50 and Hb 100 raise nothing. Albumin, creatinine, bilirubin, LDH, ESAS and distress each raise their flag. Neutropenia ticked is enough without a low count. The grade stays ECOG 0."
+      },
+      {
+        "name": "Karnofsky two grades from ECOG 2",
+        "description": "Karnofsky 100 maps to ECOG 0, two grades from the recorded ECOG 2, so the clinician is asked to check both."
+      },
+      {
+        "name": "Metastatic disease in the spine",
+        "description": "A spinal primary with M1 disease raises the cord compression flag, and M1 alone raises the stage flag. The grade stays ECOG 0."
+      },
+      {
+        "name": "Thrombocytopenia ticked, platelet count not back",
+        "description": "With no count, the ticked side effect raises the platelet flag. Rapid weight loss is flagged from the nutrition section alone."
       }
     ]
   },
@@ -6627,6 +7183,26 @@ export const examples: ExampleEntry[] = [
       {
         "name": "small-child-burn-refer-without-formal-fluid",
         "description": "Child, 10 kg, 3% TBSA: over the 2% referral threshold, but below the 10% at which formal resuscitation usually starts, so the plan says not to start the volume from the formula alone."
+      },
+      {
+        "name": "adult-15-percent-overdue",
+        "description": "15% is the adult threshold for formal resuscitation, so the overdue flag applies. 4 x 65 x 15 = 3,900 mL in 24 hours."
+      },
+      {
+        "name": "overdue-with-burn-size-blank",
+        "description": "Ten hours after injury with no %TBSA: no volume is worked out, and the overdue flag still fires, because the burn may be large."
+      },
+      {
+        "name": "adult-3-percent-electrical",
+        "description": "3% is the adult threshold for burn referral, but well below the threshold for formal fluid. High flags come before medium ones."
+      },
+      {
+        "name": "adult-3-percent-simple",
+        "description": "A simple adult burn of exactly 3% is referred on size alone, without formal fluid."
+      },
+      {
+        "name": "adult-2-percent-simple",
+        "description": "A simple adult burn of 2% is below the 3% referral threshold."
       }
     ]
   },
@@ -6727,6 +7303,38 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Partly answered: NDI and mJOA bands are the least possible",
         "description": "NDI: three sections add up to 11 with seven blank, so there is no percentage, but the band is at least mild. mJOA: both motor subscales are 1, so the best possible total is 1 + 1 + 2 + 2 + 2 + 3 = 11, at least severe. EQ-5D has four of five dimensions and no index. SF-36 is blank. Four flags."
+      },
+      {
+        "name": "Band edges: NDI 5 of 50, mJOA 15 of 17",
+        "description": "NDI 5 is the lowest mild score (5-14). mJOA 15 is the lowest mild score (15-17)."
+      },
+      {
+        "name": "Band edges: NDI 15 of 50, mJOA 12 of 17",
+        "description": "NDI 15 is the lowest moderate score (15-24). mJOA 12 is the lowest moderate score (12-14)."
+      },
+      {
+        "name": "Band edge: NDI 25 of 50",
+        "description": "NDI 25 is the lowest severe score (25-34)."
+      },
+      {
+        "name": "Band edge: NDI 35 of 50",
+        "description": "NDI 35 is the lowest score for complete disability (35-50)."
+      },
+      {
+        "name": "Partly answered: two NDI sections blank",
+        "description": "Two blank NDI sections are allowed: 8 of 40 is 20%, or 10 on the 0-50 scale, which is mild. One blank SF-36 item is reported and its domain uses the answered items."
+      },
+      {
+        "name": "Partly answered: three NDI sections blank",
+        "description": "Three blank NDI sections are too many for a score. The 7 points so far make at least mild disability certain."
+      },
+      {
+        "name": "Partly answered: mJOA arm function blank",
+        "description": "The other five subscales make 10 and arm function adds 4 at most, so the total is at most 14: moderate myelopathy at least."
+      },
+      {
+        "name": "Partly answered: mJOA leg function blank",
+        "description": "The other five subscales make 10 and leg function adds 4 at most, so the total is at most 14: moderate myelopathy at least."
       }
     ]
   },
@@ -6788,6 +7396,18 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Healthy 3-year-old - language and cognition not yet assessed",
         "description": "Three milestone domains pass, but language and cognition are blank — expect the screen withheld as incomplete, and those two domains not assessed."
+      },
+      {
+        "name": "Born at 32 weeks, Apgar 6, one answer missing",
+        "description": "32 weeks is preterm but not very preterm (below 32), and Apgar 6 is low: a concern, not a delay. One blank answer makes it provisional. The safeguarding flag does not wait."
+      },
+      {
+        "name": "Five hours of screen time a day",
+        "description": "Screen time above 4 hours is a concern with a low flag, listed after the medium flag for consanguinity."
+      },
+      {
+        "name": "One failed domain and one concern",
+        "description": "One failed domain is enough for developmental delay. The failed domain and the concern each raise their own flag."
       }
     ]
   },
@@ -7279,6 +7899,42 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Partly answered: GAF not rated",
         "description": "Suicidal ideation is recorded but the clinician has not rated the GAF. By hand: no score, no band, the suicide flag still fires, and FLAG-GAF-001 says the rating is missing."
+      },
+      {
+        "name": "Cut-points: PHQ-9 15, GAD-7 15, AUDIT 16",
+        "description": "Published cut-points: PHQ-9 15-19 moderately severe, GAD-7 15 or more severe, AUDIT 16 or more high risk. Each lists its own finding and no neighbour."
+      },
+      {
+        "name": "Cut-points: PHQ-9 20, GAD-7 10, AUDIT 20",
+        "description": "PHQ-9 20 or more is severe, GAD-7 10-14 moderate, and AUDIT 20 suggests dependence."
+      },
+      {
+        "name": "Cut-points: PHQ-9 10, flight of ideas",
+        "description": "PHQ-9 10-14 is moderate. A blank GAD-7 lists no anxiety finding. Flight of ideas is listed as disordered thought."
+      },
+      {
+        "name": "GAF 100, the top of the scale",
+        "description": "100 is a valid rating, in the 91-100 band."
+      },
+      {
+        "name": "GAF 1, the bottom of the scale",
+        "description": "1 is a valid rating, in the 1-10 band."
+      },
+      {
+        "name": "GAF 0 is not a rating",
+        "description": "The scale keeps 0 for \"inadequate information\", so it counts as not rated."
+      },
+      {
+        "name": "GAF 101 is not a rating",
+        "description": "The scale stops at 100, so 101 counts as not rated."
+      },
+      {
+        "name": "Suicidal ideation rated 50",
+        "description": "50 is the top of the 41-50 band, which names suicidal ideation, so the rating fits."
+      },
+      {
+        "name": "Suicidal ideation rated 51",
+        "description": "51 is one point above the band that names suicidal ideation, so the rating is queried."
       }
     ]
   },
@@ -7460,6 +8116,54 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Partly answered: no FVC and no admissions answer",
         "description": "Without FVC there is no FEV1/FVC, so FEV1 65% predicted alone gives no grade. The resting SpO2 of 90% is flagged without waiting."
+      },
+      {
+        "name": "GOLD table edge: FEV1 30% is GOLD 3",
+        "description": "GOLD 3 is 30-49%, so 30% is not very severe. CAT 10 alone gives group B. BMI 21, walk 250 m, SpO2 92% at rest and 88% on exertion are on the safe side of their limits; 40 pack-years is on the flagged side."
+      },
+      {
+        "name": "GOLD table edge: FEV1 50% is GOLD 2",
+        "description": "GOLD 2 is 50-79%. mMRC 2 alone gives group B, although CAT is blank. BMI 35 raises its flag."
+      },
+      {
+        "name": "Group A from mMRC alone, CAT blank",
+        "description": "mMRC 1 with CAT blank: either measure is enough, so group A is given and nothing is missing."
+      },
+      {
+        "name": "Group B: CAT 20 is not high impact",
+        "description": "CAT 20 is group B (10 or more). The high-impact flag is for scores above 20."
+      },
+      {
+        "name": "Group E from two exacerbations without admission",
+        "description": "Two exacerbations in the past year are group E, with no admission and mild symptoms."
+      },
+      {
+        "name": "Group E from one admission",
+        "description": "Any admission in the past year is group E, although one exacerbation alone is not."
+      },
+      {
+        "name": "Ratio exactly 0.70 is not COPD, FEV1 79%",
+        "description": "GOLD needs a ratio below 0.70, so exactly 0.70 gives no grade or group. FEV1 below 80% with a preserved ratio raises its own flag."
+      },
+      {
+        "name": "Normal spirometry: ratio 0.75, FEV1 80%",
+        "description": "A ratio of 0.75 is not COPD, and FEV1 of 80% is not reduced, so there is no grade and no flag."
+      },
+      {
+        "name": "Partly answered: symptoms blank",
+        "description": "GOLD 1 is given, but the group waits for CAT or mMRC, because it is A or B."
+      },
+      {
+        "name": "Partly answered: exacerbations blank",
+        "description": "GOLD 1 is given, but group A is not: exacerbations or admissions could make it E."
+      },
+      {
+        "name": "Partly answered: spirometry blank after an admission",
+        "description": "No spirometry, so no grade. One admission already settles group E if this is COPD, so only spirometry is listed as missing."
+      },
+      {
+        "name": "Partly answered: spirometry blank after two exacerbations",
+        "description": "As above, with two exacerbations settling group E and the admissions answer blank."
       }
     ]
   },

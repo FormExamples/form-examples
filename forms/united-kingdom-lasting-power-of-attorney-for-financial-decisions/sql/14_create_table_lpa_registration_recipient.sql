@@ -20,8 +20,8 @@ CREATE TABLE united_kingdom_lasting_power_of_attorney_for_financial_decisions.lp
     prefers_welsh BOOLEAN NOT NULL DEFAULT FALSE,
     contact_phone TEXT NOT NULL DEFAULT '',
     contact_email TEXT NOT NULL DEFAULT '',
-    other_first_names TEXT NOT NULL DEFAULT '',
-    other_last_name TEXT NOT NULL DEFAULT '',
+    other_given_name TEXT NOT NULL DEFAULT '',
+    other_family_name TEXT NOT NULL DEFAULT '',
     other_address_line_1 TEXT NOT NULL DEFAULT '',
     other_address_line_2 TEXT NOT NULL DEFAULT '',
     other_address_line_3 TEXT NOT NULL DEFAULT '',
@@ -67,9 +67,9 @@ COMMENT ON COLUMN united_kingdom_lasting_power_of_attorney_for_financial_decisio
     'Contact phone number used by the OPG to reach the recipient.';
 COMMENT ON COLUMN united_kingdom_lasting_power_of_attorney_for_financial_decisions.lpa_registration_recipient.contact_email IS
     'Contact email address used by the OPG to reach the recipient.';
-COMMENT ON COLUMN united_kingdom_lasting_power_of_attorney_for_financial_decisions.lpa_registration_recipient.other_first_names IS
+COMMENT ON COLUMN united_kingdom_lasting_power_of_attorney_for_financial_decisions.lpa_registration_recipient.other_given_name IS
     'First names of the "other" recipient when recipient_kind is "other" and the recipient is not represented by a person row (e.g. a one-off named contact at a solicitors'' firm).';
-COMMENT ON COLUMN united_kingdom_lasting_power_of_attorney_for_financial_decisions.lpa_registration_recipient.other_last_name IS
+COMMENT ON COLUMN united_kingdom_lasting_power_of_attorney_for_financial_decisions.lpa_registration_recipient.other_family_name IS
     'Last name of the "other" recipient when recipient_kind is "other".';
 COMMENT ON COLUMN united_kingdom_lasting_power_of_attorney_for_financial_decisions.lpa_registration_recipient.other_address_line_1 IS
     'Address line 1 of the "other" recipient when recipient_kind is "other".';

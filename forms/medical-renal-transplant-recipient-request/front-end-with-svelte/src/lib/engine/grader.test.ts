@@ -9,7 +9,7 @@ import type { RenalRecipientRequest } from './types';
 function safeRoutine(): RenalRecipientRequest {
   const d = createDefaultRequest();
   d.recipient.familyName = 'Doe';
-  d.recipient.givenNames = 'Jane';
+  d.recipient.givenName = 'Jane';
   d.recipient.birthDate = '1970-02-02';
   d.recipient.nationalHealthIdentifier = '900 000 0002';
   d.history.organRequired = 'kidney';

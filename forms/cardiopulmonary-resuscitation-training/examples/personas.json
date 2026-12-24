@@ -13,8 +13,8 @@
       "description": "Every step performed correctly, compression rate 110/min and depth 5.5 cm both within AHA range — expect pass, zero critical failures, zero deficiencies.",
       "state": {
         "traineeDetails": {
-          "firstName": "Jamie",
-          "lastName": "Ford",
+          "givenName": "Jamie",
+          "familyName": "Ford",
           "traineeId": "TR-2026-0442",
           "role": "healthcare-provider",
           "priorCertificationExpiry": "2025-06-01",
@@ -352,8 +352,8 @@
       "description": "No critical steps missed, but three non-critical items fail (hazard scan, breath timing, closed-loop orders) — exceeds the engine's 2-deficiency limit — expect fail via accumulated non-critical deficiencies, not a critical failure.",
       "state": {
         "traineeDetails": {
-          "firstName": "Priya",
-          "lastName": "Verma",
+          "givenName": "Priya",
+          "familyName": "Verma",
           "traineeId": "TR-2026-0443",
           "role": "healthcare-provider",
           "priorCertificationExpiry": "2025-06-01",
@@ -728,8 +728,8 @@
       "description": "Compression rate 140/min (too fast) and depth 3.5 cm (too shallow) both derived out-of-range from the numeric measurements, plus no visible chest rise on rescue breaths — three of the engine's four critical rules fail — expect fail via critical failures.",
       "state": {
         "traineeDetails": {
-          "firstName": "Callum",
-          "lastName": "Reid",
+          "givenName": "Callum",
+          "familyName": "Reid",
           "traineeId": "TR-2026-0444",
           "role": "healthcare-provider",
           "priorCertificationExpiry": "2025-06-01",

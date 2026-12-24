@@ -22,8 +22,8 @@
 
 /**
  * @typedef {Object} CandidateExaminerScenario
- * @property {string} candidateFirstName
- * @property {string} candidateLastName
+ * @property {string} candidateGivenName
+ * @property {string} candidateFamilyName
  * @property {string} candidateId
  * @property {ExamAttempt} attempt
  * @property {string} examinerName
@@ -147,8 +147,8 @@
 function emptyAssessment() {
   return {
     candidateExaminerScenario: {
-      candidateFirstName: '',
-      candidateLastName: '',
+      candidateGivenName: '',
+      candidateFamilyName: '',
       candidateId: '',
       attempt: '',
       examinerName: '',

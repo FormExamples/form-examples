@@ -89,7 +89,7 @@ function emptyRequest() {
   return {
     patient: {
       familyName: '',
-      givenNames: '',
+      givenName: '',
       previousName: '',
       birthDate: '',
       sex: '',

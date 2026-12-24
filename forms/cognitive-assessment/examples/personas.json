@@ -12,8 +12,8 @@
       "description": "Every one of the 30 MMSE items scored 1. Expect mmseScore 30, category 'Normal cognition', all 30 fired rules (one per item, in domain order), and no flags.",
       "state": {
         "demographics": {
-          "firstName": "Harold",
-          "lastName": "Pembridge",
+          "givenName": "Harold",
+          "familyName": "Pembridge",
           "dateOfBirth": "1950-04-12",
           "sex": "male",
           "educationLevel": "secondary",
@@ -291,8 +291,8 @@
       "description": "Non-critical edge case: scattered misses across several domains (orientation 4/5 time + 4/5 place, registration 1/3, attention 3/5, recall 2/3) combine with a language score of 5/8 that still clears the language-impairment floor of 3, EXCEPT that both naming items (languageScores.naming1/naming2) are explicitly 0. Expect mmseScore 20 ('Mild cognitive impairment', the 18-23 band), 20 fired rules (one per item scored exactly 1), and exactly two flags in check order: FLAG-MEMORY-002 (registration 1/3, medium) and FLAG-LANGUAGE-002 (both naming items failed, medium) - FLAG-LANGUAGE-001 does NOT fire because the total language score (5) is above its <=3 floor.",
       "state": {
         "demographics": {
-          "firstName": "Eleanor",
-          "lastName": "Vasquez",
+          "givenName": "Eleanor",
+          "familyName": "Vasquez",
           "dateOfBirth": "1954-11-03",
           "sex": "female",
           "educationLevel": "primary",
@@ -523,8 +523,8 @@
       "description": "Critical/highest-severity persona: all 30 items explicitly scored 0 (not left unanswered) across every domain, a documented safety concern (stove left unattended), four ADLs fully dependent, living alone, no carers available, and a date of birth giving an age of 58 (under 65). Verified quirk: mmseScore is 0 and firedRules is an EMPTY array - not one item scored 1, so nothing qualifies for the audit trail, even though every domain was genuinely answered (as 0, not null) and every domain-specific flag still fires because each domain's 'answered' check only requires a non-null response. Expect mmseScore 0, category 'Severe cognitive impairment', firedRules [], and fourteen flags in priority order: nine high (FLAG-SEVERE-001, FLAG-ORIENT-TIME-001, FLAG-ORIENT-PLACE-001, FLAG-MEMORY-001, FLAG-ATTENTION-001, FLAG-SAFETY-001, FLAG-FUNCTIONAL-001, FLAG-LIVING-001, FLAG-YOUNG-001) then five medium (FLAG-MEMORY-002, FLAG-LANGUAGE-001, FLAG-LANGUAGE-002, FLAG-CARER-001, FLAG-VISUOSPATIAL-001).",
       "state": {
         "demographics": {
-          "firstName": "Cassius",
-          "lastName": "Ekwueme",
+          "givenName": "Cassius",
+          "familyName": "Ekwueme",
           "dateOfBirth": "1968-02-20",
           "sex": "male",
           "educationLevel": "primary",
@@ -706,8 +706,8 @@
       "description": "Reference case for the published categories (Tombaugh and McIntyre, 1992): orientation 10 + registration 3 + attention 4 = 17, everything else incorrect. 17 is the highest total in the severe category. Expect four flags: recall 0/3 (high), language 0/8, both naming items, and copying (medium).",
       "state": {
         "demographics": {
-          "firstName": "Harold",
-          "lastName": "Pembridge",
+          "givenName": "Harold",
+          "familyName": "Pembridge",
           "dateOfBirth": "1950-04-12",
           "sex": "male",
           "educationLevel": "secondary",
@@ -932,8 +932,8 @@
       "description": "Only the ten orientation items are answered: time 0/5, place 5/5. The other 20 items could still bring the total to 25, so there is no total and no category; the time-orientation flag does not wait.",
       "state": {
         "demographics": {
-          "firstName": "Harold",
-          "lastName": "Pembridge",
+          "givenName": "Harold",
+          "familyName": "Pembridge",
           "dateOfBirth": "1950-04-12",
           "sex": "male",
           "educationLevel": "secondary",
@@ -1064,6 +1064,1572 @@
             "id": "FLAG-INCOMPLETE-001",
             "category": "Incomplete MMSE",
             "message": "20 of 30 MMSE items unanswered - the total is given only when every item is answered",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Total 23 is mild impairment, aged 64",
+      "description": "Seven items wrong: 23, the top of the mild band. Aged 64 (65 the next day), no carer and three dependent daily activities each raise a flag. Living alone is flagged only at 17 or below.",
+      "state": {
+        "demographics": {
+          "givenName": "Harold",
+          "familyName": "Pembridge",
+          "dateOfBirth": "1961-09-04",
+          "sex": "male",
+          "educationLevel": "secondary",
+          "primaryLanguage": "English",
+          "handedness": "right"
+        },
+        "referralInformation": {
+          "referralSource": "gp",
+          "referralReason": "screening",
+          "referringClinician": "Dr Amara Osei",
+          "referralDate": "2026-09-01",
+          "urgency": "routine",
+          "previousCognitiveAssessment": "no",
+          "previousAssessmentDetails": ""
+        },
+        "orientationScores": {
+          "year": 1,
+          "season": 1,
+          "date": 0,
+          "day": 0,
+          "month": 1,
+          "country": 1,
+          "county": 1,
+          "town": 1,
+          "hospital": 1,
+          "floor": 0
+        },
+        "registrationScores": {
+          "object1": 1,
+          "object2": 1,
+          "object3": 1
+        },
+        "attentionScores": {
+          "serial1": 1,
+          "serial2": 1,
+          "serial3": 1,
+          "serial4": 0,
+          "serial5": 0
+        },
+        "recallScores": {
+          "object1": 1,
+          "object2": 1,
+          "object3": 0
+        },
+        "languageScores": {
+          "naming1": 1,
+          "naming2": 1,
+          "repetition": null,
+          "command1": null,
+          "command2": null,
+          "command3": null,
+          "reading": null,
+          "writing": null
+        },
+        "repetitionCommands": {
+          "naming1": 1,
+          "naming2": 1,
+          "repetition": 1,
+          "command1": 1,
+          "command2": 1,
+          "command3": 1,
+          "reading": 1,
+          "writing": 0
+        },
+        "visuospatialScores": {
+          "copying": 1
+        },
+        "functionalHistory": {
+          "livingArrangement": "alone",
+          "adlBathing": "fully-dependent",
+          "adlDressing": "independent",
+          "adlMeals": "independent",
+          "adlMedications": "needs-significant-help",
+          "adlFinances": "needs-significant-help",
+          "adlTransport": "independent",
+          "recentChanges": "",
+          "safetyConerns": "",
+          "carersAvailable": "no",
+          "carerDetails": ""
+        }
+      },
+      "expected": {
+        "mmseScore": 23,
+        "highestTotal": 23,
+        "answeredCount": 30,
+        "mmseCategoryLabel": "Mild cognitive impairment",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "MMSE-OT-01",
+            "domain": "Orientation (Time)",
+            "description": "What year is it?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OT-02",
+            "domain": "Orientation (Time)",
+            "description": "What season is it?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OT-05",
+            "domain": "Orientation (Time)",
+            "description": "What month is it?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-01",
+            "domain": "Orientation (Place)",
+            "description": "What country are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-02",
+            "domain": "Orientation (Place)",
+            "description": "What county/region are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-03",
+            "domain": "Orientation (Place)",
+            "description": "What town/city are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-04",
+            "domain": "Orientation (Place)",
+            "description": "What building are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-REG-01",
+            "domain": "Registration",
+            "description": "Repeat object 1 (e.g., apple)",
+            "score": 1
+          },
+          {
+            "id": "MMSE-REG-02",
+            "domain": "Registration",
+            "description": "Repeat object 2 (e.g., table)",
+            "score": 1
+          },
+          {
+            "id": "MMSE-REG-03",
+            "domain": "Registration",
+            "description": "Repeat object 3 (e.g., penny)",
+            "score": 1
+          },
+          {
+            "id": "MMSE-ATT-01",
+            "domain": "Attention & Calculation",
+            "description": "Serial 7s: 100 - 7 = 93",
+            "score": 1
+          },
+          {
+            "id": "MMSE-ATT-02",
+            "domain": "Attention & Calculation",
+            "description": "Serial 7s: 93 - 7 = 86",
+            "score": 1
+          },
+          {
+            "id": "MMSE-ATT-03",
+            "domain": "Attention & Calculation",
+            "description": "Serial 7s: 86 - 7 = 79",
+            "score": 1
+          },
+          {
+            "id": "MMSE-REC-01",
+            "domain": "Recall",
+            "description": "Recall object 1",
+            "score": 1
+          },
+          {
+            "id": "MMSE-REC-02",
+            "domain": "Recall",
+            "description": "Recall object 2",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-01",
+            "domain": "Language (Naming)",
+            "description": "Name a pencil",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-02",
+            "domain": "Language (Naming)",
+            "description": "Name a watch",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-03",
+            "domain": "Language (Repetition)",
+            "description": "Repeat: \"No ifs, ands, or buts\"",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-04",
+            "domain": "Language (Command)",
+            "description": "Take paper in right hand",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-05",
+            "domain": "Language (Command)",
+            "description": "Fold paper in half",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-06",
+            "domain": "Language (Command)",
+            "description": "Put paper on floor",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-07",
+            "domain": "Language (Reading)",
+            "description": "Read and obey: \"Close your eyes\"",
+            "score": 1
+          },
+          {
+            "id": "MMSE-VIS-01",
+            "domain": "Visuospatial",
+            "description": "Copy intersecting pentagons",
+            "score": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-FUNCTIONAL-001",
+            "category": "Functional Decline",
+            "message": "Significant functional dependency (3/6 ADLs impaired) with cognitive impairment - consider safeguarding and care package review",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-YOUNG-001",
+            "category": "Young Onset",
+            "message": "Patient age 64 with cognitive impairment - consider early-onset dementia differential and specialist referral",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-CARER-001",
+            "category": "Support Network",
+            "message": "No carers available for patient with cognitive impairment - refer to social services",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Total 24 is normal cognition",
+      "description": "The same person with one more item right: 24 is normal, so none of the impairment flags fires.",
+      "state": {
+        "demographics": {
+          "givenName": "Harold",
+          "familyName": "Pembridge",
+          "dateOfBirth": "1961-09-04",
+          "sex": "male",
+          "educationLevel": "secondary",
+          "primaryLanguage": "English",
+          "handedness": "right"
+        },
+        "referralInformation": {
+          "referralSource": "gp",
+          "referralReason": "screening",
+          "referringClinician": "Dr Amara Osei",
+          "referralDate": "2026-09-01",
+          "urgency": "routine",
+          "previousCognitiveAssessment": "no",
+          "previousAssessmentDetails": ""
+        },
+        "orientationScores": {
+          "year": 1,
+          "season": 1,
+          "date": 0,
+          "day": 0,
+          "month": 1,
+          "country": 1,
+          "county": 1,
+          "town": 1,
+          "hospital": 1,
+          "floor": 0
+        },
+        "registrationScores": {
+          "object1": 1,
+          "object2": 1,
+          "object3": 1
+        },
+        "attentionScores": {
+          "serial1": 1,
+          "serial2": 1,
+          "serial3": 1,
+          "serial4": 0,
+          "serial5": 0
+        },
+        "recallScores": {
+          "object1": 1,
+          "object2": 1,
+          "object3": 0
+        },
+        "languageScores": {
+          "naming1": 1,
+          "naming2": 1,
+          "repetition": null,
+          "command1": null,
+          "command2": null,
+          "command3": null,
+          "reading": null,
+          "writing": null
+        },
+        "repetitionCommands": {
+          "naming1": 1,
+          "naming2": 1,
+          "repetition": 1,
+          "command1": 1,
+          "command2": 1,
+          "command3": 1,
+          "reading": 1,
+          "writing": 1
+        },
+        "visuospatialScores": {
+          "copying": 1
+        },
+        "functionalHistory": {
+          "livingArrangement": "alone",
+          "adlBathing": "fully-dependent",
+          "adlDressing": "independent",
+          "adlMeals": "independent",
+          "adlMedications": "needs-significant-help",
+          "adlFinances": "needs-significant-help",
+          "adlTransport": "independent",
+          "recentChanges": "",
+          "safetyConerns": "",
+          "carersAvailable": "no",
+          "carerDetails": ""
+        }
+      },
+      "expected": {
+        "mmseScore": 24,
+        "highestTotal": 24,
+        "answeredCount": 30,
+        "mmseCategoryLabel": "Normal cognition",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "MMSE-OT-01",
+            "domain": "Orientation (Time)",
+            "description": "What year is it?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OT-02",
+            "domain": "Orientation (Time)",
+            "description": "What season is it?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OT-05",
+            "domain": "Orientation (Time)",
+            "description": "What month is it?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-01",
+            "domain": "Orientation (Place)",
+            "description": "What country are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-02",
+            "domain": "Orientation (Place)",
+            "description": "What county/region are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-03",
+            "domain": "Orientation (Place)",
+            "description": "What town/city are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-04",
+            "domain": "Orientation (Place)",
+            "description": "What building are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-REG-01",
+            "domain": "Registration",
+            "description": "Repeat object 1 (e.g., apple)",
+            "score": 1
+          },
+          {
+            "id": "MMSE-REG-02",
+            "domain": "Registration",
+            "description": "Repeat object 2 (e.g., table)",
+            "score": 1
+          },
+          {
+            "id": "MMSE-REG-03",
+            "domain": "Registration",
+            "description": "Repeat object 3 (e.g., penny)",
+            "score": 1
+          },
+          {
+            "id": "MMSE-ATT-01",
+            "domain": "Attention & Calculation",
+            "description": "Serial 7s: 100 - 7 = 93",
+            "score": 1
+          },
+          {
+            "id": "MMSE-ATT-02",
+            "domain": "Attention & Calculation",
+            "description": "Serial 7s: 93 - 7 = 86",
+            "score": 1
+          },
+          {
+            "id": "MMSE-ATT-03",
+            "domain": "Attention & Calculation",
+            "description": "Serial 7s: 86 - 7 = 79",
+            "score": 1
+          },
+          {
+            "id": "MMSE-REC-01",
+            "domain": "Recall",
+            "description": "Recall object 1",
+            "score": 1
+          },
+          {
+            "id": "MMSE-REC-02",
+            "domain": "Recall",
+            "description": "Recall object 2",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-01",
+            "domain": "Language (Naming)",
+            "description": "Name a pencil",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-02",
+            "domain": "Language (Naming)",
+            "description": "Name a watch",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-03",
+            "domain": "Language (Repetition)",
+            "description": "Repeat: \"No ifs, ands, or buts\"",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-04",
+            "domain": "Language (Command)",
+            "description": "Take paper in right hand",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-05",
+            "domain": "Language (Command)",
+            "description": "Fold paper in half",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-06",
+            "domain": "Language (Command)",
+            "description": "Put paper on floor",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-07",
+            "domain": "Language (Reading)",
+            "description": "Read and obey: \"Close your eyes\"",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-08",
+            "domain": "Language (Writing)",
+            "description": "Write a sentence",
+            "score": 1
+          },
+          {
+            "id": "MMSE-VIS-01",
+            "domain": "Visuospatial",
+            "description": "Copy intersecting pentagons",
+            "score": 1
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "Total 18 is mild impairment, aged 65",
+      "description": "Twelve items wrong: 18, the bottom of the mild band. Aged exactly 65, so not young onset. Two points in each orientation domain and in registration are just above their limits, and two dependent activities are one too few.",
+      "state": {
+        "demographics": {
+          "givenName": "Harold",
+          "familyName": "Pembridge",
+          "dateOfBirth": "1961-09-03",
+          "sex": "male",
+          "educationLevel": "secondary",
+          "primaryLanguage": "English",
+          "handedness": "right"
+        },
+        "referralInformation": {
+          "referralSource": "gp",
+          "referralReason": "screening",
+          "referringClinician": "Dr Amara Osei",
+          "referralDate": "2026-09-01",
+          "urgency": "routine",
+          "previousCognitiveAssessment": "no",
+          "previousAssessmentDetails": ""
+        },
+        "orientationScores": {
+          "year": 1,
+          "season": 1,
+          "date": 0,
+          "day": 0,
+          "month": 0,
+          "country": 1,
+          "county": 1,
+          "town": 0,
+          "hospital": 0,
+          "floor": 0
+        },
+        "registrationScores": {
+          "object1": 1,
+          "object2": 1,
+          "object3": 0
+        },
+        "attentionScores": {
+          "serial1": 1,
+          "serial2": 1,
+          "serial3": 0,
+          "serial4": 0,
+          "serial5": 0
+        },
+        "recallScores": {
+          "object1": 1,
+          "object2": 0,
+          "object3": 0
+        },
+        "languageScores": {
+          "naming1": 1,
+          "naming2": 1,
+          "repetition": null,
+          "command1": null,
+          "command2": null,
+          "command3": null,
+          "reading": null,
+          "writing": null
+        },
+        "repetitionCommands": {
+          "naming1": 1,
+          "naming2": 1,
+          "repetition": 1,
+          "command1": 1,
+          "command2": 1,
+          "command3": 1,
+          "reading": 1,
+          "writing": 1
+        },
+        "visuospatialScores": {
+          "copying": 1
+        },
+        "functionalHistory": {
+          "livingArrangement": "alone",
+          "adlBathing": "fully-dependent",
+          "adlDressing": "independent",
+          "adlMeals": "independent",
+          "adlMedications": "independent",
+          "adlFinances": "needs-significant-help",
+          "adlTransport": "independent",
+          "recentChanges": "",
+          "safetyConerns": "",
+          "carersAvailable": "yes",
+          "carerDetails": ""
+        }
+      },
+      "expected": {
+        "mmseScore": 18,
+        "highestTotal": 18,
+        "answeredCount": 30,
+        "mmseCategoryLabel": "Mild cognitive impairment",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "MMSE-OT-01",
+            "domain": "Orientation (Time)",
+            "description": "What year is it?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OT-02",
+            "domain": "Orientation (Time)",
+            "description": "What season is it?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-01",
+            "domain": "Orientation (Place)",
+            "description": "What country are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-02",
+            "domain": "Orientation (Place)",
+            "description": "What county/region are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-REG-01",
+            "domain": "Registration",
+            "description": "Repeat object 1 (e.g., apple)",
+            "score": 1
+          },
+          {
+            "id": "MMSE-REG-02",
+            "domain": "Registration",
+            "description": "Repeat object 2 (e.g., table)",
+            "score": 1
+          },
+          {
+            "id": "MMSE-ATT-01",
+            "domain": "Attention & Calculation",
+            "description": "Serial 7s: 100 - 7 = 93",
+            "score": 1
+          },
+          {
+            "id": "MMSE-ATT-02",
+            "domain": "Attention & Calculation",
+            "description": "Serial 7s: 93 - 7 = 86",
+            "score": 1
+          },
+          {
+            "id": "MMSE-REC-01",
+            "domain": "Recall",
+            "description": "Recall object 1",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-01",
+            "domain": "Language (Naming)",
+            "description": "Name a pencil",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-02",
+            "domain": "Language (Naming)",
+            "description": "Name a watch",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-03",
+            "domain": "Language (Repetition)",
+            "description": "Repeat: \"No ifs, ands, or buts\"",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-04",
+            "domain": "Language (Command)",
+            "description": "Take paper in right hand",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-05",
+            "domain": "Language (Command)",
+            "description": "Fold paper in half",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-06",
+            "domain": "Language (Command)",
+            "description": "Put paper on floor",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-07",
+            "domain": "Language (Reading)",
+            "description": "Read and obey: \"Close your eyes\"",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-08",
+            "domain": "Language (Writing)",
+            "description": "Write a sentence",
+            "score": 1
+          },
+          {
+            "id": "MMSE-VIS-01",
+            "domain": "Visuospatial",
+            "description": "Copy intersecting pentagons",
+            "score": 1
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "Total 17 is severe, living alone",
+      "description": "One more item wrong: 17 is severe, and living alone is now flagged.",
+      "state": {
+        "demographics": {
+          "givenName": "Harold",
+          "familyName": "Pembridge",
+          "dateOfBirth": "1950-04-12",
+          "sex": "male",
+          "educationLevel": "secondary",
+          "primaryLanguage": "English",
+          "handedness": "right"
+        },
+        "referralInformation": {
+          "referralSource": "gp",
+          "referralReason": "screening",
+          "referringClinician": "Dr Amara Osei",
+          "referralDate": "2026-09-01",
+          "urgency": "routine",
+          "previousCognitiveAssessment": "no",
+          "previousAssessmentDetails": ""
+        },
+        "orientationScores": {
+          "year": 1,
+          "season": 1,
+          "date": 0,
+          "day": 0,
+          "month": 0,
+          "country": 1,
+          "county": 1,
+          "town": 0,
+          "hospital": 0,
+          "floor": 0
+        },
+        "registrationScores": {
+          "object1": 1,
+          "object2": 1,
+          "object3": 0
+        },
+        "attentionScores": {
+          "serial1": 1,
+          "serial2": 1,
+          "serial3": 0,
+          "serial4": 0,
+          "serial5": 0
+        },
+        "recallScores": {
+          "object1": 1,
+          "object2": 0,
+          "object3": 0
+        },
+        "languageScores": {
+          "naming1": 1,
+          "naming2": 1,
+          "repetition": null,
+          "command1": null,
+          "command2": null,
+          "command3": null,
+          "reading": null,
+          "writing": null
+        },
+        "repetitionCommands": {
+          "naming1": 1,
+          "naming2": 1,
+          "repetition": 1,
+          "command1": 1,
+          "command2": 1,
+          "command3": 1,
+          "reading": 1,
+          "writing": 0
+        },
+        "visuospatialScores": {
+          "copying": 1
+        },
+        "functionalHistory": {
+          "livingArrangement": "alone",
+          "adlBathing": "fully-dependent",
+          "adlDressing": "independent",
+          "adlMeals": "independent",
+          "adlMedications": "independent",
+          "adlFinances": "needs-significant-help",
+          "adlTransport": "independent",
+          "recentChanges": "",
+          "safetyConerns": "",
+          "carersAvailable": "yes",
+          "carerDetails": ""
+        }
+      },
+      "expected": {
+        "mmseScore": 17,
+        "highestTotal": 17,
+        "answeredCount": 30,
+        "mmseCategoryLabel": "Severe cognitive impairment",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "MMSE-OT-01",
+            "domain": "Orientation (Time)",
+            "description": "What year is it?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OT-02",
+            "domain": "Orientation (Time)",
+            "description": "What season is it?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-01",
+            "domain": "Orientation (Place)",
+            "description": "What country are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-02",
+            "domain": "Orientation (Place)",
+            "description": "What county/region are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-REG-01",
+            "domain": "Registration",
+            "description": "Repeat object 1 (e.g., apple)",
+            "score": 1
+          },
+          {
+            "id": "MMSE-REG-02",
+            "domain": "Registration",
+            "description": "Repeat object 2 (e.g., table)",
+            "score": 1
+          },
+          {
+            "id": "MMSE-ATT-01",
+            "domain": "Attention & Calculation",
+            "description": "Serial 7s: 100 - 7 = 93",
+            "score": 1
+          },
+          {
+            "id": "MMSE-ATT-02",
+            "domain": "Attention & Calculation",
+            "description": "Serial 7s: 93 - 7 = 86",
+            "score": 1
+          },
+          {
+            "id": "MMSE-REC-01",
+            "domain": "Recall",
+            "description": "Recall object 1",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-01",
+            "domain": "Language (Naming)",
+            "description": "Name a pencil",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-02",
+            "domain": "Language (Naming)",
+            "description": "Name a watch",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-03",
+            "domain": "Language (Repetition)",
+            "description": "Repeat: \"No ifs, ands, or buts\"",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-04",
+            "domain": "Language (Command)",
+            "description": "Take paper in right hand",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-05",
+            "domain": "Language (Command)",
+            "description": "Fold paper in half",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-06",
+            "domain": "Language (Command)",
+            "description": "Put paper on floor",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-07",
+            "domain": "Language (Reading)",
+            "description": "Read and obey: \"Close your eyes\"",
+            "score": 1
+          },
+          {
+            "id": "MMSE-VIS-01",
+            "domain": "Visuospatial",
+            "description": "Copy intersecting pentagons",
+            "score": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-LIVING-001",
+            "category": "Living Situation",
+            "message": "Patient lives alone with severe cognitive impairment - assess safety and consider supported living",
+            "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Total 10, one point in most domains",
+      "description": "10 is severe but not below 10, so there is no urgent-review flag. One point for time, place and registration is at each limit. Language 4 of 8 is above its limit, and one object was named.",
+      "state": {
+        "demographics": {
+          "givenName": "Harold",
+          "familyName": "Pembridge",
+          "dateOfBirth": "1950-04-12",
+          "sex": "male",
+          "educationLevel": "secondary",
+          "primaryLanguage": "English",
+          "handedness": "right"
+        },
+        "referralInformation": {
+          "referralSource": "gp",
+          "referralReason": "screening",
+          "referringClinician": "Dr Amara Osei",
+          "referralDate": "2026-09-01",
+          "urgency": "routine",
+          "previousCognitiveAssessment": "no",
+          "previousAssessmentDetails": ""
+        },
+        "orientationScores": {
+          "year": 1,
+          "season": 0,
+          "date": 0,
+          "day": 0,
+          "month": 0,
+          "country": 1,
+          "county": 0,
+          "town": 0,
+          "hospital": 0,
+          "floor": 0
+        },
+        "registrationScores": {
+          "object1": 1,
+          "object2": 0,
+          "object3": 0
+        },
+        "attentionScores": {
+          "serial1": 1,
+          "serial2": 0,
+          "serial3": 0,
+          "serial4": 0,
+          "serial5": 0
+        },
+        "recallScores": {
+          "object1": 1,
+          "object2": 0,
+          "object3": 0
+        },
+        "languageScores": {
+          "naming1": 1,
+          "naming2": 0,
+          "repetition": null,
+          "command1": null,
+          "command2": null,
+          "command3": null,
+          "reading": null,
+          "writing": null
+        },
+        "repetitionCommands": {
+          "naming1": 1,
+          "naming2": 0,
+          "repetition": 1,
+          "command1": 1,
+          "command2": 1,
+          "command3": 0,
+          "reading": 0,
+          "writing": 0
+        },
+        "visuospatialScores": {
+          "copying": 1
+        },
+        "functionalHistory": {
+          "livingArrangement": "with-spouse",
+          "adlBathing": "independent",
+          "adlDressing": "independent",
+          "adlMeals": "independent",
+          "adlMedications": "independent",
+          "adlFinances": "independent",
+          "adlTransport": "independent",
+          "recentChanges": "",
+          "safetyConerns": "",
+          "carersAvailable": "yes",
+          "carerDetails": ""
+        }
+      },
+      "expected": {
+        "mmseScore": 10,
+        "highestTotal": 10,
+        "answeredCount": 30,
+        "mmseCategoryLabel": "Severe cognitive impairment",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "MMSE-OT-01",
+            "domain": "Orientation (Time)",
+            "description": "What year is it?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-01",
+            "domain": "Orientation (Place)",
+            "description": "What country are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-REG-01",
+            "domain": "Registration",
+            "description": "Repeat object 1 (e.g., apple)",
+            "score": 1
+          },
+          {
+            "id": "MMSE-ATT-01",
+            "domain": "Attention & Calculation",
+            "description": "Serial 7s: 100 - 7 = 93",
+            "score": 1
+          },
+          {
+            "id": "MMSE-REC-01",
+            "domain": "Recall",
+            "description": "Recall object 1",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-01",
+            "domain": "Language (Naming)",
+            "description": "Name a pencil",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-03",
+            "domain": "Language (Repetition)",
+            "description": "Repeat: \"No ifs, ands, or buts\"",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-04",
+            "domain": "Language (Command)",
+            "description": "Take paper in right hand",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-05",
+            "domain": "Language (Command)",
+            "description": "Fold paper in half",
+            "score": 1
+          },
+          {
+            "id": "MMSE-VIS-01",
+            "domain": "Visuospatial",
+            "description": "Copy intersecting pentagons",
+            "score": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-ORIENT-TIME-001",
+            "category": "Orientation Loss",
+            "message": "Significant temporal disorientation (time orientation score: 1/5) - assess for delirium or progressive dementia",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-ORIENT-PLACE-001",
+            "category": "Orientation Loss",
+            "message": "Significant spatial disorientation (place orientation score: 1/5) - assess for delirium or advanced dementia",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-MEMORY-002",
+            "category": "Memory Deficit",
+            "message": "Poor registration (1/3) - possible attention or encoding deficit",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Total 9, urgent review",
+      "description": "One more item wrong: 9 is below 10, so urgent review is flagged, and language 3 of 8 is at its limit.",
+      "state": {
+        "demographics": {
+          "givenName": "Harold",
+          "familyName": "Pembridge",
+          "dateOfBirth": "1950-04-12",
+          "sex": "male",
+          "educationLevel": "secondary",
+          "primaryLanguage": "English",
+          "handedness": "right"
+        },
+        "referralInformation": {
+          "referralSource": "gp",
+          "referralReason": "screening",
+          "referringClinician": "Dr Amara Osei",
+          "referralDate": "2026-09-01",
+          "urgency": "routine",
+          "previousCognitiveAssessment": "no",
+          "previousAssessmentDetails": ""
+        },
+        "orientationScores": {
+          "year": 1,
+          "season": 0,
+          "date": 0,
+          "day": 0,
+          "month": 0,
+          "country": 1,
+          "county": 0,
+          "town": 0,
+          "hospital": 0,
+          "floor": 0
+        },
+        "registrationScores": {
+          "object1": 1,
+          "object2": 0,
+          "object3": 0
+        },
+        "attentionScores": {
+          "serial1": 1,
+          "serial2": 0,
+          "serial3": 0,
+          "serial4": 0,
+          "serial5": 0
+        },
+        "recallScores": {
+          "object1": 1,
+          "object2": 0,
+          "object3": 0
+        },
+        "languageScores": {
+          "naming1": 1,
+          "naming2": 0,
+          "repetition": null,
+          "command1": null,
+          "command2": null,
+          "command3": null,
+          "reading": null,
+          "writing": null
+        },
+        "repetitionCommands": {
+          "naming1": 1,
+          "naming2": 0,
+          "repetition": 1,
+          "command1": 1,
+          "command2": 0,
+          "command3": 0,
+          "reading": 0,
+          "writing": 0
+        },
+        "visuospatialScores": {
+          "copying": 1
+        },
+        "functionalHistory": {
+          "livingArrangement": "with-spouse",
+          "adlBathing": "independent",
+          "adlDressing": "independent",
+          "adlMeals": "independent",
+          "adlMedications": "independent",
+          "adlFinances": "independent",
+          "adlTransport": "independent",
+          "recentChanges": "",
+          "safetyConerns": "",
+          "carersAvailable": "yes",
+          "carerDetails": ""
+        }
+      },
+      "expected": {
+        "mmseScore": 9,
+        "highestTotal": 9,
+        "answeredCount": 30,
+        "mmseCategoryLabel": "Severe cognitive impairment",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "MMSE-OT-01",
+            "domain": "Orientation (Time)",
+            "description": "What year is it?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-01",
+            "domain": "Orientation (Place)",
+            "description": "What country are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-REG-01",
+            "domain": "Registration",
+            "description": "Repeat object 1 (e.g., apple)",
+            "score": 1
+          },
+          {
+            "id": "MMSE-ATT-01",
+            "domain": "Attention & Calculation",
+            "description": "Serial 7s: 100 - 7 = 93",
+            "score": 1
+          },
+          {
+            "id": "MMSE-REC-01",
+            "domain": "Recall",
+            "description": "Recall object 1",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-01",
+            "domain": "Language (Naming)",
+            "description": "Name a pencil",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-03",
+            "domain": "Language (Repetition)",
+            "description": "Repeat: \"No ifs, ands, or buts\"",
+            "score": 1
+          },
+          {
+            "id": "MMSE-LNG-04",
+            "domain": "Language (Command)",
+            "description": "Take paper in right hand",
+            "score": 1
+          },
+          {
+            "id": "MMSE-VIS-01",
+            "domain": "Visuospatial",
+            "description": "Copy intersecting pentagons",
+            "score": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-SEVERE-001",
+            "category": "Severe Impairment",
+            "message": "MMSE score 9/30, below 10 - urgent specialist review recommended",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-ORIENT-TIME-001",
+            "category": "Orientation Loss",
+            "message": "Significant temporal disorientation (time orientation score: 1/5) - assess for delirium or progressive dementia",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-ORIENT-PLACE-001",
+            "category": "Orientation Loss",
+            "message": "Significant spatial disorientation (place orientation score: 1/5) - assess for delirium or advanced dementia",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-MEMORY-002",
+            "category": "Memory Deficit",
+            "message": "Poor registration (1/3) - possible attention or encoding deficit",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-LANGUAGE-001",
+            "category": "Language Difficulty",
+            "message": "Significant language impairment (3/8) - assess for aphasia or frontotemporal involvement",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Partly answered - at most 24",
+      "description": "Six items wrong and 19 blank: at most 24, which would be normal, so the category is withheld.",
+      "state": {
+        "demographics": {
+          "givenName": "Harold",
+          "familyName": "Pembridge",
+          "dateOfBirth": "1950-04-12",
+          "sex": "male",
+          "educationLevel": "secondary",
+          "primaryLanguage": "English",
+          "handedness": "right"
+        },
+        "referralInformation": {
+          "referralSource": "gp",
+          "referralReason": "screening",
+          "referringClinician": "Dr Amara Osei",
+          "referralDate": "2026-09-01",
+          "urgency": "routine",
+          "previousCognitiveAssessment": "no",
+          "previousAssessmentDetails": ""
+        },
+        "orientationScores": {
+          "year": 0,
+          "season": 0,
+          "date": 0,
+          "day": 0,
+          "month": 0,
+          "country": 1,
+          "county": 1,
+          "town": 1,
+          "hospital": 1,
+          "floor": 1
+        },
+        "registrationScores": {
+          "object1": 0,
+          "object2": null,
+          "object3": null
+        },
+        "attentionScores": {
+          "serial1": null,
+          "serial2": null,
+          "serial3": null,
+          "serial4": null,
+          "serial5": null
+        },
+        "recallScores": {
+          "object1": null,
+          "object2": null,
+          "object3": null
+        },
+        "languageScores": {
+          "naming1": null,
+          "naming2": null,
+          "repetition": null,
+          "command1": null,
+          "command2": null,
+          "command3": null,
+          "reading": null,
+          "writing": null
+        },
+        "repetitionCommands": {
+          "naming1": null,
+          "naming2": null,
+          "repetition": null,
+          "command1": null,
+          "command2": null,
+          "command3": null,
+          "reading": null,
+          "writing": null
+        },
+        "visuospatialScores": {
+          "copying": null
+        },
+        "functionalHistory": {
+          "livingArrangement": "with-spouse",
+          "adlBathing": "independent",
+          "adlDressing": "independent",
+          "adlMeals": "independent",
+          "adlMedications": "independent",
+          "adlFinances": "independent",
+          "adlTransport": "independent",
+          "recentChanges": "",
+          "safetyConerns": "",
+          "carersAvailable": "yes",
+          "carerDetails": ""
+        }
+      },
+      "expected": {
+        "mmseScore": null,
+        "highestTotal": 24,
+        "answeredCount": 11,
+        "mmseCategoryLabel": "",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "MMSE-OP-01",
+            "domain": "Orientation (Place)",
+            "description": "What country are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-02",
+            "domain": "Orientation (Place)",
+            "description": "What county/region are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-03",
+            "domain": "Orientation (Place)",
+            "description": "What town/city are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-04",
+            "domain": "Orientation (Place)",
+            "description": "What building are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-05",
+            "domain": "Orientation (Place)",
+            "description": "What floor are we on?",
+            "score": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-ORIENT-TIME-001",
+            "category": "Orientation Loss",
+            "message": "Significant temporal disorientation (time orientation score: 0/5) - assess for delirium or progressive dementia",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete MMSE",
+            "message": "19 of 30 MMSE items unanswered - the total is given only when every item is answered",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Partly answered - at most 23",
+      "description": "Seven items wrong: at most 23, so impairment is certain and is shown as provisional.",
+      "state": {
+        "demographics": {
+          "givenName": "Harold",
+          "familyName": "Pembridge",
+          "dateOfBirth": "1950-04-12",
+          "sex": "male",
+          "educationLevel": "secondary",
+          "primaryLanguage": "English",
+          "handedness": "right"
+        },
+        "referralInformation": {
+          "referralSource": "gp",
+          "referralReason": "screening",
+          "referringClinician": "Dr Amara Osei",
+          "referralDate": "2026-09-01",
+          "urgency": "routine",
+          "previousCognitiveAssessment": "no",
+          "previousAssessmentDetails": ""
+        },
+        "orientationScores": {
+          "year": 0,
+          "season": 0,
+          "date": 0,
+          "day": 0,
+          "month": 0,
+          "country": 1,
+          "county": 1,
+          "town": 1,
+          "hospital": 1,
+          "floor": 1
+        },
+        "registrationScores": {
+          "object1": 0,
+          "object2": 0,
+          "object3": null
+        },
+        "attentionScores": {
+          "serial1": null,
+          "serial2": null,
+          "serial3": null,
+          "serial4": null,
+          "serial5": null
+        },
+        "recallScores": {
+          "object1": null,
+          "object2": null,
+          "object3": null
+        },
+        "languageScores": {
+          "naming1": null,
+          "naming2": null,
+          "repetition": null,
+          "command1": null,
+          "command2": null,
+          "command3": null,
+          "reading": null,
+          "writing": null
+        },
+        "repetitionCommands": {
+          "naming1": null,
+          "naming2": null,
+          "repetition": null,
+          "command1": null,
+          "command2": null,
+          "command3": null,
+          "reading": null,
+          "writing": null
+        },
+        "visuospatialScores": {
+          "copying": null
+        },
+        "functionalHistory": {
+          "livingArrangement": "with-spouse",
+          "adlBathing": "independent",
+          "adlDressing": "independent",
+          "adlMeals": "independent",
+          "adlMedications": "independent",
+          "adlFinances": "independent",
+          "adlTransport": "independent",
+          "recentChanges": "",
+          "safetyConerns": "",
+          "carersAvailable": "yes",
+          "carerDetails": ""
+        }
+      },
+      "expected": {
+        "mmseScore": null,
+        "highestTotal": 23,
+        "answeredCount": 12,
+        "mmseCategoryLabel": "Mild cognitive impairment",
+        "provisional": true,
+        "firedRules": [
+          {
+            "id": "MMSE-OP-01",
+            "domain": "Orientation (Place)",
+            "description": "What country are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-02",
+            "domain": "Orientation (Place)",
+            "description": "What county/region are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-03",
+            "domain": "Orientation (Place)",
+            "description": "What town/city are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-04",
+            "domain": "Orientation (Place)",
+            "description": "What building are we in?",
+            "score": 1
+          },
+          {
+            "id": "MMSE-OP-05",
+            "domain": "Orientation (Place)",
+            "description": "What floor are we on?",
+            "score": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-ORIENT-TIME-001",
+            "category": "Orientation Loss",
+            "message": "Significant temporal disorientation (time orientation score: 0/5) - assess for delirium or progressive dementia",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-MEMORY-002",
+            "category": "Memory Deficit",
+            "message": "Poor registration (at most 1/3) - possible attention or encoding deficit",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete MMSE",
+            "message": "18 of 30 MMSE items unanswered - the total is given only when every item is answered",
             "priority": "medium"
           }
         ]

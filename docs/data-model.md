@@ -42,7 +42,9 @@ a `trigger_<table>_updated_at` trigger wired to `set_updated_at()`.
 
 Two tables appear in essentially every form:
 
-- **`patient`** — demographics: `name`, `birth_date`, `sex` (enum), contact,
+- **`patient`** — demographics: `given_name` and `family_name` where the form asks for
+  both parts, otherwise `name` ([`spec/person-names/`](../spec/person-names/index.md));
+  `birth_date`, `sex` (enum), contact,
   `united_kingdom_nhs_number` (unique), `hospital_mrn`, height/weight/BMI,
   `allergies_summary`, plus a `patient_name_trgm_idx` GIN index for search.
 - **`clinician`** — the assessing clinician.

@@ -7,7 +7,7 @@ Content-Type: application/json
 
 {
   "familyName": "Test familyName",
-  "givenNames": "Test givenNames",
+  "givenName": "Test givenName",
   "previousName": "Test previousName",
   "birthDate": "1990-01-01",
   "sex": "female",
@@ -29,7 +29,7 @@ Content-Type: application/json
   "updatedAt": "2026-12-23T06:57:00.689708Z",
   "id": "7c3f40cf-8911-48fd-9b17-1ecc82053f89",
   "familyName": "Test familyName",
-  "givenNames": "Test givenNames",
+  "givenName": "Test givenName",
   "previousName": "Test previousName",
   "birthDate": "1990-01-01",
   "sex": "female",
@@ -55,7 +55,7 @@ Content-Type: application/json
   "updatedAt": "2026-12-23T06:57:00.689708Z",
   "id": "7c3f40cf-8911-48fd-9b17-1ecc82053f89",
   "familyName": "Test familyName",
-  "givenNames": "Test givenNames",
+  "givenName": "Test givenName",
   "previousName": "Test previousName",
   "birthDate": "1990-01-01",
   "sex": "female",

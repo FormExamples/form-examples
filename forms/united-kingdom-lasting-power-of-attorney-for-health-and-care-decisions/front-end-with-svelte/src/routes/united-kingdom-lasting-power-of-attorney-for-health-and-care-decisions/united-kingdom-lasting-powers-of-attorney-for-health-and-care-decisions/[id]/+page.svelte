@@ -60,7 +60,7 @@
   function validate(): boolean {
     const d = lpaStore.application.donor;
     const found: { id: string; message: string }[] = [];
-    if (d.givenNames.trim() === '' || d.familyName.trim() === '') {
+    if (d.givenName.trim() === '' || d.familyName.trim() === '') {
       found.push({ id: 'donor', message: 'Donor given names and family name are required.' });
     }
     if (d.birthDate === '') {

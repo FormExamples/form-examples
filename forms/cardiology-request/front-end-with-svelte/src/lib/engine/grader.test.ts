@@ -8,8 +8,8 @@ function routine(): CardiologyRequest {
   const d = createDefaultRequest();
   Object.assign(d.clinician, { clinicianName: 'Dr A', referralDate: '2026-06-10' });
   Object.assign(d.patient, {
-    firstName: 'Ann',
-    lastName: 'Lee',
+    givenName: 'Ann',
+    familyName: 'Lee',
     dateOfBirth: '1960-01-01',
     nhsNumber: '485 777 3456'
   });

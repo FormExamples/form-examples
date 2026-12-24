@@ -55,7 +55,7 @@
   // A representative field per step drives the completion indicator.
   const stepAnswered = $derived([
     Boolean(d.dietitian.dietitianName),
-    Boolean(d.patient.firstName || d.patient.lastName),
+    Boolean(d.patient.givenName || d.patient.familyName),
     Boolean(d.history.conditionDiabetes),
     Boolean(d.medication.takesPrescriptionMedicines),
     Boolean(d.anthropometry.measurementMethod),
@@ -92,8 +92,8 @@
     if (!d.dietitian.assessmentDate) {
       list.push({ id: 'dietitian-assessmentDate', message: 'Assessment date is required' });
     }
-    if (!d.patient.firstName.trim() && !d.patient.lastName.trim()) {
-      list.push({ id: 'patient-firstName', message: 'A patient name is required' });
+    if (!d.patient.givenName.trim() && !d.patient.familyName.trim()) {
+      list.push({ id: 'patient-givenName', message: 'A patient name is required' });
     }
     if (!d.plan.signedByName.trim()) {
       list.push({

@@ -8,8 +8,8 @@ import { mrcGradeName, STOP_BANG_ITEMS, stopBang } from './utils';
 function createHealthyPatient(): AssessmentData {
   return {
     demographics: {
-      firstName: 'John',
-      lastName: 'Doe',
+      givenName: 'John',
+      familyName: 'Doe',
       dateOfBirth: '1985-01-01',
       sex: 'male',
       weight: 75,

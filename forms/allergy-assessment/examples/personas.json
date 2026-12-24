@@ -12,8 +12,8 @@
       "description": "Seasonal pollen and dust-mite allergic rhinitis only, no systemic reactions: mild severity.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "nhsNumber": "",
           "sex": "female",
@@ -128,8 +128,8 @@
       "description": "IgE-mediated food allergy with asthma comorbidity but no anaphylaxis: moderate severity.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "nhsNumber": "",
           "sex": "male",
@@ -278,8 +278,8 @@
       "description": "Recurrent anaphylaxis (multiple episodes) with severe asthma: severe severity.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "nhsNumber": "",
           "sex": "female",
@@ -493,8 +493,8 @@
       "description": "Shock and loss of consciousness after a drug is grade III on the published Ring and Messmer scale (Lancet 1977), which spec section 3 maps to severe. No auto-injector and no action plan. Severe by AN-001, AN-003, DA-003 and MG-001.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "nhsNumber": "",
           "sex": "female",
@@ -666,8 +666,8 @@
       "description": "Only mild pollen and dust mite allergy so far, but the drug allergy and anaphylaxis questions are blank, so the severity is withheld and the burden score is a minimum.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "nhsNumber": "",
           "sex": "female",
@@ -792,8 +792,8 @@
       "description": "A mild systemic reaction to a sting is moderate (EA-006). The mast cell question is blank and could raise it, so the result is at least moderate.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "nhsNumber": "",
           "sex": "female",

@@ -18,8 +18,8 @@
           "assessmentTime": "10:15"
         },
         "patient": {
-          "firstName": "Joan",
-          "lastName": "Ackroyd",
+          "givenName": "Joan",
+          "familyName": "Ackroyd",
           "birthDate": "1958-02-11",
           "sex": "female",
           "nhsNumber": "624 771 0385",
@@ -197,8 +197,8 @@
           "assessmentTime": "14:30"
         },
         "patient": {
-          "firstName": "Gerald",
-          "lastName": "Foster",
+          "givenName": "Gerald",
+          "familyName": "Foster",
           "birthDate": "1952-06-30",
           "sex": "male",
           "nhsNumber": "417 902 6631",
@@ -393,8 +393,8 @@
           "assessmentTime": "09:20"
         },
         "patient": {
-          "firstName": "Oliver",
-          "lastName": "Jennings",
+          "givenName": "Oliver",
+          "familyName": "Jennings",
           "birthDate": "2012-03-15",
           "sex": "male",
           "nhsNumber": "559 341 8827",

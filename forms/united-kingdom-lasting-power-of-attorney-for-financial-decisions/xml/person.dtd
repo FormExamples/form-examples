@@ -1,12 +1,12 @@
-<!ELEMENT person (id,created_at,updated_at,deleted_at,title,first_names,last_name,other_names,date_of_birth,email,phone,address_id,is_trust_corporation,trust_corporation_number,is_bankrupt,has_debt_relief_order)>
+<!ELEMENT person (id,created_at,updated_at,deleted_at,title,given_name,family_name,other_names,date_of_birth,email,phone,address_id,is_trust_corporation,trust_corporation_number,is_bankrupt,has_debt_relief_order)>
 <!ATTLIST person xmlns CDATA #FIXED "https://formexamples.github.io/united-kingdom-lasting-power-of-attorney-for-financial-decisions/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
 <!ELEMENT updated_at (#PCDATA)>
 <!ELEMENT deleted_at (#PCDATA)>
 <!ELEMENT title (#PCDATA)>
-<!ELEMENT first_names (#PCDATA)>
-<!ELEMENT last_name (#PCDATA)>
+<!ELEMENT given_name (#PCDATA)>
+<!ELEMENT family_name (#PCDATA)>
 <!ELEMENT other_names (#PCDATA)>
 <!ELEMENT date_of_birth (#PCDATA)>
 <!ELEMENT email (#PCDATA)>

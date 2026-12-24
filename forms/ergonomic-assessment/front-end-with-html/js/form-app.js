@@ -418,10 +418,10 @@ function renderStep1() {
   const nameGrid = document.createElement('div');
   nameGrid.className = 'two-col';
   nameGrid.appendChild(textInput({
-    label: 'First Name', section: 'demographics', field: 'firstName', required: true
+    label: 'Given Name', section: 'demographics', field: 'givenName', required: true
   }));
   nameGrid.appendChild(textInput({
-    label: 'Last Name', section: 'demographics', field: 'lastName', required: true
+    label: 'Family Name', section: 'demographics', field: 'familyName', required: true
   }));
   card.appendChild(nameGrid);
 
@@ -1136,8 +1136,8 @@ function renderStep10() {
 
 const TRACKED_FIELDS = [
   // Demographics
-  ['demographics', 'firstName'],
-  ['demographics', 'lastName'],
+  ['demographics', 'givenName'],
+  ['demographics', 'familyName'],
   ['demographics', 'dateOfBirth'],
   ['demographics', 'sex'],
   ['demographics', 'occupation'],

@@ -192,6 +192,12 @@ jobs:
       - name: HTML and Svelte engines give the same results
         run: bin/test-engine-parity
 
+      - name: Example cases cover no less of the engines
+        run: bin/test-engine-coverage --check-baseline
+
+      - name: Names in two parts are given and family names
+        run: bin/given-family-names --check --all
+
       - name: A blank form gives no reassuring result
         run: bin/test-blank-assessment
 
@@ -332,6 +338,7 @@ jobs:
           bin/svelte-lily-theme-picker-0-4 --check --all
           bin/svelte-lily-headless-0-19 --check --all
           bin/svelte-lily-picker-bar-0-12 --check --all
+          bin/svelte-lily-picker-bar-0-13 --check --all
           bin/browser-color-scheme-refactor --check --all
           bin/oxford-spelling-sweep --check
           bin/generate-form-skills.py --check

@@ -324,11 +324,11 @@ components:
             - Other
             - ""
           description: Personal title prefix as printed on the FP92A.
-        surname:
+        family_name:
           type: string
           maxLength: 255
           description: Family name (surname) as printed on the FP92A.
-        forenames:
+        given_name:
           type: string
           maxLength: 255
           description: Given names (forenames) as printed on the FP92A.
@@ -388,8 +388,8 @@ components:
         - created_at
         - updated_at
         - title
-        - surname
-        - forenames
+        - family_name
+        - given_name
         - name
         - sex
         - full_time_education

@@ -501,8 +501,8 @@ function renderStep1() {
 
   const nameGrid = document.createElement('div');
   nameGrid.className = 'two-col';
-  nameGrid.appendChild(textInput({ label: "Child's First Name", section: 'demographics', field: 'childFirstName', required: true }));
-  nameGrid.appendChild(textInput({ label: "Child's Last Name", section: 'demographics', field: 'childLastName', required: true }));
+  nameGrid.appendChild(textInput({ label: "Child's Given Name", section: 'demographics', field: 'childGivenName', required: true }));
+  nameGrid.appendChild(textInput({ label: "Child's Family Name", section: 'demographics', field: 'childFamilyName', required: true }));
   card.appendChild(nameGrid);
 
   card.appendChild(textInput({
@@ -1042,8 +1042,8 @@ function refreshAutoCalculatedReadouts() {
 
 const TRACKED_FIELDS = [
   // Demographics (required core)
-  ['demographics', 'childFirstName'],
-  ['demographics', 'childLastName'],
+  ['demographics', 'childGivenName'],
+  ['demographics', 'childFamilyName'],
   ['demographics', 'dateOfBirth'],
   ['demographics', 'sex'],
   ['demographics', 'weight'],
@@ -1332,7 +1332,7 @@ function renderReport() {
 
   // Patient-summary header line.
   const d = state.demographics;
-  const childName = `${d.childFirstName} ${d.childLastName}`.trim();
+  const childName = `${d.childGivenName} ${d.childFamilyName}`.trim();
   const ageDisplay = formatAge(d.dateOfBirth);
   const gestCat = gestationalAgeCategory(state.birthHistory.gestationalAge);
   const summaryBits = [];

@@ -122,8 +122,8 @@ export interface AssessmentSection {
 
 /** Wizard section: patient. */
 export interface PatientSection {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   birthDate: string;
   sex: string;
   nhsNumber: string;

@@ -37,8 +37,8 @@ function fitRecord(): AssessmentData {
   d.patient = {
     ...d.patient,
     nhsNumber: '485 777 3456',
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dateOfBirth: '1985-03-14',
     sex: 'male',
     employerName: 'Acme Ltd'
@@ -115,8 +115,8 @@ function phasedRecord(): AssessmentData {
   d.patient = {
     ...d.patient,
     nhsNumber: '532 118 9043',
-    firstName: 'Priya',
-    lastName: 'Desai',
+    givenName: 'Priya',
+    familyName: 'Desai',
     dateOfBirth: '1978-09-30',
     sex: 'female',
     employerName: 'Northgate Logistics'
@@ -206,8 +206,8 @@ function restrictedRecord(): AssessmentData {
   d.patient = {
     ...d.patient,
     nhsNumber: '617 233 8890',
-    firstName: 'David',
-    lastName: 'Hughes',
+    givenName: 'David',
+    familyName: 'Hughes',
     dateOfBirth: '1969-01-22',
     sex: 'male',
     employerName: 'BuildWell Construction'
@@ -306,8 +306,8 @@ function notFitRecord(): AssessmentData {
   d.patient = {
     ...d.patient,
     nhsNumber: '701 884 2215',
-    firstName: 'Sarah',
-    lastName: 'Bennett',
+    givenName: 'Sarah',
+    familyName: 'Bennett',
     dateOfBirth: '1990-11-03',
     sex: 'female',
     employerName: 'National Rail Ops'

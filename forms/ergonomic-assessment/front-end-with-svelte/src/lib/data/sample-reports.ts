@@ -29,8 +29,8 @@ function negligibleRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Jane',
-    lastName: 'Smith',
+    givenName: 'Jane',
+    familyName: 'Smith',
     dateOfBirth: '1990-05-15',
     sex: 'female',
     occupation: 'Office worker',
@@ -102,8 +102,8 @@ function lowRisk(): AssessmentData {
   const d = negligibleRisk();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Tom',
-    lastName: 'Baker',
+    givenName: 'Tom',
+    familyName: 'Baker',
     dateOfBirth: '1985-02-20',
     sex: 'male',
     occupation: 'Accountant',
@@ -126,8 +126,8 @@ function mediumRisk(): AssessmentData {
   const d = negligibleRisk();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1979-09-30',
     sex: 'female',
     occupation: 'Warehouse picker',
@@ -181,8 +181,8 @@ function highRisk(): AssessmentData {
   const d = negligibleRisk();
   d.demographics = {
     ...d.demographics,
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1968-11-03',
     sex: 'male',
     occupation: 'Construction labourer',

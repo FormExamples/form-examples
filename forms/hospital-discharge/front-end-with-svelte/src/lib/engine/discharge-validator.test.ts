@@ -12,8 +12,8 @@ import type { AssessmentData } from './types';
 function createDefaultAssessment(): AssessmentData {
   return {
     patientDetails: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       sex: '',
       nhsNumber: '',
@@ -103,8 +103,8 @@ function createCompleteDischarge(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientDetails = {
     ...d.patientDetails,
-    firstName: 'Jane',
-    lastName: 'Smith',
+    givenName: 'Jane',
+    familyName: 'Smith',
     dateOfBirth: '1950-04-12',
     sex: 'female',
     nhsNumber: '943 476 5919',

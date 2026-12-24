@@ -54,8 +54,8 @@ function acceptRoutine(): NuclearMedicineRequest {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Amara',
-    lastName: 'Okafor',
+    givenName: 'Amara',
+    familyName: 'Okafor',
     dateOfBirth: '1962-02-18',
     nhsNumber: '401 234 5678',
     weightKg: 68
@@ -105,8 +105,8 @@ function rejectPregnancy(): NuclearMedicineRequest {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Sofia',
-    lastName: 'Bianchi',
+    givenName: 'Sofia',
+    familyName: 'Bianchi',
     dateOfBirth: '1994-07-09',
     nhsNumber: '402 345 6789',
     weightKg: 61
@@ -154,8 +154,8 @@ function redirectBreastfeeding(): NuclearMedicineRequest {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Petra',
-    lastName: 'Novak',
+    givenName: 'Petra',
+    familyName: 'Novak',
     dateOfBirth: '1996-11-30',
     nhsNumber: '403 456 7890',
     weightKg: 64
@@ -204,8 +204,8 @@ function emergencyPulmonaryEmbolism(): NuclearMedicineRequest {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Niamh',
-    lastName: 'Connolly',
+    givenName: 'Niamh',
+    familyName: 'Connolly',
     dateOfBirth: '1989-03-21',
     nhsNumber: '405 678 9012',
     weightKg: 58
@@ -256,8 +256,8 @@ function queryReferrerIncomplete(): NuclearMedicineRequest {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Layla',
-    lastName: 'Hassan',
+    givenName: 'Layla',
+    familyName: 'Hassan',
     dateOfBirth: '1971-09-14',
     nhsNumber: '404 567 8901',
     weightKg: 72

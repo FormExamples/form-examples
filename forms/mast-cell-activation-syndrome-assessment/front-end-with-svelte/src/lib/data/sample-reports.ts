@@ -43,7 +43,12 @@ function answerTheRest(d: AssessmentData): AssessmentData {
 /** A minimal-burden assessment: isolated mild symptoms, normal labs. */
 function minimal(): AssessmentData {
   const d = createDefaultAssessment();
-  d.demographics = { firstName: 'John', lastName: 'Smith', dateOfBirth: '1986-04-12', sex: 'male' };
+  d.demographics = {
+    givenName: 'John',
+    familyName: 'Smith',
+    dateOfBirth: '1986-04-12',
+    sex: 'male'
+  };
   d.symptomOverview = {
     onsetDate: '2025-09-01',
     symptomDuration: '6 months',
@@ -78,8 +83,8 @@ function minimal(): AssessmentData {
 function mild(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1979-09-30',
     sex: 'female'
   };
@@ -121,8 +126,8 @@ function mild(): AssessmentData {
 function moderate(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Helen',
-    lastName: 'Davies',
+    givenName: 'Helen',
+    familyName: 'Davies',
     dateOfBirth: '1968-06-02',
     sex: 'female'
   };
@@ -170,8 +175,8 @@ function moderate(): AssessmentData {
 function severe(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'George',
-    lastName: 'Clark',
+    givenName: 'George',
+    familyName: 'Clark',
     dateOfBirth: '1959-11-03',
     sex: 'male'
   };

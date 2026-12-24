@@ -32,8 +32,8 @@ function fitForDuty(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Amara',
-    lastName: 'Okafor',
+    givenName: 'Amara',
+    familyName: 'Okafor',
     dateOfBirth: '1990-03-14',
     sex: 'female',
     weight: 68,
@@ -121,8 +121,8 @@ function fitWithRestrictions(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Tom',
-    lastName: 'Bennett',
+    givenName: 'Tom',
+    familyName: 'Bennett',
     dateOfBirth: '1996-11-02',
     sex: 'male',
     weight: 84,
@@ -210,8 +210,8 @@ function temporarilyUnfit(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Grace',
-    lastName: 'Whitmore',
+    givenName: 'Grace',
+    familyName: 'Whitmore',
     dateOfBirth: '1985-07-21',
     sex: 'female',
     weight: 75,
@@ -300,8 +300,8 @@ function permanentlyUnfit(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Raymond',
-    lastName: 'Clarke',
+    givenName: 'Raymond',
+    familyName: 'Clarke',
     dateOfBirth: '1972-02-09',
     sex: 'male',
     weight: 98,

@@ -11,7 +11,7 @@ import type {
 export function emptyDonor(): Donor {
   return {
     title: '',
-    givenNames: '',
+    givenName: '',
     familyName: '',
     otherNamesUsed: '',
     birthDate: '',
@@ -31,7 +31,7 @@ export function emptyDonor(): Donor {
 export function emptyAttorney(): Attorney {
   return {
     title: '',
-    givenNames: '',
+    givenName: '',
     familyName: '',
     birthDate: '',
     email: '',
@@ -55,7 +55,7 @@ export function emptyReplacementAttorney(): ReplacementAttorney {
 export function emptyCertificateProvider(): CertificateProvider {
   return {
     title: '',
-    givenNames: '',
+    givenName: '',
     familyName: '',
     email: '',
     phone: '',
@@ -76,7 +76,7 @@ export function emptyCertificateProvider(): CertificateProvider {
 export function emptyPersonToNotify(): PersonToNotify {
   return {
     title: '',
-    givenNames: '',
+    givenName: '',
     familyName: '',
     email: '',
     phone: '',

@@ -10,8 +10,8 @@ function createCompleteRequest(): UltrasoundRequest {
   d.clinician.clinicianName = 'Dr Sarah Owen';
   d.clinician.clinicianRole = 'gp';
   d.clinician.referralDate = '2026-06-10';
-  d.patient.firstName = 'Margaret';
-  d.patient.lastName = 'Hughes';
+  d.patient.givenName = 'Margaret';
+  d.patient.familyName = 'Hughes';
   d.patient.dateOfBirth = '1958-03-14';
   d.patient.nhsNumber = '485 777 3456';
   d.request.bodyRegion = 'liver-biliary';

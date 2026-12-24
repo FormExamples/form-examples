@@ -56,11 +56,12 @@ async fn ensure_patient(ctx: &AppContext, id: Option<Uuid>) -> Result<Uuid> {
     }
     let now = jiff_sqlx::Timestamp::from(jiff::Timestamp::now());
     Ok(sqlx::query_as::<_, patients::Model>(
-        "INSERT INTO patients (created_at, updated_at, name, birth_date) VALUES ($1, $2, \
-        $3, $4) RETURNING *",
+        "INSERT INTO patients (created_at, updated_at, given_name, family_name, \
+            birth_date) VALUES ($1, $2, $3, $4, $5) RETURNING *",
     )
     .bind(now)
     .bind(now)
+    .bind(String::new())
     .bind(String::new())
     .bind(jiff_sqlx::Date::from(now.to_jiff().to_zoned_datetime(jiff::tz::TimeZone::UTC).date()))
     .fetch_one(&db(ctx))

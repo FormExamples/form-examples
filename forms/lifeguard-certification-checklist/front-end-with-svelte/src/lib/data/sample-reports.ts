@@ -103,8 +103,8 @@ function passCandidate(): AssessmentData {
   const d = competentBase();
   d.candidateDetails = {
     ...d.candidateDetails,
-    firstName: 'Alex',
-    lastName: 'Rivera',
+    givenName: 'Alex',
+    familyName: 'Rivera',
     candidateId: 'RLSS-10231',
     dateOfBirth: '2002-03-14',
     venueType: 'pool',
@@ -128,8 +128,8 @@ function needsDevelopmentCandidate(): AssessmentData {
   const d = competentBase();
   d.candidateDetails = {
     ...d.candidateDetails,
-    firstName: 'Priya',
-    lastName: 'Sharma',
+    givenName: 'Priya',
+    familyName: 'Sharma',
     candidateId: 'RLSS-10188',
     dateOfBirth: '2000-11-02',
     venueType: 'leisure',
@@ -156,8 +156,8 @@ function failCriticalCandidate(): AssessmentData {
   const d = competentBase();
   d.candidateDetails = {
     ...d.candidateDetails,
-    firstName: 'Marcus',
-    lastName: 'Bell',
+    givenName: 'Marcus',
+    familyName: 'Bell',
     candidateId: 'RLSS-09977',
     dateOfBirth: '1998-07-21',
     venueType: 'beach',
@@ -186,8 +186,8 @@ function failSwimCandidate(): AssessmentData {
   const d = competentBase();
   d.candidateDetails = {
     ...d.candidateDetails,
-    firstName: 'Hana',
-    lastName: 'Kowalski',
+    givenName: 'Hana',
+    familyName: 'Kowalski',
     candidateId: 'RLSS-10410',
     dateOfBirth: '2004-01-09',
     venueType: 'water-park',

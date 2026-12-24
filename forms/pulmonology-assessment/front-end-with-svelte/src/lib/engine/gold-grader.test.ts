@@ -7,8 +7,8 @@ import { catImpactLabel, goldGroupLabel, goldResultLabel } from './utils';
 function createHealthyPatient(): AssessmentData {
   return {
     demographics: {
-      firstName: 'John',
-      lastName: 'Doe',
+      givenName: 'John',
+      familyName: 'Doe',
       dateOfBirth: '1960-01-01',
       sex: 'male',
       weight: 75,

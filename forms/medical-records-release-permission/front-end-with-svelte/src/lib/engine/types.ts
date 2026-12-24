@@ -25,8 +25,8 @@ export type ReleasePurpose =
   | '';
 
 export interface PatientInformation {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   address: string;

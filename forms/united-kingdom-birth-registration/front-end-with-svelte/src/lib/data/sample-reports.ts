@@ -34,8 +34,8 @@ export const sampleRegistrations: SampleRegistration[] = [
     registeredDate: '2026-08-13',
     data: {
       child: {
-        childForenames: 'Amara Grace',
-        childSurname: 'Ellis',
+        childGivenName: 'Amara Grace',
+        childFamilyName: 'Ellis',
         sex: 'female',
         dateOfBirth: '2026-08-01',
         timeOfBirth: '09:15',
@@ -92,8 +92,8 @@ export const sampleRegistrations: SampleRegistration[] = [
     registeredDate: '2026-08-13',
     data: {
       child: {
-        childForenames: 'Amara Grace',
-        childSurname: 'Ellis',
+        childGivenName: 'Amara Grace',
+        childFamilyName: 'Ellis',
         sex: 'female',
         dateOfBirth: '2026-08-01',
         timeOfBirth: '09:15',
@@ -150,8 +150,8 @@ export const sampleRegistrations: SampleRegistration[] = [
     registeredDate: '',
     data: {
       child: {
-        childForenames: '',
-        childSurname: 'Ellis',
+        childGivenName: '',
+        childFamilyName: 'Ellis',
         sex: 'female',
         dateOfBirth: '2026-08-01',
         timeOfBirth: '09:15',
@@ -208,8 +208,8 @@ export const sampleRegistrations: SampleRegistration[] = [
     registeredDate: '2026-08-13',
     data: {
       child: {
-        childForenames: 'Amara Grace',
-        childSurname: 'Ellis',
+        childGivenName: 'Amara Grace',
+        childFamilyName: 'Ellis',
         sex: 'female',
         dateOfBirth: '2026-08-01',
         timeOfBirth: '09:15',
@@ -266,8 +266,8 @@ export const sampleRegistrations: SampleRegistration[] = [
     registeredDate: '2026-10-03',
     data: {
       child: {
-        childForenames: 'Amara Grace',
-        childSurname: 'Ellis',
+        childGivenName: 'Amara Grace',
+        childFamilyName: 'Ellis',
         sex: 'female',
         dateOfBirth: '2026-08-01',
         timeOfBirth: '09:15',
@@ -324,8 +324,8 @@ export const sampleRegistrations: SampleRegistration[] = [
     registeredDate: '2026-08-13',
     data: {
       child: {
-        childForenames: 'Amara Grace',
-        childSurname: 'Ellis',
+        childGivenName: 'Amara Grace',
+        childFamilyName: 'Ellis',
         sex: 'female',
         dateOfBirth: '2026-08-01',
         timeOfBirth: '09:15',
@@ -382,8 +382,8 @@ export const sampleRegistrations: SampleRegistration[] = [
     registeredDate: '2026-08-13',
     data: {
       child: {
-        childForenames: 'Amara Grace',
-        childSurname: 'Ellis',
+        childGivenName: 'Amara Grace',
+        childFamilyName: 'Ellis',
         sex: 'female',
         dateOfBirth: '2026-08-01',
         timeOfBirth: '09:15',
@@ -440,8 +440,8 @@ export const sampleRegistrations: SampleRegistration[] = [
     registeredDate: '2026-09-10',
     data: {
       child: {
-        childForenames: 'Amara Grace',
-        childSurname: 'Ellis',
+        childGivenName: 'Amara Grace',
+        childFamilyName: 'Ellis',
         sex: 'female',
         dateOfBirth: '2026-08-01',
         timeOfBirth: '09:15',

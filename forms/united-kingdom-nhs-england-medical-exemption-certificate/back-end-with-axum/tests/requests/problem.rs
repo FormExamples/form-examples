@@ -93,8 +93,8 @@ async fn a_value_outside_a_check_is_unprocessable() {
     request::<App, _, _>(|request, _ctx| async move {
         let refused = serde_json::json!({
             "title": "not-a-listed-value",
-            "surname": "Test surname",
-            "forenames": "Test forenames",
+            "familyName": "Test surname",
+            "givenName": "Test forenames",
             "name": "Test Patient",
             "birthDate": "1990-01-01",
             "sex": "female",
@@ -116,8 +116,8 @@ async fn a_value_outside_a_check_is_unprocessable() {
         // The same body with a listed value is stored, so the shape was never the fault.
         let accepted = serde_json::json!({
             "title": "Mr",
-            "surname": "Test surname",
-            "forenames": "Test forenames",
+            "familyName": "Test surname",
+            "givenName": "Test forenames",
             "name": "Test Patient",
             "birthDate": "1990-01-01",
             "sex": "female",

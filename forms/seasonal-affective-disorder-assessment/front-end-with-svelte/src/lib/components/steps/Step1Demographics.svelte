@@ -22,11 +22,11 @@
   <p class="hint">Basic patient information and geographic context.</p>
 
   <div class="field-grid">
-    <Field label="First Name" inputId="firstName">
-      <TextInput id="firstName" label="First Name" bind:value={d.firstName} />
+    <Field label="Given Name" inputId="givenName">
+      <TextInput id="givenName" label="Given Name" bind:value={d.givenName} />
     </Field>
-    <Field label="Last Name" required inputId="lastName">
-      <TextInput id="lastName" label="Last Name" required bind:value={d.lastName} />
+    <Field label="Family Name" required inputId="familyName">
+      <TextInput id="familyName" label="Family Name" required bind:value={d.familyName} />
     </Field>
   </div>
 

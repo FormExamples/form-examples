@@ -4694,7 +4694,7 @@ components:
           type: string
           maxLength: 20
           description: Honorific title.
-        givenNames:
+        givenName:
           type: string
           maxLength: 255
           description: Given names of the attorney.
@@ -4756,7 +4756,7 @@ components:
       - createdAt
       - updatedAt
       - title
-      - givenNames
+      - givenName
       - familyName
       - email
       - phone
@@ -4787,7 +4787,7 @@ components:
           type: string
           maxLength: 20
           description: Honorific title.
-        givenNames:
+        givenName:
           type: string
           maxLength: 255
           description: Given names.
@@ -4882,7 +4882,7 @@ components:
       - createdAt
       - updatedAt
       - title
-      - givenNames
+      - givenName
       - familyName
       - email
       - phone
@@ -4917,7 +4917,7 @@ components:
           type: string
           maxLength: 20
           description: Honorific title (Mr, Mrs, Dr, …).
-        givenNames:
+        givenName:
           type: string
           maxLength: 255
           description: Given names of the donor.
@@ -4989,7 +4989,7 @@ components:
       - createdAt
       - updatedAt
       - title
-      - givenNames
+      - givenName
       - familyName
       - otherNamesUsed
       - email
@@ -5762,7 +5762,7 @@ components:
           type: string
           maxLength: 20
           description: Honorific title.
-        givenNames:
+        givenName:
           type: string
           maxLength: 255
           description: Given names.
@@ -5803,7 +5803,7 @@ components:
       - createdAt
       - updatedAt
       - title
-      - givenNames
+      - givenName
       - familyName
       - email
       - phone
@@ -5860,7 +5860,7 @@ components:
           type: string
           maxLength: 20
           description: Honorific title.
-        givenNames:
+        givenName:
           type: string
           maxLength: 255
           description: Given names.
@@ -5921,7 +5921,7 @@ components:
       - createdAt
       - updatedAt
       - title
-      - givenNames
+      - givenName
       - familyName
       - email
       - phone

@@ -57,15 +57,15 @@
   <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
     <TextInput
       label="Patient surname (family name)"
-      name="surname"
-      bind:value={p.surname}
+      name="familyName"
+      bind:value={p.familyName}
       placeholder="DOE"
       required
     />
     <TextInput
-      label="Patient first name (given name)"
-      name="firstName"
-      bind:value={p.firstName}
+      label="Patient given name"
+      name="givenName"
+      bind:value={p.givenName}
       placeholder="Jane"
       required
     />

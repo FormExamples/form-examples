@@ -514,8 +514,8 @@ function renderStep1() {
 
   const grid = document.createElement('div');
   grid.className = 'two-col';
-  grid.appendChild(textInput({ label: 'First name', section: 'candidateDetails', field: 'firstName' }));
-  grid.appendChild(textInput({ label: 'Last name', section: 'candidateDetails', field: 'lastName' }));
+  grid.appendChild(textInput({ label: 'Given name', section: 'candidateDetails', field: 'givenName' }));
+  grid.appendChild(textInput({ label: 'Family name', section: 'candidateDetails', field: 'familyName' }));
   card.appendChild(grid);
 
   const idGrid = document.createElement('div');
@@ -1018,7 +1018,7 @@ function renderErrorSummary(errors) {
  * step-list reflects paperwork completion.
  */
 const TRACKED_SECTIONS = [
-  ['candidateDetails', ['firstName', 'lastName', 'candidateId', 'venueType',
+  ['candidateDetails', ['givenName', 'familyName', 'candidateId', 'venueType',
                          'venueName', 'sessionDate', 'examinerName']],
   ['physicalFitnessSwim', ['swim50mTimeSeconds', 'swim50mWithinTime',
                             'surfaceDiveDepthMetres', 'sustainedSurfaceDive',
@@ -1184,7 +1184,7 @@ function renderReport() {
   }
 
   const candidate = state.candidateDetails;
-  const candidateName = `${candidate.firstName} ${candidate.lastName}`.trim();
+  const candidateName = `${candidate.givenName} ${candidate.familyName}`.trim();
   const examiner = candidate.examinerName;
 
   // Compare engine outcome with examiner-recommended outcome (if recorded)

@@ -74,8 +74,8 @@ export interface Address {
 export interface Person {
   id: string;
   title: string;
-  firstNames: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   otherNames: string;
   dateOfBirth: string; // ISO date or ''
   email: string;
@@ -169,8 +169,8 @@ export interface RegistrationRecipient {
   prefersWelsh: boolean;
   contactPhone: string;
   contactEmail: string;
-  otherFirstNames: string;
-  otherLastName: string;
+  otherGivenName: string;
+  otherFamilyName: string;
   otherAddressLine1: string;
   otherAddressLine2: string;
   otherAddressLine3: string;

@@ -23,8 +23,8 @@ export function createDefaultEvaluation(): CataractDiagnosticEvaluation {
       assessmentTime: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       birthDate: '',
       sex: '',
       nhsNumber: '',

@@ -83,7 +83,7 @@ function applySignatureOrderRules(app) {
   }
 
   if (donorSig) {
-    const fullName = `${app.donor.givenNames} ${app.donor.familyName}`.trim().toLowerCase();
+    const fullName = `${app.donor.givenName} ${app.donor.familyName}`.trim().toLowerCase();
     if (donorSig.witnessName.trim() !== '' && donorSig.witnessName.trim().toLowerCase() === fullName) {
       fired.push({
         ruleId: 'R-MCA-WIT-NOT-DONOR',

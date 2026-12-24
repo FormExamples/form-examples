@@ -37,6 +37,8 @@ schema changes. See `spec.md` §10 for the spec-driven workflow.
 - `bin/test-tools` — smoke-test every Lily-system tool's `--check` / `--counts` / `--help` modes
 - `bin/test-personas [<slug>…] [--update] [--verbose]` — verify each form's hand-authored `examples/personas.json` (a realistic filled state + the engine's exact expected grade) against its actual scoring engine; `--update` (re)computes `expected`; `--verbose` lists every persona, and the summary counts both forms and personas. Split engines (a separate flag detector that `form-app.js` composes at render time) have their flags pinned too, via `flagsHint` + `flagsArgs` (the detector's exact call contract, copied from `form-app.js` — detectors variously take `(state)`, `(state, grade)`, or specific grade fields, so the contract must be spelled out or the pinned flags would silently differ from the UI). The wall clock is frozen while grading (`clock`, default `2026-09-03T12:00:00Z`) so review-date / expiry / certification flags never rot. Richer regression oracle than the type-defaulted `examples/assessment.json` fixture — several persona sets have found real, verified gaps between a form's documented behavior and what its engine actually does
 - `bin/test-engine-parity [--generated N] [--verbose] [--update-baseline] [<slug>…]` — grade every persona, the blank form and generated answers with both the HTML and the Svelte engine and fail if scores, bands, rules or flags differ; exceptions in `etc/engine-parity-baseline.tsv` may only shrink; per [`spec/scoring-engine-parity/`](spec/scoring-engine-parity/)
+- `bin/test-engine-coverage [--files] [--missed] [--check-baseline|--update-baseline] [<slug>…]` — line coverage of both engines' scoring logic by the personas; no form may fall below `etc/engine-coverage-baseline.tsv`, and a new form starts at 99%; `--missed` lists the lines to cover; per [`spec/test-coverage/`](spec/test-coverage/)
+- `bin/given-family-names [--check] --all|<slug>…` — call the two parts of a name `given_name` and `family_name` in every layer, with a crate migration; per [`spec/person-names/`](spec/person-names/)
 - `bin/test-blank-assessment [--verbose] [<slug>…]` — fail a form that gives a reassuring result ("normal", "low", "eligible") when nothing is answered; exceptions, each with a reason, in `etc/blank-assessment-allowed.tsv`; per [`spec/incomplete-assessment/`](spec/incomplete-assessment/)
 - `bin/test-flag-priority [--fix] [<slug>…]` — check that every flag priority the engines and personas use is in the form's SQL `CHECK`; per [`spec/flag-priority/`](spec/flag-priority/)
 - `bin/test-engine-sql-values [--generated N] [--unmatched] [<slug>…]` — grade every persona, the blank form and generated answers with both engines, and fail if the form's SQL refuses a result: null in a `NOT NULL` column, a word outside its `CHECK`, or text over its length; field names that differ from their column are paired in `etc/engine-sql-values-names.tsv`, exceptions are in `etc/engine-sql-values-allowed.tsv`; per [`spec/incomplete-assessment/`](spec/incomplete-assessment/)
@@ -45,7 +47,7 @@ schema changes. See `spec.md` §10 for the spec-driven workflow.
 - `bin/test-axum-routes` — assert every Axum crate exposes its domain HTTP API: a crate whose `app.rs` `routes()` wires only `auth::routes()` compiles and has a full data layer but exposes no domain entities over HTTP; fails any crate wiring fewer than two routes
 - `bin/test-form-namespacing [<slug>…]` — the conformance test for [`spec/form-namespacing/`](spec/form-namespacing/): every `sql/` table in the form's schema, every combined OpenAPI path under `/api/<slug>/` with every operation tagged `<slug>` and an `x-namespace`, Svelte routes only under `/<slug>/`, every XML root in the form's `xmlns`, no example UUID shared with another form, and no two schema names equal within 63 bytes
 - `bin/test-security-policy` — check `SECURITY.md` has every required section and `/.well-known/security.txt` (RFC 9116) is complete, unexpired and agrees with it; per [`spec/security-policy/`](spec/security-policy/)
-- `bin/mutation-test-engines [--jobs N] [--survivors] [--check-baseline|--update-baseline] [--all|<slug>…]` — mutation-test each HTML scoring engine against its `personas.json`: one small source change at a time (comparison, boolean and arithmetic operators, `true`/`false`, integer literals), expecting `bin/test-personas` to fail; a mutant that survives marks behavior no persona pins. `--check-baseline` is a ratchet against `etc/mutation-baseline.tsv` (no form may score lower; the fleet is at 57.5%); run nightly in CI
+- `bin/mutation-test-engines [--jobs N] [--survivors] [--check-baseline|--update-baseline] [--all|<slug>…]` — mutation-test each HTML scoring engine against its `personas.json`: one small source change at a time (comparison, boolean and arithmetic operators, `true`/`false`, integer literals), expecting `bin/test-personas` to fail; a mutant that survives marks behavior no persona pins. `--check-baseline` is a ratchet against `etc/mutation-baseline.tsv` (no form may score lower; the fleet is at 58.5%); run nightly in CI
 - `bin/mutation-test-axum [--list] <slug>…` — `cargo mutants` over an Axum crate with the shared `etc/cargo-mutants.toml`; needs the scratch Postgres; slow, maintainer-run
 - `bin/benchmark-engines [--budget MS] [--tsv] [--max-us N] [--all|<slug>…]` — microbenchmark every scoring engine's grader over its persona states (µs per grade)
 - `bin/benchmark-gates [--runs N] [--markdown] [--max-total SECONDS]` — time the cheap fleet-wide drift gates; the numbers behind `BENCHMARKS.md`
@@ -198,6 +200,7 @@ See the per-stack agent docs:
 ## Conventions
 
 - Empty string `''` for unanswered text and enum fields; `null` for unanswered numeric, date, and time fields.
+- A person's name in two parts is `given_name` and `family_name`, never first and last name ([`spec/person-names/`](spec/person-names/)).
 - camelCase property names in TypeScript and front-end Rust serde; snake_case in SQL and Rust internals.
 - Step components named `StepNName.svelte` (1-indexed; no spaces, ampersands, or parentheses in filename).
 - UI components in `src/lib/components/ui/`.
@@ -255,6 +258,7 @@ bin/svelte-lily-headless-0-11 --check --all # Svelte Lily svelte-headless ^0.11.
 bin/svelte-lily-theme-picker-0-4 --check --all # Svelte Lily theme-picker ^0.4.0 or later: override, release-age exclusion, "Follow this device" option, no cookie
 bin/svelte-lily-headless-0-19 --check --all # Svelte forms use Lily's Field (headless 0.19): no local ui/Field.svelte, aria-describedby on described controls, field-* classes styled
 bin/svelte-lily-picker-bar-0-12 --check --all # Svelte theme labels: only THEME_LABELS overrides, so picker-bar 0.12 names its themes
+bin/svelte-lily-picker-bar-0-13 --check --all # Svelte PickerBar takes messages=, not labels=; picker-bar 0.13 and theme-picker 0.7 or later
 bin/browser-color-scheme-refactor --check --all # HTML + Svelte theme follows the browser's light/dark setting when none is saved (spec.md §5)
 bin/html-helpers-picker-rename --check        # HTML text-size-chooser/share-chooser -> *-picker rename drift detector (supersedes html-helpers-chooser-rename / html-text-size-select-refactor / html-share-button-refactor, below)
 # bin/svelte-helpers-picker-rename --check     # one-shot, superseded by svelte-lily-pnpm-migrate — the vendored copies it renamed are gone fleet-wide; always reports "nothing to do"; do not run as a CI gate
@@ -318,6 +322,8 @@ bin/test-axum-routes                  # every Axum crate exposes its domain HTTP
 bin/test-vendored-uniformity          # vendored theme catalogues byte-identical fleet-wide
 bin/test-personas                     # personas.json vs each form's actual scoring engine
 bin/test-engine-parity                # HTML and Svelte engines give the same results
+bin/test-engine-coverage --check-baseline # no engine's persona coverage falls
+bin/given-family-names --check --all  # given_name and family_name in every layer
 bin/test-blank-assessment             # a blank form gives no reassuring result
 bin/test-flag-priority                # every flag priority is one the form's SQL accepts
 bin/test-engine-sql-values            # the form's SQL can store every result the engines return

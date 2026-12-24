@@ -42,8 +42,8 @@ describe('blocker rules', () => {
       const lpa = createEmptyLpa();
       lpa.signedDate = REFERENCE_DATE;
       const minor = createEmptyPerson();
-      minor.firstNames = 'Minor';
-      minor.lastName = 'Attorney';
+      minor.givenName = 'Minor';
+      minor.familyName = 'Attorney';
       minor.dateOfBirth = '2015-06-15';
       lpa.attorneys.push({ person: minor, ordinal: 1 });
       const result = attorneyUnderEighteen(lpa);
@@ -71,8 +71,8 @@ describe('blocker rules', () => {
     it('fires when the certificate provider is also an attorney', () => {
       const lpa = createEmptyLpa();
       const shared = createEmptyPerson();
-      shared.firstNames = 'Sam';
-      shared.lastName = 'Smith';
+      shared.givenName = 'Sam';
+      shared.familyName = 'Smith';
       shared.dateOfBirth = '1980-01-01';
       lpa.attorneys.push({ person: shared, ordinal: 1 });
       lpa.certificateProvider = {
@@ -95,8 +95,8 @@ describe('blocker rules', () => {
     it('fires when the donor signature witness is also an attorney', () => {
       const lpa = createEmptyLpa();
       const attorneyPerson = createEmptyPerson();
-      attorneyPerson.firstNames = 'Wit';
-      attorneyPerson.lastName = 'Ness';
+      attorneyPerson.givenName = 'Wit';
+      attorneyPerson.familyName = 'Ness';
       attorneyPerson.dateOfBirth = '1980-01-01';
       lpa.attorneys.push({ person: attorneyPerson, ordinal: 1 });
       lpa.signatures.push({
@@ -196,8 +196,8 @@ describe('blocker rules', () => {
     it('fires when the same person is both an attorney and a person-to-notify', () => {
       const lpa = createEmptyLpa();
       const shared = createEmptyPerson();
-      shared.firstNames = 'Dual';
-      shared.lastName = 'Role';
+      shared.givenName = 'Dual';
+      shared.familyName = 'Role';
       shared.dateOfBirth = '1970-01-01';
       lpa.attorneys.push({ person: shared, ordinal: 1 });
       lpa.peopleToNotify.push({ person: { ...shared }, ordinal: 1 });
@@ -208,12 +208,12 @@ describe('blocker rules', () => {
   describe('AttorneyWitnessIsDonor', () => {
     it('fires when an attorney signature witness is the donor', () => {
       const lpa = createEmptyLpa();
-      lpa.donor.firstNames = 'Dee';
-      lpa.donor.lastName = 'Donor';
+      lpa.donor.givenName = 'Dee';
+      lpa.donor.familyName = 'Donor';
       lpa.donor.dateOfBirth = '1955-01-01';
       const attorney = createEmptyPerson();
-      attorney.firstNames = 'Aaron';
-      attorney.lastName = 'Attorney';
+      attorney.givenName = 'Aaron';
+      attorney.familyName = 'Attorney';
       attorney.dateOfBirth = '1980-01-01';
       lpa.attorneys.push({ person: attorney, ordinal: 1 });
       lpa.signatures.push({

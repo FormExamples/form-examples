@@ -18,8 +18,8 @@
           "referralDate": "2026-08-20"
         },
         "patient": {
-          "firstName": "Alice",
-          "lastName": "Whitfield",
+          "givenName": "Alice",
+          "familyName": "Whitfield",
           "dateOfBirth": "1966-04-12",
           "nhsNumber": "943 476 5922",
           "bodyMassIndex": 24.5
@@ -105,8 +105,8 @@
           "referralDate": "2026-08-25"
         },
         "patient": {
-          "firstName": "Brenda",
-          "lastName": "Holt",
+          "givenName": "Brenda",
+          "familyName": "Holt",
           "dateOfBirth": "1970-11-02",
           "nhsNumber": "887 342 1190",
           "bodyMassIndex": 27.3
@@ -207,8 +207,8 @@
           "referralDate": "2026-08-30"
         },
         "patient": {
-          "firstName": "Margaret",
-          "lastName": "Okonkwo",
+          "givenName": "Margaret",
+          "familyName": "Okonkwo",
           "dateOfBirth": "1980-06-18",
           "nhsNumber": "",
           "bodyMassIndex": null
@@ -334,8 +334,8 @@
           "referralDate": "2026-08-20"
         },
         "patient": {
-          "firstName": "Alice",
-          "lastName": "Whitfield",
+          "givenName": "Alice",
+          "familyName": "Whitfield",
           "dateOfBirth": "1966-04-12",
           "nhsNumber": "943 476 5922",
           "bodyMassIndex": 24.5

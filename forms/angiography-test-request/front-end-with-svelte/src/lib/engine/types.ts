@@ -59,8 +59,8 @@ export interface Clinician {
 }
 
 export interface Patient {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   nhsNumber: string;
   bodyMassIndex: number | null;

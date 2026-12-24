@@ -2458,7 +2458,7 @@ components:
           type: string
           maxLength: 255
           description: Family name (surname).
-        givenNames:
+        givenName:
           type: string
           maxLength: 255
           description: Given names (forenames).
@@ -2522,7 +2522,7 @@ components:
       - createdAt
       - updatedAt
       - familyName
-      - givenNames
+      - givenName
       - previousName
       - birthDate
       - sex

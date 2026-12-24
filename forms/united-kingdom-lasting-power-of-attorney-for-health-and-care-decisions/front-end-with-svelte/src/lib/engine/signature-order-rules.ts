@@ -94,7 +94,7 @@ export function applySignatureOrderRules(app: LpaApplication): FiredRule[] {
   if (donorSig) {
     const witnessIsDonor =
       donorSig.witnessName.trim().toLowerCase() ===
-      `${app.donor.givenNames} ${app.donor.familyName}`.trim().toLowerCase();
+      `${app.donor.givenName} ${app.donor.familyName}`.trim().toLowerCase();
     if (witnessIsDonor && donorSig.witnessName.trim() !== '') {
       fired.push({
         ruleId: 'R-MCA-WIT-NOT-DONOR',

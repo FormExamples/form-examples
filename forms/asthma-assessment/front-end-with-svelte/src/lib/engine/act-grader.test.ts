@@ -8,8 +8,8 @@ import type { AssessmentData } from './types';
 function createWellControlledPatient(): AssessmentData {
   return {
     demographics: {
-      firstName: 'Jane',
-      lastName: 'Smith',
+      givenName: 'Jane',
+      familyName: 'Smith',
       dateOfBirth: '1990-06-15',
       sex: 'female',
       weight: 65,

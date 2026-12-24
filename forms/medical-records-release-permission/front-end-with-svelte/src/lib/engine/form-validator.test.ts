@@ -16,8 +16,8 @@ function createCompleteForm(): AssessmentData {
   const endDate = isoDateMonthsFromNow(6);
   return {
     patientInformation: {
-      firstName: 'Jane',
-      lastName: 'Smith',
+      givenName: 'Jane',
+      familyName: 'Smith',
       dateOfBirth: '1985-06-15',
       sex: 'female',
       address: '42 Oak Lane, London, SW1A 1AA',
@@ -84,9 +84,9 @@ describe('Form Validation Engine', () => {
     expect(result.firedRules).toHaveLength(0);
   });
 
-  it('flags missing patient first name', () => {
+  it('flags missing patient given name', () => {
     const data = createCompleteForm();
-    data.patientInformation.firstName = '';
+    data.patientInformation.givenName = '';
     const result = validateForm(data);
     expect(result.completenessScore).toBeLessThan(100);
     expect(result.firedRules.some((r) => r.id === 'RULE-PI-001')).toBe(true);

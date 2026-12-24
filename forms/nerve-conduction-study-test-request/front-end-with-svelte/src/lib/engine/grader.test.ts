@@ -10,8 +10,8 @@ function createCarpalTunnelRequest(): NerveConductionStudyRequest {
   r.clinician.clinicianName = 'Dr H Iqbal';
   r.clinician.clinicianRole = 'neurologist';
   r.clinician.referralDate = '2026-05-04';
-  r.patient.firstName = 'Amara';
-  r.patient.lastName = 'Okafor';
+  r.patient.givenName = 'Amara';
+  r.patient.familyName = 'Okafor';
   r.patient.dateOfBirth = '1972-02-11';
   r.patient.nhsNumber = '401 234 5678';
   r.study.studyType = 'nerve-conduction';
@@ -31,8 +31,8 @@ function createCarpalTunnelRequest(): NerveConductionStudyRequest {
 /** A suspected MND request: nerve-conduction + EMG, generalised. */
 function createMndRequest(): NerveConductionStudyRequest {
   const r = createCarpalTunnelRequest();
-  r.patient.firstName = 'Sofia';
-  r.patient.lastName = 'Bianchi';
+  r.patient.givenName = 'Sofia';
+  r.patient.familyName = 'Bianchi';
   r.study.studyType = 'nerve-conduction-and-emg';
   r.study.region = 'generalised';
   r.request.primaryIndication = 'suspected-motor-neurone-disease';
@@ -46,8 +46,8 @@ function createMndRequest(): NerveConductionStudyRequest {
 /** A radiculopathy needle-EMG request in an anticoagulated patient. */
 function createAnticoagEmgRequest(): NerveConductionStudyRequest {
   const r = createCarpalTunnelRequest();
-  r.patient.firstName = 'Petra';
-  r.patient.lastName = 'Novak';
+  r.patient.givenName = 'Petra';
+  r.patient.familyName = 'Novak';
   r.study.studyType = 'emg';
   r.study.region = 'lower-limb';
   r.request.primaryIndication = 'radiculopathy';

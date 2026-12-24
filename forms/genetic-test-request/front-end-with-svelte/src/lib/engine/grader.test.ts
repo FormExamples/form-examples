@@ -13,8 +13,8 @@ function createCompleteRequest(): GeneticTestRequest {
   r.clinician.registrationNumber = '7012345';
   r.clinician.requesterContact = 'sarah.owen@nhs.net';
   r.clinician.referralDate = '2026-06-10';
-  r.patient.firstName = 'Margaret';
-  r.patient.lastName = 'Hughes';
+  r.patient.givenName = 'Margaret';
+  r.patient.familyName = 'Hughes';
   r.patient.dateOfBirth = '1958-03-14';
   r.patient.nhsNumber = '485 777 3456';
   r.request.testType = 'gene-panel';
@@ -33,8 +33,8 @@ function createCompleteRequest(): GeneticTestRequest {
 /** A predictive / presymptomatic request without consent or counselling. */
 function createPredictiveRequest(): GeneticTestRequest {
   const r = createCompleteRequest();
-  r.patient.firstName = 'Derek';
-  r.patient.lastName = 'Mensah';
+  r.patient.givenName = 'Derek';
+  r.patient.familyName = 'Mensah';
   r.request.testType = 'predictive-presymptomatic';
   r.request.primaryIndication = 'predictive-family-history';
   r.request.clinicalQuestion = 'Predictive test for a known familial BRCA1 pathogenic variant.';
@@ -46,8 +46,8 @@ function createPredictiveRequest(): GeneticTestRequest {
 /** A prenatal, time-critical request. */
 function createPrenatalRequest(): GeneticTestRequest {
   const r = createCompleteRequest();
-  r.patient.firstName = 'Aisha';
-  r.patient.lastName = 'Khan';
+  r.patient.givenName = 'Aisha';
+  r.patient.familyName = 'Khan';
   r.request.testType = 'prenatal';
   r.request.primaryIndication = 'prenatal-diagnosis';
   r.request.clinicalQuestion = 'Prenatal diagnosis following abnormal ultrasound findings.';

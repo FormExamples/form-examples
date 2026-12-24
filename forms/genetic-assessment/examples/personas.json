@@ -12,8 +12,8 @@
       "description": "A baby with an isolated, surgically-repaired unilateral cleft lip and no other anomalies, no cancer or family history, referred routinely before further family planning: the single birth-defects factor (weight 2) sits exactly at the Low/Moderate boundary — expect riskScore 2, riskLevel Low.",
       "state": {
         "demographics": {
-          "firstName": "Priya",
-          "lastName": "Anand",
+          "givenName": "Priya",
+          "familyName": "Anand",
           "dateOfBirth": "1990-05-10",
           "sex": "female"
         },
@@ -149,8 +149,8 @@
       "description": "A known carrier of a pathogenic MLH1 variant (Lynch syndrome, confirmed via cascade testing after a sibling's colorectal cancer diagnosis at 41) with recurrent early pregnancy loss, referred for reproductive genetic counselling: known-genetic-condition (weight 3) plus recurrent-miscarriages (weight 2) sit exactly at the Moderate band's upper boundary — expect riskScore 5, riskLevel Moderate.",
       "state": {
         "demographics": {
-          "firstName": "Sam",
-          "lastName": "Okoro",
+          "givenName": "Sam",
+          "familyName": "Okoro",
           "dateOfBirth": "1985-11-02",
           "sex": "female"
         },
@@ -311,8 +311,8 @@
       "description": "Early-onset colorectal cancer at 38, a three-generation maternal family cancer cluster (mother, maternal grandmother, and paternal grandmother all with cancer — enough to fire both the >=2 family-cancer-history score rule and the stricter >=3 family-cancer-cluster flag), and a maternal uncle's sudden cardiac death at 34: personal cancer history (2) + early-onset cancer under 50 (3) + family cancer history (2) + sudden cardiac death (3) sum well past the High threshold — expect riskScore 10, riskLevel High.",
       "state": {
         "demographics": {
-          "firstName": "Robert",
-          "lastName": "Kim",
+          "givenName": "Robert",
+          "familyName": "Kim",
           "dateOfBirth": "1988-03-14",
           "sex": "male"
         },
@@ -491,8 +491,8 @@
       "description": "Same patient with sudden cardiac death in the family unanswered: 2 points so far, but that answer alone would add 3, so \"Low\" is withheld.",
       "state": {
         "demographics": {
-          "firstName": "Priya",
-          "lastName": "Anand",
+          "givenName": "Priya",
+          "familyName": "Anand",
           "dateOfBirth": "1990-05-10",
           "sex": "female"
         },

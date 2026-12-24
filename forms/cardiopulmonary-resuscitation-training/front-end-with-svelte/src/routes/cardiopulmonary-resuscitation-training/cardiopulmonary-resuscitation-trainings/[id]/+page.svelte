@@ -40,8 +40,8 @@
   function validate(): boolean {
     const d = assessment.data;
     const found: { id: string; message: string }[] = [];
-    if (d.traineeDetails.lastName.trim() === '') {
-      found.push({ id: 'lastName', message: 'Trainee last name is required.' });
+    if (d.traineeDetails.familyName.trim() === '') {
+      found.push({ id: 'familyName', message: 'Trainee family name is required.' });
     }
     if (d.traineeDetails.sessionDate === '') {
       found.push({ id: 'sessionDate', message: 'Session date is required.' });

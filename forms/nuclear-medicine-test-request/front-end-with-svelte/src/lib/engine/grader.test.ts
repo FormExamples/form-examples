@@ -8,8 +8,8 @@ function createAppropriateRequest(): NuclearMedicineRequest {
   const d = createDefault();
   d.clinician.clinicianName = 'Dr Test';
   d.clinician.referralDate = '2026-06-10';
-  d.patient.firstName = 'Test';
-  d.patient.lastName = 'Patient';
+  d.patient.givenName = 'Test';
+  d.patient.familyName = 'Patient';
   d.patient.dateOfBirth = '1980-01-01';
   d.patient.nhsNumber = '123 456 7890';
   d.patient.weightKg = 75;

@@ -1,11 +1,11 @@
-<!ELEMENT employee (id,created_at,updated_at,deleted_at,first_name,last_name,date_of_birth,nhs_number,email,phone,job_title,department,start_date)>
+<!ELEMENT employee (id,created_at,updated_at,deleted_at,given_name,family_name,date_of_birth,nhs_number,email,phone,job_title,department,start_date)>
 <!ATTLIST employee xmlns CDATA #FIXED "https://formexamples.github.io/employee-onboarding-checklist/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
 <!ELEMENT updated_at (#PCDATA)>
 <!ELEMENT deleted_at (#PCDATA)>
-<!ELEMENT first_name (#PCDATA)>
-<!ELEMENT last_name (#PCDATA)>
+<!ELEMENT given_name (#PCDATA)>
+<!ELEMENT family_name (#PCDATA)>
 <!ELEMENT date_of_birth (#PCDATA)>
 <!ELEMENT nhs_number (#PCDATA)>
 <!ELEMENT email (#PCDATA)>

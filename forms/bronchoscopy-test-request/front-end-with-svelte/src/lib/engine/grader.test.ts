@@ -9,8 +9,8 @@ function createRoutineRequest(): BronchoscopyRequest {
   const r = createDefaultRequest();
   r.clinician.clinicianName = 'Dr Sarah Owen';
   r.clinician.referralDate = '2026-06-10';
-  r.patient.firstName = 'Margaret';
-  r.patient.lastName = 'Hughes';
+  r.patient.givenName = 'Margaret';
+  r.patient.familyName = 'Hughes';
   r.patient.dateOfBirth = '1958-03-14';
   r.patient.nhsNumber = '485 777 3456';
   r.request.procedure = 'flexible-bronchoscopy';
@@ -29,8 +29,8 @@ function createRoutineRequest(): BronchoscopyRequest {
 /** A two-week-wait request: suspected lung cancer routed to EBUS. */
 function createCancerRequest(): BronchoscopyRequest {
   const r = createRoutineRequest();
-  r.patient.firstName = 'Derek';
-  r.patient.lastName = 'Mensah';
+  r.patient.givenName = 'Derek';
+  r.patient.familyName = 'Mensah';
   r.request.procedure = 'ebus';
   r.request.primaryIndication = 'suspected-lung-cancer';
   r.request.clinicalQuestion = 'Mediastinal node sampling for suspected lung cancer.';
@@ -43,8 +43,8 @@ function createCancerRequest(): BronchoscopyRequest {
 /** A high-risk emergency request: massive haemoptysis, on an anticoagulant. */
 function createEmergencyRequest(): BronchoscopyRequest {
   const r = createRoutineRequest();
-  r.patient.firstName = 'Anthony';
-  r.patient.lastName = 'Brooks';
+  r.patient.givenName = 'Anthony';
+  r.patient.familyName = 'Brooks';
   r.request.procedure = 'flexible-bronchoscopy';
   r.request.primaryIndication = 'haemoptysis';
   r.request.clinicalQuestion = 'Massive haemoptysis — locate and control the bleeding source.';

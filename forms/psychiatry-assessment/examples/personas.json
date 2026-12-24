@@ -12,8 +12,8 @@
       "description": "Routine follow-up with no symptoms, no risk items and stable work and relationships. No finding is listed. The clinician rates the GAF at 92, in the published 91-100 band. No flags.",
       "state": {
         "demographics": {
-          "firstName": "Priya",
-          "lastName": "Bhatt",
+          "givenName": "Priya",
+          "familyName": "Bhatt",
           "dateOfBirth": "1990-06-18",
           "sex": "female",
           "emergencyContactName": "Raj Bhatt",
@@ -127,8 +127,8 @@
       "description": "Low mood for three weeks after stopping sertraline because of nausea. Three findings are listed: mild presenting complaint, depressed mood and medication non-compliance. The clinician rates the GAF at 55, in the published 51-60 band. One medium flag, for non-compliance.",
       "state": {
         "demographics": {
-          "firstName": "Callum",
-          "lastName": "Wren",
+          "givenName": "Callum",
+          "familyName": "Wren",
           "dateOfBirth": "1988-11-02",
           "sex": "male",
           "emergencyContactName": "Sian Wren",
@@ -271,8 +271,8 @@
       "description": "Severe presenting complaint with three prior hospitalisations, two previous suicide attempts, and ongoing self-harm; flat affect, thought-blocking, command auditory hallucinations, impaired cognition, no insight, poor judgement; active suicidal ideation, plan, intent, and access to means, current self-harm, imminent violence risk, and safeguarding concerns (vulnerable adult with an abusive partner); PHQ-9 25, GAD-7 18, a positive mania screen alongside psychotic symptoms; an AUDIT score of 22 (firing BOTH the >=16 high-risk rule and the >=20 dependent rule simultaneously), daily cannabis and cocaine use, and alcohol withdrawal-seizure risk; three weeks off antipsychotic medication; homeless with a pending assault charge and financial difficulties; lacks decision-making capacity; admitted involuntarily. Thirty-one findings are listed. The clinician rates the GAF at 8, in the published 1-10 band (persistent danger of severely hurting self or others). Sixteen flags fire: thirteen high and three medium (medication non-compliance, mania screen positive, homelessness).",
       "state": {
         "demographics": {
-          "firstName": "Marek",
-          "lastName": "Dabrowski",
+          "givenName": "Marek",
+          "familyName": "Dabrowski",
           "dateOfBirth": "1979-04-27",
           "sex": "male",
           "emergencyContactName": "",
@@ -646,8 +646,8 @@
       "description": "Published anchor (DSM-IV-TR, p. 34): the 41-50 band is \"serious symptoms (e.g., suicidal ideation, severe obsessional rituals, frequent shoplifting)\". The only finding is suicidal ideation, and the clinician rates 45. By hand: score 45, band 41-50, finding RA-001, flag FLAG-SUICIDE-001 only.",
       "state": {
         "demographics": {
-          "firstName": "Owen",
-          "lastName": "Marsh",
+          "givenName": "Owen",
+          "familyName": "Marsh",
           "dateOfBirth": "1990-06-18",
           "sex": "female",
           "emergencyContactName": "Raj Bhatt",
@@ -774,8 +774,8 @@
       "description": "As the reference case, but the clinician rates 70 (mild symptoms). The scale places suicidal ideation at 50 or below, so a high flag asks for the rating to be reviewed. By hand: score 70, band 61-70, flags FLAG-SUICIDE-001 and FLAG-GAF-002.",
       "state": {
         "demographics": {
-          "firstName": "Owen",
-          "lastName": "Marsh",
+          "givenName": "Owen",
+          "familyName": "Marsh",
           "dateOfBirth": "1990-06-18",
           "sex": "female",
           "emergencyContactName": "Raj Bhatt",
@@ -908,8 +908,8 @@
       "description": "Suicidal ideation is recorded but the clinician has not rated the GAF. By hand: no score, no band, the suicide flag still fires, and FLAG-GAF-001 says the rating is missing.",
       "state": {
         "demographics": {
-          "firstName": "Owen",
-          "lastName": "Marsh",
+          "givenName": "Owen",
+          "familyName": "Marsh",
           "dateOfBirth": "1990-06-18",
           "sex": "female",
           "emergencyContactName": "Raj Bhatt",
@@ -1033,6 +1033,1135 @@
             "category": "Incomplete",
             "message": "GAF not recorded - the clinician must rate it from 1 to 100",
             "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cut-points: PHQ-9 15, GAD-7 15, AUDIT 16",
+      "description": "Published cut-points: PHQ-9 15-19 moderately severe, GAD-7 15 or more severe, AUDIT 16 or more high risk. Each lists its own finding and no neighbour.",
+      "state": {
+        "demographics": {
+          "givenName": "Priya",
+          "familyName": "Bhatt",
+          "dateOfBirth": "1990-06-18",
+          "sex": "female",
+          "emergencyContactName": "Raj Bhatt",
+          "emergencyContactPhone": "07700 900321",
+          "legalStatus": "voluntary"
+        },
+        "presentingComplaint": {
+          "chiefComplaint": "Routine follow-up, no acute concerns",
+          "onsetDate": "",
+          "duration": "",
+          "severity": "",
+          "precipitatingFactors": ""
+        },
+        "psychiatricHistory": {
+          "previousDiagnoses": "",
+          "previousHospitalizations": "no",
+          "hospitalizationDetails": "",
+          "previousSuicideAttempts": "no",
+          "suicideAttemptDetails": "",
+          "selfHarmHistory": "no",
+          "selfHarmDetails": ""
+        },
+        "mentalStatusExam": {
+          "appearance": "Well-groomed, appropriate",
+          "behaviour": "Calm, cooperative",
+          "speech": "Normal rate and rhythm",
+          "mood": "euthymic",
+          "affect": "congruent",
+          "thoughtProcess": "linear",
+          "thoughtContent": "No abnormal preoccupations",
+          "perceptualDisturbances": "no",
+          "perceptualDetails": "",
+          "cognitionIntact": "yes",
+          "cognitionDetails": "",
+          "insight": "full",
+          "judgement": "intact"
+        },
+        "riskAssessment": {
+          "suicidalIdeation": "no",
+          "suicidalPlan": "no",
+          "suicidalIntent": "no",
+          "suicidalMeans": "no",
+          "protectiveFactors": "Supportive family, stable employment",
+          "selfHarmCurrent": "no",
+          "violenceRisk": "none",
+          "safeguardingConcerns": "no",
+          "safeguardingDetails": ""
+        },
+        "moodAndAnxiety": {
+          "phq9Score": 15,
+          "gad7Score": 15,
+          "maniaScreen": "no",
+          "maniaDetails": "",
+          "psychoticSymptoms": "no",
+          "psychoticDetails": ""
+        },
+        "substanceUse": {
+          "alcoholAuditScore": 16,
+          "alcoholFrequency": "occasional",
+          "drugUse": "no",
+          "drugDetails": "",
+          "tobaccoUse": "no",
+          "tobaccoDetails": "",
+          "gamblingProblem": "no",
+          "withdrawalRisk": "no",
+          "withdrawalDetails": ""
+        },
+        "currentMedications": {
+          "medications": [],
+          "sideEffects": "",
+          "compliance": "yes",
+          "complianceDetails": ""
+        },
+        "medicalHistory": {
+          "neurologicalConditions": "no",
+          "endocrineConditions": "no",
+          "chronicPain": "no",
+          "pregnancy": "no"
+        },
+        "socialHistory": {
+          "housing": "stable",
+          "housingDetails": "Owns own home",
+          "employment": "employed",
+          "employmentDetails": "Full-time accountant",
+          "relationships": "Married, two children",
+          "legalIssues": "no",
+          "financialDifficulties": "no",
+          "supportNetwork": "Spouse, extended family"
+        },
+        "capacityAndConsent": {
+          "decisionMakingCapacity": "has-capacity",
+          "capacityDetails": "",
+          "advanceDirectives": "no",
+          "powerOfAttorney": "no",
+          "treatmentPreferences": ""
+        },
+        "globalFunctioning": {
+          "gafScore": 92,
+          "gafRationale": "No symptoms; works full time with wide interests and strong relationships"
+        }
+      },
+      "expected": {
+        "gafScore": 92,
+        "gafBand": "91-100",
+        "firedRules": [
+          {
+            "id": "MA-002",
+            "domain": "Mood & Anxiety",
+            "description": "PHQ-9 score 15-19 (moderately severe depression)"
+          },
+          {
+            "id": "MA-005",
+            "domain": "Mood & Anxiety",
+            "description": "GAD-7 score 15-21 (severe anxiety)"
+          },
+          {
+            "id": "SU-001",
+            "domain": "Substance Use",
+            "description": "High-risk alcohol use (AUDIT >= 16)"
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "Cut-points: PHQ-9 20, GAD-7 10, AUDIT 20",
+      "description": "PHQ-9 20 or more is severe, GAD-7 10-14 moderate, and AUDIT 20 suggests dependence.",
+      "state": {
+        "demographics": {
+          "givenName": "Priya",
+          "familyName": "Bhatt",
+          "dateOfBirth": "1990-06-18",
+          "sex": "female",
+          "emergencyContactName": "Raj Bhatt",
+          "emergencyContactPhone": "07700 900321",
+          "legalStatus": "voluntary"
+        },
+        "presentingComplaint": {
+          "chiefComplaint": "Routine follow-up, no acute concerns",
+          "onsetDate": "",
+          "duration": "",
+          "severity": "",
+          "precipitatingFactors": ""
+        },
+        "psychiatricHistory": {
+          "previousDiagnoses": "",
+          "previousHospitalizations": "no",
+          "hospitalizationDetails": "",
+          "previousSuicideAttempts": "no",
+          "suicideAttemptDetails": "",
+          "selfHarmHistory": "no",
+          "selfHarmDetails": ""
+        },
+        "mentalStatusExam": {
+          "appearance": "Well-groomed, appropriate",
+          "behaviour": "Calm, cooperative",
+          "speech": "Normal rate and rhythm",
+          "mood": "euthymic",
+          "affect": "congruent",
+          "thoughtProcess": "linear",
+          "thoughtContent": "No abnormal preoccupations",
+          "perceptualDisturbances": "no",
+          "perceptualDetails": "",
+          "cognitionIntact": "yes",
+          "cognitionDetails": "",
+          "insight": "full",
+          "judgement": "intact"
+        },
+        "riskAssessment": {
+          "suicidalIdeation": "no",
+          "suicidalPlan": "no",
+          "suicidalIntent": "no",
+          "suicidalMeans": "no",
+          "protectiveFactors": "Supportive family, stable employment",
+          "selfHarmCurrent": "no",
+          "violenceRisk": "none",
+          "safeguardingConcerns": "no",
+          "safeguardingDetails": ""
+        },
+        "moodAndAnxiety": {
+          "phq9Score": 20,
+          "gad7Score": 10,
+          "maniaScreen": "no",
+          "maniaDetails": "",
+          "psychoticSymptoms": "no",
+          "psychoticDetails": ""
+        },
+        "substanceUse": {
+          "alcoholAuditScore": 20,
+          "alcoholFrequency": "occasional",
+          "drugUse": "no",
+          "drugDetails": "",
+          "tobaccoUse": "no",
+          "tobaccoDetails": "",
+          "gamblingProblem": "no",
+          "withdrawalRisk": "no",
+          "withdrawalDetails": ""
+        },
+        "currentMedications": {
+          "medications": [],
+          "sideEffects": "",
+          "compliance": "yes",
+          "complianceDetails": ""
+        },
+        "medicalHistory": {
+          "neurologicalConditions": "no",
+          "endocrineConditions": "no",
+          "chronicPain": "no",
+          "pregnancy": "no"
+        },
+        "socialHistory": {
+          "housing": "stable",
+          "housingDetails": "Owns own home",
+          "employment": "employed",
+          "employmentDetails": "Full-time accountant",
+          "relationships": "Married, two children",
+          "legalIssues": "no",
+          "financialDifficulties": "no",
+          "supportNetwork": "Spouse, extended family"
+        },
+        "capacityAndConsent": {
+          "decisionMakingCapacity": "has-capacity",
+          "capacityDetails": "",
+          "advanceDirectives": "no",
+          "powerOfAttorney": "no",
+          "treatmentPreferences": ""
+        },
+        "globalFunctioning": {
+          "gafScore": 92,
+          "gafRationale": "No symptoms; works full time with wide interests and strong relationships"
+        }
+      },
+      "expected": {
+        "gafScore": 92,
+        "gafBand": "91-100",
+        "firedRules": [
+          {
+            "id": "MA-003",
+            "domain": "Mood & Anxiety",
+            "description": "PHQ-9 score 20-27 (severe depression)"
+          },
+          {
+            "id": "MA-004",
+            "domain": "Mood & Anxiety",
+            "description": "GAD-7 score 10-14 (moderate anxiety)"
+          },
+          {
+            "id": "SU-001",
+            "domain": "Substance Use",
+            "description": "High-risk alcohol use (AUDIT >= 16)"
+          },
+          {
+            "id": "SU-002",
+            "domain": "Substance Use",
+            "description": "Dependent alcohol use (AUDIT >= 20)"
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "Cut-points: PHQ-9 10, flight of ideas",
+      "description": "PHQ-9 10-14 is moderate. A blank GAD-7 lists no anxiety finding. Flight of ideas is listed as disordered thought.",
+      "state": {
+        "demographics": {
+          "givenName": "Priya",
+          "familyName": "Bhatt",
+          "dateOfBirth": "1990-06-18",
+          "sex": "female",
+          "emergencyContactName": "Raj Bhatt",
+          "emergencyContactPhone": "07700 900321",
+          "legalStatus": "voluntary"
+        },
+        "presentingComplaint": {
+          "chiefComplaint": "Routine follow-up, no acute concerns",
+          "onsetDate": "",
+          "duration": "",
+          "severity": "",
+          "precipitatingFactors": ""
+        },
+        "psychiatricHistory": {
+          "previousDiagnoses": "",
+          "previousHospitalizations": "no",
+          "hospitalizationDetails": "",
+          "previousSuicideAttempts": "no",
+          "suicideAttemptDetails": "",
+          "selfHarmHistory": "no",
+          "selfHarmDetails": ""
+        },
+        "mentalStatusExam": {
+          "appearance": "Well-groomed, appropriate",
+          "behaviour": "Calm, cooperative",
+          "speech": "Normal rate and rhythm",
+          "mood": "euthymic",
+          "affect": "congruent",
+          "thoughtProcess": "flight-of-ideas",
+          "thoughtContent": "No abnormal preoccupations",
+          "perceptualDisturbances": "no",
+          "perceptualDetails": "",
+          "cognitionIntact": "yes",
+          "cognitionDetails": "",
+          "insight": "full",
+          "judgement": "intact"
+        },
+        "riskAssessment": {
+          "suicidalIdeation": "no",
+          "suicidalPlan": "no",
+          "suicidalIntent": "no",
+          "suicidalMeans": "no",
+          "protectiveFactors": "Supportive family, stable employment",
+          "selfHarmCurrent": "no",
+          "violenceRisk": "none",
+          "safeguardingConcerns": "no",
+          "safeguardingDetails": ""
+        },
+        "moodAndAnxiety": {
+          "phq9Score": 10,
+          "gad7Score": null,
+          "maniaScreen": "no",
+          "maniaDetails": "",
+          "psychoticSymptoms": "no",
+          "psychoticDetails": ""
+        },
+        "substanceUse": {
+          "alcoholAuditScore": 1,
+          "alcoholFrequency": "occasional",
+          "drugUse": "no",
+          "drugDetails": "",
+          "tobaccoUse": "no",
+          "tobaccoDetails": "",
+          "gamblingProblem": "no",
+          "withdrawalRisk": "no",
+          "withdrawalDetails": ""
+        },
+        "currentMedications": {
+          "medications": [],
+          "sideEffects": "",
+          "compliance": "yes",
+          "complianceDetails": ""
+        },
+        "medicalHistory": {
+          "neurologicalConditions": "no",
+          "endocrineConditions": "no",
+          "chronicPain": "no",
+          "pregnancy": "no"
+        },
+        "socialHistory": {
+          "housing": "stable",
+          "housingDetails": "Owns own home",
+          "employment": "employed",
+          "employmentDetails": "Full-time accountant",
+          "relationships": "Married, two children",
+          "legalIssues": "no",
+          "financialDifficulties": "no",
+          "supportNetwork": "Spouse, extended family"
+        },
+        "capacityAndConsent": {
+          "decisionMakingCapacity": "has-capacity",
+          "capacityDetails": "",
+          "advanceDirectives": "no",
+          "powerOfAttorney": "no",
+          "treatmentPreferences": ""
+        },
+        "globalFunctioning": {
+          "gafScore": 92,
+          "gafRationale": "No symptoms; works full time with wide interests and strong relationships"
+        }
+      },
+      "expected": {
+        "gafScore": 92,
+        "gafBand": "91-100",
+        "firedRules": [
+          {
+            "id": "MSE-005",
+            "domain": "Mental Status Exam",
+            "description": "Disordered thought process (loosening/flight-of-ideas/thought-blocking)"
+          },
+          {
+            "id": "MA-001",
+            "domain": "Mood & Anxiety",
+            "description": "PHQ-9 score 10-14 (moderate depression)"
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "GAF 100, the top of the scale",
+      "description": "100 is a valid rating, in the 91-100 band.",
+      "state": {
+        "demographics": {
+          "givenName": "Priya",
+          "familyName": "Bhatt",
+          "dateOfBirth": "1990-06-18",
+          "sex": "female",
+          "emergencyContactName": "Raj Bhatt",
+          "emergencyContactPhone": "07700 900321",
+          "legalStatus": "voluntary"
+        },
+        "presentingComplaint": {
+          "chiefComplaint": "Routine follow-up, no acute concerns",
+          "onsetDate": "",
+          "duration": "",
+          "severity": "",
+          "precipitatingFactors": ""
+        },
+        "psychiatricHistory": {
+          "previousDiagnoses": "",
+          "previousHospitalizations": "no",
+          "hospitalizationDetails": "",
+          "previousSuicideAttempts": "no",
+          "suicideAttemptDetails": "",
+          "selfHarmHistory": "no",
+          "selfHarmDetails": ""
+        },
+        "mentalStatusExam": {
+          "appearance": "Well-groomed, appropriate",
+          "behaviour": "Calm, cooperative",
+          "speech": "Normal rate and rhythm",
+          "mood": "euthymic",
+          "affect": "congruent",
+          "thoughtProcess": "linear",
+          "thoughtContent": "No abnormal preoccupations",
+          "perceptualDisturbances": "no",
+          "perceptualDetails": "",
+          "cognitionIntact": "yes",
+          "cognitionDetails": "",
+          "insight": "full",
+          "judgement": "intact"
+        },
+        "riskAssessment": {
+          "suicidalIdeation": "no",
+          "suicidalPlan": "no",
+          "suicidalIntent": "no",
+          "suicidalMeans": "no",
+          "protectiveFactors": "Supportive family, stable employment",
+          "selfHarmCurrent": "no",
+          "violenceRisk": "none",
+          "safeguardingConcerns": "no",
+          "safeguardingDetails": ""
+        },
+        "moodAndAnxiety": {
+          "phq9Score": 2,
+          "gad7Score": 2,
+          "maniaScreen": "no",
+          "maniaDetails": "",
+          "psychoticSymptoms": "no",
+          "psychoticDetails": ""
+        },
+        "substanceUse": {
+          "alcoholAuditScore": 1,
+          "alcoholFrequency": "occasional",
+          "drugUse": "no",
+          "drugDetails": "",
+          "tobaccoUse": "no",
+          "tobaccoDetails": "",
+          "gamblingProblem": "no",
+          "withdrawalRisk": "no",
+          "withdrawalDetails": ""
+        },
+        "currentMedications": {
+          "medications": [],
+          "sideEffects": "",
+          "compliance": "yes",
+          "complianceDetails": ""
+        },
+        "medicalHistory": {
+          "neurologicalConditions": "no",
+          "endocrineConditions": "no",
+          "chronicPain": "no",
+          "pregnancy": "no"
+        },
+        "socialHistory": {
+          "housing": "stable",
+          "housingDetails": "Owns own home",
+          "employment": "employed",
+          "employmentDetails": "Full-time accountant",
+          "relationships": "Married, two children",
+          "legalIssues": "no",
+          "financialDifficulties": "no",
+          "supportNetwork": "Spouse, extended family"
+        },
+        "capacityAndConsent": {
+          "decisionMakingCapacity": "has-capacity",
+          "capacityDetails": "",
+          "advanceDirectives": "no",
+          "powerOfAttorney": "no",
+          "treatmentPreferences": ""
+        },
+        "globalFunctioning": {
+          "gafScore": 100,
+          "gafRationale": "No symptoms; works full time with wide interests and strong relationships"
+        }
+      },
+      "expected": {
+        "gafScore": 100,
+        "gafBand": "91-100",
+        "firedRules": [],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "GAF 1, the bottom of the scale",
+      "description": "1 is a valid rating, in the 1-10 band.",
+      "state": {
+        "demographics": {
+          "givenName": "Priya",
+          "familyName": "Bhatt",
+          "dateOfBirth": "1990-06-18",
+          "sex": "female",
+          "emergencyContactName": "Raj Bhatt",
+          "emergencyContactPhone": "07700 900321",
+          "legalStatus": "voluntary"
+        },
+        "presentingComplaint": {
+          "chiefComplaint": "Routine follow-up, no acute concerns",
+          "onsetDate": "",
+          "duration": "",
+          "severity": "",
+          "precipitatingFactors": ""
+        },
+        "psychiatricHistory": {
+          "previousDiagnoses": "",
+          "previousHospitalizations": "no",
+          "hospitalizationDetails": "",
+          "previousSuicideAttempts": "no",
+          "suicideAttemptDetails": "",
+          "selfHarmHistory": "no",
+          "selfHarmDetails": ""
+        },
+        "mentalStatusExam": {
+          "appearance": "Well-groomed, appropriate",
+          "behaviour": "Calm, cooperative",
+          "speech": "Normal rate and rhythm",
+          "mood": "euthymic",
+          "affect": "congruent",
+          "thoughtProcess": "linear",
+          "thoughtContent": "No abnormal preoccupations",
+          "perceptualDisturbances": "no",
+          "perceptualDetails": "",
+          "cognitionIntact": "yes",
+          "cognitionDetails": "",
+          "insight": "full",
+          "judgement": "intact"
+        },
+        "riskAssessment": {
+          "suicidalIdeation": "no",
+          "suicidalPlan": "no",
+          "suicidalIntent": "no",
+          "suicidalMeans": "no",
+          "protectiveFactors": "Supportive family, stable employment",
+          "selfHarmCurrent": "no",
+          "violenceRisk": "none",
+          "safeguardingConcerns": "no",
+          "safeguardingDetails": ""
+        },
+        "moodAndAnxiety": {
+          "phq9Score": 2,
+          "gad7Score": 2,
+          "maniaScreen": "no",
+          "maniaDetails": "",
+          "psychoticSymptoms": "no",
+          "psychoticDetails": ""
+        },
+        "substanceUse": {
+          "alcoholAuditScore": 1,
+          "alcoholFrequency": "occasional",
+          "drugUse": "no",
+          "drugDetails": "",
+          "tobaccoUse": "no",
+          "tobaccoDetails": "",
+          "gamblingProblem": "no",
+          "withdrawalRisk": "no",
+          "withdrawalDetails": ""
+        },
+        "currentMedications": {
+          "medications": [],
+          "sideEffects": "",
+          "compliance": "yes",
+          "complianceDetails": ""
+        },
+        "medicalHistory": {
+          "neurologicalConditions": "no",
+          "endocrineConditions": "no",
+          "chronicPain": "no",
+          "pregnancy": "no"
+        },
+        "socialHistory": {
+          "housing": "stable",
+          "housingDetails": "Owns own home",
+          "employment": "employed",
+          "employmentDetails": "Full-time accountant",
+          "relationships": "Married, two children",
+          "legalIssues": "no",
+          "financialDifficulties": "no",
+          "supportNetwork": "Spouse, extended family"
+        },
+        "capacityAndConsent": {
+          "decisionMakingCapacity": "has-capacity",
+          "capacityDetails": "",
+          "advanceDirectives": "no",
+          "powerOfAttorney": "no",
+          "treatmentPreferences": ""
+        },
+        "globalFunctioning": {
+          "gafScore": 1,
+          "gafRationale": "No symptoms; works full time with wide interests and strong relationships"
+        }
+      },
+      "expected": {
+        "gafScore": 1,
+        "gafBand": "1-10",
+        "firedRules": [],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "GAF 0 is not a rating",
+      "description": "The scale keeps 0 for \"inadequate information\", so it counts as not rated.",
+      "state": {
+        "demographics": {
+          "givenName": "Priya",
+          "familyName": "Bhatt",
+          "dateOfBirth": "1990-06-18",
+          "sex": "female",
+          "emergencyContactName": "Raj Bhatt",
+          "emergencyContactPhone": "07700 900321",
+          "legalStatus": "voluntary"
+        },
+        "presentingComplaint": {
+          "chiefComplaint": "Routine follow-up, no acute concerns",
+          "onsetDate": "",
+          "duration": "",
+          "severity": "",
+          "precipitatingFactors": ""
+        },
+        "psychiatricHistory": {
+          "previousDiagnoses": "",
+          "previousHospitalizations": "no",
+          "hospitalizationDetails": "",
+          "previousSuicideAttempts": "no",
+          "suicideAttemptDetails": "",
+          "selfHarmHistory": "no",
+          "selfHarmDetails": ""
+        },
+        "mentalStatusExam": {
+          "appearance": "Well-groomed, appropriate",
+          "behaviour": "Calm, cooperative",
+          "speech": "Normal rate and rhythm",
+          "mood": "euthymic",
+          "affect": "congruent",
+          "thoughtProcess": "linear",
+          "thoughtContent": "No abnormal preoccupations",
+          "perceptualDisturbances": "no",
+          "perceptualDetails": "",
+          "cognitionIntact": "yes",
+          "cognitionDetails": "",
+          "insight": "full",
+          "judgement": "intact"
+        },
+        "riskAssessment": {
+          "suicidalIdeation": "no",
+          "suicidalPlan": "no",
+          "suicidalIntent": "no",
+          "suicidalMeans": "no",
+          "protectiveFactors": "Supportive family, stable employment",
+          "selfHarmCurrent": "no",
+          "violenceRisk": "none",
+          "safeguardingConcerns": "no",
+          "safeguardingDetails": ""
+        },
+        "moodAndAnxiety": {
+          "phq9Score": 2,
+          "gad7Score": 2,
+          "maniaScreen": "no",
+          "maniaDetails": "",
+          "psychoticSymptoms": "no",
+          "psychoticDetails": ""
+        },
+        "substanceUse": {
+          "alcoholAuditScore": 1,
+          "alcoholFrequency": "occasional",
+          "drugUse": "no",
+          "drugDetails": "",
+          "tobaccoUse": "no",
+          "tobaccoDetails": "",
+          "gamblingProblem": "no",
+          "withdrawalRisk": "no",
+          "withdrawalDetails": ""
+        },
+        "currentMedications": {
+          "medications": [],
+          "sideEffects": "",
+          "compliance": "yes",
+          "complianceDetails": ""
+        },
+        "medicalHistory": {
+          "neurologicalConditions": "no",
+          "endocrineConditions": "no",
+          "chronicPain": "no",
+          "pregnancy": "no"
+        },
+        "socialHistory": {
+          "housing": "stable",
+          "housingDetails": "Owns own home",
+          "employment": "employed",
+          "employmentDetails": "Full-time accountant",
+          "relationships": "Married, two children",
+          "legalIssues": "no",
+          "financialDifficulties": "no",
+          "supportNetwork": "Spouse, extended family"
+        },
+        "capacityAndConsent": {
+          "decisionMakingCapacity": "has-capacity",
+          "capacityDetails": "",
+          "advanceDirectives": "no",
+          "powerOfAttorney": "no",
+          "treatmentPreferences": ""
+        },
+        "globalFunctioning": {
+          "gafScore": 0,
+          "gafRationale": "No symptoms; works full time with wide interests and strong relationships"
+        }
+      },
+      "expected": {
+        "gafScore": null,
+        "gafBand": "",
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-GAF-001",
+            "category": "Incomplete",
+            "message": "GAF not recorded - the clinician must rate it from 1 to 100",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GAF 101 is not a rating",
+      "description": "The scale stops at 100, so 101 counts as not rated.",
+      "state": {
+        "demographics": {
+          "givenName": "Priya",
+          "familyName": "Bhatt",
+          "dateOfBirth": "1990-06-18",
+          "sex": "female",
+          "emergencyContactName": "Raj Bhatt",
+          "emergencyContactPhone": "07700 900321",
+          "legalStatus": "voluntary"
+        },
+        "presentingComplaint": {
+          "chiefComplaint": "Routine follow-up, no acute concerns",
+          "onsetDate": "",
+          "duration": "",
+          "severity": "",
+          "precipitatingFactors": ""
+        },
+        "psychiatricHistory": {
+          "previousDiagnoses": "",
+          "previousHospitalizations": "no",
+          "hospitalizationDetails": "",
+          "previousSuicideAttempts": "no",
+          "suicideAttemptDetails": "",
+          "selfHarmHistory": "no",
+          "selfHarmDetails": ""
+        },
+        "mentalStatusExam": {
+          "appearance": "Well-groomed, appropriate",
+          "behaviour": "Calm, cooperative",
+          "speech": "Normal rate and rhythm",
+          "mood": "euthymic",
+          "affect": "congruent",
+          "thoughtProcess": "linear",
+          "thoughtContent": "No abnormal preoccupations",
+          "perceptualDisturbances": "no",
+          "perceptualDetails": "",
+          "cognitionIntact": "yes",
+          "cognitionDetails": "",
+          "insight": "full",
+          "judgement": "intact"
+        },
+        "riskAssessment": {
+          "suicidalIdeation": "no",
+          "suicidalPlan": "no",
+          "suicidalIntent": "no",
+          "suicidalMeans": "no",
+          "protectiveFactors": "Supportive family, stable employment",
+          "selfHarmCurrent": "no",
+          "violenceRisk": "none",
+          "safeguardingConcerns": "no",
+          "safeguardingDetails": ""
+        },
+        "moodAndAnxiety": {
+          "phq9Score": 2,
+          "gad7Score": 2,
+          "maniaScreen": "no",
+          "maniaDetails": "",
+          "psychoticSymptoms": "no",
+          "psychoticDetails": ""
+        },
+        "substanceUse": {
+          "alcoholAuditScore": 1,
+          "alcoholFrequency": "occasional",
+          "drugUse": "no",
+          "drugDetails": "",
+          "tobaccoUse": "no",
+          "tobaccoDetails": "",
+          "gamblingProblem": "no",
+          "withdrawalRisk": "no",
+          "withdrawalDetails": ""
+        },
+        "currentMedications": {
+          "medications": [],
+          "sideEffects": "",
+          "compliance": "yes",
+          "complianceDetails": ""
+        },
+        "medicalHistory": {
+          "neurologicalConditions": "no",
+          "endocrineConditions": "no",
+          "chronicPain": "no",
+          "pregnancy": "no"
+        },
+        "socialHistory": {
+          "housing": "stable",
+          "housingDetails": "Owns own home",
+          "employment": "employed",
+          "employmentDetails": "Full-time accountant",
+          "relationships": "Married, two children",
+          "legalIssues": "no",
+          "financialDifficulties": "no",
+          "supportNetwork": "Spouse, extended family"
+        },
+        "capacityAndConsent": {
+          "decisionMakingCapacity": "has-capacity",
+          "capacityDetails": "",
+          "advanceDirectives": "no",
+          "powerOfAttorney": "no",
+          "treatmentPreferences": ""
+        },
+        "globalFunctioning": {
+          "gafScore": 101,
+          "gafRationale": "No symptoms; works full time with wide interests and strong relationships"
+        }
+      },
+      "expected": {
+        "gafScore": null,
+        "gafBand": "",
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-GAF-001",
+            "category": "Incomplete",
+            "message": "GAF not recorded - the clinician must rate it from 1 to 100",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Suicidal ideation rated 50",
+      "description": "50 is the top of the 41-50 band, which names suicidal ideation, so the rating fits.",
+      "state": {
+        "demographics": {
+          "givenName": "Owen",
+          "familyName": "Marsh",
+          "dateOfBirth": "1990-06-18",
+          "sex": "female",
+          "emergencyContactName": "Raj Bhatt",
+          "emergencyContactPhone": "07700 900321",
+          "legalStatus": "voluntary"
+        },
+        "presentingComplaint": {
+          "chiefComplaint": "Thoughts of ending his life",
+          "onsetDate": "",
+          "duration": "",
+          "severity": "",
+          "precipitatingFactors": ""
+        },
+        "psychiatricHistory": {
+          "previousDiagnoses": "",
+          "previousHospitalizations": "no",
+          "hospitalizationDetails": "",
+          "previousSuicideAttempts": "no",
+          "suicideAttemptDetails": "",
+          "selfHarmHistory": "no",
+          "selfHarmDetails": ""
+        },
+        "mentalStatusExam": {
+          "appearance": "Well-groomed, appropriate",
+          "behaviour": "Calm, cooperative",
+          "speech": "Normal rate and rhythm",
+          "mood": "euthymic",
+          "affect": "congruent",
+          "thoughtProcess": "linear",
+          "thoughtContent": "No abnormal preoccupations",
+          "perceptualDisturbances": "no",
+          "perceptualDetails": "",
+          "cognitionIntact": "yes",
+          "cognitionDetails": "",
+          "insight": "full",
+          "judgement": "intact"
+        },
+        "riskAssessment": {
+          "suicidalIdeation": "yes",
+          "suicidalPlan": "no",
+          "suicidalIntent": "no",
+          "suicidalMeans": "no",
+          "protectiveFactors": "Supportive family, stable employment",
+          "selfHarmCurrent": "no",
+          "violenceRisk": "none",
+          "safeguardingConcerns": "no",
+          "safeguardingDetails": ""
+        },
+        "moodAndAnxiety": {
+          "phq9Score": 2,
+          "gad7Score": 2,
+          "maniaScreen": "no",
+          "maniaDetails": "",
+          "psychoticSymptoms": "no",
+          "psychoticDetails": ""
+        },
+        "substanceUse": {
+          "alcoholAuditScore": 1,
+          "alcoholFrequency": "occasional",
+          "drugUse": "no",
+          "drugDetails": "",
+          "tobaccoUse": "no",
+          "tobaccoDetails": "",
+          "gamblingProblem": "no",
+          "withdrawalRisk": "no",
+          "withdrawalDetails": ""
+        },
+        "currentMedications": {
+          "medications": [],
+          "sideEffects": "",
+          "compliance": "yes",
+          "complianceDetails": ""
+        },
+        "medicalHistory": {
+          "neurologicalConditions": "no",
+          "endocrineConditions": "no",
+          "chronicPain": "no",
+          "pregnancy": "no"
+        },
+        "socialHistory": {
+          "housing": "stable",
+          "housingDetails": "Owns own home",
+          "employment": "employed",
+          "employmentDetails": "Full-time accountant",
+          "relationships": "Married, two children",
+          "legalIssues": "no",
+          "financialDifficulties": "no",
+          "supportNetwork": "Spouse, extended family"
+        },
+        "capacityAndConsent": {
+          "decisionMakingCapacity": "has-capacity",
+          "capacityDetails": "",
+          "advanceDirectives": "no",
+          "powerOfAttorney": "no",
+          "treatmentPreferences": ""
+        },
+        "globalFunctioning": {
+          "gafScore": 50,
+          "gafRationale": "Suicidal ideation: serious symptoms"
+        }
+      },
+      "expected": {
+        "gafScore": 50,
+        "gafBand": "41-50",
+        "firedRules": [
+          {
+            "id": "RA-001",
+            "domain": "Risk Assessment",
+            "description": "Active suicidal ideation"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-SUICIDE-001",
+            "category": "Suicide Risk",
+            "message": "Active suicidal ideation reported",
+            "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Suicidal ideation rated 51",
+      "description": "51 is one point above the band that names suicidal ideation, so the rating is queried.",
+      "state": {
+        "demographics": {
+          "givenName": "Owen",
+          "familyName": "Marsh",
+          "dateOfBirth": "1990-06-18",
+          "sex": "female",
+          "emergencyContactName": "Raj Bhatt",
+          "emergencyContactPhone": "07700 900321",
+          "legalStatus": "voluntary"
+        },
+        "presentingComplaint": {
+          "chiefComplaint": "Thoughts of ending his life",
+          "onsetDate": "",
+          "duration": "",
+          "severity": "",
+          "precipitatingFactors": ""
+        },
+        "psychiatricHistory": {
+          "previousDiagnoses": "",
+          "previousHospitalizations": "no",
+          "hospitalizationDetails": "",
+          "previousSuicideAttempts": "no",
+          "suicideAttemptDetails": "",
+          "selfHarmHistory": "no",
+          "selfHarmDetails": ""
+        },
+        "mentalStatusExam": {
+          "appearance": "Well-groomed, appropriate",
+          "behaviour": "Calm, cooperative",
+          "speech": "Normal rate and rhythm",
+          "mood": "euthymic",
+          "affect": "congruent",
+          "thoughtProcess": "linear",
+          "thoughtContent": "No abnormal preoccupations",
+          "perceptualDisturbances": "no",
+          "perceptualDetails": "",
+          "cognitionIntact": "yes",
+          "cognitionDetails": "",
+          "insight": "full",
+          "judgement": "intact"
+        },
+        "riskAssessment": {
+          "suicidalIdeation": "yes",
+          "suicidalPlan": "no",
+          "suicidalIntent": "no",
+          "suicidalMeans": "no",
+          "protectiveFactors": "Supportive family, stable employment",
+          "selfHarmCurrent": "no",
+          "violenceRisk": "none",
+          "safeguardingConcerns": "no",
+          "safeguardingDetails": ""
+        },
+        "moodAndAnxiety": {
+          "phq9Score": 2,
+          "gad7Score": 2,
+          "maniaScreen": "no",
+          "maniaDetails": "",
+          "psychoticSymptoms": "no",
+          "psychoticDetails": ""
+        },
+        "substanceUse": {
+          "alcoholAuditScore": 1,
+          "alcoholFrequency": "occasional",
+          "drugUse": "no",
+          "drugDetails": "",
+          "tobaccoUse": "no",
+          "tobaccoDetails": "",
+          "gamblingProblem": "no",
+          "withdrawalRisk": "no",
+          "withdrawalDetails": ""
+        },
+        "currentMedications": {
+          "medications": [],
+          "sideEffects": "",
+          "compliance": "yes",
+          "complianceDetails": ""
+        },
+        "medicalHistory": {
+          "neurologicalConditions": "no",
+          "endocrineConditions": "no",
+          "chronicPain": "no",
+          "pregnancy": "no"
+        },
+        "socialHistory": {
+          "housing": "stable",
+          "housingDetails": "Owns own home",
+          "employment": "employed",
+          "employmentDetails": "Full-time accountant",
+          "relationships": "Married, two children",
+          "legalIssues": "no",
+          "financialDifficulties": "no",
+          "supportNetwork": "Spouse, extended family"
+        },
+        "capacityAndConsent": {
+          "decisionMakingCapacity": "has-capacity",
+          "capacityDetails": "",
+          "advanceDirectives": "no",
+          "powerOfAttorney": "no",
+          "treatmentPreferences": ""
+        },
+        "globalFunctioning": {
+          "gafScore": 51,
+          "gafRationale": "Suicidal ideation: serious symptoms"
+        }
+      },
+      "expected": {
+        "gafScore": 51,
+        "gafBand": "51-60",
+        "firedRules": [
+          {
+            "id": "RA-001",
+            "domain": "Risk Assessment",
+            "description": "Active suicidal ideation"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-SUICIDE-001",
+            "category": "Suicide Risk",
+            "message": "Active suicidal ideation reported",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-GAF-002",
+            "category": "GAF rating",
+            "message": "GAF 51 does not fit suicidal ideation, which the scale places at 50 or below - review the rating",
+            "priority": "high"
           }
         ]
       }

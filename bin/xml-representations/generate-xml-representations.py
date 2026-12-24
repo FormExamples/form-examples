@@ -151,9 +151,9 @@ def guess_example_value(col_name, col_type, check_values, col_def, all_tables):
         return "0.0"
 
     # Text/VARCHAR fields
-    if col_name_lower == "first_name":
+    if col_name_lower == "given_name":
         return "Jane"
-    if col_name_lower == "last_name":
+    if col_name_lower == "family_name":
         return "Doe"
     if col_name_lower == "nhs_number":
         return "9434765919"

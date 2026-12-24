@@ -22,7 +22,7 @@ The form includes NEWS2 auto-calculation (National Early Warning Score 2) from v
 
 Step 1: Patient Demographics
 
-- firstName, lastName, dateOfBirth, sex, nhsNumber, address, postcode, phone, email, ethnicity, preferredLanguage, interpreterRequired
+- givenName, familyName, dateOfBirth, sex, nhsNumber, address, postcode, phone, email, ethnicity, preferredLanguage, interpreterRequired
 
 Step 2: Next of Kin & GP
 

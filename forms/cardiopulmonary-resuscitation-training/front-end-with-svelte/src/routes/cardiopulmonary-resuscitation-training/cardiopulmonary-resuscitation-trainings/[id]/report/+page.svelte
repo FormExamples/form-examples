@@ -28,7 +28,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `bls-skills-verification-${data.traineeDetails.lastName || id}.pdf`;
+        a.download = `bls-skills-verification-${data.traineeDetails.familyName || id}.pdf`;
         a.click();
         URL.revokeObjectURL(url);
       } else {
@@ -161,8 +161,8 @@
       <div class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
         <div>
           <span class="font-medium text-base-content/70">Name:</span>
-          {data.traineeDetails.firstName}
-          {data.traineeDetails.lastName}
+          {data.traineeDetails.givenName}
+          {data.traineeDetails.familyName}
         </div>
         <div>
           <span class="font-medium text-base-content/70">Trainee ID:</span>

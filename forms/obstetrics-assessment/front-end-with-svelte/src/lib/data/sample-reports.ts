@@ -29,8 +29,8 @@ function lowRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.maternalDemographics = {
     ...d.maternalDemographics,
-    firstName: 'Emily',
-    lastName: 'Carter',
+    givenName: 'Emily',
+    familyName: 'Carter',
     dateOfBirth: '1996-02-14',
     ageAtBooking: 30,
     ethnicity: 'white-british',
@@ -109,8 +109,8 @@ function moderateRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.maternalDemographics = {
     ...d.maternalDemographics,
-    firstName: 'Priya',
-    lastName: 'Sharma',
+    givenName: 'Priya',
+    familyName: 'Sharma',
     dateOfBirth: '1988-11-02',
     ageAtBooking: 37,
     ethnicity: 'asian-indian',
@@ -152,8 +152,8 @@ function highRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.maternalDemographics = {
     ...d.maternalDemographics,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1983-06-22',
     ageAtBooking: 42,
     ethnicity: 'white-british',
@@ -195,8 +195,8 @@ function highRiskSafeguarding(): AssessmentData {
   const d = createDefaultAssessment();
   d.maternalDemographics = {
     ...d.maternalDemographics,
-    firstName: 'Chloe',
-    lastName: 'Walker',
+    givenName: 'Chloe',
+    familyName: 'Walker',
     dateOfBirth: '2009-04-18',
     ageAtBooking: 17,
     ethnicity: 'white-british',

@@ -12,8 +12,8 @@
       "description": "A 34-year-old woman self-referring after reading about autism online; only two AQ-10 items score (item 1 noticing small sounds, item 8 collecting information), all social-communication ratings 'often', sensory profile none/mild, no repetitive movements, 'sometimes' resistance to change, typical milestones with no trigger words, no family history and no previous assessment. Expect aq10Score 2, aq10CategoryLabel 'Below threshold', firedRules [AQ10-01, AQ10-08] and an empty additionalFlags array.",
       "state": {
         "demographics": {
-          "firstName": "Eleanor",
-          "lastName": "Whitcombe",
+          "givenName": "Eleanor",
+          "familyName": "Whitcombe",
           "dateOfBirth": "1992-05-14",
           "sex": "female",
           "ageGroup": "adult"
@@ -120,8 +120,8 @@
       "description": "A 15-year-old boy referred by school; nine of ten AQ-10 items answered (item 3 skipped) scoring 5 so far. Item 3 could make it 6, so no total or category is given and FLAG-AQ10-HIGH-001 does not fire. Exercises the engine's text quirks: languageMilestones is an explicit negative 'No delay...' which still fires FLAG-DEV-001 on the substring 'delay', and motorMilestones contains 'related' which fires FLAG-DEV-002 on the substring 'late'. Exactly one severe sensory modality (auditory) fires FLAG-SENSORY-002 (medium) rather than -001. Maternal depression gives the low-priority FLAG-FAMILY-MH-001. Expect aq10Score null, minimumScore 5, category '', firedRules [AQ10-01, AQ10-04, AQ10-07, AQ10-08, AQ10-10], and five flags in order: FLAG-SENSORY-002, FLAG-DEV-001, FLAG-DEV-002 (medium), FLAG-AQ10-INCOMPLETE-001, FLAG-FAMILY-MH-001 (low).",
       "state": {
         "demographics": {
-          "firstName": "Kieran",
-          "lastName": "Oyelaran",
+          "givenName": "Kieran",
+          "familyName": "Oyelaran",
           "dateOfBirth": "2011-02-27",
           "sex": "male",
           "ageGroup": "adolescent"
@@ -277,8 +277,8 @@
       "description": "A 7-year-old boy referred by his GP with parent-completed AQ-10 scoring 10/10, severe sensitivity in all five modalities, eye contact 'never', reciprocity 'rarely', conversation 'never', hand-flapping, routine adherence and resistance to change both 'always', delayed language and late walking, positive family history for autism, ADHD, learning disability and mental health, and a previous incomplete assessment. Expect aq10Score 10, 'At or above threshold', firedRules all ten AQ10-01..AQ10-10 in order, and 15 flags: high = FLAG-AQ10-HIGH-001, FLAG-SENSORY-001 (5 severe), FLAG-REPETITIVE-003, FLAG-FAMILY-ASD-001; medium = FLAG-SOCIAL-001, -002, -003, FLAG-REPETITIVE-001, -002, FLAG-DEV-001, FLAG-DEV-002, FLAG-FAMILY-ADHD-001, FLAG-PREV-001; low = FLAG-FAMILY-LD-001, FLAG-FAMILY-MH-001.",
       "state": {
         "demographics": {
-          "firstName": "Theo",
-          "lastName": "Brannigan",
+          "givenName": "Theo",
+          "familyName": "Brannigan",
           "dateOfBirth": "2019-08-09",
           "sex": "male",
           "ageGroup": "child"
@@ -533,8 +533,8 @@
       "description": "Worked by hand from the Autism Research Centre key: \"definitely disagree\" to all ten items scores 1 on items 2, 3, 4, 5, 6 and 9 and 0 on items 1, 7, 8 and 10, so 6, the lowest score at which referral is considered.",
       "state": {
         "demographics": {
-          "firstName": "Eleanor",
-          "lastName": "Whitcombe",
+          "givenName": "Eleanor",
+          "familyName": "Whitcombe",
           "dateOfBirth": "1992-05-14",
           "sex": "female",
           "ageGroup": "adult"
@@ -672,8 +672,8 @@
       "description": "Partly answered: items 1, 7, 8 and 10 blank, slightly disagree to the other six (1 point each). No total, but 6 points already reach the threshold.",
       "state": {
         "demographics": {
-          "firstName": "Eleanor",
-          "lastName": "Whitcombe",
+          "givenName": "Eleanor",
+          "familyName": "Whitcombe",
           "dateOfBirth": "1992-05-14",
           "sex": "female",
           "ageGroup": "adult"

@@ -19,7 +19,7 @@ CREATE TABLE medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typ
     copy_of_report_to VARCHAR(255) NOT NULL DEFAULT '',
     report_email TEXT,
     recipient_family_name VARCHAR(255) NOT NULL DEFAULT '',
-    recipient_given_names VARCHAR(255) NOT NULL DEFAULT '',
+    recipient_given_name VARCHAR(255) NOT NULL DEFAULT '',
     recipient_medical_record_number VARCHAR(40) NOT NULL DEFAULT '',
     recipient_birth_date DATE,
     relationship_to_recipient VARCHAR(100) NOT NULL DEFAULT '',
@@ -86,7 +86,7 @@ COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hl
     'Preferred email address for the report. Health data: use an authorized secure address only.';
 COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typing_request.hsct_hla_typing_request.recipient_family_name IS
     'When the sample is from a relative: the recipient''s family name.';
-COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typing_request.hsct_hla_typing_request.recipient_given_names IS
+COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typing_request.hsct_hla_typing_request.recipient_given_name IS
     'When the sample is from a relative: the recipient''s given names.';
 COMMENT ON COLUMN medical_haematopoietic_stem_cell_transplant_patients_donors_hla_typing_request.hsct_hla_typing_request.recipient_medical_record_number IS
     'When the sample is from a relative: the recipient''s medical record number.';

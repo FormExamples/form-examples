@@ -43,8 +43,8 @@ function routineSkin(): BiopsyRequestData {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Amara',
-    lastName: 'Okafor',
+    givenName: 'Amara',
+    familyName: 'Okafor',
     dateOfBirth: '1979-02-11',
     nhsNumber: '401 234 5678',
     bodyMassIndex: 26.4
@@ -87,8 +87,8 @@ function twoWeekWaitBreast(): BiopsyRequestData {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Sofia',
-    lastName: 'Bianchi',
+    givenName: 'Sofia',
+    familyName: 'Bianchi',
     dateOfBirth: '1963-08-22',
     nhsNumber: '402 345 6789',
     bodyMassIndex: 28.1
@@ -133,8 +133,8 @@ function anticoagulatedLiver(): BiopsyRequestData {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Petra',
-    lastName: 'Novak',
+    givenName: 'Petra',
+    familyName: 'Novak',
     dateOfBirth: '1955-12-03',
     nhsNumber: '403 456 7890',
     bodyMassIndex: 31.5
@@ -183,8 +183,8 @@ function mismatchedEmergency(): BiopsyRequestData {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Yuki',
-    lastName: 'Tanaka',
+    givenName: 'Yuki',
+    familyName: 'Tanaka',
     dateOfBirth: '1948-04-18',
     nhsNumber: '410 123 4567'
   };

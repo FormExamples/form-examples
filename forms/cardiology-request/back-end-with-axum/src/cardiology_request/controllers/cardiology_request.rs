@@ -222,7 +222,8 @@ fn to_engine_request(
         referral_date: r.referral_date.map_or_default(|d| d.to_jiff().to_string()),
         nhs_number: patient
             .map_or_default(|p| p.united_kingdom_nhs_number.clone()),
-        patient_name: patient.map_or_default(|p| p.name.clone()),
+        given_name: patient.map_or_default(|p| p.given_name.clone()),
+        family_name: patient.map_or_default(|p| p.family_name.clone()),
         date_of_birth: patient
             .map_or_default(|p| p.birth_date.to_jiff().to_string()),
         status: r.status.clone(),

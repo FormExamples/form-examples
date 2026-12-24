@@ -5006,10 +5006,14 @@ components:
           type: string
           format: date-time
           description: Timestamp when the record was updated most-recently.
-        name:
+        givenName:
           type: string
           maxLength: 255
-          description: Full patient name as recorded on the wristband.
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
         birthDate:
           type: string
           format: date
@@ -5085,7 +5089,8 @@ components:
       required:
       - createdAt
       - updatedAt
-      - name
+      - givenName
+      - familyName
       - birthDate
       - sex
       - allergiesSummary

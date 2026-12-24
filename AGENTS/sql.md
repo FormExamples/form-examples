@@ -46,7 +46,7 @@ reference to the form's own objects is qualified with it, per
 ```sql
 CREATE TABLE <form_snake_case>.patient (...);
     ... REFERENCES <form_snake_case>.patient(id) ...
-CREATE INDEX patient_name_index ON <form_snake_case>.patient (name);
+CREATE INDEX patient_name_index ON <form_snake_case>.patient (family_name);
 COMMENT ON COLUMN <form_snake_case>.patient.id IS '...';
     EXECUTE FUNCTION <form_snake_case>.set_updated_at();
 ```

@@ -84,8 +84,8 @@ export interface CardiologyRequest {
     referralDate: string;
   };
   patient: {
-    firstName: string;
-    lastName: string;
+    givenName: string;
+    familyName: string;
     dateOfBirth: string;
     nhsNumber: string;
   };

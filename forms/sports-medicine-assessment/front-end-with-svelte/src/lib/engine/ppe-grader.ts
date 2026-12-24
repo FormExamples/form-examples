@@ -14,8 +14,8 @@ import { detectAdditionalFlags } from './flagged-issues';
 
 /** Fields that always count towards the answered total. */
 const TRACKED_FIELDS: [keyof AssessmentData, string][] = [
-  ['demographics', 'firstName'],
-  ['demographics', 'lastName'],
+  ['demographics', 'givenName'],
+  ['demographics', 'familyName'],
   ['demographics', 'dateOfBirth'],
   ['demographics', 'sex'],
   ['demographics', 'weight'],

@@ -12,8 +12,8 @@
       "description": "Best-corrected 6/6 in both eyes with normal intraocular pressures and exam: visual-acuity grade normal. Every finding the grade depends on is answered, so \"normal\" can be given.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -138,8 +138,8 @@
       "description": "Best-corrected acuity around 6/24 in both eyes: visual-acuity grade moderate impairment — referable low vision.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male"
         },
@@ -278,8 +278,8 @@
       "description": "Best-corrected acuity worse than 3/60 in both eyes: visual-acuity grade blindness — severe sight impairment.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -418,8 +418,8 @@
       "description": "Normal acuity with a sudden curtain in the vision, pressure of 34 mmHg and a relative afferent pupillary defect: the flags are urgent although the acuity grade is normal.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -588,8 +588,8 @@
       "description": "Acuity 6/6 and normal pressure in both eyes, but no examination, field, systemic or functional answer — expect the grade withheld, not normal.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -721,8 +721,8 @@
       "description": "Acuity recorded as CF right and HM left, below any Snellen fraction — expect blindness, never normal.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },

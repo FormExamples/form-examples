@@ -80,7 +80,8 @@ CREATE TABLE advance_statement_about_care.patient (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     deleted_at TIMESTAMPTZ DEFAULT NULL,
 
-    name VARCHAR(255) NOT NULL,
+    given_name VARCHAR(255) NOT NULL DEFAULT '',
+    family_name VARCHAR(255) NOT NULL,
     birth_date DATE NOT NULL,
     email TEXT,
     phone TEXT,
@@ -111,8 +112,10 @@ COMMENT ON COLUMN advance_statement_about_care.patient.updated_at IS
     'Timestamp when the record was updated most-recently.';
 COMMENT ON COLUMN advance_statement_about_care.patient.updated_at IS
     'Timestamp when the record was deleted a.k.a. soft-deleted.';
-COMMENT ON COLUMN advance_statement_about_care.patient.name IS
-    'Name.';
+COMMENT ON COLUMN advance_statement_about_care.patient.given_name IS
+    'Given name or names. Blank if not recorded, or if the person has only one name.';
+COMMENT ON COLUMN advance_statement_about_care.patient.family_name IS
+    'Family name, or the whole name if the person has only one name.';
 COMMENT ON COLUMN advance_statement_about_care.patient.birth_date IS
     'Birth date.';
 COMMENT ON COLUMN advance_statement_about_care.patient.email IS
@@ -141,7 +144,7 @@ COMMENT ON COLUMN advance_statement_about_care.patient.vo2_max IS
 CREATE INDEX patient_index_gto
     ON advance_statement_about_care.patient
     USING GIN ((
-        name
+        given_name || ' ' || family_name
     ) gin_trgm_ops);
 
 COMMENT ON COLUMN advance_statement_about_care.patient.deleted_at IS
@@ -235,7 +238,8 @@ CREATE TABLE advance_statement_about_care.assessment (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     patient_id UUID NOT NULL REFERENCES advance_statement_about_care.patient(id) ON DELETE CASCADE,
     status VARCHAR(20) NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'submitted', 'reviewed', 'urgent')),
-    full_name VARCHAR(255) NOT NULL DEFAULT '',
+    given_name VARCHAR(255) NOT NULL DEFAULT '',
+    family_name VARCHAR(255) NOT NULL DEFAULT '',
     address TEXT NOT NULL DEFAULT '',
     postcode VARCHAR(20) NOT NULL DEFAULT '',
     date_of_birth DATE,
@@ -321,8 +325,10 @@ COMMENT ON COLUMN advance_statement_about_care.assessment.patient_id IS
     'Foreign key to the patient table.';
 COMMENT ON COLUMN advance_statement_about_care.assessment.status IS
     'Lifecycle status of this row.';
-COMMENT ON COLUMN advance_statement_about_care.assessment.full_name IS
-    'Full name.';
+COMMENT ON COLUMN advance_statement_about_care.assessment.given_name IS
+    'Given name or names. Blank if not recorded, or if the person has only one name.';
+COMMENT ON COLUMN advance_statement_about_care.assessment.family_name IS
+    'Family name, or the whole name if the person has only one name.';
 COMMENT ON COLUMN advance_statement_about_care.assessment.address IS
     'Address.';
 COMMENT ON COLUMN advance_statement_about_care.assessment.postcode IS

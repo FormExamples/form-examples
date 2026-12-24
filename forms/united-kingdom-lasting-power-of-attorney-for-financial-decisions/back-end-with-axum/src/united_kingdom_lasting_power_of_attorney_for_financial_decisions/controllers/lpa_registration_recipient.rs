@@ -39,10 +39,10 @@ pub struct Params {
     pub contact_email: String,
     /// Other first names.
     #[validate(length(max = TEXT_MAX))]
-    pub other_first_names: String,
+    pub other_given_name: String,
     /// Other last name.
     #[validate(length(max = TEXT_MAX))]
-    pub other_last_name: String,
+    pub other_family_name: String,
     /// Other address line 1.
     #[validate(length(max = TEXT_MAX))]
     pub other_address_line_1: String,
@@ -64,7 +64,7 @@ impl Params {
             "INSERT INTO lpa_registration_recipients (lpa_id, recipient_kind, \
             recipient_person_id, company_name, prefers_post, prefers_phone, \
             prefers_email, prefers_welsh, contact_phone, contact_email, \
-            other_first_names, other_last_name, other_address_line_1, \
+            other_given_name, other_family_name, other_address_line_1, \
             other_address_line_2, other_address_line_3, other_postcode) VALUES ($1, $2, \
             $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16) RETURNING *",
         )
@@ -78,8 +78,8 @@ impl Params {
         .bind(self.prefers_welsh)
         .bind(&self.contact_phone)
         .bind(&self.contact_email)
-        .bind(&self.other_first_names)
-        .bind(&self.other_last_name)
+        .bind(&self.other_given_name)
+        .bind(&self.other_family_name)
         .bind(&self.other_address_line_1)
         .bind(&self.other_address_line_2)
         .bind(&self.other_address_line_3)
@@ -94,7 +94,7 @@ impl Params {
             "UPDATE lpa_registration_recipients SET lpa_id = $2, recipient_kind = $3, \
             recipient_person_id = $4, company_name = $5, prefers_post = $6, \
             prefers_phone = $7, prefers_email = $8, prefers_welsh = $9, contact_phone = \
-            $10, contact_email = $11, other_first_names = $12, other_last_name = $13, \
+            $10, contact_email = $11, other_given_name = $12, other_family_name = $13, \
             other_address_line_1 = $14, other_address_line_2 = $15, other_address_line_3 \
             = $16, other_postcode = $17, updated_at = now() WHERE id = $1 AND deleted_at \
             IS NULL RETURNING *",
@@ -110,8 +110,8 @@ impl Params {
         .bind(self.prefers_welsh)
         .bind(&self.contact_phone)
         .bind(&self.contact_email)
-        .bind(&self.other_first_names)
-        .bind(&self.other_last_name)
+        .bind(&self.other_given_name)
+        .bind(&self.other_family_name)
         .bind(&self.other_address_line_1)
         .bind(&self.other_address_line_2)
         .bind(&self.other_address_line_3)

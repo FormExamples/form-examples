@@ -10,7 +10,7 @@ export function createDefaultRequest(): RenalLivingDonorRequest {
   return {
     donor: {
       familyName: '',
-      givenNames: '',
+      givenName: '',
       previousName: '',
       birthDate: '',
       sex: '',
@@ -21,7 +21,7 @@ export function createDefaultRequest(): RenalLivingDonorRequest {
     },
     recipient: {
       familyName: '',
-      givenNames: '',
+      givenName: '',
       previousName: '',
       birthDate: '',
       sex: '',

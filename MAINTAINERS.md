@@ -35,7 +35,7 @@ an inventory nobody can hand over.
 | The GitHub account and the `FormExamples` organization | everything: the repository, issues, settings, and the `main` branch the site builds from | the maintainer | none beyond GitHub's own account-recovery process, which is between GitHub and the account holder |
 | `GITHUB_TOKEN` (ephemeral, per workflow run) | the GitHub Pages deployment of `formexamples.com` | GitHub, minted per run; nothing is stored | not applicable — there is no credential to lose |
 | The `formexamples.com` domain | the documentation site's DNS | the maintainer (registrar account) | none: registrar account recovery only |
-| The Codeberg and GitLab mirrors | a push mirror of the same history | the maintainer | not applicable — they are copies, and their value is that they survive independently |
+| The Codefloe and GitLab mirrors | a push mirror of the same history | the maintainer | not applicable — they are copies, and their value is that they survive independently |
 | [GitHub Sponsors](https://github.com/sponsors/joelparkerhenderson) | the project's funding channel ([`.github/FUNDING.yml`](.github/FUNDING.yml), [`CONTRIBUTING.md`](CONTRIBUTING.md)) | the maintainer, personally — there is no organization or legal entity to hold it instead | none beyond GitHub's own account-recovery process |
 
 **The honest reading of that table:** every publishing identity terminates at
@@ -44,10 +44,9 @@ mitigated, because no mitigation is available to a one-person project without a
 legal entity behind it.
 
 Two things reduce the blast radius, and they are worth naming because they are
-real rather than promised. Nothing here is a package: no crate, no npm module,
-no container image is published from this repository, so there is no registry
-namespace to lose and no downstream install that breaks when an account goes
-quiet. And the history is mirrored to Codeberg and GitLab, so the work survives
+real rather than promised. Almost nothing here is a package: three example crates
+are on crates.io (see [`INSTALL.md`](INSTALL.md)), with no npm module and no
+container image, and nothing in this repository depends on those three. And the history is mirrored to Codefloe and GitLab, so the work survives
 the loss of any single host.
 
 ## If the maintainer is unavailable

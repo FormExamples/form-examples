@@ -28,15 +28,15 @@ export interface DashboardRow {
 function routine(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientInformation = {
-    firstName: 'Jane',
-    lastName: 'Doe',
+    givenName: 'Jane',
+    familyName: 'Doe',
     phone: '07700 900000',
     email: 'jane@example.com',
     nhsNumber: '943 476 5919'
   };
   d.clinicianInformation = {
-    firstName: 'Anita',
-    lastName: 'Smith',
+    givenName: 'Anita',
+    familyName: 'Smith',
     phone: '020 7946 0958',
     email: 'a.smith@nhs.net',
     nhsEmployeeNumber: 'C1234567'
@@ -63,15 +63,15 @@ function routine(): AssessmentData {
 function urgentNoSubstitution(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientInformation = {
-    firstName: 'Sarah',
-    lastName: 'Brown',
+    givenName: 'Sarah',
+    familyName: 'Brown',
     phone: '07700 900111',
     email: 'sarah@example.com',
     nhsNumber: '167 293 8451'
   };
   d.clinicianInformation = {
-    firstName: 'Tom',
-    lastName: 'Taylor',
+    givenName: 'Tom',
+    familyName: 'Taylor',
     phone: '020 7946 0102',
     email: 't.taylor@nhs.net',
     nhsEmployeeNumber: 'C7654321'
@@ -98,15 +98,15 @@ function urgentNoSubstitution(): AssessmentData {
 function urgentIncomplete(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientInformation = {
-    firstName: 'Helen',
-    lastName: 'Davies',
+    givenName: 'Helen',
+    familyName: 'Davies',
     phone: '07700 900222',
     email: 'helen@example.com',
     nhsNumber: '294 708 5316'
   };
   d.clinicianInformation = {
-    firstName: 'Raj',
-    lastName: 'Jones',
+    givenName: 'Raj',
+    familyName: 'Jones',
     phone: '020 7946 0303',
     email: '',
     nhsEmployeeNumber: ''
@@ -133,15 +133,15 @@ function urgentIncomplete(): AssessmentData {
 function emergency(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientInformation = {
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     phone: '07700 900333',
     email: 'margaret@example.com',
     nhsNumber: '384 615 7230'
   };
   d.clinicianInformation = {
-    firstName: 'Owen',
-    lastName: 'Williams',
+    givenName: 'Owen',
+    familyName: 'Williams',
     phone: '020 7946 0404',
     email: 'o.williams@nhs.net',
     nhsEmployeeNumber: 'C2468135'
@@ -199,7 +199,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     id: s.id,
     patientName: s.patientName,
     clinicianName:
-      `${s.data.clinicianInformation.firstName} ${s.data.clinicianInformation.lastName}`.trim(),
+      `${s.data.clinicianInformation.givenName} ${s.data.clinicianInformation.familyName}`.trim(),
     medicationName: s.data.prescriptionDetails.medicationName,
     dosage: `${s.data.prescriptionDetails.dosage} ${s.data.prescriptionDetails.frequency}`.trim(),
     requestType: s.data.requestType.isNewPrescription === 'yes' ? 'New' : 'Refill',

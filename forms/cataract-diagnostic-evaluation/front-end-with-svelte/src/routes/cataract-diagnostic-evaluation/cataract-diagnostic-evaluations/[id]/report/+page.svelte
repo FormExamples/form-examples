@@ -21,7 +21,7 @@
   const result = $derived(evaluationStore.result);
 
   const patientName = $derived(
-    `${d.patient.firstName} ${d.patient.lastName}`.trim() || 'Patient not named'
+    `${d.patient.givenName} ${d.patient.familyName}`.trim() || 'Patient not named'
   );
 
   let downloading = $state(false);

@@ -300,7 +300,8 @@ impl Model {
             responded_date: self
                 .responded_date
                 .map_or_default(|d| d.to_jiff().to_string()),
-            patient_name: String::new(),
+            patient_given_name: String::new(),
+            patient_family_name: String::new(),
             patient_nhs_number: String::new(),
             patient_birth_date: String::new(),
             clinical_summary: self.clinical_summary.clone(),

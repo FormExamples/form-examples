@@ -13,8 +13,8 @@
       "description": "Healthy 25-year-old non-smoker with no medical risk factors: every method UKMEC classifies is UKMEC 1. Barrier methods, fertility awareness and sterilisation are not covered by UKMEC.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "2001-05-14",
           "sex": "female"
         },
@@ -176,8 +176,8 @@
       "description": "Aged 41 with diabetes, blood pressure 148/92 and heavy periods. Diabetes and hypertension together are more than one cardiovascular risk factor: CHC (pill, patch and ring) and the injection are UKMEC 3; the implant, progestogen-only pill, LNG-IUS and copper IUD are UKMEC 2.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1985-09-02",
           "sex": "female"
         },
@@ -523,8 +523,8 @@
       "description": "Migraine with aura plus prior deep vein thrombosis: the pill, patch and ring are UKMEC 4, the other hormonal methods UKMEC 2 and the copper IUD UKMEC 1.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1990-11-27",
           "sex": "female"
         },
@@ -805,8 +805,8 @@
       "description": "UKMEC summary table, smoking, aged 35 or over and 15 or more cigarettes a day: CHC is UKMEC 4 for the pill, the patch and the ring alike, and every other method is UKMEC 1.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1986-02-11",
           "sex": "female"
         },
@@ -1027,8 +1027,8 @@
       "description": "UKMEC summary table, hypertension, systolic 160 or over or diastolic 100 or over: reading 170/110 with the hypertension question unanswered. CHC is UKMEC 4, the injection UKMEC 2 and the rest UKMEC 1.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "2001-05-14",
           "sex": "female"
         },
@@ -1244,8 +1244,8 @@
       "description": "Only the date of birth and migraine with aura are answered. CHC is already UKMEC 4. The other hormonal methods are at least UKMEC 2, and the copper IUD is withheld because UKMEC 1 is not yet certain.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1998-04-20",
           "sex": ""
         },
@@ -1491,8 +1491,8 @@
       "description": "Only the date of birth and the preferred method are answered: no category is shown for any method.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "2001-05-14",
           "sex": ""
         },

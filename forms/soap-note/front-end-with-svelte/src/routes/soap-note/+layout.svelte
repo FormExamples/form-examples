@@ -40,7 +40,7 @@
         <a href="/soap-note/soap-notes" class={navClass('/soap-notes')}>Dashboard</a>
         <PickerBar
           class="ml-2"
-          labels={{
+          messages={{
             search: 'Search',
             searchInput: 'Search terms',
             searchSubmit: 'Search',

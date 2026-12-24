@@ -342,7 +342,7 @@ function renderStep1() {
   card.appendChild(selectInput({ label: 'Role', section: 'request', field: 'subjectRole', options: SUBJECT_ROLE_OPTIONS, required: true }));
   card.appendChild(grid('two-col', [
     textInput({ label: 'Family name', section: 'subject', field: 'familyName', required: true }),
-    textInput({ label: 'Given names', section: 'subject', field: 'givenNames' })
+    textInput({ label: 'Given names', section: 'subject', field: 'givenName' })
   ]));
   card.appendChild(grid('two-col', [
     textInput({ label: 'Date of birth', section: 'subject', field: 'birthDate', type: 'date', required: true }),
@@ -407,7 +407,7 @@ function renderStep4() {
   });
   card.appendChild(grid('two-col', [
     textInput({ label: 'Recipient family name', section: 'recipient', field: 'recipientFamilyName' }),
-    textInput({ label: 'Recipient given names', section: 'recipient', field: 'recipientGivenNames' })
+    textInput({ label: 'Recipient given names', section: 'recipient', field: 'recipientGivenName' })
   ]));
   card.appendChild(grid('two-col', [
     textInput({ label: 'Recipient medical record number', section: 'recipient', field: 'recipientMedicalRecordNumber' }),

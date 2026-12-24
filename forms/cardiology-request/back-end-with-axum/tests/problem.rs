@@ -102,7 +102,8 @@ async fn the_middleware_cannot_escape_it() {
 #[serial]
 async fn a_value_outside_a_check_is_unprocessable() {
     request::<App, _, _>(|request, ctx| async move {
-        let patient: uuid::Uuid = sqlx::query_scalar("INSERT INTO patients (name, birth_date) VALUES ('', '2026-01-01') RETURNING id")
+        let patient: uuid::Uuid = sqlx::query_scalar("INSERT INTO patients (given_name, family_name, birth_date) VALUES ('', '', \
+            '2026-01-01') RETURNING id")
             .fetch_one(&ctx.db)
             .await
             .unwrap();

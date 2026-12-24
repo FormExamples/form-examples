@@ -17,8 +17,8 @@ export function createDefaultRequest(): LumbarPunctureRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: ''
     },

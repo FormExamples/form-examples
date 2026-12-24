@@ -42,8 +42,8 @@ function abcdeAllNormal(d: AssessmentData) {
 function completeStable(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientIdentification = {
-    patientLastName: 'TAYLOR',
-    patientFirstName: 'James',
+    patientFamilyName: 'TAYLOR',
+    patientGivenName: 'James',
     dateOfBirth: '1980-07-19',
     sex: 'male',
     patientContactInformation: '+44 20 7946 0010',
@@ -122,8 +122,8 @@ function completeStable(): AssessmentData {
 function completeCritical(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientIdentification = {
-    patientLastName: 'PATEL',
-    patientFirstName: 'Priya',
+    patientFamilyName: 'PATEL',
+    patientGivenName: 'Priya',
     dateOfBirth: '1989-11-02',
     sex: 'female',
     patientContactInformation: '+44 20 7946 0020',
@@ -234,8 +234,8 @@ function completeCritical(): AssessmentData {
 function incompleteDraft(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientIdentification = {
-    patientLastName: 'JONES',
-    patientFirstName: 'Margaret',
+    patientFamilyName: 'JONES',
+    patientGivenName: 'Margaret',
     dateOfBirth: '1955-06-21',
     sex: 'female',
     patientContactInformation: '',
@@ -283,8 +283,8 @@ function incompleteDraft(): AssessmentData {
 function completeObstetric(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientIdentification = {
-    patientLastName: 'BROWN',
-    patientFirstName: 'Sarah',
+    patientFamilyName: 'BROWN',
+    patientGivenName: 'Sarah',
     dateOfBirth: '1991-01-30',
     sex: 'female',
     patientContactInformation: '+44 20 7946 0040',

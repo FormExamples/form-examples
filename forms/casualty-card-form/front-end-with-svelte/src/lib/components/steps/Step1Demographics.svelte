@@ -10,8 +10,8 @@
 
 <Fieldset title="Patient Demographics" description="Patient identification and contact details">
   <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
-    <TextInput label="First Name" name="firstName" bind:value={d.firstName} required />
-    <TextInput label="Last Name" name="lastName" bind:value={d.lastName} required />
+    <TextInput label="Given Name" name="givenName" bind:value={d.givenName} required />
+    <TextInput label="Family Name" name="familyName" bind:value={d.familyName} required />
   </div>
   <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
     <TextInput

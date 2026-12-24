@@ -169,8 +169,8 @@ class AssessmentStore {
     if (!this.data.clinician.clinicianName) e['step-1-clinician-name'] = 'Enter the clinician name';
     if (!this.data.clinician.assessmentDate)
       e['step-1-assessment-date'] = 'Enter the assessment date';
-    if (!this.data.patient.firstName) e['step-2-first-name'] = 'Enter the patient first name';
-    if (!this.data.patient.lastName) e['step-2-last-name'] = 'Enter the patient last name';
+    if (!this.data.patient.givenName) e['step-2-given-name'] = 'Enter the patient given name';
+    if (!this.data.patient.familyName) e['step-2-family-name'] = 'Enter the patient family name';
     if (!this.data.surgery.plannedProcedure)
       e['step-2-planned-procedure'] = 'Enter the planned procedure';
     if (!this.data.surgery.surgicalSeverity)

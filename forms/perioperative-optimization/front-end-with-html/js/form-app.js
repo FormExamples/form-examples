@@ -548,8 +548,8 @@ function renderStep2() {
     description: 'Who the patient is and what they are listed for. The planned surgery date drives every domain gate.'
   });
   card.appendChild(grid('two-col', [
-    textInput({ label: 'First name', section: 'patient', field: 'firstName', required: true }),
-    textInput({ label: 'Last name', section: 'patient', field: 'lastName', required: true })
+    textInput({ label: 'Given name', section: 'patient', field: 'givenName', required: true }),
+    textInput({ label: 'Family name', section: 'patient', field: 'familyName', required: true })
   ]));
   card.appendChild(grid('three-col', [
     textInput({ label: 'Date of birth', section: 'patient', field: 'birthDate', type: 'date' }),
@@ -1362,7 +1362,7 @@ function renderReport() {
     <h2>Perioperative Optimization Report</h2>
     <p class="muted">
       Generated ${esc(new Date(r.timestamp).toLocaleString())} ·
-      ${esc(`${state.patient.firstName} ${state.patient.lastName}`.trim() || 'Patient not named')} ·
+      ${esc(`${state.patient.givenName} ${state.patient.familyName}`.trim() || 'Patient not named')} ·
       ${esc(state.procedure.plannedProcedure || 'Procedure not stated')} ·
       Assessed by ${esc(state.assessment.clinicianName || '—')}
     </p>

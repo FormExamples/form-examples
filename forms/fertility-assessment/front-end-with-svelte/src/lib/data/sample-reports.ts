@@ -27,12 +27,12 @@ function lowConcern(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    patientFirstName: 'Emma',
-    patientLastName: 'Adams',
+    patientGivenName: 'Emma',
+    patientFamilyName: 'Adams',
     patientDateOfBirth: '1996-04-12',
     patientSex: 'female',
-    partnerFirstName: 'Tom',
-    partnerLastName: 'Adams',
+    partnerGivenName: 'Tom',
+    partnerFamilyName: 'Adams',
     partnerDateOfBirth: '1994-02-20',
     partnerSex: 'male',
     relationshipDuration: 4
@@ -117,12 +117,12 @@ function moderateConcern(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    patientFirstName: 'Sophie',
-    patientLastName: 'Brennan',
+    patientGivenName: 'Sophie',
+    patientFamilyName: 'Brennan',
     patientDateOfBirth: '1991-11-30',
     patientSex: 'female',
-    partnerFirstName: 'James',
-    partnerLastName: 'Brennan',
+    partnerGivenName: 'James',
+    partnerFamilyName: 'Brennan',
     partnerDateOfBirth: '1990-06-15',
     partnerSex: 'male',
     relationshipDuration: 6
@@ -209,12 +209,12 @@ function highConcernAge(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    patientFirstName: 'Rachel',
-    patientLastName: 'Clarke',
+    patientGivenName: 'Rachel',
+    patientFamilyName: 'Clarke',
     patientDateOfBirth: '1984-01-22',
     patientSex: 'female',
-    partnerFirstName: 'Mark',
-    partnerLastName: 'Clarke',
+    partnerGivenName: 'Mark',
+    partnerFamilyName: 'Clarke',
     partnerDateOfBirth: '1982-09-03',
     partnerSex: 'male',
     relationshipDuration: 9
@@ -298,12 +298,12 @@ function highConcernMaleFactor(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    patientFirstName: 'Laura',
-    patientLastName: 'Davies',
+    patientGivenName: 'Laura',
+    patientFamilyName: 'Davies',
     patientDateOfBirth: '1992-07-08',
     patientSex: 'female',
-    partnerFirstName: 'Owen',
-    partnerLastName: 'Davies',
+    partnerGivenName: 'Owen',
+    partnerFamilyName: 'Davies',
     partnerDateOfBirth: '1990-12-01',
     partnerSex: 'male',
     relationshipDuration: 5

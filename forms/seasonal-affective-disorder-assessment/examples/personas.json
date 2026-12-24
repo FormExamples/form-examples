@@ -13,8 +13,8 @@
       "description": "Low seasonality (SPAQ 6) and minimal depressive symptoms (PHQ-9 0), no risk: combined severity no-sad.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "latitude": "",
@@ -224,8 +224,8 @@
       "description": "High seasonality (SPAQ 12, sad-likely) with moderate depression (PHQ-9 12), no suicidality: combined severity moderate.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "latitude": "",
@@ -442,8 +442,8 @@
       "description": "Marked seasonality (SPAQ 18) with severe depression (PHQ-9 22) and active suicidal ideation: combined severity critical — urgent risk management.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "latitude": "",
@@ -678,8 +678,8 @@
       "description": "Worked by hand at the published cut-offs: GSS 2+2+2+1+2+2 = 11 (11 or more) and PHQ-9 2+2+1+1+1+1+1+1+0 = 10 (10-14, moderate). SAD likely with moderate depression: combined severity moderate.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "latitude": "",
@@ -896,8 +896,8 @@
       "description": "Partly answered: PHQ-9 item 5 is blank and the other eight total 8, so the published rule gives 8 / 8 x 9 = 9 (mild). GSS 6. Every risk question is answered no.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "latitude": "",
@@ -1108,8 +1108,8 @@
       "description": "Partly answered: PHQ-9 item 9 and the suicidal ideation question are blank and everything else is 0 or no. \"No SAD\" is withheld and the high-priority flag asks for the missing answers.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "latitude": "",

@@ -150,8 +150,8 @@ message UnitedKingdomBirthRegistration {
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
   string patient_id = 5;  // UUID — uuid
   string clinician_id = 6;  // UUID — uuid
-  string child_forenames = 7;  // TEXT
-  string child_surname = 8;  // TEXT
+  string child_given_name = 7;  // TEXT
+  string child_family_name = 8;  // TEXT
   UnitedKingdomBirthRegistrationSexEnum sex = 9;  // VARCHAR(20)
   string date_of_birth = 10;  // DATE — iso 8601 date
   string time_of_birth = 11;  // TIME — iso 8601 time

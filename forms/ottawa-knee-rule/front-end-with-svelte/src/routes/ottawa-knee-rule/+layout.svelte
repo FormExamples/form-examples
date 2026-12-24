@@ -44,7 +44,7 @@
         <a href="/ottawa-knee-rule/{plural}" class={navClass(`/${plural}`)}>Dashboard</a>
         <PickerBar
           class="ml-2"
-          labels={{
+          messages={{
             search: 'Search',
             searchInput: 'Search terms',
             searchSubmit: 'Search',

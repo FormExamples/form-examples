@@ -141,7 +141,7 @@ export function buildPdfDocument(
       sectionHeader('Patient'),
       {
         ul: [
-          `Name: ${data.patientName || 'N/A'}`,
+          `Name: ${`${data.patientGivenName} ${data.patientFamilyName}`.trim() || 'N/A'}`,
           `NHS number: ${data.patientNhsNumber || 'N/A'}`,
           `Date of birth: ${data.patientBirthDate || 'N/A'}`
         ],

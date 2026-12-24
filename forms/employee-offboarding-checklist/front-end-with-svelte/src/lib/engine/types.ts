@@ -17,8 +17,8 @@ export type ReasonForLeaving =
   | '';
 
 export interface EmployeeDetails {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   employeeId: string;
   email: string;
   jobTitle: string;

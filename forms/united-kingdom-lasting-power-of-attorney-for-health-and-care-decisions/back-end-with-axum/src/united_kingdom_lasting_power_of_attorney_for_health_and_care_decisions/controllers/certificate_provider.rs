@@ -11,7 +11,7 @@ use crate::support::validation::{TEXT_MAX, unprocessable};
 #[serde(rename_all = "camelCase")]
 pub struct Params {
     pub title: String,
-    pub given_names: String,
+    pub given_name: String,
     pub family_name: String,
     #[validate(length(max = TEXT_MAX))]
     pub email: String,
@@ -37,7 +37,7 @@ impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO certificate_providers (title, given_names, family_name, email, \
+            "INSERT INTO certificate_providers (title, given_name, family_name, email, \
             phone, postal_address_as_full_text, country_as_iso_3166_1_alpha_2, postcode, \
             route, profession, profession_registration_number, years_known_donor, \
             relationship_to_donor, declared_not_family, declared_not_employee, \
@@ -45,7 +45,7 @@ impl Params {
             $12, $13, $14, $15, $16) RETURNING *",
         )
         .bind(&self.title)
-        .bind(&self.given_names)
+        .bind(&self.given_name)
         .bind(&self.family_name)
         .bind(&self.email)
         .bind(&self.phone)
@@ -67,7 +67,7 @@ impl Params {
     /// Update the row with this id, if there is one.
     async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
-            "UPDATE certificate_providers SET title = $2, given_names = $3, family_name = \
+            "UPDATE certificate_providers SET title = $2, given_name = $3, family_name = \
             $4, email = $5, phone = $6, postal_address_as_full_text = $7, \
             country_as_iso_3166_1_alpha_2 = $8, postcode = $9, route = $10, profession = \
             $11, profession_registration_number = $12, years_known_donor = $13, \
@@ -77,7 +77,7 @@ impl Params {
         )
         .bind(id)
         .bind(&self.title)
-        .bind(&self.given_names)
+        .bind(&self.given_name)
         .bind(&self.family_name)
         .bind(&self.email)
         .bind(&self.phone)

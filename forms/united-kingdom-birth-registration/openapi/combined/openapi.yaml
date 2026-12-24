@@ -1669,10 +1669,14 @@ components:
           type: string
           format: date-time
           description: Timestamp when the record was updated most-recently.
-        name:
+        givenName:
           type: string
           maxLength: 255
-          description: Full name of the child.
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
         birthDate:
           type: string
           format: date
@@ -1747,7 +1751,8 @@ components:
       required:
       - createdAt
       - updatedAt
-      - name
+      - givenName
+      - familyName
       - birthDate
       - sex
       - allergiesSummary
@@ -1807,10 +1812,10 @@ components:
           format: uuid
           description: Foreign key to the registrar or staff member handling the application (restrict
             delete); optional.
-        childForenames:
+        childGivenName:
           type: string
           description: Forename(s) the parents wish to register for the child.
-        childSurname:
+        childFamilyName:
           type: string
           description: Surname to be registered for the child.
         sex:
@@ -2070,8 +2075,8 @@ components:
       - createdAt
       - updatedAt
       - patientId
-      - childForenames
-      - childSurname
+      - childGivenName
+      - childFamilyName
       - sex
       - placeOfBirthType
       - placeOfBirth

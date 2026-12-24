@@ -63,8 +63,8 @@ export type ActionsStatus = 'planned' | 'in-progress' | 'completed' | 'overdue' 
 export type FinalStatus = 'open' | 'under-review' | 'closed' | '';
 
 export interface Demographics {
-  reporterFirstName: string;
-  reporterLastName: string;
+  reporterGivenName: string;
+  reporterFamilyName: string;
   reporterRole: ReporterRole;
   reporterDepartment: string;
   reporterContactPhone: string;
@@ -91,8 +91,8 @@ export interface IncidentDetails {
 
 export interface PatientInvolvement {
   patientInvolved: YesNo;
-  patientFirstName: string;
-  patientLastName: string;
+  patientGivenName: string;
+  patientFamilyName: string;
   patientNhsNumber: string;
   patientDateOfBirth: string;
   patientSex: Sex;

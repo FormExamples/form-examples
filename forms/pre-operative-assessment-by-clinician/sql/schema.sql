@@ -84,7 +84,8 @@ CREATE TABLE pre_operative_assessment_by_clinician.patient (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     deleted_at TIMESTAMPTZ DEFAULT NULL,
 
-    name VARCHAR(255) NOT NULL,
+    given_name VARCHAR(255) NOT NULL DEFAULT '',
+    family_name VARCHAR(255) NOT NULL,
     birth_date DATE NOT NULL,
     email TEXT,
     phone TEXT,
@@ -115,8 +116,10 @@ COMMENT ON COLUMN pre_operative_assessment_by_clinician.patient.updated_at IS
     'Timestamp when the record was updated most-recently.';
 COMMENT ON COLUMN pre_operative_assessment_by_clinician.patient.deleted_at IS
     'Timestamp when the record was deleted a.k.a. soft-removed.';
-COMMENT ON COLUMN pre_operative_assessment_by_clinician.patient.name IS
-    'Name.';
+COMMENT ON COLUMN pre_operative_assessment_by_clinician.patient.given_name IS
+    'Given name or names. Blank if not recorded, or if the person has only one name.';
+COMMENT ON COLUMN pre_operative_assessment_by_clinician.patient.family_name IS
+    'Family name, or the whole name if the person has only one name.';
 COMMENT ON COLUMN pre_operative_assessment_by_clinician.patient.birth_date IS
     'Birth date.';
 COMMENT ON COLUMN pre_operative_assessment_by_clinician.patient.email IS
@@ -145,7 +148,7 @@ COMMENT ON COLUMN pre_operative_assessment_by_clinician.patient.vo2_max IS
 CREATE INDEX patient_index_gto
     ON pre_operative_assessment_by_clinician.patient
     USING GIN ((
-        name
+        given_name || ' ' || family_name
     ) gin_trgm_ops);
 
 COMMENT ON COLUMN pre_operative_assessment_by_clinician.patient.weight_as_kg IS

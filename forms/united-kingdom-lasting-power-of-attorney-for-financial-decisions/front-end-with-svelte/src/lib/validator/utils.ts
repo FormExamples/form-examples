@@ -40,7 +40,7 @@ export function personEquals(a: Person, b: Person): boolean {
   if (a.id && b.id && a.id === b.id) return true;
   if (!a.dateOfBirth || !b.dateOfBirth) return false;
   if (a.dateOfBirth !== b.dateOfBirth) return false;
-  return namesEqual(a.firstNames, b.firstNames) && namesEqual(a.lastName, b.lastName);
+  return namesEqual(a.givenName, b.givenName) && namesEqual(a.familyName, b.familyName);
 }
 
 // Is the person identifiable by any of the populated fields? Used to
@@ -48,8 +48,8 @@ export function personEquals(a: Person, b: Person): boolean {
 export function personIsPopulated(p: Person | null | undefined): boolean {
   if (!p) return false;
   return (
-    !!p.firstNames.trim() ||
-    !!p.lastName.trim() ||
+    !!p.givenName.trim() ||
+    !!p.familyName.trim() ||
     !!p.dateOfBirth ||
     !!p.email ||
     !!p.address.addressLine1.trim()

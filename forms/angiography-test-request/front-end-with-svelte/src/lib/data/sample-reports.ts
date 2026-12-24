@@ -42,8 +42,8 @@ function routinePAD(): RequestData {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Amara',
-    lastName: 'Okafor',
+    givenName: 'Amara',
+    familyName: 'Okafor',
     dateOfBirth: '1962-03-18',
     nhsNumber: '401 234 5678',
     bodyMassIndex: 27.4
@@ -79,8 +79,8 @@ function aneurysmContrastAllergy(): RequestData {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Sofia',
-    lastName: 'Bianchi',
+    givenName: 'Sofia',
+    familyName: 'Bianchi',
     dateOfBirth: '1951-11-02',
     nhsNumber: '402 345 6789',
     bodyMassIndex: 29.1
@@ -116,8 +116,8 @@ function renalImpairmentMetformin(): RequestData {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Petra',
-    lastName: 'Novak',
+    givenName: 'Petra',
+    familyName: 'Novak',
     dateOfBirth: '1948-07-21',
     nhsNumber: '403 456 7890',
     bodyMassIndex: 31.6
@@ -159,8 +159,8 @@ function emergencyGiBleed(): RequestData {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Layla',
-    lastName: 'Hassan',
+    givenName: 'Layla',
+    familyName: 'Hassan',
     dateOfBirth: '1957-09-09',
     nhsNumber: '404 567 8901',
     bodyMassIndex: 24.8

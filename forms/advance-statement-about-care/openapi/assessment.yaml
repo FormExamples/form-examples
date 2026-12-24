@@ -322,10 +322,14 @@ components:
             - reviewed
             - urgent
           description: Lifecycle status of this row.
-        full_name:
+        given_name:
           type: string
           maxLength: 255
-          description: Full name.
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        family_name:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
         address:
           type: string
           description: Address.
@@ -588,7 +592,8 @@ components:
         - updated_at
         - patient_id
         - status
-        - full_name
+        - given_name
+        - family_name
         - address
         - postcode
         - nhs_number

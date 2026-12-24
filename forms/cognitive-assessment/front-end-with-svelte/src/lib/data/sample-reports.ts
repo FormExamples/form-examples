@@ -71,8 +71,8 @@ function normalCognition(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dateOfBirth: '1955-04-12',
     sex: 'male',
     educationLevel: 'university',
@@ -107,8 +107,8 @@ function mildImpairment(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1948-09-30',
     sex: 'female',
     educationLevel: 'secondary',
@@ -145,8 +145,8 @@ function moderateImpairment(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1941-01-22',
     sex: 'female',
     educationLevel: 'primary',
@@ -182,8 +182,8 @@ function severeImpairment(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1938-11-03',
     sex: 'male',
     educationLevel: 'secondary',

@@ -11,8 +11,8 @@ export type YesNo = 'yes' | 'no' | '';
 export type RiskLevel = 'low' | 'moderate' | 'high' | '';
 
 export interface MaternalDemographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   ageAtBooking: number | null;
   ethnicity: string;

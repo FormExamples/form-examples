@@ -15,8 +15,8 @@ export type OralHygieneIndex = 'good' | 'fair' | 'poor' | '';
 export type AllergySeverity = 'mild' | 'moderate' | 'anaphylaxis' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   emergencyContactName: string;

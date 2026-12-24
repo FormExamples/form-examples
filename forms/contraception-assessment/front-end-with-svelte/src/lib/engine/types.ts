@@ -39,8 +39,8 @@ export type ContraceptiveMethod =
   | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
 }

@@ -43,7 +43,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `pre-operative-assessment-${d.patient.lastName || id}.pdf`;
+        a.download = `pre-operative-assessment-${d.patient.familyName || id}.pdf`;
         a.click();
         URL.revokeObjectURL(url);
       } else {
@@ -94,7 +94,7 @@
         </section>
         <section>
           <h3>Patient</h3>
-          <p>{d.patient.firstName} {d.patient.lastName}</p>
+          <p>{d.patient.givenName} {d.patient.familyName}</p>
           <p class="subtle">NHS {d.patient.nhsNumber} — DOB {d.patient.dateOfBirth}</p>
           <p class="subtle">
             Weight {d.patient.weightKg ?? '—'} kg · Height {d.patient.heightCm ?? '—'} cm

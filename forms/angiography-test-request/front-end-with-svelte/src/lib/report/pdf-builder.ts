@@ -111,7 +111,7 @@ export function buildPdfDocument(data: RequestData, result: GradingResult): TDoc
           widths: ['*', '*'],
           body: [
             [
-              field('Name', `${data.patient.firstName} ${data.patient.lastName}`),
+              field('Name', `${data.patient.givenName} ${data.patient.familyName}`),
               field('DOB', `${data.patient.dateOfBirth}${age ? ` (Age ${age})` : ''}`)
             ],
             [

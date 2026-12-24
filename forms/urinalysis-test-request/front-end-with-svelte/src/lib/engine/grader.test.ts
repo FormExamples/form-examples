@@ -10,8 +10,8 @@ function createRoutineRequest(): UrinalysisRequest {
   r.clinician.clinicianName = 'Dr H Iqbal';
   r.clinician.clinicianRole = 'gp';
   r.clinician.referralDate = '2026-05-04';
-  r.patient.firstName = 'Amara';
-  r.patient.lastName = 'Okafor';
+  r.patient.givenName = 'Amara';
+  r.patient.familyName = 'Okafor';
   r.patient.dateOfBirth = '1979-02-11';
   r.patient.nhsNumber = '401 234 5678';
   r.tests.dipstick = true;

@@ -7,8 +7,8 @@ import type { StatementData } from './types';
 function createEmptyStatement(): StatementData {
   return {
     personalInformation: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: '',
       address: '',
@@ -98,8 +98,8 @@ function createEmptyStatement(): StatementData {
 function createCompleteStatement(): StatementData {
   return {
     personalInformation: {
-      firstName: 'Jane',
-      lastName: 'Smith',
+      givenName: 'Jane',
+      familyName: 'Smith',
       dateOfBirth: '1950-03-15',
       nhsNumber: '943 476 5919',
       address: '42 Oak Lane, London',
@@ -220,8 +220,8 @@ describe('Completeness Grading Engine', () => {
 
   it('returns partial for a statement with some sections filled', () => {
     const data = createEmptyStatement();
-    data.personalInformation.firstName = 'Jane';
-    data.personalInformation.lastName = 'Smith';
+    data.personalInformation.givenName = 'Jane';
+    data.personalInformation.familyName = 'Smith';
     data.personalInformation.dateOfBirth = '1950-03-15';
     data.personalInformation.address = '42 Oak Lane';
 

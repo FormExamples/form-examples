@@ -3,8 +3,8 @@
 // ──────────────────────────────────────────────
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: 'male' | 'female' | 'other' | '';
 }

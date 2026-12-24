@@ -8,8 +8,8 @@
       "description": "Experienced paramedic, expert across every competency domain, all checks passed and no rules fired — fit for duty, expert competency, low risk.",
       "state": {
         "demographics": {
-          "firstName": "Daniel",
-          "lastName": "Whitfield",
+          "givenName": "Daniel",
+          "familyName": "Whitfield",
           "dateOfBirth": "1986-02-11",
           "sex": "male",
           "weight": 82,
@@ -174,8 +174,8 @@
       "description": "Competent EMT with developing cardiovascular fitness and a low VO2 max (grade-2 findings) — fit with restrictions, developing competency, moderate risk.",
       "state": {
         "demographics": {
-          "firstName": "Chloe",
-          "lastName": "Adeyemi",
+          "givenName": "Chloe",
+          "familyName": "Adeyemi",
           "dateOfBirth": "1994-08-25",
           "sex": "female",
           "weight": 74,
@@ -366,8 +366,8 @@
       "description": "Community responder with clinical skills intact but a positive substance-misuse screen (grade-4 finding) plus poor sleep, high burnout and developing psychological readiness — permanently unfit, developing overall competency, critical risk.",
       "state": {
         "demographics": {
-          "firstName": "Mark",
-          "lastName": "Donnelly",
+          "givenName": "Mark",
+          "familyName": "Donnelly",
           "dateOfBirth": "1979-12-04",
           "sex": "male",
           "weight": 95,
@@ -618,8 +618,8 @@
       "description": "Same responder with airway management and the vision test not assessed: \"fit for duty\", \"low risk\" and the clinical level are withheld.",
       "state": {
         "demographics": {
-          "firstName": "Daniel",
-          "lastName": "Whitfield",
+          "givenName": "Daniel",
+          "familyName": "Whitfield",
           "dateOfBirth": "1986-02-11",
           "sex": "male",
           "weight": 82,

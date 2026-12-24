@@ -34,7 +34,7 @@
   let pdfError = $state('');
 
   const patientName = $derived(
-    [data.patient.firstName, data.patient.lastName].filter(Boolean).join(' ')
+    [data.patient.givenName, data.patient.familyName].filter(Boolean).join(' ')
   );
 
   async function downloadPDF() {

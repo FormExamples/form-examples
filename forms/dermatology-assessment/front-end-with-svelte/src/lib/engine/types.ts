@@ -38,8 +38,8 @@ export type SunExposure = 'minimal' | 'moderate' | 'frequent' | 'excessive' | ''
 export type TanningHistory = 'never' | 'occasional' | 'regular-outdoor' | 'tanning-bed' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   skinType: FitzpatrickType;

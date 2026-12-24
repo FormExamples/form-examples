@@ -78,6 +78,8 @@ The source of truth for engine behaviour is `forms/<slug>/spec/index.md`. Each f
 - **Both front ends** — `bin/test-engine-parity` grades every persona, the blank form
   and generated answers in both engines, and compares scores, bands, rule IDs and
   flags. `etc/engine-parity-baseline.tsv` lists the exceptions, which may only shrink.
+- **How much is covered** — `bin/test-engine-coverage` measures the lines of both
+  engines that the personas run. No form may fall below its recorded figure.
 - **Blank forms** — `bin/test-blank-assessment` fails a form that reassures when
   nothing is answered ([`spec/incomplete-assessment/`](../spec/incomplete-assessment/index.md)).
 - **Values the database accepts** — `bin/test-engine-sql-values` compares every result

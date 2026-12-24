@@ -10,8 +10,8 @@ function createCompetentTrainee(): AssessmentData {
   const d = createDefaultAssessment();
   d.traineeDetails = {
     ...d.traineeDetails,
-    firstName: 'Sam',
-    lastName: 'Taylor',
+    givenName: 'Sam',
+    familyName: 'Taylor',
     role: 'workplace-first-aider',
     sessionDate: '2026-06-01',
     examinerName: 'Bennett, Claire'

@@ -55,7 +55,7 @@ message HsctHlaTypingRequest {
   string copy_of_report_to = 16;  // VARCHAR(255) — max 255 chars
   string report_email = 17;  // TEXT
   string recipient_family_name = 18;  // VARCHAR(255) — max 255 chars
-  string recipient_given_names = 19;  // VARCHAR(255) — max 255 chars
+  string recipient_given_name = 19;  // VARCHAR(255) — max 255 chars
   string recipient_medical_record_number = 20;  // VARCHAR(40) — max 40 chars
   string recipient_birth_date = 21;  // DATE — iso 8601 date
   string relationship_to_recipient = 22;  // VARCHAR(100) — max 100 chars

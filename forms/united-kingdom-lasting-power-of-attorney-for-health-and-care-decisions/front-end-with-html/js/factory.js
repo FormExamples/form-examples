@@ -2,7 +2,7 @@
 
 function emptyDonor() {
   return {
-    title: '', givenNames: '', familyName: '', otherNamesUsed: '',
+    title: '', givenName: '', familyName: '', otherNamesUsed: '',
     birthDate: '', email: '', phone: '',
     postalAddressAsFullText: '', countryAsIso31661Alpha2: '', postcode: '',
     unitedKingdomNhsNumber: '', jurisdiction: '', preferredLanguage: '',
@@ -12,7 +12,7 @@ function emptyDonor() {
 
 function emptyAttorney() {
   return {
-    title: '', givenNames: '', familyName: '', birthDate: '',
+    title: '', givenName: '', familyName: '', birthDate: '',
     email: '', phone: '',
     postalAddressAsFullText: '', countryAsIso31661Alpha2: '', postcode: '',
     relationshipToDonor: '', isBankrupt: '', capacityDeclared: '',
@@ -25,7 +25,7 @@ function emptyReplacementAttorney() {
 
 function emptyCertificateProvider() {
   return {
-    title: '', givenNames: '', familyName: '',
+    title: '', givenName: '', familyName: '',
     email: '', phone: '',
     postalAddressAsFullText: '', countryAsIso31661Alpha2: '', postcode: '',
     route: '', profession: '', professionRegistrationNumber: '',
@@ -36,7 +36,7 @@ function emptyCertificateProvider() {
 
 function emptyPersonToNotify() {
   return {
-    title: '', givenNames: '', familyName: '',
+    title: '', givenName: '', familyName: '',
     email: '', phone: '',
     postalAddressAsFullText: '', countryAsIso31661Alpha2: '', postcode: '',
     relationshipToDonor: '',

@@ -19,16 +19,16 @@ export const validationRules: ValidationRule[] = [
   {
     id: 'NG27-M-001',
     category: 'Patient Details',
-    description: 'Patient first name recorded.',
+    description: 'Patient given name recorded.',
     mandatory: true,
-    evaluate: (d: AssessmentData) => nonEmpty(d.patientDetails.firstName)
+    evaluate: (d: AssessmentData) => nonEmpty(d.patientDetails.givenName)
   },
   {
     id: 'NG27-M-002',
     category: 'Patient Details',
-    description: 'Patient last name recorded.',
+    description: 'Patient family name recorded.',
     mandatory: true,
-    evaluate: (d: AssessmentData) => nonEmpty(d.patientDetails.lastName)
+    evaluate: (d: AssessmentData) => nonEmpty(d.patientDetails.familyName)
   },
   {
     id: 'NG27-M-003',

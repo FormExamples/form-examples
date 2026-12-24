@@ -12,7 +12,8 @@ use crate::support::validation::{TEXT_MAX, plausible_date, unprocessable};
 pub struct Params {
     pub patient_id: Uuid,
     pub status: String,
-    pub full_name: String,
+    pub given_name: String,
+    pub family_name: String,
     #[validate(length(max = TEXT_MAX))]
     pub address: String,
     pub postcode: String,
@@ -140,9 +141,9 @@ impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO assessments (patient_id, status, full_name, address, postcode, \
-            date_of_birth, nhs_number, phone, email, gp_name, gp_practice, \
-            reason_for_statement, current_health_status, current_diagnoses, \
+            "INSERT INTO assessments (patient_id, status, given_name, family_name, \
+            address, postcode, date_of_birth, nhs_number, phone, email, gp_name, \
+            gp_practice, reason_for_statement, current_health_status, current_diagnoses, \
             has_discussed_with_family, has_discussed_with_clinician, discussion_details, \
             personal_values, quality_of_life_priorities, religious_beliefs, \
             spiritual_needs, cultural_considerations, fears_and_concerns, \
@@ -170,11 +171,12 @@ impl Params {
             $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40, \
             $41, $42, $43, $44, $45, $46, $47, $48, $49, $50, $51, $52, $53, $54, $55, \
             $56, $57, $58, $59, $60, $61, $62, $63, $64, $65, $66, $67, $68, $69, $70, \
-            $71, $72, $73, $74) RETURNING *",
+            $71, $72, $73, $74, $75) RETURNING *",
         )
         .bind(self.patient_id)
         .bind(&self.status)
-        .bind(&self.full_name)
+        .bind(&self.given_name)
+        .bind(&self.family_name)
         .bind(&self.address)
         .bind(&self.postcode)
         .bind(self.date_of_birth)
@@ -253,43 +255,44 @@ impl Params {
     /// Update the row with this id, if there is one.
     async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
-            "UPDATE assessments SET patient_id = $2, status = $3, full_name = $4, address \
-            = $5, postcode = $6, date_of_birth = $7, nhs_number = $8, phone = $9, email \
-            = $10, gp_name = $11, gp_practice = $12, reason_for_statement = $13, \
-            current_health_status = $14, current_diagnoses = $15, \
-            has_discussed_with_family = $16, has_discussed_with_clinician = $17, \
-            discussion_details = $18, personal_values = $19, quality_of_life_priorities \
-            = $20, religious_beliefs = $21, spiritual_needs = $22, \
-            cultural_considerations = $23, fears_and_concerns = $24, \
-            things_that_matter_most = $25, preferred_place_of_care = $26, \
-            preferred_place_of_death = $27, daily_routine_preferences = $28, \
-            personal_care_preferences = $29, food_and_drink_preferences = $30, \
-            sleep_preferences = $31, clothing_preferences = $32, environment_preferences \
-            = $33, pet_care_wishes = $34, pain_management_preferences = $35, \
-            attitude_to_hospital_admission = $36, attitude_to_intensive_care = $37, \
-            attitude_to_artificial_nutrition = $38, attitude_to_artificial_hydration = \
-            $39, medication_preferences = $40, complementary_therapy_preferences = $41, \
-            other_treatment_wishes = $42, preferred_language = $43, communication_aids = \
-            $44, how_to_share_information = $45, who_to_involve_in_decisions = $46, \
-            information_sharing_restrictions = $47, preferred_communication_style = $48, \
-            primary_contact_name = $49, primary_contact_relationship = $50, \
-            primary_contact_phone = $51, primary_contact_email = $52, \
-            secondary_contact_name = $53, secondary_contact_relationship = $54, \
-            secondary_contact_phone = $55, people_who_should_visit = $56, \
-            people_who_should_not_visit = $57, support_network_details = $58, \
-            financial_arrangements = $59, property_arrangements = $60, insurance_details \
-            = $61, will_location = $62, has_lasting_power_of_attorney = $63, lpa_details \
-            = $64, funeral_wishes = $65, burial_or_cremation = $66, \
-            other_practical_matters = $67, maker_signature_obtained = $68, \
-            maker_signature_date = $69, witness_name = $70, witness_address = $71, \
-            witness_signature_obtained = $72, witness_signature_date = $73, review_date \
-            = $74, review_notes = $75, updated_at = now() WHERE id = $1 AND deleted_at \
+            "UPDATE assessments SET patient_id = $2, status = $3, given_name = $4, \
+            family_name = $5, address = $6, postcode = $7, date_of_birth = $8, \
+            nhs_number = $9, phone = $10, email = $11, gp_name = $12, gp_practice = $13, \
+            reason_for_statement = $14, current_health_status = $15, current_diagnoses = \
+            $16, has_discussed_with_family = $17, has_discussed_with_clinician = $18, \
+            discussion_details = $19, personal_values = $20, quality_of_life_priorities \
+            = $21, religious_beliefs = $22, spiritual_needs = $23, \
+            cultural_considerations = $24, fears_and_concerns = $25, \
+            things_that_matter_most = $26, preferred_place_of_care = $27, \
+            preferred_place_of_death = $28, daily_routine_preferences = $29, \
+            personal_care_preferences = $30, food_and_drink_preferences = $31, \
+            sleep_preferences = $32, clothing_preferences = $33, environment_preferences \
+            = $34, pet_care_wishes = $35, pain_management_preferences = $36, \
+            attitude_to_hospital_admission = $37, attitude_to_intensive_care = $38, \
+            attitude_to_artificial_nutrition = $39, attitude_to_artificial_hydration = \
+            $40, medication_preferences = $41, complementary_therapy_preferences = $42, \
+            other_treatment_wishes = $43, preferred_language = $44, communication_aids = \
+            $45, how_to_share_information = $46, who_to_involve_in_decisions = $47, \
+            information_sharing_restrictions = $48, preferred_communication_style = $49, \
+            primary_contact_name = $50, primary_contact_relationship = $51, \
+            primary_contact_phone = $52, primary_contact_email = $53, \
+            secondary_contact_name = $54, secondary_contact_relationship = $55, \
+            secondary_contact_phone = $56, people_who_should_visit = $57, \
+            people_who_should_not_visit = $58, support_network_details = $59, \
+            financial_arrangements = $60, property_arrangements = $61, insurance_details \
+            = $62, will_location = $63, has_lasting_power_of_attorney = $64, lpa_details \
+            = $65, funeral_wishes = $66, burial_or_cremation = $67, \
+            other_practical_matters = $68, maker_signature_obtained = $69, \
+            maker_signature_date = $70, witness_name = $71, witness_address = $72, \
+            witness_signature_obtained = $73, witness_signature_date = $74, review_date \
+            = $75, review_notes = $76, updated_at = now() WHERE id = $1 AND deleted_at \
             IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.patient_id)
         .bind(&self.status)
-        .bind(&self.full_name)
+        .bind(&self.given_name)
+        .bind(&self.family_name)
         .bind(&self.address)
         .bind(&self.postcode)
         .bind(self.date_of_birth)

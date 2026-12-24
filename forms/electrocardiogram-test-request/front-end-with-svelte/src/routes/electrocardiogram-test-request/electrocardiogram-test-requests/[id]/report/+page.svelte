@@ -27,7 +27,7 @@
   const id = $derived(page.params.id ?? 'new');
   const data = $derived(request.data);
   const result = $derived(request.result);
-  const patientName = $derived(`${data.patient.firstName} ${data.patient.lastName}`.trim());
+  const patientName = $derived(`${data.patient.givenName} ${data.patient.familyName}`.trim());
 
   $effect(() => {
     if (!request.result) {

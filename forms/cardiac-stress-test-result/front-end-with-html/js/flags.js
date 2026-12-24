@@ -1,4 +1,4 @@
-import { hasAnyAbnormalFinding, hasCriticalResult, hasExertionalHypotension, hasHighRiskDukeScore, missingForConclusion } from './rules.js';
+import { hasAnyAbnormalFinding, hasCriticalResult, hasExertionalHypotension, hasHighRiskDukeScore, isPositiveByDukeScoreOnly, missingForConclusion } from './rules.js';
 
 // Safety-critical flag detection for the Cardiac Stress Test Result.
 //
@@ -60,6 +60,19 @@ function detectFlags(r) {
       description:
         'Induced ischaemia or chest pain requiring timely action is present.',
       suggestedAction: 'Ensure the referrer is alerted and a clear action plan is documented.'
+    });
+  }
+
+  // ─── abnormal-requiring-action (positive test with no finding to explain it) ───
+  if (isPositiveByDukeScoreOnly(r)) {
+    flags.push({
+      flagId: 'F-ABNORMAL-ACTION-002',
+      category: 'abnormal-requiring-action',
+      priority: 'medium',
+      description:
+        'The test is marked positive, but no ST change, chest pain, arrhythmia or hypotensive response is recorded.',
+      suggestedAction:
+        'Record the finding that made the test positive, or correct the conclusion. Until then the Duke score alone sets the severity.'
     });
   }
 

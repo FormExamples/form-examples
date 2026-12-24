@@ -90,8 +90,8 @@ function minimal(): AssessmentData {
   const d = answeredNo();
   d.demographics = {
     ...d.demographics,
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dateOfBirth: '1979-04-12',
     sex: 'male',
     weight: 80,
@@ -121,8 +121,8 @@ function mild(): AssessmentData {
   const d = answeredNo();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1968-09-30',
     sex: 'female',
     weight: 64,
@@ -161,8 +161,8 @@ function severe(): AssessmentData {
   const d = answeredNo();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1955-01-22',
     sex: 'female',
     weight: 58,
@@ -219,8 +219,8 @@ function verySevere(): AssessmentData {
   const d = answeredNo();
   d.demographics = {
     ...d.demographics,
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1950-11-03',
     sex: 'male',
     weight: 66,

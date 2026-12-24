@@ -46,7 +46,7 @@ pub struct Model {
     /// Recipient family name.
     pub recipient_family_name: String,
     /// Recipient given names.
-    pub recipient_given_names: String,
+    pub recipient_given_name: String,
     /// Recipient medical record number.
     pub recipient_medical_record_number: String,
     /// Recipient birth date.

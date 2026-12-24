@@ -363,10 +363,16 @@ function renderStep2() {
     title: 'Patient Identification',
     description: 'Identify the patient this response relates to.'
   });
-  card.appendChild(textInput({
-    label: 'Patient name', section: 'patient', field: 'patientName', required: true,
-    placeholder: 'e.g. Jane Smith'
-  }));
+  card.appendChild(grid('two-col', [
+    textInput({
+      label: 'Given name', section: 'patient', field: 'patientGivenName',
+      placeholder: 'e.g. Jane'
+    }),
+    textInput({
+      label: 'Family name', section: 'patient', field: 'patientFamilyName', required: true,
+      placeholder: 'e.g. Smith'
+    })
+  ]));
   card.appendChild(grid('two-col', [
     textInput({
       label: 'NHS number', section: 'patient', field: 'patientNhsNumber',
@@ -558,7 +564,7 @@ const TRACKED_FIELDS = [
   ['identification', 'respondingClinician'], ['identification', 'responseStatus'],
   ['identification', 'consultationType'], ['identification', 'respondedDate'],
   // 2 Patient
-  ['patient', 'patientName'], ['patient', 'patientNhsNumber'],
+  ['patient', 'patientGivenName'], ['patient', 'patientFamilyName'], ['patient', 'patientNhsNumber'],
   // 3 Assessment
   ['assessment', 'clinicalSummary'], ['assessment', 'examinationFindings'],
   ['assessment', 'investigationsPerformed'],
@@ -804,7 +810,7 @@ function renderReport() {
 
   out.innerHTML = `
     <h2>Cardiology Response Interpretation Report</h2>
-    <p class="muted">Generated ${esc(new Date(timestamp).toLocaleString())} · Patient: ${esc(state.patient.patientName || '—')} · Consultation: ${esc(consultationTypeLabel(state.identification.consultationType))} · Diagnosis: ${esc(primaryDiagnosisCategoryLabel(state.diagnosis.primaryDiagnosisCategory))}</p>
+    <p class="muted">Generated ${esc(new Date(timestamp).toLocaleString())} · Patient: ${esc(`${state.patient.patientGivenName} ${state.patient.patientFamilyName}`.trim() || '—')} · Consultation: ${esc(consultationTypeLabel(state.identification.consultationType))} · Diagnosis: ${esc(primaryDiagnosisCategoryLabel(state.diagnosis.primaryDiagnosisCategory))}</p>
 
     <div class="recommendation-banner">
       <span class="band-badge rec-${esc(recommendation)}">${esc(recommendationLabel)}</span>

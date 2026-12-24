@@ -12,8 +12,8 @@ use crate::support::validation::{TEXT_MAX, plausible_date, unprocessable};
 pub struct Params {
     #[validate(length(max = TEXT_MAX))]
     pub title: String,
-    pub surname: String,
-    pub forenames: String,
+    pub family_name: String,
+    pub given_name: String,
     pub name: String,
     #[validate(custom(function = "plausible_date"))]
     pub birth_date: Option<Date>,
@@ -38,15 +38,15 @@ impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO patients (title, surname, forenames, name, birth_date, sex, \
+            "INSERT INTO patients (title, family_name, given_name, name, birth_date, sex, \
             email, phone, postal_address_as_full_text, country_as_iso_3166_1_alpha_2, \
             postcode, united_kingdom_nhs_number, full_time_education, pregnancy_status) \
             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) \
             RETURNING *",
         )
         .bind(&self.title)
-        .bind(&self.surname)
-        .bind(&self.forenames)
+        .bind(&self.family_name)
+        .bind(&self.given_name)
         .bind(&self.name)
         .bind(self.birth_date)
         .bind(&self.sex)
@@ -65,7 +65,7 @@ impl Params {
     /// Update the row with this id, if there is one.
     async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
-            "UPDATE patients SET title = $2, surname = $3, forenames = $4, name = $5, \
+            "UPDATE patients SET title = $2, family_name = $3, given_name = $4, name = $5, \
             birth_date = $6, sex = $7, email = $8, phone = $9, \
             postal_address_as_full_text = $10, country_as_iso_3166_1_alpha_2 = $11, \
             postcode = $12, united_kingdom_nhs_number = $13, full_time_education = $14, \
@@ -74,8 +74,8 @@ impl Params {
         )
         .bind(id)
         .bind(&self.title)
-        .bind(&self.surname)
-        .bind(&self.forenames)
+        .bind(&self.family_name)
+        .bind(&self.given_name)
         .bind(&self.name)
         .bind(self.birth_date)
         .bind(&self.sex)

@@ -58,7 +58,7 @@ export function buildPdfDoc(data: OperationNote, result: GradingResult) {
             `End of surgery: ${data.operation.endOfSurgeryTime || '—'}`
           ],
           [
-            { text: `${data.patient.firstName} ${data.patient.lastName}`, bold: true },
+            { text: `${data.patient.givenName} ${data.patient.familyName}`, bold: true },
             `NHS ${data.patient.nhsNumber || '—'} · MRN ${data.patient.mrn || '—'}`,
             `DOB ${data.patient.dateOfBirth || '—'} · Sex ${data.patient.sex || '—'}`,
             `Weight ${data.patient.weightKg ?? '—'} kg · Height ${data.patient.heightCm ?? '—'} cm`
@@ -181,7 +181,7 @@ export function buildHtmlPreview(data: OperationNote, result: GradingResult): st
     ${line('Hospital', data.operation.hospital)}
     ${line('Theatre', data.operation.theatreNumber)}
     <h3>Patient</h3>
-    ${line('Name', `${data.patient.firstName} ${data.patient.lastName}`.trim())}
+    ${line('Name', `${data.patient.givenName} ${data.patient.familyName}`.trim())}
     ${line('NHS / MRN', `${data.patient.nhsNumber || '—'} / ${data.patient.mrn || '—'}`)}
     <h3>Composite risk</h3>
     ${line('Computed', compositeRiskText(result.computedCompositeRisk, result.provisional))}

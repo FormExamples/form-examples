@@ -16,8 +16,8 @@
 
 /**
  * @typedef {Object} EmployeeDetails
- * @property {string} firstName
- * @property {string} lastName
+ * @property {string} givenName
+ * @property {string} familyName
  * @property {string} employeeId
  * @property {string} email
  * @property {string} jobTitle
@@ -200,8 +200,8 @@
 function emptyAssessment() {
   return {
     employeeDetails: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       employeeId: '',
       email: '',
       jobTitle: '',

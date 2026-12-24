@@ -72,8 +72,8 @@
       {@const sig = ensureAttorneySignature(a.person.id, 'attorney', false)}
       <div class="border border-base-300 rounded p-3 bg-base-200 space-y-3">
         <h3 class="text-sm font-semibold text-base-content/80">
-          Attorney #{a.ordinal} &mdash; {a.person.firstNames}
-          {a.person.lastName}
+          Attorney #{a.ordinal} &mdash; {a.person.givenName}
+          {a.person.familyName}
         </h3>
         <SignaturePad bind:value={sig.signatureBlobPath} label="Attorney signature" />
         <Field label="Date signed">
@@ -83,10 +83,10 @@
         {#if sig.witness}
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <Field label="Witness first names">
-              <TextInput bind:value={sig.witness.person.firstNames} />
+              <TextInput bind:value={sig.witness.person.givenName} />
             </Field>
             <Field label="Witness last name">
-              <TextInput bind:value={sig.witness.person.lastName} />
+              <TextInput bind:value={sig.witness.person.familyName} />
             </Field>
           </div>
           <AddressInput bind:address={sig.witness.person.address} />
@@ -105,8 +105,8 @@
       {@const sig = ensureAttorneySignature(r.person.id, 'replacement_attorney', false)}
       <div class="border border-base-300 rounded p-3 bg-base-200 space-y-3">
         <h3 class="text-sm font-semibold text-base-content/80">
-          Replacement #{r.ordinal} &mdash; {r.person.firstNames}
-          {r.person.lastName}
+          Replacement #{r.ordinal} &mdash; {r.person.givenName}
+          {r.person.familyName}
         </h3>
         <SignaturePad bind:value={sig.signatureBlobPath} label="Replacement attorney signature" />
         <Field label="Date signed">
@@ -116,10 +116,10 @@
         {#if sig.witness}
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <Field label="Witness first names">
-              <TextInput bind:value={sig.witness.person.firstNames} />
+              <TextInput bind:value={sig.witness.person.givenName} />
             </Field>
             <Field label="Witness last name">
-              <TextInput bind:value={sig.witness.person.lastName} />
+              <TextInput bind:value={sig.witness.person.familyName} />
             </Field>
           </div>
           <AddressInput bind:address={sig.witness.person.address} />

@@ -7,8 +7,8 @@ export type Sex = 'male' | 'female' | 'other' | '';
 export type LikertScore = 1 | 2 | 3 | 4 | 5;
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   ageRange: '18-24' | '25-34' | '35-44' | '45-54' | '55-64' | '65-74' | '75-plus' | '';

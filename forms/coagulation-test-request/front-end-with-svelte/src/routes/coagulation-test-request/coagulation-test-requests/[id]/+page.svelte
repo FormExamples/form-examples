@@ -43,8 +43,8 @@
     if (d.clinician.clinicianName.trim() === '') {
       found.push({ id: 'clinicianName', message: 'Clinician name is required.' });
     }
-    if (d.patient.firstName.trim() === '' || d.patient.lastName.trim() === '') {
-      found.push({ id: 'firstName', message: 'Patient first and last name are required.' });
+    if (d.patient.givenName.trim() === '' || d.patient.familyName.trim() === '') {
+      found.push({ id: 'givenName', message: 'Patient given and family name are required.' });
     }
     if (countSelectedTests(d.tests) === 0) {
       found.push({ id: 'tests', message: 'Select at least one coagulation test.' });

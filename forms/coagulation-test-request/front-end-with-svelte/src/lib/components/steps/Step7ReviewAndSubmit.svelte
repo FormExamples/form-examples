@@ -17,7 +17,7 @@
     <div>
       <dt class="font-medium text-base-content/70">Patient</dt>
       <dd>
-        {[d.patient.firstName, d.patient.lastName].filter(Boolean).join(' ') || 'Not specified'}
+        {[d.patient.givenName, d.patient.familyName].filter(Boolean).join(' ') || 'Not specified'}
       </dd>
     </div>
     <div>

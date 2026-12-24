@@ -8,7 +8,7 @@ CREATE TABLE united_kingdom_lasting_power_of_attorney_for_health_and_care_decisi
     deleted_at TIMESTAMPTZ DEFAULT NULL,
 
     title VARCHAR(20) NOT NULL DEFAULT '',
-    given_names VARCHAR(255) NOT NULL DEFAULT '',
+    given_name VARCHAR(255) NOT NULL DEFAULT '',
     family_name VARCHAR(255) NOT NULL DEFAULT '',
     other_names_used VARCHAR(500) NOT NULL DEFAULT '',
     birth_date DATE,
@@ -44,7 +44,7 @@ COMMENT ON COLUMN united_kingdom_lasting_power_of_attorney_for_health_and_care_d
     'Timestamp when the record was deleted a.k.a. soft-removed.';
 COMMENT ON COLUMN united_kingdom_lasting_power_of_attorney_for_health_and_care_decisions.donor.title IS
     'Honorific title (Mr, Mrs, Dr, …).';
-COMMENT ON COLUMN united_kingdom_lasting_power_of_attorney_for_health_and_care_decisions.donor.given_names IS
+COMMENT ON COLUMN united_kingdom_lasting_power_of_attorney_for_health_and_care_decisions.donor.given_name IS
     'Given names of the donor.';
 COMMENT ON COLUMN united_kingdom_lasting_power_of_attorney_for_health_and_care_decisions.donor.family_name IS
     'Family name of the donor.';

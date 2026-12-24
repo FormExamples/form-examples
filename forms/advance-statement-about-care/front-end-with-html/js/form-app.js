@@ -426,8 +426,8 @@ function renderStep1() {
 
   const grid = document.createElement('div');
   grid.className = 'two-col';
-  grid.appendChild(textInput({ label: 'First Name', section: 'personalInformation', field: 'firstName', required: true }));
-  grid.appendChild(textInput({ label: 'Last Name', section: 'personalInformation', field: 'lastName', required: true }));
+  grid.appendChild(textInput({ label: 'Given Name', section: 'personalInformation', field: 'givenName', required: true }));
+  grid.appendChild(textInput({ label: 'Family Name', section: 'personalInformation', field: 'familyName', required: true }));
   card.appendChild(grid);
 
   card.appendChild(textInput({ label: 'Date of Birth', section: 'personalInformation', field: 'dateOfBirth', type: 'date', required: true }));
@@ -809,8 +809,8 @@ function updateConditionalSections() {
 
 const TRACKED_FIELDS = [
   // Personal information
-  ['personalInformation', 'firstName'],
-  ['personalInformation', 'lastName'],
+  ['personalInformation', 'givenName'],
+  ['personalInformation', 'familyName'],
   ['personalInformation', 'dateOfBirth'],
   ['personalInformation', 'address'],
   ['personalInformation', 'nhsNumber'],

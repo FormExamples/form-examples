@@ -12,8 +12,8 @@
       "description": "No daytime or night-time symptoms, no rescue-inhaler use, no activity limitation: ACT 25, well controlled.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "weight": 70,
@@ -147,8 +147,8 @@
       "description": "Weekly night waking, several days of symptoms and rescue use: ACT 17, not well controlled.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "weight": 82,
@@ -282,8 +282,8 @@
       "description": "Daily symptoms, frequent night waking and daily rescue use with four exacerbations: ACT 10, very poorly controlled.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "weight": 95,
@@ -430,8 +430,8 @@
       "description": "Hand-worked from the published test (Nathan 2004): 4 + 3 + 4 + 4 + 4 = 19. A score of 19 or less means asthma is not well controlled, so this is the highest score below the cut-off.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "weight": 70,
@@ -565,8 +565,8 @@
       "description": "Three answers score 1 + 2 + 2 = 5 and two questions are blank. The best total still possible is 15, so control is very poor at best. No total; one flag names the two blank questions.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "weight": 70,

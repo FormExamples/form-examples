@@ -4,8 +4,8 @@ import type { AssessmentData } from './types.js';
 export function createDefaultAssessment(): AssessmentData {
   return {
     demographics: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       sex: '',
       weight: null,

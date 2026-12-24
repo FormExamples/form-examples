@@ -43,7 +43,7 @@ The SQL in `sql/` is the source of truth. Tables: `patient` (the child),
 The application is five sections (TypeScript / JavaScript camelCase; SQL
 snake_case):
 
-- **child**: `childForenames`, `childSurname`, `sex` (female, male,
+- **child**: `childGivenName`, `childFamilyName`, `sex` (female, male,
   indeterminate), `dateOfBirth`, `timeOfBirth`, `placeOfBirthType`,
   `placeOfBirth`, `birthCountry` (england, wales, scotland, northern-ireland,
   abroad), `multipleBirth`, `stillbirth`.

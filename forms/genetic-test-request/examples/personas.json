@@ -18,8 +18,8 @@
           "referralDate": "2026-08-20"
         },
         "patient": {
-          "firstName": "Harold",
-          "lastName": "Fenwick",
+          "givenName": "Harold",
+          "familyName": "Fenwick",
           "dateOfBirth": "1985-03-14",
           "nhsNumber": "943 476 5922",
           "addressLine": "12 Riverbank Close"
@@ -94,8 +94,8 @@
           "referralDate": "2026-08-25"
         },
         "patient": {
-          "firstName": "Brenda",
-          "lastName": "Holt",
+          "givenName": "Brenda",
+          "familyName": "Holt",
           "dateOfBirth": "1994-11-02",
           "nhsNumber": "887 342 1190",
           "addressLine": "4 Orchard Lane"
@@ -178,8 +178,8 @@
           "referralDate": "2026-08-30"
         },
         "patient": {
-          "firstName": "Margaret",
-          "lastName": "Okonkwo",
+          "givenName": "Margaret",
+          "familyName": "Okonkwo",
           "dateOfBirth": "1996-06-18",
           "nhsNumber": "",
           "addressLine": ""

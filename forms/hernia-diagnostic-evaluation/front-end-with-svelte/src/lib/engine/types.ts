@@ -115,8 +115,8 @@ export interface ClinicianSection {
 
 /** Step 2 — patient identification. */
 export interface PatientSection {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   birthDate: string;
   sex: string;
   nhsNumber: string;

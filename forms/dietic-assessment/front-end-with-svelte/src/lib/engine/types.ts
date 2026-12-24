@@ -125,8 +125,8 @@ export interface DietitianSection {
 
 /** Step 2 — patient identification and referral. */
 export interface PatientSection {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   birthDate: string;
   sex: string;
   nhsNumber: string;

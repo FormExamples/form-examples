@@ -29,8 +29,8 @@ function incomplete(): StatementData {
   const d = createDefaultAssessment();
   d.personalInformation = {
     ...d.personalInformation,
-    firstName: 'Sarah',
-    lastName: 'Brown',
+    givenName: 'Sarah',
+    familyName: 'Brown',
     nhsNumber: '167 293 8451'
   };
   return d;
@@ -41,8 +41,8 @@ function partial(): StatementData {
   const d = createDefaultAssessment();
   d.personalInformation = {
     ...d.personalInformation,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1948-01-22',
     nhsNumber: '384 615 7230',
     address: '14 Orchard Lane, Bristol',
@@ -67,8 +67,8 @@ function complete(): StatementData {
   const d = createDefaultAssessment();
   d.personalInformation = {
     ...d.personalInformation,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1959-09-30',
     nhsNumber: '721 938 4102',
     address: '8 Elm Court, Leicester',
@@ -125,8 +125,8 @@ function verified(): StatementData {
   const d = complete();
   d.personalInformation = {
     ...d.personalInformation,
-    firstName: 'Jane',
-    lastName: 'Smith',
+    givenName: 'Jane',
+    familyName: 'Smith',
     dateOfBirth: '1944-03-08',
     nhsNumber: '943 476 5919',
     address: '21 Riverside Walk, York',

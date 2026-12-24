@@ -48,8 +48,8 @@ function cleanPass(): AssessmentData {
   const d = basePerformed();
   d.candidateExaminerScenario = {
     ...d.candidateExaminerScenario,
-    candidateFirstName: 'Yusuf',
-    candidateLastName: 'Ahmed',
+    candidateGivenName: 'Yusuf',
+    candidateFamilyName: 'Ahmed',
     candidateId: 'EMT-2026-0042',
     attempt: 'first-attempt',
     examinerName: 'Bennett, Claire',
@@ -66,8 +66,8 @@ function passWithMinorGaps(): AssessmentData {
   const d = basePerformed();
   d.candidateExaminerScenario = {
     ...d.candidateExaminerScenario,
-    candidateFirstName: 'Chiamaka',
-    candidateLastName: 'Okafor',
+    candidateGivenName: 'Chiamaka',
+    candidateFamilyName: 'Okafor',
     candidateId: 'EMT-2026-0061',
     attempt: 'first-attempt',
     examinerName: 'Williams, Mark',
@@ -88,8 +88,8 @@ function failCritical(): AssessmentData {
   const d = basePerformed();
   d.candidateExaminerScenario = {
     ...d.candidateExaminerScenario,
-    candidateFirstName: 'Rohan',
-    candidateLastName: 'Patel',
+    candidateGivenName: 'Rohan',
+    candidateFamilyName: 'Patel',
     candidateId: 'EMT-2026-0008',
     attempt: 'retest',
     examinerName: 'Bennett, Claire',
@@ -109,8 +109,8 @@ function failOnPoints(): AssessmentData {
   const d = basePerformed();
   d.candidateExaminerScenario = {
     ...d.candidateExaminerScenario,
-    candidateFirstName: 'Marcus',
-    candidateLastName: 'Brown',
+    candidateGivenName: 'Marcus',
+    candidateFamilyName: 'Brown',
     candidateId: 'EMT-2026-0014',
     attempt: 'retest',
     examinerName: 'O’Connor, Niamh',

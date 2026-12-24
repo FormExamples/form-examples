@@ -10,8 +10,8 @@ function completeRoutine(): BiopsyRequestData {
   const d = createDefaultRequest();
   d.clinician.clinicianName = 'Dr H Iqbal';
   d.clinician.referralDate = '2026-05-04';
-  d.patient.firstName = 'Amara';
-  d.patient.lastName = 'Okafor';
+  d.patient.givenName = 'Amara';
+  d.patient.familyName = 'Okafor';
   d.patient.dateOfBirth = '1979-02-11';
   d.patient.nhsNumber = '401 234 5678';
   d.procedure.biopsySite = 'skin';

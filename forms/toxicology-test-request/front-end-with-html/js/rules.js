@@ -224,7 +224,7 @@ const COMPLETENESS_FIELDS = [
   { weight: 3, present: (d) => !!d.clinical.clinicalDetails && d.clinical.clinicalDetails.trim() !== '', ruleId: 'R-COMPLETE-CLINICAL-DETAILS', label: 'clinical details' },
   { weight: 2, present: (d) => countSelectedAssays(d.assays) > 0, ruleId: 'R-COMPLETE-ASSAY', label: 'at least one assay' },
   { weight: 2, present: (d) => d.clinical.timeSinceIngestionHours !== null && d.clinical.timeSinceIngestionHours !== undefined && d.clinical.timeSinceIngestionHours !== '', ruleId: 'R-COMPLETE-TIMING', label: 'time since ingestion' },
-  { weight: 1, present: (d) => !!d.patient.firstName && !!d.patient.lastName, ruleId: 'R-COMPLETE-PATIENT-NAME', label: 'patient name' },
+  { weight: 1, present: (d) => !!d.patient.givenName && !!d.patient.familyName, ruleId: 'R-COMPLETE-PATIENT-NAME', label: 'patient name' },
   { weight: 1, present: (d) => !!d.patient.nhsNumber, ruleId: 'R-COMPLETE-NHS-NUMBER', label: 'NHS number' },
   { weight: 1, present: (d) => !!d.patient.dateOfBirth, ruleId: 'R-COMPLETE-DOB', label: 'date of birth' },
   { weight: 1, present: (d) => !!d.clinician.clinicianName, ruleId: 'R-COMPLETE-CLINICIAN', label: 'requesting clinician' },

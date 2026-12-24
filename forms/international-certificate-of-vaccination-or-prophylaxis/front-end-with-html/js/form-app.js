@@ -144,7 +144,7 @@ const STATUS_LABELS = { valid: 'Valid', invalid: 'Invalid', incomplete: 'Incompl
     preview.innerHTML = `
       <h2>International Certificate of Vaccination or Prophylaxis</h2>
       <p><strong>Validation status:</strong> ${STATUS_LABELS[report.validityStatus]}</p>
-      <p><strong>Vaccinee:</strong> ${escape(d.patientGivenNames)} ${escape(d.patientSurname)}
+      <p><strong>Vaccinee:</strong> ${escape(d.patientGivenName)} ${escape(d.patientFamilyName)}
          (DOB ${escape(d.patientBirthDate)}, ${escape(d.patientSex)},
          nationality ${escape(d.patientNationalityAlpha3)})</p>
       <p><strong>Centre:</strong> ${escape(d.centreName)}

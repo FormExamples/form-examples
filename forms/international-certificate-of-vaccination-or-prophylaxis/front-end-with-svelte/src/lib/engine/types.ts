@@ -25,8 +25,8 @@ export interface Certificate {
   clinicianRegistrationBody: string;
   clinicianRegistrationNumber: string;
   // Step 2: vaccinee identity
-  patientGivenNames: string;
-  patientSurname: string;
+  patientGivenName: string;
+  patientFamilyName: string;
   patientBirthDate: string;
   patientSex: Sex;
   patientNationalityAlpha3: string;
@@ -97,8 +97,8 @@ export function emptyCertificate(): Certificate {
     clinicianProfessionalStatus: '',
     clinicianRegistrationBody: '',
     clinicianRegistrationNumber: '',
-    patientGivenNames: '',
-    patientSurname: '',
+    patientGivenName: '',
+    patientFamilyName: '',
     patientBirthDate: '',
     patientSex: '',
     patientNationalityAlpha3: '',

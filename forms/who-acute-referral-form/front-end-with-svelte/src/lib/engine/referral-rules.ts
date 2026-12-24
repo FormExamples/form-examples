@@ -20,16 +20,16 @@ export const referralRules: ValidationRule[] = [
   {
     id: 'PID-01',
     section: 'patientIdentification',
-    description: 'Patient last name (family name) is required.',
+    description: 'Patient family name is required.',
     applies: () => true,
-    isSatisfied: (d) => hasText(d.patientIdentification.patientLastName)
+    isSatisfied: (d) => hasText(d.patientIdentification.patientFamilyName)
   },
   {
     id: 'PID-02',
     section: 'patientIdentification',
-    description: 'Patient first name (given name) is required.',
+    description: 'Patient given name is required.',
     applies: () => true,
-    isSatisfied: (d) => hasText(d.patientIdentification.patientFirstName)
+    isSatisfied: (d) => hasText(d.patientIdentification.patientGivenName)
   },
   {
     id: 'PID-03',

@@ -8,8 +8,8 @@
       "description": "Year 5 pupil referred for a precautionary check: every standardised score is within average limits (lowest 92) — no dyslexia.",
       "state": {
         "demographics": {
-          "firstName": "Amelia",
-          "lastName": "Clarke",
+          "givenName": "Amelia",
+          "familyName": "Clarke",
           "dateOfBirth": "2015-04-12",
           "sex": "female",
           "ageYears": 10,
@@ -205,8 +205,8 @@
       "description": "Year 7 pupil with a consistent phonological profile: phonological awareness 62 and rapid naming 60 (lowest 60) — moderate dyslexia.",
       "state": {
         "demographics": {
-          "firstName": "Jacob",
-          "lastName": "Reid",
+          "givenName": "Jacob",
+          "familyName": "Reid",
           "dateOfBirth": "2013-09-03",
           "sex": "male",
           "ageYears": 12,
@@ -489,8 +489,8 @@
       "description": "Year 4 pupil with pervasive, significantly-below-average scores: reading fluency 48 and spelling 50 (lowest 48) — severe dyslexia.",
       "state": {
         "demographics": {
-          "firstName": "Sofia",
-          "lastName": "Nowak",
+          "givenName": "Sofia",
+          "familyName": "Nowak",
           "dateOfBirth": "2016-01-22",
           "sex": "female",
           "ageYears": 9,
@@ -803,8 +803,8 @@
       "description": "Six average scores, but no written expression, rapid naming or processing speed score: \"no dyslexia\" is withheld.",
       "state": {
         "demographics": {
-          "firstName": "Amelia",
-          "lastName": "Clarke",
+          "givenName": "Amelia",
+          "familyName": "Clarke",
           "dateOfBirth": "2015-04-12",
           "sex": "female",
           "ageYears": 10,

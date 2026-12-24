@@ -12,8 +12,8 @@ import type { AssessmentData } from './types';
 function createBlankChecklist(): AssessmentData {
   return {
     employeeDetails: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       employeeId: '',
       email: '',
       jobTitle: '',
@@ -133,8 +133,8 @@ function createCompleteChecklist(): AssessmentData {
   const d = createBlankChecklist();
   d.employeeDetails = {
     ...d.employeeDetails,
-    firstName: 'Alex',
-    lastName: 'Taylor',
+    givenName: 'Alex',
+    familyName: 'Taylor',
     lastWorkingDay: '2026-07-31',
     reasonForLeaving: 'resignation'
   };

@@ -190,7 +190,7 @@
       <dl class="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
         <div>
           <dt class="font-medium text-base-content/70">Patient</dt>
-          <dd>{`${data.patient.firstName} ${data.patient.lastName}`.trim() || 'N/A'}</dd>
+          <dd>{`${data.patient.givenName} ${data.patient.familyName}`.trim() || 'N/A'}</dd>
         </div>
         <div>
           <dt class="font-medium text-base-content/70">NHS number</dt>

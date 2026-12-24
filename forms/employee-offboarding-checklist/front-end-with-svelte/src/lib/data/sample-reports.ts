@@ -27,8 +27,8 @@ function complete(): AssessmentData {
   const d = createDefaultAssessment();
   d.employeeDetails = {
     ...d.employeeDetails,
-    firstName: 'Sarah',
-    lastName: 'Okafor',
+    givenName: 'Sarah',
+    familyName: 'Okafor',
     employeeId: 'EMP-4821',
     jobTitle: 'Staff Nurse',
     department: 'Cardiology',
@@ -141,8 +141,8 @@ function partial(): AssessmentData {
   const d = complete();
   d.employeeDetails = {
     ...d.employeeDetails,
-    firstName: 'Tomasz',
-    lastName: 'Nowak',
+    givenName: 'Tomasz',
+    familyName: 'Nowak',
     employeeId: 'EMP-3390',
     jobTitle: 'Radiographer',
     department: 'Radiology',
@@ -167,8 +167,8 @@ function incompleteAccess(): AssessmentData {
   const d = complete();
   d.employeeDetails = {
     ...d.employeeDetails,
-    firstName: 'Grace',
-    lastName: 'Mwangi',
+    givenName: 'Grace',
+    familyName: 'Mwangi',
     employeeId: 'EMP-5102',
     jobTitle: 'IT Systems Analyst',
     department: 'Information Technology',
@@ -193,8 +193,8 @@ function incompleteSignoff(): AssessmentData {
   const d = complete();
   d.employeeDetails = {
     ...d.employeeDetails,
-    firstName: 'Daniel',
-    lastName: 'Reyes',
+    givenName: 'Daniel',
+    familyName: 'Reyes',
     employeeId: 'EMP-2768',
     jobTitle: 'Consultant Physician',
     department: 'General Medicine',

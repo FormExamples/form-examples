@@ -41,8 +41,8 @@ const validationRules = [
     mandatory: true,
     blocker: false,
     evaluate: (d) =>
-      !d.employeeDetails.firstName.trim() ||
-      !d.employeeDetails.lastName.trim()
+      !d.employeeDetails.givenName.trim() ||
+      !d.employeeDetails.familyName.trim()
   },
   {
     id: 'EMP-002',

@@ -28,8 +28,8 @@ function minimal(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dateOfBirth: '1986-04-12',
     sex: 'male',
     emergencyContactName: 'Mary Smith',
@@ -87,8 +87,8 @@ function moderate(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1991-09-30',
     sex: 'female',
     emergencyContactName: 'Anil Patel',
@@ -166,8 +166,8 @@ function highRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1973-01-22',
     sex: 'female',
     emergencyContactName: 'Tom Jones',
@@ -247,8 +247,8 @@ function critical(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1969-11-03',
     sex: 'male',
     emergencyContactName: 'Susan Williams',

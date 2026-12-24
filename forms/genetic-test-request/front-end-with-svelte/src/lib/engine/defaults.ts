@@ -21,8 +21,8 @@ export function createDefaultRequest(): GeneticTestRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: '',
       addressLine: ''

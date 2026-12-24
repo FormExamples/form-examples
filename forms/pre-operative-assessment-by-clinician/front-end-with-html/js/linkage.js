@@ -36,8 +36,8 @@ function seedDraft(handoff) {
   var p = handoff.patient || {};
   var cur = draft.patient || {};
   draft.patient = Object.assign({}, cur, {
-    firstName: pick(p.firstName, cur.firstName || ''),
-    lastName: pick(p.lastName, cur.lastName || ''),
+    givenName: pick(p.givenName, cur.givenName || ''),
+    familyName: pick(p.familyName, cur.familyName || ''),
     dateOfBirth: pick(p.dateOfBirth, cur.dateOfBirth || ''),
     sex: pick(p.sex, cur.sex || ''),
     weightKg: pick(p.weightKg, cur.weightKg != null ? cur.weightKg : null),

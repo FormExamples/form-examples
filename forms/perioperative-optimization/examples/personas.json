@@ -21,8 +21,8 @@
           "referralSource": "surgical-outpatients"
         },
         "patient": {
-          "firstName": "Thomas",
-          "lastName": "Whitfield",
+          "givenName": "Thomas",
+          "familyName": "Whitfield",
           "birthDate": "1974-02-19",
           "sex": "male",
           "nhsNumber": "943 476 5919",
@@ -408,8 +408,8 @@
           "referralSource": "gynaecology-outpatients"
         },
         "patient": {
-          "firstName": "Claire",
-          "lastName": "Donnelly",
+          "givenName": "Claire",
+          "familyName": "Donnelly",
           "birthDate": "1979-03-10",
           "sex": "female",
           "nhsNumber": "485 777 3456",
@@ -795,8 +795,8 @@
           "referralSource": "colorectal-mdt"
         },
         "patient": {
-          "firstName": "Gordon",
-          "lastName": "Mackenzie",
+          "givenName": "Gordon",
+          "familyName": "Mackenzie",
           "birthDate": "1955-04-22",
           "sex": "male",
           "nhsNumber": "612 234 9871",
@@ -1383,8 +1383,8 @@
           "referralSource": ""
         },
         "patient": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "birthDate": "",
           "sex": "",
           "nhsNumber": "",
@@ -1779,8 +1779,8 @@
           "referralSource": ""
         },
         "patient": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "birthDate": "",
           "sex": "male",
           "nhsNumber": "",

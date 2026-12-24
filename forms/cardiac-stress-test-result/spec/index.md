@@ -67,6 +67,21 @@ A test marked positive is abnormal at once. Its severity and follow-up are
 withheld until there is a finding to grade them by: ischaemic ST change, chest
 pain, arrhythmia, a hypotensive response, or the Duke treadmill score.
 
+### Positive tests with only a Duke score
+
+A positive test is never graded "none" or "no follow-up". When none of the
+other findings is recorded, the Duke treadmill score sets the grade:
+
+| Duke score | Severity | Follow-up | Recommendation |
+| --- | --- | --- | --- |
+| Low risk (+5 or more) | minor (`R-SEV-MINOR-02`) | recommended, within 6 weeks (`R-FU-RECOMMENDED-04`) | routine follow-up |
+| Intermediate risk (-10 to +4) | moderate (`R-SEV-MODERATE-02`) | recommended, within 2 weeks (`R-FU-RECOMMENDED-01`) | further imaging |
+| High risk (-11 or less) | major | critical alert | urgent review |
+
+The flag `F-ABNORMAL-ACTION-002` (medium) asks for the finding that made the
+test positive, or for the conclusion to be corrected. The low and intermediate
+grades are this form's own rule, and no clinician has checked them.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (8 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

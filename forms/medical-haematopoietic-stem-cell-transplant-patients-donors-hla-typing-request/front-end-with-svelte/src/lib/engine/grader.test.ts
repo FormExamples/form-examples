@@ -8,7 +8,7 @@ import type { HsctTypingRequest } from './types';
 function safeRecipient(): HsctTypingRequest {
   const d = createDefaultRequest();
   d.subject.familyName = 'Doe';
-  d.subject.givenNames = 'Jane';
+  d.subject.givenName = 'Jane';
   d.subject.birthDate = '1975-02-02';
   d.subject.sex = 'female';
   d.subject.ethnicity = 'White British';

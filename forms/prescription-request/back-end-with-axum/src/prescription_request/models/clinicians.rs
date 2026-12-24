@@ -14,7 +14,8 @@ pub struct Model {
     pub id: Uuid,
     #[serde(skip)]
     pub deleted_at: Option<DateTimeWithTimeZone>,
-    pub name: String,
+    pub given_name: String,
+    pub family_name: String,
     pub email: Option<String>,
     pub phone: Option<String>,
     pub postal_address_as_full_text: Option<String>,

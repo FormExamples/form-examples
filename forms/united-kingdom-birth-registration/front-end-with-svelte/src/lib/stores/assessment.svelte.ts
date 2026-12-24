@@ -10,8 +10,8 @@ function storageKey(id: string): string {
 export function createDefaultRegistration(): BirthRegistration {
   return {
     child: {
-      childForenames: '',
-      childSurname: '',
+      childGivenName: '',
+      childFamilyName: '',
       sex: '',
       dateOfBirth: null,
       timeOfBirth: null,

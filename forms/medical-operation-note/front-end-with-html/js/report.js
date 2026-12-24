@@ -120,7 +120,7 @@ function renderReport(result, opts) {
     <h3>Operative summary</h3>
     <dl class="op-summary">
       <dt>Hospital / theatre</dt><dd>${esc(data.operation.hospital || '—')} ${data.operation.theatreNumber ? '· ' + esc(data.operation.theatreNumber) : ''}</dd>
-      <dt>Patient</dt><dd>${esc((data.patient.firstName + ' ' + data.patient.lastName).trim() || '—')} ${data.patient.nhsNumber ? '· NHS ' + esc(data.patient.nhsNumber) : ''}</dd>
+      <dt>Patient</dt><dd>${esc((data.patient.givenName + ' ' + data.patient.familyName).trim() || '—')} ${data.patient.nhsNumber ? '· NHS ' + esc(data.patient.nhsNumber) : ''}</dd>
       <dt>Lead surgeon</dt><dd>${esc(data.team.leadSurgeonName || '—')} ${data.team.leadSurgeonGmc ? '· GMC ' + esc(data.team.leadSurgeonGmc) : ''}</dd>
       <dt>Anaesthetist</dt><dd>${esc(data.team.anaesthetistName || '—')}</dd>
       <dt>Procedure performed</dt><dd>${esc(data.diagnoses.procedurePerformed || '—')}</dd>
@@ -176,7 +176,7 @@ function buildPdfDocument(result) {
     data
   } = result;
 
-  const patientFull = (data.patient.firstName + ' ' + data.patient.lastName).trim() || '—';
+  const patientFull = (data.patient.givenName + ' ' + data.patient.familyName).trim() || '—';
 
   const summaryRows = [
     ['Hospital / theatre',  `${data.operation.hospital || '—'}${data.operation.theatreNumber ? ' · ' + data.operation.theatreNumber : ''}`],
@@ -323,7 +323,7 @@ function downloadPdf(result) {
     return;
   }
   const doc = buildPdfDocument(result);
-  const patientName = ((result.data.patient.firstName || '') + '_' + (result.data.patient.lastName || '')).replace(/[^a-z0-9_-]+/gi, '_') || 'patient';
+  const patientName = ((result.data.patient.givenName || '') + '_' + (result.data.patient.familyName || '')).replace(/[^a-z0-9_-]+/gi, '_') || 'patient';
   const filename = `op-note_${patientName}_${(result.timestamp || '').slice(0, 10)}.pdf`;
   window.pdfMake.createPdf(doc).download(filename);
 }

@@ -2567,10 +2567,14 @@ components:
           type: string
           format: date-time
           description: Timestamp when the record was deleted a.k.a. soft-deleted.
-        name:
+        givenName:
           type: string
           maxLength: 255
-          description: Name.
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
         birthDate:
           type: string
           format: date
@@ -2647,7 +2651,8 @@ components:
       required:
       - createdAt
       - updatedAt
-      - name
+      - givenName
+      - familyName
       - birthDate
       description: Patient
     Problem:

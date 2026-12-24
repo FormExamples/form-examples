@@ -6,8 +6,8 @@ export type YesNo = 'yes' | 'no' | '';
 export type AllergySeverity = 'mild' | 'moderate' | 'anaphylaxis' | '';
 
 export interface PersonalInformation {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   nhsNumber: string;
   address: string;

@@ -9,8 +9,8 @@ function createRoutineScreening(): MammographyRequest {
   const d = createDefaultRequest();
   d.clinician.clinicianName = 'Dr Sarah Owen';
   d.clinician.referralDate = '2026-06-10';
-  d.patient.firstName = 'Margaret';
-  d.patient.lastName = 'Hughes';
+  d.patient.givenName = 'Margaret';
+  d.patient.familyName = 'Hughes';
   d.patient.dateOfBirth = '1958-03-14';
   d.patient.nhsNumber = '485 777 3456';
   d.request.examType = 'screening';
@@ -27,8 +27,8 @@ function createRoutineScreening(): MammographyRequest {
 /** A breast-lump request in a patient aged ≥ 30 (NICE NG12 two-week-wait). */
 function createBreastLump(): MammographyRequest {
   const d = createRoutineScreening();
-  d.patient.firstName = 'Aisha';
-  d.patient.lastName = 'Rahman';
+  d.patient.givenName = 'Aisha';
+  d.patient.familyName = 'Rahman';
   d.patient.dateOfBirth = '1980-11-02';
   d.request.examType = 'diagnostic';
   d.request.primaryIndication = 'breast-lump';

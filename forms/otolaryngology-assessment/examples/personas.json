@@ -12,8 +12,8 @@
       "description": "Intermittent rhinitis with little day-to-day burden: SNOT-22 total 5 — normal range (0-7).",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "occupation": "Administrator"
@@ -286,8 +286,8 @@
       "description": "Chronic rhinosinusitis with sleep and productivity impact: SNOT-22 total 14 — Mild band (8-20).",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "occupation": "Driver"
@@ -560,8 +560,8 @@
       "description": "Chronic rhinosinusitis with polyps and marked sleep, functional and emotional burden: SNOT-22 total 45 — Moderate band (21-50).",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "occupation": "Teacher"
@@ -853,8 +853,8 @@
       "description": "Published cut-point (Toma and Hopkins 2016, mild is 8-20 inclusive): ten items at 2 and twelve at 0 total 20 — Mild.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "occupation": "Driver"
@@ -1127,8 +1127,8 @@
       "description": "Published cut-point (Toma and Hopkins 2016, severe is over 50): seventeen items at 3 and five at 0 total 51 — Severe.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "occupation": "Driver"
@@ -1408,8 +1408,8 @@
       "description": "Only three items answered (sum 5): the total and band are withheld and the incomplete flag is raised.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "occupation": "Administrator"
@@ -1575,8 +1575,8 @@
       "description": "One item (Embarrassed) unanswered, the rest sum to 45: at least Moderate, no final total.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "occupation": "Teacher"

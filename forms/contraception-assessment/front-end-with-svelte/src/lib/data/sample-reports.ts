@@ -28,8 +28,8 @@ export interface DashboardRow {
 function noRestriction(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Emma',
-    lastName: 'Lewis',
+    givenName: 'Emma',
+    familyName: 'Lewis',
     dateOfBirth: '1998-03-14',
     sex: 'female'
   };
@@ -88,8 +88,8 @@ function noRestriction(): AssessmentData {
 function advantagesOutweigh(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Lisa',
-    lastName: 'Brown',
+    givenName: 'Lisa',
+    familyName: 'Brown',
     dateOfBirth: '1990-07-22',
     sex: 'female'
   };
@@ -159,8 +159,8 @@ function advantagesOutweigh(): AssessmentData {
 function risksOutweigh(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Grace',
-    lastName: 'Okafor',
+    givenName: 'Grace',
+    familyName: 'Okafor',
     dateOfBirth: '1986-11-05',
     sex: 'female'
   };
@@ -234,8 +234,8 @@ function risksOutweigh(): AssessmentData {
 function unacceptableRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Sofia',
-    lastName: 'Murray',
+    givenName: 'Sofia',
+    familyName: 'Murray',
     dateOfBirth: '1982-05-18',
     sex: 'female'
   };

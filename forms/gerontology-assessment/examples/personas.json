@@ -13,8 +13,8 @@
       "description": "68-year-old, independent in every activity, normal cognition and mobility. The clinician recorded CFS 1. No flags.",
       "state": {
         "demographics": {
-          "firstName": "Alice",
-          "lastName": "Nguyen",
+          "givenName": "Alice",
+          "familyName": "Nguyen",
           "dateOfBirth": "1958-03-15",
           "sex": "female",
           "weight": 64,
@@ -123,8 +123,8 @@
       "description": "The clinician recorded CFS 4. The patient needs help with bathing, which the scale describes under CFS 6, so a flag asks for both to be checked. Other medium flags: 7 medicines, mild cognitive impairment, unsteady gait.",
       "state": {
         "demographics": {
-          "firstName": "Robert",
-          "lastName": "Kaye",
+          "givenName": "Robert",
+          "familyName": "Kaye",
           "dateOfBirth": "1948-06-01",
           "sex": "male",
           "weight": 78,
@@ -258,8 +258,8 @@
       "description": "92-year-old, completely dependent for personal care and approaching the end of life. The scale keeps CFS 9 for people who are not otherwise living with severe frailty, so the clinician recorded CFS 8. The other findings raise flags.",
       "state": {
         "demographics": {
-          "firstName": "Margaret",
-          "lastName": "O'Sullivan",
+          "givenName": "Margaret",
+          "familyName": "O'Sullivan",
           "dateOfBirth": "1934-01-10",
           "sex": "female",
           "weight": 41,
@@ -513,8 +513,8 @@
       "description": "CFS version 2.0, level 5: people who need help with high-order activities such as finances, heavy housework and medications. Recorded as CFS 5, which fits, so no flag.",
       "state": {
         "demographics": {
-          "firstName": "Edwin",
-          "lastName": "Marsh",
+          "givenName": "Edwin",
+          "familyName": "Marsh",
           "dateOfBirth": "1958-03-15",
           "sex": "male",
           "weight": 64,
@@ -623,8 +623,8 @@
       "description": "Every other answer is favourable except two falls. The score stays blank and is not CFS 1. The falls flag does not wait.",
       "state": {
         "demographics": {
-          "firstName": "Ruth",
-          "lastName": "Adeyemi",
+          "givenName": "Ruth",
+          "familyName": "Adeyemi",
           "dateOfBirth": "1958-03-15",
           "sex": "female",
           "weight": 64,

@@ -20,7 +20,7 @@ pub struct Model {
     /// Family name.
     pub family_name: String,
     /// Given names.
-    pub given_names: String,
+    pub given_name: String,
     /// Previous name.
     pub previous_name: String,
     /// Birth date.

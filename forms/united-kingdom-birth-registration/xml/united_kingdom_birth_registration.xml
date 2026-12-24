@@ -7,8 +7,8 @@
 <deleted_at>2026-04-09T10:00:00Z</deleted_at>
 <patient_id>496248b3-51ab-5074-a8c2-60df2a43f505</patient_id>
 <clinician_id>35e75408-65ea-52df-8935-6ef656a3860e</clinician_id>
-<child_forenames>Example</child_forenames>
-<child_surname>Example</child_surname>
+<child_given_name>Example</child_given_name>
+<child_family_name>Example</child_family_name>
 <sex>female</sex>
 <date_of_birth>1965-06-15</date_of_birth>
 <time_of_birth></time_of_birth>

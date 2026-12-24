@@ -35,7 +35,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `blood-donation-assessment-${data.donorDemographics.lastName || id}.pdf`;
+        a.download = `blood-donation-assessment-${data.donorDemographics.familyName || id}.pdf`;
         a.click();
         URL.revokeObjectURL(url);
       } else {
@@ -149,8 +149,8 @@
       <div class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
         <div>
           <span class="font-medium text-base-content/70">Name:</span>
-          {data.donorDemographics.firstName}
-          {data.donorDemographics.lastName}
+          {data.donorDemographics.givenName}
+          {data.donorDemographics.familyName}
         </div>
         <div>
           <span class="font-medium text-base-content/70">DOB:</span>

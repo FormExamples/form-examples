@@ -10,7 +10,7 @@ export interface SampleRequest {
   request: EegRequest;
 }
 
-/** Combine a patient section's first / last name into a display name. */
+/** Combine a patient section's first / family name into a display name. */
 function fullName(first: string, last: string): string {
   return [first, last].filter(Boolean).join(' ');
 }
@@ -32,8 +32,8 @@ function routineRequest(): EegRequest {
     referralDate: '2026-06-10'
   };
   r.patient = {
-    firstName: 'Margaret',
-    lastName: 'Hughes',
+    givenName: 'Margaret',
+    familyName: 'Hughes',
     dateOfBirth: '1958-03-14',
     nhsNumber: '485 777 3456',
     interpreterRequired: false
@@ -78,8 +78,8 @@ function firstSeizureRequest(): EegRequest {
     referralDate: '2026-06-12'
   };
   r.patient = {
-    firstName: 'Derek',
-    lastName: 'Mensah',
+    givenName: 'Derek',
+    familyName: 'Mensah',
     dateOfBirth: '1991-11-02',
     nhsNumber: '402 118 9921',
     interpreterRequired: false
@@ -128,8 +128,8 @@ function statusEpilepticusRequest(): EegRequest {
     referralDate: '2026-06-13'
   };
   r.patient = {
-    firstName: 'Anthony',
-    lastName: 'Brooks',
+    givenName: 'Anthony',
+    familyName: 'Brooks',
     dateOfBirth: '1965-07-21',
     nhsNumber: '309 552 0148',
     interpreterRequired: false
@@ -180,8 +180,8 @@ function queryReferrerRequest(): EegRequest {
     referralDate: '2026-06-14'
   };
   r.patient = {
-    firstName: 'Olivia',
-    lastName: 'Reed',
+    givenName: 'Olivia',
+    familyName: 'Reed',
     dateOfBirth: '1979-02-08',
     nhsNumber: '511 230 7765',
     interpreterRequired: false
@@ -241,7 +241,8 @@ export const sampleRequestRows: RequestRow[] = sampleRequests.map((s) => {
   const g = calculateGrade(s.request);
   return {
     id: s.id,
-    patientName: s.patientName || fullName(s.request.patient.firstName, s.request.patient.lastName),
+    patientName:
+      s.patientName || fullName(s.request.patient.givenName, s.request.patient.familyName),
     eegType: s.request.request.eegType,
     primaryIndication: s.request.request.primaryIndication,
     referralDate: s.referralDate,

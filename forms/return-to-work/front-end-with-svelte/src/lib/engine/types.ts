@@ -42,8 +42,8 @@ export interface Clinician {
 
 export interface Patient {
   nhsNumber: string;
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   phone: string;

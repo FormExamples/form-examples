@@ -28,8 +28,8 @@ function routineMonitoring(): BloodTestRequest {
     referralDate: '2026-05-04'
   };
   d.patient = {
-    firstName: 'Amara',
-    lastName: 'Okafor',
+    givenName: 'Amara',
+    familyName: 'Okafor',
     dateOfBirth: '1962-08-19',
     nhsNumber: '401 234 5678'
   };
@@ -65,8 +65,8 @@ function fastingViolation(): BloodTestRequest {
     referralDate: '2026-05-05'
   };
   d.patient = {
-    firstName: 'Sofia',
-    lastName: 'Bianchi',
+    givenName: 'Sofia',
+    familyName: 'Bianchi',
     dateOfBirth: '1971-02-03',
     nhsNumber: '402 345 6789'
   };
@@ -108,8 +108,8 @@ function statCritical(): BloodTestRequest {
     referralDate: '2026-05-05'
   };
   d.patient = {
-    firstName: 'Petra',
-    lastName: 'Novak',
+    givenName: 'Petra',
+    familyName: 'Novak',
     dateOfBirth: '1959-12-30',
     nhsNumber: '403 456 7890'
   };
@@ -148,8 +148,8 @@ function noTestSelected(): BloodTestRequest {
     referralDate: '2026-05-06'
   };
   d.patient = {
-    firstName: 'Niamh',
-    lastName: 'Connolly',
+    givenName: 'Niamh',
+    familyName: 'Connolly',
     dateOfBirth: '1990-06-11',
     nhsNumber: '405 678 9012'
   };

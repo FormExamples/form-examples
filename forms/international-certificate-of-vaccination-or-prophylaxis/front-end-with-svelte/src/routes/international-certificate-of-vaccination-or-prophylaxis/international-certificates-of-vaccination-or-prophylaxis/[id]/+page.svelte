@@ -47,8 +47,8 @@
     if (d.clinicianName.trim() === '') {
       found.push({ id: 'clinicianName', message: 'Supervising clinician name is required.' });
     }
-    if (d.patientSurname.trim() === '') {
-      found.push({ id: 'surname', message: 'Vaccinee surname is required.' });
+    if (d.patientFamilyName.trim() === '') {
+      found.push({ id: 'familyName', message: 'Vaccinee surname is required.' });
     }
     if (d.patientBirthDate === '') {
       found.push({ id: 'birthDate', message: 'Date of birth is required.' });

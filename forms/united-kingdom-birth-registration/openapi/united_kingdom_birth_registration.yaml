@@ -318,10 +318,10 @@ components:
           type: [string, 'null']
           format: uuid
           description: Foreign key to the registrar or staff member handling the application (restrict delete); optional.
-        child_forenames:
+        child_given_name:
           type: string
           description: Forename(s) the parents wish to register for the child.
-        child_surname:
+        child_family_name:
           type: string
           description: Surname to be registered for the child.
         sex:
@@ -552,8 +552,8 @@ components:
         - created_at
         - updated_at
         - patient_id
-        - child_forenames
-        - child_surname
+        - child_given_name
+        - child_family_name
         - sex
         - place_of_birth_type
         - place_of_birth

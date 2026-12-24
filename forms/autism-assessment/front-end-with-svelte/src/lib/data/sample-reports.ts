@@ -48,14 +48,14 @@ function answers(scores: boolean[]) {
 }
 
 function sample(
-  firstName: string,
-  lastName: string,
+  givenName: string,
+  familyName: string,
   dob: string,
   sex: 'male' | 'female' | 'other',
   scoreCount: number
 ): AssessmentData {
   const a = createDefaultAssessment();
-  a.demographics = { ...a.demographics, firstName, lastName, dateOfBirth: dob, sex };
+  a.demographics = { ...a.demographics, givenName, familyName, dateOfBirth: dob, sex };
   a.aq10Questionnaire = answers(Array.from({ length: 10 }, (_, i) => i < scoreCount)) as never;
   return a;
 }

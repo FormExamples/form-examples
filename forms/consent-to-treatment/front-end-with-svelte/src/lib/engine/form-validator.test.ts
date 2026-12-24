@@ -7,8 +7,8 @@ import type { AssessmentData } from './types';
 function createCompleteConsent(): AssessmentData {
   return {
     patientInformation: {
-      firstName: 'Jane',
-      lastName: 'Smith',
+      givenName: 'Jane',
+      familyName: 'Smith',
       dob: '1985-06-15',
       sex: 'female',
       nhsNumber: '943 476 5919',
@@ -78,8 +78,8 @@ function createCompleteConsent(): AssessmentData {
 function createEmptyConsent(): AssessmentData {
   return {
     patientInformation: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dob: '',
       sex: '',
       nhsNumber: '',
@@ -164,8 +164,8 @@ describe('Consent Form Validator', () => {
 
   it('detects missing patient name fields', () => {
     const data = createCompleteConsent();
-    data.patientInformation.firstName = '';
-    data.patientInformation.lastName = '';
+    data.patientInformation.givenName = '';
+    data.patientInformation.familyName = '';
 
     const result = validateForm(data);
     expect(result.status).toBe('Incomplete');
@@ -200,8 +200,8 @@ describe('Consent Form Validator', () => {
 
   it('calculates partial completeness correctly', () => {
     const data = createCompleteConsent();
-    data.patientInformation.firstName = '';
-    data.patientInformation.lastName = '';
+    data.patientInformation.givenName = '';
+    data.patientInformation.familyName = '';
     data.signatureConsent.patientConsent = '';
 
     const result = validateForm(data);

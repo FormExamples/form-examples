@@ -12,8 +12,8 @@
       "description": "Independent inpatient with a secondary diagnosis only, oriented and steady gait: MFS 15 — low fall risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "",
           "age": null,
@@ -172,8 +172,8 @@
       "description": "Patient who has fallen recently and carries multiple diagnoses: MFS 40 — moderate fall risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "",
           "age": null,
@@ -332,8 +332,8 @@
       "description": "Patient with a recent fall, multiple diagnoses and an impaired gait: MFS 60 — high fall risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "",
           "age": null,
@@ -492,8 +492,8 @@
       "description": "Hand-worked from the Morse item table: fallen (25) with an intravenous line (20) is 45, the first high-risk total. A recent injurious fall, dementia, no hip protectors and sedatives each raise a flag.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "",
           "age": null,
@@ -677,8 +677,8 @@
       "description": "Partly answered: secondary diagnosis (15) and three zero items; ambulatory aid, gait and anticoagulants are blank. 15 so far would be low, so no severity is given.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "",
           "age": null,
@@ -832,8 +832,8 @@
       "description": "Partly answered: only a past fall (25) recorded on the Morse scale, and the patient takes an anticoagulant, so the severity is critical whatever the other answers are.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "",
           "age": null,

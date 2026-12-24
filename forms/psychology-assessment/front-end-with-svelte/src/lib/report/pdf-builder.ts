@@ -54,7 +54,7 @@ export function buildPdfDocument(
             width: '50%',
             text: [
               { text: 'Name: ', bold: true },
-              `${data.demographics.firstName} ${data.demographics.lastName}`.trim() || 'N/A'
+              `${data.demographics.givenName} ${data.demographics.familyName}`.trim() || 'N/A'
             ]
           },
           {

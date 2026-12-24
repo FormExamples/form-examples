@@ -11,7 +11,9 @@ use crate::support::validation::{TEXT_MAX, unprocessable};
 #[serde(rename_all = "camelCase")]
 pub struct Params {
     #[validate(length(max = TEXT_MAX))]
-    pub name: String,
+    pub given_name: String,
+    #[validate(length(max = TEXT_MAX))]
+    pub family_name: String,
     #[validate(length(max = TEXT_MAX))]
     pub email: Option<String>,
     #[validate(length(max = TEXT_MAX))]
@@ -34,12 +36,13 @@ impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO clinicians (name, email, phone, postal_address_as_full_text, \
-            country_as_iso_3166_1_alpha_2, postcode, role, registration_body, \
-            registration_number, united_kingdom_nhs_number) VALUES ($1, $2, $3, $4, $5, \
-            $6, $7, $8, $9, $10) RETURNING *",
+            "INSERT INTO clinicians (given_name, family_name, email, phone, \
+            postal_address_as_full_text, country_as_iso_3166_1_alpha_2, postcode, role, \
+            registration_body, registration_number, united_kingdom_nhs_number) VALUES \
+            ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING *",
         )
-        .bind(&self.name)
+        .bind(&self.given_name)
+        .bind(&self.family_name)
         .bind(&self.email)
         .bind(&self.phone)
         .bind(&self.postal_address_as_full_text)
@@ -56,14 +59,15 @@ impl Params {
     /// Update the row with this id, if there is one.
     async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
-            "UPDATE clinicians SET name = $2, email = $3, phone = $4, \
-            postal_address_as_full_text = $5, country_as_iso_3166_1_alpha_2 = $6, \
-            postcode = $7, role = $8, registration_body = $9, registration_number = $10, \
-            united_kingdom_nhs_number = $11, updated_at = now() WHERE id = $1 AND \
+            "UPDATE clinicians SET given_name = $2, family_name = $3, email = $4, phone = \
+            $5, postal_address_as_full_text = $6, country_as_iso_3166_1_alpha_2 = $7, \
+            postcode = $8, role = $9, registration_body = $10, registration_number = \
+            $11, united_kingdom_nhs_number = $12, updated_at = now() WHERE id = $1 AND \
             deleted_at IS NULL RETURNING *",
         )
         .bind(id)
-        .bind(&self.name)
+        .bind(&self.given_name)
+        .bind(&self.family_name)
         .bind(&self.email)
         .bind(&self.phone)
         .bind(&self.postal_address_as_full_text)

@@ -10,14 +10,14 @@ export const validationRules: ValidationRule[] = [
   {
     id: 'REQ-PI-001',
     section: 'patientInformation',
-    field: 'firstName',
-    message: 'Patient first name is required'
+    field: 'givenName',
+    message: 'Patient given name is required'
   },
   {
     id: 'REQ-PI-002',
     section: 'patientInformation',
-    field: 'lastName',
-    message: 'Patient last name is required'
+    field: 'familyName',
+    message: 'Patient family name is required'
   },
   {
     id: 'REQ-PI-003',

@@ -374,10 +374,10 @@ function renderStep1() {
   const names = document.createElement('div');
   names.className = 'two-col';
   names.appendChild(textInput({
-    label: 'First Name', section: 'patientInformation', field: 'firstName', required: true
+    label: 'Given Name', section: 'patientInformation', field: 'givenName', required: true
   }));
   names.appendChild(textInput({
-    label: 'Last Name', section: 'patientInformation', field: 'lastName', required: true
+    label: 'Family Name', section: 'patientInformation', field: 'familyName', required: true
   }));
   card.appendChild(names);
 
@@ -410,10 +410,10 @@ function renderStep2() {
   const names = document.createElement('div');
   names.className = 'two-col';
   names.appendChild(textInput({
-    label: 'First Name', section: 'clinicianInformation', field: 'firstName', required: true
+    label: 'Given Name', section: 'clinicianInformation', field: 'givenName', required: true
   }));
   names.appendChild(textInput({
-    label: 'Last Name', section: 'clinicianInformation', field: 'lastName', required: true
+    label: 'Family Name', section: 'clinicianInformation', field: 'familyName', required: true
   }));
   card.appendChild(names);
 
@@ -554,14 +554,14 @@ const STEP_RENDERERS = [
 
 const TRACKED_FIELDS = [
   // Patient information (1)
-  ['patientInformation', 'firstName'],
-  ['patientInformation', 'lastName'],
+  ['patientInformation', 'givenName'],
+  ['patientInformation', 'familyName'],
   ['patientInformation', 'phone'],
   ['patientInformation', 'email'],
   ['patientInformation', 'nhsNumber'],
   // Clinician information (2)
-  ['clinicianInformation', 'firstName'],
-  ['clinicianInformation', 'lastName'],
+  ['clinicianInformation', 'givenName'],
+  ['clinicianInformation', 'familyName'],
   ['clinicianInformation', 'phone'],
   ['clinicianInformation', 'email'],
   ['clinicianInformation', 'nhsEmployeeNumber'],

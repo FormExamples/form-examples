@@ -43,7 +43,7 @@ function b27SuspectedSpondyloarthritisComplete(): HlaAssociationRequest {
   return {
     patient: {
       familyName: 'Ashworth',
-      givenNames: 'Claire',
+      givenName: 'Claire',
       previousName: '',
       birthDate: '1981-06-02',
       sex: 'female',
@@ -112,7 +112,7 @@ function b5701AbacavirPrePrescribing(): HlaAssociationRequest {
   return {
     patient: {
       familyName: 'Mbeki',
-      givenNames: 'Thabo',
+      givenName: 'Thabo',
       previousName: '',
       birthDate: '1981-06-02',
       sex: 'male',
@@ -181,7 +181,7 @@ function previousTypingKnownDuplicate(): HlaAssociationRequest {
   return {
     patient: {
       familyName: 'Lindgren',
-      givenNames: 'Sven',
+      givenName: 'Sven',
       previousName: '',
       birthDate: '1981-06-02',
       sex: 'male',
@@ -250,7 +250,7 @@ function coeliacNoClinicalDetails(): HlaAssociationRequest {
   return {
     patient: {
       familyName: 'Rossi',
-      givenNames: 'Marco',
+      givenName: 'Marco',
       previousName: '',
       birthDate: '1981-06-02',
       sex: 'male',
@@ -318,7 +318,7 @@ function otherHlaHighRiskIncomplete(): HlaAssociationRequest {
   return {
     patient: {
       familyName: 'Haddad',
-      givenNames: 'Leila',
+      givenName: 'Leila',
       previousName: '',
       birthDate: '1981-06-02',
       sex: 'female',
@@ -387,7 +387,7 @@ function dqa105LimitedEvidence(): HlaAssociationRequest {
   return {
     patient: {
       familyName: 'Okonkwo',
-      givenNames: 'Ngozi',
+      givenName: 'Ngozi',
       previousName: '',
       birthDate: '1981-06-02',
       sex: 'female',
@@ -456,7 +456,7 @@ function tooFewIdentifiersReject(): HlaAssociationRequest {
   return {
     patient: {
       familyName: 'Varga',
-      givenNames: 'Eszter',
+      givenName: 'Eszter',
       previousName: '',
       birthDate: '1981-06-02',
       sex: 'female',

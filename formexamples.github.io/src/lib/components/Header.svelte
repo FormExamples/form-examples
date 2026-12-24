@@ -44,7 +44,7 @@
         GitHub
       </a>
       <PickerBar
-        labels={{
+        messages={{
           search: 'Search',
           searchInput: 'Search terms',
           searchSubmit: 'Search',

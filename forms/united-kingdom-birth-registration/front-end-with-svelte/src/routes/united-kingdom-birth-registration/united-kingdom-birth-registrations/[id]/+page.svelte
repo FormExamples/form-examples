@@ -37,8 +37,8 @@
   function validate(): boolean {
     const d = assessment.data;
     const found: { id: string; message: string }[] = [];
-    if (d.child.childSurname.trim() === '') {
-      found.push({ id: 'child-childSurname', message: "Child's surname is required." });
+    if (d.child.childFamilyName.trim() === '') {
+      found.push({ id: 'child-childFamilyName', message: "Child's surname is required." });
     }
     if (d.mother.motherName.trim() === '') {
       found.push({ id: 'mother-motherName', message: "Mother's full name is required." });

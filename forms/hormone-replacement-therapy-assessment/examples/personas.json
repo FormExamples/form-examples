@@ -12,8 +12,8 @@
       "description": "Recently menopausal woman with troublesome vasomotor symptoms and no risk factors: no contraindications, 0 caution factors — Favourable.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1975-02-08",
           "sex": "female",
           "weight": 68,
@@ -196,8 +196,8 @@
       "description": "Vasomotor symptoms with a personal VTE history and a first-degree family history of breast cancer: 2 relative-caution factors — Cautious.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1971-05-02",
           "sex": "female",
           "weight": 82,
@@ -399,8 +399,8 @@
       "description": "Personal history of breast cancer requesting HRT for vasomotor symptoms: absolute contraindication — Contraindicated.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1970-03-12",
           "sex": "female",
           "weight": 70,
@@ -596,8 +596,8 @@
       "description": "MRS total 16 (somatic 11, psychological 5, urogenital 0): the top of the moderate band 9-16 in Heinemann et al. 2004, table 6. Previous DVT is one caution factor, so Acceptable.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1974-06-20",
           "sex": "female",
           "weight": 68,
@@ -769,8 +769,8 @@
       "description": "Two MRS items and four contraindication questions not answered. The other nine items sum to 6, so severity is at least mild; a family history of breast cancer makes the classification at least Acceptable.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1976-11-14",
           "sex": "female",
           "weight": 68,

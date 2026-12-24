@@ -438,8 +438,8 @@ function renderStep2() {
   });
   card.appendChild(textInput({ label: 'NHS number', section: 'patient', field: 'nhsNumber', placeholder: '000 000 0000' }));
   card.appendChild(grid('two-col', [
-    textInput({ label: 'First name', section: 'patient', field: 'firstName' }),
-    textInput({ label: 'Last name', section: 'patient', field: 'lastName', required: true })
+    textInput({ label: 'Given name', section: 'patient', field: 'givenName' }),
+    textInput({ label: 'Family name', section: 'patient', field: 'familyName', required: true })
   ]));
   card.appendChild(grid('two-col', [
     textInput({ label: 'Date of birth', section: 'patient', field: 'dateOfBirth', type: 'date', required: true }),
@@ -671,7 +671,7 @@ function updateConditionalSections() {
 
 const TRACKED_FIELDS = [
   ['clinician', 'name'],
-  ['patient', 'lastName'], ['patient', 'dateOfBirth'],
+  ['patient', 'familyName'], ['patient', 'dateOfBirth'],
   ['job', 'jobTitle'],
   ['absence', 'firstDayOfAbsence'],
   ['diagnosis', 'primaryDiagnosis'], ['diagnosis', 'mechanism'],
@@ -960,7 +960,7 @@ function renderReport() {
 
     <h3>Summary</h3>
     <dl class="summary-grid">
-      <div><dt>Patient</dt><dd>${esc((state.patient.firstName + ' ' + state.patient.lastName).trim() || 'N/A')}</dd></div>
+      <div><dt>Patient</dt><dd>${esc((state.patient.givenName + ' ' + state.patient.familyName).trim() || 'N/A')}</dd></div>
       <div><dt>Date of birth</dt><dd>${esc(state.patient.dateOfBirth || 'N/A')}${age !== null ? ` (Age ${age})` : ''}</dd></div>
       <div><dt>Employer</dt><dd>${esc(state.patient.employerName || 'N/A')}</dd></div>
       <div><dt>Job title</dt><dd>${esc(state.job.jobTitle || 'N/A')}</dd></div>

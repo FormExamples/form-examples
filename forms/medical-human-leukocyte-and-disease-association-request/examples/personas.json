@@ -9,7 +9,7 @@
       "state": {
         "patient": {
           "familyName": "Ashworth",
-          "givenNames": "Claire",
+          "givenName": "Claire",
           "previousName": "",
           "birthDate": "1981-06-02",
           "sex": "female",
@@ -100,7 +100,7 @@
       "state": {
         "patient": {
           "familyName": "Mbeki",
-          "givenNames": "Thabo",
+          "givenName": "Thabo",
           "previousName": "",
           "birthDate": "1981-06-02",
           "sex": "male",
@@ -199,7 +199,7 @@
       "state": {
         "patient": {
           "familyName": "Lindgren",
-          "givenNames": "Sven",
+          "givenName": "Sven",
           "previousName": "",
           "birthDate": "1981-06-02",
           "sex": "male",
@@ -304,7 +304,7 @@
       "state": {
         "patient": {
           "familyName": "Rossi",
-          "givenNames": "Marco",
+          "givenName": "Marco",
           "previousName": "",
           "birthDate": "1981-06-02",
           "sex": "male",
@@ -440,7 +440,7 @@
       "state": {
         "patient": {
           "familyName": "Haddad",
-          "givenNames": "Leila",
+          "givenName": "Leila",
           "previousName": "",
           "birthDate": "1981-06-02",
           "sex": "female",
@@ -557,7 +557,7 @@
       "state": {
         "patient": {
           "familyName": "Okonkwo",
-          "givenNames": "Ngozi",
+          "givenName": "Ngozi",
           "previousName": "",
           "birthDate": "1981-06-02",
           "sex": "female",
@@ -662,7 +662,7 @@
       "state": {
         "patient": {
           "familyName": "Varga",
-          "givenNames": "Eszter",
+          "givenName": "Eszter",
           "previousName": "",
           "birthDate": "1981-06-02",
           "sex": "female",

@@ -41,12 +41,24 @@
         "coding": [
           {
             "system": "urn:form-examples:prescription-request",
-            "code": "name",
-            "display": "Name"
+            "code": "given_name",
+            "display": "Given Name"
           }
         ]
       },
-      "valueString": "Example"
+      "valueString": "Jane"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:prescription-request",
+            "code": "family_name",
+            "display": "Family Name"
+          }
+        ]
+      },
+      "valueString": "Doe"
     },
     {
       "code": {

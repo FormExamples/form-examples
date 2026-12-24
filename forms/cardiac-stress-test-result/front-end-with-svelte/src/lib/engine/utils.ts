@@ -68,6 +68,22 @@ export function hasAnyAbnormalFinding(r: CardiacStressResult): boolean {
   );
 }
 
+/**
+ * A positive test that only an intermediate or low-risk Duke treadmill score can grade: no
+ * ischaemic ST change, chest pain, arrhythmia or hypotensive response is recorded.
+ */
+export function isPositiveByDukeScoreOnly(r: CardiacStressResult): boolean {
+  return (
+    r.testPositive &&
+    r.dukeTreadmillScore !== null &&
+    !r.ischaemicStChanges &&
+    !r.chestPainInduced &&
+    !r.arrhythmiaInduced &&
+    !hasExertionalHypotension(r) &&
+    !hasHighRiskDukeScore(r)
+  );
+}
+
 /** Whether the report describes an inconclusive / non-diagnostic study. */
 export function isInconclusiveStudy(r: CardiacStressResult): boolean {
   return r.testInconclusive && !hasAnyAbnormalFinding(r);

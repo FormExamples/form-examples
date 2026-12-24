@@ -12,8 +12,8 @@
       "description": "Mild high-frequency loss with minimal self-perceived handicap: HHIE-S total 4 — No handicap.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -117,8 +117,8 @@
       "description": "Moderate bilateral loss affecting conversation and telephone: HHIE-S total 16 — Mild to moderate handicap.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male"
         },
@@ -259,8 +259,8 @@
       "description": "Severe bilateral loss with pervasive daily-life impact: HHIE-S total 34 — Significant handicap.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -419,8 +419,8 @@
       "description": "Top of the published mild to moderate band (Lichtenstein, Bess and Logan, JAMA 1988: 0-8, 10-24, 26-40), worked by hand: yes (4) to items 1 to 6 and no (0) to items 7 to 10 is 6 x 4 = 24. Items 1, 2 and 4 are emotional; 3, 5 and 6 are social.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -548,8 +548,8 @@
       "description": "Items 9 and 10 are not answered. The other eight give 4 + 2 = 6, so a full set could be anything from 6 to 14: the band and total are withheld (shown as Incomplete) and FLAG-INCOMPLETE-001 names questions 9 and 10.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },

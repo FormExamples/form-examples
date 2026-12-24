@@ -32,7 +32,7 @@ export interface DashboardRow {
 /** Patient display name in "SURNAME, First" form. */
 function nameOf(d: AssessmentData): string {
   const r = d.patientRegistration;
-  return [r.surname, r.firstName].filter(Boolean).join(', ');
+  return [r.familyName, r.givenName].filter(Boolean).join(', ');
 }
 
 /**
@@ -41,8 +41,8 @@ function nameOf(d: AssessmentData): string {
  */
 function greenComplete(): AssessmentData {
   const d = createDefaultAssessment();
-  d.patientRegistration.surname = 'DOE';
-  d.patientRegistration.firstName = 'Jane';
+  d.patientRegistration.familyName = 'DOE';
+  d.patientRegistration.givenName = 'Jane';
   d.patientRegistration.sex = 'female';
   d.patientRegistration.dateOfBirth = '1985-06-15';
   d.patientRegistration.age = 39;
@@ -99,8 +99,8 @@ function greenComplete(): AssessmentData {
  */
 function yellowComplete(): AssessmentData {
   const d = createDefaultAssessment();
-  d.patientRegistration.surname = 'OKONKWO';
-  d.patientRegistration.firstName = 'Emeka';
+  d.patientRegistration.familyName = 'OKONKWO';
+  d.patientRegistration.givenName = 'Emeka';
   d.patientRegistration.sex = 'male';
   d.patientRegistration.dateOfBirth = '1971-02-09';
   d.patientRegistration.age = 55;
@@ -164,8 +164,8 @@ function yellowComplete(): AssessmentData {
  */
 function redComplete(): AssessmentData {
   const d = createDefaultAssessment();
-  d.patientRegistration.surname = 'GARCIA';
-  d.patientRegistration.firstName = 'Luis';
+  d.patientRegistration.familyName = 'GARCIA';
+  d.patientRegistration.givenName = 'Luis';
   d.patientRegistration.sex = 'male';
   d.patientRegistration.dateOfBirth = '1994-11-30';
   d.patientRegistration.age = 31;
@@ -249,8 +249,8 @@ function redComplete(): AssessmentData {
  */
 function redIncomplete(): AssessmentData {
   const d = createDefaultAssessment();
-  d.patientRegistration.surname = 'WILLIAMS';
-  d.patientRegistration.firstName = 'David';
+  d.patientRegistration.familyName = 'WILLIAMS';
+  d.patientRegistration.givenName = 'David';
   d.patientRegistration.sex = 'male';
   d.patientRegistration.dateOfBirth = '1968-05-09';
   d.patientRegistration.age = 58;

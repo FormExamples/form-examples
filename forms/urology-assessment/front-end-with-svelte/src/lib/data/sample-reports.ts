@@ -28,7 +28,12 @@ export interface DashboardRow {
 /** A mild assessment: minimal symptoms, normal labs. */
 function mild(): AssessmentData {
   const d = createDefaultAssessment();
-  d.demographics = { firstName: 'John', lastName: 'Smith', dateOfBirth: '1968-04-12', sex: 'male' };
+  d.demographics = {
+    givenName: 'John',
+    familyName: 'Smith',
+    dateOfBirth: '1968-04-12',
+    sex: 'male'
+  };
   d.chiefComplaint = {
     primaryConcern: 'Routine prostate check',
     duration: '3 months',
@@ -69,7 +74,12 @@ function mild(): AssessmentData {
 /** A moderate assessment: several LUTS, PSA within the NICE threshold for his age. */
 function moderate(): AssessmentData {
   const d = createDefaultAssessment();
-  d.demographics = { firstName: 'Raj', lastName: 'Patel', dateOfBirth: '1959-09-30', sex: 'male' };
+  d.demographics = {
+    givenName: 'Raj',
+    familyName: 'Patel',
+    dateOfBirth: '1959-09-30',
+    sex: 'male'
+  };
   d.chiefComplaint = {
     primaryConcern: 'Increasing urinary frequency and weak stream',
     duration: '8 months',
@@ -118,8 +128,8 @@ function moderate(): AssessmentData {
 function severe(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'William',
-    lastName: 'Jones',
+    givenName: 'William',
+    familyName: 'Jones',
     dateOfBirth: '1948-01-22',
     sex: 'male'
   };
@@ -169,8 +179,8 @@ function severe(): AssessmentData {
 function severeHematuria(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1952-11-03',
     sex: 'male'
   };

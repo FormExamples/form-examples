@@ -35,7 +35,7 @@ message ReplacementAttorney {
   string updated_at = 3;  // TIMESTAMPTZ — iso 8601
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
   string title = 5;  // VARCHAR(20) — max 20 chars
-  string given_names = 6;  // VARCHAR(255) — max 255 chars
+  string given_name = 6;  // VARCHAR(255) — max 255 chars
   string family_name = 7;  // VARCHAR(255) — max 255 chars
   string birth_date = 8;  // DATE — iso 8601 date
   string email = 9;  // TEXT

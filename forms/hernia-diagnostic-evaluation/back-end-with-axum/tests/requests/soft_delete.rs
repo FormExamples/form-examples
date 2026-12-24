@@ -12,7 +12,7 @@ async fn delete_hides_the_row_and_keeps_it() {
                 .fetch_one(&ctx.db)
                 .await
                 .unwrap();
-        let row1: Uuid = sqlx::query_scalar("INSERT INTO patients (name) VALUES ('') RETURNING id")
+        let row1: Uuid = sqlx::query_scalar("INSERT INTO patients (given_name, family_name) VALUES ('', '') RETURNING id")
             .fetch_one(&ctx.db)
             .await
             .unwrap();

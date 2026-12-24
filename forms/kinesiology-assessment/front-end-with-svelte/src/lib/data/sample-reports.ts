@@ -42,7 +42,12 @@ function bilateral(left: FMSScore, right: FMSScore, pain = false) {
 /** An excellent screen: clean movement throughout, no pain. */
 function excellent(): AssessmentData {
   const d = createDefaultAssessment();
-  d.demographics = { firstName: 'John', lastName: 'Smith', dateOfBirth: '1996-04-12', sex: 'male' };
+  d.demographics = {
+    givenName: 'John',
+    familyName: 'Smith',
+    dateOfBirth: '1996-04-12',
+    sex: 'male'
+  };
   d.referralInfo = {
     ...d.referralInfo,
     sportOrActivity: 'Football',
@@ -63,8 +68,8 @@ function excellent(): AssessmentData {
 function good(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1989-09-30',
     sex: 'female'
   };
@@ -93,8 +98,8 @@ function good(): AssessmentData {
 function fair(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1972-01-22',
     sex: 'female'
   };
@@ -124,8 +129,8 @@ function fair(): AssessmentData {
 function poor(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1965-11-03',
     sex: 'male'
   };

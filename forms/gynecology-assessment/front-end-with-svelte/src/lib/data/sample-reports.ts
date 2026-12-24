@@ -27,8 +27,8 @@ export interface DashboardRow {
 function minimal(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Emily',
-    lastName: 'Smith',
+    givenName: 'Emily',
+    familyName: 'Smith',
     dateOfBirth: '1990-04-12',
     sex: 'female',
     menopausalStatus: 'pre-menopausal'
@@ -65,8 +65,8 @@ function minimal(): AssessmentData {
 function mild(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1988-09-30',
     sex: 'female',
     menopausalStatus: 'pre-menopausal'
@@ -108,8 +108,8 @@ function mild(): AssessmentData {
 function moderate(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Catherine',
-    lastName: 'Davies',
+    givenName: 'Catherine',
+    familyName: 'Davies',
     dateOfBirth: '1982-03-22',
     sex: 'female',
     menopausalStatus: 'pre-menopausal'
@@ -160,8 +160,8 @@ function moderate(): AssessmentData {
 function severe(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1958-01-22',
     sex: 'female',
     menopausalStatus: 'post-menopausal'

@@ -12,8 +12,8 @@
       "description": "ASA II day-case patient, 55-minute elective procedure, EBL 30 mL, awake and comfortable in recovery with normal observations, complete post-op plan. complicationsOccurred 'no' with an empty complications array. Expect overallGrade 'grade-0', complicationCount 0, firedRules []. Unpinned flags: none (no vital-sign, blood-loss, ASA, disposition or plan-gap trigger).",
       "state": {
         "patientDetails": {
-          "firstName": "Helen",
-          "lastName": "Marchetti",
+          "givenName": "Helen",
+          "familyName": "Marchetti",
           "dateOfBirth": "1974-02-09",
           "mrn": "MRN-4471902",
           "sex": "female",
@@ -132,8 +132,8 @@
       "description": "Non-critical edge case: ASA III, 190-minute elective procedure with three complication entries, the MIDDLE one left ungraded (grade ''). Entry 1 is post-operative ileus managed conservatively (grade-i), entry 2 is an undescribed observation with no grade chosen (skipped), entry 3 is superficial wound infection needing IV antibiotics (grade-ii). Expect overallGrade 'grade-ii' with provisional true (the ungraded entry could be worse), complicationCount 2, and firedRules with ids CD-1 and CD-3 (the CD-2 slot is consumed by the skipped entry). Flags: FLAG-INCOMPLETE-001 (medium), FLAG-ASA-III (medium), FLAG-DISP-HDU (medium) - no vital-sign or plan-gap triggers.",
       "state": {
         "patientDetails": {
-          "firstName": "Gordon",
-          "lastName": "Ashworth",
+          "givenName": "Gordon",
+          "familyName": "Ashworth",
           "dateOfBirth": "1951-08-30",
           "mrn": "MRN-2093384",
           "sex": "male",
@@ -308,8 +308,8 @@
       "description": "Critical-highest persona: ASA IV emergency laparotomy for perforated diverticulitis with faecal peritonitis, 265 minutes, EBL 1800 mL with transfusion, hypotensive, tachycardic, hypoxic and hypothermic on ICU arrival. Three graded complications: transfusion for haemorrhage (grade-ii), return to theatre under GA for anastomotic bleeding (grade-iiib), and multi-organ dysfunction with ventilation + renal replacement therapy (grade-ivb). Expect overallGrade 'grade-ivb' (worst of orders 2, 4, 6), complicationCount 3, firedRules CD-1, CD-2, CD-3. Unpinned flags would be numerous: urgent FLAG-CD-IV, FLAG-BLOOD-MASSIVE, FLAG-VITAL-HYPOTENSION, FLAG-VITAL-HYPOXIA; high FLAG-CD-IIIB, FLAG-ASA-HIGH, FLAG-VITAL-TACHY, FLAG-VITAL-TACHYPNOEA, FLAG-DISP-ICU; medium FLAG-PROC-EMERGENCY, FLAG-DURATION-LONG, FLAG-VITAL-HYPOTHERMIA; low FLAG-PLAN-FOLLOWUP (follow-up plan intentionally blank).",
       "state": {
         "patientDetails": {
-          "firstName": "Margaret",
-          "lastName": "Delacroix",
+          "givenName": "Margaret",
+          "familyName": "Delacroix",
           "dateOfBirth": "1946-12-05",
           "mrn": "MRN-8810275",
           "sex": "female",
@@ -555,8 +555,8 @@
       "description": "Clinical example printed in the table of Dindo, Demartines and Clavien, Ann Surg 2004;240:205-213: bradyarrhythmia requiring pacemaker implantation in local anaesthesia is Grade IIIa (cardiac). Expect overallGrade 'grade-iiia', provisional false, complicationCount 1, and no flags: Grade IIIa has none of its own and the rest of the state is the uncomplicated case.",
       "state": {
         "patientDetails": {
-          "firstName": "Helen",
-          "lastName": "Marchetti",
+          "givenName": "Helen",
+          "familyName": "Marchetti",
           "dateOfBirth": "1974-02-09",
           "mrn": "MRN-4471902",
           "sex": "female",
@@ -689,8 +689,8 @@
       "description": "The uncomplicated case written up before the complications section: complicationsOccurred is '' and no complication is listed. Grade 0 is not given: expect overallGrade '' (shown as Incomplete), provisional false, FLAG-INCOMPLETE-001 (medium) and, for the blank follow-up plan, FLAG-PLAN-FOLLOWUP (low).",
       "state": {
         "patientDetails": {
-          "firstName": "Helen",
-          "lastName": "Marchetti",
+          "givenName": "Helen",
+          "familyName": "Marchetti",
           "dateOfBirth": "1974-02-09",
           "mrn": "MRN-4471902",
           "sex": "female",

@@ -42,7 +42,7 @@
         <a href="/arc42/arc42-documents" class={navClass('/arc42-documents')}>Dashboard</a>
         <PickerBar
           class="ml-2"
-          labels={{
+          messages={{
             search: 'Search',
             searchInput: 'Search terms',
             searchSubmit: 'Search',

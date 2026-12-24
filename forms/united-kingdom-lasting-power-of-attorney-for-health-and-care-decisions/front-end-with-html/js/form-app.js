@@ -268,7 +268,7 @@ function renderStep(number, lp1hSection, title, description, contentEl) {
 function renderStep1() {
   const d = application.donor;
   const grid = el('div', { class: 'field-grid' });
-  grid.appendChild(field('Given names', textInput(() => d.givenNames, (v) => (d.givenNames = v)), { required: true }));
+  grid.appendChild(field('Given names', textInput(() => d.givenName, (v) => (d.givenName = v)), { required: true }));
   grid.appendChild(field('Family name', textInput(() => d.familyName, (v) => (d.familyName = v)), { required: true }));
   grid.appendChild(field('Other names used', textInput(() => d.otherNamesUsed, (v) => (d.otherNamesUsed = v)), { hint: 'LP1H s.1 requires any other names to be listed.' }));
   grid.appendChild(field('Date of birth', textInput(() => d.birthDate, (v) => (d.birthDate = v), { type: 'date' }), { required: true }));
@@ -310,7 +310,7 @@ function renderAttorneyBlock(label, list, isReplacement) {
     );
     sub.appendChild(header);
     const grid = el('div', { class: 'field-grid' });
-    grid.appendChild(field('Given names', textInput(() => a.givenNames, (v) => (a.givenNames = v)), { required: true }));
+    grid.appendChild(field('Given names', textInput(() => a.givenName, (v) => (a.givenName = v)), { required: true }));
     grid.appendChild(field('Family name', textInput(() => a.familyName, (v) => (a.familyName = v)), { required: true }));
     grid.appendChild(field('Date of birth', textInput(() => a.birthDate, (v) => (a.birthDate = v), { type: 'date' }), { required: true }));
     grid.appendChild(field('Relationship to donor', selectInput(() => a.relationshipToDonor, (v) => (a.relationshipToDonor = v), RELATIONSHIPS)));
@@ -441,7 +441,7 @@ function renderStep9() {
       el('button', { type: 'button', class: 'btn-remove', onclick: () => { application.peopleToNotify.splice(idx, 1); rerenderAll(); } }, 'Remove'),
     ));
     const grid = el('div', { class: 'field-grid' });
-    grid.appendChild(field('Given names', textInput(() => p.givenNames, (v) => (p.givenNames = v))));
+    grid.appendChild(field('Given names', textInput(() => p.givenName, (v) => (p.givenName = v))));
     grid.appendChild(field('Family name', textInput(() => p.familyName, (v) => (p.familyName = v))));
     grid.appendChild(field('Relationship to donor', selectInput(() => p.relationshipToDonor, (v) => (p.relationshipToDonor = v), RELATIONSHIPS)));
     grid.appendChild(field('Email', textInput(() => p.email, (v) => (p.email = v), { type: 'email' })));
@@ -461,7 +461,7 @@ function renderStep10() {
   }
   const cp = application.certificateProvider;
   const grid = el('div', { class: 'field-grid' });
-  grid.appendChild(field('Given names', textInput(() => cp.givenNames, (v) => (cp.givenNames = v)), { required: true }));
+  grid.appendChild(field('Given names', textInput(() => cp.givenName, (v) => (cp.givenName = v)), { required: true }));
   grid.appendChild(field('Family name', textInput(() => cp.familyName, (v) => (cp.familyName = v)), { required: true }));
   grid.appendChild(field('Postal address', textInput(() => cp.postalAddressAsFullText, (v) => (cp.postalAddressAsFullText = v)), { full: true }));
   grid.appendChild(field('Email', textInput(() => cp.email, (v) => (cp.email = v), { type: 'email' })));
@@ -525,7 +525,7 @@ function renderStep12() {
   application.attorneys.forEach((a, idx) => {
     const aSig = ensureSignature('attorney', idx);
     const sub = el('section', { class: 'subform' },
-      el('div', { class: 'subform-header' }, el('h3', null, `Attorney #${idx + 1} — ${a.givenNames} ${a.familyName}`)),
+      el('div', { class: 'subform-header' }, el('h3', null, `Attorney #${idx + 1} — ${a.givenName} ${a.familyName}`)),
     );
     const grid = el('div', { class: 'field-grid' });
     renderSignatureFields(aSig, grid);

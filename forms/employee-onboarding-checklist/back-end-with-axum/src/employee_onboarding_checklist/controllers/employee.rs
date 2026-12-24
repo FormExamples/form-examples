@@ -13,10 +13,10 @@ use crate::support::validation::{plausible_date, unprocessable};
 #[derive(Clone, Debug, Serialize, Deserialize, Validate)]
 #[serde(rename_all = "camelCase")]
 pub struct Params {
-    /// First name.
-    pub first_name: String,
-    /// Last name.
-    pub last_name: String,
+    /// Given name.
+    pub given_name: String,
+    /// Family name.
+    pub family_name: String,
     /// Date of birth.
     #[validate(custom(function = "plausible_date"))]
     pub date_of_birth: Date,
@@ -39,12 +39,12 @@ impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO employees (first_name, last_name, date_of_birth, nhs_number, \
+            "INSERT INTO employees (given_name, family_name, date_of_birth, nhs_number, \
             email, phone, job_title, department, start_date) VALUES ($1, $2, $3, $4, $5, \
             $6, $7, $8, $9) RETURNING *",
         )
-        .bind(&self.first_name)
-        .bind(&self.last_name)
+        .bind(&self.given_name)
+        .bind(&self.family_name)
         .bind(self.date_of_birth)
         .bind(&self.nhs_number)
         .bind(&self.email)
@@ -59,14 +59,14 @@ impl Params {
     /// Update the row with this id, if there is one.
     async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
-            "UPDATE employees SET first_name = $2, last_name = $3, date_of_birth = $4, \
+            "UPDATE employees SET given_name = $2, family_name = $3, date_of_birth = $4, \
             nhs_number = $5, email = $6, phone = $7, job_title = $8, department = $9, \
             start_date = $10, updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
             RETURNING *",
         )
         .bind(id)
-        .bind(&self.first_name)
-        .bind(&self.last_name)
+        .bind(&self.given_name)
+        .bind(&self.family_name)
         .bind(self.date_of_birth)
         .bind(&self.nhs_number)
         .bind(&self.email)

@@ -26,10 +26,6 @@ fn input(state: &Value) -> CardiologyRequest {
     let mut fields = serde_json::to_value(CardiologyRequest::default()).unwrap();
     for (section, answers) in state.as_object().unwrap() {
         for (field, answer) in answers.as_object().unwrap() {
-            // Stored as one name, set below.
-            if section == "patient" && matches!(field.as_str(), "firstName" | "lastName") {
-                continue;
-            }
             let slot = slot(field);
             assert!(
                 fields.get(slot).is_some(),
@@ -38,9 +34,6 @@ fn input(state: &Value) -> CardiologyRequest {
             fields[slot] = answer.clone();
         }
     }
-    let patient = &state["patient"];
-    let names = ["firstName", "lastName"].map(|key| patient[key].as_str().unwrap());
-    fields["patientName"] = names.join(" ").trim().into();
     serde_json::from_value(fields).unwrap()
 }
 

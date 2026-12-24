@@ -12,8 +12,8 @@
       "description": "Moderate reflux symptoms with heartburn and nausea: GI severity 7 — minimal severity.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "",
           "weight": null,
@@ -150,8 +150,8 @@
       "description": "Severe symptoms with dysphagia, rectal bleeding, constant pain and unexplained weight loss: GI severity 24 — moderate severity with red flags.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "",
           "weight": null,
@@ -319,8 +319,8 @@
       "description": "Very severe multi-system disease — dysphagia, odynophagia, vomiting, rectal bleeding, jaundice, weight loss, constant pain and known IBD: GI severity 43 — very severe.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "",
           "weight": null,
@@ -530,8 +530,8 @@
       "description": "Hand-worked from the points table: severity 5 (3) + heartburn (2) + nausea (2) + vomiting (3) + current smoker (2) = 12, Mild.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "",
           "weight": null,
@@ -687,8 +687,8 @@
       "description": "Partly answered: heartburn (2) is the only answer. 2 points so far would be Minimal, so no level is given.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "",
           "weight": null,
@@ -820,8 +820,8 @@
       "description": "Partly answered: severity 8 (5), dysphagia (5) and rectal bleeding (5) give 15 so far, at least Mild. Both alarm features are flagged at once.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "",
           "weight": null,

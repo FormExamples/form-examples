@@ -42,11 +42,11 @@
   function validate(): boolean {
     const d = assessment.data;
     const found: { id: string; message: string }[] = [];
-    if (d.demographics.firstName.trim() === '') {
-      found.push({ id: 'firstName', message: 'Patient first name is required.' });
+    if (d.demographics.givenName.trim() === '') {
+      found.push({ id: 'givenName', message: 'Patient given name is required.' });
     }
-    if (d.demographics.lastName.trim() === '') {
-      found.push({ id: 'lastName', message: 'Patient last name is required.' });
+    if (d.demographics.familyName.trim() === '') {
+      found.push({ id: 'familyName', message: 'Patient family name is required.' });
     }
     if (d.demographics.dateOfBirth === '') {
       found.push({ id: 'dob', message: 'Date of birth is required.' });

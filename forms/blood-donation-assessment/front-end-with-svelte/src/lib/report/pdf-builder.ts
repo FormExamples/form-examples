@@ -61,7 +61,7 @@ export function buildPdfDocument(
             [
               field(
                 'Name',
-                `${data.donorDemographics.firstName} ${data.donorDemographics.lastName}`
+                `${data.donorDemographics.givenName} ${data.donorDemographics.familyName}`
               ),
               field(
                 'DOB',

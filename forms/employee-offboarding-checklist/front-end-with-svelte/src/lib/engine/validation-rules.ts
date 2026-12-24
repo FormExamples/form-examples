@@ -33,7 +33,7 @@ export const validationRules: ValidationRule[] = [
     description: 'Employee name not recorded',
     mandatory: true,
     blocker: false,
-    evaluate: (d) => !d.employeeDetails.firstName.trim() || !d.employeeDetails.lastName.trim()
+    evaluate: (d) => !d.employeeDetails.givenName.trim() || !d.employeeDetails.familyName.trim()
   },
   {
     id: 'EMP-002',

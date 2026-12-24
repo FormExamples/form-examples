@@ -11,12 +11,12 @@
 <Fieldset legend="Candidate Details">
   <p class="hint">Identify the candidate, venue, and the assessing examiner.</p>
 
-  <Field label="First name" inputId="firstName">
-    <TextInput id="firstName" label="First name" bind:value={c.firstName} />
+  <Field label="Given name" inputId="givenName">
+    <TextInput id="givenName" label="Given name" bind:value={c.givenName} />
   </Field>
 
-  <Field label="Last name" required inputId="lastName">
-    <TextInput id="lastName" label="Last name" required bind:value={c.lastName} />
+  <Field label="Family name" required inputId="familyName">
+    <TextInput id="familyName" label="Family name" required bind:value={c.familyName} />
   </Field>
 
   <Field label="Candidate ID" inputId="candidateId">

@@ -165,10 +165,10 @@ pub struct PatientDetails {
     pub nhs_number: String,
     /// MRN.
     pub mrn: String,
-    /// First name.
-    pub first_name: String,
-    /// Last name.
-    pub last_name: String,
+    /// Given name.
+    pub given_name: String,
+    /// Family name.
+    pub family_name: String,
     /// Date of birth.
     pub date_of_birth: Option<String>,
     /// Sex.

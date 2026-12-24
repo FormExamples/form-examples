@@ -84,8 +84,8 @@ export type Laterality = 'left' | 'right' | 'bilateral' | '';
 
 export interface PatientRegistration {
   hospitalRegistrationNumber: string;
-  surname: string;
-  firstName: string;
+  familyName: string;
+  givenName: string;
   dateOfBirth: string;
   age: number | null;
   ageCategory: AgeCategory;

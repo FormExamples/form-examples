@@ -52,7 +52,7 @@ export function buildPdfDocument(
             [
               field(
                 'Name',
-                `${data.patientInformation.firstName} ${data.patientInformation.lastName}`
+                `${data.patientInformation.givenName} ${data.patientInformation.familyName}`
               ),
               field('DOB', `${data.patientInformation.dob}${age ? ` (Age ${age})` : ''}`)
             ],

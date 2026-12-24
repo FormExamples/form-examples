@@ -28,8 +28,8 @@ function gradeOne(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dateOfBirth: '1978-04-12',
     sex: 'male',
     weight: 78,
@@ -64,8 +64,8 @@ function gradeTwo(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1969-09-30',
     sex: 'female',
     weight: 68,
@@ -106,8 +106,8 @@ function gradeThree(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1957-01-22',
     sex: 'female',
     weight: 64,
@@ -155,8 +155,8 @@ function gradeFour(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1951-11-03',
     sex: 'male',
     weight: 62,
@@ -205,8 +205,8 @@ function gradeFive(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Catherine',
-    lastName: 'Evans',
+    givenName: 'Catherine',
+    familyName: 'Evans',
     dateOfBirth: '1948-06-18',
     sex: 'female',
     weight: 55,
@@ -287,8 +287,8 @@ function notGraded(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Tomasz',
-    lastName: 'Nowak',
+    givenName: 'Tomasz',
+    familyName: 'Nowak',
     dateOfBirth: '1960-08-14',
     sex: 'male'
   };

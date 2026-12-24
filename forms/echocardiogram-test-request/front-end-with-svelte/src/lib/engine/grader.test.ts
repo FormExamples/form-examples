@@ -15,8 +15,8 @@ function createRoutineRequest(): EchoRequest {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Margaret',
-    lastName: 'Hughes',
+    givenName: 'Margaret',
+    familyName: 'Hughes',
     dateOfBirth: '1958-03-14',
     nhsNumber: '485 777 3456'
   };

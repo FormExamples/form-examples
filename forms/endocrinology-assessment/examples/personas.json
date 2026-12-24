@@ -12,8 +12,8 @@
       "description": "Every axis has its key items recorded and in range (morning cortisol 420 nmol/L is above the NICE NG243 threshold of 300): overall status Normal, no flags.",
       "state": {
         "demographics": {
-          "firstName": "Helen",
-          "lastName": "Barnes",
+          "givenName": "Helen",
+          "familyName": "Barnes",
           "dateOfBirth": "",
           "sex": "female",
           "weight": 68,
@@ -210,8 +210,8 @@
       "description": "Partly answered: thyroid and glucose are in range but the other four axes have no results, so the overall status is withheld.",
       "state": {
         "demographics": {
-          "firstName": "Helen",
-          "lastName": "Barnes",
+          "givenName": "Helen",
+          "familyName": "Barnes",
           "dateOfBirth": "",
           "sex": "female",
           "weight": 68,
@@ -399,8 +399,8 @@
       "description": "Sub-optimally controlled type 2 diabetes (HbA1c 62 mmol/mol, fasting glucose 8.4 mmol/L) with normal thyroid — worst axis is glucose at moderate: overall status at least Moderate (provisional, four axes not graded).",
       "state": {
         "demographics": {
-          "firstName": "Raymond",
-          "lastName": "Ellis",
+          "givenName": "Raymond",
+          "familyName": "Ellis",
           "dateOfBirth": "",
           "sex": "male",
           "weight": 94,
@@ -591,8 +591,8 @@
       "description": "Overt autoimmune hypothyroidism (TSH 48 mIU/L, low FT4, positive antibodies, goitre) with classic symptoms — thyroid axis severe: overall status at least Severe (provisional, five axes not graded).",
       "state": {
         "demographics": {
-          "firstName": "Priya",
-          "lastName": "Shah",
+          "givenName": "Priya",
+          "familyName": "Shah",
           "dateOfBirth": "",
           "sex": "female",
           "weight": 71,
@@ -794,8 +794,8 @@
       "description": "NICE NG243 reference case: morning cortisol 120 nmol/L is below 150, so adrenal insufficiency is suspected (adrenal axis severe, FLAG-ADR-001); every other axis normal.",
       "state": {
         "demographics": {
-          "firstName": "Helen",
-          "lastName": "Barnes",
+          "givenName": "Helen",
+          "familyName": "Barnes",
           "dateOfBirth": "",
           "sex": "female",
           "weight": 68,
@@ -1001,8 +1001,8 @@
       "description": "NICE NG145 reference case: TSH 14 mIU/L with FT4 15 pmol/L (in range) is subclinical hypothyroidism on one result; the flag asks for a repeat after 3 months, not for treatment.",
       "state": {
         "demographics": {
-          "firstName": "Helen",
-          "lastName": "Barnes",
+          "givenName": "Helen",
+          "familyName": "Barnes",
           "dateOfBirth": "",
           "sex": "female",
           "weight": 68,

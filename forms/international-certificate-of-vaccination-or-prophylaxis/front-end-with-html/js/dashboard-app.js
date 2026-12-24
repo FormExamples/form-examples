@@ -31,7 +31,7 @@
     return {
       serial,
       surname,
-      givenNames: given,
+      givenName: given,
       centre,
       issuingCountryAsIso31661Alpha3: country,
       primaryDisease: primary,
@@ -78,7 +78,7 @@
       if (filters.status && r.status !== filters.status) return false;
       if (filters.centre && r.centre !== filters.centre) return false;
       if (filters.search) {
-        const haystack = `${r.surname} ${r.givenNames} ${r.serial}`.toLowerCase();
+        const haystack = `${r.familyName} ${r.givenName} ${r.serial}`.toLowerCase();
         if (!haystack.includes(filters.search)) return false;
       }
       return true;
@@ -107,8 +107,8 @@
       if (r.serial === selectedSerial) tr.classList.add('row-selected');
       tr.innerHTML = `
         <td>${escape(r.serial)}</td>
-        <td>${escape(r.surname)}</td>
-        <td>${escape(r.givenNames)}</td>
+        <td>${escape(r.familyName)}</td>
+        <td>${escape(r.givenName)}</td>
         <td>${escape(r.centre)}</td>
         <td>${escape(r.primaryDisease)}</td>
         <td>${r.entriesCount}</td>
@@ -127,7 +127,7 @@
   function renderDetail(r) {
     const detail = document.getElementById('detail');
     detail.innerHTML = `
-      <h2>${escape(r.serial)} — ${escape(r.givenNames)} ${escape(r.surname)}</h2>
+      <h2>${escape(r.serial)} — ${escape(r.givenName)} ${escape(r.familyName)}</h2>
       <p><strong>Issuing centre:</strong> ${escape(r.centre)} (${escape(r.issuingCountryAsIso31661Alpha3)})</p>
       <p><strong>Status:</strong> ${escape(r.status)} — validity: ${escape(r.validityStatus)}</p>
       <h3>Vaccination entries (${r.entriesCount})</h3>

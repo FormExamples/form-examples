@@ -1,5 +1,8 @@
 # Neurodiversity Adjustment Request — Rust axum + axa + sqlx JSON API
 
+This is a worked example from [Form Examples](https://github.com/FormExamples/form-examples).
+It is not legal or employment advice, and it is not ready for production use.
+
 Pure JSON API back-end for the Neurodiversity Adjustment Request form (a UK
 workplace reasonable-adjustments request for neurodiversity — **not clinical**),
 built with axum + axa + sqlx + PostgreSQL. No HTML, no Tera, no HTMX, no

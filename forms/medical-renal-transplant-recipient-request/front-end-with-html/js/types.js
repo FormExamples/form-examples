@@ -191,7 +191,7 @@ function emptyRequest() {
   return {
     recipient: {
       familyName: '',
-      givenNames: '',
+      givenName: '',
       previousName: '',
       birthDate: '',
       sex: '',

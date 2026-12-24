@@ -33,8 +33,8 @@ function validYellowFever(): Certificate {
   c.clinicianProfessionalStatus = 'MD';
   c.clinicianRegistrationBody = 'GMC';
   c.clinicianRegistrationNumber = '7654321';
-  c.patientSurname = 'Lovelace';
-  c.patientGivenNames = 'Ada';
+  c.patientFamilyName = 'Lovelace';
+  c.patientGivenName = 'Ada';
   c.patientSignature = 'Ada Lovelace';
   c.patientBirthDate = '1990-12-10';
   c.patientSex = 'female';
@@ -79,8 +79,8 @@ function validPolio(): Certificate {
   c.clinicianProfessionalStatus = 'MD';
   c.clinicianRegistrationBody = 'CNOM';
   c.clinicianRegistrationNumber = 'ML-4188';
-  c.patientSurname = 'Diallo';
-  c.patientGivenNames = 'Idrissa';
+  c.patientFamilyName = 'Diallo';
+  c.patientGivenName = 'Idrissa';
   c.patientSignature = 'Idrissa Diallo';
   c.patientBirthDate = '1985-06-02';
   c.patientSex = 'male';
@@ -122,8 +122,8 @@ function incompleteYellowFever(): Certificate {
   c.clinicianProfessionalStatus = 'MD';
   c.clinicianRegistrationBody = '';
   c.clinicianRegistrationNumber = '';
-  c.patientSurname = 'Lindqvist';
-  c.patientGivenNames = 'Sara';
+  c.patientFamilyName = 'Lindqvist';
+  c.patientGivenName = 'Sara';
   c.patientSignature = 'Sara Lindqvist';
   c.patientBirthDate = '1995-09-09';
   c.patientSex = 'female';
@@ -160,8 +160,8 @@ function validWithWarning(): Certificate {
   c.clinicianProfessionalStatus = 'MD';
   c.clinicianRegistrationBody = 'JMA';
   c.clinicianRegistrationNumber = 'JP-2202';
-  c.patientSurname = 'Sato';
-  c.patientGivenNames = 'Yuki';
+  c.patientFamilyName = 'Sato';
+  c.patientGivenName = 'Yuki';
   c.patientSignature = 'Yuki Sato';
   c.patientBirthDate = '1992-04-18';
   c.patientSex = 'female';

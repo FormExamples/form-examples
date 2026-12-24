@@ -8,9 +8,15 @@ name = "neurodiversity-adjustment-response-axum-crate"
 version = "0.1.0"
 edition = "2024"
 rust-version.workspace = true
-publish = false
 autotests = false
-description = "Neurodiversity Adjustment Response back-end JSON API"
+description = "Example back-end JSON API for an employer's response to a UK workplace neurodiversity adjustments request"
+license = "CC-BY-SA-4.0 OR OGL-UK-3.0"
+repository = "https://github.com/FormExamples/form-examples"
+homepage = "https://formexamples.github.io/neurodiversity-adjustment-response/"
+readme = "README.md"
+keywords = ["axum", "forms", "neurodiversity", "workplace", "example"]
+categories = ["web-programming::http-server"]
+exclude = [".claude", ".vibe", ".keep", "AGENTS.md", "index.md"]
 default-run = "neurodiversity-adjustment-response-axum-crate-cli"
 
 [workspace.dependencies]

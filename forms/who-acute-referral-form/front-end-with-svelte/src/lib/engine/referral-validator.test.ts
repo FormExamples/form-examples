@@ -7,8 +7,8 @@ import type { AssessmentData } from './types';
 function emptyAssessment(): AssessmentData {
   return {
     patientIdentification: {
-      patientLastName: '',
-      patientFirstName: '',
+      patientFamilyName: '',
+      patientGivenName: '',
       dateOfBirth: '',
       sex: '',
       patientContactInformation: '',
@@ -114,8 +114,8 @@ function emptyAssessment(): AssessmentData {
  */
 function minimalCompleteAssessment(): AssessmentData {
   const d = emptyAssessment();
-  d.patientIdentification.patientLastName = 'Doe';
-  d.patientIdentification.patientFirstName = 'Jane';
+  d.patientIdentification.patientFamilyName = 'Doe';
+  d.patientIdentification.patientGivenName = 'Jane';
   d.patientIdentification.dateOfBirth = '1985-06-15';
   d.patientIdentification.sex = 'female';
 

@@ -10,7 +10,9 @@
 
   const d = request.data;
 
-  const patientName = $derived([d.patient.firstName, d.patient.lastName].filter(Boolean).join(' '));
+  const patientName = $derived(
+    [d.patient.givenName, d.patient.familyName].filter(Boolean).join(' ')
+  );
 </script>
 
 <Fieldset legend="7. Review and Submit">

@@ -10,7 +10,7 @@ export function createDefaultRequest(): RenalRecipientRequest {
   return {
     recipient: {
       familyName: '',
-      givenNames: '',
+      givenName: '',
       previousName: '',
       birthDate: '',
       sex: '',

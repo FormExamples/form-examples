@@ -336,7 +336,7 @@ function renderStep1() {
   });
   card.appendChild(grid('two-col', [
     textInput({ label: 'Family name', section: 'patient', field: 'familyName', required: true }),
-    textInput({ label: 'Given names', section: 'patient', field: 'givenNames' })
+    textInput({ label: 'Given names', section: 'patient', field: 'givenName' })
   ]));
   card.appendChild(grid('two-col', [
     textInput({ label: 'Date of birth', section: 'patient', field: 'birthDate', type: 'date', required: true }),

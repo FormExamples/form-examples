@@ -9,8 +9,8 @@ export type FitnessDecision =
   'fit-for-duty' | 'fit-with-restrictions' | 'temporarily-unfit' | 'permanently-unfit' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   weight: number | null;
