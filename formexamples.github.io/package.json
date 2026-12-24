@@ -34,7 +34,7 @@
     "svelte-check": "^4.8.2",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "vite": "^8.4.5"
   },
   "imports": {
