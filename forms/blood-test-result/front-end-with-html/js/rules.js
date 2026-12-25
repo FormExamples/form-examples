@@ -56,9 +56,12 @@ function hasAbnormalResult(r) {
  * @returns {boolean}
  */
 function hasAnyClassifiableAbnormality(r) {
-  if (hasAbnormalResult(r)) return true;
-  const structured = structuredReportingCategory(r);
-  return structured !== '' && !structured.includes('G1') && !structured.includes('normal');
+  return hasAbnormalResult(r) || hasDeviatingBand(r);
+}
+
+/** Evaluate both measurements independently of the chosen reporting label. */
+function hasDeviatingBand(r) {
+  return (r.egfr !== null && r.egfr < 90) || (r.hba1cMmolMol !== null && r.hba1cMmolMol >= 42);
 }
 
 /**
@@ -193,7 +196,8 @@ function classifyResult(r) {
  * @returns {string}
  */
 function structuredReportingCategory(r) {
-  if (r.egfr !== null) {
+  // Prefer a deviating band when the two measurements compete for the display field.
+  if (r.egfr !== null && (r.egfr < 90 || r.hba1cMmolMol === null || r.hba1cMmolMol < 42)) {
     if (r.egfr >= 90) return 'eGFR CKD G1 (>=90)';
     if (r.egfr >= 60) return 'eGFR CKD G2 (60-89)';
     if (r.egfr >= 45) return 'eGFR CKD G3a (45-59)';
@@ -264,7 +268,7 @@ function gradeSeverity(r, classification) {
     };
   }
 
-  if (structured !== '' && !structured.includes('G1') && !structured.includes('normal')) {
+  if (hasDeviatingBand(r)) {
     firedRules.push({
       ruleId: 'R-SEV-MINOR-01',
       axis: 'severity',

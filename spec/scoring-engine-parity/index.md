@@ -51,3 +51,10 @@ Rust. The same answers must produce the same grade in every engine a form has.
 - `bin/test-personas` calls the flag detector when the page does (rule 5), and fails a
   form whose detector no persona triggers (rule 6).
 - Rule 7 has no gate. A reviewer checks it.
+
+### Comparing output fields
+
+Compare the union of substantive result paths after adapting representations.
+A missing score, status or band differs from a present one, even if its value
+is null. Explicit per-form mappings document differences in presentation or
+extra metadata. Empty rule and flag collections carry no IDs.

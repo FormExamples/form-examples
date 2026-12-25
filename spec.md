@@ -228,6 +228,14 @@ stylesheet can serve both stacks.
 
 ## 9. Verification
 
+Report pages and their downloads must use a grade computed from the same
+record and answers they display, including after history navigation.
+Wizards with a cached grade clear it when reopened for editing. A report
+can instead recompute its grade from the current answers. When a grade is
+absent, return to the draft and require a new submission.
+Browser tests check the multiplicity of repeated answers on reload, inspect
+saved records and verify submitted values and grades in representative reports.
+
 System-level acceptance (see [`AGENTS.md`](AGENTS.md) `## Verify` for the
 authoritative, up-to-date gate list):
 

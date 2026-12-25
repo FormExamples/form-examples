@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type ElementHandle, type Page } from '@playwright/test';
 
@@ -127,7 +129,8 @@ async function addRecords(page: Page, copies: number): Promise<void> {
       await button.click();
       const editor = page.locator('dialog[open]');
       if (await editor.count()) {
-        await answerAll(page, 'dialog[open] select, dialog[open] input, dialog[open] textarea');
+        const result = await answerAll(page, 'dialog[open] select, dialog[open] input, dialog[open] textarea');
+        expect.soft(result.refused, `"${name}" keeps the record fields`).toEqual([]);
         await editor.getByRole('button', { name: 'Done' }).click();
         await expect(editor, `"${name}" accepts a filled-in record`).toHaveCount(0);
       }
@@ -214,8 +217,17 @@ test(`${SLUG ?? 'svelte'} keeps every answer`, async ({ page }) => {
   const before = await answers(page);
   await page.reload({ waitUntil: 'networkidle' });
   await page.$$eval('main details', (all) => all.forEach((e) => ((e as HTMLDetailsElement).open = true)));
-  const after = new Set(await answers(page));
-  expect.soft(before.filter((a) => !after.has(a)), 'answers lost on reload').toEqual([]);
+  // Consume one occurrence per saved answer. Equal values in two rows must
+  // survive twice. Extra controls may appear when a draft is restored.
+  const remaining = new Map<string, number>();
+  for (const answer of await answers(page)) remaining.set(answer, (remaining.get(answer) ?? 0) + 1);
+  const lost = before.filter((answer) => {
+    const count = remaining.get(answer) ?? 0;
+    if (!count) return true;
+    remaining.set(answer, count - 1);
+    return false;
+  });
+  expect.soft(lost, 'answers lost on reload').toEqual([]);
 
   // 3. The report is a page of its own, or replaces the questions.
   const submit = page.locator('main button[type="submit"], main button[data-variant="primary"]').last();
@@ -246,4 +258,49 @@ test(`${SLUG ?? 'svelte'} keeps every answer`, async ({ page }) => {
     await expect(text, 'an answer given after "Start over" is kept').toHaveValue('Second');
   }
   expect(errors).toEqual([]);
+});
+
+test('Forward and Download PDF use the edited vaccination record and grade', async ({ page }) => {
+  test.skip(SLUG !== 'vaccinations-checklist');
+  const key = 'vaccinations-checklist.front-end-with-svelte.new.v1';
+  const { personas } = JSON.parse(readFileSync('../forms/vaccinations-checklist/examples/personas.json', 'utf8'));
+  await page.goto(`${BASE_URL}/vaccinations-checklist/`);
+  await page.evaluate(([k, v]) => localStorage.setItem(k, v), [key, JSON.stringify(personas[0].state)]);
+  await page.goto(`${BASE_URL}/vaccinations-checklist/vaccinations-checklists/new`, { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: /compute compliance/i }).click();
+  await expect(page.getByText('Fully Immunised', { exact: true })).toBeVisible();
+  await page.goBack();
+  await page.locator('#familyName').fill('Example');
+  await page.locator('input[name="fluCurrent"][value="no"]').check();
+  await page.goForward();
+  await expect(page.getByText('Partially Immunised', { exact: true })).toBeVisible();
+  await expect(page.getByText('Moderate Risk', { exact: true })).toBeVisible();
+  await expect(page.getByText('FLU-001', { exact: true })).toBeVisible();
+  await expect(page.locator('main').last()).toContainText('Priya Example');
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download PDF' }).click();
+  const pdf = execFileSync('pdftotext', ['-layout', await (await download).path(), '-'], { encoding: 'utf8' });
+  expect(pdf).toContain('Priya Example');
+  expect(pdf).toContain('Partially Immunised');
+  expect(pdf).toContain('Moderate Risk');
+  expect(pdf).toMatch(/Influenza \(current season\):\s*No/);
+});
+
+test('a reopened asthma draft requires a fresh grade before showing a report', async ({ page }) => {
+  test.skip(SLUG !== 'asthma-assessment');
+  const url = `${BASE_URL}/asthma-assessment/asthma-assessments/new`;
+  await page.goto(url, { waitUntil: 'networkidle' });
+  await page.locator('#familyName').fill('Before');
+  await page.locator('#dob').fill('1960-06-15');
+  const submit = page.getByRole('button', { name: /compute grade/i });
+  await submit.click();
+  await expect(page.getByRole('button', { name: 'Download PDF' })).toBeVisible();
+  await page.goBack();
+  await page.locator('#familyName').fill('After');
+  await page.goForward();
+  await expect(page).toHaveURL(url);
+  await expect(page.locator('#familyName')).toHaveValue('After');
+  await submit.click();
+  await expect(page.getByRole('button', { name: 'Download PDF' })).toBeVisible();
+  await expect(page.locator('main').last()).toContainText('After');
 });

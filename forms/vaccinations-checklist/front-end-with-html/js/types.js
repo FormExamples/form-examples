@@ -9,8 +9,8 @@
  * @typedef {'yes' | 'no' | ''} YesNo
  * @typedef {'yes' | 'no' | 'unknown' | ''} YesNoUnknown
  * @typedef {'male' | 'female' | 'other' | ''} Sex
- * @typedef {'fully-immunised' | 'partially-immunised' | 'non-compliant' | 'contraindicated'} ComplianceStatus
- * @typedef {'low' | 'moderate' | 'high' | 'critical'} RiskLevel
+ * @typedef {'fully-immunised' | 'partially-immunised' | 'non-compliant' | 'contraindicated' | ''} ComplianceStatus
+ * @typedef {'low' | 'moderate' | 'high' | 'critical' | ''} RiskLevel
  */
 
 /**
@@ -460,7 +460,7 @@ function complianceStatusLabel(status) {
     case 'partially-immunised': return 'Partially Immunised';
     case 'non-compliant':       return 'Non-Compliant';
     case 'contraindicated':     return 'Contraindicated';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -482,7 +482,7 @@ function riskLevelLabel(risk) {
     case 'moderate': return 'Moderate Risk';
     case 'high':     return 'High Risk';
     case 'critical': return 'Critical Risk';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { calculateVaccinationGrade } from '#lib/engine/vaccination-grader.js';
   import { renderPdf } from '#lib/report/pdf-client.js';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
@@ -14,10 +15,13 @@
 
   const id = $derived(page.params.id ?? 'new');
   const data = $derived(assessment.data);
-  const result = $derived(assessment.result);
+  // Forward can revisit this page after Back and an edit to the same draft.
+  const result = $derived(
+    assessment.id === id && assessment.result ? calculateVaccinationGrade(data) : null
+  );
 
   $effect(() => {
-    if (!assessment.result) {
+    if (!result) {
       goto(`/vaccinations-checklist/vaccinations-checklists/${id}`);
     }
   });
@@ -27,7 +31,8 @@
   async function downloadPDF() {
     pdfError = '';
     try {
-      const res = await renderPdf({ data: assessment.data, result: assessment.result });
+      if (!result) return;
+      const res = await renderPdf({ data, result });
       if (res.ok) {
         const blob = await res.blob();
         const url = URL.createObjectURL(blob);
@@ -96,7 +101,11 @@
       <div class="rounded-lg border border-base-300 bg-base-100 p-4 text-center">
         <div class="text-xs uppercase text-base-content/60">Occupational</div>
         <div class="mt-1 font-semibold text-base-content">
-          {result.occupationalComplete ? 'Met' : 'Gaps'}
+          {!data.demographics.occupationCategory
+            ? 'Unanswered'
+            : result.occupationalComplete
+              ? 'Met'
+              : 'Gaps'}
         </div>
       </div>
       <div class="rounded-lg border border-base-300 bg-base-100 p-4 text-center">
@@ -107,7 +116,13 @@
       </div>
       <div class="rounded-lg border border-base-300 bg-base-100 p-4 text-center">
         <div class="text-xs uppercase text-base-content/60">Flu (current)</div>
-        <div class="mt-1 font-semibold text-base-content">{result.fluCurrent ? 'Yes' : 'No'}</div>
+        <div class="mt-1 font-semibold text-base-content">
+          {!data.influenzaVaccination.fluVaccineCurrentSeason
+            ? 'Unanswered'
+            : result.fluCurrent
+              ? 'Yes'
+              : 'No'}
+        </div>
       </div>
     </div>
 

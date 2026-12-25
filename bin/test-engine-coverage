@@ -3,7 +3,8 @@
  * bin/test-engine-coverage — measure how much of each form's scoring engines its
  * example cases run, by line, and fail if a form falls below its recorded figure.
  *
- * Per spec/test-coverage/. The cases are examples/personas.json: bin/test-personas
+ * Per spec/test-coverage/. The cases are examples/personas.json and optional
+ * assertions in examples/engine-checks.cjs. bin/test-personas
  * checks the HTML engine's results on them, and bin/test-engine-parity checks that
  * the Svelte engine gives the same, so every line counted has its result checked.
  * Vitest is not counted. Lines that ran only while the loader looked for the grader
@@ -24,8 +25,7 @@
  *
  * etc/engine-coverage-baseline.tsv holds each form's HTML and Svelte figure, in
  * percent. A figure may not fall. A form that is not listed must reach the target,
- * 99%, so a new form starts there. A "-" means nothing to measure: no engine, or
- * no example cases.
+ * 99%, so a new form starts there. A "-" is reserved for a documented engine-less form.
  *
  * Exits 1 if a form cannot be measured or, with --check-baseline, falls short.
  */
@@ -42,6 +42,14 @@ const BASELINE = path.join(ROOT, 'etc', 'engine-coverage-baseline.tsv');
 const TARGET = 99;
 const NO_TARGET = new RegExp('/(types|utils|labels|options|constants|index|factory|defaults|result-text|report|exports|'
   + 'linkage|sample-data|schemas?|paths|bulk-import|form-export|form-import|restore-banner|wizard|comparison-app)[.][jt]s$');
+// Only these three forms have no scoring engine. See etc/engine-parity-baseline.tsv.
+const ENGINELESS = new Set([
+  'architecture-decision-record', 'legal-requirements-privacy-notice', 'screening-program-privacy-notice',
+]);
+// Care privacy notice puts its DOM renderer and blank-state factory under nonstandard names.
+const excluded = (slug, name) => NO_TARGET.test(name) ||
+  (slug === 'care-privacy-notice' && /\/(notice-text|data-model)\.js$/.test(name));
+
 const SIDES = {
   html: ['bin/test-personas'],
   svelte: ['bin/test-engine-parity', '--generated', '0'],
@@ -54,12 +62,12 @@ function measure(slug, side, dir) {
     const child = spawn(process.execPath,
       ['--no-warnings', '--require', path.join(__dirname, 'lib', 'engine-coverage.js'), ...SIDES[side], slug],
       { cwd: ROOT, env, stdio: 'ignore' });
-    child.on('close', () => done(fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : null));
+    child.on('close', (code) => done(code === 0 && fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : null));
   });
 }
 
-function percent(files) {
-  const scored = Object.entries(files).filter(([name]) => !NO_TARGET.test(name)).map(([, f]) => f);
+function percent(slug, files) {
+  const scored = Object.entries(files).filter(([name]) => !excluded(slug, name)).map(([, f]) => f);
   const lines = scored.reduce((n, f) => n + f.lines, 0);
   // Rounded down, so that 100 means every line.
   return lines ? Math.floor((1000 * scored.reduce((n, f) => n + f.covered, 0)) / lines) / 10 : null;
@@ -118,15 +126,19 @@ async function main() {
     for (const side of Object.keys(SIDES)) {
       const files = results.get(slug)[side];
       if (!files) { fail(`${slug}: the ${side} engine could not be measured`); figures[side] = null; continue; }
-      figures[side] = percent(files);
+      figures[side] = percent(slug, files);
       const known = baseline.get(slug);
-      const least = known ? known[side] : TARGET;
-      if (check && least !== null && (figures[side] === null ? known : figures[side] < least)) {
+      const least = known?.[side] ?? TARGET;
+      if (figures[side] === null) {
+        if (!ENGINELESS.has(slug) || known?.[side] != null) fail(`${slug}: no ${side} scoring coverage (check personas and measured modules)`);
+        continue;
+      }
+      if (check && figures[side] < least) {
         fail(`${slug}: ${side} engine ${show(figures[side])}%, below ${known ? 'its baseline' : 'the target for a new form'}, ${show(least)}%`);
       }
       if (args.includes('--files') || args.includes('--missed')) {
         for (const [name, f] of Object.entries(files)) {
-          console.log(`  ${slug}/${name}: ${f.covered} of ${f.lines} lines${NO_TARGET.test(name) ? ' (no target)' : ''}`);
+          console.log(`  ${slug}/${name}: ${f.covered} of ${f.lines} lines${excluded(slug, name) ? ' (no target)' : ''}`);
           if (args.includes('--missed') && f.missed.length) console.log(`    not run: ${f.missed.join(', ')}`);
         }
       }

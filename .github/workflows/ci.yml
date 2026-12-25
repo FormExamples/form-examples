@@ -176,6 +176,9 @@ jobs:
       - name: Back-end AGENTS.md are not stale
         run: test -z "$(bin/back-end-with-axum/generate-axum-agents.py --list-stale)"
 
+      - name: Coverage, parity and PDF loader regressions
+        run: node --test bin/lib/audit-regressions.test.cjs
+
       - name: Authored personas match engine output
         run: bin/test-personas
 
@@ -832,6 +835,9 @@ jobs:
             slugs="$slugs $slug"
           done
           if [ -n "$slugs" ]; then
+            if [[ " $slugs " == *" vaccinations-checklist "* ]] && ! command -v pdftotext >/dev/null; then
+              sudo apt-get install -y poppler-utils
+            fi
             # shellcheck disable=SC2086 # one word per form
             bin/test-e2e --svelte $slugs
           else

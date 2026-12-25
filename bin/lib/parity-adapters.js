@@ -5,7 +5,9 @@
  * bin/test-engine-parity, so that these forms are compared like the rest.
  *
  * `state` turns the HTML front end's answers into the Svelte one's. `result` turns
- * the HTML engine's result into the Svelte engine's. `blank` turns the HTML blank form
+ * the HTML result into the comparison shape. `svelteResult` projects the Svelte
+ * result and `entry` names a grader when probing picks a different function.
+ * `blank` turns the HTML blank form
  * into what its engine reads, where the page itself does that. Only the layout may change here:
  * a value that differs is a difference between the engines, to be fixed there.
  */
@@ -43,12 +45,43 @@ const number = (v) => (v === '' || v == null ? null : Number(v));
 // Category counts by number -> a list in the same order.
 const hospitalResult = (r) => ({
   reportedCount: r.recordedCount,
+  totalCount: Object.values(r.categoryCounts).reduce((sum, c) => sum + c.total, 0),
   categoryCounts: Object.entries(r.categoryCounts).map(([n, c]) => ({
     category: Number(n), categoryTitle: c.title, reported: c.recorded, total: c.total,
   })),
 });
 
+// One-sided UI detail (extra breakdowns or display text) has no counterpart.
+// Keep these projections local to the form and compare every other path.
+const omit = (...keys) => (result) =>
+  Object.fromEntries(Object.entries(result).filter(([key]) => !keys.includes(key)));
+
 module.exports = {
+  'caprini-venous-thromboembolism-risk-assessment': { result: omit('factorPoints') },
+  'code-of-conduct-notice': { result: omit('validationErrors') },
+  'research-and-planning-privacy-notice': { result: omit('validationErrors') },
+  'first-aid-training-checklist': { svelteResult: omit('passedCount') },
+  'has-bled-score-for-major-bleeding-risk': {
+    result: (r) => Object.fromEntries(Object.entries(r).map(([key, value]) => [
+      key === 'totalScore' ? 'hasBledScore' : key.replace(/Points$/, 'Point'), value,
+    ])),
+  },
+  'medical-records-release-permission': {
+    result: ({ completedFields, totalFields, completenessStatusLabel, ...rest }) =>
+      ({ ...rest, completenessStatus: completenessStatusLabel }),
+  },
+  'orthopedic-assessment': { result: omit('answeredCount') },
+  'sports-medicine-assessment': { svelteResult: omit('answeredCount') },
+  'united-kingdom-council-tax-discount-application': { svelteResult: omit('reasons') },
+  'united-kingdom-driver-and-vehicle-licensing-agency-v1-form': {
+    result: ({ complete, totalRequired, totalSatisfied, sections, missing, ...rest }) => ({
+      ...rest, isComplete: complete, completionRatio: totalRequired ? totalSatisfied / totalRequired : 1,
+      firedValidations: missing,
+    }),
+  },
+  'urinalysis-test-request': { result: omit('fastingOrSpecimen') },
+  'vaccinations-checklist': { result: omit('missingVaccinations') },
+  'ward-round-note': { svelteResult: omit('presence') },
   'cardiology-response': { state: flatten() },
   'fluid-balance-chart': {
     // One list with a direction -> a list for each direction.
@@ -58,6 +91,7 @@ module.exports = {
     },
   },
   'history-and-physical-examination': {
+    svelteResult: omit('componentStatuses'),
     blank: flatten(),
     state: (s) => ({
       encounter: pick(s, '', ['clinicianName', 'clinicianRole', 'registrationNumber', 'clerkedAt', 'careSetting', 'admissionSource']),
@@ -71,6 +105,7 @@ module.exports = {
   'hospital-dashboard-metrics': { result: hospitalResult },
   'hospital-performance-indicators': { result: hospitalResult },
   meeting: {
+    svelteResult: omit('openActionCount'),
     state: (s) => {
       const recurrence = pick(s, 'recurring', ['frequency', 'intervalCount', 'byDayOfWeek', 'byDayOfMonth', 'bySetPosition', 'byMonthOfYear', 'seriesCount', 'seriesUntil']);
       recurrence.intervalCount = number(recurrence.intervalCount);
@@ -92,5 +127,5 @@ module.exports = {
   'neurodiversity-adjustment-request': { state: flatten(PERSON) },
   'neurodiversity-adjustment-response': { state: flatten(PERSON) },
   'neurodiversity-adjustment-review': { state: flatten(PERSON) },
-  'who-surgical-safety-checklist': { state: prefix(['caseDetails', 'summary']) },
+  'who-surgical-safety-checklist': { entry: 'computeStatus', state: prefix(['caseDetails', 'summary']) },
 };

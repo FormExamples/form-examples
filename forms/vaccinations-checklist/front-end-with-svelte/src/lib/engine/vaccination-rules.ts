@@ -85,6 +85,8 @@ export const vaccinationRules: VaccinationRule[] = [
     grade: 3,
     evaluate: (d) =>
       d.demographics.occupationCategory === 'healthcare' &&
+      d.occupationalVaccines.varicellaVaccine !== '' &&
+      d.occupationalVaccines.varicellaHistory !== '' &&
       d.occupationalVaccines.varicellaVaccine !== 'yes' &&
       d.occupationalVaccines.varicellaHistory !== 'yes'
   },

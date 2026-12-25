@@ -42,6 +42,9 @@
       if (assessment.data.application.asOfDate === null) {
         assessment.data.application.asOfDate = todayIso();
       }
+    } else {
+      // Back can reopen a submitted draft. Forward must not reuse its old grade.
+      assessment.result = null;
     }
   });
 

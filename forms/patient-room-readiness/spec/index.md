@@ -58,3 +58,8 @@ confirmation.
 
 Transcribed verbatim from a hospital housekeeping / facilities
 room-readiness proforma.
+
+## Verification
+
+Measure the HTML readiness summary independently of its types and empty
+state factory, as for the Svelte summary.

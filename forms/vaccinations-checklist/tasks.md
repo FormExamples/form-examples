@@ -2,6 +2,9 @@
 
 ## Completed
 
+- [x] Withhold reassuring results for missing scored answers and preserve raised flags.
+- [x] Check that browser history and the downloaded PDF use the edited draft.
+
 - [x] Implement patient form frontend (10 steps)
 - [x] Implement vaccination compliance scoring engine
 - [x] Implement flagged issues detection

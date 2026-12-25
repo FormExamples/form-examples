@@ -37,7 +37,7 @@ blood-cross-match-test-request	75.0	82.1
 blood-cross-match-test-result	74.6	77.0
 blood-donation-assessment	61.4	56.9
 blood-test-request	72.4	83.4
-blood-test-result	81.0	82.5
+blood-test-result	99.7	99.7
 body-mass-index-and-body-surface-area-calculator	92.3	93.2
 bone-marrow-donation-assessment	63.9	64.8
 bowel-cancer-screening-with-faecal-immunochemical-test	79.8	88.7
@@ -53,7 +53,7 @@ cardiology-request	94.3	95.0
 cardiology-response	92.2	94.7
 cardiology-waiting-list-card	67.4	75.4
 cardiopulmonary-resuscitation-training	93.8	94.2
-care-privacy-notice	30.0	100.0
+care-privacy-notice	100.0	100.0
 casualty-card-form	95.2	96.4
 cataract-diagnostic-evaluation	95.9	98.4
 centor-score-for-streptococcal-pharyngitis	95.7	95.8
@@ -261,7 +261,7 @@ partogram	82.1	86.9
 pathology-waiting-list-card	67.4	75.4
 patient-intake	82.5	83.0
 patient-reported-outcome-measures	97.4	98.5
-patient-room-readiness	-	100.0
+patient-room-readiness	100.0	100.0
 patient-satisfaction-survey	98.5	98.5
 pediatric-assessment	99.7	96.8
 perioperative-optimization	87.5	84.5
@@ -364,7 +364,7 @@ urinalysis-test-result	91.7	91.5
 urology-assessment	100.0	100.0
 urology-waiting-list-card	67.4	75.4
 vaccinations-assessment	59.6	97.5
-vaccinations-checklist	84.4	87.8
+vaccinations-checklist	99.5	99.7
 vascular-surgery-waiting-list-card	67.4	75.4
 venereology-waiting-list-card	67.4	75.4
 ward-round-note	99.5	99.6
@@ -377,7 +377,7 @@ who-emergency-first-aid-form	90.2	86.4
 who-emergency-unit-general-form	92.6	89.1
 who-emergency-unit-trauma-form	87.2	84.9
 who-prehospital-form	84.4	82.3
-who-surgical-safety-checklist	99.3	73.0
+who-surgical-safety-checklist	99.4	100.0
 workplace-climate-assessment	92.4	94.5
 workplace-safety-assessment	99.5	99.3
 workplace-stress-assessment	95.1	96.4

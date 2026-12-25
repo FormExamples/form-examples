@@ -88,3 +88,20 @@ Inherits the monorepo compliance baseline: MDCG 2019-11 Rev.1 (EU MDR), UK Medic
 ```sh
 bin/test-form vaccinations-checklist
 ```
+
+## Missing answers and report history
+
+A final fully immunised, low-risk result requires recorded answers for the
+childhood schedule, COVID primary course, current-season influenza, occupation
+and applicable occupational requirements, exposure and contraindications.
+An unanswered occupation leaves occupational coverage unknown. A blank flu
+answer is distinct from No. Name unanswered items, withhold reassuring
+results as empty strings and retain raised results as provisional. A
+recorded contraindication cannot be low risk.
+
+Returning to the report through browser history must show the current
+record and its current grade together, including in the PDF.
+
+The HTML summary helper must preserve an empty compliance status. Its
+simplified statuses map full compliance to compliant, partial compliance
+to partial, and both non-compliance and contraindication to non-compliant.

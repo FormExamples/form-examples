@@ -254,3 +254,28 @@ describe('while the report is incomplete', () => {
     expect(incompleteFlag(createNormalResult())).toBeUndefined();
   });
 });
+
+describe('independent structured findings', () => {
+  for (const egfr of [null, 95, 89]) {
+    for (const hba1cMmolMol of [null, 41, 42, 48]) {
+      it(`combines eGFR ${egfr} and HbA1c ${hba1cMmolMol}`, () => {
+        const abnormal = egfr === 89 || hba1cMmolMol === 42 || hba1cMmolMol === 48;
+        const result = calculateGrade({ ...createNormalResult(), egfr, hba1cMmolMol });
+        expect(result.resultClassification).toBe(abnormal ? 'abnormal' : 'normal');
+        expect(result.abnormalitySeverity).toBe(abnormal ? 'minor' : 'none');
+        expect(result.followUpUrgency).toBe(abnormal ? 'recommended' : 'routine');
+        if (abnormal) expect(result.reportingCategory).toContain(egfr === 89 ? 'eGFR' : 'HbA1c');
+      });
+    }
+  }
+
+  it('keeps a supplied display category separate from grading', () => {
+    const result = calculateGrade({
+      ...createNormalResult(),
+      reportingCategory: 'Panel',
+      hba1cMmolMol: 48
+    });
+    expect(result.reportingCategory).toBe('Panel');
+    expect(result.abnormalitySeverity).toBe('minor');
+  });
+});

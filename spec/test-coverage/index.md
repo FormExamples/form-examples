@@ -43,3 +43,16 @@ To build:
 - `bin/test-coverage` (exists) measures the crates. It must find the LLVM tools by
   itself, or stop with a clear message before it builds.
 - A nightly CI job runs crate coverage on a sample of forms, changing each night.
+
+### Measurement failures
+
+A scored form without a measurement fails the gate, including a new form
+without personas. Only documented engine-less exceptions may be unmeasured.
+A failed child check invalidates its coverage even if it wrote a file.
+Measure decision helpers wherever they live. Keep DOM rendering and empty
+state factories separate from scoring.
+
+Where a public scoring helper accepts inputs the composite grader never
+passes, a form may add synchronous assertions in `examples/engine-checks.cjs`.
+The HTML persona check and the Svelte parity check run these against the
+loaded engine and a copy of the personas. Count them only when they pass.

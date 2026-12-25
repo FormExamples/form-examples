@@ -8,7 +8,7 @@ import { vaccinationRules } from './vaccination-rules.js';
 //
 // Public API:
 //   gradeChecklist(data) -> { status, missingVaccinations, firedRules }
-//     where status is 'compliant' | 'partial' | 'non-compliant'.
+//     where status is '' | 'compliant' | 'partial' | 'non-compliant'.
 //     This is the contract used by the HTML wizard.
 //
 //   calculateVaccinationGrade(data) -> full GradingResult
@@ -25,6 +25,50 @@ import { vaccinationRules } from './vaccination-rules.js';
  * @typedef {import('./types.js').AdditionalFlag} AdditionalFlag
  * @typedef {import('./types.js').GradingResult} GradingResult
  */
+
+/** Missing inputs that could change compliance or risk. */
+function unansweredItems(data) {
+  const missing = [];
+  const need = (value, label) => {
+    if (!value) missing.push(label);
+  };
+  const c = data.childhoodImmunisations;
+  need(c.mmrDose1, 'MMR dose 1');
+  need(c.mmrDose2, 'MMR dose 2');
+  need(c.dtpPrimaryCourse, 'DTP primary course');
+  need(c.dtpBooster, 'DTP booster');
+  need(c.polioPrimaryCourse, 'Polio primary course');
+  need(c.polioBooster, 'Polio booster');
+  const role = data.demographics.occupationCategory;
+  need(role, 'occupation category');
+  const o = data.occupationalVaccines;
+  if (role === 'healthcare') {
+    need(o.hepatitisBCourse, 'hepatitis B course');
+    if (o.hepatitisBCourse === 'yes') need(o.hepatitisBAntiBodyLevel, 'hepatitis B antibody level');
+    if (o.varicellaVaccine !== 'yes' && o.varicellaHistory !== 'yes') {
+      need(o.varicellaVaccine, 'varicella vaccine');
+      need(o.varicellaHistory, 'varicella history');
+    }
+  }
+  if (role === 'healthcare' || role === 'social-care') {
+    need(o.bcgVaccine, 'BCG');
+    need(data.scheduleCompliance.occupationalHealthClearance, 'occupational health clearance');
+  }
+  const covid = data.covid19Vaccination;
+  need(covid.covidPrimaryCourse, 'COVID-19 primary course');
+  if (covid.covidPrimaryCourse === 'yes') need(covid.covidBooster1, 'COVID-19 booster');
+  need(data.influenzaVaccination.fluVaccineCurrentSeason, 'current-season flu vaccine');
+  need(data.scheduleCompliance.activeExposureIncident, 'active exposure incident');
+  need(data.contraindicationsAllergies.liveVaccineContraindicated, 'live vaccine contraindication');
+  const history = data.vaccinationHistory;
+  need(history.immunocompromised, 'immune status');
+  need(history.previousAdverseReaction, 'previous adverse reaction');
+  if (history.previousAdverseReaction === 'yes') need(history.adverseReactionSeverity, 'reaction severity');
+  need(history.pregnantOrPlanning, 'pregnancy status');
+  need(data.travelVaccines.travelPlanned, 'planned travel');
+  if (data.travelVaccines.travelPlanned === 'yes') need(data.travelVaccines.yellowFeverVaccine, 'yellow fever vaccine');
+  return missing;
+}
 
 /**
  * Determine whether childhood immunisation schedule is complete.
@@ -51,10 +95,11 @@ function deriveChildhoodComplete(data) {
  */
 function deriveOccupationalComplete(data) {
   const isHealthcare = data.demographics.occupationCategory === 'healthcare';
-  if (!isHealthcare) return true;
+  if (!isHealthcare) return data.demographics.occupationCategory !== '';
   const o = data.occupationalVaccines;
   return (
     o.hepatitisBCourse === 'yes' &&
+    o.hepatitisBAntiBodyLevel !== '' &&
     o.hepatitisBAntiBodyLevel !== 'inadequate' &&
     (o.varicellaVaccine === 'yes' || o.varicellaHistory === 'yes')
   );
@@ -90,7 +135,7 @@ function deriveMissingVaccinations(data) {
   if (data.covid19Vaccination.covidPrimaryCourse !== 'yes') {
     missing.push('COVID-19 primary course');
   }
-  if (data.influenzaVaccination.fluVaccineCurrentSeason !== 'yes') {
+  if (data.influenzaVaccination.fluVaccineCurrentSeason === 'no') {
     missing.push('Current-season influenza vaccine');
   }
   if (
@@ -173,10 +218,11 @@ function deriveOverallRisk(firedRules, complianceStatus, data) {
  * Map the four-way compliance status onto the simpler three-way wizard
  * status used in the HTML report header.
  * @param {ComplianceStatus} status
- * @returns {'compliant' | 'partial' | 'non-compliant'}
+ * @returns {'' | 'compliant' | 'partial' | 'non-compliant'}
  */
 function simplifyStatus(status) {
   switch (status) {
+    case '':                    return '';
     case 'fully-immunised':     return 'compliant';
     case 'partially-immunised': return 'partial';
     case 'non-compliant':       return 'non-compliant';
@@ -216,14 +262,20 @@ function calculateVaccinationGrade(data) {
   const covidComplete = data.covid19Vaccination.covidPrimaryCourse === 'yes';
   const fluCurrent = data.influenzaVaccination.fluVaccineCurrentSeason === 'yes';
 
-  const complianceStatus = deriveComplianceStatus(
+  const missing = unansweredItems(data);
+  let complianceStatus = deriveComplianceStatus(
     data,
     firedRules,
     childhoodComplete,
     occupationalComplete,
     covidComplete
   );
-  const overallRisk = deriveOverallRisk(firedRules, complianceStatus, data);
+  // A missing answer alone cannot establish a gap or a clean schedule.
+  if (missing.length && !firedRules.some((rule) => rule.grade >= 2) && complianceStatus !== 'contraindicated') {
+    complianceStatus = '';
+  }
+  let overallRisk = deriveOverallRisk(firedRules, complianceStatus, data);
+  if (overallRisk === 'low' && (missing.length || complianceStatus !== 'fully-immunised')) overallRisk = '';
 
   const additionalFlags =
     typeof detectAdditionalFlags === 'function'
@@ -231,6 +283,15 @@ function calculateVaccinationGrade(data) {
       : [];
 
   const missingVaccinations = deriveMissingVaccinations(data);
+
+  if (missing.length) {
+    additionalFlags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      priority: 'low',
+      message: `Unanswered: ${missing.join(', ')}. Any result shown is provisional.`
+    });
+  }
 
   return {
     complianceStatus,
@@ -251,7 +312,7 @@ function calculateVaccinationGrade(data) {
  * the missing-vaccination labels, and the fired rules list.
  *
  * @param {AssessmentData} data
- * @returns {{ status: 'compliant' | 'partial' | 'non-compliant',
+ * @returns {{ status: '' | 'compliant' | 'partial' | 'non-compliant',
  *            missingVaccinations: string[], firedRules: FiredRule[] }}
  */
 function gradeChecklist(data) {

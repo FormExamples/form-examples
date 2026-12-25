@@ -33,6 +33,9 @@
     const seed = sampleAssessments.find((s) => s.id === id)?.data;
     if (assessment.id !== id) {
       assessment.loadForId(id, seed);
+    } else {
+      // Back can reopen a submitted draft. Forward must not reuse its old grade.
+      assessment.result = null;
     }
   });
 

@@ -64,3 +64,25 @@ test('a record is added, checked, changed and removed', async ({ page }) => {
   await expect(add).toBeFocused();
   expect(errors).toEqual([]);
 });
+
+test('each saved allergy retains its own reaction after reload', async ({ page }) => {
+  await page.goto(url, { waitUntil: 'networkidle' });
+  const rows = [['Penicillin', 'Rash'], ['Latex', 'Itching']];
+  for (const [name, reaction] of rows) {
+    await page.getByRole('button', { name: 'Add allergy', exact: true }).click();
+    const editor = page.getByRole('dialog');
+    await editor.getByLabel('Allergen').fill(name);
+    await editor.getByLabel('Reaction').fill(reaction);
+    await editor.getByRole('button', { name: 'Done' }).click();
+    await expect(editor).toBeHidden();
+  }
+  await page.waitForTimeout(700);
+  await page.reload({ waitUntil: 'networkidle' });
+  for (const [name, reaction] of rows) {
+    await page.getByRole('button', { name: `Edit allergy: ${name}` }).click();
+    const editor = page.getByRole('dialog');
+    await expect(editor.getByLabel('Allergen')).toHaveValue(name);
+    await expect(editor.getByLabel('Reaction')).toHaveValue(reaction);
+    await page.keyboard.press('Escape');
+  }
+});

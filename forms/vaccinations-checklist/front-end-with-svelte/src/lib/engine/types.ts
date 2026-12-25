@@ -7,8 +7,8 @@ export type YesNoUnknown = 'yes' | 'no' | 'unknown' | '';
 export type Sex = 'male' | 'female' | 'other' | '';
 
 export type ComplianceStatus =
-  'fully-immunised' | 'partially-immunised' | 'non-compliant' | 'contraindicated';
-export type RiskLevel = 'low' | 'moderate' | 'high' | 'critical';
+  '' | 'fully-immunised' | 'partially-immunised' | 'non-compliant' | 'contraindicated';
+export type RiskLevel = '' | 'low' | 'moderate' | 'high' | 'critical';
 
 export interface Demographics {
   givenName: string;

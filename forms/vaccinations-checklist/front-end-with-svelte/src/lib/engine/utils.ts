@@ -35,6 +35,8 @@ export function bmiCategory(bmi: number | null): string {
 /** Compliance status label. */
 export function complianceStatusLabel(status: ComplianceStatus): string {
   switch (status) {
+    case '':
+      return 'Incomplete';
     case 'fully-immunised':
       return 'Fully Immunised';
     case 'partially-immunised':
@@ -49,6 +51,8 @@ export function complianceStatusLabel(status: ComplianceStatus): string {
 /** Risk level label. */
 export function riskLevelLabel(risk: RiskLevel): string {
   switch (risk) {
+    case '':
+      return 'Incomplete';
     case 'low':
       return 'Low Risk';
     case 'moderate':
@@ -63,6 +67,8 @@ export function riskLevelLabel(risk: RiskLevel): string {
 /** Compliance status colour class. */
 export function complianceStatusColor(status: ComplianceStatus): string {
   switch (status) {
+    case '':
+      return 'bg-base-200 text-base-content border-base-300';
     case 'fully-immunised':
       return 'bg-success text-success-content border-success';
     case 'partially-immunised':
@@ -77,6 +83,8 @@ export function complianceStatusColor(status: ComplianceStatus): string {
 /** Risk level colour class. */
 export function riskLevelColor(risk: RiskLevel): string {
   switch (risk) {
+    case '':
+      return 'bg-base-200 text-base-content border-base-300';
     case 'low':
       return 'bg-success text-success-content border-success';
     case 'moderate':

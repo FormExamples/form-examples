@@ -35,6 +35,9 @@
     if (assessment.id !== id) {
       assessment.loadForId(id, seed);
       errors = [];
+    } else {
+      // Back can reopen a submitted draft. Forward must not reuse its old grade.
+      assessment.result = null;
     }
   });
 
