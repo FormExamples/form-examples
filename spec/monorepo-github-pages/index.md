@@ -22,6 +22,13 @@ Always maintain the GitHub pages subproject: `~/git/<organization>/<repo>/<repo>
 
 To maintain the sibling top-level read-only export project, always use git subtree; never work directly in: `~/git/<organization>/<repo>.github.io`
 
+## Worked examples
+
+The examples page counts the generated scenarios and forms, explains how to
+check a scenario against the engine, and links to the outstanding clinical
+review questions. Example counts and search entries come from the same
+persona files as the regression tests.
+
 ## Forms on the site
 
 Every form's own Svelte front-end is served on the site under its slug, with

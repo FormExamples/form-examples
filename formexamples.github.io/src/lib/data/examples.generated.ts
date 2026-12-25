@@ -1017,6 +1017,30 @@ export const examples: ExampleEntry[] = [
       {
         "name": "partly-answered-result-withheld",
         "description": "A preliminary report saved part-way: overall result status and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing."
+      },
+      {
+        "name": "hba1c-with-no-egfr",
+        "description": "The HbA1c finding must trigger minor severity and recommended follow-up independently of eGFR."
+      },
+      {
+        "name": "hba1c-with-g1",
+        "description": "The HbA1c finding must trigger minor severity and recommended follow-up independently of eGFR."
+      },
+      {
+        "name": "insufficient-no-values",
+        "description": "An insufficient specimen without an impression is inconclusive. Record both the specimen and missing-result flags."
+      },
+      {
+        "name": "unlinked-abnormal-report",
+        "description": "Reporter marks an abnormal result without a linked request. The missing link raises an unexpected finding."
+      },
+      {
+        "name": "hba1c-alone-normal",
+        "description": "With no eGFR recorded, HbA1c supplies the reporting category."
+      },
+      {
+        "name": "both-bands-deviate",
+        "description": "When both bands deviate, display the renal band and retain the structured finding."
       }
     ]
   },
@@ -10512,6 +10536,34 @@ export const examples: ExampleEntry[] = [
       {
         "name": "Agency healthcare assistant - needlestick exposure with anaphylaxis history",
         "description": "Critical-highest healthcare worker: active needlestick exposure from a Hep B-positive source, Hep B course unknown with surface antibody negative, varicella non-immune (no vaccine, unknown history, IgG negative), BCG not received, no current flu vaccine (in a high-risk group as a healthcare worker), MMR dose 2 and polio booster unknown, prior anaphylaxis to an influenza vaccine, egg anaphylaxis, and OH clearance refused. Thirteen rules fire in catalogue order: CH-002, CH-006, OCC-001, OCC-003, OCC-004, FLU-001, FLU-002, FLU-003, CTX-002, SER-003, SER-004, CMP-001, CMP-003 (three at grade 4: OCC-001, CTX-002, CMP-001). liveVaccineContraindicated is 'no' and immunocompromised is 'no', so the contraindicated branch does NOT apply despite anaphylaxis; the grade-4 rules give complianceStatus 'non-compliant' and overallRisk 'critical'. childhoodComplete false, occupationalComplete false, covidComplete true, fluCurrent false. Six flags after the stable priority sort: high FLAG-EXPOSURE-001, FLAG-ANAPH-001, FLAG-EGG-001; medium FLAG-HEPB-001, FLAG-VZV-001, FLAG-OH-001. Five missing vaccinations: MMR dose 2, Polio booster, Hepatitis B course, Varicella vaccination / history, Current-season influenza vaccine."
+      },
+      {
+        "name": "unanswered-flu",
+        "description": "A single omitted answer withholds full compliance and low risk."
+      },
+      {
+        "name": "unanswered-occupation",
+        "description": "A single omitted answer withholds full compliance and low risk."
+      },
+      {
+        "name": "unanswered-contraindication",
+        "description": "A single omitted answer withholds full compliance and low risk."
+      },
+      {
+        "name": "flu-no",
+        "description": "An explicit No raises FLU-001."
+      },
+      {
+        "name": "occupational-gaps",
+        "description": "Healthcare worker with inadequate antibody level, missing COVID primary course and contraindication history. Grade four findings must persist."
+      },
+      {
+        "name": "travel-and-immune-status",
+        "description": "Planned travel and immune status raise independent flags. A missing flu answer must not suppress the raised risk."
+      },
+      {
+        "name": "pregnancy-and-exposure",
+        "description": "An exposure remains critical while contraindications and unanswered items are reported."
       }
     ]
   },

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { REPO_URL } from '#lib/site.js';
   import ExampleCard from '#lib/components/ExampleCard.svelte';
   import { examples } from '#lib/data/examples.generated.js';
 
@@ -22,10 +23,14 @@
 
 <h1 class="text-3xl font-semibold tracking-tight">Examples</h1>
 <p class="mt-2 text-muted">
-  {totalPersonas} hand-curated, engine-verified worked examples across {examples.length} forms — each a realistic
-  scenario with the scoring/grading engine's exact expected output, used as the fleet's regression oracle
-  (<code>bin/test-personas</code>). Forms without a card here have no scoring engine by design (pure
-  documentation or notice forms).
+  Explore {totalPersonas} worked examples across {examples.length} forms. Open a form’s
+  <code>personas.json</code> to compare the answers in <code>state</code> with the expected
+  result in <code>expected</code>. Run <code>bin/test-personas</code> to check those results
+  against the scoring engines.
+</p>
+<p class="mt-2 text-muted">
+  These checks show how the software behaves. See the
+  <a href={`${REPO_URL}/blob/main/docs/clinical-review.md`} class="text-primary underline">open questions for clinical review</a>.
 </p>
 
 <input
