@@ -100,10 +100,7 @@ window.__FORM_STATE__ = {
   getState: () => state,
   setState: (raw) => {
     state = mergeIntoDefaults(raw);
-    saveState(state);
-    // Repopulate today's date so step 3 is pre-filled like the Svelte version.
-    state.acknowledgementSignature.recipientTypedDate =
-      new Date().toISOString().slice(0, 10);
+    state.acknowledgementSignature.recipientTypedDate ||= new Date().toISOString().slice(0, 10);
     saveState(state);
     lastResult = null;
     document.getElementById('report').innerHTML =

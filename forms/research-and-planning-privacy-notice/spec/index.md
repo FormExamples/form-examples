@@ -14,6 +14,10 @@ Full design description: [`index.md`](../index.md).
 
 In scope: the schema, scoring engine, four front-ends (form + dashboard, each in HTML and SvelteKit), and the Rust full-stack crate listed in §5. Out of scope: hosted deployment, authentication, multi-tenancy.
 
+The HTML form preserves the acknowledgement date supplied on import.
+Only a missing or empty date defaults to today. CSV and TSV exports retain
+the supplied date.
+
 ## 3. Scoring system
 
 - **Instrument**: Completeness Validation
