@@ -16,8 +16,14 @@ for them.
 
 ## [Unreleased]
 
-Corrections from the [2026-12-22 audit](docs/audits/2026-12-22.md). No clinician has
-checked them: see [Questions for clinical review](docs/clinical-review.md).
+## [3.0.0] - 2026-12-25
+
+**Breaking change.** Update name fields in API clients and saved drafts before
+upgrading. See the [migration details](spec/person-names/index.md).
+
+This release includes corrections from the [22 December](docs/audits/2026-12-22.md)
+and [25 December](docs/audits/2026-12-25.md) audits. These examples have not been
+clinically validated. See [Questions for clinical review](docs/clinical-review.md).
 
 ### Added
 
@@ -27,7 +33,7 @@ checked them: see [Questions for clinical review](docs/clinical-review.md).
   is answered. `bin/test-flag-priority` and `bin/test-engine-sql-values` compare the
   engines with the SQL. `bin/clinical-use-notice --check` looks for the notice.
 - **Two more checks, run in CI.** `bin/test-engine-coverage` measures how many lines of
-  each form's two engines its personas run (83.4% HTML, 86.7% Svelte on average), and no
+  each form's two engines its personas run (83.7% HTML, 86.8% Svelte on average), and no
   form may fall. `bin/given-family-names` checks the name rule below.
 - **Three example crates on crates.io**: the neurodiversity-adjustment request, response
   and review back ends. They are workplace forms, not clinical ones.
@@ -91,6 +97,14 @@ checked them: see [Questions for clinical review](docs/clinical-review.md).
 
 ### Fixed
 
+- Reopening a Svelte form for editing clears the previous grade. The vaccination
+  checklist report and PDF use the current answers and flag missing responses.
+- A blood report retains the HbA1c finding when eGFR is also recorded.
+- PDF downloads can retry after a script fails to load.
+- Importing a code of conduct or research and planning privacy notice preserves
+  the original signature date in the form and its CSV and TSV exports.
+- The engine checks detect missing result fields and invalid coverage measurements.
+  The website now lists 2,085 worked examples across 380 forms.
 - "Start over" in `united-kingdom-marriage-certificate-application` crashed and left the
   answers on screen.
 - Blank test-result pages showed a hidden "critical finding" alert.

@@ -9,6 +9,21 @@ per-form record, each `forms/<slug>/CHANGELOG.md`.
 
 ## Latest
 
+### 2026-12-25 — v3.0.0 brings new name fields and more reliable reports
+
+- **Before upgrading**, migrate clients and saved drafts for the 145 forms
+  that ask for both parts of a name. The APIs now use `givenName` and
+  `familyName`. The [migration guide](spec/person-names/index.md) explains
+  how the database handles a single stored name. Older exports and drafts
+  can lose name data if opened without conversion.
+- Svelte questionnaires keep answers across reloads. Editing answers clears
+  the old grade. Vaccination reports use the current answers, and blood
+  reports retain both structured findings when both are present.
+- [Explore 2,085 worked examples](https://formexamples.github.io/examples/)
+  across 380 forms. Browser tests check answers and reports, and automated
+  checks compare the two scoring engines. The examples remain unvalidated
+  for clinical use. See [open review questions](docs/clinical-review.md).
+
 ### 2026-12-20 — v2.1.0: site search, Schema.org JSON-LD, Lily 74-theme sync, and `tikv-jemalloc-ctl`
 
 - `formexamples.github.io` gained a per-locale static search index
@@ -119,7 +134,7 @@ representations, both front-ends, and a back-end crate.
 ## Project fact sheet
 
 Figures below are measured from the repository, not estimated. They are current
-as of 2026-12-20 and will drift; `bin/forms-as-kebab-case | wc -l` is the
+as of 2026-12-25 and will drift. `bin/forms-as-kebab-case | wc -l` is the
 authoritative count of forms at any commit.
 
 | | |
@@ -130,8 +145,8 @@ authoritative count of forms at any commit.
 | Generated representations | 2,537 XML + DTD pairs, 2,487 FHIR R5 resources, 2,487 Protocol Buffers schemas, and an OpenAPI 3.1 specification per entity |
 | Front-ends | 383 HTML, 383 SvelteKit |
 | Back-end crates | 383 (Rust, axum + axa + sqlx, JSON API) |
-| Toolchain | 134 executable tools under `bin/`, most with a `--check` drift gate |
-| Tracked files | ~166,000 |
+| Toolchain | 147 executable tools under `bin/`, most with a `--check` drift gate |
+| Tracked files | 164,836 |
 | Started | 2026-03-13 |
 | Licence | CC BY-SA 4.0 or OGL-UK-3.0, at your choice — see [`LICENSE.md`](LICENSE.md) |
 
