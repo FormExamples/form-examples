@@ -13,11 +13,23 @@
 
   <Field label="First-degree relative with CVD under age 60?">
     <RadioGroup label="First-degree relative with CVD under age 60?">
-      <label class="radio-input">
-        <input type="radio" name="familyCVDUnder60" value="yes" bind:group={d.familyCVDUnder60} /> Yes
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="familyCVDUnder60"
+          value="yes"
+          bind:group={d.familyCVDUnder60}
+        /> Yes
       </label>
-      <label class="radio-input">
-        <input type="radio" name="familyCVDUnder60" value="no" bind:group={d.familyCVDUnder60} /> No
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="familyCVDUnder60"
+          value="no"
+          bind:group={d.familyCVDUnder60}
+        /> No
       </label>
     </RadioGroup>
   </Field>
@@ -40,16 +52,18 @@
 
   <Field label="Family history of diabetes?">
     <RadioGroup label="Family history of diabetes?">
-      <label class="radio-input">
+      <label>
         <input
+          class="radio-input"
           type="radio"
           name="familyDiabetesHistory"
           value="yes"
           bind:group={d.familyDiabetesHistory}
         /> Yes
       </label>
-      <label class="radio-input">
+      <label>
         <input
+          class="radio-input"
           type="radio"
           name="familyDiabetesHistory"
           value="no"

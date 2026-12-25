@@ -198,6 +198,14 @@ async function runForm(slug, update, problems) {
     problems.push(`${slug}: grader "${graderName}" not found (set graderHint)`); return { status: 'FAIL', personas: [] };
   }
   const grader = eng.ns[graderName];
+  const checks = path.join(path.dirname(file), 'engine-checks.cjs');
+  if (!update && fs.existsSync(checks)) {
+    try { require(checks)(eng.ns, structuredClone(doc.personas), 'html'); }
+    catch (e) {
+      problems.push(`${slug}: engine-checks.cjs: ${e.message}`);
+      return { status: 'FAIL', personas: [] };
+    }
+  }
 
   // Split-engine flags: an explicit flagsHint, else the discovered detector;
   // `false` opts out. Only used when the grader result carries no flags.

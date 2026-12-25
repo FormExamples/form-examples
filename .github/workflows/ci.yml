@@ -176,6 +176,9 @@ jobs:
       - name: Back-end AGENTS.md are not stale
         run: test -z "$(bin/back-end-with-axum/generate-axum-agents.py --list-stale)"
 
+      - name: Coverage, parity and PDF loader regressions
+        run: node --test bin/lib/audit-regressions.test.cjs
+
       - name: Authored personas match engine output
         run: bin/test-personas
 
@@ -765,7 +768,7 @@ jobs:
     # the nightly full-fleet schedule — excludes only the weekly
     # advisories-only cron. On a push/PR touching only forms/<slug>/… paths,
     # scoped to just the changed forms (see needs.changes.outputs above);
-    # nightly/workflow_dispatch/cross-cutting changes still cover all 356.
+    # nightly/workflow_dispatch/cross-cutting changes still cover every form.
     if: github.event_name != 'schedule' || github.event.schedule != '17 5 * * 1'
     runs-on: ubuntu-latest
     needs: [structure, changes]
@@ -794,14 +797,49 @@ jobs:
           else
             echo "no changed forms in this push/PR; nothing to sweep"
           fi
+
+  # Every question of every Svelte form, answered in a browser. Split like the
+  # svelte job; scoped to the changed forms in the same way.
+  e2e-svelte:
+    name: Svelte end-to-end (shard ${{ matrix.shard }}/4)
+    if: github.event_name != 'schedule' || github.event.schedule != '17 5 * * 1'
+    runs-on: ubuntu-latest
+    needs: [structure, changes]
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+        with:
+          version: '12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '26'
+      - name: Install E2E harness deps
+        working-directory: e2e
+        run: pnpm install --frozen-lockfile
+      - name: Install Playwright browsers
+        working-directory: e2e
+        run: pnpm exec playwright install --with-deps chromium
       - name: Run the Svelte front-end E2E sweep
         run: |
-          ALL="${{ needs.changes.outputs.all }}"
           CHANGED="${{ needs.changes.outputs.forms }}"
-          if [ "$ALL" = "true" ]; then
-            bin/test-e2e --svelte --all
-          elif [ -n "$CHANGED" ]; then
-            bin/test-e2e --svelte $CHANGED
+          ALL="${{ needs.changes.outputs.all }}"
+          slugs=""
+          for slug in $(bin/forms-shard ${{ matrix.shard }} 4); do
+            if [ "$ALL" != "true" ]; then
+              case " $CHANGED " in *" $slug "*) ;; *) continue ;; esac
+            fi
+            slugs="$slugs $slug"
+          done
+          if [ -n "$slugs" ]; then
+            if [[ " $slugs " == *" vaccinations-checklist "* ]] && ! command -v pdftotext >/dev/null; then
+              sudo apt-get install -y poppler-utils
+            fi
+            # shellcheck disable=SC2086 # one word per form
+            bin/test-e2e --svelte $slugs
           else
-            echo "no changed forms in this push/PR; nothing to sweep"
+            echo "no changed forms in this shard; nothing to sweep"
           fi

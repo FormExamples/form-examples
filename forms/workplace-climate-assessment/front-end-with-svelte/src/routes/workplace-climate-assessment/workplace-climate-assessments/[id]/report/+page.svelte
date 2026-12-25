@@ -102,7 +102,7 @@
         {result.compositeScore !== null ? `${result.compositeScore} / 100` : 'No items answered'}
       </div>
       <div class="mt-2 text-lg font-semibold">{categoryLabel(result.category)} climate</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         {result.answeredCount} of {result.totalCount} graded items answered · generated
         {new Date(result.timestamp).toLocaleString()}
       </div>

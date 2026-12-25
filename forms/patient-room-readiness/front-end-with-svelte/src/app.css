@@ -896,3 +896,12 @@ input[type='radio'].radio-input {
 .text-warning {
   color: var(--color-warning-text);
 }
+
+.text-info {
+  color: color-mix(in oklch, var(--color-info) 22%, var(--color-base-content));
+}
+.text-base-content\/40,
+.text-base-content\/50,
+.text-base-content\/60 {
+  color: var(--color-muted);
+}

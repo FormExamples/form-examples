@@ -96,8 +96,8 @@
               </span>
               <div>
                 <div class="font-medium">{rule.message}</div>
-                <div class="mt-1 text-sm opacity-80">{rule.remediation}</div>
-                <div class="mt-1 font-mono text-xs opacity-70">{rule.ruleId} · {rule.citation}</div>
+                <div class="mt-1 text-sm">{rule.remediation}</div>
+                <div class="mt-1 font-mono text-xs">{rule.ruleId} · {rule.citation}</div>
               </div>
             </div>
           </div>
@@ -129,7 +129,7 @@
             </span>
             <div>
               <div class="font-medium">{flag.message}</div>
-              <div class="mt-1 text-sm opacity-80">{flag.remediation}</div>
+              <div class="mt-1 text-sm">{flag.remediation}</div>
             </div>
           </div>
         {/each}
@@ -188,7 +188,7 @@
               >
                 trust corporation
               </span>{/if}
-            {#if a.person.dateOfBirth}<span class="opacity-70">
+            {#if a.person.dateOfBirth}<span>
                 — born {a.person.dateOfBirth}
               </span>{/if}
           </li>

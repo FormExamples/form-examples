@@ -35,11 +35,23 @@
 
   <Field label="Currently on blood pressure treatment?">
     <RadioGroup label="Currently on blood pressure treatment?">
-      <label class="radio-input">
-        <input type="radio" name="onBpTreatment" value="yes" bind:group={bp.onBpTreatment} /> Yes
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="onBpTreatment"
+          value="yes"
+          bind:group={bp.onBpTreatment}
+        /> Yes
       </label>
-      <label class="radio-input">
-        <input type="radio" name="onBpTreatment" value="no" bind:group={bp.onBpTreatment} /> No
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="onBpTreatment"
+          value="no"
+          bind:group={bp.onBpTreatment}
+        /> No
       </label>
     </RadioGroup>
   </Field>

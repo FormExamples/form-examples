@@ -1,4 +1,5 @@
-import { CHECKLIST_ITEMS, emptyAssessment, summariseReadiness } from './types.js';
+import { CHECKLIST_ITEMS, emptyAssessment } from './types.js';
+import { summariseReadiness } from './summary.js';
 
 // Patient Room Readiness — inspection wizard (vanilla JS).
 //

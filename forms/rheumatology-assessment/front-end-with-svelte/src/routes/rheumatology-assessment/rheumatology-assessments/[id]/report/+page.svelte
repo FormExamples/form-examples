@@ -91,7 +91,7 @@
         {/if}
       </div>
       <div class="mt-1 text-lg">{diseaseActivityLabel(result.diseaseActivity)}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
@@ -208,7 +208,7 @@
       <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
         <h2 class="mb-4 text-lg font-bold text-base-content">Medications</h2>
         <ul class="list-disc space-y-1 pl-5 text-sm text-base-content/80">
-          {#each allMeds as med (med.category + med.name)}
+          {#each allMeds as med, index (index)}
             <li>
               <span class="font-medium">[{med.category}]</span>
               {med.name}
@@ -225,7 +225,7 @@
       <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
         <h2 class="mb-4 text-lg font-bold text-base-content">Allergies</h2>
         <ul class="list-disc space-y-1 pl-5 text-sm text-base-content/80">
-          {#each data.allergies.drugAllergies as allergy (allergy.allergen)}
+          {#each data.allergies.drugAllergies as allergy, index (index)}
             <li>
               <strong>{allergy.allergen}</strong> — {allergy.reaction}
               {#if allergy.severity}

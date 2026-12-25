@@ -80,7 +80,7 @@
     <div class="mb-6 rounded-xl border-2 p-6 text-center {bandColor(result.band)}">
       <div class="text-3xl font-bold">EPDS: {scoreDisplay(result)}</div>
       <div class="mt-2 text-sm font-semibold">{bandDisplay(result)}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

@@ -77,7 +77,7 @@
       <div class="text-3xl font-bold">
         {validityStatusLabel(result.validityStatus)}
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Validity period: {validityPeriodLabel(result.validFrom, result.validUntil)}
       </div>
     </div>

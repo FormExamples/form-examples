@@ -82,7 +82,7 @@
       <div class="mt-2 text-sm">
         {result.answeredCount} of 35 items answered across seven HSE domains
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()} · anonymous response
       </div>
     </div>

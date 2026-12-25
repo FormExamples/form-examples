@@ -108,6 +108,7 @@
     bind:this={fileInput}
     type="file"
     accept="application/json,.json"
+    aria-label="JSON file to import"
     class="sr-only"
     onchange={onFileChosen}
   />

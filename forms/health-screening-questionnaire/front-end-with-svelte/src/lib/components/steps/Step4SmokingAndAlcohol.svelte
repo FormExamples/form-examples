@@ -13,33 +13,34 @@
 
   const d = questionnaireStore.data;
 
-  // The native <select> value is a string; the model stores a number.
-  // These proxies keep the two in step without leaking strings into the engine.
-  let auditCFrequencyProxy = $state(
-    d.smokingAlcohol.auditCFrequency === null ? '' : String(d.smokingAlcohol.auditCFrequency)
-  );
-  $effect(() => {
-    d.smokingAlcohol.auditCFrequency =
-      auditCFrequencyProxy === '' ? null : Number(auditCFrequencyProxy);
-  });
-  let auditCTypicalQuantityProxy = $state(
-    d.smokingAlcohol.auditCTypicalQuantity === null
-      ? ''
-      : String(d.smokingAlcohol.auditCTypicalQuantity)
-  );
-  $effect(() => {
-    d.smokingAlcohol.auditCTypicalQuantity =
-      auditCTypicalQuantityProxy === '' ? null : Number(auditCTypicalQuantityProxy);
-  });
-  let auditCBingeFrequencyProxy = $state(
-    d.smokingAlcohol.auditCBingeFrequency === null
-      ? ''
-      : String(d.smokingAlcohol.auditCBingeFrequency)
-  );
-  $effect(() => {
-    d.smokingAlcohol.auditCBingeFrequency =
-      auditCBingeFrequencyProxy === '' ? null : Number(auditCBingeFrequencyProxy);
-  });
+  // A <select> holds a string and the model a number. These read and write the
+  // store itself: a local copy would show a restored draft as blank, then overwrite it.
+  const selected = {
+    get auditCFrequency() {
+      return d.smokingAlcohol.auditCFrequency === null
+        ? ''
+        : String(d.smokingAlcohol.auditCFrequency);
+    },
+    set auditCFrequency(value) {
+      d.smokingAlcohol.auditCFrequency = value === '' ? null : Number(value);
+    },
+    get auditCTypicalQuantity() {
+      return d.smokingAlcohol.auditCTypicalQuantity === null
+        ? ''
+        : String(d.smokingAlcohol.auditCTypicalQuantity);
+    },
+    set auditCTypicalQuantity(value) {
+      d.smokingAlcohol.auditCTypicalQuantity = value === '' ? null : Number(value);
+    },
+    get auditCBingeFrequency() {
+      return d.smokingAlcohol.auditCBingeFrequency === null
+        ? ''
+        : String(d.smokingAlcohol.auditCBingeFrequency);
+    },
+    set auditCBingeFrequency(value) {
+      d.smokingAlcohol.auditCBingeFrequency = value === '' ? null : Number(value);
+    }
+  };
 </script>
 
 <Fieldset legend="4. Lifestyle — Smoking and Alcohol">
@@ -75,7 +76,7 @@
     <Select
       id="smokingAlcohol-auditCFrequency"
       label="AUDIT-C: how often do you have a drink containing alcohol?"
-      bind:value={auditCFrequencyProxy}
+      bind:value={selected.auditCFrequency}
     >
       <option value="">— Select —</option>
       {#each AUDIT_C_FREQUENCY as option (option.value)}
@@ -90,7 +91,7 @@
     <Select
       id="smokingAlcohol-auditCTypicalQuantity"
       label="AUDIT-C: how many standard drinks on a typical drinking day?"
-      bind:value={auditCTypicalQuantityProxy}
+      bind:value={selected.auditCTypicalQuantity}
     >
       <option value="">— Select —</option>
       {#each AUDIT_C_TYPICAL_QUANTITY as option (option.value)}
@@ -105,7 +106,7 @@
     <Select
       id="smokingAlcohol-auditCBingeFrequency"
       label="AUDIT-C: how often do you have six or more drinks on one occasion?"
-      bind:value={auditCBingeFrequencyProxy}
+      bind:value={selected.auditCBingeFrequency}
     >
       <option value="">— Select —</option>
       {#each AUDIT_C_BINGE_FREQUENCY as option (option.value)}

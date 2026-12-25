@@ -1,4 +1,6 @@
-import type { AssessmentData } from '#lib/engine/types.js';
+import type { AQ10Questionnaire, AssessmentData } from '#lib/engine/types.js';
+import { aq10ScoringDirections } from '#lib/engine/aq10-rules.js';
+import { aq10ScoreFromResponse } from '#lib/engine/utils.js';
 import { calculateAQ10 } from '#lib/engine/aq10-grader.js';
 import { detectAdditionalFlags } from '#lib/engine/flagged-issues.js';
 import { createDefaultAssessment } from '#lib/stores/assessment.svelte.js';
@@ -21,30 +23,17 @@ export interface DashboardRow {
   flagCount: number;
 }
 
-/** Per-question AQ-10 scoring direction (agree vs disagree scores 1). */
-const DIR: Record<number, 'agree' | 'disagree'> = {
-  1: 'agree',
-  2: 'disagree',
-  3: 'disagree',
-  4: 'disagree',
-  5: 'disagree',
-  6: 'disagree',
-  7: 'agree',
-  8: 'agree',
-  9: 'disagree',
-  10: 'agree'
-};
-
-/** Build a q1..q10 answer set; `scores[i]` true means answer in the scoring direction. */
-function answers(scores: boolean[]) {
-  const q: Record<string, string> = {};
-  for (let i = 1; i <= 10; i++) {
-    const d = DIR[i];
-    const scoring = d === 'agree' ? 'definitely-agree' : 'definitely-disagree';
-    const notScoring = d === 'agree' ? 'definitely-disagree' : 'definitely-agree';
-    q[`q${i}`] = scores[i - 1] ? scoring : notScoring;
-  }
-  return q;
+/** The ten answers and their scores; `scoring[i]` true means an answer that scores 1. */
+function answers(scoring: boolean[]): AQ10Questionnaire {
+  const q = createDefaultAssessment().aq10Questionnaire;
+  const raw: Record<string, string> = {};
+  scoring.forEach((scores, i) => {
+    const key = `q${i + 1}` as Exclude<keyof AQ10Questionnaire, 'rawResponses'>;
+    const agrees = (aq10ScoringDirections[i + 1] === 'agree') === scores;
+    raw[key] = agrees ? 'definitely-agree' : 'definitely-disagree';
+    q[key] = aq10ScoreFromResponse(i + 1, raw[key]);
+  });
+  return { ...q, rawResponses: raw };
 }
 
 function sample(
@@ -56,7 +45,7 @@ function sample(
 ): AssessmentData {
   const a = createDefaultAssessment();
   a.demographics = { ...a.demographics, givenName, familyName, dateOfBirth: dob, sex };
-  a.aq10Questionnaire = answers(Array.from({ length: 10 }, (_, i) => i < scoreCount)) as never;
+  a.aq10Questionnaire = answers(Array.from({ length: 10 }, (_, i) => i < scoreCount));
   return a;
 }
 

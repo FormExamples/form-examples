@@ -80,7 +80,7 @@
         <span>{formatPercent(result.percent)}</span>
         <span>{result.answeredCount} of {result.totalRules} items scored</span>
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

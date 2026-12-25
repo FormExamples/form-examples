@@ -8,11 +8,16 @@
 
   const a = assessment.data.asaAirway;
 
-  // Mallampati class is numeric; bridge the string-valued <select> to a number.
-  let mallampati = $state(a.mallampatiClass === null ? '' : String(a.mallampatiClass));
-  $effect(() => {
-    a.mallampatiClass = mallampati === '' ? null : Number(mallampati);
-  });
+  // A <select> holds a string and the model a number. These read and write the
+  // store itself: a local copy would show a restored draft as blank, then overwrite it.
+  const selected = {
+    get mallampatiClass() {
+      return a.mallampatiClass === null ? '' : String(a.mallampatiClass);
+    },
+    set mallampatiClass(value) {
+      a.mallampatiClass = value === '' ? null : Number(value);
+    }
+  };
 </script>
 
 <Fieldset legend="Step 3 of 12 — ASA & airway assessment">
@@ -43,7 +48,11 @@
   </Field>
 
   <Field label="Mallampati class" inputId="asaAirway-mallampatiClass">
-    <Select id="asaAirway-mallampatiClass" label="Mallampati class" bind:value={mallampati}>
+    <Select
+      id="asaAirway-mallampatiClass"
+      label="Mallampati class"
+      bind:value={selected.mallampatiClass}
+    >
       <option value="">— Select —</option>
       <option value="1">1</option>
       <option value="2">2</option>

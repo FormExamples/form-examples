@@ -34,7 +34,12 @@
         label="Which decisions are joint?"
         description="Brief summary; long lists continue on LPC sheet 2."
       >
-        <TextareaInput bind:value={store.data.decisionModeMixedText} rows={4} maxlength={2000} />
+        <TextareaInput
+          label="Which decisions are joint?"
+          bind:value={store.data.decisionModeMixedText}
+          rows={4}
+          maxlength={2000}
+        />
       </Field>
     </div>
   {/if}

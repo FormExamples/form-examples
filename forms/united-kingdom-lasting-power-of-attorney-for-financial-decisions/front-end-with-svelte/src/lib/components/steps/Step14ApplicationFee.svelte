@@ -28,7 +28,11 @@
         label="Phone number for card payment"
         description="The OPG will call this number to take card details."
       >
-        <TextInput type="tel" bind:value={app.cardPaymentPhone} />
+        <TextInput
+          label="Phone number for card payment"
+          type="tel"
+          bind:value={app.cardPaymentPhone}
+        />
       </Field>
     </div>
   {/if}
@@ -54,7 +58,7 @@
     {#if app.isRepeatApplication}
       <div class="ml-6">
         <Field label="Previous OPG case number">
-          <TextInput bind:value={app.repeatCaseNumber} />
+          <TextInput label="Previous OPG case number" bind:value={app.repeatCaseNumber} />
         </Field>
       </div>
     {/if}

@@ -82,14 +82,14 @@
       <div class="rounded-xl border-2 p-6 text-center {reviewStatusColor(result.reviewStatus)}">
         <div class="text-3xl font-bold">{reviewStatusLabel(result.reviewStatus)}</div>
         <div class="mt-2 text-sm font-semibold">Review status</div>
-        <div class="mt-2 text-sm opacity-75">
+        <div class="mt-2 text-sm">
           Generated {new Date(result.timestamp).toLocaleString()}
         </div>
       </div>
       <div class="rounded-xl border-2 p-6 text-center {burdenBandColor(result.burdenBand)}">
         <div class="text-3xl font-bold">{burdenBandDisplay(result)}</div>
         <div class="mt-2 text-sm font-semibold">Composite medicines burden</div>
-        <div class="mt-2 text-sm opacity-75">
+        <div class="mt-2 text-sm">
           ACB {result.anticholinergicBurdenScore} · {result.regularMedicineCount} regular medicine(s)
         </div>
       </div>
@@ -176,7 +176,7 @@
           Flagged issues ({result.flaggedIssues.length})
         </h2>
         <div class="space-y-2">
-          {#each result.flaggedIssues as flag (flag.id)}
+          {#each result.flaggedIssues as flag, index (index)}
             <div
               class="flex items-start gap-3 rounded-lg border p-3 {priorityColor(flag.priority)}"
             >

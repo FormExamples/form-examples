@@ -76,10 +76,10 @@
     <!-- Overall status banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {axisStatusColor(result.overallStatus)}">
       <div class="text-3xl font-bold">{overallStatusText(result)}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Overall endocrine status · {result.answeredCount} of 6 axes graded
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

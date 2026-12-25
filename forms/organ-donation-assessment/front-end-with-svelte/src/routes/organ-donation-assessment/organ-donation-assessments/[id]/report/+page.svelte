@@ -88,12 +88,12 @@
         </span>
       </div>
       {#if result.eligibility !== result.suggestedEligibility}
-        <div class="mt-3 text-sm opacity-75">
+        <div class="mt-3 text-sm">
           Engine-suggested eligibility: {eligibilityLabel(result.suggestedEligibility)} (assessor decision
           shown above).
         </div>
       {/if}
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

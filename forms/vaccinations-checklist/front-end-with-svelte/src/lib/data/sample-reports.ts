@@ -66,6 +66,8 @@ function fullyImmunised(): AssessmentData {
     fluVaccineCurrentSeason: 'yes',
     fluVaccineType: 'standard'
   };
+  d.travelVaccines.travelPlanned = 'no';
+  d.contraindicationsAllergies.liveVaccineContraindicated = 'no';
   d.scheduleCompliance = {
     ...d.scheduleCompliance,
     occupationalHealthClearance: 'yes',

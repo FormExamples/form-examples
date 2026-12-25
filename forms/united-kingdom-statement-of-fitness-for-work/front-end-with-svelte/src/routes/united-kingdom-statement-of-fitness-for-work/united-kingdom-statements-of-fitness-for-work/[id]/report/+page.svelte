@@ -83,7 +83,7 @@
         {#if result.periodDays !== null}<span>{result.periodDays} days</span>{/if}
         <span>{periodComplianceLabel(result.periodCompliance)}</span>
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
@@ -126,7 +126,7 @@
               </span>
               <div>
                 <div class="font-medium">{flag.description}</div>
-                <div class="text-sm opacity-90">Suggested: {flag.suggestedAction}</div>
+                <div class="text-sm">Suggested: {flag.suggestedAction}</div>
               </div>
             </div>
           {/each}

@@ -12,14 +12,32 @@
 <Fieldset legend="Step 7 \u2014 Lifestyle factors">
   <Field label="Smoking status">
     <RadioGroup label="Smoking status">
-      <label class="radio-input">
-        <input type="radio" name="smokingStatus" value="never" bind:group={d.smokingStatus} /> Never
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="smokingStatus"
+          value="never"
+          bind:group={d.smokingStatus}
+        /> Never
       </label>
-      <label class="radio-input">
-        <input type="radio" name="smokingStatus" value="former" bind:group={d.smokingStatus} /> Former
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="smokingStatus"
+          value="former"
+          bind:group={d.smokingStatus}
+        /> Former
       </label>
-      <label class="radio-input">
-        <input type="radio" name="smokingStatus" value="current" bind:group={d.smokingStatus} /> Current
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="smokingStatus"
+          value="current"
+          bind:group={d.smokingStatus}
+        /> Current
       </label>
     </RadioGroup>
   </Field>

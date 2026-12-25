@@ -191,6 +191,13 @@ function blank(): AssessmentData {
 function fullyImmunised(): AssessmentData {
   const d = blank();
   d.demographics.familyName = 'Test';
+  d.demographics.occupationCategory = 'education';
+  d.scheduleCompliance.activeExposureIncident = 'no';
+  d.contraindicationsAllergies.liveVaccineContraindicated = 'no';
+  d.vaccinationHistory.immunocompromised = 'no';
+  d.vaccinationHistory.previousAdverseReaction = 'no';
+  d.vaccinationHistory.pregnantOrPlanning = 'no';
+  d.travelVaccines.travelPlanned = 'no';
   d.demographics.dateOfBirth = '1985-01-01';
   d.childhoodImmunisations.mmrDose1 = 'yes';
   d.childhoodImmunisations.mmrDose2 = 'yes';
@@ -213,6 +220,33 @@ describe('calculateVaccinationGrade', () => {
     expect(r.covidComplete).toBe(true);
     expect(r.fluCurrent).toBe(true);
     expect(r.firedRules.length).toBe(0);
+  });
+
+  it('withholds reassuring results for each single unanswered scoring item', () => {
+    const complete = fullyImmunised();
+    for (const section of Object.values(complete)) {
+      for (const [key, value] of Object.entries(section)) {
+        if (!value || ['familyName', 'dateOfBirth'].includes(key)) continue;
+        section[key] = '';
+        const result = calculateVaccinationGrade(complete);
+        expect(result.complianceStatus, key).toBe('');
+        expect(result.overallRisk, key).toBe('');
+        expect(
+          result.additionalFlags.some((f) => f.id === 'FLAG-INCOMPLETE-001'),
+          key
+        ).toBe(true);
+        section[key] = value;
+      }
+    }
+  });
+
+  it('keeps a raised result when another answer is missing', () => {
+    const d = fullyImmunised();
+    d.influenzaVaccination.fluVaccineCurrentSeason = '';
+    d.scheduleCompliance.activeExposureIncident = 'yes';
+    const r = calculateVaccinationGrade(d);
+    expect(r.overallRisk).toBe('critical');
+    expect(r.additionalFlags.map((f) => f.id)).toContain('FLAG-EXPOSURE-001');
   });
 
   it('flags childhood gaps as partially immunised', () => {

@@ -16,11 +16,23 @@
 
   <Field label="Family history of coronary heart disease?">
     <RadioGroup label="Family history of coronary heart disease?">
-      <label class="radio-input">
-        <input type="radio" name="familyChdHistory" value="yes" bind:group={f.familyChdHistory} /> Yes
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="familyChdHistory"
+          value="yes"
+          bind:group={f.familyChdHistory}
+        /> Yes
       </label>
-      <label class="radio-input">
-        <input type="radio" name="familyChdHistory" value="no" bind:group={f.familyChdHistory} /> No
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="familyChdHistory"
+          value="no"
+          bind:group={f.familyChdHistory}
+        /> No
       </label>
     </RadioGroup>
   </Field>
@@ -49,16 +61,18 @@
 
   <Field label="Family history of stroke?">
     <RadioGroup label="Family history of stroke?">
-      <label class="radio-input">
+      <label>
         <input
+          class="radio-input"
           type="radio"
           name="familyStrokeHistory"
           value="yes"
           bind:group={f.familyStrokeHistory}
         /> Yes
       </label>
-      <label class="radio-input">
+      <label>
         <input
+          class="radio-input"
           type="radio"
           name="familyStrokeHistory"
           value="no"
@@ -70,16 +84,18 @@
 
   <Field label="Family history of diabetes?">
     <RadioGroup label="Family history of diabetes?">
-      <label class="radio-input">
+      <label>
         <input
+          class="radio-input"
           type="radio"
           name="familyDiabetesHistory"
           value="yes"
           bind:group={f.familyDiabetesHistory}
         /> Yes
       </label>
-      <label class="radio-input">
+      <label>
         <input
+          class="radio-input"
           type="radio"
           name="familyDiabetesHistory"
           value="no"

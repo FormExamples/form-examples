@@ -22,8 +22,15 @@
 <fieldset class="field radio-group" role="radiogroup" aria-label={label}>
   <legend class="label" data-required={required || undefined}>{label}</legend>
   {#each options as opt (opt.value)}
-    <label class="radio-input" data-checked={value === opt.value || undefined}>
-      <input type="radio" {name} value={opt.value} bind:group={value} {required} />
+    <label data-checked={value === opt.value || undefined}>
+      <input
+        class="radio-input"
+        type="radio"
+        {name}
+        value={opt.value}
+        bind:group={value}
+        {required}
+      />
       <span>{opt.label}</span>
     </label>
   {/each}

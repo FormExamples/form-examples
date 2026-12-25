@@ -40,16 +40,18 @@
     description="e.g. numbness, tingling, burning sensation in feet"
   >
     <RadioGroup label="Neuropathy symptoms">
-      <label class="radio-input">
+      <label>
         <input
+          class="radio-input"
           type="radio"
           name="neuropathySymptoms"
           value="yes"
           bind:group={d.neuropathySymptoms}
         /> Yes
       </label>
-      <label class="radio-input">
+      <label>
         <input
+          class="radio-input"
           type="radio"
           name="neuropathySymptoms"
           value="no"
@@ -95,35 +97,50 @@
 
   <Field label="History of foot ulcer">
     <RadioGroup label="History of foot ulcer">
-      <label class="radio-input">
-        <input type="radio" name="footUlcerHistory" value="yes" bind:group={d.footUlcerHistory} /> Yes
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="footUlcerHistory"
+          value="yes"
+          bind:group={d.footUlcerHistory}
+        /> Yes
       </label>
-      <label class="radio-input">
-        <input type="radio" name="footUlcerHistory" value="no" bind:group={d.footUlcerHistory} /> No
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="footUlcerHistory"
+          value="no"
+          bind:group={d.footUlcerHistory}
+        /> No
       </label>
     </RadioGroup>
   </Field>
 
   <Field label="Erectile dysfunction">
     <RadioGroup label="Erectile dysfunction">
-      <label class="radio-input">
+      <label>
         <input
+          class="radio-input"
           type="radio"
           name="erectileDysfunction"
           value="yes"
           bind:group={d.erectileDysfunction}
         /> Yes
       </label>
-      <label class="radio-input">
+      <label>
         <input
+          class="radio-input"
           type="radio"
           name="erectileDysfunction"
           value="no"
           bind:group={d.erectileDysfunction}
         /> No
       </label>
-      <label class="radio-input">
+      <label>
         <input
+          class="radio-input"
           type="radio"
           name="erectileDysfunction"
           value="notApplicable"

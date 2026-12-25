@@ -11,7 +11,7 @@
   <h1 class="mb-6 text-2xl font-bold text-base-content">{t('appTitle')}</h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
-      href={`/${plural}/new`}
+      href={`/medical-language-speaking-assessment-for-cymraeg/${plural}/new`}
       class="group rounded-lg border border-primary bg-primary p-6 text-primary-content shadow-sm transition hover:opacity-90"
     >
       <h2 class="text-lg font-semibold">{t('startNewAssessment')}</h2>
@@ -21,7 +21,7 @@
       <span class="mt-4 inline-block text-sm font-semibold">{t('startCta')}</span>
     </a>
     <a
-      href={`/${plural}`}
+      href={`/medical-language-speaking-assessment-for-cymraeg/${plural}`}
       class="group rounded-lg border border-base-300 bg-base-100 p-6 text-base-content shadow-sm transition hover:border-primary hover:shadow"
     >
       <h2 class="text-lg font-semibold">{t('dashboardTitle')}</h2>

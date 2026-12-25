@@ -80,10 +80,10 @@
       <div class="mt-2 text-sm font-semibold">
         {result.breakdown || 'Incomplete'} · {severityBandLabel(result.severityBand)}
       </div>
-      <div class="mt-1 text-sm opacity-75">
+      <div class="mt-1 text-sm">
         GCS-Pupils: {result.gcsP !== null ? result.gcsP : 'Not scored'}
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

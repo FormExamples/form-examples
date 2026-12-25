@@ -14,10 +14,20 @@
   </p>
   <div class="space-y-4">
     <Field label="Preferences (optional, non-binding)">
-      <TextareaInput bind:value={store.data.preferencesText} rows={5} maxlength={2000} />
+      <TextareaInput
+        label="Preferences (optional, non-binding)"
+        bind:value={store.data.preferencesText}
+        rows={5}
+        maxlength={2000}
+      />
     </Field>
     <Field label="Instructions (legally binding)">
-      <TextareaInput bind:value={store.data.instructionsText} rows={5} maxlength={2000} />
+      <TextareaInput
+        label="Instructions (legally binding)"
+        bind:value={store.data.instructionsText}
+        rows={5}
+        maxlength={2000}
+      />
     </Field>
   </div>
 </section>

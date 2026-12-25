@@ -77,12 +77,12 @@
         <span>Linguistic {result.linguisticTotal} / 24</span>
         <span>Clinical {result.clinicalTotal} / 15</span>
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         {isAtOrAboveClinicalThreshold(result.grade)
           ? 'At or above the typical Welsh-medium clinical threshold (Grade B / CEFR C1).'
           : 'Below the typical Welsh-medium clinical threshold (Grade B / CEFR C1).'}
       </div>
-      <div class="mt-1 text-sm opacity-75">
+      <div class="mt-1 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

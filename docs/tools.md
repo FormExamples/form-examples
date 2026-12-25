@@ -2834,9 +2834,12 @@ Three things the copies did are kept where the component is used:
 
 A <fieldset class="fieldset"> written by hand with a plain legend becomes Lily's Fieldset.
 Every Lily TextAreaInput also gets autoResize, so a long note is not hidden in a small box.
+The classes radio-input and checkbox-input go on the <input>, never on the <label> around it:
+the theme makes whatever has them the size of a tick box, so the label's words spill out.
 
---check lists each copy that Lily's component could replace , each hand-written
-fieldset and each TextAreaInput without autoResize, and exits 1 if there are any.
+--check lists each copy that Lily's component could replace, each hand-written fieldset,
+each TextAreaInput without autoResize and each label with an input's class, and exits 1 if
+there are any.
 ```
 
 <h2 id="svelte-lily-data-grid"><code>bin/svelte-lily-data-grid</code></h2>
@@ -3362,8 +3365,10 @@ page they have as little as 1.8:1 contrast, where WCAG AA asks for 4.5:1. In eac
 front-end-with-svelte/src/app.css, this uses the colours Lily's themes give for text,
 --lily-error-text and --lily-success-text, for text, borders and the step list's badges, and
 gives the badges a mark that shows in a dark theme. Hints are 75% of the reading colour, not
-62%, which was too pale in 22 of the 74 themes. The Svelte counterpart of
-bin/html-error-message-contrast-fix. --check is the CI drift detector.
+62%, which was too pale in 22 of the 74 themes, and so is text that Tailwind would make 60%
+of the reading colour or less. Text in the .svelte files is never faded with an opacity
+class, which made the small print on a report's coloured panels too pale. The Svelte
+counterpart of bin/html-error-message-contrast-fix. --check is the CI drift detector.
 ```
 
 <h2 id="svelte-share-button-refactor"><code>bin/svelte-share-button-refactor</code></h2>
@@ -3737,8 +3742,9 @@ Usage:
 ```text
 bin/test-e2e — run the Playwright smoke + accessibility sweep over form
  front-ends. The HTML harness drives every form's single-page wizard from a
- static server; the Svelte harness builds and previews each app, then checks
- its welcome route.
+ static server; the Svelte harness builds and previews each app, several at a
+ time, checks its welcome route, then answers every question of the form: each
+ answer must stay, come back after a reload, and reach the report.
 
  Usage:
    bin/test-e2e [--html] [--svelte] [--all | <slug> ...]
@@ -3851,7 +3857,8 @@ Per form it checks:
     openapi/combined/         every path starts with /api/<slug>/, every operation is
                               tagged <slug>, and x-namespace names the form
     openapi/*.yaml            the same tag and x-namespace on each per-entity file
-    front-end-with-svelte/    src/routes/ holds only <slug>/ and SvelteKit root files
+    front-end-with-svelte/    src/routes/ holds only <slug>/ and SvelteKit root files, and every
+                              link and goto() to a path of this site stays under /<slug>/
     xml/*.xml                 the root element carries xmlns="https://formexamples.github.io/<slug>/xml"
     fhir/r5/, examples/,      no UUID is shared with another form (each form's example
     xml/                      ids are UUIDv5 names within it; see bin/lib/example_ids.py)

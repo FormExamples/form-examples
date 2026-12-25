@@ -18,7 +18,7 @@
   <div class="border-l-4 {fitnessBandColor(r.band)} p-4 my-4 rounded">
     <p class="font-semibold text-lg">Fitness band: {fitnessBandText(r.band, r.provisional)}</p>
     <p class="text-sm mt-1">{r.deskRecommendation}</p>
-    <p class="text-xs mt-2 opacity-80">Valid until: {r.validUntil || 'not signed'}</p>
+    <p class="text-xs mt-2">Valid until: {r.validUntil || 'not signed'}</p>
     {#if r.missingItems.length > 0}
       <p class="text-sm mt-2">Not answered: {r.missingItems.join(', ')}</p>
     {/if}

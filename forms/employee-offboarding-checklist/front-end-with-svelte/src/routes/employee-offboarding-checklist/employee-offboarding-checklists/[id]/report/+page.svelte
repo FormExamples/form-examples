@@ -72,10 +72,10 @@
     <div class="mb-6 rounded-xl border-2 p-6 text-center {outcomeColor(result.outcome)}">
       <div class="text-3xl font-bold">{outcomeLabel(result.outcome)}</div>
       <div class="mt-2 text-sm">{outcomeDescription(result.outcome)}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Mandatory items satisfied: {result.mandatorySatisfied} / {result.mandatoryTotal} ({result.completionPercent}%)
       </div>
-      <div class="mt-1 text-sm opacity-75">
+      <div class="mt-1 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

@@ -128,3 +128,15 @@ Inherits the monorepo compliance baseline: MDCG 2019-11 Rev.1 (EU MDR), UK Medic
 ```sh
 bin/test-form blood-test-result
 ```
+
+## Concurrent structured findings
+
+Evaluate eGFR and HbA1c independently for classification and severity.
+A non-deviating measurement must never suppress the other measurement's
+finding. When deriving a single display label, prefer a deviating band,
+with eGFR first on ties. A supplied category still controls display only.
+
+The public follow-up helper also accepts an explicit major severity
+without a critical value. That combination calls for the existing urgent
+branch. Test it directly because the composite grader only derives major
+severity from a critical value, which always takes precedence.

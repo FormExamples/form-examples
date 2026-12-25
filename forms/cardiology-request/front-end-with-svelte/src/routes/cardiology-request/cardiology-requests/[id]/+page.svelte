@@ -66,7 +66,7 @@
       return;
     }
     requestStore.result = calculateGrade(requestStore.data);
-    goto(`/cardiology-requests/${id}/report`);
+    goto(`/cardiology-request/cardiology-requests/${id}/report`);
   }
 
   function startOver() {

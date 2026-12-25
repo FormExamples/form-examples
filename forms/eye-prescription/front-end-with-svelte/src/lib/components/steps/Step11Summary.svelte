@@ -87,7 +87,7 @@
           none
         </span>
       {:else}
-        {#each r.additionalFlags as f (f.flagId)}
+        {#each r.additionalFlags as f, index (index)}
           <span
             class="inline-block px-2 py-0.5 mr-1 rounded-full text-xs border {priorityClass(
               f.priority
@@ -134,13 +134,13 @@
   {#if r.additionalFlags.length > 0}
     <h3 class="text-sm font-semibold text-base-content/70 mt-4 mb-2">Safety flags</h3>
     <ul class="space-y-2">
-      {#each r.additionalFlags as f (f.flagId)}
+      {#each r.additionalFlags as f, index (index)}
         <li class="border-l-4 pl-3 py-2 rounded {priorityClass(f.priority)}">
-          <div class="text-xs uppercase tracking-wide font-semibold opacity-70">
+          <div class="text-xs uppercase tracking-wide font-semibold">
             {f.category} · {f.priority} · {f.eye}
           </div>
           <div class="text-sm">{f.description}</div>
-          <div class="text-xs italic opacity-80 mt-1">{f.suggestedAction}</div>
+          <div class="text-xs italic mt-1">{f.suggestedAction}</div>
         </li>
       {/each}
     </ul>

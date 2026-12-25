@@ -39,7 +39,11 @@
           class="border rounded px-2 py-1"
           bind:value={bb.name}
         />
-        <select class="border rounded px-2 py-1" bind:value={bb.parentOrdinal}>
+        <select
+          class="border rounded px-2 py-1"
+          aria-label="Parent block"
+          bind:value={bb.parentOrdinal}
+        >
           <option value={null}>Top-level (no parent)</option>
           {#each topLevelBlocks() as tl (tl.ordinal)}
             {#if tl.ordinal !== bb.ordinal}

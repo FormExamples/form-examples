@@ -89,7 +89,7 @@
           Lowest standardised score: {result.lowestScore} ({scoreBandLabel(result.lowestScore)})
         {/if}
       </div>
-      <div class="mt-1 text-sm opacity-75">
+      <div class="mt-1 text-sm">
         Based on {result.answeredCount} of {result.domainScores.length} domain scores · Generated {new Date(
           result.timestamp
         ).toLocaleString()}

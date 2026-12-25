@@ -137,7 +137,7 @@
           result
         )}
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Supporting NEWS2 aggregate: {news2Text(result)} · generated
         {new Date(result.timestamp).toLocaleString()}
       </div>

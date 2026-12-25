@@ -103,7 +103,7 @@
         <span>{result.filledSections}/{result.totalSections} sections</span>
         {#if result.chosenPosition}<span>Chosen: {result.chosenPosition}</span>{/if}
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

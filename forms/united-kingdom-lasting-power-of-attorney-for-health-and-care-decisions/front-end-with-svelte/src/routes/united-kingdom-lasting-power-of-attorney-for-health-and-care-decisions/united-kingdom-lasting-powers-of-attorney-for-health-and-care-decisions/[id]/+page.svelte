@@ -2,6 +2,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { lpaStore } from '#lib/stores/lpa.svelte.js';
+  import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { STEPS, STEP_COUNT } from '#lib/config/steps.js';
   import { sampleLpas } from '#lib/data/sample-reports.js';
 
@@ -120,6 +121,8 @@
       </ul>
     </ErrorSummary>
   {/if}
+
+  <RestoreBanner show={lpaStore.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="LP1H application" onsubmit={submit}>
     {#each STEPS.slice(0, STEP_COUNT) as step, i (step.number)}

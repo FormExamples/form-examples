@@ -78,7 +78,7 @@
         PSQI: {psqiScoreText(result.psqiScore, result.answeredPoints)}
       </div>
       <div class="mt-1 text-lg">{psqiCategoryText(result.psqiCategory, result.provisional)}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

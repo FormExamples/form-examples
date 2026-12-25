@@ -8,18 +8,22 @@
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
   <Field label="Address line 1">
-    <TextInput bind:value={address.addressLine1} placeholder="House number and street" />
+    <TextInput
+      label="Address line 1"
+      bind:value={address.addressLine1}
+      placeholder="House number and street"
+    />
   </Field>
   <Field label="Address line 2">
-    <TextInput bind:value={address.addressLine2} placeholder="Locality" />
+    <TextInput label="Address line 2" bind:value={address.addressLine2} placeholder="Locality" />
   </Field>
   <Field label="Address line 3">
-    <TextInput bind:value={address.addressLine3} placeholder="Town / city" />
+    <TextInput label="Address line 3" bind:value={address.addressLine3} placeholder="Town / city" />
   </Field>
   <Field label="Postcode">
-    <TextInput bind:value={address.postcode} placeholder="e.g. SW1A 1AA" />
+    <TextInput label="Postcode" bind:value={address.postcode} placeholder="e.g. SW1A 1AA" />
   </Field>
   <Field label="Country">
-    <TextInput bind:value={address.countryAsIso3166_1Alpha2} placeholder="GB" />
+    <TextInput label="Country" bind:value={address.countryAsIso3166_1Alpha2} placeholder="GB" />
   </Field>
 </div>

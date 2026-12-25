@@ -30,8 +30,9 @@
 <fieldset class="field checkbox-group" role="group" aria-label={label} {...restProps}>
   <legend class="label">{label}</legend>
   {#each options as opt (opt.value)}
-    <label class="checkbox-input" data-checked={values.includes(opt.value) || undefined}>
+    <label data-checked={values.includes(opt.value) || undefined}>
       <input
+        class="checkbox-input"
         type="checkbox"
         checked={values.includes(opt.value)}
         onchange={() => toggle(opt.value)}

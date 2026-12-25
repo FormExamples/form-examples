@@ -143,7 +143,7 @@
             </tr>
           </thead>
           <tbody>
-            {#each beneficiaries(data) as b (b.name)}
+            {#each beneficiaries(data) as b, index (index)}
               <tr class="border-b border-base-200">
                 <td class="py-2 pr-4">{b.name}</td>
                 <td class="py-2 pr-4">{relationshipLabel(b.relationship as never) || '—'}</td>

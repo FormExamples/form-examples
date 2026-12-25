@@ -60,11 +60,23 @@
 
   <Field label="Fasting sample?">
     <RadioGroup label="Fasting sample?">
-      <label class="radio-input">
-        <input type="radio" name="fastingSample" value="yes" bind:group={c.fastingSample} /> Yes
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="fastingSample"
+          value="yes"
+          bind:group={c.fastingSample}
+        /> Yes
       </label>
-      <label class="radio-input">
-        <input type="radio" name="fastingSample" value="no" bind:group={c.fastingSample} /> No
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="fastingSample"
+          value="no"
+          bind:group={c.fastingSample}
+        /> No
       </label>
     </RadioGroup>
   </Field>

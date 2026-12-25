@@ -47,6 +47,8 @@ export interface AQ10Questionnaire {
   q8: AQ10Score | null;
   q9: AQ10Score | null;
   q10: AQ10Score | null;
+  /** The answer chosen for each question; the score alone does not say which one it was. */
+  rawResponses?: Record<string, string>;
 }
 
 export interface SocialCommunication {

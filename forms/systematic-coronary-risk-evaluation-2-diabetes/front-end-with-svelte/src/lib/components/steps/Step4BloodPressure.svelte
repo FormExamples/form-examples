@@ -32,16 +32,18 @@
 
   <Field label="On antihypertensive medication">
     <RadioGroup label="On antihypertensive medication">
-      <label class="radio-input">
+      <label>
         <input
+          class="radio-input"
           type="radio"
           name="onAntihypertensive"
           value="yes"
           bind:group={d.onAntihypertensive}
         /> Yes
       </label>
-      <label class="radio-input">
+      <label>
         <input
+          class="radio-input"
           type="radio"
           name="onAntihypertensive"
           value="no"
@@ -68,22 +70,46 @@
     description="Target: <130/80 mmHg for most diabetes patients (ESC 2023)"
   >
     <RadioGroup label="Blood pressure at target">
-      <label class="radio-input">
-        <input type="radio" name="bpAtTarget" value="yes" bind:group={d.bpAtTarget} /> Yes
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="bpAtTarget"
+          value="yes"
+          bind:group={d.bpAtTarget}
+        /> Yes
       </label>
-      <label class="radio-input">
-        <input type="radio" name="bpAtTarget" value="no" bind:group={d.bpAtTarget} /> No
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="bpAtTarget"
+          value="no"
+          bind:group={d.bpAtTarget}
+        /> No
       </label>
     </RadioGroup>
   </Field>
 
   <Field label="Home blood pressure monitoring">
     <RadioGroup label="Home blood pressure monitoring">
-      <label class="radio-input">
-        <input type="radio" name="homeBpMonitoring" value="yes" bind:group={d.homeBpMonitoring} /> Yes
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="homeBpMonitoring"
+          value="yes"
+          bind:group={d.homeBpMonitoring}
+        /> Yes
       </label>
-      <label class="radio-input">
-        <input type="radio" name="homeBpMonitoring" value="no" bind:group={d.homeBpMonitoring} /> No
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="homeBpMonitoring"
+          value="no"
+          bind:group={d.homeBpMonitoring}
+        /> No
       </label>
     </RadioGroup>
   </Field>

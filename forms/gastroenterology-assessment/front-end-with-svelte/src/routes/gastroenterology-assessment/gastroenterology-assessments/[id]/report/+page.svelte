@@ -78,7 +78,7 @@
         Score: {severityScoreText(result.severityScore, result.partialScore)}
       </div>
       <div class="mt-1 text-lg">{severityLabel(result.severityLevel, result.provisional)}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
@@ -172,7 +172,7 @@
       <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
         <h2 class="mb-4 text-lg font-bold text-base-content">Drug allergies</h2>
         <ul class="list-disc space-y-1 pl-5 text-sm text-base-content/80">
-          {#each data.allergiesDiet.drugAllergies as allergy (allergy.allergen)}
+          {#each data.allergiesDiet.drugAllergies as allergy, index (index)}
             <li>
               <strong>{allergy.allergen}</strong> — {allergy.reaction}
               {#if allergy.severity}
@@ -195,7 +195,7 @@
       <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
         <h2 class="mb-4 text-lg font-bold text-base-content">Other medications</h2>
         <ul class="list-disc space-y-1 pl-5 text-sm text-base-content/80">
-          {#each data.currentMedications.otherMedications as med (med.name)}
+          {#each data.currentMedications.otherMedications as med, index (index)}
             <li>{med.name} {med.dose} {med.frequency}</li>
           {/each}
         </ul>

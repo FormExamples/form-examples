@@ -72,11 +72,23 @@
 
   <Field label="On statin therapy">
     <RadioGroup label="On statin therapy">
-      <label class="radio-input">
-        <input type="radio" name="onStatin" value="yes" bind:group={d.onStatin} /> Yes
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="onStatin"
+          value="yes"
+          bind:group={d.onStatin}
+        /> Yes
       </label>
-      <label class="radio-input">
-        <input type="radio" name="onStatin" value="no" bind:group={d.onStatin} /> No
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="onStatin"
+          value="no"
+          bind:group={d.onStatin}
+        /> No
       </label>
     </RadioGroup>
   </Field>
@@ -92,16 +104,18 @@
     description="e.g. Ezetimibe, PCSK9 inhibitor, fibrate"
   >
     <RadioGroup label="On other lipid-lowering therapy">
-      <label class="radio-input">
+      <label>
         <input
+          class="radio-input"
           type="radio"
           name="onOtherLipidTherapy"
           value="yes"
           bind:group={d.onOtherLipidTherapy}
         /> Yes
       </label>
-      <label class="radio-input">
+      <label>
         <input
+          class="radio-input"
           type="radio"
           name="onOtherLipidTherapy"
           value="no"

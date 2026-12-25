@@ -7,14 +7,25 @@
 
   const a = assessment.data.allergies;
 
-  let envAllergenText = $state(a.environmentalAllergens.join(', '));
-
-  $effect(() => {
-    assessment.data.allergies.environmentalAllergens = envAllergenText
+  const listOf = (text: string) =>
+    text
       .split(',')
       .map((s) => s.trim())
       .filter((s) => s.length > 0);
-  });
+
+  // What was typed, commas and spaces included, for as long as it still says what
+  // the store holds; otherwise (a restored draft, "Start over") the store's list.
+  let typed = $state('');
+  const environmental = {
+    get text() {
+      const stored = a.environmentalAllergens.join(', ');
+      return listOf(typed).join(', ') === stored ? typed : stored;
+    },
+    set text(value) {
+      typed = value;
+      a.environmentalAllergens = listOf(value);
+    }
+  };
 </script>
 
 <Fieldset legend="Allergies">
@@ -34,7 +45,7 @@
       aria-describedby="envAllergens-desc"
       label="Environmental allergens"
       rows={3}
-      bind:value={envAllergenText}
+      bind:value={environmental.text}
     />
   </Field>
 </Fieldset>

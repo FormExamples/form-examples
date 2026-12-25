@@ -161,7 +161,7 @@
           Foot: {decisionLabel(result.footXrayIndicated)}
         </span>
       </div>
-      <div class="mt-2 text-sm opacity-90">
+      <div class="mt-2 text-sm">
         Unable to bear weight:
         <span
           class="inline-block rounded-full border px-2 py-0.5 {weightBearingColor(
@@ -171,7 +171,7 @@
           {weightBearingLabel(result.unableToBearWeight)}
         </span>
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

@@ -32,6 +32,7 @@
           description="When and how this replacement takes over."
         >
           <TextareaInput
+            label="Step-in condition (optional)"
             bind:value={store.data.replacementAttorneys[i].replacementStepInCondition}
             rows={2}
             maxlength={500}

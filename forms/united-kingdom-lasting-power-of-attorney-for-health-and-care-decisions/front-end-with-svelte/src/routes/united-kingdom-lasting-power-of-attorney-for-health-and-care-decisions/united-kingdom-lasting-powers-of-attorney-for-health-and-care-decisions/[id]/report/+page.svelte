@@ -68,7 +68,7 @@
       <span>{v.completenessScore}% complete</span>
       {#if v.effectiveDate}<span>Effective {v.effectiveDate}</span>{/if}
     </div>
-    <div class="mt-2 text-sm opacity-75">
+    <div class="mt-2 text-sm">
       Engine v{v.engineVersion} · generated {new Date(v.computedAt).toLocaleString()}
     </div>
   </div>
@@ -113,7 +113,7 @@
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-4 text-lg font-bold text-base-content">Ambiguity and risk flags</h2>
       <ul class="space-y-2 text-sm">
-        {#each v.additionalFlags as flag (flag.flagId)}
+        {#each v.additionalFlags as flag, index (index)}
           <li class="rounded-lg border border-base-300 bg-base-200 p-3">
             <span class="font-mono text-xs text-base-content/60">{flag.category}</span>
             <span class="ml-1 text-base-content">— {flag.description}</span>

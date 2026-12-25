@@ -2,6 +2,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { store } from '#lib/state.svelte.js';
+  import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { STEPS } from '#lib/config/steps.js';
   import { sampleOperationNotes } from '#lib/data/sample-reports.js';
 
@@ -120,6 +121,8 @@
       </ErrorSummary>
     </div>
   {/if}
+
+  <RestoreBanner show={store.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Medical operation note" onsubmit={submit}>
     <div id="form-sections">

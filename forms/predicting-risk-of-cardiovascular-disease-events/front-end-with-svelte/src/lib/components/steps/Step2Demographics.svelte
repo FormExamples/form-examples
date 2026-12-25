@@ -25,11 +25,11 @@
 
   <Field label="Sex" required error={assessment.errors['step-2-sex']}>
     <RadioGroup label="Sex" id="step-2-sex">
-      <label class="radio-input">
-        <input type="radio" name="sex" value="male" bind:group={d.sex} /> Male
+      <label>
+        <input class="radio-input" type="radio" name="sex" value="male" bind:group={d.sex} /> Male
       </label>
-      <label class="radio-input">
-        <input type="radio" name="sex" value="female" bind:group={d.sex} /> Female
+      <label>
+        <input class="radio-input" type="radio" name="sex" value="female" bind:group={d.sex} /> Female
       </label>
     </RadioGroup>
   </Field>

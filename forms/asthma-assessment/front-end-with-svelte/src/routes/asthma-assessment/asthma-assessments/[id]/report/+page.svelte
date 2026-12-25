@@ -72,7 +72,7 @@
       <div class="mt-2 text-sm">
         Based on {result.answeredCount} of 5 ACT questions answered.
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

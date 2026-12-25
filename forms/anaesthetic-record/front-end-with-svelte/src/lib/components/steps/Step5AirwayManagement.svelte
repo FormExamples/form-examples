@@ -8,11 +8,16 @@
 
   const a = assessment.data.airway;
 
-  // Cormack-Lehane grade is numeric; bridge the string-valued <select>.
-  let cormack = $state(a.cormackLehaneGrade === null ? '' : String(a.cormackLehaneGrade));
-  $effect(() => {
-    a.cormackLehaneGrade = cormack === '' ? null : Number(cormack);
-  });
+  // A <select> holds a string and the model a number. These read and write the
+  // store itself: a local copy would show a restored draft as blank, then overwrite it.
+  const selected = {
+    get cormackLehaneGrade() {
+      return a.cormackLehaneGrade === null ? '' : String(a.cormackLehaneGrade);
+    },
+    set cormackLehaneGrade(value) {
+      a.cormackLehaneGrade = value === '' ? null : Number(value);
+    }
+  };
 </script>
 
 <Fieldset legend="Step 5 of 12 — Airway management">
@@ -70,7 +75,7 @@
       id="airway-cormackLehaneGrade"
       aria-describedby="airway-cormackLehaneGrade-desc"
       label="Cormack–Lehane grade of view"
-      bind:value={cormack}
+      bind:value={selected.cormackLehaneGrade}
     >
       <option value="">— Select —</option>
       <option value="1">1</option>

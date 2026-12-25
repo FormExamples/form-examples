@@ -70,7 +70,7 @@
     <div class="mb-6 rounded-xl border-2 p-6 text-center {severityColor(result.severityLevel)}">
       <div class="text-3xl font-bold">SNOT-22: {scoreText(result)}</div>
       <div class="mt-2 text-sm">{severityText(result)}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         {result.answeredCount} of 22 items answered · Generated {new Date(
           result.timestamp
         ).toLocaleString()}

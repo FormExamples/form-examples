@@ -8,9 +8,10 @@
 
   const d = assessment.data.demographics;
 
-  $effect(() => {
-    assessment.data.demographics.ageYears = calculateAge(d.dateOfBirth);
-  });
+  // Work out the age only when the date of birth changes, so an age typed over it stays.
+  function setAge() {
+    d.ageYears = calculateAge(d.dateOfBirth);
+  }
 
   const sexOptions = [
     { value: 'male', label: 'Male' },
@@ -33,7 +34,13 @@
 
   <div class="field-grid field-grid-3">
     <Field label="Date of birth" required inputId="dob">
-      <DateInput id="dob" label="Date of birth" required bind:value={d.dateOfBirth} />
+      <DateInput
+        id="dob"
+        label="Date of birth"
+        required
+        bind:value={d.dateOfBirth}
+        onchange={setAge}
+      />
     </Field>
     <Field label="Age (years)" description="Auto-calculated, or override" inputId="ageYears">
       <NumberInput

@@ -75,7 +75,11 @@
             class="border rounded px-2 py-1"
             bind:value={item.protocol}
           />
-          <select class="border rounded px-2 py-1" bind:value={item.direction}>
+          <select
+            class="border rounded px-2 py-1"
+            aria-label="Direction"
+            bind:value={item.direction}
+          >
             <option value="">Direction —</option>
             <option value="inbound">Inbound</option>
             <option value="outbound">Outbound</option>
@@ -136,7 +140,11 @@
             class="border rounded px-2 py-1"
             bind:value={item.protocol}
           />
-          <select class="border rounded px-2 py-1" bind:value={item.direction}>
+          <select
+            class="border rounded px-2 py-1"
+            aria-label="Direction"
+            bind:value={item.direction}
+          >
             <option value="">Direction —</option>
             <option value="inbound">Inbound</option>
             <option value="outbound">Outbound</option>

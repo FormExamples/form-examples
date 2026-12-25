@@ -153,6 +153,9 @@ function substance({ result, flags }) {
   const out = { flags: {}, rules: {}, values: {} };
   const walk = (v, key, at) => {
     if (Array.isArray(v)) {
+      // Empty rule/flag arrays contribute no IDs, just like populated ones
+      // contribute no scalar value at the array path.
+      if (!v.length && /flag|issue|rule/i.test(key)) return;
       if (v.some((e) => isObject(e) && (e.id || e.ruleId || e.code || e.flagId))) {
         for (const e of v) {
           if (!isObject(e)) continue;
@@ -181,7 +184,12 @@ function differences(a, b) {
       else if (a[kind][id] !== b[kind][id]) out.push(`${name} ${id}: ${a[kind][id] || "''"} in HTML, ${b[kind][id] || "''"} in Svelte`);
     }
   }
-  for (const k of Object.keys(a.values)) if (k in b.values && a.values[k] !== b.values[k]) out.push(`${k.replace(/\[\d+\]/g, '[]')} differs`);
+  for (const k of new Set([...Object.keys(a.values), ...Object.keys(b.values)])) {
+    const name = k.replace(/\[\d+\]/g, '[]');
+    if (!Object.hasOwn(a.values, k)) out.push(`${name}: only in Svelte`);
+    else if (!Object.hasOwn(b.values, k)) out.push(`${name}: only in HTML`);
+    else if (a.values[k] !== b.values[k]) out.push(`${name} differs`);
+  }
   return [...new Set(out)];
 }
 
@@ -210,8 +218,13 @@ async function compareForm(slug, count) {
   if (svelte.error) return { status: 'not-comparable', why: `Svelte engine: ${svelte.error}` };
 
   const file = path.join(ROOT, 'forms', slug, 'examples', 'personas.json');
-  const { blank = (s) => s, state: toSvelte = (s) => s, result: toResult = (r) => r } = ADAPTERS[slug] || {};
+  const { blank = (s) => s, state: toSvelte = (s) => s, result: toResult = (r) => r, svelteResult = (r) => r, entry } = ADAPTERS[slug] || {};
   const doc = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { personas: [] };
+  const checks = path.join(path.dirname(file), 'engine-checks.cjs');
+  if (fs.existsSync(checks)) {
+    try { require(checks)(svelte.ns, structuredClone(doc.personas), 'svelte'); }
+    catch (e) { return { status: 'different', why: `engine-checks.cjs: ${e.message}` }; }
+  }
   const bases = doc.personas.map((p) => ({ state: p.state, options: p.options, clock: p.clock || doc.clock }));
   if (html.factory) {
     try { bases.push({ state: blank(clone(html.ns[html.factory]())), options: doc.personas[0]?.options, clock: doc.clock }); } catch { /* no blank form */ }
@@ -221,7 +234,7 @@ async function compareForm(slug, count) {
   html.entry = doc.graderHint || html.grader;
   if (typeof html.ns[html.entry] !== 'function') return { status: 'not-comparable', why: 'no HTML grader found' };
   html.detector = doc.flagsHint === false ? null : doc.flagsHint || html.flags || null;
-    svelte.entry = svelteEntry(svelte, html.entry, toSvelte(clone(bases[0].state)));
+  svelte.entry = entry || svelteEntry(svelte, html.entry, toSvelte(clone(bases[0].state)));
   if (!svelte.entry) return { status: 'not-comparable', why: 'no Svelte grader found' };
   svelte.detector = html.detector && (typeof svelte.ns[html.detector] === 'function' ? html.detector : svelte.flags || null);
   if (html.detector === html.entry) html.detector = null;
@@ -251,7 +264,7 @@ async function compareForm(slug, count) {
     let htmlError;
     let svelteError;
     try { const g = grade(html, doc, c); a = substance({ ...g, result: toResult(g.result) }); } catch (e) { htmlError = String(e.message).split('\n')[0]; }
-    try { b = substance(grade(svelte, doc, { ...c, state: toSvelte(clone(c.state)) })); } catch (e) { svelteError = String(e.message).split('\n')[0]; }
+    try { const g = grade(svelte, doc, { ...c, state: toSvelte(clone(c.state)) }); b = substance({ ...g, result: svelteResult(g.result) }); } catch (e) { svelteError = String(e.message).split('\n')[0]; }
     if (htmlError && svelteError) return; // an impossible answer to both
     compared++;
     if (htmlError || svelteError) {
@@ -337,5 +350,5 @@ async function main() {
 }
 
 // bin/test-engine-sql-values reuses these to grade the same answers.
-module.exports = { ROOT, FLAG_KEY, clone, isObject, random, typeValues, generator, grade, svelteEntry };
+module.exports = { differences, substance, ROOT, FLAG_KEY, clone, isObject, random, typeValues, generator, grade, svelteEntry };
 if (require.main === module) main().then((code) => process.exit(code));

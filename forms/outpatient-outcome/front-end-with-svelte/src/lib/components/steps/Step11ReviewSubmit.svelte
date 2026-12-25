@@ -33,7 +33,7 @@
   <div class="mb-6 rounded-xl border-2 p-6 text-center {gradeColor(preview.overallGrade)}">
     <div class="text-4xl font-bold">{preview.overallGrade || '—'}</div>
     <div class="mt-1 text-lg font-semibold">{gradeLabel(preview.overallGrade)}</div>
-    <div class="mt-1 text-sm opacity-75">Overall OOCG Grade (worst of four domains)</div>
+    <div class="mt-1 text-sm">Overall OOCG Grade (worst of four domains)</div>
   </div>
 
   <!-- Domain Grades -->

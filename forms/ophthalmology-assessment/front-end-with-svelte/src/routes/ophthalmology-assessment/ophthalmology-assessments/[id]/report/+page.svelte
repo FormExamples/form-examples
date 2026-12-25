@@ -76,7 +76,7 @@
     <!-- VA grade banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {vaGradeColor(result.vaGrade)}">
       <div class="text-3xl font-bold">Vision grade: {vaGradeDisplay(result)}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
@@ -200,7 +200,7 @@
         {#if data.currentMedications.eyeDrops.length > 0}
           <h3 class="mb-2 font-medium text-base-content/80">Eye drops</h3>
           <ul class="mb-3 list-disc space-y-1 pl-5 text-sm text-base-content/80">
-            {#each data.currentMedications.eyeDrops as med (med.name)}
+            {#each data.currentMedications.eyeDrops as med, index (index)}
               <li>{med.name} {med.dose} {med.frequency}</li>
             {/each}
           </ul>
@@ -208,7 +208,7 @@
         {#if data.currentMedications.oralMedications.length > 0}
           <h3 class="mb-2 font-medium text-base-content/80">Oral medications</h3>
           <ul class="list-disc space-y-1 pl-5 text-sm text-base-content/80">
-            {#each data.currentMedications.oralMedications as med (med.name)}
+            {#each data.currentMedications.oralMedications as med, index (index)}
               <li>{med.name} {med.dose} {med.frequency}</li>
             {/each}
           </ul>
@@ -221,7 +221,7 @@
       <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
         <h2 class="mb-4 text-lg font-bold text-base-content">Ophthalmic drug allergies</h2>
         <ul class="list-disc space-y-1 pl-5 text-sm text-base-content/80">
-          {#each data.currentMedications.ophthalmicDrugAllergies as allergy (allergy.allergen)}
+          {#each data.currentMedications.ophthalmicDrugAllergies as allergy, index (index)}
             <li>
               <strong>{allergy.allergen}</strong> — {allergy.reaction}
               {#if allergy.severity}

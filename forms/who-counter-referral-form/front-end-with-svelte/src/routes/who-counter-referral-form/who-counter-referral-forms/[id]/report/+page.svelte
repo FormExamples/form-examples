@@ -83,7 +83,7 @@
       <div class="mt-2 text-sm">
         {validation.totalSatisfied} of {validation.totalRequired} required fields completed
       </div>
-      <div class="mt-2 text-sm opacity-75">Generated {new Date().toLocaleString()}</div>
+      <div class="mt-2 text-sm">Generated {new Date().toLocaleString()}</div>
     </div>
 
     <!-- Flagged issues -->

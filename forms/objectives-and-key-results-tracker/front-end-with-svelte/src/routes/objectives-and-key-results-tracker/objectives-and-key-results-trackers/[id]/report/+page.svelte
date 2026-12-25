@@ -165,7 +165,7 @@
       <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
         <h2 class="mb-4 text-lg font-bold text-base-content">Key results</h2>
         <ul class="list-disc space-y-1 pl-5 text-sm text-base-content/80">
-          {#each data.keyResults as kr (kr.position)}
+          {#each data.keyResults as kr, index (index)}
             <li>
               <strong>{kr.position}. {kr.title || '(untitled)'}</strong>
               {#if kr.krType}<span class="text-base-content/60"> — {kr.krType}</span>{/if}

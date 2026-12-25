@@ -120,7 +120,11 @@
         class="w-full border rounded px-2 py-1 mb-1"
         bind:value={g.name}
       />
-      <select class="w-full border rounded px-2 py-1 mb-1" bind:value={g.priority}>
+      <select
+        class="w-full border rounded px-2 py-1 mb-1"
+        aria-label="Priority"
+        bind:value={g.priority}
+      >
         <option value="">Priority —</option>
         <option value="high">High</option>
         <option value="medium">Medium</option>

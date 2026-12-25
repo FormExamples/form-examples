@@ -91,7 +91,7 @@
       {#if result.asaPhysicalStatus !== null}<span>ASA {result.asaPhysicalStatus}</span>{/if}
     </div>
     {#if result.surgeonOverride && result.surgeonOverride !== result.computedCompositeRisk}
-      <div class="mt-2 text-sm opacity-80">
+      <div class="mt-2 text-sm">
         Surgeon override — computed {compositeRiskText(
           result.computedCompositeRisk,
           result.provisional
@@ -124,7 +124,7 @@
             <div>
               <span class="font-medium">{flag.category}:</span>
               {flag.description}
-              <div class="mt-1 text-xs opacity-80">{flag.suggestedAction}</div>
+              <div class="mt-1 text-xs">{flag.suggestedAction}</div>
             </div>
           </div>
         {/each}

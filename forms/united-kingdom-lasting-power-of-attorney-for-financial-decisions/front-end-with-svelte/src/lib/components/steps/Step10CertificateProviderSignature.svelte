@@ -63,16 +63,16 @@
   <div class="space-y-4">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
       <Field label="Title">
-        <TextInput bind:value={cp.person.title} placeholder="Mr / Mrs / Mx / Dr" />
+        <TextInput label="Title" bind:value={cp.person.title} placeholder="Mr / Mrs / Mx / Dr" />
       </Field>
       <Field label="First names">
-        <TextInput bind:value={cp.person.givenName} />
+        <TextInput label="First names" bind:value={cp.person.givenName} />
       </Field>
       <Field label="Last name">
-        <TextInput bind:value={cp.person.familyName} />
+        <TextInput label="Last name" bind:value={cp.person.familyName} />
       </Field>
       <Field label="Date of birth">
-        <DateInput bind:value={cp.person.dateOfBirth} />
+        <DateInput label="Date of birth" bind:value={cp.person.dateOfBirth} />
       </Field>
     </div>
     <AddressInput bind:address={cp.person.address} />
@@ -104,7 +104,7 @@
 
     <SignaturePad bind:value={cpSig.signatureBlobPath} label="Certificate provider signature" />
     <Field label="Date signed">
-      <DateInput bind:value={cpSig.signedOn} />
+      <DateInput label="Date signed" bind:value={cpSig.signedOn} />
     </Field>
   </div>
 </section>

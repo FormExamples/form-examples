@@ -16,6 +16,20 @@ bin/axum-sql-columns --check --all && bin/axum-check-constraints --check --all
 bin/axum-soft-delete --check --all && bin/axum-entity-routes --check --all
 ```
 
+## Audit follow-up, 25 December 2026
+
+- [x] B1. Regrade the vaccination report and PDF together. Invalidate cached
+  grades when reopening the other wizards that require a submission.
+- [x] B2–B3. Combine both structured blood findings and withhold reassuring
+  vaccination outcomes when required answers are absent.
+- [x] B4–B6. Detect lost result fields, duplicate answers lost on reload,
+  failed child tests and missing measurements on new forms.
+- [x] B7. Retry failed PDF assets and share concurrent script requests.
+- [x] B8. Measure the missed scoring modules, separate the privacy notice
+  renderer and factory, and add direct assertions for public helpers.
+- [ ] Continue working towards 99% on every engine, starting with the
+  remaining low-coverage assessments in Phase 16.
+
 ## Phase 16 — Audit 2026-12-22 (Round 3)
 
 From [`docs/audits/2026-12-22.md`](docs/audits/2026-12-22.md); the A numbers are its

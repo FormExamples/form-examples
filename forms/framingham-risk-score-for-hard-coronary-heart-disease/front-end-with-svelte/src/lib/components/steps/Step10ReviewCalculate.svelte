@@ -40,11 +40,23 @@
 
   <Field label="Patient consent obtained?">
     <RadioGroup label="Patient consent obtained?">
-      <label class="radio-input">
-        <input type="radio" name="patientConsent" value="yes" bind:group={r.patientConsent} /> Yes
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="patientConsent"
+          value="yes"
+          bind:group={r.patientConsent}
+        /> Yes
       </label>
-      <label class="radio-input">
-        <input type="radio" name="patientConsent" value="no" bind:group={r.patientConsent} /> No
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="patientConsent"
+          value="no"
+          bind:group={r.patientConsent}
+        /> No
       </label>
     </RadioGroup>
   </Field>

@@ -128,7 +128,7 @@
           Flagged issues ({result.flaggedIssues.length})
         </h2>
         <div class="space-y-2">
-          {#each result.flaggedIssues as flag (flag.id + flag.description)}
+          {#each result.flaggedIssues as flag, index (index)}
             <div
               class="flex items-start gap-3 rounded-lg border p-3 {priorityColor(flag.priority)}"
             >

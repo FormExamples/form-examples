@@ -116,3 +116,10 @@ Inherits the monorepo compliance baseline: MDCG 2019-11 Rev.1 (EU MDR), UK Medic
 ```sh
 bin/test-form who-surgical-safety-checklist
 ```
+
+## Verification of lifecycle status
+
+Measure phase completion separately from the blank draft and labels.
+Parity compares HTML `deriveStatus` with Svelte `computeStatus`. An
+abandonment reason overrides phase completion, and a draft can contain
+answers before a phase is complete.

@@ -79,7 +79,7 @@
       <div class="mt-2 text-sm font-medium">
         GOLD A/B/E group: {goldGroupLabel(result.goldStatus, result.abcdGroup)}
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
@@ -179,7 +179,7 @@
       <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
         <h2 class="mb-4 text-lg font-bold text-base-content">Allergies</h2>
         <ul class="list-disc space-y-1 pl-5 text-sm text-base-content/80">
-          {#each data.allergies as allergy (allergy.allergen)}
+          {#each data.allergies as allergy, index (index)}
             <li>
               <strong>{allergy.allergen}</strong> — {allergy.reaction}
               {#if allergy.severity}

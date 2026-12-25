@@ -74,7 +74,7 @@
         <span>Completion: {completionStatusLabel(result.completionStatus)}</span>
         {#if data.meta.title}<span>{data.meta.title}</span>{/if}
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
@@ -227,7 +227,7 @@
       <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
         <h2 class="mb-4 text-lg font-bold text-base-content">Action items</h2>
         <ul class="list-disc space-y-1 pl-5 text-sm text-base-content/80">
-          {#each data.results.actionItems as a (a.title + a.ownerName)}
+          {#each data.results.actionItems as a, index (index)}
             <li>
               <strong>{a.title || '(untitled)'}</strong>
               {#if a.ownerName}— {a.ownerName}{/if}

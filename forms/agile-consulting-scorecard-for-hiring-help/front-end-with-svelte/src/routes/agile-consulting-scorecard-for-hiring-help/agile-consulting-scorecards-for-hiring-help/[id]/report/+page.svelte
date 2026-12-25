@@ -91,7 +91,7 @@
       <span>Manifesto {grade.manifestoSubtotal} / 4</span>
       <span>Principles {grade.principlesSubtotal} / 12</span>
     </div>
-    <div class="mt-2 text-sm opacity-80">
+    <div class="mt-2 text-sm">
       {recommendationCopy(grade.computedBand, grade.recommendation)}
     </div>
     {#if final !== grade.computedBand}
@@ -150,7 +150,7 @@
             <div>
               <span class="font-medium">{flag.category}:</span>
               {flag.description}
-              <div class="mt-1 text-xs opacity-80">
+              <div class="mt-1 text-xs">
                 <strong>Suggested action:</strong>
                 {flag.suggestedAction}
               </div>

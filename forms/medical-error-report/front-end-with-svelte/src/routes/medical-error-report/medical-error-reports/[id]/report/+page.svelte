@@ -80,7 +80,7 @@
         <span>{whoSeverityLabel(result.whoSeverity)}</span>
         {#if result.nccMerpCategory}<span>{nccMerpLabel(result.nccMerpCategory)}</span>{/if}
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

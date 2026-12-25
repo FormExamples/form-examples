@@ -86,7 +86,7 @@
         {validation.totalSatisfied} of {validation.totalRequired} required fields completed.
       </div>
       {#if validation.complete}
-        <div class="mt-2 text-sm opacity-75">
+        <div class="mt-2 text-sm">
           A copy of this form should travel with the patient to the referral facility.
         </div>
       {/if}

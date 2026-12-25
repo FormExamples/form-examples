@@ -13,16 +13,32 @@
 
   <Field label="Current smoking status">
     <RadioGroup label="Current smoking status">
-      <label class="radio-input">
-        <input type="radio" name="smokingStatus" value="current" bind:group={s.smokingStatus} /> Current
-        smoker
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="smokingStatus"
+          value="current"
+          bind:group={s.smokingStatus}
+        /> Current smoker
       </label>
-      <label class="radio-input">
-        <input type="radio" name="smokingStatus" value="former" bind:group={s.smokingStatus} /> Former
-        smoker
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="smokingStatus"
+          value="former"
+          bind:group={s.smokingStatus}
+        /> Former smoker
       </label>
-      <label class="radio-input">
-        <input type="radio" name="smokingStatus" value="never" bind:group={s.smokingStatus} /> Never smoked
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="smokingStatus"
+          value="never"
+          bind:group={s.smokingStatus}
+        /> Never smoked
       </label>
     </RadioGroup>
   </Field>

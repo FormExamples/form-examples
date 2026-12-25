@@ -55,3 +55,9 @@ all its routes, for example
   keys (see [`spec/form-namespacing/`](../form-namespacing/)), the dashboards show
   the form's sample data, and the PDF report is built in the browser with
   pdfmake rather than by a server endpoint.
+
+### PDF asset loading
+
+Concurrent downloads share one pending request per script URL. A failed
+script must be removed and its pending request forgotten so the next
+download can retry without reloading the report.

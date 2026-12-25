@@ -128,7 +128,7 @@
       <div class="text-3xl font-bold">Padua score: {scoreText(result)}</div>
       <div class="mt-2 text-sm font-semibold">{riskBandLabel(result.riskBand)}</div>
       <div class="mt-1 text-sm">{prophylaxisText(result)}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

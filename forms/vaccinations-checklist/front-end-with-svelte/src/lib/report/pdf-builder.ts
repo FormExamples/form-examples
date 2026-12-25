@@ -56,11 +56,25 @@ export function buildPdfDocument(
           body: [
             [
               field('Childhood schedule', result.childhoodComplete ? 'Complete' : 'Gaps'),
-              field('Occupational', result.occupationalComplete ? 'Met' : 'Gaps')
+              field(
+                'Occupational',
+                !data.demographics.occupationCategory
+                  ? 'Unanswered'
+                  : result.occupationalComplete
+                    ? 'Met'
+                    : 'Gaps'
+              )
             ],
             [
               field('COVID-19 primary course', result.covidComplete ? 'Yes' : 'No'),
-              field('Influenza (current season)', result.fluCurrent ? 'Yes' : 'No')
+              field(
+                'Influenza (current season)',
+                !data.influenzaVaccination.fluVaccineCurrentSeason
+                  ? 'Unanswered'
+                  : result.fluCurrent
+                    ? 'Yes'
+                    : 'No'
+              )
             ]
           ]
         },

@@ -99,7 +99,7 @@
 
   // Open a record when its row is activated (click, or Enter on a cell).
   function open(_row: DataGridRow, id: string) {
-    goto(`/cardiology-requests/${id}`);
+    goto(`/cardiology-request/cardiology-requests/${id}`);
   }
 </script>
 

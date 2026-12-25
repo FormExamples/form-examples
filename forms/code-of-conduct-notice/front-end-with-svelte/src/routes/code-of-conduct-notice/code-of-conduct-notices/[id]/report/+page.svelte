@@ -64,7 +64,7 @@
     <div class="mb-6 rounded-xl border-2 p-6 text-center {statusColor(result.status)}">
       <div class="text-3xl font-bold">{result.status}</div>
       <div class="mt-2 text-sm">{completenessLabel(result.completenessPercent)}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

@@ -78,8 +78,8 @@
         <span>Mean adaptive support: {adaptiveScoreDisplay(result)}</span>
         <span>Usual IQ range (not measured): {severityIqBand(result.severityCategory)}</span>
       </div>
-      <div class="mt-2 text-sm opacity-75">{severityDescription(result.severityCategory)}</div>
-      <div class="mt-1 text-sm opacity-75">
+      <div class="mt-2 text-sm">{severityDescription(result.severityCategory)}</div>
+      <div class="mt-1 text-sm">
         Based on {result.answeredCount} of 10 adaptive-functioning items answered. Generated {new Date(
           result.timestamp
         ).toLocaleString()}

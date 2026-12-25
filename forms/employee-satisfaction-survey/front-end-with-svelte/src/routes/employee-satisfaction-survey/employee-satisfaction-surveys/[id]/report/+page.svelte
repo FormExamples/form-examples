@@ -85,7 +85,7 @@
         {result.compositeScore ?? '—'}<span class="text-xl font-semibold">/100</span>
       </div>
       <div class="mt-1 text-lg font-semibold">{categoryLabel(result.category)}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         {result.answeredCount} of {result.totalCount} items answered · generated
         {new Date(result.timestamp).toLocaleString()}
       </div>

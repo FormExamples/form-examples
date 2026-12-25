@@ -4,7 +4,12 @@ import type {
   AbnormalitySeverity,
   FiredRule
 } from './types';
-import { hasCriticalValue, hasAbnormalResult, structuredReportingCategory } from './utils';
+import {
+  hasCriticalValue,
+  hasAbnormalResult,
+  structuredReportingCategory,
+  hasDeviatingBand
+} from './interpretation';
 import { missingForConclusion } from './completeness-rules';
 
 /**
@@ -62,7 +67,7 @@ export function gradeSeverity(
     };
   }
 
-  if (structured !== '' && !structured.includes('G1') && !structured.includes('normal')) {
+  if (hasDeviatingBand(r)) {
     firedRules.push({
       ruleId: 'R-SEV-MINOR-01',
       axis: 'severity',

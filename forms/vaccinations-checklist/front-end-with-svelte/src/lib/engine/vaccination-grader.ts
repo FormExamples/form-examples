@@ -35,16 +35,36 @@ export function calculateVaccinationGrade(data: AssessmentData): GradingResult {
   const covidComplete = data.covid19Vaccination.covidPrimaryCourse === 'yes';
   const fluCurrent = data.influenzaVaccination.fluVaccineCurrentSeason === 'yes';
 
-  const complianceStatus = deriveComplianceStatus(
+  const missing = unansweredItems(data);
+  let complianceStatus = deriveComplianceStatus(
     data,
     firedRules,
     childhoodComplete,
     occupationalComplete,
     covidComplete
   );
-  const overallRisk = deriveOverallRisk(firedRules, complianceStatus, data);
+  // A missing answer alone cannot establish a gap or a clean schedule.
+  if (
+    missing.length &&
+    !firedRules.some((rule) => rule.grade >= 2) &&
+    complianceStatus !== 'contraindicated'
+  ) {
+    complianceStatus = '';
+  }
+  let overallRisk = deriveOverallRisk(firedRules, complianceStatus, data);
+  if (overallRisk === 'low' && (missing.length || complianceStatus !== 'fully-immunised'))
+    overallRisk = '';
 
   const additionalFlags = detectAdditionalFlags(data);
+
+  if (missing.length) {
+    additionalFlags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      priority: 'low',
+      message: `Unanswered: ${missing.join(', ')}. Any result shown is provisional.`
+    });
+  }
 
   return {
     complianceStatus,
@@ -57,6 +77,52 @@ export function calculateVaccinationGrade(data: AssessmentData): GradingResult {
     additionalFlags,
     timestamp: new Date().toISOString()
   };
+}
+
+/** Missing inputs that could change compliance or risk. */
+function unansweredItems(data: AssessmentData): string[] {
+  const missing: string[] = [];
+  const need = (value: string, label: string) => {
+    if (!value) missing.push(label);
+  };
+  const c = data.childhoodImmunisations;
+  need(c.mmrDose1, 'MMR dose 1');
+  need(c.mmrDose2, 'MMR dose 2');
+  need(c.dtpPrimaryCourse, 'DTP primary course');
+  need(c.dtpBooster, 'DTP booster');
+  need(c.polioPrimaryCourse, 'Polio primary course');
+  need(c.polioBooster, 'Polio booster');
+  const role = data.demographics.occupationCategory;
+  need(role, 'occupation category');
+  const o = data.occupationalVaccines;
+  if (role === 'healthcare') {
+    need(o.hepatitisBCourse, 'hepatitis B course');
+    if (o.hepatitisBCourse === 'yes') need(o.hepatitisBAntiBodyLevel, 'hepatitis B antibody level');
+    if (o.varicellaVaccine !== 'yes' && o.varicellaHistory !== 'yes') {
+      need(o.varicellaVaccine, 'varicella vaccine');
+      need(o.varicellaHistory, 'varicella history');
+    }
+  }
+  if (role === 'healthcare' || role === 'social-care') {
+    need(o.bcgVaccine, 'BCG');
+    need(data.scheduleCompliance.occupationalHealthClearance, 'occupational health clearance');
+  }
+  const covid = data.covid19Vaccination;
+  need(covid.covidPrimaryCourse, 'COVID-19 primary course');
+  if (covid.covidPrimaryCourse === 'yes') need(covid.covidBooster1, 'COVID-19 booster');
+  need(data.influenzaVaccination.fluVaccineCurrentSeason, 'current-season flu vaccine');
+  need(data.scheduleCompliance.activeExposureIncident, 'active exposure incident');
+  need(data.contraindicationsAllergies.liveVaccineContraindicated, 'live vaccine contraindication');
+  const history = data.vaccinationHistory;
+  need(history.immunocompromised, 'immune status');
+  need(history.previousAdverseReaction, 'previous adverse reaction');
+  if (history.previousAdverseReaction === 'yes')
+    need(history.adverseReactionSeverity, 'reaction severity');
+  need(history.pregnantOrPlanning, 'pregnancy status');
+  need(data.travelVaccines.travelPlanned, 'planned travel');
+  if (data.travelVaccines.travelPlanned === 'yes')
+    need(data.travelVaccines.yellowFeverVaccine, 'yellow fever vaccine');
+  return missing;
 }
 
 /** Determine whether childhood immunisation schedule is complete. */
@@ -75,11 +141,12 @@ function deriveChildhoodComplete(data: AssessmentData): boolean {
 /** Determine whether occupational vaccine requirements are met. */
 function deriveOccupationalComplete(data: AssessmentData): boolean {
   const isHealthcare = data.demographics.occupationCategory === 'healthcare';
-  if (!isHealthcare) return true;
+  if (!isHealthcare) return data.demographics.occupationCategory !== '';
 
   const o = data.occupationalVaccines;
   return (
     o.hepatitisBCourse === 'yes' &&
+    o.hepatitisBAntiBodyLevel !== '' &&
     o.hepatitisBAntiBodyLevel !== 'inadequate' &&
     (o.varicellaVaccine === 'yes' || o.varicellaHistory === 'yes')
   );

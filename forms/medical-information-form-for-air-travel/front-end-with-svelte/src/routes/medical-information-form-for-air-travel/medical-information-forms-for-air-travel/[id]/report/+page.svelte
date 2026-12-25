@@ -74,7 +74,7 @@
     <div class="mb-6 rounded-xl border-2 p-6 text-center {fitnessBandColor(result.band)}">
       <div class="text-3xl font-bold">{fitnessBandText(result.band, result.provisional)}</div>
       <div class="mt-2 text-sm">{result.deskRecommendation}</div>
-      <div class="mt-2 text-sm opacity-75">Valid until {result.validUntil || 'not signed'}</div>
+      <div class="mt-2 text-sm">Valid until {result.validUntil || 'not signed'}</div>
       {#if result.missingItems.length > 0}
         <div class="mt-2 text-sm">Not answered: {result.missingItems.join(', ')}</div>
       {/if}
@@ -99,7 +99,7 @@
               <div>
                 <span class="font-medium">{flag.category}:</span>
                 {flag.message}
-                <div class="text-sm opacity-80">{flag.suggestedAction}</div>
+                <div class="text-sm">{flag.suggestedAction}</div>
               </div>
             </div>
           {/each}

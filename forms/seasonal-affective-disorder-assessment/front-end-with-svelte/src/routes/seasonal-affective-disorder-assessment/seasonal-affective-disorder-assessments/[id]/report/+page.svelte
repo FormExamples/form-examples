@@ -111,7 +111,7 @@
       {#if result.phq9SubstitutedItems > 0}
         <div class="mt-2 text-sm">{phq9SubstitutionNote(result.phq9SubstitutedItems)}</div>
       {/if}
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

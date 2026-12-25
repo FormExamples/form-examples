@@ -78,7 +78,7 @@
         Symptom Score {scoreText(result.symptomScore, result.partialScore)}
       </div>
       <div class="mt-1 text-lg">{categoryText(result.symptomCategory, result.provisional)}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
@@ -181,7 +181,7 @@
         {#if data.currentMedications.hormonal.length > 0}
           <h3 class="text-sm font-semibold text-base-content/70">Hormonal</h3>
           <ul class="mb-3 list-disc space-y-1 pl-5 text-sm text-base-content/80">
-            {#each data.currentMedications.hormonal as med (med.name)}
+            {#each data.currentMedications.hormonal as med, index (index)}
               <li>{med.name} {med.dose} {med.frequency}</li>
             {/each}
           </ul>
@@ -189,7 +189,7 @@
         {#if data.currentMedications.nonHormonal.length > 0}
           <h3 class="text-sm font-semibold text-base-content/70">Non-hormonal</h3>
           <ul class="mb-3 list-disc space-y-1 pl-5 text-sm text-base-content/80">
-            {#each data.currentMedications.nonHormonal as med (med.name)}
+            {#each data.currentMedications.nonHormonal as med, index (index)}
               <li>{med.name} {med.dose} {med.frequency}</li>
             {/each}
           </ul>

@@ -1,3 +1,5 @@
+import { aq10ScoringDirections } from './aq10-rules';
+
 /** Calculate age from date of birth string. */
 export function calculateAge(dob: string): number | null {
   if (!dob) return null;
@@ -75,4 +77,10 @@ export function referralSourceLabel(source: string): string {
     default:
       return '';
   }
+}
+
+/** The score, 0 or 1, for one answer; null when the question is unanswered. */
+export function aq10ScoreFromResponse(questionNumber: number, response: string): 0 | 1 | null {
+  if (!response) return null;
+  return response.endsWith(`-${aq10ScoringDirections[questionNumber]}`) ? 1 : 0;
 }

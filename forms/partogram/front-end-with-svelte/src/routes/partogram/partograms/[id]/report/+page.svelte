@@ -86,7 +86,7 @@
           ? 'No cervical dilatation recorded — progress cannot be plotted'
           : `Latest dilatation ${result.latestDilatationCm} cm at ${fmtHours(result.elapsedHours)} of active labour`}
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

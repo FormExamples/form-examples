@@ -103,7 +103,7 @@
         <span><strong>10-year risk:</strong> {percentText(result.tenYearRiskPercent)}</span>
         <span><strong>30-year risk:</strong> {percentText(result.thirtyYearRiskPercent)}</span>
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

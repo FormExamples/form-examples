@@ -79,7 +79,7 @@
     <div class="mb-6 rounded-xl border-2 p-6 text-center {triageTierColor(result.triageTier)}">
       <div class="text-3xl font-bold">{triageTierLabel(result.triageTier)}</div>
       <div class="mt-2 text-sm">{result.targetTimeframe || 'No target timeframe'}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.gradedAt).toLocaleString()}
       </div>
     </div>
@@ -144,7 +144,7 @@
               <div>
                 <span class="font-medium">{flag.category}:</span>
                 {flag.description}
-                <div class="mt-1 text-xs opacity-80">{flag.suggestedAction}</div>
+                <div class="mt-1 text-xs">{flag.suggestedAction}</div>
               </div>
             </div>
           {/each}

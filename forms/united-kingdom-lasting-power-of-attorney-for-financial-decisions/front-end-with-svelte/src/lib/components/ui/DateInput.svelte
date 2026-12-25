@@ -2,11 +2,13 @@
   // DateInput — Lily Svelte headless contract (date-input).
   let {
     value = $bindable(''),
-    id = undefined
+    id = undefined,
+    label
   }: {
     value: string;
     id?: string;
+    label: string;
   } = $props();
 </script>
 
-<input type="date" {id} bind:value class="date-input" />
+<input type="date" {id} aria-label={label} bind:value class="date-input" />

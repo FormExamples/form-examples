@@ -1,35 +1,22 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import {
-    aq10Questions,
-    aq10ResponseOptions,
-    aq10ScoringDirections
-  } from '#lib/engine/aq10-rules.js';
+  import { aq10Questions, aq10ResponseOptions } from '#lib/engine/aq10-rules.js';
+  import { aq10ScoreFromResponse } from '#lib/engine/utils.js';
   import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
-  import type { AQ10Score } from '#lib/engine/types.js';
 
   const questionKeys = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10'] as const;
 
-  let rawResponses = $state<Record<string, string>>({});
-
+  // The answers are kept with the scores, so a restored draft shows them.
   function handleResponse(
     key: (typeof questionKeys)[number],
     questionNumber: number,
-    responseValue: string
+    response: string
   ) {
-    rawResponses[key] = responseValue;
-    const direction = aq10ScoringDirections[questionNumber];
-    const isAgree = responseValue === 'definitely-agree' || responseValue === 'slightly-agree';
-    const isDisagree =
-      responseValue === 'definitely-disagree' || responseValue === 'slightly-disagree';
-
-    if (direction === 'agree') {
-      assessment.data.aq10Questionnaire[key] = (isAgree ? 1 : 0) as AQ10Score;
-    } else {
-      assessment.data.aq10Questionnaire[key] = (isDisagree ? 1 : 0) as AQ10Score;
-    }
+    const q = assessment.data.aq10Questionnaire;
+    q.rawResponses = { ...q.rawResponses, [key]: response };
+    q[key] = aq10ScoreFromResponse(questionNumber, response);
   }
 </script>
 
@@ -48,7 +35,8 @@
               class="radio-input"
               name={`aq10-q${i + 1}`}
               value={opt.value}
-              checked={rawResponses[questionKeys[i]] === opt.value}
+              checked={assessment.data.aq10Questionnaire.rawResponses?.[questionKeys[i]] ===
+                opt.value}
               onchange={() => handleResponse(questionKeys[i], question.questionNumber, opt.value)}
             />
             {opt.label}

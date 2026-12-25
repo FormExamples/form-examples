@@ -27,7 +27,11 @@
   >
     {#snippet children(n, _i)}
       <div class="grid grid-cols-2 gap-2 mb-1">
-        <select class="border rounded px-2 py-1" bind:value={n.environment}>
+        <select
+          class="border rounded px-2 py-1"
+          aria-label="Environment"
+          bind:value={n.environment}
+        >
           <option value="">Environment —</option>
           <option value="development">Development</option>
           <option value="staging">Staging</option>

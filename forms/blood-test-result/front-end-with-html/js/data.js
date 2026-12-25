@@ -56,6 +56,78 @@ const sampleReports = [
     followUpUrgency: '',
     reportCompletenessPercent: 80,
     flagCount: 2
+  },
+  {
+    id: 'BLD-2026-0005',
+    patientName: 'Evelyn Wright',
+    overallResultStatus: 'normal',
+    reportStatus: 'final',
+    reportedDate: '2026-08-21',
+    resultClassification: 'abnormal',
+    abnormalitySeverity: 'minor',
+    followUpUrgency: 'recommended',
+    reportCompletenessPercent: 100,
+    flagCount: 0
+  },
+  {
+    id: 'BLD-2026-0006',
+    patientName: 'Farid Hassan',
+    overallResultStatus: 'normal',
+    reportStatus: 'final',
+    reportedDate: '2026-08-21',
+    resultClassification: 'abnormal',
+    abnormalitySeverity: 'minor',
+    followUpUrgency: 'recommended',
+    reportCompletenessPercent: 100,
+    flagCount: 0
+  },
+  {
+    id: 'BLD-2026-0007',
+    patientName: 'Grace Thompson',
+    overallResultStatus: '',
+    reportStatus: 'final',
+    reportedDate: '2026-08-21',
+    resultClassification: 'inconclusive',
+    abnormalitySeverity: 'none',
+    followUpUrgency: 'recommended',
+    reportCompletenessPercent: 40,
+    flagCount: 4
+  },
+  {
+    id: 'BLD-2026-0008',
+    patientName: 'Hiroshi Tanaka',
+    overallResultStatus: 'abnormal',
+    reportStatus: 'final',
+    reportedDate: '2026-08-21',
+    resultClassification: 'abnormal',
+    abnormalitySeverity: 'moderate',
+    followUpUrgency: 'recommended',
+    reportCompletenessPercent: 100,
+    flagCount: 2
+  },
+  {
+    id: 'BLD-2026-0009',
+    patientName: 'Ingrid Larsen',
+    overallResultStatus: 'normal',
+    reportStatus: 'final',
+    reportedDate: '2026-08-21',
+    resultClassification: 'normal',
+    abnormalitySeverity: 'none',
+    followUpUrgency: 'routine',
+    reportCompletenessPercent: 100,
+    flagCount: 0
+  },
+  {
+    id: 'BLD-2026-0010',
+    patientName: 'Jamal Osei',
+    overallResultStatus: 'normal',
+    reportStatus: 'final',
+    reportedDate: '2026-08-21',
+    resultClassification: 'abnormal',
+    abnormalitySeverity: 'minor',
+    followUpUrgency: 'recommended',
+    reportCompletenessPercent: 100,
+    flagCount: 1
   }
 ];
 

@@ -75,11 +75,11 @@
       )}"
     >
       <div class="text-3xl font-bold">{completenessLevelLabel(result.completenessLevel)}</div>
-      <div class="mt-2 text-sm opacity-90">
+      <div class="mt-2 text-sm">
         {result.mandatoryPopulated} / {result.mandatoryTotal} mandatory sections,
         {result.optionalPopulated} / {result.optionalTotal} optional sections populated
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

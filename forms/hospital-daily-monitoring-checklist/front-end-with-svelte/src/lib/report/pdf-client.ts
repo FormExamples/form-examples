@@ -58,13 +58,22 @@ async function loadPdfMake(): Promise<PdfMake> {
   return pdfMake;
 }
 
+const scriptLoads = new Map<string, Promise<void>>();
+
 function loadScript(src: string): Promise<void> {
-  if (document.querySelector(`script[src="${src}"]`)) return Promise.resolve();
-  return new Promise((resolve, reject) => {
+  const pending = scriptLoads.get(src);
+  if (pending) return pending;
+  const load = new Promise<void>((resolve, reject) => {
     const script = document.createElement('script');
     script.src = src;
     script.onload = () => resolve();
-    script.onerror = () => reject(new Error(`could not load ${src}`));
+    script.onerror = () => {
+      script.remove();
+      scriptLoads.delete(src);
+      reject(new Error(`could not load ${src}`));
+    };
     document.head.append(script);
   });
+  scriptLoads.set(src, load);
+  return load;
 }

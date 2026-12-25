@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateAQ10 } from './aq10-grader';
 import { detectAdditionalFlags } from './flagged-issues';
 import { aq10Questions, aq10ScoringDirections } from './aq10-rules';
-import { aq10ScoreDisplay } from './utils';
+import { aq10ScoreDisplay, aq10ScoreFromResponse } from './utils';
 import type { AssessmentData } from './types';
 
 function createHealthyPatient(): AssessmentData {
@@ -244,5 +244,15 @@ describe('Additional Flags Detection', () => {
       return order[a] - order[b];
     });
     expect(priorities).toEqual(sortedPriorities);
+  });
+});
+
+describe('aq10ScoreFromResponse', () => {
+  it('scores an answer in the direction of its question', () => {
+    expect(aq10ScoreFromResponse(1, 'slightly-agree')).toBe(1);
+    expect(aq10ScoreFromResponse(1, 'definitely-disagree')).toBe(0);
+    expect(aq10ScoreFromResponse(2, 'definitely-disagree')).toBe(1);
+    expect(aq10ScoreFromResponse(2, 'slightly-agree')).toBe(0);
+    expect(aq10ScoreFromResponse(1, '')).toBeNull();
   });
 });

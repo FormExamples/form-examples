@@ -86,7 +86,7 @@
             ? `Failed criteria: ${result.failedCriteria.join(', ')}`
             : 'Pre-test probability not low — PERC does not apply'}
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

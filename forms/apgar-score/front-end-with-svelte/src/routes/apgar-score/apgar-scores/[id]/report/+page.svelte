@@ -82,8 +82,8 @@
           ? 'Lowest total withheld: not every sign is recorded'
           : `Lowest total — ${bandLabel(result.summaryBand)}${result.complete ? '' : ' or lower'}`}
       </div>
-      <div class="mt-1 text-sm opacity-75">Trend across timepoints: {trendLabel(result.trend)}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-1 text-sm">Trend across timepoints: {trendLabel(result.trend)}</div>
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
@@ -112,7 +112,7 @@
               <td class="py-2 text-base-content/60" colspan="4">No timepoints scored.</td>
             </tr>
           {:else}
-            {#each scored as g (g.timepointMinutes)}
+            {#each scored as g, index (index)}
               <tr class="border-b border-base-200">
                 <td class="py-2 pr-4">
                   {g.timepointMinutes == null ? '—' : `${g.timepointMinutes} min`}
@@ -142,7 +142,7 @@
           Flagged issues ({result.flaggedIssues.length})
         </h2>
         <div class="space-y-2">
-          {#each result.flaggedIssues as flag (flag.id)}
+          {#each result.flaggedIssues as flag, index (index)}
             <div
               class="flex items-start gap-3 rounded-lg border p-3 {priorityColor(flag.priority)}"
             >

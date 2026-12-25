@@ -400,6 +400,538 @@
           }
         ]
       }
+    },
+    {
+      "name": "hba1c-with-no-egfr",
+      "description": "The HbA1c finding must trigger minor severity and recommended follow-up independently of eGFR.",
+      "state": {
+        "reportingClinician": "Dr Priya Anand (Biochemist)",
+        "originatingRequestReference": "REQ-2026-0820-BT",
+        "reportStatus": "final",
+        "performedDate": "2026-08-20",
+        "reportedDate": "2026-08-21",
+        "specimenType": "serum",
+        "specimenCondition": "satisfactory",
+        "clinicalHistory": "Annual health check; no symptoms.",
+        "haemoglobinGL": 142,
+        "whiteCellCount": 6.8,
+        "platelets": 260,
+        "neutrophils": 3.9,
+        "sodiumMmolL": 140,
+        "potassiumMmolL": 4.2,
+        "ureaMmolL": 5.1,
+        "creatinineUmolL": 68,
+        "egfr": null,
+        "altUL": 22,
+        "alkalinePhosphatase": 70,
+        "bilirubinUmolL": 10,
+        "albuminGL": 44,
+        "cReactiveProtein": 2,
+        "hba1cMmolMol": 48,
+        "glucoseMmolL": 4.9,
+        "tsh": 1.8,
+        "ferritin": 90,
+        "inr": null,
+        "overallResultStatus": "normal",
+        "abnormalResultsPresent": false,
+        "criticalValuePresent": false,
+        "criticalValueDetail": "",
+        "findingsNarrative": "HbA1c 48 mmol/mol.",
+        "comparisonWithPrevious": "No previous results available for comparison; this is a baseline panel.",
+        "impression": "Review the structured finding.",
+        "reportingCategory": "",
+        "recommendedFollowUp": "Review the reported band.",
+        "criticalResultCommunicated": false,
+        "reportedTo": "",
+        "clinicianNotes": "",
+        "signed": true
+      },
+      "expected": {
+        "resultClassification": "abnormal",
+        "abnormalitySeverity": "minor",
+        "reportingCategory": "HbA1c diabetes range (>=48)",
+        "reportCompletenessPercent": 100,
+        "followUpUrgency": "recommended",
+        "targetTimeframe": "per structured-reporting guidance",
+        "recommendedAction": "Manage per the relevant structured pathway (e.g. CKD or glycaemic monitoring guidance).",
+        "recommendation": "routine-follow-up",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-ABNORMAL-01",
+            "axis": "classification",
+            "category": "abnormal-result",
+            "description": "One or more abnormal results are present, or a structured band (eGFR CKD stage or HbA1c band) deviates from normal; classified as abnormal."
+          },
+          {
+            "ruleId": "R-SEV-MINOR-01",
+            "axis": "severity",
+            "category": "structured-band",
+            "description": "A structured-reporting band deviates from normal but no result was flagged abnormal; severity graded minor."
+          },
+          {
+            "ruleId": "R-FU-RECOMMENDED-03",
+            "axis": "follow-up",
+            "category": "structured-band",
+            "description": "A structured-reporting band deviates from normal; structured follow-up recommended."
+          }
+        ],
+        "flags": []
+      }
+    },
+    {
+      "name": "hba1c-with-g1",
+      "description": "The HbA1c finding must trigger minor severity and recommended follow-up independently of eGFR.",
+      "state": {
+        "reportingClinician": "Dr Priya Anand (Biochemist)",
+        "originatingRequestReference": "REQ-2026-0820-BT",
+        "reportStatus": "final",
+        "performedDate": "2026-08-20",
+        "reportedDate": "2026-08-21",
+        "specimenType": "serum",
+        "specimenCondition": "satisfactory",
+        "clinicalHistory": "Annual health check; no symptoms.",
+        "haemoglobinGL": 142,
+        "whiteCellCount": 6.8,
+        "platelets": 260,
+        "neutrophils": 3.9,
+        "sodiumMmolL": 140,
+        "potassiumMmolL": 4.2,
+        "ureaMmolL": 5.1,
+        "creatinineUmolL": 68,
+        "egfr": 95,
+        "altUL": 22,
+        "alkalinePhosphatase": 70,
+        "bilirubinUmolL": 10,
+        "albuminGL": 44,
+        "cReactiveProtein": 2,
+        "hba1cMmolMol": 48,
+        "glucoseMmolL": 4.9,
+        "tsh": 1.8,
+        "ferritin": 90,
+        "inr": null,
+        "overallResultStatus": "normal",
+        "abnormalResultsPresent": false,
+        "criticalValuePresent": false,
+        "criticalValueDetail": "",
+        "findingsNarrative": "HbA1c 48 mmol/mol.",
+        "comparisonWithPrevious": "No previous results available for comparison; this is a baseline panel.",
+        "impression": "Review the structured finding.",
+        "reportingCategory": "",
+        "recommendedFollowUp": "Review the reported band.",
+        "criticalResultCommunicated": false,
+        "reportedTo": "",
+        "clinicianNotes": "",
+        "signed": true
+      },
+      "expected": {
+        "resultClassification": "abnormal",
+        "abnormalitySeverity": "minor",
+        "reportingCategory": "HbA1c diabetes range (>=48)",
+        "reportCompletenessPercent": 100,
+        "followUpUrgency": "recommended",
+        "targetTimeframe": "per structured-reporting guidance",
+        "recommendedAction": "Manage per the relevant structured pathway (e.g. CKD or glycaemic monitoring guidance).",
+        "recommendation": "routine-follow-up",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-ABNORMAL-01",
+            "axis": "classification",
+            "category": "abnormal-result",
+            "description": "One or more abnormal results are present, or a structured band (eGFR CKD stage or HbA1c band) deviates from normal; classified as abnormal."
+          },
+          {
+            "ruleId": "R-SEV-MINOR-01",
+            "axis": "severity",
+            "category": "structured-band",
+            "description": "A structured-reporting band deviates from normal but no result was flagged abnormal; severity graded minor."
+          },
+          {
+            "ruleId": "R-FU-RECOMMENDED-03",
+            "axis": "follow-up",
+            "category": "structured-band",
+            "description": "A structured-reporting band deviates from normal; structured follow-up recommended."
+          }
+        ],
+        "flags": []
+      }
+    },
+    {
+      "name": "insufficient-no-values",
+      "description": "An insufficient specimen without an impression is inconclusive. Record both the specimen and missing-result flags.",
+      "state": {
+        "reportingClinician": "Dr Priya Anand (Biochemist)",
+        "originatingRequestReference": "REQ-2026-0820-BT",
+        "reportStatus": "final",
+        "performedDate": "2026-08-20",
+        "reportedDate": "2026-08-21",
+        "specimenType": "serum",
+        "specimenCondition": "insufficient",
+        "clinicalHistory": "Annual health check; no symptoms.",
+        "haemoglobinGL": null,
+        "whiteCellCount": null,
+        "platelets": null,
+        "neutrophils": null,
+        "sodiumMmolL": null,
+        "potassiumMmolL": null,
+        "ureaMmolL": null,
+        "creatinineUmolL": null,
+        "egfr": null,
+        "altUL": null,
+        "alkalinePhosphatase": null,
+        "bilirubinUmolL": null,
+        "albuminGL": null,
+        "cReactiveProtein": null,
+        "hba1cMmolMol": null,
+        "glucoseMmolL": null,
+        "tsh": null,
+        "ferritin": null,
+        "inr": null,
+        "overallResultStatus": "",
+        "abnormalResultsPresent": false,
+        "criticalValuePresent": false,
+        "criticalValueDetail": "",
+        "findingsNarrative": "",
+        "comparisonWithPrevious": "No previous results available for comparison; this is a baseline panel.",
+        "impression": "",
+        "reportingCategory": "",
+        "recommendedFollowUp": "",
+        "criticalResultCommunicated": false,
+        "reportedTo": "",
+        "clinicianNotes": "",
+        "signed": false
+      },
+      "expected": {
+        "resultClassification": "inconclusive",
+        "abnormalitySeverity": "none",
+        "reportingCategory": "indeterminate",
+        "reportCompletenessPercent": 40,
+        "followUpUrgency": "recommended",
+        "targetTimeframe": "within 2 weeks",
+        "recommendedAction": "Recommend repeat or supplementary testing to resolve the inconclusive result.",
+        "recommendation": "repeat-test",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-INCONCLUSIVE-02",
+            "axis": "classification",
+            "category": "inadequate-specimen",
+            "description": "Specimen was insufficient and no impression was recorded; classified as inconclusive."
+          },
+          {
+            "ruleId": "R-SEV-NONE-02",
+            "axis": "severity",
+            "category": "inconclusive",
+            "description": "Inconclusive study; abnormality severity not established."
+          },
+          {
+            "ruleId": "R-COMP-RESULTS-01",
+            "axis": "completeness",
+            "category": "results",
+            "description": "Mandatory report section missing: result values."
+          },
+          {
+            "ruleId": "R-COMP-FINDINGS-01",
+            "axis": "completeness",
+            "category": "findings",
+            "description": "Mandatory report section missing: findings narrative."
+          },
+          {
+            "ruleId": "R-COMP-IMPRESSION-01",
+            "axis": "completeness",
+            "category": "impression",
+            "description": "Mandatory report section missing: impression."
+          },
+          {
+            "ruleId": "R-FU-RECOMMENDED-02",
+            "axis": "follow-up",
+            "category": "inconclusive",
+            "description": "Inconclusive study; repeat or supplementary testing recommended."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-INADEQUATE-SPECIMEN-001",
+            "category": "inadequate-specimen",
+            "priority": "high",
+            "description": "Specimen condition is insufficient; result reliability may be reduced.",
+            "suggestedAction": "Consider repeating the test on a fresh, satisfactory specimen."
+          },
+          {
+            "flagId": "F-MISSING-IMPRESSION-001",
+            "category": "missing-impression",
+            "priority": "medium",
+            "description": "No impression / conclusion has been recorded.",
+            "suggestedAction": "Add an impression that answers the clinical question."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: result values; overall result status; findings narrative; impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+          },
+          {
+            "flagId": "F-MISSING-RESULT-VALUE-001",
+            "category": "missing-result-value",
+            "priority": "low",
+            "description": "No analyte result values were recorded on the report.",
+            "suggestedAction": "Record the measured analyte values so the result can be interpreted."
+          }
+        ]
+      }
+    },
+    {
+      "name": "unlinked-abnormal-report",
+      "description": "Reporter marks an abnormal result without a linked request. The missing link raises an unexpected finding.",
+      "state": {
+        "reportingClinician": "Dr Priya Anand (Biochemist)",
+        "originatingRequestReference": "",
+        "reportStatus": "final",
+        "performedDate": "2026-08-20",
+        "reportedDate": "2026-08-21",
+        "specimenType": "serum",
+        "specimenCondition": "satisfactory",
+        "clinicalHistory": "Annual health check; no symptoms.",
+        "haemoglobinGL": 142,
+        "whiteCellCount": 6.8,
+        "platelets": 260,
+        "neutrophils": 3.9,
+        "sodiumMmolL": 140,
+        "potassiumMmolL": 4.2,
+        "ureaMmolL": 5.1,
+        "creatinineUmolL": 68,
+        "egfr": null,
+        "altUL": 22,
+        "alkalinePhosphatase": 70,
+        "bilirubinUmolL": 10,
+        "albuminGL": 44,
+        "cReactiveProtein": 2,
+        "hba1cMmolMol": 45,
+        "glucoseMmolL": 4.9,
+        "tsh": 1.8,
+        "ferritin": 90,
+        "inr": null,
+        "overallResultStatus": "abnormal",
+        "abnormalResultsPresent": true,
+        "criticalValuePresent": false,
+        "criticalValueDetail": "",
+        "findingsNarrative": "HbA1c 45 mmol/mol.",
+        "comparisonWithPrevious": "No previous results available for comparison; this is a baseline panel.",
+        "impression": "Review HbA1c.",
+        "reportingCategory": "",
+        "recommendedFollowUp": "Review and link the request.",
+        "criticalResultCommunicated": false,
+        "reportedTo": "",
+        "clinicianNotes": "",
+        "signed": true
+      },
+      "expected": {
+        "resultClassification": "abnormal",
+        "abnormalitySeverity": "moderate",
+        "reportingCategory": "HbA1c prediabetes (42-47)",
+        "reportCompletenessPercent": 100,
+        "followUpUrgency": "recommended",
+        "targetTimeframe": "within 2 weeks",
+        "recommendedAction": "Recommend repeat testing or specialist referral as clinically indicated.",
+        "recommendation": "repeat-test",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-ABNORMAL-01",
+            "axis": "classification",
+            "category": "abnormal-result",
+            "description": "One or more abnormal results are present, or a structured band (eGFR CKD stage or HbA1c band) deviates from normal; classified as abnormal."
+          },
+          {
+            "ruleId": "R-SEV-MODERATE-01",
+            "axis": "severity",
+            "category": "abnormal-result",
+            "description": "One or more abnormal results are present; abnormality severity graded moderate."
+          },
+          {
+            "ruleId": "R-FU-RECOMMENDED-01",
+            "axis": "follow-up",
+            "category": "abnormal-result",
+            "description": "Abnormal result present; follow-up recommended."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-ABNORMAL-ACTION-001",
+            "category": "abnormal-requiring-action",
+            "priority": "high",
+            "description": "An abnormal result requiring timely action is present.",
+            "suggestedAction": "Ensure the requester is alerted and a clear action plan is documented."
+          },
+          {
+            "flagId": "F-UNEXPECTED-FINDING-001",
+            "category": "unexpected-finding",
+            "priority": "low",
+            "description": "An abnormal result is present but no originating request reference is recorded.",
+            "suggestedAction": "Link the report to the originating request to support discrepancy review."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hba1c-alone-normal",
+      "description": "With no eGFR recorded, HbA1c supplies the reporting category.",
+      "state": {
+        "reportingClinician": "Dr Priya Anand (Biochemist)",
+        "originatingRequestReference": "REQ-2026-0820-BT",
+        "reportStatus": "final",
+        "performedDate": "2026-08-20",
+        "reportedDate": "2026-08-21",
+        "specimenType": "serum",
+        "specimenCondition": "satisfactory",
+        "clinicalHistory": "Annual health check; no symptoms.",
+        "haemoglobinGL": 142,
+        "whiteCellCount": 6.8,
+        "platelets": 260,
+        "neutrophils": 3.9,
+        "sodiumMmolL": 140,
+        "potassiumMmolL": 4.2,
+        "ureaMmolL": 5.1,
+        "creatinineUmolL": 68,
+        "egfr": null,
+        "altUL": 22,
+        "alkalinePhosphatase": 70,
+        "bilirubinUmolL": 10,
+        "albuminGL": 44,
+        "cReactiveProtein": 2,
+        "hba1cMmolMol": 34,
+        "glucoseMmolL": 4.9,
+        "tsh": 1.8,
+        "ferritin": 90,
+        "inr": null,
+        "overallResultStatus": "normal",
+        "abnormalResultsPresent": false,
+        "criticalValuePresent": false,
+        "criticalValueDetail": "",
+        "findingsNarrative": "All measured analytes are within the laboratory reference range.",
+        "comparisonWithPrevious": "No previous results available for comparison; this is a baseline panel.",
+        "impression": "Normal full blood count, renal, liver, and metabolic panel.",
+        "reportingCategory": "",
+        "recommendedFollowUp": "Routine annual review.",
+        "criticalResultCommunicated": false,
+        "reportedTo": "",
+        "clinicianNotes": "",
+        "signed": true
+      },
+      "expected": {
+        "resultClassification": "normal",
+        "abnormalitySeverity": "none",
+        "reportingCategory": "HbA1c normal (<42)",
+        "reportCompletenessPercent": 100,
+        "followUpUrgency": "routine",
+        "targetTimeframe": "no specific follow-up",
+        "recommendedAction": "No specific follow-up required; manage per usual care.",
+        "recommendation": "no-action",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-NORMAL-01",
+            "axis": "classification",
+            "category": "no-abnormal-result",
+            "description": "No abnormal results on an adequate specimen; classified as normal."
+          },
+          {
+            "ruleId": "R-SEV-NONE-01",
+            "axis": "severity",
+            "category": "no-abnormal-result",
+            "description": "No abnormal result; abnormality severity graded none."
+          },
+          {
+            "ruleId": "R-FU-ROUTINE-01",
+            "axis": "follow-up",
+            "category": "normal",
+            "description": "No escalation rule fired; routine follow-up only."
+          }
+        ],
+        "flags": []
+      }
+    },
+    {
+      "name": "both-bands-deviate",
+      "description": "When both bands deviate, display the renal band and retain the structured finding.",
+      "state": {
+        "reportingClinician": "Dr Priya Anand (Biochemist)",
+        "originatingRequestReference": "REQ-2026-0820-BT",
+        "reportStatus": "final",
+        "performedDate": "2026-08-20",
+        "reportedDate": "2026-08-21",
+        "specimenType": "serum",
+        "specimenCondition": "satisfactory",
+        "clinicalHistory": "Annual health check; no symptoms.",
+        "haemoglobinGL": 142,
+        "whiteCellCount": 6.8,
+        "platelets": 260,
+        "neutrophils": 3.9,
+        "sodiumMmolL": 140,
+        "potassiumMmolL": 4.2,
+        "ureaMmolL": 5.1,
+        "creatinineUmolL": 68,
+        "egfr": 14,
+        "altUL": 22,
+        "alkalinePhosphatase": 70,
+        "bilirubinUmolL": 10,
+        "albuminGL": 44,
+        "cReactiveProtein": 2,
+        "hba1cMmolMol": 48,
+        "glucoseMmolL": 4.9,
+        "tsh": 1.8,
+        "ferritin": 90,
+        "inr": null,
+        "overallResultStatus": "normal",
+        "abnormalResultsPresent": false,
+        "criticalValuePresent": false,
+        "criticalValueDetail": "",
+        "findingsNarrative": "eGFR 14 and HbA1c 48.",
+        "comparisonWithPrevious": "No previous results available for comparison; this is a baseline panel.",
+        "impression": "Review both reported bands.",
+        "reportingCategory": "",
+        "recommendedFollowUp": "Review the reported findings.",
+        "criticalResultCommunicated": false,
+        "reportedTo": "",
+        "clinicianNotes": "",
+        "signed": true
+      },
+      "expected": {
+        "resultClassification": "abnormal",
+        "abnormalitySeverity": "minor",
+        "reportingCategory": "eGFR CKD G5 (<15)",
+        "reportCompletenessPercent": 100,
+        "followUpUrgency": "recommended",
+        "targetTimeframe": "per structured-reporting guidance",
+        "recommendedAction": "Manage per the relevant structured pathway (e.g. CKD or glycaemic monitoring guidance).",
+        "recommendation": "routine-follow-up",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-ABNORMAL-01",
+            "axis": "classification",
+            "category": "abnormal-result",
+            "description": "One or more abnormal results are present, or a structured band (eGFR CKD stage or HbA1c band) deviates from normal; classified as abnormal."
+          },
+          {
+            "ruleId": "R-SEV-MINOR-01",
+            "axis": "severity",
+            "category": "structured-band",
+            "description": "A structured-reporting band deviates from normal but no result was flagged abnormal; severity graded minor."
+          },
+          {
+            "ruleId": "R-FU-RECOMMENDED-03",
+            "axis": "follow-up",
+            "category": "structured-band",
+            "description": "A structured-reporting band deviates from normal; structured follow-up recommended."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-URGENT-REFERRAL-001",
+            "category": "urgent-referral",
+            "priority": "medium",
+            "description": "eGFR below 30 mL/min/1.73m² indicates advanced renal impairment.",
+            "suggestedAction": "Consider urgent referral to the renal team."
+          }
+        ]
+      }
     }
   ]
 }

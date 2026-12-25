@@ -89,14 +89,14 @@
     <!-- Both gradings, side by side: they answer different questions. -->
     <div class="mb-6 grid gap-4 sm:grid-cols-2">
       <div class="rounded-xl border-2 p-6 text-center {statusColor(result.status)}">
-        <div class="text-sm font-semibold uppercase opacity-80">Completeness</div>
+        <div class="text-sm font-semibold uppercase">Completeness</div>
         <div class="text-3xl font-bold">{statusLabel(result.status)}</div>
         <div class="mt-2 text-sm font-semibold">
           {result.documentedRequired} of {result.totalRequired} required components documented ({result.completenessPercent}%)
         </div>
       </div>
       <div class="rounded-xl border-2 p-6 text-center {acuityColor(result.acuityBand)}">
-        <div class="text-sm font-semibold uppercase opacity-80">Clinical acuity</div>
+        <div class="text-sm font-semibold uppercase">Clinical acuity</div>
         <div class="text-3xl font-bold">
           {acuityText(result.acuityBand, result.acuityProvisional)}
         </div>

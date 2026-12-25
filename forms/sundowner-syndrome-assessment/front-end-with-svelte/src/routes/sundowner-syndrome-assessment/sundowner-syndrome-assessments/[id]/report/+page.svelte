@@ -79,12 +79,12 @@
     <!-- CMAI band banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {severityColor(result.severity)}">
       <div class="text-3xl font-bold">{severityText(result.severity, result.provisional)}</div>
-      <div class="mt-2 text-sm opacity-90">{severityDescription(result.severity)}</div>
+      <div class="mt-2 text-sm">{severityDescription(result.severity)}</div>
       <div class="mt-3 flex justify-center gap-6 text-sm font-semibold">
         <span>{cmaiText(result)} ({result.cmaiAnsweredCount}/29 items)</span>
         <span>{npiText(result.npiScore)} ({result.npiAnsweredCount}/12 domains)</span>
       </div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>

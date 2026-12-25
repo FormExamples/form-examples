@@ -75,7 +75,7 @@
         {overallGradeText(result.overallGrade, result.provisional)}
       </div>
       <div class="mt-2 text-sm">{gradeDescription(result.overallGrade)}</div>
-      <div class="mt-2 text-sm opacity-75">
+      <div class="mt-2 text-sm">
         {result.complicationCount} graded complication{result.complicationCount === 1 ? '' : 's'} · Generated
         {new Date(result.timestamp).toLocaleString()}
       </div>

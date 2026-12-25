@@ -1592,13 +1592,13 @@ function renderReport() {
 
   const summaryRows = [
     ['Childhood schedule complete', childhoodComplete],
-    ['Occupational vaccines complete', occupationalComplete],
+    ['Occupational vaccines complete', state.demographics.occupationCategory ? occupationalComplete : null],
     ['COVID-19 primary course complete', covidComplete],
-    ['Current-season flu vaccine received', fluCurrent]
+    ['Current-season flu vaccine received', state.influenzaVaccination.fluVaccineCurrentSeason ? fluCurrent : null]
   ].map(([label, ok]) => `
     <li class="${ok ? 'summary-yes' : 'summary-no'}">
-      <span class="summary-icon" aria-hidden="true">${ok ? '✓' : '✗'}</span>
       <span>${esc(label)}</span>
+      <span class="summary-icon">${ok === null ? 'Unanswered' : ok ? 'Yes' : 'No'}</span>
     </li>
   `).join('');
 

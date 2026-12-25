@@ -50,23 +50,26 @@
   <div class="space-y-4">
     <SignaturePad bind:value={donorSig.signatureBlobPath} label="Donor signature" />
     <Field label="Date signed">
-      <DateInput bind:value={donorSig.signedOn} />
+      <DateInput label="Date signed" bind:value={donorSig.signedOn} />
     </Field>
     <Field
       label="Signed on behalf (full name, optional)"
       description="Only complete if the donor cannot sign and another adult signs at the donor's direction; requires LPC sheet 3."
     >
-      <TextInput bind:value={donorSig.signedOnBehalfFullName} />
+      <TextInput
+        label="Signed on behalf (full name, optional)"
+        bind:value={donorSig.signedOnBehalfFullName}
+      />
     </Field>
 
     <h3 class="text-sm font-semibold mt-3 text-base-content/80">Witness</h3>
     {#if donorSig.witness}
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <Field label="Witness first names">
-          <TextInput bind:value={donorSig.witness.person.givenName} />
+          <TextInput label="Witness first names" bind:value={donorSig.witness.person.givenName} />
         </Field>
         <Field label="Witness last name">
-          <TextInput bind:value={donorSig.witness.person.familyName} />
+          <TextInput label="Witness last name" bind:value={donorSig.witness.person.familyName} />
         </Field>
       </div>
       <AddressInput bind:address={donorSig.witness.person.address} />
@@ -75,7 +78,7 @@
         label="Witness signature"
       />
       <Field label="Witness date">
-        <DateInput bind:value={donorSig.witness.witnessedOn} />
+        <DateInput label="Witness date" bind:value={donorSig.witness.witnessedOn} />
       </Field>
     {/if}
   </div>

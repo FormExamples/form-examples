@@ -14,11 +14,23 @@
 
   <Field label="Has diabetes?" required>
     <RadioGroup label="Has diabetes?">
-      <label class="radio-input">
-        <input type="radio" name="hasDiabetes" value="yes" bind:group={mh.hasDiabetes} /> Yes
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="hasDiabetes"
+          value="yes"
+          bind:group={mh.hasDiabetes}
+        /> Yes
       </label>
-      <label class="radio-input">
-        <input type="radio" name="hasDiabetes" value="no" bind:group={mh.hasDiabetes} /> No
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="hasDiabetes"
+          value="no"
+          bind:group={mh.hasDiabetes}
+        /> No
       </label>
     </RadioGroup>
   </Field>

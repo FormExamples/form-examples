@@ -136,7 +136,7 @@
       </tr>
     </thead>
     <tbody>
-      {#each result.firedRules as rule (rule.ruleId + rule.description)}
+      {#each result.firedRules as rule, index (index)}
         <tr>
           <th scope="row">{rule.ruleId}</th>
           <td>{rule.axis}</td>
@@ -152,7 +152,7 @@
     <p class="mt-2 text-sm text-base-content/70">No policy or fraud-prevention flags raised.</p>
   {:else}
     <ul class="mt-2 space-y-2">
-      {#each result.flags as flag (flag.flagId)}
+      {#each result.flags as flag, index (index)}
         <li class="rounded-lg border border-base-300 bg-base-100 p-3 text-sm">
           <Badge label={flag.priority.toUpperCase()} color={priorityColor(flag.priority)} />
           <span class="ml-2 font-semibold">{flag.category}</span>

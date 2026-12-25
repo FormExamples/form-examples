@@ -17,8 +17,9 @@
 
 <fieldset class="radio-group" role="radiogroup">
   {#each options as opt (opt.value)}
-    <label class="radio-input">
+    <label>
       <input
+        class="radio-input"
         type="radio"
         {name}
         value={opt.value}

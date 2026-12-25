@@ -43,7 +43,7 @@
       <p class="text-sm text-base-content/60">Score at least one timepoint to see the summary.</p>
     {:else}
       <div class="flex flex-wrap items-center gap-2">
-        {#each scored as g (g.timepointMinutes)}
+        {#each scored as g, index (index)}
           <span
             class="inline-block rounded-full border px-3 py-1 text-xs font-bold {bandColor(g.band)}"
           >

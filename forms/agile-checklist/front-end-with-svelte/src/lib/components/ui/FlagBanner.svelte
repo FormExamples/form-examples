@@ -20,7 +20,7 @@
       {#each flags as f (f.flagId)}
         <li>
           <span class="font-medium">[{f.priority.toUpperCase()}]</span>
-          {f.description} <span class="opacity-80">— {f.suggestedAction}</span>
+          {f.description} <span>— {f.suggestedAction}</span>
         </li>
       {/each}
     </ul>

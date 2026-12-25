@@ -34,16 +34,18 @@
 
   <Field label="On antihypertensive medication?">
     <RadioGroup label="On antihypertensive medication?">
-      <label class="radio-input">
+      <label>
         <input
+          class="radio-input"
           type="radio"
           name="onAntihypertensive"
           value="yes"
           bind:group={bp.onAntihypertensive}
         /> Yes
       </label>
-      <label class="radio-input">
+      <label>
         <input
+          class="radio-input"
           type="radio"
           name="onAntihypertensive"
           value="no"
@@ -67,14 +69,32 @@
 
   <Field label="Blood pressure at target?">
     <RadioGroup label="Blood pressure at target?">
-      <label class="radio-input">
-        <input type="radio" name="bpAtTarget" value="yes" bind:group={bp.bpAtTarget} /> Yes
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="bpAtTarget"
+          value="yes"
+          bind:group={bp.bpAtTarget}
+        /> Yes
       </label>
-      <label class="radio-input">
-        <input type="radio" name="bpAtTarget" value="no" bind:group={bp.bpAtTarget} /> No
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="bpAtTarget"
+          value="no"
+          bind:group={bp.bpAtTarget}
+        /> No
       </label>
-      <label class="radio-input">
-        <input type="radio" name="bpAtTarget" value="unknown" bind:group={bp.bpAtTarget} /> Unknown
+      <label>
+        <input
+          class="radio-input"
+          type="radio"
+          name="bpAtTarget"
+          value="unknown"
+          bind:group={bp.bpAtTarget}
+        /> Unknown
       </label>
     </RadioGroup>
   </Field>
