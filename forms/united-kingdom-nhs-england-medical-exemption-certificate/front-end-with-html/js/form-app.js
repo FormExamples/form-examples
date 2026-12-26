@@ -1,13 +1,13 @@
 import { emptyApplication } from './factory.js';
 import { evaluateFp92a } from './fp92a-validator.js';
-import { STEP_TITLES, TOTAL_STEPS as TOTAL } from './types.js';
+import { STEP_TITLES } from './types.js';
 import { ageInYears, conditionLabel, nextAction, outcomeLabel } from './utils.js';
 
 /**
  * FP92A — single-page step-by-step wizard controller.
  *
- * Manages step navigation, persists data to localStorage, and renders the
- * eligibility summary on the final step.
+ * Shows which steps are answered, persists data to localStorage, and renders
+ * the eligibility summary in the final step.
  */
 
   
@@ -19,8 +19,6 @@ import { ageInYears, conditionLabel, nextAction, outcomeLabel } from './utils.js
   const progressText = document.getElementById("progress-text");
   const progressBar = document.getElementById("progress");
   const stepList = document.getElementById("step-list");
-  const prevBtn = document.getElementById("prev-btn");
-  const nextBtn = document.getElementById("next-btn");
   const submitBtn = document.getElementById("submit-btn");
   const resetBtn = document.getElementById("reset-btn");
   const summary = document.getElementById("summary");
@@ -28,7 +26,8 @@ import { ageInYears, conditionLabel, nextAction, outcomeLabel } from './utils.js
   const ageAdvice = document.getElementById("age-advice");
   const pregnancyAdvice = document.getElementById("pregnancy-advice");
 
-  let current = 1;
+  const EMPTY_SUMMARY = summary.innerHTML;
+  let isSummaryShown = false;
   let data = load();
 
   function load() {
@@ -42,52 +41,40 @@ import { ageInYears, conditionLabel, nextAction, outcomeLabel } from './utils.js
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(collect())); } catch {}
   }
 
+  // Every step is on the page; the list links to each and shows which are answered.
   function renderStepList() {
-    if (!stepList) return;
-    stepList.innerHTML = "";
-    for (let i = 1; i <= TOTAL; i++) {
+    stepList.replaceChildren(...steps.map((step, i) => {
       const li = document.createElement("li");
       li.className = "step-list-item";
-      li.dataset.status = "waiting";
-      li.dataset.step = String(i);
-      li.setAttribute("aria-label", "Step " + i + ": " + (STEP_TITLES[i - 1] || ""));
-      const span = document.createElement("span");
-      span.textContent = (STEP_TITLES[i - 1] || ("Step " + i));
-      li.appendChild(span);
-      li.addEventListener("click", () => { persist(); showStep(i); });
-      stepList.appendChild(li);
-    }
+      const link = document.createElement("a");
+      link.href = "#" + step.id;
+      link.textContent = STEP_TITLES[i];
+      li.appendChild(link);
+      return li;
+    }));
   }
 
-  function updateStepListStatuses() {
-    if (!stepList) return;
-    for (let i = 1; i <= TOTAL; i++) {
-      const li = stepList.querySelector('[data-step="' + i + '"]');
-      if (!li) continue;
-      if (i < current) {
-        li.dataset.status = "finished";
-        li.removeAttribute("aria-current");
-      } else if (i === current) {
-        li.dataset.status = "in-progress";
-        li.setAttribute("aria-current", "step");
-      } else {
-        li.dataset.status = "waiting";
-        li.removeAttribute("aria-current");
-      }
-    }
-    stepList.dataset.current = String(current - 1);
+  const controlsIn = (step) => [...step.querySelectorAll("input, select, textarea")];
+  const isAnswered = (el) => (el.type === "checkbox" || el.type === "radio" ? el.checked : el.value.trim() !== "");
+
+  /** A step is answered when it has an answer and no required question without one. */
+  function isStepAnswered(step) {
+    const controls = controlsIn(step);
+    return controls.some(isAnswered) && controls.every((el) => !el.required || isAnswered(el));
   }
 
-  function showStep(n) {
-    current = Math.min(TOTAL, Math.max(1, n));
-    steps.forEach((s) => { s.hidden = Number(s.dataset.step) !== current; });
-    progressText.textContent = `Step ${current} of ${TOTAL} — ${STEP_TITLES[current - 1]}`;
-    if (progressBar) progressBar.value = Math.round((current / TOTAL) * 100);
-    prevBtn.disabled = current === 1;
-    nextBtn.hidden = current === TOTAL;
-    submitBtn.hidden = current !== TOTAL;
-    updateStepListStatuses();
-    if (current === 10) renderSummary();
+  function updateProgress() {
+    const questions = steps.filter((step) => controlsIn(step).length > 0);
+    const answered = questions.filter(isStepAnswered).length;
+    const here = document.activeElement?.closest(".step");
+    steps.forEach((step, i) => {
+      const li = stepList.children[i];
+      li.dataset.status = step === here ? "in-progress" : isStepAnswered(step) ? "finished" : "waiting";
+      if (step === here) li.setAttribute("aria-current", "step");
+      else li.removeAttribute("aria-current");
+    });
+    progressBar.value = Math.round((answered / questions.length) * 100);
+    progressText.textContent = `${answered} of ${questions.length} steps answered`;
   }
 
   function collect() {
@@ -169,23 +156,27 @@ import { ageInYears, conditionLabel, nextAction, outcomeLabel } from './utils.js
     updatePregnancyAdvice();
   }
 
-  prevBtn.addEventListener("click", () => showStep(current - 1));
-  nextBtn.addEventListener("click", () => { persist(); showStep(current + 1); });
-  submitBtn.addEventListener("click", () => { persist(); renderSummary(); });
+  submitBtn.addEventListener("click", () => { persist(); renderSummary(); isSummaryShown = true; });
   resetBtn.addEventListener("click", () => {
     if (!confirm("Discard all answers?")) return;
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
     form.reset();
     data = {};
-    summary.innerHTML = "";
-    showStep(1);
+    summary.innerHTML = EMPTY_SUMMARY;
+    isSummaryShown = false;
+    updateAgeDisplay();
+    updatePregnancyAdvice();
+    updateProgress();
   });
   form.addEventListener("input", () => {
     persist();
-    if (current === 4) updateAgeDisplay();
-    if (current === 5) updatePregnancyAdvice();
+    updateAgeDisplay();
+    updatePregnancyAdvice();
+    updateProgress();
+    if (isSummaryShown) renderSummary();
   });
+  form.addEventListener("focusin", updateProgress);
 
   renderStepList();
   rehydrate();
-  showStep(1);
+  updateProgress();

@@ -845,7 +845,7 @@ function isInsideHiddenConditional(el) {
 
 function validateForm() {
   const errors = [];
-  document.querySelectorAll('[data-required]').forEach((el) => {
+  document.querySelectorAll('input[data-required], select[data-required], textarea[data-required]').forEach((el) => {
     const tag = (el.tagName || '').toLowerCase();
     if (tag !== 'input' && tag !== 'select' && tag !== 'textarea') return;
     if (isInsideHiddenConditional(el)) return;

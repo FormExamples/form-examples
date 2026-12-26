@@ -1053,7 +1053,8 @@ function validateForm() {
   const form = document.getElementById('assessment-form');
   if (!form) return errors;
 
-  form.querySelectorAll('[data-required]').forEach((input) => {
+  form.querySelectorAll('input[data-required], select[data-required], textarea[data-required]').forEach((input) => {
+    if (!input.getClientRects().length) return; // hidden: it does not apply
     const id = input.id;
     const value = (input.value || '').trim();
     if (!value) {

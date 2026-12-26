@@ -1,3 +1,4 @@
+import { drawSections } from './draw-sections.js';
 import { validateMatB1 } from './mat-b1-validator.js';
 import { emptyAssessment, isFilled, priorityLabel } from './types.js';
 
@@ -118,7 +119,7 @@ window.__FORM_STATE__ = {
     const out = document.getElementById('report');
     if (out) out.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
     renderErrorSummary([]);
-    renderForm();
+    renderForm(true);
     updateProgress();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -751,7 +752,7 @@ function setFieldError(id, message) {
 
 function validateFormUi() {
   const errors = [];
-  document.querySelectorAll('[data-required]').forEach((el) => {
+  document.querySelectorAll('input[data-required], select[data-required], textarea[data-required]').forEach((el) => {
     const tag = (el.tagName || '').toLowerCase();
     if (tag !== 'input' && tag !== 'select' && tag !== 'textarea') return;
     const id = el.id;
@@ -932,7 +933,7 @@ function startOver() {
   const out = document.getElementById('report');
   if (out) out.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
   renderErrorSummary([]);
-  renderForm();
+  renderForm(true);
   updateProgress();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -943,14 +944,10 @@ function startOver() {
 
 const RENDERERS = [renderStep1, renderStep2, renderStep3, renderStep4];
 
-function renderForm() {
+/** Draws the sections; `fresh` replaces them all, as when the answers are cleared or imported. */
+function renderForm(fresh = false) {
   const host = document.getElementById('form-sections');
-  if (!host) return;
-  // Preserve scroll position across re-renders.
-  const scrollY = window.scrollY;
-  host.innerHTML = '';
-  for (const r of RENDERERS) host.appendChild(r());
-  window.scrollTo({ top: scrollY });
+  if (host) drawSections(host, RENDERERS.map((draw) => draw()), fresh);
 }
 
 function init() {

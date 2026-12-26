@@ -984,6 +984,7 @@ function validateForm() {
   );
   const seen = new Set();
   required.forEach((input) => {
+    if (!input.getClientRects().length) return; // hidden: it does not apply
     const id = input.id;
     if (seen.has(id)) return;
     seen.add(id);

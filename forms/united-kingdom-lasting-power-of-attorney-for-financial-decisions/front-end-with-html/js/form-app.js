@@ -1,3 +1,4 @@
+import { drawSections } from './draw-sections.js';
 import { validateLpa } from './grader.js';
 import { bandLabel, compositeRiskLabel, createEmptyCertificateProvider, createEmptyPerson, decisionModeLabel, emptyLpa, whenAttorneysCanActLabel } from './types.js';
 
@@ -128,7 +129,7 @@ window.__FORM_STATE__ = {
     const report = document.getElementById('report');
     if (report) report.innerHTML = '<p class="empty-message">Submit the form to see the validation report.</p>';
     renderErrorSummary([]);
-    renderForm();
+    renderForm(true);
     updateProgress();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -1272,7 +1273,7 @@ function startOver() {
   const report = document.getElementById('report');
   if (report) report.innerHTML = '<p class="empty-message">Submit the form to see the validation report.</p>';
   renderErrorSummary([]);
-  renderForm();
+  renderForm(true);
   updateProgress();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -1281,10 +1282,10 @@ function startOver() {
 // Bootstrap
 // ----------------------------------------------------------------------
 
-function renderForm() {
+/** Draws the sections; `fresh` replaces them all, as when the answers are cleared or imported. */
+function renderForm(fresh = false) {
   const host = document.getElementById('form-sections');
-  host.innerHTML = '';
-  for (const r of STEP_RENDERERS) host.appendChild(r());
+  if (host) drawSections(host, STEP_RENDERERS.map((draw) => draw()), fresh);
 }
 
 function init() {

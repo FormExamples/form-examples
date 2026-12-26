@@ -1,3 +1,4 @@
+import { drawSections } from './draw-sections.js';
 import { validateCfar } from './cfar-validator.js';
 import { detectFlaggedIssues } from './flagged-issues.js';
 import { calculateAge, emptyAssessment, hasText, priorityLabel, sectionLabel } from './types.js';
@@ -121,7 +122,7 @@ window.__FORM_STATE__ = {
     const out = document.getElementById('report');
     if (out) out.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
     renderErrorSummary([]);
-    renderForm();
+    renderForm(true);
     updateProgress();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -1057,6 +1058,7 @@ function validateForm() {
   // Scalar inputs and textareas with data-required.
   const required = form.querySelectorAll('input[data-required], textarea[data-required]');
   required.forEach((input) => {
+    if (!input.getClientRects().length) return; // hidden: it does not apply
     const id = input.id;
     const value = (input.value || '').trim();
     if (!value) {
@@ -1225,7 +1227,7 @@ function startOver() {
   const out = document.getElementById('report');
   if (out) out.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
   renderErrorSummary([]);
-  renderForm();
+  renderForm(true);
   updateProgress();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -1234,13 +1236,10 @@ function startOver() {
 // Bootstrap
 // ----------------------------------------------------------------------
 
-function renderForm() {
+/** Draws the sections; `fresh` replaces them all, as when the answers are cleared or imported. */
+function renderForm(fresh = false) {
   const host = document.getElementById('form-sections');
-  if (!host) return;
-  const scrollY = window.scrollY;
-  host.innerHTML = '';
-  for (const r of RENDERERS) host.appendChild(r());
-  window.scrollTo({ top: scrollY });
+  if (host) drawSections(host, RENDERERS.map((draw) => draw()), fresh);
 }
 
 function init() {

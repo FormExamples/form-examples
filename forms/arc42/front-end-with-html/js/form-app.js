@@ -315,7 +315,7 @@ function listEditor(opts) {
 
       const grid = document.createElement('div');
       grid.className = 'list-grid';
-      opts.renderFields(item, grid);
+      opts.renderFields(item, grid, paint);
       row.appendChild(grid);
 
       const rm = document.createElement('button');
@@ -662,11 +662,12 @@ function renderStep5() {
     getItems: () => state.buildingBlocks,
     add: () => state.buildingBlocks.push({ ordinal: state.buildingBlocks.length + 1, parentOrdinal: null, name: '', responsibility: '', interfaces: '' }),
     removeAt: (i) => state.buildingBlocks.splice(i, 1),
-    renderFields: (bb, grid) => {
+    renderFields: (bb, grid, paint) => {
       grid.appendChild(itemCell('Name', ctrlText(bb, 'name')));
       // Parent select: top-level, or another top-level block's ordinal.
       const sel = document.createElement('select');
       sel.className = 'select';
+      sel.id = `building-block-parent-${bb.ordinal}`;
       const current = bb.parentOrdinal == null ? '' : String(bb.parentOrdinal);
       const opts = ['<option value="">Top-level (no parent)</option>'];
       for (const tl of topLevelBlocks()) {
@@ -677,6 +678,9 @@ function renderStep5() {
       sel.addEventListener('change', () => {
         bb.parentOrdinal = sel.value === '' ? null : Number(sel.value);
         saveState(state);
+        // A block with a parent can no longer be one, so draw the other blocks' lists again.
+        paint();
+        document.getElementById(sel.id)?.focus();
         refreshProgress();
       });
       grid.appendChild(itemCell('Parent', sel));

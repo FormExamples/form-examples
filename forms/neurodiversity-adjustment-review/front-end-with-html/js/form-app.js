@@ -761,8 +761,9 @@ function validateForm() {
   const errors = [];
   const form = document.getElementById('review-form');
   if (!form) return errors;
-  const required = form.querySelectorAll('[data-required]');
+  const required = form.querySelectorAll('input[data-required], select[data-required], textarea[data-required]');
   required.forEach((input) => {
+    if (!input.getClientRects().length) return; // hidden: it does not apply
     const id = input.id;
     const value = (input.value || '').trim();
     if (!value) {

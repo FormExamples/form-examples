@@ -3748,9 +3748,10 @@ Usage:
 ```text
 bin/test-e2e — run the Playwright smoke + accessibility sweep over form
  front-ends. The HTML harness drives every form's single-page wizard from a
- static server; the Svelte harness builds and previews each app, several at a
- time, checks its welcome route, then answers every question of the form: each
- answer must stay, come back after a reload, and reach the report.
+ static server and answers every question of each form (each answer must
+ stay, come back after a reload, and reach the report); the Svelte harness
+ builds and previews each app, several at a time, checks its welcome route,
+ then runs the same answer-retention sweep.
 
  Usage:
    bin/test-e2e [--html] [--svelte] [--all | <slug> ...]

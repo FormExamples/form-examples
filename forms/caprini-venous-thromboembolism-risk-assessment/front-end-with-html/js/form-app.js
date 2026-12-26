@@ -831,6 +831,7 @@ function validateForm() {
   const required = form.querySelectorAll('input[data-required], select[data-required], textarea[data-required]');
   const seen = new Set();
   required.forEach((input) => {
+    if (!input.getClientRects().length) return; // hidden: it does not apply
     // `data-required` is also placed on <label>/<legend> for the required-marker
     // styling; only real form controls carry a value to validate.
     if (!['INPUT', 'SELECT', 'TEXTAREA'].includes(input.tagName)) return;

@@ -688,8 +688,9 @@ function validateForm() {
   if (!form) return errors;
   // Track radio-group required validations only once per group name.
   const seenRadioGroups = new Set();
-  const required = form.querySelectorAll('[data-required]');
+  const required = form.querySelectorAll('input[data-required], select[data-required], textarea[data-required]');
   required.forEach((input) => {
+    if (!input.getClientRects().length) return; // hidden: it does not apply
     if (input.type === 'radio') {
       const name = input.name;
       if (seenRadioGroups.has(name)) return;

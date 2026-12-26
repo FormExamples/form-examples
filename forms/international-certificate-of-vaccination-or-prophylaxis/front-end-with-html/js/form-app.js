@@ -6,14 +6,12 @@ const STATUS_LABELS = { valid: 'Valid', invalid: 'Invalid', incomplete: 'Incompl
 (() => {
   'use strict';
 
-  const TOTAL_STEPS = 8;
-  const STORAGE_KEY = 'icvp-form-state';
+  const STORAGE_KEY = 'international-certificate-of-vaccination-or-prophylaxis.front-end-with-html.v1';
 
   const state = loadState();
   const wizard = document.getElementById('wizard');
-  const prev = document.getElementById('prev');
-  const next = document.getElementById('next');
-  const progress = document.getElementById('progress');
+  const steps = [...wizard.querySelectorAll('.step')];
+  const progressBar = document.getElementById('progress');
   const progressText = document.getElementById('progress-text');
   const stepList = document.getElementById('step-list');
   const firedRulesList = document.getElementById('firedRules');
@@ -31,25 +29,49 @@ const STATUS_LABELS = { valid: 'Valid', invalid: 'Invalid', incomplete: 'Incompl
     'Summary & sign-off',
   ];
 
-  // Build the step-list items.
-  for (let i = 1; i <= TOTAL_STEPS; i++) {
-    const li = document.createElement('li');
-    li.className = 'step-list-item';
-    li.dataset.status = 'waiting';
-    li.dataset.step = String(i);
-    li.setAttribute('aria-label', 'Step ' + i + ': ' + STEP_TITLES[i - 1]);
-    li.innerHTML = '<span>' + STEP_TITLES[i - 1] + '</span>';
-    li.addEventListener('click', () => setStep(i));
-    stepList.appendChild(li);
+  // Every step is on the page; the list links to each and shows which are answered.
+  function renderStepList() {
+    stepList.replaceChildren(...steps.map((step, i) => {
+      const li = document.createElement('li');
+      li.className = 'step-list-item';
+      const link = document.createElement('a');
+      link.href = '#' + step.id;
+      link.textContent = STEP_TITLES[i];
+      li.appendChild(link);
+      return li;
+    }));
+  }
+
+  const controlsIn = (step) => [...step.querySelectorAll('input, select, textarea')];
+  const isAnswered = (el) => (el.type === 'checkbox' || el.type === 'radio' ? el.checked : el.value.trim() !== '');
+
+  /** A step is answered when it has an answer and no required question without one. */
+  function isStepAnswered(step) {
+    const controls = controlsIn(step);
+    return controls.some(isAnswered) && controls.every((el) => !el.required || isAnswered(el));
+  }
+
+  function updateProgress() {
+    const questions = steps.filter((step) => controlsIn(step).length > 0);
+    const answered = questions.filter(isStepAnswered).length;
+    const here = document.activeElement?.closest('.step');
+    steps.forEach((step, i) => {
+      const li = stepList.children[i];
+      li.dataset.status = step === here ? 'in-progress' : isStepAnswered(step) ? 'finished' : 'waiting';
+      if (step === here) li.setAttribute('aria-current', 'step');
+      else li.removeAttribute('aria-current');
+    });
+    progressBar.value = Math.round((answered / questions.length) * 100);
+    progressText.textContent = `${answered} of ${questions.length} steps answered`;
   }
 
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       const parsed = raw ? JSON.parse(raw) : {};
-      return { step: 1, data: {}, ...parsed };
+      return { data: {}, ...parsed };
     } catch (_) {
-      return { step: 1, data: {} };
+      return { data: {} };
     }
   }
 
@@ -77,8 +99,10 @@ const STATUS_LABELS = { valid: 'Valid', invalid: 'Invalid', incomplete: 'Incompl
     if (!el.name) return;
     state.data[el.name] = fieldValue(el);
     saveState();
-    if (state.step === TOTAL_STEPS) renderSummary();
+    updateProgress();
+    renderSummary();
   });
+  wizard.addEventListener('focusin', updateProgress);
 
   function fieldValue(el) {
     if (el.type === 'checkbox') return el.checked ? 'yes' : '';
@@ -87,41 +111,11 @@ const STATUS_LABELS = { valid: 'Valid', invalid: 'Invalid', incomplete: 'Incompl
     return el.value;
   }
 
-  prev.addEventListener('click', () => setStep(state.step - 1));
-  next.addEventListener('click', () => setStep(state.step + 1));
   generate.addEventListener('click', () => {
     renderSummary();
     preview.hidden = false;
     window.print();
   });
-
-  function setStep(n) {
-    state.step = Math.max(1, Math.min(TOTAL_STEPS, n));
-    saveState();
-    document.querySelectorAll('fieldset.step').forEach((el) => {
-      el.classList.toggle('is-active', Number(el.dataset.step) === state.step);
-    });
-    [...stepList.children].forEach((li, idx) => {
-      const stepNum = idx + 1;
-      if (stepNum === state.step) {
-        li.dataset.status = 'in-progress';
-        li.setAttribute('aria-current', 'step');
-      } else if (stepNum < state.step) {
-        li.dataset.status = 'finished';
-        li.removeAttribute('aria-current');
-      } else {
-        li.dataset.status = 'waiting';
-        li.removeAttribute('aria-current');
-      }
-    });
-    stepList.dataset.current = String(state.step - 1);
-    const pct = Math.round((state.step / TOTAL_STEPS) * 100);
-    if (progress) progress.value = pct;
-    if (progressText) progressText.textContent = 'Step ' + state.step + ' of ' + TOTAL_STEPS;
-    prev.disabled = state.step === 1;
-    next.disabled = state.step === TOTAL_STEPS;
-    if (state.step === TOTAL_STEPS) renderSummary();
-  }
 
   function renderSummary() {
     const data = { ...emptyCertificate(), ...state.data };
@@ -171,5 +165,7 @@ const STATUS_LABELS = { valid: 'Valid', invalid: 'Invalid', incomplete: 'Incompl
     })[c]);
   }
 
-  setStep(state.step);
+  renderStepList();
+  updateProgress();
+  renderSummary();
 })();

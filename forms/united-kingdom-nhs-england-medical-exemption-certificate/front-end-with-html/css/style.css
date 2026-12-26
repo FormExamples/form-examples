@@ -452,3 +452,7 @@ main { margin-left: 4rem; margin-right: 4rem; padding: 1.5rem 1rem 4rem; }
 
 /* The theme sizes .checkbox-input and .radio-input for the input, not for a label. */
 label:is(.checkbox-input, .radio-input) { width: auto; height: auto; }
+
+/* Each step in the list links to its section. */
+.step-list-item a { color: inherit; text-decoration: none; }
+.step-list-item a:hover { text-decoration: underline; }

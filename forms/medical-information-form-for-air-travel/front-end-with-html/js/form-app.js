@@ -98,10 +98,14 @@ function restoreState() {
     if (!el) continue;
     if (el instanceof RadioNodeList) {
       for (const radio of el) {
-        if (radio.value === v) radio.checked = true;
+        if (radio.value !== v) continue;
+        radio.checked = true;
+        radio.dispatchEvent(new Event('change', { bubbles: true }));
       }
     } else {
       el.value = v;
+      // Tell Alpine, which shows the questions that follow from this answer.
+      for (const type of ['input', 'change']) el.dispatchEvent(new Event(type, { bubbles: true }));
     }
   }
 }
@@ -248,8 +252,9 @@ function validateForm() {
   const errors = [];
   const form = document.getElementById('assessment-form');
   if (!form) return errors;
-  const required = form.querySelectorAll('[data-required]');
+  const required = form.querySelectorAll('input[data-required], select[data-required], textarea[data-required]');
   required.forEach((input) => {
+    if (!input.getClientRects().length) return; // hidden: it does not apply
     const id = input.id;
     const value = (input.value || '').trim();
     if (!value) {

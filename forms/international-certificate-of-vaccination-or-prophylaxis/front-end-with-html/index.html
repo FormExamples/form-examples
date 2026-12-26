@@ -51,7 +51,7 @@
         value="0"
         aria-label="Form completion"
       ></progress>
-      <p id="progress-text" class="subtitle" aria-live="polite">Step 0 of 8</p>
+      <p id="progress-text" class="subtitle" aria-live="polite"></p>
 
       <ol
         id="step-list"
@@ -78,7 +78,7 @@
         hidden
       ></div>
 
-      <fieldset class="fieldset step is-active" data-step="1" id="step-1">
+      <fieldset class="fieldset step" data-step="1" id="step-1">
         <legend class="fieldset-legend">Step 1 — Centre &amp; clinician</legend>
         <label class="label">Centre name <input name="centreName" class="text-input" required /></label>
         <label class="label">WHO designation reference <input name="whoDesignationReference" class="text-input" /></label>
@@ -251,10 +251,6 @@
         <button type="button" id="generate" class="button" data-variant="primary">Generate certificate</button>
       </fieldset>
 
-      <nav class="button-group wizard-nav">
-        <button type="button" id="prev" class="button" data-variant="secondary" disabled>Previous</button>
-        <button type="button" id="next" class="button" data-variant="primary">Next</button>
-      </nav>
     </form>
 
     <section id="preview" class="panel" role="region" aria-live="polite" aria-label="Certificate preview" hidden>

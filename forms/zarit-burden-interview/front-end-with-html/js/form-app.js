@@ -1,3 +1,4 @@
+import { drawSections } from './draw-sections.js';
 import { detectFlaggedIssues } from './flags.js';
 import { calculateZaritGrade } from './grader.js';
 import { RESPONSE_SCALE, activeItemNumbers, maxScoreFor, zaritItems } from './rules.js';
@@ -112,7 +113,7 @@ window.__FORM_STATE__ = {
     const _rep = document.getElementById('report');
     if (_rep) _rep.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
     renderErrorSummary([]);
-    renderForm();
+    renderForm(true);
     updateProgress();
     refreshLiveScore();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -783,7 +784,7 @@ function startOver() {
   const _rep = document.getElementById('report');
   if (_rep) _rep.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
   renderErrorSummary([]);
-  renderForm();
+  renderForm(true);
   updateProgress();
   refreshLiveScore();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -870,6 +871,7 @@ function validateForm() {
   const required = form.querySelectorAll('input[data-required], select[data-required], textarea[data-required]');
   const seen = new Set();
   required.forEach((input) => {
+    if (!input.getClientRects().length) return; // hidden: it does not apply
     let id = input.id;
     if (input.type === 'radio') id = input.name;
     if (seen.has(id)) return;
@@ -925,14 +927,16 @@ function renderErrorSummary(errors) {
 // Bootstrap
 // ----------------------------------------------------------------------
 
-function renderForm() {
+/** Draws the sections; `fresh` replaces them all, as when the answers are cleared or imported. */
+function renderForm(fresh = false) {
   const host = document.getElementById('form-sections');
-  host.innerHTML = '';
-  host.appendChild(renderStep1());
-  host.appendChild(renderStep2());
-  host.appendChild(renderStep3());
-  host.appendChild(renderStep4());
-  host.appendChild(renderStep5());
+  if (host) drawSections(host, [
+    renderStep1(),
+    renderStep2(),
+    renderStep3(),
+    renderStep4(),
+    renderStep5()
+  ], fresh);
 }
 
 function init() {
