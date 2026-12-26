@@ -35,7 +35,7 @@ picker family's own (larger) pnpm migration.
 | Field            | Value                                                                  |
 |------------------|------------------------------------------------------------------------|
 | Repository       | `lilydesignsystem/lily-design-system` (subdir `lily-design-system-svelte-headless` — the git subdirectory name is unchanged by the npm scope move) |
-| Pinned commit    | `c81634e021`                                                            |
+| Pinned commit    | `f8ece25ced`                                                            |
 | npm package depended on | `@lilydesignsystem/svelte-headless` `^0.1.0` |
 | Date pinned      | 2026-12-26                                                              |
 | Snapshot         | [`lily-svelte-spec/`](lily-svelte-spec/) — one subdirectory per component |

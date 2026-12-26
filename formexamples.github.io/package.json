@@ -17,8 +17,8 @@
     "build:forms": "node scripts/build-forms.mjs"
   },
   "devDependencies": {
-    "@fontsource/inter": "^5.3.2",
-    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/inter": "^6.0.0",
+    "@fontsource/jetbrains-mono": "^6.0.0",
     "@lilydesignsystem/svelte-locale-picker": "^0.5.0",
     "@lilydesignsystem/svelte-picker-bar": "^0.13.0",
     "@lilydesignsystem/svelte-share-picker": "^0.4.0",
