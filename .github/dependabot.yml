@@ -22,6 +22,12 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    ignore:
+      # TypeScript 7 (tsgo) requires a dual-install and `svelte-check --tsgo`,
+      # and `typescript-eslint` across the 383 Svelte forms requires `< 6.1.0`;
+      # keep the site aligned with the fleet on TypeScript 6.
+      - dependency-name: typescript
+        versions: [">= 7.0.0"]
   - package-ecosystem: npm
     directory: /e2e
     schedule:

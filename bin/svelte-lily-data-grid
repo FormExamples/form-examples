@@ -43,7 +43,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FORMS = ROOT / "forms"
-DATA_GRID = "^0.12.0"
+DATA_GRID = "^0.12.1"
 OLD_DATA_GRID = re.compile(r"^\^0\.11\.")
 OLD_LABELS_PROP = re.compile(r"\blabels=(\{\{\s*sortAnnouncement:)")
 

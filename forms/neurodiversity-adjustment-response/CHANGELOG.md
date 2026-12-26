@@ -34,6 +34,11 @@ file only records changes scoped to the **Neurodiversity Adjustment Response** f
 - _Pending — record fixes affecting PHI handling, audit logging, or access
   control._
 
+## [0.1.2] - 2026-12-26
+
+### Changed
+- Refreshed MSRV `1.99`-compatible Cargo dependencies (`thiserror 2.0.24`, `cc 1.16.0`, `croner 5.1.2`, `proc-macro2 1.0.109`, `rustix 1.1.7`, and transitive lockfile updates).
+
 ## [0.1.1] - 2026-12-26
 
 ### Changed
