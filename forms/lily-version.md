@@ -12,7 +12,7 @@ model.
 | Field            | Value                                                                  |
 |------------------|------------------------------------------------------------------------|
 | Repository       | `lilydesignsystem/lily-design-system` (subdir `lily-design-system-html-headless`) |
-| Pinned commit    | `c81634e021`                                                             |
+| Pinned commit    | `f8ece25ced`                                                             |
 | Date pinned      | 2026-12-26                                                             |
 | Snapshot         | [`lily-spec/`](lily-spec/) — one file per component spec               |
 

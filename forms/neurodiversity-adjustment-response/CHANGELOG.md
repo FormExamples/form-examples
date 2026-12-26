@@ -34,6 +34,11 @@ file only records changes scoped to the **Neurodiversity Adjustment Response** f
 - _Pending — record fixes affecting PHI handling, audit logging, or access
   control._
 
+## [0.1.3] - 2026-12-26
+
+### Changed
+- Updated Cargo dependencies skipping publish-age cooldown (`serde-saphyr 3.2.0`, `proc-macro-error3 3.2.0`, `async-trait 0.1.94`, and `proc-macro2 1.0.112`).
+
 ## [0.1.2] - 2026-12-26
 
 ### Changed

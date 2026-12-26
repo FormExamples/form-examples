@@ -5,6 +5,10 @@ allowBuilds:
   esbuild: true
 engineStrict: true
 minimumReleaseAgeExclude:
+  - '@lilydesignsystem/svelte-data-grid@0.12.2'
+  - '@lilydesignsystem/svelte-time-zone-picker@0.4.1'
+  - fast-deep-equal@3.1.5
+  - minimatch@11.0.27
   - '@lilydesignsystem/svelte-headless@0.11.0'
   - '@lilydesignsystem/svelte-picker-bar@0.7.0'
   - '@lilydesignsystem/svelte-headless@0.10.0'
