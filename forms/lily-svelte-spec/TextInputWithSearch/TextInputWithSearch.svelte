@@ -42,7 +42,7 @@
     //   - WAI-ARIA search role: https://www.w3.org/TR/wai-aria-1.2/#search
 
     import { untrack } from "svelte";
-    import { syncIsolatedReset } from "../Form/isolated-reset";
+    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { searchValue } from "../search-action";
     import { warnMissingName } from "../dev-warning";
@@ -110,9 +110,9 @@
         bind:this={field}
         type="text"
         aria-label={inputLabel}
-        bind:value
+        bind:value={() => value, (next) => (value = field?.value ?? next)}
         defaultValue={initialValue}
-        use:syncIsolatedReset={(input) => (value = input.value)}
+        {@attach inputReset(null, (input) => (value = input.value))}
         {placeholder}
         {required}
         {disabled}

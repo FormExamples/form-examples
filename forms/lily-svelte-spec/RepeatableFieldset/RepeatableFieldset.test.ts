@@ -154,3 +154,18 @@ describe("RepeatableFieldset", () => {
         expect(screen.getByTestId("names").textContent).toBe("Second|Third");
     });
 });
+
+test("a factory changing the list supersedes the pending add", async () => {
+    render(Host, {
+        props: {
+            initial: [{ name: "A" }],
+            max: 2,
+            duringAdd: (rows: { name: string }[]) => {
+                rows.push({ name: "B" });
+            },
+        },
+    });
+    await fireEvent.click(screen.getByText("Add another medicine"));
+    expect(screen.getByTestId("names").textContent).toBe("A|B");
+    expect(screen.getByRole("status").textContent?.trim()).toBe("");
+});

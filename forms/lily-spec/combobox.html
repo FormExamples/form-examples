@@ -221,8 +221,12 @@ function attachCombobox(
             return;
         // Alt means something only with ArrowDown and ArrowUp (APG; tasks.md P69-T2).
         if (event.altKey && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-        const open = host.open();
         if (!["ArrowDown", "ArrowUp", "Home", "End", "Enter", "Escape"].includes(event.key)) return;
+        // Never activate a highlight from before reset. State updates can
+        // be batched, so treat the list as closed even before it rerenders.
+        const reset = host.flushReset?.();
+        if (reset) clearActiveOption(input, list);
+        const open = !reset && host.open();
         if (!open && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
         syncActiveOption(input, list);
         const all = allOptions(list);
@@ -316,7 +320,7 @@ function afterFormReset(form         , restore            , field          ) {
 /** Hidden fields in standalone widgets can change their form attribute
  * without a render. Observe resets in their own document or shadow tree. */
 function afterFieldReset(
-    field                                        ,
+    field                                                            ,
     restore            ,
     editor          ,
 ) {
@@ -343,6 +347,14 @@ function listenForReset(
         pending = pending.filter(({ event }) => event.eventPhase !== 0);
         return accepted;
     };
+    // A keyboard action may need the restored state before the timer runs.
+    // Return whether the action should start from that state, even when a
+    // framework batches the corresponding render.
+    const flush = () => {
+        if (!takeReset()) return false;
+        restore();
+        return true;
+    };
     let timer                                           ;
     const onReset = (event       )       => {
         const form = owner();
@@ -351,7 +363,7 @@ function listenForReset(
         if (timer !== undefined) return;
         timer = setTimeout(() => {
             timer = undefined;
-            if (takeReset()) restore();
+            flush();
         }, 0);
     };
     const onInput = () => {
@@ -365,7 +377,7 @@ function listenForReset(
         field?.removeEventListener("input", onInput);
         target.removeEventListener("reset", onReset, true);
     };
-    return Object.assign(dispose, { takeReset });
+    return Object.assign(dispose, { takeReset, flush });
 }
 
 /** Keep the listener across renders of the same form. A field may be moved
@@ -382,7 +394,10 @@ function followReset(restore            ) {
         current = field;
         detach = form ? afterFormReset(form, restore, field) : undefined;
     };
-    return Object.assign(follow, { takeReset: () => detach?.takeReset() ?? false });
+    const takeReset = Object.assign(() => detach?.takeReset() ?? false, {
+        flush: () => detach?.flush() ?? false,
+    });
+    return Object.assign(follow, { takeReset });
 }
 
 /** Prefer the native owner. A custom control such as a listbox can name
@@ -406,6 +421,7 @@ const isOpen = (input) => input.getAttribute("aria-expanded") === "true";
  * for the next server render. Mirror each change immediately. */
 function attach(input, list, host) {
     const dispose = attachCombobox(input, list, {
+        flushReset: host.flushReset,
         open: () => isOpen(input),
         setOpen(open) {
             input.setAttribute("aria-expanded", String(open));
@@ -443,19 +459,33 @@ function showList(list, open) {
  * keys, and a render of the older state must not undo them (tasks.md P76-T4). C# echoes nothing back for these; it
  * calls sync() only for a change the page made itself.
  */
-function attachDotNet(input, list, dotnet) {
-    return attach(input, list, {
+function attachDotNet(input, list, dotnet, initial) {
+    // The editor owns the reset even when there is no hidden field, or
+    // the page changes the name or form after attachment.
+    if (initial !== undefined) input.defaultValue = initial;
+    const reset = afterFieldReset(input, () => {
+        binding.sync(false);
+        showList(list, false);
+        dotnet.invokeMethodAsync("OnFormReset");
+    }, input);
+    const binding = attach(input, list, {
+        flushReset: reset.flush,
         setOpen: (open) => {
             showList(list, open);
             dotnet.invokeMethodAsync("OnComboboxOpen", open);
         },
         choose(value) {
-            // The reset listener is a separate Blazor module. A choice can
-            // change the selection without firing a native text input event.
-            input.dispatchEvent(new input.ownerDocument.defaultView.Event("lily:combobox-choose"));
+            reset.takeReset();
             return dotnet.invokeMethodAsync("OnComboboxChoose", value);
         },
     });
+    return {
+        ...binding,
+        dispose() {
+            reset();
+            binding.dispose();
+        },
+    };
 }
 
 const handles = new WeakMap();
@@ -473,7 +503,10 @@ function initCombobox(root, hook = "combobox") {
         previous?.handle.dispose();
         return null;
     }
-    const field = root.querySelector('input[type="hidden"]');
+    // Consumer-supplied options can contain unrelated hidden controls.
+    const field = [...root.querySelectorAll('input[type="hidden"]')].find(
+        (candidate) => !list.contains(candidate),
+    );
     const form = field ? field.form : input.form;
     if (
         previous?.input === input &&
@@ -505,6 +538,7 @@ function initCombobox(root, hook = "combobox") {
         if (field) field.value = "";
     };
     const binding = attach(input, list, {
+        flushReset: () => stop?.flush() ?? false,
         setOpen(open) {
             showList(list, open);
             trackReset();

@@ -23,6 +23,10 @@ describe("stepListboxIndex", () => {
         expect(stepListboxIndex(1, 10, 3, false)).toBe(2);
         expect(stepListboxIndex(1, -10, 3, false)).toBe(0);
     });
+    test("wraps a large page without losing the current index to rounding", () => {
+        expect(stepListboxIndex(2, Number.MAX_SAFE_INTEGER, 3, false)).toBe(0);
+        expect(stepListboxIndex(2, Number.MAX_SAFE_INTEGER, 3, true)).toBe(2);
+    });
     test("clamps both ways", () => {
         expect(stepListboxIndex(2, 1, 3, true)).toBe(2);
         expect(stepListboxIndex(0, -1, 3, true)).toBe(0);
@@ -228,7 +232,10 @@ describe("active-descendant: typeahead", () => {
         // "b" from 2 moves on to... wraps to 1 ("Black"); "bl" from 1 keeps 1.
         expect(kept.setActiveIndex).toBe(1);
     });
-    test("a single character with no cursor searches from the second option, then wraps", () => {
+    test("a single character with no cursor includes the first option", () => {
+        const first = type(at(-1), "e", [1000], TA, ["Éclair", "Elm"]);
+        expect(first.setActiveIndex).toBe(0);
+        expect(type(first.state, "e", [1100], TA, ["Éclair", "Elm"]).setActiveIndex).toBe(1);
         expect(type(at(-1), "a", [1000]).setActiveIndex).toBe(0);
         expect(type(at(-1), "b", [1000]).setActiveIndex).toBe(1);
     });
@@ -312,4 +319,44 @@ describe("purity", () => {
         expect(() => listboxKeydown(state, key("ArrowDown"), { labels: fruits }, AD)).not.toThrow();
         expect(state.activeIndex).toBe(0);
     });
+});
+
+test("cancelled and composing events leave focus, activation and the prefix alone", () => {
+    const state = { activeIndex: 1, typeahead: { prefix: "b", at: 15 } };
+    for (const config of [{}, { ...AD, typeahead: true }])
+        for (const mods of [
+            { defaultPrevented: true },
+            { isComposing: true },
+            { nativeEvent: { isComposing: true } },
+            { keyCode: 229 },
+            { nativeEvent: { keyCode: 229 } },
+        ])
+            for (const key of ["ArrowDown", "Enter", "Escape", "Tab", "b"])
+                expect(listboxKeydown(state, { key, ...mods }, { labels: fruits }, config)).toEqual(
+                    { state, preventDefault: false },
+                );
+});
+
+test("an absent or invalid active descendant starts at the appropriate edge", () => {
+    for (const index of [-1, 1.5, NaN, 4]) {
+        const run = (key: string) => listboxKeydown(at(index), { key }, { labels: fruits }, AD);
+        expect(run("ArrowUp").setActiveIndex).toBe(2);
+        expect(run("ArrowDown").setActiveIndex).toBe(0);
+        expect(run("Enter").activate).toBeUndefined();
+        expect(run(" ").activate).toBeUndefined();
+    }
+});
+
+test("paging always lands on an integer option even for malformed sizes", () => {
+    for (const pageSize of [0, -1, 0.5, Infinity, NaN]) {
+        const run = (key: string) =>
+            listboxKeydown(at(1), { key }, { labels: fruits }, { ...AD, pageSize });
+        expect(run("PageDown").setActiveIndex).toBe(2);
+        expect(run("PageUp").setActiveIndex).toBe(0);
+        const labels = Array.from({ length: 25 }, (_, i) => String(i));
+        expect(
+            listboxKeydown(at(1), { key: "PageDown" }, { labels }, { ...AD, pageSize })
+                .setActiveIndex,
+        ).toBe(11);
+    }
 });

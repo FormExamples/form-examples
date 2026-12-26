@@ -107,21 +107,26 @@
         lastCode = currencyCode;
     });
 
-    let field: HTMLInputElement;
+    let field = $state<HTMLInputElement>(null!);
     // After the DOM has the text, and again when it or a limit changes.
     $effect(() => {
         void text;
         return watchAmountRange(field, { locale, min, max, minError, maxError });
     });
 
+    // Derived, so a render that leaves the form the same keeps the listener, and a reset still waiting in it (P99-T15).
+    const owner = $derived(formOwner(field, restProps.form ?? undefined));
     $effect(() => {
-        const owner = formOwner(field, restProps.form ?? undefined);
         if (!owner) return;
-        return afterFormReset(owner, () => {
-            if (field.value !== field.defaultValue) return;
-            edited = false;
-            readText(field.value);
-        });
+        return afterFormReset(
+            owner,
+            () => {
+                if (field.value !== field.defaultValue) return;
+                edited = false;
+                readText(field.value);
+            },
+            field,
+        );
     });
 </script>
 

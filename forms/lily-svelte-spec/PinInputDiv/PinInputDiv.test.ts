@@ -80,6 +80,14 @@ describe("PinInputDiv", () => {
         }
     });
 
+    test("a key that reaches a disabled input changes nothing", async () => {
+        render(Subject, { props: { label: "Enter PIN", value: "12", disabled: true } });
+
+        const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
+        await fireEvent.keyDown(inputs[0], { key: "Backspace" });
+        expect(inputs.map((input) => input.value)).toEqual(["1", "2", "", ""]);
+    });
+
     test("all inputs are enabled by default", () => {
         render(Subject, { props: { label: "Enter PIN" } });
 
@@ -251,3 +259,86 @@ test("aria-labelledby names the group and the fields inside it (tasks.md P85-T24
     }
     expect(container.querySelector("input")).not.toBeNull();
 });
+
+test.each(["reset", "cancel", "backspace", "composition", "autofill"])(
+    "digit boxes keep their positions across %s",
+    async (mode) => {
+        const form = document.body.appendChild(document.createElement("form"));
+        render(Subject, { target: form, props: { label: "Code", value: "123" } });
+        try {
+            const boxes = Array.from(form.querySelectorAll<HTMLInputElement>("input"));
+            const read = () => boxes.map((box) => box.value).join("");
+            const edit = async (i: number, value: string) => {
+                await fireEvent.input(boxes[i], { target: { value } });
+            };
+            await edit(0, "9");
+            await edit(3, "8");
+            expect(read()).toBe("9238");
+            const last = boxes[3];
+            last.focus();
+            if (mode === "composition") {
+                for (const init of [{ isComposing: true }, { keyCode: 229 }]) {
+                    const event = new KeyboardEvent("keydown", {
+                        key: "Backspace",
+                        bubbles: true,
+                        cancelable: true,
+                        ...init,
+                    });
+                    last.dispatchEvent(event);
+                    expect(event.defaultPrevented).toBe(false);
+                }
+                last.dispatchEvent(
+                    new KeyboardEvent("keydown", {
+                        key: "ArrowLeft",
+                        shiftKey: true,
+                        bubbles: true,
+                    }),
+                );
+
+                expect(document.activeElement).toBe(last);
+                expect(boxes.map((box) => box.value)).toEqual(["9", "2", "3", "8"]);
+                return;
+            }
+            if (mode === "cancel")
+                form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+            form.reset();
+            if (mode === "autofill") {
+                // A cancelled second reset must not hide the completed one.
+                form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+                form.reset();
+                await edit(1, "6540");
+                expect(read()).toBe("1654");
+                await new Promise((resolve) => setTimeout(resolve, 0));
+
+                expect(boxes.map((box) => box.value)).toEqual(["1", "6", "5", "4"]);
+                expect(document.activeElement).toBe(last);
+                return;
+            }
+            if (mode === "backspace") {
+                const event = new KeyboardEvent("keydown", {
+                    key: "Backspace",
+                    cancelable: true,
+                    bubbles: true,
+                });
+                last.dispatchEvent(event);
+
+                expect(event.defaultPrevented).toBe(true);
+                expect(document.activeElement).toBe(boxes[2]);
+            } else {
+                await edit(1, "7");
+                expect(read()).toBe(mode === "cancel" ? "9738" : "173");
+            }
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            const expected =
+                mode === "cancel"
+                    ? ["9", "7", "3", "8"]
+                    : mode === "backspace"
+                      ? ["1", "2", "", ""]
+                      : ["1", "7", "3", ""];
+            expect(boxes.map((box) => box.value)).toEqual(expected);
+            expect(read()).toBe(expected.join(""));
+        } finally {
+            form.remove();
+        }
+    },
+);

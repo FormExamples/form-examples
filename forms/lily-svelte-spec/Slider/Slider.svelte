@@ -51,7 +51,7 @@
     //   - MDN input type="range": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range
 
     import { resolveLabel } from "../Label/resolve-label";
-    import { rangeLimits, nativeRangeValue } from "../RangeInput/range-value";
+    import { rangeLimits, rangeValue, nativeRangeValue } from "../RangeInput/range-value";
     import { untrack } from "svelte";
     import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
@@ -88,12 +88,13 @@
 
     const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
 
-    // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
-    let element: HTMLInputElement | undefined = $state();
-
     // Svelte delivers defaultValue on a deferred reset. Read the live range
     // in the binding setter so an intervening edit or native clamp wins.
-    const initialValue = untrack(() => value);
+    const position = () => rangeValue(value, limits.min, limits.max);
+    const initialValue = untrack(position);
+
+    // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
+    let element: HTMLInputElement | undefined = $state();
 
     $effect(() => {
         void step;
@@ -115,13 +116,26 @@
 <input
     class={["slider", className]}
     bind:this={element}
-    bind:value={() => value, (next) => (value = element?.valueAsNumber ?? next)}
-    defaultValue={initialValue}
+    bind:value={
+        position,
+        (next) => {
+            const current = element?.valueAsNumber ?? next;
+            if (current !== value) value = current;
+        }
+    }
     min={limits.min}
     max={limits.max}
     {step}
     {disabled}
+    defaultValue={initialValue}
     {...restProps}
+    oninputcapture={(event) => {
+        // Restore a queued disabled edit before bind:value reads it. A native
+        // reset has no input event and still resets a disabled range.
+        const field = event.currentTarget;
+        if (field.matches(":disabled")) field.value = String(position());
+        restProps.oninputcapture?.(event);
+    }}
     type="range"
     aria-label={accessibleLabel}
     {@attach inputReset(restProps.form, (field) => (value = field.valueAsNumber))}

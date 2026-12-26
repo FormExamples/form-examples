@@ -63,7 +63,7 @@ function afterFormReset(form         , restore            , field          ) {
 /** Hidden fields in standalone widgets can change their form attribute
  * without a render. Observe resets in their own document or shadow tree. */
 function afterFieldReset(
-    field                                        ,
+    field                                                            ,
     restore            ,
     editor          ,
 ) {
@@ -90,6 +90,14 @@ function listenForReset(
         pending = pending.filter(({ event }) => event.eventPhase !== 0);
         return accepted;
     };
+    // A keyboard action may need the restored state before the timer runs.
+    // Return whether the action should start from that state, even when a
+    // framework batches the corresponding render.
+    const flush = () => {
+        if (!takeReset()) return false;
+        restore();
+        return true;
+    };
     let timer                                           ;
     const onReset = (event       )       => {
         const form = owner();
@@ -98,7 +106,7 @@ function listenForReset(
         if (timer !== undefined) return;
         timer = setTimeout(() => {
             timer = undefined;
-            if (takeReset()) restore();
+            flush();
         }, 0);
     };
     const onInput = () => {
@@ -112,7 +120,7 @@ function listenForReset(
         field?.removeEventListener("input", onInput);
         target.removeEventListener("reset", onReset, true);
     };
-    return Object.assign(dispose, { takeReset });
+    return Object.assign(dispose, { takeReset, flush });
 }
 
 /** Keep the listener across renders of the same form. A field may be moved
@@ -129,7 +137,10 @@ function followReset(restore            ) {
         current = field;
         detach = form ? afterFormReset(form, restore, field) : undefined;
     };
-    return Object.assign(follow, { takeReset: () => detach?.takeReset() ?? false });
+    const takeReset = Object.assign(() => detach?.takeReset() ?? false, {
+        flush: () => detach?.flush() ?? false,
+    });
+    return Object.assign(follow, { takeReset });
 }
 
 /** Prefer the native owner. A custom control such as a listbox can name

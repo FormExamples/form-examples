@@ -38,7 +38,7 @@
     //   - GOV.UK Design System, add another (MOJ pattern): https://design-patterns.service.justice.gov.uk/components/add-another/
     import type { SvelteHTMLElements } from "svelte/elements";
     import { tick, type Snippet } from "svelte";
-    import { rowChange, finishRowChange } from "../repeatable-focus";
+    import { appendRow, rowChange, finishRowChange } from "../repeatable-focus";
     import { warnMissingProp } from "../dev-warning";
 
     let {
@@ -109,8 +109,10 @@
         if (!canAdd) return;
         const change = rowChange(event, items.length);
         if (!change) return;
+        const next = appendRow(change, () => items, newItem);
+        if (!next) return;
         const action = ++revision;
-        items = [...items, newItem()];
+        items = next;
         status = addedLabel?.(change.index + 1) ?? "";
         onAdd?.(change.index);
         await tick();

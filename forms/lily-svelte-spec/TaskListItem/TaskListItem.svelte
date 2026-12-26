@@ -1,6 +1,6 @@
 <script lang="ts">
     import { untrack } from "svelte";
-    import { syncIsolatedReset } from "../Form/isolated-reset";
+    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     // TaskListItem component
     //
@@ -71,6 +71,7 @@
         disabled?: boolean;
     } & Omit<SvelteHTMLElements["li"], "label" | "checked" | "disabled"> = $props();
 
+    let checkbox: HTMLInputElement;
     const initialChecked = untrack(() => checked);
 </script>
 
@@ -85,8 +86,9 @@
         <input
             type="checkbox"
             defaultChecked={initialChecked}
-            use:syncIsolatedReset={(field) => (checked = field.checked)}
-            bind:checked
+            {@attach inputReset(null, (input) => (checked = input.checked))}
+            bind:this={checkbox}
+            bind:checked={() => checked, (next) => (checked = checkbox?.checked ?? next)}
             {disabled}
         />
         {label}

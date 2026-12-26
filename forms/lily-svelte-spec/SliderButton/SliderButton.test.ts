@@ -119,6 +119,8 @@ describe("SliderButton confirmation", () => {
         const onconfirm = vi.fn();
         render(SliderButton, { props: { label: "Confirm order", onconfirm } });
         const control = slider();
+        // jsdom 31.3 throws, as a browser does, for a pointer that is not down; these ids are made up.
+        control.setPointerCapture = () => {};
         vi.spyOn(control, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 100, 20));
         const contact = { pointerId: 1, clientX: 5, clientY: 10, button: 0, isPrimary: true };
         await fireEvent.pointerDown(control, contact);
@@ -181,6 +183,8 @@ describe("SliderButton confirmation", () => {
         const onconfirm = vi.fn();
         render(SliderButton, { props: { dir: "rtl", label: "Confirm order", onconfirm } });
         const control = slider();
+        // jsdom 31.3 throws, as a browser does, for a pointer that is not down; these ids are made up.
+        control.setPointerCapture = () => {};
         vi.spyOn(control, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 100, 20));
         const point = (clientX: number) => ({
             clientX,
@@ -250,6 +254,8 @@ describe("SliderButton confirmation", () => {
             props: { label: "Confirm order", onconfirm, onlostpointercapture },
         });
         const control = slider();
+        // jsdom 31.3 throws, as a browser does, for a pointer that is not down; these ids are made up.
+        control.setPointerCapture = () => {};
         vi.spyOn(control, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 100, 20));
         const contact = { pointerId: 9, clientX: 0, clientY: 10, button: 0, isPrimary: true };
         await fireEvent.pointerDown(control, contact);

@@ -169,13 +169,16 @@
     );
 
     let input = $state<HTMLInputElement>();
+    let reset: ReturnType<typeof afterFormReset> | undefined;
     let list = $state<HTMLElement>();
 
     $effect(() => {
         return attachCombobox(input!, list!, {
+            flushReset: () => reset?.flush() ?? false,
             open: () => open,
             setOpen: (next) => (open = next),
             choose: (chosen) => {
+                reset?.takeReset();
                 value = chosen;
                 selected = chosen;
                 onSelect?.(chosen);
@@ -215,10 +218,11 @@
     }
 
     const initialSelected = untrack(() => selected);
+    // Derived, so a render that leaves the form the same keeps the listener, and a reset still waiting in it.
+    const owner = $derived(formOwner(input, form));
     $effect(() => {
-        const owner = formOwner(input, form);
         if (!owner) return;
-        return afterFormReset(
+        reset = afterFormReset(
             owner,
             () => {
                 if (!input || input.value !== input.defaultValue) return;
@@ -228,6 +232,10 @@
             },
             input,
         );
+        return () => {
+            reset?.();
+            reset = undefined;
+        };
     });
 
     // Closed from outside: no highlight survives into the next opening.

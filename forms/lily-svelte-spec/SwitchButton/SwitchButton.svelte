@@ -101,8 +101,9 @@
     let field = $state<HTMLInputElement>();
     let stopReset: ReturnType<typeof afterFormReset> | undefined;
     const initialChecked = untrack(() => checked);
+    // Derived, so a render that leaves the form the same keeps the listener, and a reset still waiting in it (P99-T15).
+    const owner = $derived(formOwner(field, form));
     $effect(() => {
-        const owner = formOwner(field, form);
         if (!owner) return;
         stopReset = afterFormReset(owner, () => {
             checked = initialChecked;

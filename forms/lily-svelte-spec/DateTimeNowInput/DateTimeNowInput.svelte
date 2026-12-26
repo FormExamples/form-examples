@@ -60,7 +60,7 @@
 
     import { resolveLabel } from "../Label/resolve-label";
     import { untrack } from "svelte";
-    import { syncIsolatedReset } from "../Form/isolated-reset";
+    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
@@ -99,8 +99,10 @@
 
     const accessibleLabel = $derived(resolveLabel(label, restProps["aria-label"]));
 
+    let dateField: HTMLInputElement;
     const initialDateValue = untrack(() => dateValue);
 
+    let timeField: HTMLInputElement;
     const initialTimeValue = untrack(() => timeValue);
 
     $effect(() =>
@@ -135,18 +137,20 @@
     <input
         type="date"
         aria-label={dateLabel}
-        bind:value={dateValue}
+        bind:this={dateField}
+        bind:value={() => dateValue, (next) => (dateValue = dateField?.value ?? next)}
         defaultValue={initialDateValue}
-        use:syncIsolatedReset={(input) => (dateValue = input.value)}
+        {@attach inputReset(null, (input) => (dateValue = input.value))}
         {required}
         {disabled}
     />
     <input
         type="time"
         aria-label={timeLabel}
-        bind:value={timeValue}
+        bind:this={timeField}
+        bind:value={() => timeValue, (next) => (timeValue = timeField?.value ?? next)}
         defaultValue={initialTimeValue}
-        use:syncIsolatedReset={(input) => (timeValue = input.value)}
+        {@attach inputReset(null, (input) => (timeValue = input.value))}
         {required}
         {disabled}
     />

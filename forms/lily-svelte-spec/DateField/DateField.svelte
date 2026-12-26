@@ -58,8 +58,7 @@
         restoreDateFields,
     } from "../date-parts";
     import { descriptionIds } from "../Field/composite-aria";
-    import { resetEdits } from "../Form/isolated-reset";
-    import { formOwner } from "../after-form-reset";
+    import { afterFormReset, formOwner } from "../after-form-reset";
 
     let {
         class: className = "",
@@ -165,23 +164,29 @@
         previous = fields;
     });
 
-    const edits = resetEdits<Part>();
+    let pending: ReturnType<typeof afterFormReset> | undefined;
     let root: HTMLFieldSetElement | undefined = $state();
+    // Derived, so a render that leaves the form the same keeps the listener, and a reset still waiting in it (P99-T15).
+    const owner = $derived(formOwner(root, form));
     $effect(() => {
-        const owner = formOwner(root, form);
         if (!owner) return;
-        return edits.listen(owner, (changed) => {
+        pending = afterFormReset(owner, () => {
             const restored = split(initial, shown);
-            for (const part of changed) restored[part] = parts[part];
-            value = changed.size ? join(restored, shown) : restored.year ? initial : "";
+            value = restored.year ? initial : "";
             parts = restored;
             restoreDateFields(root, restored, shown);
         });
+        return () => {
+            pending?.();
+            pending = undefined;
+        };
     });
 
     function update(part: Part, text: string) {
-        edits.record(part);
-        parts = { ...parts, [part]: text };
+        const reset = pending?.takeReset();
+        const base = reset ? split(initial, shown) : parts;
+        parts = { ...base, [part]: text };
+        if (reset) restoreDateFields(root, parts, shown);
         value = join(parts, shown);
     }
 

@@ -4,12 +4,13 @@ import { afterEach, expect, test, vi } from "vitest";
 
 import { attachCombobox, setActiveOption } from "./combobox-keys";
 
-function mount(optionsHtml: string, open = true) {
+function mount(optionsHtml: string, open = true, flushReset?: () => boolean) {
     document.body.innerHTML = `<input aria-expanded="false" /><div id="l">${optionsHtml}</div>`;
     const input = document.querySelector("input")!;
     const list = document.getElementById("l")!;
     const state = { open, chosen: [] as string[] };
     const detach = attachCombobox(input, list, {
+        flushReset,
         open: () => state.open,
         setOpen: (next) => {
             state.open = next;
@@ -151,4 +152,36 @@ test("Ctrl and Meta are the browser's, and Alt means something only with the up 
         expect(press(key, { altKey: true }).defaultPrevented).toBe(false);
     expect(input.hasAttribute("aria-activedescendant")).toBe(false);
     expect(state.open).toBe(true);
+});
+
+test("reset invalidates the previous highlight even while open state is awaiting a render", () => {
+    const flush = vi.fn(() => false);
+    const { press, state, input, list } = mount(THREE, true, flush);
+    press("End");
+    expect(list.lastElementChild!.getAttribute("aria-selected")).toBe("true");
+    flush.mockReturnValueOnce(true);
+    expect(press("Tab").defaultPrevented).toBe(false);
+    expect(flush).toHaveBeenCalledTimes(1);
+    expect(press("Enter").defaultPrevented).toBe(false);
+    expect(state.chosen).toEqual([]);
+    expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+    expect(list.lastElementChild!.getAttribute("aria-selected")).toBe("false");
+    press("End");
+    flush.mockReturnValueOnce(true);
+    expect(press("ArrowDown").defaultPrevented).toBe(true);
+    expect(input.getAttribute("aria-activedescendant")).toBe(list.firstElementChild!.id);
+});
+
+test("an empty result after filtering leaves the caret keys alone, and repeated blur stays closed", () => {
+    const { input, press, state, list } = mount(THREE);
+    press("Home");
+    expect(list.firstElementChild!.getAttribute("aria-selected")).toBe("true");
+    list.replaceChildren();
+    for (const key of ["Home", "End", "ArrowDown", "ArrowUp", "Enter"])
+        expect(press(key).defaultPrevented).toBe(false);
+    input.dispatchEvent(new Event("blur"));
+    input.dispatchEvent(new Event("blur"));
+    expect(state.open).toBe(false);
+    expect(press("ArrowDown", { altKey: true }).defaultPrevented).toBe(false);
+    expect(state.open).toBe(false);
 });

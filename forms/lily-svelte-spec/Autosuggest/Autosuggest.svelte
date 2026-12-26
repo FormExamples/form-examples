@@ -118,17 +118,22 @@
     // when it is wanted AND there is something to show, so suggestions arriving late from a fetch open it, and an empty result closes it.
     let wanted = $state(false);
     let field: HTMLInputElement;
+    let reset: ReturnType<typeof afterFormReset> | undefined;
     $effect(() => {
-        if (field.form)
-            return afterFormReset(
-                field.form,
-                () => {
-                    if (field.value !== field.defaultValue) return;
-                    value = field.value;
-                    onblur();
-                },
-                field,
-            );
+        if (!field.form) return;
+        reset = afterFormReset(
+            field.form,
+            () => {
+                if (field.value !== field.defaultValue) return;
+                value = field.value;
+                onblur();
+            },
+            field,
+        );
+        return () => {
+            reset?.();
+            reset = undefined;
+        };
     });
     let list: HTMLUListElement;
     let activeValue = $state<string>();
@@ -143,6 +148,7 @@
         const suggestion = suggestions[index];
         // Guard against an index from before the suggestions changed.
         if (!suggestion) return;
+        reset?.takeReset();
         value = suggestion.value;
         wanted = false;
         activeValue = undefined;
@@ -157,6 +163,7 @@
     }
 
     function onkeydown(event: KeyboardEvent) {
+        reset?.flush();
         const action = autosuggestKey(event, suggestions.length, wanted, active);
         if (!action) return;
         if (action.kind !== "close" || open) event.preventDefault();

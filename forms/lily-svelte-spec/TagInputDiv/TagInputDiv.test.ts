@@ -117,3 +117,42 @@ test("aria-labelledby names the group and the fields inside it (tasks.md P85-T24
     }
     expect(container.querySelector("input")).not.toBeNull();
 });
+
+test.each(["Original", ""])(
+    "Enter immediately after reset offers only the restored tag %j",
+    async (value) => {
+        const target = document.body.appendChild(document.createElement("form"));
+        try {
+            const onadd = vi.fn();
+            render(Subject, { target, props: { label: "Tag", value, onadd } });
+            const input = field("Tag");
+            await fireEvent.input(input, { target: { value: "Discarded" } });
+            target.reset();
+            await fireEvent.keyDown(input, { key: "Enter" });
+            expect(onadd.mock.calls).toEqual(value ? [[value]] : []);
+            expect(input.value).toBe("");
+        } finally {
+            target.remove();
+        }
+    },
+);
+
+test("Enter keeps the separators of a multiline draft supplied by the caller", async () => {
+    const onadd = vi.fn();
+    render(Subject, {
+        props: { label: "Tag", value: "One\nTwo", parse: (text) => text.split("\n"), onadd },
+    });
+    await fireEvent.keyDown(field("Tag"), { key: "Enter" });
+    expect(onadd.mock.calls).toEqual([["One"], ["Two"]]);
+});
+
+test("Enter leaves a replacement draft supplied by the add handler intact", async () => {
+    const onadd = () => {
+        const input = field("Tag");
+        input.value = "Next";
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    render(Subject, { props: { label: "Tag", value: "First", onadd } });
+    await fireEvent.keyDown(field("Tag"), { key: "Enter" });
+    expect(field("Tag").value).toBe("Next");
+});

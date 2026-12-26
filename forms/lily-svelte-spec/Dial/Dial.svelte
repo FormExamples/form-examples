@@ -98,7 +98,7 @@
 
     function onkeydown(event: KeyboardEvent & { currentTarget: HTMLDivElement }) {
         restProps.onkeydown?.(event);
-        if (unavailable || event.keyCode === 229) return;
+        if (unavailable) return;
         const next = dialKey(event, event.currentTarget, position, limits.min, limits.max, step);
         if (next !== undefined) value = next;
     }

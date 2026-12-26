@@ -54,13 +54,14 @@
 
     $effect(() => warnMissingName("BodyMap", label, restProps["aria-labelledby"]));
 
-    let group: HTMLFieldSetElement;
+    let group = $state<HTMLFieldSetElement>(null!);
     let figure: HTMLDivElement | undefined = $state();
     const initialSelection = untrack(() => [...selected]);
 
     let stopReset: ReturnType<typeof afterFormReset> | undefined;
+    // Derived, so a render that leaves the form the same keeps the listener, and a reset still waiting in it (P99-T15).
+    const owner = $derived(formOwner(group, restProps.form ?? undefined));
     $effect(() => {
-        const owner = formOwner(group, restProps.form ?? undefined);
         stopReset = owner
             ? afterFormReset(owner, () => {
                   selected = [...initialSelection];

@@ -8,7 +8,14 @@
         min = 0,
         max = undefined,
         announce = true,
-    }: { initial?: { name: string }[]; min?: number; max?: number; announce?: boolean } = $props();
+        duringAdd,
+    }: {
+        initial?: { name: string }[];
+        min?: number;
+        max?: number;
+        announce?: boolean;
+        duringAdd?: (rows: { name: string }[]) => void;
+    } = $props();
     // The host starts from the first items only; later changes come from the component.
     let items = $state(untrack(() => initial.map((x) => ({ ...x }))));
 </script>
@@ -16,7 +23,10 @@
 <RepeatableFieldset
     legend="Medicines"
     bind:items
-    newItem={() => ({ name: "" })}
+    newItem={() => {
+        duringAdd?.(items);
+        return { name: "" };
+    }}
     itemLegend={(n) => `Medicine ${n}`}
     addLabel="Add another medicine"
     removeLabel={(n) => `Remove medicine ${n}`}

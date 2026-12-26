@@ -135,3 +135,15 @@ test("a draft changed by the add callback survives a refused paste", async () =>
     expect(input.value).toBe("next");
     expect(input.selectionStart).toBe(4);
 });
+
+test("a draft changed by the add callback survives Enter", async () => {
+    const onadd = vi.fn(() => {
+        input.value = "next";
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    render(Subject, { props: { label: "Tags", value: "latex", onadd } });
+    const input = screen.getByRole("textbox") as HTMLInputElement;
+    await fireEvent.keyDown(input, { key: "Enter" });
+    expect(onadd).toHaveBeenCalledWith("latex");
+    expect(input.value).toBe("next");
+});

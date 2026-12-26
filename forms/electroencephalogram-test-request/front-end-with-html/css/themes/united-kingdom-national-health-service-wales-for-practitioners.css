@@ -4493,8 +4493,10 @@
         }
     }
 
-    /* A step button that has reached `min` or `max`: unavailable but still focusable, dimmed as a disabled button is. */
-    :where(.date-time-picker-header) > :where([aria-disabled="true"]) {
+    /* A step button that has reached `min` or `max`, or Confirm with no day it may commit: unavailable but still focusable,
+       dimmed as a disabled button is. */
+    :where(.date-time-picker-header) > :where([aria-disabled="true"]),
+    :where(.date-time-picker-confirm[aria-disabled="true"]) {
         opacity: 0.5;
         cursor: not-allowed;
         background-color: var(--lily-surface);
