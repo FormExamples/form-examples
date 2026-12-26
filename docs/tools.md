@@ -1823,7 +1823,7 @@ axe-core) against each token's own actual rendered *-bg background:
 
   --color-danger:  #ff627d -> #b24457  (5.44:1 vs white; --color-danger-bg untouched)
   --color-success: #00d390 -> #007e56  (5.10:1 vs white; --color-success-bg frozen to the original #00d390)
-  --color-warning: #fcb700 -> #976d00  (4.66:1 vs white; --color-warning-bg frozen to the original #fcb700)
+  --color-warning: #fcb700 -> #8a6300  (4.66:1 vs white; --color-warning-bg frozen to the original #fcb700)
   --color-info:    #00bafe -> #0078a5  (4.96:1 vs white; no form defines --color-info-bg)
 
 3. Re-running the full sweep after (2) left exactly 1 of 355 forms
@@ -1852,6 +1852,12 @@ axe-core) against each token's own actual rendered *-bg background:
 6. Theme CSS gives `.checkbox-input` and `.radio-input` a fixed box, meant for
    the input. 71 forms have the class on the label too, so its text spilled over
    the next field. Every style.css gets a rule that frees the label.
+
+7. --color-warning was #976d00, which is 4.21:1 on the warning tint. It is now
+   #8a6300 (4.9:1).
+
+8. The small text of a report's banner was see-through (`opacity: 0.8`), which
+   took it under 4.5:1 on the tinted banner. It is now solid.
 
 Usage:
   bin/html-error-message-contrast-fix [--check] [--dry-run]

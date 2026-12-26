@@ -48,7 +48,7 @@ axe-core) against each token's own actual rendered *-bg background:
 
   --color-danger:  #ff627d -> #b24457  (5.44:1 vs white; --color-danger-bg untouched)
   --color-success: #00d390 -> #007e56  (5.10:1 vs white; --color-success-bg frozen to the original #00d390)
-  --color-warning: #fcb700 -> #976d00  (4.66:1 vs white; --color-warning-bg frozen to the original #fcb700)
+  --color-warning: #fcb700 -> #8a6300  (4.66:1 vs white; --color-warning-bg frozen to the original #fcb700)
   --color-info:    #00bafe -> #0078a5  (4.96:1 vs white; no form defines --color-info-bg)
 
 3. Re-running the full sweep after (2) left exactly 1 of 355 forms
@@ -78,6 +78,12 @@ axe-core) against each token's own actual rendered *-bg background:
    the input. 71 forms have the class on the label too, so its text spilled over
    the next field. Every style.css gets a rule that frees the label.
 
+7. --color-warning was #976d00, which is 4.21:1 on the warning tint. It is now
+   #8a6300 (4.9:1).
+
+8. The small text of a report's banner was see-through (`opacity: 0.8`), which
+   took it under 4.5:1 on the tinted banner. It is now solid.
+
 Usage:
   bin/html-error-message-contrast-fix [--check] [--dry-run]
 """
@@ -104,7 +110,7 @@ ROOT_OPEN_RE = re.compile(r"^:root \{\n", re.MULTILINE)
 # token -> (darkened text value, original raw-token hex, original contrast vs white)
 OVERRIDES = {
     "--color-success": ("#007e56", "#00d390", "1.96"),
-    "--color-warning": ("#976d00", "#fcb700", "1.76"),
+    "--color-warning": ("#8a6300", "#fcb700", "1.76"),
     "--color-info": ("#0078a5", "#00bafe", "2.22"),
 }
 
@@ -114,7 +120,7 @@ OVERRIDES = {
 # and undercuts the fix (see module docstring, point 2).
 BG_VAR_RE = {
     token: re.compile(
-        rf"(--color-{name}-bg:\s*color-mix\(in oklab,\s*)var\({re.escape(token)}\)(\s*\d+%)"
+        rf"(--color-{name}-bg:\s*color-mix\(\s*in oklab,\s*)var\({re.escape(token)}\)(\s*\d+%)"
     )
     for token, name in (
         ("--color-success", "success"),
@@ -148,6 +154,9 @@ LABEL_RULE = (
     "\n/* The theme sizes .checkbox-input and .radio-input for the input, not for a label. */\n"
     "label:is(.checkbox-input, .radio-input) { width: auto; height: auto; }\n"
 )
+FAINT_RE = re.compile(
+    r"(\.(?:risk-banner-label|overall-grade-sub|fitness-timestamp|fitness-override)\s*\{[^}]*?)\s*opacity:\s*0?\.\d+;"
+)
 HIDDEN_RE = re.compile(r"(?:^|[\s,}])(?:\.alert)?\[hidden\][^{}]*\{\s*display:\s*none")
 
 
@@ -156,8 +165,13 @@ def tracked_dashboards() -> list[Path]:
 
 
 def fixed_orange(text: str) -> tuple[str, list[str]] | None:
+    """The two warning colours, which dashboard.css has too."""
     new_text, n = ORANGE_RE.subn(r"\1\2#c2410c", text)
-    return (new_text, [f"#ea580c -> #c2410c ({n})"]) if n else None
+    changes = [f"#ea580c -> #c2410c ({n})"] if n else []
+    if "#976d00" in new_text:
+        new_text = new_text.replace("#976d00", OVERRIDES["--color-warning"][0])
+        changes.append("--color-warning on its tint")
+    return (new_text, changes) if changes else None
 
 
 def fixed(text: str) -> tuple[str, list[str]] | None:
@@ -205,6 +219,10 @@ def fixed(text: str) -> tuple[str, list[str]] | None:
     new_text, n = MUTED_RE.subn(r"\g<1>68\g<2>", new_text)
     if n:
         changes.append("--color-muted 62% -> 68%")
+
+    new_text, n = FAINT_RE.subn(r"\1", new_text)
+    if n:
+        changes.append("see-through banner text")
 
     orange = fixed_orange(new_text)
     if orange:
