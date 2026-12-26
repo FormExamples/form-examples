@@ -9,6 +9,12 @@ per-form record, each `forms/<slug>/CHANGELOG.md`.
 
 ## Latest
 
+### 2026-12-26 — v3.0.2 refreshes Lily themes and dependencies
+
+- Re-pinned the Lily Design System HTML and Svelte specs and all 74 theme stylesheets to `c81634e021` across the HTML forms, Svelte forms, and public site.
+- Updated `@lilydesignsystem/svelte-headless 0.24.0`, `svelte-record-editor 0.4.0`, `svelte-data-grid 0.12.1`, `html-headless 0.19.0`, `vite 8.4.6`, `taiki-e/install-action v2.91.10`, and MSRV `1.99`-compatible Rust lockfile dependencies across all 383 back-end crates, and bumped the three example workplace crates on crates.io to `0.1.2`.
+- TypeScript remains on `6.0.3` across the site and fleet; `.github/dependabot.yml` now ignores TypeScript `>= 7.0.0` so Dependabot matches the fleet policy.
+
 ### 2026-12-26 — v3.0.1 fixes HTML form submission and contrast, and moves back ends to axa 0.31
 
 - Fixed HTML required-field validation across 279 forms so the eight forms identified in the [second pass of the 25 December audit](docs/audits/2026-12-25.md#second-pass-after-v300) accept valid submissions, and added the 383-form HTML browser answer test (`bin/test-e2e --html`) alongside section-redraw fixes.

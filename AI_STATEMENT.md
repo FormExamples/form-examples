@@ -1,6 +1,6 @@
 # AI Statement
 
-Version 1.5.0, status is active.
+Version 1.5.1, status is active.
 
 Canonical location is `AI_STATEMENT.md` at the repository root.
 
@@ -104,9 +104,9 @@ For the 2026-12-25 audit only, the maintainer explicitly directed Codex
 to execute the merges and publish the result. This one-time instruction
 grants no standing authority.
 
-For the 2026-12-26 v3.0.1 release only, the maintainer explicitly directed
-Antigravity to execute the merges and publish the result. This one-time
-instruction grants no standing authority.
+For the 2026-12-26 v3.0.1 and v3.0.2 releases only, the maintainer explicitly
+directed Antigravity to execute the merges and publish the result. This
+one-time instruction grants no standing authority.
 
 Two bounded, explicit exceptions exist, both granted 2026-09-02:
 
@@ -337,6 +337,7 @@ Commission's Article 50 FAQ; MDCG 2019-11 Rev. 1.
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 1.5.1 | 2026-12-26 | Recorded the maintainer-directed merge and publication of v3.0.2. Aligned the summary with the statement. |
 | 1.5.0 | 2026-12-26 | Recorded Antigravity use and the maintainer-directed merge and publication of v3.0.1. Aligned the summary with the statement. |
 | 1.4.0 | 2026-12-25 | Recorded Codex use in the audit and the maintainer-directed merge and publication. Aligned the summary with the statement. |
 | 1.3.0 | 2026-09-02 | Maintainer granted Claude Code standing, autonomous authority to decide a specific candidate commit is ready to release and carry out the release runbook itself (§5 table, §6); composes with the 1.1.0 crate-publishing grant into one pipeline — a release decided ready can run straight into the `cargo publish` calls it makes ready, with no maintainer hand-off in between. A merge remains excluded from both. Recorded in [`GOVERNANCE.md`](GOVERNANCE.md) §"Releases". |
@@ -352,7 +353,7 @@ authoritative where the two could ever disagree.
 
 ```yaml
 ai-statement:
-  version: 1.5.0
+  version: 1.5.1
   last-updated: 2026-12-26
   vocabulary: w3c-ai-content-disclosure
   disclosure-default: ai-generated

@@ -16,6 +16,14 @@ for them.
 
 ## [Unreleased]
 
+## [3.0.2] - 2026-12-26
+
+### Changed
+
+- **The Lily Design System specs and all 74 theme stylesheets are pinned to `c81634e021`** across the HTML forms, the Svelte forms, and the public site.
+- **Dependencies are current** across every stack: `@lilydesignsystem/svelte-headless 0.24.0`, `@lilydesignsystem/svelte-record-editor 0.4.0`, `@lilydesignsystem/svelte-data-grid 0.12.1`, `@lilydesignsystem/html-headless 0.19.0`, `vite 8.4.6`, `taiki-e/install-action v2.91.10`, and refreshed MSRV `1.99`-compatible `Cargo.lock` dependencies (`thiserror 2.0.24`, `cc 1.16.0`, `croner 5.1.2`, `proc-macro2 1.0.109`, `rustix 1.1.7`) across all 383 Axum crates. TypeScript stays at `6.0.3` across the site and fleet, and `.github/dependabot.yml` now ignores TypeScript `>= 7.0.0`.
+- **The three example crates on crates.io** (`neurodiversity-adjustment-request-axum-crate`, `neurodiversity-adjustment-response-axum-crate`, and `neurodiversity-adjustment-review-axum-crate`) are bumped to `0.1.2`.
+
 ## [3.0.1] - 2026-12-26
 
 This release includes corrections from the [second pass of the 25 December audit](docs/audits/2026-12-25.md#second-pass-after-v300). These examples have not been clinically validated. See [Questions for clinical review](docs/clinical-review.md).
