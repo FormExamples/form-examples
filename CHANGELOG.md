@@ -16,6 +16,15 @@ for them.
 
 ## [Unreleased]
 
+## [3.0.3] - 2026-12-26
+
+### Changed
+
+- **The Lily Design System version files are pinned to `f8ece25ced`** (no component or theme stylesheet changes from `c81634e021`).
+- **Cooldown-held dependencies are current** across every stack: `@lilydesignsystem/svelte-data-grid 0.12.2` across all 383 Svelte forms, `@fontsource/inter 6.0.0` and `@fontsource/jetbrains-mono 6.0.0` on the public site, `minimumReleaseAgeExclude` entries in `pnpm-workspace.yaml` for packages inside pnpm's 24-hour cutoff (`@lilydesignsystem/svelte-data-grid@0.12.2`, `@lilydesignsystem/svelte-time-zone-picker@0.4.1`, `fast-deep-equal@3.1.5`, and `minimatch@11.0.27`), and uniform cooldown-skipped `Cargo.lock` updates (`serde-saphyr 3.2.0`, `proc-macro-error3 3.2.0`, `async-trait 0.1.94`, `proc-macro2 1.0.112`) across all 383 Axum crates. TypeScript stays at `6.0.3`.
+- **The three example crates on crates.io** (`neurodiversity-adjustment-request-axum-crate`, `neurodiversity-adjustment-response-axum-crate`, and `neurodiversity-adjustment-review-axum-crate`) are bumped to `0.1.3`.
+- Recorded the remaining second-pass 2026-12-25 audit backlog (B10, B11, B14, B15 settings/domain, and coded-advice parity keys) and Dependabot PR #109 resolution in `tasks.md`.
+
 ## [3.0.2] - 2026-12-26
 
 ### Changed

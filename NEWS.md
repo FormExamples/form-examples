@@ -9,6 +9,11 @@ per-form record, each `forms/<slug>/CHANGELOG.md`.
 
 ## Latest
 
+### 2026-12-26 — v3.0.3 completes cooldown-skipped dependency updates
+
+- Re-pinned Lily Design System version files to `f8ece25ced` and updated `@lilydesignsystem/svelte-data-grid 0.12.2` across all 383 Svelte forms plus `@fontsource/inter 6.0.0` and `@fontsource/jetbrains-mono 6.0.0` on the public site, with scoped `minimumReleaseAgeExclude` entries so CI frozen installs pass without disabling pnpm's release-age check globally.
+- Refreshed all 383 Rust back-end `Cargo.lock` files skipping publish-age cooldown (`serde-saphyr 3.2.0`, `proc-macro-error3 3.2.0`, `async-trait 0.1.94`, `proc-macro2 1.0.112`), bumped the three example workplace crates on crates.io to `0.1.3`, and recorded the remaining second-pass 2026-12-25 audit items in `tasks.md`.
+
 ### 2026-12-26 — v3.0.2 refreshes Lily themes and dependencies
 
 - Re-pinned the Lily Design System HTML and Svelte specs and all 74 theme stylesheets to `c81634e021` across the HTML forms, Svelte forms, and public site.

@@ -1,6 +1,6 @@
 # AI Statement
 
-Version 1.5.1, status is active.
+Version 1.5.2, status is active.
 
 Canonical location is `AI_STATEMENT.md` at the repository root.
 
@@ -104,9 +104,9 @@ For the 2026-12-25 audit only, the maintainer explicitly directed Codex
 to execute the merges and publish the result. This one-time instruction
 grants no standing authority.
 
-For the 2026-12-26 v3.0.1 and v3.0.2 releases only, the maintainer explicitly
-directed Antigravity to execute the merges and publish the result. This
-one-time instruction grants no standing authority.
+For the 2026-12-26 v3.0.1, v3.0.2, and v3.0.3 releases only, the maintainer
+explicitly directed Antigravity to execute the merges and publish the result.
+This one-time instruction grants no standing authority.
 
 Two bounded, explicit exceptions exist, both granted 2026-09-02:
 
@@ -337,6 +337,7 @@ Commission's Article 50 FAQ; MDCG 2019-11 Rev. 1.
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 1.5.2 | 2026-12-26 | Recorded the maintainer-directed merge and publication of v3.0.3. Aligned the summary with the statement. |
 | 1.5.1 | 2026-12-26 | Recorded the maintainer-directed merge and publication of v3.0.2. Aligned the summary with the statement. |
 | 1.5.0 | 2026-12-26 | Recorded Antigravity use and the maintainer-directed merge and publication of v3.0.1. Aligned the summary with the statement. |
 | 1.4.0 | 2026-12-25 | Recorded Codex use in the audit and the maintainer-directed merge and publication. Aligned the summary with the statement. |
@@ -353,7 +354,7 @@ authoritative where the two could ever disagree.
 
 ```yaml
 ai-statement:
-  version: 1.5.1
+  version: 1.5.2
   last-updated: 2026-12-26
   vocabulary: w3c-ai-content-disclosure
   disclosure-default: ai-generated
