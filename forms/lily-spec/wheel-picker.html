@@ -41,7 +41,7 @@ function afterFormReset(form         , restore            , field          ) {
 /** Hidden fields in standalone widgets can change their form attribute
  * without a render. Observe resets in their own document or shadow tree. */
 function afterFieldReset(
-    field                                        ,
+    field                                                            ,
     restore            ,
     editor          ,
 ) {
@@ -68,6 +68,14 @@ function listenForReset(
         pending = pending.filter(({ event }) => event.eventPhase !== 0);
         return accepted;
     };
+    // A keyboard action may need the restored state before the timer runs.
+    // Return whether the action should start from that state, even when a
+    // framework batches the corresponding render.
+    const flush = () => {
+        if (!takeReset()) return false;
+        restore();
+        return true;
+    };
     let timer                                           ;
     const onReset = (event       )       => {
         const form = owner();
@@ -76,7 +84,7 @@ function listenForReset(
         if (timer !== undefined) return;
         timer = setTimeout(() => {
             timer = undefined;
-            if (takeReset()) restore();
+            flush();
         }, 0);
     };
     const onInput = () => {
@@ -90,7 +98,7 @@ function listenForReset(
         field?.removeEventListener("input", onInput);
         target.removeEventListener("reset", onReset, true);
     };
-    return Object.assign(dispose, { takeReset });
+    return Object.assign(dispose, { takeReset, flush });
 }
 
 /** Keep the listener across renders of the same form. A field may be moved
@@ -107,7 +115,10 @@ function followReset(restore            ) {
         current = field;
         detach = form ? afterFormReset(form, restore, field) : undefined;
     };
-    return Object.assign(follow, { takeReset: () => detach?.takeReset() ?? false });
+    const takeReset = Object.assign(() => detach?.takeReset() ?? false, {
+        flush: () => detach?.flush() ?? false,
+    });
+    return Object.assign(follow, { takeReset });
 }
 
 /** Prefer the native owner. A custom control such as a listbox can name
@@ -195,7 +206,8 @@ function wheelIndexNearest(
 )         {
     if (!Number.isFinite(centre))
         throw new WheelPickerError("centre", `centre ${String(centre)} is not a finite number`);
-    if (middles.length !== options.length || !middles.every(Number.isFinite)) {
+    // findIndex also visits missing coordinates in sparse arrays.
+    if (middles.length !== options.length || middles.findIndex((n) => !Number.isFinite(n)) !== -1) {
         throw new WheelPickerError(
             "middles",
             `middles must be ${options.length} finite numbers, one per option`,
@@ -206,7 +218,15 @@ function wheelIndexNearest(
     options.forEach((option, index) => {
         if (option.disabled) return;
         const distance = Math.abs(middles[index] - centre);
-        if (distance < bestDistance) {
+        // Finite coordinates can still overflow on subtraction. Two
+        // overflowing middles must both be across zero from the centre.
+        if (
+            best === -1 ||
+            distance < bestDistance ||
+            (distance === Infinity &&
+                bestDistance === Infinity &&
+                Math.abs(middles[index]) < Math.abs(middles[best]))
+        ) {
             best = index;
             bestDistance = distance;
         }
@@ -229,6 +249,7 @@ const WHEEL_SCROLL_SETTLE_MS = 150;
  * Calling the returned function also removes the listeners.
  */
 function watchWheelScroll(list             , watch                  ) {
+    let wheelEvent                   ;
     let turned = false;
     let timer                                           ;
     // Settle a quiet spell after the last wheel, scroll or scrollend event, never at once: Firefox fires scrollend after each
@@ -240,32 +261,44 @@ function watchWheelScroll(list             , watch                  ) {
     };
     const cancel = ()       => {
         turned = false;
+        wheelEvent = undefined;
         clearTimeout(timer);
     };
     const gesture = ()       => {
         cancel();
         turned = !watch.disabled();
     };
-    const wheeled = ()       => {
-        gesture();
+    const wheeled = (event                               )       => {
+        // Browsers deliver pinch zoom as Ctrl+wheel. A listener later
+        // in the dispatch can also cancel a wheel before it scrolls.
+        cancel();
+        if (event.ctrlKey || event.defaultPrevented || watch.disabled()) return;
+        turned = true;
+        wheelEvent = event;
         rest();
     };
     const settle = ()       => {
+        const prevented = wheelEvent?.defaultPrevented;
         cancel();
-        if (watch.disabled()) return;
+        if (prevented || watch.disabled()) return;
         const horizontal = watch.orientation() === "horizontal";
         const box = list.getBoundingClientRect();
         const centre = horizontal ? box.left + box.width / 2 : box.top + box.height / 2;
-        const middles = Array.from(list.querySelectorAll             ('[role="option"]'), (el) => {
+        // Match click handling. A partial render has no reliable mapping
+        // from row positions to values, so wait for a new gesture.
+        const rows = list.querySelectorAll             (':scope > [role="option"]');
+        const options = watch.options();
+        if (rows.length !== options.length) return;
+        const middles = Array.from(rows, (el) => {
             const row = el.getBoundingClientRect();
             return horizontal ? row.left + row.width / 2 : row.top + row.height / 2;
         });
-        const index = wheelIndexNearest(watch.options(), middles, centre);
+        const index = wheelIndexNearest(options, middles, centre);
         if (index < 0) return;
         if (index !== watch.selected()) watch.choose(index);
         else if (Math.abs(middles[index] - centre) > 1) watch.recentre();
     };
-    const events                         = [
+    const events                                     = [
         ["wheel", wheeled],
         ["touchstart", gesture],
         ["pointerdown", gesture],

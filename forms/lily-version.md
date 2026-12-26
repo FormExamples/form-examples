@@ -12,8 +12,8 @@ model.
 | Field            | Value                                                                  |
 |------------------|------------------------------------------------------------------------|
 | Repository       | `lilydesignsystem/lily-design-system` (subdir `lily-design-system-html-headless`) |
-| Pinned commit    | `228e155d6a`                                                             |
-| Date pinned      | 2026-12-23                                                             |
+| Pinned commit    | `c81634e021`                                                             |
+| Date pinned      | 2026-12-26                                                             |
 | Snapshot         | [`lily-spec/`](lily-spec/) — one file per component spec               |
 
 This pin is the contract our forms build against. Newer Lily HTML commits

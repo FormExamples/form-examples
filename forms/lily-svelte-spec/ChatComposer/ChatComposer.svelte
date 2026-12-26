@@ -22,8 +22,8 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no inline styles, no animation, no hardcoded strings
-    import { composerEnter } from "../composer-enter";
-    import { syncIsolatedReset } from "../Form/isolated-reset";
+    import { composerEnter, syncComposerSend } from "../composer-enter";
+    import { afterFormReset } from "../after-form-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack, type Snippet } from "svelte";
 
@@ -81,8 +81,10 @@
 
     // Use an attachment so the binding reads pre-hydration edits before the
     // first render. A delayed reset must also respect a newer draft.
+    let reset: ReturnType<typeof afterFormReset>;
     function followReset(input: HTMLTextAreaElement) {
-        return syncIsolatedReset(input, (node) => (value = node.value))?.destroy;
+        reset = afterFormReset(input.form!, () => (value = input.value), input);
+        return reset;
     }
 
     let field: HTMLTextAreaElement;
@@ -95,7 +97,9 @@
 
     function onKeydown(event: KeyboardEvent & { currentTarget: HTMLFormElement }) {
         restProps.onkeydown?.(event);
-        if (event.target === field) composerEnter(event, field, button);
+        if (event.target !== field) return;
+        if (event.key === "Enter" && reset?.flush()) syncComposerSend(field, button);
+        composerEnter(event, field, button);
     }
 
     function onSubmit(event: SubmitEvent & { currentTarget: HTMLFormElement }) {
@@ -124,6 +128,7 @@
         bind:value={() => value, (next) => (value = field?.value ?? next)}
         defaultValue={initialValue}
         {@attach followReset}
+        oninput={() => syncComposerSend(field, button)}
         {rows}
         {placeholder}
         {name}

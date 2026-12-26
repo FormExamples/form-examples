@@ -1,7 +1,8 @@
 <script lang="ts">
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
-    import { resetEdits } from "../Form/isolated-reset";
+    import { followReset } from "../after-form-reset";
+    import { pinEntry, pinKey, pinSlots } from "../pin-keys";
     import { resolveLabel } from "../Label/resolve-label";
     import { untrack } from "svelte";
     // PinInputDiv component
@@ -101,15 +102,9 @@
     const count = $derived(Number.isFinite(length) ? Math.max(0, Math.trunc(length)) : 4);
     const groupLabel = $derived(resolveLabel(label, restProps["aria-label"]));
     const initial = untrack(() => value);
-    let digits = $state.raw(untrack(() => slots(initial, count)));
+    let digits = $state.raw(untrack(() => pinSlots(initial, count)));
     let inputRefs: HTMLInputElement[] = $state([]);
     let root: HTMLDivElement | undefined = $state();
-
-    function slots(source: string | string[], size: number): string[] {
-        return Array.from({ length: size }, (_, i) =>
-            /^[0-9]$/.test(source[i] ?? "") ? source[i] : "",
-        );
-    }
 
     function update(next: string[]) {
         digits = next;
@@ -123,38 +118,32 @@
         const source = value;
         const size = count;
         const current = untrack(() => digits);
-        if (source !== current.join("")) update(slots(source, size));
-        else if (size !== current.length) update(slots(current, size));
+        if (source !== current.join("")) update(pinSlots(source, size));
+        else if (size !== current.length) update(pinSlots(current, size));
     });
 
-    const edits = resetEdits<number>();
-    $effect(() => {
-        const form = root?.closest("form");
-        if (!form) return;
-        return edits.listen(form, (changed) => {
-            const restored = slots(initial, count);
-            // A paste can replace several boxes before the deferred reset runs.
-            for (const index of changed) {
-                if (index < count) restored[index] = digits[index];
-            }
-            update(restored);
-            // A native reset can clear even a box whose state didn't change.
-            restored.forEach((digit, i) => {
-                inputRefs[i].value = digit;
-            });
-        });
-    });
-
-    function enter(index: number, text: string) {
-        const next = digits.slice();
-        const inserted = text.slice(0, count - index);
-        // Deleting a digit is an edit of one box.
-        for (let i = 0; i < Math.max(1, inserted.length); i++) {
-            edits.record(index + i);
-            next[index + i] = inserted[i] ?? "";
-        }
+    function restore(next: string[]) {
         update(next);
-        if (inserted) inputRefs[Math.min(index + inserted.length, count - 1)]?.focus();
+        // Native reset clears even unchanged boxes. Reconcile all slots before the next input.
+        next.forEach((digit, i) => {
+            inputRefs[i].value = digit;
+        });
+    }
+
+    const follow = followReset(() => restore(pinSlots(initial, count)));
+    $effect(() => {
+        follow(root?.closest("form") ?? null);
+        return () => follow(null);
+    });
+
+    function enter(index: number, text: string, backspace = false) {
+        const reset = follow.takeReset();
+        const base = reset ? pinSlots(initial, count) : digits;
+        const target = backspace && !base[index] && index > 0 ? index - 1 : index;
+        const next = pinEntry(base, target, text);
+        if (reset) restore(next);
+        else update(next);
+        if (text || target !== index) inputRefs[Math.min(target + text.length, count - 1)]?.focus();
     }
 
     function handleInput(index: number, field: HTMLInputElement) {
@@ -177,25 +166,10 @@
     }
 
     function handleKeydown(index: number, event: KeyboardEvent) {
-        if (disabled || event.defaultPrevented || event.isComposing || event.keyCode === 229)
-            return;
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const field = event.currentTarget as HTMLInputElement;
-        if (field.matches(":disabled")) return;
-        if (event.key === "Backspace") {
-            event.preventDefault();
-            const target = !digits[index] && index > 0 ? index - 1 : index;
-            enter(target, "");
-            if (target !== index) inputRefs[target]?.focus();
-            return;
-        }
-        if (event.shiftKey || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
-        const rtl = field.ownerDocument.defaultView?.getComputedStyle(field).direction === "rtl";
-        const next = index + ((event.key === "ArrowLeft") === rtl ? 1 : -1);
-        if (next >= 0 && next < count) {
-            event.preventDefault();
-            inputRefs[next]?.focus();
-        }
+        if (disabled) return;
+        const action = pinKey(event, event.currentTarget as HTMLInputElement, index, count);
+        if (action === "Backspace") enter(index, "", true);
+        else if (action !== undefined) inputRefs[action]?.focus();
     }
 </script>
 

@@ -120,12 +120,14 @@
     // Keep the bound unit consistent with the visible limits and form data
     // when the available choices change. The number is never converted.
     $effect.pre(() => {
-        if (chosen && chosen.value !== unit) unit = chosen.value;
+        const available = chosen?.value ?? "";
+        if (available !== unit) unit = available;
     });
     let number: HTMLInputElement | undefined = $state();
     let select: HTMLSelectElement | undefined = $state();
+    // Derived, so a render that leaves the form the same keeps the listener, and a reset still waiting in it (P99-T15).
+    const owner = $derived(formOwner(number, form));
     $effect(() => {
-        const owner = formOwner(number, form);
         if (!owner) return;
         return edits.listen(owner, (changed) => {
             if (!changed.has("magnitude")) magnitude = initial.magnitude;

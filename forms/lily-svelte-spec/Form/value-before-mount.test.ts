@@ -2,17 +2,25 @@
 // a range input always has a value, and a reader can type into server-rendered HTML before the script arrives.
 import { render } from "@testing-library/svelte";
 import { hydrate, tick, unmount, type Component } from "svelte";
+import { fromStore, writable } from "svelte/store";
 import { afterEach, expect, test, vi } from "vitest";
 
 import AccordionCheckbox from "../AccordionCheckbox/AccordionCheckbox.svelte";
 import AngleSliderRangeInput from "../AngleSliderRangeInput/AngleSliderRangeInput.svelte";
 import Autosuggest from "../Autosuggest/Autosuggest.svelte";
 import ChatComposer from "../ChatComposer/ChatComposer.svelte";
+import CheckListItem from "../CheckListItem/CheckListItem.svelte";
 import Combobox from "../Combobox/Combobox.svelte";
 import Command from "../Command/Command.svelte";
+import DateTimeNowInput from "../DateTimeNowInput/DateTimeNowInput.svelte";
+import InputWithMask from "../InputWithMask/InputWithMask.svelte";
 import MentionsInput from "../MentionsInput/MentionsInput.svelte";
 import RangeInput from "../RangeInput/RangeInput.svelte";
 import Slider from "../Slider/Slider.svelte";
+import TagInputDiv from "../TagInputDiv/TagInputDiv.svelte";
+import TaskListItem from "../TaskListItem/TaskListItem.svelte";
+import TextAreaInputWithCharacterCounter from "../TextAreaInputWithCharacterCounter/TextAreaInputWithCharacterCounter.svelte";
+import TextInputWithSearch from "../TextInputWithSearch/TextInputWithSearch.svelte";
 
 afterEach(() => document.body.replaceChildren());
 
@@ -113,3 +121,123 @@ test("ChatComposer hydrates the live multiline draft and preserves its reset val
         await unmount(app);
     }
 });
+
+// Native defaults must survive hydration even when the user has already
+// edited the server markup. Exercise the bound props as well as the DOM.
+const editedControls: {
+    name: string;
+    component: unknown;
+    html: string;
+    props?: Record<string, unknown>;
+    edits: [string, string | boolean][];
+}[] = [
+    {
+        name: "CheckListItem",
+        component: CheckListItem,
+        html: '<!--[--><!--$s1--><li class="check-list-item"><label><input type="checkbox"/> <!----></label> <!--[-1--><!--]--></li><!--]-->',
+        edits: [["checked", true]],
+    },
+    {
+        name: "TaskListItem",
+        component: TaskListItem,
+        html: '<!--[--><li class="task-list-item" data-checked="false"><label><input type="checkbox"/> </label></li><!--]-->',
+        edits: [["checked", true]],
+    },
+    {
+        name: "TextInputWithSearch",
+        component: TextInputWithSearch,
+        html: '<!--[--><div class="text-input-with-search" role="search"><input type="text" value=""/> <button type="button"></button></div><!--]-->',
+        edits: [["value", "search"]],
+    },
+    {
+        name: "TextAreaInputWithCharacterCounter",
+        component: TextAreaInputWithCharacterCounter,
+        props: { maxLength: 20, announceDelay: 0 },
+        html: '<!--[--><!--$s1--><div class="text-area-input-with-character-counter"><textarea aria-describedby="counter-s1" maxlength="20"></textarea> <span id="counter-s1"><span aria-hidden="true">0 / 20</span> <span class="screen-reader-span" role="status">0 / 20</span></span></div><!--]-->',
+        edits: [["value", "some text"]],
+    },
+    {
+        name: "InputWithMask",
+        component: InputWithMask,
+        html: '<!--[--><div class="input-with-mask"><span class="input-with-mask-display" aria-hidden="true"></span> <input class="input-with-mask-control" type="text" value=""/></div><!--]-->',
+        edits: [["value", "123"]],
+    },
+    {
+        name: "DateTimeNowInput",
+        component: DateTimeNowInput,
+        html: '<!--[--><div class="date-time-now-input" role="group"><input type="date" value=""/> <input type="time" value=""/> <button type="button"></button></div><!--]-->',
+        edits: [
+            ["dateValue", "2026-02-20"],
+            ["timeValue", "09:34"],
+        ],
+    },
+    {
+        name: "TagInputDiv",
+        component: TagInputDiv,
+        html: '<!--[--><div class="tag-input-div" role="group"><!----> <input value="" class="tag-input-div-field" type="text"/></div><!--]-->',
+        edits: [["value", "tag"]],
+    },
+];
+
+test.each(editedControls)(
+    "$name preserves edits before hydration and immediately after reset",
+    async ({ component, html, edits, props: extra }) => {
+        const target = document.body.appendChild(document.createElement("form"));
+        target.innerHTML = html;
+        const controls = () =>
+            Array.from(target.querySelectorAll<HTMLInputElement>("input, textarea"));
+        const fields = controls();
+        const bound: Record<string, { current: string | boolean }> = {};
+        const props = { label: "Field", ...extra };
+        function edit() {
+            edits.forEach(([, next], index) => {
+                const field = fields[index];
+                if (typeof next === "boolean") field.click();
+                else {
+                    field.value = next;
+                    field.dispatchEvent(new Event("input", { bubbles: true }));
+                }
+            });
+        }
+        for (const [prop, next] of edits) {
+            bound[prop] = fromStore(
+                writable<string | boolean>(typeof next === "boolean" ? false : ""),
+            );
+            Object.defineProperty(props, prop, {
+                enumerable: true,
+                get: () => bound[prop].current,
+                set: (next) => (bound[prop].current = next),
+            });
+        }
+        function check(edited: boolean) {
+            if (component === TextAreaInputWithCharacterCounter) {
+                expect(target.querySelector('[role="status"]')!.textContent).toBe(
+                    edited ? "9 / 20" : "0 / 20",
+                );
+            }
+            edits.forEach(([prop, next], index) => {
+                const field = fields[index];
+                const checkbox = typeof next === "boolean";
+                const expected = edited ? next : checkbox ? false : "";
+                expect(controls()[index]).toBe(field);
+                expect(checkbox ? field.checked : field.value).toBe(expected);
+                expect(bound[prop].current).toBe(expected);
+            });
+        }
+        edit();
+        const app = hydrate(component as Component, { target, props });
+        try {
+            await tick();
+            check(true);
+            target.reset();
+            await tick();
+            check(false);
+            target.reset();
+            edit();
+            await tick();
+            check(true);
+        } finally {
+            await unmount(app);
+        }
+    },
+);

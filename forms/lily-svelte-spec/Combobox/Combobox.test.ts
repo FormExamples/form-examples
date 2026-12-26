@@ -157,6 +157,68 @@ describe("Combobox", () => {
             form.remove();
         });
 
+        test("reset drops a stale highlight before Enter and preserves fresh arrow navigation", async () => {
+            const form = document.createElement("form");
+            document.body.append(form);
+            render(Subject, {
+                target: form,
+                props: { label: "Medicine", name: "medicine", children: valueOptions() },
+            });
+            const input = screen.getByRole("combobox") as HTMLInputElement;
+
+            await fireEvent.keyDown(input, { key: "ArrowDown" });
+            form.reset();
+            await fireEvent.keyDown(input, { key: "Enter" });
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            expect(new FormData(form).get("medicine")).toBe("");
+            expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+            expect(input.getAttribute("aria-expanded")).toBe("false");
+            form.reset();
+            await fireEvent.keyDown(input, { key: "ArrowDown" });
+
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            await tick();
+
+            expect(input.getAttribute("aria-expanded")).toBe("true");
+            expect(input.getAttribute("aria-activedescendant")).toBeTruthy();
+            form.remove();
+        });
+
+        test("a value the page sets immediately after reset wins over pending restoration", async () => {
+            const form = document.createElement("form");
+            document.body.append(form);
+            const props = { label: "Medicine", name: "medicine", children: valueOptions() };
+            const { rerender } = render(Subject, { target: form, props });
+            const input = screen.getByRole("combobox") as HTMLInputElement;
+
+            form.reset();
+            await rerender({ ...props, value: "Amoxicillin", selected: "amoxicillin" });
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            await tick();
+            expect(input.value).toBe("Amoxicillin");
+            expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+            form.remove();
+        });
+
+        test("a render between the reset and its restoration does not lose the reset", async () => {
+            const form = document.createElement("form");
+            document.body.append(form);
+            const props = { label: "Medicine", name: "medicine", children: valueOptions() };
+            const { rerender } = render(Subject, { target: form, props });
+            const input = screen.getByRole("combobox") as HTMLInputElement;
+            await fireEvent.keyDown(input, { key: "ArrowDown" });
+            await fireEvent.keyDown(input, { key: "Enter" });
+            expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+
+            form.reset();
+            await rerender({ ...props, label: "Medicine name" });
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            await tick();
+            expect(input.value).toBe("");
+            expect(new FormData(form).get("medicine")).toBe("");
+            form.remove();
+        });
+
         test("choosing an option immediately after reset wins over pending restoration", async () => {
             const form = document.createElement("form");
             document.body.append(form);

@@ -4,13 +4,16 @@ import { createRawSnippet, type Component } from "svelte";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import Autosuggest from "../Autosuggest/Autosuggest.svelte";
+import BodyMap from "../BodyMap/BodyMap.svelte";
 import Command from "../Command/Command.svelte";
 import CurrencyInput from "../CurrencyInput/CurrencyInput.svelte";
 import DateField from "../DateField/DateField.svelte";
 import MentionsInput from "../MentionsInput/MentionsInput.svelte";
+import NumericRatingScalePicker from "../NumericRatingScalePicker/NumericRatingScalePicker.svelte";
 import PinInputDiv from "../PinInputDiv/PinInputDiv.svelte";
 import QuantityInputDiv from "../QuantityInputDiv/QuantityInputDiv.svelte";
 import RangeFieldset from "../RangeFieldset/RangeFieldset.svelte";
+import SwitchButton from "../SwitchButton/SwitchButton.svelte";
 import WheelPicker from "../WheelPicker/WheelPicker.svelte";
 import { resetEdits } from "./isolated-reset";
 
@@ -81,6 +84,72 @@ test("Command keeps its highlighted option when a script puts the same text back
     await settle();
     expect(input.getAttribute("aria-activedescendant")).toBe("open");
 });
+
+// The page's own reset listener often changes a prop, so the component renders before its state is put back (tasks.md P99-T15).
+const press = (selector: string) => async () =>
+    void (await fireEvent.click(form.querySelector(selector)!));
+const region = createRawSnippet(() => ({
+    render: () => '<svg><path data-region="arm" /></svg>',
+}));
+test.each<
+    [string, unknown, Record<string, unknown>, Record<string, unknown>, () => Promise<unknown>]
+>([
+    [
+        "BodyMap",
+        BodyMap,
+        { regions: [{ id: "arm", label: "Arm" }], figure: region },
+        { selected: [] },
+        press("input"),
+    ],
+    [
+        "CurrencyInput",
+        CurrencyInput,
+        { currencyCode: "EUR", locale: "en-IE" },
+        { value: 12 },
+        () => type(form.querySelector("input")!, "34"),
+    ],
+    [
+        "DateField",
+        DateField,
+        { dayLabel: "Day", monthLabel: "Month", yearLabel: "Year" },
+        { value: "2026-01-02" },
+        () => type(form.querySelector(".date-field-year")!, "2031"),
+    ],
+    [
+        "NumericRatingScalePicker",
+        NumericRatingScalePicker,
+        { min: 0, max: 3 },
+        { value: 1 },
+        press("input[value='3']"),
+    ],
+    [
+        "QuantityInputDiv",
+        QuantityInputDiv,
+        { units: [{ value: "kg", label: "kg" }] },
+        { magnitude: "70", unit: "kg" },
+        () => type(form.querySelector("input")!, "82"),
+    ],
+    [
+        "RangeFieldset",
+        RangeFieldset,
+        { legend: "Ages", minimumLabel: "From", maximumLabel: "To" },
+        { minimum: 20, maximum: 80 },
+        () => type(form.querySelector("input")!, "30"),
+    ],
+    ["SwitchButton", SwitchButton, { name: "reminders" }, { checked: false }, press("button")],
+])(
+    "%s: a render between the reset and its restoration does not lose the reset",
+    async (_name, component, props, first, change) => {
+        const bound = { ...first };
+        const { rerender } = mount(component, props, bound);
+        await change();
+        expect(bound).not.toEqual(first);
+        form.reset();
+        await rerender({ class: "changed" });
+        await settle();
+        expect(bound).toEqual(first);
+    },
+);
 
 describe("DateField", () => {
     test("goes back to its first date, or to none", async () => {

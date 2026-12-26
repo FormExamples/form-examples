@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/svelte";
-import { tick } from "svelte";
+import { mount, tick, unmount } from "svelte";
+import { fromStore, writable } from "svelte/store";
 import { describe, expect, test, vi } from "vitest";
 import RangeFieldset from "./RangeFieldset.svelte";
 
@@ -145,4 +146,92 @@ describe("RangeFieldset", () => {
         await fireEvent.input(upper, { target: { value: "60" } });
         expect(onchange).not.toHaveBeenCalled();
     });
+});
+
+test("the form owns both thumbs and resets to the ordered pair even after an immediate edit", async () => {
+    const form = document.body.appendChild(document.createElement("form"));
+    form.id = "outside-range";
+    try {
+        render(RangeFieldset, {
+            props: {
+                ...base,
+                minimum: 75,
+                maximum: 30,
+                minimumName: "from",
+                maximumName: "to",
+                form: form.id,
+            },
+        });
+        const { lower, upper } = thumbs();
+        const read = () => [...new FormData(form).values()];
+        expect(read()).toEqual(["30", "30"]);
+        upper.value = "95";
+        upper.dispatchEvent(new Event("input", { bubbles: true }));
+        form.reset();
+        lower.value = "15";
+        lower.dispatchEvent(new Event("input", { bubbles: true }));
+        await new Promise((resolve) => setTimeout(resolve, 0));
+
+        expect(read()).toEqual(["15", "30"]);
+    } finally {
+        form.remove();
+    }
+});
+
+test("disabled thumbs do not publish queued input events", () => {
+    const changed = vi.fn();
+    render(RangeFieldset, {
+        props: { ...base, minimum: 20, maximum: 80, disabled: true, onchange: changed },
+    });
+    const { lower, upper } = thumbs();
+    for (const field of [lower, upper]) {
+        field.value = "42";
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    expect(changed).not.toHaveBeenCalled();
+});
+
+test("reversed limits leave a single position for both thumbs", () => {
+    render(RangeFieldset, { props: { ...base, min: 65, max: 10, minimum: -8, maximum: 92 } });
+    const { lower, upper } = thumbs();
+    for (const field of [lower, upper])
+        expect([field.min, field.max, field.value]).toEqual(["65", "65", "65"]);
+});
+
+test("narrowing the scale keeps an edit on the other thumb and does not change reset defaults", async () => {
+    const form = document.body.appendChild(document.createElement("form"));
+    const limit = fromStore(writable(100));
+    const app = mount(RangeFieldset, {
+        target: form,
+        props: {
+            ...base,
+            minimum: 20,
+            maximum: 80,
+            get max() {
+                return limit.current;
+            },
+        },
+    });
+    try {
+        const update = async (max: number) => {
+            limit.current = max;
+            await tick();
+        };
+        await tick();
+        const { lower, upper } = thumbs();
+        expect(lower.form).toBe(form);
+        lower.value = "45";
+        lower.dispatchEvent(new Event("input", { bubbles: true }));
+        await tick();
+        await update(60);
+        expect([lower.value, upper.value]).toEqual(["45", "60"]);
+        await update(35);
+        expect([lower.value, upper.value]).toEqual(["35", "35"]);
+        await update(100);
+        form.reset();
+        expect([lower.value, upper.value]).toEqual(["20", "80"]);
+    } finally {
+        await unmount(app);
+        form.remove();
+    }
 });

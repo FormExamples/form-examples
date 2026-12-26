@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FORMS = ROOT / "forms"
 TEMPLATE = (ROOT / "etc/svelte-record-list/RecordList.svelte").read_text()
 PACKAGE = "@lilydesignsystem/svelte-record-editor"
-VERSION = "^0.3.0"
+VERSION = "^0.4.0"
 REMOVES = re.compile(r"filter\(\(_\w*, ?\w+\) => \w+ !== \w+\)|\.splice\(\w+, 1\)")
 PROP = re.compile(r"(\w+) = \$bindable<(\w+)\[\]>\(\[\]\)")
 ATTR = re.compile(r"""([\w:-]+)=("[^"]*"|\{(?:[^{}]|\{[^{}]*\})*\})""")

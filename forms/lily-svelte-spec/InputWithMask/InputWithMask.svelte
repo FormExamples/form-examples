@@ -35,7 +35,7 @@
 
     import { untrack } from "svelte";
     import type { SvelteHTMLElements } from "svelte/elements";
-    import { syncIsolatedReset } from "../Form/isolated-reset";
+    import { inputReset } from "../Form/isolated-reset";
     import { compositeAria } from "../Field/composite-aria";
     import { warnMissingName } from "../dev-warning";
 
@@ -74,6 +74,7 @@
         "class" | "label" | "mask" | "value" | "placeholder" | "disabled" | "oninput"
     > = $props();
 
+    let field: HTMLInputElement;
     const initialValue = untrack(() => value);
     const aria = $derived(compositeAria(restProps, { label, inputId, labelledBy }));
 
@@ -101,12 +102,13 @@
         aria-hidden="true">{mask}</span
     >
     <input
-        use:syncIsolatedReset={(field) => (value = field.value)}
+        {@attach inputReset(null, (input) => (value = input.value))}
         class="input-with-mask-control"
         type="text"
         id={inputId}
         {...aria.control}
-        bind:value
+        bind:this={field}
+        bind:value={() => value, (next) => (value = field?.value ?? next)}
         defaultValue={initialValue}
         {placeholder}
         {disabled}

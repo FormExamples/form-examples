@@ -116,6 +116,7 @@
         | "children"
     > = $props();
 
+    let field: HTMLInputElement;
     const initialValue = untrack(() => value);
 
     $effect(() =>
@@ -131,12 +132,16 @@
         const input = event.currentTarget as HTMLInputElement;
         if (!isTagEnter(event, input)) return;
         const draft = input.value;
-        const text = value;
+        const previous = value;
+        // A native reset may already have replaced the field. Retain line
+        // separators in a caller's draft when it still matches the text input.
+        const text = draft === previous.replace(/[\r\n]/g, "") ? previous : draft;
         const tags = tagsIn(text, parse);
         if (tags.length === 0) return;
         event.preventDefault();
         const rest = offerTags(text, tags, onadd);
-        if (input.value !== draft || value !== text) return;
+        if (input.value !== draft || value !== previous) return;
+        if (input.value !== rest) input.value = rest;
         value = rest;
     }
 
@@ -157,7 +162,8 @@
     <input
         aria-labelledby={label ? undefined : restProps["aria-labelledby"]}
         aria-label={label || restProps["aria-label"] || undefined}
-        bind:value
+        bind:this={field}
+        bind:value={() => value, (next) => (value = field?.value ?? next)}
         defaultValue={initialValue}
         {@attach inputReset(inputAttributes?.form, (field) => (value = field.value))}
         {placeholder}

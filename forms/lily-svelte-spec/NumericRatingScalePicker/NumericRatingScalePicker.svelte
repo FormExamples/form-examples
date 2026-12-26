@@ -64,10 +64,11 @@
     let root: HTMLFieldSetElement | undefined = $state();
     let stopReset: ReturnType<typeof afterFormReset> | undefined;
     const initialValue = untrack(() => value);
+    // Derived, so a render that leaves the form the same keeps the listener, and a reset still waiting in it (P99-T15).
+    const owner = $derived(formOwner(root, restProps.form ?? undefined));
     $effect(() => {
-        const form = formOwner(root, restProps.form ?? undefined);
-        if (!form) return;
-        stopReset = afterFormReset(form, () => (value = initialValue));
+        if (!owner) return;
+        stopReset = afterFormReset(owner, () => (value = initialValue));
         return stopReset;
     });
 

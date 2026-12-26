@@ -48,7 +48,7 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import { resetEdits } from "../Form/isolated-reset";
     import { formOwner } from "../after-form-reset";
-    import { rangeLimits, nativeRangeValue } from "../RangeInput/range-value";
+    import { rangeLimits, rangePair, nativeRangePair } from "../RangeInput/range-value";
     import { untrack } from "svelte";
     import { warnMissingName, warnMissingProp } from "../dev-warning";
 
@@ -111,8 +111,9 @@
     const limits = $derived(rangeLimits(min, max));
 
     // The values a form reset returns to.
-    const initialMinimum = untrack(() => Math.min(minimum, maximum));
-    const initialMaximum = untrack(() => maximum);
+    const { low: initialMinimum, high: initialMaximum } = untrack(() =>
+        rangePair(minimum, maximum, limits),
+    );
 
     let lower: HTMLInputElement | undefined = $state();
     let upper: HTMLInputElement | undefined = $state();
@@ -131,8 +132,7 @@
     // Programmatic changes and new limits can move the thumbs without input events.
     $effect(() => {
         void step;
-        const high = nativeRangeValue(upper!, maximum, limits.min, limits.max);
-        const low = nativeRangeValue(lower!, minimum, limits.min, high);
+        const { low, high } = nativeRangePair(lower!, upper!, minimum, maximum, limits);
         if (minimum !== low) minimum = low;
         if (maximum !== high) maximum = high;
     });
@@ -152,6 +152,7 @@
 
     function moveLower(event: Event) {
         const input = event.currentTarget as HTMLInputElement;
+        if (input.matches(":disabled")) return;
         const value = Math.min(input.valueAsNumber, upper!.valueAsNumber);
         input.value = String(value);
         edits.record("lower");
@@ -160,6 +161,7 @@
 
     function moveUpper(event: Event) {
         const input = event.currentTarget as HTMLInputElement;
+        if (input.matches(":disabled")) return;
         const value = Math.max(input.valueAsNumber, lower!.valueAsNumber);
         input.value = String(value);
         edits.record("upper");
@@ -168,8 +170,9 @@
 
     // A fieldset's form attribute doesn't associate its descendants. Follow the
     // lower input's native owner after both thumbs have received the new id.
+    // Derived, so a render that leaves the form the same keeps the listener, and a reset still waiting in it (P99-T15).
+    const owner = $derived(formOwner(lower, restProps.form ?? undefined));
     $effect(() => {
-        const owner = formOwner(lower, restProps.form ?? undefined);
         if (!owner) return;
         return edits.listen(owner, (changed) => {
             if (!changed.has("lower")) minimum = initialMinimum;

@@ -52,7 +52,7 @@
     // References:
     //   - MDN checkbox: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox
 
-    import { syncIsolatedReset } from "../Form/isolated-reset";
+    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack, type Snippet } from "svelte";
 
@@ -83,6 +83,7 @@
         "checked" | "disabled" | "name" | "value" | "children"
     > = $props();
 
+    let checkbox: HTMLInputElement;
     const initialChecked = untrack(() => checked);
 
     const uid = $props.id();
@@ -97,9 +98,10 @@
     <label>
         <input
             type="checkbox"
-            bind:checked
+            bind:this={checkbox}
+            bind:checked={() => checked, (next) => (checked = checkbox?.checked ?? next)}
             defaultChecked={initialChecked}
-            use:syncIsolatedReset={(input) => (checked = input.checked)}
+            {@attach inputReset(null, (input) => (checked = input.checked))}
             {disabled}
             {name}
             {value}

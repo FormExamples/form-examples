@@ -1,4 +1,5 @@
-import { render, screen } from "@testing-library/svelte";
+import { fireEvent, render, screen } from "@testing-library/svelte";
+import { flushSync, hydrate, unmount } from "svelte";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test } from "vitest";
 
@@ -148,4 +149,45 @@ describe("AngleSliderRangeInput", () => {
         await user.tab();
         expect(document.activeElement).toBe(slider);
     });
+
+    test("an edit that arrives after the field is disabled changes nothing", async () => {
+        render(Subject, { props: { label: "V", value: 20, disabled: true } });
+        const input = screen.getByRole("slider") as HTMLInputElement;
+        input.value = "60";
+        await fireEvent.input(input);
+        expect(input.value).toBe("20");
+    });
+
+    test("keeps an edit made before hydration", () => {
+        const target = document.createElement("div");
+        target.innerHTML = '<!--[--><input type="range" min="0" max="100" value="20" /><!--]-->';
+        const input = target.querySelector("input")!;
+        input.value = "60";
+        let value = 20;
+        const component = hydrate(Subject, {
+            target,
+            props: {
+                label: "V",
+                get value() {
+                    return value;
+                },
+                set value(next) {
+                    value = next;
+                },
+            },
+        });
+        flushSync();
+        expect(value).toBe(60);
+        void unmount(component);
+    });
+});
+
+test("a negative minimum preserves angles just below a decimal midpoint", () => {
+    render(Subject, {
+        props: { label: "Rotation", min: -90, step: 0.1, value: 0.14999999999999997 },
+    });
+    const field = screen.getByRole("slider") as HTMLInputElement;
+    expect(field.value).toBe("0.1");
+    expect(field.getAttribute("aria-valuenow")).toBe("0.1");
+    expect(field.getAttribute("aria-valuetext")).toBe("0.1°");
 });

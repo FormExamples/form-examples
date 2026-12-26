@@ -174,3 +174,25 @@ describe("Dial values and availability", () => {
         expect(dial.getAttribute("aria-valuenow")).toBe("0");
     });
 });
+
+test("legacy composition and keys in inactive groups never move the dial", () => {
+    render(Subject, { props: { label: "Volume", value: 20 } });
+    const dial = screen.getByRole("slider");
+    const press = (keyCode: number) => {
+        const event = new KeyboardEvent("keydown", {
+            key: "End",
+            bubbles: true,
+            cancelable: true,
+            keyCode,
+        });
+        dial.dispatchEvent(event);
+        expect(event.defaultPrevented).toBe(false);
+    };
+    press(229);
+    for (const attribute of ["inert", "hidden"]) {
+        dial.setAttribute(attribute, "");
+        press(0);
+        dial.removeAttribute(attribute);
+    }
+    expect(dial.getAttribute("aria-valuenow")).toBe("20");
+});

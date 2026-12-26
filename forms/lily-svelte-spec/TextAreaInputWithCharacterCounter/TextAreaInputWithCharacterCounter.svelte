@@ -96,6 +96,7 @@
     const uid = $props.id();
     const counterId = `counter-${uid}`;
 
+    let field: HTMLTextAreaElement;
     const initialValue = untrack(() => value);
 
     const aria = $derived(
@@ -143,8 +144,9 @@
         id={inputId}
         {...aria.control}
         defaultValue={initialValue}
-        use:syncIsolatedReset={(field) => (value = field.value)}
-        bind:value
+        {@attach (input) => syncIsolatedReset(input, (node) => (value = node.value))?.destroy}
+        bind:this={field}
+        bind:value={() => value, (next) => (value = field?.value ?? next)}
         maxlength={maxLength}
         {rows}
         {placeholder}
