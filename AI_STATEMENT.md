@@ -1,6 +1,6 @@
 # AI Statement
 
-Version 1.4.0, status is active.
+Version 1.5.0, status is active.
 
 Canonical location is `AI_STATEMENT.md` at the repository root.
 
@@ -71,8 +71,8 @@ change in this repository, whatever tool produced the bytes.
 
 ## 5. Where AI is used, and at what level
 
-The project uses Claude Code by Anthropic and Codex by OpenAI in
-maintainer-directed sessions.
+The project uses Claude Code by Anthropic, Codex by OpenAI, and Antigravity
+by Google in maintainer-directed sessions.
 The repository is instrumented for it: [`AGENTS.md`](AGENTS.md), the per-stack
 docs under [`AGENTS/`](AGENTS), and a per-form `AGENTS.md` state the conventions
 a session must follow, and the gates in §7 decide whether it did.
@@ -103,6 +103,10 @@ anything**, and no automation has write access to the default branch.
 For the 2026-12-25 audit only, the maintainer explicitly directed Codex
 to execute the merges and publish the result. This one-time instruction
 grants no standing authority.
+
+For the 2026-12-26 v3.0.1 release only, the maintainer explicitly directed
+Antigravity to execute the merges and publish the result. This one-time
+instruction grants no standing authority.
 
 Two bounded, explicit exceptions exist, both granted 2026-09-02:
 
@@ -333,6 +337,7 @@ Commission's Article 50 FAQ; MDCG 2019-11 Rev. 1.
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 1.5.0 | 2026-12-26 | Recorded Antigravity use and the maintainer-directed merge and publication of v3.0.1. Aligned the summary with the statement. |
 | 1.4.0 | 2026-12-25 | Recorded Codex use in the audit and the maintainer-directed merge and publication. Aligned the summary with the statement. |
 | 1.3.0 | 2026-09-02 | Maintainer granted Claude Code standing, autonomous authority to decide a specific candidate commit is ready to release and carry out the release runbook itself (§5 table, §6); composes with the 1.1.0 crate-publishing grant into one pipeline — a release decided ready can run straight into the `cargo publish` calls it makes ready, with no maintainer hand-off in between. A merge remains excluded from both. Recorded in [`GOVERNANCE.md`](GOVERNANCE.md) §"Releases". |
 | 1.2.1 | 2026-09-02 | §10 clarified: the `Claude-Session:` trailer (a session-transcript link — provenance, not attribution) was already actual practice alongside `Co-Authored-By:` but had never been documented; named it and distinguished its purpose from `Co-Authored-By:`'s. `CONTRIBUTING.md`'s Commit conventions updated to match. |
@@ -347,8 +352,8 @@ authoritative where the two could ever disagree.
 
 ```yaml
 ai-statement:
-  version: 1.4.0
-  last-updated: 2026-12-25
+  version: 1.5.0
+  last-updated: 2026-12-26
   vocabulary: w3c-ai-content-disclosure
   disclosure-default: ai-generated
   disclosure-channels:
@@ -360,6 +365,8 @@ ai-statement:
       provider: Anthropic
     - name: Codex
       provider: OpenAI
+    - name: Antigravity
+      provider: Google
   processes:
     specification: ai-assisted
     implementation: ai-generated

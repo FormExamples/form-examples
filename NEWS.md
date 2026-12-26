@@ -9,6 +9,12 @@ per-form record, each `forms/<slug>/CHANGELOG.md`.
 
 ## Latest
 
+### 2026-12-26 — v3.0.1 fixes HTML form submission and contrast, and moves back ends to axa 0.31
+
+- Fixed HTML required-field validation across 279 forms so the eight forms identified in the [second pass of the 25 December audit](docs/audits/2026-12-25.md#second-pass-after-v300) accept valid submissions, and added the 383-form HTML browser answer test (`bin/test-e2e --html`) alongside section-redraw fixes.
+- Warning, error, banner, and step-pill text in the HTML forms now meets WCAG AA 4.5:1 contrast, and the Svelte record-list accessibility test waits for dialog transitions before measuring contrast.
+- Upgraded all 383 Rust back-end crates to `axa 0.31` (`axa-test 0.22`, Rust `1.101.0`, MSRV `1.99`), cleaned unused licences from `deny.toml`, removed the stray `.claude/worktrees/icvp-build` gitlink entry, and bumped the three example workplace crates on crates.io to `0.1.1`.
+
 ### 2026-12-25 — v3.0.0 brings new name fields and more reliable reports
 
 - **Before upgrading**, migrate clients and saved drafts for the 145 forms
@@ -134,7 +140,7 @@ representations, both front-ends, and a back-end crate.
 ## Project fact sheet
 
 Figures below are measured from the repository, not estimated. They are current
-as of 2026-12-25 and will drift. `bin/forms-as-kebab-case | wc -l` is the
+as of 2026-12-26 and will drift. `bin/forms-as-kebab-case | wc -l` is the
 authoritative count of forms at any commit.
 
 | | |
@@ -145,8 +151,8 @@ authoritative count of forms at any commit.
 | Generated representations | 2,537 XML + DTD pairs, 2,487 FHIR R5 resources, 2,487 Protocol Buffers schemas, and an OpenAPI 3.1 specification per entity |
 | Front-ends | 383 HTML, 383 SvelteKit |
 | Back-end crates | 383 (Rust, axum + axa + sqlx, JSON API) |
-| Toolchain | 147 executable tools under `bin/`, most with a `--check` drift gate |
-| Tracked files | 164,836 |
+| Toolchain | 148 executable tools under `bin/`, most with a `--check` drift gate |
+| Tracked files | 164,850 |
 | Started | 2026-03-13 |
 | Licence | CC BY-SA 4.0 or OGL-UK-3.0, at your choice — see [`LICENSE.md`](LICENSE.md) |
 

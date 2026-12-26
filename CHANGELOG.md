@@ -16,6 +16,27 @@ for them.
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-26
+
+This release includes corrections from the [second pass of the 25 December audit](docs/audits/2026-12-25.md#second-pass-after-v300). These examples have not been clinically validated. See [Questions for clinical review](docs/clinical-review.md).
+
+### Added
+
+- **A browser test that answers every question of every HTML form** (`bin/test-e2e --html`, `e2e/tests/html-answers.spec.ts`). Each answer must stay on screen, come back after a reload, and reach the report, and repeated records must each appear rather than match a single occurrence (`e2e/lib/answers.ts`).
+- **Two fleet maintenance and drift tools**: `bin/html-error-message-contrast-fix` and `bin/axum-axa-0-31`.
+
+### Changed
+
+- **Dependencies are current across the Rust back ends**: `axa 0.31`, `axa-test 0.22`, Rust `1.101.0` in `rust-toolchain.toml`, and MSRV `1.99` across all 383 Axum crates ([`spec/rust-msrv-n-minus-2/`](spec/rust-msrv-n-minus-2/index.md)). Unused `BSD-2-Clause` and `MPL-2.0` entries were removed from `deny.toml` (`bin/generate-axum-deny-config.py`).
+- **The three example crates on crates.io** (`neurodiversity-adjustment-request-axum-crate`, `neurodiversity-adjustment-response-axum-crate`, and `neurodiversity-adjustment-review-axum-crate`) are bumped to `0.1.1`.
+
+### Fixed
+
+- **Every HTML form submits when its visible required questions are answered** (audit B9 and B12). `validateForm()` across 279 HTML forms and `e2e/verify-personas.mjs` now select only visible `input`, `select`, and `textarea` controls carrying `data-required`, ignoring non-control labels or legends and hidden conditional sections.
+- **Every HTML form keeps and redraws its answers** across reloads and reports, including 12 section-redraw helpers (`js/draw-sections.js`).
+- **Warning, error, banner, and step-pill text in the HTML forms meets WCAG AA 4.5:1 contrast** (`--color-warning: #8a6300`, solid report-banner subtext, and explicit light surface fallbacks), and `e2e/tests/svelte-record-list.spec.ts` waits for dialog animations to settle before running contrast checks.
+- **Removed the stray `.claude/worktrees/icvp-build` gitlink entry** from the index (audit B15).
+
 ## [3.0.0] - 2026-12-25
 
 **Breaking change.** Update name fields in API clients and saved drafts before
