@@ -29,6 +29,35 @@ bin/axum-soft-delete --check --all && bin/axum-entity-routes --check --all
   renderer and factory, and add direct assertions for public helpers.
 - [ ] Continue working towards 99% on every engine, starting with the
   remaining low-coverage assessments in Phase 16.
+- [x] B9, B12, B13. Restrict HTML required-field validation (`validateForm()`
+  across 279 forms and `e2e/verify-personas.mjs`) to visible `input`, `select`,
+  and `textarea` controls carrying `data-required`; add the 383-form HTML
+  browser answer test (`bin/test-e2e --html`, `e2e/tests/html-answers.spec.ts`)
+  with duplicate-record occurrence counting (`e2e/lib/answers.ts`); fix HTML
+  warning, banner, and step-pill contrast (`bin/html-error-message-contrast-fix`);
+  and remove the stray `.claude/worktrees/icvp-build` gitlink entry (B15,
+  `v3.0.1`).
+- [ ] B10. One blank answer still gives a reassuring result in up to 70 forms
+  (239 answers): start with `newborn-and-infant-physical-examination`,
+  `organ-donation-assessment`, `prenatal-assessment`, `diabetes-eye-screening`,
+  `bowel-cancer-screening-with-faecal-immunochemical-test`,
+  `substance-abuse-assessment`, `paediatric-early-warning-score`, and
+  `blood-donation-assessment` per
+  [`spec/incomplete-assessment/`](spec/incomplete-assessment/index.md), then
+  extend `bin/test-blank-assessment` with a single-cleared-answer check and a
+  shrink-only allowlist.
+- [ ] B11. Clear or mark out of date the rendered HTML report in
+  `front-end-with-html` (283 forms) on the first input edit after submission,
+  matching `spec.md` §9 and Svelte's B1 behavior.
+- [ ] B14. Raise scoring-engine line coverage towards 99% across the remaining
+  338 forms (starting with `renal-assessment`, `otolaryngology-assessment`,
+  `asthma-assessment`, `nutrition-assessment`, `blood-donation-assessment`, and
+  `organ-donation-assessment`).
+- [ ] B15. Maintainer settings: protect `main` and enable secret scanning and
+  push protection (see A5), and restore DNS/TLS connectivity for
+  `https://formexamples.com` (see A20).
+- [ ] Include coded-advice keys (`category`, `recommendation`, `action`, and
+  `interpretation`) in `bin/test-engine-parity`.
 
 ## Phase 16 — Audit 2026-12-22 (Round 3)
 
@@ -107,8 +136,9 @@ still open stay in Phase 15 and are only named here.
   describes, and turn on secret scanning, push protection and code scanning.
 - [x] **A10** Retry crate downloads in the Rust jobs (`CARGO_NET_RETRY`, then
   `cargo fetch --locked`), and skip the full fleet when only the site changes.
-- [ ] **A10** Maintainer: decide on Dependabot PR #109 (TypeScript 7 on the site; the
-  fleet is held at 6).
+- [x] **A10** Maintainer: decide on Dependabot PR #109 (TypeScript 7 on the site; the
+  fleet is held at 6). Closed PR #109 and ignored TypeScript >= 7.0.0 in
+  `.github/dependabot.yml` (2026-12-26, v3.0.2).
 - [x] **A11** Correct `docs/verification.md` (MSRV 1.96, five vendored helpers) and
   `spec.md` §9 (`bin/svelte-helpers-picker-rename`).
 - [x] **A12** Remove the hard-coded session path from `bin/svelte-lily-pnpm-migrate`.
