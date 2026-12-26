@@ -1,7 +1,7 @@
 [workspace]
 
 [workspace.package]
-rust-version = "1.98"
+rust-version = "1.99"
 
 [package]
 name = "neurodiversity-adjustment-review-axum-crate"
@@ -20,7 +20,7 @@ exclude = [".claude", ".vibe", ".keep", "AGENTS.md", "index.md"]
 default-run = "neurodiversity-adjustment-review-axum-crate-cli"
 
 [workspace.dependencies]
-axa = { version = "0.27", features = ["cursor-pagination", "post-quantum-cryptography", "postgres-sqlx", "queue", "ratelimit"] }
+axa = { version = "0.31", features = ["cursor-pagination", "post-quantum-cryptography", "postgres-sqlx", "queue", "ratelimit"] }
 
 [dependencies]
 axa = { workspace = true }
@@ -31,8 +31,8 @@ serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1" }
 jiff = { version = "1.1", features = ["serde"] }
 jiff-sqlx = { version = "1.0.0", features = ["postgres", "serde"] }
-uuid = { version = "1.29", features = ["v4", "serde"] }
-tokio = { version = "1.54", default-features = false, features = [
+uuid = { version = "1.30", features = ["v4", "serde"] }
+tokio = { version = "1.55", default-features = false, features = [
   "rt-multi-thread",
   "signal",
   "sync",
@@ -52,7 +52,7 @@ path = "src/neurodiversity_adjustment_review/bin/main.rs"
 required-features = []
 
 [dev-dependencies]
-axa-test = "0.18"
+axa-test = "0.22"
 serial_test = { version = "4.0.1" }
 criterion = "0.8"
 insta = { version = "1.49", features = ["redactions", "yaml", "filters"] }

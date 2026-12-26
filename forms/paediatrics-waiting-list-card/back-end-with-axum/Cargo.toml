@@ -1,7 +1,7 @@
 [workspace]
 
 [workspace.package]
-rust-version = "1.98"
+rust-version = "1.99"
 
 [package]
 name = "paediatrics_waiting_list_card"
@@ -16,7 +16,7 @@ default-run = "paediatrics_waiting_list_card-cli"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [workspace.dependencies]
-axa = { version = "0.27", features = ["cursor-pagination", "post-quantum-cryptography", "postgres-sqlx", "queue", "ratelimit"] }
+axa = { version = "0.31", features = ["cursor-pagination", "post-quantum-cryptography", "postgres-sqlx", "queue", "ratelimit"] }
 
 [dependencies]
 axa = { workspace = true }
@@ -25,7 +25,7 @@ sqlx = { version = "0.9", default-features = false, features = ["derive", "json"
 thiserror = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1" }
-tokio = { version = "1.54", default-features = false, features = [
+tokio = { version = "1.55", default-features = false, features = [
   "rt-multi-thread",
   "signal",
   "sync",
@@ -36,7 +36,7 @@ tracing = { version = "0.1" }
 jiff = { version = "1.1", features = ["serde"] }
 jiff-sqlx = { version = "1.0.0", features = ["postgres", "serde"] }
 validator = { version = "0.21", features = ["derive"] }
-uuid = { version = "1.29", features = ["serde", "v4"] }
+uuid = { version = "1.30", features = ["serde", "v4"] }
 
 [[bin]]
 name = "paediatrics_waiting_list_card-cli"
@@ -44,7 +44,7 @@ path = "src/paediatrics_waiting_list_card/bin/main.rs"
 required-features = []
 
 [dev-dependencies]
-axa-test = "0.18"
+axa-test = "0.22"
 serial_test = { version = "4.0.1" }
 insta = { version = "1.49", features = ["redactions", "yaml", "filters"] }
 

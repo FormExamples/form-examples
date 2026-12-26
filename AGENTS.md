@@ -299,6 +299,7 @@ bin/axum-axa-0-14 --check --all    # axa 0.14 or later, and axa-test 0.5, in Car
 # bin/axum-axa-0-19 --check --all   # one-shot, superseded by axum-axa-0-20 — expects axa 0.19; do not run as a CI gate
 # bin/axum-axa-0-20 --check --all   # one-shot, superseded by axum-axa-0-26 — expects axa 0.20; do not run as a CI gate
 bin/axum-axa-0-26 --check --all    # axa 0.26 (post-quantum-cryptography), axa-test 0.17, sqlx tls-rustls-aws-lc-rs: no ring, per spec/post-quantum-cryptography/
+bin/axum-axa-0-31 --check --all    # axa 0.31 or later, and axa-test 0.22, in Cargo.toml and Cargo.lock
 bin/test-crypto-inventory          # every crypto crate in an Axum Cargo.lock is in docs/post-quantum-cryptography.md's inventory
 bin/axum-chrono-to-jiff --check --all # no chrono in any crate; jiff + jiff-sqlx in Cargo.toml, the prelude aliases and Cargo.lock
 bin/axum-cursor-pagination --check --all # every list pages by signed cursor, with no total
@@ -311,7 +312,7 @@ bin/axum-entity-routes --check --all # every SQL table reachable over HTTP
 bin/axum-sql-columns --check --all   # every sql/ column in its crate, under its sql/ name
 bin/axum-soft-delete --check --all # DELETE marks and cascades; reads and updates skip deleted rows
 bin/axum-tests-main --check --all    # one integration-test binary per crate: tests/main.rs, autotests = false
-bin/axum-msrv-set --msrv 1.98 --check --all # Rust MSRV (rust-version) drift detector, per spec/rust-msrv-n-minus-2/
+bin/axum-msrv-set --msrv 1.99 --check --all # Rust MSRV (rust-version) drift detector, per spec/rust-msrv-n-minus-2/
 bin/axum-mutants-profile --check --all # every crate has the [profile.mutants] cargo-mutants builds with, and the lighter [profile.dev]
 bin/generate-forms-tsv.py --check     # forms.tsv drift detector
 bin/generate-tools-doc.py --check     # docs/tools.md drift detector

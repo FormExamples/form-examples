@@ -2,7 +2,7 @@
 
 Auto-generated from each tool's source header by `bin/generate-tools-doc.py` — do not hand-edit. Run the generator after adding or re-documenting a tool.
 
-146 tools.
+147 tools.
 
 - [`bin/axum-api-namespace`](#axum-api-namespace)
 - [`bin/axum-axa-0-10`](#axum-axa-0-10)
@@ -14,6 +14,7 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/axum-axa-0-19`](#axum-axa-0-19)
 - [`bin/axum-axa-0-20`](#axum-axa-0-20)
 - [`bin/axum-axa-0-26`](#axum-axa-0-26)
+- [`bin/axum-axa-0-31`](#axum-axa-0-31)
 - [`bin/axum-axa-0-7`](#axum-axa-0-7)
 - [`bin/axum-axa-0-8`](#axum-axa-0-8)
 - [`bin/axum-axa-0-9`](#axum-axa-0-9)
@@ -477,6 +478,34 @@ Usage:
   bin/axum-axa-0-26 --all --no-lock    # leave Cargo.lock to `cargo update`
   bin/axum-axa-0-26 --root DIR <slug>  # a copy of forms/ at DIR
   bin/axum-axa-0-26 --check --all      # CI drift check (non-zero on drift)
+```
+
+<h2 id="axum-axa-0-31"><code>bin/axum-axa-0-31</code></h2>
+
+```text
+bin/axum-axa-0-31 — move each form's `back-end-with-axum/` from axa 0.27 to 0.31.
+
+What it changes in a crate:
+
+  Cargo.toml    axa 0.31 and axa-test 0.22
+  Cargo.lock    axa 0.31 and axa-test 0.22, by `cargo update -p axa -p axa-test`, so only
+                axa's own crates and what they need move; unless --no-lock
+
+The 0.28-0.31 upgrade guides need only the versions for these crates: none uses
+`axa_web_session`, `maud`, SeaORM (`axa::schema`), `Outbox`, or asserts HTTP `408` on a
+write timeout (0.29 moved write timeouts to `504`). Minimum Rust is 1.99 since axa 0.30,
+matching this repository's N-2 MSRV (`spec/rust-msrv-n-minus-2/`, `bin/axum-msrv-set`).
+
+The lock step sets CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow for that `cargo update`
+only, skipping the minimum publish-age cooldown.
+
+Usage:
+  bin/axum-axa-0-31 <slug>...          # named forms
+  bin/axum-axa-0-31 --all              # every form's Axum crate
+  bin/axum-axa-0-31 --all --no-lock    # leave Cargo.lock to `cargo update`
+  bin/axum-axa-0-31 --jobs N --all     # parallel lock updates (default 8)
+  bin/axum-axa-0-31 --root DIR <slug>  # a copy of forms/ at DIR
+  bin/axum-axa-0-31 --check --all      # CI drift check (non-zero on drift)
 ```
 
 <h2 id="axum-axa-0-7"><code>bin/axum-axa-0-7</code></h2>
@@ -1435,7 +1464,7 @@ database named after its `defaults()` database plus `_transcript`.
 ```text
 bin/generate-axum-deny-config.py — Write forms/<slug>/back-end-with-axum/deny.toml.
 
-Every Axum crate shares the same `axa` 0.26 dependency pin and
+Every Axum crate shares the same `axa` 0.31 dependency pin and
 therefore (near enough) the same dependency graph, so one canonical
 cargo-deny policy — advisories/licenses/bans/sources — applies to all of
 them verbatim. This script writes that byte-identical policy into every

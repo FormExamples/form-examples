@@ -17,9 +17,9 @@ Slug: back-end-with-axum
 
 | Component | Version | Purpose |
 | --- | --- | --- |
-| [Rust](https://rust-lang.org/) | 1.98+ | Systems programming language |
+| [Rust](https://rust-lang.org/) | 1.99+ | Systems programming language |
 | [axum](https://crates.io/crates/axum) | 0.8 | Web application framework |
-| [axa](https://crates.io/crates/axa) | 0.27 | Routes, middleware, errors, configuration, command line, job queue, test helpers |
+| [axa](https://crates.io/crates/axa) | 0.31 | Routes, middleware, errors, configuration, command line, job queue, test helpers |
 | [axa-postgres-sqlx](https://crates.io/crates/axa-postgres-sqlx) | 0.2 | Pooling, migrations, and test resets, as `axa::postgres_sqlx` |
 | [axa-problem](https://crates.io/crates/axa-problem) | 0.2 | RFC 9457 error responses, as `axa::problem` |
 | [sqlx](https://crates.io/crates/sqlx) | 0.9 | Hand-written SQL against PostgreSQL |
@@ -266,6 +266,7 @@ Every crate's `Cargo.lock` is committed, because each is a binary crate. See
 - `bin/axum-axa-0-19 [--check] [--no-lock] [--root <dir>] [--all|<slug>…]` — move from axa 0.16 to 0.19 (0.17 and 0.18 passed through): axa 0.19, axa-test 0.10, and `cargo update -p axa -p axa-test` (with `CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow`, since all were hours old). 0.19 moves the job queues' times from chrono to jiff and drops sqlx's `chrono` feature from axa; no crate passes a time to the queue. See axa's help/upgrading-to-0.17, -0.18 and -0.19
 - `bin/axum-axa-0-20 [--check] [--no-lock] [--root <dir>] [--all|<slug>…]` — move from axa 0.19 to 0.20: axa-test 0.11 and `cargo update -p axa -p axa-test` (with `CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow`, since both were hours old). Zstd is now an opt-in axa `zstd` feature; no crate uses it. See axa's help/upgrading-to-0.20
 - `bin/axum-axa-0-26 [--check] [--no-lock] [--root <dir>] [--all|<slug>…]` — move from axa 0.20 to 0.26 and off `ring`, per `spec/post-quantum-cryptography/`: axa 0.26 with its `post-quantum-cryptography` feature (TLS 1.3 prefers the hybrid `X25519MLKEM768`), axa-test 0.17, and sqlx `tls-rustls-aws-lc-rs` in place of `tls-rustls-ring-webpki`; `cargo update -p axa -p axa-test`. `deny.toml` bans `ring`. The 0.21–0.26 guides need only the versions for these crates; aws-lc-rs needs a C compiler. See axa's help/upgrading-to-0.26 and help/post-quantum-cryptography
+- `bin/axum-axa-0-31 [--check] [--no-lock] [--jobs N] [--root <dir>] [--all|<slug>…]` — move from axa 0.27 to 0.31 (0.28–0.30 passed through): axa 0.31, axa-test 0.22, and `cargo update -p axa -p axa-test` (with `CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow` to skip the publish-age cooldown). Minimum Rust is 1.99 since axa 0.30; see axa's help/upgrading-to-0.28 through -0.31
 - `bin/axum-tests-main [--check] [--all|<slug>…]` — one integration-test binary per crate, for build speed: `tests/mod.rs` becomes `tests/main.rs`, a crate with several top-level `tests/*.rs` gets a `tests/main.rs` declaring each as a module, and `Cargo.toml` gets `autotests = false` and one `[[test]] name = "main"`. Tests that share the database carry `#[serial]`
 - `bin/axum-chrono-to-jiff [--check] [--no-lock] [--all|<slug>…]` — move every crate from chrono to jiff: `jiff` and `jiff-sqlx` in `Cargo.toml` (and no sqlx `chrono` feature), the `support/prelude.rs` aliases, the few direct chrono uses, then `cargo metadata` for the lock. Timestamps serialize with a `Z` suffix rather than `+00:00`. `--check` is the CI drift detector
 - `bin/axum-cursor-pagination [--check] [--root <dir>] [--all|<slug>…]` — page every generated list by signed cursor instead of offset: `cursor_key` and `cursor_page` in `support/`, lists read the URI, models drop their `COUNT(*)`, tests follow `Link`; `--check` also names a hand-written list still paging by offset

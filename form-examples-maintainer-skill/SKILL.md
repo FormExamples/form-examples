@@ -79,7 +79,7 @@ truth) or the generated [`docs/tools.md`](../docs/tools.md). Categories:
   (a new CHECK), then `bin/axum-soft-delete` and
   `bin/openapi/generate-openapi-combined.py <slug>`. Also
   `generate-axum-deny-config.py`, `axum-forbid-unsafe`, `axum-msrv-set`,
-  the axa version moves (`axum-axa-0-7` … `axum-axa-0-26`, the last also
+  the axa version moves (`axum-axa-0-7` … `axum-axa-0-31`, with `axum-axa-0-26` also
   moving every crate off `ring` per `spec/post-quantum-cryptography/`), and
   `axum-tests-main` (one integration-test binary, `tests/main.rs`, per crate).
   `bin/test-crypto-inventory` fails on a cryptographic crate missing from
