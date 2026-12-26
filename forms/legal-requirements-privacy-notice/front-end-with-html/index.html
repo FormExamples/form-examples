@@ -175,6 +175,30 @@
         const today = new Date().toISOString().split('T')[0];
         acknowledgedDate.value = today;
 
+        // Keep what is typed, so that a reload does not lose it.
+        const DRAFT_KEY = 'legal-requirements-privacy-notice.front-end-with-html.v1';
+        try {
+            const draft = JSON.parse(localStorage.getItem(DRAFT_KEY));
+            if (draft) {
+                confirmed.checked = draft.confirmed === true;
+                fullName.value = draft.fullName || '';
+                acknowledgedDate.value = draft.acknowledgedDate || today;
+            }
+        } catch (e) {
+            // Storage is off, or the draft cannot be read: start afresh.
+        }
+        form.addEventListener('input', function() {
+            try {
+                localStorage.setItem(DRAFT_KEY, JSON.stringify({
+                    confirmed: confirmed.checked,
+                    fullName: fullName.value,
+                    acknowledgedDate: acknowledgedDate.value
+                }));
+            } catch (e) {
+                // Storage is off: the form still works.
+            }
+        });
+
         function checkFormValidity() {
             const isValid = confirmed.checked && fullName.value.trim() !== '' && acknowledgedDate.value !== '';
             submitBtn.disabled = !isValid;
@@ -198,6 +222,7 @@
             fullName.value = '';
             acknowledgedDate.value = today;
             submitBtn.disabled = true;
+            try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* storage is off */ }
             confirmationSection.style.display = 'none';
             noticeSection.style.display = 'block';
             window.scrollTo({ top: 0, behavior: 'smooth' });

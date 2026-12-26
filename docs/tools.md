@@ -2,7 +2,7 @@
 
 Auto-generated from each tool's source header by `bin/generate-tools-doc.py` — do not hand-edit. Run the generator after adding or re-documenting a tool.
 
-146 tools.
+147 tools.
 
 - [`bin/axum-api-namespace`](#axum-api-namespace)
 - [`bin/axum-axa-0-10`](#axum-axa-0-10)
@@ -14,6 +14,7 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/axum-axa-0-19`](#axum-axa-0-19)
 - [`bin/axum-axa-0-20`](#axum-axa-0-20)
 - [`bin/axum-axa-0-26`](#axum-axa-0-26)
+- [`bin/axum-axa-0-31`](#axum-axa-0-31)
 - [`bin/axum-axa-0-7`](#axum-axa-0-7)
 - [`bin/axum-axa-0-8`](#axum-axa-0-8)
 - [`bin/axum-axa-0-9`](#axum-axa-0-9)
@@ -477,6 +478,34 @@ Usage:
   bin/axum-axa-0-26 --all --no-lock    # leave Cargo.lock to `cargo update`
   bin/axum-axa-0-26 --root DIR <slug>  # a copy of forms/ at DIR
   bin/axum-axa-0-26 --check --all      # CI drift check (non-zero on drift)
+```
+
+<h2 id="axum-axa-0-31"><code>bin/axum-axa-0-31</code></h2>
+
+```text
+bin/axum-axa-0-31 — move each form's `back-end-with-axum/` from axa 0.27 to 0.31.
+
+What it changes in a crate:
+
+  Cargo.toml    axa 0.31 and axa-test 0.22
+  Cargo.lock    axa 0.31 and axa-test 0.22, by `cargo update -p axa -p axa-test`, so only
+                axa's own crates and what they need move; unless --no-lock
+
+The 0.28-0.31 upgrade guides need only the versions for these crates: none uses
+`axa_web_session`, `maud`, SeaORM (`axa::schema`), `Outbox`, or asserts HTTP `408` on a
+write timeout (0.29 moved write timeouts to `504`). Minimum Rust is 1.99 since axa 0.30,
+matching this repository's N-2 MSRV (`spec/rust-msrv-n-minus-2/`, `bin/axum-msrv-set`).
+
+The lock step sets CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow for that `cargo update`
+only, skipping the minimum publish-age cooldown.
+
+Usage:
+  bin/axum-axa-0-31 <slug>...          # named forms
+  bin/axum-axa-0-31 --all              # every form's Axum crate
+  bin/axum-axa-0-31 --all --no-lock    # leave Cargo.lock to `cargo update`
+  bin/axum-axa-0-31 --jobs N --all     # parallel lock updates (default 8)
+  bin/axum-axa-0-31 --root DIR <slug>  # a copy of forms/ at DIR
+  bin/axum-axa-0-31 --check --all      # CI drift check (non-zero on drift)
 ```
 
 <h2 id="axum-axa-0-7"><code>bin/axum-axa-0-7</code></h2>
@@ -1435,7 +1464,7 @@ database named after its `defaults()` database plus `_transcript`.
 ```text
 bin/generate-axum-deny-config.py — Write forms/<slug>/back-end-with-axum/deny.toml.
 
-Every Axum crate shares the same `axa` 0.26 dependency pin and
+Every Axum crate shares the same `axa` 0.31 dependency pin and
 therefore (near enough) the same dependency graph, so one canonical
 cargo-deny policy — advisories/licenses/bans/sources — applies to all of
 them verbatim. This script writes that byte-identical policy into every
@@ -1823,7 +1852,7 @@ axe-core) against each token's own actual rendered *-bg background:
 
   --color-danger:  #ff627d -> #b24457  (5.44:1 vs white; --color-danger-bg untouched)
   --color-success: #00d390 -> #007e56  (5.10:1 vs white; --color-success-bg frozen to the original #00d390)
-  --color-warning: #fcb700 -> #976d00  (4.66:1 vs white; --color-warning-bg frozen to the original #fcb700)
+  --color-warning: #fcb700 -> #8a6300  (4.66:1 vs white; --color-warning-bg frozen to the original #fcb700)
   --color-info:    #00bafe -> #0078a5  (4.96:1 vs white; no form defines --color-info-bg)
 
 3. Re-running the full sweep after (2) left exactly 1 of 355 forms
@@ -1852,6 +1881,12 @@ axe-core) against each token's own actual rendered *-bg background:
 6. Theme CSS gives `.checkbox-input` and `.radio-input` a fixed box, meant for
    the input. 71 forms have the class on the label too, so its text spilled over
    the next field. Every style.css gets a rule that frees the label.
+
+7. --color-warning was #976d00, which is 4.21:1 on the warning tint. It is now
+   #8a6300 (4.9:1).
+
+8. The small text of a report's banner was see-through (`opacity: 0.8`), which
+   took it under 4.5:1 on the tinted banner. It is now solid.
 
 Usage:
   bin/html-error-message-contrast-fix [--check] [--dry-run]
@@ -3742,9 +3777,10 @@ Usage:
 ```text
 bin/test-e2e — run the Playwright smoke + accessibility sweep over form
  front-ends. The HTML harness drives every form's single-page wizard from a
- static server; the Svelte harness builds and previews each app, several at a
- time, checks its welcome route, then answers every question of the form: each
- answer must stay, come back after a reload, and reach the report.
+ static server and answers every question of each form (each answer must
+ stay, come back after a reload, and reach the report); the Svelte harness
+ builds and previews each app, several at a time, checks its welcome route,
+ then runs the same answer-retention sweep.
 
  Usage:
    bin/test-e2e [--html] [--svelte] [--all | <slug> ...]

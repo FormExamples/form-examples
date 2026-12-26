@@ -1231,6 +1231,7 @@ function validateForm() {
   const required = form.querySelectorAll('input[data-required], select[data-required], textarea[data-required]');
   const seenGroups = new Set();
   required.forEach((input) => {
+    if (!input.getClientRects().length) return; // hidden: it does not apply
     // Radio inputs: validate by group name (once per group).
     if (input.type === 'radio') {
       const group = input.name;

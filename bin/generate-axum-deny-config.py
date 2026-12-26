@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """bin/generate-axum-deny-config.py — Write forms/<slug>/back-end-with-axum/deny.toml.
 
-Every Axum crate shares the same `axa` 0.26 dependency pin and
+Every Axum crate shares the same `axa` 0.31 dependency pin and
 therefore (near enough) the same dependency graph, so one canonical
 cargo-deny policy — advisories/licenses/bans/sources — applies to all of
 them verbatim. This script writes that byte-identical policy into every
@@ -55,14 +55,12 @@ allow = [
     "0BSD",
     "Apache-2.0",
     "Apache-2.0 WITH LLVM-exception",
-    "BSD-2-Clause",
     "BSD-3-Clause",
     "BSL-1.0",
     "CC0-1.0",
     "CDLA-Permissive-2.0",
     "ISC",
     "MIT",
-    "MPL-2.0",
     "Unicode-3.0",
     "Unlicense",
     "Zlib",

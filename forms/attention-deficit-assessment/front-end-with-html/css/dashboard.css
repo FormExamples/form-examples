@@ -425,5 +425,5 @@ main {
 .clinical-use-notice {
   padding: 0.625rem 1rem; font-size: 0.875rem; line-height: 1.4; text-align: center;
   color: var(--color-text, #1f2937); background: var(--color-surface, #ffffff);
-  border-bottom: 3px solid var(--color-warning, #976d00);
+  border-bottom: 3px solid var(--color-warning, #8a6300);
 }

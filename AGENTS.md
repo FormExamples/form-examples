@@ -33,7 +33,7 @@ schema changes. See `spec.md` §10 for the spec-driven workflow.
 - `bin/test-sql-apply [<slug>…]` — apply every form's numbered SQL migrations in order to a fresh scratch Postgres database; the executable gate for `sql/` correctness
 - `bin/test-examples-conformance [<slug>…]` — check each form's `examples/assessment.json` against its `sql/` schema (every key names a real table/column; catches drift after a schema change)
 - `bin/test-vendored-uniformity [--verbose]` — verify the vendored theme catalogues (both stacks) are byte-identical across every form. No Lily Svelte component is vendored any more: they are pnpm dependencies. Runs in CI without the Lily checkout; `bin/svelte-theme-css-sync` and `bin/html-theme-locale-select-refactor` check that the themes are current
-- `bin/test-e2e [--html] [--svelte] [--all|<slug>…]` — Playwright smoke + axe-core accessibility sweep over form front-ends; `--svelte` also answers every question of each form and checks that the answers stay, come back after a reload, and reach the report
+- `bin/test-e2e [--html] [--svelte] [--all|<slug>…]` — Playwright smoke + axe-core accessibility sweep over form front-ends; both `--html` and `--svelte` also answer every question of each form and check that the answers stay, come back after a reload, and reach the report
 - `bin/test-tools` — smoke-test every Lily-system tool's `--check` / `--counts` / `--help` modes
 - `bin/test-personas [<slug>…] [--update] [--verbose]` — verify each form's hand-authored `examples/personas.json` (a realistic filled state + the engine's exact expected grade) against its actual scoring engine; `--update` (re)computes `expected`; `--verbose` lists every persona, and the summary counts both forms and personas. Split engines (a separate flag detector that `form-app.js` composes at render time) have their flags pinned too, via `flagsHint` + `flagsArgs` (the detector's exact call contract, copied from `form-app.js` — detectors variously take `(state)`, `(state, grade)`, or specific grade fields, so the contract must be spelled out or the pinned flags would silently differ from the UI). The wall clock is frozen while grading (`clock`, default `2026-09-03T12:00:00Z`) so review-date / expiry / certification flags never rot. Richer regression oracle than the type-defaulted `examples/assessment.json` fixture — several persona sets have found real, verified gaps between a form's documented behavior and what its engine actually does
 - `bin/test-engine-parity [--generated N] [--verbose] [--update-baseline] [<slug>…]` — grade every persona, the blank form and generated answers with both the HTML and the Svelte engine and fail if scores, bands, rules or flags differ; exceptions in `etc/engine-parity-baseline.tsv` may only shrink; per [`spec/scoring-engine-parity/`](spec/scoring-engine-parity/)
@@ -299,6 +299,7 @@ bin/axum-axa-0-14 --check --all    # axa 0.14 or later, and axa-test 0.5, in Car
 # bin/axum-axa-0-19 --check --all   # one-shot, superseded by axum-axa-0-20 — expects axa 0.19; do not run as a CI gate
 # bin/axum-axa-0-20 --check --all   # one-shot, superseded by axum-axa-0-26 — expects axa 0.20; do not run as a CI gate
 bin/axum-axa-0-26 --check --all    # axa 0.26 (post-quantum-cryptography), axa-test 0.17, sqlx tls-rustls-aws-lc-rs: no ring, per spec/post-quantum-cryptography/
+bin/axum-axa-0-31 --check --all    # axa 0.31 or later, and axa-test 0.22, in Cargo.toml and Cargo.lock
 bin/test-crypto-inventory          # every crypto crate in an Axum Cargo.lock is in docs/post-quantum-cryptography.md's inventory
 bin/axum-chrono-to-jiff --check --all # no chrono in any crate; jiff + jiff-sqlx in Cargo.toml, the prelude aliases and Cargo.lock
 bin/axum-cursor-pagination --check --all # every list pages by signed cursor, with no total
@@ -311,7 +312,7 @@ bin/axum-entity-routes --check --all # every SQL table reachable over HTTP
 bin/axum-sql-columns --check --all   # every sql/ column in its crate, under its sql/ name
 bin/axum-soft-delete --check --all # DELETE marks and cascades; reads and updates skip deleted rows
 bin/axum-tests-main --check --all    # one integration-test binary per crate: tests/main.rs, autotests = false
-bin/axum-msrv-set --msrv 1.98 --check --all # Rust MSRV (rust-version) drift detector, per spec/rust-msrv-n-minus-2/
+bin/axum-msrv-set --msrv 1.99 --check --all # Rust MSRV (rust-version) drift detector, per spec/rust-msrv-n-minus-2/
 bin/axum-mutants-profile --check --all # every crate has the [profile.mutants] cargo-mutants builds with, and the lighter [profile.dev]
 bin/generate-forms-tsv.py --check     # forms.tsv drift detector
 bin/generate-tools-doc.py --check     # docs/tools.md drift detector

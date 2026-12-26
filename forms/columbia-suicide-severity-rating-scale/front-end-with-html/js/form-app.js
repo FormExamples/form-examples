@@ -1054,6 +1054,7 @@ function validateForm() {
   const required = form.querySelectorAll('input[data-required], select[data-required], textarea[data-required]');
   const seen = new Set();
   required.forEach((input) => {
+    if (!input.getClientRects().length) return; // hidden: it does not apply
     let id = input.id;
     if (input.type === 'radio') id = input.name;
     if (seen.has(id)) return;

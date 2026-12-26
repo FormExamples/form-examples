@@ -582,6 +582,7 @@
 
   function renderAll() {
     var sections = document.getElementById('form-sections');
+    var focused = sections.contains(document.activeElement) ? document.activeElement.id : '';
     sections.innerHTML = '';
     for (var i = 0; i < STEPS.length; i++) {
       var s = STEPS[i];
@@ -589,6 +590,7 @@
       card.appendChild(STEP_RENDERERS[s.slug]());
       sections.appendChild(card);
     }
+    if (focused && document.getElementById(focused)) document.getElementById(focused).focus();
     updateProgress();
   }
 
@@ -644,7 +646,7 @@
     var errors = [];
     var form = document.getElementById('adr-form');
     if (!form) return errors;
-    var required = form.querySelectorAll('[data-required]');
+    var required = form.querySelectorAll('input[data-required], select[data-required], textarea[data-required]');
     var seen = {};
     for (var i = 0; i < required.length; i++) {
       var input = required[i];

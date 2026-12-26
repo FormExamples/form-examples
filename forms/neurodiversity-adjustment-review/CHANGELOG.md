@@ -34,6 +34,11 @@ file only records changes scoped to the **Neurodiversity Adjustment Review** for
 - _Pending — record fixes affecting PHI handling, audit logging, or access
   control._
 
+## [0.1.1] - 2026-12-26
+
+### Changed
+- Upgraded the Axum back-end crate to `axa 0.31` (`axa-test 0.22`) and MSRV `1.99`.
+
 ## Versioning policy
 
 - **MAJOR** — incompatible schema or scoring change (renamed columns,

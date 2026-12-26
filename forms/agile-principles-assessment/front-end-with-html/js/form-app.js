@@ -283,6 +283,7 @@ import { PRINCIPLES } from './principles.js';
     PRINCIPLES.forEach(function (p, i) {
       const input = el('input', {
         type: 'number', class: 'number-input', min: '0.5', max: '2.0', step: '0.1', id: 'weight-' + p.number,
+        'aria-label': 'Weight of principle ' + p.number + ', ' + p.shortTitle,
       });
       input.value = String(state.responses[i].weight);
       input.addEventListener('input', function (ev) {

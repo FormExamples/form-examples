@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""bin/axum-axa-0-31 — move each form's `back-end-with-axum/` from axa 0.27 to 0.31.
+
+What it changes in a crate:
+
+  Cargo.toml    axa 0.31 and axa-test 0.22
+  Cargo.lock    axa 0.31 and axa-test 0.22, by `cargo update -p axa -p axa-test`, so only
+                axa's own crates and what they need move; unless --no-lock
+
+The 0.28-0.31 upgrade guides need only the versions for these crates: none uses
+`axa_web_session`, `maud`, SeaORM (`axa::schema`), `Outbox`, or asserts HTTP `408` on a
+write timeout (0.29 moved write timeouts to `504`). Minimum Rust is 1.99 since axa 0.30,
+matching this repository's N-2 MSRV (`spec/rust-msrv-n-minus-2/`, `bin/axum-msrv-set`).
+
+The lock step sets CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow for that `cargo update`
+only, skipping the minimum publish-age cooldown.
+
+Usage:
+  bin/axum-axa-0-31 <slug>...          # named forms
+  bin/axum-axa-0-31 --all              # every form's Axum crate
+  bin/axum-axa-0-31 --all --no-lock    # leave Cargo.lock to `cargo update`
+  bin/axum-axa-0-31 --jobs N --all     # parallel lock updates (default 8)
+  bin/axum-axa-0-31 --root DIR <slug>  # a copy of forms/ at DIR
+  bin/axum-axa-0-31 --check --all      # CI drift check (non-zero on drift)
+"""
+
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import glob
+import os
+import re
+import subprocess
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FEATURES = 'features = ["cursor-pagination", "post-quantum-cryptography", "postgres-sqlx", "queue", "ratelimit"] }'
+OLD_AXA = f'axa = {{ version = "0.27", {FEATURES}'
+NEW_AXA = f'axa = {{ version = "0.31", {FEATURES}'
+OLD_TEST = 'axa-test = "0.18"\n'
+NEW_TEST = 'axa-test = "0.22"\n'
+# A crate on a later axa and axa-test has moved past this step.
+LATER = (
+    re.compile(
+        r'^axa = \{ version = "(?:0\.(?:3[2-9]|[4-9]\d)|[1-9]\d*(?:\.\d+)*)", '
+        r'features = \["cursor-pagination", "post-quantum-cryptography", "postgres-sqlx", "queue", "ratelimit"\] \}$',
+        re.M,
+    ),
+    re.compile(r'^axa-test = "(?:0\.(?:2[3-9]|[3-9]\d)|[1-9]\d*(?:\.\d+)*)"\n', re.M),
+)
+LOCKED = (
+    re.compile(r'^name = "axa"\nversion = "0\.31\.', re.M),
+    re.compile(r'^name = "axa-test"\nversion = "0\.22\.', re.M),
+)
+
+
+def locked(crate: str) -> bool:
+    """Whether the crate's Cargo.lock has axa 0.31 and axa-test 0.22."""
+    lock = open(f"{crate}/Cargo.lock").read()
+    return all(pattern.search(lock) for pattern in LOCKED)
+
+
+def drift(crate: str) -> str | None:
+    """Why a crate is not on axa 0.31 or later, if it is not."""
+    manifest = open(f"{crate}/Cargo.toml").read()
+    if all(pattern.search(manifest) for pattern in LATER):
+        return None
+    if NEW_AXA not in manifest or NEW_TEST not in manifest:
+        return "Cargo.toml is not on axa 0.31 and axa-test 0.22"
+    if not locked(crate):
+        return "Cargo.lock is not on axa 0.31 and axa-test 0.22"
+    return None
+
+
+def update_lock(crate: str, env: dict[str, str], offline_first: bool) -> str | None:
+    """Update Cargo.lock for one crate; return stderr tail on failure or None on success."""
+    if offline_first:
+        result = subprocess.run(
+            ["cargo", "update", "-q", "--offline", "-p", "axa", "-p", "axa-test"],
+            cwd=crate,
+            capture_output=True,
+            text=True,
+            env=env,
+        )
+        if result.returncode == 0 and locked(crate):
+            return None
+    result = subprocess.run(
+        ["cargo", "update", "-q", "-p", "axa", "-p", "axa-test"],
+        cwd=crate,
+        capture_output=True,
+        text=True,
+        env=env,
+    )
+    if result.returncode == 0 and locked(crate):
+        return None
+    return result.stderr.strip()[-300:] or "lock did not move to axa 0.31 and axa-test 0.22"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("slugs", nargs="*")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--no-lock", action="store_true")
+    parser.add_argument("--jobs", type=int, default=8)
+    parser.add_argument("--root", default=f"{REPO}/forms")
+    args = parser.parse_args()
+    if args.all:
+        crates = sorted(os.path.dirname(c) for c in glob.glob(f"{args.root}/*/back-end-with-axum/Cargo.toml"))
+    elif args.slugs:
+        crates = [f"{args.root}/{slug}/back-end-with-axum" for slug in args.slugs]
+    else:
+        parser.error("name forms, or pass --all")
+    if args.check:
+        bad = [(crate, why) for crate in crates if (why := drift(crate))]
+        for crate, why in bad:
+            print(f"{crate.split('/')[-2]}: {why}")
+        print(f"{len(crates) - len(bad)}/{len(crates)} crates on axa 0.31 or later")
+        return 1 if bad else 0
+    # Check every crate first, so one odd crate leaves the fleet as it was.
+    manifests = {crate: open(f"{crate}/Cargo.toml").read() for crate in crates}
+    odd = [
+        c for c in crates
+        if NEW_AXA not in manifests[c]
+        and not all(pattern.search(manifests[c]) for pattern in LATER)
+        and (manifests[c].count(OLD_AXA) != 1 or manifests[c].count(OLD_TEST) != 1)
+    ]
+    if odd:
+        for crate in odd:
+            print(f"stopped, nothing written: {crate}: expected the axa 0.27 lines once each", file=sys.stderr)
+        return 1
+    moved = 0
+    for crate in crates:
+        if all(pattern.search(manifests[crate]) for pattern in LATER):
+            continue
+        new = manifests[crate].replace(OLD_AXA, NEW_AXA).replace(OLD_TEST, NEW_TEST)
+        if new != manifests[crate]:
+            open(f"{crate}/Cargo.toml", "w").write(new)
+            moved += 1
+    failed = []
+    if not args.no_lock:
+        env = {**os.environ, "CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE": "allow"}
+        todo = [
+            c for c in crates
+            if not all(pattern.search(manifests[c]) for pattern in LATER) and not locked(c)
+        ]
+        if todo:
+            # Update the first crate synchronously so the crates.io index refreshes once.
+            err = update_lock(todo[0], env, offline_first=False)
+            if err is not None:
+                failed.append(todo[0])
+                print(f"{todo[0].split('/')[-2]}: cargo update failed: {err}", file=sys.stderr)
+            if len(todo) > 1:
+                workers = max(1, args.jobs)
+                with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                    futures = {
+                        pool.submit(update_lock, crate, env, True): crate
+                        for crate in todo[1:]
+                    }
+                    for future in concurrent.futures.as_completed(futures):
+                        crate = futures[future]
+                        err = future.result()
+                        if err is not None:
+                            failed.append(crate)
+                            print(f"{crate.split('/')[-2]}: cargo update failed: {err}", file=sys.stderr)
+    print(f"{moved} moved, {len(crates) - moved} already on axa 0.31, {len(failed)} lock failures")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

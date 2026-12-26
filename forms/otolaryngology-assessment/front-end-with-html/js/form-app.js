@@ -1027,9 +1027,10 @@ function validateForm() {
   const errors = [];
   const form = document.getElementById('assessment-form');
   if (!form) return errors;
-  const required = form.querySelectorAll('[data-required]');
+  const required = form.querySelectorAll('input[data-required], select[data-required], textarea[data-required]');
   const seen = new Set();
   required.forEach((input) => {
+    if (!input.getClientRects().length) return; // hidden: it does not apply
     const id = input.id || input.name;
     const groupKey = input.name || id;
     // For radios, only check the group once (use the name).

@@ -145,6 +145,10 @@ function addRow(tableId) {
 	tr.innerHTML = rowTemplates[tableId]();
 	table.tBodies[0].appendChild(tr);
 	renumber(table);
+	// Each control is named by the heading of its column.
+	for (const control of tr.querySelectorAll('input, select, textarea')) {
+		control.setAttribute('aria-label', table.tHead.rows[0].cells[control.closest('td').cellIndex].textContent);
+	}
 }
 
 function removeRow(tr) {

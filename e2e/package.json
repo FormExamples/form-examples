@@ -9,7 +9,7 @@
   "description": "Shared Playwright end-to-end + accessibility harness for every form's front-end.",
   "scripts": {
     "test": "playwright test",
-    "test:html": "playwright test html-smoke",
+    "test:html": "playwright test html-smoke dashboard-export html-answers",
     "test:svelte": "node svelte-sweep.mjs",
     "report": "playwright show-report"
   },

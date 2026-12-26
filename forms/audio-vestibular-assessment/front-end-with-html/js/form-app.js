@@ -37,8 +37,8 @@ function mergeIntoFresh(fresh, parsed) {
     if (parsed[key] === undefined || parsed[key] === null) continue;
     const fv = fresh[key];
     const pv = parsed[key];
-    if (Array.isArray(fv) || typeof fv !== 'object') {
-      // primitive / array - take parsed value directly
+    if (fv === null || Array.isArray(fv) || typeof fv !== 'object') {
+      // unanswered number, primitive or array - take parsed value directly
       fresh[key] = pv;
     } else {
       // nested object - recurse
@@ -1351,9 +1351,10 @@ function validateForm() {
   const errors = [];
   const form = document.getElementById('assessment-form');
   if (!form) return errors;
-  const required = form.querySelectorAll('[data-required]');
+  const required = form.querySelectorAll('input[data-required], select[data-required], textarea[data-required]');
   const seen = new Set();
   required.forEach((input) => {
+    if (!input.getClientRects().length) return; // hidden: it does not apply
     let id = input.id;
     if (input.type === 'radio') id = input.name;
     if (seen.has(id)) return;

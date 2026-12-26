@@ -1,3 +1,4 @@
+import { drawSections } from './draw-sections.js';
 import { validateB1 } from './b1-validator.js';
 import { detectFlaggedIssues } from './flagged-issues.js';
 import { emptyAssessment, epilepsyDeclarationRequired, hasText, isYesNoAnswered, priorityLabel, sectionLabel } from './types.js';
@@ -123,7 +124,7 @@ window.__FORM_STATE__ = {
     const out = document.getElementById('report');
     if (out) out.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
     renderErrorSummary([]);
-    renderForm();
+    renderForm(true);
     updateProgress();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -1294,7 +1295,8 @@ function setFieldError(id, message) {
 function validateForm() {
   const errors = [];
   // Find all currently rendered fields with data-required and check for value
-  document.querySelectorAll('[data-required]').forEach((el) => {
+  document.querySelectorAll('input[data-required], select[data-required], textarea[data-required]').forEach((el) => {
+    if (!el.getClientRects().length) return; // hidden: it does not apply
     // Only consider inputs/selects/textarea (not labels)
     const tag = (el.tagName || '').toLowerCase();
     if (tag !== 'input' && tag !== 'select' && tag !== 'textarea') return;
@@ -1453,7 +1455,7 @@ function startOver() {
   const out = document.getElementById('report');
   if (out) out.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
   renderErrorSummary([]);
-  renderForm();
+  renderForm(true);
   updateProgress();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -1469,13 +1471,10 @@ const RENDERERS = [
   renderStep13
 ];
 
-function renderForm() {
+/** Draws the sections; `fresh` replaces them all, as when the answers are cleared or imported. */
+function renderForm(fresh = false) {
   const host = document.getElementById('form-sections');
-  if (!host) return;
-  const scrollY = window.scrollY;
-  host.innerHTML = '';
-  for (const r of RENDERERS) host.appendChild(r());
-  window.scrollTo({ top: scrollY });
+  if (host) drawSections(host, RENDERERS.map((draw) => draw()), fresh);
 }
 
 function init() {

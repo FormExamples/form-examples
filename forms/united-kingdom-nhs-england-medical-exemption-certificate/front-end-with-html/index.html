@@ -108,10 +108,10 @@
         id="progress"
         class="progress"
         max="100"
-        value="10"
+        value="0"
         aria-label="Form completion"
       ></progress>
-      <p id="progress-text" class="subtitle" aria-live="polite">Step 1 of 10</p>
+      <p id="progress-text" class="subtitle" aria-live="polite"></p>
 
       <ol
         id="step-list"
@@ -185,7 +185,7 @@
       </fieldset>
 
       <!-- STEP 2 — Patient identification -->
-      <fieldset class="step fieldset" data-step="2" id="step-2" hidden>
+      <fieldset class="step fieldset" data-step="2" id="step-2">
         <legend class="fieldset-legend"><h2 class="section-title">Step 2 of 10 — Patient identification</h2></legend>
         <p class="muted">Patient demographic details as they will appear on the certificate.</p>
         <div class="grid">
@@ -218,7 +218,7 @@
       </fieldset>
 
       <!-- STEP 3 — Existing exemption check -->
-      <fieldset class="step fieldset" data-step="3" id="step-3" hidden>
+      <fieldset class="step fieldset" data-step="3" id="step-3">
         <legend class="fieldset-legend"><h2 class="section-title">Step 3 of 10 — Existing exemption check</h2></legend>
         <p class="muted">Is the patient renewing or replacing an existing certificate?</p>
         <div class="grid">
@@ -235,7 +235,7 @@
       </fieldset>
 
       <!-- STEP 4 — Age-based exclusion check -->
-      <fieldset class="step fieldset" data-step="4" id="step-4" hidden>
+      <fieldset class="step fieldset" data-step="4" id="step-4">
         <legend class="fieldset-legend"><h2 class="section-title">Step 4 of 10 — Age-based exclusion check</h2></legend>
         <p class="muted">Patients aged under 16, 16-18 in full-time education, or 60+ are automatically entitled to free prescriptions on age grounds — no FP92A required.</p>
         <div class="grid">
@@ -252,7 +252,7 @@
       </fieldset>
 
       <!-- STEP 5 — Pregnancy / maternity check -->
-      <fieldset class="step fieldset" data-step="5" id="step-5" hidden>
+      <fieldset class="step fieldset" data-step="5" id="step-5">
         <legend class="fieldset-legend"><h2 class="section-title">Step 5 of 10 — Pregnancy / maternity check</h2></legend>
         <p class="muted">Pregnant patients (or those within 12 months of giving birth) qualify for the <strong>FW8</strong> maternity exemption instead of FP92A.</p>
         <div class="grid">
@@ -269,7 +269,7 @@
       </fieldset>
 
       <!-- STEP 6 — Qualifying condition selection -->
-      <fieldset class="step fieldset" data-step="6" id="step-6" hidden>
+      <fieldset class="step fieldset" data-step="6" id="step-6">
         <legend class="fieldset-legend"><h2 class="section-title">Step 6 of 10 — Qualifying condition selection</h2></legend>
         <p class="muted">Select every NHSBSA-recognised qualifying condition that applies.</p>
         <div class="checkbox-group conditions" role="group" aria-label="Closed list of eligible conditions">
@@ -287,7 +287,7 @@
       </fieldset>
 
       <!-- STEP 7 — Qualifying condition detail -->
-      <fieldset class="step fieldset" data-step="7" id="step-7" hidden>
+      <fieldset class="step fieldset" data-step="7" id="step-7">
         <legend class="fieldset-legend"><h2 class="section-title">Step 7 of 10 — Qualifying condition detail</h2></legend>
         <p class="muted">Diagnosis date, codes, and treatment regimen for each selected condition.</p>
         <div class="grid">
@@ -349,7 +349,7 @@
       </fieldset>
 
       <!-- STEP 8 — Disability / appliance attestation -->
-      <fieldset class="step fieldset" data-step="8" id="step-8" hidden>
+      <fieldset class="step fieldset" data-step="8" id="step-8">
         <legend class="fieldset-legend"><h2 class="section-title">Step 8 of 10 — Disability / appliance attestation</h2></legend>
         <p class="muted">Required only when a fistula or continuing physical disability is selected.</p>
         <div class="grid">
@@ -394,7 +394,7 @@
       </fieldset>
 
       <!-- STEP 9 — Practitioner declaration -->
-      <fieldset class="step fieldset" data-step="9" id="step-9" hidden>
+      <fieldset class="step fieldset" data-step="9" id="step-9">
         <legend class="fieldset-legend"><h2 class="section-title">Step 9 of 10 — Practitioner declaration</h2></legend>
         <p class="muted">Confirm access to the patient's medical records and sign the declaration.</p>
         <label class="label full">Declaration<textarea name="practitionerDeclaration" class="text-area-input" rows="3">I confirm that I am a registered practitioner with access to the patient's medical records and that the qualifying condition(s) indicated above are clinically supported.</textarea></label>
@@ -418,29 +418,19 @@
       </fieldset>
 
       <!-- STEP 10 — Summary -->
-      <fieldset class="step fieldset" data-step="10" id="step-10" hidden>
+      <fieldset class="step fieldset" data-step="10" id="step-10">
         <legend class="fieldset-legend"><h2 class="section-title">Step 10 of 10 — Summary, eligibility result &amp; sign-off</h2></legend>
         <p class="muted">Review the computed outcome below, then print, sign in ink, and post the FP92A to NHSBSA Bridge House.</p>
-        <div id="summary" class="summary" aria-live="polite"></div>
+        <div id="summary" class="summary" aria-live="polite">
+          <p class="empty-message">Choose “Compute eligibility” to see the outcome.</p>
+        </div>
       </fieldset>
 
       <div class="button-group">
-        <button type="button" id="prev-btn" class="button" data-variant="secondary">Previous</button>
-        <button type="button" id="next-btn" class="button" data-variant="primary">Next</button>
-        <button type="button" id="submit-btn" class="button" data-variant="primary" hidden>Compute eligibility</button>
+        <button type="button" id="submit-btn" class="button" data-variant="primary">Compute eligibility</button>
         <button type="button" id="reset-btn" class="button" data-variant="secondary">Reset</button>
       </div>
     </form>
-
-    <section
-      id="report"
-      class="panel"
-      role="region"
-      aria-live="polite"
-      aria-label="Validation report"
-    >
-      <p class="empty-message">The eligibility outcome will appear at Step 10.</p>
-    </section>
 
   </main>
 

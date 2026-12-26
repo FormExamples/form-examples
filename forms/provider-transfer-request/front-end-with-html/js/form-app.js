@@ -1,3 +1,4 @@
+import { drawSections } from './draw-sections.js';
 import { detectFlaggedIssues } from './flagged-issues.js';
 import { validateTransfer } from './transfer-validator.js';
 import { completenessLabel, emptyAssessment, hasNumber, hasText, priorityLabel, sectionLabel } from './types.js';
@@ -123,7 +124,7 @@ window.__FORM_STATE__ = {
     const out = document.getElementById('report');
     if (out) out.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
     renderErrorSummary([]);
-    renderForm();
+    renderForm(true);
     updateProgress();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -1160,9 +1161,10 @@ function validateForm() {
 
   // Track each radiogroup only once (use the fieldset id stem).
   const seenGroups = new Set();
-  const required = form.querySelectorAll('[data-required]');
+  const required = form.querySelectorAll('input[data-required], select[data-required], textarea[data-required]');
 
   required.forEach((input) => {
+    if (!input.getClientRects().length) return; // hidden: it does not apply
     if (input.type === 'radio') {
       const groupName = input.name;
       if (seenGroups.has(groupName)) return;
@@ -1338,7 +1340,7 @@ function startOver() {
   const out = document.getElementById('report');
   if (out) out.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
   renderErrorSummary([]);
-  renderForm();
+  renderForm(true);
   updateProgress();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -1347,14 +1349,10 @@ function startOver() {
 // Bootstrap
 // ----------------------------------------------------------------------
 
-function renderForm() {
+/** Draws the sections; `fresh` replaces them all, as when the answers are cleared or imported. */
+function renderForm(fresh = false) {
   const host = document.getElementById('form-sections');
-  if (!host) return;
-  // Preserve scroll position across re-renders.
-  const scrollY = window.scrollY;
-  host.innerHTML = '';
-  for (const r of STEP_RENDERERS) host.appendChild(r());
-  window.scrollTo({ top: scrollY });
+  if (host) drawSections(host, STEP_RENDERERS.map((draw) => draw()), fresh);
 }
 
 function init() {

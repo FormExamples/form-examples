@@ -239,6 +239,9 @@ jobs:
       - name: Every Axum crate is on axa 0.26, on aws-lc-rs with no ring
         run: bin/axum-axa-0-26 --check --all
 
+      - name: Every Axum crate is on axa 0.31
+        run: bin/axum-axa-0-31 --check --all
+
       - name: Every cryptographic crate in an Axum lock is inventoried
         run: bin/test-crypto-inventory
 
@@ -362,7 +365,7 @@ jobs:
           bin/axum-cursor-pagination --check --all
           bin/axum-sql-columns --check --all
           bin/axum-sql-constraints --check --all
-          bin/axum-msrv-set --msrv 1.98 --check --all
+          bin/axum-msrv-set --msrv 1.99 --check --all
           bin/axum-mutants-profile --check --all
           GATES
           exit $failed
@@ -611,7 +614,7 @@ jobs:
   # test): the MSRV question is "does this compile", which the spec says is
   # sufficient and fast.
   msrv:
-    name: MSRV 1.98 (shard ${{ matrix.shard }}/8)
+    name: MSRV 1.99 (shard ${{ matrix.shard }}/8)
     runs-on: ubuntu-latest
     if: github.event_name != 'schedule' || github.event.schedule != '17 5 * * 1'
     needs: [changes]
@@ -621,7 +624,7 @@ jobs:
         shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: dtolnay/rust-toolchain@7b25afce168f9439cf99dd4cfba0408820bf4d63 # 1.98
+      - uses: dtolnay/rust-toolchain@d7828c2ed39c218db364800868e9ed9d0a58324c # 1.99
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           shared-key: msrv-shard-${{ matrix.shard }}
@@ -632,7 +635,7 @@ jobs:
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
             /opt/hostedtoolcache/CodeQL "$AGENT_TOOLSDIRECTORY" || true
-      - name: cargo +1.98 check --all-targets --workspace, each crate in this shard
+      - name: cargo +1.99 check --all-targets --workspace, each crate in this shard
         run: |
           fail=0
           CHANGED="${{ needs.changes.outputs.forms }}"

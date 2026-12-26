@@ -114,6 +114,7 @@
     enter real patient or personal data.
   </aside>
 
+  <main>
   <section class="panel preview" aria-live="polite" role="region" aria-label="Score preview">
     <div class="preview-row">
       <strong>Total</strong>
@@ -258,6 +259,7 @@
       <button type="button" id="reset-btn" class="button" data-variant="secondary">Reset</button>
     </div>
   </form>
+  </main>
 
   <script type="module">
     import { ITEMS, MANIFESTO_KEYS, PRINCIPLE_KEYS, emptyScorecard, gradeScorecard } from './js/engine.js';
@@ -344,6 +346,28 @@
       }
     }
 
+    // Keep what is typed, so that a reload does not lose it.
+    const DRAFT_KEY = 'agile-consulting-scorecard-for-hiring-help.front-end-with-html.v1';
+    const controls = () => [...document.querySelectorAll('#scorecard-form :is(input, select, textarea)')];
+    const isTicked = (el) => el.type === 'radio' || el.type === 'checkbox';
+    function saveDraft() {
+      try {
+        const draft = controls().filter((el) => !isTicked(el) || el.checked).map((el) => [el.name || el.id, el.value]);
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(Object.fromEntries(draft)));
+      } catch { /* storage is off: the form still works */ }
+    }
+    function restoreDraft() {
+      try {
+        const draft = JSON.parse(localStorage.getItem(DRAFT_KEY)) ?? {};
+        for (const el of controls()) {
+          const value = draft[el.name || el.id];
+          if (value === undefined) continue;
+          if (isTicked(el)) el.checked = el.value === value;
+          else el.value = value;
+        }
+      } catch { /* storage is off, or the draft cannot be read: start afresh */ }
+    }
+
     function exportJson() {
       const data = readScorecard();
       data.assessment.status = 'submitted';
@@ -360,8 +384,10 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       renderItems();
-      document.getElementById('scorecard-form').addEventListener('change', recompute);
-      document.getElementById('scorecard-form').addEventListener('input', recompute);
+      restoreDraft();
+      for (const type of ['input', 'change']) {
+        document.getElementById('scorecard-form').addEventListener(type, () => { saveDraft(); recompute(); });
+      }
       document.getElementById('export-btn').addEventListener('click', exportJson);
       document.getElementById('reset-btn').addEventListener('click', () => {
         document.getElementById('scorecard-form').reset();
@@ -369,6 +395,7 @@
           const r = document.querySelector(`input[name="${item.key}-done"][value=""]`);
           if (r) r.checked = true;
         }
+        try { localStorage.removeItem(DRAFT_KEY); } catch { /* storage is off */ }
         recompute();
       });
       recompute();

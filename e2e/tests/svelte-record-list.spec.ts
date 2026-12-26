@@ -26,6 +26,9 @@ test('a record is added, checked, changed and removed', async ({ page }) => {
   await expect(dialog.getByText('Enter the allergen')).toBeVisible();
   await expect(allergen).toBeFocused();
 
+  await dialog.evaluate((d) =>
+    Promise.all(d.getAnimations({ subtree: true }).map((a) => a.finished.catch(() => {}))),
+  );
   const axe = await new AxeBuilder({ page }).include('dialog[open]').analyze();
   expect(axe.violations.map((v) => v.id)).toEqual([]);
 

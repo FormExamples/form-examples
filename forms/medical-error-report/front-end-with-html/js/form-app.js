@@ -1146,7 +1146,7 @@ function validateForm() {
   const errors = [];
   const form = document.getElementById('assessment-form');
   if (!form) return errors;
-  const required = form.querySelectorAll('[data-required]');
+  const required = form.querySelectorAll('input[data-required], select[data-required], textarea[data-required]');
   required.forEach((input) => {
     // Skip required inputs that are inside a hidden conditional host.
     const hostHidden =

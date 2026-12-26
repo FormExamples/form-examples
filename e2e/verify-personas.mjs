@@ -143,7 +143,8 @@ const FILL_REQUIRED_FIELDS = () => {
     el.dispatchEvent(new Event('input', { bubbles: true }));
     el.dispatchEvent(new Event('change', { bubbles: true }));
   }
-  document.querySelectorAll('[data-required]').forEach((el) => {
+  document.querySelectorAll('input[data-required], select[data-required], textarea[data-required]').forEach((el) => {
+    if (!el.getClientRects().length) return;
     const tag = el.tagName.toLowerCase();
     const type = (el.getAttribute('type') || '').toLowerCase();
     if (tag === 'select') {
@@ -190,6 +191,7 @@ const FILL_REQUIRED_FIELDS = () => {
   // inputs), and validity is "at least one radio in this group is
   // checked" rather than a single element's own value.
   document.querySelectorAll('[data-required-group], [data-required-radio]').forEach((group) => {
+    if (!group.getClientRects().length) return;
     const radios = group.querySelectorAll('input[type="radio"]');
     if (radios.length > 0 && !group.querySelector('input[type="radio"]:checked')) {
       radios[0].checked = true;

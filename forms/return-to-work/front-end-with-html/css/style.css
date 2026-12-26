@@ -18,7 +18,7 @@
   /* Darkened from the raw Lily token (#00d390, 1.96:1 vs white) to clear WCAG AA 4.5:1 where this repo uses it as text — see CHANGELOG.md. */
   --color-success: #007e56;
   /* Darkened from the raw Lily token (#fcb700, 1.76:1 vs white) to clear WCAG AA 4.5:1 where this repo uses it as text — see CHANGELOG.md. */
-  --color-warning: #976d00;
+  --color-warning: #8a6300;
   /* Darkened from the raw Lily token (#00bafe, 2.22:1 vs white) to clear WCAG AA 4.5:1 where this repo uses it as text — see CHANGELOG.md. */
   --color-info: #0078a5;
   --color-primary-dark: #1d4ed8;
@@ -620,8 +620,8 @@ main {
   margin: 0.5rem 0 0;
 }
 .fitness-headline { font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
-.fitness-override { font-size: 0.875rem; opacity: 0.9; }
-.fitness-timestamp { font-size: 0.8125rem; opacity: 0.75; }
+.fitness-override { font-size: 0.875rem; }
+.fitness-timestamp { font-size: 0.8125rem; }
 
 .fitness-fit        { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
 .fitness-may-be-fit { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
@@ -877,7 +877,7 @@ table.subscales tbody th { font-weight: 500; white-space: nowrap; font-family: u
 .clinical-use-notice {
   padding: 0.625rem 1rem; font-size: 0.875rem; line-height: 1.4; text-align: center;
   color: var(--color-text, #1f2937); background: var(--color-surface, #ffffff);
-  border-bottom: 3px solid var(--color-warning, #976d00);
+  border-bottom: 3px solid var(--color-warning, #8a6300);
 }
 
 /* The theme sets display on alerts and fields, which would show the hidden ones. */

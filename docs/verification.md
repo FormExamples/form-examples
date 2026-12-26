@@ -34,9 +34,9 @@ page lists each gate, what it proves, and how it runs in CI
 | FHIR validity | official HL7 `validator_cli.jar` (CI) | Generated `fhir/r5/*.json` and example Bundles are valid FHIR R5. |
 | XML validity | `xmllint --valid` (CI) | Generated `xml/*.xml` validate against their DTDs. |
 | Rust | `cargo check` + `cargo clippy -D warnings` + `cargo deny --all-features check` + `cargo test` (CI, 8 shards) | Every Axum crate compiles, is lint-clean, clears the supply-chain policy, and its model/request tests pass against Postgres. |
-| Rust MSRV | `cargo +1.98 check --all-targets --workspace` (CI, 8 shards) | Every crate compiles on the pinned MSRV (current stable minus two minor versions), not just on the toolchain default. |
+| Rust MSRV | `cargo +1.99 check --all-targets --workspace` (CI, 8 shards) | Every crate compiles on the pinned MSRV (current stable minus two minor versions), not just on the toolchain default. |
 | Svelte | `pnpm run check` + `pnpm run build` + `vitest run` (CI, 8 shards) | Every SvelteKit front-end type-checks, builds (catches a client-only dependency rendered on the server), and its engine tests pass. Each front-end is its own pnpm project (`pnpm-lock.yaml`); `pnpm install --frozen-lockfile` has no lockfile to install from and fails immediately. |
-| E2E + a11y | `bin/test-e2e --html` (nightly + changed-forms) | Every HTML front-end loads with no uncaught JS error and no serious/critical axe-core accessibility violation. |
+| E2E + a11y | `bin/test-e2e --html` (nightly + changed-forms) | Every HTML front-end loads with no uncaught JS error, no serious/critical axe-core accessibility violation, and answers every question (checking that answers stay, come back after a reload, and reach the report). |
 | Svelte answers | `bin/test-e2e --svelte` (nightly + changed-forms, 4 shards) | In a browser, every question of every Svelte form takes an answer, shows it, and still has it after a reload; submitting opens the report; "Start over" works; and no page raises an error, prints "NaN", or has a serious axe-core fault. |
 | Supply-chain advisories | `cargo deny advisories` (weekly, CI) | Every crate's lockfile is re-checked against newly published security advisories between pushes. |
 
@@ -49,7 +49,7 @@ page lists each gate, what it proves, and how it runs in CI
 - **fhir** — the HL7 validator over generated resources + example Bundles.
 - **rust** — an 8-way sharded matrix (`bin/forms-shard`), each shard with its
   own Postgres-backed per-crate database.
-- **msrv** — an 8-way sharded matrix (Rust 1.98) running
+- **msrv** — an 8-way sharded matrix (Rust 1.99) running
   `cargo check --all-targets --workspace` per crate on the pinned MSRV.
 - **svelte** — an 8-way sharded matrix building and testing each front-end.
 - **advisories** — `cargo deny advisories` over every crate's lockfile,
