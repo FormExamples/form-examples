@@ -50,7 +50,9 @@ A scored form without a measurement fails the gate, including a new form
 without personas. Only documented engine-less exceptions may be unmeasured.
 A failed child check invalidates its coverage even if it wrote a file.
 Measure decision helpers wherever they live. Keep DOM rendering and empty
-state factories separate from scoring.
+state factories separate from scoring. The HTML `draw-sections.js` helper
+updates the DOM and keyboard focus. Exercise it through the browser answer
+tests and report its coverage separately from scoring logic.
 
 Where a public scoring helper accepts inputs the composite grader never
 passes, a form may add synchronous assertions in `examples/engine-checks.cjs`.

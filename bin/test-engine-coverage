@@ -40,8 +40,9 @@ const { spawn } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
 const BASELINE = path.join(ROOT, 'etc', 'engine-coverage-baseline.tsv');
 const TARGET = 99;
+// draw-sections only updates DOM nodes and focus. The HTML answer suite exercises it.
 const NO_TARGET = new RegExp('/(types|utils|labels|options|constants|index|factory|defaults|result-text|report|exports|'
-  + 'linkage|sample-data|schemas?|paths|bulk-import|form-export|form-import|restore-banner|wizard|comparison-app)[.][jt]s$');
+  + 'linkage|sample-data|schemas?|paths|bulk-import|form-export|form-import|restore-banner|wizard|draw-sections|comparison-app)[.][jt]s$');
 // Only these three forms have no scoring engine. See etc/engine-parity-baseline.tsv.
 const ENGINELESS = new Set([
   'architecture-decision-record', 'legal-requirements-privacy-notice', 'screening-program-privacy-notice',
