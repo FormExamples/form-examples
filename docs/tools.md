@@ -1520,7 +1520,8 @@ bin/generate-export-samples — generate examples/export-sample.csv and
 
  Scoped to forms with both js/form-export.js wired
  (bin/form-export-import-refactor) and a real examples/personas.json.
- Forms missing either are reported as SKIP, not silently omitted.
+ A named form must be eligible. A browser error or missing, empty or
+ malformed download fails both generation and checking.
 
  Usage:
    bin/generate-export-samples [--check] [<slug> ...]
@@ -1753,6 +1754,7 @@ Which part comes first depends on the culture, so "first" and "last" are wrong f
 many people. A form that asks for the two parts must store the two parts: the API
 cannot see that one is missing when the database has a single name column.
 
+  browser      restore pre-rename draft and import keys in both standalone apps
   names        firstName, first_name, givenNames, given_names, forenames become
                givenName, given_name; lastName, last_name, surname become familyName,
                family_name; with any prefix (childFirstName), in the front ends,
@@ -2659,21 +2661,15 @@ For each matched form, this tool:
     `<RestoreBanner show={<store>.hadDraftAtLoad} onDiscard={startOver} />`
     right before the page's `<Form ...>` tag.
 
-For stores keyed by record ID, the Apgar store supplies the shared draft
+For keyed stores and standalone result stores, Apgar supplies the shared draft
 reader and record replacement functions. Sync those sections even when a
 page has a custom layout or no restore banner. Each app builds independently.
 The reader distinguishes missing and unreadable data. The replacement starts
 from fresh defaults and removes retired fields without breaking bindings.
 
-Scoped to the loadForId(id, seed) shape only:
-the single-instance constructor-only shape (37 forms, e.g.
-genetic-test-result) reads and restores localStorage synchronously
-inside its own constructor, before its persistence effect is even
-created, so it never had bug (2) -- and has no `id`/routing concept at
-all, so bug (1) doesn't apply either. Left untouched (not SKIP-reported
-as a defect; there is nothing to fix there). Forms whose store/page
-don't match every anchor this tool depends on are reported as SKIP
-(needs manual handling).
+The banner migration only applies to loadForId(id, seed) pages. Standalone
+result stores restore synchronously in the constructor before autosave.
+A skipped banner migration does not skip the shared helper check.
 
 Usage:
     bin/svelte-autosave-restore-fix [--check] [--dry-run] [--all|<slug>...]
@@ -3702,17 +3698,10 @@ https://github.com/sixarm/unix-shell-script-kit
 <h2 id="test-axum-routes"><code>bin/test-axum-routes</code></h2>
 
 ```text
-bin/test-axum-routes — assert every Axum crate exposes its domain HTTP API.
+bin/test-axum-routes — require each listed form to register a domain controller.
 
- Each back-end-with-axum crate has a model per SQL table AND should register a
- scaffold controller per domain table, wired into app.rs routes() via
- `.add_route(controllers::<name>::routes())`. A crate whose routes() wires
- only `auth::routes()` (a single add_route) has a full data layer but exposes
- NO domain entities over HTTP — a real, easily-missed regression. This gate
- catches it: every crate must wire at least two routes (auth + >=1 domain).
-
- Usage: bin/test-axum-routes
- Exit non-zero listing any crate that wires only auth.
+Check the application's routes function and the nested seed path. Exclude
+framework, OpenAPI and authentication endpoints from the domain check.
 ```
 
 <h2 id="test-benchmarks"><code>bin/test-benchmarks</code></h2>
@@ -3723,9 +3712,9 @@ bin/test-benchmarks — run every benchmark in the repository. Delegate of
 
  Two kinds:
    - the HTML scoring engines, timed over their personas by bin/benchmark-engines
-     (µs per grade; fails past its --budget);
+     (µs per JSON clone and grade, with no --max-us threshold here);
    - the Rust scoring engines, with criterion: `cargo bench` in every Axum crate
-     that has a benches/ directory (the five crates with a Rust engine:
+     that has a benches/ directory (five of the seven crates with a Rust engine:
      cardiology-request, cardiology-response and the neurodiversity-adjustment
      trilogy). Criterion keeps its history in each crate's target/criterion/ and
      reports a change against the previous run.
@@ -3786,7 +3775,8 @@ bin/test-e2e — run the Playwright smoke + accessibility sweep over form
  static server and answers every question of each form (each answer must
  stay, come back after a reload, and reach the report); the Svelte harness
  builds and previews each app, several at a time, checks its welcome route,
- then runs the same answer-retention sweep.
+ then runs the same answer-retention sweep. The HTML checks include
+ both dashboard downloads, wizard import round trips and draft banners.
 
  Usage:
    bin/test-e2e [--html] [--svelte] [--all | <slug> ...]
@@ -4092,11 +4082,10 @@ bin/verify-blank-submit — for every HTML wizard, load the page fresh
 bin/verify-personas — for every eligible form, drive the real wizard
  through a headless browser for EVERY entry in examples/personas.json:
  inject that persona's state via window.__FORM_STATE__.setState(), click
- the real #submit-btn, and assert the wizard actually completed (no page
- error, no unexpected validation errors, #report left its empty-state
- placeholder). A UI-level complement to bin/test-personas, which verifies
- the same personas' expected grades at the pure-engine level but never
- drives the wizard's own submit/render code path.
+ the real #submit-btn, and check the normalized visible report and flags
+ against the pinned browser fixture. Only a named persona with matching
+ validation errors can pass without submitting. The separate bin/test-personas
+ checks the unedited answers against the scoring engine.
 
  Scoped to forms with a #submit-btn + window.__FORM_STATE__ wizard shape
  and a real examples/personas.json. Forms missing either are reported as
