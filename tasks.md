@@ -21,6 +21,11 @@ bin/axum-soft-delete --check --all && bin/axum-entity-routes --check --all
 - [x] Check all 380 scored forms against the coverage baseline. Keep
   `draw-sections.js` in file reports and exclude its DOM rendering from
   scoring targets. All 12 affected forms pass without lowering a baseline.
+- [x] Check all 17 forms with separate section, wizard or dashboard
+  controllers against the mutation baseline in an isolated copy. All
+  passed with 2,586 mutations tested and no baseline changes.
+- [x] Update the standalone Objectives and Key Results HTML harness to
+  Playwright 1.66.1 and run all 19 browser checks.
 - [x] Refresh 383 Rust lockfiles and both site fonts. Keep TypeScript on
   6.0.3 until the Svelte and lint tools support the next major version.
 - [x] Check Dependabot on FormExamples/form-examples. No open alerts or

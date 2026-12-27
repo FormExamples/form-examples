@@ -53,6 +53,10 @@ Measure decision helpers wherever they live. Keep DOM rendering and empty
 state factories separate from scoring. The HTML `draw-sections.js` helper
 updates the DOM and keyboard focus. Exercise it through the browser answer
 tests and report its coverage separately from scoring logic.
+The mutation gate must also skip the DOM-only `draw-sections.js`, the
+`wizard.js` form controller and `dashboard.js` table controllers. Mutate
+their imported scoring modules directly. Changes to navigation or draft
+storage should have no effect on how well personas detect scoring changes.
 
 Where a public scoring helper accepts inputs the composite grader never
 passes, a form may add synchronous assertions in `examples/engine-checks.cjs`.

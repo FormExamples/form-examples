@@ -25,13 +25,14 @@ for them.
 - Identify sample dashboards and keep empty responses empty on connected
   dashboards. Assemble linked forms before uploading the Pages site.
 - Check rendered grades, flags, validation refusals and downloads in browser
-  tests. Fail incomplete verification runs and measure scoring coverage
-  separately from the section renderer.
+  tests. Fail incomplete verification runs and keep UI controllers out
+  of scoring coverage and mutation tests.
 
 ### Changed
 
 - Share draft handling across result stores and document recovery, benchmark
-  scope and verification. Pin the Svelte MCP tool to 0.1.31.
+  scope and verification. Pin the Svelte MCP tool to 0.1.31 and update
+  the standalone tracker tests to Playwright 1.66.1.
 - Update Inter and JetBrains Mono to 6.0.1. Refresh async-trait, axa, axa-test
   and redis across 383 Rust lockfiles. Bump the three publishable workplace
   example crates to 0.1.4.

@@ -50,7 +50,8 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASELINE = f"{REPO}/etc/mutation-baseline.tsv"
 # Everything in js/ is engine code except the UI, export/import and vendored-helper modules.
-NOT_ENGINE = {"api", "dashboard-app", "dashboard-types", "data", "date-time-picker", "form-app", "form-export",
+NOT_ENGINE = {"api", "dashboard", "dashboard-app", "dashboard-types", "data", "date-time-picker",
+              "draw-sections", "form-app", "form-export", "wizard",
               "form-import", "locale-select", "restore-banner", "share-picker", "table-export",
               "text-size-picker", "theme-select", "types"}
 # Strings, template literals, comments are copied through untouched.
