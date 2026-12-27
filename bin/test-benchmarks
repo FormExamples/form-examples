@@ -4,9 +4,9 @@
 #
 # Two kinds:
 #   - the HTML scoring engines, timed over their personas by bin/benchmark-engines
-#     (µs per grade; fails past its --budget);
+#     (µs per JSON clone and grade, with no --max-us threshold here);
 #   - the Rust scoring engines, with criterion: `cargo bench` in every Axum crate
-#     that has a benches/ directory (the five crates with a Rust engine:
+#     that has a benches/ directory (five of the seven crates with a Rust engine:
 #     cardiology-request, cardiology-response and the neurodiversity-adjustment
 #     trilogy). Criterion keeps its history in each crate's target/criterion/ and
 #     reports a change against the previous run.

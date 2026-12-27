@@ -158,7 +158,14 @@ Two tools make the numbers above reproducible instead of one-off:
   (min, median, max over several runs after a warm-up) and prints a table ready to
   paste here. `--max-total SECONDS` turns it into a regression guard.
 - `bin/benchmark-engines [--budget MS] [--tsv] [--max-us N]` times every scoring
-  engine's grader over its `examples/personas.json` states, in microseconds per grade.
+  engine's grader over its `examples/personas.json` states. Each timing includes a
+  JSON round trip to clone the input. `--budget` sets the minimum sampling
+  duration per engine in milliseconds. Use `--max-us` to fail on a slow mean.
+
+`bin/test-benchmarks` sets no threshold. It also runs Criterion for
+`cardiology-request`, `cardiology-response` and the three
+`neurodiversity-adjustment-*` crates. The other two Rust engines,
+`inpatient-clinical-note` and `medical-operation-note`, have no Criterion benches.
 
 **First engine run** (357 engines, Node v26, Apple M4 Max): median **31 µs** per
 grade, 95th percentile 256 µs, slowest `who-counter-referral-form` at 4.7 ms. So
