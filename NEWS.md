@@ -9,6 +9,16 @@ per-form record, each `forms/<slug>/CHANGELOG.md`.
 
 ## Latest
 
+### 2026-12-27 — v3.0.4 keeps drafts separate and protects older answers
+
+Opening another record now resets unanswered fields, and editing Apgar
+answers clears the old report. Both front ends can read older name fields
+in 143 forms. Dashboards identify sample records, and connected dashboards
+show an empty list when the service returns no records.
+
+Browser checks now compare the report people see with the expected results.
+The Pages build checks that each linked form has a working set of files.
+
 ### 2026-12-26 — v3.0.3 completes cooldown-skipped dependency updates
 
 - Re-pinned Lily Design System version files to `f8ece25ced` and updated `@lilydesignsystem/svelte-data-grid 0.12.2` across all 383 Svelte forms plus `@fontsource/inter 6.0.0` and `@fontsource/jetbrains-mono 6.0.0` on the public site, with scoped `minimumReleaseAgeExclude` entries so CI frozen installs pass without disabling pnpm's release-age check globally.
@@ -151,7 +161,7 @@ representations, both front-ends, and a back-end crate.
 ## Project fact sheet
 
 Figures below are measured from the repository, not estimated. They are current
-as of 2026-12-26 and will drift. `bin/forms-as-kebab-case | wc -l` is the
+as of 2026-12-27 and will drift. `bin/forms-as-kebab-case | wc -l` is the
 authoritative count of forms at any commit.
 
 | | |
@@ -163,7 +173,7 @@ authoritative count of forms at any commit.
 | Front-ends | 383 HTML, 383 SvelteKit |
 | Back-end crates | 383 (Rust, axum + axa + sqlx, JSON API) |
 | Toolchain | 148 executable tools under `bin/`, most with a `--check` drift gate |
-| Tracked files | 164,850 |
+| Tracked files | 164,490 |
 | Started | 2026-03-13 |
 | Licence | CC BY-SA 4.0 or OGL-UK-3.0, at your choice — see [`LICENSE.md`](LICENSE.md) |
 

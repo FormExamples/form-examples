@@ -16,6 +16,20 @@ bin/axum-sql-columns --check --all && bin/axum-check-constraints --check --all
 bin/axum-soft-delete --check --all && bin/axum-entity-routes --check --all
 ```
 
+## Release handoff, 27 December 2026
+
+- [x] Check all 380 scored forms against the coverage baseline. Keep
+  `draw-sections.js` in file reports and exclude its DOM rendering from
+  scoring targets. All 12 affected forms pass without lowering a baseline.
+- [x] Refresh 383 Rust lockfiles and both site fonts. Keep TypeScript on
+  6.0.3 until the Svelte and lint tools support the next major version.
+- [x] Check Dependabot on FormExamples/form-examples. No open alerts or
+  Dependabot pull requests were reported.
+- [ ] Review the unpublished skill edits at `e2bbd6d415` before retiring
+  the local `fix-cargo-deny-advisories` branch.
+- [ ] Confirm whether to enable Dependabot alerts on the exported Pages
+  repository. Its alerts API reported that alerts were disabled.
+
 ## Audit follow-up, 26–27 December 2026
 
 See the [audit and failing test cases](docs/audits/2026-12-26.md). The
