@@ -44,21 +44,15 @@ For each matched form, this tool:
     `<RestoreBanner show={<store>.hadDraftAtLoad} onDiscard={startOver} />`
     right before the page's `<Form ...>` tag.
 
-For stores keyed by record ID, the Apgar store supplies the shared draft
+For keyed stores and standalone result stores, Apgar supplies the shared draft
 reader and record replacement functions. Sync those sections even when a
 page has a custom layout or no restore banner. Each app builds independently.
 The reader distinguishes missing and unreadable data. The replacement starts
 from fresh defaults and removes retired fields without breaking bindings.
 
-Scoped to the loadForId(id, seed) shape only:
-the single-instance constructor-only shape (37 forms, e.g.
-genetic-test-result) reads and restores localStorage synchronously
-inside its own constructor, before its persistence effect is even
-created, so it never had bug (2) -- and has no `id`/routing concept at
-all, so bug (1) doesn't apply either. Left untouched (not SKIP-reported
-as a defect; there is nothing to fix there). Forms whose store/page
-don't match every anchor this tool depends on are reported as SKIP
-(needs manual handling).
+The banner migration only applies to loadForId(id, seed) pages. Standalone
+result stores restore synchronously in the constructor before autosave.
+A skipped banner migration does not skip the shared helper check.
 
 Usage:
     bin/svelte-autosave-restore-fix [--check] [--dry-run] [--all|<slug>...]
@@ -85,9 +79,9 @@ def sync_draft_helpers(slug: str, reference: str, write: bool) -> bool:
     """Sync the helpers in standalone stores independently of the old banner migration."""
     changed = False
     stores = FORMS_DIR / slug / "front-end-with-svelte/src/lib/stores"
-    for path in stores.glob("*.svelte.ts"):
+    for path in [*stores.glob("*.svelte.ts"), *stores.parent.glob("state.svelte.ts")]:
         source = path.read_text()
-        if "  loadForId(" not in source:
+        if "  loadForId(" not in source and "class ResultStore " not in source and "function deepAssign(" not in source:
             continue
         updated = source
         # Two stores have domain-specific merge functions and only share the reader.
