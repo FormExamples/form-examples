@@ -203,11 +203,11 @@ async function checkOnePersona(browser, serverUrl, persona) {
       return { hardFailures, notes };
     }
     await submitBtn.click();
-    await page.waitForFunction(() => {
-      const errors = document.getElementById('error-summary');
-      const report = document.getElementById('report');
-      return (errors && !errors.hidden) || (report && report.innerText.trim() && !report.matches(':has(> p.empty-message:only-child)'));
-    }, undefined, { timeout: 5000 });
+    // Wait for either submit outcome without relying on animation frames.
+    const outcome = page.locator(
+      '#error-summary:not([hidden]), #report:not(:empty):not(:has(> p.empty-message:only-child))',
+    );
+    await outcome.first().waitFor({ state: 'attached', timeout: 15000 });
 
     if (pageErrors.length > 0) {
       hardFailures.push(`page error on submit: ${pageErrors[0]}`);

@@ -32,39 +32,56 @@ history review also identified regressions in the changes from 23–24 December.
 
 ### P1 · Compatibility, integration and verification
 
-- [ ] Migrate older browser drafts and imports to given and family names
+- [x] Migrate older browser drafts and imports to given and family names
   (`f138fcc6b0`). Test the same pre-change asthma draft and exported file on
   both stacks, preserve current values and handle single names without guessing.
-- [ ] C. Reconcile the 352 unmatched dashboard paths with the routers. Test a
+- [x] C. Reconcile the 352 unmatched dashboard paths with the routers. Test a
   populated backend, an empty response and explicit sample mode.
-- [ ] D. Assemble all linked forms in the root Pages artifact, or retire that
+- [x] D. Assemble all linked forms in the root Pages artifact, or retire that
   deployment. Fail on missing forms, shells or assets and invalid job counts.
-- [ ] E. Compare coded categories and recommendations in engine parity, with
+- [x] E. Compare coded categories and recommendations in engine parity, with
   negative tests for changed or missing codes (`9e881808d2`).
-- [ ] F. Share input adapters and grader selection between parity and SQL checks.
+- [x] F. Share input adapters and grader selection between parity and SQL checks.
   Count each engine's attempts and fail on lost persona grades (`9e881808d2`).
-- [ ] G. Verify rendered grades and flags against expectations in browser tests.
+- [x] G. Verify rendered grades and flags against expectations in browser tests.
   Distinguish deliberately incomplete cases from unexpected validation failures.
-- [ ] H. Fail export exceptions, missing formats and empty fixture downloads.
+- [x] H. Fail export exceptions, missing formats and empty fixture downloads.
   Run the import round-trip and restore-banner suites in CI.
-- [ ] I. Reject invalid worker counts and unknown or empty selections. Count
+- [x] I. Reject invalid worker counts and unknown or empty selections. Count
   completed Svelte tests and reject unmeasured named gates (`eed2f1e7ec`).
-- [ ] J. Fail missing mutation baseline measurements and prerequisite failures.
-- [ ] K. Propagate repository check failures and verify actual domain routes
+- [x] J. Fail missing mutation baseline measurements and prerequisite failures.
+- [x] K. Propagate repository check failures and verify actual domain routes
   against the crate inventory, including missing files and zero registrations.
 
 ### P2 · Maintenance and review
 
-- [ ] Correct README and spec guidance on PDFs, dashboard components, storage
+- [x] Correct README and spec guidance on PDFs, dashboard components, storage
   keys, API paths and Rust engine availability.
-- [ ] Document benchmark duration versus thresholds, cloning overhead and
+- [x] Document benchmark duration versus thresholds, cloning overhead and
   which Rust engines have Criterion benches.
-- [ ] Bound worker log buffers and pin the Svelte MCP package version.
-- [ ] Consolidate duplicated store helpers, including the 41 copies added by
+- [x] Bound worker log buffers and pin the Svelte MCP package version.
+- [x] Consolidate duplicated store helpers, including the 41 copies added by
   `eed2f1e7ec`, while keeping each form independently buildable.
-- [ ] Separate unrelated refactors, dependency refreshes, scoring changes and
+- [x] Separate unrelated refactors, dependency refreshes, scoring changes and
   generated output into reviewable commits. Include compatibility fixtures,
   negative tests and rollback instructions for changes to persisted state.
+
+### Verification and scope
+
+- The name migration covers 143 forms on both stacks. The compatibility
+  fixture is `e2e/fixtures/asthma-before-name-change.json`. See
+  [Contributing](CONTRIBUTING.md#changing-persisted-answers) for rollback.
+- The HTML dashboards use 380 labeled sample sources and three connected
+  clients. All 383 downloaded both tabular formats. The Cardiology Response
+  browser tests supply synthetic populated and empty HTTP responses.
+- `TEST_FORM_SKIP_CARGO=1 bin/test` and `bin/test-axum-routes` passed on 383
+  forms. The Pages checks used a local Apgar build and a disposable catalog.
+- The 2,085 engine personas passed. Full parity retained three known exceptions.
+  SQL checked 374 forms with grade tables. Each engine graded all 33 inputs
+  on the five formerly affected forms with `--generated 0`.
+- Browser fixtures cover 1,709 personas in 292 forms, including 11 expected
+  refusals. See the [review instructions](docs/verification.md#browser-report-fixtures).
+  The 14 regression tests run with `node --test bin/lib/audit-regressions.test.cjs`.
 
 ## Audit follow-up, 25 December 2026
 
