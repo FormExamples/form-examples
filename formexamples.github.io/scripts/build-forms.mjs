@@ -32,6 +32,8 @@ import { availableParallelism } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { forms } from '../src/lib/data/forms.generated.ts';
+
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const BUILD = join(SITE, 'build');
 const MARKER = 'VITE_FORM_EXAMPLES_SITE';
@@ -45,25 +47,27 @@ function formsDir() {
 }
 
 function apps(dir, only) {
-  return readdirSync(dir)
-    .filter((slug) => only.length === 0 || only.includes(slug))
-    .map((slug) => ({ slug, app: join(dir, slug, 'front-end-with-svelte') }))
-    .filter(({ app }) => {
-      try {
-        return readFileSync(join(app, 'vite.config.ts'), 'utf-8').includes(MARKER);
-      } catch {
-        return false;
-      }
-    })
-    .sort((a, b) => a.slug.localeCompare(b.slug));
+  const catalog = new Set(forms.filter((form) => form.app).map((form) => form.slug));
+  const selected = only.length ? only : [...catalog];
+  if (!selected.length || new Set(selected).size !== selected.length) {
+    throw new Error('expected a nonempty selection of distinct forms');
+  }
+  return selected.map((slug) => {
+    if (!catalog.has(slug)) throw new Error('unknown form: ' + slug);
+    const app = join(dir, slug, 'front-end-with-svelte');
+    if (!readFileSync(join(app, 'vite.config.ts'), 'utf-8').includes(MARKER)) {
+      throw new Error(slug + ' lacks the static build configuration');
+    }
+    return { slug, app };
+  });
 }
 
 function run(command, args, cwd, env = {}) {
   return new Promise((resolveRun) => {
     const child = spawn(command, args, { cwd, env: { ...process.env, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
     let output = '';
-    child.stdout.on('data', (chunk) => (output += chunk));
-    child.stderr.on('data', (chunk) => (output += chunk));
+    child.stdout.on('data', (chunk) => (output = (output + chunk).slice(-8192)));
+    child.stderr.on('data', (chunk) => (output = (output + chunk).slice(-8192)));
     child.on('close', (code) => resolveRun({ code, output }));
   });
 }
@@ -75,8 +79,9 @@ async function buildOne({ slug, app }) {
   if (build.code !== 0) return { slug, error: `build failed\n${build.output.slice(-2000)}` };
   const pages = join(app, 'build', slug);
   const assets = join(app, 'build', '_app', slug);
-  if (!existsSync(join(pages, 'index.html')) || !existsSync(assets)) {
-    return { slug, error: 'build/ lacks <slug>/index.html or _app/<slug>/' };
+  if (!['index.html', '200.html'].every((file) => existsSync(join(pages, file)) && readFileSync(join(pages, file)).length) ||
+      !existsSync(assets) || !readdirSync(assets, { recursive: true }).some((name) => name.endsWith('.js'))) {
+    return { slug, error: 'build/ lacks an index, a fallback shell or JavaScript assets' };
   }
   if (existsSync(join(BUILD, slug)) && !existsSync(join(BUILD, slug, '200.html'))) {
     return { slug, error: `the site already has a /${slug}/ page` };
@@ -128,9 +133,11 @@ async function main() {
     if (argv[i] === '--jobs') jobs = Number(argv[++i]);
     else only.push(argv[i]);
   }
+  if (!Number.isSafeInteger(jobs) || jobs <= 0) throw new Error('--jobs requires a positive integer');
   if (!existsSync(join(BUILD, 'index.html'))) throw new Error('build/ has no site; run `pnpm run build` first');
 
   const queue = apps(formsDir(), only);
+  const expected = queue.map(({ slug }) => slug);
   const results = [];
   const started = Date.now();
   await Promise.all(
@@ -157,6 +164,12 @@ async function main() {
   const failed = results.filter((r) => r.error);
   for (const { slug, error } of failed) console.error(`\n--- ${slug}\n${error}`);
   console.log(`build-forms: ${built.length} built, ${failed.length} failed, ${Math.round((Date.now() - started) / 1000)}s`);
+  for (const slug of expected) {
+    if (!built.includes(slug) || !served.includes(slug) ||
+        !existsSync(join(BUILD, slug, 'index.html')) || !readdirSync(join(BUILD, '_app', slug)).length) {
+      throw new Error('incomplete form artifact: ' + slug);
+    }
+  }
   process.exit(failed.length ? 1 : 0);
 }
 

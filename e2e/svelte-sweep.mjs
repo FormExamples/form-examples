@@ -27,8 +27,8 @@ function run(command, args, cwd, env = {}) {
   return new Promise((done) => {
     const child = spawn(command, args, { cwd, env: { ...process.env, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
     let output = '';
-    child.stdout.on('data', (chunk) => (output += chunk));
-    child.stderr.on('data', (chunk) => (output += chunk));
+    child.stdout.on('data', (chunk) => (output = (output + chunk).slice(-8192)));
+    child.stderr.on('data', (chunk) => (output = (output + chunk).slice(-8192)));
     child.on('close', (code) => done({ ok: code === 0, output }));
   });
 }
@@ -72,10 +72,19 @@ async function testForm(slug, port) {
   }
 }
 
-const queue = slugs.filter((slug) => {
+if (!Number.isSafeInteger(jobs) || jobs < 1 || !slugs.length || new Set(slugs).size !== slugs.length) {
+  console.error('Supply distinct form slugs and a positive integer job count.');
+  process.exit(2);
+}
+for (const slug of slugs) {
   const manifest = join(HERE, '..', 'forms', slug, 'front-end-with-svelte', 'package.json');
-  return existsSync(manifest) && readFileSync(manifest, 'utf8').includes('"build"');
-});
+  if (!/^[a-z0-9-]+$/.test(slug) || !existsSync(manifest) || !JSON.parse(readFileSync(manifest, 'utf8')).scripts?.build) {
+    console.error('No buildable Svelte form: ' + slug);
+    process.exit(2);
+  }
+}
+const queue = [...slugs];
+let completed = 0;
 const total = queue.length;
 const failed = [];
 const started = Date.now();
@@ -89,14 +98,15 @@ await Promise.all(
     while (queue.length) {
       const slug = queue.shift();
       const problem = await testForm(slug, port);
+      completed++;
       if (problem) failed.push(slug);
       console.log(problem ? `FAIL ${slug}: ${problem}` : `ok   ${slug}`);
     }
   }),
 );
 const minutes = ((Date.now() - started) / 60000).toFixed(1);
-console.log(`svelte sweep: ${total - failed.length} of ${total} form(s) passed in ${minutes} min`);
-if (failed.length) {
+console.log(`svelte sweep: ${completed - failed.length} of ${total} form(s) passed in ${minutes} min`);
+if (failed.length || completed !== total) {
   console.error(`FAILED: ${failed.sort().join(' ')}`);
   process.exit(1);
 }

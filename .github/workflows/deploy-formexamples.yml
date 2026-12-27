@@ -42,6 +42,7 @@ jobs:
       - run: pnpm run check
 
       - run: pnpm run build
+      - run: node scripts/build-forms.mjs --jobs 4
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
 

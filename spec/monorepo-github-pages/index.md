@@ -31,6 +31,11 @@ persona files as the regression tests.
 
 ## Forms on the site
 
+Both deployment workflows must assemble the apps before upload. The generated
+catalogue determines the full set of expected slugs. Reject missing sources,
+invalid concurrency, empty selections, missing app pages, shells or assets.
+Keep only a bounded tail of child-process diagnostics per worker.
+
 Every form's own Svelte front-end is served on the site under its slug, with
 all its routes, for example
 `https://formexamples.github.io/pre-operative-assessment-by-clinician/` for
