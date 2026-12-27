@@ -210,6 +210,12 @@ the baseline.
 
 ## 11. Verify
 
+After submission, any edit to the HTML wizard, including adding or removing
+a timepoint, clears the submitted report and flags immediately. Live totals
+continue to update. Only a successful submission can restore the report.
+Switching Svelte records restores missing sections from a fresh assessment
+with blank 1- and 5-minute rows. Preserve unreadable storage until discard.
+
 ```sh
 bin/test-form apgar-score
 ```

@@ -1,7 +1,50 @@
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { answerEverything, answers, faults, lostAnswers, nonsense, openAll, spills } from '../lib/answers.js';
 import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
+
+if (formSlugs().includes('apgar-score')) {
+  test('Apgar edits invalidate the submitted report and flags', async ({ page }) => {
+    const server = await serveDir(htmlDir('apgar-score'));
+    try {
+      const { state } = JSON.parse(readFileSync('../forms/apgar-score/examples/personas.json', 'utf8')).personas[0];
+      state.context.clinicianName = 'Example';
+      state.identification.newbornIdentifier = 'Test';
+      await page.addInitScript((data) => {
+        localStorage.setItem('apgar-score.front-end-with-html.v1', JSON.stringify(data));
+      }, state);
+      await page.goto(server.url + '/index.html');
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      await submit.click();
+      await expect(report.locator('.risk-banner-value')).toHaveText('8 of 10');
+      for (const field of ['appearance', 'pulse', 'grimace', 'activity', 'respiration']) {
+        await page.selectOption('#tp-0-' + field, '0');
+      }
+      await expect(page.locator('#apgar-summary-readout')).toContainText('1 min: 0 of 10');
+      const cleared = () => expect(report).toHaveText('Submit the form to see the report.');
+      await cleared();
+      await submit.click();
+      await expect(report.locator('.risk-banner-value')).toHaveText('0 of 10');
+      await page.click('#add-timepoint-btn');
+      await cleared();
+      await submit.click();
+      await expect(report.locator('.report-card')).toBeVisible();
+      await page.getByRole('button', { name: 'Remove timepoint 3' }).click();
+      await cleared();
+      await submit.click();
+      await expect(report.locator('.report-card')).toBeVisible();
+      await page.fill('#identification-newbornIdentifier', '');
+      await cleared();
+      await submit.click();
+      await expect(page.locator('#error-summary')).toBeVisible();
+      await cleared();
+    } finally {
+      await server.stop();
+    }
+  });
+}
 
 /**
  * Answer every question of every HTML front end, and check that the form keeps the answers:

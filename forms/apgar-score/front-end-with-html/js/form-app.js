@@ -61,10 +61,17 @@ function loadState() {
   }
 }
 
-/** @param {import('./types.js').AssessmentData} s */
-function saveState(s) {
+function clearReport() {
+  const out = document.getElementById('report');
+  if (out?.querySelector('.report-card')) {
+    out.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+  }
+}
+
+function saveEdit() {
+  clearReport();
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (e) {
     console.warn('Could not save assessment to localStorage.', e);
   }
@@ -97,9 +104,6 @@ try {
 /** @type {import('./types.js').AssessmentData} */
 let state = loadState();
 
-/** @type {import('./types.js').GradingResult | null} */
-let lastResult = null;
-
 // Uniform, minimal cross-module contract for the shared js/form-export.js and
 // js/form-import.js snippets (mirrors the existing window.__A11Y_DRAFT_KEY__
 // pattern above) -- keeps the actual export/import logic in one form-agnostic
@@ -110,10 +114,7 @@ window.__FORM_STATE__ = {
   getState: () => state,
   setState: (raw) => {
     state = mergeIntoDefaults(raw);
-    saveState(state);
-    lastResult = null;
-    const rep = document.getElementById('report');
-    if (rep) rep.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+    saveEdit();
     renderErrorSummary([]);
     renderForm();
     updateProgress();
@@ -137,7 +138,7 @@ const TOTAL_STEPS = 4;
  */
 function setField(section, field, value) {
   state[section][field] = value;
-  saveState(state);
+  saveEdit();
   updateProgress();
   refreshSummary();
 }
@@ -152,7 +153,7 @@ function setTimepointField(index, field, value) {
   const tp = state.timepoints[index];
   if (!tp) return;
   tp[field] = value;
-  saveState(state);
+  saveEdit();
   updateProgress();
   refreshTimepointReadout(index);
   refreshSummary();
@@ -173,7 +174,7 @@ function nextTimepointMinutes() {
 
 function addTimepoint() {
   state.timepoints.push(emptyTimepoint(nextTimepointMinutes()));
-  saveState(state);
+  saveEdit();
   renderTimepointList();
   updateProgress();
   refreshSummary();
@@ -181,7 +182,7 @@ function addTimepoint() {
 
 function removeTimepoint(index) {
   state.timepoints.splice(index, 1);
-  saveState(state);
+  saveEdit();
   renderTimepointList();
   updateProgress();
   refreshSummary();
@@ -709,12 +710,12 @@ function priorityClass(priority) {
   }
 }
 
-function renderReport() {
-  if (!lastResult) return;
+/** @param {import('./types.js').GradingResult} result */
+function renderReport(result) {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { timepoints, summaryBand, complete, trend, flaggedIssues, timestamp } = lastResult;
+  const { timepoints, summaryBand, complete, trend, flaggedIssues, timestamp } = result;
   const scored = timepoints.filter((g) => g.scored);
 
   const timepointRows = scored.length === 0
@@ -754,7 +755,7 @@ function renderReport() {
       <div class="risk-banner ${bandClass(summaryBand)}">
         <div>
           <span class="risk-banner-label">Lowest total</span>
-          <span class="risk-banner-value">${esc(lowestText(lastResult))}</span>
+          <span class="risk-banner-value">${esc(lowestText(result))}</span>
         </div>
         <span class="risk-badge ${bandClass(summaryBand)}">${esc(bandText)}</span>
       </div>
@@ -792,18 +793,15 @@ function renderReport() {
 
 function submitForm() {
   const errors = validateForm();
-  if (errors.length > 0) return;
-  lastResult = calculateApgarGrade(state);
-  renderReport();
+  if (errors.length > 0) return clearReport();
+  renderReport(calculateApgarGrade(state));
 }
 
 function startOver() {
   if (!confirm('Clear all answers and start a fresh assessment?')) return;
   clearState();
   state = emptyAssessment();
-  lastResult = null;
-  const rep = document.getElementById('report');
-  if (rep) rep.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+  clearReport();
   renderErrorSummary([]);
   renderForm();
   updateProgress();

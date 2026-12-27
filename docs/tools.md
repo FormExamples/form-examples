@@ -2659,7 +2659,13 @@ For each matched form, this tool:
     `<RestoreBanner show={<store>.hadDraftAtLoad} onDiscard={startOver} />`
     right before the page's `<Form ...>` tag.
 
-Scoped to the loadForId(id, seed) shape only (308 of 355 Svelte stores):
+For stores keyed by record ID, the Apgar store supplies the shared draft
+reader and record replacement functions. Sync those sections even when a
+page has a custom layout or no restore banner. Each app builds independently.
+The reader distinguishes missing and unreadable data. The replacement starts
+from fresh defaults and removes retired fields without breaking bindings.
+
+Scoped to the loadForId(id, seed) shape only:
 the single-instance constructor-only shape (37 forms, e.g.
 genetic-test-result) reads and restores localStorage synchronously
 inside its own constructor, before its persistence effect is even

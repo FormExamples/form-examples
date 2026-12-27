@@ -146,33 +146,16 @@ class RequestStore {
     this.result = null;
     this.currentStep = 1;
 
-    let draft: Partial<NeurodiversityAdjustmentRequest> | null = null;
-    if (browser) {
-      const raw = localStorage.getItem(storageKey(key));
-      this.hadDraftAtLoad = raw !== null;
-      this.#loaded = true;
-      if (raw) {
-        try {
-          draft = JSON.parse(raw) as Partial<NeurodiversityAdjustmentRequest>;
-        } catch {
-          // Ignore corrupt storage.
-        }
-      }
-    }
-
-    const base = seed ?? createDefaultRequest();
-    deepAssign(
-      this.data as unknown as Record<string, unknown>,
-      { ...base, ...draft } as unknown as Record<string, unknown>
-    );
+    const draft = readDraft(storageKey(this.id));
+    this.hadDraftAtLoad = !!draft;
+    this.#loaded = draft !== undefined;
+    replaceRecord(this.data, createDefaultRequest(), seed, draft);
   }
 
   reset() {
+    this.#loaded = true;
     this.hadDraftAtLoad = false;
-    deepAssign(
-      this.data as unknown as Record<string, unknown>,
-      createDefaultRequest() as unknown as Record<string, unknown>
-    );
+    replaceRecord(this.data, createDefaultRequest());
     this.result = null;
     this.currentStep = 1;
     if (browser) {
@@ -181,21 +164,53 @@ class RequestStore {
   }
 }
 
-/**
- * Copy `source` into `target` in place, section by section (arrays and plain
- * values are replaced). The step components hold on to `store.data`, so putting
- * a new object there would leave them writing answers to the old one.
- */
-function deepAssign(target: Record<string, unknown>, source: Record<string, unknown>) {
-  for (const key of Object.keys(source)) {
-    // Draft data comes from localStorage or an import: never walk into prototype keys.
+// Shared draft reader (bin/svelte-autosave-restore-fix).
+// null means no saved record. undefined blocks autosave until explicit reset.
+function readDraft(key: string): Record<string, unknown> | null | undefined {
+  if (!browser) return null;
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return null;
+    const value = JSON.parse(raw);
+    if (value && typeof value === 'object' && !Array.isArray(value)) return value;
+  } catch {
+    // Keep the original entry intact if storage or parsing fails.
+  }
+  window.alert('Could not read the saved draft. Autosave is paused. Start over to discard it.');
+  return undefined;
+}
+
+// Shared record replacement (bin/svelte-autosave-restore-fix).
+// Apply partial answers to fresh defaults, never to the previous record.
+function replaceRecord(target: object, defaults: object, ...layers: (object | null | undefined)[]) {
+  for (const layer of layers) {
+    if (layer) deepAssign(defaults, layer, false);
+  }
+  deepAssign(target, defaults);
+}
+
+// Preserve bound section objects, replace arrays and retire omitted fields.
+function deepAssign(target: object, source: object, replace = true) {
+  const dest = target as Record<string, unknown>;
+  if (replace) {
+    for (const key of Object.keys(dest)) {
+      if (!Object.hasOwn(source, key)) delete dest[key];
+    }
+  }
+  for (const [key, value] of Object.entries(source)) {
     if (key === '__proto__' || key === 'constructor' || key === 'prototype') continue;
-    const sv = source[key];
-    const tv = target[key];
-    if (sv && typeof sv === 'object' && !Array.isArray(sv) && tv && typeof tv === 'object') {
-      deepAssign(tv as Record<string, unknown>, sv as Record<string, unknown>);
+    const current = dest[key];
+    if (
+      value &&
+      typeof value === 'object' &&
+      !Array.isArray(value) &&
+      current &&
+      typeof current === 'object' &&
+      !Array.isArray(current)
+    ) {
+      deepAssign(current, value, replace);
     } else {
-      target[key] = sv;
+      dest[key] = value;
     }
   }
 }

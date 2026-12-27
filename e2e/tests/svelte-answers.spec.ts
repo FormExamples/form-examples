@@ -22,6 +22,66 @@ const { BASE_URL, SLUG } = process.env;
 
 test.skip(!BASE_URL || !SLUG, 'BASE_URL and SLUG must be set by bin/test-e2e --svelte');
 
+if (SLUG === 'apgar-score') {
+  const base = BASE_URL + '/apgar-score/apgar-scores/';
+  const key = 'apgar-score.front-end-with-svelte.new.v1';
+  test('a partial Apgar draft cannot inherit another record’s answers', async ({ page }) => {
+    await page.goto(base + 'A', { waitUntil: 'networkidle' });
+    await page.fill('#summary-clinicianNote', 'Only in A');
+    await page.fill('#context-clinicianName', 'A');
+    await page.evaluate((k) => {
+      localStorage.setItem(k, JSON.stringify({ identification: { newbornIdentifier: 'B' } }));
+    }, key);
+    await page.getByRole('link', { name: 'New assessment' }).first().click();
+    await expect(page.locator('#identification-newbornIdentifier')).toHaveValue('B');
+    await expect(page.locator('#summary-clinicianNote')).toHaveValue('');
+    await expect(page.locator('#context-clinicianName')).toHaveValue('');
+    await page.fill('#summary-clinicianNote', 'Only in B');
+    await page.reload({ waitUntil: 'networkidle' });
+    await expect(page.locator('#summary-clinicianNote')).toHaveValue('Only in B');
+    await expect(page.locator('#context-clinicianName')).toHaveValue('');
+  });
+
+  test('an unreadable Apgar draft survives until explicit reset', async ({ page }) => {
+    await page.goto(BASE_URL + '/apgar-score/');
+    await page.evaluate((k) => localStorage.setItem(k, '{'), key);
+    const messages: string[] = [];
+    page.on('dialog', async (dialog) => {
+      messages.push(dialog.message());
+      await dialog.accept();
+    });
+    await page.goto(base + 'new', { waitUntil: 'networkidle' });
+    expect(messages).toEqual([expect.stringContaining('Autosave is paused')]);
+    await expect(page.getByText(/previous progress on this form was restored/i)).toHaveCount(0);
+    await page.fill('#summary-clinicianNote', 'Unsaved');
+    expect(await page.evaluate((k) => localStorage.getItem(k), key)).toBe('{');
+    await page.getByRole('button', { name: 'Start over', exact: true }).click();
+    await page.fill('#summary-clinicianNote', 'After reset');
+    await page.reload({ waitUntil: 'networkidle' });
+    await expect(page.locator('#summary-clinicianNote')).toHaveValue('After reset');
+  });
+}
+
+if (SLUG === 'cardiology-response') {
+  test('cardiology reset and record changes remove retired fields', async ({ page }) => {
+    const prefix = 'cardiology-response.front-end-with-svelte.';
+    await page.goto(BASE_URL + '/cardiology-response/');
+    await page.evaluate((k) => {
+      localStorage.setItem(k, JSON.stringify({ patientName: 'Legacy Example', clinicalSummary: 'A' }));
+    }, prefix + 'A.v1');
+    await page.goto(BASE_URL + '/cardiology-response/cardiology-responses/A', { waitUntil: 'networkidle' });
+    await expect(page.locator('#clinicalSummary')).toHaveValue('A');
+    await page.getByRole('button', { name: 'Start over', exact: true }).click();
+    await page.fill('#clinicalSummary', 'Replacement');
+    const saved = (id: string) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), prefix + id + '.v1');
+    expect(await saved('A')).not.toHaveProperty('patientName');
+    await page.getByRole('link', { name: 'New response' }).first().click();
+    await expect(page.locator('#clinicalSummary')).toHaveValue('');
+    await page.fill('#clinicalSummary', 'B');
+    expect(await saved('new')).not.toHaveProperty('patientName');
+  });
+}
+
 test(`${SLUG ?? 'svelte'} keeps every answer`, async ({ page }) => {
   test.setTimeout(180_000);
   const errors: string[] = [];

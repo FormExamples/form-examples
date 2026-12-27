@@ -163,10 +163,14 @@ fleet's current conformance.
   names in SvelteKit projects; dashboards use the **Lily DataGrid**
   (`@lilydesignsystem/svelte-data-grid`), styled by the Lily themes.
 - **LocalStorage autosave.** Drafts persist under the key
-  `<slug>.front-end-with-html.v1` (HTML) or
-  `<slug>.front-end-with-svelte.v1` (SvelteKit). The shape is the
-  scoring engine's input type; missing fields are filled from the
-  `emptyAssessment()` factory on load.
+  form-specific namespaced key. Svelte stores with multiple records include
+  the record ID in the key. On load, start from fresh defaults for the
+  selected record. Apply its seed or saved answers according to the form's
+  precedence rules. Preserve bound section identities while replacing arrays.
+  Reset and record changes must remove fields absent from the incoming
+  record, including retired fields. Only announce a restore for a readable
+  draft object. Preserve malformed data until explicit discard, warn the
+  user when autosave is paused and resume saving on reset or a valid load.
 - **Validation.** Submit-time validation populates a top-of-form
   `.error-summary` and per-field `.error-message` siblings. `aria-invalid`
   and `aria-describedby` wire the inputs to their errors. Focus moves to
@@ -233,6 +237,8 @@ record and answers they display, including after history navigation.
 Wizards with a cached grade clear it when reopened for editing. A report
 can instead recompute its grade from the current answers. When a grade is
 absent, return to the draft and require a new submission.
+Inline reports must also clear stale results on edits to submitted answers
+and changes in repeated rows, even if a subsequent submission fails.
 Browser tests check the multiplicity of repeated answers on reload, inspect
 saved records and verify submitted values and grades in representative reports.
 

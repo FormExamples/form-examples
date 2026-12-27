@@ -96,7 +96,9 @@ Generated artefacts (XML, FHIR R5, Protocol Buffers, OpenAPI, Axum setup script)
 - `bin/lily-html-refactor --check cardiology-response` reports no drift.
 - LocalStorage keys preserve draft state across reloads:
   - `cardiology-response.front-end-with-html.v1` (HTML)
-  - `cardiology-response.front-end-with-svelte.v1` (SvelteKit)
+  - `cardiology-response.front-end-with-svelte.<id>.v1` (SvelteKit)
+- Start over and switching response IDs remove obsolete fields such as
+  `patientName` from the active record before it is saved again.
 
 ## 7. Compliance
 

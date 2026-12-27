@@ -16,6 +16,56 @@ bin/axum-sql-columns --check --all && bin/axum-check-constraints --check --all
 bin/axum-soft-delete --check --all && bin/axum-entity-routes --check --all
 ```
 
+## Audit follow-up, 26–27 December 2026
+
+See the [audit and failing test cases](docs/audits/2026-12-26.md). The
+history review also identified regressions in the changes from 23–24 December.
+
+### P0 · Report and draft integrity
+
+- [x] A. Invalidate Apgar's HTML report on every edit, including adding or
+  removing a timepoint and an unsuccessful resubmission.
+- [x] B. Isolate Svelte drafts by ID. Fill omitted fields from fresh defaults,
+  preserve unreadable drafts and only announce a successful restore after parsing.
+- [x] B. Prevent obsolete fields such as Cardiology Response's old `patientName`
+  from surviving reset or being written into the next record (`eed2f1e7ec`).
+
+### P1 · Compatibility, integration and verification
+
+- [ ] Migrate older browser drafts and imports to given and family names
+  (`f138fcc6b0`). Test the same pre-change asthma draft and exported file on
+  both stacks, preserve current values and handle single names without guessing.
+- [ ] C. Reconcile the 352 unmatched dashboard paths with the routers. Test a
+  populated backend, an empty response and explicit sample mode.
+- [ ] D. Assemble all linked forms in the root Pages artifact, or retire that
+  deployment. Fail on missing forms, shells or assets and invalid job counts.
+- [ ] E. Compare coded categories and recommendations in engine parity, with
+  negative tests for changed or missing codes (`9e881808d2`).
+- [ ] F. Share input adapters and grader selection between parity and SQL checks.
+  Count each engine's attempts and fail on lost persona grades (`9e881808d2`).
+- [ ] G. Verify rendered grades and flags against expectations in browser tests.
+  Distinguish deliberately incomplete cases from unexpected validation failures.
+- [ ] H. Fail export exceptions, missing formats and empty fixture downloads.
+  Run the import round-trip and restore-banner suites in CI.
+- [ ] I. Reject invalid worker counts and unknown or empty selections. Count
+  completed Svelte tests and reject unmeasured named gates (`eed2f1e7ec`).
+- [ ] J. Fail missing mutation baseline measurements and prerequisite failures.
+- [ ] K. Propagate repository check failures and verify actual domain routes
+  against the crate inventory, including missing files and zero registrations.
+
+### P2 · Maintenance and review
+
+- [ ] Correct README and spec guidance on PDFs, dashboard components, storage
+  keys, API paths and Rust engine availability.
+- [ ] Document benchmark duration versus thresholds, cloning overhead and
+  which Rust engines have Criterion benches.
+- [ ] Bound worker log buffers and pin the Svelte MCP package version.
+- [ ] Consolidate duplicated store helpers, including the 41 copies added by
+  `eed2f1e7ec`, while keeping each form independently buildable.
+- [ ] Separate unrelated refactors, dependency refreshes, scoring changes and
+  generated output into reviewable commits. Include compatibility fixtures,
+  negative tests and rollback instructions for changes to persisted state.
+
 ## Audit follow-up, 25 December 2026
 
 - [x] B1. Regrade the vaccination report and PDF together. Invalidate cached

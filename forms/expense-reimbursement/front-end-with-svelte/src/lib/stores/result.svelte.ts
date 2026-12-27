@@ -2,6 +2,22 @@ import { browser } from '$app/env';
 import type { ExpenseReimbursement, GradingResult } from '#lib/engine/types.js';
 import { createDefaultClaim, createDefaultItem } from '#lib/engine/defaults.js';
 
+// Shared draft reader (bin/svelte-autosave-restore-fix).
+// null means no saved record. undefined blocks autosave until explicit reset.
+function readDraft(key: string): Record<string, unknown> | null | undefined {
+  if (!browser) return null;
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return null;
+    const value = JSON.parse(raw);
+    if (value && typeof value === 'object' && !Array.isArray(value)) return value;
+  } catch {
+    // Keep the original entry intact if storage or parsing fails.
+  }
+  window.alert('Could not read the saved draft. Autosave is paused. Start over to discard it.');
+  return undefined;
+}
+
 /** localStorage draft key for a given claim id (defaults to `new`). */
 function storageKey(id: string): string {
   return `expense-reimbursement.front-end-with-svelte.${id || 'new'}.v1`;
@@ -90,25 +106,15 @@ class ClaimStore {
     this.result = null;
     this.currentStep = 1;
 
-    let draft: Partial<ExpenseReimbursement> | null = null;
-    if (browser) {
-      const raw = localStorage.getItem(storageKey(key));
-      this.hadDraftAtLoad = raw !== null;
-      this.#loaded = true;
-      if (raw) {
-        try {
-          draft = JSON.parse(raw) as Partial<ExpenseReimbursement>;
-        } catch {
-          // Ignore corrupt storage.
-        }
-      }
-    }
-
+    const draft = readDraft(storageKey(this.id));
+    this.hadDraftAtLoad = !!draft;
+    this.#loaded = draft !== undefined;
     const base = seed ?? createDefaultClaim();
     this.data = draft ? mergeDraft(base, draft) : { ...base };
   }
 
   reset() {
+    this.#loaded = true;
     this.hadDraftAtLoad = false;
     this.data = createDefaultClaim();
     this.result = null;

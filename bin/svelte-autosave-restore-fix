@@ -44,7 +44,13 @@ For each matched form, this tool:
     `<RestoreBanner show={<store>.hadDraftAtLoad} onDiscard={startOver} />`
     right before the page's `<Form ...>` tag.
 
-Scoped to the loadForId(id, seed) shape only (308 of 355 Svelte stores):
+For stores keyed by record ID, the Apgar store supplies the shared draft
+reader and record replacement functions. Sync those sections even when a
+page has a custom layout or no restore banner. Each app builds independently.
+The reader distinguishes missing and unreadable data. The replacement starts
+from fresh defaults and removes retired fields without breaking bindings.
+
+Scoped to the loadForId(id, seed) shape only:
 the single-instance constructor-only shape (37 forms, e.g.
 genetic-test-result) reads and restores localStorage synchronously
 inside its own constructor, before its persistence effect is even
@@ -70,6 +76,34 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FORMS_DIR = REPO_ROOT / "forms"
 REFERENCE_FORM = "cardiology-request"
+REFERENCE_STORE = FORMS_DIR / "apgar-score/front-end-with-svelte/src/lib/stores/assessment.svelte.ts"
+READER = re.compile(r"^// Shared draft reader .*?^}", re.M | re.S)
+REPLACEMENT = re.compile(r"^// Shared record replacement .*?^function deepAssign\(.*?^}", re.M | re.S)
+
+
+def sync_draft_helpers(slug: str, reference: str, write: bool) -> bool:
+    """Sync the helpers in standalone stores independently of the old banner migration."""
+    changed = False
+    stores = FORMS_DIR / slug / "front-end-with-svelte/src/lib/stores"
+    for path in stores.glob("*.svelte.ts"):
+        source = path.read_text()
+        if "  loadForId(" not in source:
+            continue
+        updated = source
+        # Two stores have domain-specific merge functions and only share the reader.
+        patterns = [READER]
+        if slug not in ("cardiology-request", "expense-reimbursement"):
+            patterns.append(REPLACEMENT)
+        for pattern in patterns:
+            block = pattern.search(reference)
+            if not block or not pattern.search(source):
+                raise SystemExit(f"{path}: missing shared draft helper, compare with {REFERENCE_STORE}")
+            updated = pattern.sub(lambda _: block.group(), updated)
+        if updated != source:
+            changed = True
+            if write:
+                path.write_text(updated)
+    return changed
 
 STORE_IMPORT_RE = re.compile(
     r"^([ \t]*)import \{ (\w+) \} from '#lib/(stores/[\w./-]+)\.svelte\.js';[ \t]*$", re.MULTILINE
@@ -301,11 +335,14 @@ def main() -> int:
 
     changed = []
     skipped = []
+    reference = REFERENCE_STORE.read_text()
     for slug in slugs:
+        if sync_draft_helpers(slug, reference, write):
+            changed.append(slug)
         if slug == REFERENCE_FORM:
             continue
         status, detail = process_form(slug, write)
-        if status == "changed":
+        if status == "changed" and slug not in changed:
             changed.append(slug)
         elif status == "SKIP":
             skipped.append((slug, detail))

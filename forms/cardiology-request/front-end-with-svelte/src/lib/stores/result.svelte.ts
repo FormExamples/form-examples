@@ -2,6 +2,22 @@ import { browser } from '$app/env';
 import { createDefaultRequest } from '#lib/engine/factory.js';
 import type { CardiologyRequest, GradingResult } from '#lib/engine/types.js';
 
+// Shared draft reader (bin/svelte-autosave-restore-fix).
+// null means no saved record. undefined blocks autosave until explicit reset.
+function readDraft(key: string): Record<string, unknown> | null | undefined {
+  if (!browser) return null;
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return null;
+    const value = JSON.parse(raw);
+    if (value && typeof value === 'object' && !Array.isArray(value)) return value;
+  } catch {
+    // Keep the original entry intact if storage or parsing fails.
+  }
+  window.alert('Could not read the saved draft. Autosave is paused. Start over to discard it.');
+  return undefined;
+}
+
 /** localStorage draft key for a referral id. v2: sections as in the HTML form. */
 function storageKey(id: string): string {
   return `cardiology-request.front-end-with-svelte.${id || 'new'}.v2`;
@@ -81,25 +97,15 @@ class RequestStore {
     this.result = null;
     this.currentStep = 1;
 
-    let draft: Partial<CardiologyRequest> | null = null;
-    if (browser) {
-      const raw = localStorage.getItem(storageKey(key));
-      if (raw) {
-        try {
-          draft = JSON.parse(raw) as Partial<CardiologyRequest>;
-        } catch {
-          // Ignore corrupt storage.
-        }
-      }
-    }
-
+    const draft = readDraft(storageKey(this.id));
+    this.hadDraftAtLoad = !!draft;
+    this.#loaded = draft !== undefined;
     const base = seed ?? createDefaultRequest();
     this.data = mergeRequest(base, draft ?? {});
-    this.hadDraftAtLoad = draft !== null;
-    this.#loaded = true;
   }
 
   reset() {
+    this.#loaded = true;
     this.data = createDefaultRequest();
     this.result = null;
     this.currentStep = 1;
