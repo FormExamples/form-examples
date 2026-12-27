@@ -1,18 +1,7 @@
-import { fetchRegistrations } from './api.js';
 import { sampleRegistrations } from './data.js';
 
 // United Kingdom Birth Registration — registrar / applicant-support
-// dashboard (vanilla ES-module app).
-//
-// On boot we fetch the application list from the backend; on any failure (or
-// empty response) we fall back to sample data and show a small banner. The
-// rendered table is sortable (click any column header) and filterable (search
-// box + readiness-class dropdown + late-registration dropdown).
-//
-// This dashboard is a review tool. It surfaces the engine's readiness
-// classification, the days since birth against the 42-day statutory period, and
-// the late-registration indicator; it makes NO statutory decision and does not
-// register any birth.
+// Sample dashboard. The local fixtures supply the table columns.
 
 // ----------------------------------------------------------------------
 // State
@@ -247,13 +236,6 @@ function renderAll() {
   renderClearButton();
 }
 
-function showStatusBanner(message) {
-  const banner = document.getElementById('status-banner');
-  if (!banner) return;
-  banner.textContent = message;
-  banner.hidden = false;
-}
-
 // ----------------------------------------------------------------------
 // Event handlers
 // ----------------------------------------------------------------------
@@ -309,27 +291,8 @@ function bindFilterInputs() {
 // Bootstrap
 // ----------------------------------------------------------------------
 
-async function loadRegistrations() {
-  // Optimistic: show sample data immediately so the page is never blank, then
-  // try the backend and replace if we get real data back.
+function loadRegistrations() {
   registrations = sampleRegistrations;
-  renderAll();
-
-  try {
-    const items = await fetchRegistrations();
-    if (items && items.length > 0) {
-      registrations = items;
-      const banner = document.getElementById('status-banner');
-      if (banner) banner.hidden = true;
-    } else {
-      showStatusBanner('Showing sample data — backend returned no applications.');
-    }
-  } catch (err) {
-    showStatusBanner(
-      'Showing sample data — backend offline (' + (err && err.message ? err.message : 'fetch failed') + ').'
-    );
-  }
-
   renderAll();
 }
 

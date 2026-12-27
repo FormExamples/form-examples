@@ -1,14 +1,6 @@
-import { fetchPatients } from './api.js';
 import { samplePatients } from './data.js';
 
-// Advance Decision To Refuse Treatment - clinician dashboard
-// (vanilla classic-script app).
-//
-// On boot we fetch the patient list from the backend; on any failure (or
-// empty response) we fall back to sample data and show a small banner. The
-// rendered table is sortable (click any column header) and filterable
-// (search box + validity-status dropdown + life-sustaining dropdown +
-// witnessed dropdown + LPA-status dropdown).
+// Sample dashboard. The local fixtures supply the table columns.
 
 // ----------------------------------------------------------------------
 // State
@@ -286,13 +278,6 @@ function renderAll() {
   renderClearButton();
 }
 
-function showStatusBanner(message) {
-  const banner = document.getElementById('status-banner');
-  if (!banner) return;
-  banner.textContent = message;
-  banner.hidden = false;
-}
-
 // ----------------------------------------------------------------------
 // Event handlers
 // ----------------------------------------------------------------------
@@ -366,33 +351,8 @@ function bindFilterInputs() {
 // Bootstrap
 // ----------------------------------------------------------------------
 
-async function loadPatients() {
-  // Optimistic: show sample data immediately so the page is never blank,
-  // then try the backend and replace if we get real data back.
+function loadPatients() {
   patients = samplePatients;
-  renderAll();
-
-  try {
-    const items = await fetchPatients();
-    if (items && items.length > 0) {
-      patients = items;
-      // Hide any earlier banner if a previous attempt had failed.
-      const banner = document.getElementById('status-banner');
-      if (banner) banner.hidden = true;
-    } else {
-      // Backend reachable but empty - keep sample data and notify.
-      showStatusBanner(
-        'Showing sample data \u2014 backend returned no patients.'
-      );
-    }
-  } catch (err) {
-    showStatusBanner(
-      'Showing sample data \u2014 backend offline (' +
-        (err && err.message ? err.message : 'fetch failed') +
-        ').'
-    );
-  }
-
   renderAll();
 }
 

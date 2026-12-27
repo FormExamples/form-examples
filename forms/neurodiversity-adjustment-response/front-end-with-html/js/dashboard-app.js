@@ -1,14 +1,7 @@
-import { fetchResponses } from './api.js';
 import { followUpUrgencyLabel, legalRiskBandLabel, outcomeClassificationLabel, responseStatusLabel } from './dashboard-types.js';
 import { sampleResponses } from './data.js';
 
-// Neurodiversity Adjustment Response — dashboard (vanilla classic-script app).
-//
-// On boot we fetch the response list from the backend; on any failure (or empty
-// response) we fall back to sample data and show a small banner. The rendered
-// table is sortable (click any column header) and filterable (search box +
-// outcome dropdown + legal-risk dropdown + follow-up-urgency dropdown +
-// flags dropdown).
+// Sample dashboard. The local fixtures supply the table columns.
 
 // ----------------------------------------------------------------------
 // State
@@ -348,13 +341,6 @@ function renderAll() {
   renderClearButton();
 }
 
-function showStatusBanner(message) {
-  const banner = document.getElementById('status-banner');
-  if (!banner) return;
-  banner.textContent = message;
-  banner.hidden = false;
-}
-
 // ----------------------------------------------------------------------
 // Event handlers
 // ----------------------------------------------------------------------
@@ -430,31 +416,8 @@ function bindFilterInputs() {
 // Bootstrap
 // ----------------------------------------------------------------------
 
-async function loadResponses() {
-  // Optimistic: show sample data immediately so the page is never blank,
-  // then try the backend and replace if we get real data back.
+function loadResponses() {
   responses = sampleResponses;
-  renderAll();
-
-  try {
-    const items = await fetchResponses();
-    if (items && items.length > 0) {
-      responses = items;
-      const banner = document.getElementById('status-banner');
-      if (banner) banner.hidden = true;
-    } else {
-      showStatusBanner(
-        'Showing sample data — backend returned no responses.'
-      );
-    }
-  } catch (err) {
-    showStatusBanner(
-      'Showing sample data — backend offline (' +
-        (err && err.message ? err.message : 'fetch failed') +
-        ').'
-    );
-  }
-
   renderAll();
 }
 

@@ -1,4 +1,4 @@
-import { fetchAssessments } from './api.js';
+import { SAMPLE_ASSESSMENTS } from './data.js';
 
   
   const MATURITIES = ['optimising', 'mature', 'developing', 'initial', 'ad-hoc', 'insufficient-data'];
@@ -290,12 +290,10 @@ import { fetchAssessments } from './api.js';
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    fetchAssessments().then(function (rows) {
-      state.rows = rows;
-      renderTiles();
-      renderFilters();
-      renderTable();
-    });
+    state.rows = SAMPLE_ASSESSMENTS.slice();
+    renderTiles();
+    renderFilters();
+    renderTable();
 
     document.getElementById('filter-maturity').addEventListener('change', function (ev) {
       state.filterMaturity = ev.target.value;

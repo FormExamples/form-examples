@@ -1,17 +1,6 @@
-import { fetchEvaluations } from './api.js';
 import { sampleEvaluations } from './data.js';
 
-// Hip Replacement Surgery Evaluation — review dashboard (vanilla JS, native
-// ES modules).
-//
-// On boot we fetch the evaluation list from the back-end; on any failure, or
-// on an empty response, we fall back to the sample data in data.js and show a
-// banner. The table is sortable (click any column header carrying data-sort)
-// and filterable (search box plus OHS-category and candidacy dropdowns).
-//
-// CSV and TSV export come from the shared, form-agnostic js/table-export.js,
-// which the page loads separately and which injects its own toolbar above the
-// table; only the JSON export below is form-specific.
+// Sample dashboard. The local fixtures supply the table columns.
 
 // ----------------------------------------------------------------------
 // State
@@ -264,33 +253,8 @@ function bindSorting() {
   });
 }
 
-function showNotice(message, type) {
-  const el = document.getElementById('source-notice');
-  if (!el) return;
-  el.hidden = false;
-  el.setAttribute('data-type', type);
-  el.textContent = message;
-}
-
-async function loadData() {
-  try {
-    const rows = await fetchEvaluations();
-    if (rows.length > 0) {
-      evaluations = rows;
-      return;
-    }
-    evaluations = sampleEvaluations;
-    showNotice(
-      'The back-end returned no evaluations, so the dashboard is showing sample data.',
-      'info'
-    );
-  } catch (e) {
-    evaluations = sampleEvaluations;
-    showNotice(
-      'The back-end is unavailable, so the dashboard is showing sample data. Start the Axum API on http://localhost:5150 to see live records.',
-      'warning'
-    );
-  }
+function loadData() {
+  evaluations = sampleEvaluations;
 }
 
 async function init() {
@@ -315,7 +279,7 @@ async function init() {
   const json = document.getElementById('export-json');
   if (json) json.addEventListener('click', exportJson);
 
-  await loadData();
+  loadData();
   render();
 }
 

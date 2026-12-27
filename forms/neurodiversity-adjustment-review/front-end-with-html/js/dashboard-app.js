@@ -1,14 +1,7 @@
-import { fetchReviews } from './api.js';
 import { effectivenessBandLabel, nextStepUrgencyLabel, reviewStatusLabel, wellbeingRiskBandLabel } from './dashboard-types.js';
 import { sampleReviews } from './data.js';
 
-// Neurodiversity Adjustment Review — dashboard (vanilla classic-script app).
-//
-// On boot we fetch the review list from the backend; on any failure (or empty
-// response) we fall back to sample data and show a small banner. The rendered
-// table is sortable (click any column header) and filterable (search box +
-// effectiveness dropdown + wellbeing-risk dropdown + next-step-urgency dropdown +
-// flags dropdown).
+// Sample dashboard. The local fixtures supply the table columns.
 
 // ----------------------------------------------------------------------
 // State
@@ -338,13 +331,6 @@ function renderAll() {
   renderClearButton();
 }
 
-function showStatusBanner(message) {
-  const banner = document.getElementById('status-banner');
-  if (!banner) return;
-  banner.textContent = message;
-  banner.hidden = false;
-}
-
 // ----------------------------------------------------------------------
 // Event handlers
 // ----------------------------------------------------------------------
@@ -420,31 +406,8 @@ function bindFilterInputs() {
 // Bootstrap
 // ----------------------------------------------------------------------
 
-async function loadReviews() {
-  // Optimistic: show sample data immediately so the page is never blank,
-  // then try the backend and replace if we get real data back.
+function loadReviews() {
   reviews = sampleReviews;
-  renderAll();
-
-  try {
-    const items = await fetchReviews();
-    if (items && items.length > 0) {
-      reviews = items;
-      const banner = document.getElementById('status-banner');
-      if (banner) banner.hidden = true;
-    } else {
-      showStatusBanner(
-        'Showing sample data — backend returned no reviews.'
-      );
-    }
-  } catch (err) {
-    showStatusBanner(
-      'Showing sample data — backend offline (' +
-        (err && err.message ? err.message : 'fetch failed') +
-        ').'
-    );
-  }
-
   renderAll();
 }
 

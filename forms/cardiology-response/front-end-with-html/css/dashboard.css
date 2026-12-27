@@ -467,3 +467,7 @@ main {
   color: var(--color-text, #1f2937); background: var(--color-surface, #ffffff);
   border-bottom: 3px solid var(--color-warning, #8a6300);
 }
+
+#status-banner[hidden] {
+  display: none;
+}

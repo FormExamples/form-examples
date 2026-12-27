@@ -1,17 +1,8 @@
-import { fetchAssessments } from './api.js';
 import { sampleAssessments } from './data.js';
 import { DOMAIN_LABELS } from './domain-rules.js';
 import { GATE_DECISION_LABELS, READINESS_LABELS, labelFor } from './types.js';
 
-// Perioperative Optimization — review dashboard (vanilla JS, ES modules).
-//
-// The columns that matter here are weeks-to-surgery and the domains short on
-// time: together they say which lists are about to proceed without the
-// optimization they were promised. Default sort is by surgery date ascending,
-// so the most imminent lists are at the top.
-//
-// CSV and TSV export come from the shared js/table-export.js, which the page
-// loads separately; only the JSON export below is form-specific.
+// Sample dashboard. The local fixtures supply the table columns.
 
 /** @type {import('./dashboard-types.js').AssessmentRow[]} */
 let assessments = [];
@@ -263,30 +254,8 @@ function bindSorting() {
   });
 }
 
-function showNotice(message, type) {
-  const el = document.getElementById('source-notice');
-  if (!el) return;
-  el.hidden = false;
-  el.setAttribute('data-type', type);
-  el.textContent = message;
-}
-
-async function loadData() {
-  try {
-    const rows = await fetchAssessments();
-    if (rows.length > 0) {
-      assessments = rows;
-      return;
-    }
-    assessments = sampleAssessments;
-    showNotice('The back-end returned no assessments, so the dashboard is showing sample data.', 'info');
-  } catch (e) {
-    assessments = sampleAssessments;
-    showNotice(
-      'The back-end is unavailable, so the dashboard is showing sample data. Start the Axum API on http://localhost:5150 to see live records.',
-      'warning'
-    );
-  }
+function loadData() {
+  assessments = sampleAssessments;
 }
 
 async function init() {
@@ -313,7 +282,7 @@ async function init() {
   const json = document.getElementById('export-json');
   if (json) json.addEventListener('click', exportJson);
 
-  await loadData();
+  loadData();
   render();
 }
 

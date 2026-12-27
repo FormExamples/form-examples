@@ -1,4 +1,3 @@
-import { fetchChecklists } from './api.js';
 import { SAMPLE_CHECKLISTS } from './data.js';
 import { maturityLabel } from './utils.js';
 
@@ -522,33 +521,15 @@ import { maturityLabel } from './utils.js';
     });
   }
 
-  function applyFetchResult(result) {
-    if (!result || !Array.isArray(result.rows)) return;
-    state.rows = result.rows;
+  function loadSamples() {
+    state.rows = SAMPLE_CHECKLISTS.slice();
     renderTiles();
     renderFilters();
     renderTable();
-    if (result.source === 'cache') {
-      const when = result.fetchedAt ? new Date(result.fetchedAt) : null;
-      const stamp = when
-        ? when.toLocaleString(undefined, {
-            month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
-          })
-        : '';
-      setStatus('Offline — showing cached data from ' + stamp + '.', 'warn');
-    } else if (result.source === 'sample') {
-      // Avoid overwriting an explicit user message (e.g. after Reset).
-      const el = document.getElementById('import-status');
-      if (!el || !el.textContent || el.textContent.trim() === '') {
-        setStatus('Showing bundled sample data (no backend reachable).', 'warn');
-      }
-    } else {
-      setStatus('', '');
     }
-  }
 
   document.addEventListener('DOMContentLoaded', function () {
-    fetchChecklists().then(applyFetchResult);
+    loadSamples();
 
     document.getElementById('filter-maturity').addEventListener('change', function (ev) {
       state.filterMaturity = ev.target.value;

@@ -1,4 +1,4 @@
-import { fetchPerformanceIndicators } from './api.js';
+import { SAMPLE_PERFORMANCE_INDICATORS } from './data.js';
 
 const TOTAL_INDICATORS = 50;
 
@@ -198,13 +198,6 @@ function renderDetail(id) {
   detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-function setStatus(msg, kind) {
-  const el2 = document.getElementById('import-status');
-  if (!el2) return;
-  el2.textContent = msg || '';
-  el2.className = 'import-status' + (kind ? ' import-status-' + kind : '');
-}
-
 function setSort(k) {
   if (state.sortKey === k) state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
   else { state.sortKey = k; state.sortDir = 'asc'; }
@@ -217,29 +210,15 @@ function bindHeaderSorts() {
   });
 }
 
-function applyFetchResult(result) {
-  if (!result || !Array.isArray(result.rows)) return;
-  state.rows = result.rows;
+function loadSamples() {
+  state.rows = SAMPLE_PERFORMANCE_INDICATORS.slice();
   renderTiles();
   renderFilters();
   renderTable();
-  if (result.source === 'cache') {
-    const when = result.fetchedAt ? new Date(result.fetchedAt) : null;
-    const stamp = when
-      ? when.toLocaleString(undefined, {
-          month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
-        })
-      : '';
-    setStatus('Offline — showing cached data from ' + stamp + '.', 'warn');
-  } else if (result.source === 'sample') {
-    setStatus('Showing bundled sample data (no backend reachable).', 'warn');
-  } else {
-    setStatus('', '');
-  }
 }
 
 document.addEventListener('DOMContentLoaded', function () {
-  fetchPerformanceIndicators().then(applyFetchResult);
+  loadSamples();
 
   document.getElementById('filter-search').addEventListener('input', function (ev) {
     state.search = ev.target.value;

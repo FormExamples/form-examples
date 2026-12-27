@@ -1,15 +1,7 @@
-import { fetchChecklists } from './api.js';
 import { sampleChecklists } from './sample-data.js';
 
 // Dashboard controller for the WHO Surgical Safety Checklist review
-// dashboard. Wires up:
-//   - initial data fetch (with sample-data fallback)
-//   - filter bar (status, urgency, specialty, safety flags, free-text search)
-//   - sortable table (toggles asc/desc on column-header click)
-//   - row-click detail modal with all three phases + team roster
-//
-// Vanilla JS, no dependencies, no bundler. Attaches no executable export;
-// every public symbol lives on `window.WhoSurgicalSafetyChecklistDashboard`.
+// Sample dashboard. The local fixtures supply the table columns.
 
 // -------------------------------------------------------------------- //
 // Column definitions for the sortable table.
@@ -817,46 +809,11 @@ function wireModal() {
 // -------------------------------------------------------------------- //
 // Status banner.
 // -------------------------------------------------------------------- //
-function showBanner(message) {
-  const banner = $('status-banner');
-  if (!banner) return;
-  setText(banner, message);
-  banner.hidden = false;
-}
-
 // -------------------------------------------------------------------- //
 // Initial data load.
 // -------------------------------------------------------------------- //
-async function loadData() {
-  const sample = Array.isArray(sampleChecklists) ? sampleChecklists : [];
-
-  if (typeof fetchChecklists === 'function') {
-    try {
-      const rows = await fetchChecklists();
-      if (Array.isArray(rows) && rows.length > 0) {
-        return rows;
-      }
-      showBanner('Backend returned no checklists; showing sample data for demonstration.');
-      return sample;
-    } catch (err) {
-      const reason = err && err.message ? err.message : String(err);
-      showBanner('Could not reach backend (' + reason + '); showing sample data for demonstration.');
-      return sample;
-    }
-  }
-  return sample;
-}
-
-// -------------------------------------------------------------------- //
-// Bootstrap.
-// -------------------------------------------------------------------- //
-async function init() {
-  try {
-    state.rows = await loadData();
-  } catch (e) {
-    state.rows = Array.isArray(sampleChecklists) ? sampleChecklists : [];
-    showBanner('Unexpected error loading checklists; showing sample data.');
-  }
+function init() {
+  state.rows = sampleChecklists;
 
   populateSpecialtyOptions();
   wireFilters();

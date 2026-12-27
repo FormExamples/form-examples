@@ -1,13 +1,6 @@
-import { fetchRecords } from './api.js';
 import { sampleRecords } from './data.js';
 
-// PACU Record — recovery-team dashboard (vanilla classic-script app).
-//
-// On boot we fetch the recovery-record list from the backend; on any failure
-// (or empty response) we fall back to sample data and show a small banner. The
-// rendered table is sortable (click any column header) and filterable (search
-// box + technique dropdown + Aldrete dropdown + readiness-band dropdown +
-// not-ready dropdown).
+// Sample dashboard. The local fixtures supply the table columns.
 
 // ----------------------------------------------------------------------
 // State
@@ -265,13 +258,6 @@ function renderAll() {
   renderClearButton();
 }
 
-function showStatusBanner(message) {
-  const banner = document.getElementById('status-banner');
-  if (!banner) return;
-  banner.textContent = message;
-  banner.hidden = false;
-}
-
 // ----------------------------------------------------------------------
 // Event handlers
 // ----------------------------------------------------------------------
@@ -336,29 +322,8 @@ function bindFilterInputs() {
 // Bootstrap
 // ----------------------------------------------------------------------
 
-async function loadRecords() {
-  // Optimistic: show sample data immediately so the page is never blank,
-  // then try the backend and replace if we get real data back.
+function loadRecords() {
   records = sampleRecords;
-  renderAll();
-
-  try {
-    const items = await fetchRecords();
-    if (items && items.length > 0) {
-      records = items;
-      const banner = document.getElementById('status-banner');
-      if (banner) banner.hidden = true;
-    } else {
-      showStatusBanner(
-        'Showing sample data — backend returned no records.'
-      );
-    }
-  } catch (err) {
-    showStatusBanner(
-      'Showing sample data — backend offline (' + (err && err.message ? err.message : 'fetch failed') + ').'
-    );
-  }
-
   renderAll();
 }
 

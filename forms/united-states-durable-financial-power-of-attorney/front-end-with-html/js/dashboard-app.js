@@ -1,14 +1,6 @@
-import { fetchInstruments } from './api.js';
 import { sampleInstruments } from './data.js';
 
-// United States Durable Financial Power of Attorney -- readiness dashboard
-// (vanilla ES-module app).
-//
-// On boot we fetch the instrument list from the backend; on any failure (or
-// empty response) we fall back to sample data and show a small banner. The
-// table is sortable and filterable (search box, validity class, execution
-// risk). It is a review tool: it surfaces the engine's classification and the
-// governing state rule; it is not legal advice.
+// Sample dashboard. The local fixtures supply the table columns.
 
 // ----------------------------------------------------------------------
 // State
@@ -237,13 +229,6 @@ function renderAll() {
   renderClearButton();
 }
 
-function showStatusBanner(message) {
-  const banner = document.getElementById('status-banner');
-  if (!banner) return;
-  banner.textContent = message;
-  banner.hidden = false;
-}
-
 // ----------------------------------------------------------------------
 // Event handlers
 // ----------------------------------------------------------------------
@@ -299,27 +284,8 @@ function bindFilterInputs() {
 // Bootstrap
 // ----------------------------------------------------------------------
 
-async function loadInstruments() {
-  // Optimistic: show sample data immediately so the page is never blank, then
-  // try the backend and replace if we get real data back.
+function loadInstruments() {
   instruments = sampleInstruments;
-  renderAll();
-
-  try {
-    const items = await fetchInstruments();
-    if (items && items.length > 0) {
-      instruments = items;
-      const banner = document.getElementById('status-banner');
-      if (banner) banner.hidden = true;
-    } else {
-      showStatusBanner('Showing sample data — backend returned no instruments.');
-    }
-  } catch (err) {
-    showStatusBanner(
-      'Showing sample data — backend offline (' + (err && err.message ? err.message : 'fetch failed') + ').'
-    );
-  }
-
   renderAll();
 }
 

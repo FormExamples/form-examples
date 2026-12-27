@@ -1,19 +1,6 @@
-import { fetchNotes } from './api.js';
 import { sampleNotes } from './data.js';
 
-// Inpatient Clinical Note — ward dashboard.
-//
-// On boot we fetch the note list from the backend; on any failure (or empty
-// response) we fall back to sample data and show a small banner. The rendered
-// table is sortable (click any column header) and filterable (search box +
-// note-type, completeness-status, acuity-band, and safety-flag dropdowns).
-//
-// The dashboard shows BOTH gradings side by side, because they answer different
-// questions: completeness is a record-quality property, acuity is a clinical
-// one. A note can be Complete and Critical (a well-documented deterioration —
-// the desired state during an acute event) or Incomplete and Stable (a thin
-// entry on a well patient). Sorting by acuity descending surfaces the sickest
-// patients; sorting by completeness ascending surfaces the documentation debt.
+// Sample dashboard. The local fixtures supply the table columns.
 
 // ----------------------------------------------------------------------
 // State
@@ -310,13 +297,6 @@ function renderAll() {
   renderClearButton();
 }
 
-function showStatusBanner(message) {
-  const banner = document.getElementById('status-banner');
-  if (!banner) return;
-  banner.textContent = message;
-  banner.hidden = false;
-}
-
 // ----------------------------------------------------------------------
 // Event handlers
 // ----------------------------------------------------------------------
@@ -390,28 +370,8 @@ function bindFilterInputs() {
 // Bootstrap
 // ----------------------------------------------------------------------
 
-async function loadNotes() {
-  // Optimistic: show sample data immediately so the page is never blank,
-  // then try the backend and replace if we get real data back.
+function loadNotes() {
   notes = sampleNotes;
-  renderAll();
-
-  try {
-    const items = await fetchNotes();
-    if (items && items.length > 0) {
-      notes = items;
-      const banner = document.getElementById('status-banner');
-      if (banner) banner.hidden = true;
-    } else {
-      showStatusBanner('Showing sample data — backend returned no notes.');
-    }
-  } catch (err) {
-    showStatusBanner(
-      'Showing sample data — backend offline (' +
-        (err && err.message ? err.message : 'fetch failed') + ').'
-    );
-  }
-
   renderAll();
 }
 

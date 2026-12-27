@@ -1,5 +1,4 @@
 import { patients as samplePatients } from './data.js';
-import { fetchPatients } from './api.js';
 
 let patients = [];
 let sortColumn = 'patientName';
@@ -23,11 +22,7 @@ const levelClasses = {
 
 // ─── Initialize ────────────────────────────────────────
 async function init() {
-  try {
-    patients = await fetchPatients();
-  } catch {
-    patients = [...samplePatients];
-  }
+  patients = [...samplePatients];
   renderTable();
   bindEvents();
 }

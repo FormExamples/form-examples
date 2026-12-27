@@ -1,13 +1,6 @@
-import { fetchScreenings } from './api.js';
 import { sampleScreenings } from './data.js';
 
-// Newborn Blood Spot Screening — dashboard (vanilla classic-script app).
-//
-// On boot we fetch the screening list from the backend; on any failure (or
-// empty response) we fall back to sample data and show a small banner. The
-// rendered table is sortable (click any column header) and filterable (search
-// box + outcome dropdown + referral dropdown + adequacy dropdown + carrier
-// dropdown).
+// Sample dashboard. The local fixtures supply the table columns.
 
 // ----------------------------------------------------------------------
 // State
@@ -273,13 +266,6 @@ function renderAll() {
   renderClearButton();
 }
 
-function showStatusBanner(message) {
-  const banner = document.getElementById('status-banner');
-  if (!banner) return;
-  banner.textContent = message;
-  banner.hidden = false;
-}
-
 // ----------------------------------------------------------------------
 // Event handlers
 // ----------------------------------------------------------------------
@@ -353,27 +339,8 @@ function bindFilterInputs() {
 // Bootstrap
 // ----------------------------------------------------------------------
 
-async function loadScreenings() {
+function loadScreenings() {
   screenings = sampleScreenings;
-  renderAll();
-
-  try {
-    const items = await fetchScreenings();
-    if (items && items.length > 0) {
-      screenings = items;
-      const banner = document.getElementById('status-banner');
-      if (banner) banner.hidden = true;
-    } else {
-      showStatusBanner(
-        'Showing sample data — backend returned no screenings.'
-      );
-    }
-  } catch (err) {
-    showStatusBanner(
-      'Showing sample data — backend offline (' + (err && err.message ? err.message : 'fetch failed') + ').'
-    );
-  }
-
   renderAll();
 }
 

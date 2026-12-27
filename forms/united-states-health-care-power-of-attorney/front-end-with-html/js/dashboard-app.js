@@ -1,18 +1,6 @@
-import { fetchDirectives } from './api.js';
 import { sampleDirectives } from './data.js';
 
-// United States Health Care Power of Attorney — reviewer dashboard (vanilla
-// ES-module app).
-//
-// On boot we fetch the directive list from the backend; on any failure (or
-// empty response) we fall back to sample data and show a small banner. The
-// rendered table is sortable (click any column header) and filterable (search
-// box + readiness-class dropdown + execution-risk dropdown).
-//
-// This dashboard is a governance / review tool. It surfaces the engine's
-// readiness classification, the state rule applied, and the execution-risk
-// indication; it gives NO legal advice and does not decide whether a directive
-// is valid.
+// Sample dashboard. The local fixtures supply the table columns.
 
 // ----------------------------------------------------------------------
 // State
@@ -240,13 +228,6 @@ function renderAll() {
   renderClearButton();
 }
 
-function showStatusBanner(message) {
-  const banner = document.getElementById('status-banner');
-  if (!banner) return;
-  banner.textContent = message;
-  banner.hidden = false;
-}
-
 // ----------------------------------------------------------------------
 // Event handlers
 // ----------------------------------------------------------------------
@@ -302,27 +283,8 @@ function bindFilterInputs() {
 // Bootstrap
 // ----------------------------------------------------------------------
 
-async function loadDirectives() {
-  // Optimistic: show sample data immediately so the page is never blank, then
-  // try the backend and replace if we get real data back.
+function loadDirectives() {
   directives = sampleDirectives;
-  renderAll();
-
-  try {
-    const items = await fetchDirectives();
-    if (items && items.length > 0) {
-      directives = items;
-      const banner = document.getElementById('status-banner');
-      if (banner) banner.hidden = true;
-    } else {
-      showStatusBanner('Showing sample data — backend returned no directives.');
-    }
-  } catch (err) {
-    showStatusBanner(
-      'Showing sample data — backend offline (' + (err && err.message ? err.message : 'fetch failed') + ').'
-    );
-  }
-
   renderAll();
 }
 

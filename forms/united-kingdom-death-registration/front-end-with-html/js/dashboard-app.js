@@ -1,16 +1,6 @@
-import { fetchRegistrations } from './api.js';
 import { sampleRegistrations } from './data.js';
 
-// United Kingdom death registration - family / registrar dashboard (vanilla
-// ES-module app).
-//
-// On boot we fetch the registration list from the backend; on any failure (or
-// empty response) we fall back to sample data and show a small banner. The
-// rendered table is sortable (click any column header) and filterable (search
-// box + registration-class dropdown + deadline dropdown).
-//
-// This dashboard is a process-tracking tool. It surfaces the engine's
-// registration class and 5-day deadline status; it is not legal advice.
+// Sample dashboard. The local fixtures supply the table columns.
 
 // ----------------------------------------------------------------------
 // State
@@ -253,13 +243,6 @@ function renderAll() {
   renderClearButton();
 }
 
-function showStatusBanner(message) {
-  const banner = document.getElementById('status-banner');
-  if (!banner) return;
-  banner.textContent = message;
-  banner.hidden = false;
-}
-
 // ----------------------------------------------------------------------
 // Event handlers
 // ----------------------------------------------------------------------
@@ -315,27 +298,8 @@ function bindFilterInputs() {
 // Bootstrap
 // ----------------------------------------------------------------------
 
-async function loadRegistrations() {
-  // Optimistic: show sample data immediately so the page is never blank, then
-  // try the backend and replace if we get real data back.
+function loadRegistrations() {
   registrations = sampleRegistrations;
-  renderAll();
-
-  try {
-    const items = await fetchRegistrations();
-    if (items && items.length > 0) {
-      registrations = items;
-      const banner = document.getElementById('status-banner');
-      if (banner) banner.hidden = true;
-    } else {
-      showStatusBanner('Showing sample data — backend returned no registrations.');
-    }
-  } catch (err) {
-    showStatusBanner(
-      'Showing sample data — backend offline (' + (err && err.message ? err.message : 'fetch failed') + ').'
-    );
-  }
-
   renderAll();
 }
 

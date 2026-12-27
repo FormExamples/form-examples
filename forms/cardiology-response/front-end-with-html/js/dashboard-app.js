@@ -2,13 +2,7 @@ import { fetchResponses } from './api.js';
 import { consultationTypeLabel, followUpUrgencyLabel, responseClassificationLabel, responseStatusLabel, severityLabel } from './dashboard-types.js';
 import { sampleResponses } from './data.js';
 
-// Cardiology Response — interpretation dashboard (vanilla classic-script app).
-//
-// On boot we fetch the response list from the backend; on any failure (or
-// empty response) we fall back to sample data and show a small banner. The
-// rendered table is sortable (click any column header) and filterable
-// (search box + classification dropdown + follow-up-urgency dropdown +
-// safety-flags dropdown).
+// Load live rows first. Only a failed request falls back to samples.
 
 // ----------------------------------------------------------------------
 // State
@@ -133,6 +127,7 @@ function matchesFilters(row) {
   }
   if (filters.classification && row.responseClassification !== filters.classification) return false;
   if (filters.urgency && row.followUpUrgency !== filters.urgency) return false;
+  if (filters.flags && row.flagCount == null) return false;
   const hasFlags = Number(row.flagCount) > 0;
   if (filters.flags === 'yes' && !hasFlags) return false;
   if (filters.flags === 'no' && hasFlags) return false;
@@ -215,6 +210,7 @@ function renderTableHead() {
 }
 
 function renderFlagsCell(flagCount) {
+  if (flagCount == null) return 'Unknown';
   const n = Number(flagCount) || 0;
   if (n === 0) {
     return '<span class="flag-empty">—</span>';
@@ -248,7 +244,7 @@ function renderTableBody() {
       <td class="data-table-td"><span class="band-badge ${classificationClass(row.responseClassification)}">${esc(responseClassificationLabel(row.responseClassification))}</span></td>
       <td class="data-table-td"><span class="severity-badge ${severityClass(row.severity)}">${esc(severityLabel(row.severity))}</span></td>
       <td class="data-table-td"><span class="urgency-badge ${urgencyClass(row.followUpUrgency)}">${esc(followUpUrgencyLabel(row.followUpUrgency))}</span></td>
-      <td class="data-table-td"><span class="numeric-cell">${esc(row.completenessPercent)}%</span></td>
+      <td class="data-table-td"><span class="numeric-cell">${row.completenessPercent == null ? '—' : esc(row.completenessPercent) + '%'}</span></td>
       <td class="data-table-td">${renderFlagsCell(row.flagCount)}</td>
     `;
     body.appendChild(tr);
@@ -356,30 +352,13 @@ function bindFilterInputs() {
 // ----------------------------------------------------------------------
 
 async function loadResponses() {
-  // Optimistic: show sample data immediately so the page is never blank,
-  // then try the backend and replace if we get real data back.
-  responses = sampleResponses;
-  renderAll();
-
   try {
-    const items = await fetchResponses();
-    if (items && items.length > 0) {
-      responses = items;
-      const banner = document.getElementById('status-banner');
-      if (banner) banner.hidden = true;
-    } else {
-      showStatusBanner(
-        'Showing sample data — backend returned no responses.'
-      );
-    }
-  } catch (err) {
-    showStatusBanner(
-      'Showing sample data — backend offline (' +
-        (err && err.message ? err.message : 'fetch failed') +
-        ').'
-    );
+    responses = await fetchResponses();
+    document.getElementById('status-banner').hidden = true;
+  } catch {
+    showStatusBanner('Showing sample data. The dashboard service is unavailable.');
+    responses = sampleResponses;
   }
-
   renderAll();
 }
 

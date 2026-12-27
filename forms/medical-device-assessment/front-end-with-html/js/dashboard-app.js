@@ -3,9 +3,7 @@ import { sampleAssessments } from './data.js';
 
 // Medical Device Assessment - dashboard (vanilla ES module).
 //
-// Shows the sample rows built from examples/personas.json immediately, then
-// tries the backend and replaces them only when it returns rows of the
-// expected shape. Sortable columns, search and four filters.
+// A failed request falls back to labeled sample rows.
 
 /** @type {import('./dashboard-types.js').AssessmentRow[]} */
 let assessments = [];
@@ -185,18 +183,12 @@ function bindFilterInputs() {
 }
 
 async function loadAssessments() {
-  assessments = sampleAssessments;
-  renderAll();
   try {
-    const items = (await fetchAssessments()).filter((r) => r && typeof r === 'object' && 'finalClass' in r && 'device' in r);
-    if (items.length > 0) {
-      assessments = items;
-      document.getElementById('status-banner').hidden = true;
-    } else {
-      showStatusBanner('Showing sample data — backend returned no assessments.');
-    }
-  } catch (err) {
-    showStatusBanner('Showing sample data — backend offline (' + (err && err.message ? err.message : 'fetch failed') + ').');
+    assessments = await fetchAssessments();
+    document.getElementById('status-banner').hidden = true;
+  } catch {
+    showStatusBanner('Showing sample data. The dashboard service is unavailable.');
+    assessments = sampleAssessments;
   }
   renderAll();
 }

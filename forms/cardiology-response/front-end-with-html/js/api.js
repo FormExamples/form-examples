@@ -1,39 +1,29 @@
-// Backend API client for the cardiology response interpretation dashboard.
-//
-// The backend lives at http://localhost:5150 (Axum / axum); the dashboard
-// endpoint returns either a bare JSON array of `ResponseRow` objects or a
-// `{ items, total }` envelope. When the fetch fails (CORS, network, server
-// down) or returns an empty list, callers fall back to the sample data
-// shipped in `data.js` so the page is usable standalone.
-
+// The dashboard route joins each grade to its parent response. The raw
+// response collection has no classification, completeness or urgency.
 const API_BASE = 'http://localhost:5150';
-const RESPONSES_PATH = '/api/cardiology-response/cardiology_responses';
+const DASHBOARD_PATH = '/api/cardiology-response/dashboard';
 
-/**
- * Fetch the response list from the backend.
- *
- * Resolves with the response array on a successful 2xx response. Rejects on
- * any network error or non-2xx response so the caller can fall back to sample
- * data and surface a user-visible notice.
- *
- * Accepts both the bare-array shape (`ResponseRow[]`) and the
- * `{ items, total }` envelope so the dashboard is forwards-compatible with a
- * future paginated endpoint.
- *
- * @returns {Promise<import('./dashboard-types.js').ResponseRow[]>}
- */
-async function fetchResponses() {
-  const res = await fetch(`${API_BASE}${RESPONSES_PATH}`);
-  if (!res.ok) {
-    throw new Error(
-      `Failed to fetch responses: ${res.status} ${res.statusText}`
-    );
-  }
-  /** @type {import('./dashboard-types.js').DashboardResponsesResponse} */
+export async function fetchResponses() {
+  const res = await fetch(API_BASE + DASHBOARD_PATH);
+  if (!res.ok) throw new Error('Dashboard HTTP ' + res.status);
   const data = await res.json();
-  if (Array.isArray(data)) return data;
-  if (data && Array.isArray(data.items)) return data.items;
-  return [];
+  const items = Array.isArray(data) ? data : data.items;
+  if (!Array.isArray(items)) throw new Error('Invalid dashboard response');
+  return items.map(({ response, grade }) => {
+    if (!grade?.cardiologyResponseId || (response && response.id !== grade.cardiologyResponseId)) {
+      throw new Error('Invalid graded response');
+    }
+    return {
+      id: grade.cardiologyResponseId,
+      patientName: response?.patientId ?? '—',
+      consultationType: response?.consultationType ?? '',
+      responseStatus: response?.responseStatus ?? '',
+      respondedDate: response?.respondedDate ?? '',
+      responseClassification: grade.responseClassification,
+      severity: grade.severity,
+      followUpUrgency: grade.followUpUrgency,
+      completenessPercent: grade.completenessPercent,
+      flagCount: null
+    };
+  });
 }
-
-export { fetchResponses, API_BASE };

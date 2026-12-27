@@ -1,12 +1,6 @@
-import { fetchCards } from './api.js';
 import { sampleCards } from './data.js';
 
-// Paediatric Surgery Waiting List Card — booking-office dashboard.
-//
-// On boot we attempt a backend fetch; on any failure (or empty response)
-// we fall back to the sample data and surface a small banner. The
-// rendered table is sortable (click any column header) and filterable
-// (search + specialty + clinical priority + Waiting Time Status).
+// Sample dashboard. The local fixtures supply the table columns.
 
   
 
@@ -312,13 +306,6 @@ import { sampleCards } from './data.js';
     renderSummary();
   }
 
-  function showStatusBanner(message) {
-    const banner = document.getElementById('status-banner');
-    if (!banner) return;
-    banner.textContent = message;
-    banner.hidden = false;
-  }
-
   // ---------------------------------------------------------------------
   // Event handlers
   // ---------------------------------------------------------------------
@@ -364,25 +351,9 @@ import { sampleCards } from './data.js';
   // Bootstrap
   // ---------------------------------------------------------------------
 
-  async function loadCards() {
+  function loadCards() {
     cards = sampleCards;
     populateSpecialtyFilter();
-    renderAll();
-
-    try {
-      const items = await fetchCards();
-      if (items && items.length > 0) {
-        cards = items;
-        const banner = document.getElementById('status-banner');
-        if (banner) banner.hidden = true;
-        populateSpecialtyFilter();
-      } else {
-        showStatusBanner('Showing sample data — backend returned no cards.');
-      }
-    } catch (err) {
-      showStatusBanner('Showing sample data — backend offline (' + (err && err.message ? err.message : 'fetch failed') + ').');
-    }
-
     renderAll();
   }
 

@@ -76,7 +76,7 @@ Required artefacts and their current status:
 | `fhir` | generated |
 | `protobuf` | generated |
 | `openapi` | generated |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
 | `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 | `back-end-with-axum-setup` | generated scaffold script |
@@ -120,3 +120,10 @@ Inherits the monorepo compliance baseline: MDCG 2019-11 Rev.1 (EU MDR), UK Medic
 ```sh
 bin/test-form cardiology-response
 ```
+
+## Dashboard data
+
+Load graded rows from `GET /api/cardiology-response/dashboard`. Use the
+patient identifier and leave unavailable flag counts unknown. Show an empty
+table for an empty list and label bundled examples before rendering them
+if the request fails.

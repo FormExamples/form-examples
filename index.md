@@ -145,23 +145,22 @@ forms/<slug>/
 1. Single-page, step-by-step wizard using `StepNavigation` + `ProgressBar` (SvelteKit) or `<progress class="progress">` + `<ol class="step-list">` (HTML / Lily).
 2. Pure scoring engine split into small files: `types.ts` → `*-rules.ts` → `*-grader.ts` → `flagged-issues.ts`.
 3. Class-based Svelte 5 reactive store (`assessment.svelte.ts`) — no Svelte 3/4 stores.
-4. PDF report generation via SvelteKit server endpoint (`/report/pdf`) using `pdfmake`.
+4. Where provided, `src/lib/report/pdf-client.ts` builds PDFs in the browser with `pdfmake`. Draft keys start with the form slug and often include the record ID. Check the form’s store for the exact key.
 5. Vitest unit tests for grading logic.
 
 ### Dashboard
 
-- SVAR DataGrid with sortable columns and dropdown filters (SvelteKit) or `.data-table-*` family (HTML / Lily).
-- Willow theme wrapper for consistent styling.
-- Backend API client with sample-data fallback.
+- Lily DataGrid with sorting and filters (SvelteKit) or the Lily `.data-table-*` family (HTML).
+- Check each dashboard’s data source. Sample dashboards use local fixtures.
 - Row list shows computed scores, severities, and safety flags.
 
 ### Back-end
 
 - Axum framework with axum routing (default port 5150).
-- Rust scoring engine mirrors TypeScript types with `serde(rename_all = "camelCase")`.
+- Seven forms also have a Rust scoring engine. Shared Rust types use `serde(rename_all = "camelCase")`.
 - sqlx entities against PostgreSQL 19.
 - JSON API only — no HTML rendering, no Tera templates, no HTMX, no Alpine.js, no static assets.
-- Canonical resource at `/api/assessments` (list, create, read, update, submit, result).
+- See each form’s `openapi/combined/openapi.yaml` for its resources under `/api/<slug>/`.
 
 ## Technology stacks
 

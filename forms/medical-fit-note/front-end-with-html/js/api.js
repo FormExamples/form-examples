@@ -96,7 +96,7 @@ async function list(path) {
   const data = await request('GET', path);
   if (Array.isArray(data)) return data.filter((r) => !r.deletedAt);
   if (data && Array.isArray(data.items)) return data.items.filter((r) => !r.deletedAt);
-  return [];
+  throw new Error('Invalid collection');
 }
 
 const post = (path, body) => request('POST', path, body);

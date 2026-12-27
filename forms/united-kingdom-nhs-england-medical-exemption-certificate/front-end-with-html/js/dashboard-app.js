@@ -1,4 +1,4 @@
-import { fetchApplications } from './api.js';
+import { SAMPLE_APPLICATIONS } from './data.js';
 import { CONDITION_LABELS, OUTCOME_LABELS, STATUS_LABELS } from './dashboard-types.js';
 
 /**
@@ -9,7 +9,6 @@ import { CONDITION_LABELS, OUTCOME_LABELS, STATUS_LABELS } from './dashboard-typ
 
   const tbody = document.getElementById("applications-tbody");
   const emptyMsg = document.getElementById("empty-message");
-  const banner = document.getElementById("status-banner");
   const filters = {
     search: document.getElementById("filter-search"),
     outcome: document.getElementById("filter-outcome"),
@@ -56,15 +55,8 @@ import { CONDITION_LABELS, OUTCOME_LABELS, STATUS_LABELS } from './dashboard-typ
     emptyMsg.hidden = matches.length > 0;
   }
 
-  async function load() {
-    const { items: data, source } = await fetchApplications();
-    items = data;
-    if (source === "sample") {
-      banner.hidden = false;
-      banner.textContent = "Backend not reachable — displaying bundled sample applications.";
-    } else {
-      banner.hidden = true;
-    }
+  function load() {
+    items = SAMPLE_APPLICATIONS;
     render();
   }
 

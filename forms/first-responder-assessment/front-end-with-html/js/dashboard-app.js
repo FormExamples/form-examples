@@ -1,16 +1,6 @@
-import { fetchResponders } from './api.js';
 import { sampleResponders } from './data.js';
 
-// First Responder Assessment - management dashboard (vanilla classic-script app).
-//
-// On boot we fetch the responder list from the backend; on any failure (or
-// empty response) we fall back to sample data and show a small banner. The
-// rendered table is sortable (click any column header) and filterable
-// (search box + readiness-level dropdown + competency-level dropdown +
-// role dropdown + training-status dropdown).
-//
-// Default sort puts non-ready / critical responders at the top of the
-// list, surfacing the records that most need management attention.
+// Sample dashboard. The local fixtures supply the table columns.
 
 // ----------------------------------------------------------------------
 // State
@@ -289,13 +279,6 @@ function renderAll() {
   renderClearButton();
 }
 
-function showStatusBanner(message) {
-  const banner = document.getElementById('status-banner');
-  if (!banner) return;
-  banner.textContent = message;
-  banner.hidden = false;
-}
-
 // ----------------------------------------------------------------------
 // Event handlers
 // ----------------------------------------------------------------------
@@ -369,31 +352,8 @@ function bindFilterInputs() {
 // Bootstrap
 // ----------------------------------------------------------------------
 
-async function loadResponders() {
-  // Optimistic: show sample data immediately so the page is never blank,
-  // then try the backend and replace if we get real data back.
+function loadResponders() {
   responders = sampleResponders;
-  renderAll();
-
-  try {
-    const items = await fetchResponders();
-    if (items && items.length > 0) {
-      responders = items;
-      // Hide any earlier banner if a previous attempt had failed.
-      const banner = document.getElementById('status-banner');
-      if (banner) banner.hidden = true;
-    } else {
-      // Backend reachable but empty - keep sample data and notify.
-      showStatusBanner(
-        'Showing sample data — backend returned no responders.'
-      );
-    }
-  } catch (err) {
-    showStatusBanner(
-      'Showing sample data — backend offline (' + (err && err.message ? err.message : 'fetch failed') + ').'
-    );
-  }
-
   renderAll();
 }
 

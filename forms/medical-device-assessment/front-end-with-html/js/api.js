@@ -62,7 +62,8 @@ async function request(method, path, body) {
 /** GET a collection; returns the live (not soft-deleted) rows. */
 async function list(path) {
   const data = await request('GET', path);
-  const items = Array.isArray(data) ? data : data && Array.isArray(data.items) ? data.items : [];
+  const items = Array.isArray(data) ? data : data && Array.isArray(data.items) ? data.items : null;
+  if (!items) throw new Error('Invalid collection');
   return items.filter((r) => r && !r.deletedAt);
 }
 

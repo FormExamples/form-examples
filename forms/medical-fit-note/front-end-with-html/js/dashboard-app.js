@@ -2,12 +2,7 @@ import { fetchFitNotes } from './api.js';
 import { sampleFitNotes } from './data.js';
 import { adviceLabel, approvalLabel } from './types.js';
 
-// Medical Fit Note - clinician dashboard (vanilla ES-module app).
-//
-// On boot we show the sample rows immediately, then try the backend and
-// replace them on success; on failure (or an empty response) we keep the
-// sample rows and show a small banner. The table is sortable (click a column
-// header) and filterable (search + approval + advice + flags).
+// Load live rows first. Only a failed request falls back to samples.
 
 // ----------------------------------------------------------------------
 // State
@@ -258,27 +253,13 @@ function bindFilterInputs() {
 // ----------------------------------------------------------------------
 
 async function loadFitNotes() {
-  // Optimistic: show sample data immediately so the page is never blank.
-  fitNotes = sampleFitNotes;
-  renderAll();
-
   try {
-    const items = await fetchFitNotes();
-    if (items && items.length > 0) {
-      fitNotes = items;
-      const banner = document.getElementById('status-banner');
-      if (banner) banner.hidden = true;
-    } else {
-      showStatusBanner('Showing sample data — backend returned no fit notes.');
-    }
-  } catch (err) {
-    showStatusBanner(
-      'Showing sample data — backend offline (' +
-        (err && err.message ? err.message : 'fetch failed') +
-        ').'
-    );
+    fitNotes = await fetchFitNotes();
+    document.getElementById('status-banner').hidden = true;
+  } catch {
+    showStatusBanner('Showing sample data. The dashboard service is unavailable.');
+    fitNotes = sampleFitNotes;
   }
-
   renderAll();
 }
 

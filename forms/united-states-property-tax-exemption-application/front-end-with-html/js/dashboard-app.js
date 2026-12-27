@@ -1,17 +1,7 @@
-import { fetchApplications } from './api.js';
 import { sampleApplications } from './data.js';
 
 // United States Property Tax Exemption Application - assessor / applicant
-// dashboard (vanilla classic-script app).
-//
-// On boot we fetch the application list from the backend; on any failure (or
-// empty response) we fall back to sample data and show a small banner. The
-// rendered table is sortable (click any column header) and filterable (search
-// box + eligibility-class dropdown + late-filing dropdown).
-//
-// This dashboard is a review tool. It surfaces the engine's eligibility
-// classification, the exemptions claimed and the late-filing indication; it is
-// documentation support, not legal advice, and the county assessor decides.
+// Sample dashboard. The local fixtures supply the table columns.
 
 // ----------------------------------------------------------------------
 // State
@@ -240,13 +230,6 @@ function renderAll() {
   renderClearButton();
 }
 
-function showStatusBanner(message) {
-  const banner = document.getElementById('status-banner');
-  if (!banner) return;
-  banner.textContent = message;
-  banner.hidden = false;
-}
-
 // ----------------------------------------------------------------------
 // Event handlers
 // ----------------------------------------------------------------------
@@ -302,27 +285,8 @@ function bindFilterInputs() {
 // Bootstrap
 // ----------------------------------------------------------------------
 
-async function loadApplications() {
-  // Optimistic: show sample data immediately so the page is never blank, then
-  // try the backend and replace if we get real data back.
+function loadApplications() {
   applications = sampleApplications;
-  renderAll();
-
-  try {
-    const items = await fetchApplications();
-    if (items && items.length > 0) {
-      applications = items;
-      const banner = document.getElementById('status-banner');
-      if (banner) banner.hidden = true;
-    } else {
-      showStatusBanner('Showing sample data — backend returned no applications.');
-    }
-  } catch (err) {
-    showStatusBanner(
-      'Showing sample data — backend offline (' + (err && err.message ? err.message : 'fetch failed') + ').'
-    );
-  }
-
   renderAll();
 }
 

@@ -1,44 +1,61 @@
-#!/bin/sh
-set -eu
-# bin/test-axum-routes — assert every Axum crate exposes its domain HTTP API.
-#
-# Each back-end-with-axum crate has a model per SQL table AND should register a
-# scaffold controller per domain table, wired into app.rs routes() via
-# `.add_route(controllers::<name>::routes())`. A crate whose routes() wires
-# only `auth::routes()` (a single add_route) has a full data layer but exposes
-# NO domain entities over HTTP — a real, easily-missed regression. This gate
-# catches it: every crate must wire at least two routes (auth + >=1 domain).
-#
-# Usage: bin/test-axum-routes
-# Exit non-zero listing any crate that wires only auth.
+#!/usr/bin/env python3
+"""bin/test-axum-routes — require each listed form to register a domain controller.
 
-top="$(git rev-parse --show-toplevel)"
-fail=0
+Check the application's routes function and the nested seed path. Exclude
+framework, OpenAPI and authentication endpoints from the domain check.
+"""
+from pathlib import Path
+import re
+import sys
 
-for app in "$top"/forms/*/back-end-with-axum/src/*/app.rs; do
-    [ -f "$app" ] || continue
-    slug=$(printf '%s' "$app" | sed -E 's#.*/forms/([^/]+)/.*#\1#')
-    n=$(grep -c 'add_route' "$app" 2>/dev/null || echo 0)
-    if [ "$n" -le 1 ]; then
-        echo "FAIL $slug: routes() wires only $n route(s) — no domain controllers exposed" >&2
-        fail=$((fail + 1))
-    fi
-done
+ROOT = Path(__file__).resolve().parents[1]
+REGISTRATION = re.compile(
+    r"\.add_route\(\s*(?:crate::)?controllers::(\w+)::(?:api_)?routes\(\)\s*,?\s*\)"
+)
 
-if [ "$fail" -gt 0 ]; then
-    echo "test-axum-routes: $fail crate(s) expose no domain API" >&2
-    exit 1
-fi
 
-# Seed path: the nested src/<snake>/ layout means fixtures live at
-# src/<snake>/fixtures/; App::seed must not use the old `base.join("users.yaml")`
-# (the test harness's `base` resolves to the flat path → seed fails → every
-# seeding test fails).
-stale_seed=$(grep -rl 'base.join("users.yaml")' "$top"/forms/*/back-end-with-axum/src/*/app.rs 2>/dev/null | wc -l | tr -d ' ')
-if [ "$stale_seed" != "0" ]; then
-    echo "FAIL: $stale_seed crate(s) use the broken base.join(\"users.yaml\") seed path" >&2
-    grep -rl 'base.join("users.yaml")' "$top"/forms/*/back-end-with-axum/src/*/app.rs 2>/dev/null | sed -E 's#.*/forms/([^/]+)/.*#  \1#' >&2
-    exit 1
-fi
+def check(form):
+    apps = list(form.glob("back-end-with-axum/src/*/app.rs"))
+    if len(apps) != 1:
+        return f"expected one app.rs, found {len(apps)}"
+    source = re.sub(r"//[^\n]*|/\*.*?\*/", "", apps[0].read_text(), flags=re.S)
+    routes = re.search(r"fn routes\([^)]*\)[^{]*\{(.*?)\n    }", source, re.S)
+    names = set(REGISTRATION.findall(routes[1])) if routes else set()
+    if not names.difference({"auth", "openapi", "health", "metrics"}):
+        return "no domain controller registered in routes()"
+    dashboard = form / "front-end-with-html/dashboard.html"
+    if dashboard.is_file():
+        sample = 'data-dashboard-source="sample"' in dashboard.read_text()
+        connected = False
+        for script in ("dashboard-app.js", "dashboard.js"):
+            client = dashboard.parent / "js" / script
+            if not client.is_file() or script not in dashboard.read_text():
+                continue
+            if "./api.js" not in client.read_text():
+                continue
+            connected = True
+            api = client.with_name("api.js").read_text()
+            paths = re.findall(r"""['"`](/api/[^'"`]+)['"`]""", api)
+            contract = (form / "openapi/combined/openapi.yaml").read_text()
+            if not paths or any(f"  {path}:" not in contract for path in paths):
+                return "undocumented dashboard resource"
+        if sample == connected:
+            return "expected either an explicit sample dashboard or a connected client"
+    if 'base.join("users.yaml")' in source:
+        return "stale seed path"
 
-echo "test-axum-routes: every Axum crate wires its domain controllers and seeds from the nested fixtures path"
+
+def main():
+    slugs = [row.split("\t")[0] for row in (ROOT / "forms.tsv").read_text().splitlines()]
+    failures = 0
+    for slug in slugs:
+        problem = check(ROOT / "forms" / slug)
+        if problem:
+            print(f"FAIL {slug}: {problem}", file=sys.stderr)
+            failures += 1
+    print(f"test-axum-routes: {len(slugs)} forms, {failures} failed")
+    return int(not slugs or failures > 0)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

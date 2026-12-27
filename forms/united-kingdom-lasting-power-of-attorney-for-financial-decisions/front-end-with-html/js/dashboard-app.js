@@ -1,15 +1,6 @@
-import { fetchLpas } from './api.js';
 import { sampleRows } from './data.js';
 
-// UK LP1F case dashboard (vanilla classic-script app).
-//
-// On boot we fetch the LPA list from the backend; on any failure (or empty
-// response) we fall back to sample data and show a small banner. The rendered
-// table is sortable (click any column header) and filterable (search box +
-// composite-risk dropdown + decision-mode dropdown + validity-band dropdown +
-// blocker dropdown). Validity band and composite risk are produced by the
-// shared validation engine, so the dashboard and the wizard's report stay
-// aligned.
+// Sample dashboard. The local fixtures supply the table columns.
 
 // ----------------------------------------------------------------------
 // State
@@ -252,13 +243,6 @@ function renderAll() {
   renderClearButton();
 }
 
-function showStatusBanner(message) {
-  const banner = document.getElementById('status-banner');
-  if (!banner) return;
-  banner.textContent = message;
-  banner.hidden = false;
-}
-
 // ----------------------------------------------------------------------
 // Event handlers
 // ----------------------------------------------------------------------
@@ -303,24 +287,8 @@ function bindFilterInputs() {
 // Bootstrap
 // ----------------------------------------------------------------------
 
-async function loadRows() {
+function loadRows() {
   rows = sampleRows;
-  renderAll();
-  try {
-    const items = await fetchLpas();
-    if (items && items.length > 0) {
-      rows = items;
-      const banner = document.getElementById('status-banner');
-      if (banner) banner.hidden = true;
-    } else {
-      showStatusBanner('Showing sample data — backend returned no LPAs.');
-    }
-  } catch (err) {
-    showStatusBanner(
-      'Showing sample data — backend offline (' +
-        (err && err.message ? err.message : 'fetch failed') + ').'
-    );
-  }
   renderAll();
 }
 

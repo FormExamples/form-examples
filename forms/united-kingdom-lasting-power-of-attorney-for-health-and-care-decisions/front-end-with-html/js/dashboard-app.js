@@ -1,12 +1,6 @@
-import { fetchLpas } from './api.js';
 import { sampleLpas } from './data.js';
 
-// LP1H case-manager dashboard — vanilla classic-script app.
-//
-// On boot we fetch LPAs from the backend; on any failure (or empty response)
-// we fall back to sample data and show a small banner. The table is sortable
-// (click any column header) and filterable (search box + validity, stage,
-// jurisdiction, and decision-rule dropdowns).
+// Sample dashboard. The local fixtures supply the table columns.
 
 /** @type {import('./types.js').LpaRow[]} */
 let lpas = [];
@@ -233,25 +227,9 @@ function bindFilterControls() {
   }
 }
 
-function showFallbackBanner(message) {
-  const banner = document.getElementById('status-banner');
-  if (!banner) return;
-  banner.textContent = message;
-  banner.hidden = false;
-}
-
-async function boot() {
+function boot() {
   bindFilterControls();
-  try {
-    lpas = await fetchLpas();
-    if (!lpas.length) {
-      lpas = sampleLpas;
-      showFallbackBanner('Backend returned no LPAs; showing sample data.');
-    }
-  } catch (err) {
-    lpas = sampleLpas;
-    showFallbackBanner('Backend unreachable; showing sample data.');
-  }
+  lpas = sampleLpas;
   rerender();
 }
 

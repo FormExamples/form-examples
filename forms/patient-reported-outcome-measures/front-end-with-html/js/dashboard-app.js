@@ -1,4 +1,4 @@
-import { fetchPatientReportedOutcomeMeasures } from './api.js';
+import { SAMPLE_PATIENT_REPORTED_OUTCOME_MEASURES } from './data.js';
 
 const NDI_BAND_LABEL = {
   'no-disability': 'No disability',
@@ -130,13 +130,6 @@ function renderTable() {
   }
 }
 
-function setStatus(msg, kind) {
-  const s = document.getElementById('import-status');
-  if (!s) return;
-  s.textContent = msg || '';
-  s.className = 'import-status' + (kind ? ' import-status-' + kind : '');
-}
-
 function setSort(k) {
   if (state.sortKey === k) state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
   else { state.sortKey = k; state.sortDir = 'asc'; }
@@ -149,27 +142,15 @@ function bindHeaderSorts() {
   });
 }
 
-function applyFetchResult(result) {
-  if (!result || !Array.isArray(result.rows)) return;
-  state.rows = result.rows;
+function loadSamples() {
+  state.rows = SAMPLE_PATIENT_REPORTED_OUTCOME_MEASURES.slice();
   renderTiles();
   renderFilters();
   renderTable();
-  if (result.source === 'cache') {
-    const when = result.fetchedAt ? new Date(result.fetchedAt) : null;
-    const stamp = when
-      ? when.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
-      : '';
-    setStatus('Offline — showing cached data from ' + stamp + '.', 'warn');
-  } else if (result.source === 'sample') {
-    setStatus('Showing bundled sample data (no backend reachable).', 'warn');
-  } else {
-    setStatus('', '');
-  }
 }
 
 document.addEventListener('DOMContentLoaded', function () {
-  fetchPatientReportedOutcomeMeasures().then(applyFetchResult);
+  loadSamples();
 
   const search = document.getElementById('filter-search');
   if (search) search.addEventListener('input', function (ev) {

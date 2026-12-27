@@ -9,14 +9,6 @@ function esc(s) {
     .replace(/'/g, '&#39;');
 }
 
-async function loadAuthorizations() {
-  try {
-    const r = await fetch('/api/united-states-hipaa-authorization-form/authorizations', { headers: { Accept: 'application/json' } });
-    if (r.ok) return await r.json();
-  } catch (_) {}
-  return sampleAuthorizations;
-}
-
 function renderRow(a) {
   const tr = document.createElement('tr');
   tr.className = 'data-table-row';
@@ -33,10 +25,9 @@ function renderRow(a) {
   return tr;
 }
 
-async function main() {
-  const data = await loadAuthorizations();
+function main() {
   const tbody = document.getElementById('rows');
-  tbody.replaceChildren(...data.map(renderRow));
+  tbody.replaceChildren(...sampleAuthorizations.map(renderRow));
 }
 
 window.addEventListener('DOMContentLoaded', main);

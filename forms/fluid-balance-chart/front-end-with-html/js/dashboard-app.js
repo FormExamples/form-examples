@@ -1,12 +1,6 @@
-import { fetchCharts } from './api.js';
 import { sampleCharts } from './data.js';
 
-// Fluid Balance Chart — clinician dashboard (vanilla classic-script app).
-//
-// On boot we fetch the chart list from the backend; on any failure (or empty
-// response) we fall back to sample data and show a small banner. The rendered
-// table is sortable (click any column header) and filterable (search box +
-// ward dropdown + fluid-status dropdown + balance-sign dropdown).
+// Sample dashboard. The local fixtures supply the table columns.
 
 // ----------------------------------------------------------------------
 // State
@@ -283,13 +277,6 @@ function renderAll() {
   renderClearButton();
 }
 
-function showStatusBanner(message) {
-  const banner = document.getElementById('status-banner');
-  if (!banner) return;
-  banner.textContent = message;
-  banner.hidden = false;
-}
-
 // ----------------------------------------------------------------------
 // Event handlers
 // ----------------------------------------------------------------------
@@ -354,29 +341,8 @@ function bindFilterInputs() {
 // Bootstrap
 // ----------------------------------------------------------------------
 
-async function loadCharts() {
-  // Optimistic: show sample data immediately so the page is never blank,
-  // then try the backend and replace if we get real data back.
+function loadCharts() {
   charts = sampleCharts;
-  renderAll();
-
-  try {
-    const items = await fetchCharts();
-    if (items && items.length > 0) {
-      charts = items;
-      const banner = document.getElementById('status-banner');
-      if (banner) banner.hidden = true;
-    } else {
-      showStatusBanner(
-        'Showing sample data — backend returned no charts.'
-      );
-    }
-  } catch (err) {
-    showStatusBanner(
-      'Showing sample data — backend offline (' + (err && err.message ? err.message : 'fetch failed') + ').'
-    );
-  }
-
   renderAll();
 }
 

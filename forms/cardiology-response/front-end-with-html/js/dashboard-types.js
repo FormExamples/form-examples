@@ -36,25 +36,15 @@
  *
  * @typedef {Object} ResponseRow
  * @property {string} id                          - Case identifier of the response
- * @property {string} patientName                 - Patient display name
+ * @property {string} patientName                 - Patient identifier or sample name
  * @property {ConsultationType} consultationType  - Cardiology consultation type
  * @property {ResponseStatus} responseStatus      - Response lifecycle status
  * @property {string} respondedDate               - ISO date "YYYY-MM-DD" of the reply
  * @property {ResponseClassification} responseClassification - Axis A classification
  * @property {Severity} severity                  - Axis B condition severity
  * @property {FollowUpUrgency} followUpUrgency    - Axis D follow-up urgency
- * @property {number} completenessPercent         - Axis C completeness 0..100
- * @property {number} flagCount                   - Number of safety flags raised
- */
-
-/**
- * Response from `GET /api/cardiology-response/cardiology_responses`.
- *
- * The Axum backend returns a bare JSON array of `ResponseRow` objects; the
- * dashboard accepts either a bare array or an `{ items, total }` envelope so
- * future paginated responses are forwards-compatible.
- *
- * @typedef {ResponseRow[] | { items: ResponseRow[], total?: number }} DashboardResponsesResponse
+ * @property {number|null} completenessPercent         - Axis C completeness 0..100
+ * @property {number|null} flagCount                   - Number of safety flags raised
  */
 
 /** Axis A response-classification display label. */

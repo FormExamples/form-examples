@@ -176,8 +176,11 @@ fleet's current conformance.
   and `aria-describedby` wire the inputs to their errors. Focus moves to
   the error summary on validation failure.
 - **Report.** The report is rendered into a `<section class="panel"
-  role="region" aria-live="polite">` placeholder. The PDF endpoint is
-  `/report/pdf` in SvelteKit, served by `pdfmake`.
+  role="region" aria-live="polite">` placeholder. Svelte forms that provide
+  PDF downloads build them in the browser with pdfmake.
+- **Dashboard data.** A dashboard without a matching row API must identify
+  its samples explicitly before rendering them. A connected dashboard must
+  distinguish an empty list from failure. Never present sample rows as live.
 
 ## 6. Back-end contract
 
@@ -185,9 +188,8 @@ fleet's current conformance.
 - `serde(rename_all = "camelCase")` on every struct shared with the
   front-end.
 - **JSON API only.** No HTML rendering, no Tera templates, no HTMX, no
-  Alpine.js, no static assets, no Lily Design System. The canonical
-  resource is `/api/<slug>/assessments` (list, create, read, update, submit,
-  result); see [`AGENTS/back-end-with-axum.md`](AGENTS/back-end-with-axum.md).
+  Alpine.js, no static assets, no Lily Design System. Use each form's
+  `openapi/combined/openapi.yaml` for its resource names and operations.
 - **Every SQL table is reachable over HTTP**, through its own `/api/<slug>/<plural>` routes
   or a hand-written aggregate.
 - **`DELETE` is a soft delete.** It sets `deleted_at` on the row and along its
@@ -241,6 +243,13 @@ Inline reports must also clear stale results on edits to submitted answers
 and changes in repeated rows, even if a subsequent submission fails.
 Browser tests check the multiplicity of repeated answers on reload, inspect
 saved records and verify submitted values and grades in representative reports.
+Verify visible results against pinned persona expectations and require
+explicit expected validation refusals. Check both dashboard export formats
+against the table and fail generation errors for eligible forms. Run the
+import round-trip and restore-banner suites. Reject invalid explicit test
+selections and worker counts. Report completed work, fail missing baseline
+measurements and propagate structural errors. Require a real domain route
+for each crate in the form inventory. Keep worker output bounded.
 
 System-level acceptance (see [`AGENTS.md`](AGENTS.md) `## Verify` for the
 authoritative, up-to-date gate list):
@@ -289,6 +298,11 @@ cargo build && cargo test && cargo clippy  # Axum/Rust
 ```
 
 ## 10. Spec-driven development workflow
+
+Keep independent refactors, dependency upgrades and scoring changes in
+separate commits. Isolate regenerated output where practical. Persistent
+state changes need pre-change fixtures, negative tests, and a rollback
+procedure covering both saved drafts and serialized files.
 
 1. **Update `spec.md`** (this file, or `forms/<slug>/spec/index.md`) to declare
    the new behaviour, contract change, or constraint.
