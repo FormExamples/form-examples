@@ -6,4 +6,6 @@ allowBuilds:
 engineStrict: true
 
 minimumReleaseAgeExclude:
+  - '@fontsource/inter@6.0.1'
+  - '@fontsource/jetbrains-mono@6.0.1'
   - '@lilydesignsystem/svelte-time-zone-picker@0.4.1'
