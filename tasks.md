@@ -18,6 +18,20 @@ bin/axum-soft-delete --check --all && bin/axum-entity-routes --check --all
 
 ## Release handoff, 27 December 2026
 
+- [ ] Check [candidate CI](https://github.com/FormExamples/form-examples/actions/runs/52096534955)
+  on `efdfd47b58`. Seven Rust jobs were running at handoff, with no
+  failures reported. Resolve any failures before tagging.
+- [ ] When the candidate passes, create the annotated `v3.0.4` tag on
+  the green commit, push it to all three mirrors, publish the GitHub
+  release using the 3.0.4 section of `CHANGELOG.md` and verify the release.
+  The subsequent handoff commit only changes this checklist.
+- [x] Publish and verify the [main deployment](https://github.com/FormExamples/form-examples/actions/runs/52096535005)
+  and [public site](https://github.com/FormExamples/formexamples.github.io/actions/runs/52104934778).
+  Chromium opened the catalog, Apgar wizard, reloaded wizard and dashboard
+  without page or asset errors.
+- [x] Publish the three workplace crates at 0.1.4. All nine library tests
+  passed and each crates.io download matched its checksum, source and
+  candidate commit. No Homebrew or WinGet packages were found.
 - [x] Check all 380 scored forms against the coverage baseline. Keep
   `draw-sections.js` in file reports and exclude its DOM rendering from
   scoring targets. All 12 affected forms pass without lowering a baseline.
