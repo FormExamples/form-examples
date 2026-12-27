@@ -136,6 +136,12 @@ def main() -> int:
         for pattern, replacement in OPERATORS:
             print(f"{pattern.pattern}  ->  {replacement or 'N+1'}")
         return 0
+    if args.slugs and (args.all or any(not re.fullmatch(r"[a-z0-9-]+", s) or not os.path.isdir(f"{REPO}/forms/{s}") for s in args.slugs)):
+        parser.error("supply known form names or --all")
+    if args.jobs < 1 or (args.limit is not None and args.limit < 1):
+        parser.error("jobs and limit must be positive")
+    if args.check_baseline and (not os.path.isfile(BASELINE) or not os.path.getsize(BASELINE)):
+        parser.error("missing mutation baseline")
     baseline = {}
     if os.path.exists(BASELINE):
         for row in open(BASELINE):
@@ -148,17 +154,25 @@ def main() -> int:
         slugs = args.slugs
     else:
         parser.error("name forms, or pass --all")
+    if not slugs or len(set(slugs)) != len(slugs):
+        parser.error("expected a nonempty selection of distinct forms")
+    if args.all and args.check_baseline and set(baseline).difference(slugs):
+        parser.error("baseline forms missing from inventory: " + str(sorted(set(baseline).difference(slugs))))
     restore = signal.signal(signal.SIGTERM, lambda *_: sys.exit(130))
     killed_all = total_all = scored = 0
     below, regressed, results = [], [], {}
     with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
         for slug, score, detail in pool.map(lambda s: test_form(s, args.limit), slugs):
             if score is None:
-                if not args.all:
+                if not args.all or slug in baseline or detail != "no personas":
+                    regressed.append(f"{slug}: unmeasured ({detail})")
+                else:
                     print(f"{slug}: skipped ({detail})")
                 continue
             killed, total = score
-            pct = 100.0 * killed / total if total else 100.0
+            if not total and (not args.all or baseline.get(slug, (0, 0))[1]):
+                regressed.append(f"{slug}: no mutants measured")
+            pct = 100.0 * killed / total if total else 0.0
             scored += 1
             killed_all += killed
             total_all += total
@@ -175,11 +189,11 @@ def main() -> int:
             if pct < args.min:
                 below.append(slug)
     signal.signal(signal.SIGTERM, restore)
-    pct = 100.0 * killed_all / total_all if total_all else 100.0
+    pct = 100.0 * killed_all / total_all if total_all else 0.0
     print(f"mutation-test-engines: {scored} forms, {killed_all}/{total_all} mutants killed ({pct:.1f}%)")
     if below:
         print(f"below {args.min}%: {', '.join(below)}", file=sys.stderr)
-    if args.update_baseline:
+    if args.update_baseline and not regressed:
         baseline.update(results)
         with open(BASELINE, "w") as out:
             for slug in sorted(baseline):

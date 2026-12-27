@@ -34,9 +34,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { loadEngine } = require('./lib/engine-loader.js');
-const { loadSvelteEngine } = require('./lib/svelte-engine-loader.js');
-const { ROOT, FLAG_KEY, clone, isObject, random, typeValues, generator, grade, svelteEntry } = require('./test-engine-parity');
+const { ROOT, FLAG_KEY, clone, isObject, grade, prepareComparison } = require('./test-engine-parity');
 
 const ALLOWED = path.join(ROOT, 'etc', 'engine-sql-values-allowed.tsv');
 const NAMES = path.join(ROOT, 'etc', 'engine-sql-values-names.tsv');
@@ -161,29 +159,10 @@ async function checkForm(slug, count) {
     if (!tables.grades.some((t) => t.name === table && t.columns[name])) return { error: `${path.relative(ROOT, NAMES)}: ${field}: no grade column ${column}` };
   }
   if (!tables.grades.length && !tables.flags.length && !tables.rules.length) return { skip: 'no grade table' };
-  const html = await loadEngine(ROOT, slug);
-  if (html.error || !html.ns) return { skip: `HTML engine: ${html.error || 'none'}` };
-  const svelte = await loadSvelteEngine(ROOT, slug);
-
-  const file = path.join(ROOT, 'forms', slug, 'examples', 'personas.json');
-  const doc = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { personas: [] };
-  const bases = doc.personas.map((p) => ({ state: p.state, options: p.options, clock: p.clock || doc.clock }));
-  if (html.factory) {
-    try { bases.push({ state: clone(html.ns[html.factory]()), options: doc.personas[0]?.options, clock: doc.clock }); } catch { /* no blank form */ }
-  }
-  if (!bases.length) return { skip: 'no personas and no blank form' };
-  html.entry = doc.graderHint || html.grader;
-  if (typeof html.ns[html.entry] !== 'function') return { skip: 'no grader found' };
-  html.detector = doc.flagsHint === false ? null : doc.flagsHint || html.flags || null;
-  if (html.detector === html.entry) html.detector = null;
-  const engines = [html];
-  if (!svelte.error) {
-    svelte.entry = svelteEntry(svelte, html.entry, bases[0].state);
-    svelte.detector = html.detector && typeof svelte.ns[html.detector] === 'function' ? html.detector : null;
-    if (svelte.entry) engines.push(svelte);
-  }
-
-  const cases = [...bases, ...Array.from({ length: count }, generator(bases, svelte.error ? {} : typeValues(svelte.src), random(12345)))];
+  const prepared = await prepareComparison(slug, count);
+  if (prepared.status) return { error: prepared.why };
+  const { html, svelte, doc, cases, bases, toSvelte } = prepared;
+  const successes = [0, 0];
   const found = new Map();
   const reached = new Set();
   const loose = new Map(); // fields with no column -> what they held
@@ -201,10 +180,17 @@ async function checkForm(slug, count) {
       if (p) found.set(`${where}\t${p}`, at.join('.'));
     }
   };
-  for (const c of cases) {
-    for (const engine of engines) {
+  for (const [i, c] of cases.entries()) {
+    for (const [side, engine] of [html, svelte].entries()) {
       let r;
-      try { r = grade(engine, doc, c); } catch { continue; } // an impossible answer
+      try {
+        r = grade(engine, doc, side ? { ...c, state: toSvelte(clone(c.state)) } : c);
+      } catch (e) {
+        if (i >= bases.length) continue; // Synthetic combinations may be impossible.
+        const name = doc.personas[i]?.name ?? 'blank';
+        return { error: (side ? 'Svelte' : 'HTML') + ' failed on ' + name + ': ' + e.message };
+      }
+      successes[side]++;
       visit(r.result, [], 'grades', see);
       if (Array.isArray(r.result)) visit(r.result, ['flags'], 'flags', see);
       if (r.flags) visit(r.flags, ['flags'], 'flags', see);
@@ -215,7 +201,7 @@ async function checkForm(slug, count) {
     if ((c.values || c.number) && !reached.has(`${table.name}.${name}`)) unmatched.push(`${table.name}.${name}`);
   }
   for (const field of names.keys()) if (loose.has(field) || !reached.has(names.get(field))) return { error: `${path.relative(ROOT, NAMES)}: no result has the field ${field}` };
-  return { found, unmatched, loose, matched: reached.size, cases: cases.length };
+  return { found, unmatched, loose, successes, matched: reached.size, cases: cases.length };
 }
 
 function rows(file) {
@@ -238,15 +224,21 @@ async function main() {
     console.log(fs.readFileSync(__filename, 'utf8').split('*/')[0].split('\n').slice(2).map((l) => l.replace(/^ \* ?/, '')).join('\n'));
     return 0;
   }
+  if (args.some((a) => a.startsWith('--') && !['--generated', '--unmatched'].includes(a))) return 2;
   const at = args.indexOf('--generated');
   const count = at >= 0 ? Number(args[at + 1]) : 300;
-  if (!Number.isInteger(count) || count < 0) { console.error('error: --generated needs a whole number'); return 2; }
+  if (!Number.isSafeInteger(count) || count < 0 || (at >= 0 && !args[at + 1]?.trim())) { console.error('error: --generated needs a whole number'); return 2; }
   const slugs = args.filter((a, i) => !a.startsWith('--') && !(at >= 0 && i === at + 1));
   const forms = slugs.length ? slugs : fs.readdirSync(path.join(ROOT, 'forms')).filter((s) => fs.existsSync(path.join(ROOT, 'forms', s, 'front-end-with-html'))).sort();
   const allowed = readAllowed();
+  if (!forms.length || forms.some((s) => !/^[a-z0-9-]+$/.test(s) || !fs.existsSync(path.join(ROOT, 'forms', s, 'front-end-with-html')))) {
+    console.error('error: empty or unknown form selection');
+    return 2;
+  }
   const write = console.log;
   let bad = 0;
   let checked = 0;
+  let attempts = 0, htmlGrades = 0, svelteGrades = 0;
   let excepted = 0;
   const badForms = new Set();
   const skipped = {};
@@ -254,10 +246,13 @@ async function main() {
     // Engines may log about odd answers.
     console.log = console.warn = console.error = () => {};
     let r;
-    try { r = await checkForm(slug, count); } catch (e) { r = { skip: String(e.message).split('\n')[0] }; }
+    try { r = await checkForm(slug, count); } catch (e) { r = { error: String(e.message).split('\n')[0] }; }
     console.log = console.warn = console.error = write;
     if (r.error) { write(`FAIL ${slug}: ${r.error}`); bad++; badForms.add(slug); continue; }
     if (r.skip) { (skipped[r.skip] ||= []).push(slug); continue; }
+    attempts += r.cases;
+    htmlGrades += r.successes[0];
+    svelteGrades += r.successes[1];
     if (!r.matched) (skipped['no result field shares a column name'] ||= []).push(slug);
     else checked++;
     for (const [key, field] of r.found) {
@@ -273,14 +268,16 @@ async function main() {
       for (const [field, held] of r.loose) write(`    ${field}: ${[...held].slice(0, 9).join(' ').slice(0, 160)}`);
     }
   }
+  // A reduced smoke run may not reach exceptions requiring generated answers.
   for (const [id, used] of allowed) {
-    if (used || !forms.includes(id.split('\t')[0])) continue;
+    if (count < 300 || used || !forms.includes(id.split('\t')[0])) continue;
     write(`FAIL ${id.replace(/\t/g, ' ')}: no longer needed; take it off ${path.relative(ROOT, ALLOWED)}`);
     bad++;
   }
   for (const [why, list] of Object.entries(skipped)) write(`SKIP ${list.length} (${why})${slugs.length || args.includes('--unmatched') ? ': ' + list.join(' ') : ''}`);
+  write(`Grades: HTML ${htmlGrades}/${attempts}, Svelte ${svelteGrades}/${attempts}`);
   write(`test-engine-sql-values: ${checked} form(s) checked, ${badForms.size} with a refused value, ${excepted} known exception(s)`);
-  return bad ? 1 : 0;
+  return bad || !checked || (slugs.length && checked !== forms.length) ? 1 : 0;
 }
 
 main().then((code) => process.exit(code));

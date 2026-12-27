@@ -3,7 +3,7 @@ set -euf
 
 ## https://github.com/sixarm/unix-shell-script-kit
 
-err() { >&2 printf %s\\n "Error: ${*}"; }
+err() { >&2 printf %s\\n "Error: ${*}"; exit 1; }
 
 directory_exists_or_err() { test -d "$1" || err "Directory should exist: $1"; }
 file_exists_or_err() { test -f "$1" || err "File should exist: $1"; }
@@ -66,7 +66,9 @@ test_repository() {
 
 test_forms() {
     echo "test_forms $top"
-    for x in $("$top/bin/forms-as-kebab-case"); do
+    slugs=$("$top/bin/forms-as-kebab-case")
+    test -n "$slugs" || err "Empty form inventory"
+    for x in $slugs; do
         "$top/bin/test-form" "$x"
     done
 }

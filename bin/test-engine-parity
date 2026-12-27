@@ -38,7 +38,7 @@ const BASELINE = path.join(ROOT, 'etc', 'engine-parity-baseline.tsv');
 const CLOCK = '2026-09-03T12:00:00Z'; // the one bin/test-personas uses
 const FLAG_KEY = /flag|issue/i;
 // Keys that hold wording or a time stamp, not substance.
-const TEXT_KEY = /^(message|description|label|title|text|suggestedAction|action|recommendation|summary|interpretation|rationale|notes?|details?|category|name|reason|advice|guidance|explanation|displayLabel|categoryLabel)$|Label$|Text$|Description$|Message$|Note$|At$|timestamp/i;
+const TEXT_KEY = /^(message|description|label|title|text|suggestedAction|action|summary|interpretation|rationale|notes?|details?|name|reason|advice|guidance|explanation|displayLabel|categoryLabel)$|Label$|Text$|Description$|Message$|Note$|At$|timestamp/i;
 
 const RealDate = Date;
 function withFrozenClock(iso, fn) {
@@ -211,7 +211,7 @@ function svelteEntry(svelte, name, sample) {
   return best || svelte.grader || null;
 }
 
-async function compareForm(slug, count) {
+async function prepareComparison(slug, count) {
   const html = await loadEngine(ROOT, slug);
   if (html.error || !html.ns) return { status: 'not-comparable', why: `HTML engine: ${html.error || 'none'}` };
   const svelte = await loadSvelteEngine(ROOT, slug);
@@ -227,7 +227,7 @@ async function compareForm(slug, count) {
   }
   const bases = doc.personas.map((p) => ({ state: p.state, options: p.options, clock: p.clock || doc.clock }));
   if (html.factory) {
-    try { bases.push({ state: blank(clone(html.ns[html.factory]())), options: doc.personas[0]?.options, clock: doc.clock }); } catch { /* no blank form */ }
+    try { bases.push({ state: blank(clone(html.ns[html.factory]())), options: doc.personas[0]?.options, clock: doc.clock }); } catch (e) { return { status: 'different', why: 'blank state: ' + e.message }; }
   }
   if (!bases.length) return { status: 'not-comparable', why: 'no personas and no blank form' };
 
@@ -253,6 +253,13 @@ async function compareForm(slug, count) {
   if (html.detector && raises(html, (s) => s)) html.detector = null;
   if (svelte.detector && raises(svelte, toSvelte)) svelte.detector = null;
 
+  return { html, svelte, doc, cases, bases, toSvelte, toResult, svelteResult };
+}
+
+async function compareForm(slug, count) {
+  const prepared = await prepareComparison(slug, count);
+  if (prepared.status) return prepared;
+  const { html, svelte, doc, cases, bases, toSvelte, toResult, svelteResult } = prepared;
   const found = new Map();
   let compared = 0;
   let differing = 0;
@@ -265,7 +272,7 @@ async function compareForm(slug, count) {
     let svelteError;
     try { const g = grade(html, doc, c); a = substance({ ...g, result: toResult(g.result) }); } catch (e) { htmlError = String(e.message).split('\n')[0]; }
     try { const g = grade(svelte, doc, { ...c, state: toSvelte(clone(c.state)) }); b = substance({ ...g, result: svelteResult(g.result) }); } catch (e) { svelteError = String(e.message).split('\n')[0]; }
-    if (htmlError && svelteError) return; // an impossible answer to both
+    if (i >= bases.length && htmlError && svelteError) return; // an impossible answer to both
     compared++;
     if (htmlError || svelteError) {
       differing++;
@@ -304,15 +311,20 @@ async function main() {
     console.log(fs.readFileSync(__filename, 'utf8').split('*/')[0].split('\n').slice(2).map((l) => l.replace(/^ \* ?/, '')).join('\n'));
     return 0;
   }
+  if (args.some((a) => a.startsWith('--') && !['--generated', '--verbose', '--update-baseline'].includes(a))) return 2;
   const update = args.includes('--update-baseline');
   const verbose = args.includes('--verbose');
   const at = args.indexOf('--generated');
   const count = at >= 0 ? Number(args[at + 1]) : 300;
-  if (!Number.isInteger(count) || count < 0) { console.error('error: --generated needs a whole number'); return 2; }
+  if (!Number.isSafeInteger(count) || count < 0 || (at >= 0 && !args[at + 1]?.trim())) { console.error('error: --generated needs a whole number'); return 2; }
   const named = args.filter((a, i) => !a.startsWith('--') && !(at >= 0 && i === at + 1));
   if (update && named.length) { console.error('error: --update-baseline covers every form'); return 2; }
   const slugs = named.length ? named : fs.readdirSync(path.join(ROOT, 'forms')).filter((s) => fs.existsSync(path.join(ROOT, 'forms', s, 'front-end-with-html'))).sort();
 
+  if (!slugs.length || slugs.some((s) => !/^[a-z0-9-]+$/.test(s) || !fs.existsSync(path.join(ROOT, 'forms', s, 'front-end-with-html')))) {
+    console.error('error: empty or unknown form selection');
+    return 2;
+  }
   const baseline = readBaseline();
   const rows = [];
   let same = 0;
@@ -350,5 +362,5 @@ async function main() {
 }
 
 // bin/test-engine-sql-values reuses these to grade the same answers.
-module.exports = { differences, substance, ROOT, FLAG_KEY, clone, isObject, random, typeValues, generator, grade, svelteEntry };
+module.exports = { prepareComparison, differences, substance, ROOT, FLAG_KEY, clone, isObject, random, typeValues, generator, grade, svelteEntry };
 if (require.main === module) main().then((code) => process.exit(code));

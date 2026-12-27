@@ -191,6 +191,10 @@ async function runForm(slug, update, problems) {
   try { doc = JSON.parse(fs.readFileSync(file, 'utf8')); }
   catch (e) { problems.push(`${slug}: personas.json invalid JSON: ${e.message}`); return { status: 'FAIL', personas: [] }; }
 
+  if (!Array.isArray(doc.personas) || !doc.personas.length) {
+    problems.push(slug + ': no personas');
+    return { status: 'FAIL', personas: [] };
+  }
   const eng = await loadEngine(REPO_ROOT, slug);
   if (eng.error || !eng.ns) { problems.push(`${slug}: engine not loadable (${eng.error || 'no ns'})`); return { status: 'FAIL', personas: [] }; }
   const graderName = doc.graderHint || eng.grader;
@@ -278,12 +282,21 @@ async function runForm(slug, update, problems) {
 
 async function main() {
   const args = process.argv.slice(2);
+  if (args.some((a) => a.startsWith('--') && !['--check', '--update', '--verbose'].includes(a))) {
+    console.error('Unknown option');
+    process.exit(2);
+  }
   const update = args.includes('--update');
   const verbose = args.includes('--verbose');
   let slugs = args.filter((a) => !a.startsWith('--'));
+  const explicit = slugs.length > 0;
   if (!slugs.length) {
     slugs = execSync(path.join(REPO_ROOT, 'bin', 'forms-as-kebab-case'))
       .toString().split('\n').map((s) => s.trim()).filter(Boolean);
+  }
+  if (!slugs.length || (explicit && slugs.some((s) => !/^[a-z0-9-]+$/.test(s) || !fs.existsSync(personaFile(s))))) {
+    console.error('error: empty selection or named form without personas');
+    process.exit(2);
   }
   const problems = [];
   let pass = 0, fail = 0, none = 0, pPass = 0, pFail = 0;
