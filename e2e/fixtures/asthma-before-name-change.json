@@ -1,0 +1,8 @@
+{
+  "demographics": {
+    "firstName": "Ashley",
+    "lastName": "Example",
+    "dateOfBirth": "1996-01-20",
+    "sex": "female"
+  }
+}

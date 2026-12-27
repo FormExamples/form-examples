@@ -27,7 +27,7 @@ import { validationRules as rules } from './validation-rules.js';
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return emptyAssessment();
-      const parsed = JSON.parse(raw);
+      const parsed = restoreNames(JSON.parse(raw));
       const fresh = emptyAssessment();
       for (const key of Object.keys(fresh)) {
         if (parsed && typeof parsed[key] === 'object' && parsed[key] !== null) {
@@ -1016,3 +1016,19 @@ import { validationRules as rules } from './validation-rules.js';
   } else {
     init();
   }
+
+// Browser name migration (bin/given-family-names).
+function restoreNames(value) {
+  if (!value || typeof value !== 'object') return value;
+  const record = value;
+  for (const [old, current] of [
+    ['firstName', 'givenName'],
+    ['lastName', 'familyName']
+  ]) {
+    if (!Object.hasOwn(record, old)) continue;
+    if (!Object.hasOwn(record, current)) record[current] = record[old];
+    delete record[old];
+  }
+  for (const child of Object.values(record)) restoreNames(child);
+  return value;
+}

@@ -1,3 +1,4 @@
+import { verifyLegacyNames } from '../lib/legacy-asthma.js';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
@@ -71,6 +72,7 @@ if (SLUG === 'cardiology-response') {
     }, prefix + 'A.v1');
     await page.goto(BASE_URL + '/cardiology-response/cardiology-responses/A', { waitUntil: 'networkidle' });
     await expect(page.locator('#clinicalSummary')).toHaveValue('A');
+    await expect.poll(() => page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).patientFamilyName, prefix + 'A.v1')).toBe('Legacy Example');
     await page.getByRole('button', { name: 'Start over', exact: true }).click();
     await page.fill('#clinicalSummary', 'Replacement');
     const saved = (id: string) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), prefix + id + '.v1');
@@ -190,3 +192,9 @@ test('a reopened asthma draft requires a fresh grade before showing a report', a
   await expect(page.getByRole('button', { name: 'Download PDF' })).toBeVisible();
   await expect(page.locator('main').last()).toContainText('After');
 });
+
+if (SLUG === 'asthma-assessment') {
+  test('asthma Svelte restores and imports old names', async ({ page }) => {
+    await verifyLegacyNames(page, BASE_URL + '/asthma-assessment/asthma-assessments/new', 'asthma-assessment.front-end-with-svelte.new.v1', '');
+  });
+}

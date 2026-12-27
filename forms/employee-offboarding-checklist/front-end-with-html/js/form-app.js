@@ -27,6 +27,7 @@ const TOTAL_STEPS = 10;
 // drift -- an older export, a hand-edited file, or a differently-
 // shaped upload.
 function mergeIntoDefaults(parsed) {
+  restoreNames(parsed);
   // Merge over a fresh empty so any newly-added fields default correctly.
   const fresh = emptyAssessment();
 
@@ -1433,3 +1434,19 @@ if (document.readyState === 'loading') {
 // Silence unused-variable lint for the `conditional` helper when a step
 // doesn't reach for it; it's defined for future use.
 void conditional;
+
+// Browser name migration (bin/given-family-names).
+function restoreNames(value) {
+  if (!value || typeof value !== 'object') return value;
+  const record = value;
+  for (const [old, current] of [
+    ['firstName', 'givenName'],
+    ['lastName', 'familyName']
+  ]) {
+    if (!Object.hasOwn(record, old)) continue;
+    if (!Object.hasOwn(record, current)) record[current] = record[old];
+    delete record[old];
+  }
+  for (const child of Object.values(record)) restoreNames(child);
+  return value;
+}

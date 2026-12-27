@@ -31,8 +31,11 @@ Status: **implemented**, gated by `bin/given-family-names`.
 
 Each crate has a migration, `<stamp>_given_family_names`. It moves a stored single name
 to `family_name` whole and leaves `given_name` blank, because no rule can divide a name
-safely. Drafts saved in a browser, and files exported, before 2026-12-23 use the old
-field names; the front ends do not read those fields.
+safely. When reading browser drafts or importing JSON written before 2026-12-23,
+map former keys into the corresponding current fields in that form. Preserve
+explicit current values, including blanks, and keep unrelated properties intact.
+An old single name that became two fields belongs in the family field, whole.
+Perform the conversion before defaults are applied. Keep writing current names.
 
 ## Verification
 

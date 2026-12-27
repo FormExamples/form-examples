@@ -70,7 +70,7 @@ function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return emptyAssessment();
-    return rehydrate(JSON.parse(raw));
+    return rehydrate(restoreNames(JSON.parse(raw)));
   } catch (e) {
     console.warn('Could not parse saved assessment; starting fresh.', e);
     return emptyAssessment();
@@ -1485,4 +1485,20 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', init);
 } else {
   init();
+}
+
+// Browser name migration (bin/given-family-names).
+function restoreNames(value) {
+  if (!value || typeof value !== 'object') return value;
+  const record = value;
+  for (const [old, current] of [
+    ['firstName', 'givenName'],
+    ['lastName', 'familyName']
+  ]) {
+    if (!Object.hasOwn(record, old)) continue;
+    if (!Object.hasOwn(record, current)) record[current] = record[old];
+    delete record[old];
+  }
+  for (const child of Object.values(record)) restoreNames(child);
+  return value;
 }

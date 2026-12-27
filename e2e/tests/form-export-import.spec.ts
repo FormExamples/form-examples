@@ -1,3 +1,4 @@
+import { verifyLegacyNames } from '../lib/legacy-asthma.js';
 import { expect, test } from '@playwright/test';
 import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
@@ -18,8 +19,7 @@ function hasFormExport(slug: string): boolean {
  * each download and carry a filled value, Start over, then import the JSON
  * back in and assert both fields are restored.
  */
-test.skip(!hasFormExport(REFERENCE_FORM), `${REFERENCE_FORM} does not have form-export.js wired`);
-test(`${REFERENCE_FORM} wizard export -> reset -> import round-trips the same values`, async ({
+if (formSlugs().includes(REFERENCE_FORM)) test(`${REFERENCE_FORM} wizard export -> reset -> import round-trips the same values`, async ({
   page,
 }) => {
   page.on('dialog', (d) => d.accept());
@@ -153,6 +153,17 @@ for (const slug of formSlugs()) {
       if (hasTextInput) {
         await expect(textInput).toHaveValue(marker);
       }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
+if (formSlugs().includes('asthma-assessment')) {
+  test('asthma HTML restores and imports old names', async ({ page }) => {
+    const server = await serveDir(htmlDir('asthma-assessment'));
+    try {
+      await verifyLegacyNames(page, server.url + '/index.html', 'asthma-assessment.front-end-form-with-html.v1', 'demographics-');
     } finally {
       await server.stop();
     }

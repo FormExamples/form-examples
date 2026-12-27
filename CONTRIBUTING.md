@@ -203,3 +203,20 @@ say so — never truncate silently.
   additional line on the commit, not a claim about who ran `git commit`. Per
   [`AI_STATEMENT.md`](AI_STATEMENT.md) §10, both are alongside the
   PR-description disclosure, not instead of it.
+
+### Changing persisted answers
+
+Keep unrelated dependency updates, scoring changes and mechanical rewrites
+in separate commits. Update the spec first. Include a synthetic file from
+the previous schema and exercise restore, import, reset and record switching.
+For a browser name change, record the previous keys in
+`etc/browser-name-aliases.tsv` and run `bin/given-family-names --check --all`.
+Keep regenerated artifacts separate for review.
+
+Before trying a migration, save the original synthetic JSON and the exact
+localStorage key and value outside the browser profile. Use a disposable
+profile for testing. To roll back, export any newer edits separately,
+close the form tabs, return to the previous build and restore the original
+value under its original key before opening the form again. Older builds
+can discard renamed fields. Preserve both exports until you have reconciled
+any edits. Never use actual patient data in this example repository.

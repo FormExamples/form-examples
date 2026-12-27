@@ -68,7 +68,7 @@ const STATUS_LABELS = { valid: 'Valid', invalid: 'Invalid', incomplete: 'Incompl
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      const parsed = raw ? JSON.parse(raw) : {};
+      const parsed = raw ? restoreNames(JSON.parse(raw)) : {};
       return { data: {}, ...parsed };
     } catch (_) {
       return { data: {} };
@@ -169,3 +169,21 @@ const STATUS_LABELS = { valid: 'Valid', invalid: 'Invalid', incomplete: 'Incompl
   updateProgress();
   renderSummary();
 })();
+
+// Browser name migration (bin/given-family-names).
+function restoreNames(value) {
+  if (!value || typeof value !== 'object') return value;
+  const record = value;
+  for (const [old, current] of [
+    ['givenNames', 'givenName'],
+    ['patientGivenNames', 'patientGivenName'],
+    ['patientSurname', 'patientFamilyName'],
+    ['surname', 'familyName']
+  ]) {
+    if (!Object.hasOwn(record, old)) continue;
+    if (!Object.hasOwn(record, current)) record[current] = record[old];
+    delete record[old];
+  }
+  for (const child of Object.values(record)) restoreNames(child);
+  return value;
+}

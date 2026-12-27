@@ -97,7 +97,7 @@ class RequestStore {
     this.result = null;
     this.currentStep = 1;
 
-    const draft = readDraft(storageKey(this.id));
+    const draft = restoreNames(readDraft(storageKey(this.id)));
     this.hadDraftAtLoad = !!draft;
     this.#loaded = draft !== undefined;
     const base = seed ?? createDefaultRequest();
@@ -123,10 +123,29 @@ class RequestStore {
    * `#lib/components/ui/FormDataTransfer.svelte`'s JSON import.
    */
   importData(raw: Record<string, unknown>) {
-    this.data = mergeRequest(createDefaultRequest(), raw as Partial<CardiologyRequest>);
+    this.data = mergeRequest(
+      createDefaultRequest(),
+      restoreNames(raw) as Partial<CardiologyRequest>
+    );
     this.result = null;
     this.currentStep = 1;
   }
 }
 
 export const requestStore = new RequestStore();
+
+// Browser name migration (bin/given-family-names).
+function restoreNames<T>(value: T): T {
+  if (!value || typeof value !== 'object') return value;
+  const record = value as Record<string, unknown>;
+  for (const [old, current] of [
+    ['firstName', 'givenName'],
+    ['lastName', 'familyName']
+  ]) {
+    if (!Object.hasOwn(record, old)) continue;
+    if (!Object.hasOwn(record, current)) record[current] = record[old];
+    delete record[old];
+  }
+  for (const child of Object.values(record)) restoreNames(child);
+  return value;
+}

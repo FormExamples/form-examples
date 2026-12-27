@@ -102,7 +102,7 @@ class ResponseStore {
     this.id = id || 'new';
     this.result = null;
     this.currentStep = 1;
-    const draft = readDraft(storageKey(this.id));
+    const draft = restoreNames(readDraft(storageKey(this.id)));
     this.hadDraftAtLoad = !!draft;
     this.#loaded = draft !== undefined;
     replaceRecord(this.data, createDefaultResponse(), seed, draft);
@@ -172,3 +172,16 @@ function deepAssign(target: object, source: object, replace = true) {
 }
 
 export const resultStore = new ResponseStore();
+
+// Browser name migration (bin/given-family-names).
+function restoreNames<T>(value: T): T {
+  if (!value || typeof value !== 'object') return value;
+  const record = value as Record<string, unknown>;
+  for (const [old, current] of [['patientName', 'patientFamilyName']]) {
+    if (!Object.hasOwn(record, old)) continue;
+    if (!Object.hasOwn(record, current)) record[current] = record[old];
+    delete record[old];
+  }
+  for (const child of Object.values(record)) restoreNames(child);
+  return value;
+}

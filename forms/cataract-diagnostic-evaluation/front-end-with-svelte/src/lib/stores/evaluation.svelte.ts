@@ -43,7 +43,7 @@ class EvaluationStore {
       try {
         const raw = localStorage.getItem(storageKey(this.id));
         if (raw) {
-          const parsed = JSON.parse(raw) as Partial<CataractDiagnosticEvaluation>;
+          const parsed = restoreNames(JSON.parse(raw)) as Partial<CataractDiagnosticEvaluation>;
           // Merge stored values over a fresh shape so fields added in a later
           // version do not orphan an existing draft.
           for (const key of Object.keys(fresh) as Array<keyof CataractDiagnosticEvaluation>) {
@@ -98,3 +98,19 @@ class EvaluationStore {
 export const evaluationStore = new EvaluationStore();
 
 export { createDefaultEvaluation };
+
+// Browser name migration (bin/given-family-names).
+function restoreNames<T>(value: T): T {
+  if (!value || typeof value !== 'object') return value;
+  const record = value as Record<string, unknown>;
+  for (const [old, current] of [
+    ['firstName', 'givenName'],
+    ['lastName', 'familyName']
+  ]) {
+    if (!Object.hasOwn(record, old)) continue;
+    if (!Object.hasOwn(record, current)) record[current] = record[old];
+    delete record[old];
+  }
+  for (const child of Object.values(record)) restoreNames(child);
+  return value;
+}

@@ -68,8 +68,12 @@ Generated artefacts (XML, FHIR R5, Protocol Buffers, OpenAPI, Axum setup script)
 - The Rust crate builds (`cargo build`) and tests pass (`cargo test`).
 - `bin/lily-html-refactor --check asthma-assessment` reports no drift.
 - LocalStorage keys preserve draft state across reloads:
-  - `asthma-assessment.front-end-with-html.v1` (HTML)
-  - `asthma-assessment.front-end-with-svelte.v1` (SvelteKit)
+  - `asthma-assessment.front-end-form-with-html.v1` (HTML)
+  - `asthma-assessment.front-end-with-svelte.<id>.v1` (SvelteKit)
+
+Both versions read pre-rename demographics in saved drafts and imported JSON.
+Current keys take precedence even when intentionally blank. Imports replace
+all answers after confirmation and invalidate the previous grade.
 
 ## 7. Compliance
 

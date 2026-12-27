@@ -8,6 +8,7 @@ Which part comes first depends on the culture, so "first" and "last" are wrong f
 many people. A form that asks for the two parts must store the two parts: the API
 cannot see that one is missing when the database has a single name column.
 
+  browser      restore pre-rename draft and import keys in both standalone apps
   names        firstName, first_name, givenNames, given_names, forenames become
                givenName, given_name; lastName, last_name, surname become familyName,
                family_name; with any prefix (childFirstName), in the front ends,
@@ -147,6 +148,8 @@ def reworded(text, slug, suffix):
         kept.append(match[0])
         return f"\0{len(kept) - 1}\0"
 
+    if "// Browser name migration (" in text and slug in ALIASES:
+        text = re.sub(re.escape(adapter(slug, suffix)), hide, text)
     text = KEEP.sub(hide, text)
     for pattern, to in CODE:
         text = pattern.sub(to, text)
@@ -168,6 +171,68 @@ def reworded(text, slug, suffix):
         for pattern, to in LABELS:
             text = pattern.sub(to, text)
     return re.sub(r"\0(\d+)\0", lambda m: kept[int(m[1])], text)
+
+
+# Only exact aliases from the browser schema before the rename are accepted.
+# Both front ends ship independently, so emit the same small adapter in each.
+ALIASES = dict(line.split("\t") for line in (BIN.parent / "etc/browser-name-aliases.tsv").read_text().splitlines())
+
+
+def adapter(slug, suffix):
+    ts = suffix == ".ts"
+    pairs = []
+    for old in ALIASES[slug].split():
+        new = "patientFamilyName" if old == "patientName" else reworded(f"'{old}'", slug, ".js")[1:-1]
+        if old == new:
+            raise ValueError(f"{slug}: unmapped alias {old}")
+        pairs.append(f"    ['{old}', '{new}']")
+    signature = "<T>(value: T): T" if ts else "(value)"
+    cast = " as Record<string, unknown>" if ts else ""
+    rows = "[\n" + ",\n".join(pairs) + "\n  ]"
+    if len(pairs) == 1:
+        rows = "[" + pairs[0].strip() + "]"
+    return f"""// Browser name migration (bin/given-family-names).
+function restoreNames{signature} {{
+  if (!value || typeof value !== 'object') return value;
+  const record = value{cast};
+  for (const [old, current] of {rows}) {{
+    if (!Object.hasOwn(record, old)) continue;
+    if (!Object.hasOwn(record, current)) record[current] = record[old];
+    delete record[old];
+  }}
+  for (const child of Object.values(record)) restoreNames(child);
+  return value;
+}}
+"""
+
+
+def browser_files(form):
+    html = form / "front-end-with-html/js"
+    lib = form / "front-end-with-svelte/src/lib"
+    if form.name == "medical-operation-note":
+        return [html / "wizard.js", lib / "state.svelte.ts"]
+    store, = (lib / "stores").glob("*.svelte.ts")
+    return [html / "form-app.js", store]
+
+
+def browser_adapter(path, slug):
+    text = read(path)
+    block = adapter(slug, path.suffix)
+    if "// Browser name migration (" in text:
+        return re.sub(r"^// Browser name migration .*?^}\n", lambda _: block, text, flags=re.S | re.M)
+    if path.suffix == ".js" and "function mergeIntoDefaults(parsed) {" in text:
+        text = text.replace("function mergeIntoDefaults(parsed) {", "function mergeIntoDefaults(parsed) {\n  restoreNames(parsed);")
+    elif "const draft = readDraft(storageKey(this.id));" in text:
+        text = text.replace("const draft = readDraft(storageKey(this.id));",
+                            "const draft = restoreNames(readDraft(storageKey(this.id)));")
+        if slug == "cardiology-request":
+            text = text.replace("mergeRequest(createDefaultRequest(), raw as Partial<CardiologyRequest>);",
+                                "mergeRequest(\n      createDefaultRequest(),\n      restoreNames(raw) as Partial<CardiologyRequest>\n    );")
+    elif "JSON.parse(raw)" in text:
+        text = text.replace("JSON.parse(raw)", "restoreNames(JSON.parse(raw))")
+    else:
+        raise ValueError(f"{path}: no restore path")
+    return text.rstrip() + "\n\n" + block
 
 
 def two_part(root, slug):
@@ -460,6 +525,15 @@ def main():
     slugs = args.slugs or sorted(p.name for p in (args.root / "forms").iterdir() if (p / "sql").is_dir())
     found = 0
     for slug in slugs:
+        if slug in ALIASES:
+            for path in browser_files(args.root / "forms" / slug):
+                migrated = browser_adapter(path, slug)
+                if read(path) != migrated or migrated.count("restoreNames(") < (2 if path.suffix == ".ts" else 3):
+                    if args.check:
+                        print(f"{path}: missing or stale browser name migration")
+                        found += 1
+                    else:
+                        write(path, migrated)
         if args.check:
             for line in left(args.root, slug):
                 print(line)

@@ -42,7 +42,7 @@ class AssessmentStore {
       try {
         const raw = localStorage.getItem(storageKey(this.id));
         if (raw) {
-          const parsed = JSON.parse(raw) as Partial<PerioperativeOptimization>;
+          const parsed = restoreNames(JSON.parse(raw)) as Partial<PerioperativeOptimization>;
           for (const key of Object.keys(fresh) as Array<keyof PerioperativeOptimization>) {
             const stored = parsed[key];
             if (stored && typeof stored === 'object') {
@@ -90,3 +90,19 @@ class AssessmentStore {
 
 export const assessmentStore = new AssessmentStore();
 export { createDefaultAssessment };
+
+// Browser name migration (bin/given-family-names).
+function restoreNames<T>(value: T): T {
+  if (!value || typeof value !== 'object') return value;
+  const record = value as Record<string, unknown>;
+  for (const [old, current] of [
+    ['firstName', 'givenName'],
+    ['lastName', 'familyName']
+  ]) {
+    if (!Object.hasOwn(record, old)) continue;
+    if (!Object.hasOwn(record, current)) record[current] = record[old];
+    delete record[old];
+  }
+  for (const child of Object.values(record)) restoreNames(child);
+  return value;
+}

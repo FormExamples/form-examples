@@ -73,7 +73,7 @@ class ApplicationStore {
     this.result = null;
     this.currentStep = 1;
 
-    const draft = readDraft(storageKey(this.id));
+    const draft = restoreNames(readDraft(storageKey(this.id)));
     this.hadDraftAtLoad = !!draft;
     this.#loaded = draft !== undefined;
     replaceRecord(this.data, emptyApplication(), draft ?? seed);
@@ -143,3 +143,21 @@ function deepAssign(target: object, source: object, replace = true) {
 }
 
 export const application = new ApplicationStore();
+
+// Browser name migration (bin/given-family-names).
+function restoreNames<T>(value: T): T {
+  if (!value || typeof value !== 'object') return value;
+  const record = value as Record<string, unknown>;
+  for (const [old, current] of [
+    ['forenames', 'givenName'],
+    ['patientForenames', 'patientGivenName'],
+    ['patientSurname', 'patientFamilyName'],
+    ['surname', 'familyName']
+  ]) {
+    if (!Object.hasOwn(record, old)) continue;
+    if (!Object.hasOwn(record, current)) record[current] = record[old];
+    delete record[old];
+  }
+  for (const child of Object.values(record)) restoreNames(child);
+  return value;
+}

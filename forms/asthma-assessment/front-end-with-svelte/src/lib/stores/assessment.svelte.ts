@@ -162,10 +162,36 @@ class AssessmentStore {
     this.result = null;
     this.currentStep = 1;
 
-    const draft = readDraft(storageKey(this.id));
+    const draft = restoreNames(readDraft(storageKey(this.id)));
     this.hadDraftAtLoad = !!draft;
     this.#loaded = draft !== undefined;
     replaceRecord(this.data, createDefaultAssessment(), draft ?? seed);
+  }
+
+  importData(raw: Record<string, unknown>) {
+    if (
+      !raw.demographics ||
+      typeof raw.demographics !== 'object' ||
+      Array.isArray(raw.demographics)
+    ) {
+      throw new Error('Missing demographics');
+    }
+    restoreNames(raw);
+    const defaults = createDefaultAssessment();
+    for (const [section, fields] of Object.entries(defaults)) {
+      if (!Object.hasOwn(raw, section)) continue;
+      const value = raw[section];
+      if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error(section);
+      for (const [key, item] of Object.entries(value)) {
+        const initial = (fields as Record<string, unknown>)[key];
+        if (Array.isArray(initial) && !Array.isArray(item)) throw new Error(key);
+        if (typeof initial === 'string' && typeof item !== 'string') throw new Error(key);
+      }
+    }
+    replaceRecord(this.data, defaults, raw);
+    this.hadDraftAtLoad = false;
+    this.result = null;
+    this.currentStep = 1;
   }
 
   reset() {
@@ -230,3 +256,19 @@ function deepAssign(target: object, source: object, replace = true) {
 }
 
 export const assessment = new AssessmentStore();
+
+// Browser name migration (bin/given-family-names).
+function restoreNames<T>(value: T): T {
+  if (!value || typeof value !== 'object') return value;
+  const record = value as Record<string, unknown>;
+  for (const [old, current] of [
+    ['firstName', 'givenName'],
+    ['lastName', 'familyName']
+  ]) {
+    if (!Object.hasOwn(record, old)) continue;
+    if (!Object.hasOwn(record, current)) record[current] = record[old];
+    delete record[old];
+  }
+  for (const child of Object.values(record)) restoreNames(child);
+  return value;
+}

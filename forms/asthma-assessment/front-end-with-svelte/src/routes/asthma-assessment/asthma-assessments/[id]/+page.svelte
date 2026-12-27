@@ -66,6 +66,25 @@
     goto(`/asthma-assessment/asthma-assessments/${id}/report`);
   }
 
+  let importError = $state('');
+
+  async function importAssessment(input: HTMLInputElement) {
+    const file = input.files?.[0];
+    input.value = '';
+    importError = '';
+    if (!file || !confirm('Replace the current answers with the imported assessment?')) return;
+    const recordId = assessment.id;
+    try {
+      if (file.size > 2 * 1024 * 1024) throw new Error('File too large');
+      const raw = JSON.parse(await file.text());
+      if (assessment.id !== recordId) return;
+      assessment.importData(raw);
+      errors = [];
+    } catch {
+      importError = 'Choose a valid asthma assessment JSON file of 2 MB or less.';
+    }
+  }
+
   function startOver() {
     const seed = sampleAssessments.find((s) => s.id === id)?.data;
     assessment.reset();
@@ -98,6 +117,15 @@
     </ErrorSummary>
   {/if}
 
+  <label>
+    Import JSON
+    <input
+      type="file"
+      accept="application/json,.json"
+      onchange={(event) => importAssessment(event.currentTarget)}
+    />
+  </label>
+  {#if importError}<p role="alert">{importError}</p>{/if}
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Asthma assessment" onsubmit={submit}>

@@ -23,6 +23,7 @@ const TOTAL_STEPS = 7;
 // drift -- an older export, a hand-edited file, or a differently-
 // shaped upload.
 function mergeIntoDefaults(parsed) {
+  restoreNames(parsed);
   const fresh = emptyRequest();
 
   for (const key of Object.keys(fresh)) {
@@ -914,4 +915,20 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', init);
 } else {
   init();
+}
+
+// Browser name migration (bin/given-family-names).
+function restoreNames(value) {
+  if (!value || typeof value !== 'object') return value;
+  const record = value;
+  for (const [old, current] of [
+    ['firstName', 'givenName'],
+    ['lastName', 'familyName']
+  ]) {
+    if (!Object.hasOwn(record, old)) continue;
+    if (!Object.hasOwn(record, current)) record[current] = record[old];
+    delete record[old];
+  }
+  for (const child of Object.values(record)) restoreNames(child);
+  return value;
 }

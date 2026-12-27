@@ -31,7 +31,7 @@ function saveState() {
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) mergeInto(application, JSON.parse(raw));
+    if (raw) mergeInto(application, restoreNames(JSON.parse(raw)));
   } catch (e) {
     console.warn('Could not read LP1H draft from localStorage.', e);
   }
@@ -771,4 +771,17 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', boot);
 } else {
   boot();
+}
+
+// Browser name migration (bin/given-family-names).
+function restoreNames(value) {
+  if (!value || typeof value !== 'object') return value;
+  const record = value;
+  for (const [old, current] of [['givenNames', 'givenName']]) {
+    if (!Object.hasOwn(record, old)) continue;
+    if (!Object.hasOwn(record, current)) record[current] = record[old];
+    delete record[old];
+  }
+  for (const child of Object.values(record)) restoreNames(child);
+  return value;
 }
