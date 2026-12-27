@@ -5,7 +5,8 @@ set -eu
 # static server and answers every question of each form (each answer must
 # stay, come back after a reload, and reach the report); the Svelte harness
 # builds and previews each app, several at a time, checks its welcome route,
-# then runs the same answer-retention sweep.
+# then runs the same answer-retention sweep. The HTML checks include
+# both dashboard downloads, wizard import round trips and draft banners.
 #
 # Usage:
 #   bin/test-e2e [--html] [--svelte] [--all | <slug> ...]
@@ -30,6 +31,7 @@ for arg in "$@"; do
         --svelte) do_svelte=1 ;;
         --all) slugs="" ;;
         --*) echo "unknown flag: $arg" >&2; exit 2 ;;
+        *[!a-z0-9-]*|'') echo "invalid form: $arg" >&2; exit 2 ;;
         *) slugs="$slugs $arg" ;;
     esac
 done
@@ -44,11 +46,12 @@ if [ -n "$slugs" ]; then
 else
     FORMS="$(bin/forms-as-kebab-case | xargs)"
 fi
+[ -n "$FORMS" ] || exit 2
 export FORMS
 
 if [ "$do_html" -eq 1 ]; then
     echo "== HTML front-end E2E sweep (wizard a11y + dashboard export) =="
-    ( cd e2e && pnpm exec playwright test html-smoke dashboard-export html-answers )
+    ( cd e2e && pnpm exec playwright test html-smoke dashboard-export html-answers form-export-import restore-banner )
 fi
 
 if [ "$do_svelte" -eq 1 ]; then

@@ -7,38 +7,10 @@
 // no page error, no validation errors surfaced, and #report rendered a
 // real result instead of the empty-state placeholder.
 //
-// This is a UI-level smoke check, not a field-level one: bin/test-personas
-// already verifies each persona's `expected` grade against the scoring
-// engine at the pure-Node/module level, so re-checking individual expected
-// fields here would just re-derive that result through a second, much
-// slower path. What bin/test-personas CANNOT see is the wizard's own
-// submit-and-render code path — recomputeDerived() / calculateX() /
-// renderReport() wiring, and any DOM code the render touches (e.g. a
-// crash inside a rerender() helper). That is exactly the class of bug this
-// script exists to catch: advance-statement-about-care's `.btn-remove`
-// mismatch (found via the sibling generate-export-samples.mjs) would also
-// have been caught here, since it crashed on any state containing a
-// non-empty array field.
-//
-// personas.json is an engine fixture, not a full wizard-submission one —
-// it deliberately omits administrative fields the scoring engine never
-// reads (clinician name, signature, date typed). Before clicking submit,
-// this script fills any still-empty required field it can recognise (the
-// dominant `[data-required]` convention, plus the two rarer required-
-// radio-group conventions `[data-required-group]` and
-// `[data-required-radio]`) — never touching a field the persona actually
-// set. This is a best-effort fill, not a guarantee: some personas are
-// themselves deliberately incomplete (`missing-*`, `incomplete-*`,
-// "Blank notice...", "...dies with an almost blank record") to exercise
-// the ENGINE's own incompleteness handling — for those, the wizard
-// correctly blocking submission is the wizard working as designed, not a
-// bug. So a validation block after the fill is logged as informational,
-// not a hard failure; only two things count as a hard failure: a page
-// error/exception, and a report that never rendered despite validation
-// having genuinely passed (0 visible errors) — that combination has no
-// legitimate explanation and is exactly the class of bug this script
-// exists to catch (see advance-statement-about-care, found via the
-// sibling generate-export-samples.mjs).
+// Compare the visible result and flags after the wizard fills missing
+// required inputs. Only explicitly pinned validation refusals may block.
+// Each pin binds the normalized full report to its engine expectation.
+// Review changes using the named form and the actual report in a failure.
 //
 // Each persona gets its own fresh page (not just a fresh setState() call
 // on a shared page): reusing one page across a form's several personas
@@ -49,19 +21,19 @@
 // process); only the per-form static file server is shared/reused.
 //
 // Scoped to forms with: a #submit-btn + window.__FORM_STATE__ (the wizard
-// shape this script can drive genetically) AND a real examples/
+// shape this script can drive generically) AND a real examples/
 // personas.json with at least one persona carrying a `state`. Forms
 // missing any of these are reported as SKIP, not silently omitted.
 //
 // Usage:
 //   node e2e/verify-personas.mjs [slug...]
 //
-// With no slugs, runs the full eligible fleet. Exits non-zero if any
-// persona hits a hard failure (page error, or a report that never
-// rendered despite clean validation). Validation blocks are printed as
-// informational notes, not counted as failures.
+// With no slugs, run the full eligible fleet. Unexpected validation
+// errors, missing reports and changed outputs all fail the check.
 
+import { setWizardState } from './lib/wizard-state.mjs';
 import { chromium } from '@playwright/test';
+import { checkReport, reportPin } from './lib/report-check.mjs';
 import { execSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
@@ -70,6 +42,8 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = resolve(fileURLToPath(import.meta.url), '..');
 const REPO_ROOT = resolve(HERE, '..');
+
+const pins = JSON.parse(readFileSync(join(HERE, 'fixtures/browser-reports.json'), 'utf8'));
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -122,11 +96,12 @@ function eligibility(slug) {
   if (!existsSync(personasPath)) return { ok: false, reason: 'no-personas' };
   let personas;
   try {
-    personas = JSON.parse(readFileSync(personasPath, 'utf8')).personas;
+    const doc = JSON.parse(readFileSync(personasPath, 'utf8'));
+    personas = doc.personas.map((p) => ({ ...p, clock: p.clock ?? doc.clock, slug }));
   } catch {
     return { ok: false, reason: 'personas-unparseable' };
   }
-  personas = (personas ?? []).filter((p) => p && p.state);
+  if (personas.some((p) => !p.state || !p.name)) return { ok: false, reason: 'invalid-persona' };
   if (personas.length === 0) return { ok: false, reason: 'no-persona-state' };
   return { ok: true, dir, personas };
 }
@@ -164,6 +139,13 @@ const FILL_REQUIRED_FIELDS = () => {
       const form = el.closest('form') ?? document;
       if (el.name && !form.querySelector(`input[name="${el.name}"]:checked`)) {
         el.checked = true;
+        fire(el);
+      }
+    } else if (type === 'datetime-local') {
+      // Supply missing transport logistics. Preserve deliberately omitted
+      // signatures and clinical start times for the refusal cases.
+      if (!el.value && el.id.endsWith('-departureDateTime')) {
+        el.value = '2026-09-01T12:00';
         fire(el);
       }
     } else if (type === 'date') {
@@ -206,15 +188,14 @@ async function checkOnePersona(browser, serverUrl, persona) {
   const hardFailures = [];
   const notes = [];
   const pageErrors = [];
-  const page = await browser.newPage();
+  const page = await browser.newPage({ locale: 'en-US', timezoneId: 'UTC' });
   const onPageError = (err) => pageErrors.push(err.message ?? String(err));
   page.on('pageerror', onPageError);
   try {
-    await page.goto(`${serverUrl}/index.html`, { waitUntil: 'networkidle' });
-    await page.evaluate((state) => window.__FORM_STATE__.setState(state), persona.state);
-    await page.waitForTimeout(50);
+    await page.clock.setFixedTime(new Date(persona.clock ?? '2026-09-03T12:00:00Z'));
+    await page.goto(`${serverUrl}/index.html`, { waitUntil: 'load' });
+    await setWizardState(page, persona.slug, persona.state);
     await page.evaluate(FILL_REQUIRED_FIELDS);
-    await page.waitForTimeout(50);
 
     const submitBtn = page.locator('#submit-btn');
     if ((await submitBtn.count()) === 0) {
@@ -222,37 +203,37 @@ async function checkOnePersona(browser, serverUrl, persona) {
       return { hardFailures, notes };
     }
     await submitBtn.click();
-    await page.waitForTimeout(200);
+    await page.waitForFunction(() => {
+      const errors = document.getElementById('error-summary');
+      const report = document.getElementById('report');
+      return (errors && !errors.hidden) || (report && report.innerText.trim() && !report.matches(':has(> p.empty-message:only-child)'));
+    }, undefined, { timeout: 5000 });
 
     if (pageErrors.length > 0) {
       hardFailures.push(`page error on submit: ${pageErrors[0]}`);
       return { hardFailures, notes };
     }
 
-    let validationBlocked = false;
+    let refusal = '';
     const errorSummary = page.locator('#error-summary');
     if ((await errorSummary.count()) > 0) {
       const hidden = await errorSummary.evaluate((el) => el.hidden);
       if (!hidden) {
-        validationBlocked = true;
-        const text = (await errorSummary.innerText()).trim().slice(0, 200);
-        notes.push(`validation blocked submission (possibly a deliberately-incomplete persona): ${text}`);
+        refusal = (await errorSummary.innerText()).trim() || 'empty error summary';
       }
     }
 
     const report = page.locator('#report');
     if ((await report.count()) > 0) {
-      const html = (await report.innerHTML()).trim();
-      // A real report can legitimately reuse the same "empty-message"
-      // class for an internal "no items in this sub-section" line (e.g.
-      // "No safety flags raised.") — checking for that substring ANYWHERE
-      // in the report false-positives on those. The actual unsubmitted
-      // placeholder is the report's ENTIRE content, so check the start of
-      // the string instead of an anywhere-substring search.
-      const isPlaceholder = html === '' || /^<p class="empty-message">/.test(html);
-      if (isPlaceholder && !validationBlocked) {
-        hardFailures.push('report never rendered despite validation reporting no errors');
-      }
+      const text = await report.isVisible() ? await report.innerText() : '';
+      const pin = pins[persona.slug]?.[persona.name];
+      const problem = checkReport(persona.slug, persona, text, refusal, pin);
+      if (problem) {
+        hardFailures.push(problem);
+        if (!refusal && text.trim()) {
+          hardFailures.push('Review the visible report before updating its pin: ' + JSON.stringify(reportPin(persona, text)));
+        }
+      } else if (refusal) notes.push('expected refusal: ' + refusal);
     } else {
       hardFailures.push('no #report element found');
     }
@@ -280,10 +261,14 @@ async function verifyForm(browser, dir, personas) {
 }
 
 async function main() {
-  const args = process.argv.slice(2);
-  const slugs = args.filter((a) => !a.startsWith('--'));
+  const slugs = process.argv.slice(2);
+  if (slugs.some((s) => !/^[a-z0-9-]+$/.test(s))) throw new Error('Invalid form name');
   const targets = slugs.length ? slugs : allFormSlugs();
 
+  if (!targets.length) throw new Error('No forms selected');
+  if (!slugs.length && Object.keys(pins).some((slug) => !targets.includes(slug))) {
+    throw new Error('Obsolete browser report fixture');
+  }
   const browser = await chromium.launch();
   let formsPassed = 0;
   let formsFailed = 0;
@@ -297,7 +282,18 @@ async function main() {
     for (const slug of targets) {
       const elig = eligibility(slug);
       if (!elig.ok) {
+        if (slugs.length || pins[slug] || !['no-submit-btn', 'no-form-state-contract', 'no-personas'].includes(elig.reason)) {
+          formsFailed++;
+          failures.push(slug + ': ' + elig.reason);
+        }
         skipped[elig.reason] = (skipped[elig.reason] ?? 0) + 1;
+        continue;
+      }
+
+      const names = new Set(elig.personas.map((p) => p.name));
+      if (names.size !== elig.personas.length || Object.keys(pins[slug] ?? {}).some((name) => !names.has(name))) {
+        formsFailed++;
+        failures.push(slug + ': duplicate or missing browser persona');
         continue;
       }
 
@@ -345,10 +341,10 @@ async function main() {
     for (const f of failures) console.log(`  ${f}`);
   }
   if (noteLines.length > 0) {
-    console.log('Notes (validation blocked submission — not counted as failures):');
+    console.log('Expected validation refusals:');
     for (const n of noteLines) console.log(`  ${n}`);
   }
-  process.exit(formsFailed > 0 ? 1 : 0);
+  process.exit(formsFailed || !personasChecked ? 1 : 0);
 }
 
 main();

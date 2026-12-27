@@ -10,13 +10,13 @@ export const REPO_ROOT = resolve(HERE, '..', '..');
  * The list of form slugs the current run should exercise.
  *
  * `FORMS` env var (space- or comma-separated) narrows the run; otherwise every
- * form slug from bin/forms-as-kebab-case is used. Slugs are filtered to those
+ * form slug from bin/forms-as-kebab-case is used. Require distinct slugs
  * whose HTML front-end actually exists on disk.
  */
 export function formSlugs(): string[] {
   const fromEnv = (process.env.FORMS ?? '').trim();
   let slugs: string[];
-  if (fromEnv) {
+  if (process.env.FORMS !== undefined) {
     slugs = fromEnv.split(/[\s,]+/).filter(Boolean);
   } else {
     const out = execSync('bin/forms-as-kebab-case', {
@@ -25,9 +25,13 @@ export function formSlugs(): string[] {
     });
     slugs = out.split('\n').map((s) => s.trim()).filter(Boolean);
   }
-  return slugs.filter((slug) =>
-    existsSync(resolve(REPO_ROOT, 'forms', slug, 'front-end-with-html', 'index.html')),
-  );
+  if (!slugs.length || new Set(slugs).size !== slugs.length) throw new Error('Expected distinct form slugs');
+  for (const slug of slugs) {
+    if (!/^[a-z0-9-]+$/.test(slug) || !existsSync(resolve(REPO_ROOT, 'forms', slug, 'front-end-with-html', 'index.html'))) {
+      throw new Error('Unknown HTML form: ' + slug);
+    }
+  }
+  return slugs;
 }
 
 export function htmlDir(slug: string): string {

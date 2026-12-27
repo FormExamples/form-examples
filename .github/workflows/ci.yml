@@ -739,7 +739,7 @@ jobs:
       - name: Mutants must not survive more than the recorded baseline
         run: bin/mutation-test-engines --check-baseline --jobs 4
 
-  # Slow checks in a real browser: every persona typed into its wizard, every form
+  # Slow checks in a real browser: eligible personas injected into their wizards, every form
   # submitted blank, and the committed export samples. Nightly and manual only.
   browser:
     name: Browser gates (nightly)
@@ -756,7 +756,7 @@ jobs:
       - name: Install E2E harness deps and browser
         working-directory: e2e
         run: pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium
-      - name: Personas grade the same through the real page
+      - name: Check visible persona reports and expected validation refusals
         run: bin/verify-personas
       - name: A blank form submits without a crash
         if: always()

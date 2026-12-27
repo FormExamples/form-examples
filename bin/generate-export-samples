@@ -11,7 +11,8 @@ set -eu
 #
 # Scoped to forms with both js/form-export.js wired
 # (bin/form-export-import-refactor) and a real examples/personas.json.
-# Forms missing either are reported as SKIP, not silently omitted.
+# A named form must be eligible. A browser error or missing, empty or
+# malformed download fails both generation and checking.
 #
 # Usage:
 #   bin/generate-export-samples [--check] [<slug> ...]

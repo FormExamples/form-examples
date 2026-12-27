@@ -23,6 +23,8 @@
 // change is pending (CI drift detector). Default (no flags): generate
 // and write. With no slugs, runs the full eligible fleet.
 
+import { setWizardState } from './lib/wizard-state.mjs';
+import { downloadSamples } from './lib/download-samples.mjs';
 import { chromium } from '@playwright/test';
 import { execSync } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -92,29 +94,23 @@ function eligibility(slug) {
 
 async function generateOne(browser, slug, dir, persona) {
   const server = await serveDir(dir);
-  const page = await browser.newPage();
-  const result = { csv: null, tsv: null };
+  let page;
+  const errors = [];
   try {
+    page = await browser.newPage();
+    page.on('pageerror', (error) => errors.push(error));
     await page.goto(`${server.url}/index.html`, { waitUntil: 'networkidle' });
-    await page.evaluate((state) => window.__FORM_STATE__.setState(state), persona.state);
+    await setWizardState(page, slug, persona.state);
     // setState() re-renders synchronously; a short settle avoids racing the
     // export toolbar's own re-check of window.__FORM_STATE__ on some forms.
     await page.waitForTimeout(100);
 
-    for (const [label, key] of [['Download CSV', 'csv'], ['Download TSV', 'tsv']]) {
-      const btn = page.getByRole('button', { name: label });
-      if ((await btn.count()) === 0) continue;
-      const [download] = await Promise.all([page.waitForEvent('download'), btn.click()]);
-      const stream = await download.createReadStream();
-      const chunks = [];
-      for await (const c of stream) chunks.push(c);
-      result[key] = Buffer.concat(chunks).toString('utf8');
-    }
+    const result = await downloadSamples(page);
+    if (errors.length) throw errors[0];
+    return result;
   } finally {
-    await page.close();
-    await server.stop();
+    await Promise.all([page?.close(), server.stop()]);
   }
-  return result;
 }
 
 async function main() {
@@ -123,7 +119,10 @@ async function main() {
   const slugs = args.filter((a) => !a.startsWith('--'));
   const targets = slugs.length ? slugs : allFormSlugs();
 
+  if (!targets.length || targets.some((s) => !/^[a-z0-9-]+$/.test(s)) ||
+      args.some((s) => s.startsWith('--') && s !== '--check')) throw new Error('Invalid selection');
   const browser = await chromium.launch();
+  let errors = 0;
   let changed = 0;
   let unchanged = 0;
   const skipped = {};
@@ -131,6 +130,12 @@ async function main() {
     for (const slug of targets) {
       const elig = eligibility(slug);
       if (!elig.ok) {
+        const examples = resolve(REPO_ROOT, 'forms', slug, 'examples');
+        const tracked = ['csv', 'tsv'].some((ext) => existsSync(join(examples, 'export-sample.' + ext)));
+        if (slugs.length || tracked || !['no-form-export', 'no-personas'].includes(elig.reason)) {
+          console.error(slug + ': ' + elig.reason);
+          errors++;
+        }
         skipped[elig.reason] = (skipped[elig.reason] ?? 0) + 1;
         continue;
       }
@@ -140,12 +145,8 @@ async function main() {
       try {
         ({ csv, tsv } = await generateOne(browser, slug, elig.dir, elig.persona));
       } catch (e) {
-        skipped['error'] = (skipped['error'] ?? 0) + 1;
+        errors++;
         console.error(`  ERROR ${slug}: ${e.message?.split('\n')[0] ?? e}`);
-        continue;
-      }
-      if (csv === null && tsv === null) {
-        skipped['no-export-buttons-rendered'] = (skipped['no-export-buttons-rendered'] ?? 0) + 1;
         continue;
       }
 
@@ -154,7 +155,7 @@ async function main() {
       const tsvPath = join(examplesDir, 'export-sample.tsv');
       const currentCsv = existsSync(csvPath) ? readFileSync(csvPath, 'utf8') : null;
       const currentTsv = existsSync(tsvPath) ? readFileSync(tsvPath, 'utf8') : null;
-      const willChange = (csv !== null && csv !== currentCsv) || (tsv !== null && tsv !== currentTsv);
+      const willChange = csv !== currentCsv || tsv !== currentTsv;
 
       if (!willChange) {
         unchanged++;
@@ -162,8 +163,8 @@ async function main() {
       }
       changed++;
       if (!check) {
-        if (csv !== null) writeFileSync(csvPath, csv);
-        if (tsv !== null) writeFileSync(tsvPath, tsv);
+        writeFileSync(csvPath, csv);
+        writeFileSync(tsvPath, tsv);
       } else {
         console.log(`  would change: ${slug}`);
       }
@@ -178,7 +179,8 @@ async function main() {
   for (const [reason, count] of Object.entries(skipped).sort()) {
     console.log(`  SKIP (${reason}): ${count}`);
   }
-  process.exit(check && changed > 0 ? 1 : 0);
+  const failed = errors > 0 || changed + unchanged === 0 || (check && changed > 0);
+  process.exit(failed ? 1 : 0);
 }
 
 main();

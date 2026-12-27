@@ -3,11 +3,10 @@ set -eu
 # bin/verify-personas — for every eligible form, drive the real wizard
 # through a headless browser for EVERY entry in examples/personas.json:
 # inject that persona's state via window.__FORM_STATE__.setState(), click
-# the real #submit-btn, and assert the wizard actually completed (no page
-# error, no unexpected validation errors, #report left its empty-state
-# placeholder). A UI-level complement to bin/test-personas, which verifies
-# the same personas' expected grades at the pure-engine level but never
-# drives the wizard's own submit/render code path.
+# the real #submit-btn, and check the normalized visible report and flags
+# against the pinned browser fixture. Only a named persona with matching
+# validation errors can pass without submitting. The separate bin/test-personas
+# checks the unedited answers against the scoring engine.
 #
 # Scoped to forms with a #submit-btn + window.__FORM_STATE__ wizard shape
 # and a real examples/personas.json. Forms missing either are reported as

@@ -61,6 +61,28 @@ page lists each gate, what it proves, and how it runs in CI
 - **e2e-svelte** — a 4-way sharded matrix that answers every question of each
   Svelte front-end (`e2e/tests/svelte-answers.spec.ts`); same scope.
 
+## Browser report fixtures
+
+Run `bin/verify-personas <slug>` and `bin/test-personas <slug>` together.
+The browser injects the persona through the HTML import contract and supplies
+missing required values such as transport details. The engine test uses the
+original answers. The browser runs in US English and UTC with a fixed clock.
+Only the HTML forms exposing the state contract and submit button participate.
+
+`e2e/fixtures/browser-reports.json` records a readable prefix of each rendered
+report, a digest of its complete visible text including flags, and a digest
+of the original engine expectation. Whitespace is normalized. A refusal
+instead records the expected validation message for that particular case.
+A changed grade, flag or unrelated wording can all change a report digest.
+Apgar totals and flags and H&P completeness also have direct value checks.
+
+On a failure, compare the displayed report with the form spec, the input
+after required fields were filled and the engine expectation. For an
+intentional change, review the proposed fixture printed by the check,
+replace that persona’s entry and rerun the two commands. Record a refusal
+only for an intentionally incomplete case. Keep changes to the fixtures
+separate from changes to scoring logic.
+
 ## Sharding
 
 `bin/forms-shard <index> <total>` deterministically splits the sorted form list

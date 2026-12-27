@@ -88,3 +88,179 @@ for (const failedFile of ['pdfmake.min.js', 'vfs_fonts.js']) {
       : ['pdfmake.min.js', 'vfs_fonts.js', 'vfs_fonts.js']);
   });
 }
+
+test('parity compares coded categories and recommendations even if omitted', () => {
+  for (const [key, before, after] of [
+    ['category', 'normal', 'large'],
+    ['recommendation', 'urgent-review', 'routine-follow-up'],
+  ]) {
+    const expected = substance({ result: { [key]: before } });
+    assert.deepEqual(differences(expected, substance({ result: { [key]: after } })), [key + ' differs']);
+    assert.deepEqual(differences(expected, substance({ result: {} })), [key + ': only in HTML']);
+  }
+});
+
+function fixture(t, files) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'form-gates-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  for (const name of files) {
+    fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true });
+    fs.copyFileSync(path.join(root, name), path.join(dir, name));
+  }
+  return dir;
+}
+
+test('SQL validation reports the engine and persona if one real grade throws', (t) => {
+  const dir = fixture(t, ['bin/test-engine-sql-values']);
+  fs.mkdirSync(path.join(dir, 'forms/probe/sql'), { recursive: true });
+  fs.mkdirSync(path.join(dir, 'forms/probe/front-end-with-html'));
+  fs.writeFileSync(path.join(dir, 'forms/probe/sql/01.sql'), 'CREATE TABLE probe_grade (score INTEGER);');
+  fs.writeFileSync(path.join(dir, 'bin/test-engine-parity'), `
+    module.exports = {
+      ROOT: require('node:path').dirname(__dirname), clone: structuredClone,
+      isObject: (v) => !!v && typeof v === 'object', FLAG_KEY: /flag/,
+      prepareComparison: () => ({
+        doc: { personas: [{name:'example'}] }, bases: [{}], cases: [{state:{}}],
+        html: 'HTML', svelte: 'Svelte', toSvelte: () => ({adapted:true})
+      }),
+      grade: (engine, doc, c) => {
+        if (engine === 'Svelte' && c.state.adapted) throw new Error('lost grade');
+        return {result: {score: 1}};
+      }
+    };
+  `);
+  const r = spawnSync(process.execPath, ['bin/test-engine-sql-values', 'probe'], { cwd: dir, encoding: 'utf8' });
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /Svelte failed on example: lost grade/);
+});
+
+test('missing manifests, invalid worker counts and unmeasured selections fail', () => {
+  for (const command of ['e2e/svelte-sweep.mjs', 'formexamples.github.io/scripts/build-forms.mjs']) {
+    for (const n of ['0', 'oops', '0.5', '-1']) {
+      const r = spawnSync(process.execPath, [command, '--jobs', n, 'apgar-score'], {cwd: root, encoding: 'utf8'});
+      assert.match(r.stderr, /positive integer/);
+      assert.notEqual(r.status, 0);
+    }
+  }
+  for (const args of [['e2e/svelte-sweep.mjs'], ...['e2e/svelte-sweep.mjs', 'bin/test-personas',
+    'bin/test-engine-sql-values'].map((name) => [name, 'typo-form-zzz'])]) {
+    assert.equal(spawnSync(process.execPath, args, {cwd: root}).status, 2);
+  }
+});
+
+test('the route gate checks missing crates and rejects auth-only and zero registrations', (t) => {
+  const dir = fixture(t, ['bin/test-axum-routes']);
+  fs.writeFileSync(path.join(dir, 'forms.tsv'), 'probe\tProbe\n');
+  const check = () => spawnSync('python3', ['bin/test-axum-routes'], { cwd: dir }).status;
+  assert.equal(check(), 1);
+  const app = path.join(dir, 'forms/probe/back-end-with-axum/src/probe/app.rs');
+  fs.mkdirSync(path.dirname(app), {recursive: true});
+  for (const [routes, status] of [['', 1], ['// .add_route(controllers::probe::routes())', 1],
+    ['.add_route(controllers::auth::routes())', 1], ['.add_route(controllers::probe::api_routes())', 0]]) {
+    fs.writeFileSync(app, '    pub fn routes() -> AppRoutes {\n        AppRoutes::new()' + routes + '\n    }');
+    assert.equal(check(), status);
+  }
+});
+
+test('mutation baseline fails for a missing form, lost measurement or failed prerequisite', (t) => {
+  const dir = fixture(t, ['bin/mutation-test-engines']);
+  fs.mkdirSync(path.join(dir, 'etc'));
+  fs.mkdirSync(path.join(dir, 'forms/probe/examples'), {recursive:true});
+  fs.writeFileSync(path.join(dir, 'forms/probe/examples/personas.json'), '{}');
+  for (const [slug, passes, why] of [['missing', true, /missing from inventory/],
+    ['probe', false, /do not pass unmutated/], ['probe', true, /no mutants measured/]]) {
+    fs.writeFileSync(path.join(dir, 'etc/mutation-baseline.tsv'), slug + '\t1\t2\n');
+    const r = spawnSync('python3', ['-c', `
+import runpy, sys
+main = runpy.run_path("bin/mutation-test-engines")["main"]
+main.__globals__["run_personas"] = lambda slug: ${passes ? 'True' : 'False'}
+sys.argv = ["probe", "--check-baseline"]
+sys.exit(main())
+    `], {cwd: dir, encoding: 'utf8'});
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, why);
+  }
+});
+
+test('parity ignores changes confined to displayed wording', () => {
+  const result = (description) => substance({ result: { description, category: 'normal' } });
+  assert.deepEqual(differences(result('a'), result('b')), []);
+});
+
+test('a missing root document fails the repository check', (t) => {
+  const dir = fixture(t, ['bin/test']);
+  const shell = fs.readFileSync(path.join(dir, 'bin/test'), 'utf8')
+    .replace('top="$(git rev-parse --show-toplevel)"', 'top="$PWD"');
+  const r = spawnSync('sh', ['-c', shell], {cwd: dir, encoding: 'utf8'});
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /CITATION.cff/);
+  assert.doesNotMatch(r.stdout, /test_forms/);
+});
+
+test('Pages checks the catalog, shell and assets before accepting a build', (t) => {
+  const dir = fixture(t, ['formexamples.github.io/scripts/build-forms.mjs']);
+  const site = path.join(dir, 'formexamples.github.io');
+  const app = path.join(dir, 'forms/probe/front-end-with-svelte');
+  const put = (file, content = 'fixture') => {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, content);
+  };
+  put(path.join(site, 'src/lib/data/forms.generated.ts'), "export const forms = [{slug:'probe', app:true}];");
+  put(path.join(site, 'build/index.html'));
+  put(path.join(site, 'node_modules/pdfmake/build/pdfmake.min.js'));
+  put(path.join(site, 'node_modules/pdfmake/build/vfs_fonts.js'));
+  put(path.join(dir, 'pnpm'), '#!/bin/sh\nexit 0\n');
+  fs.chmodSync(path.join(dir, 'pnpm'), 0o755);
+  const build = () => spawnSync(process.execPath, ['scripts/build-forms.mjs'], {
+    cwd: site, encoding: 'utf8', env: { ...process.env, FORMS_DIR: path.join(dir, 'forms'), PATH: dir },
+  });
+  assert.match(build().stderr, /vite.config.ts/);
+  put(path.join(app, 'vite.config.ts'), 'VITE_FORM_EXAMPLES_SITE');
+  put(path.join(app, 'build/probe/index.html'));
+  assert.equal(build().status, 1);
+  put(path.join(app, 'build/probe/200.html'));
+  assert.equal(build().status, 1);
+  put(path.join(app, 'build/_app/probe/entry.js'));
+  const result = build();
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(fs.readFileSync(path.join(site, 'build/404.html'), 'utf8'), /"probe"/);
+});
+
+test('a changed visible grade, missing flag or unexpected refusal fails browser verification', async () => {
+  const {checkReport, reportPin} = await import('../../e2e/lib/report-check.mjs');
+  const persona = {expected:{lowestTotal: 4, flaggedIssues: [{category:'support', priority:'medium'}]}};
+  const text = 'LOWEST TOTAL 4 of 10\nFlagged issues (1)\nMEDIUM\nsupport';
+  const pin = reportPin(persona, text);
+  const check = (report, refusal, expected = pin) => checkReport('apgar-score', persona, report, refusal, expected);
+  assert.equal(check(text), undefined);
+  assert.match(check(text.replace('4', '8')), /expected lowest total 4, got 8/);
+  assert.match(check(text.replace('support', 'other')), /missing flag/);
+  assert.match(check(text, 'please sign'), /expected submission/);
+  assert.equal(check('', 'please sign', {refusal:'please sign'}), undefined);
+  assert.match(check(text, '', {refusal:'please sign'}), /got submission/);
+});
+
+test('the exporter rejects a failed click, missing TSV and header-only CSV', async () => {
+  const {downloadSamples} = await import('../../e2e/lib/download-samples.mjs');
+  const page = (fault) => {
+    let csv;
+    return {
+      getByRole(_, {name}) {
+        csv = name === 'Download CSV';
+        return {
+          count: async () => !csv && fault === 'missing' ? 0 : 1,
+          click: async () => { if (fault === 'throw') throw Error('failed click'); },
+        };
+      },
+      waitForEvent: async () => ({
+        async *createReadStream() {
+          yield Buffer.from(csv ? (fault === 'empty' ? 'a,b\r\n' : 'a,b\r\n1,2') : 'a\tb\r\n1\t2');
+        },
+      }),
+    };
+  };
+  await assert.rejects(downloadSamples(page('throw')), /failed click/);
+  await assert.rejects(downloadSamples(page('missing')), /Download TSV/);
+  await assert.rejects(downloadSamples(page('empty')), /Empty/);
+  assert.deepEqual(await downloadSamples(page()), {csv:'a,b\r\n1,2', tsv:'a\tb\r\n1\t2'});
+});
