@@ -171,9 +171,11 @@ history review also identified regressions in the changes from 23–24 December.
 - [x] B10. Check 28 answers at 24 weeks in `prenatal-assessment` and all
   six grade and ungradable answers in `diabetes-eye-screening`. Preserve the
   prenatal timing rules and withhold routine recall when either marker is missing.
-- [ ] B10. Review the other 65 candidates from the single-answer audit.
-  Start with `bowel-cancer-screening-with-faecal-immunochemical-test`,
-  `substance-abuse-assessment` and `paediatric-early-warning-score`.
+- [x] B10. Check 55 single omissions across the FIT, substance use and
+  paediatric early warning forms. Test both concern overrides, the separate
+  current suicidal thoughts question and symptomatic referrals in browsers.
+- [ ] B10. Review the other 62 candidates from the [single-answer audit](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result).
+  Review which observations can substitute for one another in `hypertension-review`.
   Add required fields to `etc/single-cleared-answers.json` per
   [the incomplete assessment spec](spec/incomplete-assessment/index.md).
   Keep any future exceptions in a shrink-only list with reasons.
@@ -185,8 +187,10 @@ history review also identified regressions in the changes from 23–24 December.
   the effect of missing or pending answers on each risk category.
 - [x] B14. Reach 100% on both prenatal engines and 99.5% on both
   diabetes eye screening engines. Check rule weights and referral priorities.
+- [x] B14. Reach 100% in both FIT engines, 99.7% in both substance use
+  engines and 99.6% HTML / 99.7% Svelte in paediatric early warning.
 - [ ] B14. Raise scoring-engine line coverage towards 99% on both stacks
-  for the remaining 329 forms. See S3 for the first five improvements.
+  for the remaining 326 forms. See S3 for the first five improvements.
 - [ ] B15. Maintainer settings: protect `main` and enable secret scanning and
   push protection (see A5), and restore DNS/TLS connectivity for
   `https://formexamples.com` (see A20).

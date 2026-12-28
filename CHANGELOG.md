@@ -18,6 +18,11 @@ for them.
 
 ### Fixed
 
+- Withhold routine FIT recall and routine paediatric escalation when
+  required answers are missing. Retain raised findings without conflicting
+  routine advice. Ask about current suicidal thoughts independently of
+  history before assigning a low combined substance use result.
+
 - Withhold routine eye-screening recall when either ungradable marker is
   unanswered. Show the incomplete result in HTML, Svelte and PDF.
 
@@ -36,7 +41,7 @@ for them.
 
 ### Added
 
-- Check 140 individual missing answers in five forms on both stacks and
+- Check 195 individual missing answers in eight forms on both stacks and
   include Node command headers in the generated tool reference.
 - Check report invalidation in the HTML browser suite and assert flag IDs
   and priorities in both engines for five assessments.
