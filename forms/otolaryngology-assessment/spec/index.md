@@ -85,6 +85,12 @@ Inherits the monorepo compliance baseline: MDCG 2019-11 Rev.1 (EU MDR), UK Medic
 
 ## 9. Verify
 
+Exercise SNOT-22 band boundaries, missing items, left and right examination findings and flag priorities
+in `examples/engine-checks.cjs` on both engines. Keep these assertions
+independent of the generated persona expectations.
+
 ```sh
+bin/test-personas otolaryngology-assessment
+bin/test-engine-parity otolaryngology-assessment
 bin/test-form otolaryngology-assessment
 ```

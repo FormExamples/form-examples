@@ -13,8 +13,7 @@ file only records changes scoped to the **Asthma Assessment** form.
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
+- Check flag IDs and priorities against explicit expectations in both engines.
 
 ### Changed
 - _Pending — record schema migrations, scoring-engine behaviour changes,

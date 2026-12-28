@@ -95,6 +95,12 @@ Inherits the monorepo compliance baseline: MDCG 2019-11 Rev.1 (EU MDR), UK Medic
 
 ## 9. Verify
 
+Exercise MUST omissions, severity escalation and flag boundaries
+in `examples/engine-checks.cjs` on both engines. Keep these assertions
+independent of the generated persona expectations.
+
 ```sh
+bin/test-personas nutrition-assessment
+bin/test-engine-parity nutrition-assessment
 bin/test-form nutrition-assessment
 ```

@@ -24,7 +24,7 @@ anion-gap-calculator	99.5	99.5
 apgar-score	96.9	97.5
 arc42	97.4	94.2
 architecture-decision-record	-	-
-asthma-assessment	50.6	56.5
+asthma-assessment	100.0	100.0
 attention-deficit-assessment	67.6	68.6
 audio-vestibular-assessment	67.3	79.1
 audiology-assessment	65.5	71.4
@@ -110,7 +110,7 @@ employee-offboarding-checklist	97.9	99.4
 employee-onboarding-checklist	80.8	80.2
 employee-satisfaction-survey	90.2	92.9
 encounter-satisfaction	97.0	97.1
-endocrinology-assessment	54.9	55.6
+endocrinology-assessment	99.3	99.1
 endocrinology-waiting-list-card	67.4	75.4
 endometriosis-assessment	97.3	97.3
 endoscopy-test-request	76.9	83.3
@@ -232,7 +232,7 @@ nuclear-medicine-test-request	79.4	88.5
 nuclear-medicine-test-result	73.3	74.8
 nuclear-medicine-waiting-list-card	67.4	75.4
 nursing-care-plan	94.3	94.5
-nutrition-assessment	52.1	58.6
+nutrition-assessment	99.6	99.6
 objectives-and-key-results-tracker	88.0	97.8
 obstetrics-and-gynaecology-waiting-list-card	67.4	75.4
 obstetrics-assessment	72.3	72.4
@@ -246,7 +246,7 @@ oral-and-maxillofacial-surgery-waiting-list-card	67.4	75.4
 organ-donation-assessment	62.7	62.4
 orthopaedics-waiting-list-card	67.4	75.4
 orthopedic-assessment	95.2	98.8
-otolaryngology-assessment	47.8	54.0
+otolaryngology-assessment	99.5	99.5
 otorhinolaryngology-waiting-list-card	67.4	75.4
 ottawa-ankle-rules	85.7	91.7
 ottawa-knee-rule	84.4	90.0
@@ -298,7 +298,7 @@ radiation-oncology-waiting-list-card	67.4	75.4
 radiology-waiting-list-card	67.4	75.4
 recognition-of-stroke-in-the-emergency-room	90.2	90.7
 recommended-summary-plan-for-emergency-care-and-treatment	94.6	95.8
-renal-assessment	47.4	52.4
+renal-assessment	99.6	99.6
 research-and-planning-privacy-notice	94.7	87.1
 respiratory-medicine-waiting-list-card	67.4	75.4
 respirology-assessment	97.1	97.6

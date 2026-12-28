@@ -2,6 +2,7 @@
 
 ## Completed
 
+- [x] Check flag IDs and priorities against explicit expectations in both engines.
 - [x] Implement patient form frontend (10 steps)
 - [x] Implement MUST nutritional screening scoring engine
 - [x] Implement flagged issues detection

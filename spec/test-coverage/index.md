@@ -58,7 +58,9 @@ The mutation gate must also skip the DOM-only `draw-sections.js`, the
 their imported scoring modules directly. Changes to navigation or draft
 storage should have no effect on how well personas detect scoring changes.
 
-Where a public scoring helper accepts inputs the composite grader never
-passes, a form may add synchronous assertions in `examples/engine-checks.cjs`.
+A form may add synchronous assertions in `examples/engine-checks.cjs`
+for public helpers, individual flag triggers and scoring boundaries. Start
+each case from a named persona and check explicit expected results independent
+of `--update`. Include the adjacent non-triggering value for numeric cut-offs.
 The HTML persona check and the Svelte parity check run these against the
 loaded engine and a copy of the personas. Count them only when they pass.

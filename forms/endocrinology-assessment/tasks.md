@@ -2,6 +2,7 @@
 
 ## Completed
 
+- [x] Check flag IDs and priorities against explicit expectations in both engines.
 - [x] Create project documentation (index.md, AGENTS.md, plan.md, tasks.md)
 
 ## Pending

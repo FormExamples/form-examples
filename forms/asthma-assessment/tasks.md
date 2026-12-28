@@ -2,6 +2,7 @@
 
 ## Completed
 
+- [x] Check flag IDs and priorities against explicit expectations in both engines.
 - [x] Implement patient form frontend (9 steps)
 - [x] Implement ACT Score scoring engine
 - [x] Implement flagged issues detection

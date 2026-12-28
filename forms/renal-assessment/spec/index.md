@@ -86,6 +86,12 @@ Inherits the monorepo compliance baseline: MDCG 2019-11 Rev.1 (EU MDR), UK Medic
 
 ## 9. Verify
 
+Exercise GFR and albuminuria boundaries, missing measurements, the composite risk matrix and individual renal flags
+in `examples/engine-checks.cjs` on both engines. Keep these assertions
+independent of the generated persona expectations.
+
 ```sh
+bin/test-personas renal-assessment
+bin/test-engine-parity renal-assessment
 bin/test-form renal-assessment
 ```

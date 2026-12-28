@@ -100,6 +100,12 @@ Inherits the monorepo compliance baseline: MDCG 2019-11 Rev.1 (EU MDR), UK Medic
 
 ## 9. Verify
 
+Exercise the six axis grades, overall status and flag boundaries
+in `examples/engine-checks.cjs` on both engines. Keep these assertions
+independent of the generated persona expectations.
+
 ```sh
+bin/test-personas endocrinology-assessment
+bin/test-engine-parity endocrinology-assessment
 bin/test-form endocrinology-assessment
 ```
