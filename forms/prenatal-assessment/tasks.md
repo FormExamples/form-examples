@@ -10,6 +10,8 @@
 - [x] Implement Rust backend with engine types
 - [x] Add Vitest unit tests for grading logic
 - [x] Create project documentation (index.md, AGENTS.md, plan.md, tasks.md)
+- [x] Test each of the 29 weighted rules, the 28 required answers at 24 weeks,
+      and the timing of placental site and fetal movement questions on both stacks.
 
 ## Pending
 

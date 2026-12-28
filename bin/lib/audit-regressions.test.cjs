@@ -224,6 +224,7 @@ test('one cleared answer must withhold the result and raise its flag on both sta
   const specimen = cases[0];
   const reject = (changes, pattern) => assert.rejects(check(slug, [{ ...specimen, ...changes }]), pattern);
   await reject({ persona: 'no-such-persona' }, /missing persona/);
+  await reject({ required: { 'medicalHistory.typo': ['answer'] } }, /unknown section medicalHistory.typo/);
   await reject({ required: {} }, /empty single-answer case/);
   await reject({ required: { medicalHistory: ['typo'] } }, /typo is unanswered/);
   await reject({ required: { organFunction: ['alt'] } }, /organFunction.alt eligibility/);

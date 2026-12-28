@@ -6,7 +6,10 @@ Implemented. Patient form, clinician dashboard, and Rust backend all created.
 
 ## Scoring engine
 
-The Risk Stratification scoring engine evaluates antenatal patients into Low, Moderate, or High risk categories based on obstetric history, current pregnancy complications, vital sign abnormalities, and laboratory findings. It incorporates maternal age, previous pregnancy outcomes, pre-existing medical conditions, and mental health screening scores. The stratification guides clinical decision-making on appointment frequency, specialist referrals, and delivery planning.
+The example adds points for obstetric and medical history, pregnancy details,
+symptoms, vital signs, laboratory findings, lifestyle and mental health.
+Its [four risk bands](spec/index.md) run from Low to Very high. Missing
+required answers prevent a Low result and make Moderate and High provisional.
 
 ## Future enhancements
 

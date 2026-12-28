@@ -17,8 +17,7 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 ## 3. Scoring system
 
 - **Instrument**: Risk Stratification
-- **Range**: Low / Moderate / High
-- **Categories**: Low = uncomplicated pregnancy, Moderate = risk factors requiring monitoring, High = significant risk factors requiring specialist referral
+- **Range**: Low / Moderate / High / Very high
 - The engine adds the weights of the rules that fire: 0–2 Low, 3–5 Moderate, 6–9 High,
   10 or more Very high. The weights and bands are this form's own, not a published
   antenatal risk score.
@@ -45,6 +44,11 @@ While an answer is missing:
 - "Moderate" and "High" have `provisional: true`, shown as "At least …", with the points so
   far; "Very high" is final;
 - `FLAG-INCOMPLETE-001` (medium) names the unanswered questions.
+
+Test each of the 28 required answers independently at 24 weeks, including the
+four previous complications. At 20, 21, 23 and 24 weeks check the timing of
+the two conditional questions. Check optional measurements both absent and
+recorded, and preserve the points and flags for known findings.
 
 ## 4. Inputs and outputs
 

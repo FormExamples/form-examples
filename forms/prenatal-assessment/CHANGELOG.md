@@ -13,8 +13,8 @@ file only records changes scoped to the **Prenatal Assessment** form.
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
+- Check all 29 scoring rules and 28 required answers at 24 weeks on both
+  stacks. Test optional measurements and gestational boundaries separately.
 
 ### Changed
 - _Pending — record schema migrations, scoring-engine behaviour changes,

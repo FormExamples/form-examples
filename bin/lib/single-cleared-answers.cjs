@@ -44,10 +44,14 @@ module.exports = async function checkClearedAnswers(slug, cases) {
       assert.ok(Array.isArray(keys) && keys.length && new Set(keys).size === keys.length, section);
       for (const key of keys) {
         const data = structuredClone(state);
-        const value = data[section][key];
+        const group = section.split('.').reduce((parent, part) => {
+          assert.ok(parent && Object.hasOwn(parent, part), 'unknown section ' + section);
+          return parent[part];
+        }, data);
+        const value = group[key];
         const path = section + '.' + key;
         assert.ok(typeof value === 'number' || (typeof value === 'string' && value !== ''), path + ' is unanswered');
-        data[section][key] = typeof value === 'number' ? null : '';
+        group[key] = typeof value === 'number' ? null : '';
         check(data, path, after);
         checked++;
       }

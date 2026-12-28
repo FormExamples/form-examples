@@ -73,5 +73,36 @@
         "testes": ["testisRight", "testisLeft"]
       }
     }
+  ],
+  "prenatal-assessment": [
+    {
+      "persona": "low-risk",
+      "set": { "pregnancyDetails": { "gestationalWeeks": 24 } },
+      "before": { "riskLevel": "low", "riskScore": 1 },
+      "after": { "riskLevel": "", "riskScore": null },
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "pregnancyDetails": ["gestationalWeeks", "conceptionMethod", "multipleGestation", "placentaLocation"],
+        "obstetricHistory.previousComplications": ["preeclampsia", "gestationalDiabetes", "pretermBirth", "cesareanSection"],
+        "medicalHistory": ["autoimmune", "thyroid", "diabetes", "hypertension"],
+        "currentSymptoms": ["bleeding", "headache", "visionChanges", "reducedFetalMovement"],
+        "vitalSigns": ["bloodPressureSystolic", "bloodPressureDiastolic", "bmi"],
+        "laboratoryResults": ["rhFactor", "hemoglobin"],
+        "lifestyleNutrition": ["smoking", "alcohol", "drugs", "folicAcid"],
+        "mentalHealthScreening": ["edinburghScore", "anxietyLevel", "domesticViolenceScreen"]
+      }
+    }
+  ],
+  "diabetes-eye-screening": [
+    {
+      "persona": "low-risk-24-month",
+      "before": { "status": "complete", "recallPathway": "routine-24-month", "recallIntervalMonths": 24, "referral": "none", "worstRetinopathy": "R0", "worstMaculopathy": "M0" },
+      "after": { "status": "incomplete", "recallPathway": "", "recallIntervalMonths": null, "referral": "", "worstRetinopathy": "", "worstMaculopathy": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "rightEye": ["retinopathy", "maculopathy", "ungradable"],
+        "leftEye": ["retinopathy", "maculopathy", "ungradable"]
+      }
+    }
   ]
 }
