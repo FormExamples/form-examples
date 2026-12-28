@@ -16,11 +16,32 @@ bin/axum-sql-columns --check --all && bin/axum-check-constraints --check --all
 bin/axum-soft-delete --check --all && bin/axum-entity-routes --check --all
 ```
 
+## Verification follow-up, 28 December 2026
+
+- [x] Compare coded actions and interpretations on both stacks, including
+  missing nested fields. All 380 scored forms matched. The three forms without
+  engines remain documented parity exceptions.
+- [x] Make local checks and CI reject stale and unreadable Axum documents.
+  Reject failed or empty form inventories. All 22 tool checks and 17 audit
+  regression tests passed.
+- [x] Reject invalid blank-assessment selections and failures to load scored
+  engines. The blank sweep graded 380 forms successfully.
+- [x] Check 383 form structures with `TEST_FORM_SKIP_CARGO=1` and run the
+  HTML answers suite across all 383. Run focused browser tests for custom
+  reports, failed storage, withdrawn permission and newborn screening.
+- [x] Run all 1,709 browser personas. Of 292 eligible forms, 291 passed
+  in the full run. A submit click timed out for `medium-surveillance` in
+  `abdominal-aortic-aneurysm-screening`. All three of its personas passed
+  twice in isolation. No browser expectations or timeouts changed.
+- [x] Check the newborn Svelte build, types, lint, formatting, 22 unit tests,
+  browser answers and accessibility. Both engines passed the missing-answer
+  checks and SQL accepted all 304 grades from each.
+
 ## Release handoff, 27 December 2026
 
-- [ ] Check [candidate CI](https://github.com/FormExamples/form-examples/actions/runs/52096534955)
-  on `efdfd47b58`. Seven Rust jobs were running at handoff, with no
-  failures reported. Resolve any failures before tagging.
+- [x] Check [candidate CI](https://github.com/FormExamples/form-examples/actions/runs/52096534955)
+  on `efdfd47b58`. The run succeeded on 27 December. On 28 December all
+  three mirrors still pointed at the handoff commit and had no v3.0.4 tag.
 - [ ] When the candidate passes, create the annotated `v3.0.4` tag on
   the green commit, push it to all three mirrors, publish the GitHub
   release using the 3.0.4 section of `CHANGELOG.md` and verify the release.
@@ -44,8 +65,10 @@ bin/axum-soft-delete --check --all && bin/axum-entity-routes --check --all
   6.0.3 until the Svelte and lint tools support the next major version.
 - [x] Check Dependabot on FormExamples/form-examples. No open alerts or
   Dependabot pull requests were reported.
-- [ ] Review the unpublished skill edits at `e2bbd6d415` before retiring
-  the local `fix-cargo-deny-advisories` branch.
+- [x] Review the unpublished skill edits at `e2bbd6d415`. Adapt the guidance
+  on finding forms, running examples and maintaining generated files.
+  Omit stale counts and unsupported claims of clinical validation. Keep
+  the local `fix-cargo-deny-advisories` branch for now.
 - [ ] Confirm whether to enable Dependabot alerts on the exported Pages
   repository. Its alerts API reported that alerts were disabled.
 
@@ -114,7 +137,7 @@ history review also identified regressions in the changes from 23–24 December.
   on the five formerly affected forms with `--generated 0`.
 - Browser fixtures cover 1,709 personas in 292 forms, including 11 expected
   refusals. See the [review instructions](docs/verification.md#browser-report-fixtures).
-  The 14 regression tests run with `node --test bin/lib/audit-regressions.test.cjs`.
+  The regression tests run with `node --test bin/lib/audit-regressions.test.cjs`.
 
 ## Audit follow-up, 25 December 2026
 
@@ -137,22 +160,24 @@ history review also identified regressions in the changes from 23–24 December.
   warning, banner, and step-pill contrast (`bin/html-error-message-contrast-fix`);
   and remove the stray `.claude/worktrees/icvp-build` gitlink entry (B15,
   `v3.0.1`).
-- [ ] B10. One blank answer still gives a reassuring result in up to 70 forms
-  (239 answers): start with `newborn-and-infant-physical-examination`,
-  `organ-donation-assessment`, `prenatal-assessment`, `diabetes-eye-screening`,
+- [x] B10. In `newborn-and-infant-physical-examination` withhold a satisfactory
+  result when a required observation is missing, retain referrals and test
+  every required field in both engines. Record the remaining clinical questions.
+- [ ] B10. Review the other 69 candidates from the single-answer audit.
+  Start with `organ-donation-assessment`, `prenatal-assessment`, `diabetes-eye-screening`,
   `bowel-cancer-screening-with-faecal-immunochemical-test`,
   `substance-abuse-assessment`, `paediatric-early-warning-score`, and
   `blood-donation-assessment` per
   [`spec/incomplete-assessment/`](spec/incomplete-assessment/index.md), then
   extend `bin/test-blank-assessment` with a single-cleared-answer check and a
   shrink-only allowlist.
-- [ ] B11. Clear or mark out of date the rendered HTML report in
-  `front-end-with-html` (283 forms) on the first input edit after submission,
-  matching `spec.md` §9 and Svelte's B1 behavior.
-- [ ] B14. Raise scoring-engine line coverage towards 99% across the remaining
-  338 forms (starting with `renal-assessment`, `otolaryngology-assessment`,
-  `asthma-assessment`, `nutrition-assessment`, `blood-donation-assessment`, and
-  `organ-donation-assessment`).
+- [x] B11. Clear the submitted HTML report on the first edit. Check the
+  submission prompt in 318 wizards, the Meeting and Issue Tracker previews
+  and the OKR tracker's current grade in PDF and clipboard exports.
+- [ ] B14. Raise scoring-engine line coverage towards 99% on both stacks
+  for the remaining 333 forms. See S3 for the first five improvements.
+  Include `blood-donation-assessment` and `organ-donation-assessment`
+  in the next batch.
 - [ ] B15. Maintainer settings: protect `main` and enable secret scanning and
   push protection (see A5), and restore DNS/TLS connectivity for
   `https://formexamples.com` (see A20).
@@ -204,7 +229,7 @@ still open stay in Phase 15 and are only named here.
 - [x] **A4** Add a persona that triggers a flag in `consent-to-treatment`,
   `fall-risk-assessment`, `mental-health-act-assessment`,
   `ophthalmology-assessment` and `return-to-work`.
-- [ ] **A4** Fail any form whose flag detector no persona triggers.
+- [x] **A4** Fail any form whose flag detector no persona triggers.
 - [x] **A2** Build `bin/test-flag-priority` per
   [`spec/flag-priority/`](spec/flag-priority/index.md) and add it to CI.
 - [ ] **A6** List the forms named after a published instrument, and check each against
@@ -215,10 +240,12 @@ still open stay in Phase 15 and are only named here.
 - [x] **A8** Build `bin/test-engine-coverage` with a baseline per
   [`spec/test-coverage/`](spec/test-coverage/index.md), and add it to CI. On 2026-12-23
   the personas run 83.4% of the HTML engines' lines and 86.7% of the Svelte engines'.
-- [ ] **A8** Raise the lowest engines: `renal-assessment`, `otolaryngology-assessment`,
-  `asthma-assessment`, `nutrition-assessment`, `endocrinology-assessment`, and the HTML
-  engine of `care-privacy-notice`. Then work up `etc/engine-coverage-baseline.tsv` to
-  99%. `--missed` lists the lines.
+- [x] **A8** Reach 99% on both engines of `renal-assessment`,
+  `otolaryngology-assessment`, `asthma-assessment`, `nutrition-assessment`
+  and `endocrinology-assessment` with explicit flag assertions.
+  `care-privacy-notice` already reaches 100% on both.
+- [ ] **A8** Continue up `etc/engine-coverage-baseline.tsv` to 99% on
+  both engines. Use `bin/test-engine-coverage --missed` to find gaps.
 - [x] **A8** Add the forms missing from `etc/mutation-baseline.tsv`. It has 380 rows;
   the other three forms have no engine.
 - [x] **A8** Add personas for the 18 forms whose mutation score fell when their engine was
@@ -302,7 +329,7 @@ yet safe.
 Checked while triaging: `bin/test-form <unknown-slug>` exits 1 in a writable
 checkout (the audit's false PASS needs an unwritable `mktemp`), and
 `bin/test-tutorials` checks 110 references, not zero, when its temp directory
-works. Both still need the fatal-setup fix in P1-06.
+works. P1-06 now tests both failure paths.
 
 ### P0 — outputs that can mislead a clinical user
 
@@ -329,12 +356,10 @@ works. Both still need the fatal-setup fix in P1-06.
 
 ### P1 — make the data path dependable
 
-- [ ] **P1-06 Gates that can fail.** Make `mktemp` / setup failures fatal in
-  `bin/test-form` and `bin/test-tutorials` (`set -e` around setup, a
-  non-zero exit when zero references were checked). Add negative tests to
-  `bin/test-tools`. Make `bin/test-e2e --html` run every HTML suite (today
-  only `html-smoke` and `dashboard-export`; import/export and restore are
-  skipped), and give the Svelte smoke test one wizard-to-report path.
+- [x] **P1-06 Gates that can fail.** Fail on setup errors in `bin/test-form`
+  and `bin/test-tutorials` and on zero tutorial references. Run negative
+  tests in `bin/test-tools`. Verified that `bin/test-e2e --html` runs all
+  five suites and `svelte-answers.spec.ts` submits through to the report.
 - [ ] **P1-03 Dashboard API.** 44 HTML dashboards fetch
   `/api/<slug>/dashboard/assessments`, which no crate serves or documents, and
   silently show sample rows. Pilot on QRISK3: define the route in
@@ -407,8 +432,8 @@ works. Both still need the fatal-setup fix in P1-06.
 - [x] Confirm the scheduled CI run of 2026-12-18 on 8c2e1d705e is green: the first
   with the mutation-ratchet fix (#108) and the updated dependencies. Verified
   green on 2026-12-20 via `gh run list` (scheduled runs `50267...` and `50469...`).
-- [ ] CI builds crates without `--locked`, so a dev-dependency added without
-  updating Cargo.lock passed; consider `--locked` in the Rust shards.
+- [x] Enforce `--locked` in the Rust shards so a missing lockfile update
+  fails CI.
 - [ ] Not run locally on 2026-12-10 or 2026-12-17: `bin/generate-export-samples --check`,
   `bin/verify-personas`.
 

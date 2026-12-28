@@ -32,11 +32,14 @@ starts after the parity gate, so that new tests do not pin a wrong result. S4 ca
 run at any time; its settings changes need the maintainer. The rest of Phase 15
 (P1-03 onwards) follows S1 and S2.
 
-### Status, 2026-12-23
+### Status, 2026-12-28
 
-S1, S2 and most of S4 are done, with the clinical findings A16 to A19. S3 has not
-started. No clinician has checked the corrected scores: see
-[`docs/clinical-review.md`](docs/clinical-review.md).
+S1, S2 and most of S4 are done, including the fixes for A16 to A19.
+S3 is in progress. Across 380 scored forms, line coverage averages 84.3%
+in HTML and 87.4% in Svelte. Both engines reach 99% in 47 forms after
+adding flag checks for the five lowest-covered assessments. The HTML
+browser suite now checks that editing a submitted answer clears the report.
+The corrected scores still need [clinical review](docs/clinical-review.md).
 
 ### Decisions for the maintainer
 

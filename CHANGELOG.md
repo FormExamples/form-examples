@@ -16,6 +16,22 @@ for them.
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep incomplete newborn screens from showing a satisfactory outcome.
+  Preserve referrals even when the same component lacks observations.
+- Clear submitted HTML reports and previews when answers change. Recalculate
+  OKR grades from current answers for PDF and clipboard exports.
+- Detect differences in coded actions and interpretations between engines.
+  Fail structural checks on setup errors and reject empty tutorial checks.
+  Reject invalid blank-assessment selections and unexpected engine failures.
+  Report stale or unreadable Axum documentation as a failure in CI.
+
+### Added
+
+- Check report invalidation in the HTML browser suite and assert flag IDs
+  and priorities in both engines for five assessments.
+
 ## [3.0.4] - 2026-12-27
 
 ### Fixed
