@@ -163,21 +163,26 @@ history review also identified regressions in the changes from 23–24 December.
 - [x] B10. In `newborn-and-infant-physical-examination` withhold a satisfactory
   result when a required observation is missing, retain referrals and test
   every required field in both engines. Record the remaining clinical questions.
-- [ ] B10. Review the other 69 candidates from the single-answer audit.
-  Start with `organ-donation-assessment`, `prenatal-assessment`, `diabetes-eye-screening`,
+- [x] B10. Check 106 individual omissions in the newborn and two donation
+  forms with `bin/test-blank-assessment`. Check the full result first and
+  require the incomplete output and flag on both stacks. Withhold suitability
+  during a partial recipient match and reject invalid required donor dates.
+  Keep the conditional and optional items under [clinical review](docs/clinical-review.md).
+- [ ] B10. Review the other 67 candidates from the single-answer audit.
+  Start with `prenatal-assessment`, `diabetes-eye-screening`,
   `bowel-cancer-screening-with-faecal-immunochemical-test`,
-  `substance-abuse-assessment`, `paediatric-early-warning-score`, and
-  `blood-donation-assessment` per
-  [`spec/incomplete-assessment/`](spec/incomplete-assessment/index.md), then
-  extend `bin/test-blank-assessment` with a single-cleared-answer check and a
-  shrink-only allowlist.
+  `substance-abuse-assessment` and `paediatric-early-warning-score`.
+  Add required fields to `etc/single-cleared-answers.json` per
+  [the incomplete assessment spec](spec/incomplete-assessment/index.md).
+  Keep any future exceptions in a shrink-only list with reasons.
 - [x] B11. Clear the submitted HTML report on the first edit. Check the
   submission prompt in 318 wizards, the Meeting and Issue Tracker previews
   and the OKR tracker's current grade in PDF and clipboard exports.
+- [x] B14. Reach 99.8% on both engines of `blood-donation-assessment`
+  and `organ-donation-assessment`. Pin rule IDs, flag priorities and
+  the effect of missing or pending answers on each risk category.
 - [ ] B14. Raise scoring-engine line coverage towards 99% on both stacks
-  for the remaining 333 forms. See S3 for the first five improvements.
-  Include `blood-donation-assessment` and `organ-donation-assessment`
-  in the next batch.
+  for the remaining 331 forms. See S3 for the first five improvements.
 - [ ] B15. Maintainer settings: protect `main` and enable secret scanning and
   push protection (see A5), and restore DNS/TLS connectivity for
   `https://formexamples.com` (see A20).

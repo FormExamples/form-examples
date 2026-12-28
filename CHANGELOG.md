@@ -18,6 +18,10 @@ for them.
 
 ### Fixed
 
+- Withhold a reassuring donor grade when a required date is invalid or
+  recipient matching has started and compatibility results are incomplete.
+  Preserve provisional advice alongside an assessor override. Remove the
+  uncalculated numeric donor index from generated FHIR examples.
 - Keep incomplete newborn screens from showing a satisfactory outcome.
   Preserve referrals even when the same component lacks observations.
 - Clear submitted HTML reports and previews when answers change. Recalculate
@@ -29,6 +33,8 @@ for them.
 
 ### Added
 
+- Check 106 individual missing answers in three forms on both stacks and
+  include Node command headers in the generated tool reference.
 - Check report invalidation in the HTML browser suite and assert flag IDs
   and priorities in both engines for five assessments.
 
