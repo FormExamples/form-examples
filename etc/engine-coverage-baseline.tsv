@@ -40,7 +40,7 @@ blood-test-request	72.4	83.4
 blood-test-result	99.7	99.7
 body-mass-index-and-body-surface-area-calculator	92.3	93.2
 bone-marrow-donation-assessment	63.9	64.8
-bowel-cancer-screening-with-faecal-immunochemical-test	79.8	88.7
+bowel-cancer-screening-with-faecal-immunochemical-test	100.0	100.0
 breast-screening	77.8	78.0
 bronchoscopy-test-request	85.1	91.8
 bronchoscopy-test-result	77.3	79.0
@@ -252,7 +252,7 @@ ottawa-ankle-rules	85.7	91.7
 ottawa-knee-rule	84.4	90.0
 outpatient-outcome	73.8	77.5
 padua-venous-thromboembolism-risk-assessment	98.5	99.0
-paediatric-early-warning-score	97.3	96.7
+paediatric-early-warning-score	99.6	99.7
 paediatric-surgery-waiting-list-card	67.4	75.4
 paediatrics-waiting-list-card	67.4	75.4
 palliative-assessment	79.3	78.2
@@ -318,7 +318,7 @@ sports-medicine-assessment	71.7	76.4
 stomatology-waiting-list-card	67.4	75.4
 stroke-assessment	97.7	100.0
 structured-medication-review	68.9	75.8
-substance-abuse-assessment	91.8	92.3
+substance-abuse-assessment	99.7	99.7
 sundowner-syndrome-assessment	73.1	72.9
 systematic-coronary-risk-evaluation-2-diabetes	95.9	97.4
 thoracic-surgery-waiting-list-card	67.4	75.4
