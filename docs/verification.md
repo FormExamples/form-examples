@@ -12,19 +12,19 @@ page lists each gate, what it proves, and how it runs in CI
 | SQL apply | `bin/test-sql-apply` | Every form's numbered `sql/` migrations apply, in order, to a fresh Postgres — no missing extension, bad ordering, duplicate CREATE, or syntax error. |
 | Example conformance | `bin/test-examples-conformance` | Each `examples/assessment.json` entity/property maps to a real SQL table/column (separator-insensitive), with light numeric/boolean type checks. |
 | Security policy | `bin/test-security-policy` | `SECURITY.md` has every required section; `/.well-known/security.txt` is complete, unexpired, and names the same contact. |
-| Tutorial doc rot | `bin/test-tutorials` | Every `bin/...`/`forms/...` path referenced in a `docs/tutorials/*.md` ` ```sh ` block still exists. Static reference check only. |
+| Tutorial doc rot | `bin/test-tutorials` | Every `bin/...`/`forms/...` path referenced in a `docs/tutorials/*.md` ` ```sh ` block still exists. Setup errors and zero checked paths fail the run. No commands are executed. |
 | Scoring engines | `bin/test-engines` | Every HTML front-end's scoring engine loads and its grader (discovered by probing candidates over the default state, not by name alone) runs over the default state, headless (no browser). `--skip-summary` groups the remaining SKIPs by reason. |
 | Axum routes | `bin/test-axum-routes` | Every Axum crate's `app.rs` wires at least one domain controller beyond `auth::routes()`. |
-| Back-end AGENTS.md | `bin/back-end-with-axum/generate-axum-agents.py --list-stale` | No crate's `AGENTS.md`, `index.md` or `spec/index.md` describes the obsolete single-table-JSONB design, or a scoring engine the crate does not have. |
+| Back-end AGENTS.md | `bin/back-end-with-axum/generate-axum-agents.py --check` | No crate's `AGENTS.md`, `index.md` or `spec/index.md` describes the obsolete single-table-JSONB design, or a scoring engine the crate does not have. |
 | Personas | `bin/test-personas` | Each form's hand-authored `examples/personas.json` state grades to the exact `expected` recorded against its actual scoring engine — including, for split engines, the flags from the separate detector called with its `form-app.js` contract (`flagsHint` / `flagsArgs`), under a frozen clock. The summary counts forms and personas. |
-| Engine parity | `bin/test-engine-parity` | Each form's HTML and Svelte engines give the same scores, bands, rules and flags for every persona, the blank form and 300 generated answer sets. Exceptions are in `etc/engine-parity-baseline.tsv`. |
-| Engine coverage | `bin/test-engine-coverage --check-baseline` | The example cases run no smaller share of either engine's lines than `etc/engine-coverage-baseline.tsv` records; a new form must reach 99%. |
+| Engine parity | `bin/test-engine-parity` | Each form's HTML and Svelte engines give the same scores, bands, coded actions and interpretations, rules and flags for every persona, the blank form and 300 generated answer sets. Exceptions are in `etc/engine-parity-baseline.tsv`. |
+| Engine coverage | `bin/test-engine-coverage --check-baseline` | The personas and optional `examples/engine-checks.cjs` cases run no smaller share of either engine's lines than `etc/engine-coverage-baseline.tsv` records; a new form must reach 99%. |
 | Person names | `bin/given-family-names --check --all` | A name asked for in two parts is `given_name` and `family_name` in every layer. |
-| Blank forms | `bin/test-blank-assessment` | A form with nothing answered gives no reassuring result. |
+| Blank forms | `bin/test-blank-assessment` | Every selected engine grades a blank form without a reassuring result. A full run skips only the three forms without scoring engines. |
 | Flag priority | `bin/test-flag-priority` | Every flag priority an engine or persona uses is in the form's SQL `CHECK`. |
 | Engine results in SQL | `bin/test-engine-sql-values` | The form's grade, rule and flag tables can store every result both engines give: withheld scores and bands, words and lengths. Exceptions are in `etc/engine-sql-values-allowed.tsv`. |
 | Clinical-use notice | `bin/clinical-use-notice --check --all` | Every page and PDF says it is an example, not for clinical use. |
-| Tools + drift | `bin/test-tools` | Every generator and Lily contract `--check` returns clean; `lily-svelte-status` reports 0 PARTIAL / 0 TODO. |
+| Tools + drift | `bin/test-tools` | Structural gates reject setup errors and empty tutorial checks. The selected generator and Lily checks pass and `lily-svelte-status` reports 0 PARTIAL / 0 TODO. |
 | Lily HTML | `bin/lily-html-refactor --check --all` | Every HTML front-end matches the Lily class contract. |
 | Lily Svelte | `bin/lily-svelte-refactor --check --all` | Every SvelteKit front-end matches the Lily class contract. |
 | Lily snapshots | `bin/lily-sync --check`, `bin/lily-svelte-sync --check` | The vendored Lily component specs match the pinned upstream commit. |
@@ -36,7 +36,7 @@ page lists each gate, what it proves, and how it runs in CI
 | Rust | `cargo check` + `cargo clippy -D warnings` + `cargo deny --all-features check` + `cargo test` (CI, 8 shards) | Every Axum crate compiles, is lint-clean, clears the supply-chain policy, and its model/request tests pass against Postgres. |
 | Rust MSRV | `cargo +1.99 check --all-targets --workspace` (CI, 8 shards) | Every crate compiles on the pinned MSRV (current stable minus two minor versions), not just on the toolchain default. |
 | Svelte | `pnpm run check` + `pnpm run build` + `vitest run` (CI, 8 shards) | Every SvelteKit front-end type-checks, builds (catches a client-only dependency rendered on the server), and its engine tests pass. Each front-end is its own pnpm project (`pnpm-lock.yaml`); `pnpm install --frozen-lockfile` has no lockfile to install from and fails immediately. |
-| E2E + a11y | `bin/test-e2e --html` (nightly + changed-forms) | Every HTML front-end loads with no uncaught JS error, no serious/critical axe-core accessibility violation, and answers every question (checking that answers stay, come back after a reload, and reach the report). |
+| E2E + a11y | `bin/test-e2e --html` (nightly + changed-forms) | Every HTML front-end loads with no uncaught JS error, no serious/critical axe-core accessibility violation, and answers every question (checking that answers stay, come back after a reload, and reach the report). Editing a submitted answer restores the prompt in wizards with inline reports. |
 | Svelte answers | `bin/test-e2e --svelte` (nightly + changed-forms, 4 shards) | In a browser, every question of every Svelte form takes an answer, shows it, and still has it after a reload; submitting opens the report; "Start over" works; and no page raises an error, prints "NaN", or has a serious axe-core fault. |
 | Supply-chain advisories | `cargo deny advisories` (weekly, CI) | Every crate's lockfile is re-checked against newly published security advisories between pushes. |
 

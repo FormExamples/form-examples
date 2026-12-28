@@ -24,5 +24,9 @@ scored forms returned their lowest or "normal" result when blank.
 7. **The database can store it.** A grade column for a score that can be withheld allows
    `NULL` and has no default; one for a band allows `''` and defaults to it. A CHECK uses
    the engine's own words. `bin/test-engine-sql-values` checks this.
+8. **Blank checks must grade the selected forms.** Reject unknown options,
+   unknown or repeated names and empty runs. Only the documented forms without
+   scoring engines may be skipped during a full run. A missing or broken
+   engine on a scored form fails the check.
 
 `glasgow-coma-scale` is the reference implementation.

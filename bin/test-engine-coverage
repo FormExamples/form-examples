@@ -43,10 +43,7 @@ const TARGET = 99;
 // draw-sections only updates DOM nodes and focus. The HTML answer suite exercises it.
 const NO_TARGET = new RegExp('/(types|utils|labels|options|constants|index|factory|defaults|result-text|report|exports|'
   + 'linkage|sample-data|schemas?|paths|bulk-import|form-export|form-import|restore-banner|wizard|draw-sections|comparison-app)[.][jt]s$');
-// Only these three forms have no scoring engine. See etc/engine-parity-baseline.tsv.
-const ENGINELESS = new Set([
-  'architecture-decision-record', 'legal-requirements-privacy-notice', 'screening-program-privacy-notice',
-]);
+const ENGINELESS = require('./lib/engineless.cjs');
 // Care privacy notice puts its DOM renderer and blank-state factory under nonstandard names.
 const excluded = (slug, name) => NO_TARGET.test(name) ||
   (slug === 'care-privacy-notice' && /\/(notice-text|data-model)\.js$/.test(name));

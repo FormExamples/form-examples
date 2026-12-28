@@ -26,6 +26,7 @@ Usage:
   bin/back-end-with-axum/generate-axum-agents.py --stale       # every crate
                                                                # with stale docs
   bin/back-end-with-axum/generate-axum-agents.py --list-stale  # just list them
+  bin/back-end-with-axum/generate-axum-agents.py --check       # fail on drift
 """
 
 from __future__ import annotations
@@ -170,7 +171,7 @@ def corrections(slug: str) -> dict[Path, str]:
     found: dict[Path, str] = {}
     agents = crate_dir(slug) / "AGENTS.md"
     if agents.is_file():
-        text = agents.read_text(errors="ignore")
+        text = agents.read_text(encoding="utf-8")
         if STALE_RE.search(text):
             new = render(slug)
         else:
@@ -181,13 +182,13 @@ def corrections(slug: str) -> dict[Path, str]:
             found[agents] = new
     readme = crate_dir(slug) / "index.md"
     if readme.is_file():
-        text = readme.read_text(errors="ignore")
+        text = readme.read_text(encoding="utf-8")
         new = README_CLAIM_RE.sub(lambda _: render_readme_claim(slug), text)
         if new != text:
             new = new.replace("for the planned project layout, [spec.md](spec.md)", "for the project layout, [spec/index.md](spec/index.md)")
             found[readme] = new
     spec = crate_dir(slug) / "spec" / "index.md"
-    if spec.is_file() and SPEC_CLAIM in spec.read_text(errors="ignore"):
+    if spec.is_file() and SPEC_CLAIM in spec.read_text(encoding="utf-8"):
         found[spec] = render_spec(slug)
     return found
 
@@ -249,14 +250,17 @@ def stale_slugs() -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("slugs", nargs="*")
-    parser.add_argument("--stale", action="store_true", help="regenerate every crate with stale docs")
-    parser.add_argument("--list-stale", action="store_true", help="list crates with stale docs and exit")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--stale", action="store_true", help="regenerate every crate with stale docs")
+    mode.add_argument("--check", action="store_true", help="exit non-zero for stale docs")
+    mode.add_argument("--list-stale", action="store_true", help="list crates with stale docs and exit")
     args = parser.parse_args()
 
-    if args.list_stale:
-        for s in stale_slugs():
+    if args.list_stale or args.check:
+        stale = stale_slugs()
+        for s in stale:
             print(s)
-        return 0
+        return 1 if args.check and stale else 0
 
     slugs = args.slugs
     if args.stale:

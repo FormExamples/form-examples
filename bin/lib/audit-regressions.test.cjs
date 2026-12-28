@@ -29,7 +29,7 @@ test('coverage rejects a new form with no cases and a child that writes coverage
   const form = path.join(dir, 'forms', slug);
   fs.mkdirSync(path.join(form, 'front-end-with-html'), { recursive: true });
   fs.mkdirSync(path.join(dir, 'bin/lib'), { recursive: true });
-  for (const name of ['bin/test-engine-coverage', 'bin/lib/engine-coverage.js']) {
+  for (const name of ['bin/test-engine-coverage', 'bin/lib/engine-coverage.js', 'bin/lib/engineless.cjs']) {
     fs.copyFileSync(path.join(root, name), path.join(dir, name));
   }
   const check = () => spawnSync(process.execPath, ['bin/test-engine-coverage', '--check-baseline', '--jobs', '1'],
@@ -89,11 +89,15 @@ for (const failedFile of ['pdfmake.min.js', 'vfs_fonts.js']) {
   });
 }
 
-test('parity compares coded categories and recommendations even if omitted', () => {
+test('parity compares coded advice even if nested or omitted', () => {
   for (const [key, before, after] of [
+    ['action', 'refer', 'observe'],
+    ['interpretation', 'normal', 'abnormal'],
     ['category', 'normal', 'large'],
     ['recommendation', 'urgent-review', 'routine-follow-up'],
   ]) {
+    const nested = (value) => substance({ result: { assessment: { [key]: value } } });
+    assert.deepEqual(differences(nested(before), nested(after)), ['assessment.' + key + ' differs']);
     const expected = substance({ result: { [key]: before } });
     assert.deepEqual(differences(expected, substance({ result: { [key]: after } })), [key + ' differs']);
     assert.deepEqual(differences(expected, substance({ result: {} })), [key + ': only in HTML']);
@@ -109,6 +113,46 @@ function fixture(t, files) {
   }
   return dir;
 }
+
+test('structural gates fail when scratch files cannot be created or no real paths are checked', (t) => {
+  const dir = fixture(t, ['bin/test-tutorials']);
+  const env = { ...process.env, TMPDIR: path.join(dir, 'missing'), TEST_FORM_SKIP_CARGO: '1' };
+  for (const [tool, args] of [['bin/test-form', ['apgar-score']], ['bin/test-tutorials', []]]) {
+    const r = spawnSync(tool, args, { cwd: root, encoding: 'utf8', env });
+    assert.equal(r.status, 1, r.stderr);
+    assert.doesNotMatch(r.stdout, /PASS/);
+  }
+  fs.mkdirSync(path.join(dir, 'docs/tutorials'), { recursive: true });
+  const check = (text) => {
+    fs.writeFileSync(path.join(dir, 'docs/tutorials/probe.md'), ['```sh', text, '```'].join('\n'));
+    return spawnSync('sh', ['bin/test-tutorials'], { cwd: dir, encoding: 'utf8' });
+  };
+  assert.equal(check('bin/test-tutorials').status, 0);
+  assert.equal(check('bin/test-tutorials && bin/nonexistent').status, 1);
+  const empty = check('cd forms/example-scratch');
+  assert.equal(empty.status, 1);
+  assert.match(empty.stderr, /no tutorial references/);
+});
+
+test('structural gates distinguish a clean Axum scan from stale docs or a read failure', (t) => {
+  const tool = 'bin/back-end-with-axum/generate-axum-agents.py';
+  const dir = fixture(t, [tool]);
+  const file = path.join(dir, 'forms/probe/back-end-with-axum/AGENTS.md');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const run = (mode) => spawnSync('python3', [tool, mode], { cwd: dir, encoding: 'utf8' });
+  fs.writeFileSync(file, 'Current documentation');
+  assert.equal(run('--check').status, 0);
+  fs.writeFileSync(file, '/api/assessments');
+  const stale = run('--check');
+  assert.equal(stale.status, 1);
+  assert.equal(stale.stdout.trim(), 'probe');
+  assert.equal(run('--list-stale').status, 0);
+  assert.equal(fs.readFileSync(file, 'utf8'), '/api/assessments');
+  fs.writeFileSync(file, Buffer.from([0xff]));
+  const error = run('--check');
+  assert.notEqual(error.status, 0);
+  assert.match(error.stderr, /UnicodeDecodeError/);
+});
 
 test('SQL validation reports the engine and persona if one real grade throws', (t) => {
   const dir = fixture(t, ['bin/test-engine-sql-values']);
@@ -143,9 +187,21 @@ test('missing manifests, invalid worker counts and unmeasured selections fail', 
     }
   }
   for (const args of [['e2e/svelte-sweep.mjs'], ...['e2e/svelte-sweep.mjs', 'bin/test-personas',
-    'bin/test-engine-sql-values'].map((name) => [name, 'typo-form-zzz'])]) {
+    'bin/test-engine-sql-values', 'bin/test-blank-assessment'].map((name) => [name, 'typo-form-zzz'])]) {
     assert.equal(spawnSync(process.execPath, args, {cwd: root}).status, 2);
   }
+});
+
+test('blank checks reject bad selections and a scored form whose engine cannot load', (t) => {
+  const dir = fixture(t, ['bin/test-blank-assessment', 'bin/lib/engineless.cjs']);
+  fs.mkdirSync(path.join(dir, 'forms/probe/front-end-with-html'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'bin/lib/engine-loader.js'), "exports.loadEngine = () => ({ error: 'broken engine' });");
+  const run = (...args) => spawnSync(process.execPath, ['bin/test-blank-assessment', ...args], {cwd: dir, encoding: 'utf8'});
+  for (const args of [['--typo'], ['probe', 'probe'], ['../probe']]) assert.equal(run(...args).status, 2);
+  const broken = run();
+  assert.equal(broken.status, 1);
+  assert.match(broken.stdout, /FAIL probe: broken engine/);
+  assert.match(broken.stdout, /0 form\(s\) graded blank/);
 });
 
 test('the route gate checks missing crates and rejects auth-only and zero registrations', (t) => {

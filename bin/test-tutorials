@@ -28,7 +28,7 @@
 # Usage: bin/test-tutorials
 # Exit status: 0 if every referenced path resolves, 1 otherwise.
 
-set -u
+set -eu
 
 top="$(git rev-parse --show-toplevel 2>/dev/null || echo "$PWD")"
 cd "$top" || exit 2
@@ -95,16 +95,21 @@ check_token() {
 tmp="$(mktemp)"
 trap 'rm -f "$tmp"' EXIT
 
-# Collect "<file>\t<token>" lines from every ```sh block. The inner pipeline
-# runs in a subshell (it only appends to $tmp); the verification loop below
-# reads from the file with a plain redirect so its counters persist.
+# Use one extractor so a read failure cannot hide behind a successful pipe.
+tutorials=0
 for f in "$tut_dir"/*.md; do
-  [ -e "$f" ] || continue
-  awk '/^```sh$/ { inb = 1; next } /^```$/ { inb = 0; next } inb' "$f" \
-    | grep -oE '(bin|forms)/[A-Za-z0-9._/-]+' \
-    | while IFS= read -r tok; do
-        printf '%s%s%s\n' "$f" "$tab" "$tok"
-      done >> "$tmp"
+  [ -f "$f" ] || continue
+  tutorials=$((tutorials + 1))
+  awk '
+    /^```sh$/ { inb = 1; next }
+    /^```$/   { inb = 0; next }
+    inb {
+      while (match($0, /(bin|forms)\/[A-Za-z0-9._\/-]+/)) {
+        print FILENAME "\t" substr($0, RSTART, RLENGTH)
+        $0 = substr($0, RSTART + RLENGTH)
+      }
+    }
+  ' "$f" >> "$tmp"
 done
 
 while IFS="$tab" read -r f tok; do
@@ -112,8 +117,13 @@ while IFS="$tab" read -r f tok; do
   check_token "$f" "$tok"
 done < "$tmp"
 
+if [ "$checked" -eq 0 ]; then
+  echo "FAIL: no tutorial references checked" >&2
+  fail=$((fail + 1))
+fi
+
 echo "-----"
-echo "tutorials: $(ls "$tut_dir"/*.md 2>/dev/null | wc -l | tr -d ' ')  references-checked: $checked  disposable-skipped: $skipped  failures: $fail"
+echo "tutorials: $tutorials  references-checked: $checked  disposable-skipped: $skipped  failures: $fail"
 
 if [ "$fail" -ne 0 ]; then
   echo "RESULT: FAIL"

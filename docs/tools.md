@@ -4209,6 +4209,7 @@ Usage:
   bin/back-end-with-axum/generate-axum-agents.py --stale       # every crate
                                                                # with stale docs
   bin/back-end-with-axum/generate-axum-agents.py --list-stale  # just list them
+  bin/back-end-with-axum/generate-axum-agents.py --check       # fail on drift
 ```
 
 <h2 id="back-end-with-axumgenerate-back-end-with-axum-setuppy"><code>bin/back-end-with-axum/generate-back-end-with-axum-setup.py</code></h2>

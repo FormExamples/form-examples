@@ -24,6 +24,12 @@ log() { printf "%s %s\n" "$1" "$2"; }
 green() { ok=$((ok + 1)); log "PASS" "$1"; }
 red()   { fail=$((fail + 1)); log "FAIL" "$1"; }
 
+if node --test --test-name-pattern='structural gates' bin/lib/audit-regressions.test.cjs; then
+    green "structural gates reject setup failures and empty tutorial checks"
+else
+    red "structural gate regressions"
+fi
+
 # ---------------------------------------------------------------------------
 # 1. Each tool surfaces a --help string.
 # ---------------------------------------------------------------------------
@@ -109,10 +115,10 @@ else
     red "test-axum-routes (a crate wires only auth — see /tmp/test-tools-axum-routes.log)"
 fi
 
-if [ -z "$(bin/back-end-with-axum/generate-axum-agents.py --list-stale 2>/dev/null)" ]; then
+if bin/back-end-with-axum/generate-axum-agents.py --check; then
     green "back-end AGENTS.md: no stale JSONB single-table docs"
 else
-    red "back-end AGENTS.md stale — run bin/back-end-with-axum/generate-axum-agents.py --stale"
+    red "back-end documentation check failed"
 fi
 
 # ---------------------------------------------------------------------------
@@ -135,9 +141,10 @@ fi
 # 4. forms-as-kebab-case enumerates the same forms the status tool sees.
 # ---------------------------------------------------------------------------
 
-slug_count=$(bin/forms-as-kebab-case | wc -l | tr -d ' ')
+slugs=$(bin/forms-as-kebab-case)
+slug_count=$(printf '%s\n' "$slugs" | awk 'NF {n++} END {print n+0}')
 total_status=$(echo "$counts" | awk '/^TOTAL/ {print $2}')
-if [ -n "$total_status" ] && [ "$total_status" -ge "$slug_count" ]; then
+if [ "$slug_count" -gt 0 ] && [ "$total_status" = "$slug_count" ]; then
     green "forms-as-kebab-case + lily-svelte-status agree on form count"
 else
     red "forms-as-kebab-case=$slug_count vs lily-svelte-status TOTAL=$total_status"

@@ -58,7 +58,8 @@ Compare the union of substantive result paths after adapting representations.
 A missing score, status or band differs from a present one, even if its value
 is null. Explicit per-form mappings document differences in presentation or
 extra metadata. Empty rule and flag collections carry no IDs.
-Compare coded categories and recommendations, including absence. Only exclude
+Compare coded `category`, `recommendation`, `action` and `interpretation`
+fields, including absence and nested results. Only exclude
 presentation strings with documented evidence. SQL compatibility and parity
 share engine selection, input translation and deterministic cases. Count
 successful grades on each side. An exception on a persona or blank is a

@@ -26,6 +26,8 @@ const fs = require('fs');
 const path = require('path');
 const { loadEngine } = require('./lib/engine-loader.js');
 
+const ENGINELESS = require('./lib/engineless.cjs');
+
 const ROOT = path.resolve(__dirname, '..');
 const ALLOWED = path.join(ROOT, 'etc', 'blank-assessment-allowed.tsv');
 
@@ -66,13 +68,20 @@ async function main() {
     return 0;
   }
   const verbose = args.includes('--verbose');
-  const named = args.filter((a) => !a.startsWith('--'));
+  const named = args.filter((a) => a !== '--verbose');
   const slugs = named.length ? named : fs.readdirSync(path.join(ROOT, 'forms')).filter((s) => fs.existsSync(path.join(ROOT, 'forms', s, 'front-end-with-html'))).sort();
+  if (!slugs.length || new Set(slugs).size !== slugs.length ||
+      named.some((s) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s) || ENGINELESS.has(s) ||
+        !fs.existsSync(path.join(ROOT, 'forms', s, 'front-end-with-html')))) {
+    console.error('Expected distinct scored form names. See --help.');
+    return 2;
+  }
   const allowed = readAllowed();
   const used = new Set();
-  const write = console.log;
+  const { log: write, warn, error } = console;
   let bad = 0;
   let skipped = 0;
+  let graded = 0;
   for (const slug of slugs) {
     console.log = console.warn = console.error = () => {};
     let result;
@@ -85,9 +94,20 @@ async function main() {
       if (engine.error || !engine.factory || !grader) why = engine.error || 'no blank state or no grader';
       else result = engine.ns[grader](engine.ns[engine.factory](), doc.personas?.[0]?.options);
     } catch (e) { why = `throws on a blank form: ${String(e.message).split('\n')[0]}`; }
-    console.log = console.warn = console.error = write;
-    if (why.startsWith('throws')) { bad++; write(`FAIL ${slug}: ${why}`); continue; }
-    if (why) { skipped++; if (verbose) write(`SKIP ${slug}: ${why}`); continue; }
+    console.log = write;
+    console.warn = warn;
+    console.error = error;
+    if (why && ENGINELESS.has(slug) && !why.startsWith('throws')) {
+      skipped++;
+      if (verbose) write(`SKIP ${slug}: ${why}`);
+      continue;
+    }
+    if (why || result == null) {
+      bad++;
+      write(`FAIL ${slug}: ${why || 'no blank result'}`);
+      continue;
+    }
+    graded++;
     const found = reassuring(result).filter(([field, value]) => {
       const key = `${slug}\t${field}\t${value}`;
       if (!allowed.has(key)) return true;
@@ -99,8 +119,8 @@ async function main() {
   if (!named.length) {
     for (const key of allowed) if (!used.has(key)) { bad++; write(`FAIL ${key.split('\t').join(' ')}: no longer needed; take it off ${path.relative(ROOT, ALLOWED)}`); }
   }
-  write(`test-blank-assessment: ${slugs.length - skipped} form(s) graded blank, ${bad} problem(s), ${skipped} skipped (no engine or blank state)`);
-  return bad ? 1 : 0;
+  write(`test-blank-assessment: ${graded} form(s) graded blank, ${bad} problem(s), ${skipped} skipped (no engine or blank state)`);
+  return bad || !graded ? 1 : 0;
 }
 
 main().then((code) => process.exit(code));

@@ -38,7 +38,7 @@ const BASELINE = path.join(ROOT, 'etc', 'engine-parity-baseline.tsv');
 const CLOCK = '2026-09-03T12:00:00Z'; // the one bin/test-personas uses
 const FLAG_KEY = /flag|issue/i;
 // Keys that hold wording or a time stamp, not substance.
-const TEXT_KEY = /^(message|description|label|title|text|suggestedAction|action|summary|interpretation|rationale|notes?|details?|name|reason|advice|guidance|explanation|displayLabel|categoryLabel)$|Label$|Text$|Description$|Message$|Note$|At$|timestamp/i;
+const TEXT_KEY = /^(message|description|label|title|text|suggestedAction|summary|rationale|notes?|details?|name|reason|advice|guidance|explanation|displayLabel|categoryLabel)$|Label$|Text$|Description$|Message$|Note$|At$|timestamp/i;
 
 const RealDate = Date;
 function withFrozenClock(iso, fn) {

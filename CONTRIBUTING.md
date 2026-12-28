@@ -138,7 +138,7 @@ bin/lily-html-refactor --check --all   # Lily HTML class contract
 bin/lily-svelte-refactor --check --all # Lily Svelte class contract
 bin/lily-sync --check                  # Lily HTML snapshot
 bin/lily-svelte-sync --check           # Lily Svelte snapshot
-bin/back-end-with-axum/generate-axum-agents.py --list-stale # back-end AGENTS.md staleness
+bin/back-end-with-axum/generate-axum-agents.py --check # back-end AGENTS.md staleness
 bin/axum-forbid-unsafe --check --all   # #![forbid(unsafe_code)] in every crate root
 bin/generate-axum-deny-config.py --check # Axum deny.toml drift
 bin/node-current-version-set --check   # spec/node-current-version/ drift

@@ -1,5 +1,5 @@
 #!/bin/sh
-set -uf
+set -euf
 
 # test-form: test one form directory in this project for implementation
 #
@@ -109,7 +109,9 @@ rust_crate_exists_or_err() (
         >&2 printf %s\\n "notice: no Postgres at ${PGHOST:-localhost}:${PGPORT:-5432} — skipping cargo test for $crate (set TEST_FORM_SKIP_CARGO=1 to silence, or start a DB per CONTRIBUTING.md)"
         return 0
     fi
-    cd "$crate" && cargo test || err "cargo test failed: $crate"
+    if ! (cd "$crate" && cargo test); then
+        err "cargo test failed: $crate"
+    fi
 )
 
 ## Main
