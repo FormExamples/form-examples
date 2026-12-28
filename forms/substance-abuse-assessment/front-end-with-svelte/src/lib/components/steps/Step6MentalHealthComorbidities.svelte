@@ -131,8 +131,8 @@
     </Field>
   {/each}
 
-  <Field label="Suicidal ideation (ever)?">
-    <RadioGroup label="Suicidal ideation (ever)?">
+  <Field label="Have you had thoughts of suicide in the past?">
+    <RadioGroup label="Have you had thoughts of suicide in the past?">
       {#each yesNo as opt (opt.value)}
         <label>
           <input
@@ -147,24 +147,22 @@
       {/each}
     </RadioGroup>
   </Field>
-  {#if m.suicidalIdeation === 'yes'}
-    <Field label="Current suicidal ideation?">
-      <RadioGroup label="Current suicidal ideation?">
-        {#each yesNo as opt (opt.value)}
-          <label>
-            <input
-              type="radio"
-              class="radio-input"
-              name="suicidalIdeationCurrent"
-              value={opt.value}
-              bind:group={m.suicidalIdeationCurrent}
-            />
-            {opt.label}
-          </label>
-        {/each}
-      </RadioGroup>
-    </Field>
-  {/if}
+  <Field label="Are you having thoughts of suicide currently?">
+    <RadioGroup label="Are you having thoughts of suicide currently?">
+      {#each yesNo as opt (opt.value)}
+        <label>
+          <input
+            type="radio"
+            class="radio-input"
+            name="suicidalIdeationCurrent"
+            value={opt.value}
+            bind:group={m.suicidalIdeationCurrent}
+          />
+          {opt.label}
+        </label>
+      {/each}
+    </RadioGroup>
+  </Field>
 
   <Field label="On psychiatric medication?">
     <RadioGroup label="On psychiatric medication?">

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { DEFAULT_THRESHOLD } from '#lib/engine/bowel-fit-rules.js';
   import { renderPdf } from '#lib/report/pdf-client.js';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
@@ -74,8 +75,10 @@
   <main class="mx-16 px-4 py-6">
     <!-- Result banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {resultClassColor(result.resultClass)}">
-      <div class="text-3xl font-bold">{resultClassLabel(result.resultClass)}</div>
-      <div class="mt-2 text-sm font-semibold">{managementActionLabel(result.managementAction)}</div>
+      <div class="text-3xl font-bold">{resultClassLabel(result.resultClass, result.status)}</div>
+      <div class="mt-2 text-sm font-semibold">
+        {managementActionLabel(result.managementAction, result.symptomaticPathway)}
+      </div>
       <div class="mt-2 text-sm">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
@@ -93,11 +96,9 @@
     <!-- Recommended action -->
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommended action</h2>
-      {#if result.status === 'incomplete'}
+      {#if result.status === 'incomplete' && !result.resultClass && data.kit.kitReturned !== 'no'}
         <p class="text-sm text-base-content/80">
-          The kit is returned and adequate but no faecal haemoglobin value has been recorded, so the
-          result <strong>cannot be classified</strong>. Obtain the assay value from the laboratory
-          and re-run the classification.
+          Incomplete screening record. Check the missing inputs listed below.
         </p>
       {:else if result.resultClass === 'positive'}
         <p class="text-sm text-base-content/80">
@@ -111,8 +112,9 @@
         </p>
       {:else if result.resultClass === 'negative'}
         <p class="text-sm text-base-content/80">
-          This is a <strong>negative screen</strong>. Return the participant to routine two-yearly
-          recall. A negative screen does not exclude cancer in a symptomatic person.
+          This is a <strong>negative screen</strong>. {#if result.symptomaticPathway}Follow the
+            urgent symptomatic pathway.{:else}Return the participant to routine two-yearly recall.{/if}
+          A negative screen does not exclude cancer in a symptomatic person.
         </p>
       {:else}
         <p class="text-sm text-base-content/80">
@@ -148,8 +150,8 @@
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Programme threshold applied</td>
             <td class="py-2">
-              {data.result.thresholdApplied === null
-                ? 'Not recorded'
+              {!Number.isFinite(data.result.thresholdApplied)
+                ? `${DEFAULT_THRESHOLD} µg Hb/g (example default)`
                 : `${data.result.thresholdApplied} µg Hb/g`}
             </td>
           </tr>

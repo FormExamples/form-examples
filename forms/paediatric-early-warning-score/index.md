@@ -83,8 +83,8 @@ above or below the range scores **1**, **2**, or **3**.
   urgent review (at least medium escalation) regardless of the total; it must be
   recorded and acted upon.
 
-**Incomplete sets.** The score needs the age band and all seven parameters. While
-one is missing, a routine band is withheld and shown as "Incomplete", with no
+**Incomplete sets.** A full assessment needs the age band, all seven parameters and
+explicit answers about both staff and family concern. While an answer is missing, a routine band is withheld and shown as "Incomplete", with no
 total. A higher band already reached is shown as provisional ("at least").
 
 ## Assessment steps

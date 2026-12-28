@@ -104,5 +104,50 @@
         "leftEye": ["retinopathy", "maculopathy", "ungradable"]
       }
     }
+  ],
+  "bowel-cancer-screening-with-faecal-immunochemical-test": [
+    {
+      "persona": "negative-routine-recall",
+      "before": { "status": "complete", "resultClass": "negative" },
+      "after": { "status": "incomplete", "resultClass": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "kit": ["sampleAdequacy", "kitReturned"],
+        "symptoms": ["redFlagSymptoms"],
+        "result": ["faecalHaemoglobinUgG"]
+      }
+    }
+  ],
+  "paediatric-early-warning-score": [
+    {
+      "persona": "routine-well-child-young-child-normal",
+      "before": { "complete": true, "aggregateScore": 0, "escalationBand": "routine" },
+      "after": { "complete": false, "aggregateScore": null, "escalationBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "concern": ["parentConcern", "nurseConcern"],
+        "identification": ["ageBand"],
+        "respiratory": ["respiratoryRate", "respiratoryEffort", "oxygenSaturation", "supplementalOxygen"],
+        "cardiovascular": ["heartRate", "capillaryRefill"],
+        "behaviour": ["consciousness"]
+      }
+    }
+  ],
+  "substance-abuse-assessment": [
+    {
+      "persona": "low-risk-social-drinker-no-drug-use",
+      "before": { "overallRisk": "low" },
+      "after": { "overallRisk": "" },
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "mentalHealthComorbidities": ["suicidalIdeationCurrent", "previousSuicideAttempts", "depression", "psychosis", "ptsd"],
+        "alcoholUseAudit": ["auditQ1Frequency", "auditQ2TypicalQuantity", "auditQ3BingeFrequency", "auditQ4ImpairedControl", "auditQ5FailedExpectations", "auditQ6MorningDrinking", "auditQ7Guilt", "auditQ8Blackout", "auditQ9Injury", "auditQ10Concern"],
+        "drugUseDast": ["dastQ1NonMedicalUse", "dastQ2PolyDrug", "dastQ3AbleToStop", "dastQ4Blackouts", "dastQ5Guilt", "dastQ6Complaints", "dastQ7Neglect", "dastQ8IllegalActivities", "dastQ9Withdrawal", "dastQ10MedicalProblems"],
+        "substanceUseHistory": ["frequencyOfUse", "durationOfUse", "currentUseStatus", "ivDrugUse"],
+        "withdrawalAssessment": ["currentlyInWithdrawal", "seizureHistory", "deliriumTremensHistory", "hallucinations"],
+        "physicalHealthImpact": ["overdoseHistory", "liverDisease", "hivStatus", "hepatitisC"],
+        "socialLegalImpact": ["childrenSafeguardingConcerns", "domesticViolence", "housingStatus", "socialSupport"]
+      }
+    }
   ]
 }

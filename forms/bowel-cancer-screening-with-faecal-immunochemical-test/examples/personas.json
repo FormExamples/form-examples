@@ -59,7 +59,7 @@
             "instrument": "classification",
             "band": "negative",
             "category": "threshold",
-            "description": "Faecal haemoglobin below the programme threshold — negative; routine two-yearly recall"
+            "description": "Faecal haemoglobin below the programme threshold — negative"
           }
         ],
         "flaggedIssues": []

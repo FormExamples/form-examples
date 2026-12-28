@@ -23,10 +23,10 @@
           grade.resultClass
         )}"
       >
-        {resultClassLabel(grade.resultClass)}
+        {resultClassLabel(grade.resultClass, grade.status)}
       </span>
       <strong class="text-base text-base-content">
-        {managementActionLabel(grade.managementAction)}
+        {managementActionLabel(grade.managementAction, grade.symptomaticPathway)}
       </strong>
     </span>
     {#if grade.symptomaticPathway}

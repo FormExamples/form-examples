@@ -864,7 +864,7 @@
     "negative-routine-recall": {
       "summary": "Bowel Cancer Screening (FIT) Report Generated 9/3/2026, 12:00:00 PM RESULT CLASS Negative — below threshold Routine two-yearly recall Result summary Item Value ",
       "report": "WQkPoNwA8EjZB4-A0ka9G-X5-Hd2kvvPj3EoQ1rBN0U",
-      "oracle": "r4iQKHQUp2WC0WzzgIhwYPhD_pK1kuQ3CJxsQsaZrBk"
+      "oracle": "l_q_Ih7S8ly3DWTstyRqd9zTCf9H9Tl95vJwdJsf4W8"
     },
     "positive-refer-colonoscopy": {
       "summary": "Bowel Cancer Screening (FIT) Report Generated 9/3/2026, 12:00:00 PM RESULT CLASS Positive — at or above threshold Refer for colonoscopy Result summary Item Valu",
@@ -5652,13 +5652,13 @@
     },
     "adolescent-single-parameter-critical-bradycardia": {
       "summary": "PEWS Assessment Report Generated 9/3/2026, 12:00:00 PM AGGREGATE PEWS 3 · single-parameter 3 Medium escalation Age band: Adolescent (≥ 12 years) — sets the resp",
-      "report": "otg8nC49w31sSPap7c9dIRLkAS_YU_xrN3uoI4vG1OU",
-      "oracle": "dFjZz6PG7UTfogoq6uQlcO6LBTVLNsSz4pd-kKkNE-o"
+      "report": "L9Z29IABAp5YWvDh34x6ebtJQTjBH4m35Ke9ZuzFFPI",
+      "oracle": "6zsx8nZP4EK26SXJQI3k8JF5m-69rv10eaZEEOsZfKw"
     },
     "young-child-severe-hypoxia-spo2-critical": {
       "summary": "PEWS Assessment Report Generated 9/3/2026, 12:00:00 PM AGGREGATE PEWS 3 · single-parameter 3 Medium escalation Age band: Young child (1–4 years) — sets the resp",
-      "report": "s4LQWyMu6fD84axLKDsU2pAWBSKqkkOtGkyWrtwIbDo",
-      "oracle": "hUS28BGssddCmqu8bR5iQbZ9tkbi7u9QT0dwL2yvS1Y"
+      "report": "er0fcKHJQhTuuBtb9rSk-zSlPbvsGaeCCHWHJ2zbFl8",
+      "oracle": "Mqzt9Wc77V8OCBv6k93AwUYwbNfYyVZXnhEg0WjHf5g"
     },
     "neonate-parent-concern-normal-vitals": {
       "summary": "PEWS Assessment Report Generated 9/3/2026, 12:00:00 PM AGGREGATE PEWS 0 Medium escalation Age band: Neonate (0–<1 month) — sets the respiratory-rate and heart-r",
@@ -5667,13 +5667,13 @@
     },
     "child-nurse-concern-with-borderline-vitals": {
       "summary": "PEWS Assessment Report Generated 9/3/2026, 12:00:00 PM AGGREGATE PEWS 2 Medium escalation Age band: Child (5–11 years) — sets the respiratory-rate and heart-rat",
-      "report": "qq19y_DzAs82bW8amyuwnJegj4GSGr63z56FgZBNCss",
-      "oracle": "VmlmB4psYJ5YyE865lIKm6YjhBbtpLVbGAYpA2bvBSg"
+      "report": "QaRROT2MyWFP88tY9HShHlFd5W9UlugYJ41f8a2AglU",
+      "oracle": "ObSuZt-DDX0KtyQDJYZ283BslIcL-qeVAk6pP_AZx34"
     },
     "incomplete-assessment-missing-age-band": {
       "summary": "PEWS Assessment Report Generated 9/3/2026, 12:00:00 PM AGGREGATE PEWS At least 2 At least low escalation (provisional) Age band: Neonate (0–<1 month) — sets the",
-      "report": "Qb7JOaq1uct4UW22GkaDBsaDFw-ZRMJ6Y-Szu34n068",
-      "oracle": "_9TCszBlqImGYeeiR2OeP2J8aPAUw8rr41hWQJIYqyY"
+      "report": "akm38fV_qIacMvPHdaGuD03ne2RP2vZGjw-eaEAP18M",
+      "oracle": "757haeeVzBWkPYXpeoGRf7iyT21lj6gKOsB7vgxllLI"
     },
     "hand-worked-infant-every-band": {
       "summary": "PEWS Assessment Report Generated 9/3/2026, 12:00:00 PM AGGREGATE PEWS 8 High escalation Age band: Infant (1–11 months) — sets the respiratory-rate and heart-rat",
@@ -5682,8 +5682,8 @@
     },
     "incomplete-parent-concern-provisional": {
       "summary": "PEWS Assessment Report Generated 9/3/2026, 12:00:00 PM AGGREGATE PEWS At least 0 At least medium escalation (provisional) Age band: Young child (1–4 years) — se",
-      "report": "6SCVPLLu1smz9jQt6awCJoBY8GfsB8DkBQshcL2WVDs",
-      "oracle": "s3W2dEJ_NwlOea_8h0BEvDY9pvR-ENHya34YrXHV5hU"
+      "report": "gqvx_ccOe2LCbBcCSi9qCzu3ZxgVt-8RKXPR-n9d2-k",
+      "oracle": "oXMuktwWoJEAD-IpEk_nYzU65ph2Eoj34BfPzdPjvmk"
     }
   },
   "palliative-assessment": {

@@ -37,8 +37,8 @@ JSON-API crate. `CHANGELOG.md` and `examples/` are in place.
 - The engine is a **classification** (not additive scoring) engine: a
   priority-ordered decision producing a result class and a management action.
 - `thresholdApplied` is a stored field defaulting to **120 µg Hb/g** (screening).
-  Setting it to **10** reproduces the NICE DG56 symptomatic behaviour without
-  code changes.
+  The threshold is configurable. Require confirmation of sample adequacy
+  and the absence of red-flag symptoms before routine recall.
 - `symptomaticPathway` is orthogonal to the numeric result: a symptomatic
   participant is referred urgently even when FIT is negative.
 - Kit not returned and inadequate-sample cases both resolve to a **repeat-kit**

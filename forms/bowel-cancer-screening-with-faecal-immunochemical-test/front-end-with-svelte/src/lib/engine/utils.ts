@@ -9,7 +9,10 @@ import type {
 } from './types';
 
 /** Result-class label for display. */
-export function resultClassLabel(resultClass: ResultClass): string {
+export function resultClassLabel(resultClass: ResultClass, status = ''): string {
+  if (status === 'incomplete') {
+    return resultClass ? `${resultClassLabel(resultClass)} (incomplete record)` : 'Incomplete';
+  }
   switch (resultClass) {
     case 'negative':
       return 'Negative — below threshold';
@@ -40,7 +43,8 @@ export function resultClassColor(resultClass: ResultClass): string {
 }
 
 /** Management-action label for display. */
-export function managementActionLabel(action: ManagementAction): string {
+export function managementActionLabel(action: ManagementAction, symptomatic = false): string {
+  if (!action && symptomatic) return 'Urgent symptomatic pathway';
   switch (action) {
     case 'routine-recall':
       return 'Routine two-yearly recall';

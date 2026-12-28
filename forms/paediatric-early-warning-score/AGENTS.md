@@ -74,7 +74,7 @@ Computed independently of the aggregate (see spec §5): high escalation
 high), medium escalation (`aggregateScore` 4–5, high), parent/carer concern
 (`parentConcern == 'yes'`, high), nurse/staff concern (`nurseConcern == 'yes'`,
 high), deteriorating trend (`aggregateScore` 2–3, medium), incomplete assessment
-(any parameter or age band missing, low).
+(any missing parameter, age band or concern answer, low).
 
 ## Conventions
 

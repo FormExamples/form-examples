@@ -23,6 +23,20 @@ const { BASE_URL, SLUG } = process.env;
 
 test.skip(!BASE_URL || !SLUG, 'BASE_URL and SLUG must be set by bin/test-e2e --svelte');
 
+if (SLUG === 'substance-abuse-assessment') {
+  test('past suicidal thoughts do not gate the current question', async ({ page }) => {
+    await page.goto(BASE_URL + '/' + SLUG + '/substance-abuse-assessments/new', { waitUntil: 'networkidle' });
+    await openAll(page);
+    await page.check('input[name="suicidalIdeation"][value="no"]');
+    const current = page.locator('input[name="suicidalIdeationCurrent"][value="yes"]');
+    await current.check();
+    await page.check('input[name="suicidalIdeation"][value="yes"]');
+    await page.check('input[name="suicidalIdeation"][value="no"]');
+    await expect(current).toBeVisible();
+    await expect(current).toBeChecked();
+  });
+}
+
 if (SLUG === 'apgar-score') {
   const base = BASE_URL + '/apgar-score/apgar-scores/';
   const key = 'apgar-score.front-end-with-svelte.new.v1';

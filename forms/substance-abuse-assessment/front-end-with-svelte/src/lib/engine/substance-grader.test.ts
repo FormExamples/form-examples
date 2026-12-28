@@ -256,6 +256,7 @@ describe('calculateSubstanceGrade', () => {
       ptsd: 'no',
       psychosis: 'no',
       suicidalIdeation: 'no',
+      suicidalIdeationCurrent: 'no',
       previousSuicideAttempts: 'no'
     });
     Object.assign(d.physicalHealthImpact, {
@@ -271,7 +272,6 @@ describe('calculateSubstanceGrade', () => {
       domesticViolence: 'no'
     });
     expect(calculateSubstanceGrade(d).overallRisk).toBe('low');
-    d.mentalHealthComorbidities.suicidalIdeation = '';
     d.mentalHealthComorbidities.suicidalIdeationCurrent = '';
     const result = calculateSubstanceGrade(d);
     expect(result.overallRisk).toBe('');

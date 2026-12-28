@@ -10,9 +10,8 @@
 
 <Fieldset legend="Step 5 of 7 — FIT result">
   <p class="hint">
-    The measured faecal haemoglobin concentration and the programme threshold applied. A value at or
-    above the threshold classifies as positive; below it, negative. The screening default threshold
-    is 120 &micro;g Hb/g; the NICE DG56 symptomatic threshold is 10 &micro;g Hb/g.
+    Record the measured faecal haemoglobin and the screening threshold applied. This example
+    defaults to 120 &micro;g Hb/g. Confirm kit return, sample adequacy and symptoms before recall.
   </p>
 
   <Field

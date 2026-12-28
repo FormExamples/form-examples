@@ -1,4 +1,4 @@
-import { hasNumber } from './grader.js';
+import { hasNumber, missingFitInputs } from './grader.js';
 import { INADEQUATE_SAMPLE } from './rules.js';
 
 // Flagged-issue detection (red flags). Fired independently of the result class
@@ -9,7 +9,7 @@ import { INADEQUATE_SAMPLE } from './rules.js';
 //   - Symptomatic suspected cancer (high)— redFlagSymptoms == 'yes'
 //   - Kit not returned / overdue (medium)— kitReturned == 'no'
 //   - Spoilt / inadequate kit (medium)   — sampleAdequacy in (spoilt/insufficient/expired)
-//   - Incomplete result (low)            — returned & adequate but faecalHb missing
+//   - Incomplete result (low)            — one or more applicable inputs missing
 //
 // Rows here mirror the `bowel_cancer_screening_fit_grade_flag` SQL table
 // (flag_id, category, priority, description, suggested_action). Note that the
@@ -92,10 +92,8 @@ function detectFlaggedIssues(data, grade) {
       id: 'F-INCOMPLETE-001',
       category: 'incomplete',
       priority: 'low',
-      description:
-        'Kit returned and adequate but no faecal haemoglobin value recorded — the result cannot be classified',
-      suggestedAction:
-        'Obtain the assay value from the laboratory, then re-run the classification.'
+      description: `Missing or invalid input(s): ${missingFitInputs(data).join(', ')}.`,
+      suggestedAction: 'Confirm the missing information and review the result again.'
     });
   }
 

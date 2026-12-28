@@ -10,7 +10,7 @@
 //   - parent-nurse-concern (high)  — parentConcern == 'yes'
 //   - parent-nurse-concern (high)  — nurseConcern == 'yes'
 //   - deteriorating-trend (medium) — aggregateScore 2-3 (low escalation)
-//   - incomplete (low)             — any parameter or the age band not recorded
+//   - incomplete (low)             — a parameter, age band or concern answer missing
 
 import type { AssessmentData, Subscores, FlaggedIssue } from './types';
 
@@ -94,13 +94,20 @@ export function detectFlaggedIssues(
 
   // ─── Deteriorating trend (MEDIUM) — aggregate 2-3 ───────────
   if (aggregateScore !== null && aggregateScore >= 2 && aggregateScore <= 3) {
+    const overridden =
+      maxParameterScore === 3 ||
+      data.concern.nurseConcern === 'yes' ||
+      data.concern.parentConcern === 'yes';
     flags.push({
       id: 'F-DETERIORATING-TREND-001',
       category: 'deteriorating-trend',
       priority: 'medium',
-      description: `Aggregate PEWS total ${total} (2–3) — low escalation; watch for a rising trend.`,
-      suggestedAction:
-        'Increase observation frequency (e.g. hourly), inform the nurse in charge, and compare against the previous score.'
+      description: overridden
+        ? `Aggregate PEWS total ${total} (2–3) — an override raises the escalation band.`
+        : `Aggregate PEWS total ${total} (2–3) — low escalation; watch for a rising trend.`,
+      suggestedAction: overridden
+        ? 'Follow the raised escalation band and compare against the previous score.'
+        : 'Increase observation frequency (e.g. hourly), inform the nurse in charge, and compare against the previous score.'
     });
   }
 
@@ -114,13 +121,15 @@ export function detectFlaggedIssues(
   if (data.cardiovascular.heartRate === null) missing.push('heart rate');
   if (data.cardiovascular.capillaryRefill === '') missing.push('capillary refill');
   if (data.behaviour.consciousness === '') missing.push('consciousness (ACVPU)');
+  if (!['yes', 'no'].includes(data.concern.nurseConcern)) missing.push('nurse / staff concern');
+  if (!['yes', 'no'].includes(data.concern.parentConcern)) missing.push('parent / carer concern');
   if (missing.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-001',
       category: 'incomplete',
       priority: 'low',
       description: `Missing input(s): ${missing.join(', ')} — the score may understate risk.`,
-      suggestedAction: 'Record the missing observation(s) and the age band, then re-score.'
+      suggestedAction: 'Record the missing inputs, then re-score.'
     });
   }
 

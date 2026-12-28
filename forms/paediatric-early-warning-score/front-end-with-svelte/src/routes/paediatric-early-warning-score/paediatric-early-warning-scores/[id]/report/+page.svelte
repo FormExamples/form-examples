@@ -155,8 +155,7 @@
       <p class="mt-2 text-sm text-base-content/80">{result.recommendation}</p>
       {#if !result.complete}
         <p class="mt-2 text-sm text-error">
-          One or more observations (or the age band) were not recorded, so this is not a full score.
-          A routine band is given only for a full observation set.
+          Routine escalation requires the age band, all observations and both concern answers.
         </p>
       {/if}
       <p class="mt-2 text-sm text-base-content/70">

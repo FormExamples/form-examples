@@ -92,24 +92,39 @@ if kitReturned == 'no':
 elif sampleAdequacy in ('spoilt', 'insufficient', 'expired'):
     resultClass      = 'spoilt'
     managementAction = 'repeat-kit'
-elif faecalHaemoglobin != null && faecalHaemoglobin >= thresholdApplied:
+elif validHb && faecalHaemoglobin >= thresholdApplied:
     resultClass      = 'positive'
     managementAction = 'refer-colonoscopy'
-elif faecalHaemoglobin != null && faecalHaemoglobin < thresholdApplied:
-    resultClass      = 'negative'
-    managementAction = 'routine-recall'
-else:                                // returned & adequate but no numeric result
+elif kitReturned != 'yes' or sampleAdequacy != 'adequate':
     resultClass      = ''
-    managementAction = 'repeat-kit'  // incomplete; raise completeness flag
+    managementAction = ''
+elif not validHb:
+    resultClass      = ''
+    managementAction = 'repeat-kit'
+elif redFlagSymptoms in ('yes', 'no'):
+    resultClass      = 'negative'
+    managementAction = 'routine-recall' if redFlagSymptoms == 'no' else ''
+else:
+    resultClass      = ''
+    managementAction = ''
 
 // Independent of the numeric result:
 symptomaticPathway = redFlagSymptoms == 'yes'   // urgent suspected-cancer referral
 ```
 
-- `thresholdApplied` defaults to **120 µg Hb/g** (screening). Configuring it to
-  **10 µg Hb/g** yields the NICE DG56 symptomatic behaviour with the same engine.
-- A missing `faecalHaemoglobin` on a returned, adequate kit is treated as
-  incomplete (not negative) and raises a data-completeness flag.
+- `thresholdApplied` defaults to **120 µg Hb/g** for this example. When
+  the default is applied to an empty field, show the value and its origin in
+  the report and PDF. [NHS England](https://www.england.nhs.uk/2026/01/nhs-detect-prevent-thousands-more-bowel-cancers-more-sensitive-screening/) announced a reduction to
+  **80 µg Hb/g**. The configurable threshold does not implement the
+  [NICE symptomatic referral pathway](https://www.nice.org.uk/guidance/htg690) by itself.
+- A negative result requires confirmed return, adequate sample, finite
+  non-negative haemoglobin and a recorded symptom answer. Routine recall
+  requires an explicit “No” to red-flag symptoms. A blank threshold uses
+  the example default. A missing kit answer alone does not justify a repeat.
+- Name unanswered items in the incomplete flag. Non-return needs no sample
+  or assay, and known inadequate samples need no assay. Keep a raised reading
+  visible with its referral, marked incomplete pending missing information.
+  Confirm the kit details before relying on the classification.
 - `symptomaticPathway` is orthogonal to `resultClass`: a symptomatic participant
   is referred urgently even when FIT is `negative`.
 
@@ -124,10 +139,10 @@ Emitted independently of the result class, each with a priority:
   screen does not exclude cancer.
 - **Kit not returned / overdue** (medium) — `kitReturned == 'no'`: no sample;
   send reminder and reissue.
-- **Spoilt / inadequate kit** (medium) — `sampleAdequacy != 'adequate'`: repeat
+- **Spoilt / inadequate kit** (medium) — spoilt, insufficient or expired sample: repeat
   kit required.
-- **Incomplete result** (low) — kit returned and adequate but
-  `faecalHaemoglobin` missing: cannot classify; obtain the assay value.
+- **Incomplete result** (low) — list each missing applicable input from the
+  kit return, sample adequacy, assay value and red-flag symptoms.
 
 ## 6. Inputs and outputs
 
@@ -140,7 +155,8 @@ and time fields default to `null`.
 ```ts
 {
   resultClass: '' | 'negative' | 'positive' | 'spoilt';
-  managementAction: 'routine-recall' | 'refer-colonoscopy' | 'repeat-kit';
+  managementAction: 'routine-recall' | 'refer-colonoscopy' | 'repeat-kit' | '';
+  status: 'complete' | 'incomplete';
   symptomaticPathway: boolean;
   flaggedIssues: FlaggedIssue[];
 }

@@ -1,6 +1,6 @@
 import type { AssessmentData, FlaggedIssue } from './types';
 import { INADEQUATE_SAMPLE } from './bowel-fit-rules';
-import { hasNumber } from './bowel-fit-grader';
+import { hasNumber, missingFitInputs } from './bowel-fit-grader';
 
 /**
  * Detect clinician-facing safety flags (red flags), fired independently of the
@@ -10,7 +10,7 @@ import { hasNumber } from './bowel-fit-grader';
  *   - Symptomatic suspected cancer (high) — redFlagSymptoms == 'yes'
  *   - Kit not returned / overdue (medium) — kitReturned == 'no'
  *   - Spoilt / inadequate kit (medium)    — sampleAdequacy in (spoilt/insufficient/expired)
- *   - Incomplete result (low)             — returned & adequate but faecalHb missing
+ *   - Incomplete result (low)             — one or more applicable inputs missing
  *
  * Rows mirror the `bowel_cancer_screening_fit_grade_flag` SQL table (flag_id,
  * category, priority, description, suggested_action). Note that the
@@ -85,9 +85,8 @@ export function detectFlaggedIssues(
       id: 'F-INCOMPLETE-001',
       category: 'incomplete',
       priority: 'low',
-      description:
-        'Kit returned and adequate but no faecal haemoglobin value recorded — the result cannot be classified',
-      suggestedAction: 'Obtain the assay value from the laboratory, then re-run the classification.'
+      description: `Missing or invalid input(s): ${missingFitInputs(data).join(', ')}.`,
+      suggestedAction: 'Confirm the missing information and review the result again.'
     });
   }
 

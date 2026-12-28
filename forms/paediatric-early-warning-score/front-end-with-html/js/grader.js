@@ -18,7 +18,7 @@ import { detectFlaggedIssues } from './flags.js';
 //   4. Override triggers do NOT change the aggregate but raise the effective
 //      escalation: maxParameterScore == 3 -> at least medium (urgent review);
 //      nurse/parent concern -> at least medium, whatever the score.
-//   5. While a parameter (or the age band) is unrecorded, the sum is only the
+//   5. While an observation, age band or concern answer is missing, the sum is only the
 //      lowest total still possible. A routine band is then withheld
 //      (escalationBand '', aggregateScore null); a higher band already reached is
 //      given as provisional (complete false).
@@ -87,7 +87,7 @@ function response(band) {
       return {
         monitoringFrequency: 'Incomplete',
         recommendation:
-          'Record the missing observations and the age band, then re-score. Do ' +
+          'Complete the observations, age band and concern answers, then re-score. Do ' +
           'not use the partial score to continue routine observations.'
       };
     case 'high':
@@ -261,9 +261,12 @@ function gradePews(data) {
   const triggerBand = singleParameterTrigger || concernTrigger ? 'medium' : 'routine';
   const lowestBand = worstBand(aggregateBand(lowestTotal), triggerBand);
 
-  // Complete when every parameter has a value and the age band is set.
+  // Both concern answers can affect escalation independently of the total.
   const complete =
-    data.identification.ageBand !== '' && PARAMETER_KEYS.every((k) => subscores[k] !== null);
+    data.identification.ageBand !== '' &&
+    ['yes', 'no'].includes(data.concern.nurseConcern) &&
+    ['yes', 'no'].includes(data.concern.parentConcern) &&
+    PARAMETER_KEYS.every((k) => subscores[k] !== null);
 
   // An unrecorded observation is not a normal one: the routine band is given only
   // for a full set. A band the recorded observations already reach is kept.

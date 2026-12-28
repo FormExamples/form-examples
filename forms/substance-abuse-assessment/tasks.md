@@ -11,6 +11,8 @@
 - [x] Create SQL migrations (16 files)
 - [x] Create project documentation (index.md, AGENTS.md, plan.md, tasks.md)
 
+- [x] Check 41 single omissions and ask about current suicidal thoughts independently.
+
 ## Pending
 
 - [ ] Add Zod input validation schemas

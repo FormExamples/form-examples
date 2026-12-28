@@ -13,14 +13,17 @@ Task tracking. See [`plan.md`](./plan.md) for the roadmap.
 - [x] Author `plan.md` and `tasks.md`.
 - [x] SQL migrations in `sql/` (assessment table, UUIDv4 PK, timestamps).
 - [x] Generated XML, FHIR R5, protobuf, OpenAPI, Axum setup.
-- [x] Classification engine (`types.ts`, `utils.ts`, `fit-rules.ts`,
-      `fit-grader.ts`, `flagged-issues.ts`) + Vitest tests.
+- [x] Classification engine (`types.ts`, `utils.ts`, `bowel-fit-rules.ts`,
+      `bowel-fit-grader.ts`, `flagged-issues.ts`) + Vitest tests.
 - [x] `front-end-with-html` (Lily wizard + dashboard).
 - [x] `front-end-with-svelte` (Lily wizard + dashboard).
 - [x] `back-end-with-axum` (Rust axum + axa JSON API).
 - [x] Lily HTML / Svelte drift checks pass.
 - [x] Scaffolded `CHANGELOG.md` and `examples/`.
 
+- [x] Check missing kit details, haemoglobin and symptoms on both stacks and in reports.
+- [x] Verify structure with `TEST_FORM_SKIP_CARGO=1 bin/test-form bowel-cancer-screening-with-faecal-immunochemical-test`.
+
 ## To do
 
-- [ ] `bin/test-form bowel-cancer-screening-with-faecal-immunochemical-test` passes.
+- [ ] Run the Rust tests against PostgreSQL.

@@ -27,8 +27,9 @@ file only records changes scoped to the **Bowel Cancer Screening with Faecal Imm
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Require kit return, adequate sample, a valid measurement and an explicit
+  symptom answer before a negative result. Keep urgent symptomatic referrals
+  separate from routine recall. Identify the configurable example threshold.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

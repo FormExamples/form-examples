@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { gradeFit } from './grader.js';
-import { emptyAssessment, managementActionLabel, priorityLabel, resultClassClass, resultClassLabel } from './types.js';
+import { DEFAULT_THRESHOLD, emptyAssessment, managementActionLabel, priorityLabel, resultClassClass, resultClassLabel } from './types.js';
 
 // Bowel Cancer Screening (FIT) — single-page wizard (vanilla JavaScript, no build).
 //
@@ -498,7 +498,7 @@ function renderStep4() {
         { value: 'insufficient', label: 'Insufficient' },
         { value: 'expired', label: 'Expired' }
       ],
-      hint: 'Anything other than adequate classifies as spoilt and is repeated.'
+      hint: 'Confirm sample adequacy before reporting a negative result.'
     }),
     selectInput({
       label: 'Spoilt reason (if inadequate)',
@@ -538,7 +538,7 @@ function renderStep5() {
     label: 'Programme threshold applied',
     section: 'result', field: 'thresholdApplied',
     type: 'number', min: 0, max: 1000, step: 1, unit: 'µg Hb/g',
-    hint: 'At or above this value the result is positive. Defaults to 120 (screening); 10 gives the NICE DG56 symptomatic threshold.'
+    hint: 'Enter the threshold used for the recorded test. This example defaults to 120 µg Hb/g.'
   }));
 
   card.appendChild(readOnlyReadout({
@@ -595,8 +595,8 @@ function renderStep7() {
 function renderLiveResult() {
   const grade = gradeFit(state);
   const badge = grade.resultClass === ''
-    ? `<span class="muted">${esc(resultClassLabel(''))}</span>`
-    : `<span class="risk-badge ${resultClassClass(grade.resultClass)}">${esc(resultClassLabel(grade.resultClass))}</span>`;
+    ? `<span class="muted">${esc(resultClassLabel('', grade.status))}</span>`
+    : `<span class="risk-badge ${resultClassClass(grade.resultClass)}">${esc(resultClassLabel(grade.resultClass, grade.status))}</span>`;
   const management = grade.managementAction === ''
     ? ''
     : ` <span class="muted">→ ${esc(managementActionLabel(grade.managementAction))}</span>`;
@@ -709,10 +709,10 @@ function renderReport() {
     ['Kit returned', kitReturned === '' ? 'Not recorded' : (kitReturned === 'yes' ? 'Yes' : 'No')],
     ['Sample adequacy', sampleAdequacy === '' ? 'Not recorded' : sampleAdequacy],
     ['Faecal haemoglobin', faecalHb === null || faecalHb === undefined ? 'Not recorded' : `${faecalHb} µg Hb/g`],
-    ['Programme threshold', threshold === null || threshold === undefined ? 'Not recorded' : `${threshold} µg Hb/g`],
+    ['Programme threshold', !Number.isFinite(threshold) ? `${DEFAULT_THRESHOLD} µg Hb/g (example default)` : `${threshold} µg Hb/g`],
     ['Red-flag symptoms', redFlagSymptoms === '' ? 'Not recorded' : (redFlagSymptoms === 'yes' ? 'Yes' : 'No')],
-    ['Result class', resultClassLabel(resultClass)],
-    ['Management action', managementActionLabel(managementAction)],
+    ['Result class', resultClassLabel(resultClass, status)],
+    ['Management action', managementActionLabel(managementAction, symptomaticPathway)],
     ['Completeness', status === '' ? 'Not determined' : status]
   ].map(([name, value]) => `
     <tr>
@@ -741,7 +741,7 @@ function renderReport() {
       interpretation = `<p>The faecal haemoglobin is <strong>at or above the programme threshold</strong> (positive screen). Refer for colonoscopy via the screening pathway and inform the participant of the result.</p>`;
       break;
     case 'negative':
-      interpretation = `<p>The faecal haemoglobin is <strong>below the programme threshold</strong> (negative screen). Return the participant to routine two-yearly recall. A negative screen does not exclude cancer in a symptomatic person.</p>`;
+      interpretation = `<p>The faecal haemoglobin is <strong>below the programme threshold</strong> (negative screen). ${managementAction === 'routine-recall' ? 'Return the participant to routine two-yearly recall.' : 'Follow the urgent symptomatic pathway.'} A negative screen does not exclude cancer in a symptomatic person.</p>`;
       break;
     case 'spoilt':
       interpretation = `<p>The sample was <strong>inadequate (spoilt / insufficient / expired)</strong> — no valid result. Reissue a FIT kit and repeat the test.</p>`;
@@ -749,7 +749,7 @@ function renderReport() {
     default:
       interpretation = kitReturned === 'no'
         ? `<p>The kit was <strong>not returned</strong> — there is no sample to classify. Send a reminder and reissue the kit.</p>`
-        : `<p>The result could not be classified because the faecal haemoglobin value is missing. Obtain the assay value, then re-calculate.</p>`;
+        : `<p>Incomplete screening record. Check the missing inputs listed below.</p>`;
   }
 
   const symptomaticBanner = symptomaticPathway
@@ -772,9 +772,9 @@ function renderReport() {
       <div class="risk-banner ${resultClassClass(resultClass)}">
         <div>
           <span class="risk-banner-label">Result class</span>
-          <span class="risk-banner-value">${esc(resultClassLabel(resultClass))}</span>
+          <span class="risk-banner-value">${esc(resultClassLabel(resultClass, status))}</span>
         </div>
-        <span class="risk-badge ${resultClassClass(resultClass)}">${esc(managementActionLabel(managementAction))}</span>
+        <span class="risk-badge ${resultClassClass(resultClass)}">${esc(managementActionLabel(managementAction, symptomaticPathway))}</span>
       </div>
 
       ${symptomaticBanner}

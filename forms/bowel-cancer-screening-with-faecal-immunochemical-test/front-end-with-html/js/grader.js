@@ -6,25 +6,7 @@ import { DEFAULT_THRESHOLD } from './types.js';
 // class, the recommended management action, the symptomatic-pathway indicator,
 // a completeness status, and the audit trail of fired rules.
 //
-// Classification algorithm (spec §4), first match wins:
-//   if kitReturned == 'no':
-//       resultClass = '';        managementAction = 'repeat-kit'   (non-return)
-//   elif sampleAdequacy in (spoilt, insufficient, expired):
-//       resultClass = 'spoilt';  managementAction = 'repeat-kit'
-//   elif faecalHb != null && faecalHb >= thresholdApplied:
-//       resultClass = 'positive'; managementAction = 'refer-colonoscopy'
-//   elif faecalHb != null && faecalHb < thresholdApplied:
-//       resultClass = 'negative'; managementAction = 'routine-recall'
-//   else:  // returned & adequate but no numeric result
-//       resultClass = '';        managementAction = 'repeat-kit'   (incomplete)
-//
-//   symptomaticPathway = redFlagSymptoms == 'yes'   (independent of the result)
-//
-// The applied threshold defaults to 120 ug Hb/g (screening); configuring it to
-// 10 yields the NICE DG56 symptomatic behaviour with the same engine. A missing
-// faecal haemoglobin on a returned, adequate kit is treated as incomplete (not
-// negative) and drives the incomplete-result flag raised by `flags.js`.
-
+// See spec §4 for the order of rules and missing inputs.
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
  * @typedef {import('./types.js').ResultClass} ResultClass
@@ -34,7 +16,20 @@ import { DEFAULT_THRESHOLD } from './types.js';
 
 /** True when a numeric value is present (not null/undefined/NaN). */
 function hasNumber(n) {
-  return n !== null && n !== undefined && !Number.isNaN(n);
+  return typeof n === 'number' && Number.isFinite(n);
+}
+
+function missingFitInputs(data) {
+  const { kitReturned, sampleAdequacy } = data.kit;
+  const hb = data.result.faecalHaemoglobinUgG;
+  const missing = [];
+  if (kitReturned !== 'yes' && kitReturned !== 'no') missing.push('kit return');
+  if (kitReturned !== 'no' && !INADEQUATE_SAMPLE.includes(sampleAdequacy)) {
+    if (sampleAdequacy !== 'adequate') missing.push('sample adequacy');
+    if (!hasNumber(hb) || hb < 0) missing.push('faecal haemoglobin');
+  }
+  if (!['yes', 'no'].includes(data.symptoms.redFlagSymptoms)) missing.push('red-flag symptoms');
+  return missing;
 }
 
 /**
@@ -61,7 +56,7 @@ function gradeFit(data) {
   /** @type {ManagementAction} */
   let managementAction = '';
   /** @type {'complete'|'incomplete'|''} */
-  let status = '';
+  const status = missingFitInputs(data).length ? 'incomplete' : 'complete';
 
   const push = (key) => {
     const r = classificationRules[key];
@@ -80,32 +75,26 @@ function gradeFit(data) {
   if (kitReturned === 'no') {
     resultClass = '';
     managementAction = 'repeat-kit';
-    status = 'complete';
     push('non-return');
   } else if (INADEQUATE_SAMPLE.indexOf(sampleAdequacy) !== -1) {
     resultClass = 'spoilt';
     managementAction = 'repeat-kit';
-    status = 'complete';
     push('spoilt');
-  } else if (hasNumber(faecalHb) && faecalHb >= threshold) {
+  } else if (hasNumber(faecalHb) && faecalHb >= 0 && faecalHb >= threshold) {
     resultClass = 'positive';
     managementAction = 'refer-colonoscopy';
-    status = 'complete';
     push('positive');
-  } else if (hasNumber(faecalHb) && faecalHb < threshold) {
+  } else if (status === 'complete') {
     resultClass = 'negative';
-    managementAction = 'routine-recall';
-    status = 'complete';
+    managementAction = redFlagSymptoms === 'no' ? 'routine-recall' : '';
     push('negative');
   } else {
-    // Returned (or return unknown) and not inadequate, but no numeric result.
     resultClass = '';
-    managementAction = 'repeat-kit';
-    status = 'incomplete';
-    push('incomplete');
+    managementAction = kitReturned === 'yes' && sampleAdequacy === 'adequate' &&
+      (!hasNumber(faecalHb) || faecalHb < 0) ? 'repeat-kit' : '';
   }
+  if (status === 'incomplete') push('incomplete');
 
-  // ─── Symptomatic pathway (independent of the numeric result) ────
   const symptomaticPathway = redFlagSymptoms === 'yes';
   if (symptomaticPathway) push('symptomatic');
 
@@ -118,4 +107,4 @@ function gradeFit(data) {
   };
 }
 
-export { hasNumber, gradeFit };
+export { hasNumber, gradeFit, missingFitInputs };

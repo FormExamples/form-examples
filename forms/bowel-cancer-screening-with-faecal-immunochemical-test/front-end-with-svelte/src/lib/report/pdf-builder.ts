@@ -1,3 +1,4 @@
+import { DEFAULT_THRESHOLD } from '#lib/engine/bowel-fit-rules.js';
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
@@ -37,14 +38,14 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: resultClassLabel(result.resultClass),
+        text: resultClassLabel(result.resultClass, result.status),
         fontSize: 22,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: managementActionLabel(result.managementAction),
+        text: managementActionLabel(result.managementAction, result.symptomaticPathway),
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -134,7 +135,12 @@ export function buildPdfDocument(
             ],
             [
               { text: 'Programme threshold', fontSize: 9 },
-              { text: threshold === null ? 'Not recorded' : `${threshold} µg Hb/g`, fontSize: 9 }
+              {
+                text: !Number.isFinite(threshold)
+                  ? `${DEFAULT_THRESHOLD} µg Hb/g (example default)`
+                  : `${threshold} µg Hb/g`,
+                fontSize: 9
+              }
             ],
             [
               { text: 'Assay', fontSize: 9 },

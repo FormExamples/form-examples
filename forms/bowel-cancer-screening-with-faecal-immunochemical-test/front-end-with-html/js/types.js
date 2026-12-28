@@ -173,7 +173,10 @@ function emptyAssessment() {
 }
 
 /** Result-class label for display. */
-function resultClassLabel(resultClass) {
+function resultClassLabel(resultClass, status = '') {
+  if (status === 'incomplete') {
+    return resultClass ? `${resultClassLabel(resultClass)} (incomplete record)` : 'Incomplete';
+  }
   switch (resultClass) {
     case 'negative': return 'Negative — below threshold';
     case 'positive': return 'Positive — at or above threshold';
@@ -193,7 +196,8 @@ function resultClassClass(resultClass) {
 }
 
 /** Management-action label for display. */
-function managementActionLabel(action) {
+function managementActionLabel(action, symptomatic = false) {
+  if (!action && symptomatic) return 'Urgent symptomatic pathway';
   switch (action) {
     case 'routine-recall': return 'Routine two-yearly recall';
     case 'refer-colonoscopy': return 'Refer for colonoscopy';

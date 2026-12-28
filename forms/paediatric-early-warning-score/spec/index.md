@@ -106,7 +106,10 @@ Pure function, no I/O.
    The monitoring frequency and recommendation follow the raised band.
 5. **Incomplete sets** follow
    [`spec/incomplete-assessment`](../../../spec/incomplete-assessment/index.md).
-   The scored items are `ageBand` and the seven parameters. An unrecorded
+   Completeness requires `ageBand`, all seven parameters and explicit yes/no
+   answers for both `nurseConcern` and `parentConcern`. The two triggers do
+   not add points. A single recorded concern raises the band even when the
+   other answer is missing. An unrecorded
    parameter scores `null`, and so do both rates while `ageBand` is unset. The sum
    is then the lowest total still possible:
    - if the band would be `routine`, it is withheld: `escalationBand` is `''`,
@@ -141,8 +144,9 @@ Emitted independently of the aggregate, each with a priority:
 - **Nurse / staff concern** (high) — `nurseConcern == 'yes'`: documented staff
   concern; escalate.
 - **Deteriorating trend** (medium) — `aggregateScore` 2–3: increase observation
-  frequency and review within 1 hour; compare against the previous score.
-- **Incomplete assessment** (low) — any parameter input (or `ageBand`) missing:
+  frequency and review within 1 hour. When an override has raised the band,
+  compare with the previous score without repeating lower-band advice.
+- **Incomplete assessment** (low) — a missing parameter, age band or concern answer:
   names each missing input; re-assess.
 
 Flags do not wait for a complete set.

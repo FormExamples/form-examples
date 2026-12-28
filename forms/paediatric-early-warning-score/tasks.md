@@ -21,6 +21,9 @@ Task tracking. See [`plan.md`](./plan.md) for the roadmap.
 - [x] `back-end-with-axum` (Rust axum + axa JSON API).
 - [x] Lily HTML / Svelte drift checks passed.
 
+- [x] Test ten missing inputs and preserve escalation overrides on both stacks.
+- [x] Verify structure with `TEST_FORM_SKIP_CARGO=1 bin/test-form paediatric-early-warning-score`.
+
 ## To do
 
-- [ ] `bin/test-form paediatric-early-warning-score` passes.
+- [ ] Run the Rust tests against PostgreSQL.

@@ -6,9 +6,7 @@
 // and stops at the first match. The rows below describe the branches for the
 // audit trail and mirror the `bowel_cancer_screening_fit_grade_rule` SQL table
 // (rule_id, instrument, band, category, description). The threshold itself is a
-// per-record field (default 120 ug Hb/g screening; 10 yields NICE DG56
-// symptomatic behaviour), so the classification rules read it at evaluation time
-// rather than hard-coding a constant.
+// per-record field. The screening example defaults to 120 ug Hb/g.
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
@@ -52,14 +50,14 @@ const classificationRules = {
     instrument: 'classification',
     band: 'negative',
     category: 'threshold',
-    description: 'Faecal haemoglobin below the programme threshold — negative; routine two-yearly recall'
+    description: 'Faecal haemoglobin below the programme threshold — negative'
   },
   incomplete: {
     id: 'R-CLASSIFY-INCOMPLETE-01',
     instrument: 'classification',
     band: 'unknown',
     category: 'missing-input',
-    description: 'Kit returned and adequate but no faecal haemoglobin value — cannot classify; obtain the assay result'
+    description: 'Incomplete screening record — confirm missing or invalid inputs'
   },
   symptomatic: {
     id: 'R-SYMPTOMATIC-PATHWAY-01',

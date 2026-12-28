@@ -4,7 +4,7 @@ Documentation and result-classification form for the NHS Bowel Cancer Screening
 Programme. Records a home FIT kit outcome via a single continuous single-page
 wizard — eligibility, kit return and adequacy, and the measured faecal
 haemoglobin concentration in µg Hb/g — and classifies the result against the
-programme threshold (**≥ 120 µg Hb/g** positive), setting a management action
+configured threshold (example default **120 µg Hb/g**), setting a management action
 (routine recall / colonoscopy referral / repeat kit). Red-flag symptoms route to
 the urgent suspected-cancer pathway regardless of the numeric result.
 
@@ -36,20 +36,21 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
   ```ts
   gradeFit(data: FitAssessment): {
     resultClass: '' | 'negative' | 'positive' | 'spoilt';
-    managementAction: 'routine-recall' | 'refer-colonoscopy' | 'repeat-kit';
+    managementAction: 'routine-recall' | 'refer-colonoscopy' | 'repeat-kit' | '';
+    status: 'complete' | 'incomplete';
     symptomaticPathway: boolean;
     flaggedIssues: FlaggedIssue[];
   }
   ```
 - **Algorithm:** priority-ordered classification (see spec §4) — kit not returned
   or inadequate sample → repeat kit; `faecalHaemoglobin >= thresholdApplied`
-  (default 120) → positive → colonoscopy; below threshold → negative → routine
-  two-yearly recall. `redFlagSymptoms == 'yes'` sets `symptomaticPathway`
+  (default 120) → positive → colonoscopy; below threshold → routine recall
+  only with confirmed kit return, adequacy and no red-flag symptoms. `redFlagSymptoms == 'yes'` sets `symptomaticPathway`
   independently of `resultClass`. A missing Hb on a returned, adequate kit is
   incomplete (not negative) and raises a completeness flag.
-- **Engine files:** `types.ts`, `utils.ts`, `fit-rules.ts`, `fit-grader.ts`,
+- **Engine files:** `types.ts`, `utils.ts`, `bowel-fit-rules.ts`, `bowel-fit-grader.ts`,
   `flagged-issues.ts`.
-- **Tests:** `fit-grader.test.ts`, `fit-rules.test.ts` — cover the threshold
+- **Tests:** `bowel-fit-grader.test.ts`, `examples/engine-checks.cjs` — cover the threshold
   boundary (119 / 120 / 121), each result class, non-return, spoilt/inadequate
   kit, and the symptomatic override on a negative result.
 
@@ -59,8 +60,8 @@ Computed independently of the result class (see spec §5): positive screen
 (`resultClass == 'positive'`, high), symptomatic suspected-cancer
 (`redFlagSymptoms == 'yes'`, high), kit not returned / overdue
 (`kitReturned == 'no'`, medium), spoilt / inadequate kit
-(`sampleAdequacy != 'adequate'`, medium), incomplete result (returned & adequate
-but `faecalHaemoglobin` missing, low).
+(spoilt, insufficient or expired, medium), incomplete result (missing
+applicable inputs, low).
 
 ## Conventions
 
@@ -80,7 +81,7 @@ but `faecalHaemoglobin` missing, low).
 ## Clinical grounding
 
 - Public Health England / NHS England. *Bowel Cancer Screening Programme:
-  guidance and FIT operational standards* (programme threshold ≥ 120 µg Hb/g).
+  guidance and FIT operational standards*.
 - NICE **DG56**. *Quantitative faecal immunochemical testing to guide colorectal
   cancer pathway referral in primary care* (symptomatic threshold ≥ 10 µg Hb/g).
 - NICE **NG151**. *Colorectal cancer.*

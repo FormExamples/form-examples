@@ -5,6 +5,51 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const [slug, persona, section, key, missing, answer, raised] of [
+  ['bowel-cancer-screening-with-faecal-immunochemical-test', 'negative-routine-recall',
+    'kit', 'sampleAdequacy', 'sample adequacy', '#symptoms-redFlagSymptoms-yes', 'Urgent suspected-cancer referral'],
+  ['paediatric-early-warning-score', 'routine-well-child-young-child-normal',
+    'concern', 'parentConcern', 'parent / carer concern', '#concern-nurseConcern-yes', 'At least medium escalation'],
+  ['substance-abuse-assessment', 'low-risk-social-drinker-no-drug-use',
+    'mentalHealthComorbidities', 'suicidalIdeationCurrent', 'current suicidal ideation',
+    '#mentalHealthComorbidities-suicidalIdeationCurrent-yes', 'Critical Risk'],
+]) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' withholds reassurance and retains raised findings', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === persona);
+      if (section === 'kit') {
+        state.context.clinicianName = 'Example';
+        state.identification.participantIdentifier = 'Example';
+      }
+      state[section][key] = '';
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      await submit.click();
+      await expect(report).toContainText('Incomplete');
+      await expect(report).toContainText(missing);
+      await expect(report).not.toContainText(/routine two-yearly recall|routine observations at the scheduled/i);
+      await page.check(answer);
+      await submit.click();
+      await expect(report).toContainText(raised);
+      if (section === 'kit') {
+        await page.selectOption('#kit-sampleAdequacy', 'adequate');
+        await submit.click();
+        await expect(report).toContainText(raised);
+        await expect(report).not.toContainText(/routine two-yearly recall/i);
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 const screening = 'diabetes-eye-screening';
 if (slugs.includes(screening)) {
   test('eye screening needs an explicit ungradable marker before routine recall', async ({ page }) => {

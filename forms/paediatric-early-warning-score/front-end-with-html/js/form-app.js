@@ -838,7 +838,7 @@ function renderReport() {
 
   const incompleteNote = complete
     ? ''
-    : `<p class="muted">One or more parameters (or the age band) have not been recorded, so this is not a full score. A routine band is given only for a full observation set.</p>`;
+    : `<p class="muted">Routine escalation requires the age band, all observations and both concern answers.</p>`;
 
   out.innerHTML = `
     <div class="report-card">

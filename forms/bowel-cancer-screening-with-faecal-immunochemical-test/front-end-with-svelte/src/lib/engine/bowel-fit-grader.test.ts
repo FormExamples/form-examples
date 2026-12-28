@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { buildPdfDocument } from '../report/pdf-builder';
 import { gradeFit } from './bowel-fit-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { classificationRules, DEFAULT_THRESHOLD } from './bowel-fit-rules';
@@ -126,6 +127,19 @@ describe('bowel-cancer-screening FIT grader', () => {
     expect(r.resultClass).toBe('negative');
     expect(r.symptomaticPathway).toBe(true);
     expect(r.flaggedIssues.some((f) => f.id === 'F-SYMPTOMATIC-SUSPECTED-CANCER-001')).toBe(true);
+  });
+
+  it('keeps the example threshold and symptomatic action visible in incomplete PDFs', () => {
+    const d = createReturnedKit();
+    d.result.faecalHaemoglobinUgG = 30;
+    d.result.thresholdApplied = null;
+    d.kit.sampleAdequacy = '';
+    d.symptoms.redFlagSymptoms = 'yes';
+    const content = JSON.stringify(buildPdfDocument(d, gradeFit(d)).content);
+    expect(content).toContain('120 µg Hb/g (example default)');
+    expect(content).toContain('Incomplete');
+    expect(content).toContain('Urgent symptomatic pathway');
+    expect(content).not.toContain('Routine two-yearly recall');
   });
 
   it('all classification rule IDs are unique', () => {

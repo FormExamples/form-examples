@@ -228,7 +228,7 @@ function unansweredQuestions(d) {
 
   const mh = d.mentalHealthComorbidities;
   need(
-    mh.suicidalIdeationCurrent === '' && mh.suicidalIdeation !== 'no',
+    mh.suicidalIdeationCurrent !== 'yes' && mh.suicidalIdeationCurrent !== 'no',
     'current suicidal ideation',
     4
   );

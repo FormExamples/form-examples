@@ -481,8 +481,8 @@
             "id": "F-DETERIORATING-TREND-001",
             "category": "deteriorating-trend",
             "priority": "medium",
-            "description": "Aggregate PEWS total 3 (2–3) — low escalation; watch for a rising trend.",
-            "suggestedAction": "Increase observation frequency (e.g. hourly), inform the nurse in charge, and compare against the previous score."
+            "description": "Aggregate PEWS total 3 (2–3) — an override raises the escalation band.",
+            "suggestedAction": "Follow the raised escalation band and compare against the previous score."
           }
         ]
       }
@@ -585,8 +585,8 @@
             "id": "F-DETERIORATING-TREND-001",
             "category": "deteriorating-trend",
             "priority": "medium",
-            "description": "Aggregate PEWS total 3 (2–3) — low escalation; watch for a rising trend.",
-            "suggestedAction": "Increase observation frequency (e.g. hourly), inform the nurse in charge, and compare against the previous score."
+            "description": "Aggregate PEWS total 3 (2–3) — an override raises the escalation band.",
+            "suggestedAction": "Follow the raised escalation band and compare against the previous score."
           }
         ]
       }
@@ -786,8 +786,8 @@
             "id": "F-DETERIORATING-TREND-001",
             "category": "deteriorating-trend",
             "priority": "medium",
-            "description": "Aggregate PEWS total 2 (2–3) — low escalation; watch for a rising trend.",
-            "suggestedAction": "Increase observation frequency (e.g. hourly), inform the nurse in charge, and compare against the previous score."
+            "description": "Aggregate PEWS total 2 (2–3) — an override raises the escalation band.",
+            "suggestedAction": "Follow the raised escalation band and compare against the previous score."
           }
         ]
       }
@@ -843,7 +843,7 @@
         "singleParameterTrigger": false,
         "escalationBand": "",
         "monitoringFrequency": "Incomplete",
-        "recommendation": "Record the missing observations and the age band, then re-score. Do not use the partial score to continue routine observations.",
+        "recommendation": "Complete the observations, age band and concern answers, then re-score. Do not use the partial score to continue routine observations.",
         "complete": false,
         "firedRules": [],
         "firedTriggers": [],
@@ -852,8 +852,8 @@
             "id": "F-INCOMPLETE-001",
             "category": "incomplete",
             "priority": "low",
-            "description": "Missing input(s): age band, respiratory effort, oxygen saturation, supplemental oxygen, capillary refill, consciousness (ACVPU) — the score may understate risk.",
-            "suggestedAction": "Record the missing observation(s) and the age band, then re-score."
+            "description": "Missing input(s): age band, respiratory effort, oxygen saturation, supplemental oxygen, capillary refill, consciousness (ACVPU), nurse / staff concern, parent / carer concern — the score may understate risk.",
+            "suggestedAction": "Record the missing inputs, then re-score."
           }
         ]
       }
@@ -1071,8 +1071,8 @@
             "id": "F-INCOMPLETE-001",
             "category": "incomplete",
             "priority": "low",
-            "description": "Missing input(s): respiratory effort, oxygen saturation, supplemental oxygen, heart rate, capillary refill, consciousness (ACVPU) — the score may understate risk.",
-            "suggestedAction": "Record the missing observation(s) and the age band, then re-score."
+            "description": "Missing input(s): respiratory effort, oxygen saturation, supplemental oxygen, heart rate, capillary refill, consciousness (ACVPU), nurse / staff concern — the score may understate risk.",
+            "suggestedAction": "Record the missing inputs, then re-score."
           }
         ]
       }

@@ -56,9 +56,8 @@
       <div>
         <dt class="font-semibold text-base-content">Documentation</dt>
         <dd class="mt-1 text-base-content/70">
-          Drawn from NHS Bowel Cancer Screening Programme operational standards (screening threshold
-          &ge; 120 &micro;g Hb/g), NICE DG56 (symptomatic threshold &ge; 10 &micro;g Hb/g), and NICE
-          NG151. An aid for information only; interpret in the clinical context.
+          This screening example defaults to 120 &micro;g Hb/g. Check the threshold applied to the
+          recorded test. Symptomatic referral follows a separate pathway.
         </dd>
       </div>
     </dl>

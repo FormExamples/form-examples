@@ -27,8 +27,8 @@ file only records changes scoped to the **Paediatric Early Warning Score (PEWS)*
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Require both concern answers before routine escalation. Retain concern
+  and single-parameter overrides without giving conflicting lower-band advice.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

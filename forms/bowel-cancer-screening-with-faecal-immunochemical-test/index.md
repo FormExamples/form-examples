@@ -12,11 +12,11 @@ validates completeness, and raises flagged issues.
 
 FIT is a quantitative immunoassay that detects human haemoglobin in stool. In
 the population screening programme it replaced the guaiac faecal occult blood
-test (gFOBt). The BCSP invites eligible adults on a **two-yearly recall** and
-uses a programme threshold of **≥ 120 µg Hb/g** to define a positive screen and
-trigger colonoscopy referral. This is deliberately higher than the symptomatic
-threshold: **NICE DG56** recommends FIT at **≥ 10 µg Hb/g** to guide urgent
-referral for people with symptoms of possible colorectal cancer. This form is a
+test (gFOBt). The example uses a configurable screening threshold of
+**120 µg Hb/g**. [NHS England](https://www.england.nhs.uk/2026/01/nhs-detect-prevent-thousands-more-bowel-cancers-more-sensitive-screening/) announced a reduction from 120 to
+80 µg Hb/g. Check the threshold applied to the individual screening record.
+[NICE HTG690](https://www.nice.org.uk/guidance/htg690) covers a separate symptomatic referral pathway.
+This form is a
 **screening** instrument, but records a symptomatic flag so that any participant
 who reports red-flag symptoms is routed to the suspected-cancer pathway
 regardless of the numeric FIT result.
@@ -85,19 +85,13 @@ The form captures four groups of data and derives a result classification.
    management action **repeat kit**.
 3. **Faecal Hb ≥ threshold** (default 120 µg Hb/g) → result **positive**;
    management action **refer for colonoscopy**.
-4. **Faecal Hb < threshold** → result **negative**; management action **routine
-   two-yearly recall**.
+4. **Faecal Hb below threshold** gives a negative screen only with a
+   returned, adequate kit and a recorded red-flag symptom answer. Routine
+   two-yearly recall requires a “No” to red-flag symptoms.
 
-Independently of the numeric result, **reported red-flag symptoms** route the
-participant to the **suspected-cancer pathway** (urgent referral) regardless of
-whether FIT is negative — a negative screening FIT does not exclude cancer in a
-symptomatic person.
-
-**Screening vs symptomatic threshold.** The programme (screening) threshold is
-**≥ 120 µg Hb/g**. The symptomatic threshold under **NICE DG56** is
-**≥ 10 µg Hb/g**. The threshold is a stored field (default 120) so the same
-engine can be configured for either context, but this form's primary purpose is
-population screening at 120.
+Missing information is flagged. A raised reading remains visible on an
+incomplete record. Reported red-flag symptoms trigger the urgent pathway
+even when the FIT result is negative.
 
 ## Assessment steps
 
