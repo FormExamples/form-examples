@@ -12,8 +12,9 @@ This skill is the end-user-facing guide to this specific form; for cross-form co
 ## Scoring system
 
 - **Instrument**: Risk Stratification
-- **Range**: Low / Moderate / High
-- **Categories**: Low = uncomplicated pregnancy, Moderate = risk factors requiring monitoring, High = significant risk factors requiring specialist referral
+- **Bands** are Low (0–2), Moderate (3–5), High (6–9) and Very high (10 or more).
+- The example withholds Low when required answers are missing. Moderate and High
+  are provisional until those answers are recorded.
 - **Engine files**: `types.ts`, `risk-grader.ts`, `risk-rules.ts`, `flagged-issues.ts`, `utils.ts`
 - **Test file**: `risk-grader.test.ts`
 

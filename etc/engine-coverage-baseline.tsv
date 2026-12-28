@@ -93,7 +93,7 @@ dermatology-waiting-list-card	67.4	75.4
 dexa-bone-density-test-request	76.1	85.9
 dexa-bone-density-test-result	95.0	96.1
 diabetes-assessment	94.7	96.6
-diabetes-eye-screening	83.8	86.4
+diabetes-eye-screening	99.5	99.5
 diabetes-podiatry-assessment	92.8	94.0
 dietic-assessment	85.5	77.8
 dyslexia-assessment	84.0	91.5
@@ -280,7 +280,7 @@ pre-operative-assessment-by-clinician	84.7	85.2
 pre-operative-assessment-by-patient	95.0	95.1
 predicting-risk-of-cardiovascular-disease-events	86.9	87.4
 pregnancy-ultrasound-test-request	65.2	76.2
-prenatal-assessment	68.0	59.7
+prenatal-assessment	100.0	100.0
 prescription-request	99.2	99.2
 preventive-medicine-waiting-list-card	67.4	75.4
 provider-transfer-request	96.3	96.0
