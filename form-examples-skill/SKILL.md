@@ -1,6 +1,6 @@
 ---
 name: form-examples-skill
-description: Explains concepts, terminology, and worked examples from the form-examples medical-forms monorepo (383 clinical/administrative forms) — what a form's grading axes mean, how to read a persona or example fixture, and how forms are categorized. Use when a user asks what a form or field means, how a score/grade is computed, wants a worked/example answer for a form, or is browsing what this repo covers.
+description: Explains concepts, terminology, and worked examples from the form-examples medical-forms monorepo — what a form's grading axes mean, how to read a persona or example fixture, and how forms are categorized. Use when a user asks what a form or field means, how a score/grade is computed, wants a worked/example answer for a form, or is browsing what this repo covers.
 ---
 
 # Form Examples
@@ -13,6 +13,15 @@ questionnaire that applies a deterministic scoring or grading engine and produce
 a clinical report with flagged issues. This skill is the end-user-facing
 guide to the concepts and terminology; for repository implementation work,
 use `form-examples-maintainer-skill` instead.
+
+**Example only. Not for clinical or official use.** Results have not been
+validated. Do not use them to make decisions, and do not enter real patient or
+personal data.
+
+For one form, start with its generated guide at
+`forms/<slug>/skills/<slug>-skill/SKILL.md`. To try a form locally, follow the
+[quickstart](../docs/tutorials/01-quickstart.md). The public site serves the
+Svelte forms at `https://formexamples.github.io/<slug>/`.
 
 ## Core concepts
 
@@ -90,10 +99,15 @@ is where the four-axis grading engine lives.
    `forms/<slug>/examples/personas.json` if it exists; each entry has a plain
    description plus the exact computed `expected` output.
 3. **"What's the blank/typed shape of the data?"** — read
-   `forms/<slug>/examples/assessment.json`.
+   `forms/<slug>/examples/assessment.json`. Look alongside it for
+   `fhir-bundle.json` and, where present, the sample request in `api-create.http`.
 4. **"What clinical source is this based on?"** — read `forms/<slug>/doc/`.
 5. **"What's the full list of forms?"** — see `forms/AGENTS.md` (alphabetical
-   index) or the root [`index.md`](../index.md) form-categories table.
+   index), run `bin/forms-as-kebab-case` for the current inventory, or see the root [`index.md`](../index.md) form-categories table.
 6. **General architecture / bigger picture** — see [`docs/index.md`](../docs/index.md)
    (guides) and [`docs/tutorials/`](../docs/tutorials) (hands-on walkthroughs),
    or the full [`arc42/index.md`](../arc42/index.md) architecture document.
+
+When an example and the spec disagree, report the discrepancy. Use the
+spec for the intended behaviour and the engine and its tests to explain
+what the software currently does.
