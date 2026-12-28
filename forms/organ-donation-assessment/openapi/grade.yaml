@@ -334,7 +334,7 @@ components:
         donor_risk_index:
           type: [number, 'null']
           format: double
-          description: Calculated donor risk index score.
+          description: Optional externally supplied donor risk index. The example engines leave this field unset.
         graded_at:
           type: string
           format: date-time

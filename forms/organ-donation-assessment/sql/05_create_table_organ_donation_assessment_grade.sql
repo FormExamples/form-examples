@@ -27,7 +27,7 @@ COMMENT ON COLUMN organ_donation_assessment.grade.eligibility IS
 COMMENT ON COLUMN organ_donation_assessment.grade.overall_risk_level IS
     'Overall donor risk level: low, moderate, high, critical, or empty.';
 COMMENT ON COLUMN organ_donation_assessment.grade.donor_risk_index IS
-    'Calculated donor risk index score.';
+    'Optional externally supplied donor risk index. The example engines leave this field unset.';
 COMMENT ON COLUMN organ_donation_assessment.grade.graded_at IS
     'Timestamp when the grading was computed.';
 

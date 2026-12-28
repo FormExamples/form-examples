@@ -1,6 +1,6 @@
 # Organ Donation Assessment
 
-Organ donation assessment evaluates potential organ donors (living and deceased). Assesses medical suitability, organ function, immunological compatibility, and ethical/consent requirements. Uses donor risk index and organ-specific suitability scoring.
+This example applies its own rules to medical history, organ function, compatibility and consent to classify potential living and deceased donors.
 
 ## Directory structure
 
@@ -12,7 +12,7 @@ Organ donation assessment evaluates potential organ donors (living and deceased)
 
 ## Scoring system
 
-- **Instrument**: Donor Risk Index + Organ-Specific Suitability Scoring
+- **Instrument**: This form's rule-based donor suitability grade
 - **Eligibility categories**:
   - Suitable: ideal donor, meets all criteria
   - Conditionally suitable: expanded criteria donor, acceptable with additional evaluation

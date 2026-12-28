@@ -26,7 +26,7 @@ Generated artefacts (`xml`, `fhir`, `protobuf`, `openapi`, the Axum setup script
 
 ## Scoring system
 
-- **Instrument**: Donor Risk Index + Organ-Specific Suitability Scoring
+- **Instrument**: This form's rule-based donor suitability grade
 - **Eligibility categories**:
   - Suitable: ideal donor, meets all criteria
   - Conditionally suitable: expanded criteria donor, acceptable with additional evaluation

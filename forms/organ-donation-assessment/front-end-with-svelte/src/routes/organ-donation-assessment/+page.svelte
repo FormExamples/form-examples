@@ -54,8 +54,8 @@
       <div>
         <dt class="font-semibold text-base-content">Documentation</dt>
         <dd class="mt-1 text-base-content/70">
-          Uses the Donor Risk Index and organ-specific suitability scoring, with UK Human Tissue Act
-          2004 (HTA) requirements for living-donor consent and independent-assessor review.
+          This example uses its own rules to classify donor suitability and risk. It checks recorded
+          compatibility results, consent and independent review for living donors.
         </dd>
       </div>
     </dl>

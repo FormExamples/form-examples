@@ -648,6 +648,10 @@ def build_clinical_impression_resource(table_name, columns, form_slug):
 
     # Extract grading-specific values
     skip_cols = {'id', 'assessment_id', 'created_at', 'updated_at', 'deleted_at', 'graded_at'}
+    # The organ donation engines calculate only categorical grades. A type
+    # default of 0.0 would invent a numeric result for this optional field.
+    if form_slug == 'organ-donation-assessment':
+        skip_cols.add('donor_risk_index')
     summary_parts = []
 
     for col in columns:

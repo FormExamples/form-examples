@@ -13,7 +13,7 @@ Consolidated front end: a single continuous wizard plus a clinician dashboard.
 
 The shared engine (`src/lib/engine/`) classifies donor eligibility (suitable,
 conditionally suitable, unsuitable) and an overall risk level (low, moderate,
-high, critical) from the Donor Risk Index and organ-specific suitability rules,
+high, critical) from the assessment’s own rules,
 and raises flagged issues for the donor assessment team. The same engine grades
 both the wizard report and the dashboard rows.
 

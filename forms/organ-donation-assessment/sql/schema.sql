@@ -248,7 +248,7 @@ CREATE TRIGGER trigger_assessment_updated_at
     EXECUTE FUNCTION organ_donation_assessment.set_updated_at();
 
 COMMENT ON TABLE organ_donation_assessment.assessment IS
-    'Organ donation assessment using donor risk index and organ-specific suitability scoring. Parent entity for all assessment sections.';
+    'Organ donation assessment using rule-based suitability and risk categories. Parent entity for all assessment sections.';
 COMMENT ON COLUMN organ_donation_assessment.assessment.patient_id IS
     'Foreign key to the patient who owns this assessment.';
 COMMENT ON COLUMN organ_donation_assessment.assessment.status IS
@@ -300,7 +300,7 @@ COMMENT ON COLUMN organ_donation_assessment.grade.eligibility IS
 COMMENT ON COLUMN organ_donation_assessment.grade.overall_risk_level IS
     'Overall donor risk level: low, moderate, high, critical, or empty.';
 COMMENT ON COLUMN organ_donation_assessment.grade.donor_risk_index IS
-    'Calculated donor risk index score.';
+    'Optional externally supplied donor risk index. The example engines leave this field unset.';
 COMMENT ON COLUMN organ_donation_assessment.grade.graded_at IS
     'Timestamp when the grading was computed.';
 

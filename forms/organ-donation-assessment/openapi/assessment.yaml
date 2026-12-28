@@ -4,7 +4,7 @@ openapi: 3.1.0
 info:
   title: Organ Donation Assessment — Assessment
   version: 1.0.0
-  description: Organ donation assessment using donor risk index and organ-specific suitability scoring. Parent entity for all assessment sections.
+  description: Organ donation assessment using rule-based suitability and risk categories. Parent entity for all assessment sections.
 x-namespace:
   form: organ-donation-assessment
   apiPrefix: /api/organ-donation-assessment/
@@ -327,4 +327,4 @@ components:
         - updated_at
         - patient_id
         - status
-      description: Organ donation assessment using donor risk index and organ-specific suitability scoring. Parent entity for all assessment sections.
+      description: Organ donation assessment using rule-based suitability and risk categories. Parent entity for all assessment sections.

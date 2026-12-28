@@ -1611,8 +1611,8 @@ components:
       - updatedAt
       - patientId
       - status
-      description: Organ donation assessment using donor risk index and organ-specific suitability scoring.
-        Parent entity for all assessment sections.
+      description: Organ donation assessment using rule-based suitability and risk categories. Parent
+        entity for all assessment sections.
     Clinician:
       type: object
       properties:
@@ -1737,7 +1737,8 @@ components:
           - number
           - 'null'
           format: double
-          description: Calculated donor risk index score.
+          description: Optional externally supplied donor risk index. The example engines leave this field
+            unset.
         gradedAt:
           type: string
           format: date-time

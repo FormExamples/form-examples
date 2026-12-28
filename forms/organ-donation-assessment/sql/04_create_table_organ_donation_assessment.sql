@@ -15,7 +15,7 @@ CREATE TRIGGER trigger_assessment_updated_at
     EXECUTE FUNCTION organ_donation_assessment.set_updated_at();
 
 COMMENT ON TABLE organ_donation_assessment.assessment IS
-    'Organ donation assessment using donor risk index and organ-specific suitability scoring. Parent entity for all assessment sections.';
+    'Organ donation assessment using rule-based suitability and risk categories. Parent entity for all assessment sections.';
 COMMENT ON COLUMN organ_donation_assessment.assessment.patient_id IS
     'Foreign key to the patient who owns this assessment.';
 COMMENT ON COLUMN organ_donation_assessment.assessment.status IS

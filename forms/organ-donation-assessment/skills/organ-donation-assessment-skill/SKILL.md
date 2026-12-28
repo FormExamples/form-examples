@@ -5,13 +5,13 @@ description: "Explains what the Organ Donation Assessment form measures, its sco
 
 # Organ Donation Assessment
 
-Organ donation assessment evaluates potential organ donors (living and deceased). Assesses medical suitability, organ function, immunological compatibility, and ethical/consent requirements. Uses donor risk index and organ-specific suitability scoring.
+This example applies its own rules to medical history, organ function, compatibility and consent to classify potential living and deceased donors.
 
 This skill is the end-user-facing guide to this specific form; for cross-form concepts and terminology shared across the monorepo, use `form-examples-skill`. For implementation work on this form's code, use `organ-donation-assessment-maintainer-skill` instead.
 
 ## Scoring system
 
-- **Instrument**: Donor Risk Index + Organ-Specific Suitability Scoring
+- **Instrument**: This form's rule-based donor suitability grade
 - **Eligibility categories**:
   - Suitable: ideal donor, meets all criteria
   - Conditionally suitable: expanded criteria donor, acceptable with additional evaluation
