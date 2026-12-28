@@ -1,4 +1,4 @@
-import { LOW_SAT, nipeReferRules } from './rules.js';
+import { LOW_SAT, incompleteComponents, nipeReferRules } from './rules.js';
 
 // NIPE grader. Pure functions: take an `ExaminationData` object, classify each
 // of the four key screening components, roll the applicable components up into
@@ -6,22 +6,15 @@ import { LOW_SAT, nipeReferRules } from './rules.js';
 // pathways plus an audit trail of the classification rules that fired.
 //
 // Classification algorithm (spec §4):
-//   eyesResult   = eyes refer trigger        ? 'refer'
-//                : all eyes obs unexamined    ? 'not-examined' : 'satisfactory'
-//   heartResult  = heart refer trigger       ? 'refer'
-//                : all heart obs unexamined   ? 'not-examined' : 'satisfactory'
-//   hipsResult   = hips refer trigger        ? 'refer'
-//                : all hip manoeuvres unexam. ? 'not-examined' : 'satisfactory'
-//   testesResult = sex != 'male'             ? 'not-applicable'
-//                : testes refer trigger       ? 'refer'
-//                : both testes unexamined     ? 'not-examined' : 'satisfactory'
+//   Refer on a trigger. Otherwise require every applicable observation
+//   before returning satisfactory. Missing observations give not-examined.
 //
 //   overallOutcome (over applicable components; testes excluded when N/A):
 //     any 'refer'        -> 'refer'
 //     any 'not-examined' -> 'incomplete'
 //     otherwise          -> 'satisfactory'
 //
-//   completeness        = any applicable 'not-examined' ? 'incomplete' : 'complete'
+//   completeness        = any required observation missing ? 'incomplete' : 'complete'
 //   completenessPercent = examined applicable / total applicable * 100
 //
 // A screening classification records whether onward referral is indicated; it
@@ -35,49 +28,6 @@ import { LOW_SAT, nipeReferRules } from './rules.js';
  * @typedef {import('./types.js').Referral} Referral
  * @typedef {import('./types.js').FiredRule} FiredRule
  */
-
-/** An enum observation counts as unexamined when blank or explicitly not-examined. */
-function enumUnexamined(v) {
-  return v === '' || v === 'not-examined' || v === null || v === undefined;
-}
-
-/** True when every eyes observation is unexamined. */
-function eyesAllUnexamined(d) {
-  return (
-    enumUnexamined(d.eyes.eyesRedReflexRight) &&
-    enumUnexamined(d.eyes.eyesRedReflexLeft) &&
-    enumUnexamined(d.eyes.eyesAppearance)
-  );
-}
-
-/** True when every heart observation (enums + both saturations) is unexamined. */
-function heartAllUnexamined(d) {
-  return (
-    enumUnexamined(d.heart.heartMurmur) &&
-    enumUnexamined(d.heart.femoralPulsesRight) &&
-    enumUnexamined(d.heart.femoralPulsesLeft) &&
-    enumUnexamined(d.heart.centralCyanosis) &&
-    d.heart.oxygenSaturationPreductal === null &&
-    d.heart.oxygenSaturationPostductal === null
-  );
-}
-
-/** True when every hip manoeuvre is unexamined (risk factors excluded). */
-function hipsAllUnexamined(d) {
-  return (
-    enumUnexamined(d.hips.barlowTest) &&
-    enumUnexamined(d.hips.ortolaniTest) &&
-    enumUnexamined(d.hips.hipAbduction)
-  );
-}
-
-/** True when both testes are unexamined. */
-function testesBothUnexamined(d) {
-  return (
-    enumUnexamined(d.testes.testisRight) &&
-    enumUnexamined(d.testes.testisLeft)
-  );
-}
 
 /** Did a given component's refer rule fire? */
 function componentRefers(d, component) {
@@ -119,9 +69,9 @@ function testesBilateral(d) {
  * Classify a three-state key component.
  * @returns {ComponentResult}
  */
-function classifyComponent(refers, allUnexamined) {
+function classifyComponent(refers, incomplete) {
   if (refers) return 'refer';
-  if (allUnexamined) return 'not-examined';
+  if (incomplete) return 'not-examined';
   return 'satisfactory';
 }
 
@@ -136,21 +86,24 @@ function classifyComponent(refers, allUnexamined) {
  */
 function calculateNipeGrade(data) {
   const d = data;
+  const incomplete = incompleteComponents(d);
 
   const eyesResult = classifyComponent(
-    componentRefers(d, 'eyes'), eyesAllUnexamined(d));
+    componentRefers(d, 'eyes'), incomplete.includes('eyes'));
   const heartResult = classifyComponent(
-    componentRefers(d, 'heart'), heartAllUnexamined(d));
+    componentRefers(d, 'heart'), incomplete.includes('heart'));
   const hipsResult = classifyComponent(
-    componentRefers(d, 'hips'), hipsAllUnexamined(d));
+    componentRefers(d, 'hips'), incomplete.includes('hips'));
 
   /** @type {TestesResult} */
   let testesResult;
-  if (d.identification.sex !== 'male') {
+  if (!d.identification.sex) {
+    testesResult = 'not-examined';
+  } else if (d.identification.sex !== 'male') {
     testesResult = 'not-applicable';
   } else {
     testesResult = classifyComponent(
-      componentRefers(d, 'testes'), testesBothUnexamined(d));
+      componentRefers(d, 'testes'), incomplete.includes('testes'));
   }
 
   // Applicable components for the roll-up (testes excluded when not-applicable).
@@ -167,9 +120,8 @@ function calculateNipeGrade(data) {
     overallOutcome = 'satisfactory';
   }
 
-  const anyNotExamined = applicable.some((r) => r === 'not-examined');
-  const completeness = anyNotExamined ? 'incomplete' : 'complete';
-  const examined = applicable.filter((r) => r !== 'not-examined').length;
+  const completeness = incomplete.length > 0 ? 'incomplete' : 'complete';
+  const examined = applicable.length - incomplete.length;
   const completenessPercent =
     applicable.length > 0
       ? Math.round((examined / applicable.length) * 100)

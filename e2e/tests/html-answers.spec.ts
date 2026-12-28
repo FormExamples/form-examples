@@ -23,6 +23,12 @@ if (slugs.includes(newborn)) {
       const report = page.locator('#report');
       await submit.click();
       await expect(report.locator('.risk-banner-value')).toHaveText('Satisfactory');
+      await page.selectOption('#hips-barlowTest', '');
+      await expect(report).toHaveText('Submit the form to see the report.');
+      await submit.click();
+      await expect(report.locator('.risk-banner-value')).toHaveText('Incomplete');
+      await expect(report).toContainText('Completeness 67%');
+      await expect(report).toContainText('Missing observations for hips');
       await page.selectOption('#hips-barlowTest', 'positive');
       await expect(report).toHaveText('Submit the form to see the report.');
       await submit.click();

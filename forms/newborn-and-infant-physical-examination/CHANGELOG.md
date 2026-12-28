@@ -27,8 +27,9 @@ file only records changes scoped to the **Newborn and Infant Physical Examinatio
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Withhold a satisfactory screen when a required observation is missing.
+  Keep referrals and incomplete-component flags together in both engines.
+  Count only fully recorded components in the completeness percentage.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

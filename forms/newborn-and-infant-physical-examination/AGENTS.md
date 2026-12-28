@@ -51,12 +51,15 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
   (see spec §4). Each key component resolves to `satisfactory` / `refer` /
   `not-examined` (testes → `not-applicable` for girls). The overall outcome is
   `refer` if any component is `refer`; else `incomplete` if any applicable
-  component is `not-examined`; else `satisfactory`. Each `refer` component emits
+  component is `not-examined`, otherwise `satisfactory`. Withhold a satisfactory
+  result for any missing required observation. Check completeness independently
+  of referral, including unanswered hip risk questions and missing sex.
+  Each `refer` component emits
   a `Referral` with a pathway and urgency (`same-day` / `within-2-weeks` /
   `by-6-weeks` / `review-6-8-weeks`).
 - **Engine files:** `types.ts`, `utils.ts`, `nipe-rules.ts`, `nipe-grader.ts`,
   `flagged-issues.ts`.
-- **Tests:** `nipe-grader.test.ts`, `nipe-rules.test.ts` — cover each component
+- **Tests:** `nipe-grader.test.ts`, `examples/engine-checks.cjs` — cover each component
   result, the girls-exclude-testes case, the outcome roll-up (satisfactory /
   refer / incomplete), and every referral urgency.
 

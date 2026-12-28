@@ -98,7 +98,7 @@ Pure function, no I/O. Each key component resolves to a `ComponentResult`
 ```
 eyesResult =
   any eyes observation == 'absent'/'abnormal'                 -> 'refer'
-  else all eyes observations == 'not-examined'/''             -> 'not-examined'
+  else any eyes observation == 'not-examined'/''              -> 'not-examined'
   else                                                        -> 'satisfactory'
 
 heartResult =
@@ -106,7 +106,7 @@ heartResult =
     || femoralPulses{Right,Left} in {weak, absent}
     || centralCyanosis == 'present'
     || (sat != null && sat < 95)                              -> 'refer'
-  else all heart observations unexamined                      -> 'not-examined'
+  else any required heart observation unexamined              -> 'not-examined'
   else                                                        -> 'satisfactory'
 
 hipsResult =
@@ -114,15 +114,26 @@ hipsResult =
     || hipAbduction == 'limited'
     || breechPresentation == 'yes'
     || familyHistoryHipProblems == 'yes'                      -> 'refer'
-  else all hip manoeuvres unexamined                          -> 'not-examined'
+  else any hip manoeuvre or risk answer missing               -> 'not-examined'
   else                                                        -> 'satisfactory'
 
 testesResult =
+  sex unanswered                                              -> 'not-examined'
   sex != 'male'                                               -> 'not-applicable'
-  else testis{Right,Left} in {undescended, not-palpable}     -> 'refer'
-  else both unexamined                                        -> 'not-examined'
+  else testis{Right,Left} in {undescended, not-palpable}      -> 'refer'
+  else either unexamined                                      -> 'not-examined'
   else                                                        -> 'satisfactory'
 ```
+
+For the newborn and 6–8 week examinations modelled here, require both red
+reflexes and eye appearance, murmur, both femoral pulses and central cyanosis,
+both hip manoeuvres, abduction and both hip risk answers. Require both
+testis observations when applicable. Until sex is recorded the applicability
+of the fourth component is unresolved. Blank, missing and `not-examined`
+observations cannot establish a satisfactory result. Oxygen saturations are
+optional, and abnormal readings still trigger the existing referral rules.
+See the [NIPE programme handbook, sections 12–15](https://www.gov.uk/government/publications/newborn-and-infant-physical-examination-programme-handbook/newborn-and-infant-physical-examination-screening-programme-handbook)
+and the [incomplete assessment rules](../../../spec/incomplete-assessment/index.md).
 
 **Outcome roll-up** over applicable key components (testes excluded when
 `not-applicable`):
@@ -133,7 +144,8 @@ overallOutcome =
   else any applicable result == 'not-examined' -> 'incomplete'
   else                                      -> 'satisfactory'
 
-completeness = any applicable result == 'not-examined' ? 'incomplete' : 'complete'
+completeness = any required observation missing ? 'incomplete' : 'complete'
+completenessPercent = round(100 * fully recorded components / applicable components)
 ```
 
 Each `refer` component emits a `Referral { component, pathway, urgency }`:
@@ -163,8 +175,9 @@ Emitted independently of the outcome roll-up, each with a priority:
   hip ultrasound within 2 weeks.
 - **Hip risk factor** (medium) — breech or first-degree family history: hip
   ultrasound by 6 weeks of age.
-- **Component not examined** (low) — any applicable key component
-  `not-examined`: complete the screen.
+- **Component not examined** (low) — name each component with missing
+  observations, including a component already referred. A referral takes
+  precedence in the outcome and never substitutes for missing observations.
 
 ## 6. Inputs and outputs
 

@@ -4,6 +4,9 @@ Task tracking. See [`plan.md`](./plan.md) for the roadmap.
 
 ## Done
 
+- [x] Check each missing screening observation in both engines. Keep referrals
+      visible on partial examinations and count only fully recorded components.
+
 - [x] Author `index.md` (title, scope, screening components and results model,
       assessment steps, conventions, compliance, references).
 - [x] Author `spec/index.md` (data model, classification algorithm, flagged

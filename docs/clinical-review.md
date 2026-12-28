@@ -10,6 +10,7 @@ record the decision in that form's spec.
 
 | Form | Question |
 | --- | --- |
+| `newborn-and-infant-physical-examination` | Review the [required observations](../forms/newborn-and-infant-physical-examination/spec/index.md) for the two screening windows. The example requires both hip risk answers, treats pulse oximetry as optional and leaves applicability pending for missing sex. Confirm how the form should handle a recorded indeterminate sex. |
 | `parkland-formula-for-burns` | Just before 8 hours the formula gives an unsafe rate: 3,200 mL with 6 minutes left is 32,000 mL/h. No published cap was found, so none was added. Should the rate be withheld near the end of the window? |
 | `hernia-diagnostic-evaluation` | A reducible femoral hernia can still grade "routine, watchful waiting". |
 | `blood-test-result` | An extreme value, such as potassium 7.1, does not make the report critical unless the reporter ticks the box. |

@@ -88,3 +88,23 @@ const nipeReferRules = [
 ];
 
 export { nipeReferRules, LOW_SAT };
+
+// Completeness is independent of referral. Pulse oximetry is optional.
+export function incompleteComponents(d) {
+  const missing = (v) => !v || v === 'not-examined';
+  const components = [];
+  const { eyes, heart, hips, riskFactors, testes, identification } = d;
+  if ([eyes.eyesRedReflexRight, eyes.eyesRedReflexLeft, eyes.eyesAppearance].some(missing)) {
+    components.push('eyes');
+  }
+  if ([heart.heartMurmur, heart.femoralPulsesRight, heart.femoralPulsesLeft, heart.centralCyanosis].some(missing)) {
+    components.push('heart');
+  }
+  if ([hips.barlowTest, hips.ortolaniTest, hips.hipAbduction, riskFactors.breechPresentation, riskFactors.familyHistoryHipProblems].some(missing)) {
+    components.push('hips');
+  }
+  if (!identification.sex || (identification.sex === 'male' && [testes.testisRight, testes.testisLeft].some(missing))) {
+    components.push('testes');
+  }
+  return components;
+}

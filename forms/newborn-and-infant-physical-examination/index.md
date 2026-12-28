@@ -40,7 +40,7 @@ recorded with one of three **result classes**:
 | --- | --- |
 | **Satisfactory** | Examined; findings within normal limits; no referral. |
 | **Refer** | Examined; abnormal or uncertain finding; referral required. |
-| **Not examined** | Component could not be examined (e.g. baby unsettled, unavailable); must be completed or re-attempted. |
+| **Not examined** | One or more required observations are missing. Complete or re-attempt the component. |
 
 **The four key screening components.**
 
@@ -60,7 +60,9 @@ recorded with one of three **result classes**:
 | **Incomplete** | No component classed Refer, but one or more applicable key components Not examined — the screen must be completed. |
 
 For a girl, the **testes** component is **not applicable** and is excluded from
-the outcome.
+the outcome. A blank sex leaves applicability unresolved. The completeness
+percentage counts fully recorded components. A referral can coexist with
+missing observations. Pulse oximetry is optional for completeness.
 
 ## Assessment steps
 

@@ -37,12 +37,12 @@ Per-component classification then an outcome roll-up (no total):
 
 ```
 each key component = refer trigger ? 'refer'
-                   : all obs unexamined ? 'not-examined' : 'satisfactory'
-testes             = sex != 'male' ? 'not-applicable' : (as above)
+                   : any required observation missing ? 'not-examined' : 'satisfactory'
+testes             = sex blank ? 'not-examined' : sex != 'male' ? 'not-applicable' : (as above)
 
 overallOutcome     = any 'refer' ? 'refer'
                    : any 'not-examined' ? 'incomplete' : 'satisfactory'
-completeness       = any applicable 'not-examined' ? 'incomplete' : 'complete'
+completeness       = any required observation missing ? 'incomplete' : 'complete'
 ```
 
 Each `refer` component emits a `Referral { component, pathway, urgency }`.

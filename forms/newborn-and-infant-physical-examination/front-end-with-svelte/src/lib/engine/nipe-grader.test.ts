@@ -111,8 +111,8 @@ describe('NIPE classification engine', () => {
     expect(r.eyesResult).toBe('not-examined');
     expect(r.heartResult).toBe('not-examined');
     expect(r.hipsResult).toBe('not-examined');
-    // sex is blank -> testes not applicable, excluded from the roll-up.
-    expect(r.testesResult).toBe('not-applicable');
+    // Applicability cannot be established until sex is recorded.
+    expect(r.testesResult).toBe('not-examined');
     expect(r.overallOutcome).toBe('incomplete');
     expect(r.completeness).toBe('incomplete');
     expect(r.completenessPercent).toBe(0);

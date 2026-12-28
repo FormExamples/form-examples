@@ -1,4 +1,4 @@
-import { LOW_SAT } from './rules.js';
+import { LOW_SAT, incompleteComponents } from './rules.js';
 
 // Referral-flag detection. Independent of the outcome roll-up (which the grader
 // produces), this module raises practitioner-facing safety flags per spec §5,
@@ -156,18 +156,16 @@ function detectFlaggedIssues(data, grade) {
   }
 
   // ─── Component not examined (LOW) ───────────────────────────
-  const notExamined = [];
-  if (grade.eyesResult === 'not-examined') notExamined.push('eyes');
-  if (grade.heartResult === 'not-examined') notExamined.push('heart');
-  if (grade.hipsResult === 'not-examined') notExamined.push('hips');
-  if (grade.testesResult === 'not-examined') notExamined.push('testes');
+  const notExamined = incompleteComponents(data).filter(
+    (name) => name !== 'testes' || grade.testesResult !== 'not-applicable'
+  );
   if (notExamined.length > 0) {
     flags.push({
       id: 'F-COMPONENT-NOT-EXAMINED-001',
       category: 'component-not-examined',
       priority: 'low',
       description:
-        `Applicable key component(s) not examined: ${notExamined.join(', ')} — the screen is incomplete`,
+        `Missing observations for ${notExamined.join(', ')} — the screen is incomplete`,
       suggestedAction:
         'Complete or re-attempt the outstanding key component(s) to finish the screen.'
     });

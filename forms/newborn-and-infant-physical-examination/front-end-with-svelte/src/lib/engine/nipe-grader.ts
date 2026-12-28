@@ -8,48 +8,8 @@ import type {
   Referral,
   TestesResult
 } from './types';
-import { LOW_SAT, nipeReferRules } from './nipe-rules';
+import { LOW_SAT, incompleteComponents, nipeReferRules } from './nipe-rules';
 import { detectFlaggedIssues } from './flagged-issues';
-
-/** An enum observation counts as unexamined when blank or explicitly not-examined. */
-function enumUnexamined(v: string): boolean {
-  return v === '' || v === 'not-examined';
-}
-
-/** True when every eyes observation is unexamined. */
-function eyesAllUnexamined(d: AssessmentData): boolean {
-  return (
-    enumUnexamined(d.eyes.eyesRedReflexRight) &&
-    enumUnexamined(d.eyes.eyesRedReflexLeft) &&
-    enumUnexamined(d.eyes.eyesAppearance)
-  );
-}
-
-/** True when every heart observation (enums + both saturations) is unexamined. */
-function heartAllUnexamined(d: AssessmentData): boolean {
-  return (
-    enumUnexamined(d.heart.heartMurmur) &&
-    enumUnexamined(d.heart.femoralPulsesRight) &&
-    enumUnexamined(d.heart.femoralPulsesLeft) &&
-    enumUnexamined(d.heart.centralCyanosis) &&
-    d.heart.oxygenSaturationPreductal === null &&
-    d.heart.oxygenSaturationPostductal === null
-  );
-}
-
-/** True when every hip manoeuvre is unexamined (risk factors excluded). */
-function hipsAllUnexamined(d: AssessmentData): boolean {
-  return (
-    enumUnexamined(d.hips.barlowTest) &&
-    enumUnexamined(d.hips.ortolaniTest) &&
-    enumUnexamined(d.hips.hipAbduction)
-  );
-}
-
-/** True when both testes are unexamined. */
-function testesBothUnexamined(d: AssessmentData): boolean {
-  return enumUnexamined(d.testes.testisRight) && enumUnexamined(d.testes.testisLeft);
-}
 
 /** Did a given component's refer rule fire? */
 function componentRefers(d: AssessmentData, component: string): boolean {
@@ -86,9 +46,9 @@ export function testesBilateral(d: AssessmentData): boolean {
 }
 
 /** Classify a three-state key component. */
-function classifyComponent(refers: boolean, allUnexamined: boolean): ComponentResult {
+function classifyComponent(refers: boolean, incomplete: boolean): ComponentResult {
   if (refers) return 'refer';
-  if (allUnexamined) return 'not-examined';
+  if (incomplete) return 'not-examined';
   return 'satisfactory';
 }
 
@@ -99,32 +59,35 @@ function classifyComponent(refers: boolean, allUnexamined: boolean): ComponentRe
  *
  * Classification algorithm (spec §4):
  *   each key component  = refer trigger ? 'refer'
- *                       : all obs unexamined ? 'not-examined' : 'satisfactory'
- *   testes              = sex != 'male' ? 'not-applicable' : (as above)
+ *                       : any required observation missing ? 'not-examined' : 'satisfactory'
+ *   testes              = applicability pending until sex is recorded
  *
  *   overallOutcome (over applicable components; testes excluded when N/A):
  *     any 'refer'        -> 'refer'
  *     any 'not-examined' -> 'incomplete'
  *     otherwise          -> 'satisfactory'
  *
- *   completeness = any applicable 'not-examined' ? 'incomplete' : 'complete'
+ *   completeness = any required observation missing ? 'incomplete' : 'complete'
  *
  * A screening classification records whether onward referral is indicated; it
  * is not a diagnosis.
  */
 export function calculateNipeGrade(data: AssessmentData): GradingResult {
   const d = data;
+  const incomplete = incompleteComponents(d);
   const timestamp = new Date().toISOString();
 
-  const eyesResult = classifyComponent(componentRefers(d, 'eyes'), eyesAllUnexamined(d));
-  const heartResult = classifyComponent(componentRefers(d, 'heart'), heartAllUnexamined(d));
-  const hipsResult = classifyComponent(componentRefers(d, 'hips'), hipsAllUnexamined(d));
+  const eyesResult = classifyComponent(componentRefers(d, 'eyes'), incomplete.includes('eyes'));
+  const heartResult = classifyComponent(componentRefers(d, 'heart'), incomplete.includes('heart'));
+  const hipsResult = classifyComponent(componentRefers(d, 'hips'), incomplete.includes('hips'));
 
   let testesResult: TestesResult;
-  if (d.identification.sex !== 'male') {
+  if (!d.identification.sex) {
+    testesResult = 'not-examined';
+  } else if (d.identification.sex !== 'male') {
     testesResult = 'not-applicable';
   } else {
-    testesResult = classifyComponent(componentRefers(d, 'testes'), testesBothUnexamined(d));
+    testesResult = classifyComponent(componentRefers(d, 'testes'), incomplete.includes('testes'));
   }
 
   // Applicable components for the roll-up (testes excluded when not-applicable).
@@ -140,9 +103,8 @@ export function calculateNipeGrade(data: AssessmentData): GradingResult {
     overallOutcome = 'satisfactory';
   }
 
-  const anyNotExamined = applicable.some((r) => r === 'not-examined');
-  const completeness: Completeness = anyNotExamined ? 'incomplete' : 'complete';
-  const examined = applicable.filter((r) => r !== 'not-examined').length;
+  const completeness: Completeness = incomplete.length > 0 ? 'incomplete' : 'complete';
+  const examined = applicable.length - incomplete.length;
   const completenessPercent =
     applicable.length > 0 ? Math.round((examined / applicable.length) * 100) : 0;
 

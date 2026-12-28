@@ -1,4 +1,4 @@
-import type { NipeRule } from './types';
+import type { AssessmentData, NipeRule } from './types';
 
 /** Oxygen saturation (percent) below this threshold is a heart refer trigger. */
 export const LOW_SAT = 95;
@@ -75,3 +75,41 @@ export const nipeReferRules: NipeRule[] = [
         d.testes.testisLeft === 'not-palpable')
   }
 ];
+
+// Completeness is independent of referral. Pulse oximetry is optional.
+export function incompleteComponents(d: AssessmentData): string[] {
+  const missing = (v: string) => !v || v === 'not-examined';
+  const components: string[] = [];
+  const { eyes, heart, hips, riskFactors, testes, identification } = d;
+  if ([eyes.eyesRedReflexRight, eyes.eyesRedReflexLeft, eyes.eyesAppearance].some(missing)) {
+    components.push('eyes');
+  }
+  if (
+    [
+      heart.heartMurmur,
+      heart.femoralPulsesRight,
+      heart.femoralPulsesLeft,
+      heart.centralCyanosis
+    ].some(missing)
+  ) {
+    components.push('heart');
+  }
+  if (
+    [
+      hips.barlowTest,
+      hips.ortolaniTest,
+      hips.hipAbduction,
+      riskFactors.breechPresentation,
+      riskFactors.familyHistoryHipProblems
+    ].some(missing)
+  ) {
+    components.push('hips');
+  }
+  if (
+    !identification.sex ||
+    (identification.sex === 'male' && [testes.testisRight, testes.testisLeft].some(missing))
+  ) {
+    components.push('testes');
+  }
+  return components;
+}

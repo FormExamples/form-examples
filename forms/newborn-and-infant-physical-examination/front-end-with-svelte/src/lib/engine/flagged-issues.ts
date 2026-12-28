@@ -1,5 +1,5 @@
 import type { AssessmentData, ComponentResult, FlaggedIssue, TestesResult } from './types';
-import { LOW_SAT } from './nipe-rules';
+import { LOW_SAT, incompleteComponents } from './nipe-rules';
 
 /** Per-component results the grader has already computed, used by the not-examined flag. */
 export interface ComponentResults {
@@ -142,17 +142,15 @@ export function detectFlaggedIssues(data: AssessmentData, grade: ComponentResult
   }
 
   // ─── Component not examined (LOW) ───────────────────────────
-  const notExamined: string[] = [];
-  if (grade.eyesResult === 'not-examined') notExamined.push('eyes');
-  if (grade.heartResult === 'not-examined') notExamined.push('heart');
-  if (grade.hipsResult === 'not-examined') notExamined.push('hips');
-  if (grade.testesResult === 'not-examined') notExamined.push('testes');
+  const notExamined = incompleteComponents(data).filter(
+    (name) => name !== 'testes' || grade.testesResult !== 'not-applicable'
+  );
   if (notExamined.length > 0) {
     flags.push({
       id: 'F-COMPONENT-NOT-EXAMINED-001',
       category: 'component-not-examined',
       priority: 'low',
-      description: `Applicable key component(s) not examined: ${notExamined.join(', ')} — the screen is incomplete`,
+      description: `Missing observations for ${notExamined.join(', ')} — the screen is incomplete`,
       suggestedAction:
         'Complete or re-attempt the outstanding key component(s) to finish the screen.'
     });

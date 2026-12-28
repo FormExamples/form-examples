@@ -30,8 +30,8 @@ There is no numeric score, cut-off, or band table.
 
 ```
 each key component = refer trigger ? 'refer'
-                   : all obs unexamined ? 'not-examined' : 'satisfactory'
-testes             = sex != 'male' ? 'not-applicable' : (as above)
+                   : any required observation missing ? 'not-examined' : 'satisfactory'
+testes             = sex blank ? 'not-examined' : sex != 'male' ? 'not-applicable' : (as above)
 
 overallOutcome     = any 'refer' ? 'refer'
                    : any 'not-examined' ? 'incomplete' : 'satisfactory'
