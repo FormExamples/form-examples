@@ -1094,7 +1094,25 @@ Usage:
 
 <h2 id="benchmark-engines"><code>bin/benchmark-engines</code></h2>
 
-_No header documentation._
+```text
+bin/benchmark-engines — microbenchmark every HTML front-end's scoring engine.
+
+For each form with examples/personas.json, loads the engine headless (the same
+loader as bin/test-engines and bin/test-personas), then times its grader over
+the persona states: a warm-up pass, then repeated passes until at least
+--budget ms (default 100) have elapsed, then reports the mean microseconds
+per grade. Forms run one at a time, so timings do not contend.
+
+Output: one line per form (mean µs per grade, grades per second), then the
+fleet summary (median, 95th percentile, slowest ten). With --tsv the per-form
+rows are tab-separated for a spreadsheet or diff.
+
+Absolute numbers depend on the machine and Node version; compare runs from the
+same machine. --max-us N makes the tool exit 1 if any form's mean exceeds N µs,
+a coarse guard against an accidentally quadratic engine (default: report only).
+
+Usage: bin/benchmark-engines [--budget MS] [--tsv] [--max-us N] [--all|<slug>...]
+```
 
 <h2 id="benchmark-gates"><code>bin/benchmark-gates</code></h2>
 
@@ -1731,9 +1749,9 @@ Usage:
 bin/generate-tools-doc.py — Generate docs/tools.md from bin/ tool headers.
 
 Every tool in bin/ documents itself in a leading header: a module docstring
-(Python) or a run of `#` comment lines (shell). This script harvests that
-header — WITHOUT executing the tool, since some tools have side effects — and
-renders a single reference page, docs/tools.md.
+(Python), a block comment (Node) or a run of `#` comment lines (shell).
+This script reads those headers without executing the tools and renders a
+single reference page, docs/tools.md.
 
 Generated artefact: do not hand-edit. Idempotent.
 
@@ -3726,7 +3744,28 @@ bin/test-benchmarks — run every benchmark in the repository. Delegate of
 
 <h2 id="test-blank-assessment"><code>bin/test-blank-assessment</code></h2>
 
-_No header documentation._
+```text
+bin/test-blank-assessment — check that a blank form gives no reassuring result.
+
+Per spec/incomplete-assessment/. Grades each form's blank state with its HTML
+engine and fails if any band, status or recommendation in the result says that
+all is well: "normal", "low risk", "eligible", "no action" and so on. The Svelte
+engine is covered through bin/test-engine-parity, which compares the two on the
+blank form as well. For the reviewed cases in etc/single-cleared-answers.json
+also clear each required answer in turn and check both engines against the
+expected incomplete output and flag.
+
+A word can be right on a blank form ("routine" is the referral's default
+priority, say). Those are in etc/blank-assessment-allowed.tsv: form, field,
+value and the reason it is not a finding about the patient.
+
+Usage:
+  bin/test-blank-assessment [--verbose] [<slug>...]
+
+  --verbose   also print the forms that pass, with their blank result
+
+Exits 1 if a blank form gives a reassuring result that is not on the list.
+```
 
 <h2 id="test-coverage"><code>bin/test-coverage</code></h2>
 
@@ -3792,19 +3831,136 @@ bin/test-e2e — run the Playwright smoke + accessibility sweep over form
 
 <h2 id="test-engine-coverage"><code>bin/test-engine-coverage</code></h2>
 
-_No header documentation._
+```text
+bin/test-engine-coverage — measure how much of each form's scoring engines its
+example cases run, by line, and fail if a form falls below its recorded figure.
+
+Per spec/test-coverage/. The cases are examples/personas.json and optional
+assertions in examples/engine-checks.cjs. bin/test-personas
+checks the HTML engine's results on them, and bin/test-engine-parity checks that
+the Svelte engine gives the same, so every line counted has its result checked.
+Vitest is not counted. Lines that ran only while the loader looked for the grader
+are not counted either; see bin/lib/engine-coverage.js.
+
+The figure is for scoring logic: the grader, rule and flag modules. Modules of
+types, labels, blank forms, helpers, export and import (NO_TARGET) are left out of
+it; --files lists them too.
+
+Usage:
+  bin/test-engine-coverage [--files] [--missed] [--jobs N] [<slug>...]
+  bin/test-engine-coverage --check-baseline [<slug>...]   # what CI runs
+  bin/test-engine-coverage --update-baseline              # every form
+
+  --files     print each module's figure
+  --missed    print the lines no example case runs
+  --jobs N    forms measured at once (default: the number of processors)
+
+etc/engine-coverage-baseline.tsv holds each form's HTML and Svelte figure, in
+percent. A figure may not fall. A form that is not listed must reach the target,
+99%, so a new form starts there. A "-" is reserved for a documented engine-less form.
+
+Exits 1 if a form cannot be measured or, with --check-baseline, falls short.
+```
 
 <h2 id="test-engine-parity"><code>bin/test-engine-parity</code></h2>
 
-_No header documentation._
+```text
+bin/test-engine-parity — check that each form's HTML and Svelte scoring engines
+give the same result for the same answers.
+
+Per spec/scoring-engine-parity/. Both engines grade every persona in
+examples/personas.json, the blank form, and generated answers made by changing
+those (seeded, so every run makes the same ones). It compares scores, bands and
+statuses, rule IDs with their points, and flag IDs with their priorities. It
+does not compare wording or time stamps. bin/lib/parity-adapters.js translates for
+the few forms whose two engines lay out the same answers differently.
+
+Known exceptions are in etc/engine-parity-baseline.tsv: one form per line, with
+its status and the reason. The list may only shrink: a listed form that now
+matches must be taken off it.
+
+Usage:
+  bin/test-engine-parity [--generated N] [--verbose] [<slug>...]
+  bin/test-engine-parity --update-baseline      # rewrite the exceptions; keeps
+                                                # the reasons already recorded
+
+  --generated N   generated answer sets per form (default 300)
+  --verbose       show every difference, not the first five
+
+Exits 1 if a form differs, or cannot be compared, and is not a listed exception.
+```
 
 <h2 id="test-engine-sql-values"><code>bin/test-engine-sql-values</code></h2>
 
-_No header documentation._
+```text
+bin/test-engine-sql-values — check that each form's SQL can store what its
+scoring engines return.
+
+Per spec/incomplete-assessment/. An engine withholds a result as null or '', so
+the grade table must allow both, in the engine's own words. This grades every
+persona, the blank form and generated answers (the ones bin/test-engine-parity
+makes) with the HTML and Svelte engines, and compares each result with the
+column of the same name (camelCase to snake_case) in the form's sql/:
+
+  scores and bands   the grade tables (grade, grading, else *_result, *_score)
+  flags              the flag tables
+  fired rules        the rule tables
+
+It reports null for a NOT NULL column, a string the column's CHECK ... IN list
+refuses, and a string longer than its VARCHAR(n). A field whose column has
+another name is checked when etc/engine-sql-values-names.tsv pairs them (form,
+field, column). Any other is not: --unmatched lists the CHECKed or numeric grade
+columns that no field reached, and the fields that reached none.
+
+Known exceptions are in etc/engine-sql-values-allowed.tsv: form, column, value,
+reason. The list may only shrink: an exception no longer needed must be removed.
+
+Usage:
+  bin/test-engine-sql-values [--generated N] [--unmatched] [<slug>...]
+
+  --generated N   generated answer sets per form (default 300)
+
+Exits 1 if a value would be refused and is not a listed exception.
+```
 
 <h2 id="test-engines"><code>bin/test-engines</code></h2>
 
-_No header documentation._
+```text
+bin/test-engines — headless smoke gate for every HTML front-end scoring
+engine.
+
+The HTML front-ends carry a pure scoring engine in js/ (types + rules +
+grader + flags, sometimes under domain-specific filenames such as
+nihss-grader.js). This gate loads each form's engine via the shared
+bin/lib/engine-loader.js — real dynamic import() for the ES-module engines
+(the fleet-wide state since the 2026-07 conversion), a vm sandbox for any
+classic-script stragglers — discovers the grader and the default-state
+factory, runs the grader over the default state, and asserts a structured
+result. It catches engines that throw on load (a syntax or import
+regression) or that fail to produce a well-formed grade, without a browser.
+
+Outcomes per form:
+  PASS   engine loaded, grader ran over the default state, structured result
+  SKIP   grader or default factory could not be discovered (reported, not
+         failed — some forms compute inline in form-app.js)
+  NONE   the form declares it has no engine BY DESIGN via a
+         front-end-with-html/js/.no-engine marker file (first line = why);
+         documentation-only forms with no derived status
+  FAIL   an engine module threw on load/import, or the grader returned junk
+
+Usage:
+  bin/test-engines                 # every form
+  bin/test-engines <slug> ...      # only the named forms
+  bin/test-engines --verbose       # list every form's outcome + detail
+  bin/test-engines --skip-summary  # group the SKIPs by reason class, with
+                                   # counts and slugs, so the unblock work
+                                   # can be planned per category
+  bin/test-engines --probe <slug>  # show every grader candidate's probe
+                                   # score for one form (discovery debug)
+
+Exit status is non-zero if any form FAILs. SKIPs never fail the gate but are
+summarised so coverage is honest.
+```
 
 <h2 id="test-examples-conformance"><code>bin/test-examples-conformance</code></h2>
 
@@ -3905,7 +4061,87 @@ Usage:
 
 <h2 id="test-personas"><code>bin/test-personas</code></h2>
 
-_No header documentation._
+```text
+bin/test-personas — verify hand-authored scoring personas against the engine.
+
+A persona is a realistic filled-in form state in the scoring engine's own
+shape, plus the grade the engine must produce for it. Authors write the
+state and a short description; this tool computes `expected` by running the
+engine (--update) and later verifies it still matches (--check). The
+personas double as worked examples and as a regression oracle for the
+scoring logic — richer than the type-defaulted examples/assessment.json
+fixtures, which are empty and score to the baseline.
+
+Grader output keys stamped with the current wall-clock time (timestamp,
+gradedAt, generatedAt, …) are stripped before storing and comparing, so an
+engine that stamps its result with `new Date()` is still coverable — its
+score is deterministic even though the stamp is not.
+
+A persona may carry an `options` object, passed verbatim as the grader's
+second argument. This exists to pin an injected clock: family engines whose
+whole OUTPUT derives from "today" (the waiting-list cards' waiting-time
+bands, for instance) accept `{ todayIso }` there — without pinning it the
+recorded expected would rot daily, so those personas set
+`"options": { "todayIso": "2026-08-26" }`.
+
+The wall clock is FROZEN while a persona is graded: `new Date()` and
+`Date.now()` return the file's `clock` (or a persona's own `clock`, or the
+tool's default DEFAULT_CLOCK) for the duration of the grader and flags
+calls. Engines that compare a review / expiry / certification date against
+"today" therefore produce the same flags on every run, so their personas
+never rot. Engines that inject a clock through `options` are unaffected.
+
+SPLIT ENGINES — flags pinned too. Many engines fold their flags into the
+grader result; others export the flag detector separately (form-app.js
+composes the two at render time). For those, the oracle also calls the
+flags function and stores its output under `expected.<flagsKey>`, so a
+persona pins the flags as well as the grade. The flags function is
+`flagsHint` if set, else the engine loader's discovered detector; set
+`"flagsHint": false` to opt out. It is only consulted when the grader
+result carries no flags of its own. The storage key mirrors the
+function name (or fills the grader's own empty list, which form-app.js may
+treat as a placeholder): a detector named *Issue* stores `flaggedIssues`,
+*Additional* stores `additionalFlags`, else `flags`. A grader that returns
+a bare classification (a string or number) is wrapped as
+`{ value, <flagsKey> }` so the flags have somewhere to live.
+
+The detector's CALL CONTRACT must match form-app.js, or the pinned flags
+would silently differ from what the UI shows: detectors variously take
+(state), (state, grade), (state, grade.totalScore), or several grade
+fields. `flagsArgs` spells the arguments out — each entry is "state",
+"result", "result.<dot.path>" into the grader result, or "options" — and
+defaults to ["state", "result"]. Copy it from the form-app.js call site.
+
+Persona file: forms/<slug>/examples/personas.json
+  {
+    "engine": "front-end-with-html",
+    "graderHint": "calculateApgarGrade",     // optional: pin the entry fn
+    "flagsHint": "detectFlaggedIssues",      // optional: pin the flags fn
+                                             // (false = never pin flags)
+    "flagsArgs": ["state", "result.timepoints"], // optional: call contract,
+                                             // default ["state", "result"]
+    "clock": "2026-09-03T12:00:00Z",         // optional: frozen "now"
+    "personas": [
+      { "name": "reassuring", "description": "...", "state": { ... },
+        "options": { "todayIso": "2026-08-26" },  // optional 2nd grader arg
+        "clock": "2027-01-01T00:00:00Z",          // optional per-persona
+        "expected": { ... } }                 // filled by --update
+    ]
+  }
+
+Usage:
+  bin/test-personas                 # verify every form's personas (default)
+  bin/test-personas <slug> ...      # only the named forms
+  bin/test-personas --update [...]  # (re)compute and write `expected`
+  bin/test-personas --verbose [...] # one line per persona (PASS/FAIL)
+
+The summary line reports BOTH forms and personas ("forms 3/3, personas
+9/9"): a form counts as PASS only when every one of its personas passes.
+
+Exit status is non-zero if any persona's recorded expected differs from the
+engine's output (or the grader cannot be run). Forms without a personas.json
+are simply skipped.
+```
 
 <h2 id="test-security-policy"><code>bin/test-security-policy</code></h2>
 

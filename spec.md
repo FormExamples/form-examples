@@ -307,6 +307,10 @@ pnpm install && pnpm check && pnpm test    # SvelteKit
 cargo build && cargo test && cargo clippy  # Axum/Rust
 ```
 
+The generated tools reference reads Python docstrings, shell comments and
+the leading block comment in Node executables. Extract the headers without
+running any tool.
+
 ## 10. Spec-driven development workflow
 
 Keep independent refactors, dependency upgrades and scoring changes in

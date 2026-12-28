@@ -2,9 +2,9 @@
 """bin/generate-tools-doc.py — Generate docs/tools.md from bin/ tool headers.
 
 Every tool in bin/ documents itself in a leading header: a module docstring
-(Python) or a run of `#` comment lines (shell). This script harvests that
-header — WITHOUT executing the tool, since some tools have side effects — and
-renders a single reference page, docs/tools.md.
+(Python), a block comment (Node) or a run of `#` comment lines (shell).
+This script reads those headers without executing the tools and renders a
+single reference page, docs/tools.md.
 
 Generated artefact: do not hand-edit. Idempotent.
 
@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import ast
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -55,6 +56,11 @@ def extract_doc(path: Path) -> str:
                 return doc.strip()
         except SyntaxError:
             pass
+    # Node executables use either env node or env -S node --no-warnings.
+    if re.match(r"^#![^\n]*\bnode\b", text):
+        block = re.match(r"^#![^\n]*\n\s*/\*(.*?)\*/", text, re.DOTALL)
+        if block:
+            return re.sub(r"^[ \t]*\* ?", "", block.group(1), flags=re.MULTILINE).strip()
     # Shell / other: the leading run of `#` comment lines after the shebang
     # and any `set -...` lines.
     lines = text.splitlines()
