@@ -8,7 +8,7 @@
 //   - Pre-proliferative retinopathy (medium)    — any eye R2
 //   - Ungradable images (medium)                — any eye U
 //   - Patient overdue (medium)                  — previous screen beyond interval
-//   - Incomplete grading (low)                  — an eye's R/M grade missing, not ungradable
+//   - Incomplete grading (low)                  — missing U marker or required R/M grade
 //   - Eligibility (low)                         — age band < 12, or diabetes type not diabetic
 //
 // Rows here mirror the `diabetes_eye_screening_grade_flag` SQL table
@@ -134,9 +134,9 @@ function detectFlaggedIssues(data, grade) {
       category: 'incomplete',
       priority: 'low',
       description:
-        'An eye is missing an R or M grade and is not marked ungradable — a routine outcome is withheld until it is.',
+        'A missing ungradable marker or required grade prevents routine recall.',
       suggestedAction:
-        'Complete the retinopathy and maculopathy grade for each eye, or mark it ungradable.'
+        'Record whether each eye is ungradable. Enter R and M grades for each gradable eye.'
     });
   }
 

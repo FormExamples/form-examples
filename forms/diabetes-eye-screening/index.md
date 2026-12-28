@@ -75,7 +75,9 @@ maps the result to a recall / referral pathway (most urgent wins).
 
 `P` (photocoagulation) is a modifier recorded for context; it does not by itself
 change the pathway. Low-risk 24-monthly recall is only offered when this and the
-previous screen are both `R0`/`M0`.
+previous screen are both `R0`/`M0`. Record whether each eye is ungradable.
+Routine recall requires a clear answer for each eye and both R and M grades
+for each gradable eye. Known referrals still appear on an incomplete record.
 
 ## Assessment steps
 

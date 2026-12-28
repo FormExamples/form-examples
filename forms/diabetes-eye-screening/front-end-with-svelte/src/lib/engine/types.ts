@@ -95,7 +95,7 @@ export interface AssessmentData {
 export interface WorstEyeContext {
   worstRetinopathy: WorstRetinopathy;
   worstMaculopathy: WorstMaculopathy;
-  anyUngradable: boolean;
+  anyUngradable: boolean | '';
   lowRiskEligible: boolean;
   gradingComplete: boolean;
 }
@@ -137,7 +137,7 @@ export interface GradingResult {
   leftEyeGrade: EyeGrade;
   worstRetinopathy: WorstRetinopathy;
   worstMaculopathy: WorstMaculopathy;
-  anyUngradable: boolean;
+  anyUngradable: boolean | '';
   recallPathway: Outcome;
   recallIntervalMonths: 6 | 12 | 24 | null;
   referral: Referral;

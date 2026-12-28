@@ -41,7 +41,8 @@ JSON-API crate. `CHANGELOG.md` and `examples/` are in place.
   (`R3A` > referable `M1`/`R3S` > ungradable > `R2` surveillance > routine
   recall). The most urgent applicable pathway wins.
 - Low-risk 24-monthly recall is only offered when this and the previous screen
-  are both `R0`/`M0`; otherwise routine recall is 12-monthly.
+  are both `R0`/`M0`. Routine recall needs an explicit U marker for each eye
+  and both R and M grades for each gradable eye.
 - Ungradable is a per-eye marker, not a retinopathy level: an ungradable eye
   contributes no R grade and routes to slit-lamp biomicroscopy unless the other
   eye already routes to HES.

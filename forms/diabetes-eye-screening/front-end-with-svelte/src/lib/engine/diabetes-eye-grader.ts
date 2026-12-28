@@ -3,8 +3,7 @@ import { classificationRules, deriveContext, gradingComplete } from './diabetes-
 import { detectFlaggedIssues } from './flagged-issues';
 
 /**
- * Completeness status: complete when both eyes have an R and M grade (or are
- * marked ungradable); otherwise incomplete.
+ * Both eyes need a U marker, and gradable eyes need R and M grades.
  */
 export function computeStatus(d: AssessmentData): Status {
   return gradingComplete(d) ? 'complete' : 'incomplete';

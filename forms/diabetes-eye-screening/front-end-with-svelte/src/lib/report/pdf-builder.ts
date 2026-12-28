@@ -33,7 +33,10 @@ export function buildPdfDocument(
       'Worst-eye maculopathy',
       maculopathyLabel(result.worstMaculopathy) || noWorstGrade(result.status)
     ],
-    ['Any eye ungradable', result.anyUngradable ? 'Yes' : 'No']
+    [
+      'Any eye ungradable',
+      result.anyUngradable === '' ? 'Incomplete' : result.anyUngradable ? 'Yes' : 'No'
+    ]
   ];
 
   const eyeRow = (eye: AssessmentData['rightEye']): [string, string, string, string] => [

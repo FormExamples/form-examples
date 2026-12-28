@@ -30,8 +30,7 @@ import { classificationRules, deriveContext, gradingComplete } from './rules.js'
  */
 
 /**
- * Completeness status: complete when both eyes have an R and M grade (or are
- * marked ungradable); otherwise incomplete.
+ * Both eyes need a U marker, and gradable eyes need R and M grades.
  * @param {ScreeningData} d
  * @returns {Status}
  */
@@ -46,7 +45,7 @@ function computeStatus(d) {
  *             leftEyeGrade: import('./types.js').EyeGrade,
  *             worstRetinopathy: 'R0' | 'R1' | 'R2' | 'R3S' | 'R3A' | '',
  *             worstMaculopathy: 'M0' | 'M1' | '',
- *             anyUngradable: boolean,
+ *             anyUngradable: boolean | '',
  *             recallPathway: Outcome,
  *             recallIntervalMonths: 6 | 12 | 24 | null,
  *             referral: Referral,

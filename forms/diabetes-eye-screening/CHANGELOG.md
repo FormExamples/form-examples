@@ -27,8 +27,9 @@ file only records changes scoped to the **Diabetes Eye Screening record** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Require an explicit ungradable marker for each eye before routine recall.
+  Preserve known referrals and show an unknown marker as incomplete in both
+  reports and the PDF. Count applicable grades in HTML progress.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

@@ -36,17 +36,19 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
   M grade, P marker, U marker, visual acuity).
 - **Output shape:**
   ```ts
-  gradeDiabetesEyeScreening(data: DiabetesEyeScreening): {
+  calculateGrade(data: AssessmentData): {
     rightEyeGrade: EyeGrade;
     leftEyeGrade: EyeGrade;
-    worstRetinopathy: 'R0' | 'R1' | 'R2' | 'R3S' | 'R3A';
-    worstMaculopathy: 'M0' | 'M1';
-    anyUngradable: boolean;
+    worstRetinopathy: 'R0' | 'R1' | 'R2' | 'R3S' | 'R3A' | '';
+    worstMaculopathy: 'M0' | 'M1' | '';
+    anyUngradable: boolean | '';
     recallPathway:
       | 'refer-hes-urgent' | 'refer-hes' | 'refer-slit-lamp'
-      | 'surveillance-6-month' | 'routine-12-month' | 'routine-24-month';
+      | 'surveillance-6-month' | 'routine-12-month' | 'routine-24-month' | '';
     recallIntervalMonths: 6 | 12 | 24 | null;
-    referral: 'none' | 'hes-routine' | 'hes-urgent' | 'slit-lamp';
+    referral: 'none' | 'hes-routine' | 'hes-urgent' | 'slit-lamp' | '';
+    status: 'complete' | 'incomplete';
+    provisional: boolean;
     flaggedIssues: FlaggedIssue[];
   }
   ```
@@ -60,11 +62,11 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
   - any `R2` → `surveillance-6-month`
   - worst `R1`, or `R0` not low-risk eligible → `routine-12-month`
   - `R0`/`M0` both eyes and low-risk eligible → `routine-24-month`
-  - `P` is contextual and does not change the pathway. A missing R/M grade (not
-    ungradable) raises a data-completeness flag and may understate the outcome.
-- **Engine files:** `types.ts`, `utils.ts`, `des-rules.ts`, `des-grader.ts`,
+  - `P` is contextual and does not change the pathway. Routine recall needs U for
+    each eye and R and M for each gradable eye. See spec §4 for partial grades.
+- **Engine files:** `types.ts`, `utils.ts`, `diabetes-eye-rules.ts`, `diabetes-eye-grader.ts`,
   `flagged-issues.ts`.
-- **Tests:** `des-grader.test.ts`, `des-rules.test.ts` — cover every R grade,
+- **Tests:** `diabetes-eye-grader.test.ts`, `examples/engine-checks.cjs` — cover every R grade,
   both M grades, the U and P markers, worst-eye selection across mismatched
   eyes, and each recall / referral pathway.
 

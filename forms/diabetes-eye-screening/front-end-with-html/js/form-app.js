@@ -565,18 +565,16 @@ function updateConditionalSections() {
 // Progress
 // ----------------------------------------------------------------------
 
-// Each step maps to one or more progress "slots". A slot is a list of fields;
-// the slot counts as answered when ANY of its fields is answered.
-const STEP_SLOTS = {
-  context: [['graderName'], ['graderRole'], ['gradedAt']],
-  identification: [['patientIdentifier'], ['ageBand'], ['previousScreenResult']],
-  rightEye: [['retinopathy', 'ungradable'], ['maculopathy', 'ungradable']],
-  leftEye: [['retinopathy', 'ungradable'], ['maculopathy', 'ungradable']],
-  note: [['clinicalContext']]
-};
+// Only an explicit U = yes makes the two grades inapplicable.
+function eyeFields(eye) {
+  return eye.ungradable === 'yes' ? ['ungradable'] : ['ungradable', 'retinopathy', 'maculopathy'];
+}
 
 function isAnswered(section, field) {
   const v = state[section][field];
+  if (field === 'retinopathy') return retinopathyLabel(v) !== '';
+  if (field === 'maculopathy') return maculopathyLabel(v) !== '';
+  if (field === 'ungradable') return v === 'yes' || v === 'no';
   return v !== null && v !== undefined && v !== '';
 }
 
@@ -586,14 +584,19 @@ function updateProgress() {
   const sectionAnswered = {};
   const sectionTotal = {};
 
-  for (const section of Object.keys(STEP_SLOTS)) {
-    const slots = STEP_SLOTS[section];
+  const fields = {
+    context: ['graderName', 'graderRole', 'gradedAt'],
+    identification: ['patientIdentifier', 'ageBand', 'previousScreenResult'],
+    rightEye: eyeFields(state.rightEye),
+    leftEye: eyeFields(state.leftEye),
+    note: ['clinicalContext']
+  };
+  for (const [section, slots] of Object.entries(fields)) {
     sectionTotal[section] = slots.length;
     sectionAnswered[section] = 0;
-    for (const slot of slots) {
+    for (const field of slots) {
       total++;
-      const slotAnswered = slot.some((field) => isAnswered(section, field));
-      if (slotAnswered) {
+      if (isAnswered(section, field)) {
         answered++;
         sectionAnswered[section]++;
       }
@@ -667,7 +670,7 @@ function renderReport() {
       : recallPathway === 'routine-24-month'
       ? `<p>No retinopathy across two consecutive R0/M0 screens: <strong>extended 24-monthly low-risk recall</strong>.</p>`
       : recallPathway === ''
-      ? `<p>The outcome is <strong>incomplete</strong>: an eye has no R or M grade and is not marked ungradable.</p>`
+      ? `<p>The outcome is <strong>incomplete</strong>. Check the ungradable marker and required grades for each eye.</p>`
       : `<p>Routine outcome: <strong>12-monthly digital screening</strong>.</p>`;
 
   out.innerHTML = `
@@ -693,7 +696,7 @@ function renderReport() {
         <tbody>
           <tr><th scope="row">Worst retinopathy (R)</th><td>${esc(retinopathyLabel(worstRetinopathy) || noWorstGrade(status))}</td></tr>
           <tr><th scope="row">Worst maculopathy (M)</th><td>${esc(maculopathyLabel(worstMaculopathy) || noWorstGrade(status))}</td></tr>
-          <tr><th scope="row">Any eye ungradable</th><td>${anyUngradable ? 'Yes' : 'No'}</td></tr>
+          <tr><th scope="row">Any eye ungradable</th><td>${anyUngradable === '' ? 'Incomplete' : anyUngradable ? 'Yes' : 'No'}</td></tr>
           <tr><th scope="row">Referral</th><td>${esc(referralLabel(referral))}</td></tr>
           <tr><th scope="row">Recall interval</th><td>${esc(recallIntervalDisplay(lastResult))}</td></tr>
         </tbody>

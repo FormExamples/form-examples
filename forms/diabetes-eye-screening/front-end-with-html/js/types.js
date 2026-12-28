@@ -99,7 +99,7 @@
  * @property {EyeGrade} leftEyeGrade
  * @property {'R0' | 'R1' | 'R2' | 'R3S' | 'R3A' | ''} worstRetinopathy
  * @property {'M0' | 'M1' | ''} worstMaculopathy
- * @property {boolean} anyUngradable
+ * @property {boolean | ''} anyUngradable
  * @property {Outcome} recallPathway
  * @property {6 | 12 | 24 | null} recallIntervalMonths
  * @property {Referral} referral

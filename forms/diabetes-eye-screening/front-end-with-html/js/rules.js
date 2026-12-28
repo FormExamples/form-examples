@@ -17,9 +17,10 @@
  * @typedef {import('./types.js').Referral} Referral
  *
  * @typedef {Object} WorstEyeContext
- * @property {'R0' | 'R1' | 'R2' | 'R3S' | 'R3A'} worstRetinopathy
- * @property {'M0' | 'M1'} worstMaculopathy
- * @property {boolean} anyUngradable
+ * @property {'R0' | 'R1' | 'R2' | 'R3S' | 'R3A' | ''} worstRetinopathy
+ * @property {'M0' | 'M1' | ''} worstMaculopathy
+ * @property {boolean | ''} anyUngradable
+ * @property {boolean} gradingComplete
  * @property {boolean} lowRiskEligible
  *
  * @typedef {Object} ClassificationRule
@@ -46,12 +47,16 @@ const RETINOPATHY_SEVERITY = {
 };
 
 /**
- * Whether one eye is graded: it has an R and an M grade, or it is marked
- * ungradable.
+ * A recorded U marker is required even when both grades are present.
  */
 function eyeComplete(eye) {
   if (eye.ungradable === 'yes') return true;
-  return eye.retinopathy !== '' && eye.maculopathy !== '';
+  return (
+    eye.ungradable === 'no' &&
+    typeof eye.retinopathy === 'string' &&
+    RETINOPATHY_SEVERITY[eye.retinopathy] >= 0 &&
+    (eye.maculopathy === 'M0' || eye.maculopathy === 'M1')
+  );
 }
 
 /** Whether both eyes are graded or marked ungradable. */
@@ -68,10 +73,10 @@ function gradingComplete(d) {
  */
 function worstRetinopathy(d) {
   const grades = [];
-  if (d.rightEye.ungradable !== 'yes' && d.rightEye.retinopathy !== '') {
+  if (d.rightEye.ungradable !== 'yes' && typeof d.rightEye.retinopathy === 'string') {
     grades.push(d.rightEye.retinopathy);
   }
-  if (d.leftEye.ungradable !== 'yes' && d.leftEye.retinopathy !== '') {
+  if (d.leftEye.ungradable !== 'yes' && typeof d.leftEye.retinopathy === 'string') {
     grades.push(d.leftEye.retinopathy);
   }
   let worst = '';
@@ -97,10 +102,12 @@ function worstMaculopathy(d) {
 /**
  * Whether either eye is marked ungradable (U = yes).
  * @param {ScreeningData} d
- * @returns {boolean}
+ * @returns {boolean | ''}
  */
 function anyUngradable(d) {
-  return d.rightEye.ungradable === 'yes' || d.leftEye.ungradable === 'yes';
+  if (d.rightEye.ungradable === 'yes' || d.leftEye.ungradable === 'yes') return true;
+  if (d.rightEye.ungradable === 'no' && d.leftEye.ungradable === 'no') return false;
+  return '';
 }
 
 /**
@@ -111,6 +118,7 @@ function anyUngradable(d) {
  */
 function lowRiskEligible(d) {
   return (
+    anyUngradable(d) === false &&
     d.rightEye.retinopathy === 'R0' &&
     d.leftEye.retinopathy === 'R0' &&
     worstMaculopathy(d) === 'M0' &&
@@ -172,7 +180,7 @@ const classificationRules = [
     intervalMonths: null,
     description:
       'An eye is ungradable and no referable disease routes to HES — re-screen or refer for slit-lamp biomicroscopy.',
-    evaluate: (ctx) => ctx.anyUngradable
+    evaluate: (ctx) => ctx.anyUngradable === true
   },
 
   // ─── 4. PRE-PROLIFERATIVE — 6-MONTH SURVEILLANCE ───────────────

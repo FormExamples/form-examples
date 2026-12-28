@@ -317,8 +317,8 @@
             "id": "F-INCOMPLETE-001",
             "category": "incomplete",
             "priority": "low",
-            "description": "An eye is missing an R or M grade and is not marked ungradable — a routine outcome is withheld until it is.",
-            "suggestedAction": "Complete the retinopathy and maculopathy grade for each eye, or mark it ungradable."
+            "description": "A missing ungradable marker or required grade prevents routine recall.",
+            "suggestedAction": "Record whether each eye is ungradable. Enter R and M grades for each gradable eye."
           }
         ]
       }

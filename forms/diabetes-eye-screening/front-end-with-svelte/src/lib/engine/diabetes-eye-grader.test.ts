@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { buildPdfDocument } from '../report/pdf-builder';
 import { calculateGrade } from './diabetes-eye-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import {
@@ -57,6 +58,8 @@ function createGraded(
   leftM: AssessmentData['leftEye']['maculopathy']
 ): AssessmentData {
   const d = createDefaultAssessment();
+  d.rightEye.ungradable = 'no';
+  d.leftEye.ungradable = 'no';
   d.rightEye.retinopathy = rightR;
   d.rightEye.maculopathy = rightM;
   d.leftEye.retinopathy = leftR;
@@ -152,6 +155,28 @@ describe('diabetes-eye-screening classification engine', () => {
     const r = calculateGrade(d);
     expect(r.recallPathway).toBe('routine-12-month');
     expect(r.recallIntervalMonths).toBe(12);
+  });
+
+  it.each([
+    ['', 'Incomplete'],
+    ['no', 'No'],
+    ['yes', 'Yes']
+  ] as const)('prints the ungradable marker %s as %s in the PDF', (marker, label) => {
+    const d = createGraded('R0', 'M0', 'R0', 'M0');
+    d.leftEye.ungradable = marker;
+    const pdf = buildPdfDocument(d, calculateGrade(d));
+    expect(pdf.content).toContainEqual(
+      expect.objectContaining({
+        table: expect.objectContaining({
+          body: expect.arrayContaining([
+            [
+              expect.objectContaining({ text: 'Any eye ungradable' }),
+              expect.objectContaining({ text: label })
+            ]
+          ])
+        })
+      })
+    );
   });
 
   it('is complete when both eyes carry an R and M grade', () => {

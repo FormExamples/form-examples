@@ -5,6 +5,47 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+const screening = 'diabetes-eye-screening';
+if (slugs.includes(screening)) {
+  test('eye screening needs an explicit ungradable marker before routine recall', async ({ page }) => {
+    const server = await serveDir(htmlDir(screening));
+    try {
+      const { personas } = JSON.parse(readFileSync(htmlDir(screening) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === 'low-risk-24-month');
+      Object.assign(state.context, { graderName: 'Example', gradedAt: '2026-01-15' });
+      state.identification.patientIdentifier = 'Example';
+      state.note.clinicalContext = 'Example';
+      state.rightEye.ungradable = '';
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      const marker = report.getByRole('row', { name: /Any eye ungradable/ }).locator('td');
+      await expect(page.locator('#progress-text')).toContainText('12 of 13');
+      await submit.click();
+      await expect(marker).toHaveText('Incomplete');
+      await expect(report).not.toContainText('24-month');
+      await page.check('#rightEye-ungradable-no');
+      await expect(page.locator('#progress-text')).toContainText('100%');
+      await submit.click();
+      await expect(marker).toHaveText('No');
+      await expect(report).toContainText('extended 24-monthly low-risk recall');
+      await page.selectOption('#rightEye-maculopathy', '');
+      await expect(page.locator('#progress-text')).toContainText('12 of 13');
+      await expect(marker).toHaveCount(0);
+      await page.check('#rightEye-ungradable-yes');
+      await expect(page.locator('#progress-text')).toContainText('100%');
+      await submit.click();
+      await expect(marker).toHaveText('Yes');
+      await expect(report).toContainText('slit-lamp');
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 const organDonation = 'organ-donation-assessment';
 if (slugs.includes(organDonation)) {
   test('organ matching requires a complete result and preserves provisional advice', async ({ page }) => {

@@ -68,7 +68,10 @@
             label: 'Worst-eye maculopathy',
             value: maculopathyLabel(result.worstMaculopathy) || noWorstGrade(result.status)
           },
-          { label: 'Any eye ungradable', value: result.anyUngradable ? 'Yes' : 'No' }
+          {
+            label: 'Any eye ungradable',
+            value: result.anyUngradable === '' ? 'Incomplete' : result.anyUngradable ? 'Yes' : 'No'
+          }
         ]
       : []
   );
@@ -142,8 +145,8 @@
         </p>
       {:else if result.status === 'incomplete'}
         <p class="text-sm text-base-content/80">
-          This record is <strong>incomplete</strong>: an eye is missing its R or M grade and is not
-          marked ungradable. The outcome is given when every eye has its grades.
+          This record is <strong>incomplete</strong>. Check the ungradable marker and required
+          grades for each eye.
         </p>
       {:else}
         <p class="text-sm text-base-content/80">

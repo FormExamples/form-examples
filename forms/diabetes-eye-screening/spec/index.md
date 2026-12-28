@@ -73,10 +73,10 @@ Pure function, no I/O. Retinopathy severity ranks `R0 < R1 < R2 < R3S < R3A`.
 
 ```
 worstRetinopathy = max-by-severity(rightEyeRetinopathy, leftEyeRetinopathy)   // ignore '' / ungradable
-worstMaculopathy = (rightEyeMaculopathy == 'M1' || leftEyeMaculopathy == 'M1') ? 'M1' : 'M0'
-gradingComplete  = each eye has an R and an M grade, or is marked ungradable
-anyUngradable    = rightEyeUngradable == 'yes' || leftEyeUngradable == 'yes'
-lowRiskEligible  = both eyes R0 && worstMaculopathy == 'M0' && previousScreenResult == 'r0m0'
+worstMaculopathy = M1 if either eye has M1, M0 if complete with an M0, otherwise ''
+gradingComplete  = each eye has U = yes, or U = no with both R and M grades
+anyUngradable    = true if either U = yes, false if both U = no, otherwise ''
+lowRiskEligible  = both eyes U = no && both eyes R0 && worstMaculopathy == 'M0' && previousScreenResult == 'r0m0'
 
 recallPathway =
   worstRetinopathy == 'R3A'                                   -> 'refer-hes-urgent'      (interval null)
@@ -91,7 +91,8 @@ recallPathway =
 referral = recallPathway in {refer-hes-urgent} -> 'hes-urgent'
          | recallPathway in {refer-hes}        -> 'hes-routine'
          | recallPathway in {refer-slit-lamp}  -> 'slit-lamp'
-         | otherwise                            -> 'none'
+         | not gradingComplete                   -> ''
+         | otherwise                             -> 'none'
 ```
 
 - Priority is by clinical urgency: urgent proliferative > referable
@@ -101,12 +102,16 @@ referral = recallPathway in {refer-hes-urgent} -> 'hes-urgent'
   `anyUngradable` routes to slit-lamp unless a referable grade in the other eye
   already routes to HES.
 - `P` (photocoagulation) is contextual and does not by itself change the pathway.
-- **Incomplete grading.** Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer. While an eye has no R or M
-  grade and is not marked ungradable, the routine 12- and 24-month outcomes, R0 and M0
+- **Incomplete grading.** Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer. While either U marker is unanswered or a
+  gradable eye lacks an R or M grade, the routine 12- and 24-month outcomes, R0 and M0
   are withheld (`''`, shown as "Incomplete"). A referral or surveillance pathway already
   reached is given at once and marked "at least" (`provisional`), except urgent referral,
   which is the highest. The referral for a provisional surveillance pathway is `''`,
   because the missing grade could still call for one.
+- Show an unanswered `anyUngradable` as “Incomplete” in both reports and PDF.
+  Test the six R, M and U answers independently from a complete 24-month example.
+  Preserve known abnormal grades while U is unanswered. Treat a missing,
+  null or unrecognized R, M or U value in an import as unanswered.
 - When both eyes are ungradable there is no worst grade (`''`).
 - The 24-month interval needs two consecutive R0/M0 screens, as in the
   [NHS Diabetic Eye Screening Programme](https://www.gov.uk/topic/population-screening-programmes/diabetic-eye).
@@ -126,8 +131,8 @@ Emitted independently of the pathway, each with a priority:
   slit-lamp biomicroscopy.
 - **Patient overdue** (medium) — `previousScreenDate` earlier than the
   recommended interval before `gradedAt`: recall interval exceeded.
-- **Incomplete grading** (low) — an eye's R or M grade missing and not marked
-  ungradable: complete the grade, or mark the eye ungradable.
+- **Incomplete grading** (low) — record U for each eye and enter R and M
+  for every eye marked U = no.
 - **Eligibility** (low) — `ageBand` below 12 or `diabetesType` not diabetic:
   outside programme eligibility.
 
@@ -145,7 +150,7 @@ and time fields default to `null`.
   leftEyeGrade: EyeGrade;
   worstRetinopathy: 'R0' | 'R1' | 'R2' | 'R3S' | 'R3A' | '';
   worstMaculopathy: 'M0' | 'M1' | '';
-  anyUngradable: boolean;
+  anyUngradable: boolean | '';
   recallPathway:
     | 'refer-hes-urgent' | 'refer-hes' | 'refer-slit-lamp'
     | 'surveillance-6-month' | 'routine-12-month' | 'routine-24-month' | '';
@@ -183,6 +188,8 @@ Generated artefacts are never hand-edited; re-run the generators in
   every R grade (R0/R1/R2/R3A/R3S), both M grades, the ungradable and
   photocoagulation markers, worst-eye selection across mismatched eyes, and each
   recall / referral pathway.
+- HTML progress counts U for each eye. Only U = yes makes the R and M
+  answers optional for that eye.
 - The HTML front-ends conform to the Lily HTML headless contract
   ([`forms/AGENTS-front-end-html.md`](../../AGENTS-front-end-html.md)).
 - The SvelteKit front-ends conform to the Lily Svelte headless contract
