@@ -18,6 +18,9 @@ for them.
 
 ### Fixed
 
+- Withhold routine eye-screening recall when either ungradable marker is
+  unanswered. Show the incomplete result in HTML, Svelte and PDF.
+
 - Withhold a reassuring donor grade when a required date is invalid or
   recipient matching has started and compatibility results are incomplete.
   Preserve provisional advice alongside an assessor override. Remove the
@@ -33,7 +36,7 @@ for them.
 
 ### Added
 
-- Check 106 individual missing answers in three forms on both stacks and
+- Check 140 individual missing answers in five forms on both stacks and
   include Node command headers in the generated tool reference.
 - Check report invalidation in the HTML browser suite and assert flag IDs
   and priorities in both engines for five assessments.

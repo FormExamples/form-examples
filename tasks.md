@@ -168,9 +168,11 @@ history review also identified regressions in the changes from 23–24 December.
   require the incomplete output and flag on both stacks. Withhold suitability
   during a partial recipient match and reject invalid required donor dates.
   Keep the conditional and optional items under [clinical review](docs/clinical-review.md).
-- [ ] B10. Review the other 67 candidates from the single-answer audit.
-  Start with `prenatal-assessment`, `diabetes-eye-screening`,
-  `bowel-cancer-screening-with-faecal-immunochemical-test`,
+- [x] B10. Check 28 answers at 24 weeks in `prenatal-assessment` and all
+  six grade and ungradable answers in `diabetes-eye-screening`. Preserve the
+  prenatal timing rules and withhold routine recall when either marker is missing.
+- [ ] B10. Review the other 65 candidates from the single-answer audit.
+  Start with `bowel-cancer-screening-with-faecal-immunochemical-test`,
   `substance-abuse-assessment` and `paediatric-early-warning-score`.
   Add required fields to `etc/single-cleared-answers.json` per
   [the incomplete assessment spec](spec/incomplete-assessment/index.md).
@@ -181,8 +183,10 @@ history review also identified regressions in the changes from 23–24 December.
 - [x] B14. Reach 99.8% on both engines of `blood-donation-assessment`
   and `organ-donation-assessment`. Pin rule IDs, flag priorities and
   the effect of missing or pending answers on each risk category.
+- [x] B14. Reach 100% on both prenatal engines and 99.5% on both
+  diabetes eye screening engines. Check rule weights and referral priorities.
 - [ ] B14. Raise scoring-engine line coverage towards 99% on both stacks
-  for the remaining 331 forms. See S3 for the first five improvements.
+  for the remaining 329 forms. See S3 for the first five improvements.
 - [ ] B15. Maintainer settings: protect `main` and enable secret scanning and
   push protection (see A5), and restore DNS/TLS connectivity for
   `https://formexamples.com` (see A20).
