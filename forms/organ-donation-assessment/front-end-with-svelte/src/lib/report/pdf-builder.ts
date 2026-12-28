@@ -1,7 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  eligibilityLabel,
   eligibilityDisplay,
   riskLevelDisplay,
   donorTypeLabel,
@@ -53,7 +52,7 @@ export function buildPdfDocument(
       ...(result.eligibility !== result.suggestedEligibility
         ? [
             {
-              text: `Engine-suggested eligibility: ${eligibilityLabel(result.suggestedEligibility)} (assessor decision shown above).`,
+              text: `Engine-suggested eligibility: ${eligibilityDisplay(result, true)} (assessor decision shown above).`,
               fontSize: 9,
               alignment: 'center' as const,
               color: '#6b7280',

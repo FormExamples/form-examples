@@ -416,13 +416,15 @@ function bmiCategory(bmi) {
 function calculateAge(dob) {
   if (!dob) return null;
   const birth = new Date(dob);
-  if (isNaN(birth.getTime())) return null;
   const today = new Date();
-  let age = today.getFullYear() - birth.getFullYear();
-  const m = today.getMonth() - birth.getMonth();
-  if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
-    age--;
-  }
+  if (
+    !Number.isFinite(birth.getTime()) ||
+    birth.toISOString().slice(0, 10) !== dob ||
+    birth > today
+  ) return null;
+  let age = today.getUTCFullYear() - birth.getUTCFullYear();
+  const month = today.getUTCMonth() - birth.getUTCMonth();
+  if (month < 0 || (month === 0 && today.getUTCDate() < birth.getUTCDate())) age--;
   return age;
 }
 
@@ -437,8 +439,9 @@ function eligibilityLabel(eligibility) {
 }
 
 /** Eligibility for display; "At best" while an unanswered question could lower it. */
-function eligibilityDisplay(result) {
-  const { eligibility, suggestedEligibility, provisional } = result;
+function eligibilityDisplay(result, showSuggestion = false) {
+  const { suggestedEligibility, provisional } = result;
+  const eligibility = showSuggestion ? suggestedEligibility : result.eligibility;
   const atBest = provisional && eligibility === suggestedEligibility;
   return `${atBest ? 'At best ' : ''}${eligibilityLabel(eligibility)}`;
 }

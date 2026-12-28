@@ -13,8 +13,8 @@ file only records changes scoped to the **Blood Donation Assessment** form.
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
+- Check individual missing answers, scoring rules and flag priorities in
+  both engines.
 
 ### Changed
 - _Pending — record schema migrations, scoring-engine behaviour changes,
@@ -27,8 +27,7 @@ file only records changes scoped to the **Blood Donation Assessment** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Withhold eligibility for invalid birth and required donation dates.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

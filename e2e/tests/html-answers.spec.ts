@@ -5,6 +5,39 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+const organDonation = 'organ-donation-assessment';
+if (slugs.includes(organDonation)) {
+  test('organ matching requires a complete result and preserves provisional advice', async ({ page }) => {
+    const server = await serveDir(htmlDir(organDonation));
+    try {
+      const { personas } = JSON.parse(readFileSync(htmlDir(organDonation) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === 'suitable-low-risk');
+      Object.assign(state.demographics, { givenName: 'Example', familyName: 'Donor' });
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      const badges = report.locator('.summary-badge');
+      await submit.click();
+      await expect(badges).toHaveText(['Suitable', 'Low Risk']);
+      await page.selectOption('#immunologicalAssessment-aboCompatibility', '');
+      await expect(badges).toHaveCount(0);
+      await submit.click();
+      await expect(badges).toHaveText(['Incomplete', 'Incomplete']);
+      await expect(report).toContainText('Not yet answered: ABO compatibility');
+      await page.fill('#organFunction-egfr', '59');
+      await page.selectOption('#eligibilityAllocation-eligibilityDecision', 'suitable');
+      await submit.click();
+      await expect(badges).toHaveText(['Suitable', 'At least High Risk']);
+      await expect(report).toContainText('Engine-suggested eligibility: At best Conditionally Suitable');
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 const newborn = 'newborn-and-infant-physical-examination';
 if (slugs.includes(newborn)) {
   test('newborn screening clears the old outcome before resubmission even if storage fails', async ({ page }) => {

@@ -4,7 +4,6 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    eligibilityLabel,
     eligibilityColor,
     eligibilityDisplay,
     riskLevelDisplay,
@@ -89,8 +88,7 @@
       </div>
       {#if result.eligibility !== result.suggestedEligibility}
         <div class="mt-3 text-sm">
-          Engine-suggested eligibility: {eligibilityLabel(result.suggestedEligibility)} (assessor decision
-          shown above).
+          Engine-suggested eligibility: {eligibilityDisplay(result, true)} (assessor decision shown above).
         </div>
       {/if}
       <div class="mt-2 text-sm">

@@ -2,6 +2,9 @@
 
 ## Completed
 
+- [x] Check missing answers, rules and flags on both stacks.
+- [x] Withhold eligibility for invalid birth and required donation dates.
+
 - [x] Create project documentation (index.md, AGENTS.md, plan.md, tasks.md)
 
 ## Pending

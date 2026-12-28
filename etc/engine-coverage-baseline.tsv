@@ -35,7 +35,7 @@ biopsy-test-result	98.0	98.1
 birth-control-assessment	85.3	85.7
 blood-cross-match-test-request	75.0	82.1
 blood-cross-match-test-result	74.6	77.0
-blood-donation-assessment	61.4	56.9
+blood-donation-assessment	99.8	99.8
 blood-test-request	72.4	83.4
 blood-test-result	99.7	99.7
 body-mass-index-and-body-surface-area-calculator	92.3	93.2
@@ -226,7 +226,7 @@ neurology-assessment	88.7	91.9
 neurology-waiting-list-card	67.4	75.4
 neuropsychiatry-waiting-list-card	67.4	75.4
 neurosurgery-waiting-list-card	67.4	75.4
-newborn-and-infant-physical-examination	81.0	87.9
+newborn-and-infant-physical-examination	85.2	88.0
 newborn-blood-spot-screening	76.2	85.1
 nuclear-medicine-test-request	79.4	88.5
 nuclear-medicine-test-result	73.3	74.8
@@ -243,7 +243,7 @@ oncology-waiting-list-card	67.4	75.4
 ophthalmology-assessment	76.0	76.3
 ophthalmology-waiting-list-card	67.4	75.4
 oral-and-maxillofacial-surgery-waiting-list-card	67.4	75.4
-organ-donation-assessment	62.7	62.4
+organ-donation-assessment	99.8	99.8
 orthopaedics-waiting-list-card	67.4	75.4
 orthopedic-assessment	95.2	98.8
 otolaryngology-assessment	99.5	99.5

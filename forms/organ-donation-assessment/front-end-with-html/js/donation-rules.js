@@ -439,7 +439,7 @@ const donationRules = [
 
 /**
  * The answers a "suitable" or "low risk" conclusion needs and does not have.
- * A test that is still pending counts as unanswered. The surgical, matching,
+ * A test that is still pending counts as unanswered. The surgical,
  * psychological and legal questions apply only to a living donor.
  */
 function unansweredDonorItems(d) {
@@ -447,10 +447,10 @@ function unansweredDonorItems(d) {
   const id = d.infectiousDiseaseScreening;
   const missing = [];
   const need = (label, value) => {
-    if (value === '' || value === null || value === 'pending') missing.push(label);
+    if (value === '' || value === null || value === undefined || value === 'pending') missing.push(label);
   };
   need('donor type', d.donorTypeRegistration.donorType);
-  need('date of birth', d.demographics.dateOfBirth);
+  need('date of birth', calculateAge(d.demographics.dateOfBirth));
   need('malignancy', mh.hasMalignancy);
   need('CJD risk', mh.hasCjdRisk);
   need('uncontrolled sepsis', mh.hasUncontrolledSepsis);
@@ -470,15 +470,22 @@ function unansweredDonorItems(d) {
   need('syphilis', id.syphilisScreen);
   need('tuberculosis', id.tuberculosisScreen);
   need('recent infection', id.recentInfection);
-  if (d.donorTypeRegistration.donorType === 'living') {
-    const im = d.immunologicalAssessment;
+  const living = d.donorTypeRegistration.donorType === 'living';
+  const im = d.immunologicalAssessment;
+  // A donor-only assessment can precede matching. Zero PRA is a recorded result.
+  const matching = d.donorTypeRegistration.recipientName || im.recipientBloodGroup ||
+    im.hlaMatchLevel || im.pra != null || im.aboCompatibility || im.crossmatchResult ||
+    im.donorSpecificAntibodies;
+  if (living || matching) {
+    need('ABO compatibility', im.aboCompatibility);
+    need('crossmatch', im.crossmatchResult);
+    need('donor-specific antibodies', im.donorSpecificAntibodies);
+  }
+  if (living) {
     const su = d.surgicalAssessment;
     const ps = d.psychologicalAssessment;
     const el = d.ethicalLegalRequirements;
     need('BMI', d.demographics.bmi);
-    need('ABO compatibility', im.aboCompatibility);
-    need('crossmatch', im.crossmatchResult);
-    need('donor-specific antibodies', im.donorSpecificAntibodies);
     need('ASA grade', su.asaGrade);
     need('anaesthetic complications', su.anaestheticComplications);
     need('Mallampati score', su.mallampatiScore);

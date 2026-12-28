@@ -22,13 +22,16 @@ export function bmiCategory(bmi: number | null): string {
 export function calculateAge(dob: string): number | null {
   if (!dob) return null;
   const birth = new Date(dob);
-  if (isNaN(birth.getTime())) return null;
   const today = new Date();
-  let age = today.getFullYear() - birth.getFullYear();
-  const m = today.getMonth() - birth.getMonth();
-  if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
-    age--;
-  }
+  if (
+    !Number.isFinite(birth.getTime()) ||
+    birth.toISOString().slice(0, 10) !== dob ||
+    birth > today
+  )
+    return null;
+  let age = today.getUTCFullYear() - birth.getUTCFullYear();
+  const month = today.getUTCMonth() - birth.getUTCMonth();
+  if (month < 0 || (month === 0 && today.getUTCDate() < birth.getUTCDate())) age--;
   return age;
 }
 
@@ -59,13 +62,17 @@ export function eligibilityLabel(eligibility: Eligibility): string {
 }
 
 /** Eligibility for display; "At best" while an unanswered question could lower it. */
-export function eligibilityDisplay(result: {
-  eligibility: Eligibility;
-  suggestedEligibility: Eligibility;
-  provisional: boolean;
-}): string {
-  const atBest = result.provisional && result.eligibility === result.suggestedEligibility;
-  return `${atBest ? 'At best ' : ''}${eligibilityLabel(result.eligibility)}`;
+export function eligibilityDisplay(
+  result: {
+    eligibility: Eligibility;
+    suggestedEligibility: Eligibility;
+    provisional: boolean;
+  },
+  showSuggestion = false
+): string {
+  const eligibility = showSuggestion ? result.suggestedEligibility : result.eligibility;
+  const atBest = result.provisional && eligibility === result.suggestedEligibility;
+  return `${atBest ? 'At best ' : ''}${eligibilityLabel(eligibility)}`;
 }
 
 /** Eligibility colour class (Lily tokens). */

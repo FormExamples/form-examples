@@ -10,6 +10,8 @@ record the decision in that form's spec.
 
 | Form | Question |
 | --- | --- |
+| `organ-donation-assessment` | Review the [signals that recipient matching has started](../forms/organ-donation-assessment/spec/index.md) and the three compatibility fields required together. Which organ-specific measurements should be mandatory? Intended organs are currently free text. |
+| `blood-donation-assessment` | Review the [conditional questions](../forms/blood-donation-assessment/spec/index.md) and optional pressure, pulse and temperature readings. The example uses recorded sex to decide when to require pregnancy answers. Confirm the age boundary for a first-time donor, since it flags age 65 but defers above 65. |
 | `newborn-and-infant-physical-examination` | Review the [required observations](../forms/newborn-and-infant-physical-examination/spec/index.md) for the two screening windows. The example requires both hip risk answers, treats pulse oximetry as optional and leaves applicability pending for missing sex. Confirm how the form should handle a recorded indeterminate sex. |
 | `parkland-formula-for-burns` | Just before 8 hours the formula gives an unsafe rate: 3,200 mL with 6 minutes left is 32,000 mL/h. No published cap was found, so none was added. Should the rate be withheld near the end of the window? |
 | `hernia-diagnostic-evaluation` | A reducible femoral hernia can still grade "routine, watchful waiting". |

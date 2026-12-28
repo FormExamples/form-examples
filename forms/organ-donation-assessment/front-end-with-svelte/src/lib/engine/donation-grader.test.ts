@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { buildPdfDocument } from '../report/pdf-builder';
 import { gradeDonor } from './donation-grader';
 import { detectAdditionalFlags } from './flagged-issues';
 import { donationRules } from './donation-rules';
@@ -349,6 +350,19 @@ describe('unanswered questions', () => {
     expect(result.suggestedEligibility).toBe('');
     expect(result.riskLevel).toBe('');
     expect(result.additionalFlags.map((f) => f.id)).toEqual(['FLAG-INCOMPLETE-001']);
+  });
+
+  it('keeps an assessor override separate from the provisional suggestion in the PDF', () => {
+    const d = createIdealLivingDonor();
+    d.donorTypeRegistration.donorType = 'deceased';
+    d.immunologicalAssessment.crossmatchResult = 'pending';
+    d.organFunction.egfr = 59;
+    d.eligibilityAllocation.eligibilityDecision = 'suitable';
+    const result = gradeDonor(d);
+    const report = JSON.stringify(buildPdfDocument(d, result).content);
+    expect(report).toContain('Eligibility: Suitable');
+    expect(report).toContain('At least High Risk');
+    expect(report).toContain('Engine-suggested eligibility: At best Conditionally Suitable');
   });
 
   it('withholds "suitable" while a virology result is pending', () => {

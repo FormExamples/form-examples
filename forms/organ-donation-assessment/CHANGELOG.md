@@ -13,8 +13,8 @@ file only records changes scoped to the **Organ Donation Assessment** form.
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
+- Check individual missing answers, scoring rules and flag priorities in
+  both engines.
 
 ### Changed
 - _Pending — record schema migrations, scoring-engine behaviour changes,
@@ -27,8 +27,9 @@ file only records changes scoped to the **Organ Donation Assessment** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Withhold suitability for incomplete recipient matches and invalid birth
+  dates. Preserve provisional advice alongside assessor overrides. Describe
+  the rule-based grade and omit the uncalculated index from FHIR examples.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

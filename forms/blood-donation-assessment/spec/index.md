@@ -32,6 +32,13 @@ Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md
 - Until then "eligible" is withheld (`''`, shown as "Incomplete"). A permanent deferral is final. A temporary deferral is reported at once and marked provisional ("At least: …"), because an unanswered question could make it permanent.
 - `FLAG-INCOMPLETE-001` (low) counts the unanswered questions in each section.
 
+Check the required answers individually for a regular donor, including all
+three pregnancy answers when applicable. A missing optional measurement
+cannot count as an abnormal reading. Check the normal and out-of-range
+boundaries separately. Reject impossible dates and dates in the future for
+birth and for a required previous donation when assessing completeness.
+Use UTC calendar dates for both age and donation intervals.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

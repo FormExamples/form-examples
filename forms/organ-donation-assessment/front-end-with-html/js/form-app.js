@@ -1,6 +1,6 @@
 import { gradeDonor } from './donation-grader.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { bmiCategory, calculateBMI, donorTypeLabel, eligibilityClass, eligibilityDisplay, eligibilityLabel, emptyAssessment, gradeClass, gradeLabel, riskLevelClass, riskLevelDisplay } from './types.js';
+import { bmiCategory, calculateBMI, donorTypeLabel, eligibilityClass, eligibilityDisplay, emptyAssessment, gradeClass, gradeLabel, riskLevelClass, riskLevelDisplay } from './types.js';
 
 // Organ Donation Assessment - donor wizard (vanilla JS, no build).
 //
@@ -1568,7 +1568,7 @@ function renderReport() {
 
   const suggestedNote =
     eligibility !== suggestedEligibility
-      ? `<p class="muted">Engine-suggested eligibility: <strong>${esc(eligibilityLabel(suggestedEligibility))}</strong> (assessor decision is shown above).</p>`
+      ? `<p class="muted">Engine-suggested eligibility: <strong>${esc(eligibilityDisplay(lastResult, true))}</strong> (assessor decision is shown above).</p>`
       : '';
 
   out.innerHTML = `

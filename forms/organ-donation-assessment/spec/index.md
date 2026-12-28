@@ -6,7 +6,7 @@ Slug: `organ-donation-assessment`
 
 ## 1. Purpose
 
-Organ donation assessment evaluates potential organ donors (living and deceased). Assesses medical suitability, organ function, immunological compatibility, and ethical/consent requirements. Uses donor risk index and organ-specific suitability scoring.
+This example applies its own rules to medical history, organ function, compatibility and consent to classify potential living and deceased donors.
 
 Full design description: [`index.md`](../index.md).
 
@@ -28,17 +28,32 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - High: marginal organ function, significant comorbidities
   - Critical: contraindicated, absolute exclusion criteria present
 
+The nullable SQL field `donor_risk_index` can store an externally supplied
+value. The example engines leave it unset. Omit it from the generated FHIR
+ClinicalImpression and example bundle. Describe the rule-based grade in
+the wizard, dashboard and generated API documentation.
+
 ### Unanswered questions
 
-"Suitable" and "Low" say that a donor was checked, so they need every answer the
-rules read (see [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)):
-donor type, date of birth, the nine medical-history questions, severe organ failure,
+Under the [incomplete assessment rules](../../../spec/incomplete-assessment/index.md),
+"Suitable" and "Low" require donor type, date of birth, the nine medical-history
+questions, severe organ failure,
 eGFR, and the HIV, HBsAg, anti-HBc, hepatitis C, HTLV, syphilis, tuberculosis and
 recent-infection results. A living donor also needs BMI, ABO, crossmatch and antibody
 results, ASA grade, Mallampati score, anaesthetic history, and the capacity, coercion,
-willingness, ambivalence, understanding, consent and Human Tissue Act answers. A test
-that is `pending` counts as unanswered. The other organ measurements (ALT, HbA1c,
-ejection fraction, PaO2/FiO2) are needed only for some organs, so they are not required.
+willingness, ambivalence, understanding, consent and Human Tissue Act answers.
+A missing, blank or `pending` required answer counts as unanswered.
+
+For a deceased donor, an assessment
+without a recipient match can be graded on the donor alone. Once recipient
+matching has begun, require all three compatibility answers (ABO compatibility,
+crossmatch and donor-specific antibodies). Treat a recipient name or blood
+group, HLA match level, PRA including zero, or any of those three answers as
+evidence that matching has begun. A donor blood group alone does not establish
+a match. This is a conservative completeness rule for this example, subject to
+[clinical review](../../../docs/clinical-review.md). The example checks ALT,
+HbA1c, ejection fraction, echocardiogram and PaO2/FiO2 when recorded. It
+does not infer which measurements apply from the free-text organ list.
 
 - While an answer is missing, "Suitable" and "Low" are withheld: `suggestedEligibility`
   and `riskLevel` are `''`, shown as "Incomplete".
@@ -46,7 +61,14 @@ ejection fraction, PaO2/FiO2) are needed only for some organs, so they are not r
   Suitable" and "At least High Risk". "Unsuitable" and "Critical" cannot get worse, so
   they are not provisional.
 - An assessor's own recorded decision is still shown as the eligibility.
+  A differing engine suggestion retains its provisional qualifier in the
+  HTML, Svelte and PDF reports.
 - `FLAG-INCOMPLETE-001` (medium) names the unanswered questions.
+
+Check each required field independently in complete living and deceased
+donor examples. Keep all referral and risk findings when another answer
+is missing. Treat invalid or future dates of birth as unanswered.
+Use UTC calendar dates for age comparisons on both stacks.
 
 ## 4. Inputs and outputs
 

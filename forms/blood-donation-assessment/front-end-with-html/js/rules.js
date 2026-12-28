@@ -83,9 +83,8 @@ const dsgRules = [
     description: 'Whole-blood donations must be at least 12 weeks apart (men) / 16 weeks (women).',
     evaluate: (d) => {
       const last = d.donorDemographics.lastDonationDate;
-      if (!last) return null;
+      if (!validDonationDate(last)) return null;
       const lastDate = new Date(last);
-      if (isNaN(lastDate.getTime())) return null;
       const daysSince = Math.floor((Date.now() - lastDate.getTime()) / 86400000);
       const sex = d.donorDemographics.sex;
       const minDays = sex === 'female' ? 112 : 84;
@@ -688,6 +687,12 @@ const SCREENING_ANSWERS = [
 
 const PREGNANCY_FIELDS = ['currentlyPregnant', 'pregnancyPastSixMonths', 'breastfeeding'];
 
+function validDonationDate(value) {
+  if (!value) return false;
+  const date = new Date(value);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value && date.getTime() <= Date.now();
+}
+
 /** Sections with unanswered screening questions, each with its count: "Medical History (3)". */
 function missingScreeningAnswers(d) {
   const missing = [];
@@ -695,13 +700,14 @@ function missingScreeningAnswers(d) {
     const answers = d[section];
     const count = fields.filter((field) => {
       if (d.donorDemographics.sex === 'male' && PREGNANCY_FIELDS.includes(field)) return false;
+      if (field === 'dateOfBirth') return calculateAgeYears(d.donorDemographics.dateOfBirth) === null;
       return answers[field] === '' || answers[field] === null || answers[field] === undefined;
     }).length;
     // Only a regular donor's last donation is recent enough to matter.
     const interval =
       section === 'donorDemographics' &&
       d.donorDemographics.donorType === 'regular' &&
-      !d.donorDemographics.lastDonationDate
+      !validDonationDate(d.donorDemographics.lastDonationDate)
         ? 1
         : 0;
     if (count + interval > 0) missing.push(`${label} (${count + interval})`);

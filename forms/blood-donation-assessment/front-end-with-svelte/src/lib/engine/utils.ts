@@ -4,14 +4,17 @@ import type { AssessmentData, EligibilityStatus } from './types';
 export function calculateAgeYears(dateOfBirth: string): number | null {
   if (!dateOfBirth) return null;
   const dob = new Date(dateOfBirth);
-  if (isNaN(dob.getTime())) return null;
-  const now = new Date();
-  let years = now.getFullYear() - dob.getFullYear();
-  const m = now.getMonth() - dob.getMonth();
-  if (m < 0 || (m === 0 && now.getDate() < dob.getDate())) {
-    years--;
-  }
-  return years;
+  const today = new Date();
+  if (
+    !Number.isFinite(dob.getTime()) ||
+    dob.toISOString().slice(0, 10) !== dateOfBirth ||
+    dob > today
+  )
+    return null;
+  let age = today.getUTCFullYear() - dob.getUTCFullYear();
+  const month = today.getUTCMonth() - dob.getUTCMonth();
+  if (month < 0 || (month === 0 && today.getUTCDate() < dob.getUTCDate())) age--;
+  return age;
 }
 
 /** Friendly label for an eligibility status. */
