@@ -14,6 +14,18 @@ golden rule) — read those for exact flags and the full picture; this skill is
 a condensed map of where things live and how the pieces fit together, not a
 replacement for them.
 
+## Repository map
+
+Use `bin/forms-as-kebab-case` for the current inventory and `forms.tsv` for
+name conversions. For a single form, consult
+`forms/<slug>/skills/<slug>-maintainer-skill/SKILL.md`. Both root skills are
+handwritten. Regenerate per-form skills with `bin/generate-form-skills.py`.
+Run `bin/generate-forms-tsv.py` after adding or renaming forms and
+`bin/generate-tools-doc.py` after changing tool headers. CI checks all three
+generators for drift in `.github/workflows/ci.yml`.
+
+Check `git status` before starting and stage only the paths you changed.
+
 ## Golden rule: spec → code → regenerate → verify
 
 Never edit generated files by hand, and never change code before its spec.
@@ -25,7 +37,8 @@ The order is always:
    source for behavior).
 3. Regenerate every derived artefact from that source (see Generators,
    below) — never hand-edit XML, FHIR, protobuf, OpenAPI, the Axum setup
-   script, `CHANGELOG.md`, or `examples/`.
+   script or generated examples. Maintain the scaffolded changelog, persona
+   inputs and any `examples/engine-checks.cjs` assertions by hand.
 4. Run the relevant verify gate(s) before committing.
 
 ## Form directory layout
@@ -34,7 +47,7 @@ Each form lives in `forms/<slug>/`, scaffolded by `bin/create-form <slug>`:
 
 ```
 forms/<slug>/
-  index.md, README.md -> index.md, AGENTS.md, CLAUDE.md   # description + agent docs
+  index.md, README.md -> index.md, AGENTS.md   # description + agent docs
   spec/index.md (+ README.md symlink)                      # living domain spec
   plan.md, tasks.md, CHANGELOG.md, doc/
   sql/                        # PostgreSQL Liquibase migrations — source of truth
@@ -128,6 +141,12 @@ severity check it's supposed to mirror). Cross-check every fired flag in a
 persona's computed `expected` against its exact condition in `flags.js`
 before trusting it.
 
+Run `bin/test-engine-parity <slug>` and
+`bin/test-engine-coverage --check-baseline <slug>` alongside the persona
+checks. Review the browser fixtures in
+[verification](../docs/verification.md#browser-report-fixtures) when a
+persona or its visible report changes.
+
 ## Verify gates
 
 The full, current list lives in `AGENTS.md`'s Verify section — run the
@@ -148,4 +167,4 @@ inside each `back-end-with-axum/`.
   `updated_at` / `deleted_at`.
 - The whole form is one continuous single-page wizard — never multi-page.
 - Generated artefacts (XML, FHIR, protobuf, OpenAPI, Axum setup script,
-  `CHANGELOG.md`, `examples/`) are never hand-edited; regenerate instead.
+  generated examples) are regenerated from their sources.
