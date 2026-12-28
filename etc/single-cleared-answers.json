@@ -1,0 +1,77 @@
+{
+  "blood-donation-assessment": [
+    {
+      "persona": "eligible",
+      "set": { "donorDemographics": { "sex": "female" } },
+      "before": { "eligibilityStatus": "eligible" },
+      "after": { "eligibilityStatus": "" },
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "donorDemographics": ["dateOfBirth", "sex", "weight", "donorType", "lastDonationDate"],
+        "generalHealth": ["feelingWellToday", "adequateSleep", "adequateMealAndFluids", "feelingFaintOrUnwell"],
+        "medicalHistory": ["heartOrCirculatoryDisease", "cancer", "bleedingOrClottingDisorder", "diabetesOnInsulin", "epilepsyOrSeizures", "hivPositive", "hepatitisBOrC", "htlv", "cjdFamilyHistory", "receivedPituitaryHormone", "receivedDuraMaterGraft"],
+        "recentIllness": ["feverPastTwoWeeks", "infectionPastTwoWeeks", "antibioticsPastSevenDays", "dentalWorkPastWeek", "surgeryPastSixMonths", "covidPositivePastTwentyEightDays", "vaccinationPastFourWeeks"],
+        "travelHistory": ["malariaAreaPastTwelveMonths", "westNileVirusAreaPastTwentyEightDays", "ukResidence1980To1996Over12Months", "bloodTransfusionInUk"],
+        "lifestyleRisk": ["ivDrugUseEver", "sexWithIvDrugUser", "sexInExchangePastTwelveMonths", "sexWithNewPartnerPastThreeMonths", "multipleSexualPartnersPastThreeMonths", "tattooOrPiercingPastFourMonths", "acupuncturePastFourMonths", "bodyOrEarPiercingPastFourMonths", "incarceratedPastTwelveMonths"],
+        "pregnancyTransfusion": ["currentlyPregnant", "pregnancyPastSixMonths", "breastfeeding", "receivedTransfusionEver", "receivedTransplantEver"],
+        "vitalSigns": ["hemoglobin"],
+        "informedConsent": ["understoodInformation", "consentToDonate", "consentToTesting"]
+      }
+    }
+  ],
+  "organ-donation-assessment": [
+    {
+      "persona": "suitable-low-risk",
+      "before": { "eligibility": "suitable", "suggestedEligibility": "suitable", "riskLevel": "low" },
+      "after": { "eligibility": "", "suggestedEligibility": "", "riskLevel": "" },
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "donorTypeRegistration": ["donorType"],
+        "demographics": ["dateOfBirth"],
+        "medicalHistory": ["hasMalignancy", "hasCjdRisk", "hasUncontrolledSepsis", "hasActiveInfection", "hasAutoimmuneDisease", "hasDiabetes", "hasHypertension", "hasCardiovascularDisease", "ivDrugUseHistory"],
+        "organFunction": ["severeOrganFailure", "egfr"],
+        "infectiousDiseaseScreening": ["hivStatus", "hbsAg", "hbcAb", "hcvAb", "htlvStatus", "syphilisScreen", "tuberculosisScreen", "recentInfection"],
+        "immunologicalAssessment": ["aboCompatibility", "crossmatchResult", "donorSpecificAntibodies"]
+      }
+    },
+    {
+      "persona": "suitable-low-risk",
+      "set": {
+        "donorTypeRegistration": { "donorType": "living" },
+        "surgicalAssessment": { "asaGrade": "I", "mallampatiScore": "I" },
+        "psychologicalAssessment": { "mentalCapacityConfirmed": "yes", "understandsProcedure": "yes", "understandsRisks": "yes", "voluntaryDecision": "yes", "coercionConcerns": "no", "ambivalence": "no", "willingToProceed": "yes" },
+        "ethicalLegalRequirements": { "htaAct2004Compliant": "yes", "independentAssessorReview": "yes", "informedConsentGiven": "yes", "consentFormSigned": "yes", "financialRewardCheck": "yes" }
+      },
+      "before": { "eligibility": "suitable", "suggestedEligibility": "suitable", "riskLevel": "low" },
+      "after": { "eligibility": "", "suggestedEligibility": "", "riskLevel": "" },
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "demographics": ["bmi"],
+        "immunologicalAssessment": ["aboCompatibility", "crossmatchResult", "donorSpecificAntibodies"],
+        "surgicalAssessment": ["asaGrade", "anaestheticComplications", "mallampatiScore"],
+        "psychologicalAssessment": ["mentalCapacityConfirmed", "coercionConcerns", "willingToProceed", "ambivalence", "understandsProcedure", "understandsRisks"],
+        "ethicalLegalRequirements": ["htaAct2004Compliant", "independentAssessorReview", "informedConsentGiven", "consentFormSigned", "financialRewardCheck"]
+      }
+    }
+  ],
+  "newborn-and-infant-physical-examination": [
+    {
+      "persona": "satisfactory-complete",
+      "set": {
+        "identification": { "sex": "male" },
+        "testes": { "testisRight": "descended", "testisLeft": "descended" }
+      },
+      "before": { "overallOutcome": "satisfactory", "completeness": "complete", "completenessPercent": 100 },
+      "after": { "overallOutcome": "incomplete", "completeness": "incomplete", "completenessPercent": 75 },
+      "flag": "F-COMPONENT-NOT-EXAMINED-001",
+      "required": {
+        "identification": ["sex"],
+        "eyes": ["eyesRedReflexRight", "eyesRedReflexLeft", "eyesAppearance"],
+        "heart": ["heartMurmur", "femoralPulsesRight", "femoralPulsesLeft", "centralCyanosis"],
+        "riskFactors": ["breechPresentation", "familyHistoryHipProblems"],
+        "hips": ["barlowTest", "ortolaniTest", "hipAbduction"],
+        "testes": ["testisRight", "testisLeft"]
+      }
+    }
+  ]
+}

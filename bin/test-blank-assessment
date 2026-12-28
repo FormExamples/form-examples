@@ -6,7 +6,9 @@
  * engine and fails if any band, status or recommendation in the result says that
  * all is well: "normal", "low risk", "eligible", "no action" and so on. The Svelte
  * engine is covered through bin/test-engine-parity, which compares the two on the
- * blank form as well.
+ * blank form as well. For the reviewed cases in etc/single-cleared-answers.json
+ * also clear each required answer in turn and check both engines against the
+ * expected incomplete output and flag.
  *
  * A word can be right on a blank form ("routine" is the referral's default
  * priority, say). Those are in etc/blank-assessment-allowed.tsv: form, field,
@@ -76,6 +78,8 @@ async function main() {
     console.error('Expected distinct scored form names. See --help.');
     return 2;
   }
+  const clearedCases = require('../etc/single-cleared-answers.json');
+  let cleared = 0;
   const allowed = readAllowed();
   const used = new Set();
   const { log: write, warn, error } = console;
@@ -116,10 +120,23 @@ async function main() {
     });
     if (found.length) { bad++; write(`FAIL ${slug}: ${found.map(([f, v]) => `${f} = "${v}"`).join(', ')}`); } else if (verbose) write(`ok   ${slug}: ${JSON.stringify(result).slice(0, 160)}`);
   }
+  for (const [slug, cases] of Object.entries(clearedCases)) {
+    if (named.length && !named.includes(slug)) continue;
+    try {
+      if (!slugs.includes(slug)) throw new Error('form missing from inventory');
+      const count = await require('./lib/single-cleared-answers.cjs')(slug, cases);
+      if (verbose) write(`ok   ${slug}: ${count} single-answer checks on each engine`);
+      cleared += count;
+    } catch (e) {
+      bad++;
+      write(`FAIL ${slug}: ${e.message}`);
+    }
+  }
   if (!named.length) {
+    if (!cleared) { bad++; write('FAIL no single-answer cases checked'); }
     for (const key of allowed) if (!used.has(key)) { bad++; write(`FAIL ${key.split('\t').join(' ')}: no longer needed; take it off ${path.relative(ROOT, ALLOWED)}`); }
   }
-  write(`test-blank-assessment: ${graded} form(s) graded blank, ${bad} problem(s), ${skipped} skipped (no engine or blank state)`);
+  write(`test-blank-assessment: ${graded} form(s) graded blank, ${cleared} single answers cleared on each engine, ${bad} problem(s), ${skipped} skipped (no engine or blank state)`);
   return bad || !graded ? 1 : 0;
 }
 

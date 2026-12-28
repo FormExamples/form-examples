@@ -193,7 +193,7 @@ test('missing manifests, invalid worker counts and unmeasured selections fail', 
 });
 
 test('blank checks reject bad selections and a scored form whose engine cannot load', (t) => {
-  const dir = fixture(t, ['bin/test-blank-assessment', 'bin/lib/engineless.cjs']);
+  const dir = fixture(t, ['bin/test-blank-assessment', 'bin/lib/engineless.cjs', 'etc/single-cleared-answers.json']);
   fs.mkdirSync(path.join(dir, 'forms/probe/front-end-with-html'), { recursive: true });
   fs.writeFileSync(path.join(dir, 'bin/lib/engine-loader.js'), "exports.loadEngine = () => ({ error: 'broken engine' });");
   const run = (...args) => spawnSync(process.execPath, ['bin/test-blank-assessment', ...args], {cwd: dir, encoding: 'utf8'});
@@ -202,6 +202,33 @@ test('blank checks reject bad selections and a scored form whose engine cannot l
   assert.equal(broken.status, 1);
   assert.match(broken.stdout, /FAIL probe: broken engine/);
   assert.match(broken.stdout, /0 form\(s\) graded blank/);
+});
+
+test('organ donation examples omit an uncalculated numeric donor index', () => {
+  const form = path.join(root, 'forms/organ-donation-assessment');
+  const read = (name) => JSON.parse(fs.readFileSync(path.join(form, name), 'utf8'));
+  const grade = read('fhir/r5/grade.json');
+  const bundle = read('examples/fhir-bundle.json');
+  const entry = bundle.entry.find(({ resource }) => resource.id === grade.id);
+  assert.equal(grade.resourceType, 'ClinicalImpression');
+  assert.match(grade.summary, /Overall Risk Level/);
+  assert.doesNotMatch(grade.summary, /donor risk index/i);
+  assert.equal(entry.resource.summary, grade.summary);
+});
+
+test('one cleared answer must withhold the result and raise its flag on both stacks', async () => {
+  const check = require('./single-cleared-answers.cjs');
+  const slug = 'organ-donation-assessment';
+  const cases = require('../../etc/single-cleared-answers.json')[slug];
+  assert.equal(await check(slug, cases), 42);
+  const specimen = cases[0];
+  const reject = (changes, pattern) => assert.rejects(check(slug, [{ ...specimen, ...changes }]), pattern);
+  await reject({ persona: 'no-such-persona' }, /missing persona/);
+  await reject({ required: {} }, /empty single-answer case/);
+  await reject({ required: { medicalHistory: ['typo'] } }, /typo is unanswered/);
+  await reject({ required: { organFunction: ['alt'] } }, /organFunction.alt eligibility/);
+  await reject({ flag: 'missing-flag' }, /missing-flag/);
+  await reject({ set: { infectiousDiseaseScreening: { hivStatus: 'pending' } } }, /before clearing/);
 });
 
 test('the route gate checks missing crates and rejects auth-only and zero registrations', (t) => {

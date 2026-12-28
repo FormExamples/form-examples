@@ -28,5 +28,14 @@ scored forms returned their lowest or "normal" result when blank.
    unknown or repeated names and empty runs. Only the documented forms without
    scoring engines may be skipped during a full run. A missing or broken
    engine on a scored form fails the check.
+9. **Check one missing answer at a time.** For the reviewed cases in
+   [single-cleared-answers.json](../../etc/single-cleared-answers.json),
+   start with the named persona and any specified changes. Require the
+   expected reassuring output before clearing anything. Clear each listed
+   field on a fresh copy and check the specific output fields against
+   the form's incomplete values. A missing persona, path, output or case
+   is a failure. Keep optional and conditional fields explicit in the
+   domain specs and test them separately. No exceptions are allowed for
+   the required answers in these cases.
 
 `glasgow-coma-scale` is the reference implementation.
