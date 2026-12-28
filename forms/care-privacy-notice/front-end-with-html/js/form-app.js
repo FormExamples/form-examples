@@ -59,6 +59,7 @@ function loadState() {
 }
 
 function saveState(s) {
+  clearReport();
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
   } catch (e) {
@@ -93,6 +94,12 @@ try {
 let state = loadState();
 let lastResult = null;
 
+function clearReport() {
+  if (!lastResult) return;
+  lastResult = null;
+  document.getElementById('report').innerHTML = '<p class="empty-message">Submit the form to see the acknowledgement report.</p>';
+}
+
 // Uniform, minimal cross-module contract for the shared js/form-export.js and
 // js/form-import.js snippets (mirrors the existing window.__A11Y_DRAFT_KEY__
 // pattern above) -- keeps the actual export/import logic in one form-agnostic
@@ -109,12 +116,7 @@ window.__FORM_STATE__ = {
       state.acknowledgment.date = new Date().toISOString().slice(0, 10);
       saveState(state);
     }
-    lastResult = null;
-    const report = document.getElementById('report');
-    if (report) {
-      report.innerHTML =
-        '<p class="empty-message">Submit the form to see the acknowledgement report.</p>';
-    }
+    clearReport();
     renderErrorSummary([]);
     renderForm();
     renderNoticeInto();
@@ -649,12 +651,13 @@ function renderReport() {
 }
 
 function submitForm() {
+  clearReport();
   const errors = validateForm();
   if (errors.length > 0) return;
   const result = grade(state);
-  lastResult = { ...result, timestamp: new Date().toISOString() };
-  state.submittedAt = lastResult.timestamp;
+  state.submittedAt = new Date().toISOString();
   saveState(state);
+  lastResult = { ...result, timestamp: state.submittedAt };
   renderReport();
 }
 
@@ -664,12 +667,6 @@ function startOver() {
   state = createDefaultData();
   state.acknowledgment.date = new Date().toISOString().slice(0, 10);
   saveState(state);
-  lastResult = null;
-  const report = document.getElementById('report');
-  if (report) {
-    report.innerHTML =
-      '<p class="empty-message">Submit the form to see the acknowledgement report.</p>';
-  }
   renderErrorSummary([]);
   renderForm();
   renderNoticeInto();

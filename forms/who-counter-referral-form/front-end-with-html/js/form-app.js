@@ -49,6 +49,7 @@ function loadState() {
 }
 
 function saveState() {
+  clearReport();
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (e) {
@@ -71,6 +72,12 @@ function clearState() {
 let state = loadState();
 /** Last grading result rendered into the report region. */
 let lastResult = null;
+
+function clearReport() {
+  if (!lastResult) return;
+  lastResult = null;
+  document.getElementById('report').innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+}
 
 /** Resolve a "section.path.to.field" string against state. */
 function getAt(path) {
@@ -969,6 +976,7 @@ function renderReport() {
 }
 
 function submitForm() {
+  clearReport();
   // Per Lily flow, run validation and surface errors before generating
   // the report. We still render the report even when fields are missing
   // so the user sees the running tally.
@@ -990,9 +998,7 @@ function startOver() {
   if (!window.confirm('Clear all answers and start a fresh counter-referral form?')) return;
   clearState();
   state = emptyAssessment();
-  lastResult = null;
-  const out = document.getElementById('report');
-  if (out) out.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+  clearReport();
   renderErrorSummary([]);
   renderForm();
   updateProgress();

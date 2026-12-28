@@ -11,6 +11,7 @@ let data = createDefaultAssessment();
 const STORAGE_KEY = 'vaccinations-assessment.front-end-with-html.v1';
 
 function saveState() {
+  clearReport();
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   } catch (e) {
@@ -47,7 +48,15 @@ function mergeInto(target, src) {
 }
 
 // ─── Navigation ────────────────────────────────────────
+function clearReport() {
+  const report = document.getElementById('report');
+  if (report && !report.querySelector(':scope > .empty-message:only-child')) {
+    report.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+  }
+}
+
 window.submitForm = function () {
+  clearReport();
   collectAllFields();
   const { level, score, firedRules } = calculateVaccinationStatus(data);
   const additionalFlags = detectAdditionalFlags(data);

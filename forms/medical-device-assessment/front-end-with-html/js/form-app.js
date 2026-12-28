@@ -284,6 +284,7 @@ function onFieldEvent(e) {
   } else {
     return;
   }
+  if (document.getElementById('print-btn')) resetReport();
   saveState();
   refresh();
 }
@@ -381,6 +382,8 @@ function renderReport(r) {
 // Shows the outcome of saving to the back end under the report. A failure
 // never hides the report or clears the localStorage draft.
 function renderSaveStatus(kind, message) {
+  // A later edit may already have cleared the submitted report.
+  if (!document.querySelector('#report .report-actions')) return;
   let el = document.getElementById('save-status');
   if (!el) {
     el = document.createElement('div');
@@ -418,6 +421,7 @@ async function saveToBackend(result) {
 }
 
 async function submitForm() {
+  resetReport();
   const result = gradeDevice(state);
   const errors = validate(result);
   renderErrorSummary(errors);

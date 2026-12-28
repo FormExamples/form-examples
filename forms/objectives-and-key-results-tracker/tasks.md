@@ -1,5 +1,6 @@
 # OKR tracker — task list
 
+- [x] Clear stale results after edits and recalculate PDF and clipboard grades.
 - [x] Plan 1: Foundation — scaffold, SQL migrations, XML, FHIR, scoring engine
 - [x] Plan 2: HTML wizard
 - [x] Plan 3: SvelteKit wizard

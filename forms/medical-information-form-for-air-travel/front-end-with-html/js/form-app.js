@@ -71,6 +71,7 @@ function collectFormData() {
 
 
 function saveState(data) {
+  clearReport();
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   } catch (_) {
@@ -370,7 +371,15 @@ function onAnyChange() {
   updateProgress();
 }
 
+function clearReport() {
+  const report = document.getElementById('report');
+  if (report && !report.querySelector(':scope > .empty-message:only-child')) {
+    report.innerHTML = '<p class="empty-message">Submit the form to see the fitness-to-fly report.</p>';
+  }
+}
+
 function onSubmit() {
+  clearReport();
   const errors = validateForm();
   if (errors.length > 0) return;
   const data = collectFormData();

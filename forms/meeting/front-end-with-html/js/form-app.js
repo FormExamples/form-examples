@@ -498,22 +498,32 @@ document.addEventListener('click', (e) => {
 	const t = e.target;
 	if (t.matches('button.add-row')) {
 		addRow(t.dataset.target);
+		onEdit();
 	} else if (t.matches('button.remove')) {
 		removeRow(t.closest('tr'));
+		onEdit();
 	}
 });
 
-form.addEventListener('input', () => {
+function onEdit() {
+	clearReport();
 	updateSummaryCount();
 	scheduleSave();
 	updateStepStatuses();
-});
+}
 
-form.addEventListener('change', () => { updateStepStatuses(); });
+form.addEventListener('input', onEdit);
+form.addEventListener('change', onEdit);
+
+function clearReport() {
+	if (reportEl.hidden) return;
+	reportEl.hidden = true;
+	reportBodyEl.replaceChildren();
+}
 
 form.addEventListener('reset', () => {
-	reportEl.hidden = true;
-	reportBodyEl.innerHTML = '';
+	clearTimeout(saveTimer);
+	clearReport();
 	for (const id of ['agenda-table', 'participants-table', 'resources-table',
 	                  'actions-table', 'outputs-table', 'outcomes-table']) {
 		document.getElementById(id).tBodies[0].innerHTML = '';

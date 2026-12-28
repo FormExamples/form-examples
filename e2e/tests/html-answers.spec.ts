@@ -4,7 +4,36 @@ import { answerEverything, answers, faults, lostAnswers, nonsense, openAll, spil
 import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
-if (formSlugs().includes('apgar-score')) {
+const slugs = formSlugs();
+const newborn = 'newborn-and-infant-physical-examination';
+if (slugs.includes(newborn)) {
+  test('newborn screening clears the old outcome before resubmission even if storage fails', async ({ page }) => {
+    const server = await serveDir(htmlDir(newborn));
+    try {
+      const { personas } = JSON.parse(readFileSync(htmlDir(newborn) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === 'satisfactory-complete');
+      state.context.practitionerName = 'Example';
+      state.identification.babyIdentifier = 'Example';
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+        Storage.prototype.setItem = () => { throw new Error('storage unavailable'); };
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      await submit.click();
+      await expect(report.locator('.risk-banner-value')).toHaveText('Satisfactory');
+      await page.selectOption('#hips-barlowTest', 'positive');
+      await expect(report).toHaveText('Submit the form to see the report.');
+      await submit.click();
+      await expect(report.locator('.risk-banner-value')).toHaveText('Refer');
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
+if (slugs.includes('apgar-score')) {
   test('Apgar edits invalidate the submitted report and flags', async ({ page }) => {
     const server = await serveDir(htmlDir('apgar-score'));
     try {
@@ -58,7 +87,7 @@ const REFUSED: Record<string, RegExp> = {
   'medical-records-release-permission': /acknowledgement requires "Yes"/,
 };
 
-for (const slug of formSlugs()) {
+for (const slug of slugs) {
   test(`${slug} HTML keeps every answer`, async ({ page }) => {
     test.setTimeout(180_000);
     const errors: string[] = [];
@@ -85,6 +114,8 @@ for (const slug of formSlugs()) {
       // The scorecard has no submit button: its result is always on the page.
       if (await submit.count()) {
         const blank = await page.locator('main').innerText();
+        const prompt = page.locator('#report > .empty-message:only-child').filter({ hasText: /^\s*Submit / });
+        const inline = (await prompt.count()) === 1;
         await submit.click();
         await expect
           .poll(async () => (await page.locator('main').innerText()) !== blank, { message: 'submitting shows something' })
@@ -96,8 +127,107 @@ for (const slug of formSlugs()) {
         expect(errors, 'errors in the report').toEqual([]);
         expect.soft(await nonsense(page), 'nonsense in the report').toEqual([]);
         expect.soft(await faults(page), 'accessibility faults in the report').toEqual([]);
+        if (slug === 'medical-records-release-permission') {
+          for (const field of [
+            'patientRights-acknowledgedRightToRevoke',
+            'patientRights-acknowledgedDataProtection',
+            'signatureConsent-patientSignatureConfirmed',
+          ]) {
+            await page.check('#' + field + '-yes');
+          }
+          await submit.click();
+          await expect(page.locator('.error-summary:visible')).toHaveCount(0);
+          await expect(prompt).toHaveCount(0);
+          await page.check('#patientRights-acknowledgedDataProtection-no');
+          await expect(prompt).toBeVisible();
+          await submit.click();
+          await expect(page.locator('.error-summary:visible')).toContainText('Data protection acknowledgement');
+          await expect(prompt).toBeVisible();
+        } else if (inline) {
+          await expect(prompt).toHaveCount(0);
+          // Change one answer without blurring a text field. A stale report
+          // must disappear immediately, including its print and export buttons.
+          const edited = await page.locator('#form-sections').evaluate((root) => {
+            const controls = root.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+              'input:enabled:not([readonly]), textarea:enabled:not([readonly]), select:enabled',
+            );
+            for (const el of controls) {
+              if (!el.getClientRects().length) continue;
+              if (el instanceof HTMLSelectElement) {
+                const other = [...el.options].find((o) => !o.disabled && o.value !== el.value);
+                if (!other) continue;
+                el.value = other.value;
+                el.dispatchEvent(new Event('change', { bubbles: true }));
+              } else if (el instanceof HTMLInputElement && ['checkbox', 'radio'].includes(el.type)) {
+                if (el.type === 'radio' && el.checked) continue;
+                el.click();
+              } else {
+                if (!el.value || ['file', 'button', 'submit', 'reset', 'range', 'color'].includes(el.type)) continue;
+                el.value = '';
+                el.dispatchEvent(new Event('input', { bubbles: true }));
+              }
+              return true;
+            }
+            return false;
+          });
+          expect(edited, 'found a submitted answer to change').toBe(true);
+          await expect(prompt).toBeVisible();
+        }
       }
       expect(errors).toEqual([]);
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
+// These three reports use custom containers instead of the submission prompt.
+for (const slug of ['meeting', 'issue-tracker', 'objectives-and-key-results-tracker']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' clears its preview on edit', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      await page.route('https://cdn.jsdelivr.net/**', (route) => route.fulfill({ contentType: 'text/javascript', body: '' }));
+      await page.goto(server.url + '/index.html');
+      if (slug === 'objectives-and-key-results-tracker') {
+        // Capture the payloads locally without downloading a PDF or changing the clipboard.
+        await page.evaluate(() => {
+          Object.defineProperty(navigator, 'clipboard', { value: {
+            writeText: (text: string) => { document.body.dataset.clipboard = text; },
+          } });
+          Object.assign(window, { pdfMake: {
+            createPdf: (doc: unknown) => ({ download: () => { document.body.dataset.pdf = JSON.stringify(doc); } }),
+          } });
+        });
+        await page.click('#btn-compute');
+        await expect(page.locator('#result .rag-badge')).toHaveText('AMBER');
+        await page.fill('#s-progress', '1');
+        await expect(page.locator('#result .empty-message')).toBeVisible();
+        await page.click('#btn-pdf');
+        await page.click('#btn-copy-triage');
+        await expect(page.locator('body')).toHaveAttribute('data-pdf', /RAG: red/);
+        await expect(page.locator('body')).toHaveAttribute('data-clipboard', /RAG: RED/);
+        await page.click('#btn-compute');
+        await expect(page.locator('#result .rag-badge')).toHaveText('RED');
+        await page.click('#kr-add');
+        await expect(page.locator('#result .empty-message')).toBeVisible();
+      } else {
+        const submit = page.locator(slug === 'meeting' ? '#validate-button' : '#grade-button');
+        const report = page.locator('#report');
+        await submit.click();
+        await expect(report).toBeVisible();
+        await page.fill(slug === 'meeting' ? '#summary' : '#reporterName', 'Example');
+        await expect(report).toBeHidden();
+        await expect(page.locator('#report-body')).toBeEmpty();
+        if (slug === 'meeting') {
+          for (const selector of ['[data-target="agenda-table"]', '#agenda-table .remove']) {
+            await submit.click();
+            await expect(report).toBeVisible();
+            await page.locator(selector).last().click();
+            await expect(report).toBeHidden();
+          }
+        }
+      }
     } finally {
       await server.stop();
     }

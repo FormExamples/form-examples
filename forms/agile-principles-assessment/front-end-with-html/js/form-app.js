@@ -55,6 +55,7 @@ import { PRINCIPLES } from './principles.js';
   const STORAGE_KEY = 'agile-principles-assessment.front-end-with-html.v1';
 
   function saveState() {
+    clearReport();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
@@ -340,7 +341,15 @@ import { PRINCIPLES } from './principles.js';
     return m.toUpperCase().replace('-', ' ');
   }
 
+  function clearReport() {
+    const report = document.getElementById('report');
+    if (report && !report.querySelector(':scope > .empty-message:only-child')) {
+      report.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+    }
+  }
+
   function renderReport() {
+    clearReport();
     const result = calculateMaturity({
       responses: state.responses,
     });

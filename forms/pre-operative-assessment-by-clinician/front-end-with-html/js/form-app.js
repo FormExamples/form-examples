@@ -50,6 +50,7 @@ function loadState() {
 }
 
 function saveState(s) {
+  clearReport();
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
   } catch (e) {
@@ -85,6 +86,12 @@ let state = loadState();
 /** @type {ReturnType<typeof calculateASA> | null} */
 let lastResult = null;
 
+function clearReport() {
+  if (!lastResult) return;
+  lastResult = null;
+  document.getElementById('report').innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+}
+
 // Uniform, minimal cross-module contract for the shared js/form-export.js,
 // js/form-import.js, and js/restore-banner.js snippets (mirrors the existing
 // window.__A11Y_DRAFT_KEY__ pattern above) — keeps the actual export/import/
@@ -97,9 +104,6 @@ window.__FORM_STATE__ = {
   setState: (raw) => {
     state = mergeIntoDefaults(raw);
     saveState(state);
-    lastResult = null;
-    document.getElementById('report').innerHTML =
-      '<p class="empty-message">Submit the form to see the report.</p>';
     renderErrorSummary([]);
     renderForm();
     updateProgress();
@@ -2003,6 +2007,7 @@ function renderReport() {
 }
 
 function submitForm() {
+  clearReport();
   const errors = validateForm();
   if (errors.length > 0) return;
   recomputeDerived();
@@ -2018,9 +2023,7 @@ function startOver() {
   if (!confirm('Clear all answers and start a fresh assessment?')) return;
   clearState();
   state = emptyAssessment();
-  lastResult = null;
-  document.getElementById('report').innerHTML =
-    '<p class="empty-message">Submit the form to see the report.</p>';
+  clearReport();
   renderErrorSummary([]);
   renderForm();
   updateProgress();

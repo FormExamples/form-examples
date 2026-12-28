@@ -2,6 +2,7 @@
 
 ## Authored
 
+- [x] Clear the issue preview when details or rows change.
 - [x] Design spec in `index.md` derived from `seed.md`
 - [x] Agent instructions in `AGENTS.md`
 - [x] Implementation plan in `plan.md`

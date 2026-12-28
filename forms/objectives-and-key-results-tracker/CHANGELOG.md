@@ -27,8 +27,7 @@ file only records changes scoped to the **Objectives and Key Results tracker** f
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Clear stale results after edits and recalculate PDF and clipboard grades.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

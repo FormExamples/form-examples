@@ -1,5 +1,6 @@
 # Tasks: Meeting
 
+- [x] Clear the meeting preview when details or rows change.
 - [x] Scaffold form directory with `bin/create-form meeting`.
 - [x] Author seed in `seed.md`.
 - [x] Author `index.md` design specification.

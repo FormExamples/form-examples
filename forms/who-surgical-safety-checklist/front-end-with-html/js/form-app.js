@@ -47,6 +47,7 @@ function mergeIntoEmpty(parsed) {
 }
 
 function saveState() {
+  clearReport();
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (e) {
@@ -69,6 +70,12 @@ function clearState() {
 let state = loadState();
 /** Last grading result rendered into the report region. */
 let lastResult = null;
+
+function clearReport() {
+  if (!lastResult) return;
+  lastResult = null;
+  document.getElementById('report').innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+}
 
 function setField(section, field, value) {
   state[section][field] = value;
@@ -1344,6 +1351,7 @@ function renderReport() {
 }
 
 function submitForm() {
+  clearReport();
   const errors = validateForm();
   if (errors.length > 0) return;
 
@@ -1364,9 +1372,7 @@ function startOver() {
   if (!ok) return;
   clearState();
   state = emptyChecklist();
-  lastResult = null;
-  const out = document.getElementById('report');
-  if (out) out.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+  clearReport();
   renderErrorSummary([]);
   renderForm();
   updateProgress();

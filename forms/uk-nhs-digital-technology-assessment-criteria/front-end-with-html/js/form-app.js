@@ -50,6 +50,7 @@ function loadState() {
 }
 
 function saveState(s) {
+  clearReport();
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
   } catch (e) {
@@ -82,6 +83,12 @@ let state = loadState();
 /** @type {ReturnType<typeof calculateGrade> | null} */
 let lastResult = null;
 
+function clearReport() {
+  if (!lastResult) return;
+  lastResult = null;
+  document.getElementById('report').innerHTML = EMPTY_REPORT;
+}
+
 const EMPTY_REPORT = '<p class="empty-message">Submit the form to see the report.</p>';
 
 // Uniform, minimal cross-module contract for the shared js/form-export.js,
@@ -99,8 +106,7 @@ window.__FORM_STATE__ = {
 };
 
 function resetView() {
-  lastResult = null;
-  document.getElementById('report').innerHTML = EMPTY_REPORT;
+  clearReport();
   renderErrorSummary([]);
   renderForm();
   updateProgress();
@@ -720,6 +726,7 @@ function renderReport() {
 }
 
 function submitForm() {
+  clearReport();
   const errors = validateForm();
   renderErrorSummary(errors);
   if (errors.length > 0) return;

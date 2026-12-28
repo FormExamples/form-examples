@@ -33,6 +33,8 @@ See [`index.md`](../index.md) for the scoring instrument, ranges, and categories
 
 **Outputs.** A grading object emitted by the engine: scoring result (per the instrument named in §3), `firedRules[]`, `additionalFlags[]`, and a clinical / administrative report. Rendered as HTML in the browser, exported as PDF via the SvelteKit endpoint, and convertible to FHIR R5 Bundle, XML, JSON, CSV, or TSV.
 
+An edit, including adding or removing a key result, clears the HTML score and flags. PDF and clipboard exports compute their grade from the current answers.
+
 ## 5. Artefacts
 
 Required artefacts and their current status:

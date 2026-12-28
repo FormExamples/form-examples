@@ -156,6 +156,7 @@ import { emptyPrescription, snapQuarter } from './types.js';
   }
 
   function schedule() {
+    clearReport();
     if (rafHandle) cancelAnimationFrame(rafHandle);
     rafHandle = requestAnimationFrame(() => {
       saveState(state);
@@ -326,7 +327,15 @@ import { emptyPrescription, snapQuarter } from './types.js';
   // ------------------------------------------------------------------
   // Report
   // ------------------------------------------------------------------
+  function clearReport() {
+    const report = document.getElementById('report');
+    if (report && !report.querySelector(':scope > .empty-message:only-child')) {
+      report.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+    }
+  }
+
   function renderReport() {
+    clearReport();
     const r = classify(state);
     const effective = state.grade.overrideComplexity || r.complexity;
     const host = document.getElementById('report');

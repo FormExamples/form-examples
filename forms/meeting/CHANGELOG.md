@@ -27,8 +27,7 @@ file only records changes scoped to the **Meeting** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Clear the meeting preview when details or rows change.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

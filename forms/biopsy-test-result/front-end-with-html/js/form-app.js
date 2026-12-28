@@ -34,6 +34,7 @@ function loadState() {
 
 /** @param {import('./types.js').BiopsyResult} state */
 function saveState(state) {
+  clearReport();
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (e) {
@@ -58,6 +59,12 @@ let state = loadState();
 
 /** @type {import('./types.js').GradingResult | null} */
 let lastResult = null;
+
+function clearReport() {
+  if (!lastResult) return;
+  lastResult = null;
+  document.getElementById('report').innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+}
 
 const TOTAL_STEPS = 7;
 
@@ -783,6 +790,7 @@ function renderReport() {
 }
 
 function submitForm() {
+  clearReport();
   const errors = validateForm();
   if (errors.length > 0) return;
   lastResult = calculateGrade(state);
@@ -793,9 +801,7 @@ function startOver() {
   if (!confirm('Clear all answers and start a fresh report?')) return;
   clearState();
   state = emptyResult();
-  lastResult = null;
-  const rep = document.getElementById('report');
-  if (rep) rep.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+  clearReport();
   renderErrorSummary([]);
   renderForm();
   updateProgress();

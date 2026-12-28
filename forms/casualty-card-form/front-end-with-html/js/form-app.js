@@ -58,6 +58,7 @@ function deepMerge(target, source) {
 }
 
 function saveState(s) {
+  clearReport();
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
   } catch (e) {
@@ -79,6 +80,12 @@ function clearState() {
 
 let state = loadState();
 let lastResult = null;
+
+function clearReport() {
+  if (!lastResult) return;
+  lastResult = null;
+  document.getElementById('report').innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+}
 
 function setField(path, value) {
   setNestedValue(state, path, value);
@@ -1720,6 +1727,7 @@ function renderReport() {
 }
 
 function submitForm() {
+  clearReport();
   const errors = validateForm();
   if (errors.length > 0) return;
   recomputeDerived();
@@ -1737,9 +1745,7 @@ function startOver() {
   if (!confirm('Clear all answers and start a fresh casualty card?')) return;
   clearState();
   state = emptyCasualtyCard();
-  lastResult = null;
-  document.getElementById('report').innerHTML =
-    '<p class="empty-message">Submit the form to see the report.</p>';
+  clearReport();
   renderErrorSummary([]);
   renderForm();
   updateProgress();

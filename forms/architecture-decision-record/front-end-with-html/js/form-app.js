@@ -97,6 +97,7 @@
   }
 
   function saveToStorage() {
+    clearReport();
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     } catch (_) {
@@ -763,7 +764,15 @@
     return lines.join('\n');
   }
 
+  function clearReport() {
+    const report = document.getElementById('report');
+    if (report && !report.querySelector(':scope > .empty-message:only-child')) {
+      report.innerHTML = '<p class="empty-message">Submit the form to see the rendered Markdown ADR.</p>';
+    }
+  }
+
   function renderReport() {
+    clearReport();
     var errs = validateForm();
     if (errs.length > 0) return;
     var md = buildMarkdown();

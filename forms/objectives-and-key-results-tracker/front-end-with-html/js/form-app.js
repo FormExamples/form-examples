@@ -25,6 +25,11 @@ export const state = {
 const STORAGE_KEY = 'objectives-and-key-results-tracker.front-end-with-html.v1';
 
 function saveState() {
+  document.querySelector('#copy-status').textContent = '';
+  const result = document.querySelector('#result');
+  if (!result.querySelector('.empty-message')) {
+    result.innerHTML = '<p class="empty-message">Compute the score to see the report.</p>';
+  }
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (e) {
@@ -370,23 +375,22 @@ function wireCompute() {
     el.innerHTML = `<span class="rag-badge rag-${r.computedCompositeRag}">${r.computedCompositeRag.toUpperCase()}</span>
       <h3>Flags (${r.flags.length})</h3>
       <ul class="flag-list">${r.flags.map(f => `<li><b>${f.flagCode}</b> (${f.priority}): ${f.description}</li>`).join('')}</ul>`;
-    el.dataset.lastResult = JSON.stringify(r);
   });
 }
 
 function wirePdf() {
   document.querySelector('#btn-pdf').addEventListener('click', () => {
-    const last = JSON.parse(document.querySelector('#result').dataset.lastResult || '{}');
+    const grade = gradeObjective(buildAssessment());
     const doc = {
       content: [
         { text: 'OKR Tracker Report', style: 'header' },
         { text: state.objective.obj_title || '(no title)', style: 'subheader' },
         { text: `Level: ${state.cycle.level}  •  Cycle: ${state.cycle.cycleStartDate} → ${state.cycle.cycleEndDate}` },
-        { text: `RAG: ${last.computedCompositeRag ?? '(not computed)'}`, style: 'rag', color: last.computedCompositeRag === 'red' ? '#c0392b' : last.computedCompositeRag === 'amber' ? '#c47a00' : '#2c8a3a' },
+        { text: `RAG: ${grade.computedCompositeRag}`, style: 'rag', color: grade.computedCompositeRag === 'red' ? '#c0392b' : grade.computedCompositeRag === 'amber' ? '#c47a00' : '#2c8a3a' },
         { text: 'Key Results', style: 'subheader' },
         { ul: state.keyResults.map(k => `${k.position}. ${k.title} (${k.krType}) — ${k.currentValue}/${k.targetValue} ${k.unit}`) },
         { text: 'Flags', style: 'subheader' },
-        { ul: (last.flags ?? []).map(f => `[${f.priority}] ${f.flagCode}: ${f.description}`) },
+        { ul: grade.flags.map(f => `[${f.priority}] ${f.flagCode}: ${f.description}`) },
         { text: `Signed by ${state.signature.signed_by} on ${new Date().toISOString()}` },
       ],
       styles: { header: { fontSize: 18, bold: true, margin: [0, 0, 0, 10] }, subheader: { fontSize: 14, bold: true, margin: [0, 10, 0, 5] }, rag: { fontSize: 16, bold: true, margin: [0, 5, 0, 10] } },
@@ -397,17 +401,17 @@ function wirePdf() {
 
 function wireCopyTriage() {
   document.querySelector('#btn-copy-triage').addEventListener('click', async () => {
-    const last = JSON.parse(document.querySelector('#result').dataset.lastResult || '{}');
+    const grade = gradeObjective(buildAssessment());
     const lines = [
       `[OKR] ${state.objective.obj_title || '(no title)'}`,
       `Level: ${state.cycle.level}  Cycle: ${state.cycle.cycleStartDate} → ${state.cycle.cycleEndDate}`,
-      `RAG: ${(last.computedCompositeRag ?? 'not-computed').toUpperCase()}  Progress: ${state.scores.progressPercent}%  Conf: ${state.scores.confidenceDecile}/10`,
+      `RAG: ${grade.computedCompositeRag.toUpperCase()}  Progress: ${state.scores.progressPercent}%  Conf: ${state.scores.confidenceDecile}/10`,
       `KRs (${state.keyResults.length}):`,
       ...state.keyResults.map(k => `  ${k.position}. ${k.title} — ${k.currentValue}/${k.targetValue} ${k.unit}`),
-      `Flags: ${(last.flags ?? []).map(f => `${f.flagCode}(${f.priority})`).join(', ') || '(none)'}`,
+      `Flags: ${grade.flags.map(f => `${f.flagCode}(${f.priority})`).join(', ') || '(none)'}`,
     ];
     await navigator.clipboard.writeText(lines.join('\n'));
-    document.querySelector('#result').insertAdjacentHTML('beforeend', '<p><i>Copied to clipboard.</i></p>');
+    document.querySelector('#copy-status').textContent = 'Copied to clipboard.';
   });
 }
 

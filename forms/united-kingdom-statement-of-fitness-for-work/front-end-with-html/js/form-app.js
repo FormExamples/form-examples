@@ -33,6 +33,7 @@ import { ASSESSMENT_METHODS, DIAGNOSIS_CATEGORIES, PROFESSIONS, emptyFitNote } f
   }
 
   function persist() {
+    clearReport();
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
     updateProgress();
   }
@@ -374,7 +375,15 @@ import { ASSESSMENT_METHODS, DIAGNOSIS_CATEGORIES, PROFESSIONS, emptyFitNote } f
     persist();
   }
 
+  function clearReport() {
+    const report = document.getElementById('report');
+    if (report && !report.querySelector(':scope > .empty-message:only-child')) {
+      report.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+    }
+  }
+
   function renderReport() {
+    clearReport();
     const grade = gradeFitNote(state);
     const root = document.getElementById('report');
     root.innerHTML = '';

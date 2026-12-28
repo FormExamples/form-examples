@@ -49,6 +49,7 @@ function mergeIntoFresh(fresh, parsed) {
 }
 
 function saveState(state) {
+  clearReport();
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (e) {
@@ -70,6 +71,12 @@ function clearState() {
 
 let state = loadState();
 let lastResult = null;
+
+function clearReport() {
+  if (!lastResult) return;
+  lastResult = null;
+  document.getElementById('report').innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+}
 
 // ----------------------------------------------------------------------
 // Helpers
@@ -1233,6 +1240,7 @@ function renderReport() {
 }
 
 function submitForm() {
+  clearReport();
   const _errors = validateForm();
   if (_errors.length > 0) return;
   recomputeDerived();
@@ -1250,9 +1258,7 @@ function startOver() {
   if (!confirm('Clear all answers and start a fresh assessment?')) return;
   clearState();
   state = emptyAssessment();
-  lastResult = null;
-  const _rep = document.getElementById('report');
-  if (_rep) _rep.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+  clearReport();
   renderErrorSummary([]);
   renderForm();
   updateProgress();

@@ -79,6 +79,7 @@ function loadState() {
 
 /** @param {import('./types.js').AssessmentData} st */
 function saveState(st) {
+  clearReport();
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
   } catch (e) {
@@ -103,6 +104,12 @@ let state = loadState();
 
 /** @type {import('./types.js').GradingResult | null} */
 let lastResult = null;
+
+function clearReport() {
+  if (!lastResult) return;
+  lastResult = null;
+  document.getElementById('report').innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+}
 
 // ----------------------------------------------------------------------
 // Helpers
@@ -1428,6 +1435,7 @@ function renderReport() {
 }
 
 function submitForm() {
+  clearReport();
   const errs = validateForm();
   if (errs.length > 0) return;
   lastResult = {
@@ -1442,9 +1450,7 @@ function startOver() {
   if (!confirm('Clear all answers and start a fresh assessment?')) return;
   clearState();
   state = emptyAssessment();
-  lastResult = null;
-  const _rep = document.getElementById('report');
-  if (_rep) _rep.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+  clearReport();
   renderErrorSummary([]);
   renderForm();
   updateProgress();

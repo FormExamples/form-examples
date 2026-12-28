@@ -67,6 +67,7 @@ function loadState() {
 }
 
 function saveState() {
+  clearReport();
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (e) {
@@ -104,6 +105,12 @@ let state = loadState();
 /** @type {import('./types.js').ValidationResult | null} */
 let lastResult = null;
 
+function clearReport() {
+  if (!lastResult) return;
+  lastResult = null;
+  document.getElementById('report').innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+}
+
 // Uniform, minimal cross-module contract for the shared js/form-export.js and
 // js/form-import.js snippets (mirrors the existing window.__A11Y_DRAFT_KEY__
 // pattern above) -- keeps the actual export/import logic in one form-agnostic
@@ -115,9 +122,6 @@ window.__FORM_STATE__ = {
   setState: (raw) => {
     state = mergeIntoDefaults(raw);
     saveState(state);
-    lastResult = null;
-    const out = document.getElementById('report');
-    if (out) out.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
     renderErrorSummary([]);
     renderForm(true);
     updateProgress();
@@ -920,6 +924,7 @@ function renderReport() {
 }
 
 function submitForm() {
+  clearReport();
   validateFormUi();
   lastResult = validateMatB1(state);
   renderReport();
@@ -929,9 +934,7 @@ function startOver() {
   if (!confirm('Clear all answers and start a fresh MAT B1 form?')) return;
   clearState();
   state = emptyAssessment();
-  lastResult = null;
-  const out = document.getElementById('report');
-  if (out) out.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+  clearReport();
   renderErrorSummary([]);
   renderForm(true);
   updateProgress();

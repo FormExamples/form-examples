@@ -42,6 +42,7 @@ function loadState() {
 }
 
 function saveState(s) {
+  clearReport();
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
   } catch (e) {
@@ -64,6 +65,12 @@ function clearState() {
 let state = loadState();
 /** @type {ReturnType<typeof calculateOperationGrade> | null} */
 let lastResult = null;
+
+function clearReport() {
+  if (!lastResult) return;
+  lastResult = null;
+  document.getElementById('report').innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+}
 
 function setField(section, field, value) {
   state[section][field] = value;
@@ -1048,6 +1055,7 @@ function renderErrorSummary(errors) {
 // ----------------------------------------------------------------------
 
 function submitForm() {
+  clearReport();
   const errors = validateForm();
   if (errors.length > 0) return;
   const result = calculateOperationGrade(state);
@@ -1061,9 +1069,7 @@ function startOver() {
   if (!confirm('Clear all answers and start a fresh op note?')) return;
   clearState();
   state = emptyOperationNote();
-  lastResult = null;
-  const report = document.getElementById('report');
-  if (report) report.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+  clearReport();
   renderErrorSummary([]);
   renderForm();
   updateProgress();

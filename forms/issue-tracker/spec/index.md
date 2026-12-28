@@ -44,6 +44,8 @@ no harm, no effect or 0 % is an answer. The low-priority flag `F-INCOMPLETE-001`
 
 **Outputs.** A grading object emitted by the engine: scoring result (per the instrument named in §3), `firedRules[]`, `additionalFlags[]`, and a clinical / administrative report. Rendered as HTML in the browser, exported as PDF via the SvelteKit endpoint, and convertible to FHIR R5 Bundle, XML, JSON, CSV, or TSV.
 
+An edit hides the HTML issue report and clears its contents until the user grades the issue again.
+
 ## 5. Artefacts
 
 Required artefacts and their current status:

@@ -43,6 +43,7 @@ import { validationRules as rules } from './validation-rules.js';
 
   /** @param {import('./types.js').AssessmentData} state */
   function saveState(state) {
+    clearReport();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
@@ -67,6 +68,12 @@ import { validationRules as rules } from './validation-rules.js';
 
   /** @type {import('./types.js').GradingResult | null} */
   let lastResult = null;
+
+  function clearReport() {
+    if (!lastResult) return;
+    lastResult = null;
+    document.getElementById('report').innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+  }
 
   // ----------------------------------------------------------------------
   // Helpers
@@ -953,6 +960,7 @@ import { validationRules as rules } from './validation-rules.js';
   }
 
   function submitForm() {
+    clearReport();
     // Run UI-level validation (per-field errors + summary) but do not block
     // the report — the engine itself reports missing-fields in firedRules.
     validateForm();
@@ -972,11 +980,7 @@ import { validationRules as rules } from './validation-rules.js';
     if (!confirm('Clear all answers and start a fresh consent form?')) return;
     clearState();
     state = emptyAssessment();
-    lastResult = null;
-    const report = document.getElementById('report');
-    if (report) {
-      report.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
-    }
+    clearReport();
     renderErrorSummary([]);
     renderForm();
     updateProgress();

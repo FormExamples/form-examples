@@ -162,8 +162,8 @@ fleet's current conformance.
 - **Tailwind CSS 4** is the styling layer that attaches to the Lily class
   names in SvelteKit projects; dashboards use the **Lily DataGrid**
   (`@lilydesignsystem/svelte-data-grid`), styled by the Lily themes.
-- **LocalStorage autosave.** Drafts persist under the key
-  form-specific namespaced key. Svelte stores with multiple records include
+- **LocalStorage autosave.** Drafts persist under a form-specific
+  namespaced key. Svelte stores with multiple records include
   the record ID in the key. On load, start from fresh defaults for the
   selected record. Apply its seed or saved answers according to the form's
   precedence rules. Preserve bound section identities while replacing arrays.
@@ -241,6 +241,11 @@ can instead recompute its grade from the current answers. When a grade is
 absent, return to the draft and require a new submission.
 Inline reports must also clear stale results on edits to submitted answers
 and changes in repeated rows, even if a subsequent submission fails.
+On the first edit, discard both the cached result and the rendered report,
+including its print controls, without depending on successful draft storage.
+Restore the form's submission prompt. A successful resubmission replaces it
+with the new result. Continuously computed summaries can update in place.
+Check the first edit in the HTML browser suite.
 Browser tests check the multiplicity of repeated answers on reload, inspect
 saved records and verify submitted values and grades in representative reports.
 Verify visible results against pinned persona expectations and require
@@ -250,6 +255,11 @@ import round-trip and restore-banner suites. Reject invalid explicit test
 selections and worker counts. Report completed work, fail missing baseline
 measurements and propagate structural errors. Require a real domain route
 for each crate in the form inventory. Keep worker output bounded.
+Structural and tutorial checks must fail when temporary file creation or
+input extraction fails. A tutorial run must check at least one real path.
+CI and the local tool checks must fail if the Axum documentation scan
+fails or detects stale text. A failed or empty form inventory must also
+fail the local count check.
 
 System-level acceptance (see [`AGENTS.md`](AGENTS.md) `## Verify` for the
 authoritative, up-to-date gate list):
@@ -270,7 +280,7 @@ bin/generate-llms-txt.py --check      # per-form llms.txt drift detector
 bin/generate-spec.py --check          # per-form spec/ presence check (specs are hand-maintained)
 bin/generate-changelog-and-examples.py --check # CHANGELOG + examples/ drift detector
 bin/back-end-with-axum/generate-back-end-with-axum-setup.py --check # Axum setup-script drift detector
-bin/back-end-with-axum/generate-axum-agents.py --list-stale # back-end AGENTS.md staleness check
+bin/back-end-with-axum/generate-axum-agents.py --check # back-end AGENTS.md staleness check
 bin/generate-axum-deny-config.py --check # Axum deny.toml drift detector
 bin/generate-forms-tsv.py --check     # forms.tsv drift detector
 bin/generate-tools-doc.py --check     # docs/tools.md drift detector

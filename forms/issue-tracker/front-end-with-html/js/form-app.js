@@ -16,6 +16,7 @@ const errorSummary = document.getElementById('error-summary');
 const STORAGE_KEY = 'issue-tracker.front-end-with-html.v1';
 
 function saveState() {
+	clearReport();
 	try {
 		const out = {};
 		form.querySelectorAll('input, select, textarea').forEach((el) => {
@@ -225,9 +226,14 @@ gradeButton.addEventListener('click', () => {
 	}
 });
 
-form.addEventListener('reset', () => {
+function clearReport() {
+	if (reportEl.hidden) return;
 	reportEl.hidden = true;
-	reportBodyEl.innerHTML = '';
+	reportBodyEl.replaceChildren();
+}
+
+form.addEventListener('reset', () => {
+	clearReport();
 	if (errorSummary) {
 		errorSummary.hidden = true;
 		errorSummary.innerHTML = '';

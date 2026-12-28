@@ -59,6 +59,7 @@ function loadState() {
 }
 
 function saveState(s) {
+  clearReport();
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
   } catch (e) {
@@ -90,6 +91,12 @@ try {
 let state = loadState();
 /** @type {(ReturnType<typeof gradeFitNote> & { timestamp: string }) | null} */
 let lastResult = null;
+
+function clearReport() {
+  if (!lastResult) return;
+  lastResult = null;
+  document.getElementById('report').innerHTML = EMPTY_REPORT;
+}
 
 // Uniform, minimal cross-module contract for the shared js/form-export.js and
 // js/form-import.js snippets.
@@ -684,6 +691,7 @@ async function saveToBackend(result, snapshot) {
 }
 
 function submitForm() {
+  clearReport();
   const errors = validateForm();
   if (errors.length > 0) return;
   lastResult = { ...gradeFitNote(state), timestamp: new Date().toISOString() };
@@ -692,8 +700,7 @@ function submitForm() {
 }
 
 function resetView() {
-  lastResult = null;
-  document.getElementById('report').innerHTML = EMPTY_REPORT;
+  clearReport();
   renderErrorSummary([]);
   renderForm();
   updateProgress();

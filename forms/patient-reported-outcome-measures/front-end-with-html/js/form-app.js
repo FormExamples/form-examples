@@ -275,6 +275,7 @@ function loadDraft() {
 }
 
 function persistDraft() {
+  clearReport();
   const ls = safeLs();
   if (!ls) return '';
   const savedAt = new Date().toISOString();
@@ -941,7 +942,16 @@ function renderReport() {
   reportEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+function clearReport() {
+  lastReport = null;
+  const report = document.getElementById('report');
+  if (report && !report.querySelector(':scope > .empty-message:only-child')) {
+    report.innerHTML = '<p class="empty-message">Submit the form to see the report.</p>';
+  }
+}
+
 function submitForm() {
+  clearReport();
   const errors = validateForm();
   if (errors.length > 0) return;
   renderReport();
