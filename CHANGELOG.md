@@ -18,6 +18,10 @@ for them.
 
 ### Fixed
 
+- Treat negative fluid volumes (and negative weights or charting periods) as
+  unrecorded in `fluid-balance-chart`, remove unreachable `try/catch` in
+  `first-responder-assessment`, add 42 single-cleared-answer omission checks,
+  and cover both engines to >=99% on both stacks.
 - Require `testType`, `normalExamination` confirmation, valid IOP (`0-100 mmHg`),
   and `retinopathyGrade` before reporting a normal eye vision test result (and
   classify unilateral field defects and `background` retinopathy as abnormal

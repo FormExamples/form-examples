@@ -766,5 +766,31 @@
         "fallHistory": ["mostRecentFallInjurious", "recurrentFallsWithInjury"]
       }
     }
+  ],
+  "first-responder-assessment": [
+    {
+      "persona": "fit-for-duty-expert",
+      "before": {"overallFitness": "fit-for-duty", "overallRisk": "low"},
+      "after": {"overallFitness": "", "overallRisk": ""},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "physicalFitness": ["cardiovascularFitness", "muscularStrength", "manualHandlingCompetency", "patientCarryAbility", "flexibilityMobility", "balanceCoordination"],
+        "clinicalSkills": ["basicLifeSupport", "advancedLifeSupport", "airwayManagement", "patientAssessment", "traumaAssessment", "triageCompetency", "drugAdministration"],
+        "equipmentVehicle": ["defibrillatorCompetency", "monitorCompetency", "stretcherCompetency", "ambulanceDriving", "emergencyDriving", "equipmentCheckCompetency", "vehicleDailyInspection"],
+        "communicationSkills": ["patientCommunication", "handoverCompetency", "documentationCompetency", "safeguardingAwareness"],
+        "psychologicalReadiness": ["stressManagement", "decisionMakingUnderPressure", "emotionalRegulation", "ptsdScreening", "criticalIncidentExposure", "criticalIncidentDebriefed", "sleepQuality", "burnoutRisk"],
+        "occupationalHealth": ["visionTest", "hearingTest", "immunisationStatus", "substanceMisuseScreen", "musculoskeletalIssues", "sicknessAbsenceDays"],
+        "cpdTraining": ["mandatoryTrainingComplete", "cpdHoursLastYear", "cpdHoursRequired"]
+      }
+    }
+  ],
+  "fluid-balance-chart": [
+    {
+      "persona": "balanced",
+      "before": {"fluidStatus": "balanced"},
+      "after": {"fluidStatus": ""},
+      "flag": "F-INCOMPLETE-WEIGHT-001",
+      "required": {"patient": ["weightKg"]}
+    }
   ]
 }

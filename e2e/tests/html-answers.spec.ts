@@ -5,6 +5,55 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['first-responder-assessment', 'fluid-balance-chart']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const responder = slug === 'first-responder-assessment';
+      const name = responder ? 'fit-for-duty-expert' : 'balanced';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      if (!responder) {
+        await page.fill('#context-clinicianName', 'Sr Priya Patel');
+        await page.selectOption('#context-clinicianRole', 'nurse');
+        await page.fill('#context-patientIdentifier', 'PT-1042');
+      }
+      await submit.click();
+      if (responder) {
+        const fitness = report.locator('.badge-lg').nth(1);
+        await expect(fitness).toContainText('Fit for Duty');
+        await page.selectOption('#occupationalHealth-visionTest', '');
+        await submit.click();
+        await expect(fitness).toContainText('Incomplete');
+        await expect(report).toContainText('vision test');
+        await page.selectOption('#occupationalHealth-visionTest', 'fail');
+        await submit.click();
+        await expect(fitness).toContainText('Unfit');
+        await expect(report).toContainText('Failed vision test');
+      } else {
+        const status = report.locator('.risk-banner-value').first();
+        await expect(status).toHaveText('Balanced');
+        await page.fill('#patient-weightKg', '');
+        await submit.click();
+        await expect(status).toHaveText('Incomplete');
+        await expect(report).toContainText('weight is missing');
+        await page.fill('#patient-weightKg', '70');
+        await submit.click();
+        await expect(status).toHaveText('Balanced');
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['eye-vision-test-result', 'fall-risk-assessment']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
