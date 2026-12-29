@@ -603,5 +603,56 @@
       "flag": "F-INCOMPLETE-REPORT-001",
       "required": {"$": ["lvEjectionFractionPercent"]}
     }
+  ],
+  "employee-onboarding-checklist": [
+    {
+      "persona": "complete-low-risk",
+      "before": {"completionStatus": "complete", "overallRisk": "low"},
+      "after": {"completionStatus": "mostly-complete", "overallRisk": ""},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "preEmploymentChecks": ["dbsCheckStatus", "rightToWorkVerified", "referencesReceived", "referencesRequired", "referencesSatisfactory", "identityVerified"],
+        "occupationalHealth": ["ohClearanceReceived", "fitToWork", "immunisationStatus"],
+        "mandatoryTraining": ["fireSafetyCompleted", "manualHandlingCompleted", "infectionControlCompleted", "safeguardingAdultsCompleted", "safeguardingChildrenCompleted", "informationGovernanceCompleted", "basicLifeSupportCompleted", "equalityDiversityCompleted", "healthSafetyCompleted"],
+        "professionalRegistration": ["registrationRequired", "registrationVerified"],
+        "itSystemsAccess": ["emailAccountCreated", "networkLoginCreated", "clinicalSystemAccess"],
+        "uniformIDBadge": ["idBadgeIssued", "accessCardIssued"],
+        "inductionProgramme": ["corporateInductionCompleted", "localInductionCompleted"],
+        "probationSupervision": ["objectivesSet"],
+        "signOffCompliance": ["confidentialityAgreementSigned", "gdprTrainingCompleted", "managerSignedOff"]
+      }
+    }
+  ],
+  "endocrinology-assessment": [
+    {
+      "persona": "all-axes-normal",
+      "before": {"overallStatus": "normal"},
+      "after": {"overallStatus": ""},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "thyroidAxis": ["tsh"],
+        "adrenalAxis": ["morningCortisol"],
+        "glucoseMetabolism": ["knownDiabetes"],
+        "reproductiveAxis": ["menstrualIrregularity", "infertility", "libidoChange", "galactorrhoea"],
+        "pituitaryFunction": ["prolactin", "visualDisturbance"],
+        "boneCalcium": ["calciumCorrected"]
+      }
+    },
+    {
+      "persona": "all-axes-normal",
+      "set": {"glucoseMetabolism": {"fastingGlucose": null}},
+      "before": {"overallStatus": "normal"},
+      "after": {"overallStatus": ""},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {"glucoseMetabolism": ["hba1c"]}
+    },
+    {
+      "persona": "all-axes-normal",
+      "set": {"glucoseMetabolism": {"hba1c": null}},
+      "before": {"overallStatus": "normal"},
+      "after": {"overallStatus": ""},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {"glucoseMetabolism": ["fastingGlucose"]}
+    }
   ]
 }

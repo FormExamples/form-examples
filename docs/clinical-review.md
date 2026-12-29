@@ -155,6 +155,15 @@ record the decision in that form's spec.
 
 ## Work and eligibility
 
+- Review [employee onboarding](../forms/employee-onboarding-checklist/spec/index.md)
+  mandatory-item list for `complete` / `low` risk clearance (all 28 core
+  checklist items, plus conditional professional-registration verification)
+  and confirm whether non-clinical roles should share the same mandatory
+  clinical-system and immunisation items.
+- Review [endocrinology assessment](../forms/endocrinology-assessment/spec/index.md)
+  requirement for `knownDiabetes` before declaring the Glucose axis normal,
+  recorded `sex` when interpreting serum testosterone, and rejection of
+  negative or non-finite laboratory values as invalid rather than normal.
 - **First responder**: "not competent" gives "permanently unfit"; the documentation says temporarily.
 - **Semaglutide**: past pancreatitis rules treatment out here; the documentation calls it a caution. Kidney and liver function are not asked about.
 - **Blood donation**: the limits were not checked against JPAC.

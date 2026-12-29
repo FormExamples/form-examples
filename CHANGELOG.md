@@ -18,6 +18,12 @@ for them.
 
 ### Fixed
 
+- Withhold `complete` status and `low` overall risk on employee onboarding
+  checklists whenever any mandatory check is unanswered (while preserving
+  critical/high/moderate compliance rules), require `knownDiabetes` and
+  valid non-negative lab values before grading endocrinology axes normal
+  (and recorded `sex` for testosterone), and cover both engines to >=99%
+  on both stacks.
 - Query incomplete DEXA bone-density requests and withhold low radiation-dose
   clearance until `pregnancyStatus` and `scanRegion` are recorded (while
   immediately redirecting known or suspected pregnancy). Withhold normal

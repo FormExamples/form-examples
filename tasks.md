@@ -20,15 +20,16 @@ bin/axum-soft-delete --check --all && bin/axum-entity-routes --check --all
 
 Resume B10 and B14 together. Completed in this session:
 `colonoscopy-test-result` (`f14b91216a`), `cytology-test-result` (`f881729c19`),
-`dexa-bone-density-test-request` (`dbcbee1a86`), and `echocardiogram-test-result`
-(`03fd32b9b2`), all at 100.0% HTML and 100.0% Svelte line coverage, with 35 new
-single-cleared-answer checks (388 total across 26 forms), Playwright edited-report
-browser tests, and updated `etc/engine-coverage-baseline.tsv` (71 forms at >=99%
-on both stacks).
+`dexa-bone-density-test-request` (`dbcbee1a86`), `echocardiogram-test-result`
+(`03fd32b9b2`), `employee-onboarding-checklist` (`1da1c5e81e`), and
+`endocrinology-assessment` (`57b2f531f7`), all at >=99% HTML and Svelte line
+coverage, with 78 new single-cleared-answer checks (431 total across 28 forms),
+Playwright edited-report browser tests, and updated
+`etc/engine-coverage-baseline.tsv` (72 forms at >=99% on both stacks).
 
-Of the 44 [audit candidates](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result)
-left, continue alphabetically with `employee-onboarding-checklist` and
-`endocrinology-assessment`.
+Of the 42 [audit candidates](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result)
+left, continue alphabetically with `endometriosis-assessment` and
+`endoscopy-test-request`.
 
 - [ ] Reproduce each omission from a normal persona. Decide which inputs
   support a normal result and which are optional. Update each domain spec

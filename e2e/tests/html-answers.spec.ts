@@ -5,6 +5,53 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['employee-onboarding-checklist', 'endocrinology-assessment']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const onboarding = slug === 'employee-onboarding-checklist';
+      const name = onboarding ? 'complete-low-risk' : 'all-axes-normal';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      if (!onboarding) {
+        await page.fill('#demographics-dateOfBirth', '1980-04-12');
+      }
+      await submit.click();
+      if (onboarding) {
+        const risk = report.locator('.risk-badge').first();
+        await expect(risk).toHaveText('Low Risk');
+        await page.selectOption('#preEmploymentChecks-dbsCheckStatus', '');
+        await submit.click();
+        await expect(risk).toHaveText('Incomplete');
+        await expect(report).toContainText('DBS check status');
+        await page.selectOption('#preEmploymentChecks-dbsCheckStatus', 'not-started');
+        await submit.click();
+        await expect(risk).toHaveText('Critical Risk');
+      } else {
+        const status = report.locator('.overall-summary .status-badge');
+        await expect(status).toHaveText('Normal');
+        await page.fill('#adrenalAxis-morningCortisol', '');
+        await submit.click();
+        await expect(status).toHaveText('Incomplete');
+        await expect(report).toContainText('Adrenal');
+        await page.fill('#adrenalAxis-morningCortisol', '60');
+        await submit.click();
+        await expect(status).toHaveText('Severe');
+        await expect(report).toContainText('adrenal insufficiency');
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['dexa-bone-density-test-request', 'echocardiogram-test-result']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
