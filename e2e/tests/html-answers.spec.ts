@@ -5,6 +5,58 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['genetics-assessment', 'hearing-test-result']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const genetics = slug === 'genetics-assessment';
+      const name = genetics
+        ? 'Low - reassurance referral, single late-onset relative'
+        : 'normal-pure-tone-audiometry-complete';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      await page.goto(server.url + '/index.html');
+      if (genetics) {
+        await page.evaluate((data) => {
+          localStorage.setItem('genetics-assessment.front-end-form-with-html.v1', JSON.stringify(data));
+        }, state);
+        await page.reload();
+      } else {
+        await page.evaluate((data) => {
+          (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+        }, state);
+      }
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      await submit.click();
+      if (genetics) {
+        const badge = report.locator('.risk-level-badge');
+        await expect(badge).toContainText('Low');
+        await page.check('input[name="targetedRiskScoring-bethesda-crcUnder50"][value="yes"]');
+        await submit.click();
+        await expect(badge).toContainText('Moderate');
+        await expect(report).toContainText('Bethesda');
+      } else {
+        const result = report.locator('.risk-banner-value').first();
+        await expect(result).toHaveText('Normal');
+        await page.selectOption('#testReliability', '');
+        await submit.click();
+        await expect(result).toHaveText('Incomplete');
+        await expect(report).toContainText('test reliability');
+        await page.selectOption('#testReliability', 'poor');
+        await submit.click();
+        await expect(result).toHaveText('Inconclusive');
+        await page.check('#suddenSensorineuralLoss');
+        await submit.click();
+        await expect(result).toHaveText('Critical');
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['genetic-assessment', 'genetic-test-result']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {

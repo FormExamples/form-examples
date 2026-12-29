@@ -18,6 +18,13 @@ for them.
 
 ### Fixed
 
+- Classify any `poor`-reliability `hearing-test-result` without abnormal or
+  critical findings as `inconclusive` (withholding `abnormalitySeverity`),
+  include per-ear hearing-loss type and severity in `hasAnyAbnormalFinding`,
+  require `testType` and valid `-10..130` dB HL PTAs before reporting `normal`,
+  remove unreachable branches in `genetics-assessment` and `hearing-test-result`,
+  add 32 single-cleared-answer omission checks, and cover both engines to
+  100.0% on both stacks.
 - Require `testType` and `sampleType` before reporting a normal
   `genetic-test-result`, remove unreachable branches in both genetic engines,
   add 25 single-cleared-answer omission checks, and cover `genetic-assessment`

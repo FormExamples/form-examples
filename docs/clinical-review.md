@@ -137,6 +137,12 @@ record the decision in that form's spec.
   for cylinder `axisDegrees` whenever a non-zero cylinder is prescribed, and for
   patient `birthDate`, `issueDate`, and `expiryDate` before reporting `simple`
   prescription complexity.
+- Review [hearing test results](../forms/hearing-test-result/spec/index.md)
+  handling of `poor` `testReliability` as `inconclusive` (withholding
+  `abnormalitySeverity` even when an impression is entered), requiring
+  `testType` and valid `-10..130` dB HL pure-tone averages before reporting
+  `normal`, and treating non-normal per-ear hearing-loss type or severity
+  selections as abnormal even when checkboxes are unset.
 - Review [eye vision results](../forms/eye-vision-test-result/spec/index.md)
   requirement for `testType`, `normalExamination` confirmation, valid IOP
   (`0-100 mmHg`), and `retinopathyGrade` before reporting a normal result, plus

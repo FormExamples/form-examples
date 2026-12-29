@@ -826,5 +826,61 @@
       "flag": "F-INCOMPLETE-REPORT-001",
       "required": {"$": ["variantClassification"]}
     }
+  ],
+  "genetics-assessment": [
+    {
+      "persona": "Low - reassurance referral, single late-onset relative",
+      "before": {"riskLevel": "low"},
+      "after": {"riskLevel": ""},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "personalMedicalHistory": ["personalCancerHistory", "multiplePrimaryCancers"],
+        "familyPedigree.maternalGrandmother": ["affectedWithCancer"],
+        "familyPedigree.maternalGrandfather": ["affectedWithCancer"],
+        "familyPedigree.paternalGrandmother": ["affectedWithCancer"],
+        "familyPedigree.paternalGrandfather": ["affectedWithCancer"],
+        "familyPedigree.mother": ["affectedWithCancer"],
+        "familyPedigree.father": ["affectedWithCancer"],
+        "consanguinityAncestry": ["ashkenaziJewish"],
+        "targetedRiskScoring.manchester": [
+          "probandFemaleBreastUnder30",
+          "probandFemaleBreast30to39",
+          "probandFemaleBreast40to49",
+          "probandOvarianUnder60",
+          "probandMaleBreast",
+          "relativeFemaleBreastUnder30",
+          "relativeFemaleBreast30to39",
+          "relativeFemaleBreast40to49",
+          "relativeOvarianUnder60",
+          "relativeMaleBreast",
+          "relativePancreaticUnder60",
+          "relativeProstateUnder60"
+        ],
+        "targetedRiskScoring.bethesda": [
+          "crcUnder50",
+          "synchronousMetachronous",
+          "msiHistology",
+          "firstDegreeLynchTumour",
+          "multipleRelativesLynch"
+        ]
+      }
+    }
+  ],
+  "hearing-test-result": [
+    {
+      "persona": "normal-pure-tone-audiometry-complete",
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "normal", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["testType", "testReliability", "findingsNarrative", "impression"]}
+    },
+    {
+      "persona": "normal-pure-tone-audiometry-complete",
+      "set": {"$": {"normalHearing": false}},
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "normal", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["pureToneAverageRightDb", "pureToneAverageLeftDb"]}
+    }
   ]
 }
