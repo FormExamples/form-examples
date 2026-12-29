@@ -72,6 +72,12 @@ A **critical value** (e.g. INR > 8, fibrinogen < 1.0 g/L, or a DIC picture)
 least-urgent band only when no rule fires
 and the report is complete ([rule](spec/index.md)).
 
+A targeted report can contain a single assay. A normal result requires a
+satisfactory specimen, a valid result, explicit overall status, findings
+and an impression. Specimen problems make the result inconclusive unless
+a critical finding takes precedence. The report retains raised findings.
+An isolated APTT label requires a recorded normal PT.
+
 ### Critical-value thresholds (examples)
 
 | Critical value | Why it is critical | Action |

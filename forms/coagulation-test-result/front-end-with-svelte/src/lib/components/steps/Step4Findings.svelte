@@ -6,6 +6,8 @@
   import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { resultStore } from '#lib/stores/result.svelte.js';
 
+  import { hasCriticalValue } from '#lib/engine/utils.js';
+
   const d = resultStore.data;
 </script>
 
@@ -60,7 +62,7 @@
     </Field>
   {/if}
 
-  {#if d.criticalValuePresent || d.overallResultStatus === 'critical' || (d.inr !== null && d.inr > 8) || (d.fibrinogenGL !== null && d.fibrinogenGL < 1.0)}
+  {#if hasCriticalValue(d)}
     <Alert type="error" heading="Critical value selected">
       <p>
         A critical value (e.g. INR &gt; 8 or fibrinogen &lt; 1.0 g/L) auto-escalates the follow-up

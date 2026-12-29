@@ -22,94 +22,69 @@
 // Critical-value and abnormality predicates (mirror `utils.ts`)
 // ----------------------------------------------------------------------
 
-/**
- * Whether the reported result values breach a recognised critical threshold:
- * - INR > 8 (BSH oral-anticoagulation reversal threshold), or
- * - fibrinogen < 1.0 g/L (major-haemorrhage / DIC marker), or
- * - a DIC picture (low fibrinogen + raised D-dimer + prolonged PT or APTT).
- *
- * Mirrors the back-end invariant. A breach auto-escalates Axis D to
- * critical-alert regardless of the other axes.
- * @param {CoagulationResult} r
- * @returns {boolean}
- */
-function hasCriticalValue(r) {
-  return (
-    r.criticalValuePresent ||
-    r.overallResultStatus === 'critical' ||
-    (r.inr !== null && r.inr > 8) ||
-    (r.fibrinogenGL !== null && r.fibrinogenGL < 1.0) ||
-    hasDicPicture(r)
-  );
+// Limits match sql/04_create_table_coagulation_test_result.sql.
+const limits = {
+  prothrombinTimeSeconds: 300, inr: 50,
+  activatedPartialThromboplastinTimeSeconds: 300, apttRatio: 50,
+  fibrinogenGL: 50, dDimer: 1000000, thrombinTimeSeconds: 300
+};
+const assays = Object.keys(limits);
+
+function recorded(value) {
+  return typeof value === 'string' && value.trim() !== '';
 }
 
-/**
- * A disseminated-intravascular-coagulation (DIC) picture: low fibrinogen plus a
- * raised D-dimer plus a prolonged PT or APTT, indicating a consumptive
- * coagulopathy.
- * @param {CoagulationResult} r
- * @returns {boolean}
- */
-function hasDicPicture(r) {
-  const lowFibrinogen = r.fibrinogenGL !== null && r.fibrinogenGL < 1.5;
-  const highDDimer = r.dDimer !== null && r.dDimer >= 500;
-  const prolongedPt = r.prothrombinTimeSeconds !== null && r.prothrombinTimeSeconds > 14;
-  const prolongedAptt =
-    r.activatedPartialThromboplastinTimeSeconds !== null &&
-    r.activatedPartialThromboplastinTimeSeconds > 40;
-  return lowFibrinogen && highDDimer && (prolongedPt || prolongedAptt);
+function validAssay(r, key) {
+  const value = r[key];
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= limits[key];
 }
 
-/**
- * Whether any reported result value is outside its adult reference range.
- * @param {CoagulationResult} r
- * @returns {boolean}
- */
-function hasAnyAbnormalValue(r) {
-  return (
-    (r.prothrombinTimeSeconds !== null && r.prothrombinTimeSeconds > 14) ||
-    (r.inr !== null && r.inr > 1.2) ||
-    (r.activatedPartialThromboplastinTimeSeconds !== null &&
-      r.activatedPartialThromboplastinTimeSeconds > 40) ||
-    (r.apttRatio !== null && r.apttRatio > 1.2) ||
-    (r.fibrinogenGL !== null && (r.fibrinogenGL < 2.0 || r.fibrinogenGL > 4.0)) ||
-    (r.dDimer !== null && r.dDimer >= 500) ||
-    (r.thrombinTimeSeconds !== null && r.thrombinTimeSeconds > 20)
-  );
+function invalidAssays(r) {
+  return assays.filter((key) => {
+    const value = r[key];
+    if (value == null || (typeof value === 'string' && !recorded(value))) return false;
+    return !validAssay(r, key);
+  });
 }
 
-/**
- * Whether an isolated APTT prolongation is present (APTT high but PT/INR normal).
- * @param {CoagulationResult} r
- * @returns {boolean}
- */
-function hasIsolatedApttProlongation(r) {
-  const apttProlonged =
-    (r.activatedPartialThromboplastinTimeSeconds !== null &&
-      r.activatedPartialThromboplastinTimeSeconds > 40) ||
-    (r.apttRatio !== null && r.apttRatio > 1.2);
-  const ptNormal =
-    (r.prothrombinTimeSeconds === null || r.prothrombinTimeSeconds <= 14) &&
-    (r.inr === null || r.inr <= 1.2);
-  return apttProlonged && ptNormal;
-}
-
-/**
- * Whether at least one numeric result value has been recorded.
- * @param {CoagulationResult} r
- * @returns {boolean}
- */
 function hasAnyResultValue(r) {
-  return (
-    r.prothrombinTimeSeconds !== null ||
-    r.inr !== null ||
-    r.activatedPartialThromboplastinTimeSeconds !== null ||
-    r.apttRatio !== null ||
-    r.fibrinogenGL !== null ||
-    r.dDimer !== null ||
-    r.thrombinTimeSeconds !== null ||
-    r.factorAssays.trim() !== ''
-  );
+  return assays.some((key) => validAssay(r, key)) || recorded(r.factorAssays);
+}
+
+function prolongedAptt(r) {
+  return (validAssay(r, 'activatedPartialThromboplastinTimeSeconds') && r.activatedPartialThromboplastinTimeSeconds > 40)
+    || (validAssay(r, 'apttRatio') && r.apttRatio > 1.2);
+}
+
+function otherAbnormality(r) {
+  return (validAssay(r, 'prothrombinTimeSeconds') && r.prothrombinTimeSeconds > 14)
+    || (validAssay(r, 'inr') && r.inr > 1.2)
+    || (validAssay(r, 'fibrinogenGL') && (r.fibrinogenGL < 2 || r.fibrinogenGL > 4))
+    || (validAssay(r, 'dDimer') && r.dDimer >= 500)
+    || (validAssay(r, 'thrombinTimeSeconds') && r.thrombinTimeSeconds > 20);
+}
+
+function hasAnyAbnormalValue(r) {
+  return prolongedAptt(r) || otherAbnormality(r);
+}
+
+function hasIsolatedApttProlongation(r) {
+  return prolongedAptt(r) && validAssay(r, 'prothrombinTimeSeconds')
+    && r.prothrombinTimeSeconds > 0 && !otherAbnormality(r) && invalidAssays(r).length === 0;
+}
+
+function hasDicPicture(r) {
+  return validAssay(r, 'fibrinogenGL') && r.fibrinogenGL < 1.5
+    && validAssay(r, 'dDimer') && r.dDimer >= 500
+    && ((validAssay(r, 'prothrombinTimeSeconds') && r.prothrombinTimeSeconds > 14)
+      || (validAssay(r, 'activatedPartialThromboplastinTimeSeconds') && r.activatedPartialThromboplastinTimeSeconds > 40));
+}
+
+function hasCriticalValue(r) {
+  return r.criticalValuePresent === true || r.overallResultStatus === 'critical'
+    || (validAssay(r, 'inr') && r.inr > 8)
+    || (validAssay(r, 'fibrinogenGL') && r.fibrinogenGL < 1)
+    || hasDicPicture(r);
 }
 
 /**
@@ -137,7 +112,7 @@ function hasSpecimenQualityIssue(r) {
  * - critical: a critical (panic) value is present (INR > 8, fibrinogen < 1.0 g/L,
  *   a DIC picture, or an explicitly flagged critical value / status).
  * - inconclusive: the specimen condition compromises interpretation (clotted,
- *   underfilled, haemolysed, insufficient) and no confident impression exists.
+ *   underfilled, haemolysed, insufficient) regardless of the impression.
  * - abnormal: the reported status is abnormal, or any result value is outside
  *   its reference range.
  * - normal: a reported normal status with no abnormal value.
@@ -166,13 +141,13 @@ function classifyResult(r) {
   }
 
   // Before the abnormal rule: a value from an unfit specimen may be an artefact of it.
-  if (hasSpecimenQualityIssue(r) && r.impression.trim() === '') {
+  if (hasSpecimenQualityIssue(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-01',
       axis: 'classification',
       category: 'specimen-quality',
       description:
-        'Specimen condition compromises interpretation and no impression was recorded; classified as inconclusive.'
+        'Specimen condition compromises interpretation so the result is inconclusive.'
     });
     return { resultClassification: 'inconclusive', firedRules };
   }
@@ -237,17 +212,6 @@ function gradeSeverity(r, classification) {
   /** @type {FiredRule[]} */
   const firedRules = [];
 
-  if (hasCriticalValue(r)) {
-    firedRules.push({
-      ruleId: 'R-SEV-MAJOR-01',
-      axis: 'severity',
-      category: 'critical-value',
-      description: 'Critical value present; abnormality severity graded major.'
-    });
-    const category = hasDicPicture(r) ? 'DIC-picture' : 'critical-actionable';
-    return { abnormalitySeverity: 'major', reportingCategory: category, firedRules };
-  }
-
   if (hasDicPicture(r)) {
     firedRules.push({
       ruleId: 'R-SEV-MAJOR-02',
@@ -257,6 +221,16 @@ function gradeSeverity(r, classification) {
         'A DIC picture (low fibrinogen, raised D-dimer, and prolonged PT/APTT) is present; abnormality severity graded major.'
     });
     return { abnormalitySeverity: 'major', reportingCategory: 'DIC-picture', firedRules };
+  }
+
+  if (hasCriticalValue(r)) {
+    firedRules.push({
+      ruleId: 'R-SEV-MAJOR-01',
+      axis: 'severity',
+      category: 'critical-value',
+      description: 'Critical value present; abnormality severity graded major.'
+    });
+    return { abnormalitySeverity: 'major', reportingCategory: 'critical-actionable', firedRules };
   }
 
   if (hasIsolatedApttProlongation(r)) {
@@ -286,25 +260,25 @@ function gradeSeverity(r, classification) {
     return { abnormalitySeverity: 'moderate', reportingCategory: category, firedRules };
   }
 
-  if (r.onAnticoagulant) {
+  if (r.onAnticoagulant && classification === 'normal') {
     firedRules.push({
       ruleId: 'R-SEV-MINOR-01',
       axis: 'severity',
       category: 'anticoagulant-effect',
       description:
-        'Patient is on anticoagulant therapy with values within the expected therapeutic range; severity graded minor.'
+        'Anticoagulant therapy recorded. Verify the agent and treatment target separately.'
     });
     return { abnormalitySeverity: 'minor', reportingCategory: 'anticoagulant-effect', firedRules };
   }
 
   if (classification === 'inconclusive') {
     firedRules.push({
-      ruleId: 'R-SEV-NONE-02',
+      ruleId: 'R-SEV-INDETERMINATE-02',
       axis: 'severity',
       category: 'inconclusive',
       description: 'Inconclusive result; abnormality severity not established.'
     });
-    return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+    return { abnormalitySeverity: '', reportingCategory: 'indeterminate', firedRules };
   }
 
   // No finding grades the severity, but the report is incomplete: "none" is not yet known.
@@ -348,7 +322,7 @@ const completenessSections = [
     ruleId: 'R-COMP-HISTORY-01',
     category: 'history',
     label: 'clinical history',
-    present: (r) => r.clinicalHistory.trim() !== ''
+    present: (r) => recorded(r.clinicalHistory)
   },
   {
     ruleId: 'R-COMP-RESULT-VALUES-01',
@@ -360,19 +334,19 @@ const completenessSections = [
     ruleId: 'R-COMP-COMPARISON-01',
     category: 'comparison',
     label: 'comparison with previous results',
-    present: (r) => r.comparisonWithPrevious.trim() !== ''
+    present: (r) => recorded(r.comparisonWithPrevious)
   },
   {
     ruleId: 'R-COMP-FINDINGS-01',
     category: 'findings',
     label: 'findings narrative',
-    present: (r) => r.findingsNarrative.trim() !== ''
+    present: (r) => recorded(r.findingsNarrative)
   },
   {
     ruleId: 'R-COMP-IMPRESSION-01',
     category: 'impression',
     label: 'impression',
-    present: (r) => r.impression.trim() !== ''
+    present: (r) => recorded(r.impression)
   }
 ];
 
@@ -554,7 +528,7 @@ function gradeFollowUp(r, classification, severity) {
 const conclusionItems = [
   {
     label: 'specimen condition',
-    recorded: (r) => r.specimenCondition !== ''
+    recorded: (r) => r.specimenCondition === 'satisfactory' || hasSpecimenQualityIssue(r)
   },
   {
     label: 'result values',
@@ -562,15 +536,15 @@ const conclusionItems = [
   },
   {
     label: 'overall result status',
-    recorded: (r) => r.overallResultStatus !== ''
+    recorded: (r) => ['normal', 'abnormal', 'critical'].includes(r.overallResultStatus)
   },
   {
     label: 'findings narrative',
-    recorded: (r) => r.findingsNarrative.trim() !== ''
+    recorded: (r) => recorded(r.findingsNarrative)
   },
   {
     label: 'impression',
-    recorded: (r) => r.impression.trim() !== ''
+    recorded: (r) => recorded(r.impression)
   }
 ];
 
@@ -579,7 +553,10 @@ const conclusionItems = [
  * @returns {string[]}
  */
 function missingForConclusion(r) {
-  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+  const missing = conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+  const invalid = invalidAssays(r);
+  if (invalid.length) missing.push(`valid measurements (${invalid.join(', ')})`);
+  return missing;
 }
 
-export { hasCriticalValue, hasDicPicture, hasAnyAbnormalValue, hasIsolatedApttProlongation, hasAnyResultValue, hasSpecimenQualityIssue, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };
+export { recorded, hasCriticalValue, hasDicPicture, hasAnyAbnormalValue, hasIsolatedApttProlongation, hasAnyResultValue, hasSpecimenQualityIssue, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

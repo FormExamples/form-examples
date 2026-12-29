@@ -421,7 +421,7 @@ function renderStep2() {
     id: 'specimen-quality-warning',
     type: 'warning',
     heading: 'Specimen-quality issue',
-    message: 'A clotted, underfilled, haemolysed, or insufficient specimen compromises interpretation; without an impression the result classifies as inconclusive. Consider requesting a repeat specimen.'
+    message: 'A clotted, underfilled, haemolysed, or insufficient specimen compromises interpretation; review the specimen even if an impression is present. Consider requesting a repeat specimen.'
   }));
 
   card.appendChild(textArea({
@@ -683,11 +683,7 @@ function updateConditionalVisibility() {
       state.specimenCondition === 'underfilled' ||
       state.specimenCondition === 'haemolysed' ||
       state.specimenCondition === 'insufficient',
-    'critical-value-alert':
-      state.criticalValuePresent ||
-      state.overallResultStatus === 'critical' ||
-      (state.inr !== null && state.inr > 8) ||
-      (state.fibrinogenGL !== null && state.fibrinogenGL < 1.0),
+    'critical-value-alert': preview.followUpUrgency === 'critical-alert',
     'critical-signoff-alert': preview.followUpUrgency === 'critical-alert'
   };
   document.querySelectorAll('[data-conditional-alert]').forEach((host) => {

@@ -6,6 +6,8 @@
   import { Button } from '@lilydesignsystem/svelte-headless';
   import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import {
+    validAssay,
+    recorded,
     resultClassificationLabel,
     resultClassificationColor,
     abnormalitySeverityLabel,
@@ -51,15 +53,16 @@
 
   function resultValues() {
     const list: string[] = [];
-    if (data.prothrombinTimeSeconds !== null) list.push(`PT: ${data.prothrombinTimeSeconds} s`);
-    if (data.inr !== null) list.push(`INR: ${data.inr}`);
-    if (data.activatedPartialThromboplastinTimeSeconds !== null)
+    if (validAssay(data, 'prothrombinTimeSeconds'))
+      list.push(`PT: ${data.prothrombinTimeSeconds} s`);
+    if (validAssay(data, 'inr')) list.push(`INR: ${data.inr}`);
+    if (validAssay(data, 'activatedPartialThromboplastinTimeSeconds'))
       list.push(`APTT: ${data.activatedPartialThromboplastinTimeSeconds} s`);
-    if (data.apttRatio !== null) list.push(`APTT ratio: ${data.apttRatio}`);
-    if (data.fibrinogenGL !== null) list.push(`Fibrinogen: ${data.fibrinogenGL} g/L`);
-    if (data.dDimer !== null) list.push(`D-dimer: ${data.dDimer}`);
-    if (data.thrombinTimeSeconds !== null) list.push(`TT: ${data.thrombinTimeSeconds} s`);
-    if (data.factorAssays.trim() !== '') list.push(`Factor assays: ${data.factorAssays}`);
+    if (validAssay(data, 'apttRatio')) list.push(`APTT ratio: ${data.apttRatio}`);
+    if (validAssay(data, 'fibrinogenGL')) list.push(`Fibrinogen: ${data.fibrinogenGL} g/L`);
+    if (validAssay(data, 'dDimer')) list.push(`D-dimer: ${data.dDimer}`);
+    if (validAssay(data, 'thrombinTimeSeconds')) list.push(`TT: ${data.thrombinTimeSeconds} s`);
+    if (recorded(data.factorAssays)) list.push(`Factor assays: ${data.factorAssays}`);
     return list;
   }
 </script>

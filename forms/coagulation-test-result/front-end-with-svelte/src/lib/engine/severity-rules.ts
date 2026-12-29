@@ -36,17 +36,6 @@ export function gradeSeverity(
 } {
   const firedRules: FiredRule[] = [];
 
-  if (hasCriticalValue(r)) {
-    firedRules.push({
-      ruleId: 'R-SEV-MAJOR-01',
-      axis: 'severity',
-      category: 'critical-value',
-      description: 'Critical value present; abnormality severity graded major.'
-    });
-    const category = hasDicPicture(r) ? 'DIC-picture' : 'critical-actionable';
-    return { abnormalitySeverity: 'major', reportingCategory: category, firedRules };
-  }
-
   if (hasDicPicture(r)) {
     firedRules.push({
       ruleId: 'R-SEV-MAJOR-02',
@@ -56,6 +45,16 @@ export function gradeSeverity(
         'A DIC picture (low fibrinogen, raised D-dimer, and prolonged PT/APTT) is present; abnormality severity graded major.'
     });
     return { abnormalitySeverity: 'major', reportingCategory: 'DIC-picture', firedRules };
+  }
+
+  if (hasCriticalValue(r)) {
+    firedRules.push({
+      ruleId: 'R-SEV-MAJOR-01',
+      axis: 'severity',
+      category: 'critical-value',
+      description: 'Critical value present; abnormality severity graded major.'
+    });
+    return { abnormalitySeverity: 'major', reportingCategory: 'critical-actionable', firedRules };
   }
 
   if (hasIsolatedApttProlongation(r)) {
@@ -85,25 +84,25 @@ export function gradeSeverity(
     return { abnormalitySeverity: 'moderate', reportingCategory: category, firedRules };
   }
 
-  if (r.onAnticoagulant) {
+  if (r.onAnticoagulant && classification === 'normal') {
     firedRules.push({
       ruleId: 'R-SEV-MINOR-01',
       axis: 'severity',
       category: 'anticoagulant-effect',
       description:
-        'Patient is on anticoagulant therapy with values within the expected therapeutic range; severity graded minor.'
+        'Anticoagulant therapy recorded. Verify the agent and treatment target separately.'
     });
     return { abnormalitySeverity: 'minor', reportingCategory: 'anticoagulant-effect', firedRules };
   }
 
   if (classification === 'inconclusive') {
     firedRules.push({
-      ruleId: 'R-SEV-NONE-02',
+      ruleId: 'R-SEV-INDETERMINATE-02',
       axis: 'severity',
       category: 'inconclusive',
       description: 'Inconclusive result; abnormality severity not established.'
     });
-    return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+    return { abnormalitySeverity: '', reportingCategory: 'indeterminate', firedRules };
   }
 
   // No finding grades the severity, but the report is incomplete: "none" is not yet known.

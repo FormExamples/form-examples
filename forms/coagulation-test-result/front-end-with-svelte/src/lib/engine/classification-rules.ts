@@ -9,7 +9,7 @@ import { missingForConclusion } from './completeness-rules';
  * - critical: a critical (panic) value is present (INR > 8, fibrinogen < 1.0 g/L,
  *   a DIC picture, or an explicitly flagged critical value / status).
  * - inconclusive: the specimen condition compromises interpretation (clotted,
- *   underfilled, haemolysed, insufficient) and no confident impression exists.
+ *   underfilled, haemolysed, insufficient) regardless of the impression.
  * - abnormal: the reported status is abnormal, or any result value is outside
  *   its reference range.
  * - normal: a reported normal status with no abnormal value.
@@ -37,13 +37,12 @@ export function classifyResult(r: CoagulationResult): {
   }
 
   // Before the abnormal rule: a value from an unfit specimen may be an artefact of it.
-  if (hasSpecimenQualityIssue(r) && r.impression.trim() === '') {
+  if (hasSpecimenQualityIssue(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-01',
       axis: 'classification',
       category: 'specimen-quality',
-      description:
-        'Specimen condition compromises interpretation and no impression was recorded; classified as inconclusive.'
+      description: 'Specimen condition compromises interpretation so the result is inconclusive.'
     });
     return { resultClassification: 'inconclusive', firedRules };
   }

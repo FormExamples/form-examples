@@ -1,5 +1,5 @@
 import type { CoagulationResult, FiredRule } from './types';
-import { hasAnyResultValue } from './utils';
+import { recorded, invalidAssays, hasSpecimenQualityIssue, hasAnyResultValue } from './utils';
 
 /** A mandatory report section, used to compute Axis C completeness. */
 interface SectionCheck {
@@ -18,7 +18,7 @@ const sections: SectionCheck[] = [
     ruleId: 'R-COMP-HISTORY-01',
     category: 'history',
     label: 'clinical history',
-    present: (r) => r.clinicalHistory.trim() !== ''
+    present: (r) => recorded(r.clinicalHistory)
   },
   {
     ruleId: 'R-COMP-RESULT-VALUES-01',
@@ -30,19 +30,19 @@ const sections: SectionCheck[] = [
     ruleId: 'R-COMP-COMPARISON-01',
     category: 'comparison',
     label: 'comparison with previous results',
-    present: (r) => r.comparisonWithPrevious.trim() !== ''
+    present: (r) => recorded(r.comparisonWithPrevious)
   },
   {
     ruleId: 'R-COMP-FINDINGS-01',
     category: 'findings',
     label: 'findings narrative',
-    present: (r) => r.findingsNarrative.trim() !== ''
+    present: (r) => recorded(r.findingsNarrative)
   },
   {
     ruleId: 'R-COMP-IMPRESSION-01',
     category: 'impression',
     label: 'impression',
-    present: (r) => r.impression.trim() !== ''
+    present: (r) => recorded(r.impression)
   }
 ];
 
@@ -83,7 +83,7 @@ export function gradeCompleteness(r: CoagulationResult): {
 const conclusionItems: { label: string; recorded: (r: CoagulationResult) => boolean }[] = [
   {
     label: 'specimen condition',
-    recorded: (r) => r.specimenCondition !== ''
+    recorded: (r) => r.specimenCondition === 'satisfactory' || hasSpecimenQualityIssue(r)
   },
   {
     label: 'result values',
@@ -91,19 +91,22 @@ const conclusionItems: { label: string; recorded: (r: CoagulationResult) => bool
   },
   {
     label: 'overall result status',
-    recorded: (r) => r.overallResultStatus !== ''
+    recorded: (r) => ['normal', 'abnormal', 'critical'].includes(r.overallResultStatus)
   },
   {
     label: 'findings narrative',
-    recorded: (r) => r.findingsNarrative.trim() !== ''
+    recorded: (r) => recorded(r.findingsNarrative)
   },
   {
     label: 'impression',
-    recorded: (r) => r.impression.trim() !== ''
+    recorded: (r) => recorded(r.impression)
   }
 ];
 
 /** Labels of the items still to be recorded before the report can support a normal result. */
 export function missingForConclusion(r: CoagulationResult): string[] {
-  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+  const missing = conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+  const invalid = invalidAssays(r);
+  if (invalid.length) missing.push(`valid measurements (${invalid.join(', ')})`);
+  return missing;
 }

@@ -11,77 +11,93 @@ import type {
 // Critical-value and abnormality predicates
 // ──────────────────────────────────────────────
 
-/**
- * Whether the reported result values breach a recognised critical threshold:
- * - INR > 8 (BSH oral-anticoagulation reversal threshold), or
- * - fibrinogen < 1.0 g/L (major-haemorrhage / DIC marker), or
- * - a DIC picture (low fibrinogen + raised D-dimer + prolonged PT or APTT).
- *
- * Mirrors the back-end invariant. A breach auto-escalates Axis D to
- * critical-alert regardless of the other axes.
- */
-export function hasCriticalValue(r: CoagulationResult): boolean {
+// Limits match sql/04_create_table_coagulation_test_result.sql.
+const limits = {
+  prothrombinTimeSeconds: 300,
+  inr: 50,
+  activatedPartialThromboplastinTimeSeconds: 300,
+  apttRatio: 50,
+  fibrinogenGL: 50,
+  dDimer: 1000000,
+  thrombinTimeSeconds: 300
+};
+const assays = Object.keys(limits) as (keyof typeof limits)[];
+
+export function recorded(value: unknown) {
+  return typeof value === 'string' && value.trim() !== '';
+}
+
+export function validAssay<K extends keyof typeof limits>(
+  r: CoagulationResult,
+  key: K
+): r is CoagulationResult & Record<K, number> {
+  const value = r[key];
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= limits[key];
+}
+
+export function invalidAssays(r: CoagulationResult) {
+  return assays.filter((key) => {
+    const value: unknown = r[key];
+    if (value == null || (typeof value === 'string' && !recorded(value))) return false;
+    return !validAssay(r, key);
+  });
+}
+
+export function hasAnyResultValue(r: CoagulationResult) {
+  return assays.some((key) => validAssay(r, key)) || recorded(r.factorAssays);
+}
+
+function prolongedAptt(r: CoagulationResult) {
   return (
-    r.criticalValuePresent ||
+    (validAssay(r, 'activatedPartialThromboplastinTimeSeconds') &&
+      r.activatedPartialThromboplastinTimeSeconds > 40) ||
+    (validAssay(r, 'apttRatio') && r.apttRatio > 1.2)
+  );
+}
+
+function otherAbnormality(r: CoagulationResult) {
+  return (
+    (validAssay(r, 'prothrombinTimeSeconds') && r.prothrombinTimeSeconds > 14) ||
+    (validAssay(r, 'inr') && r.inr > 1.2) ||
+    (validAssay(r, 'fibrinogenGL') && (r.fibrinogenGL < 2 || r.fibrinogenGL > 4)) ||
+    (validAssay(r, 'dDimer') && r.dDimer >= 500) ||
+    (validAssay(r, 'thrombinTimeSeconds') && r.thrombinTimeSeconds > 20)
+  );
+}
+
+export function hasAnyAbnormalValue(r: CoagulationResult) {
+  return prolongedAptt(r) || otherAbnormality(r);
+}
+
+export function hasIsolatedApttProlongation(r: CoagulationResult) {
+  return (
+    prolongedAptt(r) &&
+    validAssay(r, 'prothrombinTimeSeconds') &&
+    r.prothrombinTimeSeconds > 0 &&
+    !otherAbnormality(r) &&
+    invalidAssays(r).length === 0
+  );
+}
+
+export function hasDicPicture(r: CoagulationResult) {
+  return (
+    validAssay(r, 'fibrinogenGL') &&
+    r.fibrinogenGL < 1.5 &&
+    validAssay(r, 'dDimer') &&
+    r.dDimer >= 500 &&
+    ((validAssay(r, 'prothrombinTimeSeconds') && r.prothrombinTimeSeconds > 14) ||
+      (validAssay(r, 'activatedPartialThromboplastinTimeSeconds') &&
+        r.activatedPartialThromboplastinTimeSeconds > 40))
+  );
+}
+
+export function hasCriticalValue(r: CoagulationResult) {
+  return (
+    r.criticalValuePresent === true ||
     r.overallResultStatus === 'critical' ||
-    (r.inr !== null && r.inr > 8) ||
-    (r.fibrinogenGL !== null && r.fibrinogenGL < 1.0) ||
+    (validAssay(r, 'inr') && r.inr > 8) ||
+    (validAssay(r, 'fibrinogenGL') && r.fibrinogenGL < 1) ||
     hasDicPicture(r)
-  );
-}
-
-/**
- * A disseminated-intravascular-coagulation (DIC) picture: low fibrinogen plus a
- * raised D-dimer plus a prolonged PT or APTT, indicating a consumptive
- * coagulopathy.
- */
-export function hasDicPicture(r: CoagulationResult): boolean {
-  const lowFibrinogen = r.fibrinogenGL !== null && r.fibrinogenGL < 1.5;
-  const highDDimer = r.dDimer !== null && r.dDimer >= 500;
-  const prolongedPt = r.prothrombinTimeSeconds !== null && r.prothrombinTimeSeconds > 14;
-  const prolongedAptt =
-    r.activatedPartialThromboplastinTimeSeconds !== null &&
-    r.activatedPartialThromboplastinTimeSeconds > 40;
-  return lowFibrinogen && highDDimer && (prolongedPt || prolongedAptt);
-}
-
-/** Whether any reported result value is outside its adult reference range. */
-export function hasAnyAbnormalValue(r: CoagulationResult): boolean {
-  return (
-    (r.prothrombinTimeSeconds !== null && r.prothrombinTimeSeconds > 14) ||
-    (r.inr !== null && r.inr > 1.2) ||
-    (r.activatedPartialThromboplastinTimeSeconds !== null &&
-      r.activatedPartialThromboplastinTimeSeconds > 40) ||
-    (r.apttRatio !== null && r.apttRatio > 1.2) ||
-    (r.fibrinogenGL !== null && (r.fibrinogenGL < 2.0 || r.fibrinogenGL > 4.0)) ||
-    (r.dDimer !== null && r.dDimer >= 500) ||
-    (r.thrombinTimeSeconds !== null && r.thrombinTimeSeconds > 20)
-  );
-}
-
-/** Whether an isolated APTT prolongation is present (APTT high but PT/INR normal). */
-export function hasIsolatedApttProlongation(r: CoagulationResult): boolean {
-  const apttProlonged =
-    (r.activatedPartialThromboplastinTimeSeconds !== null &&
-      r.activatedPartialThromboplastinTimeSeconds > 40) ||
-    (r.apttRatio !== null && r.apttRatio > 1.2);
-  const ptNormal =
-    (r.prothrombinTimeSeconds === null || r.prothrombinTimeSeconds <= 14) &&
-    (r.inr === null || r.inr <= 1.2);
-  return apttProlonged && ptNormal;
-}
-
-/** Whether at least one numeric result value has been recorded. */
-export function hasAnyResultValue(r: CoagulationResult): boolean {
-  return (
-    r.prothrombinTimeSeconds !== null ||
-    r.inr !== null ||
-    r.activatedPartialThromboplastinTimeSeconds !== null ||
-    r.apttRatio !== null ||
-    r.fibrinogenGL !== null ||
-    r.dDimer !== null ||
-    r.thrombinTimeSeconds !== null ||
-    r.factorAssays.trim() !== ''
   );
 }
 

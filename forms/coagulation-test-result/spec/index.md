@@ -47,7 +47,10 @@ assessments](../../../spec/incomplete-assessment/index.md). In this form, a
 normal result rests on:
 
 - specimen condition
-- result values
+- one or more result values, including a nonblank factor assay as an alternative
+  to a numeric result. Individual assays are optional for a targeted report.
+  A numeric result must be finite and within its SQL bounds. Blank, null or
+  absent numbers never count as zero. Invalid values block reassurance.
 - overall result status
 - findings narrative
 - impression
@@ -63,9 +66,16 @@ While any of these is missing:
 
 Clinical history, comparison with earlier results and similar context lower the
 completeness score, but do not hold back the result. Inconclusive is a recorded
-outcome, not a synonym for blank: a specimen with a quality problem with no
-impression is inconclusive even beside an abnormal value, which may be an
-artefact of the specimen. Severity, follow-up and flags still show that value.
+outcome. A [compromised specimen](https://www.berkshireandsurreypathologyservices.nhs.uk/tests/a-z-directory/coagulation-screen)
+remains inconclusive even with a reassuring impression. Critical findings
+take precedence. An abnormal measurement still drives severity, follow-up and
+flags. Without evidence of abnormality, leave severity blank on inconclusive
+reports. Anticoagulant use alone cannot establish a therapeutic level.
+
+Require recorded normal PT before calling prolonged APTT isolated. A raised
+INR or another abnormal measurement precludes that label. The example DIC
+pattern has a specific severity rule and flag alongside the critical alert.
+Treat null or absent text as unanswered in imported reports.
 
 `gradeFollowUp`'s isolated-APTT-prolongation branch (R-FU-RECOMMENDED-03, the more specific mixing-studies/factor-work-up recommendation) was dead code: `gradeSeverity` always grades an isolated APTT prolongation 'moderate', so the generic `severity === 'moderate'` branch (R-FU-RECOMMENDED-01) was checked first in `gradeFollowUp` and always intercepted before the dedicated branch could run. Fixed by reordering the isolated-APTT check ahead of the generic moderate-severity check in both `js/rules.js` and `src/lib/engine/follow-up-rules.ts`. Fixed 2026-09-06; previously verified and documented (not silently patched) in `examples/personas.json`.
 

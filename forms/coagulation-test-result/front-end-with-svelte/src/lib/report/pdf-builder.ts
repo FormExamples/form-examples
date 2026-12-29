@@ -1,6 +1,8 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { CoagulationResult, GradingResult } from '#lib/engine/types.js';
 import {
+  validAssay,
+  recorded,
   resultClassificationLabel,
   abnormalitySeverityLabel,
   followUpUrgencyLabel,
@@ -233,17 +235,17 @@ export function buildPdfDocument(
 
 function resultValueList(data: CoagulationResult): string[] {
   const list: string[] = [];
-  if (data.prothrombinTimeSeconds !== null)
+  if (validAssay(data, 'prothrombinTimeSeconds'))
     list.push(`Prothrombin time (PT): ${data.prothrombinTimeSeconds} s`);
-  if (data.inr !== null) list.push(`INR: ${data.inr}`);
-  if (data.activatedPartialThromboplastinTimeSeconds !== null)
+  if (validAssay(data, 'inr')) list.push(`INR: ${data.inr}`);
+  if (validAssay(data, 'activatedPartialThromboplastinTimeSeconds'))
     list.push(`APTT: ${data.activatedPartialThromboplastinTimeSeconds} s`);
-  if (data.apttRatio !== null) list.push(`APTT ratio: ${data.apttRatio}`);
-  if (data.fibrinogenGL !== null) list.push(`Fibrinogen: ${data.fibrinogenGL} g/L`);
-  if (data.dDimer !== null) list.push(`D-dimer: ${data.dDimer}`);
-  if (data.thrombinTimeSeconds !== null)
+  if (validAssay(data, 'apttRatio')) list.push(`APTT ratio: ${data.apttRatio}`);
+  if (validAssay(data, 'fibrinogenGL')) list.push(`Fibrinogen: ${data.fibrinogenGL} g/L`);
+  if (validAssay(data, 'dDimer')) list.push(`D-dimer: ${data.dDimer}`);
+  if (validAssay(data, 'thrombinTimeSeconds'))
     list.push(`Thrombin time (TT): ${data.thrombinTimeSeconds} s`);
-  if (data.factorAssays.trim() !== '') list.push(`Factor assays: ${data.factorAssays}`);
+  if (recorded(data.factorAssays)) list.push(`Factor assays: ${data.factorAssays}`);
   if (list.length === 0) list.push('No result values recorded');
   return list;
 }

@@ -27,8 +27,8 @@ file only records changes scoped to the **Coagulation Test Result** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Check measurements and specimen quality before reporting normal results.
+  Preserve critical alerts and distinguish isolated APTT from other patterns.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

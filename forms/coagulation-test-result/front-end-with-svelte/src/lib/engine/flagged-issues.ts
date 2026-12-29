@@ -3,6 +3,7 @@ import {
   hasCriticalValue,
   hasDicPicture,
   hasIsolatedApttProlongation,
+  recorded,
   hasAnyResultValue,
   hasSpecimenQualityIssue
 } from './utils';
@@ -40,8 +41,8 @@ export function detectFlags(r: CoagulationResult): Flag[] {
     }
   }
 
-  // ─── abnormal-requiring-action (DIC picture, not otherwise communicated) ───
-  if (hasDicPicture(r) && !hasCriticalValue(r)) {
+  // ─── abnormal-requiring-action (DIC pattern alongside the critical alert) ───
+  if (hasDicPicture(r)) {
     flags.push({
       flagId: 'F-ABNORMAL-ACTION-001',
       category: 'abnormal-requiring-action',
@@ -75,7 +76,7 @@ export function detectFlags(r: CoagulationResult): Flag[] {
   }
 
   // ─── incidental-finding (anticoagulant effect not flagged in impression) ───
-  if (r.onAnticoagulant && r.anticoagulantAgent.trim() === '') {
+  if (r.onAnticoagulant && !recorded(r.anticoagulantAgent)) {
     flags.push({
       flagId: 'F-INCIDENTAL-FINDING-001',
       category: 'incidental-finding',
@@ -86,7 +87,7 @@ export function detectFlags(r: CoagulationResult): Flag[] {
   }
 
   // ─── missing-impression ───
-  if (r.impression.trim() === '') {
+  if (!recorded(r.impression)) {
     flags.push({
       flagId: 'F-MISSING-IMPRESSION-001',
       category: 'missing-impression',
@@ -110,7 +111,7 @@ export function detectFlags(r: CoagulationResult): Flag[] {
   // ─── discrepancy-with-request (abnormal value but no originating request linked) ───
   if (
     (r.overallResultStatus === 'abnormal' || r.overallResultStatus === 'critical') &&
-    r.originatingRequestReference.trim() === ''
+    !recorded(r.originatingRequestReference)
   ) {
     flags.push({
       flagId: 'F-DISCREPANCY-001',
