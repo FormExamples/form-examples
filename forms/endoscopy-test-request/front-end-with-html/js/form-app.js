@@ -888,7 +888,7 @@ function renderReport() {
 
     <div class="recommendation-banner">
       <span class="band-badge rec-${esc(recommendation)}">${esc(recommendationLabel)}</span>
-      <span class="band-badge tier-${esc(triageTier)}">${esc(titleCase(triageTier))}${targetTimeframe ? ` · ${esc(targetTimeframe)}` : ''}</span>
+      <span class="band-badge tier-${esc(triageTier)}">${esc(titleCase(triageTier) || 'Not graded')}${targetTimeframe ? ` · ${esc(targetTimeframe)}` : ''}</span>
       ${twoWeekWaitBadge}
     </div>
 
@@ -904,7 +904,7 @@ function renderReport() {
       <div class="axis-card">
         <span class="axis-name">B · Cancer-pathway urgency</span>
         <span class="axis-value">
-          <span class="band-badge tier-${esc(triageTier)}">${esc(titleCase(triageTier))}</span>
+          <span class="band-badge tier-${esc(triageTier)}">${esc(titleCase(triageTier) || 'Not graded')}</span>
           ${targetTimeframe ? `<span class="muted"> · ${esc(targetTimeframe)}</span>` : ''}
         </span>
         ${twoWeekWaitRationale && twoWeekWaitRationale.trim() !== '' ? `<div class="muted">${esc(twoWeekWaitRationale)}</div>` : ''}

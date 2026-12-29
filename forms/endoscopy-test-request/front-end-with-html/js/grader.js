@@ -16,7 +16,7 @@ import { screenAction, screenBand, unansweredFlag, unansweredQuestions } from '.
  */
 function deriveRecommendation(appropriatenessBand, completenessPercent, riskBand) {
   if (appropriatenessBand === 'usually-not-appropriate') return 'query-referrer';
-  if (completenessPercent < 50) return 'query-referrer';
+  if (completenessPercent < 100) return 'query-referrer';
   return 'accept';
 }
 
@@ -78,11 +78,10 @@ function calculateGrade(data) {
     completeness.percent,
     screen.band
   );
-  // An unanswered question is the referrer's to answer, so nothing open is accepted.
-  const open = screen.band === '' && missing.length > 0;
+  // An unanswered safety question or missing booking detail is the referrer's to answer.
   const unscored = appr.band === '';
   const recommendation =
-    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
+    derived === 'accept' && (missing.length > 0 || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(data, {
     twoWeekWaitEligible: urgency.twoWeekWaitEligible,
@@ -90,6 +89,18 @@ function calculateGrade(data) {
     riskBand: screen.band
   });
   if (missing.length > 0) flags.push(unansweredFlag(missing));
+  if (completeness.missing.length > 0) {
+    const missingLabels = completeness.missing.map((m) =>
+      m.description.replace(/^Missing /, '').replace(/\.$/, '')
+    );
+    flags.push({
+      flagId: 'F-INCOMPLETE-REQUEST-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Mandatory booking details missing: ${missingLabels.join('; ')}.`,
+      suggestedAction: 'Query the referrer for the missing mandatory booking details before accepting the request.'
+    });
+  }
 
   return {
     appropriatenessScore: appr.score,

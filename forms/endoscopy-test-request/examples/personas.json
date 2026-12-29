@@ -344,8 +344,8 @@
         "riskBand": "high",
         "provisional": false,
         "anticoagulantAction": "Not assessed. Answer the open questions before planning anticoagulant or antiplatelet treatment.",
-        "recommendation": "accept",
-        "recommendationLabel": "Accept and book",
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
         "firedRules": [
           {
             "ruleId": "R-APPROP-UPPER-GI-BLEEDING-IDEAL",
@@ -405,6 +405,13 @@
             "priority": "high",
             "description": "The pre-procedure risk band depends on questions not yet answered: NYHA class; ASA grade.",
             "suggestedAction": "Answer these questions before the request is accepted."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REQUEST-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Mandatory booking details missing: clinical question; NHS number; requested urgency.",
+            "suggestedAction": "Query the referrer for the missing mandatory booking details before accepting the request."
           }
         ]
       }

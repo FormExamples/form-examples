@@ -65,7 +65,7 @@ function scoreAppropriateness(indication, procedure) {
   if (map.ideal.includes(procedure)) {
     return {
       score: 8,
-      band: 'usually-appropriate',
+      band: appropriatenessBand(8),
       firedRule: {
         ruleId: `R-APPROP-${indicationKey}-IDEAL`,
         axis: 'appropriateness',
@@ -77,7 +77,7 @@ function scoreAppropriateness(indication, procedure) {
   if (map.plausible.includes(procedure)) {
     return {
       score: 5,
-      band: 'may-be-appropriate',
+      band: appropriatenessBand(5),
       firedRule: {
         ruleId: `R-APPROP-${indicationKey}-PLAUSIBLE`,
         axis: 'appropriateness',
@@ -89,7 +89,7 @@ function scoreAppropriateness(indication, procedure) {
   if (indication === 'other') {
     return {
       score: 5,
-      band: 'may-be-appropriate',
+      band: appropriatenessBand(5),
       firedRule: {
         ruleId: 'R-APPROP-OTHER',
         axis: 'appropriateness',
@@ -100,7 +100,7 @@ function scoreAppropriateness(indication, procedure) {
   }
   return {
     score: 2,
-    band: 'usually-not-appropriate',
+    band: appropriatenessBand(2),
     firedRule: {
       ruleId: `R-APPROP-${indicationKey}-MISMATCH`,
       axis: 'appropriateness',
@@ -193,8 +193,8 @@ const TWO_WEEK_WAIT_RULES = [
  * }}
  */
 function scoreUrgency(data) {
-  const requested = data.triage.urgency || 'routine';
-  let tier = TRIAGE_ORDER.includes(requested) && requested !== '' ? requested : 'routine';
+  const requested = data.triage.urgency || '';
+  let tier = TRIAGE_ORDER.includes(requested) ? requested : '';
   const firedRules = [];
   let twoWeekWaitEligible = false;
   const rationales = [];
@@ -226,12 +226,21 @@ function scoreUrgency(data) {
   }
 
   if (firedRules.length === 0) {
-    firedRules.push({
-      ruleId: 'R-URGENCY-REQUESTED',
-      axis: 'urgency',
-      category: 'requested',
-      description: `No suspected-cancer or acute criteria; triage follows the requested urgency (${tier}).`
-    });
+    if (tier !== '') {
+      firedRules.push({
+        ruleId: 'R-URGENCY-REQUESTED',
+        axis: 'urgency',
+        category: 'requested',
+        description: `No suspected-cancer or acute criteria; triage follows the requested urgency (${tier}).`
+      });
+    } else {
+      firedRules.push({
+        ruleId: 'R-URGENCY-UNSPECIFIED',
+        axis: 'urgency',
+        category: 'requested',
+        description: 'No suspected-cancer or acute criteria and no requested urgency recorded; triage tier withheld.'
+      });
+    }
   }
 
   return {

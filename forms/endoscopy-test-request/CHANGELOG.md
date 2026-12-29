@@ -27,8 +27,12 @@ file only records changes scoped to the **Endoscopy Test Request** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Withhold `triageTier` (`''`, `R-URGENCY-UNSPECIFIED`) when `triage.urgency` is
+  blank and no acute or NICE NG12/DG56 2WW criteria fire; require
+  `anticoagulantAgent` when `takingAnticoagulant` is ticked; query the referrer
+  (`F-INCOMPLETE-REQUEST-001`) whenever any mandatory booking field or safety
+  question is unanswered; and cover both HTML and Svelte scoring engines to
+  >=99% line coverage.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

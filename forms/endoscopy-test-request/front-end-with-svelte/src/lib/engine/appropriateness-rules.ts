@@ -92,7 +92,7 @@ export function gradeAppropriateness(r: EndoscopyRequest): {
   if (map.ideal.includes(procedure)) {
     return {
       appropriatenessScore: 8,
-      appropriatenessBand: 'usually-appropriate',
+      appropriatenessBand: appropriatenessBandForScore(8),
       firedRules: [
         {
           ruleId: `R-APPROP-${indicationKey}-IDEAL`,
@@ -106,7 +106,7 @@ export function gradeAppropriateness(r: EndoscopyRequest): {
   if (map.plausible.includes(procedure)) {
     return {
       appropriatenessScore: 5,
-      appropriatenessBand: 'may-be-appropriate',
+      appropriatenessBand: appropriatenessBandForScore(5),
       firedRules: [
         {
           ruleId: `R-APPROP-${indicationKey}-PLAUSIBLE`,
@@ -120,7 +120,7 @@ export function gradeAppropriateness(r: EndoscopyRequest): {
   if (indication === 'other') {
     return {
       appropriatenessScore: 5,
-      appropriatenessBand: 'may-be-appropriate',
+      appropriatenessBand: appropriatenessBandForScore(5),
       firedRules: [
         {
           ruleId: 'R-APPROP-OTHER',
@@ -133,7 +133,7 @@ export function gradeAppropriateness(r: EndoscopyRequest): {
   }
   return {
     appropriatenessScore: 2,
-    appropriatenessBand: 'usually-not-appropriate',
+    appropriatenessBand: appropriatenessBandForScore(2),
     firedRules: [
       {
         ruleId: `R-APPROP-${indicationKey}-MISMATCH`,

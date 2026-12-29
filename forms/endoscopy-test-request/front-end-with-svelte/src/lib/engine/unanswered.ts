@@ -20,6 +20,8 @@ export function unansweredQuestions(d: EndoscopyRequest): string[] {
     isBlank(d.redFlags.haemoglobinGL)
   )
     missing.push('haemoglobin');
+  if (d.medication.takingAnticoagulant && isBlank(d.medication.anticoagulantAgent))
+    missing.push('anticoagulant agent');
   if (d.medication.takingAntiplatelet && isBlank(d.medication.antiplateletAgent))
     missing.push('antiplatelet agent');
   if (isBlank(d.comorbidities.cardiacNyhaClass)) missing.push('NYHA class');
@@ -69,7 +71,7 @@ export function unansweredFlag(missing: string[]): Flag {
 /** The peri-procedure advice, which cannot say "none needed" while questions are open. */
 export function screenAction(d: EndoscopyRequest, action: string, missing: string[]): string {
   const raised =
-    d.medication.takingAnticoagulant ||
+    (d.medication.takingAnticoagulant && !isBlank(d.medication.anticoagulantAgent)) ||
     (d.medication.takingAntiplatelet && !isBlank(d.medication.antiplateletAgent));
   if (missing.length === 0 || raised) return action;
   return 'Not assessed. Answer the open questions before planning anticoagulant or antiplatelet treatment.';

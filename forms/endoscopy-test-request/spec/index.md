@@ -85,6 +85,7 @@ A safety question that nobody answered is not a pass. The pre-procedure risk ban
 
 - the requested procedure
 - haemoglobin, when GI bleeding or anaemia is ticked
+- the anticoagulant agent, when the patient takes an anticoagulant
 - the antiplatelet agent, when the patient takes one
 - NYHA class
 - ASA grade
@@ -98,11 +99,17 @@ While any of these is open:
   "At least" and `provisional` is true, because another answer could still raise it.
 - The request is not accepted: "accept" becomes `query-referrer`.
 - The `F-UNANSWERED-001` flag (high) lists the open questions.
-- The anticoagulant action says "Not assessed" unless an answer already calls for one.
+- The anticoagulant action says "Not assessed" unless an identified agent already calls for one.
 
 Appropriateness is not scored until the request says what is wanted and why: the score is
-`null` and its band `''`. The triage tier `routine` on a blank request is the default queue,
-not a finding.
+`null` and its band `''`. When no acute red-flag or NICE NG12/DG56 two-week-wait rule fires
+and `triage.urgency` is blank, `triageTier` is withheld (`''`, shown as "Not graded", with
+`R-URGENCY-UNSPECIFIED`) rather than defaulting to `routine`; any acute or 2WW rule still
+escalates `triageTier` immediately. Whenever any mandatory booking field in Axis C
+(`primaryIndication`, `clinicalQuestion`, `requestedProcedure`, patient name/NHS number/date
+of birth, clinician name, referral date, requested urgency, or FIT for lower-GI indications)
+is missing, `recommendation` becomes `query-referrer` and `F-INCOMPLETE-REQUEST-001` lists
+the missing fields.
 
 ## 4. Inputs and outputs
 
@@ -121,8 +128,8 @@ Required artefacts and their current status:
 | `fhir` | generated |
 | `protobuf` | generated |
 | `openapi` | generated |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
-| `front-end-with-svelte` | SvelteKit (wizard + dashboard) — not implemented |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
+| `front-end-with-svelte` | SvelteKit + Lily (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 | `back-end-with-axum-setup` | generated scaffold script |
 

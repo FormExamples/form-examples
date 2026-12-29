@@ -14,6 +14,7 @@ function unansweredQuestions(d) {
   const missing = [];
   if (isBlank(d.request.requestedProcedure)) missing.push('requested procedure');
   if ((d.redFlags.redFlagGiBleeding || d.redFlags.redFlagAnaemia) && isBlank(d.redFlags.haemoglobinGL)) missing.push('haemoglobin');
+  if (d.medication.takingAnticoagulant && isBlank(d.medication.anticoagulantAgent)) missing.push('anticoagulant agent');
   if (d.medication.takingAntiplatelet && isBlank(d.medication.antiplateletAgent)) missing.push('antiplatelet agent');
   if (isBlank(d.comorbidities.cardiacNyhaClass)) missing.push('NYHA class');
   if (isBlank(d.comorbidities.asaGrade)) missing.push('ASA grade');
@@ -56,7 +57,7 @@ function unansweredFlag(missing) {
 
 /** The peri-procedure advice, which cannot say "none needed" while questions are open. */
 function screenAction(d, action, missing) {
-  const raised = d.medication.takingAnticoagulant ||
+  const raised = (d.medication.takingAnticoagulant && !isBlank(d.medication.anticoagulantAgent)) ||
     (d.medication.takingAntiplatelet && !isBlank(d.medication.antiplateletAgent));
   if (missing.length === 0 || raised) return action;
   return 'Not assessed. Answer the open questions before planning anticoagulant or antiplatelet treatment.';

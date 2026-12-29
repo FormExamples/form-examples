@@ -87,10 +87,10 @@ export function gradeTriage(r: EndoscopyRequest): {
   twoWeekWaitRationale: string;
   firedRules: FiredRule[];
 } {
-  const requested = r.triage.urgency || 'routine';
+  const requested = r.triage.urgency || '';
   let tier: TriageTier = TRIAGE_ORDER.includes(requested as TriageTier)
     ? (requested as TriageTier)
-    : 'routine';
+    : '';
   const firedRules: FiredRule[] = [];
   let twoWeekWaitEligible = false;
   const rationales: string[] = [];
@@ -122,12 +122,22 @@ export function gradeTriage(r: EndoscopyRequest): {
   }
 
   if (firedRules.length === 0) {
-    firedRules.push({
-      ruleId: 'R-URGENCY-REQUESTED',
-      axis: 'urgency',
-      category: 'requested',
-      description: `No suspected-cancer or acute criteria; triage follows the requested urgency (${tier}).`
-    });
+    if (tier !== '') {
+      firedRules.push({
+        ruleId: 'R-URGENCY-REQUESTED',
+        axis: 'urgency',
+        category: 'requested',
+        description: `No suspected-cancer or acute criteria; triage follows the requested urgency (${tier}).`
+      });
+    } else {
+      firedRules.push({
+        ruleId: 'R-URGENCY-UNSPECIFIED',
+        axis: 'urgency',
+        category: 'requested',
+        description:
+          'No suspected-cancer or acute criteria and no requested urgency recorded; triage tier withheld.'
+      });
+    }
   }
 
   return {
