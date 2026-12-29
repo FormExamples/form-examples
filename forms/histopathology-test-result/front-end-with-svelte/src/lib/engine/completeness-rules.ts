@@ -82,6 +82,14 @@ export function gradeCompleteness(r: HistopathologyResult): {
  */
 const conclusionItems: { label: string; recorded: (r: HistopathologyResult) => boolean }[] = [
   {
+    label: 'specimen type',
+    recorded: (r) => r.specimenType.trim() !== ''
+  },
+  {
+    label: 'specimen site',
+    recorded: (r) => r.specimenSite.trim() !== ''
+  },
+  {
     label: 'specimen adequacy',
     recorded: (r) => r.specimenAdequacy !== ''
   },

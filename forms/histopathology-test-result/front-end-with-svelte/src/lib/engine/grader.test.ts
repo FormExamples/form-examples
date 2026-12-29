@@ -232,6 +232,8 @@ describe('while the report is incomplete', () => {
   });
 
   it.each<[string, Partial<HistopathologyResult>]>([
+    ['specimen type', { specimenType: '' }],
+    ['specimen site', { specimenSite: '' }],
     ['specimen adequacy', { specimenAdequacy: '' }],
     ['microscopic description', { microscopicDescription: '' }],
     ['diagnosis', { diagnosis: '' }],

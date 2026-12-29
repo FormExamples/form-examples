@@ -50,7 +50,12 @@ export function hasAnyAbnormalFinding(r: HistopathologyResult): boolean {
     r.malignancyPresent ||
     hasInvolvedMargin(r) ||
     r.resectionMargins === 'close' ||
-    r.lymphovascularInvasion
+    r.lymphovascularInvasion ||
+    r.tumourType.trim() !== '' ||
+    (r.histologicalGrade !== '' && r.histologicalGrade !== 'not-applicable') ||
+    r.tnmPt.trim() !== '' ||
+    r.tnmPn.trim() !== '' ||
+    r.tnmPm.trim() !== ''
   );
 }
 

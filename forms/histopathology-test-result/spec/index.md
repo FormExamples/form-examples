@@ -44,9 +44,10 @@ See [`index.md`](../index.md) for the scoring instrument, ranges, and categories
 
 A blank or partly filled report must not say that the test was normal. This
 rule is the same in every `-test-result` form, and follows [incomplete
-assessments](../../../spec/incomplete-assessment/index.md). In this form, a
-normal result rests on:
+assessments](../../../spec/incomplete-assessment/index.md). In this form, a normal result rests on:
 
+- specimen type
+- specimen site
 - specimen adequacy
 - microscopic description
 - diagnosis
@@ -63,7 +64,13 @@ While any of these is missing:
 
 Clinical history, comparison with earlier results and similar context lower the
 completeness score, but do not hold back the result. Inconclusive is a recorded
-outcome, not a synonym for blank.
+outcome, not a synonym for blank: an `inadequate` specimen (or `suboptimal`
+specimen with no diagnosis) is classified `inconclusive` only when no critical
+or abnormal finding is recorded, and withholds `abnormalitySeverity` (`''`)
+rather than reporting `none`. Structured tumour fields (`tumourType`,
+`histologicalGrade` other than `not-applicable`, and `tnmPt`/`tnmPn`/`tnmPm`)
+are included in `hasAnyAbnormalFinding` so they cannot classify as `normal` even
+if `malignancyPresent` is unset.
 
 ## 4. Inputs and outputs
 
@@ -81,8 +88,8 @@ Required artefacts and their current status:
 | `xml` | generated |
 | `fhir` | generated |
 | `protobuf` | generated |
-| `openapi` | generated — not implemented |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
+| `openapi` | generated |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
 | `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 

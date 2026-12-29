@@ -89,12 +89,9 @@ function deriveRecommendation(classification, severity, urgency) {
   if (urgency === '') return '';
   if (urgency === 'critical-alert') return 'urgent-review';
   if (urgency === 'urgent') return 'specialist-referral';
-  if (severity === 'major') return 'specialist-referral';
   if (classification === 'inconclusive') return 'further-testing';
-  if (severity === 'moderate') return 'further-testing';
   if (severity === 'minor') return 'routine-follow-up';
-  if (classification === 'normal') return 'no-action';
-  return 'routine-follow-up';
+  return 'no-action';
 }
 
 export { calculateGrade, deriveRecommendation };

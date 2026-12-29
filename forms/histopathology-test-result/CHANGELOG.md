@@ -13,26 +13,12 @@ file only records changes scoped to the **Histopathology Test Result** form.
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
-
-### Changed
-- _Pending — record schema migrations, scoring-engine behaviour changes,
-  re-banding of composite risk, front-end UX changes, breaking renames._
-
-### Deprecated
-- _Pending._
-
-### Removed
-- _Pending._
+- `examples/engine-checks.cjs` covering high-grade / nodal / metastatic malignancy (`R-SEV-MAJOR-02`), inadequate and suboptimal specimens (`R-CLASS-INCONCLUSIVE-01/02`, `R-SEV-NONE-02`, `R-FU-RECOMMENDED-02`, `F-INADEQUATE-TECHNIQUE-001`), close margin and lymphovascular invasion without malignancy (`R-CLASS-ABNORMAL-02`, `R-SEV-MINOR-01`, `R-FU-RECOMMENDED-01`), involved margin without malignancy (`F-ABNORMAL-ACTION-002`), missing pT stage (`F-MISSING-MEASUREMENT-001`), custom `reportingCategory`, structured tumour fields without `malignancyPresent`, and required conclusion omissions (`specimenType`, `specimenSite`, `specimenAdequacy`, `microscopicDescription`, `diagnosis`, `impression`).
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
-
-### Security
-- _Pending — record fixes affecting PHI handling, audit logging, or access
-  control._
+- Preserve confirmed malignancy and other abnormal findings over `specimenAdequacy === 'inadequate'` so an inadequate specimen cannot hide malignancy as `inconclusive`.
+- Withhold `abnormalitySeverity` (`''`) on `inconclusive` studies instead of reporting `'none'`.
+- Require `specimenType` and `specimenSite` before reporting `normal`, include structured tumour fields (`tumourType`, `histologicalGrade`, `tnmPt`/`tnmPn`/`tnmPm`) in `hasAnyAbnormalFinding`, and remove unreachable branches in `deriveRecommendation` on both HTML and Svelte engines.
 
 ## Versioning policy
 

@@ -36,16 +36,6 @@ export function classifyResult(r: HistopathologyResult): {
     return { resultClassification: 'critical', firedRules };
   }
 
-  if (r.specimenAdequacy === 'inadequate') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-01',
-      axis: 'classification',
-      category: 'inadequate-specimen',
-      description: 'Specimen was inadequate for diagnosis; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
-  }
-
   if (r.malignancyPresent) {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-01',
@@ -62,9 +52,19 @@ export function classifyResult(r: HistopathologyResult): {
       axis: 'classification',
       category: 'abnormal-finding',
       description:
-        'One or more abnormal structured findings (close margin or lymphovascular invasion) are present; classified as abnormal.'
+        'One or more abnormal structured findings (close margin, lymphovascular invasion, or tumour staging/grade) are present; classified as abnormal.'
     });
     return { resultClassification: 'abnormal', firedRules };
+  }
+
+  if (r.specimenAdequacy === 'inadequate') {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCONCLUSIVE-01',
+      axis: 'classification',
+      category: 'inadequate-specimen',
+      description: 'Specimen was inadequate for diagnosis; classified as inconclusive.'
+    });
+    return { resultClassification: 'inconclusive', firedRules };
   }
 
   if (r.specimenAdequacy === 'suboptimal' && r.diagnosis.trim() === '') {
