@@ -1,4 +1,6 @@
 import type { DexaRequest, TriageTier, FiredRule } from './types';
+import { validFrax } from './appropriateness-rules';
+import { gradeCompleteness } from './completeness-rules';
 
 // ──────────────────────────────────────────────
 // Axis D — Triage priority (high-acuity escalation)
@@ -24,9 +26,7 @@ function maxTier(a: TriageTier, b: TriageTier): TriageTier {
 /** Whether the FRAX major-fracture probability is at or above a threshold. */
 function fraxAtOrAbove(d: DexaRequest, threshold: number): boolean {
   const v = d.riskFactors.fraxMajorFracturePercent;
-  if (v === null || v === undefined) return false;
-  const n = Number(v);
-  return !Number.isNaN(n) && n >= threshold;
+  return validFrax(v) && v >= threshold;
 }
 
 interface TriageRule {
@@ -62,7 +62,10 @@ const TRIAGE_RULES: TriageRule[] = [
  * Axis D — compute the triage tier, target timeframe, and fired triage rules.
  * The requested urgency can raise but never lower the computed tier.
  */
-export function gradeTriage(d: DexaRequest): {
+export function gradeTriage(
+  d: DexaRequest,
+  complete = gradeCompleteness(d).review.length === 0
+): {
   triageTier: TriageTier;
   targetTimeframe: string;
   firedRules: FiredRule[];
@@ -85,7 +88,15 @@ export function gradeTriage(d: DexaRequest): {
     }
   }
 
-  if (firedRules.length === 0) {
+  if (!complete && tier === 'routine') {
+    tier = '';
+    firedRules.push({
+      ruleId: 'R-TRIAGE-INCOMPLETE',
+      axis: 'triage',
+      category: 'incomplete',
+      description: 'Routine triage withheld pending review of the incomplete request.'
+    });
+  } else if (firedRules.length === 0) {
     firedRules.push({
       ruleId: 'R-TRIAGE-REQUESTED',
       axis: 'triage',

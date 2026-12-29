@@ -45,6 +45,36 @@ incomplete or urgent.
 A high-acuity factor (recent fragility fracture, very high FRAX risk, long-term
 high-dose steroids) **escalates** the triage tier regardless of the other axes.
 
+### When a request needs review
+
+An incomplete request must not be accepted automatically or given a routine
+triage tier or low radiation-safety clearance. This follows [incomplete
+assessments](../../../spec/incomplete-assessment/index.md).
+
+- Automatic booking (`recommendation: 'accept'`) requires all 16 weighted
+  checklist points (`primaryIndication`, `clinicalQuestion`, `scanRegion`,
+  valid `fraxMajorFracturePercent` in `0`–`100`, patient `givenName` and
+  `familyName`, `nhsNumber`, valid `dateOfBirth`, `clinicianName`, valid
+  `referralDate`, and recognized `urgency`), plus recorded `pregnancyStatus`,
+  recorded boolean fracture-risk factors (`previousFragilityFracture`,
+  `longTermSteroids`, `parentalHipFracture`), valid optional `weightKg`
+  (`> 0` and `<= 500`), a valid `previousDexaDate` whenever a prior DEXA
+  result (`normal`, `osteopenia`, or `osteoporosis`) is recorded, and valid
+  optional dates when supplied.
+- Known or suspected pregnancy (`pregnant` or `possible`) takes precedence on
+  Axis B even when `scanRegion` is blank, setting `radiationDoseBand: 'high'`
+  (`R-SAFETY-PREGNANCY`) and `recommendation: 'redirect'`.
+- When `scanRegion` is missing or unrecognized, or `pregnancyStatus` is
+  missing or unrecognized (and pregnancy is not known or suspected), Axis B
+  withholds `radiationDoseBand` (`''`) rather than clearing the scan as low or
+  moderate dose.
+- While any required item is missing or invalid, routine triage is withheld
+  (`triageTier: ''`, `targetTimeframe: ''`, `R-TRIAGE-INCOMPLETE`), while
+  urgent escalations (`previousFragilityFracture`, valid `FRAX >= 30`,
+  `longTermSteroids`, or requested `urgent`) are preserved; `F-INCOMPLETE-REQUEST-001`
+  (medium) lists the items to review; and `recommendation` is `'query-referrer'`
+  unless `radiationDoseBand === 'high'` (`'redirect'`).
+
 ### Scan region and indication
 
 | Scan region | Typical use |
@@ -84,8 +114,8 @@ Required artefacts and their current status:
 | `fhir` | generated |
 | `protobuf` | generated |
 | `openapi` | generated |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
-| `front-end-with-svelte` | SvelteKit (wizard + dashboard) — not implemented |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
+| `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 | `back-end-with-axum-setup` | generated scaffold script |
 

@@ -1,4 +1,6 @@
 import type { DexaRequest, Flag, FlagPriority } from './types';
+import { validFrax } from './appropriateness-rules';
+import { gradeCompleteness, recorded, validDate } from './completeness-rules';
 
 // ──────────────────────────────────────────────
 // Safety-flag detection — independent of the four axes.
@@ -18,20 +20,17 @@ const FRAX_HIGH_FLAG_THRESHOLD = 30;
 /** Whether the FRAX major-fracture probability is at or above a threshold. */
 function fraxAtOrAbove(d: DexaRequest, threshold: number): boolean {
   const v = d.riskFactors.fraxMajorFracturePercent;
-  if (v === null || v === undefined) return false;
-  const n = Number(v);
-  return !Number.isNaN(n) && n >= threshold;
+  return validFrax(v) && v >= threshold;
 }
 
 /** Whether a meaningful prior DEXA within the duplicate window is recorded. */
 function isDuplicateRecentDexa(d: DexaRequest): boolean {
   const prev = d.previousDexa.previousDexa;
   const date = d.previousDexa.previousDexaDate;
-  const hasPrior = prev !== '' && prev !== 'none' && prev !== 'unknown';
-  if (!hasPrior || !date) return false;
+  const hasPrior = prev === 'normal' || prev === 'osteopenia' || prev === 'osteoporosis';
+  if (!hasPrior || !validDate(date)) return false;
   if (d.request.primaryIndication === 'monitoring-treatment') return false;
   const then = Date.parse(date);
-  if (Number.isNaN(then)) return false;
   const ageDays = (Date.now() - then) / (1000 * 60 * 60 * 24);
   return ageDays >= 0 && ageDays < DUPLICATE_DEXA_DAYS;
 }
@@ -39,7 +38,7 @@ function isDuplicateRecentDexa(d: DexaRequest): boolean {
 /**
  * Detect safety flags for a DEXA bone-density request.
  */
-export function detectFlags(d: DexaRequest): Flag[] {
+export function detectFlags(d: DexaRequest, context?: { review?: string[] }): Flag[] {
   const flags: Flag[] = [];
 
   // --- High-acuity clinical factors ----------------------------------
@@ -99,7 +98,7 @@ export function detectFlags(d: DexaRequest): Flag[] {
       suggestedAction: 'Query the referrer for the clinical indication before vetting.'
     });
   }
-  if (!d.request.clinicalQuestion || d.request.clinicalQuestion.trim() === '') {
+  if (!recorded(d.request.clinicalQuestion)) {
     flags.push({
       flagId: 'F-MISSING-CLINICAL-QUESTION-001',
       category: 'missing-clinical-question',
@@ -118,6 +117,18 @@ export function detectFlags(d: DexaRequest): Flag[] {
       description: 'Indication or scan region recorded as "other".',
       suggestedAction:
         'Review the free-text history to confirm the request is justified and correctly sited.'
+    });
+  }
+
+  const review = context?.review ?? gradeCompleteness(d).review;
+  if (review.length > 0) {
+    flags.push({
+      flagId: 'F-INCOMPLETE-REQUEST-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Request incomplete. Review: ${review.join(', ')}.`,
+      suggestedAction:
+        'Treat any grades as provisional. Resolve outstanding items before booking without delaying urgent assessment.'
     });
   }
 

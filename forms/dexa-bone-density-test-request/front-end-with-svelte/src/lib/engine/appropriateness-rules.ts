@@ -29,6 +29,12 @@ const INDICATION_REGION_MAP: Record<string, { ideal: string[]; plausible: string
 export const FRAX_INTERVENTION_THRESHOLD = 20;
 export const FRAX_HIGH_THRESHOLD = 30;
 
+const DOSE_REGIONS = new Set(['hip', 'spine', 'hip-and-spine', 'forearm', 'whole-body', 'other']);
+
+export function validFrax(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
+}
+
 /** Map a 1–9 appropriateness score to its band. */
 export function appropriatenessBand(score: number): AppropriatenessBand {
   if (score >= 7) return 'usually-appropriate';
@@ -51,7 +57,7 @@ export function gradeAppropriateness(r: DexaRequest): {
   const fraxPercent = r.riskFactors.fraxMajorFracturePercent;
   const firedRules: FiredRule[] = [];
 
-  if (!indication || !scanRegion) {
+  if (!Object.hasOwn(INDICATION_REGION_MAP, indication) || !DOSE_REGIONS.has(scanRegion)) {
     firedRules.push({
       ruleId: 'R-APPROP-UNSPECIFIED',
       axis: 'appropriateness',
@@ -61,7 +67,7 @@ export function gradeAppropriateness(r: DexaRequest): {
     return { appropriatenessScore: 5, appropriatenessBand: 'may-be-appropriate', firedRules };
   }
 
-  const map = INDICATION_REGION_MAP[indication] || { ideal: [], plausible: [] };
+  const map = INDICATION_REGION_MAP[indication];
   const indicationKey = indication.toUpperCase().replace(/[^A-Z]+/g, '-');
 
   let score: number;
@@ -101,26 +107,24 @@ export function gradeAppropriateness(r: DexaRequest): {
   }
 
   // FRAX adjustment (NOGG / FRAX intervention thresholds).
-  if (fraxPercent !== null && fraxPercent !== undefined) {
+  if (validFrax(fraxPercent)) {
     const frax = Number(fraxPercent);
-    if (!Number.isNaN(frax)) {
-      if (frax >= FRAX_INTERVENTION_THRESHOLD) {
-        score = Math.min(9, score + 1);
-        firedRules.push({
-          ruleId: 'R-APPROP-FRAX-ABOVE-THRESHOLD',
-          axis: 'appropriateness',
-          category: 'frax',
-          description: `FRAX major-fracture probability (${frax}%) is at or above the NOGG intervention threshold; DEXA strongly supported.`
-        });
-      } else if (frax < 5 && indication === 'osteoporosis-screening') {
-        score = Math.max(1, score - 2);
-        firedRules.push({
-          ruleId: 'R-APPROP-FRAX-LOW',
-          axis: 'appropriateness',
-          category: 'frax',
-          description: `Low FRAX major-fracture probability (${frax}%) for a screening request; reassess whether DEXA is required now.`
-        });
-      }
+    if (frax >= FRAX_INTERVENTION_THRESHOLD) {
+      score = Math.min(9, score + 1);
+      firedRules.push({
+        ruleId: 'R-APPROP-FRAX-ABOVE-THRESHOLD',
+        axis: 'appropriateness',
+        category: 'frax',
+        description: `FRAX major-fracture probability (${frax}%) is at or above the NOGG intervention threshold; DEXA strongly supported.`
+      });
+    } else if (frax < 5 && indication === 'osteoporosis-screening') {
+      score = Math.max(1, score - 2);
+      firedRules.push({
+        ruleId: 'R-APPROP-FRAX-LOW',
+        axis: 'appropriateness',
+        category: 'frax',
+        description: `Low FRAX major-fracture probability (${frax}%) for a screening request; reassess whether DEXA is required now.`
+      });
     }
   }
 

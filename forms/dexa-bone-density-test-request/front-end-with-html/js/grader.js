@@ -12,10 +12,9 @@ import { evaluateRadiationSafety, scoreAppropriateness, scoreCompleteness, score
  * Derive an overall recommendation for the imaging vetting desk from the four
  * axes. Least-alarming wins only when nothing escalates.
  */
-function deriveRecommendation(appropriatenessBand, radiationDoseBand, completenessPercent) {
+function deriveRecommendation(appropriatenessBand, radiationDoseBand, completenessPercent, complete = completenessPercent === 100) {
   if (radiationDoseBand === 'high') return 'redirect';
-  if (appropriatenessBand === 'usually-not-appropriate') return 'query-referrer';
-  if (completenessPercent < 50) return 'query-referrer';
+  if (appropriatenessBand === 'usually-not-appropriate' || !complete || !radiationDoseBand) return 'query-referrer';
   return 'accept';
 }
 
@@ -65,19 +64,21 @@ function calculateGrade(data) {
 
   // Axis C — completeness.
   const completeness = scoreCompleteness(data);
+  const complete = completeness.review.length === 0;
   for (const m of completeness.missing) firedRules.push(m);
 
   // Axis D — triage.
-  const triage = scoreTriage(data);
+  const triage = scoreTriage(data, complete);
   for (const r of triage.firedRules) firedRules.push(r);
 
   const recommendation = deriveRecommendation(
     appr.band,
     safety.band,
-    completeness.percent
+    completeness.percent,
+    complete
   );
 
-  const flags = detectFlags(data, { radiationDoseBand: safety.band });
+  const flags = detectFlags(data, { radiationDoseBand: safety.band, review: completeness.review });
 
   return {
     appropriatenessScore: appr.score,

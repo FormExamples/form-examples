@@ -29,16 +29,6 @@ export function gradeSafety(r: DexaRequest): {
   const pregnancyStatus = r.patient.pregnancyStatus;
   const firedRules: FiredRule[] = [];
 
-  if (!scanRegion) {
-    firedRules.push({
-      ruleId: 'R-SAFETY-UNKNOWN',
-      axis: 'safety',
-      category: 'unspecified',
-      description: 'Scan region not yet specified — radiation dose not assessed.'
-    });
-    return { radiationDoseBand: '', safetyNote: '', firedRules };
-  }
-
   const pregnant = pregnancyStatus === 'pregnant' || pregnancyStatus === 'possible';
   if (pregnant) {
     firedRules.push({
@@ -56,7 +46,27 @@ export function gradeSafety(r: DexaRequest): {
     };
   }
 
-  const band = DOSE_BY_REGION[scanRegion] || 'low';
+  if (!Object.hasOwn(DOSE_BY_REGION, scanRegion)) {
+    firedRules.push({
+      ruleId: 'R-SAFETY-UNKNOWN',
+      axis: 'safety',
+      category: 'unspecified',
+      description: 'Scan region not yet specified — radiation dose not assessed.'
+    });
+    return { radiationDoseBand: '', safetyNote: '', firedRules };
+  }
+
+  if (pregnancyStatus !== 'not-pregnant' && pregnancyStatus !== 'not-applicable') {
+    firedRules.push({
+      ruleId: 'R-SAFETY-PREGNANCY-UNKNOWN',
+      axis: 'safety',
+      category: 'pregnancy',
+      description: 'Pregnancy status not yet recorded — radiation safety not cleared.'
+    });
+    return { radiationDoseBand: '', safetyNote: '', firedRules };
+  }
+
+  const band = DOSE_BY_REGION[scanRegion];
   const regionKey = scanRegion.toUpperCase().replace(/[^A-Z]+/g, '-');
   if (band === 'moderate') {
     firedRules.push({

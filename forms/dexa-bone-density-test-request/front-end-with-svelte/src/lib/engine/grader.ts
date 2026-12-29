@@ -26,11 +26,12 @@ export const RECOMMENDATION_LABELS: Record<string, string> = {
 export function deriveRecommendation(
   appropriatenessBand: AppropriatenessBand,
   radiationDoseBand: RadiationDoseBand,
-  completenessPercent: number
+  completenessPercent: number,
+  complete = completenessPercent === 100
 ): Recommendation {
   if (radiationDoseBand === 'high') return 'redirect';
-  if (appropriatenessBand === 'usually-not-appropriate') return 'query-referrer';
-  if (completenessPercent < 50) return 'query-referrer';
+  if (appropriatenessBand === 'usually-not-appropriate' || !complete || !radiationDoseBand)
+    return 'query-referrer';
   return 'accept';
 }
 
@@ -64,19 +65,21 @@ export function calculateGrade(data: DexaRequest): GradingResult {
 
   // Axis C — completeness.
   const completeness = gradeCompleteness(data);
+  const complete = completeness.review.length === 0;
   firedRules.push(...completeness.firedRules);
 
   // Axis D — triage.
-  const triage = gradeTriage(data);
+  const triage = gradeTriage(data, complete);
   firedRules.push(...triage.firedRules);
 
   const recommendation = deriveRecommendation(
     appr.appropriatenessBand,
     safety.radiationDoseBand,
-    completeness.completenessPercent
+    completeness.completenessPercent,
+    complete
   );
 
-  const flags = detectFlags(data);
+  const flags = detectFlags(data, { review: completeness.review });
 
   return {
     appropriatenessScore: appr.appropriatenessScore,

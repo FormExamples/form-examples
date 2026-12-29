@@ -41,6 +41,24 @@ const INDICATION_REGION_MAP = {
 const FRAX_INTERVENTION_THRESHOLD = 20;
 const FRAX_HIGH_THRESHOLD = 30;
 
+function recorded(value) {
+  return typeof value === 'string' && value.trim() !== '';
+}
+
+function validDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(value);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+function validFrax(value) {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
+}
+
+function validWeight(value) {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0 && value <= 500;
+}
+
 /**
  * Score appropriateness (1-9) for an indication x scanRegion pairing, then
  * nudge by the FRAX major-fracture probability. Defaults to a neutral
@@ -49,7 +67,7 @@ const FRAX_HIGH_THRESHOLD = 30;
  * @returns {{ score:number, band:string, firedRule:object|null, fraxRule:object|null }}
  */
 function scoreAppropriateness(indication, scanRegion, fraxPercent) {
-  if (!indication || !scanRegion) {
+  if (!Object.hasOwn(INDICATION_REGION_MAP, indication) || !Object.hasOwn(DOSE_BY_REGION, scanRegion)) {
     return {
       score: 5,
       band: 'may-be-appropriate',
@@ -63,16 +81,14 @@ function scoreAppropriateness(indication, scanRegion, fraxPercent) {
     };
   }
 
-  const map = INDICATION_REGION_MAP[indication] || { ideal: [], plausible: [] };
+  const map = INDICATION_REGION_MAP[indication];
   const indicationKey = indication.toUpperCase().replace(/[^A-Z]+/g, '-');
 
   let score;
-  let band;
   let firedRule;
 
   if (map.ideal.includes(scanRegion)) {
     score = 8;
-    band = 'usually-appropriate';
     firedRule = {
       ruleId: `R-APPROP-${indicationKey}-IDEAL`,
       axis: 'appropriateness',
@@ -81,7 +97,6 @@ function scoreAppropriateness(indication, scanRegion, fraxPercent) {
     };
   } else if (map.plausible.includes(scanRegion)) {
     score = 5;
-    band = 'may-be-appropriate';
     firedRule = {
       ruleId: `R-APPROP-${indicationKey}-PLAUSIBLE`,
       axis: 'appropriateness',
@@ -90,7 +105,6 @@ function scoreAppropriateness(indication, scanRegion, fraxPercent) {
     };
   } else if (indication === 'other') {
     score = 5;
-    band = 'may-be-appropriate';
     firedRule = {
       ruleId: 'R-APPROP-OTHER',
       axis: 'appropriateness',
@@ -99,7 +113,6 @@ function scoreAppropriateness(indication, scanRegion, fraxPercent) {
     };
   } else {
     score = 2;
-    band = 'usually-not-appropriate';
     firedRule = {
       ruleId: `R-APPROP-${indicationKey}-MISMATCH`,
       axis: 'appropriateness',
@@ -110,26 +123,24 @@ function scoreAppropriateness(indication, scanRegion, fraxPercent) {
 
   // FRAX adjustment (NOGG / FRAX intervention thresholds).
   let fraxRule = null;
-  if (fraxPercent !== null && fraxPercent !== undefined && fraxPercent !== '') {
+  if (validFrax(fraxPercent)) {
     const frax = Number(fraxPercent);
-    if (!Number.isNaN(frax)) {
-      if (frax >= FRAX_INTERVENTION_THRESHOLD) {
-        score = Math.min(9, score + 1);
-        fraxRule = {
-          ruleId: 'R-APPROP-FRAX-ABOVE-THRESHOLD',
-          axis: 'appropriateness',
-          category: 'frax',
-          description: `FRAX major-fracture probability (${frax}%) is at or above the NOGG intervention threshold; DEXA strongly supported.`
-        };
-      } else if (frax < 5 && indication === 'osteoporosis-screening') {
-        score = Math.max(1, score - 2);
-        fraxRule = {
-          ruleId: 'R-APPROP-FRAX-LOW',
-          axis: 'appropriateness',
-          category: 'frax',
-          description: `Low FRAX major-fracture probability (${frax}%) for a screening request; reassess whether DEXA is required now.`
-        };
-      }
+    if (frax >= FRAX_INTERVENTION_THRESHOLD) {
+      score = Math.min(9, score + 1);
+      fraxRule = {
+        ruleId: 'R-APPROP-FRAX-ABOVE-THRESHOLD',
+        axis: 'appropriateness',
+        category: 'frax',
+        description: `FRAX major-fracture probability (${frax}%) is at or above the NOGG intervention threshold; DEXA strongly supported.`
+      };
+    } else if (frax < 5 && indication === 'osteoporosis-screening') {
+      score = Math.max(1, score - 2);
+      fraxRule = {
+        ruleId: 'R-APPROP-FRAX-LOW',
+        axis: 'appropriateness',
+        category: 'frax',
+        description: `Low FRAX major-fracture probability (${frax}%) for a screening request; reassess whether DEXA is required now.`
+      };
     }
   }
 
@@ -167,19 +178,6 @@ const DOSE_BY_REGION = {
  * @returns {{ band:string, note:string, firedRule:object|null }}
  */
 function evaluateRadiationSafety(scanRegion, pregnancyStatus) {
-  if (!scanRegion) {
-    return {
-      band: '',
-      note: '',
-      firedRule: {
-        ruleId: 'R-SAFETY-UNKNOWN',
-        axis: 'safety',
-        category: 'unspecified',
-        description: 'Scan region not yet specified — radiation dose not assessed.'
-      }
-    };
-  }
-
   const pregnant = pregnancyStatus === 'pregnant' || pregnancyStatus === 'possible';
   if (pregnant) {
     return {
@@ -194,7 +192,33 @@ function evaluateRadiationSafety(scanRegion, pregnancyStatus) {
     };
   }
 
-  const band = DOSE_BY_REGION[scanRegion] || 'low';
+  if (!Object.hasOwn(DOSE_BY_REGION, scanRegion)) {
+    return {
+      band: '',
+      note: '',
+      firedRule: {
+        ruleId: 'R-SAFETY-UNKNOWN',
+        axis: 'safety',
+        category: 'unspecified',
+        description: 'Scan region not yet specified — radiation dose not assessed.'
+      }
+    };
+  }
+
+  if (pregnancyStatus !== 'not-pregnant' && pregnancyStatus !== 'not-applicable') {
+    return {
+      band: '',
+      note: '',
+      firedRule: {
+        ruleId: 'R-SAFETY-PREGNANCY-UNKNOWN',
+        axis: 'safety',
+        category: 'pregnancy',
+        description: 'Pregnancy status not yet recorded — radiation safety not cleared.'
+      }
+    };
+  }
+
+  const band = DOSE_BY_REGION[scanRegion];
   const regionKey = scanRegion.toUpperCase().replace(/[^A-Z]+/g, '-');
   if (band === 'moderate') {
     return {
@@ -229,32 +253,29 @@ function evaluateRadiationSafety(scanRegion, pregnancyStatus) {
 // percentage of weighted points present.
 
 const COMPLETENESS_FIELDS = [
-  { weight: 3, present: (d) => !!d.request.primaryIndication, ruleId: 'R-COMPLETE-INDICATION', label: 'primary indication' },
-  { weight: 3, present: (d) => !!d.request.clinicalQuestion && d.request.clinicalQuestion.trim() !== '', ruleId: 'R-COMPLETE-CLINICAL-QUESTION', label: 'clinical question' },
-  { weight: 2, present: (d) => !!d.request.scanRegion, ruleId: 'R-COMPLETE-SCAN-REGION', label: 'requested scan region' },
+  { weight: 3, present: (d) => Object.hasOwn(INDICATION_REGION_MAP, d.request.primaryIndication), ruleId: 'R-COMPLETE-INDICATION', label: 'primary indication' },
+  { weight: 3, present: (d) => recorded(d.request.clinicalQuestion), ruleId: 'R-COMPLETE-CLINICAL-QUESTION', label: 'clinical question' },
+  { weight: 2, present: (d) => Object.hasOwn(DOSE_BY_REGION, d.request.scanRegion), ruleId: 'R-COMPLETE-SCAN-REGION', label: 'requested scan region' },
   { weight: 2, present: (d) => fraxPresent(d), ruleId: 'R-COMPLETE-FRAX', label: 'FRAX major-fracture probability' },
-  { weight: 1, present: (d) => !!d.patient.givenName && !!d.patient.familyName, ruleId: 'R-COMPLETE-PATIENT-NAME', label: 'patient name' },
-  { weight: 1, present: (d) => !!d.patient.nhsNumber, ruleId: 'R-COMPLETE-NHS-NUMBER', label: 'NHS number' },
-  { weight: 1, present: (d) => !!d.patient.dateOfBirth, ruleId: 'R-COMPLETE-DOB', label: 'date of birth' },
-  { weight: 1, present: (d) => !!d.clinician.clinicianName, ruleId: 'R-COMPLETE-CLINICIAN', label: 'requesting clinician' },
-  { weight: 1, present: (d) => !!d.clinician.referralDate, ruleId: 'R-COMPLETE-REFERRAL-DATE', label: 'referral date' },
-  { weight: 1, present: (d) => !!d.triage.urgency, ruleId: 'R-COMPLETE-URGENCY', label: 'requested urgency' }
+  { weight: 1, present: (d) => recorded(d.patient.givenName) && recorded(d.patient.familyName), ruleId: 'R-COMPLETE-PATIENT-NAME', label: 'patient name' },
+  { weight: 1, present: (d) => recorded(d.patient.nhsNumber), ruleId: 'R-COMPLETE-NHS-NUMBER', label: 'NHS number' },
+  { weight: 1, present: (d) => validDate(d.patient.dateOfBirth), ruleId: 'R-COMPLETE-DOB', label: 'date of birth' },
+  { weight: 1, present: (d) => recorded(d.clinician.clinicianName), ruleId: 'R-COMPLETE-CLINICIAN', label: 'requesting clinician' },
+  { weight: 1, present: (d) => validDate(d.clinician.referralDate), ruleId: 'R-COMPLETE-REFERRAL-DATE', label: 'referral date' },
+  { weight: 1, present: (d) => TRIAGE_ORDER.includes(d.triage.urgency), ruleId: 'R-COMPLETE-URGENCY', label: 'requested urgency' }
 ];
 
 function fraxPresent(d) {
-  return (
-    d.riskFactors.fraxMajorFracturePercent !== null &&
-    d.riskFactors.fraxMajorFracturePercent !== undefined &&
-    d.riskFactors.fraxMajorFracturePercent !== ''
-  );
+  return validFrax(d.riskFactors.fraxMajorFracturePercent);
 }
 
 /**
  * Compute weighted completeness 0-100 and the missing-field rules.
  *
- * @returns {{ percent:number, missing:object[] }}
+ * @returns {{ percent:number, missing:object[], review:string[] }}
  */
 function scoreCompleteness(data) {
+  const review = [];
   let totalWeight = 0;
   let presentWeight = 0;
   const missing = [];
@@ -263,6 +284,7 @@ function scoreCompleteness(data) {
     if (f.present(data)) {
       presentWeight += f.weight;
     } else {
+      review.push(f.label);
       missing.push({
         ruleId: f.ruleId,
         axis: 'completeness',
@@ -271,8 +293,30 @@ function scoreCompleteness(data) {
       });
     }
   }
-  const percent = totalWeight === 0 ? 0 : Math.round((presentWeight / totalWeight) * 100);
-  return { percent, missing };
+  const percent = Math.round((presentWeight / totalWeight) * 100);
+  if (!['not-pregnant', 'not-applicable', 'possible', 'pregnant'].includes(data.patient.pregnancyStatus)) {
+    review.push('pregnancy status');
+  }
+  const { previousFragilityFracture, longTermSteroids, parentalHipFracture, weightKg } = data.riskFactors;
+  if (![previousFragilityFracture, longTermSteroids, parentalHipFracture].every((v) => typeof v === 'boolean')) {
+    review.push('fracture risk factors');
+  }
+  if (weightKg != null && weightKg !== '' && !validWeight(weightKg)) {
+    review.push('valid weight');
+  }
+  const prev = data.previousDexa.previousDexa;
+  const prevDate = data.previousDexa.previousDexaDate;
+  if (['normal', 'osteopenia', 'osteoporosis'].includes(prev)) {
+    if (!validDate(prevDate)) review.push('previous DEXA date');
+  } else if (prev !== '' && prev !== 'none' && prev !== 'unknown') {
+    review.push('previous DEXA status');
+  } else if (prevDate && !validDate(prevDate)) {
+    review.push('valid previous DEXA date');
+  }
+  if (data.triage.requestedByDate && !validDate(data.triage.requestedByDate)) {
+    review.push('valid requested-by date');
+  }
+  return { percent, missing, review };
 }
 
 // ----------------------------------------------------------------------
@@ -320,9 +364,7 @@ const TRIAGE_RULES = [
 
 function fraxAtOrAbove(d, threshold) {
   const v = d.riskFactors.fraxMajorFracturePercent;
-  if (v === null || v === undefined || v === '') return false;
-  const n = Number(v);
-  return !Number.isNaN(n) && n >= threshold;
+  return validFrax(v) && v >= threshold;
 }
 
 /**
@@ -330,7 +372,7 @@ function fraxAtOrAbove(d, threshold) {
  *
  * @returns {{ tier:string, targetTimeframe:string, firedRules:object[] }}
  */
-function scoreTriage(data) {
+function scoreTriage(data, complete = scoreCompleteness(data).review.length === 0) {
   const requested = data.triage.urgency || 'routine';
   let tier = TRIAGE_ORDER.includes(requested) ? requested : 'routine';
   const firedRules = [];
@@ -347,7 +389,15 @@ function scoreTriage(data) {
     }
   }
 
-  if (firedRules.length === 0) {
+  if (!complete && tier === 'routine') {
+    tier = '';
+    firedRules.push({
+      ruleId: 'R-TRIAGE-INCOMPLETE',
+      axis: 'triage',
+      category: 'incomplete',
+      description: 'Routine triage withheld pending review of the incomplete request.'
+    });
+  } else if (firedRules.length === 0) {
     firedRules.push({
       ruleId: 'R-TRIAGE-REQUESTED',
       axis: 'triage',
@@ -363,4 +413,4 @@ function scoreTriage(data) {
   };
 }
 
-export { scoreAppropriateness, appropriatenessBand, evaluateRadiationSafety, scoreCompleteness, scoreTriage, maxTier, TRIAGE_ORDER, TARGET_TIMEFRAMES, INDICATION_REGION_MAP, DOSE_BY_REGION, FRAX_INTERVENTION_THRESHOLD, FRAX_HIGH_THRESHOLD };
+export { recorded, validDate, validFrax, validWeight, scoreAppropriateness, appropriatenessBand, evaluateRadiationSafety, scoreCompleteness, scoreTriage, maxTier, TRIAGE_ORDER, TARGET_TIMEFRAMES, INDICATION_REGION_MAP, DOSE_BY_REGION, FRAX_INTERVENTION_THRESHOLD, FRAX_HIGH_THRESHOLD };

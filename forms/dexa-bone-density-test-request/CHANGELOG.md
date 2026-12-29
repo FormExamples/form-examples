@@ -27,8 +27,14 @@ file only records changes scoped to the **DEXA Bone Density Test Request** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Require the full weighted checklist, recorded `pregnancyStatus`, recorded
+  boolean fracture-risk factors, valid numeric bounds (`fraxMajorFracturePercent`
+  `0`–`100`, optional `weightKg` `> 0` and `<= 500`), and valid dates (including
+  `previousDexaDate` when a prior DEXA result is recorded) before returning
+  `accept`, `routine` triage, or `low`/`moderate` radiation dose; evaluate
+  known/suspected pregnancy before missing `scanRegion`; emit
+  `F-INCOMPLETE-REQUEST-001` and withhold routine triage on incomplete requests
+  while preserving urgent escalations; and add `examples/engine-checks.cjs`.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

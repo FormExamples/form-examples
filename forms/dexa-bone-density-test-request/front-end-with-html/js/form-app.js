@@ -777,7 +777,7 @@ function renderReport() {
 
     <div class="recommendation-banner">
       <span class="band-badge rec-${esc(recommendation)}">${esc(recommendationLabel)}</span>
-      <span class="band-badge tier-${esc(triageTier)}">${esc(titleCase(triageTier))}${targetTimeframe ? ` · ${esc(targetTimeframe)}` : ''}</span>
+      <span class="band-badge tier-${esc(triageTier)}">${esc(titleCase(triageTier || 'incomplete'))}${targetTimeframe ? ` · ${esc(targetTimeframe)}` : ''}</span>
     </div>
 
     <h3>Four-axis grade</h3>
@@ -801,7 +801,7 @@ function renderReport() {
       </div>
       <div class="axis-card">
         <span class="axis-name">D · Triage priority</span>
-        <span class="axis-value"><span class="band-badge tier-${esc(triageTier)}">${esc(titleCase(triageTier))}</span></span>
+        <span class="axis-value"><span class="band-badge tier-${esc(triageTier)}">${esc(titleCase(triageTier || 'incomplete'))}</span></span>
       </div>
     </div>
 

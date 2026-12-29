@@ -1,3 +1,5 @@
+import { recorded, scoreCompleteness, validDate, validFrax } from './rules.js';
+
 // Safety-flag detection for the DEXA Bone Density Test Request engine.
 //
 // Pure function returning safety flags using the grade_flag categories from
@@ -79,7 +81,7 @@ function detectFlags(data, context) {
       suggestedAction: 'Query the referrer for the clinical indication before vetting.'
     });
   }
-  if (!data.request.clinicalQuestion || data.request.clinicalQuestion.trim() === '') {
+  if (!recorded(data.request.clinicalQuestion)) {
     flags.push({
       flagId: 'F-MISSING-CLINICAL-QUESTION-001',
       category: 'missing-clinical-question',
@@ -100,14 +102,26 @@ function detectFlags(data, context) {
     });
   }
 
+  const review = (context && context.review) ?? scoreCompleteness(data).review;
+  if (review.length > 0) {
+    flags.push({
+      flagId: 'F-INCOMPLETE-REQUEST-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Request incomplete. Review: ${review.join(', ')}.`,
+      suggestedAction: 'Treat any grades as provisional. Resolve outstanding items before booking without delaying urgent assessment.'
+    });
+  }
+
+  const priorityOrder = { high: 0, medium: 1, low: 2 };
+  flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
+
   return flags;
 }
 
 function fraxAtOrAbove(d, threshold) {
   const v = d.riskFactors.fraxMajorFracturePercent;
-  if (v === null || v === undefined || v === '') return false;
-  const n = Number(v);
-  return !Number.isNaN(n) && n >= threshold;
+  return validFrax(v) && v >= threshold;
 }
 
 function isDuplicateRecentDexa(d) {
@@ -115,11 +129,10 @@ function isDuplicateRecentDexa(d) {
   const date = d.previousDexa.previousDexaDate;
   // A meaningful prior result with a recent date, not a treatment-monitoring
   // request, is a possible duplicate.
-  const hasPrior = prev && prev !== '' && prev !== 'none' && prev !== 'unknown';
-  if (!hasPrior || !date) return false;
+  const hasPrior = ['normal', 'osteopenia', 'osteoporosis'].includes(prev);
+  if (!hasPrior || !validDate(date)) return false;
   if (d.request.primaryIndication === 'monitoring-treatment') return false;
   const then = Date.parse(date);
-  if (Number.isNaN(then)) return false;
   const ageDays = (Date.now() - then) / (1000 * 60 * 60 * 24);
   return ageDays >= 0 && ageDays < DUPLICATE_DEXA_DAYS;
 }
