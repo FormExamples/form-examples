@@ -734,5 +734,37 @@
         "leftEye": ["sphereDiopters", "axisDegrees"]
       }
     }
+  ],
+  "eye-vision-test-result": [
+    {
+      "persona": "normal-fundus-examination-complete",
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "normal", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["testType", "retinopathyGrade", "findingsNarrative", "impression"]}
+    }
+  ],
+  "fall-risk-assessment": [
+    {
+      "persona": "low-risk",
+      "before": {"severity": "low"},
+      "after": {"severity": ""},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "mfs": ["historyOfFalling", "secondaryDiagnosis", "ambulatoryAid", "ivOrHeparinLock", "gaitTransferring", "mentalStatus"],
+        "fallHistory": ["hasFallenInPastYear"],
+        "medicationReview": ["anticoagulants"]
+      }
+    },
+    {
+      "persona": "low-risk",
+      "set": {"fallHistory": {"hasFallenInPastYear": "yes", "mostRecentFallInjurious": "no", "recurrentFallsWithInjury": "no"}},
+      "before": {"severity": "low"},
+      "after": {"severity": ""},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "fallHistory": ["mostRecentFallInjurious", "recurrentFallsWithInjury"]
+      }
+    }
   ]
 }

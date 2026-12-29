@@ -18,6 +18,12 @@ for them.
 
 ### Fixed
 
+- Require `testType`, `normalExamination` confirmation, valid IOP (`0-100 mmHg`),
+  and `retinopathyGrade` before reporting a normal eye vision test result (and
+  classify unilateral field defects and `background` retinopathy as abnormal
+  even without checkboxes ticked); require `hasFallenInPastYear` and fall-injury
+  follow-ups before reporting `low` fall risk; and cover both engines to 100.0%
+  on both stacks.
 - Withhold `approve` (`request-more-information`, `F-INCOMPLETE-001`) on
   expense reimbursement claims whenever any mandatory Axis B claim field is
   missing or a line amount is non-positive; require cylinder axis and validity

@@ -3090,9 +3090,9 @@
       "oracle": "BN-Sh_jrXKbZ7rLyHSb_XyAsrsU6b8GsZdUwFvOmv_0"
     },
     "critical-acute-angle-closure-glaucoma-uncommunicated-incomplete": {
-      "summary": "Eye Vision Test Report Graded 9/3/2026, 12:00:00 PM RESULT CLASSIFICATION Critical Critical alert Four-axis interpretation grade Axis Grade Axis A — Result clas",
-      "report": "rjg5zl9ACgBIQh6ZQeD3gAkkqfNUbOmaI9-cirGGr_U",
-      "oracle": "iZ_YL0H0XWXydZ_8ExHDBPf1K5Kb231L5OJe05MAvrw"
+      "summary": "Eye Vision Test Report Graded 9/3/2026, 12:00:00 PM RESULT CLASSIFICATION Critical Critical alert Report incomplete. Not recorded: retinopathy grade (or not app",
+      "report": "ZuJ3AH3izp5mlHFgc1TFnGK27GgJKmTBb92NDG-c6vU",
+      "oracle": "UQLWI4toNELXMxvDijDuc8Jr6jG7LFk_EYL-KMWPsXk"
     },
     "partly-answered-result-withheld": {
       "summary": "Eye Vision Test Report Graded 9/3/2026, 12:00:00 PM RESULT CLASSIFICATION Incomplete Incomplete Report incomplete. Not recorded: measurements (visual acuity, in",
@@ -3107,14 +3107,14 @@
       "oracle": "xw_xuSK9zZ0dQYG3p8cyj-BetCIJBoxyvdoOPpHvRSQ"
     },
     "moderate-risk": {
-      "summary": "Fall Risk Assessment Report Generated 9/3/2026, 12:00:00 PM Morse Fall Scale Total 40 / 125 Moderate Risk Based on 6 of 6 MFS items answered. MFS score breakdow",
-      "report": "UhgE4SC-o5ldZYcpR6IfgZDUhKit6Ffp3IC_zefQfWI",
-      "oracle": "ugdLi-kqTc0ymJLqaXN64qiovUjQriSLvdyS4cvhm6Y"
+      "summary": "Fall Risk Assessment Report Generated 9/3/2026, 12:00:00 PM Morse Fall Scale Total 40 / 125 At least Moderate Risk Based on 6 of 6 MFS items answered. MFS score",
+      "report": "SAVVuzlE_V-rr1LNQWXlGovDuZAPJOMnhrdkGsOTZI8",
+      "oracle": "1cHTPM3vM3BLLg2e8X2jFrEImGID4nw7501P_4Lert4"
     },
     "high-risk": {
-      "summary": "Fall Risk Assessment Report Generated 9/3/2026, 12:00:00 PM Morse Fall Scale Total 60 / 125 High Risk Based on 6 of 6 MFS items answered. MFS score breakdown ID",
-      "report": "iG5MbfkDIkdFx9b-Hry9q-RjpQ22y-V_Nhsyqf-XdTE",
-      "oracle": "QZ-B_WFTZVMXqCOTeeHNE7Iuiq6DTE3AVvBza0BWR6g"
+      "summary": "Fall Risk Assessment Report Generated 9/3/2026, 12:00:00 PM Morse Fall Scale Total 60 / 125 At least High Risk Based on 6 of 6 MFS items answered. MFS score bre",
+      "report": "yLMa_vYYTFRbg3oiXmOZkB4c-q3Ik3gs4krydirFN8M",
+      "oracle": "VfYkXoxJrFLynhLYehFyupZS7hcMewvKgI_MgHKkcgM"
     },
     "high-risk-at-45-with-flags": {
       "summary": "Fall Risk Assessment Report Generated 9/3/2026, 12:00:00 PM Morse Fall Scale Total 45 / 125 High Risk Based on 6 of 6 MFS items answered. MFS score breakdown ID",
@@ -3128,8 +3128,8 @@
     },
     "partial-anticoagulated-critical": {
       "summary": "Fall Risk Assessment Report Generated 9/3/2026, 12:00:00 PM Morse Fall Scale Total At least 25 / 125 Critical Risk Based on 1 of 6 MFS items answered. Severity ",
-      "report": "_R6U_gHNr0A1IV8Be3SCOd9NkEI1oDo-N6HlBGG0uLQ",
-      "oracle": "TJxuTBCKcdym724o9LaEe-yU2h2L-dq2jH3Ox2K6a-w"
+      "report": "zIi7iMGHA__gPkdYu24QjJp21RcRWd6GNMSjTSpc-jA",
+      "oracle": "okrXKeCmEMBrlYZmfGWdAkJRtcxU0vpTr3yTvxyYgeg"
     }
   },
   "fertility-assessment": {

@@ -101,7 +101,7 @@ record the decision in that form's spec.
 
 ## Musculoskeletal, skin and function
 
-- **Fall risk**: the Critical band is the form's own. NICE NG249 does not rely on fall-risk scores.
+- **Fall risk**: the Critical band is the form's own. NICE NG249 does not rely on fall-risk scores. Review [fall risk](../forms/fall-risk-assessment/spec/index.md) requirement for `hasFallenInPastYear` (and `mostRecentFallInjurious` / `recurrentFallsWithInjury` when a fall occurred) before reporting `low` risk.
 - **mJOA**: 17 of 17 reads "Mild myelopathy", because the bands come from an 18-point version.
 - **Waterlow**: medication scores 4, where the card says "up to 4".
 - **Diabetic foot**: high risk goes to the multidisciplinary team; NG19 says the foot protection service.
@@ -137,6 +137,11 @@ record the decision in that form's spec.
   for cylinder `axisDegrees` whenever a non-zero cylinder is prescribed, and for
   patient `birthDate`, `issueDate`, and `expiryDate` before reporting `simple`
   prescription complexity.
+- Review [eye vision results](../forms/eye-vision-test-result/spec/index.md)
+  requirement for `testType`, `normalExamination` confirmation, valid IOP
+  (`0-100 mmHg`), and `retinopathyGrade` before reporting a normal result, plus
+  classifying unilateral field defects and `background` retinopathy as abnormal
+  without checkboxes ticked.
 - **Test-request appropriateness scores** are a local lookup, not published ratings.
 - **Test-result forms**: check the list of items each needs before it can say "normal" (each `spec/index.md` §3).
 - **Endoscopy request**: the point cut-offs are not validated. Review the

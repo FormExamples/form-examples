@@ -5,6 +5,57 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['eye-vision-test-result', 'fall-risk-assessment']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const eye = slug === 'eye-vision-test-result';
+      const name = eye ? 'normal-fundus-examination-complete' : 'low-risk';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      if (!eye) {
+        await page.fill('#demographics-givenName', 'Arthur');
+        await page.fill('#demographics-familyName', 'Pendleton');
+        await page.fill('#demographics-dateOfBirth', '1945-05-10');
+      }
+      await submit.click();
+      if (eye) {
+        const result = report.locator('.risk-banner-value').first();
+        await expect(result).toHaveText('Normal');
+        await page.uncheck('#normalExamination');
+        await submit.click();
+        await expect(result).toHaveText('Incomplete');
+        await expect(report).toContainText('normal examination');
+        await page.selectOption('#retinopathyGrade', 'pre-proliferative');
+        await submit.click();
+        await expect(result).toHaveText('Abnormal');
+        await expect(report).toContainText('Referable diabetic retinopathy');
+      } else {
+        const severity = report.locator('.severity-label');
+        await expect(severity).toContainText('Low');
+        await page.check('input[name="medicationReview-anticoagulants"][value="yes"]');
+        await submit.click();
+        await expect(severity).toContainText('Critical');
+        await expect(report).toContainText('Anticoagulated patient');
+        await page.check('input[name="medicationReview-anticoagulants"][value="no"]');
+        await page.check('input[name="fallHistory-hasFallenInPastYear"][value="yes"]');
+        await submit.click();
+        await expect(severity).toContainText('Incomplete');
+        await expect(report).toContainText('Most recent fall injurious');
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['expense-reimbursement', 'eye-prescription']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
