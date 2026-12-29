@@ -27,8 +27,11 @@ file only records changes scoped to the **Genetic Assessment** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Remove unreachable unknown-rule fallback in HTML `risk-grader.js` and add
+  `examples/engine-checks.cjs` covering every personal, cancer, pedigree,
+  cardiovascular, neurogenetics, reproductive, consanguinity, ethnic, and
+  genetic-testing rule and flag to reach 100.0% line coverage on both HTML and
+  Svelte engines.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

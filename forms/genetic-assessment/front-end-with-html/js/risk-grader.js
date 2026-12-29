@@ -28,10 +28,6 @@ import { riskCategory } from './types.js';
  */
 function fire(id, firedRules) {
   const rule = riskRules.find((r) => r.id === id);
-  if (!rule) {
-    console.warn('Unknown rule id:', id);
-    return 0;
-  }
   firedRules.push({
     id: rule.id,
     category: rule.category,
