@@ -1,6 +1,10 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { BloodCrossMatchResult, GradingResult } from '#lib/engine/types.js';
 import {
+  insufficientUnits,
+  isAboDiscrepancy,
+  isTwoSampleRuleUnmet,
+  recommendationLabel,
   resultClassificationLabel,
   abnormalitySeverityLabel,
   followUpUrgencyLabel,
@@ -103,7 +107,7 @@ export function buildPdfDocument(
             ],
             [
               field('Target timeframe', result.targetTimeframe || 'Incomplete'),
-              field('Recommendation', result.recommendation || 'Incomplete')
+              field('Recommendation', recommendationLabel(result.recommendation))
             ]
           ]
         },
@@ -142,7 +146,7 @@ export function buildPdfDocument(
           `ABO / RhD group: ${bloodGroupLabel(data.aboGroup, data.rhdGroup)}`,
           `Historical group concordant: ${data.historicalGroupConcordant ? 'Yes' : 'No'}`,
           `Antibody screen: ${data.antibodyScreenResult || 'N/A'}`,
-          `Antibodies identified: ${data.antibodiesIdentified || 'None'}`,
+          `Antibodies identified: ${data.antibodiesIdentified?.trim() || 'Not recorded'}`,
           `Crossmatch: ${crossmatchResultLabel(data.crossmatchResult)}`,
           `Component: ${componentLabel(data.component)}`,
           `Units crossmatched: ${data.unitsCrossmatched ?? 'N/A'}`,
@@ -226,19 +230,13 @@ export function buildPdfDocument(
 
 function structuredFindingList(data: BloodCrossMatchResult): string[] {
   const list: string[] = [];
+  if (data.overallResultStatus === 'critical') list.push('Reported critical result');
+  if (data.overallResultStatus === 'abnormal') list.push('Reported abnormal result');
   if (data.crossmatchResult === 'incompatible') list.push('Incompatible crossmatch');
-  if (data.antibodyScreenResult === 'positive')
-    list.push('Clinically-significant antibodies (positive screen)');
-  if (data.aboGroup !== '' && !data.historicalGroupConcordant)
-    list.push('ABO discrepancy (historical-group non-concordance)');
-  if (!data.twoSampleRuleMet && (data.aboGroup !== '' || data.crossmatchResult !== ''))
-    list.push('Two-sample group-check rule not met');
-  if (
-    data.unitsCrossmatched !== null &&
-    data.unitsAvailable !== null &&
-    data.unitsAvailable < data.unitsCrossmatched
-  )
-    list.push('Insufficient compatible units');
+  if (data.antibodyScreenResult === 'positive') list.push('Positive antibody screen');
+  if (isAboDiscrepancy(data)) list.push('ABO discrepancy (historical-group non-concordance)');
+  if (isTwoSampleRuleUnmet(data)) list.push('Two-sample group-check rule not met');
+  if (insufficientUnits(data)) list.push('Insufficient compatible units');
   if (list.length === 0) list.push('No structured findings');
   return list;
 }

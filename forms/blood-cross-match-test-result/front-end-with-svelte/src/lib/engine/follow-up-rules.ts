@@ -12,8 +12,7 @@ import { missingForConclusion } from './completeness-rules';
  * Axis D — follow-up urgency, plus the target timeframe and recommended action.
  *
  * Escalation ladder (routine → recommended → urgent → critical-alert). A
- * critical result (incompatible crossmatch, clinically-significant antibodies,
- * ABO discrepancy, or unmet two-sample rule) auto-escalates to critical-alert
+ * critical finding or reported critical status auto-escalates to critical-alert
  * regardless of the other axes (the safety invariant). The least-urgent band is
  * chosen only when no rule fires.
  */
@@ -36,7 +35,7 @@ export function gradeFollowUp(
       axis: 'follow-up',
       category: 'critical-result',
       description:
-        'A critical result (incompatible crossmatch, clinically-significant antibodies, ABO discrepancy, or unmet two-sample rule) auto-escalates follow-up urgency to critical-alert regardless of the other axes.'
+        'A critical finding or a reported critical status escalates follow-up to critical-alert.'
     });
     return {
       followUpUrgency: 'critical-alert',
@@ -75,8 +74,7 @@ export function gradeFollowUp(
     return {
       followUpUrgency: 'recommended',
       targetTimeframe: 'before issue',
-      recommendedAction:
-        'Select antigen-negative units and/or order additional compatible units as clinically indicated.',
+      recommendedAction: 'Review the shortfall with the transfusion laboratory before issue.',
       firedRules
     };
   }
@@ -97,7 +95,28 @@ export function gradeFollowUp(
     };
   }
 
-  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  // A request for units is still outstanding after grouping and screening alone.
+  const untested = r.crossmatchResult === 'not-performed';
+  if (
+    classification === 'abnormal' ||
+    (untested && (r.requestType === 'crossmatch' || r.requestType === 'emergency-issue'))
+  ) {
+    firedRules.push({
+      ruleId: 'R-FU-RECOMMENDED-03',
+      axis: 'follow-up',
+      category: 'review',
+      description: 'Review the findings and confirm compatibility before issue.'
+    });
+    return {
+      followUpUrgency: 'recommended',
+      targetTimeframe: 'before issue',
+      recommendedAction: untested
+        ? 'Group and screen only: no unit has been shown to be compatible. Review the request and complete the required checks before issue.'
+        : 'Review the abnormal result and any special requirements before issue.',
+      firedRules
+    };
+  }
+
   if (missingForConclusion(r).length > 0) {
     firedRules.push({
       ruleId: 'R-FU-INCOMPLETE-01',
@@ -113,7 +132,7 @@ export function gradeFollowUp(
   firedRules.push({
     ruleId: 'R-FU-ROUTINE-01',
     axis: 'follow-up',
-    category: 'compatible',
+    category: r.crossmatchResult === 'not-performed' ? 'group-and-screen-only' : 'compatible',
     description: 'No escalation rule fired; routine follow-up only.'
   });
   return {

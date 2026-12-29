@@ -585,7 +585,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Blood Cross Match Test Result grading result \u2014 abnormal-insufficient-units-moderate-complete",
-        "summary": "Result Classification: abnormal; Abnormality Severity: moderate; Reporting Category: insufficient-units; Report Completeness Percent: 100; Follow Up Urgency: recommended; Target Timeframe: before issue; Recommended Action: Select antigen-negative units and/or order additional compatible units as clinically indicated.; Recommendation: further-testing"
+        "summary": "Result Classification: abnormal; Abnormality Severity: moderate; Reporting Category: insufficient-units; Report Completeness Percent: 100; Follow Up Urgency: recommended; Target Timeframe: before issue; Recommended Action: Review the shortfall with the transfusion laboratory before issue.; Recommendation: further-testing"
       }
     },
     {
@@ -745,7 +745,7 @@
           "reference": "urn:uuid:a660842f-f687-504c-bfe0-8e2b8e419900"
         },
         "identifiedDateTime": "2026-04-09T10:00:00+00:00",
-        "detail": "Fewer compatible units are available than were crossmatched.",
+        "detail": "Compatible units are unavailable or insufficient.",
         "mitigation": [
           {
             "action": {

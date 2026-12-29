@@ -104,7 +104,7 @@
         "reportCompletenessPercent": 100,
         "followUpUrgency": "recommended",
         "targetTimeframe": "before issue",
-        "recommendedAction": "Select antigen-negative units and/or order additional compatible units as clinically indicated.",
+        "recommendedAction": "Review the shortfall with the transfusion laboratory before issue.",
         "recommendation": "further-testing",
         "firedRules": [
           {
@@ -131,7 +131,7 @@
             "flagId": "F-MISSING-MEASUREMENT-001",
             "category": "missing-measurement",
             "priority": "low",
-            "description": "Fewer compatible units are available than were crossmatched.",
+            "description": "Compatible units are unavailable or insufficient.",
             "suggestedAction": "Order additional compatible units to meet the requested quantity."
           }
         ]
@@ -212,7 +212,7 @@
             "ruleId": "R-FU-CRITICAL-01",
             "axis": "follow-up",
             "category": "critical-result",
-            "description": "A critical result (incompatible crossmatch, clinically-significant antibodies, ABO discrepancy, or unmet two-sample rule) auto-escalates follow-up urgency to critical-alert regardless of the other axes."
+            "description": "A critical finding or a reported critical status escalates follow-up to critical-alert."
           }
         ],
         "flags": [
@@ -220,7 +220,7 @@
             "flagId": "F-CRITICAL-RESULT-001",
             "category": "critical-result-alert",
             "priority": "high",
-            "description": "A critical result (incompatible crossmatch, clinically-significant antibodies, ABO discrepancy, or unmet two-sample rule) is present.",
+            "description": "A critical finding or a reported critical status requires immediate review.",
             "suggestedAction": "Communicate the critical result to the requester immediately, withhold issue until resolved, and document the communication."
           },
           {
@@ -234,7 +234,7 @@
             "flagId": "F-DISCREPANCY-001",
             "category": "discrepancy-with-request",
             "priority": "high",
-            "description": "An ABO discrepancy (historical-group non-concordance) or an unmet two-sample group-check rule indicates a possible Wrong-Blood-in-Tube / identity event.",
+            "description": "An ABO discrepancy or an unmet two-sample check indicates a possible identity event.",
             "suggestedAction": "Do not issue. Investigate the discrepancy, request a fresh group-check sample, and escalate to the consultant haematologist."
           },
           {

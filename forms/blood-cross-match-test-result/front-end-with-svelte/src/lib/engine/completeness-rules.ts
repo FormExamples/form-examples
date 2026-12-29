@@ -1,3 +1,4 @@
+import { claimsUnits, validUnitCount } from './utils';
 import type { BloodCrossMatchResult, FiredRule } from './types';
 
 /** A mandatory report section, used to compute Axis C completeness. */
@@ -18,31 +19,35 @@ const sections: SectionCheck[] = [
     ruleId: 'R-COMP-HISTORY-01',
     category: 'history',
     label: 'clinical history',
-    present: (r) => r.clinicalHistory.trim() !== ''
+    present: (r) => !!r.clinicalHistory?.trim()
   },
   {
     ruleId: 'R-COMP-GROUPING-01',
     category: 'grouping',
     label: 'ABO / RhD grouping',
-    present: (r) => r.aboGroup !== '' && r.rhdGroup !== ''
+    present: (r) =>
+      ['a', 'b', 'ab', 'o'].includes(r.aboGroup) && ['negative', 'positive'].includes(r.rhdGroup)
   },
   {
     ruleId: 'R-COMP-ANTIBODY-01',
     category: 'antibody-screen',
     label: 'antibody screen',
-    present: (r) => r.antibodyScreenResult !== ''
+    present: (r) => ['negative', 'positive'].includes(r.antibodyScreenResult)
   },
   {
     ruleId: 'R-COMP-CROSSMATCH-01',
     category: 'crossmatch',
     label: 'crossmatch / compatibility outcome',
-    present: (r) => r.crossmatchResult !== ''
+    present: (r) =>
+      ['compatible', 'incompatible', 'electronic-issue', 'not-performed'].includes(
+        r.crossmatchResult
+      )
   },
   {
     ruleId: 'R-COMP-IMPRESSION-01',
     category: 'impression',
     label: 'impression',
-    present: (r) => r.impression.trim() !== ''
+    present: (r) => !!r.impression?.trim()
   }
 ];
 
@@ -83,19 +88,39 @@ export function gradeCompleteness(r: BloodCrossMatchResult): {
 const conclusionItems: { label: string; recorded: (r: BloodCrossMatchResult) => boolean }[] = [
   {
     label: 'ABO and RhD group',
-    recorded: (r) => r.aboGroup !== '' && r.rhdGroup !== ''
+    recorded: (r) =>
+      ['a', 'b', 'ab', 'o'].includes(r.aboGroup) && ['negative', 'positive'].includes(r.rhdGroup)
   },
   {
     label: 'antibody screen',
-    recorded: (r) => r.antibodyScreenResult !== ''
+    recorded: (r) => ['negative', 'positive'].includes(r.antibodyScreenResult)
   },
   {
     label: 'crossmatch outcome',
-    recorded: (r) => r.crossmatchResult !== ''
+    recorded: (r) =>
+      ['compatible', 'incompatible', 'electronic-issue', 'not-performed'].includes(
+        r.crossmatchResult
+      )
+  },
+  {
+    label: 'component',
+    recorded: (r) =>
+      !claimsUnits(r) ||
+      ['red-cells', 'platelets', 'fresh-frozen-plasma', 'cryoprecipitate'].includes(r.component)
+  },
+  {
+    label: 'positive count of units crossmatched',
+    recorded: (r) =>
+      r.crossmatchResult !== 'compatible' ||
+      (validUnitCount(r.unitsCrossmatched) && r.unitsCrossmatched > 0)
+  },
+  {
+    label: 'units available',
+    recorded: (r) => !claimsUnits(r) || validUnitCount(r.unitsAvailable)
   },
   {
     label: 'impression',
-    recorded: (r) => r.impression.trim() !== ''
+    recorded: (r) => !!r.impression?.trim()
   }
 ];
 

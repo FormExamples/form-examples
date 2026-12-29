@@ -27,8 +27,10 @@ file only records changes scoped to the **Blood Cross-Match Test Result** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Withhold routine compatibility advice when component or unit evidence
+  is missing. Distinguish a group and screen from compatibility testing.
+- Respect reported critical and abnormal results and preserve simultaneous
+  warnings. Distinguish a positive antibody screen from identification.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

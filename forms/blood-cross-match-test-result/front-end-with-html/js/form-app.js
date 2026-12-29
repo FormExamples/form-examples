@@ -417,8 +417,8 @@ function renderStep4() {
   card.appendChild(conditionalAlert({
     id: 'alert-antibodies-positive',
     type: 'warning',
-    heading: 'Clinically-significant antibodies.',
-    message: 'A positive antibody screen requires antigen-negative unit selection and escalates the follow-up urgency. Record the antibody specificity above.',
+    heading: 'Positive antibody screen.',
+    message: 'This example escalates a positive screen. Record antibody specificity when known and assess clinical significance.',
     when: (r) => r.antibodyScreenResult === 'positive'
   }));
 
@@ -482,7 +482,7 @@ function renderStep5() {
     id: 'alert-insufficient-units',
     type: 'warning',
     heading: 'Insufficient compatible units.',
-    message: 'Fewer compatible units are available than were crossmatched. Order additional units as required.',
+    message: 'Compatible units are unavailable or insufficient. Order additional units as required.',
     when: (r) => r.crossmatchResult !== 'incompatible' && insufficientUnits(r)
   }));
 
@@ -547,7 +547,7 @@ function renderStep7() {
     id: 'alert-critical-result',
     type: 'error',
     heading: 'Critical-result alert.',
-    message: 'This report contains a critical result (incompatible crossmatch, clinically-significant antibodies, ABO discrepancy, or unmet two-sample rule). Communicate the result directly to the requester and record it below before signing.',
+    message: 'A critical finding or reported critical status triggered this alert. Communicate the result directly to the requester and record it below before signing.',
     when: (r) => calculateGrade(r).followUpUrgency === 'critical-alert'
   }));
 
@@ -709,7 +709,8 @@ function renderReport() {
     ['Request type', requestTypeLabel(state.requestType)],
     ['Report status', reportStatusLabel(state.reportStatus)],
     ['Blood group', bloodGroupLabel(state.aboGroup, state.rhdGroup)],
-    ['Antibody screen', state.antibodyScreenResult === '' ? 'Not recorded' : (state.antibodyScreenResult === 'positive' ? 'Positive' : 'Negative')],
+    ['Antibody screen', state.antibodyScreenResult === 'positive' ? 'Positive' : state.antibodyScreenResult === 'negative' ? 'Negative' : 'Not recorded'],
+    ['Antibodies identified', state.antibodiesIdentified?.trim() || 'Not recorded'],
     ['Crossmatch result', crossmatchResultLabel(state.crossmatchResult)],
     ['Component', componentLabel(state.component)],
     ['Units crossmatched', state.unitsCrossmatched === null ? 'Not recorded' : String(state.unitsCrossmatched)],

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { insufficientUnits } from '#lib/engine/utils.js';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Select from '@lilydesignsystem/svelte-headless/Select';
@@ -91,12 +92,9 @@
         issue; investigate and arrange serologically compatible units.
       </p>
     </Alert>
-  {:else if d.unitsCrossmatched !== null && d.unitsAvailable !== null && d.unitsAvailable < d.unitsCrossmatched}
+  {:else if insufficientUnits(d)}
     <Alert type="warning" heading="Insufficient compatible units">
-      <p>
-        Fewer compatible units are available than were crossmatched. Order additional units as
-        required.
-      </p>
+      <p>Compatible units are unavailable or insufficient. Order additional units as required.</p>
     </Alert>
   {/if}
 </Fieldset>

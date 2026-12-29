@@ -47,13 +47,17 @@ identical across every front-end and the back-end.
 - **Axis D — follow-up urgency:** routine / recommended / urgent / critical-alert,
   with a target timeframe and a recommended action.
 
-A **critical result** — an **incompatible crossmatch**, **clinically-significant
-antibodies**, an **ABO discrepancy** (historical-group non-concordance), or an
-**unmet two-sample rule** — **auto-escalates** Axis D to *critical-alert*,
-classifies the result *abnormal* or *critical*, and raises the
-`critical-result-alert` plus `discrepancy-with-request` flags regardless of the
-other axes. Choose the least-urgent band only when no rule fires
-and the report is complete ([rule](spec/index.md)).
+This example raises a critical alert for a reported critical status, an
+incompatible crossmatch, a positive antibody screen, an ABO discrepancy
+or an unmet two-sample check. A positive screen alone does not establish
+antibody specificity or clinical significance. Keep simultaneous findings
+visible. A reported abnormal status prevents a normal classification.
+
+A routine compatible result requires a component, available units and,
+for a serological crossmatch, a positive number of units tested. Group and
+screen alone does not establish unit compatibility. Missing evidence can
+withhold a result even at 100% documentation completeness. See the
+[grading rules](spec/index.md).
 
 ## Conventions
 

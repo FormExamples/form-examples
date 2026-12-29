@@ -35,9 +35,8 @@
   {#if preview.followUpUrgency === 'critical-alert'}
     <Alert type="error" heading="Critical-result alert">
       <p>
-        This report contains a critical result (incompatible crossmatch, clinically-significant
-        antibodies, ABO discrepancy, or unmet two-sample rule). Communicate the result directly to
-        the requester and record it below before signing.
+        A critical finding or reported critical status triggered this alert. Communicate the result
+        directly to the requester and record it below before signing.
       </p>
     </Alert>
   {/if}

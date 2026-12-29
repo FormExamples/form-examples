@@ -41,10 +41,10 @@
   </Field>
 
   {#if d.antibodyScreenResult === 'positive'}
-    <Alert type="warning" heading="Clinically-significant antibodies">
+    <Alert type="warning" heading="Positive antibody screen">
       <p>
-        A positive antibody screen requires antigen-negative unit selection and escalates the
-        follow-up urgency. Record the antibody specificity above.
+        This example escalates a positive screen. Record antibody specificity when known and assess
+        clinical significance.
       </p>
     </Alert>
   {/if}

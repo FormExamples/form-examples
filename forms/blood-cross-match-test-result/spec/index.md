@@ -51,6 +51,9 @@ normal result rests on:
 - ABO and RhD group
 - antibody screen
 - crossmatch outcome
+- for compatible units, a component and a positive count of units crossmatched
+  and available. Electronic issue requires the component and available count
+  but does not presume a serological crossmatch was performed
 - impression
 
 While any of these is missing:
@@ -62,6 +65,29 @@ While any of these is missing:
   once, and is provisional ("at least");
 - the flag `F-INCOMPLETE-REPORT-001` (medium) names the missing items.
 
+Unit counts use the wizard's whole-number range of 0–50. Missing or
+invalid quantities cannot support routine issue. Zero available units, or
+fewer than the recorded number crossmatched, is a shortage. Ignore stale
+unit counts when testing was not performed. For a compatible crossmatch,
+zero tested units cannot establish compatibility. Keep the five-section
+documentation percentage distinct from the evidence needed for issue.
+
+A reported critical status overrides less urgent interpretations and triggers
+the critical alert. A reported abnormal status prevents a normal result,
+withholds unestablished severity and requests review when there is no more
+specific finding. Neither a reported normal status nor missing text
+suppresses a raised finding. The existing incompatible, positive-screen
+and identity alerts remain independent. Name the identity discrepancy
+only for an identity problem. Show the incompatible crossmatch flag even
+when there is also an identity problem. If no antibody identification is
+recorded, say so in the report. Inconclusive results have no established
+severity. Missing text, including null on import, counts as blank.
+
+A positive screen alone raises the example alert and records
+`positive-antibody-screen`. It does not identify an antibody or establish
+clinical significance. See [JPAC chapter 13](https://www.transfusionguidelines.org/red-book/chapter-13-patient-testing-red-cell-immunohaematology.pdf)
+on antibody identification.
+
 Clinical history, comparison with earlier results and similar context lower the
 completeness score, but do not hold back the result. Inconclusive is a recorded
 outcome, not a synonym for blank.
@@ -72,7 +98,14 @@ recommended action asks for a crossmatch, or for electronic issue where local
 criteria are met. Electronic issue needs a complete, authorised group and a
 negative antibody screen, among other criteria ([Milkins et al., Transfusion
 Medicine 2013; 23: 3–35](https://doi.org/10.1111/j.1365-3148.2012.01199.x),
-section 7.5).
+section 7.5). If a crossmatch or emergency issue was requested but no
+crossmatch was performed, retain the group-and-screen label and request
+review before issue. Special requirements without confirmed compatibility
+also require review. A group and screen alone needs no unit counts.
+
+These are examples of consistency checks for the recorded results. They
+cannot authorise issue or determine whether a patient meets local electronic
+issue criteria. See also [South Tees Hospitals NHS Foundation Trust](https://www.southtees.nhs.uk/services/pathology/blood-transfusion-department/sample-requirements/).
 
 `hasAnyAbnormalFinding` (Axis A's classification predicate) did not check for a non-compatible crossmatch with special requirements recorded, so that combination classified `normal` on Axis A while Axis B graded it independently. Fixed by adding `(specialRequirements.trim() !== '' && crossmatchResult !== 'compatible')` to `hasAnyAbnormalFinding` in both `js/rules.js` and `src/lib/engine/utils.ts`. Fixed 2026-09-06; previously verified and documented (not silently patched) in `examples/personas.json`.
 

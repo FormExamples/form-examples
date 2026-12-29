@@ -12,10 +12,8 @@ import { missingForConclusion } from './completeness-rules';
  *
  * Severity ladder (none → minor → moderate → major), grounded in BSH
  * pre-transfusion compatibility guidance and SHOT identity-safety priorities:
- * - major: an ABO discrepancy, an unmet two-sample rule, or an incompatible
- *   crossmatch (events that can cause an ABO-incompatible transfusion).
- * - moderate: clinically-significant antibodies (a positive antibody screen)
- *   requiring antigen-negative selection, or insufficient compatible units.
+ * - major: failed identity checks, incompatible crossmatch or reported critical status.
+ * - moderate: positive antibody screen or insufficient compatible units.
  * - minor: a minor administrative shortfall (e.g. a special requirement noted
  *   without a confirmed crossmatch).
  * - none: a compatible result with no abnormal finding.
@@ -54,17 +52,27 @@ export function gradeSeverity(
     return { abnormalitySeverity: 'major', reportingCategory: 'incompatible', firedRules };
   }
 
+  if (r.overallResultStatus === 'critical') {
+    firedRules.push({
+      ruleId: 'R-SEV-MAJOR-03',
+      axis: 'severity',
+      category: 'reported-critical',
+      description: 'The reporter marked the result critical. Severity graded major.'
+    });
+    return { abnormalitySeverity: 'major', reportingCategory: 'reported-critical', firedRules };
+  }
+
   if (r.antibodyScreenResult === 'positive') {
     firedRules.push({
       ruleId: 'R-SEV-MODERATE-01',
       axis: 'severity',
-      category: 'significant-antibodies',
+      category: 'positive-antibody-screen',
       description:
-        'Antibody screen positive (clinically-significant antibodies); antigen-negative selection required. Severity graded moderate.'
+        'Positive antibody screen. Check antibody identification and clinical significance. Severity graded moderate.'
     });
     return {
       abnormalitySeverity: 'moderate',
-      reportingCategory: 'clinically-significant-antibodies',
+      reportingCategory: 'positive-antibody-screen',
       firedRules
     };
   }
@@ -80,7 +88,7 @@ export function gradeSeverity(
     return { abnormalitySeverity: 'moderate', reportingCategory: 'insufficient-units', firedRules };
   }
 
-  if (r.specialRequirements.trim() !== '' && r.crossmatchResult !== 'compatible') {
+  if (r.specialRequirements?.trim() && r.crossmatchResult !== 'compatible') {
     firedRules.push({
       ruleId: 'R-SEV-MINOR-01',
       axis: 'severity',
@@ -91,6 +99,16 @@ export function gradeSeverity(
     return { abnormalitySeverity: 'minor', reportingCategory: 'special-requirement', firedRules };
   }
 
+  if (r.overallResultStatus === 'abnormal') {
+    firedRules.push({
+      ruleId: 'R-SEV-REPORTED-01',
+      axis: 'severity',
+      category: 'reported-abnormal',
+      description: 'The reporter marked the result abnormal. Severity is not established.'
+    });
+    return { abnormalitySeverity: '', reportingCategory: 'reported-abnormal', firedRules };
+  }
+
   if (classification === 'inconclusive') {
     firedRules.push({
       ruleId: 'R-SEV-NONE-02',
@@ -98,7 +116,7 @@ export function gradeSeverity(
       category: 'inconclusive',
       description: 'Inconclusive work-up; abnormality severity not established.'
     });
-    return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+    return { abnormalitySeverity: '', reportingCategory: 'indeterminate', firedRules };
   }
 
   // No finding grades the severity, but the report is incomplete: "none" is not yet known.
@@ -120,7 +138,7 @@ export function gradeSeverity(
   firedRules.push({
     ruleId: 'R-SEV-NONE-01',
     axis: 'severity',
-    category: 'compatible',
+    category: r.crossmatchResult === 'not-performed' ? 'group-and-screen-only' : 'compatible',
     description: 'No abnormal finding; abnormality severity graded none.'
   });
   return {

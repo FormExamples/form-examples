@@ -132,6 +132,7 @@ describe('Blood cross-match four-axis grading engine', () => {
     r.twoSampleRuleMet = true;
     const g = calculateGrade(r);
     expect(g.resultClassification).toBe('inconclusive');
+    expect(g.abnormalitySeverity).toBe('');
     expect(g.followUpUrgency).toBe('recommended');
     expect(g.recommendation).toBe('further-testing');
   });
@@ -233,6 +234,9 @@ describe('while the report is incomplete', () => {
     ['ABO and RhD group', { aboGroup: '', rhdGroup: '' }],
     ['antibody screen', { antibodyScreenResult: '' }],
     ['crossmatch outcome', { crossmatchResult: '' }],
+    ['component', { component: '' }],
+    ['positive count of units crossmatched', { unitsCrossmatched: null }],
+    ['units available', { unitsAvailable: null }],
     ['impression', { impression: '' }]
   ])('withholds a normal result without: %s', (item, change) => {
     const r = { ...createNormalResult(), ...change };

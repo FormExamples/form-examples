@@ -758,7 +758,7 @@
           "reference": "urn:uuid:008ebc73-cf1b-5b73-a3f3-af87a4fcbec9"
         },
         "identifiedDateTime": "2026-04-09T10:00:00+00:00",
-        "detail": "A critical result (incompatible crossmatch, clinically-significant antibodies, ABO discrepancy, or unmet two-sample rule) auto-escalates follow-up urgency to critical-alert regardless of the other axes."
+        "detail": "A critical finding or a reported critical status escalates follow-up to critical-alert."
       }
     },
     {
@@ -798,7 +798,7 @@
           "reference": "urn:uuid:008ebc73-cf1b-5b73-a3f3-af87a4fcbec9"
         },
         "identifiedDateTime": "2026-04-09T10:00:00+00:00",
-        "detail": "A critical result (incompatible crossmatch, clinically-significant antibodies, ABO discrepancy, or unmet two-sample rule) is present.",
+        "detail": "A critical finding or a reported critical status requires immediate review.",
         "mitigation": [
           {
             "action": {
@@ -892,7 +892,7 @@
           "reference": "urn:uuid:008ebc73-cf1b-5b73-a3f3-af87a4fcbec9"
         },
         "identifiedDateTime": "2026-04-09T10:00:00+00:00",
-        "detail": "An ABO discrepancy (historical-group non-concordance) or an unmet two-sample group-check rule indicates a possible Wrong-Blood-in-Tube / identity event.",
+        "detail": "An ABO discrepancy or an unmet two-sample check indicates a possible identity event.",
         "mitigation": [
           {
             "action": {

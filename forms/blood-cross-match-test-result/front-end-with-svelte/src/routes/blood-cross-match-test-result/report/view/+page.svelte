@@ -6,6 +6,10 @@
   import { Button } from '@lilydesignsystem/svelte-headless';
   import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import {
+    insufficientUnits,
+    isAboDiscrepancy,
+    isTwoSampleRuleUnmet,
+    recommendationLabel,
     resultClassificationLabel,
     resultClassificationColor,
     abnormalitySeverityLabel,
@@ -54,19 +58,13 @@
 
   function structuredFindings() {
     const list: string[] = [];
+    if (data.overallResultStatus === 'critical') list.push('Reported critical result');
+    if (data.overallResultStatus === 'abnormal') list.push('Reported abnormal result');
     if (data.crossmatchResult === 'incompatible') list.push('Incompatible crossmatch');
-    if (data.antibodyScreenResult === 'positive')
-      list.push('Clinically-significant antibodies (positive screen)');
-    if (data.aboGroup !== '' && !data.historicalGroupConcordant)
-      list.push('ABO discrepancy (historical-group non-concordance)');
-    if (!data.twoSampleRuleMet && (data.aboGroup !== '' || data.crossmatchResult !== ''))
-      list.push('Two-sample group-check rule not met');
-    if (
-      data.unitsCrossmatched !== null &&
-      data.unitsAvailable !== null &&
-      data.unitsAvailable < data.unitsCrossmatched
-    )
-      list.push('Insufficient compatible units');
+    if (data.antibodyScreenResult === 'positive') list.push('Positive antibody screen');
+    if (isAboDiscrepancy(data)) list.push('ABO discrepancy (historical-group non-concordance)');
+    if (isTwoSampleRuleUnmet(data)) list.push('Two-sample group-check rule not met');
+    if (insufficientUnits(data)) list.push('Insufficient compatible units');
     return list;
   }
 </script>
@@ -149,7 +147,7 @@
       </p>
       <p class="mt-2 text-xs text-gray-500">
         Overall recommendation: <span class="font-semibold">
-          {result.recommendation || 'Incomplete'}
+          {recommendationLabel(result.recommendation)}
         </span>
         · Graded
         {new Date(result.gradedAt).toLocaleString()}
@@ -241,7 +239,7 @@
       <p class="text-sm text-gray-700">{data.clinicalHistory || 'Not specified'}</p>
 
       <h3 class="mt-4 mb-1 font-semibold text-gray-700">Antibodies identified</h3>
-      <p class="text-sm text-gray-700">{data.antibodiesIdentified || 'None'}</p>
+      <p class="text-sm text-gray-700">{data.antibodiesIdentified?.trim() || 'Not recorded'}</p>
 
       <h3 class="mt-4 mb-1 font-semibold text-gray-700">Special requirements</h3>
       <p class="text-sm text-gray-700">{data.specialRequirements || 'None'}</p>

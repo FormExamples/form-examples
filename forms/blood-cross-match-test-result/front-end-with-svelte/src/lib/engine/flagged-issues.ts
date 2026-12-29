@@ -1,5 +1,7 @@
 import type { BloodCrossMatchResult, Flag, FlagPriority } from './types';
 import {
+  claimsUnits,
+  validUnitCount,
   hasCriticalResult,
   isAboDiscrepancy,
   isTwoSampleRuleUnmet,
@@ -22,8 +24,7 @@ export function detectFlags(r: BloodCrossMatchResult): Flag[] {
       flagId: 'F-CRITICAL-RESULT-001',
       category: 'critical-result-alert',
       priority: 'high',
-      description:
-        'A critical result (incompatible crossmatch, clinically-significant antibodies, ABO discrepancy, or unmet two-sample rule) is present.',
+      description: 'A critical finding or a reported critical status requires immediate review.',
       suggestedAction:
         'Communicate the critical result to the requester immediately, withhold issue until resolved, and document the communication.'
     });
@@ -41,21 +42,24 @@ export function detectFlags(r: BloodCrossMatchResult): Flag[] {
     }
   }
 
-  // ─── discrepancy-with-request (identity-safety event) ───
-  if (isAboDiscrepancy(r) || isTwoSampleRuleUnmet(r)) {
+  // ─── discrepancy-with-request ───
+  if (hasCriticalResult(r)) {
+    const identity = isAboDiscrepancy(r) || isTwoSampleRuleUnmet(r);
     flags.push({
       flagId: 'F-DISCREPANCY-001',
       category: 'discrepancy-with-request',
       priority: 'high',
-      description:
-        'An ABO discrepancy (historical-group non-concordance) or an unmet two-sample group-check rule indicates a possible Wrong-Blood-in-Tube / identity event.',
-      suggestedAction:
-        'Do not issue. Investigate the discrepancy, request a fresh group-check sample, and escalate to the consultant haematologist.'
+      description: identity
+        ? 'An ABO discrepancy or an unmet two-sample check indicates a possible identity event.'
+        : 'The critical result requires reconciliation with the request before issue.',
+      suggestedAction: identity
+        ? 'Do not issue. Investigate the discrepancy, request a fresh group-check sample, and escalate to the consultant haematologist.'
+        : 'Review the request with the transfusion laboratory and document the resolution.'
     });
   }
 
   // ─── abnormal-requiring-action (incompatible crossmatch) ───
-  if (r.crossmatchResult === 'incompatible' && !isAboDiscrepancy(r) && !isTwoSampleRuleUnmet(r)) {
+  if (r.crossmatchResult === 'incompatible') {
     flags.push({
       flagId: 'F-ABNORMAL-ACTION-001',
       category: 'abnormal-requiring-action',
@@ -66,7 +70,7 @@ export function detectFlags(r: BloodCrossMatchResult): Flag[] {
     });
   }
 
-  // ─── urgent-referral (clinically-significant antibodies) ───
+  // ─── urgent-referral (positive antibody screen) ───
   if (r.antibodyScreenResult === 'positive') {
     flags.push({
       flagId: 'F-URGENT-REFERRAL-001',
@@ -75,7 +79,7 @@ export function detectFlags(r: BloodCrossMatchResult): Flag[] {
       description:
         'Antibody screen positive; clinically-significant antibodies may require reference-laboratory work-up.',
       suggestedAction:
-        'Identify the antibody specificity and select antigen-negative units; refer to the reference laboratory if needed.'
+        'Confirm antibody specificity and assess clinical significance with the transfusion laboratory.'
     });
   }
 
@@ -96,7 +100,7 @@ export function detectFlags(r: BloodCrossMatchResult): Flag[] {
   }
 
   // ─── missing-impression ───
-  if (r.impression.trim() === '') {
+  if (!r.impression?.trim()) {
     flags.push({
       flagId: 'F-MISSING-IMPRESSION-001',
       category: 'missing-impression',
@@ -112,13 +116,10 @@ export function detectFlags(r: BloodCrossMatchResult): Flag[] {
       flagId: 'F-MISSING-MEASUREMENT-001',
       category: 'missing-measurement',
       priority: 'low',
-      description: 'Fewer compatible units are available than were crossmatched.',
+      description: 'Compatible units are unavailable or insufficient.',
       suggestedAction: 'Order additional compatible units to meet the requested quantity.'
     });
-  } else if (
-    (r.crossmatchResult === 'compatible' || r.crossmatchResult === 'electronic-issue') &&
-    r.unitsAvailable === null
-  ) {
+  } else if (claimsUnits(r) && !validUnitCount(r.unitsAvailable)) {
     flags.push({
       flagId: 'F-MISSING-MEASUREMENT-002',
       category: 'missing-measurement',
@@ -132,7 +133,7 @@ export function detectFlags(r: BloodCrossMatchResult): Flag[] {
   // ─── unexpected-finding (abnormal but no originating request linked) ───
   if (
     (r.crossmatchResult === 'incompatible' || r.antibodyScreenResult === 'positive') &&
-    r.originatingRequestReference.trim() === ''
+    !r.originatingRequestReference?.trim()
   ) {
     flags.push({
       flagId: 'F-UNEXPECTED-FINDING-001',

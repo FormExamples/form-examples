@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { isAboDiscrepancy } from '#lib/engine/utils.js';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Select from '@lilydesignsystem/svelte-headless/Select';
@@ -43,7 +44,7 @@
     </CheckboxGroup>
   </Field>
 
-  {#if d.aboGroup !== '' && !d.historicalGroupConcordant}
+  {#if isAboDiscrepancy(d)}
     <Alert type="error" heading="ABO discrepancy">
       <p>
         The current group is not concordant with the historical group. This is a possible

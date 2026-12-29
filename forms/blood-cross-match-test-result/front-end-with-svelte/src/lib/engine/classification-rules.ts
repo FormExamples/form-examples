@@ -1,23 +1,17 @@
 import type { BloodCrossMatchResult, ResultClassification, FiredRule } from './types';
-import {
-  hasCriticalResult,
-  hasAnyAbnormalFinding,
-  isAboDiscrepancy,
-  isTwoSampleRuleUnmet
-} from './utils';
+import { hasAnyAbnormalFinding, isAboDiscrepancy, isTwoSampleRuleUnmet } from './utils';
 import { missingForConclusion } from './completeness-rules';
 
 /**
  * Axis A — result classification.
  *
  * Determines the overall compatibility conclusion:
- * - critical: an ABO discrepancy or an unmet two-sample group-check rule (a
- *   patient-identity / Wrong-Blood-in-Tube safety event).
- * - abnormal: an incompatible crossmatch or clinically-significant antibodies
- *   (a positive antibody screen) — abnormal but not necessarily an identity event.
+ * - critical: an identity check failed or the reporter marked the result critical.
+ * - abnormal: a positive screen, incompatible crossmatch, other abnormal
+ *   finding or reported abnormal status.
  * - inconclusive: crossmatch not performed and grouping incomplete, with no
  *   confident impression recorded.
- * - normal: a compatible result on a complete, concordant work-up.
+ * - normal: a complete, concordant work-up for the recorded test.
  * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
  *   result rests on is missing.
  *
@@ -41,13 +35,23 @@ export function classifyResult(r: BloodCrossMatchResult): {
     return { resultClassification: 'critical', firedRules };
   }
 
+  if (r.overallResultStatus === 'critical') {
+    firedRules.push({
+      ruleId: 'R-CLASS-CRITICAL-02',
+      axis: 'classification',
+      category: 'critical-result',
+      description: 'The reporter marked the result critical.'
+    });
+    return { resultClassification: 'critical', firedRules };
+  }
+
   if (r.crossmatchResult === 'incompatible' || r.antibodyScreenResult === 'positive') {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-01',
       axis: 'classification',
       category: 'incompatible-or-antibodies',
       description:
-        'An incompatible crossmatch or clinically-significant antibodies (positive antibody screen) is present; classified as abnormal.'
+        'An incompatible crossmatch or a positive antibody screen is present. The result is abnormal.'
     });
     return { resultClassification: 'abnormal', firedRules };
   }
@@ -63,18 +67,7 @@ export function classifyResult(r: BloodCrossMatchResult): {
     return { resultClassification: 'abnormal', firedRules };
   }
 
-  // Defensive: critical predicate covered above, kept for parity with the contract.
-  if (hasCriticalResult(r)) {
-    firedRules.push({
-      ruleId: 'R-CLASS-CRITICAL-02',
-      axis: 'classification',
-      category: 'critical-result',
-      description: 'A critical result is present; classified as critical.'
-    });
-    return { resultClassification: 'critical', firedRules };
-  }
-
-  if (r.crossmatchResult === 'not-performed' && r.aboGroup === '' && r.impression.trim() === '') {
+  if (r.crossmatchResult === 'not-performed' && !r.aboGroup?.trim() && !r.impression?.trim()) {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-01',
       axis: 'classification',
@@ -100,9 +93,11 @@ export function classifyResult(r: BloodCrossMatchResult): {
   firedRules.push({
     ruleId: 'R-CLASS-NORMAL-01',
     axis: 'classification',
-    category: 'compatible',
+    category: r.crossmatchResult === 'not-performed' ? 'group-and-screen-only' : 'compatible',
     description:
-      'Compatible result on a complete, concordant work-up with no critical result; classified as normal.'
+      r.crossmatchResult === 'not-performed'
+        ? 'Group and screen complete. Unit compatibility was not tested.'
+        : 'Compatible result on a complete, concordant work-up with no critical result; classified as normal.'
   });
   return { resultClassification: 'normal', firedRules };
 }

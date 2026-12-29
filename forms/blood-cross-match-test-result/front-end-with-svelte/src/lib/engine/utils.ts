@@ -13,13 +13,12 @@ import type {
 
 /**
  * A critical result auto-escalates Axis D to critical-alert and raises the
- * critical-result-alert plus discrepancy-with-request flags. Mirrors the
- * back-end invariant: an incompatible crossmatch, clinically-significant
- * antibodies (a positive antibody screen), an ABO discrepancy (historical-group
- * non-concordance), or an unmet two-sample group-check rule.
+ * critical-result-alert plus discrepancy-with-request flags. A reported critical
+ * status is sufficient even when the structured findings appear normal.
  */
 export function hasCriticalResult(r: BloodCrossMatchResult): boolean {
   return (
+    r.overallResultStatus === 'critical' ||
     r.crossmatchResult === 'incompatible' ||
     r.antibodyScreenResult === 'positive' ||
     isAboDiscrepancy(r) ||
@@ -29,13 +28,13 @@ export function hasCriticalResult(r: BloodCrossMatchResult): boolean {
 
 /** Whether an ABO discrepancy (historical-group non-concordance) is recorded. */
 export function isAboDiscrepancy(r: BloodCrossMatchResult): boolean {
-  return r.aboGroup !== '' && !r.historicalGroupConcordant;
+  return !!r.aboGroup?.trim() && r.historicalGroupConcordant !== true;
 }
 
 /** Whether the two-sample (group-check) rule was not satisfied before issue. */
 export function isTwoSampleRuleUnmet(r: BloodCrossMatchResult): boolean {
   // Only meaningful once grouping / crossmatch testing is under way.
-  return !r.twoSampleRuleMet && (r.aboGroup !== '' || r.crossmatchResult !== '');
+  return r.twoSampleRuleMet !== true && (!!r.aboGroup?.trim() || !!r.crossmatchResult?.trim());
 }
 
 /** Whether any abnormal structured finding is present. */
@@ -45,25 +44,51 @@ export function hasAnyAbnormalFinding(r: BloodCrossMatchResult): boolean {
     r.antibodyScreenResult === 'positive' ||
     isAboDiscrepancy(r) ||
     isTwoSampleRuleUnmet(r) ||
+    r.overallResultStatus === 'abnormal' ||
     insufficientUnits(r) ||
     // gradeSeverity independently grades special component requirements on
     // a not-yet-compatible crossmatch as minor — Axis A must agree.
-    (r.specialRequirements.trim() !== '' && r.crossmatchResult !== 'compatible')
+    (!!r.specialRequirements?.trim() && r.crossmatchResult !== 'compatible')
   );
 }
 
-/** Whether fewer compatible units are available than were crossmatched. */
+export function validUnitCount(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 50;
+}
+
+/** Unit availability applies to a compatibility claim, never to a group and screen alone. */
+export function claimsUnits(r: BloodCrossMatchResult): boolean {
+  return r.crossmatchResult === 'compatible' || r.crossmatchResult === 'electronic-issue';
+}
+
 export function insufficientUnits(r: BloodCrossMatchResult): boolean {
+  if (!claimsUnits(r) || !validUnitCount(r.unitsAvailable)) return false;
   return (
-    r.unitsCrossmatched !== null &&
-    r.unitsAvailable !== null &&
-    r.unitsAvailable < r.unitsCrossmatched
+    r.unitsAvailable === 0 ||
+    (validUnitCount(r.unitsCrossmatched) && r.unitsAvailable < r.unitsCrossmatched)
   );
 }
 
 // ──────────────────────────────────────────────
 // Display labels
 // ──────────────────────────────────────────────
+
+export function recommendationLabel(value: string): string {
+  switch (value) {
+    case 'no-action':
+      return 'No action';
+    case 'routine-follow-up':
+      return 'Routine follow-up';
+    case 'further-testing':
+      return 'Further testing';
+    case 'specialist-referral':
+      return 'Specialist referral';
+    case 'urgent-review':
+      return 'Urgent review';
+    default:
+      return 'Incomplete';
+  }
+}
 
 /** Axis A result-classification display label. */
 export function resultClassificationLabel(value: string): string {

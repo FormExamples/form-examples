@@ -56,13 +56,17 @@ still describe a critical, incompatible result.
 | **C. Report completeness** | Mandatory report-section checklist (clinical history, grouping, antibody screen, crossmatch, impression) | 0–100 % complete |
 | **D. Follow-up urgency** | Acuity / action escalation rules | routine / recommended / urgent / critical-alert (+ target timeframe + recommended action) |
 
-A **critical result** — an **incompatible crossmatch**, **clinically-significant
-antibodies**, an **ABO discrepancy** (historical-group non-concordance), or an
-**unmet two-sample group-check rule** — **auto-escalates** Axis D to
-*critical-alert*, classifies the result *abnormal* or *critical*, and raises the
-`critical-result-alert` and `discrepancy-with-request` flags regardless of the
-other axes. Choose the least-urgent band only when no rule fires
-and the report is complete ([rule](spec/index.md)).
+This example raises a critical alert for a reported critical status, an
+incompatible crossmatch, a positive antibody screen, an ABO discrepancy
+or an unmet two-sample check. A positive screen alone does not establish
+antibody specificity or clinical significance. Keep simultaneous findings
+visible. A reported abnormal status prevents a normal classification.
+
+A routine compatible result requires a component, available units and,
+for a serological crossmatch, a positive number of units tested. Group and
+screen alone does not establish unit compatibility. Missing evidence can
+withhold a result even at 100% documentation completeness. See the
+[grading rules](spec/index.md).
 
 ### Structured findings
 

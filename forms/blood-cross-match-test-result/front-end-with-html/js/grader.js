@@ -12,8 +12,7 @@ import { classifyResult, gradeCompleteness, gradeFollowUp, gradeSeverity } from 
 //
 // Plus an overall recommendation, the fired-rule audit trail, and safety flags.
 //
-// Invariant: a critical result (incompatible crossmatch, clinically-significant
-// antibodies, an ABO discrepancy, or an unmet two-sample group-check rule)
+// Invariant: a critical finding or reported critical status
 // auto-escalates Axis D to critical-alert and raises the critical-result-alert
 // plus discrepancy-with-request flags, regardless of the other axes. The
 // least-urgent band is only chosen when no rule fires.
@@ -39,9 +38,7 @@ function deriveRecommendation(classification, severity, urgency) {
   if (urgency === '') return '';
   if (urgency === 'critical-alert') return 'urgent-review';
   if (severity === 'major') return 'specialist-referral';
-  if (classification === 'inconclusive') return 'further-testing';
-  if (severity === 'moderate') return 'further-testing';
-  if (severity === 'minor') return 'routine-follow-up';
+  if (classification === 'inconclusive' || urgency === 'recommended') return 'further-testing';
   if (classification === 'normal') return 'no-action';
   return 'routine-follow-up';
 }

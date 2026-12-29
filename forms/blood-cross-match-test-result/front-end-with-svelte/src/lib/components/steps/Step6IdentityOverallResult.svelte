@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { isTwoSampleRuleUnmet } from '#lib/engine/utils.js';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Select from '@lilydesignsystem/svelte-headless/Select';
@@ -26,7 +27,7 @@
     </CheckboxGroup>
   </Field>
 
-  {#if !d.twoSampleRuleMet && (d.aboGroup !== '' || d.crossmatchResult !== '')}
+  {#if isTwoSampleRuleUnmet(d)}
     <Alert type="error" heading="Two-sample rule not met">
       <p>
         The two-sample group-check rule has not been satisfied. This auto-escalates the follow-up
