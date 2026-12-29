@@ -33,14 +33,15 @@ import { classifyResult, gradeCompleteness, gradeFollowUp, gradeSeverity } from 
  * @param {string} classification
  * @param {string} severity
  * @param {string} urgency
+ * @param {boolean} [inadequate]
  * @returns {Recommendation}
  */
-function deriveRecommendation(classification, severity, urgency) {
+function deriveRecommendation(classification, severity, urgency, inadequate = false) {
   // No urgency was given because the report is incomplete, so no recommendation is either.
   if (urgency === '') return '';
   if (urgency === 'critical-alert') return 'urgent-mdt';
   if (severity === 'major') return 'specialist-referral';
-  if (classification === 'inconclusive') return 'further-testing';
+  if (classification === 'inconclusive' || inadequate) return 'further-testing';
   if (severity === 'moderate') return 'further-testing';
   if (severity === 'minor') return 'routine-follow-up';
   if (classification === 'normal') return 'no-action';
@@ -75,7 +76,8 @@ function calculateGrade(result) {
   const recommendation = deriveRecommendation(
     a.resultClassification,
     b.abnormalitySeverity,
-    d.followUpUrgency
+    d.followUpUrgency,
+    result.specimenAdequacy === 'inadequate'
   );
 
   // `flags.js` loads after this file (types → rules → grader → flags), so

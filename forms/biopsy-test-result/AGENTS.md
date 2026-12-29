@@ -44,11 +44,12 @@ identical across every front-end and the back-end.
 - **Axis D — follow-up urgency:** routine / recommended / urgent / critical-alert,
   with a target timeframe and a recommended action.
 
-`malignancy_present`, an unexpected malignancy, or an **involved** resection
-margin **auto-escalates** Axis D to *critical-alert* / *urgent MDT* and raises
+Malignancy without an originating request reference or an **involved**
+resection margin **auto-escalates** Axis D to *critical-alert* / *urgent MDT* and raises
 the `critical-result-alert` flag regardless of the other axes. Choose the
 least-urgent band only when no rule fires
-and the report is complete ([rule](spec/index.md)).
+and the report is complete ([rule](spec/index.md)). Missing margins withhold
+a normal interpretation. Inadequate specimens retain any raised findings.
 
 ## Conventions
 

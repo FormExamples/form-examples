@@ -27,8 +27,9 @@ file only records changes scoped to the **Biopsy Test Result** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Withhold a benign result for missing margins or unanswered findings.
+  Report inconclusive specimens as indeterminate and retain abnormal or
+  critical findings alongside the specimen warning.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

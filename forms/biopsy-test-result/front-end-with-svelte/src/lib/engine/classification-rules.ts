@@ -35,16 +35,6 @@ export function classifyResult(r: BiopsyResult): {
     return { resultClassification: 'critical', firedRules };
   }
 
-  if (r.specimenAdequacy === 'inadequate') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-01',
-      axis: 'classification',
-      category: 'inadequate-specimen',
-      description: 'Specimen was inadequate for diagnosis; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
-  }
-
   if (hasAnyAbnormalFinding(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-01',
@@ -56,7 +46,17 @@ export function classifyResult(r: BiopsyResult): {
     return { resultClassification: 'abnormal', firedRules };
   }
 
-  if (r.specimenAdequacy === 'suboptimal' && r.diagnosis.trim() === '') {
+  if (r.specimenAdequacy === 'inadequate') {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCONCLUSIVE-01',
+      axis: 'classification',
+      category: 'inadequate-specimen',
+      description: 'Specimen was inadequate for diagnosis; classified as inconclusive.'
+    });
+    return { resultClassification: 'inconclusive', firedRules };
+  }
+
+  if (r.specimenAdequacy === 'suboptimal' && !r.diagnosis?.trim()) {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-02',
       axis: 'classification',

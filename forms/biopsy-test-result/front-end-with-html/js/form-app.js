@@ -24,8 +24,9 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return emptyResult();
     const parsed = JSON.parse(raw);
-    // Merge over a fresh empty so any newly-added fields default correctly.
-    return { ...emptyResult(), ...(parsed && typeof parsed === 'object' ? parsed : {}) };
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return emptyResult();
+    // A stored report must supply both findings, even when they are false.
+    return { ...emptyResult(), malignancyPresent: null, lymphovascularInvasion: null, ...parsed };
   } catch (e) {
     console.warn('Could not parse saved report; starting fresh.', e);
     return emptyResult();

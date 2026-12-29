@@ -56,8 +56,8 @@ still describe a critical finding.
 | **C. Report completeness** | Mandatory report-section checklist (history, macroscopic, microscopic, diagnosis, impression) | 0–100 % complete |
 | **D. Follow-up urgency** | Acuity / action escalation rules | routine / recommended / urgent / critical-alert (+ target timeframe + recommended action) |
 
-A **critical finding** (an unexpected malignancy, an involved resection margin,
-or any other unexpected significant abnormality) **auto-escalates** Axis D to
+In the example, a malignancy without a request reference or an involved
+resection margin **auto-escalates** Axis D to
 *critical-alert* and raises the `critical-result-alert` flag regardless of the
 other axes. Choose the least-urgent band only when no rule fires
 and the report is complete ([rule](spec/index.md)).
@@ -75,9 +75,12 @@ severity. The mapping is:
 | undifferentiated | Grade 4 | major |
 | not-applicable | benign / non-neoplastic | none |
 
-`malignancy_present`, an `involved` resection margin, or an unexpected malignancy
-escalate the result toward **abnormal** or **critical** and drive Axis D toward
-**urgent MDT** review with the corresponding safety flags.
+For a normal result, record the margin as clear or explicitly not applicable.
+A missing margin withholds a benign interpretation even when all five text
+sections are complete. Inconclusive reports show an indeterminate category
+and leave severity unassigned. A raised finding still takes precedence on
+an inadequate specimen, with the specimen warning retained. See the
+[interpretation rules](spec/index.md).
 
 ## Wizard steps
 

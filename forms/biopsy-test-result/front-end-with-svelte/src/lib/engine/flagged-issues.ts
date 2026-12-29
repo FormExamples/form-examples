@@ -48,7 +48,7 @@ export function detectFlags(r: BiopsyResult): Flag[] {
   }
 
   // ─── urgent-referral (malignancy with lymphovascular invasion) ───
-  if (r.malignancyPresent && r.lymphovascularInvasion) {
+  if (r.malignancyPresent === true && r.lymphovascularInvasion === true) {
     flags.push({
       flagId: 'F-URGENT-REFERRAL-001',
       category: 'urgent-referral',
@@ -60,7 +60,7 @@ export function detectFlags(r: BiopsyResult): Flag[] {
   }
 
   // ─── discrepancy-with-request (unexpected malignancy vs request) ───
-  if (r.malignancyPresent && r.originatingRequestReference.trim() === '') {
+  if (r.malignancyPresent === true && !r.originatingRequestReference?.trim()) {
     flags.push({
       flagId: 'F-DISCREPANCY-001',
       category: 'discrepancy-with-request',
@@ -83,7 +83,7 @@ export function detectFlags(r: BiopsyResult): Flag[] {
   }
 
   // ─── missing-impression ───
-  if (r.impression.trim() === '') {
+  if (!r.impression?.trim()) {
     flags.push({
       flagId: 'F-MISSING-IMPRESSION-001',
       category: 'missing-impression',
@@ -95,8 +95,8 @@ export function detectFlags(r: BiopsyResult): Flag[] {
 
   // ─── missing-measurement (malignancy without a recorded grade) ───
   if (
-    r.malignancyPresent &&
-    (r.histologicalGrade === '' || r.histologicalGrade === 'not-applicable')
+    r.malignancyPresent === true &&
+    (!r.histologicalGrade || r.histologicalGrade === 'not-applicable')
   ) {
     flags.push({
       flagId: 'F-MISSING-MEASUREMENT-001',

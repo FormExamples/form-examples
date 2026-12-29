@@ -25,15 +25,16 @@ export function hasInvolvedMargin(r: BiopsyResult): boolean {
  * auto-escalates Axis D to critical-alert. Mirrors the back-end invariant.
  */
 export function hasCriticalFinding(r: BiopsyResult): boolean {
-  const unexpectedMalignancy = r.malignancyPresent && r.originatingRequestReference.trim() === '';
+  const unexpectedMalignancy =
+    r.malignancyPresent === true && !r.originatingRequestReference?.trim();
   return unexpectedMalignancy || hasInvolvedMargin(r);
 }
 
 /** Whether any abnormal diagnostic feature is present. */
 export function hasAnyAbnormalFinding(r: BiopsyResult): boolean {
   return (
-    r.malignancyPresent ||
-    r.lymphovascularInvasion ||
+    r.malignancyPresent === true ||
+    r.lymphovascularInvasion === true ||
     r.resectionMargins === 'involved' ||
     r.resectionMargins === 'close'
   );
@@ -42,6 +43,28 @@ export function hasAnyAbnormalFinding(r: BiopsyResult): boolean {
 // ──────────────────────────────────────────────
 // Display labels
 // ──────────────────────────────────────────────
+
+export function findingLabel(value: boolean): string {
+  if (typeof value !== 'boolean') return 'Incomplete';
+  return value ? 'Yes' : 'No';
+}
+
+export function recommendationLabel(value: string): string {
+  switch (value) {
+    case 'no-action':
+      return 'No action required';
+    case 'routine-follow-up':
+      return 'Routine follow-up';
+    case 'further-testing':
+      return 'Further testing';
+    case 'specialist-referral':
+      return 'Specialist referral';
+    case 'urgent-mdt':
+      return 'Urgent MDT referral';
+    default:
+      return 'Incomplete';
+  }
+}
 
 /** Axis A result-classification display label. */
 export function resultClassificationLabel(value: string): string {

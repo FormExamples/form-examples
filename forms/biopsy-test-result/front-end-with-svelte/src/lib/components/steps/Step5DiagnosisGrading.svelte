@@ -9,6 +9,7 @@
     TextInput
   } from '@lilydesignsystem/svelte-headless';
   import Alert from '@lilydesignsystem/svelte-headless/Alert';
+  import { hasCriticalFinding } from '#lib/engine/utils.js';
   import { resultStore } from '#lib/stores/result.svelte.js';
 
   const d = resultStore.data;
@@ -103,7 +104,7 @@
     />
   </Field>
 
-  {#if d.resectionMargins === 'involved' || (d.malignancyPresent && d.originatingRequestReference.trim() === '')}
+  {#if hasCriticalFinding(d)}
     <Alert type="error" heading="Critical finding selected">
       <p>
         An involved resection margin or an unexpected malignancy auto-escalates the follow-up

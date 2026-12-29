@@ -16,6 +16,8 @@
     biopsySiteLabel,
     biopsyMethodLabel,
     histologicalGradeLabel,
+    findingLabel,
+    recommendationLabel,
     resectionMarginsLabel,
     reportStatusLabel
   } from '#lib/engine/utils.js';
@@ -128,7 +130,7 @@
       </p>
       <p class="mt-2 text-xs text-gray-500">
         Overall recommendation: <span class="font-semibold">
-          {result.recommendation || 'Incomplete'}
+          {recommendationLabel(result.recommendation)}
         </span>
         · Graded
         {new Date(result.gradedAt).toLocaleString()}
@@ -192,7 +194,7 @@
         </div>
         <div>
           <dt class="font-medium text-gray-600">Malignancy present</dt>
-          <dd>{data.malignancyPresent ? 'Yes' : 'No'}</dd>
+          <dd>{findingLabel(data.malignancyPresent)}</dd>
         </div>
         <div>
           <dt class="font-medium text-gray-600">Tumour type</dt>
@@ -208,7 +210,7 @@
         </div>
         <div>
           <dt class="font-medium text-gray-600">Lymphovascular invasion</dt>
-          <dd>{data.lymphovascularInvasion ? 'Yes' : 'No'}</dd>
+          <dd>{findingLabel(data.lymphovascularInvasion)}</dd>
         </div>
         <div>
           <dt class="font-medium text-gray-600">SNOMED CT code</dt>
@@ -240,7 +242,7 @@
       <h3 class="mt-4 mb-1 font-semibold text-gray-700">Impression</h3>
       <p class="text-sm text-gray-700">{data.impression || 'Not specified'}</p>
       <p class="mt-1 text-sm text-gray-600">
-        Reporting category: {data.reportingCategory || 'N/A'}
+        Entered reporting category: {data.reportingCategory || 'N/A'}
       </p>
       <p class="mt-1 text-sm text-gray-600">
         Recommended follow-up: {data.recommendedFollowUp || 'None'}

@@ -45,7 +45,8 @@ export function calculateGrade(result: BiopsyResult): GradingResult {
   const recommendation = deriveRecommendation(
     a.resultClassification,
     b.abnormalitySeverity,
-    d.followUpUrgency
+    d.followUpUrgency,
+    result.specimenAdequacy === 'inadequate'
   );
 
   const flags = detectFlags(result);
@@ -69,13 +70,14 @@ export function calculateGrade(result: BiopsyResult): GradingResult {
 function deriveRecommendation(
   classification: string,
   severity: string,
-  urgency: string
+  urgency: string,
+  inadequate: boolean
 ): Recommendation {
   // No urgency was given because the report is incomplete, so no recommendation is either.
   if (urgency === '') return '';
   if (urgency === 'critical-alert') return 'urgent-mdt';
   if (severity === 'major') return 'specialist-referral';
-  if (classification === 'inconclusive') return 'further-testing';
+  if (classification === 'inconclusive' || inadequate) return 'further-testing';
   if (severity === 'moderate') return 'further-testing';
   if (severity === 'minor') return 'routine-follow-up';
   if (classification === 'normal') return 'no-action';

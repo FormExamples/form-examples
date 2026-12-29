@@ -21,7 +21,7 @@
   function validate(): boolean {
     const d = resultStore.data;
     const found: { id: string; message: string }[] = [];
-    if (d.reportingClinician.trim() === '') {
+    if (!d.reportingClinician?.trim()) {
       found.push({ id: 'reportingClinician', message: 'Reporting clinician is required.' });
     }
     if (d.reportStatus === '') {
@@ -30,7 +30,7 @@
     if (d.biopsySite === '') {
       found.push({ id: 'biopsySite', message: 'Biopsy site is required.' });
     }
-    if (d.impression.trim() === '') {
+    if (!d.impression?.trim()) {
       found.push({ id: 'impression', message: 'Impression is required.' });
     }
     errors = found;

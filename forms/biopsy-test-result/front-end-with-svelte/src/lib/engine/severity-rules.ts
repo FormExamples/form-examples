@@ -71,7 +71,7 @@ export function gradeSeverity(
     return { abnormalitySeverity: 'major', reportingCategory: category, firedRules };
   }
 
-  if (r.malignancyPresent && weight === 'major') {
+  if (r.malignancyPresent === true && weight === 'major') {
     firedRules.push({
       ruleId: 'R-SEV-MAJOR-02',
       axis: 'severity',
@@ -82,7 +82,7 @@ export function gradeSeverity(
     return { abnormalitySeverity: 'major', reportingCategory: category, firedRules };
   }
 
-  if (r.malignancyPresent && weight === 'moderate') {
+  if (r.malignancyPresent === true && weight === 'moderate') {
     firedRules.push({
       ruleId: 'R-SEV-MODERATE-01',
       axis: 'severity',
@@ -92,7 +92,7 @@ export function gradeSeverity(
     return { abnormalitySeverity: 'moderate', reportingCategory: category, firedRules };
   }
 
-  if (r.lymphovascularInvasion || r.resectionMargins === 'close') {
+  if (r.lymphovascularInvasion === true || r.resectionMargins === 'close') {
     firedRules.push({
       ruleId: 'R-SEV-MODERATE-02',
       axis: 'severity',
@@ -103,7 +103,7 @@ export function gradeSeverity(
     return { abnormalitySeverity: 'moderate', reportingCategory: category, firedRules };
   }
 
-  if (r.malignancyPresent && weight === 'minor') {
+  if (r.malignancyPresent === true && weight === 'minor') {
     firedRules.push({
       ruleId: 'R-SEV-MINOR-01',
       axis: 'severity',
@@ -113,7 +113,7 @@ export function gradeSeverity(
     return { abnormalitySeverity: 'minor', reportingCategory: category, firedRules };
   }
 
-  if (r.malignancyPresent) {
+  if (r.malignancyPresent === true) {
     firedRules.push({
       ruleId: 'R-SEV-MINOR-02',
       axis: 'severity',
@@ -131,8 +131,8 @@ export function gradeSeverity(
       description: 'Inconclusive specimen; abnormality severity not established.'
     });
     return {
-      abnormalitySeverity: 'none',
-      reportingCategory: category || 'indeterminate',
+      abnormalitySeverity: '',
+      reportingCategory: 'indeterminate',
       firedRules
     };
   }
@@ -148,7 +148,7 @@ export function gradeSeverity(
     });
     return {
       abnormalitySeverity: '',
-      reportingCategory: r.reportingCategory.trim(),
+      reportingCategory: '',
       firedRules
     };
   }
@@ -164,15 +164,15 @@ export function gradeSeverity(
 
 /** Builds a short structured reporting category from the grade and margins. */
 function buildReportingCategory(r: BiopsyResult): string {
-  if (r.reportingCategory.trim() !== '') return r.reportingCategory.trim();
+  if (r.reportingCategory?.trim()) return r.reportingCategory.trim();
   const parts: string[] = [];
-  if (r.malignancyPresent) {
+  if (r.malignancyPresent === true) {
     parts.push('malignant');
-    if (r.histologicalGrade !== '' && r.histologicalGrade !== 'not-applicable') {
+    if (r.histologicalGrade && r.histologicalGrade !== 'not-applicable') {
       parts.push(r.histologicalGrade);
     }
-  } else {
-    parts.push('benign');
+  } else if (r.lymphovascularInvasion === true) {
+    parts.push('lymphovascular invasion');
   }
   if (r.resectionMargins === 'involved') parts.push('margin-involved');
   else if (r.resectionMargins === 'close') parts.push('margin-close');

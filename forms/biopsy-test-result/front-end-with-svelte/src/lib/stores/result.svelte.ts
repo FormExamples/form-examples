@@ -52,6 +52,11 @@ class ResultStore {
     if (browser) {
       const draft = readDraft(STORAGE_KEY);
       this.#canSave = draft !== undefined;
+      // Missing findings in older drafts are unanswered, even when the fresh form defaults to false.
+      if (draft) {
+        draft.malignancyPresent ??= null;
+        draft.lymphovascularInvasion ??= null;
+      }
       replaceRecord(this.data, createDefaultResult(), draft);
       $effect.root(() => {
         $effect(() => {

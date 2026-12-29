@@ -18,31 +18,31 @@ const sections: SectionCheck[] = [
     ruleId: 'R-COMP-HISTORY-01',
     category: 'history',
     label: 'clinical history',
-    present: (r) => r.clinicalHistory.trim() !== ''
+    present: (r) => !!r.clinicalHistory?.trim()
   },
   {
     ruleId: 'R-COMP-MACROSCOPIC-01',
     category: 'macroscopic',
     label: 'macroscopic description',
-    present: (r) => r.macroscopicDescription.trim() !== ''
+    present: (r) => !!r.macroscopicDescription?.trim()
   },
   {
     ruleId: 'R-COMP-MICROSCOPIC-01',
     category: 'microscopic',
     label: 'microscopic description',
-    present: (r) => r.microscopicDescription.trim() !== ''
+    present: (r) => !!r.microscopicDescription?.trim()
   },
   {
     ruleId: 'R-COMP-DIAGNOSIS-01',
     category: 'diagnosis',
     label: 'diagnosis',
-    present: (r) => r.diagnosis.trim() !== ''
+    present: (r) => !!r.diagnosis?.trim()
   },
   {
     ruleId: 'R-COMP-IMPRESSION-01',
     category: 'impression',
     label: 'impression',
-    present: (r) => r.impression.trim() !== ''
+    present: (r) => !!r.impression?.trim()
   }
 ];
 
@@ -83,19 +83,31 @@ export function gradeCompleteness(r: BiopsyResult): {
 const conclusionItems: { label: string; recorded: (r: BiopsyResult) => boolean }[] = [
   {
     label: 'specimen adequacy',
-    recorded: (r) => r.specimenAdequacy !== ''
+    recorded: (r) => ['adequate', 'suboptimal', 'inadequate'].includes(r.specimenAdequacy)
+  },
+  {
+    label: 'resection margins',
+    recorded: (r) => ['clear', 'involved', 'close', 'not-applicable'].includes(r.resectionMargins)
+  },
+  {
+    label: 'malignancy status',
+    recorded: (r) => typeof r.malignancyPresent === 'boolean'
+  },
+  {
+    label: 'lymphovascular invasion',
+    recorded: (r) => typeof r.lymphovascularInvasion === 'boolean'
   },
   {
     label: 'microscopic description',
-    recorded: (r) => r.microscopicDescription.trim() !== ''
+    recorded: (r) => !!r.microscopicDescription?.trim()
   },
   {
     label: 'diagnosis',
-    recorded: (r) => r.diagnosis.trim() !== ''
+    recorded: (r) => !!r.diagnosis?.trim()
   },
   {
     label: 'impression',
-    recorded: (r) => r.impression.trim() !== ''
+    recorded: (r) => !!r.impression?.trim()
   }
 ];
 

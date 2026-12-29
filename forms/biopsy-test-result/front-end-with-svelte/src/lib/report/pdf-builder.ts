@@ -7,6 +7,8 @@ import {
   biopsySiteLabel,
   biopsyMethodLabel,
   histologicalGradeLabel,
+  findingLabel,
+  recommendationLabel,
   resectionMarginsLabel,
   reportStatusLabel
 } from '#lib/engine/utils.js';
@@ -100,7 +102,7 @@ export function buildPdfDocument(data: BiopsyResult, result: GradingResult): TDo
             ],
             [
               field('Target timeframe', result.targetTimeframe || 'Incomplete'),
-              field('Recommendation', result.recommendation || 'Incomplete')
+              field('Recommendation', recommendationLabel(result.recommendation))
             ]
           ]
         },
@@ -162,11 +164,11 @@ export function buildPdfDocument(data: BiopsyResult, result: GradingResult): TDo
       { text: data.diagnosis || 'Not specified', margin: [0, 0, 0, 8] as Margin },
       {
         ul: [
-          `Malignancy present: ${data.malignancyPresent ? 'Yes' : 'No'}`,
+          `Malignancy present: ${findingLabel(data.malignancyPresent)}`,
           `Tumour type: ${data.tumourType || 'N/A'}`,
           `Histological grade: ${histologicalGradeLabel(data.histologicalGrade)}`,
           `Resection margins: ${resectionMarginsLabel(data.resectionMargins)}`,
-          `Lymphovascular invasion: ${data.lymphovascularInvasion ? 'Yes' : 'No'}`,
+          `Lymphovascular invasion: ${findingLabel(data.lymphovascularInvasion)}`,
           `Immunohistochemistry: ${data.immunohistochemistry || 'N/A'}`,
           `Molecular results: ${data.molecularResults || 'N/A'}`,
           `SNOMED CT code: ${data.snomedCode || 'N/A'}`
@@ -178,7 +180,7 @@ export function buildPdfDocument(data: BiopsyResult, result: GradingResult): TDo
       sectionHeader('Impression'),
       { text: data.impression || 'Not specified', margin: [0, 0, 0, 4] as Margin },
       {
-        text: `Reporting category: ${data.reportingCategory || 'N/A'}`,
+        text: `Entered reporting category: ${data.reportingCategory || 'N/A'}`,
         margin: [0, 0, 0, 2] as Margin
       },
       {

@@ -618,12 +618,12 @@
       },
       "expected": {
         "resultClassification": "inconclusive",
-        "abnormalitySeverity": "none",
-        "reportingCategory": "benign",
+        "abnormalitySeverity": "",
+        "reportingCategory": "indeterminate",
         "reportCompletenessPercent": 80,
         "followUpUrgency": "recommended",
         "targetTimeframe": "within 2 weeks",
-        "recommendedAction": "Recommend repeat biopsy or ancillary testing to resolve the inconclusive specimen.",
+        "recommendedAction": "Recommend repeat biopsy or ancillary testing to address specimen limitations.",
         "recommendation": "further-testing",
         "firedRules": [
           {
@@ -648,7 +648,7 @@
             "ruleId": "R-FU-RECOMMENDED-02",
             "axis": "follow-up",
             "category": "inconclusive",
-            "description": "Inconclusive specimen; repeat sampling or further testing recommended."
+            "description": "Specimen limitations warrant repeat sampling or further testing."
           }
         ],
         "flags": [
@@ -663,7 +663,7 @@
             "flagId": "F-INCOMPLETE-REPORT-001",
             "category": "other",
             "priority": "medium",
-            "description": "Report incomplete. Not recorded: diagnosis.",
+            "description": "Report incomplete. Not recorded: resection margins; diagnosis.",
             "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]

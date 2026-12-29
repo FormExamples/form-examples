@@ -5,6 +5,50 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+const biopsy = 'biopsy-test-result';
+if (slugs.includes(biopsy)) {
+  test('biopsy report distinguishes missing, inapplicable and involved margins on a saved draft', async ({ page }) => {
+    const server = await serveDir(htmlDir(biopsy));
+    try {
+      const { personas } = JSON.parse(readFileSync(htmlDir(biopsy) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === 'benign-complete-normal');
+      delete state.malignancyPresent;
+      await page.addInitScript((data) => {
+        localStorage.setItem('biopsy-test-result.front-end-with-html.v1', JSON.stringify(data));
+      }, state);
+      await page.goto(server.url + '/index.html');
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      const classification = report.getByRole('row', { name: /Axis A/ }).locator('td');
+      const severity = report.getByRole('row', { name: /Axis B/ }).locator('td');
+      const margins = page.locator('#resectionMargins');
+      await submit.click();
+      await expect(classification).toHaveText('Incomplete');
+      await expect(report).toContainText('malignancy status');
+      await page.check('#malignancyPresent');
+      await page.uncheck('#malignancyPresent');
+      await margins.selectOption('');
+      await submit.click();
+      await expect(classification).toHaveText('Incomplete');
+      await expect(severity).toHaveText('Incomplete');
+      await margins.selectOption('not-applicable');
+      await submit.click();
+      await expect(classification).toHaveText('Normal');
+      await page.selectOption('#specimenAdequacy', 'inadequate');
+      await submit.click();
+      await expect(classification).toHaveText('Inconclusive');
+      await expect(severity).toHaveText('Incomplete (indeterminate)');
+      await margins.selectOption('involved');
+      await submit.click();
+      await expect(classification).toHaveText('Critical');
+      await expect(severity).not.toContainText('benign');
+      await expect(report).toContainText('Urgent MDT referral');
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 const ambulatory = 'ambulatory-blood-pressure-test-result';
 if (slugs.includes(ambulatory)) {
   test('ambulatory recording percentage takes precedence over a checked box and impression', async ({ page }) => {

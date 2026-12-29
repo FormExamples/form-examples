@@ -48,6 +48,9 @@ assessments](../../../spec/incomplete-assessment/index.md). In this form, a
 normal result rests on:
 
 - specimen adequacy
+- resection margins (clear or explicitly not applicable for a normal result)
+- recorded malignancy and lymphovascular invasion checkboxes (false is
+  recorded, an absent or null imported value is unanswered)
 - microscopic description
 - diagnosis
 - impression
@@ -64,6 +67,24 @@ While any of these is missing:
 Clinical history, comparison with earlier results and similar context lower the
 completeness score, but do not hold back the result. Inconclusive is a recorded
 outcome, not a synonym for blank.
+
+### Evidence and conflicting findings
+
+A blank margin cannot stand for clear or not applicable. A grade is optional
+without a recorded malignancy. The report-section percentage measures
+documentation separately from the evidence for a normal conclusion.
+Missing, null and whitespace-only text in imported reports counts as blank.
+
+Keep the example's critical triggers (involved margin, or malignancy with no
+originating request reference). A linked malignancy, close margin or
+lymphovascular invasion still produces an abnormal result on an inadequate
+specimen. Retain the adequacy warning and further testing in that case unless
+an urgent or critical rule takes priority. Without a raised finding, inadequate
+specimens and suboptimal specimens without a diagnosis are inconclusive.
+Show indeterminate with severity withheld. A suboptimal specimen with a
+diagnosis still carries the adequacy flag. Never infer a benign category
+from a missing or abnormal result. Keep any clinician-entered category in
+the source data separately from the withheld interpretation.
 
 ## 4. Inputs and outputs
 

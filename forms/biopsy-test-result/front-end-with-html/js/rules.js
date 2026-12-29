@@ -36,7 +36,7 @@ function hasInvolvedMargin(r) {
  */
 function hasCriticalFinding(r) {
   const unexpectedMalignancy =
-    r.malignancyPresent && r.originatingRequestReference.trim() === '';
+    r.malignancyPresent === true && !r.originatingRequestReference?.trim();
   return unexpectedMalignancy || hasInvolvedMargin(r);
 }
 
@@ -47,8 +47,8 @@ function hasCriticalFinding(r) {
  */
 function hasAnyAbnormalFinding(r) {
   return (
-    r.malignancyPresent ||
-    r.lymphovascularInvasion ||
+    r.malignancyPresent === true ||
+    r.lymphovascularInvasion === true ||
     r.resectionMargins === 'involved' ||
     r.resectionMargins === 'close'
   );
@@ -87,16 +87,6 @@ function classifyResult(r) {
     return { resultClassification: 'critical', firedRules };
   }
 
-  if (r.specimenAdequacy === 'inadequate') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-01',
-      axis: 'classification',
-      category: 'inadequate-specimen',
-      description: 'Specimen was inadequate for diagnosis; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
-  }
-
   if (hasAnyAbnormalFinding(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-01',
@@ -108,7 +98,17 @@ function classifyResult(r) {
     return { resultClassification: 'abnormal', firedRules };
   }
 
-  if (r.specimenAdequacy === 'suboptimal' && r.diagnosis.trim() === '') {
+  if (r.specimenAdequacy === 'inadequate') {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCONCLUSIVE-01',
+      axis: 'classification',
+      category: 'inadequate-specimen',
+      description: 'Specimen was inadequate for diagnosis; classified as inconclusive.'
+    });
+    return { resultClassification: 'inconclusive', firedRules };
+  }
+
+  if (r.specimenAdequacy === 'suboptimal' && !r.diagnosis?.trim()) {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-02',
       axis: 'classification',
@@ -172,15 +172,15 @@ function gradeWeight(grade) {
  * @returns {string}
  */
 function buildReportingCategory(r) {
-  if (r.reportingCategory.trim() !== '') return r.reportingCategory.trim();
+  if (r.reportingCategory?.trim()) return r.reportingCategory.trim();
   const parts = [];
-  if (r.malignancyPresent) {
+  if (r.malignancyPresent === true) {
     parts.push('malignant');
-    if (r.histologicalGrade !== '' && r.histologicalGrade !== 'not-applicable') {
+    if (r.histologicalGrade && r.histologicalGrade !== 'not-applicable') {
       parts.push(r.histologicalGrade);
     }
-  } else {
-    parts.push('benign');
+  } else if (r.lymphovascularInvasion === true) {
+    parts.push('lymphovascular invasion');
   }
   if (r.resectionMargins === 'involved') parts.push('margin-involved');
   else if (r.resectionMargins === 'close') parts.push('margin-close');
@@ -220,7 +220,7 @@ function gradeSeverity(r, classification) {
     return { abnormalitySeverity: 'major', reportingCategory: category, firedRules };
   }
 
-  if (r.malignancyPresent && weight === 'major') {
+  if (r.malignancyPresent === true && weight === 'major') {
     firedRules.push({
       ruleId: 'R-SEV-MAJOR-02',
       axis: 'severity',
@@ -231,7 +231,7 @@ function gradeSeverity(r, classification) {
     return { abnormalitySeverity: 'major', reportingCategory: category, firedRules };
   }
 
-  if (r.malignancyPresent && weight === 'moderate') {
+  if (r.malignancyPresent === true && weight === 'moderate') {
     firedRules.push({
       ruleId: 'R-SEV-MODERATE-01',
       axis: 'severity',
@@ -241,7 +241,7 @@ function gradeSeverity(r, classification) {
     return { abnormalitySeverity: 'moderate', reportingCategory: category, firedRules };
   }
 
-  if (r.lymphovascularInvasion || r.resectionMargins === 'close') {
+  if (r.lymphovascularInvasion === true || r.resectionMargins === 'close') {
     firedRules.push({
       ruleId: 'R-SEV-MODERATE-02',
       axis: 'severity',
@@ -252,7 +252,7 @@ function gradeSeverity(r, classification) {
     return { abnormalitySeverity: 'moderate', reportingCategory: category, firedRules };
   }
 
-  if (r.malignancyPresent && weight === 'minor') {
+  if (r.malignancyPresent === true && weight === 'minor') {
     firedRules.push({
       ruleId: 'R-SEV-MINOR-01',
       axis: 'severity',
@@ -262,7 +262,7 @@ function gradeSeverity(r, classification) {
     return { abnormalitySeverity: 'minor', reportingCategory: category, firedRules };
   }
 
-  if (r.malignancyPresent) {
+  if (r.malignancyPresent === true) {
     firedRules.push({
       ruleId: 'R-SEV-MINOR-02',
       axis: 'severity',
@@ -280,8 +280,8 @@ function gradeSeverity(r, classification) {
       description: 'Inconclusive specimen; abnormality severity not established.'
     });
     return {
-      abnormalitySeverity: 'none',
-      reportingCategory: category || 'indeterminate',
+      abnormalitySeverity: '',
+      reportingCategory: 'indeterminate',
       firedRules
     };
   }
@@ -297,7 +297,7 @@ function gradeSeverity(r, classification) {
     });
     return {
       abnormalitySeverity: '',
-      reportingCategory: r.reportingCategory.trim(),
+      reportingCategory: '',
       firedRules
     };
   }
@@ -331,31 +331,31 @@ const sections = [
     ruleId: 'R-COMP-HISTORY-01',
     category: 'history',
     label: 'clinical history',
-    present: (r) => r.clinicalHistory.trim() !== ''
+    present: (r) => !!r.clinicalHistory?.trim()
   },
   {
     ruleId: 'R-COMP-MACROSCOPIC-01',
     category: 'macroscopic',
     label: 'macroscopic description',
-    present: (r) => r.macroscopicDescription.trim() !== ''
+    present: (r) => !!r.macroscopicDescription?.trim()
   },
   {
     ruleId: 'R-COMP-MICROSCOPIC-01',
     category: 'microscopic',
     label: 'microscopic description',
-    present: (r) => r.microscopicDescription.trim() !== ''
+    present: (r) => !!r.microscopicDescription?.trim()
   },
   {
     ruleId: 'R-COMP-DIAGNOSIS-01',
     category: 'diagnosis',
     label: 'diagnosis',
-    present: (r) => r.diagnosis.trim() !== ''
+    present: (r) => !!r.diagnosis?.trim()
   },
   {
     ruleId: 'R-COMP-IMPRESSION-01',
     category: 'impression',
     label: 'impression',
-    present: (r) => r.impression.trim() !== ''
+    present: (r) => !!r.impression?.trim()
   }
 ];
 
@@ -461,18 +461,18 @@ function gradeFollowUp(r, classification, severity) {
     };
   }
 
-  if (classification === 'inconclusive') {
+  if (classification === 'inconclusive' || r.specimenAdequacy === 'inadequate') {
     firedRules.push({
       ruleId: 'R-FU-RECOMMENDED-02',
       axis: 'follow-up',
       category: 'inconclusive',
-      description: 'Inconclusive specimen; repeat sampling or further testing recommended.'
+      description: 'Specimen limitations warrant repeat sampling or further testing.'
     });
     return {
       followUpUrgency: 'recommended',
       targetTimeframe: 'within 2 weeks',
       recommendedAction:
-        'Recommend repeat biopsy or ancillary testing to resolve the inconclusive specimen.',
+        'Recommend repeat biopsy or ancillary testing to address specimen limitations.',
       firedRules
     };
   }
@@ -528,19 +528,31 @@ function gradeFollowUp(r, classification, severity) {
 const conclusionItems = [
   {
     label: 'specimen adequacy',
-    recorded: (r) => r.specimenAdequacy !== ''
+    recorded: (r) => ['adequate', 'suboptimal', 'inadequate'].includes(r.specimenAdequacy)
+  },
+  {
+    label: 'resection margins',
+    recorded: (r) => ['clear', 'involved', 'close', 'not-applicable'].includes(r.resectionMargins)
+  },
+  {
+    label: 'malignancy status',
+    recorded: (r) => typeof r.malignancyPresent === 'boolean'
+  },
+  {
+    label: 'lymphovascular invasion',
+    recorded: (r) => typeof r.lymphovascularInvasion === 'boolean'
   },
   {
     label: 'microscopic description',
-    recorded: (r) => r.microscopicDescription.trim() !== ''
+    recorded: (r) => !!r.microscopicDescription?.trim()
   },
   {
     label: 'diagnosis',
-    recorded: (r) => r.diagnosis.trim() !== ''
+    recorded: (r) => !!r.diagnosis?.trim()
   },
   {
     label: 'impression',
-    recorded: (r) => r.impression.trim() !== ''
+    recorded: (r) => !!r.impression?.trim()
   }
 ];
 

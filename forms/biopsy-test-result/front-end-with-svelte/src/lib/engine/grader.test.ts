@@ -131,6 +131,8 @@ describe('Biopsy four-axis grading engine', () => {
     r.specimenAdequacy = 'inadequate';
     const g = calculateGrade(r);
     expect(g.resultClassification).toBe('inconclusive');
+    expect(g.abnormalitySeverity).toBe('');
+    expect(g.reportingCategory).toBe('indeterminate');
     expect(g.followUpUrgency).toBe('recommended');
     expect(g.recommendation).toBe('further-testing');
   });
@@ -220,6 +222,7 @@ describe('while the report is incomplete', () => {
   });
 
   it.each<[string, Partial<BiopsyResult>]>([
+    ['resection margins', { resectionMargins: '' }],
     ['specimen adequacy', { specimenAdequacy: '' }],
     ['microscopic description', { microscopicDescription: '' }],
     ['diagnosis', { diagnosis: '' }],

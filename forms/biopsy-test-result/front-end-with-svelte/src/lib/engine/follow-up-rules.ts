@@ -79,18 +79,18 @@ export function gradeFollowUp(
     };
   }
 
-  if (classification === 'inconclusive') {
+  if (classification === 'inconclusive' || r.specimenAdequacy === 'inadequate') {
     firedRules.push({
       ruleId: 'R-FU-RECOMMENDED-02',
       axis: 'follow-up',
       category: 'inconclusive',
-      description: 'Inconclusive specimen; repeat sampling or further testing recommended.'
+      description: 'Specimen limitations warrant repeat sampling or further testing.'
     });
     return {
       followUpUrgency: 'recommended',
       targetTimeframe: 'within 2 weeks',
       recommendedAction:
-        'Recommend repeat biopsy or ancillary testing to resolve the inconclusive specimen.',
+        'Recommend repeat biopsy or ancillary testing to address specimen limitations.',
       firedRules
     };
   }
