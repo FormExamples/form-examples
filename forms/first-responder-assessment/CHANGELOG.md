@@ -27,8 +27,10 @@ file only records changes scoped to the **First Responder Assessment** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Remove unreachable `try/catch` around pure rule evaluation in both HTML and
+  Svelte graders, confirm `missingFitnessAnswers` covers all required fitness
+  inputs (with `vo2Max` intentionally optional per spec §3), and cover both
+  scoring engines to 100.0% line coverage.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access
