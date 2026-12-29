@@ -238,6 +238,7 @@ describe('while the report is incomplete', () => {
   });
 
   it.each<[string, Partial<HearingResult>]>([
+    ['test type', { testType: '' }],
     ['test reliability', { testReliability: '' }],
     [
       'pure-tone averages for both ears, or normal hearing confirmed',

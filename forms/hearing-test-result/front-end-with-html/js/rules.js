@@ -35,17 +35,48 @@ function hasCriticalFinding(r) {
 }
 
 /**
+ * Whether a pure-tone average value is a valid dB HL measurement within
+ * the SQL schema range (-10 to 130 dB HL).
+ * @param {number | null | undefined} v
+ * @returns {boolean}
+ */
+function hasValidPta(v) {
+  return typeof v === 'number' && Number.isFinite(v) && v >= -10 && v <= 130;
+}
+
+/**
+ * Whether either per-ear pure-tone average is present but outside the valid
+ * -10 to 130 dB HL range.
+ * @param {HearingResult} r
+ * @returns {boolean}
+ */
+function hasInvalidPta(r) {
+  return (
+    (r.pureToneAverageRightDb !== null && !hasValidPta(r.pureToneAverageRightDb)) ||
+    (r.pureToneAverageLeftDb !== null && !hasValidPta(r.pureToneAverageLeftDb))
+  );
+}
+
+/**
  * Whether any structured abnormal finding is present.
  * @param {HearingResult} r
  * @returns {boolean}
  */
 function hasAnyAbnormalFinding(r) {
   const pta = worstPureToneAverage(r);
+  const hasAbnormalLossType =
+    (r.hearingLossTypeRight !== '' && r.hearingLossTypeRight !== 'none') ||
+    (r.hearingLossTypeLeft !== '' && r.hearingLossTypeLeft !== 'none');
+  const hasAbnormalLossSeverity =
+    (r.hearingLossSeverityRight !== '' && r.hearingLossSeverityRight !== 'normal') ||
+    (r.hearingLossSeverityLeft !== '' && r.hearingLossSeverityLeft !== 'normal');
   return (
     r.hearingLossPresent ||
     r.asymmetricLoss ||
     r.suddenSensorineuralLoss ||
     r.conductiveComponent ||
+    hasAbnormalLossType ||
+    hasAbnormalLossSeverity ||
     // gradeSeverity independently grades any worst pure-tone average >= 21
     // dB HL (mild loss or worse) from the raw measurement, even when the
     // hearingLossPresent checkbox itself is unset — Axis A must agree.
@@ -68,9 +99,7 @@ function isNormalHearing(r) {
  * @returns {number | null}
  */
 function worstPureToneAverage(r) {
-  const values = [r.pureToneAverageRightDb, r.pureToneAverageLeftDb].filter(
-    (v) => v !== null
-  );
+  const values = [r.pureToneAverageRightDb, r.pureToneAverageLeftDb].filter(hasValidPta);
   if (values.length === 0) return null;
   return Math.max.apply(null, values);
 }
@@ -123,13 +152,12 @@ function classifyResult(r) {
     return { resultClassification: 'abnormal', firedRules };
   }
 
-  if (r.testReliability === 'poor' && r.impression.trim() === '') {
+  if (r.testReliability === 'poor') {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-01',
       axis: 'classification',
-      category: 'unreliable-no-impression',
-      description:
-        'Test reliability was poor and no impression was recorded; classified as inconclusive.'
+      category: 'unreliable-test',
+      description: 'Test reliability was poor; classified as inconclusive.'
     });
     return { resultClassification: 'inconclusive', firedRules };
   }
@@ -256,7 +284,7 @@ function gradeSeverity(r, classification) {
       category: 'inconclusive',
       description: 'Inconclusive test; abnormality severity not established.'
     });
-    return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+    return { abnormalitySeverity: '', reportingCategory: 'indeterminate', firedRules };
   }
 
   if (hasAnyAbnormalFinding(r)) {
@@ -510,12 +538,19 @@ function gradeFollowUp(r, classification, severity) {
  */
 const conclusionItems = [
   {
+    label: 'test type',
+    recorded: (r) => r.testType !== ''
+  },
+  {
     label: 'test reliability',
     recorded: (r) => r.testReliability !== ''
   },
   {
     label: 'pure-tone averages for both ears, or normal hearing confirmed',
-    recorded: (r) => r.normalHearing || (r.pureToneAverageRightDb !== null && r.pureToneAverageLeftDb !== null)
+    recorded: (r) =>
+      !hasInvalidPta(r) &&
+      (r.normalHearing ||
+        (hasValidPta(r.pureToneAverageRightDb) && hasValidPta(r.pureToneAverageLeftDb)))
   },
   {
     label: 'findings narrative',

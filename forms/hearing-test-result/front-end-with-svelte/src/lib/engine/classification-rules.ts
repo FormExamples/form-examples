@@ -45,13 +45,12 @@ export function classifyResult(r: HearingResult): {
     return { resultClassification: 'abnormal', firedRules };
   }
 
-  if (r.testReliability === 'poor' && r.impression.trim() === '') {
+  if (r.testReliability === 'poor') {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-01',
       axis: 'classification',
-      category: 'unreliable-no-impression',
-      description:
-        'Test reliability was poor and no impression was recorded; classified as inconclusive.'
+      category: 'unreliable-test',
+      description: 'Test reliability was poor; classified as inconclusive.'
     });
     return { resultClassification: 'inconclusive', firedRules };
   }

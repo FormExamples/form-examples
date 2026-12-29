@@ -41,11 +41,11 @@ See [`index.md`](../index.md) for the scoring instrument, ranges, and categories
 
 A blank or partly filled report must not say that the test was normal. This
 rule is the same in every `-test-result` form, and follows [incomplete
-assessments](../../../spec/incomplete-assessment/index.md). In this form, a
-normal result rests on:
+assessments](../../../spec/incomplete-assessment/index.md). In this form, a normal result rests on:
 
+- test type
 - test reliability
-- pure-tone averages for both ears, or normal hearing confirmed
+- pure-tone averages for both ears (within `-10` to `130` dB HL), or normal hearing confirmed with no out-of-range pure-tone average
 - findings narrative
 - impression
 
@@ -60,10 +60,15 @@ While any of these is missing:
 
 Clinical history, comparison with earlier results and similar context lower the
 completeness score, but do not hold back the result. Inconclusive is a recorded
-outcome, not a synonym for blank: an unreliable test with no impression is
-inconclusive only when no abnormality is recorded.
+outcome, not a synonym for blank: an unreliable test (`testReliability === 'poor'`)
+is inconclusive whenever no abnormality is recorded, even if an impression is
+entered, and withholds `abnormalitySeverity` (`''`) rather than reporting `none`.
 
-`hasAnyAbnormalFinding` (Axis A's classification predicate) did not check the worst pure-tone average, so a study with a PTA >= 21 dB HL and no other structured finding classified `normal` on Axis A while Axis B graded it independently. Fixed by adding that condition to `hasAnyAbnormalFinding` in both `js/rules.js` and `src/lib/engine/utils.ts`. Fixed 2026-09-06; previously verified and documented (not silently patched) in `examples/personas.json`.
+`hasAnyAbnormalFinding` (Axis A's classification predicate) also checks the worst
+pure-tone average (`>= 21` dB HL) and per-ear hearing-loss type/severity dropdowns
+(`hearingLossTypeRight`/`Left` other than `none`, `hearingLossSeverityRight`/`Left`
+other than `normal`), so a study with structured per-ear loss or a PTA >= 21 dB HL
+cannot classify `normal` even if the `hearingLossPresent` checkbox is unset.
 
 ## 4. Inputs and outputs
 
@@ -81,8 +86,8 @@ Required artefacts and their current status:
 | `xml` | generated |
 | `fhir` | generated |
 | `protobuf` | generated |
-| `openapi` | generated — not implemented |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
+| `openapi` | generated |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
 | `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 

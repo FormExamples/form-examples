@@ -13,26 +13,12 @@ file only records changes scoped to the **Hearing Test Result** form.
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
-
-### Changed
-- _Pending — record schema migrations, scoring-engine behaviour changes,
-  re-banding of composite risk, front-end UX changes, breaking renames._
-
-### Deprecated
-- _Pending._
-
-### Removed
-- _Pending._
+- `examples/engine-checks.cjs` covering every PTA severity band (`>=71` major, `41-70` moderate, `21-40` minor), `poor` reliability (`inconclusive` with and without impression), isolated `asymmetricLoss`, actionable findings without PTA, per-ear hearing-loss type/severity dropdowns, out-of-range PTA rejection, all flag branches, and required conclusion omissions (`testType`, `testReliability`, PTAs, `findingsNarrative`, `impression`).
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
-
-### Security
-- _Pending — record fixes affecting PHI handling, audit logging, or access
-  control._
+- Treat any `poor` `testReliability` study without an abnormal/critical finding as `inconclusive` (even when `impression` is recorded) and withhold `abnormalitySeverity` (`''`) instead of reporting `'none'`.
+- Include per-ear `hearingLossTypeRight`/`Left` and `hearingLossSeverityRight`/`Left` in `hasAnyAbnormalFinding` so structured per-ear loss cannot classify as `normal`.
+- Require `testType` and valid `-10..130` dB HL PTA bounds before supporting a `normal` conclusion; remove the unreachable `deriveRecommendation` fallback on both HTML and Svelte engines.
 
 ## Versioning policy
 

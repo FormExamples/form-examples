@@ -1,4 +1,5 @@
 import type { HearingResult, FiredRule } from './types';
+import { hasInvalidPta, hasValidPta } from './utils';
 
 /** A mandatory report section, used to compute Axis C completeness. */
 interface SectionCheck {
@@ -82,13 +83,19 @@ export function gradeCompleteness(r: HearingResult): {
  */
 const conclusionItems: { label: string; recorded: (r: HearingResult) => boolean }[] = [
   {
+    label: 'test type',
+    recorded: (r) => r.testType !== ''
+  },
+  {
     label: 'test reliability',
     recorded: (r) => r.testReliability !== ''
   },
   {
     label: 'pure-tone averages for both ears, or normal hearing confirmed',
     recorded: (r) =>
-      r.normalHearing || (r.pureToneAverageRightDb !== null && r.pureToneAverageLeftDb !== null)
+      !hasInvalidPta(r) &&
+      (r.normalHearing ||
+        (hasValidPta(r.pureToneAverageRightDb) && hasValidPta(r.pureToneAverageLeftDb)))
   },
   {
     label: 'findings narrative',

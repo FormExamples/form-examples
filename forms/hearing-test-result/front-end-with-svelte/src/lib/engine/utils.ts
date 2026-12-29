@@ -21,14 +21,35 @@ export function hasCriticalFinding(r: HearingResult): boolean {
   return r.suddenSensorineuralLoss || r.asymmetricLoss;
 }
 
+/** Whether a pure-tone average value is a valid dB HL measurement (-10 to 130). */
+export function hasValidPta(v: number | null | undefined): v is number {
+  return typeof v === 'number' && Number.isFinite(v) && v >= -10 && v <= 130;
+}
+
+/** Whether either per-ear PTA is recorded but outside -10 to 130 dB HL. */
+export function hasInvalidPta(r: HearingResult): boolean {
+  return (
+    (r.pureToneAverageRightDb !== null && !hasValidPta(r.pureToneAverageRightDb)) ||
+    (r.pureToneAverageLeftDb !== null && !hasValidPta(r.pureToneAverageLeftDb))
+  );
+}
+
 /** Whether any structured abnormal finding is present. */
 export function hasAnyAbnormalFinding(r: HearingResult): boolean {
   const pta = worstPureToneAverage(r);
+  const hasAbnormalLossType =
+    (r.hearingLossTypeRight !== '' && r.hearingLossTypeRight !== 'none') ||
+    (r.hearingLossTypeLeft !== '' && r.hearingLossTypeLeft !== 'none');
+  const hasAbnormalLossSeverity =
+    (r.hearingLossSeverityRight !== '' && r.hearingLossSeverityRight !== 'normal') ||
+    (r.hearingLossSeverityLeft !== '' && r.hearingLossSeverityLeft !== 'normal');
   return (
     r.hearingLossPresent ||
     r.asymmetricLoss ||
     r.suddenSensorineuralLoss ||
     r.conductiveComponent ||
+    hasAbnormalLossType ||
+    hasAbnormalLossSeverity ||
     // gradeSeverity independently grades any worst pure-tone average >= 21
     // dB HL (mild loss or worse) from the raw measurement, even when the
     // hearingLossPresent checkbox itself is unset — Axis A must agree.
@@ -43,9 +64,7 @@ export function isNormalHearing(r: HearingResult): boolean {
 
 /** The more-severe (worse) of the two per-ear PTAs, or null if neither given. */
 export function worstPureToneAverage(r: HearingResult): number | null {
-  const values = [r.pureToneAverageRightDb, r.pureToneAverageLeftDb].filter(
-    (v): v is number => v !== null
-  );
+  const values = [r.pureToneAverageRightDb, r.pureToneAverageLeftDb].filter(hasValidPta);
   if (values.length === 0) return null;
   return Math.max(...values);
 }

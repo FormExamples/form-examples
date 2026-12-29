@@ -91,7 +91,7 @@ export function gradeSeverity(
       category: 'inconclusive',
       description: 'Inconclusive test; abnormality severity not established.'
     });
-    return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+    return { abnormalitySeverity: '', reportingCategory: 'indeterminate', firedRules };
   }
 
   if (hasAnyAbnormalFinding(r)) {
