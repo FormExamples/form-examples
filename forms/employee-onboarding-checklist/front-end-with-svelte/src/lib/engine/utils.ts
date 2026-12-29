@@ -47,6 +47,8 @@ export function riskLevelLabel(risk: RiskLevel): string {
       return 'High Risk';
     case 'critical':
       return 'Critical Risk';
+    default:
+      return 'Incomplete';
   }
 }
 
@@ -61,6 +63,8 @@ export function riskLevelColor(risk: RiskLevel): string {
       return 'bg-warning text-warning-content border-warning';
     case 'critical':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }
 

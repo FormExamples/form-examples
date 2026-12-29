@@ -34,30 +34,28 @@ function calculateOnboardingGrade(data) {
   const firedRules = [];
 
   for (const rule of onboardingRules) {
-    try {
-      if (rule.evaluate(data)) {
-        firedRules.push({
-          id: rule.id,
-          category: rule.category,
-          description: rule.description,
-          grade: rule.grade
-        });
-      }
-    } catch (e) {
-      // Rule evaluation failed - log for debugging but continue grading
-      console.warn(`Onboarding rule ${rule.id} evaluation failed:`, e);
+    if (rule.evaluate(data)) {
+      firedRules.push({
+        id: rule.id,
+        category: rule.category,
+        description: rule.description,
+        grade: rule.grade
+      });
     }
   }
 
   // Calculate completion percentage
   const { completed, total } = countCompletedItems(data);
   const completionPercentage = total > 0 ? Math.round((completed / total) * 1000) / 10 : 0;
+  const missing = missingRequiredItems(data);
+  const complete = missing.length === 0;
 
-  // Derive status from percentage
-  const completionStatus = deriveCompletionStatus(completionPercentage);
+  // Derive status from percentage (never 'complete' while any mandatory item is unanswered)
+  const rawStatus = deriveCompletionStatus(completionPercentage);
+  const completionStatus = !complete && rawStatus === 'complete' ? 'mostly-complete' : rawStatus;
 
   // Derive overall risk from worst fired rule grade
-  const overallRisk = deriveOverallRisk(firedRules, completionPercentage);
+  const overallRisk = deriveOverallRisk(firedRules, completionPercentage, complete);
 
   return {
     completionPercentage,
@@ -67,6 +65,70 @@ function calculateOnboardingGrade(data) {
     itemsTotal: total,
     firedRules
   };
+}
+
+/**
+ * Labels of mandatory onboarding items that are unanswered (`''` or `null`).
+ * @param {AssessmentData} data
+ * @returns {string[]}
+ */
+function missingRequiredItems(data) {
+  const missing = [];
+  const p = data.preEmploymentChecks;
+  const oh = data.occupationalHealth;
+  const mt = data.mandatoryTraining;
+  const reg = data.professionalRegistration;
+  const it = data.itSystemsAccess;
+  const uid = data.uniformIDBadge;
+  const ind = data.inductionProgramme;
+  const prob = data.probationSupervision;
+  const so = data.signOffCompliance;
+
+  if (!p.dbsCheckStatus) missing.push('DBS check status');
+  if (!p.rightToWorkVerified) missing.push('right to work verified');
+  if (p.referencesReceived === null || p.referencesRequired === null || p.referencesReceived < 0 || p.referencesRequired < 1) {
+    missing.push('references count');
+  }
+  if (!p.referencesSatisfactory) missing.push('references satisfactory');
+  if (!p.identityVerified) missing.push('identity verified');
+
+  if (!oh.ohClearanceReceived) missing.push('OH clearance received');
+  if (!oh.fitToWork) missing.push('fit to work');
+  if (!oh.immunisationStatus) missing.push('immunisation status');
+
+  if (!mt.fireSafetyCompleted) missing.push('fire safety training');
+  if (!mt.manualHandlingCompleted) missing.push('manual handling training');
+  if (!mt.infectionControlCompleted) missing.push('infection control training');
+  if (!mt.safeguardingAdultsCompleted) missing.push('safeguarding adults training');
+  if (!mt.safeguardingChildrenCompleted) missing.push('safeguarding children training');
+  if (!mt.informationGovernanceCompleted) missing.push('information governance training');
+  if (!mt.basicLifeSupportCompleted) missing.push('basic life support training');
+  if (!mt.equalityDiversityCompleted) missing.push('equality & diversity training');
+  if (!mt.healthSafetyCompleted) missing.push('health & safety training');
+
+  if (reg.registrationRequired !== 'yes' && reg.registrationRequired !== 'no') {
+    missing.push('professional registration required');
+  } else if (reg.registrationRequired === 'yes' && !reg.registrationVerified) {
+    missing.push('professional registration verified');
+  }
+
+  if (!it.emailAccountCreated) missing.push('email account created');
+  if (!it.networkLoginCreated) missing.push('network login created');
+  if (!it.clinicalSystemAccess) missing.push('clinical system access');
+
+  if (!uid.idBadgeIssued) missing.push('ID badge issued');
+  if (!uid.accessCardIssued) missing.push('access card issued');
+
+  if (!ind.corporateInductionCompleted) missing.push('corporate induction');
+  if (!ind.localInductionCompleted) missing.push('local induction');
+
+  if (!prob.objectivesSet) missing.push('probation objectives set');
+
+  if (!so.confidentialityAgreementSigned) missing.push('confidentiality agreement');
+  if (!so.gdprTrainingCompleted) missing.push('GDPR training');
+  if (!so.managerSignedOff) missing.push('manager sign-off');
+
+  return missing;
 }
 
 /**
@@ -158,7 +220,7 @@ function countCompletedItems(data) {
  * @param {number} completionPercentage
  * @returns {RiskLevel}
  */
-function deriveOverallRisk(firedRules, completionPercentage) {
+function deriveOverallRisk(firedRules, completionPercentage, complete = true) {
   const maxGrade =
     firedRules.length > 0 ? Math.max(...firedRules.map((r) => r.grade)) : 0;
 
@@ -171,8 +233,11 @@ function deriveOverallRisk(firedRules, completionPercentage) {
   // Moderate: any grade 2 rule or moderate completion
   if (maxGrade >= 2 || completionPercentage < 70) return 'moderate';
 
+  // Withhold low risk while any mandatory item is unanswered
+  if (!complete) return '';
+
   // Low: grade 1 or no rules fired with high completion
   return 'low';
 }
 
-export { calculateOnboardingGrade, countCompletedItems, deriveOverallRisk };
+export { calculateOnboardingGrade, countCompletedItems, deriveOverallRisk, missingRequiredItems };

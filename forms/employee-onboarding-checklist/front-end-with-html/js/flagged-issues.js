@@ -1,3 +1,4 @@
+import { missingRequiredItems } from './onboarding-grader.js';
 import { isDatePast } from './types.js';
 
 // Flagged-issue detection for HR managers. Independent of the rule engine
@@ -169,6 +170,17 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-SO-002',
       category: 'Sign-off',
       message: 'Confidentiality agreement not signed',
+      priority: 'medium'
+    });
+  }
+
+  // ─── Incomplete checklist (MEDIUM) ──────────────────────────
+  const missing = missingRequiredItems(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: `Checklist incomplete. Not recorded: ${missing.join(', ')}.`,
       priority: 'medium'
     });
   }

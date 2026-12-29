@@ -417,7 +417,7 @@ function riskLevelLabel(risk) {
     case 'moderate': return 'Moderate Risk';
     case 'high': return 'High Risk';
     case 'critical': return 'Critical Risk';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 

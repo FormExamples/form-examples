@@ -176,7 +176,7 @@ export interface AssessmentData {
 // Onboarding grading types
 // ──────────────────────────────────────────────
 
-export type RiskLevel = 'low' | 'moderate' | 'high' | 'critical';
+export type RiskLevel = 'low' | 'moderate' | 'high' | 'critical' | '';
 export type CompletionStatus = 'not-started' | 'in-progress' | 'mostly-complete' | 'complete';
 
 export interface OnboardingRule {

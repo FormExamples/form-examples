@@ -27,8 +27,12 @@ file only records changes scoped to the **Employee Onboarding Checklist** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Withhold `completionStatus: 'complete'` and `overallRisk: 'low'` whenever any
+  mandatory onboarding checklist item is unanswered (`''` or `null`), while
+  preserving raised `critical`, `high`, and `moderate` risks and emitting
+  `FLAG-INCOMPLETE-001`; align invalid-date handling in Svelte `flagged-issues.ts`;
+  and add `examples/engine-checks.cjs` bringing both HTML and Svelte engine
+  coverage to 100.0%.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

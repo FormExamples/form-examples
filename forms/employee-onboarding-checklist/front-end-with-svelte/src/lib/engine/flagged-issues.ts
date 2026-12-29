@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { missingRequiredItems } from './onboarding-grader';
 import { isDatePast } from './utils';
 
 /**
@@ -36,7 +37,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     const expiry = new Date(data.preEmploymentChecks.rightToWorkExpiryDate);
     const threeMonths = new Date();
     threeMonths.setMonth(threeMonths.getMonth() + 3);
-    if (expiry < threeMonths) {
+    if (!isNaN(expiry.getTime()) && expiry < threeMonths) {
       flags.push({
         id: 'FLAG-RTW-002',
         category: 'Pre-Employment',
@@ -157,6 +158,17 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-SO-002',
       category: 'Sign-off',
       message: 'Confidentiality agreement not signed',
+      priority: 'medium'
+    });
+  }
+
+  // ─── Incomplete checklist (MEDIUM) ──────────────────────────
+  const missing = missingRequiredItems(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: `Checklist incomplete. Not recorded: ${missing.join(', ')}.`,
       priority: 'medium'
     });
   }

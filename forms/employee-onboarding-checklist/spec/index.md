@@ -21,9 +21,29 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 - **Categories**:
   - Not started: 0%
   - In progress: 1-49%
-  - Mostly complete: 50-89%
-  - Complete: 90-100%
-- **Risk flags**: Overdue items flagged by priority
+  - Mostly complete: 50-89% (or ≥90% while any mandatory item is still unanswered)
+  - Complete: 100% with every mandatory item recorded
+- **Risk flags**: Overdue and incomplete items flagged by priority
+
+### Incomplete checklists
+
+Per [incomplete assessments](../../../spec/incomplete-assessment/index.md), an
+onboarding checklist with unanswered mandatory items must not report
+`completionStatus: 'complete'` or `overallRisk: 'low'`.
+
+- A checklist is `complete` and `low` risk only when every tracked checklist
+  item (28 items when `registrationRequired === 'yes'`, 27 when `'no'`) is
+  completed, `registrationRequired` is recorded (`yes` or `no`), and
+  `referencesReceived` / `referencesRequired` are valid (`>= 1` required and
+  all received).
+- While any required item is unanswered (`''` or `null`):
+  - `completionStatus` is capped at `'mostly-complete'`;
+  - raised `critical`, `high`, or `moderate` risks (`maxGrade >= 2` or
+    `completionPercentage < 70`) are preserved;
+  - otherwise `overallRisk` is withheld (`''`, shown as "Incomplete") rather
+    than `'low'`;
+  - `FLAG-INCOMPLETE-001` (`category: 'Incomplete'`, `priority: 'medium'`)
+    lists the unanswered items.
 
 ## 4. Inputs and outputs
 
@@ -42,8 +62,8 @@ Required artefacts and their current status:
 | `fhir` | generated |
 | `protobuf` | generated |
 | `openapi` | generated |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
-| `front-end-with-svelte` | SvelteKit (wizard + dashboard) — not implemented |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
+| `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 | `back-end-with-axum-setup` | generated scaffold script |
 

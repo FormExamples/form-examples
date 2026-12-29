@@ -333,6 +333,12 @@
             "category": "Pre-Employment",
             "message": "DBS check not started - EMPLOYEE MUST NOT START CLINICAL DUTIES",
             "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "Checklist incomplete. Not recorded: fire safety training, manual handling training, basic life support training, email account created, network login created, clinical system access, manager sign-off.",
+            "priority": "medium"
           }
         ]
       }
@@ -502,7 +508,14 @@
             "grade": 3
           }
         ],
-        "additionalFlags": []
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "Checklist incomplete. Not recorded: probation objectives set.",
+            "priority": "medium"
+          }
+        ]
       }
     }
   ]
