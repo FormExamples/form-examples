@@ -81,6 +81,14 @@ export function gradeCompleteness(r: GeneticResult): {
  */
 const conclusionItems: { label: string; recorded: (r: GeneticResult) => boolean }[] = [
   {
+    label: 'test type',
+    recorded: (r) => r.testType !== ''
+  },
+  {
+    label: 'sample type',
+    recorded: (r) => r.sampleType !== ''
+  },
+  {
     label: 'genes tested',
     recorded: (r) => r.genesTested.trim() !== ''
   },

@@ -19,7 +19,7 @@ import { missingForConclusion } from './completeness-rules';
 export function gradeFollowUp(
   r: GeneticResult,
   classification: ResultClassification,
-  severity: AbnormalitySeverity
+  _severity: AbnormalitySeverity
 ): {
   followUpUrgency: FollowUpUrgency;
   targetTimeframe: string;
@@ -93,22 +93,6 @@ export function gradeFollowUp(
       targetTimeframe: 'periodic reclassification review',
       recommendedAction:
         'Recommend periodic variant reclassification review and re-contact if the classification changes.',
-      firedRules
-    };
-  }
-
-  if (severity === 'moderate') {
-    firedRules.push({
-      ruleId: 'R-FU-RECOMMENDED-03',
-      axis: 'follow-up',
-      category: 'moderate-abnormality',
-      description: 'Moderate abnormality present; follow-up recommended.'
-    });
-    return {
-      followUpUrgency: 'recommended',
-      targetTimeframe: 'within 6 weeks',
-      recommendedAction:
-        'Recommend genetics review or specialist referral as clinically indicated.',
       firedRules
     };
   }

@@ -23,22 +23,6 @@
 // ----------------------------------------------------------------------
 
 /**
- * A critical / actionable finding — a pathogenic or likely-pathogenic variant,
- * or an actionable secondary finding — auto-escalates Axis D toward urgent /
- * critical-alert. Mirrors the back-end invariant.
- * @param {GeneticResult} r
- * @returns {boolean}
- */
-function hasActionableFinding(r) {
-  return (
-    r.pathogenicVariantFound ||
-    r.variantClassification === 'pathogenic' ||
-    r.variantClassification === 'likely-pathogenic' ||
-    r.secondaryFinding
-  );
-}
-
-/**
  * Whether a pathogenic / likely-pathogenic variant is reported.
  * @param {GeneticResult} r
  * @returns {boolean}
@@ -58,20 +42,6 @@ function hasPathogenicVariant(r) {
  */
 function hasVus(r) {
   return r.vusFound || r.variantClassification === 'variant-uncertain-significance';
-}
-
-/**
- * Whether the report records a negative / benign result.
- * @param {GeneticResult} r
- * @returns {boolean}
- */
-function isNegativeResult(r) {
-  return (
-    r.noClinicallySignificantVariant ||
-    r.variantClassification === 'no-variant-detected' ||
-    r.variantClassification === 'benign' ||
-    r.variantClassification === 'likely-benign'
-  );
 }
 
 // ----------------------------------------------------------------------
@@ -249,20 +219,6 @@ function gradeSeverity(r, classification) {
     return {
       abnormalitySeverity: 'minor',
       reportingCategory: explicit || 'Class 3 — uncertain significance',
-      firedRules
-    };
-  }
-
-  if (classification === 'inconclusive') {
-    firedRules.push({
-      ruleId: 'R-SEV-NONE-02',
-      axis: 'severity',
-      category: 'inconclusive',
-      description: 'Inconclusive result; abnormality severity not established.'
-    });
-    return {
-      abnormalitySeverity: 'none',
-      reportingCategory: explicit || 'indeterminate',
       firedRules
     };
   }
@@ -463,21 +419,6 @@ function gradeFollowUp(r, classification, severity) {
     };
   }
 
-  if (severity === 'moderate') {
-    firedRules.push({
-      ruleId: 'R-FU-RECOMMENDED-03',
-      axis: 'follow-up',
-      category: 'moderate-abnormality',
-      description: 'Moderate abnormality present; follow-up recommended.'
-    });
-    return {
-      followUpUrgency: 'recommended',
-      targetTimeframe: 'within 6 weeks',
-      recommendedAction: 'Recommend genetics review or specialist referral as clinically indicated.',
-      firedRules
-    };
-  }
-
   // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
   if (missingForConclusion(r).length > 0) {
     firedRules.push({
@@ -511,6 +452,14 @@ function gradeFollowUp(r, classification, severity) {
  */
 const conclusionItems = [
   {
+    label: 'test type',
+    recorded: (r) => r.testType !== ''
+  },
+  {
+    label: 'sample type',
+    recorded: (r) => r.sampleType !== ''
+  },
+  {
     label: 'genes tested',
     recorded: (r) => r.genesTested.trim() !== ''
   },
@@ -536,4 +485,4 @@ function missingForConclusion(r) {
   return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
 }
 
-export { hasActionableFinding, hasPathogenicVariant, hasVus, isNegativeResult, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };
+export { hasPathogenicVariant, hasVus, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

@@ -42,11 +42,12 @@ See [`index.md`](../index.md) for the scoring instrument, ranges, and categories
 
 A blank or partly filled report must not say that the test was normal. This
 rule is the same in every `-test-result` form, and follows [incomplete
-assessments](../../../spec/incomplete-assessment/index.md). In this form, a
-normal result rests on:
+assessments](../../../spec/incomplete-assessment/index.md). In this form, a normal result rests on:
 
+- test type (`testType`)
+- sample type (`sampleType`)
 - genes tested
-- variant classification
+- variant classification (or explicit `noClinicallySignificantVariant` confirmation)
 - interpretation
 - impression
 
@@ -82,9 +83,9 @@ Required artefacts and their current status:
 | `xml` | generated |
 | `fhir` | generated |
 | `protobuf` | generated |
-| `openapi` | generated — not implemented |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
-| `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
+| `openapi` | generated |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
+| `front-end-with-svelte` | SvelteKit + Lily (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 
 Generated artefacts (XML, FHIR R5, Protocol Buffers, OpenAPI, Axum setup script) are never hand-edited; re-run the generators in [`/AGENTS.md`](../../../AGENTS.md) §Tools after schema changes.

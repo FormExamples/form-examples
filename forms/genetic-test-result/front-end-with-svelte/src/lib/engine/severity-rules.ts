@@ -18,7 +18,7 @@ import { missingForConclusion } from './completeness-rules';
  */
 export function gradeSeverity(
   r: GeneticResult,
-  classification: ResultClassification
+  _classification: ResultClassification
 ): {
   abnormalitySeverity: AbnormalitySeverity;
   reportingCategory: string;
@@ -82,20 +82,6 @@ export function gradeSeverity(
     return {
       abnormalitySeverity: 'minor',
       reportingCategory: explicit || 'Class 3 — uncertain significance',
-      firedRules
-    };
-  }
-
-  if (classification === 'inconclusive') {
-    firedRules.push({
-      ruleId: 'R-SEV-NONE-02',
-      axis: 'severity',
-      category: 'inconclusive',
-      description: 'Inconclusive result; abnormality severity not established.'
-    });
-    return {
-      abnormalitySeverity: 'none',
-      reportingCategory: explicit || 'indeterminate',
       firedRules
     };
   }

@@ -27,8 +27,10 @@ file only records changes scoped to the **Genetic Test Result** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Require `testType` and `sampleType` alongside `genesTested`, variant
+  classification, `interpretation`, and `impression` before reporting a normal
+  genetic test result; remove unreachable branches and unused helpers; and cover
+  both HTML and Svelte scoring engines to 100.0% line coverage.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access
