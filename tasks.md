@@ -16,6 +16,36 @@ bin/axum-sql-columns --check --all && bin/axum-check-constraints --check --all
 bin/axum-soft-delete --check --all && bin/axum-entity-routes --check --all
 ```
 
+## Scoring handoff, 29 December 2026
+
+Resume B10 and B14 together. The last batch is complete. Of the 48
+[audit candidates](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result)
+left, start with [colonoscopy results](forms/colonoscopy-test-result/spec/index.md)
+and [cytology results](forms/cytology-test-result/spec/index.md). The audit
+identified one omission in each. Current HTML and Svelte line coverage is
+73.0% and 74.6% for colonoscopy, and 77.6% on both stacks for cytology.
+
+- [ ] Reproduce each omission from a normal persona. Decide which inputs
+  support a normal result and which are optional. Update each domain spec
+  before changing either engine. Preserve raised findings and urgent flags.
+- [ ] Add required omissions to `etc/single-cleared-answers.json` and cover
+  conditional inputs in each form's `examples/engine-checks.cjs`. Use
+  `bin/test-engine-coverage --missed colonoscopy-test-result cytology-test-result`
+  to target the remaining branches. Aim for 99% on both stacks.
+- [ ] Verify both engines, browser reports and edited answers. Review changed
+  reports before updating fixtures. If personas change, regenerate the
+  persona FHIR bundles and dashboard samples for both result forms.
+
+The previous commits cover coagulation specimen quality and assay evidence
+(`ea43d2b7bf`), colonoscopy booking and urgent triage (`c31b9df1bd`), and
+25 new omission checks plus browser tests and coverage (`466cfff346`).
+Both forms passed engine parity, SQL value checks, 36 unit tests, seven
+browser personas and both front-end sweeps. Fleet checks passed for 380
+scored forms and 353 individual omissions per engine. Rust and live
+PostgreSQL integration tests were not run. [Clinical review](docs/clinical-review.md#tests-imaging-and-screening)
+remains open, including the coagulation patterns and FIT requirements for
+surveillance referrals.
+
 ## Verification follow-up, 28 December 2026
 
 - [x] Compare coded actions and interpretations on both stacks, including
