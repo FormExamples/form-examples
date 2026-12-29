@@ -52,12 +52,15 @@ still describe a critical finding.
 | **C. Report completeness** | Mandatory report-section checklist (history, procedure / extent, findings, samples, impression) | 0–100 % complete |
 | **D. Follow-up urgency** | Acuity / action escalation rules | routine / recommended / urgent / critical-alert (+ target timeframe + recommended action) |
 
-A **critical finding** (e.g. a suspected endobronchial tumour, massive
-haemoptysis, or a procedural pneumothorax) **auto-escalates** Axis D to
-*critical-alert*, raises the `critical-result-alert` flag, and triggers an urgent
-lung-cancer MDT referral where appropriate — regardless of the other axes. Choose
-the least-urgent band only when no rule fires
-and the report is complete ([rule](spec/index.md)).
+This example raises a critical alert for an endobronchial lesion,
+bleeding recorded as a finding or complication, or pneumothorax. Bleeding
+volume is unknown. A lesion also triggers the example referral pathway.
+
+A normal result requires a procedure, extent examined, findings narrative,
+impression, explicit normal examination and no complication. Hypoxia or
+an unspecified complication prevents a normal result. Raised findings
+take precedence even if the reporter also ticks normal examination.
+See the [grading rules](spec/index.md).
 
 ### Structured findings
 

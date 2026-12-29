@@ -789,7 +789,7 @@
           "reference": "urn:uuid:3921573b-967b-5e1f-a025-e13435602523"
         },
         "identifiedDateTime": "2026-04-09T10:00:00+00:00",
-        "detail": "A critical finding (suspected endobronchial tumour, massive haemoptysis, or pneumothorax) is present.",
+        "detail": "A critical finding (endobronchial lesion, bleeding, or pneumothorax) is present.",
         "mitigation": [
           {
             "action": {

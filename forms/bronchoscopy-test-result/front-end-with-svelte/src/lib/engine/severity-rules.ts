@@ -13,7 +13,7 @@ import { missingForConclusion } from './completeness-rules';
  * Severity ladder (none → minor → moderate → major), grounded in BTS
  * actionable-reporting principles and structured endobronchial-findings /
  * lung-cancer-pathway categories:
- * - major: a critical finding (suspected tumour, massive haemoptysis,
+ * - major: a critical finding (suspected tumour, bleeding,
  *   pneumothorax), or extrinsic central-airway compression.
  * - moderate: an actionable abnormal finding (mucosal abnormality, foreign
  *   body).
@@ -90,7 +90,7 @@ export function gradeSeverity(
       category: 'inconclusive',
       description: 'Inconclusive study; abnormality severity not established.'
     });
-    return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+    return { abnormalitySeverity: '', reportingCategory: 'indeterminate', firedRules };
   }
 
   // No finding grades the severity, but the report is incomplete: "none" is not yet known.

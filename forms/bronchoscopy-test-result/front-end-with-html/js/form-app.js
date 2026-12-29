@@ -1,3 +1,4 @@
+import { hasCriticalComplication } from './rules.js';
 import { calculateGrade } from './grader.js';
 import { abnormalitySeverityClass, abnormalitySeverityLabel, complicationLabel, emptyResult, followUpUrgencyClass, followUpUrgencyLabel, priorityLabel, procedureLabel, recommendationLabel, reportStatusLabel, resultClassificationClass, resultClassificationLabel, sedationUsedLabel } from './types.js';
 
@@ -472,7 +473,7 @@ function renderStep4() {
     id: 'critical-finding-alert',
     type: 'error',
     heading: 'Critical finding selected',
-    message: 'A suspected endobronchial tumour or massive haemoptysis auto-escalates the follow-up urgency to a critical alert. Ensure the result is communicated to the referrer on sign-off.'
+    message: 'An endobronchial lesion or bleeding auto-escalates the follow-up urgency to a critical alert. Ensure the result is communicated to the referrer on sign-off.'
   }));
 
   return card;
@@ -504,10 +505,10 @@ function renderStep5() {
   }));
 
   card.appendChild(conditionalAlert({
-    id: 'pneumothorax-alert',
+    id: 'critical-complication-alert',
     type: 'error',
     heading: 'Critical complication selected',
-    message: 'A procedural pneumothorax auto-escalates the follow-up urgency to a critical alert. Ensure the result is communicated to the referrer on sign-off.'
+    message: 'Procedural bleeding or pneumothorax auto-escalates the follow-up urgency to a critical alert. Ensure the result is communicated to the referrer on sign-off.'
   }));
 
   return card;
@@ -629,7 +630,7 @@ function updateConditionalAlerts() {
   const preview = calculateGrade(state);
   const visibility = {
     'critical-finding-alert': state.endobronchialLesion || state.bleeding,
-    'pneumothorax-alert': state.complication === 'pneumothorax',
+    'critical-complication-alert': hasCriticalComplication(state),
     'critical-signoff-alert': preview.followUpUrgency === 'critical-alert'
   };
   document.querySelectorAll('[data-conditional-alert]').forEach((host) => {

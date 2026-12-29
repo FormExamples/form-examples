@@ -151,7 +151,7 @@ export function buildPdfDocument(
       sectionHeader('Findings'),
       { text: data.findingsNarrative || 'Not specified', margin: [0, 0, 0, 8] as Margin },
       {
-        ul: structuredFindingList(data),
+        ul: structuredFindingList(data, result.resultClassification === 'normal'),
         margin: [0, 0, 0, 16] as Margin
       },
 
@@ -228,7 +228,7 @@ export function buildPdfDocument(
   };
 }
 
-function structuredFindingList(data: BronchoscopyResult): string[] {
+function structuredFindingList(data: BronchoscopyResult, normal: boolean): string[] {
   const list: string[] = [];
   if (data.endobronchialLesion)
     list.push(`Endobronchial lesion${data.lesionLocation ? ` (${data.lesionLocation})` : ''}`);
@@ -237,7 +237,7 @@ function structuredFindingList(data: BronchoscopyResult): string[] {
   if (data.bleeding) list.push('Bleeding');
   if (data.foreignBody) list.push('Foreign body');
   if (data.secretionsPurulent) list.push('Purulent secretions');
-  if (data.normalExamination) list.push('Normal examination');
+  if (normal) list.push('Normal examination');
   if (list.length === 0) list.push('No structured findings');
   return list;
 }

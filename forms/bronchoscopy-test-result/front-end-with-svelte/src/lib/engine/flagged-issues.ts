@@ -1,5 +1,5 @@
 import type { BronchoscopyResult, Flag, FlagPriority } from './types';
-import { hasCriticalFinding } from './utils';
+import { hasLimitingComplication, hasCriticalFinding } from './utils';
 import { missingForConclusion } from './completeness-rules';
 
 /**
@@ -17,7 +17,7 @@ export function detectFlags(r: BronchoscopyResult): Flag[] {
       category: 'critical-result-alert',
       priority: 'high',
       description:
-        'A critical finding (suspected endobronchial tumour, massive haemoptysis, or pneumothorax) is present.',
+        'A critical finding (endobronchial lesion, bleeding, or pneumothorax) is present.',
       suggestedAction:
         'Communicate the critical result to the referrer immediately and document the communication.'
     });
@@ -48,7 +48,7 @@ export function detectFlags(r: BronchoscopyResult): Flag[] {
   }
 
   // ─── abnormal-requiring-action (extrinsic central-airway compression) ───
-  if (r.extrinsicCompression && !hasCriticalFinding(r)) {
+  if (r.extrinsicCompression) {
     flags.push({
       flagId: 'F-ABNORMAL-ACTION-001',
       category: 'abnormal-requiring-action',
@@ -72,7 +72,7 @@ export function detectFlags(r: BronchoscopyResult): Flag[] {
   }
 
   // ─── inadequate-technique (procedural complication) ───
-  if (r.complication === 'hypoxia' || r.complication === 'other') {
+  if (hasLimitingComplication(r)) {
     flags.push({
       flagId: 'F-INADEQUATE-TECHNIQUE-001',
       category: 'inadequate-technique',
@@ -96,7 +96,7 @@ export function detectFlags(r: BronchoscopyResult): Flag[] {
   }
 
   // ─── missing-impression ───
-  if (r.impression.trim() === '') {
+  if (!r.impression?.trim()) {
     flags.push({
       flagId: 'F-MISSING-IMPRESSION-001',
       category: 'missing-impression',
@@ -107,7 +107,7 @@ export function detectFlags(r: BronchoscopyResult): Flag[] {
   }
 
   // ─── missing-measurement (lesion present but no location recorded) ───
-  if (r.endobronchialLesion && r.lesionLocation.trim() === '') {
+  if (r.endobronchialLesion && !r.lesionLocation?.trim()) {
     flags.push({
       flagId: 'F-MISSING-MEASUREMENT-001',
       category: 'missing-measurement',
@@ -119,7 +119,7 @@ export function detectFlags(r: BronchoscopyResult): Flag[] {
   }
 
   // ─── unexpected-finding (abnormal but no originating request linked) ───
-  if ((r.endobronchialLesion || r.foreignBody) && r.originatingRequestReference.trim() === '') {
+  if ((r.endobronchialLesion || r.foreignBody) && !r.originatingRequestReference?.trim()) {
     flags.push({
       flagId: 'F-UNEXPECTED-FINDING-001',
       category: 'unexpected-finding',

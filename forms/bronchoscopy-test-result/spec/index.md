@@ -45,7 +45,9 @@ rule is the same in every `-test-result` form, and follows [incomplete
 assessments](../../../spec/incomplete-assessment/index.md). In this form, a
 normal result rests on:
 
-- extent examined
+- procedure and extent examined
+- explicit normal examination when no finding or complication is recorded
+- complication status (select none for an uncomplicated procedure)
 - findings narrative
 - impression
 
@@ -60,8 +62,23 @@ While any of these is missing:
 
 Clinical history, comparison with earlier results and similar context lower the
 completeness score, but do not hold back the result. Inconclusive is a recorded
-outcome, not a synonym for blank: a procedure limited by hypoxia with no
-impression is inconclusive only when no abnormality is recorded.
+outcome, not a synonym for blank: when hypoxia or another unspecified
+complication is recorded without an abnormal finding, classify the study as
+inconclusive even if the impression is filled. Leave severity unknown,
+retain the technique warning and request review using the existing
+inconclusive pathway. Samples and sedation are optional. Treat omitted,
+null and whitespace-only text as missing.
+
+In this example, a bleeding finding and a bleeding complication trigger the
+same critical alert. Neither field records volume. Avoid describing either
+as massive haemoptysis. Preserve an endobronchial lesion, pneumothorax or
+other raised finding ahead of a competing normal tick or a limited study.
+Show a normal examination in the report only if the grade is normal.
+Use the specific incidental rule when purulent secretions are the sole
+finding. Document the complication separately even on an abnormal report.
+The [BTS guideline](https://www.brit-thoracic.org.uk/document-library/guidelines/bronchoscopy/bts-guideline-for-diagnostic-flexible-bronchoscopy-in-adults/#page=12)
+distinguishes complications of different severity. The example's alert
+and follow-up rules require clinical review.
 
 ## 4. Inputs and outputs
 
@@ -79,8 +96,8 @@ Required artefacts and their current status:
 | `xml` | generated |
 | `fhir` | generated |
 | `protobuf` | generated |
-| `openapi` | generated — not implemented |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
+| `openapi` | generated |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
 | `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 

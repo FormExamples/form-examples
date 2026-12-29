@@ -22,15 +22,23 @@
 // Structured-findings predicates (mirror `utils.ts`)
 // ----------------------------------------------------------------------
 
+function hasCriticalComplication(r) {
+  return r.complication === 'bleeding' || r.complication === 'pneumothorax';
+}
+
+function hasLimitingComplication(r) {
+  return r.complication === 'hypoxia' || r.complication === 'other';
+}
+
 /**
  * A critical finding (a suspected endobronchial tumour i.e. an endobronchial
- * lesion, massive haemoptysis i.e. bleeding, or a procedural pneumothorax)
+ * lesion, bleeding, or a procedural pneumothorax)
  * auto-escalates Axis D to critical-alert. Mirrors the back-end invariant.
  * @param {BronchoscopyResult} r
  * @returns {boolean}
  */
 function hasCriticalFinding(r) {
-  return r.endobronchialLesion || r.bleeding || r.complication === 'pneumothorax';
+  return r.endobronchialLesion || r.bleeding || hasCriticalComplication(r);
 }
 
 /**
@@ -40,10 +48,9 @@ function hasCriticalFinding(r) {
  */
 function hasAnyAbnormalFinding(r) {
   return (
-    r.endobronchialLesion ||
+    hasCriticalFinding(r) ||
     r.mucosalAbnormality ||
     r.extrinsicCompression ||
-    r.bleeding ||
     r.foreignBody ||
     r.secretionsPurulent
   );
@@ -58,10 +65,9 @@ function hasAnyAbnormalFinding(r) {
 function hasOnlyIncidentalFinding(r) {
   return (
     r.secretionsPurulent &&
-    !r.endobronchialLesion &&
+    !hasCriticalFinding(r) &&
     !r.mucosalAbnormality &&
     !r.extrinsicCompression &&
-    !r.bleeding &&
     !r.foreignBody
   );
 }
@@ -75,8 +81,8 @@ function hasOnlyIncidentalFinding(r) {
  *
  * Determines the overall reporting conclusion:
  * - critical: a critical structured finding (suspected endobronchial tumour,
- *   massive haemoptysis, or a procedural pneumothorax) is present.
- * - inconclusive: the procedure was limited by hypoxia, with no impression.
+ *   bleeding, or a procedural pneumothorax) is present.
+ * - inconclusive: a complication limits an otherwise unremarkable study.
  * - abnormal: any abnormal structured finding is present.
  * - normal: no abnormal finding on an interpretable examination.
  * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
@@ -102,16 +108,6 @@ function classifyResult(r) {
     return { resultClassification: 'critical', firedRules };
   }
 
-  if (hasAnyAbnormalFinding(r)) {
-    firedRules.push({
-      ruleId: 'R-CLASS-ABNORMAL-01',
-      axis: 'classification',
-      category: 'abnormal-finding',
-      description: 'One or more abnormal structured findings are present; classified as abnormal.'
-    });
-    return { resultClassification: 'abnormal', firedRules };
-  }
-
   if (hasOnlyIncidentalFinding(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-02',
@@ -123,13 +119,23 @@ function classifyResult(r) {
     return { resultClassification: 'abnormal', firedRules };
   }
 
-  if (r.complication === 'hypoxia' && r.impression.trim() === '') {
+  if (hasAnyAbnormalFinding(r)) {
+    firedRules.push({
+      ruleId: 'R-CLASS-ABNORMAL-01',
+      axis: 'classification',
+      category: 'abnormal-finding',
+      description: 'One or more abnormal structured findings are present; classified as abnormal.'
+    });
+    return { resultClassification: 'abnormal', firedRules };
+  }
+
+  if (hasLimitingComplication(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-02',
       axis: 'classification',
-      category: 'aborted-no-impression',
+      category: 'procedure-limited',
       description:
-        'Procedure complicated by hypoxia and no impression was recorded; classified as inconclusive.'
+        'A complication limits interpretation. Review the study before confirming a normal result.'
     });
     return { resultClassification: 'inconclusive', firedRules };
   }
@@ -165,7 +171,7 @@ function classifyResult(r) {
  * Severity ladder (none → minor → moderate → major), grounded in BTS
  * actionable-reporting principles and structured endobronchial-findings /
  * lung-cancer-pathway categories:
- * - major: a critical finding (suspected tumour, massive haemoptysis,
+ * - major: a critical finding (suspected tumour, bleeding,
  *   pneumothorax), or extrinsic central-airway compression.
  * - moderate: an actionable abnormal finding (mucosal abnormality, foreign
  *   body).
@@ -236,7 +242,7 @@ function gradeSeverity(r, classification) {
       category: 'inconclusive',
       description: 'Inconclusive study; abnormality severity not established.'
     });
-    return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+    return { abnormalitySeverity: '', reportingCategory: 'indeterminate', firedRules };
   }
 
   // No finding grades the severity, but the report is incomplete: "none" is not yet known.
@@ -276,36 +282,38 @@ function gradeSeverity(r, classification) {
  * @type {Array<{ ruleId: string, category: string, label: string,
  *                present: (r: BronchoscopyResult) => boolean }>}
  */
+const procedures = ['flexible-bronchoscopy', 'ebus', 'rigid-bronchoscopy', 'bronchoalveolar-lavage', 'other'];
+
 const completenessSections = [
   {
     ruleId: 'R-COMP-HISTORY-01',
     category: 'history',
     label: 'clinical history',
-    present: (r) => r.clinicalHistory.trim() !== ''
+    present: (r) => !!r.clinicalHistory?.trim()
   },
   {
     ruleId: 'R-COMP-PROCEDURE-01',
     category: 'procedure',
     label: 'procedure / extent examined',
-    present: (r) => r.procedure !== '' && r.extentExamined.trim() !== ''
+    present: (r) => procedures.includes(r.procedure) && !!r.extentExamined?.trim()
   },
   {
     ruleId: 'R-COMP-FINDINGS-01',
     category: 'findings',
     label: 'findings narrative',
-    present: (r) => r.findingsNarrative.trim() !== ''
+    present: (r) => !!r.findingsNarrative?.trim()
   },
   {
     ruleId: 'R-COMP-SAMPLES-01',
     category: 'samples',
     label: 'samples taken',
-    present: (r) => r.samplesTaken.trim() !== ''
+    present: (r) => !!r.samplesTaken?.trim()
   },
   {
     ruleId: 'R-COMP-IMPRESSION-01',
     category: 'impression',
     label: 'impression',
-    present: (r) => r.impression.trim() !== ''
+    present: (r) => !!r.impression?.trim()
   }
 ];
 
@@ -349,7 +357,7 @@ function gradeCompleteness(r) {
  * Axis D — follow-up urgency, plus the target timeframe and recommended action.
  *
  * Escalation ladder (routine → recommended → urgent → critical-alert). A
- * critical finding (suspected tumour, massive haemoptysis, pneumothorax)
+ * critical finding (suspected tumour, bleeding, pneumothorax)
  * auto-escalates to critical-alert regardless of the other axes (the safety
  * invariant), and triggers an urgent lung-cancer MDT referral where a tumour is
  * suspected. The least-urgent band is chosen only when no rule fires.
@@ -480,16 +488,28 @@ function gradeFollowUp(r, classification, severity) {
  */
 const conclusionItems = [
   {
+    label: 'procedure',
+    recorded: (r) => procedures.includes(r.procedure)
+  },
+  {
+    label: 'complication status',
+    recorded: (r) => ['none', 'bleeding', 'pneumothorax', 'hypoxia', 'other'].includes(r.complication)
+  },
+  {
+    label: 'normal examination or a structured finding',
+    recorded: (r) => r.normalExamination === true || hasAnyAbnormalFinding(r) || hasLimitingComplication(r)
+  },
+  {
     label: 'extent examined',
-    recorded: (r) => r.extentExamined.trim() !== ''
+    recorded: (r) => !!r.extentExamined?.trim()
   },
   {
     label: 'findings narrative',
-    recorded: (r) => r.findingsNarrative.trim() !== ''
+    recorded: (r) => !!r.findingsNarrative?.trim()
   },
   {
     label: 'impression',
-    recorded: (r) => r.impression.trim() !== ''
+    recorded: (r) => !!r.impression?.trim()
   }
 ];
 
@@ -501,4 +521,4 @@ function missingForConclusion(r) {
   return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
 }
 
-export { hasCriticalFinding, hasAnyAbnormalFinding, hasOnlyIncidentalFinding, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };
+export { hasCriticalComplication, hasLimitingComplication, hasCriticalFinding, hasAnyAbnormalFinding, hasOnlyIncidentalFinding, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

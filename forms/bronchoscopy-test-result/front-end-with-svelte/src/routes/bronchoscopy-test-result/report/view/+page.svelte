@@ -57,7 +57,7 @@
     if (data.bleeding) list.push('Bleeding');
     if (data.foreignBody) list.push('Foreign body');
     if (data.secretionsPurulent) list.push('Purulent secretions');
-    if (data.normalExamination) list.push('Normal examination');
+    if (result?.resultClassification === 'normal') list.push('Normal examination');
     return list;
   }
 </script>

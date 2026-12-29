@@ -223,7 +223,7 @@
             "flagId": "F-CRITICAL-RESULT-001",
             "category": "critical-result-alert",
             "priority": "high",
-            "description": "A critical finding (suspected endobronchial tumour, massive haemoptysis, or pneumothorax) is present.",
+            "description": "A critical finding (endobronchial lesion, bleeding, or pneumothorax) is present.",
             "suggestedAction": "Communicate the critical result to the referrer immediately and document the communication."
           },
           {

@@ -1,5 +1,10 @@
 import type { BronchoscopyResult, ResultClassification, FiredRule } from './types';
-import { hasCriticalFinding, hasAnyAbnormalFinding, hasOnlyIncidentalFinding } from './utils';
+import {
+  hasLimitingComplication,
+  hasCriticalFinding,
+  hasAnyAbnormalFinding,
+  hasOnlyIncidentalFinding
+} from './utils';
 import { missingForConclusion } from './completeness-rules';
 
 /**
@@ -7,8 +12,8 @@ import { missingForConclusion } from './completeness-rules';
  *
  * Determines the overall reporting conclusion:
  * - critical: a critical structured finding (suspected endobronchial tumour,
- *   massive haemoptysis, or a procedural pneumothorax) is present.
- * - inconclusive: the procedure was limited by hypoxia, with no impression.
+ *   bleeding, or a procedural pneumothorax) is present.
+ * - inconclusive: a complication limits an otherwise unremarkable study.
  * - abnormal: any abnormal structured finding is present.
  * - normal: no abnormal finding on an interpretable examination.
  * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
@@ -34,16 +39,6 @@ export function classifyResult(r: BronchoscopyResult): {
     return { resultClassification: 'critical', firedRules };
   }
 
-  if (hasAnyAbnormalFinding(r)) {
-    firedRules.push({
-      ruleId: 'R-CLASS-ABNORMAL-01',
-      axis: 'classification',
-      category: 'abnormal-finding',
-      description: 'One or more abnormal structured findings are present; classified as abnormal.'
-    });
-    return { resultClassification: 'abnormal', firedRules };
-  }
-
   if (hasOnlyIncidentalFinding(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-02',
@@ -54,13 +49,23 @@ export function classifyResult(r: BronchoscopyResult): {
     return { resultClassification: 'abnormal', firedRules };
   }
 
-  if (r.complication === 'hypoxia' && r.impression.trim() === '') {
+  if (hasAnyAbnormalFinding(r)) {
+    firedRules.push({
+      ruleId: 'R-CLASS-ABNORMAL-01',
+      axis: 'classification',
+      category: 'abnormal-finding',
+      description: 'One or more abnormal structured findings are present; classified as abnormal.'
+    });
+    return { resultClassification: 'abnormal', firedRules };
+  }
+
+  if (hasLimitingComplication(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-02',
       axis: 'classification',
-      category: 'aborted-no-impression',
+      category: 'procedure-limited',
       description:
-        'Procedure complicated by hypoxia and no impression was recorded; classified as inconclusive.'
+        'A complication limits interpretation. Review the study before confirming a normal result.'
     });
     return { resultClassification: 'inconclusive', firedRules };
   }

@@ -27,8 +27,11 @@ file only records changes scoped to the **Bronchoscopy Test Result** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Require procedure, complication status and an explicit normal examination
+  before reporting normal. Keep raised findings visible on limited studies.
+- Trigger the same alert for bleeding recorded in either section. Remove
+  unsupported claims about bleeding volume and use the incidental rule
+  for isolated purulent secretions.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

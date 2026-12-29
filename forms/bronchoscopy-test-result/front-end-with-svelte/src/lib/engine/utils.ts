@@ -11,22 +11,29 @@ import type {
 // Structured-findings predicates
 // ──────────────────────────────────────────────
 
+export function hasCriticalComplication(r: BronchoscopyResult): boolean {
+  return r.complication === 'bleeding' || r.complication === 'pneumothorax';
+}
+
+export function hasLimitingComplication(r: BronchoscopyResult): boolean {
+  return r.complication === 'hypoxia' || r.complication === 'other';
+}
+
 /**
  * A critical finding (a suspected endobronchial tumour i.e. an endobronchial
- * lesion, massive haemoptysis i.e. bleeding, or a procedural pneumothorax)
+ * lesion, bleeding, or a procedural pneumothorax)
  * auto-escalates Axis D to critical-alert. Mirrors the back-end invariant.
  */
 export function hasCriticalFinding(r: BronchoscopyResult): boolean {
-  return r.endobronchialLesion || r.bleeding || r.complication === 'pneumothorax';
+  return r.endobronchialLesion || r.bleeding || hasCriticalComplication(r);
 }
 
 /** Whether any structured abnormal finding is present. */
 export function hasAnyAbnormalFinding(r: BronchoscopyResult): boolean {
   return (
-    r.endobronchialLesion ||
+    hasCriticalFinding(r) ||
     r.mucosalAbnormality ||
     r.extrinsicCompression ||
-    r.bleeding ||
     r.foreignBody ||
     r.secretionsPurulent
   );
@@ -36,10 +43,9 @@ export function hasAnyAbnormalFinding(r: BronchoscopyResult): boolean {
 export function hasOnlyIncidentalFinding(r: BronchoscopyResult): boolean {
   return (
     r.secretionsPurulent &&
-    !r.endobronchialLesion &&
+    !hasCriticalFinding(r) &&
     !r.mucosalAbnormality &&
     !r.extrinsicCompression &&
-    !r.bleeding &&
     !r.foreignBody
   );
 }

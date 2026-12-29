@@ -12,7 +12,7 @@ import { missingForConclusion } from './completeness-rules';
  * Axis D — follow-up urgency, plus the target timeframe and recommended action.
  *
  * Escalation ladder (routine → recommended → urgent → critical-alert). A
- * critical finding (suspected tumour, massive haemoptysis, pneumothorax)
+ * critical finding (suspected tumour, bleeding, pneumothorax)
  * auto-escalates to critical-alert regardless of the other axes (the safety
  * invariant), and triggers an urgent lung-cancer MDT referral where a tumour is
  * suspected. The least-urgent band is chosen only when no rule fires.

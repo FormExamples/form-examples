@@ -37,10 +37,9 @@
       <div>
         <dt class="font-semibold text-gray-900">Purpose</dt>
         <dd class="mt-1 text-gray-600">
-          Capturing airway-endoscopy findings in a structured form and grading them consistently
-          supports early recognition of critical findings — such as a suspected endobronchial
-          tumour, massive haemoptysis, or a procedural pneumothorax — and helps respiratory and
-          thoracic-surgery teams triage follow-up and lung-cancer MDT referral with confidence.
+          This example records airway findings and procedural complications. An endobronchial
+          lesion, bleeding recorded as a finding or complication, or a procedural pneumothorax
+          triggers a critical alert. The form does not record the volume of bleeding.
         </dd>
       </div>
       <div>

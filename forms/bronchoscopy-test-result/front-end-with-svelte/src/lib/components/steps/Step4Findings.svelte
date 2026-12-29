@@ -70,8 +70,8 @@
   {#if d.endobronchialLesion || d.bleeding}
     <Alert type="error" heading="Critical finding selected">
       <p>
-        A suspected endobronchial tumour or massive haemoptysis auto-escalates the follow-up urgency
-        to a critical alert. Ensure the result is communicated to the referrer on sign-off.
+        An endobronchial lesion or bleeding auto-escalates the follow-up urgency to a critical
+        alert. Ensure the result is communicated to the referrer on sign-off.
       </p>
     </Alert>
   {/if}

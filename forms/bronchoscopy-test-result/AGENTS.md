@@ -43,12 +43,15 @@ identical across every front-end and the back-end.
 - **Axis D — follow-up urgency:** routine / recommended / urgent / critical-alert,
   with a target timeframe and a recommended action.
 
-A **critical finding** (suspected endobronchial tumour, massive haemoptysis,
-procedural pneumothorax) **auto-escalates** Axis D to *critical-alert*, raises the
-`critical-result-alert` flag, and triggers an urgent lung-cancer MDT referral
-where appropriate, regardless of the other axes. Choose the least-urgent band
-only when no rule fires
-and the report is complete ([rule](spec/index.md)).
+This example raises a critical alert for an endobronchial lesion,
+bleeding recorded as a finding or complication, or pneumothorax. Bleeding
+volume is unknown. A lesion also triggers the example referral pathway.
+
+A normal result requires a procedure, extent examined, findings narrative,
+impression, explicit normal examination and no complication. Hypoxia or
+an unspecified complication prevents a normal result. Raised findings
+take precedence even if the reporter also ticks normal examination.
+See the [grading rules](spec/index.md).
 
 ## Conventions
 

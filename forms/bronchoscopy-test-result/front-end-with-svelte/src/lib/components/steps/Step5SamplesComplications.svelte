@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { hasCriticalComplication } from '#lib/engine/utils.js';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Select from '@lilydesignsystem/svelte-headless/Select';
@@ -39,11 +40,11 @@
     </Select>
   </Field>
 
-  {#if d.complication === 'pneumothorax'}
+  {#if hasCriticalComplication(d)}
     <Alert type="error" heading="Critical complication selected">
       <p>
-        A procedural pneumothorax auto-escalates the follow-up urgency to a critical alert. Ensure
-        the result is communicated to the referrer on sign-off.
+        Procedural bleeding or pneumothorax auto-escalates the follow-up urgency to a critical
+        alert. Ensure the result is communicated to the referrer on sign-off.
       </p>
     </Alert>
   {/if}

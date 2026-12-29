@@ -1,3 +1,4 @@
+import { hasAnyAbnormalFinding, hasLimitingComplication } from './utils';
 import type { BronchoscopyResult, FiredRule } from './types';
 
 /** A mandatory report section, used to compute Axis C completeness. */
@@ -7,6 +8,14 @@ interface SectionCheck {
   label: string;
   present: (r: BronchoscopyResult) => boolean;
 }
+
+const procedures = [
+  'flexible-bronchoscopy',
+  'ebus',
+  'rigid-bronchoscopy',
+  'bronchoalveolar-lavage',
+  'other'
+];
 
 /**
  * The five mandatory report sections per BTS reporting standards:
@@ -18,31 +27,31 @@ const sections: SectionCheck[] = [
     ruleId: 'R-COMP-HISTORY-01',
     category: 'history',
     label: 'clinical history',
-    present: (r) => r.clinicalHistory.trim() !== ''
+    present: (r) => !!r.clinicalHistory?.trim()
   },
   {
     ruleId: 'R-COMP-PROCEDURE-01',
     category: 'procedure',
     label: 'procedure / extent examined',
-    present: (r) => r.procedure !== '' && r.extentExamined.trim() !== ''
+    present: (r) => procedures.includes(r.procedure) && !!r.extentExamined?.trim()
   },
   {
     ruleId: 'R-COMP-FINDINGS-01',
     category: 'findings',
     label: 'findings narrative',
-    present: (r) => r.findingsNarrative.trim() !== ''
+    present: (r) => !!r.findingsNarrative?.trim()
   },
   {
     ruleId: 'R-COMP-SAMPLES-01',
     category: 'samples',
     label: 'samples taken',
-    present: (r) => r.samplesTaken.trim() !== ''
+    present: (r) => !!r.samplesTaken?.trim()
   },
   {
     ruleId: 'R-COMP-IMPRESSION-01',
     category: 'impression',
     label: 'impression',
-    present: (r) => r.impression.trim() !== ''
+    present: (r) => !!r.impression?.trim()
   }
 ];
 
@@ -82,16 +91,30 @@ export function gradeCompleteness(r: BronchoscopyResult): {
  */
 const conclusionItems: { label: string; recorded: (r: BronchoscopyResult) => boolean }[] = [
   {
+    label: 'procedure',
+    recorded: (r) => procedures.includes(r.procedure)
+  },
+  {
+    label: 'complication status',
+    recorded: (r) =>
+      ['none', 'bleeding', 'pneumothorax', 'hypoxia', 'other'].includes(r.complication)
+  },
+  {
+    label: 'normal examination or a structured finding',
+    recorded: (r) =>
+      r.normalExamination === true || hasAnyAbnormalFinding(r) || hasLimitingComplication(r)
+  },
+  {
     label: 'extent examined',
-    recorded: (r) => r.extentExamined.trim() !== ''
+    recorded: (r) => !!r.extentExamined?.trim()
   },
   {
     label: 'findings narrative',
-    recorded: (r) => r.findingsNarrative.trim() !== ''
+    recorded: (r) => !!r.findingsNarrative?.trim()
   },
   {
     label: 'impression',
-    recorded: (r) => r.impression.trim() !== ''
+    recorded: (r) => !!r.impression?.trim()
   }
 ];
 

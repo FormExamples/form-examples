@@ -12,8 +12,8 @@ import { classifyResult, gradeCompleteness, gradeFollowUp, gradeSeverity } from 
 //
 // Plus an overall recommendation, the fired-rule audit trail, and safety flags.
 //
-// Invariant: a critical finding (suspected endobronchial tumour, massive
-// haemoptysis, or procedural pneumothorax) auto-escalates Axis D to
+// Invariant: a critical finding (endobronchial lesion, bleeding,
+// or procedural pneumothorax) auto-escalates Axis D to
 // critical-alert and raises the critical-result-alert flag, regardless of the
 // other axes. The least-urgent band is only chosen when no rule fires.
 //
