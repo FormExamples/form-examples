@@ -262,6 +262,7 @@ bin/svelte-lily-picker-bar-0-13 --check --all # Svelte PickerBar takes messages=
 bin/svelte-lily-components --check --all # no local copy of a component svelte-headless exports; every Lily TextAreaInput grows with its text
 bin/svelte-lily-record-editor --check --all # lists of records use RecordList and Lily's record editor
 bin/svelte-semantic-text-contrast --check --all # Svelte errors, successes and hints in colours that can be read
+bin/svelte-typescript-7 --check --all # Svelte front-ends type-check with TypeScript 7.1, per spec/typescript-7/
 bin/browser-color-scheme-refactor --check --all # HTML + Svelte theme follows the browser's light/dark setting when none is saved (spec.md §5)
 bin/html-helpers-picker-rename --check        # HTML text-size-chooser/share-chooser -> *-picker rename drift detector (supersedes html-helpers-chooser-rename / html-text-size-select-refactor / html-share-button-refactor, below)
 # bin/svelte-helpers-picker-rename --check     # one-shot, superseded by svelte-lily-pnpm-migrate — the vendored copies it renamed are gone fleet-wide; always reports "nothing to do"; do not run as a CI gate

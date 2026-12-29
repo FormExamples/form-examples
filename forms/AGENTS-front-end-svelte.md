@@ -97,6 +97,13 @@ of the above), and `bin/svelte-site-static --check --all` is the CI drift detect
 an already-built site, and serving `formexamples.github.io/build/` the way
 GitHub Pages does shows it at `/<slug>/`.
 
+## Type checking
+
+`pnpm run check` type-checks with TypeScript 7.1 (`svelte-check --tsgo`);
+`typescript` stays on 6 only for `typescript-eslint`. Every export of a route
+module is an `export const` with its type, such as
+`export const GET: RequestHandler` from `./$types`. See [`spec/typescript-7/`](../spec/typescript-7/).
+
 ## Theming (Lily themes, gold standard)
 
 Every `front-end-with-svelte/` uses the **prebuilt Lily Design System theme

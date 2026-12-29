@@ -4,5 +4,5 @@
 // 200.html. Elsewhere nothing is prerendered and URLs are unchanged.
 const site = import.meta.env.VITE_FORM_EXAMPLES_SITE === '1';
 
-export const prerender = site ? 'auto' : false;
-export const trailingSlash = site ? 'always' : 'never';
+export const prerender: boolean | 'auto' = site ? 'auto' : false;
+export const trailingSlash: 'always' | 'never' = site ? 'always' : 'never';

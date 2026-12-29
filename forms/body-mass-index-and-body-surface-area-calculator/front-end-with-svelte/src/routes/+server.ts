@@ -1,5 +1,6 @@
 import { redirect } from '@sveltejs/kit';
+import type { RequestHandler } from './$types';
 
-export function GET() {
+export const GET: RequestHandler = () => {
   redirect(307, '/body-mass-index-and-body-surface-area-calculator/');
-}
+};

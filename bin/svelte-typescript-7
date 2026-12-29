@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""bin/svelte-typescript-7 — type-check each Svelte front-end with TypeScript 7.1.
+
+What it changes in a `front-end-with-svelte/`, per spec/typescript-7/:
+
+  package.json    devDependencies gain @typescript/native (npm:typescript@~7.1.2)
+                  and @sveltejs/ts-content-mapper; `check` runs `svelte-check --tsgo`
+  tsconfig.json   gains the "contentMappers" entry TypeScript 7 needs to read
+                  .svelte files
+  pnpm-lock.yaml  `pnpm install --lockfile-only`; unless --no-lock
+  route modules   `+layout.ts` page options and `+server.ts` handlers gain their
+                  types: TypeScript 7 does not add them implicitly
+
+--check also fails on any other unannotated export of a route or hooks module;
+annotate those by hand with the types from `./$types`.
+
+`typescript` itself stays on 6: typescript-eslint needs its JavaScript API and
+does not accept TypeScript 7.
+
+A front-end already moved is skipped, so the tool can be rerun.
+
+Usage:
+  bin/svelte-typescript-7 [--no-lock] --all|<slug>...
+  bin/svelte-typescript-7 --check --all|<slug>...   # CI drift check
+"""
+
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEPENDENCIES = {
+    "@sveltejs/ts-content-mapper": "^0.2.2",
+    "@typescript/native": "npm:typescript@~7.1.2",
+}
+OLD_CHECK = "svelte-check --tsconfig"
+NEW_CHECK = "svelte-check --tsgo --tsconfig"
+MAPPER = '"contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }]'
+LOCKED = ("specifier: npm:typescript@~7.1.2", "'@sveltejs/ts-content-mapper':")
+ROUTE_MODULES = (
+    "+page.ts", "+layout.ts", "+page.server.ts", "+layout.server.ts", "+server.ts",
+    "hooks.ts", "hooks.server.ts", "hooks.client.ts",
+)
+# An exported function, or an exported binding with neither a type nor `satisfies`.
+UNTYPED = re.compile(
+    r"^export (?:(?:async )?function (\w+)|(?:const|let) (\w+)\s*=(?![^\n]*\bsatisfies\b))", re.M
+)
+PAGE_OPTIONS = {
+    "export const prerender =": "export const prerender: boolean | 'auto' =",
+    "export const trailingSlash =": "export const trailingSlash: 'always' | 'never' =",
+}
+HANDLER = re.compile(r"^export function (GET|POST|PUT|PATCH|DELETE)\(\) \{\n(.*?)^\}$", re.M | re.S)
+
+
+def read(path: str) -> str:
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+def write(path: str, text: str) -> None:
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+def route_modules(app: str) -> list[str]:
+    found = glob.glob(f"{app}/src/**/*.ts", recursive=True)
+    return sorted(p for p in found if os.path.basename(p) in ROUTE_MODULES)
+
+
+def untyped(app: str) -> str | None:
+    for path in route_modules(app):
+        if match := UNTYPED.search(read(path)):
+            name = match.group(1) or match.group(2)
+            return f"{os.path.relpath(path, app)}: export `{name}` has no type annotation"
+    return None
+
+
+def annotate(app: str) -> None:
+    for path in route_modules(app):
+        text = new = read(path)
+        if os.path.basename(path) == "+layout.ts":
+            for old, typed in PAGE_OPTIONS.items():
+                new = new.replace(old, typed)
+        if os.path.basename(path) == "+server.ts" and HANDLER.search(new):
+            new = HANDLER.sub(r"export const \1: RequestHandler = () => {\n\2};", new)
+            if "RequestHandler }" not in new:
+                new = re.sub(
+                    r"\A((?:import [^\n]*\n)*)",
+                    lambda m: f"{m.group(1)}import type {{ RequestHandler }} from './$types';\n",
+                    new,
+                )
+        if new != text:
+            write(path, new)
+
+
+def drift(app: str, lock: bool = True) -> str | None:
+    package = json.loads(read(f"{app}/package.json"))
+    for name, version in DEPENDENCIES.items():
+        if package.get("devDependencies", {}).get(name) != version:
+            return f"package.json lacks {name} {version}"
+    if NEW_CHECK not in package.get("scripts", {}).get("check", ""):
+        return "the check script does not run svelte-check --tsgo"
+    if MAPPER not in read(f"{app}/tsconfig.json"):
+        return "tsconfig.json has no contentMappers entry"
+    if lock and not all(line in read(f"{app}/pnpm-lock.yaml") for line in LOCKED):
+        return "pnpm-lock.yaml is not on TypeScript 7.1"
+    return untyped(app)
+
+
+def move(app: str) -> None:
+    package = json.loads(read(f"{app}/package.json"))
+    dev = {**package["devDependencies"], **DEPENDENCIES}
+    package["devDependencies"] = dict(sorted(dev.items()))
+    scripts = package["scripts"]
+    scripts["check"] = scripts["check"].replace(OLD_CHECK, NEW_CHECK)
+    write(f"{app}/package.json", json.dumps(package, indent=2, ensure_ascii=False) + "\n")
+    tsconfig = read(f"{app}/tsconfig.json")
+    if MAPPER not in tsconfig:
+        body = tsconfig.rstrip().removesuffix("}").rstrip()
+        write(f"{app}/tsconfig.json", f"{body},\n  {MAPPER}\n}}\n")
+    annotate(app)
+
+
+def relock(app: str) -> str | None:
+    result = subprocess.run(
+        ["pnpm", "install", "--lockfile-only", "--silent"], cwd=app, capture_output=True, text=True
+    )
+    if result.returncode or drift(app):
+        return (result.stderr or result.stdout).strip()[-300:] or str(drift(app))
+    return None
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("slugs", nargs="*")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--no-lock", action="store_true")
+    args = parser.parse_args()
+    if args.all:
+        apps = sorted(os.path.dirname(p) for p in glob.glob(f"{REPO}/forms/*/front-end-with-svelte/package.json"))
+    elif args.slugs:
+        apps = [f"{REPO}/forms/{s}/front-end-with-svelte" for s in args.slugs]
+    else:
+        parser.error("name forms, or pass --all")
+    if args.check:
+        bad = [(a, why) for a in apps if (why := drift(a))]
+        for app, why in bad:
+            print(f"{app.split('/')[-2]}: {why}")
+        print(f"{len(apps) - len(bad)}/{len(apps)} front-ends on TypeScript 7.1")
+        return 1 if bad else 0
+    todo = [a for a in apps if drift(a, lock=False)]
+    for app in todo:
+        move(app)
+    failed = []
+    if not args.no_lock:
+        stale = [a for a in apps if drift(a)]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+            for app, error in zip(stale, pool.map(relock, stale)):
+                if error:
+                    failed.append(app)
+                    print(f"{app.split('/')[-2]}: pnpm lock failed: {error}", file=sys.stderr)
+    print(f"{len(todo)} moved, {len(apps) - len(todo)} already on TypeScript 7.1, {len(failed)} lock failures")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

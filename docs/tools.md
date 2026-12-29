@@ -2,7 +2,7 @@
 
 Auto-generated from each tool's source header by `bin/generate-tools-doc.py` — do not hand-edit. Run the generator after adding or re-documenting a tool.
 
-147 tools.
+148 tools.
 
 - [`bin/axum-api-namespace`](#axum-api-namespace)
 - [`bin/axum-axa-0-10`](#axum-axa-0-10)
@@ -114,6 +114,7 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/svelte-test-result-theming-backport`](#svelte-test-result-theming-backport)
 - [`bin/svelte-text-size-select-refactor`](#svelte-text-size-select-refactor)
 - [`bin/svelte-theme-css-sync`](#svelte-theme-css-sync)
+- [`bin/svelte-typescript-7`](#svelte-typescript-7)
 - [`bin/svelte-vitest-app-env-alias-fix`](#svelte-vitest-app-env-alias-fix)
 - [`bin/sync-form-tasks-checkboxes`](#sync-form-tasks-checkboxes)
 - [`bin/sync-from-skel-to-forms`](#sync-from-skel-to-forms)
@@ -3600,6 +3601,34 @@ Usage:
   bin/svelte-theme-css-sync --apply   # write changes
 
 Idempotent: re-running after a full --apply makes no further changes.
+```
+
+<h2 id="svelte-typescript-7"><code>bin/svelte-typescript-7</code></h2>
+
+```text
+bin/svelte-typescript-7 — type-check each Svelte front-end with TypeScript 7.1.
+
+What it changes in a `front-end-with-svelte/`, per spec/typescript-7/:
+
+  package.json    devDependencies gain @typescript/native (npm:typescript@~7.1.2)
+                  and @sveltejs/ts-content-mapper; `check` runs `svelte-check --tsgo`
+  tsconfig.json   gains the "contentMappers" entry TypeScript 7 needs to read
+                  .svelte files
+  pnpm-lock.yaml  `pnpm install --lockfile-only`; unless --no-lock
+  route modules   `+layout.ts` page options and `+server.ts` handlers gain their
+                  types: TypeScript 7 does not add them implicitly
+
+--check also fails on any other unannotated export of a route or hooks module;
+annotate those by hand with the types from `./$types`.
+
+`typescript` itself stays on 6: typescript-eslint needs its JavaScript API and
+does not accept TypeScript 7.
+
+A front-end already moved is skipped, so the tool can be rerun.
+
+Usage:
+  bin/svelte-typescript-7 [--no-lock] --all|<slug>...
+  bin/svelte-typescript-7 --check --all|<slug>...   # CI drift check
 ```
 
 <h2 id="svelte-vitest-app-env-alias-fix"><code>bin/svelte-vitest-app-env-alias-fix</code></h2>
