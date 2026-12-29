@@ -4,6 +4,9 @@ Task tracking. See [`plan.md`](./plan.md) for the roadmap.
 
 ## Done
 
+- [x] Withhold recall on incomplete, symptomatic or conflicting records.
+  Keep conflicting cytology editable and check programme recall history.
+
 - [x] Author `index.md` (title, scope, data captured & result-classification
       model, assessment steps, conventions, compliance, references).
 - [x] Author `spec/index.md` (data model, result/outcome algorithm, flagged

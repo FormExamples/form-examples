@@ -35,6 +35,7 @@ function createEligibleAdequate(): AssessmentData {
   d.identification.age = 32;
   d.eligibility.previouslyCeased = 'no';
   d.consent.consentGiven = 'yes';
+  d.symptoms.symptomatic = 'no';
   d.adequacy.sampleAdequacy = 'adequate';
   return d;
 }
@@ -57,12 +58,13 @@ describe('cervical-screening classification engine', () => {
     expect(r.managementAction).toBe('cease-screening');
   });
 
-  it('does NOT cease when age is null (null-age guard)', () => {
+  it('withholds both cessation and recall when age is null', () => {
     const d = createEligibleAdequate();
     d.identification.age = null;
     d.hpv.hpvResult = 'negative';
     const r = calculateGrade(d);
-    expect(r.resultClass).toBe('hpv-negative');
+    expect(r.resultClass).toBe('pending');
+    expect(r.status).toBe('incomplete');
   });
 
   it('classifies an inadequate sample before any HPV result (adequacy gate)', () => {

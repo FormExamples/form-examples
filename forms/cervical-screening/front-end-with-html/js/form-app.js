@@ -389,7 +389,7 @@ function renderStep2() {
   const card = sectionCard({
     stepNumber: 2,
     title: 'Patient identification',
-    description: 'Local identifier, NHS number, age, and date of birth. Age drives eligibility and the recall interval.'
+    description: 'Local identifier, NHS number, age, and date of birth. Age informs routine eligibility.'
   });
 
   card.appendChild(textInput({
@@ -426,10 +426,10 @@ function renderStep3() {
   card.appendChild(selectInput({
     label: 'Recall interval',
     section: 'eligibility', field: 'recallInterval',
-    hint: '3-yearly for ages 25-49; 5-yearly for ages 50-64.',
+    hint: 'Use the interval from the programme record.',
     options: [
-      { value: 'three-yearly', label: '3-yearly (ages 25-49)' },
-      { value: 'five-yearly', label: '5-yearly (ages 50-64)' },
+      { value: 'three-yearly', label: '3-yearly' },
+      { value: 'five-yearly', label: '5-yearly' },
       { value: 'not-applicable', label: 'Not applicable' }
     ]
   }));
@@ -492,7 +492,7 @@ function renderStep6() {
   const card = sectionCard({
     stepNumber: 6,
     title: 'Sample adequacy',
-    description: 'An inadequate sample cannot be tested and is repeated.'
+    description: 'Check prior results before arranging any repeat.'
   });
 
   card.appendChild(selectInput({
@@ -558,7 +558,7 @@ function renderStep8() {
     ]
   }));
 
-  // Only shown when hrHPV is positive.
+  // Keep a conflicting saved grade editable when the primary result changes.
   return conditional(card, 'hpv', 'hpvResult', 'positive');
 }
 
@@ -608,13 +608,19 @@ function refreshLiveOutcome() {
 // Conditional sections
 // ----------------------------------------------------------------------
 
+function showCytology() {
+  const grade = state.cytology.cytologyGrade;
+  return state.hpv.hpvResult === 'positive' || Boolean(grade && grade !== 'not-performed');
+}
+
 function updateConditionalSections() {
   document.querySelectorAll('[data-conditional]').forEach((host) => {
     const expr = host.getAttribute('data-conditional');
     const [path, target] = expr.split('=');
     const [section, field] = path.split('.');
     const current = state[section]?.[field];
-    host.style.display = String(current) === target ? '' : 'none';
+    const visible = path === 'hpv.hpvResult' ? showCytology() : String(current) === target;
+    host.style.display = visible ? '' : 'none';
   });
 }
 
@@ -641,10 +647,9 @@ function isAnswered(section, field) {
   return v !== null && v !== undefined && v !== '';
 }
 
-// The cytology slot only counts toward progress when hrHPV is positive; a
-// negative / inadequate record has no reflex cytology to record.
+// Count cytology whenever it is visible, including a saved grade under review.
 function slotApplies(section) {
-  if (section === 'cytology') return state.hpv.hpvResult === 'positive';
+  if (section === 'cytology') return showCytology();
   return true;
 }
 
@@ -730,11 +735,11 @@ function renderReport() {
       : managementAction === 'colposcopy-referral'
       ? `<p>This result requires a <strong>routine colposcopy referral</strong>. Refer per local pathway.</p>`
       : managementAction === 'early-repeat-12-months'
-      ? `<p>hrHPV positive with normal cytology: <strong>early repeat HPV test at 12 months</strong>. No colposcopy at this stage.</p>`
+      ? `<p>hrHPV positive with normal cytology: <strong>early repeat HPV test at 12 months</strong>. Check prior screening history before arranging recall.</p>`
       : managementAction === 'routine-recall'
-      ? `<p>hrHPV negative: <strong>return to routine recall</strong> at the age-appropriate interval. A negative screen does not exclude cancer in a symptomatic person.</p>`
+      ? `<p>hrHPV negative: <strong>return to routine recall</strong> at the programme interval. A negative screen does not exclude cancer in a symptomatic person.</p>`
       : managementAction === 'repeat-sample-3-months'
-      ? `<p>Inadequate sample: <strong>repeat in ~3 months</strong>. Three consecutive inadequate samples escalate to colposcopy.</p>`
+      ? `<p>Check prior results for referral or <strong>repeat sampling after at least 3 months</strong>.</p>`
       : managementAction === 'cease-screening'
       ? `<p>The person is outside the routine programme or has ceased: <strong>cease screening; no recall</strong>.</p>`
       : `<p>The record is not yet classifiable — <strong>${esc(managementActionLabel(managementAction))}</strong>. Complete the outstanding fields.</p>`;
@@ -856,8 +861,7 @@ function updateStepListStatuses(sectionAnswered, sectionTotal) {
     if (!li) continue;
     const a = sectionAnswered[def.section] || 0;
     const t = sectionTotal[def.section] || 0;
-    // The cytology step is not applicable unless hrHPV is positive.
-    if (def.section === 'cytology' && state.hpv.hpvResult !== 'positive') {
+    if (def.section === 'cytology' && !showCytology()) {
       li.dataset.status = 'waiting';
       li.removeAttribute('aria-current');
       continue;

@@ -11,14 +11,14 @@
 <Fieldset legend="Step 3 of 9 — Eligibility">
   <p class="hint">
     Recall interval, screen-due date, and whether the person is overdue or has formally ceased
-    screening. A ceased record ends the pathway with no recall.
+    screening. Use the interval from the programme record.
   </p>
 
   <Field label="Recall interval" inputId="eligibility-recallInterval">
     <Select id="eligibility-recallInterval" label="Recall interval" bind:value={e.recallInterval}>
       <option value="">— Select —</option>
-      <option value="three-yearly">3-yearly (ages 25-49)</option>
-      <option value="five-yearly">5-yearly (ages 50-64)</option>
+      <option value="three-yearly">3-yearly</option>
+      <option value="five-yearly">5-yearly</option>
       <option value="not-applicable">Not applicable</option>
     </Select>
   </Field>

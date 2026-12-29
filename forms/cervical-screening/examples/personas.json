@@ -10,7 +10,7 @@
   "personas": [
     {
       "name": "hpv-negative-routine-recall",
-      "description": "Adequate sample, high-risk HPV not detected: result class hpv-negative — return to routine recall at the age-appropriate interval.",
+      "description": "Adequate sample, high-risk HPV not detected: result class hpv-negative — return to routine recall at the programme interval.",
       "state": {
         "context": {
           "sampleTakerName": "",
@@ -62,7 +62,7 @@
             "category": "hpv-primary",
             "resultClass": "hpv-negative",
             "managementAction": "routine-recall",
-            "description": "hrHPV not detected on an adequate sample — return to routine recall at the age-appropriate interval."
+            "description": "hrHPV not detected on an adequate sample — return to routine recall at the programme interval."
           }
         ],
         "flaggedIssues": []

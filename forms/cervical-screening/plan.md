@@ -37,11 +37,12 @@ JSON-API crate. `CHANGELOG.md` and `examples/` are in place.
   `resultClass` + `managementAction` pair, not a numeric score. Do not build an
   additive scorer.
 - The pathway is **HPV primary**: reflex cytology is meaningful only when the
-  hrHPV result is positive. The wizard should only require/enable the cytology
-  step when `hpvResult == 'positive'`.
-- Gates apply in order: eligibility (age 25–64, not ceased) → sample adequacy →
+  hrHPV result is positive. Keep a saved cytology grade editable if the
+  primary result changes so the user can resolve conflicts.
+- Review conflicts before applying eligibility (age 25–64, not ceased) → sample adequacy →
   hrHPV → reflex cytology. An earlier gate short-circuits the later branches.
 - Symptoms are handled orthogonally: a symptomatic patient is flagged for the
   separate NG12 symptomatic pathway regardless of the screen result; the screen
   is not a substitute for symptomatic assessment.
-- Recall interval is age-derived: 3-yearly for 25–49, 5-yearly for 50–64.
+- Use the programme record for the recall interval. Require consent, an
+  adequate sample, known eligibility and absence of symptoms for recall.

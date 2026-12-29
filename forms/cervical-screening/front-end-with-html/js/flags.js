@@ -1,4 +1,4 @@
-import { GRADED_CYTOLOGY, MAX_AGE, MIN_AGE } from './rules.js';
+import { validAge, reviewReasons, conflictingResults, GRADED_CYTOLOGY, MAX_AGE, MIN_AGE } from './rules.js';
 
 // Flagged-issue detection (safety flags). Independent of the result class
 // (which the grader produces), this module raises clinician-facing safety flags
@@ -24,12 +24,11 @@ import { GRADED_CYTOLOGY, MAX_AGE, MIN_AGE } from './rules.js';
 
 /** Is a date string strictly in the past (before today)? */
 function isPast(dateStr) {
-  if (!dateStr) return false;
-  const d = new Date(dateStr);
-  if (isNaN(d.getTime())) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
+  const due = new Date(dateStr);
+  if (Number.isNaN(due.getTime()) || due.toISOString().slice(0, 10) !== dateStr) return false;
   const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  return d.getTime() < today.getTime();
+  return due.getTime() < Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
 }
 
 /**
@@ -55,6 +54,24 @@ function detectFlaggedIssues(data, grade) {
         'hrHPV positive with high-grade dyskaryosis — high risk of significant cervical intraepithelial neoplasia.',
       suggestedAction:
         'Refer urgently for colposcopy (suspected-cancer / two-week-wait pathway per local policy).'
+    });
+  }
+
+  if (conflictingResults(data)) {
+    flags.push({
+      id: 'F-CONFLICTING-RESULTS-001',
+      category: 'other',
+      priority: 'high',
+      description: `Conflicting screening record. hrHPV ${hpv || 'unrecorded'}, cytology ${cytology || 'unrecorded'}.`,
+      suggestedAction: 'Review the recorded findings promptly against eligibility and the original laboratory report.'
+    });
+  } else if (hpv === 'positive' && grade.resultClass === 'pending') {
+    flags.push({
+      id: 'F-POSITIVE-REVIEW-001',
+      category: 'other',
+      priority: 'medium',
+      description: 'hrHPV positive with negative cytology. Recall decision pending.',
+      suggestedAction: 'Review the outstanding checks and prior screening history.'
     });
   }
 
@@ -93,7 +110,7 @@ function detectFlaggedIssues(data, grade) {
       description:
         'The cytology sample is inadequate / unsatisfactory and cannot be tested.',
       suggestedAction:
-        'Repeat the sample in ~3 months. Three consecutive inadequate samples escalate to colposcopy.'
+        'Check prior results and the programme pathway for referral or repeat sampling after at least 3 months.'
     });
   }
 
@@ -106,7 +123,7 @@ function detectFlaggedIssues(data, grade) {
       description:
         'hrHPV positive but reflex cytology has not yet been graded — the result is not classifiable.',
       suggestedAction:
-        'Ensure reflex cytology is performed and graded on the HPV-positive sample.'
+        'Check sample suitability and the outstanding reflex cytology with the laboratory.'
     });
   }
 
@@ -124,7 +141,7 @@ function detectFlaggedIssues(data, grade) {
   }
 
   // ─── Age outside eligible range (MEDIUM) ────────────────────
-  if (age !== null && (age < MIN_AGE || age > MAX_AGE)) {
+  if (validAge(age) && (age < MIN_AGE || age > MAX_AGE)) {
     flags.push({
       id: 'F-AGE-OUTSIDE-RANGE-001',
       category: 'age-outside-range',
@@ -143,9 +160,9 @@ function detectFlaggedIssues(data, grade) {
       category: 'incomplete',
       priority: 'low',
       description:
-        'The record is incomplete: eligibility, consent, adequacy, or the required result field for the reached branch is missing.',
+        `Incomplete record. Review required for ${reviewReasons(data).join('; ')}.`,
       suggestedAction:
-        'Complete the outstanding field(s) so the result can be classified and reported.'
+        'Treat any findings as provisional. Resolve the flagged issues before reporting.'
     });
   }
 

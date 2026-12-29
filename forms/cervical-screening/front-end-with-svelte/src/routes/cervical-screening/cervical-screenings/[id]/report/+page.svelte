@@ -116,14 +116,12 @@
         </p>
       {:else if result.resultClass === 'hpv-negative'}
         <p class="text-sm text-base-content/80">
-          hrHPV not detected on an adequate sample — <strong>routine recall</strong> at the age-appropriate
+          hrHPV not detected on an adequate sample — <strong>routine recall</strong> at the programme
           interval. A negative screen is not a guarantee of health; safety-net any symptoms.
         </p>
       {:else if result.status === 'incomplete'}
         <p class="text-sm text-base-content/80">
-          This record is <strong>incomplete</strong>: eligibility, consent, adequacy, or the
-          required result field for the reached branch is missing. Complete the outstanding field(s)
-          to classify and report the result.
+          This record is <strong>incomplete</strong>. Review the flagged items before reporting.
         </p>
       {:else}
         <p class="text-sm text-base-content/80">

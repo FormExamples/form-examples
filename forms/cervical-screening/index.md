@@ -23,7 +23,8 @@ score.
   general practitioners reviewing and actioning results, and cervical screening
   service / laboratory staff who classify samples and manage recall.
 - **Patients:** eligible individuals with a cervix, routinely aged **25 to 64**.
-  Recall interval is **3-yearly for ages 25–49** and **5-yearly for ages 50–64**.
+  Record the interval specified by the screening programme. Prior results
+  can affect recall. See [NHS England sample taker guidance](https://www.gov.uk/government/publications/nhs-cervical-screening-cervical-sample-taker-training/topic-6-understanding-test-results).
 - **Not for:** diagnosis of cervical cancer (that is a colposcopy and histology
   pathway), symptomatic assessment (symptoms are referred on their own pathway
   regardless of screen result), or HPV vaccination records. A negative screen
@@ -35,7 +36,7 @@ The record captures the encounter and result across five domains, then applies
 the HPV-primary classification pathway.
 
 **1. Eligibility.** Age (must fall in the 25–64 routine range), the applicable
-recall interval (3-yearly 25–49 / 5-yearly 50–64), the date the screen was due,
+recorded recall interval, the date the screen was due,
 and whether the person is overdue. Age outside the range or a person who has
 formally ceased screening drives a **cease / not-eligible** outcome.
 
@@ -44,8 +45,9 @@ recorded and must be present before a sample is reported.
 
 **3. Sample adequacy.** Whether the liquid-based cytology sample is **adequate**
 or **inadequate/unsatisfactory** (insufficient cells, obscuring blood or
-inflammation, incorrectly labelled). An inadequate sample cannot be tested and
-must be repeated.
+inflammation, incorrectly labelled). Check prior results against the
+[NHS England pathway](https://www.gov.uk/government/publications/cervical-screening-care-pathway/cervical-screening-care-pathway)
+before arranging repeat sampling or referral.
 
 **4. Primary hrHPV test.** For an adequate sample, the high-risk HPV result:
 **negative** (not detected) or **positive** (detected).
@@ -58,12 +60,18 @@ must be repeated.
 
 | Result class | Condition | Management outcome |
 | --- | --- | --- |
-| **Inadequate** | Sample inadequate/unsatisfactory | Repeat sample in ~3 months (3 consecutive inadequate → colposcopy) |
-| **HPV negative** | hrHPV not detected | Routine recall at the age-appropriate interval |
+| **Inadequate** | Sample inadequate/unsatisfactory | Check history for referral or repeat sampling after at least 3 months |
+| **HPV negative** | hrHPV not detected | Routine recall at the programme interval |
 | **HPV positive, cytology normal** | hrHPV detected, reflex cytology negative | Early repeat HPV test at 12 months |
 | **HPV positive, cytology abnormal (low grade)** | hrHPV detected, borderline or low-grade dyskaryosis | Colposcopy referral (routine) |
 | **HPV positive, cytology abnormal (high grade)** | hrHPV detected, high-grade dyskaryosis / ?glandular / ?invasive | **Urgent** colposcopy referral |
 | **Cease / not eligible** | Age outside 25–64, or formally ceased | Cease screening; no recall |
+
+This example covers initial screening. Routine recall and early repeat
+require known eligibility, recorded consent, no symptoms, adequate sampling
+and consistent results. Review pending records and resolve contradictory
+cytology, including after editing the primary HPV result. Treat raised
+findings on incomplete records as provisional.
 
 Independent of the result class, the engine raises **flags**: HPV-positive with
 high-grade cytology (urgent colposcopy), inadequate sample (repeat), patient

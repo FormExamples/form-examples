@@ -15,7 +15,7 @@
     (urgent colposcopy).
   </p>
 
-  {#if hpv === 'positive'}
+  {#if hpv === 'positive' || (c.cytologyGrade && c.cytologyGrade !== 'not-performed')}
     <Field label="Reflex cytology grade" inputId="cytology-cytologyGrade">
       <Select
         id="cytology-cytologyGrade"

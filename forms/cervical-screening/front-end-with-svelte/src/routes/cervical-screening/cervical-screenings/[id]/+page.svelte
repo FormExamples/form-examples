@@ -44,22 +44,25 @@
   function validate(): boolean {
     const d = assessment.data;
     const found: { id: string; message: string }[] = [];
-    if (d.context.sampleTakerName.trim() === '') {
+    if (typeof d.context.sampleTakerName !== 'string' || !d.context.sampleTakerName.trim()) {
       found.push({ id: 'context-sampleTakerName', message: 'Sample-taker name is required.' });
     }
-    if (d.context.sampleTakerRole === '') {
+    if (!d.context.sampleTakerRole) {
       found.push({ id: 'context-sampleTakerRole', message: 'Sample-taker role is required.' });
     }
-    if (d.context.careSetting === '') {
+    if (!d.context.careSetting) {
       found.push({ id: 'context-careSetting', message: 'Care setting is required.' });
     }
-    if (d.identification.patientIdentifier.trim() === '') {
+    if (
+      typeof d.identification.patientIdentifier !== 'string' ||
+      !d.identification.patientIdentifier.trim()
+    ) {
       found.push({
         id: 'identification-patientIdentifier',
         message: 'Local patient identifier is required.'
       });
     }
-    if (d.consent.consentGiven === '') {
+    if (!d.consent.consentGiven) {
       found.push({ id: 'consent-consentGiven', message: 'Informed consent must be recorded.' });
     }
     errors = found;

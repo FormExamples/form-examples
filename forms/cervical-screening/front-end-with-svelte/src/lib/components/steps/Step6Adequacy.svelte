@@ -9,8 +9,7 @@
 
 <Fieldset legend="Step 6 of 9 — Sample adequacy">
   <p class="hint">
-    An inadequate sample is never HPV-classified; it is repeated in ~3 months (three consecutive
-    inadequate samples escalate to colposcopy).
+    Check prior results for referral or repeat sampling. Allow at least 3 months before a repeat.
   </p>
 
   <Field label="Sample adequacy" inputId="adequacy-sampleAdequacy">

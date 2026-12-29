@@ -1,5 +1,12 @@
 import type { AssessmentData, FlaggedIssue, ManagementAction, ResultClass, Status } from './types';
-import { GRADED_CYTOLOGY, MIN_AGE, MAX_AGE } from './cervical-screening-rules';
+import {
+  validAge,
+  reviewReasons,
+  conflictingResults,
+  GRADED_CYTOLOGY,
+  MIN_AGE,
+  MAX_AGE
+} from './cervical-screening-rules';
 
 /** The grade summary the flag detector reads (produced by the grader). */
 export interface GradeSummary {
@@ -10,12 +17,11 @@ export interface GradeSummary {
 
 /** Is a date string strictly in the past (before today)? */
 function isPast(dateStr: string): boolean {
-  if (!dateStr) return false;
-  const d = new Date(dateStr);
-  if (isNaN(d.getTime())) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
+  const due = new Date(dateStr);
+  if (Number.isNaN(due.getTime()) || due.toISOString().slice(0, 10) !== dateStr) return false;
   const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  return d.getTime() < today.getTime();
+  return due.getTime() < Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
 }
 
 /**
@@ -54,6 +60,25 @@ export function detectFlaggedIssues(data: AssessmentData, grade: GradeSummary): 
     });
   }
 
+  if (conflictingResults(data)) {
+    flags.push({
+      id: 'F-CONFLICTING-RESULTS-001',
+      category: 'other',
+      priority: 'high',
+      description: `Conflicting screening record. hrHPV ${hpv || 'unrecorded'}, cytology ${cytology || 'unrecorded'}.`,
+      suggestedAction:
+        'Review the recorded findings promptly against eligibility and the original laboratory report.'
+    });
+  } else if (hpv === 'positive' && grade.resultClass === 'pending') {
+    flags.push({
+      id: 'F-POSITIVE-REVIEW-001',
+      category: 'other',
+      priority: 'medium',
+      description: 'hrHPV positive with negative cytology. Recall decision pending.',
+      suggestedAction: 'Review the outstanding checks and prior screening history.'
+    });
+  }
+
   // ─── Symptomatic — refer regardless of screen (HIGH) ────────
   if (data.symptoms.symptomatic === 'yes') {
     flags.push({
@@ -87,7 +112,7 @@ export function detectFlaggedIssues(data: AssessmentData, grade: GradeSummary): 
       priority: 'medium',
       description: 'The cytology sample is inadequate / unsatisfactory and cannot be tested.',
       suggestedAction:
-        'Repeat the sample in ~3 months. Three consecutive inadequate samples escalate to colposcopy.'
+        'Check prior results and the programme pathway for referral or repeat sampling after at least 3 months.'
     });
   }
 
@@ -99,7 +124,8 @@ export function detectFlaggedIssues(data: AssessmentData, grade: GradeSummary): 
       priority: 'medium',
       description:
         'hrHPV positive but reflex cytology has not yet been graded — the result is not classifiable.',
-      suggestedAction: 'Ensure reflex cytology is performed and graded on the HPV-positive sample.'
+      suggestedAction:
+        'Check sample suitability and the outstanding reflex cytology with the laboratory.'
     });
   }
 
@@ -115,7 +141,7 @@ export function detectFlaggedIssues(data: AssessmentData, grade: GradeSummary): 
   }
 
   // ─── Age outside eligible range (MEDIUM) ────────────────────
-  if (age !== null && (age < MIN_AGE || age > MAX_AGE)) {
+  if (validAge(age) && (age < MIN_AGE || age > MAX_AGE)) {
     flags.push({
       id: 'F-AGE-OUTSIDE-RANGE-001',
       category: 'age-outside-range',
@@ -132,10 +158,9 @@ export function detectFlaggedIssues(data: AssessmentData, grade: GradeSummary): 
       id: 'F-INCOMPLETE-001',
       category: 'incomplete',
       priority: 'low',
-      description:
-        'The record is incomplete: eligibility, consent, adequacy, or the required result field for the reached branch is missing.',
+      description: `Incomplete record. Review required for ${reviewReasons(data).join('; ')}.`,
       suggestedAction:
-        'Complete the outstanding field(s) so the result can be classified and reported.'
+        'Treat any findings as provisional. Resolve the flagged issues before reporting.'
     });
   }
 

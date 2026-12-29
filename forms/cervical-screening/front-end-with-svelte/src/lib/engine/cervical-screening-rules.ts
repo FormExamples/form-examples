@@ -8,6 +8,10 @@ export const MAX_AGE = 64;
 /** Cytology grades that are a *graded* (reportable) value. */
 export const GRADED_CYTOLOGY = ['negative', 'borderline', 'low-grade', 'high-grade'];
 
+export function validAge(age: unknown): age is number {
+  return typeof age === 'number' && Number.isInteger(age) && age >= 0 && age <= 120;
+}
+
 /**
  * True when the person is outside the routine programme: age known and below
  * 25 or above 64, or formally ceased. A null age is *not* treated as ineligible
@@ -16,8 +20,41 @@ export const GRADED_CYTOLOGY = ['negative', 'borderline', 'low-grade', 'high-gra
  */
 export function notEligible(d: AssessmentData): boolean {
   const age = d.identification.age;
-  const ageOut = age !== null && (age < MIN_AGE || age > MAX_AGE);
+  const ageOut = validAge(age) && (age < MIN_AGE || age > MAX_AGE);
   return d.eligibility.previouslyCeased === 'yes' || ageOut;
+}
+
+export function conflictingResults(d: AssessmentData) {
+  const positive = d.hpv.hpvResult === 'positive';
+  const grade = d.cytology.cytologyGrade;
+  if (positive && notEligible(d)) return true;
+  if (!grade || grade === 'not-performed') return false;
+  return (
+    !positive || !GRADED_CYTOLOGY.includes(grade) || d.adequacy.sampleAdequacy === 'inadequate'
+  );
+}
+
+/** Both the grade and the incomplete flag use the same outstanding checks. */
+export function reviewReasons(d: AssessmentData) {
+  const reasons: string[] = [];
+  if (conflictingResults(d)) reasons.push('reconcile eligibility, sample and laboratory results');
+  if (notEligible(d)) return reasons;
+  if (!validAge(d.identification.age)) reasons.push('age');
+  if (d.eligibility.previouslyCeased !== 'no') reasons.push('previous cessation status');
+  if (d.consent.consentGiven !== 'yes') reasons.push('affirmative consent');
+  if (d.symptoms.symptomatic !== 'no') {
+    reasons.push(
+      d.symptoms.symptomatic === 'yes' ? 'separate assessment of symptoms' : 'symptom status'
+    );
+  }
+  if (d.adequacy.sampleAdequacy === 'inadequate') return reasons;
+  if (d.adequacy.sampleAdequacy !== 'adequate') reasons.push('sample adequacy');
+  if (d.hpv.hpvResult === 'positive') {
+    if (!GRADED_CYTOLOGY.includes(d.cytology.cytologyGrade)) reasons.push('reflex cytology');
+  } else if (d.hpv.hpvResult !== 'negative') {
+    reasons.push('primary hrHPV result');
+  }
+  return reasons;
 }
 
 /**
@@ -33,6 +70,15 @@ export function notEligible(d: AssessmentData): boolean {
  * (rule_id, category, result_class, management_action, description).
  */
 export const classificationRules: ClassificationRule[] = [
+  {
+    id: 'R-REVIEW-01',
+    category: 'completeness',
+    resultClass: 'pending',
+    managementAction: 'awaiting-result',
+    description: 'Screening outcome withheld pending review of the flagged items.',
+    evaluate: (d) => conflictingResults(d)
+  },
+
   // ─── 1. ELIGIBILITY GATE ───────────────────────────────────────
   {
     id: 'R-CEASE-NOT-ELIGIBLE-01',
@@ -51,8 +97,21 @@ export const classificationRules: ClassificationRule[] = [
     resultClass: 'inadequate',
     managementAction: 'repeat-sample-3-months',
     description:
-      'Sample inadequate / unsatisfactory — never HPV-classified; repeat in ~3 months (3 consecutive inadequate -> colposcopy).',
+      'Sample inadequate. Check prior results before arranging any repeat, at least 3 months after sampling.',
     evaluate: (d) => d.adequacy.sampleAdequacy === 'inadequate'
+  },
+
+  // Block routine recall and early repeat without suppressing a referral.
+  {
+    id: 'R-RECALL-WITHHELD-01',
+    category: 'completeness',
+    resultClass: 'pending',
+    managementAction: 'awaiting-result',
+    description: 'Recall withheld pending review of the flagged items.',
+    evaluate: (d) =>
+      (d.hpv.hpvResult === 'negative' ||
+        (d.hpv.hpvResult === 'positive' && d.cytology.cytologyGrade === 'negative')) &&
+      reviewReasons(d).length > 0
   },
 
   // ─── 3. hrHPV PRIMARY — NEGATIVE ───────────────────────────────
@@ -62,7 +121,7 @@ export const classificationRules: ClassificationRule[] = [
     resultClass: 'hpv-negative',
     managementAction: 'routine-recall',
     description:
-      'hrHPV not detected on an adequate sample — return to routine recall at the age-appropriate interval.',
+      'hrHPV not detected on an adequate sample — return to routine recall at the programme interval.',
     evaluate: (d) => d.hpv.hpvResult === 'negative'
   },
 
@@ -118,8 +177,7 @@ export const classificationRules: ClassificationRule[] = [
     category: 'pending',
     resultClass: 'pending',
     managementAction: 'awaiting-result',
-    description:
-      'Adequate sample but the primary hrHPV result is not yet recorded — awaiting result.',
+    description: 'Primary hrHPV result unavailable. Review the outstanding items.',
     evaluate: () => true
   }
 ];

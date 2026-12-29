@@ -54,7 +54,8 @@ function hpvNegative(): AssessmentData {
   d.symptoms = { symptomatic: 'no', symptomDetail: '' };
   d.adequacy.sampleAdequacy = 'adequate';
   d.hpv.hpvResult = 'negative';
-  d.note.clinicalContext = 'Routine screen; hrHPV not detected. Return to 3-yearly recall.';
+  d.note.clinicalContext =
+    'Routine screen; hrHPV not detected. Check the programme recall interval.';
   return d;
 }
 
@@ -125,7 +126,7 @@ function hpvPositiveHighGrade(): AssessmentData {
   return d;
 }
 
-/** Inadequate sample — repeat in ~3 months (a sexual-health setting). */
+/** Inadequate sample — check prior results (a sexual-health setting). */
 function inadequateSample(): AssessmentData {
   const d = createDefaultAssessment();
   d.context = {
@@ -151,7 +152,8 @@ function inadequateSample(): AssessmentData {
   d.symptoms = { symptomatic: 'no', symptomDetail: '' };
   d.adequacy = { sampleAdequacy: 'inadequate', inadequateReason: 'insufficient-cells' };
   d.hpv.hpvResult = 'not-tested';
-  d.note.clinicalContext = 'Insufficient cells; sample not testable. Repeat in ~3 months.';
+  d.note.clinicalContext =
+    'Insufficient cells; sample not testable. Check prior results before repeating.';
   return d;
 }
 

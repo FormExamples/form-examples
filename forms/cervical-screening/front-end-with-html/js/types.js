@@ -225,7 +225,7 @@ function managementActionLabel(action) {
     case 'early-repeat-12-months': return 'Early repeat HPV test at 12 months';
     case 'colposcopy-referral': return 'Colposcopy referral (routine)';
     case 'urgent-colposcopy-referral': return 'Urgent colposcopy referral';
-    case 'repeat-sample-3-months': return 'Repeat sample in ~3 months';
+    case 'repeat-sample-3-months': return 'Check history before repeat (at least 3 months)';
     case 'cease-screening': return 'Cease screening; no recall';
     case 'awaiting-cytology': return 'Awaiting reflex cytology';
     case 'awaiting-result': return 'Awaiting result';
@@ -257,8 +257,8 @@ function careSettingLabel(setting) {
 /** Recall-interval label. */
 function recallIntervalLabel(interval) {
   switch (interval) {
-    case 'three-yearly': return '3-yearly (ages 25-49)';
-    case 'five-yearly': return '5-yearly (ages 50-64)';
+    case 'three-yearly': return '3-yearly';
+    case 'five-yearly': return '5-yearly';
     case 'not-applicable': return 'Not applicable';
     default: return '';
   }

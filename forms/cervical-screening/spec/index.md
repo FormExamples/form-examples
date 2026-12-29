@@ -47,7 +47,7 @@ A single logical screening record. Fields default to `''` (text/enum) or `null`
 | --- | --- | --- |
 | `patientIdentifier` | text | local identifier |
 | `nhsNumber` | text | NHS number |
-| `age` | numeric (years) | drives eligibility and recall interval |
+| `age` | numeric (years) | whole years from 0 through 120 for eligibility |
 | `dateOfBirth` | date | patient date of birth |
 
 **Eligibility.**
@@ -100,13 +100,21 @@ Pure function `grade(record)`, no I/O. Applied top-to-bottom; the first matching
 branch sets `resultClass` and `managementAction`.
 
 ```
-if not eligible (age < 25 or age > 64, or previouslyCeased == 'yes'):
+if conflicting results (defined below):
+    resultClass = 'pending'
+    managementAction = 'awaiting-result'
+
+else if not eligible (age < 25 or age > 64, or previouslyCeased == 'yes'):
     resultClass = 'cease-not-eligible'
     managementAction = 'cease-screening'
 
 else if sampleAdequacy == 'inadequate':
     resultClass = 'inadequate'
     managementAction = 'repeat-sample-3-months'
+
+else if routine recall or early repeat would lack prerequisites:
+    resultClass = 'pending'
+    managementAction = 'awaiting-result'
 
 else if hpvResult == 'negative':
     resultClass = 'hpv-negative'
@@ -124,19 +132,40 @@ else:  # hpvResult missing / not-tested on an adequate sample
     managementAction = 'awaiting-result'
 ```
 
-- **Eligibility** is evaluated first: the screen only proceeds for ages 25–64
+- **Review before recall.** Routine recall and early repeat require a valid
+  age in range, previously ceased = no, consent = yes, symptomatic = no,
+  an adequate sample and the corresponding test results. Otherwise use
+  pending / awaiting-result and name the outstanding checks. Never infer
+  ineligibility from blank, fractional or invalid age.
+- **Conflicts.** Keep recorded reflex cytology editable when HPV changes.
+  A grade without a positive HPV result, a positive result outside routine
+  eligibility or graded cytology on an inadequate sample needs review before
+  classification. Keep the positive or abnormal finding visible in the flags.
+  Preserve independent urgent flags and provisional referrals on incomplete
+  histories. An explicitly inadequate sample without graded cytology retains
+  the adequacy gate.
+- **Eligibility** is evaluated next: the screen only proceeds for ages 25–64
   who have not ceased. Age outside the range → cease/not-eligible.
 - **Adequacy** gates testing: an inadequate sample is never HPV-classified; it is
-  repeated (three consecutive inadequate samples escalate to colposcopy — see
-  flags).
+  reviewed against prior results before arranging a repeat.
 - **hrHPV primary:** a negative result returns the person to routine recall at
-  the age-appropriate interval; only positive results proceed to cytology.
+  the interval specified by the programme; only positive results proceed to cytology.
 - **Reflex cytology** refines a positive HPV result into normal (12-month
   repeat), low-grade abnormal (routine colposcopy), or high-grade abnormal
   (urgent colposcopy).
 
-`status` is `'complete'` when eligibility, consent, adequacy, and the required
-result fields for the reached branch are all present; otherwise `'incomplete'`.
+The eligibility-only branch needs a known exclusion. Other branches require
+valid eligibility, affirmative consent, symptom status and sample adequacy.
+Pending, outstanding cytology, conflicts and symptomatic records remain
+incomplete. The incomplete flag names the reasons. Compare valid ISO due dates
+against the local calendar day.
+
+This example models the initial screen. It cannot determine surveillance
+intervals or count prior inadequate samples. Check the programme record and
+the [NHS England care pathway](https://www.gov.uk/government/publications/cervical-screening-care-pathway/cervical-screening-care-pathway).
+Age alone does not determine recall. Follow the
+[symptom guidance](https://www.gov.uk/government/publications/cervical-screening-programme-and-colposcopy-management/2-providing-a-quality-colposcopy-clinic#individuals-with-symptoms)
+independently of screening.
 
 ## 5. Flagged issues
 
@@ -149,14 +178,22 @@ Emitted independently of the result class, each with a priority:
   result; a negative screen does not exclude cancer.
 - **Missing consent** (high) — `consentGiven != 'yes'`: a result must not be
   reported without recorded consent.
-- **Inadequate sample** (medium) — `sampleAdequacy == 'inadequate'`: repeat in
-  ~3 months; three consecutive inadequate samples → colposcopy.
+- **Inadequate sample** (medium) — `sampleAdequacy == 'inadequate'`: check history.
+  Where repeat sampling is indicated, wait at least three months.
 - **HPV positive, cytology outstanding** (medium) — `hpvResult == 'positive'`
-  and `cytologyGrade` not yet a graded value: reflex cytology required.
+  and `cytologyGrade` not yet a graded value. Check sample suitability with
+  the laboratory before requesting cytology.
+- **Conflicting results** (high) — review eligibility and laboratory findings.
+- **Positive result awaiting review** (medium) — positive HPV with negative
+  cytology when recall is withheld.
+- **Incomplete** (low) — name outstanding checks and label findings provisional.
 - **Patient overdue** (medium) — `overdue == 'yes'` or `screenDueDate` in the
   past: screening is overdue.
 - **Age outside eligible range** (medium) — `age < 25` or `age > 64`: not within
   the routine 25–64 programme.
+
+When validating saved Svelte drafts, treat absent, null or non-text values
+in required text fields as unanswered. Show the relevant field error.
 
 ## 6. Inputs and outputs
 
