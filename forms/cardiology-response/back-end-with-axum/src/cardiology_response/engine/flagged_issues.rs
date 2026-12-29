@@ -4,7 +4,9 @@
 //! Flags are returned sorted high → medium → low priority.
 
 use super::types::{CardiologyResponse, Flag};
-use super::utils::{has_critical_finding, has_reduced_ejection_fraction, missing_for_conclusion};
+use super::utils::{
+    has_critical_finding, has_reduced_ejection_fraction, missing_advice, missing_for_conclusion,
+};
 
 fn priority_order(priority: &str) -> u8 {
     match priority {
@@ -93,7 +95,8 @@ pub fn detect_flags(r: &CardiologyResponse) -> Vec<Flag> {
     }
 
     // ─── missing-diagnosis ───
-    if r.primary_diagnosis_category.is_empty() && r.diagnosis_narrative.trim().is_empty() {
+    let missing_evidence = missing_for_conclusion(r);
+    if missing_evidence.contains(&"diagnosis") {
         flags.push(Flag {
             flag_id: "F-MISSING-DIAGNOSIS-001".to_string(),
             category: "missing-diagnosis".to_string(),
@@ -105,14 +108,8 @@ pub fn detect_flags(r: &CardiologyResponse) -> Vec<Flag> {
     }
 
     // ─── incomplete-response ───
-    let missing_evidence = missing_for_conclusion(r);
     let mut missing = missing_evidence.clone();
-    if r.management_plan.trim().is_empty() {
-        missing.push("management plan");
-    }
-    if r.recommended_follow_up.trim().is_empty() {
-        missing.push("recommended follow-up");
-    }
+    missing.extend(missing_advice(r));
     if !missing.is_empty() {
         let evidence_missing = !missing_evidence.is_empty();
         flags.push(Flag {

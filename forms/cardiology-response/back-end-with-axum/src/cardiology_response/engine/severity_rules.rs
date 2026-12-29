@@ -14,7 +14,9 @@
 //!   incomplete response.
 
 use super::types::{CardiologyResponse, FiredRule, ResponseClassification, Severity};
-use super::utils::{has_critical_finding, has_reduced_ejection_fraction, missing_for_conclusion};
+use super::utils::{
+    has_critical_finding, has_reduced_ejection_fraction, missing_for_conclusion, valid_lvef,
+};
 
 /// Grade severity, returning the level, the structured-finding category, and
 /// the fired rules.
@@ -83,10 +85,7 @@ pub fn grade_severity(
     }
 
     // Mildly reduced ejection fraction (HFmrEF; 40–49 %) with no other finding.
-    let mildly_reduced_ef = matches!(
-        r.lv_ejection_fraction_percent,
-        Some(ef) if (40.0..50.0).contains(&ef)
-    );
+    let mildly_reduced_ef = valid_lvef(r).is_some_and(|ef| (40.0..50.0).contains(&ef));
 
     if r.ischaemia_or_cad || r.structural_abnormality || r.uncontrolled_hypertension {
         let category = if r.ischaemia_or_cad {
@@ -125,12 +124,12 @@ pub fn grade_severity(
 
     if classification == "inconclusive" {
         fired_rules.push(FiredRule {
-            rule_id: "R-SEVERITY-NONE-02".to_string(),
+            rule_id: "R-SEVERITY-INDETERMINATE-02".to_string(),
             axis: "severity".to_string(),
             category: "inconclusive".to_string(),
             description: "Inconclusive response; condition severity not established.".to_string(),
         });
-        return ("none".to_string(), "indeterminate".to_string(), fired_rules);
+        return (String::new(), "indeterminate".to_string(), fired_rules);
     }
 
     // No finding grades the severity, but the response is incomplete: "none" is not yet known.

@@ -62,7 +62,6 @@ pub fn classify_response(r: &CardiologyResponse) -> (ResponseClassification, Vec
 
     if r.primary_diagnosis_category == "non-cardiac"
         || r.primary_diagnosis_category == "no-abnormality"
-        || r.non_cardiac_cause
     {
         fired_rules.push(FiredRule {
             rule_id: "R-CLASS-NONE-01".to_string(),
