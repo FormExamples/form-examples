@@ -211,6 +211,7 @@ describe('Endocrinology flagged-issue detection', () => {
     d.thyroidAxis.tsh = 2;
     d.adrenalAxis.morningCortisol = 420;
     d.glucoseMetabolism.hba1c = 36;
+    d.glucoseMetabolism.knownDiabetes = 'no';
     Object.assign(d.reproductiveAxis, {
       infertility: 'no',
       libidoChange: 'no',

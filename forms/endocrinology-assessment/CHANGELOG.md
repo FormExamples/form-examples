@@ -26,8 +26,12 @@ file only records changes scoped to the **Endocrinology Assessment** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Require `knownDiabetes` (`yes` or `no`) on the Glucose axis and `sex` when
+  `testosterone` is recorded on the Reproductive axis; treat negative or
+  non-finite laboratory numbers as unrecorded rather than triggering
+  low-threshold alerts; remove dead fallback branches in the grader; and extend
+  `examples/engine-checks.cjs` bringing both HTML and Svelte engine coverage to
+  100.0%.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

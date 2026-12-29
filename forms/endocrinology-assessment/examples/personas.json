@@ -726,9 +726,9 @@
           {
             "axis": "Glucose",
             "status": "",
-            "rationale": "Not graded: HbA1c or fasting glucose not recorded.",
+            "rationale": "Not graded: HbA1c or fasting glucose, known diabetes not recorded.",
             "contributingFindings": [
-              "Not graded: HbA1c or fasting glucose not recorded."
+              "Not graded: HbA1c or fasting glucose, known diabetes not recorded."
             ]
           },
           {

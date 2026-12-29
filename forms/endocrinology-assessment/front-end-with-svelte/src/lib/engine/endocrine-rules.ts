@@ -24,6 +24,10 @@ import { maxStatus } from './utils';
 //   Vitamin D   >=50 sufficient, 25–49 insufficient, <25 deficient (nmol/L)
 //   Ca corrected 2.20 – 2.60 mmol/L
 
+export function validNum(v: unknown): v is number {
+  return typeof v === 'number' && Number.isFinite(v) && v >= 0;
+}
+
 /**
  * Close an axis that has no abnormal finding. It is normal only when its key items
  * are recorded; otherwise it stays ungraded, with a finding that says why.
@@ -52,15 +56,15 @@ export const axisRules: AxisRule[] = [
       const t = d.thyroidAxis;
 
       // One TSH result cannot show overt disease: that needs FT4 (or FT3) as well.
-      if (t.tsh !== null) {
-        const ft4Low = t.ft4 !== null && t.ft4 < 9;
-        const thyroxineHigh = (t.ft4 !== null && t.ft4 > 25) || (t.ft3 !== null && t.ft3 > 6.5);
+      if (validNum(t.tsh)) {
+        const ft4Low = validNum(t.ft4) && t.ft4 < 9;
+        const thyroxineHigh = (validNum(t.ft4) && t.ft4 > 25) || (validNum(t.ft3) && t.ft3 > 6.5);
         if (t.tsh > 10 && ft4Low) {
           findings.push(`TSH ${t.tsh} mIU/L with low FT4 — overt hypothyroidism.`);
           status = maxStatus(status, 'severe');
         } else if (t.tsh > 10) {
           findings.push(
-            t.ft4 === null
+            !validNum(t.ft4)
               ? `TSH ${t.tsh} mIU/L — markedly raised; FT4 is needed to tell overt from subclinical hypothyroidism.`
               : `TSH ${t.tsh} mIU/L with FT4 not low — subclinical hypothyroidism range.`
           );
@@ -77,7 +81,7 @@ export const axisRules: AxisRule[] = [
         }
       }
 
-      if (t.ft4 !== null) {
+      if (validNum(t.ft4)) {
         if (t.ft4 < 9) {
           findings.push(`FT4 ${t.ft4} pmol/L — low.`);
           status = maxStatus(status, 'moderate');
@@ -87,7 +91,7 @@ export const axisRules: AxisRule[] = [
         }
       }
 
-      if (t.ft3 !== null) {
+      if (validNum(t.ft3)) {
         if (t.ft3 < 3.5) {
           findings.push(`FT3 ${t.ft3} pmol/L — low.`);
           status = maxStatus(status, 'moderate');
@@ -118,7 +122,7 @@ export const axisRules: AxisRule[] = [
         findings.push('Coexisting thyroid-related symptoms.');
       }
 
-      return settle(status, findings, { TSH: t.tsh });
+      return settle(status, findings, { TSH: validNum(t.tsh) ? t.tsh : null });
     }
   },
   {
@@ -130,7 +134,7 @@ export const axisRules: AxisRule[] = [
       let status: AxisStatus = '';
       const a = d.adrenalAxis;
 
-      if (a.morningCortisol !== null) {
+      if (validNum(a.morningCortisol)) {
         if (a.morningCortisol < 150) {
           findings.push(
             `Morning cortisol ${a.morningCortisol} nmol/L — adrenal insufficiency suspected.`
@@ -146,7 +150,7 @@ export const axisRules: AxisRule[] = [
           status = maxStatus(status, 'mild');
         }
       }
-      if (a.acth !== null) {
+      if (validNum(a.acth)) {
         if (a.acth > 22) {
           findings.push(
             `ACTH ${a.acth} pmol/L — elevated (suggests primary adrenal failure or ectopic).`
@@ -170,7 +174,9 @@ export const axisRules: AxisRule[] = [
         status = maxStatus(status, 'mild');
       }
 
-      return settle(status, findings, { 'morning cortisol': a.morningCortisol });
+      return settle(status, findings, {
+        'morning cortisol': validNum(a.morningCortisol) ? a.morningCortisol : null
+      });
     }
   },
   {
@@ -182,7 +188,7 @@ export const axisRules: AxisRule[] = [
       let status: AxisStatus = '';
       const g = d.glucoseMetabolism;
 
-      if (g.hba1c !== null) {
+      if (validNum(g.hba1c)) {
         if (g.hba1c >= 75) {
           findings.push(`HbA1c ${g.hba1c} mmol/mol — markedly elevated diabetes range.`);
           status = maxStatus(status, 'severe');
@@ -198,7 +204,7 @@ export const axisRules: AxisRule[] = [
         }
       }
 
-      if (g.fastingGlucose !== null) {
+      if (validNum(g.fastingGlucose)) {
         if (g.fastingGlucose >= 11.1) {
           findings.push(`Fasting glucose ${g.fastingGlucose} mmol/L — markedly elevated.`);
           status = maxStatus(status, 'severe');
@@ -211,7 +217,7 @@ export const axisRules: AxisRule[] = [
         }
       }
 
-      if (g.randomGlucose !== null && g.randomGlucose >= 11.1) {
+      if (validNum(g.randomGlucose) && g.randomGlucose >= 11.1) {
         findings.push(`Random glucose ${g.randomGlucose} mmol/L — diabetes range.`);
         status = maxStatus(status, 'moderate');
       }
@@ -227,7 +233,12 @@ export const axisRules: AxisRule[] = [
       }
 
       return settle(status, findings, {
-        'HbA1c or fasting glucose': g.hba1c ?? g.fastingGlucose
+        'HbA1c or fasting glucose': validNum(g.hba1c)
+          ? g.hba1c
+          : validNum(g.fastingGlucose)
+            ? g.fastingGlucose
+            : null,
+        'known diabetes': g.knownDiabetes
       });
     }
   },
@@ -256,19 +267,19 @@ export const axisRules: AxisRule[] = [
         findings.push('Galactorrhoea reported.');
         status = maxStatus(status, 'moderate');
       }
-      if (r.fsh !== null && r.fsh > 25) {
+      if (validNum(r.fsh) && r.fsh > 25) {
         findings.push(`FSH ${r.fsh} IU/L — suggests primary gonadal failure.`);
         status = maxStatus(status, 'moderate');
       }
-      if (r.lh !== null && r.lh > 25) {
+      if (validNum(r.lh) && r.lh > 25) {
         findings.push(`LH ${r.lh} IU/L — elevated.`);
         status = maxStatus(status, 'mild');
       }
-      if (d.demographics.sex === 'male' && r.testosterone !== null && r.testosterone < 8) {
+      if (d.demographics.sex === 'male' && validNum(r.testosterone) && r.testosterone < 8) {
         findings.push(`Testosterone ${r.testosterone} nmol/L — low (hypogonadism range).`);
         status = maxStatus(status, 'moderate');
       }
-      if (d.demographics.sex === 'female' && r.testosterone !== null && r.testosterone > 2.5) {
+      if (d.demographics.sex === 'female' && validNum(r.testosterone) && r.testosterone > 2.5) {
         findings.push(`Testosterone ${r.testosterone} nmol/L — elevated for female reference.`);
         status = maxStatus(status, 'mild');
       }
@@ -277,6 +288,7 @@ export const axisRules: AxisRule[] = [
         ...(d.demographics.sex === 'male'
           ? {}
           : { 'menstrual irregularity': r.menstrualIrregularity }),
+        ...(validNum(r.testosterone) && !d.demographics.sex ? { sex: d.demographics.sex } : {}),
         infertility: r.infertility,
         'libido change': r.libidoChange,
         galactorrhoea: r.galactorrhoea
@@ -292,7 +304,7 @@ export const axisRules: AxisRule[] = [
       let status: AxisStatus = '';
       const p = d.pituitaryFunction;
 
-      if (p.prolactin !== null) {
+      if (validNum(p.prolactin)) {
         if (p.prolactin > 5000) {
           findings.push(`Prolactin ${p.prolactin} mU/L — macroprolactinoma range.`);
           status = maxStatus(status, 'severe');
@@ -304,11 +316,11 @@ export const axisRules: AxisRule[] = [
           status = maxStatus(status, 'mild');
         }
       }
-      if (p.igf1 !== null && p.igf1 > 50) {
+      if (validNum(p.igf1) && p.igf1 > 50) {
         findings.push(`IGF-1 ${p.igf1} nmol/L — elevated (acromegaly screening).`);
         status = maxStatus(status, 'moderate');
       }
-      if (p.growthHormone !== null && p.growthHormone > 5) {
+      if (validNum(p.growthHormone) && p.growthHormone > 5) {
         findings.push(`GH ${p.growthHormone} ng/mL — elevated.`);
         status = maxStatus(status, 'mild');
       }
@@ -326,7 +338,7 @@ export const axisRules: AxisRule[] = [
       }
 
       return settle(status, findings, {
-        prolactin: p.prolactin,
+        prolactin: validNum(p.prolactin) ? p.prolactin : null,
         'visual disturbance': p.visualDisturbance
       });
     }
@@ -340,7 +352,7 @@ export const axisRules: AxisRule[] = [
       let status: AxisStatus = '';
       const b = d.boneCalcium;
 
-      if (b.calciumCorrected !== null) {
+      if (validNum(b.calciumCorrected)) {
         if (b.calciumCorrected > 3.0 || b.calciumCorrected < 1.9) {
           findings.push(`Corrected calcium ${b.calciumCorrected} mmol/L — markedly out of range.`);
           status = maxStatus(status, 'severe');
@@ -352,7 +364,7 @@ export const axisRules: AxisRule[] = [
           status = maxStatus(status, 'moderate');
         }
       }
-      if (b.pth !== null) {
+      if (validNum(b.pth)) {
         if (b.pth > 6.9) {
           findings.push(`PTH ${b.pth} pmol/L — elevated.`);
           status = maxStatus(status, 'mild');
@@ -361,7 +373,7 @@ export const axisRules: AxisRule[] = [
           status = maxStatus(status, 'mild');
         }
       }
-      if (b.vitaminD !== null) {
+      if (validNum(b.vitaminD)) {
         if (b.vitaminD < 25) {
           findings.push(`Vitamin D ${b.vitaminD} nmol/L — deficient.`);
           status = maxStatus(status, 'moderate');
@@ -379,7 +391,9 @@ export const axisRules: AxisRule[] = [
         status = maxStatus(status, 'mild');
       }
 
-      return settle(status, findings, { 'corrected calcium': b.calciumCorrected });
+      return settle(status, findings, {
+        'corrected calcium': validNum(b.calciumCorrected) ? b.calciumCorrected : null
+      });
     }
   }
 ];

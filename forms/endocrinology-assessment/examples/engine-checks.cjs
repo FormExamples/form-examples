@@ -79,4 +79,24 @@ module.exports = (engine, personas) => {
   check({ medicationsLifestyle: { familyHistoryEndocrine: 'Diabetes' } }, 'low:FAM-001');
   check({ demographics: { bmi: 34.9 } });
   check({ demographics: { bmi: 35 } }, 'medium:DEM-001');
+
+  // Incomplete key items and invalid negative lab values withhold overall normal.
+  for (const [sec, fields] of [
+    ['thyroidAxis', { tsh: -1 }],
+    ['adrenalAxis', { morningCortisol: -1 }],
+    ['glucoseMetabolism', { knownDiabetes: '' }],
+    ['glucoseMetabolism', { hba1c: null, fastingGlucose: null }],
+    ['boneCalcium', { calciumCorrected: -1 }],
+    ['pituitaryFunction', { prolactin: -1 }]
+  ]) {
+    const d = structuredClone(state);
+    Object.assign(d[sec], fields);
+    const g = engine.calculateGrades(d);
+    assert.equal(g.overallStatus, '', `${sec}:${JSON.stringify(fields)}`);
+    assert.ok(engine.detectAdditionalFlags(d).some((f) => f.id === 'FLAG-INCOMPLETE-001'));
+  }
+  const noSexTesto = structuredClone(state);
+  noSexTesto.demographics.sex = '';
+  noSexTesto.reproductiveAxis.testosterone = 5;
+  assert.equal(engine.calculateGrades(noSexTesto).overallStatus, '');
 };

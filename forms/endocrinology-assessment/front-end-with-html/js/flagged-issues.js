@@ -1,4 +1,4 @@
-import { axisRules } from './rules.js';
+import { axisRules, validNum } from './rules.js';
 
 // Flagged-issue detection for the endocrinology assessment.
 //
@@ -23,8 +23,8 @@ function detectAdditionalFlags(data) {
 
   // ─── Thyroid alerts ───────────────────────────────────────
   const t = data.thyroidAxis;
-  const thyroxineHigh = (t.ft4 !== null && t.ft4 > 25) || (t.ft3 !== null && t.ft3 > 6.5);
-  if (t.tsh !== null && t.tsh < 0.1 && thyroxineHigh) {
+  const thyroxineHigh = (validNum(t.ft4) && t.ft4 > 25) || (validNum(t.ft3) && t.ft3 > 6.5);
+  if (validNum(t.tsh) && t.tsh < 0.1 && thyroxineHigh) {
     flags.push({
       id: 'FLAG-THY-001',
       category: 'Thyroid',
@@ -32,11 +32,11 @@ function detectAdditionalFlags(data) {
       priority: 'critical'
     });
   }
-  if (t.tsh !== null && t.tsh > 10) {
+  if (validNum(t.tsh) && t.tsh > 10) {
     let advice = 'measure FT4 before deciding on treatment; one TSH result is not enough.';
-    if (t.ft4 !== null && t.ft4 < 9) {
+    if (validNum(t.ft4) && t.ft4 < 9) {
       advice = 'low FT4 confirms overt hypothyroidism; offer levothyroxine and titrate.';
-    } else if (t.ft4 !== null) {
+    } else if (validNum(t.ft4)) {
       advice =
         'FT4 not low, so subclinical; repeat after 3 months and consider levothyroxine only if TSH is still 10 or higher.';
     }
@@ -58,7 +58,7 @@ function detectAdditionalFlags(data) {
 
   // ─── Adrenal alerts ───────────────────────────────────────
   const a = data.adrenalAxis;
-  if (a.morningCortisol !== null && a.morningCortisol < 150) {
+  if (validNum(a.morningCortisol) && a.morningCortisol < 150) {
     flags.push({
       id: 'FLAG-ADR-001',
       category: 'Adrenal',
@@ -66,7 +66,7 @@ function detectAdditionalFlags(data) {
       priority: 'critical'
     });
   }
-  if (a.morningCortisol !== null && a.morningCortisol >= 150 && a.morningCortisol <= 300) {
+  if (validNum(a.morningCortisol) && a.morningCortisol >= 150 && a.morningCortisol <= 300) {
     flags.push({
       id: 'FLAG-ADR-004',
       category: 'Adrenal',
@@ -147,14 +147,14 @@ function detectAdditionalFlags(data) {
 
   // ─── Bone & calcium alerts ────────────────────────────────
   const b = data.boneCalcium;
-  if (b.calciumCorrected !== null && b.calciumCorrected > 3.0) {
+  if (validNum(b.calciumCorrected) && b.calciumCorrected > 3.0) {
     flags.push({
       id: 'FLAG-BON-001',
       category: 'Bone & Calcium',
       message: `Corrected calcium ${b.calciumCorrected} mmol/L — severe hypercalcaemia; admit for IV fluids.`,
       priority: 'critical'
     });
-  } else if (b.calciumCorrected !== null && b.calciumCorrected > 2.6) {
+  } else if (validNum(b.calciumCorrected) && b.calciumCorrected > 2.6) {
     flags.push({
       id: 'FLAG-BON-002',
       category: 'Bone & Calcium',
@@ -162,7 +162,7 @@ function detectAdditionalFlags(data) {
       priority: 'high'
     });
   }
-  if (b.calciumCorrected !== null && b.calciumCorrected < 1.9) {
+  if (validNum(b.calciumCorrected) && b.calciumCorrected < 1.9) {
     flags.push({
       id: 'FLAG-BON-003',
       category: 'Bone & Calcium',
@@ -178,7 +178,7 @@ function detectAdditionalFlags(data) {
       priority: 'high'
     });
   }
-  if (b.vitaminD !== null && b.vitaminD < 25) {
+  if (validNum(b.vitaminD) && b.vitaminD < 25) {
     flags.push({
       id: 'FLAG-BON-005',
       category: 'Bone & Calcium',

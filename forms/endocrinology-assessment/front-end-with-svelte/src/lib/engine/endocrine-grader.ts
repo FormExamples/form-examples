@@ -16,36 +16,25 @@ export function calculateGrades(data: AssessmentData): GradingResult {
   let overall: AxisStatus = '';
 
   for (const rule of axisRules) {
-    try {
-      const { status, findings } = rule.evaluate(data);
-      const rationale =
-        findings.length === 0
-          ? status === 'normal'
-            ? 'Indices within reference range.'
-            : status === ''
-              ? 'No data provided.'
-              : 'Status derived from clinical features.'
-          : findings.join(' ');
+    const { status, findings } = rule.evaluate(data);
+    const rationale =
+      findings.length === 0 ? 'Indices within reference range.' : findings.join(' ');
 
-      axisGrades.push({
-        axis: rule.axis,
-        status,
-        rationale,
-        contributingFindings: findings
+    axisGrades.push({
+      axis: rule.axis,
+      status,
+      rationale,
+      contributingFindings: findings
+    });
+
+    if (status !== '') {
+      overall = maxStatus(overall, status);
+      firedRules.push({
+        id: rule.id,
+        category: rule.axis,
+        description: rule.description,
+        status
       });
-
-      if (status !== '') {
-        overall = maxStatus(overall, status);
-        firedRules.push({
-          id: rule.id,
-          category: rule.axis,
-          description: rule.description,
-          status
-        });
-      }
-    } catch (e) {
-      // Rule evaluation failed - log for debugging but continue grading.
-      console.warn(`Axis rule ${rule.id} evaluation failed:`, e);
     }
   }
 

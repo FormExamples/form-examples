@@ -40,7 +40,7 @@ Thyroid symptoms raise subclinical to mild.
 
 **Adrenal.** Morning cortisol follows NICE NG243, *Adrenal insufficiency: identification and management*, for people aged 16 and over: below 150 nmol/L is suspected adrenal insufficiency (severe, `FLAG-ADR-001`: refer to endocrinology); 150 to 300 is uncertain (subclinical, `FLAG-ADR-004`: consider repeating the test, and seek advice if it stays there); above 300 makes it very unlikely.
 
-**Unanswered items** ([`/spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)). An abnormal finding grades its axis at once. An axis is `normal` only when its key items are recorded: thyroid TSH; adrenal morning cortisol; glucose HbA1c or fasting glucose; reproductive infertility, libido change, galactorrhoea, and (unless the patient is male) menstrual irregularity; pituitary prolactin and visual disturbance; bone corrected calcium. Otherwise the axis is `''` ("Not assessed"). The key items are this form's choice.
+**Unanswered items** ([`/spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)). An abnormal finding grades its axis at once. An axis is `normal` only when its key items are recorded and valid (negative or non-finite laboratory values are treated as unrecorded): thyroid TSH; adrenal morning cortisol; glucose HbA1c or fasting glucose, plus `knownDiabetes` (`yes` or `no`); reproductive infertility, libido change, galactorrhoea, (unless the patient is male) menstrual irregularity, and `sex` when `testosterone` is recorded; pituitary prolactin and visual disturbance; bone corrected calcium. Otherwise the axis is `''` ("Not assessed"). The key items are this form's choice.
 
 `overallStatus` is the most severe axis. While any of the six axes is not graded, an overall `normal` is withheld (`''`, shown as "Incomplete") and any other status is shown with `provisional: true`. `FLAG-INCOMPLETE-001` (medium) names the axes.
 
@@ -61,8 +61,8 @@ Required artefacts and their current status:
 | `fhir` | generated |
 | `protobuf` | generated |
 | `openapi` | generated |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
-| `front-end-with-svelte` | SvelteKit (wizard + dashboard) — not implemented |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
+| `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 | `back-end-with-axum-setup` | generated scaffold script |
 
