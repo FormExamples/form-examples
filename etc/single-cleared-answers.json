@@ -323,5 +323,82 @@
       "flag": "F-INCOMPLETE-REPORT-001",
       "required": {"$": ["procedure", "extentExamined", "findingsNarrative", "complication", "impression"]}
     }
+  ],
+  "cardiac-stress-test-result": [
+    {
+      "persona": "normal-negative-treadmill-low-risk-duke",
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "duke-low-risk", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["testType", "protocol", "impression"]}
+    },
+    {
+      "persona": "only-heart-rate-percent-recorded",
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "duke-low-risk", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["percentPredictedHeartRate"]}
+    },
+    {
+      "persona": "only-mets-recorded",
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "duke-low-risk", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["metsAchieved"]}
+    },
+    {
+      "persona": "normal-negative-treadmill-low-risk-duke",
+      "set": {"$": {"percentPredictedHeartRate": null, "metsAchieved": null, "bloodPressureResponse": ""}},
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "duke-low-risk", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["maximumHeartRateBpm"]}
+    },
+    {
+      "persona": "normal-negative-treadmill-low-risk-duke",
+      "set": {"$": {"maximumHeartRateBpm": null, "percentPredictedHeartRate": null, "metsAchieved": null}},
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "duke-low-risk", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["bloodPressureResponse"]}
+    }
+  ],
+  "cardiology-assessment": [
+    {
+      "persona": "low-stable-angina",
+      "before": {"overallRisk": "low", "complete": true, "provisional": false},
+      "after": {"overallRisk": "", "complete": false, "provisional": false},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "demographics": ["dateOfBirth"],
+        "chestPainAngina": ["chestPain", "ccsClass", "anginaFrequency", "anginaDuration", "unstableAngina"],
+        "heartFailureSymptoms": ["dyspnoea", "orthopnoea", "pnd", "peripheralOedema"],
+        "cardiacHistory": ["previousMI", "pci", "cabg", "valvularDisease", "cardiomyopathy", "pericarditis"],
+        "arrhythmiaConduction": ["atrialFibrillation", "otherArrhythmia", "pacemaker", "syncope"],
+        "riskFactors": ["hypertension", "diabetes", "obesity"],
+        "diagnosticResults": ["ecgNormal", "echoPerformed", "stressTestPerformed"],
+        "socialFunctional": ["exerciseTolerance", "smoking", "alcohol"]
+      }
+    },
+    {
+      "persona": "low-stable-angina",
+      "set": {"heartFailureSymptoms": {"dyspnoea": "yes", "nyhaClass": "1"}, "riskFactors": {"hypertension": "yes", "hypertensionControlled": "yes"}, "diagnosticResults": {"echoPerformed": "yes", "echoLVEF": 60, "stressTestPerformed": "yes", "stressTestResult": "normal"}},
+      "before": {"overallRisk": "low", "complete": true, "provisional": false},
+      "after": {"overallRisk": "", "complete": false, "provisional": false},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "heartFailureSymptoms": ["nyhaClass"],
+        "riskFactors": ["hypertensionControlled"],
+        "diagnosticResults": ["echoLVEF", "stressTestResult"]
+      }
+    },
+    {
+      "persona": "low-stable-angina",
+      "set": {"demographics": {"weight": 62, "height": 165, "bmi": 22.8}, "riskFactors": {"obesity": ""}},
+      "before": {"overallRisk": "low", "complete": true, "provisional": false},
+      "after": {"overallRisk": "", "complete": false, "provisional": false},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {"demographics": ["weight", "height"]}
+    }
   ]
 }

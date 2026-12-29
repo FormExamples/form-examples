@@ -1082,13 +1082,13 @@
     },
     "inconclusive-submaximal-test": {
       "summary": "Cardiac Stress Test Report Graded 9/3/2026, 12:00:00 PM RESULT CLASSIFICATION Inconclusive Recommended Four-axis interpretation grade Axis Grade Axis A — Result",
-      "report": "kXRlSJ1qzVzZJqmzQLEpBRVzZWldgEHS-PYIJTP2ryM",
-      "oracle": "UbIXgj3BSy5AO7RBXCDntjkZuE1xnEH04K1mHpQcLm0"
+      "report": "M1_JEgrnL7RaYvopSOPgy9fp2Mq6LIM6aJ3u7Txx784",
+      "oracle": "af5RPu8oqicJL1BMRkBmz4mDqfb5SS2FrJJN-mWva4c"
     },
     "terminated-early-no-impression-inconclusive": {
       "summary": "Cardiac Stress Test Report Graded 9/3/2026, 12:00:00 PM RESULT CLASSIFICATION Abnormal Recommended Report incomplete. Not recorded: test outcome (positive, nega",
       "report": "TU_SWsaj2iVlKLoD1Mf62iOurSMTPDqQ5VtnbHxrNjE",
-      "oracle": "dbRnbIGQlt-UfIphQLDYQA_43itMQthZSzCTgMTFxE4"
+      "oracle": "ITdhgqwcMWxg7zxSvR6nxyl2-M_-Nne4dklNFbQGhUU"
     },
     "positive-ecg-missing-duke-score": {
       "summary": "Cardiac Stress Test Report Graded 9/3/2026, 12:00:00 PM RESULT CLASSIFICATION Abnormal Incomplete Report incomplete. Not recorded: finding that made the test po",
@@ -1204,8 +1204,8 @@
     },
     "critical-acs": {
       "summary": "Cardiology Assessment Report Generated 9/3/2026, 12:00:00 PM Overall risk Critical Risk Classification CCS Angina Class CCS IV - Angina at rest NYHA Heart Failu",
-      "report": "XVmOwSlgPfjcGNL7XDgwtyaUXhHU2K6fvd-Z8Yg2ja0",
-      "oracle": "Xo_Vx3_ilG0JBnsY_1Yqtm2xBpxCx9RsD2Mvwww-8e4"
+      "report": "meXSHY-dRO9bpeb7gLzru1dos4okdX_7-_a1PYI-ugc",
+      "oracle": "UnHW6oNYnh00veZNgIQrM9T04cvzNeIEQ8SJ7W1cBJY"
     },
     "worked-case-nyha-iii": {
       "summary": "Cardiology Assessment Report Generated 9/3/2026, 12:00:00 PM Overall risk High Risk Classification CCS Angina Class Not classified NYHA Heart Failure Class NYHA",

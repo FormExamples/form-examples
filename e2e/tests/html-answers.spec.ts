@@ -5,6 +5,64 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['cardiac-stress-test-result', 'cardiology-assessment']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const stress = slug === 'cardiac-stress-test-result';
+      const name = stress ? 'normal-negative-treadmill-low-risk-duke' : 'low-stable-angina';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      if (!stress) {
+        Object.assign(state.demographics, { givenName: 'Test', familyName: 'Patient', height: 165, weight: 62, bmi: 42 });
+        state.socialFunctional.estimatedMETs = 1;
+      }
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      if (stress) {
+        const result = report.locator('.risk-banner-value').first();
+        await submit.click();
+        await expect(result).toHaveText('Normal');
+        await page.fill('#percentPredictedHeartRate', '84');
+        await expect(page.locator('[data-conditional-alert="submaximal-alert"]')).toBeVisible();
+        await submit.click();
+        await expect(result).toHaveText('Inconclusive');
+        await page.fill('#percentPredictedHeartRate', '85');
+        await page.fill('#protocol', '');
+        await submit.click();
+        await expect(result).toHaveText('Incomplete');
+        await page.check('#testPositive');
+        await page.check('#ischaemicStChanges');
+        await submit.click();
+        await expect(result).toHaveText('Critical');
+        await expect(report).toContainText('Conflicting test outcomes');
+        await expect(report).toContainText('Critical alert');
+      } else {
+        const risk = report.locator('.risk-badge');
+        await expect(page.locator('#bmi-readout')).toContainText('22.8');
+        await expect(page.locator('#mets-readout')).toContainText('7 METs');
+        await submit.click();
+        await expect(risk).toHaveText('Low Risk');
+        await page.selectOption('#socialFunctional-exerciseTolerance', '');
+        await submit.click();
+        await expect(risk).toHaveText('Incomplete');
+        await expect(report).toContainText('exercise tolerance');
+        await page.selectOption('#socialFunctional-exerciseTolerance', 'unable');
+        await submit.click();
+        await expect(risk).toHaveText('High Risk');
+        await expect(report).toContainText('Poor functional capacity');
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['blood-test-result', 'bronchoscopy-test-result']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' revises normal results after a missing answer or complication', async ({ page }) => {

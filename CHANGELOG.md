@@ -18,6 +18,10 @@ for them.
 
 ### Fixed
 
+- Recalculate cardiology BMI and MET estimates from current answers and
+  preserve raised findings on incomplete assessments. Check stress test
+  details, submaximal exercise and conflicting conclusions before reporting
+  a normal result.
 - Withhold normal blood and bronchoscopy results when essential evidence
   is missing or specimen or procedure quality is in doubt. Preserve raised
   findings, including bleeding recorded as a procedural complication.
@@ -59,7 +63,7 @@ for them.
 
 ### Added
 
-- Check 275 individual missing answers in sixteen forms on both stacks and
+- Check 317 individual missing answers in eighteen forms on both stacks and
   include Node command headers in the generated tool reference.
 - Check report invalidation in the HTML browser suite and assert flag IDs
   and priorities in both engines for five assessments.

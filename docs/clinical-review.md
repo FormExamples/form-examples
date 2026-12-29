@@ -39,8 +39,11 @@ record the decision in that form's spec.
 - **GRACE**: the strategy text does not cover STEMI.
 - **CHA2DS2-VASc**: a woman scoring 2 follows NICE (offer anticoagulation). ESC 2020 says consider.
 - **HAS-BLED**: the alcohol and TTR cut-offs were not checked at source.
-- **Heart failure and cardiology forms**: the overall risk is the form's own rule.
-- **`cardiac-stress-test-result`**: a positive test with no recorded finding is graded by its Duke score, by the form's own rule: low risk is minor (cardiology follow-up within 6 weeks), and intermediate risk is moderate (further imaging within 2 weeks). Are these right? A negative test with an intermediate-risk Duke score is still "normal" with no follow-up.
+- **Heart failure and cardiology forms** use example risk rules. Review
+  [cardiology](../forms/cardiology-assessment/spec/index.md) handling of
+  conflicting heart attack history, exercise tolerance and positive
+  diagnostic findings when the procedure answer is missing.
+- **`cardiac-stress-test-result`**: a positive test with no recorded finding is graded by its Duke score, by the form's own rule: low risk is minor (cardiology follow-up within 6 weeks), and intermediate risk is moderate (further imaging within 2 weeks). Are these right? A negative test with an intermediate-risk Duke score can still be graded normal. Review the [example treadmill rule](../forms/cardiac-stress-test-result/spec/index.md) for a negative test below 85% of predicted maximum heart rate, including how to account for medication and effort.
 - **Cardiology request**: palpitations alone raise nothing.
 
 ## Before surgery and travel
