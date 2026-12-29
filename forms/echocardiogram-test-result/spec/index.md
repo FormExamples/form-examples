@@ -46,13 +46,16 @@ rule is the same in every `-test-result` form, and follows [incomplete
 assessments](../../../spec/incomplete-assessment/index.md). In this form, a
 normal result rests on:
 
-- study quality
-- left-ventricular function
-- all four valve grades
+- echo type (a recognized modality)
+- study quality (`good`, `adequate`, `limited`, or `poor`)
+- left-ventricular function (`lvFunction` or a valid `lvEjectionFractionPercent` in `0`–`100`)
+- valid numeric measurements when supplied (`lvEjectionFractionPercent` `0`–`100`, `lvInternalDiameterDiastoleMm` `0`–`200`, `pulmonaryArterySystolicPressureMmhg` `0`–`200`)
+- all four valve grades (`aorticStenosis`, `aorticRegurgitation`, `mitralStenosis`, `mitralRegurgitation`)
+- `normalStudy` ticked, or an abnormal finding or quality limitation recorded
 - findings narrative
 - impression
 
-While any of these is missing:
+While any of these is missing or invalid:
 
 - a normal classification, a severity of none, its reporting category, routine
   follow-up (urgency, timeframe and action) and the recommendation are
@@ -62,9 +65,19 @@ While any of these is missing:
 - the flag `F-INCOMPLETE-REPORT-001` (medium) names the missing items.
 
 Clinical history, comparison with earlier results and similar context lower the
-completeness score, but do not hold back the result. Inconclusive is a recorded
-outcome, not a synonym for blank: a limited study with no impression is
-inconclusive only when no abnormality is recorded.
+completeness score, but do not hold back the result.
+
+### Precedence and inconclusive studies
+
+- Raised critical and abnormal findings take precedence over `studyQuality === 'poor'`
+  or `studyQuality === 'limited'` (while keeping `F-LIMITED-QUALITY-001`) and
+  over a competing `normalStudy` tick.
+- When no abnormal or critical finding is recorded, `studyQuality === 'poor'`,
+  or `studyQuality === 'limited'` with no impression, classifies the study as
+  `inconclusive` with `abnormalitySeverity` withheld (`''`) and
+  `reportingCategory` set to `'indeterminate'`.
+- The rendered report and PDF list "Normal study" among structured findings
+  only when `resultClassification === 'normal'`.
 
 `F-UNEXPECTED-FINDING-001` checked only severe valve disease, vegetation, and intracardiac thrombus — not a pericardial effusion or severe LV impairment, both otherwise-critical structured findings. Fixed by widening the flag's condition to add both, in both `js/flags.js` and `src/lib/engine/flagged-issues.ts`. Fixed 2026-09-06; previously verified and documented (not silently patched) in `examples/personas.json`.
 
@@ -84,8 +97,8 @@ Required artefacts and their current status:
 | `xml` | generated |
 | `fhir` | generated |
 | `protobuf` | generated |
-| `openapi` | generated — not implemented |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
+| `openapi` | generated |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
 | `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 

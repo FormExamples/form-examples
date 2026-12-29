@@ -35,16 +35,6 @@ export function classifyResult(r: EchocardiogramResult): {
     return { resultClassification: 'critical', firedRules };
   }
 
-  if (r.studyQuality === 'poor') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-01',
-      axis: 'classification',
-      category: 'poor-quality',
-      description: 'Study quality was poor; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
-  }
-
   if (hasAnyAbnormalFinding(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-01',
@@ -55,7 +45,17 @@ export function classifyResult(r: EchocardiogramResult): {
     return { resultClassification: 'abnormal', firedRules };
   }
 
-  if (r.studyQuality === 'limited' && r.impression.trim() === '') {
+  if (r.studyQuality === 'poor') {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCONCLUSIVE-01',
+      axis: 'classification',
+      category: 'poor-quality',
+      description: 'Study quality was poor; classified as inconclusive.'
+    });
+    return { resultClassification: 'inconclusive', firedRules };
+  }
+
+  if (r.studyQuality === 'limited' && !r.impression?.trim()) {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-02',
       axis: 'classification',

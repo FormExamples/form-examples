@@ -57,7 +57,7 @@
     if (data.pericardialEffusion) list.push('Pericardial effusion');
     if (data.vegetation) list.push('Vegetation (suspected endocarditis)');
     if (data.intracardiacThrombus) list.push('Intracardiac thrombus');
-    if (data.normalStudy) list.push('Normal study');
+    if (data.normalStudy && result?.resultClassification === 'normal') list.push('Normal study');
     return list;
   }
 </script>

@@ -1,4 +1,14 @@
 import type { EchocardiogramResult, FiredRule } from './types';
+import {
+  ECHO_TYPES,
+  LV_FUNCTIONS,
+  STUDY_QUALITIES,
+  VALVE_GRADES,
+  hasAnyAbnormalFinding,
+  validLvef,
+  validMm,
+  valveGrades
+} from './utils';
 
 /** A mandatory report section, used to compute Axis C completeness. */
 interface SectionCheck {
@@ -18,41 +28,37 @@ const sections: SectionCheck[] = [
     ruleId: 'R-COMP-HISTORY-01',
     category: 'history',
     label: 'clinical history',
-    present: (r) => r.clinicalHistory.trim() !== ''
+    present: (r) => !!r.clinicalHistory?.trim()
   },
   {
     ruleId: 'R-COMP-LV-FUNCTION-01',
     category: 'lv-function',
     label: 'left-ventricular function',
-    present: (r) => r.lvFunction !== '' || r.lvEjectionFractionPercent !== null
+    present: (r) => LV_FUNCTIONS.includes(r.lvFunction) || validLvef(r.lvEjectionFractionPercent)
   },
   {
     ruleId: 'R-COMP-VALVES-01',
     category: 'valves',
     label: 'valve assessment',
-    present: (r) =>
-      r.aorticStenosis !== '' ||
-      r.aorticRegurgitation !== '' ||
-      r.mitralStenosis !== '' ||
-      r.mitralRegurgitation !== ''
+    present: (r) => valveGrades(r).some((g) => VALVE_GRADES.includes(g))
   },
   {
     ruleId: 'R-COMP-PULMONARY-01',
     category: 'pulmonary-pressure',
     label: 'pulmonary artery systolic pressure',
-    present: (r) => r.pulmonaryArterySystolicPressureMmhg !== null
+    present: (r) => validMm(r.pulmonaryArterySystolicPressureMmhg)
   },
   {
     ruleId: 'R-COMP-FINDINGS-01',
     category: 'findings',
     label: 'findings narrative',
-    present: (r) => r.findingsNarrative.trim() !== ''
+    present: (r) => !!r.findingsNarrative?.trim()
   },
   {
     ruleId: 'R-COMP-IMPRESSION-01',
     category: 'impression',
     label: 'impression',
-    present: (r) => r.impression.trim() !== ''
+    present: (r) => !!r.impression?.trim()
   }
 ];
 
@@ -92,28 +98,44 @@ export function gradeCompleteness(r: EchocardiogramResult): {
  */
 const conclusionItems: { label: string; recorded: (r: EchocardiogramResult) => boolean }[] = [
   {
+    label: 'echo type',
+    recorded: (r) => ECHO_TYPES.includes(r.echoType)
+  },
+  {
     label: 'study quality',
-    recorded: (r) => r.studyQuality !== ''
+    recorded: (r) => STUDY_QUALITIES.includes(r.studyQuality)
   },
   {
     label: 'left-ventricular function',
-    recorded: (r) => r.lvFunction !== '' || r.lvEjectionFractionPercent !== null
+    recorded: (r) => LV_FUNCTIONS.includes(r.lvFunction) || validLvef(r.lvEjectionFractionPercent)
+  },
+  {
+    label: 'valid measurements',
+    recorded: (r) =>
+      (r.lvEjectionFractionPercent == null || validLvef(r.lvEjectionFractionPercent)) &&
+      (r.lvInternalDiameterDiastoleMm == null || validMm(r.lvInternalDiameterDiastoleMm)) &&
+      (r.pulmonaryArterySystolicPressureMmhg == null ||
+        validMm(r.pulmonaryArterySystolicPressureMmhg))
   },
   {
     label: 'all four valve grades',
+    recorded: (r) => valveGrades(r).every((g) => VALVE_GRADES.includes(g))
+  },
+  {
+    label: 'normal study or an abnormal finding',
     recorded: (r) =>
-      r.aorticStenosis !== '' &&
-      r.aorticRegurgitation !== '' &&
-      r.mitralStenosis !== '' &&
-      r.mitralRegurgitation !== ''
+      r.normalStudy === true ||
+      hasAnyAbnormalFinding(r) ||
+      r.studyQuality === 'poor' ||
+      (r.studyQuality === 'limited' && !r.impression?.trim())
   },
   {
     label: 'findings narrative',
-    recorded: (r) => r.findingsNarrative.trim() !== ''
+    recorded: (r) => !!r.findingsNarrative?.trim()
   },
   {
     label: 'impression',
-    recorded: (r) => r.impression.trim() !== ''
+    recorded: (r) => !!r.impression?.trim()
   }
 ];
 

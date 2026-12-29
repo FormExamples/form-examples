@@ -12,6 +12,30 @@ import type {
 // Structured-findings predicates
 // ──────────────────────────────────────────────
 
+export const ECHO_TYPES = [
+  'transthoracic-tte',
+  'transoesophageal-toe',
+  'stress-echo',
+  'contrast-echo',
+  'other'
+];
+export const STUDY_QUALITIES = ['good', 'adequate', 'limited', 'poor'];
+export const LV_FUNCTIONS = [
+  'normal',
+  'mildly-impaired',
+  'moderately-impaired',
+  'severely-impaired'
+];
+export const VALVE_GRADES = ['none', 'mild', 'moderate', 'severe'];
+
+export function validLvef(n: unknown): n is number {
+  return typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 100;
+}
+
+export function validMm(n: unknown): n is number {
+  return typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 200;
+}
+
 /** All four valve grades, for convenience iteration. */
 export function valveGrades(r: EchocardiogramResult): ValveGrade[] {
   return [r.aorticStenosis, r.aorticRegurgitation, r.mitralStenosis, r.mitralRegurgitation];
@@ -36,7 +60,7 @@ export function hasAnyValveDisease(r: EchocardiogramResult): boolean {
 export function hasSevereLvImpairment(r: EchocardiogramResult): boolean {
   return (
     r.lvFunction === 'severely-impaired' ||
-    (r.lvEjectionFractionPercent !== null && r.lvEjectionFractionPercent < 30)
+    (validLvef(r.lvEjectionFractionPercent) && r.lvEjectionFractionPercent < 30)
   );
 }
 
@@ -46,7 +70,7 @@ export function hasAnyLvImpairment(r: EchocardiogramResult): boolean {
     r.lvFunction === 'mildly-impaired' ||
     r.lvFunction === 'moderately-impaired' ||
     r.lvFunction === 'severely-impaired' ||
-    (r.lvEjectionFractionPercent !== null && r.lvEjectionFractionPercent < 50)
+    (validLvef(r.lvEjectionFractionPercent) && r.lvEjectionFractionPercent < 50)
   );
 }
 

@@ -27,8 +27,17 @@ file only records changes scoped to the **Echocardiogram Test Result** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Require recognized `echoType`, `studyQuality`, LV assessment (`lvFunction`
+  or valid `lvEjectionFractionPercent` `0`–`100`), valid numeric bounds for
+  optional `LVIDd` and `PASP` (`0`–`200`), all four valve grades, explicit
+  `normalStudy` (or an abnormal finding / quality limitation),
+  `findingsNarrative`, and `impression` before returning a normal result; let
+  raised abnormal findings take precedence over `studyQuality === 'poor'`;
+  withhold `abnormalitySeverity` on inconclusive studies; hide "Normal study"
+  in report/PDF finding lists unless `resultClassification === 'normal'`;
+  regenerate persona FHIR bundles and dashboard samples; and add
+  `examples/engine-checks.cjs` bringing both HTML and Svelte engine coverage
+  to 100.0%.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

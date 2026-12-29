@@ -23,6 +23,19 @@
 // Structured-findings predicates (mirror `utils.ts`)
 // ----------------------------------------------------------------------
 
+const ECHO_TYPES = ['transthoracic-tte', 'transoesophageal-toe', 'stress-echo', 'contrast-echo', 'other'];
+const STUDY_QUALITIES = ['good', 'adequate', 'limited', 'poor'];
+const LV_FUNCTIONS = ['normal', 'mildly-impaired', 'moderately-impaired', 'severely-impaired'];
+const VALVE_GRADES = ['none', 'mild', 'moderate', 'severe'];
+
+function validLvef(n) {
+  return typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 100;
+}
+
+function validMm(n) {
+  return typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 200;
+}
+
 /**
  * All four valve grades, for convenience iteration.
  * @param {EchocardiogramResult} r
@@ -68,7 +81,7 @@ function hasAnyValveDisease(r) {
 function hasSevereLvImpairment(r) {
   return (
     r.lvFunction === 'severely-impaired' ||
-    (r.lvEjectionFractionPercent !== null && r.lvEjectionFractionPercent < 30)
+    (validLvef(r.lvEjectionFractionPercent) && r.lvEjectionFractionPercent < 30)
   );
 }
 
@@ -82,7 +95,7 @@ function hasAnyLvImpairment(r) {
     r.lvFunction === 'mildly-impaired' ||
     r.lvFunction === 'moderately-impaired' ||
     r.lvFunction === 'severely-impaired' ||
-    (r.lvEjectionFractionPercent !== null && r.lvEjectionFractionPercent < 50)
+    (validLvef(r.lvEjectionFractionPercent) && r.lvEjectionFractionPercent < 50)
   );
 }
 
@@ -159,16 +172,6 @@ function classifyResult(r) {
     return { resultClassification: 'critical', firedRules };
   }
 
-  if (r.studyQuality === 'poor') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-01',
-      axis: 'classification',
-      category: 'poor-quality',
-      description: 'Study quality was poor; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
-  }
-
   if (hasAnyAbnormalFinding(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-01',
@@ -179,7 +182,17 @@ function classifyResult(r) {
     return { resultClassification: 'abnormal', firedRules };
   }
 
-  if (r.studyQuality === 'limited' && r.impression.trim() === '') {
+  if (r.studyQuality === 'poor') {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCONCLUSIVE-01',
+      axis: 'classification',
+      category: 'poor-quality',
+      description: 'Study quality was poor; classified as inconclusive.'
+    });
+    return { resultClassification: 'inconclusive', firedRules };
+  }
+
+  if (r.studyQuality === 'limited' && !r.impression?.trim()) {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-02',
       axis: 'classification',
@@ -297,7 +310,7 @@ function gradeSeverity(r, classification) {
       category: 'inconclusive',
       description: 'Inconclusive study; abnormality severity not established.'
     });
-    return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+    return { abnormalitySeverity: '', reportingCategory: 'indeterminate', firedRules };
   }
 
   // No finding grades the severity, but the report is incomplete: "none" is not yet known.
@@ -342,41 +355,37 @@ const completenessSections = [
     ruleId: 'R-COMP-HISTORY-01',
     category: 'history',
     label: 'clinical history',
-    present: (r) => r.clinicalHistory.trim() !== ''
+    present: (r) => !!r.clinicalHistory?.trim()
   },
   {
     ruleId: 'R-COMP-LV-FUNCTION-01',
     category: 'lv-function',
     label: 'left-ventricular function',
-    present: (r) => r.lvFunction !== '' || r.lvEjectionFractionPercent !== null
+    present: (r) => LV_FUNCTIONS.includes(r.lvFunction) || validLvef(r.lvEjectionFractionPercent)
   },
   {
     ruleId: 'R-COMP-VALVES-01',
     category: 'valves',
     label: 'valve assessment',
-    present: (r) =>
-      r.aorticStenosis !== '' ||
-      r.aorticRegurgitation !== '' ||
-      r.mitralStenosis !== '' ||
-      r.mitralRegurgitation !== ''
+    present: (r) => valveGrades(r).some((g) => VALVE_GRADES.includes(g))
   },
   {
     ruleId: 'R-COMP-PULMONARY-01',
     category: 'pulmonary-pressure',
     label: 'pulmonary artery systolic pressure',
-    present: (r) => r.pulmonaryArterySystolicPressureMmhg !== null
+    present: (r) => validMm(r.pulmonaryArterySystolicPressureMmhg)
   },
   {
     ruleId: 'R-COMP-FINDINGS-01',
     category: 'findings',
     label: 'findings narrative',
-    present: (r) => r.findingsNarrative.trim() !== ''
+    present: (r) => !!r.findingsNarrative?.trim()
   },
   {
     ruleId: 'R-COMP-IMPRESSION-01',
     category: 'impression',
     label: 'impression',
-    present: (r) => r.impression.trim() !== ''
+    present: (r) => !!r.impression?.trim()
   }
 ];
 
@@ -549,24 +558,43 @@ function gradeFollowUp(r, classification, severity) {
  */
 const conclusionItems = [
   {
+    label: 'echo type',
+    recorded: (r) => ECHO_TYPES.includes(r.echoType)
+  },
+  {
     label: 'study quality',
-    recorded: (r) => r.studyQuality !== ''
+    recorded: (r) => STUDY_QUALITIES.includes(r.studyQuality)
   },
   {
     label: 'left-ventricular function',
-    recorded: (r) => r.lvFunction !== '' || r.lvEjectionFractionPercent !== null
+    recorded: (r) => LV_FUNCTIONS.includes(r.lvFunction) || validLvef(r.lvEjectionFractionPercent)
+  },
+  {
+    label: 'valid measurements',
+    recorded: (r) =>
+      (r.lvEjectionFractionPercent == null || validLvef(r.lvEjectionFractionPercent)) &&
+      (r.lvInternalDiameterDiastoleMm == null || validMm(r.lvInternalDiameterDiastoleMm)) &&
+      (r.pulmonaryArterySystolicPressureMmhg == null || validMm(r.pulmonaryArterySystolicPressureMmhg))
   },
   {
     label: 'all four valve grades',
-    recorded: (r) => r.aorticStenosis !== '' && r.aorticRegurgitation !== '' && r.mitralStenosis !== '' && r.mitralRegurgitation !== ''
+    recorded: (r) => valveGrades(r).every((g) => VALVE_GRADES.includes(g))
+  },
+  {
+    label: 'normal study or an abnormal finding',
+    recorded: (r) =>
+      r.normalStudy === true ||
+      hasAnyAbnormalFinding(r) ||
+      r.studyQuality === 'poor' ||
+      (r.studyQuality === 'limited' && !r.impression?.trim())
   },
   {
     label: 'findings narrative',
-    recorded: (r) => r.findingsNarrative.trim() !== ''
+    recorded: (r) => !!r.findingsNarrative?.trim()
   },
   {
     label: 'impression',
-    recorded: (r) => r.impression.trim() !== ''
+    recorded: (r) => !!r.impression?.trim()
   }
 ];
 
@@ -578,4 +606,4 @@ function missingForConclusion(r) {
   return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
 }
 
-export { valveGrades, hasSevereValveDisease, hasModerateValveDisease, hasAnyValveDisease, hasSevereLvImpairment, hasAnyLvImpairment, hasCriticalFinding, hasAnyAbnormalFinding, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };
+export { validLvef, validMm, valveGrades, hasSevereValveDisease, hasModerateValveDisease, hasAnyValveDisease, hasSevereLvImpairment, hasAnyLvImpairment, hasCriticalFinding, hasAnyAbnormalFinding, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

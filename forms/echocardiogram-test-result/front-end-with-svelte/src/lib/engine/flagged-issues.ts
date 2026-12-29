@@ -3,7 +3,8 @@ import {
   hasCriticalFinding,
   hasSevereValveDisease,
   hasModerateValveDisease,
-  hasSevereLvImpairment
+  hasSevereLvImpairment,
+  validLvef
 } from './utils';
 import { missingForConclusion } from './completeness-rules';
 
@@ -133,7 +134,7 @@ export function detectFlags(r: EchocardiogramResult): Flag[] {
   }
 
   // ─── missing-impression ───
-  if (r.impression.trim() === '') {
+  if (!r.impression?.trim()) {
     flags.push({
       flagId: 'F-MISSING-IMPRESSION-001',
       category: 'missing-impression',
@@ -144,7 +145,7 @@ export function detectFlags(r: EchocardiogramResult): Flag[] {
   }
 
   // ─── missing-measurement (LV impairment described but no EF recorded) ───
-  if (r.lvFunction !== '' && r.lvFunction !== 'normal' && r.lvEjectionFractionPercent === null) {
+  if (r.lvFunction !== '' && r.lvFunction !== 'normal' && !validLvef(r.lvEjectionFractionPercent)) {
     flags.push({
       flagId: 'F-MISSING-MEASUREMENT-001',
       category: 'missing-measurement',
@@ -159,14 +160,7 @@ export function detectFlags(r: EchocardiogramResult): Flag[] {
   // impairment is just as much an unexpected significant finding as severe
   // valve disease, vegetation, or an intracardiac thrombus, and must not go
   // unflagged just because no request reference is on file.
-  if (
-    (hasSevereValveDisease(r) ||
-      r.vegetation ||
-      r.pericardialEffusion ||
-      hasSevereLvImpairment(r) ||
-      r.intracardiacThrombus) &&
-    r.originatingRequestReference.trim() === ''
-  ) {
+  if (hasCriticalFinding(r) && !r.originatingRequestReference?.trim()) {
     flags.push({
       flagId: 'F-UNEXPECTED-FINDING-001',
       category: 'unexpected-finding',

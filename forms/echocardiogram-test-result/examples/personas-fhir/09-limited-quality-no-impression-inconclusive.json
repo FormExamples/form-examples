@@ -625,7 +625,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Echocardiogram Test Result grading result \u2014 limited-quality-no-impression-inconclusive",
-        "summary": "Result Classification: inconclusive; Abnormality Severity: none; Reporting Category: indeterminate; Report Completeness Percent: 67; Follow Up Urgency: recommended; Target Timeframe: within 6 weeks; Recommended Action: Recommend a repeat or alternative study (e.g. TOE or contrast echo) to resolve the inconclusive study.; Recommendation: further-imaging"
+        "summary": "Result Classification: inconclusive; Reporting Category: indeterminate; Report Completeness Percent: 67; Follow Up Urgency: recommended; Target Timeframe: within 6 weeks; Recommended Action: Recommend a repeat or alternative study (e.g. TOE or contrast echo) to resolve the inconclusive study.; Recommendation: further-imaging"
       }
     },
     {

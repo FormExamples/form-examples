@@ -1,4 +1,4 @@
-import { hasCriticalFinding, hasModerateValveDisease, hasSevereLvImpairment, hasSevereValveDisease, missingForConclusion } from './rules.js';
+import { hasCriticalFinding, hasModerateValveDisease, hasSevereLvImpairment, hasSevereValveDisease, missingForConclusion, validLvef } from './rules.js';
 
 // Safety-critical flag detection for the Echocardiogram Test Result.
 //
@@ -141,7 +141,7 @@ function detectFlags(r) {
   }
 
   // ─── missing-impression ───
-  if (r.impression.trim() === '') {
+  if (!r.impression?.trim()) {
     flags.push({
       flagId: 'F-MISSING-IMPRESSION-001',
       category: 'missing-impression',
@@ -152,7 +152,7 @@ function detectFlags(r) {
   }
 
   // ─── missing-measurement (LV impairment described but no EF recorded) ───
-  if (r.lvFunction !== '' && r.lvFunction !== 'normal' && r.lvEjectionFractionPercent === null) {
+  if (r.lvFunction !== '' && r.lvFunction !== 'normal' && !validLvef(r.lvEjectionFractionPercent)) {
     flags.push({
       flagId: 'F-MISSING-MEASUREMENT-001',
       category: 'missing-measurement',
@@ -168,12 +168,8 @@ function detectFlags(r) {
   // valve disease, vegetation, or an intracardiac thrombus, and must not go
   // unflagged just because no request reference is on file.
   if (
-    (hasSevereValveDisease(r) ||
-      r.vegetation ||
-      r.pericardialEffusion ||
-      hasSevereLvImpairment(r) ||
-      r.intracardiacThrombus) &&
-    r.originatingRequestReference.trim() === ''
+    hasCriticalFinding(r) &&
+    !r.originatingRequestReference?.trim()
   ) {
     flags.push({
       flagId: 'F-UNEXPECTED-FINDING-001',

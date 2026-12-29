@@ -181,7 +181,7 @@ export function buildPdfDocument(
       sectionHeader('Findings'),
       { text: data.findingsNarrative || 'Not specified', margin: [0, 0, 0, 8] as Margin },
       {
-        ul: structuredFindingList(data),
+        ul: structuredFindingList(data, result.resultClassification),
         margin: [0, 0, 0, 16] as Margin
       },
 
@@ -244,14 +244,14 @@ export function buildPdfDocument(
   };
 }
 
-function structuredFindingList(data: EchocardiogramResult): string[] {
+function structuredFindingList(data: EchocardiogramResult, classification: string): string[] {
   const list: string[] = [];
   if (data.lvHypertrophy) list.push('Left-ventricular hypertrophy');
   if (data.regionalWallMotionAbnormality) list.push('Regional wall-motion abnormality');
   if (data.pericardialEffusion) list.push('Pericardial effusion');
   if (data.vegetation) list.push('Vegetation (suspected endocarditis)');
   if (data.intracardiacThrombus) list.push('Intracardiac thrombus');
-  if (data.normalStudy) list.push('Normal study');
+  if (data.normalStudy && classification === 'normal') list.push('Normal study');
   if (list.length === 0) list.push('No structured findings');
   return list;
 }
