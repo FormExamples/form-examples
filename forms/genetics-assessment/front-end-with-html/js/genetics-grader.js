@@ -217,19 +217,15 @@ function gradeGenetics(data) {
   let level = 'low';
 
   for (const rule of rules) {
-    try {
-      const severity = rule.evaluate(data, ctx);
-      if (severity === 'low' || severity === 'moderate' || severity === 'high') {
-        firedRules.push({
-          id: rule.id,
-          category: rule.category,
-          description: rule.description,
-          severity
-        });
-        level = maxRiskLevel(level, severity);
-      }
-    } catch (e) {
-      console.warn(`Genetics rule ${rule.id} evaluation failed:`, e);
+    const severity = rule.evaluate(data, ctx);
+    if (severity === 'low' || severity === 'moderate' || severity === 'high') {
+      firedRules.push({
+        id: rule.id,
+        category: rule.category,
+        description: rule.description,
+        severity
+      });
+      level = maxRiskLevel(level, severity);
     }
   }
 

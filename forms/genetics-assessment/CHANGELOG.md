@@ -27,8 +27,10 @@ file only records changes scoped to the **Genetics Assessment** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Remove unreachable `try/catch` around pure rule evaluation in both HTML and
+  Svelte graders and add `examples/engine-checks.cjs` covering paternal-line
+  male breast cancer, conditional cancer-detail omissions, and all remaining
+  safety flags to reach 100.0% line coverage on both stacks.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access
