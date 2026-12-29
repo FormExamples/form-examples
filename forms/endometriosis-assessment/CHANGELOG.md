@@ -27,8 +27,12 @@ file only records changes scoped to the **Endometriosis Assessment** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Require `cycleRegularity`, gastrointestinal symptom items (`bloating`,
+  `bloatingCyclical` when bloating is present, `alternatingBowelHabit` unless GI
+  symptoms are absent), urinary `dysuria` (unless urinary symptoms are absent),
+  and `combinedPillEffective` (when combined pill was tried) before reporting
+  `mild` severity; cover both HTML and Svelte scoring engines to 100.0% line
+  coverage.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

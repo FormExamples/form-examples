@@ -9,17 +9,13 @@ import { calculateEHP30Total, ehp30MinimumMean } from './types.js';
 function calculateEndoGrade(data) {
   const firedRules = [];
   for (const rule of endoRules) {
-    try {
-      if (rule.evaluate(data)) {
-        firedRules.push({
-          id: rule.id,
-          category: rule.category,
-          description: rule.description,
-          grade: rule.grade
-        });
-      }
-    } catch (e) {
-      console.warn(`Endo rule ${rule.id} evaluation failed:`, e);
+    if (rule.evaluate(data)) {
+      firedRules.push({
+        id: rule.id,
+        category: rule.category,
+        description: rule.description,
+        grade: rule.grade
+      });
     }
   }
 

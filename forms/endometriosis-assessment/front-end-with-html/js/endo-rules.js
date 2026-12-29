@@ -306,6 +306,7 @@ function missingSeverityAnswers(d) {
     if (answer === '' || answer === null) missing.push(label);
   };
   const m = d.menstrualHistory;
+  need('cycle regularity', m.cycleRegularity);
   if (m.cycleRegularity !== 'absent') {
     need('period pain', m.dysmenorrhoeaSeverity);
     need('menstrual flow', m.flowHeaviness);
@@ -322,6 +323,9 @@ function missingSeverityAnswers(d) {
   if (p.dyschezia === 'yes') need('whether dyschezia is cyclical', p.dyscheziaCyclical);
   const g = d.gastrointestinalSymptoms;
   if (g.hasGiSymptoms !== 'no') {
+    need('bloating', g.bloating);
+    if (g.bloating === 'yes') need('whether bloating is cyclical', g.bloatingCyclical);
+    need('alternating bowel habit', g.alternatingBowelHabit);
     need('rectal bleeding', g.rectalBleeding);
     if (g.rectalBleeding === 'yes') {
       need('whether rectal bleeding is cyclical', g.rectalBleedingCyclical);
@@ -330,6 +334,7 @@ function missingSeverityAnswers(d) {
   }
   const u = d.urinarySymptoms;
   if (u.hasUrinarySymptoms !== 'no') {
+    need('dysuria', u.dysuria);
     need('haematuria', u.haematuria);
     if (u.haematuria === 'yes') need('whether haematuria is cyclical', u.haematuriaCyclical);
     need('urinary obstruction symptoms', u.urinaryObstructionSymptoms);
@@ -342,6 +347,7 @@ function missingSeverityAnswers(d) {
   const t = d.previousTreatments;
   if (t.opioidsTried !== 'no') need('current opioid use', t.opioidsCurrent);
   need('combined pill', t.combinedPillTried);
+  if (t.combinedPillTried === 'yes') need('combined pill effectiveness', t.combinedPillEffective);
   need('progestogen treatment', t.progesteroneTried);
   need('GnRH agonist', t.gnrhAgonistTried);
   need('hormonal intrauterine system', t.mirenaIusTried);

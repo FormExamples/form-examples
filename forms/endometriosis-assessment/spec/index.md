@@ -38,10 +38,15 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - Mild: none of these, with every required answer given
 
 **Incomplete assessments.** Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer. The required
-answers are those that could raise the severity on their own (`missingSeverityAnswers` in
-`endo-rules`): period pain, flow and days off work, unless periods are absent; pelvic pain,
-dyspareunia and dyschezia; bowel and urinary symptoms; fertility; opioid and hormonal
-treatment; previous surgery; the EHP-30 domains; and work, sleep and mental health impact.
+answers are those evaluated by the scoring rules (`missingSeverityAnswers` in
+`endo-rules`): cycle regularity, and period pain, flow and days off work unless
+periods are absent; pelvic pain, dyspareunia and dyschezia; gastrointestinal
+symptoms (bloating, cyclical bloating when bloating is present, alternating bowel
+habit, rectal bleeding, and bowel obstruction symptoms) unless GI symptoms are
+explicitly absent; urinary symptoms (dysuria, haematuria, and urinary obstruction
+symptoms) unless urinary symptoms are explicitly absent; fertility; opioid and
+hormonal treatment (including combined pill effectiveness when tried); previous
+surgery; the EHP-30 domains; and work, sleep and mental health impact.
 Follow-up questions are required only when they apply. An AMH result and the stage at
 surgery are optional. While an answer is missing, "mild" is withheld (`''`, shown as
 "Incomplete") and a moderate or severe band is marked "at least" (`provisional`). The
@@ -64,8 +69,8 @@ Required artefacts and their current status:
 | `fhir` | generated |
 | `protobuf` | generated |
 | `openapi` | generated |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
-| `front-end-with-svelte` | SvelteKit (wizard + dashboard) — not implemented |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
+| `front-end-with-svelte` | SvelteKit + Lily (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 | `back-end-with-axum-setup` | generated scaffold script |
 
