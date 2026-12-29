@@ -23,6 +23,35 @@ export const LOW_WORKLOAD_METS = 5;
 // Structured-findings predicates
 // ──────────────────────────────────────────────
 
+export function validDukeScore(score: unknown): score is number {
+  return typeof score === 'number' && Number.isFinite(score) && score >= -25 && score <= 15;
+}
+
+export function hasHaemodynamicResponse(r: CardiacStressResult) {
+  const { maximumHeartRateBpm: bpm, percentPredictedHeartRate: percent, metsAchieved: mets } = r;
+  return (
+    (typeof bpm === 'number' && Number.isInteger(bpm) && bpm > 0 && bpm <= 300) ||
+    (typeof percent === 'number' && percent > 0 && percent <= 200) ||
+    (typeof mets === 'number' && mets > 0 && mets <= 30) ||
+    ['normal', 'hypertensive', 'hypotensive', 'flat'].includes(r.bloodPressureResponse)
+  );
+}
+
+export function isSubmaximalTreadmill(r: CardiacStressResult) {
+  const percent = r.percentPredictedHeartRate;
+  return (
+    r.testType === 'exercise-treadmill-ecg' &&
+    typeof percent === 'number' &&
+    percent >= 0 &&
+    percent < 85
+  );
+}
+
+export function outcomeCount(r: CardiacStressResult) {
+  return [r.testPositive, r.testNegative, r.testInconclusive].filter((answer) => answer === true)
+    .length;
+}
+
 /** A strongly positive test: positive conclusion with induced ischaemic ST changes. */
 export function isStronglyPositive(r: CardiacStressResult): boolean {
   return r.testPositive && r.ischaemicStChanges;
@@ -35,12 +64,17 @@ export function hasExertionalHypotension(r: CardiacStressResult): boolean {
 
 /** Ischaemia induced at a low workload (ST changes with low functional capacity). */
 export function hasIschaemiaAtLowWorkload(r: CardiacStressResult): boolean {
-  return r.ischaemicStChanges && r.metsAchieved !== null && r.metsAchieved <= LOW_WORKLOAD_METS;
+  return (
+    r.ischaemicStChanges &&
+    typeof r.metsAchieved === 'number' &&
+    r.metsAchieved >= 0 &&
+    r.metsAchieved <= LOW_WORKLOAD_METS
+  );
 }
 
 /** A high-risk Duke treadmill score (<= -11). */
 export function hasHighRiskDukeScore(r: CardiacStressResult): boolean {
-  return r.dukeTreadmillScore !== null && r.dukeTreadmillScore <= DUKE_HIGH_RISK_MAX;
+  return validDukeScore(r.dukeTreadmillScore) && r.dukeTreadmillScore <= DUKE_HIGH_RISK_MAX;
 }
 
 /**
@@ -75,7 +109,7 @@ export function hasAnyAbnormalFinding(r: CardiacStressResult): boolean {
 export function isPositiveByDukeScoreOnly(r: CardiacStressResult): boolean {
   return (
     r.testPositive &&
-    r.dukeTreadmillScore !== null &&
+    validDukeScore(r.dukeTreadmillScore) &&
     !r.ischaemicStChanges &&
     !r.chestPainInduced &&
     !r.arrhythmiaInduced &&
@@ -94,7 +128,7 @@ export function isInconclusiveStudy(r: CardiacStressResult): boolean {
  * `reportingCategory` label.
  */
 export function dukeRiskBand(score: number | null): string {
-  if (score === null) return '';
+  if (!validDukeScore(score)) return '';
   if (score <= DUKE_HIGH_RISK_MAX) return 'duke-high-risk';
   if (score >= DUKE_LOW_RISK_MIN) return 'duke-low-risk';
   return 'duke-intermediate-risk';

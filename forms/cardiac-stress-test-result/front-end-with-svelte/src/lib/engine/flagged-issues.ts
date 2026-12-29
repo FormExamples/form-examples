@@ -1,5 +1,8 @@
 import type { CardiacStressResult, Flag, FlagPriority } from './types';
 import {
+  isSubmaximalTreadmill,
+  validDukeScore,
+  outcomeCount,
   hasCriticalResult,
   hasExertionalHypotension,
   hasHighRiskDukeScore,
@@ -78,10 +81,7 @@ export function detectFlags(r: CardiacStressResult): Flag[] {
   }
 
   // ─── inadequate-technique (submaximal / early-terminated test) ───
-  if (
-    r.terminatedEarly ||
-    (r.percentPredictedHeartRate !== null && r.percentPredictedHeartRate < 85)
-  ) {
+  if (r.terminatedEarly || isSubmaximalTreadmill(r)) {
     flags.push({
       flagId: 'F-INADEQUATE-TECHNIQUE-001',
       category: 'inadequate-technique',
@@ -94,7 +94,7 @@ export function detectFlags(r: CardiacStressResult): Flag[] {
   }
 
   // ─── missing-impression ───
-  if (r.impression.trim() === '') {
+  if (!r.impression?.trim()) {
     flags.push({
       flagId: 'F-MISSING-IMPRESSION-001',
       category: 'missing-impression',
@@ -108,7 +108,7 @@ export function detectFlags(r: CardiacStressResult): Flag[] {
   if (
     r.testType === 'exercise-treadmill-ecg' &&
     hasAnyAbnormalFinding(r) &&
-    r.dukeTreadmillScore === null
+    !validDukeScore(r.dukeTreadmillScore)
   ) {
     flags.push({
       flagId: 'F-MISSING-MEASUREMENT-001',
@@ -139,7 +139,10 @@ export function detectFlags(r: CardiacStressResult): Flag[] {
       flagId: 'F-INCOMPLETE-REPORT-001',
       category: 'other',
       priority: 'medium',
-      description: `Report incomplete. Not recorded: ${missing.join('; ')}.`,
+      description:
+        outcomeCount(r) > 1
+          ? `Conflicting test outcomes. Select exactly one conclusion. Review: ${missing.join('; ')}.`
+          : `Report incomplete. Not recorded: ${missing.join('; ')}.`,
       suggestedAction:
         'Record the missing items. Until then a normal result is withheld, and any other result is provisional ("at least").'
     });

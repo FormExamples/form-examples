@@ -1,5 +1,5 @@
 import { calculateGrade } from './grader.js';
-import { DUKE_HIGH_RISK_MAX } from './rules.js';
+import { DUKE_HIGH_RISK_MAX, hasHighRiskDukeScore, isSubmaximalTreadmill, outcomeCount } from './rules.js';
 import { abnormalitySeverityClass, abnormalitySeverityLabel, bloodPressureResponseLabel, emptyResult, followUpUrgencyClass, followUpUrgencyLabel, priorityLabel, recommendationLabel, reportStatusLabel, resultClassificationClass, resultClassificationLabel, testTypeLabel } from './types.js';
 
 // Cardiac Stress Test Result — reporting-clinician wizard
@@ -443,7 +443,7 @@ function renderStep3() {
     label: 'Percent-predicted heart rate (%)',
     field: 'percentPredictedHeartRate',
     type: 'number', min: 0, max: 200, step: 0.1, unit: '%',
-    hint: 'Percentage of the age-predicted maximum heart rate (≥85% for an adequate test).'
+    hint: 'This example flags a treadmill ECG below 85% of predicted maximum heart rate. Reaching 85% alone does not establish adequate effort.'
   }));
   card.appendChild(textInput({
     label: 'Exercise duration (minutes)',
@@ -472,6 +472,12 @@ function renderStep3() {
     ]
   }));
 
+  card.appendChild(conditionalAlert({
+    id: 'submaximal-alert',
+    type: 'warning',
+    heading: 'Review treadmill adequacy',
+    message: 'The recorded rate is below the example target. A negative result alone is inconclusive.'
+  }));
   card.appendChild(conditionalAlert({
     id: 'hypotension-alert',
     type: 'error',
@@ -514,6 +520,12 @@ function renderStep4() {
     placeholder: 'Target heart rate reached, fatigue, chest pain, ST changes, arrhythmia, exertional hypotension…'
   }));
 
+  card.appendChild(conditionalAlert({
+    id: 'outcome-conflict',
+    type: 'warning',
+    heading: 'Conflicting test outcomes',
+    message: 'Select exactly one conclusion. Any raised finding remains visible.'
+  }));
   card.appendChild(conditionalAlert({
     id: 'strongly-positive-alert',
     type: 'error',
@@ -668,10 +680,12 @@ function refreshLivePreview() {
 function updateConditionalAlerts() {
   const preview = calculateGrade(state);
   const visibility = {
+    'submaximal-alert': isSubmaximalTreadmill(state),
+    'outcome-conflict': outcomeCount(state) > 1,
     'hypotension-alert': state.bloodPressureResponse === 'hypotensive',
     'strongly-positive-alert': state.testPositive && state.ischaemicStChanges,
     'duke-high-risk-alert':
-      state.dukeTreadmillScore !== null && state.dukeTreadmillScore <= DUKE_HIGH_RISK_MAX,
+      hasHighRiskDukeScore(state),
     'critical-signoff-alert': preview.followUpUrgency === 'critical-alert'
   };
   document.querySelectorAll('[data-conditional-alert]').forEach((host) => {

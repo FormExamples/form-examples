@@ -605,7 +605,7 @@
       },
       "expected": {
         "resultClassification": "inconclusive",
-        "abnormalitySeverity": "none",
+        "abnormalitySeverity": "",
         "reportingCategory": "indeterminate",
         "reportCompletenessPercent": 100,
         "followUpUrgency": "recommended",
@@ -681,7 +681,7 @@
       },
       "expected": {
         "resultClassification": "inconclusive",
-        "abnormalitySeverity": "none",
+        "abnormalitySeverity": "",
         "reportingCategory": "indeterminate",
         "reportCompletenessPercent": 60,
         "followUpUrgency": "recommended",

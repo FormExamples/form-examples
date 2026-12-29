@@ -5,7 +5,7 @@
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { resultStore } from '#lib/stores/result.svelte.js';
-  import { DUKE_HIGH_RISK_MAX } from '#lib/engine/utils.js';
+  import { DUKE_HIGH_RISK_MAX, hasHighRiskDukeScore } from '#lib/engine/utils.js';
 
   const d = resultStore.data;
 </script>
@@ -40,7 +40,7 @@
     />
   </Field>
 
-  {#if d.dukeTreadmillScore !== null && d.dukeTreadmillScore <= DUKE_HIGH_RISK_MAX}
+  {#if hasHighRiskDukeScore(d)}
     <Alert type="error" heading="High-risk Duke treadmill score">
       <p>
         A Duke treadmill score of {DUKE_HIGH_RISK_MAX} or lower is a high-risk band and is treated as

@@ -4,12 +4,7 @@ import type {
   AbnormalitySeverity,
   FiredRule
 } from './types';
-import {
-  hasCriticalResult,
-  isPositiveByDukeScoreOnly,
-  dukeRiskBand,
-  DUKE_LOW_RISK_MIN
-} from './utils';
+import { hasCriticalResult, isPositiveByDukeScoreOnly, dukeRiskBand } from './utils';
 import { missingForConclusion } from './completeness-rules';
 
 /**
@@ -89,7 +84,7 @@ export function gradeSeverity(
     };
   }
 
-  if (r.terminatedEarly && classification !== 'inconclusive') {
+  if (r.terminatedEarly && !r.testPositive && classification !== 'inconclusive') {
     firedRules.push({
       ruleId: 'R-SEV-MINOR-01',
       axis: 'severity',
@@ -111,8 +106,8 @@ export function gradeSeverity(
       description: 'Inconclusive study; abnormality severity not established.'
     });
     return {
-      abnormalitySeverity: 'none',
-      reportingCategory: dukeBand || 'indeterminate',
+      abnormalitySeverity: '',
+      reportingCategory: 'indeterminate',
       firedRules
     };
   }
@@ -139,11 +134,5 @@ export function gradeSeverity(
     category: 'no-abnormal-finding',
     description: 'No abnormal finding; abnormality severity graded none.'
   });
-  // A negative test with a recorded low-risk Duke score is a reassuring band.
-  const negativeBand =
-    dukeBand ||
-    (r.dukeTreadmillScore !== null && r.dukeTreadmillScore >= DUKE_LOW_RISK_MIN
-      ? 'duke-low-risk'
-      : 'normal');
-  return { abnormalitySeverity: 'none', reportingCategory: negativeBand, firedRules };
+  return { abnormalitySeverity: 'none', reportingCategory: dukeBand || 'normal', firedRules };
 }

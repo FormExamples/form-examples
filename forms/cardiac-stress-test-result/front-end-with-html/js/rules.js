@@ -33,6 +33,29 @@ const LOW_WORKLOAD_METS = 5;
 // Structured-findings predicates (mirror `utils.ts`)
 // ----------------------------------------------------------------------
 
+function validDukeScore(score) {
+  return typeof score === 'number' && Number.isFinite(score) && score >= -25 && score <= 15;
+}
+
+function hasHaemodynamicResponse(r) {
+  const { maximumHeartRateBpm: bpm, percentPredictedHeartRate: percent, metsAchieved: mets } = r;
+  return (
+    (typeof bpm === 'number' && Number.isInteger(bpm) && bpm > 0 && bpm <= 300) ||
+    (typeof percent === 'number' && percent > 0 && percent <= 200) ||
+    (typeof mets === 'number' && mets > 0 && mets <= 30) ||
+    ['normal', 'hypertensive', 'hypotensive', 'flat'].includes(r.bloodPressureResponse)
+  );
+}
+
+function isSubmaximalTreadmill(r) {
+  const percent = r.percentPredictedHeartRate;
+  return r.testType === 'exercise-treadmill-ecg' && typeof percent === 'number' && percent >= 0 && percent < 85;
+}
+
+function outcomeCount(r) {
+  return [r.testPositive, r.testNegative, r.testInconclusive].filter((answer) => answer === true).length;
+}
+
 /**
  * A strongly positive test: positive conclusion with induced ischaemic ST changes.
  * @param {CardiacStressResult} r
@@ -58,7 +81,7 @@ function hasExertionalHypotension(r) {
  */
 function hasIschaemiaAtLowWorkload(r) {
   return (
-    r.ischaemicStChanges && r.metsAchieved !== null && r.metsAchieved <= LOW_WORKLOAD_METS
+    r.ischaemicStChanges && typeof r.metsAchieved === 'number' && r.metsAchieved >= 0 && r.metsAchieved <= LOW_WORKLOAD_METS
   );
 }
 
@@ -68,7 +91,7 @@ function hasIschaemiaAtLowWorkload(r) {
  * @returns {boolean}
  */
 function hasHighRiskDukeScore(r) {
-  return r.dukeTreadmillScore !== null && r.dukeTreadmillScore <= DUKE_HIGH_RISK_MAX;
+  return validDukeScore(r.dukeTreadmillScore) && r.dukeTreadmillScore <= DUKE_HIGH_RISK_MAX;
 }
 
 /**
@@ -111,7 +134,7 @@ function hasAnyAbnormalFinding(r) {
 function isPositiveByDukeScoreOnly(r) {
   return (
     r.testPositive &&
-    r.dukeTreadmillScore !== null &&
+    validDukeScore(r.dukeTreadmillScore) &&
     !r.ischaemicStChanges &&
     !r.chestPainInduced &&
     !r.arrhythmiaInduced &&
@@ -136,7 +159,7 @@ function isInconclusiveStudy(r) {
  * @returns {string}
  */
 function dukeRiskBand(score) {
-  if (score === null) return '';
+  if (!validDukeScore(score)) return '';
   if (score <= DUKE_HIGH_RISK_MAX) return 'duke-high-risk';
   if (score >= DUKE_LOW_RISK_MIN) return 'duke-low-risk';
   return 'duke-intermediate-risk';
@@ -189,7 +212,7 @@ function classifyResult(r) {
     return { resultClassification: 'inconclusive', firedRules };
   }
 
-  if (r.terminatedEarly && r.impression.trim() === '' && !hasAnyAbnormalFinding(r)) {
+  if (r.terminatedEarly && !r.impression?.trim() && !hasAnyAbnormalFinding(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-02',
       axis: 'classification',
@@ -222,6 +245,16 @@ function classifyResult(r) {
   }
 
   // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (r.testNegative && isSubmaximalTreadmill(r)) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCONCLUSIVE-03',
+      axis: 'classification',
+      category: 'submaximal',
+      description: 'Negative treadmill ECG below the example heart-rate target. Review test adequacy.'
+    });
+    return { resultClassification: 'inconclusive', firedRules };
+  }
+
   if (missingForConclusion(r).length > 0) {
     firedRules.push({
       ruleId: 'R-CLASS-INCOMPLETE-01',
@@ -322,7 +355,7 @@ function gradeSeverity(r, classification) {
     };
   }
 
-  if (r.terminatedEarly && classification !== 'inconclusive') {
+  if (r.terminatedEarly && !r.testPositive && classification !== 'inconclusive') {
     firedRules.push({
       ruleId: 'R-SEV-MINOR-01',
       axis: 'severity',
@@ -344,8 +377,8 @@ function gradeSeverity(r, classification) {
       description: 'Inconclusive study; abnormality severity not established.'
     });
     return {
-      abnormalitySeverity: 'none',
-      reportingCategory: dukeBand || 'indeterminate',
+      abnormalitySeverity: '',
+      reportingCategory: 'indeterminate',
       firedRules
     };
   }
@@ -372,13 +405,7 @@ function gradeSeverity(r, classification) {
     category: 'no-abnormal-finding',
     description: 'No abnormal finding; abnormality severity graded none.'
   });
-  // A negative test with a recorded low-risk Duke score is a reassuring band.
-  const negativeBand =
-    dukeBand ||
-    (r.dukeTreadmillScore !== null && r.dukeTreadmillScore >= DUKE_LOW_RISK_MIN
-      ? 'duke-low-risk'
-      : 'normal');
-  return { abnormalitySeverity: 'none', reportingCategory: negativeBand, firedRules };
+  return { abnormalitySeverity: 'none', reportingCategory: dukeBand || 'normal', firedRules };
 }
 
 // ----------------------------------------------------------------------
@@ -398,35 +425,31 @@ const sections = [
     ruleId: 'R-COMP-HISTORY-01',
     category: 'history',
     label: 'clinical history',
-    present: (r) => r.clinicalHistory.trim() !== ''
+    present: (r) => !!r.clinicalHistory?.trim()
   },
   {
     ruleId: 'R-COMP-PROTOCOL-01',
     category: 'protocol',
     label: 'stress protocol',
-    present: (r) => r.protocol.trim() !== ''
+    present: (r) => !!r.protocol?.trim()
   },
   {
     ruleId: 'R-COMP-HAEMODYNAMIC-01',
     category: 'haemodynamic',
     label: 'haemodynamic response',
-    present: (r) =>
-      r.maximumHeartRateBpm !== null ||
-      r.percentPredictedHeartRate !== null ||
-      r.metsAchieved !== null ||
-      r.bloodPressureResponse !== ''
+    present: hasHaemodynamicResponse
   },
   {
     ruleId: 'R-COMP-FINDINGS-01',
     category: 'findings',
     label: 'structured findings',
-    present: (r) => r.testPositive || r.testNegative || r.testInconclusive
+    present: (r) => outcomeCount(r) === 1
   },
   {
     ruleId: 'R-COMP-IMPRESSION-01',
     category: 'impression',
     label: 'impression',
-    present: (r) => r.impression.trim() !== ''
+    present: (r) => !!r.impression?.trim()
   }
 ];
 
@@ -617,12 +640,24 @@ function gradeFollowUp(r, classification, severity) {
  */
 const conclusionItems = [
   {
+    label: 'test type',
+    recorded: (r) => ['exercise-treadmill-ecg', 'stress-echo', 'dobutamine-stress-echo', 'myocardial-perfusion-spect', 'stress-cardiac-mri', 'other'].includes(r.testType)
+  },
+  {
+    label: 'stress protocol',
+    recorded: (r) => !!r.protocol?.trim()
+  },
+  {
+    label: 'valid Duke treadmill score',
+    recorded: (r) => r.dukeTreadmillScore == null || validDukeScore(r.dukeTreadmillScore)
+  },
+  {
     label: 'haemodynamic response',
-    recorded: (r) => r.maximumHeartRateBpm !== null || r.percentPredictedHeartRate !== null || r.metsAchieved !== null || r.bloodPressureResponse !== ''
+    recorded: hasHaemodynamicResponse
   },
   {
     label: 'test outcome (positive, negative or inconclusive)',
-    recorded: (r) => r.testPositive || r.testNegative || r.testInconclusive
+    recorded: (r) => outcomeCount(r) === 1
   },
   {
     label: 'finding that made the test positive, or Duke treadmill score',
@@ -632,11 +667,11 @@ const conclusionItems = [
       r.chestPainInduced ||
       r.arrhythmiaInduced ||
       r.bloodPressureResponse === 'hypotensive' ||
-      r.dukeTreadmillScore !== null
+      validDukeScore(r.dukeTreadmillScore)
   },
   {
     label: 'impression',
-    recorded: (r) => r.impression.trim() !== ''
+    recorded: (r) => !!r.impression?.trim()
   }
 ];
 
@@ -648,4 +683,4 @@ function missingForConclusion(r) {
   return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
 }
 
-export { DUKE_HIGH_RISK_MAX, DUKE_LOW_RISK_MIN, LOW_WORKLOAD_METS, isStronglyPositive, hasExertionalHypotension, hasIschaemiaAtLowWorkload, hasHighRiskDukeScore, hasCriticalResult, hasAnyAbnormalFinding, isInconclusiveStudy, isPositiveByDukeScoreOnly, dukeRiskBand, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };
+export { validDukeScore, hasHaemodynamicResponse, isSubmaximalTreadmill, outcomeCount, DUKE_HIGH_RISK_MAX, DUKE_LOW_RISK_MIN, LOW_WORKLOAD_METS, isStronglyPositive, hasExertionalHypotension, hasIschaemiaAtLowWorkload, hasHighRiskDukeScore, hasCriticalResult, hasAnyAbnormalFinding, isInconclusiveStudy, isPositiveByDukeScoreOnly, dukeRiskBand, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

@@ -88,7 +88,7 @@ const sampleReports = [
     reportStatus: 'final',
     reportedDate: '2026-06-30',
     resultClassification: 'inconclusive',
-    abnormalitySeverity: 'none',
+    abnormalitySeverity: '',
     followUpUrgency: 'recommended',
     reportCompletenessPercent: 100,
     flagCount: 1
@@ -100,7 +100,7 @@ const sampleReports = [
     reportStatus: 'preliminary',
     reportedDate: '2026-06-30',
     resultClassification: 'inconclusive',
-    abnormalitySeverity: 'none',
+    abnormalitySeverity: '',
     followUpUrgency: 'recommended',
     reportCompletenessPercent: 60,
     flagCount: 3

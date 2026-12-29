@@ -1,3 +1,4 @@
+import { hasHaemodynamicResponse, outcomeCount, validDukeScore } from './utils';
 import type { CardiacStressResult, FiredRule } from './types';
 
 /** A mandatory report section, used to compute Axis C completeness. */
@@ -18,35 +19,31 @@ const sections: SectionCheck[] = [
     ruleId: 'R-COMP-HISTORY-01',
     category: 'history',
     label: 'clinical history',
-    present: (r) => r.clinicalHistory.trim() !== ''
+    present: (r) => !!r.clinicalHistory?.trim()
   },
   {
     ruleId: 'R-COMP-PROTOCOL-01',
     category: 'protocol',
     label: 'stress protocol',
-    present: (r) => r.protocol.trim() !== ''
+    present: (r) => !!r.protocol?.trim()
   },
   {
     ruleId: 'R-COMP-HAEMODYNAMIC-01',
     category: 'haemodynamic',
     label: 'haemodynamic response',
-    present: (r) =>
-      r.maximumHeartRateBpm !== null ||
-      r.percentPredictedHeartRate !== null ||
-      r.metsAchieved !== null ||
-      r.bloodPressureResponse !== ''
+    present: hasHaemodynamicResponse
   },
   {
     ruleId: 'R-COMP-FINDINGS-01',
     category: 'findings',
     label: 'structured findings',
-    present: (r) => r.testPositive || r.testNegative || r.testInconclusive
+    present: (r) => outcomeCount(r) === 1
   },
   {
     ruleId: 'R-COMP-IMPRESSION-01',
     category: 'impression',
     label: 'impression',
-    present: (r) => r.impression.trim() !== ''
+    present: (r) => !!r.impression?.trim()
   }
 ];
 
@@ -86,16 +83,32 @@ export function gradeCompleteness(r: CardiacStressResult): {
  */
 const conclusionItems: { label: string; recorded: (r: CardiacStressResult) => boolean }[] = [
   {
-    label: 'haemodynamic response',
+    label: 'test type',
     recorded: (r) =>
-      r.maximumHeartRateBpm !== null ||
-      r.percentPredictedHeartRate !== null ||
-      r.metsAchieved !== null ||
-      r.bloodPressureResponse !== ''
+      [
+        'exercise-treadmill-ecg',
+        'stress-echo',
+        'dobutamine-stress-echo',
+        'myocardial-perfusion-spect',
+        'stress-cardiac-mri',
+        'other'
+      ].includes(r.testType)
+  },
+  {
+    label: 'stress protocol',
+    recorded: (r) => !!r.protocol?.trim()
+  },
+  {
+    label: 'valid Duke treadmill score',
+    recorded: (r) => r.dukeTreadmillScore == null || validDukeScore(r.dukeTreadmillScore)
+  },
+  {
+    label: 'haemodynamic response',
+    recorded: hasHaemodynamicResponse
   },
   {
     label: 'test outcome (positive, negative or inconclusive)',
-    recorded: (r) => r.testPositive || r.testNegative || r.testInconclusive
+    recorded: (r) => outcomeCount(r) === 1
   },
   {
     label: 'finding that made the test positive, or Duke treadmill score',
@@ -105,11 +118,11 @@ const conclusionItems: { label: string; recorded: (r: CardiacStressResult) => bo
       r.chestPainInduced ||
       r.arrhythmiaInduced ||
       r.bloodPressureResponse === 'hypotensive' ||
-      r.dukeTreadmillScore !== null
+      validDukeScore(r.dukeTreadmillScore)
   },
   {
     label: 'impression',
-    recorded: (r) => r.impression.trim() !== ''
+    recorded: (r) => !!r.impression?.trim()
   }
 ];
 

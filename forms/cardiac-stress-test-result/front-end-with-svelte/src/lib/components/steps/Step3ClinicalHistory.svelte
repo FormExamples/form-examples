@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { isSubmaximalTreadmill } from '#lib/engine/utils.js';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -32,7 +33,7 @@
   <Field
     label="Percent-predicted heart rate (%)"
     inputId="percentPredictedHeartRate"
-    description="Percentage of the age-predicted maximum heart rate (≥85% for an adequate test)."
+    description="This example flags a treadmill ECG below 85% of predicted maximum heart rate. Reaching 85% alone does not establish adequate effort."
   >
     <NumberInput
       id="percentPredictedHeartRate"
@@ -95,6 +96,11 @@
     </Select>
   </Field>
 
+  {#if isSubmaximalTreadmill(d)}
+    <Alert type="warning" heading="Review treadmill adequacy">
+      <p>The recorded rate is below the example target. A negative result alone is inconclusive.</p>
+    </Alert>
+  {/if}
   {#if d.bloodPressureResponse === 'hypotensive'}
     <Alert type="error" heading="Exertional hypotension selected">
       <p>

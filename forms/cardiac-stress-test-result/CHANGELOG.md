@@ -27,8 +27,11 @@ file only records changes scoped to the **Cardiac Stress Test Result** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Withhold normal results for missing test details, haemodynamics or
+  contradictory outcomes. Show an indeterminate category for inconclusive
+  studies and preserve raised findings on submaximal treadmill ECGs.
+- Keep a positive test without supporting findings or a valid Duke score
+  from receiving routine advice solely because it ended early.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

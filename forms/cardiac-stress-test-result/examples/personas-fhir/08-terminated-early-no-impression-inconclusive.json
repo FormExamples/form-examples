@@ -592,7 +592,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Cardiac Stress Test Result grading result \u2014 terminated-early-no-impression-inconclusive",
-        "summary": "Result Classification: inconclusive; Abnormality Severity: none; Reporting Category: indeterminate; Report Completeness Percent: 60; Follow Up Urgency: recommended; Target Timeframe: within 2 weeks; Recommended Action: Recommend repeat or alternative stress / imaging testing to resolve the inconclusive study.; Recommendation: further-imaging"
+        "summary": "Result Classification: inconclusive; Reporting Category: indeterminate; Report Completeness Percent: 60; Follow Up Urgency: recommended; Target Timeframe: within 2 weeks; Recommended Action: Recommend repeat or alternative stress / imaging testing to resolve the inconclusive study.; Recommendation: further-imaging"
       }
     },
     {

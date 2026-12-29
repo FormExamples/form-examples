@@ -1,5 +1,10 @@
 import type { CardiacStressResult, ResultClassification, FiredRule } from './types';
-import { hasCriticalResult, hasAnyAbnormalFinding, isInconclusiveStudy } from './utils';
+import {
+  isSubmaximalTreadmill,
+  hasCriticalResult,
+  hasAnyAbnormalFinding,
+  isInconclusiveStudy
+} from './utils';
 import { missingForConclusion } from './completeness-rules';
 
 /**
@@ -45,7 +50,7 @@ export function classifyResult(r: CardiacStressResult): {
     return { resultClassification: 'inconclusive', firedRules };
   }
 
-  if (r.terminatedEarly && r.impression.trim() === '' && !hasAnyAbnormalFinding(r)) {
+  if (r.terminatedEarly && !r.impression?.trim() && !hasAnyAbnormalFinding(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-02',
       axis: 'classification',
@@ -78,6 +83,17 @@ export function classifyResult(r: CardiacStressResult): {
   }
 
   // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (r.testNegative && isSubmaximalTreadmill(r)) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCONCLUSIVE-03',
+      axis: 'classification',
+      category: 'submaximal',
+      description:
+        'Negative treadmill ECG below the example heart-rate target. Review test adequacy.'
+    });
+    return { resultClassification: 'inconclusive', firedRules };
+  }
+
   if (missingForConclusion(r).length > 0) {
     firedRules.push({
       ruleId: 'R-CLASS-INCOMPLETE-01',

@@ -45,6 +45,7 @@ rule is the same in every `-test-result` form, and follows [incomplete
 assessments](../../../spec/incomplete-assessment/index.md). In this form, a
 normal result rests on:
 
+- recorded test type and protocol
 - haemodynamic response
 - test outcome (positive, negative or inconclusive)
 - finding that made the test positive, or Duke treadmill score (for a positive test)
@@ -66,6 +67,32 @@ outcome, not a synonym for blank.
 A test marked positive is abnormal at once. Its severity and follow-up are
 withheld until there is a finding to grade them by: ischaemic ST change, chest
 pain, arrhythmia, a hypotensive response, or the Duke treadmill score.
+Early termination alone cannot supply the finding behind a positive test.
+
+### Evidence for a negative conclusion
+
+The haemodynamic alternatives are maximum heart rate, percent-predicted
+heart rate, METs achieved or a recognised blood-pressure response. Use
+finite numbers within the SQL limits. Zero heart rate, zero percent and
+zero METs cannot on their own substantiate a normal conclusion. Omitted
+or invalid measurements cannot supply a Duke band. A missing Duke score
+is allowed on a negative test. An entered score outside the SQL range
+requires correction before reporting normal. Absent, null and whitespace-only text
+counts as missing. Exactly one outcome should be ticked. Flag conflicting
+ticks as incomplete and preserve any raised finding.
+
+For an otherwise negative exercise treadmill ECG, a recorded percent
+below 85 triggers the example's submaximal warning and an inconclusive
+result. The percentage alone cannot prove adequate effort. Do not infer
+an exercise endpoint from the percentage for other modalities. An
+inconclusive study without a raised finding has unknown severity and an
+indeterminate reporting category. Preserve the existing early-termination
+rule and all critical and abnormal findings. The Duke band is prognostic.
+The existing handling of intermediate Duke scores on negative tests
+remains a [clinical review question](../../../docs/clinical-review.md).
+
+This example is unvalidated. See the [ACCF/AHA exercise testing discussion](https://www.ahajournals.org/doi/10.1161/CIR.0b013e318277d6a0)
+on limitations of age-predicted maximum heart rate.
 
 ### Positive tests with only a Duke score
 
@@ -98,8 +125,8 @@ Required artefacts and their current status:
 | `xml` | generated |
 | `fhir` | generated |
 | `protobuf` | generated |
-| `openapi` | generated — not implemented |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
+| `openapi` | generated |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
 | `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 

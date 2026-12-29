@@ -1,4 +1,4 @@
-import { hasAnyAbnormalFinding, hasCriticalResult, hasExertionalHypotension, hasHighRiskDukeScore, isPositiveByDukeScoreOnly, missingForConclusion } from './rules.js';
+import { isSubmaximalTreadmill, validDukeScore, outcomeCount, hasAnyAbnormalFinding, hasCriticalResult, hasExertionalHypotension, hasHighRiskDukeScore, isPositiveByDukeScoreOnly, missingForConclusion } from './rules.js';
 
 // Safety-critical flag detection for the Cardiac Stress Test Result.
 //
@@ -89,10 +89,7 @@ function detectFlags(r) {
   }
 
   // ─── inadequate-technique (submaximal / early-terminated test) ───
-  if (
-    r.terminatedEarly ||
-    (r.percentPredictedHeartRate !== null && r.percentPredictedHeartRate < 85)
-  ) {
+  if (r.terminatedEarly || isSubmaximalTreadmill(r)) {
     flags.push({
       flagId: 'F-INADEQUATE-TECHNIQUE-001',
       category: 'inadequate-technique',
@@ -105,7 +102,7 @@ function detectFlags(r) {
   }
 
   // ─── missing-impression ───
-  if (r.impression.trim() === '') {
+  if (!r.impression?.trim()) {
     flags.push({
       flagId: 'F-MISSING-IMPRESSION-001',
       category: 'missing-impression',
@@ -116,7 +113,7 @@ function detectFlags(r) {
   }
 
   // ─── missing-measurement (positive ECG test with no Duke score) ───
-  if (r.testType === 'exercise-treadmill-ecg' && hasAnyAbnormalFinding(r) && r.dukeTreadmillScore === null) {
+  if (r.testType === 'exercise-treadmill-ecg' && hasAnyAbnormalFinding(r) && !validDukeScore(r.dukeTreadmillScore)) {
     flags.push({
       flagId: 'F-MISSING-MEASUREMENT-001',
       category: 'missing-measurement',
@@ -146,7 +143,9 @@ function detectFlags(r) {
       flagId: 'F-INCOMPLETE-REPORT-001',
       category: 'other',
       priority: 'medium',
-      description: `Report incomplete. Not recorded: ${missing.join('; ')}.`,
+      description: outcomeCount(r) > 1
+        ? `Conflicting test outcomes. Select exactly one conclusion. Review: ${missing.join('; ')}.`
+        : `Report incomplete. Not recorded: ${missing.join('; ')}.`,
       suggestedAction:
         'Record the missing items. Until then a normal result is withheld, and any other result is provisional ("at least").'
     });

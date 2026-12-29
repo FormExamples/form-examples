@@ -22,9 +22,11 @@ Key principles relevant to this form:
 - **Prognostic interpretation** — exercise testing is used not only to detect
   ischaemia but to risk-stratify the patient, which underpins the result
   classification (Axis A) and severity / structured-reporting (Axis B) axes.
-- **Adequacy** — an adequate exercise test reaches ≥85% of the age-predicted
-  maximum heart rate; submaximal or uninterpretable tests are recorded as
-  inconclusive (`test_inconclusive`, `percent_predicted_heart_rate`).
+- **Adequacy** — this example flags an exercise treadmill ECG below
+  85% of predicted maximum heart rate for review. Reaching that percentage
+  alone cannot establish adequate effort and is insufficient as a stopping
+  criterion. See the [ACCF/AHA guideline on exercise testing](https://www.ahajournals.org/doi/10.1161/CIR.0b013e318277d6a0).
+  The example's percentage rule applies only to the treadmill ECG.
 
 Source:
 
@@ -86,7 +88,7 @@ classification and severity axes.
 | --- | --- |
 | ACC/AHA test termination / exertional hypotension | `blood_pressure_response`, `terminated_early`, `reason_for_termination`, `critical-result-alert` flag |
 | ACC/AHA prognostic interpretation | `result_classification` (Axis A), `abnormality_severity` (Axis B) |
-| ACC/AHA adequacy (≥85% predicted HR) | `percent_predicted_heart_rate`, `test_inconclusive` |
+| Example treadmill ECG review (below 85% predicted HR) | `percent_predicted_heart_rate`, `test_inconclusive` |
 | Duke treadmill score | `duke_treadmill_score`, `reporting_category` (Axis B risk band) |
 | RCR / ACC/AHA actionable reporting | `impression`, `recommended_follow_up`, follow-up-urgency axis |
 | Mandatory report sections | report-completeness axis (`report_completeness_percent`) |

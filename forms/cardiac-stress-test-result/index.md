@@ -60,6 +60,16 @@ ischaemia induced at **low workload**, or a **high-risk Duke treadmill score** â
 least-urgent band only when no rule fires
 and the report is complete ([rule](spec/index.md)).
 
+### Incomplete and limited studies
+
+A normal interpretation requires a test type, protocol, haemodynamic
+response, a single negative conclusion and an impression. Contradictory
+outcomes need correction. The example treats an otherwise negative
+treadmill ECG below 85% of predicted maximum heart rate as inconclusive.
+It preserves raised findings and alerts on limited studies. Reaching
+85% alone cannot confirm adequate effort. See the
+[grading rules](spec/index.md) and [clinical references](doc/clinical-references.md).
+
 ### Test types
 
 | Test type | Notes |
@@ -101,7 +111,7 @@ classification, severity, and flags:
 `terminated_early`, `test_positive`, `test_negative`, `test_inconclusive`.
 
 Key haemodynamic measurements: `maximum_heart_rate_bpm`,
-`percent_predicted_heart_rate` (â‰¥85% for an adequate test),
+`percent_predicted_heart_rate`,
 `exercise_duration_minutes`, `mets_achieved` (functional capacity),
 `peak_blood_pressure`, `blood_pressure_response`, and `duke_treadmill_score`.
 

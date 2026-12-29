@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { outcomeCount } from '#lib/engine/utils.js';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -54,6 +55,11 @@
     />
   </Field>
 
+  {#if outcomeCount(d) > 1}
+    <Alert type="warning" heading="Conflicting test outcomes">
+      <p>Select exactly one conclusion. Any raised finding remains visible.</p>
+    </Alert>
+  {/if}
   {#if d.testPositive && d.ischaemicStChanges}
     <Alert type="error" heading="Strongly positive test selected">
       <p>
