@@ -18,6 +18,14 @@ for them.
 
 ### Fixed
 
+- Preserve confirmed malignancy and abnormal findings over `inadequate`
+  specimens in `histopathology-test-result`, withhold `abnormalitySeverity` on
+  `inconclusive` studies, require `specimenType` and `specimenSite` before
+  reporting `normal`, include structured tumour fields in
+  `hasAnyAbnormalFinding`, remove unreachable branches in
+  `deriveRecommendation`, add 9 single-cleared-answer omission checks, and
+  cover `hematology-assessment` and `histopathology-test-result` to 100.0% on
+  both stacks.
 - Classify any `poor`-reliability `hearing-test-result` without abnormal or
   critical findings as `inconclusive` (withholding `abnormalitySeverity`),
   include per-ear hearing-loss type and severity in `hasAnyAbnormalFinding`,

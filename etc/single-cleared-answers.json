@@ -882,5 +882,25 @@
       "flag": "F-INCOMPLETE-REPORT-001",
       "required": {"$": ["pureToneAverageRightDb", "pureToneAverageLeftDb"]}
     }
+  ],
+  "hematology-assessment": [
+    {
+      "persona": "Normal complete blood count and coagulation panel",
+      "before": {"abnormalityLevel": "normal", "abnormalityScore": 0},
+      "after": {"abnormalityLevel": "draft", "abnormalityScore": null},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "bloodCountAnalysis": ["hemoglobin", "whiteBloodCellCount", "plateletCount"]
+      }
+    }
+  ],
+  "histopathology-test-result": [
+    {
+      "persona": "normal-benign-melanocytic-naevus-complete",
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "benign", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["specimenType", "specimenSite", "specimenAdequacy", "microscopicDescription", "diagnosis", "impression"]}
+    }
   ]
 }

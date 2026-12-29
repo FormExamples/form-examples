@@ -137,6 +137,13 @@ record the decision in that form's spec.
   for cylinder `axisDegrees` whenever a non-zero cylinder is prescribed, and for
   patient `birthDate`, `issueDate`, and `expiryDate` before reporting `simple`
   prescription complexity.
+- Review [histopathology test results](../forms/histopathology-test-result/spec/index.md)
+  precedence preserving confirmed malignancy and other abnormal findings over
+  `specimenAdequacy === 'inadequate'`, withholding `abnormalitySeverity` on
+  `inconclusive` studies, requiring `specimenType` and `specimenSite` before
+  reporting `normal`, and treating structured tumour fields (`tumourType`,
+  `histologicalGrade`, `tnmPt`/`tnmPn`/`tnmPm`) as abnormal even when
+  `malignancyPresent` is unset.
 - Review [hearing test results](../forms/hearing-test-result/spec/index.md)
   handling of `poor` `testReliability` as `inconclusive` (withholding
   `abnormalitySeverity` even when an impression is entered), requiring

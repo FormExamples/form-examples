@@ -5,6 +5,54 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['hematology-assessment', 'histopathology-test-result']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const hema = slug === 'hematology-assessment';
+      const name = hema
+        ? 'Normal complete blood count and coagulation panel'
+        : 'normal-benign-melanocytic-naevus-complete';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      await submit.click();
+      if (hema) {
+        const badge = report.locator('.act-score-badge');
+        await expect(badge).toContainText('Normal');
+        await page.fill('#bloodCountAnalysis-hemoglobin', '');
+        await submit.click();
+        await expect(badge).toContainText('Incomplete');
+        await expect(report).toContainText('hemoglobin');
+        await page.fill('#bloodCountAnalysis-hemoglobin', '6.5');
+        await submit.click();
+        await expect(badge).toContainText('Critical');
+      } else {
+        const result = report.locator('.risk-banner-value').first();
+        await expect(result).toHaveText('Normal');
+        await page.selectOption('#specimenAdequacy', '');
+        await submit.click();
+        await expect(result).toHaveText('Incomplete');
+        await expect(report).toContainText('specimen adequacy');
+        await page.selectOption('#specimenAdequacy', 'inadequate');
+        await submit.click();
+        await expect(result).toHaveText('Inconclusive');
+        await page.selectOption('#resectionMargins', 'involved');
+        await submit.click();
+        await expect(result).toHaveText('Critical');
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['genetics-assessment', 'hearing-test-result']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
