@@ -1,3 +1,4 @@
+import { isMeasurement } from './interpretation';
 import type {
   BloodTestResult,
   ResultClassification,
@@ -27,7 +28,7 @@ export interface AnalyteValue {
 
 /** Returns the analyte result values for a result, in panel order. */
 export function analyteValues(r: BloodTestResult): AnalyteValue[] {
-  return [
+  const analytes: AnalyteValue[] = [
     {
       key: 'haemoglobinGL',
       label: 'Haemoglobin',
@@ -138,6 +139,10 @@ export function analyteValues(r: BloodTestResult): AnalyteValue[] {
     { key: 'ferritin', label: 'Ferritin', panel: 'Haematinics', units: 'µg/L', value: r.ferritin },
     { key: 'inr', label: 'INR', panel: 'Coagulation', units: 'ratio', value: r.inr }
   ];
+  for (const item of analytes) {
+    if (!isMeasurement(item.value)) item.value = null;
+  }
+  return analytes;
 }
 
 /** Whether at least one analyte result value was measured (non-null). */

@@ -1,5 +1,5 @@
 import { calculateGrade } from './grader.js';
-import { analyteValues } from './rules.js';
+import { analyteValues, hasSpecimenWarning } from './rules.js';
 import { abnormalitySeverityClass, abnormalitySeverityLabel, emptyResult, followUpUrgencyClass, followUpUrgencyLabel, overallResultStatusLabel, priorityLabel, recommendationLabel, reportStatusLabel, resultClassificationClass, resultClassificationLabel, specimenConditionLabel, specimenTypeLabel } from './types.js';
 
 // Blood Test Result — reporting-clinician wizard
@@ -548,7 +548,7 @@ function renderStep5() {
   const card = sectionCard({
     stepNumber: 5,
     title: 'Interpretation summary',
-    description: 'The overall result status with abnormal- and critical-value flags, and the findings narrative.'
+    description: 'Record the overall status and findings. Critical alerts depend on the reported status or critical-value tick. The example does not check laboratory panic limits.'
   });
 
   card.appendChild(selectInput({
@@ -706,9 +706,7 @@ function updateConditionalAlerts() {
   const preview = calculateGrade(state);
   const visibility = {
     'specimen-warning':
-      state.specimenCondition === 'haemolysed' ||
-      state.specimenCondition === 'clotted' ||
-      state.specimenCondition === 'insufficient',
+      hasSpecimenWarning(state),
     'critical-value-alert':
       state.criticalValuePresent || state.overallResultStatus === 'critical',
     'critical-signoff-alert': preview.followUpUrgency === 'critical-alert'

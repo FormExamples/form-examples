@@ -1,5 +1,14 @@
 import type { BloodTestResult } from './types';
 
+/** Numeric zero is recorded. Missing or invalid imports do not select a band. */
+export function isMeasurement(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0;
+}
+
+export function hasSpecimenWarning(r: BloodTestResult): boolean {
+  return ['insufficient', 'haemolysed', 'lipaemic', 'clotted'].includes(r.specimenCondition);
+}
+
 /**
  * A critical (panic) value auto-escalates Axis A to critical and Axis D to
  * critical-alert. Driven by the reporter-supplied summary flag (and an overall
@@ -16,7 +25,10 @@ export function hasCriticalValue(r: BloodTestResult): boolean {
  */
 export function structuredReportingCategory(r: BloodTestResult): string {
   // Prefer a deviating band when the two measurements compete for the display field.
-  if (r.egfr !== null && (r.egfr < 90 || r.hba1cMmolMol === null || r.hba1cMmolMol < 42)) {
+  if (
+    isMeasurement(r.egfr) &&
+    (r.egfr < 90 || !isMeasurement(r.hba1cMmolMol) || r.hba1cMmolMol < 42)
+  ) {
     if (r.egfr >= 90) return 'eGFR CKD G1 (>=90)';
     if (r.egfr >= 60) return 'eGFR CKD G2 (60-89)';
     if (r.egfr >= 45) return 'eGFR CKD G3a (45-59)';
@@ -24,7 +36,7 @@ export function structuredReportingCategory(r: BloodTestResult): string {
     if (r.egfr >= 15) return 'eGFR CKD G4 (15-29)';
     return 'eGFR CKD G5 (<15)';
   }
-  if (r.hba1cMmolMol !== null) {
+  if (isMeasurement(r.hba1cMmolMol)) {
     if (r.hba1cMmolMol >= 48) return 'HbA1c diabetes range (>=48)';
     if (r.hba1cMmolMol >= 42) return 'HbA1c prediabetes (42-47)';
     return 'HbA1c normal (<42)';
@@ -54,5 +66,8 @@ export function hasAnyClassifiableAbnormality(r: BloodTestResult): boolean {
 
 /** Evaluate both measurements independently of the chosen reporting label. */
 export function hasDeviatingBand(r: BloodTestResult): boolean {
-  return (r.egfr !== null && r.egfr < 90) || (r.hba1cMmolMol !== null && r.hba1cMmolMol >= 42);
+  return (
+    (isMeasurement(r.egfr) && r.egfr < 90) ||
+    (isMeasurement(r.hba1cMmolMol) && r.hba1cMmolMol >= 42)
+  );
 }

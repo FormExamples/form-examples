@@ -21,13 +21,13 @@
   function validate(): boolean {
     const d = resultStore.data;
     const found: { id: string; message: string }[] = [];
-    if (d.reportingClinician.trim() === '') {
+    if (!d.reportingClinician?.trim()) {
       found.push({ id: 'reportingClinician', message: 'Reporting clinician is required.' });
     }
     if (d.reportStatus === '') {
       found.push({ id: 'reportStatus', message: 'Report status is required.' });
     }
-    if (d.impression.trim() === '') {
+    if (!d.impression?.trim()) {
       found.push({ id: 'impression', message: 'Impression is required.' });
     }
     errors = found;

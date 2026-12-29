@@ -47,8 +47,8 @@ rule is the same in every `-test-result` form, and follows [incomplete
 assessments](../../../spec/incomplete-assessment/index.md). In this form, a
 normal result rests on:
 
-- specimen condition
-- result values
+- specimen type and condition
+- at least one measured result value
 - overall result status
 - findings narrative
 - impression
@@ -68,6 +68,24 @@ outcome, not a synonym for blank: an insufficient specimen with no
 impression is inconclusive even beside an abnormal value, which may be an
 artefact of the specimen. Severity, follow-up and flags still show that value.
 
+The example requires a recognised specimen type and condition and an explicit
+overall status. Each analyte is optional. Only finite, non-negative numbers
+count as measurements, including zero. Omitted, null and invalid values
+contribute neither a measurement nor a structured band. Missing text includes
+null, omitted and whitespace-only answers. Withhold the display category
+alongside an incomplete reassuring grade, even when a category was entered.
+
+A haemolysed, lipaemic, clotted or insufficient specimen raises a quality
+warning. Where the result would otherwise be normal, use inconclusive,
+indeterminate category, unknown severity and the existing repeat-test
+pathway. This example cannot assess interference per analyte. A raised
+finding retains its existing priority, including the insufficient-specimen
+exception above. Critical values still depend on the reporter's critical
+flag or overall critical status. There are no inferred laboratory panic
+limits. See the [laboratory guide](https://www.wuth.nhs.uk/media/29829/haematology-user-guide-v-95_doc.pdf#page=28)
+for the distinction between specimen quality and test-specific validity.
+These example rules require clinical review.
+
 `hasAnyAbnormalFinding`-equivalent `hasAbnormalResult` (Axis A's classification predicate) did not look at a deviating structured band (eGFR CKD stage or HbA1c band), so a report with only that kind of finding classified `normal` on Axis A while Axis B graded it independently. Fixed via a new, separate `hasAnyClassifiableAbnormality` predicate used only by `classifyResult` — deliberately **not** folded into `hasAbnormalResult` itself, since `gradeSeverity` calls the narrower predicate first for its own 'moderate' tier and folding the structured-band check in directly would have made its dedicated 'minor' branch unreachable dead code (caught by a real Vitest regression during the fix, not by inspection). Fixed 2026-09-06; previously verified and documented (not silently patched) in `examples/personas.json`.
 
 ## 4. Inputs and outputs
@@ -86,8 +104,8 @@ Required artefacts and their current status:
 | `xml` | generated |
 | `fhir` | generated |
 | `protobuf` | generated |
-| `openapi` | generated — not implemented |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
+| `openapi` | generated |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
 | `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 

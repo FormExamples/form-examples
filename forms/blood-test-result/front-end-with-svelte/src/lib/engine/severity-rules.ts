@@ -37,7 +37,7 @@ export function gradeSeverity(
 } {
   const firedRules: FiredRule[] = [];
   const structured = structuredReportingCategory(r);
-  const category = r.reportingCategory.trim() !== '' ? r.reportingCategory.trim() : structured;
+  const category = r.reportingCategory?.trim() || structured;
 
   if (hasCriticalValue(r)) {
     firedRules.push({
@@ -86,8 +86,8 @@ export function gradeSeverity(
       description: 'Inconclusive study; abnormality severity not established.'
     });
     return {
-      abnormalitySeverity: 'none',
-      reportingCategory: category || 'indeterminate',
+      abnormalitySeverity: '',
+      reportingCategory: 'indeterminate',
       firedRules
     };
   }
@@ -103,7 +103,7 @@ export function gradeSeverity(
     });
     return {
       abnormalitySeverity: '',
-      reportingCategory: r.reportingCategory.trim(),
+      reportingCategory: '',
       firedRules
     };
   }

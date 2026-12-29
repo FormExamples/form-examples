@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { hasSpecimenWarning } from '#lib/engine/interpretation.js';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import Select from '@lilydesignsystem/svelte-headless/Select';
@@ -31,7 +32,7 @@
     </Select>
   </Field>
 
-  {#if d.specimenCondition === 'haemolysed' || d.specimenCondition === 'clotted' || d.specimenCondition === 'insufficient'}
+  {#if hasSpecimenWarning(d)}
     <Alert type="warning" heading="Specimen quality may affect results">
       <p>
         The specimen condition may reduce result reliability and will raise an inadequate-specimen

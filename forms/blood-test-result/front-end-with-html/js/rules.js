@@ -10,6 +10,15 @@
 // The grader (`grader.js`) composes the four axis functions into the full
 // `GradingResult`; `flags.js` raises the safety-critical flags independently.
 
+/** Numeric zero is recorded. Missing or invalid imports do not select a band. */
+function isMeasurement(value) {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0;
+}
+
+function hasSpecimenWarning(r) {
+  return ['insufficient', 'haemolysed', 'lipaemic', 'clotted'].includes(r.specimenCondition);
+}
+
 /**
  * @typedef {import('./types.js').BloodTestResult} BloodTestResult
  * @typedef {import('./types.js').ResultClassification} ResultClassification
@@ -61,7 +70,7 @@ function hasAnyClassifiableAbnormality(r) {
 
 /** Evaluate both measurements independently of the chosen reporting label. */
 function hasDeviatingBand(r) {
-  return (r.egfr !== null && r.egfr < 90) || (r.hba1cMmolMol !== null && r.hba1cMmolMol >= 42);
+  return (isMeasurement(r.egfr) && r.egfr < 90) || (isMeasurement(r.hba1cMmolMol) && r.hba1cMmolMol >= 42);
 }
 
 /**
@@ -72,7 +81,7 @@ function hasDeviatingBand(r) {
  *                   value: number | null }>}
  */
 function analyteValues(r) {
-  return [
+  const analytes = [
     { key: 'haemoglobinGL', label: 'Haemoglobin', panel: 'Full blood count', units: 'g/L', value: r.haemoglobinGL },
     { key: 'whiteCellCount', label: 'White cell count', panel: 'Full blood count', units: '×10⁹/L', value: r.whiteCellCount },
     { key: 'platelets', label: 'Platelets', panel: 'Full blood count', units: '×10⁹/L', value: r.platelets },
@@ -93,6 +102,10 @@ function analyteValues(r) {
     { key: 'ferritin', label: 'Ferritin', panel: 'Haematinics', units: 'µg/L', value: r.ferritin },
     { key: 'inr', label: 'INR', panel: 'Coagulation', units: 'ratio', value: r.inr }
   ];
+  for (const item of analytes) {
+    if (!isMeasurement(item.value)) item.value = null;
+  }
+  return analytes;
 }
 
 /**
@@ -114,7 +127,7 @@ function hasAnyResultValue(r) {
  * Determines the overall reporting conclusion against reference ranges and
  * critical (panic) values:
  * - critical: a critical (panic) value is present.
- * - inconclusive: the specimen was insufficient, with no impression.
+ * - inconclusive: a specimen quality concern prevents a normal conclusion.
  * - abnormal: one or more abnormal results are present.
  * - normal: no abnormal result on an adequate specimen.
  * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
@@ -141,7 +154,7 @@ function classifyResult(r) {
   }
 
   // Before the abnormal rule: a value from an unfit specimen may be an artefact of it.
-  if (r.specimenCondition === 'insufficient' && r.impression.trim() === '') {
+  if (r.specimenCondition === 'insufficient' && !r.impression?.trim()) {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-02',
       axis: 'classification',
@@ -164,6 +177,16 @@ function classifyResult(r) {
   }
 
   // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (hasSpecimenWarning(r)) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCONCLUSIVE-03',
+      axis: 'classification',
+      category: 'specimen-quality',
+      description: 'Specimen quality needs review before a normal result can be confirmed.'
+    });
+    return { resultClassification: 'inconclusive', firedRules };
+  }
+
   if (missingForConclusion(r).length > 0) {
     firedRules.push({
       ruleId: 'R-CLASS-INCOMPLETE-01',
@@ -197,7 +220,7 @@ function classifyResult(r) {
  */
 function structuredReportingCategory(r) {
   // Prefer a deviating band when the two measurements compete for the display field.
-  if (r.egfr !== null && (r.egfr < 90 || r.hba1cMmolMol === null || r.hba1cMmolMol < 42)) {
+  if (isMeasurement(r.egfr) && (r.egfr < 90 || !isMeasurement(r.hba1cMmolMol) || r.hba1cMmolMol < 42)) {
     if (r.egfr >= 90) return 'eGFR CKD G1 (>=90)';
     if (r.egfr >= 60) return 'eGFR CKD G2 (60-89)';
     if (r.egfr >= 45) return 'eGFR CKD G3a (45-59)';
@@ -205,7 +228,7 @@ function structuredReportingCategory(r) {
     if (r.egfr >= 15) return 'eGFR CKD G4 (15-29)';
     return 'eGFR CKD G5 (<15)';
   }
-  if (r.hba1cMmolMol !== null) {
+  if (isMeasurement(r.hba1cMmolMol)) {
     if (r.hba1cMmolMol >= 48) return 'HbA1c diabetes range (>=48)';
     if (r.hba1cMmolMol >= 42) return 'HbA1c prediabetes (42-47)';
     return 'HbA1c normal (<42)';
@@ -237,7 +260,7 @@ function gradeSeverity(r, classification) {
   /** @type {FiredRule[]} */
   const firedRules = [];
   const structured = structuredReportingCategory(r);
-  const category = r.reportingCategory.trim() !== '' ? r.reportingCategory.trim() : structured;
+  const category = r.reportingCategory?.trim() || structured;
 
   if (hasCriticalValue(r)) {
     firedRules.push({
@@ -286,7 +309,7 @@ function gradeSeverity(r, classification) {
       category: 'inconclusive',
       description: 'Inconclusive study; abnormality severity not established.'
     });
-    return { abnormalitySeverity: 'none', reportingCategory: category || 'indeterminate', firedRules };
+    return { abnormalitySeverity: '', reportingCategory: 'indeterminate', firedRules };
   }
 
   // No finding grades the severity, but the report is incomplete: "none" is not yet known.
@@ -300,7 +323,7 @@ function gradeSeverity(r, classification) {
     });
     return {
       abnormalitySeverity: '',
-      reportingCategory: r.reportingCategory.trim(),
+      reportingCategory: '',
       firedRules
     };
   }
@@ -330,7 +353,7 @@ const completenessSections = [
     ruleId: 'R-COMP-HISTORY-01',
     category: 'history',
     label: 'clinical history',
-    present: (r) => r.clinicalHistory.trim() !== ''
+    present: (r) => !!r.clinicalHistory?.trim()
   },
   {
     ruleId: 'R-COMP-RESULTS-01',
@@ -342,19 +365,19 @@ const completenessSections = [
     ruleId: 'R-COMP-COMPARISON-01',
     category: 'comparison',
     label: 'comparison with previous results',
-    present: (r) => r.comparisonWithPrevious.trim() !== ''
+    present: (r) => !!r.comparisonWithPrevious?.trim()
   },
   {
     ruleId: 'R-COMP-FINDINGS-01',
     category: 'findings',
     label: 'findings narrative',
-    present: (r) => r.findingsNarrative.trim() !== ''
+    present: (r) => !!r.findingsNarrative?.trim()
   },
   {
     ruleId: 'R-COMP-IMPRESSION-01',
     category: 'impression',
     label: 'impression',
-    present: (r) => r.impression.trim() !== ''
+    present: (r) => !!r.impression?.trim()
   }
 ];
 
@@ -526,8 +549,12 @@ function gradeFollowUp(r, classification, severity) {
  */
 const conclusionItems = [
   {
+    label: 'specimen type',
+    recorded: (r) => ['serum', 'plasma', 'whole-blood'].includes(r.specimenType)
+  },
+  {
     label: 'specimen condition',
-    recorded: (r) => r.specimenCondition !== ''
+    recorded: (r) => r.specimenCondition === 'satisfactory' || hasSpecimenWarning(r)
   },
   {
     label: 'result values',
@@ -535,15 +562,15 @@ const conclusionItems = [
   },
   {
     label: 'overall result status',
-    recorded: (r) => r.overallResultStatus !== ''
+    recorded: (r) => ['normal', 'abnormal', 'critical'].includes(r.overallResultStatus)
   },
   {
     label: 'findings narrative',
-    recorded: (r) => r.findingsNarrative.trim() !== ''
+    recorded: (r) => !!r.findingsNarrative?.trim()
   },
   {
     label: 'impression',
-    recorded: (r) => r.impression.trim() !== ''
+    recorded: (r) => !!r.impression?.trim()
   }
 ];
 
@@ -555,4 +582,4 @@ function missingForConclusion(r) {
   return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
 }
 
-export { hasCriticalValue, hasAbnormalResult, analyteValues, hasAnyResultValue, structuredReportingCategory, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };
+export { hasSpecimenWarning, isMeasurement, hasCriticalValue, hasAbnormalResult, analyteValues, hasAnyResultValue, structuredReportingCategory, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

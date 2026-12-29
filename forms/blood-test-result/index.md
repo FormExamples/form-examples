@@ -44,8 +44,7 @@ than vetting a request.
 ## Result values
 
 The report stores the quantitative analyte values the laboratory measured. Each
-is a nullable `NUMERIC` (null when the analyte was not measured), interpreted
-against laboratory reference ranges and critical (panic) values.
+is a nullable `NUMERIC`. A null value means the analyte was not measured.
 
 | Panel | Analytes (columns) |
 | --- | --- |
@@ -58,7 +57,7 @@ against laboratory reference ranges and critical (panic) values.
 | Haematinics | `ferritin` |
 | Coagulation | `inr` |
 
-Reference ranges and critical-value thresholds are documented in
+See the discussion of reference ranges and critical-value reporting in
 [`doc/clinical-references.md`](doc/clinical-references.md). The authoritative
 range is always the one issued by the reporting laboratory.
 
@@ -70,18 +69,21 @@ still describe a critical value.
 
 | Axis | Instrument | Output |
 | --- | --- | --- |
-| **A. Result classification** | Overall reporting conclusion against reference ranges and critical values | normal / abnormal / critical / inconclusive |
-| **B. Severity & structured reporting** | Magnitude of deviation from reference range + structured bands (e.g. eGFR CKD stage, glycaemic band) | abnormality severity (none / minor / moderate / major) + a `reporting_category` label |
+| **A. Result classification** | Reported status, flags, specimen quality and structured bands | normal / abnormal / critical / inconclusive |
+| **B. Severity & structured reporting** | Reported abnormality and structured bands (e.g. eGFR CKD stage, glycaemic band) | abnormality severity (none / minor / moderate / major) + a `reporting_category` label |
 | **C. Report completeness** | Mandatory report-section checklist (history, results, comparison, findings, impression) | 0–100 % complete |
 | **D. Follow-up urgency** | Acuity / action escalation rules | routine / recommended / urgent / critical-alert (+ target timeframe + recommended action) |
 
-A **critical (panic) value** (e.g. potassium ≥6.5 mmol/L, sodium <120 mmol/L,
-platelets <20 ×10⁹/L, neutrophils <0.5 ×10⁹/L) **auto-escalates** Axis A to
-*critical* and Axis D to *critical-alert*, and raises the `critical-result-alert`
-flag regardless of the other axes. An **abnormal-but-not-critical** result maps
-to Axis A *abnormal* and Axis D *recommended*. Choose the least-urgent band only
-when no rule fires
-and the report is complete ([rule](spec/index.md)).
+The reporter signals a critical value by ticking `critical_value_present`
+or selecting a critical overall status. Either triggers critical classification,
+a critical alert and the communication flags. The engine does not apply
+laboratory panic limits to individual numbers. Its automatic measurement
+bands cover eGFR and HbA1c.
+
+A normal result needs the specimen type and condition, at least one
+measurement, an overall status, findings and an impression. A specimen
+quality warning prevents a normal result, even with an impression.
+See the [grading rules](spec/index.md) for how raised findings are retained.
 
 ### Overall summary fields
 

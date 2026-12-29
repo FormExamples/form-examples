@@ -442,7 +442,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Blood Test Result grading result \u2014 insufficient-no-values",
-        "summary": "Result Classification: inconclusive; Abnormality Severity: none; Reporting Category: indeterminate; Report Completeness Percent: 40; Follow Up Urgency: recommended; Target Timeframe: within 2 weeks; Recommended Action: Recommend repeat or supplementary testing to resolve the inconclusive result.; Recommendation: repeat-test"
+        "summary": "Result Classification: inconclusive; Reporting Category: indeterminate; Report Completeness Percent: 40; Follow Up Urgency: recommended; Target Timeframe: within 2 weeks; Recommended Action: Recommend repeat or supplementary testing to resolve the inconclusive result.; Recommendation: repeat-test"
       }
     },
     {

@@ -16,9 +16,8 @@ faithful to the conventions below.
 A result form records *what the test measured and what it means* — it is **not**
 a referral. The source-of-truth record is `blood_test_result`; the clinician is
 the report **author/signer** (pathologist, reporting biomedical or clinical
-scientist, authorizing clinician), not a requester. The engine **interprets the
-measured values** against reference ranges and critical (panic) values rather
-than vetting a request.
+scientist, authorizing clinician), not a requester. The engine combines reported status and flags
+with specimen quality and the eGFR and HbA1c bands.
 
 ## Source of truth
 
@@ -31,9 +30,11 @@ generated files.
 
 The result stores nullable `NUMERIC` analyte values across the common panels
 (FBC, U&E / renal, LFT, inflammation, glycaemic, endocrine, haematinics,
-coagulation). Null means the analyte was not measured. Values are interpreted
-against laboratory reference ranges and critical (panic) values documented in
-[`doc/clinical-references.md`](doc/clinical-references.md).
+coagulation). Null means the analyte was not measured. Require at least
+one measured value. Laboratory ranges are background information in
+[`doc/clinical-references.md`](doc/clinical-references.md). The critical
+alert depends on the reporter's critical status or tick. Numeric panic
+thresholds are not implemented.
 
 ## Four-axis grading contract
 

@@ -37,10 +37,9 @@
       <div>
         <dt class="font-semibold text-gray-900">Purpose</dt>
         <dd class="mt-1 text-gray-600">
-          Capturing quantitative analyte results across the common panels — full blood count, urea
-          and electrolytes, liver function, inflammation, glycaemic, endocrine, haematinics, and
-          coagulation — and interpreting them against laboratory reference ranges and critical
-          (panic) values supports timely recognition of results that need urgent clinical action.
+          This example records laboratory measurements and the reporter’s interpretation. Entering a
+          number alone cannot trigger a critical alert. Select Critical as the overall result or
+          tick Critical (panic) value present to record a critical result.
         </dd>
       </div>
       <div>

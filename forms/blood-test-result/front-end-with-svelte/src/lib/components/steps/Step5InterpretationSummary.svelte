@@ -11,7 +11,8 @@
 
 <Fieldset legend="5. Interpretation Summary">
   <p class="hint">
-    The overall result status with abnormal- and critical-value flags, and the findings narrative.
+    Record the overall status and findings. Critical alerts depend on the reported status or
+    critical-value tick. The example does not check laboratory panic limits.
   </p>
 
   <Field label="Overall result status" inputId="overallResultStatus">

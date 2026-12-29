@@ -1,3 +1,4 @@
+import { hasSpecimenWarning, isMeasurement } from './interpretation';
 import type { BloodTestResult, Flag, FlagPriority } from './types';
 import { hasCriticalValue, hasAbnormalResult, hasAnyResultValue } from './utils';
 import { missingForConclusion } from './completeness-rules';
@@ -34,7 +35,7 @@ export function detectFlags(r: BloodTestResult): Flag[] {
     }
 
     // critical value flagged but no supporting detail recorded
-    if (r.criticalValueDetail.trim() === '') {
+    if (!r.criticalValueDetail?.trim()) {
       flags.push({
         flagId: 'F-CRITICAL-RESULT-003',
         category: 'critical-result-alert',
@@ -57,7 +58,7 @@ export function detectFlags(r: BloodTestResult): Flag[] {
   }
 
   // ─── urgent-referral ───
-  if (r.egfr !== null && r.egfr < 30) {
+  if (isMeasurement(r.egfr) && r.egfr < 30) {
     flags.push({
       flagId: 'F-URGENT-REFERRAL-001',
       category: 'urgent-referral',
@@ -68,11 +69,7 @@ export function detectFlags(r: BloodTestResult): Flag[] {
   }
 
   // ─── inadequate-specimen ───
-  if (
-    r.specimenCondition === 'insufficient' ||
-    r.specimenCondition === 'haemolysed' ||
-    r.specimenCondition === 'clotted'
-  ) {
+  if (hasSpecimenWarning(r)) {
     flags.push({
       flagId: 'F-INADEQUATE-SPECIMEN-001',
       category: 'inadequate-specimen',
@@ -83,7 +80,7 @@ export function detectFlags(r: BloodTestResult): Flag[] {
   }
 
   // ─── missing-impression ───
-  if (r.impression.trim() === '') {
+  if (!r.impression?.trim()) {
     flags.push({
       flagId: 'F-MISSING-IMPRESSION-001',
       category: 'missing-impression',
@@ -105,7 +102,7 @@ export function detectFlags(r: BloodTestResult): Flag[] {
   }
 
   // ─── unexpected-finding (abnormal but no originating request linked) ───
-  if (hasAbnormalResult(r) && r.originatingRequestReference.trim() === '') {
+  if (hasAbnormalResult(r) && !r.originatingRequestReference?.trim()) {
     flags.push({
       flagId: 'F-UNEXPECTED-FINDING-001',
       category: 'unexpected-finding',

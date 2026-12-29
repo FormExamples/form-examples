@@ -87,7 +87,7 @@ export const sampleReports: ReportRow[] = [
     reportStatus: 'final',
     reportedDate: '2026-08-21',
     resultClassification: 'inconclusive',
-    abnormalitySeverity: 'none',
+    abnormalitySeverity: '',
     followUpUrgency: 'recommended',
     reportCompletenessPercent: 40,
     flagCount: 4
