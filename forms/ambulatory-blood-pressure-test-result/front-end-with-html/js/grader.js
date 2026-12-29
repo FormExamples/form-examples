@@ -12,8 +12,8 @@ import { classifyResult, gradeCompleteness, gradeFollowUp, gradeSeverity } from 
 //
 // Plus an overall recommendation, the fired-rule audit trail, and safety flags.
 //
-// Invariant: a severe-hypertension result (ABPM average >= 150/95, equivalent
-// to clinic >= 180/120) auto-escalates Axis D to critical-alert and raises the
+// A severe finding or an average reaching the example alert threshold
+// escalates Axis D to critical-alert and raises the
 // critical-result-alert flag, regardless of the other axes. The least-urgent
 // band is only chosen when no rule fires.
 //

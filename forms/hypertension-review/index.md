@@ -64,9 +64,11 @@ than the clinic target.
 | CKD with ACR < 70 mg/mmol, any age | < 140/90 | < 135/85 |
 | CKD with ACR ≥ 70 mg/mmol, any age | < 130/80 | < 125/75 |
 
-When both a clinic and a home/ambulatory reading are present, the home/ambulatory
-reading is the primary basis for control classification (it is less affected by
-white-coat effect); the clinic reading still drives the severe-hypertension flag.
+A severe clinic reading always takes precedence. Otherwise use the complete
+home or ambulatory pair, or a single home value that reaches every possible
+target. A complete clinic pair can substitute for missing home measurements
+when the recorded home value is below every possible target. Never combine
+values from different sources.
 
 ### Control classes
 

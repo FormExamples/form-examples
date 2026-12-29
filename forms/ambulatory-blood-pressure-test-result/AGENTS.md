@@ -43,10 +43,13 @@ identical across every front-end and the back-end.
 - **Axis D — follow-up urgency:** routine / recommended / urgent / critical-alert,
   with a target timeframe and a recommended action.
 
-**Severe hypertension** (ABPM average ≥150/95 mmHg, equivalent to clinic
-≥180/120 mmHg) **auto-escalates** Axis D to *critical-alert* and raises the
-`critical-result-alert` flag regardless of the other axes (NICE NG136 same-day
-specialist review). Choose the least-urgent band only when no rule fires
+In this example, a severe finding or any average of at least 150 mmHg
+systolic or 95 mmHg diastolic triggers a *critical-alert* and raises the
+`critical-result-alert` flag. NICE uses separate clinical criteria for
+same-day referral. The percentage of valid readings takes precedence over
+the adequacy checkbox. Below 70%, a study without raised findings is
+inconclusive even with a written impression. A normal result requires a
+complete daytime or 24-hour pair. Use routine follow-up only when no rule fires
 and the report is complete ([rule](spec/index.md)).
 
 ## Conventions

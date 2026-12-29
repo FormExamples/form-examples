@@ -117,9 +117,15 @@ Every NICE target means "below", so a value equal to the target is uncontrolled:
 140/90 is not controlled.
 
 1. Clinic systolic 180 or more, **or** clinic diastolic 120 or more: `severe-uncontrolled`.
-   One value is enough; the other may be blank.
-2. Otherwise the home or ambulatory reading decides if both its values are recorded, else
-   the clinic reading, else a part-recorded home reading.
+   One value is enough. Report clinic as the source of this override even with
+   a complete home reading.
+2. Otherwise a complete home or ambulatory pair takes precedence. A single
+   home value that reaches even the loosest possible home target establishes
+   uncontrolled blood pressure on its own. A value that could reach the
+   target depending on a missing target answer prevents a controlled result.
+   Otherwise fall back to a clinic pair or a raised clinic value. Never combine
+   a systolic value from one source with a diastolic value from the other.
+   Only finite numbers count as recorded.
 3. Either value at or above the loosest target that the unanswered questions still allow:
    `uncontrolled`.
 4. Both values below the tightest target still possible: `controlled`.

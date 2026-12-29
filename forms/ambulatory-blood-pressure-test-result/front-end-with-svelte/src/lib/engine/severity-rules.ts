@@ -21,7 +21,7 @@ import { missingForConclusion } from './completeness-rules';
  * NG136 / BIHS / ESH ABPM hypertension stage banding. The `reportingCategory`
  * carries the hypertension stage label suitable for downstream structured
  * reporting:
- * - major / severe: a severe-hypertension result (ABPM average >= 150/95).
+ * - major / severe: the example critical alert fired.
  * - moderate / stage 2: ABPM daytime average >= 150/95, or confirmed / masked
  *   hypertension.
  * - minor / stage 1: a raised average below the stage-2 threshold, white-coat
@@ -43,7 +43,7 @@ export function gradeSeverity(
       ruleId: 'R-SEV-MAJOR-01',
       axis: 'severity',
       category: 'severe-hypertension',
-      description: 'Severe hypertension present; abnormality severity graded major.'
+      description: 'The example critical alert sets the severity to major.'
     });
     return { abnormalitySeverity: 'major', reportingCategory: 'severe', firedRules };
   }
@@ -104,7 +104,7 @@ export function gradeSeverity(
       category: 'inconclusive',
       description: 'Inconclusive study; abnormality severity not established.'
     });
-    return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+    return { abnormalitySeverity: '', reportingCategory: 'indeterminate', firedRules };
   }
 
   // No finding grades the severity, but the report is incomplete: "none" is not yet known.

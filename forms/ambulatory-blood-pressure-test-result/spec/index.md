@@ -46,8 +46,10 @@ rule is the same in every `-test-result` form, and follows [incomplete
 assessments](../../../spec/incomplete-assessment/index.md). In this form, a
 normal result rests on:
 
-- recording adequacy
-- daytime or 24-hour average blood pressure
+- recording adequacy (70–100% valid readings, or explicit confirmation
+  when no percentage was recorded)
+- daytime or 24-hour average blood pressure, with finite systolic and
+  diastolic values from the same period
 - findings narrative
 - impression
 
@@ -63,6 +65,22 @@ While any of these is missing:
 Clinical history, comparison with earlier results and similar context lower the
 completeness score, but do not hold back the result. Inconclusive is a recorded
 outcome, not a synonym for blank.
+
+A recorded percentage takes precedence over the adequacy checkbox. Outside
+0–100% the percentage is invalid. Below 70%, in the absence of a raised
+finding, the study is inconclusive even with an impression or a checked
+box. Withhold severity, retain the indeterminate category and show repeat
+monitoring for the legacy `further-imaging` code. Do not let inadequate
+recordings hide raised readings. See the [2024 ESC guidance](https://academic.oup.com/eurheartj/article/45/38/3912/7741010)
+on valid recordings. The percentage alone cannot verify the waking reading
+count required for diagnosis by NICE.
+
+The example preserves its automatic critical alert for a recorded severe
+finding or any average with systolic at least 150 or diastolic at least 95.
+This is a local alert rule. [NICE NG136](https://www.nice.org.uk/guidance/ng136/resources/hypertension-in-adults-diagnosis-and-management-pdf-66141722710213)
+uses 150/95 for the ambulatory daytime part of stage 2. Severe hypertension
+uses clinic measurements and same-day referral has separate criteria.
+Do not describe the two thresholds as equivalent.
 
 `hasAnyAbnormalFinding` (Axis A's classification predicate) did not check `nighttimeHypertensive`, so a nocturnal-hypertension-only study classified `normal` on Axis A while Axis B graded it independently. Fixed by adding `nighttimeHypertensive(r)` to `hasAnyAbnormalFinding`, and separately widened `F-UNEXPECTED-FINDING-001` to add `severeByAverages(r)` — both in `js/rules.js`/`js/flags.js` and `src/lib/engine/utils.ts`/`flagged-issues.ts`. Fixed 2026-09-06; previously verified and documented (not silently patched) in `examples/personas.json`.
 

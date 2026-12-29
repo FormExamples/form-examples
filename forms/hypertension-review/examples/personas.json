@@ -390,7 +390,7 @@
             },
             "group": "Age under 80, CKD with ACR under 70 mg/mmol"
           },
-          "primarySource": "home",
+          "primarySource": "clinic",
           "hypertensionStage": "stage-3-severe"
         },
         "reviewStatus": "complete",
@@ -445,7 +445,7 @@
           {
             "id": "R-CONTROL-01",
             "category": "control",
-            "description": "Control classified Severe uncontrolled against the home reading"
+            "description": "Control classified Severe uncontrolled against the clinic reading"
           },
           {
             "id": "R-STAGE-01",

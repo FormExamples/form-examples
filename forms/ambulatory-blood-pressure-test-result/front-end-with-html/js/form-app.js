@@ -1,5 +1,5 @@
 import { calculateGrade } from './grader.js';
-import { severeByAverages } from './rules.js';
+import { recordingIsInadequate, severeByAverages } from './rules.js';
 import { abnormalitySeverityClass, abnormalitySeverityLabel, emptyResult, followUpUrgencyClass, followUpUrgencyLabel, priorityLabel, recommendationLabel, resultClassificationClass, resultClassificationLabel } from './types.js';
 
 // Ambulatory Blood Pressure (ABPM) Test Result — report-entry wizard
@@ -411,7 +411,7 @@ function renderStep2() {
     items: [
       {
         field: 'recordingAdequate',
-        text: 'Recording met the adequacy threshold for a diagnostic interpretation'
+        text: 'Confirm recording adequacy if no percentage was entered'
       }
     ]
   }));
@@ -450,7 +450,7 @@ function renderStep4() {
   const card = sectionCard({
     stepNumber: 4,
     title: 'Average blood pressures',
-    description: 'The daytime, nighttime, and 24-hour averaged blood pressures (mmHg). Daytime average >= 135/85 confirms hypertension; an ABPM average >= 150/95 is severe.'
+    description: 'The daytime, nighttime, and 24-hour averaged blood pressures (mmHg). This example raises a critical alert for any average of at least 150 systolic or 95 diastolic.'
   });
 
   const grid = document.createElement('div');
@@ -490,8 +490,8 @@ function renderStep4() {
   card.appendChild(liveAlert({
     id: 'severe-alert',
     type: 'error',
-    heading: 'Severe hypertension.',
-    message: 'An average at or above 150/95 mmHg (equivalent to clinic >= 180/120) auto-escalates the follow-up urgency to a critical alert. Arrange same-day specialist review and communicate the result to the referrer on sign-off.'
+    heading: 'Critical alert.',
+    message: 'This average triggered the example critical alert. Assess the need for same-day review using clinical criteria.'
   }));
 
   return card;
@@ -578,7 +578,7 @@ function renderStep7() {
     id: 'critical-alert',
     type: 'error',
     heading: 'Critical-result alert.',
-    message: 'This report contains a severe-hypertension result. Communicate the result directly to the referrer and record it below before signing.'
+    message: 'This report has a critical alert. Communicate the result directly to the referrer and record it below before signing.'
   }));
 
   card.appendChild(readOnlyReadout({
@@ -658,11 +658,7 @@ function refreshLivePreview() {
 
   const inadequate = document.getElementById('inadequate-alert');
   if (inadequate) {
-    inadequate.hidden = !(
-      !state.recordingAdequate &&
-      state.validReadingsPercent !== null &&
-      state.validReadingsPercent < 70
-    );
+    inadequate.hidden = !recordingIsInadequate(state);
   }
 
   const severe = document.getElementById('severe-alert');

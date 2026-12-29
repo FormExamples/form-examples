@@ -52,9 +52,10 @@ See [`index.md`](./index.md) for the full design and the section table, and
   }
   ```
 - **Algorithm:** select the BP target from age band, CKD and urine ACR (home/ambulatory target is 5 mmHg lower than clinic on each of
-  systolic and diastolic); classify control against the primary reading (home if
-  present, else clinic); the clinic reading always drives the ≥ 180/120 severe
-  flag; stage from the raw readings; grade completeness against the core review
+  systolic and diastolic). A severe clinic reading takes precedence. Otherwise
+  use a complete or definitely raised home reading. An ambiguous home value
+  prevents a controlled classification from clinic readings alone. Stage
+  from the raw readings and grade completeness against the core review
   components. See spec §4. Pure function, no I/O.
 - **Engine files:** `types.ts`, `utils.ts`, `review-rules.ts`,
   `review-grader.ts`, `flagged-issues.ts`.

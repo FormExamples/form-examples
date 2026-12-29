@@ -5,6 +5,41 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+const ambulatory = 'ambulatory-blood-pressure-test-result';
+if (slugs.includes(ambulatory)) {
+  test('ambulatory recording percentage takes precedence over a checked box and impression', async ({ page }) => {
+    const server = await serveDir(htmlDir(ambulatory));
+    try {
+      const { personas } = JSON.parse(readFileSync(htmlDir(ambulatory) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === 'normal-adequate-study');
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const report = page.locator('#report');
+      const submit = page.locator('#submit-btn');
+      const percentage = page.locator('#validReadingsPercent');
+      await percentage.fill('69.9');
+      await expect(page.locator('#inadequate-alert')).toBeVisible();
+      await submit.click();
+      await expect(report).toContainText('Inconclusive');
+      await expect(report).toContainText('Repeat monitoring');
+      await percentage.fill('70');
+      await expect(page.locator('#inadequate-alert')).toBeHidden();
+      await submit.click();
+      await expect(report).toContainText('Normal');
+      await expect(report).not.toContainText('Repeat monitoring');
+      await page.locator('#daytimeAverageSystolic').fill('150');
+      await percentage.fill('45');
+      await submit.click();
+      await expect(report).toContainText('Critical alert');
+      await expect(report).not.toContainText('equivalent to clinic');
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const [slug, persona, section, key, missing, answer, raised] of [
   ['bowel-cancer-screening-with-faecal-immunochemical-test', 'negative-routine-recall',
     'kit', 'sampleAdequacy', 'sample adequacy', '#symptoms-redFlagSymptoms-yes', 'Urgent suspected-cancer referral'],

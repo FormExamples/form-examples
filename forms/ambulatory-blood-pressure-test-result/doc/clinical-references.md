@@ -18,23 +18,24 @@ lower than readings taken in a clinic.
 Key thresholds relevant to this form:
 
 - **Daytime (waking-hours) average ≥135/85 mmHg confirms hypertension** when
-  the clinic blood pressure is ≥140/90 mmHg. This is **stage 1** hypertension;
-  a daytime average ≥150/95 mmHg is **stage 2**. This maps to the
+  the clinic blood pressure is ≥140/90 mmHg. Stage 2 uses a
+  daytime average of at least 150/95 alongside clinic BP of at least 160/100
+  and below the severe range. This maps to the
   `daytime_average_systolic` / `daytime_average_diastolic` fields, the
   `hypertension_confirmed` structured flag, the `reporting_category` stage
   label, and Axes A and B.
 - **24-hour average ≥130/80 mmHg** indicates hypertension; maps to the
   `twenty_four_hour_average_*` fields.
-- **Severe / accelerated hypertension** — a clinic BP ≥180/120 mmHg (ABPM
-  average equivalent ≥150/95) with signs of retinal haemorrhage or
-  papilloedema, or with life-threatening symptoms, warrants **same-day
-  specialist review**. This maps to the `severe_hypertension` structured flag,
-  the Axis D `critical-alert` escalation, and the `critical-result-alert` safety
-  flag.
-- **Measurement standard** — at least 2 measurements per hour during usual
-  waking hours, using the average of at least 14 measurements; recordings below
-  this standard reduce diagnostic adequacy (`valid_readings_percent`,
-  `recording_adequate`, `inadequate-technique` flag).
+- **Severe hypertension** uses clinic systolic BP of at least 180 mmHg or
+  diastolic BP of at least 120 mmHg. NG136 §1.5.2 specifies accompanying
+  signs or symptoms for same-day referral. The example's automatic critical
+  alert uses the severe finding or any average reaching 150 systolic or 95
+  diastolic. It cannot establish those referral criteria.
+- **Measurement standard** — NICE calls for at least two measurements per
+  hour during usual waking hours and an average of at least 14 waking
+  measurements. The example captures only the valid percentage and a
+  checkbox. Its 70% threshold follows the [2024 ESC guidance](https://academic.oup.com/eurheartj/article/45/38/3912/7741010)
+  on usable readings. The waking count remains unknown.
 
 Sources:
 
@@ -95,8 +96,8 @@ referral's clinic reading.
 | NICE NG136 ABPM daytime ≥135/85 | `daytime_average_*`, `hypertension_confirmed`, Axes A/B |
 | NICE NG136 stage banding (≥135/85 stage 1, ≥150/95 stage 2) | `reporting_category` (Axis B) |
 | NICE NG136 24-hour ≥130/80 | `twenty_four_hour_average_*` |
-| NICE NG136 severe / same-day review (clinic ≥180/120, ABPM ≥150/95) | `severe_hypertension`, Axis D `critical-alert`, `critical-result-alert` flag |
-| NICE NG136 measurement standard | `valid_readings_percent`, `recording_adequate`, `inadequate-technique` flag |
+| Example automatic critical alert | `severe_hypertension`, Axis D `critical-alert`, `critical-result-alert` flag |
+| Recording quality (valid percentage only) | `valid_readings_percent`, `recording_adequate`, `inadequate-technique` flag |
 | ESH nocturnal dipping classification | `nocturnal_dip_percent`, `dipper_status` |
 | ESH nocturnal hypertension ≥120/70 | `nighttime_average_*`, `nocturnal_hypertension` |
 | White-coat / masked hypertension | `white_coat_effect`, `masked_hypertension`, `discrepancy-with-request` flag |

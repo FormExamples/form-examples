@@ -11,9 +11,9 @@ import type {
   Sex
 } from './types';
 
-/** A numeric field is present when it is neither null/undefined nor NaN. */
+/** Only finite numeric readings count, including after import. */
 export function present(v: number | null | undefined): v is number {
-  return v !== null && v !== undefined && !Number.isNaN(v);
+  return typeof v === 'number' && Number.isFinite(v);
 }
 
 /** Control-status label for display. */

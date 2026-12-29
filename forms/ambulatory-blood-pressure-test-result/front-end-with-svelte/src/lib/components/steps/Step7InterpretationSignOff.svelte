@@ -35,8 +35,8 @@
   {#if preview.followUpUrgency === 'critical-alert'}
     <Alert type="error" heading="Critical-result alert">
       <p>
-        This report contains a severe-hypertension result. Communicate the result directly to the
-        referrer and record it below before signing.
+        This report has a critical alert. Communicate the result directly to the referrer and record
+        it below before signing.
       </p>
     </Alert>
   {/if}

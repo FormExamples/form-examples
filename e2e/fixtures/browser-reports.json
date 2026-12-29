@@ -221,8 +221,8 @@
     },
     "critical-severe-hypertension": {
       "summary": "ABPM Test Result — Graded Report Graded 9/3/2026, 12:00:00 PM RESULT CLASSIFICATION Critical Critical alert Four-axis interpretation grade Axis A — Classificati",
-      "report": "-VqVqWUXdZ9dadDErlvXnuaJInNaq3JRpUExFeYZYR8",
-      "oracle": "I1VS-lbT3iwuBwmR2LW8uu99vf7nDK5vbo2oCOsow88"
+      "report": "tjFP98rweO2y_qWX3RLHTBaOHcq8KHe2wCekYySMLXk",
+      "oracle": "xqAmsXnVoIX8oDXZG-OiQMqpey0wr2wCqycD7GVx2FY"
     },
     "masked-hypertension": {
       "summary": "ABPM Test Result — Graded Report Graded 9/3/2026, 12:00:00 PM RESULT CLASSIFICATION Abnormal Recommended Four-axis interpretation grade Axis A — Classification ",
@@ -240,14 +240,14 @@
       "oracle": "baVVJyyAUwqpMbzPGrqKAa6Nm3UDJxwQDKfgnX4-SmU"
     },
     "inconclusive-inadequate-recording": {
-      "summary": "ABPM Test Result — Graded Report Graded 9/3/2026, 12:00:00 PM RESULT CLASSIFICATION Incomplete Recommended Report incomplete. Not recorded: daytime or 24-hour a",
-      "report": "QoS4dK5M73Rk5oFx3ptRW4flTHrCI7bnUB4kBzLYjrM",
-      "oracle": "43-GbwpAPv6TIGxB5l5VT3QzD-pJJzssJX7Jq_wUbOA"
+      "summary": "ABPM Test Result — Graded Report Graded 9/3/2026, 12:00:00 PM RESULT CLASSIFICATION Inconclusive Recommended Report incomplete. Not recorded: daytime or 24-hour",
+      "report": "Cwzek3_2BzNBy5bhSFMLy50yT_7gMiU4wNBYYeU65hE",
+      "oracle": "ZJUAqk3L0mn6yHD8_YWAH-xcqGxqTQKdWS15bLCd7hw"
     },
     "partly-answered-result-withheld": {
       "summary": "ABPM Test Result — Graded Report Graded 9/3/2026, 12:00:00 PM RESULT CLASSIFICATION Incomplete Incomplete Report incomplete. Not recorded: daytime or 24-hour av",
-      "report": "w2SZwZ5vPHMJa9Lwo4O7Sm5UmDGjWbnM8XyzlLG0_-Q",
-      "oracle": "fWg3eu6npPbNC4Q7tkT7p09QebvjpziD-lMG1_ZMPLo"
+      "report": "EwJ8sGZ3-f0ZcKiLsWxWiHOHxmJpAI1p5oliAB8GwXw",
+      "oracle": "hgl0IZqZ2KGiECGH7E2ZQZtFaNeRW3hOfYt03r4pucs"
     }
   },
   "anaesthetic-record": {
@@ -4035,8 +4035,8 @@
     },
     "severe-uncontrolled": {
       "summary": "Hypertension Annual Review Report Generated 9/3/2026, 12:00:00 PM CONTROL STATUS Severe uncontrolled Stage 3 (severe) REVIEW COMPLETENESS Complete 8 of 8 compon",
-      "report": "gHldzeDuaRK4MGBk8_Y2WoT2RBvCE02NgibU5i2oYZ0",
-      "oracle": "G5DzfWJ0xhDQqTEU0tk5B-IwMM4ujlZFWPUDRzj1UGk"
+      "report": "Mknyf8R01mckRdv9E16MLEIpZYA2OetDRgwdMZHDL2o",
+      "oracle": "8ZdFWnfnkAbmIyjHk0f7TbfO-HT6Tsjt6qYSNEDJC_4"
     },
     "nice-140-90-is-not-controlled": {
       "summary": "Hypertension Annual Review Report Generated 9/3/2026, 12:00:00 PM CONTROL STATUS Uncontrolled Stage 1 REVIEW COMPLETENESS Complete 8 of 8 components Blood-press",

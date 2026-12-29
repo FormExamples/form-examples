@@ -158,7 +158,10 @@ describe('control classification', () => {
     d.clinicBp.clinicDiastolic = 96;
     d.homeBp.homeSystolic = 120; // even a normal home reading does not override severe
     d.homeBp.homeDiastolic = 78;
-    expect(classifyControl(d).controlClass).toBe('severe-uncontrolled');
+    expect(classifyControl(d)).toEqual({
+      controlClass: 'severe-uncontrolled',
+      primarySource: 'clinic'
+    });
   });
 
   it('gives no class when no reading is present', () => {

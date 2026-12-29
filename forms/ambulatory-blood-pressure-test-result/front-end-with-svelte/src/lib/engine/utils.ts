@@ -21,7 +21,7 @@ export const TWENTY_FOUR_HOUR_HTN_DIASTOLIC = 80;
 /** Nighttime / nocturnal hypertension threshold (>= 120/70). */
 export const NIGHTTIME_HTN_SYSTOLIC = 120;
 export const NIGHTTIME_HTN_DIASTOLIC = 70;
-/** Severe-hypertension threshold (ABPM average >= 150/95 ≈ clinic >= 180/120). */
+/** Example automatic critical alert threshold for any ABPM average. */
 export const SEVERE_HTN_SYSTOLIC = 150;
 export const SEVERE_HTN_DIASTOLIC = 95;
 /** Stage-2 hypertension threshold (ABPM daytime average >= 150/95 in NICE banding). */
@@ -64,7 +64,7 @@ export function nighttimeHypertensive(r: AmbulatoryBloodPressureResult): boolean
 }
 
 /**
- * Whether the study shows severe hypertension by the averaged measurements
+ * Whether the averages trigger the example alert
  * (any average >= 150/95). Mirrors the structured `severeHypertension` boolean.
  */
 export function severeByAverages(r: AmbulatoryBloodPressureResult): boolean {
@@ -108,22 +108,42 @@ export function hasAnyAbnormalFinding(r: AmbulatoryBloodPressureResult): boolean
 
 /** Whether the recording met the adequacy threshold (>= 70% valid readings). */
 export function recordingIsAdequate(r: AmbulatoryBloodPressureResult): boolean {
-  if (r.recordingAdequate) return true;
-  return r.validReadingsPercent !== null && r.validReadingsPercent >= ADEQUATE_READINGS_PERCENT;
+  const percent: unknown = r.validReadingsPercent;
+  if (percent == null || percent === '') return r.recordingAdequate === true;
+  return typeof percent === 'number' && percent >= ADEQUATE_READINGS_PERCENT && percent <= 100;
 }
 
 /** Whether the recording is inadequate (low valid-readings percentage). */
 export function recordingIsInadequate(r: AmbulatoryBloodPressureResult): boolean {
-  return (
-    !r.recordingAdequate &&
-    r.validReadingsPercent !== null &&
-    r.validReadingsPercent < ADEQUATE_READINGS_PERCENT
-  );
+  const percent = r.validReadingsPercent;
+  return typeof percent === 'number' && percent >= 0 && percent < ADEQUATE_READINGS_PERCENT;
 }
 
 // ──────────────────────────────────────────────
 // Display labels
 // ──────────────────────────────────────────────
+
+export function recordingAdequacyLabel(r: AmbulatoryBloodPressureResult): string {
+  if (recordingIsAdequate(r)) return 'Yes';
+  return recordingIsInadequate(r) ? 'No' : 'Incomplete';
+}
+
+export function recommendationLabel(value: string): string {
+  switch (value) {
+    case 'no-action':
+      return 'No action';
+    case 'routine-follow-up':
+      return 'Routine follow-up';
+    case 'further-imaging':
+      return 'Repeat monitoring';
+    case 'specialist-referral':
+      return 'Specialist referral';
+    case 'urgent-review':
+      return 'Urgent review';
+    default:
+      return 'Incomplete';
+  }
+}
 
 /** Axis A result-classification display label. */
 export function resultClassificationLabel(value: string): string {

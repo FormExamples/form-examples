@@ -13,8 +13,8 @@
 
 <Fieldset legend="4. Average Blood Pressures">
   <p class="hint">
-    The daytime, nighttime, and 24-hour averaged blood pressures (mmHg). Daytime average >= 135/85
-    confirms hypertension; an ABPM average >= 150/95 is severe.
+    The daytime, nighttime, and 24-hour averaged blood pressures (mmHg). This example raises a
+    critical alert for any average of at least 150 systolic or 95 diastolic.
   </p>
 
   <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -83,11 +83,10 @@
   </div>
 
   {#if severe}
-    <Alert type="error" heading="Severe hypertension">
+    <Alert type="error" heading="Critical alert">
       <p>
-        An average at or above 150/95 mmHg (equivalent to clinic >= 180/120) auto-escalates the
-        follow-up urgency to a critical alert. Arrange same-day specialist review and communicate
-        the result to the referrer on sign-off.
+        This average triggered the example critical alert. Assess the need for same-day review using
+        clinical criteria.
       </p>
     </Alert>
   {/if}

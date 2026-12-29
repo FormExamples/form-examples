@@ -1,4 +1,13 @@
 import type { AmbulatoryBloodPressureResult, FiredRule } from './types';
+import { recordingIsAdequate, recordingIsInadequate } from './utils';
+
+export function hasAveragePair(r: AmbulatoryBloodPressureResult): boolean {
+  return (
+    (Number.isFinite(r.daytimeAverageSystolic) && Number.isFinite(r.daytimeAverageDiastolic)) ||
+    (Number.isFinite(r.twentyFourHourAverageSystolic) &&
+      Number.isFinite(r.twentyFourHourAverageDiastolic))
+  );
+}
 
 /** A mandatory report section, used to compute Axis C completeness. */
 interface SectionCheck {
@@ -24,9 +33,7 @@ const sections: SectionCheck[] = [
     ruleId: 'R-COMP-AVERAGES-01',
     category: 'averages',
     label: 'averaged blood-pressure measurements',
-    present: (r) =>
-      (r.daytimeAverageSystolic !== null && r.daytimeAverageDiastolic !== null) ||
-      (r.twentyFourHourAverageSystolic !== null && r.twentyFourHourAverageDiastolic !== null)
+    present: hasAveragePair
   },
   {
     ruleId: 'R-COMP-DIPPING-01',
@@ -88,13 +95,11 @@ const conclusionItems: {
 }[] = [
   {
     label: 'recording adequacy',
-    recorded: (r) => r.recordingAdequate || r.validReadingsPercent !== null
+    recorded: (r) => recordingIsAdequate(r) || recordingIsInadequate(r)
   },
   {
     label: 'daytime or 24-hour average blood pressure',
-    recorded: (r) =>
-      (r.daytimeAverageSystolic !== null && r.daytimeAverageDiastolic !== null) ||
-      (r.twentyFourHourAverageSystolic !== null && r.twentyFourHourAverageDiastolic !== null)
+    recorded: hasAveragePair
   },
   {
     label: 'findings narrative',

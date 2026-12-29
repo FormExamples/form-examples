@@ -650,7 +650,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Ambulatory Blood Pressure Test Result grading result \u2014 critical-severe-hypertension",
-        "summary": "Result Classification: critical; Abnormality Severity: major; Reporting Category: severe; Report Completeness Percent: 100; Follow Up Urgency: critical-alert; Target Timeframe: same-day; Recommended Action: Arrange same-day specialist review and communicate the critical result directly to the referrer now; document the conversation.; Recommendation: urgent-review"
+        "summary": "Result Classification: critical; Abnormality Severity: major; Reporting Category: severe; Report Completeness Percent: 100; Follow Up Urgency: critical-alert; Target Timeframe: same-day; Recommended Action: Communicate the alert to the referrer now and document the conversation. Assess the need for same-day review using clinical criteria.; Recommendation: urgent-review"
       }
     },
     {
@@ -690,7 +690,7 @@
           "reference": "urn:uuid:ab69228e-b25c-5332-bfa5-0192b3e6e40b"
         },
         "identifiedDateTime": "2026-04-09T10:00:00+00:00",
-        "detail": "A severe-hypertension result (ABPM average >= 150/95, equivalent to clinic >= 180/120) is present; classified as critical."
+        "detail": "A severe finding or an average of at least 150 systolic or 95 diastolic triggered the example critical alert."
       }
     },
     {
@@ -730,7 +730,7 @@
           "reference": "urn:uuid:ab69228e-b25c-5332-bfa5-0192b3e6e40b"
         },
         "identifiedDateTime": "2026-04-09T10:00:00+00:00",
-        "detail": "Severe hypertension present; abnormality severity graded major."
+        "detail": "The example critical alert sets the severity to major."
       }
     },
     {
@@ -770,7 +770,7 @@
           "reference": "urn:uuid:ab69228e-b25c-5332-bfa5-0192b3e6e40b"
         },
         "identifiedDateTime": "2026-04-09T10:00:00+00:00",
-        "detail": "Severe hypertension auto-escalates follow-up urgency to critical-alert regardless of the other axes (NICE NG136 same-day specialist review)."
+        "detail": "This example escalates follow-up to critical-alert regardless of the other axes."
       }
     },
     {
@@ -810,11 +810,11 @@
           "reference": "urn:uuid:ab69228e-b25c-5332-bfa5-0192b3e6e40b"
         },
         "identifiedDateTime": "2026-04-09T10:00:00+00:00",
-        "detail": "A severe-hypertension result (ABPM average >= 150/95, equivalent to clinic >= 180/120) is present.",
+        "detail": "A severe finding or an average of at least 150 systolic or 95 diastolic triggered the example critical alert.",
         "mitigation": [
           {
             "action": {
-              "text": "Arrange same-day specialist review and communicate the critical result to the referrer immediately; document the communication."
+              "text": "Communicate the alert to the referrer now and document the conversation. Assess the need for same-day review using clinical criteria."
             }
           }
         ]

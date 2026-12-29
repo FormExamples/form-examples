@@ -26,8 +26,8 @@ import { present } from './utils';
 export function missingTargetAnswers(data: AssessmentData): string[] {
   const { chronicKidneyDisease } = data.diagnosis;
   const missing: string[] = [];
-  if (data.identification.ageBand === '') missing.push('age band');
-  if (chronicKidneyDisease === '') missing.push('chronic kidney disease');
+  if (!data.identification.ageBand) missing.push('age band');
+  if (!chronicKidneyDisease) missing.push('chronic kidney disease');
   if (chronicKidneyDisease !== 'no' && !present(data.urine.urineAcr)) {
     missing.push('urine ACR');
   }
@@ -80,7 +80,7 @@ function targetRange(data: AssessmentData) {
       known ? acr >= 70 : true
     ),
     loosest: clinicTarget(
-      ageBand === '>=80' || ageBand === '',
+      ageBand === '>=80' || !ageBand,
       chronicKidneyDisease === 'yes',
       known && acr >= 70
     )
@@ -91,7 +91,7 @@ function targetRange(data: AssessmentData) {
  * Classify blood-pressure control (spec §4.2).
  *
  * One clinic value of 180 systolic or 120 diastolic is enough for severe. Otherwise the
- * home or ambulatory reading decides if it is complete, else the clinic reading. One
+ * home or ambulatory reading decides if complete or definitely raised. One
  * value at or above the target is enough for uncontrolled; controlled needs both values,
  * below every target still possible. In any other case the class is ''.
  */
@@ -104,31 +104,32 @@ export function classifyControl(data: AssessmentData): {
   const clinicValues = [c.clinicSystolic, c.clinicDiastolic].filter(present).length;
   const homeValues = [h.homeSystolic, h.homeDiastolic].filter(present).length;
 
-  let primarySource: PrimarySource = 'none';
-  if (homeValues === 2) primarySource = 'home';
-  else if (clinicValues > 0) primarySource = 'clinic';
-  else if (homeValues > 0) primarySource = 'home';
-
   const atLeast = (value: number | null, limit: number) =>
     value !== null && present(value) && value >= limit;
   if (atLeast(c.clinicSystolic, 180) || atLeast(c.clinicDiastolic, 120)) {
-    return { controlClass: 'severe-uncontrolled', primarySource };
+    return { controlClass: 'severe-uncontrolled', primarySource: 'clinic' };
   }
-  if (primarySource === 'none') return { controlClass: '', primarySource };
-
-  const home = primarySource === 'home';
-  const systolic = home ? h.homeSystolic : c.clinicSystolic;
-  const diastolic = home ? h.homeDiastolic : c.clinicDiastolic;
-  const complete = present(systolic) && present(diastolic);
-  const reaches = (clinic: { systolic: number; diastolic: number }) => {
-    const target = home ? homeTarget(clinic) : clinic;
-    return atLeast(systolic, target.systolic) || atLeast(diastolic, target.diastolic);
-  };
 
   const { tightest, loosest } = targetRange(data);
-  if (reaches(loosest)) return { controlClass: 'uncontrolled', primarySource };
-  if (complete && !reaches(tightest)) return { controlClass: 'controlled', primarySource };
-  return { controlClass: '', primarySource };
+  const homeReaches = (target: { systolic: number; diastolic: number }) =>
+    atLeast(h.homeSystolic, target.systolic) || atLeast(h.homeDiastolic, target.diastolic);
+  const clinicReaches = (target: { systolic: number; diastolic: number }) =>
+    atLeast(c.clinicSystolic, target.systolic) || atLeast(c.clinicDiastolic, target.diastolic);
+
+  if (homeReaches(homeTarget(loosest)))
+    return { controlClass: 'uncontrolled', primarySource: 'home' };
+  const homeMayBeHigh = homeReaches(homeTarget(tightest));
+  if (homeValues === 2) {
+    return { controlClass: homeMayBeHigh ? '' : 'controlled', primarySource: 'home' };
+  }
+  if (clinicReaches(loosest)) return { controlClass: 'uncontrolled', primarySource: 'clinic' };
+  if (homeMayBeHigh || (homeValues && !clinicValues))
+    return { controlClass: '', primarySource: 'home' };
+  if (!clinicValues) return { controlClass: '', primarySource: 'none' };
+  return {
+    controlClass: clinicValues === 2 && !clinicReaches(tightest) ? 'controlled' : '',
+    primarySource: 'clinic'
+  };
 }
 
 /**

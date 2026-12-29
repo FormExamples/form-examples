@@ -5,7 +5,7 @@ import {
   nighttimeHypertensive,
   severeByAverages
 } from './utils';
-import { missingForConclusion } from './completeness-rules';
+import { hasAveragePair, missingForConclusion } from './completeness-rules';
 
 /**
  * Detects safety-critical flags independently of the four axes. Flag
@@ -23,9 +23,9 @@ export function detectFlags(r: AmbulatoryBloodPressureResult): Flag[] {
       category: 'critical-result-alert',
       priority: 'high',
       description:
-        'A severe-hypertension result (ABPM average >= 150/95, equivalent to clinic >= 180/120) is present.',
+        'A severe finding or an average of at least 150 systolic or 95 diastolic triggered the example critical alert.',
       suggestedAction:
-        'Arrange same-day specialist review and communicate the critical result to the referrer immediately; document the communication.'
+        'Communicate the alert to the referrer now and document the conversation. Assess the need for same-day review using clinical criteria.'
     });
 
     // critical result that has not yet been communicated
@@ -34,8 +34,7 @@ export function detectFlags(r: AmbulatoryBloodPressureResult): Flag[] {
         flagId: 'F-CRITICAL-RESULT-002',
         category: 'critical-result-alert',
         priority: 'high',
-        description:
-          'Severe hypertension present but the result has not been recorded as communicated.',
+        description: 'Communication of the critical result has not been recorded.',
         suggestedAction: 'Contact the referrer now and record who was informed, with date and time.'
       });
     }
@@ -101,12 +100,12 @@ export function detectFlags(r: AmbulatoryBloodPressureResult): Flag[] {
   }
 
   // ─── missing-measurement (no averages recorded) ───
-  if (r.daytimeAverageSystolic === null && r.twentyFourHourAverageSystolic === null) {
+  if (!hasAveragePair(r)) {
     flags.push({
       flagId: 'F-MISSING-MEASUREMENT-001',
       category: 'missing-measurement',
       priority: 'low',
-      description: 'No daytime or 24-hour average blood pressure was recorded.',
+      description: 'No complete daytime or 24-hour average blood pressure was recorded.',
       suggestedAction: 'Record the averaged blood-pressure measurements for interpretation.'
     });
   }

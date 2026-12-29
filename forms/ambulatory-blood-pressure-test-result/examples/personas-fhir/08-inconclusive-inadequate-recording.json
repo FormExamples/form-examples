@@ -509,7 +509,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Ambulatory Blood Pressure Test Result grading result \u2014 inconclusive-inadequate-recording",
-        "summary": "Result Classification: inconclusive; Abnormality Severity: none; Reporting Category: indeterminate; Report Completeness Percent: 40; Follow Up Urgency: recommended; Target Timeframe: within 4 weeks; Recommended Action: Recommend repeat ambulatory or home monitoring to obtain an adequate study.; Recommendation: further-imaging"
+        "summary": "Result Classification: inconclusive; Reporting Category: indeterminate; Report Completeness Percent: 40; Follow Up Urgency: recommended; Target Timeframe: within 4 weeks; Recommended Action: Recommend repeat ambulatory or home monitoring to obtain an adequate study.; Recommendation: further-imaging"
       }
     },
     {
@@ -549,7 +549,7 @@
           "reference": "urn:uuid:368aaccc-3647-5b8e-b50c-653df0d33a71"
         },
         "identifiedDateTime": "2026-04-09T10:00:00+00:00",
-        "detail": "Recording was inadequate (< 70% valid readings) and no impression was recorded; classified as inconclusive."
+        "detail": "Fewer than 70% of readings were valid. The study is inconclusive."
       }
     },
     {
@@ -930,7 +930,7 @@
           "reference": "urn:uuid:368aaccc-3647-5b8e-b50c-653df0d33a71"
         },
         "identifiedDateTime": "2026-04-09T10:00:00+00:00",
-        "detail": "No daytime or 24-hour average blood pressure was recorded.",
+        "detail": "No complete daytime or 24-hour average blood pressure was recorded.",
         "mitigation": [
           {
             "action": {

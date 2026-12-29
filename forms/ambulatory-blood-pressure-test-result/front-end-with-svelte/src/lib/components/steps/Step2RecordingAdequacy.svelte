@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { recordingIsInadequate } from '#lib/engine/utils.js';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '@lilydesignsystem/svelte-headless/Fieldset';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -32,14 +33,14 @@
     <CheckboxGroup label="Recording adequate">
       <label>
         <CheckboxInput
-          label="Recording met the adequacy threshold for a diagnostic interpretation"
+          label="Confirm recording adequacy if no percentage was entered"
           bind:checked={d.recordingAdequate}
-        /> Recording met the adequacy threshold for a diagnostic interpretation
+        /> Confirm recording adequacy if no percentage was entered
       </label>
     </CheckboxGroup>
   </Field>
 
-  {#if !d.recordingAdequate && d.validReadingsPercent !== null && d.validReadingsPercent < 70}
+  {#if recordingIsInadequate(d)}
     <Alert type="warning" heading="Inadequate recording">
       <p>
         Fewer than 70% of readings were valid. Diagnostic confidence may be reduced; consider

@@ -54,11 +54,13 @@ still describe a critical (severe-hypertension) result.
 | **C. Report completeness** | Mandatory report-section checklist (history, averages, dipping, findings, impression) | 0–100 % complete |
 | **D. Follow-up urgency** | Acuity / action escalation rules | routine / recommended / urgent / critical-alert (+ target timeframe + recommended action) |
 
-A **severe-hypertension result** (ABPM average ≥150/95 mmHg, equivalent to
-clinic ≥180/120 mmHg) **auto-escalates** Axis D to *critical-alert* and raises
-the `critical-result-alert` flag regardless of the other axes (NICE NG136
-same-day specialist review). Choose the least-urgent band only when no rule
-fires
+In this example, a severe finding or any average of at least 150 mmHg
+systolic or 95 mmHg diastolic triggers a *critical-alert* and raises the
+`critical-result-alert` flag. NICE uses separate clinical criteria for
+same-day referral. The percentage of valid readings takes precedence over
+the adequacy checkbox. Below 70%, a study without raised findings is
+inconclusive even with a written impression. A normal result requires a
+complete daytime or 24-hour pair. Use routine follow-up only when no rule fires
 and the report is complete ([rule](spec/index.md)).
 
 ### ABPM thresholds (NICE NG136 / ESH)
@@ -68,11 +70,11 @@ because out-of-office readings are systematically lower.
 
 | Measure | Threshold | Meaning |
 | --- | --- | --- |
-| Daytime (waking) average | ≥135/85 mmHg | Confirms hypertension; stage 1 |
-| Daytime (waking) average | ≥150/95 mmHg | Stage 2 |
+| Daytime (waking) average | ≥135/85 mmHg | Daytime threshold for stage 1 with corresponding clinic readings |
+| Daytime (waking) average | ≥150/95 mmHg | Daytime threshold for stage 2 with corresponding clinic readings |
 | 24-hour average | ≥130/80 mmHg | Hypertension |
 | Nighttime (asleep) average | ≥120/70 mmHg | Nocturnal hypertension |
-| ABPM average ≥150/95 (clinic-equiv ≥180/120) | — | Severe — same-day specialist review |
+| Any average | ≥150 systolic or ≥95 diastolic | Example critical alert |
 
 ### Nocturnal dipping (ESH)
 
@@ -148,9 +150,8 @@ ambulatory-blood-pressure-test-result/
 
 ## Clinical references
 
-- NICE NG136 *Hypertension in adults: diagnosis and management* — ABPM daytime
-  average ≥135/85 mmHg confirms hypertension; clinic BP ≥180/120 mmHg (ABPM
-  equivalent ≥150/95) prompts same-day specialist review.
+- NICE NG136 *Hypertension in adults: diagnosis and management* — see the
+  diagnostic criteria, stage definitions and indications for same-day referral.
   <https://www.nice.org.uk/guidance/ng136/chapter/recommendations>
 - NICE NG136 visual summary — ABPM / HBPM vs clinic BP thresholds.
   <https://www.nice.org.uk/guidance/ng136/resources/visual-summary-pdf-6899919517>

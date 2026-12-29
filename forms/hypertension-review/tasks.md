@@ -4,6 +4,8 @@ Task tracking. See [`plan.md`](./plan.md) for the roadmap.
 
 ## Done
 
+- [x] Test alternative reading pairs, isolated raised values and the source of severe readings on both stacks.
+
 - [x] Author `index.md` (title, scope, sections captured, control-classification
       & completeness model, assessment steps, conventions, compliance,
       references).

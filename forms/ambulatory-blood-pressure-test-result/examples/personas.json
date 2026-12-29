@@ -265,26 +265,26 @@
         "reportCompletenessPercent": 100,
         "followUpUrgency": "critical-alert",
         "targetTimeframe": "same-day",
-        "recommendedAction": "Arrange same-day specialist review and communicate the critical result directly to the referrer now; document the conversation.",
+        "recommendedAction": "Communicate the alert to the referrer now and document the conversation. Assess the need for same-day review using clinical criteria.",
         "recommendation": "urgent-review",
         "firedRules": [
           {
             "ruleId": "R-CLASS-CRITICAL-01",
             "axis": "classification",
             "category": "severe-hypertension",
-            "description": "A severe-hypertension result (ABPM average >= 150/95, equivalent to clinic >= 180/120) is present; classified as critical."
+            "description": "A severe finding or an average of at least 150 systolic or 95 diastolic triggered the example critical alert."
           },
           {
             "ruleId": "R-SEV-MAJOR-01",
             "axis": "severity",
             "category": "severe-hypertension",
-            "description": "Severe hypertension present; abnormality severity graded major."
+            "description": "The example critical alert sets the severity to major."
           },
           {
             "ruleId": "R-FU-CRITICAL-01",
             "axis": "follow-up",
             "category": "critical-result",
-            "description": "Severe hypertension auto-escalates follow-up urgency to critical-alert regardless of the other axes (NICE NG136 same-day specialist review)."
+            "description": "This example escalates follow-up to critical-alert regardless of the other axes."
           }
         ],
         "flags": [
@@ -292,8 +292,8 @@
             "flagId": "F-CRITICAL-RESULT-001",
             "category": "critical-result-alert",
             "priority": "high",
-            "description": "A severe-hypertension result (ABPM average >= 150/95, equivalent to clinic >= 180/120) is present.",
-            "suggestedAction": "Arrange same-day specialist review and communicate the critical result to the referrer immediately; document the communication."
+            "description": "A severe finding or an average of at least 150 systolic or 95 diastolic triggered the example critical alert.",
+            "suggestedAction": "Communicate the alert to the referrer now and document the conversation. Assess the need for same-day review using clinical criteria."
           },
           {
             "flagId": "F-URGENT-REFERRAL-001",
@@ -571,7 +571,7 @@
       },
       "expected": {
         "resultClassification": "inconclusive",
-        "abnormalitySeverity": "none",
+        "abnormalitySeverity": "",
         "reportingCategory": "indeterminate",
         "reportCompletenessPercent": 40,
         "followUpUrgency": "recommended",
@@ -583,7 +583,7 @@
             "ruleId": "R-CLASS-INCONCLUSIVE-01",
             "axis": "classification",
             "category": "inadequate-recording",
-            "description": "Recording was inadequate (< 70% valid readings) and no impression was recorded; classified as inconclusive."
+            "description": "Fewer than 70% of readings were valid. The study is inconclusive."
           },
           {
             "ruleId": "R-SEV-NONE-02",
@@ -642,7 +642,7 @@
             "flagId": "F-MISSING-MEASUREMENT-001",
             "category": "missing-measurement",
             "priority": "low",
-            "description": "No daytime or 24-hour average blood pressure was recorded.",
+            "description": "No complete daytime or 24-hour average blood pressure was recorded.",
             "suggestedAction": "Record the averaged blood-pressure measurements for interpretation."
           }
         ]
@@ -744,7 +744,7 @@
             "flagId": "F-MISSING-MEASUREMENT-001",
             "category": "missing-measurement",
             "priority": "low",
-            "description": "No daytime or 24-hour average blood pressure was recorded.",
+            "description": "No complete daytime or 24-hour average blood pressure was recorded.",
             "suggestedAction": "Record the averaged blood-pressure measurements for interpretation."
           }
         ]

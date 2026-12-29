@@ -210,7 +210,7 @@ function recommendationLabel(value) {
   switch (value) {
     case 'no-action': return 'No action';
     case 'routine-follow-up': return 'Routine follow-up';
-    case 'further-imaging': return 'Further investigation';
+    case 'further-imaging': return 'Repeat monitoring';
     case 'specialist-referral': return 'Specialist referral';
     case 'urgent-review': return 'Urgent review';
     default: return 'Incomplete';

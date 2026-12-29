@@ -13,7 +13,7 @@ import { missingForConclusion } from './completeness-rules';
  *
  * Escalation ladder (routine → recommended → urgent → critical-alert). A
  * severe-hypertension result auto-escalates to critical-alert regardless of the
- * other axes (the safety invariant; NICE NG136 same-day specialist review). The
+ * other axes (example alert rule). The
  * least-urgent band is chosen only when no rule fires.
  */
 export function gradeFollowUp(
@@ -35,13 +35,13 @@ export function gradeFollowUp(
       axis: 'follow-up',
       category: 'critical-result',
       description:
-        'Severe hypertension auto-escalates follow-up urgency to critical-alert regardless of the other axes (NICE NG136 same-day specialist review).'
+        'This example escalates follow-up to critical-alert regardless of the other axes.'
     });
     return {
       followUpUrgency: 'critical-alert',
       targetTimeframe: 'same-day',
       recommendedAction:
-        'Arrange same-day specialist review and communicate the critical result directly to the referrer now; document the conversation.',
+        'Communicate the alert to the referrer now and document the conversation. Assess the need for same-day review using clinical criteria.',
       firedRules
     };
   }

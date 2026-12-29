@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { calculateGrade } from './grader';
+import { recordingAdequacyLabel, recommendationLabel } from './utils';
 import { detectFlags } from './flagged-issues';
 import type { AmbulatoryBloodPressureResult } from './types';
 
@@ -137,6 +138,21 @@ describe('ABPM four-axis grading engine', () => {
     expect(g.followUpUrgency).toBe('recommended');
     expect(g.recommendation).toBe('specialist-referral');
     expect(g.firedRules.some((rule) => rule.ruleId === 'R-SEV-MODERATE-01')).toBe(true);
+  });
+
+  it('uses the measured recording quality in report and PDF labels', () => {
+    const r = createNormalResult();
+    r.validReadingsPercent = 45;
+    expect(recordingAdequacyLabel(r)).toBe('No');
+    const g = calculateGrade(r);
+    expect(g.resultClassification).toBe('inconclusive');
+    expect(g.abnormalitySeverity).toBe('');
+    expect(recommendationLabel(g.recommendation)).toBe('Repeat monitoring');
+    r.recordingAdequate = false;
+    r.validReadingsPercent = 70;
+    expect(recordingAdequacyLabel(r)).toBe('Yes');
+    r.validReadingsPercent = null;
+    expect(recordingAdequacyLabel(r)).toBe('Incomplete');
   });
 
   it('classifies an inadequate recording with no impression as inconclusive', () => {

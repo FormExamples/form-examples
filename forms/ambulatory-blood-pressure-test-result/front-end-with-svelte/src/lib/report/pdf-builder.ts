@@ -1,6 +1,8 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AmbulatoryBloodPressureResult, GradingResult } from '#lib/engine/types.js';
 import {
+  recordingAdequacyLabel,
+  recommendationLabel,
   resultClassificationLabel,
   abnormalitySeverityLabel,
   followUpUrgencyLabel,
@@ -107,7 +109,7 @@ export function buildPdfDocument(
             ],
             [
               field('Target timeframe', result.targetTimeframe || 'Incomplete'),
-              field('Recommendation', result.recommendation || 'Incomplete')
+              field('Recommendation', recommendationLabel(result.recommendation))
             ]
           ]
         },
@@ -145,7 +147,7 @@ export function buildPdfDocument(
         ul: [
           `Monitoring type: ${monitoringTypeLabel(data.monitoringType)}`,
           `Valid readings: ${data.validReadingsPercent !== null ? `${data.validReadingsPercent}%` : 'N/A'}`,
-          `Recording adequate: ${data.recordingAdequate ? 'Yes' : 'No'}`
+          `Recording adequate: ${recordingAdequacyLabel(data)}`
         ],
         margin: [0, 0, 0, 16] as Margin
       },

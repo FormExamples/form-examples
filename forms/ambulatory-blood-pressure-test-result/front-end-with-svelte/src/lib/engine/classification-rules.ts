@@ -6,10 +6,9 @@ import { missingForConclusion } from './completeness-rules';
  * Axis A — result classification.
  *
  * Determines the overall reporting conclusion:
- * - critical: a severe-hypertension result (structured boolean or ABPM average
- *   >= 150/95, equivalent to clinic >= 180/120) is present.
+ * - critical: a severe finding or an average reaching the example alert threshold.
  * - inconclusive: the recording was inadequate (< 70% valid readings) with no
- *   confident impression.
+ *   abnormal finding.
  * - abnormal: any abnormal interpretation (hypertension confirmed, masked,
  *   nocturnal, or a raised average) is present.
  * - normal: no abnormal interpretation on an adequate recording.
@@ -31,7 +30,7 @@ export function classifyResult(r: AmbulatoryBloodPressureResult): {
       axis: 'classification',
       category: 'severe-hypertension',
       description:
-        'A severe-hypertension result (ABPM average >= 150/95, equivalent to clinic >= 180/120) is present; classified as critical.'
+        'A severe finding or an average of at least 150 systolic or 95 diastolic triggered the example critical alert.'
     });
     return { resultClassification: 'critical', firedRules };
   }
@@ -58,13 +57,12 @@ export function classifyResult(r: AmbulatoryBloodPressureResult): {
     return { resultClassification: 'abnormal', firedRules };
   }
 
-  if (recordingIsInadequate(r) && r.impression.trim() === '') {
+  if (recordingIsInadequate(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-01',
       axis: 'classification',
       category: 'inadequate-recording',
-      description:
-        'Recording was inadequate (< 70% valid readings) and no impression was recorded; classified as inconclusive.'
+      description: 'Fewer than 70% of readings were valid. The study is inconclusive.'
     });
     return { resultClassification: 'inconclusive', firedRules };
   }

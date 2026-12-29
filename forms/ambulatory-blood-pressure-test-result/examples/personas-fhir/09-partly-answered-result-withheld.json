@@ -916,7 +916,7 @@
           "reference": "urn:uuid:0ef7cfb5-e5a1-5dfe-8a2e-91b483b54c29"
         },
         "identifiedDateTime": "2026-04-09T10:00:00+00:00",
-        "detail": "No daytime or 24-hour average blood pressure was recorded.",
+        "detail": "No complete daytime or 24-hour average blood pressure was recorded.",
         "mitigation": [
           {
             "action": {

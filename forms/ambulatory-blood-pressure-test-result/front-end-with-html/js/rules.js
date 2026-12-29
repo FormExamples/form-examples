@@ -29,7 +29,7 @@ const TWENTY_FOUR_HOUR_HTN_DIASTOLIC = 80;
 /** Nighttime / nocturnal hypertension threshold (>= 120/70). */
 const NIGHTTIME_HTN_SYSTOLIC = 120;
 const NIGHTTIME_HTN_DIASTOLIC = 70;
-/** Severe-hypertension threshold (ABPM average >= 150/95, ~ clinic >= 180/120). */
+/** Example automatic critical alert threshold for any ABPM average. */
 const SEVERE_HTN_SYSTOLIC = 150;
 const SEVERE_HTN_DIASTOLIC = 95;
 /** Stage-2 hypertension threshold (ABPM daytime average >= 150/95, NICE banding). */
@@ -83,7 +83,7 @@ function nighttimeHypertensive(r) {
 }
 
 /**
- * Whether the study shows severe hypertension by the averaged measurements
+ * Whether the averages trigger the example alert
  * (any average >= 150/95). Mirrors the structured `severeHypertension` boolean.
  * @param {AmbulatoryBloodPressureResult} r
  */
@@ -130,16 +130,21 @@ function hasAnyAbnormalFinding(r) {
   );
 }
 
+function hasAveragePair(r) {
+  return (
+    (Number.isFinite(r.daytimeAverageSystolic) && Number.isFinite(r.daytimeAverageDiastolic)) ||
+    (Number.isFinite(r.twentyFourHourAverageSystolic) && Number.isFinite(r.twentyFourHourAverageDiastolic))
+  );
+}
+
 /**
  * Whether the recording met the adequacy threshold (>= 70% valid readings).
  * @param {AmbulatoryBloodPressureResult} r
  */
 function recordingIsAdequate(r) {
-  if (r.recordingAdequate) return true;
-  return (
-    r.validReadingsPercent !== null &&
-    r.validReadingsPercent >= ADEQUATE_READINGS_PERCENT
-  );
+  const percent = r.validReadingsPercent;
+  if (percent == null || percent === '') return r.recordingAdequate === true;
+  return typeof percent === 'number' && percent >= ADEQUATE_READINGS_PERCENT && percent <= 100;
 }
 
 /**
@@ -147,11 +152,8 @@ function recordingIsAdequate(r) {
  * @param {AmbulatoryBloodPressureResult} r
  */
 function recordingIsInadequate(r) {
-  return (
-    !r.recordingAdequate &&
-    r.validReadingsPercent !== null &&
-    r.validReadingsPercent < ADEQUATE_READINGS_PERCENT
-  );
+  const percent = r.validReadingsPercent;
+  return typeof percent === 'number' && percent >= 0 && percent < ADEQUATE_READINGS_PERCENT;
 }
 
 // ----------------------------------------------------------------------
@@ -160,10 +162,9 @@ function recordingIsInadequate(r) {
 
 /**
  * Determines the overall reporting conclusion:
- * - critical: a severe-hypertension result (structured boolean or ABPM average
- *   >= 150/95, equivalent to clinic >= 180/120) is present.
+ * - critical: a severe finding or an average reaching the example alert threshold.
  * - inconclusive: the recording was inadequate (< 70% valid readings) with no
- *   confident impression.
+ *   abnormal finding.
  * - abnormal: any abnormal interpretation (hypertension confirmed, masked,
  *   nocturnal, or a raised average) is present; a white-coat effect is also
  *   reported abnormal (not a normal study).
@@ -184,7 +185,7 @@ function classifyResult(r) {
       axis: 'classification',
       category: 'severe-hypertension',
       description:
-        'A severe-hypertension result (ABPM average >= 150/95, equivalent to clinic >= 180/120) is present; classified as critical.'
+        'A severe finding or an average of at least 150 systolic or 95 diastolic triggered the example critical alert.'
     });
     return { resultClassification: 'critical', firedRules };
   }
@@ -211,13 +212,13 @@ function classifyResult(r) {
     return { resultClassification: 'abnormal', firedRules };
   }
 
-  if (recordingIsInadequate(r) && r.impression.trim() === '') {
+  if (recordingIsInadequate(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-01',
       axis: 'classification',
       category: 'inadequate-recording',
       description:
-        'Recording was inadequate (< 70% valid readings) and no impression was recorded; classified as inconclusive.'
+        'Fewer than 70% of readings were valid. The study is inconclusive.'
     });
     return { resultClassification: 'inconclusive', firedRules };
   }
@@ -253,7 +254,7 @@ function classifyResult(r) {
  * NG136 / BIHS / ESH ABPM hypertension stage banding. The `reportingCategory`
  * carries the hypertension stage label suitable for downstream structured
  * reporting:
- * - major / severe: a severe-hypertension result (ABPM average >= 150/95).
+ * - major / severe: the example critical alert fired.
  * - moderate / stage-2: ABPM daytime average >= 150/95, or confirmed / masked
  *   hypertension.
  * - minor / stage-1: a raised average below the stage-2 threshold, white-coat
@@ -273,7 +274,7 @@ function gradeSeverity(r, classification) {
       ruleId: 'R-SEV-MAJOR-01',
       axis: 'severity',
       category: 'severe-hypertension',
-      description: 'Severe hypertension present; abnormality severity graded major.'
+      description: 'The example critical alert sets the severity to major.'
     });
     return { abnormalitySeverity: 'major', reportingCategory: 'severe', firedRules };
   }
@@ -337,7 +338,7 @@ function gradeSeverity(r, classification) {
       category: 'inconclusive',
       description: 'Inconclusive study; abnormality severity not established.'
     });
-    return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+    return { abnormalitySeverity: '', reportingCategory: 'indeterminate', firedRules };
   }
 
   // No finding grades the severity, but the report is incomplete: "none" is not yet known.
@@ -388,10 +389,7 @@ const completenessSections = [
     ruleId: 'R-COMP-AVERAGES-01',
     category: 'averages',
     label: 'averaged blood-pressure measurements',
-    present: (r) =>
-      (r.daytimeAverageSystolic !== null && r.daytimeAverageDiastolic !== null) ||
-      (r.twentyFourHourAverageSystolic !== null &&
-        r.twentyFourHourAverageDiastolic !== null)
+    present: hasAveragePair
   },
   {
     ruleId: 'R-COMP-DIPPING-01',
@@ -451,8 +449,7 @@ function gradeCompleteness(r) {
 /**
  * Escalation ladder (routine -> recommended -> urgent -> critical-alert). A
  * severe-hypertension result auto-escalates to critical-alert regardless of
- * the other axes (the safety invariant; NICE NG136 same-day specialist
- * review). The least-urgent band is chosen only when no rule fires.
+ * the other axes (example alert rule). The least-urgent band is chosen only when no rule fires.
  *
  * @param {AmbulatoryBloodPressureResult} r
  * @param {ResultClassification} classification
@@ -471,13 +468,13 @@ function gradeFollowUp(r, classification, severity) {
       axis: 'follow-up',
       category: 'critical-result',
       description:
-        'Severe hypertension auto-escalates follow-up urgency to critical-alert regardless of the other axes (NICE NG136 same-day specialist review).'
+        'This example escalates follow-up to critical-alert regardless of the other axes.'
     });
     return {
       followUpUrgency: 'critical-alert',
       targetTimeframe: 'same-day',
       recommendedAction:
-        'Arrange same-day specialist review and communicate the critical result directly to the referrer now; document the conversation.',
+        'Communicate the alert to the referrer now and document the conversation. Assess the need for same-day review using clinical criteria.',
       firedRules
     };
   }
@@ -583,11 +580,11 @@ function gradeFollowUp(r, classification, severity) {
 const conclusionItems = [
   {
     label: 'recording adequacy',
-    recorded: (r) => r.recordingAdequate || r.validReadingsPercent !== null
+    recorded: (r) => recordingIsAdequate(r) || recordingIsInadequate(r)
   },
   {
     label: 'daytime or 24-hour average blood pressure',
-    recorded: (r) => (r.daytimeAverageSystolic !== null && r.daytimeAverageDiastolic !== null) || (r.twentyFourHourAverageSystolic !== null && r.twentyFourHourAverageDiastolic !== null)
+    recorded: hasAveragePair
   },
   {
     label: 'findings narrative',
@@ -607,4 +604,4 @@ function missingForConclusion(r) {
   return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
 }
 
-export { DAYTIME_HTN_SYSTOLIC, DAYTIME_HTN_DIASTOLIC, TWENTY_FOUR_HOUR_HTN_SYSTOLIC, TWENTY_FOUR_HOUR_HTN_DIASTOLIC, NIGHTTIME_HTN_SYSTOLIC, NIGHTTIME_HTN_DIASTOLIC, SEVERE_HTN_SYSTOLIC, SEVERE_HTN_DIASTOLIC, STAGE2_HTN_SYSTOLIC, STAGE2_HTN_DIASTOLIC, ADEQUATE_READINGS_PERCENT, daytimeHypertensive, twentyFourHourHypertensive, nighttimeHypertensive, severeByAverages, hasCriticalFinding, hasAnyAbnormalFinding, recordingIsAdequate, recordingIsInadequate, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };
+export { hasAveragePair, DAYTIME_HTN_SYSTOLIC, DAYTIME_HTN_DIASTOLIC, TWENTY_FOUR_HOUR_HTN_SYSTOLIC, TWENTY_FOUR_HOUR_HTN_DIASTOLIC, NIGHTTIME_HTN_SYSTOLIC, NIGHTTIME_HTN_DIASTOLIC, SEVERE_HTN_SYSTOLIC, SEVERE_HTN_DIASTOLIC, STAGE2_HTN_SYSTOLIC, STAGE2_HTN_DIASTOLIC, ADEQUATE_READINGS_PERCENT, daytimeHypertensive, twentyFourHourHypertensive, nighttimeHypertensive, severeByAverages, hasCriticalFinding, hasAnyAbnormalFinding, recordingIsAdequate, recordingIsInadequate, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

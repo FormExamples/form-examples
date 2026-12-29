@@ -6,6 +6,8 @@
   import { Button } from '@lilydesignsystem/svelte-headless';
   import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import {
+    recordingAdequacyLabel,
+    recommendationLabel,
     resultClassificationLabel,
     resultClassificationColor,
     abnormalitySeverityLabel,
@@ -92,7 +94,7 @@
     {#if result.followUpUrgency === 'critical-alert'}
       <Alert type="error" heading="Critical-result alert" class="mb-6">
         <p>
-          This report contains a severe-hypertension result. {data.criticalResultCommunicated
+          This report has a critical alert. {data.criticalResultCommunicated
             ? 'The result has been recorded as communicated.'
             : 'The result has NOT yet been recorded as communicated to the referrer.'}
         </p>
@@ -145,7 +147,7 @@
       </p>
       <p class="mt-2 text-xs text-gray-500">
         Overall recommendation: <span class="font-semibold">
-          {result.recommendation || 'Incomplete'}
+          {recommendationLabel(result.recommendation)}
         </span>
         · Graded
         {new Date(result.gradedAt).toLocaleString()}
@@ -205,7 +207,7 @@
         </div>
         <div>
           <dt class="font-medium text-gray-600">Recording adequate</dt>
-          <dd>{data.recordingAdequate ? 'Yes' : 'No'}</dd>
+          <dd>{recordingAdequacyLabel(data)}</dd>
         </div>
         <div>
           <dt class="font-medium text-gray-600">Daytime average</dt>

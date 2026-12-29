@@ -41,7 +41,8 @@ function detectFlaggedIssues(data, grade) {
 
   // ─── Severe hypertension (HIGH) ────────────────────────────
   // One value is enough: a missing diastolic must not hide a severe systolic.
-  if ((c.clinicSystolic ?? 0) >= 180 || (c.clinicDiastolic ?? 0) >= 120) {
+  if ((present(c.clinicSystolic) && c.clinicSystolic >= 180) ||
+      (present(c.clinicDiastolic) && c.clinicDiastolic >= 120)) {
     flags.push({
       id: 'F-SEVERE-HYPERTENSION-001',
       category: 'severe-hypertension',
