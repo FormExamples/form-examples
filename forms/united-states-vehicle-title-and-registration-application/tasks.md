@@ -16,7 +16,7 @@ Task tracking. See [`plan.md`](./plan.md) for the roadmap.
 
 ## To do
 
-- [ ] Re-verify the "verify" state values in `doc/index.md` against each
+- [x] Re-verify the "verify" state values in `doc/index.md` against each
       agency's page (see the Verification notes there).
 - [ ] Add further states to `STATE_RULES` (Georgia, Michigan, New Jersey, North
       Carolina) with sources.

@@ -68,7 +68,7 @@ outcome, not a synonym for blank: an insufficient specimen with no
 impression is inconclusive even beside an abnormal value, which may be an
 artefact of the specimen. Severity, follow-up and flags still show that value.
 
-The example requires a recognised specimen type and condition and an explicit
+The example requires a recognized specimen type and condition and an explicit
 overall status. Each analyte is optional. Only finite, non-negative numbers
 count as measurements, including zero. Omitted, null and invalid values
 contribute neither a measurement nor a structured band. Missing text includes

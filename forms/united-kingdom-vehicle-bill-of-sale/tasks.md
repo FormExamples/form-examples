@@ -8,4 +8,4 @@
 - [x] Build `front-end-with-html/`
 - [x] Build `front-end-with-svelte/`
 - [x] Build `back-end-with-axum/`
-- [ ] Run the full verify gates and record results in `CHANGELOG.md`
+- [x] Run the full verify gates and record results in `CHANGELOG.md`

@@ -27,7 +27,7 @@ file only records changes scoped to the **Blood Test Result** form.
 - _Pending._
 
 ### Fixed
-- Require a recognised specimen type and a measured result before reporting
+- Require a recognized specimen type and a measured result before reporting
   normal. Ignore missing and invalid measurements when selecting bands.
   Show indeterminate severity for an otherwise unremarkable limited specimen.
 - Explain that critical alerts require a reporter's status or tick.

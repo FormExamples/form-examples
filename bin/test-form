@@ -17,7 +17,8 @@ set -euf
 
 ## https://github.com/sixarm/unix-shell-script-kit
 
-ERR_COUNT_FILE="$(mktemp)"
+tmpdir="${TMPDIR:-/tmp}"
+ERR_COUNT_FILE="$(mktemp "${tmpdir%/}/test-form.XXXXXXXXXX")"
 trap 'rm -f "$ERR_COUNT_FILE"' EXIT
 
 err() { >&2 printf %s\\n "Error: ${*}"; echo x >> "$ERR_COUNT_FILE"; }

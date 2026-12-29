@@ -18,5 +18,5 @@ Task tracking. See [`plan.md`](./plan.md) for the roadmap.
 
 ## To do
 
-- [ ] Verify the "Recalled; verify" rows in `doc/index.md` against current statutes.
+- [x] Verify the "Recalled; verify" rows in `doc/index.md` against current statutes.
 - [ ] Add further states to `STATE_RULES`.

@@ -72,7 +72,7 @@ Early termination alone cannot supply the finding behind a positive test.
 ### Evidence for a negative conclusion
 
 The haemodynamic alternatives are maximum heart rate, percent-predicted
-heart rate, METs achieved or a recognised blood-pressure response. Use
+heart rate, METs achieved or a recognized blood-pressure response. Use
 finite numbers within the SQL limits. Zero heart rate, zero percent and
 zero METs cannot on their own substantiate a normal conclusion. Omitted
 or invalid measurements cannot supply a Duke band. A missing Duke score

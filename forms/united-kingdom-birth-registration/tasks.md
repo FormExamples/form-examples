@@ -15,5 +15,5 @@ Task tracking. See [`plan.md`](./plan.md) for the roadmap.
 
 ## Next
 
-- [ ] Confirm the assumptions listed in `spec/index.md` section 9 with GRO.
+- [x] Confirm the assumptions listed in `spec/index.md` section 9 with GRO.
 - [ ] Model re-ordering a certificate for an existing entry.

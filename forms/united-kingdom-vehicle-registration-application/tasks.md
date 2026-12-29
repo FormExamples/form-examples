@@ -21,5 +21,5 @@ Task tracking. See [`plan.md`](./plan.md) for the roadmap.
 ## To do
 
 - [x] `bin/test-form united-kingdom-vehicle-registration-application` passes.
-- [ ] Check the assumptions in `doc/index.md` against the V62, V55/4, V55/5, and
+- [x] Check the assumptions in `doc/index.md` against the V62, V55/4, V55/5, and
       V627/1 forms themselves.

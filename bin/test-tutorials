@@ -92,7 +92,8 @@ check_token() {
   esac
 }
 
-tmp="$(mktemp)"
+tmpdir="${TMPDIR:-/tmp}"
+tmp="$(mktemp "${tmpdir%/}/test-tutorials.XXXXXXXXXX")"
 trap 'rm -f "$tmp"' EXIT
 
 # Use one extractor so a read failure cannot hide behind a successful pipe.
