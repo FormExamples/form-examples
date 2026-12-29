@@ -18,6 +18,10 @@ for them.
 
 ### Fixed
 
+- Require `testType` and `sampleType` before reporting a normal
+  `genetic-test-result`, remove unreachable branches in both genetic engines,
+  add 25 single-cleared-answer omission checks, and cover `genetic-assessment`
+  and `genetic-test-result` to 100.0% on both stacks.
 - Treat negative fluid volumes (and negative weights or charting periods) as
   unrecorded in `fluid-balance-chart`, remove unreachable `try/catch` in
   `first-responder-assessment`, add 42 single-cleared-answer omission checks,

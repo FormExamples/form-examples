@@ -792,5 +792,39 @@
       "flag": "F-INCOMPLETE-WEIGHT-001",
       "required": {"patient": ["weightKg"]}
     }
+  ],
+  "genetic-assessment": [
+    {
+      "persona": "low-risk-isolated-birth-defect",
+      "before": {"riskLevel": "Low"},
+      "after": {"riskLevel": ""},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "personalMedicalHistory": ["birthDefects", "developmentalDelay", "intellectualDisability", "multipleAnomalies", "chromosomalCondition", "knownGeneticCondition"],
+        "cancerHistory": ["personalCancerHistory", "multiplePrimaryCancers"],
+        "cardiovascularGenetics": ["familialHypercholesterolemia", "cardiomyopathy", "suddenCardiacDeath"],
+        "neurogenetics": ["huntington", "alzheimersEarly", "muscularDystrophy"],
+        "reproductiveGenetics": ["recurrentMiscarriages", "previousAffectedChild", "carrierStatus"],
+        "ethnicBackground": ["ashkenaziJewish"],
+        "geneticTestingHistory": ["variantsOfUncertainSignificance"]
+      }
+    }
+  ],
+  "genetic-test-result": [
+    {
+      "persona": "negative-result-normal",
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "Class 1/2 — benign / no variant", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["testType", "sampleType", "genesTested", "interpretation", "impression"]}
+    },
+    {
+      "persona": "negative-result-normal",
+      "set": {"$": {"noClinicallySignificantVariant": false}},
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "Class 1/2 — benign / no variant", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["variantClassification"]}
+    }
   ]
 }

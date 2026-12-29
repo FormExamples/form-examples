@@ -5,6 +5,47 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['genetic-assessment', 'genetic-test-result']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const assess = slug === 'genetic-assessment';
+      const name = assess ? 'low-risk-isolated-birth-defect' : 'negative-result-normal';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      await submit.click();
+      if (assess) {
+        const badge = report.locator('.risk-level-badge');
+        await expect(badge).toContainText('Low');
+        await page.check('input[name="cardiovascularGenetics-suddenCardiacDeath"][value="yes"]');
+        await submit.click();
+        await expect(badge).toContainText('Moderate');
+        await expect(report).toContainText('Sudden cardiac death');
+      } else {
+        const result = report.locator('.risk-banner-value').first();
+        await expect(result).toHaveText('Normal');
+        await page.selectOption('#sampleType', '');
+        await submit.click();
+        await expect(result).toHaveText('Incomplete');
+        await expect(report).toContainText('sample type');
+        await page.selectOption('#variantClassification', 'pathogenic');
+        await submit.click();
+        await expect(result).toHaveText('Critical');
+        await expect(report).toContainText('Pathogenic');
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['first-responder-assessment', 'fluid-balance-chart']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {

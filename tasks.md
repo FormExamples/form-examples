@@ -26,15 +26,16 @@ Resume B10 and B14 together. Completed in this session:
 (`d833964be2`), `endoscopy-test-request` (`52ed68a80b`), `expense-reimbursement`
 (`630850fa1d`), `eye-prescription` (`5163875673`), `eye-vision-test-result`
 (`6c8cf4f173`), `fall-risk-assessment` (`35424523fd`),
-`first-responder-assessment` (`c6271a62e0`), and `fluid-balance-chart`
-(`84d0657c85`), all at >=99% HTML and Svelte line coverage, with 187 new
-single-cleared-answer checks (540 total across 36 forms), Playwright
+`first-responder-assessment` (`c6271a62e0`), `fluid-balance-chart`
+(`84d0657c85`), `genetic-assessment` (`87faf4b4f0`), and `genetic-test-result`
+(`2c43b5fdf4`), all at >=99% HTML and Svelte line coverage, with 212 new
+single-cleared-answer checks (565 total across 38 forms), Playwright
 edited-report browser tests, and updated `etc/engine-coverage-baseline.tsv`
-(80 forms at >=99% on both stacks).
+(82 forms at >=99% on both stacks).
 
-Of the 34 [audit candidates](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result)
-left, continue alphabetically with `genetic-assessment` and
-`genetic-test-result`.
+Of the 32 [audit candidates](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result)
+left, continue alphabetically with `genetics-assessment` and
+`hearing-test-result`.
 
 - [ ] Reproduce each omission from a normal persona. Decide which inputs
   support a normal result and which are optional. Update each domain spec
