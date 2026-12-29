@@ -133,6 +133,10 @@ record the decision in that form's spec.
   handling of `normalStudy` confirmation, numeric bounds (`LVEF`, `LVIDd`,
   `PASP`), and precedence of abnormal findings over poor acoustic quality.
 
+- Review [eye prescription](../forms/eye-prescription/spec/index.md) requirement
+  for cylinder `axisDegrees` whenever a non-zero cylinder is prescribed, and for
+  patient `birthDate`, `issueDate`, and `expiryDate` before reporting `simple`
+  prescription complexity.
 - **Test-request appropriateness scores** are a local lookup, not published ratings.
 - **Test-result forms**: check the list of items each needs before it can say "normal" (each `spec/index.md` §3).
 - **Endoscopy request**: the point cut-offs are not validated. Review the
@@ -172,6 +176,9 @@ record the decision in that form's spec.
   requirement for `knownDiabetes` before declaring the Glucose axis normal,
   recorded `sex` when interpreting serum testosterone, and rejection of
   negative or non-finite laboratory values as invalid rather than normal.
+- Review [expense reimbursement](../forms/expense-reimbursement/spec/index.md)
+  policy requiring all Axis B mandatory claim fields (`completenessPercent === 100`)
+  and positive line amounts (`> 0`) before `approve` is recommended.
 - **First responder**: "not competent" gives "permanently unfit"; the documentation says temporarily.
 - **Semaglutide**: past pancreatitis rules treatment out here; the documentation calls it a caution. Kidney and liver function are not asked about.
 - **Blood donation**: the limits were not checked against JPAC.

@@ -5,6 +5,57 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['expense-reimbursement', 'eye-prescription']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const expense = slug === 'expense-reimbursement';
+      const name = expense
+        ? 'compliant-train-fare-approve'
+        : 'Simple - low myopia, stable, 2-year expiry';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      await page.goto(server.url + '/index.html');
+      if (expense) {
+        await page.evaluate((data) => {
+          (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+        }, state);
+      } else {
+        await page.evaluate((data) => {
+          localStorage.setItem('eye-prescription.front-end-form-with-html.v1', JSON.stringify(data));
+        }, state);
+        await page.reload();
+      }
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      await submit.click();
+      if (expense) {
+        await expect(report.locator('.rec-approve')).toBeVisible();
+        await page.selectOption('#repayment-method', '');
+        await submit.click();
+        await expect(report.locator('.rec-request-more-information')).toBeVisible();
+        await expect(report).toContainText('Repayment method');
+        await page.selectOption('#repayment-method', 'payroll');
+        await submit.click();
+        await expect(report.locator('.rec-approve')).toBeVisible();
+      } else {
+        const pill = report.locator('.complex-pill');
+        await expect(pill).toHaveText('simple');
+        await page.fill('#r-axis', '');
+        await submit.click();
+        await expect(pill).toHaveText('Incomplete');
+        await expect(report).toContainText('right axis');
+        await page.fill('#r-axis', '180');
+        await submit.click();
+        await expect(pill).toHaveText('simple');
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['endometriosis-assessment', 'endoscopy-test-request']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {

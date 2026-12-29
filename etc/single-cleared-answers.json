@@ -698,5 +698,41 @@
       "flag": "F-UNANSWERED-001",
       "required": {"comorbidities": ["cardiacNyhaClass", "asaGrade"]}
     }
+  ],
+  "expense-reimbursement": [
+    {
+      "persona": "compliant-train-fare-approve",
+      "before": {"complianceBand": "compliant", "recommendation": "approve"},
+      "after": {"complianceBand": "", "recommendation": "request-more-information"},
+      "flag": "F-INCOMPLETE-001",
+      "required": {"claim": ["claimDate"]}
+    },
+    {
+      "persona": "compliant-train-fare-approve",
+      "before": {"recommendation": "approve"},
+      "after": {"recommendation": "request-more-information"},
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "worker": ["name"],
+        "manager": ["name"],
+        "claim": ["title", "businessPurpose"],
+        "repayment": ["method"],
+        "declarations": ["signedName"]
+      }
+    }
+  ],
+  "eye-prescription": [
+    {
+      "persona": "Simple - low myopia, stable, 2-year expiry",
+      "before": {"complexity": "simple"},
+      "after": {"complexity": ""},
+      "flag": "F-OTHER-001",
+      "required": {
+        "patient": ["birthDate"],
+        "examination": ["issueDate", "expiryDate"],
+        "rightEye": ["sphereDiopters", "axisDegrees"],
+        "leftEye": ["sphereDiopters", "axisDegrees"]
+      }
+    }
   ]
 }

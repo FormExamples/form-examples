@@ -18,6 +18,12 @@ for them.
 
 ### Fixed
 
+- Withhold `approve` (`request-more-information`, `F-INCOMPLETE-001`) on
+  expense reimbursement claims whenever any mandatory Axis B claim field is
+  missing or a line amount is non-positive; require cylinder axis and validity
+  dates (`birthDate`, `issueDate`, `expiryDate`) before reporting `simple`
+  complexity on eye prescriptions; and cover both engines to >=99% on both
+  stacks.
 - Require rule-evaluated menstrual, GI, urinary, and combined-pill effectiveness
   answers before reporting `mild` severity on endometriosis assessments;
   withhold blank `triageTier`, require `anticoagulantAgent` when anticoagulation

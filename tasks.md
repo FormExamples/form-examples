@@ -23,14 +23,15 @@ Resume B10 and B14 together. Completed in this session:
 `dexa-bone-density-test-request` (`dbcbee1a86`), `echocardiogram-test-result`
 (`03fd32b9b2`), `employee-onboarding-checklist` (`1da1c5e81e`),
 `endocrinology-assessment` (`57b2f531f7`), `endometriosis-assessment`
-(`d833964be2`), and `endoscopy-test-request` (`52ed68a80b`), all at >=99% HTML
-and Svelte line coverage, with 117 new single-cleared-answer checks (470 total
-across 30 forms), Playwright edited-report browser tests, and updated
-`etc/engine-coverage-baseline.tsv` (74 forms at >=99% on both stacks).
+(`d833964be2`), `endoscopy-test-request` (`52ed68a80b`), `expense-reimbursement`
+(`630850fa1d`), and `eye-prescription` (`5163875673`), all at >=99% HTML and
+Svelte line coverage, with 131 new single-cleared-answer checks (484 total
+across 32 forms), Playwright edited-report browser tests, and updated
+`etc/engine-coverage-baseline.tsv` (76 forms at >=99% on both stacks).
 
-Of the 40 [audit candidates](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result)
-left, continue alphabetically with `expense-reimbursement` and
-`eye-prescription`.
+Of the 38 [audit candidates](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result)
+left, continue alphabetically with `eye-vision-test-result` and
+`fall-risk-assessment`.
 
 - [ ] Reproduce each omission from a normal persona. Decide which inputs
   support a normal result and which are optional. Update each domain spec
