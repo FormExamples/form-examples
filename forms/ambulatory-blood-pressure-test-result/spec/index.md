@@ -66,6 +66,10 @@ Clinical history, comparison with earlier results and similar context lower the
 completeness score, but do not hold back the result. Inconclusive is a recorded
 outcome, not a synonym for blank.
 
+On import, treat absent and null text as unanswered, including the findings,
+impression, clinical history and request reference. Continue grading raised
+findings when other fields are missing.
+
 A recorded percentage takes precedence over the adequacy checkbox. Outside
 0–100% the percentage is invalid. Below 70%, in the absence of a raised
 finding, the study is inconclusive even with an impression or a checked

@@ -383,7 +383,7 @@ const completenessSections = [
     ruleId: 'R-COMP-HISTORY-01',
     category: 'history',
     label: 'clinical history',
-    present: (r) => r.clinicalHistory.trim() !== ''
+    present: (r) => !!r.clinicalHistory?.trim()
   },
   {
     ruleId: 'R-COMP-AVERAGES-01',
@@ -401,13 +401,13 @@ const completenessSections = [
     ruleId: 'R-COMP-FINDINGS-01',
     category: 'findings',
     label: 'findings narrative',
-    present: (r) => r.findingsNarrative.trim() !== ''
+    present: (r) => !!r.findingsNarrative?.trim()
   },
   {
     ruleId: 'R-COMP-IMPRESSION-01',
     category: 'impression',
     label: 'impression',
-    present: (r) => r.impression.trim() !== ''
+    present: (r) => !!r.impression?.trim()
   }
 ];
 
@@ -588,11 +588,11 @@ const conclusionItems = [
   },
   {
     label: 'findings narrative',
-    recorded: (r) => r.findingsNarrative.trim() !== ''
+    recorded: (r) => !!r.findingsNarrative?.trim()
   },
   {
     label: 'impression',
-    recorded: (r) => r.impression.trim() !== ''
+    recorded: (r) => !!r.impression?.trim()
   }
 ];
 

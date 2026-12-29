@@ -5,6 +5,16 @@ const assert = require('node:assert/strict');
 module.exports = (engine, personas) => {
   const { state } = personas.find((p) => p.name === 'normal-adequate-study');
   const grade = (changes) => engine.calculateGrade({ ...state, ...changes });
+  for (const blank of [null, undefined]) {
+    for (const field of ['impression', 'findingsNarrative']) {
+      assert.equal(grade({ [field]: blank }).resultClassification, '', field);
+    }
+    assert.equal(grade({ clinicalHistory: blank }).resultClassification, 'normal');
+    const alert = grade({ impression: blank, originatingRequestReference: blank, severeHypertension: true });
+    assert.equal(alert.followUpUrgency, 'critical-alert');
+    assert.ok(alert.flags.some((f) => f.flagId === 'F-UNEXPECTED-FINDING-001'));
+  }
+
   for (const period of ['daytime', 'twentyFourHour']) {
     for (const part of ['Systolic', 'Diastolic']) {
       const field = period + 'Average' + part;

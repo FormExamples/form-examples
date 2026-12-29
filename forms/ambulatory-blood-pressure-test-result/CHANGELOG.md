@@ -27,6 +27,7 @@ file only records changes scoped to the **Ambulatory Blood Pressure Test Result*
 - _Pending._
 
 ### Fixed
+- Handle absent or null text in imported reports without interrupting grading.
 - Use the recorded valid percentage and a complete pair from one period.
   Withhold normal severity for inconclusive studies and display repeat
   monitoring. Distinguish the example alert from NICE referral criteria.

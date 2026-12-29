@@ -100,7 +100,7 @@ function detectFlags(r) {
   }
 
   // ─── missing-impression ───
-  if (r.impression.trim() === '') {
+  if (!r.impression?.trim()) {
     flags.push({
       flagId: 'F-MISSING-IMPRESSION-001',
       category: 'missing-impression',
@@ -129,7 +129,7 @@ function detectFlags(r) {
   // and must not go unflagged just because no request reference is on file.
   if (
     (r.hypertensionConfirmed || r.severeHypertension || severeByAverages(r)) &&
-    r.originatingRequestReference.trim() === ''
+    !r.originatingRequestReference?.trim()
   ) {
     flags.push({
       flagId: 'F-UNEXPECTED-FINDING-001',
