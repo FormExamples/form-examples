@@ -154,7 +154,7 @@ export function buildPdfDocument(
       sectionHeader('Findings'),
       { text: data.findingsNarrative || 'Not specified', margin: [0, 0, 0, 8] as Margin },
       {
-        ul: structuredFindingList(data),
+        ul: structuredFindingList(data, result.resultClassification),
         margin: [0, 0, 0, 16] as Margin
       },
 
@@ -233,7 +233,7 @@ export function buildPdfDocument(
   };
 }
 
-function structuredFindingList(data: ColonoscopyResult): string[] {
+function structuredFindingList(data: ColonoscopyResult, classification: string): string[] {
   const list: string[] = [];
   if (data.polypsFound)
     list.push(
@@ -244,7 +244,7 @@ function structuredFindingList(data: ColonoscopyResult): string[] {
   if (data.inflammationIbd) list.push('Inflammation suggestive of IBD');
   if (data.angiodysplasia) list.push('Angiodysplasia');
   if (data.bleedingSourceIdentified) list.push('Bleeding source identified');
-  if (data.normalExamination) list.push('Normal examination');
+  if (data.normalExamination && classification === 'normal') list.push('Normal examination');
   if (list.length === 0) list.push('No structured findings');
   return list;
 }

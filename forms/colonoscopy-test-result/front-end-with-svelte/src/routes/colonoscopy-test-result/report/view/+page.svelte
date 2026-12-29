@@ -58,7 +58,8 @@
     if (data.inflammationIbd) list.push('Inflammation suggestive of IBD');
     if (data.angiodysplasia) list.push('Angiodysplasia');
     if (data.bleedingSourceIdentified) list.push('Bleeding source identified');
-    if (data.normalExamination) list.push('Normal examination');
+    if (data.normalExamination && result?.resultClassification === 'normal')
+      list.push('Normal examination');
     return list;
   }
 </script>

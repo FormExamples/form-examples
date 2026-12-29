@@ -4,7 +4,13 @@ import type {
   AbnormalitySeverity,
   FiredRule
 } from './types';
-import { hasCriticalFinding, hasOnlyIncidentalFinding } from './utils';
+import {
+  hasCriticalFinding,
+  hasOnlyIncidentalFinding,
+  hasPolypFinding,
+  validPolypCount,
+  validPolypSize
+} from './utils';
 import { missingForConclusion } from './completeness-rules';
 
 /**
@@ -45,7 +51,7 @@ export function gradeSeverity(
     return { abnormalitySeverity: 'major', reportingCategory: 'critical-actionable', firedRules };
   }
 
-  if (size !== null && size >= 20) {
+  if (validPolypSize(size) && size >= 20) {
     firedRules.push({
       ruleId: 'R-SEV-MAJOR-02',
       axis: 'severity',
@@ -56,7 +62,7 @@ export function gradeSeverity(
   }
 
   const actionable =
-    r.polypsFound || r.inflammationIbd || r.angiodysplasia || r.bleedingSourceIdentified;
+    hasPolypFinding(r) || r.inflammationIbd || r.angiodysplasia || r.bleedingSourceIdentified;
 
   if (actionable) {
     firedRules.push({
@@ -66,7 +72,8 @@ export function gradeSeverity(
       description:
         'An actionable abnormal finding (polyps, IBD inflammation, angiodysplasia, or an identified bleeding source) is present; severity graded moderate.'
     });
-    const highRiskBurden = (size !== null && size >= 10) || (count !== null && count >= 3);
+    const highRiskBurden =
+      (validPolypSize(size) && size >= 10) || (validPolypCount(count) && count >= 3);
     const category = highRiskBurden ? 'high-risk-surveillance' : 'low-risk-surveillance';
     return { abnormalitySeverity: 'moderate', reportingCategory: category, firedRules };
   }
@@ -88,7 +95,7 @@ export function gradeSeverity(
       category: 'inconclusive',
       description: 'Inconclusive study; abnormality severity not established.'
     });
-    return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+    return { abnormalitySeverity: '', reportingCategory: 'indeterminate', firedRules };
   }
 
   // No finding grades the severity, but the report is incomplete: "none" is not yet known.

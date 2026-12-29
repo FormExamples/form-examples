@@ -1,4 +1,4 @@
-import { hasCriticalFinding, missingForConclusion } from './rules.js';
+import { hasCriticalFinding, hasLimitingComplication, hasPolypFinding, missingForConclusion, validPolypSize } from './rules.js';
 
 // Safety-critical flag detection for the Colonoscopy Test Result.
 //
@@ -70,14 +70,16 @@ function detectFlags(r) {
   }
 
   // ─── inadequate-technique ───
-  if (r.bowelPreparationQuality === 'poor' || r.extentReached === 'incomplete') {
-    const nonDiagnostic = r.bowelPreparationQuality === 'poor' && r.extentReached === 'incomplete';
+  if (r.bowelPreparationQuality === 'poor' || r.extentReached === 'incomplete' || hasLimitingComplication(r)) {
+    const highPriority =
+      (r.bowelPreparationQuality === 'poor' && r.extentReached === 'incomplete') ||
+      r.complication === 'bleeding';
     flags.push({
       flagId: 'F-INADEQUATE-TECHNIQUE-001',
       category: 'inadequate-technique',
-      priority: nonDiagnostic ? 'high' : 'medium',
+      priority: highPriority ? 'high' : 'medium',
       description:
-        'Bowel preparation was poor and/or the examination was incomplete; diagnostic confidence may be reduced.',
+        'Bowel preparation was poor, the examination was incomplete, or a procedural complication occurred; diagnostic confidence may be reduced.',
       suggestedAction: 'Consider a repeat or alternative examination to reach diagnostic completeness.'
     });
   }
@@ -94,7 +96,7 @@ function detectFlags(r) {
   }
 
   // ─── missing-impression ───
-  if (r.impression.trim() === '') {
+  if (!r.impression?.trim()) {
     flags.push({
       flagId: 'F-MISSING-IMPRESSION-001',
       category: 'missing-impression',
@@ -105,7 +107,7 @@ function detectFlags(r) {
   }
 
   // ─── missing-measurement ───
-  if (r.polypsFound && r.largestPolypMm === null) {
+  if (hasPolypFinding(r) && !validPolypSize(r.largestPolypMm)) {
     flags.push({
       flagId: 'F-MISSING-MEASUREMENT-001',
       category: 'missing-measurement',
@@ -118,8 +120,8 @@ function detectFlags(r) {
 
   // ─── unexpected-finding (significant finding but no originating request linked) ───
   if (
-    (r.massLesion || r.polypsFound) &&
-    r.originatingRequestReference.trim() === ''
+    (r.massLesion || hasPolypFinding(r)) &&
+    !r.originatingRequestReference?.trim()
   ) {
     flags.push({
       flagId: 'F-UNEXPECTED-FINDING-001',

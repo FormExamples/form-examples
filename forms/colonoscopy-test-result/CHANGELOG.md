@@ -27,8 +27,15 @@ file only records changes scoped to the **Colonoscopy Test Result** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Require recognized `procedure`, `extentReached`, `bowelPreparationQuality`,
+  `complication`, explicit `normalExamination` (or a structured finding), valid
+  polyp counts/sizes, `findingsNarrative`, and `impression` before returning a
+  normal result; treat positive polyp count/size or polypectomy as polyp
+  evidence; let raised findings take precedence over incomplete extent, poor
+  bowel preparation, or procedural complications; withhold severity on
+  inconclusive studies; make `R-CLASS-ABNORMAL-02` reachable for isolated
+  diverticulosis; and add `examples/engine-checks.cjs` bringing both HTML and
+  Svelte engine coverage to 100.0%.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

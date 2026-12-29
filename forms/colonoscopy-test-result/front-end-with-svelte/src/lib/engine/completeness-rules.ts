@@ -1,4 +1,14 @@
 import type { ColonoscopyResult, FiredRule } from './types';
+import {
+  COMPLICATIONS,
+  EXTENTS,
+  PREP_QUALITIES,
+  PROCEDURES,
+  hasAnyAbnormalFinding,
+  hasLimitingComplication,
+  validPolypCount,
+  validPolypSize
+} from './utils';
 
 /** A mandatory report section, used to compute Axis C completeness. */
 interface SectionCheck {
@@ -17,31 +27,31 @@ const sections: SectionCheck[] = [
     ruleId: 'R-COMP-HISTORY-01',
     category: 'history',
     label: 'clinical history',
-    present: (r) => r.clinicalHistory.trim() !== ''
+    present: (r) => !!r.clinicalHistory?.trim()
   },
   {
     ruleId: 'R-COMP-PROCEDURE-01',
     category: 'procedure',
     label: 'procedure and extent reached',
-    present: (r) => r.procedure !== '' && r.extentReached !== ''
+    present: (r) => PROCEDURES.includes(r.procedure) && EXTENTS.includes(r.extentReached)
   },
   {
     ruleId: 'R-COMP-FINDINGS-01',
     category: 'findings',
     label: 'findings narrative',
-    present: (r) => r.findingsNarrative.trim() !== ''
+    present: (r) => !!r.findingsNarrative?.trim()
   },
   {
     ruleId: 'R-COMP-IMPRESSION-01',
     category: 'impression',
     label: 'impression',
-    present: (r) => r.impression.trim() !== ''
+    present: (r) => !!r.impression?.trim()
   },
   {
     ruleId: 'R-COMP-FOLLOWUP-01',
     category: 'follow-up',
     label: 'recommended follow-up',
-    present: (r) => r.recommendedFollowUp.trim() !== ''
+    present: (r) => !!r.recommendedFollowUp?.trim()
   }
 ];
 
@@ -81,20 +91,43 @@ export function gradeCompleteness(r: ColonoscopyResult): {
  */
 const conclusionItems: { label: string; recorded: (r: ColonoscopyResult) => boolean }[] = [
   {
+    label: 'procedure',
+    recorded: (r) => PROCEDURES.includes(r.procedure)
+  },
+  {
     label: 'extent reached',
-    recorded: (r) => r.extentReached !== ''
+    recorded: (r) => EXTENTS.includes(r.extentReached)
   },
   {
     label: 'bowel preparation quality',
-    recorded: (r) => r.bowelPreparationQuality !== ''
+    recorded: (r) => PREP_QUALITIES.includes(r.bowelPreparationQuality)
+  },
+  {
+    label: 'complication status',
+    recorded: (r) => COMPLICATIONS.includes(r.complication)
+  },
+  {
+    label: 'normal examination or a structured finding',
+    recorded: (r) =>
+      r.normalExamination === true ||
+      hasAnyAbnormalFinding(r) ||
+      hasLimitingComplication(r) ||
+      r.extentReached === 'incomplete' ||
+      r.bowelPreparationQuality === 'poor'
+  },
+  {
+    label: 'valid polyp measurements',
+    recorded: (r) =>
+      (r.polypCount == null || validPolypCount(r.polypCount)) &&
+      (r.largestPolypMm == null || validPolypSize(r.largestPolypMm))
   },
   {
     label: 'findings narrative',
-    recorded: (r) => r.findingsNarrative.trim() !== ''
+    recorded: (r) => !!r.findingsNarrative?.trim()
   },
   {
     label: 'impression',
-    recorded: (r) => r.impression.trim() !== ''
+    recorded: (r) => !!r.impression?.trim()
   }
 ];
 

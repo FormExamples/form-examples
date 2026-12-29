@@ -45,12 +45,16 @@ rule is the same in every `-test-result` form, and follows [incomplete
 assessments](../../../spec/incomplete-assessment/index.md). In this form, a
 normal result rests on:
 
-- extent reached
-- bowel preparation quality
+- procedure (a recognized option)
+- extent reached (a recognized option, not `incomplete`)
+- bowel preparation quality (a recognized option, not `poor`)
+- complication status (`none`, `bleeding`, `perforation`, or `other`)
+- `normalExamination` ticked, or a structured finding or procedural limitation recorded
+- valid polyp measurements when supplied (`polypCount` whole number `0`–`200`, `largestPolypMm` `0`–`200`)
 - findings narrative
 - impression
 
-While any of these is missing:
+While any of these is missing or invalid:
 
 - a normal classification, a severity of none, its reporting category, routine
   follow-up (urgency, timeframe and action) and the recommendation are
@@ -60,12 +64,28 @@ While any of these is missing:
 - the flag `F-INCOMPLETE-REPORT-001` (medium) names the missing items.
 
 Clinical history, comparison with earlier results and similar context lower the
-completeness score, but do not hold back the result. Inconclusive is a recorded
-outcome, not a synonym for blank: poor bowel preparation with no impression is
-inconclusive only when no abnormality is recorded.
+completeness score, but do not hold back the result.
 
-A polyp of 20 mm or more is abnormal on Axis A on its size alone, as it is
-major on Axis B.
+### Precedence, polyp evidence, and inconclusive studies
+
+- A positive `polypCount` (`>= 1`), a positive `largestPolypMm` (`> 0`), or
+  `polypectomyPerformed` counts as polyp evidence alongside `polypsFound`, so a
+  recorded polyp cannot be called normal if `polypsFound` was left unticked. A
+  polyp of 20 mm or more is abnormal on Axis A and major on Axis B.
+- Isolated `diverticulosis` fires `R-CLASS-ABNORMAL-02` (`abnormal`, `minor`,
+  `incidental`, `recommended` follow-up).
+- Raised critical (`massLesion` or `complication === 'perforation'`) and
+  abnormal findings take precedence over `extentReached === 'incomplete'`,
+  `bowelPreparationQuality === 'poor'`, a limiting procedural complication
+  (`complication === 'bleeding'` or `'other'`), and a competing
+  `normalExamination` tick.
+- When no critical or abnormal finding is recorded, `extentReached === 'incomplete'`,
+  `bowelPreparationQuality === 'poor'`, or a limiting complication (`bleeding`
+  or `other`) classifies the study as `inconclusive`, with `abnormalitySeverity`
+  withheld (`''`), `reportingCategory` set to `indeterminate`, `recommended`
+  follow-up, and `F-INADEQUATE-TECHNIQUE-001` raised.
+- The rendered report and PDF list "Normal examination" among structured
+  findings only when `resultClassification === 'normal'`.
 
 ## 4. Inputs and outputs
 
@@ -83,8 +103,8 @@ Required artefacts and their current status:
 | `xml` | generated |
 | `fhir` | generated |
 | `protobuf` | generated |
-| `openapi` | generated — not implemented |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
+| `openapi` | generated |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
 | `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 

@@ -1,5 +1,10 @@
 import type { ColonoscopyResult, Flag, FlagPriority } from './types';
-import { hasCriticalFinding } from './utils';
+import {
+  hasCriticalFinding,
+  hasLimitingComplication,
+  hasPolypFinding,
+  validPolypSize
+} from './utils';
 import { missingForConclusion } from './completeness-rules';
 
 /**
@@ -58,14 +63,20 @@ export function detectFlags(r: ColonoscopyResult): Flag[] {
   }
 
   // ─── inadequate-technique ───
-  if (r.bowelPreparationQuality === 'poor' || r.extentReached === 'incomplete') {
-    const nonDiagnostic = r.bowelPreparationQuality === 'poor' && r.extentReached === 'incomplete';
+  if (
+    r.bowelPreparationQuality === 'poor' ||
+    r.extentReached === 'incomplete' ||
+    hasLimitingComplication(r)
+  ) {
+    const highPriority =
+      (r.bowelPreparationQuality === 'poor' && r.extentReached === 'incomplete') ||
+      r.complication === 'bleeding';
     flags.push({
       flagId: 'F-INADEQUATE-TECHNIQUE-001',
       category: 'inadequate-technique',
-      priority: nonDiagnostic ? 'high' : 'medium',
+      priority: highPriority ? 'high' : 'medium',
       description:
-        'Bowel preparation was poor and/or the examination was incomplete; diagnostic confidence may be reduced.',
+        'Bowel preparation was poor, the examination was incomplete, or a procedural complication occurred; diagnostic confidence may be reduced.',
       suggestedAction:
         'Consider a repeat or alternative examination to reach diagnostic completeness.'
     });
@@ -83,7 +94,7 @@ export function detectFlags(r: ColonoscopyResult): Flag[] {
   }
 
   // ─── missing-impression ───
-  if (r.impression.trim() === '') {
+  if (!r.impression?.trim()) {
     flags.push({
       flagId: 'F-MISSING-IMPRESSION-001',
       category: 'missing-impression',
@@ -94,7 +105,7 @@ export function detectFlags(r: ColonoscopyResult): Flag[] {
   }
 
   // ─── missing-measurement ───
-  if (r.polypsFound && r.largestPolypMm === null) {
+  if (hasPolypFinding(r) && !validPolypSize(r.largestPolypMm)) {
     flags.push({
       flagId: 'F-MISSING-MEASUREMENT-001',
       category: 'missing-measurement',
@@ -106,7 +117,7 @@ export function detectFlags(r: ColonoscopyResult): Flag[] {
   }
 
   // ─── unexpected-finding (significant finding but no originating request linked) ───
-  if ((r.massLesion || r.polypsFound) && r.originatingRequestReference.trim() === '') {
+  if ((r.massLesion || hasPolypFinding(r)) && !r.originatingRequestReference?.trim()) {
     flags.push({
       flagId: 'F-UNEXPECTED-FINDING-001',
       category: 'unexpected-finding',

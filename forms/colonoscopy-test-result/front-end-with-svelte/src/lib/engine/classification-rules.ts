@@ -1,5 +1,10 @@
 import type { ColonoscopyResult, ResultClassification, FiredRule } from './types';
-import { hasCriticalFinding, hasAnyAbnormalFinding, hasOnlyIncidentalFinding } from './utils';
+import {
+  hasCriticalFinding,
+  hasAnyAbnormalFinding,
+  hasOnlyIncidentalFinding,
+  hasLimitingComplication
+} from './utils';
 import { missingForConclusion } from './completeness-rules';
 
 /**
@@ -35,14 +40,15 @@ export function classifyResult(r: ColonoscopyResult): {
     return { resultClassification: 'critical', firedRules };
   }
 
-  if (r.extentReached === 'incomplete') {
+  if (hasOnlyIncidentalFinding(r)) {
     firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-01',
+      ruleId: 'R-CLASS-ABNORMAL-02',
       axis: 'classification',
-      category: 'incomplete-examination',
-      description: 'Examination was incomplete; classified as inconclusive.'
+      category: 'incidental-finding',
+      description:
+        'Only incidental finding(s) present; classified as abnormal (not a normal study).'
     });
-    return { resultClassification: 'inconclusive', firedRules };
+    return { resultClassification: 'abnormal', firedRules };
   }
 
   if (hasAnyAbnormalFinding(r)) {
@@ -55,24 +61,23 @@ export function classifyResult(r: ColonoscopyResult): {
     return { resultClassification: 'abnormal', firedRules };
   }
 
-  if (hasOnlyIncidentalFinding(r)) {
+  if (r.extentReached === 'incomplete') {
     firedRules.push({
-      ruleId: 'R-CLASS-ABNORMAL-02',
+      ruleId: 'R-CLASS-INCONCLUSIVE-01',
       axis: 'classification',
-      category: 'incidental-finding',
-      description:
-        'Only incidental finding(s) present; classified as abnormal (not a normal study).'
+      category: 'incomplete-examination',
+      description: 'Examination was incomplete; classified as inconclusive.'
     });
-    return { resultClassification: 'abnormal', firedRules };
+    return { resultClassification: 'inconclusive', firedRules };
   }
 
-  if (r.bowelPreparationQuality === 'poor' && r.impression.trim() === '') {
+  if (r.bowelPreparationQuality === 'poor' || hasLimitingComplication(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-02',
       axis: 'classification',
-      category: 'poor-prep-no-impression',
+      category: 'procedure-limited',
       description:
-        'Bowel preparation was poor and no impression was recorded; classified as inconclusive.'
+        'Poor bowel preparation or a procedural complication limits interpretation; classified as inconclusive.'
     });
     return { resultClassification: 'inconclusive', firedRules };
   }

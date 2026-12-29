@@ -22,6 +22,40 @@
 // Structured-findings predicates (mirror `utils.ts`)
 // ----------------------------------------------------------------------
 
+const PROCEDURES = ['colonoscopy', 'flexible-sigmoidoscopy', 'ct-colonography', 'other'];
+const EXTENTS = [
+  'caecum',
+  'terminal-ileum',
+  'hepatic-flexure',
+  'splenic-flexure',
+  'descending-colon',
+  'rectum-sigmoid',
+  'incomplete'
+];
+const PREP_QUALITIES = ['excellent', 'good', 'adequate', 'poor'];
+const COMPLICATIONS = ['none', 'bleeding', 'perforation', 'other'];
+
+function validPolypCount(n) {
+  return typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= 200;
+}
+
+function validPolypSize(n) {
+  return typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 200;
+}
+
+function hasLimitingComplication(r) {
+  return r.complication === 'bleeding' || r.complication === 'other';
+}
+
+function hasPolypFinding(r) {
+  return (
+    r.polypsFound === true ||
+    r.polypectomyPerformed === true ||
+    (validPolypCount(r.polypCount) && r.polypCount > 0) ||
+    (validPolypSize(r.largestPolypMm) && r.largestPolypMm > 0)
+  );
+}
+
 /**
  * A critical finding (a mass lesion suspicious for malignancy, or a perforation
  * complication) auto-escalates Axis D to critical-alert. Mirrors the back-end
@@ -30,7 +64,7 @@
  * @returns {boolean}
  */
 function hasCriticalFinding(r) {
-  return r.massLesion || r.complication === 'perforation';
+  return r.massLesion === true || r.complication === 'perforation';
 }
 
 /**
@@ -40,13 +74,12 @@ function hasCriticalFinding(r) {
  */
 function hasAnyAbnormalFinding(r) {
   return (
-    r.polypsFound ||
-    r.massLesion ||
-    r.diverticulosis ||
-    r.inflammationIbd ||
-    r.angiodysplasia ||
-    r.bleedingSourceIdentified ||
-    (r.largestPolypMm !== null && r.largestPolypMm >= 20)
+    hasCriticalFinding(r) ||
+    hasPolypFinding(r) ||
+    r.diverticulosis === true ||
+    r.inflammationIbd === true ||
+    r.angiodysplasia === true ||
+    r.bleedingSourceIdentified === true
   );
 }
 
@@ -57,9 +90,9 @@ function hasAnyAbnormalFinding(r) {
  */
 function hasOnlyIncidentalFinding(r) {
   return (
-    r.diverticulosis &&
-    !r.polypsFound &&
-    !r.massLesion &&
+    r.diverticulosis === true &&
+    !hasCriticalFinding(r) &&
+    !hasPolypFinding(r) &&
     !r.inflammationIbd &&
     !r.angiodysplasia &&
     !r.bleedingSourceIdentified
@@ -104,14 +137,14 @@ function classifyResult(r) {
     return { resultClassification: 'critical', firedRules };
   }
 
-  if (r.extentReached === 'incomplete') {
+  if (hasOnlyIncidentalFinding(r)) {
     firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-01',
+      ruleId: 'R-CLASS-ABNORMAL-02',
       axis: 'classification',
-      category: 'incomplete-examination',
-      description: 'Examination was incomplete; classified as inconclusive.'
+      category: 'incidental-finding',
+      description: 'Only incidental finding(s) present; classified as abnormal (not a normal study).'
     });
-    return { resultClassification: 'inconclusive', firedRules };
+    return { resultClassification: 'abnormal', firedRules };
   }
 
   if (hasAnyAbnormalFinding(r)) {
@@ -124,23 +157,23 @@ function classifyResult(r) {
     return { resultClassification: 'abnormal', firedRules };
   }
 
-  if (hasOnlyIncidentalFinding(r)) {
+  if (r.extentReached === 'incomplete') {
     firedRules.push({
-      ruleId: 'R-CLASS-ABNORMAL-02',
+      ruleId: 'R-CLASS-INCONCLUSIVE-01',
       axis: 'classification',
-      category: 'incidental-finding',
-      description: 'Only incidental finding(s) present; classified as abnormal (not a normal study).'
+      category: 'incomplete-examination',
+      description: 'Examination was incomplete; classified as inconclusive.'
     });
-    return { resultClassification: 'abnormal', firedRules };
+    return { resultClassification: 'inconclusive', firedRules };
   }
 
-  if (r.bowelPreparationQuality === 'poor' && r.impression.trim() === '') {
+  if (r.bowelPreparationQuality === 'poor' || hasLimitingComplication(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-INCONCLUSIVE-02',
       axis: 'classification',
-      category: 'poor-prep-no-impression',
+      category: 'procedure-limited',
       description:
-        'Bowel preparation was poor and no impression was recorded; classified as inconclusive.'
+        'Poor bowel preparation or a procedural complication limits interpretation; classified as inconclusive.'
     });
     return { resultClassification: 'inconclusive', firedRules };
   }
@@ -207,7 +240,7 @@ function gradeSeverity(r, classification) {
     return { abnormalitySeverity: 'major', reportingCategory: 'critical-actionable', firedRules };
   }
 
-  if (size !== null && size >= 20) {
+  if (validPolypSize(size) && size >= 20) {
     firedRules.push({
       ruleId: 'R-SEV-MAJOR-02',
       axis: 'severity',
@@ -218,7 +251,7 @@ function gradeSeverity(r, classification) {
   }
 
   const actionable =
-    r.polypsFound ||
+    hasPolypFinding(r) ||
     r.inflammationIbd ||
     r.angiodysplasia ||
     r.bleedingSourceIdentified;
@@ -231,7 +264,7 @@ function gradeSeverity(r, classification) {
       description:
         'An actionable abnormal finding (polyps, IBD inflammation, angiodysplasia, or an identified bleeding source) is present; severity graded moderate.'
     });
-    const highRiskBurden = (size !== null && size >= 10) || (count !== null && count >= 3);
+    const highRiskBurden = (validPolypSize(size) && size >= 10) || (validPolypCount(count) && count >= 3);
     const category = highRiskBurden ? 'high-risk-surveillance' : 'low-risk-surveillance';
     return { abnormalitySeverity: 'moderate', reportingCategory: category, firedRules };
   }
@@ -253,7 +286,7 @@ function gradeSeverity(r, classification) {
       category: 'inconclusive',
       description: 'Inconclusive study; abnormality severity not established.'
     });
-    return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+    return { abnormalitySeverity: '', reportingCategory: 'indeterminate', firedRules };
   }
 
   // No finding grades the severity, but the report is incomplete: "none" is not yet known.
@@ -297,31 +330,31 @@ const completenessSections = [
     ruleId: 'R-COMP-HISTORY-01',
     category: 'history',
     label: 'clinical history',
-    present: (r) => r.clinicalHistory.trim() !== ''
+    present: (r) => !!r.clinicalHistory?.trim()
   },
   {
     ruleId: 'R-COMP-PROCEDURE-01',
     category: 'procedure',
     label: 'procedure and extent reached',
-    present: (r) => r.procedure !== '' && r.extentReached !== ''
+    present: (r) => PROCEDURES.includes(r.procedure) && EXTENTS.includes(r.extentReached)
   },
   {
     ruleId: 'R-COMP-FINDINGS-01',
     category: 'findings',
     label: 'findings narrative',
-    present: (r) => r.findingsNarrative.trim() !== ''
+    present: (r) => !!r.findingsNarrative?.trim()
   },
   {
     ruleId: 'R-COMP-IMPRESSION-01',
     category: 'impression',
     label: 'impression',
-    present: (r) => r.impression.trim() !== ''
+    present: (r) => !!r.impression?.trim()
   },
   {
     ruleId: 'R-COMP-FOLLOWUP-01',
     category: 'follow-up',
     label: 'recommended follow-up',
-    present: (r) => r.recommendedFollowUp.trim() !== ''
+    present: (r) => !!r.recommendedFollowUp?.trim()
   }
 ];
 
@@ -496,20 +529,43 @@ function gradeFollowUp(r, classification, severity) {
  */
 const conclusionItems = [
   {
+    label: 'procedure',
+    recorded: (r) => PROCEDURES.includes(r.procedure)
+  },
+  {
     label: 'extent reached',
-    recorded: (r) => r.extentReached !== ''
+    recorded: (r) => EXTENTS.includes(r.extentReached)
   },
   {
     label: 'bowel preparation quality',
-    recorded: (r) => r.bowelPreparationQuality !== ''
+    recorded: (r) => PREP_QUALITIES.includes(r.bowelPreparationQuality)
+  },
+  {
+    label: 'complication status',
+    recorded: (r) => COMPLICATIONS.includes(r.complication)
+  },
+  {
+    label: 'normal examination or a structured finding',
+    recorded: (r) =>
+      r.normalExamination === true ||
+      hasAnyAbnormalFinding(r) ||
+      hasLimitingComplication(r) ||
+      r.extentReached === 'incomplete' ||
+      r.bowelPreparationQuality === 'poor'
+  },
+  {
+    label: 'valid polyp measurements',
+    recorded: (r) =>
+      (r.polypCount == null || validPolypCount(r.polypCount)) &&
+      (r.largestPolypMm == null || validPolypSize(r.largestPolypMm))
   },
   {
     label: 'findings narrative',
-    recorded: (r) => r.findingsNarrative.trim() !== ''
+    recorded: (r) => !!r.findingsNarrative?.trim()
   },
   {
     label: 'impression',
-    recorded: (r) => r.impression.trim() !== ''
+    recorded: (r) => !!r.impression?.trim()
   }
 ];
 
@@ -521,4 +577,4 @@ function missingForConclusion(r) {
   return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
 }
 
-export { hasCriticalFinding, hasAnyAbnormalFinding, hasOnlyIncidentalFinding, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };
+export { validPolypCount, validPolypSize, hasLimitingComplication, hasPolypFinding, hasCriticalFinding, hasAnyAbnormalFinding, hasOnlyIncidentalFinding, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

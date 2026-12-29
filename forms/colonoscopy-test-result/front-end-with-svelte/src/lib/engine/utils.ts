@@ -11,34 +11,67 @@ import type {
 // Structured-findings predicates
 // ──────────────────────────────────────────────
 
+export const PROCEDURES = ['colonoscopy', 'flexible-sigmoidoscopy', 'ct-colonography', 'other'];
+export const EXTENTS = [
+  'caecum',
+  'terminal-ileum',
+  'hepatic-flexure',
+  'splenic-flexure',
+  'descending-colon',
+  'rectum-sigmoid',
+  'incomplete'
+];
+export const PREP_QUALITIES = ['excellent', 'good', 'adequate', 'poor'];
+export const COMPLICATIONS = ['none', 'bleeding', 'perforation', 'other'];
+
+export function validPolypCount(n: unknown): n is number {
+  return typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= 200;
+}
+
+export function validPolypSize(n: unknown): n is number {
+  return typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 200;
+}
+
+export function hasLimitingComplication(r: ColonoscopyResult): boolean {
+  return r.complication === 'bleeding' || r.complication === 'other';
+}
+
+export function hasPolypFinding(r: ColonoscopyResult): boolean {
+  return (
+    r.polypsFound === true ||
+    r.polypectomyPerformed === true ||
+    (validPolypCount(r.polypCount) && r.polypCount > 0) ||
+    (validPolypSize(r.largestPolypMm) && r.largestPolypMm > 0)
+  );
+}
+
 /**
  * A critical finding (a mass lesion suspicious for malignancy, or a perforation
  * complication) auto-escalates Axis D to critical-alert. Mirrors the back-end
  * invariant.
  */
 export function hasCriticalFinding(r: ColonoscopyResult): boolean {
-  return r.massLesion || r.complication === 'perforation';
+  return r.massLesion === true || r.complication === 'perforation';
 }
 
 /** Whether any structured abnormal finding is present. */
 export function hasAnyAbnormalFinding(r: ColonoscopyResult): boolean {
   return (
-    r.polypsFound ||
-    r.massLesion ||
-    r.diverticulosis ||
-    r.inflammationIbd ||
-    r.angiodysplasia ||
-    r.bleedingSourceIdentified ||
-    (r.largestPolypMm !== null && r.largestPolypMm >= 20)
+    hasCriticalFinding(r) ||
+    hasPolypFinding(r) ||
+    r.diverticulosis === true ||
+    r.inflammationIbd === true ||
+    r.angiodysplasia === true ||
+    r.bleedingSourceIdentified === true
   );
 }
 
 /** Whether the report describes only diverticulosis (a common incidental finding). */
 export function hasOnlyIncidentalFinding(r: ColonoscopyResult): boolean {
   return (
-    r.diverticulosis &&
-    !r.polypsFound &&
-    !r.massLesion &&
+    r.diverticulosis === true &&
+    !hasCriticalFinding(r) &&
+    !hasPolypFinding(r) &&
     !r.inflammationIbd &&
     !r.angiodysplasia &&
     !r.bleedingSourceIdentified
