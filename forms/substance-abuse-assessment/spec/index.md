@@ -31,6 +31,9 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 - **Combined Severity**: low, moderate, high, critical (active withdrawal/overdose risk)
 - **Unanswered questions**: per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), a blank is never read as "Never" or "No".
   - A score is `null` until every item is answered; `auditMinimumScore` and `dastMinimumScore` hold the points so far. "Low risk" and "No problems" need every item. A higher band shows as soon as it is reached, marked "At least" while a blank could raise it.
+  - Treat missing, null or empty imported questionnaire items as unanswered
+    before applying interview skips. DAST-10 requires an explicit yes or no.
+    Unanswered non-questionnaire items include null and absent properties.
   - AUDIT skips, as in the WHO interview version: when Q1 is "Never", Q2 to Q8 count as 0; when Q2 and Q3 both score 0, Q4 to Q8 count as 0. Q9 and Q10 are always needed.
   - The combined severity is the worst fired rule. `low` is withheld (`''`, shown as "Incomplete") until AUDIT, DAST-10 and the other questions that have a rule are answered.
   - Ask separately about past and current suicidal thoughts in both wizards.

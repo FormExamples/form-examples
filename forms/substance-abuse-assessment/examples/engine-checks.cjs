@@ -5,6 +5,22 @@ const assert = require('node:assert/strict');
 module.exports = (engine, personas) => {
   const { state } = personas.find((p) => p.name === 'low-risk-social-drinker-no-drug-use');
   const grade = engine.calculateSubstanceGrade;
+  for (const blank of ['', null, undefined]) {
+    for (const [group, field, score] of [
+      ['alcoholUseAudit', 'auditQ10Concern', 'auditScore'],
+      ['drugUseDast', 'dastQ1NonMedicalUse', 'dastScore'],
+      ['withdrawalAssessment', 'seizureHistory'],
+      ['mentalHealthComorbidities', 'depressionSeverity']
+    ]) {
+      const data = structuredClone(state);
+      if (field === 'depressionSeverity') data[group].depression = 'yes';
+      data[group][field] = blank;
+      const result = grade(data);
+      assert.equal(result.overallRisk, '', field);
+      if (score) assert.equal(result[score], null, field);
+    }
+  }
+
   for (const history of ['no', 'yes', '']) {
     const data = structuredClone(state);
     const mh = data.mentalHealthComorbidities;

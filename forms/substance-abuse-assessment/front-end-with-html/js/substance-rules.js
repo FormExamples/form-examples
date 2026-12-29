@@ -212,7 +212,7 @@ const substanceRules = [
     evaluate: function (d) {
       return d.mentalHealthComorbidities.depression === 'yes' &&
         d.mentalHealthComorbidities.depressionSeverity !== 'severe' &&
-        d.mentalHealthComorbidities.depressionSeverity !== '';
+        Boolean(d.mentalHealthComorbidities.depressionSeverity);
     }
   },
   {

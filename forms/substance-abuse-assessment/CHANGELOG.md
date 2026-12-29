@@ -27,6 +27,7 @@ file only records changes scoped to the **Substance Abuse Assessment** form.
 - _Pending._
 
 ### Fixed
+- Treat missing and null imported questionnaire answers and risk factors as unanswered.
 - Ask about current suicidal thoughts independently of past thoughts in
   both wizards. Withhold a low combined result while this answer is missing.
 

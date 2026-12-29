@@ -211,7 +211,7 @@ export const substanceRules: SubstanceRule[] = [
     evaluate: (d) =>
       d.mentalHealthComorbidities.depression === 'yes' &&
       d.mentalHealthComorbidities.depressionSeverity !== 'severe' &&
-      d.mentalHealthComorbidities.depressionSeverity !== ''
+      Boolean(d.mentalHealthComorbidities.depressionSeverity)
   },
   {
     id: 'MH-006',

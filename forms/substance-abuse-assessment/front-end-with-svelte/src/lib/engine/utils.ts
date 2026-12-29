@@ -99,7 +99,7 @@ export function gradeAudit(q: AssessmentData['alcoholUseAudit']): ScreenScore<Au
     q.auditQ8Blackout,
     q.auditQ9Injury,
     q.auditQ10Concern
-  ];
+  ].map((p) => (Number.isFinite(p) ? p : null));
   const skippedFrom = points[0] === 0 ? 1 : points[1] === 0 && points[2] === 0 ? 3 : 8;
   return scoreScreen(
     points.map((p, i) => (p === null && i >= skippedFrom && i < 8 ? 0 : p)),
@@ -131,7 +131,9 @@ export function gradeDast(q: AssessmentData['drugUseDast']): ScreenScore<DastRis
     q.dastQ10MedicalProblems
   ];
   return scoreScreen(
-    answers.map((a, i) => (a === '' ? null : a === (i === 2 ? 'no' : 'yes') ? 1 : 0)),
+    answers.map((a, i) =>
+      a !== 'yes' && a !== 'no' ? null : a === (i === 2 ? 'no' : 'yes') ? 1 : 0
+    ),
     1,
     dastRiskCategory
   );
@@ -285,17 +287,17 @@ export function unansweredQuestions(d: AssessmentData): UnansweredQuestion[] {
   const use = d.substanceUseHistory;
   const neverUses =
     d.alcoholUseAudit.auditQ1Frequency === 0 && d.drugUseDast.dastQ1NonMedicalUse === 'no';
-  need(!neverUses && use.frequencyOfUse === '', 'frequency of use', 3);
-  need(!neverUses && use.durationOfUse === '', 'duration of use', 2);
-  need(!neverUses && use.currentUseStatus === '', 'current use status', 2);
-  need(use.ivDrugUse === '', 'intravenous drug use', 4);
-  need(use.ivDrugUse === 'yes' && use.needleSharing === '', 'needle sharing', 4);
+  need(!neverUses && !use.frequencyOfUse, 'frequency of use', 3);
+  need(!neverUses && !use.durationOfUse, 'duration of use', 2);
+  need(!neverUses && !use.currentUseStatus, 'current use status', 2);
+  need(!use.ivDrugUse, 'intravenous drug use', 4);
+  need(use.ivDrugUse === 'yes' && !use.needleSharing, 'needle sharing', 4);
 
   const wd = d.withdrawalAssessment;
-  need(wd.currentlyInWithdrawal === '', 'current withdrawal', 4);
-  need(wd.seizureHistory === '', 'withdrawal seizures', 4);
-  need(wd.deliriumTremensHistory === '', 'delirium tremens', 4);
-  need(wd.hallucinations === '', 'hallucinations during withdrawal', 4);
+  need(!wd.currentlyInWithdrawal, 'current withdrawal', 4);
+  need(!wd.seizureHistory, 'withdrawal seizures', 4);
+  need(!wd.deliriumTremensHistory, 'delirium tremens', 4);
+  need(!wd.hallucinations, 'hallucinations during withdrawal', 4);
 
   const mh = d.mentalHealthComorbidities;
   need(
@@ -303,24 +305,24 @@ export function unansweredQuestions(d: AssessmentData): UnansweredQuestion[] {
     'current suicidal ideation',
     4
   );
-  need(mh.previousSuicideAttempts === '', 'previous suicide attempts', 3);
-  need(mh.depression === '', 'depression', 3);
-  need(mh.depression === 'yes' && mh.depressionSeverity === '', 'depression severity', 3);
-  need(mh.psychosis === '', 'psychosis', 3);
-  need(mh.ptsd === '', 'PTSD', 2);
+  need(!mh.previousSuicideAttempts, 'previous suicide attempts', 3);
+  need(!mh.depression, 'depression', 3);
+  need(mh.depression === 'yes' && !mh.depressionSeverity, 'depression severity', 3);
+  need(!mh.psychosis, 'psychosis', 3);
+  need(!mh.ptsd, 'PTSD', 2);
 
   const ph = d.physicalHealthImpact;
-  need(ph.overdoseHistory === '', 'overdose history', 4);
-  need(ph.liverDisease === '', 'liver disease', 3);
-  need(ph.liverDisease === 'yes' && ph.liverDiseaseType === '', 'liver disease type', 3);
-  need(ph.hivStatus === '', 'HIV status', 2);
-  need(ph.hepatitisC === '', 'hepatitis C', 2);
+  need(!ph.overdoseHistory, 'overdose history', 4);
+  need(!ph.liverDisease, 'liver disease', 3);
+  need(ph.liverDisease === 'yes' && !ph.liverDiseaseType, 'liver disease type', 3);
+  need(!ph.hivStatus, 'HIV status', 2);
+  need(!ph.hepatitisC, 'hepatitis C', 2);
 
   const sl = d.socialLegalImpact;
-  need(sl.childrenSafeguardingConcerns === '', 'children safeguarding concerns', 4);
-  need(sl.domesticViolence === '', 'domestic violence', 3);
-  need(sl.housingStatus === '', 'housing', 3);
-  need(sl.socialSupport === '', 'social support', 2);
+  need(!sl.childrenSafeguardingConcerns, 'children safeguarding concerns', 4);
+  need(!sl.domesticViolence, 'domestic violence', 3);
+  need(!sl.housingStatus, 'housing', 3);
+  need(!sl.socialSupport, 'social support', 2);
 
   return missing;
 }

@@ -2,6 +2,8 @@
 
 ## Completed
 
+- [x] Check imported null and missing AUDIT, DAST-10 and follow-up answers on both stacks.
+
 - [x] Implement patient form frontend (10 steps)
 - [x] Implement AUDIT + DAST-10 scoring engine
 - [x] Implement flagged issues detection
