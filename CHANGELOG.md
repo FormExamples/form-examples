@@ -18,6 +18,12 @@ for them.
 
 ### Fixed
 
+- Require rule-evaluated menstrual, GI, urinary, and combined-pill effectiveness
+  answers before reporting `mild` severity on endometriosis assessments;
+  withhold blank `triageTier`, require `anticoagulantAgent` when anticoagulation
+  is ticked, and query incomplete endoscopy test requests (`F-INCOMPLETE-REQUEST-001`)
+  while preserving acute and NICE NG12/DG56 2WW escalations; cover both engines
+  to 100.0% on both stacks.
 - Withhold `complete` status and `low` overall risk on employee onboarding
   checklists whenever any mandatory check is unanswered (while preserving
   critical/high/moderate compliance rules), require `knownDiabetes` and

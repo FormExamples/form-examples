@@ -135,7 +135,15 @@ record the decision in that form's spec.
 
 - **Test-request appropriateness scores** are a local lookup, not published ratings.
 - **Test-result forms**: check the list of items each needs before it can say "normal" (each `spec/index.md` §3).
-- **Endoscopy request**: the point cut-offs are not validated.
+- **Endoscopy request**: the point cut-offs are not validated. Review the
+  [endoscopy request](../forms/endoscopy-test-request/spec/index.md) requirement
+  for `anticoagulantAgent` when anticoagulation is ticked, withholding blank
+  `triageTier` when no acute/2WW rule fires, and querying the referrer whenever
+  any Axis C mandatory booking field is missing.
+- Review [endometriosis assessment](../forms/endometriosis-assessment/spec/index.md)
+  required inputs before reporting `mild` severity (including `cycleRegularity`,
+  GI/urinary symptom items unless explicitly absent, and `combinedPillEffective`
+  when tried).
 - **Nuclear medicine**: eGFR is asked for on every scan. No source was found for that.
 - **Cervical screening** needs review of incomplete and conflicting results,
   particularly a positive result outside routine eligibility. The

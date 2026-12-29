@@ -2798,9 +2798,9 @@
       "oracle": "DN1qlOte4xMw4EUUb5oaWP7tInu-r5IY5cBPZK9DloU"
     },
     "emergency-upper-gi-bleeding-high-points-incomplete": {
-      "summary": "Endoscopy Request Vetting Report Generated 9/3/2026, 12:00:00 PM · Procedure: OGD / gastroscopy Accept and book Emergency · Same day / immediate Four-axis grade",
-      "report": "oB1Mat6qRSleIIxjZj1jzMwnoH7VeGrJ2tbwZLuSssk",
-      "oracle": "-RJueecCchujdwDfQGe4fvFRBaqdxQUsVS0ydg5S0P8"
+      "summary": "Endoscopy Request Vetting Report Generated 9/3/2026, 12:00:00 PM · Procedure: OGD / gastroscopy Query the referrer Emergency · Same day / immediate Four-axis gr",
+      "report": "c-WZJdfHd3XTwkcg36MoeFBZPYkeC46g_lfJu9Xe82k",
+      "oracle": "q2R2cpchIc0KGadv9MY9qjHlJKrMrqZ-y1lgPuiaQ78"
     },
     "partly-answered-routine-dyspepsia-ogd-low-risk": {
       "summary": "Endoscopy Request Vetting Report Generated 9/3/2026, 12:00:00 PM · Procedure: OGD / gastroscopy Query the referrer Routine · Within 6 weeks Four-axis grade A · ",

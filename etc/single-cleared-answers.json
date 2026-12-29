@@ -654,5 +654,49 @@
       "flag": "FLAG-INCOMPLETE-001",
       "required": {"glucoseMetabolism": ["fastingGlucose"]}
     }
+  ],
+  "endometriosis-assessment": [
+    {
+      "persona": "minimal-mild",
+      "before": {"overallSeverity": "mild"},
+      "after": {"overallSeverity": ""},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "menstrualHistory": ["cycleRegularity", "dysmenorrhoeaSeverity", "flowHeaviness", "daysOffWorkPerCycle"],
+        "painAssessment": ["hasPelvicPain", "dyspareunia", "dyschezia"],
+        "gastrointestinalSymptoms": ["bloating", "bloatingCyclical", "alternatingBowelHabit", "rectalBleeding", "bowelObstructionSymptoms"],
+        "fertilityAssessment": ["tryingToConceive", "futureFertilityConcerns"],
+        "previousTreatments": ["combinedPillTried", "progesteroneTried", "gnrhAgonistTried", "mirenaIusTried"],
+        "surgicalHistory": ["previousLaparoscopy"],
+        "qualityOfLife": ["painDomainScore", "controlPowerlessnessScore", "emotionalWellbeingScore", "socialSupportScore", "selfImageScore", "workImpact", "sleepImpact", "mentalHealthImpact"]
+      }
+    }
+  ],
+  "endoscopy-test-request": [
+    {
+      "persona": "routine-dyspepsia-ogd-low-risk-complete",
+      "before": {"recommendation": "accept"},
+      "after": {"recommendation": "query-referrer"},
+      "flag": "F-INCOMPLETE-REQUEST-001",
+      "required": {
+        "clinician": ["clinicianName", "referralDate"],
+        "patient": ["givenName", "familyName", "dateOfBirth", "nhsNumber"],
+        "request": ["requestedProcedure", "primaryIndication", "clinicalQuestion"]
+      }
+    },
+    {
+      "persona": "routine-dyspepsia-ogd-low-risk-complete",
+      "before": {"triageTier": "routine", "recommendation": "accept"},
+      "after": {"triageTier": "", "recommendation": "query-referrer"},
+      "flag": "F-INCOMPLETE-REQUEST-001",
+      "required": {"triage": ["urgency"]}
+    },
+    {
+      "persona": "routine-dyspepsia-ogd-low-risk-complete",
+      "before": {"riskBand": "low", "recommendation": "accept"},
+      "after": {"riskBand": "", "recommendation": "query-referrer"},
+      "flag": "F-UNANSWERED-001",
+      "required": {"comorbidities": ["cardiacNyhaClass", "asaGrade"]}
+    }
   ]
 }

@@ -5,6 +5,50 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['endometriosis-assessment', 'endoscopy-test-request']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const endo = slug === 'endometriosis-assessment';
+      const name = endo ? 'minimal-mild' : 'routine-dyspepsia-ogd-low-risk-complete';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      await submit.click();
+      if (endo) {
+        const severity = report.locator('.severity-badge').last();
+        await expect(severity).toHaveText('Mild');
+        await page.selectOption('#menstrualHistory-cycleRegularity', '');
+        await submit.click();
+        await expect(severity).toHaveText('Incomplete');
+        await expect(report).toContainText('cycle regularity');
+        await page.check('input[name="menstrualHistory-dysmenorrhoeaSeverity"][value="severe"]');
+        await submit.click();
+        await expect(severity).toContainText('Severe');
+      } else {
+        await expect(report.locator('.rec-accept')).toBeVisible();
+        await expect(report.locator('.tier-routine').first()).toBeVisible();
+        await page.selectOption('#comorbidities-asaGrade', '');
+        await submit.click();
+        await expect(report.locator('.rec-query-referrer')).toBeVisible();
+        await expect(report).toContainText('ASA grade');
+        await page.selectOption('#comorbidities-asaGrade', 'IV');
+        await submit.click();
+        await expect(report.locator('.rec-accept')).toBeVisible();
+        await expect(report).toContainText('ASA physical-status grade IV');
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['employee-onboarding-checklist', 'endocrinology-assessment']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
