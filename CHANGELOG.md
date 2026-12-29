@@ -18,6 +18,9 @@ for them.
 
 ### Fixed
 
+- Recalculate birth control BMI from current measurements on import.
+  Withhold routine cross-match advice when unit evidence is missing and
+  preserve reported escalations and simultaneous warnings.
 - Query incomplete biopsy requests before booking. Keep biopsy reports
   from inferring a benign result when margins are missing or a specimen
   is inconclusive. Preserve raised findings on inadequate specimens.
@@ -53,7 +56,7 @@ for them.
 
 ### Added
 
-- Check 224 individual missing answers in twelve forms on both stacks and
+- Check 264 individual missing answers in fourteen forms on both stacks and
   include Node command headers in the generated tool reference.
 - Check report invalidation in the HTML browser suite and assert flag IDs
   and priorities in both engines for five assessments.

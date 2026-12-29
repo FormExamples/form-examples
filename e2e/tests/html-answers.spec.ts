@@ -5,6 +5,68 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+const birthControl = 'birth-control-assessment';
+if (slugs.includes(birthControl)) {
+  test('birth control recalculates BMI on import before any edits', async ({ page }) => {
+    const server = await serveDir(htmlDir(birthControl));
+    try {
+      await page.goto(server.url + '/index.html');
+      const { personas } = JSON.parse(readFileSync(htmlDir(birthControl) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === 'no-restriction-low');
+      for (const weight of [null, 62]) {
+        state.demographics.weight = weight;
+        state.demographics.bmi = 40;
+        await page.evaluate((data) => {
+          (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+        }, state);
+        await expect(page.locator('#bmi-readout')).toContainText(weight === null ? 'Auto-calculated' : '22.2');
+        await page.click('#submit-btn');
+        await expect(page.locator('#report')).toContainText(weight === null ? 'Incomplete' : 'No restriction');
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
+const crossmatch = 'blood-cross-match-test-result';
+if (slugs.includes(crossmatch)) {
+  test('cross-match report updates when counts are cleared or the reporter escalates', async ({ page }) => {
+    const server = await serveDir(htmlDir(crossmatch));
+    try {
+      const { personas } = JSON.parse(readFileSync(htmlDir(crossmatch) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === 'normal-compatible-group-o-negative-complete');
+      await page.addInitScript((data) => {
+        localStorage.setItem('blood-cross-match-test-result.front-end-with-html.v1', JSON.stringify(data));
+      }, state);
+      await page.goto(server.url + '/index.html');
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      const classification = report.getByRole('row', { name: /Axis A/ }).locator('td');
+      const urgency = report.getByRole('row', { name: /Axis D/ }).locator('td');
+      await submit.click();
+      await expect(classification).toHaveText('Normal');
+      await page.fill('#unitsCrossmatched', '');
+      await submit.click();
+      await expect(classification).toHaveText('Incomplete');
+      await expect(report).not.toContainText('Issue compatible units');
+      await page.fill('#unitsCrossmatched', '2');
+      await page.fill('#unitsAvailable', '0');
+      await submit.click();
+      await expect(classification).toHaveText('Abnormal');
+      await expect(report).toContainText('insufficient-units');
+      await page.fill('#unitsAvailable', '2');
+      await page.selectOption('#overallResultStatus', 'critical');
+      await submit.click();
+      await expect(classification).toHaveText('Critical');
+      await expect(urgency).toContainText('Critical alert');
+      await expect(report).not.toContainText('Issue compatible units');
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 const biopsy = 'biopsy-test-result';
 if (slugs.includes(biopsy)) {
   test('biopsy report distinguishes missing, inapplicable and involved margins on a saved draft', async ({ page }) => {

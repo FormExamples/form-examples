@@ -10,6 +10,7 @@ record the decision in that form's spec.
 
 | Form | Question |
 | --- | --- |
+| `blood-cross-match-test-result` | Review the [unit requirements and alerts](../forms/blood-cross-match-test-result/spec/index.md), particularly electronic issue, incomplete group-and-screen reports, positive screens and reported status overrides. The example cannot authorise issue. |
 | `biopsy-test-request` | Confirm the [booking requirements](../forms/biopsy-test-request/spec/index.md), including the four existing site exemptions and which administrative fields may be omitted. |
 | `biopsy-test-result` | Review [margin applicability and specimen limitations](../forms/biopsy-test-result/spec/index.md), particularly the follow-up for a reported malignancy on an inadequate specimen. |
 | `hypertension-review` | Review the [precedence of partial home readings](../forms/hypertension-review/spec/index.md) when the clinic pair is below target, including uncertainty about the target. |
@@ -26,7 +27,7 @@ record the decision in that form's spec.
 | `hernia-diagnostic-evaluation` | A reducible femoral hernia can still grade "routine, watchful waiting". |
 | `blood-test-result` | An extreme value, such as potassium 7.1, does not make the report critical unless the reporter ticks the box. |
 | `gastroenterology-assessment` | Dysphagia or rectal bleeding alone scores "Minimal", beside a high-priority flag. Melaena, haematemesis, anaemia, a mass and FIT are not asked about. |
-| `contraception-assessment`, `birth-control-assessment` | These use UKMEC 2016 (amended 2019). UKMEC 2025 replaces it and differs, for example on DMPA after VTE and on family history of VTE. |
+| `contraception-assessment`, `birth-control-assessment` | These use UKMEC 2016 (amended 2019). UKMEC 2025 replaces it and differs, for example on DMPA after VTE and on family history of VTE. Review how [birth control](../forms/birth-control-assessment/spec/index.md) handles missing postpartum intervals and smoking answers when age is unknown. |
 | `qrisk3-cardiovascular-disease-risk-score`, `heart-health-check` | Maintainer: the QRISK3 algorithm has its own licence. Until that is settled, both forms collect the inputs, give no percentage and link to qrisk.org. |
 
 ## Heart and circulation

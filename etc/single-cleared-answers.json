@@ -254,5 +254,48 @@
       "flag": "F-INCOMPLETE-REPORT-001",
       "required": {"$": ["specimenAdequacy", "microscopicDescription", "diagnosis", "resectionMargins", "impression"]}
     }
+  ],
+  "birth-control-assessment": [
+    {
+      "persona": "no-restriction-low",
+      "before": {"methodMEC.coc": 1, "methodStatus.coc": "final", "overallRisk": "low"},
+      "after": {"methodMEC.coc": null, "methodStatus.coc": "incomplete", "overallRisk": ""},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "demographics": ["dateOfBirth", "weight", "height"],
+        "menstrualHistory": ["intermenstrualBleeding", "postcoitalBleeding"],
+        "medicalHistory": ["migraine", "breastCancer", "cervicalCancer", "liverDisease", "gallbladderDisease", "inflammatoryBowelDisease", "sle", "diabetes"],
+        "cardiovascularRisk": ["hypertension", "systolicBP", "diastolicBP", "ischaemicHeartDisease", "strokeHistory", "valvularHeartDisease", "hyperlipidaemia", "familyHistoryVTE"],
+        "thromboembolismRisk": ["previousDVT", "previousPE", "knownThrombophilia", "immobilityRisk", "recentMajorSurgery"],
+        "lifestyleAssessment": ["smoking"],
+        "contraceptivePreferences": ["breastfeeding"]
+      }
+    },
+    {
+      "persona": "no-restriction-low",
+      "before": {"methodMEC.injection": 1, "methodStatus.injection": "final", "overallRisk": "low"},
+      "after": {"methodMEC.injection": null, "methodStatus.injection": "incomplete", "overallRisk": ""},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {"menstrualHistory": ["cycleRegularity", "flowHeaviness"]}
+    },
+    {
+      "persona": "no-restriction-low",
+      "before": {"methodMEC.iud": 1, "methodStatus.iud": "final", "overallRisk": "low"},
+      "after": {"methodMEC.iud": null, "methodStatus.iud": "incomplete", "overallRisk": ""},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "menstrualHistory": ["dysmenorrhoea"],
+        "medicalHistory": ["sti"]
+      }
+    }
+  ],
+  "blood-cross-match-test-result": [
+    {
+      "persona": "normal-compatible-group-o-negative-complete",
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "compatible", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["aboGroup", "rhdGroup", "antibodyScreenResult", "crossmatchResult", "component", "unitsCrossmatched", "unitsAvailable", "impression"]}
+    }
   ]
 }
