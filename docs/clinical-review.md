@@ -10,6 +10,7 @@ record the decision in that form's spec.
 
 | Form | Question |
 | --- | --- |
+| `bronchoscopy-test-result` | Review [bleeding alerts and limited studies](../forms/bronchoscopy-test-result/spec/index.md). Both bleeding fields trigger the same alert because the form has no severity field. Confirm the follow-up for hypoxia or an unspecified complication. |
 | `blood-cross-match-test-result` | Review the [unit requirements and alerts](../forms/blood-cross-match-test-result/spec/index.md), particularly electronic issue, incomplete group-and-screen reports, positive screens and reported status overrides. The example cannot authorise issue. |
 | `biopsy-test-request` | Confirm the [booking requirements](../forms/biopsy-test-request/spec/index.md), including the four existing site exemptions and which administrative fields may be omitted. |
 | `biopsy-test-result` | Review [margin applicability and specimen limitations](../forms/biopsy-test-result/spec/index.md), particularly the follow-up for a reported malignancy on an inadequate specimen. |
@@ -25,7 +26,7 @@ record the decision in that form's spec.
 | `newborn-and-infant-physical-examination` | Review the [required observations](../forms/newborn-and-infant-physical-examination/spec/index.md) for the two screening windows. The example requires both hip risk answers, treats pulse oximetry as optional and leaves applicability pending for missing sex. Confirm how the form should handle a recorded indeterminate sex. |
 | `parkland-formula-for-burns` | Just before 8 hours the formula gives an unsafe rate: 3,200 mL with 6 minutes left is 32,000 mL/h. No published cap was found, so none was added. Should the rate be withheld near the end of the window? |
 | `hernia-diagnostic-evaluation` | A reducible femoral hernia can still grade "routine, watchful waiting". |
-| `blood-test-result` | An extreme value, such as potassium 7.1, does not make the report critical unless the reporter ticks the box. |
+| `blood-test-result` | Confirm the [specimen quality rules](../forms/blood-test-result/spec/index.md) for individual analytes. An extreme value such as potassium 7.1 does not trigger an alert on its own. The reporter must tick critical or select critical status. Which locally authorised limits, if any, should the example use? |
 | `gastroenterology-assessment` | Dysphagia or rectal bleeding alone scores "Minimal", beside a high-priority flag. Melaena, haematemesis, anaemia, a mass and FIT are not asked about. |
 | `contraception-assessment`, `birth-control-assessment` | These use UKMEC 2016 (amended 2019). UKMEC 2025 replaces it and differs, for example on DMPA after VTE and on family history of VTE. Review how [birth control](../forms/birth-control-assessment/spec/index.md) handles missing postpartum intervals and smoking answers when age is unknown. |
 | `qrisk3-cardiovascular-disease-risk-score`, `heart-health-check` | Maintainer: the QRISK3 algorithm has its own licence. Until that is settled, both forms collect the inputs, give no percentage and link to qrisk.org. |

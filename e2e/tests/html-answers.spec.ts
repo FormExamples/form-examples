@@ -5,6 +5,51 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['blood-test-result', 'bronchoscopy-test-result']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' revises normal results after a missing answer or complication', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const blood = slug === 'blood-test-result';
+      const name = blood ? 'normal-annual-health-check-complete' : 'normal-diagnostic-bronchoscopy-complete';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      const classification = report.getByRole('row', { name: /Axis A/ }).locator('td');
+      await submit.click();
+      await expect(classification).toHaveText('Normal');
+      if (blood) await page.selectOption('#specimenType', '');
+      else await page.uncheck('#normalExamination');
+      await submit.click();
+      await expect(classification).toHaveText('Incomplete');
+      await expect(report).toContainText(blood ? 'specimen type' : 'normal examination or a structured finding');
+      if (blood) {
+        await page.selectOption('#specimenType', 'serum');
+        await page.selectOption('#specimenCondition', 'lipaemic');
+      } else {
+        await page.check('#normalExamination');
+        await page.selectOption('#complication', 'hypoxia');
+      }
+      await submit.click();
+      await expect(classification).toHaveText('Inconclusive');
+      await expect(report.getByRole('row', { name: /Axis B/ })).toContainText('Incomplete indeterminate');
+      if (blood) await page.check('#criticalValuePresent');
+      else await page.selectOption('#complication', 'bleeding');
+      await submit.click();
+      await expect(classification).toHaveText('Critical');
+      await expect(report.getByRole('row', { name: /^Axis D — Follow-up urgency/ })).toContainText('Critical alert');
+      await expect(report).not.toContainText('No specific follow-up required');
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 const birthControl = 'birth-control-assessment';
 if (slugs.includes(birthControl)) {
   test('birth control recalculates BMI on import before any edits', async ({ page }) => {

@@ -183,8 +183,11 @@ history review also identified regressions in the changes from 23–24 December.
 - [x] B10. Check 32 birth control omissions and eight cross-match result
   omissions. Cover stale BMI on import, partial measurements, group and
   screen alone, unit shortages and raised findings on incomplete reports.
-- [ ] B10. Review the other 56 candidates from the [single-answer audit](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result).
-  Start with `blood-test-result` and `bronchoscopy-test-result`.
+- [x] B10. Check six blood test omissions and five bronchoscopy omissions.
+  Test the normal examination tick, limited specimens and studies, bleeding
+  recorded as a complication and raised findings alongside a normal answer.
+- [ ] B10. Review the other 54 candidates from the [single-answer audit](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result).
+  Start with `cardiac-stress-test-result` and `cardiology-assessment`.
   Add required fields to `etc/single-cleared-answers.json` per
   [the incomplete assessment spec](spec/incomplete-assessment/index.md).
   Keep any future exceptions in a shrink-only list with reasons.
@@ -204,8 +207,10 @@ history review also identified regressions in the changes from 23–24 December.
   biopsy result engines.
 - [x] B14. Reach 100% on both birth control engines and 99.7% on both
   blood cross-match result engines.
+- [x] B14. Reach 99.7% in both bronchoscopy engines and retain 99.7%
+  in both blood test engines.
 - [ ] B14. Raise scoring-engine line coverage towards 99% on both stacks
-  for the remaining 320 forms. See S3 for the first five improvements.
+  for the remaining 319 forms. See S3 for the first five improvements.
 - [ ] B15. Maintainer settings: protect `main` and enable secret scanning and
   push protection (see A5), and restore DNS/TLS connectivity for
   `https://formexamples.com` (see A20).

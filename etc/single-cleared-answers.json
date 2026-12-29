@@ -297,5 +297,31 @@
       "flag": "F-INCOMPLETE-REPORT-001",
       "required": {"$": ["aboGroup", "rhdGroup", "antibodyScreenResult", "crossmatchResult", "component", "unitsCrossmatched", "unitsAvailable", "impression"]}
     }
+  ],
+  "blood-test-result": [
+    {
+      "persona": "normal-annual-health-check-complete",
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "eGFR CKD G1 (>=90)", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["specimenType", "specimenCondition", "overallResultStatus", "findingsNarrative", "impression"]}
+    },
+    {
+      "persona": "hba1c-alone-normal",
+      "set": {"$": {"haemoglobinGL": null, "whiteCellCount": null, "platelets": null, "neutrophils": null, "sodiumMmolL": null, "potassiumMmolL": null, "ureaMmolL": null, "creatinineUmolL": null, "altUL": null, "alkalinePhosphatase": null, "bilirubinUmolL": null, "albuminGL": null, "cReactiveProtein": null, "glucoseMmolL": null, "tsh": null, "ferritin": null}},
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "HbA1c normal (<42)", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["hba1cMmolMol"]}
+    }
+  ],
+  "bronchoscopy-test-result": [
+    {
+      "persona": "normal-diagnostic-bronchoscopy-complete",
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "normal", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["procedure", "extentExamined", "findingsNarrative", "complication", "impression"]}
+    }
   ]
 }

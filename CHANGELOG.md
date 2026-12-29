@@ -18,6 +18,9 @@ for them.
 
 ### Fixed
 
+- Withhold normal blood and bronchoscopy results when essential evidence
+  is missing or specimen or procedure quality is in doubt. Preserve raised
+  findings, including bleeding recorded as a procedural complication.
 - Recalculate birth control BMI from current measurements on import.
   Withhold routine cross-match advice when unit evidence is missing and
   preserve reported escalations and simultaneous warnings.
@@ -56,7 +59,7 @@ for them.
 
 ### Added
 
-- Check 264 individual missing answers in fourteen forms on both stacks and
+- Check 275 individual missing answers in sixteen forms on both stacks and
   include Node command headers in the generated tool reference.
 - Check report invalidation in the HTML browser suite and assert flag IDs
   and priorities in both engines for five assessments.

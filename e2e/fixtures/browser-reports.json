@@ -766,9 +766,9 @@
       "oracle": "wL2gzycEoPI_S1WVWNain5YYVUBteil7UR7wH1vbNP4"
     },
     "insufficient-no-values": {
-      "summary": "Blood Test Report Graded 9/3/2026, 12:00:00 PM RESULT CLASSIFICATION Incomplete Incomplete Report incomplete. Not recorded: result values; overall result status",
-      "report": "hx-eN8ksLmwIeceDC48Q0G96LsbFwCNaikIUwZkENBM",
-      "oracle": "U-XzTk9Lxi1vaR-2sj1Eb9wIOMqo6Owm6q1i1KeU4So"
+      "summary": "Blood Test Report Graded 9/3/2026, 12:00:00 PM RESULT CLASSIFICATION Inconclusive Recommended Report incomplete. Not recorded: result values; overall result sta",
+      "report": "PtBvdHv_MRgpzwDmnML-6PM4QOXaTTvMaayGoKhNBLg",
+      "oracle": "90415t9AJRY3aWSWxCo_a2t6SuCOTBhy34sds-W0_z8"
     },
     "unlinked-abnormal-report": {
       "summary": "Blood Test Report Graded 9/3/2026, 12:00:00 PM RESULT CLASSIFICATION Abnormal Recommended Four-axis interpretation grade Axis Grade Axis A — Result classificati",
@@ -934,8 +934,8 @@
     },
     "critical-suspected-endobronchial-tumour-uncommunicated-incomplete": {
       "summary": "Bronchoscopy Report Graded 9/3/2026, 12:00:00 PM RESULT CLASSIFICATION Critical Critical alert Report incomplete. Not recorded: extent examined. Any result show",
-      "report": "Uuar4FrFuNZufAY5A-5UrkioKcRx_1HSjdbRLv7sLCg",
-      "oracle": "axyHvMfukgjZIYhrIfqvRXF2KosFpc9tXHQ4x4mkRUw"
+      "report": "oUenMD8DxUod7G-RZzg3mq_3Z7OAwdRm0gz5jVomU5w",
+      "oracle": "Htv3NZ__JMZubInt51qfu-sPH9FjD4YAZ11HQTtMPoM"
     },
     "partly-answered-result-withheld": {
       "summary": "Bronchoscopy Report Graded 9/3/2026, 12:00:00 PM RESULT CLASSIFICATION Incomplete Incomplete Report incomplete. Not recorded: findings narrative. Any result sho",
