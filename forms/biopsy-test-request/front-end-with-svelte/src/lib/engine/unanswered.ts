@@ -11,21 +11,19 @@ const LOW_BLEEDING_RISK_SITES: string[] = ['skin', 'breast', 'thyroid', 'bone-ma
 /** The rules that say nothing raised the band. They must not appear while it is withheld. */
 const LOWEST_RULES: string[] = ['R-BLEED-BASELINE'];
 
-function isBlank(v: unknown): boolean {
-  return v === '' || v === null || v === undefined;
+export function hasMeasurement(v: unknown): boolean {
+  if (typeof v === 'string' && v.trim() !== '') v = Number(v);
+  return typeof v === 'number' && Number.isFinite(v) && v >= 0;
 }
 
 /** The unanswered questions, in plain words, in form order. */
 export function unansweredQuestions(d: BiopsyRequestData): string[] {
   const missing: string[] = [];
-  if (!LOW_BLEEDING_RISK_SITES.includes(d.procedure.biopsySite) && isBlank(d.bleeding.inr))
-    missing.push('INR');
-  if (
-    !LOW_BLEEDING_RISK_SITES.includes(d.procedure.biopsySite) &&
-    isBlank(d.bleeding.plateletCount)
-  )
-    missing.push('platelet count');
-  if (!d.bleeding.screenComplete)
+  if (!LOW_BLEEDING_RISK_SITES.includes(d.procedure.biopsySite)) {
+    if (!hasMeasurement(d.bleeding.inr)) missing.push('INR');
+    if (!hasMeasurement(d.bleeding.plateletCount)) missing.push('platelet count');
+  }
+  if (d.bleeding.screenComplete !== true)
     missing.push('confirmation that the bleeding-risk questions were all asked');
   return missing;
 }

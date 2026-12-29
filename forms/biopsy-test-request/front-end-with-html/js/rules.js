@@ -1,3 +1,5 @@
+import { hasMeasurement } from './unanswered.js';
+
 // Four-axis rule catalogue for the Biopsy Test Request engine.
 //
 // Derived from index.md and SQL migration 05/06: (A) appropriateness 1-9 + band
@@ -33,13 +35,12 @@ const INDICATION_SITE_MAP = {
 
 /**
  * Score appropriateness (1-9) for an indication x biopsySite pairing and
- * return the fired rule. Defaults to a neutral may-be-appropriate when the
- * indication or site has not yet been chosen.
+ * return the fired rule. Withhold the score until both inputs are present.
  *
  * @returns {{ score:number, band:string, firedRule:object|null }}
  */
 function scoreAppropriateness(indication, biopsySite) {
-  if (!indication || !biopsySite) {
+  if (!indication?.trim() || !biopsySite?.trim()) {
     return {
       score: null,
       band: '',
@@ -140,14 +141,14 @@ const BLEEDING_RULES = [
   {
     ruleId: 'R-BLEED-INR-HIGH',
     band: 'high',
-    fires: (d) => d.bleeding.inr !== null && d.bleeding.inr !== undefined && d.bleeding.inr !== '' && Number(d.bleeding.inr) >= 1.5,
+    fires: (d) => hasMeasurement(d.bleeding.inr) && Number(d.bleeding.inr) >= 1.5,
     category: 'coagulopathy',
     description: 'INR ≥ 1.5 — correction usually required before biopsy (high risk).'
   },
   {
     ruleId: 'R-BLEED-PLATELETS-LOW',
     band: 'high',
-    fires: (d) => d.bleeding.plateletCount !== null && d.bleeding.plateletCount !== undefined && d.bleeding.plateletCount !== '' && Number(d.bleeding.plateletCount) < 50,
+    fires: (d) => hasMeasurement(d.bleeding.plateletCount) && Number(d.bleeding.plateletCount) < 50,
     category: 'thrombocytopenia',
     description: 'Platelet count < 50 ×10⁹/L — severe thrombocytopenia (high risk).'
   },
@@ -161,14 +162,14 @@ const BLEEDING_RULES = [
   {
     ruleId: 'R-BLEED-PLATELETS-BORDERLINE',
     band: 'moderate',
-    fires: (d) => d.bleeding.plateletCount !== null && d.bleeding.plateletCount !== undefined && d.bleeding.plateletCount !== '' && Number(d.bleeding.plateletCount) >= 50 && Number(d.bleeding.plateletCount) < 100,
+    fires: (d) => hasMeasurement(d.bleeding.plateletCount) && Number(d.bleeding.plateletCount) >= 50 && Number(d.bleeding.plateletCount) < 100,
     category: 'thrombocytopenia',
     description: 'Platelet count 50–99 ×10⁹/L — borderline thrombocytopenia (moderate risk).'
   },
   {
     ruleId: 'R-BLEED-INR-BORDERLINE',
     band: 'moderate',
-    fires: (d) => d.bleeding.inr !== null && d.bleeding.inr !== undefined && d.bleeding.inr !== '' && Number(d.bleeding.inr) >= 1.3 && Number(d.bleeding.inr) < 1.5,
+    fires: (d) => hasMeasurement(d.bleeding.inr) && Number(d.bleeding.inr) >= 1.3 && Number(d.bleeding.inr) < 1.5,
     category: 'coagulopathy',
     description: 'INR 1.3–1.49 — mildly deranged clotting (moderate risk).'
   },
@@ -227,8 +228,8 @@ function anticoagulantAction(band, data) {
       parts.push(`withhold the anticoagulant${data.bleeding.anticoagulantAgent ? ` (${data.bleeding.anticoagulantAgent})` : ''} per BSG / ESGE timing and consider bridging`);
     }
     if (data.bleeding.bleedingDisorder) parts.push('liaise with haematology and arrange factor / product cover');
-    if (data.bleeding.inr !== null && data.bleeding.inr !== undefined && data.bleeding.inr !== '' && Number(data.bleeding.inr) >= 1.5) parts.push('correct the INR to < 1.5');
-    if (data.bleeding.plateletCount !== null && data.bleeding.plateletCount !== undefined && data.bleeding.plateletCount !== '' && Number(data.bleeding.plateletCount) < 50) parts.push('transfuse platelets to ≥ 50 ×10⁹/L');
+    if (hasMeasurement(data.bleeding.inr) && Number(data.bleeding.inr) >= 1.5) parts.push('correct the INR to < 1.5');
+    if (hasMeasurement(data.bleeding.plateletCount) && Number(data.bleeding.plateletCount) < 50) parts.push('transfuse platelets to ≥ 50 ×10⁹/L');
     if (parts.length === 0) parts.push('optimise coagulation before the procedure');
     return `High bleeding risk: ${parts.join('; ')}.`;
   }
@@ -250,17 +251,17 @@ function anticoagulantAction(band, data) {
 // percentage of weighted points present.
 
 const COMPLETENESS_FIELDS = [
-  { weight: 3, present: (d) => !!d.indication.primaryIndication, ruleId: 'R-COMPLETE-INDICATION', label: 'primary indication' },
-  { weight: 3, present: (d) => !!d.indication.clinicalQuestion && d.indication.clinicalQuestion.trim() !== '', ruleId: 'R-COMPLETE-CLINICAL-QUESTION', label: 'clinical question' },
-  { weight: 2, present: (d) => !!d.procedure.biopsySite, ruleId: 'R-COMPLETE-BIOPSY-SITE', label: 'biopsy site' },
-  { weight: 2, present: (d) => !!d.procedure.biopsyMethod, ruleId: 'R-COMPLETE-BIOPSY-METHOD', label: 'biopsy method' },
-  { weight: 1, present: (d) => !!d.lesion.lesionDescription && d.lesion.lesionDescription.trim() !== '', ruleId: 'R-COMPLETE-LESION', label: 'lesion description' },
-  { weight: 1, present: (d) => !!d.patient.givenName && !!d.patient.familyName, ruleId: 'R-COMPLETE-PATIENT-NAME', label: 'patient name' },
-  { weight: 1, present: (d) => !!d.patient.nhsNumber, ruleId: 'R-COMPLETE-NHS-NUMBER', label: 'NHS number' },
-  { weight: 1, present: (d) => !!d.patient.dateOfBirth, ruleId: 'R-COMPLETE-DOB', label: 'date of birth' },
-  { weight: 1, present: (d) => !!d.clinician.clinicianName, ruleId: 'R-COMPLETE-CLINICIAN', label: 'requesting clinician' },
-  { weight: 1, present: (d) => !!d.clinician.referralDate, ruleId: 'R-COMPLETE-REFERRAL-DATE', label: 'referral date' },
-  { weight: 1, present: (d) => !!d.triage.urgency, ruleId: 'R-COMPLETE-URGENCY', label: 'requested urgency' }
+  { weight: 3, present: (d) => !!d.indication.primaryIndication?.trim(), ruleId: 'R-COMPLETE-INDICATION', label: 'primary indication' },
+  { weight: 3, present: (d) => !!d.indication.clinicalQuestion?.trim(), ruleId: 'R-COMPLETE-CLINICAL-QUESTION', label: 'clinical question' },
+  { weight: 2, present: (d) => !!d.procedure.biopsySite?.trim(), ruleId: 'R-COMPLETE-BIOPSY-SITE', label: 'biopsy site' },
+  { weight: 2, present: (d) => !!d.procedure.biopsyMethod?.trim(), ruleId: 'R-COMPLETE-BIOPSY-METHOD', label: 'biopsy method' },
+  { weight: 1, present: (d) => !!d.lesion.lesionDescription?.trim(), ruleId: 'R-COMPLETE-LESION', label: 'lesion description' },
+  { weight: 1, present: (d) => !!d.patient.givenName?.trim() && !!d.patient.familyName?.trim(), ruleId: 'R-COMPLETE-PATIENT-NAME', label: 'patient name' },
+  { weight: 1, present: (d) => !!d.patient.nhsNumber?.trim(), ruleId: 'R-COMPLETE-NHS-NUMBER', label: 'NHS number' },
+  { weight: 1, present: (d) => !!d.patient.dateOfBirth?.trim(), ruleId: 'R-COMPLETE-DOB', label: 'date of birth' },
+  { weight: 1, present: (d) => !!d.clinician.clinicianName?.trim(), ruleId: 'R-COMPLETE-CLINICIAN', label: 'requesting clinician' },
+  { weight: 1, present: (d) => !!d.clinician.referralDate?.trim(), ruleId: 'R-COMPLETE-REFERRAL-DATE', label: 'referral date' },
+  { weight: 1, present: (d) => !!d.triage.urgency?.trim(), ruleId: 'R-COMPLETE-URGENCY', label: 'requested urgency' }
 ];
 
 /**

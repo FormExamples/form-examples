@@ -72,6 +72,11 @@ A safety question that nobody answered is not a pass. The bleeding-risk band dep
 - INR and platelet count, unless the site is skin, breast, thyroid, or bone marrow
 - "All questions asked" (`bleeding.screenComplete`): the clinician confirms that the bleeding-risk questions were asked, so that an unticked box means "no"
 
+The four exempt sites allow both numbers to be blank. A recorded raised
+finding still counts at any site. Use finite, non-negative numbers, including
+numeric strings from imports. A missing or malformed required number leaves
+the screen open. Confirmation requires an explicit true value.
+
 While any of these is open:
 
 - The lowest band (`low`) is withheld: the band is `''`, shown as "Incomplete", and `R-BLEED-INCOMPLETE`
@@ -85,6 +90,18 @@ While any of these is open:
 Appropriateness is not scored until the request says what is wanted and why: the score is
 `null` and its band `''`. The triage tier `routine` on a blank request is the default queue,
 not a finding.
+
+### Booking
+
+The weighted percentage cannot substitute for the fields both wizards mark
+required. Before offering `accept`, require the requesting clinician's name,
+the patient's given and family names, site, method, indication, clinical
+question and requested urgency. Blank or whitespace-only fields lead to
+`query-referrer` and a flag naming the omissions. Use the existing indication
+and clinical question flags and `F-INCOMPLETE-REQUEST-001` for the rest.
+Keep raised triage and bleeding results independent of this decision.
+Lesion description, NHS number, birth date and referral date still affect
+weighted completeness. No one of these alone prevents booking.
 
 Source for the four exempt sites: the Society of Interventional Radiology does not
 routinely recommend an INR or a platelet count before low-risk procedures, which

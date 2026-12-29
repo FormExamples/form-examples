@@ -40,22 +40,28 @@
   function validate(): boolean {
     const d = request.data;
     const found: { id: string; message: string }[] = [];
-    if (d.clinician.clinicianName.trim() === '') {
+    if (!d.clinician.clinicianName?.trim()) {
       found.push({ id: 'clinicianName', message: 'Requesting clinician name is required.' });
     }
-    if (d.patient.familyName.trim() === '') {
+    if (!d.patient.givenName?.trim()) {
+      found.push({ id: 'givenName', message: 'Patient given name is required.' });
+    }
+    if (!d.patient.familyName?.trim()) {
       found.push({ id: 'familyName', message: 'Patient family name is required.' });
     }
-    if (d.procedure.biopsySite === '') {
+    if (!d.procedure.biopsySite?.trim()) {
       found.push({ id: 'biopsySite', message: 'Biopsy site is required.' });
     }
-    if (d.indication.primaryIndication === '') {
+    if (!d.procedure.biopsyMethod?.trim()) {
+      found.push({ id: 'biopsyMethod', message: 'Biopsy method is required.' });
+    }
+    if (!d.indication.primaryIndication?.trim()) {
       found.push({ id: 'primaryIndication', message: 'Primary indication is required.' });
     }
-    if (d.indication.clinicalQuestion.trim() === '') {
+    if (!d.indication.clinicalQuestion?.trim()) {
       found.push({ id: 'clinicalQuestion', message: 'Specific clinical question is required.' });
     }
-    if (d.triage.urgency === '') {
+    if (!d.triage.urgency?.trim()) {
       found.push({ id: 'urgency', message: 'Requested urgency is required.' });
     }
     errors = found;

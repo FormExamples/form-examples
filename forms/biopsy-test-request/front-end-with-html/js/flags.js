@@ -1,3 +1,5 @@
+import { hasMeasurement } from './unanswered.js';
+
 // Safety-flag detection for the Biopsy Test Request engine.
 //
 // Pure function returning safety flags using the grade_flag categories from
@@ -7,10 +9,6 @@
 //
 // Each flag is { flagId, category, priority, description, suggestedAction }.
 // Flag IDs are stable and identical across every front-end and the back-end.
-
-function hasValue(v) {
-  return v !== null && v !== undefined && v !== '';
-}
 
 /**
  * Detect safety flags for a biopsy request.
@@ -52,7 +50,7 @@ function detectFlags(data, context) {
   // --- Coagulopathy ---------------------------------------------------
   if (
     data.bleeding.bleedingDisorder === true ||
-    (hasValue(data.bleeding.inr) && Number(data.bleeding.inr) >= 1.5)
+    (hasMeasurement(data.bleeding.inr) && Number(data.bleeding.inr) >= 1.5)
   ) {
     flags.push({
       flagId: 'F-COAGULOPATHY-001',
@@ -66,7 +64,7 @@ function detectFlags(data, context) {
   }
 
   // --- Thrombocytopenia ----------------------------------------------
-  if (hasValue(data.bleeding.plateletCount) && Number(data.bleeding.plateletCount) < 100) {
+  if (hasMeasurement(data.bleeding.plateletCount) && Number(data.bleeding.plateletCount) < 100) {
     const severe = Number(data.bleeding.plateletCount) < 50;
     flags.push({
       flagId: 'F-THROMBOCYTOPENIA-001',
@@ -91,7 +89,7 @@ function detectFlags(data, context) {
   }
 
   // --- Completeness / data-quality flags -----------------------------
-  if (!data.indication.primaryIndication) {
+  if (!data.indication.primaryIndication?.trim()) {
     flags.push({
       flagId: 'F-MISSING-INDICATION-001',
       category: 'missing-indication',
@@ -100,7 +98,7 @@ function detectFlags(data, context) {
       suggestedAction: 'Query the referrer for the clinical indication before vetting.'
     });
   }
-  if (!data.indication.clinicalQuestion || data.indication.clinicalQuestion.trim() === '') {
+  if (!data.indication.clinicalQuestion?.trim()) {
     flags.push({
       flagId: 'F-MISSING-CLINICAL-QUESTION-001',
       category: 'missing-clinical-question',

@@ -22,7 +22,9 @@ identical across every front-end and the back-end. A suspected-malignancy /
 cancer-staging indication makes the request two-week-wait eligible and escalates
 triage. High bleeding-risk inputs (anticoagulant / antiplatelet, raised INR, low
 platelets, bleeding disorder) drive the bleeding-risk axis. Choose the
-least-alarming band only when no rule fires.
+least-alarming band only when no rule fires. Query the referrer while any
+required wizard field or bleeding check is open. Preserve independent
+triage escalation. See [the booking rules](spec/index.md).
 
 ## Conventions
 
@@ -32,5 +34,5 @@ least-alarming band only when no rule fires.
 - UUIDv4 primary keys; `created_at` / `updated_at` / `deleted_at` on every table.
 - Single continuous single-page wizard — no multi-page forms.
 
-See [`index.md`](index.md) for the clinical overview and [`spec.md`](spec.md)
+See [`index.md`](index.md) for the clinical overview and [`spec/index.md`](spec/index.md)
 for the living contract.

@@ -9,16 +9,19 @@ const LOW_BLEEDING_RISK_SITES = ['skin', 'breast', 'thyroid', 'bone-marrow'];
 /** The rules that say nothing raised the band. They must not appear while it is withheld. */
 const LOWEST_RULES = ['R-BLEED-BASELINE'];
 
-function isBlank(v) {
-  return v === '' || v === null || v === undefined;
+function hasMeasurement(v) {
+  if (typeof v === 'string' && v.trim() !== '') v = Number(v);
+  return typeof v === 'number' && Number.isFinite(v) && v >= 0;
 }
 
 /** The unanswered questions, in plain words, in form order. */
 function unansweredQuestions(d) {
   const missing = [];
-  if (!LOW_BLEEDING_RISK_SITES.includes(d.procedure.biopsySite) && isBlank(d.bleeding.inr)) missing.push('INR');
-  if (!LOW_BLEEDING_RISK_SITES.includes(d.procedure.biopsySite) && isBlank(d.bleeding.plateletCount)) missing.push('platelet count');
-  if (!d.bleeding.screenComplete) missing.push('confirmation that the bleeding-risk questions were all asked');
+  if (!LOW_BLEEDING_RISK_SITES.includes(d.procedure.biopsySite)) {
+    if (!hasMeasurement(d.bleeding.inr)) missing.push('INR');
+    if (!hasMeasurement(d.bleeding.plateletCount)) missing.push('platelet count');
+  }
+  if (d.bleeding.screenComplete !== true) missing.push('confirmation that the bleeding-risk questions were all asked');
   return missing;
 }
 
@@ -62,4 +65,4 @@ function screenAction(band, action, missing) {
   return 'Not assessed. Answer the open questions before planning anticoagulant or antiplatelet treatment.';
 }
 
-export { unansweredQuestions, screenBand, unansweredFlag, screenAction };
+export { hasMeasurement, unansweredQuestions, screenBand, unansweredFlag, screenAction };

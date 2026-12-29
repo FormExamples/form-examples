@@ -46,6 +46,16 @@ combination (anticoagulant / antiplatelet on board, raised INR, low platelets,
 or a known bleeding disorder) drives the bleeding-risk axis and an explicit
 periprocedural anticoagulant action.
 
+### When the request can be accepted
+
+The example checks every required wizard field before offering to book.
+The clinician's name, both parts of the patient's name, the biopsy site and
+method, indication, clinical question and requested urgency must be present.
+A missing answer prompts a query even when weighted completeness exceeds
+50%. The bleeding screen must also be complete. Skin, breast, thyroid and
+bone marrow requests can omit INR and platelet count. A raised finding
+still counts when either test is supplied. See the [booking rules](spec/index.md).
+
 ### Biopsy site, method, and indication
 
 | Biopsy site | Typical method | Common indication |

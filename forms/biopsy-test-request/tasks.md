@@ -26,8 +26,8 @@
 
 - [x] `front-end-with-html`
 - [x] `front-end-with-svelte`
-- [x] `front-end-with-html`
-- [x] `front-end-with-svelte`
+- [x] Enforce required booking answers in both engines. Check individual
+  omissions, optional measurements, raised risk and emergency triage.
 
 ## Back-end
 

@@ -1,3 +1,5 @@
+import { hasMeasurement } from './unanswered';
+
 // Safety-flag detection for the Biopsy Test Request engine.
 //
 // Ported from the HTML reference engine (front-end-form-with-html/js/flags.js).
@@ -8,10 +10,6 @@
 // every front-end and the back-end.
 
 import type { BiopsyRequestData, SafetyFlag } from './types';
-
-function hasValue(v: unknown): boolean {
-  return v !== null && v !== undefined && v !== '';
-}
 
 /** Optional engine context used to widen the suspected-cancer flag. */
 export interface FlagContext {
@@ -53,7 +51,7 @@ export function detectFlags(data: BiopsyRequestData, context: FlagContext = {}):
   // --- Coagulopathy ---------------------------------------------------
   if (
     data.bleeding.bleedingDisorder === true ||
-    (hasValue(data.bleeding.inr) && Number(data.bleeding.inr) >= 1.5)
+    (hasMeasurement(data.bleeding.inr) && Number(data.bleeding.inr) >= 1.5)
   ) {
     flags.push({
       flagId: 'F-COAGULOPATHY-001',
@@ -68,7 +66,7 @@ export function detectFlags(data: BiopsyRequestData, context: FlagContext = {}):
   }
 
   // --- Thrombocytopenia ----------------------------------------------
-  if (hasValue(data.bleeding.plateletCount) && Number(data.bleeding.plateletCount) < 100) {
+  if (hasMeasurement(data.bleeding.plateletCount) && Number(data.bleeding.plateletCount) < 100) {
     const severe = Number(data.bleeding.plateletCount) < 50;
     flags.push({
       flagId: 'F-THROMBOCYTOPENIA-001',
@@ -94,7 +92,7 @@ export function detectFlags(data: BiopsyRequestData, context: FlagContext = {}):
   }
 
   // --- Completeness / data-quality flags -----------------------------
-  if (!data.indication.primaryIndication) {
+  if (!data.indication.primaryIndication?.trim()) {
     flags.push({
       flagId: 'F-MISSING-INDICATION-001',
       category: 'missing-indication',
@@ -103,7 +101,7 @@ export function detectFlags(data: BiopsyRequestData, context: FlagContext = {}):
       suggestedAction: 'Query the referrer for the clinical indication before vetting.'
     });
   }
-  if (!data.indication.clinicalQuestion || data.indication.clinicalQuestion.trim() === '') {
+  if (!data.indication.clinicalQuestion?.trim()) {
     flags.push({
       flagId: 'F-MISSING-CLINICAL-QUESTION-001',
       category: 'missing-clinical-question',

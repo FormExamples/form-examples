@@ -62,16 +62,37 @@ export function calculateGrade(data: BiopsyRequestData): GradingResult {
   for (const r of triage.firedRules) firedRules.push(r);
 
   const derived = deriveRecommendation(appr.band, screen.band, completeness.percent);
-  // An unanswered question is the referrer's to answer, so nothing open is accepted.
-  const open = screen.band === '' && missing.length > 0;
-  const unscored = appr.band === '';
-  const recommendation =
-    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
+  // Indication and question already have dedicated flags. The other
+  // required wizard fields share a flag listing the missing items.
+  const required = completeness.missing.filter((rule) =>
+    [
+      'R-COMPLETE-PATIENT-NAME',
+      'R-COMPLETE-CLINICIAN',
+      'R-COMPLETE-BIOPSY-SITE',
+      'R-COMPLETE-BIOPSY-METHOD',
+      'R-COMPLETE-URGENCY'
+    ].includes(rule.ruleId)
+  );
+  const incomplete =
+    required.length > 0 ||
+    !data.indication.clinicalQuestion?.trim() ||
+    appr.band === '' ||
+    missing.length > 0;
+  const recommendation = incomplete ? 'query-referrer' : derived;
 
   const flags = detectFlags(data, {
     bleedingRiskBand: screen.band,
     twoWeekWaitEligible: triage.twoWeekWaitEligible
   });
+  if (required.length) {
+    flags.push({
+      flagId: 'F-INCOMPLETE-REQUEST-001',
+      category: 'other',
+      priority: 'medium',
+      description: required.map((rule) => rule.description).join(' '),
+      suggestedAction: 'Complete the required request fields before booking.'
+    });
+  }
   if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
