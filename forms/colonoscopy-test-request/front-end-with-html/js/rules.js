@@ -49,7 +49,7 @@ const INDICATION_PROCEDURE_MAP = {
  * @returns {{ score:number, band:string, firedRule:object|null }}
  */
 function scoreAppropriateness(indication, procedure) {
-  if (!indication || !procedure) {
+  if (!Object.hasOwn(INDICATION_PROCEDURE_MAP, indication) || !procedure) {
     return {
       score: 5,
       band: 'may-be-appropriate',
@@ -62,7 +62,7 @@ function scoreAppropriateness(indication, procedure) {
     };
   }
 
-  const map = INDICATION_PROCEDURE_MAP[indication] || { ideal: [], plausible: [] };
+  const map = INDICATION_PROCEDURE_MAP[indication];
   const indicationKey = indication.toUpperCase().replace(/[^A-Z]+/g, '-');
 
   if (map.ideal.includes(procedure)) {
@@ -148,17 +148,16 @@ function maxTier(a, b) {
 
 /** True when the FIT result meets the NICE DG56 positive threshold. */
 function fitPositive(d) {
-  const fit = d.redFlags.fitResultUgG;
-  return fit !== null && fit !== undefined && fit !== '' && Number(fit) >= FIT_POSITIVE_THRESHOLD;
+  return fitPresent(d) && Number(d.redFlags.fitResultUgG) >= FIT_POSITIVE_THRESHOLD;
 }
 
-/** Count NICE NG12 lower-GI red flags present. */
+/** Count distinct lower-GI red flags in the example pathway. */
 function redFlagCount(d) {
   let n = 0;
   if (d.redFlags.weightLoss) n++;
-  if (d.redFlags.anaemia) n++;
-  if (d.redFlags.abdominalMass) n++;
-  if (d.redFlags.rectalBleeding) n++;
+  if (d.redFlags.anaemia || d.request.primaryIndication === 'iron-deficiency-anaemia') n++;
+  if (d.redFlags.abdominalMass || d.request.primaryIndication === 'abdominal-mass') n++;
+  if (d.redFlags.rectalBleeding || d.request.primaryIndication === 'rectal-bleeding') n++;
   return n;
 }
 
@@ -172,7 +171,7 @@ function redFlagCount(d) {
  *   firedRules:object[]
  * }}
  */
-function scoreUrgency(data) {
+function scoreUrgency(data, complete = scoreCompleteness(data).review.length === 0) {
   const requested = data.triage.urgency || 'routine';
   let tier = TRIAGE_ORDER.includes(requested) ? requested : 'routine';
   const firedRules = [];
@@ -181,7 +180,7 @@ function scoreUrgency(data) {
 
   // Emergency auto-escalation: acute presentation in the emergency setting
   // with active rectal bleeding.
-  if (data.patient.setting === 'emergency' && data.redFlags.rectalBleeding) {
+  if (data.patient.setting === 'emergency' && (data.redFlags.rectalBleeding || data.request.primaryIndication === 'rectal-bleeding')) {
     tier = maxTier(tier, 'emergency');
     firedRules.push({
       ruleId: 'R-URGENCY-EMERGENCY-BLEED',
@@ -206,22 +205,23 @@ function scoreUrgency(data) {
   }
 
   // NICE NG12 lower-GI red-flag combination -> two-week-wait.
+  const mass = data.redFlags.abdominalMass || data.request.primaryIndication === 'abdominal-mass';
   const flagCount = redFlagCount(data);
-  if (flagCount >= 2 || data.redFlags.abdominalMass) {
+  if (flagCount >= 2 || mass) {
     tier = maxTier(tier, 'two-week-wait');
     if (!twoWeekWaitEligible) {
       twoWeekWaitEligible = true;
-      twoWeekWaitRationale = data.redFlags.abdominalMass
-        ? 'Palpable abdominal / rectal mass (NICE NG12) — suspected-cancer pathway.'
-        : 'Lower-GI red-flag combination (NICE NG12) — suspected-cancer pathway.';
+      twoWeekWaitRationale = mass
+        ? 'Abdominal mass recorded — suspected-cancer pathway.'
+        : 'Lower-GI red-flag combination — suspected-cancer pathway.';
     }
     firedRules.push({
       ruleId: 'R-URGENCY-RED-FLAG-2WW',
       axis: 'urgency',
       category: 'red-flag-combination',
-      description: data.redFlags.abdominalMass
-        ? 'Palpable abdominal / rectal mass meets NICE NG12 two-week-wait criteria.'
-        : `Lower-GI red-flag combination (${flagCount} red flags) meets NICE NG12 two-week-wait criteria.`
+      description: mass
+        ? 'Palpable abdominal / rectal mass triggers the example two-week-wait rule.'
+        : `Lower-GI red-flag combination (${flagCount} red flags) triggers the example two-week-wait rule.`
     });
   }
 
@@ -238,7 +238,15 @@ function scoreUrgency(data) {
     });
   }
 
-  if (firedRules.length === 0) {
+  if (!complete && tier === 'routine') {
+    tier = '';
+    firedRules.push({
+      ruleId: 'R-URGENCY-INCOMPLETE',
+      axis: 'urgency',
+      category: 'incomplete',
+      description: 'Routine triage withheld pending review of the incomplete request.'
+    });
+  } else if (firedRules.length === 0) {
     firedRules.push({
       ruleId: 'R-URGENCY-REQUESTED',
       axis: 'urgency',
@@ -248,7 +256,7 @@ function scoreUrgency(data) {
   }
 
   if (!twoWeekWaitEligible) {
-    twoWeekWaitRationale = 'Does not meet NICE NG12 / DG56 two-week-wait suspected-cancer criteria.';
+    twoWeekWaitRationale = complete ? 'No automatic suspected-cancer escalation under the example rules.' : 'Request incomplete. Review the cancer pathway without delaying urgent assessment.';
   }
 
   return {
@@ -269,33 +277,44 @@ function scoreUrgency(data) {
 // percentage of weighted points present.
 
 const COMPLETENESS_FIELDS = [
-  { weight: 3, present: (d) => !!d.request.primaryIndication, ruleId: 'R-COMPLETE-INDICATION', label: 'primary indication' },
-  { weight: 3, present: (d) => !!d.request.clinicalQuestion && d.request.clinicalQuestion.trim() !== '', ruleId: 'R-COMPLETE-CLINICAL-QUESTION', label: 'clinical question' },
-  { weight: 2, present: (d) => !!d.request.procedure, ruleId: 'R-COMPLETE-PROCEDURE', label: 'requested procedure' },
+  { weight: 3, present: (d) => Object.hasOwn(INDICATION_PROCEDURE_MAP, d.request.primaryIndication), ruleId: 'R-COMPLETE-INDICATION', label: 'primary indication' },
+  { weight: 3, present: (d) => recorded(d.request.clinicalQuestion), ruleId: 'R-COMPLETE-CLINICAL-QUESTION', label: 'clinical question' },
+  { weight: 2, present: (d) => ['colonoscopy', 'flexible-sigmoidoscopy', 'ct-colonography', 'other'].includes(d.request.procedure), ruleId: 'R-COMPLETE-PROCEDURE', label: 'requested procedure' },
   { weight: 2, present: (d) => fitPresent(d), ruleId: 'R-COMPLETE-FIT', label: 'FIT result' },
-  { weight: 1, present: (d) => !!d.fitness.asaGrade, ruleId: 'R-COMPLETE-ASA', label: 'ASA grade' },
-  { weight: 1, present: (d) => !!d.patient.givenName && !!d.patient.familyName, ruleId: 'R-COMPLETE-PATIENT-NAME', label: 'patient name' },
-  { weight: 1, present: (d) => !!d.patient.nhsNumber, ruleId: 'R-COMPLETE-NHS-NUMBER', label: 'NHS number' },
-  { weight: 1, present: (d) => !!d.patient.dateOfBirth, ruleId: 'R-COMPLETE-DOB', label: 'date of birth' },
-  { weight: 1, present: (d) => !!d.clinician.clinicianName, ruleId: 'R-COMPLETE-CLINICIAN', label: 'requesting clinician' },
-  { weight: 1, present: (d) => !!d.clinician.referralDate, ruleId: 'R-COMPLETE-REFERRAL-DATE', label: 'referral date' },
-  { weight: 1, present: (d) => !!d.triage.urgency, ruleId: 'R-COMPLETE-URGENCY', label: 'requested urgency' }
+  { weight: 1, present: (d) => ['I', 'II', 'III', 'IV', 'V'].includes(d.fitness.asaGrade), ruleId: 'R-COMPLETE-ASA', label: 'ASA grade' },
+  { weight: 1, present: (d) => recorded(d.patient.givenName) && recorded(d.patient.familyName), ruleId: 'R-COMPLETE-PATIENT-NAME', label: 'patient name' },
+  { weight: 1, present: (d) => recorded(d.patient.nhsNumber), ruleId: 'R-COMPLETE-NHS-NUMBER', label: 'NHS number' },
+  { weight: 1, present: (d) => validDate(d.patient.dateOfBirth), ruleId: 'R-COMPLETE-DOB', label: 'date of birth' },
+  { weight: 1, present: (d) => recorded(d.clinician.clinicianName), ruleId: 'R-COMPLETE-CLINICIAN', label: 'requesting clinician' },
+  { weight: 1, present: (d) => validDate(d.clinician.referralDate), ruleId: 'R-COMPLETE-REFERRAL-DATE', label: 'referral date' },
+  { weight: 1, present: (d) => ['routine', 'urgent', 'two-week-wait', 'emergency'].includes(d.triage.urgency), ruleId: 'R-COMPLETE-URGENCY', label: 'requested urgency' }
 ];
 
 function fitPresent(d) {
-  return (
-    d.redFlags.fitResultUgG !== null &&
-    d.redFlags.fitResultUgG !== undefined &&
-    d.redFlags.fitResultUgG !== ''
-  );
+  return validMeasurement(d.redFlags.fitResultUgG);
+}
+
+function validMeasurement(value) {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0;
+}
+
+function recorded(value) {
+  return typeof value === 'string' && value.trim() !== '';
+}
+
+function validDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(value);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
 /**
  * Compute weighted completeness 0-100 and the missing-field rules.
  *
- * @returns {{ percent:number, missing:object[] }}
+ * @returns {{ percent:number, missing:object[], review:string[] }}
  */
 function scoreCompleteness(data) {
+  const review = [];
   let totalWeight = 0;
   let presentWeight = 0;
   const missing = [];
@@ -304,6 +323,7 @@ function scoreCompleteness(data) {
     if (f.present(data)) {
       presentWeight += f.weight;
     } else {
+      review.push(f.label);
       missing.push({
         ruleId: f.ruleId,
         axis: 'completeness',
@@ -313,7 +333,20 @@ function scoreCompleteness(data) {
     }
   }
   const percent = totalWeight === 0 ? 0 : Math.round((presentWeight / totalWeight) * 100);
-  return { percent, missing };
+  // Additional safety checks do not change the existing 17-point checklist.
+  if (!['outpatient', 'inpatient', 'community', 'emergency'].includes(data.patient.setting)) review.push('patient setting');
+  const { weightLoss, anaemia, rectalBleeding, abdominalMass } = data.redFlags;
+  if (![weightLoss, anaemia, rectalBleeding, abdominalMass].every((v) => typeof v === 'boolean')) review.push('red flags');
+  const { takingAnticoagulant, takingAntiplatelet } = data.medication;
+  if (typeof takingAnticoagulant !== 'boolean' || typeof takingAntiplatelet !== 'boolean') review.push('antithrombotic medication');
+  if (typeof data.fitness.fitForBowelPrep !== 'boolean') review.push('bowel preparation fitness');
+  if (typeof data.fitness.chronicKidneyDisease !== 'boolean') review.push('kidney disease history');
+  const egfr = data.fitness.egfrMlMin;
+  if (egfr != null && egfr !== '' && !validMeasurement(egfr)) review.push('valid eGFR');
+  if (data.request.primaryIndication === 'positive-fit' && fitPresent(data) && Number(data.redFlags.fitResultUgG) < FIT_POSITIVE_THRESHOLD) {
+    review.push('positive FIT indication conflicts with the measured value');
+  }
+  return { percent, missing, review };
 }
 
 // ----------------------------------------------------------------------
@@ -340,28 +373,27 @@ function maxRisk(a, b) {
  *
  * @returns {{ band:string, anticoagulantAction:string, firedRules:object[] }}
  */
-function scoreRisk(data) {
+function scoreRisk(data, complete = scoreCompleteness(data).review.length === 0) {
   let band = 'low';
-  let anticoagulantAction = '';
+  const therapies = [];
   const firedRules = [];
 
   // Anticoagulant / antiplatelet bleeding risk (BSG / ESGE).
   if (data.medication.takingAnticoagulant) {
     band = maxRisk(band, 'high');
-    anticoagulantAction = data.medication.anticoagulantAgent
-      ? `On ${data.medication.anticoagulantAgent}: plan periprocedural interruption per BSG / ESGE (omit DOAC on the morning of the procedure; bridge warfarin per INR / thrombotic risk).`
-      : 'On an anticoagulant: plan periprocedural interruption per BSG / ESGE (omit DOAC on the morning of the procedure; bridge warfarin per INR / thrombotic risk).';
+    const agent = data.medication.anticoagulantAgent;
+    therapies.push(recorded(agent) ? agent.trim() : 'anticoagulant (agent unspecified)');
     firedRules.push({
       ruleId: 'R-RISK-ANTICOAG',
       axis: 'risk',
       category: 'high-bleeding-risk',
       description: 'Anticoagulant therapy — high bleeding risk for a high-risk lower-GI procedure (BSG / ESGE).'
     });
-  } else if (data.medication.takingAntiplatelet) {
+  }
+  if (data.medication.takingAntiplatelet) {
     band = maxRisk(band, 'moderate');
-    anticoagulantAction = data.medication.antiplateletAgent
-      ? `On ${data.medication.antiplateletAgent}: continue aspirin; consider stopping a thienopyridine (e.g. clopidogrel) 5-7 days before a high-risk procedure per BSG / ESGE.`
-      : 'On an antiplatelet: continue aspirin; consider stopping a thienopyridine (e.g. clopidogrel) 5-7 days before a high-risk procedure per BSG / ESGE.';
+    const agent = data.medication.antiplateletAgent;
+    therapies.push(recorded(agent) ? agent.trim() : 'antiplatelet (agent unspecified)');
     firedRules.push({
       ruleId: 'R-RISK-ANTIPLATELET',
       axis: 'risk',
@@ -383,7 +415,7 @@ function scoreRisk(data) {
 
   // Renal impairment affects bowel-prep choice.
   const egfr = data.fitness.egfrMlMin;
-  if (data.fitness.chronicKidneyDisease || (egfr !== null && egfr !== undefined && egfr !== '' && Number(egfr) < 30)) {
+  if (data.fitness.chronicKidneyDisease || (validMeasurement(egfr) && Number(egfr) < 30)) {
     band = maxRisk(band, 'moderate');
     firedRules.push({
       ruleId: 'R-RISK-RENAL',
@@ -412,7 +444,19 @@ function scoreRisk(data) {
     });
   }
 
-  if (firedRules.length === 0) {
+  const anticoagulantAction = therapies.length
+    ? `Recorded therapy: ${therapies.join(', ')}. Review procedural bleeding risk and thrombotic risk with the prescribing team before deciding on medication changes.`
+    : '';
+
+  if (!complete && band === 'low') {
+    band = '';
+    firedRules.push({
+      ruleId: 'R-RISK-INCOMPLETE',
+      axis: 'risk',
+      category: 'incomplete',
+      description: 'Low risk withheld pending review of the incomplete request.'
+    });
+  } else if (firedRules.length === 0) {
     firedRules.push({
       ruleId: 'R-RISK-LOW',
       axis: 'risk',
@@ -424,4 +468,4 @@ function scoreRisk(data) {
   return { band, anticoagulantAction, firedRules };
 }
 
-export { scoreAppropriateness, appropriatenessBand, scoreUrgency, scoreCompleteness, scoreRisk, maxTier, maxRisk, fitPositive, redFlagCount, FIT_POSITIVE_THRESHOLD, TRIAGE_ORDER, TARGET_TIMEFRAMES, RISK_ORDER, INDICATION_PROCEDURE_MAP };
+export { fitPresent, recorded, scoreAppropriateness, appropriatenessBand, scoreUrgency, scoreCompleteness, scoreRisk, maxTier, maxRisk, fitPositive, redFlagCount, FIT_POSITIVE_THRESHOLD, TRIAGE_ORDER, TARGET_TIMEFRAMES, RISK_ORDER, INDICATION_PROCEDURE_MAP };

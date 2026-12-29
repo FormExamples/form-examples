@@ -126,7 +126,7 @@ export function triageTierLabel(value: TriageTier | string): string {
     case 'emergency':
       return 'Emergency';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 
@@ -140,7 +140,7 @@ export function riskLabel(value: RiskBand | string): string {
     case 'high':
       return 'High';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 

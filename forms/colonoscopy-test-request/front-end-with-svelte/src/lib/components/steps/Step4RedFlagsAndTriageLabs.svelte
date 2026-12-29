@@ -5,21 +5,11 @@
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
   import Alert from '@lilydesignsystem/svelte-headless/Alert';
   import { request } from '#lib/stores/request.svelte.js';
-  import { FIT_POSITIVE_THRESHOLD } from '#lib/engine/urgency-rules.js';
+  import { FIT_POSITIVE_THRESHOLD, scoreUrgency } from '#lib/engine/urgency-rules.js';
 
   const d = request.data;
 
-  const fitPositive = $derived(
-    d.redFlags.fitResultUgG !== null && Number(d.redFlags.fitResultUgG) >= FIT_POSITIVE_THRESHOLD
-  );
-  const redFlagCount = $derived(
-    [
-      d.redFlags.weightLoss,
-      d.redFlags.anaemia,
-      d.redFlags.abdominalMass,
-      d.redFlags.rectalBleeding
-    ].filter(Boolean).length
-  );
+  const urgency = $derived(scoreUrgency(d));
 </script>
 
 <Fieldset legend="4. Red Flags and Triage Labs">
@@ -52,11 +42,11 @@
     </CheckboxGroup>
   </Field>
 
-  {#if d.redFlags.abdominalMass || redFlagCount >= 2}
+  {#if urgency.firedRules.some((rule) => rule.ruleId === 'R-URGENCY-RED-FLAG-2WW')}
     <Alert type="warning" heading="Suspected-cancer pathway">
       <p>
-        A palpable mass, or a combination of lower-GI red flags, meets NICE NG12 two-week-wait
-        criteria and escalates triage to the suspected-cancer pathway.
+        The example pathway escalates a recorded mass or a combination of lower-GI red flags for
+        suspected-cancer review.
       </p>
     </Alert>
   {/if}
@@ -76,7 +66,7 @@
     />
   </Field>
 
-  {#if fitPositive}
+  {#if urgency.firedRules.some((rule) => rule.ruleId === 'R-URGENCY-FIT-2WW')}
     <Alert type="warning" heading="Positive FIT">
       <p>
         FIT ≥ {FIT_POSITIVE_THRESHOLD} µg Hb/g (NICE DG56) escalates this request to the two-week-wait

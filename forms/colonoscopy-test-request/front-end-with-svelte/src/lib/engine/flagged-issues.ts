@@ -1,3 +1,4 @@
+import { fitPresent, recorded, scoreCompleteness } from './completeness-rules';
 // ──────────────────────────────────────────────
 // Safety-flag detection for the Colonoscopy Test Request engine.
 //
@@ -12,14 +13,9 @@ import type { ColonoscopyRequest, Flag } from './types';
 
 /** Optional engine context propagated from the urgency axis. */
 export interface FlagContext {
+  review?: string[];
   twoWeekWaitEligible?: boolean;
   twoWeekWaitRationale?: string;
-}
-
-/** True when a FIT result has been recorded. */
-function fitRecorded(d: ColonoscopyRequest): boolean {
-  const fit = d.redFlags.fitResultUgG;
-  return fit !== null && fit !== undefined && (fit as unknown as string) !== '';
 }
 
 /**
@@ -56,9 +52,7 @@ export function detectFlags(data: ColonoscopyRequest, context?: FlagContext): Fl
       flagId: 'F-SUSPECTED-CANCER-2WW-001',
       category: 'suspected-cancer-2ww',
       priority: 'high',
-      description:
-        ctx.twoWeekWaitRationale ||
-        'Request meets NICE NG12 / DG56 suspected-cancer two-week-wait criteria.',
+      description: ctx.twoWeekWaitRationale || 'The example suspected-cancer pathway rule fired.',
       suggestedAction:
         'Book on the suspected-cancer two-week-wait pathway; ensure the patient is informed and tracked.'
     });
@@ -103,7 +97,7 @@ export function detectFlags(data: ColonoscopyRequest, context?: FlagContext): Fl
   }
 
   // --- Missing FIT ---
-  if (!fitRecorded(data) && fitExpected(data)) {
+  if (!fitPresent(data) && fitExpected(data)) {
     flags.push({
       flagId: 'F-MISSING-FIT-001',
       category: 'missing-fit',
@@ -124,7 +118,7 @@ export function detectFlags(data: ColonoscopyRequest, context?: FlagContext): Fl
       suggestedAction: 'Query the referrer for the clinical indication before vetting.'
     });
   }
-  if (!data.request.clinicalQuestion || data.request.clinicalQuestion.trim() === '') {
+  if (!recorded(data.request.clinicalQuestion)) {
     flags.push({
       flagId: 'F-MISSING-CLINICAL-QUESTION-001',
       category: 'missing-clinical-question',
@@ -134,5 +128,16 @@ export function detectFlags(data: ColonoscopyRequest, context?: FlagContext): Fl
     });
   }
 
+  const review = ctx.review ?? scoreCompleteness(data).review;
+  if (review.length) {
+    flags.push({
+      flagId: 'F-INCOMPLETE-REQUEST-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Request incomplete. Review: ${review.join(', ')}.`,
+      suggestedAction:
+        'Treat any grades as provisional. Resolve outstanding items before booking without delaying urgent assessment.'
+    });
+  }
   return flags;
 }

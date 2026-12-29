@@ -1,3 +1,4 @@
+import { fitPresent, recorded, scoreCompleteness } from './rules.js';
 // Safety-flag detection for the Colonoscopy Test Request engine.
 //
 // Pure function returning safety flags using the grade_flag categories from
@@ -27,7 +28,7 @@ function detectFlags(data, context) {
       category: 'suspected-cancer-2ww',
       priority: 'high',
       description: ctx.twoWeekWaitRationale ||
-        'Request meets NICE NG12 / DG56 suspected-cancer two-week-wait criteria.',
+        'The example suspected-cancer pathway rule fired.',
       suggestedAction: 'Book on the suspected-cancer two-week-wait pathway; ensure the patient is informed and tracked.'
     });
   }
@@ -68,7 +69,7 @@ function detectFlags(data, context) {
   }
 
   // --- Missing FIT ---------------------------------------------------
-  if (!fitRecorded(data) && fitExpected(data)) {
+  if (!fitPresent(data) && fitExpected(data)) {
     flags.push({
       flagId: 'F-MISSING-FIT-001',
       category: 'missing-fit',
@@ -88,7 +89,7 @@ function detectFlags(data, context) {
       suggestedAction: 'Query the referrer for the clinical indication before vetting.'
     });
   }
-  if (!data.request.clinicalQuestion || data.request.clinicalQuestion.trim() === '') {
+  if (!recorded(data.request.clinicalQuestion)) {
     flags.push({
       flagId: 'F-MISSING-CLINICAL-QUESTION-001',
       category: 'missing-clinical-question',
@@ -98,16 +99,17 @@ function detectFlags(data, context) {
     });
   }
 
+  const review = ctx.review ?? scoreCompleteness(data).review;
+  if (review.length) {
+    flags.push({
+      flagId: 'F-INCOMPLETE-REQUEST-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Request incomplete. Review: ${review.join(', ')}.`,
+      suggestedAction: 'Treat any grades as provisional. Resolve outstanding items before booking without delaying urgent assessment.'
+    });
+  }
   return flags;
-}
-
-/** True when a FIT result has been recorded. */
-function fitRecorded(d) {
-  return (
-    d.redFlags.fitResultUgG !== null &&
-    d.redFlags.fitResultUgG !== undefined &&
-    d.redFlags.fitResultUgG !== ''
-  );
 }
 
 /**

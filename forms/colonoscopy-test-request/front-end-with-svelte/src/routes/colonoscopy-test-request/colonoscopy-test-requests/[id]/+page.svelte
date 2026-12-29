@@ -39,10 +39,15 @@
   function validate(): boolean {
     const d = request.data;
     const found: { id: string; message: string }[] = [];
-    if (d.clinician.clinicianName.trim() === '') {
+    if (typeof d.clinician.clinicianName !== 'string' || !d.clinician.clinicianName.trim()) {
       found.push({ id: 'clinicianName', message: 'Requesting clinician is required.' });
     }
-    if (d.patient.givenName.trim() === '' || d.patient.familyName.trim() === '') {
+    if (
+      typeof d.patient.givenName !== 'string' ||
+      !d.patient.givenName.trim() ||
+      typeof d.patient.familyName !== 'string' ||
+      !d.patient.familyName.trim()
+    ) {
       found.push({ id: 'givenName', message: 'Patient given and family name are required.' });
     }
     if (d.request.procedure === '') {
@@ -51,7 +56,7 @@
     if (d.request.primaryIndication === '') {
       found.push({ id: 'primaryIndication', message: 'Primary indication is required.' });
     }
-    if (d.request.clinicalQuestion.trim() === '') {
+    if (typeof d.request.clinicalQuestion !== 'string' || !d.request.clinicalQuestion.trim()) {
       found.push({ id: 'clinicalQuestion', message: 'Specific clinical question is required.' });
     }
     if (d.triage.urgency === '') {

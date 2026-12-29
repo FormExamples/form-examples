@@ -63,7 +63,7 @@ export function buildPdfDocument(
         margin: [0, 0, 0, 4] as Margin
       },
       {
-        text: `Triage: ${triageTierLabel(result.triageTier)} (${result.targetTimeframe})`,
+        text: `Triage: ${triageTierLabel(result.triageTier)}${result.targetTimeframe ? ` (${result.targetTimeframe})` : ''}`,
         fontSize: 14,
         bold: true,
         alignment: 'center',
@@ -93,7 +93,7 @@ export function buildPdfDocument(
               field('Recommendation', recommendationLabel(result.recommendation))
             ],
             [
-              field('Two-week-wait eligible', result.twoWeekWaitEligible ? 'Yes' : 'No'),
+              field('Automatic two-week-wait trigger', result.twoWeekWaitEligible ? 'Yes' : 'No'),
               field('2WW rationale', result.twoWeekWaitRationale || 'N/A')
             ]
           ]

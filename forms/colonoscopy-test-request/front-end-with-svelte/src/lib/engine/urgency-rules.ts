@@ -13,7 +13,8 @@ import type { ColonoscopyRequest, TriageTier, FiredRule } from './types';
 
 // NICE DG56: a FIT result at or above this threshold (micrograms of
 // haemoglobin per gram of faeces) triggers the suspected-cancer pathway.
-export const FIT_POSITIVE_THRESHOLD = 10;
+import { FIT_POSITIVE_THRESHOLD, fitPresent, scoreCompleteness } from './completeness-rules';
+export { FIT_POSITIVE_THRESHOLD };
 
 export const TRIAGE_ORDER: TriageTier[] = ['routine', 'urgent', 'two-week-wait', 'emergency'];
 
@@ -31,22 +32,16 @@ export function maxTier(a: TriageTier, b: TriageTier): TriageTier {
 
 /** True when the FIT result meets the NICE DG56 positive threshold. */
 export function fitPositive(d: ColonoscopyRequest): boolean {
-  const fit = d.redFlags.fitResultUgG;
-  return (
-    fit !== null &&
-    fit !== undefined &&
-    (fit as unknown as string) !== '' &&
-    Number(fit) >= FIT_POSITIVE_THRESHOLD
-  );
+  return fitPresent(d) && Number(d.redFlags.fitResultUgG) >= FIT_POSITIVE_THRESHOLD;
 }
 
-/** Count NICE NG12 lower-GI red flags present. */
+/** Count distinct lower-GI red flags in the example pathway. */
 export function redFlagCount(d: ColonoscopyRequest): number {
   let n = 0;
   if (d.redFlags.weightLoss) n++;
-  if (d.redFlags.anaemia) n++;
-  if (d.redFlags.abdominalMass) n++;
-  if (d.redFlags.rectalBleeding) n++;
+  if (d.redFlags.anaemia || d.request.primaryIndication === 'iron-deficiency-anaemia') n++;
+  if (d.redFlags.abdominalMass || d.request.primaryIndication === 'abdominal-mass') n++;
+  if (d.redFlags.rectalBleeding || d.request.primaryIndication === 'rectal-bleeding') n++;
   return n;
 }
 
@@ -54,7 +49,10 @@ export function redFlagCount(d: ColonoscopyRequest): number {
  * Compute the cancer-pathway urgency tier, target timeframe, two-week-wait
  * eligibility + rationale, and fired urgency rules.
  */
-export function scoreUrgency(data: ColonoscopyRequest): {
+export function scoreUrgency(
+  data: ColonoscopyRequest,
+  complete = scoreCompleteness(data).review.length === 0
+): {
   tier: TriageTier;
   targetTimeframe: string;
   twoWeekWaitEligible: boolean;
@@ -71,7 +69,10 @@ export function scoreUrgency(data: ColonoscopyRequest): {
 
   // Emergency auto-escalation: acute presentation in the emergency setting
   // with active rectal bleeding.
-  if (data.patient.setting === 'emergency' && data.redFlags.rectalBleeding) {
+  if (
+    data.patient.setting === 'emergency' &&
+    (data.redFlags.rectalBleeding || data.request.primaryIndication === 'rectal-bleeding')
+  ) {
     tier = maxTier(tier, 'emergency');
     firedRules.push({
       ruleId: 'R-URGENCY-EMERGENCY-BLEED',
@@ -95,22 +96,23 @@ export function scoreUrgency(data: ColonoscopyRequest): {
   }
 
   // NICE NG12 lower-GI red-flag combination → two-week-wait.
+  const mass = data.redFlags.abdominalMass || data.request.primaryIndication === 'abdominal-mass';
   const flagCount = redFlagCount(data);
-  if (flagCount >= 2 || data.redFlags.abdominalMass) {
+  if (flagCount >= 2 || mass) {
     tier = maxTier(tier, 'two-week-wait');
     if (!twoWeekWaitEligible) {
       twoWeekWaitEligible = true;
-      twoWeekWaitRationale = data.redFlags.abdominalMass
-        ? 'Palpable abdominal / rectal mass (NICE NG12) — suspected-cancer pathway.'
-        : 'Lower-GI red-flag combination (NICE NG12) — suspected-cancer pathway.';
+      twoWeekWaitRationale = mass
+        ? 'Abdominal mass recorded — suspected-cancer pathway.'
+        : 'Lower-GI red-flag combination — suspected-cancer pathway.';
     }
     firedRules.push({
       ruleId: 'R-URGENCY-RED-FLAG-2WW',
       axis: 'urgency',
       category: 'red-flag-combination',
-      description: data.redFlags.abdominalMass
-        ? 'Palpable abdominal / rectal mass meets NICE NG12 two-week-wait criteria.'
-        : `Lower-GI red-flag combination (${flagCount} red flags) meets NICE NG12 two-week-wait criteria.`
+      description: mass
+        ? 'Palpable abdominal / rectal mass triggers the example two-week-wait rule.'
+        : `Lower-GI red-flag combination (${flagCount} red flags) triggers the example two-week-wait rule.`
     });
   }
 
@@ -128,7 +130,15 @@ export function scoreUrgency(data: ColonoscopyRequest): {
     });
   }
 
-  if (firedRules.length === 0) {
+  if (!complete && tier === 'routine') {
+    tier = '';
+    firedRules.push({
+      ruleId: 'R-URGENCY-INCOMPLETE',
+      axis: 'urgency',
+      category: 'incomplete',
+      description: 'Routine triage withheld pending review of the incomplete request.'
+    });
+  } else if (firedRules.length === 0) {
     firedRules.push({
       ruleId: 'R-URGENCY-REQUESTED',
       axis: 'urgency',
@@ -138,8 +148,9 @@ export function scoreUrgency(data: ColonoscopyRequest): {
   }
 
   if (!twoWeekWaitEligible) {
-    twoWeekWaitRationale =
-      'Does not meet NICE NG12 / DG56 two-week-wait suspected-cancer criteria.';
+    twoWeekWaitRationale = complete
+      ? 'No automatic suspected-cancer escalation under the example rules.'
+      : 'Request incomplete. Review the cancer pathway without delaying urgent assessment.';
   }
 
   return {

@@ -1,5 +1,10 @@
 # Colonoscopy Test Request — tasks
 
+## Scoring checks
+
+- [x] Withhold automatic booking and low risk when request details are missing.
+  Preserve urgent triage and both antithrombotic therapies.
+
 ## Schema (source of truth)
 
 - [x] `00_create_extensions.sql`, `01_create_function_set_updated_at.sql`

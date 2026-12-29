@@ -43,10 +43,35 @@ incomplete, urgent, or high-risk.
 | **C. Request completeness** | Mandatory-field checklist, indication + clinical question weighted highest | 0–100 % complete (+ missing fields) |
 | **D. Pre-procedure risk** | BSG / ESGE periprocedural anticoagulant stratification + bowel-prep fitness + ASA grade | low / moderate / high (+ anticoagulant action) |
 
-A positive FIT (≥10 µg Hb/g, NICE DG56) or a NICE NG12 lower-GI red-flag
-combination **escalates** the triage tier to two-week-wait. An acute presentation
+A [positive FIT](https://www.nice.org.uk/guidance/ng12/chapter/Recommendations-organised-by-site-of-cancer)
+(≥10 µg Hb/g) or the example red-flag combination escalates the triage
+tier to two-week-wait. The example does not implement all NICE criteria. An acute presentation
 (emergency setting with active bleeding) **auto-escalates** to emergency
 regardless of the other axes.
+
+### When a request needs review
+
+Automatic booking requires the complete weighted checklist (indication,
+clinical question, procedure, FIT, ASA grade, both names, NHS number, birth
+date, requesting clinician, referral date and urgency). This is a form
+completeness rule. Never delay emergency assessment or suspected-cancer
+referral for missing paperwork or FIT. Also check the patient setting,
+recorded yes/no risk factors and any supplied eGFR. eGFR is
+optional. Negative, nonnumeric and nonfinite measurements need correction.
+
+Withhold routine triage and low risk on incomplete records. Name the
+outstanding checks, retain any higher tier or risk as provisional and
+query the referrer. High risk still redirects for review. A negative
+eligibility boolean only means that no example escalation rule fired.
+Never use it to exclude cancer. Include mass, anaemia and bleeding indications
+when checking the corresponding red flags. Count each finding once. The live preview uses the same rules.
+Review a positive FIT indication paired with a below-threshold value
+without suppressing escalation.
+
+Record both types of antithrombotic medication if present. Prompt for
+individual review of procedural and thrombotic risks under the
+[BSG/ESGE guidance](https://gut.bmj.com/content/70/9/1611). The form
+does not prescribe interruption, bridging or resumption.
 
 ### Procedure / indication notes
 

@@ -55,7 +55,7 @@ export function scoreAppropriateness(
   indication: Indication,
   procedure: Procedure
 ): { score: number; band: AppropriatenessBand; firedRule: FiredRule | null } {
-  if (!indication || !procedure) {
+  if (!Object.hasOwn(INDICATION_PROCEDURE_MAP, indication) || !procedure) {
     return {
       score: 5,
       band: 'may-be-appropriate',
@@ -68,7 +68,7 @@ export function scoreAppropriateness(
     };
   }
 
-  const map = INDICATION_PROCEDURE_MAP[indication] ?? { ideal: [], plausible: [] };
+  const map = INDICATION_PROCEDURE_MAP[indication];
   const indicationKey = indication.toUpperCase().replace(/[^A-Z]+/g, '-');
 
   if (map.ideal.includes(procedure)) {

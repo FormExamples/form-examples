@@ -1,3 +1,4 @@
+import { scoreCompleteness, validMeasurement, recorded } from './completeness-rules';
 // ──────────────────────────────────────────────
 // Axis D — Pre-procedure risk (BSG / ESGE + bowel-prep fitness + ASA)
 //
@@ -18,21 +19,23 @@ export function maxRisk(a: RiskBand, b: RiskBand): RiskBand {
 }
 
 /** Compute the pre-procedure risk band, anticoagulant action, and fired rules. */
-export function scoreRisk(data: ColonoscopyRequest): {
+export function scoreRisk(
+  data: ColonoscopyRequest,
+  complete = scoreCompleteness(data).review.length === 0
+): {
   band: RiskBand;
   anticoagulantAction: string;
   firedRules: FiredRule[];
 } {
   let band: RiskBand = 'low';
-  let anticoagulantAction = '';
+  const therapies: string[] = [];
   const firedRules: FiredRule[] = [];
 
   // Anticoagulant / antiplatelet bleeding risk (BSG / ESGE).
   if (data.medication.takingAnticoagulant) {
     band = maxRisk(band, 'high');
-    anticoagulantAction = data.medication.anticoagulantAgent
-      ? `On ${data.medication.anticoagulantAgent}: plan periprocedural interruption per BSG / ESGE (omit DOAC on the morning of the procedure; bridge warfarin per INR / thrombotic risk).`
-      : 'On an anticoagulant: plan periprocedural interruption per BSG / ESGE (omit DOAC on the morning of the procedure; bridge warfarin per INR / thrombotic risk).';
+    const agent = data.medication.anticoagulantAgent;
+    therapies.push(recorded(agent) ? agent.trim() : 'anticoagulant (agent unspecified)');
     firedRules.push({
       ruleId: 'R-RISK-ANTICOAG',
       axis: 'risk',
@@ -40,11 +43,11 @@ export function scoreRisk(data: ColonoscopyRequest): {
       description:
         'Anticoagulant therapy — high bleeding risk for a high-risk lower-GI procedure (BSG / ESGE).'
     });
-  } else if (data.medication.takingAntiplatelet) {
+  }
+  if (data.medication.takingAntiplatelet) {
     band = maxRisk(band, 'moderate');
-    anticoagulantAction = data.medication.antiplateletAgent
-      ? `On ${data.medication.antiplateletAgent}: continue aspirin; consider stopping a thienopyridine (e.g. clopidogrel) 5-7 days before a high-risk procedure per BSG / ESGE.`
-      : 'On an antiplatelet: continue aspirin; consider stopping a thienopyridine (e.g. clopidogrel) 5-7 days before a high-risk procedure per BSG / ESGE.';
+    const agent = data.medication.antiplateletAgent;
+    therapies.push(recorded(agent) ? agent.trim() : 'antiplatelet (agent unspecified)');
     firedRules.push({
       ruleId: 'R-RISK-ANTIPLATELET',
       axis: 'risk',
@@ -68,10 +71,7 @@ export function scoreRisk(data: ColonoscopyRequest): {
 
   // Renal impairment affects bowel-prep choice.
   const egfr = data.fitness.egfrMlMin;
-  if (
-    data.fitness.chronicKidneyDisease ||
-    (egfr !== null && egfr !== undefined && (egfr as unknown as string) !== '' && Number(egfr) < 30)
-  ) {
+  if (data.fitness.chronicKidneyDisease || (validMeasurement(egfr) && Number(egfr) < 30)) {
     band = maxRisk(band, 'moderate');
     firedRules.push({
       ruleId: 'R-RISK-RENAL',
@@ -102,7 +102,19 @@ export function scoreRisk(data: ColonoscopyRequest): {
     });
   }
 
-  if (firedRules.length === 0) {
+  const anticoagulantAction = therapies.length
+    ? `Recorded therapy: ${therapies.join(', ')}. Review procedural bleeding risk and thrombotic risk with the prescribing team before deciding on medication changes.`
+    : '';
+
+  if (!complete && band === 'low') {
+    band = '';
+    firedRules.push({
+      ruleId: 'R-RISK-INCOMPLETE',
+      axis: 'risk',
+      category: 'incomplete',
+      description: 'Low risk withheld pending review of the incomplete request.'
+    });
+  } else if (firedRules.length === 0) {
     firedRules.push({
       ruleId: 'R-RISK-LOW',
       axis: 'risk',

@@ -35,11 +35,12 @@ export const RECOMMENDATION_LABELS: Record<string, string> = {
 export function deriveRecommendation(
   appropriatenessBand: AppropriatenessBand,
   completenessPercent: number,
-  riskBand: RiskBand
+  riskBand: RiskBand,
+  complete = completenessPercent === 100
 ): Recommendation {
-  if (appropriatenessBand === 'usually-not-appropriate') return 'query-referrer';
-  if (completenessPercent < 50) return 'query-referrer';
   if (riskBand === 'high') return 'redirect';
+  if (appropriatenessBand === 'usually-not-appropriate' || !complete || !riskBand)
+    return 'query-referrer';
   return 'accept';
 }
 
@@ -52,20 +53,22 @@ export function calculateGrade(data: ColonoscopyRequest): GradingResult {
   if (appr.firedRule) firedRules.push(appr.firedRule);
 
   // Axis B — cancer-pathway urgency.
-  const urgency = scoreUrgency(data);
+  const completeness = scoreCompleteness(data);
+  const complete = completeness.review.length === 0;
+  const urgency = scoreUrgency(data, complete);
   for (const r of urgency.firedRules) firedRules.push(r);
 
   // Axis C — completeness.
-  const completeness = scoreCompleteness(data);
   for (const m of completeness.missing) firedRules.push(m);
 
   // Axis D — pre-procedure risk.
-  const risk = scoreRisk(data);
+  const risk = scoreRisk(data, complete);
   for (const r of risk.firedRules) firedRules.push(r);
 
-  const recommendation = deriveRecommendation(appr.band, completeness.percent, risk.band);
+  const recommendation = deriveRecommendation(appr.band, completeness.percent, risk.band, complete);
 
   const flags = detectFlags(data, {
+    review: completeness.review,
     twoWeekWaitEligible: urgency.twoWeekWaitEligible,
     twoWeekWaitRationale: urgency.twoWeekWaitRationale
   });

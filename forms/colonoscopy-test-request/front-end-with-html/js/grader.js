@@ -12,10 +12,9 @@ import { scoreAppropriateness, scoreCompleteness, scoreRisk, scoreUrgency } from
  * Derive an overall recommendation for the endoscopy vetting desk from the
  * four axes. Least-alarming wins only when nothing escalates.
  */
-function deriveRecommendation(appropriatenessBand, completenessPercent, riskBand) {
-  if (appropriatenessBand === 'usually-not-appropriate') return 'query-referrer';
-  if (completenessPercent < 50) return 'query-referrer';
+function deriveRecommendation(appropriatenessBand, completenessPercent, riskBand, complete = completenessPercent === 100) {
   if (riskBand === 'high') return 'redirect';
+  if (appropriatenessBand === 'usually-not-appropriate' || !complete || !riskBand) return 'query-referrer';
   return 'accept';
 }
 
@@ -57,24 +56,27 @@ function calculateGrade(data) {
   if (appr.firedRule) firedRules.push(appr.firedRule);
 
   // Axis B — cancer-pathway urgency.
-  const urgency = scoreUrgency(data);
+  const completeness = scoreCompleteness(data);
+  const complete = completeness.review.length === 0;
+  const urgency = scoreUrgency(data, complete);
   for (const r of urgency.firedRules) firedRules.push(r);
 
   // Axis C — completeness.
-  const completeness = scoreCompleteness(data);
   for (const m of completeness.missing) firedRules.push(m);
 
   // Axis D — pre-procedure risk.
-  const risk = scoreRisk(data);
+  const risk = scoreRisk(data, complete);
   for (const r of risk.firedRules) firedRules.push(r);
 
   const recommendation = deriveRecommendation(
     appr.band,
     completeness.percent,
-    risk.band
+    risk.band,
+    complete
   );
 
   const flags = detectFlags(data, {
+    review: completeness.review,
     twoWeekWaitEligible: urgency.twoWeekWaitEligible,
     twoWeekWaitRationale: urgency.twoWeekWaitRationale
   });

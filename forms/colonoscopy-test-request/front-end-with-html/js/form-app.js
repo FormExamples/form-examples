@@ -737,7 +737,7 @@ function renderReport() {
 
   const twoWeekWaitValue = twoWeekWaitEligible
     ? `<span class="band-badge tier-two-week-wait">2WW eligible</span>`
-    : `<span class="muted">Not 2WW eligible</span>`;
+    : `<span class="muted">No automatic 2WW trigger</span>`;
 
   const anticoagValue = anticoagulantAction
     ? `<p class="muted">${esc(anticoagulantAction)}</p>`
@@ -789,7 +789,7 @@ function renderReport() {
 
     <div class="recommendation-banner">
       <span class="band-badge rec-${esc(recommendation)}">${esc(recommendationLabel)}</span>
-      <span class="band-badge tier-${esc(triageTier)}">${esc(titleCase(triageTier))}${targetTimeframe ? ` · ${esc(targetTimeframe)}` : ''}</span>
+      <span class="band-badge tier-${esc(triageTier)}">${esc(titleCase(triageTier || 'incomplete'))}${targetTimeframe ? ` · ${esc(targetTimeframe)}` : ''}</span>
     </div>
 
     <h3>Four-axis grade</h3>
@@ -804,7 +804,7 @@ function renderReport() {
       <div class="axis-card">
         <span class="axis-name">B · Cancer-pathway urgency</span>
         <span class="axis-value">
-          <span class="band-badge tier-${esc(triageTier)}">${esc(titleCase(triageTier))}</span>
+          <span class="band-badge tier-${esc(triageTier)}">${esc(titleCase(triageTier || 'incomplete'))}</span>
           ${twoWeekWaitValue}
         </span>
         ${twoWeekWaitRationale ? `<p class="muted">${esc(twoWeekWaitRationale)}</p>` : ''}
@@ -816,7 +816,7 @@ function renderReport() {
       </div>
       <div class="axis-card">
         <span class="axis-name">D · Pre-procedure risk</span>
-        <span class="axis-value"><span class="band-badge risk-${esc(riskBand)}">${esc(titleCase(riskBand))}</span></span>
+        <span class="axis-value"><span class="band-badge risk-${esc(riskBand)}">${esc(titleCase(riskBand || 'incomplete'))}</span></span>
         ${anticoagValue}
       </div>
     </div>

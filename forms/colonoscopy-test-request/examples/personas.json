@@ -65,7 +65,7 @@
         "triageTier": "routine",
         "targetTimeframe": "Within 6 weeks (routine)",
         "twoWeekWaitEligible": false,
-        "twoWeekWaitRationale": "Does not meet NICE NG12 / DG56 two-week-wait suspected-cancer criteria.",
+        "twoWeekWaitRationale": "No automatic suspected-cancer escalation under the example rules.",
         "completenessPercent": 100,
         "riskBand": "low",
         "anticoagulantAction": "",
@@ -159,7 +159,7 @@
         "twoWeekWaitRationale": "Positive FIT (45 ug Hb/g >= 10, NICE DG56) — suspected-cancer pathway.",
         "completenessPercent": 100,
         "riskBand": "high",
-        "anticoagulantAction": "On Rivaroxaban: plan periprocedural interruption per BSG / ESGE (omit DOAC on the morning of the procedure; bridge warfarin per INR / thrombotic risk).",
+        "anticoagulantAction": "Recorded therapy: Rivaroxaban. Review procedural bleeding risk and thrombotic risk with the prescribing team before deciding on medication changes.",
         "recommendation": "redirect",
         "recommendationLabel": "Redirect / review before booking",
         "firedRules": [
@@ -202,7 +202,7 @@
     },
     {
       "name": "emergency-active-rectal-bleeding-incomplete",
-      "description": "Active rectal bleeding phoned through from the emergency department: colonoscopy is first-line for rectal-bleeding, and the combination of the emergency setting with active bleeding auto-escalates triage to emergency regardless of the requested urgency; the patient is on no anticoagulation and otherwise low risk, but several administrative fields are not yet captured — expect usually-appropriate + low risk + emergency + accept, completeness below 100.",
+      "description": "Active rectal bleeding in the emergency department requires immediate triage. The missing ASA grade, FIT, clinical question, NHS number and requested urgency prevent a low-risk conclusion and automatic booking. Query the referrer without delaying emergency assessment.",
       "state": {
         "clinician": {
           "clinicianName": "Dr Wei Zhang",
@@ -262,12 +262,12 @@
         "triageTier": "emergency",
         "targetTimeframe": "Same day / immediate",
         "twoWeekWaitEligible": false,
-        "twoWeekWaitRationale": "Does not meet NICE NG12 / DG56 two-week-wait suspected-cancer criteria.",
+        "twoWeekWaitRationale": "Request incomplete. Review the cancer pathway without delaying urgent assessment.",
         "completenessPercent": 53,
-        "riskBand": "low",
+        "riskBand": "",
         "anticoagulantAction": "",
-        "recommendation": "accept",
-        "recommendationLabel": "Accept and book",
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
         "firedRules": [
           {
             "ruleId": "R-APPROP-RECTAL-BLEEDING-IDEAL",
@@ -312,10 +312,10 @@
             "description": "Missing requested urgency."
           },
           {
-            "ruleId": "R-RISK-LOW",
+            "ruleId": "R-RISK-INCOMPLETE",
             "axis": "risk",
-            "category": "low",
-            "description": "No anticoagulant, prep-fitness, renal, or ASA risk factors identified."
+            "category": "incomplete",
+            "description": "Low risk withheld pending review of the incomplete request."
           }
         ],
         "flags": [
@@ -332,6 +332,13 @@
             "priority": "medium",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the procedure should answer."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REQUEST-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Request incomplete. Review: clinical question, FIT result, ASA grade, NHS number, requested urgency.",
+            "suggestedAction": "Treat any grades as provisional. Resolve outstanding items before booking without delaying urgent assessment."
           }
         ]
       }
