@@ -73,7 +73,7 @@ coagulation-test-result	99.7	99.7
 code-of-conduct-notice	100.0	91.2
 cognitive-assessment	100.0	100.0
 colonoscopy-test-request	100.0	100.0
-colonoscopy-test-result	73.0	74.6
+colonoscopy-test-result	100.0	100.0
 columbia-suicide-severity-rating-scale	96.8	97.1
 confusion-assessment-method	99.4	99.5
 consent-to-treatment	79.5	88.0
@@ -86,7 +86,7 @@ curb-65-pneumonia-severity-score	99.0	99.1
 cystoscopy-test-request	85.2	91.7
 cystoscopy-test-result	78.0	79.7
 cytology-test-request	77.1	87.5
-cytology-test-result	77.6	77.6
+cytology-test-result	100.0	100.0
 dental-assessment	82.0	80.8
 dermatology-assessment	63.5	64.7
 dermatology-waiting-list-card	67.4	75.4

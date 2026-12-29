@@ -25,14 +25,14 @@ and [cytology results](forms/cytology-test-result/spec/index.md). The audit
 identified one omission in each. Current HTML and Svelte line coverage is
 73.0% and 74.6% for colonoscopy, and 77.6% on both stacks for cytology.
 
-- [ ] Reproduce each omission from a normal persona. Decide which inputs
+- [x] Reproduce each omission from a normal persona. Decide which inputs
   support a normal result and which are optional. Update each domain spec
   before changing either engine. Preserve raised findings and urgent flags.
-- [ ] Add required omissions to `etc/single-cleared-answers.json` and cover
+- [x] Add required omissions to `etc/single-cleared-answers.json` and cover
   conditional inputs in each form's `examples/engine-checks.cjs`. Use
   `bin/test-engine-coverage --missed colonoscopy-test-result cytology-test-result`
   to target the remaining branches. Aim for 99% on both stacks.
-- [ ] Verify both engines, browser reports and edited answers. Review changed
+- [x] Verify both engines, browser reports and edited answers. Review changed
   reports before updating fixtures. If personas change, regenerate the
   persona FHIR bundles and dashboard samples for both result forms.
 

@@ -529,5 +529,39 @@
         "triage": ["urgency"]
       }
     }
+  ],
+  "colonoscopy-test-result": [
+    {
+      "persona": "normal-screening-colonoscopy-to-caecum-complete",
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "normal", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["procedure", "extentReached", "bowelPreparationQuality", "complication", "findingsNarrative", "impression"]}
+    }
+  ],
+  "cytology-test-result": [
+    {
+      "persona": "normal-routine-cervical-screening-complete",
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "negative", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["specimenType", "specimenAdequacy", "hpvResult", "microscopicDescription", "impression"]}
+    },
+    {
+      "persona": "normal-routine-cervical-screening-complete",
+      "set": {"$": {"diagnosis": ""}},
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "negative", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["cytologyResultCategory"]}
+    },
+    {
+      "persona": "normal-routine-cervical-screening-complete",
+      "set": {"$": {"cytologyResultCategory": ""}},
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "negative", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["diagnosis"]}
+    }
   ]
 }

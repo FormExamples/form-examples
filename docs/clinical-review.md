@@ -117,6 +117,14 @@ record the decision in that form's spec.
   checks apply to surveillance referrals, particularly FIT. Review the example
   red-flag combinations and medication review prompts. The form cannot
   determine whether a specific antithrombotic should be interrupted.
+- Review [colonoscopy results](../forms/colonoscopy-test-result/spec/index.md)
+  handling of procedural bleeding or other complications without mucosal
+  abnormality (`inconclusive` vs `abnormal`) and polyp evidence inferred from
+  positive polyp count, size, or polypectomy when `polypsFound` is unticked.
+- Review [cytology results](../forms/cytology-test-result/spec/index.md)
+  requirement for a negative HPV result before routine cervical recall and
+  precedence of raised abnormal findings over unsatisfactory adequacy or
+  non-diagnostic category codes (`Thy1`, `C1`).
 
 - **Test-request appropriateness scores** are a local lookup, not published ratings.
 - **Test-result forms**: check the list of items each needs before it can say "normal" (each `spec/index.md` §3).

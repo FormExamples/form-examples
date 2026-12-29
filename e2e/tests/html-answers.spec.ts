@@ -5,6 +5,57 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['colonoscopy-test-result', 'cytology-test-result']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const colo = slug === 'colonoscopy-test-result';
+      const name = colo ? 'normal-screening-colonoscopy-to-caecum-complete' : 'normal-routine-cervical-screening-complete';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      const result = report.locator('.risk-banner-value').first();
+      await submit.click();
+      await expect(result).toHaveText('Normal');
+      if (colo) {
+        await page.uncheck('#normalExamination');
+        await submit.click();
+        await expect(result).toHaveText('Incomplete');
+        await expect(report).toContainText('normal examination or a structured finding');
+        await page.check('#normalExamination');
+        await page.selectOption('#complication', 'bleeding');
+        await submit.click();
+        await expect(result).toHaveText('Inconclusive');
+        await page.selectOption('#complication', 'perforation');
+        await submit.click();
+        await expect(result).toHaveText('Critical');
+        await expect(report).toContainText('Critical alert');
+      } else {
+        await page.selectOption('#hpvResult', 'not-tested');
+        await submit.click();
+        await expect(result).toHaveText('Incomplete');
+        await expect(report).toContainText('HPV result for a cervical sample');
+        await page.selectOption('#hpvResult', 'negative');
+        await page.selectOption('#specimenAdequacy', 'unsatisfactory');
+        await submit.click();
+        await expect(result).toHaveText('Inconclusive');
+        await page.check('#dysplasiaPresent');
+        await submit.click();
+        await expect(result).toHaveText('Abnormal');
+        await expect(report).toContainText('Specimen adequacy is unsatisfactory');
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['coagulation-test-result', 'colonoscopy-test-request']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {

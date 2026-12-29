@@ -18,6 +18,11 @@ for them.
 
 ### Fixed
 
+- Withhold normal colonoscopy and cytology results when essential procedure,
+  specimen, adequacy, HPV, or structured-finding evidence is missing or
+  invalid; preserve raised findings over poor preparation, incomplete extent,
+  procedural complications, or unsatisfactory specimens; withhold severity on
+  inconclusive studies; and cover both engines to 100% on both stacks.
 - Withhold normal coagulation results on compromised specimens. Keep the
   critical DIC alert and check PT before calling APTT prolongation isolated.
   Query incomplete colonoscopy requests while preserving escalations.
