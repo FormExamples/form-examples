@@ -228,6 +228,9 @@ test('one cleared answer must withhold the result and raise its flag on both sta
   await reject({ required: {} }, /empty single-answer case/);
   await reject({ required: { medicalHistory: ['typo'] } }, /typo is unanswered/);
   await reject({ required: { organFunction: ['alt'] } }, /organFunction.alt eligibility/);
+  await reject({ set: { $: { typo: 1 } } }, /unknown input \$\.typo/);
+  await reject({ before: { 'eligibility.typo': true }, after: { 'eligibility.typo': false } },
+    /missing output eligibility\.typo/);
   await reject({ flag: 'missing-flag' }, /missing-flag/);
   await reject({ set: { infectiousDiseaseScreening: { hivStatus: 'pending' } } }, /before clearing/);
 });

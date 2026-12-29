@@ -34,8 +34,10 @@ scored forms returned their lowest or "normal" result when blank.
    expected reassuring output before clearing anything. Clear each listed
    field on a fresh copy and check the specific output fields against
    the form's incomplete values. A missing persona, path, output or case
-   is a failure. A section in `required` can be a dot-separated path to a
-   nested object such as `obstetricHistory.previousComplications`.
+   is a failure. Use `$` for a flat persona in `set` and `required`. Both
+   accept dot-separated section paths such as `obstetricHistory.previousComplications`.
+   Output keys can likewise address a nested value such as
+   `controlStatus.controlClass`. Only properties of the record itself count.
    Keep optional and conditional fields explicit in the
    domain specs and test them separately. No exceptions are allowed for
    the required answers in these cases.

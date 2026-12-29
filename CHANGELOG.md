@@ -18,6 +18,12 @@ for them.
 
 ### Fixed
 
+- Attribute severe clinic readings correctly and preserve raised partial
+  home readings. Withhold normal ambulatory results for inadequate
+  recordings, even when an impression is entered. Correct the description
+  of the example alert and show repeat monitoring for inconclusive studies.
+- Treat omitted and null imported substance use answers as unanswered.
+
 - Withhold routine FIT recall and routine paediatric escalation when
   required answers are missing. Retain raised findings without conflicting
   routine advice. Ask about current suicidal thoughts independently of
@@ -41,7 +47,7 @@ for them.
 
 ### Added
 
-- Check 195 individual missing answers in eight forms on both stacks and
+- Check 209 individual missing answers in ten forms on both stacks and
   include Node command headers in the generated tool reference.
 - Check report invalidation in the HTML browser suite and assert flag IDs
   and priorities in both engines for five assessments.

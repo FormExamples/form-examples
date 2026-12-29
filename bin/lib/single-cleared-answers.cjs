@@ -3,6 +3,17 @@
 const assert = require('node:assert/strict');
 const { prepareComparison, grade, substance } = require('../test-engine-parity');
 
+function readPath(record, path, label) {
+  return path.split('.').reduce((parent, part) => {
+    assert.ok(parent && Object.hasOwn(parent, part), label + ' ' + path);
+    return parent[part];
+  }, record);
+}
+
+function sectionOf(record, section) {
+  return section === '$' ? record : readPath(record, section, 'unknown section');
+}
+
 // Only reviewed fields can determine completeness. Other sections may
 // legitimately keep their reassuring results when a different section changes.
 module.exports = async function checkClearedAnswers(slug, cases) {
@@ -16,9 +27,10 @@ module.exports = async function checkClearedAnswers(slug, cases) {
     assert.ok(base, 'missing persona ' + persona);
     const state = structuredClone(base.state);
     for (const [section, changes] of Object.entries(set || {})) {
+      const group = sectionOf(state, section);
       for (const [key, value] of Object.entries(changes)) {
-        assert.ok(Object.hasOwn(state[section], key), 'unknown input ' + section + '.' + key);
-        state[section][key] = value;
+        assert.ok(Object.hasOwn(group, key), 'unknown input ' + section + '.' + key);
+        group[key] = value;
       }
     }
     const fields = Object.keys(before);
@@ -34,7 +46,8 @@ module.exports = async function checkClearedAnswers(slug, cases) {
         const output = grade(engine, doc, { ...base, state: input, clock: base.clock || doc.clock });
         const result = adapt(output.result);
         for (const key of fields) {
-          assert.equal(result[key], expected[key], label + ' ' + key + ' = ' + JSON.stringify(result[key]));
+          const value = readPath(result, key, label + ' missing output');
+          assert.equal(value, expected[key], label + ' ' + key + ' = ' + JSON.stringify(value));
         }
         assert.equal(Object.hasOwn(substance({ ...output, result }).flags, flag), expected === after, label + ' ' + flag);
       }
@@ -44,11 +57,8 @@ module.exports = async function checkClearedAnswers(slug, cases) {
       assert.ok(Array.isArray(keys) && keys.length && new Set(keys).size === keys.length, section);
       for (const key of keys) {
         const data = structuredClone(state);
-        const group = section.split('.').reduce((parent, part) => {
-          assert.ok(parent && Object.hasOwn(parent, part), 'unknown section ' + section);
-          return parent[part];
-        }, data);
-        const value = group[key];
+        const group = sectionOf(data, section);
+        const value = Object.hasOwn(group, key) ? group[key] : undefined;
         const path = section + '.' + key;
         assert.ok(typeof value === 'number' || (typeof value === 'string' && value !== ''), path + ' is unanswered');
         group[key] = typeof value === 'number' ? null : '';

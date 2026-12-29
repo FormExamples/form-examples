@@ -10,6 +10,8 @@ record the decision in that form's spec.
 
 | Form | Question |
 | --- | --- |
+| `hypertension-review` | Review the [precedence of partial home readings](../forms/hypertension-review/spec/index.md) when the clinic pair is below target, including uncertainty about the target. |
+| `ambulatory-blood-pressure-test-result` | Review the [example alert and adequacy rules](../forms/ambulatory-blood-pressure-test-result/spec/index.md). The form lacks the waking reading count and clinical signs needed to apply all NICE criteria. |
 | `bowel-cancer-screening-with-faecal-immunochemical-test` | Confirm the [example threshold and incomplete-result handling](../forms/bowel-cancer-screening-with-faecal-immunochemical-test/spec/index.md) in light of [NHS England’s threshold change](https://www.england.nhs.uk/2026/01/nhs-detect-prevent-thousands-more-bowel-cancers-more-sensitive-screening/). Review how to handle a raised reading while adequacy is unknown and whether an outstanding assay should trigger a repeat kit. |
 | `paediatric-early-warning-score` | Review the [two concern triggers](../forms/paediatric-early-warning-score/spec/index.md) and what to record when a carer is unavailable. The example uses one medium override for a “Yes”. The [national chart](https://www.england.nhs.uk/wp-content/uploads/2023/11/pews-observation-and-escalation-chart-1-4-years-updated.pdf) distinguishes several levels of concern. |
 | `substance-abuse-assessment` | Review the [separate current and past questions](../forms/substance-abuse-assessment/spec/index.md) and safety response. The combined severity is a substance use example and must not be used to predict suicide or self-harm. |

@@ -14,7 +14,7 @@ allergy-assessment	88.1	88.6
 allergy-skin-test-request	72.7	84.3
 allergy-skin-test-result	94.5	95.9
 ambulatory-blood-pressure-test-request	71.2	81.8
-ambulatory-blood-pressure-test-result	92.6	94.3
+ambulatory-blood-pressure-test-result	99.7	99.7
 anaesthetic-record	100.0	99.5
 anaesthetics-waiting-list-card	67.4	75.4
 anesthesiology-assessment	70.5	72.0
@@ -168,7 +168,7 @@ hospital-daily-monitoring-checklist	100.0	99.1
 hospital-dashboard-metrics	100.0	98.9
 hospital-discharge	95.4	94.0
 hospital-performance-indicators	100.0	98.4
-hypertension-review	89.6	95.7
+hypertension-review	100.0	100.0
 immunology-waiting-list-card	67.4	75.4
 infectious-diseases-waiting-list-card	67.4	75.4
 inpatient-clinical-note	79.5	79.5

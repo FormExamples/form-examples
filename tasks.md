@@ -174,8 +174,11 @@ history review also identified regressions in the changes from 23–24 December.
 - [x] B10. Check 55 single omissions across the FIT, substance use and
   paediatric early warning forms. Test both concern overrides, the separate
   current suicidal thoughts question and symptomatic referrals in browsers.
-- [ ] B10. Review the other 62 candidates from the [single-answer audit](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result).
-  Review which observations can substitute for one another in `hypertension-review`.
+- [x] B10. Test 14 individual omissions across hypertension review and
+  ambulatory blood pressure results. Check which reading pairs can replace
+  each other and retain raised findings on partial studies.
+- [ ] B10. Review the other 60 candidates from the [single-answer audit](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result).
+  Start with `biopsy-test-request` and `biopsy-test-result`.
   Add required fields to `etc/single-cleared-answers.json` per
   [the incomplete assessment spec](spec/incomplete-assessment/index.md).
   Keep any future exceptions in a shrink-only list with reasons.
@@ -189,12 +192,14 @@ history review also identified regressions in the changes from 23–24 December.
   diabetes eye screening engines. Check rule weights and referral priorities.
 - [x] B14. Reach 100% in both FIT engines, 99.7% in both substance use
   engines and 99.6% HTML / 99.7% Svelte in paediatric early warning.
+- [x] B14. Reach 100% in both hypertension review engines and 99.7% in
+  both ambulatory blood pressure result engines.
 - [ ] B14. Raise scoring-engine line coverage towards 99% on both stacks
-  for the remaining 326 forms. See S3 for the first five improvements.
+  for the remaining 324 forms. See S3 for the first five improvements.
 - [ ] B15. Maintainer settings: protect `main` and enable secret scanning and
   push protection (see A5), and restore DNS/TLS connectivity for
   `https://formexamples.com` (see A20).
-- [ ] Include coded-advice keys (`category`, `recommendation`, `action`, and
+- [x] Include coded-advice keys (`category`, `recommendation`, `action`, and
   `interpretation`) in `bin/test-engine-parity`.
 
 ## Phase 16 — Audit 2026-12-22 (Round 3)

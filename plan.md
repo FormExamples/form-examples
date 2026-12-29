@@ -32,12 +32,12 @@ starts after the parity gate, so that new tests do not pin a wrong result. S4 ca
 run at any time; its settings changes need the maintainer. The rest of Phase 15
 (P1-03 onwards) follows S1 and S2.
 
-### Status, 2026-12-28
+### Status, 2026-12-29
 
 S1, S2 and most of S4 are done, including the fixes for A16 to A19.
 S3 is in progress. Across 380 scored forms, line coverage averages 84.8%
-in HTML and 87.8% in Svelte. Both engines reach 99% in 54 forms.
-The blank-assessment gate also tests 195 individual omissions in eight
+in HTML and 87.8% in Svelte. Both engines reach 99% in 56 forms.
+The blank-assessment gate also tests 209 individual omissions in ten
 forms on both stacks, including all examples in the audit's B10 table. The HTML
 browser suite now checks that editing a submitted answer clears the report.
 The corrected scores still need [clinical review](docs/clinical-review.md).

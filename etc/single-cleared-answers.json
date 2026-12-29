@@ -149,5 +149,65 @@
         "socialLegalImpact": ["childrenSafeguardingConcerns", "domesticViolence", "housingStatus", "socialSupport"]
       }
     }
+  ],
+  "hypertension-review": [
+    {
+      "persona": "controlled",
+      "set": {"homeBp": {"homeSystolic": null, "homeDiastolic": null}},
+      "before": {"controlStatus.controlClass": "controlled"},
+      "after": {"controlStatus.controlClass": ""},
+      "flag": "F-INCOMPLETE-001",
+      "required": {"clinicBp": ["clinicSystolic", "clinicDiastolic"]}
+    },
+    {
+      "persona": "controlled",
+      "set": {"clinicBp": {"clinicSystolic": null, "clinicDiastolic": null}},
+      "before": {"controlStatus.controlClass": "controlled"},
+      "after": {"controlStatus.controlClass": ""},
+      "flag": "F-INCOMPLETE-001",
+      "required": {"homeBp": ["homeSystolic", "homeDiastolic"]}
+    },
+    {
+      "persona": "controlled",
+      "set": {"diagnosis": {"chronicKidneyDisease": "yes"}, "urine": {"urineAcr": 10}},
+      "before": {"controlStatus.controlClass": "controlled"},
+      "after": {"controlStatus.controlClass": ""},
+      "flag": "F-INCOMPLETE-001",
+      "required": {"urine": ["urineAcr"]}
+    },
+    {
+      "persona": "controlled",
+      "set": {"urine": {"urineAcr": 80}},
+      "before": {"controlStatus.controlClass": "controlled"},
+      "after": {"controlStatus.controlClass": ""},
+      "flag": "F-INCOMPLETE-001",
+      "required": {"diagnosis": ["chronicKidneyDisease"]}
+    },
+    {
+      "persona": "controlled",
+      "set": {"identification": {"ageBand": ">=80"}, "homeBp": {"homeSystolic": 140}},
+      "before": {"controlStatus.controlClass": "controlled"},
+      "after": {"controlStatus.controlClass": ""},
+      "flag": "F-INCOMPLETE-001",
+      "required": {"identification": ["ageBand"]}
+    }
+  ],
+  "ambulatory-blood-pressure-test-result": [
+    {
+      "persona": "normal-adequate-study",
+      "set": {"$": {"twentyFourHourAverageSystolic": null, "twentyFourHourAverageDiastolic": null}},
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "normotensive", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["daytimeAverageSystolic", "daytimeAverageDiastolic", "findingsNarrative", "impression"]}
+    },
+    {
+      "persona": "normal-adequate-study",
+      "set": {"$": {"daytimeAverageSystolic": null, "daytimeAverageDiastolic": null, "recordingAdequate": false}},
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "normotensive", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["twentyFourHourAverageSystolic", "twentyFourHourAverageDiastolic", "validReadingsPercent"]}
+    }
   ]
 }
