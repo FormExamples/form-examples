@@ -5,6 +5,54 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['dexa-bone-density-test-request', 'echocardiogram-test-result']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const dexa = slug === 'dexa-bone-density-test-request';
+      const name = dexa ? 'routine-early-menopause-hip-and-spine-complete' : 'normal-complete-study';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      await submit.click();
+      if (dexa) {
+        await expect(report.locator('.rec-accept')).toBeVisible();
+        await page.selectOption('#patient-pregnancyStatus', '');
+        await submit.click();
+        await expect(report.locator('.rec-query-referrer')).toBeVisible();
+        await expect(report).toContainText('Review: pregnancy status');
+        await page.selectOption('#patient-pregnancyStatus', 'pregnant');
+        await submit.click();
+        await expect(report.locator('.rec-redirect')).toBeVisible();
+        await expect(report.locator('.dose-high')).toBeVisible();
+      } else {
+        const result = report.locator('.risk-banner-value').first();
+        await expect(result).toHaveText('Normal');
+        await page.uncheck('#normalStudy');
+        await submit.click();
+        await expect(result).toHaveText('Incomplete');
+        await expect(report).toContainText('normal study or an abnormal finding');
+        await page.check('#normalStudy');
+        await page.selectOption('#studyQuality', 'poor');
+        await submit.click();
+        await expect(result).toHaveText('Inconclusive');
+        await page.selectOption('#aorticStenosis', 'moderate');
+        await submit.click();
+        await expect(result).toHaveText('Abnormal');
+        await expect(report).toContainText('Study quality is poor');
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['colonoscopy-test-result', 'cytology-test-result']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {

@@ -90,7 +90,7 @@ cytology-test-result	100.0	100.0
 dental-assessment	82.0	80.8
 dermatology-assessment	63.5	64.7
 dermatology-waiting-list-card	67.4	75.4
-dexa-bone-density-test-request	76.1	85.9
+dexa-bone-density-test-request	100.0	100.0
 dexa-bone-density-test-result	95.0	96.1
 diabetes-assessment	94.7	96.6
 diabetes-eye-screening	99.5	99.5
@@ -98,7 +98,7 @@ diabetes-podiatry-assessment	92.8	94.0
 dietic-assessment	85.5	77.8
 dyslexia-assessment	84.0	91.5
 echocardiogram-test-request	79.7	85.9
-echocardiogram-test-result	93.3	93.8
+echocardiogram-test-result	100.0	100.0
 edinburgh-postnatal-depression-scale	99.1	99.1
 electrocardiogram-test-request	82.2	89.1
 electrocardiogram-test-result	92.2	92.5

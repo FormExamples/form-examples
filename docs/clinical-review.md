@@ -125,6 +125,13 @@ record the decision in that form's spec.
   requirement for a negative HPV result before routine cervical recall and
   precedence of raised abnormal findings over unsatisfactory adequacy or
   non-diagnostic category codes (`Thy1`, `C1`).
+- Review [DEXA requests](../forms/dexa-bone-density-test-request/spec/index.md)
+  requirement for `pregnancyStatus` and a prior DEXA date before booking or
+  clearing low radiation dose, and confirm whether FRAX should remain required
+  for all indications.
+- Review [echocardiogram results](../forms/echocardiogram-test-result/spec/index.md)
+  handling of `normalStudy` confirmation, numeric bounds (`LVEF`, `LVIDd`,
+  `PASP`), and precedence of abnormal findings over poor acoustic quality.
 
 - **Test-request appropriateness scores** are a local lookup, not published ratings.
 - **Test-result forms**: check the list of items each needs before it can say "normal" (each `spec/index.md` §3).

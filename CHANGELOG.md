@@ -18,6 +18,12 @@ for them.
 
 ### Fixed
 
+- Query incomplete DEXA bone-density requests and withhold low radiation-dose
+  clearance until `pregnancyStatus` and `scanRegion` are recorded (while
+  immediately redirecting known or suspected pregnancy). Withhold normal
+  echocardiogram results when `echoType`, `normalStudy`, or valid measurements
+  are missing, preserve raised abnormal findings on poor-quality studies, and
+  cover both engines to 100% on both stacks.
 - Withhold normal colonoscopy and cytology results when essential procedure,
   specimen, adequacy, HPV, or structured-finding evidence is missing or
   invalid; preserve raised findings over poor preparation, incomplete extent,
