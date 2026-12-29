@@ -59,10 +59,12 @@ left (OS) eye.
 ### Incomplete prescriptions
 
 Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer. The complexity "simple"
-and the presbyopia class "none" are withheld (`''`, shown as "Incomplete" and "—") until both
-eyes have a sphere; plano is entered as 0. "Moderate" is marked "at least" (`provisional`)
-until then, and "complex" cannot rise. The low-priority flag in category `other` names the
-missing eye.
+is withheld (`''`, shown as "Incomplete") until both eyes have a sphere (plano is entered as
+0), any eye with a non-zero cylinder also has an axis, and the patient's date of birth,
+issue date, and expiry date are recorded (so paediatric and expired-prescription checks can
+run). The presbyopia class "none" is withheld (`''`, shown as "—") until both eyes have a
+sphere. "Moderate" is marked "at least" (`provisional`) while any required item is missing,
+and "complex" cannot rise. The low-priority flag in category `other` names the missing items.
 
 Once an eye has a sphere, a blank cylinder, prism or addition means that none is prescribed,
 because a written prescription leaves these boxes empty. They are not reported as missing.
@@ -101,8 +103,8 @@ Required artefacts and their current status:
 | `fhir` | generated |
 | `protobuf` | generated |
 | `openapi` | generated |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
-| `front-end-with-svelte` | SvelteKit (wizard + dashboard) — not implemented |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
+| `front-end-with-svelte` | SvelteKit + Lily (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 | `back-end-with-axum-setup` | generated scaffold script |
 

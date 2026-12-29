@@ -27,8 +27,10 @@ file only records changes scoped to the **Eye Prescription** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Require axis when a non-zero cylinder is prescribed and require patient date
+  of birth, issue date, and expiry date before reporting `simple` prescription
+  complexity (so paediatric and expiry safety checks can run); cover both HTML
+  and Svelte scoring engines to 100.0% line coverage.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

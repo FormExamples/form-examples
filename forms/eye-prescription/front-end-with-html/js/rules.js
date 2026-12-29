@@ -239,16 +239,34 @@ import { ageInYears } from './types.js';
   // ----------------------------------------------------------------------
   // Entry point
   // ----------------------------------------------------------------------
-  /** The eyes still without a sphere, in words. */
+  /** Required refraction and validity items still missing, in words. */
   function missingRefraction(p) {
     const missing = [];
     if (p.rightEye.sphereDiopters === null) missing.push('right sphere');
     if (p.leftEye.sphereDiopters === null) missing.push('left sphere');
+    if (
+      p.rightEye.cylinderDiopters !== null &&
+      p.rightEye.cylinderDiopters !== 0 &&
+      p.rightEye.axisDegrees === null
+    ) {
+      missing.push('right axis');
+    }
+    if (
+      p.leftEye.cylinderDiopters !== null &&
+      p.leftEye.cylinderDiopters !== 0 &&
+      p.leftEye.axisDegrees === null
+    ) {
+      missing.push('left axis');
+    }
+    if (!p.patient.birthDate) missing.push('patient date of birth');
+    if (!p.examination.issueDate) missing.push('issue date');
+    if (!p.examination.expiryDate) missing.push('expiry date');
     return missing;
   }
 
   function classify(p) {
     const missing = missingRefraction(p);
+    const spheresMissing = p.rightEye.sphereDiopters === null || p.leftEye.sphereDiopters === null;
     const presbyopia = classifyPresbyopia(p.rightEye.additionDiopters, p.leftEye.additionDiopters);
     const result = {
       rightEyeSphereClass: classifySphere(p.rightEye.sphereDiopters),
@@ -256,11 +274,12 @@ import { ageInYears } from './types.js';
       rightEyeCylinderClass: classifyCylinder(p.rightEye.cylinderDiopters),
       leftEyeCylinderClass: classifyCylinder(p.leftEye.cylinderDiopters),
       // A blank addition means none only once the refraction has been recorded.
-      presbyopiaClass: presbyopia === 'none' && missing.length > 0 ? '' : presbyopia,
+      presbyopiaClass: presbyopia === 'none' && spheresMissing ? '' : presbyopia,
       anisometropia: anisometropiaDiopters(p),
       prismPresent: prismPresent(p)
     };
-    result.complexity = computeComplexity(result);
+    const rawComplexity = computeComplexity(result);
+    result.complexity = rawComplexity === 'simple' && missing.length > 0 ? '' : rawComplexity;
     result.provisional = missing.length > 0 && result.complexity === 'moderate';
     result.firedRules = makeFiredRules(p, result);
     result.additionalFlags = makeFlags(p, result, missing);

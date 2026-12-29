@@ -195,8 +195,10 @@ describe('classify end-to-end', () => {
     const p = createEmptyPrescription();
     p.patient.birthDate = '1995-01-01';
     p.examination.issueDate = '2026-05-18';
+    p.examination.expiryDate = '2028-05-18';
     p.rightEye.sphereDiopters = -1.5;
     p.rightEye.cylinderDiopters = -0.25;
+    p.rightEye.axisDegrees = 180;
     p.leftEye.sphereDiopters = -1.25;
     p.leftEye.cylinderDiopters = 0;
     const r = classify(p);
@@ -206,6 +208,9 @@ describe('classify end-to-end', () => {
 
   it('withholds simple and no presbyopia until both eyes have a sphere', () => {
     const p = createEmptyPrescription();
+    p.patient.birthDate = '1995-01-01';
+    p.examination.issueDate = '2026-05-18';
+    p.examination.expiryDate = '2028-05-18';
     expect(classify(p).complexity).toBe('');
     p.rightEye.sphereDiopters = -1.5;
     let r = classify(p);

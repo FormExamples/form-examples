@@ -84,16 +84,34 @@ function makeFiredRules(p: EyePrescription, r: ClassificationResult): FiredRule[
   return out;
 }
 
-/** The eyes still without a sphere, in words. */
+/** Required refraction and validity items still missing, in words. */
 export function missingRefraction(p: EyePrescription): string[] {
   const missing: string[] = [];
   if (p.rightEye.sphereDiopters === null) missing.push('right sphere');
   if (p.leftEye.sphereDiopters === null) missing.push('left sphere');
+  if (
+    p.rightEye.cylinderDiopters !== null &&
+    p.rightEye.cylinderDiopters !== 0 &&
+    p.rightEye.axisDegrees === null
+  ) {
+    missing.push('right axis');
+  }
+  if (
+    p.leftEye.cylinderDiopters !== null &&
+    p.leftEye.cylinderDiopters !== 0 &&
+    p.leftEye.axisDegrees === null
+  ) {
+    missing.push('left axis');
+  }
+  if (!p.patient.birthDate) missing.push('patient date of birth');
+  if (!p.examination.issueDate) missing.push('issue date');
+  if (!p.examination.expiryDate) missing.push('expiry date');
   return missing;
 }
 
 export function classify(p: EyePrescription): ClassificationResult {
   const missing = missingRefraction(p);
+  const spheresMissing = p.rightEye.sphereDiopters === null || p.leftEye.sphereDiopters === null;
   const presbyopia = classifyPresbyopia(p.rightEye.additionDiopters, p.leftEye.additionDiopters);
   const partial = {
     rightEyeSphereClass: classifySphere(p.rightEye.sphereDiopters),
@@ -101,11 +119,13 @@ export function classify(p: EyePrescription): ClassificationResult {
     rightEyeCylinderClass: classifyCylinder(p.rightEye.cylinderDiopters),
     leftEyeCylinderClass: classifyCylinder(p.leftEye.cylinderDiopters),
     // A blank addition means none only once the refraction has been recorded.
-    presbyopiaClass: presbyopia === 'none' && missing.length > 0 ? ('' as const) : presbyopia,
+    presbyopiaClass: presbyopia === 'none' && spheresMissing ? ('' as const) : presbyopia,
     anisometropia: anisometropiaDiopters(p),
     prismPresent: prismPresent(p)
   };
-  const complexity = computeComplexity(partial);
+  const rawComplexity = computeComplexity(partial);
+  const complexity =
+    rawComplexity === 'simple' && missing.length > 0 ? ('' as const) : rawComplexity;
   const result: ClassificationResult = {
     ...partial,
     complexity,
