@@ -51,16 +51,16 @@
   function validate(): boolean {
     const d = resultStore.data;
     const found: { id: string; message: string }[] = [];
-    if (d.respondingClinician.trim() === '') {
+    if (typeof d.respondingClinician !== 'string' || !d.respondingClinician.trim()) {
       found.push({ id: 'respondingClinician', message: 'Responding clinician is required.' });
     }
-    if (d.responseStatus === '') {
+    if (!d.responseStatus) {
       found.push({ id: 'responseStatus', message: 'Response status is required.' });
     }
-    if (d.patientFamilyName.trim() === '') {
+    if (typeof d.patientFamilyName !== 'string' || !d.patientFamilyName.trim()) {
       found.push({ id: 'patientFamilyName', message: 'Patient family name is required.' });
     }
-    if (d.clinicalSummary.trim() === '') {
+    if (typeof d.clinicalSummary !== 'string' || !d.clinicalSummary.trim()) {
       found.push({ id: 'clinicalSummary', message: 'Clinical summary is required.' });
     }
     errors = found;

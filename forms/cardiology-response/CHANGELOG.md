@@ -27,8 +27,8 @@ file only records changes scoped to the **Cardiology Response** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Withhold routine discharge advice on incomplete replies. Check LVEF and
+  distinguish inconclusive diagnoses from confirmed absence of abnormality.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

@@ -56,8 +56,22 @@ A cardiac diagnosis alone gives no severity, so its severity and follow-up are
 withheld until the finding behind it is recorded.
 
 Inconclusive means that the response is complete, but its diagnosis category is
-blank or "other" with no structured finding. The flag
+blank or "other" with no structured cardiac finding. A non-cardiac cause
+checkbox alone cannot resolve that uncertainty. Leave severity empty for an
+inconclusive response and recommend further investigation. Require a recognized
+category or nonblank narrative for diagnosis. Unknown nonblank categories
+require correction. Treat null, absent or whitespace-only text as unanswered.
+
+LVEF is optional. A blank value contributes no finding. Accept only finite
+numbers from 0 through 100, as in the SQL percentage constraint. Withhold
+reassurance while a supplied measurement is invalid. Retain independent alerts.
+Management plan and recommended follow-up affect the five-section completeness
+score. Missing either leaves a supported classification intact but withholds
+routine discharge, timeframe and no-action advice. The flag
 `F-INCOMPLETE-RESPONSE-001` names the missing items.
+
+When validating saved Svelte drafts, treat absent, null or non-text values
+in required text fields as unanswered. Show the relevant field error.
 
 ## 4. Inputs and outputs
 

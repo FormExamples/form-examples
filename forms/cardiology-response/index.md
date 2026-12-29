@@ -57,6 +57,11 @@ and raises the `critical-finding` flag regardless of the other axes. Choose the
 least-urgent band only when no rule fires
 and the report is complete ([rule](spec/index.md)).
 
+Routine discharge advice needs both a management plan and recommended
+follow-up. Inconclusive diagnoses have indeterminate severity, even if a
+non-cardiac cause is ticked. Correct invalid LVEF values before relying
+on a reassuring result. Independent escalations remain visible.
+
 ### Structured findings
 
 Boolean structured findings captured alongside the narrative, used to drive

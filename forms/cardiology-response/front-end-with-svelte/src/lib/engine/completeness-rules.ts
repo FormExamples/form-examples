@@ -1,12 +1,24 @@
 import type { CardiologyResponse, FiredRule } from './types';
-import { hasAnyCardiacFinding, hasCardiacDiagnosis, hasCriticalFinding } from './utils';
+import { hasAnyCardiacFinding, hasCardiacDiagnosis, hasCriticalFinding, validLvef } from './utils';
 
 /** A mandatory response section, used to compute Axis C completeness. */
 interface SectionCheck {
+  advice?: boolean;
   ruleId: string;
   category: string;
   label: string;
   present: (r: CardiologyResponse) => boolean;
+}
+
+function recorded(value: unknown) {
+  return typeof value === 'string' && value.trim() !== '';
+}
+
+function recognizedDiagnosis(r: CardiologyResponse) {
+  return (
+    hasCardiacDiagnosis(r) ||
+    ['non-cardiac', 'no-abnormality', 'other'].includes(r.primaryDiagnosisCategory)
+  );
 }
 
 /**
@@ -19,31 +31,33 @@ const sections: SectionCheck[] = [
     ruleId: 'R-COMP-SUMMARY-01',
     category: 'summary',
     label: 'clinical summary',
-    present: (r) => r.clinicalSummary.trim() !== ''
+    present: (r) => recorded(r.clinicalSummary)
   },
   {
     ruleId: 'R-COMP-EXAMINATION-01',
     category: 'examination',
     label: 'examination findings',
-    present: (r) => r.examinationFindings.trim() !== ''
+    present: (r) => recorded(r.examinationFindings)
   },
   {
     ruleId: 'R-COMP-DIAGNOSIS-01',
     category: 'diagnosis',
     label: 'diagnosis',
-    present: (r) => r.primaryDiagnosisCategory !== '' || r.diagnosisNarrative.trim() !== ''
+    present: (r) => recognizedDiagnosis(r) || recorded(r.diagnosisNarrative)
   },
   {
     ruleId: 'R-COMP-MANAGEMENT-01',
     category: 'management',
+    advice: true,
     label: 'management plan',
-    present: (r) => r.managementPlan.trim() !== ''
+    present: (r) => recorded(r.managementPlan)
   },
   {
     ruleId: 'R-COMP-FOLLOWUP-01',
     category: 'follow-up',
+    advice: true,
     label: 'recommended follow-up',
-    present: (r) => r.recommendedFollowUp.trim() !== ''
+    present: (r) => recorded(r.recommendedFollowUp)
   }
 ];
 
@@ -77,25 +91,24 @@ export function gradeCompleteness(r: CardiologyResponse): {
   return { completenessPercent, firedRules };
 }
 
-/**
- * What a no-abnormality conclusion rests on (spec section 3). The management plan and the
- * recommended follow-up are advice, not evidence, so they are not on the list.
- */
-const conclusionItems: { label: string; recorded: (r: CardiologyResponse) => boolean }[] = [
-  { label: 'clinical summary', recorded: (r) => r.clinicalSummary.trim() !== '' },
-  { label: 'examination findings', recorded: (r) => r.examinationFindings.trim() !== '' },
-  {
-    label: 'diagnosis',
-    recorded: (r) => r.primaryDiagnosisCategory !== '' || r.diagnosisNarrative.trim() !== ''
-  },
-  {
-    // A cardiac diagnosis alone says that something is wrong, but not how severe it is.
-    label: 'structured finding behind the cardiac diagnosis',
-    recorded: (r) => !hasCardiacDiagnosis(r) || hasAnyCardiacFinding(r) || hasCriticalFinding(r)
-  }
-];
+/** Missing advice blocks routine discharge independently of classification. */
+export function missingAdvice(r: CardiologyResponse) {
+  return sections.filter((item) => item.advice && !item.present(r)).map((item) => item.label);
+}
 
-/** Labels of the items still to be recorded before the response can support no abnormality. */
-export function missingForConclusion(r: CardiologyResponse): string[] {
-  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+export function missingForConclusion(r: CardiologyResponse) {
+  const missing = sections
+    .filter((item) => !item.advice && !item.present(r))
+    .map((item) => item.label);
+  if (hasCardiacDiagnosis(r) && !hasAnyCardiacFinding(r) && !hasCriticalFinding(r)) {
+    missing.push('structured finding behind the cardiac diagnosis');
+  }
+  if (recorded(r.primaryDiagnosisCategory) && !recognizedDiagnosis(r)) {
+    missing.push('valid diagnosis category');
+  }
+  const ef: unknown = r.lvEjectionFractionPercent;
+  if (ef != null && !(typeof ef === 'string' && !recorded(ef)) && !validLvef(ef)) {
+    missing.push('valid LVEF (0–100%)');
+  }
+  return missing;
 }

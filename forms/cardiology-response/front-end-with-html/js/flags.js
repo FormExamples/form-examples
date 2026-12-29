@@ -1,4 +1,4 @@
-import { missingForConclusion } from './rules.js';
+import { missingForConclusion, missingAdvice } from './rules.js';
 import { hasCriticalFinding, hasReducedEjectionFraction } from './types.js';
 
 // Safety-flag detection for the Cardiology Response engine.
@@ -77,7 +77,8 @@ function detectFlags(r) {
   }
 
   // ─── missing-diagnosis ───
-  if (r.primaryDiagnosisCategory === '' && r.diagnosisNarrative.trim() === '') {
+  const missingEvidence = missingForConclusion(r);
+  if (missingEvidence.includes('diagnosis')) {
     flags.push({
       flagId: 'F-MISSING-DIAGNOSIS-001',
       category: 'missing-diagnosis',
@@ -88,10 +89,7 @@ function detectFlags(r) {
   }
 
   // ─── incomplete-response ───
-  const missingEvidence = missingForConclusion(r);
-  const missing = [...missingEvidence];
-  if (r.managementPlan.trim() === '') missing.push('management plan');
-  if (r.recommendedFollowUp.trim() === '') missing.push('recommended follow-up');
+  const missing = [...missingEvidence, ...missingAdvice(r)];
   if (missing.length > 0) {
     flags.push({
       flagId: 'F-INCOMPLETE-RESPONSE-001',

@@ -459,11 +459,11 @@
         "severity": "none",
         "severityCategory": "no-abnormality",
         "completenessPercent": 80,
-        "followUpUrgency": "routine",
-        "targetTimeframe": "no specific follow-up",
-        "recommendedAction": "No specific cardiology follow-up required; discharge back to the referrer for usual care.",
-        "recommendation": "no-action",
-        "recommendationLabel": "No action",
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
+        "recommendationLabel": "Incomplete",
         "firedRules": [
           {
             "ruleId": "R-CLASS-NONE-01",
@@ -484,10 +484,10 @@
             "description": "Mandatory response section missing: management plan."
           },
           {
-            "ruleId": "R-FOLLOWUP-ROUTINE-01",
+            "ruleId": "R-FOLLOWUP-INCOMPLETE-01",
             "axis": "follow-up",
-            "category": "no-abnormality",
-            "description": "No escalation rule fired; routine follow-up only."
+            "category": "incomplete-response",
+            "description": "No escalation rule fired, but the response is incomplete; follow-up advice withheld."
           }
         ],
         "flags": [
@@ -1163,7 +1163,7 @@
       },
       "expected": {
         "responseClassification": "inconclusive",
-        "severity": "none",
+        "severity": "",
         "severityCategory": "indeterminate",
         "completenessPercent": 100,
         "followUpUrgency": "recommended",
@@ -1179,7 +1179,7 @@
             "description": "The diagnosis category is blank or \"other\", and no structured finding was recorded; classified as inconclusive."
           },
           {
-            "ruleId": "R-SEVERITY-NONE-02",
+            "ruleId": "R-SEVERITY-INDETERMINATE-02",
             "axis": "severity",
             "category": "inconclusive",
             "description": "Inconclusive response; condition severity not established."

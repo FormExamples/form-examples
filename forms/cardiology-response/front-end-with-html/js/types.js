@@ -120,6 +120,10 @@ function hasCriticalFinding(r) {
   return r.criticalResult === true;
 }
 
+function validLvef(value) {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
+}
+
 /** Whether any structured cardiac finding is present, including an LVEF below 50 %. */
 function hasAnyCardiacFinding(r) {
   return (
@@ -129,7 +133,7 @@ function hasAnyCardiacFinding(r) {
     r.significantValveDisease ||
     r.structuralAbnormality ||
     r.uncontrolledHypertension ||
-    (r.lvEjectionFractionPercent !== null && r.lvEjectionFractionPercent < 50)
+    (validLvef(r.lvEjectionFractionPercent) && r.lvEjectionFractionPercent < 50)
   );
 }
 
@@ -149,7 +153,7 @@ function hasCardiacDiagnosis(r) {
 function hasReducedEjectionFraction(r) {
   return (
     r.reducedEjectionFraction ||
-    (r.lvEjectionFractionPercent !== null && r.lvEjectionFractionPercent < 40)
+    (validLvef(r.lvEjectionFractionPercent) && r.lvEjectionFractionPercent < 40)
   );
 }
 
@@ -241,4 +245,4 @@ function recommendationLabel(value) {
   }
 }
 
-export { emptyResponse, flatten, hasCriticalFinding, hasAnyCardiacFinding, hasCardiacDiagnosis, hasReducedEjectionFraction, responseClassificationLabel, severityLabel, followUpUrgencyLabel, consultationTypeLabel, responseStatusLabel, primaryDiagnosisCategoryLabel, recommendationLabel };
+export { validLvef, emptyResponse, flatten, hasCriticalFinding, hasAnyCardiacFinding, hasCardiacDiagnosis, hasReducedEjectionFraction, responseClassificationLabel, severityLabel, followUpUrgencyLabel, consultationTypeLabel, responseStatusLabel, primaryDiagnosisCategoryLabel, recommendationLabel };

@@ -1,6 +1,6 @@
 import type { CardiologyResponse, Flag, FlagPriority } from './types';
 import { hasCriticalFinding, hasReducedEjectionFraction } from './utils';
-import { missingForConclusion } from './completeness-rules';
+import { missingForConclusion, missingAdvice } from './completeness-rules';
 
 /**
  * Detects safety-critical flags independently of the four axes. Flag
@@ -73,7 +73,8 @@ export function detectFlags(r: CardiologyResponse): Flag[] {
   }
 
   // ─── missing-diagnosis ───
-  if (r.primaryDiagnosisCategory === '' && r.diagnosisNarrative.trim() === '') {
+  const missingEvidence = missingForConclusion(r);
+  if (missingEvidence.includes('diagnosis')) {
     flags.push({
       flagId: 'F-MISSING-DIAGNOSIS-001',
       category: 'missing-diagnosis',
@@ -84,10 +85,7 @@ export function detectFlags(r: CardiologyResponse): Flag[] {
   }
 
   // ─── incomplete-response ───
-  const missingEvidence = missingForConclusion(r);
-  const missing = [...missingEvidence];
-  if (r.managementPlan.trim() === '') missing.push('management plan');
-  if (r.recommendedFollowUp.trim() === '') missing.push('recommended follow-up');
+  const missing = [...missingEvidence, ...missingAdvice(r)];
   if (missing.length > 0) {
     flags.push({
       flagId: 'F-INCOMPLETE-RESPONSE-001',

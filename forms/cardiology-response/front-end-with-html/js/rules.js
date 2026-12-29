@@ -1,4 +1,4 @@
-import { hasAnyCardiacFinding, hasCardiacDiagnosis, hasCriticalFinding, hasReducedEjectionFraction } from './types.js';
+import { hasAnyCardiacFinding, hasCardiacDiagnosis, hasCriticalFinding, hasReducedEjectionFraction, validLvef } from './types.js';
 
 // Four-axis rule catalogue for the Cardiology Response interpretation engine.
 //
@@ -65,8 +65,7 @@ function classifyResponse(r) {
 
   if (
     r.primaryDiagnosisCategory === 'non-cardiac' ||
-    r.primaryDiagnosisCategory === 'no-abnormality' ||
-    r.nonCardiacCause
+    r.primaryDiagnosisCategory === 'no-abnormality'
   ) {
     firedRules.push({
       ruleId: 'R-CLASS-NONE-01',
@@ -145,7 +144,7 @@ function gradeSeverity(r, classification) {
 
   // Mildly reduced ejection fraction (HFmrEF; 40–49 %) with no other finding.
   const mildlyReducedEf =
-    r.lvEjectionFractionPercent !== null &&
+    validLvef(r.lvEjectionFractionPercent) &&
     r.lvEjectionFractionPercent >= 40 &&
     r.lvEjectionFractionPercent < 50;
 
@@ -176,12 +175,12 @@ function gradeSeverity(r, classification) {
 
   if (classification === 'inconclusive') {
     firedRules.push({
-      ruleId: 'R-SEVERITY-NONE-02',
+      ruleId: 'R-SEVERITY-INDETERMINATE-02',
       axis: 'severity',
       category: 'inconclusive',
       description: 'Inconclusive response; condition severity not established.'
     });
-    return { severity: 'none', severityCategory: 'indeterminate', firedRules };
+    return { severity: '', severityCategory: 'indeterminate', firedRules };
   }
 
   // No finding grades the severity, but the response is incomplete: "none" is not yet known.
@@ -213,36 +212,46 @@ function gradeSeverity(r, classification) {
 // guidance / counter-referral model: clinical summary, examination, diagnosis,
 // management plan, and recommended follow-up.
 
+function recorded(value) {
+  return typeof value === 'string' && value.trim() !== '';
+}
+
+function recognizedDiagnosis(r) {
+  return hasCardiacDiagnosis(r) || ['non-cardiac', 'no-abnormality', 'other'].includes(r.primaryDiagnosisCategory);
+}
+
 const COMPLETENESS_SECTIONS = [
   {
     ruleId: 'R-COMP-SUMMARY-01',
     category: 'summary',
     label: 'clinical summary',
-    present: (r) => r.clinicalSummary.trim() !== ''
+    present: (r) => recorded(r.clinicalSummary)
   },
   {
     ruleId: 'R-COMP-EXAMINATION-01',
     category: 'examination',
     label: 'examination findings',
-    present: (r) => r.examinationFindings.trim() !== ''
+    present: (r) => recorded(r.examinationFindings)
   },
   {
     ruleId: 'R-COMP-DIAGNOSIS-01',
     category: 'diagnosis',
     label: 'diagnosis',
-    present: (r) => r.primaryDiagnosisCategory !== '' || r.diagnosisNarrative.trim() !== ''
+    present: (r) => recognizedDiagnosis(r) || recorded(r.diagnosisNarrative)
   },
   {
     ruleId: 'R-COMP-MANAGEMENT-01',
     category: 'management',
+    advice: true,
     label: 'management plan',
-    present: (r) => r.managementPlan.trim() !== ''
+    present: (r) => recorded(r.managementPlan)
   },
   {
     ruleId: 'R-COMP-FOLLOWUP-01',
     category: 'follow-up',
+    advice: true,
     label: 'recommended follow-up',
-    present: (r) => r.recommendedFollowUp.trim() !== ''
+    present: (r) => recorded(r.recommendedFollowUp)
   }
 ];
 
@@ -352,7 +361,7 @@ function gradeFollowUp(r, classification, severity) {
   }
 
   // Nothing abnormal is recorded, but the evidence for that conclusion is not all there.
-  if (missingForConclusion(r).length > 0) {
+  if (missingForConclusion(r).length > 0 || missingAdvice(r).length > 0) {
     firedRules.push({
       ruleId: 'R-FOLLOWUP-INCOMPLETE-01',
       axis: 'follow-up',
@@ -378,27 +387,24 @@ function gradeFollowUp(r, classification, severity) {
   };
 }
 
-/**
- * What a no-abnormality conclusion rests on (spec section 3). The management plan and the
- * recommended follow-up are advice, not evidence, so they are not on the list.
- */
-const conclusionItems = [
-  { label: 'clinical summary', recorded: (r) => r.clinicalSummary.trim() !== '' },
-  { label: 'examination findings', recorded: (r) => r.examinationFindings.trim() !== '' },
-  {
-    label: 'diagnosis',
-    recorded: (r) => r.primaryDiagnosisCategory !== '' || r.diagnosisNarrative.trim() !== ''
-  },
-  {
-    // A cardiac diagnosis alone says that something is wrong, but not how severe it is.
-    label: 'structured finding behind the cardiac diagnosis',
-    recorded: (r) => !hasCardiacDiagnosis(r) || hasAnyCardiacFinding(r) || hasCriticalFinding(r)
-  }
-];
-
-/** Labels of the items still to be recorded before the response can support no abnormality. */
-function missingForConclusion(r) {
-  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+/** Missing advice blocks routine discharge independently of classification. */
+function missingAdvice(r) {
+  return COMPLETENESS_SECTIONS.filter((item) => item.advice && !item.present(r)).map((item) => item.label);
 }
 
-export { classifyResponse, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp, COMPLETENESS_SECTIONS };
+function missingForConclusion(r) {
+  const missing = COMPLETENESS_SECTIONS.filter((item) => !item.advice && !item.present(r)).map((item) => item.label);
+  if (hasCardiacDiagnosis(r) && !hasAnyCardiacFinding(r) && !hasCriticalFinding(r)) {
+    missing.push('structured finding behind the cardiac diagnosis');
+  }
+  if (recorded(r.primaryDiagnosisCategory) && !recognizedDiagnosis(r)) {
+    missing.push('valid diagnosis category');
+  }
+  const ef = r.lvEjectionFractionPercent;
+  if (ef != null && !(typeof ef === 'string' && !recorded(ef)) && !validLvef(ef)) {
+    missing.push('valid LVEF (0–100%)');
+  }
+  return missing;
+}
+
+export { classifyResponse, gradeSeverity, gradeCompleteness, missingForConclusion, missingAdvice, gradeFollowUp, COMPLETENESS_SECTIONS };

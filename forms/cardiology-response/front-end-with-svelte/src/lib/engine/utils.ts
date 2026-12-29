@@ -23,6 +23,10 @@ export function hasCriticalFinding(r: CardiologyResponse): boolean {
   return r.criticalResult;
 }
 
+export function validLvef(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
+}
+
 /** Whether any structured cardiac finding is present, including an LVEF below 50 %. */
 export function hasAnyCardiacFinding(r: CardiologyResponse): boolean {
   return (
@@ -32,7 +36,7 @@ export function hasAnyCardiacFinding(r: CardiologyResponse): boolean {
     r.significantValveDisease ||
     r.structuralAbnormality ||
     r.uncontrolledHypertension ||
-    (r.lvEjectionFractionPercent !== null && r.lvEjectionFractionPercent < 50)
+    (validLvef(r.lvEjectionFractionPercent) && r.lvEjectionFractionPercent < 50)
   );
 }
 
@@ -52,7 +56,7 @@ export function hasCardiacDiagnosis(r: CardiologyResponse): boolean {
 export function hasReducedEjectionFraction(r: CardiologyResponse): boolean {
   return (
     r.reducedEjectionFraction ||
-    (r.lvEjectionFractionPercent !== null && r.lvEjectionFractionPercent < 40)
+    (validLvef(r.lvEjectionFractionPercent) && r.lvEjectionFractionPercent < 40)
   );
 }
 

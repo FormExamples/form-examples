@@ -61,8 +61,7 @@ export function classifyResponse(r: CardiologyResponse): {
 
   if (
     r.primaryDiagnosisCategory === 'non-cardiac' ||
-    r.primaryDiagnosisCategory === 'no-abnormality' ||
-    r.nonCardiacCause
+    r.primaryDiagnosisCategory === 'no-abnormality'
   ) {
     firedRules.push({
       ruleId: 'R-CLASS-NONE-01',

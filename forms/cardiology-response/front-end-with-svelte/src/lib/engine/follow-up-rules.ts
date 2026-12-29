@@ -6,7 +6,7 @@ import type {
   FiredRule
 } from './types';
 import { hasCriticalFinding } from './utils';
-import { missingForConclusion } from './completeness-rules';
+import { missingForConclusion, missingAdvice } from './completeness-rules';
 
 /**
  * Axis D — follow-up urgency, plus the target timeframe and recommended action.
@@ -97,7 +97,7 @@ export function gradeFollowUp(
   }
 
   // Nothing abnormal is recorded, but the evidence for that conclusion is not all there.
-  if (missingForConclusion(r).length > 0) {
+  if (missingForConclusion(r).length > 0 || missingAdvice(r).length > 0) {
     firedRules.push({
       ruleId: 'R-FOLLOWUP-INCOMPLETE-01',
       axis: 'follow-up',

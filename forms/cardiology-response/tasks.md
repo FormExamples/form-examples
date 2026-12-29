@@ -1,5 +1,10 @@
 # Cardiology Response — tasks
 
+## Scoring checks
+
+- [x] Withhold routine discharge advice on incomplete replies. Check LVEF and
+  distinguish inconclusive diagnoses from confirmed absence of abnormality.
+
 ## Schema (source of truth)
 
 - [x] `00_create_extensions.sql`, `01_create_function_set_updated_at.sql`

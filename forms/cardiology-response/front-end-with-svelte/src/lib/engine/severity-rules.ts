@@ -1,5 +1,5 @@
 import type { CardiologyResponse, ResponseClassification, Severity, FiredRule } from './types';
-import { hasCriticalFinding, hasReducedEjectionFraction } from './utils';
+import { hasCriticalFinding, hasReducedEjectionFraction, validLvef } from './utils';
 import { missingForConclusion } from './completeness-rules';
 
 /**
@@ -72,7 +72,7 @@ export function gradeSeverity(
 
   // Mildly reduced ejection fraction (HFmrEF; 40–49 %) with no other finding.
   const mildlyReducedEf =
-    r.lvEjectionFractionPercent !== null &&
+    validLvef(r.lvEjectionFractionPercent) &&
     r.lvEjectionFractionPercent >= 40 &&
     r.lvEjectionFractionPercent < 50;
 
@@ -105,12 +105,12 @@ export function gradeSeverity(
 
   if (classification === 'inconclusive') {
     firedRules.push({
-      ruleId: 'R-SEVERITY-NONE-02',
+      ruleId: 'R-SEVERITY-INDETERMINATE-02',
       axis: 'severity',
       category: 'inconclusive',
       description: 'Inconclusive response; condition severity not established.'
     });
-    return { severity: 'none', severityCategory: 'indeterminate', firedRules };
+    return { severity: '', severityCategory: 'indeterminate', firedRules };
   }
 
   // No finding grades the severity, but the response is incomplete: "none" is not yet known.
