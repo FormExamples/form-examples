@@ -27,8 +27,10 @@ file only records changes scoped to the **Expense Reimbursement** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Withhold `approve` (`request-more-information`, `F-INCOMPLETE-001`) whenever
+  any mandatory Axis B claim field is missing (`completenessPercent < 100`),
+  require positive line amounts (`> 0`), and cover both HTML and Svelte scoring
+  engines to 100.0% line coverage.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

@@ -520,6 +520,13 @@
             "priority": "high",
             "description": "The worker has not declared this is not a duplicate claim.",
             "suggestedAction": "Ask the worker to complete the declarations before approval."
+          },
+          {
+            "flagId": "F-INCOMPLETE-001",
+            "category": "other",
+            "priority": "low",
+            "description": "Claim is incomplete - missing: Repayment method, Bank account name and last four digits (for a bank transfer), Declaration: no duplicate claim, Declaration: receipts attached, Signed name.",
+            "suggestedAction": "Ask the worker to complete the missing details."
           }
         ]
       }

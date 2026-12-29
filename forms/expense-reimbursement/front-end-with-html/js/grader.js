@@ -20,6 +20,7 @@ function deriveRecommendation(completenessPercent, complianceBand, approvalTier)
   if (complianceBand === 'likely-ineligible') return 'reject';
   if (complianceBand === '') return 'request-more-information';
   if (complianceBand === 'needs-review' || approvalTier === 'finance-review') return 'escalate';
+  if (completenessPercent < 100) return 'request-more-information';
   return 'approve';
 }
 

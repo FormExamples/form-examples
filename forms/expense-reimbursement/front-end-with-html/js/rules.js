@@ -113,7 +113,7 @@ function missingComplianceAnswers(d) {
     if (item.expenseDate === '') missing.push(`${line} date`);
     if (item.category === '') missing.push(`${line} category`);
     if (item.description.trim() === '') missing.push(`${line} description`);
-    if (!isNum(item.amount)) missing.push(`${line} amount`);
+    if (!(isNum(item.amount) && item.amount > 0)) missing.push(`${line} amount`);
     if (
       (item.currency || claimCurrency) !== claimCurrency &&
       !(isNum(item.exchangeRate) && item.exchangeRate > 0)
@@ -236,7 +236,7 @@ function completenessChecks(d) {
       'Every expense line has a date, category, description and amount',
       items.length > 0 &&
         items.every(
-          (i) => i.expenseDate !== '' && i.category !== '' && i.description.trim() !== '' && isNum(i.amount)
+          (i) => i.expenseDate !== '' && i.category !== '' && i.description.trim() !== '' && isNum(i.amount) && i.amount > 0
         )
     ],
     ['R-COMPL-REPAY-01', 'Repayment method', d.repayment.method !== ''],

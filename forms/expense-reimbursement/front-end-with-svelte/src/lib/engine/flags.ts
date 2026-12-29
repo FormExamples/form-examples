@@ -6,6 +6,7 @@ import {
   isNum,
   label,
   missingComplianceAnswers,
+  scoreCompleteness,
   usedItems
 } from './rules.js';
 
@@ -138,6 +139,19 @@ export function detectFlags(data: ExpenseReimbursement): Flag[] {
       description: `Policy compliance is not checked in full - not answered: ${missing.join(', ')}.`,
       suggestedAction: 'Ask the worker to complete the missing details.'
     });
+  } else {
+    const missingFields = scoreCompleteness(data).missing.map((m) =>
+      m.description.replace(/^Missing: /, '').replace(/\.$/, '')
+    );
+    if (missingFields.length > 0) {
+      flags.push({
+        flagId: 'F-INCOMPLETE-001',
+        category: 'other',
+        priority: 'low',
+        description: `Claim is incomplete - missing: ${missingFields.join(', ')}.`,
+        suggestedAction: 'Ask the worker to complete the missing details.'
+      });
+    }
   }
 
   return flags;

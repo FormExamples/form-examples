@@ -28,11 +28,15 @@ Flag categories: see `sql/08_create_table_expense_reimbursement_grade_flag.sql`.
 
 Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer. The compliance band
 "compliant" is withheld (`''`, shown as "Incomplete") until the claim has a claim date and at
-least one expense line, and every line has a date, category, description and amount, plus an
-exchange rate when it is not in the claim currency. The rules cannot check a line without
-them. "Needs review" and "likely ineligible" are reported as soon as a rule fires. While
-compliance is withheld the recommendation is "request more information", whatever the
-completeness percentage, and the low-priority flag `F-INCOMPLETE-001` names what is missing.
+least one expense line, and every line has a date, category, description and positive amount
+(`> 0`), plus an exchange rate when it is not in the claim currency. The rules cannot check
+a line without them. "Needs review" and "likely ineligible" are reported as soon as a rule
+fires. While compliance is withheld — or whenever any mandatory claim field in Axis B
+(worker name, approver name, claim date, title, business purpose, complete expense lines,
+repayment method and bank details for bank transfer, declarations, and signed name) is
+missing (`completenessPercent < 100`) — the recommendation is never "approve": it becomes
+"request more information" unless a raised policy finding already requires "reject" or
+"escalate", and the low-priority flag `F-INCOMPLETE-001` names what is missing.
 The total and the approval tier count only the amounts entered so far; the tier says who
 decides, not that the claim may be paid.
 
