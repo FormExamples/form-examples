@@ -12,9 +12,28 @@ import type {
 // Cytology-finding predicates
 // ──────────────────────────────────────────────
 
+export const SPECIMEN_TYPES = [
+  'cervical-smear',
+  'urine-cytology',
+  'sputum-cytology',
+  'fluid-pleural-ascitic',
+  'fine-needle-aspiration-thyroid',
+  'fine-needle-aspiration-breast',
+  'csf-cytology',
+  'other'
+];
+export const ADEQUACIES = ['satisfactory', 'unsatisfactory'];
+
 /** Lower-cased concatenation of the category fields, for keyword matching. */
 function categoryText(r: CytologyResult): string {
-  return `${r.cytologyResultCategory} ${r.reportingCategory}`.toLowerCase();
+  return `${r.cytologyResultCategory ?? ''} ${r.reportingCategory ?? ''}`.toLowerCase();
+}
+
+/** Whether the category text names a non-diagnostic / inadequate band (e.g. Thy1, C1). */
+export function hasNonDiagnosticCategory(r: CytologyResult): boolean {
+  return /\b(?:thy\s*1|c1)\b|\bnon-diagnostic\b|\bunsatisfactory\b|\binadequate\b/.test(
+    categoryText(r)
+  );
 }
 
 /**
@@ -66,13 +85,16 @@ export function hasLowGradeCategory(r: CytologyResult): boolean {
  * critical-alert. Mirrors the back-end invariant.
  */
 export function hasCriticalFinding(r: CytologyResult): boolean {
-  return r.malignancyPresent || hasHighGradeCategory(r);
+  return r.malignancyPresent === true || hasHighGradeCategory(r);
 }
 
 /** Whether any abnormal cytology finding is present. */
 export function hasAnyAbnormalFinding(r: CytologyResult): boolean {
   return (
-    r.malignancyPresent || r.dysplasiaPresent || hasHighGradeCategory(r) || hasLowGradeCategory(r)
+    r.malignancyPresent === true ||
+    r.dysplasiaPresent === true ||
+    hasHighGradeCategory(r) ||
+    hasLowGradeCategory(r)
   );
 }
 

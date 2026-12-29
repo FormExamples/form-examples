@@ -27,7 +27,7 @@ export function gradeSeverity(
   firedRules: FiredRule[];
 } {
   const firedRules: FiredRule[] = [];
-  const recorded = r.reportingCategory.trim();
+  const recorded = (r.reportingCategory ?? '').trim();
 
   if (hasCriticalFinding(r)) {
     firedRules.push({
@@ -43,7 +43,7 @@ export function gradeSeverity(
     };
   }
 
-  if (r.dysplasiaPresent || hasLowGradeCategory(r)) {
+  if (r.dysplasiaPresent === true || hasLowGradeCategory(r)) {
     firedRules.push({
       ruleId: 'R-SEV-MODERATE-01',
       axis: 'severity',
@@ -80,7 +80,7 @@ export function gradeSeverity(
       description: 'Inconclusive specimen; abnormality severity not established.'
     });
     return {
-      abnormalitySeverity: 'none',
+      abnormalitySeverity: '',
       reportingCategory: recorded || 'indeterminate',
       firedRules
     };
@@ -97,7 +97,7 @@ export function gradeSeverity(
     });
     return {
       abnormalitySeverity: '',
-      reportingCategory: r.reportingCategory.trim(),
+      reportingCategory: '',
       firedRules
     };
   }

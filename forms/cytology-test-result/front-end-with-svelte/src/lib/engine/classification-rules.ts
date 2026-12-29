@@ -1,5 +1,10 @@
 import type { CytologyResult, ResultClassification, FiredRule } from './types';
-import { hasCriticalFinding, hasAnyAbnormalFinding } from './utils';
+import {
+  hasCriticalFinding,
+  hasAnyAbnormalFinding,
+  hasIsolatedHpvPositive,
+  hasNonDiagnosticCategory
+} from './utils';
 import { missingForConclusion } from './completeness-rules';
 
 /**
@@ -35,16 +40,6 @@ export function classifyResult(r: CytologyResult): {
     return { resultClassification: 'critical', firedRules };
   }
 
-  if (r.specimenAdequacy === 'unsatisfactory') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-01',
-      axis: 'classification',
-      category: 'unsatisfactory-specimen',
-      description: 'Specimen was unsatisfactory for interpretation; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
-  }
-
   if (hasAnyAbnormalFinding(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-01',
@@ -56,7 +51,7 @@ export function classifyResult(r: CytologyResult): {
     return { resultClassification: 'abnormal', firedRules };
   }
 
-  if (r.hpvResult === 'positive') {
+  if (hasIsolatedHpvPositive(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-02',
       axis: 'classification',
@@ -65,6 +60,16 @@ export function classifyResult(r: CytologyResult): {
         'HPV positive with negative cytology; classified as abnormal (HPV surveillance pathway).'
     });
     return { resultClassification: 'abnormal', firedRules };
+  }
+
+  if (r.specimenAdequacy === 'unsatisfactory' || hasNonDiagnosticCategory(r)) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCONCLUSIVE-01',
+      axis: 'classification',
+      category: 'unsatisfactory-specimen',
+      description: 'Specimen was unsatisfactory for interpretation; classified as inconclusive.'
+    });
+    return { resultClassification: 'inconclusive', firedRules };
   }
 
   // Nothing abnormal is recorded, but the evidence for a normal result is not all there.

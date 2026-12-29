@@ -1,5 +1,5 @@
 import type { CytologyResult, Flag, FlagPriority } from './types';
-import { hasCriticalFinding, hasLowGradeCategory } from './utils';
+import { hasCriticalFinding, hasLowGradeCategory, hasNonDiagnosticCategory } from './utils';
 import { missingForConclusion } from './completeness-rules';
 
 /**
@@ -71,7 +71,7 @@ export function detectFlags(r: CytologyResult): Flag[] {
   }
 
   // ─── previous-high-grade-cytology (discrepancy with prior) ───
-  if (/high-grade|high grade|malignant|cin\s?[23]|thy5|c5/i.test(r.comparisonWithPrevious)) {
+  if (/high-grade|high grade|malignant|cin\s?[23]|thy5|c5/i.test(r.comparisonWithPrevious ?? '')) {
     flags.push({
       flagId: 'F-PREVIOUS-HIGH-GRADE-001',
       category: 'discrepancy-with-request',
@@ -84,7 +84,7 @@ export function detectFlags(r: CytologyResult): Flag[] {
   }
 
   // ─── inadequate-technique (unsatisfactory specimen) ───
-  if (r.specimenAdequacy === 'unsatisfactory') {
+  if (r.specimenAdequacy === 'unsatisfactory' || hasNonDiagnosticCategory(r)) {
     flags.push({
       flagId: 'F-INADEQUATE-TECHNIQUE-001',
       category: 'inadequate-technique',
@@ -95,7 +95,7 @@ export function detectFlags(r: CytologyResult): Flag[] {
   }
 
   // ─── missing-impression ───
-  if (r.impression.trim() === '') {
+  if (!r.impression?.trim()) {
     flags.push({
       flagId: 'F-MISSING-IMPRESSION-001',
       category: 'missing-impression',
@@ -106,7 +106,10 @@ export function detectFlags(r: CytologyResult): Flag[] {
   }
 
   // ─── missing-measurement (category recorded but no reporting category) ───
-  if ((r.malignancyPresent || r.dysplasiaPresent) && r.reportingCategory.trim() === '') {
+  if (
+    (r.malignancyPresent === true || r.dysplasiaPresent === true) &&
+    !r.reportingCategory?.trim()
+  ) {
     flags.push({
       flagId: 'F-MISSING-MEASUREMENT-001',
       category: 'missing-measurement',
@@ -119,7 +122,10 @@ export function detectFlags(r: CytologyResult): Flag[] {
   }
 
   // ─── unexpected-finding (abnormal but no originating request linked) ───
-  if ((r.malignancyPresent || r.dysplasiaPresent) && r.originatingRequestReference.trim() === '') {
+  if (
+    (r.malignancyPresent === true || r.dysplasiaPresent === true) &&
+    !r.originatingRequestReference?.trim()
+  ) {
     flags.push({
       flagId: 'F-UNEXPECTED-FINDING-001',
       category: 'unexpected-finding',

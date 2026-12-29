@@ -27,8 +27,15 @@ file only records changes scoped to the **Cytology Test Result** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Require recognized `specimenType`, `specimenAdequacy`, recorded malignancy
+  and dysplasia booleans, `microscopicDescription`, `cytologyResultCategory` or
+  `diagnosis`, `hpvResult === 'negative'` for cervical smears, and `impression`
+  before returning a normal result; treat non-diagnostic categories (`Thy1`,
+  `C1`, `non-diagnostic`, `unsatisfactory`, `inadequate`) as inconclusive; let
+  raised abnormal and critical findings take precedence over unsatisfactory
+  adequacy; withhold severity on inconclusive specimens and `reportingCategory`
+  on incomplete reports; and add `examples/engine-checks.cjs` bringing both
+  HTML and Svelte engine coverage to 100.0%.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

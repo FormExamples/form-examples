@@ -22,13 +22,34 @@
 // Cytology-finding predicates (mirror `utils.ts`)
 // ----------------------------------------------------------------------
 
+const SPECIMEN_TYPES = [
+  'cervical-smear',
+  'urine-cytology',
+  'sputum-cytology',
+  'fluid-pleural-ascitic',
+  'fine-needle-aspiration-thyroid',
+  'fine-needle-aspiration-breast',
+  'csf-cytology',
+  'other'
+];
+const ADEQUACIES = ['satisfactory', 'unsatisfactory'];
+
 /**
  * Lower-cased concatenation of the category fields, for keyword matching.
  * @param {CytologyResult} r
  * @returns {string}
  */
 function categoryText(r) {
-  return (r.cytologyResultCategory + ' ' + r.reportingCategory).toLowerCase();
+  return ((r.cytologyResultCategory ?? '') + ' ' + (r.reportingCategory ?? '')).toLowerCase();
+}
+
+/**
+ * Whether the category text names a non-diagnostic / inadequate band (e.g. Thy1, C1).
+ * @param {CytologyResult} r
+ * @returns {boolean}
+ */
+function hasNonDiagnosticCategory(r) {
+  return /\b(?:thy\s*1|c1)\b|\bnon-diagnostic\b|\bunsatisfactory\b|\binadequate\b/.test(categoryText(r));
 }
 
 /**
@@ -86,7 +107,7 @@ function hasLowGradeCategory(r) {
  * @returns {boolean}
  */
 function hasCriticalFinding(r) {
-  return r.malignancyPresent || hasHighGradeCategory(r);
+  return r.malignancyPresent === true || hasHighGradeCategory(r);
 }
 
 /**
@@ -96,8 +117,8 @@ function hasCriticalFinding(r) {
  */
 function hasAnyAbnormalFinding(r) {
   return (
-    r.malignancyPresent ||
-    r.dysplasiaPresent ||
+    r.malignancyPresent === true ||
+    r.dysplasiaPresent === true ||
     hasHighGradeCategory(r) ||
     hasLowGradeCategory(r)
   );
@@ -150,16 +171,6 @@ function classifyResult(r) {
     return { resultClassification: 'critical', firedRules };
   }
 
-  if (r.specimenAdequacy === 'unsatisfactory') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-01',
-      axis: 'classification',
-      category: 'unsatisfactory-specimen',
-      description: 'Specimen was unsatisfactory for interpretation; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
-  }
-
   if (hasAnyAbnormalFinding(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-01',
@@ -171,7 +182,7 @@ function classifyResult(r) {
     return { resultClassification: 'abnormal', firedRules };
   }
 
-  if (r.hpvResult === 'positive') {
+  if (hasIsolatedHpvPositive(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-02',
       axis: 'classification',
@@ -180,6 +191,16 @@ function classifyResult(r) {
         'HPV positive with negative cytology; classified as abnormal (HPV surveillance pathway).'
     });
     return { resultClassification: 'abnormal', firedRules };
+  }
+
+  if (r.specimenAdequacy === 'unsatisfactory' || hasNonDiagnosticCategory(r)) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCONCLUSIVE-01',
+      axis: 'classification',
+      category: 'unsatisfactory-specimen',
+      description: 'Specimen was unsatisfactory for interpretation; classified as inconclusive.'
+    });
+    return { resultClassification: 'inconclusive', firedRules };
   }
 
   // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
@@ -232,7 +253,7 @@ function classifyResult(r) {
 function gradeSeverity(r, classification) {
   /** @type {FiredRule[]} */
   const firedRules = [];
-  const recorded = r.reportingCategory.trim();
+  const recorded = (r.reportingCategory ?? '').trim();
 
   if (hasCriticalFinding(r)) {
     firedRules.push({
@@ -248,7 +269,7 @@ function gradeSeverity(r, classification) {
     };
   }
 
-  if (r.dysplasiaPresent || hasLowGradeCategory(r)) {
+  if (r.dysplasiaPresent === true || hasLowGradeCategory(r)) {
     firedRules.push({
       ruleId: 'R-SEV-MODERATE-01',
       axis: 'severity',
@@ -285,7 +306,7 @@ function gradeSeverity(r, classification) {
       description: 'Inconclusive specimen; abnormality severity not established.'
     });
     return {
-      abnormalitySeverity: 'none',
+      abnormalitySeverity: '',
       reportingCategory: recorded || 'indeterminate',
       firedRules
     };
@@ -302,7 +323,7 @@ function gradeSeverity(r, classification) {
     });
     return {
       abnormalitySeverity: '',
-      reportingCategory: r.reportingCategory.trim(),
+      reportingCategory: '',
       firedRules
     };
   }
@@ -337,31 +358,31 @@ const completenessSections = [
     ruleId: 'R-COMP-HISTORY-01',
     category: 'history',
     label: 'clinical history',
-    present: (r) => r.clinicalHistory.trim() !== ''
+    present: (r) => !!r.clinicalHistory?.trim()
   },
   {
     ruleId: 'R-COMP-ADEQUACY-01',
     category: 'adequacy',
     label: 'specimen adequacy',
-    present: (r) => r.specimenAdequacy !== ''
+    present: (r) => ADEQUACIES.includes(r.specimenAdequacy)
   },
   {
     ruleId: 'R-COMP-MICROSCOPY-01',
     category: 'microscopy',
     label: 'microscopic description',
-    present: (r) => r.microscopicDescription.trim() !== ''
+    present: (r) => !!r.microscopicDescription?.trim()
   },
   {
     ruleId: 'R-COMP-DIAGNOSIS-01',
     category: 'diagnosis',
     label: 'diagnosis',
-    present: (r) => r.diagnosis.trim() !== ''
+    present: (r) => !!r.diagnosis?.trim()
   },
   {
     ruleId: 'R-COMP-IMPRESSION-01',
     category: 'impression',
     label: 'impression',
-    present: (r) => r.impression.trim() !== ''
+    present: (r) => !!r.impression?.trim()
   }
 ];
 
@@ -535,24 +556,33 @@ function gradeFollowUp(r, classification, severity) {
  */
 const conclusionItems = [
   {
+    label: 'specimen type',
+    recorded: (r) => SPECIMEN_TYPES.includes(r.specimenType)
+  },
+  {
     label: 'specimen adequacy',
-    recorded: (r) => r.specimenAdequacy !== ''
+    recorded: (r) => ADEQUACIES.includes(r.specimenAdequacy)
+  },
+  {
+    label: 'malignancy and dysplasia status',
+    recorded: (r) => typeof r.malignancyPresent === 'boolean' && typeof r.dysplasiaPresent === 'boolean'
   },
   {
     label: 'microscopic description',
-    recorded: (r) => r.microscopicDescription.trim() !== ''
+    recorded: (r) => !!r.microscopicDescription?.trim()
   },
   {
     label: 'result category or diagnosis',
-    recorded: (r) => r.cytologyResultCategory.trim() !== '' || r.diagnosis.trim() !== ''
+    recorded: (r) => !!r.cytologyResultCategory?.trim() || !!r.diagnosis?.trim()
   },
   {
     label: 'HPV result for a cervical sample',
-    recorded: (r) => r.specimenType !== 'cervical-smear' || r.hpvResult !== ''
+    recorded: (r) =>
+      r.specimenType !== 'cervical-smear' || r.hpvResult === 'negative' || r.hpvResult === 'positive'
   },
   {
     label: 'impression',
-    recorded: (r) => r.impression.trim() !== ''
+    recorded: (r) => !!r.impression?.trim()
   }
 ];
 
@@ -564,4 +594,4 @@ function missingForConclusion(r) {
   return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
 }
 
-export { hasHighGradeCategory, hasLowGradeCategory, hasCriticalFinding, hasAnyAbnormalFinding, hasIsolatedHpvPositive, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };
+export { hasNonDiagnosticCategory, hasHighGradeCategory, hasLowGradeCategory, hasCriticalFinding, hasAnyAbnormalFinding, hasIsolatedHpvPositive, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

@@ -1,4 +1,4 @@
-import { hasCriticalFinding, hasLowGradeCategory, missingForConclusion } from './rules.js';
+import { hasCriticalFinding, hasLowGradeCategory, hasNonDiagnosticCategory, missingForConclusion } from './rules.js';
 
 // Safety-critical flag detection for the Cytology Test Result.
 //
@@ -87,7 +87,7 @@ function detectFlags(r) {
 
   // ─── previous-high-grade-cytology (discrepancy with prior) ───
   if (
-    /high-grade|high grade|malignant|cin\s?[23]|thy5|c5/i.test(r.comparisonWithPrevious)
+    /high-grade|high grade|malignant|cin\s?[23]|thy5|c5/i.test(r.comparisonWithPrevious ?? '')
   ) {
     flags.push({
       flagId: 'F-PREVIOUS-HIGH-GRADE-001',
@@ -101,7 +101,7 @@ function detectFlags(r) {
   }
 
   // ─── inadequate-technique (unsatisfactory specimen) ───
-  if (r.specimenAdequacy === 'unsatisfactory') {
+  if (r.specimenAdequacy === 'unsatisfactory' || hasNonDiagnosticCategory(r)) {
     flags.push({
       flagId: 'F-INADEQUATE-TECHNIQUE-001',
       category: 'inadequate-technique',
@@ -112,7 +112,7 @@ function detectFlags(r) {
   }
 
   // ─── missing-impression ───
-  if (r.impression.trim() === '') {
+  if (!r.impression?.trim()) {
     flags.push({
       flagId: 'F-MISSING-IMPRESSION-001',
       category: 'missing-impression',
@@ -124,8 +124,8 @@ function detectFlags(r) {
 
   // ─── missing-measurement (category recorded but no reporting category) ───
   if (
-    (r.malignancyPresent || r.dysplasiaPresent) &&
-    r.reportingCategory.trim() === ''
+    (r.malignancyPresent === true || r.dysplasiaPresent === true) &&
+    !r.reportingCategory?.trim()
   ) {
     flags.push({
       flagId: 'F-MISSING-MEASUREMENT-001',
@@ -139,8 +139,8 @@ function detectFlags(r) {
 
   // ─── unexpected-finding (abnormal but no originating request linked) ───
   if (
-    (r.malignancyPresent || r.dysplasiaPresent) &&
-    r.originatingRequestReference.trim() === ''
+    (r.malignancyPresent === true || r.dysplasiaPresent === true) &&
+    !r.originatingRequestReference?.trim()
   ) {
     flags.push({
       flagId: 'F-UNEXPECTED-FINDING-001',

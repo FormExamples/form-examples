@@ -1,4 +1,5 @@
 import type { CytologyResult, FiredRule } from './types';
+import { ADEQUACIES, SPECIMEN_TYPES } from './utils';
 
 /** A mandatory report section, used to compute Axis C completeness. */
 interface SectionCheck {
@@ -18,31 +19,31 @@ const sections: SectionCheck[] = [
     ruleId: 'R-COMP-HISTORY-01',
     category: 'history',
     label: 'clinical history',
-    present: (r) => r.clinicalHistory.trim() !== ''
+    present: (r) => !!r.clinicalHistory?.trim()
   },
   {
     ruleId: 'R-COMP-ADEQUACY-01',
     category: 'adequacy',
     label: 'specimen adequacy',
-    present: (r) => r.specimenAdequacy !== ''
+    present: (r) => ADEQUACIES.includes(r.specimenAdequacy)
   },
   {
     ruleId: 'R-COMP-MICROSCOPY-01',
     category: 'microscopy',
     label: 'microscopic description',
-    present: (r) => r.microscopicDescription.trim() !== ''
+    present: (r) => !!r.microscopicDescription?.trim()
   },
   {
     ruleId: 'R-COMP-DIAGNOSIS-01',
     category: 'diagnosis',
     label: 'diagnosis',
-    present: (r) => r.diagnosis.trim() !== ''
+    present: (r) => !!r.diagnosis?.trim()
   },
   {
     ruleId: 'R-COMP-IMPRESSION-01',
     category: 'impression',
     label: 'impression',
-    present: (r) => r.impression.trim() !== ''
+    present: (r) => !!r.impression?.trim()
   }
 ];
 
@@ -82,24 +83,36 @@ export function gradeCompleteness(r: CytologyResult): {
  */
 const conclusionItems: { label: string; recorded: (r: CytologyResult) => boolean }[] = [
   {
+    label: 'specimen type',
+    recorded: (r) => SPECIMEN_TYPES.includes(r.specimenType)
+  },
+  {
     label: 'specimen adequacy',
-    recorded: (r) => r.specimenAdequacy !== ''
+    recorded: (r) => ADEQUACIES.includes(r.specimenAdequacy)
+  },
+  {
+    label: 'malignancy and dysplasia status',
+    recorded: (r) =>
+      typeof r.malignancyPresent === 'boolean' && typeof r.dysplasiaPresent === 'boolean'
   },
   {
     label: 'microscopic description',
-    recorded: (r) => r.microscopicDescription.trim() !== ''
+    recorded: (r) => !!r.microscopicDescription?.trim()
   },
   {
     label: 'result category or diagnosis',
-    recorded: (r) => r.cytologyResultCategory.trim() !== '' || r.diagnosis.trim() !== ''
+    recorded: (r) => !!r.cytologyResultCategory?.trim() || !!r.diagnosis?.trim()
   },
   {
     label: 'HPV result for a cervical sample',
-    recorded: (r) => r.specimenType !== 'cervical-smear' || r.hpvResult !== ''
+    recorded: (r) =>
+      r.specimenType !== 'cervical-smear' ||
+      r.hpvResult === 'negative' ||
+      r.hpvResult === 'positive'
   },
   {
     label: 'impression',
-    recorded: (r) => r.impression.trim() !== ''
+    recorded: (r) => !!r.impression?.trim()
   }
 ];
 

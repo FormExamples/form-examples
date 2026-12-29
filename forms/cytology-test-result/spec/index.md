@@ -45,10 +45,15 @@ rule is the same in every `-test-result` form, and follows [incomplete
 assessments](../../../spec/incomplete-assessment/index.md). In this form, a
 normal result rests on:
 
-- specimen adequacy
+- specimen type (a recognized option)
+- specimen adequacy (`satisfactory` or `unsatisfactory`)
+- recorded malignancy and dysplasia booleans (`false` is recorded; `null` or
+  omitted on an imported record is unanswered)
 - microscopic description
 - result category or diagnosis
-- HPV result for a cervical sample
+- HPV result for a cervical sample (`negative` is required for a normal
+  routine-recall cervical smear; `not-tested` or `not-applicable` cannot
+  confirm normal cervical recall)
 - impression
 
 While any of these is missing:
@@ -61,10 +66,22 @@ While any of these is missing:
 - the flag `F-INCOMPLETE-REPORT-001` (medium) names the missing items.
 
 Clinical history, comparison with earlier results and similar context lower the
-completeness score, but do not hold back the result. Inconclusive is a recorded
-outcome, not a synonym for blank.
+completeness score, but do not hold back the result.
 
-The HPV result is needed for a cervical sample only.
+### Precedence and inconclusive specimens
+
+- Raised critical (`malignancyPresent` or a high-grade / malignant category)
+  and abnormal findings (`dysplasiaPresent`, a borderline / low-grade /
+  atypical / suspicious / Thy3 / Thy4 / C3 / C4 category, or `hpvResult === 'positive'`)
+  take precedence over `specimenAdequacy === 'unsatisfactory'` or a
+  non-diagnostic category (`Thy1`, `C1`, `non-diagnostic`, `unsatisfactory`)
+  while keeping `F-INADEQUATE-TECHNIQUE-001`.
+- When no raised finding is present, an unsatisfactory specimen or
+  non-diagnostic category classifies as `inconclusive`, with
+  `abnormalitySeverity` withheld (`''`), `reportingCategory` set to the
+  recorded category or `'indeterminate'`, and `recommended` repeat sampling.
+- The HPV result is needed for a cervical sample only unless `hpvResult === 'positive'`
+  is explicitly recorded.
 
 ## 4. Inputs and outputs
 
@@ -82,8 +99,8 @@ Required artefacts and their current status:
 | `xml` | generated |
 | `fhir` | generated |
 | `protobuf` | generated |
-| `openapi` | generated — not implemented |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
+| `openapi` | generated |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
 | `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 
