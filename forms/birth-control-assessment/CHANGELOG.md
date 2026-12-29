@@ -27,8 +27,9 @@ file only records changes scoped to the **Birth Control Assessment** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Recalculate BMI on import and grading. Keep missing measurements,
+  invalid dates and unanswered conditional questions from producing a
+  reassuring category. Preserve raised findings on incomplete assessments.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

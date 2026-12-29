@@ -1,5 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
-import { openQuestions } from './mec-rules';
+import { bodyMassIndex, isOver35, isSmoker, measurement, openQuestions } from './mec-rules';
 import { calculateAge } from './utils';
 
 /**
@@ -91,8 +91,8 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
 
   // ─── Severe hypertension (HIGH) ────────────────────────────
   if (
-    (data.cardiovascularRisk.systolicBP !== null && data.cardiovascularRisk.systolicBP >= 160) ||
-    (data.cardiovascularRisk.diastolicBP !== null && data.cardiovascularRisk.diastolicBP >= 100)
+    (measurement(data.cardiovascularRisk.systolicBP) ?? 0) >= 160 ||
+    (measurement(data.cardiovascularRisk.diastolicBP) ?? 0) >= 100
   ) {
     flags.push({
       id: 'FLAG-BP-001',
@@ -115,16 +115,14 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   // ─── Age >= 35 heavy smoker (HIGH) ─────────────────────────
   const age = calculateAge(data.demographics.dateOfBirth);
   if (
-    age !== null &&
-    age >= 35 &&
-    data.lifestyleAssessment.smoking === 'current' &&
-    data.lifestyleAssessment.cigarettesPerDay !== null &&
-    data.lifestyleAssessment.cigarettesPerDay >= 15
+    isOver35(data) === true &&
+    isSmoker(data) &&
+    (measurement(data.lifestyleAssessment.cigarettesPerDay) ?? 0) >= 15
   ) {
     flags.push({
       id: 'FLAG-SMOKE-001',
       category: 'Smoking',
-      message: `Age ${age}, heavy smoker (${data.lifestyleAssessment.cigarettesPerDay} cigs/day) - CHC CONTRAINDICATED`,
+      message: `Age ${age ?? '35 or over'}, heavy smoker (${data.lifestyleAssessment.cigarettesPerDay} cigs/day) - CHC CONTRAINDICATED`,
       priority: 'high'
     });
   }
@@ -132,8 +130,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   // ─── Breastfeeding < 6 weeks (HIGH) ────────────────────────
   if (
     data.contraceptivePreferences.breastfeeding === 'yes' &&
-    data.contraceptivePreferences.postpartumWeeks !== null &&
-    data.contraceptivePreferences.postpartumWeeks < 6
+    (measurement(data.contraceptivePreferences.postpartumWeeks) ?? 6) < 6
   ) {
     flags.push({
       id: 'FLAG-BF-001',
@@ -220,11 +217,12 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   }
 
   // ─── BMI >= 35 (MEDIUM) ────────────────────────────────────
-  if (data.demographics.bmi !== null && data.demographics.bmi >= 35) {
+  const bmi = bodyMassIndex(data);
+  if (bmi !== null && bmi >= 35) {
     flags.push({
       id: 'FLAG-BMI-001',
       category: 'BMI',
-      message: `BMI ${data.demographics.bmi} - CHC is UK MEC 3`,
+      message: `BMI ${bmi} - CHC is UK MEC 3`,
       priority: 'medium'
     });
   }

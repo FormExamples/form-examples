@@ -350,23 +350,27 @@ export const mecRows: Record<string, MECRow> = {
   }
 };
 
+export function measurement(value: unknown): number | null {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null;
+}
+
 /** Whether the patient smokes: either smoking question can say so. */
-function isSmoker(data: AssessmentData): boolean {
+export function isSmoker(data: AssessmentData): boolean {
   const lifestyle = data.lifestyleAssessment;
   return lifestyle.smoking === 'current' || lifestyle.ageOver35Smoker === 'yes';
 }
 
 /** Whether the patient is 35 or over, or null when nothing on the form says. */
-function isOver35(data: AssessmentData): boolean | null {
+export function isOver35(data: AssessmentData): boolean | null {
   const age = calculateAge(data.demographics.dateOfBirth);
   if (age !== null) return age >= 35;
   return data.lifestyleAssessment.ageOver35Smoker === 'yes' ? true : null;
 }
 
-/** BMI, from the recorded value or else from weight and height. */
-function bodyMassIndex(data: AssessmentData): number | null {
-  const { bmi, weight, height } = data.demographics;
-  return bmi ?? calculateBMI(weight, height);
+/** BMI is derived from the current measurements, including on import. */
+export function bodyMassIndex(data: AssessmentData): number | null {
+  const { weight, height } = data.demographics;
+  return calculateBMI(weight, height);
 }
 
 /** The UK MEC rows that the answers select. */
@@ -389,7 +393,7 @@ export function selectRows(data: AssessmentData): MECRow[] {
     else if (age >= 40) found.push(mecRows.age40);
   }
 
-  const weeks = preferences.postpartumWeeks;
+  const weeks = measurement(preferences.postpartumWeeks);
   if (weeks !== null) {
     if (preferences.breastfeeding === 'yes') {
       if (weeks < 6) found.push(mecRows.breastfeedingUnder6Weeks);
@@ -404,7 +408,7 @@ export function selectRows(data: AssessmentData): MECRow[] {
   const over35 = isOver35(data);
   if (isSmoker(data)) {
     if (over35 !== true) found.push(mecRows.smokerUnder35);
-    else if ((data.lifestyleAssessment.cigarettesPerDay ?? 0) >= 15) {
+    else if ((measurement(data.lifestyleAssessment.cigarettesPerDay) ?? 0) >= 15) {
       found.push(mecRows.heavySmoker35);
     } else found.push(mecRows.lightSmoker35);
   } else
@@ -417,8 +421,8 @@ export function selectRows(data: AssessmentData): MECRow[] {
   if (bmi !== null && bmi >= 35) found.push(mecRows.bmi35);
   else if (bmi !== null && bmi >= 30) found.push(mecRows.bmi30);
 
-  const systolic = cardio.systolicBP ?? 0;
-  const diastolic = cardio.diastolicBP ?? 0;
+  const systolic = measurement(cardio.systolicBP) ?? 0;
+  const diastolic = measurement(cardio.diastolicBP) ?? 0;
   if (systolic >= 160 || diastolic >= 100) found.push(mecRows.bloodPressure160);
   else if (systolic >= 140 || diastolic >= 90) found.push(mecRows.bloodPressure140);
   else if (cardio.hypertension === 'yes') found.push(mecRows.hypertensionControlled);
@@ -448,7 +452,7 @@ export function selectRows(data: AssessmentData): MECRow[] {
   } else add(medical.migraine === 'yes', mecRows.migraineWithoutAura);
 
   add(medical.breastCancer === 'current', mecRows.breastCancerCurrent);
-  add(medical.breastCancer.startsWith('past'), mecRows.breastCancerPast);
+  add(medical.breastCancer?.startsWith('past'), mecRows.breastCancerPast);
   add(medical.cervicalCancer === 'yes', mecRows.cervicalCancer);
   add(medical.liverDisease === 'active-hepatitis', mecRows.hepatitis);
   add(medical.liverDisease === 'cirrhosis', mecRows.cirrhosis);
@@ -483,14 +487,19 @@ function hasDiabetes(data: AssessmentData): boolean {
 
 /** UK MEC's cardiovascular risk factors: true, false, or null when unanswered. */
 function cardiovascularFactors(data: AssessmentData): (boolean | null)[] {
-  const yesNo = (answer: string) => (answer === '' ? null : answer === 'yes');
+  const yesNo = (answer: string) => (!answer?.trim() ? null : answer === 'yes');
   const cardio = data.cardiovascularRisk;
   const bmi = bodyMassIndex(data);
-  const raised = (cardio.systolicBP ?? 0) >= 140 || (cardio.diastolicBP ?? 0) >= 90;
+  const raised =
+    (measurement(cardio.systolicBP) ?? 0) >= 140 || (measurement(cardio.diastolicBP) ?? 0) >= 90;
   return [
-    isSmoker(data) || (data.lifestyleAssessment.smoking === '' ? null : false),
-    data.medicalHistory.diabetes === '' ? null : hasDiabetes(data),
-    raised || yesNo(cardio.hypertension),
+    isSmoker(data) || (!data.lifestyleAssessment.smoking?.trim() ? null : false),
+    !data.medicalHistory.diabetes?.trim() ? null : hasDiabetes(data),
+    raised ||
+      cardio.hypertension === 'yes' ||
+      (!measurement(cardio.systolicBP) || !measurement(cardio.diastolicBP)
+        ? null
+        : yesNo(cardio.hypertension)),
     bmi === null ? null : bmi >= 30,
     yesNo(cardio.hyperlipidaemia)
   ];
@@ -527,107 +536,112 @@ export function openQuestions(data: AssessmentData): OpenQuestion[] {
     factors.filter((f) => f !== false).length > 1 ? [mecRows.cardiovascularFactors] : [];
   ask(bodyMassIndex(data) === null, 'Weight and height', mecRows.bmi35, ...second);
 
-  ask(menstrual.cycleRegularity === '', 'Cycle regularity', mecRows.irregularBleeding);
-  ask(menstrual.flowHeaviness === '', 'Flow heaviness', mecRows.heavyBleeding);
+  ask(!menstrual.cycleRegularity?.trim(), 'Cycle regularity', mecRows.irregularBleeding);
+  ask(!menstrual.flowHeaviness?.trim(), 'Flow heaviness', mecRows.heavyBleeding);
   ask(
-    menstrual.intermenstrualBleeding === '',
+    !menstrual.intermenstrualBleeding?.trim(),
     'Bleeding between periods',
     mecRows.unexplainedBleeding
   );
   ask(
-    menstrual.postcoitalBleeding === '',
+    !menstrual.postcoitalBleeding?.trim(),
     'Bleeding after intercourse',
     mecRows.unexplainedBleeding
   );
-  ask(menstrual.dysmenorrhoea === '', 'Period pain', mecRows.dysmenorrhoea);
+  ask(!menstrual.dysmenorrhoea?.trim(), 'Period pain', mecRows.dysmenorrhoea);
 
-  ask(medical.migraine === '', 'Migraine', mecRows.migraineWithoutAura, mecRows.migraineAura);
+  ask(!medical.migraine?.trim(), 'Migraine', mecRows.migraineWithoutAura, mecRows.migraineAura);
   ask(
-    medical.migraine === 'yes' && medical.migraineWithAura === '',
+    medical.migraine === 'yes' && !medical.migraineWithAura?.trim(),
     'Migraine aura',
     mecRows.migraineAura
   );
-  ask(medical.breastCancer === '', 'Breast cancer', mecRows.breastCancerCurrent);
-  ask(medical.cervicalCancer === '', 'Cervical cancer', mecRows.cervicalCancer);
-  ask(medical.liverDisease === '', 'Liver disease', mecRows.cirrhosis);
-  ask(medical.gallbladderDisease === '', 'Gallbladder disease', mecRows.gallbladder);
-  ask(medical.inflammatoryBowelDisease === '', 'Inflammatory bowel disease', mecRows.bowelDisease);
-  ask(medical.sle === '', 'Systemic lupus erythematosus', mecRows.lupusAntibodies);
+  ask(!medical.breastCancer?.trim(), 'Breast cancer', mecRows.breastCancerCurrent);
+  ask(!medical.cervicalCancer?.trim(), 'Cervical cancer', mecRows.cervicalCancer);
+  ask(!medical.liverDisease?.trim(), 'Liver disease', mecRows.cirrhosis);
+  ask(!medical.gallbladderDisease?.trim(), 'Gallbladder disease', mecRows.gallbladder);
   ask(
-    medical.sle === 'yes' && medical.sleAntiphospholipid === '',
+    !medical.inflammatoryBowelDisease?.trim(),
+    'Inflammatory bowel disease',
+    mecRows.bowelDisease
+  );
+  ask(!medical.sle?.trim(), 'Systemic lupus erythematosus', mecRows.lupusAntibodies);
+  ask(
+    medical.sle === 'yes' && !medical.sleAntiphospholipid?.trim(),
     'Antiphospholipid antibodies',
     mecRows.lupusAntibodies
   );
-  ask(medical.diabetes === '', 'Diabetes', mecRows.diabetesVascular, ...second);
+  ask(!medical.diabetes?.trim(), 'Diabetes', mecRows.diabetesVascular, ...second);
   ask(
-    hasDiabetes(data) && medical.diabetesComplications === '',
+    hasDiabetes(data) && !medical.diabetesComplications?.trim(),
     'Diabetes complications',
     mecRows.diabetesVascular
   );
-  ask(medical.sti === '', 'Sexually transmitted infection', mecRows.sti);
+  ask(!medical.sti?.trim(), 'Sexually transmitted infection', mecRows.sti);
 
-  ask(cardio.hypertension === '', 'Hypertension', mecRows.hypertensionControlled, ...second);
+  ask(!cardio.hypertension?.trim(), 'Hypertension', mecRows.hypertensionControlled, ...second);
   ask(
-    cardio.systolicBP === null || cardio.diastolicBP === null,
+    !measurement(cardio.systolicBP) || !measurement(cardio.diastolicBP),
     'Blood pressure',
     mecRows.bloodPressure160,
     ...second
   );
   ask(
-    cardio.ischaemicHeartDisease === '',
+    !cardio.ischaemicHeartDisease?.trim(),
     'Ischaemic heart disease',
     mecRows.ischaemicHeartDisease
   );
-  ask(cardio.strokeHistory === '', 'Stroke or TIA', mecRows.stroke);
-  ask(cardio.valvularHeartDisease === '', 'Valvular heart disease', mecRows.valvularComplicated);
+  ask(!cardio.strokeHistory?.trim(), 'Stroke or TIA', mecRows.stroke);
+  ask(!cardio.valvularHeartDisease?.trim(), 'Valvular heart disease', mecRows.valvularComplicated);
   ask(
-    cardio.valvularHeartDisease === 'yes' && cardio.valvularComplications === '',
+    cardio.valvularHeartDisease === 'yes' && !cardio.valvularComplications?.trim(),
     'Valvular disease complications',
     mecRows.valvularComplicated
   );
-  ask(cardio.hyperlipidaemia === '', 'High cholesterol', mecRows.lipids, ...second);
+  ask(!cardio.hyperlipidaemia?.trim(), 'High cholesterol', mecRows.lipids, ...second);
   ask(
-    cardio.familyHistoryVTE === '',
+    !cardio.familyHistoryVTE?.trim(),
     'Family history of venous thromboembolism',
     mecRows.familyThromboembolism
   );
 
   ask(
-    clots.previousDVT === '' && clots.previousPE !== 'yes',
+    !clots.previousDVT?.trim() && clots.previousPE !== 'yes',
     'Previous deep vein thrombosis',
     mecRows.thromboembolism
   );
   ask(
-    clots.previousPE === '' && clots.previousDVT !== 'yes',
+    !clots.previousPE?.trim() && clots.previousDVT !== 'yes',
     'Previous pulmonary embolism',
     mecRows.thromboembolism
   );
-  ask(clots.knownThrombophilia === '', 'Thrombophilia', mecRows.thrombophilia);
+  ask(!clots.knownThrombophilia?.trim(), 'Thrombophilia', mecRows.thrombophilia);
   ask(
-    clots.immobilityRisk === '',
+    !clots.immobilityRisk?.trim(),
     'Prolonged immobility',
     clots.recentMajorSurgery === 'no' ? mecRows.immobility : mecRows.surgeryImmobile
   );
   ask(
-    clots.recentMajorSurgery === '',
+    !clots.recentMajorSurgery?.trim(),
     'Recent major surgery',
     clots.immobilityRisk === 'no' ? mecRows.surgery : mecRows.surgeryImmobile
   );
 
-  ask(lifestyle.smoking === '' && !smoker, 'Smoking', mecRows.heavySmoker35, ...second);
+  ask(!lifestyle.smoking?.trim() && !smoker, 'Smoking', mecRows.heavySmoker35, ...second);
   ask(
-    smoker && isOver35(data) !== false && lifestyle.cigarettesPerDay === null,
+    smoker && isOver35(data) !== false && measurement(lifestyle.cigarettesPerDay) === null,
     'Cigarettes per day',
     mecRows.heavySmoker35
   );
 
-  const weeks = preferences.postpartumWeeks;
+  const weeks = measurement(preferences.postpartumWeeks);
   ask(
-    preferences.breastfeeding === '' && (weeks === null || weeks < 26),
+    !preferences.breastfeeding?.trim() && (weeks === null || weeks < 26),
     'Breastfeeding',
     weeks !== null && weeks >= 6
       ? mecRows.breastfeedingUnder6Months
-      : mecRows.breastfeedingUnder6Weeks
+      : mecRows.breastfeedingUnder6Weeks,
+    ...(weeks === null ? [mecRows.postpartumIntrauterine] : [])
   );
   ask(
     preferences.breastfeeding === 'yes' && weeks === null,

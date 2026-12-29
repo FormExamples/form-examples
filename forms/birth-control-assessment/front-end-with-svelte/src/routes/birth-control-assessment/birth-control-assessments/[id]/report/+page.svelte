@@ -9,6 +9,7 @@
     mecCategoryLabel,
     methodDisplayName,
     bmiCategory,
+    calculateBMI,
     calculateAge
   } from '#lib/engine/utils.js';
   import Badge from '#lib/components/ui/Badge.svelte';
@@ -17,6 +18,7 @@
   const id = $derived(page.params.id ?? 'new');
   const data = $derived(assessment.data);
   const result = $derived(assessment.result);
+  const bmi = $derived(calculateBMI(data.demographics.weight, data.demographics.height));
 
   $effect(() => {
     if (!assessment.result) {
@@ -182,8 +184,8 @@
         </div>
         <div>
           <span class="font-medium text-base-content/70">BMI:</span>
-          {data.demographics.bmi ?? 'N/A'}
-          {#if data.demographics.bmi}({bmiCategory(data.demographics.bmi)}){/if}
+          {bmi ?? 'N/A'}
+          {#if bmi}({bmiCategory(bmi)}){/if}
         </div>
       </div>
     </div>

@@ -53,6 +53,15 @@ Rules that follow from this form's questions:
   "Incomplete"; UK MEC 2 or 3 shows as "At least MEC n"; UK MEC 4 is final.
 - The overall risk follows the same rule and is `''` when withheld.
 - `FLAG-INCOMPLETE-001` lists the unanswered questions. Safety flags do not wait for them.
+- Weight and height are the inputs to BMI. The stored BMI is a derived value,
+  never a substitute for either measurement. Recalculate it for grading,
+  flags and display. Reject non-finite or non-positive measurements.
+- A date of birth must be a real calendar date no later than today. Null,
+  omitted and whitespace-only imported answers leave their questions open.
+  Keep the existing exceptions for conditional questions. An affirmative
+  age-and-smoking response can establish smoking even without a birth date.
+- An unanswered breastfeeding question with no postpartum interval leaves
+  both the breastfeeding and early postpartum intrauterine rows possible.
 - A blank "weeks since giving birth" means no birth in the last 6 months, unless the patient
   is breastfeeding.
 

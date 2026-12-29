@@ -204,7 +204,7 @@ describe('UKMEC 2016 (amended 2019) summary table', () => {
       (d) => (d.medicalHistory.gallbladderDisease = 'yes'),
       [1, 2, 2, 2, 2, 3]
     ],
-    ['BMI 31', (d) => (d.demographics.bmi = 31), [1, 1, 1, 1, 1, 2]]
+    ['BMI 31', (d) => (d.demographics.weight = 84.4), [1, 1, 1, 1, 1, 2]]
   ])('%s', (_name, answer, expected) => {
     const data = createHealthyPatient();
     data.medicalHistory.migraineWithAura = 'no';
@@ -238,7 +238,7 @@ describe('Incomplete answers', () => {
 
   it('shows a higher category as the least it can be', () => {
     const data = createHealthyPatient();
-    data.demographics.bmi = 37;
+    data.demographics.weight = 100.7;
     data.cardiovascularRisk.strokeHistory = '';
     const result = calculateMECGrade(data);
     expect(result.methodMEC.coc).toBe(3);
@@ -330,7 +330,7 @@ describe('UK MEC Grading Engine', () => {
 
   it('returns MEC 3 for COC with BMI >= 35', () => {
     const data = createHealthyPatient();
-    data.demographics.bmi = 37;
+    data.demographics.weight = 100.7;
 
     const result = calculateMECGrade(data);
     expect(result.methodMEC.coc).toBe(3);

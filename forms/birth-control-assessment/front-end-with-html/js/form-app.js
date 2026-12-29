@@ -100,6 +100,7 @@ window.__FORM_STATE__ = {
   getState: () => state,
   setState: (raw) => {
     state = mergeIntoDefaults(raw);
+    recomputeDerived();
     saveState(state);
     renderErrorSummary([]);
     renderForm();

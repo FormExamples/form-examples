@@ -18,6 +18,14 @@ Contraceptive suitability evaluation using UK Medical Eligibility Criteria (UK M
 - **Overall risk**: this form's own summary word for the highest category of any
   method (1 low, 2 moderate, 3 high, 4 critical). It is not part of UK MEC
 
+### Missing answers
+
+The engine recalculates BMI from the current height and weight, including
+when restoring a draft. A saved BMI cannot fill in a missing measurement.
+An invalid birth date leaves age unknown. If an unanswered question could
+raise a method's category, the report withholds category 1 and labels
+categories 2 and 3 as provisional. See the [grading rules](spec/index.md).
+
 ## Steps
 
 | #   | Step                       |

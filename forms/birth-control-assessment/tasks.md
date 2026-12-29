@@ -2,6 +2,9 @@
 
 ## Completed
 
+- [x] Check 32 single omissions, imported BMI, partial pressure readings
+  and conditional smoking and postpartum questions on both engines.
+
 - [x] Implement patient form frontend (10 steps)
 - [x] Implement UK MEC scoring engine
 - [x] Implement flagged issues detection
