@@ -11,7 +11,7 @@ What it changes in a crate:
 crates (no Diesel, sessions, http-client or Keycloak/PASETO guards). 0.19 moves the job
 queues' times from chrono to jiff; no crate here passes a time to the queue (`run_at`,
 `first_at`, `JobInfo`), and axa's own sqlx no longer enables the `chrono` feature, which
-no crate needs now that the models use jiff-sqlx. Rust 1.98 is the minimum, which is the
+no crate needs now that the models use jiff-sqlx. Rust 1.99 is the minimum, which is the
 fleet's MSRV already.
 
 The versions were hours old when the fleet moved, inside the minimum publish age; the lock
