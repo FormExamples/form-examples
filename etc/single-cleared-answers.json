@@ -400,5 +400,45 @@
       "flag": "FLAG-INCOMPLETE-001",
       "required": {"demographics": ["weight", "height"]}
     }
+  ],
+  "cardiology-response": [
+    {
+      "persona": "final-no-abnormality",
+      "before": {"responseClassification": "no-abnormality", "severity": "none", "severityCategory": "no-abnormality", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"responseClassification": "", "severity": "", "severityCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-RESPONSE-001",
+      "required": {"assessment": ["clinicalSummary", "examinationFindings"]}
+    },
+    {
+      "persona": "non-cardiac-category-only",
+      "set": {"diagnosis": {"diagnosisNarrative": ""}},
+      "before": {"responseClassification": "no-abnormality", "severity": "none", "severityCategory": "no-abnormality", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"responseClassification": "", "severity": "", "severityCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-RESPONSE-001",
+      "required": {"diagnosis": ["primaryDiagnosisCategory"]}
+    },
+    {
+      "persona": "final-no-abnormality",
+      "before": {"responseClassification": "no-abnormality", "severity": "none", "severityCategory": "no-abnormality", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"responseClassification": "no-abnormality", "severity": "none", "severityCategory": "no-abnormality", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-RESPONSE-001",
+      "required": {"management": ["managementPlan", "recommendedFollowUp"]}
+    }
+  ],
+  "cervical-screening": [
+    {
+      "persona": "hpv-negative-routine-recall",
+      "before": {"resultClass": "hpv-negative", "managementAction": "routine-recall", "status": "complete"},
+      "after": {"resultClass": "pending", "managementAction": "awaiting-result", "status": "incomplete"},
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "identification": ["age"],
+        "eligibility": ["previouslyCeased"],
+        "consent": ["consentGiven"],
+        "symptoms": ["symptomatic"],
+        "adequacy": ["sampleAdequacy"],
+        "hpv": ["hpvResult"]
+      }
+    }
   ]
 }

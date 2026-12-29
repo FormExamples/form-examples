@@ -5,6 +5,64 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['cardiology-response', 'cervical-screening']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const cardiac = slug === 'cardiology-response';
+      const name = cardiac ? 'final-no-abnormality' : 'hpv-negative-routine-recall';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      if (!cardiac) {
+        state.context.sampleTakerName = 'Test clinician';
+        state.identification.patientIdentifier = 'TEST-1';
+      }
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      await submit.click();
+      if (cardiac) {
+        await expect(report.locator('.rec-no-action')).toBeVisible();
+        await page.fill('#management-managementPlan', '');
+        await submit.click();
+        await expect(report.locator('.classification-no-abnormality')).toBeVisible();
+        await expect(report.locator('.recommended-action')).toContainText('Incomplete');
+        await page.selectOption('#diagnosis-primaryDiagnosisCategory', 'other');
+        await submit.click();
+        await expect(report.locator('.classification-inconclusive')).toBeVisible();
+        await expect(report.locator('.rec-further-investigation')).toBeVisible();
+      } else {
+        const action = report.locator('.readout-value').first();
+        await expect(action).toHaveText('Routine recall');
+        await page.check('#symptoms-symptomatic-yes');
+        await submit.click();
+        await expect(report).toContainText('separate assessment of symptoms');
+        await expect(report).not.toContainText('Routine recall');
+        await page.check('#symptoms-symptomatic-no');
+        await page.selectOption('#hpv-hpvResult', 'positive');
+        const cytology = page.locator('#cytology-cytologyGrade');
+        await cytology.selectOption('high-grade');
+        await submit.click();
+        await expect(report).toContainText('Urgent colposcopy referral');
+        await page.selectOption('#hpv-hpvResult', 'negative');
+        await expect(cytology).toBeVisible();
+        await submit.click();
+        await expect(report).toContainText('Conflicting screening record');
+        await expect(report).not.toContainText('Routine recall');
+        await cytology.selectOption('not-performed');
+        await submit.click();
+        await expect(action).toHaveText('Routine recall');
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['cardiac-stress-test-result', 'cardiology-assessment']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {

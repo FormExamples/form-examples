@@ -189,8 +189,11 @@ history review also identified regressions in the changes from 23–24 December.
 - [x] B10. Check seven stress test omissions and 35 cardiology omissions.
   Cover haemodynamic alternatives, conflicting outcomes, imported BMI and
   MET estimates, incomplete history and conditional test results.
-- [ ] B10. Review the other 52 candidates from the [single-answer audit](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result).
-  Start with `cardiology-response` and `cervical-screening`.
+- [x] B10. Check five cardiology response omissions and six cervical
+  screening omissions. Verify missing discharge advice and conflicting
+  cytology after editing a saved record.
+- [ ] B10. Review the other 50 candidates from the [single-answer audit](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result).
+  Start with `coagulation-test-result` and `colonoscopy-test-request`.
   Add required fields to `etc/single-cleared-answers.json` per
   [the incomplete assessment spec](spec/incomplete-assessment/index.md).
   Keep any future exceptions in a shrink-only list with reasons.
@@ -214,8 +217,10 @@ history review also identified regressions in the changes from 23–24 December.
   in both blood test engines.
 - [x] B14. Reach 99.7% in both stress test and cardiology assessment
   engines on each stack.
+- [x] B14. Reach 99.7% in both cardiology response engines and 100% in
+  both cervical screening engines.
 - [ ] B14. Raise scoring-engine line coverage towards 99% on both stacks
-  for the remaining 317 forms. See S3 for the first five improvements.
+  for the remaining 315 forms. See S3 for the first five improvements.
 - [ ] B15. Maintainer settings: protect `main` and enable secret scanning and
   push protection (see A5), and restore DNS/TLS connectivity for
   `https://formexamples.com` (see A20).

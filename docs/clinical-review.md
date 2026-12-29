@@ -42,7 +42,10 @@ record the decision in that form's spec.
 - **Heart failure and cardiology forms** use example risk rules. Review
   [cardiology](../forms/cardiology-assessment/spec/index.md) handling of
   conflicting heart attack history, exercise tolerance and positive
-  diagnostic findings when the procedure answer is missing.
+  diagnostic findings when the procedure answer is missing. Confirm which
+  [cardiology response](../forms/cardiology-response/spec/index.md) advice
+  should remain visible with missing management or follow-up and whether
+  the example LVEF thresholds apply to the intended population.
 - **`cardiac-stress-test-result`**: a positive test with no recorded finding is graded by its Duke score, by the form's own rule: low risk is minor (cardiology follow-up within 6 weeks), and intermediate risk is moderate (further imaging within 2 weeks). Are these right? A negative test with an intermediate-risk Duke score can still be graded normal. Review the [example treadmill rule](../forms/cardiac-stress-test-result/spec/index.md) for a negative test below 85% of predicted maximum heart rate, including how to account for medication and effort.
 - **Cardiology request**: palpitations alone raise nothing.
 
@@ -111,7 +114,12 @@ record the decision in that form's spec.
 - **Test-result forms**: check the list of items each needs before it can say "normal" (each `spec/index.md` §3).
 - **Endoscopy request**: the point cut-offs are not validated.
 - **Nuclear medicine**: eGFR is asked for on every scan. No source was found for that.
-- **Cervical screening**: England has moved to 5-yearly recall. One form still flags overdue at 3 years.
+- **Cervical screening** needs review of incomplete and conflicting results,
+  particularly a positive result outside routine eligibility. The
+  [initial-screen example](../forms/cervical-screening/spec/index.md) reads
+  the recorded interval. Check surveillance and prior inadequate samples
+  against the [NHS England pathway](https://www.gov.uk/government/publications/cervical-screening-care-pathway/cervical-screening-care-pathway).
+  Check other forms for fixed three-year overdue warnings.
 - **Diabetic eye screening**: R2 goes to 6-month surveillance here. The NHS refers it.
 - **Mast cell activation**: the symptom total is the form's own. The multi-system flag fires at 3 systems; the consensus criterion is 2 or more.
 - **Hearing aid**: the action table said to follow NICE NG98 was not checked at source.

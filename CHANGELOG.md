@@ -18,6 +18,9 @@ for them.
 
 ### Fixed
 
+- Withhold routine cardiology discharge advice until management and
+  follow-up are recorded. Withhold cervical screening recall on incomplete,
+  symptomatic or conflicting records and keep saved cytology editable.
 - Recalculate cardiology BMI and MET estimates from current answers and
   preserve raised findings on incomplete assessments. Check stress test
   details, submaximal exercise and conflicting conclusions before reporting
@@ -63,7 +66,7 @@ for them.
 
 ### Added
 
-- Check 317 individual missing answers in eighteen forms on both stacks and
+- Check 328 individual missing answers in twenty forms on both stacks and
   include Node command headers in the generated tool reference.
 - Check report invalidation in the HTML browser suite and assert flag IDs
   and priorities in both engines for five assessments.

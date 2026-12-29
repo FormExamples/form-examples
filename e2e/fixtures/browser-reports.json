@@ -1312,9 +1312,9 @@
       "oracle": "sVXVZjYUBpvY1oBAv7WRuZVYFDXABjjp4ylMZZFRfXg"
     },
     "management-plan-missing": {
-      "summary": "Cardiology Response Interpretation Report Generated 9/3/2026, 12:00:00 PM · Patient: Alan Whitfield · Consultation: Clinic review · Diagnosis: Non-cardiac No ac",
-      "report": "dWIvqFlu2yP6rusqCdmTkBAuMxvUOOPowE-wQMWnaCM",
-      "oracle": "pcAsp_ePhcLMSXR4f1MIsZ0BP1TYUx572Q643Ipdh1o"
+      "summary": "Cardiology Response Interpretation Report Generated 9/3/2026, 12:00:00 PM · Patient: Alan Whitfield · Consultation: Clinic review · Diagnosis: Non-cardiac Incom",
+      "report": "cYKlhPee1zo0JtrR5uHB5iqmv5wBNulSacCp9euoLaU",
+      "oracle": "xHcwnxD7ol3RQCkB4CglTCNbLiLia-6iSfnJLRbCuhQ"
     },
     "clinical-summary-missing": {
       "summary": "Cardiology Response Interpretation Report Generated 9/3/2026, 12:00:00 PM · Patient: Alan Whitfield · Consultation: Clinic review · Diagnosis: Non-cardiac No ac",
@@ -1353,8 +1353,8 @@
     },
     "other-diagnosis-inconclusive": {
       "summary": "Cardiology Response Interpretation Report Generated 9/3/2026, 12:00:00 PM · Patient: Alan Whitfield · Consultation: Clinic review · Diagnosis: Other Further inv",
-      "report": "2135X2dmrETeaFe8aYci9qOXezKJbYLjiUV4GnQCSMY",
-      "oracle": "_USH6uiulY-W7oEb_XtZ78E8PVyxKgSam3w3pD3K2kI"
+      "report": "GxdfFKnre2bERTBqAsJ8VmGI7_QYWONHabC5PH4Y114",
+      "oracle": "m6Aowc1sDU-HqaEBAIkzNMAf9vfu8DcnUXLEW-RQu3I"
     }
   },
   "cardiopulmonary-resuscitation-training": {
@@ -1454,12 +1454,12 @@
   "cervical-screening": {
     "hpv-negative-routine-recall": {
       "summary": "Cervical Screening Result Patient: E2E test value · Generated 9/3/2026, 12:00:00 PM RESULT CLASSIFICATION HPV negative Complete Management outcome Routine recal",
-      "report": "84HX7WyEZrJQGeJbPXrgAjbpLHs8IHiOaq7nEf_3Q0Q",
-      "oracle": "pr59NasCJtiXz3TITyp88QV6Fu5VBP6clh0E7_bQlvA"
+      "report": "YH7JlY0-vhRUznTSQzTHV9z3wBz9RRIPLTze_oC0nXo",
+      "oracle": "r9k2P6xeyRmCM2lhrETNE90pERgUVYU3LTeh31ji4tw"
     },
     "hpv-positive-cytology-normal-early-repeat": {
       "summary": "Cervical Screening Result Patient: E2E test value · Generated 9/3/2026, 12:00:00 PM RESULT CLASSIFICATION HPV positive, cytology normal Complete Management outc",
-      "report": "mziaeuIO4YoLNWI4s9ySkL2n243-WUpsgOWL6i50qWU",
+      "report": "uFeqcIpv4nCH-7k24GOPMCqAhuEc3exNGJB0QS1393Y",
       "oracle": "o0gqC5XCyAWvK13iu9FYlbjLGBvtZDeaXRrjQtEZxMc"
     },
     "hpv-positive-high-grade-urgent-colposcopy": {
