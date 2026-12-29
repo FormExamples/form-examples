@@ -312,9 +312,10 @@ function emptyAssessment() {
 
 /** Calculate BMI from weight (kg) and height (cm). Returns null if invalid. */
 function calculateBMI(weightKg, heightCm) {
-  if (!weightKg || !heightCm || weightKg <= 0 || heightCm <= 0) return null;
+  if (!weightKg || !heightCm || !Number.isFinite(weightKg) || !Number.isFinite(heightCm) || weightKg <= 0 || heightCm <= 0) return null;
   const heightM = heightCm / 100;
-  return Math.round((weightKg / (heightM * heightM)) * 10) / 10;
+  const bmi = Math.round((weightKg / (heightM * heightM)) * 10) / 10;
+  return Number.isFinite(bmi) && bmi > 0 ? bmi : null;
 }
 
 /** Get BMI category label. */
@@ -330,16 +331,12 @@ function bmiCategory(bmi) {
 
 /** Calculate age from date of birth string. */
 function calculateAge(dob) {
-  if (!dob) return null;
+  if (typeof dob !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dob)) return null;
   const birth = new Date(dob);
-  if (isNaN(birth.getTime())) return null;
-  const today = new Date();
-  let age = today.getFullYear() - birth.getFullYear();
-  const m = today.getMonth() - birth.getMonth();
-  if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
-    age--;
-  }
-  return age;
+  const today = new Date().toISOString().slice(0, 10);
+  if (isNaN(birth.getTime()) || birth.toISOString().slice(0, 10) !== dob || dob > today) return null;
+  const years = Number(today.slice(0, 4)) - birth.getUTCFullYear();
+  return years - (today.slice(5) < dob.slice(5) ? 1 : 0);
 }
 
 /** Estimate METs from exercise-tolerance category. */

@@ -1,4 +1,4 @@
-import { calculateAge } from './types.js';
+import { calculateAge, calculateBMI, estimateMETs } from './types.js';
 
 // Declarative cardiology grading rules.
 //
@@ -19,10 +19,27 @@ import { calculateAge } from './types.js';
  * @property {(d: AssessmentData) => boolean} evaluate
  */
 
+function validWeeks(value) {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 26;
+}
+
+function validLVEF(value) {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 5 && value <= 80;
+}
+
+function currentBMI(d) {
+  return calculateBMI(d.demographics.weight, d.demographics.height);
+}
+
+function hasPoorCapacity(d) {
+  const mets = estimateMETs(d.socialFunctional.exerciseTolerance);
+  return mets !== null && mets < 4;
+}
+
 /** @param {AssessmentData} d */
 const infarctInLast12Weeks = (d) =>
   d.cardiacHistory.recentMI === 'yes' &&
-  d.cardiacHistory.recentMIWeeks !== null &&
+  validWeeks(d.cardiacHistory.recentMIWeeks) &&
   d.cardiacHistory.recentMIWeeks < 12;
 
 /** @type {CardioRule[]} */
@@ -140,7 +157,7 @@ const cardioRules = [
     description: 'Previous myocardial infarction',
     grade: 2,
     evaluate: (d) =>
-      d.cardiacHistory.previousMI === 'yes' && !infarctInLast12Weeks(d)
+      (d.cardiacHistory.previousMI === 'yes' || d.cardiacHistory.recentMI === 'yes') && !infarctInLast12Weeks(d)
   },
   {
     id: 'CH-002',
@@ -274,7 +291,7 @@ const cardioRules = [
     grade: 2,
     evaluate: (d) =>
       d.riskFactors.obesity === 'yes' ||
-      (d.demographics.bmi !== null && d.demographics.bmi >= 30)
+      (currentBMI(d) ?? 0) >= 30
   },
 
   // ─── DIAGNOSTIC RESULTS ─────────────────────────────────────
@@ -291,8 +308,8 @@ const cardioRules = [
     description: 'Reduced LVEF (<40%)',
     grade: 3,
     evaluate: (d) =>
-      d.diagnosticResults.echoPerformed === 'yes' &&
-      d.diagnosticResults.echoLVEF !== null &&
+      d.diagnosticResults.echoPerformed !== 'no' &&
+      validLVEF(d.diagnosticResults.echoLVEF) &&
       d.diagnosticResults.echoLVEF < 40
   },
   {
@@ -301,8 +318,8 @@ const cardioRules = [
     description: 'Severely reduced LVEF (<25%)',
     grade: 4,
     evaluate: (d) =>
-      d.diagnosticResults.echoPerformed === 'yes' &&
-      d.diagnosticResults.echoLVEF !== null &&
+      d.diagnosticResults.echoPerformed !== 'no' &&
+      validLVEF(d.diagnosticResults.echoLVEF) &&
       d.diagnosticResults.echoLVEF < 25
   },
   {
@@ -311,7 +328,7 @@ const cardioRules = [
     description: 'Abnormal stress test',
     grade: 3,
     evaluate: (d) =>
-      d.diagnosticResults.stressTestPerformed === 'yes' &&
+      d.diagnosticResults.stressTestPerformed !== 'no' &&
       d.diagnosticResults.stressTestResult === 'abnormal'
   },
 
@@ -322,8 +339,7 @@ const cardioRules = [
     description: 'Poor functional capacity (<4 METs)',
     grade: 3,
     evaluate: (d) =>
-      d.socialFunctional.estimatedMETs !== null &&
-      d.socialFunctional.estimatedMETs < 4
+      hasPoorCapacity(d)
   },
 
   // ─── DEMOGRAPHICS ───────────────────────────────────────────
@@ -383,43 +399,44 @@ function missingInputs(data) {
   /** @type {[string, boolean][]} */
   const items = [
     ['date of birth', calculateAge(d.demographics.dateOfBirth) === null],
-    ['chest pain', angina.chestPain === ''],
-    ['CCS class', chestPain && angina.ccsClass === ''],
-    ['angina frequency', chestPain && angina.anginaFrequency === ''],
-    ['angina duration', chestPain && angina.anginaDuration === ''],
-    ['unstable angina', chestPain && angina.unstableAngina === ''],
-    ['breathlessness', failure.dyspnoea === ''],
-    ['orthopnoea', failure.orthopnoea === ''],
-    ['paroxysmal nocturnal dyspnoea', failure.pnd === ''],
-    ['peripheral oedema', failure.peripheralOedema === ''],
-    ['NYHA class', heartFailure && failure.nyhaClass === ''],
-    ['previous heart attack', history.previousMI === ''],
-    ['recent heart attack', history.previousMI === 'yes' && history.recentMI === ''],
-    ['weeks since heart attack', history.recentMI === 'yes' && history.recentMIWeeks === null],
-    ['PCI', history.pci === ''],
-    ['CABG', history.cabg === ''],
-    ['valvular disease', history.valvularDisease === ''],
-    ['cardiomyopathy', history.cardiomyopathy === ''],
-    ['pericarditis', history.pericarditis === ''],
-    ['atrial fibrillation', rhythm.atrialFibrillation === ''],
-    ['atrial fibrillation type', rhythm.atrialFibrillation === 'yes' && rhythm.afType === ''],
-    ['other arrhythmia', rhythm.otherArrhythmia === ''],
-    ['pacemaker or ICD', rhythm.pacemaker === ''],
-    ['syncope', rhythm.syncope === ''],
-    ['hypertension', risk.hypertension === ''],
-    ['hypertension control', risk.hypertension === 'yes' && risk.hypertensionControlled === ''],
-    ['diabetes', risk.diabetes === ''],
-    ['obesity', risk.obesity === '' && d.demographics.bmi === null],
-    ['ECG result', tests.ecgNormal === ''],
-    ['echocardiogram', tests.echoPerformed === ''],
-    ['LVEF', tests.echoPerformed === 'yes' && tests.echoLVEF === null],
-    ['stress test', tests.stressTestPerformed === ''],
-    ['stress test result', tests.stressTestPerformed === 'yes' && tests.stressTestResult === ''],
-    ['exercise tolerance', social.estimatedMETs === null],
-    ['smoking', social.smoking === ''],
-    ['alcohol', social.alcohol === '']
+    ['chest pain', !['yes', 'no'].includes(angina.chestPain)],
+    ['CCS class', chestPain && !['1', '2', '3', '4'].includes(angina.ccsClass)],
+    ['angina frequency', chestPain && !['daily', 'weekly', 'monthly', 'rarely'].includes(angina.anginaFrequency)],
+    ['angina duration', chestPain && !['less-5-min', '5-20-min', 'greater-20-min'].includes(angina.anginaDuration)],
+    ['unstable angina', chestPain && !['yes', 'no'].includes(angina.unstableAngina)],
+    ['breathlessness', !['yes', 'no'].includes(failure.dyspnoea)],
+    ['orthopnoea', !['yes', 'no'].includes(failure.orthopnoea)],
+    ['paroxysmal nocturnal dyspnoea', !['yes', 'no'].includes(failure.pnd)],
+    ['peripheral oedema', !['yes', 'no'].includes(failure.peripheralOedema)],
+    ['NYHA class', heartFailure && !['1', '2', '3', '4'].includes(failure.nyhaClass)],
+    ['previous heart attack', !['yes', 'no'].includes(history.previousMI)],
+    ['conflicting heart attack history', history.previousMI === 'no' && history.recentMI === 'yes'],
+    ['recent heart attack', history.previousMI === 'yes' && !['yes', 'no'].includes(history.recentMI)],
+    ['weeks since heart attack', history.recentMI === 'yes' && !validWeeks(history.recentMIWeeks)],
+    ['PCI', !['yes', 'no'].includes(history.pci)],
+    ['CABG', !['yes', 'no'].includes(history.cabg)],
+    ['valvular disease', !['yes', 'no'].includes(history.valvularDisease)],
+    ['cardiomyopathy', !['yes', 'no'].includes(history.cardiomyopathy)],
+    ['pericarditis', !['yes', 'no'].includes(history.pericarditis)],
+    ['atrial fibrillation', !['yes', 'no'].includes(rhythm.atrialFibrillation)],
+    ['atrial fibrillation type', rhythm.atrialFibrillation === 'yes' && !['paroxysmal', 'persistent', 'permanent'].includes(rhythm.afType)],
+    ['other arrhythmia', !['yes', 'no'].includes(rhythm.otherArrhythmia)],
+    ['pacemaker or ICD', !['yes', 'no'].includes(rhythm.pacemaker)],
+    ['syncope', !['yes', 'no'].includes(rhythm.syncope)],
+    ['hypertension', !['yes', 'no'].includes(risk.hypertension)],
+    ['hypertension control', risk.hypertension === 'yes' && !['yes', 'no'].includes(risk.hypertensionControlled)],
+    ['diabetes', !['yes', 'no'].includes(risk.diabetes)],
+    ['obesity', !['yes', 'no'].includes(risk.obesity) && currentBMI(d) === null],
+    ['ECG result', !['yes', 'no'].includes(tests.ecgNormal)],
+    ['echocardiogram', !['yes', 'no'].includes(tests.echoPerformed)],
+    ['LVEF', tests.echoPerformed === 'yes' && !validLVEF(tests.echoLVEF)],
+    ['stress test', !['yes', 'no'].includes(tests.stressTestPerformed)],
+    ['stress test result', tests.stressTestPerformed === 'yes' && !['normal', 'abnormal', 'inconclusive'].includes(tests.stressTestResult)],
+    ['exercise tolerance', estimateMETs(social.exerciseTolerance) === null],
+    ['smoking', !['current', 'ex', 'never'].includes(social.smoking)],
+    ['alcohol', !['none', 'occasional', 'moderate', 'heavy'].includes(social.alcohol)]
   ];
   return items.filter(([, missing]) => missing).map(([name]) => name);
 }
 
-export { cardioRules, missingInputs };
+export { validLVEF, validWeeks, cardioRules, missingInputs };

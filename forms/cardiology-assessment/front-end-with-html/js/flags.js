@@ -1,4 +1,5 @@
-import { missingInputs } from './rules.js';
+import { estimateMETs } from './types.js';
+import { missingInputs, validLVEF, validWeeks } from './rules.js';
 
 // Flagged-issue detection. Independent of CCS/NYHA classification (which the
 // grader produces), this module raises clinician-facing safety flags for
@@ -25,7 +26,7 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-MI-001',
       category: 'Cardiac',
-      message: `Recent MI (${data.cardiacHistory.recentMIWeeks ?? '?'} weeks ago) - HIGH RISK`,
+      message: `Recent MI (${validWeeks(data.cardiacHistory.recentMIWeeks) ? data.cardiacHistory.recentMIWeeks : '?'} weeks ago) - HIGH RISK`,
       priority: 'high'
     });
   }
@@ -52,8 +53,8 @@ function detectAdditionalFlags(data) {
 
   // ─── Severely reduced LVEF (HIGH) ───────────────────────────
   if (
-    data.diagnosticResults.echoPerformed === 'yes' &&
-    data.diagnosticResults.echoLVEF !== null &&
+    data.diagnosticResults.echoPerformed !== 'no' &&
+    validLVEF(data.diagnosticResults.echoLVEF) &&
     data.diagnosticResults.echoLVEF < 25
   ) {
     flags.push({
@@ -66,7 +67,7 @@ function detectAdditionalFlags(data) {
 
   // ─── Abnormal stress test (HIGH) ────────────────────────────
   if (
-    data.diagnosticResults.stressTestPerformed === 'yes' &&
+    data.diagnosticResults.stressTestPerformed !== 'no' &&
     data.diagnosticResults.stressTestResult === 'abnormal'
   ) {
     flags.push({
@@ -128,8 +129,8 @@ function detectAdditionalFlags(data) {
   }
 
   // ─── Drug allergy with anaphylaxis (HIGH) ───────────────────
-  for (let i = 0; i < data.allergies.allergies.length; i++) {
-    const allergy = data.allergies.allergies[i];
+  const allergies = Array.isArray(data.allergies.allergies) ? data.allergies.allergies : [];
+  for (const [i, allergy] of allergies.entries()) {
     if (allergy && allergy.severity === 'anaphylaxis') {
       flags.push({
         id: `FLAG-ALLERGY-ANAPH-${i}`,
@@ -141,11 +142,11 @@ function detectAdditionalFlags(data) {
   }
 
   // ─── Any drug allergies documented (MEDIUM) ─────────────────
-  if (data.allergies.allergies.length > 0) {
+  if (allergies.length > 0) {
     flags.push({
       id: 'FLAG-ALLERGY-001',
       category: 'Allergy',
-      message: `${data.allergies.allergies.length} drug allergy/allergies documented`,
+      message: `${allergies.length} drug allergy/allergies documented`,
       priority: 'medium'
     });
   }
@@ -174,14 +175,12 @@ function detectAdditionalFlags(data) {
   }
 
   // ─── Poor functional capacity (MEDIUM) ──────────────────────
-  if (
-    data.socialFunctional.estimatedMETs !== null &&
-    data.socialFunctional.estimatedMETs < 4
-  ) {
+  const mets = estimateMETs(data.socialFunctional.exerciseTolerance);
+  if (mets !== null && mets < 4) {
     flags.push({
       id: 'FLAG-FC-001',
       category: 'Functional Capacity',
-      message: `Poor functional capacity (estimated ${data.socialFunctional.estimatedMETs} METs)`,
+      message: `Poor functional capacity (estimated ${mets} METs)`,
       priority: 'medium'
     });
   }

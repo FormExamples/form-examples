@@ -2,6 +2,9 @@
 
 ## Completed
 
+- [x] Check 35 individual omissions, imported BMI and MET estimates,
+  conditional diagnostic findings and incomplete heart attack history.
+
 - [x] Implement patient form frontend (10 steps)
 - [x] Implement CCS Angina + NYHA Heart Failure scoring engine
 - [x] Implement flagged issues detection

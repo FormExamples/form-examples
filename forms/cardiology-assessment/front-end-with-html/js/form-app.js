@@ -34,6 +34,7 @@ function mergeIntoDefaults(parsed) {
       fresh[key] = { ...fresh[key], ...parsed[key] };
     }
   }
+  if (!Array.isArray(fresh.allergies.allergies)) fresh.allergies.allergies = [];
   return fresh;
 }
 
@@ -105,6 +106,7 @@ window.__FORM_STATE__ = {
   getState: () => state,
   setState: (raw) => {
     state = mergeIntoDefaults(raw);
+    recomputeDerived();
     saveState(state);
     renderErrorSummary([]);
     renderForm();

@@ -5,6 +5,7 @@ import {
   nyhaClassLabel,
   riskText,
   bmiCategory,
+  calculateBMI,
   calculateAge
 } from '#lib/engine/utils.js';
 
@@ -13,7 +14,7 @@ export function buildPdfDocument(
   result: GradingResult
 ): TDocumentDefinitions {
   const age = calculateAge(data.demographics.dateOfBirth);
-  const bmi = data.demographics.bmi;
+  const bmi = calculateBMI(data.demographics.weight, data.demographics.height);
 
   return {
     pageSize: 'A4',

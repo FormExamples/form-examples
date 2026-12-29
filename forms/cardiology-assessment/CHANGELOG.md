@@ -27,8 +27,9 @@ file only records changes scoped to the **Cardiology Assessment** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Derive BMI and METs from current answers. Check dates, choices, weeks
+  since a heart attack and LVEF before reporting low risk. Preserve raised
+  findings when the diagnostic history is incomplete.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

@@ -57,6 +57,24 @@ one sets the risk:
   symptom. Hyperlipidaemia and family history do not count, because they are
   grade 1.
 - The flag `FLAG-INCOMPLETE-001` (low) names the unanswered items.
+- Omitted, null, whitespace and unrecognised choices leave required questions
+  unanswered. The date of birth must be a real date no later than today.
+  Check weeks since a recent heart attack (0–26 whole weeks) and LVEF
+  (5–80%) against the wizard limits. Invalid entries cannot establish a
+  score. Preserve other recorded findings on an incomplete assessment.
+- A recent heart attack is evidence of a previous attack, even if the
+  previous-attack answer is missing or contradictory. Use CH-001 when the
+  timing is unknown and keep the grade provisional. Request clarification
+  if a recent attack is recorded alongside a denial of any previous attack.
+- BMI and estimated METs are calculated fields. Recompute them from current
+  weight and height and from exercise tolerance respectively, including
+  after import. A saved estimate cannot replace an unanswered question.
+  Either a current BMI or an explicit obesity answer can resolve the
+  obesity question. Either positive finding fires RF-006. An exercise
+  tolerance below 4 METs raises both FC-001 and FLAG-FC-001.
+- An echocardiogram requires LVEF and a stress test requires its result.
+  If the procedure answer is missing, retain any raised finding on the
+  incomplete assessment. An explicit no makes the follow-up inapplicable.
 
 ## 4. Inputs and outputs
 
@@ -75,8 +93,8 @@ Required artefacts and their current status:
 | `fhir` | generated |
 | `protobuf` | generated |
 | `openapi` | generated |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
-| `front-end-with-svelte` | SvelteKit (wizard + dashboard) — not implemented |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
+| `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 | `back-end-with-axum-setup` | generated scaffold script |
 

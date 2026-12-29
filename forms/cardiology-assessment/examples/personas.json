@@ -396,8 +396,8 @@
           "smokingPackYears": 30,
           "alcohol": "moderate",
           "alcoholUnitsPerWeek": null,
-          "exerciseTolerance": "",
-          "estimatedMETs": 3,
+          "exerciseTolerance": "light-housework",
+          "estimatedMETs": 2,
           "occupation": ""
         }
       },
@@ -557,7 +557,7 @@
           {
             "id": "FLAG-FC-001",
             "category": "Functional Capacity",
-            "message": "Poor functional capacity (estimated 3 METs)",
+            "message": "Poor functional capacity (estimated 2 METs)",
             "priority": "medium"
           },
           {

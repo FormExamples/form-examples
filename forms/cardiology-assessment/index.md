@@ -23,6 +23,12 @@ the most serious finding. This is the form's own rule, not a published score;
 see [`spec/index.md`](spec/index.md) §3. While an unanswered item could still
 raise it, a low risk is shown as "Incomplete" and a higher one as "at least".
 
+The assessment calculates BMI from current weight and height and estimates
+METs from the selected exercise tolerance. It recomputes both when importing
+a saved assessment. Either a BMI or the obesity answer can resolve that
+risk factor. A recorded diagnostic finding still contributes when the
+question about whether the test was performed is blank.
+
 ## Steps
 
 | #   | Step                    |
