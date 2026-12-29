@@ -27,8 +27,9 @@ file only records changes scoped to the **Fluid Balance Chart** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Treat negative fluid volumes (and negative weights or charting periods) as
+  invalid/unrecorded rather than accepting them in totals or `balanced` status,
+  and cover both HTML and Svelte engines to 100.0% line coverage.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

@@ -124,7 +124,8 @@ This follows [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment
 support it. The chart is `incomplete` when any of these is true:
 
 - no intake volume is recorded, or no output volume is recorded;
-- any entry has no volume (a volume of 0 counts as recorded);
+- any entry has no valid non-negative volume (a volume of 0 counts as recorded;
+  negative or non-finite values are treated as unrecorded);
 - the weight is missing or not above 0, so oliguria cannot be ruled out;
 - `hoursObserved` is 0, so the thresholds cannot be scaled.
 

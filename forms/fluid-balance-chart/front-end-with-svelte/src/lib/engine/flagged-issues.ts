@@ -9,7 +9,7 @@ import {
 
 /** Coerce a value to a finite number, or null when absent / non-numeric. */
 function num(v: unknown): number | null {
-  return typeof v === 'number' && !Number.isNaN(v) && Number.isFinite(v) ? v : null;
+  return typeof v === 'number' && !Number.isNaN(v) && Number.isFinite(v) && v >= 0 ? v : null;
 }
 
 /**

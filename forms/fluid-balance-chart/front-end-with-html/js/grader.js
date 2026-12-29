@@ -35,7 +35,7 @@ import { categoryLabel, fluidStatusText } from './types.js';
  * @returns {number | null}
  */
 function num(v) {
-  return typeof v === 'number' && !Number.isNaN(v) && Number.isFinite(v) ? v : null;
+  return typeof v === 'number' && !Number.isNaN(v) && Number.isFinite(v) && v >= 0 ? v : null;
 }
 
 /**
