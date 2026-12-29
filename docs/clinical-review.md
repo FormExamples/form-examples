@@ -110,6 +110,14 @@ record the decision in that form's spec.
 
 ## Tests, imaging and screening
 
+- Review the [coagulation example](../forms/coagulation-test-result/spec/index.md)
+  for assay-specific reference ranges, minimum evidence for isolated APTT
+  prolongation and the example DIC pattern.
+- Confirm which [colonoscopy request](../forms/colonoscopy-test-request/spec/index.md)
+  checks apply to surveillance referrals, particularly FIT. Review the example
+  red-flag combinations and medication review prompts. The form cannot
+  determine whether a specific antithrombotic should be interrupted.
+
 - **Test-request appropriateness scores** are a local lookup, not published ratings.
 - **Test-result forms**: check the list of items each needs before it can say "normal" (each `spec/index.md` §3).
 - **Endoscopy request**: the point cut-offs are not validated.

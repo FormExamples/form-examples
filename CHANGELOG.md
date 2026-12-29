@@ -18,6 +18,10 @@ for them.
 
 ### Fixed
 
+- Withhold normal coagulation results on compromised specimens. Keep the
+  critical DIC alert and check PT before calling APTT prolongation isolated.
+  Query incomplete colonoscopy requests while preserving escalations.
+  Show both antithrombotic therapies for individual review.
 - Withhold routine cardiology discharge advice until management and
   follow-up are recorded. Withhold cervical screening recall on incomplete,
   symptomatic or conflicting records and keep saved cytology editable.
@@ -66,7 +70,7 @@ for them.
 
 ### Added
 
-- Check 328 individual missing answers in twenty forms on both stacks and
+- Check 353 individual missing answers in 22 forms on both stacks and
   include Node command headers in the generated tool reference.
 - Check report invalidation in the HTML browser suite and assert flag IDs
   and priorities in both engines for five assessments.

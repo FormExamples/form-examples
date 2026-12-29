@@ -192,8 +192,11 @@ history review also identified regressions in the changes from 23–24 December.
 - [x] B10. Check five cardiology response omissions and six cervical
   screening omissions. Verify missing discharge advice and conflicting
   cytology after editing a saved record.
-- [ ] B10. Review the other 50 candidates from the [single-answer audit](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result).
-  Start with `coagulation-test-result` and `colonoscopy-test-request`.
+- [x] B10. Check 12 coagulation result omissions and 13 colonoscopy request
+  omissions. Cover specimen quality, the DIC alert, individual assays,
+  conflicting FIT results and emergency triage on incomplete requests.
+- [ ] B10. Review the other 48 candidates from the [single-answer audit](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result).
+  Start with `colonoscopy-test-result` and `cytology-test-result`.
   Add required fields to `etc/single-cleared-answers.json` per
   [the incomplete assessment spec](spec/incomplete-assessment/index.md).
   Keep any future exceptions in a shrink-only list with reasons.
@@ -219,8 +222,10 @@ history review also identified regressions in the changes from 23–24 December.
   engines on each stack.
 - [x] B14. Reach 99.7% in both cardiology response engines and 100% in
   both cervical screening engines.
+- [x] B14. Reach 99.7% in both coagulation result engines and 100% in both
+  colonoscopy request engines.
 - [ ] B14. Raise scoring-engine line coverage towards 99% on both stacks
-  for the remaining 315 forms. See S3 for the first five improvements.
+  for the remaining 313 forms. See S3 for the first five improvements.
 - [ ] B15. Maintainer settings: protect `main` and enable secret scanning and
   push protection (see A5), and restore DNS/TLS connectivity for
   `https://formexamples.com` (see A20).

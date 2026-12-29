@@ -5,6 +5,61 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['coagulation-test-result', 'colonoscopy-test-request']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const coagulation = slug === 'coagulation-test-result';
+      const name = coagulation ? 'normal-pre-operative-screen-complete' : 'routine-polyp-surveillance-colonoscopy-low-risk-complete';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      await submit.click();
+      if (coagulation) {
+        const result = report.locator('.risk-banner-value').first();
+        await expect(result).toHaveText('Normal');
+        await page.selectOption('#specimenCondition', 'clotted');
+        await submit.click();
+        await expect(result).toHaveText('Inconclusive');
+        await page.selectOption('#specimenCondition', 'satisfactory');
+        await page.fill('#findingsNarrative', '');
+        await submit.click();
+        await expect(result).toHaveText('Incomplete');
+        await page.fill('#fibrinogenGL', '1.2');
+        await page.fill('#dDimer', '500');
+        await page.fill('#prothrombinTimeSeconds', '15');
+        await expect(page.locator('[data-conditional-alert="critical-value-alert"]')).toBeVisible();
+        await submit.click();
+        await expect(result).toHaveText('Critical');
+        await expect(report).toContainText('R-SEV-MAJOR-02');
+      } else {
+        await expect(report.locator('.rec-accept')).toBeVisible();
+        await page.selectOption('#fitness-asaGrade', '');
+        await submit.click();
+        await expect(report.locator('.rec-query-referrer')).toBeVisible();
+        await expect(report).toContainText('Review: ASA grade');
+        await expect(report.locator('.risk-low')).toHaveCount(0);
+        await page.fill('#redFlags-fitResultUgG', '10');
+        await submit.click();
+        await expect(report).toContainText('2WW eligible');
+        await expect(report.locator('.rec-query-referrer')).toBeVisible();
+        await page.selectOption('#fitness-asaGrade', 'IV');
+        await submit.click();
+        await expect(report.locator('.rec-redirect')).toBeVisible();
+        await expect(report.locator('.risk-high')).toBeVisible();
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['cardiology-response', 'cervical-screening']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {

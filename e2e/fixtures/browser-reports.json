@@ -1750,18 +1750,18 @@
   "colonoscopy-test-request": {
     "routine-polyp-surveillance-colonoscopy-low-risk-complete": {
       "summary": "Colonoscopy Request Vetting Report Generated 9/3/2026, 12:00:00 PM · Procedure: Colonoscopy Accept and book Routine · Within 6 weeks (routine) Four-axis grade A",
-      "report": "fjEy-IutF4Cfdz4mgnQdLyla7A5XdSBX31wMBl-krKM",
-      "oracle": "qjOc9knwSXupVQso6OCC1RxbMmHLmnVRmcS9P2FnleU"
+      "report": "nNCK16rHW8HYfCcI6bxp8ox7n99izRXqopUN8P6cPg8",
+      "oracle": "B_X2Eq2Hhdqy0PgC318wNyTcbsfqgHVlaQjmZzCgUdM"
     },
     "two-week-wait-positive-fit-colonoscopy-anticoagulant-high-risk-redirect": {
       "summary": "Colonoscopy Request Vetting Report Generated 9/3/2026, 12:00:00 PM · Procedure: Colonoscopy Redirect / review before booking Two Week Wait · <= 14 days (2WW sus",
-      "report": "ThKfeGke61ThQmD66yRenA-3lEc_4KRu04RxzVScgho",
-      "oracle": "yjHTsm4Ii_0T-6vdKJWYOSStPQKFVZf_vn69rjA_Ip8"
+      "report": "2BqlADu4JxkWlFI55dU2qZTniCSy8o2y9RLQtW8EzFE",
+      "oracle": "FO08Cu-7LYcZqSVc5M8CIEGbD2S5JzBW8AXRi5jWOYI"
     },
     "emergency-active-rectal-bleeding-incomplete": {
-      "summary": "Colonoscopy Request Vetting Report Generated 9/3/2026, 12:00:00 PM · Procedure: Colonoscopy Accept and book Emergency · Same day / immediate Four-axis grade A ·",
-      "report": "W5dlYuyeJ4SNfo6i4vs_MFAmtzVRktwZbDMGLQpn0Fo",
-      "oracle": "595pp7hPGT9acnyue-T5-nnt_kmodVXi2hveGF4nRrY"
+      "summary": "Colonoscopy Request Vetting Report Generated 9/3/2026, 12:00:00 PM · Procedure: Colonoscopy Query the referrer Emergency · Same day / immediate Four-axis grade ",
+      "report": "3tNv3oM72ISZjt0jFPTwNhUogoeneKW6rk9lTEacZ6o",
+      "oracle": "YHe9BAOUQNGpDv-hfIIGBaGOysUIVM4y5iP3dS3eyAY"
     }
   },
   "colonoscopy-test-result": {

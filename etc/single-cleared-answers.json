@@ -440,5 +440,94 @@
         "hpv": ["hpvResult"]
       }
     }
+  ],
+  "coagulation-test-result": [
+    {
+      "persona": "normal-pre-operative-screen-complete",
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "normal-haemostasis", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["specimenCondition", "overallResultStatus", "findingsNarrative", "impression"]}
+    },
+    {
+      "persona": "normal-pre-operative-screen-complete",
+      "set": {"$": {"inr": null, "activatedPartialThromboplastinTimeSeconds": null, "apttRatio": null, "fibrinogenGL": null, "dDimer": null, "thrombinTimeSeconds": null}},
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "normal-haemostasis", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["prothrombinTimeSeconds"]}
+    },
+    {
+      "persona": "normal-pre-operative-screen-complete",
+      "set": {"$": {"prothrombinTimeSeconds": null, "activatedPartialThromboplastinTimeSeconds": null, "apttRatio": null, "fibrinogenGL": null, "dDimer": null, "thrombinTimeSeconds": null}},
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "normal-haemostasis", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["inr"]}
+    },
+    {
+      "persona": "normal-pre-operative-screen-complete",
+      "set": {"$": {"prothrombinTimeSeconds": null, "inr": null, "apttRatio": null, "fibrinogenGL": null, "dDimer": null, "thrombinTimeSeconds": null}},
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "normal-haemostasis", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["activatedPartialThromboplastinTimeSeconds"]}
+    },
+    {
+      "persona": "normal-pre-operative-screen-complete",
+      "set": {"$": {"prothrombinTimeSeconds": null, "inr": null, "activatedPartialThromboplastinTimeSeconds": null, "fibrinogenGL": null, "dDimer": null, "thrombinTimeSeconds": null}},
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "normal-haemostasis", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["apttRatio"]}
+    },
+    {
+      "persona": "normal-pre-operative-screen-complete",
+      "set": {"$": {"prothrombinTimeSeconds": null, "inr": null, "activatedPartialThromboplastinTimeSeconds": null, "apttRatio": null, "dDimer": null, "thrombinTimeSeconds": null}},
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "normal-haemostasis", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["fibrinogenGL"]}
+    },
+    {
+      "persona": "normal-pre-operative-screen-complete",
+      "set": {"$": {"prothrombinTimeSeconds": null, "inr": null, "activatedPartialThromboplastinTimeSeconds": null, "apttRatio": null, "fibrinogenGL": null, "thrombinTimeSeconds": null}},
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "normal-haemostasis", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["dDimer"]}
+    },
+    {
+      "persona": "normal-pre-operative-screen-complete",
+      "set": {"$": {"prothrombinTimeSeconds": null, "inr": null, "activatedPartialThromboplastinTimeSeconds": null, "apttRatio": null, "fibrinogenGL": null, "dDimer": null}},
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "normal-haemostasis", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["thrombinTimeSeconds"]}
+    },
+    {
+      "persona": "normal-pre-operative-screen-complete",
+      "set": {"$": {"prothrombinTimeSeconds": null, "inr": null, "activatedPartialThromboplastinTimeSeconds": null, "apttRatio": null, "fibrinogenGL": null, "dDimer": null, "thrombinTimeSeconds": null, "factorAssays": "Factor VIII measured"}},
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "normal-haemostasis", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["factorAssays"]}
+    }
+  ],
+  "colonoscopy-test-request": [
+    {
+      "persona": "routine-polyp-surveillance-colonoscopy-low-risk-complete",
+      "before": {"triageTier": "routine", "riskBand": "low", "recommendation": "accept"},
+      "after": {"triageTier": "", "riskBand": "", "recommendation": "query-referrer"},
+      "flag": "F-INCOMPLETE-REQUEST-001",
+      "required": {
+        "clinician": ["clinicianName", "referralDate"],
+        "patient": ["givenName", "familyName", "dateOfBirth", "nhsNumber", "setting"],
+        "request": ["procedure", "primaryIndication", "clinicalQuestion"],
+        "redFlags": ["fitResultUgG"],
+        "fitness": ["asaGrade"],
+        "triage": ["urgency"]
+      }
+    }
   ]
 }
