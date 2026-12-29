@@ -209,5 +209,50 @@
       "flag": "F-INCOMPLETE-REPORT-001",
       "required": {"$": ["twentyFourHourAverageSystolic", "twentyFourHourAverageDiastolic", "validReadingsPercent"]}
     }
+  ],
+  "biopsy-test-request": [
+    {
+      "persona": "two-week-wait-suspected-malignancy-skin-punch-complete",
+      "before": {"recommendation": "accept"},
+      "after": {"recommendation": "query-referrer"},
+      "flag": "F-INCOMPLETE-REQUEST-001",
+      "required": {
+        "patient": ["givenName", "familyName"],
+        "clinician": ["clinicianName"],
+        "procedure": ["biopsySite", "biopsyMethod"],
+        "triage": ["urgency"]
+      }
+    },
+    {
+      "persona": "two-week-wait-suspected-malignancy-skin-punch-complete",
+      "before": {"appropriatenessScore": 8, "appropriatenessBand": "usually-appropriate", "recommendation": "accept"},
+      "after": {"appropriatenessScore": null, "appropriatenessBand": "", "recommendation": "query-referrer"},
+      "flag": "F-MISSING-INDICATION-001",
+      "required": {"indication": ["primaryIndication"]}
+    },
+    {
+      "persona": "two-week-wait-suspected-malignancy-skin-punch-complete",
+      "before": {"recommendation": "accept"},
+      "after": {"recommendation": "query-referrer"},
+      "flag": "F-MISSING-CLINICAL-QUESTION-001",
+      "required": {"indication": ["clinicalQuestion"]}
+    },
+    {
+      "persona": "two-week-wait-cancer-staging-liver-core-needle-anticoagulant-high-risk",
+      "set": {"bleeding": {"takingAnticoagulant": false, "anticoagulantAgent": "", "inr": 1.1}},
+      "before": {"bleedingRiskBand": "low", "recommendation": "accept"},
+      "after": {"bleedingRiskBand": "", "recommendation": "query-referrer"},
+      "flag": "F-UNANSWERED-001",
+      "required": {"bleeding": ["inr", "plateletCount"]}
+    }
+  ],
+  "biopsy-test-result": [
+    {
+      "persona": "benign-complete-normal",
+      "before": {"resultClassification": "normal", "abnormalitySeverity": "none", "reportingCategory": "benign", "followUpUrgency": "routine", "recommendation": "no-action"},
+      "after": {"resultClassification": "", "abnormalitySeverity": "", "reportingCategory": "", "followUpUrgency": "", "recommendation": ""},
+      "flag": "F-INCOMPLETE-REPORT-001",
+      "required": {"$": ["specimenAdequacy", "microscopicDescription", "diagnosis", "resectionMargins", "impression"]}
+    }
   ]
 }

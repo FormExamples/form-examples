@@ -18,6 +18,12 @@ for them.
 
 ### Fixed
 
+- Query incomplete biopsy requests before booking. Keep biopsy reports
+  from inferring a benign result when margins are missing or a specimen
+  is inconclusive. Preserve raised findings on inadequate specimens.
+- Handle null or missing text when grading saved biopsy and ambulatory
+  blood pressure reports.
+
 - Attribute severe clinic readings correctly and preserve raised partial
   home readings. Withhold normal ambulatory results for inadequate
   recordings, even when an impression is entered. Correct the description
@@ -47,7 +53,7 @@ for them.
 
 ### Added
 
-- Check 209 individual missing answers in ten forms on both stacks and
+- Check 224 individual missing answers in twelve forms on both stacks and
   include Node command headers in the generated tool reference.
 - Check report invalidation in the HTML browser suite and assert flag IDs
   and priorities in both engines for five assessments.

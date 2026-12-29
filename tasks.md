@@ -177,8 +177,11 @@ history review also identified regressions in the changes from 23–24 December.
 - [x] B10. Test 14 individual omissions across hypertension review and
   ambulatory blood pressure results. Check which reading pairs can replace
   each other and retain raised findings on partial studies.
-- [ ] B10. Review the other 60 candidates from the [single-answer audit](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result).
-  Start with `biopsy-test-request` and `biopsy-test-result`.
+- [x] B10. Check ten individual biopsy request omissions and five biopsy
+  result omissions. Test site exemptions, missing and inapplicable margins,
+  and raised findings on limited specimens.
+- [ ] B10. Review the other 58 candidates from the [single-answer audit](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result).
+  Start with `birth-control-assessment` and `blood-cross-match-test-result`.
   Add required fields to `etc/single-cleared-answers.json` per
   [the incomplete assessment spec](spec/incomplete-assessment/index.md).
   Keep any future exceptions in a shrink-only list with reasons.
@@ -194,8 +197,10 @@ history review also identified regressions in the changes from 23–24 December.
   engines and 99.6% HTML / 99.7% Svelte in paediatric early warning.
 - [x] B14. Reach 100% in both hypertension review engines and 99.7% in
   both ambulatory blood pressure result engines.
+- [x] B14. Reach 100% in both biopsy request engines and 99.7% in both
+  biopsy result engines.
 - [ ] B14. Raise scoring-engine line coverage towards 99% on both stacks
-  for the remaining 324 forms. See S3 for the first five improvements.
+  for the remaining 322 forms. See S3 for the first five improvements.
 - [ ] B15. Maintainer settings: protect `main` and enable secret scanning and
   push protection (see A5), and restore DNS/TLS connectivity for
   `https://formexamples.com` (see A20).

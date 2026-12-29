@@ -10,6 +10,8 @@ record the decision in that form's spec.
 
 | Form | Question |
 | --- | --- |
+| `biopsy-test-request` | Confirm the [booking requirements](../forms/biopsy-test-request/spec/index.md), including the four existing site exemptions and which administrative fields may be omitted. |
+| `biopsy-test-result` | Review [margin applicability and specimen limitations](../forms/biopsy-test-result/spec/index.md), particularly the follow-up for a reported malignancy on an inadequate specimen. |
 | `hypertension-review` | Review the [precedence of partial home readings](../forms/hypertension-review/spec/index.md) when the clinic pair is below target, including uncertainty about the target. |
 | `ambulatory-blood-pressure-test-result` | Review the [example alert and adequacy rules](../forms/ambulatory-blood-pressure-test-result/spec/index.md). The form lacks the waking reading count and clinical signs needed to apply all NICE criteria. |
 | `bowel-cancer-screening-with-faecal-immunochemical-test` | Confirm the [example threshold and incomplete-result handling](../forms/bowel-cancer-screening-with-faecal-immunochemical-test/spec/index.md) in light of [NHS England’s threshold change](https://www.england.nhs.uk/2026/01/nhs-detect-prevent-thousands-more-bowel-cancers-more-sensitive-screening/). Review how to handle a raised reading while adequacy is unknown and whether an outstanding assay should trigger a repeat kit. |
